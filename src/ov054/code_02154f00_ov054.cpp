@@ -22,7 +22,7 @@ extern "C" const u8 data_ov054_0216c000[4] = {0x11, 0x21, 0, 0};
 extern "C" const Unk0216c014 data_ov054_0216c014 = {0, 0, 0};
 
 Unk0204c9a4W data_ov054_0216d154 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02155ea4, 0xed, 0x32},
-                                    JumpStep::func_ov054_02155e80};
+                                    JumpStep::LoadJumpStepNsbmd};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -35,7 +35,7 @@ JumpStep *func_ov054_02155ea4(void) {
     return new JumpStep;
 }
 
-BOOL JumpStep::func_ov054_02155e80() {
+BOOL JumpStep::LoadJumpStepNsbmd() {
     func_02009c64(0x563, 0);
     return 1;
 }

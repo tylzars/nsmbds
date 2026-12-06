@@ -66,5 +66,5 @@ extern const Unk020a47a0 data_ov040_021464c8;
 
 extern const s32 data_ov040_021464e4[8][3];
 
-BOOL func_ov040_021462c8(void);
+BOOL LoadKoopaKeyNsbmd(void);
 UnkStruct_0201325c *func_ov040_021462ec(void);

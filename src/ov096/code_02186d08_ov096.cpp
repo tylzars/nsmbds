@@ -23,13 +23,13 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 static const s32 data_ov096_unused[2] = {0, 0};
 
-Unk0204c9a4W data_ov096_02188208 = {{func_ov096_02187e7c, 0xd0, 0xff}, func_ov096_02187e58};
+Unk0204c9a4W data_ov096_02188208 = {{func_ov096_02187e7c, 0xd0, 0xff}, LoadBarrelNsbmd};
 
 UnkStruct_0201325c *func_ov096_02187e7c(void) {
     return new Barrel();
 }
 
-BOOL func_ov096_02187e58(void) {
+BOOL LoadBarrelNsbmd(void) {
     func_02009c64(0x4b6, 0);
     return TRUE;
 }

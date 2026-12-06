@@ -13,7 +13,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov009_020dafd0 = {{func_ov009_020d8848, 0x136, 0x12d}, func_ov009_020d84e4};
+Unk0204c9a4W data_ov009_020dafd0 = {{func_ov009_020d8848, 0x136, 0x12d}, LoadKinojiFiles};
 
 const Unk020d98f4 data_ov009_020d98f4[5] = {
     {0xa4, 0, -0x80, 0xa8, 0, -0x8d, 0x1e, 0}, {0xd2, 0, -0x80, 0xc5, 0, -0x8c, 0x23, 0},
@@ -110,7 +110,7 @@ void func_ov009_020d8514(Kinoji *a) {
     }
 }
 
-BOOL func_ov009_020d84e4(void) {
+BOOL LoadKinojiFiles(void) {
     func_02009c64(0x571, 0);
     func_02009c64(0x570, 0);
     return TRUE;

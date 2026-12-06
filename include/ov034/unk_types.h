@@ -110,7 +110,7 @@ public:
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 
-extern u16 data_ov034_021454c0;
+extern u16 gNetNokonokoTexPlttBase;
 
 extern const u16 data_ov034_02144f4c[];
 extern const s16 data_ov034_02144f50[];

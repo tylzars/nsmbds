@@ -33,14 +33,14 @@ UnkStruct_0201325c *func_ov057_02173098(void) {
     return new UnkStruct_02175574;
 }
 
-BOOL func_ov057_0217307c(void) {
-    func_ov057_021727e0();
-    func_ov057_021753b8();
+BOOL LoadWPileNsbtxAndWanwanFiles(void) {
+    LoadWPileNsbtx();
+    LoadWanwanFiles();
     return TRUE;
 }
 
 s32 UnkStruct_02175574::TryCreateModelsOrLocateTex() {
-    return mUnk_460.func_ov057_021727b0();
+    return mUnk_460.TryLocateWPileTex();
 }
 
 BOOL UnkStruct_02175574::SetCurrentFunc(Unk02175574Fn newFunc, s32 b) {
@@ -267,6 +267,6 @@ s32 UnkStruct_02175574::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov057_02175560 = {{func_ov057_02173098, 0x2c, 0x3a}, func_ov057_0217307c};
+Unk0204c9a4W data_ov057_02175560 = {{func_ov057_02173098, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
 const s32 data_ov057_021754cc = 0x1000;
 const s32 data_ov057_021754d0 = 0;

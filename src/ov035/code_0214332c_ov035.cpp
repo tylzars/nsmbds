@@ -22,7 +22,7 @@ UnkStruct_0201325c *func_ov035_021439bc(void) {
     return new Bakudan;
 }
 
-BOOL func_ov035_0214397c(void) {
+BOOL LoadBakudanFiles(void) {
     func_02009c64(0x4b0, 0);
     func_02009c64(0x4af, 0);
     func_02009c64(0x4b1, 0);
@@ -55,7 +55,7 @@ void Bakudan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0
 }
 
 const Unk0216c014 data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
-Unk0204c9a4W data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, func_ov035_0214397c};
+Unk0204c9a4W data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
     func_02012398(0x70, &mUnk_5c);

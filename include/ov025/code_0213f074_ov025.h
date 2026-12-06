@@ -83,7 +83,7 @@ extern const s32 data_ov025_021414e0[];
 extern const s32 data_ov025_021414f4[];
 extern const Unk020a47a0 data_ov025_02141508;
 
-BOOL func_ov025_02140a60(void);
+BOOL LoadGessoFiles(void);
 UnkStruct_0201325c *func_ov025_02140ad8(void);
 UnkStruct_0201325c *func_ov025_02140ba4(void);
 UnkStruct_0201325c *func_ov025_02140c70(void);

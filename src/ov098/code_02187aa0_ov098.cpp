@@ -84,7 +84,7 @@ s32 UnkStruct_0218972c::TryCreateModelsOrLocateTex() {
     if (mRopeEndNsbmd.func_02019948(func_02009cb4(0x5c3), 0, 0) == 0) {
         return FALSE;
     }
-    return mRopeNsbtx.func_ov054_02160624();
+    return mRopeNsbtx.TryLocateRopeTex();
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -247,7 +247,7 @@ UnkStruct_020391e8 UnkStruct_0218972c::ComputeInnerPointOffset(s32 pointIndex) {
 
 BOOL LoadRopeEndNsbmdAndRopeNsbtx(void) {
     func_02009c64(0x5c3, 0);
-    func_ov054_02160654();
+    LoadRopeNsbtx();
     return TRUE;
 }
 Unk0204c9a4W data_ov098_02189718 = {{func_ov098_0218882c, 0xe8, 0xc3}, LoadRopeEndNsbmdAndRopeNsbtx};

@@ -32,8 +32,8 @@ UnkStruct_0201325c *func_ov059_021737a0(void) {
 }
 
 BOOL func_ov059_02173780(void) {
-    func_ov059_021740f8();
-    func_ov059_02174670();
+    LoadObjBellowsNsbmd();
+    LoadObjCorkNsbmd();
     LoadIDokanNsbtx();
     return TRUE;
 }

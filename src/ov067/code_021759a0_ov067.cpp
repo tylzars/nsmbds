@@ -24,7 +24,7 @@ Unk021759a0Fn data_ov067_021768a4 = &BigPukupuku::func_ov067_02176150;
 
 Unk021759a0Fn data_ov067_021768ac = &BigPukupuku::func_ov067_02175cfc;
 
-u16 data_ov067_021768a0;
+u16 gBigPukupukuTexPlttBase;
 const u16 data_ov067_02176698[2] = {0, 0x20};
 const s16 data_ov067_0217669c[2] = {0x4000, -0x4000};
 const s32 data_ov067_021766c0[2] = {0x400, -0x400};
@@ -36,13 +36,13 @@ const s32 data_ov067_021766b0[2] = {-0x100, 0x100};
 const s32 data_ov067_021766d0[2] = {-0x100, 0x100};
 const Unk020a47a0 data_ov067_021766d8 = {0, 0, 0x16000, 0x16000, 5, 0, 0x93, 0x406, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov067_02176770 = {{func_ov067_02176668, 0x1d, 0x29}, func_ov067_021765f0};
+Unk0204c9a4W data_ov067_02176770 = {{func_ov067_02176668, 0x1d, 0x29}, LoadBigPukupukuFilesAndTexPlttBase};
 
 UnkStruct_0201325c *func_ov067_02176668(void) {
     return new BigPukupuku;
 }
 
-BOOL func_ov067_021765f0(void) {
+BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     NNSG3dResMdlSet *v1;
     NNSG3dResMdl *v2;
     Unk020207f4A *v3;
@@ -54,7 +54,7 @@ BOOL func_ov067_021765f0(void) {
         v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) ((u8 *) v1 + v1->mDict.mOfsEntry + 12));
         v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
         v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) ((u8 *) v3 + v3->mUnk_04.mOfsEntry + 8));
-        data_ov067_021768a0 = v4->mUnk_1c;
+        gBigPukupukuTexPlttBase = v4->mUnk_1c;
     }
     func_02009c64(0x4be, 0);
     return TRUE;
@@ -352,7 +352,7 @@ BOOL BigPukupuku::AdvanceNormalState() {
 void BigPukupuku::func_v67() {
     NNSG3dResMatData *v1 = mUnk_3f4.func_0201980c(0);
     u16 v2 = data_ov067_02176698[mUnk_4cc];
-    v1->mTexPlttBase = v2 + data_ov067_021768a0;
+    v1->mTexPlttBase = v2 + gBigPukupukuTexPlttBase;
 }
 
 void BigPukupuku::NotifyEndRequested() {

@@ -17,11 +17,11 @@ inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
-void func_ov097_02187810(void) {
+void LoadWBouNsbtx(void) {
     func_02009c64(0x5f7, 0);
 }
 
-BOOL UnkStruct_02187620::func_ov097_021877e0() {
+BOOL UnkStruct_02187620::TryLocateWBouTex() {
     return mUnk_00.func_02018bc8(func_02009cb4(0x5f7)) != 0;
 }
 

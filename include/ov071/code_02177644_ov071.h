@@ -4,5 +4,5 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov071_02177c54(void);
+BOOL LoadFingerFiles(void);
 UnkStruct_0201325c *func_ov071_02177c84(void);

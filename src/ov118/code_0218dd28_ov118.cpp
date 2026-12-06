@@ -355,7 +355,7 @@ UnkStruct_021284e8 *WTurntable::FindKind1Object(s32 *outValue) {
     return 0;
 }
 
-BOOL func_ov118_0218e264(void) {
+BOOL LoadWTurntableNsbmd(void) {
     func_02009c64(0x608, 0);
     return TRUE;
 }
@@ -444,4 +444,4 @@ Unk0218ff00Fn gStateAdvanceFuncs[4] = {&WTurntable::AdvanceState0, &WTurntable::
 const s16 gAnglePerFrameBySide[2] = {0x200, -0x200};
 const Vec3 gJointOffset = {-0x10000, 0xa000, 0};
 s16 gAngleBySide[2] = {0, -0x8000};
-Unk0204c9a4W data_ov118_0218feec = {{func_ov118_0218ecbc, 0xd2, 0x100}, func_ov118_0218e264};
+Unk0204c9a4W data_ov118_0218feec = {{func_ov118_0218ecbc, 0xd2, 0x100}, LoadWTurntableNsbmd};

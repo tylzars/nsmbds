@@ -4,9 +4,9 @@
 
 class UnkStruct_0201325c;
 
-void func_ov057_021727e0(void);
-BOOL func_ov057_0217307c(void);
+void LoadWPileNsbtx(void);
+BOOL LoadWPileNsbtxAndWanwanFiles(void);
 UnkStruct_0201325c *func_ov057_02173098(void);
-BOOL func_ov057_02173a74(void);
+BOOL LoadWanwanChainNsbmd(void);
 
-BOOL func_ov057_021753b8(void);
+BOOL LoadWanwanFiles(void);

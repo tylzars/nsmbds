@@ -18,13 +18,13 @@ const s16 data_ov101_0218742c[2] = {0x80, -0x80};
 const s32 data_ov101_02187430[2] = {0x48000, 0x20000};
 const s16 data_ov101_02187438[4] = {0, 0x4000, -0x8000, -0x4000};
 const Unk020a47a0 data_ov101_02187440 = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov101_021876d8 = {{func_ov101_02187250, 0x82, 0x94}, func_ov101_0218721c};
+Unk0204c9a4W data_ov101_021876d8 = {{func_ov101_02187250, 0x82, 0x94}, LoadITekkyuFiles};
 
 UnkStruct_0201325c *func_ov101_02187250(void) {
     return new ITekkyu;
 }
 
-BOOL func_ov101_0218721c(void) {
+BOOL LoadITekkyuFiles(void) {
     func_02009c64(0x553, 0);
     func_02009c64(0x552, 0);
     return TRUE;

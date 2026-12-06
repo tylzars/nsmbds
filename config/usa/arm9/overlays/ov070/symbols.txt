@@ -32,7 +32,7 @@ _ZN18UnkStruct_0217763419func_ov070_02176c50Ev kind:function(arm,size=0x30) addr
 _ZN18UnkStruct_0217763418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02176c80
 _ZN18UnkStruct_0217763414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02176cbc
 _ZN18UnkStruct_0217763426TryCreateModelsOrLocateTexEv kind:function(arm,size=0xdc) addr:0x02176da0
-_Z19func_ov070_02176e7cv kind:function(arm,size=0x58) addr:0x02176e7c
+_Z30LoadKeronpaAndKeronpaBodyFilesv kind:function(arm,size=0x58) addr:0x02176e7c
 _Z19func_ov070_02176ed4v kind:function(arm,size=0x8c) addr:0x02176ed4
 _ZN11KeronpaBodyD1Ev kind:function(arm,size=0x78) addr:0x02176f60 weak
 _ZN11KeronpaBodyD0Ev kind:function(arm,size=0x80) addr:0x02176fd8 weak
@@ -46,7 +46,7 @@ _ZN11KeronpaBody18AdvanceNormalStateEv kind:function(arm,size=0xa8) addr:0x02177
 _ZN11KeronpaBody15TryInitOnCreateEv kind:function(arm,size=0xcc) addr:0x02177248
 _ZN11KeronpaBody19func_ov070_02177314Ev kind:function(arm,size=0x2c) addr:0x02177314
 _ZN11KeronpaBody26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x8c) addr:0x02177340
-_Z19func_ov070_021773ccv kind:function(arm,size=0x34) addr:0x021773cc
+_Z20LoadKeronpaBodyFilesv kind:function(arm,size=0x34) addr:0x021773cc
 _Z19func_ov070_02177400v kind:function(arm,size=0x44) addr:0x02177400
 data_ov070_02177444 kind:data(word[7]) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460

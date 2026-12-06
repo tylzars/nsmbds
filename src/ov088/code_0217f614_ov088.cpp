@@ -41,12 +41,12 @@ UnkStruct_0201325c *func_ov088_021803e0(void) {
 }
 
 BOOL func_ov088_021803c8(void) {
-    func_ov088_0217f5fc();
+    LoadBLiftNsbtx();
     return TRUE;
 }
 
 s32 UnkStruct_021822f4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.mUnk_00.func_ov088_0217f5cc();
+    return mUnk_3f4.mUnk_00.TryLocateBLiftTex();
 }
 
 BOOL UnkStruct_021822f4::SetCurrentFunc(Unk021822f4FnA newFunc, s32 b) {

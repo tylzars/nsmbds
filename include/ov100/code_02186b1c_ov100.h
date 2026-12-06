@@ -4,11 +4,11 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov100_02186d38(void);
+BOOL LoadRectLiftNsbmd(void);
 UnkStruct_0201325c *func_ov100_02186d5c(void);
-BOOL func_ov100_02187060(void);
+BOOL LoadTriLiftNsbmd(void);
 UnkStruct_0201325c *func_ov100_02187084(void);
-BOOL func_ov100_0218737c(void);
+BOOL LoadSquareLiftNsbmd(void);
 UnkStruct_0201325c *func_ov100_021873a0(void);
 BOOL func_ov100_02187a88(void);
 UnkStruct_0201325c *func_ov100_02187abc(void);

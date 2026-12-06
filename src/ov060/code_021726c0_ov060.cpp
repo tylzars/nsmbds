@@ -18,11 +18,11 @@ static inline void func_ov060_021726c0_inline3(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-void func_ov060_021729d4(void) {
+void LoadIKumoNsbtx(void) {
     func_02009c64(0x544, 0);
 }
 
-BOOL UnkStruct_ov060_021726c0::func_ov060_021729a4() {
+BOOL UnkStruct_ov060_021726c0::TryLocateIKumoTex() {
     return mUnk_00.func_02018bc8(func_02009cb4(0x544)) != 0;
 }
 

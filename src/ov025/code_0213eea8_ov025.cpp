@@ -10,13 +10,13 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov025_02141a50 = {{func_ov025_0213f044, 0x12d, 0x111}, func_ov025_0213f010};
+Unk0204c9a4W data_ov025_02141a50 = {{func_ov025_0213f044, 0x12d, 0x111}, LoadObjWakameFiles};
 
 UnkStruct_0201325c *func_ov025_0213f044(void) {
     return new ObjWakame;
 }
 
-BOOL func_ov025_0213f010(void) {
+BOOL LoadObjWakameFiles(void) {
     func_02009c64(0x5af, 0);
     func_02009c64(0x5ae, 0);
     return TRUE;

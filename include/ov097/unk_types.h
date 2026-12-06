@@ -155,7 +155,7 @@ public:
     void func_ov097_0218775c(s32 a);
     void func_ov097_02187774();
     void func_ov097_021877b4(s32 a);
-    BOOL func_ov097_021877e0();
+    BOOL TryLocateWBouTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TexParams mUnk_08[2];

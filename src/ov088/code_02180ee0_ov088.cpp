@@ -50,9 +50,9 @@ UnkStruct_0201325c *func_ov088_02181be4(void) {
     return new WNegi();
 }
 
-BOOL func_ov088_02181bbc(void) {
+BOOL LoadWNegiFiles(void) {
     func_02009c64(0x5fd, 0);
-    func_ov088_02180d14();
+    LoadObjLiftBlockNsbtx();
     return TRUE;
 }
 
@@ -60,7 +60,7 @@ s32 WNegi::TryCreateModelsOrLocateTex() {
     if (mWNegiNsbmd.func_02019948(func_02009cb4(0x5fd), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.mUnk_00.func_ov088_02180ce4();
+    return mUnk_484.mUnk_00.TryLocateObjLiftBlockTex();
 }
 
 BOOL WNegi::SetCurrentFunc(Unk0218258cFnA newFunc, s32 b) {
@@ -238,7 +238,7 @@ BOOL WNegi::func_ov088_02181628(s32 a) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov088_02182578 = {{func_ov088_02181be4, 0xd1, 0x113}, func_ov088_02181bbc};
+Unk0204c9a4W data_ov088_02182578 = {{func_ov088_02181be4, 0xd1, 0x113}, LoadWNegiFiles};
 
 s32 WNegi::TryInitOnCreate() {
     u32 v2;
@@ -260,7 +260,7 @@ s32 WNegi::TryInitOnCreate() {
     v1 = mUnk_08;
     v2 = v1 & 3;
     v3 = (v1 & 0x3000) >> 12;
-    func_ov088_021810a8(func_ov088_021810d0);
+    func_ov088_021810a8(WriteWNegiNodeRotationZ);
     func_ov088_02181140(this);
     mUnk_484.func_ov088_02180c9c(v2 + 4, v3 + 3);
     v4 = (v2 + 4) << 15;
@@ -349,7 +349,7 @@ void WNegi::func_ov088_02181140(void *a) {
     mWNegiNsbmd.mUnk_04.mPtrUser = a;
 }
 
-void func_ov088_021810d0(NNSG3dRS *a) {
+void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
     WNegi *v1 = (WNegi *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;

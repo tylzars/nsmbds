@@ -37,7 +37,7 @@ public:
     void func_ov090_0217dd50(s32 a, s32 b);
     void func_ov090_0217dda4(s32 a);
     BOOL func_ov090_0217ddc0(u32 a);
-    BOOL func_ov090_0217e890();
+    BOOL TryLocateIKinokoAshibSTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TexParams mUnk_08;
@@ -88,7 +88,7 @@ public:
     void func_ov090_0217e190(UnkStruct_02039208 *a, s32 b);
     void func_ov090_0217e33c(s32 a);
     void func_ov090_0217e36c(s32 a);
-    BOOL func_ov090_0217e388();
+    BOOL TryLocateIKinokoAshibTTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TexParams mUnk_08;
@@ -112,7 +112,7 @@ public:
     void func_ov090_0217e66c(s32 a, s32 b);
     void func_ov090_0217e6ac(s32 a);
     void func_ov090_0217e6b8(s32 a);
-    BOOL func_ov090_0217e6c4();
+    BOOL TryLocateIKinokoAshibYTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TexParams mUnk_08;
@@ -163,7 +163,7 @@ class UnkStruct_0217ec74 {
 public:
     void func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c);
     void func_ov090_0217edb0();
-    BOOL func_ov090_0217ee04();
+    BOOL TryLocateIKinokoKukiUTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ u32 mUnk_08;

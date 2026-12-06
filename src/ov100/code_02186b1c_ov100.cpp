@@ -19,7 +19,7 @@ UnkStruct_0201325c *func_ov100_02186d5c(void) {
     return new RectLift();
 }
 
-BOOL func_ov100_02186d38(void) {
+BOOL LoadRectLiftNsbmd(void) {
     func_02009c64(0x5c1, 0);
     return TRUE;
 }
@@ -55,4 +55,4 @@ const Unk02188e4cB data_ov100_02188e70[4] = {{0x10000, 0x20000, -0x20000, 0},
                                              {0x20000, 0x10000, -0x10000, 0x4000},
                                              {0x10000, 0x20000, -0x20000, 0x8000},
                                              {0x20000, 0x10000, -0x10000, 0xc000}};
-Unk0204c9a4W data_ov100_021892d8 = {{func_ov100_02186d5c, 0xb3, 0xda}, func_ov100_02186d38};
+Unk0204c9a4W data_ov100_021892d8 = {{func_ov100_02186d5c, 0xb3, 0xda}, LoadRectLiftNsbmd};

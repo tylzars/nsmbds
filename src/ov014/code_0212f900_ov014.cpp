@@ -175,7 +175,7 @@ const Unk0216c014 data_ov014_02132f84 = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
 const Unk020a47a0 data_ov014_02132fb8 = {0, 0x18000, 0x20000, 0x16000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
 const Unk020a47a0 data_ov014_02132f9c = {0, 0x50000, 0x30000, 0x24000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov014_021330e8 = {{func_ov014_02132e94, 0xef, 0x1e}, Kuribo::func_ov014_02132e4c};
+Unk0204c9a4W data_ov014_021330e8 = {{func_ov014_02132e94, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
@@ -183,11 +183,11 @@ UnkStruct_0201325c *func_ov014_02132e94(void) {
     return new Kuribo();
 }
 
-BOOL Kuribo::func_ov014_02132e4c() {
+BOOL Kuribo::LoadKuriboFiles() {
     func_02009c64(0x583, 0);
     func_02009c64(0x582, 0);
     func_02009c64(0x584, 0);
-    func_ov040_021462c8();
+    LoadKoopaKeyNsbmd();
     return 1;
 }
 

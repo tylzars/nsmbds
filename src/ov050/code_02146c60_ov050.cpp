@@ -21,7 +21,7 @@ UnkStruct_0201325c *func_ov050_02148260() {
     return new UnkStruct_021483c4();
 }
 
-BOOL func_ov050_0214822c() {
+BOOL LoadPukupukuFiles() {
     func_02009c64(0x5bc, 0);
     func_02009c64(0x5bb, 0);
     return 1;
@@ -102,7 +102,7 @@ const u16 data_ov050_021482e4[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e
 const s32 data_ov050_021482f4[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
 const Unk020a47a0 data_ov050_0214830c = {0, 0, 0x4000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov050_021483b0 = {{func_ov050_02148260, 0x88, 0x9a}, func_ov050_0214822c};
+Unk0204c9a4W data_ov050_021483b0 = {{func_ov050_02148260, 0x88, 0x9a}, LoadPukupukuFiles};
 
 void UnkStruct_021483c4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = 0;

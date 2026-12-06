@@ -4,6 +4,6 @@
 
 class UnkStruct_0201325c;
 
-void func_ov106_02189b10(void);
-BOOL func_ov106_0218ac38(void);
+void LoadNLiftLineNsbtx(void);
+BOOL LoadSPulleyFilesAndResetNextZIndex(void);
 UnkStruct_0201325c *func_ov106_0218ac64(void);

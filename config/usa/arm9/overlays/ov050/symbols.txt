@@ -17,7 +17,7 @@ _ZN18UnkStruct_021483c417ReactToProjectileEv kind:function(arm,size=0x30) addr:0
 _ZN18UnkStruct_021483c412ReactToStompEv kind:function(arm,size=0x88) addr:0x02147ff0
 _ZN18UnkStruct_021483c424ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x15c) addr:0x02148078
 _ZN18UnkStruct_021483c426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x021481d4
-_Z19func_ov050_0214822cv kind:function(arm,size=0x34) addr:0x0214822c
+_Z17LoadPukupukuFilesv kind:function(arm,size=0x34) addr:0x0214822c
 _Z19func_ov050_02148260v kind:function(arm,size=0x38) addr:0x02148260
 data_ov050_02148298 kind:data(any) addr:0x02148298
 data_ov050_0214829c kind:data(any) addr:0x0214829c

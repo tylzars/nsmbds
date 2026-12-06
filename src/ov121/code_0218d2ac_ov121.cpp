@@ -20,7 +20,7 @@ UnkStruct_0201325c *func_ov121_0218dce0(void) {
     return new UnkStruct_0218e0e4;
 }
 
-BOOL func_ov121_0218dcbc(void) {
+BOOL LoadBigIronBallNsbmd(void) {
     func_02009c64(0x4bd, 0);
     return TRUE;
 }
@@ -49,7 +49,7 @@ void UnkStruct_0218e0e4::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-Unk0204c9a4W data_ov121_0218e0d0 = {{func_ov121_0218dce0, 0xb9, 0xe2}, func_ov121_0218dcbc};
+Unk0204c9a4W data_ov121_0218e0d0 = {{func_ov121_0218dce0, 0xb9, 0xe2}, LoadBigIronBallNsbmd};
 const Unk0216c014 data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}};
 const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 

@@ -31,13 +31,13 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-Unk0204c9a4W data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, func_ov088_0217f354};
+Unk0204c9a4W data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};
 
 UnkStruct_0201325c *func_ov088_0217f384(void) {
     return new AJiku();
 }
 
-BOOL func_ov088_0217f354(void) {
+BOOL LoadAJikuFilesAndResetNextZIndex(void) {
     func_02009c64(0x4a9, 0);
     LoadFileById(0x613);
     return ResetNextZIndex();

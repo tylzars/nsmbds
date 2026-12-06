@@ -13,7 +13,7 @@ _ZN18UnkStruct_0217919424ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStr
 _ZN18UnkStruct_0217919418AdvanceNormalStateEv kind:function(arm,size=0xa8) addr:0x021763cc
 _ZN18UnkStruct_0217919415TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x02176474
 _ZN18UnkStruct_0217919426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x8c) addr:0x021766f4
-_Z19func_ov068_02176780v kind:function(arm,size=0x40) addr:0x02176780
+_Z35LoadMetBodyMetShellNsbmdAndMetNsbcav kind:function(arm,size=0x40) addr:0x02176780
 _ZN18UnkStruct_0217919419func_ov068_021767c0Ei kind:function(arm,size=0x154) addr:0x021767c0
 _ZN18UnkStruct_0217919419func_ov068_02176914Ei kind:function(arm,size=0x170) addr:0x02176914
 _ZN18UnkStruct_0217919419func_ov068_02176a84Ev kind:function(arm,size=0xa8) addr:0x02176a84
@@ -37,7 +37,7 @@ _ZN11TogeMetBody13ReactToHazardEv kind:function(arm,size=0x4) addr:0x02177724
 _ZN11TogeMetBody19StartDefeatedFlightEiiih kind:function(arm,size=0x28) addr:0x02177728
 _ZN11TogeMetBody30AdvanceSoundStartedFlightStateEv kind:function(arm,size=0x88) addr:0x02177750
 _ZN11TogeMetBody26AdvanceDefeatedFlightStateEv kind:function(arm,size=0x98) addr:0x021777d8
-_Z19func_ov068_02177870v kind:function(arm,size=0x34) addr:0x02177870
+_Z31LoadTogeMetBodyNsbmdAndMetNsbcav kind:function(arm,size=0x34) addr:0x02177870
 _ZN11TogeMetBody19ResolveEnemyContactEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x108) addr:0x021778a4
 _ZN11TogeMetBody18AdvanceNormalStateEv kind:function(arm,size=0x98) addr:0x021779ac
 _ZN11TogeMetBody10DrawObjectEv kind:function(arm,size=0x154) addr:0x02177a44

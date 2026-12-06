@@ -1,6 +1,6 @@
 _ZN24UnkStruct_ov106_021899e019func_ov106_021899e0EP18UnkStruct_02039208ii kind:function(arm,size=0x100) addr:0x021899e0
-_ZN24UnkStruct_ov106_021899e019func_ov106_02189ae0Ev kind:function(arm,size=0x30) addr:0x02189ae0
-_Z19func_ov106_02189b10v kind:function(arm,size=0x18) addr:0x02189b10
+_ZN24UnkStruct_ov106_021899e021TryLocateNLiftLineTexEv kind:function(arm,size=0x30) addr:0x02189ae0
+_Z18LoadNLiftLineNsbtxv kind:function(arm,size=0x18) addr:0x02189b10
 _ZN7SPulleyD1Ev kind:function(arm,size=0x8c) addr:0x02189b28
 _ZN7SPulleyD0Ev kind:function(arm,size=0x94) addr:0x02189bb4
 _ZN7SPulley7ReleaseEv kind:function(arm,size=0x18) addr:0x02189c48
@@ -26,7 +26,7 @@ _ZN7SPulley19func_ov106_0218a92cEv kind:function(arm,size=0x1a8) addr:0x0218a92c
 _ZN7SPulley19func_ov106_0218aad4Ev kind:function(arm,size=0x4) addr:0x0218aad4
 _ZN7SPulley19func_ov106_0218aad8Ev kind:function(arm,size=0x118) addr:0x0218aad8
 _ZN7SPulley26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x48) addr:0x0218abf0
-_Z19func_ov106_0218ac38v kind:function(arm,size=0x2c) addr:0x0218ac38
+_Z34LoadSPulleyFilesAndResetNextZIndexv kind:function(arm,size=0x2c) addr:0x0218ac38
 _Z19func_ov106_0218ac64v kind:function(arm,size=0x60) addr:0x0218ac64
 @6200 kind:data(any) addr:0x0218ace0 local
 @6204 kind:data(any) addr:0x0218ace8 local

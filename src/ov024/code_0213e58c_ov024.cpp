@@ -17,7 +17,7 @@ UnkStruct_0201325c *func_ov024_0213f030(void) {
     return new Firebar1;
 }
 
-BOOL func_ov024_0213effc(void) {
+BOOL LoadFirebar1Files(void) {
     func_02009c64(0x503, 0);
     func_02009c64(0x504, 0);
     return TRUE;
@@ -228,4 +228,4 @@ s32 Firebar1::Release() {
 Unk0213f93cFn data_ov024_0213fac0 = &Firebar1::func_ov024_0213ecc0;
 
 const Unk020a47a0 data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov024_0213f928 = {{func_ov024_0213f030, 0x41, 0x4f}, func_ov024_0213effc};
+Unk0204c9a4W data_ov024_0213f928 = {{func_ov024_0213f030, 0x41, 0x4f}, LoadFirebar1Files};

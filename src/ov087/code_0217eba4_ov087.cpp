@@ -38,7 +38,7 @@ UnkStruct_0201325c *func_ov087_0217f4c0(void) {
     return new WaterlandUzu;
 }
 
-BOOL func_ov087_0217f480(void) {
+BOOL LoadWaterlandUzuFiles(void) {
     func_02009c64(0x611, 0);
     func_02009c64(0x610, 0);
     func_02009c64(0x612, 0);
@@ -247,6 +247,6 @@ BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov087_0217f89c = {{func_ov087_0217f4c0, 0xe2, 0xbd}, func_ov087_0217f480};
+Unk0204c9a4W data_ov087_0217f89c = {{func_ov087_0217f4c0, 0xe2, 0xbd}, LoadWaterlandUzuFiles};
 const Unk0200ace4 data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
 const Unk020a47a0 data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, func_ov087_0217f388};

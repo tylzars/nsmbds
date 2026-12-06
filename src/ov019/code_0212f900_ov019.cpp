@@ -753,7 +753,7 @@ BOOL func_ov019_02135160(void) {
     func_02009c64(0x4e8, 0);
     func_02009c64(0x4e7, 0);
     func_02009c64(0x4e6, 0);
-    func_ov040_021462c8();
+    LoadKoopaKeyNsbmd();
     LoadKillerNsbmd();
     LoadBombheiFiles();
     return TRUE;

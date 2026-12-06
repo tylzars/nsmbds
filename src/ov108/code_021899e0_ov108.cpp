@@ -18,7 +18,7 @@ UnkStruct_0201325c *func_ov108_0218ad74(void) {
     return new Crasher;
 }
 
-BOOL func_ov108_0218ad40(void) {
+BOOL LoadCrasherFiles(void) {
     func_02009c64(0x4eb, 0);
     func_02009c64(0x4ea, 0);
     return TRUE;
@@ -578,4 +578,4 @@ Unk021899e0Fn data_ov108_0218b028 = &Crasher::func_ov108_02189de0;
 const s32 data_ov108_0218adac[2] = {0x800, -0x800};
 const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};
 const Unk020a47a0 data_ov108_0218adb4 = {0, 0x16000, 0xe000, 0x16000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov108_0218aef0 = {{func_ov108_0218ad74, 0x78, 0x8b}, func_ov108_0218ad40};
+Unk0204c9a4W data_ov108_0218aef0 = {{func_ov108_0218ad74, 0x78, 0x8b}, LoadCrasherFiles};

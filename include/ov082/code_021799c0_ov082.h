@@ -4,5 +4,5 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov082_02179f58(void);
+BOOL LoadIYukidamaNsbmd(void);
 UnkStruct_0201325c *func_ov082_0217a53c(void);

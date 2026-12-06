@@ -21,9 +21,9 @@
 #include "code_02044cc8.h"
 
 Unk0204c9a4W data_ov054_0216ff64 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021626cc, 0x9e, 0xba},
-                                    func_ov054_0216236c};
+                                    LoadSFlagNsbmdAndNsbca};
 Unk0204c9a4W data_ov054_0216ff58 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02162684, 0x9f, 0xbb},
-                                    func_ov054_0216236c};
+                                    LoadSFlagNsbmdAndNsbca};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -106,7 +106,7 @@ void UnkStruct_02162628::func_ov054_021623a0() {
     }
 }
 
-BOOL func_ov054_0216236c(void) {
+BOOL LoadSFlagNsbmdAndNsbca(void) {
     func_02009c64(0x5c5, 0);
     func_02009c64(0x5c4, 0);
     return 1;

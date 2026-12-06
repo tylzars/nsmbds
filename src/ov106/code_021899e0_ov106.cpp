@@ -6,11 +6,11 @@
 #include "ov010/code_020f51f0.h"
 #include "ov106/unk_types.h"
 
-void func_ov106_02189b10(void) {
+void LoadNLiftLineNsbtx(void) {
     func_02009c64(0x597, 0);
 }
 
-BOOL UnkStruct_ov106_021899e0::func_ov106_02189ae0() {
+BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTex() {
     return mUnk_00.func_02018bc8(func_02009cb4(0x597)) != 0;
 }
 

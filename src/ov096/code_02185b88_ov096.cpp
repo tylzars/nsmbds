@@ -18,7 +18,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, func_ov096_02186bc8};
+Unk0204c9a4W data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
 
 UnkStruct_02185d68::UnkStruct_02185d68() {}
 
@@ -26,7 +26,7 @@ UnkStruct_0201325c *func_ov096_02186bf8(void) {
     return new Kuruma4();
 }
 
-BOOL func_ov096_02186bc8(void) {
+BOOL LoadKuruma4FilesAndResetNextZIndex(void) {
     func_02009c64(0x587, 0);
     LoadFileById(0x588);
     return ResetNextZIndex();

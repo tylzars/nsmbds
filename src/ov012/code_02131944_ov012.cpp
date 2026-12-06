@@ -17,7 +17,7 @@ UnkStruct_0201325c *func_ov012_02131e78(void) {
     return new SFlag();
 }
 
-BOOL func_ov012_02131e44(void) {
+BOOL LoadSFlagFiles(void) {
     func_02009c64(0x5c5, 0);
     func_02009c64(0x5c4, 0);
     return 1;
@@ -129,4 +129,4 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
 
 s32 data_ov012_02132548;
 
-Unk0204c9a4W data_ov012_02132494 = {{func_ov012_02131e78, 0xec, 0xc7}, func_ov012_02131e44};
+Unk0204c9a4W data_ov012_02132494 = {{func_ov012_02131e78, 0xec, 0xc7}, LoadSFlagFiles};

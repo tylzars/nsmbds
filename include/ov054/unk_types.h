@@ -1160,7 +1160,7 @@ public:
     void func_ov054_02160450();
     void func_ov054_02160548();
     s32 func_ov054_021605d4(s32 a, s32 b);
-    BOOL func_ov054_02160624();
+    BOOL TryLocateRopeTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ s32 mUnk_08;
@@ -1241,7 +1241,7 @@ public:
     void func_ov054_021618b4(s32 a);
     void func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02185938 *b, UnkStruct_02185938 *c);
     void func_ov054_02161f04();
-    BOOL func_ov054_02161f5c();
+    BOOL TryLocateWTutaTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TexParams mUnk_08;

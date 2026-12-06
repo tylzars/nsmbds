@@ -36,7 +36,7 @@ public:
     void func_ov116_0218c89c(s32 a, s32 b);
     void func_ov116_0218c960(s32 a, s32 b);
     void func_ov116_0218ca24(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
-    BOOL func_ov116_0218cb44();
+    BOOL TryLocateIYukiYukaTex();
 
     /* 08 */ TexParams mUnk_08;
     /* 10 */ TexParams mUnk_10;

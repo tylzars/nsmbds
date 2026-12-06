@@ -4,5 +4,5 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov058_02172b18(void);
+BOOL LoadTogepukuFiles(void);
 UnkStruct_0201325c *func_ov058_02173184(void);

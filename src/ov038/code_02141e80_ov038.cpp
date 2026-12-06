@@ -191,7 +191,7 @@ BOOL Crow::func_ov038_02142414() {
 
 const s32 data_ov038_021432d0[2] = {0x2000, -0x2000};
 
-BOOL func_ov038_021423e0(void) {
+BOOL LoadCrowFiles(void) {
     func_02009c64(0x4ed, 0);
     func_02009c64(0x4ec, 0);
     return TRUE;
@@ -264,7 +264,7 @@ void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
 const s16 data_ov038_02143308[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x190, 0x182};
 const Unk020a47a0 data_ov038_02143318 = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov038_02143368 = {{func_ov038_02142e10, 0x94, 0xac}, func_ov038_021423e0};
+Unk0204c9a4W data_ov038_02143368 = {{func_ov038_02142e10, 0x94, 0xac}, LoadCrowFiles};
 
 void Crow::ReactToStomp() {
     mUnk_2bd = mUnk_3ee;

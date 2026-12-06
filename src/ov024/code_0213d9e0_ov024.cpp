@@ -17,7 +17,7 @@ UnkStruct_0201325c *func_ov024_0213e398(void) {
     return new UnkStruct_0213f80c;
 }
 
-BOOL func_ov024_0213e364(void) {
+BOOL LoadDossunFiles(void) {
     func_02009c64(0x4f2, 0);
     func_02009c64(0x4f3, 0);
     return TRUE;
@@ -300,12 +300,12 @@ const Unk0216c014 data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
 const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
 Unk0213f6f0Fn data_ov024_0213fa90;
 Unk0213f6f0Fn data_ov024_0213fab8;
-Unk0204c9a4W data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, func_ov024_0213e364};
+Unk0204c9a4W data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, LoadDossunFiles};
 const Unk0216c014 data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
 const Unk020a47a0 data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
 const Unk0216c014 data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
-Unk0204c9a4W data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, func_ov024_0213e364};
+Unk0204c9a4W data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, LoadDossunFiles};
 Unk0213f6f0Fn data_ov024_0213fa98;
 
 static inline Unk0213f6f0Fn func_ov024_0213e04c_inline() {

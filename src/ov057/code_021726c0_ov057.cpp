@@ -4,11 +4,11 @@
 #include "ov010/code_020d9fe4.h"
 #include "registers.h"
 
-void func_ov057_021727e0(void) {
+void LoadWPileNsbtx(void) {
     func_02009c64(0x5fe, 0);
 }
 
-BOOL UnkStruct_ov057_021726c0::func_ov057_021727b0() {
+BOOL UnkStruct_ov057_021726c0::TryLocateWPileTex() {
     return mUnk_00.func_02018bc8(func_02009cb4(0x5fe)) != 0;
 }
 

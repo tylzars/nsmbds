@@ -27,15 +27,15 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static const s32 data_ov106_unused[2] = {0, 0};
 
-Unk0204c9a4W data_ov106_0218ad60 = {{func_ov106_0218ac64, 0xac, 0xd3}, func_ov106_0218ac38};
+Unk0204c9a4W data_ov106_0218ad60 = {{func_ov106_0218ac64, 0xac, 0xd3}, LoadSPulleyFilesAndResetNextZIndex};
 
 UnkStruct_0201325c *func_ov106_0218ac64(void) {
     return new SPulley();
 }
 
-BOOL func_ov106_0218ac38(void) {
+BOOL LoadSPulleyFilesAndResetNextZIndex(void) {
     func_02009c64(0x5ca, 0);
-    func_ov106_02189b10();
+    LoadNLiftLineNsbtx();
     func_ov010_020e9a54();
     return ResetNextZIndex();
 }
@@ -44,7 +44,7 @@ s32 SPulley::TryCreateModelsOrLocateTex() {
     if (mSPulleyNsbmd.func_02019948(func_02009cb4(0x5ca), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.func_ov106_02189ae0();
+    return mUnk_484.TryLocateNLiftLineTex();
 }
 
 void SPulley::func_ov106_0218aad8() {

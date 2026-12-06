@@ -20,8 +20,8 @@ _ZN11NetNokonoko19func_ov034_02142c54Ei kind:function(arm,size=0x1cc) addr:0x021
 _ZN11NetNokonoko18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02142e20
 _ZN11NetNokonoko14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x02142e5c
 _ZN11NetNokonoko26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02142f50
-_Z19func_ov034_02142fa8v kind:function(arm,size=0x28) addr:0x02142fa8
-_Z19func_ov034_02142fd0v kind:function(arm,size=0x68) addr:0x02142fd0
+_Z20LoadNetNokonokoFilesv kind:function(arm,size=0x28) addr:0x02142fa8
+_Z34LoadNetNokonokoNsbmdAndTexPlttBasev kind:function(arm,size=0x68) addr:0x02142fd0
 _Z19func_ov034_02143038v kind:function(arm,size=0x38) addr:0x02143038
 _ZN6BattanD1Ev kind:function(arm,size=0x20) addr:0x02143070 weak
 _ZN6BattanD0Ev kind:function(arm,size=0x28) addr:0x02143090 weak
@@ -54,7 +54,7 @@ _ZN6Battan19func_ov034_02144c08Ei kind:function(arm,size=0x164) addr:0x02144c08
 _ZN6Battan19func_ov034_02144d6cEv kind:function(arm,size=0xa8) addr:0x02144d6c
 _ZN6Battan27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02144e14
 _ZN6Battan14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02144e5c
-_Z19func_ov034_02144ee8v kind:function(arm,size=0x34) addr:0x02144ee8
+_Z15LoadBattanFilesv kind:function(arm,size=0x34) addr:0x02144ee8
 _Z19func_ov034_02144f1cv kind:function(arm,size=0x30) addr:0x02144f1c
 data_ov034_02144f4c kind:data(any) addr:0x02144f4c
 data_ov034_02144f50 kind:data(any) addr:0x02144f50
@@ -98,7 +98,7 @@ data_ov034_02145200 kind:data(any) addr:0x02145200
 @3506 kind:data(any) addr:0x02145378 local
 @3494 kind:data(any) addr:0x02145380 local
 data_ov034_02145388 kind:data(any) addr:0x02145388
-data_ov034_021454c0 kind:bss(size=0x2) addr:0x021454c0
+gNetNokonokoTexPlttBase kind:bss(size=0x2) addr:0x021454c0
 data_ov034_021454c4 kind:bss addr:0x021454c4
 data_ov034_021454cc kind:bss addr:0x021454cc
 data_ov034_021454d4 kind:bss addr:0x021454d4

@@ -4,5 +4,5 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov088_0217f354(void);
+BOOL LoadAJikuFilesAndResetNextZIndex(void);
 UnkStruct_0201325c *func_ov088_0217f384(void);

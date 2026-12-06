@@ -10,7 +10,7 @@ _ZN9BombMenbo19ReactToEnemyContactEv kind:function(arm,size=0x7c) addr:0x0214228
 _ZN9BombMenbo17ReactToProjectileEv kind:function(arm,size=0xa8) addr:0x02142304
 _ZN9BombMenbo12ReactToStompEv kind:function(arm,size=0x74) addr:0x021423ac
 _ZN9BombMenbo24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0xa4) addr:0x02142420
-_Z19func_ov035_021424c4v kind:function(arm,size=0x38) addr:0x021424c4
+_Z18LoadBombMenboFilesv kind:function(arm,size=0x38) addr:0x021424c4
 _ZN9BombMenbo19func_ov035_021424fcEPiS0_ kind:function(arm,size=0x6c) addr:0x021424fc
 _ZN9BombMenbo19func_ov035_02142568Ev kind:function(arm,size=0x250) addr:0x02142568
 _ZN9BombMenbo19func_ov035_021427b8Ev kind:function(arm,size=0x18c) addr:0x021427b8
@@ -44,7 +44,7 @@ _ZN7Bakudan12ReactToStompEv kind:function(arm,size=0x20) addr:0x02143840
 _ZN7Bakudan24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x78) addr:0x02143860
 _ZN7Bakudan19ResolveEnemyContactEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x4) addr:0x021438d8
 _ZN7Bakudan26TryCreateModelsOrLocateTexEv kind:function(arm,size=0xa0) addr:0x021438dc
-_Z19func_ov035_0214397cv kind:function(arm,size=0x40) addr:0x0214397c
+_Z16LoadBakudanFilesv kind:function(arm,size=0x40) addr:0x0214397c
 _Z19func_ov035_021439bcv kind:function(arm,size=0x44) addr:0x021439bc
 data_ov035_02143a00 kind:data(any) addr:0x02143a00
 data_ov035_02143a08 kind:data(any) addr:0x02143a08

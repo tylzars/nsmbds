@@ -113,7 +113,7 @@ const Unk0216c014 data_ov026_0213d788 = {0, 0, 0};
 const Unk0216c014 data_ov026_0213d794 = {0, 0x6000, 0x6000};
 const Unk020a47a0 data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov026_0213d878 = {{func_ov026_0213d72c, 0x95, 0xad}, func_ov026_0213ca30};
+Unk0204c9a4W data_ov026_0213d878 = {{func_ov026_0213d72c, 0x95, 0xad}, LoadHanabiFiles};
 
 UnkStruct_0201325c *func_ov026_0213d72c(void) {
     return new UnkStruct_0213d88c;
@@ -382,7 +382,7 @@ BOOL UnkStruct_0213d88c::func_ov026_0213ca74() {
     return TRUE;
 }
 
-BOOL func_ov026_0213ca30(void) {
+BOOL LoadHanabiFiles(void) {
     func_02009c64(0x516, 0);
     func_02009c64(0x515, 0);
     func_02009c64(0x517, 0);

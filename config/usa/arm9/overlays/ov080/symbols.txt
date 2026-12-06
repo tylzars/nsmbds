@@ -4,7 +4,7 @@ _ZN8Gasagoso8func_v67Ev kind:function(arm,size=0x30) addr:0x02179ab0
 _ZN8Gasagoso18AdvanceNormalStateEv kind:function(arm,size=0x114) addr:0x02179ae0
 _ZN8Gasagoso15TryInitOnCreateEv kind:function(arm,size=0x3ec) addr:0x02179bf4
 _ZN8Gasagoso19func_ov080_02179fe0EPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x02179fe0
-_Z19func_ov080_0217a008P8NNSG3dRS kind:function(arm,size=0x60) addr:0x0217a008
+_Z26WriteGasagosoNodeRotationXP8NNSG3dRS kind:function(arm,size=0x60) addr:0x0217a008
 _ZN8Gasagoso19func_ov080_0217a068EPv kind:function(arm,size=0x8) addr:0x0217a068
 _ZN8Gasagoso26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x0217a070
 _ZN8Gasagoso30AdvanceSoundStartedFlightStateEv kind:function(arm,size=0xa8) addr:0x0217a0c8
@@ -40,7 +40,7 @@ _ZN8Gasagoso12ReactToStompEv kind:function(arm,size=0x98) addr:0x0217b4dc
 _ZN8Gasagoso24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x204) addr:0x0217b574
 _ZN8Gasagoso27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217b778
 _ZN8Gasagoso14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217b7c0
-_Z19func_ov080_0217b84cv kind:function(arm,size=0x34) addr:0x0217b84c
+_Z17LoadGasagosoFilesv kind:function(arm,size=0x34) addr:0x0217b84c
 _Z19func_ov080_0217b880v kind:function(arm,size=0x98) addr:0x0217b880
 _ZN18UnkStruct_0217b918D1Ev kind:function(arm,size=0x60) addr:0x0217b918 weak
 _ZN18UnkStruct_0217b918D0Ev kind:function(arm,size=0x68) addr:0x0217b978 weak
@@ -75,7 +75,7 @@ _ZN9Gamaguchi24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986
 _ZN9Gamaguchi19func_ov080_0217d0dcEv kind:function(arm,size=0x58) addr:0x0217d0dc
 _ZN9Gamaguchi27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217d134
 _ZN9Gamaguchi14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217d17c
-_Z19func_ov080_0217d208v kind:function(arm,size=0x34) addr:0x0217d208
+_Z18LoadGamaguchiFilesv kind:function(arm,size=0x34) addr:0x0217d208
 _Z19func_ov080_0217d23cv kind:function(arm,size=0x30) addr:0x0217d23c
 data_ov080_0217d26c kind:data(any) addr:0x0217d26c
 data_ov080_0217d274 kind:data(any) addr:0x0217d274

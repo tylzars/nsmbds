@@ -35,11 +35,11 @@ UnkStruct_0201325c *func_ov017_02133000(void) {
     return new ThunderJugem();
 }
 
-BOOL func_ov017_02132fc4(void) {
+BOOL LoadThunderJugemFiles(void) {
     func_02009c64(0x5e5, 0);
     func_02009c64(0x5e4, 0);
     LoadTogezoPaipoAndShellFiles();
-    func_ov040_021462c8();
+    LoadKoopaKeyNsbmd();
     return 1;
 }
 
@@ -1598,7 +1598,7 @@ static inline Unk0212f900Fn func_ov017_02131008_inline() {
     return &ThunderJugem::func_ov017_02131008;
 }
 
-Unk0204c9a4W data_ov017_02133bd0 = {{func_ov017_02133000, 0x81, 0x93}, func_ov017_02132fc4};
+Unk0204c9a4W data_ov017_02133bd0 = {{func_ov017_02133000, 0x81, 0x93}, LoadThunderJugemFiles};
 const s32 data_ov017_021338e4[2] = {0x5000, -0x5000};
 static inline Unk0212f900Fn func_ov017_0213093c_inline() {
     return &ThunderJugem::func_ov017_0213093c;

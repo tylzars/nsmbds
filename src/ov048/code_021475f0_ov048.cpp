@@ -15,7 +15,7 @@ UnkStruct_0201325c *func_ov048_02147c20(void) {
     return new UnkStruct_02148934();
 }
 
-BOOL func_ov048_02147bfc(void) {
+BOOL LoadBalanceANsbmd(void) {
     func_02009c64(0x4b2, 0);
     return 1;
 }
@@ -146,4 +146,4 @@ s32 UnkStruct_02148934::Release() {
     return 1;
 }
 
-Unk0204c9a4W data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, func_ov048_02147bfc};
+Unk0204c9a4W data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, LoadBalanceANsbmd};

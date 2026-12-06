@@ -32,7 +32,7 @@ UnkStruct_0201325c *func_ov024_0213d7bc(void) {
     return new UnkStruct_0213f58c;
 }
 
-BOOL func_ov024_0213d768(void) {
+BOOL LoadKaronFiles(void) {
     func_02009c64(0x568, 0);
     func_02009c64(0x56a, 0);
     func_02009c64(0x567, 0);
@@ -665,7 +665,7 @@ s32 Karon::TryPassExecuteGate() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov024_0213f450 = {{func_ov024_0213d84c, 0x37, 0x45}, func_ov024_0213d768};
+Unk0204c9a4W data_ov024_0213f450 = {{func_ov024_0213d84c, 0x37, 0x45}, LoadKaronFiles};
 
 const s32 data_ov024_0213f0e4[2] = {0x4000, -0x4000};
 
@@ -694,7 +694,7 @@ const Unk0216c014 data_ov024_0213f138 = {0, 0x2000, 0x3000};
 
 Unk0213f470Fn data_ov024_0213fa70 = &Karon::func_ov024_0213cea4;
 
-Unk0204c9a4W data_ov024_0213f45c = {{func_ov024_0213d7bc, 0x38, 0x46}, func_ov024_0213d768};
+Unk0204c9a4W data_ov024_0213f45c = {{func_ov024_0213d7bc, 0x38, 0x46}, LoadKaronFiles};
 
 Unk0213f470Fn data_ov024_0213fa78 = &Karon::func_ov024_0213cb80;
 

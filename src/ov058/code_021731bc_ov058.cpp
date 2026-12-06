@@ -12,7 +12,7 @@ UnkStruct_0201325c *func_ov058_02173600(void) {
 }
 
 BOOL func_ov058_021735e8(void) {
-    func_ov058_02172b18();
+    LoadTogepukuFiles();
     return TRUE;
 }
 

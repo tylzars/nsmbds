@@ -11,7 +11,7 @@ class WavePlatform;
 
 class UnkStruct_ov106_021899e0 {
 public:
-    BOOL func_ov106_02189ae0();
+    BOOL TryLocateNLiftLineTex();
     void func_ov106_021899e0(UnkStruct_02039208 *a, s32 b, s32 c);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;

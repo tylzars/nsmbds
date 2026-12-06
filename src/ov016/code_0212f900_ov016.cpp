@@ -67,7 +67,7 @@ BOOL func_ov016_021335d0() {
     func_02009c64(0x550, 0);
     func_02009c64(0x54f, 0);
     func_02009c64(0x5d0, 0);
-    func_ov040_021462c8();
+    LoadKoopaKeyNsbmd();
     return 1;
 }
 

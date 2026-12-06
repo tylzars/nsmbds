@@ -4,5 +4,5 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov082_0217b0bc(void);
+BOOL LoadGabonFilesAndIYukidamaNsbmd(void);
 UnkStruct_0201325c *func_ov082_0217b7ec(void);

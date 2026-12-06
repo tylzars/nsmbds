@@ -10,7 +10,7 @@ _ZN4Crow24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 ki
 _ZN4Crow18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x02142244
 _ZN4Crow15TryInitOnCreateEv kind:function(arm,size=0x124) addr:0x02142264
 _ZN4Crow26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02142388
-_Z19func_ov038_021423e0v kind:function(arm,size=0x34) addr:0x021423e0
+_Z13LoadCrowFilesv kind:function(arm,size=0x34) addr:0x021423e0
 _ZN4Crow19func_ov038_02142414Ev kind:function(arm,size=0x1a0) addr:0x02142414
 _ZN4Crow19func_ov038_021425b4Ev kind:function(arm,size=0x158) addr:0x021425b4
 _ZN4Crow19func_ov038_0214270cEv kind:function(arm,size=0x2c0) addr:0x0214270c

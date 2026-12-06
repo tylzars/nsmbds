@@ -373,7 +373,7 @@ BOOL func_ov008_020e1fd4(void) {
     return 0;
 }
 
-BOOL func_ov008_020e1f88(void) {
+BOOL LoadEndKpFiles(void) {
     Unk02022cb4 *v1 = func_02009c64(0x431, 0);
     BOOL v2 = func_02009c64(0x430, 0) != 0;
     if (v1 != 0 && v2 != 0) {
@@ -393,7 +393,7 @@ BOOL func_ov008_020e1f38(void) {
 
 BOOL func_ov008_020e1ef0(void) {
     BOOL v1 = func_ov008_020e1fd4();
-    BOOL v2 = func_ov008_020e1f88();
+    BOOL v2 = LoadEndKpFiles();
     BOOL v3 = func_ov008_020e1f38();
     if (v1 != 0 && v2 != 0 && v3 != 0) {
         return 1;

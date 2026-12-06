@@ -247,7 +247,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b100() {
     return TRUE;
 }
 
-BOOL func_ov082_0217b0bc(void) {
+BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
     func_02009c64(0x506, 0);
     func_02009c64(0x505, 0);
     func_02009c64(0x55c, 0);
@@ -452,7 +452,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217a6ac() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov082_0217baa8 = {{func_ov082_0217b7ec, 0x9b, 0xb4}, func_ov082_0217b0bc};
+Unk0204c9a4W data_ov082_0217baa8 = {{func_ov082_0217b7ec, 0x9b, 0xb4}, LoadGabonFilesAndIYukidamaNsbmd};
 const s16 data_ov082_0217b8a4[2] = {0x4000, -0x4000};
 const s32 data_ov082_0217b8b8[2] = {0x2000, -0x2000};
 const s32 data_ov082_0217b8b0[2] = {-0x480, 0x480};

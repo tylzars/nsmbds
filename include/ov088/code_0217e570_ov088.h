@@ -4,5 +4,5 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov088_0217e690(void);
+BOOL LoadSwingNsbmd(void);
 UnkStruct_0201325c *func_ov088_0217e9e4(void);

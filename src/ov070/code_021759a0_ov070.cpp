@@ -25,7 +25,7 @@ UnkStruct_0201325c *func_ov070_02175dc0(void) {
 }
 
 BOOL func_ov070_02175db4(void) {
-    return func_ov070_02176e7c();
+    return LoadKeronpaAndKeronpaBodyFiles();
 }
 
 BOOL UnkStruct_0217749c::SetCurrentFunc(Unk0217749cFn newFunc, s32 b) {

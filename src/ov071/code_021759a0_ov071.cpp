@@ -46,7 +46,7 @@ const s32 data_ov071_02179230[] = {0xa00, -0xa00, 0x1400, -0x1400, 0xc00, -0xc00
 const s32 data_ov071_02179258[] = {0x20, -0x20, 0x80, -0x80, 0x40, -0x40, 0x100, -0x100, 0x20, -0x20};
 
 Unk0204c9a4W data_ov071_02179378 = {{func_ov071_0217752c, 0x29, 0x37}, func_ov071_02177468};
-Unk0204c9a4W data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, func_ov071_02177484};
+Unk0204c9a4W data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, LoadBalloonTeresaFiles};
 
 UnkStruct_0201325c *func_ov071_0217752c(void) {
     return new UnkStruct_02179398;
@@ -56,7 +56,7 @@ UnkStruct_0201325c *func_ov071_021774c8(void) {
     return new UnkStruct_021794b4;
 }
 
-BOOL func_ov071_02177484(void) {
+BOOL LoadBalloonTeresaFiles(void) {
     func_02009c64(0x4b4, 0);
     func_02009c64(0x4b3, 0);
     func_02009c64(0x4b5, 0);

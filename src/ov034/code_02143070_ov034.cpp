@@ -26,7 +26,7 @@ Battan *func_ov034_02144f1c(void) {
     return new Battan;
 }
 
-BOOL func_ov034_02144ee8(void) {
+BOOL LoadBattanFiles(void) {
     func_02009c64(0x4bc, 0);
     func_02009c64(0x4bb, 0);
     return TRUE;
@@ -870,4 +870,4 @@ const Unk0216c014 data_ov034_02144fd4 = {0, 0x10000, 0x18000};
 const Unk020a47a0 data_ov034_02144fe0 = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, func_ov000_02099fb4};
 
 Unk0204c9a4W data_ov034_02145388 = {{(UnkStruct_0201325c * (*) (void) ) func_ov034_02144f1c, 0x49, 0x55},
-                                    func_ov034_02144ee8};
+                                    LoadBattanFiles};

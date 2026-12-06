@@ -68,20 +68,20 @@ const Unk0216c014 data_ov071_021792bc = {0, 0, 0x10000};
 const Unk0216c014 data_ov071_021792c8 = {0, 0x8000, 0x8000};
 const Unk020a47a0 data_ov071_021792d4 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov071_02179880 = {{func_ov071_021790e4, 0x7f, 0xb8}, func_ov071_0217905c};
+Unk0204c9a4W data_ov071_02179880 = {{func_ov071_021790e4, 0x7f, 0xb8}, LoadKabochanFilesAndTexPlttBase};
 
 UnkStruct_0201325c *func_ov071_021790e4(void) {
     return new Kabochan;
 }
 
-BOOL func_ov071_0217905c(void) {
+BOOL LoadKabochanFilesAndTexPlttBase(void) {
     void *v1 = func_02009c64(0x565, 0);
     if (v1 != 0) {
         NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
         NNSG3dResMdl *v3 = OFFSET_PTR(NNSG3dResMdl, v2, *(u32 *) ((u8 *) v2 + v2->mDict.mOfsEntry + 12));
         Unk020207f4A *v4 = OFFSET_PTR(Unk020207f4A, v3, v3->mOfsMat);
         Unk020207f4B *v5 = OFFSET_PTR(Unk020207f4B, v4, *(u32 *) ((u8 *) v4 + v4->mUnk_04.mOfsEntry + 8));
-        data_ov071_021799b8 = v5->mUnk_1c;
+        gKabochanTexPlttBase = v5->mUnk_1c;
     }
     func_02009c64(0x564, 0);
     func_02009c64(0x566, 0);
@@ -308,7 +308,7 @@ s32 Kabochan::TryInitOnCreate() {
 void UnkStruct_020194e0::func_ov071_02178678(u32 b, s32 c) {
     NNSG3dResMatData *v1 = func_0201980c(b);
     u16 v2 = data_ov071_021792a4[c];
-    v1->mTexPlttBase = v2 + data_ov071_021799b8;
+    v1->mTexPlttBase = v2 + gKabochanTexPlttBase;
 }
 
 BOOL Kabochan::func_ov071_02178630() {
@@ -381,4 +381,4 @@ s32 Kabochan::Release() {
 
 inline Kabochan::~Kabochan() {}
 
-u16 data_ov071_021799b8;
+u16 gKabochanTexPlttBase;

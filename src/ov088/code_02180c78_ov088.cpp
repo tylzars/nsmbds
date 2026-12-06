@@ -56,11 +56,11 @@ void Unk0218258cA::func_ov088_02180d2c() {
     reg_G3_END_VTXS = 0;
 }
 
-void func_ov088_02180d14(void) {
+void LoadObjLiftBlockNsbtx(void) {
     func_02009c64(0x5aa, 0);
 }
 
-BOOL UnkStruct_02018b68::func_ov088_02180ce4() {
+BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTex() {
     return func_02018bc8(func_02009cb4(0x5aa)) != 0;
 }
 

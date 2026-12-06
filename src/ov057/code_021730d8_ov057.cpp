@@ -70,7 +70,7 @@ static inline void func_ov057_021735a0_inline(WanwanChain *p, s32 i, const UnkSt
     q->mUnk_08 = v.y;
 }
 
-BOOL func_ov057_02173a74(void) {
+BOOL LoadWanwanChainNsbmd(void) {
     func_02009c64(0x60f, 0);
     return TRUE;
 }

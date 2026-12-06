@@ -27,7 +27,7 @@ UnkStruct_0201325c *func_ov080_0217d23c() {
     return new Gamaguchi();
 }
 
-BOOL func_ov080_0217d208() {
+BOOL LoadGamaguchiFiles() {
     func_02009c64(0x508, 0);
     func_02009c64(0x507, 0);
     return TRUE;
@@ -492,4 +492,4 @@ const Unk0216c014 data_ov080_0217d31c = {0, 0xc000, 0x8000};
 const Unk0216c014 data_ov080_0217d328 = {0, 0, 0};
 const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
 const Unk020a47a0 data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov080_0217d968 = {{func_ov080_0217d23c, 0x76, 0x88}, func_ov080_0217d208};
+Unk0204c9a4W data_ov080_0217d968 = {{func_ov080_0217d23c, 0x76, 0x88}, LoadGamaguchiFiles};

@@ -26,7 +26,7 @@ s32 data_ov047_021482ac[4] = {0xa00, 0x1000, 0x1200, 0x1800};
 Unk0201bc50A data_ov047_021482bc[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
                                        {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
 
-Unk0204c9a4W data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, func_ov047_02147454};
+Unk0204c9a4W data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, LoadDossyFiles};
 
 UnkStruct_0201325c *func_ov047_02148114(void) {
     return new Dossy();
@@ -308,7 +308,7 @@ void Dossy::func_ov047_02147488() {
     }
 }
 
-BOOL func_ov047_02147454(void) {
+BOOL LoadDossyFiles(void) {
     func_02009c64(0x4f5, 0);
     func_02009c64(0x4f4, 0);
     return 1;

@@ -110,18 +110,18 @@ const u8 data_ov018_02132418[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}, 
                                       {1, 3, 0, 2}, {2, 1, 0, 3}, {0, 2, 3, 1}, {3, 0, 1, 2}};
 const s32 data_ov018_02132438[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 0, 5, 0xa, 0xf, 0x14, 0x32};
 
-Unk0204c9a4W data_ov018_021324f8 = {{func_ov018_02132344, 0x87, 0x99}, Bosspuku::func_ov018_021322fc};
+Unk0204c9a4W data_ov018_021324f8 = {{func_ov018_02132344, 0x87, 0x99}, Bosspuku::LoadBosspukuFiles};
 
 UnkStruct_0201325c *func_ov018_02132344(void) {
     return new Bosspuku();
 }
 
-BOOL Bosspuku::func_ov018_021322fc() {
+BOOL Bosspuku::LoadBosspukuFiles() {
     func_02009c64(0x4df, 0);
     func_02009c64(0x4de, 0);
     func_02009c64(0x4e0, 0);
-    func_ov050_0214822c();
-    func_ov040_021462c8();
+    LoadPukupukuFiles();
+    LoadKoopaKeyNsbmd();
     return 1;
 }
 

@@ -42,7 +42,7 @@ UnkStruct_0201325c *func_ov080_0217b880() {
     return new Gasagoso();
 }
 
-BOOL func_ov080_0217b84c() {
+BOOL LoadGasagosoFiles() {
     func_02009c64(0x50a, 0);
     func_02009c64(0x509, 0);
     return TRUE;
@@ -779,7 +779,7 @@ void Gasagoso::func_ov080_0217a068(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-void func_ov080_0217a008(NNSG3dRS *a) {
+void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
     if (a->mC[1] != 1) {
         return;
     }
@@ -826,7 +826,7 @@ s32 Gasagoso::TryInitOnCreate() {
             mUnk_5fe = 1;
         }
     }
-    func_ov080_02179fe0((NNSG3dSbcCallBackFunc) func_ov080_0217a008);
+    func_ov080_02179fe0((NNSG3dSbcCallBackFunc) WriteGasagosoNodeRotationX);
     func_ov080_0217a068(this);
     mScale.x = 0x2000;
     mScale.y = 0x2000;
@@ -932,4 +932,4 @@ void Gasagoso::func_v67() {
 const Unk0216c014 data_ov080_0217d29c = {0, 0, 0};
 const Unk0216c014 data_ov080_0217d2a8 = {0, 0x10000, 0x7000};
 const Unk020a47a0 data_ov080_0217d2b4 = {0, 0x1000, 0x6000, 0x7000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov080_0217d6e0 = {{func_ov080_0217b880, 0x75, 0x87}, func_ov080_0217b84c};
+Unk0204c9a4W data_ov080_0217d6e0 = {{func_ov080_0217b880, 0x75, 0x87}, LoadGasagosoFiles};

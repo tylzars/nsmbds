@@ -6,4 +6,4 @@ class UnkStruct_0201325c;
 
 BOOL func_ov070_02175db4(void);
 UnkStruct_0201325c *func_ov070_02175dc0(void);
-BOOL func_ov070_02176e7c(void);
+BOOL LoadKeronpaAndKeronpaBodyFiles(void);

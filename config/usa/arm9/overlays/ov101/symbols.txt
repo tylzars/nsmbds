@@ -42,7 +42,7 @@ _ZN7ITekkyu26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02
 _ZN7ITekkyuD0Ev kind:function(arm,size=0x90) addr:0x02187068
 _ZN7ITekkyuD1Ev kind:function(arm,size=0x88) addr:0x021870f8
 _ZN7ITekkyuC1Ev kind:function(arm,size=0x9c) addr:0x02187180
-_Z19func_ov101_0218721cv kind:function(arm,size=0x34) addr:0x0218721c
+_Z16LoadITekkyuFilesv kind:function(arm,size=0x34) addr:0x0218721c
 _Z19func_ov101_02187250v kind:function(arm,size=0x2c) addr:0x02187250
 data_ov101_0218727c kind:data(any) addr:0x0218727c
 data_ov101_02187284 kind:data(any) addr:0x02187284

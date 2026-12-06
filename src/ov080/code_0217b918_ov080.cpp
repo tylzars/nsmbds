@@ -25,7 +25,7 @@ UnkStruct_0201325c *func_ov080_0217bfb4() {
 }
 
 BOOL func_ov080_0217bf9c() {
-    func_ov080_0217b84c();
+    LoadGasagosoFiles();
     return TRUE;
 }
 

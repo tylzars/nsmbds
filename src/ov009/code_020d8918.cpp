@@ -13,7 +13,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov009_020db04c = {{func_ov009_020d8c1c, 0x137, 0x12e}, func_ov009_020d8978};
+Unk0204c9a4W data_ov009_020db04c = {{func_ov009_020d8c1c, 0x137, 0x12e}, LoadSLogoNsbmd};
 
 Unk020d8918Fn data_ov009_020dc188[3] = {
     &SLogo::func_ov009_020d8a40,
@@ -103,7 +103,7 @@ void SLogo::SetState(s32 a) {
     mStateHandler = data_ov009_020dc188[a];
 }
 
-BOOL func_ov009_020d8978(void) {
+BOOL LoadSLogoNsbmd(void) {
     func_02009c64(0x5c9, 0);
     return TRUE;
 }

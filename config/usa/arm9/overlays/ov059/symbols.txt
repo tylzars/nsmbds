@@ -37,7 +37,7 @@ _ZN10ObjBellows19func_ov059_02173f28Ev kind:function(arm,size=0x7c) addr:0x02173
 _ZN10ObjBellows18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02173fa4
 _ZN10ObjBellows14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02173fe0
 _ZN10ObjBellows26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x34) addr:0x021740c4
-_Z19func_ov059_021740f8v kind:function(arm,size=0x20) addr:0x021740f8
+_Z19LoadObjBellowsNsbmdv kind:function(arm,size=0x20) addr:0x021740f8
 _Z19func_ov059_02174118v kind:function(arm,size=0x48) addr:0x02174118
 _ZN7ObjCorkD1Ev kind:function(arm,size=0x78) addr:0x02174160 weak
 _ZN7ObjCorkD0Ev kind:function(arm,size=0x80) addr:0x021741d8 weak
@@ -50,7 +50,7 @@ _ZN7ObjCork19func_ov059_02174514Ei kind:function(arm,size=0x1c) addr:0x02174514
 _ZN7ObjCork18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02174530
 _ZN7ObjCork14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02174564
 _ZN7ObjCork26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02174638
-_Z19func_ov059_02174670v kind:function(arm,size=0x24) addr:0x02174670
+_Z16LoadObjCorkNsbmdv kind:function(arm,size=0x24) addr:0x02174670
 _Z19func_ov059_02174694v kind:function(arm,size=0x44) addr:0x02174694
 @4419 kind:data(any) addr:0x021746e0 local
 @4574 kind:data(any) addr:0x021746e8 local

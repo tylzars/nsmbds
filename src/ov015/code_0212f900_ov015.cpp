@@ -275,7 +275,7 @@ s32 BossPackun::Release() {
 BOOL BossPackun::LoadBossPackunFiles() {
     func_02009c14(0x4dd, 0);
     func_02009c64(0x4dc, 0);
-    func_ov040_021462c8();
+    LoadKoopaKeyNsbmd();
     return 1;
 }
 

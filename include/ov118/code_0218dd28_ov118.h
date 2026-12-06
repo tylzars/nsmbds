@@ -10,7 +10,7 @@ class UnkStruct_02039208;
 #pragma once
 
 void ApplyNodeAngles(NNSG3dRS *a);
-BOOL func_ov118_0218e264(void);
+BOOL LoadWTurntableNsbmd(void);
 UnkStruct_0201325c *func_ov118_0218ecbc(void);
 void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391e8 *controlPoints,
                      UnkStruct_020391e8 *controlPointsEnd, UnkStruct_020391e8 *curvePoints);

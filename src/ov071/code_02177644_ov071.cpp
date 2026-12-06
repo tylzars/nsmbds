@@ -22,13 +22,13 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov071_021795d0 = {{func_ov071_02177c84, 0x98, 0xb0}, func_ov071_02177c54};
+Unk0204c9a4W data_ov071_021795d0 = {{func_ov071_02177c84, 0x98, 0xb0}, LoadFingerFiles};
 
 UnkStruct_0201325c *func_ov071_02177c84(void) {
     return new Finger;
 }
 
-BOOL func_ov071_02177c54(void) {
+BOOL LoadFingerFiles(void) {
     func_02009c64(0x501, 0);
     func_02009c64(0x500, 0);
     return TRUE;

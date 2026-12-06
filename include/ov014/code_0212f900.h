@@ -65,7 +65,7 @@ public:
     void func_ov014_02132c04();
     void func_ov014_021329ec(UnkStruct_021284e8 *a, s32 b);
     void UpdateScalePulse();
-    static BOOL func_ov014_02132e4c();
+    static BOOL LoadKuriboFiles();
 
     /* 4bc */ UnkStruct_02018c3c mKuriboNsbtp;
     /* 4e8 */ UnkStruct_020a4820 mUnk_4e8;
@@ -154,7 +154,7 @@ extern const Unk020a47a0 data_ov014_02132fb8;
 extern const Unk0216c014 data_ov014_02132f84;
 extern const Unk0216c014 data_ov014_02132f74;
 
-s32 func_ov040_021462c8(void);
+s32 LoadKoopaKeyNsbmd(void);
 UnkStruct_0201325c *func_ov014_02132e94(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void RequestEdgeZoom(s32 a);

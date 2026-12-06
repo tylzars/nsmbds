@@ -10,13 +10,13 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov059_02174868 = {{func_ov059_02174118, 0xcb, 0xfa}, func_ov059_021740f8};
+Unk0204c9a4W data_ov059_02174868 = {{func_ov059_02174118, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 
 UnkStruct_0201325c *func_ov059_02174118(void) {
     return new ObjBellows;
 }
 
-BOOL func_ov059_021740f8(void) {
+BOOL LoadObjBellowsNsbmd(void) {
     func_02009c64(0x5a0, 0);
     return TRUE;
 }

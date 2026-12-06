@@ -261,7 +261,7 @@ extern const Unk0216c014 data_ov019_02137170;
 extern const u8 data_ov019_0213703c[];
 extern const s32 data_ov019_0213706c[];
 
-BOOL func_ov040_021462c8();
+BOOL LoadKoopaKeyNsbmd();
 BOOL LoadKillerNsbmd();
 BOOL LoadBombheiFiles();
 

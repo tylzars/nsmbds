@@ -19,11 +19,11 @@
 
 extern "C" const s32 data_ov054_0216c230[3] = {0, -65536, -65536};
 
-void func_ov054_02161f8c(void) {
+void LoadWTutaNsbtx(void) {
     func_02009c64(0x609, 0);
 }
 
-BOOL UnkStruct_02161f04::func_ov054_02161f5c() {
+BOOL UnkStruct_02161f04::TryLocateWTutaTex() {
     return mUnk_00.func_02018bc8(func_02009cb4(0x609)) != 0;
 }
 

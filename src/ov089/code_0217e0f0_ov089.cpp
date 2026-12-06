@@ -19,12 +19,12 @@ UnkStruct_0201325c *func_ov089_0217e84c(void) {
     return new Seesaw;
 }
 
-BOOL func_ov089_0217e828(void) {
+BOOL LoadSeesawNsbmd(void) {
     func_02009c64(0x5d4, 0);
     return TRUE;
 }
 
-Unk0204c9a4W data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, func_ov089_0217e828};
+Unk0204c9a4W data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, LoadSeesawNsbmd};
 
 s32 Seesaw::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5d4);

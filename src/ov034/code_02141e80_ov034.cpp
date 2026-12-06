@@ -49,7 +49,7 @@ NetNokonoko *func_ov034_02143038(void) {
     return new NetNokonoko;
 }
 
-void func_ov034_02142fd0(void) {
+void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
     NNSG3dResMdlSet *s;
     NNSG3dResMdl *m;
     Unk020207f4A *t;
@@ -62,11 +62,11 @@ void func_ov034_02142fd0(void) {
     m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
     t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
     x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
-    data_ov034_021454c0 = x->mUnk_1c;
+    gNetNokonokoTexPlttBase = x->mUnk_1c;
 }
 
-BOOL func_ov034_02142fa8(void) {
-    func_ov034_02142fd0();
+BOOL LoadNetNokonokoFiles(void) {
+    LoadNetNokonokoNsbmdAndTexPlttBase();
     func_02009c64(0x598, 0);
     return TRUE;
 }
@@ -399,7 +399,7 @@ s32 NetNokonoko::func_ov034_02142138(const Unk0216c014 *a) {
 void UnkStruct_020194e0::func_ov034_02142104(u32 b, u32 c) {
     NNSG3dResMatData *v1 = func_0201980c(b);
     u16 v2 = data_ov034_02144f4c[c];
-    u16 v3 = data_ov034_021454c0;
+    u16 v3 = gNetNokonokoTexPlttBase;
     v1->mTexPlttBase = v2 + v3;
 }
 
@@ -467,6 +467,6 @@ const Unk0216c014 data_ov034_02144f74 = {0, 0, 0};
 const Unk020a47a0 data_ov034_02144f80 = {0, 0xb000, 0x8000, 0xb000, 4, 0, 0x93, 0xfffe, 0, func_ov034_02141f58};
 
 Unk0204c9a4W data_ov034_02145200 = {{(UnkStruct_0201325c * (*) (void) ) func_ov034_02143038, 0x60, 0xf4},
-                                    func_ov034_02142fa8};
+                                    LoadNetNokonokoFiles};
 
-u16 data_ov034_021454c0;
+u16 gNetNokonokoTexPlttBase;

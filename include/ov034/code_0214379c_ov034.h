@@ -4,5 +4,5 @@
 
 class Battan;
 
-BOOL func_ov034_02144ee8(void);
+BOOL LoadBattanFiles(void);
 Battan *func_ov034_02144f1c(void);

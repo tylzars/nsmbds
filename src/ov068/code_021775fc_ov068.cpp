@@ -107,7 +107,7 @@ void TogeMetBody::AdvanceCurrentFunc(s32 a) {
 const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
 const s32 data_ov068_0217904c[4] = {0x7000, 0x0, -0x7000, 0x0};
 const Unk020a47a0 data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4, 0x0, 0x93, 0xfffc, 0x0, func_ov000_02098c78};
-Unk0204c9a4W data_ov068_021792c0 = {{func_ov068_021784c8, 0x93, 0xaa}, func_ov068_02177870};
+Unk0204c9a4W data_ov068_021792c0 = {{func_ov068_021784c8, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
 s32 data_ov068_021792cc[4] = {0x1000, 0x0, -0x1000, 0x0};
 
 BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
@@ -252,7 +252,7 @@ void TogeMetBody::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 
     }
 }
 
-BOOL func_ov068_02177870(void) {
+BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
     func_02009c64(0x5e7, 0);
     func_02009c64(0x58f, 0);
     return TRUE;

@@ -6,6 +6,6 @@ class UnkStruct_0201325c;
 
 #pragma once
 
-BOOL func_ov068_02177870(void);
+BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void);
 
 UnkStruct_0201325c *func_ov068_021784c8(void);

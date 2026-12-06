@@ -25,7 +25,7 @@ BOOL func_ov040_02143b04(void) {
     func_02009c64(0x57e, 0);
     func_02009c64(0x57f, 0);
     func_02009c64(0x57d, 0);
-    func_ov040_02144dac();
+    LoadPeachFilesAndW3SignAndW6Sign();
     return 1;
 }
 

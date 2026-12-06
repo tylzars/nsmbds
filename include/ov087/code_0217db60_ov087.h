@@ -4,7 +4,7 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov087_0217dc80(void);
+BOOL LoadWMarutaNsbmd(void);
 UnkStruct_0201325c *func_ov087_0217dfe8(void);
 BOOL func_ov087_0217e9e8(void);
 UnkStruct_0201325c *func_ov087_0217ea04(void);

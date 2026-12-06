@@ -138,7 +138,7 @@ BOOL ObjE3Ring::func_ov054_021534cc(s32 a) {
     return TRUE;
 }
 
-BOOL func_ov054_02153498(void) {
+BOOL LoadObjE3RingFiles(void) {
     func_02009c64(0x5a5, 0);
     func_02009c64(0x5a6, 0);
     return TRUE;
@@ -259,4 +259,4 @@ s32 ObjE3Ring::Release() {
 inline ObjE3Ring::~ObjE3Ring() {}
 
 Unk0204c9a4W data_ov054_0216cd90 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02153954, 0x97, 0xaf},
-                                    func_ov054_02153498};
+                                    LoadObjE3RingFiles};

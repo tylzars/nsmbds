@@ -31,7 +31,7 @@ BOOL func_ov012_02130864(void) {
     func_02009c64(0x5a9, 0);
     func_02009c64(0x4ab, 0);
     func_02009c64(0x5a7, 0);
-    func_ov012_02131e44();
+    LoadSFlagFiles();
     return 1;
 }
 

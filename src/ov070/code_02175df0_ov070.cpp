@@ -24,12 +24,12 @@ UnkStruct_0201325c *func_ov070_02176ed4(void) {
     return new UnkStruct_02177634;
 }
 
-BOOL func_ov070_02176e7c(void) {
+BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
     func_02009c64(0x56c, 0);
     func_02009c64(0x56b, 0);
     func_02009c64(0x56d, 0);
     func_02009c64(0x56e, 0);
-    func_ov070_021773cc();
+    LoadKeronpaBodyFiles();
     return TRUE;
 }
 
@@ -172,7 +172,7 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov070_02177620 = {{func_ov070_02176ed4, 0x6c, 0x7c}, func_ov070_02176e7c};
+Unk0204c9a4W data_ov070_02177620 = {{func_ov070_02176ed4, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
 
 BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
     s8 v1 = mCurrentFuncStep;

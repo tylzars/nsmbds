@@ -23,7 +23,7 @@ UnkStruct_0201325c *func_ov036_02143530() {
     return new Donketu();
 }
 
-BOOL func_ov036_02143500() {
+BOOL LoadDonketuFiles() {
     func_02009c64(0x4f1, 0);
     func_02009c64(0x4f0, 0);
     return 1;
@@ -709,4 +709,4 @@ Unk02143784Fn data_ov036_021438b0 = data_ov036_02143738_inline();
 const Unk0216c014 data_ov036_02143578 = {0, 0, 0};
 const Unk0216c014 data_ov036_02143584 = {0, 0x8000, 0x8000};
 const Unk020a47a0 data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4, 0, 0x93, 0x5f8, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov036_02143770 = {{func_ov036_02143530, 0x5b, 0x7f}, func_ov036_02143500};
+Unk0204c9a4W data_ov036_02143770 = {{func_ov036_02143530, 0x5b, 0x7f}, LoadDonketuFiles};

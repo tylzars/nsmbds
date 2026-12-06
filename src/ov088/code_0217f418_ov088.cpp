@@ -17,11 +17,11 @@ static inline void func_ov088_0217f418_inline3(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-void func_ov088_0217f5fc(void) {
+void LoadBLiftNsbtx(void) {
     func_02009c64(0x4ac, 0);
 }
 
-BOOL UnkStruct_02018b68::func_ov088_0217f5cc() {
+BOOL UnkStruct_02018b68::TryLocateBLiftTex() {
     return func_02018bc8(func_02009cb4(0x4ac)) != 0;
 }
 

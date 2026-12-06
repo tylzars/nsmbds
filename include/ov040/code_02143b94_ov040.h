@@ -46,4 +46,4 @@ extern const s32 data_ov040_02146480[];
 extern const Unk0216c014 data_ov040_021464a4;
 
 UnkStruct_0201325c *func_ov040_02144e20(void);
-BOOL func_ov040_02144dac(void);
+BOOL LoadPeachFilesAndW3SignAndW6Sign(void);

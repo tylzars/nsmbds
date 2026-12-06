@@ -73,10 +73,10 @@ UnkStruct_0201325c *func_ov057_021753f0(void) {
     return new Wanwan;
 }
 
-BOOL func_ov057_021753b8(void) {
+BOOL LoadWanwanFiles(void) {
     func_02009c64(0x60e, 0);
     func_02009c64(0x60d, 0);
-    func_ov057_02173a74();
+    LoadWanwanChainNsbmd();
     return TRUE;
 }
 
@@ -749,7 +749,7 @@ void Wanwan::ReactToPowerThreeContact() {
 
 UnkStruct_021730d8::~UnkStruct_021730d8() {}
 
-Unk0204c9a4W data_ov057_02175750 = {{func_ov057_021753f0, 0x2d, 0x3b}, func_ov057_021753b8};
+Unk0204c9a4W data_ov057_02175750 = {{func_ov057_021753f0, 0x2d, 0x3b}, LoadWanwanFiles};
 const s16 data_ov057_021754e8[2] = {0x4000, -0x4000};
 const s32 data_ov057_021754e0 = 0x8000;
 const s32 data_ov057_021754d8 = 0x8000;

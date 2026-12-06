@@ -22,7 +22,7 @@ UnkStruct_0201325c *func_ov025_0213cf48(void) {
 }
 
 BOOL func_ov025_0213cf30(void) {
-    func_ov025_0213ed3c();
+    LoadPukupukuFilesAndTexPlttBase();
     return TRUE;
 }
 

@@ -28,9 +28,9 @@ UnkStruct_0201325c *func_ov097_021884d8(void) {
     return new UnkStruct_02188aac();
 }
 
-BOOL func_ov097_021884b0(void) {
+BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
     func_02009c64(0x5fd, 0);
-    func_ov097_02187810();
+    LoadWBouNsbtx();
     return TRUE;
 }
 
@@ -39,7 +39,7 @@ s32 UnkStruct_02188aac::TryCreateModelsOrLocateTex() {
     if (mWNegiNsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.func_ov097_021877e0();
+    return mUnk_484.TryLocateWBouTex();
 }
 
 void UnkStruct_02188aac::func_ov097_02188460(void *a) {
@@ -337,4 +337,4 @@ s32 UnkStruct_02188aac::Release() {
 
 const s16 data_ov097_021886e4[2] = {-0x400, 0x400};
 const s32 data_ov097_021886e8[2] = {0x800, -0x800};
-Unk0204c9a4W data_ov097_02188a98 = {{func_ov097_021884d8, 0xb8, 0xdf}, func_ov097_021884b0};
+Unk0204c9a4W data_ov097_02188a98 = {{func_ov097_021884d8, 0xb8, 0xdf}, LoadWNegiNsbmdAndWBouNsbtx};

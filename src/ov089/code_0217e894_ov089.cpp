@@ -28,7 +28,7 @@ UnkStruct_0201325c *func_ov089_0217f8a4(void) {
     return new WCannon;
 }
 
-BOOL func_ov089_0217f860(void) {
+BOOL LoadWCannonFiles(void) {
     func_02009c64(0x5f9, 0);
     func_02009c64(0x5f8, 0);
     func_02009c64(0x5fa, 0);
@@ -111,7 +111,7 @@ BOOL WCannon::func_ov089_0217f5a4() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, func_ov089_0217f860};
+Unk0204c9a4W data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, LoadWCannonFiles};
 BOOL WCannon::func_ov089_0217f4f8() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;

@@ -43,7 +43,7 @@ UnkStruct_0201325c *func_ov023_0213dbdc() {
     return new Sanbo;
 }
 
-BOOL func_ov023_0213dba8() {
+BOOL LoadSanboFiles() {
     func_02009c64(0x5cc, 0);
     func_02009c64(0x5cb, 0);
     return TRUE;
@@ -183,7 +183,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
 }
 
 const Unk0216c014 data_ov023_0213eae0 = {0, 0, 0};
-Unk0204c9a4W data_ov023_0213ebf0 = {{func_ov023_0213dbdc, 0x62, 0xe8}, func_ov023_0213dba8};
+Unk0204c9a4W data_ov023_0213ebf0 = {{func_ov023_0213dbdc, 0x62, 0xe8}, LoadSanboFiles};
 
 s32 Sanbo::TryInitOnCreate() {
     u32 b;

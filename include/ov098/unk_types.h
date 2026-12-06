@@ -66,7 +66,7 @@ public:
     /* 484 */ u8 pad_484[8];
 };
 
-BOOL func_ov054_02160654(void);
+BOOL LoadRopeNsbtx(void);
 void SetPointValue(u32 a, u32 b, u16 c);
 u16 GetPointValue(u32 a, u32 b);
 
@@ -271,5 +271,3 @@ extern const s32 gStripSideOffsets[2];
 extern Unk020ab18cA gCurveBoundsRecord;
 void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCollider);
 extern Unk020ab18cA gStripBoundsRecord;
-
-

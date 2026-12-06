@@ -53,6 +53,6 @@ extern const s32 data_ov067_021766c0[2];
 extern const s32 data_ov067_021766c8[2];
 extern const s32 data_ov067_021766d0[2];
 extern const Unk020a47a0 data_ov067_021766d8;
-extern u16 data_ov067_021768a0;
+extern u16 gBigPukupukuTexPlttBase;
 extern Unk021759a0Fn data_ov067_021768a4;
 extern Unk021759a0Fn data_ov067_021768ac;

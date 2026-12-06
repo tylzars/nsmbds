@@ -16,13 +16,13 @@
 #include "code_0205a094.h"
 
 Unk0204c9a4W data_ov054_02170084 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021629ac, 0x12e, 0x112},
-                                    func_ov054_02162968};
+                                    LoadEfWaterFiles};
 
 EfWater *func_ov054_021629ac(void) {
     return new EfWater;
 }
 
-BOOL func_ov054_02162968(void) {
+BOOL LoadEfWaterFiles(void) {
     func_02009c64(0x4f8, 0);
     func_02009c64(0x4f6, 0);
     func_02009c64(0x4f7, 0);

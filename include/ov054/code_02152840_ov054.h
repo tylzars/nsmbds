@@ -115,7 +115,7 @@ extern Unk0216cef8Fn data_ov054_02171728;
 extern Unk0216cef8Fn data_ov054_02171730;
 extern Unk0216cef8Fn data_ov054_02171738;
 
-BOOL func_ov054_02153498(void);
+BOOL LoadObjE3RingFiles(void);
 ObjE3Ring *func_ov054_02153954(void);
 void func_ov054_02152ec4(UnkStruct_0216ccd8 *a);
 UnkStruct_0216ccd8 *func_ov054_02152e9c(void);

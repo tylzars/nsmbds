@@ -2550,14 +2550,14 @@ void Unk020dbbb0::func_ov009_020cdd50() {
 void Unk020dbbb0::func_ov009_020cdd0c() {
     mUnk_0dc.func_ov009_020cc810();
     func_ov009_020d5330();
-    func_ov009_020d59ec();
-    func_ov009_020d8978();
-    func_ov009_020d7740();
+    LoadShellGreenBNsbmd();
+    LoadSLogoNsbmd();
+    LoadPeachFiles();
     func_ov009_020d49dc();
     func_ov009_020d7340();
-    func_ov009_020d84e4();
+    LoadKinojiFiles();
     func_ov009_020d8cb0();
-    func_ov009_020d929c();
+    LoadTtlBirdFiles();
     mUnk_110.func_02022dd0(2);
 }
 

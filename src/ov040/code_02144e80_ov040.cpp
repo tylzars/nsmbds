@@ -39,7 +39,7 @@ UnkStruct_0201325c *func_ov040_021462ec(void) {
     return new KoopaKey();
 }
 
-BOOL func_ov040_021462c8(void) {
+BOOL LoadKoopaKeyNsbmd(void) {
     func_02009c64(0x575, 0);
     return TRUE;
 }
@@ -548,4 +548,4 @@ const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
                                        {0, 0, 0},
                                        {0, 0, 0},
                                        {0, 0, 0}};
-Unk0204c9a4W data_ov040_021469b0 = {{func_ov040_021462ec, 0x5d, 0x79}, func_ov040_021462c8};
+Unk0204c9a4W data_ov040_021469b0 = {{func_ov040_021462ec, 0x5d, 0x79}, LoadKoopaKeyNsbmd};

@@ -29,7 +29,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov088_02182050 = {{func_ov088_0217e9e4, 0xe4, 0xbf}, func_ov088_0217e690};
+Unk0204c9a4W data_ov088_02182050 = {{func_ov088_0217e9e4, 0xe4, 0xbf}, LoadSwingNsbmd};
 
 UnkStruct_0201325c *func_ov088_0217e9e4(void) {
     return new Swing();
@@ -90,7 +90,7 @@ BOOL Swing::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL func_ov088_0217e690(void) {
+BOOL LoadSwingNsbmd(void) {
     func_02009c64(0x5d9, 0);
     return TRUE;
 }

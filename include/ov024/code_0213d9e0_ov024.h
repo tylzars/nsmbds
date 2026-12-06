@@ -69,7 +69,7 @@ extern Unk0213f6f0Fn data_ov024_0213faa8;
 extern Unk0213f6f0Fn data_ov024_0213fab0;
 extern Unk0213f6f0Fn data_ov024_0213fab8;
 
-BOOL func_ov024_0213e364(void);
+BOOL LoadDossunFiles(void);
 UnkStruct_0201325c *func_ov024_0213e398(void);
 UnkStruct_0201325c *func_ov024_0213e400(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);

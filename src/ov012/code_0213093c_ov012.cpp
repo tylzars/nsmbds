@@ -13,7 +13,7 @@ UnkStruct_0201325c *func_ov012_02130ed0(void) {
     return new Yajirusi();
 }
 
-BOOL func_ov012_02130e9c(void) {
+BOOL LoadYajirusiFiles(void) {
     func_02009c64(0x615, 0);
     func_02009c64(0x616, 0);
     return 1;
@@ -139,4 +139,4 @@ const s16 data_ov012_02131f38[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000,
 const s32 data_ov012_02131f48[4] = {0, -0x20000, -0x40000, -0x60000};
 const s32 data_ov012_02131f58[7] = {0, -0x4000, -0x8000, -0xc000, -0x10000, -0x18000, -0x1c000};
 const s32 data_ov012_02131f74[9] = {0, -0x4000, 0x4000, -0x8000, 0x8000, -0x10000, 0x10000, -0x14000, 0x14000};
-Unk0204c9a4W data_ov012_021321ec = {{func_ov012_02130ed0, 0x4d, 0x59}, func_ov012_02130e9c};
+Unk0204c9a4W data_ov012_021321ec = {{func_ov012_02130ed0, 0x4d, 0x59}, LoadYajirusiFiles};

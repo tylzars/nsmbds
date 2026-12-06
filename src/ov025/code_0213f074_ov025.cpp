@@ -16,9 +16,9 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov025_02141bb8 = {{func_ov025_02140c70, 0x8f, 0xa6}, func_ov025_02140a60};
-Unk0204c9a4W data_ov025_02141ba0 = {{func_ov025_02140ba4, 0x90, 0xa7}, func_ov025_02140a60};
-Unk0204c9a4W data_ov025_02141bac = {{func_ov025_02140ad8, 0x91, 0xa8}, func_ov025_02140a60};
+Unk0204c9a4W data_ov025_02141bb8 = {{func_ov025_02140c70, 0x8f, 0xa6}, LoadGessoFiles};
+Unk0204c9a4W data_ov025_02141ba0 = {{func_ov025_02140ba4, 0x90, 0xa7}, LoadGessoFiles};
+Unk0204c9a4W data_ov025_02141bac = {{func_ov025_02140ad8, 0x91, 0xa8}, LoadGessoFiles};
 const Unk0216c014 data_ov025_021414bc = {0x0, 0x0, 0x8000};
 const Unk0216c014 data_ov025_021414c8 = {0x0, 0x0, -0x8000};
 const Unk0216c014 data_ov025_021414d4 = {0x0, 0x8000, 0x0};
@@ -56,7 +56,7 @@ void Gesso::UpdateVerticalVelocityToTarget() {
     mUnk_cc.y = v1;
 }
 
-BOOL func_ov025_02140a60(void) {
+BOOL LoadGessoFiles(void) {
     func_02009c64(0x50c, 0);
     func_02009c64(0x50b, 0);
     return TRUE;

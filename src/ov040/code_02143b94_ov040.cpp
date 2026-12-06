@@ -42,13 +42,13 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 const Unk0216c014 data_ov040_021464a4 = {0, 0, 0};
 
-Unk0204c9a4W data_ov040_02146870 = {{func_ov040_02144e20, 0x73, 0x85}, func_ov040_02144dac};
+Unk0204c9a4W data_ov040_02146870 = {{func_ov040_02144e20, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
 
 UnkStruct_0201325c *func_ov040_02144e20(void) {
     return new UnkStruct_02146884();
 }
 
-BOOL func_ov040_02144dac(void) {
+BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
     func_02009c64(0x5b7, 0);
     func_02009c64(0x5b6, 0);
     if (data_02088bdc.mUnk_20 == 1) {

@@ -66,7 +66,7 @@ static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b)
 }
 
 void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-BOOL func_ov026_0213ca30(void);
+BOOL LoadHanabiFiles(void);
 UnkStruct_0201325c *func_ov026_0213d72c(void);
 
 extern const s16 data_ov026_0213d780[2];

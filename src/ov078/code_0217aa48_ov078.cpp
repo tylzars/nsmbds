@@ -17,7 +17,7 @@ UnkStruct_0201325c *func_ov078_0217b1bc() {
 }
 
 BOOL func_ov078_0217b1a4() {
-    func_ov078_0217a9d8();
+    LoadHojiroFiles();
     return TRUE;
 }
 

@@ -63,7 +63,7 @@ const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
 const Unk0216c014 data_ov035_02143a10 = {0, 0x14000, 0x8000};
 const Unk020a47a0 data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, func_ov035_021424c4};
+Unk0204c9a4W data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, LoadBombMenboFiles};
 
 UnkStruct_0201325c *func_ov035_02143094(void) {
     return new BombMenbo;
@@ -347,10 +347,10 @@ UnkStruct_020986e0 *BombMenbo::func_ov035_021424fc(s32 *a, s32 *b) {
     return p;
 }
 
-BOOL func_ov035_021424c4(void) {
+BOOL LoadBombMenboFiles(void) {
     func_02009c64(0x4cf, 0);
     func_02009c64(0x4ce, 0);
-    func_ov035_0214397c();
+    LoadBakudanFiles();
     return TRUE;
 }
 

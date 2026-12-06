@@ -218,7 +218,7 @@ extern const Unk0216c014 data_ov071_021792b0;
 extern const Unk0216c014 data_ov071_021792bc;
 extern const Unk0216c014 data_ov071_021792c8;
 extern const Unk020a47a0 data_ov071_021792d4;
-extern u16 data_ov071_021799b8;
+extern u16 gKabochanTexPlttBase;
 extern Unk02179398Fn data_ov071_021799a0;
 extern Unk02179398Fn data_ov071_021799a8;
 extern Unk02179398Fn data_ov071_021799b0;

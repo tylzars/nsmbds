@@ -153,7 +153,7 @@ BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return TRUE;
 }
 
-BOOL func_ov082_02179f58(void) {
+BOOL LoadIYukidamaNsbmd(void) {
     func_02009c64(0x55c, 0);
     return TRUE;
 }
@@ -211,7 +211,7 @@ BOOL IYukidama::AdvanceNormalState() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, func_ov082_02179f58};
+Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, LoadIYukidamaNsbmd};
 const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
 s32 IYukidama::DrawObject() {

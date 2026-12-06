@@ -37,7 +37,7 @@ _ZN7Kuruma419func_ov096_02186a7cEv kind:function(arm,size=0x3c) addr:0x02186a7c
 _ZN7Kuruma419func_ov096_02186ab8Ev kind:function(arm,size=0x98) addr:0x02186ab8
 _ZN7Kuruma419func_ov096_02186b50EP18UnkStruct_020391e8 kind:function(arm,size=0x28) addr:0x02186b50
 _ZN7Kuruma426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x50) addr:0x02186b78
-_Z19func_ov096_02186bc8v kind:function(arm,size=0x30) addr:0x02186bc8
+_Z34LoadKuruma4FilesAndResetNextZIndexv kind:function(arm,size=0x30) addr:0x02186bc8
 _Z19func_ov096_02186bf8v kind:function(arm,size=0xec) addr:0x02186bf8
 _ZN18UnkStruct_02185d68C1Ev kind:function(arm,size=0x24) addr:0x02186ce4
 _ZN6BarrelD1Ev kind:function(arm,size=0x8c) addr:0x02186d08
@@ -58,7 +58,7 @@ _ZN6Barrel19func_ov096_02187c38Ei kind:function(arm,size=0x78) addr:0x02187c38
 _ZN6Barrel19func_ov096_02187cb0Ev kind:function(arm,size=0x58) addr:0x02187cb0
 _ZN6Barrel14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0x118) addr:0x02187d08
 _ZN6Barrel26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02187e20
-_Z19func_ov096_02187e58v kind:function(arm,size=0x24) addr:0x02187e58
+_Z15LoadBarrelNsbmdv kind:function(arm,size=0x24) addr:0x02187e58
 _Z19func_ov096_02187e7cv kind:function(arm,size=0x48) addr:0x02187e7c
 data_ov096_02187ee0 kind:data(any) addr:0x02187ee0 ambiguous
 @4707 kind:data(any) addr:0x02188010 local

@@ -27,8 +27,8 @@ const s16 gMediumEaseTable[48] = {0x1,  0x2,  0x3,  0x4,  0x5,  0x6,  0x7,  0x8,
                                   0xd,  0xe,  0xf,  0x10, 0x10, 0x11, 0x13, 0x15, 0x19, 0x1d, 0x22,  0x29,
                                   0x30, 0x37, 0x40, 0x4a, 0x54, 0x5e, 0x68, 0x72, 0x7c, 0x86, 0x90,  0x9a,
                                   0xa4, 0xae, 0xb8, 0xc2, 0xcc, 0xd6, 0xe0, 0xea, 0xf4, 0xfe, 0x100, 0x100};
-Unk0204c9a4W data_ov120_0218de8c = {{func_ov120_0218d934, 0xdd, 0x10d}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218dec8 = {{func_ov120_0218dad8, 0xd8, 0x108}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218de8c = {{func_ov120_0218d934, 0xdd, 0x10d}, LoadITestKuiNsbmd};
+Unk0204c9a4W data_ov120_0218dec8 = {{func_ov120_0218dad8, 0xd8, 0x108}, LoadITestKuiNsbmd};
 const Unk020a47a0 data_ov120_0218dbf8 = {-0xe0000, 0x0, 0xd0000, 0x1d000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const s16 gLongEaseTable[112] = {
     0x1,  0x2,  0x3,  0x4,  0x5,  0x6,  0x7,  0x8,  0x9,  0xa,  0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x10, 0x10, 0x10,
@@ -39,11 +39,11 @@ const s16 gLongEaseTable[112] = {
     0xd2, 0xd5, 0xd8, 0xdb, 0xde, 0xe1, 0xe4, 0xe7, 0xea, 0xed, 0xf0, 0xf3, 0xf6, 0xf9, 0xfc, 0xff, 0x100};
 const s16 gShortEaseTable[28] = {0x8,  0xf,  0x17, 0x20, 0x28, 0x31, 0x3a, 0x43, 0x4d, 0x56, 0x60,  0x6b,  0x75,  0x80,
                                  0x8b, 0x96, 0xa2, 0xad, 0xb9, 0xc6, 0xd2, 0xdf, 0xec, 0xf9, 0x100, 0x100, 0x100, 0x0};
-Unk0204c9a4W data_ov120_0218de98 = {{func_ov120_0218d988, 0xdc, 0x10c}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218dea4 = {{func_ov120_0218da84, 0xd9, 0x109}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218de74 = {{func_ov120_0218d8e0, 0xde, 0x10e}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218de80 = {{func_ov120_0218d88c, 0xdf, 0x10f}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218de98 = {{func_ov120_0218d988, 0xdc, 0x10c}, LoadITestKuiNsbmd};
+Unk0204c9a4W data_ov120_0218dea4 = {{func_ov120_0218da84, 0xd9, 0x109}, LoadITestKuiNsbmd};
+Unk0204c9a4W data_ov120_0218de74 = {{func_ov120_0218d8e0, 0xde, 0x10e}, LoadITestKuiNsbmd};
+Unk0204c9a4W data_ov120_0218de80 = {{func_ov120_0218d88c, 0xdf, 0x10f}, LoadITestKuiNsbmd};
+Unk0204c9a4W data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, LoadITestKuiNsbmd};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -248,7 +248,7 @@ s32 UnkStruct_0218df24::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-BOOL func_ov120_0218d0a8(void) {
+BOOL LoadITestKuiNsbmd(void) {
     func_02009c64(0x554, 0);
     return TRUE;
 }
@@ -540,5 +540,5 @@ UnkStruct_0201325c *func_ov120_0218dad8(void) {
     return new UnkStruct_0218df24;
 }
 
-Unk0204c9a4W data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, LoadITestKuiNsbmd};
 UnkStruct_0218e058 gGroups[3];

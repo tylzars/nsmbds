@@ -10,7 +10,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov009_020daf4c = {{func_ov009_020d7cf0, 0x135, 0x12c}, func_ov009_020d7740};
+Unk0204c9a4W data_ov009_020daf4c = {{func_ov009_020d7cf0, 0x135, 0x12c}, LoadPeachFiles};
 
 Unk020d76e0Fn data_ov009_020dc11c[9] = {
     &Peach::func_ov009_020d7abc, &Peach::func_ov009_020d7a68, &Peach::func_ov009_020d7a1c,
@@ -185,7 +185,7 @@ void Peach::SetState(s32 a) {
     mStateFrames = 0;
 }
 
-BOOL func_ov009_020d7740(void) {
+BOOL LoadPeachFiles(void) {
     func_02009c64(0x5b7, 0);
     func_02009c64(0x5b8, 0);
     return TRUE;

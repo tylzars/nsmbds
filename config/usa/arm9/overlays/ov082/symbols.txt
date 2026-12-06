@@ -11,7 +11,7 @@ _ZN9IYukidama10DrawObjectEv kind:function(arm,size=0xf4) addr:0x02179c10
 _ZN9IYukidama18AdvanceNormalStateEv kind:function(arm,size=0x24) addr:0x02179d04
 _ZN9IYukidama15TryInitOnCreateEv kind:function(arm,size=0x1f8) addr:0x02179d28
 _ZN9IYukidama26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02179f20
-_Z19func_ov082_02179f58v kind:function(arm,size=0x24) addr:0x02179f58
+_Z18LoadIYukidamaNsbmdv kind:function(arm,size=0x24) addr:0x02179f58
 _Z19func_ov082_02179f7cP18UnkStruct_020a4820S0_ kind:function(arm,size=0x130) addr:0x02179f7c
 _ZN9IYukidama19func_ov082_0217a0acEi kind:function(arm,size=0x370) addr:0x0217a0ac
 _ZN9IYukidama18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217a41c
@@ -31,7 +31,7 @@ _ZN18UnkStruct_0217babc24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStr
 _ZN18UnkStruct_0217babc18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0217aec8
 _ZN18UnkStruct_0217babc15TryInitOnCreateEv kind:function(arm,size=0x138) addr:0x0217aef4
 _ZN18UnkStruct_0217babc26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x90) addr:0x0217b02c
-_Z19func_ov082_0217b0bcv kind:function(arm,size=0x44) addr:0x0217b0bc
+_Z31LoadGabonFilesAndIYukidamaNsbmdv kind:function(arm,size=0x44) addr:0x0217b0bc
 _ZN18UnkStruct_0217babc19func_ov082_0217b100Ev kind:function(arm,size=0x194) addr:0x0217b100
 _ZN18UnkStruct_0217babc19func_ov082_0217b294Ev kind:function(arm,size=0xf8) addr:0x0217b294
 _ZN18UnkStruct_0217babc19func_ov082_0217b38cEv kind:function(arm,size=0x174) addr:0x0217b38c

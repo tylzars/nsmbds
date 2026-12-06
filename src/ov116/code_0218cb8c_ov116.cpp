@@ -31,12 +31,12 @@ UnkStruct_0201325c *func_ov116_0218d678(void) {
 }
 
 BOOL func_ov116_0218d660(void) {
-    func_ov116_0218cb74();
+    LoadIYukiYukaNsbtx();
     return TRUE;
 }
 
 s32 UnkStruct_0218efd4::TryCreateModelsOrLocateTex() {
-    return ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->func_ov116_0218cb44();
+    return ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->TryLocateIYukiYukaTex();
 }
 
 void UnkStruct_0218efd4::func_ov116_0218d5dc() {

@@ -8,11 +8,11 @@ extern Unk020d7d24Fn data_ov009_020dc168[];
 extern const Unk020d98f4 data_ov009_020d98f4[];
 
 UnkStruct_0201325c *func_ov009_020d76a8(void);
-BOOL func_ov009_020d7740(void);
+BOOL LoadPeachFiles(void);
 UnkStruct_0201325c *func_ov009_020d7cf0(void);
 void func_ov009_020d75ac(UnkStruct_020d5d8c *a);
 void func_ov009_020d7c3c(Peach *a);
-BOOL func_ov009_020d84e4(void);
+BOOL LoadKinojiFiles(void);
 void func_ov009_020d8514(Kinoji *a);
 UnkStruct_0201325c *func_ov009_020d8848(void);
 void func_ov009_020d8870(s32 *a, s32 b, s16 c);

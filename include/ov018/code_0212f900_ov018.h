@@ -52,7 +52,7 @@ public:
     BOOL func_ov018_02131690(s32 a);
     BOOL SetCurrentFunc(Unk0213250cFn a, s32 b);
     void func_ov018_02132164(s32 a);
-    static BOOL func_ov018_021322fc();
+    static BOOL LoadBosspukuFiles();
 
     /* 3f4 */ UnkStruct_020194e0 mBosspukuNsbmdAndNsbca;
     /* 49c */ UnkStruct_02018c3c mBosspukuNsbtp;
@@ -123,5 +123,5 @@ extern const Unk020a47a0 data_ov018_021323fc;
 extern const u8 data_ov018_02132418[8][4];
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);
-s32 func_ov040_021462c8(void);
-s32 func_ov050_0214822c(void);
+s32 LoadKoopaKeyNsbmd(void);
+s32 LoadPukupukuFiles(void);

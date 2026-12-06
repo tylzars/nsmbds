@@ -20,7 +20,7 @@ UnkStruct_0201325c *func_ov100_02187084(void) {
     return new TriLift();
 }
 
-BOOL func_ov100_02187060(void) {
+BOOL LoadTriLiftNsbmd(void) {
     func_02009c64(0x5ed, 0);
     return TRUE;
 }
@@ -54,4 +54,4 @@ s32 TriLift::DrawObject() {
 const Unk02188e4cA data_ov100_02188eb0 = {data_ov100_02188eb8, 3};
 const Unk02188e4cB data_ov100_02188eb8[3] = {
     {0xd000, 0x18000, -0x18000, 0}, {0xd000, 0x18000, -0x18000, 0x5555}, {0xd000, 0x18000, -0x18000, 0xaaaa}};
-Unk0204c9a4W data_ov100_021893f8 = {{func_ov100_02187084, 0xb4, 0xdb}, func_ov100_02187060};
+Unk0204c9a4W data_ov100_021893f8 = {{func_ov100_02187084, 0xb4, 0xdb}, LoadTriLiftNsbmd};

@@ -75,7 +75,7 @@ UnkStruct_0201325c *func_ov081_0217b588(void) {
     return new Pakkun;
 }
 
-BOOL func_ov081_0217b554(void) {
+BOOL LoadPakkunFiles(void) {
     func_02009c64(0x5b2, 0);
     func_02009c64(0x5b1, 0);
     return TRUE;
@@ -386,9 +386,9 @@ BOOL Pakkun::IsOutsideView() {
 
 s32 Pakkun::ReactToHazard() {}
 
-Unk0204c9a4W data_ov081_0217b884 = {{func_ov081_0217b5e0, 0x65, 0xe5}, func_ov081_0217b554};
+Unk0204c9a4W data_ov081_0217b884 = {{func_ov081_0217b5e0, 0x65, 0xe5}, LoadPakkunFiles};
 
-Unk0204c9a4W data_ov081_0217b890 = {{func_ov081_0217b588, 0x66, 0xe6}, func_ov081_0217b554};
+Unk0204c9a4W data_ov081_0217b890 = {{func_ov081_0217b588, 0x66, 0xe6}, LoadPakkunFiles};
 const s16 data_ov081_0217b66c[2] = {0x200, -0x200};
 const s16 data_ov081_0217b670[2] = {0x2000, -0x2000};
 const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};

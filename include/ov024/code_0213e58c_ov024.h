@@ -47,5 +47,5 @@ public:
 extern const Unk020a47a0 data_ov024_0213f230;
 extern Unk0213f93cFn data_ov024_0213fac0;
 
-BOOL func_ov024_0213effc(void);
+BOOL LoadFirebar1Files(void);
 UnkStruct_0201325c *func_ov024_0213f030(void);

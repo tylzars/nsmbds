@@ -15,7 +15,7 @@ class Kuruma4;
 typedef void (Kuruma4::*Unk02188054Fn)();
 typedef BOOL (Kuruma4::*Unk02188054FnA)(s32);
 
-void func_ov054_02161f8c(void);
+void LoadWTutaNsbtx(void);
 
 class UnkStruct_0218a710 : public UnkStruct_020986e0 {
 public:

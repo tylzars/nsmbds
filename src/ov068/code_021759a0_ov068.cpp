@@ -444,7 +444,7 @@ BOOL UnkStruct_02179194::func_ov068_021767c0(s32 a) {
     return TRUE;
 }
 
-BOOL func_ov068_02176780(void) {
+BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
     func_02009c64(0x590, 0);
     func_02009c64(0x591, 0);
     func_02009c64(0x58f, 0);
@@ -706,4 +706,4 @@ const Unk0216c014 data_ov068_02178f8c = {0x0, 0x0, 0x0};
 const Unk0216c014 data_ov068_02178f98 = {0x0, 0x6000, 0x6000};
 const Unk0216c014 data_ov068_02178fa4 = {0x1, -0x3000, 0x2000, {0x0}};
 const Unk020a47a0 data_ov068_02178fb4 = {0x0, 0x7800, 0x8000, 0x7800, 0x4, 0x0, 0x93, 0xfffc, 0x0, func_ov000_02098c78};
-Unk0204c9a4W data_ov068_02179180 = {{func_ov068_021775b4, 0x36, 0x44}, func_ov068_02176780};
+Unk0204c9a4W data_ov068_02179180 = {{func_ov068_021775b4, 0x36, 0x44}, LoadMetBodyMetShellNsbmdAndMetNsbca};

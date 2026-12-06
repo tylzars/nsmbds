@@ -5,11 +5,11 @@
 #include "main/code_02009560.h"
 #include "ov116/unk_types.h"
 
-void func_ov116_0218cb74(void) {
+void LoadIYukiYukaNsbtx(void) {
     func_02009c64(0x55b, 0);
 }
 
-BOOL UnkStruct_ov116_0218c7c0::func_ov116_0218cb44() {
+BOOL UnkStruct_ov116_0218c7c0::TryLocateIYukiYukaTex() {
     return func_02018bc8(func_02009cb4(0x55b)) != 0;
 }
 

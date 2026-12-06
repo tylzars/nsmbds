@@ -11,7 +11,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov009_020dacdc = {{func_ov009_020d5d58, 0x133, 0x12a}, func_ov009_020d59ec};
+Unk0204c9a4W data_ov009_020dacdc = {{func_ov009_020d5d58, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
 Unk020d598cFn data_ov009_020dbf9c[4] = {
     &ShellGreenB::func_ov009_020d5b48,
@@ -125,7 +125,7 @@ void ShellGreenB::SetState(s32 a) {
     mStateHandler = data_ov009_020dbf9c[a];
 }
 
-BOOL func_ov009_020d59ec(void) {
+BOOL LoadShellGreenBNsbmd(void) {
     func_02009c64(0x5d5, 0);
     return TRUE;
 }

@@ -14,7 +14,7 @@ class UnkStruct_ov057_021726c0 {
 public:
     void func_ov057_021726c0(UnkStruct_02039208 *a, s32 b);
     void func_ov057_0217278c();
-    BOOL func_ov057_021727b0();
+    BOOL TryLocateWPileTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TexParams mUnk_08;

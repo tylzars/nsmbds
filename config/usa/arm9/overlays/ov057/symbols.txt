@@ -1,7 +1,7 @@
 _ZN24UnkStruct_ov057_021726c019func_ov057_021726c0EP18UnkStruct_02039208i kind:function(arm,size=0xcc) addr:0x021726c0
 _ZN24UnkStruct_ov057_021726c019func_ov057_0217278cEv kind:function(arm,size=0x24) addr:0x0217278c
-_ZN24UnkStruct_ov057_021726c019func_ov057_021727b0Ev kind:function(arm,size=0x30) addr:0x021727b0
-_Z19func_ov057_021727e0v kind:function(arm,size=0x18) addr:0x021727e0
+_ZN24UnkStruct_ov057_021726c017TryLocateWPileTexEv kind:function(arm,size=0x30) addr:0x021727b0
+_Z14LoadWPileNsbtxv kind:function(arm,size=0x18) addr:0x021727e0
 _ZN18UnkStruct_02175574D1Ev kind:function(arm,size=0x70) addr:0x021727f8 weak
 _ZN18UnkStruct_02175574D0Ev kind:function(arm,size=0x78) addr:0x02172868 weak
 _ZN18UnkStruct_021755747ReleaseEv kind:function(arm,size=0x38) addr:0x021728e0
@@ -18,7 +18,7 @@ _ZN18UnkStruct_0217557419func_ov057_02172eb8Ei kind:function(arm,size=0x94) addr
 _ZN18UnkStruct_0217557418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02172f4c
 _ZN18UnkStruct_0217557414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02172f88
 _ZN18UnkStruct_0217557426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x0217306c
-_Z19func_ov057_0217307cv kind:function(arm,size=0x1c) addr:0x0217307c
+_Z28LoadWPileNsbtxAndWanwanFilesv kind:function(arm,size=0x1c) addr:0x0217307c
 _Z19func_ov057_02173098v kind:function(arm,size=0x40) addr:0x02173098
 _ZN18UnkStruct_021730d819func_ov057_021730d8Ev kind:function(arm,size=0x68) addr:0x021730d8
 _ZN18UnkStruct_021730d819func_ov057_02173140Ev kind:function(arm,size=0x54) addr:0x02173140
@@ -40,7 +40,7 @@ _ZN11WanwanChain19func_ov057_02173790EP18UnkStruct_02039208 kind:function(arm,si
 _ZN11WanwanChain19func_ov057_02173954EP18UnkStruct_02039208i kind:function(arm,size=0x5c) addr:0x02173954
 _ZN11WanwanChain19func_ov057_021739b0EP18UnkStruct_02039208 kind:function(arm,size=0x84) addr:0x021739b0
 _ZN11WanwanChain19func_ov057_02173a34Ev kind:function(arm,size=0x40) addr:0x02173a34
-_Z19func_ov057_02173a74v kind:function(arm,size=0x24) addr:0x02173a74
+_Z20LoadWanwanChainNsbmdv kind:function(arm,size=0x24) addr:0x02173a74
 _ZN6WanwanD1Ev kind:function(arm,size=0xd8) addr:0x02173a98 weak
 _ZN6WanwanD0Ev kind:function(arm,size=0xe0) addr:0x02173b70 weak
 _ZN18UnkStruct_021730d8D1Ev kind:function(arm,size=0x20) addr:0x02173c50
@@ -69,7 +69,7 @@ _ZN6Wanwan19func_ov057_02175158Ev kind:function(arm,size=0xd4) addr:0x02175158
 _ZN6Wanwan18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217522c
 _ZN6Wanwan14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02175268
 _ZN6Wanwan26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x6c) addr:0x0217534c
-_Z19func_ov057_021753b8v kind:function(arm,size=0x38) addr:0x021753b8
+_Z15LoadWanwanFilesv kind:function(arm,size=0x38) addr:0x021753b8
 _Z19func_ov057_021753f0v kind:function(arm,size=0xbc) addr:0x021753f0
 _ZN18UnkStruct_021730d8C1Ev kind:function(arm,size=0x20) addr:0x021754ac
 data_ov057_021754cc kind:data(any) addr:0x021754cc

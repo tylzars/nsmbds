@@ -8,12 +8,12 @@
 #include "code_01ffc8a8.h"
 #include "code_01ffc968.h"
 
-BOOL func_ov054_02160654(void) {
+BOOL LoadRopeNsbtx(void) {
     func_02009c64(0x5c2, 0);
     return 1;
 }
 
-BOOL UnkStruct_0215fed0::func_ov054_02160624() {
+BOOL UnkStruct_0215fed0::TryLocateRopeTex() {
     return mUnk_00.func_02018bc8(func_02009cb4(0x5c2)) != 0;
 }
 

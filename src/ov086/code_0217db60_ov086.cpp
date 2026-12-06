@@ -21,7 +21,7 @@ UnkStruct_0201325c *func_ov086_0217e324(void) {
     return new UnkStruct_0217eb74;
 }
 
-BOOL func_ov086_0217e2e4(void) {
+BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void) {
     func_02009c64(0x586, 0);
     func_02009c64(0x585, 0);
     LoadFileById(0x588);
@@ -188,7 +188,7 @@ s32 UnkStruct_0217eb74::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov086_0217eb60 = {{func_ov086_0217e324, 0xaf, 0xd6}, func_ov086_0217e2e4};
+Unk0204c9a4W data_ov086_0217eb60 = {{func_ov086_0217e324, 0xaf, 0xd6}, LoadKuruma3FilesAndKurumaLiftNsbtx};
 const u8 data_ov086_0217eb14[4] = {0x28, 0x30, 0, 0};
 const s32 data_ov086_0217eb28[2] = {0x14000, 0x1c000};
 const u32 data_ov086_0217eb20[2] = {0x586, 0x585};

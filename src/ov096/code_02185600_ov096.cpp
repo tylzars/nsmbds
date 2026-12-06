@@ -11,12 +11,12 @@ UnkStruct_0201325c *func_ov096_021859e0(void) {
 }
 
 BOOL func_ov096_021859c8(void) {
-    func_ov054_02161f8c();
+    LoadWTutaNsbtx();
     return TRUE;
 }
 
 s32 UnkStruct_02187ef4::TryCreateModelsOrLocateTex() {
-    return mUnk_784.func_ov054_02161f5c();
+    return mUnk_784.TryLocateWTutaTex();
 }
 
 void UnkStruct_02187ef4::ResetPointsAndLengths() {

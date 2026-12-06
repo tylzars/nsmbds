@@ -13,7 +13,7 @@ UnkStruct_0201325c *func_ov059_02174694(void) {
     return new ObjCork;
 }
 
-BOOL func_ov059_02174670(void) {
+BOOL LoadObjCorkNsbmd(void) {
     func_02009c64(0x5a4, 0);
     return TRUE;
 }
@@ -114,4 +114,4 @@ s32 ObjCork::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov059_02174990 = {{func_ov059_02174694, 0xcd, 0xfc}, func_ov059_02174670};
+Unk0204c9a4W data_ov059_02174990 = {{func_ov059_02174694, 0xcd, 0xfc}, LoadObjCorkNsbmd};

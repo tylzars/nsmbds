@@ -7,9 +7,9 @@ class UnkStruct_0201325c;
 
 #pragma once
 
-void func_ov080_0217a008(NNSG3dRS *a);
+void WriteGasagosoNodeRotationX(NNSG3dRS *a);
 
-BOOL func_ov080_0217b84c();
+BOOL LoadGasagosoFiles();
 UnkStruct_0201325c *func_ov080_0217b880();
 BOOL func_ov080_0217bf9c();
 UnkStruct_0201325c *func_ov080_0217bfb4();

@@ -12,7 +12,7 @@ _ZN18UnkStruct_0217eb7419func_ov086_0217e1a4Ev kind:function(arm,size=0x3c) addr
 _ZN18UnkStruct_0217eb7419func_ov086_0217e1e0Ev kind:function(arm,size=0x34) addr:0x0217e1e0
 _ZN18UnkStruct_0217eb7419func_ov086_0217e214Ei kind:function(arm,size=0x74) addr:0x0217e214
 _ZN18UnkStruct_0217eb7426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x5c) addr:0x0217e288
-_Z19func_ov086_0217e2e4v kind:function(arm,size=0x40) addr:0x0217e2e4
+_Z34LoadKuruma3FilesAndKurumaLiftNsbtxv kind:function(arm,size=0x40) addr:0x0217e2e4
 _Z19func_ov086_0217e324v kind:function(arm,size=0xa0) addr:0x0217e324
 _ZN11SandTornado19func_ov086_0217e3c4Ei kind:function(arm,size=0x1c) addr:0x0217e3c4
 _ZN11SandTornado27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217e3e0
@@ -25,7 +25,7 @@ _ZN11SandTornadoD0Ev kind:function(arm,size=0x80) addr:0x0217e7cc
 _ZN11SandTornadoD1Ev kind:function(arm,size=0x78) addr:0x0217e84c
 _ZN11SandTornadoC1Ev kind:function(arm,size=0x38) addr:0x0217e8c4
 _Z19func_ov086_0217e8fcP18UnkStruct_020a4820S0_ kind:function(arm,size=0x1a8) addr:0x0217e8fc
-_Z19func_ov086_0217eaa4v kind:function(arm,size=0x44) addr:0x0217eaa4
+_Z20LoadSandTornadoFilesv kind:function(arm,size=0x44) addr:0x0217eaa4
 _Z19func_ov086_0217eae8v kind:function(arm,size=0x2c) addr:0x0217eae8
 data_ov086_0217eb14 kind:data(any) addr:0x0217eb14
 data_ov086_0217eb18 kind:data(any) addr:0x0217eb18

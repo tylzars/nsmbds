@@ -27,7 +27,7 @@ static inline BOOL func_ov046_02148178_inline(UnkStruct_021284e8 *a) {
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk02146c60Fn data_ov046_02148690 = &Bakubaku::func_ov046_02147a18;
-Unk0204c9a4W data_ov046_02148548 = {{func_ov046_02148370, 0x70, 0x82}, func_ov046_0214833c};
+Unk0204c9a4W data_ov046_02148548 = {{func_ov046_02148370, 0x70, 0x82}, LoadBakubakuFiles};
 Unk02146c60Fn data_ov046_02148688 = &Bakubaku::func_ov046_021476a8;
 const s32 data_ov046_02148414[2] = {0x800, -0x800};
 const s32 data_ov046_0214840c[2] = {0x800, -0x800};
@@ -45,7 +45,7 @@ UnkStruct_0201325c *func_ov046_02148370(void) {
     return new Bakubaku();
 }
 
-BOOL func_ov046_0214833c(void) {
+BOOL LoadBakubakuFiles(void) {
     func_02009c64(0x4ae, 0);
     func_02009c64(0x4ad, 0);
     return TRUE;

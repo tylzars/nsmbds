@@ -62,6 +62,6 @@ public:
     /* b4f */ u8 mUnk_b4f;
 };
 
-BOOL func_ov023_0213dba8(void);
+BOOL LoadSanboFiles(void);
 UnkStruct_0201325c *func_ov023_0213dbdc(void);
 void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

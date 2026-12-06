@@ -92,9 +92,9 @@ public:
     /* 4cf */ u8 pad_4cf;
 };
 
-BOOL func_ov035_0214397c(void);
+BOOL LoadBakudanFiles(void);
 UnkStruct_0201325c *func_ov035_021439bc(void);
-BOOL func_ov035_021424c4(void);
+BOOL LoadBombMenboFiles(void);
 UnkStruct_0201325c *func_ov035_02143094(void);
 
 extern const s32 data_ov035_02143a00[];

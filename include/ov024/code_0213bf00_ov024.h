@@ -113,6 +113,6 @@ extern Unk0213f470Fn data_ov024_0213fa88;
 extern u8 data_ov011_0212e224[];
 
 void func_ov024_0213c548(NNSG3dRS *a);
-BOOL func_ov024_0213d768(void);
+BOOL LoadKaronFiles(void);
 UnkStruct_0201325c *func_ov024_0213d7bc(void);
 UnkStruct_0201325c *func_ov024_0213d84c(void);

@@ -4,5 +4,5 @@
 
 class UnkStruct_0201325c;
 
-BOOL func_ov078_0217a9d8();
+BOOL LoadHojiroFiles();
 UnkStruct_0201325c *func_ov078_0217aa0c();

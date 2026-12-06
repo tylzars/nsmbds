@@ -37,6 +37,6 @@ void func_ov008_020e2488(void);
 void func_ov008_020e24d8(void);
 void func_ov008_020e2514(void);
 BOOL func_ov008_020e1f38(void);
-BOOL func_ov008_020e1f88(void);
+BOOL LoadEndKpFiles(void);
 BOOL func_ov008_020e1fd4(void);
 UnkStruct_020ee2dc *func_ov008_020e236c(void);

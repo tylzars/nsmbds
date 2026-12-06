@@ -125,7 +125,7 @@ public:
     /* d4f */ u8 pad_d4f;
 };
 
-BOOL func_ov025_0213ed3c(void);
+BOOL LoadPukupukuFilesAndTexPlttBase(void);
 
 extern const u8 data_ov025_021413d4[];
 extern const u16 data_ov025_021413d8[];
@@ -154,7 +154,7 @@ extern const Unk020a47a0 data_ov025_021414a0[];
 
 extern Unk021416c4Fn data_ov025_02141e20;
 extern Unk021416c4Fn data_ov025_02141e28;
-extern u16 data_ov025_02141e30;
+extern u16 gPukupukuTexPlttBase;
 extern Unk0213cf84Fn data_ov025_02141e34;
 extern Unk0213cf84Fn data_ov025_02141e3c;
 extern Unk0213cf84Fn data_ov025_02141e44;

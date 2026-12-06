@@ -99,10 +99,10 @@ BOOL WMaruta::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL func_ov087_0217dc80(void) {
+BOOL LoadWMarutaNsbmd(void) {
     func_02009c64(0x5fc, 0);
     return TRUE;
 }
 
-Unk0204c9a4W data_ov087_0217f600 = {{func_ov087_0217dfe8, 0xe3, 0xbe}, func_ov087_0217dc80};
+Unk0204c9a4W data_ov087_0217f600 = {{func_ov087_0217dfe8, 0xe3, 0xbe}, LoadWMarutaNsbmd};
 Unk0201bc50A data_ov087_0217f60c = {0, 0, 0x20000, 0x80000, -0x80000, 0, 0};

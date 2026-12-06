@@ -86,7 +86,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d168Fn *a);
     BOOL func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b);
-    static BOOL func_ov054_02155e80();
+    static BOOL LoadJumpStepNsbmd();
 
     /* 4a0 */ Unk0216d168Fn *mCurrentFuncEntry;
     /* 4a4 */ s32 mUnk_4a4;

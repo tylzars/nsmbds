@@ -13,5 +13,5 @@ public:
     virtual BOOL AdvanceNormalState();
 };
 
-BOOL func_ov025_0213f010(void);
+BOOL LoadObjWakameFiles(void);
 UnkStruct_0201325c *func_ov025_0213f044(void);

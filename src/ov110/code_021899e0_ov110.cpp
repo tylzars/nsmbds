@@ -34,7 +34,7 @@ UnkStruct_0201325c *func_ov110_0218a69c(void) {
     return new WAwa();
 }
 
-BOOL func_ov110_0218a678(void) {
+BOOL LoadWAwaNsbmd(void) {
     func_02009c64(0x5f4, 0);
     return TRUE;
 }
@@ -354,5 +354,5 @@ s32 WAwa::DrawObject() {
     return 1;
 }
 
-Unk0204c9a4W data_ov110_0218a800 = {{func_ov110_0218a69c, 0x7c, 0x8f}, func_ov110_0218a678};
+Unk0204c9a4W data_ov110_0218a800 = {{func_ov110_0218a69c, 0x7c, 0x8f}, LoadWAwaNsbmd};
 const Unk020a47a0 data_ov110_0218a724 = {0, -0x2000, 0x1c000, 0x1c000, 4, 0, 0x83, 0x406, 0, func_ov000_02098c78};

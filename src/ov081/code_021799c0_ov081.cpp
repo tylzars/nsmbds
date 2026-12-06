@@ -26,7 +26,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov081_0217b708 = {{func_ov081_0217a704, 0x64, 0xe4}, func_ov081_0217a6c0};
+Unk0204c9a4W data_ov081_0217b708 = {{func_ov081_0217a704, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
 const Unk0216c014 data_ov081_0217b638 = {0, 0, 0};
 const Vec3 data_ov081_0217b644 = {0, 0x7000, 0};
 const Unk020a47a0 data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
@@ -39,7 +39,7 @@ UnkStruct_0201325c *func_ov081_0217a704(void) {
     return new UnkStruct_0217b728;
 }
 
-BOOL func_ov081_0217a6c0(void) {
+BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
     func_02009c64(0x5b2, 0);
     func_02009c64(0x5b1, 0);
     func_02009c64(0x4e1, 0);
@@ -76,7 +76,7 @@ void UnkStruct_0217b728::AdvanceCurrentFuncOrDefault(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-Unk0204c9a4W data_ov081_0217b714 = {{func_ov081_0217a764, 0x63, 0xe3}, func_ov081_0217a6c0};
+Unk0204c9a4W data_ov081_0217b714 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
 
 void UnkStruct_0217b728::func_ov081_0217a494() {
     MtxFx43 v1;

@@ -30,7 +30,7 @@ UnkStruct_0201325c *func_ov070_02177400(void) {
     return new KeronpaBody;
 }
 
-BOOL func_ov070_021773cc(void) {
+BOOL LoadKeronpaBodyFiles(void) {
     func_02009c64(0x56d, 0);
     func_02009c64(0x56e, 0);
     return TRUE;
@@ -141,5 +141,5 @@ void KeronpaBody::ReactToPowerThreeContact() {
     func_ov070_02177314();
 }
 
-Unk0204c9a4W data_ov070_02177740 = {{func_ov070_02177400, 0x6d, 0x7d}, func_ov070_021773cc};
+Unk0204c9a4W data_ov070_02177740 = {{func_ov070_02177400, 0x6d, 0x7d}, LoadKeronpaBodyFiles};
 const Unk020a47a0 data_ov070_02177460 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, func_ov000_02098c78};
