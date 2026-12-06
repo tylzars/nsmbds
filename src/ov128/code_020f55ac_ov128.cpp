@@ -544,7 +544,7 @@ void UnkStruct_020f55ac::StartCountdown() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
-        mUnk_b0 = 0;
+        mEntryBlinkFrames = 0;
     }
     mHandlerFunc = &UnkStruct_020f55ac::AdvanceCountdown;
     mCountdownRemaining = 241;

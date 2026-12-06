@@ -412,12 +412,12 @@ void UnkStruct_020bb3b4::DrawBlinkingEntries() {
         return;
     }
     if (mBlinkCycles < 4) {
-        mUnk_b0++;
-        if (mUnk_b0 >= 48) {
-            mUnk_b0 = 0;
+        mEntryBlinkFrames++;
+        if (mEntryBlinkFrames >= 48) {
+            mEntryBlinkFrames = 0;
             mBlinkCycles++;
         }
-        if (mUnk_b0 >= 24) {
+        if (mEntryBlinkFrames >= 24) {
             return;
         }
     }

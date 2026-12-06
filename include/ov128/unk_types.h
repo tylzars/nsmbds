@@ -305,7 +305,7 @@ public:
     /* a4 */ s32 mUnk_a4;
     /* a8 */ s32 mTallyCount;
     /* ac */ s32 mHighestTallyCount;
-    /* b0 */ u16 mUnk_b0;
+    /* b0 */ u16 mEntryBlinkFrames;
     /* b2 */ u8 mIsEntryEnabled;
     /* b3 */ u8 mBlinkCycles;
     /* b4 */ UnkStruct_020be0d4 mStateMachine;

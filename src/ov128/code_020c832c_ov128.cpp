@@ -265,7 +265,7 @@ void UnkStruct_020cbb38::SetFlagsOnceAndEnterState() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
-        mUnk_b0 = 0;
+        mEntryBlinkFrames = 0;
     }
     mState = 2;
 }

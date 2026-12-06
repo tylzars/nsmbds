@@ -170,7 +170,7 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
         if (mBlinkCycles == 0) {
             mIsEntryEnabled = 1;
             mBlinkCycles = 1;
-            mUnk_b0 = 0;
+            mEntryBlinkFrames = 0;
         }
         MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
         SetupFixedRibbon();

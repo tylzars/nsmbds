@@ -236,7 +236,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             if (mBlinkCycles == 0) {
                 mIsEntryEnabled = 1;
                 mBlinkCycles = 1;
-                mUnk_b0 = 0;
+                mEntryBlinkFrames = 0;
             }
             if (mUnk_2ddc.IsDealing() != 0) {
                 mState++;

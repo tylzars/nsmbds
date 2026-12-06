@@ -224,7 +224,7 @@ s32 UnkStruct_020c8224::func_v6() {
                     if (mBlinkCycles == 0) {
                         mIsEntryEnabled = 1;
                         mBlinkCycles = 1;
-                        mUnk_b0 = 0;
+                        mEntryBlinkFrames = 0;
                     }
                 }
             }

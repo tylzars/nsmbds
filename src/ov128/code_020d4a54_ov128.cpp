@@ -134,7 +134,7 @@ void UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll() {
         if (mBlinkCycles == 0) {
             mIsEntryEnabled = 1;
             mBlinkCycles = 1;
-            mUnk_b0 = 0;
+            mEntryBlinkFrames = 0;
         }
         PlaceCharactersFromStartTable();
         EnterScroll();

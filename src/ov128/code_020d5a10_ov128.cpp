@@ -1112,7 +1112,7 @@ void UnkStruct_020d5a10::AdvanceCurtainBackToCenter(s32 a) {
         if (mBlinkCycles == 0) {
             mIsEntryEnabled = 1;
             mBlinkCycles = 1;
-            mUnk_b0 = 0;
+            mEntryBlinkFrames = 0;
         }
     } else {
         mUnk_2660[a].mVelocityX -= 0x140;
@@ -1126,7 +1126,7 @@ void UnkStruct_020d5a10::AdvanceCurtainBackToCenter(s32 a) {
         if (mBlinkCycles == 0) {
             mIsEntryEnabled = 1;
             mBlinkCycles = 1;
-            mUnk_b0 = 0;
+            mEntryBlinkFrames = 0;
         }
     }
 }

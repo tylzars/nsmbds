@@ -233,7 +233,7 @@ s32 UnkStruct_020db3bc::func_v6() {
             if (mBlinkCycles == 0) {
                 mIsEntryEnabled = 1;
                 mBlinkCycles = 1;
-                mUnk_b0 = 0;
+                mEntryBlinkFrames = 0;
             }
 
         case 2:

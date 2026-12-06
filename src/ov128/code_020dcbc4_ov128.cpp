@@ -291,7 +291,7 @@ s32 UnkStruct_020e1544::func_v6() {
             if (mBlinkCycles == 0) {
                 mIsEntryEnabled = 1;
                 mBlinkCycles = 1;
-                mUnk_b0 = 0;
+                mEntryBlinkFrames = 0;
             }
             if (mFreezeTimer != 0) {
                 AdvanceBursts();

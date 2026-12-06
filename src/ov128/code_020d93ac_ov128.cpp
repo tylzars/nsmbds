@@ -404,7 +404,7 @@ void UnkStruct_020db350::StartDealSequence() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
-        mUnk_b0 = 0;
+        mEntryBlinkFrames = 0;
     }
 }
 

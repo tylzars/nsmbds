@@ -280,7 +280,7 @@ void UnkStruct_020f7968::StartCountdownAndMarker() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
-        mUnk_b0 = 0;
+        mEntryBlinkFrames = 0;
     }
     StartCountdown();
     StartMarker();
