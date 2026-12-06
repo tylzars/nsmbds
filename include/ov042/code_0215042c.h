@@ -30,6 +30,5 @@ extern const s16 data_ov042_02151a80[2];
 extern const s32 data_ov042_02151a8c[2];
 extern const s32 data_ov042_02151a94[2];
 
-BOOL func_ov042_021516f0(void);
 UnkStruct_0201325c *func_ov042_02151744(void);
 UnkStruct_0201325c *func_ov042_02151798(void);

@@ -7,6 +7,7 @@
 #include "autoload_3/data_020876b0.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
+#include "ov000/code_020ac7bc.h"
 
 const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
                                0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};

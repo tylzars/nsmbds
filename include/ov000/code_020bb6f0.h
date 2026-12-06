@@ -7,20 +7,9 @@
 #include "code_02046644.h"
 
 extern UnkStruct_02039208 data_ov000_020ca928[];
-extern u8 data_ov000_020cacd0[];
-extern u8 data_ov000_020cac9c;
-extern u8 data_ov000_020cace0[];
-extern u16 data_ov000_020cacec;
-extern u16 data_ov000_020cace4;
-extern u8 data_ov000_020cac78;
-extern u8 data_ov000_020cac88;
 extern s32 data_ov000_020cad58;
 extern u32 data_ov000_020c9dd4[];
 extern u8 gCycleFrameIndex;
 extern u8 gHoldFrameIndex;
-extern s32 data_ov000_020cad54;
-extern s32 data_ov000_020cad2c;
 
 class UnkStruct_020b2408;
-
-void func_ov000_020b02ac(u16 a);

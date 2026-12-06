@@ -59,16 +59,8 @@ struct Unk020b063cA {
 
 void func_ov000_020b0a24(void);
 
-extern u8 data_ov000_020cacb4[];
-extern u8 data_ov000_020cacb8[];
 extern u8 data_ov000_020cacc4[];
-extern u8 data_ov000_020cacd8[];
-extern u8 data_ov000_020cacdc[];
-extern s32 data_ov000_020cae60[2][2];
-extern s32 data_ov000_020cae70[2][2];
-extern u16 *data_ov000_020cafe0[];
 extern u32 data_ov000_020ca8d0;
-extern u64 data_0208af3c;
 extern s32 data_02085a7c;
 extern s32 data_02085a84;
 extern u16 data_ov000_020c7d7c[];

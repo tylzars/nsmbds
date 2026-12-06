@@ -5,6 +5,8 @@
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02094264.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
+#include "main/code_0201f2e0.h"
 
 static inline BOOL func_02006968_inline(void) {
     return data_02085a84 != 0;

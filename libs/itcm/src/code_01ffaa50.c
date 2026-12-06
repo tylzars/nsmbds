@@ -7,10 +7,6 @@
 #include "code_02066e98.h"
 
 extern NNSG3dRS *data_0208feac;
-extern u8 data_020802e0[][4];
-extern u8 data_020802e1[][4];
-extern u8 data_020802e2[][4];
-extern u8 data_020802e3[][4];
 
 s32 FX_Div(s32 numer, s32 denom);
 void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);

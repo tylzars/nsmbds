@@ -39,7 +39,6 @@ extern u32 data_ov000_020c93a0[];
 extern u16 data_ov000_020c9110[];
 extern u16 data_ov000_020c9108[];
 extern u32 data_ov000_020c9394[];
-extern u16 data_ov000_020cae98[];
 
 BOOL func_ov054_021634c8(void);
 

@@ -99,10 +99,4 @@ extern Unk020c356cFn data_ov000_020c7534;
 extern Unk020c356cFn data_ov000_020c753c;
 extern Unk020c356cFnB data_ov000_020c7544;
 
-extern Unk020c356cFn data_ov000_020caf80[6];
-extern Unk020c356cFn data_ov000_020cafb0[6];
-extern Unk020c356cFn data_ov000_020cb8a0[76];
-extern Unk020c356cFn data_ov000_020cbb00[76];
-extern Unk020c356cFn data_ov000_020cb3e0[76];
-extern Unk020c356cFn data_ov000_020cae80[3];
 extern Unk020c356cFnC data_ov000_020caf58[5];

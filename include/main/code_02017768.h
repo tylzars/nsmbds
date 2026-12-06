@@ -21,5 +21,3 @@ extern const Unk020148b4C data_020266c8[4];
 extern const Unk020148b4C data_020266f8[5];
 extern const Unk020148b4C data_02026698[4];
 extern UnkStruct_02016428 data_0208adcc;
-u32 func_02015874(UnkStruct_020148b4 *a, s32 b, UnkStruct_02016614 *c);
-Unk02015258 *func_020158e4(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, UnkStruct_02016614 *e, void *f);

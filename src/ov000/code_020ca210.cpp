@@ -1,14 +1,5 @@
 #include "ov000/code_020c0fa0.h"
-
-extern u8 data_ov054_0216e3ac[];
-extern u8 data_ov054_0216e3bc[];
-extern u8 data_ov054_0216e3ec[];
-extern u8 data_ov054_0216e42c[];
-extern u8 data_ov054_0216e44c[];
-extern u8 data_ov054_0216e474[];
-extern u8 data_ov054_0216e504[];
-extern u8 data_ov054_0216e544[];
-extern u8 data_ov054_0216e584[];
+#include "ov054/code_0216e3ac_ov054.h"
 
 void *data_ov000_020ca210[2] = {data_ov054_0216e3ac, data_ov054_0216e3bc};
 void *data_ov000_020ca218[2] = {data_ov054_0216e474, data_ov054_0216e44c};

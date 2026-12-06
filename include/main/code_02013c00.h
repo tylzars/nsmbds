@@ -99,26 +99,12 @@ extern UnkStruct_020a0edc *data_ov000_020caa38;
 extern s32 data_ov000_020caa3c;
 extern MtxFx43 data_ov000_020caa54;
 extern MtxFx43 data_0208b6e8;
-extern Unk0200bed4A data_ov011_0212ea00;
-extern Unk0200bed4A data_ov011_0212e700;
-extern Unk0200bed4A data_ov011_0212e9e8;
-extern Unk0200bed4A data_ov011_0212f54c[];
 extern s32 data_ov000_020cada4[];
-extern s32 data_ov000_020cad8c[];
 
 extern "C" {
 UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 
-UnkStruct_021284e8 *func_02020608(u32 a);
-struct Unk020148b4C;
-class UnkStruct_020148b4;
-UnkStruct_020148b4 *func_02014a9c(void);
-Unk02015258 *func_0201596c(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, void *e, s32 *f);
-void func_020161d8(Unk02015258 *a, const Unk020148b4C *b, s32 c);
-s32 func_02016170(Unk02015258 *a, s32 b);
-u32 func_020161b0(Unk02015258 *a);
-u32 func_02017190(u32 a);
 
 Unk02015258 *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e);
 s32 func_0201424c(void);

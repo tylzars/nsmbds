@@ -1,6 +1,5 @@
 #include "code_0207e614.h"
-
-extern u8 *func_0207e7e8(u8 *a, u32 *b);
+#include "code_0207e74c.h"
 
 u32 func_0207e6b4(Unk0207e614 *a, Unk0207e614F *b) {
     u32 n;

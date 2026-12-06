@@ -25,8 +25,6 @@
 
 #include "autoload_3/data_02085998.h"
 
-extern u8 data_020887fc;
-extern u8 data_0208596c;
 extern u8 data_02085974;
 extern u8 data_02039810;
 extern void (*data_02039814)(void);
@@ -35,11 +33,7 @@ extern s32 (*data_02039820)(void);
 extern void (*data_02039818)(void);
 extern void (*data_02039830[2])(void);
 extern void (*data_02039828[2])(void);
-extern u8 data_02085978;
-extern s32 data_0203996c;
 extern u8 data_027e0000[];
-extern u16 *data_020859ec;
-extern u16 *data_020859e8;
 extern u16 data_02039218[];
 extern u16 data_02039838[48];
 
@@ -55,12 +49,9 @@ u32 OS_GetProcMode(void);
 #endif
 
 void func_020045ec(void);
-void func_020046d8(void);
 void func_02023c54(void);
 void func_02023c78(void);
 void func_02005ea8(u32 a, void *b, u32 c);
-void func_02005eb0(void);
-void func_020061e4(void);
 
 void func_02005230(void);
 void func_020054bc(void);

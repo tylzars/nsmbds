@@ -231,11 +231,6 @@ extern u16 data_ov071_021799b8;
 extern Unk02179398Fn data_ov071_021799a0;
 extern Unk02179398Fn data_ov071_021799a8;
 extern Unk02179398Fn data_ov071_021799b0;
-extern Unk0200bed4A *data_ov054_0216fb34[];
-extern Unk0200bed4A *data_ov054_0216fd78[];
-extern u8 data_ov000_020ca874;
-extern u16 data_ov000_020ca8b0;
-extern UnkStruct_02039208 data_ov000_020ca918;
 
 extern Unk02179398Fn data_ov071_02179360;
 extern Unk02179398Fn data_ov071_02179368;

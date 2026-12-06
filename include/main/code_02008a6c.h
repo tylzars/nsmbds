@@ -51,13 +51,10 @@ s32 MI_ReadUncompLZ8(MIUncompContextLZ *a, void *b, u32 c);
 }
 
 void func_020045ec(void);
-s32 func_020085ac(FSFile *a, void *b, s32 c);
-u32 func_0200860c(FSFile *a, FSFileID b);
 u32 func_020085e4(FSFile *a, const u8 *b);
 u32 func_02008648(FSFileID *a, const u8 *b);
 void func_02007684(const void *a, u32 b);
 void func_0200765c(const void *a, u32 b);
-void func_0200984c(void);
 BOOL func_02009560(u32 a);
 
 void *func_02008a6c(FSFile *a, s32 b);

@@ -20,7 +20,6 @@ struct Unk0213b498 {
 
 typedef void (UnkStruct_021388a8::*Unk021388a8FnA)(UnkStruct_02039208 *);
 
-void func_0202000c(s32 a);
 void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
 
 extern Unk021388a8Fn data_ov013_0213b720;
@@ -36,4 +35,3 @@ extern Unk021388a8Fn data_ov013_0213b968;
 extern Unk021388a8Fn data_ov013_0213b970;
 extern Unk021388a8Fn data_ov013_0213b978;
 extern Unk021388a8Fn data_ov013_0213b998;
-extern u8 data_ov000_020cac80;

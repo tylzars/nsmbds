@@ -44,12 +44,6 @@
 #include "code_02063ff8.h"
 #include "code_02064050.h"
 
-extern void func_0204a230(void);
-extern void func_0204a7bc(void);
-extern void func_0204a8b0(void);
-extern void func_02047f30(void);
-extern void func_020480a4(void);
-
 #include "autoload_3/data_0208b838.h"
 #include "autoload_3/data_0208b920.h"
 #include "autoload_3/data_0208e7e0.h"
@@ -830,16 +824,8 @@ u32 func_02047f14(void) {
 
 extern s32 _u32_div_f(s32 a, s32 b);
 extern void func_020045ec(void);
-extern void func_02047cac(void);
-extern void func_02047cf0(void);
-extern void func_02048dfc(void);
 extern void DC_WaitWriteBufferEmpty(void);
 extern void WBT_End(void);
-extern void func_02073ddc(u32 a);
-extern void func_02073ea4(s32 a, s32 b, u32 c);
-extern s32 func_02074450(s32 a, s32 b, void *c, u32 d);
-extern s32 func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, u32 f);
-extern s32 func_02074498(s32 a, u32 b);
 extern void WBT_SetOwnAid(u32 a);
 extern s32 WBT_AidbitmapToAid(s32 a);
 
@@ -1155,10 +1141,8 @@ void func_02047f30(void) {
     OS_RestoreInterrupts(b);
 }
 
-extern void func_02047e94(void);
 extern u32 WBT_MpParentSendHook(u8 *a, s32 b);
 extern u32 WBT_MpChildSendHook(u8 *a, s32 b);
-extern s32 func_020742d4(u16 a);
 extern void WBT_MpParentRecvHook(u8 *a, s32 b, s32 c);
 extern void WBT_MpChildRecvHook(u8 *a, s32 b);
 extern s32 WBT_SetPacketSize(s32 a, s32 b);
@@ -1648,8 +1632,6 @@ void func_02048890(Unk02048890M *p) {
 
 extern u8 data_02085220[];
 
-extern void func_020492a0(void);
-extern s32 func_0207439c(u16 a, void *b, s32 c, u32 d);
 extern void MB_EndToIdle(void);
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d) {
@@ -2096,11 +2078,6 @@ void func_0204a0ec(void) {
     }
 }
 
-extern BOOL func_0204b504(void);
-extern BOOL func_0204b5dc(void);
-extern BOOL func_0204b078(void);
-extern BOOL func_0204b16c(void);
-extern BOOL func_0204b1a8(void);
 extern s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
 extern s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);

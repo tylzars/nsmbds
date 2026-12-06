@@ -42,3 +42,4 @@ s32 func_02020700(void);
 s32 func_020207f4(void);
 s32 func_02020c64(void);
 void func_020210dc(s32 a);
+UnkStruct_021284e8 *func_02020608(u32 a);

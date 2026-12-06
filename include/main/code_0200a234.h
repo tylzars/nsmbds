@@ -37,17 +37,10 @@ struct Unk0208b168 {
     /* 1e */ u16 mUnk_1e;
 };
 
-extern u8 data_02087630;
 extern u8 data_02087634;
-extern u16 data_02087660[];
 extern u16 data_02087664[];
-extern s32 data_02087670;
-extern u8 data_020887e0;
-extern u8 data_020887f0;
 extern const s16 data_020262ec[16];
 extern u32 data_02085aa4;
-extern u32 data_02085ad4[];
-extern s32 data_ov000_020cad8c[];
 extern s32 data_ov000_020cad94[];
 extern s32 data_ov000_020cada4[];
 extern s32 data_ov000_020cae1c[];

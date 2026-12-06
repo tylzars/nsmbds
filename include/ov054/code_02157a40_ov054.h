@@ -9,7 +9,6 @@
 #include "ov010/code_020d0da4.h"
 
 extern Unk020ab18cA data_ov054_0216d750;
-extern Unk020ab18cA data_ov054_0216d9d0;
 extern Unk0216d774Fn data_ov054_02171788;
 extern Unk0216d774Fn data_ov054_02171790;
 extern Unk0216d774Fn data_ov054_02171798;

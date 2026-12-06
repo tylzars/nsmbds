@@ -8,9 +8,6 @@
 extern const s16 data_ov012_02131f98[2][4];
 extern s32 data_ov012_02132548;
 
-extern s32 data_ov000_020cad2c;
-extern s32 data_ov000_020cad54;
-
 BOOL func_ov012_02130e9c(void);
 UnkStruct_0201325c *func_ov012_02130ed0(void);
 UnkStruct_0201325c *func_ov012_02131888(void);

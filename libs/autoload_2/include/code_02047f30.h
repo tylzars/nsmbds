@@ -35,8 +35,6 @@ void func_020484b0(Unk020484b0 *a);
 void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
 void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d, s32 e, FSFile *f, s32 g);
 void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
-void func_020480a4(void);
-void func_02047f30(void);
 
 #ifdef __cplusplus
 }

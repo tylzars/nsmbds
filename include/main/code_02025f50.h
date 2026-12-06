@@ -46,7 +46,6 @@ public:
     u32 mUnk_04;
 };
 
-extern u8 data_0208b5f8;
 extern UnkStruct_02023a8c *data_0208b614;
 extern s32 data_0208b600;
 extern s32 data_0208b60c;

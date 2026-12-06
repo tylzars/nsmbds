@@ -49,19 +49,13 @@ struct Unk020b659cA {
 typedef void (UnkStruct_020b2408::*Unk020b54f4Fn)(Unk020b4d94A *);
 
 extern s32 data_02085a84;
-extern u16 data_ov000_020cacbc;
-extern u16 data_ov000_020c77d8[];
 extern u16 data_ov000_020c77b8[];
 extern u16 data_ov000_020c7638[];
 extern u16 data_ov000_020c7324[];
 extern u16 data_ov000_020c7658[];
 extern u16 data_ov000_020c7648[];
 extern u8 data_ov000_020c726c[];
-extern u16 *data_ov000_020cafe0[];
 extern u32 data_ov000_020ca8c0;
 extern u8 data_ov000_020ca850;
-extern u8 data_ov000_020caca4[];
-extern s32 data_ov000_020cadbc[];
-extern s32 data_ov000_020cade4[];
 
 #include "ov000/code_020b2408.h"

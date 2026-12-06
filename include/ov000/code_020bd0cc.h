@@ -11,9 +11,7 @@
 #include "ov000/code_020ba98c.h"
 #include "ov000/unk_types.h"
 
-
 extern u32 data_ov000_020cbfec;
-extern u8 data_ov000_020cc2c0;
 
 void func_ov000_020c0fa0(void);
 
@@ -37,7 +35,6 @@ void func_ov000_020bd180(void *a, s32 b);
 void func_ov000_020bd1c0(void *a, s32 b);
 void func_ov000_020bd240(void);
 void func_ov000_020bd2e0(void);
-void func_ov000_020bd364(void);
 void func_ov000_020bd3e8(void);
 void func_ov000_020bd474(void);
 void func_ov000_020bd504(void);

@@ -8,11 +8,11 @@ extern u8 data_027e0000[];
 extern Unk02063b4c data_027e0088[];
 extern Unk02063b4c data_027e008c[];
 extern Unk02063b4c data_027e0090[];
-extern u32 data_02085714;
 extern u16 data_02084408[];
 extern Unk02084418 data_02084418[16];
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
+#include "code_02062530.h"
 
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);

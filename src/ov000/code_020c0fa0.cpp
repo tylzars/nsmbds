@@ -5,6 +5,7 @@
 #include "autoload_3/data_0208b4e8.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
+#include "ov054/code_0216e3ac_ov054.h"
 
 s8 data_ov000_020cc2bc;
 u8 data_ov000_020cc2c0;

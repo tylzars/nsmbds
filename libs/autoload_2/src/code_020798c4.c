@@ -2,12 +2,12 @@
 #include "code_02072008.h"
 #include "code_02070158.h"
 #include "code_020708c4.h"
+#include "code_02070ccc.h"
 
 extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 
 extern void MBi_CheckWmErrcode(u16 a, s32 b);
-extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern void MBi_OnInitializeDone(void);
 extern u32 MBi_IsSendEnabled(void);
 extern void func_020045ec(void);

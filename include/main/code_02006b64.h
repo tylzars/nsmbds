@@ -14,16 +14,10 @@
 #include "code_02065cb0.h"
 #include "code_020442dc.h"
 
-extern u8 data_02085a5c;
-extern u8 data_0208b098[];
-extern u8 data_0208b08c[];
 extern s32 data_02085a94;
-extern u8 data_02085a54;
-extern u8 data_02085a2c;
-extern u8 data_02085a34;
 extern u8 data_02085a60;
 extern s32 data_0203996c;
-extern u32 data_02085ad4[];
+extern u32 data_02085ad4[2];
 extern s32 data_02085a98;
 extern s32 data_02085ab0;
 extern s32 data_02085ab4;
@@ -33,20 +27,12 @@ extern s32 data_02085a84;
 extern u8 data_02085a18;
 extern u8 data_02085a14;
 extern u8 data_02085a3c;
-extern u8 data_02085a4c;
-extern u8 data_02085a20;
-extern u8 data_02085a28;
 extern u8 data_02085a0c;
 extern u32 data_02085a74;
 extern u32 data_02085a78;
 extern u32 data_02085aa4;
 extern s32 data_02085aa8;
 extern s32 data_02085a90;
-extern u32 data_02085c24;
-extern s32 data_02085c34;
-extern u32 data_02085c30;
-extern s32 data_02085c2c;
-extern UnkStruct_020076ac *data_02085b14;
 extern void (*data_02085b18)(void);
 extern u16 data_0203bd34;
 class UnkStruct_020b2408;
@@ -58,22 +44,18 @@ extern s32 data_02085bf4[];
 extern s16 data_02085bcc[];
 extern s16 data_02085bc4[];
 extern const s32 *data_02085bd4[];
+extern u32 data_02085a88;
+extern u32 data_02085abc;
+extern s32 data_02085ac4;
+extern u32 data_02085acc;
 
 extern "C" {
-void func_02006918(void);
-void func_020204d0(s32 a, s32 b);
-void func_020068f0(u32 a);
-void func_02020628(void);
-void func_020066f8(void);
 void func_0200e50c(void);
-void func_020067dc(u32 a);
 void func_0200da60(void);
 void func_0200dd94(void);
-void func_02019b6c(void);
 void DC_StoreAll(void);
 void DC_FlushAll(void);
 
-void func_02006b64(void);
 void func_02006c7c(void);
 void func_02006ca4(void);
 void func_02006ee8(void);
@@ -94,4 +76,4 @@ void func_02006f6c(void);
 void func_02006fac(void);
 BOOL func_02006fb8(void);
 void func_0200700c(void);
-BOOL func_0200563c(void);
+void func_02006b64(void);

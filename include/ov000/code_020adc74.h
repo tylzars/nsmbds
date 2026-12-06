@@ -34,22 +34,10 @@ struct Unk020adc74C {
 
 extern u8 *data_ov000_020c7258;
 extern u32 data_ov000_020c76f4[];
-extern u8 data_ov000_020cacc0[2];
-extern u8 *data_ov000_020cad5c[2];
-extern u16 *data_ov000_020cafe0[];
-extern u16 *data_ov000_020cb1e0[];
 extern u16 data_ov000_020cad24[2];
 extern u8 data_ov000_020ca850;
-extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca870;
 extern u32 data_ov000_020ca8c0;
 extern u32 data_ov000_020ca8d0;
-extern u16 *data_ov000_020cad34;
-extern u16 *data_ov000_020cad18;
-extern s32 *data_ov000_020cad1c;
-extern s32 *data_ov000_020cad20;
-extern Unk020c356cFn data_ov000_020cae80[3];
 
-void func_0200738c(void);
-void func_ov000_020a04c0(void *a, void *b, s32 c);
 void func_ov010_020f453c(void *a, void *b, void *c, u32 d, u16 e);

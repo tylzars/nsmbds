@@ -20,48 +20,24 @@
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
 
-class UnkStruct_02023920;
-extern UnkStruct_02023920 data_0208b658;
 extern u8 data_ov001_020cebc4;
-extern u32 data_02085ad4[];
 extern s32 data_02039678;
 struct Unk0203967c {
     UnkStruct_020031f0 *(*mUnk_00)(void);
     u32 mUnk_04;
 };
 extern Unk0203967c data_0203967c;
-extern UnkStruct_02016428 data_0208adcc;
 extern UnkStruct_02003090 data_02088f48;
 extern u8 data_02088f30;
 extern s32 data_02085a84;
-extern u8 data_0208ae54[];
 extern s32 data_0208ae58;
 extern u8 data_020391e8[];
 
 extern "C" {
-void func_0200566c(u32 a);
-void func_0200564c(u32 a);
-void func_0200562c(u32 a);
-void func_0200567c(void);
 void func_02024ab8(void);
 void func_02024ad0(void *a);
 void func_0202337c(u32 a);
-void func_02006674(s32 a);
-void func_02006444(u32 a);
-s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d);
-s32 func_0200ee40(s32 a);
-void func_0200e7c4(u32 p);
-s32 func_0200e7ac(u32 p);
-void func_0200e7b8(u32 p);
-void func_0200e748(void);
-void func_02016438(void *a, void *b, u32 c);
-void func_020131fc(u32 a, u32 b);
-void func_02008980(void);
-s32 func_0200917c(u32 a, Unk02044cc8 *b);
-void func_02009510(u32 p);
 void func_ov052_021535a0(void);
-void func_020090f8(u32 a);
-u32 func_0200693c(void);
 }
 
 class UnkStruct_02003070 {

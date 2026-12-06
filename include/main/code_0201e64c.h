@@ -25,18 +25,15 @@ struct Unk0201eef8A {
 extern u32 data_02085aa4;
 extern s32 data_02085a7c;
 extern s32 data_02085a94;
-extern u8 data_02085a10;
 extern u8 data_02085a14;
 extern u8 data_02085a18;
 extern u8 data_02085a60;
-extern s32 data_02088b70;
 extern u32 data_0203c960[];
 extern u8 data_0208b084;
 extern u8 data_0208b088[];
 extern u8 data_0208b090[];
 extern s32 data_0208b09c;
-extern u8 data_0208b098[];
-extern u8 data_0208b0f4[];
+extern u8 data_0208b098[4];
 extern u8 data_ov000_020ca894;
 extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca8d0;
@@ -45,8 +42,6 @@ extern u8 data_ov000_020cbfc4[];
 
 extern "C" {}
 
-u32 func_0201f53c(u32 a, u32 b, u32 c);
-void func_02011df4(s32 a);
 u8 func_02013b98(s32 a);
 struct Unk020fa730A;
 Unk020fa730A *func_ov010_020fa77c(u8 a);

@@ -4,6 +4,7 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
+#include "main/code_02006b64.h"
 
 const s32 gCheckBitValues[4] = {1, 2, 3, 4};
 const u32 gCheckMaskBits[4] = {0x100, 0x200, 0x400, 0x800};

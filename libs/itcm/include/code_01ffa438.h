@@ -32,7 +32,6 @@ u32 OS_IsRunOnEmulator(void);
 void OS_Halt(void);
 u32 OS_GetProcMode(void);
 void (*OS_GetIrqFunction(u32 a))(u32);
-u32 func_01ffa600(void);
 u32 OS_EnableInterrupts(void);
 u32 OS_DisableInterrupts_IrqAndFiq(void);
 u32 OS_DisableInterrupts(void);

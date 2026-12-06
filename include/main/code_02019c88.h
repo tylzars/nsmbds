@@ -111,3 +111,4 @@ extern UnkStruct_0201a524 *data_0208ae60;
 extern UnkStruct_0201a524 *data_0208ae64;
 extern u32 data_02085aa4;
 extern const s16 data_02080304[];
+extern u8 data_0208ae54[2];

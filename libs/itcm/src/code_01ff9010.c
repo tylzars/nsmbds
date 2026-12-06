@@ -12,10 +12,10 @@ typedef struct Unk027e00c8 {
 } Unk027e00c8;
 
 extern volatile u32 NNS_G3dFlagGXDmaAsync;
-extern u32 data_02085714;
 extern void (*data_02085488[])(UnkStruct_01ff9010 *a, void *b, u8 *c, u32 d);
 #include "autoload_3/data_0208feac.h"
 #include "autoload_3/data_02092bb0.h"
+#include "code_02062530.h"
 extern u32 data_0208029c[];
 extern u8 data_020802bc[][4];
 extern u8 data_020802bd[][4];

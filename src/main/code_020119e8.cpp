@@ -2,6 +2,7 @@
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208b0f4.h"
 #include "main/code_02025a44.h"
+#include "ov000/code_020ac7bc.h"
 
 u32 data_0203aeb0[451][2] = {
     {0, 0},       {0, 1},       {0, 2},       {0, 3},       {0, 4},       {0, 5},       {0, 6},       {0, 7},

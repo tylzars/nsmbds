@@ -130,7 +130,6 @@ struct Unk020c090cA {
 
 extern s32 data_02085a7c;
 extern s32 data_02085a84;
-extern u8 data_ov052_0215c8a0[];
 extern u8 data_ov000_020cc0b4;
 extern u8 data_ov000_020cc0b8;
 extern u32 data_ov000_020cc0d4;
@@ -138,10 +137,5 @@ extern u16 data_ov000_020cc0d0[];
 extern u32 data_ov000_020cc0d8[];
 extern u32 data_ov000_020cc0e0[];
 extern u32 data_ov000_020cc0e8[];
-extern UnkStruct_020391e8 data_ov000_020cc14c[2];
 extern Unk020c090cB data_ov000_020cc150[];
 extern Unk020c090cB data_ov000_020cc154[];
-
-u8 func_02012a3c(u32 a);
-BOOL func_02006790(void);
-void func_ov000_020bd364(void);

@@ -85,15 +85,12 @@ public:
 };
 
 extern u64 data_0208af3c;
-extern u8 data_0208af44[];
-extern s32 data_0208af84[];
-extern u16 data_02088b50;
+extern u8 data_0208af44[64];
+extern s32 data_0208af84[64];
 extern s32 data_02085a84;
 extern s32 data_02085a94;
-extern u8 data_0208b08c[];
+extern u8 data_0208b08c[4];
 extern u8 data_0208b094[];
-extern u8 data_0208b098[];
-extern s32 data_0208b09c;
 extern Unk0201e1d4C *data_0208b0a0[];
 extern UnkStruct_020391e8 data_0208b0b4[];
 extern Unk0201e1d4C data_0208b0cc[];
@@ -102,12 +99,9 @@ extern "C" {
 s32 func_ov000_020b05ac(s32 a);
 }
 
-void func_02011d94(s32 a);
 Unk0201f184 *func_0201f184(u32 a, s32 *b);
 u8 func_0201f000(UnkStruct_02039208 *a);
 UnkStruct_02039208 func_0201e64c(u32 a, s32 b);
-u8 func_0201f518(s32 a);
-u32 func_02020260(s32 a);
 
 void func_0201dc04(void);
 void func_0201dd5c(void);

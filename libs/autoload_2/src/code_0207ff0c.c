@@ -1,6 +1,6 @@
 #include "code_0207ff0c.h"
+#include "code_0207ffb4.h"
 
-extern void func_0207ffb4(void *a, u32 b, u32 c, void (*d)(void *));
 extern void func_0204c0ac(void *a);
 
 void func_0207ff0c(void *a, u32 b, u32 c, void (*d)(void *)) {

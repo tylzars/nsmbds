@@ -19,6 +19,5 @@ public:
 };
 
 class UnkStruct_020b2408;
-s32 func_020200d4(s32 a, s32 b);
 
 extern UnkStruct_020b2408 *data_ov000_020cad40;

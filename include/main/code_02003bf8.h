@@ -51,17 +51,6 @@ struct Unk0203974c {
 
 extern Unk0203974c data_0203974c;
 extern Unk0200bed4A *data_0203978c[7];
-extern u8 data_020887f0;
-extern u8 data_0208ae54[];
-
-extern "C" {
-
-void *func_020087f0(u32 a);
-}
-
-u32 func_0200693c(void);
-void *func_0200869c(u32 a);
-void func_020087c0(void *a);
 
 void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c);
 void func_0200429c(Unk02003bf8D *out, s32 idx);

@@ -57,7 +57,4 @@ extern Unk021388a8Fn data_ov013_0213ba68;
 extern Unk021388a8Fn data_ov013_0213ba70;
 extern const s16 *data_ov013_0213ba9c[];
 extern const s16 *data_ov013_0213baa8[];
-extern u8 data_ov000_020ca880;
-extern u8 data_ov000_020ca898;
 extern u32 data_ov000_020ca8c0;
-extern s8 data_ov000_020ca298;

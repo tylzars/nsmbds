@@ -198,5 +198,3 @@ UnkStruct_020170ac *func_02014aa8(void);
 Unk02089524 *func_02014ab4(void);
 Unk02089524 *func_02014ac0(void);
 void func_02014dbc(u32 *a, u32 *b, u32 c);
-void func_02017184(void *a, u32 b);
-void func_020164b4(void *a);

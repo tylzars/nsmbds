@@ -257,7 +257,6 @@ extern const s32 data_ov019_0213712c[];
 extern const Vec3 data_ov019_02137144;
 
 class UnkStruct_0201325c;
-UnkStruct_0201325c *func_ov042_0214bdc4(UnkStruct_02039208 *a, s32 b);
 
 extern Unk0213746cFnB data_ov019_02137580[];
 extern Unk0213746cFn data_ov019_021372e0;
@@ -291,7 +290,6 @@ extern const s32 data_ov019_02137160[];
 
 void func_ov010_020f982c(s32 a, u8 b);
 class UnkStruct_0201325c;
-UnkStruct_0201325c *func_ov042_02149424(UnkStruct_02039208 *a, u32 b, u32 c);
 
 extern const s16 data_ov019_02137190[][2];
 extern Unk0213746cFn data_ov019_02137380;

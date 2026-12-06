@@ -3,6 +3,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "ov054/code_0216f70c_ov054.h"
 
 Unk0204c9a4W data_ov013_0213bd2c = {{func_ov013_0213b30c, 0x109, 0x9b}, 0};
 

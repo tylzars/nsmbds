@@ -6,6 +6,8 @@
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
 #include "main/code_020046d8.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020a0500.h"
 
 u32 func_020132a0(void) {
     u16 a;

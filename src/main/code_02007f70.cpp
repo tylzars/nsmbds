@@ -6,6 +6,9 @@
 #include "autoload_3/data_02085cfc.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
+#include "main/code_0200da60.h"
+#include "main/code_020132a0.h"
 
 char data_0203a280[] = "dFS_OpenFile";
 char data_0203a290[] = "dFS_ReadFile";

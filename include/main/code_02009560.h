@@ -21,8 +21,6 @@ struct Unk02022cb4 {
     /* 18 */ s32 mUnk_18;
 };
 
-extern u8 data_020887f8;
-extern u16 data_0208883c;
 extern const s32 data_020262d0[3];
 extern const s32 data_020262dc[4];
 

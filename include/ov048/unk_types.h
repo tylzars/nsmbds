@@ -20,7 +20,6 @@ extern const u16 data_ov048_02148720[16];
 extern const s32 data_ov048_02148740[25];
 extern const Unk020a47a0 data_ov048_02148704;
 extern Unk02148a5cFn data_ov048_02148b80;
-extern Unk0200bed4A *data_ov054_0216fd78[];
 
 class UnkStruct_021487fc : public UnkStruct_020986e0 {
 public:

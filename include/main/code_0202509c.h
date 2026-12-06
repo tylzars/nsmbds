@@ -15,27 +15,11 @@
 #include "code_02060f04.h"
 #include "main/code_02023acc.h"
 
-extern u8 data_02088804;
-extern u8 data_020887f0;
-extern u8 data_02088800;
-extern u16 data_0208883c;
 extern u16 data_ov130_02137de4;
 extern u8 data_0208b594;
 extern u8 data_0208b590;
-class UnkStruct_02023920;
-extern UnkStruct_02023920 data_0208b658;
 
-void func_02023bbc(u32 a, u32 b);
-void func_02023ba8(u32 a, u32 b);
-void func_02023b94(u32 a, u32 b);
-void func_02023b80(u32 a, u32 b);
-void func_02023b30(u32 a, u32 b);
-void func_020246f4(void);
-void func_020246d0(void);
 void func_02018ac0(void);
-void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e);
-BOOL func_02023370(void);
-void func_02024bec(u32 a, u32 b, u32 c);
 void func_ov130_02122770(s32 a);
 
 void func_020257e0(s32 a);

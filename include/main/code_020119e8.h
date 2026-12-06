@@ -13,7 +13,6 @@ extern s32 data_02085a84;
 extern s32 data_02085a7c;
 extern u16 data_02088b4c;
 extern s32 data_02088b54;
-extern s32 data_02088b5c;
 extern u8 data_02088f34;
 class UnkStruct_020b2408;
 extern UnkStruct_020b2408 *data_ov000_020cad40;
@@ -27,11 +26,7 @@ extern "C" {
 BOOL func_02012398(u32 a, UnkStruct_02039208 *b);
 }
 
-s32 func_ov000_020ad01c(UnkStruct_020b2408 *a, s32 b);
 s32 func_0201e020(s32 a);
-s32 func_020202a0(void);
-void func_02012638(void);
-void func_02012714(void);
 
 void func_020119e8(void);
 void func_02011acc(void);

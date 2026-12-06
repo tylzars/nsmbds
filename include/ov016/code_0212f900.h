@@ -170,11 +170,6 @@ void func_ov016_021302e0(NNSG3dRS *a);
 void func_ov010_020f98f4();
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
-void func_0202000c(s32 a);
-extern u8 data_ov000_020ca880;
-extern u8 data_ov000_020ca898;
-void func_0202004c(UnkStruct_02039208 *a);
-void func_0202002c(s32 a);
 
 extern const Unk020a47a0 data_ov016_0213378c;
 extern Unk02133a9cFn data_ov016_02133be0;

@@ -10,6 +10,7 @@
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
+#include "ov000/code_020a25ac.h"
 
 extern Unk0215ae64Fn data_ov052_0215b620;
 extern Unk0215ae64Fn data_ov052_0215b630;

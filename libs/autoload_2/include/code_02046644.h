@@ -41,6 +41,22 @@ u16 func_0204afdc(void);
 u16 func_0204a76c(void);
 u32 func_02046ba8(void);
 u16 func_02046c28(void);
+u32 func_020473bc(u32 a, u8 b, u32 c, u16 d);
+void func_02047cac(void);
+void func_02047cf0(void);
+void func_02047e94(void);
+void func_02047f30(void);
+void func_020480a4(void);
+void func_02048dfc(void);
+void func_020492a0(void);
+void func_0204a230(void);
+void func_0204a7bc(void);
+void func_0204a8b0(void);
+BOOL func_0204b078(void);
+BOOL func_0204b16c(void);
+BOOL func_0204b1a8(void);
+BOOL func_0204b504(void);
+BOOL func_0204b5dc(void);
 
 #ifdef __cplusplus
 }

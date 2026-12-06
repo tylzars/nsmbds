@@ -30,7 +30,6 @@ UnkStruct_020e5830 *func_ov008_020cc604(void);
 UnkStruct_020e5888 *func_ov008_020ccbd8(void);
 UnkStruct_020e58f0 *func_ov008_020cd2c0(void);
 BOOL func_ov008_020cd478(void);
-void func_02006c7c(void);
 
 extern void (UnkStruct_020e58f0::*data_ov008_020ee344[])();
 extern void (UnkStruct_020e58f0::*data_ov008_020ee34c[])();
@@ -42,5 +41,3 @@ extern MtxFx44 data_027e00d0;
 extern u16 data_ov000_020caa40[];
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);
-extern s32 data_02085ac4;
-extern u32 data_02085abc;

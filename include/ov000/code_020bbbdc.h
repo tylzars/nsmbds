@@ -81,46 +81,17 @@ struct Unk020bbbdcK {
 
 typedef void (UnkStruct_020b2408::*Unk020bbbdcFn)(u32);
 
-extern u8 data_ov000_020cac8c;
-extern u8 data_ov000_020cac80;
-extern s32 data_ov000_020cad08;
-extern s32 data_ov000_020cadbc[];
-extern s32 data_ov000_020cade4[];
 extern s32 data_ov000_020cad64[];
 extern s32 data_ov000_020cad9c[];
 extern s32 data_ov000_020cae14[];
-extern u16 data_ov000_020cacbc;
-extern u8 data_ov000_020caca8[];
-extern u8 data_ov000_020cacd8[];
 extern u16 data_ov000_020cacb0;
 extern u8 data_ov000_020caccc[];
-extern u8 data_ov000_020cacb4[];
-extern volatile u16 data_ov000_020cad00[];
-extern u8 data_ov000_020cac94;
-extern u8 data_ov000_020caca4[];
-extern u8 data_ov000_020cace0[];
-extern u8 data_ov000_020cacb8[];
-extern u8 data_ov000_020cacdc[];
-extern u8 data_ov000_020cac70;
 extern s32 data_ov000_020cacf4;
 extern s32 data_ov000_020cacfc;
 extern u8 data_ov000_020cace8[];
-extern s32 data_ov000_020cae70[2][2];
-extern s32 data_ov000_020cae60[2][2];
 extern s32 data_ov000_020cad0c;
 extern s32 data_ov000_020cae0c[];
-extern s32 data_ov000_020cadac[];
 extern s32 data_ov000_020c7b48[];
 extern s32 data_ov000_020ca8b4;
-
-void func_02011d94(s32 a);
-void func_02010fd4(u32 a, u32 b);
-u16 func_0201e18c(s32 a);
-u16 func_0201e134(s32 a);
-u16 func_0201e0ec(s32 a);
-u16 func_0201e094(s32 a);
-u32 func_0201f13c(u32 a);
-u32 func_0201f0f4(u32 a);
-u32 func_0201f160(u32 a);
 
 #include "ov000/code_020b2408.h"

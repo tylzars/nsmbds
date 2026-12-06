@@ -11,17 +11,7 @@ public:
     virtual s32 func_v3();
 };
 
-extern u8 data_0208b584;
 extern u8 data_0203d07c;
-extern s16 data_0208b5a4;
-extern s16 data_0208b5ac;
-extern s16 data_0208b5b0;
-extern s16 data_0208b5b4;
-extern s16 data_0208b5b8;
-extern s16 data_0208b5bc;
-extern s16 data_0208b5c0;
-extern s16 data_0208b5c4;
-extern s16 data_0208b5c8;
 
 void func_02023e6c(void);
 void func_02023e50(void);

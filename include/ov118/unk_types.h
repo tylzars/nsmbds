@@ -241,4 +241,3 @@ extern Unk0218fc44Fn data_ov118_0218fc10;
 extern Unk0218fc44Fn data_ov118_0218fc18;
 extern Unk0218fc44Fn data_ov118_0218fc20;
 extern Unk0218fc44Fn gDefaultFunc;
-extern Unk0200bed4A *data_ov054_0216f710;

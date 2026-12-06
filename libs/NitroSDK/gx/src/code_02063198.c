@@ -1,8 +1,7 @@
 #include "code_02063198.h"
 #include "code_02066a60.h"
 #include "code_02066e98.h"
-
-extern u32 data_02085714;
+#include "code_02062530.h"
 
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     if (data_02085714 != -1) {

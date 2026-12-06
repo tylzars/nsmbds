@@ -92,6 +92,7 @@ extern const u32 data_ov008_020e4184[2];
 extern const char data_ov008_020e418c[11];
 extern const Unk020e4198 data_ov008_020e4198[105];
 extern Unk0204c9a4W data_ov008_020ee2c8;
+extern u8 data_ov008_020f146c;
 
 s32 func_ov008_020e20f4(void);
 s32 func_ov008_020e206c(s16 a);

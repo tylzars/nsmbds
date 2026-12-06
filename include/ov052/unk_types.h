@@ -471,10 +471,6 @@ extern u8 data_ov052_0215c894;
 
 extern u8 data_ov052_0215c898;
 
-extern u8 data_ov052_0215c89c;
-
-extern u8 data_ov052_0215c8a0[2];
-
 extern const u8 data_ov052_0215aee4[4];
 extern const u8 data_ov052_0215aee8[4];
 extern const u8 data_ov052_0215aeec[8];

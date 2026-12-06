@@ -109,6 +109,5 @@ extern const Unk020a47a0 data_ov087_0217f560[4];
 extern const Unk0200ace4 data_ov087_0217f5d0;
 extern const Unk020a47a0 data_ov087_0217f5e0;
 extern Unk0201bc50A data_ov087_0217f60c;
-extern Unk0200bed4A *data_ov054_0216f714;
 
 void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

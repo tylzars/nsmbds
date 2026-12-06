@@ -345,23 +345,9 @@ extern Unk02022cb4 *data_ov000_020ca8d4;
 
 extern s32 data_ov000_020caa3c;
 
-extern u16 data_ov000_020cab0c;
-
-extern u16 data_ov000_020cab10;
-
-extern u8 data_ov000_020cac9c;
-
-extern u16 data_ov000_020cace4;
-
-extern u16 data_ov000_020cacec;
-
 extern s32 data_ov000_020cacf8;
 
 extern s32 data_ov000_020cad14;
-
-extern s32 data_ov000_020cad2c;
-
-extern s32 data_ov000_020cad54;
 
 extern u8 gCycleFrameIndex;
 
@@ -372,8 +358,6 @@ extern u8 gQuarterFrameIndex;
 extern u8 data_ov010_0212ad58;
 
 extern s32 data_ov010_0212ad60;
-
-extern u8 data_ov052_0215c89c;
 
 extern s16 data_ov127_020b1760;
 
@@ -416,8 +400,6 @@ extern s32 data_ov127_020b6f70;
 extern s32 data_ov127_020b8634;
 
 extern s32 data_ov127_020b8640;
-
-extern s32 data_ov127_020b876c;
 
 extern s16 data_ov130_02137de0;
 

@@ -14,8 +14,6 @@
 extern UnkStruct_020a4820 *data_ov000_020caac4;
 extern UnkStruct_020a4820 *data_ov000_020caac8;
 extern BOOL (*data_ov000_020caacc[])(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
-extern s32 data_ov000_020cab14;
-extern s32 data_02088bd8;
 
 void func_ov000_020a3d78(s32 a);
 

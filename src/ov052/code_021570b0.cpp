@@ -7,6 +7,8 @@
 #include "autoload_3/data_0208b4e8.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
+#include "main/code_02017768.h"
+#include "ov011/code_0212e6c0.h"
 
 Unk0204c9a4V data_ov052_0215bdec = {func_ov052_02159388, 6, 0xe};
 

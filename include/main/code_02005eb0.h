@@ -52,19 +52,13 @@ extern u16 data_0208faf0;
 extern u8 data_0208fae8;
 extern u32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
-extern u8 data_02085a2c;
-extern u32 data_02085acc;
 extern u32 data_02085aa4;
-extern s32 data_0203996c;
-extern u8 data_02039810;
 extern void (*data_02039968)(void *a, s32 b);
 extern void (*data_02039970[3])(void *a, s32 b);
 extern u8 data_02085a18;
 extern u8 data_02085a14;
-extern u32 data_02085abc;
 extern s32 data_02085a84;
 extern s32 data_02085a7c;
-extern u8 data_02085a20;
 extern const char data_02026258[];
 
 #ifdef __cplusplus
@@ -72,6 +66,9 @@ extern "C" {
 #endif
 u32 OS_GetProcMode(void);
 u32 OS_GetDTCMAddress(void);
+void func_02006444(u32 a);
+void func_02006674(s32 a);
+u32 func_0200693c(void);
 #ifdef __cplusplus
 }
 #endif
@@ -80,7 +77,6 @@ void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
 void func_020201c8(s32 a, s8 b);
 void func_02020250(s32 a, u32 b);
-s32 func_02020570(s32 a);
 u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);
 s32 func_020201b8(s32 a);
@@ -88,9 +84,6 @@ u32 func_02020240(s32 a);
 void func_020202b0(u32 a);
 void func_02020290(u32 a);
 void func_02020270(s32 a, u32 b);
-u32 func_0201f53c(u32 a, u32 b, u32 c);
-void func_020131fc(u32 a, u32 b);
-void func_02006b64(void);
 
 void func_02005eb0(void);
 void func_020061e4(void);
@@ -101,10 +94,8 @@ void func_020063ac(UnkStruct_02005eb0 *a, u16 *b, const char *c);
 void func_020063c4(u16 *a, u16 b, const char *c, char *d);
 void func_020063f8(u16 *a, u16 b, const char *c);
 void func_02006438(u16 *a, u16 b, s8 c);
-void func_02006444(u32 a);
 void func_020064a0(void);
 void func_0200658c(void);
-void func_02006674(s32 a);
 void func_02006690(void);
 void func_020066f8(void);
 void func_02006740(void);
@@ -116,7 +107,6 @@ void func_02006864(void);
 s32 func_02006868(u32 a);
 void func_020068f0(u32 a);
 void func_02006918(void);
-u32 func_0200693c(void);
 void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8,
                    u8 param_9, u8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15,
                    u32 param_16, u32 param_17);

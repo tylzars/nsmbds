@@ -17,7 +17,6 @@ struct Unk020c6ddc {
 };
 
 extern Unk020c6ddc data_ov000_020c6ddc[];
-extern s8 data_ov000_020ca298;
 
 void UpdateSlotKindsOrRemoveInPool(void);
 void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);

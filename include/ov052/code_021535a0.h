@@ -40,9 +40,7 @@ void func_ov053_0215cc9c(void);
 Unk02044cc8 *func_ov053_0215cc60(void);
 void func_ov000_020a3168(void);
 
-extern u32 data_ov000_020c6d54[2][4];
 extern Unk02022cb4 *data_ov000_020ca8d4;
-extern Unk02022cb4 *data_ov000_020ca8cc;
 extern void *data_ov052_0215b7c4[5];
 extern void *data_ov052_0215b7d8[5];
 extern void *data_ov052_0215b7a0[3];

@@ -2,6 +2,8 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02087630.h"
+#include "main/code_02016e98.h"
+#include "ov054/code_0216f614_ov054.h"
 
 void (UnkStruct_020ccaf4::*data_ov004_020ccdc0[3])() = {&UnkStruct_020ccaf4::func_ov004_020cc6a8,
                                                         &UnkStruct_020ccaf4::func_ov004_020cc5e8,

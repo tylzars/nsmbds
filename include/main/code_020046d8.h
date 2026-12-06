@@ -33,12 +33,7 @@ struct OSThread;
 
 #include "autoload_3/data_0208589c.h"
 extern u16 data_020850e8;
-extern s32 data_0208b668;
-extern u32 data_02085a78;
-extern u32 data_02085a74;
 #include "main/code_0201f2e0.h"
-extern u8 data_020887fc;
-extern u8 data_02039810;
 extern u8 data_02094384[];
 extern const u32 data_02026248[4];
 extern u8 data_02039808[8];
@@ -49,53 +44,22 @@ extern s32 (*data_02039824)(void);
 
 extern "C" {
 void func_ov001_020cceb4(void);
-void func_020666a8(u32 a);
 s32 PM_GetLCDPower(void);
 s32 PM_SetLCDPower(u32 a);
 }
 
-void func_020056a8(void);
-BOOL func_0200563c(void);
-BOOL func_0200565c(void);
-void func_02005ab0(void);
-void func_02005924(void);
-void func_02005230(void);
-void func_02005510(void);
-void func_020058c0(void);
-void func_02005620(void);
-void func_02009510(u32 p);
-void func_0200a0b4(void);
 class UnkStruct_02039208;
-void func_020125e8(void);
-void func_02012764(void);
 void func_020123d8(void);
-void func_02012744(void);
-void func_020125d4(void);
 void func_0200e040(void);
-void func_02006cf4(void);
 void func_0200e508(void);
-void func_0200700c(void);
 void func_02021654(void);
-void func_0200a594(void);
 void func_02006fac(void);
-BOOL func_02006fb8(void);
 u32 func_020132a0(void);
-void func_02014a44(void);
-void func_0201031c(void);
 void func_02010094(void);
-void func_02014a30(void);
 void func_02006f6c(void);
-void func_02013100(void);
-void func_02009424(void);
-void func_020097d0(void);
 void func_0202176c(void);
-void func_02010444(u32 a);
-void func_0200a9d0(void);
 void func_0202187c(void);
 void func_020133a4(void);
-void func_02014a58(void);
-void func_02013164(void);
-void func_020046c0(u32 a, void *b);
 
 void func_020046d8(void);
 void func_02004be0(void);

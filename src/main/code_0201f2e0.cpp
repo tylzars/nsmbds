@@ -5,6 +5,7 @@
 #include "main/code_0201f624.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
+#include "ov000/code_020986e0.h"
 
 u16 data_0203c83c[2] = {0x45, 0x105};
 char data_0203c868[8] = "E W5-";

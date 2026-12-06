@@ -14,7 +14,6 @@ struct Unk0201fb30 {
     /* 04 */ u32 mUnk_04;
 };
 
-class UnkStruct_021284e8;
 
 class UnkStruct_0201ff20 : public UnkStruct_020a0edc {
 public:
@@ -28,22 +27,16 @@ public:
 extern s32 data_02085a84;
 extern u32 data_0203cc44[];
 extern u32 data_0203c8c8[];
-extern s16 data_0208b344[];
-extern s16 data_0208b350[];
 extern s32 data_ov000_020ca8b4;
 
-void func_ov000_0209ab04(s32 a, s32 b);
 extern "C" {
 void func_ov010_020f9f50(void);
 void func_ov010_020f9ee0(void);
 void func_ov010_020f9ea4(void);
 void func_ov000_020bf150(s32 a);
+s32 func_020200d4(s32 a, s32 b);
 s32 _u32_div_f(s32 a, s32 b);
 }
-
-void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b);
-BOOL func_02006790(void);
-UnkStruct_021284e8 *func_02020608(u32 a);
 
 BOOL func_0201fb30(s32 a);
 s32 func_0201fbfc(s32 a);
@@ -88,7 +81,6 @@ void func_02020150(s32 a, s32 b);
 s32 func_0202013c(s8 a);
 void func_02020128(s32 a, s32 b);
 s32 func_02020114(s32 a);
-s32 func_020200d4(s32 a, s32 b);
 void func_020200c4(s32 a, s32 b);
 s32 func_020200b4(s32 a);
 void func_0202009c(s32 a, s32 b, s32 c);

@@ -91,7 +91,6 @@ extern Unk0218e0c4Fn data_ov117_0218e090;
 extern Unk0218e0c4Fn data_ov117_0218e098;
 extern Unk0218e0c4Fn data_ov117_0218e0a0;
 extern Unk0218e0c4Fn data_ov117_0218e0a8;
-extern Unk0200bed4A *data_ov054_0216fc30[];
 
 void func_ov117_0218dd34(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b);
 void func_ov117_0218dd4c(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b);

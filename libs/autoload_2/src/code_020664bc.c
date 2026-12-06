@@ -1,4 +1,5 @@
 #include "code_020664bc.h"
+#include "code_01ffd798.h"
 #include "code_0206f53c.h"
 #include "registers.h"
 #include "code_01ff80e0.h"
@@ -16,7 +17,6 @@ extern volatile u64 OSi_TickCounter;
 
 extern void func_020045ec(void);
 extern void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg);
-extern void func_01ffda6c(void);
 extern void CARD_LockRom(u16 a);
 extern void MI_StopDma(u32 a);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);

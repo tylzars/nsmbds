@@ -4,6 +4,7 @@
 #include "autoload_3/data_02087650.h"
 #include "autoload_3/data_020876b0.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
 
 UnkStruct_0201325c *func_ov007_020cc5d8(void) {
     return new UnkStruct_020cc5d8();

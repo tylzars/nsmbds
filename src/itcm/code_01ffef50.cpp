@@ -6,6 +6,7 @@
 #include "ov000/code_020a5b28.h"
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020adc74.h"
+#include "ov000/code_020a8198.h"
 
 u32 UnkStruct_020a6c28::func_01fff86c(const Unk0216c014 *b, u32 c) {
     u32 d;

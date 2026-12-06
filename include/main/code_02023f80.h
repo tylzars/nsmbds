@@ -35,14 +35,7 @@ void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 void func_ov130_02123768(void);
 
-void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e);
-void func_02023b30(u32 a, u32 b);
-void func_02023b44(u32 a, u32 b);
 void func_02023bfc(void);
-void func_02023b58(u32 a, u32 b);
-void func_02023b6c(u32 a, u32 b);
-void func_02023b80(u32 a, u32 b);
-void func_02023bd0(void);
 
 void func_02023f80(u32 a, u32 b, BOOL c);
 void func_0202411c(void);

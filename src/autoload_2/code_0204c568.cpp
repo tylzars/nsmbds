@@ -492,7 +492,6 @@ extern s32 data_02085224;
 extern s32 data_020852a8;
 extern s32 data_0208027c[];
 
-extern s32 func_0204e3f8(void);
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 

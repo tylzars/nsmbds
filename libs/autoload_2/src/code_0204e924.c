@@ -8,8 +8,6 @@
 #include "code_0205ea1c.h"
 #include "code_02066e98.h"
 
-extern s32 func_0204e52c(s32 a);
-extern s32 func_0204e3f8(void);
 extern void func_0204dcb4(s32 a, s32 b);
 extern s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo);
 extern void NNS_SndMain(void);

@@ -61,12 +61,6 @@ struct Unk02088850 {
     /* 1d */ u8 mUnk_1d;
 };
 
-extern u8 data_020887f0;
-extern u8 data_020887f8;
-extern u8 data_020887fc;
-extern u8 data_02088800;
-extern u16 data_0208883c;
-extern u8 data_02088a48;
 extern UnkStruct_02006ee4 data_02088a68;
 extern OSMessage data_02088884[];
 extern UnkStruct_02088898 data_02088898;
@@ -81,7 +75,6 @@ extern u16 data_0203bf9c[16];
 extern "C" {}
 
 void func_02044308(void *a, u32 b);
-BOOL func_02011058(void);
 BOOL func_02011328(u32 a);
 void func_02011344(u32 a);
 void func_02011364(u32 a);

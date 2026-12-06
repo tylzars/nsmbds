@@ -7,7 +7,6 @@ extern s32 func_0204dc6c(s32 a, s32 b, s32 c);
 extern s32 func_0204dc2c(s32 a, s32 b, s32 c);
 extern void func_0204dcb4(s32 a, s32 b);
 extern s32 NNS_SndPlayerWriteGlobalVariable(s32 a, s16 b);
-extern void func_0205dd5c(s32 a);
 
 #include "autoload_3/data_0208fb98.h"
 

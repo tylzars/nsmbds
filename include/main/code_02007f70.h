@@ -15,25 +15,12 @@
 #include "code_0206af5c.h"
 #include "main/code_02008a6c.h"
 
-extern s32 data_02085c2c;
-extern s32 data_02085c34;
 extern char data_0203a280[];
 extern char data_0203a290[];
 extern char data_0203a2a0[];
 extern char data_0203a2b4[];
 extern void *(*data_0203a390[])(FSFile *, s32);
 
-extern "C" {
-}
-
-s32 func_0200e660(s32 a);
-u32 func_02009394(u32 a);
-void *func_02008f50(u32 a);
-void func_02008ff4(void);
-s32 func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
-s32 func_02013bd0(UnkStruct_020076ac *a);
-s32 func_02008e54(FSFile *a, u32 b);
-s32 func_02008e00(void *a);
 void func_020045ec(void);
 
 u32 func_02008588(u32 a, u32 b);

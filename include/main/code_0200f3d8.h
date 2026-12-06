@@ -22,33 +22,10 @@ struct Unk02046e98 {
     /* 24 */ u8 mUnk_24;
 };
 
-extern u8 data_020887f0;
-extern u8 data_020887f4;
-extern u8 data_020887f8;
-extern u8 data_020887fc;
-extern u8 data_02088800;
-extern u8 data_02088804;
-extern u8 data_02088810;
-extern u8 data_02088814;
-extern u8 data_02088818;
-extern u8 data_0208882c;
-extern u8 data_02088830;
-extern u16 data_0208883c;
-extern u16 data_02088840;
-extern u16 data_02088844;
-extern u8 *data_02088854;
 extern void (*data_02088860)(void);
 extern s32 data_02088874;
 
 extern "C" {}
-
-void func_02005230(void);
-void func_0200ec78(void);
-void func_0200ef4c(void);
-void func_0200efdc(void);
-void func_0200f170(void);
-void func_0200f310(void);
-void func_02011658(void);
 
 void func_0200f3d8(void);
 void func_0200f474(Unk02088850 *a);

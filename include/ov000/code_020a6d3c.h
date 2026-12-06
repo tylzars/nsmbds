@@ -59,10 +59,6 @@ void func_ov000_020a8154(UnkStruct_020a6c28 *a, u16 b, u16 c);
 void func_ov000_020a8170(UnkStruct_020a6c28 *a, s32 b, s32 c);
 
 class UnkStruct_020b2408;
-void func_ov000_0209aad0(UnkStruct_02039208 *a, u32 b, s32 c);
-BOOL func_02020354(s32 a);
-u32 func_0201e944(s32 a, s32 b, s32 c);
-void func_0201e35c(s32 a, s32 b);
 u32 func_0202040c(s32 a);
 
 extern const Unk020c29d8 data_ov000_020c29d8[19];
@@ -72,5 +68,4 @@ extern const s32 data_ov000_020c25fc[6];
 extern const s32 data_ov000_020c272c[19][2];
 extern const s32 data_ov000_020c27c4[19][2];
 extern const s32 data_ov000_020c2ba0[19][6];
-extern u8 data_0208b084;
 extern s32 data_02085a84;

@@ -115,5 +115,4 @@ public:
 extern Unk0216d030Fn data_ov054_02171740;
 extern Unk0216d030Fn data_ov054_02171748;
 
-UnkStruct_0216cef8 *func_ov054_021543ec(void);
 UnkStruct_0216d030 *func_ov054_02154e94(void);

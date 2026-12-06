@@ -18,6 +18,7 @@
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208af3c.h"
 #include "main/code_02025a44.h"
+#include "ov054/code_0216f70c_ov054.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

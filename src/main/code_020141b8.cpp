@@ -8,6 +8,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02025a44.h"
 #include "main/code_02012638.h"
+#include "ov011/code_0212e6c0.h"
 
 u8 func_02017740(s32 a, s32 b, s32 c) {
     u8 r;

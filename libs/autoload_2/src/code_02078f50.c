@@ -12,9 +12,9 @@ extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 extern Unk02098060 data_02098060;
 #include "autoload_3/data_02098040.h"
+#include "code_02070ccc.h"
 
 extern void MBi_CheckWmErrcode(u16 a, s32 b);
-extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern u32 MBi_IsSendEnabled(void);
 extern u32 MBi_CommEnd(void);
 extern void func_020045ec(void);

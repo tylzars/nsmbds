@@ -7,9 +7,7 @@
 #include "registers.h"
 #include "main/code_02025a44.h"
 
-extern u8 data_ov000_020cac94;
 extern u16 data_ov000_020cad50[];
-extern u16 *data_ov000_020cb1e0[];
 
 extern u16 data_ov000_020c8884[];
 extern u16 data_ov000_020c77f8[];

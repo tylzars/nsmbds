@@ -44,7 +44,6 @@ typedef struct Unk02048c50 {
 void func_02048890(Unk02048890M *p);
 void func_02048c50(Unk02048c50 *a);
 void func_02048db4(void);
-void func_02048dfc(void);
 void func_02048ed4(Unk02048ed4 *a);
 void func_02048f3c(Unk02048890 *h, Unk02048890N *n);
 void func_02048f84(Unk02048890 *h, Unk02048890N *n);
@@ -55,7 +54,6 @@ Unk02048890N *func_020490bc(Unk02048890 *h, s32 a);
 Unk02048890N *func_020490f4(Unk02048890 *h, s32 a, s32 b);
 Unk02048890N *func_0204916c(Unk02048890 *h, s32 a, s32 b);
 void func_020491b4(Unk02048890 *h, Unk02048890N *n, u32 k);
-void func_020492a0(void);
 
 extern u8 data_0208025c[0x20];
 

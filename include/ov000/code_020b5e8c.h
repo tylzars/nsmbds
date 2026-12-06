@@ -17,10 +17,7 @@
 class UnkStruct_020b2408;
 typedef void (UnkStruct_020b2408::*Unk020c356cFn)();
 
-extern u8 data_ov000_020cacc0[2];
 extern u8 data_ov000_020ca870;
-extern u8 *data_ov000_020cad38;
-
 
 extern u16 data_ov000_020c7570[];
 extern u16 data_ov000_020c7374[];
@@ -33,6 +30,3 @@ extern u16 data_ov000_020c7264[];
 extern u16 data_ov000_020c7628[];
 extern u16 data_ov000_020c75c8[];
 extern u16 data_ov000_020c75e8[];
-extern Unk020c356cFn data_ov000_020cb8a0[76];
-extern Unk020c356cFn data_ov000_020cbb00[76];
-extern Unk020c356cFn data_ov000_020cb3e0[76];

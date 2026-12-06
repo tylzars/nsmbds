@@ -226,18 +226,11 @@ public:
 extern const s16 data_ov011_0212e218[];
 extern const s16 data_ov011_0212e21c[];
 extern const s16 data_ov011_0212e220[];
-extern u8 data_ov000_020cacd0[];
-extern u8 data_ov000_020ca880;
-extern u8 data_ov000_020ca898;
 extern u8 data_02085a0c;
 
-extern s16 data_0208b350[];
 extern s32 data_02085a84;
 
 void func_020201c8(s32 a, s8 b);
-void func_02020150(s32 a, s32 b);
-void func_02020128(s32 a, s32 b);
-void func_0202048c(s32 a);
 void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b);
 void func_ov000_020a189c(u32 a);
 void func_ov000_020a183c(s32 a, u32 b);

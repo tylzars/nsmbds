@@ -97,18 +97,7 @@ struct Unk02012abc {
 
 extern Unk02088bdcA data_02088bdc;
 extern u16 data_02088b4c;
-extern s32 data_02088b70;
-extern s32 data_02088b6c;
-extern s32 data_02088b74;
-extern s32 data_02088b64;
-extern s32 data_02088b88;
-extern s32 data_02088b68;
-extern s32 data_02088b80;
-extern s32 data_02088b7c;
-extern u16 data_02088b50;
 extern s32 data_02088b78;
-extern s32 data_02088b60;
-extern u8 data_02088bb4[];
 extern s32 data_02088bd4;
 extern s32 data_02088bd8;
 extern u8 data_0203bcc8;
@@ -123,7 +112,6 @@ extern u32 data_02088f38;
 extern UnkStruct_02003090 data_02088f48;
 
 extern "C" {
-s32 func_02020570(s32 a);
 u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);
 s32 func_020201b8(s32 a);
@@ -132,10 +120,9 @@ void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
 void func_020201c8(s32 a, s8 b);
 void func_02020250(s32 a, u32 b);
+void func_020131fc(u32 a, u32 b);
 }
 
-void func_02012624(void);
-s32 func_02008cd8(const u8 *a, void *b, u32 c);
 void func_02006ca4(void);
 
 void func_02012638(void);
@@ -178,5 +165,4 @@ void func_02013164(void);
 UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c);
 UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d);
 void func_020131d8(u32 a);
-void func_020131fc(u32 a, u32 b);
 void func_0201325c(void);

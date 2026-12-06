@@ -6,6 +6,7 @@
 #include "autoload_3/data_0208b584.h"
 #include "overlay_ids.h"
 #include "registers.h"
+#include "main/code_02023370.h"
 
 static inline BOOL func_0202509c_inline(void) {
     return data_02088800 == 2;

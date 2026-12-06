@@ -18,6 +18,7 @@ struct Unk0214e308B {
 };
 
 UnkStruct_0201325c *func_ov042_0214e420(UnkStruct_02039208 *a, u32 b);
+BOOL func_ov042_021516f0(void);
 
 extern Unk021526e0Fn data_ov042_021525c0;
 extern Unk021526e0Fn data_ov042_02152610;

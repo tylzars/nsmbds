@@ -22,5 +22,3 @@ struct Unk0201c1e4B : Unk0201cd7c {
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
 };
-
-extern s32 data_0208ae98;

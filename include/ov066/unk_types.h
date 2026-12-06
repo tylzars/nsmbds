@@ -52,8 +52,6 @@ extern const s16 data_ov066_02178898[2];
 extern const s32 data_ov066_0217889c[2];
 extern const Unk0216c014 data_ov066_021788a4;
 
-s32 func_ov042_021516f0(void);
-
 class UnkStruct_02178b04;
 typedef BOOL (UnkStruct_02178b04::*Unk02178b04Fn)(s32);
 

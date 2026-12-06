@@ -41,10 +41,6 @@ struct Unk0201f3a4B {
     /* 10 */ s32 *mUnk_10;
 };
 
-u16 func_ov000_02099590(u32 a);
-
-BOOL func_02009b94(u32 a);
-
 BOOL func_0201f60c(s32 a);
 s32 func_0201f5fc(s32 a);
 s32 func_0201f5e8(s32 a);

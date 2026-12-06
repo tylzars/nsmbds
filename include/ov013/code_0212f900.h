@@ -288,9 +288,6 @@ void func_ov013_0213885c(s32 a);
 void func_ov013_021305ec(Unk02021108A *a);
 void func_ov010_020fa838(s32 a);
 void func_ov010_020f98f4();
-void func_0202004c(UnkStruct_02039208 *a);
-void func_0202002c(s32 a);
 Unk02021bf0 *func_02022a04(u32 a);
-u32 func_0200e6f4(void);
 
 extern Unk0212f900A data_ov013_0213b760;

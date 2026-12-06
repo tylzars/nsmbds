@@ -336,9 +336,7 @@ public:
     /* a934 */ s32 mUnk_a934[2];
     /* a93c */ Unk020ac7bcB mUnk_a93c;
 };
-UnkStruct_021284e8 *func_02020608(u32 a);
 
-extern u8 data_ov000_020cac70;
 extern u8 data_ov000_020ca850;
 extern s32 data_ov010_0212ae58;
 extern s32 data_02085a84;

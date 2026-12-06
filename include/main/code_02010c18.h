@@ -22,12 +22,10 @@ extern u8 data_02088a58[4];
 extern u8 data_02088a5c[4];
 extern u8 data_02088a64[4];
 extern s32 data_02085a90;
+extern u8 data_02088a48;
 
 void operator delete(void *a);
 u32 func_020442dc(void);
-void func_0204ef04(void);
-s32 func_0204f194(s32 a);
-void func_02012638(void);
 
 BOOL func_02010df8(u32 a, u32 b, u8 *c);
 void func_02010e40(u32 a);

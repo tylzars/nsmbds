@@ -7,6 +7,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
 #include "overlay_ids.h"
+#include "main/code_02006b64.h"
 
 const u32 data_02026248[4] = {0x1000, 0x0, 0x0, 0x1000};
 

@@ -65,7 +65,6 @@ extern const u32 data_0202665c[5];
 extern const Unk020877a0 data_02026684;
 extern const Unk020148b4C data_02026734[12];
 
-extern s32 data_0208b668;
 extern s32 (*data_02039824)(void);
 
 extern "C" {}
@@ -79,15 +78,10 @@ void func_02017314(void);
 void func_0201739c(void);
 void func_02017510(void);
 void func_02017560(void);
-void func_02005910(void);
 void func_020051ec(void);
 void func_02005198(void);
 void func_0200514c(u32 a);
 void func_02010094(void);
 void func_020123d8(void);
-void func_02014a30(void);
-void func_02014a44(void);
 void func_02006f6c(void);
 void func_02006fac(void);
-void func_0200a594(void);
-void func_02011e3c(s32 a);

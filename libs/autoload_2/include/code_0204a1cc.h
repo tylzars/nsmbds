@@ -32,17 +32,13 @@ typedef struct Unk0204a1ccE {
 } Unk0204a1ccE;
 
 BOOL AreMultiBootChildrenBootable(void);
-void func_0204a230(void);
 void func_0204a2e4(s32 a);
 void func_0204a3a8(s32 a);
 void func_0204a46c(s32 a);
 BOOL func_0204a500(const u8 **a);
 void func_0204a5e8(const u8 **a, u16 b);
 void func_0204a640(s32 a, s32 b);
-u16 func_0204a76c(void);
 BOOL func_0204a77c(void);
-void func_0204a7bc(void);
-void func_0204a8b0(void);
 BOOL func_0204a8d8(u8 *a);
 s32 func_0204a940(s32 a);
 void func_0204a960(s32 a);

@@ -93,9 +93,6 @@ inline s32 func_0200b8c8_inline(s32 a, s32 b) {
 }
 
 extern s32 data_020876f8;
-extern u16 data_020876ec;
-extern u16 data_020876e0;
-extern u16 data_020876f0;
 extern const Unk02026314 data_02026314[12];
 
 BOOL func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);

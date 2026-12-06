@@ -16,6 +16,7 @@
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
+#include "ov054/code_0216e3ac_ov054.h"
 
 extern Unk020ce6c4Fn data_ov009_020da634;
 extern Unk020ce6c4Fn data_ov009_020da63c;

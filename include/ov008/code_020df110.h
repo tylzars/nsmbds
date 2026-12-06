@@ -109,7 +109,6 @@ extern s32 data_ov008_020eee64[];
 extern s32 data_ov008_020ef064[];
 extern s32 data_ov008_020efa64[];
 extern u8 data_ov008_020f1468;
-extern u8 data_ov008_020f146c;
 
 void func_ov008_020df58c(void);
 BOOL func_ov008_020df5f4(void);

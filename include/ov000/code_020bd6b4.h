@@ -70,11 +70,10 @@ extern void *data_ov000_020c9fe4[];
 extern u32 data_ov000_020ca01c[];
 extern s32 data_ov010_0212ad70[];
 extern u8 data_ov000_020ca86c;
-extern u8 data_ov000_020ca880;
 extern u32 data_ov000_020ca8c0;
-extern s32 data_02088bd4;
 extern u8 data_02085a60;
 extern UnkStruct_020030d8 data_ov000_020cc14c[2];
+extern u8 data_ov052_0215c8a0[2];
 
 void func_ov000_020be084(void *a);
 s32 func_ov000_020be490(void);

@@ -320,8 +320,6 @@ extern s32 data_ov008_020ee8b4;
 
 extern s32 data_ov008_020ee8bc;
 
-extern u8 data_ov008_020f146c;
-
 extern u8 data_ov008_020f15b0;
 
 extern u8 data_ov008_020f15b4;

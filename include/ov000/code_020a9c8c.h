@@ -34,8 +34,6 @@ BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
 class UnkStruct_020b2408;
 u32 func_0202040c(s32 a);
-BOOL func_02020354(s32 a);
-void func_ov000_0209aad0(UnkStruct_02039208 *a, u32 b, s32 c);
 
 extern const u8 data_ov000_020c2598[20];
 extern const u8 data_ov000_020c25ac[20];

@@ -121,8 +121,5 @@ public:
 };
 
 void func_02019b78(void);
-void func_02019b6c(void);
 NNSG3dResMdl *func_02019b7c(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c);
-BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);
-BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL func_02019740(NNSG3dResDict *a, s32 b, MtxFx43 *c);

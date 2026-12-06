@@ -11,8 +11,6 @@ typedef struct Unk01ffe0e4C {
     /* 04 */ s32 mUnk_04;
 } Unk01ffe0e4C;
 
-extern s32 data_ov000_020cab18;
-
 #ifdef __cplusplus
 }
 #endif
