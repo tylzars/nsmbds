@@ -1305,7 +1305,7 @@ void UnkStruct_0212a2a0::DrawItem() {
     func_ov130_02126290(data_02042590[data_ov130_02138b44[mUnk_44 == 0] + mUnk_10], mUnk_04, mUnk_06);
 }
 
-s32 UnkStruct_02138bb0::func_v2() {
+s32 UnkStruct_02138bb0::TryContinueVBlankWrite() {
     if (mUnk_24 != 0) {
         G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &mUnk_04, mUnk_14, mUnk_18, mUnk_1c, mUnk_20);
     } else {

@@ -386,7 +386,7 @@ s32 UnkStruct_02138de4::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_02138da0::func_v3() {
+s32 UnkStruct_02138da0::UpdateOnVBlank() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4408;
     return 1;

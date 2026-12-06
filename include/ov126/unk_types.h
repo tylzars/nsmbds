@@ -73,8 +73,8 @@ class UnkStruct_0209a850 : public UnkStruct_02023e00 {
 public:
     UnkStruct_0209a850();
     ~UnkStruct_0209a850();
-    virtual s32 func_v2();
-    virtual s32 func_v3();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
     void func_ov126_020996c8(s32 a);
     void func_ov126_02099700();
     void func_ov126_02099730();

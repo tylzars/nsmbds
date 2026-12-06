@@ -184,7 +184,7 @@ static inline Unk020995dcA func_ov126_020995dc_inline() {
     return v1;
 }
 
-s32 UnkStruct_0209a850::func_v2() {
+s32 UnkStruct_0209a850::TryContinueVBlankWrite() {
     switch (mUnk_40c) {
         case 0:
             func_ov126_02099730();
@@ -205,7 +205,7 @@ s32 UnkStruct_0209a850::func_v2() {
     return 1;
 }
 
-s32 UnkStruct_0209a850::func_v3() {
+s32 UnkStruct_0209a850::UpdateOnVBlank() {
     if (mUnk_410 != 0) {
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4408;

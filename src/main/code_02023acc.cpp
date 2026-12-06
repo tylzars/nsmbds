@@ -41,13 +41,13 @@ void func_02023e6c(void) {
 
 void func_02023e50(void) {
     if (data_0208b5e4 != 0) {
-        data_0208b5e4->func_v1();
+        data_0208b5e4->UpdateBeforeGeometryFlush();
     }
 }
 
 void func_02023e00(void) {
     if (data_0208b5e4 != 0) {
-        if (data_0208b5e4->func_v0() == 0) {
+        if (data_0208b5e4->TryContinueFrameStart() == 0) {
             func_02023adc();
             func_02023b14();
             return;
@@ -65,7 +65,7 @@ void func_02023e00(void) {
 
 void func_02023c78(void) {
     if (data_0208b5e4 != 0) {
-        if (data_0208b5e4->func_v2() == 0) {
+        if (data_0208b5e4->TryContinueVBlankWrite() == 0) {
             return;
         }
     }
@@ -90,7 +90,7 @@ void func_02023c78(void) {
 
 void func_02023c54(void) {
     if (data_0208b5e4 != 0) {
-        data_0208b5e4->func_v3();
+        data_0208b5e4->UpdateOnVBlank();
     }
     data_0208b584 = 0;
 }
@@ -175,19 +175,19 @@ void func_02023adc(void) {
     }
 }
 
-s32 UnkStruct_02023e00::func_v0() {
+s32 UnkStruct_02023e00::TryContinueFrameStart() {
     return 1;
 }
 
-s32 UnkStruct_02023e00::func_v1() {
+s32 UnkStruct_02023e00::UpdateBeforeGeometryFlush() {
     return 1;
 }
 
-s32 UnkStruct_02023e00::func_v2() {
+s32 UnkStruct_02023e00::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_02023e00::func_v3() {
+s32 UnkStruct_02023e00::UpdateOnVBlank() {
     return 1;
 }
 #pragma thumb off

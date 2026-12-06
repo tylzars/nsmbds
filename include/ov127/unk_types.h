@@ -38,10 +38,10 @@ extern MicState gMicState;
 class SceneForwarder : public UnkStruct_02023e00 {
 public:
     SceneForwarder();
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual s32 func_v2();
-    virtual s32 func_v3();
+    virtual s32 TryContinueFrameStart();
+    virtual s32 UpdateBeforeGeometryFlush();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
 
     /* 04 */ UnkStruct_02099be0 *mScene;
 };

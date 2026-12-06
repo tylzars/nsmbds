@@ -201,28 +201,28 @@ SceneForwarder::SceneForwarder() {
     mScene = 0;
 }
 
-s32 SceneForwarder::func_v0() {
+s32 SceneForwarder::TryContinueFrameStart() {
     if (mScene != 0) {
         mScene->TryContinueFrameStart();
     }
     return 1;
 }
 
-s32 SceneForwarder::func_v1() {
+s32 SceneForwarder::UpdateBeforeGeometryFlush() {
     if (mScene != 0) {
         mScene->UpdateBeforeGeometryFlush();
     }
     return 1;
 }
 
-s32 SceneForwarder::func_v2() {
+s32 SceneForwarder::TryContinueVBlankWrite() {
     if (mScene == 0) {
         return 1;
     }
     return mScene->TryContinueVBlankWrite();
 }
 
-s32 SceneForwarder::func_v3() {
+s32 SceneForwarder::UpdateOnVBlank() {
     if (mScene != 0) {
         mScene->UpdateOnVBlank();
     }

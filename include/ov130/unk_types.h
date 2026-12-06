@@ -155,7 +155,7 @@ typedef struct Unk02138bb0A {
 
 class UnkStruct_02138bb0 : public UnkStruct_02023e00 {
 public:
-    virtual s32 func_v2();
+    virtual s32 TryContinueVBlankWrite();
     void func_ov130_0212a014();
     void func_ov130_0212a100(Unk02138bb0A *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
@@ -174,7 +174,7 @@ extern UnkStruct_02138bb0 data_ov130_0213ac78;
 
 class UnkStruct_02138da0 : public UnkStruct_02023e00 {
 public:
-    virtual s32 func_v3();
+    virtual s32 UpdateOnVBlank();
 };
 extern UnkStruct_02138da0 data_ov130_0213acb8;
 
