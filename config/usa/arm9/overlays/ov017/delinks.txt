@@ -12,7 +12,7 @@ src/ov017/code_0212f900_ov017.cpp:
     .init       start:0x02133980 end:0x02133b58
     .rodata     start:0x02133894 end:0x02133964
     .ctor       start:0x02133b58 end:0x02133b5c
-    .data       start:0x02133bd0 end:0x02133cf8
+    .data       start:0x02133b60 end:0x02133cf8
     .bss        start:0x02133e40 end:0x02133eb0
 
 // provisional: file name and boundaries

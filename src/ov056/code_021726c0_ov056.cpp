@@ -575,13 +575,25 @@ void UnkStruct_ov056_021726c0::RefreshNodePositionsAfterDraw() {
 const s16 data_ov056_0217529c[2] = {0, -0x8000};
 const s16 data_ov056_02175294[2] = {0x2000, -0x2000};
 const u16 data_ov056_02175298[2] = {0x28, 0x20};
-const s32 data_ov056_021752b0[2] = {0x10000, 0};
 const u16 data_ov056_021752a0[4] = {0, 2, 4, 0};
 const s32 data_ov056_021752a8[2] = {-0x4000, -0x4000};
-Unk021726c0Fn data_ov056_02175944 = (Unk021726c0Fn) &UnkStruct_ov056_021726c0::func_ov056_0217336c;
-Unk021726c0Fn data_ov056_02175954 = func_ov056_021726c0_inline1();
-Unk021726c0Fn data_ov056_0217594c = (Unk021726c0Fn) &UnkStruct_ov056_021726c0::func_ov056_02172e18;
 const s32 data_ov056_021752b8[2] = {0x3000, 0x6000};
+u16 data_ov056_02175940;
+static inline Unk021726c0Fn func_ov056_0217336c_inline();
+
+static inline Unk021726c0Fn func_ov056_02172e18_inline() {
+    return (Unk021726c0Fn) &UnkStruct_ov056_021726c0::func_ov056_02172e18;
+}
+
+Unk021726c0Fn data_ov056_02175944 = func_ov056_0217336c_inline();
+Unk021726c0Fn data_ov056_02175954 = func_ov056_021726c0_inline1();
+
+static inline Unk021726c0Fn func_ov056_0217336c_inline() {
+    return (Unk021726c0Fn) &UnkStruct_ov056_021726c0::func_ov056_0217336c;
+}
+
+Unk021726c0Fn data_ov056_0217594c = func_ov056_02172e18_inline();
+const s32 data_ov056_021752b0[2] = {0x10000, 0};
 const Unk0216c014 data_ov056_021752c0 = {0, 0, 0};
 const Unk0216c014 data_ov056_021752cc = {0, 0x8000, 0x8000};
 const Unk020a47a0 data_ov056_021752d8 = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};

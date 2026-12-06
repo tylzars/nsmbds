@@ -217,23 +217,6 @@ public:
 
 extern const s32 data_ov019_0213704c[];
 extern const s32 data_ov019_02137180[];
-extern Unk0213746cFn data_ov019_02137378;
-extern Unk0213746cFn data_ov019_02137428;
-extern Unk0213746cFn data_ov019_02137320;
-extern Unk0213746cFn data_ov019_02137328;
-extern Unk0213746cFn data_ov019_02137330;
-extern Unk0213746cFn data_ov019_02137360;
-extern Unk0213746cFn data_ov019_02137370;
-extern Unk0213746cFn data_ov019_02137388;
-extern Unk0213746cFn data_ov019_021373a8;
-extern Unk0213746cFn data_ov019_021373b0;
-extern Unk0213746cFn data_ov019_021373d8;
-extern Unk0213746cFn data_ov019_021373e8;
-extern Unk0213746cFn data_ov019_021373f0;
-extern Unk0213746cFn data_ov019_021373f8;
-extern Unk0213746cFn data_ov019_02137418;
-extern Unk0213746cFn data_ov019_02137420;
-extern Unk0213746cFn data_ov019_02137438;
 extern const s16 data_ov019_02137040[];
 extern const s32 data_ov019_02137054[];
 extern const s32 data_ov019_0213705c[];
@@ -245,13 +228,6 @@ extern const Vec3 data_ov019_02137144;
 class UnkStruct_0201325c;
 
 extern Unk0213746cFnB data_ov019_02137580[];
-extern Unk0213746cFn data_ov019_021372e0;
-extern Unk0213746cFn data_ov019_021372f8;
-extern Unk0213746cFn data_ov019_02137308;
-extern Unk0213746cFn data_ov019_02137310;
-extern Unk0213746cFn data_ov019_02137368;
-extern Unk0213746cFn data_ov019_02137408;
-extern Unk0213746cFn data_ov019_02137410;
 extern const Unk020a47a0 data_ov019_021371a4;
 extern Unk0213746cFnC data_ov019_02137440[];
 extern Unk0213746cFnC data_ov019_0213744c[];
@@ -278,39 +254,18 @@ void StartShakeOnMatchingSlots(s32 a, u8 b);
 class UnkStruct_0201325c;
 
 extern const s16 data_ov019_02137190[][2];
-extern Unk0213746cFn data_ov019_02137380;
-extern Unk0213746cFn data_ov019_02137390;
 
 extern const Unk0213746cC data_ov019_021371c0[];
 extern const Unk0216c014 data_ov019_02137170;
-extern Unk0213746cFn data_ov019_02137300;
-extern Unk0213746cFn data_ov019_02137400;
 
 extern const u8 data_ov019_0213703c[];
 extern const s32 data_ov019_0213706c[];
-extern Unk0213746cFn data_ov019_021372e8;
-extern Unk0213746cFn data_ov019_02137318;
-extern Unk0213746cFn data_ov019_02137350;
-extern Unk0213746cFn data_ov019_02137430;
 
 BOOL func_ov040_021462c8();
 BOOL LoadKillerNsbmd();
 BOOL LoadBombheiFiles();
 
 extern const s32 data_ov019_02137064[];
-extern Unk0213746cFn data_ov019_02137340;
-extern Unk0213746cFn data_ov019_02137348;
-extern Unk0213746cFn data_ov019_021372f0;
-extern Unk0213746cFn data_ov019_021373e0;
-
-extern Unk0213746cFnB data_ov019_02137338;
-extern Unk0213746cFnB data_ov019_02137358;
-extern Unk0213746cFnB data_ov019_02137398;
-extern Unk0213746cFnB data_ov019_021373a0;
-extern Unk0213746cFnB data_ov019_021373b8;
-extern Unk0213746cFnB data_ov019_021373c0;
-extern Unk0213746cFnB data_ov019_021373c8;
-extern Unk0213746cFnB data_ov019_021373d0;
 
 void func_ov019_0212fd4c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
 void func_ov019_02130328(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);

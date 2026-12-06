@@ -190,13 +190,9 @@ public:
 
 UnkStruct_02133d1c *func_ov017_02133208(UnkStruct_02039208 *a);
 
-extern const Unk0212f900Fn data_ov017_02133b68;
 extern Unk0212f900Fn data_ov017_02133e40;
-extern const Unk0212f900Fn data_ov017_02133b60;
 extern Unk0212f900Fn data_ov017_02133e60;
-extern const Unk0212f900Fn data_ov017_02133b88;
 extern Unk0212f900Fn data_ov017_02133e70;
-extern const Unk0212f900Fn data_ov017_02133b80;
 extern Unk0212f900Fn data_ov017_02133e78;
 extern const Unk0216c014 data_ov017_02133928;
 extern const Unk0216c014 data_ov017_02133938;
