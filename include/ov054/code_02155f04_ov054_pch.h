@@ -12,10 +12,10 @@
 #include "ov054/code_021550b8_ov054.h"
 #include "ov054/code_021565ac_ov054.h"
 
-static inline BOOL func_ov054_02156274_inline1(UnkStruct_021284e8 *v1, Unk02020608Fn1 a) {
+static inline BOOL func_ov054_02156274_inline1(SlotPlayer *v1, Unk02020608Fn1 a) {
     return v1->mUnk_980 == a;
 }
 
-static inline BOOL func_ov054_02156274_inline2(UnkStruct_021284e8 *v1) {
-    return func_ov054_02156274_inline1(v1, (Unk02020608Fn1) &UnkStruct_021284e8::func_ov010_0210c640);
+static inline BOOL func_ov054_02156274_inline2(SlotPlayer *v1) {
+    return func_ov054_02156274_inline1(v1, (Unk02020608Fn1) &SlotPlayer::func_ov010_0210c640);
 }

@@ -16,7 +16,7 @@ s16 data_0208b334[2];
 s8 data_0208b324[4];
 s32 data_0208b394[2];
 s32 data_0208b354[2];
-UnkStruct_021284e8 *gObjectBySlot[2];
+SlotPlayer *gObjectBySlot[2];
 s32 data_0208b36c[2];
 s32 data_0208b374[2];
 u32 data_0208b37c[2];

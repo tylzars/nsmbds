@@ -119,7 +119,7 @@ void UnkStruct_021483c4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         mUnk_340 = 0;
         SetCurrentFunc(func_ov050_02146c60_inline2(), 0);
     } else if (v1 == 2) {
-        ((UnkStruct_021284e8 *) b)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
+        ((SlotPlayer *) b)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
         if (mUnk_cc.y > 0) {
             mUnk_cc.y = 0;
         }
@@ -151,7 +151,7 @@ void UnkStruct_021483c4::ReactToBlueShellSlide() {
 }
 
 void UnkStruct_021483c4::ReactToGroundPoundDive() {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 v2 = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     mUnk_120.func_ov000_020a4658();
     if (v1->mUnk_7b7 < 10) {

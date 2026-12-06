@@ -60,7 +60,7 @@ void UnkStruct_02182454::AdvanceCurrentFunc(s32 a) {
 BOOL UnkStruct_02182454::func_ov088_02180ab4() {
     Unk0201b0e8B *v1 = mUnk_430.mUnk_10;
     while (v1 != 0) {
-        UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) v1->mUnk_04;
+        SlotPlayer *v2 = (SlotPlayer *) v1->mUnk_04;
         if (v2->mUnk_11c == 1) {
             v2->mUnk_9c4 = v2->mUnk_9c4 | 1;
             return TRUE;

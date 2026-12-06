@@ -18,7 +18,7 @@
 #include "code_02057b94.h"
 #include "code_0204baf0.h"
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 typedef struct Unk020ca8f4 {
     /* 00 */ s32 mUnk_00;
@@ -412,7 +412,7 @@ extern Unk02169a28Fn data_ov054_0217269c;
 extern Unk02169a28Fn data_ov054_021726a4;
 extern Unk02169a28Fn data_ov054_021726ac;
 void func_ov054_0216b780(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
-void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_021284e8 *b);
+void func_ov054_0216b7b8(UnkStruct_02169a28 *a, SlotPlayer *b);
 void func_ov054_0216b8dc(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
 extern const Unk020abcfcFn data_ov054_0216c448[2];
 void func_ov054_0216b920(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
@@ -431,12 +431,12 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL func_ov054_02156124();
     BOOL func_ov054_02156274();
-    void func_ov054_021564c0(UnkStruct_021284e8 *a);
+    void func_ov054_021564c0(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d298Fn *a);
 
     /* 3f4 */ s32 mUnk_3f4[4];
-    /* 404 */ UnkStruct_021284e8 *mUnk_404;
+    /* 404 */ SlotPlayer *mUnk_404;
     /* 408 */ Unk0216d298Fn *mCurrentFuncEntry;
     /* 40c */ s32 mUnk_40c;
     /* 410 */ u8 mUnk_410;
@@ -509,10 +509,10 @@ public:
     void func_ov054_021572c8();
     BOOL func_ov054_021573f0();
     BOOL func_ov054_02157580();
-    void func_ov054_021576e8(UnkStruct_021284e8 *a);
+    void func_ov054_021576e8(SlotPlayer *a);
     void func_ov054_02157768(s8 a);
     s32 GetEmptyChildIndex();
-    BOOL IsInsideRect(UnkStruct_021284e8 *a);
+    BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d620Fn *a);
     static BOOL func_ov054_02157a08();
@@ -520,7 +520,7 @@ public:
     /* 3f4 */ s32 mChildIds[8];
     /* 414 */ u16 mUnk_414[2];
     /* 418 */ Unk0216d620Fn *mCurrentFuncEntry;
-    /* 41c */ UnkStruct_021284e8 *mUnk_41c[2];
+    /* 41c */ SlotPlayer *mUnk_41c[2];
     /* 424 */ u8 mUnk_424;
     /* 425 */ u8 mUnk_425;
     /* 426 */ u8 mUnk_426[2];
@@ -608,7 +608,7 @@ public:
     BOOL func_ov054_02158be8();
     BOOL func_ov054_02158d3c();
     BOOL func_ov054_02158e8c();
-    void func_ov054_02159118(UnkStruct_021284e8 *a);
+    void func_ov054_02159118(SlotPlayer *a);
     void func_ov054_0215914c();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d9f4Fn *a);

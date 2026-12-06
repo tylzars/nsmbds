@@ -106,8 +106,8 @@ public:
     BOOL func_ov109_0218b550();
     BOOL AdvanceCurrentFunc(s32 a);
     void SetCurrentFunc(Unk0218ba40Fn a, s32 b);
-    static void func_ov109_0218b6ec(UnkStruct_0218ba40 *a, UnkStruct_021284e8 *b);
-    static void func_ov109_0218b764(UnkStruct_0218ba40 *a, UnkStruct_021284e8 *b);
+    static void func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *b);
+    static void func_ov109_0218b764(UnkStruct_0218ba40 *a, SlotPlayer *b);
 
     /* 3f4 */ u8 mInnerCount;
     /* 3f5 */ u8 mUnk_3f5;

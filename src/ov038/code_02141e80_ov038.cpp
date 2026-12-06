@@ -107,7 +107,7 @@ BOOL Crow::func_ov038_0214270c() {
         mUnk_4e0 = 0x1c000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_4e6);
+        SlotPlayer *p = GetObjectBySlot(mUnk_4e6);
         UnkStruct_02039208 *q = &p->mUnk_5c;
         if (mUnk_4d8 < 0x10000000) {
             mUnk_4d8 = mUnk_4d8 + (data_ov038_021432f8[mUnk_4e4] << 12);

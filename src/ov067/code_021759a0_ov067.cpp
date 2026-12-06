@@ -91,7 +91,7 @@ BOOL BigPukupuku::func_ov067_021764e8() {
 }
 
 void BigPukupuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) b;
+    SlotPlayer *p = (SlotPlayer *) b;
     BOOL v1 = p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
     if (v1 != 0) {
         return;
@@ -174,7 +174,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
         mCurrentFuncStep = v1 + 1;
         mUnk_4d0 = 0;
     } else if (v1 != -1) {
-        UnkStruct_021284e8 *v2 = func_ov000_020a069c(0, 0);
+        SlotPlayer *v2 = func_ov000_020a069c(0, 0);
         u8 v3 = mUnk_4ce;
         if (v3 == 0 || v3 == 2) {
             if (mUnk_4d0 != 0) {

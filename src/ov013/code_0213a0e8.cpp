@@ -87,7 +87,7 @@ BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
 BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
-        UnkStruct_021284e8 *player = GetObjectBySlot(0);
+        SlotPlayer *player = GetObjectBySlot(0);
         player->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;

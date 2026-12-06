@@ -34,7 +34,7 @@ void UnkStruct_0216d298::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0216d298::func_ov054_021564c0(UnkStruct_021284e8 *a) {
+void UnkStruct_0216d298::func_ov054_021564c0(SlotPlayer *a) {
     SetFlatItemIndexAndEntryId(mUnk_410, mUnk_411);
     if (mUnk_418 != 0) {
         data_02088f48.mUnk_00.mUnk_5c0[a->mUnk_11e] = 8;
@@ -50,7 +50,7 @@ void UnkStruct_0216d298::func_ov054_021564c0(UnkStruct_021284e8 *a) {
 
 BOOL UnkStruct_0216d298::func_ov054_02156274() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) != 0) {
-        UnkStruct_021284e8 *v1 = func_ov000_020a3d68((UnkStruct_020a4820 *) &mUnk_120);
+        SlotPlayer *v1 = func_ov000_020a3d68((UnkStruct_020a4820 *) &mUnk_120);
         if (mUnk_40c == 0) {
             if (v1->mPower == 3) {
                 return 0;
@@ -61,7 +61,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
                 return 0;
             }
         }
-        if (v1->mUnk_7b0 != 0) {
+        if (v1->mActionsBlocked != 0) {
             return 0;
         }
         if (mUnk_416 != 3 && mUnk_41e != 0) {

@@ -191,7 +191,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
         v18 = 1;
     }
     UnkStruct_020391f8 *v20 = NULL;
-    UnkStruct_021284e8 *v21 = NULL;
+    SlotPlayer *v21 = NULL;
     for (v22 = 0; v22 < 2; v22++) {
         v21->SetSlotObject(v22);
         if ((v17 & (1 << v22)) != 0) {
@@ -219,7 +219,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     ResetToonTable();
     s32 v27;
     for (v27 = 0; v27 < 2; v27++) {
-        UnkStruct_021284e8 *v28 = GetObjectBySlot(v27);
+        SlotPlayer *v28 = GetObjectBySlot(v27);
         if (v28 != 0) {
             v28->func_ov010_020ff838();
         }

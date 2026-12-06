@@ -21,7 +21,7 @@ static inline Vec3 *func_ov010_020e5920_inline(UnkStruct_02039208 *vector) {
     return vector;
 }
 
-static inline BOOL func_ov010_020e481c_inline(UnkStruct_021284e8 *slotObject) {
+static inline BOOL func_ov010_020e481c_inline(SlotPlayer *slotObject) {
     return slotObject->mPower == 3;
 }
 
@@ -587,7 +587,7 @@ void Transient::DrawByKind() {
 }
 
 void Transient::AdvanceUntilTimerOrChange() {
-    UnkStruct_021284e8 *slotObject = GetObjectBySlot(mSlotIndex);
+    SlotPlayer *slotObject = GetObjectBySlot(mSlotIndex);
     if (mUnk_a0 != slotObject->mUnk_2be) {
         RemoveTransientFromPool(mPoolIndex);
         return;
@@ -835,8 +835,7 @@ void Transient::AdvanceFallInWorld() {
     s32 unusedHorizontal;
     s32 unusedVertical;
     if (mCurrentFuncStep == 0) {
-        UnkStruct_021284e8 *nearestObject =
-            data_ov000_020ca858(mPos.x >> 12, mPos.y >> 12, &unusedHorizontal, &unusedVertical);
+        SlotPlayer *nearestObject = data_ov000_020ca858(mPos.x >> 12, mPos.y >> 12, &unusedHorizontal, &unusedVertical);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_a0 = 0;
         mVelocity.x = gFallInWorldVelocityXs[nearestObject->mUnk_2bd ^ 1];

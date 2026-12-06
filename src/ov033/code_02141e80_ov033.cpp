@@ -684,8 +684,8 @@ BOOL UnkStruct_021446e4::AdvanceSoundStartedFlightState() {
 }
 
 void UnkStruct_021446e4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b;
-    s32 v2 = v1->mUnk_6bc->mUnk_20 + 0x480;
+    SlotPlayer *v1 = (SlotPlayer *) b;
+    s32 v2 = v1->mPowerRecord->mUnk_20 + 0x480;
     if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline12()) ||
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline13())) {
         s32 v3 = func_ov000_0209a80c(a, 0x480, 1, 1);
@@ -840,7 +840,7 @@ void UnkStruct_021446e4::ReactToProjectile() {
 }
 
 void UnkStruct_021446e4::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *v2 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v2 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + v3->x;
@@ -857,7 +857,7 @@ void UnkStruct_021446e4::ReactToPlayerAttack() {
 }
 
 void UnkStruct_021446e4::ReactToPowerThreeContact() {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
     mUnk_2bd = mUnk_3ee;
@@ -871,8 +871,8 @@ void UnkStruct_021446e4::ReactToPowerThreeContact() {
 }
 
 void UnkStruct_021446e4::ReactToGroundPoundDive() {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
-    s32 v2 = v1->mUnk_6bc->mUnk_20 + 0x480;
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_11e);
+    s32 v2 = v1->mPowerRecord->mUnk_20 + 0x480;
     if (mUnk_402 < 1) {
         mUnk_402 = mUnk_402 + 1;
         for (s32 i = 0; i < 5; i++) {

@@ -13,7 +13,7 @@ static inline Vec3 *func_ov010_020e8168_inline(UnkStruct_02039208 *p) {
     return p;
 }
 
-static inline BOOL func_ov010_020e8410_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov010_020e8410_inline(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
@@ -138,7 +138,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
     u32 verticalPos;
     collider->func_ov000_020a4714();
     if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gFourthKindColliderParams, 0, 0) & 1) != 0) {
-        UnkStruct_021284e8 *object = func_ov000_020a3d68(collider);
+        SlotPlayer *object = func_ov000_020a3d68(collider);
         if (object != 0) {
             UnkStruct_02039208 emitterPos;
             verticalPos = mPos.y;

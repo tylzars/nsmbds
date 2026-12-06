@@ -87,7 +87,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                                 v13.mUnk_04 = 0xc00;
                             }
                             v13.mUnk_08 = 0x3000;
-                            ((UnkStruct_021284e8 *) v7)->TryKnockBackHeavy(&v13, 0);
+                            ((SlotPlayer *) v7)->TryKnockBackHeavy(&v13, 0);
                             break;
                         }
                     } else {

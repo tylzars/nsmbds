@@ -13,4 +13,4 @@ struct Unk02105558A {
 
 extern const s32 data_ov010_021226b0[];
 
-void func_ov010_0211f184(UnkStruct_021284e8 *object, Unk02105558A *actionArgument);
+void func_ov010_0211f184(SlotPlayer *object, Unk02105558A *actionArgument);

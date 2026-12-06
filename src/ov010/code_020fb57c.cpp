@@ -224,11 +224,11 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
         if (func_ov010_020fc2b4_inline() == 0) {
             data_02088b78 = 1;
             StartSeqRememberingId(func_0201e020(gCurrentSlot));
-            UnkStruct_021284e8 *v1 = GetObjectBySlot(gCurrentSlot);
+            SlotPlayer *v1 = GetObjectBySlot(gCurrentSlot);
             if (func_02020178(gCurrentSlot) > 60) {
-                v1->func_ov011_0212b740(2);
+                v1->RequestSoundForCurrentSlot(2);
             } else if (func_0202013c(gCurrentSlot) != 0) {
-                v1->func_ov011_0212b740(3);
+                v1->RequestSoundForCurrentSlot(3);
             }
         }
         mStep = 4;

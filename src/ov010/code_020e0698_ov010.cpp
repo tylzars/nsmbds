@@ -233,10 +233,10 @@ BOOL UnkStruct_02126428::TrySetVelocityY(s32 velocityVertical) {
     return 0;
 }
 
-void UnkStruct_02126428::StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b) {
+void UnkStruct_02126428::StartPlayerStompJump(SlotPlayer *a, s32 b) {
     s32 c;
 
-    c = b + a->mUnk_6bc->mUnk_20;
+    c = b + a->mPowerRecord->mUnk_20;
     if (b == 1) {
         c = 0x1000;
     } else if (a->mPower == 4) {
@@ -264,7 +264,7 @@ BOOL UnkStruct_02126428::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider,
     if (other->mUnk_11c != 1) {
         return 0;
     }
-    if (mIsSmall != 0 && ((UnkStruct_021284e8 *) other)->mPower != 4) {
+    if (mIsSmall != 0 && ((SlotPlayer *) other)->mPower != 4) {
         if (otherCollider->mUnk_14.mUnk_10 == 1) {
             if (func_ov000_0209d240(other) != 0) {
                 return 1;
@@ -297,7 +297,7 @@ void UnkStruct_02126428::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
         return;
     }
     s32 v1 = 0x480;
-    if (mIsSmall != 0 && mUnk_3be != 0 && ((UnkStruct_021284e8 *) other)->mPower == 4) {
+    if (mIsSmall != 0 && mUnk_3be != 0 && ((SlotPlayer *) other)->mPower == 4) {
         v1 = 1;
     }
     s32 v2 = this->func_ov000_0209a80c(collider, v1, 1, 0);
@@ -316,7 +316,7 @@ void UnkStruct_02126428::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
                 return;
             }
             func_ov000_0209cfc4(other);
-            UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) other;
+            SlotPlayer *p = (SlotPlayer *) other;
             if (p->mUnk_7b7 < 10) {
                 p->mUnk_7b7 = p->mUnk_7b7 + 1;
             }

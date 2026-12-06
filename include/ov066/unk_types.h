@@ -14,7 +14,7 @@ extern const Unk020a47a0 data_ov066_021788cc;
 
 extern const Unk0200ace4 data_ov066_021788e8[2];
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 class UnkStruct_0217895c;
 typedef BOOL (UnkStruct_0217895c::*Unk0217895cFn)();
@@ -28,9 +28,9 @@ public:
     void func_ov066_02175a7c();
     BOOL func_ov066_02175b64();
     void func_ov066_02175d78(UnkStruct_020986e0 *a);
-    void func_ov066_02175d8c(UnkStruct_021284e8 *a, s32 b);
-    Unk0209bf10B *func_ov066_02175e28(UnkStruct_021284e8 *a);
-    BOOL func_ov066_02175ec4(UnkStruct_021284e8 *a);
+    void func_ov066_02175d8c(SlotPlayer *a, s32 b);
+    Unk0209bf10B *func_ov066_02175e28(SlotPlayer *a);
+    BOOL func_ov066_02175ec4(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217895cFn *a);
 
@@ -77,7 +77,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov066_02176198();
-    UnkStruct_021284e8 *func_ov066_02176930(s32 a, s32 *b, s32 *c);
+    SlotPlayer *func_ov066_02176930(s32 a, s32 *b, s32 *c);
     BOOL func_ov066_02177260(s32 a);
     BOOL func_ov066_0217784c(s32 a);
     BOOL func_ov066_021779e4();

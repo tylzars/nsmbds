@@ -36,7 +36,7 @@ public:
 
 class UnkStruct_020a4820;
 
-typedef void (KoopaNew::*Unk021388a8FnC)(UnkStruct_021284e8 *);
+typedef void (KoopaNew::*Unk021388a8FnC)(SlotPlayer *);
 typedef BOOL (KoopaNew::*Unk021388a8FnD)();
 typedef s32 (KoopaNew::*Unk021388a8FnE)();
 
@@ -216,14 +216,14 @@ public:
     BOOL StartMoveToEdge();
     void ToggleDirectionAndStartMoveToEdge();
     void SetupDefeat();
-    void func_ov013_021378a4(UnkStruct_021284e8 *b);
-    void func_ov013_02137914(UnkStruct_021284e8 *b);
+    void func_ov013_021378a4(SlotPlayer *b);
+    void func_ov013_02137914(SlotPlayer *b);
     void UpdatePulseScale();
-    void func_ov013_02137d88(UnkStruct_021284e8 *b);
-    void func_ov013_02137e38(UnkStruct_021284e8 *b);
-    void func_ov013_02137ed0(UnkStruct_021284e8 *b);
-    void StartRecoilFromContact(UnkStruct_021284e8 *b);
-    void StartDefeatFromContact(UnkStruct_021284e8 *b);
+    void func_ov013_02137d88(SlotPlayer *b);
+    void func_ov013_02137e38(SlotPlayer *b);
+    void func_ov013_02137ed0(SlotPlayer *b);
+    void StartRecoilFromContact(SlotPlayer *b);
+    void StartDefeatFromContact(SlotPlayer *b);
     BOOL func_ov013_02138388(UnkStruct_020a4820 *b, s32 c);
     /* a60 */ s8 mCurrentFuncStep;
     /* a61 */ u8 pad_a61[1];
@@ -252,7 +252,7 @@ public:
     /* ac5 */ u8 pad_ac5;
     /* ac6 */ u16 mContactTimer;
     /* ac8 */ s32 mScaleFactor;
-    /* acc */ UnkStruct_021284e8 *mSlotObject;
+    /* acc */ SlotPlayer *mSlotObject;
     /* ad0 */ s8 mRecoilDirection;
     /* ad1 */ s8 mIsHeadAngleEnabled;
     /* ad2 */ s16 mHeadAngle;

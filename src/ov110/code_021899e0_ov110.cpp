@@ -106,7 +106,7 @@ void WAwa::func_ov110_0218a2ec(s32 a) {
         v2[a] = v2[a] - 1;
     }
     if (mUnk_4ca[a] != 0) {
-        UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_4d3[a]);
+        SlotPlayer *v1 = GetObjectBySlot(mUnk_4d3[a]);
         v1->mUnk_b4 = mUnk_4a4[a].mUnk_04;
         v1->mUnk_cc.y = mUnk_4a4[a].mUnk_08;
         mUnk_4ce[a] = a;
@@ -213,11 +213,11 @@ BOOL WAwa::func_ov110_02189f90() {
                 func_ov110_0218a148(1);
                 if (mTimer >= 16) {
                     if (mUnk_4ce[0] >= 0) {
-                        UnkStruct_021284e8 *v2 = GetObjectBySlot(0);
+                        SlotPlayer *v2 = GetObjectBySlot(0);
                         v2->mUnk_77c |= 0x80;
                     }
                     if (mUnk_4ce[1] >= 0) {
-                        UnkStruct_021284e8 *v3 = GetObjectBySlot(1);
+                        SlotPlayer *v3 = GetObjectBySlot(1);
                         v3->mUnk_77c |= 0x80;
                     }
                 }

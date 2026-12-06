@@ -17,7 +17,7 @@ class UnkStruct_0214929c;
 typedef BOOL (UnkStruct_0214929c::*Unk0214929cFn)();
 
 class UnkStruct_020a4820;
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 class UnkStruct_0214929c : public UnkStruct_020986e0 {
 public:
@@ -35,7 +35,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b);
+    virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
     BOOL AdvanceFlyAndCreateEmitter();
     void AdvanceTiltBetweenLimits();
     void GrowScaleDepthToHeight();

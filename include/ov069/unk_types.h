@@ -93,8 +93,8 @@ public:
     /* 705 */ u8 pad_705[3];
 };
 
-void func_ov069_02177a7c(UnkStruct_02178464 *a, UnkStruct_021284e8 *b);
-void func_ov069_02177adc(UnkStruct_02178464 *a, UnkStruct_021284e8 *b);
+void func_ov069_02177a7c(UnkStruct_02178464 *a, SlotPlayer *b);
+void func_ov069_02177adc(UnkStruct_02178464 *a, SlotPlayer *b);
 BOOL func_ov069_021780e4();
 UnkStruct_0201325c *func_ov069_02178148();
 

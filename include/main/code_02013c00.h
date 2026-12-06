@@ -10,10 +10,10 @@ class UnkStruct_02039208;
 
 class UnkStruct_020a0edc;
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 struct Unk02020608B {
-    /* 00 */ UnkStruct_021284e8 *mUnk_00;
+    /* 00 */ SlotPlayer *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
@@ -43,8 +43,8 @@ struct Unk02020608D {
     /* 08 */ s32 mUnk_08;
 };
 
-typedef void (UnkStruct_021284e8::*Unk02020608Fn0)();
-typedef void (UnkStruct_021284e8::*Unk02020608Fn1)(s32);
+typedef void (SlotPlayer::*Unk02020608Fn0)();
+typedef void (SlotPlayer::*Unk02020608Fn1)(s32);
 
 class UnkStruct_020141b8 {
 public:

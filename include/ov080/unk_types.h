@@ -126,9 +126,9 @@ public:
     virtual s32 AdvanceOnExecute();
     void func_ov080_0217b9fc();
     BOOL func_ov080_0217bad0();
-    void func_ov080_0217bc84(UnkStruct_021284e8 *a, s32 b);
-    UnkStruct_0201325c *func_ov080_0217bd28(UnkStruct_021284e8 *a);
-    BOOL func_ov080_0217be58(UnkStruct_021284e8 *a);
+    void func_ov080_0217bc84(SlotPlayer *a, s32 b);
+    UnkStruct_0201325c *func_ov080_0217bd28(SlotPlayer *a);
+    BOOL func_ov080_0217be58(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b918Fn *a);
 

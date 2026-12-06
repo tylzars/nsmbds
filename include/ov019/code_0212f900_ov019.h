@@ -15,7 +15,7 @@ class UnkStruct_0213746c;
 
 typedef void (UnkStruct_0213746c::*Unk0213746cFn)();
 typedef void (UnkStruct_0213746c::*Unk0213746cFnB)(s32);
-typedef void (*Unk0213746cFnC)(UnkStruct_0213746c *, UnkStruct_021284e8 *);
+typedef void (*Unk0213746cFnC)(UnkStruct_0213746c *, SlotPlayer *);
 
 struct Unk02136f18 {
     Unk02136f18();
@@ -46,7 +46,7 @@ struct Unk0213746cC {
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 class UnkStruct_020a4820;
 
 class UnkStruct_0213746c : public UnkStruct_020986e0 {
@@ -68,7 +68,7 @@ public:
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b);
+    virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
     void ResetFogTable();
     void func_ov019_021309b8();
     void func_ov019_02130ff8(s32 a);
@@ -267,17 +267,17 @@ BOOL LoadBombheiFiles();
 
 extern const s32 data_ov019_02137064[];
 
-void func_ov019_0212fd4c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
-void func_ov019_02130328(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
-void func_ov019_02130500(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
-void func_ov019_02130674(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
-void func_ov019_021306fc(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
+void func_ov019_0212fd4c(UnkStruct_0213746c *a, SlotPlayer *b);
+void func_ov019_02130328(UnkStruct_0213746c *a, SlotPlayer *b);
+void func_ov019_02130500(UnkStruct_0213746c *a, SlotPlayer *b);
+void func_ov019_02130674(UnkStruct_0213746c *a, SlotPlayer *b);
+void func_ov019_021306fc(UnkStruct_0213746c *a, SlotPlayer *b);
 void func_ov019_021310f0(NNSG3dRS *a);
 void func_ov019_021311b4(NNSG3dJntAnmResult *a, UnkStruct_02003070 *b);
 void func_ov019_021311f8(NNSG3dJntAnmResult *a, Unk0213746cC *b);
 UnkStruct_0201325c *func_ov019_02137010();
-void func_ov019_0212f99c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
-void func_ov019_0212fb74(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
-void func_ov019_0212ff78(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
-void func_ov019_02130150(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);
+void func_ov019_0212f99c(UnkStruct_0213746c *a, SlotPlayer *b);
+void func_ov019_0212fb74(UnkStruct_0213746c *a, SlotPlayer *b);
+void func_ov019_0212ff78(UnkStruct_0213746c *a, SlotPlayer *b);
+void func_ov019_02130150(UnkStruct_0213746c *a, SlotPlayer *b);
 BOOL func_ov019_02135160(void);

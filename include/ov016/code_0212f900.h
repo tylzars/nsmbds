@@ -9,7 +9,7 @@
 #include "ov000/unk_types.h"
 #include "ov010/code_020cd7e0.h"
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 class UnkStruct_020b2408;
 
 class UnkStruct_02133a9c;
@@ -77,7 +77,7 @@ public:
     void func_v47();
     void ReactToStomp();
     void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    void func_ov016_021332a4(UnkStruct_021284e8 *b);
+    void func_ov016_021332a4(SlotPlayer *b);
     void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov016_021333d4(s32 a);
 

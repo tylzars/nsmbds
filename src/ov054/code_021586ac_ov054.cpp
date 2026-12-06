@@ -75,7 +75,7 @@ void UnkStruct_0216d9f4::func_ov054_0215914c() {
     }
 }
 
-void UnkStruct_0216d9f4::func_ov054_02159118(UnkStruct_021284e8 *a) {
+void UnkStruct_0216d9f4::func_ov054_02159118(SlotPlayer *a) {
     a->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
@@ -192,7 +192,7 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
                 v4 = mUnk_406;
             }
             if (v4 >= 0) {
-                UnkStruct_021284e8 *v5 = GetObjectBySlot(v4);
+                SlotPlayer *v5 = GetObjectBySlot(v4);
                 UnkStruct_02039208 *v6 = &v5->mUnk_cc;
                 s32 v7;
                 if (mUnk_4b4 != 0) {

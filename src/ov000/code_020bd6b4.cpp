@@ -214,7 +214,7 @@ void Unk020c090cA::func_ov000_020c07e4(s32 b) {
 void Unk020c090cA::func_ov000_020c03c8(s32 b) {
     u8 v1;
     u8 v2;
-    UnkStruct_021284e8 *v3;
+    SlotPlayer *v3;
     s32 v4;
     s32 v5;
     BOOL v6;
@@ -264,7 +264,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
         return;
     }
     v3 = GetObjectBySlot(b);
-    if (func_ov000_020be144(b) == 0 || ((UnkStruct_0212c2e4 *) v3)->func_v64() == 0) {
+    if (func_ov000_020be144(b) == 0 || ((SlotPlayerState *) v3)->func_v64() == 0) {
         if (func_020c01f4_inline1(b) == 0) {
             return;
         }

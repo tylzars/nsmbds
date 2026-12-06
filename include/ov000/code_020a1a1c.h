@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 struct Unk020c6ddc {
     /* 00 */ s32 mUnk_00;

@@ -65,7 +65,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
         Unk0201b0e8B *v7 = mUnk_41c[v2].mUnk_10;
         while (v7 != 0) {
             UnkStruct_020986e0 *v24 = v7->mUnk_04;
-            UnkStruct_0212c2e4 *v8 = (UnkStruct_0212c2e4 *) v24;
+            SlotPlayerState *v8 = (SlotPlayerState *) v24;
             if (v8->mUnk_11c == 1) {
                 s8 v21 = v8->mPower;
                 u32 v22 = v8->mUnk_778;

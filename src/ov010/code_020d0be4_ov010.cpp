@@ -201,7 +201,7 @@ void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *self, UnkStruct_020a4820 *
     if (slotIndex == -1) {
         owner->mCollisionObject = 0;
     } else {
-        owner->mCollisionObject = (UnkStruct_021284e8 *) collisionObject;
+        owner->mCollisionObject = (SlotPlayer *) collisionObject;
     }
 }
 
@@ -369,7 +369,7 @@ void UnkStruct_020d0be4::func_ov010_020d4a70(s32 a, u8 b, u32 c) {
 }
 
 BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
-    UnkStruct_021284e8 *collisionObject = mCollisionObject;
+    SlotPlayer *collisionObject = mCollisionObject;
     if (collisionObject != 0) {
         s8 slotIndex = mCollisionSlotIndex;
         if (slotIndex != -1) {
@@ -403,35 +403,35 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
                 if (v3 == 3) {
                     func_ov010_020d4a70(slotIndex, 5, v6);
                     v7 = 3;
-                } else if (collisionObject->func_ov011_0212b9f8(3) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(3) != 0) {
                     v7 = 3;
                 }
             } else if (mMode == 11) {
                 if (v3 == 3 || v3 == 5) {
                     func_ov010_020d4a70(slotIndex, 3, v6);
                     v7 = 3;
-                } else if (collisionObject->func_ov011_0212b9f8(5) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(5) != 0) {
                     v7 = 1;
                 }
             } else if (mKind == 1) {
                 if (v3 == 3 || v3 == 5 || v3 == 2) {
                     func_ov010_020d4a70(slotIndex, 2, v6);
                     v7 = 3;
-                } else if (collisionObject->func_ov011_0212b9f8(2) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(2) != 0) {
                     v7 = 1;
                 }
             } else if (mKind == 0) {
                 if (v3 == 3 || v3 == 2 || v3 == 1 || v3 == 5) {
                     func_ov010_020d4a70(slotIndex, 1, v6);
                     v7 = 3;
-                } else if (collisionObject->func_ov011_0212b9f8(1) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(1) != 0) {
                     v7 = 1;
                 }
             } else if (mMode == 25) {
                 if ((u8) (s8) (v3 - 3) <= 1) {
                     func_ov010_020d4a70(slotIndex, 4, v6);
                     v7 = 3;
-                } else if (collisionObject->func_ov011_0212b9f8(4) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(4) != 0) {
                     collisionObject->func_ov011_0212bac8();
                     v7 = 1;
                 }
@@ -464,9 +464,9 @@ void UnkStruct_020d0be4::func_ov010_020d4664() {
         mUnk_3e4 = 1;
         s32 slotIndex = 0;
         while (slotIndex < GetSlotCount()) {
-            UnkStruct_021284e8 *object = GetObjectBySlot(slotIndex);
-            if (object != 0 && object->mUnk_688 == (UnkStruct_020986e0 *) this) {
-                func_ov011_0212bde0(object, (UnkStruct_020986e0 *) this);
+            SlotPlayer *object = GetObjectBySlot(slotIndex);
+            if (object != 0 && object->mLinkedObject == (UnkStruct_020986e0 *) this) {
+                TryUnlinkObject(object, (UnkStruct_020986e0 *) this);
             }
             slotIndex++;
         }

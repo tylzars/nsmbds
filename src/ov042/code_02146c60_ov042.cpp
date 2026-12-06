@@ -42,15 +42,15 @@ void UnkStruct_02151c4c::AdvanceCurrentFuncOrDefault() {
 
 BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
     if (GetSlotCount() == 1) {
-        UnkStruct_021284e8 *currentPlayer = GetCurrentSlotObject();
+        SlotPlayer *currentPlayer = GetCurrentSlotObject();
         s32 currentHorizontal = currentPlayer->mUnk_5c.x;
         if (mRangeMinX <= currentHorizontal && mRangeMaxX >= currentHorizontal) {
             return 1;
         }
         return 0;
     }
-    UnkStruct_021284e8 *secondPlayer = GetObjectBySlot(1);
-    UnkStruct_021284e8 *firstPlayer = GetObjectBySlot(0);
+    SlotPlayer *secondPlayer = GetObjectBySlot(1);
+    SlotPlayer *firstPlayer = GetObjectBySlot(0);
     s32 firstHorizontal = firstPlayer->mUnk_5c.x;
     if (mRangeMinX <= firstHorizontal && mRangeMaxX >= firstHorizontal) {
         mSlotIndex = firstPlayer->mUnk_11e;
@@ -64,7 +64,7 @@ BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
     return 0;
 }
 
-BOOL UnkStruct_02151c4c::IsPlayerInsideRect(UnkStruct_021284e8 *player) {
+BOOL UnkStruct_02151c4c::IsPlayerInsideRect(SlotPlayer *player) {
     s32 rectValues[4];
     func_0201eef8(mRectId, rectValues);
     s32 rectLeft = rectValues[0];
@@ -79,7 +79,7 @@ BOOL UnkStruct_02151c4c::IsPlayerInsideRect(UnkStruct_021284e8 *player) {
     return 0;
 }
 
-void UnkStruct_02151c4c::CreateObjectAtHeightKind(UnkStruct_021284e8 *player) {
+void UnkStruct_02151c4c::CreateObjectAtHeightKind(SlotPlayer *player) {
     UnkStruct_02039208 createPos;
     createPos.x = 0;
     createPos.y = 0;
@@ -103,7 +103,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
         mCurrentFuncStep = step + 1;
         mTimer = 31;
     } else if (step != -1) {
-        UnkStruct_021284e8 *player = GetCurrentSlotObject();
+        SlotPlayer *player = GetCurrentSlotObject();
         if (IsPlayerInsideRect(player) != 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;

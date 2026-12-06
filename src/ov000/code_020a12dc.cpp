@@ -826,7 +826,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     UpdateZoom();
     UpdateShakes();
     func_ov000_0209b764();
-    s32 v1 = (GetCurrentSlotObject())->func_ov011_0212b1d4();
+    s32 v1 = (GetCurrentSlotObject())->ComputeScaleLevel();
     s32 a = data_ov000_020c6ddc[v1].mUnk_00;
     s32 b = data_ov000_020c6ddc[v1].mUnk_04;
     if (data_ov000_020ca8c0 & 0x20) {
@@ -866,14 +866,14 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     }
     if (data_ov000_020ca8c0 & 0x400) {
         data_ov000_020ca8c0 &= ~0x400;
-        UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->func_ov011_0212b1d4()].mUnk_08, 0);
+        UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_08, 0);
         if (data_ov000_020ca8c0 & (1 << gCurrentSlot)) {
             func_ov000_020a0b64(0x12, ComputeCreateArgument(1, func_02020260(gCurrentSlot), 0), &v2, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
-        UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->func_ov011_0212b1d4()].mUnk_09, 0);
+        UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_09, 0);
         if (!(data_ov000_020ca8c0 & (1 << gCurrentSlot))) {
             func_ov000_020a0b64(0x12, ComputeCreateArgument(2, func_02020260(gCurrentSlot), 0), &v3, 0, 0, 0);
         }

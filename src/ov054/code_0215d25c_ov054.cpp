@@ -292,7 +292,7 @@ void UnkStruct_0215d25c::func_ov054_0215db94() {
     if (data_02085aa4 != 0xfffff) {
         return;
     }
-    UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
+    SlotPlayer *v1 = func_ov000_020a069c(0, 0);
     mUnk_2bd = 0;
     if (mUnk_5c.x >= (v1->mUnk_5c.x & 0xfffff)) {
         mUnk_2bd = 1;

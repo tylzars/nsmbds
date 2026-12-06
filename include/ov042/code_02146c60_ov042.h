@@ -16,8 +16,8 @@ public:
     BOOL AdvanceCreateAtTailOffsets();
     BOOL AdvanceCreateAtHeadOffsets();
     BOOL AdvanceCreateWhilePlayerInRect();
-    void CreateObjectAtHeightKind(UnkStruct_021284e8 *a);
-    BOOL IsPlayerInsideRect(UnkStruct_021284e8 *a);
+    void CreateObjectAtHeightKind(SlotPlayer *a);
+    BOOL IsPlayerInsideRect(SlotPlayer *a);
     BOOL TryFindPlayerInXRange();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02151c4cFn *a);

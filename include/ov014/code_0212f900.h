@@ -63,7 +63,7 @@ public:
     void func_ov014_02132afc();
     void func_ov014_02132b80();
     void func_ov014_02132c04();
-    void func_ov014_021329ec(UnkStruct_021284e8 *a, s32 b);
+    void func_ov014_021329ec(SlotPlayer *a, s32 b);
     void UpdateScalePulse();
     static BOOL LoadKuriboFiles();
 
@@ -159,5 +159,5 @@ UnkStruct_0201325c *func_ov014_02132e94(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void RequestEdgeZoom(s32 a);
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 void ClearShakesWrapper(void);

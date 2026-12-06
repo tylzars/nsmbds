@@ -554,7 +554,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         mUnk_9c.mUnk_04 = -0x8000;
         if (mUnk_62b == 0) {
             UnkStruct_020391e8 firstNearestOffset;
-            UnkStruct_021284e8 *firstNearestObject =
+            SlotPlayer *firstNearestObject =
                 func_ov000_020a069c(&firstNearestOffset.mUnk_04, &firstNearestOffset.mUnk_08);
             if (mUnk_1d0.func_ov000_020aa990(0) == 0) {
                 StartSlideFromStriker((UnkStruct_020986e0 *) firstNearestObject);
@@ -605,7 +605,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
             return 1;
         }
         UnkStruct_020391e8 secondNearestOffset;
-        UnkStruct_021284e8 *secondNearestObject =
+        SlotPlayer *secondNearestObject =
             func_ov000_020a069c(&secondNearestOffset.mUnk_04, &secondNearestOffset.mUnk_08);
         if (secondNearestOffset.mUnk_04 > -0x40 && secondNearestOffset.mUnk_04 < 0x40) {
             StartSlideFromStriker((UnkStruct_020986e0 *) secondNearestObject);
@@ -730,7 +730,7 @@ void UnkStruct_021526e0::StopBeingCarried() {
 
 BOOL UnkStruct_021526e0::AdvanceBeingCarriedState() {
     if (AdvanceRecoveryCountdown() != 0) {
-        UnkStruct_021284e8 *slotObject = GetObjectBySlot(mUnk_11e);
+        SlotPlayer *slotObject = GetObjectBySlot(mUnk_11e);
         mUnk_2bd = slotObject->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             mUnk_120.func_ov000_020a4658();
@@ -1133,7 +1133,7 @@ void UnkStruct_021526e0::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollide
     if (mIsCarried != 0) {
         return;
     }
-    BOOL isStateSix = ((UnkStruct_021284e8 *) otherObject)->mUnk_7a9 == 6;
+    BOOL isStateSix = ((SlotPlayer *) otherObject)->mUnk_7a9 == 6;
     if (isStateSix) {
         mUnk_3c6[otherObject->mUnk_11e] = 0x20;
         return;
@@ -1158,7 +1158,7 @@ void UnkStruct_021526e0::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollide
         Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline9();
         BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
         if (isUpsideDownFunc != 0) {
-            if (func_ov000_020a0048((UnkStruct_021284e8 *) otherObject) != 0) {
+            if (func_ov000_020a0048((SlotPlayer *) otherObject) != 0) {
                 return;
             }
             StartSlideFromStriker(otherObject);
@@ -1255,9 +1255,9 @@ void UnkStruct_021526e0::NotifyEndRequested() {}
 s32 UnkStruct_021526e0::Release() {
     s32 i;
     for (i = 0; i < GetSlotCount(); i++) {
-        UnkStruct_021284e8 *slotObject = GetObjectBySlot(i);
-        if (slotObject != 0 && slotObject->mUnk_688 == this) {
-            func_ov011_0212bde0(slotObject, this);
+        SlotPlayer *slotObject = GetObjectBySlot(i);
+        if (slotObject != 0 && slotObject->mLinkedObject == this) {
+            TryUnlinkObject(slotObject, this);
         }
     }
     return 1;
@@ -1334,7 +1334,7 @@ void UnkStruct_021526e0::func_v47() {
 }
 
 void UnkStruct_021526e0::ReactToGroundPoundDive() {
-    UnkStruct_021284e8 *slotObject = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *slotObject = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 emitterPos;
     u8 side = func_ov000_020a047c((UnkStruct_020986e0 *) slotObject);
     Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline22();

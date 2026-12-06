@@ -44,7 +44,7 @@ UnkStruct_02151d88::UnkStruct_02151d88() {}
 
 UnkStruct_02151d88::~UnkStruct_02151d88() {}
 
-void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, UnkStruct_021284e8 *other) {
+void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, SlotPlayer *other) {
     BOOL isTypeOne = other->mUnk_11c == 1;
     if (isTypeOne == 0) {
         return;
@@ -66,7 +66,7 @@ void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, UnkStruct_0
     }
 }
 
-void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, UnkStruct_021284e8 *other) {
+void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, SlotPlayer *other) {
     BOOL isTypeOne = other->mUnk_11c == 1;
     if (isTypeOne == 0) {
         return;

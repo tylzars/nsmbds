@@ -40,7 +40,7 @@ BOOL JumpStep::LoadJumpStepNsbmd() {
     return 1;
 }
 
-BOOL JumpStep::func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b) {
+BOOL JumpStep::func_ov054_02155e10(UnkStruct_020a4820 *a, SlotPlayer *b) {
     UnkStruct_02039208 v8;
     UnkStruct_02039208 *v1 = &b->mUnk_5c;
     s32 v2 = v1->x;
@@ -62,7 +62,7 @@ BOOL JumpStep::func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b)
 }
 
 void func_ov054_02155d78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
+    SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
     JumpStep *v2 = (JumpStep *) a->mUnk_04;
     s8 v3 = v1->mUnk_11e;
     if (v2->mUnk_4f8[v3] != 0) {
@@ -126,7 +126,7 @@ BOOL JumpStep::func_ov054_02155be0() {
     return 1;
 }
 
-BOOL JumpStep::func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b) {
+BOOL JumpStep::func_ov054_02155b6c(SlotPlayer *a, s32 b) {
     if (mUnk_4ec[b] != 0) {
         if (a->func_ov011_0212c630() == 0) {
             mUnk_4ec[b] = 0;
@@ -139,7 +139,7 @@ BOOL JumpStep::func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b) {
 }
 
 void JumpStep::func_ov054_02155938(s32 a) {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
+    SlotPlayer *v1 = GetObjectBySlot(a);
     if ((v1->mUnk_1d0.mUnk_7c & 0xe000) != 0) {
         mUnk_4fc[a] = 0;
         mUnk_4f8[a] = 0;
@@ -328,7 +328,7 @@ void JumpStep::StopBeingCarried() {
     if (mUnk_11e == -1) {
         return;
     }
-    func_ov011_0212bde0(GetObjectBySlot(mUnk_11e), this);
+    TryUnlinkObject(GetObjectBySlot(mUnk_11e), this);
     mUnk_11e = -1;
     mUnk_288.func_0201d954(0);
     mUnk_1d0.mUnk_7c = 0;

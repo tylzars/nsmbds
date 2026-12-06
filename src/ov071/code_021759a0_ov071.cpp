@@ -26,7 +26,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov071_021772e4_inline(UnkStruct_020986e0 *a) {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) a;
+    SlotPlayer *p = (SlotPlayer *) a;
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
@@ -263,7 +263,7 @@ BOOL BalloonTeresa::func_ov071_02176a20() {
     s32 v17;
     s32 v6;
     UnkStruct_02039208 *t0;
-    UnkStruct_021284e8 *v1;
+    SlotPlayer *v1;
     UnkStruct_02039208 *t4;
     s32 v7;
     s32 v12;
@@ -470,7 +470,7 @@ void BalloonTeresa::func_ov071_02176758(s32 a) {
 void BalloonTeresa::func_ov071_021765fc() {
     u32 v1 = 0;
     u32 v2 = 0;
-    UnkStruct_021284e8 *v3 = func_ov000_020a069c(0, 0);
+    SlotPlayer *v3 = func_ov000_020a069c(0, 0);
     UnkStruct_02039208 *t = &v3->mUnk_5c;
     UnkStruct_02039208 v4;
     v4.x = t->x;
@@ -520,7 +520,7 @@ void BalloonTeresa::func_ov071_021765fc() {
 void BalloonTeresa::func_ov071_02176528() {
     u32 v1 = 0;
     u32 v2 = 0;
-    UnkStruct_021284e8 *v3 = func_ov000_020a069c(0, 0);
+    SlotPlayer *v3 = func_ov000_020a069c(0, 0);
     UnkStruct_02039208 *t = &v3->mUnk_5c;
     UnkStruct_02039208 v4;
     v4.x = t->x;

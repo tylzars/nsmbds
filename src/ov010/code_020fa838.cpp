@@ -340,7 +340,7 @@ void ClearZoomFactorCounts(s32 slot) {
 void ResetFollowXAndHoldTimer(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        UnkStruct_021284e8 *object = GetObjectBySlot(i);
+        SlotPlayer *object = GetObjectBySlot(i);
         if (object != 0) {
             gFollowX[i] = object->mUnk_5c.x;
         }

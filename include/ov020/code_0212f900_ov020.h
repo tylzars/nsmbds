@@ -25,9 +25,9 @@ extern const Unk02132eb0 data_ov020_02132eb0[];
 extern const Unk020a47a0 data_ov020_02132ec8;
 extern const Unk020a47a0 data_ov020_02132ee4;
 
-void func_ov020_02130a54(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a);
-void func_ov020_02130c64(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a);
-void func_ov020_02130d6c(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a);
+void func_ov020_02130a54(UnkStruct_021330a4 *e, SlotPlayer *a);
+void func_ov020_02130c64(UnkStruct_021330a4 *e, SlotPlayer *a);
+void func_ov020_02130d6c(UnkStruct_021330a4 *e, SlotPlayer *a);
 
 BOOL func_ov020_02131488(void);
 UnkStruct_0201325c *func_ov020_021314a0(void);

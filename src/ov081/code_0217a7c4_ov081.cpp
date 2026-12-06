@@ -117,7 +117,7 @@ BOOL Pakkun::func_ov081_0217b24c(s32 a) {
         }
         s32 v2;
         s32 v3;
-        UnkStruct_021284e8 *v4 = data_ov000_020ca858(mUnk_570.x >> 12, mUnk_570.y >> 12, &v2, &v3);
+        SlotPlayer *v4 = data_ov000_020ca858(mUnk_570.x >> 12, mUnk_570.y >> 12, &v2, &v3);
         mUnk_2bd = (v2 & 0x80000000) >> 31;
         s16 v5 = mUnk_9c.mUnk_06;
         if (v5 != data_ov081_0217b670[mUnk_2bd]) {
@@ -340,7 +340,7 @@ void Pakkun::ReactToEnemyContact() {
 }
 
 void Pakkun::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_11e);
     if (v1->mUnk_7b9 < 10) {
         v1->mUnk_7b9 = v1->mUnk_7b9 + 1;
     }

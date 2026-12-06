@@ -135,9 +135,9 @@ BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
             return TRUE;
         }
-        if (func_ov082_02179f7c_inline(((UnkStruct_021284e8 *) v1)->mPower, 3) != 0 ||
+        if (func_ov082_02179f7c_inline(((SlotPlayer *) v1)->mPower, 3) != 0 ||
             func_ov082_02179f7c_inline2(data_0208b350[v1->mUnk_11e]) != 0 ||
-            (((UnkStruct_021284e8 *) v1)->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+            (((SlotPlayer *) v1)->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             v2->mUnk_3ee = v3 ^ 1;
             v2->mUnk_3b4 = v2->mUnk_3b4 | 0x40;
         } else {

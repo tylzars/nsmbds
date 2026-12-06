@@ -13,15 +13,15 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *object, s32 newHeight) {
+static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
     UnkStruct_02039208 *positionPtr = &object->mUnk_5c;
     UnkStruct_02039208 positionCopy = *positionPtr;
     positionCopy.y = newHeight;
     object->mUnk_5c = positionCopy;
 }
 
-static inline BOOL func_ov010_020da6ec_inline(UnkStruct_021284e8 *object) {
-    return object->mUnk_688 != 0;
+static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
+    return object->mLinkedObject != 0;
 }
 
 static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
@@ -104,7 +104,7 @@ void RotatingPlatform::AdvanceCurrentFuncOrDefault() {
 BOOL RotatingPlatform::PlaceEachSlotObject() {
     UnkStruct_02039208 slotPositionCopy;
     if (mRecordedSlots[0] >= 0) {
-        UnkStruct_021284e8 *firstSlotObject = GetObjectBySlot(mRecordedSlots[0]);
+        SlotPlayer *firstSlotObject = GetObjectBySlot(mRecordedSlots[0]);
         UnkStruct_02039208 *firstSlotPosition = &firstSlotObject->mUnk_5c;
         s32 firstHorizontalOffset = firstSlotPosition->x;
         slotPositionCopy.x = firstHorizontalOffset;
@@ -137,7 +137,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
         }
     }
     if (mRecordedSlots[1] >= 0) {
-        UnkStruct_021284e8 *secondSlotObject = GetObjectBySlot(mRecordedSlots[1]);
+        SlotPlayer *secondSlotObject = GetObjectBySlot(mRecordedSlots[1]);
         UnkStruct_02039208 *secondSlotPosition = &secondSlotObject->mUnk_5c;
         s32 secondHorizontalOffset = secondSlotPosition->x;
         slotPositionCopy.x = secondHorizontalOffset;

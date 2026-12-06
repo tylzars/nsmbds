@@ -571,12 +571,12 @@ s32 UnkStruct_020b2408::func_ov000_020b9900(Unk020bbbdcG *b, s32 c, s32 d) {
 }
 
 s32 UnkStruct_020b2408::func_ov000_020b9820(s32 b, s32 c) {
-    UnkStruct_021284e8 *p;
+    SlotPlayer *p;
 
     p = GetObjectBySlot(c);
     switch (mUnk_71f0[c].mUnk_11) {
         case 1:
-            if (p->mUnk_7b0 != 0) {
+            if (p->mActionsBlocked != 0) {
                 return mUnk_71f0[c].mUnk_04;
             }
             mUnk_71f0[c].mUnk_11 = 2;
@@ -608,7 +608,7 @@ s32 UnkStruct_020b2408::func_ov000_020b9820(s32 b, s32 c) {
 }
 
 void UnkStruct_020b2408::func_ov000_020b9654(s32 b) {
-    UnkStruct_021284e8 *p;
+    SlotPlayer *p;
     s32 n;
     s32 x;
 
@@ -3862,9 +3862,9 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
             }
         }
     }
-    UnkStruct_021284e8 *p = GetObjectBySlot(c);
+    SlotPlayer *p = GetObjectBySlot(c);
     if (p != 0) {
-        if (p->mUnk_7b0 != 0) {
+        if (p->mActionsBlocked != 0) {
             data_ov000_020cae24[c] = 0x1800;
         }
     }
@@ -4275,7 +4275,7 @@ void UnkStruct_020b2408::func_ov000_020b163c(s32 a) {
 }
 
 void UnkStruct_020b2408::func_ov000_020b1510(s32 a) {
-    UnkStruct_021284e8 *p;
+    SlotPlayer *p;
     Unk020b063cA *q;
     Unk020b063cR *r;
     s32 d;
@@ -5040,7 +5040,7 @@ u32 UnkStruct_020b2408::func_ov000_020afb68(u32 b, u32 c) {
 void UnkStruct_020b2408::func_ov000_020afa30(u32 b) {
     u32 v;
     u16 i;
-    UnkStruct_021284e8 *p;
+    SlotPlayer *p;
     s32 isGiant;
 
     if (b < 0x100) {

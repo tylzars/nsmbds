@@ -5,10 +5,9 @@
 
 struct Unk0204c9a4W;
 
-
-void func_ov054_0215bfd0(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b);
-void func_ov054_0215c184(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b);
-void func_ov054_0215c368(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b);
+void func_ov054_0215bfd0(UnkStruct_0216e058 *a, SlotPlayer *b);
+void func_ov054_0215c184(UnkStruct_0216e058 *a, SlotPlayer *b);
+void func_ov054_0215c368(UnkStruct_0216e058 *a, SlotPlayer *b);
 
 extern const s32 data_ov054_0216c1a4[3];
 extern const Vec3 data_ov054_0216c198;

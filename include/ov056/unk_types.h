@@ -10,7 +10,7 @@
 #include "ov000/unk_types.h"
 #include "code_02057b94.h"
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 class UnkStruct_ov056_021726c0;
 
 typedef BOOL (UnkStruct_ov056_021726c0::*Unk021726c0Fn)();

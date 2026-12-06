@@ -48,7 +48,7 @@ UnkStruct_02162628::UnkStruct_02162628() {
 }
 
 BOOL UnkStruct_02162628::func_ov054_021624bc() {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(0);
+    SlotPlayer *v1 = GetObjectBySlot(0);
     UnkStruct_02039208 v2;
     mUnk_00->mUnk_90.func_0201feb8();
     if (mUnk_50 != 0) {
@@ -163,7 +163,7 @@ s32 UnkStruct_0216ff78::TryInitOnCreate() {
 BOOL UnkStruct_0216ff78::AdvanceNormalState() {
     if (mUnk_519 == 0) {
         if (func_ov054_021622ac() != 0) {
-            UnkStruct_021284e8 *v1 = GetObjectBySlot(0);
+            SlotPlayer *v1 = GetObjectBySlot(0);
             func_02006740();
             mUnk_49c.RefreshProgressFromPosition();
             mUnk_4bc.mUnk_56 = 1;

@@ -129,7 +129,7 @@ void Karon::ReactToGroundPoundDive() {
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa80)) {
         return;
     }
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 a = mUnk_5c;
     UnkStruct_02039208 &v2 = mUnk_8c;
     if (v1->mUnk_7b7 < 10) {

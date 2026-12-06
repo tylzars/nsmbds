@@ -670,7 +670,7 @@
   AdvancePowerModelChange).
 - A 0/1 value of a compare whose 0 arm is predicated first (`movle #0; movgt #1`), or a flag tested in several places
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
-  first: `a <= b ? E_0 : E_1` (UnkStruct_021284e8::func_v0, UnkStruct_02178264::UnkStruct_02178264,
+  first: `a <= b ? E_0 : E_1` (SlotPlayer::func_v0, UnkStruct_02178264::UnkStruct_02178264,
   NNSi_SndCaptureStart).
 - `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (ReadHeaderRangesIntoBlock).
 - `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (ReadHeaderRangesIntoBlock).
@@ -963,7 +963,7 @@
 - Several 16-byte frame slots that nothing writes -> each pair of sums is a vector built in its own inner scope and
   passed by const reference to an inline, which reads both values (func_ov057_02173248, func_ov057_021735a0).
 - A vector member set from three values with no frame slot -> an inline setter (x, y, z), not `m = T(a, b, c)`, which
-  leaves a slot, and not three locals, which change the order of the loads (UnkStruct_021284e8::func_v42,
+  leaves a slot, and not three locals, which change the order of the loads (SlotPlayer::func_v42,
   func_ov010_020fcacc, func_ov010_020fe118, Sanbo::func_v23).
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
   (UnkStruct_020a4820::ResolveSlotObjectContact).
@@ -990,7 +990,7 @@
   stands before their vtable stores -> a static inline that takes pointers to both, copies the members one by one and
   returns the compared result (UnkStruct_020c8224::AdvanceBridgeDrawing).
 - A matrix row copied with one direct load and then `add rX, this, #k` for the other two -> a `Vec3 *` to the row and
-  three member stores (func_ov010_021152d0, func_ov010_02114e9c, UnkStruct_021284e8::func_v42).
+  three member stores (func_ov010_021152d0, func_ov010_02114e9c, SlotPlayer::func_v42).
 - An array element's address stepped in a register of its own, two more spilled words around it -> a `Vec3 *` to the
   element and three member stores (UnkStruct_020d2264::func_v9).
 - Objects built from two sums whose members are read in member order -> the sums in locals first, then the constructor

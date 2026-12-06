@@ -11,7 +11,7 @@ static inline Vec3 *func_ov010_020e8168_inline(UnkStruct_02039208 *p) {
     return p;
 }
 
-static inline BOOL func_ov010_020e8410_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov010_020e8410_inline(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
@@ -106,7 +106,7 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
     collider->func_ov000_020a4714();
     if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gFifthKindColliderParams, 0, 0) & 1) != 0) {
-        UnkStruct_021284e8 *object = func_ov000_020a3d68(collider);
+        SlotPlayer *object = func_ov000_020a3d68(collider);
         if (object != 0) {
             if (!func_ov010_020e8410_inline(object)) {
                 if (GetBlueShellSlideKind(object) == 1) {

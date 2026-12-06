@@ -80,16 +80,16 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
                 *a = *a + (v2->mUnk_28 - 0x3c000);
                 v1++;
                 if (mUnk_4d4 == 0) {
-                    if ((((UnkStruct_021284e8 *) v4)->mUnk_788 & 2) != 0) {
+                    if ((((SlotPlayer *) v4)->mContactFlags & 2) != 0) {
                         v3 = 30;
                         *c = *c | 1;
                     }
                 }
-                if ((((UnkStruct_021284e8 *) v4)->mUnk_788 & 0xc00) != 0) {
+                if ((((SlotPlayer *) v4)->mContactFlags & 0xc00) != 0) {
                     *c = *c | 2;
                 }
                 if (v3 == 0) {
-                    if ((((UnkStruct_021284e8 *) v4)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                    if ((((SlotPlayer *) v4)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                         v3 = 30;
                         *b = 1;
                     }
@@ -399,9 +399,9 @@ void UnkStruct_020986e0::func_ov088_0217f734() {
     UnkStruct_02039208 v2 = *v5;
     mUnk_3e4 = 1;
     for (s32 i = 0; i < GetSlotCount(); i++) {
-        UnkStruct_021284e8 *v3 = GetObjectBySlot(i);
-        if (v3 != 0 && v3->mUnk_688 == this) {
-            func_ov011_0212bde0(v3, this);
+        SlotPlayer *v3 = GetObjectBySlot(i);
+        if (v3 != 0 && v3->mLinkedObject == this) {
+            TryUnlinkObject(v3, this);
         }
     }
     v1.func_ov000_020a0aac_inline(v2);

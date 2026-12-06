@@ -143,7 +143,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178468(s32 a) {
         mUnk_dc.x = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v2 != -1) {
-        UnkStruct_021284e8 *v3 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
+        SlotPlayer *v3 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
         s8 v4 = v3->mUnk_11e;
         func_ov000_020a08c4();
         func_ov000_020a0a70();
@@ -160,7 +160,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178468(s32 a) {
 
 BOOL UnkStruct_02178b04::func_ov066_02178088(s32 a) {
     s32 v1[2];
-    UnkStruct_021284e8 *v2 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
+    SlotPlayer *v2 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
     s8 v3 = mCurrentFuncStep;
     s8 v4 = v2->mUnk_11e;
     if (v3 == 0) {
@@ -238,7 +238,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178088(s32 a) {
 }
 
 void UnkStruct_02178b04::func_ov066_02177fd8(s32 a) {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
+    SlotPlayer *v1 = GetObjectBySlot(a);
     s32 v2 = func_0200acc4(a);
     s32 v3 = v1->mUnk_5c.x;
     if (v3 <= v2 - 0x18000) {
@@ -267,7 +267,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177dc8(s32 a) {
     if (mUnk_5e0 & 2) {
         return TRUE;
     }
-    UnkStruct_021284e8 *v2 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
+    SlotPlayer *v2 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
     s8 v3 = mCurrentFuncStep;
     s8 v4 = v2->mUnk_11e;
     if (v3 == 0) {
@@ -308,7 +308,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177dc8(s32 a) {
 
 void UnkStruct_02178b04::func_ov066_02177cfc(UnkStruct_020986e0 *a) {
     s32 v1;
-    UnkStruct_021284e8 *v2 = func_ov066_02176930(mUnk_5dc, &v1, 0);
+    SlotPlayer *v2 = func_ov066_02176930(mUnk_5dc, &v1, 0);
     s32 v3 = v2->mUnk_cc.x >> 1;
     u8 v4 = (v1 & 0x80000000) >> 31;
     s32 v5 = v1;
@@ -362,7 +362,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177ac8(s32 a) {
         mUnk_3f4[1].func_02019440(1, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v2 != -1) {
-        UnkStruct_021284e8 *v4 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
+        SlotPlayer *v4 = func_ov066_02176930(mUnk_5dc, &v1[0], &v1[1]);
         s32 v5 = v4->mUnk_11e;
         func_ov000_020a08c4();
         func_ov000_020a0a70();
@@ -483,7 +483,7 @@ BOOL UnkStruct_02178b04::func_ov066_0217784c(s32 a) {
 BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
     s32 v6;
     s32 v7;
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_5e2);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_5e2);
     UnkStruct_020a6c28 *v8 = &v1->mUnk_1d0;
     v1->mUnk_780 = v1->mUnk_780 | 0x200000;
     s8 v2 = mCurrentFuncStep;
@@ -552,22 +552,22 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
                 }
             }
         }
-        if (v1->mUnk_788 & 0xc00) {
+        if (v1->mContactFlags & 0xc00) {
             mUnk_cc.x = 0;
             mUnk_5c.x = v1->mUnk_5c.x;
         }
-        if (v1->mUnk_788 & 2) {
+        if (v1->mContactFlags & 2) {
             mUnk_cc.y = 0;
             mUnk_5c.y = v1->mUnk_5c.y;
         }
-        if (v1->mUnk_7a0 != 0) {
+        if (v1->mDownBits != 0) {
             if (func_ov066_02177260_inline(v1->mPower, 3) != 0) {
                 mUnk_bc = -0x100;
                 mUnk_c0 = -0x1300;
-            } else if (v1->func_ov011_0212c8ec() != 0) {
+            } else if (v1->IsUpKeyDown() != 0) {
                 mUnk_bc = -0x100;
                 mUnk_c0 = 0xd00;
-            } else if (v1->func_ov011_0212c8dc() != 0) {
+            } else if (v1->IsDownKeyDown() != 0) {
                 mUnk_bc = -0x100;
                 mUnk_c0 = -0x1300;
             } else {
@@ -655,7 +655,7 @@ s32 UnkStruct_02178b04::TryInitOnCreate() {
         return FALSE;
     }
     mUnk_5dc = (mUnk_08 & 0x3000) >> 12;
-    UnkStruct_021284e8 *v2 = func_ov066_02176930(mUnk_5dc, &v1[0], 0);
+    SlotPlayer *v2 = func_ov066_02176930(mUnk_5dc, &v1[0], 0);
     mUnk_5c.z = 0x80000;
     mUnk_8c.x = 0;
     mUnk_8c.y = 0x8000;
@@ -711,7 +711,7 @@ BOOL UnkStruct_02178b04::AdvanceNormalState() {
 }
 
 void UnkStruct_02178b04::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b;
+    SlotPlayer *v1 = (SlotPlayer *) b;
     if (func_ov066_02176c28_inline(v1->mUnk_7a9, 6)) {
         mUnk_3c6[v1->mUnk_11e] = 0x20;
         return;
@@ -733,7 +733,7 @@ void UnkStruct_02178b04::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         if (v1->mUnk_cc.y >= 0) {
             return;
         }
-        if (v1->mUnk_788 & 1) {
+        if (v1->mContactFlags & 1) {
             return;
         }
         if (v1->IsFreeOfPinnedStates() == 0) {
@@ -749,7 +749,7 @@ void UnkStruct_02178b04::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         return;
     }
     if (func_ov066_02176c28_inlineB(&mCurrentFunc, data_ov066_02178aa8_inline())) {
-        if (v1->mUnk_788 & 1) {
+        if (v1->mContactFlags & 1) {
             return;
         }
         if (mScale.x <= 0x800) {
@@ -842,11 +842,11 @@ s32 UnkStruct_02178b04::DrawObject() {
     return TRUE;
 }
 
-UnkStruct_021284e8 *UnkStruct_02178b04::func_ov066_02176930(s32 a, s32 *b, s32 *c) {
+SlotPlayer *UnkStruct_02178b04::func_ov066_02176930(s32 a, s32 *b, s32 *c) {
     switch (a) {
         case 0:
         case 1: {
-            UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
+            SlotPlayer *v1 = GetObjectBySlot(a);
             UnkStruct_02039208 *v2 = &v1->mUnk_5c;
             UnkStruct_02039208 *v3 = &v1->mUnk_8c;
             if (b != 0) {
@@ -881,7 +881,7 @@ s32 UnkStruct_02178b04::Release() {
         }
     }
     if (mUnk_5e2 != -1) {
-        UnkStruct_021284e8 *v2 = GetObjectBySlot(mUnk_5e2);
+        SlotPlayer *v2 = GetObjectBySlot(mUnk_5e2);
         mUnk_5e2 = -1;
         v2->mUnk_780 = v2->mUnk_780 & ~0x100000;
         v2->mUnk_754 = 0;
@@ -934,7 +934,7 @@ void UnkStruct_02178b04::ReactToProjectile() {
 }
 
 void UnkStruct_02178b04::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_11e);
     if (v1->mUnk_7b9 < 10) {
         v1->mUnk_7b9 = v1->mUnk_7b9 + 1;
     }

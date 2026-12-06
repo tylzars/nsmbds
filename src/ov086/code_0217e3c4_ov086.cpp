@@ -35,7 +35,7 @@ BOOL LoadSandTornadoFiles(void) {
 }
 
 void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
+    SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) a->mUnk_04;
     if (!func_ov086_0217e8fc_inline(v1->mUnk_11c, 1)) {
         return;

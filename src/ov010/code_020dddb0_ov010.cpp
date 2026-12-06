@@ -868,7 +868,7 @@ void UnkStruct_021261d4::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
         return;
     }
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_0212611c_inline()) != 0) {
-        if (func_ov000_020a0048((UnkStruct_021284e8 *) other) != 0) {
+        if (func_ov000_020a0048((SlotPlayer *) other) != 0) {
             return;
         }
         StartSlideFromStriker(other);
@@ -1001,9 +1001,9 @@ void UnkStruct_021261d4::NotifyEndRequested() {}
 s32 UnkStruct_021261d4::Release() {
     s32 slotIndex = 0;
     while (slotIndex < GetSlotCount()) {
-        UnkStruct_021284e8 *object = GetObjectBySlot(slotIndex);
-        if (object != 0 && object->mUnk_688 == this) {
-            func_ov011_0212bde0(object, this);
+        SlotPlayer *object = GetObjectBySlot(slotIndex);
+        if (object != 0 && object->mLinkedObject == this) {
+            TryUnlinkObject(object, this);
         }
         slotIndex = slotIndex + 1;
     }
@@ -1087,7 +1087,7 @@ void UnkStruct_021261d4::SetColliderFlag() {
 }
 
 void UnkStruct_021261d4::ReactToGroundPoundDive() {
-    UnkStruct_021284e8 *object = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *object = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 position;
     u8 side = func_ov000_020a047c((UnkStruct_020986e0 *) object);
     if ((mUnk_08 & 3) > 1) {
@@ -1097,7 +1097,7 @@ void UnkStruct_021261d4::ReactToGroundPoundDive() {
         if (func_ov010_020ddeec_inline(object->mPower, 5) != 0) {
             func_ov000_020bffdc(mUnk_11e, 3);
         } else {
-            object->func_ov011_0212b9f8(5);
+            object->TryRequestAllowedPower(5);
             object->func_ov011_0212b9a8();
         }
         RequestEndAndAdjustEntry(1);

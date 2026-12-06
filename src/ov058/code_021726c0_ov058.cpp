@@ -104,7 +104,7 @@ BOOL Togepuku::func_ov058_02172dd8() {
 }
 
 BOOL Togepuku::func_ov058_02172c9c() {
-    UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
+    SlotPlayer *v1 = func_ov000_020a069c(0, 0);
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {
         mUnk_bc = -0x400;

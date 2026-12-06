@@ -12,7 +12,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov000_02098a10_inline(UnkStruct_021284e8 *p) {
+static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
@@ -47,7 +47,7 @@ s32 Bakudan::TryCreateModelsOrLocateTex() {
 void Bakudan::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
 void Bakudan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    if (func_ov000_02098a10_inline((UnkStruct_021284e8 *) b)) {
+    if (func_ov000_02098a10_inline((SlotPlayer *) b)) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);

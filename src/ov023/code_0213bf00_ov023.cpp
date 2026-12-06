@@ -30,7 +30,7 @@ static inline BOOL func_ov023_0213c1bc_inlineB(s32 a) {
     return FALSE;
 }
 
-static inline BOOL func_ov023_0213c1bc_inlineC(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *a) {
     if ((a->mUnk_778 & 0x80000000) && (a->mUnk_77c & 0x2000)) {
         return TRUE;
     }
@@ -453,7 +453,7 @@ void Sanbo::func_v48() {
 }
 
 void Sanbo::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *a = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *a = GetObjectBySlot(mUnk_11e);
     mUnk_2bd = mUnk_3ee;
     if (a->mUnk_7b9 < 10) {
         a->mUnk_7b9 = a->mUnk_7b9 + 1;
@@ -526,7 +526,7 @@ s8 Sanbo::func_ov023_0213c4a4(UnkStruct_020a4820 *a) {
 
 void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     Sanbo *c = (Sanbo *) a->mUnk_04;
-    UnkStruct_021284e8 *d = (UnkStruct_021284e8 *) b->mUnk_04;
+    SlotPlayer *d = (SlotPlayer *) b->mUnk_04;
     a->mUnk_a6 |= 2;
     if (d->mUnk_11c == 0) {
         if (b->mUnk_14.mUnk_11 != 1) {

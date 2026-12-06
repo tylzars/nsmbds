@@ -273,7 +273,7 @@ void UnkStruct_0217b728::ReactToEnemyContact() {
 }
 
 void UnkStruct_0217b728::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_11e);
     if (v1->mUnk_7b9 < 10) {
         v1->mUnk_7b9 = v1->mUnk_7b9 + 1;
     }

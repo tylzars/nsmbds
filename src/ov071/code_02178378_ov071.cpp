@@ -142,7 +142,7 @@ void Kabochan::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b)
 void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
-        if (((UnkStruct_021284e8 *) b)->mPower == 4 && v1 != 1) {
+        if (((SlotPlayer *) b)->mPower == 4 && v1 != 1) {
             return;
         }
         if (mUnk_4c9 != 0) {

@@ -40,7 +40,7 @@ void func_ov012_02130860(void) {}
 void func_ov012_0213085c(void) {}
 
 void UnkStruct_020a4820::func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) b->mUnk_04;
+    SlotPlayer *p = (SlotPlayer *) b->mUnk_04;
     UnkStruct_021320d0 *q = (UnkStruct_021320d0 *) a->mUnk_04;
     if (!func_ov012_0212fcac_inline(p->mPower, 3)) {
         q->mUnk_750 = 1;
@@ -48,7 +48,7 @@ void UnkStruct_020a4820::func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_02
 }
 
 void UnkStruct_020a4820::func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) b->mUnk_04;
+    SlotPlayer *p = (SlotPlayer *) b->mUnk_04;
     if (func_ov012_0212fcac_inline(p->mPower, 3)) {
         return;
     }
@@ -85,8 +85,8 @@ void UnkStruct_021320d0::AdvanceCurrentFuncOrDefault() {
 BOOL UnkStruct_021320d0::func_ov012_0213042c() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) != 0 && ((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
         mUnk_756 = mUnk_120.mUnk_a7;
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_756);
-        if (p->mUnk_7b0 == 0) {
+        SlotPlayer *p = GetObjectBySlot(mUnk_756);
+        if (p->mActionsBlocked == 0) {
             BOOL f = 0;
             if (func_ov012_0212fcac_inline(p->mPower, 3)) {
                 f = 1;
@@ -212,7 +212,7 @@ BOOL UnkStruct_021320d0::func_ov012_02130104() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_3e9 = 1;
     } else if (s != -1) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_756);
+        SlotPlayer *p = GetObjectBySlot(mUnk_756);
         if ((p->mUnk_778 & 0x4000) != 0) {
             mUnk_550.y -= 0x1800;
             mUnk_73c += 0x1800;
@@ -305,7 +305,7 @@ s32 UnkStruct_021320d0::TryInitOnCreate() {
 }
 
 s32 UnkStruct_021320d0::AdvanceOnExecute() {
-    UnkStruct_021284e8 *p = GetObjectBySlot(gCurrentSlot);
+    SlotPlayer *p = GetObjectBySlot(gCurrentSlot);
     mUnk_570.func_ov000_020ab350();
     mUnk_5dc.func_ov000_020a4658();
     mUnk_68c.func_ov000_020a4658();

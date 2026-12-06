@@ -59,7 +59,7 @@ void UnkStruct_02185364::func_ov090_021838b8() {
     s32 v2 = 5;
     s32 v3 = 16;
     do {
-        UnkStruct_021284e8 *v4 = (UnkStruct_021284e8 *) v1->mUnk_04;
+        SlotPlayer *v4 = (SlotPlayer *) v1->mUnk_04;
         if (v4->mUnk_11c == 1) {
             s8 v5 = v4->mUnk_11e;
             if ((u32) v5 < 2) {
@@ -153,7 +153,7 @@ BOOL UnkStruct_02185364::AdvanceNormalState() {
     func_ov090_021838b8();
     mUnk_3f4.RefreshPointsFromOwner();
     s32 v1;
-    UnkStruct_021284e8 *v2;
+    SlotPlayer *v2;
     u8 *v3 = mUnk_5e0[0];
     for (v1 = 0; v1 < 2; v1++, v3 += 2) {
         if (v3[0] != 0) {

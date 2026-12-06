@@ -11,7 +11,7 @@ class Gesso;
 
 typedef BOOL (Gesso::*Unk0213f074Fn)(s32);
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 class Gesso : public UnkStruct_020986e0 {
 public:

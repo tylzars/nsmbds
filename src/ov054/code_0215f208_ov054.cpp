@@ -89,7 +89,7 @@ static inline Unk0215fe4cFn func_ov054_0216e2f0_inline() {
     return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f6d8;
 }
 
-static inline BOOL func_ov054_0215f7e4_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *a) {
     return a->mUnk_7a9 == 5;
 }
 
@@ -334,7 +334,7 @@ void UnkStruct_0215fe4c::func_ov054_0215f6d8() {
 
 void UnkStruct_0215fe4c::func_ov054_0215f62c(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
     UnkStruct_02039208 v1(0, 0x1000, 0x100000);
-    UnkStruct_021284e8 *v2 = GetCurrentSlotObject();
+    SlotPlayer *v2 = GetCurrentSlotObject();
     if (v2 != 0) {
         s32 v3 = v2->mUnk_5c.x - b->x;
         if (v3 > 0) {

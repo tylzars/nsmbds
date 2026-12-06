@@ -180,7 +180,7 @@ s32 UnkStruct_0217b4d4::TryInitOnCreate() {
 
 void UnkStruct_0217b4d4::func_ov078_0217ab34() {
     if (GetSlotCount() == 1) {
-        UnkStruct_021284e8 *v1 = GetObjectBySlot(data_020887f0);
+        SlotPlayer *v1 = GetObjectBySlot(data_020887f0);
         if ((v1)->mUnk_2be == mUnk_2be) {
             return;
         }

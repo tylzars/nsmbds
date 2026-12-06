@@ -119,7 +119,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
     func_ov080_0217c32c_inline(this, 0x6d);
     mUnk_3e4 = 1;
     mUnk_120.func_ov000_020a4658();
-    UnkStruct_021284e8 *v3 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v3 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 v4 = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     if (v3->mUnk_7b7 < 10) {
         v3->mUnk_7b7 = v3->mUnk_7b7 + 1;

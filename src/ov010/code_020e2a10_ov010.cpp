@@ -19,19 +19,19 @@ static inline Vec3 *func_ov010_020e2a3c_inline3(UnkStruct_02039208 *vector) {
     return vector;
 }
 
-static inline BOOL func_ov010_020e2a3c_inline2(UnkStruct_021284e8 *slotObject) {
+static inline BOOL func_ov010_020e2a3c_inline2(SlotPlayer *slotObject) {
     return slotObject->mPower == 3;
 }
 
-static inline BOOL func_ov010_020e2a3c_inline(UnkStruct_021284e8 *slotObject) {
+static inline BOOL func_ov010_020e2a3c_inline(SlotPlayer *slotObject) {
     return slotObject->mUnk_79c != 0 || slotObject->mUnk_7c1 != 0;
 }
 
-static inline BOOL IsPlayerTiny(UnkStruct_021284e8 *slotObject) {
+static inline BOOL IsPlayerTiny(SlotPlayer *slotObject) {
     return slotObject->mPower == 4;
 }
 
-static inline BOOL func_ov010_020e3198_inline2(UnkStruct_021284e8 *slotObject) {
+static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotObject) {
     return data_0208b350[slotObject->mUnk_11e] != 0;
 }
 
@@ -318,8 +318,8 @@ BOOL Projectile::AdvanceSlotKind() {
             (placement->func_0201d940() != 0 && (u16) (placement->func_0201d940()->mUnk_4e & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mUnk_a0 & 1) != 0) {
                 UnkStruct_020a4820 *collider = (UnkStruct_020a4820 *) &gProjectileCollider;
-                UnkStruct_021284e8 *hitObject = (UnkStruct_021284e8 *) func_ov000_020a3d68(collider);
-                UnkStruct_021284e8 *hitObjectForSlot = (UnkStruct_021284e8 *) func_ov000_020a3d68(collider);
+                SlotPlayer *hitObject = (SlotPlayer *) func_ov000_020a3d68(collider);
+                SlotPlayer *hitObjectForSlot = (SlotPlayer *) func_ov000_020a3d68(collider);
                 if (func_ov000_02098dd8(mPos.y, (UnkStruct_020a4820 *) collider, hitObjectForSlot->mUnk_11e) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
@@ -409,7 +409,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
             self->mUnk_a0 = self->mUnk_a0 & ~1;
             return;
         }
-        UnkStruct_021284e8 *slotObject = GetObjectBySlot(otherSlot);
+        SlotPlayer *slotObject = GetObjectBySlot(otherSlot);
         if (func_ov010_020e2a3c_inline(slotObject)) {
             self->mUnk_a0 = self->mUnk_a0 & ~1;
             return;
@@ -438,7 +438,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
 }
 
 BOOL Projectile::TryContactForSlot() {
-    UnkStruct_021284e8 *slotObject = GetObjectBySlot(mKind);
+    SlotPlayer *slotObject = GetObjectBySlot(mKind);
     UnkStruct_020a4820 *collider = &gProjectileCollider;
     data_ov000_020ca8b8->mUnk_cc.x = mVelocity.x;
     data_ov000_020ca8b8->func_ov000_020a0b5c(mKind);
@@ -497,8 +497,8 @@ BOOL Projectile::AdvanceDiagonal() {
         }
         if (IsOverlappingObject() != 0) {
             UnkStruct_020a4820 *collider = &gProjectileCollider;
-            UnkStruct_021284e8 *hitObject = func_ov000_020a3d68(collider);
-            UnkStruct_021284e8 *hitObjectForSlot = func_ov000_020a3d68(collider);
+            SlotPlayer *hitObject = func_ov000_020a3d68(collider);
+            SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
             s32 hitSlot = hitObjectForSlot->mUnk_11e;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
@@ -588,8 +588,8 @@ BOOL Projectile::AdvanceKindThree() {
         }
         if (IsOverlappingObject() != 0) {
             UnkStruct_020a4820 *collider = &gProjectileCollider;
-            UnkStruct_021284e8 *hitObject = func_ov000_020a3d68(collider);
-            UnkStruct_021284e8 *hitObjectForSlot = func_ov000_020a3d68(collider);
+            SlotPlayer *hitObject = func_ov000_020a3d68(collider);
+            SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
             s32 hitSlot = hitObjectForSlot->mUnk_11e;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {

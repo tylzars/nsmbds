@@ -20,7 +20,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov046_02148178_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov046_02148178_inline(SlotPlayer *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
@@ -91,7 +91,7 @@ void Bakubaku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
     if (mUnk_5da != 0) {
         return;
     }
-    if (func_ov046_02148178_inline((UnkStruct_021284e8 *) b)) {
+    if (func_ov046_02148178_inline((SlotPlayer *) b)) {
         return;
     }
     if (GetBlueShellSlideKind(b) == 1) {
@@ -120,7 +120,7 @@ void Bakubaku::func_ov046_02148064(s32 a) {
         mUnk_5ca[a]--;
     }
     if (mUnk_5ca[a] != 0) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_5d6[a]);
+        SlotPlayer *p = GetObjectBySlot(mUnk_5d6[a]);
         p->mUnk_b4 = mUnk_59c[a].mUnk_04;
         p->mUnk_cc.y = p->mUnk_cc.y + mUnk_59c[a].mUnk_08;
         return;
@@ -163,9 +163,9 @@ void Bakubaku::func_ov046_02147f14() {
 void Bakubaku::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     s32 v1;
     for (v1 = 0; v1 < GetSlotCount(); v1++) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(v1);
-        if (p != 0 && p->mUnk_688 == this) {
-            func_ov011_0212bde0(p, this);
+        SlotPlayer *p = GetObjectBySlot(v1);
+        if (p != 0 && p->mLinkedObject == this) {
+            TryUnlinkObject(p, this);
         }
     }
     if (mUnk_3f0 != 0) {
@@ -264,7 +264,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
             mUnk_3f4.mUnk_90.mUnk_08 = 0x800;
         }
         if (mUnk_5de == 0) {
-            UnkStruct_021284e8 *p = func_ov000_020a069c(0, 0);
+            SlotPlayer *p = func_ov000_020a069c(0, 0);
             UnkStruct_02039208 *w = &p->mUnk_5c;
             UnkStruct_02039208 a;
             a.x = w->x;
@@ -298,7 +298,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
 }
 
 void Bakubaku::func_ov046_02147884(s32 a) {
-    UnkStruct_021284e8 *p = func_ov000_020a069c(0, 0);
+    SlotPlayer *p = func_ov000_020a069c(0, 0);
     UnkStruct_02039208 *w = &p->mUnk_5c;
     UnkStruct_02039208 b;
     b.x = w->x;
@@ -384,7 +384,7 @@ BOOL Bakubaku::func_ov046_021476a8() {
 
 BOOL Bakubaku::func_ov046_02147278() {
     s32 v2;
-    UnkStruct_021284e8 *v1;
+    SlotPlayer *v1;
     s32 v3 = mCurrentFuncStep;
     if (v3 == 0) {
         mCurrentFuncStep = v3 + 1;
@@ -447,7 +447,7 @@ BOOL Bakubaku::func_ov046_02147278() {
             }
             if (v2 >= 0x2a000 && v2 <= 0x2c000) {
                 mUnk_5c.z = 0x80000;
-                UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_5dd);
+                SlotPlayer *p = GetObjectBySlot(mUnk_5dd);
                 if (mUnk_5d9 != 0) {
                     p->mUnk_77c |= 8;
                     SetCurrentFunc(&data_ov046_02148680);
@@ -545,7 +545,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
         if (mUnk_5ce != 0) {
             mUnk_5ce--;
         } else {
-            UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_5dd);
+            SlotPlayer *p = GetObjectBySlot(mUnk_5dd);
             p->func_ov010_02104a74((s32) this, 0, 0, 6);
             SetCurrentFunc(&data_ov046_02148690);
         }

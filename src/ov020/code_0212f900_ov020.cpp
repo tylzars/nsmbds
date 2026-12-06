@@ -28,7 +28,7 @@ static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
     return FALSE;
 }
 
-static inline BOOL func_ov020_02130a54_inline_b(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *a) {
     if (a->mUnk_79c != 0 || a->mUnk_7c1 != 0) {
         return TRUE;
     }
@@ -81,7 +81,7 @@ void func_ov020_021312c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         d->ResolveContactWithPlayer(a, c);
         return;
     }
-    func_ov011_0212bdb8((UnkStruct_021284e8 *) c, -e << 1);
+    TryAddClampedPosX((SlotPlayer *) c, -e << 1);
     c->mUnk_b4 = 0;
 }
 
@@ -203,7 +203,7 @@ void UnkStruct_021330a4::func_ov020_02130e74(s32 a, s32 b, s32 c) {
     }
 }
 
-void func_ov020_02130d6c(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
+void func_ov020_02130d6c(UnkStruct_021330a4 *e, SlotPlayer *a) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }
@@ -227,7 +227,7 @@ void func_ov020_02130d6c(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     }
 }
 
-void func_ov020_02130c64(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
+void func_ov020_02130c64(UnkStruct_021330a4 *e, SlotPlayer *a) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }
@@ -251,7 +251,7 @@ void func_ov020_02130c64(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     }
 }
 
-void func_ov020_02130a54(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
+void func_ov020_02130a54(UnkStruct_021330a4 *e, SlotPlayer *a) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }

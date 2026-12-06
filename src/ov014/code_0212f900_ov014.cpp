@@ -251,7 +251,7 @@ void Kuribo::func_ov014_02132afc() {
     mUnk_79c = 1;
 }
 
-void Kuribo::func_ov014_021329ec(UnkStruct_021284e8 *a, s32 b) {
+void Kuribo::func_ov014_021329ec(SlotPlayer *a, s32 b) {
     if (mUnk_77a < 0x12) {
         Unk021330fcFn t = func_ov014_0212f900_inline2();
         if (!func_ov014_021329ec_inline(&mCurrentFunc, &t)) {
@@ -311,10 +311,10 @@ void Kuribo::func_ov014_02132264() {
     UnkStruct_02039208 v;
     s32 v1 = 0;
     s32 v2 = 0;
-    UnkStruct_021284e8 *v3;
+    SlotPlayer *v3;
     Unk02132264A *n = (Unk02132264A *) mUnk_5b8.mUnk_10;
     while (n != 0) {
-        UnkStruct_021284e8 *p = n->mUnk_04;
+        SlotPlayer *p = n->mUnk_04;
         if (p->mUnk_11c == 1) {
             v1 = 1;
             v3 = p;
@@ -325,7 +325,7 @@ void Kuribo::func_ov014_02132264() {
     }
     n = (Unk02132264A *) mUnk_698.mUnk_10;
     while (n != 0) {
-        UnkStruct_021284e8 *p = n->mUnk_04;
+        SlotPlayer *p = n->mUnk_04;
         if (p->mUnk_11c == 1) {
             v1 = 1;
             v3 = p;
@@ -336,7 +336,7 @@ void Kuribo::func_ov014_02132264() {
     }
     n = (Unk02132264A *) mUnk_628.mUnk_10;
     while (n != 0) {
-        UnkStruct_021284e8 *p = n->mUnk_04;
+        SlotPlayer *p = n->mUnk_04;
         if (p->mUnk_11c == 1) {
             v1 = 1;
             v3 = p;
@@ -533,7 +533,7 @@ void Kuribo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 
         w.mUnk_04 = data_ov014_02132f60[k];
         w.mUnk_08 = 0x2000;
         if (mUnk_79a == 0) {
-            ((UnkStruct_021284e8 *) b)->KnockBackOrNudgeLight(&w);
+            ((SlotPlayer *) b)->KnockBackOrNudgeLight(&w);
             mUnk_79a = 0x10;
             UnkStruct_02039208 *s = &b->mUnk_5c;
             UnkStruct_02039208 v = *s;
@@ -589,7 +589,7 @@ void Kuribo::ReactToPowerThreeContact() {
     w.mUnk_04 = data_ov014_02132f60[k];
     w.mUnk_08 = 0x2000;
     if (mUnk_79a == 0) {
-        ((UnkStruct_021284e8 *) p)->KnockBackOrNudgeLight(&w);
+        ((SlotPlayer *) p)->KnockBackOrNudgeLight(&w);
         mUnk_79a = 0x10;
     }
     Unk021330fcFn u = func_ov014_0212f900_inline14();
@@ -1105,7 +1105,7 @@ BOOL Kuribo::func_ov014_02130a44() {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_7b2);
+        SlotPlayer *p = GetObjectBySlot(mUnk_7b2);
         UnkStruct_02039208 w;
         UnkStruct_02039208 *q = &p->mUnk_5c;
         s32 x = q->x;
@@ -1130,7 +1130,7 @@ BOOL Kuribo::func_ov014_02130a44() {
 BOOL Kuribo::func_ov014_02130858() {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_7b2);
+        SlotPlayer *p = GetObjectBySlot(mUnk_7b2);
         mUnk_7b1 = mUnk_7b2;
         p->EnterDefaultAction();
         UnkStruct_02039208 v;
@@ -1263,7 +1263,7 @@ BOOL Kuribo::func_ov014_0213040c() {
         mUnk_796 = 1;
     } else if (s != -1) {
         if (mUnk_7a4 == 0) {
-            UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_7b2);
+            SlotPlayer *p = GetObjectBySlot(mUnk_7b2);
             UnkStruct_02039208 *w = &p->mUnk_5c;
             s32 z = w->z;
             s32 x = w->x;

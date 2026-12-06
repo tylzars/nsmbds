@@ -114,7 +114,7 @@ void UnkStruct_0217bac8::func_ov079_0217b8ac() {
 
 void UnkStruct_0217bac8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     BOOL v1;
-    if (((UnkStruct_021284e8 *) b)->mUnk_79c != 0 || ((UnkStruct_021284e8 *) b)->mUnk_7c1 != 0) {
+    if (((SlotPlayer *) b)->mUnk_79c != 0 || ((SlotPlayer *) b)->mUnk_7c1 != 0) {
         v1 = TRUE;
     } else {
         v1 = FALSE;
@@ -554,7 +554,7 @@ BOOL UnkStruct_0217bac8::func_ov079_0217a9d8() {
         if (mUnk_e22 == 0) {
             s32 v2;
             s32 v3;
-            UnkStruct_021284e8 *v7 = func_ov000_020a069c(&v2, &v3);
+            SlotPlayer *v7 = func_ov000_020a069c(&v2, &v3);
             mUnk_cfc = v7;
             UnkStruct_02039208 &v8 = v7->mUnk_5c;
             UnkStruct_02039208 v4 = v8;

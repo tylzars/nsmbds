@@ -131,7 +131,7 @@ static inline BOOL func_ov013_02137d88_inline(u16 a) {
     return a == 0;
 }
 
-static inline BOOL func_ov013_02137e38_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov013_02137e38_inline(SlotPlayer *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
@@ -175,7 +175,7 @@ static inline BOOL func_ov013_02133c9c_inline(u16 a) {
     return a == 0;
 }
 
-static inline void func_ov013_021343c8_inline(UnkStruct_021284e8 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_021343c8_inline(SlotPlayer *v, s32 a, s32 b, s32 c) {
     v->mUnk_5c.x = a;
     v->mUnk_5c.y = b;
     v->mUnk_5c.z = c;
@@ -777,7 +777,7 @@ BOOL KoopaNew::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider, UnkStruct
     }
     if (GetBlueShellSlideKind(otherObject) == 2) {
         if (func_ov000_0209ccd0(otherObject) != 0) {
-            func_ov013_02137914((UnkStruct_021284e8 *) otherObject);
+            func_ov013_02137914((SlotPlayer *) otherObject);
             return 1;
         }
     }
@@ -788,7 +788,7 @@ void KoopaNew::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, UnkStruct_
     if (mEndProgress != 0) {
         return;
     }
-    UnkStruct_021284e8 *slotObject = (UnkStruct_021284e8 *) otherObject;
+    SlotPlayer *slotObject = (SlotPlayer *) otherObject;
     switch (slotObject->mPower) {
         case 3:
             if (func_ov013_02138388(collider, 1) == 1) {
@@ -820,7 +820,7 @@ BOOL KoopaNew::func_ov013_02138388(UnkStruct_020a4820 *collider, s32 c) {
     return func_ov000_0209a4f0(collider, func_ov000_020a3d68(collider), c) != 0;
 }
 
-void KoopaNew::StartDefeatFromContact(UnkStruct_021284e8 *slotObject) {
+void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
     func_ov000_0209ab90(6, 0, 0x18000, gCurrentSlot);
     if (slotObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(0x14e, &mUnk_5c);
@@ -854,7 +854,7 @@ void KoopaNew::StartDefeatFromContact(UnkStruct_021284e8 *slotObject) {
     func_ov013_021374b8(1);
 }
 
-void KoopaNew::StartRecoilFromContact(UnkStruct_021284e8 *slotObject) {
+void KoopaNew::StartRecoilFromContact(SlotPlayer *slotObject) {
     StartSoundId(337, &mUnk_5c);
     UnkStruct_02039208 *slotPosPtr = &GetCurrentSlotObject()->mUnk_5c;
     UnkStruct_02039208 slotPos = *slotPosPtr;
@@ -878,7 +878,7 @@ void KoopaNew::StartRecoilFromContact(UnkStruct_021284e8 *slotObject) {
     func_ov013_021378a4(slotObject);
 }
 
-void KoopaNew::func_ov013_02137ed0(UnkStruct_021284e8 *slotObject) {
+void KoopaNew::func_ov013_02137ed0(SlotPlayer *slotObject) {
     if (GetBlueShellSlideKind(slotObject) == 1) {
         UnkStruct_02039208 *slotPosPtr = &slotObject->mUnk_5c;
         UnkStruct_02039208 slotPos = *slotPosPtr;
@@ -906,7 +906,7 @@ void KoopaNew::func_ov013_02137ed0(UnkStruct_021284e8 *slotObject) {
     }
 }
 
-void KoopaNew::func_ov013_02137e38(UnkStruct_021284e8 *slotObject) {
+void KoopaNew::func_ov013_02137e38(SlotPlayer *slotObject) {
     if (mContactTimer != 0) {
         return;
     }
@@ -919,7 +919,7 @@ void KoopaNew::func_ov013_02137e38(UnkStruct_021284e8 *slotObject) {
     slotObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
-void KoopaNew::func_ov013_02137d88(UnkStruct_021284e8 *slotObject) {
+void KoopaNew::func_ov013_02137d88(SlotPlayer *slotObject) {
     if (mContactTimer != 0) {
         return;
     }
@@ -1029,7 +1029,7 @@ void KoopaNew::UpdatePulseScale() {
     mScale.y = scale;
 }
 
-void KoopaNew::func_ov013_02137914(UnkStruct_021284e8 *slotObject) {
+void KoopaNew::func_ov013_02137914(SlotPlayer *slotObject) {
     s32 pushValue;
     if (slotObject->mUnk_cc.x > 0) {
         mRecoilDirection = 1;
@@ -1052,7 +1052,7 @@ void KoopaNew::func_ov013_02137914(UnkStruct_021284e8 *slotObject) {
     slotObject->func_ov011_0212beb8(pushValue, 0, 1, 1, 0);
 }
 
-void KoopaNew::func_ov013_021378a4(UnkStruct_021284e8 *slotObject) {
+void KoopaNew::func_ov013_021378a4(SlotPlayer *slotObject) {
     Unk0213b41c pushXBySide = gPushXBySide;
     UnkStruct_020391e8 pushVelocity;
     pushVelocity.mUnk_04 = pushXBySide.mUnk_00[func_ov000_0209acd4(this, &mUnk_5c)];
@@ -3644,7 +3644,7 @@ void KoopaNew::UpdateSecondParticlePos() {
 }
 
 void KoopaNew::UpdateHeadAngleTowardSlotObject() {
-    UnkStruct_021284e8 *slotObject = GetObjectBySlot(0);
+    SlotPlayer *slotObject = GetObjectBySlot(0);
     UnkStruct_02039208 slotPos = func_ov011_0212bbdc(slotObject);
     Vec3 *jointPtr = &slotObject->mUnk_2c4.mUnk_1cc[4].mRows[3];
     UnkStruct_02039208 jointPos(*jointPtr);
@@ -3676,7 +3676,7 @@ BOOL KoopaNew::func_ov013_02130f08() {
 }
 
 void KoopaNew::EaseHeadAngleByHeight() {
-    UnkStruct_021284e8 *slotObject = GetObjectBySlot(0);
+    SlotPlayer *slotObject = GetObjectBySlot(0);
     UnkStruct_02039208 slotPos = func_ov011_0212bbdc(slotObject);
     Vec3 *jointPtr = &slotObject->mUnk_2c4.mUnk_1cc[4].mRows[3];
     UnkStruct_02039208 jointPos(*jointPtr);

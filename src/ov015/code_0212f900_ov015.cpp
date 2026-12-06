@@ -317,7 +317,7 @@ void BossPackun::AddDamageAndStartBlink(s32 amount) {
 }
 
 void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *other) {
-    UnkStruct_021284e8 *player = (UnkStruct_021284e8 *) other;
+    SlotPlayer *player = (SlotPlayer *) other;
     UnkStruct_02039208 otherPos;
     UnkStruct_02039208 *otherPosPtr = &(other)->mUnk_5c;
     otherPos.x = otherPosPtr->x;
@@ -385,7 +385,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
         } else if (contactResult == 2) {
             StartSoundId(0x149, &mUnk_5c);
         } else {
-            func_ov011_0212bdb8(player, (-ownCollider->mUnk_3c[0]) << 1);
+            TryAddClampedPosX(player, (-ownCollider->mUnk_3c[0]) << 1);
             s32 weakPushSpeed;
             if (otherPos.x < mBoundsAnchorPos.x) {
                 weakPushSpeed = -0x1000;
@@ -489,7 +489,7 @@ void BossPackun::ReactToBlueShellSlide() {
         return;
     }
     mContactTimer = 8;
-    UnkStruct_021284e8 *player = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *player = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 playerPos;
     UnkStruct_02039208 *playerPosPtr = &player->mUnk_5c;
     playerPos.x = playerPosPtr->x;
@@ -521,7 +521,7 @@ void BossPackun::ReactToGroundPoundDive() {
     if (mBlinkTimer != 0) {
         return;
     }
-    UnkStruct_021284e8 *player = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *player = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 playerPos;
     UnkStruct_02039208 *playerPosPtr = &player->mUnk_5c;
     playerPos.x = playerPosPtr->x;
@@ -639,7 +639,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         return result;
     }
     if (result != 3) {
-        UnkStruct_021284e8 *player = GetObjectBySlot(0);
+        SlotPlayer *player = GetObjectBySlot(0);
         if ((GetObjectBySlot(0))->mPower == 4 && (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             return 1;

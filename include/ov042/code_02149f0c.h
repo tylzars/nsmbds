@@ -13,7 +13,7 @@ typedef BOOL (ObjRotCannon::*Unk0214ab14Fn)(s32);
 
 struct Unk02149f0cA {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ UnkStruct_021284e8 *mUnk_04;
+    /* 04 */ SlotPlayer *mUnk_04;
     /* 08 */ u8 pad_08[4];
     /* 0c */ Unk02149f0cA *mUnk_0c;
 };
@@ -64,8 +64,8 @@ public:
 
 UnkStruct_0201325c *func_ov042_0214a8f8();
 UnkStruct_0201325c *func_ov042_0214a95c();
-void func_ov042_0214b024(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject);
-void FlagContactAndFallOnGiant(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject);
+void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject);
+void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject);
 
 extern const s16 gObjRotCannonYawByFacing[2];
 extern const s32 gFallStartVelocityY[8];

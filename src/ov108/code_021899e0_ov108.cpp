@@ -89,8 +89,8 @@ void Crasher::ReactToStomp() {
         mUnk_4b8 = 1;
         mUnk_51a = 0x11;
     }
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(0);
-    v1->TryJumpWithSpeed((v1)->mUnk_6bc->mUnk_20 + 0x480, 0, 1, 1, 0);
+    SlotPlayer *v1 = GetObjectBySlot(0);
+    v1->TryJumpWithSpeed((v1)->mPowerRecord->mUnk_20 + 0x480, 0, 1, 1, 0);
     s32 v2;
     UnkStruct_02039208 v3(v1->mUnk_5c);
     if (v3.x < mUnk_5c.x) {

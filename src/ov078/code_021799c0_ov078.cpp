@@ -60,7 +60,7 @@ void Hojiro::func_ov078_0217a888() {
 }
 
 void Hojiro::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b;
+    SlotPlayer *v1 = (SlotPlayer *) b;
     BOOL e1 = v1->mUnk_79c != 0 || v1->mUnk_7c1 != 0;
     if (e1) {
         return;
@@ -357,7 +357,7 @@ s32 Hojiro::TryCreateModelsOrLocateTex() {
 }
 
 void Hojiro::func_ov078_02179e34() {
-    UnkStruct_021284e8 *v1 = GetCurrentSlotObject();
+    SlotPlayer *v1 = GetCurrentSlotObject();
     UnkStruct_02039208 v4 = v1->mUnk_5c;
     UnkStruct_02039208 v5 = v1->mUnk_8c;
     s32 v2 = v1->mUnk_11e;

@@ -11,15 +11,15 @@
 
 u8 gNextZIndex;
 
-static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *object, s32 newHeight) {
+static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
     UnkStruct_02039208 *positionPtr = &object->mUnk_5c;
     UnkStruct_02039208 positionCopy = *positionPtr;
     positionCopy.y = newHeight;
     object->mUnk_5c = positionCopy;
 }
 
-static inline BOOL func_ov010_020da6ec_inline(UnkStruct_021284e8 *object) {
-    return object->mUnk_688 != 0;
+static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
+    return object->mLinkedObject != 0;
 }
 
 static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {

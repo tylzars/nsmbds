@@ -130,7 +130,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                             s16 v11 = mHeightHistory[v2];
                             if (v11 > v10) {
                                 if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                    ((UnkStruct_021284e8 *) v5)
+                                    ((SlotPlayer *) v5)
                                         ->func_ov011_0212beb8(data_ov119_0218e0f8[v8], data_ov119_0218e0e4[v8], 0, 1,
                                                               0);
                                 }
@@ -175,7 +175,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                                 s16 v11 = mHeightHistory[v2];
                                 if (v11 > v10) {
                                     if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                        ((UnkStruct_021284e8 *) v5)
+                                        ((SlotPlayer *) v5)
                                             ->func_ov011_0212beb8(data_ov119_0218e0f8[v8], data_ov119_0218e0e4[v8], 0,
                                                                   1, 0);
                                     }

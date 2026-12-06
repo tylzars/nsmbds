@@ -13,7 +13,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline BOOL func_ov048_02148524_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov048_02148524_inline(SlotPlayer *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
@@ -49,7 +49,7 @@ void UnkStruct_02148a5c::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_02148a5c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    if (func_ov048_02148524_inline((UnkStruct_021284e8 *) b)) {
+    if (func_ov048_02148524_inline((SlotPlayer *) b)) {
         return;
     }
     if (b->func_v25(this, 0, 0x4000, 0) == 0) {

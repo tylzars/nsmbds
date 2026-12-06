@@ -19,7 +19,7 @@ struct Unk0213b484 {
 
 typedef BOOL (KoopaNew::*Unk021388a8FnB)(s32);
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 BOOL func_ov013_0213886c();

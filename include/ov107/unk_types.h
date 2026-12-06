@@ -26,7 +26,7 @@ s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 extern Unk021899e0Fn data_ov107_0218a9a0[2];
 
 class UnkStruct_02039208;
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 class UnkStruct_0218a710 : public UnkStruct_020986e0 {
 public:

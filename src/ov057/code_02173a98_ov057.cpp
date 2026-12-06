@@ -18,7 +18,7 @@ static inline u8 func_ov000_02098a10_inline2(UnkStruct_02039208 *b, void *a) {
     return func_ov000_0209acd4(a, b);
 }
 
-static inline BOOL func_ov000_02098a10_inline(UnkStruct_021284e8 *p) {
+static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
@@ -710,7 +710,7 @@ void Wanwan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 
     if (mUnk_8a6 != 0) {
         return;
     }
-    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) b;
+    SlotPlayer *v2 = (SlotPlayer *) b;
     if (func_ov000_02098a10_inline(v2) != 0) {
         return;
     }

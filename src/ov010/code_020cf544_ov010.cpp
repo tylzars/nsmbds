@@ -479,7 +479,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
     if (v1 & 0x800000) {
         mUnk_4f0 = 8;
     }
-    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_50e);
+    SlotPlayer *p = GetObjectBySlot(mUnk_50e);
     s32 v3 = p->mUnk_5c.x - mUnk_5c.x;
     mUnk_509 = 1;
     if (v3 >= 0x8000) {

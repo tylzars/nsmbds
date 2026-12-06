@@ -160,7 +160,7 @@ void Bosspuku::func_ov018_02132164(s32 a) {
 }
 
 void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) b;
+    SlotPlayer *p = (SlotPlayer *) b;
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -287,7 +287,7 @@ void Bosspuku::ReactToBlueShellSlide() {
     if (mUnk_524 != 0) {
         return;
     }
-    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -311,7 +311,7 @@ void Bosspuku::ReactToGroundPoundDive() {
     if (mUnk_53c != 0) {
         return;
     }
-    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -403,7 +403,7 @@ BOOL Bosspuku::func_ov018_021313b8(s32 a) {
         mUnk_579 = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_021284e8 *p = func_ov000_020a069c(0, 0);
+        SlotPlayer *p = func_ov000_020a069c(0, 0);
         s8 r = p->mUnk_11e;
         func_ov000_020a0a70();
         func_ov000_020a08c4();
@@ -467,7 +467,7 @@ BOOL Bosspuku::func_ov018_021313b8(s32 a) {
 }
 
 BOOL Bosspuku::func_ov018_021311a0(s32 a) {
-    UnkStruct_021284e8 *p = func_ov000_020a069c(0, 0);
+    SlotPlayer *p = func_ov000_020a069c(0, 0);
     if (mCurrentFuncStep == 0) {
         mBosspukuNsbmdAndNsbca.func_02019440(4, 0, 0x800, 0);
         mUnk_57b = 1;

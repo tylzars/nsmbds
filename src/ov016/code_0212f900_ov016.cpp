@@ -135,7 +135,7 @@ BOOL UnkStruct_02133a9c::func_ov016_021333d4(s32 a) {
 
 void UnkStruct_02133a9c::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
-void UnkStruct_02133a9c::func_ov016_021332a4(UnkStruct_021284e8 *b) {
+void UnkStruct_02133a9c::func_ov016_021332a4(SlotPlayer *b) {
     if (GetBlueShellSlideKind(b) == 1) {
         if (mUnk_970 != 0) {
             return;
@@ -167,7 +167,7 @@ void UnkStruct_02133a9c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         if (mUnk_960 != 0) {
             mUnk_34c = -1;
         }
-        s8 s = ((UnkStruct_021284e8 *) b)->mPower;
+        s8 s = ((SlotPlayer *) b)->mPower;
         if (func_ov016_02132960_inline(s, 3)) {
             mUnk_11e = b->mUnk_11e;
             func_ov000_0209cfc4(b);
@@ -180,7 +180,7 @@ void UnkStruct_02133a9c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         }
         u32 f = 0;
         if (func_ov016_02132960_inline(s, 4)) {
-            if ((((UnkStruct_021284e8 *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            if ((((SlotPlayer *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 f = 1;
             }
             mUnk_34c = -1;
@@ -209,14 +209,14 @@ void UnkStruct_02133a9c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
                 StartSoundId(0x149, &mUnk_5c);
             }
         } else {
-            func_ov016_021332a4((UnkStruct_021284e8 *) b);
+            func_ov016_021332a4((SlotPlayer *) b);
         }
     } else {
-        if (func_ov016_02132960_inline(((UnkStruct_021284e8 *) b)->mPower, 3)) {
+        if (func_ov016_02132960_inline(((SlotPlayer *) b)->mPower, 3)) {
             func_ov000_0209cfc4(b);
             mUnk_977 = 2;
         } else {
-            func_ov016_021332a4((UnkStruct_021284e8 *) b);
+            func_ov016_021332a4((SlotPlayer *) b);
         }
     }
 }
@@ -258,13 +258,13 @@ void UnkStruct_02133a9c::ReactToStomp() {
         GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&w);
         mUnk_cc.x = data_ov016_0213371c[i ^ 1];
     } else {
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_97d);
+        SlotPlayer *p = GetObjectBySlot(mUnk_97d);
         UnkStruct_02039208 *t = &p->mUnk_5c;
         UnkStruct_02039208 v((const Vec3 *) &t->x);
         v = v;
         if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &data_ov016_02133c40) && mUnk_960 != 0) {
             p->EnterDefaultAction();
-            p->TryJumpWithSpeed(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
+            p->TryJumpWithSpeed(p->mPowerRecord->mUnk_20 + 0x580, 0, 1, 1, 0);
             s32 x = p->mUnk_b4 >> 2;
             s32 y = x < 0 ? -x : x;
             if (y < 0x2000) {
@@ -310,7 +310,7 @@ void UnkStruct_02133a9c::ReactToGroundPoundDive() {
     if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) (&data_ov016_02133c10))) {
         return;
     }
-    UnkStruct_021284e8 *p = GetObjectBySlot(gCurrentSlot);
+    SlotPlayer *p = GetObjectBySlot(gCurrentSlot);
     UnkStruct_02039208 v;
     UnkStruct_02039208 *t = &p->mUnk_5c;
     v.x = t->x;
@@ -381,7 +381,7 @@ void UnkStruct_02133a9c::ReactToGroundPoundDive() {
         func_ov016_021325e8();
     } else {
         mUnk_981 = mUnk_11e;
-        UnkStruct_021284e8 *r = GetObjectBySlot(mUnk_981);
+        SlotPlayer *r = GetObjectBySlot(mUnk_981);
         mUnk_928 = r->mUnk_cc.y;
         mUnk_92c = v.y;
         r->TryEnterInertAction(1);
@@ -514,7 +514,7 @@ void UnkStruct_02133a9c::func_ov016_02132578() {
 }
 
 BOOL UnkStruct_02133a9c::func_ov016_02132454() {
-    UnkStruct_021284e8 *p = func_ov000_020a069c(0, 0);
+    SlotPlayer *p = func_ov000_020a069c(0, 0);
     UnkStruct_02039208 a;
     UnkStruct_02039208 *s = &p->mUnk_5c;
     a.x = s->x;
@@ -695,7 +695,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02131b38() {
         if (mUnk_958 != 0) {
             mUnk_958--;
         } else {
-            UnkStruct_021284e8 *p = func_ov000_020a069c(0, 0);
+            SlotPlayer *p = func_ov000_020a069c(0, 0);
             UnkStruct_02039208 *a = &p->mUnk_5c;
             UnkStruct_02039208 v;
             v.x = a->x;
@@ -1113,7 +1113,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130eb8() {
     } else {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_981);
+        SlotPlayer *p = GetObjectBySlot(mUnk_981);
         UnkStruct_02039208 v;
         UnkStruct_02039208 *a = &p->mUnk_5c;
         s32 w = a->x;
@@ -1142,7 +1142,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
     s8 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_981);
+        SlotPlayer *p = GetObjectBySlot(mUnk_981);
         mUnk_983 = mUnk_981;
         p->EnterDefaultAction();
         UnkStruct_02039208 v;
@@ -1179,7 +1179,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
         mUnk_cc.x = 0;
         mUnk_cc.y = 0x3000;
     } else if (s == -1) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_983);
+        SlotPlayer *p = GetObjectBySlot(mUnk_983);
         p->mUnk_778 &= ~0x80000;
         func_ov016_02132578();
     } else {
@@ -1236,18 +1236,18 @@ BOOL UnkStruct_02133a9c::func_ov016_02130a1c() {
         mUnk_94e = 0x3c;
         mUnk_976 = 0;
         mUnk_930 = mUnk_5c.y;
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_981);
-        ((void (*)(UnkStruct_021284e8 *, s32))(*(void ***) p)[45])(p, 1);
+        SlotPlayer *p = GetObjectBySlot(mUnk_981);
+        ((void (*)(SlotPlayer *, s32))(*(void ***) p)[45])(p, 1);
         mUnk_4b8 = 1;
         mUnk_95a = 0;
         mUnk_95c = 0;
         mUnk_95e = 0x20;
     } else if (s == -1) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_981);
-        ((void (*)(UnkStruct_021284e8 *))(*(void ***) p)[46])(p);
+        SlotPlayer *p = GetObjectBySlot(mUnk_981);
+        ((void (*)(SlotPlayer *))(*(void ***) p)[46])(p);
     } else {
         AdvancePositionByAngle();
-        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_981);
+        SlotPlayer *p = GetObjectBySlot(mUnk_981);
         UnkStruct_02039208 *q = &p->mUnk_5c;
         UnkStruct_02039208 v(*q);
         v.y = mUnk_8ec.y + 0x6000;

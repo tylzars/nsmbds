@@ -340,7 +340,7 @@ s32 UnkStruct_0218ba40::TryCreateModelsOrLocateTex() {
     return TRUE;
 }
 
-void UnkStruct_0218ba40::func_ov109_0218b764(UnkStruct_0218ba40 *a, UnkStruct_021284e8 *b) {
+void UnkStruct_0218ba40::func_ov109_0218b764(UnkStruct_0218ba40 *a, SlotPlayer *b) {
     if (b->mUnk_0c != 21) {
         return;
     }
@@ -351,13 +351,13 @@ void UnkStruct_0218ba40::func_ov109_0218b764(UnkStruct_0218ba40 *a, UnkStruct_02
     if (!isGiant) {
         return;
     }
-    if ((b->mUnk_78c & 2) == 0) {
+    if ((b->mPrevContactFlags & 2) == 0) {
         return;
     }
     b->func_ov010_02102108();
 }
 
-void UnkStruct_0218ba40::func_ov109_0218b6ec(UnkStruct_0218ba40 *a, UnkStruct_021284e8 *b) {
+void UnkStruct_0218ba40::func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *b) {
     UnkStruct_02039208 v4;
     UnkStruct_02039208 v5;
     if (b->mUnk_0c != 21) {

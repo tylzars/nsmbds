@@ -118,8 +118,8 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
 }
 
 void UnkStruct_02123cc0::func_ov010_020ce238() {
-    UnkStruct_021284e8 *p = GetCurrentSlotObject();
-    s32 i = p->func_ov011_0212b1d4();
+    SlotPlayer *p = GetCurrentSlotObject();
+    s32 i = p->ComputeScaleLevel();
     mUnk_128 = data_ov000_020cada4[gCurrentSlot] >> 1;
     mUnk_12c = data_ov010_02123c88[i].mUnk_00;
     mUnk_110.x = data_ov000_020cae1c[gCurrentSlot];
@@ -132,8 +132,8 @@ void UnkStruct_02123cc0::func_ov010_020ce238() {
 }
 
 void UnkStruct_02123cc0::func_ov010_020ce018() {
-    UnkStruct_021284e8 *p = GetCurrentSlotObject();
-    s32 i = p->func_ov011_0212b1d4();
+    SlotPlayer *p = GetCurrentSlotObject();
+    s32 i = p->ComputeScaleLevel();
     if ((data_ov000_020ca8c0 & 0x2000) == 0) {
         UnkStruct_02039208 v;
         UnkStruct_02039208 *q = &p->mUnk_5c;

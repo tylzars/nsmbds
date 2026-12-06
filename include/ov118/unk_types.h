@@ -13,7 +13,7 @@
 class UnkStruct_0218fc44;
 class SavageLift;
 class WTurntable;
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 typedef BOOL (UnkStruct_0218fc44::*Unk0218fc44Fn)(s32);
 typedef BOOL (SavageLift::*Unk0218fd9cFn)(s32);
@@ -111,7 +111,7 @@ public:
     void ComputeJointPos();
     void SetNodeCallback(NNSG3dSbcCallBackFunc a);
     void SetCallbackUser(void *a);
-    UnkStruct_021284e8 *FindKind1Object(s32 *a);
+    SlotPlayer *FindKind1Object(s32 *a);
     s32 ComputeSineFactor(s32 a, s32 b);
     void AdvanceState();
     void SetState(s32 a);
@@ -128,7 +128,7 @@ public:
     /* 500 */ UnkStruct_020391f8 mNode3Angle;
     /* 50c */ UnkStruct_02039208 mJointPos;
     /* 51c */ u8 pad_51c[0xc];
-    /* 528 */ UnkStruct_021284e8 *mUnk_528;
+    /* 528 */ SlotPlayer *mUnk_528;
     /* 52c */ UnkStruct_02039208 mTargetPos;
     /* 53c */ UnkStruct_020391f8 mTargetAngle;
     /* 548 */ UnkStruct_02003080 mUnk_548[7];

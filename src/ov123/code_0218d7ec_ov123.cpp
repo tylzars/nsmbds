@@ -66,7 +66,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218ee64() {
     if (v2 == 0) {
         return 0;
     }
-    UnkStruct_021284e8 *v3 = GetObjectBySlot(v1);
+    SlotPlayer *v3 = GetObjectBySlot(v1);
     mSide = ((mUnk_5c.x - v3->mUnk_5c.x) & 0x80000000) >> 31;
     return 1;
 }

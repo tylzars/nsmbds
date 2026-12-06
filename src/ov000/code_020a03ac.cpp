@@ -13,10 +13,10 @@
 #include "main/code_020204d0.h"
 #include "ov000/code_020ac7bc.h"
 
-extern "C" UnkStruct_021284e8 *(*data_ov000_020c6c14[3])(s32 a, s32 b, void *c, void *d) = {
-    (UnkStruct_021284e8 * (*) (s32, s32, void *, void *) ) func_ov000_020a05f8,
-    (UnkStruct_021284e8 * (*) (s32, s32, void *, void *) ) func_ov000_020a0500,
-    (UnkStruct_021284e8 * (*) (s32, s32, void *, void *) ) func_ov000_020a0500,
+extern "C" SlotPlayer *(*data_ov000_020c6c14[3])(s32 a, s32 b, void *c, void *d) = {
+    (SlotPlayer * (*) (s32, s32, void *, void *) ) func_ov000_020a05f8,
+    (SlotPlayer * (*) (s32, s32, void *, void *) ) func_ov000_020a0500,
+    (SlotPlayer * (*) (s32, s32, void *, void *) ) func_ov000_020a0500,
 };
 extern "C" u8 (*data_ov000_020c6c20[3])(s32 a, s32 b) = {
     (u8(*)(s32, s32)) func_ov000_020a0434,
@@ -40,7 +40,7 @@ static inline void func_ov000_020a0edc_inline2(UnkStruct_020391f8 *a, UnkStruct_
 
 BOOL UnkStruct_020986e0::func_ov000_020a10a0() {
     for (s32 i = 0; i < 2; i++) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(i);
+        SlotPlayer *p = GetObjectBySlot(i);
         if (p != NULL && p->mUnk_2be == mUnk_2be) {
             return TRUE;
         }
@@ -344,16 +344,16 @@ BOOL UnkStruct_020a0edc::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
     return v + a->z < -t;
 }
 
-UnkStruct_021284e8 *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
+SlotPlayer *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
     return data_ov000_020ca858((mUnk_5c.x + mUnk_8c.x) >> 12, (mUnk_5c.y + mUnk_8c.y) >> 12, a, b);
 }
 
-UnkStruct_021284e8 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
+SlotPlayer *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     s32 i;
     s32 v1 = 0x7fffffff;
-    UnkStruct_021284e8 *r = 0;
+    SlotPlayer *r = 0;
     for (i = 0; i < GetSlotCount(); i++) {
-        UnkStruct_021284e8 *p = GetObjectBySlot(i);
+        SlotPlayer *p = GetObjectBySlot(i);
         if (p != 0) {
             s32 x = (p->mUnk_5c.x + p->mUnk_8c.x >> 12) - a;
             s32 y = (p->mUnk_5c.y + p->mUnk_8c.y >> 12) - b;
@@ -374,18 +374,18 @@ UnkStruct_021284e8 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     return r;
 }
 
-UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
+SlotPlayer *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
     s32 i;
     s32 y;
     s32 h;
-    UnkStruct_021284e8 *p;
+    SlotPlayer *p;
     s32 m;
     s32 v1;
     s32 x;
     s32 d2;
 
     i = 0;
-    UnkStruct_021284e8 *r = 0;
+    SlotPlayer *r = 0;
 
     a &= ((s32) data_02085aa4) >> 12;
     v1 = 0x7fffffff;
@@ -473,4 +473,4 @@ UnkStruct_02039208 *data_ov000_020ca85c;
 s32 *data_ov000_020ca868;
 s8 *data_ov000_020ca864;
 u8 (*data_ov000_020ca854)(s32 a, s32 b);
-UnkStruct_021284e8 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+SlotPlayer *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);

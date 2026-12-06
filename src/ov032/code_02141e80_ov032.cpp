@@ -222,8 +222,8 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         UnkStruct_020391e8 v1;
-        UnkStruct_021284e8 *v3 = func_ov000_020a069c(&v1.mUnk_04, 0);
-        if (v3->mUnk_7b0 != 0) {
+        SlotPlayer *v3 = func_ov000_020a069c(&v1.mUnk_04, 0);
+        if (v3->mActionsBlocked != 0) {
             mUnk_590 = 0x38;
             return TRUE;
         }
@@ -576,7 +576,7 @@ void VPakkun::ReactToEnemyContact() {
 }
 
 void VPakkun::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *v2 = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *v2 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + v3->x;

@@ -73,7 +73,7 @@ BOOL KoopaKey::func_ov040_02146118() {
         data_ov000_020ca298 = mUnk_120.mUnk_a7;
         mUnk_120.func_ov000_020a4658();
         SetCurrentFunc(&data_ov040_02146c48);
-        UnkStruct_021284e8 *v1;
+        SlotPlayer *v1;
         if (GetSlotCount() == 1) {
             v1 = GetCurrentSlotObject();
         } else {
@@ -197,7 +197,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
         mUnk_51c = 0;
         StartZoomChange(0xc00, 30, 0, 0);
     } else if (s != -1) {
-        if (GetObjectBySlot(data_ov000_020ca298)->mUnk_7b0 != 0) {
+        if (GetObjectBySlot(data_ov000_020ca298)->mActionsBlocked != 0) {
             mUnk_536 = 0;
         }
         switch (mUnk_530) {
@@ -501,7 +501,7 @@ void KoopaKey::func_ov040_021450e0() {
         return;
     }
     mUnk_11e = data_ov000_020ca298;
-    UnkStruct_021284e8 *p = GetObjectBySlot(data_ov000_020ca298);
+    SlotPlayer *p = GetObjectBySlot(data_ov000_020ca298);
     s32 v = p->mPower;
     if (func_ov040_021450e0_inline(v, 0)) {
         b += 0x1000;

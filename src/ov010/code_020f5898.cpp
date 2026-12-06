@@ -322,7 +322,7 @@ void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *sel
     if (halfOverlap <= 0) {
         return;
     }
-    if (((UnkStruct_021284e8 *) other)->mPower == 3) {
+    if (((SlotPlayer *) other)->mPower == 3) {
         return;
     }
     if (owner->mOffsetTileFilled != 0) {

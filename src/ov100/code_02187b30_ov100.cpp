@@ -41,7 +41,7 @@ s32 UnkStruct_021897a0::TryPassExecuteGate() {
 
 void func_ov100_02188ab0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_021897a0 *v2;
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
+    SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
     v2 = (UnkStruct_021897a0 *) a->mUnk_04;
     if (v1->mUnk_11c == 1) {
         if (a->func_ov000_020a3cc0(&v1->mUnk_120) == 0) {
@@ -115,8 +115,8 @@ void UnkStruct_021897a0::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_021897a0::func_ov100_02188930(s32 a) {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
-    v1->func_ov010_0210dc3c(&mUnk_5c);
+    SlotPlayer *v1 = GetObjectBySlot(a);
+    v1->StartRotationAroundPoint(&mUnk_5c);
     mUnk_5f0[a] = v1->mUnk_5c.x - mUnk_5c.x;
     mUnk_5f8[a] = v1->mUnk_5c.y - mUnk_5c.y;
     mUnk_600[a] = v1->mUnk_5c.z - mUnk_5c.z;

@@ -97,7 +97,7 @@ void Battan::func_ov034_02144c08(s32 a) {
 }
 
 BOOL Battan::func_ov034_02144a6c(s32 a) {
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) mUnk_2d4[a].mUnk_00;
+    SlotPlayer *v1 = (SlotPlayer *) mUnk_2d4[a].mUnk_00;
     BOOL v3 = data_0208b350[v1->mUnk_11e] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);
@@ -159,7 +159,7 @@ void Battan::NudgeUpLight() {}
 
 BOOL Battan::func_ov034_02144800(s32 a) {
     u32 v1 = func_ov000_0209a23c(0, 4, a);
-    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) mUnk_2d4[a].mUnk_00;
+    SlotPlayer *v2 = (SlotPlayer *) mUnk_2d4[a].mUnk_00;
     BOOL v3 = data_0208b350[v2->mUnk_11e] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);

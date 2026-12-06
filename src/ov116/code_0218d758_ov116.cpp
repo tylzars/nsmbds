@@ -39,11 +39,11 @@ BOOL func_ov116_0218ee3c(void) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline BOOL func_ov116_0218ec28_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
-static inline BOOL func_ov116_0218ec28_inlineB(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
@@ -84,7 +84,7 @@ s32 UnkStruct_0218f17c::TryCreateModelsOrLocateTex() {
 }
 
 void UnkStruct_0218f17c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    mUnk_634 = (UnkStruct_021284e8 *) b;
+    mUnk_634 = (SlotPlayer *) b;
     if (!func_ov116_0218ec28_inline(mUnk_634) && !func_ov116_0218ec28_inlineB(mUnk_634)) {
         mUnk_634->TryEnterStruggleState();
         mUnk_120.func_ov000_020a4658();
@@ -299,7 +299,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
             }
             SetCurrentFunc(func_ov116_0218f128_inline(), 0);
         } else if (mUnk_634 != 0) {
-            if ((mUnk_634->mUnk_788 & 1) != 0) {
+            if ((mUnk_634->mContactFlags & 1) != 0) {
                 SetCurrentFunc(func_ov116_0218f0f8_inline(), 0);
             } else if ((mUnk_634->mUnk_780 & 0x10000) == 0) {
                 {

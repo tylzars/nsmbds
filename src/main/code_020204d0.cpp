@@ -213,21 +213,21 @@ void func_02020628(void) {
     }
 }
 
-void UnkStruct_021284e8::SetSlotObject(s32 b) {
+void SlotPlayer::SetSlotObject(s32 b) {
     gObjectBySlot[b] = this;
 }
 
-UnkStruct_021284e8 *GetObjectBySlot(u32 slot) {
+SlotPlayer *GetObjectBySlot(u32 slot) {
     return gObjectBySlot[slot];
 }
 
-UnkStruct_021284e8 *GetCurrentSlotObject(void) {
+SlotPlayer *GetCurrentSlotObject(void) {
     return gObjectBySlot[gCurrentSlot];
 }
 
 void CreateSlotObject(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e) {
-    gObjectBySlot[a] = (UnkStruct_021284e8 *) func_ov000_020a0b64(
-        data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
+    gObjectBySlot[a] =
+        (SlotPlayer *) func_ov000_020a0b64(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }
 
 void func_02020580(s32 a, s32 b) {

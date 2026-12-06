@@ -86,11 +86,11 @@ static inline BOOL func_ov054_02162c44_inline(Unk02170144Fn *a, Unk02170144Fn b)
     return *a == b;
 }
 
-static inline BOOL func_ov054_021634f4_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov054_021634f4_inline(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
-static inline BOOL func_ov054_021634f4_inline2(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
@@ -220,7 +220,7 @@ BOOL WYougan::func_ov054_02163f5c() {
 }
 
 void WYougan::SetupSlotAtOffset(s32 a) {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_d5b);
+    SlotPlayer *v1 = GetObjectBySlot(mUnk_d5b);
     s32 v2;
     s32 b;
     if (gSlotKinds[mKindIndex * 10 + a] != 0) {
@@ -388,7 +388,7 @@ BOOL WYougan::func_ov054_021636f0() {
 
 BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     WYougan *v2 = (WYougan *) a->mUnk_04;
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
+    SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
     s32 y;
     UnkStruct_020030d8 *c;
     if (v1->mUnk_11c == 1) {

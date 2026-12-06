@@ -18,7 +18,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_02098a10_inline(UnkStruct_020986e0 *a) {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) a;
+    SlotPlayer *p = (SlotPlayer *) a;
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
@@ -332,7 +332,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_d4d = 0;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
+        SlotPlayer *v1 = func_ov000_020a069c(0, 0);
         if (mUnk_d4b == 0 || mUnk_d4b == 2) {
             if (mUnk_d4d != 0) {
                 mUnk_d4d = mUnk_d4d - 1;

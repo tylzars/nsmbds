@@ -12,7 +12,7 @@ struct Unk02128604 {
 };
 
 struct Unk02128458 {
-    /* 00 */ UnkStruct_021284e8 *(*mUnk_00)(void);
+    /* 00 */ SlotPlayer *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ s32 (*mUnk_08)(void);
 };
@@ -33,4 +33,4 @@ extern const u32 data_ov010_0212275c[2][2];
 extern const u32 data_ov010_0212276c[2][2];
 extern const u32 data_ov010_0212277c[2][2];
 
-UnkStruct_021284e8 *func_ov010_02120e14(void);
+SlotPlayer *func_ov010_02120e14(void);

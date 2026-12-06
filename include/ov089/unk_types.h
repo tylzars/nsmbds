@@ -142,4 +142,4 @@ extern Unk0217fd20Fn data_ov089_0217fe68;
 
 void WriteNodeTransform(NNSG3dRS *a);
 
-void func_ov089_0217f738(WCannon *a, UnkStruct_021284e8 *b);
+void func_ov089_0217f738(WCannon *a, SlotPlayer *b);

@@ -81,7 +81,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
     s32 v3 = 0;
     do {
         for (Unk0201b0e8B *v4 = mUnk_414[v3].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-            UnkStruct_021284e8 *v5 = (UnkStruct_021284e8 *) v4->mUnk_04;
+            SlotPlayer *v5 = (SlotPlayer *) v4->mUnk_04;
             if (v5->mUnk_11c != 1) {
                 continue;
             }

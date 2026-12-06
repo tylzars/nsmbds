@@ -157,7 +157,7 @@ void func_ov054_0216b8dc(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b) {
     }
 }
 
-void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_021284e8 *b) {
+void func_ov054_0216b7b8(UnkStruct_02169a28 *a, SlotPlayer *b) {
     BOOL v1 = b->mUnk_11c == 1;
     if (v1) {
         s8 v2 = b->mUnk_11e;

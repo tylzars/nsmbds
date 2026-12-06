@@ -385,7 +385,7 @@ void func_ov000_020a3d78(s32 a) {
     data_ov000_020caacc[15] = func_ov000_020a3fc4;
 }
 
-UnkStruct_021284e8 *func_ov000_020a3d68(UnkStruct_020a4820 *a) {
+SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a) {
     return GetObjectBySlot(a->mUnk_a7);
 }
 

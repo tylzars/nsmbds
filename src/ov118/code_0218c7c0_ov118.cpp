@@ -40,7 +40,7 @@ static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
     return (Unk0218fc44Fn) &UnkStruct_0218fc44::DisableOnSecondStep;
 }
 
-static inline BOOL func_ov118_0218cdb4_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
@@ -59,7 +59,7 @@ void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         return;
     }
     if (GetSlotCount() == 1) {
-        UnkStruct_021284e8 *v2 = GetCurrentSlotObject();
+        SlotPlayer *v2 = GetCurrentSlotObject();
         if (func_ov118_0218cdb4_inline(v2)) {
             return;
         }
@@ -70,8 +70,8 @@ void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         v1->func_ov118_0218cae4();
         return;
     }
-    UnkStruct_021284e8 *v3 = GetObjectBySlot(0);
-    UnkStruct_021284e8 *v4 = GetObjectBySlot(1);
+    SlotPlayer *v3 = GetObjectBySlot(0);
+    SlotPlayer *v4 = GetObjectBySlot(1);
     if (!func_ov118_0218cdb4_inline(v3)) {
         if (v3->func_v56() != 0) {
             v3->TryEnterInertAction(1);
@@ -150,7 +150,7 @@ BOOL UnkStruct_0218fc44::DisableOnSecondStep(s32 a) {
 
 void UnkStruct_0218fc44::func_ov118_0218cae4() {
     u32 v1 = mUnk_08;
-    UnkStruct_021284e8 *v2 = func_ov000_020a3d68(&mUnk_120);
+    SlotPlayer *v2 = func_ov000_020a3d68(&mUnk_120);
     SetFlatItemIndexAndEntryId(v1 & 0xff, (v1 >> 8) & 0xff);
     SetSlotEntryById(gEntryId, v2->mUnk_11e);
     v2->StartApproachTargetPosAndColor(&mUnk_5c);

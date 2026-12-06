@@ -403,7 +403,7 @@ void BombMenbo::ReactToEnemyContact() {
 }
 
 void BombMenbo::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
@@ -441,7 +441,7 @@ void BombMenbo::ReactToPowerThreeContact() {
 }
 
 void BombMenbo::ReactToBlueShellSlide() {
-    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;

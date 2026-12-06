@@ -30,7 +30,7 @@ Unk0215c7b4 data_ov052_0215c7b4[2] = {{0x21,
 Unk0215c734 data_ov052_0215c734[2] = {{data_ov052_0215c110, {0x2f, 0x30, 0x31, 0x32, 0x33}},
                                       {data_ov052_0215c108, {0x34, 0x35, 0x36, 0x37, 0x38}}};
 
-static inline BOOL func_ov052_0215acf4_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *a) {
     return a->mUnk_7a9 == 5;
 }
 
@@ -64,7 +64,7 @@ BOOL UnkStruct_0215ae64B::func_ov052_0215ad34(s32 a, s32 b) {
 }
 
 BOOL func_ov052_0215acf4(s32 a) {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
+    SlotPlayer *v1 = GetObjectBySlot(a);
     if (v1 && func_ov052_0215acf4_inline(v1)) {
         return 1;
     }
@@ -84,7 +84,7 @@ void UnkStruct_0215ae64B::func_ov052_0215ab08() {
     s32 v3;
     s32 v4;
     s32 i;
-    UnkStruct_021284e8 *v5;
+    SlotPlayer *v5;
     if (mUnk_20c == -1) {
         v1 = func_0202046c(0);
         v2 = func_0202046c(1);

@@ -443,7 +443,7 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
         if (mUnk_ac2 == 0) {
             s32 v2;
             s32 v3;
-            UnkStruct_021284e8 *v4 = func_ov000_020a069c(&v2, &v3);
+            SlotPlayer *v4 = func_ov000_020a069c(&v2, &v3);
             s32 v5 = v2;
             if (v5 < 0) {
                 v5 = -v5;

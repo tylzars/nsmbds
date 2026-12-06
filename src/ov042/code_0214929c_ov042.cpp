@@ -74,8 +74,8 @@ void UnkStruct_0214929c::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0214929c::StartPlayerStompJump(UnkStruct_021284e8 *player, s32 inputAmount) {
-    s32 scaledAmount = inputAmount + player->mUnk_6bc->mUnk_20;
+void UnkStruct_0214929c::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
+    s32 scaledAmount = inputAmount + player->mPowerRecord->mUnk_20;
     if (player->mPower == 4) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(player)) {
@@ -101,7 +101,7 @@ void UnkStruct_0214929c::RequestEndOnEvent(UnkStruct_020986e0 *touchingObject) {
     burstPosition.y = mUnk_5c.y;
     UnkStruct_02039208 &centerOffset = mUnk_8c;
     burstPosition.z = mUnk_5c.z;
-    UnkStruct_021284e8 *playerPtr = (UnkStruct_021284e8 *) touchingObject;
+    SlotPlayer *playerPtr = (SlotPlayer *) touchingObject;
     if ((mUnk_2c6 & 0x10) == 0) {
         if (playerPtr->mUnk_7b7 < 10) {
             playerPtr->mUnk_7b7 = playerPtr->mUnk_7b7 + 1;
@@ -196,7 +196,7 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
         UnkStruct_020986e0::ReactToGroundPoundDive();
         return;
     }
-    UnkStruct_021284e8 *slotObject = GetObjectBySlot(mUnk_11e);
+    SlotPlayer *slotObject = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 centerPosition = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     mUnk_3e4 = 1;
     mUnk_120.func_ov000_020a4658();
@@ -204,9 +204,9 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     mSecondCollider.func_ov000_020a4658();
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < GetSlotCount(); slotIndex++) {
-        UnkStruct_021284e8 *otherSlotObject = GetObjectBySlot(slotIndex);
-        if (otherSlotObject != 0 && otherSlotObject->mUnk_688 == this) {
-            func_ov011_0212bde0(otherSlotObject, this);
+        SlotPlayer *otherSlotObject = GetObjectBySlot(slotIndex);
+        if (otherSlotObject != 0 && otherSlotObject->mLinkedObject == this) {
+            TryUnlinkObject(otherSlotObject, this);
         }
     }
 
@@ -236,12 +236,12 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
 }
 
 BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
-    UnkStruct_021284e8 *kindOneObject;
-    UnkStruct_021284e8 *kindTwoObject;
+    SlotPlayer *kindOneObject;
+    SlotPlayer *kindTwoObject;
     s32 seen = 0;
     Unk02149f0cA *node = (Unk02149f0cA *) mSlopeLine.mUnk_10;
     while (node != 0) {
-        UnkStruct_021284e8 *touchingObject = node->mUnk_04;
+        SlotPlayer *touchingObject = node->mUnk_04;
         u8 kind = touchingObject->mUnk_11c;
         if (kind == 1) {
             seen = 1;
@@ -267,7 +267,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
                 return 1;
             }
             if (kindOneObject->mPower == 4) {
-                s32 scaledAmount = kindOneObject->mUnk_6bc->mUnk_20 + 0x480;
+                s32 scaledAmount = kindOneObject->mPowerRecord->mUnk_20 + 0x480;
                 if (kindOneObject->mPower == 4) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
                 } else if (func_ov011_0212bb90(kindOneObject)) {

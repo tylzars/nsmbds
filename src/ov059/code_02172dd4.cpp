@@ -72,7 +72,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173568() {
                 func_ov000_020aaf30(&v3->mUnk_1d0, &v2);
                 s32 v6 = mUnk_5c.x;
                 if (v5 + v2.x > v6 - 0x10000 && v5 + v2.y < v6 + 0x10000) {
-                    if (((UnkStruct_021284e8 *) v3)->TryClaimForApproach() != 0) {
+                    if (((SlotPlayer *) v3)->TryClaimForApproach() != 0) {
                         mUnk_4a8 = v3;
                         mUnk_4b6 = v4;
                         return TRUE;
@@ -161,7 +161,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173238(s32 a) {
             UnkStruct_02039208 v3 = mUnk_5c;
             v3.y += 0x30000;
             v3.z = -0x80000;
-            ((UnkStruct_021284e8 *) v2)->StartApproachTargetPosBelow(&v3);
+            ((SlotPlayer *) v2)->StartApproachTargetPosBelow(&v3);
             SetFlatItemIndexAndEntryId(mUnk_4b7, mUnk_4b8);
             SetSlotEntryById(gEntryId, v2->mUnk_11e);
         }

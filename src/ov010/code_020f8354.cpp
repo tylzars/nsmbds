@@ -288,13 +288,13 @@ BOOL SegmentChain::AdvanceUntilCarriedFound(s32 a) {
 BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        UnkStruct_021284e8 *carried = (UnkStruct_021284e8 *) mCarried;
+        SlotPlayer *carried = (SlotPlayer *) mCarried;
         UnkStruct_02039208 carriedPos(mUnk_5c);
         carriedPos.y += 0x40000;
         carriedPos.z = -0x80000;
         carried->StartApproachTargetPosAndFlag(&carriedPos);
     } else if (mCurrentFuncStep != -1) {
-        if ((((UnkStruct_021284e8 *) mCarried)->mUnk_77c & 0x80000) != 0) {
+        if ((((SlotPlayer *) mCarried)->mUnk_77c & 0x80000) != 0) {
             SetCurrentFunc(func_ov010_02127470_inline(), 0);
         }
     }
@@ -311,7 +311,7 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
         UnkStruct_02039208 carryPos(mCarryOffset);
         carryPos.x += mUnk_5c.x;
         carryPos.y += mUnk_5c.y;
-        ((UnkStruct_021284e8 *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mUnk_04);
+        ((SlotPlayer *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mUnk_04);
         mTimer--;
         if (mTimer == 0) {
             SetCurrentFunc(func_ov010_02127468_inline(), 0);
@@ -329,7 +329,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
         UpdateTiltAngle();
         UpdateSegmentsAndOffsets();
         UnkStruct_02039208 carryPos(mCarryOffset);
-        UnkStruct_021284e8 *carried = (UnkStruct_021284e8 *) mCarried;
+        SlotPlayer *carried = (SlotPlayer *) mCarried;
         if (reached != 0) {
             SetCurrentFunc(func_ov010_02127460_inline(), 0);
         } else {
@@ -352,7 +352,7 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
         UpdateSegmentsAndOffsets();
         UnkStruct_02039208 carryPos(mCarryOffset);
         u8 carriedSlot = mCarriedSlot;
-        UnkStruct_021284e8 *carried = (UnkStruct_021284e8 *) mCarried;
+        SlotPlayer *carried = (SlotPlayer *) mCarried;
         mTimer--;
         if ((data_ov000_020cadb4[carriedSlot] == gPrevZoom[carriedSlot] || mTimer == 0) && mTimer <= 0x62) {
             carryPos.x += mUnk_5c.x;
@@ -375,7 +375,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         UpdateSegmentsAndOffsets();
         UnkStruct_02039208 carryPos(mCarryOffset);
-        UnkStruct_021284e8 *carried = (UnkStruct_021284e8 *) mCarried;
+        SlotPlayer *carried = (SlotPlayer *) mCarried;
         mSquashAmount += 0x1000;
         mTimer--;
         if (mTimer == 0) {

@@ -114,7 +114,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) == 0) {
         return FALSE;
     }
-    UnkStruct_021284e8 *v1 = func_ov000_020a3d68(&mUnk_120);
+    SlotPlayer *v1 = func_ov000_020a3d68(&mUnk_120);
     UnkStruct_02039208 v2 = mUnk_5c;
     if ((mUnk_486 & 2) != 0) {
         s32 v3 = v1->mUnk_b4;
@@ -152,7 +152,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
                     v6 = data_ov087_0217f500[v4 >> 16];
                 }
             } else {
-                v7 = v1->mUnk_788;
+                v7 = v1->mContactFlags;
                 if ((v7 & 2) == 0) {
                     if (v3 < 0x3c00) {
                         v6 = -data_ov087_0217f500[v4 >> 16];

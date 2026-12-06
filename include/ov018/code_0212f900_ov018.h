@@ -9,7 +9,7 @@
 #include "ov000/unk_types.h"
 
 class Bosspuku;
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 typedef BOOL (Bosspuku::*Unk0213250cFn)(s32);
 

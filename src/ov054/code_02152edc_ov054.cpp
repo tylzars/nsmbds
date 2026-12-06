@@ -49,7 +49,7 @@ BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         for (s32 i = 0; i < GetSlotCount(); i++) {
-            UnkStruct_021284e8 *v1 = GetObjectBySlot(i);
+            SlotPlayer *v1 = GetObjectBySlot(i);
             if (v1 == 0) {
                 continue;
             }
@@ -183,7 +183,7 @@ BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
 }
 
 void ObjE3Ring::func_ov054_021532bc(s32 a) {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
+    SlotPlayer *v1 = GetObjectBySlot(a);
     if (v1 != 0) {
         UnkStruct_02039208 *v2 = &v1->mUnk_5c;
         UnkStruct_02039208 *v3 = &v1->mUnk_8c;

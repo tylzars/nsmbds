@@ -401,7 +401,7 @@ void UnkStruct_0216e058::func_ov054_0215c3f4() {
     mUnk_70c.func_ov000_020ab3b4();
 }
 
-void func_ov054_0215c368(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
+void func_ov054_0215c368(UnkStruct_0216e058 *a, SlotPlayer *b) {
     if (a->mUnk_647 > 0) {
         return;
     }
@@ -414,13 +414,13 @@ void func_ov054_0215c368(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
         a->func_ov054_0215cb1c(0x80000);
         return;
     }
-    if ((b->mUnk_78c & 2) != 0) {
+    if ((b->mPrevContactFlags & 2) != 0) {
         a->mUnk_605 = 1;
         a->mUnk_647 = 1;
     }
 }
 
-void func_ov054_0215c184(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
+void func_ov054_0215c184(UnkStruct_0216e058 *a, SlotPlayer *b) {
     if (a->mUnk_647 > 0) {
         return;
     }
@@ -434,7 +434,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
                     return;
                 }
             }
-            if ((b->mUnk_78c & 2) == 0) {
+            if ((b->mPrevContactFlags & 2) == 0) {
                 return;
             }
             BOOL v2 = b->mPower == 3;
@@ -475,7 +475,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
     }
 }
 
-void func_ov054_0215bfd0(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
+void func_ov054_0215bfd0(UnkStruct_0216e058 *a, SlotPlayer *b) {
     if (a->mUnk_647 > 0) {
         return;
     }
@@ -492,7 +492,7 @@ void func_ov054_0215bfd0(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
                 if (v3 + 0x4000 >= v2 + 0x8000) {
                     return;
                 }
-                if ((b->mUnk_78c & 0x400) == 0) {
+                if ((b->mPrevContactFlags & 0x400) == 0) {
                     return;
                 }
                 if (a->mUnk_605 == 0) {
@@ -508,7 +508,7 @@ void func_ov054_0215bfd0(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
                 if (v3 - 0x4000 <= v2 - 0x8000) {
                     return;
                 }
-                if ((b->mUnk_78c & 0x800) == 0) {
+                if ((b->mPrevContactFlags & 0x800) == 0) {
                     return;
                 }
                 if (a->mUnk_605 != 0) {

@@ -12,5 +12,5 @@ BOOL LoadMagKillerNsbmd(void);
 
 BOOL func_ov042_02148a20(void);
 BOOL func_ov042_02148a68(void);
-void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, UnkStruct_021284e8 *other);
-void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, UnkStruct_021284e8 *other);
+void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, SlotPlayer *other);
+void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, SlotPlayer *other);

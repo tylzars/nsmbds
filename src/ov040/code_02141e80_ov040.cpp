@@ -130,7 +130,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
         }
         s32 b;
         s32 c;
-        UnkStruct_021284e8 *r = func_ov000_020a069c(&b, &c);
+        SlotPlayer *r = func_ov000_020a069c(&b, &c);
         s32 d = b;
         if (d < 0) {
             d = -d;

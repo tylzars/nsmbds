@@ -77,7 +77,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154208() {
 
 void UnkStruct_0216cef8::func_ov054_0215410c() {
     UnkStruct_02039208 v1(0, 0, 0);
-    UnkStruct_021284e8 *v2 = GetObjectBySlot(0);
+    SlotPlayer *v2 = GetObjectBySlot(0);
     UnkStruct_02039208 *v6 = &v2->mUnk_5c;
     UnkStruct_02039208 v3 = *v6;
     v1.x = v3.x & data_02085aa4;

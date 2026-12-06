@@ -50,7 +50,7 @@ void UnkStruct_021331e8::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_021331e8::func_ov020_02132510(UnkStruct_021284e8 *a, s32 b) {
+void UnkStruct_021331e8::func_ov020_02132510(SlotPlayer *a, s32 b) {
     if (mUnk_4c0 == 2 || mUnk_4c0 == 3) {
         if (a->mUnk_77c & 0x4000000) {
             return;
@@ -83,7 +83,7 @@ void UnkStruct_021331e8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         return;
     }
     c->mUnk_4e4 = 1;
-    func_ov020_02132510((UnkStruct_021284e8 *) b, b->mUnk_11e);
+    func_ov020_02132510((SlotPlayer *) b, b->mUnk_11e);
 }
 
 void UnkStruct_021331e8::ReactToPlayerAttack() {
@@ -408,7 +408,7 @@ void UnkStruct_021331e8::func_ov020_02131bbc() {
     if ((mUnk_4c8 & 1) == 0) {
         b = a;
     }
-    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_4cc);
+    SlotPlayer *p = GetObjectBySlot(mUnk_4cc);
     UnkStruct_02039208 v1;
     UnkStruct_02039208 *q = &p->mUnk_5c;
     v1.x = q->x;

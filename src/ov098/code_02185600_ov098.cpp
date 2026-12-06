@@ -179,7 +179,7 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
 }
 
 void UnkStruct_021894a8::KnockBackSlot(s32 slot) {
-    UnkStruct_021284e8 *slotObject = GetObjectBySlot(slot);
+    SlotPlayer *slotObject = GetObjectBySlot(slot);
     UnkStruct_020391e8 knockVector(
         *func_ov098_02186124_inline((slotObject->mUnk_5c.x - mUnk_5c.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);

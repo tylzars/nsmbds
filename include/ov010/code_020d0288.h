@@ -83,7 +83,7 @@ public:
     /* 4a0 */ UnkStruct_02019948 mModelRender;
     /* 530 */ Unk0216c014 mUnk_530;
     /* 53c */ Unk020d0be4Fn mHandlerFunc;
-    /* 544 */ struct UnkStruct_021284e8 *mCollisionObject;
+    /* 544 */ struct SlotPlayer *mCollisionObject;
     /* 548 */ UnkStruct_02039208 mModelScale;
     /* 558 */ UnkStruct_020391e8 mHomePos;
     /* 564 */ s32 mUnk_564;

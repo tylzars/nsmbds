@@ -61,7 +61,7 @@ void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
     if (b >= 2) {
         return;
     }
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(b);
+    SlotPlayer *v1 = GetObjectBySlot(b);
     if (v1 == 0) {
         return;
     }

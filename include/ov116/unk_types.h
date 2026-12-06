@@ -101,7 +101,7 @@ public:
     BOOL SetCurrentFunc(Unk0218f17cFn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[4];
-    /* 634 */ UnkStruct_021284e8 *mUnk_634;
+    /* 634 */ SlotPlayer *mUnk_634;
     /* 638 */ UnkStruct_02039208 mUnk_638;
     /* 648 */ UnkStruct_02039208 mUnk_648;
     /* 658 */ UnkStruct_02039208 mUnk_658;

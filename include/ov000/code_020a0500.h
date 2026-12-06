@@ -23,8 +23,8 @@ extern s32 data_ov000_020c6d74[][2];
 extern s32 data_ov000_020c6ce0[];
 extern s32 data_ov000_020c6d94[][2];
 extern u32 data_ov000_020c6d54[2][4];
-class UnkStruct_021284e8;
-extern UnkStruct_021284e8 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+class SlotPlayer;
+extern SlotPlayer *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
 extern const s16 data_02080304[];
 extern s32 data_02085a84;
 
@@ -32,8 +32,8 @@ extern "C" {}
 
 BOOL func_ov010_020e3e84(void);
 
-UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d);
-UnkStruct_021284e8 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d);
+SlotPlayer *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d);
+SlotPlayer *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d);
 void func_ov000_020a0bb8(UnkStruct_02039208 *a, UnkStruct_020391f8 *b, s32 *c, s8 *d);
 s32 func_ov000_020a0bf8(void *a, s32 b);
 void func_ov000_020a140c(void);

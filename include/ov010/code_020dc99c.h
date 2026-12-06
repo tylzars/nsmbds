@@ -81,7 +81,7 @@ public:
     /* 566 */ u8 pad_566[2];
 };
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 class UnkStruct_021261d4;
 typedef BOOL (UnkStruct_021261d4::*Unk021261d4Fn)();
 

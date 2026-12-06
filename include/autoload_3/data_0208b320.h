@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 extern u8 data_0208b320;
 extern s32 gSlotCount;
@@ -19,7 +19,7 @@ extern s16 data_0208b334[2];
 extern s8 data_0208b324[4];
 extern s32 data_0208b394[2];
 extern s32 data_0208b354[2];
-extern UnkStruct_021284e8 *gObjectBySlot[2];
+extern SlotPlayer *gObjectBySlot[2];
 extern s32 data_0208b36c[2];
 extern s32 data_0208b374[2];
 extern u32 data_0208b37c[2];

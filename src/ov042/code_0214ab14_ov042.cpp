@@ -246,7 +246,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
 
 const s32 gFallStartVelocityX[8] = {0x1200, 0x1400, 0x1600, 0x1800, 0x1a00, 0x1c00, 0x1e00, 0x2000};
 
-void FlagContactAndFallOnGiant(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject) {
+void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject) {
     if ((u8) (data_ov000_020ca850 & 4) != 0) {
         return;
     }
@@ -268,7 +268,7 @@ void FlagContactAndFallOnGiant(ObjRotCannon *column, UnkStruct_021284e8 *touchin
     }
 }
 
-void func_ov042_0214b024(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject) {
+void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject) {
     if ((u8) (data_ov000_020ca850 & 4) != 0) {
         return;
     }

@@ -116,7 +116,7 @@ void UnkStruct_0217eb74::func_ov086_0217df4c() {
     do {
         Unk0201b0e8B *v3 = v2->mUnk_10;
         while (v3 != 0) {
-            UnkStruct_021284e8 *v4 = (UnkStruct_021284e8 *) v3->mUnk_04;
+            SlotPlayer *v4 = (SlotPlayer *) v3->mUnk_04;
             if (v4->mUnk_11c == 1) {
                 s32 v5 = 0x1c000;
                 if ((v4)->mPower == 3) {

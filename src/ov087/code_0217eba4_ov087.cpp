@@ -22,8 +22,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline UnkStruct_021284e8 *func_ov087_0217f388_inline2(UnkStruct_020a4820 *b) {
-    return (UnkStruct_021284e8 *) b->mUnk_04;
+static inline SlotPlayer *func_ov087_0217f388_inline2(UnkStruct_020a4820 *b) {
+    return (SlotPlayer *) b->mUnk_04;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -46,8 +46,8 @@ BOOL LoadWaterlandUzuFiles(void) {
 }
 
 void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) a->mUnk_04;
-    UnkStruct_021284e8 *v1 = func_ov087_0217f388_inline2(b);
+    SlotPlayer *v2 = (SlotPlayer *) a->mUnk_04;
+    SlotPlayer *v1 = func_ov087_0217f388_inline2(b);
     if (!func_ov087_0217f388_inline(v1->mUnk_11c, 1)) {
         return;
     }

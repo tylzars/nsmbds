@@ -47,22 +47,22 @@ struct Unk0209a23cB {
     /* 0c */ u16 mUnk_0c;
 };
 
-class UnkStruct_021284e8;
-extern UnkStruct_021284e8 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+class SlotPlayer;
+extern SlotPlayer *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
 extern u32 data_ov000_020ca8d0;
 
 extern "C" {}
 struct Unk02021bf0;
 BOOL AddTransientForSlotToPool(s8 a, UnkStruct_02039208 *b, s8 c);
-BOOL func_ov011_0212bd68(UnkStruct_021284e8 *a, s32 b);
-void func_ov011_0212bdb8(UnkStruct_021284e8 *a, s32 b);
-BOOL func_ov011_0212bb90(UnkStruct_021284e8 *a);
-UnkStruct_02039208 func_ov011_0212bbdc(UnkStruct_021284e8 *a);
+BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b);
+void TryAddClampedPosX(SlotPlayer *a, s32 b);
+BOOL func_ov011_0212bb90(SlotPlayer *a);
+UnkStruct_02039208 func_ov011_0212bbdc(SlotPlayer *a);
 BOOL func_ov000_020a6c9c(void *a);
 class UnkStruct_020391f8;
 class UnkStruct_0201325c;
 UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
-UnkStruct_021284e8 *func_ov000_020a3d68(UnkStruct_020a4820 *a);
+SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a);
 BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c);
 
 void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
@@ -79,7 +79,7 @@ u8 func_ov000_0209acd4(void *a, UnkStruct_02039208 *b);
 BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, const Unk0200ace4 *b, u32 c);
 
 class UnkStruct_0201325c;
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
@@ -90,7 +90,7 @@ struct Unk0209dab8A;
 struct Unk0216c014;
 
 class UnkStruct_020986e0;
-class UnkStruct_021284e8;
+class SlotPlayer;
 class UnkStruct_020a0048;
 
 class UnkStruct_020a11a8 : public UnkStruct_020a0edc {
@@ -166,7 +166,7 @@ public:
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
     virtual BOOL func_v64();
     virtual void func_v65();
-    virtual void StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b);
+    virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
 
     BOOL func_ov000_02098908(UnkStruct_020986e0 *a, u32 b);
     s32 func_ov000_02098998(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
@@ -209,7 +209,7 @@ public:
     u32 func_ov000_0209a0f4(s32 a, s32 b, s32 c);
     BOOL RequestEndIfOutOfBounds(u32 a);
     BOOL func_ov000_0209ff98();
-    BOOL func_ov000_020a0048(UnkStruct_021284e8 *a);
+    BOOL func_ov000_020a0048(SlotPlayer *a);
     void func_ov000_020a01b4();
     void func_ov000_020a020c();
     u8 func_ov000_020a0444(UnkStruct_020986e0 *a);
@@ -218,7 +218,7 @@ public:
     Unk0209dab8A *func_ov000_0209e3f8(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e);
     Unk0209dab8A *func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e, u8 f);
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
-    UnkStruct_021284e8 *func_ov000_020a069c(void *a, void *b);
+    SlotPlayer *func_ov000_020a069c(void *a, void *b);
     BOOL func_ov000_020a10a0();
     BOOL func_ov011_0212c598();
     BOOL func_ov011_0212c5a4();
@@ -228,8 +228,8 @@ public:
     void func_ov088_0217f734();
     void func_ov000_0209a144(s32 a, s32 b, s32 c);
     u32 func_ov000_0209a23c(s32 a, u32 b, s32 c);
-    BOOL func_ov000_0209a4f0(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b, s32 c);
-    void func_ov000_0209a5bc(UnkStruct_021284e8 *a, s32 b, u8 c);
+    BOOL func_ov000_0209a4f0(UnkStruct_020a4820 *a, SlotPlayer *b, s32 c);
+    void func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c);
     s32 func_ov000_0209a80c(UnkStruct_020a4820 *a, s32 b, s32 c, u8 d);
 
     /* 2c4 */ u8 mUnk_2c4;
@@ -307,7 +307,7 @@ public:
     /* 3f3 */ u8 mUnk_3f3;
 };
 
-class UnkStruct_021284e8;
+class SlotPlayer;
 
 extern "C" {}
 
@@ -315,7 +315,7 @@ u16 func_ov000_02099590(u32 a);
 u16 *func_ov000_02098788(u32 a);
 s32 GetTileValueAtFixedPos(s32 a, s32 b);
 s32 GetBlueShellSlideKind(UnkStruct_020a11a8 *a);
-BOOL func_ov011_0212bde0(UnkStruct_021284e8 *a, UnkStruct_020986e0 *b);
+BOOL TryUnlinkObject(SlotPlayer *a, UnkStruct_020986e0 *b);
 void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
 
@@ -483,11 +483,11 @@ public:
     /* 11e */ s8 mUnk_11e;
 };
 
-class UnkStruct_021284e8;
-extern UnkStruct_021284e8 *(*data_ov000_020c6c14[])(s32 a, s32 b, void *c, void *d);
+class SlotPlayer;
+extern SlotPlayer *(*data_ov000_020c6c14[])(s32 a, s32 b, void *c, void *d);
 extern u8 (*data_ov000_020c6c20[])(s32 a, s32 b);
 extern u8 (*data_ov000_020ca854)(s32 a, s32 b);
-extern UnkStruct_021284e8 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+extern SlotPlayer *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
 
 void func_ov000_02098c78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 void func_ov000_0209997c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

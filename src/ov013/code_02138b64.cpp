@@ -42,7 +42,7 @@ static inline BOOL func_ov013_02139c88_inline_s8(s8 a) {
     return a == 3;
 }
 
-static inline BOOL func_ov013_02139c88_inline_79c(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
@@ -109,7 +109,7 @@ BOOL Koopafire::AdvanceCurrentFunc(s32 handlerArg) {
 
 s32 Koopafire::ResolvePlayerContact() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) != 0) {
-        UnkStruct_021284e8 *touchedObject = func_ov000_020a3d68(&mUnk_120);
+        SlotPlayer *touchedObject = func_ov000_020a3d68(&mUnk_120);
         if (func_ov013_02139c88_inline(data_0208b350[touchedObject->mUnk_11e]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {
                 StartSoundId(0x125, &mUnk_5c);
@@ -234,7 +234,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             mAimFrames = mAimFrames + 1;
             mAimFrames = mAimFrames & 0x1f;
             if (mAimFrames == 0) {
-                UnkStruct_021284e8 *player = GetCurrentSlotObject();
+                SlotPlayer *player = GetCurrentSlotObject();
                 UnkStruct_020391e8 aimPoint;
                 aimPoint.mUnk_04 = player->mUnk_5c.x;
                 aimPoint.mUnk_08 = player->mUnk_5c.y;
@@ -308,7 +308,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             mAimFrames = mAimFrames + 1;
             mAimFrames = mAimFrames & 0x1f;
             if (mAimFrames == 0) {
-                UnkStruct_021284e8 *player = GetCurrentSlotObject();
+                SlotPlayer *player = GetCurrentSlotObject();
                 UnkStruct_020391e8 aimPoint;
                 aimPoint.mUnk_04 = player->mUnk_5c.x;
                 aimPoint.mUnk_08 = player->mUnk_5c.y;
@@ -407,7 +407,7 @@ void Koopafire::ClearModelAngle() {
 }
 
 void Koopafire::InitAimPosFromPlayerOffset() {
-    UnkStruct_021284e8 *player = GetCurrentSlotObject();
+    SlotPlayer *player = GetCurrentSlotObject();
     UnkStruct_020391e8 aimPoint;
     aimPoint.mUnk_04 = player->mUnk_5c.x;
     aimPoint.mUnk_08 = player->mUnk_5c.y;

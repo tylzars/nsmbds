@@ -31,10 +31,10 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-static inline BOOL func_ov010_020d475c_inline1(UnkStruct_021284e8 *v1, Unk02020608Fn1 a) {
+static inline BOOL func_ov010_020d475c_inline1(SlotPlayer *v1, Unk02020608Fn1 a) {
     return v1->mUnk_980 == a;
 }
 
-static inline BOOL func_ov010_020d475c_inline2(UnkStruct_021284e8 *v1) {
-    return func_ov010_020d475c_inline1(v1, (Unk02020608Fn1) &UnkStruct_021284e8::func_ov010_0210d3bc);
+static inline BOOL func_ov010_020d475c_inline2(SlotPlayer *v1) {
+    return func_ov010_020d475c_inline1(v1, (Unk02020608Fn1) &SlotPlayer::func_ov010_0210d3bc);
 }

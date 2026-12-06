@@ -125,7 +125,7 @@ void UnkStruct_02173e1c::func_ov056_02174e50() {
 }
 
 void UnkStruct_02173e1c::func_ov056_02174de4(s32 a) {
-    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
+    SlotPlayer *v1 = GetObjectBySlot(a);
     if ((v1->mUnk_1d0.mUnk_7c & 0x1f40) != 0 && v1->mUnk_2be == mUnk_2be) {
         mUnk_696[a] = a;
         v1->mUnk_b4 = 0;

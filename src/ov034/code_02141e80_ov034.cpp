@@ -433,7 +433,7 @@ void func_ov034_02141f58(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (b->mUnk_14.mUnk_11 != 9) {
         u8 v1 = a->mUnk_a4;
         if (v1 == 0) {
-            BOOL v2 = (s32) ((UnkStruct_021284e8 *) q)->mRotationAngle == 0x8000;
+            BOOL v2 = (s32) ((SlotPlayer *) q)->mRotationAngle == 0x8000;
             if (v2 != 0) {
                 goto L1;
             }
@@ -441,7 +441,7 @@ void func_ov034_02141f58(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (v1 != 1) {
             return;
         }
-        BOOL v3 = (s32) ((UnkStruct_021284e8 *) q)->mRotationAngle == 0;
+        BOOL v3 = (s32) ((SlotPlayer *) q)->mRotationAngle == 0;
         if (v3 == 0) {
             return;
         }

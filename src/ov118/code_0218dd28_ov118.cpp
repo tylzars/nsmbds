@@ -105,7 +105,7 @@ void WTurntable::EnterState0() {
 void WTurntable::AdvanceState0() {
     s32 v1;
     BOOL v2 = FALSE;
-    UnkStruct_021284e8 *v3 = FindKind1Object(&v1);
+    SlotPlayer *v3 = FindKind1Object(&v1);
     if (v3 != 0) {
         if (mUnk_5d4 != 0) {
             mUnk_528 = v3;
@@ -141,7 +141,7 @@ void WTurntable::AdvanceState0() {
     }
 }
 
-static inline BOOL func_ov118_0218e288_inline(UnkStruct_021284e8 *a) {
+static inline BOOL func_ov118_0218e288_inline(SlotPlayer *a) {
     if (a->mUnk_11c == 1) {
         return FALSE;
     }
@@ -162,7 +162,7 @@ void WTurntable::AdvanceState1And3() {
     BOOL v1 = 0;
     u16 v2 = mStep;
     if (v2 == 0) {
-        UnkStruct_021284e8 *v3 = mUnk_528;
+        SlotPlayer *v3 = mUnk_528;
         if (FindKind1Object(0) == v3) {
             if (v3->RequestStop() != 1) {
                 return;
@@ -258,7 +258,7 @@ void WTurntable::AdvanceState2() {
     s32 v2;
     BOOL v3 = FALSE;
     if (mStep == 0) {
-        UnkStruct_021284e8 *v4 = FindKind1Object(&v1);
+        SlotPlayer *v4 = FindKind1Object(&v1);
         SetState(3);
         mUnk_484.RemoveFromList();
         if (v4 != 0) {
@@ -331,10 +331,10 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
     return v2;
 }
 
-UnkStruct_021284e8 *WTurntable::FindKind1Object(s32 *outValue) {
+SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
     Unk0201b0e8B *listEntry = mUnk_484.mUnk_10;
     while (listEntry != 0) {
-        UnkStruct_021284e8 *object = (UnkStruct_021284e8 *) listEntry->mUnk_04;
+        SlotPlayer *object = (SlotPlayer *) listEntry->mUnk_04;
         if (func_ov118_0218e288_inline(object) == 0) {
             if (mUnk_5db == 0) {
                 if (outValue != 0) {

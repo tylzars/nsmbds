@@ -22,7 +22,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov070_0217707c_inline(UnkStruct_020986e0 *a) {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) a;
+    SlotPlayer *p = (SlotPlayer *) a;
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
