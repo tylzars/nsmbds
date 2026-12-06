@@ -13,10 +13,10 @@
 #include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
 
-void func_ov129_020c3878(s32 a);
-void func_ov129_020c3820();
-void func_ov129_020c36b4();
-void func_ov129_020c35fc();
-void func_ov129_020c34fc();
-void func_ov129_020c3488();
-BOOL func_ov129_020c3400();
+void ResetEachObjectAndCounters(s32 a);
+void AdvanceEachObject();
+void WriteLightsAndDrawEachObject();
+void StartSpreadLaunchTimers();
+void AddObjectAndStartTimer();
+void StartEachObjectLaunchUp();
+BOOL DoesEveryObjectHaveClearPosYHandler();

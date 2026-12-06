@@ -127,12 +127,12 @@ s32 UnkStruct_020c5f08::func_v0() {
     GXS_LoadOBJPltt(v1, 0, 0x100);
     func_020087c0(v1);
     mUnk_358 = mUnk_64 * 5;
-    mUnk_36c.func_ov129_020bd4a4();
+    mUnk_36c.ResetMarkers();
     for (s32 i = 0; i < data_02088804; i++) {
         if (i % 2 == data_020887f0 % 2) {
-            mUnk_36c.func_ov129_020bd14c(i);
+            mUnk_36c.SetFollowPen(i);
         } else {
-            mUnk_36c.func_ov129_020bd100(i);
+            mUnk_36c.SetFollowPenMirrored(i);
         }
     }
     func_ov129_020c8630();
@@ -145,7 +145,7 @@ void UnkStruct_020c5f08::func_v19(s32 a) {
     if ((u32) mUnk_64 > 9998) {
         mUnk_64 = 9998;
     }
-    mUnk_36c.func_ov129_020bd498();
+    mUnk_36c.ClearPositionsAndFlagsWrapper();
     func_ov129_020c8630();
 }
 
@@ -203,12 +203,12 @@ s32 UnkStruct_020c5f08::func_v6() {
             }
             break;
     }
-    mUnk_36c.func_ov129_020bd48c();
+    mUnk_36c.AdvanceFollowPensWrapper();
     return 1;
 }
 
 s32 UnkStruct_020c5f08::func_v9() {
-    mUnk_36c.func_ov129_020bd2a8();
+    mUnk_36c.DrawMarkers();
     data_0208b594 = data_0208b594 | 1;
     data_0208b590 = data_0208b590 | 1;
     func_ov129_020c8b20();
@@ -416,7 +416,7 @@ void UnkStruct_020c5f08::func_ov129_020c8630() {
         mUnk_240[i][1].mUnk_04 = v2;
         mUnk_240[i][1].mUnk_08 = -0xd0000;
     }
-    mUnk_36c.func_ov129_020bd1cc(-1);
+    mUnk_36c.ShowMarkers(-1);
 }
 
 void UnkStruct_020c5f08::func_ov129_020c8510() {

@@ -139,7 +139,7 @@ s32 UnkStruct_020ccd94::func_v0() {
     func_ov127_020a6bd0(1);
     func_ov127_02099af0(32);
     func_v19(-1);
-    mUnk_8c8.func_ov129_020c17a0();
-    mUnk_8c8.func_ov129_020c13d0();
+    mUnk_8c8.ResetAll();
+    mUnk_8c8.EnableTimeMode();
     return TRUE;
 }

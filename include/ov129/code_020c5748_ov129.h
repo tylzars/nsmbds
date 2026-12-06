@@ -107,7 +107,7 @@ public:
     /* 354 */ s32 mUnk_354;
     /* 358 */ s32 mUnk_358;
     /* 35c */ u8 pad_35c[0x10];
-    /* 36c */ UnkStruct_020bcfc4 mUnk_36c;
+    /* 36c */ PenMarkers mUnk_36c;
 };
 
 void func_ov129_020c5748(void);

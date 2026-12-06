@@ -6,9 +6,9 @@
 void UnkStruct_020fc7e8::func_ov129_020fcb5c() {
     s32 v1 = 0;
     for (s32 i = 0; i < data_02088804; i++) {
-        if (mUnk_380.func_ov129_020bfb0c(i) == 0) {
+        if (mUnk_380.IsCounterHighest(i) == 0) {
             mUnk_594[i].func_ov130_02125a7c(&data_ov129_0211ec78, 1, 1, 1, 1);
-            if (func_ov129_020c0370(i) > 0) {
+            if (GetCounterValueIfLive(i) > 0) {
                 v1 = 1;
             }
         }
@@ -40,7 +40,7 @@ void UnkStruct_020fc7e8::func_ov129_020fca6c() {
     mUnk_c0 = data_ov129_0211b1bc;
     u16 v1 = func_02046c28();
     SetKindLayer(1);
-    if (mUnk_380.func_ov129_020bfab8() == 1) {
+    if (mUnk_380.DoCounterValuesMatch() == 1) {
         gTimerKindX = 128;
         gTimerKindY = 96;
         func_ov129_020b91cc(12);
@@ -49,7 +49,7 @@ void UnkStruct_020fc7e8::func_ov129_020fca6c() {
         gFirstKindY = 96;
         gSecondKindX = 128;
         gSecondKindY = 96;
-        func_ov129_020b91cc(func_ov129_020c033c(v1) + 13);
+        func_ov129_020b91cc(ComputeCounterRankIfLive(v1) + 13);
     }
 }
 

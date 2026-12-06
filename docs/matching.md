@@ -291,7 +291,7 @@
   0x4000) << 16; v >>= 4;`) swapped the last two (SegmentChain::UpdateSegmentsAndOffsets).
 - Constants set up before a loop in an order that depends on the loop's blocks -> statements after an if/else (where the
   two arms meet) change it: move a statement from before the if/else to after it
-  (UnkStruct_020bcfc4::func_ov129_020bd2a8).
+  (PenMarkers::DrawMarkers).
 - The order of the address constants follows the first use of each table, and a value used twice is calculated where its
   last user stands -> move the users (`v10 = w >> 1;`) as a group to move the whole chain (func_ov000_0209b320).
 - `mov r0, #1` / `mov r0, #0` of an inline not shared with flag variables of the same values -> the flags are set at
@@ -431,7 +431,7 @@
 - `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v`
   (texmtxCalc_flagR_).
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
-  * k + c;` on the local itself, then the call (UnkStruct_020bfab8::func_ov129_020c06dc).
+  * k + c;` on the local itself, then the call (UnkStruct_020bfab8::DrawEntriesAndCounters).
 - `orr r1, r0, r1` where the call's result is the first operand -> `k = f(); k = v | k;` before the next call
   (UnkStruct_02110428::func_ov129_02111c24).
 - Two loads, then the second value's `asr` after the sum it is compared with -> the local of the sum's input is
@@ -942,11 +942,11 @@
   (UnkStruct_021413e4::func_ov028_0213faac).
 - A copied vector's last store after the `adds`/`addne` of the next call's argument -> the absolute value of the other
   local before the copy, the copy through a pointer, the argument through a free inline that takes the pointer
-  (UnkStruct_020c3294::func_ov129_020c252c, UnkStruct_020c3294::func_ov129_020c1ed0,
+  (UnkStruct_020c3294::StartImpulseMove, UnkStruct_020c3294::StartImpulseMoveWithEmitters,
   UnkStruct_020c2008::func_ov128_020c0abc, UnkStruct_020c2008::func_ov128_020c0ff0).
 - The vtable word copied to another register for one of several vectors made alike, a member argument loaded after the
   vector's values -> that vector and its call in an inline that takes the member and the three values
-  (UnkStruct_020c3294::func_ov129_020c1ed0); all of them in such inlines when a later temporary sits below them in the
+  (UnkStruct_020c3294::StartImpulseMoveWithEmitters); all of them in such inlines when a later temporary sits below them in the
   frame (UnkStruct_020c2008::func_ov128_020c0abc).
 - A returned vector copied into a member and its vtable stored again right after the copy, before other stores -> assign
   the call's result to the member (`m = f(...)`), no local (UnkStruct_0213ec04::func_v23, UnkStruct_0213ec04::func_v24,

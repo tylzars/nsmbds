@@ -22,15 +22,15 @@ public:
     virtual void func_v0(Unk020bbb7cA *a) = 0;
     virtual void func_v1() = 0;
     virtual void func_v2() = 0;
-    void func_ov129_020bfa8c();
-    void func_ov129_020bfaa0(UnkStruct_020bba38 *a);
+    void RemoveFromOwnerList();
+    void AddToOwnerList(UnkStruct_020bba38 *a);
 
     /* 04 */ UnkStruct_020391e8 mUnk_04;
     /* 10 */ s16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ UnkStruct_020bba38 *mUnk_18;
-    /* 1c */ UnkStruct_02119958 *mUnk_1c;
+    /* 14 */ s32 mIsActive;
+    /* 18 */ UnkStruct_020bba38 *mOwner;
+    /* 1c */ UnkStruct_02119958 *mNext;
 };
 
 class UnkStruct_020bbea0 : public UnkStruct_02119958 {
@@ -56,20 +56,20 @@ public:
     void func_ov129_021091d8(UnkStruct_020391e8 *a, s16 b, s16 c);
     UnkStruct_020bba38();
     ~UnkStruct_020bba38();
-    void func_ov129_020bf864(UnkStruct_020391e8 *a, s16 b);
+    void StartFirstFreeSlotAtPos(UnkStruct_020391e8 *a, s16 b);
     void func_ov129_020bf8f0();
     void func_ov129_020bf920();
-    void func_ov129_020bf950();
-    void func_ov129_020bf98c(UnkStruct_02119958 *a);
-    void func_ov129_020bf9d0(UnkStruct_02119958 *a);
-    void func_ov129_020bf9e4(Unk020bbb7cA *a);
-    void func_ov129_020bfa50(void *a, s32 b, s32 c);
+    void ClearSlots();
+    void RemoveFromActiveList(UnkStruct_02119958 *a);
+    void AddToActiveList(UnkStruct_02119958 *a);
+    void StartFirstFreeSlot(Unk020bbb7cA *a);
+    void InitSlots(void *a, s32 b, s32 c);
     void func_ov129_020e5910(UnkStruct_020391e8 *b, s16 c, s16 d);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_02119958 *mUnk_04[64];
+    /* 00 */ s32 mSlotCount;
+    /* 04 */ UnkStruct_02119958 *mSlots[64];
     /* 104 */ u8 pad_104[0x4];
-    /* 108 */ UnkStruct_02119958 *mUnk_108;
+    /* 108 */ UnkStruct_02119958 *mActiveList;
     /* 10c */ s32 mTimer;
 };
 
@@ -91,7 +91,7 @@ public:
     s32 GetTally();
     s32 GetAmount();
     void DrawMarkerAmountAndTally();
-    void func_ov129_020bc63c();
+    void AdvanceTouchInput();
     void func_ov129_020bc950();
 
     /* 04 */ UnkStruct_020391e8 mTouchPos;

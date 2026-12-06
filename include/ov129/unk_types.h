@@ -21,7 +21,7 @@
 
 extern void *data_ov127_020b6ef0[];
 
-extern s32 data_ov129_0211891c[2];
+extern s32 gFallOutsRemainingBySide[2];
 
 extern const s32 data_ov129_02115038[16];
 extern const u16 data_ov129_02114fe8[];
@@ -34,9 +34,9 @@ extern void *data_ov129_0211d498[];
 
 extern void *data_ov129_0211d408[];
 
-extern const s32 data_ov129_02114fb4[];
+extern const s32 gRankRowLayoutYByCount[];
 
-extern const Vec3 data_ov129_02114fdc;
+extern const Vec3 gObjectDrawScale;
 
 typedef struct Unk0211e988 {
     /* 00 */ void *mUnk_00;
@@ -69,15 +69,15 @@ public:
     ~UnkStruct_02124a5cD();
 };
 
-extern UnkStruct_021249ecD data_ov129_02121a24;
-extern UnkStruct_02124a5cD data_ov129_02121a2c;
-extern UnkStruct_021249ecD data_ov129_02121a34;
-extern UnkStruct_021249ecD data_ov129_02121a3c;
-extern UnkStruct_021249ecD data_ov129_02121a44;
-extern UnkStruct_021249ecD data_ov129_02121a4c;
-extern UnkStruct_02124a5cD data_ov129_02121a54;
-extern UnkStruct_021249ecD data_ov129_02121a5c;
-extern UnkStruct_021249ecD data_ov129_02121a64;
+extern UnkStruct_021249ecD gCharacterJumpAnmFile;
+extern UnkStruct_02124a5cD gModelFileForFirstPlayer;
+extern UnkStruct_021249ecD gCharacterRollJumpAnmFile;
+extern UnkStruct_021249ecD gCharacterWjmpAnmFile;
+extern UnkStruct_021249ecD gCharacter2jmp1AnmFile;
+extern UnkStruct_021249ecD gCharacterSdownAnmFile;
+extern UnkStruct_02124a5cD gModelFileForOtherPlayers;
+extern UnkStruct_021249ecD gCharacterStruggleAnmFile;
+extern UnkStruct_021249ecD gCharacterFirejmpAnmFile;
 
 extern u64 data_ov129_02121dfc;
 
@@ -316,53 +316,53 @@ class UnkStruct_020c0c04;
 typedef void (UnkStruct_020c0c04::*Unk020c0c04Fn)();
 
 struct Unk020c0c04A {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mValue;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 0c */ s32 mSecondValue;
+    /* 10 */ u16 mPosX;
+    /* 12 */ u16 mPosY;
     /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
+    /* 15 */ u8 mIsShown;
     /* 16 */ u8 pad_16[0x1];
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ s8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ s8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
+    /* 17 */ u8 mRank;
+    /* 18 */ s8 mDrawMode;
+    /* 19 */ u8 mGlyphBase;
+    /* 1a */ s8 mDrawArg;
+    /* 1b */ u8 mAlignment;
+    /* 1c */ u8 mHasSecondValue;
     /* 1d */ u8 pad_1d[0x3];
 };
 
 class UnkStruct_020c0c04 {
 public:
-    void func_ov129_020c0c04();
-    void func_ov129_020c0c60();
-    void func_ov129_020c0d14();
-    void func_ov129_020c0dc8();
-    void func_ov129_020c0e7c();
-    void func_ov129_020c0f28();
-    void func_ov129_020c1324(s32 a, s32 b);
-    void func_ov129_020c1338(s32 a, s32 b);
-    void func_ov129_020c1370(s32 a, s32 b);
-    void func_ov129_020c13a8(s32 a, s32 b);
-    void func_ov129_020c13b4();
-    void func_ov129_020c13d0();
-    void func_ov129_020c1400();
-    void func_ov129_020c16fc();
-    void func_ov129_020c173c();
-    void func_ov129_020c17a0();
+    void AdvanceBlinkLocalRow();
+    void AdvanceRevealFourth();
+    void AdvanceRevealThird();
+    void AdvanceRevealSecond();
+    void AdvanceRevealFirst();
+    void AdvanceRankAndPlaceRows();
+    void SetRowRank(s32 a, s32 b);
+    void SetRowGlyphBase(s32 a, s32 b);
+    void SetRowAlignment(s32 a, s32 b);
+    void SetRowValue(s32 a, s32 b);
+    void StartRanking();
+    void EnableTimeMode();
+    void DrawRows();
+    void AdvanceHandlerFunc();
+    void ClearRowsAndHandler();
+    void ResetAll();
 
-    /* 00 */ Unk020c0c04Fn mUnk_00;
-    /* 08 */ Unk020c0c04A mUnk_08[4];
-    /* 88 */ u16 mUnk_88;
-    /* 8a */ u16 mUnk_8a;
+    /* 00 */ Unk020c0c04Fn mHandlerFunc;
+    /* 08 */ Unk020c0c04A mRows[4];
+    /* 88 */ u16 mTimer;
+    /* 8a */ u16 mBlinkFrames;
     /* 8c */ u8 pad_8c[0x1];
-    /* 8d */ u8 mUnk_8d;
-    /* 8e */ u8 mUnk_8e;
-    /* 8f */ u8 mUnk_8f;
-    /* 90 */ u8 mUnk_90;
-    /* 91 */ u8 mUnk_91;
+    /* 8d */ u8 mIsTimeMode;
+    /* 8e */ u8 mRevealedCount;
+    /* 8f */ u8 mIsRevealDone;
+    /* 90 */ u8 mIsAllTied;
+    /* 91 */ u8 mIsRankSet;
 };
 
 class UnkStruct_020ccd94;
@@ -1307,11 +1307,11 @@ extern s32 gFirstKindX;
 
 extern s32 gThirdKindY;
 
-extern s32 data_ov129_0211874c;
+extern s32 gCharacterGravityPerScale;
 
-extern s32 data_ov129_02118754;
+extern s32 gBottomScreenY;
 
-extern s32 data_ov129_02118764;
+extern s32 gCharacterLaunchVelocityXPerPixel;
 
 extern s32 data_ov129_02119968;
 
@@ -1327,36 +1327,36 @@ extern s32 gTallyTotal;
 
 extern s32 data_ov129_021219b8[];
 
-extern u8 data_ov129_021219d8;
+extern u8 gIsEnding;
 
-extern u8 data_ov129_021219dc;
+extern u8 gLaunchAtBottom;
 
-extern u8 data_ov129_021219e0;
+extern u8 gIsCharacterIndicatorShown;
 
-extern u16 data_ov129_021219e4;
+extern u16 gCharacterIndicatorAngle;
 
-extern UnkStruct_020bf710 *data_ov129_021219ec;
+extern UnkStruct_020bf710 *gCharacters;
 
-extern Unk0205a70c *data_ov129_021219f0;
+extern Unk0205a70c *gCharacterStruggleAnm;
 
 typedef struct Unk020b3870 Unk020b3870;
-extern Unk020b3870 *data_ov129_021219f4;
+extern Unk020b3870 *gIndicator;
 
-extern void (*data_ov129_021219fc)(UnkStruct_020bf710 *a);
+extern void (*gFallOutCallback)(UnkStruct_020bf710 *a);
 
-extern Unk0205a70c *data_ov129_02121a00;
+extern Unk0205a70c *gCharacterJumpAnm;
 
-extern Unk0205a70c *data_ov129_02121a04;
+extern Unk0205a70c *gCharacterRollJumpAnm;
 
-extern Unk0205a70c *data_ov129_02121a0c;
+extern Unk0205a70c *gCharacter2jmp1Anm;
 
-extern Unk0205a70c *data_ov129_02121a10;
+extern Unk0205a70c *gCharacterWjmpAnm;
 
-extern Unk0205a70c *data_ov129_02121a14;
+extern Unk0205a70c *gCharacterSdownAnm;
 
-extern Unk0205a70c *data_ov129_02121a18;
+extern Unk0205a70c *gCharacterFirejmpAnm;
 
-extern void (*data_ov129_02121a1c)(UnkStruct_020bf710 *a, UnkStruct_020bf710 *b);
+extern void (*gContactCallback)(UnkStruct_020bf710 *a, UnkStruct_020bf710 *b);
 
 extern Unk0205a70c *data_ov129_02121adc;
 
@@ -1371,7 +1371,7 @@ extern Unk0205a70c *data_ov129_02121aec;
 extern Unk0205a70c *data_ov129_02121af0;
 
 class UnkStruct_020c3294;
-extern UnkStruct_020c3294 *data_ov129_02121af4;
+extern UnkStruct_020c3294 *gObjectArray;
 
 extern Unk0205a70c *data_ov129_02121af8;
 
@@ -1379,7 +1379,7 @@ extern Unk0205a70c *data_ov129_02121afc;
 
 extern s32 data_ov129_02121b0c;
 
-extern s32 data_ov129_02121b10;
+extern s32 gNextLaunchSide;
 
 extern s32 data_ov129_02121bc8;
 
@@ -1415,17 +1415,17 @@ extern s32 data_ov129_02122514;
 
 extern UnkStruct_02108954 *data_ov129_02122518;
 
-extern s32 data_ov129_02118744;
+extern s32 gCharacterRequestLaunchVelocityY;
 
-extern s32 data_ov129_02118748;
+extern s32 gCharacterMaxFallVelocityY;
 
-extern s32 data_ov129_02118750;
+extern s32 gCharacterLaunchVelocityY;
 
-extern s32 data_ov129_02118758;
+extern s32 gCharacterGravity;
 
 extern s32 data_ov129_0211875c;
 
-extern s32 data_ov129_02118760;
+extern s32 gAppearPosY;
 
 extern s32 data_ov129_02119d38;
 
@@ -1481,13 +1481,13 @@ extern s32 gHighestTally;
 
 extern s32 data_ov129_021219b4;
 
-extern s32 data_ov129_021219e8;
+extern s32 gCharacterCount;
 
-extern s32 data_ov129_02121a08;
+extern s32 gCharacterOffscreenCount;
 
-extern s32 data_ov129_02121b00;
+extern s32 gObjectCountLimit;
 
-extern s32 data_ov129_02121b04;
+extern s32 gObjectCount;
 
 extern s32 data_ov129_02121b08;
 
@@ -1564,7 +1564,7 @@ Unk020247c8 *func_ov127_0209a0c0(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u
 void func_ov130_02126290(void *a, s32 b, s32 c);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
-extern const s32 data_ov129_02114f30[];
+extern const s32 gPaletteByPlayer[];
 void func_ov127_02099984(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void func_ov127_02099a00(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_02099e54(void *a, s32 b, s32 c, void *d);

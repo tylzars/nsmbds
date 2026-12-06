@@ -152,7 +152,7 @@ public:
     /* 84d */ u8 mUnk_84d[5];
     /* 852 */ u8 pad_852[0x2];
     /* 854 */ UnkStruct_020fca40 mUnk_854[11][11];
-    /* 3798 */ UnkStruct_020bc9b0 mUnk_3798;
+    /* 3798 */ PlayerCycle mUnk_3798;
     /* 37ac */ s32 mUnk_37ac;
     /* 37b0 */ s32 mUnk_37b0;
     /* 37b4 */ s32 mUnk_37b4;

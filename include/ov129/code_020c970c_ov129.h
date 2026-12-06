@@ -9,7 +9,7 @@
 #include "main/code_02022a50.h"
 #include "main/code_0202509c.h"
 
-class UnkStruct_020c984c : public UnkStruct_020bcb64 {
+class UnkStruct_020c984c : public Card {
 public:
     UnkStruct_020c984c();
     ~UnkStruct_020c984c();
@@ -110,7 +110,7 @@ public:
     /* 71ac */ UnkStruct_020c984c *mUnk_71ac[208];
     /* 74ec */ UnkStruct_020c984c *mUnk_74ec[208][4];
     /* 81ec */ UnkStruct_020ccb58 mUnk_81ec;
-    /* 820c */ UnkStruct_020bc9b0 mUnk_820c;
+    /* 820c */ PlayerCycle mUnk_820c;
     /* 8220 */ s32 mUnk_8220;
     /* 8224 */ s32 mUnk_8224[4];
     /* 8234 */ s32 mUnk_8234;

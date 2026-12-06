@@ -60,7 +60,7 @@ public:
     /* f0c */ UnkStruct_020bf710 mUnk_0f0c[4];
     /* 136c */ UnkStruct_020e42a4 mUnk_136c[8];
     /* 15ac */ u8 pad_15ac[0x10c];
-    /* 16b8 */ UnkStruct_020bcfc4 mUnk_16b8;
+    /* 16b8 */ PenMarkers mUnk_16b8;
     /* 16f8 */ s32 mUnk_16f8;
     /* 16fc */ s32 mUnk_16fc;
     /* 1700 */ s32 mUnk_1700;

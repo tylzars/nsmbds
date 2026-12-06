@@ -10,8 +10,8 @@
 #include "ov129/code_020f08d4_ov129.h"
 #include "ov129/code_020ef39c_ov129.h"
 
-static inline BOOL func_ov129_020eba2c_inline(UnkStruct_020bc9b0 *a) {
-    if (a->mUnk_00 < 0) {
+static inline BOOL func_ov129_020eba2c_inline(PlayerCycle *a) {
+    if (a->mTimer < 0) {
         return 1;
     }
     return 0;
@@ -76,8 +76,8 @@ s32 UnkStruct_020ead90::func_v0() {
     func_020087c0(v2);
     data_0208b590 = 24;
     func_ov129_020ebd5c();
-    mUnk_0cec.func_ov129_020c0b54();
-    mUnk_0de8.func_ov129_020bd4a4();
+    mUnk_0cec.ResetAll();
+    mUnk_0de8.ResetMarkers();
     mUnk_c0.func_ov127_0209dc5c();
     if (!mUnk_097c.func_ov127_0209ec2c()) {
         return 0;
@@ -89,19 +89,19 @@ s32 UnkStruct_020ead90::func_v0() {
 }
 
 s32 UnkStruct_020ead90::func_v6() {
-    mUnk_0e28.func_ov129_020bc9f4();
+    mUnk_0e28.AdvanceCycleToTargetPlayer();
     (this->*data_ov129_0212200c[mUnk_1068])();
-    mUnk_0cec.func_ov129_020c0afc();
-    mUnk_0de8.func_ov129_020bd48c();
+    mUnk_0cec.AdvanceBlinkingAndOffsetMove();
+    mUnk_0de8.AdvanceFollowPensWrapper();
     mUnk_097c.func_ov127_0209eb84();
     return 1;
 }
 
 s32 UnkStruct_020ead90::func_v9() {
-    mUnk_0e28.func_ov129_020bc9b0();
+    mUnk_0e28.DrawCurrentPlayer();
     mUnk_c0.func_ov127_0209dc5c();
-    mUnk_0cec.func_ov129_020c06dc();
-    mUnk_0de8.func_ov129_020bd2a8();
+    mUnk_0cec.DrawEntriesAndCounters();
+    mUnk_0de8.DrawMarkers();
     func_ov129_020eb058();
     mUnk_097c.func_ov127_0209e8bc();
     return 1;
@@ -109,7 +109,7 @@ s32 UnkStruct_020ead90::func_v9() {
 
 void UnkStruct_020ead90::func_v19(s32 a) {
     func_ov129_020ebd5c();
-    mUnk_0cec.func_ov129_020c0b14();
+    mUnk_0cec.ClearBlinkValuesAndOffset();
     mUnk_1068 = 0;
 }
 
@@ -124,7 +124,7 @@ void UnkStruct_020ead90::func_ov129_020ebf34() {
     func_ov127_020996ac(47);
     mUnk_097c.func_ov127_0209e81c();
     mUnk_1068 = 1;
-    mUnk_0e28.func_ov129_020bcaf0(mFirstPlayer);
+    mUnk_0e28.StartCycleToTargetPlayer(mFirstPlayer);
 }
 
 void UnkStruct_020ead90::func_ov129_020ebeec() {
@@ -344,7 +344,7 @@ void UnkStruct_020ead90::func_ov129_020eb7c4() {
     }
     mUnk_106c = 0;
     mUnk_1068 = 2;
-    mUnk_0cec.func_ov129_020c031c(mUnk_10a1);
+    mUnk_0cec.StartEntryBlinking(mUnk_10a1);
     func_ov127_0209987c(mUnk_10a1 + 28, 128, 176, 1, -1, 4);
 }
 
@@ -356,13 +356,13 @@ void UnkStruct_020ead90::func_ov129_020eb6e8() {
         }
         mUnk_1078 = 0;
         u8 v1 = data_020887f0;
-        if (mUnk_0cec.func_ov129_020bfab8()) {
+        if (mUnk_0cec.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
             mUnk_097c.func_ov127_0209de3c();
             return;
         }
-        func_ov129_020b91cc(func_ov129_020c033c(v1) + 13);
-        if (func_ov129_020c033c(v1) != 0) {
+        func_ov129_020b91cc(ComputeCounterRankIfLive(v1) + 13);
+        if (ComputeCounterRankIfLive(v1) != 0) {
             mUnk_097c.func_ov127_0209df2c();
             return;
         }
@@ -443,7 +443,7 @@ void UnkStruct_020ead90::func_ov129_020eb3e0(s32 a) {
             mUnk_0e3c[a].mUnk_14 = 3;
             mUnk_0e3c[a].mUnk_17 = i;
             func_ov130_02123270(263, mUnk_0e3c[a].mUnk_00);
-            mUnk_0de8.func_ov129_020bd258(i, data_0208b4c8[i].mX, data_0208b4c8[i].mY);
+            mUnk_0de8.PlaceMarker(i, data_0208b4c8[i].mX, data_0208b4c8[i].mY);
             mUnk_1099[i]++;
             return;
         }
@@ -465,7 +465,7 @@ void UnkStruct_020ead90::func_ov129_020eb324(s32 a) {
         mUnk_0e3c[a].mUnk_14 = 4;
     } else {
         mUnk_0e3c[a].mUnk_14 = 4;
-        mUnk_0de8.func_ov129_020bd18c(mUnk_10a1);
+        mUnk_0de8.HideMarkers(mUnk_10a1);
     }
 }
 
@@ -563,14 +563,14 @@ void UnkStruct_020ead90::func_ov129_020eaeb0() {
         func_ov130_021232a8(258);
         mUnk_109d++;
         mUnk_109e = 0;
-        func_ov129_020c0428(mUnk_0e3c[v3].mUnk_17, 2);
+        AddToCounterIfLive(mUnk_0e3c[v3].mUnk_17, 2);
     } else {
         mUnk_109e = 0;
         func_ov130_021232bc(9);
         func_ov130_021232a8(259);
         *v5 = 5;
         *v6 = 5;
-        mUnk_0cec.func_ov129_020c02d4(mUnk_10a1);
+        mUnk_0cec.StopEntryBlinking(mUnk_10a1);
         func_ov127_020996ac(mUnk_10a1 + 28);
         do {
             mUnk_10a1++;
@@ -578,7 +578,7 @@ void UnkStruct_020ead90::func_ov129_020eaeb0() {
                 mUnk_10a1 = 0;
             }
         } while ((data_02088854[mUnk_10a1] & 2) == 0);
-        mUnk_0cec.func_ov129_020c031c(mUnk_10a1);
+        mUnk_0cec.StartEntryBlinking(mUnk_10a1);
         func_ov127_0209987c(mUnk_10a1 + 28, 128, 176, 1, -1, 4);
     }
 }
@@ -591,8 +591,8 @@ void UnkStruct_020ead90::func_ov129_020eae48() {
     mUnk_1068 = 3;
     mUnk_106c = 0;
     func_ov127_020996ac(47);
-    mUnk_0cec.func_ov129_020c02d4(-1);
-    mUnk_0cec.func_ov129_020c0160(786432);
+    mUnk_0cec.StopEntryBlinking(-1);
+    mUnk_0cec.StartOffsetMove(786432);
     func_ov130_02122d50();
 }
 

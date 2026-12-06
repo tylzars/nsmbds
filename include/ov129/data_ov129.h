@@ -688,7 +688,7 @@ struct Unk02118e0c {
     /* 10 */ void *mUnk_10;
 };
 
-extern const s32 data_ov129_02114f30[];
+extern const s32 gPaletteByPlayer[];
 extern s32 data_ov129_02118dfc[];
 extern s32 data_ov129_02118e04[];
 extern Unk02118e0c data_ov129_02118e0c;

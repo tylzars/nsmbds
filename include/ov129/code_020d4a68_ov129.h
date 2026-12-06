@@ -125,7 +125,7 @@ public:
     /* 98c */ UnkStruct_020bbea0 mUnk_98c[32];
     /* 118c */ UnkStruct_020bba38 mUnk_118c;
     /* 129c */ UnkStruct_0209dcac mUnk_129c;
-    /* 160c */ UnkStruct_020bc9b0 mUnk_160c;
+    /* 160c */ PlayerCycle mUnk_160c;
     /* 1620 */ UnkStruct_020d53d0 mUnk_1620[20];
     /* 1bc0 */ UnkStruct_020d5ee8 mUnk_1bc0[4];
     /* 1cc0 */ UnkStruct_020d53f8 mUnk_1cc0[4];

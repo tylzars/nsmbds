@@ -4,7 +4,7 @@
 s32 UnkStruct_02105e3c::func_v9() {
     s32 e;
     s32 f;
-    mUnk_f70.func_ov129_020c1400();
+    mUnk_f70.DrawRows();
     mUnk_f04++;
     if (mUnk_f04 >= 32) {
         mUnk_f04 = 0;

@@ -120,7 +120,7 @@ public:
     /* 21e4 */ UnkStruct_020e58d4 mUnk_21e4[8];
     /* 2424 */ u8 pad_2424[0x430];
     /* 2854 */ UnkStruct_020bfab8 mUnk_2854;
-    /* 2950 */ UnkStruct_020bcfc4 mUnk_2950;
+    /* 2950 */ PenMarkers mUnk_2950;
     /* 2990 */ UnkStruct_021255fc mUnk_2990;
     /* 2a20 */ s32 mUnk_2a20;
     /* 2a24 */ s32 mUnk_2a24;

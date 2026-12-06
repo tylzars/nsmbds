@@ -23,7 +23,7 @@ void UnkStruct_020bc97c::func_ov129_020bc950() {
     mUnk_44 = 0;
 }
 
-void UnkStruct_020bc97c::func_ov129_020bc63c() {
+void UnkStruct_020bc97c::AdvanceTouchInput() {
     if (mUnk_38 == 0) {
         return;
     }
@@ -38,27 +38,27 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
         mUnk_3c = 1;
         return;
     }
-    u8 v1 = mPlayerIndex;
-    s32 v2 = 0;
-    if (data_0208b4c8[v1].mDown != 0) {
-        if (data_0208b4c8[v1].mUnk_01 != 0) {
-            v2 = 1;
+    u8 playerIndex = mPlayerIndex;
+    s32 isPenPressed = 0;
+    if (data_0208b4c8[playerIndex].mDown != 0) {
+        if (data_0208b4c8[playerIndex].mUnk_01 != 0) {
+            isPenPressed = 1;
         }
     }
-    if (v2 == 0) {
+    if (isPenPressed == 0) {
         return;
     }
-    s32 v3 = data_0208b4c8[v1].mX - (mTouchPos.mUnk_04 >> 12);
-    s32 v4 = data_0208b4c8[v1].mY - (mTouchPos.mUnk_08 >> 12);
+    s32 horizontalDelta = data_0208b4c8[playerIndex].mX - (mTouchPos.mUnk_04 >> 12);
+    s32 verticalDelta = data_0208b4c8[playerIndex].mY - (mTouchPos.mUnk_08 >> 12);
     if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mUnk_60 < mUnk_64) {
-        if (v3 < 0) {
-            v3 = -v3;
+        if (horizontalDelta < 0) {
+            horizontalDelta = -horizontalDelta;
         }
-        if (v3 < 32) {
-            if (v4 < 0) {
-                v4 = -v4;
+        if (horizontalDelta < 32) {
+            if (verticalDelta < 0) {
+                verticalDelta = -verticalDelta;
             }
-            if (v4 < 18) {
+            if (verticalDelta < 18) {
                 gHighestTally++;
                 func_ov130_021232a8(0x112);
                 mUnk_60++;
@@ -76,9 +76,9 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
         }
     }
     s32 v8;
-    s32 v7 = data_0208b4c8[v1].mX;
+    s32 v7 = data_0208b4c8[playerIndex].mX;
     v7 -= 128;
-    v8 = data_0208b4c8[v1].mY - 56;
+    v8 = data_0208b4c8[playerIndex].mY - 56;
     if (v7 < 0) {
         v7 = -v7;
     }
@@ -101,8 +101,8 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
     if (mUnk_44 == 0) {
         return;
     }
-    s32 v9 = data_0208b4c8[v1].mX - 128;
-    s32 v10 = data_0208b4c8[v1].mY - 93;
+    s32 v9 = data_0208b4c8[playerIndex].mX - 128;
+    s32 v10 = data_0208b4c8[playerIndex].mY - 93;
     if (v9 < 0) {
         v9 = -v9;
     }

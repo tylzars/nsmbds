@@ -5,7 +5,7 @@
 #include "ov129/code_020bcb64_ov129.h"
 #include "ov129/code_020c970c_ov129.h"
 
-class UnkStruct_020c984cB : public UnkStruct_020bcb64 {
+class UnkStruct_020c984cB : public Card {
 public:
     UnkStruct_020c984cB();
     ~UnkStruct_020c984cB();

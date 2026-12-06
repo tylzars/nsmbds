@@ -97,7 +97,7 @@ s32 UnkStruct_020f53e4::func_v0() {
     func_020087c0(v2);
     func_020087c0(v3);
     func_ov129_020f90c4();
-    mUnk_c0.func_ov129_020c0b54();
+    mUnk_c0.ResetAll();
     func_ov129_020f616c();
     func_ov129_020f7914();
     func_ov129_020f60d8();
@@ -165,13 +165,13 @@ s32 UnkStruct_020f53e4::func_v6() {
                     if (mUnk_14e1 == 2) {
                         func_ov129_020b91cc(12);
                     } else {
-                        func_ov129_020b91cc(func_ov129_020c033c(data_020887f0) + 5);
+                        func_ov129_020b91cc(ComputeCounterRankIfLive(data_020887f0) + 5);
                     }
                 }
             }
             break;
     }
-    mUnk_c0.func_ov129_020c0afc();
+    mUnk_c0.AdvanceBlinkingAndOffsetMove();
     return 1;
 }
 
@@ -179,7 +179,7 @@ s32 UnkStruct_020f53e4::func_v9() {
     func_ov129_020f5444();
     func_ov129_020f7a9c();
     if ((u32) (mState - 2) <= 1) {
-        mUnk_c0.func_ov129_020c06dc();
+        mUnk_c0.DrawEntriesAndCounters();
     }
     func_ov129_020f6328();
     func_ov129_020f619c();
@@ -305,9 +305,9 @@ void UnkStruct_020f53e4::func_ov129_020f8e1c(s32 a) {
     if (mUnk_1bc[a].mUnk_36 != 0) {
         mUnk_1bc[a].mUnk_36--;
         if (mUnk_1bc[a].mUnk_36 == 32) {
-            func_ov129_020c0428(mUnk_1bc[a].mUnk_3f & 3, 1);
+            AddToCounterIfLive(mUnk_1bc[a].mUnk_3f & 3, 1);
             s32 v1 = mUnk_1bc[a].mUnk_3f;
-            func_ov129_020f62a8(mUnk_1bc[a].mUnk_00, mUnk_1bc[a].mUnk_04, func_ov129_020c0370(v1), v1);
+            func_ov129_020f62a8(mUnk_1bc[a].mUnk_00, mUnk_1bc[a].mUnk_04, GetCounterValueIfLive(v1), v1);
         }
     }
     if (mUnk_1bc[a].mUnk_04 >> 12 >= 168) {
@@ -1464,9 +1464,9 @@ void UnkStruct_020f53e4::func_ov129_020f64e8() {
 
 void UnkStruct_020f53e4::func_ov129_020f6460() {
     u8 v1 = data_020887f0;
-    if (mUnk_c0.func_ov129_020bfab8()) {
+    if (mUnk_c0.DoCounterValuesMatch()) {
         v1 = 2;
-    } else if (mUnk_c0.func_ov129_020bfb0c(v1)) {
+    } else if (mUnk_c0.IsCounterHighest(v1)) {
         v1 = 1;
     } else {
         v1 = 0;

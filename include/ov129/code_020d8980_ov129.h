@@ -110,7 +110,7 @@ public:
     /* 984 */ u8 pad_984[0x8];
     /* 98c */ UnkStruct_020bbea0 mUnk_98c[32];
     /* 118c */ UnkStruct_020bba38 mUnk_118c;
-    /* 129c */ UnkStruct_020bc9b0 mUnk_129c;
+    /* 129c */ PlayerCycle mUnk_129c;
     /* 12b0 */ UnkStruct_0209dcac mUnk_12b0;
     /* 1620 */ UnkStruct_020d9314 mUnk_1620[5];
     /* 17c4 */ UnkStruct_020d977c mUnk_17c4[4];

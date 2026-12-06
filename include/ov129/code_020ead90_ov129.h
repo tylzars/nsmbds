@@ -123,8 +123,8 @@ public:
 
     /* 097c */ UnkStruct_0209dcac mUnk_097c;
     /* 0cec */ UnkStruct_020bfab8 mUnk_0cec;
-    /* 0de8 */ UnkStruct_020bcfc4 mUnk_0de8;
-    /* 0e28 */ UnkStruct_020bc9b0 mUnk_0e28;
+    /* 0de8 */ PenMarkers mUnk_0de8;
+    /* 0e28 */ PlayerCycle mUnk_0e28;
     /* 0e3c */ Unk020ead90A mUnk_0e3c[20];
     /* 101c */ Unk020ead90B mUnk_101c[3];
     /* 1058 */ u8 pad_1058[0xc];

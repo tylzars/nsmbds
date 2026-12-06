@@ -211,7 +211,7 @@ public:
     void func_ov129_0211270c();
 
     /* 0c0 */ UnkStruct_020bfab8 mUnk_c0;
-    /* 1bc */ UnkStruct_020bcfc4 mUnk_1bc;
+    /* 1bc */ PenMarkers mUnk_1bc;
     /* 1fc */ UnkStruct_020c0c04 mUnk_1fc;
     /* 290 */ UnkStruct_02010dc4 mUnk_290;
     /* 298 */ UnkStruct_02010ce0 mUnk_298;

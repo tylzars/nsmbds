@@ -222,7 +222,7 @@ public:
 
     /* 00c0 */ u8 pad_00c0[0x40];
     /* 0100 */ UnkStruct_020bfab8 mUnk_0100;
-    /* 01fc */ UnkStruct_020bc9b0 mUnk_01fc;
+    /* 01fc */ PlayerCycle mUnk_01fc;
     /* 0210 */ Unk020dbc74I mUnk_0210[40];
     /* 0710 */ Unk020dbc74A mUnk_0710[24];
     /* 0a10 */ Unk020dbc74G mUnk_0a10[32];

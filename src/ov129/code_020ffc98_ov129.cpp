@@ -158,14 +158,14 @@ s32 UnkStruct_020fc7e8::func_v0() {
     GX_LoadOBJPltt(v1, 0, 256);
     GXS_LoadOBJPltt(v1, 0, 256);
     func_020087c0(v1);
-    mUnk_380.func_ov129_020c0b54();
-    mUnk_380.func_ov129_020c0530(0xa0000, 1, -1);
-    mUnk_380.func_ov129_020c04c0(0xb0000, 1, -1);
+    mUnk_380.ResetAll();
+    mUnk_380.SetEntryPosYAndDrawMode(0xa0000, 1, -1);
+    mUnk_380.SetCounterPosYAndDrawMode(0xb0000, 1, -1);
     data_ov129_02122468 = 0;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 4, 4, 10);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, 4, 10);
-    mUnk_3798.func_ov129_020bcaf0(mFirstPlayer);
+    mUnk_3798.StartCycleToTargetPlayer(mFirstPlayer);
     func_v19(-1);
-    mUnk_380.func_ov129_020c0160(0x28000);
+    mUnk_380.StartOffsetMove(0x28000);
     return 1;
 }

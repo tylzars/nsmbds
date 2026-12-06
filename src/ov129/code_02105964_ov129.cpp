@@ -87,8 +87,8 @@ s32 UnkStruct_02105e3c::func_v0() {
             mUnk_1014[i]->func_ov129_021077c4();
         }
     }
-    mUnk_f70.func_ov129_020c17a0();
-    mUnk_f70.func_ov129_020c13d0();
+    mUnk_f70.ResetAll();
+    mUnk_f70.EnableTimeMode();
     func_ov129_0210411c();
     func_ov129_0210378c();
     func_ov129_02103578();

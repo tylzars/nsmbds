@@ -47,21 +47,21 @@ void UnkStruct_020ccb58::func_ov129_020ccb58(UnkStruct_020391e8 *a, UnkStruct_02
 }
 
 UnkStruct_020391e8 UnkStruct_020c984c::func_v0() {
-    if (mUnk_44 == data_020887f0) {
-        return mUnk_04;
+    if (mOwnerPlayer == data_020887f0) {
+        return mPos;
     }
     return mUnk_54;
 }
 
 void UnkStruct_020c984c::func_v4() {
-    mUnk_4c = 0x400;
-    mUnk_54.mUnk_04 = mUnk_04.mUnk_04;
-    mUnk_54.mUnk_08 = mUnk_04.mUnk_08;
+    mOpenSpeedPerCall = 0x400;
+    mUnk_54.mUnk_04 = mPos.mUnk_04;
+    mUnk_54.mUnk_08 = mPos.mUnk_08;
     mUnk_60 = 0;
     mUnk_64.mUnk_04 = 0;
     mUnk_64.mUnk_08 = 0;
-    mUnk_70.mUnk_04 = mUnk_04.mUnk_04;
-    mUnk_70.mUnk_08 = mUnk_04.mUnk_08;
+    mUnk_70.mUnk_04 = mPos.mUnk_04;
+    mUnk_70.mUnk_08 = mPos.mUnk_08;
     mUnk_50 = 1;
 }
 
@@ -137,7 +137,7 @@ s32 UnkStruct_020c970c::func_v0() {
     mUnk_8342 = 1;
     gThirdKindX = 128;
     gThirdKindY = 160;
-    mUnk_820c.func_ov129_020bcaf0(mFirstPlayer);
+    mUnk_820c.StartCycleToTargetPlayer(mFirstPlayer);
     func_v19(-1);
     return 1;
 }

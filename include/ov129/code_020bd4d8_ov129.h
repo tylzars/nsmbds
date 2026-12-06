@@ -10,10 +10,10 @@
 #include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 
-void func_ov129_020bd4d8(s32 a);
-void func_ov129_020bd60c(void);
-void func_ov129_020bd664(void);
-void func_ov129_020bda44(void);
-void func_ov129_020bdb00(void);
-void func_ov129_020bdb14(void);
-BOOL func_ov129_020bdb28(void);
+void RefreshLaunchAndGravity(s32 speedScale);
+void DrawCharacters(void);
+void AdvanceCharactersAndContacts(void);
+void ResetCharacters(void);
+void HideLocalCharacterIndicator(void);
+void ShowLocalCharacterIndicator(void);
+BOOL DoAllCharactersHidden(void);

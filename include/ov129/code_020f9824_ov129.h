@@ -132,7 +132,7 @@ public:
     /* c8 */ UnkStruct_02010dc4 mUnk_c8;
     /* d0 */ UnkStruct_02010dc4 mUnk_d0;
     /* d8 */ UnkStruct_020bfab8 mUnk_d8;
-    /* 1d4 */ UnkStruct_020bcfc4 mUnk_1d4;
+    /* 1d4 */ PenMarkers mUnk_1d4;
     /* 214 */ UnkStruct_020f9914 mUnk_214[4];
     /* 2d4 */ UnkStruct_020f994c mUnk_2d4[4];
     /* 394 */ u8 pad_394[0x10c];

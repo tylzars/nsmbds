@@ -106,7 +106,7 @@ void func_ov129_020fdbe4(void) {
 }
 
 void func_ov129_020fdbd0(s32 a, s32 b) {
-    func_ov129_020c0428(a, (s16) b);
+    AddToCounterIfLive(a, (s16) b);
 }
 
 void UnkStruct_020fc7e8::func_ov129_020fdbb4() {
@@ -114,7 +114,7 @@ void UnkStruct_020fc7e8::func_ov129_020fdbb4() {
 }
 
 void UnkStruct_020fc7e8::func_ov129_020fdb80() {
-    BOOL v1 = mUnk_3798.mUnk_00 < 0;
+    BOOL v1 = mUnk_3798.mTimer < 0;
     if (v1) {
         mUnk_c0 = data_ov129_0211b26c;
     }
@@ -428,7 +428,7 @@ void UnkStruct_020fc7e8::func_ov129_020fcf60() {
 
 void UnkStruct_020fc7e8::func_ov129_020fcda0() {
     for (s32 i = 0; i < data_02088804; i++) {
-        mUnk_108[i] = func_ov129_020c0370(i);
+        mUnk_108[i] = GetCounterValueIfLive(i);
     }
     u8 v1 = data_02088804;
     s32 v2[5];
@@ -479,8 +479,8 @@ void UnkStruct_020fc7e8::func_ov129_020fcc9c() {
             return;
         }
         for (s32 i = 0; i < data_02088804; i++) {
-            if (mUnk_380.func_ov129_020bfb0c(i)) {
-                func_ov129_020c029c(i, 4);
+            if (mUnk_380.IsCounterHighest(i)) {
+                StartBlinkingIfLive(i, 4);
             }
         }
     } else if (mUnk_f8 > 0) {

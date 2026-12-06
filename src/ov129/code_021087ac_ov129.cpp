@@ -193,7 +193,7 @@ s32 UnkStruct_021087ac::func_v0() {
         mUnk_27e0[0].func_ov129_02108fdc(&v15, v2);
         mUnk_27e0[1].func_ov129_02108fdc(&v14, v3);
     }
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bfa50(mUnk_2818, 0x34, 8);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->InitSlots(mUnk_2818, 0x34, 8);
     func_v19(-1);
     return 1;
 }
@@ -423,7 +423,7 @@ void UnkStruct_021087ac::func_v19(s32 a) {
     gSecondKindY = 96;
     gTimerKindX = 128;
     gTimerKindY = 96;
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf950();
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->ClearSlots();
     func_ov129_0210cd60();
 }
 
@@ -1700,7 +1700,7 @@ void UnkStruct_020bba38::func_ov129_021091d8(UnkStruct_020391e8 *a, s16 b, s16 c
     v1.mUnk_00.mUnk_08 = a->mUnk_08;
     v1.mUnk_0c = b;
     v1.mUnk_0e = c;
-    func_ov129_020bf9e4(&v1);
+    StartFirstFreeSlot(&v1);
 }
 
 void UnkStruct_0210d594::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
@@ -1712,14 +1712,14 @@ void UnkStruct_0210d594::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
     mUnk_20 = b;
     mUnk_30 = c;
     func_ov129_0210c2e8(mUnk_20, c);
-    mUnk_14 = 1;
+    mIsActive = 1;
     mUnk_10 = 64;
 }
 
 void UnkStruct_0210d594::func_v1() {
     if (func_0204354c(&mUnk_10, 0, 1)) {
-        func_ov129_020bfa8c();
-        mUnk_14 = 0;
+        RemoveFromOwnerList();
+        mIsActive = 0;
     }
     func_02043f10(&mUnk_04, &mUnk_24, 2048, 4096);
 }

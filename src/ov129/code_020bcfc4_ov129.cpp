@@ -3,183 +3,184 @@
 #include "main/code_02010094.h"
 #include "main/code_02025f50.h"
 
-const s32 data_ov129_02114f30[4] = {0xa, 0xb, 8, 0xc};
+const s32 gPaletteByPlayer[4] = {0xa, 0xb, 8, 0xc};
 
-void UnkStruct_020bcfc4::func_ov129_020bd4a4() {
-    func_ov129_020bd498();
+void PenMarkers::ResetMarkers() {
+    ClearPositionsAndFlagsWrapper();
     for (s32 i = 0; i < 4; i++) {
-        mUnk_00[i].mUnk_0c = 0;
-        mUnk_00[i].mUnk_0a = 0;
-        mUnk_00[i].mUnk_0b = 0;
+        mMarkers[i].mFollowMode = 0;
+        mMarkers[i].mScreenIndex = 0;
+        mMarkers[i].mKind = 0;
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd498() {
-    func_ov129_020bd0d0();
+void PenMarkers::ClearPositionsAndFlagsWrapper() {
+    ClearPositionsAndFlags();
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd48c() {
-    func_ov129_020bcfc4();
+void PenMarkers::AdvanceFollowPensWrapper() {
+    AdvanceFollowPens();
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd2a8() {
+void PenMarkers::DrawMarkers() {
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_00[i].mUnk_09 != 0) {
-            s32 x = mUnk_00[i].mUnk_00;
-            s32 y = mUnk_00[i].mUnk_02;
-            s32 v1;
-            s32 v2;
-            if (mUnk_00[i].mUnk_0b == 0 || mUnk_00[i].mUnk_0b == 2) {
-                v1 = 532;
-                v2 = 13;
+        if (mMarkers[i].mVisible != 0) {
+            s32 drawX = mMarkers[i].mPosX;
+            s32 drawY = mMarkers[i].mPosY;
+            s32 charNumber;
+            s32 paletteNumber;
+            if (mMarkers[i].mKind == 0 || mMarkers[i].mKind == 2) {
+                charNumber = 532;
+                paletteNumber = 13;
             } else {
-                v1 = 0x292;
-                v2 = data_ov129_02114f30[i];
+                charNumber = 0x292;
+                paletteNumber = gPaletteByPlayer[i];
             }
-            s32 v3;
-            if (mUnk_00[i].mUnk_0c == 2) {
-                if (mUnk_00[i].mUnk_0a == 0) {
-                    v3 = 1;
+            s32 screenIndex;
+            if (mMarkers[i].mFollowMode == 2) {
+                if (mMarkers[i].mScreenIndex == 0) {
+                    screenIndex = 1;
                 } else {
-                    v3 = 0;
+                    screenIndex = 0;
                 }
-                x = 255 - x;
-                y = 192 - y;
+                drawX = 255 - drawX;
+                drawY = 192 - drawY;
             } else {
-                v3 = mUnk_00[i].mUnk_0a;
+                screenIndex = mMarkers[i].mScreenIndex;
             }
-            s32 v4;
+            s32 isDrawAllowed;
             s32 v5 = data_ov127_020b6f48;
             s32 v6 = data_0208b5f8;
-            v4 = 0;
+            isDrawAllowed = 0;
             if (v6 == 1) {
                 if (v5 == 0) {
-                    v4 = 1;
+                    isDrawAllowed = 1;
                 }
             }
             if (v6 == 0) {
-                v4 = 1;
+                isDrawAllowed = 1;
             }
-            if (v4 != 0) {
-                if (mUnk_00[i].mUnk_0b == 2) {
-                    if (v3 == 0) {
-                        func_ov130_02126290(data_ov127_020b6ef0[i], x, y - 16);
+            if (isDrawAllowed != 0) {
+                if (mMarkers[i].mKind == 2) {
+                    if (screenIndex == 0) {
+                        func_ov130_02126290(data_ov127_020b6ef0[i], drawX, drawY - 16);
                     } else {
-                        func_ov130_02125c28(0, data_ov127_020b6ef0[i], x, y - 16, -1, -1, 4096, 4096, 0, -1);
+                        func_ov130_02125c28(0, data_ov127_020b6ef0[i], drawX, drawY - 16, -1, -1, 4096, 4096, 0, -1);
                     }
                 }
-                if (v3 == 0) {
-                    func_020247c8(1, x, y, v1, v2, 0x40000000, 0);
+                if (screenIndex == 0) {
+                    func_020247c8(1, drawX, drawY, charNumber, paletteNumber, 0x40000000, 0);
                 } else {
-                    func_020247c8(0, x, y, v1, v2, 0x40000000, 0);
+                    func_020247c8(0, drawX, drawY, charNumber, paletteNumber, 0x40000000, 0);
                 }
             }
         }
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd288(s32 a) {
+void PenMarkers::SetKindForAllPlayers(s32 kind) {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_00[i].mUnk_0b = (u8) a;
+        mMarkers[i].mKind = (u8) kind;
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd258(s32 a, u16 b, u16 c) {
-    mUnk_00[a].mUnk_00 = b;
-    mUnk_00[a].mUnk_02 = c;
-    if (a != data_020887f0) {
-        mUnk_00[a].mUnk_08 = 1;
-        mUnk_00[a].mUnk_09 = 1;
+void PenMarkers::PlaceMarker(s32 playerIndex, u16 markerX, u16 markerY) {
+    mMarkers[playerIndex].mPosX = markerX;
+    mMarkers[playerIndex].mPosY = markerY;
+    if (playerIndex != data_020887f0) {
+        mMarkers[playerIndex].mEnabled = 1;
+        mMarkers[playerIndex].mVisible = 1;
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd1cc(s32 a) {
-    if (a != -1) {
-        if ((data_02088854[a] & 2) != 0) {
-            mUnk_00[a].mUnk_08 = 1;
-            mUnk_00[a].mUnk_09 = 1;
+void PenMarkers::ShowMarkers(s32 playerIndex) {
+    if (playerIndex != -1) {
+        if ((data_02088854[playerIndex] & 2) != 0) {
+            mMarkers[playerIndex].mEnabled = 1;
+            mMarkers[playerIndex].mVisible = 1;
         }
     } else {
         for (s32 i = 0; i < 4; i++) {
             if ((data_02088854[i] & 2) != 0) {
                 if (i != data_020887f0) {
-                    mUnk_00[i].mUnk_08 = 1;
-                    mUnk_00[i].mUnk_09 = 1;
+                    mMarkers[i].mEnabled = 1;
+                    mMarkers[i].mVisible = 1;
                 }
             }
         }
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd18c(s32 a) {
-    if (a != -1) {
-        mUnk_00[a].mUnk_08 = 0;
-        mUnk_00[a].mUnk_09 = 0;
+void PenMarkers::HideMarkers(s32 playerIndex) {
+    if (playerIndex != -1) {
+        mMarkers[playerIndex].mEnabled = 0;
+        mMarkers[playerIndex].mVisible = 0;
     } else {
         for (s32 i = 0; i < 4; i++) {
-            mUnk_00[i].mUnk_08 = 0;
-            mUnk_00[i].mUnk_09 = 0;
+            mMarkers[i].mEnabled = 0;
+            mMarkers[i].mVisible = 0;
         }
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd14c(s32 a) {
-    if (a != -1) {
-        mUnk_00[a].mUnk_0b = 1;
-        mUnk_00[a].mUnk_0c = 1;
+void PenMarkers::SetFollowPen(s32 playerIndex) {
+    if (playerIndex != -1) {
+        mMarkers[playerIndex].mKind = 1;
+        mMarkers[playerIndex].mFollowMode = 1;
     } else {
         for (s32 i = 0; i < 4; i++) {
-            mUnk_00[i].mUnk_0b = 1;
-            mUnk_00[i].mUnk_0c = 1;
+            mMarkers[i].mKind = 1;
+            mMarkers[i].mFollowMode = 1;
         }
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd100(s32 a) {
-    if (a != -1) {
-        mUnk_00[a].mUnk_0b = 1;
-        mUnk_00[a].mUnk_0c = 2;
+void PenMarkers::SetFollowPenMirrored(s32 playerIndex) {
+    if (playerIndex != -1) {
+        mMarkers[playerIndex].mKind = 1;
+        mMarkers[playerIndex].mFollowMode = 2;
     } else {
         for (s32 i = 0; i < 4; i++) {
-            mUnk_00[i].mUnk_0b = 1;
-            mUnk_00[i].mUnk_0c = 2;
+            mMarkers[i].mKind = 1;
+            mMarkers[i].mFollowMode = 2;
         }
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bd0d0() {
+void PenMarkers::ClearPositionsAndFlags() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_00[i].mUnk_00 = 0;
-        mUnk_00[i].mUnk_02 = 0;
-        mUnk_00[i].mUnk_08 = 0;
-        mUnk_00[i].mUnk_09 = 0;
+        mMarkers[i].mPosX = 0;
+        mMarkers[i].mPosY = 0;
+        mMarkers[i].mEnabled = 0;
+        mMarkers[i].mVisible = 0;
     }
 }
 
-void UnkStruct_020bcfc4::func_ov129_020bcfc4() {
+void PenMarkers::AdvanceFollowPens() {
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_00[i].mUnk_08 != 0) {
-            if (mUnk_00[i].mUnk_0c == 1 || mUnk_00[i].mUnk_0c == 2) {
-                if (mUnk_00[i].mUnk_09 != 0) {
+        if (mMarkers[i].mEnabled != 0) {
+            if (mMarkers[i].mFollowMode == 1 || mMarkers[i].mFollowMode == 2) {
+                if (mMarkers[i].mVisible != 0) {
                     if (data_0208b4c8[(u8) i].mDown == 0) {
-                        mUnk_00[i].mUnk_09 = 0;
+                        mMarkers[i].mVisible = 0;
                     } else {
-                        s32 v1 = data_0208b4c8[i].mY - mUnk_00[i].mUnk_06;
-                        s32 v2 = data_0208b4c8[i].mX - mUnk_00[i].mUnk_04;
-                        if (func_02046030((s64) v2 * v2 + (s64) v1 * v1) >= 2) {
-                            mUnk_00[i].mUnk_00 = data_0208b4c8[i].mX;
-                            mUnk_00[i].mUnk_02 = data_0208b4c8[i].mY;
-                            mUnk_00[i].mUnk_04 = mUnk_00[i].mUnk_00;
-                            mUnk_00[i].mUnk_06 = mUnk_00[i].mUnk_02;
+                        s32 verticalDelta = data_0208b4c8[i].mY - mMarkers[i].mLastPosY;
+                        s32 horizontalDelta = data_0208b4c8[i].mX - mMarkers[i].mLastPosX;
+                        if (func_02046030((s64) horizontalDelta * horizontalDelta +
+                                          (s64) verticalDelta * verticalDelta) >= 2) {
+                            mMarkers[i].mPosX = data_0208b4c8[i].mX;
+                            mMarkers[i].mPosY = data_0208b4c8[i].mY;
+                            mMarkers[i].mLastPosX = mMarkers[i].mPosX;
+                            mMarkers[i].mLastPosY = mMarkers[i].mPosY;
                         }
                     }
                 } else {
                     if (data_0208b4c8[i].mDown != 0) {
-                        mUnk_00[i].mUnk_09 = 1;
-                        mUnk_00[i].mUnk_00 = data_0208b4c8[i].mX;
-                        mUnk_00[i].mUnk_02 = data_0208b4c8[i].mY;
-                        mUnk_00[i].mUnk_04 = mUnk_00[i].mUnk_00;
-                        mUnk_00[i].mUnk_06 = mUnk_00[i].mUnk_02;
+                        mMarkers[i].mVisible = 1;
+                        mMarkers[i].mPosX = data_0208b4c8[i].mX;
+                        mMarkers[i].mPosY = data_0208b4c8[i].mY;
+                        mMarkers[i].mLastPosX = mMarkers[i].mPosX;
+                        mMarkers[i].mLastPosY = mMarkers[i].mPosY;
                     }
                 }
             }

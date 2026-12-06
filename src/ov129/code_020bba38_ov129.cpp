@@ -195,7 +195,7 @@ void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, 
     mUnk_04.mUnk_08 = startPos->mUnk_08;
     mPlayerIndex = playerIndex;
     mRemainingSigned = remainingSigned;
-    mUnk_14 = 1;
+    mIsActive = 1;
     mUnk_10 = 32;
     UnkStruct_020391e8 toTarget;
     if (remainingSigned >= 0) {
@@ -221,8 +221,8 @@ void UnkStruct_020bbea0::func_v1() {
         } else {
             gPlayerCounters[mPlayerIndex]->AddToAmount(1);
         }
-        func_ov129_020bfa8c();
-        mUnk_14 = 0;
+        RemoveFromOwnerList();
+        mIsActive = 0;
     }
     if (mRemainingSigned > 1 && mUnk_10 == 28) {
         {
@@ -263,7 +263,7 @@ void UnkStruct_020bba38::StartToken(UnkStruct_020391e8 *pos, s16 playerIndex, s1
     record.mUnk_00.mUnk_08 = pos->mUnk_08;
     record.mUnk_0c = playerIndex;
     record.mUnk_0e = remainingSigned;
-    func_ov129_020bf9e4(&record);
+    StartFirstFreeSlot(&record);
 }
 
 void UnkStruct_020391e8::StartTokensToTallyWithSound(s16 playerIndex, s16 count, s32 layer) {
