@@ -5,7 +5,7 @@
 
 class UnkStruct_02039208;
 
-class UnkStruct_020b2408;
+class TileMapView;
 
 struct Unk020c28f4 {
     /* 00 */ s32 mUnk_00;
@@ -23,7 +23,7 @@ u32 GetTileValueAt(u32 coordColumn, u16 coordRow);
 s32 func_ov000_020aab74(void *a, s32 b);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
-class UnkStruct_020b2408;
+class TileMapView;
 u32 func_0202040c(s32 a);
 
 extern const u8 data_ov000_020c2598[20];

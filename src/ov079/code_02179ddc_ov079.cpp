@@ -678,7 +678,7 @@ s32 UnkStruct_0217bac8::TryInitOnCreate() {
         mUnk_4bc.mUnk_04 = -0x24000;
         mUnk_4bc.mUnk_08 = 0x3c000;
         mUnk_4bc.mUnk_0c = data_ov079_0217c0dc[mUnk_2bd];
-        mUnk_1d0.func_ov000_020ab010(this, 0, 0, (Unk0216c014 *) &mUnk_4bc, 0);
+        mUnk_1d0.SetBoundsFromObject(this, 0, 0, (Unk0216c014 *) &mUnk_4bc, 0);
     } else {
         if (mUnk_e1c == 0) {
             mUnk_5c.x = mUnk_5c.x + data_ov079_0217c0d4[mUnk_2bd];

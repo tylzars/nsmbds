@@ -81,7 +81,7 @@ public:
     /* 406 */ u8 pad_406[2];
     /* 408 */ Unk021446e4Fn mCurrentFunc;
     /* 410 */ Unk020a47a0 mUnk_410;
-    /* 42c */ UnkStruct_020a6c28 mUnk_42c;
+    /* 42c */ TileContact mUnk_42c;
     /* 4e4 */ Unk020abcfcB mUnk_4e4;
     /* 4f4 */ UnkStruct_02003080 mUnk_4f4[120];
     /* c74 */ s32 mUnk_c74[120];

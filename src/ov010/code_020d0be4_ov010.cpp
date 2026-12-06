@@ -276,7 +276,7 @@ void UnkStruct_020d0be4::AdvanceEndTimerAndToggle() {
 }
 
 void UnkStruct_020d0be4::func_ov010_020d4cf4() {
-    if ((mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+    if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
         return;
     }
     if ((s32) data_02088b94[2] > 0) {
@@ -669,7 +669,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d3e88() {
         mUnk_530.mUnk_00 = 0xc0000400;
         mUnk_530.mUnk_04 = 0;
         mUnk_530.mUnk_08 = 0;
-        mUnk_1d0.func_ov000_020ab010(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
         mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     } else {
         if (mUnk_59e == 0) {
@@ -930,7 +930,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d38c0() {
 
 BOOL UnkStruct_020d0be4::func_ov010_020d361c() {
     if (mHandlerFuncStep == 0) {
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
         mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
         if (mUnk_5c2 != 0) {
             mUnk_cc.x = 0;
@@ -1059,7 +1059,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d33c8() {
         mUnk_530.mUnk_00 = 0xc0000400;
         mUnk_530.mUnk_04 = 0;
         mUnk_530.mUnk_08 = 0;
-        mUnk_1d0.func_ov000_020ab010(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
         mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     } else {
         if (mUnk_5ae == 0) {
@@ -1183,7 +1183,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2e00() {
             mTimer = 6;
         }
         s32 v1 = mUnk_5c.y + gMotionDirectionOffsetY[mDirection];
-        s32 v2 = data_ov000_020cad40->func_ov000_020af8f0((u16) (mUnk_5c.x >> 12), (u16) (-v1 >> 12), gCurrentSlot);
+        s32 v2 = data_ov000_020cad40->GetTileFlagsForSlot((u16) (mUnk_5c.x >> 12), (u16) (-v1 >> 12), gCurrentSlot);
         if (mDirection == 3) {
             if (mUnk_5c.y <= (s32) 0xff000000 || v2 == 0x23) {
                 ((UnkStruct_0201325c *) this)->RequestEnd();
@@ -1262,7 +1262,7 @@ void UnkStruct_020d0be4::func_ov010_020d2bd4() {
     CreateEmitterAt(0x76, &a);
     CreateEmitterAt(0x77, &a);
     CreateEmitterAt(0x78, &a);
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     mKind = 6;
     mMode = 7;
@@ -1590,7 +1590,7 @@ void UnkStruct_020d0be4::func_ov010_020d2090() {
     }
     mScaleStep = 0;
     mMode = 7;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     ResetMotionAndSetHandlerFuncByKind();
     mUnk_120.func_ov000_020a46bc();
@@ -1693,9 +1693,9 @@ BOOL UnkStruct_020d0be4::TryInitOnCreate() {
     mUnk_3b4 &= ~6;
     v6 = initWord & 0x80;
     if (mMode == 10 || mMode == 18) {
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021214fc, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121508, &data_ov010_0212152c, 0);
     } else {
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
     }
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     if (mMode == 0) {
@@ -1801,7 +1801,7 @@ BOOL UnkStruct_020d0be4::TryInitOnCreate() {
         mUnk_384.mUnk_08 = 0x20;
         mUnk_378.mUnk_04 = 0x40;
         mUnk_378.mUnk_08 = 0x40;
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
         mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
         if (v7 == 3) {
             mUnk_5c2 = 1;

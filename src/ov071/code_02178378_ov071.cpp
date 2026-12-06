@@ -295,7 +295,7 @@ s32 Kabochan::TryInitOnCreate() {
     mUnk_4ca = 0;
     mUnk_4cc = 0x1000;
     mUnk_4d0 = 0x120;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov071_021792d4, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_8c.x = 0;

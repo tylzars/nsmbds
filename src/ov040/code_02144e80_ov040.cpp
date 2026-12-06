@@ -326,8 +326,8 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 break;
             case 6:
                 if (mUnk_50c == data_ov000_020cae1c[0]) {
-                    data_ov000_020cad40->func_ov000_020acf50((mUnk_50c << 4) >> 16, 1);
-                    data_ov000_020cad40->func_ov000_020acf50((s16) ((mUnk_50c >> 12) + 0x100), 0);
+                    data_ov000_020cad40->StoreScrollLimit((mUnk_50c << 4) >> 16, 1);
+                    data_ov000_020cad40->StoreScrollLimit((s16) ((mUnk_50c >> 12) + 0x100), 0);
                     data_ov000_020cac80 = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mUnk_530 = 7;
@@ -428,13 +428,13 @@ s32 KoopaKey::TryInitOnCreate() {
     mScale.z = 0x4800;
     mUnk_120.func_ov000_020a47a0(this, &data_ov040_021464c8, 0);
     mUnk_120.func_ov000_020a4658();
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_49d = 0xff;
     if (mUnk_08 & 1) {
         s32 v1 = data_ov000_020cae1c[0] << 4 >> 16;
-        data_ov000_020cad40->func_ov000_020acf50(v1, 1);
-        data_ov000_020cad40->func_ov000_020acf50((s16) (v1 + 0x100), 0);
+        data_ov000_020cad40->StoreScrollLimit(v1, 1);
+        data_ov000_020cad40->StoreScrollLimit((s16) (v1 + 0x100), 0);
         UnkStruct_02146aec *v2 = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
         UnkStruct_02039208 *w = &v2->mUnk_5c;
         UnkStruct_02039208 a = *w;
@@ -445,7 +445,7 @@ s32 KoopaKey::TryInitOnCreate() {
         func_ov000_020a0b64(0x72, 0x15, &a, 0, 0, 0);
         u16 v3 = ((vu32) (data_ov000_020cae1c[0] << 4) >> 16) + 15 & 0xfff0;
         u16 v4 = ((u32) (data_ov000_020cad94[0] << 4) >> 16) + 15 & 0xfff0;
-        data_ov000_020cad40->func_ov000_020b37e0(v3 + 0x180, v4, 0, v4 + 0x100);
+        data_ov000_020cad40->CopyTileRegion(v3 + 0x180, v4, 0, v4 + 0x100);
     }
     mUnk_4a4 = FindNextObjectOfKind(0x72, 0)->mUnk_04;
     mUnk_510 = func_0204d6a8(mUnk_4a4)->mUnk_08;

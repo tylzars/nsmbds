@@ -222,12 +222,12 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
         func_ov000_020990d4();
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mUnk_cc.y = 0;
         }
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
+        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
+        if ((mUnk_1d0.mContactFlags & (0x15 << mUnk_2bd)) != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline32(), 0);
             return 1;
         }
@@ -248,10 +248,10 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
         func_ov000_020990d4();
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mUnk_cc.y = 0;
         }
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
+        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         s16 yaw = mUnk_9c.mUnk_06;
         if (yaw == data_ov000_020c4ec8[mUnk_2bd]) {
@@ -285,14 +285,14 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
             mStartTimer = mStartTimer - 1;
         } else {
             func_ov000_020990d4();
-            if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 mHasLanded = 1;
                 func_ov000_020998e4(0x300, 0x800, 0x800);
                 if (mHasCreatorBit != 0 && mUnk_cc.y != 0) {
                     StartSoundId(0x1bd, &mUnk_5c);
                 }
             }
-            mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
+            mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
             func_ov000_02099040();
         }
         if (TryExpireFuse() != 0) {
@@ -329,7 +329,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
         s32 contactBits = func_ov000_020990d4();
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             if (mUnk_c4 != 0) {
                 func_ov000_020998e4(0x300, 0x1000, 0x800);
             } else {
@@ -338,7 +338,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         }
         mUnk_1d0.func_ov000_020aa990(contactBits);
         func_ov000_02099040();
-        if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
+        if ((mUnk_1d0.mContactFlags & (0x15 << mUnk_2bd)) != 0) {
             mUnk_2bd ^= 1;
             mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
             mUnk_cc.x = -mUnk_cc.x >> 1;
@@ -437,7 +437,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
         mUnk_1d0.func_ov000_020aa990(contactBits);
         func_ov000_02099040();
         u8 facingBit = mUnk_2bd;
-        if ((mUnk_1d0.mUnk_7c & (0x15 << facingBit)) != 0) {
+        if ((mUnk_1d0.mContactFlags & (0x15 << facingBit)) != 0) {
             mUnk_2bd = facingBit ^ 1;
             mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
             mUnk_cc.x = -mUnk_cc.x;
@@ -506,7 +506,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
             s32 l14 = cellIndex;
             s32 transientKind = 22;
             for (; cellIndex < 2; cellIndex++) {
-                s32 tileFlags = data_ov000_020cad40->func_ov000_020af8f0(blockColumn, blockRow, gCurrentSlot);
+                s32 tileFlags = data_ov000_020cad40->GetTileFlagsForSlot(blockColumn, blockRow, gCurrentSlot);
                 if ((tileFlags & 0x1c0000) != 0) {
                     data_ov000_020cad40->WriteTileValueFromTable(blockColumn, blockRow, l8, l8);
                     UnkStruct_02039208 piecePosition(blockColumn << 12, blockWorldY, 0x200000);
@@ -616,7 +616,7 @@ s32 Bombhei::TryInitOnCreate() {
     mUnk_8c.x = 0;
     mUnk_8c.y = 0x8000;
     mUnk_8c.z = 0;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov042_021519f8, &data_ov042_021519ec, &data_ov042_02151a04, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov042_021519f8, &data_ov042_021519ec, &data_ov042_02151a04, 0);
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     mStartTimer = 0;
     u32 t = mUnk_08;

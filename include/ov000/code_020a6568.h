@@ -18,6 +18,6 @@ public:
     /* 0x0d */ s8 mUnk_0d;
 };
 
-class UnkStruct_020b2408;
+class TileMapView;
 
-extern UnkStruct_020b2408 *data_ov000_020cad40;
+extern TileMapView *data_ov000_020cad40;

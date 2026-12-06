@@ -1,7 +1,7 @@
 #include "ov000/code_020a6c28.h"
 #include "ov000/code_020a94c8.h"
 
-u32 UnkStruct_020a6c28::func_01ffe778(u32 *b, u32 c) {
+u32 TileContact::func_01ffe778(u32 *b, u32 c) {
     u32 e;
     u32 d;
     s32 f;
@@ -51,12 +51,12 @@ u32 UnkStruct_020a6c28::func_01ffe778(u32 *b, u32 c) {
     if (mUnk_b0 & 0x80) {
         mUnk_b0 &= ~0x8c;
     }
-    mUnk_7c &= ~(0x15 << f);
-    mUnk_7c |= e & ~0x80000000;
+    mContactFlags &= ~(0x15 << f);
+    mContactFlags |= e & ~0x80000000;
     return e & ~0x80000000;
 }
 
-u32 UnkStruct_020a6c28::func_01ffe730(const Unk0216c014 *b, u32 c, u32 d) {
+u32 TileContact::func_01ffe730(const Unk0216c014 *b, u32 c, u32 d) {
     u32 e;
     s32 f;
 
@@ -71,7 +71,7 @@ u32 UnkStruct_020a6c28::func_01ffe730(const Unk0216c014 *b, u32 c, u32 d) {
     return e;
 }
 
-u32 UnkStruct_020a6c28::func_01ffe660(const Unk0216c014 *b, u32 c, u32 d) {
+u32 TileContact::func_01ffe660(const Unk0216c014 *b, u32 c, u32 d) {
     s32 e;
     u32 h;
     s32 g;

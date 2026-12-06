@@ -602,7 +602,7 @@ BOOL UnkStruct_02133a9c::func_ov016_021320d8() {
             StartShakeOnMatchingSlots(7, mUnk_2be);
             mUnk_94c = 1;
             s16 h = (u16) ((mUnk_88c.x - 0x20000) >> 12);
-            data_ov000_020cad40->func_ov000_020acf50(h, 1);
+            data_ov000_020cad40->StoreScrollLimit(h, 1);
         }
     }
     return 1;

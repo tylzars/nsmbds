@@ -126,7 +126,7 @@ void UnkStruct_02173e1c::func_ov056_02174e50() {
 
 void UnkStruct_02173e1c::func_ov056_02174de4(s32 a) {
     SlotPlayer *v1 = GetObjectBySlot(a);
-    if ((v1->mUnk_1d0.mUnk_7c & 0x1f40) != 0 && v1->mUnk_2be == mUnk_2be) {
+    if ((v1->mUnk_1d0.mContactFlags & 0x1f40) != 0 && v1->mUnk_2be == mUnk_2be) {
         mUnk_696[a] = a;
         v1->mUnk_b4 = 0;
         v1->TryEnterCapturedState();
@@ -476,7 +476,7 @@ s32 UnkStruct_02173e1c::TryInitOnCreate() {
     mUnk_610.mUnk_04 = -0x8000;
     mUnk_610.mUnk_08 = 0x8000;
     mUnk_610.mUnk_0c = 0;
-    mUnk_1d0.func_ov000_020ab010(this, (Unk0216c014 *) &mUnk_610, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_610, 0, 0, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov056_021752f4, 0);
     mUnk_4bc.func_ov000_020a47a0(this, &data_ov056_02175310, 0);
     mUnk_120.func_ov000_020a46bc();

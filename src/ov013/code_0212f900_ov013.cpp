@@ -3465,7 +3465,7 @@ void KoopaNew::SetFacingFromSide() {
 }
 
 void KoopaNew::func_ov013_02131694() {
-    mTileContact.func_ov000_020ab010(this, &data_ov013_0213b4d4, &data_ov013_0213b4e0, &data_ov013_0213b4ec, 0);
+    mTileContact.SetBoundsFromObject(this, &data_ov013_0213b4d4, &data_ov013_0213b4e0, &data_ov013_0213b4ec, 0);
 }
 
 void KoopaNew::InitTimersAndStartFirstFunc() {

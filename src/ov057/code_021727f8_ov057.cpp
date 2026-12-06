@@ -108,9 +108,9 @@ void UnkStruct_02175574::func_ov057_02172e18() {
 }
 
 s32 UnkStruct_02175574::func_ov057_02172d9c() {
-    UnkStruct_020a6c28 *v1 = mUnk_3f4.mUnk_0c[0];
+    TileContact *v1 = mUnk_3f4.mUnk_0c[0];
     while (v1 != 0) {
-        SlotPlayerState *v2 = (SlotPlayerState *) v1->mUnk_04;
+        SlotPlayerState *v2 = (SlotPlayerState *) v1->mOwner;
         if (v2 != 0) {
             BOOL v3 = v2->mUnk_11c == 1;
             if (v3) {

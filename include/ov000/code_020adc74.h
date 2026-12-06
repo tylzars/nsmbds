@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_020b2408;
+class TileMapView;
 
-class UnkStruct_020b2408;
-typedef void (UnkStruct_020b2408::*Unk020c356cFn)();
+class TileMapView;
+typedef void (TileMapView::*Unk020c356cFn)();
 
 struct Unk020adc74C {
     /* 00 */ u16 mUnk_00;

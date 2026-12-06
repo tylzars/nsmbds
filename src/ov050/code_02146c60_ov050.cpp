@@ -579,7 +579,7 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
     mUnk_8c.z = 0;
     mUnk_120.func_ov000_020a47a0(this, &data_ov050_0214830c, 0);
     mUnk_120.func_ov000_020a46bc();
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov050_021482bc, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov050_021482bc, 0, 0, 0);
     mUnk_4c5 = 0;
     mUnk_4c2 = 0;
     mUnk_4c0 = 0;

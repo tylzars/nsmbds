@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020b2408;
+class TileMapView;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
@@ -72,7 +72,7 @@ struct Unk020bbbdcK {
     /* 06 */ u16 mUnk_06;
 };
 
-typedef void (UnkStruct_020b2408::*Unk020bbbdcFn)(u32);
+typedef void (TileMapView::*Unk020bbbdcFn)(u32);
 
 extern s32 data_ov000_020cad64[];
 extern s32 data_ov000_020cad9c[];

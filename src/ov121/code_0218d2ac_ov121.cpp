@@ -54,8 +54,8 @@ const Unk0216c014 data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}}
 const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void BigIronBall::func_ov121_0218daf4() {
-    s32 v1 = mUnk_1d0.func_ov000_020a805c();
-    u8 v2 = mUnk_1d0.func_ov000_020a7fd4();
+    s32 v1 = mUnk_1d0.GetSlopeClass();
+    u8 v2 = mUnk_1d0.GetSlopeSide();
     mUnk_c4 = data_ov121_0218df6c[v1];
     s32 v3 = mUnk_08 & 3;
     if (v3 != 0) {
@@ -80,7 +80,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
         } else {
             mUnk_2bd = 1;
         }
-        mPrevBits = mUnk_1d0.mUnk_7c & 0x1f40;
+        mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
         mUnk_1d0.func_ov000_020a917c();
         if (mUnk_4a4 != 0) {
             func_ov000_020998e4(0x300, 0x1000, 0x800);
@@ -88,7 +88,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
                 mUnk_4a4 = 0;
             }
         }
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             if (mUnk_cc.x != 0) {
                 UnkStruct_02039208 v2(mUnk_5c);
                 v2.z = 0x200000;
@@ -105,12 +105,12 @@ BOOL BigIronBall::func_ov121_0218d850() {
         } else {
             mUnk_c4 = 0;
         }
-        if (mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c) != 0) {
+        if (mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags) != 0) {
             mUnk_cc.y = 0;
         }
         mUnk_1d0.func_01ffe778(0, 0);
-        if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
-            if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & (0x15 << mUnk_2bd)) != 0) {
+            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 mUnk_4a4 = 1;
             }
             {
@@ -230,10 +230,10 @@ s32 BigIronBall::TryInitOnCreate() {
     mUnk_120.mUnk_14.mUnk_0c = mColliderHeight;
     mUnk_120.mUnk_aa = 1;
     mUnk_120.func_ov000_020a46bc();
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);
     mUnk_1d0.func_ov000_020a917c();
-    mPrevBits = mUnk_1d0.mUnk_7c & 0x1f40;
-    if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+    mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
+    if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
         mUnk_4a4 = 0;
     } else {
         mUnk_4a4 = 1;

@@ -2354,7 +2354,7 @@ void SlotPlayer::SaveAnmAndStartPowerGrow() {
     mSavedAnmIndex = mAnmIndex;
     mSavedAnmSpeed = GetAnmSpeed();
     mSavedAnmFrame = GetAnmFrame();
-    if ((mUnk_1d0.mUnk_7c & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_1d0.mUnk_7c) != 0) {
+    if ((mUnk_1d0.mContactFlags & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_1d0.mContactFlags) != 0) {
         StartPowerRevert(0);
         return;
     }
@@ -2378,7 +2378,7 @@ void SlotPlayer::SaveAnmAndStartPowerGrow() {
 }
 
 BOOL SlotPlayer::AdvancePowerGrow() {
-    if ((mUnk_1d0.mUnk_7c & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_1d0.mUnk_7c) != 0) {
+    if ((mUnk_1d0.mContactFlags & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_1d0.mContactFlags) != 0) {
         StartPowerRevert(mUnk_2c4.func_ov011_0212ccbc());
         return 1;
     }
@@ -2395,7 +2395,7 @@ BOOL SlotPlayer::AdvancePowerGrow() {
         data_ov000_020cab18 = 1;
         mUnk_1d0.func_ov000_020a92c0((Unk020a94c8D *) this);
         data_ov000_020cab18 = 0;
-        if ((mUnk_1d0.mUnk_7c & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_1d0.mUnk_7c) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_1d0.mContactFlags) != 0) {
             StartPowerRevert(mUnk_2c4.func_ov011_0212ccbc());
             return 1;
         }
@@ -4918,7 +4918,7 @@ BOOL SlotPlayer::func_ov010_0211ad44() {
         case 0:
             mActionFuncStep++;
             mUnk_1d0.func_01fff93c(0);
-            if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 StartAnm(0, 0, 0, 0x1000, 0);
             } else {
                 StartAnm(6, 0, 0, 0x1000, 0);
@@ -4961,7 +4961,7 @@ BOOL SlotPlayer::func_ov010_0211ab7c() {
         case 0:
             mActionFuncStep++;
             mUnk_1d0.func_01fff93c(0);
-            if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 StartAnm(0x8e, 1, 0, 0x1000, 0);
             } else {
                 StartAnm(6, 0, 0, 0x1000, 0);
@@ -5008,7 +5008,7 @@ BOOL SlotPlayer::func_ov010_0211a9a8() {
         case 0:
             mActionFuncStep++;
             mUnk_1d0.func_01fff93c(0);
-            if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 StartAnm(0, 0, 0, 0x1000, 0);
             } else {
                 StartAnm(6, 0, 0, 0x1000, 0);
@@ -5927,7 +5927,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     data_ov000_020caeb8[slot].x = position.x;
                     data_ov000_020caeb8[slot].y = position.y;
                     data_ov000_020caeb8[slot].z = position.z;
-                    data_ov000_020cad40->func_ov000_020bbbdc(&data_ov000_020caeb8[slot], (u16) slot, 0);
+                    data_ov000_020cad40->ResetSlot(&data_ov000_020caeb8[slot], (u16) slot, 0);
                     mActionFuncStep++;
                     if (!func_ov010_0211870c_inline2(data_02085a84)) {
                         LoadGroupWhenIdDiffers();
@@ -5938,7 +5938,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     break;
                 case 3: {
                     func_ov000_0209c2f8((u8) slot);
-                    data_ov000_020cad40->func_ov000_020ad06c();
+                    data_ov000_020cad40->ApplyRectsAndRefreshSlots();
                     mActionFuncStep++;
                     flagsPtr = &data_0208b098[slot];
                     if ((u8) (*flagsPtr & 8) != 0) {
@@ -6272,7 +6272,7 @@ BOOL SlotPlayer::func_ov010_02117d94() {
     mContactFlags = 0;
     mSurfaceFlags = 0;
     if ((mUnk_1d0.func_ov000_020a9c8c() & 0x1f40) != 0) {
-        switch ((s32) mUnk_1d0.func_ov000_020a8140()) {
+        switch ((s32) mUnk_1d0.GetBestTileType()) {
             case 0x1000:
                 mContactFlags |= 0x4000;
                 break;
@@ -6467,7 +6467,7 @@ BOOL SlotPlayer::func_ov010_02117684(s32 b) {
     mContactFlags = 0;
     mSurfaceFlags = 0;
     if ((mUnk_1d0.func_ov000_020a9c8c() & 0x1f40) != 0) {
-        switch ((s32) mUnk_1d0.func_ov000_020a8140()) {
+        switch ((s32) mUnk_1d0.GetBestTileType()) {
             case 0x1000:
                 mContactFlags |= 0x4000;
                 break;
@@ -6775,7 +6775,7 @@ BOOL SlotPlayer::func_ov010_02116d48() {
     mContactFlags = 0;
     mSurfaceFlags = 0;
     if ((mUnk_1d0.func_ov000_020a9c8c() & 0x1f40) != 0) {
-        switch ((s32) mUnk_1d0.func_ov000_020a8140()) {
+        switch ((s32) mUnk_1d0.GetBestTileType()) {
             case 0x1000:
                 mContactFlags |= 0x4000;
                 break;
@@ -8834,10 +8834,10 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                         }
                         if (mUnk_1d0.func_ov000_020a6b7c() != 0) {
                             mUnk_778 &= ~PLAYER_FLAG_GROUND_POUND_DIVE;
-                            if ((u32) mUnk_1d0.func_ov000_020a805c() >= 2) {
-                                mUnk_b4 = ComputeInputDirectionSpeed((u8) mUnk_1d0.func_ov000_020a7fd4());
+                            if ((u32) mUnk_1d0.GetSlopeClass() >= 2) {
+                                mUnk_b4 = ComputeInputDirectionSpeed((u8) mUnk_1d0.GetSlopeSide());
                             } else {
-                                mUnk_b4 = ComputeInputDirectionSpeed((u8) mUnk_1d0.func_ov000_020a7fd4()) >> 1;
+                                mUnk_b4 = ComputeInputDirectionSpeed((u8) mUnk_1d0.GetSlopeSide()) >> 1;
                             }
                             if (func_ov010_02111f78_inline(this, 5)) {
                                 s32 v1 = mUnk_b4;
@@ -8902,7 +8902,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                                 }
                             } else if (mUnk_1d0.func_ov000_020a6b7c() != 0) {
                                 mUnk_778 &= ~PLAYER_FLAG_GROUND_POUND_DIVE;
-                                mUnk_b4 = ComputeInputDirectionSpeed((u8) mUnk_1d0.func_ov000_020a7fd4()) >> 1;
+                                mUnk_b4 = ComputeInputDirectionSpeed((u8) mUnk_1d0.GetSlopeSide()) >> 1;
                                 if (func_ov010_02111f78_inline(this, 5)) {
                                     s32 v1 = mUnk_b4;
                                     mUnk_b4 = v1 < 0 ? -0x2c00 : 0x2c00;
@@ -9130,15 +9130,15 @@ BOOL SlotPlayer::func_ov010_02111888(s32 b) {
 }
 
 s32 SlotPlayer::ComputeBlueShellSlideTargetSpeed() {
-    if (mUnk_1d0.func_ov000_020a6c68() == 0) {
+    if (mUnk_1d0.IsOnSlope() == 0) {
         return 0;
     }
-    return data_ov011_0212e230[mUnk_1d0.func_ov000_020a7fd4()] * 0x2c00;
+    return data_ov011_0212e230[mUnk_1d0.GetSlopeSide()] * 0x2c00;
 }
 
 void SlotPlayer::RefreshBlueShellSlideTargetSpeed() {
     if ((mContactFlags & 1) != 0) {
-        if (mUnk_1d0.func_ov000_020a805c() != 0) {
+        if (mUnk_1d0.GetSlopeClass() != 0) {
             mUnk_b50 = 8;
             mUnk_b8 = ComputeBlueShellSlideTargetSpeed();
         } else {
@@ -9267,7 +9267,7 @@ BOOL SlotPlayer::AdvanceBlueShellSlide() {
                 SetCurrentFunc(func_ov010_02127948_inline(), 0);
                 return TRUE;
             }
-            if ((mContactFlags & 0x20) != 0 || mUnk_1d0.func_ov000_020a805c() == 0) {
+            if ((mContactFlags & 0x20) != 0 || mUnk_1d0.GetSlopeClass() == 0) {
                 if (mUnk_bc4 == 0) {
                     if (mUnk_b4 != 0) {
                         if (func_ov011_0212c768() == 0 && IsDownKeyDown() == 0) {
@@ -9304,7 +9304,7 @@ BOOL SlotPlayer::AdvanceBlueShellSlide() {
                 }
             } else if (func_ov011_0212c768() != 0) {
                 if ((mContactFlags & 1) != 0) {
-                    if (mUnk_1d0.func_ov000_020a6c68() != 0) {
+                    if (mUnk_1d0.IsOnSlope() != 0) {
                         if ((mUnk_b4 < 0 ? -mUnk_b4 : mUnk_b4) < 0xdc0) {
                             RefreshBlueShellSlideTargetSpeed();
                         }
@@ -10120,11 +10120,11 @@ void SlotPlayer::StartSequenceForCurrentSlot(s32 b) {
 }
 
 s32 SlotPlayer::ComputeInputDirectionSpeed(s32 b) {
-    if (mUnk_1d0.func_ov000_020a6c68() != 0) {
+    if (mUnk_1d0.IsOnSlope() != 0) {
         if (mSpeedTableIndex == 1) {
-            return mPowerRecord->mUnk_18 * data_ov011_0212e230[mUnk_1d0.func_ov000_020a7fd4()];
+            return mPowerRecord->mUnk_18 * data_ov011_0212e230[mUnk_1d0.GetSlopeSide()];
         }
-        return data_ov011_0212e230[mUnk_1d0.func_ov000_020a7fd4()] << 14;
+        return data_ov011_0212e230[mUnk_1d0.GetSlopeSide()] << 14;
     }
     return 0;
 }
@@ -10132,7 +10132,7 @@ s32 SlotPlayer::ComputeInputDirectionSpeed(s32 b) {
 BOOL SlotPlayer::func_ov010_0210f77c() {
     if ((mContactFlags & 1) != 0) {
         if (mUnk_bc4 == 0) {
-            switch (mUnk_1d0.func_ov000_020a805c()) {
+            switch (mUnk_1d0.GetSlopeClass()) {
                 case 0:
                     if (IsDownKeyDown() == 0) {
                         if ((mDownBits & 0x70) != 0) {
@@ -10143,10 +10143,10 @@ BOOL SlotPlayer::func_ov010_0210f77c() {
                 case 4:
                     break;
                 default:
-                    if (mUnk_1d0.func_ov000_020a805c() != 4) {
+                    if (mUnk_1d0.GetSlopeClass() != 4) {
                         if (IsDownKeyDown() == 0) {
                             u16 v2 = mDownBits;
-                            if ((v2 & data_ov011_0212e248[mUnk_1d0.func_ov000_020a7fd4()]) != 0 || IsUpKeyDown() != 0) {
+                            if ((v2 & data_ov011_0212e248[mUnk_1d0.GetSlopeSide()]) != 0 || IsUpKeyDown() != 0) {
                                 return 1;
                             }
                         }
@@ -10273,7 +10273,7 @@ BOOL SlotPlayer::func_ov010_0210efdc() {
                                 func_ov010_020ff0a0();
                             }
                         }
-                        if (mUnk_1d0.func_ov000_020a805c() != 0) {
+                        if (mUnk_1d0.GetSlopeClass() != 0) {
                             mUnk_77c |= 0x10;
                             mUnk_b50 = 8;
                             mUnk_b8 = ComputeInputDirectionSpeed(mUnk_2bd);
@@ -12973,7 +12973,7 @@ void SlotPlayer::AdvanceVelocity() {
             }
         }
         mUnk_cc.x = mUnk_b4;
-        s32 v4 = (u16) mUnk_1d0.mUnk_8c >> 4;
+        s32 v4 = (u16) mUnk_1d0.mSlopeAngle >> 4;
         s32 v5 = mUnk_cc.x;
         s32 v6 = MUL_FIXED12_ROUNDED(v5, data_02080304[v4 * 2 + 1]);
         s32 v7 = MUL_FIXED12_ROUNDED(v5, data_02080304[v4 * 2]);
@@ -13024,7 +13024,7 @@ void SlotPlayer::AdvanceVelocity() {
                 } else {
                     v2 = mUnk_1d0.func_ov000_020a7e68(1);
                 }
-                if (mUnk_1d0.func_ov000_020a6c68() != 0 && mUnk_1d0.func_ov000_020a7fb4(1) == 0) {
+                if (mUnk_1d0.IsOnSlope() != 0 && mUnk_1d0.func_ov000_020a7fb4(1) == 0) {
                     v2 = MUL_FIXED12_ROUNDED(v2, mUnk_1d0.func_ov000_020a7f5c());
                 }
                 s32 v3 = MUL_FIXED12_ROUNDED(mUnk_c4, v2);
@@ -13061,7 +13061,7 @@ void SlotPlayer::AdvanceVelocity() {
                 } else {
                     v2 = mUnk_1d0.func_ov000_020a7e68(0);
                 }
-                if (mUnk_1d0.func_ov000_020a6c68() != 0 && mUnk_1d0.func_ov000_020a7fb4(0) == 0) {
+                if (mUnk_1d0.IsOnSlope() != 0 && mUnk_1d0.func_ov000_020a7fb4(0) == 0) {
                     v2 = MUL_FIXED12_ROUNDED(v2, mUnk_1d0.func_ov000_020a7f5c());
                 }
                 s32 v3 = MUL_FIXED12_ROUNDED(mUnk_c4, v2);
@@ -13075,8 +13075,8 @@ void SlotPlayer::AdvanceVelocity() {
         }
     }
     mUnk_cc.x = mUnk_b4;
-    if (!(func_ov010_02109180_inline(mUnk_b9f, 1) && (mUnk_1d0.mUnk_7c & 0x1f40) != 0 &&
-          mUnk_1d0.func_ov000_020a8140() == 0x3000)) {
+    if (!(func_ov010_02109180_inline(mUnk_b9f, 1) && (mUnk_1d0.mContactFlags & 0x1f40) != 0 &&
+          mUnk_1d0.GetBestTileType() == 0x3000)) {
         s32 v1 = mUnk_c0;
         s32 v2 = mUnk_cc.y;
         if (v2 < v1) {
@@ -13097,7 +13097,7 @@ void SlotPlayer::AdvanceVelocity() {
     if (mUnk_cc.x < 0) {
         v9 = 1;
     }
-    u32 v10 = mUnk_1d0.func_ov000_020a7ea8(v9);
+    u32 v10 = mUnk_1d0.GetSlopeDirectionAngle(v9);
     func_ov000_020a09ac(v10);
 }
 
@@ -13578,7 +13578,7 @@ void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
         mUnk_80c = g11;
         mUnk_810 = g12;
     }
-    mUnk_1d0.func_ov000_020ab010((UnkStruct_020986e0 *) this, (Unk0216c014 *) &mUnk_7e4, (Unk0216c014 *) &mUnk_7d4,
+    mUnk_1d0.SetBoundsFromObject((UnkStruct_020986e0 *) this, (Unk0216c014 *) &mUnk_7e4, (Unk0216c014 *) &mUnk_7d4,
                                  (Unk0216c014 *) &mUnk_7f4, (Unk0216c014 *) &mUnk_804);
     ApproachTargetValueByFraction(&mUnk_af8, mPowerRecord->mUnk_38, 0x100, 0x1000, 0x10);
     ApproachTargetValueByFraction(&mUnk_afc, mPowerRecord->mUnk_3c, 0x100, 0x1000, 0x10);
@@ -13721,16 +13721,16 @@ void SlotPlayer::UpdateAccelerationByInput(s32 useSpeedTable) {
                 }
             }
             if (GetHorizontalDownBits() != 0) {
-                mUnk_c4 = data_ov010_02122818[mUnk_1d0.func_ov000_020a805c()];
+                mUnk_c4 = data_ov010_02122818[mUnk_1d0.GetSlopeClass()];
                 return;
             }
-            mUnk_c4 = data_ov010_02122804[mUnk_1d0.func_ov000_020a805c()];
+            mUnk_c4 = data_ov010_02122804[mUnk_1d0.GetSlopeClass()];
             return;
         }
         if (GetHorizontalDownBits() != 0) {
-            mUnk_c4 = data_ov010_021227f0[mUnk_1d0.func_ov000_020a805c()];
+            mUnk_c4 = data_ov010_021227f0[mUnk_1d0.GetSlopeClass()];
         } else {
-            mUnk_c4 = data_ov010_021227dc[mUnk_1d0.func_ov000_020a805c()];
+            mUnk_c4 = data_ov010_021227dc[mUnk_1d0.GetSlopeClass()];
         }
         if ((mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             mUnk_c4 = mUnk_c4 << 1;
@@ -13793,7 +13793,7 @@ void SlotPlayer::UpdateAccelerationOnGround() {
     if ((mContactFlags & 0x800000) != 0) {
         mUnk_c4 = data_ov011_0212e3b8.mUnk_14;
     } else {
-        if (mUnk_1d0.func_ov000_020a6c68() == 0 && func_ov010_021071f4_inline4(mUnk_b4) > mPowerRecord->mUnk_0c) {
+        if (mUnk_1d0.IsOnSlope() == 0 && func_ov010_021071f4_inline4(mUnk_b4) > mPowerRecord->mUnk_0c) {
             if ((mUnk_77c & 0x10) == 0) {
                 mUnk_c4 = data_ov011_0212e3b8.mUnk_10 << 2;
             } else {
@@ -14195,7 +14195,7 @@ void SlotPlayer::AdvanceTargetSpeedFromInput() {
             mUnk_b4 = 0;
             mUnk_b8 = 0;
         } else if (mUnk_1d0.func_ov000_020a6bd0() != 0) {
-            if (mUnk_1d0.func_ov000_020a7fd4() != 0) {
+            if (mUnk_1d0.GetSlopeSide() != 0) {
                 mUnk_b8 = -0x400;
             } else {
                 mUnk_b8 = 0x400;
@@ -15237,7 +15237,7 @@ void SlotPlayer::func_ov010_021042fc() {
     s16 inputAngle = 0;
     mUnk_cc.z = 0;
     if (mUnk_1d0.mUnk_af != 0) {
-        inputAngle = mUnk_1d0.mUnk_8c;
+        inputAngle = mUnk_1d0.mSlopeAngle;
     }
     ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_08, 0, 10, 0x2000, 0x400);
     ApproachTargetAngleByDivisor(&mUnk_b7a, inputAngle, 100, 0x2000, 0x800);
@@ -15375,9 +15375,9 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
     v1->ClampPosXToBounds();
     if (func_ov010_021031b4_inline1(v1)) {
         v4 = v1->mUnk_1d0.func_ov000_020a92c0((Unk020a94c8D *) v1);
-        v5 = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a8140();
-        v6 = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a8114(0);
-        v7 = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a8114(1);
+        v5 = ((TileContact *) &v1->mUnk_1d0)->GetBestTileType();
+        v6 = ((TileContact *) &v1->mUnk_1d0)->func_ov000_020a8114(0);
+        v7 = ((TileContact *) &v1->mUnk_1d0)->func_ov000_020a8114(1);
         v8 = &v1->mUnk_1d0.mUnk_54;
         v9 = v4 & 0xe000;
         v1->mUnk_9c8 = v1->mUnk_1d0.mUnk_84;
@@ -15428,7 +15428,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
         if (v9 != 0) {
             v1->mUnk_780 |= 0x800;
-            if (((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a812c() == 0x6000) {
+            if (((TileContact *) &v1->mUnk_1d0)->GetSecondTileType() == 0x6000) {
                 v1->mContactFlags |= 0x40000;
             } else if (v1->mUnk_cc.y > 0) {
                 if (!func_ov010_021031b4_inline3(v1, func_ov010_02127ae8_inline()) &&
@@ -15472,8 +15472,8 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
         if ((v4 & 0x1f40) != 0) {
             v1->mContactFlags |= 0x8000000;
-            v1->mUnk_b7e = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a7ecc(v1->mUnk_2bd);
-            v1->mUnk_bb4 = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a805c();
+            v1->mUnk_b7e = ((TileContact *) &v1->mUnk_1d0)->GetSlopeAngle(v1->mUnk_2bd);
+            v1->mUnk_bb4 = ((TileContact *) &v1->mUnk_1d0)->GetSlopeClass();
             if ((v4 & 0x10000000) != 0) {
                 v1->mSurfaceFlags |= 0x100;
             }
@@ -15565,8 +15565,8 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                     v1->func_ov010_02108dc8(0);
                     v1->mUnk_94c.func_ov010_02105640_inline(v8->x, v8->y, v8->z);
                 }
-            } else if (((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a6c28() != 0 ||
-                       (v1->mUnk_77c & 0x10) != 0 || (v1->mUnk_780 & 0x200000) != 0) {
+            } else if (((TileContact *) &v1->mUnk_1d0)->func_ov000_020a6c28() != 0 || (v1->mUnk_77c & 0x10) != 0 ||
+                       (v1->mUnk_780 & 0x200000) != 0) {
                 v1->func_ov010_02108dc8(0);
             } else if ((v1->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                 v1->func_ov010_02108dc8(-0x2800);
@@ -15625,7 +15625,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
             v1->mUnk_bbb = 0;
             v1->mUnk_bbc = 0;
         } else {
-            u32 v15 = v1->mUnk_1d0.mUnk_7c & 0x30;
+            u32 v15 = v1->mUnk_1d0.mContactFlags & 0x30;
             if ((v1->mContactFlags & 0x20000000) != 0) {
                 v1->mUnk_bbb = 0;
             } else if ((v15 & 0x20) != 0) {
@@ -15651,16 +15651,16 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 v1->mUnk_bbb = 0;
             }
         }
-        if ((v1->mUnk_1d0.mUnk_7c & 0x10000) != 0) {
+        if ((v1->mUnk_1d0.mContactFlags & 0x10000) != 0) {
             v1->mContactFlags |= 0x40;
         }
-        if ((v1->mUnk_1d0.mUnk_7c & 0x20000) != 0) {
+        if ((v1->mUnk_1d0.mContactFlags & 0x20000) != 0) {
             v1->mContactFlags |= 0x80;
         }
-        if ((v1->mUnk_1d0.mUnk_7c & 0x40000) != 0) {
+        if ((v1->mUnk_1d0.mContactFlags & 0x40000) != 0) {
             v1->mContactFlags |= 0x100;
         }
-        if ((v1->mUnk_1d0.mUnk_7c & 0x80000) != 0) {
+        if ((v1->mUnk_1d0.mContactFlags & 0x80000) != 0) {
             v1->mContactFlags |= 0x200;
         }
         if (GetTileBitsAtWrappedPos(v1->mUnk_5c.x, v1->mUnk_5c.y + v1->mUnk_808, 0x4000000) != 0) {
@@ -16612,7 +16612,7 @@ BOOL SlotPlayer::func_ov010_02100b60(s32 funcArgument) {
                             return 1;
                     }
                 }
-                if (mUnk_1d0.func_ov000_020a805c() == 4) {
+                if (mUnk_1d0.GetSlopeClass() == 4) {
                     s32 v2 = mUnk_b4;
                     if ((v2 < 0 ? -v2 : v2) < 0x1800) {
                         switch (mPower) {
@@ -16921,13 +16921,13 @@ void SlotPlayer::ResetState() {
     mScale.z = modelScale;
     mUnk_bcb = 0;
     mUnk_b98 = 0;
-    mUnk_1d0.func_ov000_020ab0b0();
+    mUnk_1d0.ResetBounds();
     s32 v4 = mPowerScale;
     mUnk_95c.mUnk_04 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_00, v4);
     mUnk_95c.mUnk_08 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_04, v4);
     RefreshCollidersByAnm(0);
-    mUnk_1d0.mUnk_64.mUnk_04 = mUnk_1d0.mUnk_18->x;
-    mUnk_1d0.mUnk_64.mUnk_08 = mUnk_1d0.mUnk_18->y;
+    mUnk_1d0.mUnk_64.mUnk_04 = mUnk_1d0.mPosition->x;
+    mUnk_1d0.mUnk_64.mUnk_08 = mUnk_1d0.mPosition->y;
     func_ov000_020a489c();
     mUnk_b9f = 1;
     mContactFlags = 0;

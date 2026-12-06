@@ -49,7 +49,7 @@ public:
     BOOL SetCurrentFunc(Unk0213f470Fn *a);
 
     /* 4bc */ UnkStruct_020194e0 mKaronHeadNsbmdAndNsbca;
-    /* 564 */ UnkStruct_020a6c28 mUnk_564;
+    /* 564 */ TileContact mUnk_564;
     /* 61c */ UnkStruct_0201d9b8 mUnk_61c;
     /* 650 */ UnkStruct_02039208 mUnk_650;
     /* 660 */ UnkStruct_02039208 mUnk_660;

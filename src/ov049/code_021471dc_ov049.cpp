@@ -203,7 +203,7 @@ s32 UnkStruct_02148004::func_ov049_02147b54() {
         while (v2 != 0) {
             UnkStruct_020986e0 *v3 = v2->mUnk_04;
             if (v3->mUnk_11c == 1) {
-                if ((v3->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+                if ((v3->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                     return 1;
                 }
                 return 2;

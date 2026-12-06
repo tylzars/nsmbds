@@ -215,7 +215,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
         return;
     }
     if (mStep == 2) {
-        if (data_ov000_020cad40->func_ov000_020ae5c4() != 0) {
+        if (data_ov000_020cad40->TryCompleteHandshake() != 0) {
             mStep = 3;
         }
         return;

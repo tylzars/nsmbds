@@ -28,14 +28,14 @@ struct Unk020abcfcB {
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020a6c28 {
+class TileContact {
 public:
-    UnkStruct_020a6c28();
-    virtual ~UnkStruct_020a6c28();
+    TileContact();
+    virtual ~TileContact();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    u32 func_ov000_020a8140();
+    u32 GetBestTileType();
     void func_01ffe0a8(u32 b, u32 c);
     u32 func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f);
     u32 func_01ffe660(const Unk0216c014 *b, u32 c, u32 d);
@@ -50,7 +50,7 @@ public:
     u32 func_ov000_020a915c(s32 *a, u32 b);
     u32 func_ov000_020a917c();
     u32 func_ov000_020aa990(u32 a);
-    u32 func_ov000_020a7ea8(u8 b);
+    u32 GetSlopeDirectionAngle(u8 b);
     u32 func_ov000_020a8198();
     u32 func_ov000_020a83ac();
     u32 func_ov000_020a8474();
@@ -72,7 +72,7 @@ public:
     u32 func_ov000_020a9dd0(u32 a);
     u32 func_ov000_020aa3c4(s32 a, s32 b, u32 c);
     void func_ov000_020aa09c(u32 a, s32 b, u32 c);
-    BOOL func_ov000_020aaba8(u32 a);
+    BOOL TryStoreBestTile(u32 a);
     u32 func_ov000_020abcfc(u32 a, u32 b, s32 c);
     u32 func_ov000_020ac7bc(u32 a, s32 b);
     u32 func_ov000_020acc78(u32 a);
@@ -85,20 +85,20 @@ public:
     void func_ov000_020a9da4(u32 a);
     u32 func_ov000_020a9f28(u32 a);
     u32 func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d);
-    u32 func_ov000_020aa6e0(const Unk0216c014 *a, u32 b);
-    u32 func_ov000_020aa8ac(const Unk0216c014 *a, u32 b);
+    u32 ProbeTileSpan(const Unk0216c014 *a, u32 b);
+    u32 ProbeTilePoint(const Unk0216c014 *a, u32 b);
     void func_ov000_020aaae4();
     void func_ov000_020aab18();
     void func_ov000_020aab44();
     void func_ov000_020aab70();
     BOOL func_ov000_020aabe4(u32 a);
     u32 func_ov000_020aabfc(u32 a, u32 b);
-    void func_ov000_020ab010(UnkStruct_020986e0 *a, const Unk0216c014 *b, const Unk0216c014 *c, const Unk0216c014 *d,
+    void SetBoundsFromObject(UnkStruct_020986e0 *a, const Unk0216c014 *b, const Unk0216c014 *c, const Unk0216c014 *d,
                              const Unk0216c014 *e);
-    void func_ov000_020aafc0(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
-                             const Unk0216c014 *e, const Unk0216c014 *f, const Unk0216c014 *g);
-    void func_ov000_020ab05c();
-    void func_ov000_020ab0b0();
+    void SetBoundsFromPointers(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
+                               const Unk0216c014 *e, const Unk0216c014 *f, const Unk0216c014 *g);
+    void ResetResult();
+    void ResetBounds();
     u32 func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c);
     u32 func_ov000_020abc90(Unk020abcfc *a, u32 b);
     u32 func_ov000_020ac21c(u32 a, u32 b);
@@ -110,33 +110,33 @@ public:
     u32 func_ov000_020a7c34(UnkStruct_02039208 *a);
     u32 func_ov000_020a6c28();
     BOOL func_ov000_020a6c34();
-    BOOL func_ov000_020a6c68();
-    BOOL func_ov000_020a805c();
+    BOOL IsOnSlope();
+    BOOL GetSlopeClass();
     BOOL func_ov000_020a6bd0();
     BOOL func_ov000_020a6b7c();
     s32 func_ov000_020a7e20(u32 b);
     s32 func_ov000_020a7e44(u32 b);
     s32 func_ov000_020a7e68(u32 b);
     s32 func_ov000_020a7e88(u32 b);
-    s16 func_ov000_020a7ecc(u32 b);
+    s16 GetSlopeAngle(u32 b);
     s32 func_ov000_020a7f5c();
     u8 func_ov000_020a7f7c(u32 b, u32 c);
     u8 func_ov000_020a7fb4(u32 b);
-    BOOL func_ov000_020a7fd4();
-    s32 func_ov000_020a8078();
+    BOOL GetSlopeSide();
+    s32 GetSlopeShapeIndex();
     u32 func_ov000_020a8114(u32 b);
-    u32 func_ov000_020a812c();
+    u32 GetSecondTileType();
 
-    /* 04 */ UnkStruct_020986e0 *mUnk_04;
+    /* 04 */ UnkStruct_020986e0 *mOwner;
     /* 08 */ const Unk0216c014 *mUnk_08;
     /* 0c */ const Unk0216c014 *mUnk_0c;
     /* 10 */ const Unk0216c014 *mUnk_10;
     /* 14 */ const Unk0216c014 *mUnk_14;
-    /* 18 */ UnkStruct_02039208 *mUnk_18;
+    /* 18 */ UnkStruct_02039208 *mPosition;
     /* 1c */ UnkStruct_02039208 *mUnk_1c;
     /* 20 */ s8 *mUnk_20;
     /* 24 */ UnkStruct_0201d9b8 *mUnk_24;
-    /* 28 */ UnkStruct_020a6c28 *mUnk_28[3];
+    /* 28 */ TileContact *mUnk_28[3];
     /* 34 */ Unk020abcfc *mUnk_34[3];
     /* 40 */ Unk020abcfc *mUnk_40[3];
     /* 4c */ s32 mUnk_4c;
@@ -144,19 +144,19 @@ public:
     /* 54 */ UnkStruct_02039208 mUnk_54;
     /* 64 */ UnkStruct_020391e8 mUnk_64;
     /* 70 */ UnkStruct_020391e8 mUnk_70;
-    /* 7c */ u32 mUnk_7c;
+    /* 7c */ u32 mContactFlags;
     /* 80 */ u32 mUnk_80;
     /* 84 */ u32 mUnk_84;
     /* 88 */ u32 mUnk_88;
-    /* 8c */ s16 mUnk_8c;
+    /* 8c */ s16 mSlopeAngle;
     /* 8e */ s8 mUnk_8e;
     /* 8f */ u8 pad_8f;
     /* 90 */ u16 mUnk_90;
     /* 92 */ u16 mUnk_92;
     /* 94 */ u16 mUnk_94;
     /* 96 */ u16 mUnk_96;
-    /* 98 */ u16 mUnk_98;
-    /* 9a */ u8 mUnk_9a;
+    /* 98 */ u16 mBestTileValue;
+    /* 9a */ u8 mBestTileRank;
     /* 9b */ u8 mUnk_9b;
     /* 9c */ u16 mUnk_9c;
     /* 9e */ u8 mUnk_9e;
@@ -164,7 +164,7 @@ public:
     /* a0 */ u16 mUnk_a0[2];
     /* a4 */ u8 mUnk_a4[4];
     /* a8 */ u8 mUnk_a8;
-    /* a9 */ u8 mUnk_a9;
+    /* a9 */ u8 mSlopeIndex;
     /* aa */ u8 mUnk_aa;
     /* ab */ u8 mUnk_ab;
     /* ac */ u8 mUnk_ac;

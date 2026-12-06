@@ -3,14 +3,14 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_020b2408;
+class TileMapView;
 #include "ov000/code_020a94c8.h"
 
-class UnkStruct_020b2408;
-typedef void (UnkStruct_020b2408::*Unk020c356cFn)();
+class TileMapView;
+typedef void (TileMapView::*Unk020c356cFn)();
 struct Unk020b4d94A;
-typedef void (UnkStruct_020b2408::*Unk020c356cFnB)(Unk020b4d94A *);
-typedef void (UnkStruct_020b2408::*Unk020c356cFnC)(s32);
+typedef void (TileMapView::*Unk020c356cFnB)(Unk020b4d94A *);
+typedef void (TileMapView::*Unk020c356cFnC)(s32);
 
 extern Unk020c356cFnB data_ov000_020c7274;
 extern Unk020c356cFn data_ov000_020c727c;
@@ -118,8 +118,8 @@ union Unk020ba33c {
     };
 };
 
-class UnkStruct_020b2408;
-s32 func_ov000_020ad01c(UnkStruct_020b2408 *a, s32 b);
+class TileMapView;
+s32 func_ov000_020ad01c(TileMapView *a, s32 b);
 void func_ov000_020acce4(s32 a);
 void func_ov000_020b02ac(u16 a);
 

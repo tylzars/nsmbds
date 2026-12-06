@@ -204,7 +204,7 @@ s32 Sanbo::TryInitOnCreate() {
     mUnk_dc.z = 0;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_cc.x = data_ov023_0213eb14[mUnk_ff9 - 1][mUnk_2bd];
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov023_0213eae0, 0, &data_ov023_0213eaec, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov023_0213eae0, 0, &data_ov023_0213eaec, 0);
     for (s32 i = 0; i < mUnk_ff9; i++) {
         s32 a = mUnk_ff9 - 1 - i << 16;
         mUnk_904[i].x = 0;
@@ -261,7 +261,7 @@ void Sanbo::func_ov023_0213d0b8() {
             mUnk_ffc[i].mUnk_08 = mUnk_cc.y + data_ov023_0213eb38[i][1];
         }
     }
-    mUnk_1d0.mUnk_7c = 0;
+    mUnk_1d0.mContactFlags = 0;
     mUnk_340 = 3;
     StartSoundId(0x178, &mUnk_5c);
     mUnk_5c.z = 0x180000;

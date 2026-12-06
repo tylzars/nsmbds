@@ -237,7 +237,7 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
                     mUnk_cc.x = -mUnk_cc.x;
                 }
                 mUnk_57d = 1;
-                mUnk_1d0.mUnk_7c = 0;
+                mUnk_1d0.mContactFlags = 0;
                 UnkStruct_02039208 u(mUnk_5c);
                 if (mUnk_2bd == 0) {
                     if (mUnk_5c.x > v.x) {
@@ -537,7 +537,7 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
             mUnk_5c.y + 0x5000 >= data_ov000_020cae0c[gCurrentSlot]) {
             v = mUnk_1d0.func_ov000_020a917c();
         } else {
-            mUnk_1d0.mUnk_7c = 0;
+            mUnk_1d0.mContactFlags = 0;
         }
         if (v != 0) {
             StartSoundId(0x1b1, &mUnk_5c);
@@ -963,7 +963,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mUnk_520 = 0xa000;
     mUnk_120.func_ov000_020a47a0(this, &data_ov018_021323fc, 0);
     mUnk_120.func_ov000_020a46bc();
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov018_021323bc, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov018_021323bc, 0, 0, 0);
     mUnk_578 = 0;
     mUnk_579 = 0;
     mUnk_cc.x = data_ov018_021323e4[mUnk_53e / 30][mUnk_2bd];

@@ -79,7 +79,7 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
     mUnk_3d3 = (initWord >> 24) & 3;
     mUnk_5c.x += 0x8000;
     mUnk_5c.y -= 0x10000;
-    mUnk_1d0.func_ov000_020ab010(this, 0, &data_ov010_02121628, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, 0, &data_ov010_02121628, 0, 0);
     u8 v3 = (initWord >> 16) & 3;
     s8 v4 = v3;
     mUnk_11e = v4;

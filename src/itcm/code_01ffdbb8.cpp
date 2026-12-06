@@ -7,7 +7,7 @@
 #include "main/code_02019c88.h"
 #include "main/code_02025a44.h"
 
-void UnkStruct_020a6c28::func_01ffe0a8(u32 b, u32 c) {
+void TileContact::func_01ffe0a8(u32 b, u32 c) {
     u32 d;
     u8 e;
 

@@ -6,7 +6,7 @@
 #include "ov000/code_020a6d3c.h"
 #include "main/code_0200aed8.h"
 
-u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
+u32 TileContact::func_01ffe8e0(u32 b, s32 c) {
     u32 z2;
     u32 z;
     s32 y;
@@ -38,7 +38,7 @@ u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
     s32 f1;
     s32 g1;
 
-    d = mUnk_18;
+    d = mPosition;
     f = -d->y;
     e = d->x;
     k = 0;
@@ -48,8 +48,8 @@ u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
     if (mUnk_1c->x < 0) {
         n = 1;
     }
-    o = func_ov000_020a7fd4();
-    p = mUnk_a9;
+    o = GetSlopeSide();
+    p = mSlopeIndex;
     j = 1;
     g = (e & ~0xffff) >> 12;
     q = (f & ~0xffff) >> 12;
@@ -113,10 +113,10 @@ again:
                     b &= ~0x60000000;
                 }
                 if (b & 0x20000000) {
-                    if (mUnk_04 != 0 && mUnk_1c->y > 0) {
+                    if (mOwner != 0 && mUnk_1c->y > 0) {
                         UnkStruct_020391e8 j1 =
-                            func_0200b2ac(mUnk_04->mUnk_6c.x - (data_ov000_020c285c[y].mUnk_00 + (g << 12)),
-                                          mUnk_04->mUnk_6c.y - (data_ov000_020c285c[y].mUnk_04 + (-h << 12)),
+                            func_0200b2ac(mOwner->mUnk_6c.x - (data_ov000_020c285c[y].mUnk_00 + (g << 12)),
+                                          mOwner->mUnk_6c.y - (data_ov000_020c285c[y].mUnk_04 + (-h << 12)),
                                           -data_ov000_020c2614[y].mUnk_00);
                         if (j1.mUnk_08 > -0x1000) {
                             mUnk_1c->y = -128;
@@ -127,27 +127,27 @@ again:
                 }
                 if (!(b & 0xe0000000)) {
                     g1 = (f & 0xffff0000) + w;
-                    if (g1 + mUnk_18->y > 0xc000) {
+                    if (g1 + mPosition->y > 0xc000) {
                         goto done;
                     }
-                    mUnk_18->y = -g1;
-                    mUnk_a9 = y;
+                    mPosition->y = -g1;
+                    mSlopeIndex = y;
                     if (y == 10) {
                         mUnk_b2 = 2;
                     } else {
                         mUnk_b2 = func_ov000_020a7fb4(n);
                     }
                 } else {
-                    mUnk_a9 = 10;
+                    mSlopeIndex = 10;
                     mUnk_b2 = 2;
                 }
-                func_ov000_020aaba8(i);
+                TryStoreBestTile(i);
                 if (p != 10) {
-                    if (func_ov000_020a7fd4() != o) {
+                    if (GetSlopeSide() != o) {
                         mUnk_ac |= 1;
                     }
                 }
-                if (mUnk_9a == 6) {
+                if (mBestTileRank == 6) {
                     mUnk_1c->y = 0;
                 }
                 mUnk_b6 = 1;

@@ -258,7 +258,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143db0() {
             v2 = 0x8000;
         }
         mUnk_9c.mUnk_08 = v2;
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             if (mUnk_3ff != 0) {
                 mUnk_3ff = mUnk_3ff - 1;
             } else if (v2 == 0x8000) {
@@ -415,9 +415,9 @@ s32 UnkStruct_021446e4::TryInitOnCreate() {
     mUnk_dc.x = 0;
     mUnk_dc.y = -0x4000;
     mUnk_dc.z = 0;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov033_02144510, 0, (const Unk0216c014 *) data_ov033_02144568[v1], 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov033_02144510, 0, (const Unk0216c014 *) data_ov033_02144568[v1], 0);
     mUnk_4e4 = data_ov033_0214451c;
-    ((UnkStruct_020a6c28 *) &mUnk_42c)->func_ov000_020ab010(this, (Unk0216c014 *) &mUnk_4e4, 0, 0, 0);
+    ((TileContact *) &mUnk_42c)->SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_4e4, 0, 0, 0);
     for (s32 i = 0; i < 120; i++) {
         mUnk_4f4[i].x = mUnk_5c.x;
         mUnk_4f4[i].y = mUnk_5c.y;
@@ -618,7 +618,7 @@ void UnkStruct_021446e4::func_ov033_02142e20() {
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline10())) {
         func_ov033_0214309c();
     } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline11())) {
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
             func_ov033_02143208();
             func_ov033_02142fd8();
         }

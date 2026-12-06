@@ -26,6 +26,6 @@ public:
     /* 0x0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020b2408;
+class TileMapView;
 
-extern UnkStruct_020b2408 *data_ov000_020cad40;
+extern TileMapView *data_ov000_020cad40;

@@ -55,7 +55,7 @@ s32 UnkStruct_02124cb8::TryInitOnCreate() {
             a.mUnk_02 += 16;
             a.mUnk_14 = 0x80;
         }
-        data_ov000_020cad40->func_ov000_020b3124(&a);
+        data_ov000_020cad40->ApplyAttributeRect(&a);
     } else if (v1 & 1) {
         data_ov000_020cad40->func_ov000_020b85fc(mUnk_5c.x, (u16) (v1 & 1), mUnk_2be, v2);
     } else {

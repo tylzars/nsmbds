@@ -479,7 +479,7 @@ s32 UnkStruct_ov056_021726c0::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov056_021752c0, 0, &data_ov056_021752cc, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov056_021752c0, 0, &data_ov056_021752cc, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov056_021752d8, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_4a0.mUnk_04 = 0;

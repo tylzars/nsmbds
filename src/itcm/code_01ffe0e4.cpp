@@ -8,7 +8,7 @@
 #include "ov000/code_020a94c8.h"
 #include "ov000/code_020b2408.h"
 
-u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
+u32 TileContact::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     u32 p;
     s32 i;
     u16 k;
@@ -25,7 +25,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     s32 s;
     s32 t;
 
-    g = mUnk_18;
+    g = mPosition;
     q = 0;
     h = g->x;
     h2 = g->y + c;
@@ -37,7 +37,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     p = 0;
     j = GetTileValueAt(k, l);
     o = 0x08990000;
-    if (mUnk_7c & 0x200) {
+    if (mContactFlags & 0x200) {
         o &= ~0x800000;
     }
     if (data_ov000_020cab18 != 0) {
@@ -49,7 +49,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     UnkStruct_02039208 u(m + 0x8000, n - 0x8000, 0);
     if (j >= 0x28 && j < 0x2b) {
         if (d & 0x200000) {
-            data_ov000_020cad40->func_ov000_020ae638(j, k, l);
+            data_ov000_020cad40->QueueTileWriteWithTimer(j, k, l);
         }
         goto end;
     }
@@ -153,7 +153,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
             }
             h += t;
             if (t != 0 && !(d & 0xc0000000)) {
-                mUnk_18->x = h;
+                mPosition->x = h;
             }
             if (t != 0) {
                 if (e != 0) {

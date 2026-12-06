@@ -150,7 +150,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
                 mUnk_3f4[0].func_02019440(2, 0x40000000, 0x800, 0);
             }
         }
-        mUnk_1050 = mUnk_1d0.mUnk_7c & 0x1f40;
+        mUnk_1050 = mUnk_1d0.mContactFlags & 0x1f40;
         mUnk_1d0.func_01ffe778(0, 0);
         if (mUnk_cc.x == 0 && mUnk_cc.y == -0x800) {
             if (mUnk_104f != 0) {
@@ -248,7 +248,7 @@ void Gesso::func_ov025_021401b4() {
 }
 
 void Gesso::func_ov025_02140004() {
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov025_021414c8, &data_ov025_021414bc, &data_ov025_021414d4, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov025_021414c8, &data_ov025_021414bc, &data_ov025_021414d4, 0);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

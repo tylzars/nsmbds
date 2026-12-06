@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020b2408;
+class TileMapView;
 
 struct Unk020af0ccA {
     /* 00 */ u16 *mUnk_00;

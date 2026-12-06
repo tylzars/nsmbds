@@ -332,9 +332,9 @@ BOOL WYougan::func_ov054_021636f0() {
                         func_02022674(v1.x, v1.y, v1.z);
                     }
                     if ((u16) (mKindMask & v4) != 0) {
-                        mUnk_1d0.func_ov000_020ab010(this, &data_ov054_0216c254, 0, 0, 0);
+                        mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c254, 0, 0, 0);
                     } else {
-                        mUnk_1d0.func_ov000_020ab010(this, &data_ov054_0216c23c, 0, 0, 0);
+                        mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c23c, 0, 0, 0);
                     }
                     {
                         UnkStruct_02039208 v5 = mUnk_5c;

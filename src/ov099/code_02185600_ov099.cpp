@@ -136,9 +136,9 @@ void UnkStruct_02186384::func_ov099_021857c0() {
         a = 0x1400;
         b = 0x400;
         if (mScale.y >= 0x1000) {
-            UnkStruct_020a6c28 *n = mUnk_3f4.mUnk_0c[0];
+            TileContact *n = mUnk_3f4.mUnk_0c[0];
             while (n != 0) {
-                UnkStruct_020986e0 *o = n->mUnk_04;
+                UnkStruct_020986e0 *o = n->mOwner;
                 u8 t = o->mUnk_11c;
                 BOOL v1 = t == 1;
                 if (v1 != 0) {

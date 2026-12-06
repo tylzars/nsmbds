@@ -49,7 +49,7 @@ s32 UnkStruct_021246e8::TryInitOnCreate() {
     if (mUnk_0c == 0x10e) {
         record.mUnk_14 |= 8;
     }
-    data_ov000_020cad40->func_ov000_020b2074(&record, mUnk_2be, 0, 0);
+    data_ov000_020cad40->AddAttributeRect(&record, mUnk_2be, 0, 0);
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
     }

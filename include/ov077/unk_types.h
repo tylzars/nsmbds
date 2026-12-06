@@ -50,7 +50,7 @@ public:
 
     /* 4a0 */ UnkStruct_02019948 mUnk_4a0;
     /* 530 */ UnkStruct_02019948 mUnk_530;
-    /* 5c0 */ UnkStruct_020a6c28 mUnk_5c0;
+    /* 5c0 */ TileContact mUnk_5c0;
     /* 678 */ UnkStruct_02039208 mUnk_678;
     /* 688 */ UnkStruct_020030d8 mUnk_688[128];
     /* c88 */ s32 mUnk_c88;

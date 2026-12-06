@@ -318,7 +318,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
         mUnk_4b4.mUnk_00 = 0xc0000000;
         mUnk_4b4.mUnk_04 = 0x10000;
         mUnk_4b4.mUnk_08 = 0x10000;
-        mUnk_1d0.func_ov000_020ab010(this, &mUnk_49c, &mUnk_4a8, &mUnk_4b4, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &mUnk_49c, &mUnk_4a8, &mUnk_4b4, 0);
     } else if (mCurrentFuncStep != -1) {
         mUnk_4ec = 0;
         if (mUnk_4ea != 0) {

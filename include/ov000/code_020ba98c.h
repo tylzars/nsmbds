@@ -4,7 +4,7 @@
 #include "main/code_0200a234.h"
 #include "ov000/code_020b2408.h"
 
-class UnkStruct_020ba98c : public UnkStruct_020b2408 {
+class UnkStruct_020ba98c : public TileMapView {
 public:
     UnkStruct_020ba98c() {}
     virtual ~UnkStruct_020ba98c() {}
@@ -26,5 +26,5 @@ extern u8 data_ov000_020cc2c0;
 s32 func_ov000_020baa2c(u32 a);
 void func_ov000_020bd364(void);
 
-class UnkStruct_020b2408;
+class TileMapView;
 class UnkStruct_02039208;

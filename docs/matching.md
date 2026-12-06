@@ -2,7 +2,7 @@
 
 ## First Checks
 - 0 differing rows and still not matching -> literal pool words: two stores to neighbouring addresses are swapped
-  (func_ov000_020aa6e0). The unit probe compares pool words; a listing of instructions does not show them.
+  (ProbeTileSpan). The unit probe compares pool words; a listing of instructions does not show them.
 - Right instructions, wrong registers -> settle types and inlines first, then the order of the declarations; declaration
   order closes a function only once the structure is exact (func_ov000_020a7818, func_ov000_020ac7bc).
 - Every saved register differs, the instructions the same -> a member read into a local that the code reads directly, or
@@ -20,7 +20,7 @@
   loops whose registers do not follow one variable -> a separate local for each loop (func_0201f624).
 - Stack slots of kept values follow the declaration order of the locals -> declare the locals in slot order; two locals'
   slots swapped and saved registers rotated through all loops -> first a local of its own for one loop's value, then the
-  declarations (UnkStruct_020b2408::func_ov000_020b4d94).
+  declarations (TileMapView::func_ov000_020b4d94).
 - A spilled value in a later slot than its declaration gives, or after the slots of the temporaries -> the local is used
   for an earlier value as well (func_ov000_020ac288), or differs in signedness from its uses (func_ov000_020ac7bc).
 - Registers handed down in the wrong order to values living through a loop -> the order of their declarations, the one
@@ -78,7 +78,7 @@
 - A pointer local and a shared zero in each other's registers -> the pointer set as the first statement after the calls,
   one pointer stepped through the loop (UnkStruct_0215fed0::func_ov054_0215fed0).
 - A zeroed counter in ip and the next one in fp, both stored to each other's homes -> the order of their zero
-  assignments (func_ov000_020b16a0).
+  assignments (RefreshLineScrollBuffers).
 - The same two values made twice from the members, only the scratch registers rotated -> the second pair goes into the
   locals of the first, the members read without pointers (UnkStruct_020d0b14::ReflectAtWallsAndCorners).
 - A local picked from two others, it and the local declared next in each other's registers -> if/else instead of `?:`
@@ -119,8 +119,8 @@
   func_ov010_0210b5ec).
 - `add r2, r0, r1, lsl #4; add r2, r2, #1536` made again before each use, some members read with the whole offset in one
   load (`ldr r2, [r2, #1596]`) -> indexed arrays at their full offsets in one struct, no element pointer from the base
-  and no inline that adds the base (func_ov000_020b16a0).
-- A volatile element tested, then used as an index without a second load -> a local for it (func_ov000_020b16a0).
+  and no inline that adds the base (RefreshLineScrollBuffers).
+- A volatile element tested, then used as an index without a second load -> a local for it (RefreshLineScrollBuffers).
 - A struct element's address made after a call whose result it stores -> the result in a local first
   (UnkStruct_020cbb38::AddPieces); for `+=` too, the raw result in a `u32` local and no pointer to the element
   (UnkStruct_020d5a10::PlacePiecesInFixedLayout, PlaceNextPiece).
@@ -128,7 +128,7 @@
   `u32` local, scaled after the stores (UnkStruct_020f7968::SetupRandomObstacles).
 - An element's address made again for one read after a use through a kept address, or the same element address computed
   twice (`mla` again, an index not stepped with the loop) -> one of the reads indexes with `(u32) i`
-  (UnkStruct_020ccd94::SetupRandomObstacles, UnkStruct_020b2408::LoadBg1AndBg3ScreenData).
+  (UnkStruct_020ccd94::SetupRandomObstacles, TileMapView::LoadBg1AndBg3ScreenData).
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
   `table[w]` and `table[(u32) w]` (UnkStruct_020f9824::RefreshCellsAndScramble).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
@@ -175,9 +175,9 @@
   >> 4]`, `m += k`), no local for it (func_ov090_02182840, func_ov090_02182a90, func_ov088_02181628,
   func_ov068_02176914, AdvanceSlideAndHalveAtWalls).
 - Loaded members shifted far from their loads, between conditional loads of other globals -> no locals for the loaded
-  values, the conditional set first, then each shift written with its load (func_ov000_020b16a0).
+  values, the conditional set first, then each shift written with its load (RefreshLineScrollBuffers).
 - A loaded value held across a member's address sum, shifted after it -> a local for the loaded value, the shift in the
-  store (UnkStruct_020b2408::func_ov000_020bbbdc).
+  store (TileMapView::ResetSlot).
 - A base address computed again after a call that took it as an argument -> a local set after the call.
 - An index saved to the stack and its row address made again after a call -> the index has a local, shared with the
   earlier loops, and the first of the two reads uses the global it was set from (UnkStruct_02105e3c::func_v9).
@@ -186,21 +186,21 @@
 - An argument read from the data first, before the members of the call's other arguments change -> a local for it made
   before that change (KoopaNew::func_v51).
 - A value stored to a table and used again without a load -> a local; so is a product operand whose register is still
-  used after the multiply (`k = (x - y) << 12`) (UnkStruct_020b2408::func_ov000_020ad690).
+  used after the multiply (`k = (x - y) << 12`) (TileMapView::RefreshScaledScroll).
 - Two values loaded before a `+=` that follows in the source -> both in locals declared before it
   (UnkStruct_0211baac::func_v23).
 - A parameter's array address made at entry before the other constants -> a local for it declared before them.
 - A table pointer kept in a register -> the table indexed directly, not a local copy of its address
   (SegmentChain::UpdateSegmentsAndOffsets).
 - A masked value on the stack above a shared address -> written twice, not in a local
-  (UnkStruct_020b2408::LoadBg1AndBg3ScreenData).
+  (TileMapView::LoadBg1AndBg3ScreenData).
 - Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mUnk_5be[i]`, no pointer
   local, and a vector's fields passed as `&e.x` (UpdateTransition).
 - `add rX, rY, #0x7800` for a store made before the stored value, or the strides of nested arrays multiplied in another
   order -> the real member arrays (`mUnk_7824[i].mUnk_000[j].mUnk_06`), not sums on a byte pointer
-  (UnkStruct_020b2408::func_ov000_020b1194).
+  (TileMapView::func_ov000_020b1194).
 - A byte tested and then used again, where its address otherwise gets a register of its own first -> a local set between
-  the statements (`u8 c0 = t[b]; if (c0 == 0) { return; } ... j = c0 - 1;`) (UnkStruct_020b2408::func_ov000_020b1194).
+  the statements (`u8 c0 = t[b]; if (c0 == 0) { return; } ... j = c0 - 1;`) (TileMapView::func_ov000_020b1194).
 - Many loads done before their stores, in groups that a struct copy separates -> every part is a member of the one
   object (`data.mUnk_44 = s.mUnk_44;`, the base part as `*(Base *) &data = s;`), not a symbol per part and no pointer
   local to the object (func_02012abc).
@@ -209,9 +209,9 @@
 - A pointer kept in a register for the second store while the first store uses the base and the whole offset -> one
   pointer local, stored through, then `p += n`, then stored through again (UnkStruct_020e41d4::func_v24).
 - A store `strh r0, [r3, r1]` whose base and index were built first, the stored value loaded after the base -> step one
-  pointer (`q = table[r] + a; q += b; *q = value;`), not two indexes in one expression (func_ov000_020ae638).
+  pointer (`q = table[r] + a; q += b; *q = value;`), not two indexes in one expression (QueueTileWriteWithTimer).
 - A store index whose two parts are added to the base one after the other (`add r2, r2, r1, lsl #1; strh [r2, r3]`) -> a
-  pointer for the first part, then `p[b & 0xf0] = c;` (UnkStruct_020b2408::func_ov000_020b0c48).
+  pointer for the first part, then `p[b & 0xf0] = c;` (TileMapView::ReplaceTileValue).
 - `add r3, r4, #24` before stores at small offsets from r3 -> a second pointer local (`v = g + 1`); `g++` or reusing `g`
   folds the 24 into the store offsets.
 - A halfword element of a struct array inside a large struct, changed in place: `add r, base, index * size`, then `add
@@ -286,7 +286,7 @@
 - A block of products in other registers, the last hi word and a constant set after them both in r0 -> the constant is
   set to its variable before the products (UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A constant base kept in a register for both arms of a sign test -> set the result to it first, then step (`e = 0x4000;
-  s32 q = f(c)->y; if (q < 0) e -= q; else e += q;`) (UnkStruct_020b2408::func_ov000_020b2408).
+  s32 q = f(c)->y; if (q < 0) e -= q; else e += q;`) (TileMapView::UpdateScrollBounds).
 - Registers of the constants in the prologue follow the order of named pieces: splitting the shift pair (`v = (m -
   0x4000) << 16; v >>= 4;`) swapped the last two (SegmentChain::UpdateSegmentsAndOffsets).
 - Constants set up before a loop in an order that depends on the loop's blocks -> statements after an if/else (where the
@@ -348,7 +348,7 @@
   around the product, not the macro directly (func_ov010_020fcacc, PlaceRotatedAroundCenter, func_ov010_0210efdc).
 - A product's two loads in the wrong order or in each other's registers (a table base in r2 and the second factor in r3)
   although the operands are right -> the product through an inline `s32 f(s32 a, s32 b)`; the first argument is loaded
-  first, the table member first (func_ov000_020b16a0, UnkStruct_0218972c::func_v20).
+  first, the table member first (RefreshLineScrollBuffers, UnkStruct_0218972c::func_v20).
 - A member of a product loaded after the table value, its other factor -> the product through an inline, the table value
   its first parameter (UnkStruct_020db350::AdvanceCardToSlot).
 - Products through an inline function and through the macro set up the sign words of their operands in a different order
@@ -376,7 +376,7 @@
   can move. Check also which product goes in which sum (cosine with sine).
 - A difference of two table entries made before the other factor's index, its product in another register -> one local
   set to the difference and then to the rounded product of itself, shared by the products in a row (`k = a - b; k =
-  MUL_FIXED12_ROUNDED(k, t); m = k;`; UnkStruct_020b2408::func_ov000_020bbbdc).
+  MUL_FIXED12_ROUNDED(k, t); m = k;`; TileMapView::ResetSlot).
 - Rounded products: the `adds`/`adc` pairs come in source order. The first pair for the product used once and the second
   for the one used again later -> write them in steps (`p.x = a * b; p.x -= c;`), since a shared product inside one
   expression is made first; keep the shared product in a local to change its register
@@ -427,7 +427,7 @@
   `if`s.
 - A quotient by ten made twice, the second multiplied with `smull` -> `n % 10`, not `n - n / 10 * 10`
   (UnkStruct_02105e3c::func_v9).
-- A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b` (UnkStruct_020b2408::func_ov000_020b6ecc).
+- A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b` (TileMapView::func_ov000_020b6ecc).
 - `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v`
   (texmtxCalc_flagR_).
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
@@ -438,7 +438,7 @@
   multiplied in place first (`b *= 16; e = b + 56;`), and the locals are declared `f, b, c, g, e, h`
   (UnkStruct_020cbb38::AdvanceMoveToGridSlot).
 - A negated table value subtracted by `rsb; sub`, not folded into an add -> loaded into a local, `x = -x;` in its own
-  statement, then `x = w - x;` (UnkStruct_020b2408::func_ov000_020b0714).
+  statement, then `x = w - x;` (TileMapView::ToggleMirrorAndBuildScreen).
 - A negated limit added later as `add` -> name it in a block, `s32 n = -e; if (g > n) { *a = f + n; }`, with the product
   through an inline (ApproachTargetValueByFraction).
 - `add rD, product, rX, asr #1` although `rX >> 1` is also kept -> the second shift goes through an inline that shifts a
@@ -451,7 +451,7 @@
   (`n >>= 12; n &= ~0xf;`); `n = (n >> 12) & ~0xf;` makes it two values that can get two registers.
 - Several fields taken from one parameter with shifts, all shifts before the first masks, the last shift written to the
   parameter's own register -> that field goes back into the parameter (`a >>= 24;`), not into a new
-  local (func_ov000_020b5d7c).
+  local (StartPathScroll).
 - A shift of a local that is also the product (`mov rN, #32; lsreq rN, rN, #1; mul r0, rN, r0; mov rN, r0`) -> the same
   u32 local set, shifted in an `if` and multiplied (NNSi_SndCaptureStart).
 - A value's add of a constant done after a product has been started, the product's high half left in a high
@@ -467,24 +467,24 @@
 - A shift that another local already holds is done again for a later call and compare -> the later ones shift the
   unsigned value, `(u32) v << 16` (UnkStruct_02148004::func_v0, UnkStruct_0218509c::func_v0).
 - A masked halfword index made apart from the unmasked one -> the mask written at each use, no local for it
-  (func_ov000_020b3924).
+  (LoadTileMapFiles).
 - `lsl #28; add asr #16` of a four-bit field, the product added to it in the wrong register -> `(s16) (field << 12)`
   added to the product, the member its first factor (UnkStruct_0218a710::func_v0).
 - `and #7; lsl #16; add .., lsr #4` -> a `u16` local scaled by 12, `u16 v = f() >> 16 & 7; x + (v << 12)`
   (UnkStruct_02148a5c::func_ov048_02148450).
 - `lsl #4; lsr #16` of a difference, the address sum of its store before the `sub` -> `(u16) ((a - b) >> 12)` in the
-  store, not `<< 4` in an unsigned local (UnkStruct_020b2408::func_ov000_020bbbdc).
+  store, not `<< 4` in an unsigned local (TileMapView::ResetSlot).
 - `and #255; and #15; ... orr lsl #4` -> a 4-bit field (MBi_CommParentRecvDataPerChild).
 
 ## Loops
 - A loop with its test only at the top and conditional adds (`cmp; addne; addne; bne` back to the load) -> `for (;;) {
-  if (*q == 0xfe) { break; } q += 3; j += 3; }` (UnkStruct_020b2408::func_ov000_020b3d00).
+  if (*q == 0xfe) { break; } q += 3; j += 3; }` (TileMapView::func_ov000_020b3d00).
 - A loop whose second condition is at the top of the body while the first is tested at the bottom -> `for (; A;) { if
-  (B) { break; } ... }` (UnkStruct_020b2408::func_ov000_020b3d00).
+  (B) { break; } ... }` (TileMapView::func_ov000_020b3d00).
 - A loop with its test at the top and `b` back to it -> `for (;;) { if (cond) break; ... }` with the element indexed in
   full, not through a pointer (UnkStruct_020e1544::AimFallerAtRandomTarget).
 - A pointer sum made between a compare and its branch, after another test of the same byte -> the first test reads
-  `p[(u32) j]`, then `q = p + j; if (*q == 0xff) { break; }` (UnkStruct_020b2408::func_ov000_020b3d00).
+  `p[(u32) j]`, then `q = p + j; if (*q == 0xff) { break; }` (TileMapView::func_ov000_020b3d00).
 - A loop with no jump to its test, the first and the bottom test in different compares (`bls` / `bcc`) and a value made
   before it -> `if (0 < n) { do { … i++; } while ((u32) i < n); }` with the value's whole expression and the base
   address inside the loop (bindMdlPltt_Internal_).
@@ -533,7 +533,7 @@
   the lines (UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - The first value of a stepped loop variable stored after the branch that skips the loop, not before its compare -> a
   product of the counter in the condition (`d + h * 3 >= e`), no stepped variable
-  (UnkStruct_020b2408::func_ov000_020b4d94).
+  (TileMapView::func_ov000_020b4d94).
 - A loop storing `i * n` to a word array and passing `&block[i * n]`, with two registers each stepped by n (`add r8, #n`
   and `add r7, #n`) -> the block indexed as rows (`((u8 (*)[0x400]) p)[i]`) and the word `i * 0x400`; no running offset
   variable (WorkerBlockReadLoop).
@@ -573,11 +573,11 @@
   ...)`), and a segment length used only for the step in a local of its own (UnkStruct_0201a544::func_0201a834).
 - `for (j = 0, g = x; ...)` against `g = x;` before the loop: with the step start first, the address of x is kept off
   the register of j (func_0201f624).
-- A loop counter in another register -> declared in the `for` (UnkStruct_020b2408::func_ov000_020b1194).
+- A loop counter in another register -> declared in the `for` (TileMapView::func_ov000_020b1194).
 - A counter kept on the stack -> the pointer stepped before the counter in the loop header (`g++, i++`), the counter
-  variable shared with an earlier loop (UnkStruct_020b2408::LoadBg1AndBg3ScreenData).
+  variable shared with an earlier loop (TileMapView::LoadBg1AndBg3ScreenData).
 - One stepped pointer's `add` between the counter's step and its compare, the other's after the compare -> the pointer
-  steps are in the `for` increment, after the counter's (func_ov000_020b16a0).
+  steps are in the `for` increment, after the counter's (RefreshLineScrollBuffers).
 - The counter of an inner loop set before the values worked out ahead of the loop -> set it as a statement before them,
   not in the `for`.
 - A step value computed before the stores of the body -> its statement first in the body
@@ -593,7 +593,7 @@
   for the loop (UnkStruct_020e41d4::DrawLifeIcons).
 - The shifts of a 16-bit loop value and of its limit mixed in another order -> the limit in an s32 local (`h = (s16) g;`
   with g an s32 set from `(u16) (k + 0x170)`) and the loop on a u16 copy of the start value
-  (UnkStruct_020b2408::func_ov000_020b0714).
+  (TileMapView::ToggleMirrorAndBuildScreen).
 - A halfword read in a loop kept on the stack and also copied to the next turn's register, both used after the loop ->
   the next turn's variable is an s32, the halfword a u16 declared before the loop (DrawSegmentChain).
 - A local that takes its register before the sum of a loop run twice in the function -> the loop written out with a
@@ -631,7 +631,7 @@
 - A `switch` case that reuses the shifted switch value as an index (`add r0, r2, r0` from `lsl r0, r3, #2` before the
   compare) -> index with the variable, `a[x]`, not with the case number (UnkStruct_0212db78::func_ov011_0212d154).
 - `cmp rX, #0; beq` and then the same `cmp` again for a conditional store -> the value tested in both the outer and an
-  inner `if` (UnkStruct_020b2408::func_ov000_020b0714).
+  inner `if` (TileMapView::ToggleMirrorAndBuildScreen).
 - The first of two joined tests branches to the second compare, not past it -> one BOOL set from the first, overwritten
   by the second inside `if`, then tested (AdvanceTargetSpeedFromInput, func_ov010_0210efdc).
 - A conditional branch after a predicated store (`strlt; blt`) into an else chain -> `a && b` in one condition, not
@@ -642,7 +642,7 @@
 - One compare whose predicated stores and moves stand on both sides of a store of the compared value -> a single `if`
   after that store, the value and the result changed inside it (UnkStruct_020a1d3c::func_ov054_0215e46c,
   UnkStruct_020a1d3c::func_ov052_02152cbc).
-- Late `return`s that branch to the end -> a nested `if (a && b) { ... }` (UnkStruct_020b2408::func_ov000_020ad690).
+- Late `return`s that branch to the end -> a nested `if (a && b) { ... }` (TileMapView::RefreshScaledScroll).
 - Failed tests that branch to one shared `return 0` at the end, where early returns give a conditional return at each
   test -> nest the tests (`if (a < 0) { ... return 1; }`) and put the single `return 0` last (TrySetPairOverlapAtX,
   TrySetPairOverlap).
@@ -680,9 +680,9 @@
   it) -> a local set by a conditional with two equal arms, `t = a ? x - l : x - l;` (func_0200b104).
 - Two members masked in place, the first stored after the second -> the first in a local reassigned by a conditional
   with two equal arms, `q = v.y; x = -q; q = b ? q & M : q & M; v.x &= M; v.y = q;`
-  (UnkStruct_020b2408::func_ov000_020aef4c).
+  (TileMapView::DrawQuadGrid).
 - A table value tested after it is read -> read in the `if` itself, not into a local before
-  (UnkStruct_020b2408::func_ov000_020aef4c).
+  (TileMapView::DrawQuadGrid).
 - A flag (`hd & 32`) computed after the calls where it should be kept in a saved register before them -> an equal-arm
   conditional on that flag (`c ? x : x`) applied to a value read between (func_0207eeb4).
 
@@ -712,13 +712,13 @@
   each step cuts the value again; one long expression cuts it once.
 - `sub r3, r3, r5, asr #16` next to a later `asr r5, r5, #16` -> an `s32` local cast to `s16` at each use.
 - 16-bit sums done as two chains mixed together -> one expression per value with a `(u16)` cast on each step, not one
-  local per step (UnkStruct_020b2408::func_ov000_020b0c48).
+  local per step (TileMapView::ReplaceTileValue).
 - The `and` of two halfwords kept without a truncation but later passed as a `u16` -> `h = e; h &= f;`, not `h = e & f`
   (Unk020ba33cA::func_ov000_020bb124, Unk020ba33cA::func_ov000_020bb250).
 - A halfword's last value kept in its first register -> `h -= 16`, not `h = (u16) (h - 16)`
   (Unk020ba33cA::func_ov000_020bb124, Unk020ba33cA::func_ov000_020bb250).
 - A halfword compared with many constants, in the register of a temporary that is made later -> the local holding it is
-  an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (UnkStruct_020b2408::func_ov000_020aff70).
+  an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (TileMapView::func_ov000_020aff70).
 - `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0` (func_0201df90).
 - A byte mask kept on a bit field (`and #255` early) -> cast it when read and adjust the sign right there, before any
   stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;` (UnkStruct_0218972c::func_v0).
@@ -745,7 +745,7 @@
   element type differs in registers from the `x * 2` form (func_ov054_02164a84).
 - An index that needs `i + 1` in one place and `i` in another, or `[1].field` beside `.field` -> the array starts at
   another offset: move the array in the struct until every use is a plain `a[i].field`
-  (UnkStruct_020b2408::func_ov000_020b6ecc).
+  (TileMapView::func_ov000_020b6ecc).
 - A load of a table entry moved out of the loop although the loop calls or stores -> the table is `const` in its
   declaration; the sine table is (UnkStruct_020d3018::DrawShadows).
 - A difference of two table words kept over a call in a register that is not the one of a local -> the tables are
@@ -754,7 +754,7 @@
 
 ## Calls, Parameters And Frames
 - A callback call that also loads r1 -> the pointer type has a second parameter (func_ov000_020ac288). When r1 is not
-  touched before the call, it is the first argument passed on (func_ov000_020b0678); a base address kept in r1 up to a
+  touched before the call, it is the first argument passed on (AdvanceMirrorTransition); a base address kept in r1 up to a
   call is the second argument (func_ov011_0212b2bc).
 - A pointer loaded, tested, and called without reloading its register -> the callback takes the first argument still in
   `r0`; give the function pointer its real parameter instead of `(void)`.
@@ -768,7 +768,7 @@
 - A parameter register that nothing reuses although registers are short -> the parameter is passed on to a later call,
   also through a member pointer (func_02015294, func_02015b38).
 - A second call with no load of its first argument -> it takes the result of the first call: a local (`r = f(0x1000, s);
-  t = r; u = f(r, w);`) (UnkStruct_020b2408::func_ov000_020ad690).
+  t = r; u = f(r, w);`) (TileMapView::RefreshScaledScroll).
 - Argument registers rotated at one call -> compare the call with what the callee stores each parameter into; the
   arguments may be in another order (UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch).
 - A call result tested and passed to the next call of a loop condition -> its own local, `while ((w = f(a, m, z)) != -1
@@ -811,7 +811,7 @@
   (func_ov010_02114e9c).
 - A table entry address formed first and the field loaded from it (`add r1, base, c, lsl #4; ldr [r1, #8]`) where the
   direct index folds the offset into the literal -> an inline that returns the entry's address, `f(c)->y`
-  (UnkStruct_020b2408::func_ov000_020b2408).
+  (TileMapView::UpdateScrollBounds).
 - A member's address at a small offset in each turn of a loop stepped in a pointer of its own -> the address from a
   static inline that takes the element (`&p->m`), `add r1, r8, #4` at each use (UnkStruct_020d2264::func_v15), or an
   element pointer used for that argument only (UnkStruct_021446e4::func_v15).
@@ -830,7 +830,7 @@
   (func_020207f4).
 - Two fields loaded last-first (`ldrsh [g, #6]` then `ldrsh [g, #4]`), both before the stores to two global arrays -> an
   inline that takes the values, `f(2, g->x, g->y)` with `a[i] = x; b[i] = y;` in it; direct `a[2] = g->x;` keeps each
-  load behind the store before it (UnkStruct_020b2408::func_ov000_020ad270).
+  load behind the store before it (TileMapView::RefreshBgScrollPositions).
 - Members loaded ahead of three stores to one register, the stores in reverse of the loads (one load of the base
   pointer, then all loads, then the stores) -> an inline that takes the three values and stores them
   (UnkStruct_021702c8::DrawQuadIfInRange, RotatedStrip::FlushAndDrawStrip,
@@ -937,7 +937,7 @@
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
   copy from `*q` (UnkStruct_0212fae0::Draw, KoopaJr::func_ov028_0213faac).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the
-  byte offset (`*(void **) ((u8 *) this + OFFSET) = 0;`) (UnkStruct_020b2408::func_ov000_020baa5c).
+  byte offset (`*(void **) ((u8 *) this + OFFSET) = 0;`) (TileMapView::func_ov000_020baa5c).
 - A vector from a call used as an argument once, its vtable stored again at once -> the call in the argument itself
   (KoopaJr::func_ov028_0213faac).
 - A copied vector's last store after the `adds`/`addne` of the next call's argument -> the absolute value of the other
@@ -1005,19 +1005,19 @@
 
 ## Statement Order
 - A zero set apart from other zeros (`mov r8, #0`, not `mov r8, rX`), or a store after a conditional -> that statement
-  belongs there: move it, it stays where written (func_ov000_020aa6e0, UnkStruct_020ee5b0::func_v6).
+  belongs there: move it, it stays where written (ProbeTileSpan, UnkStruct_020ee5b0::func_v6).
 - Many globals set from one table entry, the loads in rotated registers and the stores not in field order -> the
   statements in field order; the stores come out reordered (UnkStruct_020e67ec::func_v0).
 - Values around a conditional store in r5 to r7 while r1 to r3 look free -> the store that follows the condition is
   written before the `if` (UnkStruct_020e67ec::func_v0).
 - A conditional store placed late, after values made for the code that follows, and the next bit test after a spill ->
   the zero locals used further down are set after the `if` of the store, not before it
-  (UnkStruct_020a6c28::func_01fff290).
+  (TileContact::func_01fff290).
 - Compare of a value placed before a three-instruction sum where the sum should come first -> counters of the following
   loop that are zeroed several statements early are zeroed right before the loop instead
-  (UnkStruct_020a6c28::func_ov000_020a94c8).
+  (TileContact::func_ov000_020a94c8).
 - `a |= b` written as its own statement before a masked store of a member, then `z |= a & mask` after it -> the `orr`
-  gets the register after the one of the stored value (UnkStruct_020a6c28::func_ov000_020a94c8).
+  gets the register after the one of the stored value (TileContact::func_ov000_020a94c8).
 - A mask kept in r3 through a block although it is only shifted after it, with the zero of the block in r6 -> the masked
   and shifted value set in one statement between the other reads, before the conditional, its local declared first
   (UnkStruct_02184c9c::func_v0).

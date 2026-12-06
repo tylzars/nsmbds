@@ -46,13 +46,13 @@ s32 TogeMetBody::TryInitOnCreate() {
     mUnk_384.mUnk_08 = data_ov068_0217900c[v7];
     mUnk_378.mUnk_04 = 0x10;
     mUnk_378.mUnk_08 = 0x10;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
     u8 v1 = mUnk_7bd;
     mUnk_4a4.func_ov010_02105640_inline(mUnk_5c.x + data_ov068_0217904c[v1], mUnk_5c.y + data_ov068_0217905c[v1],
                                         mUnk_5c.z);
-    mUnk_1d0.mUnk_18 = &mUnk_4a4;
+    mUnk_1d0.mPosition = &mUnk_4a4;
     mUnk_1d0.func_ov000_020a9030(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
-    mUnk_9c.mUnk_04 = mUnk_1d0.mUnk_8c;
+    mUnk_9c.mUnk_04 = mUnk_1d0.mSlopeAngle;
     if (mUnk_7bc == 0) {
         mUnk_9c.mUnk_04 = -mUnk_9c.mUnk_04;
     }
@@ -118,7 +118,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1 && mUnk_b4 != 0) {
         UnkStruct_02039208 v2;
-        s32 v3 = (u16) mUnk_1d0.mUnk_8c >> 4;
+        s32 v3 = (u16) mUnk_1d0.mSlopeAngle >> 4;
         mUnk_cc.x = (((s64) mUnk_b4 * data_02080304[v3 * 2 + 1] + 0x800) >> 12);
         mUnk_cc.y = (((s64) mUnk_b4 * data_02080304[v3 * 2] + 0x800) >> 12);
         mUnk_cc.z = 0;

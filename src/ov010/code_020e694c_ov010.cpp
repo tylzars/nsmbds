@@ -29,7 +29,7 @@ extern "C" const s32 gFirstKindVelocityXs[2] = {0x2000, -0x2000};
 extern "C" const s32 gFirstKindVelocityYLimits[2] = {-0x1200, 0x1200};
 extern "C" const s32 gFirstKindVelocityXPerCall[2] = {0x100, -0x100};
 extern "C" const s32 gFirstKindVelocityXStages[2] = {1, 0};
-UnkStruct_020a6c28 gModelProjectileContact;
+TileContact gModelProjectileContact;
 extern "C" const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
 extern "C" const Unk0200ace4 gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
 extern "C" const Unk020a47a0 data_ov010_02121da0 = {0x4000, 0x7000, 0x4000, 0xd000, 4,

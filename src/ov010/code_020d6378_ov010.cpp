@@ -25,16 +25,16 @@ s32 UnkStruct_02124b98::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     if (v1 & 0x800000) {
         if (data_ov000_020cacd4[0] == 0) {
-            data_ov000_020cad40->func_ov000_020b5d7c(v1, mUnk_2be);
+            data_ov000_020cad40->StartPathScroll(v1, mUnk_2be);
         }
         return 1;
     }
     if (data_02085a1c != 0) {
         if (v1 & 0xff000000) {
-            data_ov000_020cad40->func_ov000_020b5d7c(v1, mUnk_2be);
+            data_ov000_020cad40->StartPathScroll(v1, mUnk_2be);
         }
     } else if (!(v1 & 0xff000000)) {
-        data_ov000_020cad40->func_ov000_020b5d7c(v1, mUnk_2be);
+        data_ov000_020cad40->StartPathScroll(v1, mUnk_2be);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

@@ -188,7 +188,7 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217bcdc() {
 
 BOOL UnkStruct_0217c6b8::func_ov077_0217b7c8() {
     if (mCurrentFuncStep == 0) {
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov077_0217c48c, &data_ov077_0217c48c, &data_ov077_0217c460, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov077_0217c48c, &data_ov077_0217c48c, &data_ov077_0217c460, 0);
         mUnk_17b8 = 0x40;
         mUnk_1350.x = mUnk_5c.x;
         mUnk_1350.y = mUnk_5c.y;
@@ -532,11 +532,11 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217b078() {
 BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
     if (mCurrentFuncStep == 0) {
         mUnk_1d0.func_ov000_020a9030(0, mUnk_2bd);
-        mUnk_9c.mUnk_08 = mUnk_1d0.mUnk_8c;
-        ((UnkStruct_020a6c28 *) &mUnk_5c0)
-            ->func_ov000_020ab010(this, &data_ov077_0217c48c, &data_ov077_0217c48c, &data_ov077_0217c48c, 0);
-        ((UnkStruct_020a6c28 *) &mUnk_5c0)->func_ov000_020a9030(0, mUnk_2bd);
-        mUnk_5c0.mUnk_18 = &mUnk_678;
+        mUnk_9c.mUnk_08 = mUnk_1d0.mSlopeAngle;
+        ((TileContact *) &mUnk_5c0)
+            ->SetBoundsFromObject(this, &data_ov077_0217c48c, &data_ov077_0217c48c, &data_ov077_0217c48c, 0);
+        ((TileContact *) &mUnk_5c0)->func_ov000_020a9030(0, mUnk_2bd);
+        mUnk_5c0.mPosition = &mUnk_678;
         u8 v1 = mUnk_2bd * 2;
         s32 v2 = mUnk_5c.x - data_ov077_0217c690[v1].mUnk_00;
         s32 v3 = mUnk_5c.y - data_ov077_0217c690[v1].mUnk_04;
@@ -595,7 +595,7 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
         mUnk_678.y = mUnk_688[mUnk_c8c].mUnk_08;
         mUnk_5c.x = mUnk_688[mUnk_c8d].mUnk_04;
         mUnk_5c.y = mUnk_688[mUnk_c8d].mUnk_08;
-        mUnk_17ba = mUnk_1d0.mUnk_8c;
+        mUnk_17ba = mUnk_1d0.mSlopeAngle;
         mUnk_1295 = 8;
         if (mUnk_2bd != 0) {
             mUnk_1295 = -8;
@@ -672,7 +672,7 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
         switch (mUnk_17b6) {
             case 0: {
                 UnkStruct_02039208 v6;
-                u16 v5 = mUnk_5c0.mUnk_8c;
+                u16 v5 = mUnk_5c0.mSlopeAngle;
                 v6.x = MUL_FIXED12_ROUNDED(mUnk_b4, data_02080304[(v5 >> 4) * 2 + 1]);
                 v6.y = MUL_FIXED12_ROUNDED(mUnk_b4, data_02080304[(v5 >> 4) * 2]);
                 v6.z = 0;
@@ -796,7 +796,7 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
                 break;
             case 6: {
                 UnkStruct_02039208 v6;
-                u16 v5 = mUnk_5c0.mUnk_8c;
+                u16 v5 = mUnk_5c0.mSlopeAngle;
                 v6.x = MUL_FIXED12_ROUNDED(mUnk_17a8, data_02080304[(v5 >> 4) * 2 + 1]);
                 v6.y = MUL_FIXED12_ROUNDED(mUnk_17a8, data_02080304[(v5 >> 4) * 2]);
                 v6.z = 0;

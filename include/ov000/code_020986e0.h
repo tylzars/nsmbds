@@ -101,7 +101,7 @@ public:
     virtual void ProcessExecuteResult(s32 a);
 
     /* 120 */ UnkStruct_020a4820 mUnk_120;
-    /* 1d0 */ UnkStruct_020a6c28 mUnk_1d0;
+    /* 1d0 */ TileContact mUnk_1d0;
     /* 288 */ UnkStruct_0201d9b8 mUnk_288;
     /* 2bc */ u8 mUnk_2bc;
     /* 2bd */ u8 mUnk_2bd;
@@ -353,7 +353,7 @@ struct Unk0209dab8C {
     /* 128 */ u16 mUnk_128;
 };
 
-class UnkStruct_020b2408;
+class TileMapView;
 BOOL AddTransientForSlotToPool(s8 a, UnkStruct_02039208 *b, s8 c);
 
 void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
@@ -366,7 +366,7 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c);
 void func_ov000_0209e038(void);
 
 extern s32 data_02085a84;
-extern UnkStruct_020b2408 *data_ov000_020cad40;
+extern TileMapView *data_ov000_020cad40;
 extern Unk0209dab8B data_ov000_020ca32c[];
 
 struct Unk0209b7e8A {

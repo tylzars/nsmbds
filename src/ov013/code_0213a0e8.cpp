@@ -342,8 +342,8 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 break;
             case 8:
                 if (mCameraGoalX == data_ov000_020cae1c[0]) {
-                    data_ov000_020cad40->func_ov000_020acf50((s16) (mCameraGoalX >> 12), 1);
-                    data_ov000_020cad40->func_ov000_020acf50((s16) ((mCameraGoalX >> 12) + 0x100), 0);
+                    data_ov000_020cad40->StoreScrollLimit((s16) (mCameraGoalX >> 12), 1);
+                    data_ov000_020cad40->StoreScrollLimit((s16) ((mCameraGoalX >> 12) + 0x100), 0);
                     data_ov000_020cac80 = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mStep = 10;

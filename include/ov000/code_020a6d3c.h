@@ -3,9 +3,9 @@
 #include "types.h"
 
 class UnkStruct_020a0edc;
-class UnkStruct_020a6c28;
+class TileContact;
 
-class UnkStruct_020b2408;
+class TileMapView;
 #include "code_01ffe8e0.h"
 
 struct Unk020c70a0 {
@@ -52,10 +52,10 @@ BOOL func_ov000_020a7684(u32 a, s32 b);
 BOOL func_ov000_020a76d4(s32 a, s32 b);
 void func_ov000_020a76e8();
 u32 func_ov000_020a7ff8(s16 a);
-void func_ov000_020a8154(UnkStruct_020a6c28 *a, u16 b, u16 c);
-void func_ov000_020a8170(UnkStruct_020a6c28 *a, s32 b, s32 c);
+void func_ov000_020a8154(TileContact *a, u16 b, u16 c);
+void func_ov000_020a8170(TileContact *a, s32 b, s32 c);
 
-class UnkStruct_020b2408;
+class TileMapView;
 u32 func_0202040c(s32 a);
 
 extern const Unk020c29d8 data_ov000_020c29d8[19];

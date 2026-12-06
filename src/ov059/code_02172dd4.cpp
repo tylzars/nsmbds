@@ -60,10 +60,10 @@ void UnkStruct_0217472c::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL UnkStruct_0217472c::func_ov059_02173568() {
-    UnkStruct_020a6c28 *v1 = mUnk_42c.mUnk_0c[0];
+    TileContact *v1 = mUnk_42c.mUnk_0c[0];
     while (v1 != 0) {
         s32 v5;
-        UnkStruct_020986e0 *v3 = v1->mUnk_04;
+        UnkStruct_020986e0 *v3 = v1->mOwner;
         if (v3 != 0 && func_ov059_02173568_inline(v3)) {
             s8 v4 = v1->mUnk_8e;
             if ((u32) v4 < 2) {

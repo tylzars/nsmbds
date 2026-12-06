@@ -110,7 +110,7 @@ s32 SegmentChain::TryCreateModelsOrLocateTex() {
 
 BOOL SegmentChain::TryFindCarried() {
     s32 horizontalLimit;
-    UnkStruct_020a6c28 *boundsEntry;
+    TileContact *boundsEntry;
     BOOL kindMatches;
     s8 slot;
     s32 ownerX;
@@ -122,7 +122,7 @@ BOOL SegmentChain::TryFindCarried() {
     }
     boundsEntry = mBounds.mUnk_0c[0];
     for (; boundsEntry != 0; boundsEntry = boundsEntry->mUnk_28[0]) {
-        owner = boundsEntry->mUnk_04;
+        owner = boundsEntry->mOwner;
         if (owner != 0) {
             kindMatches = func_ov010_020f8200_inline(owner);
             if (kindMatches != 0) {

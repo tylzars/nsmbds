@@ -4,10 +4,10 @@
 #include "ov000/unk_types.h"
 #include "main/code_020030d8.h"
 
-struct Unk020c090cA;
+struct SubScreenPanel;
 
 typedef void (UnkStruct_020bdc78::*Unk020bd6b4Fn)(s32);
-typedef void (Unk020c090cA::*Unk020be378Fn)();
+typedef void (SubScreenPanel::*Unk020be378Fn)();
 
 class UnkStruct_020bdcc8 {
 public:

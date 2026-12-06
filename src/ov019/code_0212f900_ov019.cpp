@@ -173,8 +173,8 @@ void Unk02136f18::func_ov019_02136f58(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d
     mUnk_14 = d;
     mUnk_18 = e;
     mUnk_1d = 0;
-    data_ov000_020cad40->func_ov000_020acf50((s16) (mUnk_04 >> 12), 1);
-    data_ov000_020cad40->func_ov000_020acf50((s16) ((mUnk_04 + data_ov000_020cada4[f]) >> 12), 0);
+    data_ov000_020cad40->StoreScrollLimit((s16) (mUnk_04 >> 12), 1);
+    data_ov000_020cad40->StoreScrollLimit((s16) ((mUnk_04 + data_ov000_020cada4[f]) >> 12), 0);
 }
 
 void Unk02136f18::func_ov019_02136f38(s32 a) {
@@ -248,8 +248,8 @@ BOOL Unk02136f18::func_ov019_02136d7c() {
         }
     }
     mUnk_04 += mUnk_10 + mUnk_00->mUnk_cc.x;
-    data_ov000_020cad40->func_ov000_020acf50((s16) (mUnk_04 >> 12), 1);
-    data_ov000_020cad40->func_ov000_020acf50((s16) ((mUnk_04 + data_ov000_020cada4[mUnk_1c]) >> 12), 0);
+    data_ov000_020cad40->StoreScrollLimit((s16) (mUnk_04 >> 12), 1);
+    data_ov000_020cad40->StoreScrollLimit((s16) ((mUnk_04 + data_ov000_020cada4[mUnk_1c]) >> 12), 0);
     return mUnk_1d;
 }
 
@@ -823,7 +823,7 @@ s32 UnkStruct_0213746c::TryInitOnCreate() {
     mUnk_84c.mUnk_08 = 0;
     mUnk_74c = 0;
     func_ov019_0213651c(func_ov019_02133008_inline2());
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov019_02137170, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov019_02137170, 0, 0, 0);
     mUnk_7f0.mUnk_04 = 0x12000;
     mUnk_7f0.mUnk_08 = 0x6000;
     mUnk_7d0.mUnk_00 = mUnk_7fc.x - mUnk_7f0.mUnk_04;
@@ -924,7 +924,7 @@ void UnkStruct_0213746c::func_ov019_021346ac() {
         }
         StartSoundId(0x1be, &mUnk_5c);
     }
-    if ((mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+    if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
         return;
     }
     if (mUnk_cc.x > 0) {
@@ -2219,7 +2219,7 @@ void func_ov019_02130500(UnkStruct_0213746c *a, SlotPlayer *b) {
         if (((UnkStruct_020986e0 *) b)->mUnk_340 == 5) {
             return;
         }
-        if ((b->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+        if ((b->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
             return;
         }
         ((Bombhei *) b)->ResetStateValueAndStartExplode();
@@ -2393,7 +2393,7 @@ void func_ov019_0212fd4c(UnkStruct_0213746c *a, SlotPlayer *b) {
         if (((UnkStruct_020986e0 *) b)->mUnk_340 == 5) {
             return;
         }
-        if ((b->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+        if ((b->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
             return;
         }
         ((Bombhei *) b)->ResetStateValueAndStartExplode();

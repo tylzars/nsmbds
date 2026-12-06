@@ -432,7 +432,7 @@ BOOL Pukupuku::func_ov025_0213ddf0() {
         mUnk_d3a = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_d3a == 0) {
-            u16 v1 = mUnk_1d0.mUnk_8c;
+            u16 v1 = mUnk_1d0.mSlopeAngle;
             mUnk_cc.x = MUL_FIXED12_ROUNDED(mUnk_4e8, data_02080304[(v1 >> 4) * 2 + 1]);
             mUnk_cc.y = MUL_FIXED12_ROUNDED(mUnk_4e8, data_02080304[(v1 >> 4) * 2]);
             mUnk_cc.z = 0;
@@ -695,9 +695,9 @@ s32 Pukupuku::TryInitOnCreate() {
         mUnk_4a0.mUnk_08 = -0x8000;
         mUnk_4ac.mUnk_04 = 0;
         mUnk_4ac.mUnk_08 = 0;
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
         mUnk_1d0.func_ov000_020a9030(data_ov025_021413f0[mUnk_d1c], mUnk_2bd);
-        mUnk_9c.mUnk_04 = mUnk_1d0.mUnk_8c;
+        mUnk_9c.mUnk_04 = mUnk_1d0.mSlopeAngle;
         SetCurrentFunc(&data_ov025_02141e4c);
     } else if (mUnk_d14 == 1) {
         mUnk_d3c = 1;

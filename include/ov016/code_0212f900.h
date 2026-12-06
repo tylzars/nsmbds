@@ -10,7 +10,7 @@
 #include "ov010/code_020cd7e0.h"
 
 class SlotPlayer;
-class UnkStruct_020b2408;
+class TileMapView;
 
 class UnkStruct_02133a9c;
 

@@ -188,7 +188,7 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
     }
     mUnk_120.func_ov000_020a46bc();
     mUnk_534.func_ov000_020a46bc();
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov081_0217b638, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov081_0217b638, 0, 0, 0);
     mNodeOffsetPosition.x = mUnk_5c.x;
     mNodeOffsetPosition.y = mUnk_5c.y;
     mNodeOffsetPosition.z = mUnk_5c.z;

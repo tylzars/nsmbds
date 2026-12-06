@@ -119,7 +119,7 @@ void AdvanceEdgeZoom(void) {
                 gZoomDecreasePerCall = 0;
             } else {
                 gZoomIncreasePerCall = 0;
-                gZoomYOffset = data_ov000_020cad40->func_ov000_020ae50c(gZoomYOffset, 0x100);
+                gZoomYOffset = data_ov000_020cad40->ApproachZero(gZoomYOffset, 0x100);
                 zoom -= gZoomDecreasePerCall >> 12;
                 if (zoom < 0x1000) {
                     zoom = 0x1000;
@@ -148,7 +148,7 @@ void AdvanceZoomToNormal(void) {
         gZoomState = 1;
         return;
     }
-    yOffset = data_ov000_020cad40->func_ov000_020ae50c(data_ov000_020cacfc, 0x800);
+    yOffset = data_ov000_020cad40->ApproachZero(data_ov000_020cacfc, 0x800);
     data_ov000_020cacfc = yOffset;
     zoom = data_ov000_020cadb4[0] - 16;
     if (zoom < 0x1000) {

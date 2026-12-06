@@ -181,7 +181,7 @@ s32 UnkStruct_02184dcc::TryInitOnCreate() {
             mUnk_dc.y = 0;
             mUnk_dc.z = 0;
         }
-        mUnk_1d0.func_ov000_020ab010(this, 0, 0, &data_ov090_02184bd0, 0);
+        mUnk_1d0.SetBoundsFromObject(this, 0, 0, &data_ov090_02184bd0, 0);
         SetCurrentFunc(&gDefaultFuncEntryOv090);
         mUnk_3b4 = 1;
         return TRUE;

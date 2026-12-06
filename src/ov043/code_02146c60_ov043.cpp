@@ -135,7 +135,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
     mUnk_9d0.z = 0x1000;
     mUnk_9e0 = 0;
     *mUnk_8bc.mUnk_14 = mUnk_9e0;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov043_021489d0, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov043_021489d0, 0, 0, 0);
     for (s32 i = 0; i < 7; i++) {
         mUnk_9e4[i].x = mUnk_9b4.x;
         mUnk_9e4[i].y = mUnk_9b4.y;
@@ -195,8 +195,8 @@ BOOL UnkStruct_02148b1c::func_ov043_02147684(s32 a) {
         s32 v2[3];
         func_0201eef8(0, v2);
         s32 v3 = v2[0] + v2[2];
-        data_ov000_020cad40->func_ov000_020acf50((v2[0] << 4) >> 16, 1);
-        data_ov000_020cad40->func_ov000_020acf50((v3 << 4) >> 16, 0);
+        data_ov000_020cad40->StoreScrollLimit((v2[0] << 4) >> 16, 1);
+        data_ov000_020cad40->StoreScrollLimit((v3 << 4) >> 16, 0);
         ResetFollowXAndHoldTimer();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -451,7 +451,7 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
             if (v5 <= 160) {
                 v4->mUnk_77c = v4->mUnk_77c | 0x80;
                 v4->mUnk_b4 = 0;
-                if ((v4->mUnk_1d0.mUnk_7c & 8000) != 0) {
+                if ((v4->mUnk_1d0.mContactFlags & 8000) != 0) {
                     v4->mUnk_784 = v4->mUnk_784 | 1;
                     v4->func_ov010_0211f34c(1);
                     data_ov000_020ca880 = data_ov000_020ca880 | 1;
@@ -461,8 +461,8 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
                     s32 v6[4];
                     func_0201eef8(0, v6);
                     s32 v7 = v6[0] + v6[2];
-                    data_ov000_020cad40->func_ov000_020acf50((v6[0] << 4) >> 16, 1);
-                    data_ov000_020cad40->func_ov000_020acf50((v7 << 4) >> 16, 0);
+                    data_ov000_020cad40->StoreScrollLimit((v6[0] << 4) >> 16, 1);
+                    data_ov000_020cad40->StoreScrollLimit((v7 << 4) >> 16, 0);
                     mUnk_ac2 = 1;
                 }
             }

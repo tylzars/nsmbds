@@ -227,7 +227,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215cbd0() {
 
 BOOL UnkStruct_0216e058::func_ov054_0215cb1c(s32 a) {
     if (mUnk_644 == 2) {
-        data_ov000_020cad40->func_ov000_020af844(mUnk_630.mUnk_04, mUnk_630.mUnk_08);
+        data_ov000_020cad40->MarkTileChanged(mUnk_630.mUnk_04, mUnk_630.mUnk_08);
     }
     if (func_ov054_0215c934(a) == 0) {
         return 0;
@@ -283,10 +283,10 @@ BOOL UnkStruct_0216e058::func_ov054_0215c934(s32 a) {
 }
 
 s32 UnkStruct_0216e058::func_ov054_0215c824() {
-    static UnkStruct_020a6c28 v1;
+    static TileContact v1;
     Vec3 v2 = data_ov054_0216c198;
     for (s32 v3 = 0; v3 < 2; v3++) {
-        v1.func_ov000_020ab010(this, 0, 0, (Unk0216c014 *) &v2, 0);
+        v1.SetBoundsFromObject(this, 0, 0, (Unk0216c014 *) &v2, 0);
         u32 v4 = -0x1000;
         if (v1.func_01ffe778(&v4, 0) != 0) {
             return 0;
@@ -303,7 +303,7 @@ s32 UnkStruct_0216e058::func_ov054_0215c824() {
 s32 UnkStruct_0216e058::TryInitOnCreate() {
     mUnk_630.mUnk_04 = mUnk_5c.x >> 12;
     mUnk_630.mUnk_08 = -(mUnk_5c.y >> 12);
-    if (data_ov000_020cad40->func_ov000_020af790(mUnk_630.mUnk_04, mUnk_630.mUnk_08) != 0) {
+    if (data_ov000_020cad40->IsTileChanged(mUnk_630.mUnk_04, mUnk_630.mUnk_08) != 0) {
         return 0;
     }
     if (func_v13(0x80, data_0208b720) == 0) {
@@ -342,7 +342,7 @@ s32 UnkStruct_0216e058::TryInitOnCreate() {
     mUnk_605 = 0;
     mUnk_647 = 0;
     func_ov054_0215c3f4();
-    mUnk_654.func_ov000_020ab010(this, &data_ov054_0216c174, &data_ov054_0216c180, &data_ov054_0216c18c, 0);
+    mUnk_654.SetBoundsFromObject(this, &data_ov054_0216c174, &data_ov054_0216c180, &data_ov054_0216c18c, 0);
     mUnk_606 = 0;
     mUnk_64c = 0;
     u32 v2 = (mUnk_08 >> 20) & 0xf;

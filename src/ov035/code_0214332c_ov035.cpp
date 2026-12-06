@@ -184,7 +184,7 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     StartSoundId(0x96, &mUnk_5c);
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov035_02143a38, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
     mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
     mUnk_120.func_ov000_020a47a0(this, &data_ov035_02143a48, 0);
     mUnk_120.func_ov000_020a46bc();

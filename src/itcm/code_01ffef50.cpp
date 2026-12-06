@@ -10,7 +10,7 @@
 #include "ov000/code_020b2408.h"
 #include "code_01ffef50.h"
 
-u32 UnkStruct_020a6c28::func_01fff86c(const Unk0216c014 *b, u32 c) {
+u32 TileContact::func_01fff86c(const Unk0216c014 *b, u32 c) {
     u32 d;
     Unk01ffeff4D e;
 
@@ -25,7 +25,7 @@ u32 UnkStruct_020a6c28::func_01fff86c(const Unk0216c014 *b, u32 c) {
     return d;
 }
 
-u32 UnkStruct_020a6c28::func_01fff700(const Unk0216c014 *b, u32 c) {
+u32 TileContact::func_01fff700(const Unk0216c014 *b, u32 c) {
     u32 h;
     s32 d;
     s32 e;
@@ -72,7 +72,7 @@ u32 UnkStruct_020a6c28::func_01fff700(const Unk0216c014 *b, u32 c) {
     return h;
 }
 
-u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
+u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
     s32 f;
     s32 g;
     s32 v;
@@ -91,7 +91,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     s32 r;
     s32 a;
 
-    e = mUnk_18;
+    e = mPosition;
     f = e->y;
     g = -(f + c);
     h = (e->x + b) >> 12;
@@ -118,7 +118,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     UnkStruct_02039208 u(m + 0x8000, n - 0x8000, 0);
     if (j >= 0x28 && j < 0x2b) {
         if (d & 0x200000) {
-            data_ov000_020cad40->func_ov000_020ae638(j, h, i);
+            data_ov000_020cad40->QueueTileWriteWithTimer(j, h, i);
         }
     } else if (j & 0x20000) {
         if (d & 0x100000) {
@@ -178,8 +178,8 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
                     if (-r > l) {
                         v = 0;
                     }
-                } else if (mUnk_04 != 0) {
-                    if (-mUnk_04->mUnk_6c.y > l) {
+                } else if (mOwner != 0) {
+                    if (-mOwner->mUnk_6c.y > l) {
                         v = 0;
                     }
                 }
@@ -205,7 +205,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
                             b = 0;
                         }
                     }
-                    mUnk_18->y = -(c + b);
+                    mPosition->y = -(c + b);
                 }
                 k |= 0x100;
             }
@@ -214,7 +214,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     return k;
 }
 
-u32 UnkStruct_020a6c28::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
+u32 TileContact::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
     UnkStruct_02039208 *f;
     s32 g;
     u16 h;
@@ -226,7 +226,7 @@ u32 UnkStruct_020a6c28::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
     s32 n;
     s32 s;
 
-    f = mUnk_18;
+    f = mPosition;
     g = -(f->y + c);
     i = (f->x + b) >> 12;
     h = g >> 12;

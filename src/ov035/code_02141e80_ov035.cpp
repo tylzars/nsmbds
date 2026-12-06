@@ -110,7 +110,7 @@ s32 BombMenbo::TryInitOnCreate() {
     mUnk_8c.x = 0;
     mUnk_8c.y = 0x8000;
     mUnk_8c.z = 0;
-    mUnk_1d0.func_ov000_020ab010(this, 0, 0, &data_ov035_02143a10, 0);
+    mUnk_1d0.SetBoundsFromObject(this, 0, 0, &data_ov035_02143a10, 0);
     mUnk_34c = 0x6f;
     mUnk_4b4 = 0;
     if ((mUnk_08 & 1) != 0) {

@@ -171,7 +171,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
         data_ov000_020caeb8[v8].z = v12;
         data_ov000_020caed8[v8].z = v9;
     }
-    data_ov000_020cad40 = (UnkStruct_020b2408 *) func_02013188(0x12f, this, 0, 0);
+    data_ov000_020cad40 = (TileMapView *) func_02013188(0x12f, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v13 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
@@ -232,7 +232,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
             v25++;
         } while (v25 < 2);
     }
-    data_ov000_020cad40->func_ov000_020ad06c();
+    data_ov000_020cad40->ApplyRectsAndRefreshSlots();
     func_ov010_020f9a38();
     ResetToonTable();
     s32 v26;

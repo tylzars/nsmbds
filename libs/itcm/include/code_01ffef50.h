@@ -14,8 +14,8 @@ typedef struct Unk020c26ac {
 } Unk020c26ac;
 
 extern const Unk020c26ac data_ov000_020c26ac[8][2];
-class UnkStruct_020b2408;
-extern UnkStruct_020b2408 *data_ov000_020cad40;
+class TileMapView;
+extern TileMapView *data_ov000_020cad40;
 
 #ifdef __cplusplus
 }

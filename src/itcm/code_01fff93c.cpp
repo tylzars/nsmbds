@@ -28,7 +28,7 @@ static inline void func_01fff93c_inlineB(u8 *a, const Unk020cac04 *p) {
     f(t);
 }
 
-u32 UnkStruct_020b2408::func_01fffe10(Unk01fffe10B *b) {
+u32 TileMapView::func_01fffe10(Unk01fffe10B *b) {
     s32 c;
     s32 d;
     s32 e;
@@ -45,7 +45,7 @@ u32 UnkStruct_020b2408::func_01fffe10(Unk01fffe10B *b) {
     if (d < b->mUnk_10 || d >= b->mUnk_12 || b->mUnk_16 < b->mUnk_0c || b->mUnk_16 >= b->mUnk_0e) {
         return 1;
     }
-    e = func_ov000_020b30e8(d, b->mUnk_16);
+    e = GetAttributePageIndex(d, b->mUnk_16);
     b->mUnk_1c = e;
     if (e == 1) {
         return 1;
@@ -76,7 +76,7 @@ u32 UnkStruct_020b2408::func_01fffe10(Unk01fffe10B *b) {
     return (data_ov000_020c8884[k] & data_ov000_020c77f8[b->mUnk_14 & 15]) != 0;
 }
 
-void UnkStruct_020b2408::func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32 f) {
+void TileMapView::func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32 f) {
     while (func_01fffe10(b) == 0) {
         b->mUnk_14 += c;
         b->mUnk_16 += e;
@@ -90,7 +90,7 @@ void UnkStruct_020b2408::func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32
     } while (func_01fffe10(b) == 1);
 }
 
-void UnkStruct_020b2408::StopOrResetDmaChannels() {
+void TileMapView::StopOrResetDmaChannels() {
     u16 a;
 
     a = gCurrentSlot;
@@ -117,20 +117,20 @@ void UnkStruct_020b2408::StopOrResetDmaChannels() {
     }
 }
 
-u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
+u32 TileContact::func_01fff93c(u32 b) {
     u32 c;
     u32 e;
     s32 d;
     u32 f;
     u32 g;
 
-    mUnk_9b = mUnk_9a;
-    mUnk_9a = 0x10;
+    mUnk_9b = mBestTileRank;
+    mBestTileRank = 0x10;
     c = 0;
-    mUnk_98 = 0;
+    mBestTileValue = 0;
     mUnk_b0 &= ~1;
     d = 0;
-    mUnk_8c = 0;
+    mSlopeAngle = 0;
     mUnk_34[0] = NULL;
     mUnk_84 = 0;
     mUnk_ac &= ~1;
@@ -154,7 +154,7 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
             mUnk_88 = 0;
         } else if (mUnk_1c->y > 0) {
             e |= 0x40000000;
-            mUnk_88 = (0x10000 - mUnk_18->y) & 0xffff;
+            mUnk_88 = (0x10000 - mPosition->y) & 0xffff;
             d = 1;
         }
         if (mUnk_80 & 0x80) {
@@ -167,7 +167,7 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
             }
         }
         if (!(c & 0x08000300)) {
-            mUnk_a9 = 10;
+            mSlopeIndex = 10;
             mUnk_b2 = 2;
             d &= ~2;
             switch (mUnk_08->mUnk_00 & 1) {
@@ -203,14 +203,14 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
             mUnk_80 &= ~0x80;
         }
     }
-    mUnk_7c &= 0xe7ffe0bf;
+    mContactFlags &= 0xe7ffe0bf;
     mUnk_80 &= 0xe7ffe0bf;
     c &= 0x3fffff7f;
     if (d != 0) {
         mUnk_80 |= c;
         c = 0;
     } else {
-        mUnk_7c |= c;
+        mContactFlags |= c;
     }
     mUnk_b3 = 0;
     if (mUnk_1c->x < 0) {
@@ -219,6 +219,6 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
     mUnk_54.x = 0;
     mUnk_54.y = 0;
     mUnk_54.z = 0;
-    func_01fff93c_inlineB((u8 *) this, (const Unk020cac04 *) &data_ov000_020cab5c[mUnk_9a]);
+    func_01fff93c_inlineB((u8 *) this, (const Unk020cac04 *) &data_ov000_020cab5c[mBestTileRank]);
     return c;
 }

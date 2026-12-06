@@ -205,7 +205,7 @@ BOOL Donketu::func_ov036_02142fb8() {
 }
 
 BOOL Donketu::func_ov036_02142f74() {
-    if ((func_ov000_020a069c(0, 0)->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+    if ((func_ov000_020a069c(0, 0)->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
         if (func_ov000_02099250(mUnk_4dc, 0x1f000) != 0) {
             return TRUE;
         }
@@ -614,7 +614,7 @@ s32 Donketu::TryInitOnCreate() {
     mUnk_120.mUnk_14.mUnk_04 = mUnk_4c0;
     mUnk_120.mUnk_14.mUnk_08 = mUnk_4c4;
     mUnk_120.mUnk_14.mUnk_0c = mUnk_4c8;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov036_02143578, 0, &data_ov036_02143584, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov036_02143578, 0, &data_ov036_02143584, 0);
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0x10000;
     mUnk_4ac.mUnk_04 = 0;

@@ -420,7 +420,7 @@ s32 Hanabi::TryInitOnCreate() {
     mUnk_34c = 0x6f;
     mUnk_120.func_ov000_020a47a0(this, &data_ov026_0213d7a0, 0);
     mUnk_120.func_ov000_020a46bc();
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov026_0213d788, 0, &data_ov026_0213d794, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov026_0213d788, 0, &data_ov026_0213d794, 0);
     mUnk_4dc = 0;
     mUnk_4e0 = 0;
     mUnk_4e4 = 0;

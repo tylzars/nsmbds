@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_020a6c28;
+class TileContact;
 
 class UnkStruct_020986e0;
 
@@ -46,7 +46,7 @@ struct Unk020abcfc {
     /* 00 */ UnkStruct_020986e0 *mUnk_00;
     /* 04 */ Unk020abcfc *mUnk_04;
     /* 08 */ Unk020abcfc *mUnk_08;
-    /* 0c */ UnkStruct_020a6c28 *mUnk_0c[3];
+    /* 0c */ TileContact *mUnk_0c[3];
     /* 18 */ void *mUnk_18;
     /* 1c */ Unk020abcfcFn mUnk_1c;
     /* 20 */ Unk020abcfcFn mUnk_20;

@@ -280,7 +280,7 @@ s32 UnkStruct_0217babc::TryInitOnCreate() {
     mUnk_8c.y = 0x10000;
     mUnk_8c.z = 0;
     mUnk_34c = 0x6f;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov082_0217b8d8, &data_ov082_0217b8cc, &data_ov082_0217b8e4, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov082_0217b8d8, &data_ov082_0217b8cc, &data_ov082_0217b8e4, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov082_0217b8f0, 0);
     mUnk_120.func_ov000_020a46bc();
     SetCurrentFunc(func_ov082_0217b5fc_inline3());

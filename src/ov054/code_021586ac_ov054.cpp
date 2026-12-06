@@ -71,7 +71,7 @@ void UnkStruct_0216d9f4::func_ov054_0215914c() {
     UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y - 0x8000, 0);
     func_ov000_0209e49c(&v1, data_ov054_0216c120[mUnk_4ac], mUnk_4bc, mUnk_4ba << 18, 0, 0);
     if (mUnk_4ac == 3) {
-        data_ov000_020cad40->func_ov000_020af844(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08);
+        data_ov000_020cad40->MarkTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08);
     }
 }
 
@@ -326,7 +326,7 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     }
     mUnk_49c.mUnk_04 = mUnk_5c.x >> 12;
     mUnk_49c.mUnk_08 = -(mUnk_5c.y >> 12);
-    if (data_ov000_020cad40->func_ov000_020af790(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08) != 0) {
+    if (data_ov000_020cad40->IsTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08) != 0) {
         mUnk_4b8 = 1;
         mUnk_418 = 1;
         mUnk_36c.mUnk_04 = 0x1a0;

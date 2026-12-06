@@ -726,7 +726,7 @@ public:
     /* 5fc */ s32 mUnk_5fc;
     /* 600 */ s32 mChildId;
     /* 604 */ s32 mHoldTimer;
-    /* 608 */ UnkStruct_020a6c28 mUnk_608;
+    /* 608 */ TileContact mUnk_608;
     /* 6c0 */ Unk020abcfc mUnk_6c0;
 };
 
@@ -793,7 +793,7 @@ public:
     /* 64a */ u8 pad_64a[2];
     /* 64c */ s32 mUnk_64c;
     /* 650 */ s32 mUnk_650;
-    /* 654 */ UnkStruct_020a6c28 mUnk_654;
+    /* 654 */ TileContact mUnk_654;
     /* 70c */ Unk020abcfc mUnk_70c;
 };
 

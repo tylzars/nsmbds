@@ -420,7 +420,7 @@ s32 Gamaguchi::TryInitOnCreate() {
     mScale.x = 0x1800;
     mScale.y = 0x1800;
     mScale.z = 0x1800;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov080_0217d344, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_4a0.mUnk_04 = 0;

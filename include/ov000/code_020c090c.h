@@ -20,7 +20,7 @@ struct Unk020c090cC {
     /* 0f */ u8 mUnk_0f;
 };
 
-struct Unk020c090cA {
+struct SubScreenPanel {
     void func_ov000_020bdcec();
     void func_ov000_020bde28();
     void CycleSubBg1ScreenAndPalette();
@@ -72,13 +72,13 @@ struct Unk020c090cA {
     void func_ov000_020bfe9c(s32 b);
     void func_ov000_020c0088(s32 b);
     void func_ov000_020c00f0(s32 b);
-    void func_ov000_020c0140(s32 b);
-    void func_ov000_020c0194(s32 b);
+    void ShrinkButtonScale(s32 b);
+    void GrowButtonScale(s32 b);
     void StartIfTouchedOrPressed(s32 b);
     void func_ov000_020c02d0(s32 b);
-    void func_ov000_020c031c(s32 b);
-    void func_ov000_020c03c8(s32 b);
-    void func_ov000_020c07e4(s32 b);
+    void MoveButtonAfterTimer(s32 b);
+    void RefreshSlotPanel(s32 b);
+    void AdvanceButtonState(s32 b);
     void LoadSubScreenGraphics(s32 b);
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mUnk_04;
@@ -109,7 +109,7 @@ struct Unk020c090cA {
     /* 75 */ u8 pad_75[0x7c - 0x75];
     /* 7c */ Unk020c090cB mUnk_7c[2];
     /* 94 */ Unk020c090cB mUnk_94[2];
-    /* ac */ u8 mUnk_ac[2];
+    /* ac */ u8 mButtonState[2];
     /* ae */ u8 mUnk_ae[2];
     /* b0 */ u8 mUnk_b0[2];
     /* b2 */ u8 mUnk_b2;

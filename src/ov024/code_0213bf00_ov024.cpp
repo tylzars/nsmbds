@@ -291,7 +291,7 @@ void Karon::func_ov024_0213cd4c() {
         mUnk_650.z = b.z;
     }
     mUnk_564.func_ov000_020a917c();
-    if ((mUnk_564.mUnk_7c & 0x1f40) != 0) {
+    if ((mUnk_564.mContactFlags & 0x1f40) != 0) {
         mUnk_660.y = 0;
         if (mUnk_6c2 >= 2) {
             mUnk_660.x = 0;
@@ -317,7 +317,7 @@ void Karon::func_ov024_0213cd4c() {
 }
 
 void Karon::func_ov024_0213cc5c() {
-    mUnk_564.mUnk_7c = 0;
+    mUnk_564.mContactFlags = 0;
     if (mUnk_6be == 0) {
         return;
     }
@@ -558,7 +558,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x1e00;
         mScale.z = 0x1e00;
         mUnk_120.func_ov000_020a47a0(this, &data_ov024_0213f178, 0);
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f108, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f108, 0);
         mUnk_6a4 = 0x8000;
         mUnk_6ba = 0;
         mUnk_8c.x = 0;
@@ -577,7 +577,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x3000;
         mScale.z = 0x3000;
         mUnk_120.func_ov000_020a47a0(this, &data_ov024_0213f15c, 0);
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f114, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f114, 0);
         mUnk_6a4 = 0xa000;
         mUnk_6ba = 1;
         mUnk_8c.x = 0;
@@ -592,9 +592,9 @@ s32 Karon::TryInitOnCreate() {
     }
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     mUnk_120.func_ov000_020a46bc();
-    mUnk_564.func_ov000_020aafc0(&mUnk_650, &mUnk_660, (s8 *) &mUnk_11e, &data_ov024_0213f120, &data_ov024_0213f12c,
-                                 &data_ov024_0213f138, 0);
-    mUnk_564.mUnk_04 = (UnkStruct_020986e0 *) this;
+    mUnk_564.SetBoundsFromPointers(&mUnk_650, &mUnk_660, (s8 *) &mUnk_11e, &data_ov024_0213f120, &data_ov024_0213f12c,
+                                   &data_ov024_0213f138, 0);
+    mUnk_564.mOwner = (UnkStruct_020986e0 *) this;
     mUnk_564.mUnk_24 = &mUnk_61c;
     mUnk_61c.SetupPosition(&mUnk_650, 0);
     mUnk_61c.mUnk_18 = &mUnk_564;

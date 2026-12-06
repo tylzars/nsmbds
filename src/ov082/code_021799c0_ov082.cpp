@@ -66,7 +66,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
         u32 v2 = mUnk_1d0.func_ov000_020a917c();
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             s32 v3 = mUnk_cc.x;
             if (v3 < 0) {
                 v3 = -v3;
@@ -93,7 +93,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                     mUnk_4ac.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x6000);
                     mUnk_4ac.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
                     mUnk_4ac.mUnk_0c = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mUnk_1d0.func_ov000_020ab010(this, (Unk0216c014 *) &mUnk_49c, (Unk0216c014 *) &mUnk_48c,
+                    mUnk_1d0.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_49c, (Unk0216c014 *) &mUnk_48c,
                                                  (Unk0216c014 *) &mUnk_4ac, 0);
                     s32 v4 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
                     mUnk_120.mUnk_14.mUnk_08 = v4;
@@ -112,7 +112,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             return TRUE;
         }
         mUnk_1d0.func_01ffe778(0, 0);
-        if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
+        if ((mUnk_1d0.mContactFlags & (0x15 << mUnk_2bd)) != 0) {
             mUnk_3b4 = mUnk_3b4 | 0x40;
             return TRUE;
         }
@@ -195,7 +195,7 @@ s32 IYukidama::TryInitOnCreate() {
     mUnk_48c = data_ov082_0217b858;
     mUnk_49c = data_ov082_0217b868;
     mUnk_4ac = data_ov082_0217b878;
-    mUnk_1d0.func_ov000_020ab010(this, (Unk0216c014 *) &mUnk_49c, (Unk0216c014 *) &mUnk_48c, (Unk0216c014 *) &mUnk_4ac,
+    mUnk_1d0.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_49c, (Unk0216c014 *) &mUnk_48c, (Unk0216c014 *) &mUnk_4ac,
                                  0);
     mUnk_bc = -0x300;
     mUnk_dc.x = 0;

@@ -224,7 +224,7 @@ BOOL UnkStruct_02126428::TrySetVelocityY(s32 velocityVertical) {
             mUnk_cc.y = velocityVertical;
             return 1;
         }
-        if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mUnk_cc.y = velocityVertical;
             mUnk_3ec = 3;
             return 1;
@@ -833,16 +833,16 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
     mUnk_3e8 = 1;
     mIsSetup = 1;
     if (kind == 0x54) {
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021217ec, &data_ov010_021217c8, &data_ov010_021217d4, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021217ec, &data_ov010_021217c8, &data_ov010_021217d4, 0);
         mFacingFrames = 0;
         mGroundContactCount = 0;
         SetCurrentFunc(func_ov010_021262e4_inline(), 0);
         mUsesSecondDrawSet = 1;
     } else {
         if (mIsSmall != 0) {
-            mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021217e0, 0, &data_ov010_021217f8, 0);
+            mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021217e0, 0, &data_ov010_021217f8, 0);
         } else {
-            mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021217ec, 0, &data_ov010_021217d4, 0);
+            mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021217ec, 0, &data_ov010_021217d4, 0);
         }
         if (mIsSmall != 0) {
             SetCurrentFunc(func_ov010_02126304_inline(), 0);
@@ -851,7 +851,7 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
                 mUnk_40c.mUnk_00 = 0xc0000000;
                 mUnk_40c.mUnk_04 = 0;
                 mUnk_40c.mUnk_08 = 0;
-                mUnk_1d0.func_ov000_020ab010(this, &mUnk_40c, 0, &data_ov010_021217d4, 0);
+                mUnk_1d0.SetBoundsFromObject(this, &mUnk_40c, 0, &data_ov010_021217d4, 0);
             }
             SetCurrentFunc(func_ov010_0212637c_inline(), 0);
         } else if ((initWord & 0xf) == 2) {

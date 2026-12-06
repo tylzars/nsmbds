@@ -185,7 +185,7 @@ BOOL UnkStruct_0216ded8::AdvanceWavePosition() {
 
 BOOL UnkStruct_0216ded8::func_ov054_0215b024(s32 a) {
     if (mKind == 3) {
-        data_ov000_020cad40->func_ov000_020af844(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08);
+        data_ov000_020cad40->MarkTileChanged(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08);
     }
     if (func_ov054_0215acd0(a) == 0) {
         return 0;
@@ -269,7 +269,7 @@ BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
 s32 UnkStruct_0216ded8::TryInitOnCreate() {
     mUnk_5dc.mUnk_04 = mUnk_5c.x >> 12;
     mUnk_5dc.mUnk_08 = -(mUnk_5c.y >> 12);
-    if (data_ov000_020cad40->func_ov000_020af790(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08) != 0) {
+    if (data_ov000_020cad40->IsTileChanged(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08) != 0) {
         return 0;
     }
     if (func_v13(0x60, data_0208b720) == 0) {
@@ -301,7 +301,7 @@ s32 UnkStruct_0216ded8::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     func_ov054_0215a9ec();
-    mUnk_608.func_ov000_020ab010(this, &data_ov054_0216c160, &data_ov054_0216c13c, &data_ov054_0216c148, 0);
+    mUnk_608.SetBoundsFromObject(this, &data_ov054_0216c160, &data_ov054_0216c13c, &data_ov054_0216c148, 0);
     mUnk_5f4 = 0;
     mUnk_5f5 = 0;
     mChildId = 0;

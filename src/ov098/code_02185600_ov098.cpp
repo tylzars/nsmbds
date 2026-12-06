@@ -142,7 +142,7 @@ void UnkStruct_021894a8::CreateContent() {
     mContentObjectId =
         func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mUnk_004;
     if (mContentKind == 3) {
-        data_ov000_020cad40->func_ov000_020af844(mTilePos.mUnk_04, mTilePos.mUnk_08);
+        data_ov000_020cad40->MarkTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08);
     }
 }
 
@@ -290,7 +290,7 @@ s32 UnkStruct_021894a8::TryCreateModelsOrLocateTex() {
 s32 UnkStruct_021894a8::TryInitOnCreate() {
     mTilePos.mUnk_04 = mUnk_5c.x >> 12;
     mTilePos.mUnk_08 = -(mUnk_5c.y >> 12);
-    if (data_ov000_020cad40->func_ov000_020af790(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
+    if (data_ov000_020cad40->IsTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
         return FALSE;
     }
     if (func_v13(0x40, data_0208b720) == 0) {

@@ -138,7 +138,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
         if (d < data_ov040_02146480[mUnk_524]) {
             r->mUnk_77c |= 0x80;
             r->mUnk_b4 = 0;
-            if ((r->mUnk_1d0.mUnk_7c & 8000) != 0) {
+            if ((r->mUnk_1d0.mContactFlags & 8000) != 0) {
                 r->func_ov010_0211f34c(1);
                 data_ov000_020ca880 |= 1;
                 StopSeqAndClearRequest(30);
@@ -155,7 +155,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
                 } else {
                     s32 e[8];
                     func_0201eef8(mUnk_520 & 0xff, &e[4]);
-                    data_ov000_020cad40->func_ov000_020acf50((e[4] << 4) >> 16, 1);
+                    data_ov000_020cad40->StoreScrollLimit((e[4] << 4) >> 16, 1);
                     mUnk_514 = e[4];
                 }
                 SetCurrentFunc(&data_ov040_02146c08);
@@ -353,8 +353,8 @@ void UnkStruct_02146734::func_ov040_02142f14() {
     s32 v1[4];
     func_0201eef8(mUnk_520 & 0xff, v1);
     s32 v2 = v1[0] + v1[2];
-    data_ov000_020cad40->func_ov000_020acf50((v1[0] << 4) >> 16, 1);
-    data_ov000_020cad40->func_ov000_020acf50((v2 << 4) >> 16, 0);
+    data_ov000_020cad40->StoreScrollLimit((v1[0] << 4) >> 16, 1);
+    data_ov000_020cad40->StoreScrollLimit((v2 << 4) >> 16, 0);
 }
 
 void UnkStruct_02146734::func_ov040_02142e28(u32 a, BOOL b) {
@@ -712,7 +712,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     }
     mUnk_518 = 0;
     *mUnk_4bc.mUnk_14 = mUnk_518;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov040_02146474, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov040_02146474, 0, 0, 0);
     mUnk_36c.mUnk_04 = 0x20;
     mUnk_36c.mUnk_08 = 0x20;
     mUnk_384.mUnk_04 = 0;
@@ -752,7 +752,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     if (mUnk_524 != 5) {
         s32 v4[4];
         func_0201eef8(mUnk_520 & 0xff, v4);
-        data_ov000_020cad40->func_ov000_020acf50((v4[0] + v4[2]) << 4 >> 16, 0);
+        data_ov000_020cad40->StoreScrollLimit((v4[0] + v4[2]) << 4 >> 16, 0);
     }
     return TRUE;
 }

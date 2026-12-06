@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_020b2408;
-typedef void (UnkStruct_020b2408::*Unk020c356cFn)();
+class TileMapView;
+typedef void (TileMapView::*Unk020c356cFn)();
 
 extern u8 data_ov000_020ca870;
 

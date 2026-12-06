@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_020a6c28;
+class TileContact;
 
-typedef u32 (UnkStruct_020a6c28::*Unk020a94c8Fn)(u32, s32, u32);
-typedef u32 (UnkStruct_020a6c28::*Unk020cac04Fn)(u32, s32);
+typedef u32 (TileContact::*Unk020a94c8Fn)(u32, s32, u32);
+typedef u32 (TileContact::*Unk020cac04Fn)(u32, s32);
 
 struct Unk020a94c8D {
     /* 000 */ u8 pad_000[0x60];
@@ -24,8 +24,8 @@ struct Unk020a94c8D {
 
 class UnkStruct_020391e8;
 
-typedef u32 (UnkStruct_020a6c28::*Unk020a8d20Fn)();
-typedef void (UnkStruct_020a6c28::*Unk020a6c28VFn)();
+typedef u32 (TileContact::*Unk020a8d20Fn)();
+typedef void (TileContact::*Unk020a6c28VFn)();
 
 extern s32 data_ov000_020cab18;
 extern Unk020cac04Fn data_ov000_020cabec;

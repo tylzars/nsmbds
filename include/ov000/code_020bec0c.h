@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_0201fb30.h"
 
-struct Unk020c090cA;
+struct SubScreenPanel;
 
-typedef void (Unk020c090cA::*Unk020bf958Fn)(s32);
+typedef void (SubScreenPanel::*Unk020bf958Fn)(s32);
 
 extern Unk020bf958Fn data_ov000_020c9fc4;
 extern Unk020bf958Fn data_ov000_020c9fcc;

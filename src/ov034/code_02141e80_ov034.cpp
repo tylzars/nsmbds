@@ -122,7 +122,7 @@ BOOL NetNokonoko::func_ov034_02142c54(s32 a) {
             mUnk_4ac = mUnk_4ac + (mUnk_5c.x - mUnk_6c.x);
         }
         mUnk_1d0.func_01ffe778(0, 0);
-        if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
+        if ((mUnk_1d0.mContactFlags & (0x15 << mUnk_2bd)) != 0) {
             mUnk_4ac = 0;
             mUnk_2bd = mUnk_2bd ^ 1;
             mUnk_cc.x = -mUnk_cc.x;
@@ -285,7 +285,7 @@ s32 NetNokonoko::TryInitOnCreate() {
     mUnk_8c.x = 0;
     mUnk_8c.y = 0x8000;
     mUnk_8c.z = 0;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov034_02144f80, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_3ec = 4;

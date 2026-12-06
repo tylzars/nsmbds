@@ -10,4 +10,4 @@ extern u32 data_ov000_020c9dd4[];
 extern u8 gCycleFrameIndex;
 extern u8 gHoldFrameIndex;
 
-class UnkStruct_020b2408;
+class TileMapView;

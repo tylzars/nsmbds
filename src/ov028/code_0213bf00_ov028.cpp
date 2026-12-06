@@ -670,7 +670,7 @@ BOOL KoopaJr::func_ov028_0213f608() {
         if (v3 < 0) {
             v3 = -v3;
         }
-        if (v3 <= 0x20 && (v2->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+        if (v3 <= 0x20 && (v2->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
             u8 v4 = 0;
             s32 v5 = gCurrentSlot;
             if (data_ov000_020cace0[v5] == 1) {
@@ -759,7 +759,7 @@ BOOL KoopaJr::func_ov028_0213f328() {
         if (mUnk_5ac == 0) {
             v2->mUnk_77c = v2->mUnk_77c | 0x80;
             v2->mUnk_b4 = 0;
-            if ((v2->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+            if ((v2->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 v2->func_ov010_0211f34c(0);
                 data_ov000_020ca880 = data_ov000_020ca880 | 1;
                 data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
@@ -1389,7 +1389,7 @@ BOOL KoopaJr::func_ov028_0213db18() {
             if (v6 < 0) {
                 v6 = -v6;
             }
-            if (v6 <= 0x18 && (v5->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+            if (v6 <= 0x18 && (v5->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                 SetCurrentFunc(&data_ov028_02141598);
                 mUnk_3f4.mUnk_90.mUnk_04 = mUnk_3f4.mUnk_90.func_0201fe88() << 12;
             }
@@ -1928,7 +1928,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mUnk_58c = data_ov028_02140e84[mUnk_570];
     mUnk_548 = data_ov028_02140f38[mUnk_570];
     *mKoopaJrNsbva.mUnk_14 = mUnk_548;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov028_02140f68, 0);
     s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, 0x800);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(v2, mScale.x);

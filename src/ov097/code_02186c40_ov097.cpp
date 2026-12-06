@@ -53,7 +53,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                         s32 v5 = v1->mUnk_18->mUnk_04;
                         if (mUnk_49c[0].TryStart(v5 + 0x3000 - mUnk_5c.x, v4)) {
                             mUnk_3f4.mUnk_04 = v5 + 0x3000 - mUnk_5c.x;
-                            mUnk_1d0.func_ov000_020ab010(this, 0, &mUnk_3f4, 0, 0);
+                            mUnk_1d0.SetBoundsFromObject(this, 0, &mUnk_3f4, 0, 0);
                             mUnk_1d0.mUnk_8e = v4;
                             mUnk_11e = v4;
                         }

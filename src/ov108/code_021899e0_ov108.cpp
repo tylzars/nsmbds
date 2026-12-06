@@ -513,7 +513,7 @@ s32 Crasher::TryInitOnCreate() {
     mUnk_4ec.mUnk_04 = 0x2000;
     mUnk_4ec.mUnk_08 = 0x1c000;
     mUnk_4f8 = 0xc000;
-    mUnk_1d0.func_ov000_020ab010(this, &mUnk_4d0, &mUnk_4e0, &mUnk_4ec, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &mUnk_4d0, &mUnk_4e0, &mUnk_4ec, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov108_0218adb4, 0);
     mUnk_4bc = 0;
     mUnk_4c0 = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);

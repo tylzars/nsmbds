@@ -415,7 +415,7 @@ BOOL UnkStruct_02169a28::func_ov054_0216b058() {
             mUnk_bc = -0x300;
             mUnk_cc.x = 0;
             mUnk_cc.y = 0;
-            mUnk_1d0.func_ov000_020ab010(this, &data_ov054_0216c460, 0, 0, 0);
+            mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c460, 0, 0, 0);
         }
     } else if (step != -1) {
         u32 v2 = mUnk_580;
@@ -551,7 +551,7 @@ BOOL UnkStruct_02169a28::func_ov054_0216aad8() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         if (mUnk_59c != 0) {
-            mUnk_1d0.func_ov000_020ab010(this, &data_ov054_0216c460, 0, 0, 0);
+            mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c460, 0, 0, 0);
         }
     } else if (step != -1) {
         func_ov054_0216b128();
@@ -747,7 +747,7 @@ BOOL UnkStruct_02169a28::func_ov054_0216a510() {
         mCurrentFuncStep = step + 1;
         mUnk_cc.x = 0;
         mUnk_cc.y = 0;
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov054_0216c460, 0, 0, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c460, 0, 0, 0);
     } else if (step != -1) {
         func_ov000_020a08a4();
         AdvancePositionByAngle();

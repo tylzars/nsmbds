@@ -271,7 +271,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177dc8(s32 a) {
     s8 v3 = mCurrentFuncStep;
     s8 v4 = v2->mUnk_11e;
     if (v3 == 0) {
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov066_021788a4, 0, 0, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov066_021788a4, 0, 0, 0);
         mUnk_3f4[1].func_02019440(0, 0, 0x800, 0);
         func_ov066_02177fd8(v4);
         mUnk_c4 = 0x60;
@@ -484,7 +484,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
     s32 v6;
     s32 v7;
     SlotPlayer *v1 = GetObjectBySlot(mUnk_5e2);
-    UnkStruct_020a6c28 *v8 = &v1->mUnk_1d0;
+    TileContact *v8 = &v1->mUnk_1d0;
     v1->mUnk_780 = v1->mUnk_780 | 0x200000;
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {
@@ -538,14 +538,14 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
             mUnk_120.mUnk_14.mUnk_08 = ((s64) data_ov066_021788b0.mUnk_08 * v6 + 0x800 >> 12);
             mUnk_120.mUnk_14.mUnk_0c = ((s64) data_ov066_021788b0.mUnk_0c * v7 + 0x800 >> 12);
         }
-        if (v8->mUnk_7c & 0x1f40) {
+        if (v8->mContactFlags & 0x1f40) {
             if (func_ov066_02177260_inline(v1->mPower, 3) != 0) {
                 SetCurrentFunc(data_ov066_02178a78_inline(), 0);
                 return TRUE;
             }
             if (mUnk_cc.y < 0) {
                 mUnk_cc.y = 0;
-                if (v8->func_ov000_020a8140() != 0x3000) {
+                if (v8->GetBestTileType() != 0x3000) {
                     mUnk_5c.y = v1->mUnk_5c.y;
                 } else {
                     mUnk_5c.y = -((-v1->mUnk_5c.y) & -0x10000);

@@ -485,7 +485,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
     if (v3 >= 0x8000) {
         mUnk_509 = 0;
     }
-    mUnk_1d0.func_ov000_020ab010(this, 0, &data_ov010_0212144c, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, 0, &data_ov010_0212144c, 0, 0);
     mUnk_1d0.mUnk_8e = mUnk_50e;
     mUnk_5c.x = mUnk_5c.x + 0x8000;
     mUnk_5c.y = mUnk_5c.y - 0x10000;
@@ -517,7 +517,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
         }
     }
     if (v2 != 0) {
-        mUnk_1d0.func_ov000_020ab010(this, &data_ov010_02121440, 0, 0, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_02121440, 0, 0, 0);
         SetCurrentFunc(&data_ov010_02129348);
     } else if (mUnk_4f4 == 1) {
         SetCurrentFunc(&data_ov010_02129360);

@@ -96,8 +96,8 @@ extern OamSourceEntry *data_ov054_0216fd50[];
 extern s32 data_ov000_020ca8bc;
 extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca8c0;
-class UnkStruct_020b2408;
-extern UnkStruct_020b2408 *data_ov000_020cad40;
+class TileMapView;
+extern TileMapView *data_ov000_020cad40;
 
 void func_ov012_0213085c(void);
 void func_ov012_02130860(void);

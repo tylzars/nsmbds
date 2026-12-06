@@ -421,12 +421,12 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                         }
                         u8 v9 = mUnk_418;
                         if (v9 == 1) {
-                            if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+                            if ((v7->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                                 v2 |= 8;
                             }
                         }
                         if (v9 == 2) {
-                            if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+                            if ((v7->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                                 v2 |= 8;
                             }
                         } else if (v9 == 3) {
@@ -440,12 +440,12 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                     if (v6 == v7->mUnk_11e) {
                         u8 v9 = mUnk_418;
                         if (v9 == 1) {
-                            if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+                            if ((v7->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                                 v2 |= 8;
                             }
                         }
                         if (v9 == 2) {
-                            if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+                            if ((v7->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                                 v2 |= 8;
                             }
                         } else if (v9 == 3) {
@@ -461,17 +461,17 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                     SlotPlayer *v8 = GetObjectBySlot(1);
                     u8 v9 = mUnk_418;
                     if (v9 == 1) {
-                        if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+                        if ((v7->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+                        if ((v8->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                             v2 |= 8;
                         }
                     } else if (v9 == 2) {
-                        if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+                        if ((v7->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                             v2 |= 8;
                         }
-                        if ((v8->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+                        if ((v8->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                             v2 |= 8;
                         }
                     } else if (v9 == 3) {
@@ -486,12 +486,12 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                     SlotPlayer *v7 = GetCurrentSlotObject();
                     u8 v9 = mUnk_418;
                     if (v9 == 1) {
-                        if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
+                        if ((v7->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                             v2 |= 8;
                         }
                     }
                     if (v9 == 2) {
-                        if ((v7->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
+                        if ((v7->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                             v2 |= 8;
                         }
                     } else if (v9 == 3) {

@@ -179,7 +179,7 @@ void Bakubaku::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_cc.x = a;
     mUnk_cc.y = b;
     mUnk_cc.z = 0;
-    mUnk_1d0.mUnk_7c = 0;
+    mUnk_1d0.mContactFlags = 0;
     mUnk_340 = 2;
 }
 

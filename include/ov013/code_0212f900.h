@@ -274,7 +274,7 @@ public:
     /* aea */ s16 mBarrageIndex;
     /* aec */ UnkStruct_020a4820 mMainCollider;
     /* b9c */ UnkStruct_020a4820 mHeadCollider;
-    /* c4c */ UnkStruct_020a6c28 mTileContact;
+    /* c4c */ TileContact mTileContact;
     /* d04 */ s32 mFirstEmitterHandle;
     /* d08 */ s32 mSecondEmitterHandle;
 };

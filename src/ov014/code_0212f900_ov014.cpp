@@ -1415,7 +1415,7 @@ s32 Kuribo::TryInitOnCreate() {
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     mUnk_754 = 0;

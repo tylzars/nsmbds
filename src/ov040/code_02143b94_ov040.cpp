@@ -425,7 +425,7 @@ s32 UnkStruct_02146884::TryInitOnCreate() {
     mUnk_568 = 0;
     mUnk_3e6 = 1;
     mUnk_3b4 = 1;
-    mUnk_1d0.func_ov000_020ab010(this, &data_ov040_021464a4, 0, 0, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
     if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
         if (func_020129b0() == 0) {
             if ((mUnk_08 & 1) != 0) {
