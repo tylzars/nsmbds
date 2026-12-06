@@ -403,7 +403,7 @@ void UnkStruct_021284e8::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKin
     switch (mAnmIndex) {
         case 0:
             entryIndex = data_ov010_0212274c[tableSetIndex][0];
-            fileId = data_ov010_02122750[tableSetIndex][0];
+            fileId = data_ov010_0212274c[tableSetIndex][1];
             break;
         case 1:
             switch (mPower) {
@@ -413,7 +413,7 @@ void UnkStruct_021284e8::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKin
                     break;
                 default:
                     entryIndex = data_ov010_0212275c[tableSetIndex][0];
-                    fileId = data_ov010_02122760[tableSetIndex][0];
+                    fileId = data_ov010_0212275c[tableSetIndex][1];
                     break;
             }
             break;
@@ -425,7 +425,7 @@ void UnkStruct_021284e8::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKin
                     break;
                 default:
                     entryIndex = data_ov010_0212276c[tableSetIndex][0];
-                    fileId = data_ov010_02122770[tableSetIndex][0];
+                    fileId = data_ov010_0212276c[tableSetIndex][1];
                     break;
             }
             break;
@@ -454,7 +454,7 @@ void UnkStruct_021284e8::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKin
         case 7:
             if (mModelIndex == 1) {
                 entryIndex = data_ov010_0212277c[tableSetIndex][0];
-                fileId = data_ov010_02122780[tableSetIndex][0];
+                fileId = data_ov010_0212277c[tableSetIndex][1];
             } else {
                 entryIndex = row->mUnk_04;
             }
@@ -9330,7 +9330,7 @@ void UnkStruct_021284e8::func_ov010_0210da78() {
 }
 
 void UnkStruct_021284e8::func_ov010_0210da18(s32 b) {
-    if (DoesAnmReachFrame(data_ov010_02122708[b][0]) != 0 || DoesAnmReachFrame(data_ov010_0212270a[b][0]) != 0) {
+    if (DoesAnmReachFrame(data_ov010_02122708[b][0]) != 0 || DoesAnmReachFrame(data_ov010_02122708[b][1]) != 0) {
         func_ov010_0210da78();
     }
 }

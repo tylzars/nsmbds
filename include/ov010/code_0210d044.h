@@ -4,8 +4,7 @@
 #include "types.h"
 
 extern s32 data_ov010_021227ac[4];
-extern u16 data_ov010_02122708[][2];
-extern u16 data_ov010_0212270a[][2];
+extern u16 data_ov010_02122708[2][2];
 extern Unk02020608Fn1 data_ov010_02127dc8;
 extern Unk02020608Fn1 data_ov010_02127dc0;
 extern Unk02020608Fn1 data_ov010_02127db8;

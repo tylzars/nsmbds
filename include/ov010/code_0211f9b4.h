@@ -31,13 +31,9 @@ extern const s32 gPowerChangeScaleRows[7][7];
 extern const s32 gPowerChangeOffsetRows[7][7];
 extern Unk02128604 gStartAnmTable[];
 extern Unk02122844 gSecondAnmTable[];
-extern u32 data_ov010_0212274c[][2];
-extern u32 data_ov010_02122750[][2];
-extern u32 data_ov010_0212275c[][2];
-extern u32 data_ov010_02122760[][2];
-extern u32 data_ov010_0212276c[][2];
-extern u32 data_ov010_02122770[][2];
-extern u32 data_ov010_0212277c[][2];
-extern u32 data_ov010_02122780[][2];
+extern u32 data_ov010_0212274c[2][2];
+extern u32 data_ov010_0212275c[2][2];
+extern u32 data_ov010_0212276c[2][2];
+extern u32 data_ov010_0212277c[2][2];
 
 UnkStruct_021284e8 *func_ov010_02120e14(void);
