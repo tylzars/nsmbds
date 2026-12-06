@@ -36,14 +36,14 @@ s32 data_ov008_020f15b8;
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UploadTex(const void *src, u32 offset, u32 size) {
-    func_02007684(src, size);
+    FlushCacheRangeOrAll(src, size);
     GX_BeginLoadTex();
     GX_LoadTex(src, offset, size);
     GX_EndLoadTex();
 }
 
 void UploadTexPalette(const void *src, u32 offset, u32 size) {
-    func_02007684(src, size);
+    FlushCacheRangeOrAll(src, size);
     GX_BeginLoadTexPltt();
     GX_LoadTexPltt(src, offset, size);
     GX_EndLoadTexPltt();
@@ -414,11 +414,11 @@ void UploadModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 
     v3 = OFFSET_PTR(Unk020207f4B, v1, *((u32 *) (v2->mData + v2->mSizeUnit * materialIndex)));
     texOffset = v3->func_ov008_020e2a8c();
     paletteOffset = v3->func_ov008_020e2a68();
-    func_02007684(texData, texSize);
+    FlushCacheRangeOrAll(texData, texSize);
     GX_BeginLoadTex();
     GX_LoadTex(texData, texOffset, texSize);
     GX_EndLoadTex();
-    func_02007684(plttData, (s64) plttSize);
+    FlushCacheRangeOrAll(plttData, (s64) plttSize);
     GX_BeginLoadTexPltt();
     GX_LoadTexPltt(plttData, paletteOffset, plttSize);
     GX_EndLoadTexPltt();

@@ -56,11 +56,11 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
     func_02067258(subBgScreen, (u16 *) G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(subBgScreen);
     void *mainBgPalette = LoadFileToHeapAndStoreCache(0xd604);
-    func_02007684(mainBgPalette, 416);
+    FlushCacheRangeOrAll(mainBgPalette, 416);
     GX_LoadBGPltt(mainBgPalette, 96, 416);
     FreeBlockIfNotNull(mainBgPalette);
     void *subBgPalette = LoadFileToHeapAndStoreCache(0xd601);
-    func_02007684(subBgPalette, 416);
+    FlushCacheRangeOrAll(subBgPalette, 416);
     GXS_LoadBGPltt(subBgPalette, 96, 416);
     FreeBlockIfNotNull(subBgPalette);
     reg_G2_BLDCNT = 0;
@@ -72,7 +72,7 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
     func_02067258(objChars, (u16 *) 0x6600000);
     FreeBlockIfNotNull(objChars);
     void *objPalette = LoadFileToHeapAndStoreCache(0xe500);
-    func_02007684(objPalette, 256);
+    FlushCacheRangeOrAll(objPalette, 256);
     GX_LoadOBJPltt(objPalette, 0, 256);
     GXS_LoadOBJPltt(objPalette, 0, 256);
     FreeBlockIfNotNull(objPalette);

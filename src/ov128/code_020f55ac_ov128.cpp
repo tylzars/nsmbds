@@ -420,7 +420,7 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
     func_02067258(fileData, (u16 *) G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe407);
-    func_02007684(fileData, 416);
+    FlushCacheRangeOrAll(fileData, 416);
     GX_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     G2x_SetBlendAlpha_(&(reg_G2_BLDCNT), 4, 1, 6, 10);
@@ -435,7 +435,7 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
     func_02067258(fileData, (u16 *) G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe401);
-    func_02007684(fileData, 416);
+    FlushCacheRangeOrAll(fileData, 416);
     GXS_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe408);
@@ -443,7 +443,7 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
     func_02067258(fileData, (u16 *) 0x06600000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe409);
-    func_02007684(fileData, 256);
+    FlushCacheRangeOrAll(fileData, 256);
     GX_LoadOBJPltt(fileData, 0, 256);
     GXS_LoadOBJPltt(fileData, 0, 256);
     FreeBlockIfNotNull(fileData);

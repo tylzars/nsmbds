@@ -162,7 +162,7 @@ void UnkStruct_0209a850::func_ov126_02099770() {
 void UnkStruct_0209a850::func_ov126_02099730() {
     MIi_CpuCopy32((u32 *) HW_BG_PLTT, (u32 *) mUnk_004, 0x200);
     MIi_CpuCopy32((u32 *) HW_DB_BG_PLTT, (u32 *) ((u8 *) mUnk_004 + 0x200), 0x200);
-    func_02007684(mUnk_004, 0x400);
+    FlushCacheRangeOrAll(mUnk_004, 0x400);
 }
 
 void UnkStruct_0209a850::func_ov126_02099700() {
@@ -261,7 +261,7 @@ void UnkStruct_0209a8c0::func_ov126_02099394() {
     void *v2;
     v2 = LoadFileToHeapAndStoreCache(0xc809);
     v1 = v2;
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GXS_LoadBGPltt(v1, 0, 224);
     FreeBlockIfNotNull(v1);
     switch (data_ov130_021395f8) {
@@ -284,7 +284,7 @@ void UnkStruct_0209a8c0::func_ov126_02099394() {
             break;
     }
 
-    func_02007684(v2, 0x200);
+    FlushCacheRangeOrAll(v2, 0x200);
     for (v3 = 0; v3 < 8; v3++) {
         GXS_LoadBGPltt((u8 *) v2 + v3 * 64, 224 + v3 * 32, 32);
     }

@@ -2870,11 +2870,11 @@ void Unk020dbbb0::LoadBgGraphics() {
     LoadCompressedFileInto(0x121, backgroundTwoScreenPtr + 0x1400);
     LoadCompressedFileInto(0x167, backgroundTwoScreenPtr + 0x400);
     LoadCompressedFileInto(0x144, backgroundTwoScreenPtr + 0x1000);
-    func_02007684(backgroundTwoScreenPtr, 0x2000);
+    FlushCacheRangeOrAll(backgroundTwoScreenPtr, 0x2000);
     GX_BeginLoadBGExtPltt();
     GX_LoadBGExtPltt(backgroundTwoScreenPtr + 0x400, 0x4400, 0x1c00);
     GX_EndLoadBGExtPltt();
-    func_02007684(backgroundTwoScreenPtr, 0x2000);
+    FlushCacheRangeOrAll(backgroundTwoScreenPtr, 0x2000);
     GX_BeginLoadBGExtPltt();
     GX_LoadBGExtPltt(backgroundTwoScreenPtr + 0x400, 0x6400, 0x1c00);
     GX_EndLoadBGExtPltt();

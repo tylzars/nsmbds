@@ -150,7 +150,7 @@ void func_02004f3c(void) {
     func_0200a9d0();
     func_02006cf4();
     func_0200e508();
-    func_0200700c();
+    InitDisplay();
     if (a != 0) {
         InitSoundArchiveOnMemory();
     } else {

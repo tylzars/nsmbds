@@ -114,7 +114,7 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     LoadCompressedFileInto(0xe203, G2_GetBG3CharPtr());
     void *loadedFile = LoadFileToHeapAndStoreCache(0xe204);
-    func_02007684(loadedFile, 0x1a0);
+    FlushCacheRangeOrAll(loadedFile, 0x1a0);
     GX_LoadBGPltt(loadedFile, 0x60, 0x1a0);
     FreeBlockIfNotNull(loadedFile);
     LoadCompressedFileInto(0xe205, G2_GetBG3ScrPtr());

@@ -2456,7 +2456,7 @@ void UnkStruct_020d2264::func_ov008_020d3b44() {
             }
             a = mUnk_2268;
             a = (s32) a;
-            func_02014a9c()->mUnk_1628.func_02016268(a);
+            func_02014a9c()->mUnk_1628.WriteDecimal(a);
             if (mUnk_22ee != 0) {
                 data_ov008_020ee398 = 2;
                 data_ov008_020ee3b8 = -1;

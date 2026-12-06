@@ -128,7 +128,7 @@ void UnkStruct_020bb3b4::func_v36() {
     func_02067258((const u8 *) loadedFile, subObjVram + 0x2000);
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xd403);
-    func_02007684(loadedFile, 256);
+    FlushCacheRangeOrAll(loadedFile, 256);
     GX_LoadOBJPltt(loadedFile, 256, 256);
     GXS_LoadOBJPltt(loadedFile, 256, 256);
     FreeBlockIfNotNull(loadedFile);
@@ -596,8 +596,8 @@ void UnkStruct_020bb3b4::func_v32() {
     void *const objVram = func_v32_inline();
     MIi_CpuCopy32(objVram, mObjVramCopy, 4096);
     func_02067258(data_ov128_020fe000, (u16 *) objVram);
-    func_02007684(mObjVramCopy, 4096);
-    func_02007684(mObjPlttCopy, 1024);
+    FlushCacheRangeOrAll(mObjVramCopy, 4096);
+    FlushCacheRangeOrAll(mObjPlttCopy, 1024);
     data_0208b594 = 18;
     data_0208b590 = 16;
 }

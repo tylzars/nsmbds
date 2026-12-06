@@ -359,7 +359,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d93b4() {
             } else {
                 s16 v6;
                 if (v4 & 0x400) {
-                    v6 = mUnk_288.mUnk_2c;
+                    v6 = mUnk_288.mAngle;
                 } else {
                     v6 = mUnk_1d0.mUnk_8c;
                 }

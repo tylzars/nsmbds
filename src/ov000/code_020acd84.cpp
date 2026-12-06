@@ -5597,7 +5597,7 @@ void UnkStruct_020b2408::func_ov000_020ae7c0() {
         p->func_ov000_020adb50(c);
         p->func_ov000_020ad270(c);
         p->func_ov000_020ad690(c);
-        func_0200738c();
+        WriteBgScrollRegisters();
         data_ov000_020ca8d0 |= 0x200;
     }
     if (data_ov000_020cacdc[c] != 0) {
@@ -5756,7 +5756,7 @@ void UnkStruct_020b2408::LoadFilesAndUploadBgPalettes() {
     r = data_ov000_020c7258;
     if (!f) {
         LoadCompressedFileInto(0x17b, r);
-        func_02007684(r, 0x400);
+        FlushCacheRangeOrAll(r, 0x400);
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(r, 0x4c00, 0x400);
         GX_EndLoadBGExtPltt();
@@ -5765,7 +5765,7 @@ void UnkStruct_020b2408::LoadFilesAndUploadBgPalettes() {
     f = data_02085a84 != 0;
     if (!f) {
         LoadCompressedFileInto(0x114, r);
-        func_02007684(r, 0x200);
+        FlushCacheRangeOrAll(r, 0x200);
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(r, 0x5e00, 0x200);
         GX_EndLoadBGExtPltt();

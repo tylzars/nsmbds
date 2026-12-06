@@ -488,7 +488,7 @@ void UnkStruct_021570b0::AdvanceThirdPage() {
         return;
     }
     RequestPageAndStartTimer(&gFourthPage, 1, 1);
-    func_02016438(&data_0208adcc, a + 2, a[1]);
+    WriteText(&data_0208adcc, a + 2, a[1]);
     mUnk_220.StopCycle();
 }
 

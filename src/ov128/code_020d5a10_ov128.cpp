@@ -1422,7 +1422,7 @@ void UnkStruct_020d5a10::RefreshCircleWindowEdges(s32 windowIndex) {
         v10[v9 + 96].mUnk_00 = v10[v8].mUnk_00;
     }
 
-    func_02007684(data_ov130_0213ad34, 1536);
+    FlushCacheRangeOrAll(data_ov130_0213ad34, 1536);
     data_ov130_0213acf8 = v1;
 }
 

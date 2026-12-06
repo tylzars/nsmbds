@@ -45,7 +45,7 @@ void SetMaterialColors(void) {
 }
 
 s32 UnkStruct_020a3a5c::DrawObject() {
-    func_02007238(&mUnk_9c);
+    WriteMatrixAndInverse(&mUnk_9c);
     return TRUE;
 }
 

@@ -40,8 +40,8 @@ void UploadOam(void) {
 }
 
 void func_020248dc(void) {
-    func_02007684(data_0208b608, 0x400);
-    func_02007684(data_0208b604, 0x400);
+    FlushCacheRangeOrAll(data_0208b608, 0x400);
+    FlushCacheRangeOrAll(data_0208b604, 0x400);
 }
 
 void func_0202486c(void) {

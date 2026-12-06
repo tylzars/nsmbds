@@ -133,7 +133,7 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     func_02067258(loadedFile, (u16 *) G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe809);
-    func_02007684(loadedFile, 416);
+    FlushCacheRangeOrAll(loadedFile, 416);
     GX_LoadBGPltt(loadedFile, 96, 416);
     FreeBlockIfNotNull(loadedFile);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
@@ -163,7 +163,7 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     func_02067258(loadedFile, (u16 *) G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe805);
-    func_02007684(loadedFile, 416);
+    FlushCacheRangeOrAll(loadedFile, 416);
     GXS_LoadBGPltt(loadedFile, 96, 416);
     FreeBlockIfNotNull(loadedFile);
     data_0208b594 |= 12;
@@ -173,7 +173,7 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     func_02067258(loadedFile, (u16 *) HW_DB_OBJ_VRAM);
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe80a);
-    func_02007684(loadedFile, 256);
+    FlushCacheRangeOrAll(loadedFile, 256);
     GX_LoadOBJPltt(loadedFile, 0, 256);
     GXS_LoadOBJPltt(loadedFile, 0, 256);
     FreeBlockIfNotNull(loadedFile);

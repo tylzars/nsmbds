@@ -154,40 +154,40 @@ s32 func_02017274(void) {
 UnkStruct_02017254::~UnkStruct_02017254() {}
 
 void UnkStruct_020171a0::func_02017224() {
-    while (!func_020171c4()) {
+    while (!IsEmpty()) {
         func_02017204();
     }
 }
 
 void UnkStruct_020171a0::func_02017204() {
-    if (mUnk_0c != 0) {
-        mUnk_0c--;
-        mUnk_00[mUnk_0c] = 0;
+    if (mCount != 0) {
+        mCount--;
+        mUnk_00[mCount] = 0;
     }
 }
 
 u8 **UnkStruct_020171a0::func_020171f4() {
-    return &mUnk_00[mUnk_0c - 1];
+    return &mUnk_00[mCount - 1];
 }
 
 void UnkStruct_020171a0::func_020171d8(u8 **a) {
-    u32 n = mUnk_0c;
+    u32 n = mCount;
     if (n < 3) {
-        mUnk_0c = n + 1;
+        mCount = n + 1;
         mUnk_00[n] = *a;
     }
 }
 
-BOOL UnkStruct_020171a0::func_020171c4() {
-    return mUnk_0c == 0;
+BOOL UnkStruct_020171a0::IsEmpty() {
+    return mCount == 0;
 }
 
 void UnkStruct_020171a0::func_020171c0() {}
 
-void UnkStruct_020171a0::func_020171a0() {
+void UnkStruct_020171a0::Init() {
     u32 i;
 
-    mUnk_0c = 0;
+    mCount = 0;
     for (i = 0; i < 3; i++) {
         mUnk_00[i] = 0;
     }
@@ -216,23 +216,23 @@ u32 func_02017134(void *a) {
     return *(u32 *) b;
 }
 
-u32 func_0201712c(void *a) {
+u32 ReadWord(void *a) {
     return *(u32 *) a;
 }
 
-u16 func_02017124(void *a) {
+u16 ReadHalfword(void *a) {
     return *(u16 *) a;
 }
 
-u8 func_0201711c(void *a) {
+u8 ReadByte(void *a) {
     return *(u8 *) a;
 }
 
 UnkStruct_020170ac::UnkStruct_020170ac() {
-    mUnk_04 = -1;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_54 = 0;
+    mEntryIndex = -1;
+    mEntryOffset = 0;
+    mEntrySize = 0;
+    mFileData = 0;
     MI_CpuFill8(&mUnk_08, 0, 4);
     MI_CpuFill8(&mUnk_14, 0, 0x20);
     MI_CpuFill8(&mUnk_34, 0, 0x14);
@@ -241,10 +241,10 @@ UnkStruct_020170ac::UnkStruct_020170ac() {
 
 UnkStruct_020170ac::~UnkStruct_020170ac() {}
 
-bool UnkStruct_020170ac::func_02016fd4(UnkStruct_02016614 *a, void *b, s32 *c) {
+bool UnkStruct_020170ac::ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c) {
     bool r;
 
-    func_02016f68(b, c);
+    SetupFileData(b, c);
     r = func_02016e98() & 1;
     if (r) {
         r = r & func_02016dc8();
@@ -253,35 +253,35 @@ bool UnkStruct_020170ac::func_02016fd4(UnkStruct_02016614 *a, void *b, s32 *c) {
         r = r & func_02016d70();
     }
     if (r) {
-        r = r & func_02016cd0();
+        r = r & ReadEntryOffsetAndSize();
     }
     if (r) {
-        r = r & func_02016ca4(a);
+        r = r & CopyEntryToBuffer(a);
     }
     return r;
 }
 
-void UnkStruct_020170ac::func_02016f68(void *a, s32 *b) {
-    mUnk_04 = *b;
+void UnkStruct_020170ac::SetupFileData(void *a, s32 *b) {
+    mEntryIndex = *b;
     MI_CpuFill8(&mUnk_08, 0, 4);
-    mUnk_0c = 0;
-    mUnk_10 = 0;
+    mEntryOffset = 0;
+    mEntrySize = 0;
     MI_CpuFill8(&mUnk_14, 0, 0x20);
     MI_CpuFill8(&mUnk_34, 0, 0x14);
     MI_CpuFill8(&mUnk_48, 0, 0xc);
-    mUnk_54 = (u8 *) a;
+    mFileData = (u8 *) a;
 }
 
 bool UnkStruct_020170ac::func_02016e98() {
     BOOL a, b, c;
 
-    MI_CpuCopy8(mUnk_54, &mUnk_14, 0x20);
+    MI_CpuCopy8(mFileData, &mUnk_14, 0x20);
     mUnk_14 = func_02017134(&mUnk_14);
     mUnk_18 = func_02017134(&mUnk_18);
-    mUnk_1c = func_0201712c(&mUnk_1c);
-    mUnk_20 = func_0201712c(&mUnk_20);
-    mUnk_24 = func_0201711c(&mUnk_24);
-    mUnk_30 = func_0201712c(&mUnk_30);
+    mUnk_1c = ReadWord(&mUnk_1c);
+    mUnk_20 = ReadWord(&mUnk_20);
+    mUnk_24 = ReadByte(&mUnk_24);
+    mUnk_30 = ReadWord(&mUnk_30);
     a = mUnk_18 == 0x626d6731;
     b = mUnk_1c != 0;
     c = mUnk_20 == 2;
@@ -295,14 +295,14 @@ BOOL UnkStruct_020170ac::func_02016dc8() {
     u32 a;
     u32 b;
     u32 c;
-    MI_CpuCopy8(mUnk_54 + 32, &mUnk_34, 20);
+    MI_CpuCopy8(mFileData + 32, &mUnk_34, 20);
     mUnk_34 = func_02017134(&mUnk_34);
-    mUnk_38 = func_0201712c(&mUnk_38);
-    mUnk_3c = func_02017124(&mUnk_3c);
-    mUnk_3e = func_02017124(&mUnk_3e);
-    mUnk_40 = func_02017124(&mUnk_40);
-    mUnk_42 = func_0201711c(&mUnk_42);
-    a = mUnk_04 < mUnk_3c;
+    mUnk_38 = ReadWord(&mUnk_38);
+    mEntryCount = ReadHalfword(&mEntryCount);
+    mUnk_3e = ReadHalfword(&mUnk_3e);
+    mUnk_40 = ReadHalfword(&mUnk_40);
+    mUnk_42 = ReadByte(&mUnk_42);
+    a = mEntryIndex < mEntryCount;
     b = mUnk_3e == 4;
     c = mUnk_40 == 0;
     if (mUnk_34 == 0x494e4631 && a && b && c) {
@@ -312,74 +312,74 @@ BOOL UnkStruct_020170ac::func_02016dc8() {
 }
 
 BOOL UnkStruct_020170ac::func_02016d70() {
-    MI_CpuCopy8(mUnk_54 + 32 + mUnk_38, &mUnk_48, 12);
+    MI_CpuCopy8(mFileData + 32 + mUnk_38, &mUnk_48, 12);
     mUnk_48 = func_02017134(&mUnk_48);
-    mUnk_4c = func_0201712c(&mUnk_4c);
+    mUnk_4c = ReadWord(&mUnk_4c);
     return mUnk_48 == 0x44415431;
 }
 
-s32 UnkStruct_020170ac::func_02016cd0() {
+s32 UnkStruct_020170ac::ReadEntryOffsetAndSize() {
     u32 v[2];
-    s32 i = mUnk_04;
+    s32 i = mEntryIndex;
     u32 o = i * 4 + 16;
-    u32 a = mUnk_3c - 1 == i;
-    MI_CpuCopy8(mUnk_54 + 32 + o, v, a ? 4 : 8);
-    mUnk_0c = func_0201712c(&v[0]);
+    u32 a = mEntryCount - 1 == i;
+    MI_CpuCopy8(mFileData + 32 + o, v, a ? 4 : 8);
+    mEntryOffset = ReadWord(&v[0]);
     if (a) {
-        mUnk_10 = mUnk_4c - (mUnk_0c + 8);
+        mEntrySize = mUnk_4c - (mEntryOffset + 8);
     } else {
-        mUnk_10 = func_0201712c(&v[1]) - mUnk_0c;
+        mEntrySize = ReadWord(&v[1]) - mEntryOffset;
     }
-    mUnk_08 = mUnk_0c;
+    mUnk_08 = mEntryOffset;
     return 1;
 }
 
-u8 UnkStruct_020170ac::func_02016ca4(UnkStruct_02016614 *a) {
-    return a->func_02016744(mUnk_54 + 32 + mUnk_38 + (mUnk_0c + 8));
+u8 UnkStruct_020170ac::CopyEntryToBuffer(UnkStruct_02016614 *a) {
+    return a->CopyText(mFileData + 32 + mUnk_38 + (mEntryOffset + 8));
 }
 
 Unk02016c7c *func_02016c7c(Unk02016c7c *a, u16 *b) {
-    a->mUnk_00 = b;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_0c = 0;
+    a->mText = b;
+    a->mCode = 0;
+    a->mByteSize = 0;
+    a->mInvalid = 0;
     func_02016ba0(a);
     return a;
 }
 
 void func_02016ba0(Unk02016c7c *a) {
-    u32 c = *a->mUnk_00;
+    u32 c = *a->mText;
     u32 n = 2;
     if (c <= 0xd7ff) {
     } else if (c >= 0xe000 && c <= 0xfffd) {
     } else if (c == 0xfffe) {
-        a->mUnk_0c = 1;
+        a->mInvalid = 1;
     } else if (c == 0xffff) {
-        a->mUnk_0c = 1;
+        a->mInvalid = 1;
     } else if (c >= 0xd800 && c <= 0xdfff) {
-        a->mUnk_0c = 1;
+        a->mInvalid = 1;
     } else {
-        c = *(u32 *) a->mUnk_00;
+        c = *(u32 *) a->mText;
         n = 4;
         if (c >= 0x10000 && c <= 0x10ffff) {
             u32 t = c - 0x10000;
             c = (((t >> 10) & 0x3ff) | 0xd800) | (((t & 0x3ff) | 0xdc00) << 16);
         } else {
-            a->mUnk_0c = 1;
+            a->mInvalid = 1;
         }
     }
-    a->mUnk_04 = c;
-    a->mUnk_08 = n;
+    a->mCode = c;
+    a->mByteSize = n;
 }
 
-u8 func_02016b98(u8 *a, s32 b) {
+u8 ReadByteAt(u8 *a, s32 b) {
     return a[b];
 }
 
-u16 func_02016b6c(u8 *a, s32 b) {
+u16 ReadHalfwordAt(u8 *a, s32 b) {
     u8 *p = a + b;
     u16 v = p[0] | (p[1] << 8);
-    return func_02017124(&v);
+    return ReadHalfword(&v);
 }
 
 Unk02016b34 *func_02016b34(Unk02016b34 *a, u8 *b) {
@@ -398,10 +398,10 @@ void func_02016ac8(Unk02016b34 *a, u8 *b) {
     s32 c;
     s32 d;
     u16 e;
-    func_02016b98(b, 0);
-    c = func_02016b98(b, 2);
-    d = func_02016b98(b, 3);
-    e = func_02016b6c(b, 4);
+    ReadByteAt(b, 0);
+    c = ReadByteAt(b, 2);
+    d = ReadByteAt(b, 3);
+    e = ReadHalfwordAt(b, 4);
     a->mUnk_00 = d;
     a->mUnk_04 = e;
     a->mUnk_08 = c - 6;
@@ -410,7 +410,7 @@ void func_02016ac8(Unk02016b34 *a, u8 *b) {
 }
 
 void func_02016aac(Unk02016b34 *a, u16 *b) {
-    *b = func_02016b6c(a->mUnk_0c, 0);
+    *b = ReadHalfwordAt(a->mUnk_0c, 0);
 }
 
 u16 func_02016a90(Unk02016b34 *a) {
@@ -426,7 +426,7 @@ void UnkStruct_020167f4::func_02016a78() {
 
 UnkStruct_020167f4::UnkStruct_020167f4() {
     mUnk_04 = 0;
-    mUnk_08.func_020171a0();
+    mUnk_08.Init();
 }
 
 UnkStruct_020167f4::~UnkStruct_020167f4() {
@@ -447,24 +447,24 @@ s32 UnkStruct_020167f4::func_020168b0(s32 a) {
     Unk02016c7c c;
     Unk02016b34 d;
     func_02016c7c(&c, (u16 *) mUnk_04);
-    if (c.mUnk_0c == 0) {
-        if (c.mUnk_04 == 0) {
-            if (mUnk_08.func_020171c4() != 0) {
+    if (c.mInvalid == 0) {
+        if (c.mCode == 0) {
+            if (mUnk_08.IsEmpty() != 0) {
                 FinishText();
                 r = 0;
             } else {
                 func_020167f4();
             }
-        } else if (a != 0 && c.mUnk_04 == 10) {
+        } else if (a != 0 && c.mCode == 10) {
             mUnk_08.func_02017224();
             FinishText();
             r = 0;
-        } else if (c.mUnk_04 == 26) {
+        } else if (c.mCode == 26) {
             func_02016b34(&d, mUnk_04);
             mUnk_04 += d.mUnk_08 + 6;
             ProcessCommand(&d);
         } else {
-            mUnk_04 += c.mUnk_08;
+            mUnk_04 += c.mByteSize;
             ProcessCharacter(&c);
         }
     }
@@ -496,36 +496,36 @@ void UnkStruct_020167f4::func_020167f4() {
 }
 
 UnkStruct_02016614::UnkStruct_02016614() {
-    mUnk_18 = 0;
+    mCopyFlag = 0;
     mUnk_20 = 0;
 }
 
 UnkStruct_02016614::~UnkStruct_02016614() {}
 
-u8 UnkStruct_02016614::func_02016744(u8 *a) {
-    func_020166bc(1, a);
+u8 UnkStruct_02016614::CopyText(u8 *a) {
+    CopyTextWithFlag(1, a);
     return mUnk_20;
 }
 
-u8 UnkStruct_02016614::func_02016714(UnkStruct_02016614 *a) {
-    func_020166bc(1, a->GetTextBuffer());
+u8 UnkStruct_02016614::CopyTextFromBuffer(UnkStruct_02016614 *a) {
+    CopyTextWithFlag(1, a->GetTextBuffer());
     return mUnk_20;
 }
 
-void UnkStruct_02016614::func_020166bc(u32 a, u8 *b) {
+void UnkStruct_02016614::CopyTextWithFlag(u32 a, u8 *b) {
     func_02016a78();
     func_02016890(b);
     mUnk_20 = 1;
     mUnk_1c = b;
-    mUnk_18 = a;
+    mCopyFlag = a;
     while (func_020168b0(0) != 0) {
     }
-    mUnk_18 = 0;
+    mCopyFlag = 0;
     mUnk_1c = 0;
 }
 
 void UnkStruct_02016614::FinishText() {
-    if (mUnk_18 != 1) {
+    if (mCopyFlag != 1) {
         return;
     }
     u8 *p = GetTextBuffer();
@@ -572,7 +572,7 @@ void WriteOwnerNickname(void *a) {
     }
 }
 
-void func_02016438(void *a, void *b, u32 c) {
+void WriteText(void *a, void *b, u32 c) {
     UnkStruct_02016258 *o = (UnkStruct_02016258 *) a;
     u32 n, s, i;
     s = o->GetTextBufferSize();
@@ -610,19 +610,19 @@ UnkStruct_02016258::UnkStruct_02016258() {}
 
 UnkStruct_02016258::~UnkStruct_02016258() {}
 
-void UnkStruct_02016258::func_02016268(u32 a) {
+void UnkStruct_02016258::WriteDecimal(u32 a) {
     u16 v[10];
     u32 n = GetTextBufferSize();
     MI_CpuFill8(GetTextBuffer(), 0, n);
     if (a == 0) {
-        mUnk_24[0] = data_02026670[0];
+        mUnk_24[0] = gAsciiDigits[0];
         return;
     }
     u32 i = 0;
     s32 j;
     do {
         u32 q = a / 10;
-        v[i] = data_02026670[a - q * 10];
+        v[i] = gAsciiDigits[a - q * 10];
         a = q;
         if (a == 0) {
             break;
@@ -645,11 +645,11 @@ u8 *UnkStruct_02016258::GetTextBuffer() {
     return (u8 *) mUnk_24;
 }
 
-u32 func_020161e4(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d) {
+u32 ReadEntryIntoBuffer(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d) {
     u32 r = 0;
     u32 n = b->GetTextBufferSize();
     MI_CpuFill8(b->GetTextBuffer(), r, n);
-    if (a->func_02016fd4(b, c, d) != 0) {
+    if (a->ParseEntry(b, c, d) != 0) {
         r = 1;
     }
     return r;
@@ -797,7 +797,7 @@ u32 UnkStruct_02015ec0::func_02015cf4(u32 a) {
 
 void UnkStruct_02015ec0::ProcessCharacter(Unk02016c7c *a) {
     s32 s = mUnk_30;
-    u32 v = a->mUnk_04;
+    u32 v = a->mCode;
     if (s == 0) {
         mUnk_1c += func_02015cf4(v);
     } else if (s == 1) {
@@ -899,7 +899,7 @@ Unk02015258 *func_0201596c(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, void *e, 
         u32 r = 0;
         func_02016000(p, b, c, d, func_02014ac0());
         if (func_02015f8c(p) != 0) {
-            if (func_020161e4(func_02014aa8(), &p->mUnk_20, e, f) == 0) {
+            if (ReadEntryIntoBuffer(func_02014aa8(), &p->mUnk_20, e, f) == 0) {
                 r = 1;
             }
         } else {
@@ -919,7 +919,7 @@ Unk02015258 *func_020158e4(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, UnkStruct
         u32 r = 0;
         func_02016000(p, b, c, d, f);
         if (func_02015f8c(p) != 0) {
-            if (p->mUnk_20.func_02016714(e) == 0) {
+            if (p->mUnk_20.CopyTextFromBuffer(e) == 0) {
                 r = 1;
             }
         } else {
@@ -934,11 +934,11 @@ Unk02015258 *func_020158e4(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, UnkStruct
 }
 
 u32 func_020158a0(UnkStruct_020148b4 *a, s32 b, void *c, s32 *d) {
-    return func_020161e4(func_02014aa8(), a->mUnk_1664 + b, c, d);
+    return ReadEntryIntoBuffer(func_02014aa8(), a->mUnk_1664 + b, c, d);
 }
 
 u32 func_02015874(UnkStruct_020148b4 *a, s32 b, UnkStruct_02016614 *c) {
-    return (a->mUnk_1664 + b)->func_02016714(c);
+    return (a->mUnk_1664 + b)->CopyTextFromBuffer(c);
 }
 
 void UnkStruct_020148b4::func_020157b0(s32 a) {
@@ -1058,7 +1058,7 @@ static inline Unk02057268 *func_0201518c_inline(Unk02015258 *s) {
 void UnkStruct_020148b4::func_0201518c(Unk02016c7c *a) {
     Unk02015258 *s = mUnk_15d8;
     Unk02057268 *o = func_0201518c_inline(s);
-    u32 v = a->mUnk_04;
+    u32 v = a->mCode;
     if (v == 10) {
         mUnk_15e0 += s->mUnk_151 + 16;
         func_02014d24();
@@ -1595,4 +1595,4 @@ const u32 data_0202665c[5] = {0x737, 0x738, 0xca02, 0x739, 0xc92b};
 
 UnkStruct_02017254 data_02089524;
 
-const u16 data_02026670[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};
+const u16 gAsciiDigits[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};

@@ -132,9 +132,9 @@ void BuildAndUploadOam(void) {
         }
         k += n2;
     }
-    func_02007684(data_020877e0, 0x400);
+    FlushCacheRangeOrAll(data_020877e0, 0x400);
     GX_LoadOAM(data_020877e0, 0, 0x400);
-    func_02007684(gSubOamRecords, 0x400);
+    FlushCacheRangeOrAll(gSubOamRecords, 0x400);
     GXS_LoadOAM(gSubOamRecords, 0, 0x400);
 }
 

@@ -775,7 +775,7 @@ void Camera::RefreshMatrices() {
     NNS_G3dGlb.mCamTarget = mCamTarget;
     G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    func_02007238(&mViewMatrix);
+    WriteMatrixAndInverse(&mViewMatrix);
 }
 
 void Camera::ProjectToScreenInts(Vec3 *worldPos, s32 *screenColumn, s32 *screenRow) {

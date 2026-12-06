@@ -29,7 +29,7 @@ void UnkStruct_02023a8c::UpdateFade() {
         GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a);
         GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a);
         if (a <= -16) {
-            func_02007684(&data_0208b580, 2);
+            FlushCacheRangeOrAll(&data_0208b580, 2);
             GX_LoadBGPltt(&data_0208b580, 0, 2);
             GXS_LoadBGPltt(&data_0208b580, 0, 2);
         }

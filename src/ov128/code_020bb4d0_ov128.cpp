@@ -72,7 +72,7 @@ void UnkStruct_020bbd50::func_v36() {
     func_02067258(v1, b + 0x2000);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(0xd403);
-    func_02007684(v1, 256);
+    FlushCacheRangeOrAll(v1, 256);
     GX_LoadOBJPltt(v1, 256, 256);
     GXS_LoadOBJPltt(v1, 256, 256);
     FreeBlockIfNotNull(v1);
@@ -192,7 +192,7 @@ void InitSubOamEntries(void) {
         }
     }
 
-    func_02007684(data_ov128_021043a0, 1024);
+    FlushCacheRangeOrAll(data_ov128_021043a0, 1024);
     GXS_LoadOAM(data_ov128_021043a0, 0, 1024);
 }
 

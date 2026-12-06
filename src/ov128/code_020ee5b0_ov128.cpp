@@ -431,7 +431,7 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     data_0208b594 |= 12;
     data_0208b590 |= 12;
     void *v1 = LoadFileToHeapAndStoreCache(0xdf02);
-    func_02007684(v1, 256);
+    FlushCacheRangeOrAll(v1, 256);
     GX_LoadBGPltt(v1, 256, 256);
     GXS_LoadBGPltt(v1, 256, 256);
     FreeBlockIfNotNull(v1);
@@ -440,7 +440,7 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     func_02067258(v2, (u16 *) HW_DB_OBJ_VRAM);
     FreeBlockIfNotNull(v2);
     void *v3 = LoadFileToHeapAndStoreCache(0xdf04);
-    func_02007684(v3, 256);
+    FlushCacheRangeOrAll(v3, 256);
     GX_LoadOBJPltt(v3, 0, 256);
     GXS_LoadOBJPltt(v3, 0, 256);
     FreeBlockIfNotNull(v3);

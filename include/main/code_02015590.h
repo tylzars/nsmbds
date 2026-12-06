@@ -8,7 +8,7 @@ class UnkStruct_020148b4;
 class UnkStruct_02016614;
 class UnkStruct_020170ac;
 
-u32 func_020161e4(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d);
+u32 ReadEntryIntoBuffer(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d);
 void func_020161d8(Unk02015258 *a, const Unk020148b4C *b, s32 c);
 s32 func_02016170(Unk02015258 *a, s32 b);
 u32 func_020161b0(Unk02015258 *a);

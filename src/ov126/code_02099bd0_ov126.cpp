@@ -60,7 +60,7 @@ void UnkStruct_0209a8c0::func_ov126_02099bd0(s32 a) {
             v1 = LoadFileToHeapAndStoreCache(0xd800);
             break;
     }
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     s32 v2 = data_ov126_0209a768[a / 9][a % 9];
     GXS_LoadBGPltt((u8 *) v1 + v2 * 64 + 32, v2 * 32 + 224, 32);
     FreeBlockIfNotNull(v1);

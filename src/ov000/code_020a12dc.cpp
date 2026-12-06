@@ -418,7 +418,7 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
             data_02087664[i] = 0;
         }
     }
-    func_02007168();
+    AdvanceToonTable();
     if (!((u8) (data_ov000_020ca850 & 0x26))) {
         data_02088bd8 += 1;
         UpdateProjectilePool();
@@ -1049,7 +1049,7 @@ void func_ov000_020a1470(u32 a, u32 b) {
     data_ov000_020ca8a4 = n;
     u32 v = data_ov000_020c6d94[a][1];
     UnkStruct_020148b4 *q = func_02014a9c();
-    q->mUnk_1628.func_02016268(v);
+    q->mUnk_1628.WriteDecimal(v);
     s32 k = 13;
     if (b != 0) {
         data_ov000_020ca890 = 1;

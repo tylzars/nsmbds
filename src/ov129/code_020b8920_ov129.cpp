@@ -91,7 +91,7 @@ void UnkStruct_020b979c::func_v30() {
     func_02067258(p, (u16 *) q);
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(0xdb00);
-    func_02007684(p, 0x100);
+    FlushCacheRangeOrAll(p, 0x100);
     GX_LoadOBJPltt(p, 0x100, 0x100);
     GXS_LoadOBJPltt(p, 0x100, 0x100);
     FreeBlockIfNotNull(p);
@@ -334,7 +334,7 @@ void UnkStruct_020b9698::func_v30() {
     func_02067258(p, (u16 *) q);
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(0xdb00);
-    func_02007684(p, 0x100);
+    FlushCacheRangeOrAll(p, 0x100);
     GX_LoadOBJPltt(p, 0x100, 0x100);
     GXS_LoadOBJPltt(p, 0x100, 0x100);
     FreeBlockIfNotNull(p);

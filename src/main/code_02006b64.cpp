@@ -499,11 +499,12 @@ void *data_0203997c[385] = {
     data_ov129_0211ad68, data_ov129_0211ba78, data_ov129_0211a6a0, data_ov129_0211b838, data_ov129_021199f8,
     data_ov129_0211b294, data_ov129_021191a0, data_ov129_0211b6e8, data_ov129_0211a78c, data_ov129_0211a2ac};
 
-const u16 data_02026290[32] = {0x315f, 0x315f, 0x29df, 0x16ff, 0x7ff,  0x7ff,  0x7ff,  0x7ff,  0x33ff, 0x7fff, 0x7fff,
-                               0x7fff, 0x6ff8, 0x4fea, 0x4fea, 0x4fea, 0x4fea, 0x4fea, 0x4fea, 0x672b, 0x7e6d, 0x7e6d,
-                               0x7e6d, 0x7e6d, 0x7db6, 0x7d9c, 0x7d9c, 0x7d9c, 0x381f, 0x381f, 0x381f, 0x381f};
+const u16 gDefaultToonTable[32] = {0x315f, 0x315f, 0x29df, 0x16ff, 0x7ff,  0x7ff,  0x7ff,  0x7ff,
+                                   0x33ff, 0x7fff, 0x7fff, 0x7fff, 0x6ff8, 0x4fea, 0x4fea, 0x4fea,
+                                   0x4fea, 0x4fea, 0x4fea, 0x672b, 0x7e6d, 0x7e6d, 0x7e6d, 0x7e6d,
+                                   0x7db6, 0x7d9c, 0x7d9c, 0x7d9c, 0x381f, 0x381f, 0x381f, 0x381f};
 
-void func_02007684(const void *a, u32 b) {
+void FlushCacheRangeOrAll(const void *a, u32 b) {
     if (b < 0x2000) {
         DC_FlushRange(a, b);
     } else {
@@ -511,7 +512,7 @@ void func_02007684(const void *a, u32 b) {
     }
 }
 
-void func_0200765c(const void *a, u32 b) {
+void StoreCacheRangeOrAll(const void *a, u32 b) {
     if (b < 0x2000) {
         DC_StoreRange(a, b);
     } else {
@@ -519,7 +520,7 @@ void func_0200765c(const void *a, u32 b) {
     }
 }
 
-void func_02007620(void) {
+void ResetBgScroll(void) {
     s32 i;
 
     data_02085bc0 = 0;
@@ -531,7 +532,7 @@ void func_02007620(void) {
 
 void func_0200761c(void) {}
 
-void func_0200738c(void) {
+void WriteBgScrollRegisters(void) {
     if ((data_02085bc0 & 3) == 1) {
         reg_G2_BG0OFS = (0x1ff & ((data_02085bf4[0] + data_02085c04[0]) >> 12)) |
                         (0x01ff0000 & (((data_02085be4[0] + data_02085c14[0]) >> 12) << 16));
@@ -556,7 +557,7 @@ void func_0200738c(void) {
     }
 }
 
-void func_020072b4(void) {
+void InitOrthoView(void) {
     InitG3d();
     NNS_G3dGeFlushBuffer();
     G3X_InitTable();
@@ -578,23 +579,23 @@ void ResetGeometryEngineIfPowered(void) {
     }
 }
 
-void func_02007238(const MtxFx43 *a) {
+void WriteMatrixAndInverse(const MtxFx43 *a) {
     data_02085b20 = *a;
     MTX_Inverse43(&data_02085b20, &data_02085b50);
 }
 
-void func_020071d0(void) {
+void ResetToonTable(void) {
     s32 i;
 
     data_02085b1c = 0;
     for (i = 0; i < 32; i++) {
-        data_02085b80[i] = data_02026290[i];
+        data_02085b80[i] = gDefaultToonTable[i];
     }
     reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xffffcffd;
     G3X_SetToonTable(data_02085b80);
 }
 
-void func_02007168(void) {
+void AdvanceToonTable(void) {
     u16 *p;
     s32 a;
     s32 i;
@@ -606,13 +607,13 @@ void func_02007168(void) {
     j &= 31;
     p = data_02085b80;
     for (i = 0; i < 32; i++) {
-        *p++ = data_02026290[j];
+        *p++ = gDefaultToonTable[j];
         j = (j + 1) & 31;
     }
     G3X_SetToonTable(data_02085b80);
 }
 
-void func_0200700c(void) {
+void InitDisplay(void) {
     s32 b;
     s32 a;
     u32 v;
@@ -648,8 +649,8 @@ void func_0200700c(void) {
     data_02085b18 = 0;
     data_02085b14 = 0;
     data_02085b10 = 0;
-    func_020072b4();
-    func_02007620();
+    InitOrthoView();
+    ResetBgScroll();
 }
 
 BOOL func_02006fb8(void) {
@@ -670,7 +671,7 @@ void func_02006fac(void) {
 }
 
 void func_02006f6c(void) {
-    func_0200738c();
+    WriteBgScrollRegisters();
     BuildAndUploadOam();
     if (data_0203bd34 == 3) {
         data_ov000_020cad40->func_ov000_020ae7c0();

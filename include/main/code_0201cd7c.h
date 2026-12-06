@@ -47,8 +47,8 @@ class UnkStruct_0201d9b8 {
 public:
     UnkStruct_0201d9b8();
     virtual ~UnkStruct_0201d9b8();
-    void func_0201d998(UnkStruct_020a0edc *a, u8 b);
-    void func_0201d960(UnkStruct_02039208 *a, u8 b);
+    void InitOwner(UnkStruct_020a0edc *a, u8 b);
+    void SetupPosition(UnkStruct_02039208 *a, u8 b);
     void func_0201d954(Unk0201cd7c *a);
     Unk0201cd7c *func_0201d940();
     s32 func_0201d834(s32 a, s32 b, s32 c);
@@ -67,20 +67,20 @@ public:
     s32 func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
     s32 func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
 
-    /* 04 */ UnkStruct_020a0edc *mUnk_04;
-    /* 08 */ UnkStruct_02039208 *mUnk_08;
-    /* 0c */ UnkStruct_0201d9b8 *mUnk_0c;
+    /* 04 */ UnkStruct_020a0edc *mOwner;
+    /* 08 */ UnkStruct_02039208 *mPosition;
+    /* 0c */ UnkStruct_0201d9b8 *mNextObject;
     /* 10 */ Unk0201cd7c *mUnk_10;
     /* 14 */ Unk0201cd7c *mUnk_14;
     /* 18 */ void *mUnk_18;
     /* 1c */ UnkStruct_020391e8 mUnk_1c;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 mUnk_2c;
+    /* 2c */ s16 mAngle;
     /* 2e */ u8 pad_2e[2];
     /* 30 */ u8 mUnk_30;
     /* 31 */ u8 mUnk_31;
     /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 mUnk_33;
+    /* 33 */ u8 mPositionOnly;
 };
 
 void SetHandler(s32 a);

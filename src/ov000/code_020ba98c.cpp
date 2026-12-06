@@ -276,7 +276,7 @@ void UnkStruct_020b2408::FreeBuffersAndLoadBgPalettes() {
     if (b != 0xffff && data_ov000_020c9a44[b] != 0x7a5) {
         LoadCompressedFileInto(data_ov000_020c9a44[b], p);
         func_ov000_020bcf40(this, b);
-        func_02007684(p, 0x400);
+        FlushCacheRangeOrAll(p, 0x400);
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(p, 0x7400, 0x400);
         GX_EndLoadBGExtPltt();
@@ -287,7 +287,7 @@ void UnkStruct_020b2408::FreeBuffersAndLoadBgPalettes() {
     if (b != 0xffff && data_ov000_020c9b74[b] != 0x7a5) {
         LoadCompressedFileInto(data_ov000_020c9b74[b], p);
         func_ov000_020bce40(b);
-        func_02007684(p, 0x400);
+        FlushCacheRangeOrAll(p, 0x400);
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(p, 0x4400, 0x800);
         GX_EndLoadBGExtPltt();
@@ -302,7 +302,7 @@ void UnkStruct_020b2408::FreeBuffersAndLoadBgPalettes() {
     }
     LoadCompressedFileInto(data_ov000_020c9ca4[b], p);
     func_ov000_020bcdbc(this, b);
-    func_02007684(p, 0x400);
+    FlushCacheRangeOrAll(p, 0x400);
     GX_BeginLoadBGExtPltt();
     GX_LoadBGExtPltt(p, 0x7000, 0x400);
     GX_EndLoadBGExtPltt();

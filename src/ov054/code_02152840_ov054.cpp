@@ -106,7 +106,7 @@ s32 UnkStruct_0216ccd8::TryInitOnCreate() {
     LoadFileTableToObjVramOnce(2);
     void *v3 = func_0204c0c4(0x200);
     LoadCompressedFileInto(0x73a, v3);
-    func_02007684(v3, 0x200);
+    FlushCacheRangeOrAll(v3, 0x200);
     GX_LoadOBJPltt(v3, 0, 0x200);
     func_0204c0ac(v3);
     GXS_LoadBGPltt(data_ov054_02171720, 0, 2);

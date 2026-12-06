@@ -37,7 +37,7 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
 
     c = a->mProp.p.mUnk_08 - a->mProp.p.mUnk_04;
     d = func_02044a8c(c, -4);
-    func_02007684(d, c);
+    FlushCacheRangeOrAll(d, c);
     g = ReadFileOrHalt(a, d, c);
     if (g != c) {
         return 0;
@@ -54,7 +54,7 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
     FS_CloseFile(a);
     func_02008ff4();
     if (b != 0) {
-        func_0200765c(e, c);
+        StoreCacheRangeOrAll(e, c);
     }
     return e;
 }
@@ -110,7 +110,7 @@ void *LoadFileIdToHeap(u32 a, s32 b) {
         }
         func_02008ff4();
         if (b != 0) {
-            func_0200765c(d, e);
+            StoreCacheRangeOrAll(d, e);
         }
         return d;
     }
@@ -169,12 +169,12 @@ void *LoadCompressedFileToHeap(u32 a) {
         d = func_02044a6c(e);
         func_02067258(c, (u16 *) d);
         func_02008ff4();
-        func_0200765c(d, e);
+        StoreCacheRangeOrAll(d, e);
     } else {
         OpenFileByIdOrHalt(&file, b);
         e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
         c = func_02044a8c(e, -4);
-        func_02007684(c, e);
+        FlushCacheRangeOrAll(c, e);
         g = ReadFileOrHalt(&file, c, e);
         if (g != e) {
             return 0;
@@ -185,7 +185,7 @@ void *LoadCompressedFileToHeap(u32 a) {
         func_02044a50(c);
         FS_CloseFile(&file);
         func_02008ff4();
-        func_0200765c(d, e);
+        StoreCacheRangeOrAll(d, e);
     }
     return d;
 }

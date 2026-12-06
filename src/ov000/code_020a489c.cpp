@@ -1435,7 +1435,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a9090(UnkStruct_02039208 *a, UnkStruct_020
     u32 r;
 
     mUnk_24 = g;
-    g->func_0201d960(a, h);
+    g->SetupPosition(a, h);
     g->mUnk_18 = this;
     func_ov000_020aafc0(a, b, c, d, e, f, 0);
     mUnk_b1 = -1;
@@ -1954,7 +1954,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a8114(u32 b) {
 s32 UnkStruct_020a6c28::func_ov000_020a8078() {
     s16 r = mUnk_a9;
     if ((mUnk_7c & 0x400) && mUnk_24 != 0) {
-        s16 v = mUnk_24->mUnk_2c;
+        s16 v = mUnk_24->mAngle;
         if (v < 0) {
             r = -v;
         } else {
@@ -2045,7 +2045,7 @@ s16 UnkStruct_020a6c28::func_ov000_020a7ecc(u32 b) {
         if (mUnk_24->func_0201d940() != 0 && (u16) (mUnk_24->func_0201d940()->mUnk_4e & 0x4000)) {
             v = 0;
         } else {
-            v = mUnk_24->mUnk_2c;
+            v = mUnk_24->mAngle;
             if (b != 0) {
                 v = -v;
             }

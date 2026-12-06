@@ -80,7 +80,7 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     func_02023b80(0, 0);
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
     v1 = LoadFileToHeapAndStoreCache(0xc809);
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GX_LoadBGPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     LoadCompressedFileInto(0xc806, G2_GetBG1ScrPtr());
@@ -90,7 +90,7 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     LoadCompressedFileInto(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
     LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GX_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
@@ -124,7 +124,7 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     LoadCompressedFileInto(0xd809, (u8 *) G2S_GetBG2ScrPtr() + 0x1000);
     LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     v3 = (u8 *) G2S_GetBG1CharPtr();

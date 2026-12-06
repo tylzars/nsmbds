@@ -269,7 +269,7 @@ void *LoadArchiveFromFile(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
     n = (s + 15) & ~15;
     m = func_02044b3c(c, n + 0x70, d);
     p = (u8 *) m + 0x70;
-    func_02007684(p, n);
+    FlushCacheRangeOrAll(p, n);
     if (s == ReadFileOrHalt(&f, p, s) && ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) a, p)) {
         r = m;
     } else {
@@ -469,7 +469,7 @@ s32 ReadOpenFileToBuffer(FSFile *a, void *b, u32 c) {
     if (n > c) {
         n = c;
     }
-    func_02007684(b, n);
+    FlushCacheRangeOrAll(b, n);
     r = ReadFileOrHalt(a, b, n);
     FS_CloseFile(a);
     func_02008ff4();
@@ -477,7 +477,7 @@ s32 ReadOpenFileToBuffer(FSFile *a, void *b, u32 c) {
         return 0;
     }
     func_02008e00(b);
-    func_0200765c(b, n);
+    StoreCacheRangeOrAll(b, n);
     return n;
 }
 
@@ -571,7 +571,7 @@ void *LoadOpenFileStreamed(FSFile *a, s32 b) {
     FS_CloseFile(a);
     func_02008ff4();
     if (b != 0) {
-        func_0200765c(r, n);
+        StoreCacheRangeOrAll(r, n);
     }
     return r;
 }

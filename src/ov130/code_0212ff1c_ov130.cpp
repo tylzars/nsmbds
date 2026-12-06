@@ -116,7 +116,7 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     func_02023b80(0, 0);
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
     void *v1 = LoadFileToHeapAndStoreCache(0xc809);
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GX_LoadBGPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
@@ -124,7 +124,7 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     LoadCompressedFileInto(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
     LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GX_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
@@ -158,7 +158,7 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     LoadCompressedFileInto(0xd808, (u8 *) G2S_GetBG2ScrPtr() + 0x1000);
     LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     u8 *v2 = (u8 *) G2S_GetBG1CharPtr();
@@ -274,7 +274,7 @@ void UnkStruct_02138de4::func_ov130_02131538(s32 a) {
             v1 = LoadFileToHeapAndStoreCache(0xd815);
             break;
     }
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     s32 v2 = a % 9;
     GXS_LoadBGPltt((u8 *) v1 + v2 * 0x40 + 0x20, v2 * 0x20 + 0xe0, 0x20);
     FreeBlockIfNotNull(v1);
@@ -453,7 +453,7 @@ void UnkStruct_02138de4::func_ov130_02130e00() {
     void *v2;
     v2 = LoadFileToHeapAndStoreCache(0xc809);
     v1 = v2;
-    func_02007684(v1, 0x200);
+    FlushCacheRangeOrAll(v1, 0x200);
     GXS_LoadBGPltt(v1, 0, 224);
     FreeBlockIfNotNull(v1);
     switch (data_ov130_021395f0) {
@@ -476,7 +476,7 @@ void UnkStruct_02138de4::func_ov130_02130e00() {
             break;
     }
 
-    func_02007684(v2, 0x200);
+    FlushCacheRangeOrAll(v2, 0x200);
     for (v3 = 0; v3 < 8; v3++) {
         GXS_LoadBGPltt((u8 *) v2 + v3 * 64, 224 + v3 * 32, 32);
     }
@@ -493,7 +493,7 @@ void UnkStruct_02138de4::func_ov130_02130dd4() {
 void UnkStruct_02138de4::func_ov130_02130d94() {
     MIi_CpuCopy32((u32 *) HW_BG_PLTT, (u32 *) mUnk_118, 0x200);
     MIi_CpuCopy32((u32 *) HW_DB_BG_PLTT, (u32 *) ((u8 *) mUnk_118 + 0x200), 0x200);
-    func_02007684(mUnk_118, 0x400);
+    FlushCacheRangeOrAll(mUnk_118, 0x400);
 }
 
 void UnkStruct_02138de4::UploadMainAndSubBgPalettes() {

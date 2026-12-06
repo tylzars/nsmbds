@@ -234,7 +234,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     }
     data_ov000_020cad40->func_ov000_020ad06c();
     func_ov010_020f9a38();
-    func_020071d0();
+    ResetToonTable();
     s32 v26;
     for (v26 = 0; v26 < 2; v26++) {
         UnkStruct_021284e8 *v27 = GetObjectBySlot(v26);

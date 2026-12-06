@@ -616,6 +616,6 @@ void InitSubOamGrid(void) {
             rowTop += 64, tileRow += 8;
         } while (rowTop < 192);
     }
-    func_02007684(gSubOamCopy, 1024);
+    FlushCacheRangeOrAll(gSubOamCopy, 1024);
     GXS_LoadOAM(gSubOamCopy, 0, 1024);
 }

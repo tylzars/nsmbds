@@ -596,7 +596,7 @@ s32 Karon::TryInitOnCreate() {
                                  &data_ov024_0213f138, 0);
     mUnk_564.mUnk_04 = (UnkStruct_020986e0 *) this;
     mUnk_564.mUnk_24 = &mUnk_61c;
-    mUnk_61c.func_0201d960(&mUnk_650, 0);
+    mUnk_61c.SetupPosition(&mUnk_650, 0);
     mUnk_61c.mUnk_18 = &mUnk_564;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov024_0213f0dc[mUnk_2bd];

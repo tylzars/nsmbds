@@ -19,7 +19,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_020a11a8::UnkStruct_020a11a8() {
     mUnk_1d0.mUnk_24 = &mUnk_288;
-    mUnk_288.func_0201d998(this, 0);
+    mUnk_288.InitOwner(this, 0);
     mUnk_288.mUnk_18 = &mUnk_1d0;
     mUnk_2bc = 0;
     mUnk_2bf = 0;

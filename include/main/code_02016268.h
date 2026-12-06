@@ -4,23 +4,23 @@
 
 class UnkStruct_020171a0 {
 public:
-    void func_020171a0();
+    void Init();
     void func_020171c0();
-    BOOL func_020171c4();
+    BOOL IsEmpty();
     void func_020171d8(u8 **a);
     u8 **func_020171f4();
     void func_02017204();
     void func_02017224();
 
     /* 00 */ u8 *mUnk_00[3];
-    /* 0c */ u32 mUnk_0c;
+    /* 0c */ u32 mCount;
 };
 
 struct Unk02016c7c {
-    /* 00 */ u16 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
+    /* 00 */ u16 *mText;
+    /* 04 */ u32 mCode;
+    /* 08 */ u32 mByteSize;
+    /* 0c */ u8 mInvalid;
 };
 
 struct Unk02016b34 {
@@ -37,18 +37,18 @@ class UnkStruct_020170ac {
 public:
     UnkStruct_020170ac();
     virtual ~UnkStruct_020170ac();
-    u8 func_02016ca4(UnkStruct_02016614 *a);
-    s32 func_02016cd0();
+    u8 CopyEntryToBuffer(UnkStruct_02016614 *a);
+    s32 ReadEntryOffsetAndSize();
     BOOL func_02016d70();
     BOOL func_02016dc8();
     bool func_02016e98();
-    void func_02016f68(void *a, s32 *b);
-    bool func_02016fd4(UnkStruct_02016614 *a, void *b, s32 *c);
+    void SetupFileData(void *a, s32 *b);
+    bool ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c);
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mEntryIndex;
     /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 0c */ u32 mEntryOffset;
+    /* 10 */ u32 mEntrySize;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u32 mUnk_1c;
@@ -58,7 +58,7 @@ public:
     /* 30 */ u32 mUnk_30;
     /* 34 */ u32 mUnk_34;
     /* 38 */ u32 mUnk_38;
-    /* 3c */ u16 mUnk_3c;
+    /* 3c */ u16 mEntryCount;
     /* 3e */ u16 mUnk_3e;
     /* 40 */ u16 mUnk_40;
     /* 42 */ u8 mUnk_42;
@@ -66,7 +66,7 @@ public:
     /* 48 */ u32 mUnk_48;
     /* 4c */ u32 mUnk_4c;
     /* 50 */ u32 mUnk_50;
-    /* 54 */ u8 *mUnk_54;
+    /* 54 */ u8 *mFileData;
 };
 
 class UnkStruct_020167f4 {
@@ -95,11 +95,11 @@ public:
     virtual void FinishText();
     virtual u32 GetTextBufferSize() = 0;
     virtual u8 *GetTextBuffer() = 0;
-    void func_020166bc(u32 a, u8 *b);
-    u8 func_02016714(UnkStruct_02016614 *a);
-    u8 func_02016744(u8 *a);
+    void CopyTextWithFlag(u32 a, u8 *b);
+    u8 CopyTextFromBuffer(UnkStruct_02016614 *a);
+    u8 CopyText(u8 *a);
 
-    /* 18 */ u32 mUnk_18;
+    /* 18 */ u32 mCopyFlag;
     /* 1c */ u8 *mUnk_1c;
     /* 20 */ u8 mUnk_20;
     /* 21 */ u8 pad_21[3];
@@ -141,27 +141,27 @@ public:
     virtual ~UnkStruct_02016258();
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
-    void func_02016268(u32 a);
+    void WriteDecimal(u32 a);
 
     /* 24 */ u16 mUnk_24[11];
 };
 
-extern const u16 data_02026670[10];
+extern const u16 gAsciiDigits[10];
 
 extern "C" {}
 
-u8 func_0201711c(void *a);
-u16 func_02017124(void *a);
-u32 func_0201712c(void *a);
+u8 ReadByte(void *a);
+u16 ReadHalfword(void *a);
+u32 ReadWord(void *a);
 u32 func_02017134(void *a);
 
-void func_02016438(void *a, void *b, u32 c);
+void WriteText(void *a, void *b, u32 c);
 void WriteOwnerNickname(void *a);
 u16 func_02016a90(Unk02016b34 *a);
 void func_02016aac(Unk02016b34 *a, u16 *b);
 void func_02016ac8(Unk02016b34 *a, u8 *b);
 Unk02016b34 *func_02016b34(Unk02016b34 *a, u8 *b);
-u16 func_02016b6c(u8 *a, s32 b);
-u8 func_02016b98(u8 *a, s32 b);
+u16 ReadHalfwordAt(u8 *a, s32 b);
+u8 ReadByteAt(u8 *a, s32 b);
 void func_02016ba0(Unk02016c7c *a);
 Unk02016c7c *func_02016c7c(Unk02016c7c *a, u16 *b);
