@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 #include "main/code_02003bf8.h"
+#include "main/code_02026014.h"
 #include "main/code_02016e98.h"
 #include "main/code_020030d8.h"
 
@@ -375,11 +376,6 @@ struct Unk0215cb50 {
     /* 08 */ Unk02159fd4Fn mUnk_08;
 };
 
-struct UnkStruct_0215aa00 : Unk02003bf8D {
-    UnkStruct_0215aa00() {}
-    ~UnkStruct_0215aa00() {}
-};
-
 class UnkStruct_02159fd4 {
 public:
     UnkStruct_02159fd4();
@@ -404,7 +400,7 @@ public:
 
     /* 00 */ Unk02159fd4Fn mUnk_00;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ UnkStruct_0215aa00 mUnk_0c[2][5];
+    /* 0c */ UnkStruct_02026014 mUnk_0c[2][5];
     /* 34 */ UnkStruct_020030d8 mUnk_34[6];
     /* 7c */ s16 mUnk_7c[5];
     /* 86 */ s16 mUnk_86[5];

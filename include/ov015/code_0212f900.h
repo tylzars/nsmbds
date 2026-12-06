@@ -55,9 +55,9 @@ public:
     BOOL AdvanceIntro();
     BOOL AdvanceUntilBitSet();
     s32 ApplyBoundsContactDamage();
-    void func_ov015_02133594(s32 a);
-    void func_ov015_0213388c(s32 a);
-    void func_ov015_02133a98(s32 a);
+    virtual void func_v43();
+    virtual void func_v50();
+    virtual void func_v51();
     void AddDamageAndStartBlink(s32 a);
     static BOOL LoadBossPackunFiles();
 

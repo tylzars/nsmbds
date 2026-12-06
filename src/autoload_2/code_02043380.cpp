@@ -599,8 +599,8 @@ u32 func_02043380(u32 *a) {
 }
 
 inline UnkStruct_02026014::UnkStruct_02026014(s16 a, s16 b) {
-    mUnk_00 = a;
-    mUnk_02 = b;
+    x = a;
+    y = b;
 }
 
 s32 data_0208b668;

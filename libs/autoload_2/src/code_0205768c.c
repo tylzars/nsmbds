@@ -67,7 +67,7 @@ BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     if (g < d->mNumEntry) {
         h = 0;
         do {
-            i = NNS_G3dGetResDataByName((Unk0205a390 *) &tex->mDict,
+            i = NNS_G3dGetResDataByName((NNSG3dResDict *) &tex->mDict,
                                         (Unk0205a390K *) ((u8 *) d + d->mOfsEntry +
                                                           ((NNSG3dResDictPlttData *) ((u8 *) d + d->mOfsEntry))->mFlag +
                                                           h));
@@ -133,7 +133,7 @@ BOOL NNS_G3dBindMdlPltt(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     if (g < d->mNumEntry) {
         h = 0;
         do {
-            i = NNS_G3dGetResDataByName((Unk0205a390 *) ((u8 *) tex + tex->mPlttInfo.mOfsDict),
+            i = NNS_G3dGetResDataByName((NNSG3dResDict *) ((u8 *) tex + tex->mPlttInfo.mOfsDict),
                                         (Unk0205a390K *) ((u8 *) d + d->mOfsEntry +
                                                           ((NNSG3dResDictPlttData *) ((u8 *) d + d->mOfsEntry))->mFlag +
                                                           h));

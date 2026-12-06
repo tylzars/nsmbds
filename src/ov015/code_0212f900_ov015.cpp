@@ -249,7 +249,7 @@ void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *o
     }
 }
 
-void BossPackun::func_ov015_02133a98(s32 a) {
+void BossPackun::func_v51() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -282,7 +282,7 @@ void BossPackun::func_ov015_02133a98(s32 a) {
     SetCurrentFunc(data_ov015_021346e8, 0);
 }
 
-void BossPackun::func_ov015_0213388c(s32 a) {
+void BossPackun::func_v50() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -318,7 +318,7 @@ void BossPackun::func_ov015_0213388c(s32 a) {
     }
 }
 
-void BossPackun::func_ov015_02133594(s32 a) {
+void BossPackun::func_v43() {
     if (mBlinkTimer != 0) {
         return;
     }

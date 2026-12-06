@@ -1,5 +1,6 @@
 #include "main/code_02003bf8.h"
 #include "main/code_020018ec.h"
+#include "main/code_02026014.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02063894.h"
@@ -384,7 +385,7 @@ void UnkStruct_02003878::func_0200387c() {
     mUnk_10.func_0200b39c(mUnk_40, mUnk_42, 0, mUnk_7c, 0, &l, 0, 0, 0);
 }
 
-void UnkStruct_02003878::func_02003878() {}
+UnkStruct_02026014::~UnkStruct_02026014() {}
 
 u8 data_02085880[4];
 Unk02055978 *data_02085894[2];

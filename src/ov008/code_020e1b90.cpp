@@ -49,7 +49,7 @@ void func_ov008_020e2ae0(const void *a, u32 b, u32 c) {
     GX_EndLoadTexPltt();
 }
 
-s32 func_ov008_020e2aa4(Unk0205a390 *a, const u8 *b) {
+s32 func_ov008_020e2aa4(NNSG3dResDict *a, const u8 *b) {
     Unk0205a390K v1;
     v1.mUnk_00 = 0;
     v1.mUnk_04 = 0;
@@ -72,7 +72,7 @@ s32 Unk020207f4B::func_ov008_020e2a68() {
 }
 
 s32 func_ov008_020e2a50(NNSG3dResMdl *a, const char *b) {
-    return func_ov008_020e2aa4((Unk0205a390 *) ((u8 *) a + a->mOfsMat + 4), (const u8 *) b);
+    return func_ov008_020e2aa4((NNSG3dResDict *) ((u8 *) a + a->mOfsMat + 4), (const u8 *) b);
 }
 
 void func_ov008_020e29cc(void) {

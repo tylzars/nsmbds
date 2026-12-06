@@ -19,16 +19,8 @@ typedef struct Unk0205a390E {
     /* 02 */ u16 mUnk_02;
 } Unk0205a390E;
 
-typedef struct Unk0205a390 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02[4];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ NNSG3dResDictTreeNode mUnk_08[1];
-} Unk0205a390;
-
-s32 NNS_G3dGetResDictIdxByName(Unk0205a390 *dict, const Unk0205a390K *name);
-void *NNS_G3dGetResDataByName(Unk0205a390 *dict, Unk0205a390K *name);
+s32 NNS_G3dGetResDictIdxByName(NNSG3dResDict *dict, const Unk0205a390K *name);
+void *NNS_G3dGetResDataByName(NNSG3dResDict *dict, Unk0205a390K *name);
 
 #ifdef __cplusplus
 }

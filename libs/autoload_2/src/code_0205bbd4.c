@@ -42,7 +42,7 @@ void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, Unk0205bd90B *pResAnm, Unk02
     i = 0;
     while (i < pResAnm->mUnk_0d) {
         u8 *q = (u8 *) pResAnm + 12 + pResAnm->mUnk_12;
-        r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
+        r = NNS_G3dGetResDictIdxByName((NNSG3dResDict *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             pAnmObj->mMapData[r] = i | 0x100;
         }
@@ -56,7 +56,7 @@ void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatA
     u32 h;
     u32 r;
 
-    p = NNS_G3dGetResDataByName((Unk0205a390 *) &pTex->mDict, (Unk0205a390K *) pTexName);
+    p = NNS_G3dGetResDataByName((NNSG3dResDict *) &pTex->mDict, (Unk0205a390K *) pTexName);
     if ((p->mUnk_00 & 0x1c000000) != 0x14000000) {
         r = pTex->mTexInfo.mVramKey & 0xffff;
     } else {
@@ -77,7 +77,7 @@ void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMa
     u16 x;
     u16 y;
 
-    p = NNS_G3dGetResDataByName((Unk0205a390 *) ((u8 *) pTex + pTex->mPlttInfo.mOfsDict), (Unk0205a390K *) pPlttName);
+    p = NNS_G3dGetResDataByName((NNSG3dResDict *) ((u8 *) pTex + pTex->mPlttInfo.mOfsDict), (Unk0205a390K *) pPlttName);
     x = pTex->mPlttInfo.mVramKey;
     y = p->mUnk_00;
     if (!(p->mUnk_02 & 1)) {

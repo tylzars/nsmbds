@@ -222,7 +222,6 @@ public:
 
 class UnkStruct_02003878 {
 public:
-    void func_02003878();
     void func_0200387c();
     void func_02003904();
     void func_02003940();

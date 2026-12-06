@@ -236,7 +236,7 @@ void UnkStruct_02159fd4::func_ov052_0215a8d0() {
 
 void UnkStruct_02159fd4::func_ov052_0215a800(UnkStruct_0215954c *a) {
     const s32 *v2 = data_ov052_0215af30[a->mUnk_03].mUnk_04;
-    UnkStruct_0215aa00 *v3 = &mUnk_0c[0][0];
+    UnkStruct_02026014 *v3 = &mUnk_0c[0][0];
     s32 i;
     s32 j;
     s32 k;

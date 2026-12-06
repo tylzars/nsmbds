@@ -10,7 +10,6 @@ struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
 struct Unk0205a70c;
 
-struct Unk0205a390;
 
 struct Unk02018fb8B {
     /* 00 */ NNSG3dAnmObj *mUnk_00;

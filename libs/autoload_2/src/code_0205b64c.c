@@ -61,7 +61,7 @@ void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk02
     i = 0;
     while (i < pResAnm->mUnk_09) {
         u8 *q = (u8 *) pResAnm + 8 + pResAnm->mUnk_0e;
-        r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
+        r = NNS_G3dGetResDictIdxByName((NNSG3dResDict *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             pAnmObj->mMapData[r] = i | 0x100;
         }

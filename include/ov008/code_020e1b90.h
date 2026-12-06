@@ -2,8 +2,9 @@
 
 #include "types.h"
 
+struct NNSG3dResDict;
+
 struct NNSG3dResMdl;
-struct Unk0205a390;
 class UnkStruct_020141b8;
 class UnkStruct_020ee2dc;
 
@@ -21,7 +22,7 @@ extern Unk020f164c data_ov008_020f164c[10];
 extern UnkStruct_020141b8 data_ov008_020f15d0;
 
 s32 func_ov008_020e2a50(NNSG3dResMdl *a, const char *b);
-s32 func_ov008_020e2aa4(Unk0205a390 *a, const u8 *b);
+s32 func_ov008_020e2aa4(NNSG3dResDict *a, const u8 *b);
 void func_ov008_020e2ae0(const void *a, u32 b, u32 c);
 void func_ov008_020e2b14(const void *a, u32 b, u32 c);
 BOOL func_ov008_020e2b48(u8 *a, s32 b, s32 c, u8 d);
