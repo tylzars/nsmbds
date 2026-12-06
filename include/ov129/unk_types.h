@@ -1387,9 +1387,9 @@ extern s32 data_ov129_02121bcc;
 
 extern s32 data_ov129_02121bd8;
 
-extern s16 data_ov129_02121ee4;
+extern s16 gMultiSharedAppearanceCount;
 
-extern s16 data_ov129_02121ee8;
+extern s16 gMultiMoveKind;
 
 extern s32 data_ov129_02122104;
 
@@ -1427,7 +1427,7 @@ extern s32 data_ov129_0211875c;
 
 extern s32 gAppearPosY;
 
-extern s32 data_ov129_02119d38;
+extern s32 gMultiChainCount;
 
 class UnkStruct_020e0b50;
 typedef void (UnkStruct_020e0b50::*Unk020e0b50Fn)();
@@ -1449,8 +1449,8 @@ extern Unk020e0a30Fn data_ov129_02119dfc;
 extern u32 *data_ov127_020b3eb4[];
 extern void *data_ov129_0211bd24[];
 extern void *data_ov129_0211bccc[];
-extern const s16 data_ov129_02115794[];
-extern const s32 data_ov129_021157a4[];
+extern const s16 gMultiMoveKindByLatestValue[];
+extern const s32 gMultiChainCountByLatestValue[];
 extern Unk020e0a30Fn data_ov129_02119de4;
 extern Unk020e0a30Fn data_ov129_02119dec;
 extern Unk020e0a30Fn data_ov129_02119e0c;
@@ -1466,10 +1466,10 @@ extern Unk020e0b50Fn data_ov129_02119d8c;
 extern Unk020e0b50Fn data_ov129_02119d94;
 extern Unk020e0b50Fn data_ov129_02119e04;
 extern Unk020e0b50Fn data_ov129_02119e14;
-extern u16 data_ov129_02121ee0;
-extern u16 data_ov129_02121eec[];
-extern u16 data_ov129_02121ef4[];
-extern void *data_ov129_02121f14[];
+extern u16 gMultiSharedAppearanceBits;
+extern u16 gMultiSharedAppearanceIndices[];
+extern u16 gMultiAppearanceByIndex[];
+extern void *gMultiSegmentImages[];
 extern void *data_ov127_020b3ee4[];
 struct Unk020247c8;
 

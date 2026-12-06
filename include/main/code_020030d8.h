@@ -9,7 +9,7 @@ public:
     void func_ov109_02189aac();
     void StartTokenToAmount(s16 b, s32 c, s32 d);
     void StartTokensToTallyWithSound(s16 b, s16 c, s32 d);
-    void func_ov129_020e42e0(s16 b);
+    void RemoveLifeAndStartMarkerAtPos(s16 b);
     void func_ov129_020e59a4(s16 b);
     void func_ov129_020e59fc(s16 b);
     void func_ov129_020e5a58(s16 b);

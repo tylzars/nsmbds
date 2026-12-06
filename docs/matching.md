@@ -82,7 +82,7 @@
 - The same two values made twice from the members, only the scratch registers rotated -> the second pair goes into the
   locals of the first, the members read without pointers (UnkStruct_020d0b14::ReflectAtWallsAndCorners).
 - A local picked from two others, it and the local declared next in each other's registers -> if/else instead of `?:`
-  (UnkStruct_020e41d4::func_ov129_020e46ec).
+  (UnkStruct_020e41d4::DrawLifeIcons).
 - A value replaced on a condition by a conditional load and used once more,
   in a register after those of the named locals -> `c = k != 0 ? m : c;`, not `if (k != 0) { c = m; }`
   (UnkStruct_020148b4::func_02014fe8).
@@ -527,7 +527,7 @@
   (UnkStruct_020dbc74::WriteBinMarkerTiles, UnkStruct_020ce2dc::WriteBinMarkerTiles and WriteBinTiles).
 - A constant start value kept in a register (`add r0, r5, r0, asr #1`) instead of folded into the sum -> `c += (s16) (x
   >> 1);` with the cast; the loop's other values from `i` (`i * 6144`), not counters
-  (UnkStruct_020d0f3c::DrawSegmentsInRow, UnkStruct_020e0b50::func_ov129_020e0f44).
+  (UnkStruct_020d0f3c::DrawSegmentsInRow, UnkStruct_020e0b50::DrawSegmentsInRow).
 - A value summed in each turn of the outer loop in a stack slot after the counter, other stepped values in registers
   below the counter -> products of the counters (`i * k`, `j * 256 - 384`), no stepped variables; their order follows
   the lines (UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
@@ -590,7 +590,7 @@
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
   (UnkStruct_020f53e4::func_ov129_020f7c50, UnkStruct_02110428::func_v18, UnkStruct_020e90c0::func_v18).
 - `d += 16` folded into the calls of the loop after it, where it should stay before the loop -> a second local `e = d;`
-  for the loop (UnkStruct_020e41d4::func_ov129_020e46ec).
+  for the loop (UnkStruct_020e41d4::DrawLifeIcons).
 - The shifts of a 16-bit loop value and of its limit mixed in another order -> the limit in an s32 local (`h = (s16) g;`
   with g an s32 set from `(u16) (k + 0x170)`) and the loop on a u16 copy of the start value
   (UnkStruct_020b2408::func_ov000_020b0714).
@@ -920,9 +920,9 @@
   constructor and three member stores, the second from a local (UnkStruct_0214ab14::func_ov042_0214b6d8).
 - The copy of an array element made through the element's own pointer in a register -> the copy constructor
   `b(mUnk_18[i])`, not a constructor with both members (UnkStruct_020d0f3c::DrawSegments,
-  UnkStruct_020e0b50::func_ov129_020e12d0).
+  UnkStruct_020e0b50::DrawSegments).
 - A value set in an inner block that has the first stack slot -> declare it above the loop
-  (UnkStruct_020d0f3c::DrawSegments, UnkStruct_020e0b50::func_ov129_020e12d0).
+  (UnkStruct_020d0f3c::DrawSegments, UnkStruct_020e0b50::DrawSegments).
 - Two values loaded together before the first store, each used once -> set each local twice so that the load stays where
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
   members through inlines so that they are loaded again (UnkStruct_020e1544::AdvanceDragThenLaunchOnRelease and
