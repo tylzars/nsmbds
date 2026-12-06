@@ -183,7 +183,7 @@ void UnkStruct_020cee6c::func_ov010_020cf040(u32 a) {
     UnkStruct_020391e8 v;
     v.mUnk_04 = data_ov000_020c4ec4[r] * 0xc00;
     v.mUnk_08 = 0x3000;
-    p->func_v29(&v, 0);
+    p->TryKnockBackHeavy(&v, 0);
     mUnk_40b[a] = 1;
 }
 

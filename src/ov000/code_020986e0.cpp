@@ -3433,7 +3433,7 @@ void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
             return;
         }
     }
-    s->func_v25(r, 0, 0x4000, 0);
+    s->TryTakeDamage(r, 0, 0x4000, 0);
 }
 
 void func_ov000_0209997c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {

@@ -118,7 +118,7 @@ void UnkStruct_0213250c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         UnkStruct_020391e8 w;
         w.mUnk_04 = data_ov018_021323a0[i];
         w.mUnk_08 = 0x2000;
-        p->func_v27(&w);
+        p->KnockBackOrNudgeLight(&w);
         mUnk_524 = 8;
         func_02012398(0x151, &mUnk_5c);
         func_02022b64(0x56, &v);
@@ -198,7 +198,7 @@ void UnkStruct_0213250c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
                 func_02012398(0x151, &mUnk_5c);
             }
         } else {
-            p->func_v25(this, 0, 0x4000, 0);
+            p->TryTakeDamage(this, 0, 0x4000, 0);
         }
     }
 }

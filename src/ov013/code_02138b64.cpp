@@ -127,7 +127,7 @@ s32 Koopafire::ResolvePlayerContact() {
                 if (func_ov000_02098dd8(mUnk_5c.y, &mUnk_120, touchedObject->mUnk_11e) != 0) {
                     return 2;
                 }
-                touchedObject->func_v25(this, 0, 0x4000, 0);
+                touchedObject->TryTakeDamage(this, 0, 0x4000, 0);
                 return 1;
             }
         }

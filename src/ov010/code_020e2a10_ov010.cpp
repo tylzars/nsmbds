@@ -414,7 +414,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
             return;
         }
         if (func_ov010_020e3198_inline(slotObject)) {
-            slotObject->func_v25(0, 0, 0x4000, 0);
+            slotObject->TryTakeDamage(0, 0, 0x4000, 0);
             return;
         }
         if ((slotObject->mUnk_77c & 0x4000000) != 0) {
@@ -432,7 +432,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
         UnkStruct_020391e8 horizontalVector;
         horizontalVector.mUnk_04 = data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mUnk_cc.x & 0x80000000) >> 31)] * 0x1600;
         horizontalVector.mUnk_08 = 0;
-        slotObject->func_v30(&horizontalVector);
+        slotObject->TryKnockBackLight(&horizontalVector);
     }
 }
 
@@ -505,7 +505,7 @@ BOOL Projectile::AdvanceDiagonal() {
                         func_02012398(0x125, &mPos);
                         CreateEmittersAndRemove();
                     } else {
-                        hitObject->func_v25(0, 0, 0x4000, 0);
+                        hitObject->TryTakeDamage(0, 0, 0x4000, 0);
                     }
                     return 1;
                 }
@@ -594,7 +594,7 @@ BOOL Projectile::AdvanceKindThree() {
                     if (func_ov010_020e2a3c_inline2(hitObject) || (hitObject->mUnk_778 & 0x400000) != 0) {
                         func_02012398(0x125, &mPos);
                     } else {
-                        hitObject->func_v25(0, 0, 0x4000, 0);
+                        hitObject->TryTakeDamage(0, 0, 0x4000, 0);
                     }
                     CreateEmittersAndRemove();
                     return 1;

@@ -786,7 +786,7 @@ void UnkStruct_02178b04::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         if (func_ov011_0212bba4(b) == 1) {
             return;
         }
-        v1->func_v25(this, 0, 0x4000, 0);
+        v1->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 

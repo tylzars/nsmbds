@@ -451,7 +451,7 @@ void KoopaNew::func_ov013_02137ed0(UnkStruct_021284e8 *slotObject) {
             pushVelocity.mUnk_04 = gPushXByScale[scaleIndex];
             pushVelocity.mUnk_08 = gPushYByScale[scaleIndex];
         }
-        slotObject->func_v29(&pushVelocity, 0);
+        slotObject->TryKnockBackHeavy(&pushVelocity, 0);
         mContactTimer = 40;
     } else {
         (this->*mContactFunc)(slotObject);
@@ -468,7 +468,7 @@ void KoopaNew::func_ov013_02137e38(UnkStruct_021284e8 *slotObject) {
     if (func_ov013_02137e38_inline(slotObject)) {
         return;
     }
-    slotObject->func_v25(this, 0, 0x4000, 0);
+    slotObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 void KoopaNew::func_ov013_02137d88(UnkStruct_021284e8 *slotObject) {
@@ -479,10 +479,10 @@ void KoopaNew::func_ov013_02137d88(UnkStruct_021284e8 *slotObject) {
     pushVelocity.mUnk_04 = -0x3800;
     pushVelocity.mUnk_08 = 0x6000;
     if (func_ov013_02137d88_inline(mFlashTimer)) {
-        slotObject->func_v25(this, 0, 0x4000, 0);
+        slotObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
     slotObject->mUnk_79c = 127;
-    slotObject->func_v29(&pushVelocity, 0);
+    slotObject->TryKnockBackHeavy(&pushVelocity, 0);
 }
 
 void KoopaNew::func_v60(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *otherObject) {
@@ -609,7 +609,7 @@ void KoopaNew::func_ov013_021378a4(UnkStruct_021284e8 *slotObject) {
     UnkStruct_020391e8 pushVelocity;
     pushVelocity.mUnk_04 = pushXBySide.mUnk_00[func_ov000_0209acd4(this, &mUnk_5c)];
     pushVelocity.mUnk_08 = 0x2000;
-    slotObject->func_v27(&pushVelocity);
+    slotObject->KnockBackOrNudgeLight(&pushVelocity);
 }
 
 void KoopaNew::SetupDefeat() {

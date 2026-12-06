@@ -200,7 +200,7 @@ void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *o
         UnkStruct_020391e8 pushVelocity;
         pushVelocity.mUnk_04 = gPushVelocityXBySide[sideIndex];
         pushVelocity.mUnk_08 = 0x2000;
-        player->func_v27(&pushVelocity);
+        player->KnockBackOrNudgeLight(&pushVelocity);
         mContactTimer = 8;
         func_02012398(0x151, &mUnk_5c);
         func_02022b64(0x56, &otherPos);
@@ -375,7 +375,7 @@ void BossPackun::func_v43() {
         }
     } else {
         mHasPlayerContact = 1;
-        player->func_v25(this, 0, 0x4000, 0);
+        player->TryTakeDamage(this, 0, 0x4000, 0);
         s32 r;
         if (mUnk_2bd == 0) {
             r = 0x3000;

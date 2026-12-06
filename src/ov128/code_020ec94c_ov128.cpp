@@ -722,7 +722,6 @@ void SideBlink::DrawBlink(s32 verticalScroll) {
     DrawEntriesOnBoth(data_ov128_02101558, 208, gSideImageY[mSide] - verticalScroll - 8, -1, -1);
 }
 
-
 StackedNumberPopup *gActiveStackedPopupHead;
 s32 gStackedPopupCount;
 StackedNumberPopup *gStackedPopups;

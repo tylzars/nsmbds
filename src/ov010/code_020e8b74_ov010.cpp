@@ -117,7 +117,7 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
                     func_02012398(0xe2, &mPos);
                     return 2;
                 }
-                object->func_v25(0, 0, 0x4000, 0);
+                object->TryTakeDamage(0, 0, 0x4000, 0);
                 return 1;
             }
             func_02012398(0x70, &mPos);

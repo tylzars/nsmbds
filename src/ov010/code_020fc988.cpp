@@ -10588,7 +10588,7 @@ void UnkStruct_021284e8::StartJumpAfterContact(s32 *speedPtr) {
 
 void UnkStruct_021284e8::ShoveWithSpeedX(s32 *speedPtr, s32 shoveArgument, s32 createEmitters) {
     UnkStruct_020391e8 record(*speedPtr, func_ov011_0212b210(0x3000));
-    func_v29(&record, shoveArgument);
+    TryKnockBackHeavy(&record, shoveArgument);
     if (createEmitters != 0) {
         gContactPosition.CreateEmittersAtThis();
     }
@@ -10683,7 +10683,7 @@ void UnkStruct_021284e8::func_ov010_0210ac7c(UnkStruct_021284e8 *other, s32 *col
 }
 
 void UnkStruct_021284e8::func_ov010_0210ac18(UnkStruct_021284e8 *other, s32 c) {
-    other->func_v25(this, 0x2000, 0x4000, 1);
+    other->TryTakeDamage(this, 0x2000, 0x4000, 1);
     mUnk_b4 = -mUnk_b4;
     mUnk_b8 = -mUnk_b8;
     mUnk_cc.y = 0x3000;
@@ -10709,7 +10709,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210ab3c(UnkStruct_021284e8 *other, s32 *col
         if (func_ov010_0210a808_inline1(other)) {
             other->ShoveOppositeSign(colliderEntryPtr, 0);
         } else {
-            other->func_v25(this, 0, 0x4000, 0);
+            other->TryTakeDamage(this, 0, 0x4000, 0);
         }
         return 1;
     }
@@ -10726,13 +10726,13 @@ BOOL UnkStruct_021284e8::func_ov010_0210aa0c(UnkStruct_021284e8 *other, s32 *col
             ShoveBothOpposite(other, colliderEntryPtr);
             return 1;
         }
-        other->func_v25(this, 0, 0x4000, 0);
+        other->TryTakeDamage(this, 0, 0x4000, 0);
         return 1;
     }
     if (!func_ov010_0210a808_inline1(other)) {
         return 0;
     }
-    this->func_v25(other, 0, 0x4000, 0);
+    this->TryTakeDamage(other, 0, 0x4000, 0);
     return 1;
 }
 
@@ -10745,20 +10745,20 @@ BOOL UnkStruct_021284e8::func_ov010_0210a808(UnkStruct_021284e8 *other, s32 *col
             switch (gContactSide) {
                 case 2:
                     if (func_ov010_0210abdc() != 0) {
-                        other->func_v25(this, 0, 0x4000, 0);
+                        other->TryTakeDamage(this, 0, 0x4000, 0);
                         return 1;
                     }
                     break;
                 case 3:
                     if (other->func_ov010_0210abdc() != 0) {
-                        this->func_v25(other, 0, 0x4000, 0);
+                        this->TryTakeDamage(other, 0, 0x4000, 0);
                         return 1;
                     }
                     break;
             }
             break;
         case 3:
-            this->func_v25(other, 0, 0x4000, 0);
+            this->TryTakeDamage(other, 0, 0x4000, 0);
             return 1;
         default:
             switch (gContactSide) {
@@ -10771,7 +10771,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210a808(UnkStruct_021284e8 *other, s32 *col
                     return 1;
                 case 3:
                     if (other->func_ov010_0210abdc() != 0) {
-                        this->func_v25(other, 0, 0x4000, 0);
+                        this->TryTakeDamage(other, 0, 0x4000, 0);
                         return 1;
                     }
                     break;
@@ -10804,7 +10804,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210a2e0(UnkStruct_021284e8 *other, s32 *col
     switch (other->mPower) {
         case 4:
             if (func_ov010_0210a2e0_inline1(other)) {
-                this->func_v25(other, 0, 0x4000, 0);
+                this->TryTakeDamage(other, 0, 0x4000, 0);
                 return 1;
             }
             switch (gContactSide) {
@@ -10817,7 +10817,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210a2e0(UnkStruct_021284e8 *other, s32 *col
                     return 1;
                 case 2:
                     if (func_ov010_0210abdc() != 0) {
-                        other->func_v25(this, 0, 0x4000, 0);
+                        other->TryTakeDamage(this, 0, 0x4000, 0);
                         return 1;
                     }
                     break;
@@ -10836,11 +10836,11 @@ BOOL UnkStruct_021284e8::func_ov010_0210a2e0(UnkStruct_021284e8 *other, s32 *col
             }
             return 1;
         case 3:
-            this->func_v25(other, 0, 0x4000, 0);
+            this->TryTakeDamage(other, 0, 0x4000, 0);
             return 1;
         default:
             if (func_ov010_0210a2e0_inline1(other)) {
-                this->func_v25(other, 0, 0x4000, 0);
+                this->TryTakeDamage(other, 0, 0x4000, 0);
                 return 1;
             }
             switch (gContactSide) {
@@ -11153,18 +11153,18 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherColli
                     if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                           func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
                         g.func_ov000_020a8de8_inline(-0x2000, 0x3000);
-                        firstObject->func_v28(&g);
+                        firstObject->KnockBackOrNudgeHeavy(&g);
                         g.mUnk_04 = 0x2000;
-                        secondObject->func_v28(&g);
+                        secondObject->KnockBackOrNudgeHeavy(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                                  func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t <= 0x1800)) {
                         s32 v = t < 0x3e00 ? 0x1800 : 0x2000;
                         f = v;
                         g.func_ov000_020a8de8_inline(-v, 0x3000);
-                        firstObject->func_v27(&g);
+                        firstObject->KnockBackOrNudgeLight(&g);
                         g.mUnk_04 = f;
-                        secondObject->func_v27(&g);
+                        secondObject->KnockBackOrNudgeLight(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (r > 0 && s > 0) {
                         if (firstObject->mUnk_b8 > 0 && r > s && r > 0x1800) {
@@ -11191,18 +11191,18 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherColli
                     if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                           func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
                         g.func_ov000_020a8de8_inline(0x2000, 0x3000);
-                        firstObject->func_v28(&g);
+                        firstObject->KnockBackOrNudgeHeavy(&g);
                         g.mUnk_04 = -0x2000;
-                        secondObject->func_v28(&g);
+                        secondObject->KnockBackOrNudgeHeavy(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                                  func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t <= 0x1800)) {
                         s32 v = t < 0x3e00 ? 0x1800 : 0x2000;
                         f = v;
                         g.func_ov000_020a8de8_inline(v, 0x3000);
-                        firstObject->func_v27(&g);
+                        firstObject->KnockBackOrNudgeLight(&g);
                         g.mUnk_04 = -f;
-                        secondObject->func_v27(&g);
+                        secondObject->KnockBackOrNudgeLight(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (r < 0 && s < 0) {
                         if (firstObject->mUnk_b8 < 0 && r < s && r < -0x1800) {
@@ -13027,7 +13027,7 @@ s32 UnkStruct_021284e8::AdvanceFacingAngleToward(s32 targetAngle, s32 rate) {
     return func_02043674(&mUnk_9c.mUnk_06, targetAngle, rate, 0x2000, 0x400);
 }
 
-BOOL UnkStruct_021284e8::func_v31(UnkStruct_021284e8 *b) {
+BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_021284e8 *b) {
     if (b == 0) {
         return 0;
     }
@@ -13328,7 +13328,7 @@ BOOL UnkStruct_021284e8::func_v23() {
     return 1;
 }
 
-BOOL UnkStruct_021284e8::func_v24() {
+BOOL UnkStruct_021284e8::TryEnterGuidedByObjectState() {
     func_ov010_02104c9c();
     func_ov010_02104e20();
     SetCurrentFunc(data_ov010_021278e8, 0);
@@ -13443,7 +13443,7 @@ BOOL UnkStruct_021284e8::func_ov010_02104a74(s32 b, s32 c, s32 d, s32 e) {
     return 0;
 }
 
-BOOL UnkStruct_021284e8::func_v25(UnkStruct_020a11a8 *b, s32 c, u32 d, s32 e) {
+BOOL UnkStruct_021284e8::TryTakeDamage(UnkStruct_020a11a8 *b, s32 c, u32 d, s32 e) {
     if (mPower != mRequestedPower || mPowerChangeState != 0) {
         return 0;
     }
@@ -13467,7 +13467,7 @@ BOOL UnkStruct_021284e8::func_v26() {
     return 0;
 }
 
-BOOL UnkStruct_021284e8::func_v27(UnkStruct_020391e8 *b) {
+BOOL UnkStruct_021284e8::KnockBackOrNudgeLight(UnkStruct_020391e8 *b) {
     if ((mUnk_788 & 1) != 0) {
         func_ov010_02104c9c();
         func_ov011_0212b838(0x150, &mUnk_5c);
@@ -13480,9 +13480,9 @@ BOOL UnkStruct_021284e8::func_v27(UnkStruct_020391e8 *b) {
     return 0;
 }
 
-BOOL UnkStruct_021284e8::func_v28(UnkStruct_020391e8 *b) {
+BOOL UnkStruct_021284e8::KnockBackOrNudgeHeavy(UnkStruct_020391e8 *b) {
     if ((mUnk_788 & 1) != 0) {
-        func_v29((UnkStruct_020391e8 *) b, 0);
+        TryKnockBackHeavy((UnkStruct_020391e8 *) b, 0);
     } else {
         s32 v1 = b->mUnk_04 < 0 ? -0x3400 : 0x3400;
         mUnk_b4 = v1;
@@ -13491,7 +13491,7 @@ BOOL UnkStruct_021284e8::func_v28(UnkStruct_020391e8 *b) {
     return 0;
 }
 
-BOOL UnkStruct_021284e8::func_v29(UnkStruct_020391e8 *b, s32 c) {
+BOOL UnkStruct_021284e8::TryKnockBackHeavy(UnkStruct_020391e8 *b, s32 c) {
     s32 v1[2];
     if (func_ov010_02104368_inline(this, data_ov010_02127b50) != 0) {
         return 0;
@@ -13504,7 +13504,7 @@ BOOL UnkStruct_021284e8::func_v29(UnkStruct_020391e8 *b, s32 c) {
     return 1;
 }
 
-BOOL UnkStruct_021284e8::func_v30(UnkStruct_020391e8 *b) {
+BOOL UnkStruct_021284e8::TryKnockBackLight(UnkStruct_020391e8 *b) {
     if (func_ov010_02104368_inline(this, data_ov010_02127b40) != 0) {
         return 0;
     }
@@ -14739,7 +14739,7 @@ BOOL UnkStruct_021284e8::func_ov010_02101968() {
                     }
                     return func_ov010_02104a74(0, 0, 0, 5);
                 default:
-                    return this->func_v25(0, 0, 0, 0);
+                    return this->TryTakeDamage(0, 0, 0, 0);
             }
         }
         return 0;

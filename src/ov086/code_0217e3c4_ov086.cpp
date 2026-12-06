@@ -66,7 +66,7 @@ void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         } else {
             v3->mUnk_22 = 0;
         }
-        v1->func_v24();
+        v1->TryEnterGuidedByObjectState();
     } else {
         v3->mUnk_1c = v3->mUnk_1c + 0x800;
         func_020437f4(&v3->mUnk_18, 0, 0x800, 0x100, 0x2000);

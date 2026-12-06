@@ -135,7 +135,7 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
         if (object != 0) {
             if (!func_ov010_020e7490_inline(object)) {
                 if (func_ov011_0212bba4(object) != 1) {
-                    object->func_v25(0, 0, 0x4000, 0);
+                    object->TryTakeDamage(0, 0, 0x4000, 0);
                 }
             }
         }

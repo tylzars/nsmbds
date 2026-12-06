@@ -166,7 +166,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                 func_02022134(0x1c, emitterPos);
                 func_02022134(0x1d, emitterPos);
                 func_020220d8(0x1e, emitterPos, &emitterArgument);
-                object->func_v25(0, 0, 0x4000, 0);
+                object->TryTakeDamage(0, 0, 0x4000, 0);
             }
             return 1;
         }

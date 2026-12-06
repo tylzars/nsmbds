@@ -327,11 +327,11 @@ BOOL UnkStruct_0212c2e4::func_v23() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v24() {
+BOOL UnkStruct_0212c2e4::TryEnterGuidedByObjectState() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v25(UnkStruct_020a11a8 *a, s32 b, u32 c, s32 d) {
+BOOL UnkStruct_0212c2e4::TryTakeDamage(UnkStruct_020a11a8 *a, s32 b, u32 c, s32 d) {
     return 0;
 }
 
@@ -339,23 +339,23 @@ BOOL UnkStruct_0212c2e4::func_v26() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v27(UnkStruct_020391e8 *a) {
+BOOL UnkStruct_0212c2e4::KnockBackOrNudgeLight(UnkStruct_020391e8 *a) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v28(UnkStruct_020391e8 *a) {
+BOOL UnkStruct_0212c2e4::KnockBackOrNudgeHeavy(UnkStruct_020391e8 *a) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v29(UnkStruct_020391e8 *a, s32 b) {
+BOOL UnkStruct_0212c2e4::TryKnockBackHeavy(UnkStruct_020391e8 *a, s32 b) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v30(UnkStruct_020391e8 *a) {
+BOOL UnkStruct_0212c2e4::TryKnockBackLight(UnkStruct_020391e8 *a) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v31(UnkStruct_021284e8 *a) {
+BOOL UnkStruct_0212c2e4::TryCarryObject(UnkStruct_021284e8 *a) {
     return 0;
 }
 

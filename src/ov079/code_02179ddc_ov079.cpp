@@ -109,7 +109,7 @@ void UnkStruct_0217bac8::func_ov079_0217b910() {
 void UnkStruct_0217bac8::func_ov079_0217b8ac() {
     u8 v2 = func_ov000_0209acd4(this, &mUnk_5c);
     UnkStruct_020391e8 v1(data_ov079_0217c134[v2], 0x2000);
-    func_02020608(data_02085a7c)->func_v27(&v1);
+    func_02020608(data_02085a7c)->KnockBackOrNudgeLight(&v1);
 }
 
 void UnkStruct_0217bac8::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
