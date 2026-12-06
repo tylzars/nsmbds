@@ -1,7 +1,7 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020ff104_ov129.h"
 
-void *data_ov129_0211eed4 = data_ov129_0211eed8;
+void *gQueueShadowImage = data_ov129_0211eed8;
 s32 data_ov129_0211eed8[2] = {-0x7e0fbf08, -0xbfeb};
 s32 data_ov129_0211ef40[8] = {0x41fc00e8, 0x404e, 0x400700f1, 0x3046, 0x41f80002, 0x304c, -0x7e11ff15, -0xd000};
 s32 data_ov129_0211ef20[8] = {0x41fc00e8, 0x404e, 0x400700f1, 0x1046, 0x41f80002, 0x104c, -0x7e11ff15, -0xf000};

@@ -1,4 +1,4 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020fe950_ov129.h"
 
-Unk02125a7c data_ov129_0211f750 = {data_ov129_0211f6e0, 2};
+Unk02125a7c gHintMarkerImage = {data_ov129_0211f6e0, 2};

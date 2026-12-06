@@ -98,7 +98,7 @@
   (func_ov020_02130428).
 - In a nested loop, values that depend only on the outer counter take their registers from how they are written: `v4 =
   (y & 7) << 2;` in one expression gets the higher register, `v3 = y >> 3; v3 <<= 5;` the lower one
-  (UnkStruct_020f53e4::func_ov129_020f7c50).
+  (UnkStruct_020f53e4::PlotBandPixel).
 - A loop index in a register after the locals used inside the loop -> declared after them at the top
   (UnkStruct_020ee494::func_v18).
 - A counter's spill slot after a 16-bit step's -> `s32 v = (s16) (b / 7);` declared first
@@ -107,12 +107,12 @@
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
-  func_ov127_020a2b74, func_ov127_020a2f54, func_ov000_020ac7bc, UnkStruct_02100d04::func_ov129_02100d04, func_0201f624,
+  func_ov127_020a2b74, func_ov127_020a2f54, func_ov000_020ac7bc, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
   UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (func_ov090_021830a4).
 - A table index in ip and the element pointer in a lower register -> the index has its own local (`s32 n = a[i].n;
-  b[n].f`), not a pointer local (func_ov129_020f1700, func_ov129_020f1770).
+  b[n].f`), not a pointer local (func_ov129_020f1700, FollowFlyerAndRefreshTilt).
 - A table base kept in one register for two accesses, the second with its own index shift, or two fields read at one
   index -> a pointer to the element first, used for all the fields (func_ov010_0211fc24, func_ov109_0218a1e0).
 - `add rX, this, #k` followed by a load at an inner offset -> the address is taken first (`(*(T *) (u32) &m).f`;
@@ -130,7 +130,7 @@
   twice (`mla` again, an index not stepped with the loop) -> one of the reads indexes with `(u32) i`
   (UnkStruct_020ccd94::SetupRandomObstacles, UnkStruct_020b2408::func_ov000_020bc884).
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
-  `table[w]` and `table[(u32) w]` (UnkStruct_020f9824::func_ov129_020fb330).
+  `table[w]` and `table[(u32) w]` (UnkStruct_020f9824::RefreshCellsAndScramble).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
   (UnkStruct_020d5a10::PlaceNextPiece).
 - An element of a pointer array loaded again after stores through it, all other code the same -> those reads through the
@@ -242,7 +242,7 @@
   loads, the first one used again for the next value (UnkStruct_0210beb4::func_ov129_0210b718;
   UnkStruct_0212aec4::func_ov130_0212a4f8, where the first is a constant stored before a computed value).
 - A table index made from another table, and two locals set from members and then subtracted -> the index in a local of
-  its own, the locals loaded after the table value and then set again (UnkStruct_020f53e4::func_ov129_020f6ae0).
+  its own, the locals loaded after the table value and then set again (UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget).
 - The address of a local object in a saved register and `add r0, rX, #4` for its base -> a reference local
   (`UnkStruct_02039208 &w = v;`) used for the calls; also one for the member that the call takes
   (UnkStruct_0210beb4::func_ov129_0210926c).
@@ -326,7 +326,7 @@
 - A sum started in both arms of an `if` and finished differently -> two statements in each arm (`v = a + b; v += c;`);
   one statement per arm changes which locals take the low registers (UnkStruct_02179398::func_ov071_02176a20).
 - Members loaded in another order than their uses, the sums after them -> each sum in the declaration of its own local,
-  in the order of the loads, and a product's sum in two steps (`v = a * 5; v += b;`) (UnkStruct_020ee918::func_v0).
+  in the order of the loads, and a product's sum in two steps (`v = a * 5; v += b;`) (MultiPiece::func_v0).
 - Two shifted members joined with a constant, the two loads in each other's registers -> the last `orr` operand first:
   `(b << 16) | ((a << 24) | K)` (ScrollingQuadGrid::func_v9, UnkStruct_020c2740::DrawVertexGrid,
   UnkStruct_020c3ab0::func_ov129_020c3d84).
@@ -371,7 +371,7 @@
 - Rounded products made in declaration order, before the sums that use them, not inside the sums -> assign each product
   to the variable that held its first factor (`s32 v8 = table[i]; v8 = MUL(v8, v7);`); a product in its own new variable
   moves to its first use. The same for the angle and the length when two objects are handled one after the other: one
-  variable, assigned again for the second (UnkStruct_020f0ae8::func_ov129_020f46bc). The order of these statements
+  variable, assigned again for the second (UnkStruct_020f0ae8::ReflectOffOtherFlyingShots). The order of these statements
   decides which table load has which register; the `adds`/`adc` pairs fix the order of the products, so only the loads
   can move. Check also which product goes in which sum (cosine with sine).
 - A difference of two table entries made before the other factor's index, its product in another register -> one local
@@ -503,7 +503,7 @@
 - Two loops whose back edges both go to a compare before the first of them, that compare placed after a store instead of
   mixed with it, other values spilled -> one `for (;;)` with `if (d == 0) { ..; break; } else if (d > 0)` inside, each
   branch ending in its own `if (p == e) break;` (UnkStruct_020e1544::DrawLinesToShot,
-  UnkStruct_020f53e4::func_ov129_020f7ccc, UnkStruct_020f0ae8::func_ov129_020f3978, where an `if`/`else` for the end,
+  UnkStruct_020f53e4::RefreshBandLines, UnkStruct_020f0ae8::RefreshBandLines, where an `if`/`else` for the end,
   not a ternary, sets its stack slot).
 - A `mov` of the counter's 0 at a loop head, the loop branching back to after it -> the copy is made once: a stored
   constant (`p[i] = 0`), not `j = i`.
@@ -588,7 +588,7 @@
   (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
 - Two coordinates of a nested loop, the parts made from the outer counter not taken out of the inner loop -> both made
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
-  (UnkStruct_020f53e4::func_ov129_020f7c50, UnkStruct_02110428::func_v18, UnkStruct_020e90c0::func_v18).
+  (UnkStruct_020f53e4::PlotBandPixel, UnkStruct_02110428::func_v18, UnkStruct_020e90c0::func_v18).
 - `d += 16` folded into the calls of the loop after it, where it should stay before the loop -> a second local `e = d;`
   for the loop (UnkStruct_020e41d4::DrawLifeIcons).
 - The shifts of a 16-bit loop value and of its limit mixed in another order -> the limit in an s32 local (`h = (s16) g;`
@@ -607,7 +607,7 @@
 - A mask made before the loop and one of its bits tested again inside it -> the masked value is a local declared inside
   the innermost `if`, tested with `v & 1` (StartLaunchOfZoneHalf).
 - `mov sl, r1` for a parameter that is then replaced in the loop -> copy it first and assign it (`s32 v1 = a; ... a = v1
-  - 1 + j;`) (UnkStruct_020f53e4::func_ov129_020f7c50).
+  - 1 + j;`) (UnkStruct_020f53e4::PlotBandPixel).
 - `add r0, r0, #1` of an index inside the loop where it comes out before the loop -> the index is a local of the inner
   block (`s32 n = (i >> 4) * 2;`), its value plus one written in the read (func_ov130_02125c28).
 - A register set to 0 early and added once to a length (`mov r9, #0`, later `add r1, r9, r8`) -> a running position: `n
@@ -789,7 +789,7 @@
 - 16 bytes of frame that nothing touches and stack parameters loaded after the first call, not at entry -> two pair
   objects with an empty destructor, one made from the parameters (`Pair q(d, e); p += q;`); a `+=` that reads the other
   pair through getters puts the two loaded values after the loop's stepped address
-  (UnkStruct_020fc7e8::func_ov129_020fe63c).
+  (UnkStruct_020fc7e8::ComputeConvertStepCount).
 - Many 8-byte frame slots above the locals that nothing writes, a sum made as `add rX, product, base`, `smull` inside a
   loop by values kept on the stack -> each pair is a local of a class with an empty destructor, in a block of its own,
   changed by inlines that return a reference to it (`f(g(t, k), x, y)`) (DrawSegmentChain).
@@ -927,8 +927,8 @@
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
   members through inlines so that they are loaded again (UnkStruct_020e1544::AdvanceDragThenLaunchOnRelease and
   AdvanceShotDragThenLaunch, where the later `>> 12` values also go into the local that held the first value;
-  UnkStruct_020f0ae8::func_ov129_020f4128, where `c` and `b` first take the bytes and then have the members subtracted;
-  UnkStruct_020f53e4::func_ov129_020f8484, where the reused local is `u32` and the compares cast it;
+  UnkStruct_020f0ae8::AdvanceDragThenLaunchOnRelease, where `c` and `b` first take the bytes and then have the members subtracted;
+  UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease, where the reused local is `u32` and the compares cast it;
   UnkStruct_020d3018::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by inlines
   that take a `u32` index).
 - Two members set from the fields of one table entry, both loaded first, the second field's load in front -> a local for
@@ -953,7 +953,7 @@
   func_ov023_0213d53c).
 - The vtable of a vector or local object stored again right after a call (that takes its address), not at the end of the
   block -> the object and that call in an inner scope of their own, `{ C v(x, y); f(&v); }`
-  (UnkStruct_02100d04::func_ov129_02100d04, UnkStruct_0218258c::func_v0).
+  (UnkStruct_02100d04::AdvanceCardDragsAndFinishes, UnkStruct_0218258c::func_v0).
 - A 16-byte frame slot above the other temporaries that nothing writes, a member set from one value three times -> the
   member is assigned a constructed vector (`m = T(k, k, k)`; UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).

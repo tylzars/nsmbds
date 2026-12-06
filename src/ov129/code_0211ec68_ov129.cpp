@@ -1,28 +1,28 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020fb814_ov129.h"
 
-Unk02125a7c data_ov129_0211ec78 = {data_ov129_0211eca0, 6};
+Unk02125a7c gNonHighestPieceImage = {data_ov129_0211eca0, 6};
 s32 data_ov129_0211ec70[2] = {0x41f800f8, -0xbfaa};
 s32 data_ov129_0211ec68[2] = {-0x7e0fff10, -0xbfe4};
 s32 data_ov129_0211ec80[8] = {0x41f000f0, 0x4058, 0x500000f0, 0x4058, 0x61f00000, 0x4058, 0x70000000, -0xbfa8};
 Unk02125750A data_ov129_0211eca0[6] = {data_ov129_0211ec70,
-                                   4,
-                                   0,
-                                   data_ov129_0211ec80,
-                                   4,
-                                   0,
-                                   data_ov129_0211ec68,
-                                   4,
-                                   0,
-                                   data_ov129_0211ece8,
-                                   4,
-                                   0,
-                                   data_ov129_0211ed60,
-                                   4,
-                                   0,
-                                   0,
-                                   4,
-                                   0};
+                                       4,
+                                       0,
+                                       data_ov129_0211ec80,
+                                       4,
+                                       0,
+                                       data_ov129_0211ec68,
+                                       4,
+                                       0,
+                                       data_ov129_0211ece8,
+                                       4,
+                                       0,
+                                       data_ov129_0211ed60,
+                                       4,
+                                       0,
+                                       0,
+                                       4,
+                                       0};
 s32 data_ov129_0211ece8[30] = {0x21fa4013, 0x409c, 0x1fc40e7,  0x409c, 0x1ec80ee,  0x409a, 0x1f800e8, 0x409b,
                                0x640ed,    0x409c, 0x1100fc,   0x40bb, 0x31ed40eb, 0x40fb, 0xf00f6,   0x40dc,
                                0x11ea00fa, 0x40dc, 0x100e8004, 0x40da, 0x3400e,    0x40fb, 0x1f60017, 0x409b,

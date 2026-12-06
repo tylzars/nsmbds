@@ -5,7 +5,7 @@
 s32 data_ov129_02120a00[2] = {0x41f800f8, -0xaee9};
 s32 data_ov129_02120a10[2] = {0x41f800f8, -0xaeed};
 s32 data_ov129_02120a08[2] = {0x41f800f8, -0xaeeb};
-void *data_ov129_02120a18[3] = {data_ov129_02120a10, data_ov129_02120a08, data_ov129_02120a00};
+void *gContactSparkImages[3] = {data_ov129_02120a10, data_ov129_02120a08, data_ov129_02120a00};
 s32 data_ov129_02120a24[4] = {0x51fa00f8, 0x14e, 0x11f280f8, -0xfeb0};
 s32 data_ov129_02120a34[4] = {0x41f600f8, 0x14e, 0x680f8, -0xfeb0};
 s32 data_ov129_02120a44[6] = {0x51f800f8, 0x551, 0x11f100fd, 0x193, 0x100500fc, -0xf66e};

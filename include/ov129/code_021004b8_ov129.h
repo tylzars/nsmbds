@@ -8,4 +8,4 @@
 #include "main/code_0200da60.h"
 #include "main/code_02010094.h"
 
-UnkStruct_020391e8 func_ov129_02100aa4(s32 a);
+UnkStruct_020391e8 ComputeDeckPos(s32 playerIndex);

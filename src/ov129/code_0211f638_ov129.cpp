@@ -19,5 +19,5 @@ Unk02125750A data_ov129_0211f6e0[2] = {data_ov129_0211f670, 0x32, 0, data_ov129_
 Unk02125750A data_ov129_0211f6f8[2] = {data_ov129_0211f650, 0xa, 0, data_ov129_0211f638, 0xa, 0};
 Unk02125750A data_ov129_0211f6c8[2] = {data_ov129_0211f648, 0xa, 0, data_ov129_0211f660, 0xa, 0};
 Unk02125750A data_ov129_0211f710[2] = {data_ov129_0211f658, 0xa, 0, data_ov129_0211f640, 0xa, 0};
-Unk02125a7c data_ov129_0211f728[5] = {data_ov129_0211f6c8, 2, data_ov129_0211f6f8, 2, data_ov129_0211f710, 2,
-                                       data_ov129_0211f698, 2, data_ov129_0211f6b0, 2};
+Unk02125a7c gPieceImagesByKind[5] = {data_ov129_0211f6c8, 2, data_ov129_0211f6f8, 2, data_ov129_0211f710, 2,
+                                     data_ov129_0211f698, 2, data_ov129_0211f6b0, 2};

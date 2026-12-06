@@ -5,7 +5,7 @@
 s32 data_ov129_02120340[2] = {0x41f800f8, -0xcfe8};
 s32 data_ov129_02120368[2] = {-0x7e0fff10, -0x8ea8};
 s32 data_ov129_02120358[2] = {-0x7e0fff10, -0xdea8};
-void *data_ov129_02120338[2] = {data_ov129_02120348, data_ov129_02120340};
+void *gShotImages[2] = {data_ov129_02120348, data_ov129_02120340};
 s32 data_ov129_02120348[2] = {0x41f800f8, -0x8fe8};
 s32 data_ov129_02120350[2] = {-0x7e0fff10, -0xbea8};
 s32 data_ov129_02120360[2] = {-0x7e0fff10, -0xcea8};

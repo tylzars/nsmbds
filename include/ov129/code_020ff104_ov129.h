@@ -8,7 +8,7 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 
-extern void *data_ov129_0211f758;
-extern void *data_ov129_0211f774;
-extern void *data_ov129_0211eed4;
-extern void *data_ov129_0211eec8;
+extern void *gBannerImage;
+extern void *gEliminatedRowImage;
+extern void *gQueueShadowImage;
+extern void *gDropShadowImage;

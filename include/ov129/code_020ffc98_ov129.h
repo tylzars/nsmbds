@@ -14,6 +14,6 @@
 #include "autoload_2/code_02043380.h"
 #include "ov130/code_02124a70_ov130.h"
 
-extern Unk02125a7c data_ov129_0211ede8;
+extern Unk02125a7c gCellSwitchImage;
 
 UnkStruct_020fc7e8 *func_ov129_02100318(void);

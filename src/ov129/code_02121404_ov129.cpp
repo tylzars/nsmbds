@@ -1,7 +1,7 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_02101a74_ov129.h"
 
-void *data_ov129_02121404 = data_ov129_02121408;
+void *gPlayableCardHintEntry = data_ov129_02121408;
 s32 data_ov129_02121408[2] = {0x41f800f8, -0xdf63};
 Unk02121410 data_ov129_02121410 = {data_ov129_0212143c, data_ov129_0212141c, data_ov129_0212145c};
 s32 data_ov129_0212141c[8] = {-0x7e1fbf08, 0x118, -0x7fffbf08, 0x11c, -0x7e1ebf07, 0x2118, -0x7ffebf07, -0xdee4};

@@ -13,6 +13,6 @@ s32 data_ov129_02120988[2] = {0x1fc00fd, -0xde39};
 s32 data_ov129_02120980[2] = {0x1fc00fd, -0xde79};
 s32 data_ov129_02120978[2] = {0x1fc00fd, -0xde59};
 s32 data_ov129_02120970[2] = {0x1fc00fd, -0xde19};
-void *data_ov129_021209d0[12] = {data_ov129_021209c8, data_ov129_021209c0, data_ov129_021209b8, data_ov129_021209b0,
-                                 data_ov129_021209a8, data_ov129_021209a0, data_ov129_02120998, data_ov129_02120990,
-                                 data_ov129_02120988, data_ov129_02120980, data_ov129_02120978, data_ov129_02120970};
+void *gBonusSparkImages[12] = {data_ov129_021209c8, data_ov129_021209c0, data_ov129_021209b8, data_ov129_021209b0,
+                               data_ov129_021209a8, data_ov129_021209a0, data_ov129_02120998, data_ov129_02120990,
+                               data_ov129_02120988, data_ov129_02120980, data_ov129_02120978, data_ov129_02120970};

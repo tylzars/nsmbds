@@ -1024,35 +1024,35 @@ public:
     /* 2c */ void *mUnk_2c;
 };
 
-class UnkStruct_020ee93c;
+class PlayerPieces;
 
-class UnkStruct_020ee918 {
+class MultiPiece {
 public:
-    UnkStruct_020ee918();
-    ~UnkStruct_020ee918();
+    MultiPiece();
+    ~MultiPiece();
     virtual void func_v0();
     virtual void func_v1(s32 a);
-    void func_ov129_020ef648(UnkStruct_020ee918 *a);
-    void func_ov129_020ef698();
-    BOOL func_ov129_020ef730();
-    BOOL func_ov129_020ef810(UnkStruct_020ee918 *a);
-    void func_ov129_020ef8b4(UnkStruct_020ee93c *a, s32 b);
-    void func_ov129_020ef9cc(s32 a);
-    void func_ov129_020efb4c(s32 a);
+    void LinkNextPiece(MultiPiece *a);
+    void RemovePieceFromList();
+    BOOL IsTouchedWhenReady();
+    BOOL IsAdjacentWithSameKind(MultiPiece *a);
+    void StartFlyToReserve(PlayerPieces *a, s32 b);
+    void StartMoveToSlot(s32 a);
+    void InitWithSlotIndex(s32 a);
 
-    /* 04 */ UnkStruct_020ee918 *mUnk_04;
-    /* 08 */ UnkStruct_020ee918 *mUnk_08;
-    /* 0c */ UnkStruct_020ee93c *mUnk_0c;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
-    /* 1c */ UnkStruct_020391e8 mUnk_1c;
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d;
-    /* 3e */ u8 mUnk_3e;
-    /* 3f */ u8 mUnk_3f;
+    /* 04 */ MultiPiece *mPrevPiece;
+    /* 08 */ MultiPiece *mNextPiece;
+    /* 0c */ PlayerPieces *mPlayerPieces;
+    /* 10 */ UnkStruct_020391e8 mPos;
+    /* 1c */ UnkStruct_020391e8 mTargetPos;
+    /* 28 */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 34 */ s32 mImageIndexFixed;
+    /* 38 */ s16 mTimer;
+    /* 3a */ s16 mSlotIndex;
+    /* 3c */ u8 mKind;
+    /* 3d */ u8 mState;
+    /* 3e */ u8 mIsShown;
+    /* 3f */ u8 mIsOpponent;
 };
 
 class UnkStruct_020fc778 {
@@ -1391,11 +1391,11 @@ extern s16 gMultiSharedAppearanceCount;
 
 extern s16 gMultiMoveKind;
 
-extern s32 data_ov129_02122104;
+extern s32 gMultiPiecesPerKind;
 
-extern s32 data_ov129_02122108;
+extern s32 gMultiKindCount;
 
-extern u8 data_ov129_02122468;
+extern u8 gIsSwitchSoundStarted;
 
 extern UnkStruct_0210beb4 *data_ov129_021224f0;
 
@@ -1514,8 +1514,8 @@ extern s32 gActedPlayerCount;
 extern s32 gPlayerOrderOffset;
 
 extern s32 gMultiPenaltyTouchCount;
-extern void *data_ov129_0212213c[];
-extern u16 data_ov129_0211a7a0[];
+extern void *gMultiPieceImages[];
+extern u16 gMultiPieceImageIndices[];
 
 extern const s32 *data_ov129_02122510;
 

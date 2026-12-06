@@ -13,144 +13,144 @@ static inline u8 func_ov129_02100d04_inline(const Unk02021514 *a) {
 s32 data_ov129_0211b3b8[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
 Unk02118e0c data_ov129_0211b3cc = {(void *) func_ov129_02102ec4, 0x1750175, 2, 6, data_ov129_0211b3b8};
 
-UnkStruct_020c984cB::UnkStruct_020c984cB() {}
+DraggableCard::DraggableCard() {}
 
 UnkStruct_02100d04 *func_ov129_02102ec4() {
     return new UnkStruct_02100d04();
 }
 
-UnkStruct_020391e8 UnkStruct_020c984cB::func_v0() {
+UnkStruct_020391e8 DraggableCard::func_v0() {
     if (mOwnerPlayer == data_020887f0) {
         return mPos;
     }
-    return mUnk_80;
+    return mDrawPos;
 }
 
-void UnkStruct_020c984cB::func_ov129_02102de4() {
-    s32 v1 = mPos.mUnk_08;
-    s32 v2 = mPos.mUnk_04;
-    mUnk_68.mUnk_04 = v2;
-    mUnk_68.mUnk_08 = v1;
-    s32 v3 = mUnk_80.mUnk_08;
-    s32 v4 = mUnk_80.mUnk_04;
-    mUnk_74.mUnk_04 = v4;
-    mUnk_74.mUnk_08 = v3;
-    mUnk_5c.mUnk_04 = data_0208b4c8[mOwnerPlayer].mX;
-    mUnk_5c.mUnk_08 = data_0208b4c8[mOwnerPlayer].mY;
+void DraggableCard::StartDrag() {
+    s32 vertical = mPos.mUnk_08;
+    s32 horizontal = mPos.mUnk_04;
+    mHomePos.mUnk_04 = horizontal;
+    mHomePos.mUnk_08 = vertical;
+    s32 drawVertical = mDrawPos.mUnk_08;
+    s32 drawHorizontal = mDrawPos.mUnk_04;
+    mHomeDrawPos.mUnk_04 = drawHorizontal;
+    mHomeDrawPos.mUnk_08 = drawVertical;
+    mPrevPenPos.mUnk_04 = data_0208b4c8[mOwnerPlayer].mX;
+    mPrevPenPos.mUnk_08 = data_0208b4c8[mOwnerPlayer].mY;
     mFramesRemaining = 0;
     mSpeedPerCall.mUnk_04 = 0;
     mSpeedPerCall.mUnk_08 = 0;
-    mUnk_8c = 0;
-    mUnk_90.mUnk_04 = 0;
-    mUnk_90.mUnk_08 = 0;
+    mDrawFramesRemaining = 0;
+    mDrawSpeedPerCall.mUnk_04 = 0;
+    mDrawSpeedPerCall.mUnk_08 = 0;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
     mTargetPos.mUnk_08 = mPos.mUnk_08;
-    UnkStruct_020391e8 *v5 = &mTargetPos;
-    mUnk_9c.mUnk_04 = v5->mUnk_04;
-    mUnk_9c.mUnk_08 = v5->mUnk_08;
+    UnkStruct_020391e8 *targetPosPtr = &mTargetPos;
+    mDrawTargetPos.mUnk_04 = targetPosPtr->mUnk_04;
+    mDrawTargetPos.mUnk_08 = targetPosPtr->mUnk_08;
 }
 
-void UnkStruct_020c984cB::func_ov129_02102c64() {
+void DraggableCard::AdvanceDrag() {
     s32 scaled;
     s32 product;
-    mPos.mUnk_04 = mPos.mUnk_04 + ((data_0208b4c8[mOwnerPlayer].mX - mUnk_5c.mUnk_04) << 12);
-    mPos.mUnk_08 = mPos.mUnk_08 + ((data_0208b4c8[mOwnerPlayer].mY - mUnk_5c.mUnk_08) << 12);
+    mPos.mUnk_04 = mPos.mUnk_04 + ((data_0208b4c8[mOwnerPlayer].mX - mPrevPenPos.mUnk_04) << 12);
+    mPos.mUnk_08 = mPos.mUnk_08 + ((data_0208b4c8[mOwnerPlayer].mY - mPrevPenPos.mUnk_08) << 12);
     if (mOwnerPlayer == data_020887f0) {
-        s32 v1 = mPos.mUnk_08;
-        s32 v2 = mPos.mUnk_04;
-        mUnk_80.mUnk_04 = v2;
-        mUnk_80.mUnk_08 = v1;
+        s32 ownVertical = mPos.mUnk_08;
+        s32 ownHorizontal = mPos.mUnk_04;
+        mDrawPos.mUnk_04 = ownHorizontal;
+        mDrawPos.mUnk_08 = ownVertical;
     } else if (mOwnerPlayer < data_020887f0) {
-        s32 v3 = mPos.mUnk_08;
-        s32 v4 = mPos.mUnk_04;
-        product = (v3 - 0x28000) * (((data_02088804 - 1 - mOwnerPlayer) << 3) + 1);
-        mUnk_80.mUnk_04 = ((((v4 >> 12) - 116) * (72 - (v3 >> 12)) / 32) << 12) + 0x74000;
-        mUnk_80.mUnk_08 = 0x28000 - product / 8;
+        s32 earlierVertical = mPos.mUnk_08;
+        s32 earlierHorizontal = mPos.mUnk_04;
+        product = (earlierVertical - 0x28000) * (((data_02088804 - 1 - mOwnerPlayer) << 3) + 1);
+        mDrawPos.mUnk_04 = ((((earlierHorizontal >> 12) - 116) * (72 - (earlierVertical >> 12)) / 32) << 12) + 0x74000;
+        mDrawPos.mUnk_08 = 0x28000 - product / 8;
     } else {
-        s32 v5 = mPos.mUnk_08;
-        s32 v6 = mPos.mUnk_04;
+        s32 laterVertical = mPos.mUnk_08;
+        s32 laterHorizontal = mPos.mUnk_04;
         scaled = (data_02088804 - 1 - mOwnerPlayer) << 3;
-        mUnk_80.mUnk_04 = ((((v6 >> 12) - 116) * (72 - (v5 >> 12)) / 32) << 12) + 0x74000;
-        mUnk_80.mUnk_08 = 0x28000 - (v5 - 0x28000) * (scaled + 9) / 8;
+        mDrawPos.mUnk_04 = ((((laterHorizontal >> 12) - 116) * (72 - (laterVertical >> 12)) / 32) << 12) + 0x74000;
+        mDrawPos.mUnk_08 = 0x28000 - (laterVertical - 0x28000) * (scaled + 9) / 8;
     }
-    mUnk_5c.mUnk_04 = data_0208b4c8[mOwnerPlayer].mX;
-    mUnk_5c.mUnk_08 = data_0208b4c8[mOwnerPlayer].mY;
+    mPrevPenPos.mUnk_04 = data_0208b4c8[mOwnerPlayer].mX;
+    mPrevPenPos.mUnk_08 = data_0208b4c8[mOwnerPlayer].mY;
 }
 
-void UnkStruct_020c984cB::func_ov129_02102c3c() {
-    StartMoveToPosInFrames(&mUnk_68, 16);
-    func_ov129_02102a48(&mUnk_74, 16);
+void DraggableCard::StartMoveToHome() {
+    StartMoveToPosInFrames(&mHomePos, 16);
+    StartDrawMoveToPosInFrames(&mHomeDrawPos, 16);
 }
 
-void UnkStruct_020c984cB::func_v1() {
-    mUnk_54 = 0;
+void DraggableCard::func_v1() {
+    mState = 0;
     ClearVisibleForAllPlayers();
     mOpenSpeedPerCall = 0x400;
-    mUnk_68.mUnk_04 = mPos.mUnk_04;
-    mUnk_68.mUnk_08 = mPos.mUnk_08;
-    mUnk_74.mUnk_04 = mPos.mUnk_04;
-    mUnk_74.mUnk_08 = mPos.mUnk_08;
-    mUnk_80.mUnk_04 = mPos.mUnk_04;
-    mUnk_80.mUnk_08 = mPos.mUnk_08;
-    mUnk_8c = 0;
-    mUnk_90.mUnk_04 = 0;
-    mUnk_90.mUnk_08 = 0;
-    mUnk_9c.mUnk_04 = mPos.mUnk_04;
-    mUnk_9c.mUnk_08 = mPos.mUnk_08;
-    mUnk_58 = 0;
+    mHomePos.mUnk_04 = mPos.mUnk_04;
+    mHomePos.mUnk_08 = mPos.mUnk_08;
+    mHomeDrawPos.mUnk_04 = mPos.mUnk_04;
+    mHomeDrawPos.mUnk_08 = mPos.mUnk_08;
+    mDrawPos.mUnk_04 = mPos.mUnk_04;
+    mDrawPos.mUnk_08 = mPos.mUnk_08;
+    mDrawFramesRemaining = 0;
+    mDrawSpeedPerCall.mUnk_04 = 0;
+    mDrawSpeedPerCall.mUnk_08 = 0;
+    mDrawTargetPos.mUnk_04 = mPos.mUnk_04;
+    mDrawTargetPos.mUnk_08 = mPos.mUnk_08;
+    mCardBelow = 0;
 }
 
-void UnkStruct_020c984cB::func_v2() {
-    if (mUnk_8c > 0) {
-        mUnk_8c--;
-        if (mUnk_8c == 0) {
-            mUnk_80.mUnk_04 = mUnk_9c.mUnk_04;
-            mUnk_80.mUnk_08 = mUnk_9c.mUnk_08;
-            mUnk_90.mUnk_04 = 0;
-            mUnk_90.mUnk_08 = 0;
+void DraggableCard::func_v2() {
+    if (mDrawFramesRemaining > 0) {
+        mDrawFramesRemaining--;
+        if (mDrawFramesRemaining == 0) {
+            mDrawPos.mUnk_04 = mDrawTargetPos.mUnk_04;
+            mDrawPos.mUnk_08 = mDrawTargetPos.mUnk_08;
+            mDrawSpeedPerCall.mUnk_04 = 0;
+            mDrawSpeedPerCall.mUnk_08 = 0;
         } else {
-            mUnk_80.mUnk_04 = mUnk_80.mUnk_04 + mUnk_90.mUnk_04;
-            mUnk_80.mUnk_08 = mUnk_80.mUnk_08 + mUnk_90.mUnk_08;
+            mDrawPos.mUnk_04 = mDrawPos.mUnk_04 + mDrawSpeedPerCall.mUnk_04;
+            mDrawPos.mUnk_08 = mDrawPos.mUnk_08 + mDrawSpeedPerCall.mUnk_08;
         }
     }
     if (mFramesRemaining == 0) {
-        switch (mUnk_54) {
+        switch (mState) {
             case 5:
                 if (IsOwnerTouchOverCard() == 0) {
-                    mUnk_54 = 4;
+                    mState = 4;
                 }
                 break;
             case 1:
-                mUnk_54 = 2;
+                mState = 2;
                 break;
             case 3:
-                mUnk_54 = 4;
+                mState = 4;
                 break;
             case 6:
                 if (mOpenProgressByPlayer[data_020887f0] == 0x4000) {
-                    mUnk_54 = 7;
-                    if (mUnk_58 != 0) {
-                        mUnk_58 = 0;
+                    mState = 7;
+                    if (mCardBelow != 0) {
+                        mCardBelow = 0;
                     }
                 }
                 break;
         }
     }
-    if (mUnk_54 == 0) {
+    if (mState == 0) {
         ClearVisibleForAllPlayers();
     } else {
         SetVisibleForAllPlayers();
     }
 }
 
-void UnkStruct_020c984cB::func_ov129_02102a48(UnkStruct_020391e8 *b, s32 c) {
-    mUnk_9c.mUnk_04 = b->mUnk_04;
-    mUnk_9c.mUnk_08 = b->mUnk_08;
-    mUnk_8c = c;
-    s32 v1 = mUnk_8c;
-    s32 v2 = (mUnk_9c.mUnk_08 - mUnk_80.mUnk_08) / v1;
-    mUnk_90.mUnk_04 = (mUnk_9c.mUnk_04 - mUnk_80.mUnk_04) / v1;
-    mUnk_90.mUnk_08 = v2;
+void DraggableCard::StartDrawMoveToPosInFrames(UnkStruct_020391e8 *targetPosPtr, s32 frameCount) {
+    mDrawTargetPos.mUnk_04 = targetPosPtr->mUnk_04;
+    mDrawTargetPos.mUnk_08 = targetPosPtr->mUnk_08;
+    mDrawFramesRemaining = frameCount;
+    s32 divisor = mDrawFramesRemaining;
+    s32 speedVertical = (mDrawTargetPos.mUnk_08 - mDrawPos.mUnk_08) / divisor;
+    mDrawSpeedPerCall.mUnk_04 = (mDrawTargetPos.mUnk_04 - mDrawPos.mUnk_04) / divisor;
+    mDrawSpeedPerCall.mUnk_08 = speedVertical;
 }
 
 s32 UnkStruct_02100d04::func_v0() {
@@ -158,93 +158,93 @@ s32 UnkStruct_02100d04::func_v0() {
     LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *v1 = func_020087f0(0xe101);
-    void *v2 = func_020087f0(0xe100);
-    void *v3 = func_020087f0(0xe101);
-    void *v4 = func_020087f0(0xe100);
-    func_02067258(v1, (u16 *) 0x6400000);
-    GX_LoadOBJPltt(v2, 0, 0x100);
-    func_02067258(v3, (u16 *) 0x6600000);
-    GXS_LoadOBJPltt(v4, 0, 0x100);
-    func_020087c0(v1);
-    func_020087c0(v2);
-    func_020087c0(v3);
-    func_020087c0(v4);
+    void *objectCharsFile = func_020087f0(0xe101);
+    void *objectPaletteFile = func_020087f0(0xe100);
+    void *subObjectCharsFile = func_020087f0(0xe101);
+    void *subObjectPaletteFile = func_020087f0(0xe100);
+    func_02067258(objectCharsFile, (u16 *) 0x6400000);
+    GX_LoadOBJPltt(objectPaletteFile, 0, 0x100);
+    func_02067258(subObjectCharsFile, (u16 *) 0x6600000);
+    GXS_LoadOBJPltt(subObjectPaletteFile, 0, 0x100);
+    func_020087c0(objectCharsFile);
+    func_020087c0(objectPaletteFile);
+    func_020087c0(subObjectCharsFile);
+    func_020087c0(subObjectPaletteFile);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    Unk020b32dc *a = (Unk020b32dc *) data_ov127_020b32dc;
-    s32 b;
+    Unk020b32dc *recordPtr = (Unk020b32dc *) data_ov127_020b32dc;
+    s32 endMarker;
     do {
-        a->mUnk_00 = (a->mUnk_00 & ~0xc00) | 0x400;
-        a->mUnk_04 &= ~0xf000;
-        b = a->mUnk_06;
-        a++;
-    } while (b != 0xffff);
+        recordPtr->mUnk_00 = (recordPtr->mUnk_00 & ~0xc00) | 0x400;
+        recordPtr->mUnk_04 &= ~0xf000;
+        endMarker = recordPtr->mUnk_06;
+        recordPtr++;
+    } while (endMarker != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mUnk_c0.func_ov127_0209dc5c();
     if (mUnk_97c.func_ov127_0209ec2c() == 0) {
         return 0;
     }
-    mUnk_588c.ResetAll();
-    mUnk_588c.EnableTimeMode();
+    mRankRows.ResetAll();
+    mRankRows.EnableTimeMode();
     func_v19(-1);
     return 1;
 }
 
 void UnkStruct_02100d04::func_v19(s32 a) {
-    mUnk_5858 = 0;
-    mUnk_97c.func_ov127_0209e6a8(4, data_02088804, &mUnk_5858);
+    mDealSequenceCount = 0;
+    mUnk_97c.func_ov127_0209e6a8(4, data_02088804, &mDealSequenceCount);
     mUnk_97c.mUnk_2ea = 1;
     mUnk_97c.mUnk_24 = 2;
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02101fb4;
+    mHandlerFunc = &UnkStruct_02100d04::StartIntroDecks;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
-            mUnk_57ac[i][j] = 0;
+            mHandCards[i][j] = 0;
         }
-        mUnk_57ec[i] = 0;
-        mUnk_57fc[i] = 0;
-        mUnk_5820[i] = 0;
-        mUnk_580c[i] = -1;
-        mUnk_581c[i] = 0;
-        mUnk_5824[i] = -1;
-        mUnk_5868[i] = 0;
-        mUnk_5834[i] = 0;
-        mUnk_5844[i] = 0;
-        mUnk_5885[i] = 0;
+        mCenterPiles[i] = 0;
+        mDraggedCards[i] = 0;
+        mIsFinishedByPlayer[i] = 0;
+        mRevealSlotByPlayer[i] = -1;
+        mIsRevealReadyByPlayer[i] = 0;
+        mDragSlotByPlayer[i] = -1;
+        mNoTouchFramesByPlayer[i] = 0;
+        mFramesToFinishByPlayer[i] = 0;
+        mRankByPlayer[i] = 0;
+        mIsEntryShownByPlayer[i] = 0;
     }
-    mUnk_5860 = 0;
-    mUnk_5864 = 0;
-    mUnk_5884 = 0;
-    mUnk_5854 = 0;
-    mUnk_587c = 0;
-    mUnk_5880 = 0;
-    func_ov129_021025ac();
+    mRevealTimer = 0;
+    mIntroDeckIndex = 0;
+    mIsDisplayMaskSet = 0;
+    mFinishedCount = 0;
+    mLocalUnplayableFrames = 0;
+    mUnplayableFrames = 0;
+    SetupShuffledDecks();
 }
 
-void UnkStruct_02100d04::func_ov129_021025ac() {
+void UnkStruct_02100d04::SetupShuffledDecks() {
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 104; j++) {
-            mUnk_512c[i][j] = 0;
+            mDecks[i][j] = 0;
         }
     }
-    mUnk_585a = 0;
-    UnkStruct_020391e8 v1(0x80000, -0x120000);
+    mCardCount = 0;
+    UnkStruct_020391e8 deckStartPos(0x80000, -0x120000);
     for (s32 i = 0; i < data_02088804; i++) {
-        s32 v2 = 0;
+        s32 deckIndex = 0;
         for (s32 j = 0; j < 13; j++) {
             for (s32 k = 0; k < 2; k++) {
                 if (data_02088804 <= 2) {
-                    mUnk_cec[mUnk_585a].SetupSuitRankAtPos(&v1, k + i * 2, j + 1, 0);
+                    mCards[mCardCount].SetupSuitRankAtPos(&deckStartPos, k + i * 2, j + 1, 0);
                 } else {
-                    mUnk_cec[mUnk_585a].SetupSuitRankAtPos(&v1, i, j + 1, 0);
+                    mCards[mCardCount].SetupSuitRankAtPos(&deckStartPos, i, j + 1, 0);
                 }
-                mUnk_512c[i][v2] = &mUnk_cec[mUnk_585a];
-                mUnk_512c[i][v2]->mOwnerPlayer = i;
-                mUnk_585a++;
-                v2++;
+                mDecks[i][deckIndex] = &mCards[mCardCount];
+                mDecks[i][deckIndex]->mOwnerPlayer = i;
+                mCardCount++;
+                deckIndex++;
             }
         }
-        func_ov129_021007d8(mUnk_512c[i], func_ov129_021008dc(i));
+        ShuffleCards(mDecks[i], CountDeckCards(i));
     }
 }
 
@@ -255,32 +255,32 @@ s32 UnkStruct_02100d04::func_v20(s32 a) {
 void UnkStruct_02100d04::func_v21() {}
 
 s32 UnkStruct_02100d04::func_v6() {
-    mUnk_588c.AdvanceHandlerFunc();
+    mRankRows.AdvanceHandlerFunc();
     mUnk_97c.func_ov127_0209eb84();
-    if (mUnk_5920 != 0) {
-        (this->*mUnk_5920)();
+    if (mHandlerFunc != 0) {
+        (this->*mHandlerFunc)();
     }
-    func_ov129_02102478();
+    AdvanceCards();
     return 1;
 }
 
-void UnkStruct_02100d04::func_ov129_02102478() {
+void UnkStruct_02100d04::AdvanceCards() {
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_57ec[i] != 0) {
-            mUnk_57ec[i]->AdvanceOpenProgressAndMove();
+        if (mCenterPiles[i] != 0) {
+            mCenterPiles[i]->AdvanceOpenProgressAndMove();
         }
     }
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
-            if (mUnk_57ac[i][j] != 0) {
-                mUnk_57ac[i][j]->AdvanceOpenProgressAndMove();
+            if (mHandCards[i][j] != 0) {
+                mHandCards[i][j]->AdvanceOpenProgressAndMove();
             }
         }
     }
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 104; j++) {
-            if (mUnk_512c[i][j] != 0) {
-                mUnk_512c[i][j]->AdvanceOpenProgressAndMove();
+            if (mDecks[i][j] != 0) {
+                mDecks[i][j]->AdvanceOpenProgressAndMove();
             }
         }
     }
@@ -289,79 +289,81 @@ void UnkStruct_02100d04::func_ov129_02102478() {
 s32 UnkStruct_02100d04::func_v9() {
     mUnk_c0.func_ov127_0209dc5c();
     mUnk_97c.func_ov127_0209e8bc();
-    mUnk_588c.DrawRows();
-    func_ov129_02102050();
-    func_ov129_02102384();
-    func_ov129_021021d4();
+    mRankRows.DrawRows();
+    DrawPlayableCardHints();
+    DrawRevealCountdown();
+    DrawEntriesCardsAndDeckCounts();
     return 1;
 }
 
-void UnkStruct_02100d04::func_ov129_02102384() {
-    if (mUnk_5820[data_020887f0] == 1) {
+void UnkStruct_02100d04::DrawRevealCountdown() {
+    if (mIsFinishedByPlayer[data_020887f0] == 1) {
         return;
     }
-    s32 v1 = mUnk_5860;
-    if (v1 > 240) {
+    s32 timer = mRevealTimer;
+    if (timer > 240) {
         return;
     }
-    if (v1 <= 60) {
+    if (timer <= 60) {
         return;
     }
-    s32 v2 = v1 / 60;
-    if (v2 >= 4) {
-        v2 = 3;
+    s32 digit = timer / 60;
+    if (digit >= 4) {
+        digit = 3;
     }
-    DrawFourDigitNumberWithMatrix(128, 96, v2, -1, -1, 2048, 0, 60);
+    DrawFourDigitNumberWithMatrix(128, 96, digit, -1, -1, 2048, 0, 60);
 }
 
-void UnkStruct_02100d04::func_ov129_021021d4() {
+void UnkStruct_02100d04::DrawEntriesCardsAndDeckCounts() {
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_5885[i] == 1) {
-            UnkStruct_020391e8 v1 = func_ov129_02100aa4(i);
-            UnkStruct_020391e8 v2 = func_ov129_02100aa4(i);
-            DrawEntryByIndex(i, v1.mUnk_04 >> 12, (v2.mUnk_08 >> 12) - 24, -1, -1);
+        if (mIsEntryShownByPlayer[i] == 1) {
+            UnkStruct_020391e8 entryHorizontalPos = ComputeDeckPos(i);
+            UnkStruct_020391e8 entryVerticalPos = ComputeDeckPos(i);
+            DrawEntryByIndex(i, entryHorizontalPos.mUnk_04 >> 12, (entryVerticalPos.mUnk_08 >> 12) - 24, -1, -1);
         }
     }
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 3; j >= 0; j--) {
-            if (mUnk_57ac[i][j] != 0) {
-                mUnk_57ac[i][j]->DrawIfVisible();
+            if (mHandCards[i][j] != 0) {
+                mHandCards[i][j]->DrawIfVisible();
             }
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        for (UnkStruct_020c984cB *p = mUnk_57ec[i]; p != 0; p = p->mUnk_58) {
-            p->DrawIfVisible();
+        for (DraggableCard *cardPtr = mCenterPiles[i]; cardPtr != 0; cardPtr = cardPtr->mCardBelow) {
+            cardPtr->DrawIfVisible();
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_512c[i][0] != 0) {
-            if (mUnk_512c[i][0]->mUnk_54 == 2) {
-                UnkStruct_020391e8 v3 = func_ov129_02100aa4(i);
-                UnkStruct_020391e8 v4 = func_ov129_02100aa4(i);
-                s32 v5 = func_ov129_021008dc(i);
-                DrawNumberByDivision((v3.mUnk_04 >> 12) + 8, v4.mUnk_08 >> 12, v5, -1, 0, 1, 60);
+        if (mDecks[i][0] != 0) {
+            if (mDecks[i][0]->mState == 2) {
+                UnkStruct_020391e8 countHorizontalPos = ComputeDeckPos(i);
+                UnkStruct_020391e8 countVerticalPos = ComputeDeckPos(i);
+                s32 deckCount = CountDeckCards(i);
+                DrawNumberByDivision((countHorizontalPos.mUnk_04 >> 12) + 8, countVerticalPos.mUnk_08 >> 12, deckCount,
+                                     -1, 0, 1, 60);
             }
-            mUnk_512c[i][0]->DrawIfVisible();
+            mDecks[i][0]->DrawIfVisible();
         }
     }
 }
 
-void UnkStruct_02100d04::func_ov129_02102050() {
-    if (mUnk_5920 != &UnkStruct_02100d04::func_ov129_02100d04) {
+void UnkStruct_02100d04::DrawPlayableCardHints() {
+    if (mHandlerFunc != &UnkStruct_02100d04::AdvanceCardDragsAndFinishes) {
         return;
     }
-    s32 v1 = data_020887f0;
-    if (mUnk_5868[v1] < 180) {
+    s32 ownIndex = data_020887f0;
+    if (mNoTouchFramesByPlayer[ownIndex] < 180) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < data_02088804; j++) {
-            if (mUnk_57ac[v1][i] != 0 && mUnk_57ec[j] != 0 &&
-                func_ov129_02100838(mUnk_57ac[v1][i], mUnk_57ec[j]) != 0) {
-                UnkStruct_020391e8 v2 = mUnk_57ac[v1][i]->func_v0();
-                UnkStruct_020391e8 v3 = mUnk_57ac[v1][i]->func_v0();
-                func_ov127_0209a024(data_ov129_02121404, v2.mUnk_04 >> 12, (v3.mUnk_08 >> 12) + 32, -1, -1);
+            if (mHandCards[ownIndex][i] != 0 && mCenterPiles[j] != 0 &&
+                IsRankAdjacent(mHandCards[ownIndex][i], mCenterPiles[j]) != 0) {
+                UnkStruct_020391e8 cardHorizontalPos = mHandCards[ownIndex][i]->func_v0();
+                UnkStruct_020391e8 cardVerticalPos = mHandCards[ownIndex][i]->func_v0();
+                func_ov127_0209a024(gPlayableCardHintEntry, cardHorizontalPos.mUnk_04 >> 12,
+                                    (cardVerticalPos.mUnk_08 >> 12) + 32, -1, -1);
             }
         }
     }
@@ -371,49 +373,49 @@ s32 UnkStruct_02100d04::func_v3() {
     return 1;
 }
 
-UnkStruct_020c984cB *UnkStruct_02100d04::func_ov129_02101fe0(s32 a) {
-    UnkStruct_020c984cB *v1 = mUnk_512c[a][0];
+DraggableCard *UnkStruct_02100d04::PopDeckCard(s32 playerIndex) {
+    DraggableCard *topCard = mDecks[playerIndex][0];
     for (s32 i = 0; i < 103; i++) {
-        if (mUnk_512c[a][i + 1] != 0) {
-            mUnk_512c[a][i] = mUnk_512c[a][i + 1];
+        if (mDecks[playerIndex][i + 1] != 0) {
+            mDecks[playerIndex][i] = mDecks[playerIndex][i + 1];
         } else {
-            mUnk_512c[a][i] = 0;
-            return v1;
+            mDecks[playerIndex][i] = 0;
+            return topCard;
         }
     }
-    return v1;
+    return topCard;
 }
 
-void UnkStruct_02100d04::func_ov129_02101fb4() {
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02101d1c;
-    mUnk_5864 = 0;
-    mUnk_5884 = 0;
+void UnkStruct_02100d04::StartIntroDecks() {
+    mHandlerFunc = &UnkStruct_02100d04::AdvanceIntroDecksThenDealHands;
+    mIntroDeckIndex = 0;
+    mIsDisplayMaskSet = 0;
 }
 
-void UnkStruct_02100d04::func_ov129_02101d1c() {
-    if (mUnk_5858 > 0 && mUnk_5884 == 0) {
+void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
+    if (mDealSequenceCount > 0 && mIsDisplayMaskSet == 0) {
         data_0208b594 = data_0208b594 & ~1;
         data_0208b594 = data_0208b594 | 8;
-        mUnk_5884 = 1;
+        mIsDisplayMaskSet = 1;
     }
-    if (mUnk_5864 != mUnk_5858) {
-        if ((data_02088854[mUnk_5864] & 2) != 0) {
-            mUnk_5885[mUnk_5864] = 1;
+    if (mIntroDeckIndex != mDealSequenceCount) {
+        if ((data_02088854[mIntroDeckIndex] & 2) != 0) {
+            mIsEntryShownByPlayer[mIntroDeckIndex] = 1;
             for (s32 i = 0; i < 104; i++) {
-                if (mUnk_512c[mUnk_5864][i] != 0) {
+                if (mDecks[mIntroDeckIndex][i] != 0) {
                     {
-                        UnkStruct_020391e8 v1 = func_ov129_02100aa4(mUnk_5864);
-                        mUnk_512c[mUnk_5864][i]->StartMoveToPosInFrames(&v1, 16);
+                        UnkStruct_020391e8 deckPos = ComputeDeckPos(mIntroDeckIndex);
+                        mDecks[mIntroDeckIndex][i]->StartMoveToPosInFrames(&deckPos, 16);
                     }
                     {
-                        UnkStruct_020391e8 v2 = func_ov129_02100aa4(mUnk_5864);
-                        mUnk_512c[mUnk_5864][i]->func_ov129_02102a48(&v2, 16);
+                        UnkStruct_020391e8 deckDrawPos = ComputeDeckPos(mIntroDeckIndex);
+                        mDecks[mIntroDeckIndex][i]->StartDrawMoveToPosInFrames(&deckDrawPos, 16);
                     }
-                    mUnk_512c[mUnk_5864][i]->mUnk_54 = 1;
+                    mDecks[mIntroDeckIndex][i]->mState = 1;
                 }
             }
         }
-        mUnk_5864++;
+        mIntroDeckIndex++;
         return;
     }
     if (mUnk_97c.func_ov127_0209e7d0() == 0) {
@@ -422,487 +424,489 @@ void UnkStruct_02100d04::func_ov129_02101d1c() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
             for (s32 j = 0; j < 4; j++) {
-                if (mUnk_57ac[i][j] == 0) {
-                    mUnk_57ac[i][j] = func_ov129_02101fe0(i);
+                if (mHandCards[i][j] == 0) {
+                    mHandCards[i][j] = PopDeckCard(i);
                     {
-                        UnkStruct_020391e8 v3 = func_ov129_02100a78(i, j);
-                        mUnk_57ac[i][j]->StartMoveToPosInFrames(&v3, 16);
+                        UnkStruct_020391e8 slotPos = ComputeHandSlotPos(i, j);
+                        mHandCards[i][j]->StartMoveToPosInFrames(&slotPos, 16);
                     }
                     {
-                        UnkStruct_020391e8 v4 = func_ov129_021009a8(i, j);
-                        mUnk_57ac[i][j]->func_ov129_02102a48(&v4, 16);
+                        UnkStruct_020391e8 slotDrawPos = ComputeHandSlotDrawPos(i, j);
+                        mHandCards[i][j]->StartDrawMoveToPosInFrames(&slotDrawPos, 16);
                     }
-                    mUnk_57ac[i][j]->mUnk_54 = 3;
-                    mUnk_57ac[i][j]->SetFaceUpForAllPlayers();
+                    mHandCards[i][j]->mState = 3;
+                    mHandCards[i][j]->SetFaceUpForAllPlayers();
                 }
             }
         }
     }
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02101818;
-    mUnk_5860 = 241;
+    mHandlerFunc = &UnkStruct_02100d04::StartRevealCountdown;
+    mRevealTimer = 241;
 }
 
-void UnkStruct_02100d04::func_ov129_02101a74() {
+void UnkStruct_02100d04::SetupRevealCards() {
     func_ov127_020996ac(23);
     for (s32 i = 0; i < 4; i++) {
-        mUnk_580c[i] = -1;
+        mRevealSlotByPlayer[i] = -1;
         if ((data_02088854[i] & 2) == 0) {
-            mUnk_581c[i] = 0;
+            mIsRevealReadyByPlayer[i] = 0;
             continue;
         }
-        if (func_ov129_02100778(i) != 0) {
-            mUnk_581c[i] = 0;
+        if (IsOutOfCards(i) != 0) {
+            mIsRevealReadyByPlayer[i] = 0;
             continue;
         }
-        if (func_ov129_021008dc(i) > 0) {
+        if (CountDeckCards(i) > 0) {
             if (i == data_020887f0) {
                 func_ov127_0209987c(23, 128, 72, 0, -1, 16);
             }
-            mUnk_581c[i] = 1;
+            mIsRevealReadyByPlayer[i] = 1;
             continue;
         }
-        if (func_ov129_021008a8(i) >= 2) {
+        if (CountHandCards(i) >= 2) {
             if (i == data_020887f0) {
                 func_ov127_0209987c(20, 128, 72, 0, -1, 16);
             }
-            mUnk_581c[i] = 0;
+            mIsRevealReadyByPlayer[i] = 0;
             continue;
         }
         for (s32 j = 0; j < 4; j++) {
-            if (mUnk_57ac[i][j] != 0) {
-                mUnk_580c[i] = j;
+            if (mHandCards[i][j] != 0) {
+                mRevealSlotByPlayer[i] = j;
                 {
-                    UnkStruct_020391e8 v1 = func_ov129_02100a78(i, j);
-                    UnkStruct_020391e8 v2 = func_ov129_02100a78(i, j);
-                    UnkStruct_020391e8 v3(v1.mUnk_04, v2.mUnk_08 - 0x8000);
-                    mUnk_57ac[i][j]->StartMoveToPosInFrames(&v3, 16);
+                    UnkStruct_020391e8 slotHorizontalPos = ComputeHandSlotPos(i, j);
+                    UnkStruct_020391e8 slotVerticalPos = ComputeHandSlotPos(i, j);
+                    UnkStruct_020391e8 raisedPos(slotHorizontalPos.mUnk_04, slotVerticalPos.mUnk_08 - 0x8000);
+                    mHandCards[i][j]->StartMoveToPosInFrames(&raisedPos, 16);
                 }
                 {
-                    UnkStruct_020391e8 v4 = func_ov129_021009a8(i, j);
-                    UnkStruct_020391e8 v5 = func_ov129_021009a8(i, j);
-                    UnkStruct_020391e8 v6(v4.mUnk_04, v5.mUnk_08 - 0x8000);
-                    mUnk_57ac[i][j]->func_ov129_02102a48(&v6, 16);
+                    UnkStruct_020391e8 slotDrawHorizontalPos = ComputeHandSlotDrawPos(i, j);
+                    UnkStruct_020391e8 slotDrawVerticalPos = ComputeHandSlotDrawPos(i, j);
+                    UnkStruct_020391e8 raisedDrawPos(slotDrawHorizontalPos.mUnk_04,
+                                                     slotDrawVerticalPos.mUnk_08 - 0x8000);
+                    mHandCards[i][j]->StartDrawMoveToPosInFrames(&raisedDrawPos, 16);
                 }
-                mUnk_581c[i] = 1;
+                mIsRevealReadyByPlayer[i] = 1;
                 break;
             }
         }
     }
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02101848;
+    mHandlerFunc = &UnkStruct_02100d04::AdvanceUntilRevealCardsReady;
 }
 
-void UnkStruct_02100d04::func_ov129_02101848() {
+void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && func_ov129_02100778(i) == 0 && mUnk_581c[i] == 0) {
+        if ((data_02088854[i] & 2) != 0 && IsOutOfCards(i) == 0 && mIsRevealReadyByPlayer[i] == 0) {
             for (s32 j = 0; j < 4; j++) {
-                if (mUnk_57ac[i][j] != 0 && mUnk_57ac[i][j]->IsOwnerTouchOverCard() != 0) {
-                    mUnk_580c[i] = j;
+                if (mHandCards[i][j] != 0 && mHandCards[i][j]->IsOwnerTouchOverCard() != 0) {
+                    mRevealSlotByPlayer[i] = j;
                     {
-                        UnkStruct_020391e8 v1 = func_ov129_02100a78(i, j);
-                        UnkStruct_020391e8 v2 = func_ov129_02100a78(i, j);
-                        UnkStruct_020391e8 v3(v1.mUnk_04, v2.mUnk_08 - 0x8000);
-                        mUnk_57ac[i][j]->StartMoveToPosInFrames(&v3, 16);
+                        UnkStruct_020391e8 slotHorizontalPos = ComputeHandSlotPos(i, j);
+                        UnkStruct_020391e8 slotVerticalPos = ComputeHandSlotPos(i, j);
+                        UnkStruct_020391e8 raisedPos(slotHorizontalPos.mUnk_04, slotVerticalPos.mUnk_08 - 0x8000);
+                        mHandCards[i][j]->StartMoveToPosInFrames(&raisedPos, 16);
                     }
                     {
-                        UnkStruct_020391e8 v4 = func_ov129_021009a8(i, j);
-                        UnkStruct_020391e8 v5 = func_ov129_021009a8(i, j);
-                        UnkStruct_020391e8 v6(v4.mUnk_04, v5.mUnk_08 - 0x8000);
-                        mUnk_57ac[i][j]->func_ov129_02102a48(&v6, 16);
+                        UnkStruct_020391e8 slotDrawHorizontalPos = ComputeHandSlotDrawPos(i, j);
+                        UnkStruct_020391e8 slotDrawVerticalPos = ComputeHandSlotDrawPos(i, j);
+                        UnkStruct_020391e8 raisedDrawPos(slotDrawHorizontalPos.mUnk_04,
+                                                         slotDrawVerticalPos.mUnk_08 - 0x8000);
+                        mHandCards[i][j]->StartDrawMoveToPosInFrames(&raisedDrawPos, 16);
                     }
                     if (i == data_020887f0) {
                         func_ov130_021232bc(275);
                         func_ov127_020996ac(20);
                     }
-                    mUnk_581c[i] = 1;
+                    mIsRevealReadyByPlayer[i] = 1;
                     break;
                 }
             }
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && func_ov129_02100778(i) == 0 && mUnk_581c[i] == 0) {
+        if ((data_02088854[i] & 2) != 0 && IsOutOfCards(i) == 0 && mIsRevealReadyByPlayer[i] == 0) {
             return;
         }
     }
-    mUnk_5860 = 271;
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02101818;
+    mRevealTimer = 271;
+    mHandlerFunc = &UnkStruct_02100d04::StartRevealCountdown;
 }
 
-void UnkStruct_02100d04::func_ov129_02101818() {
+void UnkStruct_02100d04::StartRevealCountdown() {
     func_ov127_020996ac(23);
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_021015d8;
+    mHandlerFunc = &UnkStruct_02100d04::AdvanceRevealCountdownThenReveal;
 }
 
-void UnkStruct_02100d04::func_ov129_021015d8() {
-    mUnk_5860--;
-    if (mUnk_5860 == 60) {
-        if (mUnk_5820[data_020887f0] == 0) {
+void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
+    mRevealTimer--;
+    if (mRevealTimer == 60) {
+        if (mIsFinishedByPlayer[data_020887f0] == 0) {
             func_ov127_0209987c(13, 128, 96, 0, -1, 16);
         }
         func_ov130_021232bc(21);
         return;
     }
-    if (mUnk_5860 == 120 || mUnk_5860 == 180 || mUnk_5860 == 240) {
+    if (mRevealTimer == 120 || mRevealTimer == 180 || mRevealTimer == 240) {
         func_ov130_021232bc(22);
         return;
     }
-    if (mUnk_5860 > 0) {
+    if (mRevealTimer > 0) {
         return;
     }
     func_ov127_020996ac(13);
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && func_ov129_02100778(i) == 0) {
-            if (func_ov129_021008dc(i) > 0) {
-                UnkStruct_020c984cB *v1 = func_ov129_02101fe0(i);
-                if (v1 != 0) {
-                    v1->mUnk_58 = mUnk_57ec[i];
+        if ((data_02088854[i] & 2) != 0 && IsOutOfCards(i) == 0) {
+            if (CountDeckCards(i) > 0) {
+                DraggableCard *deckCard = PopDeckCard(i);
+                if (deckCard != 0) {
+                    deckCard->mCardBelow = mCenterPiles[i];
                 }
-                mUnk_57ec[i] = v1;
+                mCenterPiles[i] = deckCard;
             } else {
-                UnkStruct_020c984cB *v1 = mUnk_57ac[i][mUnk_580c[i]];
-                if (v1 != 0) {
-                    v1->mUnk_58 = mUnk_57ec[i];
+                DraggableCard *handCard = mHandCards[i][mRevealSlotByPlayer[i]];
+                if (handCard != 0) {
+                    handCard->mCardBelow = mCenterPiles[i];
                 }
-                mUnk_57ec[i] = v1;
-                mUnk_57ac[i][mUnk_580c[i]] = 0;
+                mCenterPiles[i] = handCard;
+                mHandCards[i][mRevealSlotByPlayer[i]] = 0;
             }
-            if (mUnk_57ec[i] != 0) {
+            if (mCenterPiles[i] != 0) {
                 {
-                    UnkStruct_020391e8 v2 = func_ov129_02100914(i);
-                    mUnk_57ec[i]->StartMoveToPosInFrames(&v2, 16);
+                    UnkStruct_020391e8 pilePos = ComputeCenterPilePos(i);
+                    mCenterPiles[i]->StartMoveToPosInFrames(&pilePos, 16);
                 }
                 {
-                    UnkStruct_020391e8 v3 = func_ov129_02100914(i);
-                    mUnk_57ec[i]->func_ov129_02102a48(&v3, 16);
+                    UnkStruct_020391e8 pileDrawPos = ComputeCenterPilePos(i);
+                    mCenterPiles[i]->StartDrawMoveToPosInFrames(&pileDrawPos, 16);
                 }
-                mUnk_57ec[i]->mUnk_54 = 6;
-                mUnk_57ec[i]->SetFaceUpForAllPlayers();
+                mCenterPiles[i]->mState = 6;
+                mCenterPiles[i]->SetFaceUpForAllPlayers();
             }
         }
     }
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_0210158c;
+    mHandlerFunc = &UnkStruct_02100d04::StartCardDrags;
 }
 
-void UnkStruct_02100d04::func_ov129_0210158c() {
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02100d04;
+void UnkStruct_02100d04::StartCardDrags() {
+    mHandlerFunc = &UnkStruct_02100d04::AdvanceCardDragsAndFinishes;
     for (s32 i = 0; i < 4; i++) {
-        mUnk_5868[i] = 0;
+        mNoTouchFramesByPlayer[i] = 0;
     }
-    mUnk_587c = 0;
-    mUnk_5880 = 0;
+    mLocalUnplayableFrames = 0;
+    mUnplayableFrames = 0;
 }
 
-void UnkStruct_02100d04::func_ov129_02100d04() {
-    s32 v1 = mUnk_5854;
+void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
+    s32 finishedCountAtStart = mFinishedCount;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (func_ov129_02100778(i) == 0) {
+            if (IsOutOfCards(i) == 0) {
                 if (data_0208b4c8[i].mDown != 0) {
-                    mUnk_5868[i] = 0;
-                } else if (mUnk_5868[i] < 180) {
-                    mUnk_5868[i] += 1;
+                    mNoTouchFramesByPlayer[i] = 0;
+                } else if (mNoTouchFramesByPlayer[i] < 180) {
+                    mNoTouchFramesByPlayer[i] += 1;
                 }
-                if (mUnk_57fc[i] == 0) {
+                if (mDraggedCards[i] == 0) {
                     for (s32 j = 0; j < 4; j++) {
-                        if (mUnk_57ac[i][j] != 0 && mUnk_57ac[i][j]->IsOwnerTouchOverCard() != 0) {
-                            mUnk_57fc[i] = mUnk_57ac[i][j];
-                            mUnk_57fc[i]->func_ov129_02102de4();
-                            mUnk_57fc[i]->mUnk_54 = 5;
-                            mUnk_5824[i] = j;
+                        if (mHandCards[i][j] != 0 && mHandCards[i][j]->IsOwnerTouchOverCard() != 0) {
+                            mDraggedCards[i] = mHandCards[i][j];
+                            mDraggedCards[i]->StartDrag();
+                            mDraggedCards[i]->mState = 5;
+                            mDragSlotByPlayer[i] = j;
                             func_ov130_021232bc(275);
                             break;
                         }
                     }
                 } else if (func_ov129_02100d04_inline(&data_0208b4c8[i]) != 0) {
-                    mUnk_57fc[i]->func_ov129_02102c64();
+                    mDraggedCards[i]->AdvanceDrag();
                 } else {
-                    UnkStruct_020391e8 v2 = mUnk_57fc[i]->mPos;
+                    UnkStruct_020391e8 cardPos = mDraggedCards[i]->mPos;
                     for (s32 k = 0; k < data_02088804; k++) {
-                        BOOL c1;
-                        BOOL c2;
-                        BOOL c3;
-                        BOOL c4;
+                        BOOL isRightOfPileLeft;
+                        BOOL isLeftOfPileRight;
+                        BOOL isBelowPileTop;
+                        BOOL isAbovePileBottom;
                         {
-                            UnkStruct_020391e8 t1 = func_ov129_02100914(k);
-                            c1 = v2.mUnk_04 >= t1.mUnk_04 - 0x20000;
+                            UnkStruct_020391e8 pilePosForLeft = ComputeCenterPilePos(k);
+                            isRightOfPileLeft = cardPos.mUnk_04 >= pilePosForLeft.mUnk_04 - 0x20000;
                         }
-                        if (!c1) {
+                        if (!isRightOfPileLeft) {
                             continue;
                         }
                         {
-                            UnkStruct_020391e8 t2 = func_ov129_02100914(k);
-                            c2 = v2.mUnk_04 <= t2.mUnk_04 + 0x20000;
+                            UnkStruct_020391e8 pilePosForRight = ComputeCenterPilePos(k);
+                            isLeftOfPileRight = cardPos.mUnk_04 <= pilePosForRight.mUnk_04 + 0x20000;
                         }
-                        if (!c2) {
+                        if (!isLeftOfPileRight) {
                             continue;
                         }
                         {
-                            UnkStruct_020391e8 t3 = func_ov129_02100914(k);
-                            c3 = v2.mUnk_08 >= t3.mUnk_08 - 0x30000;
+                            UnkStruct_020391e8 pilePosForTop = ComputeCenterPilePos(k);
+                            isBelowPileTop = cardPos.mUnk_08 >= pilePosForTop.mUnk_08 - 0x30000;
                         }
-                        if (!c3) {
+                        if (!isBelowPileTop) {
                             continue;
                         }
                         {
-                            UnkStruct_020391e8 t4 = func_ov129_02100914(k);
-                            c4 = v2.mUnk_08 <= t4.mUnk_08 + 0x30000;
+                            UnkStruct_020391e8 pilePosForBottom = ComputeCenterPilePos(k);
+                            isAbovePileBottom = cardPos.mUnk_08 <= pilePosForBottom.mUnk_08 + 0x30000;
                         }
-                        if (!c4) {
+                        if (!isAbovePileBottom) {
                             continue;
                         }
-                        if (func_ov129_02100838(mUnk_57fc[i], mUnk_57ec[k]) != 0) {
+                        if (IsRankAdjacent(mDraggedCards[i], mCenterPiles[k]) != 0) {
                             {
-                                UnkStruct_020391e8 v3 = func_ov129_02100914(k);
-                                mUnk_57fc[i]->StartMoveToPosInFrames(&v3, 16);
+                                UnkStruct_020391e8 pilePos = ComputeCenterPilePos(k);
+                                mDraggedCards[i]->StartMoveToPosInFrames(&pilePos, 16);
                             }
                             {
-                                UnkStruct_020391e8 v4 = func_ov129_02100914(k);
-                                mUnk_57fc[i]->func_ov129_02102a48(&v4, 16);
+                                UnkStruct_020391e8 pileDrawPos = ComputeCenterPilePos(k);
+                                mDraggedCards[i]->StartDrawMoveToPosInFrames(&pileDrawPos, 16);
                             }
-                            mUnk_57fc[i]->mUnk_54 = 6;
-                            mUnk_57fc[i]->mUnk_58 = mUnk_57ec[k];
-                            mUnk_57ec[k] = mUnk_57fc[i];
-                            mUnk_57fc[i] = 0;
-                            mUnk_57ac[i][mUnk_5824[i]] = 0;
+                            mDraggedCards[i]->mState = 6;
+                            mDraggedCards[i]->mCardBelow = mCenterPiles[k];
+                            mCenterPiles[k] = mDraggedCards[i];
+                            mDraggedCards[i] = 0;
+                            mHandCards[i][mDragSlotByPlayer[i]] = 0;
                             func_ov130_021232a8(262);
                             for (s32 m = 0; m < 4; m++) {
-                                mUnk_5868[m] = 0;
+                                mNoTouchFramesByPlayer[m] = 0;
                             }
-                            mUnk_57ac[i][mUnk_5824[i]] = func_ov129_02101fe0(i);
-                            if (mUnk_57ac[i][mUnk_5824[i]] != 0) {
+                            mHandCards[i][mDragSlotByPlayer[i]] = PopDeckCard(i);
+                            if (mHandCards[i][mDragSlotByPlayer[i]] != 0) {
                                 {
-                                    UnkStruct_020391e8 v5 = func_ov129_02100a78(i, mUnk_5824[i]);
-                                    mUnk_57ac[i][mUnk_5824[i]]->StartMoveToPosInFrames(&v5, 16);
+                                    UnkStruct_020391e8 slotPos = ComputeHandSlotPos(i, mDragSlotByPlayer[i]);
+                                    mHandCards[i][mDragSlotByPlayer[i]]->StartMoveToPosInFrames(&slotPos, 16);
                                 }
                                 {
-                                    UnkStruct_020391e8 v6 = func_ov129_021009a8(i, mUnk_5824[i]);
-                                    (mUnk_57ac[i][mUnk_5824[i]])->func_ov129_02102a48(&v6, 16);
+                                    UnkStruct_020391e8 slotDrawPos = ComputeHandSlotDrawPos(i, mDragSlotByPlayer[i]);
+                                    (mHandCards[i][mDragSlotByPlayer[i]])->StartDrawMoveToPosInFrames(&slotDrawPos, 16);
                                 }
-                                mUnk_57ac[i][mUnk_5824[i]]->mUnk_54 = 4;
-                                mUnk_57ac[i][mUnk_5824[i]]->SetFaceUpForAllPlayers();
-                                mUnk_5824[i] = -1;
+                                mHandCards[i][mDragSlotByPlayer[i]]->mState = 4;
+                                mHandCards[i][mDragSlotByPlayer[i]]->SetFaceUpForAllPlayers();
+                                mDragSlotByPlayer[i] = -1;
                             }
                             break;
                         }
                     }
-                    if (mUnk_57fc[i] != 0) {
-                        mUnk_57fc[i]->func_ov129_02102c3c();
-                        mUnk_57fc[i] = 0;
-                        mUnk_5824[i] = -1;
+                    if (mDraggedCards[i] != 0) {
+                        mDraggedCards[i]->StartMoveToHome();
+                        mDraggedCards[i] = 0;
+                        mDragSlotByPlayer[i] = -1;
                     }
                 }
             }
-            if (mUnk_5820[i] == 0) {
-                mUnk_5834[i]++;
+            if (mIsFinishedByPlayer[i] == 0) {
+                mFramesToFinishByPlayer[i]++;
             }
-            if (mUnk_5820[i] == 0 && func_ov129_02100778(i) != 0) {
-                mUnk_5820[i] = 1;
+            if (mIsFinishedByPlayer[i] == 0 && IsOutOfCards(i) != 0) {
+                mIsFinishedByPlayer[i] = 1;
                 if (i == data_020887f0) {
                     func_ov127_0209987c(24, 128, 96, 0, -1, 9);
                     func_ov130_02122d50();
                     func_ov130_021232a8(125);
                 }
-                mUnk_588c.SetRowValue(i, mUnk_5834[i]);
-                mUnk_5844[i] = v1;
-                mUnk_5854++;
+                mRankRows.SetRowValue(i, mFramesToFinishByPlayer[i]);
+                mRankByPlayer[i] = finishedCountAtStart;
+                mFinishedCount++;
             }
         }
     }
-    if (mUnk_5854 >= data_02088804 - 1) {
-        mUnk_5920 = &UnkStruct_02100d04::func_ov129_02100cc8;
-        if (mUnk_5820[data_020887f0] == 0) {
+    if (mFinishedCount >= data_02088804 - 1) {
+        mHandlerFunc = &UnkStruct_02100d04::StartEndTimer;
+        if (mIsFinishedByPlayer[data_020887f0] == 0) {
             func_ov130_02122d50();
         }
         for (s32 i = 0; i < 4; i++) {
-            if (mUnk_5820[i] == 0) {
-                mUnk_5844[i] = data_02088804 - 1;
-                mUnk_588c.SetRowValue(i, -1);
+            if (mIsFinishedByPlayer[i] == 0) {
+                mRankByPlayer[i] = data_02088804 - 1;
+                mRankRows.SetRowValue(i, -1);
             }
         }
     }
-    if (mUnk_5920 == &UnkStruct_02100d04::func_ov129_02100d04 && func_ov129_021005d8() == 0) {
-        mUnk_5880++;
-        if (mUnk_5880 == 30) {
-            if (mUnk_5820[data_020887f0] != 0) {
+    if (mHandlerFunc == &UnkStruct_02100d04::AdvanceCardDragsAndFinishes && IsAnyHandCardPlayable() == 0) {
+        mUnplayableFrames++;
+        if (mUnplayableFrames == 30) {
+            if (mIsFinishedByPlayer[data_020887f0] != 0) {
                 return;
             }
             func_ov127_0209987c(23, 128, 72, 0, -1, 16);
             return;
         }
-        if (mUnk_5880 != 180) {
+        if (mUnplayableFrames != 180) {
             return;
         }
-        mUnk_5920 = &UnkStruct_02100d04::func_ov129_02101a74;
+        mHandlerFunc = &UnkStruct_02100d04::SetupRevealCards;
         for (s32 i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) != 0 && mUnk_57fc[i] != 0) {
-                mUnk_57fc[i]->func_ov129_02102c3c();
-                mUnk_57fc[i] = 0;
-                mUnk_5824[i] = -1;
+            if ((data_02088854[i] & 2) != 0 && mDraggedCards[i] != 0) {
+                mDraggedCards[i]->StartMoveToHome();
+                mDraggedCards[i] = 0;
+                mDragSlotByPlayer[i] = -1;
             }
         }
         return;
     }
-    mUnk_5880 = 0;
-    if (mUnk_5820[data_020887f0] == 1 || func_ov129_021006b8(data_020887f0) != 0) {
+    mUnplayableFrames = 0;
+    if (mIsFinishedByPlayer[data_020887f0] == 1 || IsPlayerHandCardPlayable(data_020887f0) != 0) {
         func_ov127_020996ac(23);
-        mUnk_587c = 0;
+        mLocalUnplayableFrames = 0;
         return;
     }
-    mUnk_587c++;
-    if (mUnk_587c < 90) {
+    mLocalUnplayableFrames++;
+    if (mLocalUnplayableFrames < 90) {
         return;
     }
-    if (mUnk_587c != 90) {
-        mUnk_587c = 90;
+    if (mLocalUnplayableFrames != 90) {
+        mLocalUnplayableFrames = 90;
         return;
     }
     func_ov127_0209987c(23, 128, 72, 0, -1, 16);
 }
 
-void UnkStruct_02100d04::func_ov129_02100cc8() {
-    mUnk_5878 = 120;
+void UnkStruct_02100d04::StartEndTimer() {
+    mEndTimer = 120;
     func_ov127_020996ac(23);
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02100c94;
+    mHandlerFunc = &UnkStruct_02100d04::AdvanceEndTimerThenStartRanking;
 }
 
-void UnkStruct_02100d04::func_ov129_02100c94() {
-    mUnk_5878--;
-    if (mUnk_5878 <= 0) {
-        mUnk_5920 = &UnkStruct_02100d04::func_ov129_02100c34;
+void UnkStruct_02100d04::AdvanceEndTimerThenStartRanking() {
+    mEndTimer--;
+    if (mEndTimer <= 0) {
+        mHandlerFunc = &UnkStruct_02100d04::StartRankingAndClearEntries;
     }
 }
 
-void UnkStruct_02100d04::func_ov129_02100c34() {
+void UnkStruct_02100d04::StartRankingAndClearEntries() {
     func_ov127_020996ac(24);
     for (s32 i = 0; i < 4; i++) {
-        mUnk_5885[i] = 0;
+        mIsEntryShownByPlayer[i] = 0;
     }
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02100c0c;
-    mUnk_588c.StartRanking();
+    mHandlerFunc = &UnkStruct_02100d04::AdvanceUntilRankingDone;
+    mRankRows.StartRanking();
 }
 
-void UnkStruct_02100d04::func_ov129_02100c0c() {
-    if (mUnk_588c.mIsRevealDone != 0) {
-        mUnk_5920 = &UnkStruct_02100d04::func_ov129_02100b54;
+void UnkStruct_02100d04::AdvanceUntilRankingDone() {
+    if (mRankRows.mIsRevealDone != 0) {
+        mHandlerFunc = &UnkStruct_02100d04::StartFinalRankMessage;
     }
 }
 
-void UnkStruct_02100d04::func_ov129_02100b54() {
-    mUnk_5920 = &UnkStruct_02100d04::func_ov129_02100b50;
-    s32 v1 = 1;
+void UnkStruct_02100d04::StartFinalRankMessage() {
+    mHandlerFunc = &UnkStruct_02100d04::NopHandler;
+    s32 isTied = 1;
     for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && mUnk_5844[i] > 0) {
-            v1 = 0;
+        if ((data_02088854[i] & 2) != 0 && mRankByPlayer[i] > 0) {
+            isTied = 0;
             break;
         }
     }
     SetKindLayer(1);
-    if (v1 == 1) {
+    if (isTied == 1) {
         func_ov129_020b91cc(12);
     } else {
-        func_ov129_020b91cc(mUnk_5844[data_020887f0] + 21);
+        func_ov129_020b91cc(mRankByPlayer[data_020887f0] + 21);
     }
 }
 
-void UnkStruct_02100d04::func_ov129_02100b50() {}
+void UnkStruct_02100d04::NopHandler() {}
 
-UnkStruct_020391e8 func_ov129_02100aa4(s32 a) {
-    if (a == data_020887f0) {
+UnkStruct_020391e8 ComputeDeckPos(s32 playerIndex) {
+    if (playerIndex == data_020887f0) {
         return UnkStruct_020391e8(0x80000, 0xa0000);
     }
-    if (a < data_020887f0) {
-        return UnkStruct_020391e8(0xe0000, ((data_02088804 - 1) * -64 + 32 + (a << 6)) << 12);
+    if (playerIndex < data_020887f0) {
+        return UnkStruct_020391e8(0xe0000, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
     }
-    return UnkStruct_020391e8(0xe0000, (data_02088804 * -64 + 32 + (a << 6)) << 12);
+    return UnkStruct_020391e8(0xe0000, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
 }
 
-UnkStruct_020391e8 func_ov129_02100a78(s32 a, s32 b) {
-    return UnkStruct_020391e8((b * 48 + 56) << 12, 0x68000);
+UnkStruct_020391e8 ComputeHandSlotPos(s32 playerIndex, s32 slot) {
+    return UnkStruct_020391e8((slot * 48 + 56) << 12, 0x68000);
 }
 
-UnkStruct_020391e8 func_ov129_021009a8(s32 a, s32 b) {
-    if (a == data_020887f0) {
-        return UnkStruct_020391e8((b * 48 + 56) << 12, 0x68000);
+UnkStruct_020391e8 ComputeHandSlotDrawPos(s32 playerIndex, s32 slot) {
+    if (playerIndex == data_020887f0) {
+        return UnkStruct_020391e8((slot * 48 + 56) << 12, 0x68000);
     }
-    if (a < data_020887f0) {
-        return UnkStruct_020391e8((176 - b * 48) << 12, ((data_02088804 - 1) * -64 + 32 + (a << 6)) << 12);
+    if (playerIndex < data_020887f0) {
+        return UnkStruct_020391e8((176 - slot * 48) << 12, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
     }
-    return UnkStruct_020391e8((176 - b * 48) << 12, (data_02088804 * -64 + 32 + (a << 6)) << 12);
+    return UnkStruct_020391e8((176 - slot * 48) << 12, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
 }
 
-UnkStruct_020391e8 func_ov129_02100914(s32 a) {
+UnkStruct_020391e8 ComputeCenterPilePos(s32 pileIndex) {
     if (data_02088804 <= 2) {
-        return UnkStruct_020391e8((a * 96 + 80) << 12, 0x28000);
+        return UnkStruct_020391e8((pileIndex * 96 + 80) << 12, 0x28000);
     }
     if (data_02088804 == 3) {
-        return UnkStruct_020391e8((a * 80 + 48) << 12, 0x28000);
+        return UnkStruct_020391e8((pileIndex * 80 + 48) << 12, 0x28000);
     }
-    return UnkStruct_020391e8(((a << 6) + 32) << 12, 0x28000);
+    return UnkStruct_020391e8(((pileIndex << 6) + 32) << 12, 0x28000);
 }
 
-s32 UnkStruct_02100d04::func_ov129_021008dc(s32 a) {
-    s32 v1 = 0;
+s32 UnkStruct_02100d04::CountDeckCards(s32 playerIndex) {
+    s32 count = 0;
     for (s32 i = 0; i < 104; i++) {
-        if (mUnk_512c[a][i] == 0) {
-            return v1;
+        if (mDecks[playerIndex][i] == 0) {
+            return count;
         }
-        v1++;
+        count++;
     }
-    return v1;
+    return count;
 }
 
-s32 UnkStruct_02100d04::func_ov129_021008a8(s32 a) {
-    s32 v1 = 0;
+s32 UnkStruct_02100d04::CountHandCards(s32 playerIndex) {
+    s32 count = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_57ac[a][i] != 0) {
-            v1++;
+        if (mHandCards[playerIndex][i] != 0) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-BOOL UnkStruct_02100d04::func_ov129_02100838(UnkStruct_020c984cB *a, UnkStruct_020c984cB *b) {
-    u8 v1 = a->mRank;
-    if (v1 == 1) {
-        return b->mRank == 2 || b->mRank == 13;
+BOOL UnkStruct_02100d04::IsRankAdjacent(DraggableCard *card, DraggableCard *centerCard) {
+    u8 rank = card->mRank;
+    if (rank == 1) {
+        return centerCard->mRank == 2 || centerCard->mRank == 13;
     }
-    if (v1 == 13) {
-        return b->mRank == 1 || b->mRank == 12;
+    if (rank == 13) {
+        return centerCard->mRank == 1 || centerCard->mRank == 12;
     }
-    return b->mRank == v1 - 1 || b->mRank == v1 + 1;
+    return centerCard->mRank == rank - 1 || centerCard->mRank == rank + 1;
 }
 
-void UnkStruct_02100d04::func_ov129_021007d8(UnkStruct_020c984cB **a, s32 b) {
-    for (s32 i = 0; i < b; i++) {
-        u32 v1 = (b * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
-        u32 v2 = (b * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
-        UnkStruct_020c984cB *v3 = a[v1];
-        UnkStruct_020c984cB *v4 = a[v2];
-        a[v1] = v4;
-        a[v2] = v3;
+void UnkStruct_02100d04::ShuffleCards(DraggableCard **cardList, s32 cardCount) {
+    for (s32 i = 0; i < cardCount; i++) {
+        u32 firstIndex = (cardCount * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
+        u32 secondIndex = (cardCount * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
+        DraggableCard *firstCard = cardList[firstIndex];
+        DraggableCard *secondCard = cardList[secondIndex];
+        cardList[firstIndex] = secondCard;
+        cardList[secondIndex] = firstCard;
     }
 }
 
-BOOL UnkStruct_02100d04::func_ov129_02100778(s32 a) {
-    if (func_ov129_021008dc(a) > 0) {
+BOOL UnkStruct_02100d04::IsOutOfCards(s32 playerIndex) {
+    if (CountDeckCards(playerIndex) > 0) {
         return 0;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_57ac[a][i] != 0) {
+        if (mHandCards[playerIndex][i] != 0) {
             return 0;
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02100d04::func_ov129_021006b8(s32 a) {
-    if ((data_02088854[a] & 2) == 0) {
+BOOL UnkStruct_02100d04::IsPlayerHandCardPlayable(s32 playerIndex) {
+    if ((data_02088854[playerIndex] & 2) == 0) {
         return 0;
     }
     for (s32 j = 0; j < 4; j++) {
-        if (mUnk_57ac[a][j] != 0) {
+        if (mHandCards[playerIndex][j] != 0) {
             for (s32 k = 0; k < data_02088804; k++) {
-                if (func_ov129_02100838(mUnk_57ac[a][j], mUnk_57ec[k]) == 1) {
+                if (IsRankAdjacent(mHandCards[playerIndex][j], mCenterPiles[k]) == 1) {
                     return 1;
                 }
             }
@@ -911,13 +915,13 @@ BOOL UnkStruct_02100d04::func_ov129_021006b8(s32 a) {
     return 0;
 }
 
-BOOL UnkStruct_02100d04::func_ov129_021005d8() {
+BOOL UnkStruct_02100d04::IsAnyHandCardPlayable() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
             for (s32 j = 0; j < 4; j++) {
-                if (mUnk_57ac[i][j] != 0) {
+                if (mHandCards[i][j] != 0) {
                     for (s32 k = 0; k < data_02088804; k++) {
-                        if (func_ov129_02100838(mUnk_57ac[i][j], mUnk_57ec[k]) == 1) {
+                        if (IsRankAdjacent(mHandCards[i][j], mCenterPiles[k]) == 1) {
                             return 1;
                         }
                     }
@@ -928,6 +932,6 @@ BOOL UnkStruct_02100d04::func_ov129_021005d8() {
     return 0;
 }
 
-UnkStruct_020c984cB::~UnkStruct_020c984cB() {}
+DraggableCard::~DraggableCard() {}
 
 UnkStruct_02100d04::~UnkStruct_02100d04() {}

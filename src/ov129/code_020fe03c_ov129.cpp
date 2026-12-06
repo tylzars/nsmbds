@@ -1,15 +1,15 @@
 #include "ov129/code_020fe03c_ov129.h"
 #include "main/code_02010094.h"
 
-void UnkStruct_020fc7e8::func_ov129_020fe904(s32 a, s32 b, s32 c, s32 d) {
-    mUnk_19c[a][b] = c;
-    mUnk_854[a][b].func_ov129_021000bc(c, d);
+void UnkStruct_020fc7e8::SetCellKindAndStartSwitch(s32 column, s32 row, s32 kind, s32 timer) {
+    mBoardKinds[column][row] = kind;
+    mCells[column][row].StartKindSwitch(kind, timer);
 }
 
-BOOL UnkStruct_020fc7e8::func_ov129_020fe894(s32 a) {
-    for (s32 i = 1; i <= mUnk_e0; i++) {
-        for (s32 j = 1; j <= mUnk_e0; j++) {
-            if (func_ov129_020fe2d0(i, j, mUnk_d0[a])) {
+BOOL UnkStruct_020fc7e8::IsPlayerWithoutPlacement(s32 playerIndex) {
+    for (s32 i = 1; i <= mSideCellCount; i++) {
+        for (s32 j = 1; j <= mSideCellCount; j++) {
+            if (IsPlacementAllowed(i, j, mPieceKindByPlayer[playerIndex])) {
                 return 0;
             }
         }
@@ -17,10 +17,10 @@ BOOL UnkStruct_020fc7e8::func_ov129_020fe894(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_020fc7e8::func_ov129_020fe830() {
-    for (s32 i = 1; i <= mUnk_e0; i++) {
-        for (s32 j = 1; j <= mUnk_e0; j++) {
-            if (mUnk_19c[i][j] == -1) {
+BOOL UnkStruct_020fc7e8::IsBoardFull() {
+    for (s32 i = 1; i <= mSideCellCount; i++) {
+        for (s32 j = 1; j <= mSideCellCount; j++) {
+            if (mBoardKinds[i][j] == -1) {
                 return 0;
             }
         }
@@ -28,202 +28,202 @@ BOOL UnkStruct_020fc7e8::func_ov129_020fe830() {
     return 1;
 }
 
-BOOL UnkStruct_020fc7e8::func_ov129_020fe7cc() {
-    s32 v1 = 0;
+BOOL UnkStruct_020fc7e8::IsAtMostOnePlayerWithPieces() {
+    s32 emptyPlayerCount = 0;
     for (s32 i = 0; i < data_02088804; i++) {
-        if (func_ov129_020fe764(i) <= 0) {
-            v1++;
+        if (CountCellsOfKind(i) <= 0) {
+            emptyPlayerCount++;
         }
     }
-    return v1 >= data_02088804 - 1;
+    return emptyPlayerCount >= data_02088804 - 1;
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe764(s32 a) {
-    s32 v1 = 0;
-    for (s32 i = 1; i <= mUnk_e0; i++) {
-        for (s32 j = 1; j <= mUnk_e0; j++) {
-            if (a == mUnk_19c[i][j]) {
-                v1++;
+s32 UnkStruct_020fc7e8::CountCellsOfKind(s32 kind) {
+    s32 count = 0;
+    for (s32 i = 1; i <= mSideCellCount; i++) {
+        for (s32 j = 1; j <= mSideCellCount; j++) {
+            if (kind == mBoardKinds[i][j]) {
+                count++;
             }
         }
     }
-    return v1;
+    return count;
 }
 
-BOOL UnkStruct_020fc7e8::func_ov129_020fe72c(s32 a, s32 b) {
-    if (a <= 0) {
+BOOL UnkStruct_020fc7e8::IsCellInBoard(s32 column, s32 row) {
+    if (column <= 0) {
         return 0;
     }
-    if (b <= 0) {
+    if (row <= 0) {
         return 0;
     }
-    if (a > mUnk_e0) {
+    if (column > mSideCellCount) {
         return 0;
     }
-    return b <= mUnk_e0;
+    return row <= mSideCellCount;
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe63c(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    Unk020fc7e8P p(a, b);
-    if (!func_ov129_020fe72c(p.mUnk_00, p.mUnk_04)) {
+s32 UnkStruct_020fc7e8::ComputeConvertStepCount(s32 column, s32 row, s32 kind, s32 stepColumn, s32 stepRow) {
+    GridPos pos(column, row);
+    if (!IsCellInBoard(pos.mColumn, pos.mRow)) {
         return 0;
     }
-    Unk020fc7e8P q(d, e);
-    p += q;
-    s32 v3 = mUnk_19c[p.mUnk_00][p.mUnk_04];
-    if (v3 == -1 || c == v3) {
+    GridPos step(stepColumn, stepRow);
+    pos += step;
+    s32 firstKind = mBoardKinds[pos.mColumn][pos.mRow];
+    if (firstKind == -1 || kind == firstKind) {
         return 0;
     }
-    p += q;
-    for (s32 i = 2;; i++, p += q) {
-        if (!func_ov129_020fe72c(p.mUnk_00, p.mUnk_04)) {
+    pos += step;
+    for (s32 i = 2;; i++, pos += step) {
+        if (!IsCellInBoard(pos.mColumn, pos.mRow)) {
             return 0;
         }
-        s32 v4 = mUnk_19c[p.mUnk_00][p.mUnk_04];
-        if (v4 == -1) {
+        s32 cellKind = mBoardKinds[pos.mColumn][pos.mRow];
+        if (cellKind == -1) {
             return 0;
         }
-        if (c == v4) {
+        if (kind == cellKind) {
             return i;
         }
     }
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe618(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, -1, 0);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountLeft(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, -1, 0);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe5f4(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, 1, 0);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountRight(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, 1, 0);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe5d0(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, 0, -1);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountUp(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, 0, -1);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe5ac(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, 0, 1);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountDown(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, 0, 1);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe58c(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, -1, -1);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountUpLeft(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, -1, -1);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe568(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, 1, -1);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountUpRight(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, 1, -1);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe544(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, -1, 1);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountDownLeft(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, -1, 1);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe524(s32 a, s32 b, s32 c) {
-    return func_ov129_020fe63c(a, b, c, 1, 1);
+s32 UnkStruct_020fc7e8::ComputeConvertStepCountDownRight(s32 column, s32 row, s32 kind) {
+    return ComputeConvertStepCount(column, row, kind, 1, 1);
 }
 
-s32 UnkStruct_020fc7e8::func_ov129_020fe4e8(s32 a) {
-    s32 v1 = mUnk_c8;
-    for (s32 i = 0; i < a; i++) {
-        v1++;
-        if (v1 >= data_02088804) {
-            v1 = 0;
+s32 UnkStruct_020fc7e8::ComputeNthPlayerAfterCurrent(s32 offset) {
+    s32 player = mCurrentPlayer;
+    for (s32 i = 0; i < offset; i++) {
+        player++;
+        if (player >= data_02088804) {
+            player = 0;
         }
     }
-    return v1;
+    return player;
 }
 
-BOOL UnkStruct_020fc7e8::func_ov129_020fe2d0(s32 a, s32 b, s32 c) {
-    if (!func_ov129_020fe72c(a, b)) {
+BOOL UnkStruct_020fc7e8::IsPlacementAllowed(s32 column, s32 row, s32 kind) {
+    if (!IsCellInBoard(column, row)) {
         return 0;
     }
-    if (mUnk_19c[a][b] != -1) {
+    if (mBoardKinds[column][row] != -1) {
         return 0;
     }
-    if (c == 4 && func_ov129_020fe764(c) == 0) {
-        if (mUnk_19c[a - 1][b - 1] != -1) {
+    if (kind == 4 && CountCellsOfKind(kind) == 0) {
+        if (mBoardKinds[column - 1][row - 1] != -1) {
             return 1;
         }
-        if (mUnk_19c[a - 1][b] != -1) {
+        if (mBoardKinds[column - 1][row] != -1) {
             return 1;
         }
-        if (mUnk_19c[a - 1][b + 1] != -1) {
+        if (mBoardKinds[column - 1][row + 1] != -1) {
             return 1;
         }
-        if (mUnk_19c[a][b - 1] != -1) {
+        if (mBoardKinds[column][row - 1] != -1) {
             return 1;
         }
-        if (mUnk_19c[a][b + 1] != -1) {
+        if (mBoardKinds[column][row + 1] != -1) {
             return 1;
         }
-        if (mUnk_19c[a + 1][b - 1] != -1) {
+        if (mBoardKinds[column + 1][row - 1] != -1) {
             return 1;
         }
-        if (mUnk_19c[a + 1][b] != -1) {
+        if (mBoardKinds[column + 1][row] != -1) {
             return 1;
         }
-        if (mUnk_19c[a + 1][b + 1] != -1) {
+        if (mBoardKinds[column + 1][row + 1] != -1) {
             return 1;
         }
         return 0;
     }
-    if (func_ov129_020fe618(a, b, c) > 0) {
+    if (ComputeConvertStepCountLeft(column, row, kind) > 0) {
         return 1;
     }
-    if (func_ov129_020fe5f4(a, b, c) > 0) {
+    if (ComputeConvertStepCountRight(column, row, kind) > 0) {
         return 1;
     }
-    if (func_ov129_020fe5d0(a, b, c) > 0) {
+    if (ComputeConvertStepCountUp(column, row, kind) > 0) {
         return 1;
     }
-    if (func_ov129_020fe5ac(a, b, c) > 0) {
+    if (ComputeConvertStepCountDown(column, row, kind) > 0) {
         return 1;
     }
-    if (func_ov129_020fe58c(a, b, c) > 0) {
+    if (ComputeConvertStepCountUpLeft(column, row, kind) > 0) {
         return 1;
     }
-    if (func_ov129_020fe568(a, b, c) > 0) {
+    if (ComputeConvertStepCountUpRight(column, row, kind) > 0) {
         return 1;
     }
-    if (func_ov129_020fe544(a, b, c) > 0) {
+    if (ComputeConvertStepCountDownLeft(column, row, kind) > 0) {
         return 1;
     }
-    if (func_ov129_020fe524(a, b, c) > 0) {
+    if (ComputeConvertStepCountDownRight(column, row, kind) > 0) {
         return 1;
     }
     return 0;
 }
 
-void UnkStruct_020fc7e8::func_ov129_020fe03c(s32 a, s32 b, s32 c) {
-    s32 v1 = func_ov129_020fe618(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a - i, b, c, 0x60 + i * 16);
+void UnkStruct_020fc7e8::ConvertInAllDirections(s32 column, s32 row, s32 kind) {
+    s32 stepCount = ComputeConvertStepCountLeft(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column - i, row, kind, 0x60 + i * 16);
     }
-    v1 = func_ov129_020fe5f4(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a + i, b, c, 0x60 + i * 16);
+    stepCount = ComputeConvertStepCountRight(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column + i, row, kind, 0x60 + i * 16);
     }
-    v1 = func_ov129_020fe5d0(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a, b - i, c, 0x60 + i * 16);
+    stepCount = ComputeConvertStepCountUp(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column, row - i, kind, 0x60 + i * 16);
     }
-    v1 = func_ov129_020fe5ac(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a, b + i, c, 0x60 + i * 16);
+    stepCount = ComputeConvertStepCountDown(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column, row + i, kind, 0x60 + i * 16);
     }
-    v1 = func_ov129_020fe58c(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a - i, b - i, c, 0x60 + i * 16);
+    stepCount = ComputeConvertStepCountUpLeft(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column - i, row - i, kind, 0x60 + i * 16);
     }
-    v1 = func_ov129_020fe568(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a + i, b - i, c, 0x60 + i * 16);
+    stepCount = ComputeConvertStepCountUpRight(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column + i, row - i, kind, 0x60 + i * 16);
     }
-    v1 = func_ov129_020fe544(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a - i, b + i, c, 0x60 + i * 16);
+    stepCount = ComputeConvertStepCountDownLeft(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column - i, row + i, kind, 0x60 + i * 16);
     }
-    v1 = func_ov129_020fe524(a, b, c);
-    for (s32 i = 1; i < v1; i++) {
-        func_ov129_020fe904(a + i, b + i, c, 0x60 + i * 16);
+    stepCount = ComputeConvertStepCountDownRight(column, row, kind);
+    for (s32 i = 1; i < stepCount; i++) {
+        SetCellKindAndStartSwitch(column + i, row + i, kind, 0x60 + i * 16);
     }
 }

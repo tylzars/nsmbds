@@ -10,7 +10,6 @@
 #include "main/code_0202509c.h"
 #include "main/code_02021108.h"
 
-
-extern void *data_ov129_02121404;
+extern void *gPlayableCardHintEntry;
 
 UnkStruct_02100d04 *func_ov129_02102ec4();
