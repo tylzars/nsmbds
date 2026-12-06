@@ -39,7 +39,7 @@
   (UnkStruct_0213ec04::func_ov023_0213c8f8).
 - The arguments of a call loaded at the start of a loop's body, mixed, in other registers -> every argument in a local
   declared first in the block and set in the order of the loads (UnkStruct_020e90c0::DrawRoamers,
-  UnkStruct_02110428::func_ov129_02111a90, where the byte offset `n * 4` is also a local, used for the second table).
+  UnkStruct_02110428::DrawRoamers, where the byte offset `n * 4` is also a local, used for the second table).
 - Two spilled values with each other's stack slots, one loaded from a byte -> the byte's local is a `u32`, declared
   after the others (UpdateZoom).
 - `this` in a later saved register than the locals, constants in r0 to r3 one register off -> a local taken from a flag
@@ -395,7 +395,7 @@
 - Two table halfwords used in several products, the second one's register taken by the first product -> `s16` locals for
   both (func_ov130_02125c28).
 - The masked result of a call stays in r0 and its product with a kept value is made in r1 (`mul r1, r0, r8`) -> a local
-  for the call's result, the shift and mask in the product (UnkStruct_0210d5cc::func_ov129_0210dfb8).
+  for the call's result, the shift and mask in the product (UnkStruct_0210d5cc::AdvanceRound).
 - A rotation (`x * c + z * s`, `x * s - z * c`) whose two products are combined before the later uses -> `s16` sine and
   cosine locals and each result built in steps, `s32 a = x * c; a += z * s;` (RotatedStrip::ProjectRotatedPoint).
 - Two rotations that share two products -> step statements for each sum, `s32 x = MUL(a, c); s32 p = MUL(b, s); x -=
@@ -433,7 +433,7 @@
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
   * k + c;` on the local itself, then the call (UnkStruct_020bfab8::DrawEntriesAndCounters).
 - `orr r1, r0, r1` where the call's result is the first operand -> `k = f(); k = v | k;` before the next call
-  (UnkStruct_02110428::func_ov129_02111c24).
+  (UnkStruct_02110428::TrapIfSharedOrStrokeAtPoints).
 - Two loads, then the second value's `asr` after the sum it is compared with -> the local of the sum's input is
   multiplied in place first (`b *= 16; e = b + 56;`), and the locals are declared `f, b, c, g, e, h`
   (UnkStruct_020cbb38::AdvanceMoveToGridSlot).
@@ -797,7 +797,7 @@
   function's own; put the call, its array or its vector in one (UnkStruct_020daaec::func_v0, DrawModelAndTail).
 - A pair passed by address sits in the frame above pairs declared later, below the pairs of later calls -> it is a
   temporary in the call (`f(&T(d, e), &h)`), and so are the copies passed to the later calls (`&T(t)`); temporaries come
-  after all declared objects (UnkStruct_0210d5cc::func_ov129_0210dfb8).
+  after all declared objects (UnkStruct_0210d5cc::AdvanceRound).
 - Temporaries passed by address are copy built from the member objects: `f(&C(m[0]), &C(m[3]))`
   (UnkStruct_0218972c::func_v0).
 
@@ -1040,7 +1040,7 @@
   place -> step the variable in place between the stores; the old value's parts are reused
   (UnkStruct_021863d8::func_ov097_021863d8).
 - A member read for a sum and again for the next call's copy, both loads in front of the sum -> the flag set after it in
-  the code is set before the sum in the source (UnkStruct_0210d5cc::func_ov129_0210dfb8).
+  the code is set before the sum in the source (UnkStruct_0210d5cc::AdvanceRound).
 - A load that comes after a pointer is set up for a loop -> set the loop pointer before the last zero store
   (func_ov000_020ac288).
 - Two halvings at the end of both arms in the wrong order, each half also used as a shifted operand before -> a local

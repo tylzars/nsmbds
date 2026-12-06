@@ -91,7 +91,7 @@ public:
     /* 2c20 */ u8 mUnk_2c20[4];
 };
 
-extern s32 data_ov129_0211b99c[];
+extern s32 gMultiStampMask[];
 extern void *data_ov127_020b387c[];
 
 UnkStruct_02110428 *func_ov129_02113768();
