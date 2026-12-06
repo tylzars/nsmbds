@@ -477,17 +477,17 @@ Unk0205a70c *func_ov130_021249cc(Unk0204430c *a);
 void *func_ov130_02124a5c(void *a, u32 b);
 
 typedef struct Unk02105d34 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mVelocityY;
+    /* 0c */ u8 mCounter;
+    /* 0d */ u8 mIsActive;
+    /* 0e */ u8 mStep;
+    /* 0f */ u8 mBonusSecondsRemaining;
+    /* 10 */ u8 mIsShown;
     /* 11 */ u8 pad_11[0x3];
 } Unk02105d34;
-extern Unk02105d34 data_ov128_02105d34[];
+extern Unk02105d34 gRiseMarker[];
 
 class UnkStruct_020db4a4;
 extern UnkStruct_020db4a4 *data_ov128_021060f0;
@@ -765,14 +765,14 @@ extern s32 data_ov128_02105c18;
 
 extern s32 gConfirmLatch;
 
-extern s16 data_ov128_02105d1c;
+extern s16 gMoveKind;
 
-extern s16 data_ov128_02105d28;
+extern s16 gSharedAppearanceCount;
 
 class UnkStruct_020d4b9c;
 class UnkStruct_020eca84;
-extern UnkStruct_020d4b9c *data_ov128_02105ed8;
-extern UnkStruct_020d4b9c *data_ov128_02105ed4;
+extern UnkStruct_020d4b9c *gNumberPopups;
+extern UnkStruct_020d4b9c *gActivePopupHead;
 
 extern s32 data_ov128_02105edc;
 
@@ -810,7 +810,7 @@ extern s32 gLatestValueCenteredY;
 
 extern s32 gRerollsRemaining;
 
-extern s32 data_ov128_020ff194;
+extern s32 gChainCount;
 
 extern s32 data_ov128_020ff970;
 
@@ -870,7 +870,7 @@ extern Unk02104dd4 *gRibbonTexOffset;
 typedef struct Unk02104dd8 Unk02104dd8;
 extern Unk02104dd8 *gRibbonTexPlttOffset;
 
-extern s32 data_ov128_02105ee0;
+extern s32 gNumberPopupCount;
 
 extern s32 data_ov128_021060fc;
 
@@ -1093,13 +1093,13 @@ extern Unk020d0f3cFn data_ov128_020ff20c;
 extern Unk020d0f3cFn data_ov128_020ff21c;
 extern Unk020d0f3cFn data_ov128_020ff26c;
 extern Unk020d0f3cFn data_ov128_020ff274;
-extern s32 data_ov128_020ff198;
+extern s32 gInitialTargetAmount;
 extern u16 data_ov128_02105d20;
 extern u32 *data_ov127_020b3eb4[];
-extern u16 data_ov128_02105d24;
-extern u16 data_ov128_02105d2c[];
-extern u16 data_ov128_02105d48[];
-extern void *data_ov128_02105d68[];
+extern u16 gSharedAppearanceBits;
+extern u16 gSharedAppearanceIndices[];
+extern u16 gAppearanceByIndex[];
+extern void *gSegmentImages[];
 extern void *data_ov127_020b3f14[];
 extern void *data_ov127_020b3ee4[];
 
@@ -1107,52 +1107,52 @@ class UnkStruct_020d0f3c {
 public:
     UnkStruct_020d0f3c();
     ~UnkStruct_020d0f3c();
-    void func_ov128_020d14b8();
-    void func_ov128_020d1844();
-    void func_ov128_020d1c68();
-    void func_ov128_020d1d0c();
-    s32 func_ov128_020d272c(s32 a);
-    s32 func_ov128_020d27f4(s32 a);
-    BOOL func_ov128_020d23d4();
-    void func_ov128_020d2cfc();
-    void func_ov128_020d1e18();
-    void func_ov128_020d1f54();
-    void func_ov128_020d200c();
-    void func_ov128_020d2188();
-    void func_ov128_020d223c();
-    BOOL func_ov128_020d2394(UnkStruct_020030d8 *a);
-    void func_ov128_020d241c();
-    void func_ov128_020d2504();
-    void func_ov128_020d25b8();
-    void func_ov128_020d25e4(s32 a);
-    u8 func_ov128_020d2a54();
-    void func_ov128_020d2ac0();
-    void func_ov128_020d2ea4();
-    void func_ov128_020d306c();
-    void func_ov128_020d30e8(s32 a);
-    void func_ov128_020d330c();
-    void func_ov128_020d3434(s32 a);
+    void DrawSegmentsInRow();
+    void DrawSegments();
+    void AdvanceMoveThenShrink();
+    void AdvanceReactionStartTimerThenShrink();
+    s32 ComputeSegmentDrawArg(s32 a);
+    s32 GetSegmentImageIndex(s32 a);
+    BOOL IsTouchable();
+    void RefreshSegmentsFromTail();
+    void AdvanceHeadAngleAndBlink();
+    void AdvanceReactionStartTimerThenReact();
+    void AdvanceHeadAngleAndBlinkThenResume();
+    void AdvanceWaveAngle();
+    void UpdateSpeedAndHandlerFunc();
+    BOOL IsAnySegmentNearPoint(UnkStruct_020030d8 *a);
+    void StartShrinkOrHeadBlinkAfterMiss();
+    void StartShrinkOrHeadBlink();
+    void ResetAfterReaction();
+    void StartReactionOrHeadBlink(s32 a);
+    u8 ClampAnchorPosAndGetEdges();
+    void UpdateSegmentAngles();
+    void RefreshSegmentsFromAnchor();
+    void WrapRowAtEdges();
+    void InitInThreeColumnGrid(s32 a);
+    void AdvanceTargetAngleToRandomPoint();
+    void InitRandomPositions(s32 a);
     void func_ov128_020d3500();
-    void func_ov128_020d357c(s32 a);
-    void func_ov128_020d3734();
-    void func_ov128_020d3758(s32 a);
-    void func_ov128_020d399c(s32 a, s32 b);
+    void InitRowWithRandomTargetAngle(s32 a);
+    void AdvanceHeadAngleToTargetAngle();
+    void InitAtAlternatingSide(s32 a);
+    void InitForMoveKind(s32 a, s32 b);
 
-    /* 00 */ Unk020d0f3cFn mUnk_00;
-    /* 08 */ Unk020d0f3cFn mUnk_08;
-    /* 10 */ Unk020d0f3cFn mUnk_10;
-    /* 18 */ UnkStruct_020030d8 mUnk_18[5];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 00 */ Unk020d0f3cFn mHandlerFunc;
+    /* 08 */ Unk020d0f3cFn mMoveHandlerFunc;
+    /* 10 */ Unk020d0f3cFn mResumeHandlerFunc;
+    /* 18 */ UnkStruct_020030d8 mSegmentPos[5];
+    /* 54 */ s32 mSpeed;
+    /* 58 */ s32 mTargetSpeed;
     /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60[5];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
+    /* 60 */ s32 mSegmentLength[5];
+    /* 74 */ s32 mShrinkFrames;
+    /* 78 */ s32 mIndex;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
+    /* 84 */ s32 mIsSilent;
     union {
-        u16 mUnk_88;
+        u16 mAppearance;
         struct {
             /* 88 */ u16 mUnk_88a : 2;
             /*    */ u16 mUnk_88b : 2;
@@ -1161,19 +1161,19 @@ public:
             /*    */ u16 mUnk_88e : 8;
         };
     };
-    /* 8a */ s16 mUnk_8a;
-    /* 8c */ s16 mUnk_8c;
-    /* 8e */ s16 mUnk_8e[5];
-    /* 98 */ s16 mUnk_98;
-    /* 9a */ s16 mUnk_9a;
+    /* 8a */ s16 mTargetAngle;
+    /* 8c */ s16 mTimer;
+    /* 8e */ s16 mSegmentAngle[5];
+    /* 98 */ s16 mWaveAngle;
+    /* 9a */ s16 mWaveAnglePerCall;
     /* 9c */ s32 mUnk_9c;
-    /* a0 */ s16 mUnk_a0;
-    /* a2 */ s16 mUnk_a2;
-    /* a4 */ s16 mUnk_a4;
-    /* a6 */ u8 mUnk_a6;
-    /* a7 */ u8 mUnk_a7;
+    /* a0 */ s16 mReactionCount;
+    /* a2 */ s16 mReactionTimer;
+    /* a4 */ s16 mReactionStartTimer;
+    /* a6 */ u8 mEnabled;
+    /* a7 */ u8 mIsReacting;
     /* a8 */ u8 mUnk_a8;
-    /* a9 */ u8 mUnk_a9;
+    /* a9 */ u8 mHeadImageIndex;
     /* aa */ u8 pad_aa[0x2];
 };
 
@@ -1200,40 +1200,40 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v19(s32 a);
-    void func_ov128_020d4838();
-    void func_ov128_020d3e14();
-    void func_ov128_020d3e18();
-    void func_ov128_020d3eb4();
+    void LoadMainAndSubBg3();
+    void NopHandler();
+    void AdvanceUntilTimerOrTouch();
+    void EnterUntilTimerOrTouch();
     void func_ov128_020d3edc();
-    void func_ov128_020d3ee0();
-    void func_ov128_020d3f00();
-    void func_ov128_020d3fa0();
-    void func_ov128_020d4024();
-    void func_ov128_020d43d0();
-    void func_ov128_020d43f8();
-    void func_ov128_020d4450();
+    void EnterNopHandler();
+    void AdvanceRevealThenEnterByTouch();
+    void EnterReveal();
+    void AdvanceTouchOrCountdown();
+    void EnterTouch();
+    void AdvanceStartTimerThenEnterTouch();
+    void InitChainsAndTarget();
 
-    /* 2520 */ Unk020d0eacFn mUnk_2520;
-    /* 2528 */ s32 mUnk_2528;
-    /* 252c */ s32 mUnk_252c;
-    /* 2530 */ s32 mUnk_2530;
-    /* 2534 */ s32 mUnk_2534;
-    /* 2538 */ UnkStruct_020d0f3c mUnk_2538[15];
-    /* 2f4c */ UnkStruct_020d0f3c *mUnk_2f4c;
-    /* 2f50 */ u8 mUnk_2f50;
+    /* 2520 */ Unk020d0eacFn mHandlerFunc;
+    /* 2528 */ s32 mStartTimer;
+    /* 252c */ s32 mTimer;
+    /* 2530 */ s32 mSecondsRemaining;
+    /* 2534 */ s32 mSecondTimer;
+    /* 2538 */ UnkStruct_020d0f3c mChains[15];
+    /* 2f4c */ UnkStruct_020d0f3c *mTargetChain;
+    /* 2f50 */ u8 mIsTargetTouched;
 };
 
 typedef struct Unk02105d94 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mVelocityY;
+    /* 0c */ u16 mTimer;
+    /* 0e */ u8 mIsActive;
+    /* 0f */ u8 mIsShown;
+    /* 10 */ u8 mIsHolding;
     /* 11 */ u8 pad_11[0x3];
 } Unk02105d94;
-extern Unk02105d94 data_ov128_02105d94[];
+extern Unk02105d94 gDropMarkers[];
 
 extern void *data_ov127_020b425c[];
 extern void *data_ov127_020b4244[];

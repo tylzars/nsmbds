@@ -618,7 +618,7 @@ void UnkStruct_020a04a4::func_ov127_020a0c10() {
         }
         y = y - 32;
         if (func_0202334c(d)) {
-            func_ov128_020d4e80(x << 12, y << 12, (s16) data_ov127_020b865c);
+            AddNumberPopup(x << 12, y << 12, (s16) data_ov127_020b865c);
         }
     }
     func_ov127_020a0bf4();

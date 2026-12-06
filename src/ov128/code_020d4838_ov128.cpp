@@ -12,7 +12,7 @@ UnkStruct_020d0eac *func_ov128_020d49b4(void) {
     return new UnkStruct_020d0eac();
 }
 
-void UnkStruct_020d0eac::func_ov128_020d4838() {
+void UnkStruct_020d0eac::LoadMainAndSubBg3() {
     void *v1 = func_020087f0(0xd000);
     void *v2 = func_020087f0(0xd002);
     void *v3 = func_020087f0(0xd001);

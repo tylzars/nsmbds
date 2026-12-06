@@ -36,20 +36,20 @@ class UnkStruct_020d4b9c {
 public:
     UnkStruct_020d4b9c();
     ~UnkStruct_020d4b9c();
-    void func_ov128_020d4bb4();
-    void func_ov128_020d4c0c();
-    void func_ov128_020d4c78(s32 a, s32 b, s32 c);
-    void func_ov128_020d4d2c();
-    void func_ov128_020d4d78();
-    void func_ov128_020d4eec(s32 b);
+    void DrawPopup();
+    void UpdatePopup();
+    void InitAtPosition(s32 a, s32 b, s32 c);
+    void RemoveFromActiveList();
+    void AddToActiveList();
+    void SetupPool(s32 b);
 
-    /* 00 */ UnkStruct_020d4b9c *mUnk_00;
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
-    /* 1c */ UnkStruct_020391e8 mUnk_1c;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
+    /* 00 */ UnkStruct_020d4b9c *mNext;
+    /* 04 */ UnkStruct_020391e8 mPos;
+    /* 10 */ UnkStruct_020391e8 mTargetPos;
+    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 28 */ s16 mTimer;
+    /* 2a */ s16 mNumber;
+    /* 2c */ s16 mIsActive;
     /* 2e */ u8 pad_2e[0x2];
 };
 
@@ -89,25 +89,25 @@ public:
     virtual void func_v19(s32 a);
     virtual BOOL func_v20(s32 a);
     virtual s32 func_v24();
-    void func_ov128_020d5234();
-    void func_ov128_020d5238();
-    void func_ov128_020d52a0();
-    void func_ov128_020d530c();
-    void func_ov128_020d5338();
-    void func_ov128_020d54e4();
-    void func_ov128_020d5510();
-    void func_ov128_020d5564();
-    void func_ov128_020d57b4();
+    void NopHandler();
+    void AdvanceSetLatestValueWhenDone();
+    void AdvanceScrollThenEnterFinish();
+    void EnterScrollThenFinish();
+    void AdvanceScrollAndLatestValue();
+    void EnterScroll();
+    void AdvanceStartTimerThenEnterScroll();
+    void EnterStartTimer();
+    void LoadBg2();
 
-    /* 2eac */ Unk020d4a54Fn mUnk_2eac;
+    /* 2eac */ Unk020d4a54Fn mHandlerFunc;
     /* 2eb4 */ UnkStruct_020a4bb0 mUnk_2eb4[3];
     /* 31e4 */ UnkStruct_020a04a4 mUnk_31e4[6];
-    /* 39dc */ UnkStruct_020d4b9c mUnk_39dc[16];
-    /* 3cdc */ s32 mUnk_3cdc;
-    /* 3ce0 */ s32 mUnk_3ce0;
+    /* 39dc */ UnkStruct_020d4b9c mNumberPopups[16];
+    /* 3cdc */ s32 mScrollY;
+    /* 3ce0 */ s32 mScrollYPerCall;
     /* 3ce4 */ u32 mUnk_3ce4;
     /* 3ce8 */ u8 pad_3ce8[0x4];
-    /* 3cec */ s16 mUnk_3cec;
+    /* 3cec */ s16 mTimer;
     /* 3cee */ u8 pad_3cee[0x2];
 };
 
@@ -271,11 +271,11 @@ public:
 };
 
 UnkStruct_020d0eac *func_ov128_020d49b4(void);
-void func_ov128_020d4d90(void);
-void func_ov128_020d4dc0(void);
-void func_ov128_020d4e18(void);
-void func_ov128_020d4e80(s32 a, s32 b, s32 c);
-void func_ov128_020d509c(void);
+void DrawNumberPopups(void);
+void UpdateNumberPopups(void);
+void ClearNumberPopups(void);
+void AddNumberPopup(s32 popupX, s32 popupY, s32 number);
+void SetupGlobalLights(void);
 UnkStruct_020d4a54 *func_ov128_020d58fc(void);
 void func_ov128_020d5af4(void);
 void func_ov128_020d5b94(void);

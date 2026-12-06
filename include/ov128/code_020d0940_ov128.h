@@ -17,11 +17,11 @@
 #include "code_02066e64.h"
 
 UnkStruct_020ce2dc *func_ov128_020d0e7c(void);
-void func_ov128_020d0f64(void);
-void func_ov128_020d0fd4(s32 *a);
-void func_ov128_020d11c8(s32 a, s32 b);
-void func_ov128_020d1230(void);
-void func_ov128_020d1248(void);
-void func_ov128_020d12e8(void);
-void func_ov128_020d13c8(s32 a, s32 b);
-void func_ov128_020d1484(void);
+void DrawRiseMarker(void);
+void UpdateRiseMarker(s32 *a);
+void StartRiseMarker(s32 markerX, s32 markerY);
+void ClearRiseMarker(void);
+void DrawDropMarkers(void);
+void UpdateDropMarkers(void);
+void AddDropMarker(s32 markerX, s32 markerY);
+void ClearInactiveDropMarkers(void);

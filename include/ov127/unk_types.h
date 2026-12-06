@@ -408,7 +408,7 @@ class UnkStruct_020391e8;
 extern UnkStruct_0209ce28 *data_ov129_021214c4;
 extern UnkStruct_0209ce28 *data_ov129_021214d4;
 extern UnkStruct_0209ce28 *data_ov128_0210439c;
-void func_ov128_020d4e80(s32 a, s32 b, s32 c);
+void AddNumberPopup(s32 a, s32 b, s32 c);
 void func_ov130_02123270(s32 a, s32 b);
 BOOL func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e);
 void func_ov130_021236b0(s32 a);
