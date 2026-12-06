@@ -16,54 +16,54 @@ UnkStruct_020e91dc::UnkStruct_020e91dc() {
 
 UnkStruct_020e91dc::~UnkStruct_020e91dc() {}
 
-UnkStruct_020e9170::UnkStruct_020e9170() {
-    mUnk_04[0] = 0;
-    mUnk_04[1] = 0;
-    mUnk_04[2] = 0;
-    mUnk_0a[0] = -1;
-    mUnk_0a[1] = -1;
-    mUnk_0a[2] = -1;
-    mUnk_0a[0] = -1;
-    mUnk_0a[1] = -1;
-    mUnk_0a[2] = -1;
+ColorApproach::ColorApproach() {
+    mChannels[0] = 0;
+    mChannels[1] = 0;
+    mChannels[2] = 0;
+    mTargetChannels[0] = -1;
+    mTargetChannels[1] = -1;
+    mTargetChannels[2] = -1;
+    mTargetChannels[0] = -1;
+    mTargetChannels[1] = -1;
+    mTargetChannels[2] = -1;
 }
 
-UnkStruct_020e9170::~UnkStruct_020e9170() {}
+ColorApproach::~ColorApproach() {}
 
-s16 UnkStruct_020e9170::func_ov010_020e9120(s16 *a, s16 b, s16 c) {
-    *a = *a + c;
-    if (c < 0) {
-        if (*a < b) {
-            *a = b;
+s16 ColorApproach::ApproachChannel(s16 *channel, s16 target, s16 step) {
+    *channel = *channel + step;
+    if (step < 0) {
+        if (*channel < target) {
+            *channel = target;
         }
-    } else if (c > 0) {
-        if (*a > b) {
-            *a = b;
+    } else if (step > 0) {
+        if (*channel > target) {
+            *channel = target;
         }
     }
-    s32 v1 = b - *a;
-    if (v1 < 0) {
-        v1 = -v1;
+    s32 remaining = target - *channel;
+    if (remaining < 0) {
+        remaining = -remaining;
     }
-    return v1;
+    return remaining;
 }
 
-BOOL UnkStruct_020e9170::func_ov010_020e9018(s32 a, s32 b) {
-    s16 v1 = (a & 0x1f) << 8;
-    s16 v2 = ((a & 0x3e0) >> 5) << 8;
-    s16 v3 = ((a & 0x7c00) >> 10) << 8;
-    if (mUnk_0a[0] != v1 || mUnk_0a[1] != v2 || mUnk_0a[2] != v3) {
-        mUnk_10[0] = b * (v1 - mUnk_04[0]) >> 8;
-        mUnk_10[1] = b * (v2 - mUnk_04[1]) >> 8;
-        mUnk_10[2] = b * (v3 - mUnk_04[2]) >> 8;
+BOOL ColorApproach::ApproachColor(s32 color, s32 stepFraction) {
+    s16 lowChannel = (color & 0x1f) << 8;
+    s16 middleChannel = ((color & 0x3e0) >> 5) << 8;
+    s16 highChannel = ((color & 0x7c00) >> 10) << 8;
+    if (mTargetChannels[0] != lowChannel || mTargetChannels[1] != middleChannel || mTargetChannels[2] != highChannel) {
+        mChannelPerCall[0] = stepFraction * (lowChannel - mChannels[0]) >> 8;
+        mChannelPerCall[1] = stepFraction * (middleChannel - mChannels[1]) >> 8;
+        mChannelPerCall[2] = stepFraction * (highChannel - mChannels[2]) >> 8;
     }
-    mUnk_0a[0] = v1;
-    mUnk_0a[1] = v2;
-    mUnk_0a[2] = v3;
-    s16 v4 = func_ov010_020e9120(&mUnk_04[0], mUnk_0a[0], mUnk_10[0]);
-    s16 v5 = func_ov010_020e9120(&mUnk_04[1], mUnk_0a[1], mUnk_10[1]);
-    s16 v6 = func_ov010_020e9120(&mUnk_04[2], mUnk_0a[2], mUnk_10[2]);
-    if (v4 == 0 && v5 == 0 && v6 == 0) {
+    mTargetChannels[0] = lowChannel;
+    mTargetChannels[1] = middleChannel;
+    mTargetChannels[2] = highChannel;
+    s16 lowRemaining = ApproachChannel(&mChannels[0], mTargetChannels[0], mChannelPerCall[0]);
+    s16 middleRemaining = ApproachChannel(&mChannels[1], mTargetChannels[1], mChannelPerCall[1]);
+    s16 highRemaining = ApproachChannel(&mChannels[2], mTargetChannels[2], mChannelPerCall[2]);
+    if (lowRemaining == 0 && middleRemaining == 0 && highRemaining == 0) {
         return 1;
     }
     return 0;

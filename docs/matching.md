@@ -707,7 +707,7 @@
   `lsl #9`; kept in a local, the local is the `s16` and the stores cast it to `(u16)`
   (UnkStruct_0215fed0::func_ov054_0215fed0, UnkStruct_021702c8::func_ov054_02165cb8).
 - `lsl #24; asr #16` of a masked field, its sums in rotated registers -> an s16 local set from `(field) << 8`, not
-  shifts written out (func_ov010_020e9018).
+  shifts written out (ApproachColor).
 - One more `lsl #16`, `asr #16` in a chain of 16-bit sums -> a sum in steps on an `s16` local (`l = x - k; l -= j;`):
   each step cuts the value again; one long expression cuts it once.
 - `sub r3, r3, r5, asr #16` next to a later `asr r5, r5, #16` -> an `s32` local cast to `s16` at each use.

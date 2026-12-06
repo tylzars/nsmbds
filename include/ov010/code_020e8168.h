@@ -15,8 +15,8 @@ extern const Unk0200ace4 data_ov010_02121e68;
 extern const Unk020a47a0 data_ov010_02121e78;
 extern const Unk0200ace4 data_ov010_02121e94;
 extern const Unk020a47a0 data_ov010_02121ea4;
-extern UnkStruct_0201d9b8 data_ov010_0212a6d0;
-extern UnkStruct_020a6c28 data_ov010_0212a7b4;
+extern UnkStruct_0201d9b8 gModelProjectilePlacement;
+extern UnkStruct_020a6c28 gModelProjectileContact;
 
 UnkStruct_02126b90 *func_ov010_020e9310(void);
 

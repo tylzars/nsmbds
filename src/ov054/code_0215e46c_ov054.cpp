@@ -114,7 +114,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     func_02009a30(0xc0080787, 0, 0);
     func_020099c8(0xc002069d, 0xc00, 1);
     func_ov000_020a16a8(data_0208b0a0[data_02085a7c]->mUnk_12);
-    func_ov010_020e6a28();
+    InitKindModelsInPool();
     func_ov010_020e3e6c();
     if ((u8) (data_0208b168[0]->mUnk_02 & 1) != 0) {
         func_020201c8(0, 4);

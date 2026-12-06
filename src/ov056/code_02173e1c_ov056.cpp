@@ -478,7 +478,7 @@ void UnkStruct_02173e1c::func_ov056_02174e90() {
     v2.x = 0x1000;
     v2.y = 0x1000;
     v2.z = 0x1000;
-    func_ov010_020e69a4(2, &v1, 0, mUnk_2bd, (s32) &v2);
+    AddModelProjectileWithDirection(2, &v1, 0, mUnk_2bd, (s32) &v2);
     func_02012398(0x135, &mUnk_5c);
 }
 

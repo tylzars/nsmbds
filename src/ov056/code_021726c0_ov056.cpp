@@ -203,7 +203,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_02172e18() {
         if (func_ov056_021737ac() != -1) {
             UnkStruct_02039208 v2 = mUnk_560;
             UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
-            func_ov010_020e69a4(0, &v2, 0, mUnk_2bd, (s32) &v3);
+            AddModelProjectileWithDirection(0, &v2, 0, mUnk_2bd, (s32) &v3);
         }
         mUnk_570.mUnk_08 = data_ov056_02175294[mUnk_2bd];
         func_ov056_021736b4();
@@ -393,7 +393,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_0217336c() {
         if (func_ov056_021737ac() != -1) {
             UnkStruct_02039208 v4 = mUnk_560;
             UnkStruct_02039208 v5(0x1000, 0x1000, 0x1000);
-            func_ov010_020e6964(1, &v4, 0, mUnk_2bd, &v5, 0);
+            AddModelProjectileWithRotation(1, &v4, 0, mUnk_2bd, &v5, 0);
             func_02012398(0x135, &mUnk_5c);
             mUnk_5a6 = 3;
         }

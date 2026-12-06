@@ -14,23 +14,57 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline Unk02178b04Fn data_ov066_02178a80_inline() { return &UnkStruct_02178b04::func_ov066_02177260; }
-static inline Unk02178b04Fn data_ov066_02178a78_inline() { return &UnkStruct_02178b04::func_ov066_0217784c; }
-static inline Unk02178b04Fn data_ov066_02178a88_inline() { return &UnkStruct_02178b04::func_ov066_02177260; }
-static inline Unk02178b04Fn data_ov066_02178ac8_inline() { return &UnkStruct_02178b04::func_ov066_0217784c; }
-static inline Unk02178b04Fn data_ov066_02178a68_inline() { return &UnkStruct_02178b04::func_ov066_0217784c; }
-static inline Unk02178b04Fn data_ov066_02178ae8_inline() { return &UnkStruct_02178b04::func_ov066_0217784c; }
-static inline Unk02178b04Fn data_ov066_02178ae0_inline() { return &UnkStruct_02178b04::func_ov066_02177dc8; }
-static inline Unk02178b04Fn data_ov066_02178ad8_inline() { return &UnkStruct_02178b04::func_ov066_02178468; }
-static inline Unk02178b04Fn data_ov066_02178ad0_inline() { return &UnkStruct_02178b04::func_ov066_02177ac8; }
-static inline Unk02178b04Fn data_ov066_02178a70_inline() { return &UnkStruct_02178b04::func_ov066_0217784c; }
-static inline Unk02178b04Fn data_ov066_02178ac0_inline() { return &UnkStruct_02178b04::func_ov066_02177dc8; }
-static inline Unk02178b04Fn data_ov066_02178ab8_inline() { return &UnkStruct_02178b04::func_ov066_0217784c; }
-static inline Unk02178b04Fn data_ov066_02178ab0_inline() { return &UnkStruct_02178b04::func_ov066_02178088; }
-static inline Unk02178b04Fn data_ov066_02178aa8_inline() { return &UnkStruct_02178b04::func_ov066_02178088; }
-static inline Unk02178b04Fn data_ov066_02178aa0_inline() { return &UnkStruct_02178b04::func_ov066_02177dc8; }
-static inline Unk02178b04Fn data_ov066_02178a98_inline() { return &UnkStruct_02178b04::func_ov066_0217784c; }
-static inline Unk02178b04Fn data_ov066_02178a90_inline() { return &UnkStruct_02178b04::func_ov066_02178468; }
+static inline Unk02178b04Fn data_ov066_02178a80_inline() {
+    return &UnkStruct_02178b04::func_ov066_02177260;
+}
+static inline Unk02178b04Fn data_ov066_02178a78_inline() {
+    return &UnkStruct_02178b04::func_ov066_0217784c;
+}
+static inline Unk02178b04Fn data_ov066_02178a88_inline() {
+    return &UnkStruct_02178b04::func_ov066_02177260;
+}
+static inline Unk02178b04Fn data_ov066_02178ac8_inline() {
+    return &UnkStruct_02178b04::func_ov066_0217784c;
+}
+static inline Unk02178b04Fn data_ov066_02178a68_inline() {
+    return &UnkStruct_02178b04::func_ov066_0217784c;
+}
+static inline Unk02178b04Fn data_ov066_02178ae8_inline() {
+    return &UnkStruct_02178b04::func_ov066_0217784c;
+}
+static inline Unk02178b04Fn data_ov066_02178ae0_inline() {
+    return &UnkStruct_02178b04::func_ov066_02177dc8;
+}
+static inline Unk02178b04Fn data_ov066_02178ad8_inline() {
+    return &UnkStruct_02178b04::func_ov066_02178468;
+}
+static inline Unk02178b04Fn data_ov066_02178ad0_inline() {
+    return &UnkStruct_02178b04::func_ov066_02177ac8;
+}
+static inline Unk02178b04Fn data_ov066_02178a70_inline() {
+    return &UnkStruct_02178b04::func_ov066_0217784c;
+}
+static inline Unk02178b04Fn data_ov066_02178ac0_inline() {
+    return &UnkStruct_02178b04::func_ov066_02177dc8;
+}
+static inline Unk02178b04Fn data_ov066_02178ab8_inline() {
+    return &UnkStruct_02178b04::func_ov066_0217784c;
+}
+static inline Unk02178b04Fn data_ov066_02178ab0_inline() {
+    return &UnkStruct_02178b04::func_ov066_02178088;
+}
+static inline Unk02178b04Fn data_ov066_02178aa8_inline() {
+    return &UnkStruct_02178b04::func_ov066_02178088;
+}
+static inline Unk02178b04Fn data_ov066_02178aa0_inline() {
+    return &UnkStruct_02178b04::func_ov066_02177dc8;
+}
+static inline Unk02178b04Fn data_ov066_02178a98_inline() {
+    return &UnkStruct_02178b04::func_ov066_0217784c;
+}
+static inline Unk02178b04Fn data_ov066_02178a90_inline() {
+    return &UnkStruct_02178b04::func_ov066_02178468;
+}
 
 BOOL UnkStruct_02178b04::func_ov066_02176198() {
     if (data_02085abc & 2) {

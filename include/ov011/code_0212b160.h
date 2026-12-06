@@ -146,8 +146,8 @@ public:
     /* 6bc */ Unk0209a6d4 *mUnk_6bc;
     /* 6c0 */ Unk0200ace4 mUnk_6c0;
     /* 6d0 */ UnkStruct_020e91dc mUnk_6d0;
-    /* 6f4 */ UnkStruct_020e9170 mUnk_6f4;
-    /* 70c */ UnkStruct_020e9170 mUnk_70c;
+    /* 6f4 */ ColorApproach mUnk_6f4;
+    /* 70c */ ColorApproach mUnk_70c;
     /* 724 */ UnkStruct_02039208 mUnk_724;
     /* 734 */ UnkStruct_02039208 mUnk_734;
     /* 744 */ UnkStruct_02039208 mUnk_744;

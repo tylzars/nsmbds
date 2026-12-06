@@ -41,7 +41,7 @@ public:
     /* 0x0954 */ FrameCycles mUnk_954;
     /* 0x0958 */ ProjectilePool mUnk_958;
     /* 0x121c */ TransientPool mUnk_121c;
-    /* 0x4cc4 */ UnkStruct_020e6da4 mUnk_4cc4;
+    /* 0x4cc4 */ ModelProjectilePool mUnk_4cc4;
     /* 0x6360 */ UnkStruct_02019948 mUnk_6360;
     /* 0x63f0 */ UnkStruct_020391e8 mUnk_63f0;
     /* 0x63fc */ s32 mUnk_63fc;

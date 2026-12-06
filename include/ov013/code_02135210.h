@@ -20,7 +20,7 @@ struct Unk0213b498 {
 
 typedef void (UnkStruct_021388a8::*Unk021388a8FnA)(UnkStruct_02039208 *);
 
-void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
+void AddModelProjectileWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
 
 extern Unk021388a8Fn data_ov013_0213b720;
 extern Unk021388a8Fn data_ov013_0213b790;

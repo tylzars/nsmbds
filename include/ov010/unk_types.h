@@ -31,7 +31,7 @@ extern UnkStruct_020a4820 gProjectileCollider;
 class TransientPool;
 extern TransientPool *gTransientPool;
 
-extern UnkStruct_020a4820 data_ov010_0212a704;
+extern UnkStruct_020a4820 gModelProjectileCollider;
 
 extern UnkStruct_02039208 data_ov010_0212acf0;
 extern UnkStruct_020391e8 data_ov010_0212af9c;
@@ -205,7 +205,7 @@ public:
     void UpdateVelocityY();
     void AddOffsetToPos(UnkStruct_02039208 *a);
     void UpdatePos();
-    void func_ov010_020e69f4();
+    void DrawWithKindModelInPool();
 
     /* 04 */ Unk020e6334Fn mDrawFunc;
     /* 0c */ Unk020e6334Fn mCurrentFunc;
@@ -257,25 +257,25 @@ public:
     /* 3aa4 */ s8 mActiveCount;
 };
 
-class UnkStruct_020e73e0;
-typedef BOOL (UnkStruct_020e73e0::*Unk020e73e0Fn)();
+class ModelProjectile;
+typedef BOOL (ModelProjectile::*Unk020e73e0Fn)();
 
-class UnkStruct_020e73e0 {
+class ModelProjectile {
 public:
-    UnkStruct_020e73e0();
-    virtual ~UnkStruct_020e73e0();
-    void func_ov010_020e6f0c();
-    void func_ov010_020e6f30();
-    BOOL func_ov010_020e6f78(Unk020e73e0Fn a);
-    void func_ov010_020e7038();
-    BOOL func_ov010_020e7084(Unk020e73e0Fn a);
-    void func_ov010_020e7144();
-    void func_ov010_020e7188();
-    BOOL func_ov010_020e71d8(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
-    BOOL func_ov010_020e72f0(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
+    ModelProjectile();
+    virtual ~ModelProjectile();
+    void UpdatePos();
+    void UpdateVelocityY();
+    BOOL SetCurrentFunc(Unk020e73e0Fn a);
+    void Update();
+    BOOL SetDrawFunc(Unk020e73e0Fn a);
+    void Draw();
+    void RemoveFromPool();
+    BOOL SetupWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
+    BOOL SetupWithDirection(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
     BOOL func_ov010_020e7490();
     BOOL func_ov010_020e7630();
-    BOOL func_ov010_020e7864();
+    BOOL DrawKindModel();
     BOOL func_ov010_020e787c();
     BOOL func_ov010_020e7ae8();
     BOOL func_ov010_020e7bb4();
@@ -283,7 +283,7 @@ public:
     BOOL func_ov010_020e7ce4();
     BOOL func_ov010_020e7f00();
     BOOL func_ov010_020e800c();
-    BOOL func_ov010_020e8100();
+    BOOL DrawKindModelAfterFirstCall();
     BOOL func_ov010_020e812c();
     s32 func_ov010_020e8354();
     BOOL func_ov010_020e8410();
@@ -295,16 +295,16 @@ public:
     BOOL func_ov010_020e8dc8();
     BOOL func_ov010_020e8df4();
 
-    /* 04 */ Unk020e73e0Fn mUnk_04;
-    /* 0c */ Unk020e73e0Fn mUnk_0c;
+    /* 04 */ Unk020e73e0Fn mDrawFunc;
+    /* 0c */ Unk020e73e0Fn mCurrentFunc;
     /* 14 */ u8 pad_14[0x18];
-    /* 2c */ UnkStruct_02039208 mUnk_2c;
-    /* 3c */ UnkStruct_02039208 mUnk_3c;
-    /* 4c */ UnkStruct_02039208 mUnk_4c;
-    /* 5c */ UnkStruct_020391f8 mUnk_5c;
+    /* 2c */ UnkStruct_02039208 mPos;
+    /* 3c */ UnkStruct_02039208 mVelocity;
+    /* 4c */ UnkStruct_02039208 mScale;
+    /* 5c */ UnkStruct_020391f8 mRotation;
     /* 68 */ u8 pad_68[8];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
+    /* 70 */ s32 mVelocityYLimit;
+    /* 74 */ s32 mVelocityYPerCall;
     /* 78 */ u8 pad_78[4];
     /* 7c */ s32 mUnk_7c;
     /* 80 */ u8 pad_80[8];
@@ -313,45 +313,45 @@ public:
     /* 90 */ s32 mUnk_90;
     /* 94 */ u32 mUnk_94;
     /* 98 */ u32 mUnk_98;
-    /* 9c */ s16 mUnk_9c;
-    /* 9e */ s16 mUnk_9e;
+    /* 9c */ s16 mRotationPerCall;
+    /* 9e */ s16 mColliderEnabled;
     /* a0 */ u8 pad_a0[4];
     /* a4 */ u16 mUnk_a4;
-    /* a6 */ u16 mUnk_a6;
-    /* a8 */ s8 mUnk_a8;
-    /* a9 */ s8 mUnk_a9;
-    /* aa */ s8 mUnk_aa;
-    /* ab */ u8 mUnk_ab;
-    /* ac */ s32 mUnk_ac;
+    /* a6 */ u16 mVelocityXTimer;
+    /* a8 */ s8 mPresent;
+    /* a9 */ s8 mKind;
+    /* aa */ s8 mKindModelIndex;
+    /* ab */ u8 mDirection;
+    /* ac */ s32 mInitValue;
     /* b0 */ s8 mUnk_b0;
-    /* b1 */ s8 mUnk_b1;
-    /* b2 */ s8 mUnk_b2;
-    /* b3 */ u8 mUnk_b3;
+    /* b1 */ s8 mDrawFuncStep;
+    /* b2 */ s8 mCurrentFuncStep;
+    /* b3 */ u8 mPosRectId;
 };
 
-class UnkStruct_020e6ebc {
+class KindModel {
 public:
-    UnkStruct_020e6ebc();
-    virtual ~UnkStruct_020e6ebc();
+    KindModel();
+    virtual ~KindModel();
     virtual s32 func_v2();
     virtual void func_v3(s32 a);
 };
 
-class UnkStruct_020e6da4 {
+class ModelProjectilePool {
 public:
-    UnkStruct_020e6da4();
-    virtual ~UnkStruct_020e6da4();
-    void func_ov010_020e6a40();
-    void func_ov010_020e6abc();
-    void func_ov010_020e6af8(Transient *a);
-    void func_ov010_020e6b24();
-    BOOL func_ov010_020e6b60(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
-    BOOL func_ov010_020e6bbc(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
-    BOOL func_ov010_020e6c10();
+    ModelProjectilePool();
+    virtual ~ModelProjectilePool();
+    void ReleaseKindModels();
+    void UpdateModelProjectiles();
+    void DrawWithKindModel(Transient *a);
+    void DrawModelProjectiles();
+    BOOL AddWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
+    BOOL AddWithDirection(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
+    BOOL InitKindModels();
 
-    /* 0004 */ UnkStruct_020e73e0 mUnk_04[32];
-    /* 1684 */ UnkStruct_020e6ebc *mUnk_1684[5];
-    /* 1698 */ Unk02044cc8 *mUnk_1698;
+    /* 0004 */ ModelProjectile mModelProjectiles[32];
+    /* 1684 */ KindModel *mKindModels[5];
+    /* 1698 */ Unk02044cc8 *mHeap;
 };
 
 class UnkStruct_020e91dc {
@@ -369,16 +369,16 @@ public:
     /* 22 */ s8 mUnk_22;
 };
 
-class UnkStruct_020e9170 {
+class ColorApproach {
 public:
-    UnkStruct_020e9170();
-    virtual ~UnkStruct_020e9170();
-    BOOL func_ov010_020e9018(s32 a, s32 b);
-    s16 func_ov010_020e9120(s16 *a, s16 b, s16 c);
+    ColorApproach();
+    virtual ~ColorApproach();
+    BOOL ApproachColor(s32 a, s32 b);
+    s16 ApproachChannel(s16 *a, s16 b, s16 c);
 
-    /* 04 */ s16 mUnk_04[3];
-    /* 0a */ s16 mUnk_0a[3];
-    /* 10 */ s16 mUnk_10[3];
+    /* 04 */ s16 mChannels[3];
+    /* 0a */ s16 mTargetChannels[3];
+    /* 10 */ s16 mChannelPerCall[3];
 };
 
 class UnkStruct_020f46f4 {
@@ -899,54 +899,54 @@ public:
     /* 169 */ u8 mUnk_169;
 };
 
-class UnkStruct_020e7a3c : public UnkStruct_020e6ebc {
+class UnkStruct_020e7a3c : public KindModel {
 public:
     UnkStruct_020e7a3c();
     virtual ~UnkStruct_020e7a3c();
     virtual s32 func_v2();
     virtual void func_v3(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mUnk_04;
+    /* 04 */ UnkStruct_02019948 mModelRender;
 };
 
-class UnkStruct_020e7e78 : public UnkStruct_020e6ebc {
+class UnkStruct_020e7e78 : public KindModel {
 public:
     UnkStruct_020e7e78();
     virtual ~UnkStruct_020e7e78();
     virtual s32 func_v2();
     virtual void func_v3(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mUnk_04;
+    /* 04 */ UnkStruct_02019948 mModelRender;
 };
 
-class UnkStruct_020e82cc : public UnkStruct_020e6ebc {
+class ThirdKindModel : public KindModel {
 public:
-    UnkStruct_020e82cc();
-    virtual ~UnkStruct_020e82cc();
+    ThirdKindModel();
+    virtual ~ThirdKindModel();
     virtual s32 func_v2();
     virtual void func_v3(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mUnk_04;
+    /* 04 */ UnkStruct_02019948 mModelRender;
 };
 
-class UnkStruct_020e8aec : public UnkStruct_020e6ebc {
+class FourthKindModel : public KindModel {
 public:
-    UnkStruct_020e8aec();
-    virtual ~UnkStruct_020e8aec();
+    FourthKindModel();
+    virtual ~FourthKindModel();
     virtual s32 func_v2();
     virtual void func_v3(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mUnk_04;
+    /* 04 */ UnkStruct_02019948 mModelRender;
 };
 
-class UnkStruct_020e8f90 : public UnkStruct_020e6ebc {
+class UnkStruct_020e8f90 : public KindModel {
 public:
     UnkStruct_020e8f90();
     virtual ~UnkStruct_020e8f90();
     virtual s32 func_v2();
     virtual void func_v3(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mUnk_04;
+    /* 04 */ UnkStruct_02019948 mModelRender;
 };
 
 extern u16 gMatTexPlttBaseAddend;
@@ -969,7 +969,7 @@ extern s32 data_ov010_0212af68;
 
 extern ProjectilePool *gProjectilePool;
 
-extern UnkStruct_020e6da4 *data_ov010_0212a680;
+extern ModelProjectilePool *gModelProjectilePool;
 
 extern s32 data_ov010_0212ad5c;
 

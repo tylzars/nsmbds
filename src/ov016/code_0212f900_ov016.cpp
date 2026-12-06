@@ -971,7 +971,7 @@ BOOL UnkStruct_02133a9c::func_ov016_0213131c() {
                 w.x = 0x1000;
                 w.y = 0x1000;
                 w.z = 0x1000;
-                func_ov010_020e6964(3, &v, 0, h, &w, 0);
+                AddModelProjectileWithRotation(3, &v, 0, h, &w, 0);
                 mUnk_910 = r;
                 func_02012398(0xc5, &mUnk_5c);
             }

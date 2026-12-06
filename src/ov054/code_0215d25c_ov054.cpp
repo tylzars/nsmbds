@@ -237,7 +237,7 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
         if (func_ov054_0215dcd0() != -1) {
             UnkStruct_02039208 v4 = mUnk_560;
             UnkStruct_02039208 v5(0x1000, 0x1000, 0x1000);
-            func_ov010_020e6964(1, &v4, 0, mUnk_2bd | 0x10, &v5, 0);
+            AddModelProjectileWithRotation(1, &v4, 0, mUnk_2bd | 0x10, &v5, 0);
             mUnk_5b6 = 3;
             func_02012398(0x135, &mUnk_5c);
         }

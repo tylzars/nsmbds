@@ -31,9 +31,8 @@
 #include "code_02063894.h"
 #include "ov000/unk_types.h"
 
-
 void func_ov000_020a3114(void);
-void func_ov010_020e6a28(void);
+void InitKindModelsInPool(void);
 
 void func_ov010_020ce60c(u32 a);
 void func_ov010_020fb464(s32 a);

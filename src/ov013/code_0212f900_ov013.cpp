@@ -1548,7 +1548,7 @@ void UnkStruct_021388a8::func_ov013_021352cc() {
     UnkStruct_02039208 v;
     func_ov013_021352cc_inline(&v, mUnk_a7c.x, mUnk_a7c.y, mUnk_a7c.z - 0x10000);
     func_02012398(0x135, &v);
-    func_ov010_020e6964(4, &v, 0, 0, 0, 0);
+    AddModelProjectileWithRotation(4, &v, 0, 0, 0, 0);
 }
 
 void UnkStruct_021388a8::func_ov013_02135250() {

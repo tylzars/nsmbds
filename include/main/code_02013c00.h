@@ -105,7 +105,6 @@ extern "C" {
 UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 
-
 Unk02015258 *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e);
 s32 func_0201424c(void);
 void func_02014824(s32 a, s32 b);

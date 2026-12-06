@@ -1577,8 +1577,7 @@ void UnkStruct_021413e4::func_ov028_0213faac() {
     UnkStruct_02039208 v2(*q2);
     UnkStruct_02039208 *q3 = &v1->mUnk_8c;
     UnkStruct_02039208 v3(*q3);
-    UnkStruct_02039208 v5 =
-        func_02045b90(&mUnk_5c, (Vec3 *) &func_02045bdc(&v2, &v3).x);
+    UnkStruct_02039208 v5 = func_02045b90(&mUnk_5c, (Vec3 *) &func_02045bdc(&v2, &v3).x);
     v5.y = mUnk_5c.y - v2.y;
     v5.z = 0;
     if (mUnk_2bd == func_ov000_0209acd4(this, &mUnk_5c)) {

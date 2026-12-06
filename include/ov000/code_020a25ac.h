@@ -6,7 +6,7 @@ class UnkStruct_020b2408;
 #include "ov000/code_020a1d3c.h"
 
 void UpdateProjectilePool(void);
-void func_ov010_020e69dc(void);
+void UpdateModelProjectilePool(void);
 void UpdateTransientPool(void);
 BOOL UpdateFrameCycles(void);
 void func_ov010_020fad9c(void);

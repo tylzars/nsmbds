@@ -17,38 +17,38 @@ UnkStruct_020e7e78::UnkStruct_020e7e78() {}
 UnkStruct_020e7e78::~UnkStruct_020e7e78() {}
 
 s32 UnkStruct_020e7e78::func_v2() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x527);
-    if (v1 != 0) {
-        if (mUnk_04.func_02019948(v1, 0, 0) != 0) {
+    NNSG3dResFileHeader *modelFile = func_02009cb4(0x527);
+    if (modelFile != 0) {
+        if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
             return 1;
         }
-        func_0205a2d8(mUnk_04.mUnk_58, 1, 0x80);
-        func_0205a2d8(mUnk_04.mUnk_58, 1, 0x400);
+        func_0205a2d8(mModelRender.mUnk_58, 1, 0x80);
+        func_0205a2d8(mModelRender.mUnk_58, 1, 0x400);
     }
     return 0;
 }
 
-void UnkStruct_020e7e78::func_v3(s32 a) {
-    UnkStruct_020e73e0 *v1 = (UnkStruct_020e73e0 *) a;
-    UnkStruct_02039208 v2;
-    UnkStruct_02039208 *p = &v1->mUnk_2c;
-    v2.x = p->x;
-    v2.y = p->y;
-    v2.z = p->z;
-    UnkStruct_020391f8 v3(v1->mUnk_5c);
-    func_ov000_020a04c0(&v2, &v3, 1);
-    func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
-    func_02044888(&data_0208b6e8, v3.mUnk_06);
-    func_020448b4(&data_0208b6e8, v3.mUnk_04);
-    func_0204485c(&data_0208b6e8, v3.mUnk_08);
-    mUnk_04.mUnk_60 = data_0208b6e8;
-    mUnk_04.func_v3(func_ov010_020e6f0c_inline(&v1->mUnk_4c));
+void UnkStruct_020e7e78::func_v3(s32 projectileAddress) {
+    ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
+    UnkStruct_02039208 drawPos;
+    UnkStruct_02039208 *posAddress = &projectile->mPos;
+    drawPos.x = posAddress->x;
+    drawPos.y = posAddress->y;
+    drawPos.z = posAddress->z;
+    UnkStruct_020391f8 drawRotation(projectile->mRotation);
+    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    func_02044888(&data_0208b6e8, drawRotation.mUnk_06);
+    func_020448b4(&data_0208b6e8, drawRotation.mUnk_04);
+    func_0204485c(&data_0208b6e8, drawRotation.mUnk_08);
+    mModelRender.mUnk_60 = data_0208b6e8;
+    mModelRender.func_v3(func_ov010_020e6f0c_inline(&projectile->mScale));
 }
 
-BOOL UnkStruct_020e73e0::func_ov010_020e7ce4() {
-    mUnk_aa = 1;
-    func_ov010_020e7084(&UnkStruct_020e73e0::func_ov010_020e7ccc);
-    func_ov010_020e6f78(&UnkStruct_020e73e0::func_ov010_020e7bb4);
+BOOL ModelProjectile::func_ov010_020e7ce4() {
+    mKindModelIndex = 1;
+    SetDrawFunc(&ModelProjectile::func_ov010_020e7ccc);
+    SetCurrentFunc(&ModelProjectile::func_ov010_020e7bb4);
     return 1;
 }
 
@@ -57,52 +57,52 @@ extern "C" const s32 data_ov010_02121dc0[2] = {0xf00, -0xf00};
 extern "C" const Unk0200ace4 data_ov010_02121dc8 = {0, 0x8000, 0x8000, 0x8000};
 extern "C" const Unk020a47a0 data_ov010_02121dd8 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
 
-BOOL UnkStruct_020e73e0::func_ov010_020e7ccc() {
-    ((Transient *) this)->func_ov010_020e69f4();
+BOOL ModelProjectile::func_ov010_020e7ccc() {
+    ((Transient *) this)->DrawWithKindModelInPool();
     return 1;
 }
 
-BOOL UnkStruct_020e73e0::func_ov010_020e7bb4() {
-    if (mUnk_b2 == 0) {
-        mUnk_b2 = mUnk_b2 + 1;
-        mUnk_3c.x = data_ov010_02121dc0[mUnk_ac & 1];
-        mUnk_3c.y = 0x2600;
-        mUnk_70 = -0x4000;
-        mUnk_74 = -0x1e0;
-        mUnk_5c.mUnk_06 = data_ov010_02121dbc[mUnk_ac & 1];
+BOOL ModelProjectile::func_ov010_020e7bb4() {
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+        mVelocity.x = data_ov010_02121dc0[mInitValue & 1];
+        mVelocity.y = 0x2600;
+        mVelocityYLimit = -0x4000;
+        mVelocityYPerCall = -0x1e0;
+        mRotation.mUnk_06 = data_ov010_02121dbc[mInitValue & 1];
         mUnk_8c = 9;
-    } else if (mUnk_b2 != -1) {
+    } else if (mCurrentFuncStep != -1) {
         if (mUnk_8c != 0) {
             mUnk_8c = mUnk_8c - 1;
         }
         if (mUnk_8c == 1) {
-            mUnk_2c.z = 0x1c0000;
+            mPos.z = 0x1c0000;
         }
-        mUnk_5c.mUnk_08 = mUnk_5c.mUnk_08 - 0x800;
-        func_ov010_020e6f30();
-        func_ov010_020e6f0c();
+        mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
+        UpdateVelocityY();
+        UpdatePos();
         if (func_ov010_020e7ae8() == 0) {
-            if (func_0200aed8(&mUnk_2c, &data_ov010_02121dc8, mUnk_b3) != 0 ||
-                func_ov000_0209ae88(&mUnk_2c, &data_ov010_02121dc8, mUnk_b3) != 0) {
-                func_ov010_020e7188();
+            if (func_0200aed8(&mPos, &data_ov010_02121dc8, mPosRectId) != 0 ||
+                func_ov000_0209ae88(&mPos, &data_ov010_02121dc8, mPosRectId) != 0) {
+                RemoveFromPool();
             }
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_020e73e0::func_ov010_020e7ae8() {
-    UnkStruct_020a4820 *v2 = &data_ov010_0212a704;
-    v2->func_ov000_020a4714();
-    if ((v2->func_ov000_020a445c(&mUnk_2c, (Unk020a47a0 *) &data_ov010_02121dd8, 0, 0) & 1) != 0) {
-        UnkStruct_021284e8 *v1 = func_ov000_020a3d68(v2);
-        if (func_ov000_02098dd8(mUnk_2c.y, v2, v2->mUnk_a7) != 0) {
+BOOL ModelProjectile::func_ov010_020e7ae8() {
+    UnkStruct_020a4820 *collider = &gModelProjectileCollider;
+    collider->func_ov000_020a4714();
+    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121dd8, 0, 0) & 1) != 0) {
+        UnkStruct_021284e8 *object = func_ov000_020a3d68(collider);
+        if (func_ov000_02098dd8(mPos.y, collider, collider->mUnk_a7) != 0) {
             return 0;
         }
-        if (v1 != 0) {
-            if (!func_ov010_020e7490_inline(v1)) {
-                if (func_ov011_0212bba4(v1) != 1) {
-                    v1->func_v25(0, 0, 0x4000, 0);
+        if (object != 0) {
+            if (!func_ov010_020e7490_inline(object)) {
+                if (func_ov011_0212bba4(object) != 1) {
+                    object->func_v25(0, 0, 0x4000, 0);
                 }
             }
         }
@@ -110,10 +110,10 @@ BOOL UnkStruct_020e73e0::func_ov010_020e7ae8() {
     return 0;
 }
 
-void func_ov010_020e7ac4(UnkStruct_020a4820 *self, UnkStruct_020a4820 *b) {
-    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    if (v1->mUnk_11c == 2) {
-        if (v1->mUnk_0c == 0x59) {
+void func_ov010_020e7ac4(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
+    UnkStruct_020986e0 *otherOwner = (UnkStruct_020986e0 *) other->mUnk_04;
+    if (otherOwner->mUnk_11c == 2) {
+        if (otherOwner->mUnk_0c == 0x59) {
             self->mUnk_9c = 1;
         }
     }
