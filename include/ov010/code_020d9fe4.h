@@ -45,7 +45,7 @@ struct Unk02125354 {
 BOOL ResetNextZIndex(void);
 Unk02022cb4 *LoadFileById(u32 fileId);
 
-void SetTexImageParamAndPlttBase(TexParams *a);
+void SetTexImageParamAndPlttBase(TexParams *texParams);
 void WriteTexParams(UnkStruct_02018b68 *holder, TexParams *record, u32 flags, u32 texIndex, u32 plttIndex);
 
 extern Unk02125368Fn gRotatingPlatformDefaultFuncEntry;

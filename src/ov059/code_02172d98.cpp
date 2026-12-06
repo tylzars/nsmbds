@@ -41,12 +41,12 @@ UnkStruct_0201325c *func_ov059_021737a0(void) {
 BOOL func_ov059_02173780(void) {
     func_ov059_021740f8();
     func_ov059_02174670();
-    func_ov010_020f6488();
+    LoadIDokanNsbtx();
     return TRUE;
 }
 
 s32 UnkStruct_0217472c::func_v15() {
-    return func_ov010_020f63e0((Unk0212a86c *) &mUnk_3f4);
+    return TryFillIDokanTexParams((Unk0212a86c *) &mUnk_3f4);
 }
 
 BOOL UnkStruct_0217472c::SetCurrentFunc(Unk0217472cFn newFunc, s32 b) {

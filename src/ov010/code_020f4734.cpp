@@ -4,9 +4,9 @@
 #include "ov010/code_020f3860.h"
 #include "code_02044cc8.h"
 
-u16 data_ov010_0212708c[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0};
+u16 gPartQuadBarLastPartKinds[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0};
 
-u16 data_ov010_02127058[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0};
+u16 gPartQuadBarFirstPartKinds[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0};
 
 Unk0212704c data_ov010_0212704c = {func_ov010_020f584c, 0x10100d3, 0};
 
@@ -15,24 +15,24 @@ s32 UnkStruct_021270c8::func_v0() {
         return 0;
     }
     mUnk_2c6 = 0x10;
-    Unk020f4734A v1 = *(Unk020f4734A *) &mUnk_08;
-    mUnk_698 = 0;
-    mUnk_680 = v1.mUnk_00;
-    mUnk_684 = v1.mUnk_08;
-    mUnk_688 = v1.mUnk_16;
-    mUnk_68c = v1.mUnk_10;
-    mDirection = v1.mUnk_1c;
-    mUnk_694 = v1.mUnk_1f;
+    Unk020f4734A recordBits = *(Unk020f4734A *) &mUnk_08;
+    mHalfTileBit = 0;
+    mLengthInTiles = recordBits.mLengthInTiles;
+    mSplitTileCount = recordBits.mSplitTileCount;
+    mSetIndex = recordBits.mSetIndex;
+    mKind = recordBits.mKind;
+    mDirection = recordBits.mDirection;
+    mSlotIndex = recordBits.mSlotIndex;
     mInitialPos.x = mUnk_5c.x;
     mInitialPos.y = mUnk_5c.y;
     mInitialPos.z = mUnk_5c.z;
     s32 v2;
-    if ((mUnk_680 & 1) == 0) {
-        v2 = (mUnk_680 >> 1) << 16;
+    if ((mLengthInTiles & 1) == 0) {
+        v2 = (mLengthInTiles >> 1) << 16;
     } else {
-        v2 = ((mUnk_680 >> 1) << 16) + 0x8000;
+        v2 = ((mLengthInTiles >> 1) << 16) + 0x8000;
     }
-    switch (mUnk_68c) {
+    switch (mKind) {
         case 0:
         case 1:
         case 2:
@@ -52,7 +52,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 16:
             mUnk_5c.x += 0x10000;
             mUnk_5c.y -= v2;
-            mBounds.func_ov000_020ab81c(this, -0x10000, v2, 0x10000, -v2, func_ov010_020f5838,
+            mBounds.func_ov000_020ab81c(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
             v2 = (v2 >> 12) << 1;
@@ -80,10 +80,10 @@ s32 UnkStruct_021270c8::func_v0() {
         case 41:
             mUnk_5c.x += 0x8000;
             mUnk_5c.y -= v2;
-            mBounds.func_ov000_020ab81c(this, -0x8000, v2, 0x8000, -v2, func_ov010_020f5838,
+            mBounds.func_ov000_020ab81c(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
-            mUnk_698 = 0x100;
+            mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mUnk_36c.mUnk_04 = v2;
             mUnk_36c.mUnk_08 = v2;
@@ -100,7 +100,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 24:
             mUnk_5c.x += v2;
             mUnk_5c.y -= 0x10000;
-            mBounds.func_ov000_020ab81c(this, -v2, 0x10000, v2, -0x10000, func_ov010_020f5838,
+            mBounds.func_ov000_020ab81c(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
             v2 = (v2 >> 12) << 1;
@@ -119,10 +119,10 @@ s32 UnkStruct_021270c8::func_v0() {
         case 49:
             mUnk_5c.x += v2;
             mUnk_5c.y -= 0x8000;
-            mBounds.func_ov000_020ab81c(this, -v2, 0x8000, v2, -0x8000, func_ov010_020f5838,
+            mBounds.func_ov000_020ab81c(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
-            mUnk_698 = 0x100;
+            mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mUnk_36c.mUnk_04 = v2;
             mUnk_36c.mUnk_08 = v2;
@@ -134,28 +134,29 @@ s32 UnkStruct_021270c8::func_v0() {
     mHomePos.y = mUnk_5c.y;
     mHomePos.z = mUnk_5c.z;
     mUnk_9c.mUnk_08 = 0;
-    u16 v3 = mUnk_68c;
-    s32 v4;
-    if (v3 > 16) {
-        if (v3 <= 24) {
-            v4 = 1;
-        } else if (v3 <= 41) {
-            v4 = 2;
+    u16 kindIndex = mKind;
+    s32 shapeBits;
+    if (kindIndex > 16) {
+        if (kindIndex <= 24) {
+            shapeBits = 1;
+        } else if (kindIndex <= 41) {
+            shapeBits = 2;
         } else {
-            v4 = 3;
+            shapeBits = 3;
         }
     } else {
-        v4 = 0;
+        shapeBits = 0;
     }
-    if (v3 >= 25) {
-        v3 -= 25;
+    if (kindIndex >= 25) {
+        kindIndex -= 25;
     }
-    mUnk_3f4.SetupLengthAndParts(mUnk_680 << 16, mUnk_688, v4, data_ov010_02127058[v3], data_ov010_0212708c[v3], 0);
-    if (mUnk_68c == 21 || mUnk_68c == 46) {
-        mUnk_3f4.mReversed = 1;
+    mPartQuadBar.SetupLengthAndParts(mLengthInTiles << 16, mSetIndex, shapeBits, gPartQuadBarFirstPartKinds[kindIndex],
+                                     gPartQuadBarLastPartKinds[kindIndex], 0);
+    if (mKind == 21 || mKind == 46) {
+        mPartQuadBar.mReversed = 1;
     }
     mDrawOffsetX = 0;
-    switch (mUnk_68c) {
+    switch (mKind) {
         case 0:
         case 1:
         case 2:
@@ -164,7 +165,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 26:
         case 27:
         case 28:
-            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f5574, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::AdvanceRotateAndAccelerate, 0);
             break;
         case 4:
         case 5:
@@ -193,7 +194,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 44:
         case 45:
             mBounds.func_ov000_020ab3b4();
-            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f548c, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::AdvanceEndTimerAlternateOffset, 0);
             break;
         case 21:
         case 22:
@@ -206,7 +207,7 @@ s32 UnkStruct_021270c8::func_v0() {
             mBounds.mUnk_60 = 0x1000000;
             mBounds.func_ov000_020ab3b4();
             mBounds.mUnk_6b = 4;
-            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f51f0, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::AdvanceMoveAndShorten, 0);
             break;
         case 13:
         case 14:
@@ -218,7 +219,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 41:
             mBounds.mUnk_60 = 0x1000000;
             mBounds.func_ov000_020ab3b4();
-            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f51f0, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::AdvanceMoveAndShorten, 0);
             break;
     }
     return 1;

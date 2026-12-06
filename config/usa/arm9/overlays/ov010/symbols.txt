@@ -808,10 +808,10 @@ _ZN12TileFollower26TryStartSmallOrbitTopRightEP18UnkStruct_020391e8S1_S1_ kind:f
 _ZN12TileFollower28TryStartSmallOrbitBottomLeftEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x104) addr:0x020f2c60
 _ZN12TileFollower29TryStartSmallOrbitBottomRightEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x128) addr:0x020f2d64
 _ZN12TileFollower23TryStartTileCenterOrbitEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x100) addr:0x020f2e8c
-_ZN12TileFollower19func_ov010_020f2f8cEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x114) addr:0x020f2f8c
-_ZN12TileFollower19func_ov010_020f30a0EP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x120) addr:0x020f30a0
-_ZN12TileFollower19func_ov010_020f31c0EP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x114) addr:0x020f31c0
-_ZN12TileFollower19func_ov010_020f32d4EP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x120) addr:0x020f32d4
+_ZN12TileFollower22TryStartSteepLowerLeftEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x114) addr:0x020f2f8c
+_ZN12TileFollower23TryStartSteepLowerRightEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x120) addr:0x020f30a0
+_ZN12TileFollower21TryStartSteepRiseLeftEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x114) addr:0x020f31c0
+_ZN12TileFollower22TryStartSteepRiseRightEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x120) addr:0x020f32d4
 _ZN12TileFollower26TryStartShallowLowerBottomEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x130) addr:0x020f33f4
 _ZN12TileFollower23TryStartShallowLowerTopEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x114) addr:0x020f3524
 _ZN12TileFollower22TryStartShallowRiseTopEP18UnkStruct_020391e8S1_S1_ kind:function(arm,size=0x114) addr:0x020f3638
@@ -853,29 +853,29 @@ _ZN18UnkStruct_021270c87func_v3Ev kind:function(arm,size=0x20) addr:0x020f4b1c
 _ZN18UnkStruct_021270c87func_v0Ev kind:function(arm,size=0x5f8) addr:0x020f4b3c
 _ZN18UnkStruct_021270c87func_v9Ev kind:function(arm,size=0x78) addr:0x020f5134
 _ZN18UnkStruct_021270c88func_v20Ev kind:function(arm,size=0x44) addr:0x020f51ac
-_ZN18UnkStruct_021270c819func_ov010_020f51f0Ei kind:function(arm,size=0x29c) addr:0x020f51f0
-_ZN18UnkStruct_021270c819func_ov010_020f548cEi kind:function(arm,size=0xe8) addr:0x020f548c
-_ZN18UnkStruct_021270c819func_ov010_020f5574Ei kind:function(arm,size=0x1c4) addr:0x020f5574
+_ZN18UnkStruct_021270c821AdvanceMoveAndShortenEi kind:function(arm,size=0x29c) addr:0x020f51f0
+_ZN18UnkStruct_021270c830AdvanceEndTimerAlternateOffsetEi kind:function(arm,size=0xe8) addr:0x020f548c
+_ZN18UnkStruct_021270c826AdvanceRotateAndAccelerateEi kind:function(arm,size=0x1c4) addr:0x020f5574
 _ZN18UnkStruct_021270c814SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x020f5738
 _Z19func_ov010_020f5830v kind:function(arm,size=0x4) addr:0x020f5830
 _Z19func_ov010_020f5834v kind:function(arm,size=0x4) addr:0x020f5834
-_Z19func_ov010_020f5838v kind:function(arm,size=0x4) addr:0x020f5838
+_Z28NopPartQuadBarBoundsCallbackv kind:function(arm,size=0x4) addr:0x020f5838
 _ZN18UnkStruct_021270c88func_v15Ev kind:function(arm,size=0x10) addr:0x020f583c
 _Z19func_ov010_020f584cv kind:function(arm,size=0x4c) addr:0x020f584c
 _ZN18UnkStruct_021271f0D1Ev kind:function(arm,size=0x5c) addr:0x020f5898
 _ZN18UnkStruct_021271f0D0Ev kind:function(arm,size=0x64) addr:0x020f58f4
 _ZN18UnkStruct_021271f08func_v20Ev kind:function(arm,size=0x2c) addr:0x020f5958
 _ZN18UnkStruct_021271f07func_v0Ev kind:function(arm,size=0x8c) addr:0x020f5984
-_ZN18UnkStruct_021271f019func_ov010_020f5a10Ev kind:function(arm,size=0xe8) addr:0x020f5a10
+_ZN18UnkStruct_021271f028AdvanceCreateOnUpwardContactEv kind:function(arm,size=0xe8) addr:0x020f5a10
 _ZN18UnkStruct_021271f021IsOffsetTileValueZeroEv kind:function(arm,size=0xbc) addr:0x020f5af8
 _ZN18UnkStruct_021271f027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x020f5bb4
 _ZN18UnkStruct_021271f014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x020f5bfc
-_ZN18UnkStruct_020a482019func_ov010_020f5c88EPS_ kind:function(arm,size=0x94) addr:0x020f5c88
+_ZN18UnkStruct_020a482031ShiftPlayerAndFlagUpwardContactEPS_ kind:function(arm,size=0x94) addr:0x020f5c88
 _Z19func_ov010_020f5d1cv kind:function(arm,size=0x30) addr:0x020f5d1c
 _Z27SetTexImageParamAndPlttBaseP9TexParams kind:function(arm,size=0x24) addr:0x020f5d4c
 _ZN18UnkStruct_0203920824SetTranslateScaleAndAttrEPS_ kind:function(arm,size=0x6c) addr:0x020f5d70
 _ZN18UnkStruct_0203920828SetTranslateScaleRotZAndAttrEPS_t kind:function(arm,size=0x6c) addr:0x020f5ddc
-_ZN18UnkStruct_0203920819func_ov010_020f5e48EPS_t kind:function(arm,size=0x6c) addr:0x020f5e48
+_ZN18UnkStruct_0203920833SetTranslateScaleRotZTwoSidedAttrEPS_t kind:function(arm,size=0x6c) addr:0x020f5e48
 _Z14ResetTexMatrixv kind:function(arm,size=0x2c) addr:0x020f5eb4
 _Z18SetDifAmbAndSpeEmiv kind:function(arm,size=0x28) addr:0x020f5ee0
 _Z16ApplyRotZByAnglei kind:function(arm,size=0x30) addr:0x020f5f08
@@ -889,8 +889,8 @@ _ZN12RotatedStrip13InitWithAngleEt kind:function(arm,size=0x54) addr:0x020f6280
 _ZN18UnkStruct_02018b6822TryLocateIKaitenAmiTexEv kind:function(arm,size=0x30) addr:0x020f62d4
 _Z19LoadIKaitenAmiNsbtxv kind:function(arm,size=0x18) addr:0x020f6304
 _ZN12RotatedStrip19UpdateStripVerticesEv kind:function(arm,size=0xc4) addr:0x020f631c
-_Z19func_ov010_020f63e0P11Unk0212a86c kind:function(arm,size=0xa8) addr:0x020f63e0
-_Z19func_ov010_020f6488v kind:function(arm,size=0x18) addr:0x020f6488
+_Z22TryFillIDokanTexParamsP11Unk0212a86c kind:function(arm,size=0xa8) addr:0x020f63e0
+_Z15LoadIDokanNsbtxv kind:function(arm,size=0x18) addr:0x020f6488
 _ZN11Unk0212a86c12SetTexParamsEjj kind:function(arm,size=0xc) addr:0x020f64a0
 _Z16DrawAtSnappedPosPvP18UnkStruct_02039208t kind:function(arm,size=0x7c) addr:0x020f64ac
 _ZN11PartQuadBar19SetupLengthAndPartsEijjjjj kind:function(arm,size=0x118) addr:0x020f6528
@@ -1752,7 +1752,7 @@ gFifthKindColliderParams kind:data(word[7]) addr:0x02121ea4
 gTexSourceTable kind:data(word[426]) addr:0x02121ec0
 data_ov010_02122568 kind:data(any) addr:0x02122568
 data_ov010_02122584 kind:data(any) addr:0x02122584
-data_ov010_021225a0 kind:data(any) addr:0x021225a0
+gIDokanTexIndices kind:data(any) addr:0x021225a0
 data_ov010_021225b8 kind:data(any) addr:0x021225b8
 data_ov010_021225bc kind:data(any) addr:0x021225bc
 data_ov010_021225c0 kind:data(any) addr:0x021225c0
@@ -2283,8 +2283,8 @@ _ZTV18UnkStruct_020f46f4 kind:data(word[4]) addr:0x0212701c
 @5945 kind:data(any) addr:0x0212703c local
 @5894 kind:data(any) addr:0x02127044 local
 data_ov010_0212704c kind:data(any) addr:0x0212704c
-data_ov010_02127058 kind:data(any) addr:0x02127058
-data_ov010_0212708c kind:data(any) addr:0x0212708c
+gPartQuadBarFirstPartKinds kind:data(any) addr:0x02127058
+gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
 _ZTV18UnkStruct_021270c8 kind:data(word[69]) addr:0x021270c0
 @6287 kind:data(any) addr:0x021271d4 local
 data_ov010_021271dc kind:data(word[3]) addr:0x021271dc
@@ -2791,7 +2791,7 @@ gModelProjectilePlacement kind:bss addr:0x0212a6d0
 gModelProjectileCollider kind:bss addr:0x0212a704
 gModelProjectileContact kind:bss(size=0xb8) addr:0x0212a7b4
 gTexParamTable kind:bss(size=0x470) addr:0x0212a86c
-data_ov010_0212acdc kind:bss(size=0x8) addr:0x0212acdc
+gDefaultCurrentFunc kind:bss(size=0x8) addr:0x0212acdc
 @5868 kind:bss addr:0x0212ace4 local
 gDrawScale kind:bss(size=0x10) addr:0x0212acf0
 data_ov010_0212ad00 kind:bss addr:0x0212ad00

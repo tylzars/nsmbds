@@ -61,7 +61,7 @@ public:
     void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *b);
     void SlotColliderCallback(UnkStruct_020a4820 *b);
     void func_ov010_020e7ac4(UnkStruct_020a4820 *b);
-    void func_ov010_020f5c88(UnkStruct_020a4820 *b);
+    void ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *b);
     static void func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     static void func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     static void func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

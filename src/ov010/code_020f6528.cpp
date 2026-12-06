@@ -90,7 +90,7 @@ static inline BOOL func_ov010_020f8200_inline(UnkStruct_020986e0 *a) {
 }
 
 s32 SegmentChain::func_v15() {
-    return func_ov010_020f63e0(mTexParams);
+    return TryFillIDokanTexParams(mTexParams);
 }
 
 BOOL SegmentChain::TryFindCarried() {
@@ -758,13 +758,13 @@ BOOL TryFillPartQuadBarTexParams(Unk0212a86c *texParams) {
         if (*indexCursor < rowLimit) {
             row = &gTexSourceTable[*indexCursor];
             tex = NNS_G3dGetTex(func_02009cb4(row->mFileId));
-            if (func_02019afc(tex, row->mUnk_04, &texParams->mUnk_00) == 0) {
+            if (func_02019afc(tex, row->mTexIndex, &texParams->mTexImageParam) == 0) {
                 return 0;
             }
-            if (func_02019a88(tex, 0, &texParams->mUnk_04) == 0) {
+            if (func_02019a88(tex, 0, &texParams->mTexPlttBase) == 0) {
                 return 0;
             }
-            texParams->mUnk_04 = texParams->mUnk_04 + row->mPlttBaseOffset;
+            texParams->mTexPlttBase = texParams->mTexPlttBase + row->mPlttBaseOffset;
         }
         indexCursor++;
         texParams++;

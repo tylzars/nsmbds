@@ -9,15 +9,15 @@ struct TexParams;
 
 struct Unk02121ec0 {
     /* 00 */ u32 mFileId;
-    /* 04 */ u32 mUnk_04;
+    /* 04 */ u32 mTexIndex;
     /* 08 */ u16 mPlttBaseOffset;
     /* 0a */ u8 pad_0a[2];
 };
 
 struct Unk0212a86c {
     void SetTexParams(u32 b, u32 c);
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 00 */ u32 mTexImageParam;
+    /* 04 */ u32 mTexPlttBase;
 };
 
 extern const Unk02121ec0 gTexSourceTable[];
@@ -59,36 +59,36 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual void func_v54(UnkStruct_020986e0 *a);
-    BOOL func_ov010_020f51f0(s32 a);
-    BOOL func_ov010_020f548c(s32 a);
-    BOOL func_ov010_020f5574(s32 a);
+    BOOL AdvanceMoveAndShorten(s32 a);
+    BOOL AdvanceEndTimerAlternateOffset(s32 a);
+    BOOL AdvanceRotateAndAccelerate(s32 a);
     BOOL SetCurrentFunc(Unk021270c8Fn a, s32 b);
 
-    /* 3f4 */ PartQuadBar mUnk_3f4;
+    /* 3f4 */ PartQuadBar mPartQuadBar;
     /* 5e0 */ Unk020abcfc mBounds;
     /* 64c */ UnkStruct_02039208 mInitialPos;
     /* 65c */ UnkStruct_02039208 mHomePos;
     /* 66c */ s32 mDrawOffsetX;
-    /* 670 */ s32 mUnk_670;
+    /* 670 */ s32 mOffsetTileCount;
     /* 674 */ Unk021270c8Fn mCurrentFunc;
     /* 67c */ s16 mCurrentFuncStep;
     /* 67e */ u8 pad_67e[2];
-    /* 680 */ s32 mUnk_680;
-    /* 684 */ s32 mUnk_684;
-    /* 688 */ u32 mUnk_688;
-    /* 68c */ s32 mUnk_68c;
+    /* 680 */ s32 mLengthInTiles;
+    /* 684 */ s32 mSplitTileCount;
+    /* 688 */ u32 mSetIndex;
+    /* 68c */ s32 mKind;
     /* 690 */ s32 mDirection;
-    /* 694 */ u32 mUnk_694;
-    /* 698 */ u32 mUnk_698;
-    /* 69c */ s32 mUnk_69c;
+    /* 694 */ u32 mSlotIndex;
+    /* 698 */ u32 mHalfTileBit;
+    /* 69c */ s32 mShortenAmount;
     /* 6a0 */ s32 mEndTimer;
-    /* 6a4 */ UnkStruct_02039208 mUnk_6a4;
+    /* 6a4 */ UnkStruct_02039208 mAcceleration;
     /* 6b4 */ u8 pad_6b4[4];
 };
 
-void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 d, u16 e);
+void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, u16 e);
 void FillQuadGridWithEntry(void *owner, s32 entryHandle);
-void InitTexParamTable(void *a);
+void InitTexParamTable(void *owner);
 s32 ComputeWeightedSum(s32 firstValue, s32 middleValue, s32 lastValue, s64 firstWeight, s64 middleWeight,
                        s64 lastWeight);
 s64 GetCurveWeightLast(s32 curveParam);

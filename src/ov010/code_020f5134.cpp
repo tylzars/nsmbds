@@ -17,6 +17,6 @@ s32 UnkStruct_021270c8::func_v9() {
     UnkStruct_02039208 drawPos(mUnk_5c);
     drawPos.x += mDrawOffsetX;
     drawPos.z += 0x1000;
-    DrawAtSnappedPos(&mUnk_3f4, &drawPos, mUnk_9c.mUnk_08);
+    DrawAtSnappedPos(&mPartQuadBar, &drawPos, mUnk_9c.mUnk_08);
     return 1;
 }

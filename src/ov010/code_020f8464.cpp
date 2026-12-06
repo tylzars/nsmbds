@@ -436,6 +436,6 @@ BOOL CarryingSegmentChain::func_v20() {
 CarryingSegmentChain::~CarryingSegmentChain() {}
 
 BOOL func_ov010_020f833c(void) {
-    func_ov010_020f6488();
+    LoadIDokanNsbtx();
     return 1;
 }

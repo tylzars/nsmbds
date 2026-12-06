@@ -80,5 +80,5 @@ public:
 void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondPoint, Unk020f7b4cA *fourthPoint,
                         Unk020f7b4cA *thirdPoint, s32 f, s32 g, TexParams *texParams);
 s32 ComputeSegmentLengthSum(void *a, ChainSegment *segment, ChainSegment *segmentsEnd);
-void func_ov010_020f6488(void);
+void LoadIDokanNsbtx(void);
 BOOL func_ov010_020f833c(void);

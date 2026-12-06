@@ -21,11 +21,11 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_021270c8::func_ov010_020f51f0(s32 a) {
+BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
     s32 distance;
     if (mCurrentFuncStep == 0) {
-        mUnk_670 = 1;
-        mUnk_69c = 1;
+        mOffsetTileCount = 1;
+        mShortenAmount = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mBounds.func_ov000_020ab350();
@@ -44,29 +44,33 @@ BOOL UnkStruct_021270c8::func_ov010_020f51f0(s32 a) {
                 distance = mUnk_5c.y - mHomePos.y;
                 break;
         }
-        if (distance >= (mUnk_670 << 15)) {
+        if (distance >= (mOffsetTileCount << 15)) {
             if ((u8) (mBounds.mUnk_6a & 1) == 0) {
-                u8 v2 = mUnk_680 - mUnk_670;
+                u8 remainingLength = mLengthInTiles - mOffsetTileCount;
                 switch (mDirection) {
                     case 0:
-                        func_ov000_020a4970(mInitialPos.x + (mUnk_670 << 16), mInitialPos.y, v2, mUnk_68c, mUnk_688);
+                        func_ov000_020a4970(mInitialPos.x + (mOffsetTileCount << 16), mInitialPos.y, remainingLength,
+                                            mKind, mSetIndex);
                         break;
                     case 1:
-                        func_ov000_020a4970(mInitialPos.x - (mUnk_670 << 16), mInitialPos.y, v2, mUnk_68c, mUnk_688);
+                        func_ov000_020a4970(mInitialPos.x - (mOffsetTileCount << 16), mInitialPos.y, remainingLength,
+                                            mKind, mSetIndex);
                         break;
                     case 2:
-                        func_ov000_020a4970(mInitialPos.x, mInitialPos.y - (mUnk_670 << 16), v2, mUnk_68c, mUnk_688);
+                        func_ov000_020a4970(mInitialPos.x, mInitialPos.y - (mOffsetTileCount << 16), remainingLength,
+                                            mKind, mSetIndex);
                         break;
                     case 3:
-                        func_ov000_020a4970(mInitialPos.x, mInitialPos.y + (mUnk_670 << 16), v2, mUnk_68c, mUnk_688);
+                        func_ov000_020a4970(mInitialPos.x, mInitialPos.y + (mOffsetTileCount << 16), remainingLength,
+                                            mKind, mSetIndex);
                         break;
                 }
                 func_ov000_02099884(1);
             } else {
-                mUnk_670 = mUnk_670 + 1;
-                if (mUnk_684 <= mUnk_670) {
-                    func_ov000_020a4970(mInitialPos.x, mInitialPos.y - (mUnk_684 << 16), (u8) (mUnk_680 - mUnk_684),
-                                        mUnk_68c, mUnk_688);
+                mOffsetTileCount = mOffsetTileCount + 1;
+                if (mSplitTileCount <= mOffsetTileCount) {
+                    func_ov000_020a4970(mInitialPos.x, mInitialPos.y - (mSplitTileCount << 16),
+                                        (u8) (mLengthInTiles - mSplitTileCount), mKind, mSetIndex);
                     func_ov000_02099884(1);
                 }
             }
@@ -87,11 +91,11 @@ BOOL UnkStruct_021270c8::func_ov010_020f51f0(s32 a) {
                         break;
                 }
                 if (mDirection < 2) {
-                    mUnk_69c = mUnk_69c + 1;
-                    mUnk_3f4.mLength = (mUnk_680 << 16) - (mUnk_69c << 12);
+                    mShortenAmount = mShortenAmount + 1;
+                    mPartQuadBar.mLength = (mLengthInTiles << 16) - (mShortenAmount << 12);
                 } else {
-                    mUnk_69c = mHomePos.y - mUnk_5c.y;
-                    mUnk_3f4.mLength = (mUnk_680 << 16) - mUnk_69c;
+                    mShortenAmount = mHomePos.y - mUnk_5c.y;
+                    mPartQuadBar.mLength = (mLengthInTiles << 16) - mShortenAmount;
                 }
             }
         }
@@ -100,7 +104,7 @@ BOOL UnkStruct_021270c8::func_ov010_020f51f0(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_021270c8::func_ov010_020f548c(s32 a) {
+BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mUnk_120.func_ov000_020a47a0(this, &data_ov010_02122568, 0);
         mEndTimer = 0xb4;
@@ -111,7 +115,7 @@ BOOL UnkStruct_021270c8::func_ov010_020f548c(s32 a) {
     } else {
         mEndTimer = mEndTimer - 1;
         if (mEndTimer == 0) {
-            func_ov000_020a4970(mInitialPos.x, mInitialPos.y, (u8) mUnk_680, mUnk_68c, mUnk_688);
+            func_ov000_020a4970(mInitialPos.x, mInitialPos.y, (u8) mLengthInTiles, mKind, mSetIndex);
             mUnk_5c.x = mHomePos.x;
             func_ov000_02099884(1);
         } else if ((mEndTimer & 2) != 0) {
@@ -123,35 +127,35 @@ BOOL UnkStruct_021270c8::func_ov010_020f548c(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_021270c8::func_ov010_020f5574(s32 a) {
+BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mUnk_cc.y = 0x6000;
-        mUnk_6a4.y = 0x400;
+        mAcceleration.y = 0x400;
         if (mDirection == 0) {
             mUnk_cc.x = 0x7000;
-            mUnk_6a4.x = -0x100;
+            mAcceleration.x = -0x100;
         } else {
             mUnk_cc.x = -0x7000;
-            mUnk_6a4.x = 0x100;
+            mAcceleration.x = 0x100;
         }
-        if (mUnk_694 <= 1) {
-            func_02020300(mUnk_694, 100);
+        if (mSlotIndex <= 1) {
+            func_02020300(mSlotIndex, 100);
         }
-        UnkStruct_02039208 v1(mInitialPos);
-        v1.x += 0x10000;
-        s32 v2 = mUnk_680;
-        if ((v2 & 1) == 0) {
-            v2 = v2 << 16;
+        UnkStruct_02039208 transientPos(mInitialPos);
+        transientPos.x += 0x10000;
+        s32 heightOffset = mLengthInTiles;
+        if ((heightOffset & 1) == 0) {
+            heightOffset = heightOffset << 16;
         } else {
-            v2 = (v2 << 16) + 0x8000;
+            heightOffset = (heightOffset << 16) + 0x8000;
         }
-        if (mUnk_68c != 1 && mUnk_68c != 26) {
-            v1.y -= v2;
+        if (mKind != 1 && mKind != 26) {
+            transientPos.y -= heightOffset;
         }
-        AddTransientToPool(21, &v1, 0, mDirection, mUnk_694, mUnk_698 | mUnk_688);
+        AddTransientToPool(21, &transientPos, 0, mDirection, mSlotIndex, mHalfTileBit | mSetIndex);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_68c == 1 || mUnk_68c == 26) {
+        if (mKind == 1 || mKind == 26) {
             if (mDirection == 0) {
                 mUnk_9c.mUnk_08 += 0x800;
             } else {
@@ -164,24 +168,24 @@ BOOL UnkStruct_021270c8::func_ov010_020f5574(s32 a) {
                 mUnk_9c.mUnk_08 += 0x800;
             }
         }
-        mUnk_cc.x += mUnk_6a4.x;
-        mUnk_cc.y -= mUnk_6a4.y;
+        mUnk_cc.x += mAcceleration.x;
+        mUnk_cc.y -= mAcceleration.y;
         func_ov000_0209c85c();
     }
     func_ov000_0209adb0(0);
     return 1;
 }
 
-BOOL UnkStruct_021270c8::SetCurrentFunc(Unk021270c8Fn a, s32 b) {
-    if (mCurrentFunc != a) {
+BOOL UnkStruct_021270c8::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(handlerArg);
         }
-        mCurrentFunc = a;
+        mCurrentFunc = newFunc;
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(handlerArg);
         }
     }
     return 1;
@@ -191,10 +195,10 @@ void func_ov010_020f5830(void) {}
 
 void func_ov010_020f5834(void) {}
 
-void func_ov010_020f5838(void) {}
+void NopPartQuadBarBoundsCallback(void) {}
 
 s32 UnkStruct_021270c8::func_v15() {
-    return TryFillPartQuadBarTexParams(mUnk_3f4.mTexParams);
+    return TryFillPartQuadBarTexParams(mPartQuadBar.mTexParams);
 }
 
 UnkStruct_021270c8 *func_ov010_020f584c(void) {
@@ -204,42 +208,42 @@ UnkStruct_021270c8 *func_ov010_020f584c(void) {
 BOOL UnkStruct_021271f0::func_v20() {
     AdvanceCurrentFuncOrDefault();
     func_ov000_0209adb0(0);
-    mUnk_40c = 0;
+    mPlayerUpwardContact = 0;
     return 1;
 }
 
 s32 UnkStruct_021271f0::func_v0() {
-    u32 v1 = mUnk_08;
-    mUnk_3f8 = v1 & 0xf;
-    mOffsetTileCountY = (v1 >> 4) & 0xf;
-    mOffsetDirectionY = (v1 >> 8) & 0xf;
-    mOffsetTileCountX = (v1 >> 12) & 0xf;
-    mOffsetDirectionX = (v1 >> 16) & 0xf;
-    mUnk_40c = 0;
-    mUnk_410 = 0;
+    u32 packedParams = mUnk_08;
+    mUnk_3f8 = packedParams & 0xf;
+    mOffsetTileCountY = (packedParams >> 4) & 0xf;
+    mOffsetDirectionY = (packedParams >> 8) & 0xf;
+    mOffsetTileCountX = (packedParams >> 12) & 0xf;
+    mOffsetDirectionX = (packedParams >> 16) & 0xf;
+    mPlayerUpwardContact = 0;
+    mOffsetTileFilled = 0;
     mUnk_120.func_ov000_020a47a0(this, &data_ov010_02122584, 0);
     mUnk_120.func_ov000_020a46bc();
-    SetCurrentFunc(&data_ov010_0212acdc);
+    SetCurrentFunc(&gDefaultCurrentFunc);
     mUnk_3b4 = 1;
     return 1;
 }
 
-Unk021271f0Fn data_ov010_0212acdc = &UnkStruct_021271f0::func_ov010_020f5a10;
+Unk021271f0Fn gDefaultCurrentFunc = &UnkStruct_021271f0::AdvanceCreateOnUpwardContact;
 
-BOOL UnkStruct_021271f0::func_ov010_020f5a10() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+BOOL UnkStruct_021271f0::AdvanceCreateOnUpwardContact() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
         }
-        mUnk_410 = 0;
+        mOffsetTileFilled = 0;
         if (IsOffsetTileValueZero() == 0) {
-            mUnk_410 = 1;
+            mOffsetTileFilled = 1;
         }
         if (func_ov000_020a6d18(mUnk_5c.x, mUnk_5c.y) == 0) {
-            if (mTimer == 0 && mUnk_40c != 0 && mUnk_410 == 0) {
+            if (mTimer == 0 && mPlayerUpwardContact != 0 && mOffsetTileFilled == 0) {
                 func_ov000_0209e7d0(mUnk_5c.x - 0x8000, mUnk_5c.y + 0x8000, 0x20040033, 0, 2, 0, 0, 1);
                 mTimer = 16;
             }
@@ -277,50 +281,50 @@ BOOL UnkStruct_021271f0::IsOffsetTileValueZero() {
 
 void UnkStruct_021271f0::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov010_0212acdc);
+        SetCurrentFunc(&gDefaultCurrentFunc);
     }
     (this->**mCurrentFuncEntry)();
 }
 
-BOOL UnkStruct_021271f0::SetCurrentFunc(Unk021271f0Fn *a) {
-    if (mCurrentFuncEntry != a) {
+BOOL UnkStruct_021271f0::SetCurrentFunc(Unk021271f0Fn *newEntry) {
+    if (mCurrentFuncEntry != newEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
             (this->**mCurrentFuncEntry)();
         }
-        mCurrentFuncEntry = a;
+        mCurrentFuncEntry = newEntry;
         mCurrentFuncStep = 0;
         (this->**mCurrentFuncEntry)();
     }
     return 1;
 }
 
-void UnkStruct_020a4820::func_ov010_020f5c88(UnkStruct_020a4820 *b) {
-    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    UnkStruct_021271f0 *v2 = (UnkStruct_021271f0 *) mUnk_04;
-    if (v1->mUnk_11c != 1) {
+void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *otherCollider) {
+    UnkStruct_020986e0 *other = (UnkStruct_020986e0 *) otherCollider->mUnk_04;
+    UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) mUnk_04;
+    if (other->mUnk_11c != 1) {
         return;
     }
-    s32 v3 = *OFFSET_PTR(s32, this, 0x64);
-    if (v1->mUnk_cc.y <= 0) {
+    s32 halfOverlap = *OFFSET_PTR(s32, this, 0x64);
+    if (other->mUnk_cc.y <= 0) {
         return;
     }
-    if (v3 <= 0) {
+    if (halfOverlap <= 0) {
         return;
     }
-    if (((UnkStruct_021284e8 *) v1)->mPower == 3) {
+    if (((UnkStruct_021284e8 *) other)->mPower == 3) {
         return;
     }
-    if (v2->mUnk_410 != 0) {
+    if (owner->mOffsetTileFilled != 0) {
         return;
     }
-    v2->mUnk_40c = 1;
-    UnkStruct_02039208 *v5 = &v1->mUnk_5c;
-    UnkStruct_02039208 v4 = *v5;
-    v4.y -= v3 << 1;
-    v1->mUnk_5c.x = v4.x;
-    v1->mUnk_5c.y = v4.y;
-    v1->mUnk_5c.z = v4.z;
+    owner->mPlayerUpwardContact = 1;
+    UnkStruct_02039208 *otherPosPtr = &other->mUnk_5c;
+    UnkStruct_02039208 shiftedPos = *otherPosPtr;
+    shiftedPos.y -= halfOverlap << 1;
+    other->mUnk_5c.x = shiftedPos.x;
+    other->mUnk_5c.y = shiftedPos.y;
+    other->mUnk_5c.z = shiftedPos.z;
 }
 
 UnkStruct_021271f0 *func_ov010_020f5d1c(void) {
@@ -329,62 +333,62 @@ UnkStruct_021271f0 *func_ov010_020f5d1c(void) {
 
 Unk0204c9a4W data_ov010_021271dc = {{(UnkStruct_0201325c * (*) (void) ) func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
 
-void SetTexImageParamAndPlttBase(TexParams *a) {
-    reg_G3_TEXIMAGE_PARAM = a->mTexImageParam;
-    reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
+void SetTexImageParamAndPlttBase(TexParams *texParams) {
+    reg_G3_TEXIMAGE_PARAM = texParams->mTexImageParam;
+    reg_G3_TEXPLTT_BASE = texParams->mTexPlttBase;
 }
 
-void UnkStruct_02039208::SetTranslateScaleAndAttr(UnkStruct_02039208 *b) {
-    s32 v1 = z;
-    s32 v2 = y;
-    s32 v3 = x;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v1;
-    s32 v4 = b->z;
-    s32 v5 = b->y;
-    s32 v6 = b->x;
-    reg_G3_MTX_SCALE = v6;
-    reg_G3_MTX_SCALE = v5;
-    reg_G3_MTX_SCALE = v4;
+void UnkStruct_02039208::SetTranslateScaleAndAttr(UnkStruct_02039208 *scale) {
+    s32 translateDepth = z;
+    s32 translateVertical = y;
+    s32 translateHorizontal = x;
+    reg_G3_MTX_TRANS = translateHorizontal;
+    reg_G3_MTX_TRANS = translateVertical;
+    reg_G3_MTX_TRANS = translateDepth;
+    s32 scaleDepth = scale->z;
+    s32 scaleVertical = scale->y;
+    s32 scaleHorizontal = scale->x;
+    reg_G3_MTX_SCALE = scaleHorizontal;
+    reg_G3_MTX_SCALE = scaleVertical;
+    reg_G3_MTX_SCALE = scaleDepth;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
     ResetTexMatrix();
 }
 
-void UnkStruct_02039208::SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *b, u16 c) {
-    s32 v1 = z;
-    s32 v2 = y;
-    s32 v3 = x;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v1;
-    s32 v4 = b->z;
-    s32 v5 = b->y;
-    s32 v6 = b->x;
-    reg_G3_MTX_SCALE = v6;
-    reg_G3_MTX_SCALE = v5;
-    reg_G3_MTX_SCALE = v4;
-    ApplyRotZByAngle(c);
+void UnkStruct_02039208::SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *scale, u16 angle) {
+    s32 translateDepth = z;
+    s32 translateVertical = y;
+    s32 translateHorizontal = x;
+    reg_G3_MTX_TRANS = translateHorizontal;
+    reg_G3_MTX_TRANS = translateVertical;
+    reg_G3_MTX_TRANS = translateDepth;
+    s32 scaleDepth = scale->z;
+    s32 scaleVertical = scale->y;
+    s32 scaleHorizontal = scale->x;
+    reg_G3_MTX_SCALE = scaleHorizontal;
+    reg_G3_MTX_SCALE = scaleVertical;
+    reg_G3_MTX_SCALE = scaleDepth;
+    ApplyRotZByAngle(angle);
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
     ResetTexMatrix();
 }
 
-void UnkStruct_02039208::func_ov010_020f5e48(UnkStruct_02039208 *b, u16 c) {
-    s32 v1 = z;
-    s32 v2 = y;
-    s32 v3 = x;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v1;
-    s32 v4 = b->z;
-    s32 v5 = b->y;
-    s32 v6 = b->x;
-    reg_G3_MTX_SCALE = v6;
-    reg_G3_MTX_SCALE = v5;
-    reg_G3_MTX_SCALE = v4;
-    ApplyRotZByAngle(c);
+void UnkStruct_02039208::SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *scale, u16 angle) {
+    s32 translateDepth = z;
+    s32 translateVertical = y;
+    s32 translateHorizontal = x;
+    reg_G3_MTX_TRANS = translateHorizontal;
+    reg_G3_MTX_TRANS = translateVertical;
+    reg_G3_MTX_TRANS = translateDepth;
+    s32 scaleDepth = scale->z;
+    s32 scaleVertical = scale->y;
+    s32 scaleHorizontal = scale->x;
+    reg_G3_MTX_SCALE = scaleHorizontal;
+    reg_G3_MTX_SCALE = scaleVertical;
+    reg_G3_MTX_SCALE = scaleDepth;
+    ApplyRotZByAngle(angle);
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     ResetTexMatrix();
@@ -477,16 +481,16 @@ void RotatedStrip::FlushAndDrawStrip(UnkStruct_02039208 *pos) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 drawPos(*pos);
-    s32 v1 = drawPos.x;
-    s32 v2 = drawPos.y;
-    const s32 v3 = drawPos.z;
+    s32 translateHorizontal = drawPos.x;
+    s32 translateVertical = drawPos.y;
+    const s32 translateDepth = drawPos.z;
     if (data_ov000_020cadb4[data_02085a7c] != 0x1000) {
-        v1 += 0x1000;
-        v2 -= 0x1000;
+        translateHorizontal += 0x1000;
+        translateVertical -= 0x1000;
     }
-    reg_G3_MTX_TRANS = v1;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v3;
+    reg_G3_MTX_TRANS = translateHorizontal;
+    reg_G3_MTX_TRANS = translateVertical;
+    reg_G3_MTX_TRANS = translateDepth;
     reg_G3_MTX_SCALE = 0x20000;
     reg_G3_MTX_SCALE = 0x20000;
     reg_G3_MTX_SCALE = 0x20000;
@@ -514,10 +518,10 @@ void RotatedStrip::InitWithAngle(u16 angle) {
     u32 paletteBase;
     mAngle = angle;
     UpdateStripVertices();
-    mUnk_00.func_02018b98(&imageParam, 0);
+    mTexHolder.func_02018b98(&imageParam, 0);
     imageParam &= ~0xf0000;
     mTexParams.mTexImageParam = imageParam;
-    mUnk_00.func_02018b68(&paletteBase, 0);
+    mTexHolder.func_02018b68(&paletteBase, 0);
     mTexParams.mTexPlttBase = paletteBase;
 }
 
@@ -532,72 +536,72 @@ void LoadIKaitenAmiNsbtx(void) {
 void RotatedStrip::UpdateStripVertices() {
     s32 sine;
     s16 *vertices;
-    s32 k;
-    s32 v11;
+    s32 tableIndex;
+    s32 projectedHorizontal;
     s16 *verticesEnd;
-    s32 v9;
-    s32 v1;
-    s32 v6;
-    s32 v4;
-    s32 v7;
+    s32 distance;
+    s32 depth;
+    s32 depthPerRow;
+    s32 horizontal;
+    s32 horizontalPerRow;
     s32 cosine;
-    s32 v12;
+    s32 projectedVertical;
     vertices = mStripVertices;
-    k = (mAngle >> 4) * 2;
-    cosine = data_02080304[k + 1];
-    sine = data_02080304[k];
-    v4 = cosine * -96;
-    v1 = sine * -96;
-    v6 = sine * 96;
-    v7 = cosine * 96;
+    tableIndex = (mAngle >> 4) * 2;
+    cosine = data_02080304[tableIndex + 1];
+    sine = data_02080304[tableIndex];
+    horizontal = cosine * -96;
+    depth = sine * -96;
+    depthPerRow = sine * 96;
+    horizontalPerRow = cosine * 96;
     verticesEnd = vertices + 18;
     do {
-        vertices[2] = (s16) (-v1 >> 5);
-        vertices[5] = (s16) (-v1 >> 5);
-        v9 = v1 + 0x100000;
-        v11 = FX_Div((s32) ((u32) v4 << 8), v9);
-        vertices[0] = (s16) (v11 >> 5);
-        vertices[3] = (s16) (v11 >> 5);
-        v12 = FX_Div(0x2000000, v9);
-        vertices[1] = v12 >> 5;
-        vertices[4] = -v12 >> 5;
+        vertices[2] = (s16) (-depth >> 5);
+        vertices[5] = (s16) (-depth >> 5);
+        distance = depth + 0x100000;
+        projectedHorizontal = FX_Div((s32) ((u32) horizontal << 8), distance);
+        vertices[0] = (s16) (projectedHorizontal >> 5);
+        vertices[3] = (s16) (projectedHorizontal >> 5);
+        projectedVertical = FX_Div(0x2000000, distance);
+        vertices[1] = projectedVertical >> 5;
+        vertices[4] = -projectedVertical >> 5;
         vertices += 6;
-        v1 += v6;
-        v4 += v7;
+        depth += depthPerRow;
+        horizontal += horizontalPerRow;
     } while (vertices < verticesEnd);
 }
 
-BOOL func_ov010_020f63e0(Unk0212a86c *a) {
-    u32 *v2 = data_ov010_021225a0;
-    NNSG3dResTex *v1 = NNS_G3dGetTex(func_02009cb4(0xc70406f9));
-    s32 v3;
-    u32 v4;
-    u32 v5;
-    for (v3 = 0; v3 < 6; v3++) {
-        if (func_02019afc(v1, *v2, &v4) == 0) {
+BOOL TryFillIDokanTexParams(Unk0212a86c *records) {
+    u32 *texIndexPtr = gIDokanTexIndices;
+    NNSG3dResTex *tex = NNS_G3dGetTex(func_02009cb4(0xc70406f9));
+    s32 recordIndex;
+    u32 texImageParam;
+    u32 paletteBase;
+    for (recordIndex = 0; recordIndex < 6; recordIndex++) {
+        if (func_02019afc(tex, *texIndexPtr, &texImageParam) == 0) {
             return 0;
         }
-        if (func_02019a88(v1, 0, &v5) == 0) {
+        if (func_02019a88(tex, 0, &paletteBase) == 0) {
             return 0;
         }
-        a->SetTexParams(v4, v5);
-        v2++;
-        a++;
+        records->SetTexParams(texImageParam, paletteBase);
+        texIndexPtr++;
+        records++;
     }
     return 1;
 }
 
-void func_ov010_020f6488(void) {
+void LoadIDokanNsbtx(void) {
     func_02009c64(0xc70406f9, 0);
 }
 
-void Unk0212a86c::SetTexParams(u32 b, u32 c) {
-    mUnk_00 = b;
-    mUnk_04 = c;
+void Unk0212a86c::SetTexParams(u32 texImageParam, u32 paletteBase) {
+    mTexImageParam = texImageParam;
+    mTexPlttBase = paletteBase;
 }
 
-void DrawAtSnappedPos(void *a, UnkStruct_02039208 *pos, u16 angle) {
-    PartQuadBar *drawer = (PartQuadBar *) a;
+void DrawAtSnappedPos(void *bar, UnkStruct_02039208 *pos, u16 angle) {
+    PartQuadBar *drawer = (PartQuadBar *) bar;
     UnkStruct_02039208 snappedPos;
     snappedPos.x = pos->x;
     snappedPos.y = pos->y;

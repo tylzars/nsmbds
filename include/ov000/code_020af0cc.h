@@ -40,6 +40,6 @@ void InitQuadGrid(void *a);
 s32 FillQuadGrid(void *a, s32 b);
 s32 func_ov010_020f4658(void *a);
 void LoadTexParamTable(void *a);
-void func_ov010_020f6488(void);
+void LoadIDokanNsbtx(void);
 
 s32 func_ov000_020b05ac(s32 a);

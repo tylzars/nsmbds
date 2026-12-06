@@ -119,7 +119,7 @@ s32 UnkStruct_021897a0::func_v15() {
         if (mUnk_4bc.func_02019948(func_02009cb4(0x52e), 0, 0) == 0) {
             return FALSE;
         }
-        if (mUnk_3f4.mUnk_00.TryLocateIKaitenAmiTex() == 0) {
+        if (mUnk_3f4.mTexHolder.TryLocateIKaitenAmiTex() == 0) {
             return FALSE;
         }
     }

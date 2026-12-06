@@ -191,4 +191,4 @@ public:
     /* 4fd */ u8 pad_4fd[3];
 };
 
-BOOL func_ov010_020f63e0(Unk0212a86c *a);
+BOOL TryFillIDokanTexParams(Unk0212a86c *a);

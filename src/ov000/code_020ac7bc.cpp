@@ -5290,7 +5290,7 @@ void UnkStruct_020b2408::func_ov000_020af30c(u16 b, u16 c, u16 d, s32 e) {
 void UnkStruct_020b2408::func_ov000_020af2dc() {
     LoadTexParamTable(this);
     func_ov010_020f4658(&mUnk_bbc);
-    func_ov010_020f6488();
+    LoadIDokanNsbtx();
     InitQuadGrid(&mUnk_bbc);
 }
 

@@ -87,7 +87,7 @@ public:
     BOOL AddDiagonalProjectile(u8 b, UnkStruct_02039208 *c);
     void SetTranslateScaleAndAttr(UnkStruct_02039208 *b);
     void SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *b, u16 c);
-    void func_ov010_020f5e48(UnkStruct_02039208 *b, u16 c);
+    void SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *b, u16 c);
     void UpdateSlotPositionsAndZoom(u32 b, u8 c);
     void CreateEmittersAtThis();
     s32 func_ov054_02162f00(u8 b);

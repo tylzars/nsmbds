@@ -408,7 +408,7 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, UnkStruc
                                              UnkStruct_020391e8 *pos, UnkStruct_020391e8 *outPoint) {
     UnkStruct_020391e8 crossing;
     UnkStruct_020391e8 delta = func_02045fb8(pos, &prevPos->mUnk_04);
-    s32 a;
+    s32 posHorizontal;
     if (delta.mUnk_04 != 0) {
         s32 stepSlope = FX_Div(delta.mUnk_08, delta.mUnk_04);
         s32 stepIntercept = pos->mUnk_08 - (s32) ((s64) stepSlope * pos->mUnk_04 + 0x800 >> 12);
@@ -441,9 +441,9 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, UnkStruc
             }
         }
     } else if ((u32) pos->mUnk_04 < (u32) xLimit) {
-        a = pos->mUnk_04;
-        crossing.mUnk_04 = a;
-        crossing.mUnk_08 = (s32) ((s64) lineSlope * a + 0x800 >> 12);
+        posHorizontal = pos->mUnk_04;
+        crossing.mUnk_04 = posHorizontal;
+        crossing.mUnk_08 = (s32) ((s64) lineSlope * posHorizontal + 0x800 >> 12);
         s32 lowY;
         s32 highY;
         if (pos->mUnk_08 < prevPos->mUnk_08) {
@@ -500,21 +500,21 @@ void TileFollower::ReverseSpeed() {
     mReversed ^= 1;
 }
 
-void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 d, u16 e) {
+void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, u16 e) {
     s16 rowVertical;
     s16 columnX;
-    s32 v3 = pos->z;
-    s32 v4 = pos->y;
-    s32 v5 = pos->x;
+    s32 translateDepth = pos->z;
+    s32 translateVertical = pos->y;
+    s32 translateHorizontal = pos->x;
     s32 nextRowY;
-    reg_G3_MTX_TRANS = v5;
-    reg_G3_MTX_TRANS = v4;
-    reg_G3_MTX_TRANS = v3;
+    reg_G3_MTX_TRANS = translateHorizontal;
+    reg_G3_MTX_TRANS = translateVertical;
+    reg_G3_MTX_TRANS = translateDepth;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
-    reg_G3_POLYGON_ATTR = d << 16 | 0x80;
+    reg_G3_POLYGON_ATTR = alpha << 16 | 0x80;
     ResetTexMatrix();
     for (rowVertical = 0; rowVertical < 0x5800; rowVertical += 0x400) {
         for (columnX = 0; columnX < 0x7000; columnX += 0x400) {
@@ -546,15 +546,15 @@ s32 FillQuadGrid(void *grid, s32 value) {
     return value;
 }
 
-void FlushAndDrawQuadGrid(void *owner, void *pos, void *c, u32 d, u16 e) {
+void FlushAndDrawQuadGrid(void *owner, void *pos, void *c, u32 alpha, u16 e) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    DrawQuadGrid((TexParams **) ((u8 *) owner + 4), (UnkStruct_02039208 *) pos, (s32) c, d, e);
+    DrawQuadGrid((TexParams **) ((u8 *) owner + 4), (UnkStruct_02039208 *) pos, (s32) c, alpha, e);
 }
 
-void InitQuadGrid(void *a) {
-    InitTexParamTable(a);
-    FillQuadGridWithEntry(a, 0);
+void InitQuadGrid(void *owner) {
+    InitTexParamTable(owner);
+    FillQuadGridWithEntry(owner, 0);
 }
 
 void FillQuadGridWithEntry(void *owner, s32 entryHandle) {
@@ -566,14 +566,14 @@ void FillQuadGridWithEntry(void *owner, s32 entryHandle) {
     }
 }
 
-void InitTexParamTable(void *a) {
-    Unk0212a86c *ownRecord = (Unk0212a86c *) ((u8 *) a + 0x9ac);
-    Unk0212a86c *ownRecordsEnd = (Unk0212a86c *) ((u8 *) a + 0xe1c);
+void InitTexParamTable(void *owner) {
+    Unk0212a86c *ownRecord = (Unk0212a86c *) ((u8 *) owner + 0x9ac);
+    Unk0212a86c *ownRecordsEnd = (Unk0212a86c *) ((u8 *) owner + 0xe1c);
     Unk0212a86c *tableRecord = gTexParamTable;
     const Unk02121ec0 *sourceRow = gTexSourceTable;
     for (; ownRecord < ownRecordsEnd; ownRecord++) {
-        ownRecord->mUnk_00 = tableRecord->mUnk_00;
-        ownRecord->mUnk_04 = tableRecord->mUnk_04 + sourceRow->mPlttBaseOffset;
+        ownRecord->mTexImageParam = tableRecord->mTexImageParam;
+        ownRecord->mTexPlttBase = tableRecord->mTexPlttBase + sourceRow->mPlttBaseOffset;
         tableRecord++;
         sourceRow++;
     }
@@ -593,8 +593,8 @@ void LoadTexParamTable(void *a) {
         if (file != 0) {
             NNSG3dResTex *tex = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
             if (tex != 0) {
-                func_02019afc(tex, sourceRow->mUnk_04, &tableRecord->mUnk_00);
-                func_02019a88(tex, 0, &tableRecord->mUnk_04);
+                func_02019afc(tex, sourceRow->mTexIndex, &tableRecord->mTexImageParam);
+                func_02019a88(tex, 0, &tableRecord->mTexPlttBase);
             }
         }
         sourceRow++;

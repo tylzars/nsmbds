@@ -32,189 +32,189 @@ void TileFollower::StartOnCrossedTile() {
         for (cell.mUnk_04 = scanStart.mUnk_04; cell.mUnk_04 < scanEnd.mUnk_04; cell.mUnk_04 += 0x10000) {
             switch (func_ov000_020a6d18(cell.mUnk_04, cell.mUnk_08)) {
                 case 1: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartDiagonalRise(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartDiagonalRise(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 2: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartDiagonalLower(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartDiagonalLower(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 4: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = func_ov010_020f3bf4(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = func_ov010_020f3bf4(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     {
-                        UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                        UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                        UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                        started = func_ov010_020f3ab4(&t1, &t2, &t3);
+                        UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                        UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                        UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                        started = func_ov010_020f3ab4(&tilePosCopy, &prevPosCopy, &posCopy);
                     }
                     if (started) {
                         return;
                     }
                     break;
                 case 5: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = func_ov010_020f39a0(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = func_ov010_020f39a0(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 6: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = func_ov010_020f3860(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = func_ov010_020f3860(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 8: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartShallowRiseBottom(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartShallowRiseBottom(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 9: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartShallowRiseTop(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartShallowRiseTop(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 10: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartShallowLowerTop(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartShallowLowerTop(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 11: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartShallowLowerBottom(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartShallowLowerBottom(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 12: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = func_ov010_020f32d4(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSteepRiseRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 13: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = func_ov010_020f31c0(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSteepRiseLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 14: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = func_ov010_020f30a0(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSteepLowerRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 15: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = func_ov010_020f2f8c(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSteepLowerLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 16: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartTileCenterOrbit(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartTileCenterOrbit(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 17: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartSmallOrbitBottomRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSmallOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 18: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartSmallOrbitBottomLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSmallOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 19: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartSmallOrbitTopRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSmallOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 20: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartSmallOrbitTopLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartSmallOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -225,10 +225,10 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_04 -= 0x10000;
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_08 += 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitBottomLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -238,20 +238,20 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_04 = cell.mUnk_04;
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_04 -= 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitBottomLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 23: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitBottomLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitBottomLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -261,20 +261,20 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_04 = cell.mUnk_04;
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_04 -= 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitBottomRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 21: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitBottomRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -284,20 +284,20 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_04 = cell.mUnk_04;
                     shiftedCell.mUnk_08 += 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitBottomRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitBottomRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
                     }
                     break;
                 case 27: {
-                    UnkStruct_020391e8 t1(cell.mUnk_04, cell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitTopRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -307,10 +307,10 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_04 = cell.mUnk_04;
                     shiftedCell.mUnk_08 += 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitTopRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -321,10 +321,10 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_04 -= 0x10000;
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_08 += 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitTopRight(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitTopRight(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -334,10 +334,10 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_04 = cell.mUnk_04;
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_08 += 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitTopLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -348,10 +348,10 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_04 -= 0x10000;
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_08 += 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitTopLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;
@@ -361,10 +361,10 @@ void TileFollower::StartOnCrossedTile() {
                     shiftedCell.mUnk_04 = cell.mUnk_04;
                     shiftedCell.mUnk_08 = cell.mUnk_08;
                     shiftedCell.mUnk_04 -= 0x10000;
-                    UnkStruct_020391e8 t1(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
-                    UnkStruct_020391e8 t2(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
-                    UnkStruct_020391e8 t3(posRounded.mUnk_04, posRounded.mUnk_08);
-                    started = TryStartLargeOrbitTopLeft(&t1, &t2, &t3);
+                    UnkStruct_020391e8 tilePosCopy(shiftedCell.mUnk_04, shiftedCell.mUnk_08);
+                    UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);
+                    UnkStruct_020391e8 posCopy(posRounded.mUnk_04, posRounded.mUnk_08);
+                    started = TryStartLargeOrbitTopLeft(&tilePosCopy, &prevPosCopy, &posCopy);
                 }
                     if (started) {
                         return;

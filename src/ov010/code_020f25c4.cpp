@@ -120,8 +120,8 @@ BOOL TileFollower::TryStartShallowLowerBottom(UnkStruct_020391e8 *tilePos, UnkSt
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f32d4(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
+BOOL TileFollower::TryStartSteepRiseRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                          UnkStruct_020391e8 *pos) {
     tilePos->mUnk_04 += 0x8000;
     tilePos->mUnk_08 -= 0x10000;
     prevPos->mUnk_04 -= tilePos->mUnk_04;
@@ -150,8 +150,8 @@ BOOL TileFollower::func_ov010_020f32d4(UnkStruct_020391e8 *tilePos, UnkStruct_02
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f31c0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
+BOOL TileFollower::TryStartSteepRiseLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                         UnkStruct_020391e8 *pos) {
     tilePos->mUnk_08 -= 0x10000;
     prevPos->mUnk_04 -= tilePos->mUnk_04;
     prevPos->mUnk_08 -= tilePos->mUnk_08;
@@ -179,8 +179,8 @@ BOOL TileFollower::func_ov010_020f31c0(UnkStruct_020391e8 *tilePos, UnkStruct_02
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f30a0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
+BOOL TileFollower::TryStartSteepLowerRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                           UnkStruct_020391e8 *pos) {
     tilePos->mUnk_04 += 0x8000;
     prevPos->mUnk_04 -= tilePos->mUnk_04;
     prevPos->mUnk_08 -= tilePos->mUnk_08;
@@ -209,8 +209,8 @@ BOOL TileFollower::func_ov010_020f30a0(UnkStruct_020391e8 *tilePos, UnkStruct_02
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f2f8c(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
+BOOL TileFollower::TryStartSteepLowerLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                          UnkStruct_020391e8 *pos) {
     prevPos->mUnk_04 -= tilePos->mUnk_04;
     prevPos->mUnk_08 -= tilePos->mUnk_08;
     pos->mUnk_04 -= tilePos->mUnk_04;
