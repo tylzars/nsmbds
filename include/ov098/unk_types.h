@@ -213,63 +213,63 @@ public:
     virtual void func_v12();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    UnkStruct_020391e8 func_ov098_02187d20(s32 a);
+    UnkStruct_020391e8 ComputeInnerPointOffset(s32 a);
 
-    /* 3f4 */ UnkStruct_0201afec mUnk_3f4;
-    /* 494 */ UnkStruct_0215fed0 mUnk_494;
-    /* 5cc */ UnkStruct_0201da28 mUnk_5cc;
-    /* 5ec */ UnkStruct_0201da28 mUnk_5ec;
-    /* 60c */ UnkStruct_02019948 mUnk_60c;
-    /* 69c */ UnkStruct_020030e8 mUnk_69c[2];
-    /* 77c */ UnkStruct_020030d8 mUnk_77c[4];
-    /* 7ac */ s32 mUnk_7ac;
-    /* 7b0 */ u8 mUnk_7b0;
+    /* 3f4 */ UnkStruct_0201afec mCurve;
+    /* 494 */ UnkStruct_0215fed0 mRopeNsbtx;
+    /* 5cc */ UnkStruct_0201da28 mFirstSlotSag;
+    /* 5ec */ UnkStruct_0201da28 mSecondSlotSag;
+    /* 60c */ UnkStruct_02019948 mRopeEndNsbmd;
+    /* 69c */ UnkStruct_020030e8 mEndBounds[2];
+    /* 77c */ UnkStruct_020030d8 mCurvePoints[4];
+    /* 7ac */ s32 mHalfLength;
+    /* 7b0 */ u8 mPrevContactSlots;
     /* 7b1 */ u8 pad_7b1[3];
 };
 
-class UnkStruct_02189884;
-typedef BOOL (UnkStruct_02189884::*Unk02189884Fn)(s32);
+class MHole;
+typedef BOOL (MHole::*Unk02189884Fn)(s32);
 
-class UnkStruct_02189884 : public UnkStruct_020986e0 {
+class MHole : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02189884() {}
-    virtual ~UnkStruct_02189884() {}
+    MHole() {}
+    virtual ~MHole() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    BOOL func_ov098_02188c88(s32 a);
-    BOOL func_ov098_02188dc4(s32 a);
-    BOOL func_ov098_02188f0c(s32 a);
-    void func_ov098_021890d8();
-    s32 func_ov098_02189150();
+    BOOL AdvanceDecayFromPositiveOffset(s32 a);
+    BOOL AdvanceDecayFromNegativeOffset(s32 a);
+    BOOL AdvanceWaveOnContact(s32 a);
+    void StartSoundOnZeroCrossing();
+    s32 ComputeContactKind();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02189884Fn a, s32 b);
 
     /* 3f4 */ Unk02189884Fn mCurrentFunc;
-    /* 3fc */ UnkStruct_02019948 mUnk_3fc;
-    /* 48c */ UnkStruct_020030e8 mUnk_48c;
-    /* 4fc */ s32 mUnk_4fc;
-    /* 500 */ u16 mUnk_500;
-    /* 502 */ u16 mUnk_502;
-    /* 504 */ s16 mUnk_504;
+    /* 3fc */ UnkStruct_02019948 mModel;
+    /* 48c */ UnkStruct_020030e8 mBounds;
+    /* 4fc */ s32 mPitchOffset;
+    /* 500 */ u16 mWaveAngle;
+    /* 502 */ u16 mWaveAmplitude;
+    /* 504 */ s16 mPrevPitch;
     /* 506 */ s8 mCurrentFuncStep;
-    /* 507 */ u8 mUnk_507;
-    /* 508 */ u8 mUnk_508;
+    /* 507 */ u8 mHasPositiveContact;
+    /* 508 */ u8 mHasFlaggedContact;
     /* 509 */ u8 mTimer;
-    /* 50a */ u8 mUnk_50a;
+    /* 50a */ u8 mWasKindOneContact;
     /* 50b */ u8 pad_50b[1];
 };
 
-extern Unk02189884Fn data_ov098_02189838;
-extern Unk02189884Fn data_ov098_02189840;
-extern Unk02189884Fn data_ov098_02189848;
+extern Unk02189884Fn gAdvanceDecayFromPositiveOffsetFunc;
+extern Unk02189884Fn gAdvanceDecayFromNegativeOffsetFunc;
+extern Unk02189884Fn gAdvanceWaveOnContactFunc;
 extern Unk02189884Fn data_ov098_02189850;
 extern Unk02189884Fn data_ov098_02189858;
 extern Unk02189884Fn data_ov098_02189860;
 extern Unk02189884Fn data_ov098_02189868;
-extern const Unk020a47a0 data_ov098_02189358;
+extern const Unk020a47a0 gMHoleColliderParams;
 
 extern Unk021894a8Fn gCurveBrokenFuncEntry;
 extern Unk021894a8Fn gCurveDefaultFuncEntry;
@@ -288,7 +288,7 @@ void func_ov098_02186448(UnkStruct_021894a8 *a, Unk021894a8A *b);
 void func_ov098_02187888(UnkStruct_02189604 *a, Unk021894a8A *b);
 void func_ov098_02187828(UnkStruct_02189604 *a, Unk021894a8A *b);
 void func_ov098_021877c0(UnkStruct_02189604 *a, Unk021894a8A *b);
-void func_ov098_02188a40(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCollider);
 extern Unk020ab18cA gStripBoundsRecord;
 
 extern Unk021894a8Fn data_ov098_02189460;

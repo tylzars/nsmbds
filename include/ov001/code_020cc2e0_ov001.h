@@ -19,7 +19,7 @@ public:
     /* 78 */ u16 mTimer;
     /* 7a */ u8 mState;
     /* 7b */ u8 mSelectedIndex;
-    /* 7c */ u8 mUnk_7c;
+    /* 7c */ u8 mSelectionOffTimer;
     /* 7d */ u8 mStateHoldTimer;
     /* 7e */ u8 mState5Timer;
     /* 7f */ u8 pad_7f;

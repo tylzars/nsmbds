@@ -46,8 +46,8 @@ _ZN18UnkStruct_0218960426RecordContactAndScoreChainEP12Unk021894a8A kind:functio
 _Z19func_ov098_021879e0v kind:function(arm,size=0xc0) addr:0x021879e0
 _ZN18UnkStruct_0218972cD1Ev kind:function(arm,size=0x128) addr:0x02187aa0 weak
 _ZN18UnkStruct_0218972cD0Ev kind:function(arm,size=0x130) addr:0x02187bc8 weak
-_Z19func_ov098_02187cf8v kind:function(arm,size=0x28) addr:0x02187cf8
-_ZN18UnkStruct_0218972c19func_ov098_02187d20Ei kind:function(arm,size=0x74) addr:0x02187d20
+_Z28LoadRopeEndNsbmdAndRopeNsbtxv kind:function(arm,size=0x28) addr:0x02187cf8
+_ZN18UnkStruct_0218972c23ComputeInnerPointOffsetEi kind:function(arm,size=0x74) addr:0x02187d20
 _ZN18UnkStruct_0218972c8func_v20Ev kind:function(arm,size=0x5b8) addr:0x02187d94
 _ZN18UnkStruct_0218972c7func_v9Ev kind:function(arm,size=0x13c) addr:0x0218834c
 _ZN18UnkStruct_0218972c8func_v12Ev kind:function(arm,size=0x4) addr:0x02188488
@@ -55,28 +55,28 @@ _ZN18UnkStruct_0218972c7func_v3Ev kind:function(arm,size=0x38) addr:0x0218848c
 _ZN18UnkStruct_0218972c8func_v15Ev kind:function(arm,size=0x50) addr:0x021884c4
 _ZN18UnkStruct_0218972c7func_v0Ev kind:function(arm,size=0x318) addr:0x02188514
 _Z19func_ov098_0218882cv kind:function(arm,size=0xf4) addr:0x0218882c
-_ZN18UnkStruct_02189884D1Ev kind:function(arm,size=0x8c) addr:0x02188920 weak
-_ZN18UnkStruct_02189884D0Ev kind:function(arm,size=0x94) addr:0x021889ac weak
-_Z19func_ov098_02188a40P18UnkStruct_020a4820S0_ kind:function(arm,size=0x3c) addr:0x02188a40
-_ZN18UnkStruct_021898847func_v3Ev kind:function(arm,size=0x24) addr:0x02188a7c
-_ZN18UnkStruct_021898847func_v9Ev kind:function(arm,size=0x70) addr:0x02188aa0
-_ZN18UnkStruct_021898848func_v20Ev kind:function(arm,size=0x3c) addr:0x02188b10
-_ZN18UnkStruct_021898847func_v0Ev kind:function(arm,size=0x13c) addr:0x02188b4c
-_ZN18UnkStruct_0218988419func_ov098_02188c88Ei kind:function(arm,size=0x13c) addr:0x02188c88
-_ZN18UnkStruct_0218988419func_ov098_02188dc4Ei kind:function(arm,size=0x148) addr:0x02188dc4
-_ZN18UnkStruct_0218988419func_ov098_02188f0cEi kind:function(arm,size=0x1cc) addr:0x02188f0c
-_ZN18UnkStruct_0218988419func_ov098_021890d8Ev kind:function(arm,size=0x78) addr:0x021890d8
-_ZN18UnkStruct_0218988419func_ov098_02189150Ev kind:function(arm,size=0x48) addr:0x02189150
-_ZN18UnkStruct_0218988418AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02189198
-_ZN18UnkStruct_0218988414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x021891cc
-_ZN18UnkStruct_021898848func_v15Ev kind:function(arm,size=0x38) addr:0x021892a0
-_Z19func_ov098_021892d8v kind:function(arm,size=0x24) addr:0x021892d8
-_Z19func_ov098_021892fcv kind:function(arm,size=0x48) addr:0x021892fc
+_ZN5MHoleD1Ev kind:function(arm,size=0x8c) addr:0x02188920 weak
+_ZN5MHoleD0Ev kind:function(arm,size=0x94) addr:0x021889ac weak
+_Z11FlagContactP18UnkStruct_020a4820S0_ kind:function(arm,size=0x3c) addr:0x02188a40
+_ZN5MHole7func_v3Ev kind:function(arm,size=0x24) addr:0x02188a7c
+_ZN5MHole7func_v9Ev kind:function(arm,size=0x70) addr:0x02188aa0
+_ZN5MHole8func_v20Ev kind:function(arm,size=0x3c) addr:0x02188b10
+_ZN5MHole7func_v0Ev kind:function(arm,size=0x13c) addr:0x02188b4c
+_ZN5MHole30AdvanceDecayFromPositiveOffsetEi kind:function(arm,size=0x13c) addr:0x02188c88
+_ZN5MHole30AdvanceDecayFromNegativeOffsetEi kind:function(arm,size=0x148) addr:0x02188dc4
+_ZN5MHole20AdvanceWaveOnContactEi kind:function(arm,size=0x1cc) addr:0x02188f0c
+_ZN5MHole24StartSoundOnZeroCrossingEv kind:function(arm,size=0x78) addr:0x021890d8
+_ZN5MHole18ComputeContactKindEv kind:function(arm,size=0x48) addr:0x02189150
+_ZN5MHole18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02189198
+_ZN5MHole14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x021891cc
+_ZN5MHole8func_v15Ev kind:function(arm,size=0x38) addr:0x021892a0
+_Z14LoadMHoleNsbmdv kind:function(arm,size=0x24) addr:0x021892d8
+_Z11CreateMHolev kind:function(arm,size=0x48) addr:0x021892fc
 gCurveBreakValues kind:data(any) addr:0x02189344
 gStripBreakValues kind:data(any) addr:0x02189348
 gStripTimerValues kind:data(any) addr:0x0218934c
 gStripSideOffsets kind:data(any) addr:0x02189350
-data_ov098_02189358 kind:data(any) addr:0x02189358
+gMHoleColliderParams kind:data(any) addr:0x02189358
 __sinit_ov098_02189374 kind:function(arm,size=0x68) addr:0x02189374
 __sinit_ov098_021893dc kind:function(arm,size=0x68) addr:0x021893dc
 .p__sinit_ov098_02189374 kind:data(word) addr:0x02189444
@@ -94,14 +94,14 @@ gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
 _ZTV18UnkStruct_02189604 kind:data(word[71]) addr:0x021895fc
 data_ov098_02189718 kind:data(any) addr:0x02189718 ambiguous
-data_ov098_02189838 kind:data(any) addr:0x02189838
-data_ov098_02189840 kind:data(any) addr:0x02189840
-data_ov098_02189848 kind:data(any) addr:0x02189848
+gAdvanceDecayFromPositiveOffsetFunc kind:data(any) addr:0x02189838
+gAdvanceDecayFromNegativeOffsetFunc kind:data(any) addr:0x02189840
+gAdvanceWaveOnContactFunc kind:data(any) addr:0x02189848
 data_ov098_02189850 kind:data(any) addr:0x02189850
 data_ov098_02189858 kind:data(any) addr:0x02189858
 data_ov098_02189860 kind:data(any) addr:0x02189860
 data_ov098_02189868 kind:data(any) addr:0x02189868
-data_ov098_02189870 kind:data(any) addr:0x02189870 ambiguous
+gMHoleRecord kind:data(any) addr:0x02189870 ambiguous
 gCurveBrokenFuncEntry kind:bss addr:0x021899a0
 gCurveDefaultFuncEntry kind:bss addr:0x021899a8
 gCurveInitialFuncEntry kind:bss addr:0x021899b0
@@ -109,4 +109,4 @@ gStripStruckFuncEntry kind:bss addr:0x021899b8
 gStripBrokenFuncEntry kind:bss addr:0x021899c0
 gStripDefaultFuncEntry kind:bss addr:0x021899c8
 _ZTV18UnkStruct_0218972c kind:data(word[69]) addr:0x02189724
-_ZTV18UnkStruct_02189884 kind:data(word[69]) addr:0x0218987c
+_ZTV5MHole kind:data(word[69]) addr:0x0218987c

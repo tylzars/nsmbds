@@ -149,7 +149,7 @@ extern u8 data_ov040_02146870[];
 extern u8 data_ov043_02148b08[];
 extern u8 data_ov080_0217d6e0[];
 extern u8 data_ov080_0217d968[];
-extern u8 data_ov015_02134728[];
+extern u8 gBossPackunRecord[];
 extern u8 data_ov108_0218aef0[];
 extern u8 data_ov054_02170130[];
 extern u8 data_ov035_02143c18[];
@@ -217,7 +217,7 @@ extern u8 data_ov096_02188040[];
 extern u8 data_ov097_02188a98[];
 extern u8 data_ov121_0218e0d0[];
 extern u8 data_ov088_021821a0[];
-extern u8 data_ov098_02189870[];
+extern u8 gMHoleRecord[];
 extern u8 data_ov097_02188970[];
 extern u8 data_ov090_02184c88[];
 extern u8 data_ov090_02184ed8[];
@@ -444,7 +444,7 @@ void *data_0203997c[385] = {
     data_ov081_0217b708, data_ov081_0217b884, data_ov081_0217b890, data_ov121_0218dfa8, data_ov121_0218e1f0,
     data_ov090_02185478, data_ov023_0213ed44, data_ov070_02177488, data_ov070_02177620, data_ov070_02177740,
     data_ov068_02179420, data_ov033_021446d0, data_ov046_02148548, data_ov028_021413d0, data_ov040_02146720,
-    data_ov040_02146870, data_ov043_02148b08, data_ov080_0217d6e0, data_ov080_0217d968, data_ov015_02134728,
+    data_ov040_02146870, data_ov043_02148b08, data_ov080_0217d6e0, data_ov080_0217d968, gBossPackunRecord,
     data_ov108_0218aef0, data_ov054_02170130, data_ov035_02143c18, data_ov042_021526cc, data_ov110_0218a800,
     data_ov117_0218dee0, data_ov077_0217c684, data_ov071_02179880, data_ov016_02133a88, data_ov017_02133bd0,
     data_ov101_021876d8, gFirstKindRecord,    gSecondKindRecord,   gThirdKindRecord,    data_ov123_0218f3e8,
@@ -458,7 +458,7 @@ void *data_0203997c[385] = {
     data_ov048_02148920, data_ov089_0217fba0, data_ov106_0218ad60, data_ov089_0217fa50, data_ov088_02182440,
     data_ov086_0217eb60, data_ov010_02126e2c, data_ov020_021332f4, data_ov020_02133414, data_ov100_021892d8,
     data_ov100_021893f8, data_ov100_02189518, data_ov012_02132364, data_ov096_02188040, data_ov097_02188a98,
-    data_ov121_0218e0d0, data_ov088_021821a0, data_ov098_02189870, data_ov097_02188970, data_ov090_02184c88,
+    data_ov121_0218e0d0, data_ov088_021821a0, gMHoleRecord,        data_ov097_02188970, data_ov090_02184c88,
     data_ov090_02184ed8, data_ov090_02185088, data_ov049_02147ff0, data_ov090_02185230, data_ov090_02185350,
     data_ov090_02184db8, data_ov107_0218a870, data_ov096_02187ee0, data_ov088_021822e0, data_ov118_02190034,
     data_ov116_0218efc0, data_ov060_021734e0, data_ov010_02127478, data_ov059_02174868, data_ov059_02174718,

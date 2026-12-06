@@ -331,9 +331,9 @@
   `(b << 16) | ((a << 24) | K)` (ScrollingQuadGrid::func_v9, UnkStruct_020c2740::DrawVertexGrid,
   UnkStruct_020c3ab0::func_ov129_020c3d84).
 - A sum of a global and a shifted difference compared with a member, its three loads in rotated registers -> the shifted
-  difference first (`((m - k) << 12) + g`; UnkStruct_0213473c::func_ov015_02131dbc).
+  difference first (`((m - k) << 12) + g`; BossPackun::AdvanceChaseThenLeap).
 - A sum of two members compared with a third, its loads in r2, r1, r0 where they come out rotated -> a local for the sum
-  (UnkStruct_0213473c::func_ov015_02131dbc).
+  (BossPackun::AdvanceChaseThenLeap).
 - All components loaded and stored before the sums -> assign the vector, then add each component (func_ov000_020ac7bc).
 - The second sum's square and difference made among the first sum's products -> both in locals before the first store
   (Particle::AdvanceBetweenPoints).
@@ -638,7 +638,7 @@
   nested ifs (func_ov010_02106c04).
 - A member loaded once for two compares and again for its own update, both branches of the first `if` going to the
   second compare -> `if (m == 0 && b) ... else if (m != 0) m--`, not a nested `if`
-  (UnkStruct_0213473c::func_ov015_02131dbc).
+  (BossPackun::AdvanceChaseThenLeap).
 - One compare whose predicated stores and moves stand on both sides of a store of the compared value -> a single `if`
   after that store, the value and the result changed inside it (UnkStruct_020a1d3c::func_ov054_0215e46c,
   UnkStruct_020a1d3c::func_ov052_02152cbc).

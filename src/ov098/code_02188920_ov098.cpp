@@ -15,168 +15,168 @@
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_0201325c *func_ov098_021892fc(void) {
-    return new UnkStruct_02189884();
+UnkStruct_0201325c *CreateMHole(void) {
+    return new MHole();
 }
 
-BOOL func_ov098_021892d8(void) {
+BOOL LoadMHoleNsbmd(void) {
     func_02009c64(0x58a, 0);
     return TRUE;
 }
 
-s32 UnkStruct_02189884::func_v15() {
-    return mUnk_3fc.func_02019948(func_02009cb4(0x58a), 0, 0) != 0;
+s32 MHole::func_v15() {
+    return mModel.func_02019948(func_02009cb4(0x58a), 0, 0) != 0;
 }
 
-BOOL UnkStruct_02189884::SetCurrentFunc(Unk02189884Fn newFunc, s32 b) {
+BOOL MHole::SetCurrentFunc(Unk02189884Fn newFunc, s32 handlerArg) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(handlerArg);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(handlerArg);
     }
     return TRUE;
 }
 
-void UnkStruct_02189884::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void MHole::AdvanceCurrentFunc(s32 handlerArg) {
+    (this->*mCurrentFunc)(handlerArg);
 }
 
-s32 UnkStruct_02189884::func_ov098_02189150() {
-    Unk0201b0e8B *v1 = mUnk_48c.mUnk_10;
-    s32 v2 = 0;
-    while (v1 != 0) {
-        Unk021894a8A *v3 = (Unk021894a8A *) v1->mUnk_04;
-        if (v3->mUnk_11c == 1) {
-            if ((v3->mUnk_778 & 0x800000) != 0) {
+s32 MHole::ComputeContactKind() {
+    Unk0201b0e8B *contactNode = mBounds.mUnk_10;
+    s32 result = 0;
+    while (contactNode != 0) {
+        Unk021894a8A *touching = (Unk021894a8A *) contactNode->mUnk_04;
+        if (touching->mUnk_11c == 1) {
+            if ((touching->mUnk_778 & 0x800000) != 0) {
                 return 2;
             }
-            v2 = 1;
+            result = 1;
         }
-        v1 = v1->mUnk_0c;
+        contactNode = contactNode->mUnk_0c;
     }
-    return v2;
+    return result;
 }
 
-void UnkStruct_02189884::func_ov098_021890d8() {
-    s32 v1 = mUnk_9c.mUnk_04 - 0xc000;
-    s32 v2 = mUnk_504 - 0xc000;
-    s32 v3;
-    s32 v4;
-    if ((s16) v2 > (s16) v1) {
-        v3 = (s16) v1;
-        v4 = (s16) v2;
+void MHole::StartSoundOnZeroCrossing() {
+    s32 currentOffset = mUnk_9c.mUnk_04 - 0xc000;
+    s32 prevOffset = mPrevPitch - 0xc000;
+    s32 lowOffset;
+    s32 highOffset;
+    if ((s16) prevOffset > (s16) currentOffset) {
+        lowOffset = (s16) currentOffset;
+        highOffset = (s16) prevOffset;
     } else {
-        v3 = (s16) v2;
-        v4 = (s16) v1;
+        lowOffset = (s16) prevOffset;
+        highOffset = (s16) currentOffset;
     }
-    if (v3 >= 0 || v4 < 0) {
-        if (v3 > 0) {
+    if (lowOffset >= 0 || highOffset < 0) {
+        if (lowOffset > 0) {
             return;
         }
-        if (v4 <= 0) {
+        if (highOffset <= 0) {
             return;
         }
     }
     func_02012398(0xae, &mUnk_5c);
 }
 
-BOOL UnkStruct_02189884::func_ov098_02188f0c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_48c.func_0201c080();
-        mUnk_4fc = 0;
-        mUnk_500 = 0;
-        mUnk_50a = 0;
-    } else if (v1 == -1) {
-        mUnk_48c.func_0201c01c();
+BOOL MHole::AdvanceWaveOnContact(s32 a) {
+    s8 stepCopy = mCurrentFuncStep;
+    if (stepCopy == 0) {
+        mCurrentFuncStep = stepCopy + 1;
+        mBounds.func_0201c080();
+        mPitchOffset = 0;
+        mWaveAngle = 0;
+        mWasKindOneContact = 0;
+    } else if (stepCopy == -1) {
+        mBounds.func_0201c01c();
     } else {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
             if (mTimer == 0) {
-                mUnk_4fc = 0;
+                mPitchOffset = 0;
             } else {
-                u32 v2 = mUnk_502;
-                s32 v3 = v2 - ((v2 >> 3) + 16);
-                if (v3 < 0) {
-                    v3 = 0;
+                u32 amplitude = mWaveAmplitude;
+                s32 newAmplitude = amplitude - ((amplitude >> 3) + 16);
+                if (newAmplitude < 0) {
+                    newAmplitude = 0;
                 }
-                mUnk_502 = v3;
-                u16 v4 = mUnk_500 + 0x1000;
-                mUnk_500 = v4;
-                mUnk_4fc = MUL_FIXED12_ROUNDED(v3, data_02080304[(v4 >> 4) << 1]);
+                mWaveAmplitude = newAmplitude;
+                u16 waveAngle = mWaveAngle + 0x1000;
+                mWaveAngle = waveAngle;
+                mPitchOffset = MUL_FIXED12_ROUNDED(newAmplitude, data_02080304[(waveAngle >> 4) << 1]);
             }
         }
-        mUnk_9c.mUnk_04 = mUnk_4fc + 0xc000;
-        if (mUnk_507 != 0) {
-            SetCurrentFunc(data_ov098_02189838, 0);
+        mUnk_9c.mUnk_04 = mPitchOffset + 0xc000;
+        if (mHasPositiveContact != 0) {
+            SetCurrentFunc(gAdvanceDecayFromPositiveOffsetFunc, 0);
         } else {
-            switch (func_ov098_02189150()) {
+            switch (ComputeContactKind()) {
                 case 1:
-                    if (mUnk_50a == 0 && mTimer == 0) {
+                    if (mWasKindOneContact == 0 && mTimer == 0) {
                         mTimer = 0x10;
-                        mUnk_500 = 0;
-                        mUnk_502 = 0x3000;
-                        mUnk_4fc = 0;
+                        mWaveAngle = 0;
+                        mWaveAmplitude = 0x3000;
+                        mPitchOffset = 0;
                         func_02012398(0xad, &mUnk_5c);
                     }
-                    mUnk_50a = 1;
+                    mWasKindOneContact = 1;
                     break;
                 case 2:
                     SetCurrentFunc(data_ov098_02189868, 0);
                     break;
                 default:
-                    mUnk_50a = 0;
+                    mWasKindOneContact = 0;
                     break;
             }
         }
-        mUnk_48c.func_v2();
+        mBounds.func_v2();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02189884::func_ov098_02188dc4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4fc = (mUnk_4fc & 0xffff) - 0x70000;
-        mUnk_504 = mUnk_9c.mUnk_04;
+BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
+    s8 stepCopy = mCurrentFuncStep;
+    if (stepCopy == 0) {
+        mCurrentFuncStep = stepCopy + 1;
+        mPitchOffset = (mPitchOffset & 0xffff) - 0x70000;
+        mPrevPitch = mUnk_9c.mUnk_04;
         mTimer = 0x10;
-    } else if (v1 != -1) {
-        s32 v2 = mUnk_4fc;
-        s32 v3 = (v2 >> 6) - 0x400;
-        if (v3 < -0x1000) {
-            v3 = -0x1000;
+    } else if (stepCopy != -1) {
+        s32 pitchOffset = mPitchOffset;
+        s32 decay = (pitchOffset >> 6) - 0x400;
+        if (decay < -0x1000) {
+            decay = -0x1000;
         }
-        v2 = v2 - v3;
-        if (v2 > 0) {
-            v2 = 0;
+        pitchOffset = pitchOffset - decay;
+        if (pitchOffset > 0) {
+            pitchOffset = 0;
         }
-        mUnk_4fc = v2;
-        mUnk_9c.mUnk_04 = v2 + 0xc000;
-        func_ov098_021890d8();
-        mUnk_504 = mUnk_9c.mUnk_04;
-        if (v2 != 0) {
-            u8 v4 = 0;
-            u8 v5 = 0;
+        mPitchOffset = pitchOffset;
+        mUnk_9c.mUnk_04 = pitchOffset + 0xc000;
+        StartSoundOnZeroCrossing();
+        mPrevPitch = mUnk_9c.mUnk_04;
+        if (pitchOffset != 0) {
+            u8 hasPositiveContact = 0;
+            u8 hasFlaggedContact = 0;
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
             } else {
-                v4 = mUnk_507;
-                v5 = mUnk_508;
+                hasPositiveContact = mHasPositiveContact;
+                hasFlaggedContact = mHasFlaggedContact;
             }
-            if (v4 != 0) {
+            if (hasPositiveContact != 0) {
                 SetCurrentFunc(data_ov098_02189860, 0);
-            } else if (v5 != 0) {
+            } else if (hasFlaggedContact != 0) {
                 mTimer = 0x10;
-                mUnk_4fc = (v2 & 0xffff) - 0x70000;
+                mPitchOffset = (pitchOffset & 0xffff) - 0x70000;
             }
         } else {
-            mUnk_502 = 0x3000;
+            mWaveAmplitude = 0x3000;
             mTimer = 0x10;
             SetCurrentFunc(data_ov098_02189858, 0);
         }
@@ -184,52 +184,52 @@ BOOL UnkStruct_02189884::func_ov098_02188dc4(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02189884::func_ov098_02188c88(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4fc = (mUnk_4fc & 0xffff) + 0x20000;
-        mUnk_504 = mUnk_9c.mUnk_04;
+BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
+    s8 stepCopy = mCurrentFuncStep;
+    if (stepCopy == 0) {
+        mCurrentFuncStep = stepCopy + 1;
+        mPitchOffset = (mPitchOffset & 0xffff) + 0x20000;
+        mPrevPitch = mUnk_9c.mUnk_04;
         mTimer = 0x10;
-    } else if (v1 != -1) {
-        s32 v2 = mUnk_4fc;
-        s32 v3 = (v2 >> 6) + 0x400;
-        if (v3 > 0xa00) {
-            v3 = 0xa00;
+    } else if (stepCopy != -1) {
+        s32 pitchOffset = mPitchOffset;
+        s32 decay = (pitchOffset >> 6) + 0x400;
+        if (decay > 0xa00) {
+            decay = 0xa00;
         }
-        v2 = v2 - v3;
-        if (v2 < 0) {
-            v2 = 0;
+        pitchOffset = pitchOffset - decay;
+        if (pitchOffset < 0) {
+            pitchOffset = 0;
         }
-        mUnk_4fc = v2;
-        mUnk_9c.mUnk_04 = v2 + 0xc000;
-        func_ov098_021890d8();
-        mUnk_504 = mUnk_9c.mUnk_04;
-        if (v2 != 0) {
-            u8 v4 = 0;
-            u8 v5 = 0;
+        mPitchOffset = pitchOffset;
+        mUnk_9c.mUnk_04 = pitchOffset + 0xc000;
+        StartSoundOnZeroCrossing();
+        mPrevPitch = mUnk_9c.mUnk_04;
+        if (pitchOffset != 0) {
+            u8 hasPositiveContact = 0;
+            u8 hasFlaggedContact = 0;
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
             } else {
-                v5 = mUnk_508;
-                v4 = mUnk_507;
+                hasFlaggedContact = mHasFlaggedContact;
+                hasPositiveContact = mHasPositiveContact;
             }
-            if (v5 != 0) {
-                SetCurrentFunc(data_ov098_02189840, 0);
-            } else if (v4 != 0) {
+            if (hasFlaggedContact != 0) {
+                SetCurrentFunc(gAdvanceDecayFromNegativeOffsetFunc, 0);
+            } else if (hasPositiveContact != 0) {
                 mTimer = 0x10;
-                mUnk_4fc = (v2 & 0xffff) + 0x20000;
+                mPitchOffset = (pitchOffset & 0xffff) + 0x20000;
             }
         } else {
-            mUnk_502 = 0x3000;
+            mWaveAmplitude = 0x3000;
             mTimer = 0x10;
-            SetCurrentFunc(data_ov098_02189848, 0);
+            SetCurrentFunc(gAdvanceWaveOnContactFunc, 0);
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_02189884::func_v0() {
+s32 MHole::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -244,59 +244,59 @@ s32 UnkStruct_02189884::func_v0() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_9c.mUnk_04 = -0x4000;
-    mUnk_48c.func_0201bd60(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
-    mUnk_120.func_ov000_020a47a0(this, &data_ov098_02189358, 0);
+    mBounds.func_0201bd60(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
+    mUnk_120.func_ov000_020a47a0(this, &gMHoleColliderParams, 0);
     mUnk_120.func_ov000_020a46bc();
-    mUnk_4fc = 0;
-    mUnk_500 = 0;
-    mUnk_502 = 0;
-    mUnk_507 = 0;
-    mUnk_508 = 0;
+    mPitchOffset = 0;
+    mWaveAngle = 0;
+    mWaveAmplitude = 0;
+    mHasPositiveContact = 0;
+    mHasFlaggedContact = 0;
     mTimer = 0;
-    mUnk_50a = 0;
+    mWasKindOneContact = 0;
     mUnk_bc = 0;
     mCurrentFunc = 0;
     SetCurrentFunc(data_ov098_02189850, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_02189884::func_v20() {
+BOOL MHole::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_507 = 0;
-    mUnk_508 = 0;
+    mHasPositiveContact = 0;
+    mHasFlaggedContact = 0;
     return TRUE;
 }
 
-s32 UnkStruct_02189884::func_v9() {
+s32 MHole::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04);
-    mUnk_3fc.mUnk_60 = data_0208b6e8;
-    mUnk_3fc.func_v3(&mScale);
+    mModel.mUnk_60 = data_0208b6e8;
+    mModel.func_v3(&mScale);
     return TRUE;
 }
 
-s32 UnkStruct_02189884::func_v3() {
-    mUnk_48c.func_0201c01c();
+s32 MHole::func_v3() {
+    mBounds.func_0201c01c();
     return TRUE;
 }
 
-void func_ov098_02188a40(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_02189884 *v2 = (UnkStruct_02189884 *) a->mUnk_04;
-    Unk021894a8A *v1 = (Unk021894a8A *) b->mUnk_04;
-    if (v1->mUnk_11c != 1) {
+void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCollider) {
+    MHole *owner = (MHole *) ownerCollider->mUnk_04;
+    Unk021894a8A *touching = (Unk021894a8A *) otherCollider->mUnk_04;
+    if (touching->mUnk_11c != 1) {
         return;
     }
-    if ((v1->mUnk_778 & 0x800000) != 0) {
-        v2->mUnk_508 = 1;
+    if ((touching->mUnk_778 & 0x800000) != 0) {
+        owner->mHasFlaggedContact = 1;
         return;
     }
-    if (v1->mUnk_d4 > 0) {
-        v2->mUnk_507 = 1;
+    if (touching->mUnk_d4 > 0) {
+        owner->mHasPositiveContact = 1;
     }
 }
 
-const Unk020a47a0 data_ov098_02189358 = {0, -0x3000, 0x10000, 0x6000, 4, 0, 3, 0, 0, func_ov098_02188a40};
-Unk0204c9a4W data_ov098_02189870 = {{func_ov098_021892fc, 0xbb, 0xe9}, func_ov098_021892d8};
+const Unk020a47a0 gMHoleColliderParams = {0, -0x3000, 0x10000, 0x6000, 4, 0, 3, 0, 0, FlagContact};
+Unk0204c9a4W gMHoleRecord = {{CreateMHole, 0xbb, 0xe9}, LoadMHoleNsbmd};

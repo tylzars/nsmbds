@@ -11,7 +11,7 @@ class UnkStruct_02003090;
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
 
-extern u8 data_ov001_020cebc4;
+extern u8 gSecondStartupThreadDone;
 extern s32 data_02039678;
 struct Unk0203967c {
     UnkStruct_020031f0 *(*mUnk_00)(void);

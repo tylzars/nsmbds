@@ -8,9 +8,9 @@
 #include "code_02060d78.h"
 
 s32 UnkStruct_020ceb64::func_v6() {
-    if (data_ov001_020cebc4 == 0) {
-        data_ov001_020cebc4 = func_02004c30();
-        if (data_ov001_020cebc4 == 0) {
+    if (gSecondStartupThreadDone == 0) {
+        gSecondStartupThreadDone = func_02004c30();
+        if (gSecondStartupThreadDone == 0) {
             return 1;
         }
         func_02018ac0();

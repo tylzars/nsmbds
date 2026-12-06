@@ -9,31 +9,31 @@ UnkStruct_020ccf0c::UnkStruct_020ccf0c() {
 void UnkStruct_020ccf0c::func_ov001_020cd094() {}
 
 s32 UnkStruct_020ccf0c::func_ov001_020cd084(s32 a, s32 b) {
-    mUnk_04 = 1;
+    mState = 1;
     return 1;
 }
 
 s32 UnkStruct_020ccf0c::func_ov001_020cd074() {
-    mUnk_04 = 2;
+    mState = 2;
     return 1;
 }
 
 s32 UnkStruct_020ccf0c::func_ov001_020cd060() {
-    if (mUnk_04 == 1) {
+    if (mState == 1) {
         return 1;
     }
     return 0;
 }
 
 s32 UnkStruct_020ccf0c::func_ov001_020cd04c() {
-    if (mUnk_04 == 2) {
+    if (mState == 2) {
         return 1;
     }
     return 0;
 }
 
 s32 UnkStruct_020ccf0c::func_ov001_020cd038() {
-    if (mUnk_04 != 1) {
+    if (mState != 1) {
         return 1;
     }
     return 0;
@@ -43,7 +43,7 @@ void UnkStruct_020ccf0c::func_ov001_020cd034() {}
 
 void UnkStruct_020ccf0c::func_ov001_020cd030() {}
 
-u8 data_ov001_020cebc4;
+u8 gSecondStartupThreadDone;
 
 Unk0204c9a4V data_ov001_020ceb24 = {func_ov001_020ccffc, 0x146, 0x146};
 

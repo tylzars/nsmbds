@@ -222,7 +222,7 @@ void func_02004e20(void) {
 
 void func_02004dfc(u32 a) {
     func_02009510((u32) SDK_OVERLAY_OV001_ID);
-    func_ov001_020cceb4();
+    InitFileIdRangeFromBuildtime();
     func_020094b8((u32) SDK_OVERLAY_OV001_ID);
 }
 

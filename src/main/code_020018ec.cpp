@@ -78,6 +78,6 @@ s32 UnkStruct_020ceb64::func_v0() {
     func_02006674(1);
     data_0208b658.mUnk_0c = 0;
     func_02024ad0(&mUnk_70);
-    data_ov001_020cebc4 = func_02004cb8((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
+    gSecondStartupThreadDone = func_02004cb8((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
     return TRUE;
 }

@@ -17,7 +17,7 @@ public:
     virtual void func_ov001_020cd034();
     virtual void func_ov001_020cd030();
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mState;
 };
 
 class UnkStruct_020ceb64 : public UnkStruct_0203d2d0 {
@@ -36,4 +36,4 @@ public:
     /* 70 */ UnkStruct_020ccf0c mUnk_70;
 };
 
-extern u8 data_ov001_020cebc0;
+extern u8 gStartupThreadDone;

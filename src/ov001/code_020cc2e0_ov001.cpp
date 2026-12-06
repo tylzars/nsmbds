@@ -24,17 +24,17 @@
 #include "code_02061ac4.h"
 #include "code_02067258.h"
 
-u8 data_ov001_020cebc0;
+u8 gStartupThreadDone;
 
 Unk0204c9a4V data_ov001_020cd0e0 = {func_ov001_020cce88, 0, 7};
 
-void func_ov001_020cceb4(void) {
+void InitFileIdRangeFromBuildtime(void) {
     func_02009410(0x7a5);
-    u16 a = func_0200936c((u32) "/BUILDTIME");
-    u32 b = a - 1;
-    func_020093f8(1, a);
+    u16 buildtimeFileId = func_0200936c((u32) "/BUILDTIME");
+    u32 fileIdOffset = buildtimeFileId - 1;
+    func_020093f8(1, buildtimeFileId);
     for (u32 i = 0; i < 0x7a5; i++) {
-        func_020093f8(i, (u16) (i + b));
+        func_020093f8(i, (u16) (i + fileIdOffset));
     }
 }
 
@@ -93,14 +93,14 @@ s32 UnkStruct_020cd0f0::func_v0() {
         mTimer = 0;
     }
     mState = 0;
-    mUnk_7c = 0;
+    mSelectionOffTimer = 0;
     mStateHoldTimer = 0;
     func_02006674(1);
     if (func_0200563c() == 0) {
         func_02011c34(-1);
         func_02012398(0xe8, 0);
     }
-    data_ov001_020cebc0 = func_02004cb8((void (*)(u32)) func_02004d90, 0, 0xf, 0, 0x1000);
+    gStartupThreadDone = func_02004cb8((void (*)(u32)) func_02004d90, 0, 0xf, 0, 0x1000);
     if (func_0200563c() == 0) {
         data_02088f48.mUnk_00.mUnk_5ac[0] = 0x1000;
         data_02088f48.mUnk_00.mUnk_5ac[1] = 0x1000;
@@ -128,17 +128,17 @@ s32 UnkStruct_020cd0f0::func_v6() {
     timerStep = data_0203996c;
     pressedBits = data_02087650[data_02087634].mPressedBits;
     func_02043398(&mTimer);
-    if (data_ov001_020cebc0 == 0) {
-        data_ov001_020cebc0 = func_02004c30();
-        if (data_ov001_020cebc0 == 0) {
+    if (gStartupThreadDone == 0) {
+        gStartupThreadDone = func_02004c30();
+        if (gStartupThreadDone == 0) {
             return 1;
         }
         func_02018ac0();
     }
     if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
-        if (mUnk_7c != 0) {
-            mUnk_7c -= timerStep;
-            if (mUnk_7c == 0) {
+        if (mSelectionOffTimer != 0) {
+            mSelectionOffTimer -= timerStep;
+            if (mSelectionOffTimer == 0) {
                 RefreshSelectionTiles();
             }
         }
@@ -176,8 +176,8 @@ s32 UnkStruct_020cd0f0::func_v6() {
                 break;
             case 1:
             case 3: {
-                s32 c = func_ov001_020cc580_inline(data_0208b4c4);
-                if (c == 0 && (pressedBits & 0x39) == 0) {
+                s32 isTouchActive = func_ov001_020cc580_inline(data_0208b4c4);
+                if (isTouchActive == 0 && (pressedBits & 0x39) == 0) {
                     break;
                 }
                 if ((func_ov001_020cc580_inline(data_0208b4c4) &&
@@ -185,7 +185,7 @@ s32 UnkStruct_020cd0f0::func_v6() {
                      (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) ||
                     (pressedBits & 0x20) != 0) {
                     if (mSelectedIndex == 0) {
-                        mUnk_7c = 16;
+                        mSelectionOffTimer = 16;
                     }
                     mSelectedIndex = 0;
                     RefreshSelectionTiles();
@@ -204,7 +204,7 @@ s32 UnkStruct_020cd0f0::func_v6() {
                             (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) ||
                            (pressedBits & 0x10) != 0) {
                     if (mSelectedIndex == 1) {
-                        mUnk_7c = 16;
+                        mSelectionOffTimer = 16;
                     }
                     mSelectedIndex = 1;
                     RefreshSelectionTiles();
@@ -215,7 +215,7 @@ s32 UnkStruct_020cd0f0::func_v6() {
                         mState = 6;
                     }
                 } else if ((pressedBits & 9) != 0) {
-                    mUnk_7c = 16;
+                    mSelectionOffTimer = 16;
                     mStateHoldTimer = 32;
                     RefreshSelectionTiles();
                     func_02012398(0xe5, 0);
@@ -237,8 +237,8 @@ s32 UnkStruct_020cd0f0::func_v6() {
                 mState = 3;
                 break;
             case 4: {
-                u16 d = reg_G2S_DB_BG1CNT;
-                reg_G2S_DB_BG1CNT = (d & 0x43) | 0x218;
+                u16 backgroundControl = reg_G2S_DB_BG1CNT;
+                reg_G2S_DB_BG1CNT = (backgroundControl & 0x43) | 0x218;
                 mState5Timer = 120;
                 mState = 5;
                 break;
@@ -247,20 +247,20 @@ s32 UnkStruct_020cd0f0::func_v6() {
                 if (mState5Timer != 0) {
                     mState5Timer -= timerStep;
                     if (mState5Timer != 60 && mState5Timer == 0) {
-                        u32 e = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-                        e &= ~3;
-                        e |= 4;
-                        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (e << 8);
+                        u32 layerBits = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+                        layerBits &= ~3;
+                        layerBits |= 4;
+                        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (layerBits << 8);
                         mTimer = 60;
                         mState = 7;
                     }
                 }
                 break;
             case 6: {
-                u32 e = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-                e &= ~3;
-                e |= 4;
-                reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (e << 8);
+                u32 layerBitsAgain = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+                layerBitsAgain &= ~3;
+                layerBitsAgain |= 4;
+                reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (layerBitsAgain << 8);
                 mTimer = 60;
                 mState = 0;
                 break;
@@ -287,15 +287,15 @@ s32 UnkStruct_020cd0f0::func_v6() {
 void UnkStruct_020cd0f0::RefreshSelectionTiles() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        u16 a = (i == mSelectedIndex && mUnk_7c == 0) ? (0x2000) : (0x1000);
-        u16 *p = (u16 *) ((u8 *) G2S_GetBG1ScrPtr() + 0x4c0) + i * 16;
+        u16 paletteBits = (i == mSelectedIndex && mSelectionOffTimer == 0) ? (0x2000) : (0x1000);
+        u16 *rowPtr = (u16 *) ((u8 *) G2S_GetBG1ScrPtr() + 0x4c0) + i * 16;
         s32 j;
         for (j = 0; j < 16; j++) {
-            p[j] = a + (p[j] & 0x3ff);
-            u16 *q = p + (u32) j;
-            q[0x20] = a + (q[0x20] & 0x3ff);
-            q[0x40] = a + (q[0x40] & 0x3ff);
-            q[0x60] = a + (q[0x60] & 0x3ff);
+            rowPtr[j] = paletteBits + (rowPtr[j] & 0x3ff);
+            u16 *entryPtr = rowPtr + (u32) j;
+            entryPtr[0x20] = paletteBits + (entryPtr[0x20] & 0x3ff);
+            entryPtr[0x40] = paletteBits + (entryPtr[0x40] & 0x3ff);
+            entryPtr[0x60] = paletteBits + (entryPtr[0x60] & 0x3ff);
         }
     }
 }
@@ -306,45 +306,45 @@ void UnkStruct_020cd0f0::RefreshResultMasks() {
         mResultMasks[i] = 0;
     }
     for (i = 0; i < 3; i++) {
-        s32 a = func_02012f64(i, &data_02088bdc);
-        if (a == 0) {
+        s32 slotResult = func_02012f64(i, &data_02088bdc);
+        if (slotResult == 0) {
             mResultMasks[0] |= 0x100 << i;
-        } else if (a == 3) {
+        } else if (slotResult == 3) {
             if (func_02012ee0(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) == 0) {
                 mResultMasks[3] |= 0x100 << i;
             } else {
                 mResultMasks[0] |= 0x100 << i;
             }
-        } else if (a == 2) {
+        } else if (slotResult == 2) {
             mResultMasks[2] |= 0x100 << i;
         } else {
             mResultMasks[1] |= 0x100 << i;
         }
     }
-    s32 b = func_020128c4(&data_02088bdc.mUnk_248);
-    if (b == 0) {
+    s32 firstExtraResult = func_020128c4(&data_02088bdc.mUnk_248);
+    if (firstExtraResult == 0) {
         mResultMasks[0] |= 0x800;
-    } else if (b == 3) {
+    } else if (firstExtraResult == 3) {
         if (func_020128fc() == 0) {
             mResultMasks[3] |= 0x800;
         } else {
             mResultMasks[0] |= 0x800;
         }
-    } else if (b == 2) {
+    } else if (firstExtraResult == 2) {
         mResultMasks[2] |= 0x800;
     } else {
         mResultMasks[1] |= 0x800;
     }
-    s32 c = func_02013050(&data_02088bdc.mUnk_33c);
-    if (c == 0) {
+    s32 secondExtraResult = func_02013050(&data_02088bdc.mUnk_33c);
+    if (secondExtraResult == 0) {
         mResultMasks[0] |= 0x1000;
-    } else if (c == 3) {
+    } else if (secondExtraResult == 3) {
         if (func_02013090() == 0) {
             mResultMasks[3] |= 0x1000;
         } else {
             mResultMasks[0] |= 0x1000;
         }
-    } else if (c == 2) {
+    } else if (secondExtraResult == 2) {
         mResultMasks[2] |= 0x1000;
     } else {
         mResultMasks[1] |= 0x1000;

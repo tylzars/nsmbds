@@ -15,7 +15,7 @@ extern s32 (*data_02039820)(void);
 extern s32 (*data_02039824)(void);
 
 extern "C" {
-void func_ov001_020cceb4(void);
+void InitFileIdRangeFromBuildtime(void);
 s32 PM_GetLCDPower(void);
 s32 PM_SetLCDPower(u32 a);
 }

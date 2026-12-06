@@ -5,7 +5,7 @@
 
 UnkStruct_0201325c *func_ov001_020ccffc(void);
 UnkStruct_0201325c *func_ov001_020cce88(void);
-void func_ov001_020cceb4(void);
+void InitFileIdRangeFromBuildtime(void);
 
 extern u8 gMainBg0CharData[];
 extern u16 gMainBgPalette[];

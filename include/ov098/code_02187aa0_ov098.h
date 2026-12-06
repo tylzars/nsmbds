@@ -6,7 +6,7 @@ class UnkStruct_0201325c;
 
 #pragma once
 
-BOOL func_ov098_02187cf8(void);
+BOOL LoadRopeEndNsbmdAndRopeNsbtx(void);
 
 struct Unk02188514A {
     u32 pad_00 : 24;
