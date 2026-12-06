@@ -127,7 +127,8 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
         v9 = 0;
         v10 = v1->mUnk_00 & 0x30000000;
     }
-    func_ov130_02126780_inline(v4, v5, v6, f, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, e, v9);
+    func_ov130_02126780_inline(v4, v5, v6, f, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, e,
+                               v9);
     *v2 += 1;
 }
 
@@ -242,7 +243,8 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
         v9 = 0;
         v10 = v1->mUnk_00 & 0x30000000;
     }
-    func_ov130_02126780_inline(v4, v5, v6, f, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, e, v9);
+    func_ov130_02126780_inline(v4, v5, v6, f, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, e,
+                               v9);
     *v2 += 1;
     return v4;
 }

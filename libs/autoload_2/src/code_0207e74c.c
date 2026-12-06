@@ -32,30 +32,30 @@ u32 func_0207ed64(Unk0207e614 *a, Unk0207e614F *b) {
     op = func_0207fac4(&t);
     for (;;) {
         switch (op) {
-        case 13:
-            goto L;
-        case 1:
-        case 14:
-        default:
-            CTRDG_EraseAgbFlashChip();
-            goto L;
-        case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 12:
-        case 15:
-        case 16:
-        case 17:
-        case 18:
-            break;
+            case 13:
+                goto L;
+            case 1:
+            case 14:
+            default:
+                CTRDG_EraseAgbFlashChip();
+                goto L;
+            case 0:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+                break;
         }
         op = func_0207f730(&t);
     }
@@ -79,7 +79,7 @@ s32 func_0207ece0(u32 a, u32 *b) {
     p = (u8 *) b[3];
     for (i = 0; i < b[0]; i++, p += 4) {
         s[0] = p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24;
-        if (func_0207fcd4((const u8 *)a, (const u8 *)s[0], &s[1]) != 0) {
+        if (func_0207fcd4((const u8 *) a, (const u8 *) s[0], &s[1]) != 0) {
             return 1;
         }
     }

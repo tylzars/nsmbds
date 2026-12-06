@@ -1,11 +1,11 @@
 #include "code_0205a390.h"
 
 static inline Unk0205a390E *func_0205a390_inline1(Unk0205a390 *a) {
-    return (Unk0205a390E *)((u8 *)a + a->mUnk_06);
+    return (Unk0205a390E *) ((u8 *) a + a->mUnk_06);
 }
 static inline Unk0205a390K *func_0205a390_inline2(Unk0205a390 *a, u32 i) {
     Unk0205a390E *e = func_0205a390_inline1(a);
-    return (Unk0205a390K *)((u8 *)e + e->mUnk_02) + i;
+    return (Unk0205a390K *) ((u8 *) e + e->mUnk_02) + i;
 }
 static inline u32 func_0205a390_inline3(const Unk0205a390 *a) {
     return a->mUnk_01;
@@ -49,12 +49,12 @@ s32 NNS_G3dGetResDictIdxByName(Unk0205a390 *dict, const Unk0205a390K *name) {
 }
 
 static inline void *func_0205a390_inline4(const Unk0205a390 *a, u32 i) {
-    Unk0205a390E *e = (Unk0205a390E *)((u8 *)a + a->mUnk_06);
-    return (u8 *)e + 4 + e->mUnk_00 * i;
+    Unk0205a390E *e = (Unk0205a390E *) ((u8 *) a + a->mUnk_06);
+    return (u8 *) e + 4 + e->mUnk_00 * i;
 }
 static inline void *func_0205a390_inline5(Unk0205a390 *a, u32 i) {
-    Unk0205a390E *e = (Unk0205a390E *)((u8 *)a + a->mUnk_06);
-    return (u8 *)e + 4 + e->mUnk_00 * i;
+    Unk0205a390E *e = (Unk0205a390E *) ((u8 *) a + a->mUnk_06);
+    return (u8 *) e + 4 + e->mUnk_00 * i;
 }
 void *NNS_G3dGetResDataByName(Unk0205a390 *dict, Unk0205a390K *name) {
     if (func_0205a390_inline3(dict) < 16) {

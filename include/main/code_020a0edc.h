@@ -12,10 +12,8 @@ struct Unk020391f8A {
 
 class UnkStruct_020391f8 : public Unk020391f8A {
 public:
-    UnkStruct_020391f8() {
-    }
-    virtual ~UnkStruct_020391f8() {
-    }
+    UnkStruct_020391f8() {}
+    virtual ~UnkStruct_020391f8() {}
 };
 
 class UnkStruct_020a0edc : public UnkStruct_0203bce0 {

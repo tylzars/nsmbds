@@ -43,7 +43,8 @@ void SPLManager_Update(Unk0204f4e0M *mgr) {
                     SPLEmitter_Update((Unk0204ff64M *) mgr, (Unk0204ff64N *) n);
                 }
             }
-            if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) || n->mUnk_24_a != 0) {
+            if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) ||
+                n->mUnk_24_a != 0) {
                 if (n->mUnk_0c == 0 && n->mUnk_18 == 0) {
                     SPLList_PushFront((ParticleList *) &mgr->mUnk_10,
                                       (ParticleInstance *) ((Unk0204f4e0N *) SPLList_Erase(
@@ -245,13 +246,13 @@ Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxPar
     p = alloc(maxEmitters * 164);
     MI_CpuFill8(p, 0, maxEmitters * 164);
     for (i = 0; i < maxEmitters; i++) {
-        SPLList_PushFront((ParticleList *)&m->mUnk_10, p);
+        SPLList_PushFront((ParticleList *) &m->mUnk_10, p);
         p = (u8 *) p + 164;
     }
     q = alloc(maxParticles * 68);
     MI_CpuFill8(q, 0, maxParticles * 68);
     for (j = 0; j < maxParticles; j++) {
-        SPLList_PushFront((ParticleList *)&m->mUnk_1c, q);
+        SPLList_PushFront((ParticleList *) &m->mUnk_1c, q);
         q = (u8 *) q + 68;
     }
     m->mUnk_28 = 0;
@@ -304,21 +305,21 @@ void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
     }
     SPLUtil_SetTexture(&mgr->mUnk_2c[e->mUnk_14->mUnk_0f]);
     switch (e->mUnk_14->mUnk_0b) {
-    case 0:
-        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
-        break;
-    case 1:
-        f = SPLDraw_Child_DirectionalBillboard;
-        break;
-    case 2:
-        f = SPLDraw_Child_Polygon;
-        break;
-    case 3:
-        f = SPLDraw_Child_DirectionalPolygon;
-        break;
-    case 4:
-        f = SPLDraw_Child_DirectionalPolygon;
-        break;
+        case 0:
+            f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
+            break;
+        case 1:
+            f = SPLDraw_Child_DirectionalBillboard;
+            break;
+        case 2:
+            f = SPLDraw_Child_Polygon;
+            break;
+        case 3:
+            f = SPLDraw_Child_DirectionalPolygon;
+            break;
+        case 4:
+            f = SPLDraw_Child_DirectionalPolygon;
+            break;
     }
     p = n->mUnk_14;
     if (p == 0) {
@@ -342,21 +343,21 @@ void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
     f = 0;
     SPLUtil_SetTexture(&mgr->mUnk_2c[r->mUnk_4b]);
     switch (r->mUnk_00.mUnk_t) {
-    case 0:
-        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Billboard;
-        break;
-    case 1:
-        f = SPLDraw_DirectionalBillboard;
-        break;
-    case 2:
-        f = SPLDraw_Polygon;
-        break;
-    case 3:
-        f = SPLDraw_DirectionalPolygon;
-        break;
-    case 4:
-        f = SPLDraw_DirectionalPolygon;
-        break;
+        case 0:
+            f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Billboard;
+            break;
+        case 1:
+            f = SPLDraw_DirectionalBillboard;
+            break;
+        case 2:
+            f = SPLDraw_Polygon;
+            break;
+        case 3:
+            f = SPLDraw_DirectionalPolygon;
+            break;
+        case 4:
+            f = SPLDraw_DirectionalPolygon;
+            break;
     }
     if (r->mUnk_00.mUnk_b11 != 0) {
         g = SPLUtil_SetTexture;

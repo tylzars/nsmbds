@@ -9,15 +9,15 @@ void func_02023f5c(void) {
 void func_02023f04(u32 a) {
     data_02088bdc.mUnk_33c.mUnk_08 = a;
     switch (a) {
-    case 0:
-        func_02023868(1);
-        break;
-    case 1:
-        func_02023868(2);
-        break;
-    default:
-        func_02023868(0);
-        break;
+        case 0:
+            func_02023868(1);
+            break;
+        case 1:
+            func_02023868(2);
+            break;
+        default:
+            func_02023868(0);
+            break;
     }
 }
 

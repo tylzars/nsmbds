@@ -49,21 +49,21 @@ void SPLDraw_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     l = b->mUnk_30;
     i = MUL_FIXED12_ROUNDED(l, factor);
     switch (RES->mUnk_4c.mUnk_0f) {
-    case 0:
-        i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
-        l = MUL_FIXED12_ROUNDED(l, b->mUnk_34);
-        break;
-    case 1:
-        i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
-        break;
-    case 2:
-        l = MUL_FIXED12_ROUNDED(l, b->mUnk_34);
-        break;
-    case 3:
-        i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
-        l = 0x7fff;
-        l -= i;
-        break;
+        case 0:
+            i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
+            l = MUL_FIXED12_ROUNDED(l, b->mUnk_34);
+            break;
+        case 1:
+            i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
+            break;
+        case 2:
+            l = MUL_FIXED12_ROUNDED(l, b->mUnk_34);
+            break;
+        case 3:
+            i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
+            l = 0x7fff;
+            l -= i;
+            break;
     }
     if (RES->mUnk_00.mUnk_b23 == 0) {
         f.x = b->mUnk_08.x + b->mUnk_38.x;
@@ -90,7 +90,8 @@ void SPLDraw_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         MTX_MultVec43(&f, m, &f);
         u = b->mUnk_14;
         VEC_Normalize(&u, &u);
-        w = MUL_FIXED12_ROUNDED(u.z, -m->mRows[2].z) + (MUL_FIXED12_ROUNDED(u.x, -m->mRows[0].z) + MUL_FIXED12_ROUNDED(u.y, -m->mRows[1].z));
+        w = MUL_FIXED12_ROUNDED(u.z, -m->mRows[2].z) +
+            (MUL_FIXED12_ROUNDED(u.x, -m->mRows[0].z) + MUL_FIXED12_ROUNDED(u.y, -m->mRows[1].z));
         if (w < 0) {
             w = -w;
         }
@@ -128,7 +129,8 @@ void SPLDraw_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         MTX_MultVec43(&f, m, &f);
         u = b->mUnk_14;
         VEC_Normalize(&u, &u);
-        w = MUL_FIXED12_ROUNDED(u.z, -m->mRows[2].z) + (MUL_FIXED12_ROUNDED(u.x, -m->mRows[0].z) + MUL_FIXED12_ROUNDED(u.y, -m->mRows[1].z));
+        w = MUL_FIXED12_ROUNDED(u.z, -m->mRows[2].z) +
+            (MUL_FIXED12_ROUNDED(u.x, -m->mRows[0].z) + MUL_FIXED12_ROUNDED(u.y, -m->mRows[1].z));
         if (w < 0) {
             w = -w;
         }
@@ -152,6 +154,7 @@ void SPLDraw_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     }
     y = b->mUnk_36;
     z = a->mUnk_40->mUnk_76;
-    reg_G3_COLOR = (u16) ((((y & 31) * (z & 31)) >> 5) | ((((y & 0x3e0) * (z & 0x3e0)) >> 15) << 5) | ((((y & 0x7c00) * (z & 0x7c00)) >> 25) << 10));
+    reg_G3_COLOR = (u16) ((((y & 31) * (z & 31)) >> 5) | ((((y & 0x3e0) * (z & 0x3e0)) >> 15) << 5) |
+                          ((((y & 0x7c00) * (z & 0x7c00)) >> 25) << 10));
     SPLUtil_DrawXYPlane(a->mUnk_40->mUnk_7c, a->mUnk_40->mUnk_7e, RES->mUnk_54, RES->mUnk_56);
 }

@@ -19,7 +19,6 @@
 #include "code_01ff80e0.h"
 #include "code_01ffa438.h"
 
-
 struct Unk02099f14A {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;

@@ -49,7 +49,6 @@ UnkStruct_020c2008 *data_ov128_02104ca8;
 Unk0205a70c *data_ov128_02104cac;
 Unk0205a70c *data_ov128_02104cb0;
 
-
 BOOL UnkStruct_020c2008::func_ov128_020c26c8(s32 b) {
     data_ov128_02104c94 = b;
     data_ov128_02104ca8 = this;
@@ -932,4 +931,4 @@ const s32 data_ov128_020fb2e0 = 0xc00;
 const Unk020fb2e4 data_ov128_020fb2e4 = {0x28000, -0x98000};
 const Vec3 data_ov128_020fb2ec = {0x2000, 0x2000, 0x2000};
 const Unk020fb2f8 data_ov128_020fb2f8[6] = {{-0x50000, 0x100000, 0}, {-0x30000, 0x100000, 0}, {0x10000, 0x100000, 0},
-                                            {0x10000, 0x100000, 0},  {0x30000, 0x100000, 0}, {0x50000, 0x100000, 0}};
+                                            {0x10000, 0x100000, 0},  {0x30000, 0x100000, 0},  {0x50000, 0x100000, 0}};

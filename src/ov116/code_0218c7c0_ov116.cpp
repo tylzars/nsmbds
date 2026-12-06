@@ -24,7 +24,8 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085b10.h"
 
-void UnkStruct_ov116_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
+void UnkStruct_ov116_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
+                                                   UnkStruct_020391e8 *d) {
     UnkStruct_020391e8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov116_0218ca24(d, v1);
@@ -113,7 +114,8 @@ s32 UnkStruct_0218efd4::func_v9() {
     v1.x &= -0x1000;
     v1.y &= -0x1000;
     ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)
-        ->func_ov116_0218c7c0(&v1, (UnkStruct_020391e8 *) mUnk_141c, (UnkStruct_020391e8 *) mUnk_1cdc, (UnkStruct_020391e8 *) mUnk_15b4);
+        ->func_ov116_0218c7c0(&v1, (UnkStruct_020391e8 *) mUnk_141c, (UnkStruct_020391e8 *) mUnk_1cdc,
+                              (UnkStruct_020391e8 *) mUnk_15b4);
     return TRUE;
 }
 

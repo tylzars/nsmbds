@@ -46,11 +46,11 @@ void PM_Init(void) {
     b = 1;
     while (PXI_IsCallbackReady(a, b) == 0) {
     }
-    PXI_SetFifoRecvCallback(8, (void (*)(u32 a, u32 b))PMi_CommonCallback);
+    PXI_SetFifoRecvCallback(8, (void (*)(u32 a, u32 b)) PMi_CommonCallback);
     for (c = 0; c < 5; c++) {
         PMi_RegisterBuffer[c].mUnk_00 = 0;
     }
-    OS_InitMutex((OSMutex *)PMi_Mutex);
+    OS_InitMutex((OSMutex *) PMi_Mutex);
     PMi_LCDCount = SYSTEM_WORK->mVblankCount;
 }
 

@@ -34,8 +34,7 @@ UnkStruct_02011968::UnkStruct_02011968() {
     func_0201190c();
 }
 
-UnkStruct_02011968::~UnkStruct_02011968() {
-}
+UnkStruct_02011968::~UnkStruct_02011968() {}
 
 void UnkStruct_02011968::func_0201190c() {
     s32 i;
@@ -201,57 +200,48 @@ void func_020114b4(void) {
 }
 
 void func_02011380(u32 a, u32 b) {
-  u8 *p;
-  u8 *q;
-  u32 k;
-  void (*c)(u32 a, u32 b);
-  p = &data_02088a54[a];
-  switch (*p)
-  {
-    case 0:
-      if (b == 0)
-    {
-      return;
-    }
-      if (b >= 4)
-    {
-      return;
-    }
-      if (!(data_0203ae6c & 1 << b))
-    {
-      return;
-    }
-      data_02088a58[a] = b;
-      (*p)++;
-      break;
+    u8 *p;
+    u8 *q;
+    u32 k;
+    void (*c)(u32 a, u32 b);
+    p = &data_02088a54[a];
+    switch (*p) {
+        case 0:
+            if (b == 0) {
+                return;
+            }
+            if (b >= 4) {
+                return;
+            }
+            if (!(data_0203ae6c & 1 << b)) {
+                return;
+            }
+            data_02088a58[a] = b;
+            (*p)++;
+            break;
 
-    case 1:
-      data_02088a64[a] = b;
-      data_02088a5c[a] = 0;
-      (*p)++;
-      break;
+        case 1:
+            data_02088a64[a] = b;
+            data_02088a5c[a] = 0;
+            (*p)++;
+            break;
 
-    case 2:
-      q = data_02088adc[data_02088a58[a]].mUnk_08[a];
-      if (q != 0)
-    {
-      q[data_02088a5c[a]] = b;
+        case 2:
+            q = data_02088adc[data_02088a58[a]].mUnk_08[a];
+            if (q != 0) {
+                q[data_02088a5c[a]] = b;
+            }
+            data_02088a5c[a]++;
+            if (data_02088a5c[a] >= data_02088a64[a]) {
+                k = data_02088a58[a];
+                c = data_02088adc[k].mUnk_00;
+                if (c != 0) {
+                    c(a, data_02088adc[k].mUnk_04);
+                }
+                *p = 0;
+            }
+            break;
     }
-      data_02088a5c[a]++;
-      if (data_02088a5c[a] >= data_02088a64[a])
-    {
-      k = data_02088a58[a];
-      c = data_02088adc[k].mUnk_00;
-      if (c != 0)
-      {
-        c(a, data_02088adc[k].mUnk_04);
-      }
-      *p = 0;
-    }
-      break;
-
-  }
-
 }
 
 void func_02011364(u32 a) {
@@ -313,39 +303,39 @@ BOOL func_02011058(void) {
         return 1;
     }
     switch (data_02088a50) {
-    case 0:
-        data_02088a50 = 1;
-    case 1:
-        k = data_02088800 == 2 ? 1 : 0;
-        if (!k) {
-            return 0;
-        }
-        if (func_0200eacc(0, 40) == 0) {
-            if (func_02046c78()) {
-                data_02088a48++;
-                a = func_020442b0(&data_02088a68.mUnk_00);
-                func_0200eb00(36, a & 0xff);
-                func_0200eb00(37, (a >> 8) & 0xff);
-                func_0200eb00(38, (a >> 16) & 0xff);
-                func_0200eb00(39, (a >> 24) & 0xff);
+        case 0:
+            data_02088a50 = 1;
+        case 1:
+            k = data_02088800 == 2 ? 1 : 0;
+            if (!k) {
+                return 0;
             }
-            func_0200eb00(40, 1);
-            data_02088a50 = 2;
-        }
-        break;
-    case 2:
-        if (func_02011238(40, 255)) {
-            d = func_0200eacc(0, 36);
-            e = func_0200eacc(0, 37);
-            n = func_0200eacc(0, 39);
-            m = func_0200eacc(0, 38);
-            b = d | ((n << 24) | (m << 16) | (e << 8));
-            func_02044308(&data_02088a68, b);
-            data_02088a48 = 0;
-            func_0200eb00(40, 0);
-            data_02088a50 = 0;
-        }
-        break;
+            if (func_0200eacc(0, 40) == 0) {
+                if (func_02046c78()) {
+                    data_02088a48++;
+                    a = func_020442b0(&data_02088a68.mUnk_00);
+                    func_0200eb00(36, a & 0xff);
+                    func_0200eb00(37, (a >> 8) & 0xff);
+                    func_0200eb00(38, (a >> 16) & 0xff);
+                    func_0200eb00(39, (a >> 24) & 0xff);
+                }
+                func_0200eb00(40, 1);
+                data_02088a50 = 2;
+            }
+            break;
+        case 2:
+            if (func_02011238(40, 255)) {
+                d = func_0200eacc(0, 36);
+                e = func_0200eacc(0, 37);
+                n = func_0200eacc(0, 39);
+                m = func_0200eacc(0, 38);
+                b = d | ((n << 24) | (m << 16) | (e << 8));
+                func_02044308(&data_02088a68, b);
+                data_02088a48 = 0;
+                func_0200eb00(40, 0);
+                data_02088a50 = 0;
+            }
+            break;
     }
     c = data_02088a50 == 0 ? 1 : 0;
     return c;

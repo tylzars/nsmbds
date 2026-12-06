@@ -25,13 +25,11 @@ struct Unk020c9388 {
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-
 extern u8 data_ov000_020c93b8[];
 s32 func_ov000_020baa2c(u32 a);
 
 class UnkStruct_020b2408;
 class UnkStruct_02039208;
-
 
 extern u16 *data_ov000_020cb1e0[];
 extern u16 data_ov000_020cacec;

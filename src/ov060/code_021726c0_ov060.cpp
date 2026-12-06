@@ -365,5 +365,4 @@ const s32 data_ov060_021734a4[4] = {0x6000, 0x6000, 0x6000, 0x6000};
 const s32 data_ov060_021734c8[5] = {0xa000, 0xa000, 0xa000, 0xa000, 0xa000};
 const s32 data_ov060_021734b4[5] = {0x4000, 0x4000, 0x4000, 0x4000, 0x4000};
 
-Unk0204c9a4W data_ov060_021734e0 = {{func_ov060_021733ac, 0xc9, 0xf8},
-                                    func_ov060_02173394};
+Unk0204c9a4W data_ov060_021734e0 = {{func_ov060_021733ac, 0xc9, 0xf8}, func_ov060_02173394};

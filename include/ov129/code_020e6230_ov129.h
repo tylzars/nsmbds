@@ -86,8 +86,7 @@ struct Unk020e7260E {
 
 class UnkStruct_020e7260 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020e7260() {
-    }
+    UnkStruct_020e7260() {}
     virtual ~UnkStruct_020e7260();
     virtual s32 func_v0();
     virtual void func_v5(s32 a);

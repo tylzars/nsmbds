@@ -20,8 +20,7 @@
 u8 data_0203d2ac = 1;
 u16 data_0203d2b0 = 0x181;
 
-UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {
-}
+UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 #pragma thumb on
 UnkStruct_0203d2d0::UnkStruct_0203d2d0() {

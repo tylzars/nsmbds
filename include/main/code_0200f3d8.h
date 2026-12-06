@@ -40,8 +40,7 @@ extern u8 *data_02088854;
 extern void (*data_02088860)(void);
 extern s32 data_02088874;
 
-extern "C" {
-}
+extern "C" {}
 
 void func_02005230(void);
 void func_0200ec78(void);

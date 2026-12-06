@@ -13,8 +13,7 @@ extern u32 data_02039f80[192];
 extern s32 data_02085a7c;
 extern u32 data_02085a88;
 
-extern "C" {
-}
+extern "C" {}
 
 void func_02007af8(void);
 

@@ -87,7 +87,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     WM_DMA_NO = dmaNo;
     p_mbi_param = f;
     data_0209804c = g;
-    MIi_CpuClear32(0, (u32 *)f, 0x1e00);
+    MIi_CpuClear32(0, (u32 *) f, 0x1e00);
     MIi_CpuClear16(0, g, 0x1340);
     m = f->mUnk_530;
     for (i = 0; i < user->mNameLength; i++) {
@@ -296,8 +296,7 @@ void MB_DisconnectChild(u32 a) {
         c = (u8) d;
         e = data_0209804c->mUnk_1788[c].mUnk_5c6;
         data_0209804c->mUnk_1788[(u8) d].mUnk_5c6 = e & ~(1 << a);
-        data_0209804c->mUnk_1788[(u8) d].mUnk_5c8 =
-            data_0209804c->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << a;
+        data_0209804c->mUnk_1788[(u8) d].mUnk_5c8 = data_0209804c->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << a;
         data_0209804c->mUnk_1526[a - 1] = -1;
         f = data_0209804c->mUnk_1788[(u8) d].mUnk_5c4;
         data_0209804c->mUnk_1788[c].mUnk_5c4 = f & ~(1 << a);

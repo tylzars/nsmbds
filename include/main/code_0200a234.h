@@ -77,8 +77,7 @@ extern UnkStruct_0203ab60 data_02086a30[128];
 class Unk02039208A : public Vec3 {
 public:
 #if !__option(dont_inline)
-    Unk02039208A() {
-    }
+    Unk02039208A() {}
     Unk02039208A(const Vec3 &a) {
         x = a.x;
         y = a.y;
@@ -135,11 +134,9 @@ public:
         z = a.z;
     }
 #if !__option(dont_inline)
-    UnkStruct_02039208(const Vec3 *a) : Unk02039208A(*a) {
-    }
+    UnkStruct_02039208(const Vec3 *a) : Unk02039208A(*a) {}
 #endif
-    virtual ~UnkStruct_02039208() {
-    }
+    virtual ~UnkStruct_02039208() {}
     void func_ov010_02105640_inline(s32 a, s32 b, s32 c) {
         x = a;
         y = b;

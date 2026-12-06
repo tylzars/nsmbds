@@ -24,7 +24,6 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
 
-
 BOOL UnkStruct_02134608::func_ov130_02134528() {
     BOOL v1 = func_ov130_021245d0(0);
     if (v1 != 0) {

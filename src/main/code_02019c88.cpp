@@ -330,19 +330,19 @@ s32 UnkStruct_0201a544::func_0201a544() {
 
     if (o != NULL) {
         switch (o->mUnk_20) {
-        case 0:
-            return o->func_v2();
-        case 1:
-            i = mUnk_1a;
-            if (((UnkStruct_02019c88 *) o)->mUnk_58[i] == 0) {
-                do {
-                    if (i == 0) {
-                        break;
-                    }
-                    i--;
-                } while (((UnkStruct_02019c88 *) o)->mUnk_58[i] == 0);
-            }
-            return ((UnkStruct_02019c88 *) o)->func_02019ee8(i);
+            case 0:
+                return o->func_v2();
+            case 1:
+                i = mUnk_1a;
+                if (((UnkStruct_02019c88 *) o)->mUnk_58[i] == 0) {
+                    do {
+                        if (i == 0) {
+                            break;
+                        }
+                        i--;
+                    } while (((UnkStruct_02019c88 *) o)->mUnk_58[i] == 0);
+                }
+                return ((UnkStruct_02019c88 *) o)->func_02019ee8(i);
         }
     }
     return 0;
@@ -481,7 +481,8 @@ void UnkStruct_02019c18::func_0201a020(s16 a) {
     mUnk_58 = a;
 }
 
-void UnkStruct_02019c88::func_02019fb0(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, UnkStruct_020030d8 *i, u8 j, u8 k) {
+void UnkStruct_02019c88::func_02019fb0(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h,
+                                       UnkStruct_020030d8 *i, u8 j, u8 k) {
     mUnk_20 = 1;
     func_02019f04(b, c, d, i);
     func_02019ef4(e, f, g);

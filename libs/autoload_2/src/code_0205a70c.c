@@ -2,14 +2,13 @@
 #include "code_01ffc9dc.h"
 #include "code_01ffaa50.h"
 
-
 void *func_0205a70c(Unk0205a70c *a, u32 b) {
-    Unk0205a70cB *p = (Unk0205a70cB *)((u8 *)a + *(s32 *)((u8 *)a + a->mUnk_0c));
-    u8 *d = (u8 *)p + 8 + p->mUnk_0e;
-    s32 *e = (s32 *)(d + 4 + *(u16 *)d * b);
+    Unk0205a70cB *p = (Unk0205a70cB *) ((u8 *) a + *(s32 *) ((u8 *) a + a->mUnk_0c));
+    u8 *d = (u8 *) p + 8 + p->mUnk_0e;
+    s32 *e = (s32 *) (d + 4 + *(u16 *) d * b);
 
     if (e != 0) {
-        return (u8 *)p + *e;
+        return (u8 *) p + *e;
     }
     return 0;
 }
@@ -220,8 +219,8 @@ void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
     u32 i = frame >> 12;
     u8 *p = jntAnm + desc->mUnk_04;
     u32 fl = desc->mUnk_00;
-    Unk0205aa80W *q = (Unk0205aa80W *)p;
-    Unk0205aa80H *h = (Unk0205aa80H *)p;
+    Unk0205aa80W *q = (Unk0205aa80W *) p;
+    Unk0205aa80H *h = (Unk0205aa80H *) p;
     u32 lim;
     u32 j;
     u32 k;
@@ -268,7 +267,7 @@ void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
             }
             {
                 s32 v1 = q[j].mUnk_04;
-                s64 v2 = ((s64)v1 << 1) + v1;
+                s64 v2 = ((s64) v1 << 1) + v1;
                 out[1] = (v2 + q[k].mUnk_04) >> 2;
             }
         }

@@ -21,7 +21,6 @@ extern u16 data_ov000_020cab0c;
 
 s32 func_020200d4(s32 a, s32 b);
 
-
 #ifdef __cplusplus
 }
 #endif

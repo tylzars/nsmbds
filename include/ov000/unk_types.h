@@ -97,8 +97,6 @@ public:
     /* ae */ u8 pad_ae[2];
 };
 
-
-
 class UnkStruct_020bdc78 {
 public:
     virtual ~UnkStruct_020bdc78();

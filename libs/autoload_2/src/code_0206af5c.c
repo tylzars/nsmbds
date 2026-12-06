@@ -41,6 +41,5 @@ u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     }
     h = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable0;
     i = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable1;
-    return FSi_LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, h->mOffset, h->mLength, i->mOffset,
-                                   i->mLength);
+    return FSi_LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, h->mOffset, h->mLength, i->mOffset, i->mLength);
 }

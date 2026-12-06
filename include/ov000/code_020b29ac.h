@@ -20,6 +20,5 @@ struct Unk020b3124A {
     /* 0x14 */ u16 mUnk_14;
 };
 
-
 extern u8 data_ov000_020cacc8[2];
 extern u16 *data_ov000_020cafe0[];

@@ -41,8 +41,8 @@ void MBi_ChildCallback(WirelessMessage *a) {
                 return;
             }
             b->mUnk_51c(21, a);
-            MBi_CheckWmErrcode(29,
-                          WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
+            MBi_CheckWmErrcode(
+                29, WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
             return;
         case 29:
             if (a->mResultCode != 0) {
@@ -64,7 +64,7 @@ void MBi_ChildCallback(WirelessMessage *a) {
             data_02098060.mUnk_0d = 0xff;
             b->mUnk_5e4 = 1;
             b->mUnk_5e8 = 1;
-            MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+            MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *)) MBi_ChildCallback, (Unk0207077c *) &data_02098060));
             return;
         case 10:
             if (a->mResultCode != 0) {
@@ -78,11 +78,11 @@ void MBi_ChildCallback(WirelessMessage *a) {
                     f = b->mUnk_600;
                     for (e = 0; e < b->mUnk_5e0; e++) {
                         if (a->mMacAddress[0] == f[e].mUnk_c0.mMacAddress[0] &&
-                                a->mMacAddress[1] == f[e].mUnk_c0.mMacAddress[1] &&
-                                a->mMacAddress[2] == f[e].mUnk_c0.mMacAddress[2] &&
-                                a->mMacAddress[3] == f[e].mUnk_c0.mMacAddress[3] &&
-                                a->mMacAddress[4] == f[e].mUnk_c0.mMacAddress[4] &&
-                                a->mMacAddress[5] == f[e].mUnk_c0.mMacAddress[5]) {
+                            a->mMacAddress[1] == f[e].mUnk_c0.mMacAddress[1] &&
+                            a->mMacAddress[2] == f[e].mUnk_c0.mMacAddress[2] &&
+                            a->mMacAddress[3] == f[e].mUnk_c0.mMacAddress[3] &&
+                            a->mMacAddress[4] == f[e].mUnk_c0.mMacAddress[4] &&
+                            a->mMacAddress[5] == f[e].mUnk_c0.mMacAddress[5]) {
                             f[e].mUnk_c0.mGameInfoLength = a->mGameInfoLength;
                             f[e].mUnk_c0.mGameInfo = a->mGameInfo;
                             c = &b->mUnk_600[e];
@@ -111,7 +111,8 @@ void MBi_ChildCallback(WirelessMessage *a) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+                    MBi_CheckWmErrcode(
+                        10, WM_StartScan((void (*)(void *)) MBi_ChildCallback, (Unk0207077c *) &data_02098060));
                     return;
                 case 4:
                     b->mUnk_51c(5, a);
@@ -123,7 +124,8 @@ void MBi_ChildCallback(WirelessMessage *a) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+                    MBi_CheckWmErrcode(
+                        10, WM_StartScan((void (*)(void *)) MBi_ChildCallback, (Unk0207077c *) &data_02098060));
                     return;
                 default:
                     b->mUnk_51c(0x100, a);
@@ -154,8 +156,9 @@ void MBi_ChildCallback(WirelessMessage *a) {
                     if (WM_SetPortCallback(1, (void (*)(void *)) func_020797ec, 0) != 0) {
                         return;
                     }
-                    MBi_CheckWmErrcode(14, func_02070f78((void (*)(void *)) MBi_ChildCallback, b->mUnk_504, b->mUnk_51a,
-                                                    (u32) b->mUnk_40, b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
+                    MBi_CheckWmErrcode(14,
+                                       func_02070f78((void (*)(void *)) MBi_ChildCallback, b->mUnk_504, b->mUnk_51a,
+                                                     (u32) b->mUnk_40, b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
                     return;
                 case 9:
                     b->mUnk_51c(10, a);

@@ -150,8 +150,7 @@ public:
 
 extern const u16 data_02026670[10];
 
-extern "C" {
-}
+extern "C" {}
 
 u8 func_0201711c(void *a);
 u16 func_02017124(void *a);

@@ -357,8 +357,7 @@ BOOL UnkStruct_ov108_021899e0::func_ov108_0218a5ec() {
             SetCurrentFunc(&data_ov108_0218b048);
         }
         if (func_ov000_02099250(0x80000, 0xa0000) != 0) {
-            if (func_ov011_0212bba4(func_020205ec()) != 1 &&
-                func_ov108_0218a5ec_inline(&gDefaultFuncEntryOv108)) {
+            if (func_ov011_0212bba4(func_020205ec()) != 1 && func_ov108_0218a5ec_inline(&gDefaultFuncEntryOv108)) {
                 SetCurrentFunc(&data_ov108_0218b038);
             }
         }

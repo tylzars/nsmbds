@@ -204,8 +204,8 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
             v9 = v18;
             v10 = v1->mUnk_00 & 0x30000000;
         }
-        func_ov130_02126780_inline(v4, v5, v6, v28, v8, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, v27,
-                                   v9);
+        func_ov130_02126780_inline(v4, v5, v6, v28, v8, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT,
+                                   v27, v9);
         v4++;
         *v2 += 1;
         if (v1->mUnk_06 == 0xffff) {

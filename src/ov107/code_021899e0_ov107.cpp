@@ -182,8 +182,7 @@ BOOL UnkStruct_0218a710::func_v20() {
     UnkStruct_020030d8 v3;
     s32 v4;
     for (v4 = 0; v4 < 3; v4++) {
-        v3 = func_02045fb8(&mUnk_6b4.mUnk_28[v4 + 1],
-                                                                                  &mUnk_6b4.mUnk_28[0].mUnk_04);
+        v3 = func_02045fb8(&mUnk_6b4.mUnk_28[v4 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
         func_v68(&v3, v4 + 1);
         func_v69(mUnk_6b4.mUnk_58[v4], v4);
     }
@@ -285,8 +284,7 @@ s32 UnkStruct_0218a710::func_v0() {
     func_v67();
     s32 v8;
     for (v8 = 0; v8 < 3; v8++) {
-        v7 = func_02045fb8(&mUnk_6b4.mUnk_28[v8 + 1],
-                                                                                  &mUnk_6b4.mUnk_28[0].mUnk_04);
+        v7 = func_02045fb8(&mUnk_6b4.mUnk_28[v8 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
         func_v68(&v7, v8 + 1);
         func_v69(mUnk_6b4.mUnk_58[v8], v8);
     }

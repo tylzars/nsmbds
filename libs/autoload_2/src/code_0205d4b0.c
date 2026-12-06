@@ -433,8 +433,8 @@ void NNS_SndPlayerStopSeq(NNSSndHandle *a, s32 b) {
 }
 
 s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size) {
-    Unk0205d6e4B *p = NNS_SndHeapAlloc(heap, size + 20,
-                                       (void (*)(void *, s32, void *, s32)) PlayerHeapDisposeCallback, 0, 0);
+    Unk0205d6e4B *p =
+        NNS_SndHeapAlloc(heap, size + 20, (void (*)(void *, s32, void *, s32)) PlayerHeapDisposeCallback, 0, 0);
     void *h;
 
     if (p == 0) {

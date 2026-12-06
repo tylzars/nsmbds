@@ -23,8 +23,7 @@ extern u16 data_ov129_021189dc[16];
 
 class UnkStruct_020c5f08 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020c5f08() {
-    }
+    UnkStruct_020c5f08() {}
     virtual ~UnkStruct_020c5f08();
     virtual s32 func_v0();
     virtual void func_v5(s32 a);

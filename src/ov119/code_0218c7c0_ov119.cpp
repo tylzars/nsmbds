@@ -69,8 +69,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
         v2.mUnk_0c = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
         v2.mUnk_00 = mUnk_3034[segmentIndex].x;
         v2.mUnk_04 = mUnk_3034[segmentIndex].y;
-        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 ||
-            func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
+        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 || func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
             return TRUE;
         }
     } else {
@@ -79,8 +78,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
         v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
         v2.mUnk_00 = mUnk_3034[0].x + 0x10000;
         v2.mUnk_04 = mUnk_3034[0].y + 0x18000;
-        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 ||
-            func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
+        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 || func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
             return TRUE;
         }
     }

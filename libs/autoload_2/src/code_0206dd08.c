@@ -29,7 +29,7 @@ void RTC_Init(void) {
     b = 1;
     while (PXI_IsCallbackReady(a, b) == 0) {
     }
-    PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b))RtcCommonCallback);
+    PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b)) RtcCommonCallback);
 }
 
 s32 RTC_GetTimeAsync(void *time, void (*callback)(s32 time), s32 arg) {

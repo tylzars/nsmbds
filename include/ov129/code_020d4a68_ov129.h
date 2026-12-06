@@ -80,8 +80,7 @@ typedef void (UnkStruct_020d9000::*Unk020d9000Fn)();
 
 class UnkStruct_020d9000 : public UnkStruct_020b979c {
 public:
-    UnkStruct_020d9000() {
-    }
+    UnkStruct_020d9000() {}
     virtual ~UnkStruct_020d9000();
     virtual s32 func_v0();
     virtual s32 func_v3();

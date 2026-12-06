@@ -548,7 +548,7 @@ void CARDi_InitCommon(void) {
     OS_CreateThread(&p->mThread, (void (*)(u32)) CARDi_TaskThread, 0, data_02096500 + sizeof(data_02096500),
                     sizeof(data_02096500), p->mPriority);
     OS_WakeupThreadDirect(&p->mThread);
-    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b))CARDi_OnFifoRecv);
+    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b)) CARDi_OnFifoRecv);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         return;
     }

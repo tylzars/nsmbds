@@ -4,12 +4,6 @@
 #include "autoload_2/code_02043380.h"
 #include "autoload_2/code_0204d23c.h"
 
-
-
-
-
-
-
 typedef struct Unk0204c9a4V {
     /* 00 */ UnkStruct_0201325c *(*mUnk_00)(void);
     /* 04 */ u16 mUnk_04;

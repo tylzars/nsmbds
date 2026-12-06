@@ -49,9 +49,9 @@ extern void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 inde
 extern void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number);
 
 void ForceStopStrm_(Unk0205f7fcP *player) {
-    OS_LockMutex((OSMutex *)data_02093c5c);
+    OS_LockMutex((OSMutex *) data_02093c5c);
     if (data_02093784 != 0) {
-        OS_LockMutex((OSMutex *)(data_02093784 + 0x4c8));
+        OS_LockMutex((OSMutex *) (data_02093784 + 0x4c8));
     }
     if (player->mUnk_000.mPlayFlag) {
         NNS_SndStrmStop(&player->mUnk_000.mStream);
@@ -60,9 +60,9 @@ void ForceStopStrm_(Unk0205f7fcP *player) {
         player->mUnk_16c(player);
     }
     func_02060410(player);
-    OS_UnlockMutex((OSMutex *)data_02093c5c);
+    OS_UnlockMutex((OSMutex *) data_02093c5c);
     if (data_02093784 != 0) {
-        OS_UnlockMutex((OSMutex *)(data_02093784 + 0x4c8));
+        OS_UnlockMutex((OSMutex *) (data_02093784 + 0x4c8));
     }
 }
 
@@ -161,7 +161,7 @@ s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c) {
     if (r == 0) {
         return 0;
     }
-    l = (void *)NNSi_SndSeqArcGetSeqInfo(r, c);
+    l = (void *) NNSi_SndSeqArcGetSeqInfo(r, c);
     if (l == 0) {
         return 0;
     }
@@ -402,8 +402,7 @@ void *NNSi_SndArcLoadFile(u32 fileId, void (*callback)(void *fileId, s32 callbac
     if (heap == 0) {
         return 0;
     }
-    r = NNS_SndHeapAlloc(heap, s + 32, (void (*)(void *, s32, void *, s32)) callback, data1,
-                         (s32) data2);
+    r = NNS_SndHeapAlloc(heap, s + 32, (void (*)(void *, s32, void *, s32)) callback, data1, (s32) data2);
     if (r == 0) {
         return 0;
     }
@@ -494,8 +493,7 @@ void *LoadWaveArcTable(u32 fileId, void *heap, s32 bSetAddr) {
             return 0;
         }
         d = (bSetAddr) ? (NNS_SndArcGetCurrent()) : (0);
-        r = NNS_SndHeapAlloc(heap, q + 32,
-                             (void (*)(void *, s32, void *, s32)) WaveArcTableDisposeCallback, d, fileId);
+        r = NNS_SndHeapAlloc(heap, q + 32, (void (*)(void *, s32, void *, s32)) WaveArcTableDisposeCallback, d, fileId);
         if (r == 0) {
             return 0;
         }

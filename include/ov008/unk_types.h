@@ -34,8 +34,7 @@ extern UnkStruct_02039208 data_ov008_020f14f0;
 
 class UnkStruct_020db204 : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020db204() {
-    }
+    UnkStruct_020db204() {}
     virtual ~UnkStruct_020db204();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -176,8 +175,7 @@ extern void (UnkStruct_020e9c00::*data_ov008_020ee890[])();
 
 class UnkStruct_020e5830 : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020e5830() {
-    }
+    UnkStruct_020e5830() {}
     virtual ~UnkStruct_020e5830();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -191,8 +189,7 @@ public:
 
 class UnkStruct_020e5888 : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020e5888() {
-    }
+    UnkStruct_020e5888() {}
     virtual ~UnkStruct_020e5888();
     virtual s32 func_v0();
     virtual s32 func_v3();

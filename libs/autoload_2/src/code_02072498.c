@@ -14,7 +14,8 @@ s32 ReplyToBlockCountRequest(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     if (e == 2) {
         Unk02072498S *s = &a->mUnk_1d4[b];
         if (s->mUnk_01 == 2) {
-            r = WriteBlockCountReplyPacket(c, m, s->mUnk_02, WBT_NumOfRegisteredBlock(), WBT_GetOwnPacketLength(), WBT_GetPeerPacketLength());
+            r = WriteBlockCountReplyPacket(c, m, s->mUnk_02, WBT_NumOfRegisteredBlock(), WBT_GetOwnPacketLength(),
+                                           WBT_GetPeerPacketLength());
             s->mUnk_00 = 1;
         }
     }
@@ -31,8 +32,8 @@ s32 ReplyToNoMissingChunk(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     r = 0;
     if (s->mUnk_00 == 2) {
         if (s->mUnk_01 == 8) {
-        r = WriteNoMissingChunkReplyPacket(c, m, s->mUnk_02, s->mUnk_10);
-        s->mUnk_00 = 1;
+            r = WriteNoMissingChunkReplyPacket(c, m, s->mUnk_02, s->mUnk_10);
+            s->mUnk_00 = 1;
         }
     }
     return r;
@@ -48,8 +49,8 @@ s32 ReplyToBytesPacket(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     r = 0;
     if (s->mUnk_00 == 2) {
         if (s->mUnk_01 == 10) {
-        r = WriteBytesReplyPacket(c, m, s->mUnk_02);
-        s->mUnk_00 = 1;
+            r = WriteBytesReplyPacket(c, m, s->mUnk_02);
+            s->mUnk_00 = 1;
         }
     }
     return r;
@@ -88,7 +89,8 @@ s32 ReplyToBlockDataRequest(Unk02072498 *a, s32 b, u8 *c, s32 d) {
                         e->mUnk_14.a.mUnk_1c = 0;
                         WBTi_NotifySystemCallback(a, 13, b, 0);
                         if (e->mUnk_14.a.mUnk_1c != 0) {
-                            r = WriteBlockDataPacket(c, m, s->mUnk_02, e->mUnk_14.a.mUnk_14, e->mUnk_14.a.mUnk_18, e->mUnk_14.a.mUnk_1c, e->mUnk_14.a.mUnk_20);
+                            r = WriteBlockDataPacket(c, m, s->mUnk_02, e->mUnk_14.a.mUnk_14, e->mUnk_14.a.mUnk_18,
+                                                     e->mUnk_14.a.mUnk_1c, e->mUnk_14.a.mUnk_20);
                         }
                     }
                 }
@@ -156,7 +158,8 @@ s32 WBTi_CheckRequest(Unk02072498 *a, u8 *b, s32 c) {
     r = 0;
     switch (a->mUnk_00.mUnk_00) {
         case 2:
-            return WriteBlockCountRequestPacket(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, WBT_GetOwnPacketLength(), WBT_GetPeerPacketLength());
+            return WriteBlockCountRequestPacket(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, WBT_GetOwnPacketLength(),
+                                                WBT_GetPeerPacketLength());
 
         case 4:
 
@@ -167,7 +170,8 @@ s32 WBTi_CheckRequest(Unk02072498 *a, u8 *b, s32 c) {
                     t = WBTi_FindBitmapIndex(q);
                     d = a->mUnk_00.mUnk_08;
                     if (t == -1) {
-                        r = WriteNoMissingChunkPacket(b, (u16) (1 << i), a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14);
+                        r = WriteNoMissingChunkPacket(b, (u16) (1 << i), a->mUnk_00.mUnk_0c,
+                                                      a->mUnk_00.mUnk_14.a.mUnk_14);
                     } else {
                         d = a->mUnk_00.mUnk_08;
                         if (a->mUnk_00.mUnk_00 == 4) {
@@ -186,7 +190,7 @@ s32 WBTi_CheckRequest(Unk02072498 *a, u8 *b, s32 c) {
 
         case 10:
             return WriteBytesPacket(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.c.mUnk_14,
-                                 a->mUnk_00.mUnk_14.c.mUnk_1d);
+                                    a->mUnk_00.mUnk_14.c.mUnk_1d);
     }
 
     return r;

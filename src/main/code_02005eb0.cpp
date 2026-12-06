@@ -32,68 +32,57 @@ const char data_02026258[] = "CPS"
 void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8,
                    u8 param_9, u8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15,
                    u32 param_16, u32 param_17) {
-  UnkStruct_020131fc a;
-  u16 b;
-  u8 n;
-  u32 c;
-  data_02087670 = 0;
-  data_02085a18 = param_3;
-  data_02085a14 = param_4;
-  data_02085a4c = param_5;
-  b = func_0201f53c(param_3, param_4, param_5);
-  n = 0;
-  if (param_7 & 1)
-  {
-    n++;
-  }
-  if (param_7 & 2)
-  {
-    n++;
-  }
-  func_020202b0(n);
-  func_02020290(param_7);
-  func_02020270(0, param_8);
-  func_02020270(1, param_9);
-  func_020201c8(0, param_10);
-  func_020201c8(1, param_10);
-  *((u32 *) (&a)) = 0;
-  a.mUnk_02 = b;
-  a.mUnk_01 = param_11;
-  c = *((u32 *) (&a));
-  if (param_12 & 1)
-  {
-    data_02085abc &= ~1;
-  }
-  else
-  {
-    data_02085abc |= 1;
-  }
-  if (param_12 & 2)
-  {
-    data_02085abc |= 2;
-  }
-  else
-  {
-    data_02085abc &= ~2;
-  }
-  func_0200a784(data_02085ad4[0], 0);
-  func_0200a784(data_02085ad4[1], 1);
-  if (func_02006968_inline())
-  {
-    data_02085abc &= ~0x10;
-  }
-  else
-  {
-    data_02085abc |= 0x10;
-  }
-  data_02085a7c = param_6;
-  data_02085a20 = 1;
-  data_02085a84 = param_2;
-  func_020131fc(param_1, c);
-  data_02088f48.mUnk_00.func_02007bfc();
-  data_02085ac0 = param_17;
-  func_02006b64();
-  GX_LoadBGPltt(data_02085a68, 0, 2);
+    UnkStruct_020131fc a;
+    u16 b;
+    u8 n;
+    u32 c;
+    data_02087670 = 0;
+    data_02085a18 = param_3;
+    data_02085a14 = param_4;
+    data_02085a4c = param_5;
+    b = func_0201f53c(param_3, param_4, param_5);
+    n = 0;
+    if (param_7 & 1) {
+        n++;
+    }
+    if (param_7 & 2) {
+        n++;
+    }
+    func_020202b0(n);
+    func_02020290(param_7);
+    func_02020270(0, param_8);
+    func_02020270(1, param_9);
+    func_020201c8(0, param_10);
+    func_020201c8(1, param_10);
+    *((u32 *) (&a)) = 0;
+    a.mUnk_02 = b;
+    a.mUnk_01 = param_11;
+    c = *((u32 *) (&a));
+    if (param_12 & 1) {
+        data_02085abc &= ~1;
+    } else {
+        data_02085abc |= 1;
+    }
+    if (param_12 & 2) {
+        data_02085abc |= 2;
+    } else {
+        data_02085abc &= ~2;
+    }
+    func_0200a784(data_02085ad4[0], 0);
+    func_0200a784(data_02085ad4[1], 1);
+    if (func_02006968_inline()) {
+        data_02085abc &= ~0x10;
+    } else {
+        data_02085abc |= 0x10;
+    }
+    data_02085a7c = param_6;
+    data_02085a20 = 1;
+    data_02085a84 = param_2;
+    func_020131fc(param_1, c);
+    data_02088f48.mUnk_00.func_02007bfc();
+    data_02085ac0 = param_17;
+    func_02006b64();
+    GX_LoadBGPltt(data_02085a68, 0, 2);
 }
 
 u32 func_0200693c(void) {
@@ -142,8 +131,7 @@ s32 func_02006868(u32 a) {
     return c;
 }
 
-void func_02006864(void) {
-}
+void func_02006864(void) {}
 
 void func_02006848(UnkStruct_02085aa4 *a) {
     a->mUnk_04 &= data_02085aa4;
@@ -249,16 +237,16 @@ void func_020064a0(void) {
 void func_02006444(u32 a) {
     data_02088bdc.mUnk_33c.mUnk_08 = a;
     switch (a) {
-    case 0:
-        func_0204dc98(1);
-        break;
-    case 1:
-        func_0204dc98(2);
-        break;
-    case 2:
-    default:
-        func_0204dc98(0);
-        break;
+        case 0:
+            func_0204dc98(1);
+            break;
+        case 1:
+            func_0204dc98(2);
+            break;
+        case 2:
+        default:
+            func_0204dc98(0);
+            break;
     }
 }
 
@@ -267,15 +255,13 @@ void func_02006438(u16 *a, u16 b, s8 c) {
 }
 
 void func_020063f8(u16 *a, u16 b, const char *c) {
-  s32 d;
-  d = *c;
-  while (d != 0)
-  {
-    func_02006438(a, b, *(c++));
-    a++;
+    s32 d;
     d = *c;
-  }
-
+    while (d != 0) {
+        func_02006438(a, b, *(c++));
+        a++;
+        d = *c;
+    }
 }
 
 void func_020063c4(u16 *a, u16 b, const char *c, char *d) {

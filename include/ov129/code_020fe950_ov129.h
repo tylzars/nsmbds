@@ -33,8 +33,12 @@ public:
 struct Unk020fc7e8P {
     Unk020fc7e8P(s32 a, s32 b) : mUnk_00(a), mUnk_04(b) {}
     ~Unk020fc7e8P() {}
-    s32 inlineGet00() const { return mUnk_00; }
-    s32 inlineGet04() const { return mUnk_04; }
+    s32 inlineGet00() const {
+        return mUnk_00;
+    }
+    s32 inlineGet04() const {
+        return mUnk_04;
+    }
     void operator+=(const Unk020fc7e8P &a) {
         mUnk_00 += a.inlineGet00();
         mUnk_04 += a.inlineGet04();
@@ -46,8 +50,7 @@ struct Unk020fc7e8P {
 
 class UnkStruct_020fc7e8 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020fc7e8() {
-    }
+    UnkStruct_020fc7e8() {}
     virtual ~UnkStruct_020fc7e8();
     virtual s32 func_v0();
     virtual s32 func_v6();

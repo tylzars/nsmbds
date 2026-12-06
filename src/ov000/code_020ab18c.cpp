@@ -638,8 +638,7 @@ void Unk020abcfc::func_ov000_020ab40c(const Unk020ab18cA *a, UnkStruct_02039208 
         t.mUnk_04 = MUL_FIXED12_ROUNDED(a->mUnk_00, b->x);
         t.mUnk_08 = MUL_FIXED12_ROUNDED(a->mUnk_04, b->y);
         if (mUnk_6b & 2) {
-            UnkStruct_020391e8 u =
-                func_02045fb8(&t, &mUnk_3c.mUnk_04);
+            UnkStruct_020391e8 u = func_02045fb8(&t, &mUnk_3c.mUnk_04);
             mUnk_54.mUnk_04 = u.mUnk_04;
             mUnk_54.mUnk_08 = u.mUnk_08;
         }

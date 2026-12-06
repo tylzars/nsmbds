@@ -293,8 +293,8 @@ const Unk020dc284 *data_ov008_020e9ae4[13] = {
     &data_ov008_020e3088, &data_ov008_020e3178, &data_ov008_020e2ff8};
 
 BOOL UnkStruct_020dc13c::func_ov008_020dbfe0(s32 a) {
-    if (mUnk_004.func_02019530(func_02009cb4(data_ov008_020e9940[a][0]),
-                               func_02009cb4(data_ov008_020e9940[a][1]), 0, 0, 0) == 0) {
+    if (mUnk_004.func_02019530(func_02009cb4(data_ov008_020e9940[a][0]), func_02009cb4(data_ov008_020e9940[a][1]), 0, 0,
+                               0) == 0) {
         return 0;
     }
     if (a == 0) {
@@ -367,7 +367,7 @@ void UnkStruct_020dc238::func_ov008_020dc328(const u16 (*a)[2], s32 b) {
     if (a == NULL) {
         return;
     }
-    const u16 (*v1)[2] = a + b;
+    const u16(*v1)[2] = a + b;
     u16 *v2 = (u16 *) G2S_GetBG0ScrPtr();
     for (; a != v1; a++) {
         u16 v3 = (*a)[0];

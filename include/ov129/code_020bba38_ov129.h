@@ -18,8 +18,7 @@ class UnkStruct_020bba38;
 
 class UnkStruct_02119958 {
 public:
-    UnkStruct_02119958() {
-    }
+    UnkStruct_02119958() {}
     virtual void func_v0(Unk020bbb7cA *a) = 0;
     virtual void func_v1() = 0;
     virtual void func_v2() = 0;
@@ -76,8 +75,7 @@ public:
 
 class UnkStruct_020bc97c {
 public:
-    UnkStruct_020bc97c() {
-    }
+    UnkStruct_020bc97c() {}
     virtual void func_v0(s32 a, s32 b);
     virtual void func_v1(s32 a);
     virtual UnkStruct_020391e8 func_v2();

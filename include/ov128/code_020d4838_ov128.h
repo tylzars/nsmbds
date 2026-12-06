@@ -32,7 +32,6 @@
 #include "code_01ff80e0.h"
 #include "code_01ffa438.h"
 
-
 class UnkStruct_020d4b9c {
 public:
     UnkStruct_020d4b9c();
@@ -81,8 +80,7 @@ typedef void (UnkStruct_020d4a54::*Unk020d4a54Fn)();
 
 class UnkStruct_020d4a54 : public UnkStruct_020bb4d0 {
 public:
-    UnkStruct_020d4a54() {
-    }
+    UnkStruct_020d4a54() {}
     virtual ~UnkStruct_020d4a54() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -205,8 +203,7 @@ extern Unk020d5a10Fn data_ov128_02105f4c[];
 
 class UnkStruct_020d5a10 : public UnkStruct_020bb3b4 {
 public:
-    UnkStruct_020d5a10() {
-    }
+    UnkStruct_020d5a10() {}
     virtual ~UnkStruct_020d5a10();
     virtual s32 func_v0();
     virtual void func_v5(s32 a);

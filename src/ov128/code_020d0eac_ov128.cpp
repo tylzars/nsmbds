@@ -17,17 +17,10 @@ Unk02105d34 data_ov128_02105d34[1];
 u16 data_ov128_02105d48[16];
 Unk02105d94 data_ov128_02105d94[16];
 
-void *data_ov128_02105d68[11] = {data_ov127_020b3e0c,
-                                 data_ov127_020b3e18,
-                                 data_ov127_020b3e00,
-                                 data_ov127_020b3e3c[0],
-                                 data_ov127_020b3e48,
-                                 data_ov127_020b3f20.mUnk_00,
-                                 data_ov127_020b3f20.mUnk_04,
-                                 data_ov127_020b3eb4[0],
-                                 data_ov127_020b3eb4[3],
-                                 data_ov127_020b3eb4[6],
-                                 data_ov127_020b3eb4[9]};
+void *data_ov128_02105d68[11] = {data_ov127_020b3e0c,         data_ov127_020b3e18,    data_ov127_020b3e00,
+                                 data_ov127_020b3e3c[0],      data_ov127_020b3e48,    data_ov127_020b3f20.mUnk_00,
+                                 data_ov127_020b3f20.mUnk_04, data_ov127_020b3eb4[0], data_ov127_020b3eb4[3],
+                                 data_ov127_020b3eb4[6],      data_ov127_020b3eb4[9]};
 
 typedef struct Unk020ff2bc {
     /* 00 */ UnkStruct_020d0eac *(*mUnk_00)(void);

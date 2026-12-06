@@ -88,7 +88,6 @@ extern u8 data_0203cf80;
 extern const u32 data_02026c74[3];
 extern const Unk02022d98 data_02026c80[9];
 
-
 class UnkStruct_020986e0;
 void func_ov127_02098994(s32 *a, s32 b);
 

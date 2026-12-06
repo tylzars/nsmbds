@@ -28,8 +28,7 @@ typedef void (UnkStruct_020def04::*Unk020def04Fn)();
 
 class UnkStruct_020def04 : public UnkStruct_020b979c {
 public:
-    UnkStruct_020def04() {
-    }
+    UnkStruct_020def04() {}
     virtual s32 func_v0();
     virtual s32 func_v6();
     virtual s32 func_v9();

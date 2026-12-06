@@ -33,8 +33,7 @@ typedef void (UnkStruct_02100d04::*Unk02100d04Fn)();
 
 class UnkStruct_02100d04 : public UnkStruct_020b979c {
 public:
-    UnkStruct_02100d04() {
-    }
+    UnkStruct_02100d04() {}
     virtual ~UnkStruct_02100d04();
     virtual s32 func_v0();
     virtual s32 func_v3();

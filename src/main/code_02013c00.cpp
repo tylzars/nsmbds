@@ -12,11 +12,9 @@ static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0ed
     VEC_Add(a, &b->mUnk_cc, a);
 }
 
-UnkStruct_020076ac::UnkStruct_020076ac() {
-}
+UnkStruct_020076ac::UnkStruct_020076ac() {}
 
-UnkStruct_020076ac::~UnkStruct_020076ac() {
-}
+UnkStruct_020076ac::~UnkStruct_020076ac() {}
 
 BOOL UnkStruct_020076ac::func_020140a0() {
     s32 i;

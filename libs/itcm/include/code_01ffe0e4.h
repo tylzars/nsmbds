@@ -13,7 +13,6 @@ typedef struct Unk01ffe0e4C {
 
 extern s32 data_ov000_020cab18;
 
-
 #ifdef __cplusplus
 }
 #endif

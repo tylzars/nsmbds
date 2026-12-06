@@ -32,10 +32,10 @@ void CTRDG_Init(void) {
     PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
     }
-    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))CTRDGi_CallbackForInitModuleInfo);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b)) CTRDGi_CallbackForInitModuleInfo);
     CTRDGi_InitModuleInfo();
-    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))0);
-    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))CTRDGi_PulledOutCallback);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b)) 0);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b)) CTRDGi_PulledOutCallback);
     CTRDG_UserCallback = 0;
 }
 
@@ -58,7 +58,7 @@ void CTRDGi_InitModuleInfo(void) {
     q = OS_SetIrqMask(0x40000);
     e = *((vu16 *) 0x04000208);
     *((vu16 *) 0x04000208) = 1;
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *) &a);
     x = (*((vu16 *) 0x04000204) & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
     *((vu16 *) 0x04000204) &= ~0x8000;
@@ -66,7 +66,7 @@ void CTRDGi_InitModuleInfo(void) {
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
     *((vu16 *) 0x04000204) = *((vu16 *) 0x04000204) & ~0x8000 | x << 15;
     CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *) &a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     d = &data_020980c0;
     c->mIdHalfword = d->mUnk_be;
@@ -141,7 +141,7 @@ s32 CTRDG_IsExisting(void) {
     if (m->mDetectPullOut == 1) {
         return 0;
     }
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *) &a);
     CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
     c = (u8 *) 0x08000000;
     if (c[0xb2] == 0x96 && m->mIdHalfword != *(u16 *) (c + 0xbe)) {
@@ -150,13 +150,12 @@ s32 CTRDG_IsExisting(void) {
     if (c[0xb2] != 0x96 && m->mIdHalfword != *(u16 *) 0x0801fffe) {
         goto bad;
     }
-    if (m->mIdWord != *(u32 *) (c + 0xac)
-        && m->mIsAgbCartridge != 0) {
+    if (m->mIdWord != *(u32 *) (c + 0xac) && m->mIsAgbCartridge != 0) {
     bad:
         r = 0;
         m->mDetectPullOut = 1;
     }
     CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *) &a);
     return r;
 }

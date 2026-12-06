@@ -2,7 +2,6 @@
 #include "code_0207cecc.h"
 #include "code_02065a28.h"
 
-
 #include "autoload_3/data_02098290.h"
 #include "autoload_3/data_02098380.h"
 #include "autoload_3/data_020986b0.h"
@@ -70,13 +69,13 @@ s32 raise(s32 a) {
     if (a < 1 || a > 7) {
         return -1;
     }
-    if (OS_TryLockMutex((OSMutex *)data_02098380) == 0) {
+    if (OS_TryLockMutex((OSMutex *) data_02098380) == 0) {
         data_02098290[7] = data_020942b4.mUnk_04->mId;
         data_020982b4[7] = 1;
     } else if (data_02098290[7] == data_020942b4.mUnk_04->mId) {
         data_020982b4[7] = data_020982b4[7] + 1;
     } else {
-        OS_LockMutex((OSMutex *)data_02098380);
+        OS_LockMutex((OSMutex *) data_02098380);
         data_02098290[7] = data_020942b4.mUnk_04->mId;
         data_020982b4[7] = 1;
     }
@@ -85,7 +84,7 @@ s32 raise(s32 a) {
         data_020986b0[a - 1] = 0;
     }
     if (--data_020982b4[7] == 0) {
-        OS_UnlockMutex((OSMutex *)data_02098380);
+        OS_UnlockMutex((OSMutex *) data_02098380);
     }
     if ((u32) f == 1 || (f == 0 && a == 1)) {
         return 0;
@@ -137,5 +136,4 @@ s32 fflush(FILE *stream) {
     return 0;
 }
 
-void ConvertNewlinesNop(u8 *a, u32 *b) {
-}
+void ConvertNewlinesNop(u8 *a, u32 *b) {}

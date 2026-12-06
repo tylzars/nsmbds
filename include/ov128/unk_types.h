@@ -219,7 +219,6 @@ extern u16 data_ov128_020fdfc0[];
 
 extern u8 data_ov128_020fe000[];
 
-
 extern u8 data_ov130_021387c8;
 
 void func_ov127_02099a64(void *a, s32 b, s32 c, s32 d, s32 e);
@@ -394,7 +393,6 @@ public:
     /* 2ea8 */ s32 mUnk_2ea8;
 };
 
-
 typedef struct Unk021043a0 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
@@ -491,7 +489,6 @@ typedef struct Unk02105d34 {
 } Unk02105d34;
 extern Unk02105d34 data_ov128_02105d34[];
 
-
 class UnkStruct_020db4a4;
 extern UnkStruct_020db4a4 *data_ov128_021060f0;
 extern UnkStruct_020db4a4 *data_ov128_021060ec;
@@ -561,8 +558,7 @@ public:
 
 class UnkStruct_020cbc90 {
 public:
-    UnkStruct_020cbc90() {
-    }
+    UnkStruct_020cbc90() {}
     ~UnkStruct_020cbc90() {}
     virtual void func_v0();
     virtual void func_v1();
@@ -593,8 +589,7 @@ public:
 
 class UnkStruct_020cbcb8 : public UnkStruct_020cbc90 {
 public:
-    UnkStruct_020cbcb8() {
-    }
+    UnkStruct_020cbcb8() {}
     ~UnkStruct_020cbcb8() {}
     virtual void func_v0();
     virtual void func_v1();
@@ -605,8 +600,7 @@ public:
 
 class UnkStruct_020cbb68 : public UnkStruct_020bbd50 {
 public:
-    UnkStruct_020cbb68() {
-    }
+    UnkStruct_020cbb68() {}
     virtual ~UnkStruct_020cbb68();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -794,7 +788,6 @@ extern u32 data_ov128_021064f4;
 
 extern s32 data_ov128_021064f8;
 
-
 extern const u16 data_ov128_020fbbf8[];
 
 extern Unk0200bed4A *data_ov128_02101544;
@@ -860,7 +853,6 @@ extern s32 data_ov128_02104870;
 extern s16 data_ov128_02104844;
 
 extern UnkStruct_020bfee8 data_ov128_02104894[20];
-
 
 extern s32 data_ov128_02104c5c;
 
@@ -980,8 +972,7 @@ typedef void (UnkStruct_020ce2dc::*Unk020ce2dcFn)(s32);
 
 class UnkStruct_020ce2dc : public UnkStruct_020bb3b4 {
 public:
-    UnkStruct_020ce2dc() {
-    }
+    UnkStruct_020ce2dc() {}
     virtual ~UnkStruct_020ce2dc();
     virtual s32 func_v0();
     virtual s32 func_v6();
@@ -1202,8 +1193,7 @@ extern Unk020d0eacFn data_ov128_020ff294;
 
 class UnkStruct_020d0eac : public UnkStruct_020bb3b4 {
 public:
-    UnkStruct_020d0eac() {
-    }
+    UnkStruct_020d0eac() {}
     virtual ~UnkStruct_020d0eac();
     virtual s32 func_v0();
     virtual s32 func_v3();

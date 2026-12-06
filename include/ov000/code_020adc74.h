@@ -32,7 +32,6 @@ struct Unk020adc74C {
     /* 10 */ u8 pad_10[4];
 };
 
-
 extern u8 *data_ov000_020c7258;
 extern u32 data_ov000_020c76f4[];
 extern u8 data_ov000_020cacc0[2];
@@ -50,7 +49,6 @@ extern u16 *data_ov000_020cad18;
 extern s32 *data_ov000_020cad1c;
 extern s32 *data_ov000_020cad20;
 extern Unk020c356cFn data_ov000_020cae80[3];
-
 
 void func_0200738c(void);
 void func_ov000_020a04c0(void *a, void *b, s32 c);

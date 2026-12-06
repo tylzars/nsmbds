@@ -497,8 +497,7 @@ BOOL UnkStruct_0213f470::func_ov024_0213c664() {
     a.mUnk_04 = 0x8000;
     a.mUnk_08 = 0x10000;
     a.mUnk_0c = 0x10000;
-    if (func_0200aed8(&mUnk_650, &a, mUnk_2be) != 0 ||
-        func_ov000_0209ae88(&mUnk_650, &a, mUnk_2be) != 0) {
+    if (func_0200aed8(&mUnk_650, &a, mUnk_2be) != 0 || func_ov000_0209ae88(&mUnk_650, &a, mUnk_2be) != 0) {
         return TRUE;
     }
     return FALSE;

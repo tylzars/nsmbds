@@ -1,8 +1,6 @@
 #include "ov010/code_020ed9dc.h"
 #include "ov010/code_020eab14.h"
 
-
-
 void UnkStruct_020ea010::func_ov010_020ed9dc(s32 b, s32 c) {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mUnk_38.mUnk_04;

@@ -40,5 +40,4 @@ extern "C" {
 void func_ov130_0212b9b0(void);
 }
 
-
 void func_02024f1c(void);

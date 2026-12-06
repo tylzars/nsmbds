@@ -111,8 +111,7 @@ typedef void (UnkStruct_020ec240::*Unk020ec240Fn)();
 
 class UnkStruct_020ec240 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020ec240() {
-    }
+    UnkStruct_020ec240() {}
     virtual ~UnkStruct_020ec240();
     virtual s32 func_v0();
     virtual s32 func_v6();

@@ -43,8 +43,7 @@ extern u32 data_ov000_020ca8d0;
 extern u8 data_ov000_020cbfc0[];
 extern u8 data_ov000_020cbfc4[];
 
-extern "C" {
-}
+extern "C" {}
 
 u32 func_0201f53c(u32 a, u32 b, u32 c);
 void func_02011df4(s32 a);

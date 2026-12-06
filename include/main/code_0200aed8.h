@@ -7,7 +7,6 @@
 #include "main/code_0200ce10.h"
 #include "main/code_0200bed4.h"
 
-
 extern Unk0200ace4 data_ov000_020caef8[];
 
 struct Unk0200b2ac {
@@ -27,7 +26,6 @@ struct Unk0212f62c {
     /* 00 */ Unk0200b758 *mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 extern s32 data_02085a7c;
 extern u32 data_ov000_020ca8d0;

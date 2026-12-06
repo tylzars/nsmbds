@@ -226,7 +226,7 @@ void func_0204ef5c(void) {
     if (data_0208fba8 == 0) {
         p = data_0208fd48;
         for (i = 0; i < 16; i++, p++) {
-            MIi_CpuClear32(0, (u32 *)p, 20);
+            MIi_CpuClear32(0, (u32 *) p, 20);
             NNS_SndHandleInit(&p->mUnk_00);
         }
     }
@@ -266,7 +266,7 @@ void func_0204f20c(u8 *a) {
     NNS_SndArcPlayerSetup(0);
     p = data_0208fd48;
     for (i = 0; i < 16; i++, p++) {
-        MIi_CpuClear32(0, (u32 *)p, 20);
+        MIi_CpuClear32(0, (u32 *) p, 20);
         NNS_SndHandleInit(&p->mUnk_00);
     }
     data_0208fba4 = 1;
@@ -284,7 +284,7 @@ void func_0204f2e0(void *a, s32 b) {
 }
 
 void func_0204f324(Unk0204f334 *a, s32 b) {
-    func_0204fd18((Unk0204f4e0M *)a, b, a->mUnk_1c);
+    func_0204fd18((Unk0204f4e0M *) a, b, a->mUnk_1c);
 }
 
 Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *mgr, s32 resourceId, s32 pos, void *param,
@@ -332,7 +332,7 @@ void SPLManager_Draw(Unk0204f334 *a, s32 b) {
         do {
             a->mUnk_40 = n;
             if (n->mUnk_0b == 0) {
-                SPLManager_DoDraw((Unk0204f4e0M *)a);
+                SPLManager_DoDraw((Unk0204f4e0M *) a);
             }
             n = n->mUnk_00;
         } while (n != 0);
@@ -344,7 +344,7 @@ void SPLManager_Draw(Unk0204f334 *a, s32 b) {
         do {
             a->mUnk_40 = n;
             if (n->mUnk_0b == 0) {
-                SPLManager_DoDraw((Unk0204f4e0M *)a);
+                SPLManager_DoDraw((Unk0204f4e0M *) a);
             }
             n = n->mUnk_04;
         } while (n != 0);

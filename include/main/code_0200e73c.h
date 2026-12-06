@@ -78,8 +78,7 @@ extern u8 data_0203ab88[6];
 extern u32 data_0203ab90[4][2];
 extern u16 data_0203bf9c[16];
 
-extern "C" {
-}
+extern "C" {}
 
 void func_02044308(void *a, u32 b);
 BOOL func_02011058(void);

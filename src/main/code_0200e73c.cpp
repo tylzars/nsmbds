@@ -255,19 +255,17 @@ void func_0200ec78(void) {
 }
 
 BOOL func_0200ec2c(void) {
-  s32 i;
-  u8 n;
-  Unk02088850 *p;
-  for (i = 0, n = data_0208882c; i < n; i++)
-  {
-    p = &data_02088850[i];
-    if (p->mUnk_1c != 0)
-    {
-      return 1;
+    s32 i;
+    u8 n;
+    Unk02088850 *p;
+    for (i = 0, n = data_0208882c; i < n; i++) {
+        p = &data_02088850[i];
+        if (p->mUnk_1c != 0) {
+            return 1;
+        }
     }
-  }
 
-  return 0;
+    return 0;
 }
 
 u32 func_0200ebe0(void) {
@@ -358,18 +356,18 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
         return;
     }
     switch (m) {
-    case 0x100010:
-        s = 64;
-        break;
-    case 0x200010:
-        s = 128;
-        break;
-    case 0x300010:
-        s = 256;
-        break;
-    default:
-        s = 32;
-        break;
+        case 0x100010:
+            s = 64;
+            break;
+        case 0x200010:
+            s = 128;
+            break;
+        case 0x300010:
+            s = 256;
+            break;
+        default:
+            s = 32;
+            break;
     }
     p = (u8 *) a + s * d;
     MIi_CpuCopyFast(b, p, 0x40);

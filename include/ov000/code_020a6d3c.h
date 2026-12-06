@@ -11,7 +11,6 @@ class UnkStruct_020b2408;
 #include "ov000/code_020a6568.h"
 #include "ov000/code_020abcfc.h"
 
-
 struct Unk020c70a0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

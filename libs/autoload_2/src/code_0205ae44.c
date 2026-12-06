@@ -7,7 +7,6 @@ extern u8 data_020802e1[][4];
 extern u8 data_020802e2[][4];
 extern u8 data_020802e3[][4];
 
-
 void getMdlScale_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *rs;
     NNSG3dResDict *nodeInfo;

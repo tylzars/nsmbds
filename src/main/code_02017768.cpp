@@ -22,11 +22,9 @@ static inline void *func_02017a90_inline4(u32 a) {
     return func_02017a90_inline2() + a;
 }
 
-UnkStruct_02018160::UnkStruct_02018160() {
-}
+UnkStruct_02018160::UnkStruct_02018160() {}
 
-UnkStruct_02018160::~UnkStruct_02018160() {
-}
+UnkStruct_02018160::~UnkStruct_02018160() {}
 
 void UnkStruct_02018160::func_02018170(u32 a) {
     u32 n = func_v6();
@@ -54,8 +52,7 @@ UnkStruct_02017768::UnkStruct_02017768() {
     mUnk_ac = -1;
 }
 
-UnkStruct_02017768::~UnkStruct_02017768() {
-}
+UnkStruct_02017768::~UnkStruct_02017768() {}
 
 void UnkStruct_02017768::func_020180c0(s32 a) {
     mUnk_04 = func_020087f0(func_02017190(a));

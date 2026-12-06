@@ -71,8 +71,9 @@ void OS_InitThread(void) {
     data_02094384.mProfiler = 0;
     data_020942b4.mUnk_08 = &data_02094384;
     data_020942b4.mUnk_04 = &data_02094384;
-    e = (s32) SDK_SYS_STACKSIZE <= 0 ? (u8 *) 0x027e0840 - (s32) SDK_SYS_STACKSIZE
-                                 : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) - (s32) SDK_SYS_STACKSIZE;
+    e = (s32) SDK_SYS_STACKSIZE <= 0
+            ? (u8 *) 0x027e0840 - (s32) SDK_SYS_STACKSIZE
+            : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) - (s32) SDK_SYS_STACKSIZE;
     t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
     data_02094384.mStackBottom = t;
     data_02094384.mStackTop = e;
@@ -138,7 +139,7 @@ void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg) {
         thread->mR0 = arg;
         thread->mCpsr |= 0x80;
         thread->mState = 1;
-        OS_LoadContext((u8 *)thread);
+        OS_LoadContext((u8 *) thread);
     } else {
         OSi_ExitThread(arg);
     }

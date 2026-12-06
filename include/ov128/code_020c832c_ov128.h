@@ -116,8 +116,7 @@ public:
     void func_ov128_020ca858(s32 a);
     void func_ov128_020caa04(s32 a);
     void func_ov128_020caa4c();
-    UnkStruct_020cbb38() {
-    }
+    UnkStruct_020cbb38() {}
     void func_ov128_020caae4();
     void func_ov128_020cafd0();
     void func_ov128_020cb058();

@@ -68,8 +68,7 @@ extern const Unk020148b4C data_02026734[12];
 extern s32 data_0208b668;
 extern s32 (*data_02039824)(void);
 
-extern "C" {
-}
+extern "C" {}
 
 void func_02017164(void *a, u32 b);
 void func_02017184(void *a, u32 b);

@@ -45,5 +45,4 @@ extern Unk0209b040B data_ov000_020c529c[326];
 
 u16 *func_ov000_02098788(u32 a);
 
-
 void func_0201f624(s32 a, s32 b);

@@ -20,7 +20,7 @@ static inline void func_01fff93c_inlineB(u8 *a, const Unk020cac04 *p) {
 
     t = a + (p->mUnk_04 >> 1);
     if (p->mUnk_04 & 1) {
-        f = *(void (**)(void *)) (*(u8 **) t + p->mUnk_00);
+        f = *(void (**)(void *))(*(u8 **) t + p->mUnk_00);
     } else {
         f = (void (*)(void *)) p->mUnk_00;
     }
@@ -151,11 +151,13 @@ void UnkStruct_020b2408::func_01fffc20() {
     } else {
         if (data_ov000_020cad00[a] != 0) {
             MI_StopDma(2);
-            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_ov000_020cad18 : data_ov000_020cad34, (void *) &reg_G2_BG1OFS, 2);
+            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_ov000_020cad18 : data_ov000_020cad34,
+                          (void *) &reg_G2_BG1OFS, 2);
         }
         if (data_ov000_020cad50[a] != 0) {
             MI_StopDma(1);
-            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_ov000_020cad20 : data_ov000_020cad1c, (void *) 0x04000038, 4);
+            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_ov000_020cad20 : data_ov000_020cad1c, (void *) 0x04000038,
+                          4);
         }
     }
 }

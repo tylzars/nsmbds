@@ -98,7 +98,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
 
                 r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x16), &x20);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (k != 0 ? v : v);
+                f = (void (*)(u32, s32))(k != 0 ? v : v);
                 if ((k != 0 ? (u8) a->mUnk_1c.mUnk_00[x16] : *(u8 *) (a->mUnk_18 + x16)) != 0) {
                     f(a->mUnk_18 + x20, -1);
                 }
@@ -108,7 +108,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 i = hd & 0x20;
                 r = func_0207e880(b->mUnk_08 + 1, &x24);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i != 0 ? v : v);
+                f = (void (*)(u32, s32))(i != 0 ? v : v);
                 f(i != 0 ? a->mUnk_1c.mUnk_00[x24] : *(u32 *) (a->mUnk_18 + x24), -1);
                 b->mUnk_08 = r;
                 break;
@@ -117,7 +117,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 r = func_0207e7e8(r, &x32);
                 r = func_0207e7e8(r, &x36);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (hd != 0 ? v : v);
+                f = (void (*)(u32, s32))(hd != 0 ? v : v);
                 q = a->mUnk_18 + x28;
                 n = x32;
                 q += n * x36;
@@ -131,7 +131,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 i = hd & 0x20;
                 r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x40), &x44);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i != 0 ? v : v);
+                f = (void (*)(u32, s32))(i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x40] : *(u32 *) (a->mUnk_18 + x40);
                 f(m + x44, z);
                 b->mUnk_08 = r;
@@ -140,7 +140,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 i = hd & 0x20;
                 r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x48), &x52);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i != 0 ? v : v);
+                f = (void (*)(u32, s32))(i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x48] : *(u32 *) (a->mUnk_18 + x48);
                 f(m + x52, -1);
                 b->mUnk_08 = r;
@@ -149,7 +149,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 i2 = hd & 0x20;
                 r = func_0207e880(func_0207e880(func_0207e880(b->mUnk_08 + 1, &x56), &x60), &x64);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i2 != 0 ? v : v);
+                f = (void (*)(u32, s32))(i2 != 0 ? v : v);
                 if (((hd & 0x40) != 0 ? (s16) a->mUnk_1c.mUnk_00[x56] : *(s16 *) (a->mUnk_18 + x56)) != 0) {
                     m = i2 != 0 ? a->mUnk_1c.mUnk_00[x60] : *(u32 *) (a->mUnk_18 + x60);
                     f(m + x64, -1);
@@ -161,7 +161,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x68), &x72);
                 r = func_0207e7e8(func_0207e7e8(r, &x76), &x80);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i != 0 ? v : v);
+                f = (void (*)(u32, s32))(i != 0 ? v : v);
                 if (i != 0) {
                     m = a->mUnk_1c.mUnk_00[x68];
                     q = m + x72;
@@ -181,7 +181,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 i = hd & 0x20;
                 r = func_0207e880(b->mUnk_08 + 1, &x84);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i != 0 ? v : v);
+                f = (void (*)(u32, s32))(i != 0 ? v : v);
                 ((void (*)(u32)) f)(i != 0 ? a->mUnk_1c.mUnk_00[x84] : *(u32 *) (a->mUnk_18 + x84));
                 b->mUnk_08 = r;
                 break;
@@ -189,7 +189,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 i3 = hd & 0x20;
                 r = func_0207e880(func_0207e880(b->mUnk_08 + 1, &x88), &x92);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i3 != 0 ? v : v);
+                f = (void (*)(u32, s32))(i3 != 0 ? v : v);
                 if (((hd & 0x40) != 0 ? (u8) a->mUnk_1c.mUnk_00[x88] : *(u8 *) (a->mUnk_18 + x88)) != 0) {
                     ((void (*)(u32)) f)(i3 != 0 ? a->mUnk_1c.mUnk_00[x92] : *(u32 *) (a->mUnk_18 + x92));
                 }
@@ -231,7 +231,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 r = r + 4;
                 r = func_0207e880(r, &x128);
                 r = func_0207eeb4_inline(r, &v);
-                g = (void (*)(u32, u32)) (i != 0 ? v : v);
+                g = (void (*)(u32, u32))(i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x120] : *(u32 *) (a->mUnk_18 + x120);
                 g(m + x124, x132 + x128);
                 b->mUnk_08 = r;
@@ -242,7 +242,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 q2 = *r++ & 0x20;
                 r = func_0207e880(func_0207e880(r, &x140), &x148);
                 r = func_0207eeb4_inline(r, &v);
-                g = (void (*)(u32, u32)) (i != 0 ? v : v);
+                g = (void (*)(u32, u32))(i != 0 ? v : v);
                 m = i != 0 ? a->mUnk_1c.mUnk_00[x136] : *(u32 *) (a->mUnk_18 + x136);
                 n = q2 != 0 ? a->mUnk_1c.mUnk_00[x140] : *(u32 *) (a->mUnk_18 + x140);
                 g(m + x144, n + x148);
@@ -254,7 +254,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 y = *r++ & 0x20;
                 r = func_0207e7e8(func_0207e880(r, &x156), &x160);
                 r = func_0207eeb4_inline(r, &v);
-                f = (void (*)(u32, s32)) (i != 0 ? v : v);
+                f = (void (*)(u32, s32))(i != 0 ? v : v);
                 if (i != 0) {
                     m = a->mUnk_1c.mUnk_00[x152];
                 } else {

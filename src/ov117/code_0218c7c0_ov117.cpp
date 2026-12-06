@@ -25,8 +25,8 @@ BOOL func_ov117_0218c88c(void) {
 
 s32 UnkStruct_0218def4::func_v9() {
     UnkStruct_020391e8 v1(0x1000, 0x1000);
-    func_0200d578(data_ov054_0216fc30[data_ov117_0218de94[(mUnk_08 >> 24) & 7]], mUnk_5c.x, mUnk_5c.y,
-                  mUnk_404, 0, 3, &v1, mUnk_406, 0, 0);
+    func_0200d578(data_ov054_0216fc30[data_ov117_0218de94[(mUnk_08 >> 24) & 7]], mUnk_5c.x, mUnk_5c.y, mUnk_404, 0, 3,
+                  &v1, mUnk_406, 0, 0);
     return TRUE;
 }
 

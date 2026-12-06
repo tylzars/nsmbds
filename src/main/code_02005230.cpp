@@ -81,61 +81,61 @@ void func_02005b34(void) {
     data_020859e0 = e;
     b = e & (f ^ e);
     switch (d) {
-    case 0:
-        if (b & 0x2000) {
-            d = 5;
-        }
-        if (e == 0x321) {
+        case 0:
+            if (b & 0x2000) {
+                d = 5;
+            }
+            if (e == 0x321) {
+                d++;
+            }
+            break;
+        case 1:
+            if (e == 0) {
+                d++;
+            }
+            break;
+        case 2:
+            if (e & ~0x82) {
+                d = 0;
+            } else if (e == 0x82) {
+                d++;
+            }
+            break;
+        case 3:
+            if (e == 0) {
+                d++;
+            }
+            break;
+        case 4:
+            if (e & ~0xc) {
+                d = 0;
+            } else if (e == 0xc) {
+                d++;
+            }
+            break;
+        case 5:
+            func_02005d04();
+            func_02005eb0();
             d++;
-        }
-        break;
-    case 1:
-        if (e == 0) {
-            d++;
-        }
-        break;
-    case 2:
-        if (e & ~0x82) {
-            d = 0;
-        } else if (e == 0x82) {
-            d++;
-        }
-        break;
-    case 3:
-        if (e == 0) {
-            d++;
-        }
-        break;
-    case 4:
-        if (e & ~0xc) {
-            d = 0;
-        } else if (e == 0xc) {
-            d++;
-        }
-        break;
-    case 5:
-        func_02005d04();
-        func_02005eb0();
-        d++;
-    case 6:
-        func_02005eb0();
-        func_020061e4();
-        c = e & 4;
-        if (c && (b & 1) && c) {
-            if (OS_GetProcMode() == 31) {
-                Unk02044cc8 *g = data_0208b730;
-                Unk02044cc8 *h = data_0208b72c;
-                Unk02044cc8 *i = data_0208b720;
-                if (e & 0x20) {
-                    func_02044f74(g);
-                } else if (e & 0x10) {
-                    func_02044f74(i);
-                } else if (e & 0x40) {
-                    func_02044f74(h);
+        case 6:
+            func_02005eb0();
+            func_020061e4();
+            c = e & 4;
+            if (c && (b & 1) && c) {
+                if (OS_GetProcMode() == 31) {
+                    Unk02044cc8 *g = data_0208b730;
+                    Unk02044cc8 *h = data_0208b72c;
+                    Unk02044cc8 *i = data_0208b720;
+                    if (e & 0x20) {
+                        func_02044f74(g);
+                    } else if (e & 0x10) {
+                        func_02044f74(i);
+                    } else if (e & 0x40) {
+                        func_02044f74(h);
+                    }
                 }
             }
-        }
-        break;
+            break;
     }
     func_02005cdc();
     data_020859dc = d;
@@ -312,8 +312,7 @@ s32 func_02005624(void) {
     return 0;
 }
 
-void func_02005620(void) {
-}
+void func_02005620(void) {}
 
 void func_020055cc(void) {
     if (data_02085970 != 0) {
@@ -367,140 +366,106 @@ void func_020054bc(void) {
 }
 
 void func_02005230(void) {
-  u8 a;
-  u8 b;
-  s32 c;
-  BOOL d;
-  u8 e;
-  BOOL f;
-  BOOL g;
-  u16 h;
-  u8 i;
-  BOOL j;
-  a = data_020887fc;
-  b = data_0208596c;
-  c = data_0208597c;
-  d = 1;
-  j = 0;
-  if (a != 0)
-  {
-    j = a != 9;
-  }
-  if (!j)
-  {
-    if (func_02046080() == 0)
-    {
-      d = 0;
+    u8 a;
+    u8 b;
+    s32 c;
+    BOOL d;
+    u8 e;
+    BOOL f;
+    BOOL g;
+    u16 h;
+    u8 i;
+    BOOL j;
+    a = data_020887fc;
+    b = data_0208596c;
+    c = data_0208597c;
+    d = 1;
+    j = 0;
+    if (a != 0) {
+        j = a != 9;
     }
-  }
-  if (d)
-  {
-    data_02085974 |= 2;
-  }
-  else
-  {
-    data_02085974 &= ~2;
-  }
-  e = data_02085974;
-  f = (e & ~0x1f) != 0;
-  g = (e & 0x1f) != 0;
-  h = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
-  i = data_02039810;
-  d = (h & 0x8000) >> 15;
-  if (b == 0 && d != 0 && !f)
-  {
-    data_02039814();
-    func_020055cc();
-    b = 1;
-  }
-  if (b == 1)
-  {
-    c = data_0203981c();
-    b = 2;
-  }
-  if (b == 2)
-  {
-    if (!d)
-    {
-      func_02005510();
-      b = 5;
-      c = 1;
+    if (!j) {
+        if (func_02046080() == 0) {
+            d = 0;
+        }
     }
-    else
-      if (c <= 0)
-    {
-      if (g)
-      {
-        PM_SetLCDPower(0);
-      }
-      b = 3;
+    if (d) {
+        data_02085974 |= 2;
+    } else {
+        data_02085974 &= ~2;
     }
-    else
-    {
-      c -= i;
+    e = data_02085974;
+    f = (e & ~0x1f) != 0;
+    g = (e & 0x1f) != 0;
+    h = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
+    i = data_02039810;
+    d = (h & 0x8000) >> 15;
+    if (b == 0 && d != 0 && !f) {
+        data_02039814();
+        func_020055cc();
+        b = 1;
     }
-  }
-  if (b == 3)
-  {
-    data_02085978 = 1;
-    data_02085980 = 0;
-    if (!g)
-    {
-      func_020054bc();
-      PM_GoSleepMode(12, 0, 0);
-      b = 4;
+    if (b == 1) {
+        c = data_0203981c();
+        b = 2;
     }
-    else
-      if (!d)
-    {
-      b = 4;
+    if (b == 2) {
+        if (!d) {
+            func_02005510();
+            b = 5;
+            c = 1;
+        } else if (c <= 0) {
+            if (g) {
+                PM_SetLCDPower(0);
+            }
+            b = 3;
+        } else {
+            c -= i;
+        }
     }
-  }
-  if (b == 4)
-  {
-    if (PM_GetLCDPower() == 1 || PM_SetLCDPower(1) == 1)
-    {
-      func_02005510();
-      b = 5;
-      c = 1;
+    if (b == 3) {
+        data_02085978 = 1;
+        data_02085980 = 0;
+        if (!g) {
+            func_020054bc();
+            PM_GoSleepMode(12, 0, 0);
+            b = 4;
+        } else if (!d) {
+            b = 4;
+        }
     }
-  }
-  if (b == 5)
-  {
-    if (c <= 0)
-    {
-      if (!f)
-      {
-        c = data_02039820();
-        b = 6;
-      }
+    if (b == 4) {
+        if (PM_GetLCDPower() == 1 || PM_SetLCDPower(1) == 1) {
+            func_02005510();
+            b = 5;
+            c = 1;
+        }
     }
-    else
-    {
-      c -= i;
+    if (b == 5) {
+        if (c <= 0) {
+            if (!f) {
+                c = data_02039820();
+                b = 6;
+            }
+        } else {
+            c -= i;
+        }
     }
-  }
-  if (b == 6)
-  {
-    if (c > 0)
-    {
-      c -= i;
+    if (b == 6) {
+        if (c > 0) {
+            c -= i;
+        } else {
+            data_02039818();
+            b = 0;
+        }
     }
-    else
-    {
-      data_02039818();
-      b = 0;
+    if (data_02085978 != 0 && !d) {
+        data_02085980 += i;
+        if (data_02085980 >= 30) {
+            data_02085978 = 0;
+            data_02085980 = 0;
+        }
     }
-  }
-  if (data_02085978 != 0 && !d)
-  {
-    data_02085980 += i;
-    if (data_02085980 >= 30)
-    {
-      data_02085978 = 0;
-      data_02085980 = 0;
-    }
-  }
-  data_0208596c = b;
-  data_0208597c = c;
+    data_0208596c = b;
+    data_0208597c = c;
 }

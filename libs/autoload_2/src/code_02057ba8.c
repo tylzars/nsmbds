@@ -42,7 +42,7 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3
 }
 
 void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl) {
-    MIi_CpuClear32(0, (u32 *)renderObj, 0x54);
+    MIi_CpuClear32(0, (u32 *) renderObj, 0x54);
     renderObj->mFuncBlendMat = data_020853fc;
     renderObj->mFuncBlendJnt = data_020853f8;
     renderObj->mFuncBlendVis = data_020853f4;
@@ -94,18 +94,18 @@ void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmOb
 
     c = pAnmObj->mResAnm;
     switch (*(u8 *) c) {
-    case 'M':
-        updateHintVec_(pRenderObj->mHintMatAnmExist, pAnmObj);
-        addLink_(&pRenderObj->mAnmMat, pAnmObj);
-        break;
-    case 'J':
-        updateHintVec_(pRenderObj->mHintJntAnmExist, pAnmObj);
-        addLink_(&pRenderObj->mAnmJnt, pAnmObj);
-        break;
-    case 'V':
-        updateHintVec_(pRenderObj->mHintVisAnmExist, pAnmObj);
-        addLink_(&pRenderObj->mAnmVis, pAnmObj);
-        break;
+        case 'M':
+            updateHintVec_(pRenderObj->mHintMatAnmExist, pAnmObj);
+            addLink_(&pRenderObj->mAnmMat, pAnmObj);
+            break;
+        case 'J':
+            updateHintVec_(pRenderObj->mHintJntAnmExist, pAnmObj);
+            addLink_(&pRenderObj->mAnmJnt, pAnmObj);
+            break;
+        case 'V':
+            updateHintVec_(pRenderObj->mHintVisAnmExist, pAnmObj);
+            addLink_(&pRenderObj->mAnmVis, pAnmObj);
+            break;
     }
 }
 

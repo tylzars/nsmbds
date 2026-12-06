@@ -369,8 +369,7 @@ s32 UnkStruct_021482f4::func_v0() {
     mUnk_714 = 0x1000;
     mUnk_726 = 0;
     mUnk_71c = 0;
-    mUnk_688.func_ov010_020fa33c(v1.mUnk_1c, &mUnk_6e8, &mUnk_cc, &mUnk_b4,
-                                 v1.mUnk_00, 0);
+    mUnk_688.func_ov010_020fa33c(v1.mUnk_1c, &mUnk_6e8, &mUnk_cc, &mUnk_b4, v1.mUnk_00, 0);
     mUnk_5c.x = mUnk_6e8.x;
     mUnk_5c.y = mUnk_6e8.y;
     mUnk_5c.z = mUnk_6e8.z;

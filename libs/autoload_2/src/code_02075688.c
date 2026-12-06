@@ -488,60 +488,60 @@ void MBi_SetSegmentInfo(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d) {
     u32 n;
 
     switch (*b) {
-    case 0:
-        q = a->mUnk_028;
-        if (q[0] >= 0x02000000 && q[0] < 0x022c0000 && q[0] + q[1] <= 0x022c0000) {
-            c->mUnk_08 = q[1];
-            c->mUnk_04 = q[0];
-            c->mUnk_00 = c->mUnk_04;
-            c->mUnk_0c = 0;
+        case 0:
+            q = a->mUnk_028;
+            if (q[0] >= 0x02000000 && q[0] < 0x022c0000 && q[0] + q[1] <= 0x022c0000) {
+                c->mUnk_08 = q[1];
+                c->mUnk_04 = q[0];
+                c->mUnk_00 = c->mUnk_04;
+                c->mUnk_0c = 0;
+                return;
+            }
+            func_020045ec();
             return;
-        }
-        func_020045ec();
-        return;
-    case 1:
-        q = a->mUnk_038;
-        x = q[0];
-        n = q[1];
-        f1 = 0;
-        f2 = 0;
-        end = x + n;
-        if (x >= 0x02000000 && x < 0x023fe800) {
-            if (end > 0x02300000) {
-                if (end < 0x023fe800 && n <= 0x40000) {
+        case 1:
+            q = a->mUnk_038;
+            x = q[0];
+            n = q[1];
+            f1 = 0;
+            f2 = 0;
+            end = x + n;
+            if (x >= 0x02000000 && x < 0x023fe800) {
+                if (end > 0x02300000) {
+                    if (end < 0x023fe800 && n <= 0x40000) {
+                        f2 = 1;
+                    } else {
+                        f1 = 1;
+                    }
+                }
+            } else if (x >= 0x037f8000 && x < 0x0380f000) {
+                if (end <= 0x0380f000) {
                     f2 = 1;
                 } else {
                     f1 = 1;
                 }
-            }
-        } else if (x >= 0x037f8000 && x < 0x0380f000) {
-            if (end <= 0x0380f000) {
-                f2 = 1;
             } else {
                 f1 = 1;
             }
-        } else {
-            f1 = 1;
-        }
-        if (f1 == 1) {
-            func_020045ec();
-        }
-        c->mUnk_08 = q[1];
-        c->mUnk_04 = q[0];
-        if (f2 == 0) {
+            if (f1 == 1) {
+                func_020045ec();
+            }
+            c->mUnk_08 = q[1];
+            c->mUnk_04 = q[0];
+            if (f2 == 0) {
+                c->mUnk_00 = c->mUnk_04;
+            } else {
+                c->mUnk_00 = *d;
+                *d = *d + c->mUnk_08;
+            }
+            c->mUnk_0c = 1;
+            return;
+        case 2:
+            c->mUnk_08 = 352;
+            c->mUnk_04 = 0x027ffe00;
             c->mUnk_00 = c->mUnk_04;
-        } else {
-            c->mUnk_00 = *d;
-            *d = *d + c->mUnk_08;
-        }
-        c->mUnk_0c = 1;
-        return;
-    case 2:
-        c->mUnk_08 = 352;
-        c->mUnk_04 = 0x027ffe00;
-        c->mUnk_00 = c->mUnk_04;
-        c->mUnk_0c = 0;
-        return;
+            c->mUnk_0c = 0;
+            return;
     }
 }
 
@@ -621,26 +621,26 @@ s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) 
 
 s32 MBi_IsAbleToRecv(s32 a, u32 b, u32 c) {
     switch (MBi_defaultLoadSegList[a]) {
-    case 2:
-        if (b >= 0x027ffe00 && b + c <= 0x027fff60) {
-            return 1;
-        }
-        break;
-    case 0:
-        if (b >= 0x02000000 && b + c <= 0x022c0000) {
-            return 1;
-        }
-        break;
-    case 1:
-        if (b >= 0x022c0000 && b + c <= 0x02300000) {
-            return 1;
-        }
-        if (b >= 0x02000000 && b + c <= 0x02300000) {
-            return 1;
-        }
-        break;
-    default:
-        return 0;
+        case 2:
+            if (b >= 0x027ffe00 && b + c <= 0x027fff60) {
+                return 1;
+            }
+            break;
+        case 0:
+            if (b >= 0x02000000 && b + c <= 0x022c0000) {
+                return 1;
+            }
+            break;
+        case 1:
+            if (b >= 0x022c0000 && b + c <= 0x02300000) {
+                return 1;
+            }
+            if (b >= 0x02000000 && b + c <= 0x02300000) {
+                return 1;
+            }
+            break;
+        default:
+            return 0;
     }
     return 0;
 }
@@ -725,25 +725,25 @@ s32 MB_CommResponseRequest(s32 a, s32 b) {
 
     intr = OS_DisableInterrupts();
     switch (b) {
-    case 0:
-        c = 10;
-        y = 4;
-        break;
-    case 1:
-        c = 10;
-        y = 3;
-        break;
-    case 2:
-        c = 14;
-        y = 2;
-        break;
-    case 3:
-        c = 7;
-        y = 5;
-        break;
-    default:
-        OS_RestoreInterrupts(intr);
-        return 0;
+        case 0:
+            c = 10;
+            y = 4;
+            break;
+        case 1:
+            c = 10;
+            y = 3;
+            break;
+        case 2:
+            c = 14;
+            y = 2;
+            break;
+        case 3:
+            c = 7;
+            y = 5;
+            break;
+        default:
+            OS_RestoreInterrupts(intr);
+            return 0;
     }
     if (data_0209804c != 0) {
         if (IsChildAidValid(a) != 0) {
@@ -780,125 +780,125 @@ void MBi_CommParentCallback(s32 a, Unk02075688M *b) {
     void (*cb)(s32 a, s32 b, s32 c);
 
     switch (a) {
-    case 21:
-        MBi_CommChangeParentState(0, 1, (s32) b);
-        break;
-    case 0:
-        if (b->mUnk_10 != 0 && b->mUnk_10 < 16) {
-            MBi_CommChangeParentState(b->mUnk_10, 2, (s32) b);
-        }
-        break;
-    case 1:
-        if (b->mUnk_10 != 0 && b->mUnk_10 < 16) {
-            data_0209804c->mUnk_148a[b->mUnk_10 - 1] = 0;
-            MI_CpuFill8(&data_0209804c->mUnk_14a8[b->mUnk_10 - 1], 0, 4);
-            MI_CpuFill8(&data_0209804c->mUnk_1340[b->mUnk_10 - 1], 0, 22);
-            MBi_ClearParentPieceBuffer(b->mUnk_10);
-            data_0209804c->mUnk_1754[b->mUnk_10 - 1] = 0;
-            id = b->mUnk_10;
-            id1 = id - 1;
-            slot = data_0209804c->mUnk_1526[id1];
-            if (slot != -1) {
-                k = slot;
-                UNK_ENTRY(k).mUnk_5c6 &= ~(1 << id);
-                UNK_ENTRY(k).mUnk_5c8 |= 1 << id;
-                data_0209804c->mUnk_1526[id1] = -1;
-                UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
-            }
-            if (data_0209804c->mUnk_1536 & (1 << b->mUnk_10)) {
-                data_0209804c->mUnk_1535--;
-                data_0209804c->mUnk_1536 &= ~(1 << b->mUnk_10);
-            }
-            if (data_0209804c->mUnk_14e8[b->mUnk_10 - 1] == 8) {
-                MBi_CommChangeParentState(b->mUnk_10, 9, 0);
-            }
-            MBi_CommChangeParentState(b->mUnk_10, 3, (s32) b);
-            data_0209804c->mUnk_14e8[b->mUnk_10 - 1] = 0;
-        }
-        break;
-    case 3:
-        MBi_CommParentRecvData(b);
-        break;
-    case 25:
-        MBi_CommParentSendData();
-        break;
-    case 28:
-        for (k = 0; k < 16; k++) {
-            if (data_0209804c->mUnk_1788[k].mUnk_5ca != 0 && data_0209804c->mUnk_1788[k].mUnk_5c8 != 0) {
-                MB_UpdateGameInfoMember((struct Unk02077340 *) data_0209804c->mUnk_1788[k].mUnk_0e4,
-                                        data_0209804c->mUnk_1340, data_0209804c->mUnk_1788[k].mUnk_5c6,
-                                        data_0209804c->mUnk_1788[k].mUnk_5c8);
-                data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;
-            }
-        }
-        MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());
-        break;
-    case 17:
-        break;
-    case 255:
-        switch (b->mUnk_02) {
-        case 1:
-        case 4:
-        case 5:
-        case 6:
-        case 8:
-        case 9:
-            MBi_CommCallParentError(0, 9);
-            break;
-        case 0:
-        case 2:
-        case 3:
-        case 7:
-        case 10:
-        case 11:
-        case 12:
-        case 13:
-        case 14:
-        case 15:
-        default:
-            MBi_CommCallParentError(0, 8);
-            break;
-        }
-        break;
-    case 256:
-        switch (b->mUnk_00) {
-        case 0:
-        case 7:
-        case 8:
-        case 13:
-        case 14:
-        case 15:
-        case 17:
-        case 18:
         case 21:
-        case 25:
-        case 29:
-            MBi_CommCallParentError(0, 9);
+            MBi_CommChangeParentState(0, 1, (s32) b);
+            break;
+        case 0:
+            if (b->mUnk_10 != 0 && b->mUnk_10 < 16) {
+                MBi_CommChangeParentState(b->mUnk_10, 2, (s32) b);
+            }
             break;
         case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 9:
-        case 10:
-        case 11:
-        case 12:
-        case 16:
-        case 19:
-        case 20:
-        case 22:
-        case 23:
-        case 24:
-        case 26:
-        case 27:
-        case 28:
-        default:
-            MBi_CommCallParentError(0, 8);
+            if (b->mUnk_10 != 0 && b->mUnk_10 < 16) {
+                data_0209804c->mUnk_148a[b->mUnk_10 - 1] = 0;
+                MI_CpuFill8(&data_0209804c->mUnk_14a8[b->mUnk_10 - 1], 0, 4);
+                MI_CpuFill8(&data_0209804c->mUnk_1340[b->mUnk_10 - 1], 0, 22);
+                MBi_ClearParentPieceBuffer(b->mUnk_10);
+                data_0209804c->mUnk_1754[b->mUnk_10 - 1] = 0;
+                id = b->mUnk_10;
+                id1 = id - 1;
+                slot = data_0209804c->mUnk_1526[id1];
+                if (slot != -1) {
+                    k = slot;
+                    UNK_ENTRY(k).mUnk_5c6 &= ~(1 << id);
+                    UNK_ENTRY(k).mUnk_5c8 |= 1 << id;
+                    data_0209804c->mUnk_1526[id1] = -1;
+                    UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
+                }
+                if (data_0209804c->mUnk_1536 & (1 << b->mUnk_10)) {
+                    data_0209804c->mUnk_1535--;
+                    data_0209804c->mUnk_1536 &= ~(1 << b->mUnk_10);
+                }
+                if (data_0209804c->mUnk_14e8[b->mUnk_10 - 1] == 8) {
+                    MBi_CommChangeParentState(b->mUnk_10, 9, 0);
+                }
+                MBi_CommChangeParentState(b->mUnk_10, 3, (s32) b);
+                data_0209804c->mUnk_14e8[b->mUnk_10 - 1] = 0;
+            }
             break;
-        }
-        break;
+        case 3:
+            MBi_CommParentRecvData(b);
+            break;
+        case 25:
+            MBi_CommParentSendData();
+            break;
+        case 28:
+            for (k = 0; k < 16; k++) {
+                if (data_0209804c->mUnk_1788[k].mUnk_5ca != 0 && data_0209804c->mUnk_1788[k].mUnk_5c8 != 0) {
+                    MB_UpdateGameInfoMember((struct Unk02077340 *) data_0209804c->mUnk_1788[k].mUnk_0e4,
+                                            data_0209804c->mUnk_1340, data_0209804c->mUnk_1788[k].mUnk_5c6,
+                                            data_0209804c->mUnk_1788[k].mUnk_5c8);
+                    data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;
+                }
+            }
+            MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());
+            break;
+        case 17:
+            break;
+        case 255:
+            switch (b->mUnk_02) {
+                case 1:
+                case 4:
+                case 5:
+                case 6:
+                case 8:
+                case 9:
+                    MBi_CommCallParentError(0, 9);
+                    break;
+                case 0:
+                case 2:
+                case 3:
+                case 7:
+                case 10:
+                case 11:
+                case 12:
+                case 13:
+                case 14:
+                case 15:
+                default:
+                    MBi_CommCallParentError(0, 8);
+                    break;
+            }
+            break;
+        case 256:
+            switch (b->mUnk_00) {
+                case 0:
+                case 7:
+                case 8:
+                case 13:
+                case 14:
+                case 15:
+                case 17:
+                case 18:
+                case 21:
+                case 25:
+                case 29:
+                    MBi_CommCallParentError(0, 9);
+                    break;
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 9:
+                case 10:
+                case 11:
+                case 12:
+                case 16:
+                case 19:
+                case 20:
+                case 22:
+                case 23:
+                case 24:
+                case 26:
+                case 27:
+                case 28:
+                default:
+                    MBi_CommCallParentError(0, 8);
+                    break;
+            }
+            break;
     }
     if (a == 17) {
         cb = data_0209804c->mUnk_14e4;

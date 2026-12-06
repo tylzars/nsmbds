@@ -1,8 +1,6 @@
 #include "ov129/code_020fe950_ov129.h"
 #include "main/code_02010094.h"
 
-
-
 void UnkStruct_020fc7e8::func_v19(s32 a) {
     mUnk_c0 = &UnkStruct_020fc7e8::func_ov129_020fdbb4;
     mUnk_380.func_ov129_020c0b14();

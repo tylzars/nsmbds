@@ -51,7 +51,6 @@ struct Unk02020608D {
 typedef void (UnkStruct_021284e8::*Unk02020608Fn0)();
 typedef void (UnkStruct_021284e8::*Unk02020608Fn1)(s32);
 
-
 class UnkStruct_020141b8 {
 public:
     UnkStruct_020141b8();

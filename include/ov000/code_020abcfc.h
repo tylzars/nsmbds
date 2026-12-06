@@ -70,7 +70,6 @@ struct Unk020abcfcF {
     /* 08 */ u32 mUnk_08;
 };
 
-
 void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
 
 extern s32 data_ov000_020cab18;

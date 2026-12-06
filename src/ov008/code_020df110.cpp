@@ -1409,7 +1409,8 @@ void func_ov008_020dfb10(s32 a, s32 b) {
                 }
                 s32 v6 =
                     (((OFFSET_PTR(Unk020ee8dc, data_ov008_020ee8dc, a * 12)->mUnk_08 % data_ov008_020ef064[v1]) << 16) /
-                     data_ov008_020ef064[v1]) & 0xffff;
+                     data_ov008_020ef064[v1]) &
+                    0xffff;
                 s32 v7 = (data_02080304[((v6 >> 4) << 1) + 1] + 0x1000) * v4 >> 9;
                 v7 -= v4 << 3;
                 data_ov008_020ef864[v1] += v7;

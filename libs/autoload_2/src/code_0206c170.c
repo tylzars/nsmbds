@@ -47,21 +47,21 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     switch (h & 0xff) {
         case 0:
             switch (f) {
-            case 0:
-                e.mUnk_00 = *(u16 *) 0x027fffaa;
-                e.mUnk_02 = *(u16 *) 0x027fffac;
-                data_02096178.mUnk_32 = 0;
-                data_02096178.mUnk_04 = e.mUnk_00_0;
-                data_02096178.mUnk_06 = e.mUnk_00_12;
-                data_02096178.mUnk_08 = (u8) e.mUnk_00_24;
-                data_02096178.mUnk_0a = (u8) e.mUnk_00_25;
-                break;
-            case 1:
-                data_02096178.mUnk_32 = 2;
-                break;
-            case 2:
-                data_02096178.mUnk_32 = 0;
-                break;
+                case 0:
+                    e.mUnk_00 = *(u16 *) 0x027fffaa;
+                    e.mUnk_02 = *(u16 *) 0x027fffac;
+                    data_02096178.mUnk_32 = 0;
+                    data_02096178.mUnk_04 = e.mUnk_00_0;
+                    data_02096178.mUnk_06 = e.mUnk_00_12;
+                    data_02096178.mUnk_08 = (u8) e.mUnk_00_24;
+                    data_02096178.mUnk_0a = (u8) e.mUnk_00_25;
+                    break;
+                case 1:
+                    data_02096178.mUnk_32 = 2;
+                    break;
+                case 2:
+                    data_02096178.mUnk_32 = 0;
+                    break;
             }
             data_02096178.mUnk_36 &= ~(1 << f);
             if (data_02096178.mUnk_00 != 0) {
@@ -104,5 +104,5 @@ void TP_Init(void) {
     data_02096178.mUnk_34 = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b))TPi_TpCallback);
+    PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b)) TPi_TpCallback);
 }

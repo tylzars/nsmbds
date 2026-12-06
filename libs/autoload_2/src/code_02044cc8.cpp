@@ -27,7 +27,6 @@ extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
 #include "autoload_3/data_0208b718.h"
 #include "autoload_3/data_02094264.h"
 extern void (*data_0208b728)(void *a, void *b);
-
 }
 
 u16 data_020850e8 __attribute__((aligned(4))) = 3;
@@ -210,11 +209,9 @@ u32 func_02044f34(Unk02044cc8 *self) {
     return r;
 }
 
-void func_02044f6c(void) {
-}
+void func_02044f6c(void) {}
 
-void func_02044f70(void) {
-}
+void func_02044f70(void) {}
 
 void func_02044f74(Unk02044cc8 *self) {
     func_020451f8(self);
@@ -317,11 +314,9 @@ s32 func_020451cc(void) {
     return 1;
 }
 
-void func_020451d4(void) {
-}
+void func_020451d4(void) {}
 
-void func_020451d8(void) {
-}
+void func_020451d8(void) {}
 
 void func_020451dc(Unk02044cc8 *self) {
     self->func_v3();

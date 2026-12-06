@@ -270,23 +270,23 @@ void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {
     p = &mUnk_5bc[d];
     if ((u8) (*p & 1) != 0) {
         switch (mUnk_5c2) {
-        case 1:
-            func_02007970(1, d);
-            if (c != 0) {
-                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
-            }
-            break;
-        case 2:
-            if (func_02013bd0(this) != 0) {
-                data_02085a28 = 3;
-                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
+            case 1:
+                func_02007970(1, d);
+                if (c != 0) {
+                    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
+                }
                 break;
-            }
-            mUnk_5c2 = 0;
-        default:
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mUnk_5a4);
-            reg_GX_DISPCNT &= ~0xe000;
-            break;
+            case 2:
+                if (func_02013bd0(this) != 0) {
+                    data_02085a28 = 3;
+                    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
+                    break;
+                }
+                mUnk_5c2 = 0;
+            default:
+                G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mUnk_5a4);
+                reg_GX_DISPCNT &= ~0xe000;
+                break;
         }
     }
     if ((u8) (*p & 2) != 0) {
@@ -377,40 +377,41 @@ void UnkStruct_020076ac::func_02007f70() {
     if (d != 0) {
         if ((u8) (mUnk_5bc[c] & 1) != 0) {
             switch (mUnk_5c2) {
-            case 1:
-                func_020076ac(c);
-                break;
-            case 2:
-                if (mUnk_5c3 != 0) {
-                    mUnk_5c3--;
-                    if (mUnk_5c3 == 0) {
-                        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
-                        G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30, data_02085c2c);
+                case 1:
+                    func_020076ac(c);
+                    break;
+                case 2:
+                    if (mUnk_5c3 != 0) {
+                        mUnk_5c3--;
+                        if (mUnk_5c3 == 0) {
+                            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
+                            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30,
+                                               data_02085c2c);
+                        }
                     }
-                }
-                q = &mUnk_5c0[c];
-                f = 31;
-                if (*q >= 8) {
-                    e.x = 0x1000;
-                    e.y = 0x1000;
-                    e.z = mUnk_5ac[c];
-                } else {
-                    s32 t = (0x1000 - mUnk_5ac[c]) * 384;
-                    if (t < 0x1000) {
-                        t = 0x1000;
+                    q = &mUnk_5c0[c];
+                    f = 31;
+                    if (*q >= 8) {
+                        e.x = 0x1000;
+                        e.y = 0x1000;
+                        e.z = mUnk_5ac[c];
+                    } else {
+                        s32 t = (0x1000 - mUnk_5ac[c]) * 384;
+                        if (t < 0x1000) {
+                            t = 0x1000;
+                        }
+                        e.x = t;
+                        e.y = t;
+                        e.z = t;
+                        if (*q != 0 && mUnk_5ac[c] < 0x400) {
+                            f = mUnk_5ac[c] >> 5;
+                        }
                     }
-                    e.x = t;
-                    e.y = t;
-                    e.z = t;
-                    if (*q != 0 && mUnk_5ac[c] < 0x400) {
-                        f = mUnk_5ac[c] >> 5;
-                    }
-                }
-                func_02013ba8(this, *q, &e.x, 0, f, mUnk_5a8);
-                break;
-            default:
-                G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
-                break;
+                    func_02013ba8(this, *q, &e.x, 0, f, mUnk_5a8);
+                    break;
+                default:
+                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
+                    break;
             }
         }
         if ((u8) (mUnk_5bc[c] & 2) != 0) {

@@ -178,8 +178,7 @@ extern void *data_ov127_020b3160[];
 
 class UnkStruct_020f0ae8 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020f0ae8() {
-    }
+    UnkStruct_020f0ae8() {}
     virtual ~UnkStruct_020f0ae8();
     virtual s32 func_v0();
     virtual s32 func_v6();

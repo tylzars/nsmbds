@@ -29,8 +29,7 @@ struct Unk02018fb8B {
 
 extern u8 data_020391e8[];
 
-extern "C" {
-}
+extern "C" {}
 
 class UnkStruct_02019bc8 {
 public:

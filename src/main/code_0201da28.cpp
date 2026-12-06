@@ -16,34 +16,29 @@ void func_0201df50(void) {
 }
 
 void func_0201de54(s32 a) {
-  func_0201dd5c();
-  u64 m = data_0208af3c;
-  s32 i;
-  for (i = 8; i <= 15; i++)
-  {
-    m &= ~(1ULL << i);
-    data_0208af84[i] = 0;
-    data_0208af44[i] = 0;
-  }
+    func_0201dd5c();
+    u64 m = data_0208af3c;
+    s32 i;
+    for (i = 8; i <= 15; i++) {
+        m &= ~(1ULL << i);
+        data_0208af84[i] = 0;
+        data_0208af44[i] = 0;
+    }
 
-  data_0208af3c = m;
-  for (i = 40; i <= 63; i++)
-  {
-    m &= ~(1ULL << i);
-    data_0208af84[i] = 0;
-    data_0208af44[i] = 0;
-  }
+    data_0208af3c = m;
+    for (i = 40; i <= 63; i++) {
+        m &= ~(1ULL << i);
+        data_0208af84[i] = 0;
+        data_0208af44[i] = 0;
+    }
 
-  data_0208af3c = m;
-  s32 v = data_0208b168[0]->mUnk_18;
-  if (a != 0)
-  {
-    *((u16 *) (&data_0208af3c)) = v;
-  }
-  else
-  {
-    *((u8 *) (&data_0208af3c) + 1) = v >> 8;
-  }
+    data_0208af3c = m;
+    s32 v = data_0208b168[0]->mUnk_18;
+    if (a != 0) {
+        *((u16 *) (&data_0208af3c)) = v;
+    } else {
+        *((u8 *) (&data_0208af3c) + 1) = v >> 8;
+    }
 }
 
 void func_0201dd5c(void) {

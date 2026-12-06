@@ -116,14 +116,14 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
     }
     g = e - f;
     if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        MIi_CpuClear32(0, (u32 *)f, g);
+        MIi_CpuClear32(0, (u32 *) f, g);
     }
     a->mHeadAllocator = e;
     return d;
 }
 
 static inline void func_02056940_inline(s32 a, void *b, u32 c) {
-    MIi_CpuClear32(a, (u32 *)b, c);
+    MIi_CpuClear32(a, (u32 *) b, c);
 }
 
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {

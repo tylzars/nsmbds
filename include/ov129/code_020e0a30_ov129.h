@@ -106,8 +106,7 @@ public:
 
 class UnkStruct_020e0a30 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020e0a30() {
-    }
+    UnkStruct_020e0a30() {}
     virtual ~UnkStruct_020e0a30();
     virtual s32 func_v0();
     virtual s32 func_v3();

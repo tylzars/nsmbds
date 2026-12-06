@@ -17,28 +17,28 @@ void func_02001698(void) {
     u32 a;
 
     switch (data_02088814) {
-    case 0:
-        a = func_020468c4(2);
-        func_020013c8();
-        if (a == 0) {
-            data_0208883c = 0x1000;
-        }
-        break;
-    case 1:
-        a = func_020468c4(3);
-        func_020013c8();
-        if (a == 5) {
-            data_0208880c = data_02088804;
-            func_02001270();
-        } else if (a == 0) {
-            data_0208883c = 0x1000;
-        }
-        break;
-    case 2:
-        if (func_020468c4(6) == 0) {
-            func_0200f310();
-        }
-        break;
+        case 0:
+            a = func_020468c4(2);
+            func_020013c8();
+            if (a == 0) {
+                data_0208883c = 0x1000;
+            }
+            break;
+        case 1:
+            a = func_020468c4(3);
+            func_020013c8();
+            if (a == 5) {
+                data_0208880c = data_02088804;
+                func_02001270();
+            } else if (a == 0) {
+                data_0208883c = 0x1000;
+            }
+            break;
+        case 2:
+            if (func_020468c4(6) == 0) {
+                func_0200f310();
+            }
+            break;
     }
     if (data_020887fc == 1 && (data_02088814 == 1 || data_02088814 == 2)) {
         if (--data_02088844 == 0) {

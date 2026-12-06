@@ -177,8 +177,7 @@ public:
 
 class UnkStruct_02017254 {
 public:
-    UnkStruct_02017254() {
-    }
+    UnkStruct_02017254() {}
     ~UnkStruct_02017254();
 
     /* 00 */ Unk02089524 mUnk_00[2];

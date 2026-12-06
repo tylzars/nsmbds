@@ -492,13 +492,11 @@ extern s32 data_02085224;
 extern s32 data_020852a8;
 extern s32 data_0208027c[];
 
-
 extern s32 func_0204e3f8(void);
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 
-UnkStruct_0201325c::~UnkStruct_0201325c() {
-}
+UnkStruct_0201325c::~UnkStruct_0201325c() {}
 
 static inline void func_0204d2ac_inline(Unk0204d2acB *a, u16 v) {
     Unk0204d2acB *b = a;
@@ -564,7 +562,7 @@ BOOL Unk0204d46c::func_0204d46c() {
             t = (u8 *) p->mUnk_08 + (m->mUnk_04 >> 1);
             v1 = p->mUnk_04;
             if (m->mUnk_04 & 1) {
-                f = *(void (**)(void *)) (*(u8 **) t + m->mUnk_00);
+                f = *(void (**)(void *))(*(u8 **) t + m->mUnk_00);
             } else {
                 f = (void (*)(void *)) m->mUnk_00;
             }
@@ -703,7 +701,7 @@ BOOL Unk0204d7b4::func_0204d7b4() {
             Unk0204d2acA *v1 = func_02043a2c(p);
             t = (u8 *) p->mUnk_10 + (m->mUnk_04 >> 1);
             if (m->mUnk_04 & 1) {
-                f = *(void (**)(void *)) (*(u8 **) t + m->mUnk_00);
+                f = *(void (**)(void *))(*(u8 **) t + m->mUnk_00);
             } else {
                 f = (void (*)(void *)) m->mUnk_00;
             }
@@ -782,13 +780,13 @@ s32 func_0204da18(void) {
 
 void func_0204da6c(s32 a) {
     switch (a) {
-    case 0:
-        data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fc28);
-        data_0208fba8 = 1;
-        break;
-    case 1:
-        data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
-        break;
+        case 0:
+            data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fc28);
+            data_0208fba8 = 1;
+            break;
+        case 1:
+            data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
+            break;
     }
 }
 

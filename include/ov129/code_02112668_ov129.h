@@ -49,8 +49,7 @@ typedef void (UnkStruct_0211baac::*Unk0211baacFn)();
 
 class UnkStruct_0211baac : public UnkStruct_020b9ce0 {
 public:
-    UnkStruct_0211baac() {
-    }
+    UnkStruct_0211baac() {}
     virtual ~UnkStruct_0211baac();
     virtual s32 func_v0();
     void func_ov129_02113d4c();

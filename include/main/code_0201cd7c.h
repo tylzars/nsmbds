@@ -100,7 +100,6 @@ extern s32 data_0208ae98;
 extern Unk0201d174Fn data_0208ae9c;
 extern Unk0201d174Fn data_0208aea4[];
 
-extern "C" {
-}
+extern "C" {}
 
 s32 func_ov000_020aab74(void *a, s32 b);

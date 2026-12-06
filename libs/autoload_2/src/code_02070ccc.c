@@ -49,13 +49,13 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
         }
     }
     WMi_SetCallbackTable(14, a);
-    MIi_CpuClear32(0, (u32 *)&m, 0x30);
+    MIi_CpuClear32(0, (u32 *) &m, 0x30);
     m.mUnk_00 = 14;
     m.mUnk_04 = b;
     m.mUnk_08 = (u32) c >> 1;
     m.mUnk_0c = d;
     m.mUnk_10 = e;
-    MIi_CpuCopy32((const u32 *)f, (u32 *)m.mUnk_14, 28);
+    MIi_CpuCopy32((const u32 *) f, (u32 *) m.mUnk_14, 28);
     r = WMi_SendCommandDirect(&m, 0x30);
     if (r == 0) {
         r = 2;
@@ -65,7 +65,7 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
 
 s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k) {
     Unk02070e48 m;
-    MIi_CpuClear32(0, (u32 *)&m, 28);
+    MIi_CpuClear32(0, (u32 *) &m, 28);
     m.mUnk_00 = 0x1e03;
     m.mUnk_04 = f;
     m.mUnk_16 = g;
@@ -83,7 +83,7 @@ s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g,
 s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f) {
     Unk02070e48 m;
 
-    MIi_CpuClear32(0, (u32 *)&m, 28);
+    MIi_CpuClear32(0, (u32 *) &m, 28);
     m.mUnk_00 = 3;
     m.mUnk_04 = f;
     m.mUnk_06 = f;
@@ -100,9 +100,9 @@ s32 func_02070e90(void (*a)(void *), void *b) {
         return r;
     }
     WMi_SetCallbackTable(0x23, a);
-    MIi_CpuClear32(0, (u32 *)&m, 0x20);
+    MIi_CpuClear32(0, (u32 *) &m, 0x20);
     m.mUnk_00 = 0x23;
-    MIi_CpuCopy32((const u32 *)b, (u32 *)m.mUnk_04, 28);
+    MIi_CpuCopy32((const u32 *) b, (u32 *) m.mUnk_04, 28);
     r = WMi_SendCommandDirect(&m, 0x20);
     if (r == 0) {
         r = 2;
@@ -113,7 +113,7 @@ s32 func_02070e90(void (*a)(void *), void *b) {
 s32 func_02070e48(void (*a)(void *), u16 b) {
     Unk02070e48 m;
 
-    MIi_CpuClear32(0, (u32 *)&m, 28);
+    MIi_CpuClear32(0, (u32 *) &m, 28);
     m.mUnk_00 = 3;
     m.mUnk_04 = b;
     m.mUnk_06 = b;

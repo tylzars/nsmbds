@@ -162,13 +162,13 @@ void exit(s32 status) {
 }
 
 void ExitTail(s32 status) {
-    if (OS_TryLockMutex((OSMutex *)data_020982d8) == 0) {
+    if (OS_TryLockMutex((OSMutex *) data_020982d8) == 0) {
         data_02098290[0] = data_020942b4.mUnk_04->mId;
         data_020982b4[0] = 1;
     } else if (data_02098290[0] == data_020942b4.mUnk_04->mId) {
         data_020982b4[0] = data_020982b4[0] + 1;
     } else {
-        OS_LockMutex((OSMutex *)data_020982d8);
+        OS_LockMutex((OSMutex *) data_020982d8);
         data_02098290[0] = data_020942b4.mUnk_04->mId;
         data_020982b4[0] = 1;
     }
@@ -176,7 +176,7 @@ void ExitTail(s32 status) {
         data_02098190[--data_02098188]();
     }
     if (--data_020982b4[0] == 0) {
-        OS_UnlockMutex((OSMutex *)data_020982d8);
+        OS_UnlockMutex((OSMutex *) data_020982d8);
     }
     if (data_02098180 != 0) {
         ((void (*)(void)) data_02098180)();
