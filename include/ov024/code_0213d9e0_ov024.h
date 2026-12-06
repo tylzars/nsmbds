@@ -67,12 +67,6 @@ extern Unk0213f6f0Fn data_ov024_0213faa0;
 extern Unk0213f6f0Fn data_ov024_0213faa8;
 extern Unk0213f6f0Fn data_ov024_0213fab0;
 extern Unk0213f6f0Fn data_ov024_0213fab8;
-extern const Unk0213f6f0Fn data_ov024_0213f6a0;
-extern const Unk0213f6f0Fn data_ov024_0213f6a8;
-extern const Unk0213f6f0Fn data_ov024_0213f6b0;
-extern const Unk0213f6f0Fn data_ov024_0213f6b8;
-extern const Unk0213f6f0Fn data_ov024_0213f6c0;
-extern const Unk0213f6f0Fn data_ov024_0213f6c8;
 
 BOOL func_ov024_0213e364(void);
 UnkStruct_0201325c *func_ov024_0213e398(void);

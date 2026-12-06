@@ -72,13 +72,9 @@ public:
     /* 4a5 */ s8 mCurrentFuncStep;
 };
 
-extern const Unk021320d0Fn data_ov012_02132088;
 extern Unk021320d0Fn data_ov012_02132500;
-extern const Unk021320d0Fn data_ov012_02132090;
 extern Unk021320d0Fn data_ov012_02132508;
-extern const Unk021320d0Fn data_ov012_02132098;
 extern Unk021320d0Fn data_ov012_02132510;
-extern const Unk021320d0Fn data_ov012_02132080;
 extern Unk021320d0Fn data_ov012_02132518;
 extern Unk02132200Fn data_ov012_02132520;
 

@@ -113,12 +113,12 @@ __sinit_code_0213e58c_ov024.cpp kind:function(arm,size=0x24) addr:0x0213f3ec loc
 data_ov024_0213f450 kind:data(any) addr:0x0213f450
 data_ov024_0213f45c kind:data(any) addr:0x0213f45c
 _ZTV18UnkStruct_0213f58c kind:data(word[71]) addr:0x0213f584 weak
-data_ov024_0213f6a0 kind:data(any) addr:0x0213f6a0
-data_ov024_0213f6a8 kind:data(any) addr:0x0213f6a8
-data_ov024_0213f6b0 kind:data(any) addr:0x0213f6b0
-data_ov024_0213f6b8 kind:data(any) addr:0x0213f6b8
-data_ov024_0213f6c0 kind:data(any) addr:0x0213f6c0
-data_ov024_0213f6c8 kind:data(any) addr:0x0213f6c8
+@3275 kind:data(any) addr:0x0213f6a0 local
+@3293 kind:data(any) addr:0x0213f6a8 local
+@3305 kind:data(any) addr:0x0213f6b0 local
+@3299 kind:data(any) addr:0x0213f6b8 local
+@3287 kind:data(any) addr:0x0213f6c0 local
+@3281 kind:data(any) addr:0x0213f6c8 local
 data_ov024_0213f6d0 kind:data(any) addr:0x0213f6d0
 data_ov024_0213f6dc kind:data(any) addr:0x0213f6dc
 _ZTV18UnkStruct_0213f6f0 kind:data(word[71]) addr:0x0213f6e8

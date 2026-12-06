@@ -26,8 +26,8 @@ _ZN18UnkStruct_0217fbb414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) ad
 _ZN18UnkStruct_0217fbb426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0217e7f0
 _Z19func_ov089_0217e828v kind:function(arm,size=0x24) addr:0x0217e828
 _Z19func_ov089_0217e84cv kind:function(arm,size=0x48) addr:0x0217e84c
-_ZN18UnkStruct_0217fd20D1Ev kind:function(arm,size=0x100) addr:0x0217e894
-_ZN18UnkStruct_0217fd20D0Ev kind:function(arm,size=0x108) addr:0x0217e994
+_ZN18UnkStruct_0217fd20D1Ev kind:function(arm,size=0x100) addr:0x0217e894 weak
+_ZN18UnkStruct_0217fd20D0Ev kind:function(arm,size=0x108) addr:0x0217e994 weak
 _ZN18UnkStruct_0217fd207ReleaseEv kind:function(arm,size=0x48) addr:0x0217ea9c
 _ZN18UnkStruct_0217fd2018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217eae4
 _ZN18UnkStruct_0217fd2023AdvanceVisualsAfterMoveEv kind:function(arm,size=0x4) addr:0x0217eae8
@@ -52,8 +52,8 @@ _Z19func_ov089_0217f860v kind:function(arm,size=0x44) addr:0x0217f860
 _Z19func_ov089_0217f8a4v kind:function(arm,size=0x94) addr:0x0217f8a4
 data_ov089_0217f938 kind:data(any) addr:0x0217f938
 data_ov089_0217f93c kind:data(any) addr:0x0217f93c
-__sinit_ov089_0217f958 kind:function(arm,size=0xd0) addr:0x0217f958
-.p__sinit_ov089_0217f958 kind:data(word) addr:0x0217fa28
+__sinit_code_0217e894_ov089.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
+.p__sinit_code_0217e894_ov089.cpp kind:data(word) addr:0x0217fa28 local
 @6224 kind:data(any) addr:0x0217fa40 local
 @6249 kind:data(any) addr:0x0217fa48 local
 data_ov089_0217fa50 kind:data(any) addr:0x0217fa50 ambiguous
@@ -64,12 +64,12 @@ data_ov089_0217fa50 kind:data(any) addr:0x0217fa50 ambiguous
 @2585 kind:data(any) addr:0x0217fb90 local
 @2577 kind:data(any) addr:0x0217fb98 local
 data_ov089_0217fba0 kind:data(any) addr:0x0217fba0 ambiguous
-data_ov089_0217fcc0 kind:data(any) addr:0x0217fcc0
-data_ov089_0217fcc8 kind:data(any) addr:0x0217fcc8
-data_ov089_0217fcd0 kind:data(any) addr:0x0217fcd0
-data_ov089_0217fcd8 kind:data(any) addr:0x0217fcd8
-data_ov089_0217fce0 kind:data(any) addr:0x0217fce0
-data_ov089_0217fce8 kind:data(any) addr:0x0217fce8
+@3890 kind:data(any) addr:0x0217fcc0 local
+@3878 kind:data(any) addr:0x0217fcc8 local
+@3872 kind:data(any) addr:0x0217fcd0 local
+@3866 kind:data(any) addr:0x0217fcd8 local
+@3860 kind:data(any) addr:0x0217fce0 local
+@3884 kind:data(any) addr:0x0217fce8 local
 data_ov089_0217fcf0 kind:data(any) addr:0x0217fcf0 ambiguous
 data_ov089_0217fcfc kind:data(any) addr:0x0217fcfc
 data_ov089_0217fe40 kind:bss addr:0x0217fe40
@@ -77,7 +77,7 @@ gDefaultFuncEntryOv089 kind:bss addr:0x0217fe48
 data_ov089_0217fe50 kind:bss addr:0x0217fe50
 data_ov089_0217fe58 kind:bss addr:0x0217fe58
 data_ov089_0217fe60 kind:bss addr:0x0217fe60
-data_ov089_0217fe68 kind:bss addr:0x0217fe68
+data_ov089_0217fe68 kind:bss(size=0x8) addr:0x0217fe68
 _ZTV18UnkStruct_0217fa64 kind:data(any) addr:0x0217fa5c
 _ZTV18UnkStruct_0217fbb4 kind:data(word[69]) addr:0x0217fbac
 _ZTV18UnkStruct_0217fd20 kind:data(word[69]) addr:0x0217fd18

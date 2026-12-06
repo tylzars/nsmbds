@@ -22,8 +22,10 @@ src/ov056/code_02173c9c_ov056.cpp:
 
 // provisional: file name and boundaries
 src/ov056/code_02173e1c_ov056.cpp:
+    complete
     .text       start:0x02173e1c end:0x02175294
     .init       start:0x02175394 end:0x02175444
     .rodata     start:0x021752f4 end:0x0217532c
     .ctor       start:0x02175448 end:0x0217544c
-    .data       start:0x02175818 end:0x02175940
+    .data       start:0x021757f0 end:0x02175940
+    .bss        start:0x0217595c end:0x02175984

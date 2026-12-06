@@ -133,12 +133,6 @@ public:
 extern Unk020ab18cA data_ov089_0217fcfc;
 extern const s16 data_ov089_0217f938[2];
 extern const Unk020a47a0 data_ov089_0217f93c;
-extern Unk0217fd20Fn data_ov089_0217fcc0;
-extern Unk0217fd20Fn data_ov089_0217fcc8;
-extern Unk0217fd20Fn data_ov089_0217fcd0;
-extern Unk0217fd20Fn data_ov089_0217fcd8;
-extern Unk0217fd20Fn data_ov089_0217fce0;
-extern Unk0217fd20Fn data_ov089_0217fce8;
 extern Unk0217fd20Fn data_ov089_0217fe40;
 extern Unk0217fd20Fn gDefaultFuncEntryOv089;
 extern Unk0217fd20Fn data_ov089_0217fe50;

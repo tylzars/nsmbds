@@ -127,19 +127,6 @@ extern const s32 data_ov034_02144fb8[];
 extern const s32 data_ov034_02144fc0[];
 extern const Unk0216c014 data_ov034_02144fc8;
 
-extern Unk0214539cFn data_ov034_02145320;
-extern Unk0214539cFn data_ov034_02145328;
-extern Unk0214539cFn data_ov034_02145330;
-extern Unk0214539cFn data_ov034_02145338;
-extern Unk0214539cFn data_ov034_02145340;
-extern Unk0214539cFn data_ov034_02145348;
-extern Unk0214539cFn data_ov034_02145350;
-extern Unk0214539cFn data_ov034_02145358;
-extern Unk0214539cFn data_ov034_02145360;
-extern Unk0214539cFn data_ov034_02145368;
-extern Unk0214539cFn data_ov034_02145370;
-extern Unk0214539cFn data_ov034_02145378;
-extern Unk0214539cFn data_ov034_02145380;
 
 extern Unk0214539cFn data_ov034_021454c4;
 extern Unk0214539cFn data_ov034_021454cc;
