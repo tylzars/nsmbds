@@ -36,7 +36,7 @@ void UnkStruct_0209a8c0::func_ov126_02099cbc() {
     } else {
         func_02023b44(0x100, 0);
     }
-    func_ov126_02099394();
+    LoadSubBgPalettes();
 }
 
 void UnkStruct_0209a8c0::func_ov126_02099bd0(s32 a) {

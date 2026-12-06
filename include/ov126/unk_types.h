@@ -76,15 +76,15 @@ public:
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     void func_ov126_020996c8(s32 a);
-    void func_ov126_02099700();
-    void func_ov126_02099730();
+    void UploadMainAndSubBgPalettes();
+    void CopyBgPalettesAndFlush();
     void func_ov126_02099770();
-    void func_ov126_02099794();
+    void UploadSubBgPalette();
 
-    /* 004 */ u8 mUnk_004[0x400];
+    /* 004 */ u8 mSavedBgPalettes[0x400];
     /* 404 */ Unk020995dcA mUnk_404;
     /* 406 */ u8 pad_406[2];
-    /* 408 */ void *mUnk_408;
+    /* 408 */ void *mSubBgPalette;
     /* 40c */ s32 mUnk_40c;
     /* 410 */ s32 mUnk_410;
 };
@@ -103,7 +103,7 @@ public:
     void func_ov126_02098ea8();
     void func_ov126_02099184();
     void func_ov126_02099374();
-    void func_ov126_02099394();
+    void LoadSubBgPalettes();
     void func_ov126_02099484();
     void func_ov126_02099488(s32 a);
     u8 func_ov126_02099500();

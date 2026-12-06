@@ -135,7 +135,7 @@ s32 UnkStruct_0209a8c0::DrawObject() {
 }
 
 UnkStruct_0209a850::UnkStruct_0209a850() {
-    mUnk_408 = 0;
+    mSubBgPalette = 0;
     mUnk_40c = -1;
     mUnk_410 = 0;
 }
@@ -144,30 +144,30 @@ UnkStruct_0209a850::~UnkStruct_0209a850() {
     func_ov126_02099770();
 }
 
-void UnkStruct_0209a850::func_ov126_02099794() {
-    if (mUnk_408 == 0) {
+void UnkStruct_0209a850::UploadSubBgPalette() {
+    if (mSubBgPalette == 0) {
         return;
     }
-    GXS_LoadBGPltt(mUnk_408, 0, 0x200);
+    GXS_LoadBGPltt(mSubBgPalette, 0, 0x200);
 }
 
 void UnkStruct_0209a850::func_ov126_02099770() {
-    if (mUnk_408 == 0) {
+    if (mSubBgPalette == 0) {
         return;
     }
-    FreeBlockIfNotNull(mUnk_408);
-    mUnk_408 = 0;
+    FreeBlockIfNotNull(mSubBgPalette);
+    mSubBgPalette = 0;
 }
 
-void UnkStruct_0209a850::func_ov126_02099730() {
-    MIi_CpuCopy32((u32 *) HW_BG_PLTT, (u32 *) mUnk_004, 0x200);
-    MIi_CpuCopy32((u32 *) HW_DB_BG_PLTT, (u32 *) ((u8 *) mUnk_004 + 0x200), 0x200);
-    FlushCacheRangeOrAll(mUnk_004, 0x400);
+void UnkStruct_0209a850::CopyBgPalettesAndFlush() {
+    MIi_CpuCopy32((u32 *) HW_BG_PLTT, (u32 *) mSavedBgPalettes, 0x200);
+    MIi_CpuCopy32((u32 *) HW_DB_BG_PLTT, (u32 *) ((u8 *) mSavedBgPalettes + 0x200), 0x200);
+    FlushCacheRangeOrAll(mSavedBgPalettes, 0x400);
 }
 
-void UnkStruct_0209a850::func_ov126_02099700() {
-    GX_LoadBGPltt(mUnk_004, 0, 0x200);
-    GXS_LoadBGPltt((u8 *) mUnk_004 + 0x200, 0, 0x200);
+void UnkStruct_0209a850::UploadMainAndSubBgPalettes() {
+    GX_LoadBGPltt(mSavedBgPalettes, 0, 0x200);
+    GXS_LoadBGPltt((u8 *) mSavedBgPalettes + 0x200, 0, 0x200);
 }
 
 void UnkStruct_0209a850::func_ov126_020996c8(s32 a) {
@@ -175,10 +175,10 @@ void UnkStruct_0209a850::func_ov126_020996c8(s32 a) {
     if (a != 0) {
         return;
     }
-    if (mUnk_408 != 0) {
-        FreeBlockIfNotNull(mUnk_408);
+    if (mSubBgPalette != 0) {
+        FreeBlockIfNotNull(mSubBgPalette);
     }
-    mUnk_408 = LoadFileToHeapAndStoreCache(0xc809);
+    mSubBgPalette = LoadFileToHeapAndStoreCache(0xc809);
 }
 
 static inline Unk020995dcA func_ov126_020995dc_inline() {
@@ -189,15 +189,15 @@ static inline Unk020995dcA func_ov126_020995dc_inline() {
 s32 UnkStruct_0209a850::TryContinueVBlankWrite() {
     switch (mUnk_40c) {
         case 0:
-            func_ov126_02099730();
-            func_ov126_02099794();
+            CopyBgPalettesAndFlush();
+            UploadSubBgPalette();
         case 1:
             Unk020995dcA v1 = func_ov126_020995dc_inline();
             mUnk_404 = v1;
             reg_G2S_DB_BG2CNT = mUnk_404.mUnk_07 << 7 | reg_G2S_DB_BG2CNT & 0x43 | 0x600 | mUnk_404.mUnk_02 << 2;
             break;
         case 2:
-            func_ov126_02099700();
+            UploadMainAndSubBgPalettes();
         case 3:
             reg_G2S_DB_BG2CNT = mUnk_404.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 | mUnk_404.mUnk_07 << 7 |
                                 mUnk_404.mUnk_08 << 8 | mUnk_404.mUnk_02 << 2;
@@ -255,7 +255,7 @@ void UnkStruct_0209a8c0::func_ov126_02099488(s32 a) {
 
 void UnkStruct_0209a8c0::func_ov126_02099484() {}
 
-void UnkStruct_0209a8c0::func_ov126_02099394() {
+void UnkStruct_0209a8c0::LoadSubBgPalettes() {
     s32 v3;
     void *v1;
     void *v2;
