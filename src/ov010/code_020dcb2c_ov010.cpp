@@ -2,8 +2,8 @@
 #include "autoload_3/data_0208af3c.h"
 #include "ov000/code_020adc74.h"
 
-static inline BOOL func_ov010_020dcb2c_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -12,12 +12,12 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
 inline UnkStruct_02125c9c::~UnkStruct_02125c9c() {}
 
-static inline void func_ov010_020dd03c_inline(VerticalMover *a) {
-    a->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::NopDraw;
+static inline void func_ov010_020dd03c_inline(VerticalMover *mover) {
+    mover->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::NopDraw;
 }
 
-static inline void func_ov010_020dcee8_inline(VerticalMover *a) {
-    a->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::FlushAndDraw;
+static inline void func_ov010_020dcee8_inline(VerticalMover *mover) {
+    mover->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::FlushAndDraw;
 }
 
 Unk02125dd8 data_ov010_02125dd8 = {CreateVerticalMover, 0xcc00a5, LoadNinePartQuadFilesWrapper};
@@ -26,32 +26,32 @@ VerticalMover *CreateVerticalMover(void) {
     return new VerticalMover();
 }
 
-BOOL VerticalMover::SetCurrentFunc(Unk02125decFn a, s32 b) {
-    if (mCurrentFunc != a) {
+BOOL VerticalMover::SetCurrentFunc(Unk02125decFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
-        mCurrentFunc = a;
+        mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return 1;
 }
 
-void VerticalMover::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void VerticalMover::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL VerticalMover::AdvanceHiddenState(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL VerticalMover::AdvanceHiddenState(s32 funcArgument) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         func_ov010_020dd03c_inline(this);
         mUnk_5c.y = mHomeY;
         mLimitIndex = mStartLimitIndex;
         mBounds.func_ov000_020ab350();
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if ((data_0208af3c & mUnk_334) != 0) {
             SetCurrentFunc(&VerticalMover::AdvanceMovingState, 0);
         }
@@ -59,7 +59,7 @@ BOOL VerticalMover::AdvanceHiddenState(s32 a) {
     return 1;
 }
 
-BOOL VerticalMover::AdvanceMovingState(s32 a) {
+BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
     s32 remainingVelocityLimit;
     s32 fromLimit;
     s32 direction;
@@ -112,7 +112,7 @@ BOOL VerticalMover::AdvanceMovingState(s32 a) {
         }
         mUnk_cc.y = velocity;
         mUnk_5c.y = v1;
-        if (mUnk_548 != 0) {
+        if (mFlagGated != 0) {
             if ((data_0208af3c & mUnk_334) == 0) {
                 SetCurrentFunc(&VerticalMover::AdvanceHiddenState, 0);
             }
@@ -151,7 +151,7 @@ s32 VerticalMover::func_v0() {
     mMaxSpeed = gVerticalMoverMaxSpeeds[(initWord & 0x1000000) >> 24];
     mCurrentFunc = 0;
     u32 v4 = initWord & 0x10000000;
-    mUnk_548 = v4;
+    mFlagGated = v4;
     if (v4 != 0) {
         SetCurrentFunc(&VerticalMover::AdvanceHiddenState, 0);
     } else {
@@ -170,16 +170,16 @@ void func_ov010_020dcbec(VerticalMover *mover, Unk020dcb2c *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    s32 v1 = other->mUnk_11c;
-    if (func_ov010_020dcb2c_inline(v1, 2) != 0) {
+    s32 otherKind = other->mUnk_11c;
+    if (func_ov010_020dcb2c_inline(otherKind, 2) != 0) {
         other->mUnk_2bf = other->mUnk_2bf | 4;
         return;
     }
-    s32 v2 = func_ov010_020dcb2c_inline(v1, 1);
-    if (v2 == 0) {
+    s32 isKindOne = func_ov010_020dcb2c_inline(otherKind, 1);
+    if (isKindOne == 0) {
         return;
     }
-    if (v2 == 0) {
+    if (isKindOne == 0) {
         return;
     }
     if (mover->mUnk_cc.y > 0) {
@@ -191,12 +191,12 @@ void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other) {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    s32 v1 = other->mUnk_11c;
-    if (func_ov010_020dcb2c_inline(v1, 2) != 0) {
+    s32 otherKind = other->mUnk_11c;
+    if (func_ov010_020dcb2c_inline(otherKind, 2) != 0) {
         other->mUnk_2bf = other->mUnk_2bf | 8;
         return;
     }
-    if (func_ov010_020dcb2c_inline(v1, 1) == 0) {
+    if (func_ov010_020dcb2c_inline(otherKind, 1) == 0) {
         return;
     }
     if (mover->mUnk_cc.y < 0) {
@@ -205,14 +205,14 @@ void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other) {
 }
 
 void func_ov010_020dcb2c(VerticalMover *mover, Unk020dcb2c *other) {
-    s32 centerX;
+    s32 centerHorizontal;
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
     if (func_ov010_020dcb2c_inline(other->mUnk_11c, 2) != 0) {
-        centerX = mover->mHalfLength + mover->mUnk_5c.x;
-        centerX = (u32) centerX;
-        if (other->mUnk_60 < centerX) {
+        centerHorizontal = mover->mHalfLength + mover->mUnk_5c.x;
+        centerHorizontal = (u32) centerHorizontal;
+        if (other->mUnk_60 < centerHorizontal) {
             other->mUnk_2bf = other->mUnk_2bf | 2;
         } else {
             other->mUnk_2bf = other->mUnk_2bf | 1;
