@@ -192,10 +192,10 @@ UnkStruct_020391e8 ComputeTallyPosOfPlayer(s32 playerIndex) {
 
 void UnkStruct_020bbea0::StartFromRecord(Unk020bbb7cA *record) {
     UnkStruct_020391e8 pos = record->mUnk_00;
-    func_v3(&pos, record->mUnk_0c, record->mUnk_0e);
+    StartFromFields(&pos, record->mUnk_0c, record->mUnk_0e);
 }
 
-void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 remainingSigned) {
+void UnkStruct_020bbea0::StartFromFields(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 remainingSigned) {
     mStartPos.mUnk_04 = startPos->mUnk_04;
     mStartPos.mUnk_08 = startPos->mUnk_08;
     mPos.mUnk_04 = startPos->mUnk_04;

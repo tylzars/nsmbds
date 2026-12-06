@@ -169,7 +169,7 @@ BOOL UnkStruct_021255fc::func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 
     return 1;
 }
 
-void UnkStruct_021255fc::func_v2() {}
+void UnkStruct_021255fc::NopBeforeMatrixRefresh() {}
 
 void UnkStruct_021255fc::func_ov130_02125590() {
     NNS_G3dDraw(&mUnk_04);

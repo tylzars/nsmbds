@@ -249,7 +249,7 @@ s32 UnkStruct_020d917c::AdvanceOnExecute() {
     mTokenPool.AdvanceLiveListAndTimer();
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            mPlayerCards[i].func_v1();
+            mPlayerCards[i].AdvanceByState();
         }
     }
     (this->*mHandlerFunc)();
@@ -710,9 +710,9 @@ s32 UnkStruct_020d917c::DrawObject() {
     for (j = 0; j < 4; j++) {
         if ((data_02088854[j] & 2) != 0) {
             if (j == data_020887f0) {
-                currentCard->func_v0(&mOwnOffsetPos);
+                currentCard->DrawAtOffset(&mOwnOffsetPos);
             } else {
-                currentCard->func_v0(&currentCard->mOffsetPos);
+                currentCard->DrawAtOffset(&currentCard->mOffsetPos);
             }
         }
         currentCard++;
@@ -773,7 +773,7 @@ void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(UnkStruct_020391e8 *homeP
     UnkStruct_020391e8 *posPtr = &mPos;
     mTargetPos.mUnk_04 = posPtr->mUnk_04;
     mTargetPos.mUnk_08 = posPtr->mUnk_08;
-    mPos.mUnk_08 = func_v2();
+    mPos.mUnk_08 = GetOffscreenTopPosY();
     mPlayerIndex = playerIndex;
     mPos.mUnk_04 = 524288;
     mSpeedPerCall = (func_02045fb8(&mTargetPos, &mPos.mUnk_04)).func_02045f60(256);
@@ -790,7 +790,7 @@ void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(UnkStruct_020391e8 *homeP
 void UnkStruct_020d9314::ResetWithNewDeckIndex() {
     mPos.mUnk_04 = mTargetPos.mUnk_04;
     mPos.mUnk_08 = mTargetPos.mUnk_08;
-    mPos.mUnk_08 = func_v2();
+    mPos.mUnk_08 = GetOffscreenTopPosY();
     mPos.mUnk_04 = 524288;
     mSpeedPerCall = (func_02045fb8(&mTargetPos, &mPos.mUnk_04)).func_02045f60(256);
     if (mSpeedPerCall.mUnk_04 < 0) {
@@ -808,7 +808,7 @@ void UnkStruct_020d9314::ResetWithNewDeckIndex() {
     mSuitOrder = gSuitOrderBySuit[mDeckIndex / 13];
 }
 
-void UnkStruct_020d9314::func_v1() {
+void UnkStruct_020d9314::AdvanceByState() {
     if (mState == 0) {
         return;
     }
@@ -865,7 +865,7 @@ void UnkStruct_020d9314::func_v1() {
     func_02043464(&mPos.mUnk_04, mOffLeftPos.mUnk_04, mSpeedPerCall.mUnk_04);
 }
 
-void UnkStruct_020d9314::func_v0(UnkStruct_020391e8 *offsetPos) {
+void UnkStruct_020d9314::DrawAtOffset(UnkStruct_020391e8 *offsetPos) {
     if (mState == 0) {
         return;
     }
@@ -895,7 +895,7 @@ void UnkStruct_020d9314::func_v0(UnkStruct_020391e8 *offsetPos) {
     }
 }
 
-s32 UnkStruct_020d9314::func_v2() {
+s32 UnkStruct_020d9314::GetOffscreenTopPosY() {
     return -393216;
 }
 

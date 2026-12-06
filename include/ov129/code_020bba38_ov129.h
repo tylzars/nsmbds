@@ -38,7 +38,7 @@ public:
     virtual void StartFromRecord(Unk020bbb7cA *a);
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void StartFromFields(UnkStruct_020391e8 *a, s16 b, s16 c);
 
     /* 20 */ UnkStruct_020391e8 mStartPos;
     /* 2c */ UnkStruct_020391e8 mUnk_2c;

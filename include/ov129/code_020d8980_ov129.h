@@ -24,9 +24,9 @@ class UnkStruct_020d9314 {
 public:
     UnkStruct_020d9314();
     ~UnkStruct_020d9314();
-    virtual void func_v0(UnkStruct_020391e8 *a);
-    virtual void func_v1();
-    virtual s32 func_v2();
+    virtual void DrawAtOffset(UnkStruct_020391e8 *a);
+    virtual void AdvanceByState();
+    virtual s32 GetOffscreenTopPosY();
     void StartMoveOffLeft();
     void ResetWithNewDeckIndex();
     void InitWithHomePosAndPlayerIndex(UnkStruct_020391e8 *a, s32 b);

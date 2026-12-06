@@ -577,7 +577,7 @@ void UnkStruct_0209dba8::DrawShadow() {
 }
 
 void UnkStruct_0209dba8::RefreshModelMatrix() {
-    mModel.func_v2();
+    mModel.NopBeforeMatrixRefresh();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mUnk_06);
     mModel.mUnk_60 = data_0208b6e8;

@@ -76,7 +76,7 @@ class UnkStruct_021255fc : public UnkStruct_02125700 {
 public:
     UnkStruct_021255fc();
     virtual ~UnkStruct_021255fc();
-    virtual void func_v2();
+    virtual void NopBeforeMatrixRefresh();
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
     virtual void DrawWithScaleAddress(s32 a);
