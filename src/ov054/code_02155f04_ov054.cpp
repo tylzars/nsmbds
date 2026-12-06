@@ -99,7 +99,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) != 0) {
         UnkStruct_021284e8 *v1 = func_ov000_020a3d68((UnkStruct_020a4820 *) &mUnk_120);
         if (mUnk_40c == 0) {
-            if (v1->mUnk_7ac == 3) {
+            if (v1->mPower == 3) {
                 return 0;
             }
         }

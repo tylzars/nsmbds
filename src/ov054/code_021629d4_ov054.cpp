@@ -51,7 +51,7 @@ static inline BOOL func_ov054_02162c44_inline(Unk02170144Fn *a, Unk02170144Fn b)
 }
 
 static inline BOOL func_ov054_021634f4_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_7ac == 3;
+    return a->mPower == 3;
 }
 
 static inline BOOL func_ov054_021634f4_inline2(UnkStruct_021284e8 *a) {

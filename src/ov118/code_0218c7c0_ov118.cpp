@@ -152,7 +152,7 @@ BOOL UnkStruct_0218fc44::SetCurrentFunc(Unk0218fc44Fn newFunc, s32 argument) {
 }
 
 static inline BOOL func_ov118_0218cdb4_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_7ac == 3;
+    return a->mPower == 3;
 }
 
 void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {

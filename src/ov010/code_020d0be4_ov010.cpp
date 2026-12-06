@@ -275,7 +275,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
         s8 slotIndex = mCollisionSlotIndex;
         if (slotIndex != -1) {
             s32 v7 = 0;
-            s8 v3 = collisionObject->mUnk_7ac;
+            s8 v3 = collisionObject->mPower;
             s32 v5 = 0;
             if (func_ov010_020d475c_inline1(collisionObject,
                                             (Unk02020608Fn1) &UnkStruct_021284e8::func_ov010_0210d3bc)) {
@@ -284,7 +284,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
             if (collisionObject->mUnk_7c2 != 0) {
                 v5 = 1;
             }
-            if (v3 != collisionObject->mUnk_7ab) {
+            if (v3 != collisionObject->mRequestedPower) {
                 v5 = 1;
             }
             if (v5 != 0) {
@@ -1601,7 +1601,7 @@ BOOL UnkStruct_020d0be4::func_v0() {
     }
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     if (mMode == 0) {
-        s8 v2 = func_02020608(mSlotIndex)->mUnk_7ac;
+        s8 v2 = func_02020608(mSlotIndex)->mPower;
         if (v2 == 1 || v2 == 5 || v2 == 2) {
             mKind = 1;
         }

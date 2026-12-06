@@ -205,7 +205,7 @@ void UnkStruct_0216cef8::func_ov054_0215410c() {
     v1.x = v3.x & data_02085aa4;
     v1.y = -0x2000 - data_ov000_020cad94[0];
     s32 v4;
-    s8 v5 = v2->mUnk_7ac;
+    s8 v5 = v2->mPower;
     if (v5 == 0 || v5 == 4) {
         v4 = 0;
     } else if (v5 == 1) {

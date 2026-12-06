@@ -80,7 +80,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
             UnkStruct_020986e0 *v24 = v7->mUnk_04;
             UnkStruct_0212c2e4 *v8 = (UnkStruct_0212c2e4 *) v24;
             if (v8->mUnk_11c == 1) {
-                s8 v21 = v8->mUnk_7ac;
+                s8 v21 = v8->mPower;
                 u32 v22 = v8->mUnk_778;
                 s32 v9 = v21 == 4;
                 u32 v10 = v22 & 0x800000;
@@ -95,7 +95,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
                         s32 v14;
                         const s32 *v16;
                         s32 v13 = v2;
-                        s8 v23 = v8->mUnk_7ac;
+                        s8 v23 = v8->mPower;
                         s32 v15;
                         const s32 *v17;
                         s32 v18 = v23 == 3;

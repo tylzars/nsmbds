@@ -537,7 +537,7 @@ void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (func_ov000_02098dd8(c->mUnk_5c.y, a, d->mUnk_11e) != 0) {
             return;
         }
-        if (func_ov023_0213c1bc_inline(d->mUnk_7ac, 3)) {
+        if (func_ov023_0213c1bc_inline(d->mPower, 3)) {
             if (c->func_ov000_0209d3d0((UnkStruct_020986e0 *) d) != 0) {
                 return;
             }

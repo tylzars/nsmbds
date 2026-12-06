@@ -114,7 +114,7 @@
 - A table index in ip and the element pointer in a lower register -> the index has its own local (`s32 n = a[i].n;
   b[n].f`), not a pointer local (func_ov129_020f1700, FollowFlyerAndRefreshTilt).
 - A table base kept in one register for two accesses, the second with its own index shift, or two fields read at one
-  index -> a pointer to the element first, used for all the fields (func_ov010_0211fc24, func_ov109_0218a1e0).
+  index -> a pointer to the element first, used for all the fields (AdvancePowerModelChange, func_ov109_0218a1e0).
 - `add rX, this, #k` followed by a load at an inner offset -> the address is taken first (`(*(T *) (u32) &m).f`;
   func_ov010_0210b5ec).
 - `add r2, r0, r1, lsl #4; add r2, r2, #1536` made again before each use, some members read with the whole offset in one
@@ -667,7 +667,7 @@
   inline function with `return 0` for each part and `return 1` at the end (Unk020a70a0::func_ov000_020a70a0).
 - `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in each stack slot (UnkStruct_0218efd4::func_ov116_0218d298).
 - A 0/1 value in the other order -> `switch` with the default first, stored from an s32 (UnkStruct_02138bc8::func_v6,
-  func_ov010_0211fc24).
+  AdvancePowerModelChange).
 - A 0/1 value of a compare whose 0 arm is predicated first (`movle #0; movgt #1`), or a flag tested in several places
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
   first: `a <= b ? E_0 : E_1` (UnkStruct_021284e8::func_v0, UnkStruct_02178264::UnkStruct_02178264,

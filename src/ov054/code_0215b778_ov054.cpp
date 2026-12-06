@@ -361,7 +361,7 @@ void func_ov054_0215c368(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
         return;
     }
     a->mUnk_646 = b->mUnk_11e;
-    BOOL v1 = b->mUnk_7ac == 3;
+    BOOL v1 = b->mPower == 3;
     if (v1 == 0 && b->mUnk_cc.y >= 0) {
         a->func_ov054_0215cb1c(0x80000);
         return;
@@ -380,7 +380,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
         case 0x15: {
             a->mUnk_646 = b->mUnk_11e;
             if ((b->mUnk_778 & 0x800000) != 0) {
-                BOOL v1 = b->mUnk_7ac == 3;
+                BOOL v1 = b->mPower == 3;
                 if (v1 == 0) {
                     a->func_ov054_0215cb1c(0xc0000);
                     return;
@@ -389,7 +389,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
             if ((b->mUnk_78c & 2) == 0) {
                 return;
             }
-            BOOL v2 = b->mUnk_7ac == 3;
+            BOOL v2 = b->mPower == 3;
             if (v2 != 0) {
                 b->func_ov010_02102108();
                 return;

@@ -57,7 +57,7 @@ BOOL UnkStruct_0218821c::func_ov096_02187cb0() {
     Unk0201b0e8B *v1 = mUnk_4ac.mUnk_10;
     while (v1 != 0) {
         if (v1->mUnk_04->mUnk_11c == 1) {
-            mUnk_4a7 = func_02020608(mUnk_120.mUnk_a7)->mUnk_7ac;
+            mUnk_4a7 = func_02020608(mUnk_120.mUnk_a7)->mPower;
             return TRUE;
         }
         v1 = v1->mUnk_0c;

@@ -109,7 +109,7 @@ BOOL UnkStruct_021291d0::func_ov010_02120f64(s32 argument) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if (func_020200b4(mUnk_11e) == 3) {
-            SetCurrentFunc(&UnkStruct_021291d0::func_ov010_02120e40, 0);
+            SetCurrentFunc(&UnkStruct_021291d0::AdvanceTimerBlinkAndRequestEnd, 0);
         }
     }
     return 1;

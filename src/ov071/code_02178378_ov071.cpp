@@ -141,7 +141,7 @@ void UnkStruct_02179894::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
 void UnkStruct_02179894::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
-        if (((UnkStruct_021284e8 *) b)->mUnk_7ac == 4 && v1 != 1) {
+        if (((UnkStruct_021284e8 *) b)->mPower == 4 && v1 != 1) {
             return;
         }
         if (mUnk_4c9 != 0) {

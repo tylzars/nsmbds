@@ -157,7 +157,7 @@ s32 UnkStruct_0216cda4::func_v15() {
 }
 
 BOOL UnkStruct_0216cda4::func_ov054_02153370(s32 a) {
-    BOOL v5 = func_02020608(a)->mUnk_7ac == 3;
+    BOOL v5 = func_02020608(a)->mPower == 3;
     s32 v1 = 0x10000;
     s32 v2 = 0x18000;
     if (v5) {

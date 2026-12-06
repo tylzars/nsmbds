@@ -37,4 +37,4 @@ extern Unk02020608Fn1 data_ov010_021282c8;
 extern u32 data_ov010_021226a0[];
 extern u32 data_ov010_02122700[];
 
-BOOL func_ov010_02119ed4(UnkStruct_021284e8 *a, Unk02119ed4 *b);
+BOOL func_ov010_02119ed4(UnkStruct_021284e8 *object, Unk02119ed4 *record);

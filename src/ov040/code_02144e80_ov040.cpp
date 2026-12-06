@@ -490,7 +490,7 @@ void UnkStruct_021469c4::func_ov040_021450e0() {
     }
     mUnk_11e = data_ov000_020ca298;
     UnkStruct_021284e8 *p = func_02020608(data_ov000_020ca298);
-    s32 v = p->mUnk_7ac;
+    s32 v = p->mPower;
     if (func_ov040_021450e0_inline(v, 0)) {
         b += 0x1000;
         if (p->func_ov011_0212c610()) {

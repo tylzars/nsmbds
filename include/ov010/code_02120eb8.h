@@ -16,7 +16,7 @@ public:
     virtual s32 func_v9();
     virtual s32 func_v15();
     virtual ~UnkStruct_021291d0();
-    BOOL func_ov010_02120e40(s32 a);
+    BOOL AdvanceTimerBlinkAndRequestEnd(s32 a);
     BOOL AdvanceGrowPartQuadBarLength(s32 a);
     BOOL func_ov010_02120f64(s32 a);
     BOOL AdvanceCurrentFuncOrDefault(s32 a);

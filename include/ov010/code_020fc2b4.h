@@ -19,7 +19,7 @@ struct Unk02122c94 {
     /* 0e */ u8 pad_0e[2];
 };
 
-extern const Unk02122c94 data_ov010_02122c94[7];
+extern const Unk02122c94 gPowerTable[7];
 extern const Unk0200ace4 data_ov010_0212271c;
 extern const Unk0200ace4 data_ov010_0212272c;
 extern const Unk0200ace4 data_ov010_0212273c;

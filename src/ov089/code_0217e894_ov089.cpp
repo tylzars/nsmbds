@@ -350,7 +350,7 @@ void func_ov089_0217f738(UnkStruct_0217fd20 *a, UnkStruct_021284e8 *b) {
     if (!func_ov089_0217f738_inline(b->mUnk_11c)) {
         return;
     }
-    s8 v1 = b->mUnk_7ac;
+    s8 v1 = b->mPower;
     s8 v2 = b->mUnk_11e;
     if (v1 == 3) {
         return;

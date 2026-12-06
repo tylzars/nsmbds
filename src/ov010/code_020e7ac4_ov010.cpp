@@ -11,7 +11,7 @@ static inline Vec3 *func_ov010_020e6f0c_inline(UnkStruct_02039208 *p) {
 }
 
 static inline BOOL func_ov010_020e7490_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_7ac == 3;
+    return a->mPower == 3;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}

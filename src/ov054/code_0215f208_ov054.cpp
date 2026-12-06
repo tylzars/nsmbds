@@ -181,7 +181,7 @@ void UnkStruct_0215fe4c::func_ov054_0215f7e4() {
     if (!func_ov054_0215f7e4_inline(func_020205ec())) {
         s32 v1 = func_02020114((s8) data_02085a7c);
         s32 v2 = 0;
-        if (!((data_ov000_020ca8c0 & 3) == 0 || func_020205ec()->mUnk_7ac == 3)) {
+        if (!((data_ov000_020ca8c0 & 3) == 0 || func_020205ec()->mPower == 3)) {
             v2 = 1;
         }
         BOOL v3 = func_0202013c((s8) data_02085a7c) == 0;

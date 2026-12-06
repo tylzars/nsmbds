@@ -66,7 +66,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         UnkStruct_02039208 t = *q;
 
         v1.x = h;
-        if (o->mUnk_7ac == 0) {
+        if (o->mPower == 0) {
             v1.y = t.y + 0x190000;
         } else {
             v1.y = t.y + 0x198000;
@@ -85,16 +85,16 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         v1.x = x;
         v1.y = y;
         if (e == 3) {
-            if (o->mUnk_7ac == 4) {
+            if (o->mPower == 4) {
                 v1.x = x - 0x4000;
                 v1.y = 0x9c000 - y;
-            } else if (o->mUnk_7ac == 0) {
+            } else if (o->mPower == 0) {
                 v1.y = 0xa0000 - y;
             } else {
                 v1.y = 0xa8000 - y;
             }
         } else {
-            if (o->mUnk_7ac == 0) {
+            if (o->mPower == 0) {
                 v1.y = 0xd0000 - y;
             } else {
                 v1.y = 0xd8000 - y;

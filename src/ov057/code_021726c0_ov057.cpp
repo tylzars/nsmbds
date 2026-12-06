@@ -99,7 +99,7 @@ s32 UnkStruct_02175574::func_ov057_02172d9c() {
             BOOL v3 = v2->mUnk_11c == 1;
             if (v3) {
                 if ((v2->mUnk_778 & 0x800000) != 0) {
-                    BOOL v4 = v2->mUnk_7ac == 3;
+                    BOOL v4 = v2->mPower == 3;
                     return v4 ? 2 : 1;
                 }
             }

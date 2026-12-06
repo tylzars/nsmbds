@@ -245,7 +245,7 @@ UnkStruct_0212c2e4::UnkStruct_0212c2e4() {
 UnkStruct_0212c2e4::~UnkStruct_0212c2e4() {}
 
 s16 UnkStruct_0212c2e4::func_ov011_0212c27c(s32 b) {
-    switch (mUnk_7ac) {
+    switch (mPower) {
         case 5:
             if (mUnk_77c & 1) {
                 return data_ov011_0212e21c[b];
@@ -259,7 +259,7 @@ s16 UnkStruct_0212c2e4::func_ov011_0212c27c(s32 b) {
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212c200() {
-    s8 v = mUnk_7ac;
+    s8 v = mPower;
     s32 i = mUnk_11e;
     switch (v) {
         case 0:
@@ -611,7 +611,7 @@ UnkStruct_02039208 func_ov011_0212bbdc(UnkStruct_021284e8 *a) {
     r.x = p->x;
     r.y = p->y;
     r.z = p->z;
-    r.y += MUL_FIXED12_ROUNDED(a->mUnk_758, 0x8000);
+    r.y += MUL_FIXED12_ROUNDED(a->mPowerScale, 0x8000);
     return r;
 }
 
@@ -634,7 +634,7 @@ BOOL func_ov011_0212bb90(UnkStruct_021284e8 *a) {
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212bac8() {
-    switch (mUnk_7ac) {
+    switch (mPower) {
         case 3:
             func_02020150(mUnk_11e, 0x348);
             data_0208b344[mUnk_11e] = 0;
@@ -653,7 +653,7 @@ void UnkStruct_0212c2e4::func_ov011_0212bac8() {
 }
 
 s32 UnkStruct_0212c2e4::func_ov011_0212b9f8(s32 b) {
-    s32 v = mUnk_7ac;
+    s32 v = mPower;
     if (v == 3) {
         return 0;
     }
@@ -690,11 +690,11 @@ s32 UnkStruct_0212c2e4::func_ov011_0212b9ac(s32 b) {
     if (func_ov011_0212b9ac_inline(mUnk_7a9, 5)) {
         return 0;
     }
-    if (mUnk_7ab == b) {
+    if (mRequestedPower == b) {
         return 0;
     }
-    mUnk_7ab = b;
-    return mUnk_7ac != mUnk_7ab;
+    mRequestedPower = b;
+    return mPower != mRequestedPower;
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b9a8() {}
@@ -731,7 +731,7 @@ void UnkStruct_0212c2e4::func_ov011_0212b8bc() {
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b878(s32 b) {
-    if (mUnk_7ac == 3) {
+    if (mPower == 3) {
         return;
     }
     data_0208b350[mUnk_11e] = b;
@@ -927,7 +927,7 @@ void UnkStruct_0212c2e4::func_ov011_0212b258(UnkStruct_02039208 *b) {
 }
 
 s32 UnkStruct_0212c2e4::func_ov011_0212b210(s32 b) {
-    switch (mUnk_7ac) {
+    switch (mPower) {
         case 4:
             return MUL_FIXED12_ROUNDED(b, 0xd00);
     }

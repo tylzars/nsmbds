@@ -134,24 +134,24 @@ void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *o
         return;
     }
     s32 savedValue = mUnk_34c;
-    if (player->mUnk_7ac == 4) {
+    if (player->mPower == 4) {
         mUnk_34c = -1;
     }
     s32 contactFlags = 0x480;
-    if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+    if (func_ov015_02132f80_inline(player->mPower, 3)) {
         contactFlags = 0;
     }
     s32 contactResult = func_ov000_0209a80c(ownCollider, contactFlags, 0, 1);
     mUnk_34c = savedValue;
     if (mDamageableKind == 1) {
         if (contactResult == 1) {
-            if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+            if (func_ov015_02132f80_inline(player->mPower, 3)) {
                 func_02012398(0x1af, &mUnk_5c);
                 AddDamageAndStartBlink(0x5a);
                 func_020200d4(0, 10);
                 SetCurrentFunc(data_ov015_02134710, 0);
             } else {
-                if (func_ov015_02132f80_inline(player->mUnk_7ac, 4)) {
+                if (func_ov015_02132f80_inline(player->mPower, 4)) {
                     func_02022b64(0xe2, &otherPos);
                 }
                 AddDamageAndStartBlink(0x1e);
@@ -219,7 +219,7 @@ void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *o
             }
         }
         player->mUnk_b4 = sidePushSpeed;
-        if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+        if (func_ov015_02132f80_inline(player->mPower, 3)) {
             Unk0213473cFn fallFunc = data_ov015_02134720;
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) && mDamageableKind == 0 && mUnk_3bc == 0) {
                 mUnk_3bc = 0x18;
@@ -329,7 +329,7 @@ void BossPackun::func_ov015_02133594(s32 a) {
     playerPos.y = playerPosPtr->y;
     playerPos.z = playerPosPtr->z;
     if (mDamageableKind == 1) {
-        if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+        if (func_ov015_02132f80_inline(player->mPower, 3)) {
             func_02012398(0x1af, &mUnk_5c);
             func_02012398(0x14e, &mUnk_5c);
             AddDamageAndStartBlink(0x5a);
@@ -339,7 +339,7 @@ void BossPackun::func_ov015_02133594(s32 a) {
             AddDamageAndStartBlink(0x3c);
         }
         playerPos.z += 0x40000;
-        if (func_ov015_02132f80_inline(player->mUnk_7ac, 4) || func_ov015_02132f80_inline(player->mUnk_7ac, 0)) {
+        if (func_ov015_02132f80_inline(player->mPower, 4) || func_ov015_02132f80_inline(player->mPower, 0)) {
             func_02022b64(0xe2, &playerPos);
         } else {
             func_02022b64(0xe1, &playerPos);
@@ -360,7 +360,7 @@ void BossPackun::func_ov015_02133594(s32 a) {
             }
             player->mUnk_b4 = pushSpeed;
             SetCurrentFunc(data_ov015_021346b8, 0);
-        } else if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+        } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
             SetCurrentFunc(data_ov015_021346b0, 0);
         } else {
             player->func_v20(0x4480, 0, 0, 1, 0);
@@ -441,7 +441,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     }
     if (result != 3) {
         UnkStruct_021284e8 *player = func_02020608(0);
-        if ((func_02020608(0))->mUnk_7ac == 4 && (player->mUnk_778 & 0x800000) == 0) {
+        if ((func_02020608(0))->mPower == 4 && (player->mUnk_778 & 0x800000) == 0) {
             player->func_v20(0x4480, 0, 0, 1, 0);
             return 1;
         }
@@ -451,10 +451,10 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         playerPos.y = playerPosPtr->y;
         playerPos.z = playerPosPtr->z;
         s32 damageAmount;
-        if ((func_02020608(0))->mUnk_7ac != 4) {
+        if ((func_02020608(0))->mPower != 4) {
             if ((player->mUnk_778 & 0x800000) != 0) {
                 playerPos.z += 0x40000;
-                if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+                if (func_ov015_02132f80_inline(player->mPower, 3)) {
                     func_02012398(0x1af, &mUnk_5c);
                     func_02012398(0x14e, &mUnk_5c);
                     func_02022b64(0xe1, &playerPos);
@@ -465,7 +465,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                     func_02022b64(0xe2, &playerPos);
                     damageAmount = 0x3c;
                 }
-            } else if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+            } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
                 func_02012398(0x1af, &mUnk_5c);
                 damageAmount = 0x5a;
                 func_020200d4(0, 10);
@@ -498,7 +498,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
             player->mUnk_b4 = speedAway;
             return 1;
         }
-        if (func_ov015_02132f80_inline(player->mUnk_7ac, 3)) {
+        if (func_ov015_02132f80_inline(player->mPower, 3)) {
             SetCurrentFunc(gAdvanceDefeatScaleUpThenDownFunc, 0);
         } else {
             player->func_v20(0x2480, 0, 0, 1, 0);

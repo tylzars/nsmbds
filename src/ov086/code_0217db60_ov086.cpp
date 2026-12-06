@@ -119,7 +119,7 @@ void UnkStruct_0217eb74::func_ov086_0217df4c() {
             UnkStruct_021284e8 *v4 = (UnkStruct_021284e8 *) v3->mUnk_04;
             if (v4->mUnk_11c == 1) {
                 s32 v5 = 0x1c000;
-                if ((v4)->mUnk_7ac == 3) {
+                if ((v4)->mPower == 3) {
                     v5 = v5 + 0x40000;
                 }
                 if (v2->mUnk_58.mUnk_08 + mUnk_5c.y < v1 - v5) {

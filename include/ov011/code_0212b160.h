@@ -149,10 +149,10 @@ public:
     /* 734 */ UnkStruct_02039208 mUnk_734;
     /* 744 */ UnkStruct_02039208 mUnk_744;
     /* 754 */ s32 mUnk_754;
-    /* 758 */ s32 mUnk_758;
+    /* 758 */ s32 mPowerScale;
     /* 75c */ u8 pad_75c[0x768 - 0x75c];
     /* 768 */ s32 mUnk_768;
-    /* 76c */ s32 mUnk_76c;
+    /* 76c */ s32 mAnmIndex;
     /* 770 */ s32 mUnk_770;
     /* 774 */ s32 mUnk_774;
     /* 778 */ u32 mUnk_778;
@@ -173,9 +173,9 @@ public:
     /* 7a8 */ u8 mUnk_7a8;
     /* 7a9 */ u8 mUnk_7a9;
     /* 7aa */ u8 mUnk_7aa;
-    /* 7ab */ s8 mUnk_7ab;
-    /* 7ac */ s8 mUnk_7ac;
-    /* 7ad */ s8 mUnk_7ad;
+    /* 7ab */ s8 mRequestedPower;
+    /* 7ac */ s8 mPower;
+    /* 7ad */ s8 mPrevPower;
     /* 7ae */ u8 pad_7ae;
     /* 7af */ u8 mUnk_7af;
     /* 7b0 */ u8 mUnk_7b0;

@@ -621,7 +621,7 @@ void UnkStruct_020b2408::func_ov000_020b9654(s32 b) {
     if (p != NULL) {
         s32 t;
 
-        t = p->mUnk_7ac == 3;
+        t = p->mPower == 3;
         if (t != 0) {
             n++;
         }
@@ -5060,7 +5060,7 @@ void UnkStruct_020b2408::func_ov000_020afa30(u32 b) {
         if (b >= 0xb0 && b <= 0xb7) {
             p = func_02020608(0);
             if (p != 0) {
-                f = p->mUnk_7ac == 3;
+                f = p->mPower == 3;
                 if (f) {
                     v = 0;
                 }

@@ -76,7 +76,7 @@ void UnkStruct_0214929c::AdvanceCurrentFuncOrDefault() {
 
 void UnkStruct_0214929c::func_v66(UnkStruct_021284e8 *player, s32 inputAmount) {
     s32 scaledAmount = inputAmount + player->mUnk_6bc->mUnk_20;
-    if (player->mUnk_7ac == 4) {
+    if (player->mPower == 4) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(player)) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
@@ -257,7 +257,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
     if ((u32) (seen - 1) <= 1) {
         if (seen == 1) {
             if (kindOneObject->mUnk_778 & 0x800000) {
-                if (kindOneObject->mUnk_7ac == 4) {
+                if (kindOneObject->mPower == 4) {
                     func_ov000_0209a5bc(kindOneObject, 0x480, 0);
                     UnkStruct_0214929c::func_v49();
                 } else {
@@ -266,9 +266,9 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
                 }
                 return 1;
             }
-            if (kindOneObject->mUnk_7ac == 4) {
+            if (kindOneObject->mPower == 4) {
                 s32 scaledAmount = kindOneObject->mUnk_6bc->mUnk_20 + 0x480;
-                if (kindOneObject->mUnk_7ac == 4) {
+                if (kindOneObject->mPower == 4) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
                 } else if (func_ov011_0212bb90(kindOneObject)) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);

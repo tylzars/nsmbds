@@ -308,7 +308,7 @@ void UnkStruct_020a4820::func_ov010_020f5c88(UnkStruct_020a4820 *b) {
     if (v3 <= 0) {
         return;
     }
-    if (((UnkStruct_021284e8 *) v1)->mUnk_7ac == 3) {
+    if (((UnkStruct_021284e8 *) v1)->mPower == 3) {
         return;
     }
     if (v2->mUnk_410 != 0) {

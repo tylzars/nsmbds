@@ -119,7 +119,7 @@ s32 Koopafire::ResolvePlayerContact() {
                 func_02012398(0x125, &mUnk_5c);
                 return 1;
             }
-            if (func_ov013_02139c88_inline_s8(touchedObject->mUnk_7ac) != 0) {
+            if (func_ov013_02139c88_inline_s8(touchedObject->mPower) != 0) {
                 func_02012398(0x125, &mUnk_5c);
                 return 1;
             }

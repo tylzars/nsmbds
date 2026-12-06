@@ -103,7 +103,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_02132e04() {
 void UnkStruct_ov017_0212f900::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
 void UnkStruct_ov017_0212f900::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    s8 s = ((UnkStruct_021284e8 *) b)->mUnk_7ac;
+    s8 s = ((UnkStruct_021284e8 *) b)->mPower;
     if (func_ov017_021325a4_inline(s, 3)) {
         mUnk_582 = b->mUnk_11e;
         mUnk_11e = b->mUnk_11e;
@@ -264,7 +264,7 @@ void UnkStruct_ov017_0212f900::func_v50() {
     v.x = q->x;
     v.y = q->y;
     v.z = q->z;
-    s8 s = p->mUnk_7ac;
+    s8 s = p->mPower;
     if (func_ov017_021325a4_inline(s, 3)) {
         func_02012398(0x14d, &v);
         func_02012398(0x1af, &mUnk_5c);

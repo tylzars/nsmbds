@@ -99,7 +99,7 @@ void UnkStruct_02126428::func_v66(UnkStruct_021284e8 *a, s32 b) {
     c = b + a->mUnk_6bc->mUnk_20;
     if (b == 1) {
         c = 0x1000;
-    } else if (a->mUnk_7ac == 4) {
+    } else if (a->mPower == 4) {
         c = (s32) (((s64) c * 0xd00 + 0x800) >> 12);
     } else if (func_ov011_0212bb90(a)) {
         c = (s32) (((s64) c * 0xd80 + 0x800) >> 12);
@@ -124,7 +124,7 @@ BOOL UnkStruct_02126428::func_v59(UnkStruct_020a4820 *collider, UnkStruct_020a48
     if (other->mUnk_11c != 1) {
         return 0;
     }
-    if (mUnk_452 != 0 && ((UnkStruct_021284e8 *) other)->mUnk_7ac != 4) {
+    if (mUnk_452 != 0 && ((UnkStruct_021284e8 *) other)->mPower != 4) {
         if (otherCollider->mUnk_14.mUnk_10 == 1) {
             if (func_ov000_0209d240(other) != 0) {
                 return 1;
@@ -157,7 +157,7 @@ void UnkStruct_02126428::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986
         return;
     }
     s32 v1 = 0x480;
-    if (mUnk_452 != 0 && mUnk_3be != 0 && ((UnkStruct_021284e8 *) other)->mUnk_7ac == 4) {
+    if (mUnk_452 != 0 && mUnk_3be != 0 && ((UnkStruct_021284e8 *) other)->mPower == 4) {
         v1 = 1;
     }
     s32 v2 = this->func_ov000_0209a80c(collider, v1, 1, 0);

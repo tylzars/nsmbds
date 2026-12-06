@@ -512,7 +512,7 @@ void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (func_ov000_02098dd8(v1->mUnk_5c.y, a, v2->mUnk_11e) != 0) {
             return;
         }
-        if (func_0213f5fc_inline(((UnkStruct_021284e8 *) v2)->mUnk_7ac, 3)) {
+        if (func_0213f5fc_inline(((UnkStruct_021284e8 *) v2)->mPower, 3)) {
             if (v1->func_ov000_0209d3d0(v2) != 0) {
                 v1->mUnk_1058 = v3;
                 return;

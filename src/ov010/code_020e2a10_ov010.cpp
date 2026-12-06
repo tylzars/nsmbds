@@ -20,7 +20,7 @@ static inline Vec3 *func_ov010_020e2a3c_inline3(UnkStruct_02039208 *p) {
 }
 
 static inline BOOL func_ov010_020e2a3c_inline2(UnkStruct_021284e8 *a) {
-    return a->mUnk_7ac == 3;
+    return a->mPower == 3;
 }
 
 static inline BOOL func_ov010_020e2a3c_inline(UnkStruct_021284e8 *a) {
@@ -28,7 +28,7 @@ static inline BOOL func_ov010_020e2a3c_inline(UnkStruct_021284e8 *a) {
 }
 
 static inline BOOL func_ov010_020e3198_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_7ac == 4;
+    return a->mPower == 4;
 }
 
 static inline BOOL func_ov010_020e3198_inline2(UnkStruct_021284e8 *a) {

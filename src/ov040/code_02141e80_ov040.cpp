@@ -633,7 +633,7 @@ BOOL UnkStruct_02146734::func_ov040_021421cc() {
                     data_ov000_020ca8c0 |= 0x800000;
                     mUnk_52c = 60;
                     if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
-                        if (func_02020608(0)->mUnk_7ac == 4) {
+                        if (func_02020608(0)->mPower == 4) {
                             mUnk_52c = 90;
                         }
                     }

@@ -102,7 +102,7 @@ BOOL UnkStruct_0214539c::func_ov034_02144a6c(s32 a) {
     if (v3 != 0) {
         func_ov034_02144c08(a);
     } else {
-        BOOL v4 = v1->mUnk_7ac == 3;
+        BOOL v4 = v1->mPower == 3;
         if (v4 != 0) {
             func_ov034_02144c08(a);
             func_020200d4((s8) a, 10);
@@ -164,7 +164,7 @@ BOOL UnkStruct_0214539c::func_ov034_02144800(s32 a) {
     if (v3 != 0) {
         func_ov034_02144c08(a);
     } else {
-        BOOL v4 = v2->mUnk_7ac == 3;
+        BOOL v4 = v2->mPower == 3;
         if (v4 != 0) {
             func_ov034_02144c08(a);
             func_020200d4((s8) a, 10);

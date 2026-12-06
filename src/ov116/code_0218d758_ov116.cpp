@@ -44,7 +44,7 @@ static inline BOOL func_ov116_0218ec28_inline(UnkStruct_021284e8 *a) {
 }
 
 static inline BOOL func_ov116_0218ec28_inlineB(UnkStruct_021284e8 *a) {
-    return a->mUnk_7ac == 3;
+    return a->mPower == 3;
 }
 
 s32 UnkStruct_0218f17c::func_v15() {

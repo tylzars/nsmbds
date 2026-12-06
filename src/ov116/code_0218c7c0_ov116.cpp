@@ -85,7 +85,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
             if (v5->mUnk_11c != 1) {
                 continue;
             }
-            s32 v6 = v5->mUnk_7ac;
+            s32 v6 = v5->mPower;
             u32 v7 = v5->mUnk_778 & 0x800000;
             if ((v6 == 4 ? 1 : 0) != 0 && v7 == 0) {
                 v5->mUnk_784 |= 0x10;
@@ -99,7 +99,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
             if (mUnk_1cd0[v15] == 0) {
                 v5->func_ov011_0212bf00();
             }
-            s32 v8 = v5->mUnk_7ac;
+            s32 v8 = v5->mPower;
             s32 v9 = v3;
             s32 v11;
             const s32 *v13;

@@ -197,7 +197,7 @@ void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (!func_ov087_0217f388_inline(v1->mUnk_11c, 1)) {
         return;
     }
-    if (func_ov087_0217f388_inline(v1->mUnk_7ac, 3)) {
+    if (func_ov087_0217f388_inline(v1->mPower, 3)) {
         a->mUnk_a0 = a->mUnk_a0 & ~1;
         return;
     }

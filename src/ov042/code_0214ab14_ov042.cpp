@@ -260,7 +260,7 @@ void FlagContactAndFallOnStateThree(ObjRotCannon *column, UnkStruct_021284e8 *to
         return;
     }
     column->mHasPlayerContact = 1;
-    BOOL v2 = touchingObject->mUnk_7ac == 3;
+    BOOL v2 = touchingObject->mPower == 3;
     if (v2 == 0) {
         return;
     }
@@ -282,7 +282,7 @@ void func_ov042_0214b024(ObjRotCannon *column, UnkStruct_021284e8 *touchingObjec
         return;
     }
     column->mHasPlayerContact = 1;
-    BOOL v2 = touchingObject->mUnk_7ac == 3;
+    BOOL v2 = touchingObject->mPower == 3;
     if (v2 == 0) {
         return;
     }

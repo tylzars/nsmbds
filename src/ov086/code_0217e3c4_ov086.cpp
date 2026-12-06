@@ -40,7 +40,7 @@ void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (!func_ov086_0217e8fc_inline(v1->mUnk_11c, 1)) {
         return;
     }
-    if (func_ov086_0217e8fc_inline(v1->mUnk_7ac, 3)) {
+    if (func_ov086_0217e8fc_inline(v1->mPower, 3)) {
         return;
     }
     if (v1->func_v64() == 0) {

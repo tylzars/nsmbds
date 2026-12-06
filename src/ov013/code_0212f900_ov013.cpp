@@ -341,7 +341,7 @@ void KoopaNew::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *otherO
         return;
     }
     UnkStruct_021284e8 *slotObject = (UnkStruct_021284e8 *) otherObject;
-    switch (slotObject->mUnk_7ac) {
+    switch (slotObject->mPower) {
         case 3:
             if (func_ov013_02138388(collider, 1) == 1) {
                 mEndProgress = 1;

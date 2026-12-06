@@ -918,7 +918,7 @@ void UnkStruct_021261d4::func_v50() {
         mUnk_120.func_ov000_020a4658();
         s8 slotIndex = mUnk_11e;
         func_ov000_0209ab90(4, 0, 0x18000, slotIndex);
-        if (func_ov010_020ddeec_inline(object->mUnk_7ac, 5) != 0) {
+        if (func_ov010_020ddeec_inline(object->mPower, 5) != 0) {
             func_ov000_020bffdc(mUnk_11e, 3);
         } else {
             object->func_ov011_0212b9f8(5);
