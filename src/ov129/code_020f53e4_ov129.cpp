@@ -942,7 +942,7 @@ void UnkStruct_020f53e4::func_ov129_020f7a9c() {
     if (mUnk_14e4 == 0) {
         return;
     }
-    func_ov129_020b9144(mUnk_14de);
+    DrawCenteredTimerAndEntry(mUnk_14de);
 }
 
 void UnkStruct_020f53e4::func_ov129_020f79d0() {
@@ -1000,7 +1000,7 @@ void UnkStruct_020f53e4::func_ov129_020f7914() {
 
 void UnkStruct_020f53e4::func_ov129_020f7894() {
     for (s32 i = 0; i < 4; i++) {
-        s32 v1 = func_ov129_020b9200(i);
+        s32 v1 = GetPlayerInOrder(i);
         if (mUnk_e7c[v1].mUnk_34 != 0) {
             (this->*data_ov129_021222fc[mUnk_e7c[v1].mUnk_36])(v1);
             func_ov129_020f6704(v1);
@@ -1422,7 +1422,7 @@ void UnkStruct_020f53e4::func_ov129_020f65c8() {
             s32 v2 = mUnk_e7c[i].mUnk_04 >> 12;
             if (i == data_020887f0 && mUnk_e7c[i].mUnk_3f == 0) {
                 func_ov127_0209a024(data_ov129_0211ea98[i], v1, v2 - 16, -1, -1);
-                func_ov129_020b90e4(i, v1, v2 - 32, -1, -1);
+                DrawEntryByIndex(i, v1, v2 - 32, -1, -1);
             }
             func_ov127_0209a024(data_ov129_02120854[i], v1, v2, -1, -1);
         }
@@ -1561,8 +1561,8 @@ void UnkStruct_020f53e4::func_ov129_020f6214() {
 void UnkStruct_020f53e4::func_ov129_020f619c() {
     for (s32 i = 0; i < 32; i++) {
         if (mUnk_10fc[i].mUnk_15) {
-            func_ov129_020b8ef4(mUnk_10fc[i].mUnk_00 >> 12, mUnk_10fc[i].mUnk_04 >> 12, mUnk_10fc[i].mUnk_16, -1, -1, 0,
-                                data_ov129_021159f0[mUnk_10fc[i].mUnk_18]);
+            DrawNumberByDivision(mUnk_10fc[i].mUnk_00 >> 12, mUnk_10fc[i].mUnk_04 >> 12, mUnk_10fc[i].mUnk_16, -1, -1,
+                                 0, data_ov129_021159f0[mUnk_10fc[i].mUnk_18]);
         }
     }
 }
@@ -1906,7 +1906,7 @@ void UnkStruct_020f53e4::func_ov129_020f5444() {
     if (mUnk_14c1 == 0) {
         return;
     }
-    func_ov129_020b8c9c(128, 96, mUnk_14be, 1, 0, 2048, 0, 0);
+    DrawFourDigitNumberWithMatrix(128, 96, mUnk_14be, 1, 0, 2048, 0, 0);
 }
 
 UnkStruct_020f53e4::~UnkStruct_020f53e4() {}

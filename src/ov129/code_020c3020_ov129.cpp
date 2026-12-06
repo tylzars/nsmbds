@@ -161,8 +161,8 @@ BOOL UnkStruct_020c3294::func_ov129_020c3130() {
     data_ov129_02121adc = func_ov130_021249cc(&data_ov129_02121b2c);
     BOOL v2 = mUnk_9c.func_ov130_021252a4(v1, data_ov129_02121af8, 0, 0, 0);
     mUnk_84 = 0;
-    if (data_ov129_021214c4 != 0) {
-        data_ov129_021214c4->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
+    if (gFirstCamera != 0) {
+        gFirstCamera->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
     }
     mUnk_68 = 0;
     NNS_G3dMdlSetMdlDiffAll(mUnk_9c.mUnk_58, 32767);
@@ -204,7 +204,7 @@ void UnkStruct_020c3294::func_ov129_020c3020(s32 a, s32 b) {
     if (data_020887f0 == 1) {
         b = -b;
     }
-    func_ov129_020b9ca8(a, b);
+    StartSoundWithPanFromX(a, b);
 }
 
 UnkStruct_02124a5cD data_ov129_02121b54(0xd307);

@@ -190,12 +190,12 @@ void UnkStruct_02105e3c::func_ov129_021030ec() {
 
 void UnkStruct_02105e3c::func_ov129_0210302c() {
     s32 a = FX_Div(0xc0000, data_02080304[0x80]);
-    func_ov129_0210302c_inline(data_ov129_021214c4, 0, -0x60000, 0);
-    func_ov129_0210302c_inline2(data_ov129_021214c4, 0, 0, a);
-    data_ov129_021214c4->mUnk_c4 = 0x200;
-    func_ov129_0210302c_inline(data_ov129_021214d4, 0, 0xb0000, 0);
-    func_ov129_0210302c_inline2(data_ov129_021214d4, 0, 0, a);
-    data_ov129_021214d4->mUnk_c4 = 0x200;
+    func_ov129_0210302c_inline(gFirstCamera, 0, -0x60000, 0);
+    func_ov129_0210302c_inline2(gFirstCamera, 0, 0, a);
+    gFirstCamera->mUnk_c4 = 0x200;
+    func_ov129_0210302c_inline(gSecondCamera, 0, 0xb0000, 0);
+    func_ov129_0210302c_inline2(gSecondCamera, 0, 0, a);
+    gSecondCamera->mUnk_c4 = 0x200;
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_1014[i] != 0) {
             mUnk_1014[i]->func_ov129_02107090();

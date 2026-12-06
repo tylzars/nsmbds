@@ -22,8 +22,8 @@ s32 UnkStruct_02105e3c::func_v9() {
     if (mUnk_1014[f] != 0) {
         if ((mUnk_f6c >= 30 && mUnk_f28 == 0) || mUnk_f28 == 1) {
             Unk02105e3cB *b = mUnk_1014[data_020887f0];
-            func_ov129_020b90e4(f, (b->mUnk_10.mUnk_04 - mUnk_f3c[f].mUnk_04) >> 12,
-                                ((b->mUnk_10.mUnk_08 + b->mUnk_78 - mUnk_f3c[f].mUnk_08) >> 12) - 248, -1, -1);
+            DrawEntryByIndex(f, (b->mUnk_10.mUnk_04 - mUnk_f3c[f].mUnk_04) >> 12,
+                             ((b->mUnk_10.mUnk_08 + b->mUnk_78 - mUnk_f3c[f].mUnk_08) >> 12) - 248, -1, -1);
             func_ov127_0209a024(
                 data_ov129_0211ea68[f], (mUnk_1014[f]->mUnk_10.mUnk_04 - mUnk_f3c[data_020887f0].mUnk_04) >> 12,
                 ((mUnk_1014[f]->mUnk_10.mUnk_08 + mUnk_1014[f]->mUnk_78 - mUnk_f3c[data_020887f0].mUnk_08) >> 12) - 256,
@@ -43,8 +43,8 @@ s32 UnkStruct_02105e3c::func_v9() {
         if (i != e && mUnk_1014[i] != 0) {
             if (mUnk_f28 == 0 || mUnk_1024[i] > 0) {
                 Unk02105e3cB *b = ((const UnkStruct_02105e3c *) this)->mUnk_1014[i];
-                func_ov129_020b90e4(i, (b->mUnk_10.mUnk_04 - mUnk_f3c[e].mUnk_04) >> 12,
-                                    ((b->mUnk_10.mUnk_08 - b->mUnk_78 - mUnk_f3c[e].mUnk_08) >> 12) - 280, -1, -1);
+                DrawEntryByIndex(i, (b->mUnk_10.mUnk_04 - mUnk_f3c[e].mUnk_04) >> 12,
+                                 ((b->mUnk_10.mUnk_08 - b->mUnk_78 - mUnk_f3c[e].mUnk_08) >> 12) - 280, -1, -1);
             }
             func_ov127_0209a024(
                 data_ov129_0211e988.mUnk_00, 240,
@@ -130,7 +130,7 @@ s32 UnkStruct_02105e3c::func_v9() {
         if (j >= 4) {
             j = 3;
         }
-        func_ov129_020b8c9c(128, 96, j, -1, -1, 2048, 0, 0);
+        DrawFourDigitNumberWithMatrix(128, 96, j, -1, -1, 2048, 0, 0);
     } else if (mUnk_f28 == 1 || mUnk_f28 == 2 || (mUnk_f28 == 3 && mUnk_f38 > 0) || (mUnk_f28 == 4 && mUnk_f34 <= 60)) {
         s32 j = mUnk_f08;
         s32 k = j / 60;
@@ -143,13 +143,13 @@ s32 UnkStruct_02105e3c::func_v9() {
         } else {
             p = (600 - mUnk_f1c) * 272 / 30 + 12;
         }
-        func_ov129_020b8ef4(132, p, k, -1, -1, 1, 0);
-        func_ov129_020b8ef4(156, p, n / 10, -1, -1, 1, 0);
+        DrawNumberByDivision(132, p, k, -1, -1, 1, 0);
+        DrawNumberByDivision(156, p, n / 10, -1, -1, 1, 0);
         s32 q = n % 10;
         if (q == 5 || q == 0) {
-            func_ov129_020b8ef4(172, p, q, -1, -1, 1, 0);
+            DrawNumberByDivision(172, p, q, -1, -1, 1, 0);
         } else {
-            func_ov129_020b8ef4(172, p, q + 1, -1, -1, 1, 0);
+            DrawNumberByDivision(172, p, q + 1, -1, -1, 1, 0);
         }
         func_ov127_0209a2d8(data_ov129_0211bc44[3], 92, p, 0);
         func_ov127_0209a2d8(data_ov129_0211bc44[26], 144, p, 0);

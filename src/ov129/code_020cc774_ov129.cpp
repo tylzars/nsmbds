@@ -92,8 +92,8 @@ void UnkStruct_020c984c::func_ov129_020cca04(UnkStruct_020391e8 *a, s32 b) {
 }
 
 s32 UnkStruct_020c970c::func_v0() {
-    func_ov129_020b98cc();
-    func_ov129_020b97fc();
+    LoadMainBg3();
+    LoadSubBg3();
     void *v1 = func_020087f0(0xcd13);
     void *v2 = func_020087f0(0xcd05);
     void *v3 = func_020087f0(0xcd04);
@@ -137,7 +137,7 @@ s32 UnkStruct_020c970c::func_v0() {
     mUnk_8342 = 1;
     data_ov129_02118560 = 128;
     data_ov129_0211856c = 160;
-    mUnk_820c.func_ov129_020bcaf0(mUnk_bc);
+    mUnk_820c.func_ov129_020bcaf0(mFirstPlayer);
     func_v19(-1);
     return 1;
 }

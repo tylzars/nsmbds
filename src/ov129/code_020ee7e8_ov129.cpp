@@ -39,8 +39,8 @@ UnkStruct_020f07e4 *func_ov129_020f09f4(void) {
 
 s32 UnkStruct_020f07e4::func_v0() {
     func_ov127_02099af0(32);
-    func_ov129_020b98cc();
-    func_ov129_020b97fc();
+    LoadMainBg3();
+    LoadSubBg3();
     void *v1 = func_020087f0(0xcd14);
     void *v2 = func_020087f0(0xcd07);
     func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
@@ -343,10 +343,10 @@ s32 UnkStruct_020f07e4::func_v6() {
 s32 UnkStruct_020f07e4::func_v9() {
     mUnk_c0.func_ov127_0209dc5c();
     if (func_02043750(mUnk_35dc, 1, 3) != 0) {
-        func_ov129_020b8c9c(128, 96, mUnk_35dc, 1, -1, 2048, 0, 60);
+        DrawFourDigitNumberWithMatrix(128, 96, mUnk_35dc, 1, -1, 2048, 0, 60);
     }
     func_ov127_02099e54(data_ov129_0211bc44[3], 24, 16, NULL);
-    func_ov129_020b8ef4(24, 32, mUnk_35d8, 0, -1, 0, 0);
+    DrawNumberByDivision(24, 32, mUnk_35d8, 0, -1, 0, 0);
     func_ov129_020efbf4();
     for (s32 v1 = 0; v1 < 2; v1++) {
         mUnk_34f4[v1].func_ov129_020ee99c();
@@ -392,12 +392,12 @@ void UnkStruct_020f07e4::func_ov129_020efbf4() {
         v2 = v5 >> 12;
         v3 = v6 >> 12;
         if (v1 == data_020887f0) {
-            func_ov129_020b90e4(v1, v2, v3 - 24, 0, -1);
-            func_ov129_020b8ef4(v2, v3, v4, 0, -1, 0, 60);
+            DrawEntryByIndex(v1, v2, v3 - 24, 0, -1);
+            DrawNumberByDivision(v2, v3, v4, 0, -1, 0, 60);
         } else {
             v3 = 192 - v3;
-            func_ov129_020b90e4(v1, v2, v3 - 24, 1, -1);
-            func_ov129_020b8ef4(v2, v3, v4, 1, -1, 0, 60);
+            DrawEntryByIndex(v1, v2, v3 - 24, 1, -1);
+            DrawNumberByDivision(v2, v3, v4, 1, -1, 0, 60);
         }
     }
 }

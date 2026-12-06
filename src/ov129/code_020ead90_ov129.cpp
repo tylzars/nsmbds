@@ -65,7 +65,7 @@ Unk020ead90Fn data_ov129_02122064[7] = {data_ov129_0211a3d8, data_ov129_0211a3b8
 
 s32 UnkStruct_020ead90::func_v0() {
     data_0208b594 = 17;
-    func_ov129_020b97fc();
+    LoadSubBg3();
     void *v1 = func_020087f0(52500);
     void *v2 = func_020087f0(52487);
     func_02067258(v1, (u16 *) HW_OBJ_VRAM);
@@ -124,7 +124,7 @@ void UnkStruct_020ead90::func_ov129_020ebf34() {
     func_ov127_020996ac(47);
     mUnk_097c.func_ov127_0209e81c();
     mUnk_1068 = 1;
-    mUnk_0e28.func_ov129_020bcaf0(mUnk_bc);
+    mUnk_0e28.func_ov129_020bcaf0(mFirstPlayer);
 }
 
 void UnkStruct_020ead90::func_ov129_020ebeec() {
@@ -192,7 +192,7 @@ void UnkStruct_020ead90::func_ov129_020ebd5c() {
     for (s32 m = 0; m < 11; m++) {
         mUnk_1086[m] = 0;
     }
-    mUnk_10a1 = mUnk_bc;
+    mUnk_10a1 = mFirstPlayer;
 }
 
 void UnkStruct_020ead90::func_ov129_020ebac4() {

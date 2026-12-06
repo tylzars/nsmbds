@@ -23,7 +23,7 @@ void UnkStruct_020c3294::func_ov129_020c2ffc(s32 a, s32 b) {
     if (data_020887f0 == 1) {
         b = -b;
     }
-    func_ov129_020b9c60(0, a, b);
+    StartSoundWithIdOffsetAndPanFromX(0, a, b);
 }
 
 void UnkStruct_020c3294::func_ov129_020c2fcc(s16 a) {
@@ -59,7 +59,7 @@ void UnkStruct_020c3294::func_ov129_020c2cb8() {
         func_ov129_020c1ed0();
         return;
     }
-    data_ov129_021214c4->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
+    gFirstCamera->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
     s32 v1 = mUnk_20.x;
     if ((v1 < -425984 && mUnk_40.x < 0) || (v1 > 425984 && mUnk_40.x > 0)) {
         if (v1 < -589824) {
@@ -265,7 +265,7 @@ void UnkStruct_020c3294::func_ov129_020c2254() {
         func_ov129_020c2f4c();
         return;
     }
-    data_ov129_021214c4->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
+    gFirstCamera->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
     s32 v2 = mUnk_20.x;
     if ((v2 < -425984 && mUnk_40.x < 0) || (v2 > 425984 && mUnk_40.x > 0)) {
         if (v2 < -589824) {
@@ -393,7 +393,7 @@ void UnkStruct_020c3294::func_ov129_020c1bc8() {
             func_ov129_020c3020(324, mUnk_20.x);
         }
     }
-    data_ov129_021214c4->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
+    gFirstCamera->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
     s32 v2 = mUnk_20.x;
     if ((v2 < -425984 && mUnk_40.x < 0) || (v2 > 425984 && mUnk_40.x > 0)) {
         if (v2 < -589824) {

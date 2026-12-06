@@ -164,7 +164,7 @@ s32 UnkStruct_020fc7e8::func_v0() {
     data_ov129_02122468 = 0;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 4, 4, 10);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, 4, 10);
-    mUnk_3798.func_ov129_020bcaf0(mUnk_bc);
+    mUnk_3798.func_ov129_020bcaf0(mFirstPlayer);
     func_v19(-1);
     mUnk_380.func_ov129_020c0160(0x28000);
     return 1;

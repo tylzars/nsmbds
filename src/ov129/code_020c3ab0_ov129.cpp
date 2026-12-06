@@ -350,12 +350,12 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
         s32 v31 = FX_Div(func_ov129_020c4ea8_inline2(v23), mUnk_70);
         if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(v23), mUnk_70) < 0x400000) {
             v21->mUnk_1c = 2;
-            func_ov129_020b9c28(0x140, mUnk_08.x,
-                                (data_ov129_021189b8 * v31 + data_ov129_021189b4 * (4096 - v31)) >> 12);
+            StartSoundWithPitchAndPanFromX(0x140, mUnk_08.x,
+                                           (data_ov129_021189b8 * v31 + data_ov129_021189b4 * (4096 - v31)) >> 12);
         } else {
             v21->mUnk_1c = 1;
-            func_ov129_020b9c28(0x13d, mUnk_08.x,
-                                (data_ov129_021189c0 * v31 + data_ov129_021189a4 * (4096 - v31)) >> 12);
+            StartSoundWithPitchAndPanFromX(0x13d, mUnk_08.x,
+                                           (data_ov129_021189c0 * v31 + data_ov129_021189a4 * (4096 - v31)) >> 12);
         }
         v21->mUnk_04.x = mUnk_18.x;
         v21->mUnk_04.y = mUnk_18.y;
@@ -440,12 +440,12 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 s32 v18 = FX_Div(func_ov129_020c4ea8_inline2(v4), mUnk_70);
                 if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(v4), mUnk_70) < 0x400000) {
                     data_ov129_02121bdc[i]->mUnk_1c = 2;
-                    func_ov129_020b9c28(0x140, mUnk_08.x,
-                                        (data_ov129_021189a8 * v18 + data_ov129_021189ac * (4096 - v18)) >> 12);
+                    StartSoundWithPitchAndPanFromX(
+                        0x140, mUnk_08.x, (data_ov129_021189a8 * v18 + data_ov129_021189ac * (4096 - v18)) >> 12);
                 } else {
                     data_ov129_02121bdc[i]->mUnk_1c = 1;
-                    func_ov129_020b9c28(0x13d, mUnk_08.x,
-                                        (data_ov129_021189b0 * v18 + data_ov129_021189bc * (4096 - v18)) >> 12);
+                    StartSoundWithPitchAndPanFromX(
+                        0x13d, mUnk_08.x, (data_ov129_021189b0 * v18 + data_ov129_021189bc * (4096 - v18)) >> 12);
                 }
                 UnkStruct_02039208 *q = &data_ov129_02121bdc[i]->mUnk_04;
                 q->x = mUnk_18.x;

@@ -26,13 +26,13 @@ void UnkStruct_020b9ce0::func_v30() {
     GX_SetBankForBGExtPltt(0);
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
-    data_ov129_021214d0 = func_020087f0(0xdb01);
+    gObjCharsFile = func_020087f0(0xdb01);
     u8 *q = (u8 *) HW_OBJ_VRAM;
     q += 0x4000;
-    func_02067258((const u8 *) data_ov129_021214d0, (u16 *) q);
-    data_ov129_021214cc = func_020087f0(0xdb00);
-    GX_LoadOBJPltt(data_ov129_021214cc, 0x100, 0x100);
-    GXS_LoadOBJPltt(data_ov129_021214cc, 0x100, 0x100);
+    func_02067258((const u8 *) gObjCharsFile, (u16 *) q);
+    gObjPlttFile = func_020087f0(0xdb00);
+    GX_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
+    GXS_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     func_ov127_020986e4();
     func_ov127_020998f8();
     func_ov129_020ba284();
@@ -43,20 +43,20 @@ void UnkStruct_020b9ce0::func_v30() {
     UnkStruct_0209ce28 *a;
     u8 v1 = data_020887f0;
     if (v1 == 255) {
-        a = data_ov129_021214c4;
+        a = gFirstCamera;
     } else {
-        a = &((UnkStruct_020b9ce0 *) data_ov129_021214c0)->mUnk_c8[v1 * 2];
+        a = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[v1 * 2];
     }
-    data_ov129_021214c4 = a;
+    gFirstCamera = a;
     UnkStruct_0209ce28 *b;
     u8 v2 = data_020887f0;
     if (v2 == 255) {
-        b = data_ov129_021214d4;
+        b = gSecondCamera;
     } else {
-        b = &((UnkStruct_020b9ce0 *) data_ov129_021214c0)->mUnk_c8[v2 * 2 + 1];
+        b = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[v2 * 2 + 1];
     }
-    data_ov129_021214d4 = b;
-    data_ov129_021214c8 = a;
+    gSecondCamera = b;
+    gCurrentCamera = a;
 }
 
 void UnkStruct_020b9ce0::func_ov129_020b9fb4() {
@@ -114,8 +114,8 @@ void UnkStruct_020b9ce0::func_v5(s32 a) {
         reg_G3_LIGHT_VECTOR = 0x696a5800;
         reg_G3_LIGHT_COLOR = 0x40007fff;
         func_ov129_020b9fb4();
-        func_020087c0(data_ov129_021214d0);
-        func_020087c0(data_ov129_021214cc);
+        func_020087c0(gObjCharsFile);
+        func_020087c0(gObjPlttFile);
     }
     data_ov130_0213ace0 = 0;
     UnkStruct_020b9698::func_v5(a);
@@ -131,12 +131,12 @@ s32 UnkStruct_020b9ce0::func_v24() {
         }
         if (data_ov127_020b6f48 == 0) {
             data_ov127_020b6f48 = 1;
-            data_ov129_021214c8 = data_ov129_021214d4;
+            gCurrentCamera = gSecondCamera;
         } else {
             data_ov127_020b6f48 = 0;
-            data_ov129_021214c8 = data_ov129_021214c4;
+            gCurrentCamera = gFirstCamera;
         }
-        data_ov129_021214c8->func_ov127_0209d094();
+        gCurrentCamera->func_ov127_0209d094();
         if (data_ov127_020b6f48 == 1) {
             func_ov129_020ba358();
         } else {

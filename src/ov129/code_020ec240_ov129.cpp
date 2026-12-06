@@ -184,7 +184,7 @@ void UnkStruct_020ec318::func_ov129_020ed918() {
         }
     }
     if (mUnk_78 > 0) {
-        func_ov129_020b90e4(mUnk_7c, mUnk_6c.mUnk_04 >> 12, (mUnk_6c.mUnk_08 >> 12) - 8, 0, 1);
+        DrawEntryByIndex(mUnk_7c, mUnk_6c.mUnk_04 >> 12, (mUnk_6c.mUnk_08 >> 12) - 8, 0, 1);
         if (mUnk_80 > 0) {
             func_ov127_02099dfc(data_ov129_0211bc44[mUnk_7c + 8], (mUnk_6c.mUnk_04 >> 12) - 8,
                                 (mUnk_6c.mUnk_08 >> 12) + 8, -1, 1, 0);
@@ -211,7 +211,7 @@ void UnkStruct_020ec318::func_ov129_020ed918() {
                     break;
             }
 
-            func_ov129_020b8ef4((mUnk_6c.mUnk_04 >> 12) + 8, (mUnk_6c.mUnk_08 >> 12) + 8, mUnk_80, 0, 1, 0, v1);
+            DrawNumberByDivision((mUnk_6c.mUnk_04 >> 12) + 8, (mUnk_6c.mUnk_08 >> 12) + 8, mUnk_80, 0, 1, 0, v1);
         } else if (mUnk_80 < 0) {
             func_ov127_02099dfc(data_ov129_0211bc44[mUnk_7c + 14], (mUnk_6c.mUnk_04 >> 12) - 8,
                                 (mUnk_6c.mUnk_08 >> 12) + 8, -1, 1, 0);
@@ -238,7 +238,7 @@ void UnkStruct_020ec318::func_ov129_020ed918() {
                     break;
             }
 
-            func_ov129_020b8ef4((mUnk_6c.mUnk_04 >> 12) + 8, (mUnk_6c.mUnk_08 >> 12) + 8, -mUnk_80, 0, 1, 0, v1);
+            DrawNumberByDivision((mUnk_6c.mUnk_04 >> 12) + 8, (mUnk_6c.mUnk_08 >> 12) + 8, -mUnk_80, 0, 1, 0, v1);
         }
     }
     switch (mUnk_1c) {
@@ -668,7 +668,7 @@ void UnkStruct_020ec240::func_ov129_020ecc08() {
     if (v2 >= 4) {
         v2 = 3;
     }
-    func_ov129_020b8c9c(128, 96, v2, -1, -1, 2048, 0, 0);
+    DrawFourDigitNumberWithMatrix(128, 96, v2, -1, -1, 2048, 0, 0);
 }
 
 void UnkStruct_020ec240::func_ov129_020ecb38() {
@@ -677,9 +677,9 @@ void UnkStruct_020ec240::func_ov129_020ecb38() {
     }
     func_ov127_02099fd0(data_ov129_0211bc44[3], 128, 16, 0);
     if (mUnk_3d90 == 0) {
-        func_ov129_020b8c9c(128, 40, 0, 1, 0, 2048, 0, 0);
+        DrawFourDigitNumberWithMatrix(128, 40, 0, 1, 0, 2048, 0, 0);
     } else {
-        func_ov129_020b8c9c(128, 40, (mUnk_3d90 - 1) / 60 + 1, 1, 0, 2048, 0, 0);
+        DrawFourDigitNumberWithMatrix(128, 40, (mUnk_3d90 - 1) / 60 + 1, 1, 0, 2048, 0, 0);
     }
 }
 
@@ -759,7 +759,7 @@ void UnkStruct_020ec240::func_ov129_020ec5a8() {
     for (s32 i = 0; i < 20; i++) {
         mUnk_1bc[i].func_ov129_020ee0fc();
         for (s32 j = 0; j < data_02088804; j++) {
-            s32 v3 = func_ov129_020b9200(j);
+            s32 v3 = GetPlayerInOrder(j);
             if (mUnk_1bc[i].func_ov129_020ed864(v3) != 0) {
                 mUnk_1bc[i].func_ov129_020ed778();
                 func_ov129_020c0428(v3, 1);

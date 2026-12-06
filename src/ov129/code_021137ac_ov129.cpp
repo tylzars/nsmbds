@@ -98,14 +98,14 @@ s32 UnkStruct_0211baac::func_v0() {
             UnkStruct_0209ce28 *v12;
             UnkStruct_0209ce28 *v13;
             if ((u8) i == 255) {
-                v12 = data_ov129_021214c4;
+                v12 = gFirstCamera;
             } else {
-                v12 = &((UnkStruct_020b9ce0 *) data_ov129_021214c0)->mUnk_c8[(u8) i * 2];
+                v12 = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[(u8) i * 2];
             }
             if ((u8) i == 255) {
-                v13 = data_ov129_021214d4;
+                v13 = gSecondCamera;
             } else {
-                v13 = &((UnkStruct_020b9ce0 *) data_ov129_021214c0)->mUnk_c8[(u8) i * 2 + 1];
+                v13 = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[(u8) i * 2 + 1];
             }
             if (func_ov129_02113be8(i) == 0) {
                 v12->mUnk_a0.x = v7;
@@ -600,7 +600,7 @@ void UnkStruct_020391e8::func_ov129_02113994(s16 b) {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mUnk_04;
     v1.mUnk_08 = mUnk_08;
-    ((UnkStruct_020bba38 *) ((UnkStruct_0211baac *) data_ov129_021214c0)->mUnk_28d4)->func_ov129_020bf864(&v1, b);
+    ((UnkStruct_020bba38 *) ((UnkStruct_0211baac *) gLiveScene)->mUnk_28d4)->func_ov129_020bf864(&v1, b);
 }
 
 UnkStruct_0211ba94::~UnkStruct_0211ba94() {}

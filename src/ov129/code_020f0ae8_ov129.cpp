@@ -242,7 +242,7 @@ void UnkStruct_020f0ae8::func_ov129_020f4bc0() {
 
 void UnkStruct_020f0ae8::func_ov129_020f4a70() {
     for (s32 i = 0; i < 2; i++) {
-        s32 v1 = func_ov129_020b9200(i);
+        s32 v1 = GetPlayerInOrder(i);
         if (mUnk_207e[v1]) {
             mUnk_207e[v1]--;
             if ((s16) mUnk_207e[v1] <= 0) {
@@ -1484,7 +1484,7 @@ void UnkStruct_020f0ae8::func_ov129_020f1fb0() {
     s32 v1 = func_ov127_02099ae0();
     s32 v2 = (*(s32 *) ((u8 *) &mUnk_1f78 + 0xc) >> 12) - 184 - v1;
     func_ov127_0209a2d8(data_ov129_0211bc44[3], 128, v2, 0);
-    func_ov129_020b8ef4(128, v2 + 16, mUnk_2088, -1, 0, 0, 0);
+    DrawNumberByDivision(128, v2 + 16, mUnk_2088, -1, 0, 0, 0);
 }
 
 void UnkStruct_020f0ae8::func_ov129_020f1f84() {

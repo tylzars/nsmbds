@@ -154,8 +154,8 @@ void UnkStruct_020c984cB::func_ov129_02102a48(UnkStruct_020391e8 *b, s32 c) {
 }
 
 s32 UnkStruct_02100d04::func_v0() {
-    func_ov129_020b98cc();
-    func_ov129_020b97fc();
+    LoadMainBg3();
+    LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
     void *v1 = func_020087f0(0xe101);
@@ -311,7 +311,7 @@ void UnkStruct_02100d04::func_ov129_02102384() {
     if (v2 >= 4) {
         v2 = 3;
     }
-    func_ov129_020b8c9c(128, 96, v2, -1, -1, 2048, 0, 60);
+    DrawFourDigitNumberWithMatrix(128, 96, v2, -1, -1, 2048, 0, 60);
 }
 
 void UnkStruct_02100d04::func_ov129_021021d4() {
@@ -319,7 +319,7 @@ void UnkStruct_02100d04::func_ov129_021021d4() {
         if (mUnk_5885[i] == 1) {
             UnkStruct_020391e8 v1 = func_ov129_02100aa4(i);
             UnkStruct_020391e8 v2 = func_ov129_02100aa4(i);
-            func_ov129_020b90e4(i, v1.mUnk_04 >> 12, (v2.mUnk_08 >> 12) - 24, -1, -1);
+            DrawEntryByIndex(i, v1.mUnk_04 >> 12, (v2.mUnk_08 >> 12) - 24, -1, -1);
         }
     }
     for (s32 i = 0; i < 4; i++) {
@@ -340,7 +340,7 @@ void UnkStruct_02100d04::func_ov129_021021d4() {
                 UnkStruct_020391e8 v3 = func_ov129_02100aa4(i);
                 UnkStruct_020391e8 v4 = func_ov129_02100aa4(i);
                 s32 v5 = func_ov129_021008dc(i);
-                func_ov129_020b8ef4((v3.mUnk_04 >> 12) + 8, v4.mUnk_08 >> 12, v5, -1, 0, 1, 60);
+                DrawNumberByDivision((v3.mUnk_04 >> 12) + 8, v4.mUnk_08 >> 12, v5, -1, 0, 1, 60);
             }
             mUnk_512c[i][0]->func_ov129_020bccdc();
         }

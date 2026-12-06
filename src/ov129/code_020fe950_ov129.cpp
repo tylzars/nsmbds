@@ -70,8 +70,8 @@ void UnkStruct_020fc7e8::func_v19(s32 a) {
             func_ov129_020fe904(5, 7, 3, 0);
             break;
     }
-    mUnk_c8 = mUnk_bc - 1;
-    mUnk_cc = mUnk_bc - 1;
+    mUnk_c8 = mFirstPlayer - 1;
+    mUnk_cc = mFirstPlayer - 1;
     mUnk_ec = 0;
     mUnk_f0 = 0;
     mUnk_f4 = 0;

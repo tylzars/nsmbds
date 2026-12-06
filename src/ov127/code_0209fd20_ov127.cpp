@@ -609,11 +609,11 @@ void UnkStruct_020a04a4::func_ov127_020a0c10() {
     if (data_ov127_020b8634) {
         d = data_0208b61c->mUnk_0c;
         if (mUnk_e4.y > 0) {
-            p = (u16) (d + 0xfe99) <= 1 ? data_ov129_021214d4 : data_ov128_0210439c;
+            p = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : data_ov128_0210439c;
             p->func_ov127_0209cf5c(&mUnk_e4, &x, &y);
             y = y - (func_ov127_02099ae0() + 192);
         } else {
-            p = (u16) (d + 0xfe99) <= 1 ? data_ov129_021214c4 : data_ov128_0210438c;
+            p = (u16) (d + 0xfe99) <= 1 ? gFirstCamera : data_ov128_0210438c;
             p->func_ov127_0209cf5c(&mUnk_e4, &x, &y);
         }
         y = y - 32;
@@ -648,7 +648,7 @@ void UnkStruct_020a04a4::func_ov127_020a0ec4() {
     mUnk_14c = 0;
     func_ov130_02123270(0x154, mUnk_e4.x + 0x80000);
     if ((u16) (data_0208b61c->mUnk_0c + 0xfe99) <= 1) {
-        data_ov129_021214c4->func_ov127_0209cf5c(&mUnk_e4, &x, &y);
+        gFirstCamera->func_ov127_0209cf5c(&mUnk_e4, &x, &y);
         UnkStruct_020391e8 t(x << 12, y << 12);
         t.func_ov129_020e5ab4(mUnk_150, 1);
     }

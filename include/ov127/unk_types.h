@@ -405,8 +405,8 @@ extern const u8 data_ov127_020a6ce0[];
 
 class UnkStruct_0209ce28;
 class UnkStruct_020391e8;
-extern UnkStruct_0209ce28 *data_ov129_021214c4;
-extern UnkStruct_0209ce28 *data_ov129_021214d4;
+extern UnkStruct_0209ce28 *gFirstCamera;
+extern UnkStruct_0209ce28 *gSecondCamera;
 extern UnkStruct_0209ce28 *data_ov128_0210439c;
 void AddNumberPopup(s32 a, s32 b, s32 c);
 void func_ov130_02123270(s32 a, s32 b);

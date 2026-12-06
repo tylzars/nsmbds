@@ -52,7 +52,7 @@ typedef struct Unk02121410 {
 extern Unk02121410 data_ov129_02121410;
 
 class UnkStruct_020b9698;
-extern UnkStruct_020b9698 *data_ov129_021214c0;
+extern UnkStruct_020b9698 *gLiveScene;
 
 class UnkStruct_020bba38;
 extern UnkStruct_020bba38 *data_ov129_021219ac;
@@ -156,7 +156,7 @@ public:
     UnkStruct_020b9698();
     virtual ~UnkStruct_020b9698();
     virtual s32 func_v1();
-    void func_ov129_020b910c(s32 a, s32 b);
+    void DrawAlternatingEntry(s32 a, s32 b);
     virtual void func_v2(s32 a);
     virtual void func_v5(s32 a);
     virtual s32 func_v7();
@@ -172,13 +172,13 @@ public:
     virtual void func_v29();
     virtual void func_v30();
     virtual void func_v31();
-    void func_ov129_020b97fc();
-    void func_ov129_020b98cc();
+    void LoadSubBg3();
+    void LoadMainBg3();
 
     /* 80 */ UnkStruct_020ba4b8 mUnk_80;
     /* b4 */ s32 mUnk_b4;
     /* b8 */ s32 mUnk_b8;
-    /* bc */ u8 mUnk_bc;
+    /* bc */ u8 mFirstPlayer;
     /* bd */ u8 pad_bd[0x3];
 };
 
@@ -193,7 +193,7 @@ public:
     virtual void func_v30();
 
     /* c0 */ UnkStruct_0209ce28 mUnk_c0;
-    /* 188 */ UnkStruct_02023180 mUnk_188;
+    /* 188 */ UnkStruct_02023180 mEmitterManagers;
 };
 
 class UnkStruct_020b9ce0 : public UnkStruct_020b9698 {
@@ -1317,9 +1317,9 @@ extern s32 data_ov129_02119968;
 
 extern s32 data_ov129_0211b5ac;
 
-extern UnkStruct_0209ce28 *data_ov129_021214c8;
-extern UnkStruct_0209ce28 *data_ov129_021214c4;
-extern UnkStruct_0209ce28 *data_ov129_021214d4;
+extern UnkStruct_0209ce28 *gCurrentCamera;
+extern UnkStruct_0209ce28 *gFirstCamera;
+extern UnkStruct_0209ce28 *gSecondCamera;
 
 extern s32 data_ov129_021218d8;
 
@@ -1473,9 +1473,9 @@ extern void *data_ov129_02121f14[];
 extern void *data_ov127_020b3ee4[];
 struct Unk020247c8;
 
-extern void *data_ov129_021214cc;
+extern void *gObjPlttFile;
 
-extern void *data_ov129_021214d0;
+extern void *gObjCharsFile;
 
 extern s32 data_ov129_021219a8;
 
@@ -1542,11 +1542,11 @@ extern Unk0210beb4Fn data_ov129_0211b668;
 extern Unk0210beb4Fn data_ov129_0211b670;
 extern Unk0210beb4Fn data_ov129_0211b678;
 
-extern s32 data_ov129_021183a0[4];
+extern s32 gPlayerOrder[4];
 extern void *data_ov129_0211d2d8[];
 extern void *data_ov129_0211d12c[];
 extern void *data_ov129_021201a8[];
-extern const u8 data_ov129_02114f28[];
+extern const u8 gEightSoundIdOffsets[];
 extern u16 data_ov127_020b6f48;
 
 void func_ov127_020986e4(void);
@@ -1611,7 +1611,7 @@ typedef struct Unk021214d8 {
         /* 04 */ u16 mUnk_04h;
     };
 } Unk021214d8;
-extern Unk021214d8 data_ov129_021214d8[128];
+extern Unk021214d8 gSubOamCopy[128];
 
 extern s32 data_ov129_02118550;
 extern s32 data_ov127_020b1764;

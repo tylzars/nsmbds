@@ -28,16 +28,17 @@
 #include "code_020580c4.h"
 #include "code_020625d8.h"
 
-void func_ov129_020b8924(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-void func_ov129_020b8c9c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g, s32 h);
-void func_ov129_020b8ef4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-void func_ov129_020b9018(s32 a, s32 b, s32 c, s32 d, s32 e);
-void func_ov129_020b90e4(s32 a, s32 b, s32 c, s32 d, s32 e);
-void func_ov129_020b9144(s32 a);
-void func_ov129_020b9194(s32 a, s32 b, s32 c, s32 d);
+void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase);
+void DrawFourDigitNumberWithMatrix(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 scale, u16 angle,
+                                   s32 glyphBase);
+void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase);
+void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg);
+void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg);
+void DrawCenteredTimerAndEntry(s32 value);
+void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg);
 void func_ov129_020b91cc(s32 a);
-s32 func_ov129_020b9200(s32 a);
-s32 func_ov129_020b9c18(s32 a);
-void func_ov129_020b9c28(s32 a, s32 b, s32 c);
-void func_ov129_020b9c60(s32 a, s32 b, s32 c);
-void func_ov129_020b9ca8(s32 a, s32 b);
+s32 GetPlayerInOrder(s32 slot);
+s32 ComputeSoundPanFromCenterX(s32 centerOffset);
+void StartSoundWithPitchAndPanFromX(s32 soundId, s32 centerOffset, s32 pitch);
+void StartSoundWithIdOffsetAndPanFromX(s32 offsetIndex, s32 soundId, s32 centerOffset);
+void StartSoundWithPanFromX(s32 soundId, s32 centerOffset);

@@ -54,5 +54,5 @@ void UnkStruct_020bc9b0::func_ov129_020bc9b0() {
     if (mUnk_00 < 0) {
         return;
     }
-    func_ov129_020b90e4(mUnk_12, mUnk_0e, mUnk_10 + 8, mUnk_08, -1);
+    DrawEntryByIndex(mUnk_12, mUnk_0e, mUnk_10 + 8, mUnk_08, -1);
 }

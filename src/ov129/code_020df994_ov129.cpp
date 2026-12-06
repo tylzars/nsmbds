@@ -114,7 +114,7 @@ s32 UnkStruct_020def04::func_v9() {
     mUnk_23cc.func_ov129_020bc9b0();
     mUnk_0d6c.func_ov129_020c06dc();
     if (mUnk_2401 == 1) {
-        func_ov129_020b9018(mUnk_2404, 222, 60, -1, 1);
+        DrawNumberPlusOneAndEntry(mUnk_2404, 222, 60, -1, 1);
     }
     if (mUnk_2400 == 1) {
         if (mUnk_2420 == data_020887f0) {
@@ -129,7 +129,7 @@ s32 UnkStruct_020def04::func_v9() {
         func_ov127_0209a024(data_ov129_02120d60[mUnk_2424], 24, 64, -1, 1);
     }
     if (mUnk_23ff == 1) {
-        func_ov129_020b90e4(mUnk_2420, 128, 144, -1, -1);
+        DrawEntryByIndex(mUnk_2420, 128, 144, -1, -1);
         s32 v1;
         if (mUnk_23fc == 1) {
             func_ov127_02099e54(data_ov129_0211bc44[mUnk_2420 + 8], 120, 160, 0);
@@ -150,7 +150,7 @@ s32 UnkStruct_020def04::func_v9() {
                     v1 = 60;
                     break;
             }
-            func_ov129_020b8ef4(136, 160, 1, 0, 0, 1, v1);
+            DrawNumberByDivision(136, 160, 1, 0, 0, 1, v1);
         } else {
             func_ov127_02099e54(data_ov129_0211bc44[mUnk_2420 + 14], 120, 160, 0);
             switch (mUnk_2420) {
@@ -170,7 +170,7 @@ s32 UnkStruct_020def04::func_v9() {
                     v1 = 60;
                     break;
             }
-            func_ov129_020b8ef4(136, 160, 1, 0, 0, 1, v1);
+            DrawNumberByDivision(136, 160, 1, 0, 0, 1, v1);
         }
     }
     mUnk_242c += 192;
@@ -212,7 +212,7 @@ void UnkStruct_020def04::func_v19(s32 a) {
         mUnk_0ed8.func_ov127_0209f828();
         mUnk_2404 += 1;
     }
-    mUnk_23cc.func_ov129_020bcaf0(mUnk_bc);
+    mUnk_23cc.func_ov129_020bcaf0(mFirstPlayer);
     mUnk_0e68.func_ov130_02125a7c(&data_ov129_02120d10, 1, 1, 1, 1);
     mUnk_0e68.mUnk_31 = 0;
     mUnk_0e68.mUnk_28 = func_ov127_02099ae0();
@@ -390,7 +390,7 @@ void UnkStruct_020def04::func_ov129_020df994() {
         func_ov127_020996ac(mUnk_2420 + 28);
     }
     if (mUnk_2420 < 0) {
-        mUnk_2420 = mUnk_bc;
+        mUnk_2420 = mFirstPlayer;
     } else {
         mUnk_2420 += 1;
     }

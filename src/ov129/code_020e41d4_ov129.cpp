@@ -102,8 +102,8 @@ s32 UnkStruct_020e41d4::func_v0() {
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 v3 = FX_Div(0xc0000, data_02080304[0x200]);
-    UnkStruct_0209ce28 *v4 = data_ov129_021214d4;
-    UnkStruct_0209ce28 *v5 = data_ov129_021214c4;
+    UnkStruct_0209ce28 *v4 = gSecondCamera;
+    UnkStruct_0209ce28 *v5 = gFirstCamera;
     v5->mUnk_a0.x = 0;
     v5->mUnk_a0.y = -409600;
     v5->mUnk_a0.z = 0;
@@ -351,7 +351,7 @@ void UnkStruct_020e41d4::func_ov129_020e46ec() {
                 d = -184 - func_ov127_02099ae0();
             }
             d += mUnk_173c >> 12;
-            func_ov129_020b90e4(i, c, d, -1, -1);
+            DrawEntryByIndex(i, c, d, -1, -1);
             c -= 8;
             d += 16;
             e = d;
@@ -462,7 +462,7 @@ s32 UnkStruct_020e41d4::func_v24() {
 }
 
 void UnkStruct_020391e8::func_ov129_020e42e0(s16 b) {
-    UnkStruct_020e41d4 *v1 = (UnkStruct_020e41d4 *) data_ov129_021214c0;
+    UnkStruct_020e41d4 *v1 = (UnkStruct_020e41d4 *) gLiveScene;
     UnkStruct_020bba38 *v3 = OFFSET_PTR(UnkStruct_020bba38, v1, 0x15ac);
     if (v1->mUnk_171c[b] != 0) {
         v1->mUnk_171c[b]--;

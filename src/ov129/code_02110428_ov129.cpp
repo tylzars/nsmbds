@@ -735,7 +735,7 @@ void UnkStruct_02110428::func_ov129_02111c24(s32 a) {
     }
     s32 v1 = 1 << a;
     for (i = 0; i < 4; i++) {
-        s32 v3 = func_ov129_020b9200(i);
+        s32 v3 = GetPlayerInOrder(i);
         u32 result = func_02010f00(v3, (u32) mUnk_298.mUnk_04);
         if ((result & v1) != 0) {
             mUnk_2a0[a].mUnk_1c = 1;
@@ -1088,7 +1088,7 @@ void UnkStruct_02110428::func_ov129_0211137c() {
             if (v2 >= 184) {
                 v2 = 184;
             }
-            func_ov129_020b90e4(mUnk_820[v1].mUnk_14, a, v2, 0, -1);
+            DrawEntryByIndex(mUnk_820[v1].mUnk_14, a, v2, 0, -1);
         }
     }
 }
@@ -1338,7 +1338,7 @@ void UnkStruct_02110428::func_ov129_02110b48() {
     if (mUnk_adc == 0) {
         return;
     }
-    func_ov129_020b8c9c(128, 96, mUnk_ace, 1, 0, 0x800, 0, 0);
+    DrawFourDigitNumberWithMatrix(128, 96, mUnk_ace, 1, 0, 0x800, 0, 0);
     func_ov127_02099fd0(data_ov129_0211bc44[3], 128, 72, 0);
 }
 

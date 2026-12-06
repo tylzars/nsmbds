@@ -912,7 +912,7 @@
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
   next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::func_ov129_020dc76c,
-  UnkStruct_020e1544::DrawFallers, func_ov129_020b8c9c).
+  UnkStruct_020e1544::DrawFallers, DrawFourDigitNumberWithMatrix).
 - A pointer copied before the first of two member stores and stepped between them (`mov r1, r4; ...; add r4, r4, #12;
   str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (UnkStruct_02160bd4::func_ov054_02161664,
   UnkStruct_02161f04::func_ov054_021617fc).
