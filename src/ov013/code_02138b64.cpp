@@ -70,7 +70,7 @@ BOOL LoadKoopafire1AndKoopafire2() {
     return 1;
 }
 
-BOOL Koopafire::TryInitModelAndNsbta() {
+s32 Koopafire::TryCreateModelsOrLocateTex() {
     u32 kind = mUnk_08 & 15;
     if (mModel.func_02019948(func_02009cb4(gModelFileIdByKind[kind]), 0, 0) == 0) {
         return 0;
@@ -92,7 +92,7 @@ BOOL Koopafire::SetCurrentFunc(Unk02138b6cFn newFunc, s32 handlerArg) {
     return TRUE;
 }
 
-void Koopafire::BurstWithSoundAndRequestEnd() {
+void Koopafire::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     UnkStruct_02039208 burstPos;
     func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
     func_02022220(burstPos);
@@ -346,7 +346,7 @@ s16 Koopafire::ComputeAngleToPoint(UnkStruct_020391e8 *point) {
     return shiftedAngle;
 }
 
-BOOL Koopafire::InitAndEnterKindHandler() {
+s32 Koopafire::TryInitOnCreate() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return 0;
     }
@@ -433,7 +433,7 @@ void Koopafire::SetAngleFromParam() {
     mUnk_9c.mUnk_08 = mAngle + 0x8000;
 }
 
-BOOL Koopafire::AdvanceHandlerAndResolveContact() {
+BOOL Koopafire::AdvanceNormalState() {
     AdvanceCurrentFunc(1);
     UnkStruct_02039208 emitterPos;
     func_ov013_02138dec_inline(&emitterPos, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z + 0x1000);
@@ -470,7 +470,7 @@ BOOL Koopafire::IsOffscreenLeftTopBottom() {
     return shotVertical + 0x14000 < -0xe0000 - scrollVertical;
 }
 
-BOOL Koopafire::DrawModel() {
+s32 Koopafire::DrawObject() {
     UnkStruct_02039208 drawPos = mUnk_5c;
     UnkStruct_020391f8 drawAngles = mUnk_9c;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
@@ -482,13 +482,13 @@ BOOL Koopafire::DrawModel() {
     return 1;
 }
 
-void Koopafire::func_ov013_02138c8c() {}
+void Koopafire::NotifyEndRequested() {}
 
-BOOL Koopafire::func_ov013_02138c84() {
+s32 Koopafire::Release() {
     return 1;
 }
 
-BOOL Koopafire::func_ov013_02138c7c() {
+BOOL Koopafire::IsOutsideView() {
     return 0;
 }
 

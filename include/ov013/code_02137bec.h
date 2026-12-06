@@ -18,8 +18,8 @@ class Koopafire : public UnkStruct_020986e0 {
 public:
     Koopafire() {}
     virtual ~Koopafire();
-    BOOL TryInitModelAndNsbta();
-    void BurstWithSoundAndRequestEnd();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
     BOOL AdvanceCurrentFunc(s32 b);
     s32 ResolvePlayerContact();
     BOOL AdvanceConstantLeftVelocity(s32 a);
@@ -27,7 +27,7 @@ public:
     BOOL AdvanceMoveLeftThenAimAtPlayer(s32 a);
     BOOL AdvanceAimAtPointsThenAtPlayer(s32 a);
     s16 ComputeAngleToPoint(UnkStruct_020391e8 *b);
-    BOOL InitAndEnterKindHandler();
+    virtual s32 TryInitOnCreate();
     void EnterKindHandler();
     void SetEmitterIdsFromTable();
     void func_ov013_02139044();
@@ -37,12 +37,12 @@ public:
     void ClearModelAngle();
     void InitAimPosFromPlayerOffset();
     void SetAngleFromParam();
-    BOOL AdvanceHandlerAndResolveContact();
+    virtual BOOL AdvanceNormalState();
     BOOL IsOffscreenLeftTopBottom();
-    BOOL DrawModel();
-    void func_ov013_02138c8c();
-    BOOL func_ov013_02138c84();
-    BOOL func_ov013_02138c7c();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 Release();
+    virtual BOOL IsOutsideView();
     BOOL SetCurrentFunc(Unk02138b6cFn b, s32 c);
 
     /* 3f4 */ UnkStruct_02019948 mModel;
