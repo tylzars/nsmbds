@@ -104,9 +104,9 @@ BOOL func_ov008_020d20ac(void) {
 
 void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b) {
     UnkStruct_02039208 v1;
-    v1.x = a->mUnk_1ee4[b].x;
-    v1.y = a->mUnk_1ee4[b].y;
-    v1.z = a->mUnk_1ee4[b].z;
+    v1.x = a->mBuildingPos[b].x;
+    v1.y = a->mBuildingPos[b].y;
+    v1.z = a->mBuildingPos[b].z;
     if (b == 3) {
         v1.z = v1.z - 0x2d000;
         s32 c = 0x2f000;

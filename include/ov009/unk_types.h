@@ -135,8 +135,8 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_020ce6c4;
-class UnkStruct_020d5d8c;
+class TitleMenu;
+class TitleCharacter;
 class UnkStruct_020d52d0;
 class Peach;
 class ShellGreenB;
@@ -145,7 +145,7 @@ class Kinoji;
 class SLogo;
 class UnkStruct_020d8c50;
 class TtlBird;
-extern UnkStruct_020ce6c4 *data_ov009_020dbba8;
+extern TitleMenu *data_ov009_020dbba8;
 
 typedef struct Unk020dbbb0 {
     Unk020dbbb0();
@@ -160,7 +160,7 @@ typedef struct Unk020dbbb0 {
     void LoadFilesAndInitEmitterManagers();
     void LoadObjFileTablesAndPalette();
     void LoadBgGraphics();
-    void InitVramLoadFilesAndEnterState(UnkStruct_020ce6c4 *a);
+    void InitVramLoadFilesAndEnterState(TitleMenu *a);
     void func_ov009_020cd2d0();
     void func_ov009_020cd334();
     void UpdateState();
@@ -186,8 +186,8 @@ typedef struct Unk020dbbb0 {
 
     /* 004 */ s32 mState;
     /* 008 */ Unk020dbbb0Fn mStateHandler;
-    /* 010 */ UnkStruct_020d5d8c *mUnk_010;
-    /* 014 */ UnkStruct_020d5d8c *mUnk_014;
+    /* 010 */ TitleCharacter *mUnk_010;
+    /* 014 */ TitleCharacter *mUnk_014;
     /* 018 */ UnkStruct_020d52d0 *mUnk_018;
     /* 01c */ Peach *mUnk_01c;
     /* 020 */ ShellGreenB *mUnk_020;
@@ -348,20 +348,20 @@ public:
     /* 1c4 */ u32 mKind6Id;
 };
 
-class UnkStruct_020d5d8c;
-typedef void (UnkStruct_020d5d8c::*Unk020d5d8cFn)();
+class TitleCharacter;
+typedef void (TitleCharacter::*Unk020d5d8cFn)();
 
-class UnkStruct_020d5d8c : public UnkStruct_020a0edc {
+class TitleCharacter : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d5d8c() {}
-    virtual ~UnkStruct_020d5d8c() {}
+    TitleCharacter() {}
+    virtual ~TitleCharacter() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
-    void func_ov009_020d734c(u32 a);
+    void StartSoundOnAnimationFrames(u32 a);
     void SetState(s32 a);
     void func_ov009_020d5e1c();
     void func_ov009_020d5eb0();
@@ -408,7 +408,7 @@ public:
     void func_ov009_020d7298();
     void func_ov009_020d72f8();
 
-    /* 120 */ UnkStruct_020d4968 mUnk_120;
+    /* 120 */ UnkStruct_020d4968 mModel;
     /* 4f8 */ Unk020d5d8cFn mStateHandler;
     /* 500 */ s32 mStateNumber;
     /* 504 */ Unk020dbbb0 *mCreator;

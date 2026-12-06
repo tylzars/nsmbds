@@ -10,7 +10,7 @@ extern const Unk020d98f4 data_ov009_020d98f4[];
 UnkStruct_0201325c *func_ov009_020d76a8(void);
 BOOL LoadPeachFiles(void);
 UnkStruct_0201325c *func_ov009_020d7cf0(void);
-void func_ov009_020d75ac(UnkStruct_020d5d8c *a);
+void func_ov009_020d75ac(TitleCharacter *a);
 void func_ov009_020d7c3c(Peach *a);
 BOOL LoadKinojiFiles(void);
 void func_ov009_020d8514(Kinoji *a);
