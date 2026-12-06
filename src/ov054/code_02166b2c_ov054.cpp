@@ -50,7 +50,7 @@ UnkStruct_02170528::UnkStruct_02170528() {
 
 UnkStruct_02170528::~UnkStruct_02170528() {}
 
-BOOL UnkStruct_02170528::func_ov054_02166d14(s32 a) {
+BOOL UnkStruct_02170528::TryInitModelAndAnmByKind(s32 a) {
     mUnk_d8 = a;
     switch (mUnk_d8) {
         case 1: {

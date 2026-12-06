@@ -31,7 +31,7 @@ UnkStruct_0201325c *func_ov056_02173b70(void) {
     return new UnkStruct_02173d5c;
 }
 
-BOOL func_ov056_02173ad8(void) {
+BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     NNSG3dResMdlSet *v1;
     NNSG3dResMdl *v2;
     Unk020207f4A *v3;
@@ -414,7 +414,7 @@ void UnkStruct_ov056_021726c0::func_ov056_02172e10(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-void func_ov056_02172da4(NNSG3dRS *a) {
+void AllKindsWriteNodeRotationY(NNSG3dRS *a) {
     if (a->mC[1] != 2) {
         return;
     }
@@ -430,7 +430,7 @@ void func_ov056_02172da4(NNSG3dRS *a) {
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void UnkStruct_ov056_021726c0::func_ov056_02172d7c(NNSG3dSbcCallBackFunc a) {
+void UnkStruct_ov056_021726c0::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
@@ -464,7 +464,7 @@ s32 UnkStruct_ov056_021726c0::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    func_ov056_02172d7c(func_ov056_02172da4);
+    SetRenderObjectCallback(AllKindsWriteNodeRotationY);
     func_ov056_02172e10(this);
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
@@ -597,6 +597,6 @@ const s32 data_ov056_021752b0[2] = {0x10000, 0};
 const Unk0216c014 data_ov056_021752c0 = {0, 0, 0};
 const Unk0216c014 data_ov056_021752cc = {0, 0x8000, 0x8000};
 const Unk020a47a0 data_ov056_021752d8 = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov056_02175490 = {{func_ov056_02173b70, 0x59, 0x70}, func_ov056_02173ad8};
-Unk0204c9a4W data_ov056_02175478 = {{func_ov056_02173c40, 0x44, 0x50}, func_ov056_02173ad8};
-Unk0204c9a4W data_ov056_02175484 = {{func_ov056_02173bd8, 0x58, 0x6f}, func_ov056_02173ad8};
+Unk0204c9a4W data_ov056_02175490 = {{func_ov056_02173b70, 0x59, 0x70}, AllKindsLoadFilesAndTexPlttBase};
+Unk0204c9a4W data_ov056_02175478 = {{func_ov056_02173c40, 0x44, 0x50}, AllKindsLoadFilesAndTexPlttBase};
+Unk0204c9a4W data_ov056_02175484 = {{func_ov056_02173bd8, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};

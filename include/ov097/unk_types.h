@@ -107,7 +107,7 @@ class UnkStruct_021863d8 {
 public:
     void func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 c, s32 d, s32 e);
     void func_ov097_02186b70();
-    BOOL func_ov097_02186bbc();
+    BOOL TryLocateAllTex();
     static void func_ov097_02186c0c();
     static BOOL func_ov097_021875a8();
 

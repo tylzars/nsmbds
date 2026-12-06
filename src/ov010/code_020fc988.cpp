@@ -16826,7 +16826,7 @@ BOOL UnkStruct_021284e8::TryCreateModelsOrLocateTex() {
             if (mUnk_7c4 == 0) {
                 return 0;
             }
-            if (!mUnk_7c4->func_ov054_02166d14(0)) {
+            if (!mUnk_7c4->TryInitModelAndAnmByKind(0)) {
                 return 0;
             }
             UnkStruct_02170528 *v3 = mUnk_7c4;
@@ -16840,7 +16840,7 @@ BOOL UnkStruct_021284e8::TryCreateModelsOrLocateTex() {
             if (mUnk_7c8 == 0) {
                 return 0;
             }
-            if (!mUnk_7c8->func_ov054_02166d14(1)) {
+            if (!mUnk_7c8->TryInitModelAndAnmByKind(1)) {
                 return 0;
             }
             UnkStruct_02170528 *v4 = mUnk_7c8;

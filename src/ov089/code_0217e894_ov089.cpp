@@ -248,7 +248,7 @@ void WCannon::func_ov089_0217f0f4(WCannon *b) {
     mWCannonNsbmdAndNsbca.mUnk_04.mPtrUser = b;
 }
 
-void func_ov089_0217f030(NNSG3dRS *a) {
+void WriteNodeTransform(NNSG3dRS *a) {
     NNSG3dJntAnmResult *v1 = a->mJntAnmResult;
     s32 v2;
     if ((a->mFlag & 0x10) != 0) {
@@ -274,7 +274,7 @@ void func_ov089_0217f030(NNSG3dRS *a) {
     }
 }
 
-void WCannon::func_ov089_0217f000(NNSG3dSbcCallBackFunc a) {
+void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mWCannonNsbmdAndNsbca.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
@@ -301,7 +301,7 @@ s32 WCannon::TryInitOnCreate() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
-    func_ov089_0217f000(func_ov089_0217f030);
+    SetRenderObjectCallback(WriteNodeTransform);
     func_ov089_0217f0f4(this);
     s32 v5 = mUnk_5c.x;
     s32 v6 = mUnk_5c.y;

@@ -87,7 +87,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void AdvanceVisualsAfterMove();
     void func_ov089_0217eea0();
-    void func_ov089_0217f000(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     BOOL func_ov089_0217f0fc();
     BOOL func_ov089_0217f14c();
     BOOL func_ov089_0217f304();
@@ -140,6 +140,6 @@ extern Unk0217fd20Fn data_ov089_0217fe58;
 extern Unk0217fd20Fn data_ov089_0217fe60;
 extern Unk0217fd20Fn data_ov089_0217fe68;
 
-void func_ov089_0217f030(NNSG3dRS *a);
+void WriteNodeTransform(NNSG3dRS *a);
 
 void func_ov089_0217f738(WCannon *a, UnkStruct_021284e8 *b);

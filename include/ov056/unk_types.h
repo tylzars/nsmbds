@@ -29,7 +29,7 @@ public:
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
-    void func_ov056_02172d7c(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov056_02172e10(void *a);
     BOOL func_ov056_02172e18();
     void func_ov056_02173000(s32 a);

@@ -16,7 +16,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 Unk0204c9a4W data_ov009_020db04c = {{func_ov009_020d8c1c, 0x137, 0x12e}, LoadSLogoNsbmd};
 
 Unk020d8918Fn data_ov009_020dc188[3] = {
-    &SLogo::func_ov009_020d8a40,
+    &SLogo::StartBlendAlphaOnCreatorState,
     &SLogo::func_ov009_020d89c4,
     &SLogo::NopStateHandler,
 };
@@ -71,7 +71,7 @@ s32 SLogo::AdvanceOnExecute() {
     return TRUE;
 }
 
-void SLogo::func_ov009_020d8a40() {
+void SLogo::StartBlendAlphaOnCreatorState() {
     if (mCreator->mState != 0x13) {
         return;
     }

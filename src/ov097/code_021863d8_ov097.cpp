@@ -26,7 +26,7 @@ void UnkStruct_021863d8::func_ov097_02186c0c() {
     } while (v1 < v2);
 }
 
-BOOL UnkStruct_021863d8::func_ov097_02186bbc() {
+BOOL UnkStruct_021863d8::TryLocateAllTex() {
     const u16 *v2 = gFileIdsOv097;
     const u16 *v3 = &gFileIdsOv097[3];
     UnkStruct_02018b68 *v1 = mUnk_00;

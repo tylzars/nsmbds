@@ -37,7 +37,7 @@ BOOL UnkStruct_021863d8::func_ov097_021875a8() {
 }
 
 s32 UnkStruct_02188984::TryCreateModelsOrLocateTex() {
-    return mUnk_400.func_ov097_02186bbc();
+    return mUnk_400.TryLocateAllTex();
 }
 
 void UnkStruct_02188984::func_ov097_021872d0() {

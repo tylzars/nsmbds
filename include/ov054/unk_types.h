@@ -994,7 +994,7 @@ public:
     BOOL func_ov054_02166b2c();
     BOOL func_ov054_02166bf0();
     BOOL func_ov054_02166cb8();
-    BOOL func_ov054_02166d14(s32 a);
+    BOOL TryInitModelAndAnmByKind(s32 a);
     static void *operator new(unsigned long a) {
         return func_0204c0d0(a);
     }
