@@ -65,7 +65,7 @@ s32 UnkStruct_021864e4::DrawObject() {
 
 BOOL UnkStruct_021864e4::AdvanceNormalState() {
     AdvanceState();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

@@ -87,7 +87,7 @@ BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
 BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
-        UnkStruct_021284e8 *player = func_02020608(0);
+        UnkStruct_021284e8 *player = GetObjectBySlot(0);
         player->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
@@ -132,7 +132,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
 }
 
 BOOL UnkStruct_0213b30c::ClearNextTileDown(u32 clearTotal) {
-    data_ov000_020cad40->func_ov000_020af30c((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
+    data_ov000_020cad40->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
     func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 7);
     UnkStruct_02039208 burstPos(mClearPos);
     burstPos.x = burstPos.x + 0x8000;
@@ -148,7 +148,7 @@ BOOL UnkStruct_0213b30c::ClearNextTileDown(u32 clearTotal) {
 
 void UnkStruct_0213b30c::ClearTileRowRight() {
     for (s32 i = 0; i < 4; i++) {
-        data_ov000_020cad40->func_ov000_020af30c((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
         func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 4);
         UnkStruct_02039208 burstPos(mClearPos);
         burstPos.x = burstPos.x + 0x8000;
@@ -188,8 +188,8 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     func_02022220(mLeftwardClearPos);
-                    data_ov000_020cad40->func_ov000_020af30c((u16) (mLeftwardClearPos.x >> 12),
-                                                             (u16) (-mLeftwardClearPos.y >> 12), 0, 0);
+                    data_ov000_020cad40->WriteTileValueFromTable((u16) (mLeftwardClearPos.x >> 12),
+                                                                 (u16) (-mLeftwardClearPos.y >> 12), 0, 0);
                     func_ov000_0209ee64(mLeftwardClearPos.x, mLeftwardClearPos.y, 2, 1, 0, 3, 4);
                     mTimer = 5;
                     mLeftwardClearPos.x = mLeftwardClearPos.x - 0x10000;
@@ -210,7 +210,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case 1:
                 if (GetDefeatProgress() == 2) {
                     if (mKind == 8) {
-                        UnkStruct_02039208 *firstFocusPlayerPosPtr = &func_02020608(0)->mUnk_5c;
+                        UnkStruct_02039208 *firstFocusPlayerPosPtr = &GetObjectBySlot(0)->mUnk_5c;
                         UnkStruct_02039208 firstFocusPos;
                         firstFocusPos.x = firstFocusPlayerPosPtr->x;
                         firstFocusPos.y = firstFocusPlayerPosPtr->y;
@@ -224,7 +224,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     } else {
                         StartZoomChange(0xc00, 30, 0, 0);
                     }
-                    func_02020608(0)->mUnk_780 |= 0x800000;
+                    GetObjectBySlot(0)->mUnk_780 |= 0x800000;
                     mTimer = 80;
                     mStep = 2;
                 }
@@ -257,7 +257,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         mStep = 4;
                     } else {
                         data_ov000_020cacf4 = 0x70000;
-                        UnkStruct_02039208 *secondFocusPlayerPosPtr = &func_02020608(0)->mUnk_5c;
+                        UnkStruct_02039208 *secondFocusPlayerPosPtr = &GetObjectBySlot(0)->mUnk_5c;
                         UnkStruct_02039208 secondFocusPos;
                         secondFocusPos.x = secondFocusPlayerPosPtr->x;
                         secondFocusPos.y = secondFocusPlayerPosPtr->y;

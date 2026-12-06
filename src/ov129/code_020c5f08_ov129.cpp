@@ -434,7 +434,7 @@ void UnkStruct_020c5f08::SetupLayout() {
 
 void UnkStruct_020c5f08::ShuffleLanesAndResetTokens() {
     if (mTokenCount == 1) {
-        s32 swapIndex = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+        s32 swapIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         s32 swapValue = mTokenLanes[0];
         mTokenLanes[0] = mTokenLanes[swapIndex];
         mTokenLanes[swapIndex] = swapValue;
@@ -444,7 +444,7 @@ void UnkStruct_020c5f08::ShuffleLanesAndResetTokens() {
             mTokenLanes[laneIndex] = laneIndex;
         }
         for (laneIndex = 0; laneIndex < 4; laneIndex++) {
-            s32 shuffleIndex = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+            s32 shuffleIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
             s32 shuffleValue = mTokenLanes[laneIndex];
             mTokenLanes[laneIndex] = mTokenLanes[shuffleIndex];
             mTokenLanes[shuffleIndex] = shuffleValue;
@@ -1339,7 +1339,7 @@ void UnkStruct_020c5f08::SetupCorrectLanes(s32 correctCount) {
             mCorrectLanesByEnd[j][i] = 0;
         }
         for (j = 0; j < 4; j++) {
-            s32 swapIndex = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+            s32 swapIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
             s32 swapValue = mCorrectLanesByEnd[j][i];
             mCorrectLanesByEnd[j][i] = mCorrectLanesByEnd[swapIndex][i];
             mCorrectLanesByEnd[swapIndex][i] = swapValue;
@@ -1374,7 +1374,7 @@ s32 UnkStruct_020c5f08::ComputeLaneFromX(s32 column) {
 
 void UnkStruct_020c5f08::ShuffleCorrectLanesOfEnd(s32 endIndex, s32 laneIndex) {
     if (mTokenCount == 2) {
-        s32 wrongLaneNumber = ((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) + 1;
+        s32 wrongLaneNumber = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) + 1;
         s32 wrongLaneIndex = 0;
         s32 wrongLaneCount = 0;
         s32 j = 0;
@@ -1397,7 +1397,7 @@ void UnkStruct_020c5f08::ShuffleCorrectLanesOfEnd(s32 endIndex, s32 laneIndex) {
         }
         do {
             for (j = 0; j < 4; j++) {
-                s32 swapIndex = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+                s32 swapIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
                 s32 shuffleValue = mCorrectLanesByEnd[j][endIndex];
                 mCorrectLanesByEnd[j][endIndex] = mCorrectLanesByEnd[swapIndex][endIndex];
                 mCorrectLanesByEnd[swapIndex][endIndex] = shuffleValue;

@@ -238,7 +238,7 @@ void ITestKui::AdvanceMotion() {
     } else if (mUnk_3f3 == 3) {
         mUnk_5c.x = offset + mHomeCoord;
     }
-    s32 yLimit = data_ov000_020cae0c[data_02085a7c];
+    s32 yLimit = data_ov000_020cae0c[gCurrentSlot];
     s8 atOrBelowLimit;
     if (mUnk_5c.y <= yLimit) {
         atOrBelowLimit = 1;
@@ -330,7 +330,7 @@ BOOL ITestKui::AdvanceNormalState() {
         AdvanceGroups(0);
         gLastUpdateStamp = v1;
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -408,7 +408,7 @@ s32 ITestKui::TryInitOnCreate() {
     InitCurves();
     InitCycleFrames();
     InitColliders();
-    if (mUnk_5c.y <= data_ov000_020cae0c[data_02085a7c]) {
+    if (mUnk_5c.y <= data_ov000_020cae0c[gCurrentSlot]) {
         mAtOrBelowLimit = 1;
     } else {
         mAtOrBelowLimit = 0;

@@ -120,7 +120,7 @@ void Bakubaku::func_ov046_02148064(s32 a) {
         mUnk_5ca[a]--;
     }
     if (mUnk_5ca[a] != 0) {
-        UnkStruct_021284e8 *p = func_02020608(mUnk_5d6[a]);
+        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_5d6[a]);
         p->mUnk_b4 = mUnk_59c[a].mUnk_04;
         p->mUnk_cc.y = p->mUnk_cc.y + mUnk_59c[a].mUnk_08;
         return;
@@ -162,8 +162,8 @@ void Bakubaku::func_ov046_02147f14() {
 
 void Bakubaku::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     s32 v1;
-    for (v1 = 0; v1 < func_020202a0(); v1++) {
-        UnkStruct_021284e8 *p = func_02020608(v1);
+    for (v1 = 0; v1 < GetSlotCount(); v1++) {
+        UnkStruct_021284e8 *p = GetObjectBySlot(v1);
         if (p != 0 && p->mUnk_688 == this) {
             func_ov011_0212bde0(p, this);
         }
@@ -275,7 +275,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
             b.x = u->x;
             b.y = u->y;
             b.z = u->z;
-            UnkStruct_02039208 d = func_02045bdc(&(UnkStruct_02039208 &) func_02045b90(&a, &mUnk_5c), &b);
+            UnkStruct_02039208 d = ComputeVectorSum(&(UnkStruct_02039208 &) ComputeVectorDifference(&a, &mUnk_5c), &b);
             s32 a1 = d.x < 0 ? -d.x : d.x;
             s32 a2 = d.x < 0 ? -d.x : d.x;
             s32 v4 = MUL_FIXED12_ROUNDED(a1, a2);
@@ -309,7 +309,7 @@ void Bakubaku::func_ov046_02147884(s32 a) {
     c.x = u->x;
     c.y = u->y;
     c.z = u->z;
-    UnkStruct_02039208 e = func_02045bdc(&(UnkStruct_02039208 &) func_02045b90(&b, &mUnk_5c), &c);
+    UnkStruct_02039208 e = ComputeVectorSum(&(UnkStruct_02039208 &) ComputeVectorDifference(&b, &mUnk_5c), &c);
     mUnk_57c.x = e.x;
     mUnk_57c.y = e.y;
     mUnk_57c.z = e.z;
@@ -328,7 +328,7 @@ void Bakubaku::func_ov046_02147884(s32 a) {
         mUnk_5de = 1;
     }
     e = func_ov000_02098814(e);
-    e.func_02045abc(a);
+    e.MultiplyInPlace(a);
     s32 v3 = e.y;
     mUnk_cc.x = e.x;
     mUnk_cc.y = v3;
@@ -347,7 +347,7 @@ void Bakubaku::func_ov046_0214779c(s32 a) {
     }
     func_020433f8(&mUnk_9c.mUnk_04, v1, 0x200);
     b = func_ov000_02098814(b);
-    b.func_02045abc(a);
+    b.MultiplyInPlace(a);
     s32 v2 = b.y;
     mUnk_cc.x = b.x;
     mUnk_cc.y = v2;
@@ -440,27 +440,27 @@ BOOL Bakubaku::func_ov046_02147278() {
         }
         if (mUnk_5db != 0) {
             if ((u16) (mUnk_120.mUnk_a0 & 1) != 0 && mUnk_5d9 == 0) {
-                v1 = func_02020608(mUnk_5dd);
+                v1 = GetObjectBySlot(mUnk_5dd);
                 if (!func_ov046_02147278_inline(data_0208b350[v1->mUnk_11e]) && v1->TryEnterInertAction(1)) {
                     mUnk_5d9 = 1;
                 }
             }
             if (v2 >= 0x2a000 && v2 <= 0x2c000) {
                 mUnk_5c.z = 0x80000;
-                UnkStruct_021284e8 *p = func_02020608(mUnk_5dd);
+                UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_5dd);
                 if (mUnk_5d9 != 0) {
                     p->mUnk_77c |= 8;
                     SetCurrentFunc(&data_ov046_02148680);
                 }
             } else {
                 if (mUnk_5d2 == 0 && mUnk_5d9 != 0) {
-                    v1 = func_02020608(mUnk_5dd);
+                    v1 = GetObjectBySlot(mUnk_5dd);
                     UnkStruct_02039208 *w = &v1->mUnk_5c;
                     UnkStruct_02039208 a;
                     a.x = w->x;
                     a.y = w->y;
                     a.z = w->z;
-                    UnkStruct_02039208 b = func_02045b90(&mUnk_58c, &a);
+                    UnkStruct_02039208 b = ComputeVectorDifference(&mUnk_58c, &a);
                     s32 v5 = b.x;
                     b.z = 0;
                     if (v5 < 0) {
@@ -477,7 +477,7 @@ BOOL Bakubaku::func_ov046_02147278() {
                         }
                     }
                     b = func_ov000_02098814(b);
-                    b.func_02045abc(0x2000);
+                    b.MultiplyInPlace(0x2000);
                     s32 v7 = a.x + b.x;
                     s32 v8 = a.y + b.y;
                     s32 v9 = a.z;
@@ -545,7 +545,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
         if (mUnk_5ce != 0) {
             mUnk_5ce--;
         } else {
-            UnkStruct_021284e8 *p = func_02020608(mUnk_5dd);
+            UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_5dd);
             p->func_ov010_02104a74((s32) this, 0, 0, 6);
             SetCurrentFunc(&data_ov046_02148690);
         }
@@ -628,7 +628,7 @@ BOOL Bakubaku::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     func_ov046_02148024();
     func_ov046_02147f58();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     func_ov046_02147f14();
     mUnk_4bc.func_ov000_020a4714();
     return 1;
@@ -659,7 +659,7 @@ BOOL Bakubaku::IsOutsideView() {
     a.mUnk_04 = mUnk_384.mUnk_08 << 12;
     a.mUnk_08 = mUnk_36c.mUnk_04 << 11;
     a.mUnk_0c = mUnk_36c.mUnk_08 << 11;
-    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &a, data_02085a7c)) {
+    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &a, gCurrentSlot)) {
         mUnk_5b8 = 1;
     }
     return 0;

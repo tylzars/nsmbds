@@ -5,7 +5,7 @@
 
 extern u8 data_027e0000[];
 extern u32 data_02039f80[192];
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern u32 data_02085c24;
 extern s32 data_02085c2c;
 extern u32 data_02085c30;

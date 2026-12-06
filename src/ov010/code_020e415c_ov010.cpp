@@ -579,7 +579,7 @@ void Transient::UpdateVelocityY() {
 }
 
 void Transient::CopySlotValue() {
-    mUnk_a0 = func_02020608(mSlotIndex)->mUnk_2be;
+    mUnk_a0 = GetObjectBySlot(mSlotIndex)->mUnk_2be;
 }
 
 void Transient::DrawByKind() {
@@ -587,7 +587,7 @@ void Transient::DrawByKind() {
 }
 
 void Transient::AdvanceUntilTimerOrChange() {
-    UnkStruct_021284e8 *slotObject = func_02020608(mSlotIndex);
+    UnkStruct_021284e8 *slotObject = GetObjectBySlot(mSlotIndex);
     if (mUnk_a0 != slotObject->mUnk_2be) {
         RemoveTransientFromPool(mPoolIndex);
         return;
@@ -773,7 +773,7 @@ void Transient::AdvanceToCountPosition() {
         s32 count = func_020202e0(mSlotIndex);
         UnkStruct_02039208 relativePosition;
         UnkStruct_02039208 destination;
-        s32 currentSlot = data_02085a7c;
+        s32 currentSlot = gCurrentSlot;
         s32 viewLeft = func_ov010_020e51c8_inline(currentSlot);
         s32 viewVerticalOffset = data_ov000_020cad94[currentSlot];
         s32 viewTop = -viewVerticalOffset;
@@ -800,7 +800,7 @@ void Transient::AdvanceToCountPosition() {
 }
 
 void Transient::AdvanceFallOnScreen() {
-    s32 currentSlot = data_02085a7c;
+    s32 currentSlot = gCurrentSlot;
     s32 viewTop;
     s32 viewLeft = data_ov000_020cae1c[currentSlot];
     viewTop = -data_ov000_020cad94[currentSlot];
@@ -850,7 +850,7 @@ void Transient::AdvanceFallInWorld() {
         UpdateVelocityY();
         UpdatePos();
         mUnk_a0 = mUnk_a0 + 1;
-        s32 viewVerticalOffset = data_ov000_020cad94[data_02085a7c];
+        s32 viewVerticalOffset = data_ov000_020cad94[gCurrentSlot];
         if (-(viewVerticalOffset + mPos.y) >= 0xe0000) {
             RemoveTransientFromPool(mPoolIndex);
         }
@@ -916,7 +916,7 @@ void Transient::DrawFiveFrames() {
 }
 
 void Transient::SetupFirstParts() {
-    u32 random = func_0200e6f4() & 0x7fff;
+    u32 random = AdvanceRandomAndSetCaller() & 0x7fff;
     const s32 *yRow;
     u32 rowIndex;
     rowIndex = random * 3 >> 15;
@@ -946,8 +946,8 @@ void Transient::SetupFirstParts() {
         mFirstParts[i].mVelocity.x = horizontalVelocity;
         mFirstParts[i].mVelocity.y = verticalVelocity;
         mFirstParts[i].mVelocity.z = 0;
-        mFirstParts[i].mDrawBits = (func_0200e6f4() & 0x7fff) * 3 >> 15;
-        mFirstParts[i].mDrawFrameIndex = (func_0200e6f4() & 0x7fff) * 3 >> 15 & 1;
+        mFirstParts[i].mDrawBits = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15;
+        mFirstParts[i].mDrawFrameIndex = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15 & 1;
     }
 
     mVelocityLimit.x = 0;
@@ -1027,11 +1027,11 @@ void Transient::SetupThrottledParts() {
         mUnk_90 = 4;
     }
     if (slot != 3) {
-        if (func_ov010_020e481c_inline(func_02020608(slot)) != 0) {
+        if (func_ov010_020e481c_inline(GetObjectBySlot(slot)) != 0) {
             rowIndex = 2;
         }
     }
-    if ((((func_0200e6f4() & 0x7fff) << 15) >> 15 & 1) != 0) {
+    if ((((AdvanceRandomAndSetCaller() & 0x7fff) << 15) >> 15 & 1) != 0) {
         rowIndex = rowIndex + 1;
     }
     const s32 *row = gThrottledPartTables[rowIndex];
@@ -1058,12 +1058,12 @@ void Transient::SetupThrottledParts() {
             part->mVelocity.x = row[8];
             part->mVelocity.y = row[9];
         }
-        if ((((func_0200e6f4() & 0x7fff) << 15) >> 15 & 1) != 0) {
-            part->mVelocity.x = part->mVelocity.x + ((((func_0200e6f4() & 0x7fff) << 15) >> 15) & 0x7ff);
+        if ((((AdvanceRandomAndSetCaller() & 0x7fff) << 15) >> 15 & 1) != 0) {
+            part->mVelocity.x = part->mVelocity.x + ((((AdvanceRandomAndSetCaller() & 0x7fff) << 15) >> 15) & 0x7ff);
         } else {
-            part->mVelocity.x = part->mVelocity.x - ((((func_0200e6f4() & 0x7fff) << 15) >> 15) & 0x7ff);
+            part->mVelocity.x = part->mVelocity.x - ((((AdvanceRandomAndSetCaller() & 0x7fff) << 15) >> 15) & 0x7ff);
         }
-        u32 randomBits = (func_0200e6f4() & 0x7fff) << 15;
+        u32 randomBits = (AdvanceRandomAndSetCaller() & 0x7fff) << 15;
         part->mVelocity.y = part->mVelocity.y + ((randomBits >> 15) & 0xfff);
         part->mDrawFrameIndex = (i & 1) << 1;
         part++;
@@ -1163,21 +1163,21 @@ void Transient::SetupScatteredParts() {
         part->mPos.x = part->mPos.x + (gScatterPartOffsets[i] << variant);
         part->mPos.y = part->mPos.y + (gScatterPartOffsets[i + 4] << variant);
         if (variant != 0) {
-            u32 extraPixelsHorizontal = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            u32 extraPixelsHorizontal = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5) >> 15;
             part->mPos.x = part->mPos.x + (extraPixelsHorizontal << 12);
-            u32 extraPixelsVertical = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            u32 extraPixelsVertical = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5) >> 15;
             part->mPos.y = part->mPos.y + (extraPixelsVertical << 12);
         }
         part->mVelocity.x = gScatterPartVelocityXs[i];
-        if ((((func_0200e6f4() & 0x7fff) << 1) >> 15) != 0) {
-            u32 addedMultiple = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+        if ((((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15) != 0) {
+            u32 addedMultiple = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5) >> 15;
             part->mVelocity.x = part->mVelocity.x + addedMultiple * 0x300;
         } else {
-            u32 subtractedMultiple = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            u32 subtractedMultiple = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5) >> 15;
             part->mVelocity.x = part->mVelocity.x - subtractedMultiple * 0x300;
         }
-        part->mVelocity.y = ((((func_0200e6f4() & 0x7fff) * 5) >> 15) << 10) + 0x1000;
-        part->mDrawFrameIndex = ((func_0200e6f4() & 0x7fff) << 2) >> 15;
+        part->mVelocity.y = ((((AdvanceRandomAndSetCaller() & 0x7fff) * 5) >> 15) << 10) + 0x1000;
+        part->mDrawFrameIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
         part->mDrawBits = i & 1;
         part++;
     }

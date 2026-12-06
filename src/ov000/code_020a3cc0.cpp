@@ -192,7 +192,7 @@ BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     d.mUnk_08 = i->mUnk_04 + g->mUnk_5c.y;
     e.mUnk_04 = d.mUnk_04 - c.mUnk_04;
     e.mUnk_08 = d.mUnk_08 - c.mUnk_08;
-    if (e.func_02045e10() <= (h->mUnk_08 + h->mUnk_0c + i->mUnk_08 + i->mUnk_0c) / 2) {
+    if (e.ComputeLength() <= (h->mUnk_08 + h->mUnk_0c + i->mUnk_08 + i->mUnk_0c) / 2) {
         return TRUE;
     }
     return FALSE;
@@ -386,7 +386,7 @@ void func_ov000_020a3d78(s32 a) {
 }
 
 UnkStruct_021284e8 *func_ov000_020a3d68(UnkStruct_020a4820 *a) {
-    return func_02020608(a->mUnk_a7);
+    return GetObjectBySlot(a->mUnk_a7);
 }
 
 BOOL UnkStruct_020a4820::func_ov000_020a3cc0(UnkStruct_020a4820 *a) {

@@ -409,7 +409,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
             self->mUnk_a0 = self->mUnk_a0 & ~1;
             return;
         }
-        UnkStruct_021284e8 *slotObject = func_02020608(otherSlot);
+        UnkStruct_021284e8 *slotObject = GetObjectBySlot(otherSlot);
         if (func_ov010_020e2a3c_inline(slotObject)) {
             self->mUnk_a0 = self->mUnk_a0 & ~1;
             return;
@@ -438,7 +438,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
 }
 
 BOOL Projectile::TryContactForSlot() {
-    UnkStruct_021284e8 *slotObject = func_02020608(mKind);
+    UnkStruct_021284e8 *slotObject = GetObjectBySlot(mKind);
     UnkStruct_020a4820 *collider = &gProjectileCollider;
     data_ov000_020ca8b8->mUnk_cc.x = mVelocity.x;
     data_ov000_020ca8b8->func_ov000_020a0b5c(mKind);

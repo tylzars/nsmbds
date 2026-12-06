@@ -408,8 +408,8 @@ _ZN18UnkStruct_0200e514C2Ev kind:function(arm,size=0x10) addr:0x0200e554
 _Z13func_0200e564v kind:function(arm,size=0xb8) addr:0x0200e564
 _Z13func_0200e61cv kind:function(arm,size=0x44) addr:0x0200e61c
 _Z13func_0200e660i kind:function(arm,size=0x44) addr:0x0200e660
-_Z13func_0200e6a4v kind:function(arm,size=0x50) addr:0x0200e6a4
-_Z13func_0200e6f4v kind:function(arm,size=0x48) addr:0x0200e6f4
+_Z32AdvanceRandomAndSetCallerShiftedv kind:function(arm,size=0x50) addr:0x0200e6a4
+_Z25AdvanceRandomAndSetCallerv kind:function(arm,size=0x48) addr:0x0200e6f4
 _Z13func_0200e73cv kind:function(arm,size=0xc) addr:0x0200e73c
 _Z13func_0200e748v kind:function(arm,size=0x50) addr:0x0200e748
 _Z13func_0200e798v kind:function(arm,size=0x14) addr:0x0200e798
@@ -1040,7 +1040,7 @@ _Z13func_0201e4d0i kind:function(arm,size=0x17c) addr:0x0201e4d0
 _Z13func_0201e64cji kind:function(arm,size=0xf8) addr:0x0201e64c
 _Z13func_0201e744v kind:function(arm,size=0xc4) addr:0x0201e744
 _Z13func_0201e808h kind:function(arm,size=0x5c) addr:0x0201e808
-_Z13func_0201e864hi kind:function(arm,size=0x60) addr:0x0201e864
+_Z26SetFlatItemIndexAndEntryIdhi kind:function(arm,size=0x60) addr:0x0201e864
 _Z13func_0201e8c4P12Unk0201e1d4C kind:function(arm,size=0x80) addr:0x0201e8c4
 _Z13func_0201e944iii kind:function(arm,size=0x2ec) addr:0x0201e944
 _Z13func_0201ec30j kind:function(arm,size=0x34) addr:0x0201ec30
@@ -1124,8 +1124,8 @@ _Z13func_02020260i kind:function(arm,size=0x10) addr:0x02020260
 _Z13func_02020270ij kind:function(arm,size=0x10) addr:0x02020270
 _Z13func_02020280v kind:function(arm,size=0x10) addr:0x02020280
 _Z13func_02020290j kind:function(arm,size=0x10) addr:0x02020290
-_Z13func_020202a0v kind:function(arm,size=0x10) addr:0x020202a0
-_Z13func_020202b0j kind:function(arm,size=0x10) addr:0x020202b0
+_Z12GetSlotCountv kind:function(arm,size=0x10) addr:0x020202a0
+_Z12SetSlotCountj kind:function(arm,size=0x10) addr:0x020202b0
 _Z13func_020202c0i kind:function(arm,size=0x10) addr:0x020202c0
 _Z13func_020202d0ii kind:function(arm,size=0x10) addr:0x020202d0
 _Z13func_020202e0i kind:function(arm,size=0x10) addr:0x020202e0
@@ -1148,10 +1148,10 @@ _Z13func_020204e0j kind:function(arm,size=0x64) addr:0x020204e0
 _Z13func_02020544j kind:function(arm,size=0x2c) addr:0x02020544
 _Z13func_02020570i kind:function(arm,size=0x10) addr:0x02020570
 _Z13func_02020580ii kind:function(arm,size=0x10) addr:0x02020580
-_Z13func_02020590jjjP18UnkStruct_02039208P18UnkStruct_020391f8 kind:function(arm,size=0x5c) addr:0x02020590
-_Z13func_020205ecv kind:function(arm,size=0x1c) addr:0x020205ec
-_Z13func_02020608j kind:function(arm,size=0x10) addr:0x02020608
-_ZN18UnkStruct_021284e813func_02020618Ei kind:function(arm,size=0x10) addr:0x02020618
+_Z16CreateSlotObjectjjjP18UnkStruct_02039208P18UnkStruct_020391f8 kind:function(arm,size=0x5c) addr:0x02020590
+_Z20GetCurrentSlotObjectv kind:function(arm,size=0x1c) addr:0x020205ec
+_Z15GetObjectBySlotj kind:function(arm,size=0x10) addr:0x02020608
+_ZN18UnkStruct_021284e813SetSlotObjectEi kind:function(arm,size=0x10) addr:0x02020618
 _Z13func_02020628v kind:function(arm,size=0xd8) addr:0x02020628
 _Z13func_02020700v kind:function(arm,size=0xf4) addr:0x02020700
 _Z13func_020207f4v kind:function(arm,size=0x470) addr:0x020207f4
@@ -1337,8 +1337,8 @@ func_02024ab8 kind:function(thumb,size=0x18) addr:0x02024ab8
 func_02024ad0 kind:function(thumb,size=0x48) addr:0x02024ad0
 _Z13func_02024b18v kind:function(thumb,size=0x64) addr:0x02024b18
 _Z13func_02024b7cv kind:function(thumb,size=0x70) addr:0x02024b7c
-_Z13func_02024becjjj kind:function(thumb,size=0x18) addr:0x02024bec
-_Z13func_02024c04jj kind:function(thumb,size=0x20) addr:0x02024c04
+_Z31RequestObjectIfChangedWithValuejjj kind:function(thumb,size=0x18) addr:0x02024bec
+_Z22RequestObjectIfChangedjj kind:function(thumb,size=0x20) addr:0x02024c04
 _ZN18UnkStruct_0203d2d017ProcessDrawResultEi kind:function(thumb,size=0x8) addr:0x02024c24
 _ZN18UnkStruct_0203d2d015TryPassDrawGateEv kind:function(thumb,size=0x1e) addr:0x02024c2c
 _ZN18UnkStruct_0203d2d020ProcessExecuteResultEi kind:function(thumb,size=0x8) addr:0x02024c4c
@@ -1809,7 +1809,7 @@ data_0203d1a8 kind:data(any) addr:0x0203d1a8
 data_0203d1e8 kind:data(any) addr:0x0203d1e8
 data_0203d230 kind:data(byte[122]) addr:0x0203d230
 data_0203d2ac kind:data(byte[1]) addr:0x0203d2ac
-data_0203d2b0 kind:data(byte[2]) addr:0x0203d2b0
+gRequestedObjectId kind:data(byte[2]) addr:0x0203d2b0
 _ZTV18UnkStruct_02024a90 kind:data(any) addr:0x0203d2b4
 _ZTV18UnkStruct_0203d2d0 kind:data(any) addr:0x0203d2c8
 data_0203d318 kind:data(any) addr:0x0203d318

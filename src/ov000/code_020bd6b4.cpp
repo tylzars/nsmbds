@@ -102,7 +102,7 @@ void Unk020c090cA::func_ov000_020c090c(s32 b) {
     u32 m;
     s32 n;
 
-    if (b == data_02085a7c) {
+    if (b == gCurrentSlot) {
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xa00;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xb00;
         n = data_02085a84 != 0;
@@ -155,7 +155,7 @@ void Unk020c090cA::func_ov000_020c090c(s32 b) {
         }
     }
     data_ov000_020cc0e0[b] = 0;
-    m = func_0200e6f4();
+    m = AdvanceRandomAndSetCaller();
     m = ((m & 0x7fff) * 90) >> 15;
     data_ov000_020cc0e8[b] = m;
     data_ov000_020cc14c[b].func_ov000_020a8de8_inline(0x1000, 0x1000);
@@ -263,7 +263,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
     if (v6 != 0 && v5 != 0) {
         return;
     }
-    v3 = func_02020608(b);
+    v3 = GetObjectBySlot(b);
     if (func_ov000_020be144(b) == 0 || ((UnkStruct_0212c2e4 *) v3)->func_v64() == 0) {
         if (func_020c01f4_inline1(b) == 0) {
             return;
@@ -298,7 +298,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
         mUnk_3c[b] = data_ov000_020c2da8[v4] | ((b & 1) << 16);
         mUnk_10[b] = l.x;
         mUnk_18[b] = -0x20000 - data_ov000_020cad94[b];
-        v5 = data_02085a7c;
+        v5 = gCurrentSlot;
         data_ov000_020cc0e0[b] = 4;
         data_ov000_020cc0e8[b] = 5;
         if (b == v5) {
@@ -334,7 +334,7 @@ void Unk020c090cA::func_ov000_020c02d0(s32 b) {
 void Unk020c090cA::func_ov000_020c01f4(s32 b) {
     s32 v1 = 0;
 
-    if (b != data_02085a7c) {
+    if (b != gCurrentSlot) {
         return;
     }
     if (func_020c01f4_inline1(0)) {
@@ -390,7 +390,7 @@ void Unk020c090cA::func_ov000_020c00f0(s32 b) {
 }
 
 void Unk020c090cA::func_ov000_020c0088(s32 b) {
-    if (b != data_02085a7c) {
+    if (b != gCurrentSlot) {
         return;
     }
     if (mUnk_94[1].mUnk_08H[b] > 0) {
@@ -410,7 +410,7 @@ void func_ov000_020bffdc(s32 a, u32 b) {
                                                       0x1333 - data_ov000_020cc0e8[a] * 0x133);
     data_ov000_020cc0d0[a] = 0;
     data_ov000_020cc0d8[a] = 0;
-    if (a == data_02085a7c) {
+    if (a == gCurrentSlot) {
         StartSoundId(0x17d, 0);
     }
 }
@@ -419,7 +419,7 @@ void Unk020c090cA::func_ov000_020bfe9c(s32 b) {
     static Unk020bf958Fn v1[8] = {data_ov000_020ca03c, data_ov000_020ca0d4, data_ov000_020ca0f4, data_ov000_020ca0fc,
                                   data_ov000_020ca114, data_ov000_020ca11c, data_ov000_020ca034, data_ov000_020c9fc4};
 
-    if (b != data_02085a7c) {
+    if (b != gCurrentSlot) {
         return;
     }
     (this->*v1[mUnk_ac[b]])(b);
@@ -599,7 +599,7 @@ void Unk020c090cA::func_ov000_020bf70c(s32 b) {
 }
 
 void Unk020c090cA::func_ov000_020bf6e4(s32 b) {
-    if (b == data_02085a7c) {
+    if (b == gCurrentSlot) {
         mUnk_20[b] = 60;
     }
     func_ov000_020bf70c(b);
@@ -607,7 +607,7 @@ void Unk020c090cA::func_ov000_020bf6e4(s32 b) {
 
 void Unk020c090cA::func_ov000_020bf668(s32 b) {
     data_ov000_020cc0e0[b] = 0;
-    data_ov000_020cc0e8[b] = ((func_0200e6f4() & 0x7fff) * 41 >> 15) + 90;
+    data_ov000_020cc0e8[b] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 41 >> 15) + 90;
     data_ov000_020cc0d0[b] = 0;
     data_ov000_020cc0d8[b] = 0;
     mUnk_30[b] = 0;
@@ -693,7 +693,7 @@ void func_ov000_020bf150(s32 a) {
     const s32 *v4;
     s32 i;
     UnkStruct_02039208 *p;
-    p = &func_02020608(a)->mUnk_5c;
+    p = &GetObjectBySlot(a)->mUnk_5c;
     UnkStruct_02039208 v5(*p);
     UnkStruct_02039208 v6(0, 0, 0);
     v6.x = v5.x & data_02085aa4;
@@ -769,7 +769,7 @@ void func_ov000_020bf150(s32 a) {
                 break;
         }
     }
-    v3 = (func_0200e6f4() & 0x7fff) << 4 >> 15;
+    v3 = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15;
     for (i = 0; i < 6; i++) {
         if (v3 < v4[i]) {
             break;
@@ -968,7 +968,7 @@ void Unk020c090cA::func_ov000_020be674(s32 b, s32 c) {
     s32 i;
     s32 j;
 
-    if (data_02085a7c == 0) {
+    if (gCurrentSlot == 0) {
         for (i = 0; i < 2; i++) {
             if (data_ov000_020ca870 == 1 || func_02020220(i) != 1 || (data_02088bd4 & 4) == 0) {
                 func_ov000_020be5ac(i, b, c);
@@ -992,7 +992,7 @@ void Unk020c090cA::func_ov000_020be5ac(s32 b, s32 c, s32 d) {
     s32 v4;
     s32 v2;
     s32 v1;
-    if (func_02020608(b) == 0) {
+    if (GetObjectBySlot(b) == 0) {
         return;
     }
     v1 = gSlotProgress[b];

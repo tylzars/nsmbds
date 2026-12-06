@@ -91,7 +91,7 @@ void UnkStruct_0217de10::func_ov090_0217dea4(s32 a) {
     mUnk_138[0].mUnk_04 = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2 + 1]);
     mUnk_138[0].mUnk_08 = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2]);
     s32 v3 = -v2;
-    if (data_ov000_020cadb4[data_02085a7c] == 0x1000) {
+    if (data_ov000_020cadb4[gCurrentSlot] == 0x1000) {
         v3 = v3 - 0x2000;
     } else {
         v3 = v3 - 0x4000;

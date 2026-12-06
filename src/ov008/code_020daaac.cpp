@@ -93,7 +93,7 @@ void func_ov008_020daf34(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f) {
     if (v2 == 0) {
         return;
     }
-    v4 = (v2 * (func_0200e6f4() & 0x7fff)) >> 15;
+    v4 = (v2 * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15;
     for (v5 = 0; v5 < 12; v5++) {
         if (d[v5] != 0xff) {
             if (v4 > 0) {

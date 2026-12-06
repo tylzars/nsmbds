@@ -576,7 +576,7 @@ void UnkStruct_020e1544::AdvanceShotDragThenLaunch(s32 shotIndex) {
         mShots[shotIndex].mGrabOffsetY = v3 << 12;
         v3 = 128 - (mShots[shotIndex].mPosX >> 12);
         v2 = 32 - (mShots[shotIndex].mPosY >> 12);
-        v6 = func_02046030(v3 * v3 + v2 * v2);
+        v6 = ComputeSquareRoot(v3 * v3 + v2 * v2);
         v7 = mShots[shotIndex].mDragDistance;
         mShots[shotIndex].mDragDistance = v6;
         if (v6 > v7) {
@@ -593,10 +593,10 @@ void UnkStruct_020e1544::AdvanceShotDragThenLaunch(s32 shotIndex) {
         v5 = 128 - (mShots[shotIndex].mPosX >> 12);
         v4 = 32 - (mShots[shotIndex].mPosY >> 12);
         z = v5 * v5 + v4 * v4;
-        r = func_02046030(z);
+        r = ComputeSquareRoot(z);
         if (r >= 16) {
             mShots[shotIndex].mAngle = func_02043b6c(v4, v5);
-            mShots[shotIndex].mSpeed = func_02046030(z) << 8;
+            mShots[shotIndex].mSpeed = ComputeSquareRoot(z) << 8;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
@@ -783,7 +783,8 @@ void UnkStruct_020e1544::SendFallerAwayIfNearShot(s32 fallerIndex) {
         if (mShots[i].mIsActive != 0 && mShots[i].mState >= 2) {
             v2 = mFallers[fallerIndex].mPosX - mShots[i].mPosX >> 12;
             d = (s64) v2;
-            if (func_02046030((s64) (v1 = mFallers[fallerIndex].mPosY - mShots[i].mPosY >> 12) * v1 + d * v2) <= 24) {
+            if (ComputeSquareRoot((s64) (v1 = mFallers[fallerIndex].mPosY - mShots[i].mPosY >> 12) * v1 + d * v2) <=
+                24) {
                 mFallers[fallerIndex].mState = 5;
                 mFallers[fallerIndex].mAngle = mShots[i].mAngle;
                 mFallers[fallerIndex].mVelocityX =
@@ -1112,7 +1113,7 @@ void UnkStruct_020e1544::AimFallerAtRandomTarget(s32 fallerIndex) {
     }
     s32 *v7 = &mFallers[fallerIndex].mVelocityX;
     s32 *v8 = &mFallers[fallerIndex].mVelocityY;
-    v2 = func_02046030((s64) *v7 * *v7 + (s64) *v8 * *v8);
+    v2 = ComputeSquareRoot((s64) *v7 * *v7 + (s64) *v8 * *v8);
     v2 = v2 * 9 / 10;
     v3 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
     for (;;) {
@@ -1829,7 +1830,7 @@ void UnkStruct_020e1544::StartFallerBurstsIfShotNearFlyer(s32 flyerIndex) {
         if (mShots[v1].mIsActive != 0 && mShots[v1].mState >= 2) {
             v3 = mFlyers[flyerIndex].mPosX - mShots[v1].mPosX >> 12;
             v2 = mFlyers[flyerIndex].mPosY - mShots[v1].mPosY >> 12;
-            if (func_02046030(v3 * v3 + v2 * v2) <= 24) {
+            if (ComputeSquareRoot(v3 * v3 + v2 * v2) <= 24) {
                 mFreezeTimer = 0x20;
                 mShots[v1].mIsActive = 0;
                 mShots[v1].mIsShown = 0;

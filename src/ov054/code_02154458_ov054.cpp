@@ -78,7 +78,7 @@ void UnkStruct_0216d030::func_ov054_02154c4c() {
     CreateEmitterAt(0xfa, &v1);
     if (mUnk_508 != 0) {
         mUnk_120.func_ov000_020a4658();
-        this->func_0204d08c();
+        this->RequestEnd();
     } else {
         mUnk_120.func_ov000_020a4658();
         SetCurrentFunc(&data_ov054_02171748);
@@ -144,7 +144,7 @@ BOOL UnkStruct_0216d030::func_ov054_02154918() {
         mUnk_9c.mUnk_06 += 0x1800;
         if (mUnk_51a == 0) {
             func_ov000_020a08a4();
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             if (mUnk_cc.y < 0) {
                 if (mUnk_5c.y <= mUnk_4e0.y) {
                     mUnk_5c.y = mUnk_4e0.y;
@@ -180,16 +180,16 @@ BOOL UnkStruct_0216d030::func_ov054_02154918() {
                 }
                 mUnk_cc.y = v1;
             }
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             Unk0216d030A v2;
             v2.mUnk_00 = mUnk_384.mUnk_04 << 12;
             v2.mUnk_04 = mUnk_384.mUnk_08 << 12;
             v2.mUnk_08 = mUnk_36c.mUnk_04 << 11;
             v2.mUnk_0c = 0x80000;
-            if (func_ov054_02154b8c(&mUnk_5c, &v2, (s8) data_02085a7c) != 0) {
+            if (func_ov054_02154b8c(&mUnk_5c, &v2, (s8) gCurrentSlot) != 0) {
                 data_ov000_020cc0b8 = data_ov054_0216bfc4[mUnk_50c];
                 mUnk_518 = 0;
-                this->func_0204d08c();
+                this->RequestEnd();
             }
         }
     }
@@ -282,7 +282,7 @@ BOOL UnkStruct_0216d030::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     BOOL v1 = mCurrentFuncEntry == &data_ov054_02171748;
     if (v1 == 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }

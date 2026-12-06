@@ -267,7 +267,7 @@ void UnkStruct_020076ac::SetupTransition(u8 a, s32 b, s32 c) {
     s32 d;
     u8 *p;
 
-    d = data_02085a7c;
+    d = gCurrentSlot;
     if (b != 0) {
         mUnk_5a4 = 16;
     } else {
@@ -318,7 +318,7 @@ void UnkStruct_020076ac::UpdateTransition() {
     s32 c;
     UnkStruct_02039208 e;
 
-    c = data_02085a7c;
+    c = gCurrentSlot;
     d = 0;
     for (i = 0; i < 2; i++) {
         if (mUnk_5be[i] == 0) {

@@ -278,7 +278,7 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
 
 BOOL UnkStruct_02188aac::AdvanceNormalState() {
     if (mUnk_4a8.mUnk_10 == 0) {
-        if (func_ov000_0209adb0(0)) {
+        if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }

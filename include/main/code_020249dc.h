@@ -24,8 +24,8 @@ void func_ov130_021352d4(void);
 void func_02024ee8(void);
 void func_02024ee0(void);
 void func_02024e94(void);
-BOOL func_02024c04(u32 a, u32 b);
-void func_02024bec(u32 a, u32 b, u32 c);
+BOOL RequestObjectIfChanged(u32 a, u32 b);
+void RequestObjectIfChangedWithValue(u32 a, u32 b, u32 c);
 void func_02024b7c(void);
 BOOL func_02024b18(void);
 

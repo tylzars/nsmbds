@@ -35,7 +35,7 @@ void UnkStruct_0216d298::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_0216d298::func_ov054_021564c0(UnkStruct_021284e8 *a) {
-    func_0201e864(mUnk_410, mUnk_411);
+    SetFlatItemIndexAndEntryId(mUnk_410, mUnk_411);
     if (mUnk_418 != 0) {
         data_02088f48.mUnk_00.mUnk_5c0[a->mUnk_11e] = 8;
         data_0208b098[a->mUnk_11e] = data_0208b098[a->mUnk_11e] | 2;
@@ -44,7 +44,7 @@ void UnkStruct_0216d298::func_ov054_021564c0(UnkStruct_021284e8 *a) {
         func_0201e744();
         return;
     }
-    SetSlotEntryById(data_0208b084, a->mUnk_11e);
+    SetSlotEntryById(gEntryId, a->mUnk_11e);
     a->StartStopInPlaceAction();
 }
 
@@ -169,7 +169,7 @@ s32 UnkStruct_0216d298::TryInitOnCreate() {
 
 BOOL UnkStruct_0216d298::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

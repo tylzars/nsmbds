@@ -65,7 +65,7 @@ Unk0209bf10B *UnkStruct_0217895c::func_ov066_02175e28(UnkStruct_021284e8 *a) {
         v2 = v2 | v3 << 12;
     }
     v1.x = data_ov000_020cae1c[v3] + data_ov000_020cada4[v3] + 0x8000;
-    Unk0209bf10B *v4 = func_ov000_0209c178(0x28, v2, &v1);
+    Unk0209bf10B *v4 = CreateObjectByKind(0x28, v2, &v1);
     if (v4 != 0) {
         ((UnkStruct_02178b04 *) v4)->mUnk_5b0 = mUnk_04;
     }
@@ -115,8 +115,8 @@ BOOL UnkStruct_0217895c::func_ov066_02175b64() {
         mUnk_404 = 0;
     } else if (mCurrentFuncStep != -1) {
         mUnk_3f8 = (UnkStruct_020986e0 *) func_0204d6a8(mUnk_400);
-        if (func_020202a0() == 1) {
-            UnkStruct_021284e8 *v1 = func_020205ec();
+        if (GetSlotCount() == 1) {
+            UnkStruct_021284e8 *v1 = GetCurrentSlotObject();
             if (func_ov066_02175ec4(v1) != 0) {
                 func_ov066_02175d8c(v1, 0);
             } else {
@@ -125,8 +125,8 @@ BOOL UnkStruct_0217895c::func_ov066_02175b64() {
         } else {
             mUnk_3fc = (UnkStruct_020986e0 *) func_0204d6a8(mUnk_404);
             UnkStruct_021284e8 *v2;
-            UnkStruct_021284e8 *v1 = func_02020608(0);
-            v2 = func_02020608(1);
+            UnkStruct_021284e8 *v1 = GetObjectBySlot(0);
+            v2 = GetObjectBySlot(1);
             if (mUnk_40c == 0) {
                 u8 v3 = 0;
                 if (v1 != 0) {
@@ -181,18 +181,18 @@ s32 UnkStruct_0217895c::TryInitOnCreate() {
 }
 
 void UnkStruct_0217895c::func_ov066_02175a7c() {
-    if (func_020202a0() == 1) {
-        u8 v3 = func_02020608(data_020887f0)->mUnk_2be;
+    if (GetSlotCount() == 1) {
+        u8 v3 = GetObjectBySlot(data_020887f0)->mUnk_2be;
         if (v3 == mUnk_2be) {
             return;
         }
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
         return;
     }
-    u8 v1 = func_02020608(0)->mUnk_2be;
-    u8 v2 = func_02020608(1)->mUnk_2be;
+    u8 v1 = GetObjectBySlot(0)->mUnk_2be;
+    u8 v2 = GetObjectBySlot(1)->mUnk_2be;
     if (v1 != mUnk_2be && v2 != mUnk_2be) {
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     }
 }
 

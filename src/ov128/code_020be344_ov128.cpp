@@ -493,7 +493,7 @@ void UnkStruct_020bfee8::AdvancePositionToTarget() {
 void UnkStruct_020bfee8::AdvanceToTargetAddAmount() {
     func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
     func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-    UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
+    UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         AddToTargetAmountIfLive(1);
         ClearPresent();
@@ -512,8 +512,8 @@ void UnkStruct_020bfee8::StartMoveFromCornerRemoveAmount(UnkStruct_020391e8 *a) 
     mTargetPos.mUnk_04 = a->mUnk_04;
     mTargetPos.mUnk_08 = a->mUnk_08;
     {
-        UnkStruct_020391e8 b = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
-        mSpeedPerCall = b.func_02045f60(256);
+        UnkStruct_020391e8 b = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+        mSpeedPerCall = b.ComputeMultiplied(256);
     }
     mSpeedPerCall.mUnk_04 = mSpeedPerCall.mUnk_04 < 0 ? -mSpeedPerCall.mUnk_04 : mSpeedPerCall.mUnk_04;
     mSpeedPerCall.mUnk_08 = mSpeedPerCall.mUnk_08 < 0 ? -mSpeedPerCall.mUnk_08 : mSpeedPerCall.mUnk_08;
@@ -528,8 +528,8 @@ s32 gAddInProgress;
 void UnkStruct_020bfee8::StartRemoval() {
     mTargetPos.mUnk_04 = 524288;
     {
-        UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
-        mSpeedPerCall = a.func_02045f60(192);
+        UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+        mSpeedPerCall = a.ComputeMultiplied(192);
     }
     mSpeedPerCall.mUnk_04 = mSpeedPerCall.mUnk_04 < 0 ? -mSpeedPerCall.mUnk_04 : mSpeedPerCall.mUnk_04;
     mSpeedPerCall.mUnk_08 = mSpeedPerCall.mUnk_08 < 0 ? -mSpeedPerCall.mUnk_08 : mSpeedPerCall.mUnk_08;
@@ -541,7 +541,7 @@ void UnkStruct_020bfee8::StartRemoval() {
 void UnkStruct_020bfee8::AdvanceToTargetThenVerticalMove() {
     func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
     func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-    UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
+    UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         mHandlerFunc = &UnkStruct_020bfee8::AdvanceVerticalMoveThenRemove;
     }
@@ -565,8 +565,8 @@ void UnkStruct_020bfee8::StartRemovalFromCorner() {
     mTargetPos.mUnk_04 = 524288;
     mTargetPos.mUnk_08 = (-GetScreenGap() - 16) << 12;
     {
-        UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
-        mSpeedPerCall = a.func_02045f60(192);
+        UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+        mSpeedPerCall = a.ComputeMultiplied(192);
     }
     mSpeedPerCall.mUnk_04 = mSpeedPerCall.mUnk_04 < 0 ? -mSpeedPerCall.mUnk_04 : mSpeedPerCall.mUnk_04;
     mSpeedPerCall.mUnk_08 = mSpeedPerCall.mUnk_08 < 0 ? -mSpeedPerCall.mUnk_08 : mSpeedPerCall.mUnk_08;
@@ -578,7 +578,7 @@ void UnkStruct_020bfee8::StartRemovalFromCorner() {
 void UnkStruct_020bfee8::func_ov128_020be5b4() {
     func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
     func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-    UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
+    UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         mHandlerFunc = &UnkStruct_020bfee8::func_ov128_020be520;
     }
@@ -598,8 +598,8 @@ void UnkStruct_020bfee8::StartAddToAmount() {
     mTargetPos.mUnk_04 = 49152;
     mTargetPos.mUnk_08 = 49152;
     {
-        UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
-        mSpeedPerCall = a.func_02045f60(192);
+        UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+        mSpeedPerCall = a.ComputeMultiplied(192);
     }
     mSpeedPerCall.mUnk_04 = mSpeedPerCall.mUnk_04 < 0 ? -mSpeedPerCall.mUnk_04 : mSpeedPerCall.mUnk_04;
     mSpeedPerCall.mUnk_08 = mSpeedPerCall.mUnk_08 < 0 ? -mSpeedPerCall.mUnk_08 : mSpeedPerCall.mUnk_08;
@@ -609,7 +609,7 @@ void UnkStruct_020bfee8::StartAddToAmount() {
 void UnkStruct_020bfee8::AdvanceToTargetAddAmountAndRemove() {
     func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
     func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-    UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
+    UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         func_02043464(&gUsedSlotCount, 0, 1);
         AddToTargetAmountIfLive(1);
@@ -625,8 +625,8 @@ void UnkStruct_020bfee8::StartMoveToCorner(UnkStruct_020391e8 *a) {
     mTargetPos.mUnk_04 = 49152;
     mTargetPos.mUnk_08 = 49152;
     {
-        UnkStruct_020391e8 b = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
-        mSpeedPerCall = b.func_02045f60(256);
+        UnkStruct_020391e8 b = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+        mSpeedPerCall = b.ComputeMultiplied(256);
     }
     mSpeedPerCall.mUnk_04 = mSpeedPerCall.mUnk_04 < 0 ? -mSpeedPerCall.mUnk_04 : mSpeedPerCall.mUnk_04;
     mSpeedPerCall.mUnk_08 = mSpeedPerCall.mUnk_08 < 0 ? -mSpeedPerCall.mUnk_08 : mSpeedPerCall.mUnk_08;

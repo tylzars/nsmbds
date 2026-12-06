@@ -101,11 +101,11 @@ BOOL func_0200aed8(UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
     BOOL r;
     BOOL s;
 
-    if (func_020202a0() < 2) {
+    if (GetSlotCount() < 2) {
         if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
-            return func_0200b104(a, b, data_02085a7c, c);
+            return func_0200b104(a, b, gCurrentSlot, c);
         }
-        return func_0200b000(a, b, data_02085a7c, c);
+        return func_0200b000(a, b, gCurrentSlot, c);
     }
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
         r = func_0200b104(a, b, 0, c);

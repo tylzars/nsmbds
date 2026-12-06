@@ -82,9 +82,9 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
         }
         mUnk_cc.x += mAcceleration.x;
         mUnk_cc.y -= mAcceleration.y;
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 
@@ -101,7 +101,7 @@ BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
         if (mEndTimer == 0) {
             func_ov000_020a4970(mInitialPos.x, mInitialPos.y, (u8) mLengthInTiles, mKind, mSetIndex);
             mUnk_5c.x = mHomePos.x;
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
         } else if ((mEndTimer & 2) != 0) {
             mDrawOffsetX = 0x2000;
         } else {
@@ -155,13 +155,13 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
                                             mKind, mSetIndex);
                         break;
                 }
-                func_ov000_02099884(1);
+                RequestEndAndAdjustEntry(1);
             } else {
                 mOffsetTileCount = mOffsetTileCount + 1;
                 if (mSplitTileCount <= mOffsetTileCount) {
                     func_ov000_020a4970(mInitialPos.x, mInitialPos.y - (mSplitTileCount << 16),
                                         (u8) (mLengthInTiles - mSplitTileCount), mKind, mSetIndex);
-                    func_ov000_02099884(1);
+                    RequestEndAndAdjustEntry(1);
                 }
             }
         } else {

@@ -168,8 +168,8 @@ void PenMarkers::AdvanceFollowPens() {
                     } else {
                         s32 verticalDelta = data_0208b4c8[i].mY - mMarkers[i].mLastPosY;
                         s32 horizontalDelta = data_0208b4c8[i].mX - mMarkers[i].mLastPosX;
-                        if (func_02046030((s64) horizontalDelta * horizontalDelta +
-                                          (s64) verticalDelta * verticalDelta) >= 2) {
+                        if (ComputeSquareRoot((s64) horizontalDelta * horizontalDelta +
+                                              (s64) verticalDelta * verticalDelta) >= 2) {
                             mMarkers[i].mPosX = data_0208b4c8[i].mX;
                             mMarkers[i].mPosY = data_0208b4c8[i].mY;
                             mMarkers[i].mLastPosX = mMarkers[i].mPosX;

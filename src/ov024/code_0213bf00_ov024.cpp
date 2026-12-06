@@ -129,7 +129,7 @@ void Karon::ReactToGroundPoundDive() {
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa80)) {
         return;
     }
-    UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 a = mUnk_5c;
     UnkStruct_02039208 &v2 = mUnk_8c;
     if (v1->mUnk_7b7 < 10) {
@@ -190,7 +190,7 @@ BOOL Karon::func_ov024_0213d070() {
         mUnk_6a8 = 0;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         u32 v2 = func_ov024_0213d1e8();
         if (v2 & 1) {
             mUnk_6b6 = 1;
@@ -230,7 +230,7 @@ BOOL Karon::func_ov024_0213cfbc() {
         mUnk_2bd = mUnk_2bd ^ 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov024_0213d1e8();
         if (func_ov000_020993ec(data_ov024_0213f0dc, data_ov024_0213f0d8) != 0) {
             SetCurrentFunc(&data_ov024_0213fa88);
@@ -251,7 +251,7 @@ BOOL Karon::func_ov024_0213cea4() {
     } else if (v1 != -1) {
         mUnk_cc.x = 0;
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov024_0213d1e8();
         mUnk_6ac = mUnk_6ac + data_ov024_0213f194[mUnk_6bc];
         u8 v2 = 0;
@@ -284,8 +284,8 @@ void Karon::func_ov024_0213cd4c() {
         mUnk_660.y = -0x4000;
     }
     {
-        UnkStruct_02039208 a = func_02045bdc(&mUnk_650, &mUnk_660);
-        UnkStruct_02039208 b = func_02045bdc(&a, &mUnk_680);
+        UnkStruct_02039208 a = ComputeVectorSum(&mUnk_650, &mUnk_660);
+        UnkStruct_02039208 b = ComputeVectorSum(&a, &mUnk_680);
         mUnk_650.x = b.x;
         mUnk_650.y = b.y;
         mUnk_650.z = b.z;
@@ -354,7 +354,7 @@ BOOL Karon::func_ov024_0213cb80() {
         mUnk_120.mUnk_14.mUnk_16 = mUnk_120.mUnk_14.mUnk_16 | 0x8000;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov024_0213d1e8();
         func_ov024_0213cc5c();
         if (mUnk_3f4.mUnk_90.func_0201fe34() == 1) {
@@ -376,7 +376,7 @@ BOOL Karon::func_ov024_0213cadc() {
         }
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov024_0213d1e8();
         func_ov024_0213cc5c();
         if (mUnk_6b0 != 0) {
@@ -405,7 +405,7 @@ BOOL Karon::func_ov024_0213c710() {
         mUnk_120.mUnk_14.mUnk_16 = mUnk_120.mUnk_14.mUnk_16 & ~0x8000;
     } else {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov024_0213d1e8();
         if (mUnk_2cc == 0) {
             mUnk_6c0 = 0;
@@ -414,7 +414,7 @@ BOOL Karon::func_ov024_0213c710() {
                 mUnk_650.y = mUnk_670.y;
                 mUnk_650.z = mUnk_670.z;
             } else {
-                UnkStruct_02039208 a = func_02045b90(&mUnk_670, &mUnk_650);
+                UnkStruct_02039208 a = ComputeVectorDifference(&mUnk_670, &mUnk_650);
                 a.z = 0;
                 {
                     UnkStruct_02039208 b = func_ov000_02098814(a);
@@ -422,7 +422,7 @@ BOOL Karon::func_ov024_0213c710() {
                     a.y = b.y;
                     a.z = b.z;
                 }
-                a.func_02045abc(0x2000);
+                a.MultiplyInPlace(0x2000);
                 mUnk_650.x = mUnk_650.x + a.x;
                 mUnk_650.y = mUnk_650.y + a.y;
                 s32 c = mUnk_670.x - mUnk_650.x;
@@ -628,9 +628,9 @@ BOOL Karon::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     Unk0213f470Fn *v1 = mCurrentFuncEntry;
     if (func_ov024_0213c1c4_inline(v1, &data_ov024_0213fa88) || func_ov024_0213c1c4_inline(v1, &data_ov024_0213fa80)) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     } else if (func_ov024_0213c664() != 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }
@@ -717,7 +717,7 @@ const s16 data_ov024_0213f0dc[2] = {0x2000, -0x2000};
 
 void Karon::ProcessExecuteResult(s32 a) {
     u8 v1 = data_ov000_020ca850 & mUnk_11f;
-    if (v1 == 0 && mUnk_0f == 0) {
+    if (v1 == 0 && mEndRequested == 0) {
         func_ov000_020ab9ac(&mUnk_564);
     }
     UnkStruct_020986e0::ProcessExecuteResult(a);

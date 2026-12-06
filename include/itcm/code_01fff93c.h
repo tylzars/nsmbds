@@ -16,4 +16,4 @@ struct Unk01fffe10B {
     /* 1c */ u16 mUnk_1c;
 };
 
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;

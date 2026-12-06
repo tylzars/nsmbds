@@ -395,9 +395,9 @@ void UnkStruct_02110428::AdvanceStrokeDrawing() {
 void UnkStruct_02110428::SetupRoamersForRound() {
     s32 patternIndex = mUnk_64;
     if (patternIndex >= 5) {
-        patternIndex = (func_0200e6f4() >> 16 & 0x7fff) * 5 >> 15;
+        patternIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15;
         if (patternIndex == mPatternIndex) {
-            patternIndex += ((func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15) + 1;
+            patternIndex += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) + 1;
             if (patternIndex >= 5) {
                 patternIndex -= 5;
             }
@@ -412,9 +412,9 @@ void UnkStruct_02110428::SetupRoamersForRound() {
     }
     s32 roamerCount = gMultiRoamerCountByPattern[patternIndex + playerCountOffset];
     mRoamerCount = roamerCount;
-    u32 startAngle = (u32) ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15 << 28) >> 16;
-    s32 fanCenterColumn = ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
-    u32 fanCenterRow = ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
+    u32 startAngle = (u32) ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15 << 28) >> 16;
+    s32 fanCenterColumn = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
+    u32 fanCenterRow = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
     s32 roamerIndex = 0;
     if (roamerCount <= 0) {
         return;
@@ -423,9 +423,9 @@ void UnkStruct_02110428::SetupRoamersForRound() {
     s32 speedKind = gMultiRoamerSpeedKindByPattern[patternIndex];
     do {
         if (startKind == 0) {
-            mRoamers[roamerIndex].mPosX = ((func_0200e6f4() >> 16 & 0x7fff) * 15 >> 15 << 4) + 16 << 12;
-            mRoamers[roamerIndex].mPosY = ((func_0200e6f4() >> 16 & 0x7fff) * 11 >> 15 << 4) + 16 << 12;
-            mRoamers[roamerIndex].mAngle = (func_0200e6f4() >> 16 & 0x7fff) * 32 >> 15 << 11;
+            mRoamers[roamerIndex].mPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 15 >> 15 << 4) + 16 << 12;
+            mRoamers[roamerIndex].mPosY = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 11 >> 15 << 4) + 16 << 12;
+            mRoamers[roamerIndex].mAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 32 >> 15 << 11;
         } else {
             mRoamers[roamerIndex].mPosX = fanCenterColumn;
             mRoamers[roamerIndex].mPosY = fanCenterRow;
@@ -1486,30 +1486,30 @@ void UnkStruct_02110428::StartReflectingImage() {
     mReflectingImages[0].mIsVisible = 0;
     mReflectingImages[0].mState = 0;
     mReflectingImages[0].pad_13[0] = 0;
-    if ((func_0200e6f4() >> 16 & 0x7fff) << 3 >> 15 & 1) {
-        mReflectingImages[0].mPosX = ((func_0200e6f4() >> 16 & 0x7fff) << 4 >> 15) << 16;
-        if ((func_0200e6f4() >> 16 & 0x7fff) << 3 >> 15 & 1) {
+    if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15 & 1) {
+        mReflectingImages[0].mPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 4 >> 15) << 16;
+        if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15 & 1) {
             mReflectingImages[0].mPosY = -0x40000;
-            mReflectingImages[0].mAngle = ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) + 1 << 12;
+            mReflectingImages[0].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) + 1 << 12;
         } else {
             mReflectingImages[0].mPosY = 0x100000;
-            mReflectingImages[0].mAngle = ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) + 9 << 12;
+            mReflectingImages[0].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) + 9 << 12;
         }
     } else {
-        mReflectingImages[0].mPosY = ((func_0200e6f4() >> 16 & 0x7fff) * 12 >> 15) << 16;
-        if ((func_0200e6f4() >> 16 & 0x7fff) << 3 >> 15 & 1) {
+        mReflectingImages[0].mPosY = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 12 >> 15) << 16;
+        if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15 & 1) {
             mReflectingImages[0].mPosX = -0x40000;
-            mReflectingImages[0].mAngle = ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) + 13 << 12;
+            mReflectingImages[0].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) + 13 << 12;
         } else {
             mReflectingImages[0].mPosX = 0x140000;
-            mReflectingImages[0].mAngle = ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) + 3 << 12;
+            mReflectingImages[0].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) + 3 << 12;
         }
     }
     if ((mReflectingImages[0].mAngle & 0x3fff) == 0) {
-        if ((func_0200e6f4() >> 16 & 0x7fff) << 3 >> 15 & 1) {
-            mReflectingImages[0].mAngle += ((func_0200e6f4() >> 16 & 0x7fff) << 1 >> 15) + 1 << 28 >> 16;
+        if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15 & 1) {
+            mReflectingImages[0].mAngle += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1 >> 15) + 1 << 28 >> 16;
         } else {
-            mReflectingImages[0].mAngle -= ((func_0200e6f4() >> 16 & 0x7fff) << 1 >> 15) + 1 << 28 >> 16;
+            mReflectingImages[0].mAngle -= ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1 >> 15) + 1 << 28 >> 16;
         }
     }
     mReflectingImages[0].mSpeed = 0x4000;
@@ -1576,7 +1576,7 @@ void UnkStruct_02110428::AdvanceMoveAndReflect(s32 reflectingImageIndex) {
         return;
     }
     ClearExtra();
-    if ((func_0200e6f4() >> 16 & 0x7fff) << 3 >> 15 & 1) {
+    if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15 & 1) {
         StartExtra();
     }
 }
@@ -1605,8 +1605,8 @@ void UnkStruct_02110428::ClearExtra() {
 void UnkStruct_02110428::StartExtra() {
     mIsExtraActive = 1;
     mIsExtraVisible = 1;
-    mExtraPosX = (((func_0200e6f4() >> 16 & 0x7fff) * 9 >> 15 << 4) + 64) << 12;
-    mExtraPosY = (((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15 << 4) + 48) << 12;
+    mExtraPosX = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9 >> 15 << 4) + 64) << 12;
+    mExtraPosY = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15 << 4) + 48) << 12;
 }
 
 void UnkStruct_02110428::AdvanceExtra() {

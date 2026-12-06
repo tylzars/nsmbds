@@ -325,7 +325,7 @@ public:
     void func_ov000_020bb124(s32 b, u16 c);
     void func_ov000_020bb250(s32 b, u16 c);
     void func_ov000_020b16a0(s32 b);
-    void func_ov000_020af30c(u16 b, u16 c, u16 d, s32 e);
+    void WriteTileValueFromTable(u16 b, u16 c, u16 d, s32 e);
 
     /* 05c */ s32 mUnk_5c[2];
     /* 064 */ u8 mUnk_64[0x200];

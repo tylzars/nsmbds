@@ -46,7 +46,7 @@ s32 UnkStruct_020a11a8::TryPassExecuteGate() {
 void UnkStruct_020a11a8::ProcessExecuteResult(s32 b) {
     if ((u8) (data_ov000_020ca850 & mUnk_11f) == 0) {
         mUnk_120.func_ov000_020a4714();
-        if (mUnk_0f == 0) {
+        if (mEndRequested == 0) {
             func_ov000_020ab9ac(&mUnk_1d0);
             mUnk_288.func_0201d730();
         }

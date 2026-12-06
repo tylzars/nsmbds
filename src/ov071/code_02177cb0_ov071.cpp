@@ -94,9 +94,9 @@ void UnkStruct_02178264::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
 BOOL UnkStruct_02178264::AdvanceNormalState() {
     func_ov000_020a08c4();
     func_ov000_020a085c();
-    func_ov000_0209c85c();
+    AdvancePositionByAngle();
     AdvanceCurrentFuncOrDefault(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     data_ov000_020ca918.x = mUnk_5c.x;
     data_ov000_020ca918.y = mUnk_5c.y;
     data_ov000_020ca918.z = mUnk_5c.z;

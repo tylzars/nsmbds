@@ -134,7 +134,7 @@ BOOL SandTornado::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     mSandTornadoNsbmdAndNsbca.mUnk_90.func_0201feb8();
     mSandTornadoNsbta.func_02018c54();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     UnkStruct_02039208 v1;
     s32 v3 = mUnk_5c.z;
     s32 v2 = mUnk_5c.y + 0x60000;

@@ -18,7 +18,7 @@ s32 UnkStruct_0209a8c0::Release() {
         func_ov126_02098e60(data_ov130_02137df4);
     }
     func_ov130_02122f60();
-    if (func_0202334c(data_0203d2b0) == 0) {
+    if (func_0202334c(gRequestedObjectId) == 0) {
         func_020090f8(20);
         func_020097ec();
     }

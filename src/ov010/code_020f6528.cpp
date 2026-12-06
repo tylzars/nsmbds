@@ -116,7 +116,7 @@ BOOL SegmentChain::TryFindCarried() {
     s32 ownerX;
     UnkStruct_020986e0 *owner;
 
-    horizontalLimit = data_ov000_020cae1c[(s8) data_02085a7c] + 0xa000;
+    horizontalLimit = data_ov000_020cae1c[(s8) gCurrentSlot] + 0xa000;
     if (horizontalLimit > mUnk_5c.x) {
         return 0;
     }
@@ -247,11 +247,11 @@ s32 SegmentChain::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mUnk_5c);
-    if (data_ov000_020cadb4[data_02085a7c] != 0x1000) {
+    if (data_ov000_020cadb4[gCurrentSlot] != 0x1000) {
         v1.x += 0x1000;
         v1.y -= 0x1000;
     }
-    if (data_ov000_020caca8[data_02085a7c] != 0) {
+    if (data_ov000_020caca8[gCurrentSlot] != 0) {
         v1.z = 0x140000;
     } else {
         v1.z = 0;

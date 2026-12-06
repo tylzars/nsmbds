@@ -64,7 +64,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
         }
         func_ov000_020a08c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         u32 v2 = mUnk_1d0.func_ov000_020a917c();
         if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
             s32 v3 = mUnk_cc.x;
@@ -207,7 +207,7 @@ s32 IYukidama::TryInitOnCreate() {
 
 BOOL IYukidama::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -241,28 +241,28 @@ s32 IYukidama::ReactToHazard() {
 
 void IYukidama::ReactToEnemyContact() {
     UnkStruct_02039208 v1;
-    v1 = func_02045bdc(&mUnk_5c, &mUnk_8c);
+    v1 = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     if (mScale.x < 0xc00) {
         func_02022220(v1);
     } else {
         func_02022244(v1);
     }
-    func_ov000_02099884(1);
+    RequestEndAndAdjustEntry(1);
     StartSoundId(0xb6, &v1);
 }
 
 BOOL IYukidama::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
-    func_ov000_0209c85c();
+    AdvancePositionByAngle();
     func_ov000_0209c820(-0x300);
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 
 BOOL IYukidama::AdvanceSoundStartedFlightState() {
     func_ov000_020a0a70();
     func_ov000_020a08a4();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 

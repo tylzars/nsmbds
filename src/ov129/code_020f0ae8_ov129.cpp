@@ -290,8 +290,8 @@ void UnkStruct_020f0ae8::ReflectOffOtherFlyingShots(s32 shotIndex) {
         if (mShots[i].mIsActive && mShots[i].mState == 2 && i != shotIndex) {
             s32 verticalDifference = mShots[i].mPosY - mShots[shotIndex].mPosY;
             s32 horizontalDifference = mShots[i].mPosX - mShots[shotIndex].mPosX;
-            s32 distanceFixed = func_02046030((s64) horizontalDifference * horizontalDifference +
-                                              (s64) verticalDifference * verticalDifference);
+            s32 distanceFixed = ComputeSquareRoot((s64) horizontalDifference * horizontalDifference +
+                                                  (s64) verticalDifference * verticalDifference);
             s32 contactDistance = (0x8000 / mShots[i].mScale + 0x8000 / mShots[shotIndex].mScale) << 1;
             if ((distanceFixed >> 12) < contactDistance) {
                 AddContactSparks(shotIndex, i);
@@ -316,11 +316,11 @@ void UnkStruct_020f0ae8::ReflectOffOtherFlyingShots(s32 shotIndex) {
                 s32 v20 = (s32) (((s64) v12 * v8 + 0x800) >> 12) - (s32) (((s64) v13 * v11 + 0x800) >> 12);
                 s32 v21 = (s32) (((s64) v13 * v8 + 0x800) >> 12) + (s32) (((s64) v12 * v11 + 0x800) >> 12);
                 mShots[shotIndex].mAimAngle = func_02043b6c(v19, v18);
-                mShots[shotIndex].mSpeed = func_02046030((s64) v18 * v18 + (s64) v19 * v19);
+                mShots[shotIndex].mSpeed = ComputeSquareRoot((s64) v18 * v18 + (s64) v19 * v19);
                 mShots[shotIndex].mPosX = mShots[i].mPosX - (s32) (((s64) v12 * (contactDistance << 12) + 0x800) >> 12);
                 mShots[shotIndex].mPosY = mShots[i].mPosY - (s32) (((s64) v13 * (contactDistance << 12) + 0x800) >> 12);
                 mShots[i].mAimAngle = func_02043b6c(v21, v20);
-                mShots[i].mSpeed = func_02046030((s64) v20 * v20 + (s64) v21 * v21);
+                mShots[i].mSpeed = ComputeSquareRoot((s64) v20 * v20 + (s64) v21 * v21);
                 if (mShots[i].mWasReflected == 0) {
                     mShots[i].mWasReflected++;
                 }
@@ -431,7 +431,7 @@ void UnkStruct_020f0ae8::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         } else {
             toFixedRow = -96 - (mShots[shotIndex].mPosY >> 12);
         }
-        s32 distance = func_02046030(toFixedColumn * toFixedColumn + toFixedRow * toFixedRow);
+        s32 distance = ComputeSquareRoot(toFixedColumn * toFixedColumn + toFixedRow * toFixedRow);
         s32 previousDistance = mShots[shotIndex].mDragDistance;
         mShots[shotIndex].mDragDistance = distance;
         if (distance > previousDistance) {
@@ -452,10 +452,10 @@ void UnkStruct_020f0ae8::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             c = -96 - (mShots[shotIndex].mPosY >> 12);
         }
         s64 e = (s64) d * d + (s64) c * c;
-        s32 launchDistance = func_02046030(e);
+        s32 launchDistance = ComputeSquareRoot(e);
         if (launchDistance >= 28) {
             mShots[shotIndex].mAimAngle = func_02043b6c(c, d);
-            mShots[shotIndex].mSpeed = func_02046030(e) << 8;
+            mShots[shotIndex].mSpeed = ComputeSquareRoot(e) << 8;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 2;
@@ -1066,7 +1066,7 @@ void UnkStruct_020f0ae8::StartFlyerWhenBelowLimit() {
             mFlyers[i].mUnk_18 = 0;
             mFlyerTimer = 32;
             u8 bonusIndex = 255;
-            s32 randomValue = (func_0200e6f4() >> 16 & 0x7fff) * 10 >> 15;
+            s32 randomValue = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 10 >> 15;
             if (randomValue == 1 || randomValue == 8) {
                 bonusIndex = AddBonus(i);
             }
@@ -1120,7 +1120,8 @@ void UnkStruct_020f0ae8::RemoveFlyerAndAddBurstIfShotNear(s32 flyerIndex) {
         }
         s32 horizontalDifference = mFlyers[flyerIndex].mPosX - mShots[i].mPosX >> 12;
         s32 verticalDifference = mFlyers[flyerIndex].mPosY - mShots[i].mPosY >> 12;
-        if (func_02046030(horizontalDifference * horizontalDifference + verticalDifference * verticalDifference) > 24) {
+        if (ComputeSquareRoot(horizontalDifference * horizontalDifference + verticalDifference * verticalDifference) >
+            24) {
             continue;
         }
         s32 sentAwayCount = mShots[i].mSentAwayCount;
@@ -1152,11 +1153,11 @@ void UnkStruct_020f0ae8::RemoveFlyerAndAddBurstIfShotNear(s32 flyerIndex) {
 }
 
 void UnkStruct_020f0ae8::EnterRandomPatternState(s32 flyerIndex) {
-    u32 randomValue = func_0200e6f4();
+    u32 randomValue = AdvanceRandomAndSetCaller();
     u8 bonusIndex = mFlyers[flyerIndex].mBonusIndex;
     s32 pattern = ((randomValue >> 16 & 0x7fff) * 3 >> 15) + 1;
     if (bonusIndex != 255 && pattern == 1) {
-        pattern = ((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) + 2;
+        pattern = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) + 2;
     }
     mFlyers[flyerIndex].mState = pattern;
 }
@@ -1166,7 +1167,7 @@ void UnkStruct_020f0ae8::AdvanceSweep(s32 flyerIndex) {
 }
 
 void UnkStruct_020f0ae8::StartSweep(u8 flyerIndex) {
-    u32 sideFlag = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+    u32 sideFlag = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     mFlyers[flyerIndex].mDirection = sideFlag;
     if (sideFlag) {
         mFlyers[flyerIndex].mIsShown = 1;
@@ -1177,8 +1178,8 @@ void UnkStruct_020f0ae8::StartSweep(u8 flyerIndex) {
         mFlyers[flyerIndex].mPosX = 0x110000;
         mFlyers[flyerIndex].mVelocityX = -1024;
     }
-    mFlyers[flyerIndex].mPosY = gSweepRowPosYs[(func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15] << 12;
-    mFlyers[flyerIndex].mRepeatsRemaining = ((func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15) + 2;
+    mFlyers[flyerIndex].mPosY = gSweepRowPosYs[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15] << 12;
+    mFlyers[flyerIndex].mRepeatsRemaining = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15) + 2;
     mFlyers[flyerIndex].mStep = 1;
     u8 markerIndex = AddFlyerMarker(flyerIndex);
     if (markerIndex != 255) {
@@ -1215,7 +1216,7 @@ void UnkStruct_020f0ae8::AdvanceSweepMove(s32 flyerIndex) {
             *fixedPosPtr = 0xf0000;
             *velocityPtr = 0;
             *directionPtr ^= 1;
-            mFlyers[flyerIndex].mTimer = ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
+            mFlyers[flyerIndex].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
             mFlyers[flyerIndex].mStep = 2;
             return;
         }
@@ -1236,7 +1237,7 @@ void UnkStruct_020f0ae8::AdvanceSweepMove(s32 flyerIndex) {
         *fixedPosPtr = 0x10000;
         *velocityPtr = 0;
         *directionPtr ^= 1;
-        mFlyers[flyerIndex].mTimer = ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
+        mFlyers[flyerIndex].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
         mFlyers[flyerIndex].mStep = 2;
         return;
     }
@@ -1288,7 +1289,7 @@ void UnkStruct_020f0ae8::AdvanceOrbit(s32 flyerIndex) {
 }
 
 void UnkStruct_020f0ae8::StartOrbit(u8 flyerIndex) {
-    u32 sideFlag = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+    u32 sideFlag = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     s32 angleStepMagnitude = 192;
     if (mSecondsRemaining >= 30) {
         angleStepMagnitude = 128;
@@ -1308,13 +1309,13 @@ void UnkStruct_020f0ae8::StartOrbit(u8 flyerIndex) {
         mFlyers[flyerIndex].mAngle = 0;
         mFlyers[flyerIndex].mAngleStep = angleStepMagnitude;
     }
-    if ((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) {
+    if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) {
         mFlyers[flyerIndex].mCenterPosY = 0x40000;
     } else {
         mFlyers[flyerIndex].mCenterPosY = -0x60000;
     }
     mFlyers[flyerIndex].mAmplitude = 0x90000;
-    mFlyers[flyerIndex].mRepeatsRemaining = ((func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15) + 1;
+    mFlyers[flyerIndex].mRepeatsRemaining = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) + 1;
     mFlyers[flyerIndex].mStep = 1;
     mFlyers[flyerIndex].mIsShown = 1;
     u8 markerIndex = AddFlyerMarker(flyerIndex);
@@ -1388,7 +1389,7 @@ void UnkStruct_020f0ae8::AdvanceWave(s32 flyerIndex) {
 }
 
 void UnkStruct_020f0ae8::StartWave(u8 flyerIndex) {
-    u32 sideFlag = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+    u32 sideFlag = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     mFlyers[flyerIndex].mDirection = sideFlag;
     if (sideFlag) {
         mFlyers[flyerIndex].mPosX = -0x10000;
@@ -1405,7 +1406,7 @@ void UnkStruct_020f0ae8::StartWave(u8 flyerIndex) {
     }
     mFlyers[flyerIndex].mIsShown = 1;
     mFlyers[flyerIndex].mStep = 1;
-    mFlyers[flyerIndex].mAngle = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mFlyers[flyerIndex].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
     if (mSecondsRemaining >= 30) {
         mFlyers[flyerIndex].mAngleStep = 128;
     } else {
@@ -2033,19 +2034,19 @@ void UnkStruct_020f0ae8::AddBonusPuff(s32 bonusIndex) {
             mBonusPuffs[i].mImageShownFrames = 0;
             mBonusPuffs[i].mPosX = mBonuses[bonusIndex].mPosX;
             mBonusPuffs[i].mPosY = mBonuses[bonusIndex].mPosY;
-            if (((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) != 0) {
+            if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) != 0) {
                 mBonusPuffs[i].mUnk_08 = 1024;
-                mBonusPuffs[i].mPosX += ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 11;
+                mBonusPuffs[i].mPosX += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 11;
             } else {
                 mBonusPuffs[i].mUnk_08 = -1024;
-                mBonusPuffs[i].mPosX -= ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 11;
+                mBonusPuffs[i].mPosX -= ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 11;
             }
-            if (((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) != 0) {
-                mBonusPuffs[i].mPosY -= ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) << 11;
+            if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) != 0) {
+                mBonusPuffs[i].mPosY -= ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) << 11;
             } else {
-                mBonusPuffs[i].mPosY += ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) << 11;
+                mBonusPuffs[i].mPosY += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) << 11;
             }
-            if (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
+            if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
                 mBonusPuffs[i].mUnk_11 = 1;
             } else {
                 mBonusPuffs[i].mUnk_11 = 0;

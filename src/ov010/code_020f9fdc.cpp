@@ -47,7 +47,7 @@ s32 Path::ComputeLength() {
             point++;
             segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
             segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
-            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->func_02045e10();
+            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->ComputeLength();
         }
     }
     return totalLength;
@@ -66,7 +66,7 @@ s32 Path::ComputeLengthToPoint(s32 pointIndex) {
             point++;
             segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
             segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
-            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->func_02045e10();
+            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->ComputeLength();
         }
     }
     return totalLength;
@@ -83,7 +83,7 @@ s32 Path::ComputeSegmentLength(s32 pointIndex) {
         startPoint.mUnk_08 = point->mY;
         segmentVector.mUnk_04 = (point[1].mX - startPoint.mUnk_04) << 12;
         segmentVector.mUnk_08 = (point[1].mY - startPoint.mUnk_08) << 12;
-        length += segmentVector.func_02045e10();
+        length += segmentVector.ComputeLength();
     }
     return length;
 }
@@ -107,7 +107,7 @@ s32 Path::GetNearestPointIndex(UnkStruct_02039208 *position) {
             for (i = 0; i < pointCount; i++, point++) {
                 offset.mUnk_04 = (point->mX << 12) - localPosition.mUnk_04;
                 offset.mUnk_08 = (point->mY << 12) - localPosition.mUnk_08;
-                s32 length = offset.func_02045e10();
+                s32 length = offset.ComputeLength();
                 if (length < nearestLength) {
                     nearestIndex = i;
                     nearestLength = length;

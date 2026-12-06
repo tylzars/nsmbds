@@ -56,7 +56,7 @@ void UnkStruct_0216cef8::AdvanceCurrentFuncOrDefault() {
 
 BOOL UnkStruct_0216cef8::func_ov054_02154208() {
     if ((mUnk_4a4.mUnk_64 & 0x400000) != 0) {
-        func_02020354(func_020205ec()->mUnk_11e);
+        func_02020354(GetCurrentSlotObject()->mUnk_11e);
         data_ov000_020ca2d4[mUnk_51c] = data_ov000_020ca2d4[mUnk_51c] + 1;
         UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y + 0x8000, 0x200000);
         CreateEmitterAt(0xea, &v1);
@@ -77,7 +77,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154208() {
 
 void UnkStruct_0216cef8::func_ov054_0215410c() {
     UnkStruct_02039208 v1(0, 0, 0);
-    UnkStruct_021284e8 *v2 = func_02020608(0);
+    UnkStruct_021284e8 *v2 = GetObjectBySlot(0);
     UnkStruct_02039208 *v6 = &v2->mUnk_5c;
     UnkStruct_02039208 v3 = *v6;
     v1.x = v3.x & data_02085aa4;
@@ -148,7 +148,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_524 == 0) {
             func_ov000_020a08a4();
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             if (mUnk_cc.y <= -0x1800) {
                 mUnk_526 = 8;
                 mUnk_524 = 1;
@@ -161,7 +161,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
                 if (mUnk_52a == 8) {
                     mUnk_524 = 2;
                 } else {
-                    this->func_0204d08c();
+                    this->RequestEnd();
                 }
             }
         }
@@ -182,7 +182,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
                     mUnk_532 = 0;
                     mUnk_533 = mUnk_533 + 1;
                     if (mUnk_533 >= 4) {
-                        this->func_0204d08c();
+                        this->RequestEnd();
                     }
                 }
             }
@@ -242,7 +242,7 @@ s32 UnkStruct_0216cef8::Release() {
 BOOL UnkStruct_0216cef8::AdvanceNormalState() {
     mUnk_4a4.func_ov000_020ab350();
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_528 != 0) {
         mUnk_4a4.func_ov000_020ab2cc();
     }

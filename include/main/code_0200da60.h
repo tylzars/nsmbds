@@ -46,8 +46,8 @@ void func_0200e50c(void);
 void func_0200e564(void);
 void func_0200e61c(void);
 BOOL func_0200e660(s32 a);
-s32 func_0200e6a4(void);
-u32 func_0200e6f4(void);
+s32 AdvanceRandomAndSetCallerShifted(void);
+u32 AdvanceRandomAndSetCaller(void);
 
 extern u8 data_0203ab70;
 extern u8 data_0203ab6c;

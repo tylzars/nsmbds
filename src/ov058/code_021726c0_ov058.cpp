@@ -51,13 +51,13 @@ BOOL Togepuku::func_ov058_02172dd8() {
         func_ov000_020a08c4();
         UnkStruct_02039208 *v6 = &data_ov000_020caed8[v2];
         mUnk_5c.x += v6->x;
-        if (mUnk_5c.y + 0x10000 < data_ov000_020cae0c[data_02085a7c]) {
+        if (mUnk_5c.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
             mUnk_cc.y += 0x200;
             if (mUnk_cc.y > 0x400) {
                 mUnk_cc.y = 0x400;
             }
         } else {
-            mUnk_5c.y = data_ov000_020cae0c[data_02085a7c] - 0x10000;
+            mUnk_5c.y = data_ov000_020cae0c[gCurrentSlot] - 0x10000;
             mUnk_cc.y = 0;
             mUnk_4b5 = 0;
             mUnk_c4 = 0x100;
@@ -116,7 +116,7 @@ BOOL Togepuku::func_ov058_02172c9c() {
         func_ov000_020a085c();
         UnkStruct_02039208 *v4 = &data_ov000_020caed8[v3];
         mUnk_5c.x += v4->x;
-        if (mUnk_5c.y + 0x10000 > data_ov000_020cae0c[data_02085a7c]) {
+        if (mUnk_5c.y + 0x10000 > data_ov000_020cae0c[gCurrentSlot]) {
             SetCurrentFunc(&Togepuku::func_ov058_02172b4c);
             return TRUE;
         }
@@ -147,7 +147,7 @@ BOOL Togepuku::func_ov058_02172b4c() {
         func_ov000_020a0a70();
         func_ov000_020a085c();
         func_020433f8(&mUnk_9c.mUnk_04, func_02043b6c(-mUnk_cc.y, mUnk_cc.x * data_ov000_020c4ec4[mUnk_2bd]), 0x200);
-        if (mUnk_cc.y < 0 && mUnk_5c.y + 0x10000 < data_ov000_020cae0c[data_02085a7c]) {
+        if (mUnk_cc.y < 0 && mUnk_5c.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
             mUnk_cc.y = -0x1800;
             mUnk_4b5 = 1;
             SetCurrentFunc(&Togepuku::func_ov058_02172dd8);
@@ -194,8 +194,8 @@ s32 Togepuku::TryInitOnCreate() {
 }
 
 void Togepuku::func_ov058_02172908() {
-    s32 v2 = data_ov000_020cae0c[data_02085a7c];
-    s32 v1 = data_ov000_020cadac[data_02085a7c];
+    s32 v2 = data_ov000_020cae0c[gCurrentSlot];
+    s32 v1 = data_ov000_020cadac[gCurrentSlot];
     if ((mUnk_6c.y <= v1 && v2 < mUnk_5c.y) || (mUnk_5c.y < v2 && v1 <= mUnk_6c.y)) {
         func_ov054_021646e0(mUnk_5c.x, 2);
         UnkStruct_02039208 v3;
@@ -212,9 +212,9 @@ BOOL Togepuku::AdvanceNormalState() {
     AdvanceCurrentFunc();
     func_ov058_02172908();
     if (mUnk_2ca != 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     } else {
-        func_ov000_0209adb0(2);
+        RequestEndIfOutOfBounds(2);
     }
     return TRUE;
 }

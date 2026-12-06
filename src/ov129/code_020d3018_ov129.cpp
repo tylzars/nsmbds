@@ -219,19 +219,19 @@ void UnkStruct_020d3018::AddBall() {
         mBalls[i].mIsAlternateImage = side;
         mBalls[i].mHasMissed = side;
         mBalls[i].mUnk_2a = side;
-        if (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
+        if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
             side = 1;
         }
-        func_0200e6f4();
+        AdvanceRandomAndSetCaller();
         mBalls[i].mSide = side;
         if (side == 0) {
             mBalls[i].mPosX = gEdgePointPosX[1] << 12;
             mBalls[i].mPosY = gEdgePointPosY[1] << 12;
-            mBalls[i].mAngle = gBallStartAngles[1] + (((func_0200e6f4() >> 16 & 0x7fff) * 5 >> 15) << 11);
+            mBalls[i].mAngle = gBallStartAngles[1] + (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15) << 11);
         } else {
             mBalls[i].mPosX = gEdgePointPosX[3] << 12;
             mBalls[i].mPosY = (gEdgePointPosY[3] - 224) << 12;
-            mBalls[i].mAngle = gBallStartAngles[3] + (((func_0200e6f4() >> 16 & 0x7fff) * 5 >> 15) << 11);
+            mBalls[i].mAngle = gBallStartAngles[3] + (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15) << 11);
         }
         mBalls[i].mUsesSecondImageSet = 1;
         StartShadow(i);
@@ -853,7 +853,7 @@ void UnkStruct_020d3018::AdvanceDragUntilRelease(s32 paddleIndex) {
     mPaddles[paddleIndex].mGrabOffsetY = line << 12;
     column = mPaddles[paddleIndex].mLastPosX - mPaddles[paddleIndex].mPosX;
     line = mPaddles[paddleIndex].mLastPosY - mPaddles[paddleIndex].mPosY;
-    if (func_02046030((s64) column * column + (s64) line * line) >> 12 < 8) {
+    if (ComputeSquareRoot((s64) column * column + (s64) line * line) >> 12 < 8) {
         return;
     }
     mPaddles[paddleIndex].mLastPosX = mPaddles[paddleIndex].mPosX;
@@ -1093,8 +1093,8 @@ void UnkStruct_020d3018::AdvancePaletteCycle() {
 
 void UnkStruct_020d3018::ResetTileCycles() {
     for (s32 i = 0; i < 4; i++) {
-        mTileCycles[i].mTimer =
-            ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) + (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) << 3) + 16;
+        mTileCycles[i].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) +
+                                (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) << 3) + 16;
         mTileCycles[i].mImageIndex = 0;
         mTileCycles[i].mImageShownFrames = 0;
         UploadTileCycleImage(i, 4);
@@ -1113,8 +1113,8 @@ void UnkStruct_020d3018::AdvanceTileCycles() {
                 mTileCycles[i].mImageIndex++;
                 if (mTileCycles[i].mImageIndex >= 5) {
                     mTileCycles[i].mImageIndex = 0;
-                    mTileCycles[i].mTimer = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) +
-                                            (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) << 3) + 16;
+                    mTileCycles[i].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) +
+                                            (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) << 3) + 16;
                 }
             }
         }

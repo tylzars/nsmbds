@@ -41,7 +41,7 @@ s32 UnkStruct_0201325c::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_0201325c::TryPassExecuteGate() {
-    if (mUnk_0f != 0 || (mUnk_13 & 2)) {
+    if (mEndRequested != 0 || (mUnk_13 & 2)) {
         return 0;
     }
     return 1;
@@ -54,7 +54,7 @@ s32 UnkStruct_0201325c::DrawObject() {
 }
 
 s32 UnkStruct_0201325c::TryPassDrawGate() {
-    if (mUnk_0f != 0 || (mUnk_13 & 8)) {
+    if (mEndRequested != 0 || (mUnk_13 & 8)) {
         return 0;
     }
     return 1;
@@ -97,9 +97,9 @@ s32 UnkStruct_0201325c::func_01ffd290() {
     u32 changedA;
     u32 changedB;
     u8 i;
-    switch (mUnk_0f) {
+    switch (mEndRequested) {
         default:
-            mUnk_0f = 0;
+            mEndRequested = 0;
             if (func_01ffd290_inline(mUnk_0e)) {
                 func_02043920(&data_0208fb18, &mUnk_14.mUnk_14);
                 func_02043920(&data_0208fb38, &mUnk_14.mUnk_24);
@@ -111,7 +111,7 @@ s32 UnkStruct_0201325c::func_01ffd290() {
             node = (Unk0204d2acN *) mUnk_14.mUnk_04;
             if (node != 0) {
                 do {
-                    node->mUnk_10->func_0204d08c();
+                    node->mUnk_10->RequestEnd();
                     node = (Unk0204d2acN *) node->mUnk_0c;
                 } while (node != 0);
             }

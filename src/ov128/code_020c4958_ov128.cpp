@@ -281,9 +281,9 @@ s32 UnkStruct_020c8224::AdvanceOnExecute() {
                     if (mParticles[f].mIsActive != 0) {
                         mParticles[f].mPos.mUnk_04 += mParticles[f].mVelocity.mUnk_04;
                         mParticles[f].mPos.mUnk_08 += mParticles[f].mVelocity.mUnk_08;
-                        s32 g = (s64) (mParticles[f].mVelocity.func_02045e10() * 7 / 8);
-                        if (mParticles[f].mVelocity.func_02045cd0()) {
-                            mParticles[f].mVelocity.func_02045f14(g);
+                        s32 g = (s64) (mParticles[f].mVelocity.ComputeLength() * 7 / 8);
+                        if (mParticles[f].mVelocity.TryNormalize()) {
+                            mParticles[f].mVelocity.MultiplyInPlace(g);
                         }
                         mParticles[f].mAgeFrames++;
                         if (mParticles[f].mAgeFrames >= 16) {

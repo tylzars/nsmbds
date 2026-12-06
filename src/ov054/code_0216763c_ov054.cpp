@@ -46,7 +46,7 @@ BOOL UnkStruct_021706ac::func_ov054_02167900() {
         mUnk_478 = 11;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         u16 v2 = mUnk_478;
         if (v2 != 0) {
             if (v2 == 1) {
@@ -110,7 +110,7 @@ BOOL UnkStruct_021706ac::AdvanceNormalState() {
     mUnk_3f8.func_ov000_020ab2cc();
     mUnk_47c[0] = -1;
     mUnk_47c[1] = -1;
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 

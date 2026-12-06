@@ -71,7 +71,7 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
         u16 j;
         for (j = 0; j < mUnk_400; j++) {
             if (v4 != 0) {
-                data_ov000_020cad40->func_ov000_020af30c(v7, v3, v6, 0);
+                data_ov000_020cad40->WriteTileValueFromTable(v7, v3, v6, 0);
                 if (b == 0) {
                     if (a == 0) {
                         if (mUnk_40c != 2) {
@@ -129,7 +129,7 @@ BOOL UnkStruct_0216d3c8::func_ov054_02156890() {
                 }
                 mUnk_3f8 = v2;
                 if (mUnk_410 != 0) {
-                    this->func_0204d08c();
+                    this->RequestEnd();
                 }
             }
         } else {
@@ -143,7 +143,7 @@ BOOL UnkStruct_0216d3c8::func_ov054_02156890() {
                 }
                 mUnk_3f8 = v2;
                 if (mUnk_410 != 0) {
-                    this->func_0204d08c();
+                    this->RequestEnd();
                 }
             }
         }
@@ -186,7 +186,7 @@ s32 UnkStruct_0216d3c8::TryInitOnCreate() {
 BOOL UnkStruct_0216d3c8::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mUnk_418 == 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return 1;
 }

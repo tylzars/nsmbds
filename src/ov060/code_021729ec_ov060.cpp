@@ -248,7 +248,7 @@ s32 UnkStruct_021734f4::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_021734f4::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     MIi_CpuClear32(0x10000, mUnk_1d38, mUnk_1e5c);
@@ -278,7 +278,7 @@ BOOL UnkStruct_021734f4::IsOutsideView() {
     if (mUnk_340 == 5) {
         return FALSE;
     }
-    return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &mUnk_3f4.mUnk_18, data_02085a7c) != 0;
+    return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &mUnk_3f4.mUnk_18, gCurrentSlot) != 0;
 }
 
 const s32 data_ov060_0217348c[2] = {0xb000, 0xb000};

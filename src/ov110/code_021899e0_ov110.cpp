@@ -69,11 +69,11 @@ void WAwa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b
     UnkStruct_02039208 v4 = *v13;
     UnkStruct_02039208 *v12 = &v1->mUnk_8c;
     UnkStruct_02039208 v5 = *v12;
-    UnkStruct_02039208 v6 = ((Unk02045bdcFn) func_02045b90)(((Unk02045bdcFn) func_02045bdc)(v2, v5),
-                                                            ((Unk02045bdcFn) func_02045bdc)(v3, v4));
+    UnkStruct_02039208 v6 = ((Unk02045bdcFn) ComputeVectorDifference)(((Unk02045bdcFn) ComputeVectorSum)(v2, v5),
+                                                                      ((Unk02045bdcFn) ComputeVectorSum)(v3, v4));
     v6.z = 0;
     v6 = func_ov000_02098814(v6);
-    v6.func_02045abc(0x1700);
+    v6.MultiplyInPlace(0x1700);
     s32 v9 = b->mUnk_11e;
     mUnk_4d3[v9] = v9;
     mUnk_4ca[v9] = 4;
@@ -106,7 +106,7 @@ void WAwa::func_ov110_0218a2ec(s32 a) {
         v2[a] = v2[a] - 1;
     }
     if (mUnk_4ca[a] != 0) {
-        UnkStruct_021284e8 *v1 = func_02020608(mUnk_4d3[a]);
+        UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_4d3[a]);
         v1->mUnk_b4 = mUnk_4a4[a].mUnk_04;
         v1->mUnk_cc.y = mUnk_4a4[a].mUnk_08;
         mUnk_4ce[a] = a;
@@ -189,7 +189,7 @@ BOOL WAwa::func_ov110_02189f90() {
         mUnk_4d3[1] = -1;
         mUnk_4ca[0] = 0;
         mUnk_4ca[1] = 0;
-        mUnk_4d2 = ((func_0200e6f4() & 0x7fff) << 2) >> 15;
+        mUnk_4d2 = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
         if (mUnk_4d2 == 1) {
             mScale.y = 0x1100;
             mScale.x = 0xf80;
@@ -213,11 +213,11 @@ BOOL WAwa::func_ov110_02189f90() {
                 func_ov110_0218a148(1);
                 if (mTimer >= 16) {
                     if (mUnk_4ce[0] >= 0) {
-                        UnkStruct_021284e8 *v2 = func_02020608(0);
+                        UnkStruct_021284e8 *v2 = GetObjectBySlot(0);
                         v2->mUnk_77c |= 0x80;
                     }
                     if (mUnk_4ce[1] >= 0) {
-                        UnkStruct_021284e8 *v3 = func_02020608(1);
+                        UnkStruct_021284e8 *v3 = GetObjectBySlot(1);
                         v3->mUnk_77c |= 0x80;
                     }
                 }
@@ -333,7 +333,7 @@ s32 WAwa::TryInitOnCreate() {
 
 BOOL WAwa::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

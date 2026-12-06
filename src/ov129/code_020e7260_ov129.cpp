@@ -431,18 +431,18 @@ void UnkStruct_020e7260::RefreshPatternIndex() {
     s32 patternIndex = mUnk_64;
     if (data_ov130_02139600 == 0) {
         if (patternIndex >= 7) {
-            patternIndex = ((func_0200e6f4() >> 16 & 0x7fff) * 7) >> 15;
+            patternIndex = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7) >> 15;
             if (patternIndex == mPrevPatternIndex) {
-                patternIndex += (((func_0200e6f4() >> 16 & 0x7fff) * 6) >> 15) + 1;
+                patternIndex += (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 6) >> 15) + 1;
                 if (patternIndex >= 7) {
                     patternIndex -= 7;
                 }
             }
         }
     } else if (patternIndex >= 10) {
-        patternIndex = ((func_0200e6f4() >> 16 & 0x7fff) * 10) >> 15;
+        patternIndex = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 10) >> 15;
         if (patternIndex == mPrevPatternIndex) {
-            patternIndex += (((func_0200e6f4() >> 16 & 0x7fff) * 9) >> 15) + 1;
+            patternIndex += (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9) >> 15) + 1;
             if (patternIndex >= 10) {
                 patternIndex -= 10;
             }
@@ -459,7 +459,7 @@ void UnkStruct_020e7260::RefreshTargetKindAndTiles() {
     } else if (mSecondsRemaining >= 10) {
         tableOffset = 10;
     }
-    mTargetKind = gMultiTargetKindTable[tableOffset + (((func_0200e6f4() >> 16 & 0x7fff) * 10) >> 15)];
+    mTargetKind = gMultiTargetKindTable[tableOffset + (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 10) >> 15)];
     u16 patternIndex = mPatternIndex;
     s32 excludesKindThree = 0;
     if (level == 1) {
@@ -472,7 +472,7 @@ void UnkStruct_020e7260::RefreshTargetKindAndTiles() {
         }
     }
     if (excludesKindThree != 0 && mTargetKind == 3) {
-        mTargetKind = ((func_0200e6f4() >> 16 & 0x7fff) * 3) >> 15;
+        mTargetKind = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3) >> 15;
     }
     for (s32 i = 0; i < 8; i++) {
         u16 *destTile = (u16 *) ((u8 *) G2_GetBG3ScrPtr() + 472) + i * 32;
@@ -512,9 +512,9 @@ void UnkStruct_020e7260::PlaceNextPiece() {
     do {
         pieceIndex = mTargetNumberOrPlacedCount;
         pieceCount = gMultiPatternPieceCountsByLevel[level][patternIndex];
-        mKind[pieceIndex] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+        mKind[pieceIndex] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         if (mTargetKind == mKind[pieceIndex]) {
-            s32 kindOffset = ((func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15) + 1;
+            s32 kindOffset = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15) + 1;
             mKind[pieceIndex] += kindOffset;
             mKind[pieceIndex] &= 3;
         }
@@ -522,14 +522,14 @@ void UnkStruct_020e7260::PlaceNextPiece() {
         s32 cellRow;
         if (pieceIndex == 0) {
             do {
-                cellColumn = (func_0200e6f4() >> 16 & 0x7fff) * 13 >> 15;
-                cellRow = (func_0200e6f4() >> 16 & 0x7fff) * 9 >> 15;
+                cellColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 13 >> 15;
+                cellRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9 >> 15;
             } while (cellColumn >= 6 && cellColumn <= 10 && cellRow >= 4 && cellRow <= 8);
             s32 jitterHorizontal;
             s32 jitterVertical;
             jitterHorizontal = jitterVertical = -2;
-            jitterHorizontal += (func_0200e6f4() >> 16 & 0x7fff) * 5 >> 15;
-            jitterVertical += (func_0200e6f4() >> 16 & 0x7fff) * 5 >> 15;
+            jitterHorizontal += (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15;
+            jitterVertical += (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15;
             if (gMultiTargetFirstFlagsByLevel[level][patternIndex] != 0) {
                 mPosX[0] = (jitterHorizontal + 8 + cellColumn * 20) << 12;
                 mPosY[0] = (jitterVertical + 16 + cellRow * 20) << 12;
@@ -560,14 +560,14 @@ void UnkStruct_020e7260::PlaceNextPiece() {
                     }
                 }
             } else {
-                cellColumn = (func_0200e6f4() >> 16 & 0x7fff) * 13 >> 15;
-                cellRow = (func_0200e6f4() >> 16 & 0x7fff) * 9 >> 15;
+                cellColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 13 >> 15;
+                cellRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9 >> 15;
             }
             if (mIsCellTaken[cellColumn][cellRow] == 0) {
                 s32 scanJitterHorizontal = -2;
                 s32 scanJitterVertical = -2;
-                scanJitterHorizontal += (func_0200e6f4() >> 16 & 0x7fff) * 5 >> 15;
-                scanJitterVertical += (func_0200e6f4() >> 16 & 0x7fff) * 5 >> 15;
+                scanJitterHorizontal += (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15;
+                scanJitterVertical += (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15;
                 mPosX[pieceIndex] = (scanJitterHorizontal + 8 + cellColumn * 20) << 12;
                 mPosY[pieceIndex] = (scanJitterVertical + 16 + cellRow * 20) << 12;
                 mIsCellTaken[cellColumn][cellRow] = 1;
@@ -597,18 +597,18 @@ void UnkStruct_020e7260::PlaceNextPiece() {
     } else {
         mTargetNumberOrPlacedCount = pieceCount;
     }
-    mKindAngles[0] = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 12;
-    mKindAngles[1] = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 12;
-    mKindAngles[2] = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 12;
-    mKindAngles[3] = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mKindAngles[0] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mKindAngles[1] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mKindAngles[2] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mKindAngles[3] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
 }
 
 void UnkStruct_020e7260::PlacePiecesInFixedLayout() {
     u32 level = data_ov130_02139600;
     if (gMultiLayoutStylesByLevel[level][mPatternIndex] == 1) {
         s32 i = 0;
-        u32 kindSeed = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
-        mTargetNumberOrPlacedCount = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+        u32 kindSeed = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
+        mTargetNumberOrPlacedCount = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         for (s32 j = 0; j < 2; j++) {
             for (s32 k = 0; k < 2; k++) {
                 mPosX[i] = (0x70 + k * 32) << 12;
@@ -624,16 +624,16 @@ void UnkStruct_020e7260::PlacePiecesInFixedLayout() {
         }
     } else if (gMultiLayoutStylesByLevel[level][mPatternIndex] == 2) {
         s32 i = 0;
-        mTargetNumberOrPlacedCount = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) + 1;
+        mTargetNumberOrPlacedCount = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) + 1;
         for (s32 j = 0; j < 4; j++) {
             for (s32 k = 0; k < 4; k++) {
                 mPosX[i] = (0x50 + k * 32) << 12;
                 mPosY[i] = (0x30 + j * 32) << 12;
                 mIsActive[i] = 1;
                 mPieceState[i] = 0;
-                mKind[i] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+                mKind[i] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
                 if (mTargetKind == mKind[i]) {
-                    mKind[i] += ((func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15 & 0xff) + 1;
+                    mKind[i] += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15 & 0xff) + 1;
                     mKind[i] &= 3;
                 }
                 if (i == mTargetNumberOrPlacedCount - 1) {
@@ -644,16 +644,16 @@ void UnkStruct_020e7260::PlacePiecesInFixedLayout() {
         }
     } else if (gMultiLayoutStylesByLevel[level][mPatternIndex] == 3) {
         s32 i = 0;
-        mTargetNumberOrPlacedCount = ((func_0200e6f4() >> 16 & 0x7fff) * 48 >> 15) + 1;
+        mTargetNumberOrPlacedCount = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 48 >> 15) + 1;
         for (s32 j = 0; j < 6; j++) {
             for (s32 k = 0; k < 8; k++) {
                 mPosX[i] = (0x10 + k * 32) << 12;
                 mPosY[i] = (0x10 + j * 32) << 12;
                 mIsActive[i] = 1;
                 mPieceState[i] = 0;
-                mKind[i] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+                mKind[i] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
                 if (mTargetKind == mKind[i]) {
-                    mKind[i] += ((func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15 & 0xff) + 1;
+                    mKind[i] += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15 & 0xff) + 1;
                     mKind[i] &= 3;
                 }
                 if (i == mTargetNumberOrPlacedCount - 1) {
@@ -664,16 +664,16 @@ void UnkStruct_020e7260::PlacePiecesInFixedLayout() {
         }
     } else {
         s32 i = 0;
-        mTargetNumberOrPlacedCount = ((func_0200e6f4() >> 16 & 0x7fff) * 25 >> 15) + 1;
+        mTargetNumberOrPlacedCount = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 25 >> 15) + 1;
         for (s32 j = 0; j < 5; j++) {
             for (s32 k = 0; k < 5; k++) {
                 mPosX[i] = (0x40 + k * 32) << 12;
                 mPosY[i] = (0x20 + j * 32) << 12;
                 mIsActive[i] = 1;
                 mPieceState[i] = 0;
-                mKind[i] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+                mKind[i] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
                 if (mTargetKind == mKind[i]) {
-                    mKind[i] += ((func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15 & 0xff) + 1;
+                    mKind[i] += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15 & 0xff) + 1;
                     mKind[i] &= 3;
                 }
                 if (i == mTargetNumberOrPlacedCount - 1) {
@@ -684,10 +684,10 @@ void UnkStruct_020e7260::PlacePiecesInFixedLayout() {
         }
     }
     for (s32 i = 0; i < 8; i++) {
-        mColumnDirections[i] = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+        mColumnDirections[i] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     }
     for (s32 i = 0; i < 6; i++) {
-        mRowDirections[i] = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+        mRowDirections[i] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     }
     mIsLayoutReady++;
 }
@@ -933,7 +933,7 @@ const s32 gMultiReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 
 void UnkStruct_020e7260::AdvanceMoveAtRandomAngle(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
-        mAngleOrStep[pieceIndex] = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 12;
+        mAngleOrStep[pieceIndex] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
         mIsStarted[pieceIndex]++;
         return;
     }
@@ -993,7 +993,7 @@ void UnkStruct_020e7260::AdvanceMoveSideToSide(s32 pieceIndex) {
 
 void UnkStruct_020e7260::AdvanceMoveAndReflect(s32 pieceIndex) {
     if (mIsStarted[pieceIndex] == 0) {
-        mAngleOrStep[pieceIndex] = ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 12;
+        mAngleOrStep[pieceIndex] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
         mIsStarted[pieceIndex]++;
         return;
     }
@@ -1438,7 +1438,7 @@ void UnkStruct_020e7260::RefreshCircleWindowEdges(s32 windowIndex) {
         firstLine = firstLineStored;
         diameter = radius * 2;
         if (firstLine <= line) {
-            squareRoot = func_02046030((s64) ((line - 96 + radius) * (diameter - (line - 96 + radius))));
+            squareRoot = ComputeSquareRoot((s64) ((line - 96 + radius) * (diameter - (line - 96 + radius))));
             halfWidth = squareRoot;
             leftEdge = (mCircleCenterX >> 12) - halfWidth;
             rightEdge = halfWidth + (mCircleCenterX >> 12);

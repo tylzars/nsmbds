@@ -5,7 +5,7 @@
 class UnkStruct_021284e8;
 
 extern u8 data_0208b320;
-extern s32 data_0208b348;
+extern s32 gSlotCount;
 extern s32 data_0208b340;
 extern u8 data_0208b328[4];
 extern s32 data_0208b34c;
@@ -19,7 +19,7 @@ extern s16 data_0208b334[2];
 extern s8 data_0208b324[4];
 extern s32 data_0208b394[2];
 extern s32 data_0208b354[2];
-extern UnkStruct_021284e8 *data_0208b35c[2];
+extern UnkStruct_021284e8 *gObjectBySlot[2];
 extern s32 data_0208b36c[2];
 extern s32 data_0208b374[2];
 extern u32 data_0208b37c[2];

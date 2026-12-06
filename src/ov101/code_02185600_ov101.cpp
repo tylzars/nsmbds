@@ -123,7 +123,7 @@ s32 UnkStruct_02185cd8::DrawObject() {
 
 BOOL UnkStruct_02185cd8::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     mUnk_55c.func_ov000_020ab2cc();
     return TRUE;
 }

@@ -119,8 +119,8 @@ void Gamaguchi::ReactToGroundPoundDive() {
     func_ov080_0217c32c_inline(this, 0x6d);
     mUnk_3e4 = 1;
     mUnk_120.func_ov000_020a4658();
-    UnkStruct_021284e8 *v3 = func_02020608(mUnk_11e);
-    UnkStruct_02039208 v4 = func_02045bdc(&mUnk_5c, &mUnk_8c);
+    UnkStruct_021284e8 *v3 = GetObjectBySlot(mUnk_11e);
+    UnkStruct_02039208 v4 = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     if (v3->mUnk_7b7 < 10) {
         v3->mUnk_7b7 = v3->mUnk_7b7 + 1;
     }
@@ -219,7 +219,7 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
         mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -255,7 +255,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         }
         s32 v3 = 0;
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = v3;
             if (mUnk_4d8 == 0) {
@@ -333,7 +333,7 @@ BOOL Gamaguchi::func_ov080_0217c450() {
         mUnk_4cc = 0;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -378,11 +378,11 @@ BOOL Gamaguchi::func_ov080_0217c32c() {
         mUnk_11d = 0;
         mUnk_4c6 = 0;
     } else if (v1 != -1) {
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
         func_ov080_0217c32c_inline(this, 0x6c);
         func_ov080_0217c32c_inline(this, 0x6d);
         UnkStruct_02039208 v4(mUnk_5c.x, mUnk_5c.y + 0x10000, 0);
-        func_ov000_0209e49c(&v4, 3, func_020205ec()->mUnk_11e, 0x30000000, 1, 0);
+        func_ov000_0209e49c(&v4, 3, GetCurrentSlotObject()->mUnk_11e, 0x30000000, 1, 0);
     }
     return TRUE;
 }
@@ -396,7 +396,7 @@ BOOL Gamaguchi::func_ov080_0217c2bc() {
     } else if (v1 != -1) {
         mUnk_4c6 = mUnk_4c6 + 1;
         if (mUnk_4c6 >= 5) {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
         } else {
             func_ov080_0217d0dc();
         }
@@ -459,7 +459,7 @@ BOOL Gamaguchi::AdvanceNormalState() {
         }
     }
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_3d2 != 0) {
         mUnk_3d2 = mUnk_3d2 - 1;
     }

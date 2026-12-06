@@ -61,8 +61,8 @@ void PartDropper::AdvanceHandlerAndFallingParts() {
 void PartDropper::DrawModelAndFallingParts() {
     s32 i;
     UnkStruct_02039208 lightDirection(0, 0, -0xff8);
-    lightDirection.func_02045808(0);
-    lightDirection.func_02045760(0x600);
+    lightDirection.RotateYZ(0);
+    lightDirection.RotateXZ(0x600);
     NNS_G3dGlbLightVector(0, lightDirection.x, lightDirection.y, lightDirection.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x2bff);
@@ -112,9 +112,9 @@ void PartDropper::StartDropPart() {
         }
         UnkStruct_02039208 startPos(0x2000, 0xa000, 0x1000);
         UnkStruct_02039208 startVelocity(0x600, 0xa00, 0xa00);
-        startVelocity.x = startVelocity.x + (func_0200e6a4() >> 2);
-        startVelocity.y = startVelocity.y + (func_0200e6a4() >> 2);
-        startVelocity.z = startVelocity.z + (func_0200e6a4() >> 2);
+        startVelocity.x = startVelocity.x + (AdvanceRandomAndSetCallerShifted() >> 2);
+        startVelocity.y = startVelocity.y + (AdvanceRandomAndSetCallerShifted() >> 2);
+        startVelocity.z = startVelocity.z + (AdvanceRandomAndSetCallerShifted() >> 2);
         mFallingParts[i].StartFall(startPos, startVelocity);
         break;
     }
@@ -165,7 +165,7 @@ void FallingPart::StartFall(UnkStruct_02039208 startPos, UnkStruct_02039208 star
     mUpAxis.x = upDirection.x;
     mUpAxis.y = upDirection.y;
     mUpAxis.z = upDirection.z;
-    mUpAxis.func_02045808((s16) func_0200e6f4());
+    mUpAxis.RotateYZ((s16) AdvanceRandomAndSetCaller());
     mRotation = data_ov130_021395d0;
     func_ov130_02137528(&mRotation, &upDirection, &mUpAxis);
     mIsActive = 1;
@@ -195,14 +195,14 @@ void FallingPart::AdvanceFallAndTumble() {
     func_ov127_0209f240_inline(&mVelocity, &mGravity);
     windStrength = data_02080304[(((u16) (mPos.y >> 1)) >> 4) * 2];
     UnkStruct_02039208 windVector(windStrength, 0, windStrength);
-    windVector.func_02045abc(0x400);
-    UnkStruct_02039208 velocityWithWind = func_02045bdc(&mVelocity, &windVector);
+    windVector.MultiplyInPlace(0x400);
+    UnkStruct_02039208 velocityWithWind = ComputeVectorSum(&mVelocity, &windVector);
     facingDot = func_ov127_0209f240_inlineC(&mUpAxis, &velocityWithWind);
-    UnkStruct_02039208 dragVector = mUpAxis.func_02045b24(facingDot);
-    dragVector.func_02045abc(0x300);
+    UnkStruct_02039208 dragVector = mUpAxis.ComputeMultiplied(facingDot);
+    dragVector.MultiplyInPlace(0x300);
     func_ov127_0209f240_inlineB(&mVelocity, &dragVector);
     UnkStruct_02039208 airflowVector(velocityWithWind.x, velocityWithWind.y, velocityWithWind.z);
-    if (airflowVector.func_020458b0()) {
+    if (airflowVector.TryNormalize()) {
         Unk021395d0 airflowRotation;
         Unk021395d0 stepRotation = data_ov130_021395d0;
         func_ov130_02137528(&airflowRotation, &mUpAxis, &airflowVector);

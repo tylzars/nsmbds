@@ -598,7 +598,7 @@ void UnkStruct_020f53e4::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
             mShots[shotIndex].mIsMovingRight = 0;
             mShots[shotIndex].mImageIndex = 1;
             mShots[shotIndex].mVelocityX = -0x1000;
-        } else if ((((func_0200e6f4() >> 16) & 0x7fff) * 2) >> 15) {
+        } else if ((((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 2) >> 15) {
             mShots[shotIndex].mIsMovingRight = 1;
             mShots[shotIndex].mImageIndex = 5;
             mShots[shotIndex].mVelocityX = 0x1000;
@@ -743,7 +743,7 @@ void UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         mShots[shotIndex].mGrabOffsetY = deltaRow << 12;
         deltaColumn = 128 - (mShots[shotIndex].mPosX >> 12);
         deltaRow = 32 - (mShots[shotIndex].mPosY >> 12);
-        s32 rootSum = func_02046030(deltaColumn * deltaColumn + deltaRow * deltaRow);
+        s32 rootSum = ComputeSquareRoot(deltaColumn * deltaColumn + deltaRow * deltaRow);
         s32 previousDistance = mShots[shotIndex].mDragDistance;
         mShots[shotIndex].mDragDistance = rootSum;
         if (playerIndex == data_020887f0 && rootSum > previousDistance) {
@@ -762,10 +762,10 @@ void UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         columnToFixed = 128 - (mShots[shotIndex].mPosX >> 12);
         rowToFixed = 32 - (mShots[shotIndex].mPosY >> 12);
         squaredDistance = columnToFixed * columnToFixed + rowToFixed * rowToFixed;
-        distance = func_02046030(squaredDistance);
+        distance = ComputeSquareRoot(squaredDistance);
         if (distance >= 16) {
             mShots[shotIndex].mAimAngle = func_02043b6c(rowToFixed, columnToFixed);
-            mShots[shotIndex].mSpeed = func_02046030(squaredDistance) << 8;
+            mShots[shotIndex].mSpeed = ComputeSquareRoot(squaredDistance) << 8;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 3;
             mShots[shotIndex].mSpeed += 0x1800;
             if (mShots[shotIndex].mSpeed >= 0x9400) {
@@ -1746,7 +1746,7 @@ void UnkStruct_020f53e4::DrawValuePopups() {
 }
 
 void UnkStruct_020f53e4::RefreshLayoutIndex() {
-    mLayoutIndex = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+    mLayoutIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
 }
 
 void UnkStruct_020f53e4::ClearRunners() {
@@ -1946,19 +1946,19 @@ void UnkStruct_020f53e4::AdvanceRunRight(s32 runnerIndex) {
 
 void UnkStruct_020f53e4::EnterRandomEndMove(s32 runnerIndex) {
     s32 isRunning = 0;
-    if ((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) {
+    if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) {
         isRunning = 1;
-        if ((func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15) {
+        if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) {
             mRunners[runnerIndex].mState = 3;
             mRunners[runnerIndex].mVelocityX = 0x1800;
         } else {
             mRunners[runnerIndex].mState = 2;
             mRunners[runnerIndex].mVelocityX = -0x1800;
         }
-        mRunners[runnerIndex].mCyclesRemaining = ((func_0200e6f4() >> 16 & 0x7fff) * 6 >> 15) + 1;
+        mRunners[runnerIndex].mCyclesRemaining = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 6 >> 15) + 1;
     } else {
         mRunners[runnerIndex].mState = 1;
-        mRunners[runnerIndex].mCyclesRemaining = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+        mRunners[runnerIndex].mCyclesRemaining = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     }
     if (mRunners[runnerIndex].mLastMoveKind != 255) {
         if (isRunning == mRunners[runnerIndex].mLastMoveKind) {
@@ -1966,17 +1966,18 @@ void UnkStruct_020f53e4::EnterRandomEndMove(s32 runnerIndex) {
             if (mRunners[runnerIndex].mSameKindCount >= 2) {
                 if (isRunning != 0) {
                     mRunners[runnerIndex].mState = 1;
-                    mRunners[runnerIndex].mCyclesRemaining = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+                    mRunners[runnerIndex].mCyclesRemaining = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
                     isRunning = 0;
                 } else {
-                    if ((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) {
+                    if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) {
                         mRunners[runnerIndex].mState = 3;
                         mRunners[runnerIndex].mVelocityX = 0x1800;
                     } else {
                         mRunners[runnerIndex].mState = 2;
                         mRunners[runnerIndex].mVelocityX = -0x1800;
                     }
-                    mRunners[runnerIndex].mCyclesRemaining = ((func_0200e6f4() >> 16 & 0x7fff) * 6 >> 15) + 1;
+                    mRunners[runnerIndex].mCyclesRemaining =
+                        ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 6 >> 15) + 1;
                     isRunning = 1;
                 }
             }
@@ -2007,7 +2008,7 @@ void UnkStruct_020f53e4::StartRunIfShotBelow(s32 runnerIndex) {
     if (isShotBelow == 0) {
         return;
     }
-    if ((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) {
+    if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) {
         mRunners[runnerIndex].mState = 3;
         mRunners[runnerIndex].mStep = 0;
         mRunners[runnerIndex].mVelocityX = 0x1800;

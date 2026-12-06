@@ -55,13 +55,13 @@ void UnkStruct_02148a5c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
     if (b->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    if (func_020202a0() == 1) {
+    if (GetSlotCount() == 1) {
         mUnk_3d2 = 2;
     }
 }
 
 void UnkStruct_02148a5c::ReactToBlueShellSlide() {
-    func_02020608(mUnk_11e)->TryTakeDamage(this, 0, 0x4000, 0);
+    GetObjectBySlot(mUnk_11e)->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 void UnkStruct_02148a5c::func_ov048_02148450() {
@@ -98,7 +98,7 @@ BOOL UnkStruct_02148a5c::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_020a0a70();
     func_ov048_021483ec();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return 1;
 }
 
@@ -106,7 +106,7 @@ BOOL UnkStruct_02148a5c::AdvanceSoundStartedFlightState() {
     func_ov000_020a0a70();
     func_ov000_020a08a4();
     func_ov048_021483ec();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return 1;
 }
 
@@ -114,17 +114,17 @@ BOOL UnkStruct_02148a5c::func_ov048_021482ec(s32 a) {
     if (GetTileValueAtFixedPos(mUnk_5c.x, mUnk_5c.y + a) == 0x10000004) {
         return 1;
     }
-    if (data_ov000_020cace0[data_02085a7c] == 2 && data_ov000_020cae0c[data_02085a7c] > mUnk_5c.y + a) {
+    if (data_ov000_020cace0[gCurrentSlot] == 2 && data_ov000_020cae0c[gCurrentSlot] > mUnk_5c.y + a) {
         return 1;
     }
     return 0;
 }
 
 void UnkStruct_02148a5c::func_ov048_02148238() {
-    if (data_ov000_020cace0[data_02085a7c] != 2) {
+    if (data_ov000_020cace0[gCurrentSlot] != 2) {
         return;
     }
-    s32 v1 = data_ov000_020cae0c[data_02085a7c];
+    s32 v1 = data_ov000_020cae0c[gCurrentSlot];
     s32 v2 = mUnk_6c.y;
     if ((v2 <= v1 && v1 < mUnk_5c.y) || (mUnk_5c.y <= v1 && v1 < v2)) {
         func_ov054_021646e0(mUnk_5c.x, 1);
@@ -235,7 +235,7 @@ BOOL UnkStruct_02148a5c::AdvanceNormalState() {
         mUnk_4ca = mUnk_4ca - 1;
     }
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_3d2 != 0) {
         mUnk_3d2 = mUnk_3d2 - 1;
     }

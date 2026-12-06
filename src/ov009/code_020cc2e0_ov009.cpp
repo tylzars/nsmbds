@@ -3167,7 +3167,7 @@ void Unk020dbbb0::func_ov009_020cd580() {
     if (mStateFrames < 20) {
         return;
     }
-    u32 v = ((func_0200e6f4() & 0x7fff) << 2) >> 15;
+    u32 v = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
     func_ov009_020cd9ec();
     if (v == 0) {
         mUnk_905 = 1;

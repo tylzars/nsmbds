@@ -180,7 +180,7 @@ void WNegi::func_ov088_02181770() {
     u8 *v2 = mUnk_678;
     for (s32 v3 = 0; v3 < 2; v3++) {
         if (*v2++ != 0) {
-            UnkStruct_021284e8 *v4 = func_02020608(v3);
+            UnkStruct_021284e8 *v4 = GetObjectBySlot(v3);
             if (v4 != 0) {
                 v4->mUnk_5c.x = v4->mUnk_5c.x + v1;
             }
@@ -300,7 +300,7 @@ s32 WNegi::TryInitOnCreate() {
 }
 
 BOOL WNegi::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);

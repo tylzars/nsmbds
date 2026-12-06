@@ -54,5 +54,5 @@ extern Unk020247c8 *data_0208b608;
 extern Unk020247c8 *data_0208b604;
 extern s32 data_0208b610;
 extern s32 data_0208b5fc;
-extern u32 data_0208b618;
+extern u32 gRequestedObjectArgument;
 extern UnkStruct_0201325c *data_0208b61c;

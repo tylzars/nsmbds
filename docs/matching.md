@@ -318,7 +318,7 @@
   (func_0200ace4).
 - `(a + b - c) & m` as two statements gives `and r6, r6, m` (func_0200ace4).
 - `and rX, sum, mask` where the plain expression gives `and rX, mask, sum` -> both sums in s32 locals first
-  (func_ov000_020af30c).
+  (WriteTileValueFromTable).
 - A masked sum whose operands come out in the wrong order -> the sum is a local of its own and the mask is applied on
   the next line, `x = a + b; x = (x & m) >> 12;` (func_ov000_020a0500).
 - A sum of two squares compared against a limit -> built in steps, `v = a * a; v += b * b; v -= limit;`
@@ -510,7 +510,7 @@
 - A zero set up after a loop counter and stored in the loop, then used as the next loop's counter -> each loop starts
   its own counter with 0 and the stored value is the literal 0 (func_ov025_02140004).
 - A stored zero that shares its register with the loop counter, not made before the loop -> the stored value is the
-  counter itself, `data_0208b084 = i;` (func_0201e944).
+  counter itself, `gEntryId = i;` (func_0201e944).
 - The zero stored in a loop and a local that starts at zero share one register, a copy of the index's zero made after
   the last store before the loop -> literal zeros in and after the loop, and `s32 v = 0;` after the loop
   (UnkStruct_02151d88::func_v0).

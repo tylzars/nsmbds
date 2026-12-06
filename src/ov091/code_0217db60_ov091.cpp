@@ -53,7 +53,7 @@ s32 UnkStruct_0217e228::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_0217e228::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     SetSegmentEnds();

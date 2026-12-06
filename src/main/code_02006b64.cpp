@@ -707,7 +707,7 @@ void func_02006cf4(void) {
     data_02085a98 = 0;
     data_02085ab0 = 0;
     data_02085ab4 = 0;
-    data_02085a7c = 0;
+    gCurrentSlot = 0;
     data_02085a80 = 0;
     data_02085a84 = 0;
     data_02085a94 = 0;
@@ -807,7 +807,7 @@ s32 data_02085a8c;
 u32 data_02085a88;
 UnkStruct_02006ee4 data_02085a70;
 s32 data_02085a80;
-s32 data_02085a7c;
+s32 gCurrentSlot;
 s32 data_02085aa0;
 u32 data_02085ad4[2];
 u8 data_02085adc[8];

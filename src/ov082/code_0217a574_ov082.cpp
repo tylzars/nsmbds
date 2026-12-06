@@ -104,7 +104,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b5fc() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -131,7 +131,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b500() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -157,7 +157,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b38c() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -192,7 +192,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b294() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -218,7 +218,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b100() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -422,7 +422,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217a6ac() {
     s32 v3 = 0;
     if (func_ov082_0217a6ac_inline(&mCurrentFunc, func_ov082_0217b5fc_inline2()) ||
         func_ov082_0217a6ac_inline(&mCurrentFunc, func_ov082_0217b500_inline())) {
-        return func_ov000_0209adb0(0);
+        return RequestEndIfOutOfBounds(0);
     }
     if ((data_02085abc & 2) != 0) {
         return FALSE;
@@ -448,7 +448,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217a6ac() {
     if (v3 != 2) {
         return FALSE;
     }
-    func_ov000_02099884(mUnk_3e4);
+    RequestEndAndAdjustEntry(mUnk_3e4);
     return TRUE;
 }
 

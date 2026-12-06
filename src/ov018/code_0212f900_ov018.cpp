@@ -287,7 +287,7 @@ void Bosspuku::ReactToBlueShellSlide() {
     if (mUnk_524 != 0) {
         return;
     }
-    UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -311,7 +311,7 @@ void Bosspuku::ReactToGroundPoundDive() {
     if (mUnk_53c != 0) {
         return;
     }
-    UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -379,7 +379,7 @@ BOOL Bosspuku::func_ov018_02131690(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         if ((mUnk_334 & data_0208af3c) != 0) {
-            func_ov010_0211f2ec(func_02020608(0));
+            func_ov010_0211f2ec(GetObjectBySlot(0));
             mUnk_4e8 = data_ov000_020cae1c[0];
             mUnk_4ec = mUnk_4e8 + 0x100000;
             data_ov000_020ca880 &= ~1;
@@ -407,7 +407,7 @@ BOOL Bosspuku::func_ov018_021313b8(s32 a) {
         s8 r = p->mUnk_11e;
         func_ov000_020a0a70();
         func_ov000_020a08c4();
-        s32 g = data_ov000_020cae0c[data_02085a7c];
+        s32 g = data_ov000_020cae0c[gCurrentSlot];
         if (mUnk_5c.y + 0xc000 < g) {
             mUnk_cc.y += 0x200;
             if (mUnk_cc.y > 0x400) {
@@ -480,7 +480,7 @@ BOOL Bosspuku::func_ov018_021311a0(s32 a) {
         func_ov000_020a085c();
         UnkStruct_02039208 *e = &data_ov000_020caed8[v7];
         mUnk_5c.x += e->x;
-        s32 g = data_ov000_020cae0c[data_02085a7c];
+        s32 g = data_ov000_020cae0c[gCurrentSlot];
         if (mUnk_5c.y + 0xc000 > g) {
             UnkStruct_02039208 x(mUnk_5c.x, g, mUnk_5c.z);
             s32 h = 0x1800;
@@ -508,7 +508,7 @@ BOOL Bosspuku::func_ov018_021311a0(s32 a) {
 BOOL Bosspuku::func_ov018_02130d98(s32 a) {
     func_ov000_020a069c(0, 0);
     if (mCurrentFuncStep == 0) {
-        u8 v3 = func_0200e6f4() & 3;
+        u8 v3 = AdvanceRandomAndSetCaller() & 3;
         s32 v4 = data_ov018_021323a8[v3];
         mUnk_cc.y = v4;
         mUnk_c0 = -v4;
@@ -534,7 +534,7 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
         }
         u32 v = 0;
         if (mUnk_57d == 0 && mUnk_5c.x > mUnk_4e8 + 0x20000 && mUnk_5c.x < mUnk_4ec - 0x20000 &&
-            mUnk_5c.y + 0x5000 >= data_ov000_020cae0c[data_02085a7c]) {
+            mUnk_5c.y + 0x5000 >= data_ov000_020cae0c[gCurrentSlot]) {
             v = mUnk_1d0.func_ov000_020a917c();
         } else {
             mUnk_1d0.mUnk_7c = 0;
@@ -550,11 +550,11 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
             mUnk_cc.y = 0x3000;
         }
         if (mUnk_cc.y < 0) {
-            if (mUnk_579 != 0 && mUnk_5c.y - 0x20000 < data_ov000_020cae0c[data_02085a7c]) {
+            if (mUnk_579 != 0 && mUnk_5c.y - 0x20000 < data_ov000_020cae0c[gCurrentSlot]) {
                 func_ov018_021300dc(3);
                 mUnk_579 = 0;
             }
-            s32 v6 = data_ov000_020cae0c[data_02085a7c];
+            s32 v6 = data_ov000_020cae0c[gCurrentSlot];
             if (mUnk_5c.y + 0xc000 < v6) {
                 UnkStruct_02039208 x(mUnk_5c.x, v6, mUnk_5c.z);
                 s32 h = 0x1800;
@@ -587,7 +587,7 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
 
 BOOL Bosspuku::func_ov018_02130b64(s32 a) {
     if (mCurrentFuncStep == 0) {
-        func_02020608(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
@@ -617,7 +617,7 @@ BOOL Bosspuku::func_ov018_02130b64(s32 a) {
         mUnk_35c.z = MUL_FIXED12_ROUNDED(v.z, mScale.z);
         mUnk_57f++;
         if (mUnk_57f == 7) {
-            func_02020608(0)->TryJumpWithSpeed(0x6480, 0, 1, 1, 0);
+            GetObjectBySlot(0)->TryJumpWithSpeed(0x6480, 0, 1, 1, 0);
         }
         if (mUnk_57f >= 16) {
             mUnk_35c.x = mScale.x;
@@ -632,7 +632,7 @@ BOOL Bosspuku::func_ov018_02130b64(s32 a) {
 
 BOOL Bosspuku::func_ov018_021303c4(s32 a) {
     if (mCurrentFuncStep == 0) {
-        func_02020608(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
@@ -696,14 +696,14 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
             case 3:
             case 4:
                 this->func_ov000_020a08a4();
-                this->func_ov000_0209c85c();
+                this->AdvancePositionByAngle();
                 if ((u16) mUnk_9c.mUnk_08 < 0x8000) {
                     mUnk_9c.mUnk_08 += 0x450;
                     if ((u16) mUnk_9c.mUnk_08 >= 0x8000) {
                         mUnk_9c.mUnk_08 = -0x8000;
                     }
                 }
-                if (mUnk_5c.y < data_ov000_020cae0c[data_02085a7c] && mUnk_53a == 2) {
+                if (mUnk_5c.y < data_ov000_020cae0c[gCurrentSlot] && mUnk_53a == 2) {
                     UnkStruct_02039208 v(mUnk_5c);
                     func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
                     mUnk_53a = 3;
@@ -715,11 +715,11 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                     func_02022134(4, v);
                     func_02022134(5, v);
                     func_02021f30();
-                    func_ov000_02099884(1);
+                    RequestEndAndAdjustEntry(1);
                 }
-                if (mUnk_5c.y - 0x10000 < data_ov000_020cae0c[data_02085a7c] && mUnk_579 == 0) {
+                if (mUnk_5c.y - 0x10000 < data_ov000_020cae0c[gCurrentSlot] && mUnk_579 == 0) {
                     mUnk_579 = 1;
-                    UnkStruct_02039208 x(mUnk_5c.x, data_ov000_020cae0c[data_02085a7c], mUnk_5c.z);
+                    UnkStruct_02039208 x(mUnk_5c.x, data_ov000_020cae0c[gCurrentSlot], mUnk_5c.z);
                     s32 h = 0x1800;
                     CreateEmitterAt(0x10e, &x);
                     CreateEmitterAt(0x10f, &x);
@@ -739,16 +739,16 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                     func_02022134(4, y);
                     func_02022134(5, y);
                     func_02021f30();
-                    func_ov000_02099884(1);
+                    RequestEndAndAdjustEntry(1);
                 }
-                if (mUnk_5c.y + 0x10000 < data_ov000_020cae0c[data_02085a7c] && mUnk_579 == 1) {
+                if (mUnk_5c.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot] && mUnk_579 == 1) {
                     mUnk_579 = 2;
                     mUnk_cc.y = mUnk_cc.y >> 10;
                     mUnk_dc.y = mUnk_dc.y >> 2;
                     mUnk_bc = -0x300;
                 }
-                if (mUnk_5c.y + 0x60000 < data_ov000_020cae0c[data_02085a7c]) {
-                    func_ov000_02099884(1);
+                if (mUnk_5c.y + 0x60000 < data_ov000_020cae0c[gCurrentSlot]) {
+                    RequestEndAndAdjustEntry(1);
                 }
                 break;
         }
@@ -875,13 +875,13 @@ void Bosspuku::func_ov018_021300dc(s32 a) {
     if (mUnk_575 < 4) {
         return;
     }
-    u8 r = func_0200e6f4() & 7;
+    u8 r = AdvanceRandomAndSetCaller() & 7;
     for (s32 i = 0; i < 4; i++) {
         mUnk_56d[i] = data_ov018_02132418[r][i];
     }
     mUnk_575 = 0;
     u16 q = mUnk_53e / 30;
-    u32 x = func_0200e6f4();
+    u32 x = AdvanceRandomAndSetCaller();
     mUnk_52c = x % 60 + data_ov018_021323b0[q];
 }
 

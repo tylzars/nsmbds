@@ -67,8 +67,8 @@ s32 RiderPlatform::AdvanceFallAndEndIfOutOfBounds() {
         mUnk_bc = -0x200;
     } else if (mSecondCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
-        func_ov000_0209adb0(0);
+        AdvancePositionByAngle();
+        RequestEndIfOutOfBounds(0);
     }
     return 1;
 }

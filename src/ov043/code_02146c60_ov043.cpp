@@ -38,7 +38,7 @@ BOOL UnkStruct_02147050::func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b) {
 }
 
 void UnkStruct_02147050::func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e) {
-    UnkStruct_02039208 v1 = func_02045b90(a, (Vec3 *) &b->x);
+    UnkStruct_02039208 v1 = ComputeVectorDifference(a, (Vec3 *) &b->x);
     mUnk_9c[c] = 0;
     mUnk_00.x = a->x;
     mUnk_00.y = a->y;
@@ -180,7 +180,7 @@ BOOL UnkStruct_02148b1c::func_ov043_02147598(s32 a) {
             UnkStruct_02039208 v3(mUnk_9b4);
             v3.z = 0x80000;
             ((Unk0209bf10B *) v3.func_ov028_0213bf90())->mUnk_33c = v2;
-            func_0204d08c();
+            RequestEnd();
             data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~0x8000;
         }
     }
@@ -279,7 +279,7 @@ BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
                         mUnk_3f4.func_02019440(0, 0x40000000, 0x800, 0);
                         mUnk_3f4.mUnk_90.mUnk_04 = 0x1b000;
                         mUnk_ac2 = 2;
-                        StartShakeOnMatchingSlots(7, (func_020205ec())->mUnk_2be);
+                        StartShakeOnMatchingSlots(7, (GetCurrentSlotObject())->mUnk_2be);
                     }
                 }
                 break;
@@ -308,7 +308,7 @@ BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
                     func_02022134(4, mUnk_5c);
                     func_02022134(5, mUnk_5c);
                     func_02022134(6, mUnk_5c);
-                    StartShakeOnMatchingSlots(2, (func_020205ec())->mUnk_2be);
+                    StartShakeOnMatchingSlots(2, (GetCurrentSlotObject())->mUnk_2be);
                     StartSeqRememberingId(0x15);
                     StartSoundId(0x1a9, &mUnk_5c);
                     ((Unk02146c60A *) func_0204d66c(0x73, 0))->mUnk_568 = 1;
@@ -488,9 +488,9 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
                 if (mUnk_ac2 == 0) {
                     mUnk_acb = 0;
                     mUnk_aca = 60;
-                    mUnk_ac8 = func_0200e6f4() & 3;
+                    mUnk_ac8 = AdvanceRandomAndSetCaller() & 3;
                     if ((mUnk_ac8 == 0 || mUnk_ac8 == 2) && mUnk_ac8 == mUnk_ac9) {
-                        mUnk_ac8 = func_0200e6f4() & 3;
+                        mUnk_ac8 = AdvanceRandomAndSetCaller() & 3;
                     }
                     mUnk_ac9 = mUnk_ac8;
                 } else {

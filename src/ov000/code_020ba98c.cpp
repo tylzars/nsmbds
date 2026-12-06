@@ -322,7 +322,7 @@ void UnkStruct_020b2408::func_ov000_020bc884() {
     s32 w;
     u8 *v2;
 
-    w = data_02085a7c;
+    w = gCurrentSlot;
     v1 = (u8 *) func_02045040(data_0208b730, 0x2000, -4);
     d = (u8 *) G2_GetBG1ScrPtr();
     e = (Unk020bc67cA *) data_0208b168[2];
@@ -626,7 +626,7 @@ void UnkStruct_020b2408::func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL 
     k = data_ov000_020cae60[c][1] - data_ov000_020cae60[c][0];
     k = MUL_FIXED12_ROUNDED(k, data_ov000_020c7b48[mUnk_4ac[c].mUnk_02 & 0xf]);
     mUnk_71e0[c] = k;
-    if (c == data_02085a7c) {
+    if (c == gCurrentSlot) {
         func_ov000_020aeda0(c);
         func_ov000_020aea4c(c);
     }
@@ -653,7 +653,7 @@ void UnkStruct_020b2408::func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL 
     func_ov000_020adc74(b, q);
     mUnk_534[c] = 0;
     mUnk_53c[c] = 0;
-    if (c == data_02085a7c) {
+    if (c == gCurrentSlot) {
         func_ov000_020aeb70(c);
         if (data_ov000_020cac94 != 0) {
             func_ov000_020b16a0(c);
@@ -1110,7 +1110,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
     s32 x;
     s32 y;
 
-    s = data_02085a7c;
+    s = gCurrentSlot;
     if (data_ov000_020cac98 != 0) {
         func_ov000_020ae534();
     }
@@ -1125,7 +1125,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
     {
         UnkStruct_02039208 v;
         for (i = 0; i < (s32) func_02046c34(); i++) {
-            if (func_02020608(i) == 0) {
+            if (GetObjectBySlot(i) == 0) {
                 continue;
             }
             x = data_ov000_020caf18[i].mUnk_08;

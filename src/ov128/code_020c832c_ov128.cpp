@@ -1027,7 +1027,7 @@ void UnkStruct_020cbb38::ReflectAtWalls(s32 pieceIndex) {
                 i = 192 - pieceX;
                 h = 64 - e;
             }
-            func_02046030(i * i + h * h);
+            ComputeSquareRoot(i * i + h * h);
             s32 j = (u16) func_02043b6c(h, i) >> 4;
             mPieces[pieceIndex].mPosX = (192 - MUL_FIXED12_ROUNDED(data_02080304[j * 2 + 1], 15)) << 12;
             if (e >= 96) {
@@ -1080,7 +1080,7 @@ void UnkStruct_020cbb38::ReflectAtWalls(s32 pieceIndex) {
             if (e < 96) {
                 h = 64 - e;
             }
-            func_02046030(i * i + h * h);
+            ComputeSquareRoot(i * i + h * h);
             s32 j = (u16) func_02043b6c(h, i) >> 4;
             mPieces[pieceIndex].mPosX = (64 - MUL_FIXED12_ROUNDED(data_02080304[j * 2 + 1], 15)) << 12;
             if (e >= 96) {

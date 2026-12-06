@@ -92,7 +92,7 @@ void AdvanceEdgeZoom(void) {
 
         return;
     }
-    if (func_02020608(0) != 0) {
+    if (GetObjectBySlot(0) != 0) {
         secondX = gEdgeZoomRequestXs[1];
         firstX = gEdgeZoomRequestXs[0];
         if (secondX == 0) {
@@ -238,7 +238,7 @@ void UpdateZoom(void) {
             }
             if (j < 4) {
                 factorTarget = gZoomFactorLimits[j];
-                rectId = func_02020608(i)->mUnk_2be;
+                rectId = GetObjectBySlot(i)->mUnk_2be;
                 if (func_0201f090(rectId) <= 0x100 || func_0201f06c(rectId) <= 0xc0) {
                     factorTarget = 0x1000;
                 }
@@ -340,7 +340,7 @@ void ClearZoomFactorCounts(s32 slot) {
 void ResetFollowXAndHoldTimer(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        UnkStruct_021284e8 *object = func_02020608(i);
+        UnkStruct_021284e8 *object = GetObjectBySlot(i);
         if (object != 0) {
             gFollowX[i] = object->mUnk_5c.x;
         }
@@ -359,7 +359,7 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
     s32 horizontalDifference;
     b = b & 8;
     for (i = 0; i < 2; i++) {
-        object = (UnkStruct_020986e0 *) func_02020608(i);
+        object = (UnkStruct_020986e0 *) GetObjectBySlot(i);
         if (object == 0) {
             continue;
         }

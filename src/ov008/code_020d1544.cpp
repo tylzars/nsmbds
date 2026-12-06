@@ -247,7 +247,7 @@ s32 UnkStruct_020e8c44::AdvanceOnExecute() {
     UnkStruct_02039208 c;
     s32 h = data_ov008_020ee3ec;
     if (h != 0) {
-        u32 i = func_0200e6f4();
+        u32 i = AdvanceRandomAndSetCaller();
         i = ((i & 0x7fff) << 3) >> 15;
         c.x = h * data_ov008_020e8bfc[i][0];
         c.y = h * data_ov008_020e8bfc[i][1];

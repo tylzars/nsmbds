@@ -83,11 +83,11 @@ u16 data_020848e4[1026] = {
 void func_02043f10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d) {
     UnkStruct_020391e8 e;
 
-    if (a->func_02045e2c(&b->mUnk_04)) {
-        e = (func_02045fb8(a, &b->mUnk_04)).func_02045f60(c);
-        if (e.func_02045e10() > d) {
-            e.func_02045d1c();
-            e.func_02045f14(d);
+    if (a->IsNotEqualTo(&b->mUnk_04)) {
+        e = (ComputePairDifference(a, &b->mUnk_04)).ComputeMultiplied(c);
+        if (e.ComputeLength() > d) {
+            e.Normalize();
+            e.MultiplyInPlace(d);
         }
         a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
         a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
@@ -96,7 +96,7 @@ void func_02043f10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d) {
 
 BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
     if (c != 0) {
-        UnkStruct_02039208 d = func_02045b90(a, (Vec3 *) &b->x);
+        UnkStruct_02039208 d = ComputeVectorDifference(a, (Vec3 *) &b->x);
         s32 f = VEC_Mag((Vec3 *) ((u8 *) &d + 4));
         if (f == 0 || f <= c) {
             a->x = b->x;
@@ -104,10 +104,10 @@ BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
             a->z = b->z;
             return 1;
         }
-        UnkStruct_02039208 e = d.func_02045b24(FX_Div(c, f));
+        UnkStruct_02039208 e = d.ComputeMultiplied(FX_Div(c, f));
         VEC_Subtract(a, &e, a);
     } else {
-        if (a->func_02045a80((Vec3 *) &b->x)) {
+        if (a->IsEqualTo((Vec3 *) &b->x)) {
             return 1;
         }
     }
@@ -116,18 +116,18 @@ BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
 
 BOOL func_02043d5c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
     if (c != 0) {
-        UnkStruct_020391e8 d = func_02045fb8(a, &b->mUnk_04);
-        s32 f = d.func_02045e10();
+        UnkStruct_020391e8 d = ComputePairDifference(a, &b->mUnk_04);
+        s32 f = d.ComputeLength();
         if (f == 0 || f <= c) {
             a->mUnk_04 = b->mUnk_04;
             a->mUnk_08 = b->mUnk_08;
             return TRUE;
         }
-        UnkStruct_020391e8 e = d.func_02045f60(FX_Div(c, f));
+        UnkStruct_020391e8 e = d.ComputeMultiplied(FX_Div(c, f));
         a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
         a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
     } else {
-        if (a->func_02045e5c(&b->mUnk_04)) {
+        if (a->IsEqualTo(&b->mUnk_04)) {
             return TRUE;
         }
     }

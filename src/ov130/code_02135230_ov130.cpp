@@ -480,7 +480,7 @@ void UnkStruct_02136170::func_ov130_021353f8() {
     for (v4 = 0; v4 < 96; v4++) {
         if (96 - v3 <= v4) {
             s32 v5 = v4 - 96 + v3;
-            s32 v6 = func_02046030((s64) (v5 * (v3 * 2 - v5)));
+            s32 v6 = ComputeSquareRoot((s64) (v5 * (v3 * 2 - v5)));
             s32 v7 = 128 - v6;
             if (v7 < 0) {
                 v7 = 0;

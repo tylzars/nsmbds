@@ -337,7 +337,7 @@ void PlatformRef::SetPlatform(WavePlatform *platform) {
 
 void PlatformRef::RequestEndAndClearPlatform() {
     if (mPlatform != 0) {
-        mPlatform->func_0204d08c();
+        mPlatform->RequestEnd();
         mPlatform = 0;
     }
 }

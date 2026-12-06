@@ -38,7 +38,7 @@ u32 UnkStruct_020b2408::func_01fffe10(Unk01fffe10B *b) {
     u16 k;
     u16 m;
 
-    c = data_02085a7c;
+    c = gCurrentSlot;
     b->mUnk_1a = 0;
     b->mUnk_1c = 0;
     d = b->mUnk_14;
@@ -93,7 +93,7 @@ void UnkStruct_020b2408::func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32
 void UnkStruct_020b2408::StopOrResetDmaChannels() {
     u16 a;
 
-    a = data_02085a7c;
+    a = gCurrentSlot;
     if (data_ov000_020cac94 == 0) {
         if (data_ov000_020cad00[a] != 0) {
             if (MI_IsDmaBusy(2) == 1) {

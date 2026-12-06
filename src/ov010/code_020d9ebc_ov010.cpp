@@ -104,7 +104,7 @@ void RotatingPlatform::AdvanceCurrentFuncOrDefault() {
 BOOL RotatingPlatform::PlaceEachSlotObject() {
     UnkStruct_02039208 slotPositionCopy;
     if (mRecordedSlots[0] >= 0) {
-        UnkStruct_021284e8 *firstSlotObject = func_02020608(mRecordedSlots[0]);
+        UnkStruct_021284e8 *firstSlotObject = GetObjectBySlot(mRecordedSlots[0]);
         UnkStruct_02039208 *firstSlotPosition = &firstSlotObject->mUnk_5c;
         s32 firstHorizontalOffset = firstSlotPosition->x;
         slotPositionCopy.x = firstHorizontalOffset;
@@ -137,7 +137,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
         }
     }
     if (mRecordedSlots[1] >= 0) {
-        UnkStruct_021284e8 *secondSlotObject = func_02020608(mRecordedSlots[1]);
+        UnkStruct_021284e8 *secondSlotObject = GetObjectBySlot(mRecordedSlots[1]);
         UnkStruct_02039208 *secondSlotPosition = &secondSlotObject->mUnk_5c;
         s32 secondHorizontalOffset = secondSlotPosition->x;
         slotPositionCopy.x = secondHorizontalOffset;
@@ -241,10 +241,10 @@ void RotatingPlatform::AdvanceNodeOffsetAndBounds() {
         }
         s32 riderTopY = mUnk_5c.y + (0x1d000 - loweredAmount);
         if (mRecordedSlots[0] != -1) {
-            func_ov010_020da410_inline(func_02020608(mRecordedSlots[0]), riderTopY);
+            func_ov010_020da410_inline(GetObjectBySlot(mRecordedSlots[0]), riderTopY);
         }
         if (mRecordedSlots[1] != -1) {
-            func_ov010_020da410_inline(func_02020608(mRecordedSlots[1]), riderTopY);
+            func_ov010_020da410_inline(GetObjectBySlot(mRecordedSlots[1]), riderTopY);
         }
     } else {
         mNodeOffsetY += 0x3000;
@@ -393,7 +393,7 @@ BOOL RotatingPlatform::AdvanceNormalState() {
     }
     mRecordedSlots[0] = -1;
     mRecordedSlots[1] = -1;
-    this->func_ov000_0209adb0(0);
+    this->RequestEndIfOutOfBounds(0);
     return 1;
 }
 

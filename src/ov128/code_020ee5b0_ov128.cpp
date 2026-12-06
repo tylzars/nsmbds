@@ -561,14 +561,14 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 v5.mUnk_08 = ((v7 - mTouchPos.mUnk_08) << 12) / 296;
                 mTouchPos.mUnk_04 = v6;
                 mTouchPos.mUnk_08 = v7;
-                if (v5.func_02045e10() >= 1024) {
+                if (v5.ComputeLength() >= 1024) {
                     v5.mUnk_04 = 0;
                     v5.mUnk_08 = 0;
                 }
                 s16 v8 = func_02043b6c(mVelocity.mUnk_08, mVelocity.mUnk_04);
-                v5.func_02045c28((s16) -v8);
+                v5.Rotate((s16) -v8);
                 v5.mUnk_08 *= 4;
-                v5.func_02045c28(v8);
+                v5.Rotate(v8);
                 if (mVelocity.mUnk_08 >= 0) {
                     if (v5.mUnk_08 > 0) {
                         v5.mUnk_08 = 0;
@@ -584,9 +584,9 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 mVelocity.mUnk_08 += v5.mUnk_08;
             }
             if (mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
-                if (mVelocity.func_02045e10() >= 0x8000) {
-                    if (mVelocity.func_02045cd0() != 0) {
-                        mVelocity.func_02045f14(0x8000);
+                if (mVelocity.ComputeLength() >= 0x8000) {
+                    if (mVelocity.TryNormalize() != 0) {
+                        mVelocity.MultiplyInPlace(0x8000);
                     }
                 }
             }
@@ -607,7 +607,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             if (mRadius >= 0x37000) {
                 mRadius = 0x37000;
             }
-            if ((func_02045fb8(&mPos, &mLastSoundPos.mUnk_04)).func_02045e10() >= 0x30000) {
+            if ((ComputePairDifference(&mPos, &mLastSoundPos.mUnk_04)).ComputeLength() >= 0x30000) {
                 mLastSoundPos.mUnk_04 = mPos.mUnk_04;
                 mLastSoundPos.mUnk_08 = mPos.mUnk_08;
                 if (mRadius < 0x10000) {
@@ -628,10 +628,10 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             if (mScrollPos.mUnk_08 >= maxScrollY) {
                 mScrollPos.mUnk_08 = maxScrollY;
             }
-            if (mVelocity.func_02045e10() >= 16) {
-                mRotation.mUnk_04 += (u16) (mVelocity.func_02045e10() * 10000 / mRadius);
+            if (mVelocity.ComputeLength() >= 16) {
+                mRotation.mUnk_04 += (u16) (mVelocity.ComputeLength() * 10000 / mRadius);
                 u16 v11 = func_02043b6c(mVelocity.mUnk_04, mVelocity.mUnk_08);
-                func_020433f8(&mRotation.mUnk_08, v11, mVelocity.func_02045e10() / 16);
+                func_020433f8(&mRotation.mUnk_08, v11, mVelocity.ComputeLength() / 16);
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
                 mIsFailed = 1;
@@ -680,15 +680,15 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             }
             ResolveContacts();
             if (mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
-                s32 v13 = mVelocity.func_02045e10();
+                s32 v13 = mVelocity.ComputeLength();
                 if (mPos.mUnk_08 < 0xc0000) {
                     v13 -= 128;
                 }
                 if (v13 < 0) {
                     mVelocity.mUnk_04 = 0;
                     mVelocity.mUnk_08 = 0;
-                } else if (mVelocity.func_02045cd0() != 0) {
-                    mVelocity.func_02045f14(v13);
+                } else if (mVelocity.TryNormalize() != 0) {
+                    mVelocity.MultiplyInPlace(v13);
                 }
             }
             mPos.mUnk_04 += mVelocity.mUnk_04;
@@ -698,8 +698,8 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             } else {
                 mMainOnBottom = 1;
             }
-            if (mVelocity.func_02045e10() >= 16) {
-                mRotation.mUnk_04 += (s16) (mVelocity.func_02045e10() * 10000 / mRadius);
+            if (mVelocity.ComputeLength() >= 16) {
+                mRotation.mUnk_04 += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
                 mRotation.mUnk_08 = func_02043b6c(mVelocity.mUnk_04, mVelocity.mUnk_08);
             }
             mScrollPos.mUnk_08 = mPos.mUnk_08 - 0x190000;
@@ -717,12 +717,12 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
         case 4:
             if (mEndFrames < 60) {
                 if (mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
-                    s32 v14 = mVelocity.func_02045e10() + 256;
+                    s32 v14 = mVelocity.ComputeLength() + 256;
                     if (v14 >= 0x8000) {
                         v14 = 0x8000;
                     }
-                    if (mVelocity.func_02045cd0() != 0) {
-                        mVelocity.func_02045f14(v14);
+                    if (mVelocity.TryNormalize() != 0) {
+                        mVelocity.MultiplyInPlace(v14);
                     }
                 }
                 mEndFrames++;
@@ -761,8 +761,8 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                     mState = 5;
                 }
             }
-            if (mVelocity.func_02045e10() >= 16) {
-                mRotation.mUnk_04 += (s16) (mVelocity.func_02045e10() * 10000 / mRadius);
+            if (mVelocity.ComputeLength() >= 16) {
+                mRotation.mUnk_04 += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
                 mRotation.mUnk_08 = func_02043b6c(mVelocity.mUnk_04, mVelocity.mUnk_08);
             }
             break;
@@ -787,7 +787,7 @@ s32 UnkStruct_020ee5b0::DrawObject() {
     DrawEntriesOnBoth(data_ov128_02104230[0], 240, v1 + 34, -1, 0);
     DrawEntriesOnBoth(data_ov128_02104230[1], 240, 96, -1, 0);
     UnkStruct_02039208 v2(0, 0, -4088);
-    v2.func_02045808(-8192);
+    v2.RotateYZ(-8192);
     NNS_G3dGlbLightVector(0, v2.x, v2.y, v2.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     v5 = mRadius;
@@ -1317,14 +1317,14 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             a.mUnk_04 = 0;
             a.mUnk_08 = 0;
             a.mUnk_08 += mRadius;
-            a.func_02045c28(x);
+            a.Rotate(x);
             a.mUnk_04 += mPos.mUnk_04;
             a.mUnk_08 += mPos.mUnk_08;
             if (IsPointSolid(&UnkStruct_020391e8(a.mUnk_04, a.mUnk_08))) {
                 mPointContactNow[i] = 1;
                 mPointContactAny[i] = 1;
                 v3 = 1;
-                if (mVelocity.func_02045e10() >= 0x800) {
+                if (mVelocity.ComputeLength() >= 0x800) {
                     v1 = 1;
                 }
                 b.mUnk_04 = a.mUnk_04;
@@ -1352,17 +1352,17 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointContactNow[i] == 1) {
                     UnkStruct_020391e8 d(0, 0x800);
-                    d.func_02045c28(y);
+                    d.Rotate(y);
                     c.mUnk_04 += d.mUnk_04;
                     c.mUnk_08 += d.mUnk_08;
                 }
                 y += 0x800;
             }
-            c.func_02045cd0();
-            if (mVelocity.func_02045e10() < 0x800) {
-                c.func_02045f14(mVelocity.func_02045e10());
+            c.TryNormalize();
+            if (mVelocity.ComputeLength() < 0x800) {
+                c.MultiplyInPlace(mVelocity.ComputeLength());
             } else {
-                c.func_02045f14(0x800);
+                c.MultiplyInPlace(0x800);
             }
             mPos.mUnk_04 -= c.mUnk_04;
             mPos.mUnk_08 -= c.mUnk_08;
@@ -1371,7 +1371,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointBlocked[i] == 1) {
                     UnkStruct_020391e8 e(0, 0x1000);
-                    e.func_02045c28(y);
+                    e.Rotate(y);
                     c.mUnk_04 += e.mUnk_04;
                     c.mUnk_08 += e.mUnk_08;
                 } else {
@@ -1379,7 +1379,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
                 }
                 y += 0x800;
             }
-            c.func_02045cd0();
+            c.TryNormalize();
             mVelocity.mUnk_04 += c.mUnk_04;
             mVelocity.mUnk_08 += c.mUnk_08;
             if (w == 1) {
@@ -1389,7 +1389,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
         k++;
     } while (v3 == 1 && k < 33);
     if (mPieceContact == 1) {
-        s32 r4 = mVelocity.func_02045e10();
+        s32 r4 = mVelocity.ComputeLength();
         mRadius -= r4;
         if (mRadius < 0x4000) {
             mRadius = 0x4000;
@@ -1432,13 +1432,13 @@ void UnkStruct_020ee5b0::ResolveContacts() {
         if (mPointContactAny[i] == 1) {
             h.mUnk_04 = 0;
             h.mUnk_08 = 0x1000;
-            h.func_02045c28((s16) ((i << 16) / 32));
+            h.Rotate((s16) ((i << 16) / 32));
             g.mUnk_04 -= h.mUnk_04;
             g.mUnk_08 -= h.mUnk_08;
         }
     }
     if (g.mUnk_04 != 0 || g.mUnk_08 != 0) {
-        g.func_02045cd0();
+        g.TryNormalize();
         s32 v4 = (s32) (((s64) mVelocity.mUnk_04 * g.mUnk_04 + 0x800) >> 12) +
                  (s32) (((s64) mVelocity.mUnk_08 * g.mUnk_08 + 0x800) >> 12);
         if (mPieceContact == 1) {

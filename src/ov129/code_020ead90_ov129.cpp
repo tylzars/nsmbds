@@ -304,14 +304,14 @@ void UnkStruct_020ead90::AssignCardKinds() {
     }
     if (mTier == 0) {
         for (s32 k = 0; k < 16; k++) {
-            s32 kind = (((func_0200e6f4() >> 16) & 0x7fff) * 8 >> 15) + 1;
+            s32 kind = (((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 8 >> 15) + 1;
             for (;;) {
                 if (mKindUseCounts[kind] < 2) {
                     mCards[k].mKind = kind;
                     mKindUseCounts[kind]++;
                     break;
                 }
-                kind = (((func_0200e6f4() >> 16) & 0x7fff) * 8 >> 15) + 1;
+                kind = (((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 8 >> 15) + 1;
             }
         }
         for (s32 cardIndex = 0; cardIndex < 16; cardIndex++) {
@@ -323,14 +323,14 @@ void UnkStruct_020ead90::AssignCardKinds() {
         }
     } else if (mTier == 1) {
         for (s32 k = 0; k < 18; k++) {
-            s32 kind = (((func_0200e6f4() >> 16) & 0x7fff) * 9 >> 15) + 1;
+            s32 kind = (((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 9 >> 15) + 1;
             for (;;) {
                 if (mKindUseCounts[kind] < 2) {
                     mCards[k].mKind = kind;
                     mKindUseCounts[kind]++;
                     break;
                 }
-                kind = (((func_0200e6f4() >> 16) & 0x7fff) * 9 >> 15) + 1;
+                kind = (((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 9 >> 15) + 1;
             }
         }
         for (s32 cardIndex = 0; cardIndex < 18; cardIndex++) {
@@ -342,14 +342,14 @@ void UnkStruct_020ead90::AssignCardKinds() {
         }
     } else {
         for (s32 k = 0; k < 20; k++) {
-            s32 kind = (((func_0200e6f4() >> 16) & 0x7fff) * 10 >> 15) + 1;
+            s32 kind = (((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 10 >> 15) + 1;
             for (;;) {
                 if (mKindUseCounts[kind] < 2) {
                     mCards[k].mKind = kind;
                     mKindUseCounts[kind]++;
                     break;
                 }
-                kind = (((func_0200e6f4() >> 16) & 0x7fff) * 10 >> 15) + 1;
+                kind = (((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 10 >> 15) + 1;
             }
         }
         for (s32 cardIndex = 0; cardIndex < 20; cardIndex++) {

@@ -50,7 +50,7 @@ void Unk02105e3cB::BrakeVelocityAfterFinish() {
     if (mVelocity.mUnk_04 == 0 && mVelocity.mUnk_08 == 0) {
         return;
     }
-    s32 speed = mVelocity.func_02045e10();
+    s32 speed = mVelocity.ComputeLength();
     if (mPos.mUnk_08 < 0xc0000) {
         speed -= 0x80;
     }
@@ -59,24 +59,24 @@ void Unk02105e3cB::BrakeVelocityAfterFinish() {
         mVelocity.mUnk_08 = 0;
         return;
     }
-    if (mVelocity.func_02045cd0() == 0) {
+    if (mVelocity.TryNormalize() == 0) {
         return;
     }
-    mVelocity.func_02045f14(speed);
+    mVelocity.MultiplyInPlace(speed);
 }
 
 void Unk02105e3cB::AccelerateVelocity() {
     if (mVelocity.mUnk_04 == 0 && mVelocity.mUnk_08 == 0) {
         return;
     }
-    s32 speed = mVelocity.func_02045e10() + 0x100;
+    s32 speed = mVelocity.ComputeLength() + 0x100;
     if (speed >= 0x8000) {
         speed = 0x8000;
     }
-    if (mVelocity.func_02045cd0() == 0) {
+    if (mVelocity.TryNormalize() == 0) {
         return;
     }
-    mVelocity.func_02045f14(speed);
+    mVelocity.MultiplyInPlace(speed);
 }
 
 BOOL Unk02105e3cB::IsPointSolid(UnkStruct_020391e8 *pointPtr) {

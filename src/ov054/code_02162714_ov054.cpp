@@ -65,7 +65,7 @@ s32 EfWater::DrawObject() {
 
 s32 EfWater::AdvanceOnExecute() {
     if (mEfWaterNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
-        this->func_0204d08c();
+        this->RequestEnd();
     }
     mEfWaterNsbmdAndNsbca.mUnk_90.func_0201feb8();
     *mEfWaterNsbma.mUnk_00.mUnk_14 = mEfWaterNsbmdAndNsbca.mUnk_90.mUnk_04;

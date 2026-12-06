@@ -31,7 +31,7 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
         }
         mUnk_6c = 7;
         if (func_02043398(&mUnk_64) == 0) {
-            func_02024bec(0x148, 0, 0);
+            RequestObjectIfChangedWithValue(0x148, 0, 0);
         }
     }
     return 1;

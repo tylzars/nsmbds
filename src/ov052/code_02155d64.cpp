@@ -339,7 +339,7 @@ void UnkStruct_02155d64::func_ov052_0215658c() {
         } else if (e & 0x40) {
             if (b == 1) {
                 mUnk_71 = 0;
-                if (data_02085a7c == 0) {
+                if (gCurrentSlot == 0) {
                     StartSoundId(0xe5, 0);
                 }
             }
@@ -454,7 +454,7 @@ void UnkStruct_02155d64::func_ov052_02155fac() {
         }
     }
     u8 c = 1;
-    if (data_02085a7c != 0) {
+    if (gCurrentSlot != 0) {
         c = 3;
     }
     u8 d;

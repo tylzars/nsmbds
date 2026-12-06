@@ -166,19 +166,19 @@ s32 UnkStruct_02138904::AdvanceOnExecute() {
         if (v6 != 0) {
             mUnk_14c.mUnk_48 = 1;
             if (mUnk_c4.func_ov130_021275d8() != 0) {
-                func_02024bec(0x14d, 0, 0x7fff);
+                RequestObjectIfChangedWithValue(0x14d, 0, 0x7fff);
                 func_ov130_02137518(2);
                 func_ov130_021234fc(70, -0x3ccc);
                 if (func_ov130_02127794_inlineB() != 0) {
                     func_0200f3d8();
                 }
             } else if (mUnk_108.func_ov130_021275d8() != 0) {
-                func_02024bec(0x153, 0, 0x7fff);
+                RequestObjectIfChangedWithValue(0x153, 0, 0x7fff);
                 func_ov130_02137518(1);
                 func_ov130_02123688(30);
                 data_ov130_0213ac60 = 0;
             } else if (mUnk_64.func_ov130_021242c4(-1) != 0 || (data_02087650[data_02087634].mPressedBits & 2) != 0) {
-                func_02024bec(0, 0, 0);
+                RequestObjectIfChangedWithValue(0, 0, 0);
             }
         }
     }

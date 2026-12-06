@@ -171,7 +171,7 @@ s32 func_02020700(void) {
     }
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
-    if (func_020202a0() == 1) {
+    if (GetSlotCount() == 1) {
         if (func_02020260(0) == 1) {
             func_02009c64(0x6e1, 1);
             func_020207f4();
@@ -195,7 +195,7 @@ void func_02020628(void) {
     s32 j;
     for (i = 0; i < 2; i++) {
         s32 t;
-        data_0208b35c[i] = NULL;
+        gObjectBySlot[i] = NULL;
         data_0208b364[i] = 5;
         data_0208b37c[i] = 0;
         data_0208b384[i] = 0;
@@ -213,20 +213,20 @@ void func_02020628(void) {
     }
 }
 
-void UnkStruct_021284e8::func_02020618(s32 b) {
-    data_0208b35c[b] = this;
+void UnkStruct_021284e8::SetSlotObject(s32 b) {
+    gObjectBySlot[b] = this;
 }
 
-UnkStruct_021284e8 *func_02020608(u32 a) {
-    return data_0208b35c[a];
+UnkStruct_021284e8 *GetObjectBySlot(u32 slot) {
+    return gObjectBySlot[slot];
 }
 
-UnkStruct_021284e8 *func_020205ec(void) {
-    return data_0208b35c[data_02085a7c];
+UnkStruct_021284e8 *GetCurrentSlotObject(void) {
+    return gObjectBySlot[gCurrentSlot];
 }
 
-void func_02020590(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e) {
-    data_0208b35c[a] = (UnkStruct_021284e8 *) func_ov000_020a0b64(
+void CreateSlotObject(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e) {
+    gObjectBySlot[a] = (UnkStruct_021284e8 *) func_ov000_020a0b64(
         data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }
 

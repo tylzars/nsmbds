@@ -199,7 +199,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
         s16 b = data_ov023_0213eb80[mUnk_2bd];
-        u32 c = func_0200e6f4() & 0x7fff;
+        u32 c = AdvanceRandomAndSetCaller() & 0x7fff;
         mUnk_cc.x = b;
         mUnk_cc.y = data_ov023_0213eb84[(c << 1) >> 15];
         mUnk_cc.z = 0;
@@ -209,7 +209,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
         mUnk_bc = -0x100;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_cc.y < 0) {
             if (mUnk_1d0.func_01fff93c(0) != 0) {
                 SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e180, 0);
@@ -246,7 +246,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e0fc(s32 a) {
         mUnk_bc = -0x100;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
     }
     return TRUE;
 }
@@ -275,7 +275,7 @@ const Unk020a47a0 data_ov023_0213eb98 = {0, 0x4000, 0x4000, 0x4000, 5, 0, 0x11, 
 const s16 data_ov023_0213eb80[2] = {0x800, -0x800};
 
 BOOL UnkStruct_0213ed58::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);

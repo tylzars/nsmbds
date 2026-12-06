@@ -129,7 +129,7 @@ s32 WYougan::func_ov054_02164370() {
 }
 
 void WYougan::func_ov054_02164244(s32 a) {
-    if (((func_0200e6f4() & 0x7fff) * 3) >> 15 != 0) {
+    if (((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15 != 0) {
         mUnk_c5c[a].mUnk_04 = 0x200;
         mUnk_c5c[a].mUnk_08 = 0x200;
     } else {
@@ -139,8 +139,8 @@ void WYougan::func_ov054_02164244(s32 a) {
     mUnk_b6c[a].mUnk_04 = mUnk_5c.x;
     mUnk_b6c[a].mUnk_08 = mUnk_5c.y;
     mUnk_be4[a].mUnk_04 = data_ov054_0216c264[data_ov054_0216c294[mUnk_d57][a]];
-    mUnk_be4[a].mUnk_08 = ((((func_0200e6f4() & 0x7fff) << 2) >> 15) << 9) + 0x2000;
-    mUnk_cd4[a].mAngleX = (((func_0200e6f4() & 0x7fff) << 4) >> 15) << 12;
+    mUnk_be4[a].mUnk_08 = ((((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15) << 9) + 0x2000;
+    mUnk_cd4[a].mAngleX = (((AdvanceRandomAndSetCaller() & 0x7fff) << 4) >> 15) << 12;
     mUnk_d5c[a] = 0x30;
     mUnk_d66[a] = 8;
     mUnk_d4e |= (u16) (1 << a);
@@ -155,7 +155,7 @@ BOOL WYougan::func_ov054_0216400c() {
     s32 i;
     if (mCurrentFuncStep == 0) {
         mUnk_d56 = 0;
-        mUnk_d57 = ((func_0200e6f4() & 0x7fff) * 3) >> 15;
+        mUnk_d57 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
         mUnk_d4e = 0;
         mUnk_d50 = 0xffff;
         mUnk_d4c = 0;
@@ -169,7 +169,7 @@ BOOL WYougan::func_ov054_0216400c() {
         if (mUnk_d56 != 0) {
             mUnk_d56--;
         } else {
-            mUnk_d56 = (((func_0200e6f4() & 0x7fff) << 2) >> 15) + 2;
+            mUnk_d56 = (((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15) + 2;
             s32 v1 = func_ov054_02164370();
             if (v1 != -1 && v1 < 10) {
                 func_ov054_02164244(v1);
@@ -204,7 +204,7 @@ BOOL WYougan::func_ov054_0216400c() {
 BOOL WYougan::func_ov054_02163f5c() {
     if (mCurrentFuncStep == 0) {
         if (data_ov000_020ca294 != 0) {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
             return 1;
         }
         data_ov000_020ca294++;
@@ -220,7 +220,7 @@ BOOL WYougan::func_ov054_02163f5c() {
 }
 
 void WYougan::func_ov054_02163c0c(s32 a) {
-    UnkStruct_021284e8 *v1 = func_02020608(mUnk_d5b);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_d5b);
     s32 v2;
     s32 b;
     if (data_ov054_0216c2b4[mUnk_d59 * 10 + a] != 0) {
@@ -243,21 +243,21 @@ void WYougan::func_ov054_02163c0c(s32 a) {
         return;
     }
     mUnk_be4[a].mUnk_04 = 0;
-    u32 v4 = (func_0200e6f4() & 0x7fff) * 3 >> 15;
+    u32 v4 = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15;
     if ((u16) (mUnk_d4c & (u16) (1 << a)) != 0 && v4 == 2) {
         if (mUnk_d5a != 0) {
             mUnk_d5a--;
         } else {
-            v4 = (func_0200e6f4() & 0x7fff) << 2 >> 15;
+            v4 = (AdvanceRandomAndSetCaller() & 0x7fff) << 2 >> 15;
             if (v4 != 0) {
                 v4 = 1;
             }
         }
     }
     mUnk_be4[a].mUnk_08 = data_ov054_0216c248[v4];
-    mUnk_cd4[a].mAngleX = (func_0200e6f4() & 0x7fff) << 4 >> 15 << 12;
-    mUnk_cd4[a].mAngleY = (func_0200e6f4() & 0x7fff) << 4 >> 15 << 12;
-    mUnk_cd4[a].mAngleZ = (func_0200e6f4() & 0x7fff) << 4 >> 15 << 12;
+    mUnk_cd4[a].mAngleX = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
+    mUnk_cd4[a].mAngleY = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
+    mUnk_cd4[a].mAngleZ = (AdvanceRandomAndSetCaller() & 0x7fff) << 4 >> 15 << 12;
     mUnk_d5c[a] = 0;
     mUnk_d52 &= (u16) (~(1 << a));
     mUnk_d4e |= (u16) (1 << a);
@@ -285,21 +285,21 @@ BOOL WYougan::func_ov054_021636f0() {
         mUnk_d56 = 0;
         mUnk_d54 = 0;
         mUnk_d4c = 0;
-        mUnk_d57 = (((func_0200e6f4() & 0x7fff) << 2) >> 15) + 7;
-        mUnk_d58 = ((func_0200e6f4() & 0x7fff) * 6) >> 15;
-        mUnk_d59 = ((func_0200e6f4() & 0x7fff) * 10) >> 15;
+        mUnk_d57 = (((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15) + 7;
+        mUnk_d58 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
+        mUnk_d59 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 10) >> 15;
         mUnk_d5a = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_d4e != 0 && mUnk_d50 == 0xffff) {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
             return 1;
         }
         if (mUnk_d57 != 0) {
             if (mUnk_d56 != 0) {
                 mUnk_d56--;
             } else {
-                mUnk_d56 = (((func_0200e6f4() & 0x7fff) << 3) >> 15) + 16;
+                mUnk_d56 = (((AdvanceRandomAndSetCaller() & 0x7fff) << 3) >> 15) + 16;
                 s32 v2 = func_ov054_02164370();
                 if (v2 != -1) {
                     func_ov054_02163c0c(v2);
@@ -316,7 +316,7 @@ BOOL WYougan::func_ov054_021636f0() {
                     mUnk_d4e &= (u16) ~(1 << i);
                     mUnk_d50 |= (u16) (1 << i);
                     if (mUnk_d50 == 0xffff) {
-                        func_ov000_02099884(1);
+                        RequestEndAndAdjustEntry(1);
                         return 1;
                     }
                 } else {
@@ -357,7 +357,7 @@ BOOL WYougan::func_ov054_021636f0() {
                             mUnk_d4e &= (u16) ~(1 << i);
                             mUnk_d50 |= (u16) (1 << i);
                             if (mUnk_d50 == 0xffff) {
-                                func_ov000_02099884(1);
+                                RequestEndAndAdjustEntry(1);
                                 return 1;
                             }
                         }
@@ -441,7 +441,7 @@ s32 WYougan::TryCreateModelsOrLocateTex() {
 s32 WYougan::TryInitOnCreate() {
     UnkStruct_020391e8 v1;
     UnkStruct_020391e8 v2;
-    s32 v3 = data_02085a7c;
+    s32 v3 = gCurrentSlot;
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -469,7 +469,7 @@ s32 WYougan::DrawObject() {
     UnkStruct_020391e8 v4;
     UnkStruct_020391e8 v5;
     UnkStruct_020391e8 v6;
-    s32 v7 = data_02085a7c;
+    s32 v7 = gCurrentSlot;
     if (func_ov054_02162c44_inline(&mCurrentFunc, func_ov054_021629d4_inline3())) {
         return 1;
     }
@@ -539,14 +539,14 @@ void WYougan::RequestEndOnEvent(UnkStruct_020986e0 *a) {
             mUnk_d4e &= (u16) ~(1 << i);
         }
     }
-    this->func_0204d08c();
+    this->RequestEnd();
 }
 
 void WYougan::func_ov054_02162c44(s32 a) {
     UnkStruct_02039208 v1;
     UnkStruct_020391e8 v2;
     UnkStruct_020391e8 v3;
-    s32 v5 = data_02085a7c;
+    s32 v5 = gCurrentSlot;
     v1.z = 0x200000;
     if (func_ov054_02162c44_inline(&mCurrentFunc, func_ov054_021629d4_inline1())) {
         v2.mUnk_04 = data_ov000_020caf18[v5].mUnk_08;

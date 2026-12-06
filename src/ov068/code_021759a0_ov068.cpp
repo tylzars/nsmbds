@@ -158,7 +158,7 @@ BOOL UnkStruct_02179194::func_ov068_0217731c(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020990d4();
         mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
         func_ov000_02099040();
@@ -226,7 +226,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
             return TRUE;
         }
         func_ov000_020a085c();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         UnkStruct_021284e8 *v4 = func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
         mUnk_1d0.func_ov000_020aa990(0);
         mUnk_1d0.func_01ffe778(0, 0);
@@ -307,7 +307,7 @@ void UnkStruct_02179194::StopBeingCarried() {
 
 BOOL UnkStruct_02179194::AdvanceBeingCarriedState() {
     if (func_ov068_02176a84() != 0) {
-        mUnk_2bd = (func_02020608(mUnk_11e))->mUnk_2bd;
+        mUnk_2bd = (GetObjectBySlot(mUnk_11e))->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             mUnk_120.func_ov000_020a4658();
             StartSoundId(0x70, &mUnk_5c);
@@ -383,7 +383,7 @@ BOOL UnkStruct_02179194::func_ov068_02176914(s32 a) {
         mUnk_2c6 = mUnk_2c6 | 1;
     } else {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020990d4();
         mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
         func_ov000_02099040();
@@ -419,7 +419,7 @@ BOOL UnkStruct_02179194::func_ov068_021767c0(s32 a) {
     } else if (v1 != -1) {
         s16 v3;
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020990d4();
         mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
         func_ov000_02099040();
@@ -509,7 +509,7 @@ BOOL UnkStruct_02179194::AdvanceNormalState() {
     if (e != 0) {
         mUnk_c0 = 0x4000;
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -635,8 +635,8 @@ s32 UnkStruct_02179194::DrawObject() {
 void UnkStruct_02179194::NotifyEndRequested() {}
 
 s32 UnkStruct_02179194::Release() {
-    for (s32 i = 0; i < func_020202a0(); i++) {
-        UnkStruct_021284e8 *v1 = func_02020608(i);
+    for (s32 i = 0; i < GetSlotCount(); i++) {
+        UnkStruct_021284e8 *v1 = GetObjectBySlot(i);
         if (v1 != 0 && v1->mUnk_688 == this) {
             func_ov011_0212bde0(v1, this);
         }
@@ -678,7 +678,7 @@ void UnkStruct_02179194::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 }
 
 void UnkStruct_02179194::ReactToGroundPoundDive() {
-    UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 v3;
     u8 v2 = func_ov000_020a047c((UnkStruct_020986e0 *) v1);
     s32 v4 = (mUnk_390.mUnk_08 + mUnk_39c.mUnk_08) >> 1;

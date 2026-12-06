@@ -103,7 +103,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
 }
 
 s32 UnkStruct_02138fb8::AdvanceOnExecute() {
-    func_0200e6f4();
+    AdvanceRandomAndSetCaller();
     for (s32 v1 = 0; v1 < 2; v1++) {
         mUnk_1a4[v1].UpdateItem();
     }
@@ -146,9 +146,9 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
                 if (func_ov130_021374e8() == 2) {
                     func_ov130_02137450(0);
                     data_ov130_02137de4 = 336;
-                    func_02024bec(336, 0, 0x7fff);
+                    RequestObjectIfChangedWithValue(336, 0, 0x7fff);
                 } else {
-                    func_02024bec(331, 0, 0x7fff);
+                    RequestObjectIfChangedWithValue(331, 0, 0x7fff);
                 }
                 mUnk_22e = 3;
             }

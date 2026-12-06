@@ -750,7 +750,7 @@ u8 TakeDeckIndex(void) {
             }
         }
     }
-    s32 randomValue = (func_0200e6f4() & 0x7fffffff) >> 19;
+    s32 randomValue = (AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19;
     s32 skipCount = availableCount * randomValue >> 12;
     for (s32 k = 0; k < 52; k++) {
         u64 availableMask = gDeckAvailableMask;
@@ -776,7 +776,7 @@ void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(UnkStruct_020391e8 *homeP
     mPos.mUnk_08 = GetOffscreenTopPosY();
     mPlayerIndex = playerIndex;
     mPos.mUnk_04 = 524288;
-    mSpeedPerCall = (func_02045fb8(&mTargetPos, &mPos.mUnk_04)).func_02045f60(256);
+    mSpeedPerCall = (ComputePairDifference(&mTargetPos, &mPos.mUnk_04)).ComputeMultiplied(256);
     if (mSpeedPerCall.mUnk_04 < 0) {
         mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
     }
@@ -792,7 +792,7 @@ void UnkStruct_020d9314::ResetWithNewDeckIndex() {
     mPos.mUnk_08 = mTargetPos.mUnk_08;
     mPos.mUnk_08 = GetOffscreenTopPosY();
     mPos.mUnk_04 = 524288;
-    mSpeedPerCall = (func_02045fb8(&mTargetPos, &mPos.mUnk_04)).func_02045f60(256);
+    mSpeedPerCall = (ComputePairDifference(&mTargetPos, &mPos.mUnk_04)).ComputeMultiplied(256);
     if (mSpeedPerCall.mUnk_04 < 0) {
         mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
     }
@@ -872,7 +872,7 @@ void UnkStruct_020d9314::DrawAtOffset(UnkStruct_020391e8 *offsetPos) {
     if (mIsBlinking != 0 && (data_0208b668 & 8) != 0) {
         return;
     }
-    UnkStruct_020391e8 drawPos = mPos.func_02045ff4(&offsetPos->mUnk_04);
+    UnkStruct_020391e8 drawPos = mPos.ComputeSum(&offsetPos->mUnk_04);
     s32 drawLeft = drawPos.mUnk_04 >> 12;
     s32 drawTop = (drawPos.mUnk_08 >> 12) + 24;
     s32 imageSlot = 0;
@@ -956,7 +956,7 @@ void UnkStruct_020d977c::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
 }
 
 UnkStruct_020391e8 UnkStruct_020d977c::GetAmountPos() {
-    return mAmountPos.func_02045ff4(&mOffsetPos.mUnk_04);
+    return mAmountPos.ComputeSum(&mOffsetPos.mUnk_04);
 }
 
 UnkStruct_020391e8 UnkStruct_020d977c::GetTouchPos() {
@@ -968,11 +968,11 @@ UnkStruct_020391e8 UnkStruct_020d977c::GetTouchPos() {
 }
 
 UnkStruct_020391e8 UnkStruct_020d977c::GetTallyPos() {
-    return mTallyPos.func_02045ff4(&mOffsetPos.mUnk_04);
+    return mTallyPos.ComputeSum(&mOffsetPos.mUnk_04);
 }
 
 UnkStruct_020391e8 UnkStruct_020d977c::GetMarkerPos() {
-    return mMarkerPos.func_02045ff4(&mOffsetPos.mUnk_04);
+    return mMarkerPos.ComputeSum(&mOffsetPos.mUnk_04);
 }
 
 void UnkStruct_020d977c::GiveUpWithTally(s32 a) {
@@ -1032,8 +1032,8 @@ void UnkStruct_020d977c::StartOffsetMoveToPos(UnkStruct_020391e8 *targetPos) {
         mOffsetPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
         mLayer = -1;
     }
-    mTargetOffsetPos = func_02045fb8(targetPos, &mMarkerPos.mUnk_04);
-    mSpeedPerCall = (func_02045fb8(&mOffsetPos, &mTargetOffsetPos.mUnk_04)).func_02045e10();
+    mTargetOffsetPos = ComputePairDifference(targetPos, &mMarkerPos.mUnk_04);
+    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mUnk_04)).ComputeLength();
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 

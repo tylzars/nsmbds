@@ -11,7 +11,7 @@ BOOL UnkStruct_0217bac8::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mUnk_e1c == 2) {
         if (mUnk_e24 == 0) {
-            func_ov000_0209adb0(0);
+            RequestEndIfOutOfBounds(0);
         } else {
             s32 v1;
             s32 v2;
@@ -21,7 +21,7 @@ BOOL UnkStruct_0217bac8::AdvanceNormalState() {
                 v3 = -v3;
             }
             if (v3 >= 0x100) {
-                func_ov000_0209adb0(0);
+                RequestEndIfOutOfBounds(0);
             }
         }
         mUnk_4cc.func_ov000_020a4714();
@@ -36,7 +36,7 @@ BOOL UnkStruct_0217bac8::AdvanceNormalState() {
         mUnk_afc.func_ov000_020a4714();
         mUnk_bac.func_ov000_020a4714();
     } else {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }
@@ -98,7 +98,7 @@ BOOL UnkStruct_0217bac8::IsOutsideView() {
         v1.mUnk_04 = mUnk_384.mUnk_08 << 12;
         v1.mUnk_08 = mUnk_36c.mUnk_04 << 11;
         v1.mUnk_0c = mUnk_36c.mUnk_08 << 11;
-        if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, data_02085a7c) != 0) {
+        if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, gCurrentSlot) != 0) {
             mUnk_e10 = 1;
         }
         return FALSE;

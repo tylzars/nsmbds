@@ -254,8 +254,8 @@ void UnkStruct_020c970c::func_ov129_020cc39c() {
 
 void UnkStruct_020c970c::ShuffleCards(UnkStruct_020c984c **cards, s32 count) {
     for (s32 i = 0; i < count; i++) {
-        s32 firstIndex = (func_0200e6f4() >> 16 & 0x7fff) * count >> 15;
-        s32 secondIndex = (func_0200e6f4() >> 16 & 0x7fff) * count >> 15;
+        s32 firstIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * count >> 15;
+        s32 secondIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * count >> 15;
         UnkStruct_020c984c *swapped = cards[firstIndex];
         cards[firstIndex] = cards[secondIndex];
         cards[secondIndex] = swapped;
@@ -639,7 +639,7 @@ void UnkStruct_020c970c::StartCardRequests() {
             if (ComputeHandTotal(i) < 21) {
                 mAutoDoneTimers[i] = 0;
             } else {
-                mAutoDoneTimers[i] = ((func_0200e6f4() >> 16 & 0x7fff) * 20 >> 15) + 50;
+                mAutoDoneTimers[i] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15) + 50;
             }
             mIsDoneByPlayer[i] = 0;
         }
@@ -685,7 +685,7 @@ void UnkStruct_020c970c::AdvanceCardRequestOrDone() {
     if (mPlacedCardCount < mHandedOutCardCount) {
         AddDeckCardToHand(mCurrentPlayer);
         if (ComputeHandTotal(mCurrentPlayer) >= 21) {
-            mAutoDoneTimers[mCurrentPlayer] = ((func_0200e6f4() >> 16 & 0x7fff) * 20 >> 15) + 50;
+            mAutoDoneTimers[mCurrentPlayer] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15) + 50;
         }
         mAfterActionTimer = 60;
         return;

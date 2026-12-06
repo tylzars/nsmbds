@@ -220,7 +220,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020990d4();
         if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
             mUnk_cc.y = 0;
@@ -246,7 +246,7 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020990d4();
         if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
             mUnk_cc.y = 0;
@@ -277,7 +277,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mHasCreatorBit != 0 && mHasLanded == 0) {
             mUnk_5c.x = mUnk_5c.x + data_ov000_020caed8[0].x;
         }
@@ -327,7 +327,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
     } else {
         func_ov000_020a08c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         s32 contactBits = func_ov000_020990d4();
         if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
             if (mUnk_c4 != 0) {
@@ -382,7 +382,7 @@ void Bombhei::StopBeingThrown() {
 
 BOOL Bombhei::AdvanceBeingCarriedState() {
     if (TryExpireFuse() != 0) {
-        mUnk_2bd = func_02020608(mUnk_11e)->mUnk_2bd;
+        mUnk_2bd = GetObjectBySlot(mUnk_11e)->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             mUnk_120.func_ov000_020a4658();
             StartSoundId(0x70, &mUnk_5c);
@@ -431,7 +431,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
         mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         s32 contactBits = func_ov000_020990d4();
         func_ov000_020998e4(0x300, 0x800, 0x800);
         mUnk_1d0.func_ov000_020aa990(contactBits);
@@ -506,9 +506,9 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
             s32 l14 = cellIndex;
             s32 transientKind = 22;
             for (; cellIndex < 2; cellIndex++) {
-                s32 tileFlags = data_ov000_020cad40->func_ov000_020af8f0(blockColumn, blockRow, data_02085a7c);
+                s32 tileFlags = data_ov000_020cad40->func_ov000_020af8f0(blockColumn, blockRow, gCurrentSlot);
                 if ((tileFlags & 0x1c0000) != 0) {
-                    data_ov000_020cad40->func_ov000_020af30c(blockColumn, blockRow, l8, l8);
+                    data_ov000_020cad40->WriteTileValueFromTable(blockColumn, blockRow, l8, l8);
                     UnkStruct_02039208 piecePosition(blockColumn << 12, blockWorldY, 0x200000);
                     u32 initByte;
                     if ((tileFlags & 0x40000) != 0) {
@@ -528,7 +528,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
         if (mExplosionFrames < 16) {
             return 1;
         }
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     }
     return 1;
 }
@@ -747,7 +747,7 @@ BOOL Bombhei::AdvanceNormalState() {
     Unk0214bcecFn f = func_ov042_0214bcec_inline27();
     BOOL e = mCurrentFunc == f;
     if (e == 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return 1;
 }

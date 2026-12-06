@@ -81,7 +81,7 @@ void BigPukupuku::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL BigPukupuku::func_ov067_021764e8() {
-    s32 v1 = data_ov000_020cae0c[data_02085a7c];
+    s32 v1 = data_ov000_020cae0c[gCurrentSlot];
     v1 = v1 - 0x30000;
     if (mUnk_5c.y >= v1) {
         mUnk_5c.y = v1;
@@ -222,10 +222,10 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 v4 = func_02043b6c(v8, v9) - 0x4000;
             }
             func_020433f8(&mUnk_9c.mUnk_04, v4, 0x100);
-            UnkStruct_02039208 f = func_02045b90(&e, &mUnk_5c);
+            UnkStruct_02039208 f = ComputeVectorDifference(&e, &mUnk_5c);
             f.z = 0;
             f = func_ov000_02098814(f);
-            f.func_02045abc(0xc00);
+            f.MultiplyInPlace(0xc00);
             s32 v10 = f.x;
             s32 v11 = f.y;
             mUnk_cc.x = v10;
@@ -342,7 +342,7 @@ s32 BigPukupuku::TryInitOnCreate() {
 
 BOOL BigPukupuku::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_3d2 != 0) {
         mUnk_3d2--;
     }

@@ -6,7 +6,7 @@
 struct Unk0200bed4A;
 struct Unk0200c600;
 
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern s32 data_ov000_020cad94[];
 extern u32 data_02085aa4;
 extern s32 data_0208770c;

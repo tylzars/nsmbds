@@ -54,7 +54,7 @@ s32 UnkStruct_02133428::TryInitOnCreate() {
 
 BOOL UnkStruct_02133428::AdvanceNormalState() {
     if (mUnk_4a0 == 0) {
-        if (func_ov000_0209adb0(0)) {
+        if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }
@@ -75,7 +75,7 @@ BOOL UnkStruct_02133428::AdvanceNormalState() {
         }
         a = -a;
         if (mUnk_5c.y >= a + 0x20000) {
-            func_0204d08c();
+            RequestEnd();
             return TRUE;
         }
     }
@@ -85,7 +85,7 @@ BOOL UnkStruct_02133428::AdvanceNormalState() {
     v1.mUnk_08 = 0x20000;
     v1.mUnk_0c = 0x8000;
     if (func_ov000_0209ae88(&mUnk_5c, &v1, mUnk_2be)) {
-        func_0204d08c();
+        RequestEnd();
     }
     return TRUE;
 }

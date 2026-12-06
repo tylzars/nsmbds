@@ -225,7 +225,7 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
     mRopeNsbtx.mUnk_10[2].mUnk_08 = pointOffset.mUnk_08;
     mEndBounds[0].RefreshPointsFromOwner();
     mEndBounds[1].RefreshPointsFromOwner();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

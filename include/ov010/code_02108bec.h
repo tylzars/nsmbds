@@ -569,7 +569,7 @@ public:
     void StartSecondAnm(s32 b);
     void func_ov010_02120a98();
     void StartAnm(s32 b, s32 c, s32 d, s32 e, u16 f);
-    void func_02020618(s32 b);
+    void SetSlotObject(s32 b);
     s32 func_ov011_0212b1d4();
     void func_ov011_0212b26c(UnkStruct_020986e0 *b);
     BOOL func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f);

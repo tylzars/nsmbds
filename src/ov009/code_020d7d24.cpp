@@ -146,7 +146,7 @@ void UnkStruct_020d7d24::func_ov009_020d8360() {
         mMotionQuadraticCoefficient = 0x29;
         mWaitFrames = 0;
         StartMotion(0, 0x11f);
-        mWaitLimit = func_0200e6f4() >> 16 & 0xff;
+        mWaitLimit = AdvanceRandomAndSetCaller() >> 16 & 0xff;
     }
     func_02043464(&mScale, 0x11f, 0x29);
     mMotionFrames = mMotionFrames + 1;
@@ -190,7 +190,7 @@ void UnkStruct_020d7d24::func_ov009_020d813c() {
             mState = 3;
             mMotionKind = 4;
             mAngle = 0x4000;
-            mWaitLimit = (func_0200e6f4() >> 16 & 0xff) + 0x3c;
+            mWaitLimit = (AdvanceRandomAndSetCaller() >> 16 & 0xff) + 0x3c;
             mDirectionSign = mDirectionSign == 1 ? -1 : 1;
             data_ov009_020dc164->mKinojiNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x2000;
         }
@@ -271,14 +271,14 @@ void UnkStruct_020d7d24::StartMotion(s32 a, s32 b) {
 }
 
 void UnkStruct_020d7d24::StartRandomMotion(s32 a, s32 b, s32 c, u8 d) {
-    if ((func_0200e6f4() >> 16 & 1) == 0) {
+    if ((AdvanceRandomAndSetCaller() >> 16 & 1) == 0) {
         a = b;
     }
     StartMotion(a, c);
     if (d == 0) {
         return;
     }
-    mDirectionSign = (func_0200e6f4() >> 16 & 1) != 0 ? 1 : -1;
+    mDirectionSign = (AdvanceRandomAndSetCaller() >> 16 & 1) != 0 ? 1 : -1;
 }
 
 void UnkStruct_020d7d24::ClampPosX() {

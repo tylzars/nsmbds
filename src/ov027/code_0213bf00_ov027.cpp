@@ -113,7 +113,7 @@ BOOL Basabasa::func_ov027_0213c814() {
 }
 
 BOOL Basabasa::func_ov027_0213c73c() {
-    UnkStruct_021284e8 *v1 = func_02020608(mUnk_54f);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         StartSoundId(0xa5, &mUnk_5c);
         mUnk_c0 = -0x2000;
@@ -132,7 +132,7 @@ BOOL Basabasa::func_ov027_0213c73c() {
 }
 
 BOOL Basabasa::func_ov027_0213c5a0() {
-    UnkStruct_021284e8 *v1 = func_02020608(mUnk_54f);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         mUnk_54e = 1;
         mUnk_3f4[mUnk_54e].func_02019440(0, 0, 0xc00, 0);
@@ -233,7 +233,7 @@ s32 Basabasa::TryInitOnCreate() {
 
 BOOL Basabasa::AdvanceNormalState() {
     AdvanceCurrentFunc();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_3d2 != 0) {
         mUnk_3d2 = mUnk_3d2 - 1;
     }

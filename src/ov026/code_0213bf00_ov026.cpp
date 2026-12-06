@@ -142,7 +142,7 @@ BOOL Hanabi::func_ov026_0213d500() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_4f1 = 1;
             mUnk_cc.y = 0;
@@ -176,7 +176,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -234,7 +234,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             u8 v1 = func_ov000_0209acd4(this, &mUnk_5c);
             mUnk_cc.y = 0;
@@ -261,7 +261,7 @@ BOOL Hanabi::func_ov026_0213cd88() {
         mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -322,7 +322,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
         mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -340,11 +340,11 @@ BOOL Hanabi::func_ov026_0213cc44() {
 BOOL Hanabi::func_ov026_0213cb64() {
     if (mCurrentFuncStep == 0) {
         mUnk_cc.y = 0x4000;
-        mUnk_4ec = ((func_0200e6f4() & 0x7fff) * 3 >> 15) * 4 + 0x10;
+        mUnk_4ec = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15) * 4 + 0x10;
         StartSoundId(0x40, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + (data_ov000_020c4ed0[mUnk_2bd] << 2);
         if (mUnk_4ec == 0) {
             SetCurrentFunc(func_ov026_0213bf00_inline17());
@@ -358,7 +358,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
 BOOL Hanabi::func_ov026_0213ca74() {
     if (mCurrentFuncStep == 0) {
         {
-            UnkStruct_02039208 a = func_02045bdc(&mUnk_5c, &mUnk_8c);
+            UnkStruct_02039208 a = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
             CreateEmitterAt(0xb2, &a);
             CreateEmitterAt(0xb3, &a);
             CreateEmitterAt(0xb4, &a);
@@ -377,7 +377,7 @@ BOOL Hanabi::func_ov026_0213ca74() {
         if (mUnk_4f1 < 0x10) {
             return TRUE;
         }
-        func_0204d08c();
+        RequestEnd();
     }
     return TRUE;
 }
@@ -448,7 +448,7 @@ BOOL Hanabi::AdvanceNormalState() {
         }
     }
     AdvanceCurrentFunc();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_3d2 != 0) {
         mUnk_3d2 = mUnk_3d2 - 1;
     }
@@ -534,7 +534,7 @@ BOOL Hanabi::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_020a0a70();
     AdvanceVisualsAfterMove();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 

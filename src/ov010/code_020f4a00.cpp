@@ -234,7 +234,7 @@ s32 UnkStruct_021270c8::Release() {
 void UnkStruct_021270c8::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     mBounds.func_ov000_020ab350();
     mUnk_120.func_ov000_020a4658();
-    this->func_0204d08c();
+    this->RequestEnd();
 }
 
 inline UnkStruct_021270c8::~UnkStruct_021270c8() {}

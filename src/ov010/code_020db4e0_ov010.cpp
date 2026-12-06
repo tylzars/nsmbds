@@ -174,7 +174,7 @@ s32 VerticalQuadMover::TryInitOnCreate() {
 }
 
 BOOL VerticalQuadMover::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return 1;
     }
     AdvanceCurrentFunc(0);

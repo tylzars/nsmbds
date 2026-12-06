@@ -57,7 +57,7 @@ BOOL Barrel::func_ov096_02187cb0() {
     Unk0201b0e8B *v1 = mUnk_4ac.mUnk_10;
     while (v1 != 0) {
         if (v1->mUnk_04->mUnk_11c == 1) {
-            mUnk_4a7 = func_02020608(mUnk_120.mUnk_a7)->mPower;
+            mUnk_4a7 = GetObjectBySlot(mUnk_120.mUnk_a7)->mPower;
             return TRUE;
         }
         v1 = v1->mUnk_0c;
@@ -129,7 +129,7 @@ BOOL Barrel::func_ov096_021879c8(s32 a) {
                 mUnk_5c.y = v2;
                 mUnk_cc.y = 0;
                 mUnk_494 = 0x80;
-                UnkStruct_02039208 v3(mUnk_5c.x, data_ov000_020cae0c[data_02085a7c], 0x80000);
+                UnkStruct_02039208 v3(mUnk_5c.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(0x173, &mUnk_5c);
                 func_ov054_021646e0(mUnk_5c.x, 2);
@@ -219,7 +219,7 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
                     mUnk_4ac.mUnk_4e = mUnk_4ac.mUnk_4e & ~0x40;
                 } else {
                     mUnk_4ac.mUnk_4e = mUnk_4ac.mUnk_4e | 0x40;
-                    func_02020608(0)->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
+                    GetObjectBySlot(0)->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                     SetCurrentFunc(&Barrel::func_ov096_02187654, 0);
                 }
             }
@@ -263,7 +263,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
             }
             if (mUnk_5c.y > mUnk_490) {
                 SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
-                UnkStruct_02039208 v3(mUnk_5c.x, data_ov000_020cae0c[data_02085a7c], 0x80000);
+                UnkStruct_02039208 v3(mUnk_5c.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(0x173, &mUnk_5c);
                 func_ov054_021646e0(mUnk_5c.x, 2);
@@ -290,7 +290,7 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
         }
         if (mUnk_5c.y > mUnk_490) {
             SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
-            UnkStruct_02039208 v3(mUnk_5c.x, data_ov000_020cae0c[data_02085a7c], 0x80000);
+            UnkStruct_02039208 v3(mUnk_5c.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
             v3.y = v3.y - 0x8000;
             StartSoundId(0x173, &mUnk_5c);
             func_ov054_021646e0(mUnk_5c.x, 2);
@@ -344,7 +344,7 @@ BOOL Barrel::func_ov096_02187250(s32 a) {
 }
 
 BOOL Barrel::AdvanceNormalState() {
-    mUnk_490 = data_ov000_020cae0c[data_02085a7c];
+    mUnk_490 = data_ov000_020cae0c[gCurrentSlot];
     (this->*mCurrentFunc)(0);
     if (mUnk_49e != 0) {
         mUnk_49e = mUnk_49e - 1;
@@ -417,9 +417,9 @@ BOOL Barrel::AdvanceNormalState() {
         }
     }
     mUnk_4ac.RefreshPointsFromOwner();
-    func_ov000_0209c85c();
+    AdvancePositionByAngle();
     if (mUnk_4a8 == 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }
@@ -440,7 +440,7 @@ s32 Barrel::TryInitOnCreate() {
     mUnk_9c.mUnk_04 = 0x4000;
     mUnk_9c.mUnk_08 = 0x4000;
     mUnk_5c.z = 0x60000;
-    mUnk_490 = data_ov000_020cae0c[data_02085a7c];
+    mUnk_490 = data_ov000_020cae0c[gCurrentSlot];
     mUnk_4ac.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
     mUnk_4ac.mUnk_4e = 6;
     mUnk_4ac.AddToList();

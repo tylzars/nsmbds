@@ -192,9 +192,9 @@ BOOL UnkStruct_02175574::func_ov057_02172b30(s32 a) {
                 for (s32 i = 0; i < 3; i++) {
                     func_ov000_020a0b64(0x42, 0xb, &mUnk_5c, 0, 0, 0);
                 }
-                func_0204d08c();
-                if (mUnk_3d8 != 0) {
-                    *mUnk_3d8 = 0;
+                RequestEnd();
+                if (mEntryFlagsPointer != 0) {
+                    *mEntryFlagsPointer = 0;
                 }
             }
         }
@@ -237,7 +237,7 @@ s32 UnkStruct_02175574::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_02175574::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);

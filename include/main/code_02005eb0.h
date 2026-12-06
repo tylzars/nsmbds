@@ -49,7 +49,7 @@ extern void (*data_02039970[3])(void *a, s32 b);
 extern u8 data_02085a18;
 extern u8 data_02085a14;
 extern s32 data_02085a84;
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern const char data_02026258[];
 
 #ifdef __cplusplus
@@ -72,7 +72,7 @@ u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);
 s32 func_020201b8(s32 a);
 u32 func_02020240(s32 a);
-void func_020202b0(u32 a);
+void SetSlotCount(u32 a);
 void func_02020290(u32 a);
 void func_02020270(s32 a, u32 b);
 

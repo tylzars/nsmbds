@@ -173,7 +173,7 @@ void UnkStruct_021330a4::func_ov020_02130f1c() {
     }
     for (s32 i = 0; i < 3; i++) {
         UnkStruct_020391e8 v2;
-        v2 = v1.func_02045ff4(&mUnk_84c[i].mUnk_04);
+        v2 = v1.ComputeSum(&mUnk_84c[i].mUnk_04);
         s32 x = v2.mUnk_04;
         s32 y = v2.mUnk_08;
         mUnk_538[i].mUnk_14.mUnk_00 = x;
@@ -702,7 +702,7 @@ s32 UnkStruct_021330a4::TryInitOnCreate() {
 
 BOOL UnkStruct_021330a4::AdvanceNormalState() {
     if (!(u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
-        if (func_ov000_0209adb0(0)) {
+        if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }
@@ -780,7 +780,7 @@ BOOL UnkStruct_021330a4::IsOutsideView() {
     } else {
         v1.y = v1.y + mUnk_8a0;
     }
-    if (func_0200ae9c((Unk0200ace4 *) &v1, &mUnk_528, data_02085a7c)) {
+    if (func_0200ae9c((Unk0200ace4 *) &v1, &mUnk_528, gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;

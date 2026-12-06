@@ -50,7 +50,7 @@ void UnkStruct_0213c55c::func_ov022_0213c2ec() {
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + data_ov022_0213c4c8[mUnk_2bd];
     v1.y = v1.y + data_ov022_0213c4e8[mUnk_2bd];
-    func_ov000_0209c178(0x94, a | 2, &v1);
+    CreateObjectByKind(0x94, a | 2, &v1);
 }
 
 void UnkStruct_0213c55c::func_ov022_0213c248() {
@@ -62,7 +62,7 @@ void UnkStruct_0213c55c::func_ov022_0213c248() {
     v1.x = v1.x + data_ov022_0213c4f8[mUnk_2bd];
     v1.y = v1.y + data_ov022_0213c4d8[mUnk_2bd];
     v1.z = -0x100000;
-    func_ov000_0209c178(0x1c, a, &v1);
+    CreateObjectByKind(0x1c, a, &v1);
 }
 
 BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
@@ -72,7 +72,7 @@ BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
         mTimerTableIndex = 0;
     } else if (mCurrentFuncStep != -1) {
         if (GetTileValueAtFixedPos(mUnk_5c.x + 0x8000, mUnk_5c.y - 0x8000) == 0) {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
             return TRUE;
         }
         s32 a;
@@ -95,9 +95,9 @@ BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
                 return TRUE;
             }
         }
-        if (data_ov000_020cace0[data_02085a7c] == 2) {
-            if (mUnk_5c.y - 0x18000 < data_ov000_020cae0c[data_02085a7c]) {
-                func_ov000_02099884(1);
+        if (data_ov000_020cace0[gCurrentSlot] == 2) {
+            if (mUnk_5c.y - 0x18000 < data_ov000_020cae0c[gCurrentSlot]) {
+                RequestEndAndAdjustEntry(1);
                 return TRUE;
             }
         }

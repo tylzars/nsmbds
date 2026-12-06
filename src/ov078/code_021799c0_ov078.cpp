@@ -346,7 +346,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_020a0a70();
     mUnk_3f4.mUnk_90.func_0201feb8();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -357,7 +357,7 @@ s32 Hojiro::TryCreateModelsOrLocateTex() {
 }
 
 void Hojiro::func_ov078_02179e34() {
-    UnkStruct_021284e8 *v1 = func_020205ec();
+    UnkStruct_021284e8 *v1 = GetCurrentSlotObject();
     UnkStruct_02039208 v4 = v1->mUnk_5c;
     UnkStruct_02039208 v5 = v1->mUnk_8c;
     s32 v2 = v1->mUnk_11e;
@@ -476,7 +476,7 @@ s32 Hojiro::TryInitOnCreate() {
 
 BOOL Hojiro::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_5a8 == 0) {
         mUnk_4bc.func_ov000_020a4714();
     }

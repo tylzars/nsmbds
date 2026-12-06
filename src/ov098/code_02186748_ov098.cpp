@@ -183,7 +183,7 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
 }
 
 void UnkStruct_02189604::KnockBackSlot(s32 slot) {
-    UnkStruct_021284e8 *slotObject = func_02020608(slot);
+    UnkStruct_021284e8 *slotObject = GetObjectBySlot(slot);
     UnkStruct_020391e8 knockVector(
         *func_ov098_0218748c_inline((vu8) ((slotObject->mUnk_5c.x - mUnk_5c.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
@@ -235,7 +235,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
             mContentOffsetY = 0;
             CreateContentAndSetPointValue();
             mIsUsed = 1;
-            *mUnk_3d8 |= 2;
+            *mEntryFlagsPointer |= 2;
             if (mContentKind == 0) {
                 mContentDirection = 0;
             }
@@ -375,7 +375,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
             contentObject->mUnk_5ca = 1;
         }
     }
-    func_0204d08c();
+    RequestEnd();
 }
 
 s32 UnkStruct_02189604::TryCreateModelsOrLocateTex() {
@@ -495,7 +495,7 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
     mBreakSlots[1] = -1;
     mIsBreakPending = 0;
     if (mUnk_a8a == 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }

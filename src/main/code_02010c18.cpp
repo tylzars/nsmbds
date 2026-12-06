@@ -143,7 +143,7 @@ void InitByteExchange(void) {
     }
     data_02088a50 = 0;
     data_02088a4c = 0;
-    func_02044308(&data_02088a68, func_020442dc());
+    func_02044308(&gByteExchangeRandomState, func_020442dc());
 }
 
 void ResetByteExchange(void) {
@@ -318,8 +318,8 @@ BOOL func_02011058(void) {
             }
             if (func_0200eacc(0, 40) == 0) {
                 if (func_02046c78()) {
-                    data_02088a48++;
-                    a = AdvanceRandomState(&data_02088a68.mUnk_00);
+                    gRandomAdvanceCount++;
+                    a = AdvanceRandomState(&gByteExchangeRandomState.mUnk_00);
                     func_0200eb00(36, a & 0xff);
                     func_0200eb00(37, (a >> 8) & 0xff);
                     func_0200eb00(38, (a >> 16) & 0xff);
@@ -336,8 +336,8 @@ BOOL func_02011058(void) {
                 n = func_0200eacc(0, 39);
                 m = func_0200eacc(0, 38);
                 b = d | ((n << 24) | (m << 16) | (e << 8));
-                func_02044308(&data_02088a68, b);
-                data_02088a48 = 0;
+                func_02044308(&gByteExchangeRandomState, b);
+                gRandomAdvanceCount = 0;
                 func_0200eb00(40, 0);
                 data_02088a50 = 0;
             }
@@ -466,7 +466,7 @@ inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
 }
 
 u32 gParticipantMasks[4];
-UnkStruct_02006ee4 data_02088a68;
+UnkStruct_02006ee4 gByteExchangeRandomState;
 MessageQueue gSendQueue;
 u8 data_02088a58[4];
 Unk02088adc data_02088adc[4];
@@ -475,6 +475,6 @@ u8 data_02088a50;
 u8 data_02088a64[4];
 u8 data_02088a54[4];
 u32 gReservedMask;
-u8 data_02088a48;
+u8 gRandomAdvanceCount;
 u8 gSendBytes[32];
 u8 data_02088a5c[4];

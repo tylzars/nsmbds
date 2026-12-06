@@ -48,8 +48,8 @@ BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        for (s32 i = 0; i < func_020202a0(); i++) {
-            UnkStruct_021284e8 *v1 = func_02020608(i);
+        for (s32 i = 0; i < GetSlotCount(); i++) {
+            UnkStruct_021284e8 *v1 = GetObjectBySlot(i);
             if (v1 == 0) {
                 continue;
             }
@@ -120,7 +120,7 @@ BOOL ObjE3Ring::func_ov054_021534cc(s32 a) {
         if (mUnk_3e4 != 0) {
             s32 v1 = mScale.x - 0x120;
             if (v1 < 0) {
-                func_ov000_02099884(mUnk_3e4);
+                RequestEndAndAdjustEntry(mUnk_3e4);
                 return TRUE;
             }
             mScale.x = v1;
@@ -157,7 +157,7 @@ s32 ObjE3Ring::TryCreateModelsOrLocateTex() {
 }
 
 BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
-    BOOL isGiant = func_02020608(a)->mPower == 3;
+    BOOL isGiant = GetObjectBySlot(a)->mPower == 3;
     s32 v1 = 0x10000;
     s32 v2 = 0x18000;
     if (isGiant) {
@@ -183,7 +183,7 @@ BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
 }
 
 void ObjE3Ring::func_ov054_021532bc(s32 a) {
-    UnkStruct_021284e8 *v1 = func_02020608(a);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
     if (v1 != 0) {
         UnkStruct_02039208 *v2 = &v1->mUnk_5c;
         UnkStruct_02039208 *v3 = &v1->mUnk_8c;
@@ -215,7 +215,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
     mUnk_8c.y = 0x18000;
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     mUnk_5c.z = 0x100000;
-    for (s32 i = 0; i < func_020202a0(); i++) {
+    for (s32 i = 0; i < GetSlotCount(); i++) {
         func_ov054_021532bc(i);
         mUnk_4cc[i].mUnk_04 = mUnk_4b4[i].mUnk_04;
         mUnk_4cc[i].mUnk_08 = mUnk_4b4[i].mUnk_08;
@@ -227,7 +227,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
 
 BOOL ObjE3Ring::AdvanceNormalState() {
     func_ov054_02153804(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

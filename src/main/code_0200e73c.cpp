@@ -473,10 +473,10 @@ void func_0200e798(void) {
 }
 
 void func_0200e748(void) {
-    func_02044308(&data_02088a68, data_02088840);
-    data_02088a48++;
-    AdvanceRandomState(&data_02088a68.mUnk_00);
-    data_02088a48 = 0;
+    func_02044308(&gByteExchangeRandomState, data_02088840);
+    gRandomAdvanceCount++;
+    AdvanceRandomState(&gByteExchangeRandomState.mUnk_00);
+    gRandomAdvanceCount = 0;
 }
 
 BOOL func_0200e73c(void) {

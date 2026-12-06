@@ -98,7 +98,7 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk0204428
     UnkStruct_020391e8 f((s32) c.mUnk_00 >> 1 << 12, c.mUnk_02 >> 1 << 12);
     UnkStruct_020391e8 g(firstPoint->mUnk_00 + secondPoint->mUnk_00 >> 1 << 12,
                          firstPoint->mUnk_02 + secondPoint->mUnk_02 >> 1 << 12);
-    if (f.func_02045cd0() == 0) {
+    if (f.TryNormalize() == 0) {
         return 0;
     }
     s32 h = f.mUnk_04;
@@ -108,12 +108,12 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk0204428
     if (h < 1401) {
         return 0;
     }
-    if (e.func_02045e10() < 196608) {
+    if (e.ComputeLength() < 196608) {
         UnkStruct_020391e8 i(f.mUnk_04, f.mUnk_08);
         i.mUnk_08 = (s64) i.mUnk_08 * 3072 + 0x800 >> 12;
-        f.func_02045f14(FX_Div(98304, i.func_02045e10()));
-        UnkStruct_020391e8 j = g.func_02045ff4(&f.mUnk_04);
-        UnkStruct_020391e8 k = func_02045fb8(&g, &f.mUnk_04);
+        f.MultiplyInPlace(FX_Div(98304, i.ComputeLength()));
+        UnkStruct_020391e8 j = g.ComputeSum(&f.mUnk_04);
+        UnkStruct_020391e8 k = ComputePairDifference(&g, &f.mUnk_04);
         firstPoint->mUnk_00 = j.mUnk_04 >> 12;
         firstPoint->mUnk_02 = j.mUnk_08 >> 12;
         secondPoint->mUnk_00 = k.mUnk_04 >> 12;
@@ -205,7 +205,7 @@ void DrawRibbons(void) {
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 a(0, 0, -4088);
-    a.func_02045808(-8192);
+    a.RotateYZ(-8192);
     reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
                           ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;

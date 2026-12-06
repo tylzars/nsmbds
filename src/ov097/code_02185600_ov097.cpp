@@ -97,7 +97,7 @@ s32 UnkStruct_02188844::DrawObject() {
     s32 v6;
     UnkStruct_020030d8 *v2 = mPoints;
     UnkStruct_02039208 v1 = mUnk_5c;
-    if (data_ov000_020cadb4[data_02085a7c] != 0x1000) {
+    if (data_ov000_020cadb4[gCurrentSlot] != 0x1000) {
         v1.y -= 0x1000;
     }
     v5 = (v2->mUnk_04 - 0x2000) >> 8;
@@ -192,7 +192,7 @@ BOOL UnkStruct_02188844::AdvanceNormalState() {
     for (s32 i = 0; i < 11; i++) {
         mSegments[i].RefreshPointsFromOwner();
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

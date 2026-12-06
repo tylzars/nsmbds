@@ -82,7 +82,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
         }
         func_ov000_020a08c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         mPrevBits = mUnk_1d0.mUnk_7c & 0x1f40;
         mUnk_1d0.func_ov000_020a917c();
         if (mUnk_4a4 != 0) {
@@ -257,7 +257,7 @@ s32 IronBall::TryInitOnCreate() {
 
 BOOL IronBall::AdvanceNormalState() {
     AdvanceCurrentFunc();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

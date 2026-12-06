@@ -72,7 +72,7 @@ BOOL UnkStruct_0217fa64::func_ov089_0217de74(s32 a) {
         mUnk_bc = -0x200;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
     }
     return TRUE;
 }
@@ -98,7 +98,7 @@ s32 UnkStruct_0217fa64::TryInitOnCreate() {
 BOOL UnkStruct_0217fa64::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_430.RefreshPointsFromOwner();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

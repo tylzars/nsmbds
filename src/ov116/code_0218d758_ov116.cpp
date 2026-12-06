@@ -203,7 +203,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e730(s32 a) {
         mUnk_5c.x = mUnk_648.x;
         mUnk_5c.y = mUnk_648.y;
         mUnk_5c.z = mUnk_648.z;
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         mUnk_648.x = mUnk_5c.x;
         mUnk_648.y = mUnk_5c.y;
         mUnk_648.z = mUnk_5c.z;
@@ -287,7 +287,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
             mUnk_5c.y = mUnk_634->mUnk_5c.y;
         } else {
             mUnk_cc.y -= mUnk_6a8;
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
         }
         mUnk_648.x = mUnk_5c.x;
         mUnk_648.y = mUnk_5c.y;
@@ -502,7 +502,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218dd6c(s32 a) {
 
 BOOL UnkStruct_0218f17c::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

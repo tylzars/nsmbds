@@ -532,16 +532,16 @@ void UnkStruct_0201325c::ProcessDeleteResult(s32 a) {
 
 void UnkStruct_0201325c::NotifyEndRequested() {}
 
-void UnkStruct_0201325c::func_0204d08c() {
+void UnkStruct_0201325c::RequestEnd() {
     u32 a;
-    if (mUnk_0f != 0) {
+    if (mEndRequested != 0) {
         return;
     }
     a = mUnk_0e == 2;
     if (a) {
         return;
     }
-    mUnk_0f = 1;
+    mEndRequested = 1;
     NotifyEndRequested();
 }
 
@@ -611,7 +611,7 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
         }
         if (r5 == 0) {
             func_02045134(r7);
-            func_0204d08c();
+            RequestEnd();
             return 0;
         }
         a = r7->mUnk_08;
@@ -651,7 +651,7 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
             return 1;
         }
     }
-    func_0204d08c();
+    RequestEnd();
     return 0;
 }
 
@@ -675,7 +675,7 @@ s32 UnkStruct_0201325c::func_v14(u32 a, Unk02044cc8 *b) {
             }
         }
     }
-    func_0204d08c();
+    RequestEnd();
     return 0;
 }
 
@@ -699,7 +699,7 @@ void UnkStruct_0201325c::operator delete(void *p) {
 void UnkStruct_0201325c::func_0204cc04() {
     u32 a;
     func_0204cba0(this);
-    if (mUnk_0f != 0) {
+    if (mEndRequested != 0) {
         return;
     }
     if (mUnk_10 == 0 && (s64) ((s32) (mUnk_0e == 0))) {

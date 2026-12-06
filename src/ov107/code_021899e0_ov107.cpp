@@ -86,7 +86,7 @@ s32 UnkStruct_0218a710::TryInitOnCreate() {
     ResetPointsAndLengths();
     s32 v8;
     for (v8 = 0; v8 < 3; v8++) {
-        v7 = func_02045fb8(&mUnk_6b4.mUnk_28[v8 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
+        v7 = ComputePairDifference(&mUnk_6b4.mUnk_28[v8 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
         SetPointOffset(&v7, v8 + 1);
         SetSegmentLength(mUnk_6b4.mUnk_58[v8], v8);
     }
@@ -115,7 +115,7 @@ s32 UnkStruct_0218a710::DrawObject() {
 
 BOOL UnkStruct_0218a710::AdvanceNormalState() {
     if (mUnk_6b4.mUnk_10 == NULL) {
-        if (func_ov000_0209adb0(0)) {
+        if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }
@@ -144,7 +144,7 @@ BOOL UnkStruct_0218a710::AdvanceNormalState() {
     UnkStruct_020030d8 v3;
     s32 v4;
     for (v4 = 0; v4 < 3; v4++) {
-        v3 = func_02045fb8(&mUnk_6b4.mUnk_28[v4 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
+        v3 = ComputePairDifference(&mUnk_6b4.mUnk_28[v4 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
         SetPointOffset(&v3, v4 + 1);
         SetSegmentLength(mUnk_6b4.mUnk_58[v4], v4);
     }

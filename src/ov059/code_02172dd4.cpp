@@ -130,7 +130,7 @@ BOOL UnkStruct_0217472c::func_ov059_021732fc(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_4a4->func_0204d08c();
+        mUnk_4a4->RequestEnd();
         mUnk_4a4 = 0;
         func_ov059_021732fc_inline(mUnk_4a0);
         mUnk_4a0 = 0;
@@ -162,8 +162,8 @@ BOOL UnkStruct_0217472c::func_ov059_02173238(s32 a) {
             v3.y += 0x30000;
             v3.z = -0x80000;
             ((UnkStruct_021284e8 *) v2)->StartApproachTargetPosBelow(&v3);
-            func_0201e864(mUnk_4b7, mUnk_4b8);
-            SetSlotEntryById(data_0208b084, v2->mUnk_11e);
+            SetFlatItemIndexAndEntryId(mUnk_4b7, mUnk_4b8);
+            SetSlotEntryById(gEntryId, v2->mUnk_11e);
         }
     }
     return TRUE;
@@ -215,7 +215,7 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_0217472c::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
@@ -244,10 +244,10 @@ s32 UnkStruct_0217472c::DrawObject() {
 s32 UnkStruct_0217472c::Release() {
     mUnk_42c.func_ov000_020ab350();
     if (mUnk_4a0 != 0) {
-        mUnk_4a0->func_0204d08c();
+        mUnk_4a0->RequestEnd();
     }
     if (mUnk_4a4 != 0) {
-        mUnk_4a4->func_0204d08c();
+        mUnk_4a4->RequestEnd();
     }
     return TRUE;
 }

@@ -69,8 +69,9 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     if (mPieces[i].mIsActive != 0 && mPieces[i].mIsDragged != 1 && mPieces[i].mIsReleased != 1) {
                         BOOL isNearPiece;
                         {
-                            UnkStruct_020391e8 offsetToPiece = func_02045fb8((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
-                            isNearPiece = offsetToPiece.func_02045e10() < 0x18000;
+                            UnkStruct_020391e8 offsetToPiece =
+                                ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
+                            isNearPiece = offsetToPiece.ComputeLength() < 0x18000;
                         }
                         if (isNearPiece) {
                             func_ov130_021232a8(239);
@@ -96,8 +97,8 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                             BOOL isNearOwnPiece;
                             {
                                 UnkStruct_020391e8 offsetToOwnPiece =
-                                    func_02045fb8((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
-                                isNearOwnPiece = offsetToOwnPiece.func_02045e10() < 0x18000;
+                                    ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
+                                isNearOwnPiece = offsetToOwnPiece.ComputeLength() < 0x18000;
                             }
                             if (isNearOwnPiece) {
                                 mPieces[i].mIsDragged = 1;
@@ -116,7 +117,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
     } else {
         BOOL isNewlyTaken = 0;
         if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
-            UnkStruct_020391e8 dragDelta = func_02045fb8((&mUnk_23e0), &mUnk_23ec.mUnk_04);
+            UnkStruct_020391e8 dragDelta = ComputePairDifference((&mUnk_23e0), &mUnk_23ec.mUnk_04);
             UnkStruct_020391e8 *draggedPos = &mPieces[mDraggedPieceIndex].mPos;
             draggedPos->mUnk_04 += dragDelta.mUnk_04;
             draggedPos->mUnk_08 += dragDelta.mUnk_08;
@@ -233,7 +234,7 @@ void UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd() {
         if (mResultTimer == 0) {
             if (DoesAnotherRoundRemain()) {
                 u8 playerCount = data_02088804;
-                randomValue = func_0200e6f4() >> 16;
+                randomValue = AdvanceRandomAndSetCaller() >> 16;
                 mFirstPlayer = (randomValue & 0x7fff) * playerCount >> 15;
                 func_ov129_020b91cc(4);
                 return;
@@ -590,7 +591,7 @@ void UnkStruct_020dbc74::ResetAllRecords() {
 }
 
 void UnkStruct_020dbc74::InitDrops() {
-    mDropKind = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+    mDropKind = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
     u8 targetRowOffset = 0;
     s32 dropCount;
     if (mDropKind == 0) {
@@ -601,11 +602,11 @@ void UnkStruct_020dbc74::InitDrops() {
         dropCount = 40;
     }
     for (s32 i = 0; i < dropCount; i++) {
-        mDrops[i].mPosX = (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) * 32 + 16) << 12;
+        mDrops[i].mPosX = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) * 32 + 16) << 12;
         mDrops[i].mPosY = -0xf0000;
         mDrops[i].mIsActive = 1;
         mDrops[i].mIsShown = 1;
-        mDrops[i].mTimer = (i & 15) * 8 + ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) * 16;
+        mDrops[i].mTimer = (i & 15) * 8 + ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) * 16;
         mDrops[i].mTargetRow = targetRowOffset + 3;
         targetRowOffset++;
         if (targetRowOffset >= 3) {
@@ -690,7 +691,8 @@ void UnkStruct_020dbc74::AdvanceDropFallThroughRows(s32 dropIndex) {
         if (pixelTop < landingTop) {
             return;
         }
-        mDrops[dropIndex].mVelocityX = gMultiFallVelocityChoicesX[(func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15];
+        mDrops[dropIndex].mVelocityX =
+            gMultiFallVelocityChoicesX[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15];
         mDrops[dropIndex].mVelocityY = -11776;
         mDrops[dropIndex].mPosY = landingTop << 12;
         mDrops[dropIndex].mLandingsRemaining--;
@@ -710,7 +712,7 @@ void UnkStruct_020dbc74::AdvanceDropFallThroughRows(s32 dropIndex) {
         }
     } else {
         mDrops[dropIndex].mLandingsRemaining = 1;
-        s32 randomValue = (func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15;
+        s32 randomValue = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15;
         if (randomValue == 2 || randomValue == 5) {
             mDrops[dropIndex].mLandingsRemaining++;
         }
@@ -732,7 +734,7 @@ void UnkStruct_020dbc74::AdvanceDropSeekBin(s32 dropIndex) {
         mDrops[dropIndex].mPosY = landingTop << 12;
         mDrops[dropIndex].mVelocityY = 0;
         if (mDrops[dropIndex].mVelocityX == 0) {
-            s32 directionBit = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15 & 1;
+            s32 directionBit = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15 & 1;
             if (directionBit != 0) {
                 mDrops[dropIndex].mVelocityX = 3072;
             } else {
@@ -919,10 +921,11 @@ void UnkStruct_020dbc74::InitBins() {
     s32 blockedColumns[3];
     s32 otherBlockedColumns[3];
     for (i = 0; i < 3; i++) {
-        blockedColumns[i] = (((func_0200e6f4() >> 16) & 0x7fff) << 3) >> 15;
+        blockedColumns[i] = (((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) << 3) >> 15;
     }
     for (j = 0; j < 3; j++) {
-        otherBlockedColumns[j] = (blockedColumns[j] + ((((func_0200e6f4() >> 16) & 0x7fff) * 6) >> 15) + 1) & 7;
+        otherBlockedColumns[j] =
+            (blockedColumns[j] + ((((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 6) >> 15) + 1) & 7;
     }
     rowIndex = 0;
     column = 0;
@@ -1398,7 +1401,7 @@ void UnkStruct_020dbc74::AdvanceSpinnerFall(s32 spinnerIndex) {
             return;
         }
         mSpinnerBlock.mSpinners[spinnerIndex].mVelocityX =
-            gMultiSpinnerVelocityChoicesX[((func_0200e6f4() >> 16) & 0x7fff) * 2 >> 15];
+            gMultiSpinnerVelocityChoicesX[((AdvanceRandomAndSetCaller() >> 16) & 0x7fff) * 2 >> 15];
         mSpinnerBlock.mSpinners[spinnerIndex].mVelocityY = -0x3000;
         mSpinnerBlock.mSpinners[spinnerIndex].mLandingsRemaining--;
         func_ov130_02123270(116, mSpinnerBlock.mSpinners[spinnerIndex].mPosX);

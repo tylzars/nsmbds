@@ -67,13 +67,13 @@ BOOL UnkStruct_021434a4::func_ov038_02142f6c() {
         mUnk_3fc = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_020205ec();
+        UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) GetCurrentSlotObject();
         if (p == 0) {
-            func_ov000_02099884(0);
+            RequestEndAndAdjustEntry(0);
             return TRUE;
         }
         if (mUnk_2be != p->mUnk_2be) {
-            func_ov000_02099884(0);
+            RequestEndAndAdjustEntry(0);
             return TRUE;
         }
         if (func_ov000_02098908(p, mUnk_402) != 0) {

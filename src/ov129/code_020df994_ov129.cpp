@@ -250,21 +250,21 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
         mPieces[i].mVelocity.mUnk_04 = 0;
         mPieces[i].mVelocity.mUnk_08 = 0;
     }
-    mPiecesRemaining = ((func_0200e6f4() >> 16 & 0x7fff) * 9 >> 15) + 12;
-    u16 randomValue = func_0200e6f4() >> 16 & 0x7fff;
+    mPiecesRemaining = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9 >> 15) + 12;
+    u16 randomValue = AdvanceRandomAndSetCaller() >> 16 & 0x7fff;
     s32 ringStartAngle = randomValue << 1;
     s32 i;
     for (i = 0; i < mPiecesRemaining; i++) {
         mPieces[i].mAngle = ringStartAngle + (i * 65536) / mPiecesRemaining;
         mPieces[i].mPos.mUnk_04 = 0;
         mPieces[i].mPos.mUnk_08 = 196608;
-        mPieces[i].mPos.func_02045c28((s16) mPieces[i].mAngle);
+        mPieces[i].mPos.Rotate((s16) mPieces[i].mAngle);
         mPieces[i].mPos.mUnk_04 += 524288;
         mPieces[i].mPos.mUnk_08 += 393216;
         mPieces[i].mIsActive = 1;
     }
     for (s32 j = 0; j < mPiecesRemaining; j++) {
-        s32 swapIndex = (func_0200e6f4() >> 16 & 0x7fff) * mPiecesRemaining >> 15;
+        s32 swapIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * mPiecesRemaining >> 15;
         if (swapIndex != j) {
             u16 savedAngle = mPieces[j].mAngle;
             mPieces[j].mAngle = mPieces[swapIndex].mAngle;

@@ -179,7 +179,7 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
 }
 
 void UnkStruct_021894a8::KnockBackSlot(s32 slot) {
-    UnkStruct_021284e8 *slotObject = func_02020608(slot);
+    UnkStruct_021284e8 *slotObject = GetObjectBySlot(slot);
     UnkStruct_020391e8 knockVector(
         *func_ov098_02186124_inline((slotObject->mUnk_5c.x - mUnk_5c.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
@@ -230,7 +230,7 @@ BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
             mContentOffsetY = 0;
             CreateContent();
             mIsUsed = 1;
-            *mUnk_3d8 |= 2;
+            *mEntryFlagsPointer |= 2;
             if (mContentKind == 0) {
                 mContentDirection = 0;
             }
@@ -274,7 +274,7 @@ BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if (mCurve.mFinished != 0) {
-            func_0204d08c();
+            RequestEnd();
         }
     }
     return TRUE;
@@ -389,7 +389,7 @@ BOOL UnkStruct_021894a8::AdvanceNormalState() {
     mBreakSlots[0] = -1;
     mBreakSlots[1] = -1;
     mIsBreakPending = 0;
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

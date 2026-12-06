@@ -253,12 +253,12 @@ void SetupGlobalLights(void) {
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
     UnkStruct_02039208 a(0, 0, -4088);
-    a.func_02045808(8192);
-    a.func_02045760(0);
+    a.RotateYZ(8192);
+    a.RotateXZ(0);
     NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
     UnkStruct_02039208 b(0, 0, -4088);
-    b.func_02045808(8192);
-    b.func_02045760(0);
+    b.RotateYZ(8192);
+    b.RotateXZ(0);
     NNS_G3dGlbLightVector(1, b.x, b.y, b.z);
 }
 
@@ -396,7 +396,7 @@ void UnkStruct_020d4b9c::UpdatePopup() {
     }
     func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
     func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-    mSpeedPerCall.func_02045f14(3840);
+    mSpeedPerCall.MultiplyInPlace(3840);
 }
 
 void UnkStruct_020d4b9c::DrawPopup() {

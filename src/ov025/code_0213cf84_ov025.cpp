@@ -92,7 +92,7 @@ void Pukupuku::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL Pukupuku::func_ov025_0213ec24() {
-    s32 v1 = data_ov000_020cae0c[data_02085a7c] - data_ov025_02141464[mUnk_d18];
+    s32 v1 = data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mUnk_d18];
     if (mUnk_5c.y >= v1) {
         mUnk_5c.y = v1;
         return TRUE;
@@ -223,7 +223,7 @@ void Pukupuku::ReactToProjectile() {
 BOOL Pukupuku::AdvanceDefeatedFlightState() {
     func_ov025_0213ebc4();
     if (mUnk_d14 == 2) {
-        if (mUnk_5c.y <= data_ov000_020cae0c[data_02085a7c] - data_ov025_02141464[mUnk_d18]) {
+        if (mUnk_5c.y <= data_ov000_020cae0c[gCurrentSlot] - data_ov025_02141464[mUnk_d18]) {
             if (mUnk_d4e == 0) {
                 mUnk_dc.y = -0x1000;
                 mUnk_cc.y = 0x1800;
@@ -373,7 +373,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
             v8.x = v13->x;
             v8.y = v13->y;
             v8.z = v13->z;
-            UnkStruct_02039208 v9 = func_02045b90(&v8, &mUnk_5c);
+            UnkStruct_02039208 v9 = ComputeVectorDifference(&v8, &mUnk_5c);
             s16 v10;
             if (mUnk_2bd != 0) {
                 v10 = func_02043b6c(v9.x, -v9.y) + 0x4000;
@@ -383,7 +383,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
             func_020433f8(&mUnk_9c.mUnk_04, v10, 0x100);
             v9.z = 0;
             v9 = func_ov000_02098814(v9);
-            v9.func_02045abc(0xc00);
+            v9.MultiplyInPlace(0xc00);
             mUnk_cc.func_ov010_02105640_inline(v9.x, v9.y, 0);
             func_ov000_020a0a70();
             UnkStruct_020391e8 v12;
@@ -484,8 +484,8 @@ BOOL Pukupuku::func_ov025_0213dc38() {
             func_020433f8(&mUnk_9c.mUnk_04, v5, 0x40);
         }
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
-        s32 v6 = data_ov000_020cae0c[data_02085a7c];
+        AdvancePositionByAngle();
+        s32 v6 = data_ov000_020cae0c[gCurrentSlot];
         if (mUnk_5c.y <= v6) {
             mUnk_5c.y = v6;
             func_ov000_020a069c(&v1, &v2);
@@ -782,7 +782,7 @@ void Pukupuku::func_ov025_0213d280() {
         if (mUnk_4bc[i] != 0) {
             UnkStruct_0201325c *v1 = func_0204d6a8(mUnk_4bc[i]);
             if (v1 != 0) {
-                v1->func_0204d08c();
+                v1->RequestEnd();
             }
         }
     }
@@ -802,7 +802,7 @@ BOOL Pukupuku::AdvanceNormalState() {
         }
     }
     func_ov025_0213d2c4();
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         if (mUnk_d14 - 4 <= 1) {
             func_ov025_0213d280();
         }

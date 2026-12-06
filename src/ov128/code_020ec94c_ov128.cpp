@@ -136,7 +136,7 @@ void UnkStruct_020ee494::ResetForStartCode(s32 a) {
     mSideBlink.ClearActiveAndShown();
     mTouchEnabled = 0;
     mIsFinished = 0;
-    mSideSwapRemaining = (func_0200e6a4() * 720 >> 12) + 720;
+    mSideSwapRemaining = (AdvanceRandomAndSetCallerShifted() * 720 >> 12) + 720;
     mBlinkRemaining = 0;
     mBlinkFlag = 1;
     mFirstImageOffsetX = 0;
@@ -183,7 +183,7 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
     s32 blendedColumn = data_ov128_020fb348[0] * remainingRatio + data_ov128_020fb344[0] * (4096 - remainingRatio);
     mTouchPos.mUnk_00 = blendedColumn >> 12;
     mTouchPos.mUnk_02 = data_ov128_020fb340[0];
-    mTouchPos.mUnk_02 += (func_0200e6a4() - 2048) * 4 >> 12;
+    mTouchPos.mUnk_02 += (AdvanceRandomAndSetCallerShifted() - 2048) * 4 >> 12;
     DrawLine(prevPoint.mUnk_00, prevPoint.mUnk_02, mTouchPos.mUnk_00, mTouchPos.mUnk_02, 2, 12);
     mUnk_3e58 = func_ov130_02123120(mUnk_3e58, 1, 319, 2, 0, func_ov130_02123200(blendedColumn), 0, 0);
 }
@@ -267,7 +267,7 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
             mSideBlink.StartBlink(mSide);
         }
         func_ov130_021232a8(325);
-        mSideSwapRemaining = ((func_0200e6a4() * 720) >> 12) + 720;
+        mSideSwapRemaining = ((AdvanceRandomAndSetCallerShifted() * 720) >> 12) + 720;
         mBlinkRemaining = 0;
         mBlinkFlag = 1;
     }
@@ -670,7 +670,7 @@ void StackedNumberPopup::Advance() {
     }
     mPos.mUnk_04 += mSpeedPerCall.mUnk_04;
     func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, 6144);
-    mSpeedPerCall.func_02045f14(3840);
+    mSpeedPerCall.MultiplyInPlace(3840);
 }
 
 void StackedNumberPopup::Draw() {

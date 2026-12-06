@@ -94,7 +94,7 @@ BOOL UnkStruct_0217b728::func_ov081_0217a34c(s32 a) {
         UnkStruct_020391e8 v2;
         func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (func_ov000_020990d4() != 0) {
             UnkStruct_02039208 v4(0, 0, 0);
             mUnk_cc.y = v4.y;
@@ -138,7 +138,7 @@ BOOL UnkStruct_0217b728::func_ov081_0217a1f8(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (func_ov000_020990d4() != 0) {
             mUnk_cc.y = 0;
         }
@@ -150,7 +150,7 @@ BOOL UnkStruct_0217b728::func_ov081_0217a1f8(s32 a) {
                     mUnk_5fa = mUnk_5fa - 1;
                     func_ov081_02179b68(mUnk_5fa);
                 } else {
-                    func_ov000_02099884(mUnk_3e4);
+                    RequestEndAndAdjustEntry(mUnk_3e4);
                 }
             }
             mScale.x = v2;
@@ -205,7 +205,7 @@ BOOL UnkStruct_0217b728::AdvanceNormalState() {
     s32 v2 = mNodeOffsetPosition.y - mUnk_5c.y;
     mUnk_120.mUnk_14.mUnk_00 = v1;
     mUnk_120.mUnk_14.mUnk_04 = v2;
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     mUnk_534.func_ov000_020a4714();
     return TRUE;
 }
@@ -261,7 +261,7 @@ void UnkStruct_0217b728::ReactToProjectile() {
 }
 
 void UnkStruct_0217b728::func_v48() {
-    func_02020608(mUnk_11e);
+    GetObjectBySlot(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
@@ -273,7 +273,7 @@ void UnkStruct_0217b728::ReactToEnemyContact() {
 }
 
 void UnkStruct_0217b728::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_11e);
     if (v1->mUnk_7b9 < 10) {
         v1->mUnk_7b9 = v1->mUnk_7b9 + 1;
     }
@@ -290,7 +290,7 @@ void UnkStruct_0217b728::func_v47() {
 }
 
 void UnkStruct_0217b728::ReactToPowerThreeContact() {
-    func_02020608(mUnk_11e);
+    GetObjectBySlot(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
     StartSoundId(0x178, &mUnk_5c);
@@ -324,7 +324,7 @@ BOOL UnkStruct_0217b728::IsOutsideView() {
     v1.mUnk_08 = mUnk_378.mUnk_04 << 11;
     v1.mUnk_0c = mUnk_378.mUnk_08 << 11;
     mUnk_5fc = 0;
-    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, data_02085a7c) != 0) {
+    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, gCurrentSlot) != 0) {
         mUnk_5fc = 1;
     }
     return FALSE;

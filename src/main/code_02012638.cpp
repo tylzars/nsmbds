@@ -45,14 +45,14 @@ void func_020131d8(u32 a) {
 
 void UnkStruct_0203bce0::ProcessCreateResult(s32 b) {
     if (b == 1) {
-        this->func_0204d08c();
+        this->RequestEnd();
     }
     this->UnkStruct_0201325c::ProcessCreateResult(b);
 }
 
 UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d) {
     UnkStruct_0201325c *p = func_0204c920(a, (UnkStruct_0201325c *) b, c, d);
-    if (p->mUnk_0f != 0) {
+    if (p->mEndRequested != 0) {
         return 0;
     }
     return p;
@@ -60,7 +60,7 @@ UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d) {
 
 UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c) {
     UnkStruct_0201325c *p = ((UnkStruct_0201325c * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
-    if (p->mUnk_0f != 0) {
+    if (p->mEndRequested != 0) {
         return 0;
     }
     return p;

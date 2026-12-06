@@ -177,7 +177,7 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
     if (isDue != 0) {
         u32 maxCount;
         if (mKind != 0) {
-            if (func_020202a0() == 2) {
+            if (GetSlotCount() == 2) {
                 maxCount = 4;
             } else {
                 maxCount = 10;
@@ -288,28 +288,28 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
         partPos.y = partPos.y + (mScale.y << 3);
         if (mSegmentCount != 0) {
             for (u8 i = 0; i < mSegmentCount; i++) {
-                s32 segmentPairOffset = ((func_0200e6f4() & 0x7fff) * 4 >> 15) * 2;
+                s32 segmentPairOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15) * 2;
                 mSegmentPos[i].x = partPos.x;
                 mSegmentPos[i].y = partPos.y;
                 mSegmentVelocity[i].x = gPartVelocityXPairs[mIsRightOfPlayer + (u8) segmentPairOffset];
-                mSegmentVelocity[i].y = gPartVelocityYTable[(func_0200e6f4() & 0x7fff) * 4 >> 15];
-                data_ov000_020cad40->func_ov000_020af30c(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
+                mSegmentVelocity[i].y = gPartVelocityYTable[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
+                data_ov000_020cad40->WriteTileValueFromTable(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
                 partPos.y = partPos.y + (mScale.y << 4);
             }
         }
         mMiddlePartPos.y = partPos.y;
         tileRow = partPos.y + 0x10000 >> 12 & 0xfff0;
         tileRow = -tileRow;
-        data_ov000_020cad40->func_ov000_020af30c(tileColumn, tileRow, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(tileColumn, tileRow, 0, 0);
         partPos.y = partPos.y + (mScale.y << 4);
-        data_ov000_020cad40->func_ov000_020af30c(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
         mTopPartPos.y = partPos.y;
-        u8 topPairOffset = ((func_0200e6f4() & 0x7fff) * 4 >> 15) * 2;
+        u8 topPairOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15) * 2;
         mTopPartVelocity.x = gPartVelocityXPairs[mIsRightOfPlayer + topPairOffset];
-        u8 middlePairOffset = ((func_0200e6f4() & 0x7fff) * 4 >> 15) * 2;
+        u8 middlePairOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15) * 2;
         mMiddlePartVelocity.x = gPartVelocityXPairs[mIsRightOfPlayer + middlePairOffset];
-        mTopPartVelocity.y = gPartVelocityYTable[(func_0200e6f4() & 0x7fff) * 4 >> 15];
-        mMiddlePartVelocity.y = gPartVelocityYTable[(func_0200e6f4() & 0x7fff) * 4 >> 15];
+        mTopPartVelocity.y = gPartVelocityYTable[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
+        mMiddlePartVelocity.y = gPartVelocityYTable[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
         mVelocityXPerCall = gVelocityXPerCallBySide[mIsRightOfPlayer];
         StartSoundId(0x171, &partPos);
         mIsBrokenApart = 1;
@@ -375,7 +375,7 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
             mEndTimer = mEndTimer - 1;
         }
         if (mEndTimer == 0) {
-            func_ov000_02099884(mUnk_3e4);
+            RequestEndAndAdjustEntry(mUnk_3e4);
         }
     }
     return 1;
@@ -508,7 +508,7 @@ s32 UnkStruct_02151d88::AdvanceOnExecute() {
     AdvancePulseScale();
     mBounds.func_ov000_020ab2cc();
     if (mIsBrokenApart == 0) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     mIsStruck = 0;
     mStruckSlots[0] = -1;

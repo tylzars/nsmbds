@@ -307,7 +307,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
         }
         if (p != 0) {
             mUnk_2c = a->mUnk_4c;
-            mUnk_28 = l.func_02045e10();
+            mUnk_28 = l.ComputeLength();
             if (e != 0) {
                 mUnk_28 -= 0x8000;
             }
@@ -543,13 +543,13 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
             Unk0201c1e4A *k = &a->mUnk_68;
             w.mUnk_04 -= k->mUnk_00;
             w.mUnk_08 -= k->mUnk_04;
-            d = w.func_02045e10();
+            d = w.ComputeLength();
             r = a->mUnk_7c;
             if (f & 1) {
                 if (d <= r && w.mUnk_08 >= 0) {
                     s64 m = (s64) r * r;
                     m -= (s64) w.mUnk_04 * w.mUnk_04;
-                    t = func_02046030(m);
+                    t = ComputeSquareRoot(m);
                     if (s->y <= t + a->mUnk_68.mUnk_04 && data_0208ae98 < t + a->mUnk_68.mUnk_04) {
                         mUnk_1c.mUnk_04 = w.mUnk_04;
                         mUnk_1c.mUnk_08 = t;
@@ -565,7 +565,7 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
                     if (data_0208ae8c == a) {
                         s64 m = (s64) r * r;
                         m -= (s64) w.mUnk_04 * w.mUnk_04;
-                        t = func_02046030(m);
+                        t = ComputeSquareRoot(m);
                         if (data_0208ae98 >= t + a->mUnk_68.mUnk_04) {
                             return 0;
                         }
@@ -622,13 +622,13 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
             Unk0201c1e4A *k = &a->mUnk_68;
             w.mUnk_04 -= k->mUnk_00;
             w.mUnk_08 -= k->mUnk_04;
-            d = w.func_02045e10();
+            d = w.ComputeLength();
             r = a->mUnk_7c;
             if (f & 1) {
                 if (d >= r) {
                     s64 m = (s64) r * r;
                     m -= (s64) w.mUnk_04 * w.mUnk_04;
-                    t = -func_02046030(m);
+                    t = -ComputeSquareRoot(m);
                     if (s->y <= t + a->mUnk_68.mUnk_04 && data_0208ae98 < t + a->mUnk_68.mUnk_04) {
                         mUnk_1c.mUnk_04 = w.mUnk_04;
                         mUnk_1c.mUnk_08 = t;
@@ -656,7 +656,7 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
                     } else {
                         s64 m = (s64) r * r;
                         m -= (s64) w.mUnk_04 * w.mUnk_04;
-                        t = -func_02046030(m);
+                        t = -ComputeSquareRoot(m);
                         if (data_0208ae98 >= t + a->mUnk_68.mUnk_04) {
                             return 0;
                         }
@@ -935,14 +935,14 @@ void UnkStruct_020030a4::func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8
     mUnk_04 = a;
     func_0201b8c0(*b, *c);
     RefreshPointsFromOwner();
-    mUnk_44 = mUnk_2c.func_02045e10();
+    mUnk_44 = mUnk_2c.ComputeLength();
 }
 
 void UnkStruct_020030a4::func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e) {
     mUnk_04 = a;
     func_0201b88c(b, c, d, e);
     RefreshPointsFromOwner();
-    mUnk_44 = mUnk_2c.func_02045e10();
+    mUnk_44 = mUnk_2c.ComputeLength();
 }
 
 void UnkStruct_020030a4::func_0201b8c0(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {
@@ -1003,7 +1003,7 @@ void UnkStruct_0201afec::func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8
     mUnk_94.mUnk_04 = e->mUnk_04;
     mUnk_94.mUnk_08 = e->mUnk_08;
     RefreshPointsFromOwner();
-    mUnk_44 = mUnk_2c.func_02045e10();
+    mUnk_44 = mUnk_2c.ComputeLength();
 }
 
 void UnkStruct_0201afec::func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {

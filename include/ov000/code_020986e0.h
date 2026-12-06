@@ -186,7 +186,7 @@ public:
     BOOL func_ov000_02099354(s32 a);
     BOOL func_ov000_020993ec(const s16 *a, const s16 *b);
     void func_ov000_02099440();
-    void func_ov000_02099884(u8 a);
+    void RequestEndAndAdjustEntry(u8 a);
     void func_ov000_020998e4(s32 a, s32 b, s32 c);
 
     void func_ov000_0209a938(s32 a, s32 b, s32 c, s32 d);
@@ -202,12 +202,12 @@ public:
     BOOL func_ov000_0209c6d4(UnkStruct_02039208 *a, s32 b);
     void func_ov000_0209c7a0(UnkStruct_02039208 *a, s32 b);
     void func_ov000_0209c820(s32 a);
-    void func_ov000_0209c85c();
+    void AdvancePositionByAngle();
     void func_ov000_0209cfc4(UnkStruct_020986e0 *a);
     BOOL func_ov000_0209d240(UnkStruct_020986e0 *a);
     void func_ov000_0209d694();
     u32 func_ov000_0209a0f4(s32 a, s32 b, s32 c);
-    BOOL func_ov000_0209adb0(u32 a);
+    BOOL RequestEndIfOutOfBounds(u32 a);
     BOOL func_ov000_0209ff98();
     BOOL func_ov000_020a0048(UnkStruct_021284e8 *a);
     void func_ov000_020a01b4();
@@ -273,14 +273,14 @@ public:
     /* 3c2 */ u16 mUnk_3c2;
     /* 3c4 */ u8 pad_3c4[2];
     /* 3c6 */ u16 mUnk_3c6[3];
-    /* 3cc */ u16 *mUnk_3cc;
+    /* 3cc */ u16 *mEntryTimerPointer;
     /* 3d0 */ u8 mUnk_3d0;
     /* 3d1 */ u8 mUnk_3d1;
     /* 3d2 */ u8 mUnk_3d2;
     /* 3d3 */ u8 mUnk_3d3;
     /* 3d4 */ u8 mUnk_3d4;
     /* 3d5 */ u8 pad_3d5[3];
-    /* 3d8 */ u8 *mUnk_3d8;
+    /* 3d8 */ u8 *mEntryFlagsPointer;
     /* 3dc */ u8 mUnk_3dc;
     /* 3dd */ u8 mUnk_3dd;
     /* 3de */ u8 mUnk_3de;
@@ -320,7 +320,7 @@ void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
 
 extern s32 data_ov000_020cae0c[];
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern u32 data_02085aa4;
 
 extern const s16 data_02080304[];
@@ -426,7 +426,7 @@ extern "C" {}
 void func_ov000_0209c350(void);
 void func_ov000_0209c2f8(s32 a);
 void func_ov000_0209c288(void);
-Unk0209bf10B *func_ov000_0209c178(u32 a, u32 b, UnkStruct_02039208 *c);
+Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, UnkStruct_02039208 *c);
 Unk0209bf10B *func_ov000_0209bf10(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f);
 BOOL func_ov000_0209bddc(Unk0209b040A *a, Unk0209b040B *b, s32 c);
 void func_ov000_0209ba94(Unk0209b7e8A *a, s32 b, s32 c);
@@ -438,8 +438,8 @@ void func_ov000_0209b040(s32 a);
 void func_ov000_0209aff8(s32 a, BOOL b);
 
 extern s32 gPrevZoom[2];
-extern u8 data_ov000_020ca3cc[];
-extern u16 data_ov000_020ca64c[];
+extern u8 gEntryFlagTable[];
+extern u16 gEntryTimerTable[];
 extern UnkStruct_02003090 data_02088f48;
 extern s32 data_02085a84;
 extern u32 data_02085aa4;

@@ -291,7 +291,7 @@ void UnkStruct_020b2408::func_ov000_020b9f58(s32 b) {
     s32 y;
     s32 c;
     u16 k;
-    z = data_02085a7c;
+    z = gCurrentSlot;
     y = mUnk_564[b];
     c = 4 << b;
     if ((data_ov000_020ca8c0 & c) != 0 || (data_ov000_020ca8c0 & (u32) 0x80000000 << b) != 0 ||
@@ -573,7 +573,7 @@ s32 UnkStruct_020b2408::func_ov000_020b9900(Unk020bbbdcG *b, s32 c, s32 d) {
 s32 UnkStruct_020b2408::func_ov000_020b9820(s32 b, s32 c) {
     UnkStruct_021284e8 *p;
 
-    p = func_02020608(c);
+    p = GetObjectBySlot(c);
     switch (mUnk_71f0[c].mUnk_11) {
         case 1:
             if (p->mUnk_7b0 != 0) {
@@ -612,7 +612,7 @@ void UnkStruct_020b2408::func_ov000_020b9654(s32 b) {
     s32 n;
     s32 x;
 
-    p = func_02020608(b);
+    p = GetObjectBySlot(b);
     n = 0;
     if (p != NULL) {
         s32 isGiant;
@@ -933,7 +933,7 @@ void UnkStruct_020b2408::func_ov000_020b8d28(s32 b) {
 }
 
 void func_ov000_020b8ca8(void *a, s32 b, s32 c, UnkStruct_02039208 *d, Unk020bbbdcG *e) {
-    s32 t = data_02085a7c;
+    s32 t = gCurrentSlot;
     b = b - (e->mUnk_04 << 12);
     c = c - (e->mUnk_06 << 12);
     b = func_ov000_020b8ca8_inline1(data_ov000_020cadb4[t], b);
@@ -1670,7 +1670,7 @@ void UnkStruct_020b2408::func_ov000_020b6b5c() {
     u16 r1;
     u8 *q;
 
-    r5 = data_02085a7c;
+    r5 = gCurrentSlot;
     mUnk_4e4++;
     r1 = mUnk_4e2;
     if (r1 & 0x8000) {
@@ -1797,7 +1797,7 @@ void UnkStruct_020b2408::func_ov000_020b67a8() {
     u16 x;
     u8 y;
 
-    r6 = data_02085a7c;
+    r6 = gCurrentSlot;
     if (data_ov000_020ca870 != 0) {
         return;
     }
@@ -1873,7 +1873,7 @@ void UnkStruct_020b2408::func_ov000_020b659c() {
             d = mUnk_4f2[i].mUnk_00;
             if (d >= 6) {
                 d = 0;
-                c = func_0200e6f4() >> 8 & 0x7f;
+                c = AdvanceRandomAndSetCaller() >> 8 & 0x7f;
             }
             mUnk_4f2[i].mUnk_00 = d;
             k = data_ov000_020c7570[d] + (i << 2) << 4;
@@ -1971,11 +1971,11 @@ s32 UnkStruct_020b2408::func_ov000_020b62c8(s32 a) {
     s32 y;
     u8 w;
     Unk020b5ad8A *e;
-    if (func_02020608(a) == 0) {
+    if (GetObjectBySlot(a) == 0) {
         return 0;
     }
     v = mUnk_5c0[a].mUnk_36;
-    w = func_02020608(a)->mUnk_2be;
+    w = GetObjectBySlot(a)->mUnk_2be;
     if (w != (u8) v) {
         return 0;
     }
@@ -2021,11 +2021,11 @@ s32 UnkStruct_020b2408::func_ov000_020b61b8(s32 a) {
     s32 y;
     u8 w;
     Unk020b5ad8A *e;
-    if (func_02020608(a) == 0) {
+    if (GetObjectBySlot(a) == 0) {
         return 0;
     }
     v = mUnk_5c0[a].mUnk_36;
-    w = func_02020608(a)->mUnk_2be;
+    w = GetObjectBySlot(a)->mUnk_2be;
     if (w != (u8) v) {
         return 0;
     }
@@ -2318,7 +2318,7 @@ void UnkStruct_020b2408::func_ov000_020b597c(Unk020b4d94A *a) {
 void UnkStruct_020b2408::func_ov000_020b5930(Unk020b4d94A *a) {
     u32 t;
 
-    t = (func_0200e6f4() << 8) >> 16;
+    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
         a->mUnk_c10 = data_ov000_020c7638[t & 7];
     }
@@ -2327,7 +2327,7 @@ void UnkStruct_020b2408::func_ov000_020b5930(Unk020b4d94A *a) {
 void UnkStruct_020b2408::func_ov000_020b58a8(Unk020b4d94A *a) {
     u32 t;
 
-    t = (func_0200e6f4() << 8) >> 16;
+    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
         a->mUnk_c10 = data_ov000_020c7648[t & 7];
     } else if (a->mUnk_c10 >= 0x130 && a->mUnk_c10 <= 0x135) {
@@ -2338,7 +2338,7 @@ void UnkStruct_020b2408::func_ov000_020b58a8(Unk020b4d94A *a) {
 void UnkStruct_020b2408::func_ov000_020b585c(Unk020b4d94A *a) {
     u32 t;
 
-    t = (func_0200e6f4() << 8) >> 16;
+    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
         a->mUnk_c10 = data_ov000_020c7658[t & 7];
     }
@@ -2347,7 +2347,7 @@ void UnkStruct_020b2408::func_ov000_020b585c(Unk020b4d94A *a) {
 void UnkStruct_020b2408::func_ov000_020b5810(Unk020b4d94A *a) {
     u32 t;
 
-    t = (func_0200e6f4() << 8) >> 16;
+    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x105) {
         a->mUnk_c10 = data_ov000_020c7638[t & 7];
     }
@@ -2356,7 +2356,7 @@ void UnkStruct_020b2408::func_ov000_020b5810(Unk020b4d94A *a) {
 void UnkStruct_020b2408::func_ov000_020b57c4(Unk020b4d94A *a) {
     u32 t;
 
-    t = (func_0200e6f4() << 8) >> 16;
+    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x102) {
         a->mUnk_c10 = data_ov000_020c7324[t & 3];
     }
@@ -2365,7 +2365,7 @@ void UnkStruct_020b2408::func_ov000_020b57c4(Unk020b4d94A *a) {
 void UnkStruct_020b2408::func_ov000_020b5778(Unk020b4d94A *a) {
     u32 t;
 
-    t = (func_0200e6f4() << 8) >> 16;
+    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (a->mUnk_c10 >= 0x100 && a->mUnk_c10 <= 0x103) {
         a->mUnk_c10 = data_ov000_020c7638[t & 3];
     }
@@ -2374,7 +2374,7 @@ void UnkStruct_020b2408::func_ov000_020b5778(Unk020b4d94A *a) {
 void UnkStruct_020b2408::func_ov000_020b571c(Unk020b4d94A *a) {
     u32 t;
 
-    t = (func_0200e6f4() << 8) >> 16;
+    t = (AdvanceRandomAndSetCaller() << 8) >> 16;
     if (a->mUnk_c10 >= 0x160 && a->mUnk_c10 <= 0x163) {
         a->mUnk_c10 = data_ov000_020c7638[t & 3];
         a->mUnk_c10 += 0x60;
@@ -3862,7 +3862,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
             }
         }
     }
-    UnkStruct_021284e8 *p = func_02020608(c);
+    UnkStruct_021284e8 *p = GetObjectBySlot(c);
     if (p != 0) {
         if (p->mUnk_7b0 != 0) {
             data_ov000_020cae24[c] = 0x1800;
@@ -4286,7 +4286,7 @@ void UnkStruct_020b2408::func_ov000_020b1510(s32 a) {
 
     mUnk_472 = 0;
     mUnk_474 = 0;
-    p = func_02020608(a);
+    p = GetObjectBySlot(a);
     i = data_ov000_020cacb8[a] - 1;
     j = data_ov000_020cacd8[a] - 1;
     r = &mUnk_7824[i].mUnk_000[j];
@@ -4467,7 +4467,7 @@ void UnkStruct_020b2408::func_ov000_020b0f8c(Unk020b063cB *a, s32 b, u8 c, u8 d,
     h->mUnk_7824.mUnk_08.mUnk_0c = a->mUnk_0c;
     h->mUnk_7824.mUnk_bc = d;
     ++mUnk_7824[(s32) c].mUnk_300;
-    data_ov000_020cacb4[data_02085a7c] = 1;
+    data_ov000_020cacb4[gCurrentSlot] = 1;
 }
 
 void UnkStruct_020b2408::func_ov000_020b0ea4(s32 a) {
@@ -4548,10 +4548,10 @@ void UnkStruct_020b2408::func_ov000_020b0be4(s32 a) {
     if (p == 0) {
         return;
     }
-    p->func_0204d08c();
+    p->RequestEnd();
     p = func_0204d66c(a, p);
     while (p != 0) {
-        p->func_0204d08c();
+        p->RequestEnd();
         p = func_0204d66c(a, p);
     }
 }
@@ -4725,7 +4725,7 @@ void UnkStruct_020b2408::func_ov000_020b04c4() {
     u16 h;
     u32 j;
     u32 i;
-    m = (u16) data_02085a7c;
+    m = (u16) gCurrentSlot;
     n = ((u32) (func_0201e134(m) + 255) << 8 >> 16) + 1;
     if (n > 16) {
         n = 16;
@@ -5054,7 +5054,7 @@ void UnkStruct_020b2408::func_ov000_020afa30(u32 b) {
             }
         }
         if (b >= 0xb0 && b <= 0xb7) {
-            p = func_02020608(0);
+            p = GetObjectBySlot(0);
             if (p != 0) {
                 isGiant = p->mPower == 3;
                 if (isGiant) {
@@ -5143,7 +5143,7 @@ BOOL UnkStruct_020b2408::func_ov000_020af790(u16 b, u16 c) {
     return (p[t] & data_ov000_020c77d8[(b & 0xf0) >> 4]) != 0;
 }
 
-void UnkStruct_020b2408::func_ov000_020af30c(u16 b, u16 c, u16 d, s32 e) {
+void UnkStruct_020b2408::WriteTileValueFromTable(u16 b, u16 c, u16 d, s32 e) {
     UnkStruct_020b2408 *p = this;
     u16 *q;
     u16 k;
@@ -5160,12 +5160,12 @@ void UnkStruct_020b2408::func_ov000_020af30c(u16 b, u16 c, u16 d, s32 e) {
     u16 v2;
     u16 y;
 
-    n = data_02085a7c;
+    n = gCurrentSlot;
     if (d >= 0x8c) {
         return;
     }
     if (d == 2 && (data_ov000_020cac8c & 1)) {
-        func_0200e6f4();
+        AdvanceRandomAndSetCaller();
         d = 5;
         if (c >= (u32) (-data_ov000_020cae0c[n] << 4) >> 16) {
             d = 6;
@@ -5570,7 +5570,7 @@ void UnkStruct_020b2408::func_ov000_020aea4c(s32 b) {
 }
 
 void UnkStruct_020b2408::func_ov000_020ae7c0() {
-    u16 c = data_02085a7c;
+    u16 c = gCurrentSlot;
     UnkStruct_020b2408 *p = this;
     u16 e;
     u16 g;
@@ -5628,7 +5628,7 @@ void UnkStruct_020b2408::func_ov000_020ae700() {
         if (p->mUnk_04 != 0) {
             p->mUnk_04--;
             if (p->mUnk_04 == 0) {
-                func_ov000_020af30c(p->mUnk_00, p->mUnk_02, p->mUnk_06, 0);
+                WriteTileValueFromTable(p->mUnk_00, p->mUnk_02, p->mUnk_06, 0);
                 v.x = p->mUnk_00 << 12;
                 v.y = -(p->mUnk_02 << 12);
                 StartSoundId(0x12a, &v);
@@ -6098,7 +6098,7 @@ void UnkStruct_020b2408::func_ov000_020ad594(UnkStruct_020391e8 *b) {
         return;
     }
     p = &mUnk_a93c;
-    d = ((func_0200e6f4() & 0x7fff) << 3) >> 15;
+    d = ((AdvanceRandomAndSetCaller() & 0x7fff) << 3) >> 15;
     if (func_020437f4(&p->mUnk_04, mUnk_a93c.mUnk_00, p->mUnk_08, p->mUnk_0c, p->mUnk_10) == 0) {
         return;
     }
@@ -6200,7 +6200,7 @@ void UnkStruct_020b2408::func_ov000_020ad06c() {
         }
     }
     for (i = 0; i < (s32) func_02046c34(); i++) {
-        if (func_02020608(i) != 0) {
+        if (GetObjectBySlot(i) != 0) {
             c = &data_ov000_020caeb8[i];
             v.x = c->x;
             v.y = c->y;
@@ -6211,7 +6211,7 @@ void UnkStruct_020b2408::func_ov000_020ad06c() {
             func_ov000_020adadc(i);
             func_ov000_020b88bc(&v, &data_ov000_020caed8[i], i);
         }
-        if (i == (u8) data_02085a7c) {
+        if (i == (u8) gCurrentSlot) {
             if (data_ov000_020cac94 != 0) {
                 func_ov000_020b16a0(i);
                 func_ov000_020b16a0(i);
@@ -6240,7 +6240,7 @@ void UnkStruct_020b2408::func_ov000_020acf50(s32 b, u32 c) {
     s32 f;
 
     d = b << 12;
-    e = data_02085a7c;
+    e = gCurrentSlot;
     switch (c) {
         case 0:
             f = data_ov000_020cae60[e][1];
@@ -6281,7 +6281,7 @@ BOOL UnkStruct_020b2408::func_ov000_020ace0c() {
 
     p = this;
     n = 0;
-    i = data_02085a7c;
+    i = gCurrentSlot;
     if (data_ov000_020cacbc == 0x2f) {
         return 0;
     }

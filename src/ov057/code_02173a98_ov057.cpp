@@ -40,7 +40,7 @@ static inline void func_ov057_0217501c_inline2(Wanwan *v1) {
     if (v1->mCurrentFunc == &Wanwan::func_ov057_0217416c) {
         return;
     }
-    v1->func_0204d08c();
+    v1->RequestEnd();
 }
 
 static inline Unk02175764Fn func_ov057_02175748_inline() {
@@ -174,9 +174,9 @@ u16 Wanwan::func_ov057_02174f5c() {
             v3 = 0x8000;
         }
         if (v3 <= 0xe38) {
-            v3 = (v3 + (((func_0200e6f4() & 0x7fff) << 1 >> 15) << 12));
+            v3 = (v3 + (((AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15) << 12));
         } else if (v3 >= 0x71c8) {
-            v3 = (v3 - (((func_0200e6f4() & 0x7fff) << 1 >> 15) << 12));
+            v3 = (v3 - (((AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15) << 12));
         }
     }
     return v3;
@@ -228,7 +228,7 @@ BOOL Wanwan::func_ov057_02174d58() {
         }
         v2++;
     }
-    func_0204d08c();
+    RequestEnd();
     return TRUE;
 }
 
@@ -657,7 +657,7 @@ s32 Wanwan::TryInitOnCreate() {
 
 BOOL Wanwan::AdvanceNormalState() {
     if (mCurrentFunc == &Wanwan::func_ov057_02174224) {
-        if (func_ov000_0209adb0(0) != 0) {
+        if (RequestEndIfOutOfBounds(0) != 0) {
             return TRUE;
         }
     } else if (mCurrentFunc == &Wanwan::func_ov057_0217416c) {

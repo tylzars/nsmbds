@@ -23,26 +23,26 @@ void UnkStruct_021389d0::RequestEntryScene(s32 a) {
     switch (a) {
         case 0:
             func_ov130_02137518(1);
-            func_02024bec(0x153, 0, 0);
+            RequestObjectIfChangedWithValue(0x153, 0, 0);
             break;
         case 1:
             data_ov130_02137de4 = 0x14a;
-            func_02024bec(0x14e, 0, 0);
+            RequestObjectIfChangedWithValue(0x14e, 0, 0);
             func_ov130_02137518(2);
             break;
         case 2:
             data_ov130_02137de4 = 0x14a;
-            func_02024bec(0x14e, 1, 0);
+            RequestObjectIfChangedWithValue(0x14e, 1, 0);
             func_ov130_02137518(2);
             break;
         case 3:
             data_ov130_02137de4 = 0x14a;
-            func_02024bec(0x14e, 2, 0);
+            RequestObjectIfChangedWithValue(0x14e, 2, 0);
             func_ov130_02137518(2);
             break;
         case 4:
             data_ov130_02137de4 = 0x152;
-            func_02024bec(0x14e, 3, 0);
+            RequestObjectIfChangedWithValue(0x14e, 3, 0);
             func_ov130_02137518(2);
             break;
     }

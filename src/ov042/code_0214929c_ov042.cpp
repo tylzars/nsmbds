@@ -120,7 +120,7 @@ void UnkStruct_0214929c::RequestEndOnEvent(UnkStruct_020986e0 *touchingObject) {
             func_02022244(burstPosition);
         }
         StartSoundId(0x70, &burstPosition);
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     }
 }
 
@@ -196,15 +196,15 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
         UnkStruct_020986e0::ReactToGroundPoundDive();
         return;
     }
-    UnkStruct_021284e8 *slotObject = func_02020608(mUnk_11e);
-    UnkStruct_02039208 centerPosition = func_02045bdc(&mUnk_5c, &mUnk_8c);
+    UnkStruct_021284e8 *slotObject = GetObjectBySlot(mUnk_11e);
+    UnkStruct_02039208 centerPosition = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     mUnk_3e4 = 1;
     mUnk_120.func_ov000_020a4658();
     mSlopeLine.RemoveFromList();
     mSecondCollider.func_ov000_020a4658();
     s32 slotIndex;
-    for (slotIndex = 0; slotIndex < func_020202a0(); slotIndex++) {
-        UnkStruct_021284e8 *otherSlotObject = func_02020608(slotIndex);
+    for (slotIndex = 0; slotIndex < GetSlotCount(); slotIndex++) {
+        UnkStruct_021284e8 *otherSlotObject = GetObjectBySlot(slotIndex);
         if (otherSlotObject != 0 && otherSlotObject->mUnk_688 == this) {
             func_ov011_0212bde0(otherSlotObject, this);
         }
@@ -232,7 +232,7 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     CreateEmitterAt(0x77, &burstPosition);
     CreateEmitterAt(0x78, &burstPosition);
     StartSoundId(0x70, &centerPosition);
-    func_ov000_02099884(1);
+    RequestEndAndAdjustEntry(1);
 }
 
 BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
@@ -395,7 +395,7 @@ BOOL UnkStruct_0214929c::AdvanceFlyAndCreateEmitter() {
                 emitterOrigin.x = emitterOrigin.x + gSmallRearOffsetXByFacing[mUnk_2bd];
                 mEmitterHandle = func_02022364(emitterOrigin.x, emitterOrigin.y, emitterOrigin.z);
                 u8 shotCount = data_ov000_020ca280;
-                if (func_020202a0() != 2) {
+                if (GetSlotCount() != 2) {
                     if (shotCount < 8) {
                         func_02022008(mEmitterHandle, 0x13b);
                         func_02021ff0(mEmitterHandle, 0x16);
@@ -585,7 +585,7 @@ BOOL UnkStruct_0214929c::AdvanceNormalState() {
         lineObject->RefreshPointsFromOwner();
         mSecondCollider.func_ov000_020a4714();
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 

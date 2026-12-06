@@ -618,15 +618,15 @@ BOOL UnkStruct_020f9824::TryAddScrambleToHistory() {
 void UnkStruct_020f9824::RefreshLevelAndPattern() {
     s32 level = mUnk_64;
     if (level >= 4) {
-        level = (func_0200e6f4() >> 16 & 0x7fff) << 2 >> 15;
+        level = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 2 >> 15;
     }
     if (gMultiLevelNewPatternValues[level] != 0 || mHasPattern == 0) {
-        s32 patternIndex = (func_0200e6f4() >> 16 & 0x7fff) << 3 >> 15;
+        s32 patternIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15;
         if (level >= 2) {
             patternIndex += 8;
         }
         if (patternIndex == mPatternIndex) {
-            patternIndex += ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) + 1;
+            patternIndex += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) + 1;
             if (level >= 2) {
                 if (patternIndex >= 16) {
                     patternIndex -= 8;
@@ -663,7 +663,7 @@ void UnkStruct_020f9824::RefreshCellsAndScramble() {
         }
         touchCount = mScrambleTouchCount;
         for (k = 0; k < touchCount; k++) {
-            scrambleCell = (func_0200e6f4() >> 16 & 0x7fff) * cellCount >> 15;
+            scrambleCell = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * cellCount >> 15;
             ToggleCellAndNeighbourValues(scrambleCell);
             mScrambleCells[mScrambleCellCount] = scrambleCell;
             mScrambleCellCount++;
@@ -1143,11 +1143,11 @@ void UnkStruct_020f9824::AdvanceAlternatingOffsetThenScroll() {
         if (mParticleTimer != 0) {
             mParticleTimer--;
         } else {
-            s32 leftHorizontal = ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) * 5;
-            s32 leftVerticalJitter = (func_0200e6f4() >> 16 & 0x7fff) << 4 >> 15;
+            s32 leftHorizontal = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) * 5;
+            s32 leftVerticalJitter = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 4 >> 15;
             AddParticle(leftHorizontal << 12, leftVerticalJitter + 176 << 12, 0);
-            s32 rightHorizontal = 256 - ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) * 5;
-            s32 rightVerticalJitter = (func_0200e6f4() >> 16 & 0x7fff) << 4 >> 15;
+            s32 rightHorizontal = 256 - ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) * 5;
+            s32 rightVerticalJitter = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 4 >> 15;
             AddParticle(rightHorizontal << 12, rightVerticalJitter + 176 << 12, 0);
             mParticleTimer = 3;
         }
@@ -1173,9 +1173,9 @@ void UnkStruct_020f9824::AdvanceAlternatingOffsetThenScroll() {
             } else if (particleVertical >= 256) {
                 particleVertical = -32 - (particleVertical - 256) << 12;
             }
-            s32 leftSlideHorizontal = ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) * 5;
+            s32 leftSlideHorizontal = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) * 5;
             AddParticle(leftSlideHorizontal << 12, particleVertical, 1);
-            s32 rightSlideHorizontal = 256 - ((func_0200e6f4() >> 16 & 0x7fff) * 7 >> 15) * 5;
+            s32 rightSlideHorizontal = 256 - ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7 >> 15) * 5;
             AddParticle(rightSlideHorizontal << 12, particleVertical, 1);
             mParticleTimer = 2;
         }
@@ -1229,7 +1229,7 @@ void UnkStruct_020f9824::AddParticle(s32 startHorizontal, s32 startVertical, s32
         if (isFixed != 0) {
             mParticles[particleIndex].mUnk_16 = 0;
         } else {
-            mParticles[particleIndex].mUnk_16 = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15;
+            mParticles[particleIndex].mUnk_16 = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
         }
         if (startHorizontal >= 0x80000) {
             mParticles[particleIndex].mVelocityX = -256;

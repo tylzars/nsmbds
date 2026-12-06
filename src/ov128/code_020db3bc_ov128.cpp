@@ -414,8 +414,8 @@ void Piece::StartMoveToSlot(s32 slotIndex) {
     mTargetPos.mUnk_04 = ((slotIndex % 5 << 5) + 48) << 12;
     mTargetPos.mUnk_08 = (slotIndex / 5 * 48) << 12;
     mSlotIndex = slotIndex;
-    mSpeedPerCall = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
-    mSpeedPerCall.func_02045f14(0x124);
+    mSpeedPerCall = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+    mSpeedPerCall.MultiplyInPlace(0x124);
     if (mSpeedPerCall.mUnk_04 < 0) {
         mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
     }
@@ -531,7 +531,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
             func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
             func_02043464(&mImageIndexFixed, 0x4000, 0x300);
-            if (mPos.func_02045ddc(&mTargetPos.mUnk_04) != 0) {
+            if (mPos.ComputeDistanceTo(&mTargetPos.mUnk_04) != 0) {
                 return;
             }
             if (mImageIndexFixed != 0x4000) {
@@ -692,7 +692,7 @@ u8 ComputeWeightedKindAndLowerCount(void) {
     for (v3 = 0; v3 < 8; v3++) {
         v2 += gKindCountsRemaining[v3];
     }
-    v2 = v2 * (s32) ((func_0200e6f4() & 0x7fffffff) >> 19) >> 12;
+    v2 = v2 * (s32) ((AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19) >> 12;
     for (v3 = 0; v3 < 8; v3++) {
         v2 -= gKindCountsRemaining[v3];
         if (v2 < 0) {

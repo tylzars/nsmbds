@@ -58,13 +58,13 @@ BOOL UnkStruct_0215ae64B::func_ov052_0215ad34(s32 a, s32 b) {
     if (b > a) {
         v1 = 1;
     } else if (a == b) {
-        v1 = (func_0200e6f4() >> 12) & 1;
+        v1 = (AdvanceRandomAndSetCaller() >> 12) & 1;
     }
     return v1;
 }
 
 BOOL func_ov052_0215acf4(s32 a) {
-    UnkStruct_021284e8 *v1 = func_02020608(a);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
     if (v1 && func_ov052_0215acf4_inline(v1)) {
         return 1;
     }
@@ -111,7 +111,7 @@ void UnkStruct_0215ae64B::func_ov052_0215ab08() {
             }
         }
         if (v4 != -1) {
-            v5 = func_02020608(v4);
+            v5 = GetObjectBySlot(v4);
             if (v5) {
                 v5->FlagSelfAndOtherSlotObject();
                 data_ov052_0215c8a0[v4]++;
@@ -126,7 +126,7 @@ void UnkStruct_0215ae64B::func_ov052_0215ab08() {
             mUnk_210[i] = func_ov052_0215acf4(i);
         }
     } else {
-        v5 = func_02020608(mUnk_20c);
+        v5 = GetObjectBySlot(mUnk_20c);
         if (v5) {
             v5->FlagSelfAndOtherSlotObject();
         }
@@ -781,7 +781,7 @@ void UnkStruct_02159680::func_ov052_021596a8(UnkStruct_0215954c *a) {
         }
     }
 
-    if (a->mUnk_02 == data_02085a7c) {
+    if (a->mUnk_02 == gCurrentSlot) {
         v4 = 6;
     }
     func_0200421c(v2->mUnk_08, v2->mUnk_0c, 0, v4, 0, 0, 0, 0, 0, 0, 0);

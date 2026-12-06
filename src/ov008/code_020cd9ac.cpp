@@ -1491,7 +1491,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     }
     data_02088bdc.mUnk_08 |= c;
     func_0200f3d8();
-    data_02085a7c = 0;
+    gCurrentSlot = 0;
     data_02085abc = data_02085abc & 0x7fffffff;
     data_ov008_020ee424 = data_ov008_020e79c4[b].mUnk_00;
     data_ov008_020ee3b4 = data_ov008_020e79c4[b].mUnk_04;
@@ -1759,7 +1759,7 @@ void UnkStruct_020e67ec::NotifyEndRequested() {}
 s32 UnkStruct_020e67ec::DrawObject() {
     u8 a = data_02088bdc.mUnk_28;
     u32 b = data_02088bdc.mUnk_20;
-    s32 c = data_02085a7c;
+    s32 c = gCurrentSlot;
     func_02022be4();
     s32 v1 = 0;
     if (mUnk_87e != 0) {

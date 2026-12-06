@@ -46,9 +46,9 @@ void func_0200dc48(void) {
     s32 i;
     Unk0200ace4 *q;
 
-    data_0208770c = FX_Div(0x1000, data_ov000_020cadb4[data_02085a7c]);
-    data_020876fc = FX_Div(0x1000, data_ov000_020cadb4[data_02085a7c]);
-    q = &data_ov000_020caef8[data_02085a7c];
+    data_0208770c = FX_Div(0x1000, data_ov000_020cadb4[gCurrentSlot]);
+    data_020876fc = FX_Div(0x1000, data_ov000_020cadb4[gCurrentSlot]);
+    q = &data_ov000_020caef8[gCurrentSlot];
     u8 *f = data_0203ab68;
     for (i = j = 0; i < 4; i++) {
         func_0200b8a4(q, &m);
@@ -203,7 +203,7 @@ void AddMainOamEntriesScrolled(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, 
     s32 p;
     s32 k;
     u16 r;
-    s32 n = data_02085a7c;
+    s32 n = gCurrentSlot;
 
     if ((u8) (data_02085a28 & (1 << n))) {
         if ((d & 0x30) < 0x10) {

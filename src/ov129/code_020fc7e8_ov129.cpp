@@ -51,16 +51,16 @@ void BoardCell::AdvanceMoveAndKindSwitch() {
     if (mSwitchImage.mUnk_31 == 0) {
         mSwitchImage.func_ov130_02125750();
     }
-    if (mTargetPos.func_02045e2c(&mPos.mUnk_04) != 0) {
-        BOOL isCloseEnough = (func_02045fb8(&mTargetPos, &mPos.mUnk_04)).func_02045e10() <= 0x2000;
+    if (mTargetPos.IsNotEqualTo(&mPos.mUnk_04) != 0) {
+        BOOL isCloseEnough = (ComputePairDifference(&mTargetPos, &mPos.mUnk_04)).ComputeLength() <= 0x2000;
         if (isCloseEnough) {
             mPos.mUnk_04 = mTargetPos.mUnk_04;
             mPos.mUnk_08 = mTargetPos.mUnk_08;
         } else {
             UnkStruct_020391e8 stepVector;
-            stepVector = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
-            if (stepVector.func_02045cd0() != 0) {
-                stepVector.func_02045f14(0x2000);
+            stepVector = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+            if (stepVector.TryNormalize() != 0) {
+                stepVector.MultiplyInPlace(0x2000);
                 mPos.mUnk_04 += stepVector.mUnk_04;
                 mPos.mUnk_08 += stepVector.mUnk_08;
             }

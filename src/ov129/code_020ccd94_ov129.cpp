@@ -1235,18 +1235,18 @@ void UnkStruct_020ccd94::SetupRandomObstacles() {
         mObstacles[i].mIsShown = 1;
         mObstacles[i].mIsActive = 1;
         mObstacles[i].mIsShown = 1;
-        if (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
+        if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
             mObstacles[i].mDirection = 0;
         } else {
             mObstacles[i].mDirection = 1;
         }
-        columnIndex = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+        columnIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         rowLine += 96;
         mObstacles[i].mPosX = (columnIndex * 48 + 56) << 12;
         rowFixed = rowLine << 12;
         mObstacles[i].mPosY = rowFixed;
         variant = 0;
-        if (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
+        if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
             variant = 3;
         }
         mObstacles[i].mVariant = variant;
@@ -1255,7 +1255,7 @@ void UnkStruct_020ccd94::SetupRandomObstacles() {
         mObstacles[i].mTimer = 0;
         orbitChosen = 0;
         if (orbitKind != 0) {
-            orbitRandom = (func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15;
+            orbitRandom = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15;
             if (orbitKind == 1) {
                 if (orbitRandom == 1 || orbitRandom == 6) {
                     if (mIsPrevRowOrbit == 0) {
@@ -1268,7 +1268,7 @@ void UnkStruct_020ccd94::SetupRandomObstacles() {
                 }
             }
             if (orbitChosen != 0) {
-                orbitTableIndex = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+                orbitTableIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
                 mObstacles[i].mOrbitCenterX = 0x80000;
                 mObstacles[i].mOrbitCenterY = rowFixed;
                 mObstacles[i].mPosX =
@@ -1278,7 +1278,7 @@ void UnkStruct_020ccd94::SetupRandomObstacles() {
                 mObstacles[i].mOrbitAngle = gMultiObstacleOrbitStartAngles[orbitTableIndex];
                 mObstacles[i].mState = 3;
                 mObstacles[i].mDirection = gMultiObstacleOrbitStartDirections[orbitTableIndex];
-                if (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
+                if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
                     mObstacles[i].mVariant = 1;
                 } else {
                     mObstacles[i].mVariant = 2;
@@ -1293,10 +1293,10 @@ void UnkStruct_020ccd94::SetupRandomObstacles() {
         mObstacles[i + 1].mIsActive = 1;
         mObstacles[i + 1].mIsShown = 1;
         mObstacles[i + 1].mDirection = mObstacles[(u32) i].mDirection ^ 1;
-        s32 columnShift = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+        s32 columnShift = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
         mObstacles[i + 1].mPosX = ((columnIndex + columnShift + 1 & 3) * 48 + 56) << 12;
         mObstacles[i + 1].mPosY = rowFixed;
-        mObstacles[i + 1].mVariant = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+        mObstacles[i + 1].mVariant = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         mObstacles[i + 1].mImageIndex = 0;
         mObstacles[i + 1].mState = 0;
         mObstacles[i + 1].mTimer = 0;
@@ -1376,7 +1376,7 @@ void UnkStruct_020ccd94::AdvanceMoveToSideEdge(s32 obstacleIndex) {
     if (edgeCount != 0) {
         mObstacles[obstacleIndex].mState = 0;
         mObstacles[obstacleIndex].mDirection ^= 1;
-        mObstacles[obstacleIndex].mTimer = ((func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15) << 4;
+        mObstacles[obstacleIndex].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) << 4;
     }
 }
 

@@ -23,16 +23,16 @@ struct Unk0201eef8A {
 };
 
 extern u32 data_02085aa4;
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern s32 data_02085a94;
 extern u8 data_02085a14;
 extern u8 data_02085a18;
 extern u8 data_02085a60;
 extern u32 data_0203c960[];
-extern u8 data_0208b084;
+extern u8 gEntryId;
 extern u8 data_0208b088[];
 extern u8 data_0208b090[];
-extern s32 data_0208b09c;
+extern s32 gFlatItemIndex;
 extern u8 data_0208b098[4];
 extern u8 data_ov000_020ca894;
 extern s32 data_ov000_020ca8b4;
@@ -49,7 +49,7 @@ void func_ov000_020a183c(s32 a, u32 b);
 
 u32 func_0201e744(void);
 void func_0201e808(u8 a);
-void func_0201e864(u8 a, s32 b);
+void SetFlatItemIndexAndEntryId(u8 a, s32 b);
 void func_0201e8c4(Unk0201e1d4C *a);
 u32 func_0201e944(s32 a, s32 b, s32 c);
 u32 func_0201ec30(u32 a);

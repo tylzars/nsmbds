@@ -306,11 +306,11 @@ s32 NetNokonoko::TryInitOnCreate() {
 BOOL NetNokonoko::AdvanceNormalState() {
     if (data_ov000_020ca29c != 0) {
         mNetNokonokoNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

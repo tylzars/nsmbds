@@ -36,7 +36,7 @@ s32 UnkStruct_020e5888::TryInitOnCreate() {
     data_02085ac4 = p;
     data_02088bdc.mUnk_28 = 0;
     func_0200f3d8();
-    data_02085a7c = 0;
+    gCurrentSlot = 0;
     data_02085abc = data_02085abc & 0x7fffffff;
     func_02006c7c();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;

@@ -17,7 +17,7 @@ struct Unk020af0ccB {
     /* 04 */ u8 pad_04[8];
 };
 
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern s32 data_02085a84;
 extern u32 data_02085aa4;
 extern u8 data_ov000_020cac84;

@@ -93,7 +93,7 @@ s32 Finger::DrawObject() {
 BOOL Finger::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     mFingerNsbmdAndNsbca.func_02019138();
-    func_ov000_0209adb0(2);
+    RequestEndIfOutOfBounds(2);
     return 1;
 }
 

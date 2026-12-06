@@ -102,7 +102,7 @@ void BalloonTeresa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_02
     if (v1->mUnk_564 != 0) {
         return;
     }
-    if (func_020202a0() == 1) {
+    if (GetSlotCount() == 1) {
         mUnk_3d2 = 2;
     }
 }
@@ -155,7 +155,7 @@ BOOL BalloonTeresa::func_ov071_02177128() {
     v1.mUnk_04 = mUnk_384.mUnk_08 << 12;
     v1.mUnk_08 = mUnk_378.mUnk_04 << 11;
     v1.mUnk_0c = mUnk_378.mUnk_08 << 11;
-    return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, (s8) data_02085a7c) != 0;
+    return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, (s8) gCurrentSlot) != 0;
 }
 
 BOOL BalloonTeresa::func_ov071_021770a0() {
@@ -782,7 +782,7 @@ BOOL BalloonTeresa::func_ov071_02175cc4() {
     if (func_ov000_0209ae88(&mUnk_5c, &v1, mUnk_2be) == 0) {
         return FALSE;
     }
-    func_ov000_02099884(mUnk_3e4);
+    RequestEndAndAdjustEntry(mUnk_3e4);
     return TRUE;
 }
 
@@ -804,7 +804,7 @@ BOOL BalloonTeresa::AdvanceNormalState() {
         if (mUnk_560 == 1) {
             func_ov071_02175cc4();
         } else {
-            func_ov000_0209adb0(0);
+            RequestEndIfOutOfBounds(0);
         }
     }
     if (mUnk_3d2 != 0) {
@@ -818,7 +818,7 @@ s32 BalloonTeresa::DrawObject() {
         UnkStruct_020cee34::DrawObject();
         UnkStruct_02039208 v1;
         mUnk_3f4.TryGetNodePosition(0, &v1);
-        mUnk_4f8 = func_02045b90(&v1, &mUnk_5c);
+        mUnk_4f8 = ComputeVectorDifference(&v1, &mUnk_5c);
         mUnk_4f8.y = mUnk_4f8.y - 0x6000;
         mUnk_3f4.TryGetNodePosition(4, &mUnk_518);
         mUnk_3f4.TryGetNodePosition(3, &mUnk_528);

@@ -1165,10 +1165,10 @@ void MultiCharacter::AdvanceHiddenTimerThenAppear() {
     if (mTimer == 0) {
         mIsVisible = 1;
         mPos.y = gAppearPosY;
-        mPos.x = (func_0200e6a4() - 2048) * 192;
+        mPos.x = (AdvanceRandomAndSetCallerShifted() - 2048) * 192;
         mVelocity.y = 0;
         s32 launchFactor = gCharacterLaunchVelocityXPerPixel;
-        s32 randomOffset = (func_0200e6a4() - 2048) << 1;
+        s32 randomOffset = (AdvanceRandomAndSetCallerShifted() - 2048) << 1;
         mVelocity.x = (s32) (((s64) randomOffset * launchFactor + 0x800) >> 12);
         mModelAndAnimation.StartAnm(gCharacterWjmpAnm, 0, 0x40000000, 2048, 0);
         if (gIsEnding != 0) {
@@ -1431,8 +1431,8 @@ void MultiCharacter::AdvanceFallingMove() {
 }
 
 void MultiCharacter::StartHurtWithPush() {
-    UnkStruct_02039208 direction = func_02045b90(&mPos, &mContactPos);
-    if (direction.func_020458b0() != 0) {
+    UnkStruct_02039208 direction = ComputeVectorDifference(&mPos, &mContactPos);
+    if (direction.TryNormalize() != 0) {
         mVelocity.x = direction.x;
         mVelocity.y = direction.y;
         mVelocity.z = direction.z;
@@ -1734,12 +1734,13 @@ void AdvanceCharactersAndContacts(void) {
             for (s32 j = i + 1; j < gCharacterCount; j++) {
                 if (gCharacters[i].GetPlayerIndex() != gCharacters[j].GetPlayerIndex()) {
                     if (gCharacters[j].IsContactable() != 0) {
-                        UnkStruct_02039208 separation = func_02045b90(&gCharacters[i].mPos, &gCharacters[j].mPos);
+                        UnkStruct_02039208 separation =
+                            ComputeVectorDifference(&gCharacters[i].mPos, &gCharacters[j].mPos);
                         s32 distance = VEC_Mag((Vec3 *) ((u8 *) &separation + 4));
                         if (distance < 98304) {
                             UnkStruct_02039208 direction(separation);
-                            if (direction.func_020458b0() != 0) {
-                                UnkStruct_02039208 push = direction.func_02045b24(98304 - distance);
+                            if (direction.TryNormalize() != 0) {
+                                UnkStruct_02039208 push = direction.ComputeMultiplied(98304 - distance);
                                 gCharacters[i].mPos.func_ov000_020a0aac_inline(push);
                                 SubtractVectorInPlace(&gCharacters[j].mPos, push);
                                 gCharacters[i].mVelocity.func_ov000_020a0aac_inline(direction);

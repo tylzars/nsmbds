@@ -41,16 +41,16 @@ void UnkStruct_02151c4c::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
-    if (func_020202a0() == 1) {
-        UnkStruct_021284e8 *currentPlayer = func_020205ec();
+    if (GetSlotCount() == 1) {
+        UnkStruct_021284e8 *currentPlayer = GetCurrentSlotObject();
         s32 currentHorizontal = currentPlayer->mUnk_5c.x;
         if (mRangeMinX <= currentHorizontal && mRangeMaxX >= currentHorizontal) {
             return 1;
         }
         return 0;
     }
-    UnkStruct_021284e8 *secondPlayer = func_02020608(1);
-    UnkStruct_021284e8 *firstPlayer = func_02020608(0);
+    UnkStruct_021284e8 *secondPlayer = GetObjectBySlot(1);
+    UnkStruct_021284e8 *firstPlayer = GetObjectBySlot(0);
     s32 firstHorizontal = firstPlayer->mUnk_5c.x;
     if (mRangeMinX <= firstHorizontal && mRangeMaxX >= firstHorizontal) {
         mSlotIndex = firstPlayer->mUnk_11e;
@@ -92,7 +92,7 @@ void UnkStruct_02151c4c::CreateObjectAtHeightKind(UnkStruct_021284e8 *player) {
         createPos.y = player->mUnk_5c.y + player->mUnk_8c.y;
     } else {
         u8 spreadTiles = mSpreadTiles;
-        createPos.y = mHomeY + (((spreadTiles * (func_0200e6f4() & 0x7fff)) >> 15) << 12) - 0x8000;
+        createPos.y = mHomeY + (((spreadTiles * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15) << 12) - 0x8000;
     }
     func_ov000_020a0b64(27, 3, &createPos, 0, 0, 0);
 }
@@ -103,7 +103,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
         mCurrentFuncStep = step + 1;
         mTimer = 31;
     } else if (step != -1) {
-        UnkStruct_021284e8 *player = func_020205ec();
+        UnkStruct_021284e8 *player = GetCurrentSlotObject();
         if (IsPlayerInsideRect(player) != 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
@@ -198,22 +198,22 @@ s32 UnkStruct_02151c4c::TryInitOnCreate() {
 }
 
 void UnkStruct_02151c4c::RequestEndUnlessMatchesSlotObject() {
-    if (func_020202a0() == 1) {
-        u8 inputSlotValue = func_02020608(data_020887f0)->mUnk_2be;
+    if (GetSlotCount() == 1) {
+        u8 inputSlotValue = GetObjectBySlot(data_020887f0)->mUnk_2be;
         if (inputSlotValue != mUnk_2be) {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
         }
         return;
     }
-    u8 firstSlotValue = func_02020608(0)->mUnk_2be;
-    u8 secondSlotValue = func_02020608(1)->mUnk_2be;
+    u8 firstSlotValue = GetObjectBySlot(0)->mUnk_2be;
+    u8 secondSlotValue = GetObjectBySlot(1)->mUnk_2be;
     if (firstSlotValue == mUnk_2be) {
         return;
     }
     if (secondSlotValue == mUnk_2be) {
         return;
     }
-    func_ov000_02099884(1);
+    RequestEndAndAdjustEntry(1);
 }
 
 s32 UnkStruct_02151c4c::AdvanceOnExecute() {

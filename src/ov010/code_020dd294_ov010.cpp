@@ -270,7 +270,7 @@ s32 HorizontalMover::TryInitOnCreate() {
 }
 
 BOOL HorizontalMover::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return 1;
     }
     AdvanceCurrentFunc(0);
@@ -311,7 +311,7 @@ BOOL HorizontalMover::IsOutsideView() {
     }
     UnkStruct_02039208 position(mUnk_5c);
     position.x = position.x + mOffsetX;
-    if (func_0200ae9c((Unk0200ace4 *) &position, &mOverlapBox, (s8) data_02085a7c) != 0) {
+    if (func_0200ae9c((Unk0200ace4 *) &position, &mOverlapBox, (s8) gCurrentSlot) != 0) {
         return 1;
     }
     return 0;

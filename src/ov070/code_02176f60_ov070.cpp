@@ -51,7 +51,7 @@ s32 KeronpaBody::TryCreateModelsOrLocateTex() {
 void KeronpaBody::func_ov070_02177314() {
     CreateEmitterAt(0xac, &mUnk_5c);
     CreateEmitterAt(0xad, &mUnk_5c);
-    func_0204d08c();
+    RequestEnd();
 }
 
 s32 KeronpaBody::TryInitOnCreate() {
@@ -85,7 +85,7 @@ s32 KeronpaBody::TryInitOnCreate() {
 }
 
 BOOL KeronpaBody::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     s32 v1 = mUnk_4a4 - 0x200;

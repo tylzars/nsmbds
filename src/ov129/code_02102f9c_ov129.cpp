@@ -123,38 +123,38 @@ void UnkStruct_02105e3c::ResolvePlayerContacts() {
                             Unk02105e3cB *firstBallPtr = mPlayers[i];
                             offset.func_ov000_020a8de8_inline(firstBallPtr->mPos.mUnk_04 - pairSecondPtr->mPos.mUnk_04,
                                                               firstBallPtr->mPos.mUnk_08 - pairSecondPtr->mPos.mUnk_08);
-                            if (offset.func_02045dbc() < firstReachSquared + secondReachSquared) {
+                            if (offset.ComputeLengthSquared() < firstReachSquared + secondReachSquared) {
                                 UnkStruct_020391e8 firstVelocity;
                                 UnkStruct_020391e8 secondVelocity;
                                 firstVelocity = mPlayers[i]->mVelocity;
                                 secondVelocity = mPlayers[otherIndex]->mVelocity;
-                                s32 firstSpeed = firstVelocity.func_02045e10();
-                                s32 secondSpeed = secondVelocity.func_02045e10();
-                                if (firstVelocity.func_02045cd0() == 0) {
+                                s32 firstSpeed = firstVelocity.ComputeLength();
+                                s32 secondSpeed = secondVelocity.ComputeLength();
+                                if (firstVelocity.TryNormalize() == 0) {
                                     firstVelocity.mUnk_04 = b;
                                     firstVelocity.mUnk_08 = b;
                                 } else {
-                                    firstVelocity.func_02045f14(FX_Div(firstReachSquared, secondReachSquared));
-                                    firstVelocity.func_02045f14(firstSpeed);
+                                    firstVelocity.MultiplyInPlace(FX_Div(firstReachSquared, secondReachSquared));
+                                    firstVelocity.MultiplyInPlace(firstSpeed);
                                 }
-                                if (secondVelocity.func_02045cd0() == 0) {
+                                if (secondVelocity.TryNormalize() == 0) {
                                     secondVelocity.mUnk_04 = c;
                                     secondVelocity.mUnk_08 = c;
                                 } else {
-                                    secondVelocity.func_02045f14(FX_Div(secondReachSquared, firstReachSquared));
-                                    secondVelocity.func_02045f14(secondSpeed);
+                                    secondVelocity.MultiplyInPlace(FX_Div(secondReachSquared, firstReachSquared));
+                                    secondVelocity.MultiplyInPlace(secondSpeed);
                                 }
                                 s16 angle = func_02043b6c(offset.mUnk_08, offset.mUnk_04);
                                 s32 negatedAngle = -angle;
-                                firstVelocity.func_02045c28(negatedAngle);
-                                secondVelocity.func_02045c28(negatedAngle);
+                                firstVelocity.Rotate(negatedAngle);
+                                secondVelocity.Rotate(negatedAngle);
                                 s32 pairSecondPtr = firstVelocity.mUnk_04;
                                 firstVelocity.mUnk_04 = secondVelocity.mUnk_04;
                                 secondVelocity.mUnk_04 = pairSecondPtr;
-                                firstVelocity.func_02045c28(angle);
-                                secondVelocity.func_02045c28(angle);
-                                if (offset.func_02045cd0() != 0) {
-                                    offset.func_02045f14(d);
+                                firstVelocity.Rotate(angle);
+                                secondVelocity.Rotate(angle);
+                                if (offset.TryNormalize() != 0) {
+                                    offset.MultiplyInPlace(d);
                                     func_ov129_021030ec_inline(firstVelocity, offset);
                                     func_ov129_021030ec_inline2(secondVelocity, offset);
                                 }
@@ -208,9 +208,9 @@ void UnkStruct_02105e3c::RefreshCamerasAndModelMatrices() {
 }
 
 void UnkStruct_02105e3c::StartSoundByVerticalDistance(s32 soundId, s32 *positionPtr) {
-    UnkStruct_020391e8 offset = func_02045fb8(&mPlayers[data_020887f0]->mPos, positionPtr + 1);
+    UnkStruct_020391e8 offset = ComputePairDifference(&mPlayers[data_020887f0]->mPos, positionPtr + 1);
     offset.mUnk_04 = 0;
-    s32 volume = 127 - offset.func_02045e10() / 16384;
+    s32 volume = 127 - offset.ComputeLength() / 16384;
     if (volume <= 0) {
         return;
     }

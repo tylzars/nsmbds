@@ -241,7 +241,7 @@ BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
         if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
             data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
         }
-        Unk0209bf10B *v6 = func_ov000_0209c178(data_ov054_0216c134[mUnk_5f0 - 4], v5 | 0x10000100, &v3);
+        Unk0209bf10B *v6 = CreateObjectByKind(data_ov054_0216c134[mUnk_5f0 - 4], v5 | 0x10000100, &v3);
         if (v6 == 0) {
             return 0;
         }
@@ -324,7 +324,7 @@ s32 UnkStruct_0216ded8::TryInitOnCreate() {
         if (mUnk_5f0 >= 4) {
             UnkStruct_0201325c *v3 = func_0204d66c(0xf2, 0);
             if (v3 != 0) {
-                v3->func_0204d08c();
+                v3->RequestEnd();
             }
         }
     } else {
@@ -502,7 +502,7 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
     if (mUnk_5c9 <= 0) {
         if ((mUnk_6c0.mUnk_64 & 0x20000000) != 0) {
             u8 v8 = data_ov000_020ca850 & 0x24;
-            s32 v7 = data_02085a7c;
+            s32 v7 = gCurrentSlot;
             if (v8 != 0) {
                 return 1;
             }
@@ -526,7 +526,7 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
             if (((mUnk_08 >> 28) & 0xf) != 0) {
                 data_ov000_020ca874 = 0;
                 if (mUnk_5f0 >= 4) {
-                    func_ov000_02099884(0);
+                    RequestEndAndAdjustEntry(0);
                 } else {
                     u16 v5 = 0;
                     u32 v6 = (mUnk_08 >> 16) & 0xf;
@@ -534,10 +534,10 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
                         v5 = 1 << v6;
                     }
                     data_ov000_020ca8b0 = v5;
-                    func_ov000_02099884(1);
+                    RequestEndAndAdjustEntry(1);
                 }
             } else {
-                func_ov000_02099884(1);
+                RequestEndAndAdjustEntry(1);
             }
             return 1;
         } else {
@@ -557,7 +557,7 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
             }
         }
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 
@@ -621,7 +621,7 @@ s32 UnkStruct_0216ded8::Release() {
     if (mUnk_5f3 == 0 && mUnk_600 != 0) {
         UnkStruct_0201325c *v2 = func_0204d6a8(mUnk_600);
         if (v2 != 0) {
-            v2->func_0204d08c();
+            v2->RequestEnd();
         }
     }
     return 1;

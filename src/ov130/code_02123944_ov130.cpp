@@ -226,7 +226,7 @@ void UnkStruct_021246cc::func_ov130_0212456c(UnkStruct_020391e8 *a, s32 b) {
 }
 
 void UnkStruct_021246cc::func_ov130_021244e8(UnkStruct_020391e8 *a, s32 b) {
-    if (mUnk_3c == 2 && a->func_02045e5c(&mUnk_30) != 0) {
+    if (mUnk_3c == 2 && a->IsEqualTo(&mUnk_30) != 0) {
         return;
     }
     if (mUnk_04 == a->mUnk_04 >> 12 && mUnk_06 == a->mUnk_08 >> 12) {

@@ -51,7 +51,7 @@ void func_ov000_020b0a24(void);
 
 extern u8 data_ov000_020cacc4[];
 extern u32 data_ov000_020ca8d0;
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern s32 data_02085a84;
 extern u16 data_ov000_020c7d7c[];
 extern u16 data_ov000_020c7e14[];

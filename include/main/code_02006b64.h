@@ -12,7 +12,7 @@ extern u32 data_02085ad4[2];
 extern s32 data_02085a98;
 extern s32 data_02085ab0;
 extern s32 data_02085ab4;
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern s32 data_02085a80;
 extern s32 data_02085a84;
 extern u8 data_02085a18;

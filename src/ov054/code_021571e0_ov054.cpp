@@ -94,7 +94,7 @@ void UnkStruct_0216d620::func_ov054_02157768(s8 a) {
     if (v4 == -1) {
         return;
     }
-    u32 v6 = (func_0200e6f4() & 0x7fff) * 3;
+    u32 v6 = (AdvanceRandomAndSetCaller() & 0x7fff) * 3;
     c = v6 >> 15;
     c = (s8) c;
     b = v3 + data_ov054_0216c0c4[mUnk_426[a] - 1];
@@ -113,7 +113,7 @@ void UnkStruct_0216d620::func_ov054_021576e8(UnkStruct_021284e8 *a) {
     }
     mUnk_426[v1] = 5;
     mUnk_41c[v1] = a;
-    mUnk_414[v1] = data_ov054_0216c0b0[((func_0200e6f4() & 0x7fff) * 2) >> 15];
+    mUnk_414[v1] = data_ov054_0216c0b0[((AdvanceRandomAndSetCaller() & 0x7fff) * 2) >> 15];
 }
 
 BOOL UnkStruct_0216d620::func_ov054_02157580() {
@@ -122,22 +122,22 @@ BOOL UnkStruct_0216d620::func_ov054_02157580() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        if (func_020202a0() == 1) {
+        if (GetSlotCount() == 1) {
             if ((data_ov000_020ca2c0 & 0x1e) != 0) {
-                UnkStruct_021284e8 *v2 = func_020205ec();
+                UnkStruct_021284e8 *v2 = GetCurrentSlotObject();
                 if (func_ov054_021578c4(v2) != 0) {
                     func_ov054_021576e8(v2);
                 }
             }
         } else {
             if ((data_ov000_020ca2c0 & 0xa) != 0) {
-                UnkStruct_021284e8 *v2 = func_02020608(0);
+                UnkStruct_021284e8 *v2 = GetObjectBySlot(0);
                 if (func_ov054_021578c4(v2) != 0) {
                     func_ov054_021576e8(v2);
                 }
             }
             if ((data_ov000_020ca2c0 & 0x14) != 0) {
-                UnkStruct_021284e8 *v2 = func_02020608(1);
+                UnkStruct_021284e8 *v2 = GetObjectBySlot(1);
                 if (func_ov054_021578c4(v2) != 0) {
                     func_ov054_021576e8(v2);
                 }
@@ -165,7 +165,7 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
     u32 a;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        UnkStruct_021284e8 *v6 = func_020205ec();
+        UnkStruct_021284e8 *v6 = GetCurrentSlotObject();
         mUnk_426[0] = 5;
         mUnk_41c[0] = v6;
         mUnk_414[0] = data_ov054_0216c0b4[mUnk_424];
@@ -176,7 +176,7 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
             v3.y = 0x10000 - data_ov000_020cad94[v2];
             s32 v4 = data_ov000_020cae1c[v2] + (data_ov000_020cada4[v2] >> 1);
             if (func_ov000_020a0bf8(this, mUnk_414[0]) < 6) {
-                u32 v7 = func_0200e6f4() & 0x7fff;
+                u32 v7 = AdvanceRandomAndSetCaller() & 0x7fff;
                 a = v7 * 3 >> 15;
                 a = (s32) a;
                 v3.x = v4 + data_ov054_0216c0c4[mUnk_426[0] - 1] + *(data_ov054_0216c0b8 + a);
@@ -184,12 +184,12 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
                     func_ov000_020a0b64(mUnk_414[0], 4, &v3, 0, 0, 0);
                 }
                 if (mUnk_414[0] == 0x53) {
-                    func_ov000_0209c178(0x94, 1, &v3);
+                    CreateObjectByKind(0x94, 1, &v3);
                 }
             }
             mUnk_426[0] = mUnk_426[0] - 1;
         } else {
-            this->func_0204d08c();
+            this->RequestEnd();
         }
     }
     return 1;
@@ -217,22 +217,22 @@ s32 UnkStruct_0216d620::TryInitOnCreate() {
 }
 
 void UnkStruct_0216d620::func_ov054_021572c8() {
-    if (func_020202a0() == 1) {
-        UnkStruct_021284e8 *v1 = func_02020608(data_020887f0);
+    if (GetSlotCount() == 1) {
+        UnkStruct_021284e8 *v1 = GetObjectBySlot(data_020887f0);
         if (v1->mUnk_2be == mUnk_2be) {
             return;
         }
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     } else {
-        u8 v2 = func_02020608(0)->mUnk_2be;
-        u8 v3 = func_02020608(1)->mUnk_2be;
+        u8 v2 = GetObjectBySlot(0)->mUnk_2be;
+        u8 v3 = GetObjectBySlot(1)->mUnk_2be;
         if (v2 == mUnk_2be) {
             return;
         }
         if (v3 == mUnk_2be) {
             return;
         }
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     }
 }
 

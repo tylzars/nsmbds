@@ -86,7 +86,7 @@ BOOL Swing::AdvanceNormalState() {
     mUnk_9c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
     mUnk_484.mAngle = mUnk_9c.mUnk_08;
     mUnk_484.RefreshPointsFromOwner();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

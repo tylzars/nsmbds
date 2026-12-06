@@ -308,7 +308,7 @@ s32 UnkStruct_021822f4::TryInitOnCreate() {
             mUnk_4cd = 1;
             break;
         case 1:
-            mUnk_4cd = func_020202a0();
+            mUnk_4cd = GetSlotCount();
             break;
     }
     mUnk_4c4 = v1 & 0x100;
@@ -320,7 +320,7 @@ s32 UnkStruct_021822f4::TryInitOnCreate() {
             mUnk_4cf = 1;
             break;
         case 3:
-            mUnk_4cf = func_020202a0();
+            mUnk_4cf = GetSlotCount();
             break;
     }
     u32 v4 = (v1 & 0xf0000) >> 16;
@@ -341,13 +341,13 @@ s32 UnkStruct_021822f4::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_021822f4::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     if (mUnk_4ce != 0 && mUnk_4ca <= 0) {
-        func_0204d08c();
-        if (mUnk_3d8 != 0) {
-            *mUnk_3d8 = 0;
+        RequestEnd();
+        if (mEntryFlagsPointer != 0) {
+            *mEntryFlagsPointer = 0;
         }
         return TRUE;
     }
@@ -398,8 +398,8 @@ void UnkStruct_020986e0::func_ov088_0217f734() {
     UnkStruct_02039208 *v5 = &mUnk_8c;
     UnkStruct_02039208 v2 = *v5;
     mUnk_3e4 = 1;
-    for (s32 i = 0; i < func_020202a0(); i++) {
-        UnkStruct_021284e8 *v3 = func_02020608(i);
+    for (s32 i = 0; i < GetSlotCount(); i++) {
+        UnkStruct_021284e8 *v3 = GetObjectBySlot(i);
         if (v3 != 0 && v3->mUnk_688 == this) {
             func_ov011_0212bde0(v3, this);
         }
@@ -407,6 +407,6 @@ void UnkStruct_020986e0::func_ov088_0217f734() {
     v1.func_ov000_020a0aac_inline(v2);
     func_02022220(v1);
     StartSoundId(0x70, &v1);
-    func_ov000_02099884(1);
-    func_ov000_0209ab90(1, 0, 0x18000, data_02085a7c);
+    RequestEndAndAdjustEntry(1);
+    func_ov000_0209ab90(1, 0, 0x18000, gCurrentSlot);
 }

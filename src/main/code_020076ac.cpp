@@ -40,7 +40,7 @@ BOOL UnkStruct_020076ac::func_02007e34(s32 param_1, s32 v1) {
         param_1 = g;
     }
     p = &mUnk_5be[v1];
-    c = data_02085a7c;
+    c = gCurrentSlot;
     if (!(*p & 2)) {
         *p = 3;
         if (param_1 == 0) {
@@ -88,7 +88,7 @@ BOOL UnkStruct_020076ac::func_02007cf8(s32 param_1, s32 v1) {
         param_1 = g;
     }
     p = &mUnk_5be[v1];
-    c = data_02085a7c;
+    c = gCurrentSlot;
     if (!(*p & 0x10)) {
         *p = 0x18;
         if (param_1 == 0) {

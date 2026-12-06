@@ -71,14 +71,14 @@ void UnkStruct_0217b4d4::func_ov078_0217afac() {
 UnkStruct_0201325c *UnkStruct_0217b4d4::func_ov078_0217ae78(UnkStruct_020986e0 *a) {
     UnkStruct_02039208 v1;
     s32 v2 = a->mUnk_11e;
-    mUnk_41e = ((func_0200e6f4() & 0x7fff) * 3) >> 15;
+    mUnk_41e = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
     v1.x = data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] + 0x30000;
     v1.y = data_ov078_0217b2d4[mUnk_41e] - data_ov000_020cad94[v2];
     v1.z = 0x80000;
     s32 v3 = v1.x + 0x10000;
     s32 v4 = v1.y + data_ov078_0217b2b0[mUnk_41e];
     u32 v5 = 2;
-    u32 v7 = ((func_0200e6f4() & 0x7fff) * 7) >> 15;
+    u32 v7 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 7) >> 15;
     if (v7 != 4) {
         v5 |= 0x10;
     } else {
@@ -121,15 +121,15 @@ BOOL UnkStruct_0217b4d4::func_ov078_0217ac18() {
         mUnk_410 = 0;
         mUnk_414 = 0;
     } else if (v1 != -1) {
-        if (func_020202a0() == 1) {
-            UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) func_020205ec();
+        if (GetSlotCount() == 1) {
+            UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) GetCurrentSlotObject();
             if (func_ov078_0217b060(v2) != 0) {
                 func_ov078_0217add4(v2, 0);
             }
         } else {
             UnkStruct_020986e0 *v3;
-            UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) func_02020608(0);
-            v3 = (UnkStruct_020986e0 *) func_02020608(1);
+            UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) GetObjectBySlot(0);
+            v3 = (UnkStruct_020986e0 *) GetObjectBySlot(1);
             if (mUnk_422 == 0) {
                 u8 v4 = 0;
                 if (v2 != 0) {
@@ -179,22 +179,22 @@ s32 UnkStruct_0217b4d4::TryInitOnCreate() {
 }
 
 void UnkStruct_0217b4d4::func_ov078_0217ab34() {
-    if (func_020202a0() == 1) {
-        UnkStruct_021284e8 *v1 = func_02020608(data_020887f0);
+    if (GetSlotCount() == 1) {
+        UnkStruct_021284e8 *v1 = GetObjectBySlot(data_020887f0);
         if ((v1)->mUnk_2be == mUnk_2be) {
             return;
         }
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     } else {
-        u8 v2 = (func_02020608(0))->mUnk_2be;
-        u8 v3 = (func_02020608(1))->mUnk_2be;
+        u8 v2 = (GetObjectBySlot(0))->mUnk_2be;
+        u8 v3 = (GetObjectBySlot(1))->mUnk_2be;
         if (v2 == mUnk_2be) {
             return;
         }
         if (v3 == mUnk_2be) {
             return;
         }
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     }
 }
 

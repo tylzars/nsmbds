@@ -60,7 +60,7 @@ BOOL ObjCork::func_ov059_0217441c(s32 a) {
         mUnk_bc = 0;
         StartSoundId(0x1c1, &mUnk_5c);
     } else if (v1 != -1) {
-        if (func_ov000_0209adb0(0) != 0) {
+        if (RequestEndIfOutOfBounds(0) != 0) {
             return TRUE;
         }
         func_ov000_020a0a70();

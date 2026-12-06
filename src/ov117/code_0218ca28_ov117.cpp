@@ -330,7 +330,7 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
     } else if (v1 != -1) {
         UnkStruct_020391e8 v2;
         func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
-        s8 v6 = func_02020608(0)->mPower;
+        s8 v6 = GetObjectBySlot(0)->mPower;
         s32 v3 = 0x40;
         if (v6 == 3) {
             v3 = 0x50;
@@ -564,7 +564,7 @@ Unk0204c9a4W data_ov117_0218e0b0 = {{func_ov117_0218de24, 0xd5, 0x103}, func_ov1
 
 BOOL UnkStruct_0218e0c4::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     mUnk_59d = 0;
     mUnk_520.func_ov000_020ab2cc();
     return TRUE;

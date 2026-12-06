@@ -74,7 +74,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
     } else if (v1 != -1) {
         func_ov000_020a08c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_cc.x > 0) {
             mUnk_2bd = 0;
         } else {
@@ -245,7 +245,7 @@ s32 BigIronBall::TryInitOnCreate() {
 
 BOOL BigIronBall::AdvanceNormalState() {
     AdvanceCurrentFunc();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

@@ -98,7 +98,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             func_02022134(0x1b, emitterPos);
             func_02022134(0x1c, emitterPos);
             func_02022134(0x1d, emitterPos);
-            s32 emitterArgument = -0xa0000 - data_ov000_020cad94[data_02085a7c];
+            s32 emitterArgument = -0xa0000 - data_ov000_020cad94[gCurrentSlot];
             func_020220d8(0x1e, emitterPos, &emitterArgument);
             StartSoundId(0x177, &mPos);
             RemoveFromPool();
@@ -161,7 +161,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                 if (func_ov000_02098dd8(mPos.y, collider, object->mUnk_11e) != 0) {
                     return 1;
                 }
-                s32 emitterArgument = -0xa0000 - data_ov000_020cad94[data_02085a7c];
+                s32 emitterArgument = -0xa0000 - data_ov000_020cad94[gCurrentSlot];
                 func_02022134(0x1b, emitterPos);
                 func_02022134(0x1c, emitterPos);
                 func_02022134(0x1d, emitterPos);

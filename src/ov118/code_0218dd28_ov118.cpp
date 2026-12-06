@@ -94,7 +94,7 @@ BOOL WTurntable::AdvanceNormalState() {
     } else {
         mUnk_484.RemoveFromList();
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -346,7 +346,7 @@ UnkStruct_021284e8 *WTurntable::FindKind1Object(s32 *outValue) {
                 UnkStruct_02039208 v4 = *v5;
                 v3.mUnk_04 = v4.x - mUnk_5c.x;
                 v3.mUnk_08 = v4.y - mUnk_5c.y;
-                *outValue = v3.func_02045e10();
+                *outValue = v3.ComputeLength();
             }
             return object;
         }

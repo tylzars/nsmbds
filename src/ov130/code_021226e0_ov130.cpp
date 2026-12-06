@@ -149,7 +149,7 @@ BOOL func_ov130_02122958(void) {
         return 0;
     }
     func_ov130_021229d4();
-    func_02024bec(0x148, 0, 0);
+    RequestObjectIfChangedWithValue(0x148, 0, 0);
     return 1;
 }
 

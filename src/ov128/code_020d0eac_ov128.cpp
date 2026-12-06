@@ -90,7 +90,7 @@ void UnkStruct_020d0f3c::DrawSegments() {
         UnkStruct_020391e8 b(mSegmentPos[i]);
         UnkStruct_020391e8 a(0, 4096);
         s16 d = mWaveAngle - i * 6144;
-        a.func_02045c28(c);
+        a.Rotate(c);
         if (mUnk_a8 == 0) {
             if (i == 0) {
                 c += (s16) (data_02080304[((u16) d >> 4) * 2] >> 1);
@@ -101,7 +101,7 @@ void UnkStruct_020d0f3c::DrawSegments() {
         if (gChainCount >= 6) {
             c = (s16) (c & 0xfc00);
         }
-        func_ov128_020d1844_inline(&b, a.func_02045f60(data_02080304[((u16) (d << 1) >> 4) * 2]));
+        func_ov128_020d1844_inline(&b, a.ComputeMultiplied(data_02080304[((u16) (d << 1) >> 4) * 2]));
         s32 v = ComputeSegmentDrawArg(i);
         s32 x = b.mUnk_08 >> 12;
         s32 y = b.mUnk_04 >> 12;
@@ -111,7 +111,7 @@ void UnkStruct_020d0f3c::DrawSegments() {
             if (mUnk_a8 != 0 && mUnk_5c > 0) {
                 e = (12288 - mUnk_5c) >> 12;
                 UnkStruct_020391e8 g(8192, -98304);
-                g.func_02045c28(c);
+                g.Rotate(c);
                 g.mUnk_04 += b.mUnk_04;
                 g.mUnk_08 += b.mUnk_08;
                 s32 h = e != 0 ? 4096 : FX_Inv((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
@@ -124,7 +124,7 @@ void UnkStruct_020d0f3c::DrawSegments() {
                         g.mUnk_08 -= (48 - mReactionStartTimer) * 1536;
                         m = 1;
                     }
-                    g.func_02045c28(c);
+                    g.Rotate(c);
                     g.mUnk_04 += b.mUnk_04;
                     g.mUnk_08 += b.mUnk_08;
                     func_ov130_0212632c(1, data_ov127_020b3ee4[m], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1, 4096,
@@ -152,7 +152,7 @@ void UnkStruct_020d0f3c::DrawSegmentsInRow() {
         UnkStruct_020391e8 q(p[i].mUnk_04, p[i].mUnk_08);
         UnkStruct_020391e8 a(0, 4096);
         s16 d = mWaveAngle - i * 6144;
-        a.func_02045c28(c);
+        a.Rotate(c);
         if (mUnk_a8 == 0) {
             if (i == 0) {
                 c += (s16) (data_02080304[((u16) d >> 4) * 2] >> 1);
@@ -160,7 +160,7 @@ void UnkStruct_020d0f3c::DrawSegmentsInRow() {
                 c += (s16) data_02080304_inline1(data_02080304_inline2(d), 6144 - i * 512);
             }
         }
-        func_ov128_020d1844_inline(&q, a.func_02045f60(data_02080304[((u16) (d << 1) >> 4) * 2]));
+        func_ov128_020d1844_inline(&q, a.ComputeMultiplied(data_02080304[((u16) (d << 1) >> 4) * 2]));
         s32 v = ComputeSegmentDrawArg(i);
         s32 x = q.mUnk_08 >> 12;
         s32 y = q.mUnk_04 >> 12;
@@ -168,7 +168,7 @@ void UnkStruct_020d0f3c::DrawSegmentsInRow() {
         func_ov130_0212632c(0, gSegmentImages[w], y, x, v, -1, 4096, (u16) c);
         if (i == 0 && mUnk_a8 != 0 && IsTouchable()) {
             UnkStruct_020391e8 t(8192, -98304);
-            t.func_02045c28(c);
+            t.Rotate(c);
             t.mUnk_04 += q.mUnk_04;
             t.mUnk_08 += q.mUnk_08;
             s32 h = FX_Inv((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);

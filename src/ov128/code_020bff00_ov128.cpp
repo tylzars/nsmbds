@@ -260,12 +260,12 @@ void AdvanceArray(void) {
 
 void func_ov128_020c22e4(void) {
     UnkStruct_02039208 a(0, 0, -4088);
-    a.func_02045808(8192);
-    a.func_02045760(0);
+    a.RotateYZ(8192);
+    a.RotateXZ(0);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
     UnkStruct_02039208 b(0, 0, -4088);
-    b.func_02045808(-8192);
+    b.RotateYZ(-8192);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, b.x, b.y, b.z);
     for (s32 c = 0; c < gArrayCount; c++) {
@@ -579,7 +579,7 @@ void UnkStruct_020c2008::AdvanceFallOut() {
 
 void UnkStruct_020c2008::StartRisingMove() {
     mGravity = gGravity;
-    mVelocity.x = gLaunchSpeedX + func_0200e6a4();
+    mVelocity.x = gLaunchSpeedX + AdvanceRandomAndSetCallerShifted();
     if (mPos.x > 0) {
         mVelocity.x = -mVelocity.x;
     }
@@ -603,13 +603,13 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
     UnkStruct_02039208 d(*p1);
     {
         UnkStruct_02039208 e =
-            d.func_02045b24((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
+            d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
         mVelocity.func_ov128_020c0abc_inline(e);
     }
     s32 c = FX_Div(b, b + a);
     mGravity = gGravity;
     {
-        UnkStruct_02039208 f = d.func_02045b24((s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
+        UnkStruct_02039208 f = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
         mVelocity.func_ov000_020a0aac_inline(f);
     }
     s32 j = mVelocity.x;
@@ -713,7 +713,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     UnkStruct_02039208 d(*p1);
     {
         UnkStruct_02039208 e =
-            d.func_02045b24((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
+            d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
         mVelocity.func_ov128_020c0abc_inline(e);
     }
     b = FX_Div(b, b + a);
@@ -725,7 +725,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     func_ov128_020c0abc_inline1(7, mPos.x, mPos.y, mPos.z, c);
     mObjectId = func_ov128_020c0abc_inline3(mObjectId, mPos.x, mPos.y, mPos.z);
     {
-        UnkStruct_02039208 i = d.func_02045b24((s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
+        UnkStruct_02039208 i = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
         mVelocity.func_ov000_020a0aac_inline(i);
     }
     s32 j = mVelocity.x;

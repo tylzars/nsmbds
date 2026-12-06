@@ -74,7 +74,7 @@ BOOL Dossun::AdvanceDefeatedFlightState() {
     mUnk_9c.mUnk_06 = 0;
     func_ov000_020a08a4();
     func_ov000_020a0a70();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 
@@ -82,7 +82,7 @@ BOOL Dossun::AdvanceSoundStartedFlightState() {
     mUnk_9c.mUnk_06 = 0;
     func_ov000_020a0a70();
     func_ov000_020a08a4();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 
@@ -288,7 +288,7 @@ s32 Dossun::TryInitOnCreate() {
 
 BOOL Dossun::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

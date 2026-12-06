@@ -53,7 +53,7 @@ s32 UnkStruct_02133308::TryInitOnCreate() {
 
 BOOL UnkStruct_02133308::AdvanceNormalState() {
     if (mUnk_3fa == 0) {
-        if (func_ov000_0209adb0(0)) {
+        if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }

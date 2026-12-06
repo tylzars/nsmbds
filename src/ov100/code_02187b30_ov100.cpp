@@ -115,7 +115,7 @@ void UnkStruct_021897a0::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_021897a0::func_ov100_02188930(s32 a) {
-    UnkStruct_021284e8 *v1 = func_02020608(a);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
     v1->func_ov010_0210dc3c(&mUnk_5c);
     mUnk_5f0[a] = v1->mUnk_5c.x - mUnk_5c.x;
     mUnk_5f8[a] = v1->mUnk_5c.y - mUnk_5c.y;
@@ -257,7 +257,7 @@ void UnkStruct_021897a0::func_ov100_021882d0() {
             v1.x += mUnk_5e0.x;
             v1.y += mUnk_5e0.y;
             v1.z += mUnk_5e0.z;
-            (func_02020608(0))
+            (GetObjectBySlot(0))
                 ->PlaceAtPositionWithAngle(mUnk_6f4, func_ov100_02188770(mUnk_5f0[0], mUnk_9c.mUnk_06), &v1);
         }
         if (mUnk_6fc[1] != 0) {
@@ -268,16 +268,16 @@ void UnkStruct_021897a0::func_ov100_021882d0() {
             v1.x += mUnk_5e0.x;
             v1.y += mUnk_5e0.y;
             v1.z += mUnk_5e0.z;
-            (func_02020608(1))
+            (GetObjectBySlot(1))
                 ->PlaceAtPositionWithAngle(mUnk_6f4, func_ov100_02188770(mUnk_5f0[1], mUnk_9c.mUnk_06), &v1);
         }
     } else {
         if (mUnk_6fc[0] != 0) {
-            (func_02020608(0))
+            (GetObjectBySlot(0))
                 ->PlaceRotatedAroundCenter(mUnk_6f4, func_ov100_02188770(mUnk_5f0[0], mUnk_9c.mUnk_06), 0);
         }
         if (mUnk_6fc[1] != 0) {
-            (func_02020608(1))
+            (GetObjectBySlot(1))
                 ->PlaceRotatedAroundCenter(mUnk_6f4, func_ov100_02188770(mUnk_5f0[1], mUnk_9c.mUnk_06), 0);
         }
     }
@@ -285,10 +285,10 @@ void UnkStruct_021897a0::func_ov100_021882d0() {
 
 void UnkStruct_021897a0::func_ov100_02188284() {
     if (mUnk_6fc[0] != 0) {
-        (func_02020608(0))->func_ov010_0210dab4(mUnk_6f4);
+        (GetObjectBySlot(0))->func_ov010_0210dab4(mUnk_6f4);
     }
     if (mUnk_6fc[1] != 0) {
-        (func_02020608(1))->func_ov010_0210dab4(mUnk_6f4);
+        (GetObjectBySlot(1))->func_ov010_0210dab4(mUnk_6f4);
     }
 }
 
@@ -417,7 +417,7 @@ s32 UnkStruct_021897a0::AdvanceOnExecute() {
     if (mUnk_6ec != 0) {
         mUnk_3f4.UpdateStripVertices();
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     mUnk_6fe[0] = -1;
     mUnk_6fe[1] = -1;
     for (s32 v1 = 0; v1 < 16; v1++) {
@@ -429,7 +429,7 @@ s32 UnkStruct_021897a0::AdvanceOnExecute() {
 
 s32 UnkStruct_021897a0::DrawObject() {
     UnkStruct_02039208 v1;
-    s8 v2 = (func_020205ec())->mUnk_11e;
+    s8 v2 = (GetCurrentSlotObject())->mUnk_11e;
     if (mUnk_6ec != 0) {
         mUnk_3f4.FlushAndDrawStrip(&mUnk_5c);
     } else {

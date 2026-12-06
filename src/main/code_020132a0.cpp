@@ -127,7 +127,7 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
         if (data_02088f48.mUnk_00.func_02007c68() == 0) {
             data_02088f48.mUnk_00.func_02007df0(32);
         } else if (data_02088f48.mUnk_00.func_02007c68() != 0) {
-            this->func_0204d08c();
+            this->RequestEnd();
         }
         return 0;
     }

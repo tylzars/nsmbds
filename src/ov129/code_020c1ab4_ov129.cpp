@@ -175,7 +175,7 @@ void UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX() {
     mTimer--;
     if (mTimer == 0) {
         mPos.y = 0;
-        mPos.x = (func_0200e6a4() - 2048) * 192;
+        mPos.x = (AdvanceRandomAndSetCallerShifted() - 2048) * 192;
         if (gNextLaunchSide == 0) {
             mVelocity.y = (s32) (((s64) -mLaunchSpeedY * 3072 + 0x800) >> 12);
             gNextLaunchSide = 1;
@@ -184,7 +184,7 @@ void UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX() {
             gNextLaunchSide = 0;
         }
         s32 launchSpeedX = mLaunchSpeedX;
-        s32 centeredRandom = func_0200e6a4() - 2048;
+        s32 centeredRandom = AdvanceRandomAndSetCallerShifted() - 2048;
         mVelocity.x = (s32) (((s64) (centeredRandom << 1) * launchSpeedX + 0x800) >> 12);
         mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
         mPrevPos.x = mPos.x;
@@ -227,12 +227,12 @@ void UnkStruct_020c3294::StartImpulseMove() {
     s32 velocityAlongContact = func_ov129_020c1ed0_dot(&mVelocity, contactVector);
     {
         UnkStruct_02039208 removedPart =
-            contactVector.func_02045b24((s32) (((s64) velocityAlongContact * 4608 + 0x800) >> 12));
+            contactVector.ComputeMultiplied((s32) (((s64) velocityAlongContact * 4608 + 0x800) >> 12));
         func_ov129_020c1ed0_inline(&mVelocity, removedPart);
     }
     {
         UnkStruct_02039208 impulse =
-            contactVector.func_02045b24((s32) (((s64) mLaunchSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
+            contactVector.ComputeMultiplied((s32) (((s64) mLaunchSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
         mVelocity.func_ov000_020a0aac_inline(impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
@@ -338,11 +338,11 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     UnkStruct_02039208 v3(*p1);
     s32 v4 = func_ov129_020c1ed0_dot(&mVelocity, v3);
     {
-        UnkStruct_02039208 v5 = v3.func_02045b24((s32) (((s64) v4 * 5120 + 0x800) >> 12));
+        UnkStruct_02039208 v5 = v3.ComputeMultiplied((s32) (((s64) v4 * 5120 + 0x800) >> 12));
         func_ov129_020c1ed0_inline(&mVelocity, v5);
     }
     {
-        UnkStruct_02039208 v6 = v3.func_02045b24((s32) (((s64) mMaxSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
+        UnkStruct_02039208 v6 = v3.ComputeMultiplied((s32) (((s64) mMaxSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
         mVelocity.func_ov000_020a0aac_inline(v6);
     }
     s32 v7 = mVelocity.x;

@@ -542,7 +542,7 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
                             func_ov130_021346cc(v3, mUnk_c89[v3]);
                         }
                         func_02024ab8();
-                        func_02024bec(0x14a, 0, 0x7fff);
+                        RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
                         func_ov130_021232bc(15);
                         func_0200e7b8(0);
                         mUnk_c71 = 1;
@@ -560,7 +560,7 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
                     }
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
-                    func_02024bec(0x14c, 0, 0);
+                    RequestObjectIfChangedWithValue(0x14c, 0, 0);
                     func_0200e7b8(0);
                     mUnk_c71 = 1;
                 }
@@ -590,7 +590,7 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
                         func_ov130_021346cc(v3, mUnk_c89[v3]);
                     }
                     func_02024ab8();
-                    func_02024bec(0x14a, 0, 0x7fff);
+                    RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
                     func_ov130_021232bc(15);
                     func_0200e7b8(0);
                     mUnk_c71 = 1;
@@ -601,13 +601,13 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
                 if (mUnk_394.func_ov130_0212a354(mUnk_c7c) != 0) {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
-                    func_02024bec(data_0203d318, 0, 0);
+                    RequestObjectIfChangedWithValue(data_0203d318, 0, 0);
                     func_ov130_021232bc(15);
                     mUnk_394.mUnk_11 = 0;
                     mUnk_3dc.mUnk_11 = 0;
                 } else if (mUnk_3dc.func_ov130_0212a22c(mUnk_c7c) != 0) {
                     func_02024ab8();
-                    func_02024bec(0x150, 0, 0x7fff);
+                    RequestObjectIfChangedWithValue(0x150, 0, 0x7fff);
                     func_ov130_021232bc(15);
                     mUnk_394.mUnk_11 = 0;
                     mUnk_3dc.mUnk_11 = 0;
@@ -954,7 +954,7 @@ void UnkStruct_02138bc8::func_ov130_0212b2a8() {
     if (v3 <= 1) {
         mUnk_c7c = v1[0];
     } else {
-        mUnk_c7c = v1[(func_0200e6f4() >> 16) % v3];
+        mUnk_c7c = v1[(AdvanceRandomAndSetCaller() >> 16) % v3];
     }
     func_ov130_021374d8(mUnk_c7c);
 }

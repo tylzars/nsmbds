@@ -40,7 +40,7 @@ static inline void func_ov000_020a0edc_inline2(UnkStruct_020391f8 *a, UnkStruct_
 
 BOOL UnkStruct_020986e0::func_ov000_020a10a0() {
     for (s32 i = 0; i < 2; i++) {
-        UnkStruct_021284e8 *p = func_02020608(i);
+        UnkStruct_021284e8 *p = GetObjectBySlot(i);
         if (p != NULL && p->mUnk_2be == mUnk_2be) {
             return TRUE;
         }
@@ -116,7 +116,7 @@ s32 UnkStruct_020a0edc::TryPassExecuteGate() {
         return 0;
     }
     {
-        UnkStruct_02039208 v = func_02045b90(&mUnk_5c, &mUnk_6c);
+        UnkStruct_02039208 v = ComputeVectorDifference(&mUnk_5c, &mUnk_6c);
         mUnk_7c.x = v.x;
         mUnk_7c.y = v.y;
         mUnk_7c.z = v.z;
@@ -352,8 +352,8 @@ UnkStruct_021284e8 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     s32 i;
     s32 v1 = 0x7fffffff;
     UnkStruct_021284e8 *r = 0;
-    for (i = 0; i < func_020202a0(); i++) {
-        UnkStruct_021284e8 *p = func_02020608(i);
+    for (i = 0; i < GetSlotCount(); i++) {
+        UnkStruct_021284e8 *p = GetObjectBySlot(i);
         if (p != 0) {
             s32 x = (p->mUnk_5c.x + p->mUnk_8c.x >> 12) - a;
             s32 y = (p->mUnk_5c.y + p->mUnk_8c.y >> 12) - b;
@@ -389,8 +389,8 @@ UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
 
     a &= ((s32) data_02085aa4) >> 12;
     v1 = 0x7fffffff;
-    for (i = 0; i < func_020202a0(); i++) {
-        p = func_02020608(i);
+    for (i = 0; i < GetSlotCount(); i++) {
+        p = GetObjectBySlot(i);
         if (p != 0) {
             m = data_02085aa4;
             y = (p->mUnk_5c.y + p->mUnk_8c.y) >> 12;

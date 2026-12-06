@@ -221,7 +221,7 @@ void Kabochan::ReactToStomp() {
     CreateEmitterAt(0x4c, &v1);
     CreateEmitterAt(0x4d, &v1);
     CreateEmitterAt(0x4e, &v1);
-    func_ov000_02099884(1);
+    RequestEndAndAdjustEntry(1);
 }
 
 BOOL Kabochan::func_ov071_0217892c(s32 a) {
@@ -230,7 +230,7 @@ BOOL Kabochan::func_ov071_0217892c(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         u32 v1 = mUnk_1d0.func_ov000_020a917c();
         u32 v2 = mUnk_1d0.func_01ffe778((u32 *) &mUnk_cc.x, 0);
         if (v1 != 0) {
@@ -359,7 +359,7 @@ void Kabochan::func_ov071_02178534() {
 
 BOOL Kabochan::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     func_ov071_02178630();
     return TRUE;
 }

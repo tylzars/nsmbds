@@ -90,7 +90,7 @@ void func_020123d8(void) {
     if (data_02088b54 & 1) {
         return;
     }
-    if (data_02088b8c[data_02085a7c] == 0 && (data_02088b54 & 2) == 0) {
+    if (data_02088b8c[gCurrentSlot] == 0 && (data_02088b54 & 2) == 0) {
         if (gSoundRequest == -2 && data_02088b7c != 0 && data_02088b78 != 0) {
             if (--data_02088b7c == 0) {
                 gSoundRequest = -3;
@@ -183,17 +183,17 @@ BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, UnkStruct_02039208 *positi
             s32 g = data_02085aa4;
 
             if (g == -1) {
-                f[0] = (position->x - data_ov000_020cae1c[data_02085a7c]) >> 12;
+                f[0] = (position->x - data_ov000_020cae1c[gCurrentSlot]) >> 12;
             } else {
                 s32 h = position->x & g;
-                s32 i = data_ov000_020cae1c[data_02085a7c];
+                s32 i = data_ov000_020cae1c[gCurrentSlot];
 
                 if (i > h) {
                     h += g + 1;
                 }
                 f[0] = (h - i) >> 12;
             }
-            f[1] = -(position->y + data_ov000_020cad94[data_02085a7c]) >> 12;
+            f[1] = -(position->y + data_ov000_020cad94[gCurrentSlot]) >> 12;
         }
         if (f[0] < gSoundBounds[0]) {
             return 0;
@@ -221,7 +221,7 @@ BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, UnkStruct_02039208 *positi
 }
 
 void RefreshSoundBounds(void) {
-    s64 a = data_ov000_020cadb4[data_02085a7c];
+    s64 a = data_ov000_020cadb4[gCurrentSlot];
 
     gSoundBounds[0] = (a * -128 + 0x800) >> 12;
     gSoundBounds[1] = (a * 0x17f + 0x800) >> 12;
@@ -391,7 +391,7 @@ void func_02011b84(void) {
     if (data_02088b60 != a) {
         func_0204ee14();
         func_0204eda8(a);
-        SetThreePlayersPlayableSeqCount(func_020202a0());
+        SetThreePlayersPlayableSeqCount(GetSlotCount());
         data_02088b60 = a;
     }
     func_02012624();
@@ -413,7 +413,7 @@ void func_02011acc(void) {
     if (data_02088b6c != 0) {
         ((void (*)(void)) func_0204ee84)();
     }
-    func_0204f194(func_0201e020(data_02085a7c));
+    func_0204f194(func_0201e020(gCurrentSlot));
     data_02088b6c = 1;
     data_02088b74 = 0;
     data_02088b60 = 57;

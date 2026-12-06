@@ -29,7 +29,7 @@ _ZN18UnkStruct_020986e019func_ov000_02099440Ev kind:function(arm,size=0xb8) addr
 _ZN18UnkStruct_020986e016UpdateScalePulseEv kind:function(arm,size=0x98) addr:0x020994f8
 _Z19func_ov000_02099590j kind:function(arm,size=0x14) addr:0x02099590
 _ZN18UnkStruct_020986e019func_ov000_020995a4Ehiihi kind:function(arm,size=0x2e0) addr:0x020995a4
-_ZN18UnkStruct_020986e019func_ov000_02099884Eh kind:function(arm,size=0x60) addr:0x02099884
+_ZN18UnkStruct_020986e024RequestEndAndAdjustEntryEh kind:function(arm,size=0x60) addr:0x02099884
 _ZN18UnkStruct_020986e019func_ov000_020998e4Eiii kind:function(arm,size=0x98) addr:0x020998e4
 _Z19func_ov000_0209997cP18UnkStruct_020a4820S0_ kind:function(arm,size=0x1f0) addr:0x0209997c
 _Z19func_ov000_02099b6cP18UnkStruct_020a4820S0_ kind:function(arm,size=0x448) addr:0x02099b6c
@@ -54,7 +54,7 @@ _Z19func_ov000_0209ac0cP18UnkStruct_02039208ji kind:function(arm,size=0x80) addr
 _Z19func_ov000_0209ac8cPvP18UnkStruct_02039208 kind:function(arm,size=0x48) addr:0x0209ac8c
 _Z19func_ov000_0209acd4PvP18UnkStruct_02039208 kind:function(arm,size=0x48) addr:0x0209acd4
 _ZN18UnkStruct_020986e013IsOutsideViewEv kind:function(arm,size=0x94) addr:0x0209ad1c
-_ZN18UnkStruct_020986e019func_ov000_0209adb0Ej kind:function(arm,size=0xd8) addr:0x0209adb0
+_ZN18UnkStruct_020986e023RequestEndIfOutOfBoundsEj kind:function(arm,size=0xd8) addr:0x0209adb0
 _Z19func_ov000_0209ae88P18UnkStruct_02039208PK11Unk0200ace4j kind:function(arm,size=0x170) addr:0x0209ae88
 _Z19func_ov000_0209aff8ii kind:function(arm,size=0x48) addr:0x0209aff8
 _Z19func_ov000_0209b040i kind:function(arm,size=0x2e0) addr:0x0209b040
@@ -65,7 +65,7 @@ _Z19func_ov000_0209b7e8i kind:function(arm,size=0x2ac) addr:0x0209b7e8
 _Z19func_ov000_0209ba94P12Unk0209b7e8Aii kind:function(arm,size=0x348) addr:0x0209ba94
 _Z19func_ov000_0209bddcP12Unk0209b040AP12Unk0209b040Bi kind:function(arm,size=0x134) addr:0x0209bddc
 _Z19func_ov000_0209bf10P12Unk0209b040AP12Unk0209b040BPhPthi kind:function(arm,size=0x268) addr:0x0209bf10
-_Z19func_ov000_0209c178jjP18UnkStruct_02039208 kind:function(arm,size=0x110) addr:0x0209c178
+_Z18CreateObjectByKindjjP18UnkStruct_02039208 kind:function(arm,size=0x110) addr:0x0209c178
 _Z19func_ov000_0209c288v kind:function(arm,size=0x70) addr:0x0209c288
 _Z19func_ov000_0209c2f8i kind:function(arm,size=0x58) addr:0x0209c2f8
 _Z19func_ov000_0209c350v kind:function(arm,size=0x240) addr:0x0209c350
@@ -73,7 +73,7 @@ _ZN18UnkStruct_0203920819func_ov000_0209c590EPS_ii kind:function(arm,size=0x144)
 _ZN18UnkStruct_020986e019func_ov000_0209c6d4EP18UnkStruct_02039208i kind:function(arm,size=0xcc) addr:0x0209c6d4
 _ZN18UnkStruct_020986e019func_ov000_0209c7a0EP18UnkStruct_02039208i kind:function(arm,size=0x80) addr:0x0209c7a0
 _ZN18UnkStruct_020986e019func_ov000_0209c820Ei kind:function(arm,size=0x3c) addr:0x0209c820
-_ZN18UnkStruct_020986e019func_ov000_0209c85cEv kind:function(arm,size=0x118) addr:0x0209c85c
+_ZN18UnkStruct_020986e022AdvancePositionByAngleEv kind:function(arm,size=0x118) addr:0x0209c85c
 _ZN18UnkStruct_020986e08func_v34Ev kind:function(arm,size=0x20) addr:0x0209c974
 _ZN18UnkStruct_020986e028StartDefeatedFlightWithSoundEiii kind:function(arm,size=0x3c) addr:0x0209c994
 _ZN18UnkStruct_020986e019StartDefeatedFlightEiiih kind:function(arm,size=0xf0) addr:0x0209c9d0
@@ -427,7 +427,7 @@ _ZN18UnkStruct_020b240819func_ov000_020aeef4Ev kind:function(arm,size=0x58) addr
 _ZN18UnkStruct_020b240819func_ov000_020aef4cEi kind:function(arm,size=0x180) addr:0x020aef4c
 _ZN18UnkStruct_020b240819func_ov000_020af0ccEi kind:function(arm,size=0x210) addr:0x020af0cc
 _ZN18UnkStruct_020b240819func_ov000_020af2dcEv kind:function(arm,size=0x30) addr:0x020af2dc
-_ZN18UnkStruct_020b240819func_ov000_020af30cEttti kind:function(arm,size=0x484) addr:0x020af30c
+_ZN18UnkStruct_020b240823WriteTileValueFromTableEttti kind:function(arm,size=0x484) addr:0x020af30c
 _ZN18UnkStruct_020b240819func_ov000_020af790Ett kind:function(arm,size=0xb4) addr:0x020af790
 _ZN18UnkStruct_020b240819func_ov000_020af844Ett kind:function(arm,size=0xac) addr:0x020af844
 _ZN18UnkStruct_020b240819func_ov000_020af8f0Etti kind:function(arm,size=0x7c) addr:0x020af8f0
@@ -1256,9 +1256,9 @@ data_ov000_020ca2ec kind:bss addr:0x020ca2ec
 data_ov000_020ca2f4 kind:bss addr:0x020ca2f4
 data_ov000_020ca2fc kind:bss addr:0x020ca2fc
 data_ov000_020ca32c kind:bss addr:0x020ca32c
-data_ov000_020ca3cc kind:bss addr:0x020ca3cc
+gEntryFlagTable kind:bss addr:0x020ca3cc
 data_ov000_020ca4cc kind:bss(size=0x180) addr:0x020ca4cc
-data_ov000_020ca64c kind:bss addr:0x020ca64c
+gEntryTimerTable kind:bss addr:0x020ca64c
 data_ov000_020ca84c kind:bss(size=0x1) addr:0x020ca84c
 data_ov000_020ca850 kind:bss(size=0x1) addr:0x020ca850
 data_ov000_020ca854 kind:bss addr:0x020ca854

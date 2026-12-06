@@ -440,7 +440,7 @@ BOOL VPakkun::func_ov032_0214288c(s32 a) {
         func_02022220(v1);
         mUnk_120.func_ov000_020a4658();
         mUnk_4dc.func_ov000_020a4658();
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
     return TRUE;
@@ -492,11 +492,11 @@ s32 VPakkun::TryInitOnCreate() {
 
 BOOL VPakkun::AdvanceNormalState() {
     if (GetTileValueAtFixedPos(mUnk_4d0.mUnk_04, mUnk_4d0.mUnk_08) == 0) {
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
         return TRUE;
     }
     AdvanceCurrentFuncOrDefault(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     s32 v1 = mUnk_4b4.x;
     s32 v2 = mUnk_5c.x;
     s32 v3 = mUnk_4b4.y;
@@ -576,7 +576,7 @@ void VPakkun::ReactToEnemyContact() {
 }
 
 void VPakkun::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *v2 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v2 = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + v3->x;
@@ -597,7 +597,7 @@ void VPakkun::func_v47() {
 }
 
 void VPakkun::ReactToPowerThreeContact() {
-    func_02020608(mUnk_11e);
+    GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     v1.x = v1.x + v3->x;
@@ -610,7 +610,7 @@ void VPakkun::ReactToPowerThreeContact() {
 }
 
 void VPakkun::ReactToBlueShellSlide() {
-    func_02020608(mUnk_11e);
+    GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     v1.x = v1.x + v3->x;

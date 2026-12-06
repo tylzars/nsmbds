@@ -63,7 +63,9 @@ s32 UnkStruct_0209a8c0::AdvanceOnExecute() {
                 for (s32 v1 = 0; v1 < 4; v1++) {
                     mUnk_68[v1].func_ov126_02098904();
                 }
-                s32 v3 = (func_02045fb8(&mUnk_68[3].mUnk_00, &mUnk_68[3].mUnk_0c.mUnk_04)).func_02045dbc() == 0;
+                s32 v3 =
+                    (ComputePairDifference(&mUnk_68[3].mUnk_00, &mUnk_68[3].mUnk_0c.mUnk_04)).ComputeLengthSquared() ==
+                    0;
                 if (v3 != 0) {
                     mUnk_64 = 1;
                     mUnk_370.mUnk_58 = 1;
@@ -113,7 +115,7 @@ s32 UnkStruct_0209a8c0::AdvanceOnExecute() {
                 func_ov130_021232bc(9);
             }
             AdvanceRandomState(&data_0208b5e8.mUnk_00);
-            func_0200e6f4();
+            AdvanceRandomAndSetCaller();
             func_ov126_02099484();
             func_ov126_02099184();
             func_ov126_02098ea8();
@@ -401,7 +403,7 @@ void UnkStruct_0209a8c0::func_ov126_02098ea8() {
     data_ov130_02137de0 = (*(Unk02137f60 *) &data_ov130_02139604).mUnk_2a;
     data_ov130_021395f4 = (*&data_ov130_02139604).mKind;
     data_ov130_02137de8 = (*&data_ov130_02139604).mUnk_03;
-    func_02024bec(337, 0, 0);
+    RequestObjectIfChangedWithValue(337, 0, 0);
     func_ov126_02099bd0(v1);
     func_ov130_021232bc(15);
     func_02024ad0(&data_ov130_0213ad08);
@@ -416,7 +418,7 @@ void UnkStruct_0209a8c0::func_ov126_02098e64() {
         return;
     }
     func_02024ab8();
-    func_02024bec(328, 0, 0);
+    RequestObjectIfChangedWithValue(328, 0, 0);
     func_ov130_02123688(30);
     mUnk_124 = 1;
 }

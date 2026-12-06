@@ -427,7 +427,7 @@ void UnkStruct_020a6c28::func_ov000_020aad48(u16 a, u16 b, s32 c, UnkStruct_0203
     func_02020354(mUnk_8e);
     func_02020300(mUnk_8e, 100);
     if (c != 0) {
-        data_ov000_020cad40->func_ov000_020af30c(a, b, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(a, b, 0, 0);
     }
     d->func_ov000_020aad00(c);
     StartSoundId(364, d);
@@ -988,7 +988,7 @@ s32 UnkStruct_020a6c28::TrySetTileBlock(s32 a, s32 b) {
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow) {
     return data_ov000_020cad40->func_ov000_020af8f0((u16) (coordColumn & ((s32) data_02085aa4 >> 12)), coordRow,
-                                                    data_02085a7c);
+                                                    gCurrentSlot);
 }
 
 u32 UnkStruct_020a6c28::func_ov000_020a9c8c() {
@@ -2114,7 +2114,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7c34(UnkStruct_02039208 *a) {
         if (mUnk_8e < 0) {
             return 0;
         }
-        BOOL isTiny = func_02020608(mUnk_8e)->mPower == 4;
+        BOOL isTiny = GetObjectBySlot(mUnk_8e)->mPower == 4;
         if (!isTiny) {
             return 0;
         }
@@ -2137,7 +2137,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7c34(UnkStruct_02039208 *a) {
             r = func_0201e944(a->x, a->y, mUnk_8e);
             if (r != 0) {
                 if (r == 1) {
-                    SetSlotEntryById(data_0208b084, mUnk_8e);
+                    SetSlotEntryById(gEntryId, mUnk_8e);
                     if (t == 0x01010010) {
                         a->y -= 0x10000;
                     } else {
@@ -2190,7 +2190,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7a4c(UnkStruct_02039208 *a) {
         if (mUnk_8e < 0) {
             return 0;
         }
-        BOOL f = func_02020608(mUnk_8e)->mPower == 4;
+        BOOL f = GetObjectBySlot(mUnk_8e)->mPower == 4;
         if (!f) {
             return 0;
         }
@@ -2210,7 +2210,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7a4c(UnkStruct_02039208 *a) {
             r = func_0201e944(a->x, a->y, mUnk_8e);
             if (r != 0) {
                 if (r == 1) {
-                    SetSlotEntryById(data_0208b084, mUnk_8e);
+                    SetSlotEntryById(gEntryId, mUnk_8e);
                 }
                 a->y -= 0x10000;
                 if (t == 0x01010012) {
@@ -2268,7 +2268,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7818(UnkStruct_02039208 *a, s32 b) {
         if (mUnk_8e < 0) {
             return 0;
         }
-        BOOL g = func_02020608(mUnk_8e)->mPower == 4;
+        BOOL g = GetObjectBySlot(mUnk_8e)->mPower == 4;
         if (!g) {
             return 0;
         }
@@ -2281,7 +2281,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7818(UnkStruct_02039208 *a, s32 b) {
         if (mUnk_8e < 0) {
             return 0;
         }
-        BOOL g = func_02020608(mUnk_8e)->mPower == 4;
+        BOOL g = GetObjectBySlot(mUnk_8e)->mPower == 4;
         if (!g) {
             return 0;
         }
@@ -2294,7 +2294,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7818(UnkStruct_02039208 *a, s32 b) {
     r = func_0201e944(a->x, a->y + 0x1000, mUnk_8e);
     if (r != 0) {
         if (r == 1) {
-            SetSlotEntryById(data_0208b084, mUnk_8e);
+            SetSlotEntryById(gEntryId, mUnk_8e);
         }
         if (t == k6) {
             a->x += 0x8000;
@@ -2321,7 +2321,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a76ec(UnkStruct_02039208 *a) {
             if (mUnk_8e < 0) {
                 return 0;
             }
-            BOOL f = func_02020608(mUnk_8e)->mPower == 4;
+            BOOL f = GetObjectBySlot(mUnk_8e)->mPower == 4;
             if (!f) {
                 return 0;
             }
@@ -2331,7 +2331,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a76ec(UnkStruct_02039208 *a) {
         a->z = z;
         a->x += data_ov000_020c25fc[t & 0xff];
         if (func_0201e944(a->x, a->y + 0x1000, mUnk_8e) != 0) {
-            SetSlotEntryById(data_0208b084, mUnk_8e);
+            SetSlotEntryById(gEntryId, mUnk_8e);
             return data_ov000_020c7050[t & 0xff];
         }
     }
@@ -2470,7 +2470,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                     }
                     func_02020354(e);
                     func_02020300(q->mUnk_11e, 100);
-                    data_ov000_020cad40->func_ov000_020af30c(x, y, 0, 0);
+                    data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
                     o.func_ov000_020aad00(v);
                     StartSoundId(0x16c, &o);
                 }
@@ -2543,7 +2543,7 @@ u32 func_ov000_020a6f50(s32 a, s32 b, s32 c, s32 d) {
 }
 
 BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d) {
-    s32 r = data_ov000_020cae0c[data_02085a7c];
+    s32 r = data_ov000_020cae0c[gCurrentSlot];
     u32 x;
     u16 y;
     if (c) {
@@ -2780,22 +2780,22 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
             mUnk_00 = 2;
             v = GetTileValueAt(x, (u16) (y3 - 16));
             if ((v & 0x1000000) && v == 4) {
-                data_ov000_020cad40->func_ov000_020af30c(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                data_ov000_020cad40->func_ov000_020af30c(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
             }
             y3 += n * 16;
             v = GetTileValueAt(x, y3);
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                data_ov000_020cad40->func_ov000_020af30c(x, y3, data_ov000_020c7068[s], 0);
-                data_ov000_020cad40->func_ov000_020af30c(x + 16, y3, data_ov000_020c7068[s + 1], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
             }
         } else if (b == 2) {
             mUnk_00 = 1;
             y = y3;
             v = GetTileValueAt(x, (u16) (y3 - 16));
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                data_ov000_020cad40->func_ov000_020af30c(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                data_ov000_020cad40->func_ov000_020af30c(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
             }
         } else if (a == 0) {
             y = y3;
@@ -2803,8 +2803,8 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
             mUnk_00 = 0;
             v = GetTileValueAt(x, y3);
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                data_ov000_020cad40->func_ov000_020af30c(x, y3, data_ov000_020c7068[s], 0);
-                data_ov000_020cad40->func_ov000_020af30c(x + 16, y3, data_ov000_020c7068[s + 1], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
             }
         }
         func_ov000_020a6b24();
@@ -2819,8 +2819,8 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
         return;
     }
     do {
-        data_ov000_020cad40->func_ov000_020af30c(x, y, 0, 0);
-        data_ov000_020cad40->func_ov000_020af30c(x + 16, y, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(x + 16, y, 0, 0);
         y += 16;
     } while (--n);
 }
@@ -2899,8 +2899,8 @@ void UnkStruct_020a6568::func_ov000_020a62d0() {
         return;
     }
     do {
-        data_ov000_020cad40->func_ov000_020af30c(x, (u32) y, 0, 0);
-        data_ov000_020cad40->func_ov000_020af30c(x, y + 16, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(x, (u32) y, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, 0, 0);
         x += 16;
     } while (--n);
 }
@@ -2983,12 +2983,12 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
             mUnk_00 = 27;
             v = GetTileValueAt(x, e);
             if ((v & 0x1000000) && v == 28) {
-                data_ov000_020cad40->func_ov000_020af30c(x, e, 120, 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x, e, 120, 0);
             }
             v1 += n * 16;
             v = GetTileValueAt(x, v1);
             if ((v & 0x1000000) && (v & 0x1f) == 28) {
-                data_ov000_020cad40->func_ov000_020af30c(x, v1, 119, 0);
+                data_ov000_020cad40->WriteTileValueFromTable(x, v1, 119, 0);
             }
         } else {
             if (f == 18) {
@@ -2997,7 +2997,7 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
                 mUnk_00 = 26;
                 e = GetTileValueAt(x, g);
                 if ((e & 0x1000000) && (e & 0x1f) == 28) {
-                    data_ov000_020cad40->func_ov000_020af30c(x, g, 119, 0);
+                    data_ov000_020cad40->WriteTileValueFromTable(x, g, 119, 0);
                 }
             }
             if (e == 16) {
@@ -3006,7 +3006,7 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
                 mUnk_00 = 25;
                 v = GetTileValueAt(x, v1);
                 if ((v & 0x1000000) && (v & 0x1f) == 28) {
-                    data_ov000_020cad40->func_ov000_020af30c(x, v1, 120, 0);
+                    data_ov000_020cad40->WriteTileValueFromTable(x, v1, 120, 0);
                 }
             }
         }
@@ -3020,7 +3020,7 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
         return;
     }
     do {
-        data_ov000_020cad40->func_ov000_020af30c(x, y, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
         y += 16;
     } while (--n);
 }
@@ -3094,7 +3094,7 @@ void UnkStruct_020a6568::func_ov000_020a5cbc() {
         return;
     }
     do {
-        data_ov000_020cad40->func_ov000_020af30c(x, (u32) y, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(x, (u32) y, 0, 0);
         x += 16;
     } while (--n);
 }
@@ -3194,8 +3194,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a57dc() {
         }
         if (mUnk_04 == 1) {
             u16 r = func_ov000_020a5af8(39);
-            data_ov000_020cad40->func_ov000_020af30c(x, y + 16, r, 0);
-            data_ov000_020cad40->func_ov000_020af30c(x + 16, y + 16, r + 1, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, r, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(x + 16, y + 16, r + 1, 0);
             return TRUE;
         }
     }
@@ -3227,8 +3227,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a57dc() {
                 i = 37;
             }
             r = func_ov000_020a5af8(i);
-            data_ov000_020cad40->func_ov000_020af30c(x, z, r, 0);
-            data_ov000_020cad40->func_ov000_020af30c(x + 16, z, r + 1, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(x, z, r, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(x + 16, z, r + 1, 0);
             mUnk_02 += 16;
             mUnk_04--;
             return mUnk_04 <= 0;
@@ -3248,8 +3248,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a57dc() {
         i = (v & 0x20) ? data_ov000_020c7020[k].mUnk_00 : data_ov000_020c7020[k].mUnk_02;
     }
     r = func_ov000_020a5af8(i);
-    data_ov000_020cad40->func_ov000_020af30c(x, z, r, 0);
-    data_ov000_020cad40->func_ov000_020af30c(x + 16, z, r + 1, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(x, z, r, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(x + 16, z, r + 1, 0);
     mUnk_02 += 16;
     mUnk_04--;
     return mUnk_04 <= 0;
@@ -3266,8 +3266,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a56f8() {
             } else {
                 r = func_ov000_020a5af8(37);
             }
-            data_ov000_020cad40->func_ov000_020af30c(x, mUnk_02, r, 0);
-            data_ov000_020cad40->func_ov000_020af30c(b, mUnk_02, r + 1, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(x, mUnk_02, r, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(b, mUnk_02, r + 1, 0);
             mUnk_02 += 16;
             mUnk_04--;
         } while (mUnk_04 > 1);
@@ -3289,8 +3289,8 @@ void UnkStruct_020a521c::func_ov000_020a5610() {
         }
     }
     u16 r = func_ov000_020a5af8((v & 0x20) ? data_ov000_020c7100[k].mUnk_00 : data_ov000_020c7100[k].mUnk_02);
-    data_ov000_020cad40->func_ov000_020af30c(x, mUnk_02, r, 0);
-    data_ov000_020cad40->func_ov000_020af30c(x + 16, mUnk_02, r + 1, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(x, mUnk_02, r, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(x + 16, mUnk_02, r + 1, 0);
 }
 
 BOOL UnkStruct_020a521c::func_ov000_020a53b4() {
@@ -3324,8 +3324,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a53b4() {
                 i = 45;
             }
             r = func_ov000_020a5af8(i);
-            data_ov000_020cad40->func_ov000_020af30c(x, y, r, 0);
-            data_ov000_020cad40->func_ov000_020af30c(x, y + 16, r + 1, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(x, y, r, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, r + 1, 0);
             mUnk_00 += 16;
             mUnk_04--;
             return mUnk_04 <= 0;
@@ -3349,8 +3349,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a53b4() {
         i = (v & 0x20) ? data_ov000_020c7010[k].mUnk_00 : data_ov000_020c7010[k].mUnk_02;
     }
     r = func_ov000_020a5af8(i);
-    data_ov000_020cad40->func_ov000_020af30c(x, y, r, 0);
-    data_ov000_020cad40->func_ov000_020af30c(x, y + 16, r + 1, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(x, y, r, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, r + 1, 0);
     mUnk_00 += 16;
     mUnk_04--;
     return mUnk_04 < 0;
@@ -3372,16 +3372,16 @@ BOOL UnkStruct_020a521c::func_ov000_020a521c() {
     if (mUnk_04 == 0) {
         u32 r = func_ov000_020a5af8(47);
         if (mUnk_08 == 21 || mUnk_08 == 23) {
-            data_ov000_020cad40->func_ov000_020af30c(mUnk_00, y, r, 0);
-            data_ov000_020cad40->func_ov000_020af30c(mUnk_00, y + 16, r + 1, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, y, r, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, y + 16, r + 1, 0);
             return 1;
         }
     }
     u32 r = func_ov000_020a5af8(45);
     while (mUnk_04 > 1) {
-        data_ov000_020cad40->func_ov000_020af30c(mUnk_00, y, r, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, y, r, 0);
         a = r + 1;
-        data_ov000_020cad40->func_ov000_020af30c(mUnk_00, (s32) y + 16, a, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, (s32) y + 16, a, 0);
         mUnk_00 += 16;
         mUnk_04--;
     }
@@ -3409,8 +3409,8 @@ void UnkStruct_020a521c::func_ov000_020a5130() {
         d = data_ov000_020c7080[c].mUnk_02;
     }
     u16 e = func_ov000_020a5af8(d);
-    data_ov000_020cad40->func_ov000_020af30c(mUnk_00, b, e, 0);
-    data_ov000_020cad40->func_ov000_020af30c(mUnk_00, b + 16, e + 1, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, b, e, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, b + 16, e + 1, 0);
 }
 
 BOOL UnkStruct_020a521c::func_ov000_020a4f7c() {
@@ -3436,7 +3436,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4f7c() {
             } else {
                 e = 121;
             }
-            data_ov000_020cad40->func_ov000_020af30c(b, f, e, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(b, f, e, 0);
             mUnk_02 += 16;
             mUnk_04 -= 1;
             return mUnk_04 <= 0;
@@ -3459,7 +3459,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4f7c() {
     } else {
         e = data_ov000_020c7040[d].mUnk_02;
     }
-    data_ov000_020cad40->func_ov000_020af30c(b, c, e, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(b, c, e, 0);
     mUnk_02 += 16;
     mUnk_04 -= 1;
     return mUnk_04 <= 0;
@@ -3479,7 +3479,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4ee8() {
             } else {
                 c = 121;
             }
-            data_ov000_020cad40->func_ov000_020af30c(b, mUnk_02, c, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(b, mUnk_02, c, 0);
             mUnk_02 += 16;
             mUnk_04 -= 1;
         } while (mUnk_04 > 1);
@@ -3506,7 +3506,7 @@ void UnkStruct_020a521c::func_ov000_020a4e3c() {
     } else {
         d = data_ov000_020c7134[c].mUnk_02;
     }
-    data_ov000_020cad40->func_ov000_020af30c(b, mUnk_02, d, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(b, mUnk_02, d, 0);
 }
 
 BOOL UnkStruct_020a521c::func_ov000_020a4c54() {
@@ -3540,7 +3540,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4c54() {
                 g = 122;
             }
             e = func_ov000_020a5af8(g);
-            data_ov000_020cad40->func_ov000_020af30c(f, c, e, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(f, c, e, 0);
             mUnk_00 += 16;
             mUnk_04 -= 1;
             return mUnk_04 <= 0;
@@ -3563,7 +3563,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4c54() {
     } else {
         e = data_ov000_020c7030[d].mUnk_02;
     }
-    data_ov000_020cad40->func_ov000_020af30c(b, c, e, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(b, c, e, 0);
     mUnk_00 += 16;
     mUnk_04 -= 1;
     return mUnk_04 < 0;
@@ -3582,13 +3582,13 @@ BOOL UnkStruct_020a521c::func_ov000_020a4b50() {
     }
     if (mUnk_04 == 0) {
         if (mUnk_08 == 46 || mUnk_08 == 48) {
-            data_ov000_020cad40->func_ov000_020af30c(mUnk_00, mUnk_02, 126, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, mUnk_02, 126, 0);
             return TRUE;
         }
     }
     if (mUnk_04 > 1) {
         do {
-            data_ov000_020cad40->func_ov000_020af30c(mUnk_00, mUnk_02, 122, 0);
+            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, mUnk_02, 122, 0);
             mUnk_00 += 16;
             mUnk_04 -= 1;
         } while (mUnk_04 > 1);
@@ -3615,7 +3615,7 @@ void UnkStruct_020a521c::func_ov000_020a4aa4() {
     } else {
         d = data_ov000_020c70e0[c].mUnk_02;
     }
-    data_ov000_020cad40->func_ov000_020af30c(mUnk_00, b, d, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, b, d, 0);
 }
 
 void func_ov000_020a4970(s32 a, s32 b, s32 c, s32 d, s32 e) {

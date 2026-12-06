@@ -17,19 +17,19 @@ public:
     void StartCounterAddToken(s16 b, s16 c);
     void StartFallOutMarker(s16 b);
     s32 ApproachTarget(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e);
-    void func_02045c28(s16 b);
-    BOOL func_02045cd0();
-    UnkStruct_020391e8 func_02045d1c();
-    s32 func_02045d74(s32 *b);
-    s64 func_02045dbc();
-    s32 func_02045ddc(s32 *b);
-    s32 func_02045e10();
-    BOOL func_02045e2c(s32 *b);
-    BOOL func_02045e5c(s32 *b);
+    void Rotate(s16 b);
+    BOOL TryNormalize();
+    UnkStruct_020391e8 Normalize();
+    s32 ComputeCrossProduct(s32 *b);
+    s64 ComputeLengthSquared();
+    s32 ComputeDistanceTo(s32 *b);
+    s32 ComputeLength();
+    BOOL IsNotEqualTo(s32 *b);
+    BOOL IsEqualTo(s32 *b);
     UnkStruct_020391e8 func_02045e88(s32 b);
-    void func_02045f14(s32 b);
-    UnkStruct_020391e8 func_02045f60(s32 b);
-    UnkStruct_020391e8 func_02045ff4(s32 *b);
+    void MultiplyInPlace(s32 b);
+    UnkStruct_020391e8 ComputeMultiplied(s32 b);
+    UnkStruct_020391e8 ComputeSum(s32 *b);
     UnkStruct_020391e8() {}
     UnkStruct_020391e8(s32 a, s32 b) {
         mUnk_04 = a;

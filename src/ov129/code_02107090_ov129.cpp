@@ -120,19 +120,19 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
         UnkStruct_020391e8 touchVelocity;
         touchVelocity.mUnk_04 = ((data_0208b4c8[mPlayerIndex].mX - mTouchPos.mUnk_04) << 12) / 296;
         touchVelocity.mUnk_08 = ((data_0208b4c8[mPlayerIndex].mY - mTouchPos.mUnk_08) << 12) / 296;
-        touchVelocity.func_02045f14(((mScene->GetRank(mPlayerIndex) + 8) << 12) / 8);
+        touchVelocity.MultiplyInPlace(((mScene->GetRank(mPlayerIndex) + 8) << 12) / 8);
         s32 secondTouchRow = data_0208b4c8[mPlayerIndex].mY;
         mTouchPos.mUnk_04 = data_0208b4c8[mPlayerIndex].mX;
         secondTouchRow = (u8) secondTouchRow;
         mTouchPos.mUnk_08 = secondTouchRow;
-        if (touchVelocity.func_02045e10() >= 0x400) {
+        if (touchVelocity.ComputeLength() >= 0x400) {
             touchVelocity.mUnk_04 = 0;
             touchVelocity.mUnk_08 = 0;
         }
         s16 velocityAngle = func_02043b6c(mVelocity.mUnk_08, mVelocity.mUnk_04);
-        touchVelocity.func_02045c28((s16) -velocityAngle);
+        touchVelocity.Rotate((s16) -velocityAngle);
         touchVelocity.mUnk_08 = touchVelocity.mUnk_08 * 4;
-        touchVelocity.func_02045c28(velocityAngle);
+        touchVelocity.Rotate(velocityAngle);
         if (mIsFinished == 0) {
             if (mVelocity.mUnk_08 >= 0) {
                 if (touchVelocity.mUnk_08 > 0) {
@@ -150,11 +150,11 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
         mVelocity.mUnk_08 += touchVelocity.mUnk_08;
     }
     if (mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
-        s32 speed = mVelocity.func_02045e10();
+        s32 speed = mVelocity.ComputeLength();
         s32 maxSpeed = mMaxSpeed;
         if (speed >= maxSpeed) {
-            if (mVelocity.func_02045cd0() != 0) {
-                mVelocity.func_02045f14(maxSpeed);
+            if (mVelocity.TryNormalize() != 0) {
+                mVelocity.MultiplyInPlace(maxSpeed);
             }
         }
     }
@@ -184,7 +184,7 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
         mRadius = 0x26000;
     }
     BOOL hasMovedFar;
-    { hasMovedFar = (func_02045fb8(&mPos, &mLastSoundPos.mUnk_04)).func_02045e10() >= 0x30000; }
+    { hasMovedFar = (ComputePairDifference(&mPos, &mLastSoundPos.mUnk_04)).ComputeLength() >= 0x30000; }
     if (hasMovedFar == 0) {
         return;
     }
@@ -210,12 +210,12 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
 }
 
 void Unk02105e3cB::UpdateRotationFromVelocity() {
-    if (mVelocity.func_02045e10() < 16) {
+    if (mVelocity.ComputeLength() < 16) {
         return;
     }
-    mRotation.mUnk_04 += (u16) (mVelocity.func_02045e10() * 10000 / mRadius);
+    mRotation.mUnk_04 += (u16) (mVelocity.ComputeLength() * 10000 / mRadius);
     u16 headingAngle = func_02043b6c(mVelocity.mUnk_04, mVelocity.mUnk_08);
-    func_020433f8(&mRotation.mUnk_08, headingAngle, mVelocity.func_02045e10() / 16);
+    func_020433f8(&mRotation.mUnk_08, headingAngle, mVelocity.ComputeLength() / 16);
 }
 
 void Unk02105e3cB::RefreshModelMatrix() {

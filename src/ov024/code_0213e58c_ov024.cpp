@@ -163,11 +163,11 @@ s32 Firebar1::TryInitOnCreate() {
 
 s32 Firebar1::AdvanceOnExecute() {
     if (data_ov000_020cacd8[0] != 0 && mUnk_5c.x == 0x878000 && data_ov000_020cacc4[0] >= 2) {
-        func_ov000_02099884(0);
+        RequestEndAndAdjustEntry(0);
         return TRUE;
     }
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

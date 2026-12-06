@@ -298,7 +298,7 @@ s32 UnkStruct_0218efd4::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_0218efd4::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     MIi_CpuClear32(0x10000, mUnk_1bc0, mUnk_1cd4);

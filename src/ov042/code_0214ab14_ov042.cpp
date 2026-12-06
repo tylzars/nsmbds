@@ -62,7 +62,7 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
             if ((mUnk_08 & 0x10000000) == 0) {
                 mShotTimers[segmentIndex] = 0x20;
             } else {
-                mShotTimers[segmentIndex] = ((((func_0200e6f4() & 0x7fff) * 6) >> 15) << 5) + 16;
+                mShotTimers[segmentIndex] = ((((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15) << 5) + 16;
             }
         }
         mRotateTimers[segmentIndex] = 0x40;
@@ -157,8 +157,8 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
         mFallPositions[segmentIndex].x = mUnk_5c.x;
         mFallPositions[segmentIndex].y = startHeight;
         mFallPositions[segmentIndex].z = 0x180000;
-        velocityIndex = ((func_0200e6f4() & 0x7fff) << 3) >> 15;
-        randomMultiple = (func_0200e6f4() & 0x7fff) * 9;
+        velocityIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) << 3) >> 15;
+        randomMultiple = (AdvanceRandomAndSetCaller() & 0x7fff) * 9;
         mFallVelocities[segmentIndex].x = gFallStartVelocityX[segmentIndex] + ((randomMultiple >> 15) << 8);
         mFallVelocities[segmentIndex].y = gFallStartVelocityY[velocityIndex];
         mFallVelocities[segmentIndex].z = 0;
@@ -192,13 +192,13 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mUnk_2bd = mUnk_08;
     s32 segmentIndex;
     if (mUnk_08 & 0x10000000) {
-        u8 randomBit = (func_0200e6f4() & 0x7fff) << 1 >> 15;
+        u8 randomBit = (AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15;
         u8 *directionMaskPtr = &mRotationDirectionMask;
         for (segmentIndex = mSegmentCount - 1; segmentIndex >= 0; segmentIndex--) {
             s32 segmentBit = 1 << segmentIndex;
             u8 followerBit = (mFollowerMask & 1 << segmentIndex) >> segmentIndex;
             if (followerBit == 0) {
-                randomBit = (func_0200e6f4() & 0x7fff) << 1 >> 15;
+                randomBit = (AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15;
             }
             if (randomBit != 0) {
                 mRotationDirectionMask |= (u8) segmentBit;
@@ -299,10 +299,10 @@ BOOL ObjRotCannon::AdvanceNormalState() {
     mBounds.func_ov000_020ab2cc();
     if (mUnk_3e4 != 0) {
         if (mBelowScreenMask == mSegmentMask) {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
         }
     } else {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return 1;
 }

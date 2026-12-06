@@ -156,7 +156,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd8e0() {
     if ((mUnk_e2 < 0x4000 && mUnk_e0 >= 0x4000) || (mUnk_e2 < 0xc000 && mUnk_e0 >= 0xc000)) {
         mUnk_a6 = mUnk_a6 + 1;
         if (mUnk_e8 != 0) {
-            mUnk_de = (s32) func_0200e6f4() >> 22;
+            mUnk_de = (s32) AdvanceRandomAndSetCaller() >> 22;
         }
     }
     func_ov010_020cdad0();

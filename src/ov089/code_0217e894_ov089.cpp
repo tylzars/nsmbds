@@ -82,7 +82,7 @@ BOOL WCannon::func_ov089_0217f5a4() {
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_6e8 == 0) {
             if (mUnk_6f2 != 0) {
-                UnkStruct_021284e8 *v1 = func_02020608(mUnk_6f4);
+                UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_6f4);
                 if (v1->TryClaimForApproach() != 0) {
                     mUnk_6e8 = 1;
                     UnkStruct_02039208 *v5 = &v1->mUnk_5c;
@@ -96,7 +96,7 @@ BOOL WCannon::func_ov089_0217f5a4() {
                 }
             }
         } else if (mUnk_6e8 == 1) {
-            UnkStruct_021284e8 *v4 = func_02020608(mUnk_6f4);
+            UnkStruct_021284e8 *v4 = GetObjectBySlot(mUnk_6f4);
             if ((v4->mUnk_77c & 0x80000) != 0) {
                 mUnk_6f3 = mUnk_6f4;
                 mUnk_6d8 = 1;
@@ -209,7 +209,7 @@ BOOL WCannon::func_ov089_0217f14c() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 0) {
-            UnkStruct_021284e8 *v1 = func_02020608(mUnk_6f3);
+            UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_6f3);
             if (v1->TryLaunchFromCarriedState(this, 0x4000, (s16) -mUnk_6e4, 0x6000, 1, 1, 0x3c) != 0) {
                 SetCurrentFunc(&data_ov089_0217fe60);
                 func_0201ec30(1);
@@ -218,7 +218,7 @@ BOOL WCannon::func_ov089_0217f14c() {
                 } else {
                     StartSoundId(0x140, &mUnk_5c);
                 }
-                UnkStruct_02039208 v2 = func_02045b90(&mUnk_544, &mUnk_534);
+                UnkStruct_02039208 v2 = ComputeVectorDifference(&mUnk_544, &mUnk_534);
                 v2.func_02045908();
                 s16 v4[3];
                 v4[0] = v2.x;
@@ -356,7 +356,7 @@ BOOL WCannon::AdvanceNormalState() {
     mUnk_5d4.RefreshPointsFromOwner();
     mUnk_644.RefreshPointsFromOwner();
     if (mUnk_6d8 != 0) {
-        UnkStruct_021284e8 *v1 = func_02020608(mUnk_6f3);
+        UnkStruct_021284e8 *v1 = GetObjectBySlot(mUnk_6f3);
         v1->TryEnterCarriedStateAtPoint(this, &mUnk_534, (s16) -mUnk_6e4, (s16) (mUnk_6e0 + 0x4400));
         Unk0217fd20B v2 = *(Unk0217fd20B *) &mUnk_08;
         u32 v3 = v2.mUnk_28;
@@ -369,7 +369,7 @@ BOOL WCannon::AdvanceNormalState() {
         data_02085ac4 = v4 | 0x2000;
     }
     mUnk_6f2 = 0;
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

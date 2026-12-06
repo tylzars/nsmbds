@@ -149,10 +149,10 @@ void Character::AdvanceHiddenTimerThenAppear() {
         return;
     }
     mPos.y = 0x100000;
-    mPos.x = (func_0200e6a4() - 0x800) * 192;
+    mPos.x = (AdvanceRandomAndSetCallerShifted() - 0x800) * 192;
     mVelocity.y = 0;
     velocityPerPixel = gLaunchVelocityXPerPixel;
-    randomOffset = (func_0200e6a4() - 0x800);
+    randomOffset = (AdvanceRandomAndSetCallerShifted() - 0x800);
     mVelocity.x = (s32) ((s64) (velocityPerPixel = (s32) velocityPerPixel) * (randomOffset << 1) + 0x800 >> 12);
     mModelAndAnimation.StartAnm(gWjmpAnm, 0, 0x40000000, 0x800, 0);
     StartFallingMove();
@@ -372,8 +372,8 @@ void Character::AdvanceFallingMove() {
 }
 
 void Character::StartHurtWithPush() {
-    UnkStruct_02039208 offsetFromContact = func_02045b90(&mPos, &mContactPos);
-    if (offsetFromContact.func_020458b0() != 0) {
+    UnkStruct_02039208 offsetFromContact = ComputeVectorDifference(&mPos, &mContactPos);
+    if (offsetFromContact.TryNormalize() != 0) {
         mVelocity.x = offsetFromContact.x;
         mVelocity.y = offsetFromContact.y;
         mVelocity.z = offsetFromContact.z;

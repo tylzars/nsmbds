@@ -109,7 +109,7 @@ void UnkStruct_0217bac8::func_ov079_0217b910() {
 void UnkStruct_0217bac8::func_ov079_0217b8ac() {
     u8 v2 = func_ov000_0209acd4(this, &mUnk_5c);
     UnkStruct_020391e8 v1(data_ov079_0217c134[v2], 0x2000);
-    func_02020608(data_02085a7c)->KnockBackOrNudgeLight(&v1);
+    GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v1);
 }
 
 void UnkStruct_0217bac8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
@@ -433,7 +433,7 @@ BOOL UnkStruct_0217bac8::func_ov079_0217ae58() {
     } else if (v1 != -1) {
         func_ov000_020a0a70();
         if (mUnk_e24 != 0) {
-            func_ov079_0217b0a0((func_020205ec())->mUnk_11e);
+            func_ov079_0217b0a0((GetCurrentSlotObject())->mUnk_11e);
         }
         func_ov079_0217af00();
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -451,15 +451,15 @@ BOOL UnkStruct_0217bac8::func_ov079_0217ad40() {
         mUnk_cc.z = 0;
     } else if (v1 != -1) {
         u8 v2 = 0;
-        if (func_020202a0() == 1) {
-            if (func_ov079_0217af9c((UnkStruct_020986e0 *) func_020205ec(), mUnk_e25) != 0) {
+        if (GetSlotCount() == 1) {
+            if (func_ov079_0217af9c((UnkStruct_020986e0 *) GetCurrentSlotObject(), mUnk_e25) != 0) {
                 v2++;
             }
         } else {
-            if (func_ov079_0217af9c((UnkStruct_020986e0 *) func_02020608(0), mUnk_e25) != 0) {
+            if (func_ov079_0217af9c((UnkStruct_020986e0 *) GetObjectBySlot(0), mUnk_e25) != 0) {
                 v2++;
             }
-            if (func_ov079_0217af9c((UnkStruct_020986e0 *) func_02020608(1), mUnk_e25) != 0) {
+            if (func_ov079_0217af9c((UnkStruct_020986e0 *) GetObjectBySlot(1), mUnk_e25) != 0) {
                 v2++;
             }
         }
@@ -486,7 +486,7 @@ BOOL UnkStruct_0217bac8::func_ov079_0217ab18() {
         mUnk_cc.z = 0;
     } else if (v1 != -1) {
         if (mUnk_2cc == 0) {
-            UnkStruct_02039208 v2 = (func_020205ec())->mUnk_5c;
+            UnkStruct_02039208 v2 = (GetCurrentSlotObject())->mUnk_5c;
             if (mUnk_2bd == 0) {
                 s32 v3 = v2.x - mUnk_d28.x;
                 if (v3 < 0) {
@@ -615,7 +615,7 @@ BOOL UnkStruct_0217bac8::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_020a0a70();
     mUnk_3f4.mUnk_90.func_0201feb8();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

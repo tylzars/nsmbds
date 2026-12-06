@@ -42,10 +42,10 @@ UnkStruct_02123cc0 *func_ov010_020ce658(void) {
 }
 
 void func_ov010_020ce624(u32 a) {
-    if (a != data_02085a7c) {
+    if (a != gCurrentSlot) {
         return;
     }
-    func_ov010_020ce60c(func_02020608(a)->mUnk_2be);
+    func_ov010_020ce60c(GetObjectBySlot(a)->mUnk_2be);
 }
 
 void func_ov010_020ce60c(u32 a) {
@@ -88,7 +88,7 @@ s32 UnkStruct_02123cc0::DrawObject() {
 
 s32 UnkStruct_02123cc0::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
-    data_02085ab4 = data_ov000_020cae1c[data_02085a7c];
+    data_02085ab4 = data_ov000_020cae1c[gCurrentSlot];
     AdvanceState();
     return 1;
 }
@@ -96,7 +96,7 @@ s32 UnkStruct_02123cc0::AdvanceOnExecute() {
 void UnkStruct_02123cc0::func_ov010_020ce428() {}
 
 void UnkStruct_02123cc0::func_ov010_020ce304() {
-    s32 k = data_02085a7c;
+    s32 k = gCurrentSlot;
     s32 b = data_ov000_020cada4[k];
     s32 c = data_ov000_020cad8c[k];
     s32 d = data_ov000_020cad94[k];
@@ -118,12 +118,12 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
 }
 
 void UnkStruct_02123cc0::func_ov010_020ce238() {
-    UnkStruct_021284e8 *p = func_020205ec();
+    UnkStruct_021284e8 *p = GetCurrentSlotObject();
     s32 i = p->func_ov011_0212b1d4();
-    mUnk_128 = data_ov000_020cada4[data_02085a7c] >> 1;
+    mUnk_128 = data_ov000_020cada4[gCurrentSlot] >> 1;
     mUnk_12c = data_ov010_02123c88[i].mUnk_00;
-    mUnk_110.x = data_ov000_020cae1c[data_02085a7c];
-    mUnk_110.y = data_ov000_020cad94[data_02085a7c];
+    mUnk_110.x = data_ov000_020cae1c[gCurrentSlot];
+    mUnk_110.y = data_ov000_020cad94[gCurrentSlot];
     mUnk_110.x = mUnk_110.x + mUnk_128;
     mUnk_110.y = mUnk_110.y + (mUnk_128 * 3) / 4;
     mUnk_110.y = -mUnk_110.y;
@@ -132,7 +132,7 @@ void UnkStruct_02123cc0::func_ov010_020ce238() {
 }
 
 void UnkStruct_02123cc0::func_ov010_020ce018() {
-    UnkStruct_021284e8 *p = func_020205ec();
+    UnkStruct_021284e8 *p = GetCurrentSlotObject();
     s32 i = p->func_ov011_0212b1d4();
     if ((data_ov000_020ca8c0 & 0x2000) == 0) {
         UnkStruct_02039208 v;
@@ -188,14 +188,14 @@ UnkStruct_02039208 UnkStruct_02123cc0::func_ov010_020cdeb0(s32 a, s32 b, s32 c) 
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
         r.x = a & data_02085aa4;
         if (data_02085a98 == 2) {
-            s32 k = data_ov000_020cae60[data_02085a7c][1];
+            s32 k = data_ov000_020cae60[gCurrentSlot][1];
             if (r.x < k / 2) {
                 r.x = r.x + k;
             }
         }
         r.y = b;
         r.z = 0;
-        data_02085ab0 = r.x - data_ov000_020cae60[data_02085a7c][1] / 2;
+        data_02085ab0 = r.x - data_ov000_020cae60[gCurrentSlot][1] / 2;
     } else {
         r.x = a;
         r.y = b;

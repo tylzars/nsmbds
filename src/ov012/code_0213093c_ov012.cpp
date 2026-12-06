@@ -106,7 +106,7 @@ s32 Yajirusi::TryInitOnCreate() {
 
 BOOL Yajirusi::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 

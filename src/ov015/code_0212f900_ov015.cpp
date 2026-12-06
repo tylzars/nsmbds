@@ -489,7 +489,7 @@ void BossPackun::ReactToBlueShellSlide() {
         return;
     }
     mContactTimer = 8;
-    UnkStruct_021284e8 *player = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *player = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 playerPos;
     UnkStruct_02039208 *playerPosPtr = &player->mUnk_5c;
     playerPos.x = playerPosPtr->x;
@@ -521,7 +521,7 @@ void BossPackun::ReactToGroundPoundDive() {
     if (mBlinkTimer != 0) {
         return;
     }
-    UnkStruct_021284e8 *player = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *player = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 playerPos;
     UnkStruct_02039208 *playerPosPtr = &player->mUnk_5c;
     playerPos.x = playerPosPtr->x;
@@ -639,8 +639,8 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         return result;
     }
     if (result != 3) {
-        UnkStruct_021284e8 *player = func_02020608(0);
-        if ((func_02020608(0))->mPower == 4 && (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
+        UnkStruct_021284e8 *player = GetObjectBySlot(0);
+        if ((GetObjectBySlot(0))->mPower == 4 && (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             return 1;
         }
@@ -650,7 +650,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         playerPos.y = playerPosPtr->y;
         playerPos.z = playerPosPtr->z;
         s32 damageAmount;
-        if ((func_02020608(0))->mPower != 4) {
+        if ((GetObjectBySlot(0))->mPower != 4) {
             if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 playerPos.z += 0x40000;
                 if (func_ov015_02132f80_inline(player->mPower, 3)) {
@@ -796,7 +796,7 @@ BOOL BossPackun::AdvanceIntro() {
         mZoneLeft = zoneRect[0];
         mZoneRight = zoneRect[0] + zoneRect[2];
         data_ov000_020ca880 |= 1;
-        func_02020608(0)->mUnk_77c |= 0x80;
+        GetObjectBySlot(0)->mUnk_77c |= 0x80;
         mCounter = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -804,7 +804,7 @@ BOOL BossPackun::AdvanceIntro() {
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
             mCounter = 0;
             SetCurrentFunc(func_ov015_02134638_inline(), 0);
-            func_ov010_0211f2ec(func_02020608(0));
+            func_ov010_0211f2ec(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
         } else if (mCounter == 0 && ((u32) mModelAndAnimation.mUnk_90.mUnk_04 << 4) >> 16 == 35) {
@@ -827,7 +827,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude() {
         mZoneLeft = zoneRect[0];
         mZoneRight = zoneRect[0] + zoneRect[2];
         data_ov000_020ca880 |= 1;
-        func_02020608(0)->mUnk_77c |= 0x80;
+        GetObjectBySlot(0)->mUnk_77c |= 0x80;
         mJointOverrideKind = 0;
         mYawKind = 0;
         mStep = 5;
@@ -845,7 +845,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude() {
                 mModelAndAnimation.func_02019138();
                 if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
                     SetCurrentFunc(func_ov015_02134630_inline(), 0);
-                    func_ov010_0211f2ec(func_02020608(0));
+                    func_ov010_0211f2ec(GetObjectBySlot(0));
                     data_ov000_020ca880 &= ~1;
                     data_ov000_020ca898 &= ~0x10;
                 } else if (mCounter == 0 && ((u32) mModelAndAnimation.mUnk_90.mUnk_04 << 4) >> 16 == 90) {
@@ -927,7 +927,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     StartSoundId(0xbd, &mUnk_5c);
                 }
                 if (mUnk_cc.y >= mUnk_c0) {
-                    mEntriesRemaining = (func_0200e6f4() & 0x6000) >> 13;
+                    mEntriesRemaining = (AdvanceRandomAndSetCaller() & 0x6000) >> 13;
                     mEntriesRemaining++;
                     if (mEntriesRemaining >= 4) {
                         mEntriesRemaining >>= 1;
@@ -941,7 +941,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     mStep = 2;
                 } else {
                     func_ov000_020a08a4();
-                    func_ov000_0209c85c();
+                    AdvancePositionByAngle();
                 }
                 break;
             case 2: {
@@ -958,7 +958,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     }
                 }
                 func_ov000_020a08c4();
-                func_ov000_0209c85c();
+                AdvancePositionByAngle();
                 if ((u16) (mModelAndAnimation.mUnk_90.mUnk_04 >> 12) == 0) {
                     StartSoundId(0xbd, &mUnk_5c);
                 }
@@ -1068,7 +1068,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 break;
             case 4: {
                 func_ov000_020a085c();
-                func_ov000_0209c85c();
+                AdvancePositionByAngle();
                 if (mCounter == 0) {
                     BOOL isLanded = 0;
                     if (mUnk_cc.y < 0) {
@@ -1141,7 +1141,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     }
                 }
                 func_ov000_020a08a4();
-                func_ov000_0209c85c();
+                AdvancePositionByAngle();
                 if ((u16) (mModelAndAnimation.mUnk_90.mUnk_04 >> 12) == 0) {
                     StartSoundId(0xbd, &mUnk_5c);
                 }
@@ -1405,7 +1405,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     }
                 }
                 func_ov000_020a08a4();
-                func_ov000_0209c85c();
+                AdvancePositionByAngle();
                 BOOL isLanded = 0;
                 if (mUnk_cc.y < 0) {
                     if (mUnk_5c.y <= mHomePos.y) {
@@ -1421,7 +1421,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                         mUnk_cc.x = -0x1800;
                     }
                     mUnk_cc.y = 0x4800;
-                    mCounter = (u8) (((func_0200e6f4() & 0x1000) >> 12) + 1);
+                    mCounter = (u8) (((AdvanceRandomAndSetCaller() & 0x1000) >> 12) + 1);
                     mDamageableKind = 0;
                     mHasPlayerContact = 0;
                     StartSoundId(0xbd, &mUnk_5c);
@@ -1435,7 +1435,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             }
             case 3: {
                 func_ov000_020a08a4();
-                func_ov000_0209c85c();
+                AdvancePositionByAngle();
                 BOOL isLandedAgain = 0;
                 if (mUnk_cc.y < 0) {
                     if (mUnk_5c.y <= mHomePos.y) {
@@ -1560,7 +1560,7 @@ BOOL BossPackun::AdvanceFallThenSlam() {
                 break;
             case 5:
                 func_ov000_020a085c();
-                func_ov000_0209c85c();
+                AdvancePositionByAngle();
                 if (mUnk_cc.y < 0 && mUnk_5c.y <= mHomePos.y) {
                     mUnk_5c.y = mHomePos.y;
                     func_02022134(0x11, mUnk_5c);
@@ -1574,7 +1574,7 @@ BOOL BossPackun::AdvanceFallThenSlam() {
 
 BOOL BossPackun::AdvanceDefeatScaleUpThenDown() {
     if (mCurrentFuncStep == 0) {
-        func_02020608(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca898 |= 0x10;
         StopSeqAndClearRequest(0x3c);
@@ -1600,7 +1600,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown() {
         mUnk_35c.z = MUL_FIXED12_ROUNDED(mScaleFactor.z, mScale.z);
         mDefeatFrames++;
         if (mDefeatFrames == 7) {
-            func_02020608(0)->TryJumpWithSpeed(0x6480, 0, 0, 1, 0);
+            GetObjectBySlot(0)->TryJumpWithSpeed(0x6480, 0, 0, 1, 0);
         }
         if (mDefeatFrames >= 0x10) {
             mUnk_35c.x = mScale.x;
@@ -1614,7 +1614,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown() {
 
 BOOL BossPackun::AdvanceDefeatFog() {
     if (mCurrentFuncStep == 0) {
-        func_02020608(0)->mUnk_7b7 = 0;
+        GetObjectBySlot(0)->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
@@ -1722,7 +1722,7 @@ BOOL BossPackun::AdvanceDefeatFog() {
                     func_02022134(4, w);
                     func_02022134(5, w);
                     func_02021f30();
-                    func_ov000_02099884(1);
+                    RequestEndAndAdjustEntry(1);
                 }
                 break;
         }
@@ -1854,7 +1854,7 @@ BOOL BossPackun::AdvanceNormalState() {
         mMiddleBounds.RemoveFromList();
     }
     mUnk_6a0 = IsOutsideView();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     {
         UnkStruct_02039208 anchorCopy(mBoundsAnchorPos);
         func_0202004c(&anchorCopy);

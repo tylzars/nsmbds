@@ -99,7 +99,7 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
             mUnk_6c8.y = v2.mUnk_08;
         } else {
             func_ov000_020a08c4();
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             mUnk_6c8.x = mUnk_5c.x;
             if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
                 mUnk_2bd = mUnk_2bd ^ 1;
@@ -195,7 +195,7 @@ BOOL UnkStruct_02184dcc::AdvanceNormalState() {
     v1[0].RefreshPointsFromOwner();
     v1[1].RefreshPointsFromOwner();
     v1[2].RefreshPointsFromOwner();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

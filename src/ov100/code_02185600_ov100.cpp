@@ -78,7 +78,7 @@ BOOL UnkStruct_02188fe8::AdvanceNormalState() {
         }
         v2++;
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

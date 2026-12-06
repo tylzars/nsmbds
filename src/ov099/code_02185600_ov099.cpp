@@ -101,7 +101,7 @@ s32 UnkStruct_02186384::DrawObject() {
 }
 
 BOOL UnkStruct_02186384::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) == 0) {
+    if (RequestEndIfOutOfBounds(0) == 0) {
         AdvanceState();
         mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
         mUnk_4a2 = MUL_FIXED12_ROUNDED(mScale.y, 0x40000) >> 8;

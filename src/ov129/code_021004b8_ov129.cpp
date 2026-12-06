@@ -889,8 +889,8 @@ BOOL UnkStruct_02100d04::IsRankAdjacent(DraggableCard *card, DraggableCard *cent
 
 void UnkStruct_02100d04::ShuffleCards(DraggableCard **cardList, s32 cardCount) {
     for (s32 i = 0; i < cardCount; i++) {
-        u32 firstIndex = (cardCount * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
-        u32 secondIndex = (cardCount * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
+        u32 firstIndex = (cardCount * ((AdvanceRandomAndSetCaller() >> 16) & 0x7fff)) >> 15;
+        u32 secondIndex = (cardCount * ((AdvanceRandomAndSetCaller() >> 16) & 0x7fff)) >> 15;
         DraggableCard *firstCard = cardList[firstIndex];
         DraggableCard *secondCard = cardList[secondIndex];
         cardList[firstIndex] = secondCard;

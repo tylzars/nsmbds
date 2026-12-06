@@ -59,7 +59,7 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
 BOOL UnkStruct_02125c9c::AdvanceNormalState() {
     mBounds.func_ov000_020ab2cc();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 

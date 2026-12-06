@@ -44,7 +44,7 @@ s32 UnkStruct_021737bc::func_ov058_02173424(UnkStruct_020986e0 *a) {
     v1.x = v5 + data_ov000_020c4ec4[v3] * ((v4 >> 1) + 0x20000);
     v1.y = mUnk_5c.y;
     v1.z = 0x80000;
-    Unk0209bf10B *v6 = func_ov000_0209c178(0x102, 0x10, &v1);
+    Unk0209bf10B *v6 = CreateObjectByKind(0x102, 0x10, &v1);
     if (v6 != 0) {
         ((Togepuku *) v6)->mUnk_4ac = ((Unk0209bf10B *) this)->mUnk_04;
         return v6->mUnk_04;
@@ -59,13 +59,13 @@ BOOL UnkStruct_021737bc::func_ov058_021732d4() {
         mUnk_3fc = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) func_020205ec();
+        UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) GetCurrentSlotObject();
         if (v2 == 0) {
-            func_ov000_02099884(0);
+            RequestEndAndAdjustEntry(0);
             return TRUE;
         }
         if (mUnk_2be != v2->mUnk_2be) {
-            func_ov000_02099884(0);
+            RequestEndAndAdjustEntry(0);
             return TRUE;
         }
         if (func_ov000_02098908(v2, mUnk_402) != 0) {

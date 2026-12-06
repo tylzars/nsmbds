@@ -339,8 +339,8 @@ void UnkStruct_021730d8::func_ov057_02173140() {
 }
 
 void UnkStruct_021730d8::func_ov057_021730d8() {
-    mUnk_28.mUnk_08 = ((func_0200e6f4() & 0x7fff) << 14 >> 15) + 0x4000;
-    mUnk_28.mUnk_04 = ((func_0200e6f4() & 0x7fff) << 14 >> 15) - 0x2000;
+    mUnk_28.mUnk_08 = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) + 0x4000;
+    mUnk_28.mUnk_04 = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) - 0x2000;
     mUnk_34 = 0;
     mUnk_00 = func_ov057_021730d8_inline6();
 }

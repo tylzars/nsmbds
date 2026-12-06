@@ -141,7 +141,7 @@ s32 UnkStruct_02185364::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_02185364::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     mUnk_5fc = mUnk_5fc + 0x2000;
@@ -157,7 +157,7 @@ BOOL UnkStruct_02185364::AdvanceNormalState() {
     u8 *v3 = mUnk_5e0[0];
     for (v1 = 0; v1 < 2; v1++, v3 += 2) {
         if (v3[0] != 0) {
-            v2 = func_02020608(v1);
+            v2 = GetObjectBySlot(v1);
             if (v2 != 0) {
                 if (v2->func_ov011_0212c63c() != 0) {
                     v3[1] = 1;

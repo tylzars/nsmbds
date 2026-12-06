@@ -19,7 +19,7 @@
 #include "main/unk_types.h"
 
 u8 data_0203d2ac = 1;
-u16 data_0203d2b0 = 0x181;
+u16 gRequestedObjectId = 0x181;
 
 UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
@@ -114,9 +114,9 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
             u32 d;
             u32 c;
             u32 b;
-            func_02024bec(0, 0, 0);
+            RequestObjectIfChangedWithValue(0, 0, 0);
             data_0208b658.StartFadeOut(0, 0);
-            this->func_0204d08c();
+            this->RequestEnd();
             data_020887e4 = &data_0208b620;
             c = 0;
             b = c;
@@ -133,11 +133,11 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
         }
         return 0;
     }
-    if (data_0203d2b0 != 0x181) {
+    if (gRequestedObjectId != 0x181) {
         if (data_0208b614->IsFadeClear() != 0) {
             data_0208b614->StartFadeOut(30, 0);
         } else if (data_0208b614->IsFaded() != 0) {
-            this->func_0204d08c();
+            this->RequestEnd();
         }
         return 1;
     }
@@ -171,46 +171,46 @@ void UnkStruct_0203d2d0::ProcessDrawResult(s32 a) {
     UnkStruct_0201325c::ProcessDrawResult(a);
 }
 
-BOOL func_02024c04(u32 a, u32 b) {
-    if (a != data_0203d2b0) {
-        data_0203d2b0 = a;
-        data_0208b618 = b;
+BOOL RequestObjectIfChanged(u32 objectId, u32 objectArgument) {
+    if (objectId != gRequestedObjectId) {
+        gRequestedObjectId = objectId;
+        gRequestedObjectArgument = objectArgument;
         return 1;
     }
     return 0;
 }
 
-void func_02024bec(u32 a, u32 b, u32 c) {
-    if (func_02024c04(a, b) != 0) {
-        data_0208b658.mUnk_0c = c;
+void RequestObjectIfChangedWithValue(u32 objectId, u32 objectArgument, u32 value) {
+    if (RequestObjectIfChanged(objectId, objectArgument) != 0) {
+        data_0208b658.mUnk_0c = value;
     }
 }
 
 void func_02024b7c(void) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        data_0203d2b0 = 0x147;
+        gRequestedObjectId = 0x147;
     } else {
         func_0202337c(0);
         InitTextRendering();
         reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
         GX_DispOn();
         reg_GXS_DB_DISPCNT |= 0x10000;
-        data_0203d2b0 = 0x148;
+        gRequestedObjectId = 0x148;
     }
     data_0203d2ac = 0;
 }
 
 BOOL func_02024b18(void) {
     u16 a;
-    if (data_0203d2ac != 0 || (a = data_0203d2b0) == 0x181) {
+    if (data_0203d2ac != 0 || (a = gRequestedObjectId) == 0x181) {
         return 0;
     }
     if (a == 0) {
         func_0200514c(0x20100);
     }
-    UnkStruct_0201325c *b = func_02013168(data_0203d2b0, data_0208b618, 1);
+    UnkStruct_0201325c *b = func_02013168(gRequestedObjectId, gRequestedObjectArgument, 1);
     if (b != 0) {
-        data_0203d2b0 = 0x181;
+        gRequestedObjectId = 0x181;
         data_0203d2ac = 1;
         return (BOOL) b;
     }
@@ -262,5 +262,5 @@ UnkStruct_02023920 data_0208b658;
 UnkStruct_02023a8c data_0208b640;
 UnkStruct_02023a8c *data_0208b614;
 UnkStruct_0201325c *data_0208b61c;
-u32 data_0208b618;
+u32 gRequestedObjectArgument;
 UnkStruct_02024a90 data_0208b620;

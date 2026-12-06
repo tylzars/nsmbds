@@ -223,11 +223,11 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
     if (mStep == 3) {
         if (func_ov010_020fc2b4_inline() == 0) {
             data_02088b78 = 1;
-            StartSeqRememberingId(func_0201e020(data_02085a7c));
-            UnkStruct_021284e8 *v1 = func_02020608(data_02085a7c);
-            if (func_02020178(data_02085a7c) > 60) {
+            StartSeqRememberingId(func_0201e020(gCurrentSlot));
+            UnkStruct_021284e8 *v1 = GetObjectBySlot(gCurrentSlot);
+            if (func_02020178(gCurrentSlot) > 60) {
                 v1->func_ov011_0212b740(2);
-            } else if (func_0202013c(data_02085a7c) != 0) {
+            } else if (func_0202013c(gCurrentSlot) != 0) {
                 v1->func_ov011_0212b740(3);
             }
         }
@@ -249,17 +249,17 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
     if (mStep != 6) {
         return;
     }
-    data_ov000_020cad40->func_ov000_020ae454(data_02085a7c);
+    data_ov000_020cad40->func_ov000_020ae454(gCurrentSlot);
     mTimer = mTimer - 1;
     if (mTimer != 0) {
         return;
     }
     data_ov000_020ca880 &= ~8;
-    ((UnkStruct_0201325c *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->RequestEnd();
 }
 
 static inline BOOL IsEndBitClear(void) {
-    return (data_02088f48.mUnk_00.mUnk_5be[data_02085a7c] & 8) == 0;
+    return (data_02088f48.mUnk_00.mUnk_5be[gCurrentSlot] & 8) == 0;
 }
 
 static inline BOOL func_ov010_020fc214_inline(void) {
@@ -339,7 +339,7 @@ void UnkStruct_02127840::AdvanceSlideInAndOut() {
     if (IsEndBitClear() != 0) {
         return;
     }
-    ((UnkStruct_0201325c *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->RequestEnd();
 }
 
 void UnkStruct_02127840::InitDropIn() {
@@ -435,7 +435,7 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
     if (IsEndBitClear() != 0) {
         return;
     }
-    ((UnkStruct_0201325c *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->RequestEnd();
 }
 
 void UnkStruct_02127840::InitScaleIn() {
@@ -455,7 +455,7 @@ void UnkStruct_02127840::AdvanceScaleOrRequestEnd() {
     if (IsEndBitClear() != 0) {
         AdvanceScaleTable(gOvershootScales, 0);
     } else {
-        this->func_0204d08c();
+        this->RequestEnd();
     }
 }
 
@@ -485,7 +485,7 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
             return;
         }
         mStep = 2;
-        s32 slot = data_02085a7c;
+        s32 slot = gCurrentSlot;
         s32 otherSlot = slot ^ 1;
         if (func_020204c0(slot) == func_020204c0(otherSlot)) {
             mScaleTableIndex = 0;
@@ -513,7 +513,7 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
         return;
     }
     if (IsEndBitClear() == 0) {
-        this->func_0204d08c();
+        this->RequestEnd();
         return;
     }
     if (mValuesVisible != 0) {

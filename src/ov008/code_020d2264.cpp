@@ -279,7 +279,7 @@ u8 func_ov008_020da730(void) {
     }
 
     if (v5 != 0) {
-        u32 v6 = v5 * (func_0200e6f4() & 0x7fff) >> 15;
+        u32 v6 = v5 * (AdvanceRandomAndSetCaller() & 0x7fff) >> 15;
         u32 v7 = 0;
         for (u32 b = 0; b < v3; b++) {
             if ((v4 >> b & 1) != 0) {

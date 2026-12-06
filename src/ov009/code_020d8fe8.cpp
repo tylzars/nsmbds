@@ -125,7 +125,7 @@ void UnkStruct_020d8fe8::func_ov009_020d914c() {
         data_ov009_020dc1a0->mTtlBirdNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x800;
         return;
     }
-    mAngleY = mAngleY + (((func_0200e6f4() >> 16) & 0x7ff) + 0x100);
+    mAngleY = mAngleY + (((AdvanceRandomAndSetCaller() >> 16) & 0x7ff) + 0x100);
 }
 
 void UnkStruct_020d8fe8::func_ov009_020d90c8() {
@@ -138,7 +138,7 @@ void UnkStruct_020d8fe8::func_ov009_020d90c8() {
         return;
     }
     func_02043464(&mAmplitudeX, 0x333, 4);
-    mAngleY = mAngleY + (((func_0200e6f4() >> 16) & 0x7ff) + 0x100);
+    mAngleY = mAngleY + (((AdvanceRandomAndSetCaller() >> 16) & 0x7ff) + 0x100);
 }
 
 void UnkStruct_020d8fe8::func_ov009_020d9060() {

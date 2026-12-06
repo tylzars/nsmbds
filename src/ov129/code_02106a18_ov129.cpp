@@ -25,14 +25,14 @@ void Unk02105e3cB::ResolveContacts() {
             probePos.mUnk_04 = 0;
             probePos.mUnk_08 = 0;
             probePos.mUnk_08 += mRadius;
-            probePos.func_02045c28(probeAngle);
+            probePos.Rotate(probeAngle);
             probePos.mUnk_04 += mPos.mUnk_04;
             probePos.mUnk_08 += mPos.mUnk_08;
             if (IsPointSolid(&probePos)) {
                 mPointContactNow[i] = 1;
                 mPointContactAny[i] = 1;
                 anyContact = 1;
-                if (mVelocity.func_02045e10() >= 0x800) {
+                if (mVelocity.ComputeLength() >= 0x800) {
                     hasFastBlock = 1;
                 }
                 contactPos.mUnk_04 = probePos.mUnk_04;
@@ -60,17 +60,17 @@ void Unk02105e3cB::ResolveContacts() {
             for (pointIndex = 0; pointIndex < 32; pointIndex++) {
                 if (mPointContactNow[pointIndex] == 1) {
                     UnkStruct_020391e8 m(0, 0x800);
-                    m.func_02045c28(pointAngle);
+                    m.Rotate(pointAngle);
                     pushVector.mUnk_04 += m.mUnk_04;
                     pushVector.mUnk_08 += m.mUnk_08;
                 }
                 pointAngle += 0x800;
             }
-            pushVector.func_02045cd0();
-            if (mVelocity.func_02045e10() < 0x800) {
-                pushVector.func_02045f14(mVelocity.func_02045e10());
+            pushVector.TryNormalize();
+            if (mVelocity.ComputeLength() < 0x800) {
+                pushVector.MultiplyInPlace(mVelocity.ComputeLength());
             } else {
-                pushVector.func_02045f14(0x800);
+                pushVector.MultiplyInPlace(0x800);
             }
             mPos.mUnk_04 -= pushVector.mUnk_04;
             mPos.mUnk_08 -= pushVector.mUnk_08;
@@ -79,7 +79,7 @@ void Unk02105e3cB::ResolveContacts() {
             for (blockedIndex = 0; blockedIndex < 32; blockedIndex++) {
                 if (mPointBlocked[blockedIndex] == 1) {
                     UnkStruct_020391e8 m(0, 0x1000);
-                    m.func_02045c28(pointAngle);
+                    m.Rotate(pointAngle);
                     pushVector.mUnk_04 += m.mUnk_04;
                     pushVector.mUnk_08 += m.mUnk_08;
                 } else {
@@ -87,7 +87,7 @@ void Unk02105e3cB::ResolveContacts() {
                 }
                 pointAngle += 0x800;
             }
-            pushVector.func_02045cd0();
+            pushVector.TryNormalize();
             mVelocity.mUnk_04 += pushVector.mUnk_04;
             mVelocity.mUnk_08 += pushVector.mUnk_08;
             if (allPointsBlocked == 1) {
@@ -97,7 +97,7 @@ void Unk02105e3cB::ResolveContacts() {
         passCount++;
     } while (anyContact == 1 && passCount < 33);
     if (mPieceContact == 1) {
-        ShrinkRadiusWithBurst(mVelocity.func_02045e10(), &contactPos);
+        ShrinkRadiusWithBurst(mVelocity.ComputeLength(), &contactPos);
     } else if (hasFastBlock == 1) {
         UnkStruct_02105e3c *scenePtr = mScene;
         if (scenePtr->mState == 1) {
@@ -117,13 +117,13 @@ void Unk02105e3cB::ResolveContacts() {
         if (mPointContactAny[i] == 1) {
             pointDirection.mUnk_04 = 0;
             pointDirection.mUnk_08 = 0x1000;
-            pointDirection.func_02045c28((s16) ((i << 16) / 32));
+            pointDirection.Rotate((s16) ((i << 16) / 32));
             normal.mUnk_04 -= pointDirection.mUnk_04;
             normal.mUnk_08 -= pointDirection.mUnk_08;
         }
     }
     if (normal.mUnk_04 != 0 || normal.mUnk_08 != 0) {
-        normal.func_02045cd0();
+        normal.TryNormalize();
         s32 speedIntoNormal = (s32) (((s64) mVelocity.mUnk_04 * normal.mUnk_04 + 0x800) >> 12) +
                               (s32) (((s64) mVelocity.mUnk_08 * normal.mUnk_08 + 0x800) >> 12);
         if (mPieceContact == 1) {

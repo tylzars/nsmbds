@@ -139,7 +139,7 @@ BOOL JumpStep::func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b) {
 }
 
 void JumpStep::func_ov054_02155938(s32 a) {
-    UnkStruct_021284e8 *v1 = func_02020608(a);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(a);
     if ((v1->mUnk_1d0.mUnk_7c & 0xe000) != 0) {
         mUnk_4fc[a] = 0;
         mUnk_4f8[a] = 0;
@@ -200,7 +200,7 @@ BOOL JumpStep::func_ov054_021556c4() {
             mUnk_506 = mUnk_506 - 1;
         }
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 1) != 0) {
             mUnk_4f6 = 1;
             mUnk_4f0 = 0;
@@ -276,7 +276,7 @@ BOOL JumpStep::func_ov054_021556c4() {
 
 BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     func_ov000_020a08a4();
-    func_ov000_0209c85c();
+    AdvancePositionByAngle();
     func_ov000_020990d4();
     mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
     func_ov000_02099040();
@@ -311,7 +311,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
         StartSoundId(0x16f, &mUnk_5c);
     }
     func_ov000_0209c820(-0x300);
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return 1;
 }
 
@@ -328,7 +328,7 @@ void JumpStep::StopBeingCarried() {
     if (mUnk_11e == -1) {
         return;
     }
-    func_ov011_0212bde0(func_02020608(mUnk_11e), this);
+    func_ov011_0212bde0(GetObjectBySlot(mUnk_11e), this);
     mUnk_11e = -1;
     mUnk_288.func_0201d954(0);
     mUnk_1d0.mUnk_7c = 0;
@@ -453,7 +453,7 @@ BOOL JumpStep::AdvanceNormalState() {
         mUnk_4f2[1] = mUnk_4f2[1] - 1;
     }
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

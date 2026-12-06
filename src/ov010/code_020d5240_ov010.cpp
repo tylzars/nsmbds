@@ -65,7 +65,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 slot) {
             mEndTimer--;
             func_ov010_020d56b0();
         } else {
-            this->func_0204d08c();
+            this->RequestEnd();
         }
     }
     return 1;
@@ -86,7 +86,7 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
     mUnk_1d0.mUnk_8e = v4;
     BOOL v5 = 0;
     if (v3 != 3) {
-        BOOL isGiant = func_02020608(v3)->mPower == 3;
+        BOOL isGiant = GetObjectBySlot(v3)->mPower == 3;
         if (isGiant) {
             v5 = 1;
         }

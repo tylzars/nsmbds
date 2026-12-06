@@ -85,7 +85,7 @@ public:
     s32 func_0204cb20();
     void func_0204cc04();
     UnkStruct_0201325c *func_0204d078();
-    void func_0204d08c();
+    void RequestEnd();
     void func_ov010_020d823c(void *b);
     void func_ov057_0217501c();
     void func_ov057_021750b4();
@@ -95,7 +95,7 @@ public:
     /* 08 */ u32 mUnk_08;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
+    /* 0f */ u8 mEndRequested;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 mUnk_12;

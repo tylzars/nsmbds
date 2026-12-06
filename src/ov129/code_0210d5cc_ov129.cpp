@@ -107,7 +107,7 @@ void MultiEdgeShot::Draw() {
 }
 
 BOOL MultiEdgeShot::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
-    UnkStruct_020391e8 delta = func_02045fb8(&mPos, &targetPos->mUnk_04);
+    UnkStruct_020391e8 delta = ComputePairDifference(&mPos, &targetPos->mUnk_04);
     s32 verticalDelta = delta.mUnk_08;
     s32 horizontalDelta = delta.mUnk_04;
     s32 verticalSquare = (s32) (((s64) verticalDelta * verticalDelta + 0x800) >> 12);
@@ -152,24 +152,24 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
         if (*(volatile s32 *) &mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
             mPos.mUnk_04 += mVelocity.mUnk_04;
             mPos.mUnk_08 += mVelocity.mUnk_08;
-            s32 velocityLength = mVelocity.func_02045e10();
+            s32 velocityLength = mVelocity.ComputeLength();
             if (velocityLength - 0x200 < 0) {
                 mVelocity.mUnk_04 = 0;
                 mVelocity.mUnk_08 = 0;
-            } else if (mVelocity.func_02045cd0() == 0) {
+            } else if (mVelocity.TryNormalize() == 0) {
                 mVelocity.mUnk_04 = 0;
                 mVelocity.mUnk_08 = 0;
             } else {
-                mVelocity.func_02045f14(velocityLength - 0x200);
+                mVelocity.MultiplyInPlace(velocityLength - 0x200);
             }
         } else if (data_0208b4c8[mTouchIndex].mDown != 0) {
             UnkStruct_020391e8 dragDelta;
             mPos.mUnk_04 = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04) << 12;
             mPos.mUnk_08 = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08) << 12;
             dragDelta.func_ov000_020a8de8_inline(mPos.mUnk_04 - mPrevPos.mUnk_04, mPos.mUnk_08 - mPrevPos.mUnk_08);
-            s32 dragDistance = dragDelta.func_02045e10();
+            s32 dragDistance = dragDelta.ComputeLength();
             if (mIsDragging == 1 && dragDistance >= 0x10000) {
-                if (dragDelta.func_02045cd0() != 0) {
+                if (dragDelta.TryNormalize() != 0) {
                     mPos.mUnk_04 = mPrevPos.mUnk_04;
                     mPos.mUnk_08 = mPrevPos.mUnk_08;
                     mPos.mUnk_04 += dragDelta.mUnk_04;
@@ -206,7 +206,7 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
                     mPos.mUnk_08 += dragDelta.mUnk_08;
                 }
             } else if (dragDistance >= 0x4000) {
-                if (dragDelta.func_02045cd0() != 0) {
+                if (dragDelta.TryNormalize() != 0) {
                     mPos.mUnk_04 = mPrevPos.mUnk_04;
                     mPos.mUnk_08 = mPrevPos.mUnk_08;
                     mPos.mUnk_04 += dragDelta.mUnk_04;
@@ -288,12 +288,12 @@ void MultiDraggedActor::StartPushedAwayFrom(UnkStruct_020391e8 *otherPosBeforeSe
         return;
     }
     mIsPushedThisCall = 1;
-    UnkStruct_020391e8 awayDirection = func_02045fb8(&mPos, &otherPosAfterSeparation->mUnk_04);
-    awayDirection.func_02045e10();
+    UnkStruct_020391e8 awayDirection = ComputePairDifference(&mPos, &otherPosAfterSeparation->mUnk_04);
+    awayDirection.ComputeLength();
     UnkStruct_020391e8 toOtherDelta(otherPosBeforeSeparation->mUnk_04 - mPrevPos.mUnk_04,
                                     otherPosBeforeSeparation->mUnk_08 - mPrevPos.mUnk_08);
-    if (awayDirection.func_02045cd0() != 0) {
-        if (toOtherDelta.func_02045cd0() != 0) {
+    if (awayDirection.TryNormalize() != 0) {
+        if (toOtherDelta.TryNormalize() != 0) {
             s16 angleDifference = func_02043b6c(toOtherDelta.mUnk_08, toOtherDelta.mUnk_04) -
                                   func_02043b6c(awayDirection.mUnk_08, awayDirection.mUnk_04);
             if (angleDifference < 0) {
@@ -304,18 +304,18 @@ void MultiDraggedActor::StartPushedAwayFrom(UnkStruct_020391e8 *otherPosBeforeSe
             mVelocity.mUnk_04 = horizontalAway;
             mVelocity.mUnk_08 = verticalAway;
             if (angleDifference >= 0x6000) {
-                mVelocity.func_02045f14(0x1000);
+                mVelocity.MultiplyInPlace(0x1000);
             } else if (angleDifference >= 0x4000) {
-                mVelocity.func_02045f14(0x1660);
+                mVelocity.MultiplyInPlace(0x1660);
             } else {
-                mVelocity.func_02045f14(0x2000);
+                mVelocity.MultiplyInPlace(0x2000);
             }
         } else {
             s32 verticalAway = awayDirection.mUnk_08;
             s32 horizontalAway = awayDirection.mUnk_04;
             mVelocity.mUnk_04 = horizontalAway;
             mVelocity.mUnk_08 = verticalAway;
-            mVelocity.func_02045f14(0x2000);
+            mVelocity.MultiplyInPlace(0x2000);
         }
     }
 }
@@ -394,12 +394,12 @@ BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
     separation.mUnk_04 = horizontalDelta;
     separation.mUnk_08 = verticalDelta;
     if (distanceSquared <= 0x100000) {
-        s32 overlap = 0x10000 - separation.func_02045e10();
-        if (separation.func_02045cd0() != 0) {
+        s32 overlap = 0x10000 - separation.ComputeLength();
+        if (separation.TryNormalize() != 0) {
             if (overlap - 16 <= 0) {
                 return 0;
             }
-            separation.func_02045f14(overlap - 16);
+            separation.MultiplyInPlace(overlap - 16);
             OffsetPos(UnkStruct_020391e8(separation.mUnk_04, separation.mUnk_08));
             otherActor->OffsetPos(UnkStruct_020391e8(-separation.mUnk_04, -separation.mUnk_08));
         } else {
@@ -468,7 +468,7 @@ void MultiFaller::Start(UnkStruct_020391e8 *startPos, s32 targetPosX, UnkStruct_
     mVelocity.mUnk_04 = velocity->mUnk_04;
     mVelocity.mUnk_08 = velocity->mUnk_08;
     mVelocity.mUnk_04 = mVelocity.mUnk_08 * ((mTargetPosX - mPos.mUnk_04) / 128) / 4096;
-    mAngleStep = (((func_0200e6f4() >> 16 & 0x7fff) << 12) >> 15) + 256;
+    mAngleStep = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 12) >> 15) + 256;
     mScaleDivisor = 0x400;
     mAngle = 0;
     mIsActive = 1;
@@ -491,7 +491,7 @@ void MultiFaller::Advance() {
             mVelocity.mUnk_04 = 0;
         }
     }
-    mScaleDivisor += ((func_0200e6f4() >> 16 & 0x7fff) << 8) >> 15;
+    mScaleDivisor += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 8) >> 15;
     if (mScaleDivisor >= 0x2000) {
         mScaleDivisor = 0x2000;
     }
@@ -525,7 +525,7 @@ BOOL MultiFaller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
     if (data_ov130_02139600 == 0) {
         return 0;
     }
-    UnkStruct_020391e8 delta = func_02045fb8(&mPos, &targetPos->mUnk_04);
+    UnkStruct_020391e8 delta = ComputePairDifference(&mPos, &targetPos->mUnk_04);
     s32 verticalSquare = (s32) (((s64) delta.mUnk_08 * delta.mUnk_08 + 0x800) >> 12);
     s32 horizontalSquare = (s32) (((s64) delta.mUnk_04 * delta.mUnk_04 + 0x800) >> 12);
     return horizontalSquare + verticalSquare <= 0x310000;
@@ -697,7 +697,7 @@ void UnkStruct_0210d5cc::ResetForStartCode(s32 a) {
     func_02023b94(128 - mDropperPosX / 4096, 0);
     func_02023b80(128 - mDropperPosX / 4096, 0);
     do {
-        mDropperTargetPosX = ((func_0200e6f4() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
+        mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
     } while (mDropperTargetPosX > mDropperPosX - 0x10000 && mDropperTargetPosX < mDropperPosX + 0x10000);
     mDropperVelocityX = 0;
     gThirdKindX = 128;
@@ -781,34 +781,34 @@ void UnkStruct_0210d5cc::AdvanceRound() {
                 if (mEdgeShots[j].mIsActive == 0) {
                     s32 shotStartColumn;
                     s32 shotStartRow;
-                    switch ((func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15) {
+                    switch ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) {
                         case 0:
-                            shotStartColumn = (func_0200e6f4() >> 16 & 0x7fff) * 0x120 >> 15;
+                            shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
                             shotStartColumn -= 16;
                             shotStartRow = -16;
                             break;
                         case 1:
-                            shotStartColumn = (func_0200e6f4() >> 16 & 0x7fff) * 0x120 >> 15;
+                            shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
                             shotStartColumn -= 16;
                             shotStartRow = 0xd0;
                             break;
                         case 2:
                             shotStartColumn = -16;
-                            shotStartRow = (func_0200e6f4() >> 16 & 0x7fff) * 0xe0 >> 15;
+                            shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
                             shotStartRow -= 16;
                             break;
                         case 3:
                             shotStartColumn = 0x110;
-                            shotStartRow = (func_0200e6f4() >> 16 & 0x7fff) * 0xe0 >> 15;
+                            shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
                             shotStartRow -= 16;
                             break;
                     }
                     shotStartColumn <<= 12;
                     s32 factor = data_02088804;
                     shotStartRow <<= 12;
-                    u32 word = func_0200e6f4();
+                    u32 word = AdvanceRandomAndSetCaller();
                     s32 targetActorIndex = (word >> 16 & 0x7fff) * factor >> 15;
-                    func_0200e6f4();
+                    AdvanceRandomAndSetCaller();
                     s32 shotSpeed = mRoundFrames + 0x1800;
                     if (level == 0) {
                         shotSpeed /= 4;
@@ -822,8 +822,8 @@ void UnkStruct_0210d5cc::AdvanceRound() {
                     s32 verticalDelta = mActors[targetActorIndex].mPos.mUnk_08 - shotStartRow;
                     shotVelocity.mUnk_04 = mActors[targetActorIndex].mPos.mUnk_04 - shotStartColumn;
                     shotVelocity.mUnk_08 = verticalDelta;
-                    if (shotVelocity.func_02045cd0()) {
-                        shotVelocity.func_02045f14(shotSpeed);
+                    if (shotVelocity.TryNormalize()) {
+                        shotVelocity.MultiplyInPlace(shotSpeed);
                     }
                     mEdgeShots[j].Start(&UnkStruct_020391e8(shotStartColumn, shotStartRow), &shotVelocity);
                     break;
@@ -983,7 +983,7 @@ void UnkStruct_0210d5cc::AdvanceDropper() {
         if (mAtTargetFrames >= 900) {
             mAtTargetFrames = 0;
             do {
-                mDropperTargetPosX = ((func_0200e6f4() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
+                mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
             } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
         } else if (mAtTargetFrames >= 180 && mAtTargetFrames < 480) {
             mPlayingFallerSoundId = func_ov130_02123178(mPlayingFallerSoundId, 1, 191, 0);

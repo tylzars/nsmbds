@@ -76,13 +76,13 @@ void AdvanceEachObject() {
 
 void WriteLightsAndDrawEachObject() {
     UnkStruct_02039208 firstLightDirection(0, 0, -4088);
-    firstLightDirection.func_02045808(-8192);
-    firstLightDirection.func_02045760(-12288);
+    firstLightDirection.RotateYZ(-8192);
+    firstLightDirection.RotateXZ(-12288);
     reg_G3_LIGHT_VECTOR = ((s16) firstLightDirection.x >> 3 & 0x3ff) |
                           ((s16) firstLightDirection.y >> 3 & 0x3ff) << 10 |
                           ((s16) firstLightDirection.z >> 3 & 0x3ff) << 20;
     UnkStruct_02039208 secondLightDirection(0, 0, -4088);
-    secondLightDirection.func_02045808(-8192);
+    secondLightDirection.RotateYZ(-8192);
     reg_G3_LIGHT_VECTOR = ((s16) secondLightDirection.x >> 3 & 0x3ff) |
                           ((s16) secondLightDirection.y >> 3 & 0x3ff) << 10 |
                           ((s16) secondLightDirection.z >> 3 & 0x3ff) << 20 | 0x40000000;

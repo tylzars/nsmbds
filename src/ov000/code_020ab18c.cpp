@@ -601,7 +601,7 @@ void Unk020abcfc::func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, UnkStruct_0203
 void Unk020abcfc::func_ov000_020ab560(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c) {
     if (c == 0) {
         if (mUnk_6b & 2) {
-            mUnk_54 = func_02045fb8(a, &mUnk_3c.mUnk_04);
+            mUnk_54 = ComputePairDifference(a, &mUnk_3c.mUnk_04);
         }
         mUnk_3c.mUnk_04 = a->mUnk_04;
         mUnk_3c.mUnk_08 = a->mUnk_08;
@@ -612,7 +612,7 @@ void Unk020abcfc::func_ov000_020ab560(UnkStruct_020391e8 *a, UnkStruct_020391e8 
         t.mUnk_04 = MUL_FIXED12_ROUNDED(a->mUnk_04, c->mUnk_04);
         t.mUnk_08 = MUL_FIXED12_ROUNDED(a->mUnk_08, c->mUnk_08);
         if (mUnk_6b & 2) {
-            mUnk_54 = func_02045fb8(&t, &mUnk_3c.mUnk_04);
+            mUnk_54 = ComputePairDifference(&t, &mUnk_3c.mUnk_04);
         }
         mUnk_3c.mUnk_04 = t.mUnk_04;
         mUnk_3c.mUnk_08 = t.mUnk_08;
@@ -640,7 +640,7 @@ void Unk020abcfc::func_ov000_020ab40c(const Unk020ab18cA *a, UnkStruct_02039208 
         t.mUnk_04 = MUL_FIXED12_ROUNDED(a->mUnk_00, b->x);
         t.mUnk_08 = MUL_FIXED12_ROUNDED(a->mUnk_04, b->y);
         if (mUnk_6b & 2) {
-            UnkStruct_020391e8 u = func_02045fb8(&t, &mUnk_3c.mUnk_04);
+            UnkStruct_020391e8 u = ComputePairDifference(&t, &mUnk_3c.mUnk_04);
             mUnk_54.mUnk_04 = u.mUnk_04;
             mUnk_54.mUnk_08 = u.mUnk_08;
         }
@@ -700,7 +700,7 @@ void Unk020abcfc::func_ov000_020ab2cc() {
 }
 
 void Unk020abcfc::func_ov000_020ab18c() {
-    UnkStruct_02039208 t = func_02045b90(&mUnk_00->mUnk_5c, &mUnk_00->mUnk_6c);
+    UnkStruct_02039208 t = ComputeVectorDifference(&mUnk_00->mUnk_5c, &mUnk_00->mUnk_6c);
     BOOL f;
     s32 d;
     UnkStruct_020a6c28 *p;

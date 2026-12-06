@@ -53,7 +53,7 @@ struct Unk02088850 {
     /* 1d */ u8 mUnk_1d;
 };
 
-extern UnkStruct_02006ee4 data_02088a68;
+extern UnkStruct_02006ee4 gByteExchangeRandomState;
 extern OSMessage data_02088884[];
 extern UnkStruct_02088898 data_02088898;
 extern OSMessageQueue data_020888b0;

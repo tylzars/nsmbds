@@ -110,7 +110,7 @@ void UnkStruct_0217eb74::func_ov086_0217e020() {
 }
 
 void UnkStruct_0217eb74::func_ov086_0217df4c() {
-    s32 v1 = data_ov000_020cae0c[data_02085a7c];
+    s32 v1 = data_ov000_020cae0c[gCurrentSlot];
     UnkStruct_020030e8 *v2 = mUnk_4b8;
     UnkStruct_020030e8 *v6 = v2 + 3;
     do {
@@ -158,7 +158,7 @@ s32 UnkStruct_0217eb74::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_0217eb74::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     mUnk_61c = mUnk_61c + mUnk_61e;

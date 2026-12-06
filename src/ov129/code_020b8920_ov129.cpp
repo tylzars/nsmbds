@@ -204,11 +204,11 @@ s32 UnkStruct_020b9698::UpdateOnVBlank() {
 }
 
 void UnkStruct_020b9698::StartNextSceneRequest() {
-    func_02024bec(data_ov130_02137de4, 0, 0);
+    RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0);
 }
 
 void UnkStruct_020b9698::func_v29() {
-    func_02024bec(0x14f, 0, 0);
+    RequestObjectIfChangedWithValue(0x14f, 0, 0);
 }
 
 s32 UnkStruct_020b9698::func_v27() {

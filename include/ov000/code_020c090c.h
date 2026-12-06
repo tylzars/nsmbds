@@ -122,7 +122,7 @@ struct Unk020c090cA {
     /* f4 */ u8 mUnk_f4[3];
 };
 
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern s32 data_02085a84;
 extern u8 data_ov000_020cc0b4;
 extern u8 data_ov000_020cc0b8;

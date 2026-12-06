@@ -72,7 +72,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 a) {
     }
     if (v3 == 328 || v3 == 0x14e) {
         func_02024ab8();
-        func_02024bec(v3, 0, 0);
+        RequestObjectIfChangedWithValue(v3, 0, 0);
     } else {
         func_02024ad0(&data_ov130_0213ad08);
         data_ov130_0213ad08.func_ov130_02135230(0);
@@ -81,7 +81,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 a) {
         data_ov130_02137de0 = 28;
         data_ov130_02137dec = 0;
         data_ov130_02137df0 = 0;
-        func_02024bec(0x151, 0, 0);
+        RequestObjectIfChangedWithValue(0x151, 0, 0);
         u32 v5;
         u32 v4 = (u32) data_ov130_02137bf0 / 10;
         for (v5 = 0; v5 < v4; v5++) {
@@ -112,7 +112,7 @@ s32 UnkStruct_02139140::TryInitOnCreate() {
 }
 
 s32 UnkStruct_02139140::Release() {
-    if (func_02023328(data_0203d2b0) == 0 && data_0203d2b0 != 0x151) {
+    if (func_02023328(gRequestedObjectId) == 0 && gRequestedObjectId != 0x151) {
         func_ov130_02122f60();
         func_020097ec();
     }

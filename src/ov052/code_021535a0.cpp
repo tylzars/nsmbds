@@ -354,7 +354,7 @@ s32 UnkStruct_0215ae64::TryInitOnCreate() {
     } else if (data_0203bd2c == 3) {
         if (data_ov052_0215c888 == 0) {
             u8 v3 = (data_ov052_0215aee8[data_ov052_0215c894] << 1) - 1 - data_ov052_0215c884;
-            u32 v4 = (func_0200e6f4() & 0x7fff) * v3 >> 15;
+            u32 v4 = (AdvanceRandomAndSetCaller() & 0x7fff) * v3 >> 15;
             s32 v6;
             s32 v5 = 0;
             u8 v7 = gUsedEntryMask;
@@ -667,7 +667,7 @@ void UnkStruct_0215ae64::func_ov052_02154bb4() {
         if (data_ov052_0215c888 != 0) {
             mState = 12;
         } else {
-            gSelectedEntry = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            gSelectedEntry = ((AdvanceRandomAndSetCaller() & 0x7fff) * 5) >> 15;
             func_ov052_02153a1c();
         }
     } else {
@@ -1218,7 +1218,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     } else {
         LoadFileTableByIndex(0xf);
     }
-    func_020202b0(2);
+    SetSlotCount(2);
     func_02020290(3);
     ClearFileTableLoadedFlags();
     data_02087700 = 0xe00;

@@ -280,16 +280,16 @@ void UnkStruct_020d0b14::AddPieces() {
                 mPieces[j].mPosX = 0x80000;
                 mPieces[j].mTouchIndex = 255;
                 mPieces[j].mPlayerSide = i;
-                if (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
+                if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
                     mPieces[j].mPosY = 0x8000;
-                    mPieces[j].mAngle = (((func_0200e6f4() >> 16 & 0x7fff) * 9 >> 15) << 11) + 0x2000;
+                    mPieces[j].mAngle = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9 >> 15) << 11) + 0x2000;
                     StartEntranceActor(0, i);
                 } else {
                     mPieces[j].mPosY = 0xb8000;
-                    mPieces[j].mAngle = (((func_0200e6f4() >> 16 & 0x7fff) * 9 >> 15) << 11) + 0xa000;
+                    mPieces[j].mAngle = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9 >> 15) << 11) + 0xa000;
                     StartEntranceActor(1, i);
                 }
-                if (((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
+                if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
                     mPieces[j].mSide = 1;
                 } else {
                     mPieces[j].mSide = 0;
@@ -620,8 +620,8 @@ void UnkStruct_020d0b14::AdvanceRiseOffscreenThenRelocate(s32 pieceIndex) {
         return;
     }
     mPieces[pieceIndex].mStep++;
-    s32 newColumn = (((func_0200e6f4() >> 16 & 0x7fff) * 15 >> 15) + 1) << 4;
-    s32 newLine = (((func_0200e6f4() >> 16 & 0x7fff) * 11 >> 15) + 1) << 4;
+    s32 newColumn = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 15 >> 15) + 1) << 4;
+    s32 newLine = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 11 >> 15) + 1) << 4;
     if (newLine <= 80 || newLine >= 128) {
         if (newColumn <= 64) {
             newColumn += 64;
@@ -651,7 +651,7 @@ void UnkStruct_020d0b14::AdvanceRestartPiece(s32 pieceIndex) {
     mPieces[pieceIndex].mStep = 0;
     mPieces[pieceIndex].mTouchIndex = 255;
     mPieces[pieceIndex].mLifeTimer = 512;
-    mPieces[pieceIndex].mAngle = ((func_0200e6f4() >> 16 & 0x7fff) * 32 >> 15) << 11;
+    mPieces[pieceIndex].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 32 >> 15) << 11;
 }
 
 void UnkStruct_020d0b14::AdvancePieceImage(s32 pieceIndex) {

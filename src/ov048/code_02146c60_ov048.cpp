@@ -210,7 +210,7 @@ BOOL UnkStruct_021487fc::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_51c.mAngle = mUnk_59c;
     mUnk_51c.RefreshPointsFromOwner();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 

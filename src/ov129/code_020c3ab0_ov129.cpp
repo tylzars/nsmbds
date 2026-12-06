@@ -67,7 +67,7 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     UnkStruct_020391e8 e(d.mUnk_00 << 12, d.mUnk_02 << 12);
     UnkStruct_020391e8 f((d.mUnk_00 >> 1) << 12, (d.mUnk_02 >> 1) << 12);
     UnkStruct_020391e8 g(((a->mUnk_00 + b->mUnk_00) >> 1) << 12, ((a->mUnk_02 + b->mUnk_02) >> 1) << 12);
-    if (f.func_02045cd0() == 0) {
+    if (f.TryNormalize() == 0) {
         return NULL;
     }
     s32 h = f.mUnk_04;
@@ -77,12 +77,12 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     if (h < 1401) {
         return NULL;
     }
-    if (e.func_02045e10() < 196608) {
+    if (e.ComputeLength() < 196608) {
         UnkStruct_020391e8 i(f.mUnk_04, f.mUnk_08);
         i.mUnk_08 = ((s64) i.mUnk_08 * 3072 + 0x800) >> 12;
-        f.func_02045f14(FX_Div(98304, i.func_02045e10()));
-        UnkStruct_020391e8 j = g.func_02045ff4(&f.mUnk_04);
-        UnkStruct_020391e8 k = func_02045fb8(&g, &f.mUnk_04);
+        f.MultiplyInPlace(FX_Div(98304, i.ComputeLength()));
+        UnkStruct_020391e8 j = g.ComputeSum(&f.mUnk_04);
+        UnkStruct_020391e8 k = ComputePairDifference(&g, &f.mUnk_04);
         a->mUnk_00 = j.mUnk_04 >> 12;
         a->mUnk_02 = j.mUnk_08 >> 12;
         b->mUnk_00 = k.mUnk_04 >> 12;
@@ -172,7 +172,7 @@ void func_ov129_020c5748(void) {
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 a(0, 0, -4088);
-    a.func_02045808(-8192);
+    a.RotateYZ(-8192);
     reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
                           ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;
@@ -259,11 +259,11 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     }
     UnkStruct_02039208 v3(a[0] << 12, a[1] << 12, 0);
     UnkStruct_02039208 v4(b[0] << 12, b[1] << 12, 0);
-    mUnk_08 = (func_02045bdc(&v3, &v4)).func_02045b24(0x800);
-    mUnk_28 = func_02045b90(&v4, &v3);
+    mUnk_08 = (ComputeVectorSum(&v3, &v4)).ComputeMultiplied(0x800);
+    mUnk_28 = ComputeVectorDifference(&v4, &v3);
     mUnk_28.func_02045908();
     UnkStruct_02039208 v5(0, 0, 0x1000);
-    mUnk_18 = mUnk_28.func_020459ac(&v5);
+    mUnk_18 = mUnk_28.ComputeCrossProduct(&v5);
     if ((mUnk_18.y < 0 && c == 0) || (mUnk_18.y > 0 && c != 0)) {
         mUnk_18.x = -mUnk_18.x;
         mUnk_18.y = -mUnk_18.y;
@@ -274,10 +274,10 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     mUnk_58.x = -mUnk_18.x;
     mUnk_58.y = -mUnk_18.y;
     mUnk_58.z = -mUnk_18.z;
-    mUnk_58.func_02045abc(0x800);
+    mUnk_58.MultiplyInPlace(0x800);
     func_ov129_020c4ea8_inline(&v3, mUnk_08);
     func_ov129_020c4ea8_inline(&v4, mUnk_08);
-    s32 v7 = v3.func_020459fc(&v4);
+    s32 v7 = v3.ComputeDistanceTo(&v4);
     s32 v6 = 0x1000;
     if (v7 > 0x80000) {
         v6 = FX_Div(v7, 0x80000);
@@ -390,7 +390,7 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
         if (data_ov129_02121bdc[i] != 0 && data_ov129_02121bdc[i]->IsCrossable()) {
             UnkStruct_02039208 v1 = *data_ov129_02121bdc[i]->GetPosition();
             UnkStruct_02039208 v2 = *data_ov129_02121bdc[i]->GetPrevPosition();
-            UnkStruct_02039208 v3 = func_02045b90(&v1, &v2);
+            UnkStruct_02039208 v3 = ComputeVectorDifference(&v1, &v2);
             func_ov129_020c4ea8_inline(&v1, mUnk_08);
             func_ov129_020c4ea8_inline(&v2, mUnk_08);
             s32 v15;
@@ -404,12 +404,12 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
             UnkStruct_020391e8 v9(v4, v5);
             UnkStruct_020391e8 v10(-mUnk_70, 0);
             UnkStruct_020391e8 v11(mUnk_70, 0);
-            UnkStruct_020391e8 v12 = func_02045fb8(&v10, &v11.mUnk_04);
-            UnkStruct_020391e8 v13 = func_02045fb8(&v10, &v8.mUnk_04);
-            UnkStruct_020391e8 v14 = func_02045fb8(&v10, &v9.mUnk_04);
+            UnkStruct_020391e8 v12 = ComputePairDifference(&v10, &v11.mUnk_04);
+            UnkStruct_020391e8 v13 = ComputePairDifference(&v10, &v8.mUnk_04);
+            UnkStruct_020391e8 v14 = ComputePairDifference(&v10, &v9.mUnk_04);
             v15 = 0;
-            v16 = v12.func_02045d74(&v13.mUnk_04);
-            s32 v17 = v12.func_02045d74(&v14.mUnk_04);
+            v16 = v12.ComputeCrossProduct(&v13.mUnk_04);
+            s32 v17 = v12.ComputeCrossProduct(&v14.mUnk_04);
             if (v16 < -1) {
                 v16 = -1;
             } else if (v16 > 1) {
@@ -421,11 +421,11 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 v17 = 1;
             }
             if (v16 * v17 <= 0 && v16 > v17) {
-                v12 = func_02045fb8(&v8, &v9.mUnk_04);
-                v13 = func_02045fb8(&v8, &v10.mUnk_04);
-                v14 = func_02045fb8(&v8, &v11.mUnk_04);
-                v21 = v12.func_02045d74(&v13.mUnk_04);
-                v17 = v12.func_02045d74(&v14.mUnk_04);
+                v12 = ComputePairDifference(&v8, &v9.mUnk_04);
+                v13 = ComputePairDifference(&v8, &v10.mUnk_04);
+                v14 = ComputePairDifference(&v8, &v11.mUnk_04);
+                v21 = v12.ComputeCrossProduct(&v13.mUnk_04);
+                v17 = v12.ComputeCrossProduct(&v14.mUnk_04);
                 if (v21 < -1) {
                     v21 = -1;
                 } else if (v21 > 1) {
@@ -474,8 +474,8 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 mUnk_342++;
                 continue;
             } else if (mUnk_334 != 0) {
-                UnkStruct_02039208 v19 = func_02045bdc(&v1, (Vec3 *) &mUnk_28.func_02045b24(mUnk_70).x);
-                UnkStruct_02039208 v20 = func_02045b90(&v1, (Vec3 *) &mUnk_28.func_02045b24(mUnk_70).x);
+                UnkStruct_02039208 v19 = ComputeVectorSum(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
+                UnkStruct_02039208 v20 = ComputeVectorDifference(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
                 if (v19.y < 0x30000 && v19.y > 0) {
                     if (v19.x > -0x8000 && v19.x < 0) {
                         if (v3.x > 0) {
@@ -488,8 +488,8 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                     }
                 }
             } else {
-                UnkStruct_02039208 v19 = func_02045bdc(&v1, (Vec3 *) &mUnk_28.func_02045b24(mUnk_70).x);
-                UnkStruct_02039208 v20 = func_02045b90(&v1, (Vec3 *) &mUnk_28.func_02045b24(mUnk_70).x);
+                UnkStruct_02039208 v19 = ComputeVectorSum(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
+                UnkStruct_02039208 v20 = ComputeVectorDifference(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
                 if (v19.y < 0 && v19.y > -0x30000) {
                     if (v19.x > -0x8000 && v19.x < 0) {
                         if (v3.x > 0) {

@@ -337,7 +337,7 @@ s32 UnkStruct_0211baac::DrawObject() {
     lightDirection.x = 0;
     lightDirection.y = 0;
     lightDirection.z = -4088;
-    lightDirection.func_02045808(-0x4000);
+    lightDirection.RotateYZ(-0x4000);
     reg_G3_LIGHT_VECTOR = ((s16) lightDirection.x >> 3 & 0x3ff) | (((s16) lightDirection.y >> 3 & 0x3ff) << 10) |
                           (((s16) lightDirection.z >> 3 & 0x3ff) << 20);
     reg_G3_LIGHT_COLOR = 0x7fff;

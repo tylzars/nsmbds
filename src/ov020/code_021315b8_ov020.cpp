@@ -56,7 +56,7 @@ void UnkStruct_021331e8::func_ov020_02132510(UnkStruct_021284e8 *a, s32 b) {
             return;
         }
     }
-    if (b == func_020205ec()->mUnk_11e) {
+    if (b == GetCurrentSlotObject()->mUnk_11e) {
         StartSoundId(0x53, 0);
     } else {
         StartSoundId(0x54, 0);
@@ -64,12 +64,12 @@ void UnkStruct_021331e8::func_ov020_02132510(UnkStruct_021284e8 *a, s32 b) {
     func_02020454(b);
     s32 c = func_0202046c(b);
     if (c >= func_ov052_02153a9c()) {
-        func_0204d08c();
+        RequestEnd();
     } else {
         if (mUnk_4c0 != 2 && mUnk_4c0 != 3) {
             data_ov000_020cac98 = 1;
         }
-        func_0204d08c();
+        RequestEnd();
     }
     UnkStruct_02039208 v1(mUnk_5c);
     v1.y = v1.y + 0x10000;
@@ -88,7 +88,7 @@ void UnkStruct_021331e8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
 
 void UnkStruct_021331e8::ReactToPlayerAttack() {
     s32 a = mUnk_11e;
-    func_ov020_02132510(func_02020608(a), a);
+    func_ov020_02132510(GetObjectBySlot(a), a);
 }
 
 void UnkStruct_021331e8::ReactToPowerThreeContact() {
@@ -192,10 +192,10 @@ void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
     u32 d = 0;
     u16 c = mUnk_4de;
     if (c > 1) {
-        d = c * (func_0200e6f4() & 0x7fff) * 2 >> 16;
+        d = c * (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 16;
         if (mUnk_4c4 & 1 << d) {
             c = mUnk_4de;
-            i = c * (func_0200e6f4() & 0x7fff) * 2;
+            i = c * (AdvanceRandomAndSetCaller() & 0x7fff) * 2;
             d = i;
             d >>= 16;
             s32 f = 0;
@@ -331,7 +331,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
             mUnk_120.func_ov000_020a46bc();
         }
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_4e6 != 0) {
             if (mUnk_cc.y < 0) {
                 mUnk_4e6 = 0;
@@ -383,7 +383,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
         }
         if (mUnk_4d6 < 0x78) {
             if (mUnk_4d6 == 0) {
-                func_0204d08c();
+                RequestEnd();
             } else {
                 if (mUnk_4e0 != 0) {
                     mUnk_4e0--;
@@ -408,7 +408,7 @@ void UnkStruct_021331e8::func_ov020_02131bbc() {
     if ((mUnk_4c8 & 1) == 0) {
         b = a;
     }
-    UnkStruct_021284e8 *p = func_02020608(mUnk_4cc);
+    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_4cc);
     UnkStruct_02039208 v1;
     UnkStruct_02039208 *q = &p->mUnk_5c;
     v1.x = q->x;
@@ -526,7 +526,7 @@ BOOL UnkStruct_021331e8::AdvanceNormalState() {
         v2.mUnk_0c = mUnk_36c.mUnk_08 << 11;
         if (func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be)) {
             if (mUnk_cc.y < 0) {
-                func_0204d08c();
+                RequestEnd();
             }
         }
     }

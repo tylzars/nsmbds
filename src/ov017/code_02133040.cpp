@@ -77,7 +77,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
                 mUnk_120.func_ov000_020a4658();
             }
             if (mUnk_450 == 0) {
-                func_0204d08c();
+                RequestEnd();
                 return TRUE;
             }
         }
@@ -164,7 +164,7 @@ s32 UnkStruct_02133d1c::TryInitOnCreate() {
 
 BOOL UnkStruct_02133d1c::AdvanceNormalState() {
     if ((data_ov000_020ca2c0 & 0x100) != 0) {
-        func_0204d08c();
+        RequestEnd();
         return TRUE;
     }
     AdvanceCurrentFunc(0);

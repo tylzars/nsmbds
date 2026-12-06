@@ -309,7 +309,7 @@ BOOL TileFollower::TryReverseOnBlock() {
 BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, UnkStruct_020391e8 *prevPos,
                                              UnkStruct_020391e8 *pos, UnkStruct_020391e8 *outPoint) {
     UnkStruct_020391e8 crossing;
-    UnkStruct_020391e8 delta = func_02045fb8(pos, &prevPos->mUnk_04);
+    UnkStruct_020391e8 delta = ComputePairDifference(pos, &prevPos->mUnk_04);
     s32 posHorizontal;
     if (delta.mUnk_04 != 0) {
         s32 stepSlope = FX_Div(delta.mUnk_08, delta.mUnk_04);
@@ -370,7 +370,7 @@ BOOL TileFollower::TryGetCrossingYAtZeroX(s32 limit, UnkStruct_020391e8 *prevPos
     if (prevX != 0 && pos->mUnk_04 != 0 && (prevX ^ pos->mUnk_04) >= 0) {
         return 0;
     }
-    UnkStruct_020391e8 delta = func_02045fb8(pos, &prevPos->mUnk_04);
+    UnkStruct_020391e8 delta = ComputePairDifference(pos, &prevPos->mUnk_04);
     if (delta.mUnk_04 != 0) {
         s32 slope = FX_Div(delta.mUnk_08, delta.mUnk_04);
         s32 interceptY = pos->mUnk_08 - MUL_FIXED12_ROUNDED(slope, pos->mUnk_04);

@@ -76,8 +76,8 @@ void RisingTarget::Reset(UnkStruct_020391e8 *homePos) {
 
 void RisingTarget::StartParticlesAndScorePopup(s32 touchIndex, s32 scoreChange) {
     for (s32 i = 0; i < 3; i++) {
-        u16 angle = (func_0200e6f4() >> 16 & 0x7fff) << 1;
-        s32 speedAngle = (func_0200e6f4() >> 16 & 0x7fff) << 15 >> 16;
+        u16 angle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
+        s32 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 15 >> 16;
         s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
         s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
         s32 rowDirection = data_02080304[(angle >> 4) * 2];
@@ -168,9 +168,9 @@ void RisingTarget::Advance() {
         for (s32 i = 0; i < 3; i++) {
             mParticlePositions[i].mUnk_04 += mParticleVelocities[i].mUnk_04;
             mParticlePositions[i].mUnk_08 += mParticleVelocities[i].mUnk_08;
-            s32 reducedLength = mParticleVelocities[i].func_02045e10() * 6 / 8;
-            if (mParticleVelocities[i].func_02045cd0() != 0) {
-                mParticleVelocities[i].func_02045f14(reducedLength);
+            s32 reducedLength = mParticleVelocities[i].ComputeLength() * 6 / 8;
+            if (mParticleVelocities[i].TryNormalize() != 0) {
+                mParticleVelocities[i].MultiplyInPlace(reducedLength);
             }
         }
     }
@@ -467,8 +467,8 @@ void ParticlePool::AddBurst(UnkStruct_020030d8 *burstPos) {
             }
             mPositions[j].mUnk_04 = burstPos->mUnk_04;
             mPositions[j].mUnk_08 = burstPos->mUnk_08;
-            u16 angle = (func_0200e6f4() >> 16 & 0x7fff) << 1;
-            u16 speedAngle = (func_0200e6f4() >> 16 & 0x7fff) << 1;
+            u16 angle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
+            u16 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
             s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
             s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
             s32 columnVelocityBase = (s32) (((s64) columnDirection * 0x4000 + 0x800) >> 12);
@@ -478,8 +478,8 @@ void ParticlePool::AddBurst(UnkStruct_020030d8 *burstPos) {
             mVelocities[j].mUnk_08 = (s32) (((s64) speedFactor * rowVelocityBase + 0x800) >> 12);
             mActiveFlags[j] = 1;
             mLifeFrames[j] = 0;
-            mAngles[j] = (func_0200e6f4() >> 16 & 0x7fff) << 16 >> 15;
-            mImageIndices[j] = (func_0200e6f4() >> 16 & 0x7fff) << 2 >> 15;
+            mAngles[j] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 16 >> 15;
+            mImageIndices[j] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 2 >> 15;
             break;
         }
     }
@@ -492,9 +492,9 @@ void ParticlePool::Advance() {
         if (mActiveFlags[i] != 0) {
             mPositions[i].mUnk_04 += mVelocities[i].mUnk_04;
             mPositions[i].mUnk_08 += mVelocities[i].mUnk_08;
-            s32 reducedLength = (s64) (mVelocities[i].func_02045e10() * 6 / 8);
-            if (mVelocities[i].func_02045cd0() != 0) {
-                mVelocities[i].func_02045f14(reducedLength);
+            s32 reducedLength = (s64) (mVelocities[i].ComputeLength() * 6 / 8);
+            if (mVelocities[i].TryNormalize() != 0) {
+                mVelocities[i].MultiplyInPlace(reducedLength);
             }
             mLifeFrames[i]++;
             if (mLifeFrames[i] >= 15) {
@@ -660,11 +660,11 @@ void UnkStruct_020f31d8::AdvanceRound() {
             break;
         }
         if (mRoundFramesRemaining < 600) {
-            if (mTargets[(func_0200e6f4() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(2) != 0) {
+            if (mTargets[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(2) != 0) {
                 gGainStartsAvailable--;
             }
         } else {
-            if (mTargets[(func_0200e6f4() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(1) != 0) {
+            if (mTargets[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(1) != 0) {
                 gGainStartsAvailable--;
             }
         }
@@ -676,7 +676,7 @@ void UnkStruct_020f31d8::AdvanceRound() {
         gGainStartsAvailable++;
     }
     s32 framesRemainingBeforeStep = mRoundFramesRemaining;
-    s32 randomValue = (func_0200e6f4() >> 16 & 0x7fff) * (framesRemainingBeforeStep / 96 * 3 + 10) >> 15;
+    s32 randomValue = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * (framesRemainingBeforeStep / 96 * 3 + 10) >> 15;
     switch (randomValue) {
         case 1:
             break;
@@ -684,9 +684,9 @@ void UnkStruct_020f31d8::AdvanceRound() {
             break;
         case 3:
             if (framesRemainingBeforeStep < 600) {
-                mTargets[(func_0200e6f4() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(5);
+                mTargets[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(5);
             } else {
-                mTargets[(func_0200e6f4() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(4);
+                mTargets[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15].TryStartRise(4);
             }
             break;
     }

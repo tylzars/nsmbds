@@ -27,8 +27,8 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
     for (; row >= 0; row--) {
         prevLeftSlope = leftSlope;
         prevRightSlope = rightSlope;
-        leftSlope = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
-        rightSlope = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+        leftSlope = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
+        rightSlope = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
         if (row >= mRowCount - 8) {
             leftSlope = 0;
             rightSlope = 0;
@@ -174,9 +174,10 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
                 pieceCooldown--;
             } else {
                 if (rightWall - leftWall >= 13) {
-                    if (((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) == 0) {
+                    if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) == 0) {
                         s32 pieceColumn =
-                            leftWall + ((func_0200e6f4() >> 16 & 0x7fff) * (rightWall - leftWall - 3) >> 15) + 2;
+                            leftWall +
+                            ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * (rightWall - leftWall - 3) >> 15) + 2;
                         mTileKinds[pieceColumn][row] = 12;
                         pieceCooldown = 16;
                         for (s32 i = 0; i < 128; i++) {
@@ -189,9 +190,9 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
                         }
                     }
                 } else if (rightWall - leftWall >= 10) {
-                    if (((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) == 0) {
+                    if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) == 0) {
                         s32 sidePieceColumn;
-                        if (((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) == 0) {
+                        if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) == 0) {
                             sidePieceColumn = leftWall + 2;
                         } else {
                             sidePieceColumn = rightWall - 2;
@@ -214,11 +215,11 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
     for (s32 i = 0; i < 128; i++) {
         if (mPieceActive[i] == 1) {
             if (mPiecePos[i].mUnk_08 < (mRowCount << 16) / 2) {
-                s32 removableRoll = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+                s32 removableRoll = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
                 if (removableRoll <= 1) {
                     mPieceKind[i] = 2;
                 }
-            } else if (((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) == 0) {
+            } else if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) == 0) {
                 mPieceKind[i] = 2;
             }
         }
@@ -240,7 +241,7 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
     for (i = mRowCount - 1; i >= 0; i--) {
         for (s32 pieceColumn = 0; pieceColumn < 16; pieceColumn++) {
             if (mTileKinds[pieceColumn][i] == 1) {
-                s32 decorRoll = (func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15;
+                s32 decorRoll = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15;
                 if (decorRoll < 4) {
                     mTileKinds[pieceColumn][i] = decorRoll + 29;
                 } else if (decorRoll == 4) {
@@ -248,7 +249,7 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
                         mDecorPos[decorCount].mUnk_04 = (pieceColumn * 16 + 8) << 12;
                         mDecorPos[decorCount].mUnk_08 = (i * 16 + 8) << 12;
                         mDecorActive[decorCount] = 1;
-                        mDecorKind[decorCount] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+                        mDecorKind[decorCount] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
                         decorCount++;
                     }
                 }

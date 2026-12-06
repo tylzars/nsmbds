@@ -621,7 +621,7 @@ u8 ComputeWeightedPickAndLowerWeight(void) {
     for (c = 0; c < 6; c++) {
         b += gValueWeights[c];
     }
-    s32 e = (b * (s32) ((func_0200e6f4() & 0x7fffffff) >> 19)) >> 12;
+    s32 e = (b * (s32) ((AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19)) >> 12;
     s32 d;
     for (d = 0; d < 6; d++) {
         e -= gValueWeights[d];
@@ -946,8 +946,8 @@ void Die::InitWithHomePos(UnkStruct_020391e8 *homePos) {
     mPos.mUnk_08 = GetOffscreenPosY();
     mPos.mUnk_04 = 0x80000;
     {
-        UnkStruct_020391e8 b = func_02045fb8(&mHomePos, &mPos.mUnk_04);
-        mSpeedPerCall = b.func_02045f60(256);
+        UnkStruct_020391e8 b = ComputePairDifference(&mHomePos, &mPos.mUnk_04);
+        mSpeedPerCall = b.ComputeMultiplied(256);
     }
     if (mSpeedPerCall.mUnk_04 < 0) {
         mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
@@ -963,8 +963,8 @@ void Die::ResetKeepingHomePos() {
     mPos.mUnk_08 = GetOffscreenPosY();
     mPos.mUnk_04 = 0x80000;
     {
-        UnkStruct_020391e8 a = func_02045fb8(&mHomePos, &mPos.mUnk_04);
-        mSpeedPerCall = a.func_02045f60(256);
+        UnkStruct_020391e8 a = ComputePairDifference(&mHomePos, &mPos.mUnk_04);
+        mSpeedPerCall = a.ComputeMultiplied(256);
     }
     if (mSpeedPerCall.mUnk_04 < 0) {
         mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;

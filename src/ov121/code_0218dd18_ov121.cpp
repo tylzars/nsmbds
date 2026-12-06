@@ -22,13 +22,13 @@ BOOL UnkStruct_0218e204::AdvanceNormalState() {
         while (p != 0) {
             if (mUnk_3f3 == p->mGroupId) {
                 p->mStartRequested = 1;
-                func_ov000_02099884(0);
+                RequestEndAndAdjustEntry(0);
                 return TRUE;
             }
             p = (IronBall *) func_0204d66c(0x67, p);
         }
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

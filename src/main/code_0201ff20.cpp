@@ -105,12 +105,12 @@ s32 func_020202c0(s32 a) {
     return data_0208b39c[a];
 }
 
-void func_020202b0(u32 a) {
-    data_0208b348 = a;
+void SetSlotCount(u32 count) {
+    gSlotCount = count;
 }
 
-s32 func_020202a0(void) {
-    return data_0208b348;
+s32 GetSlotCount(void) {
+    return gSlotCount;
 }
 
 void func_02020290(u32 a) {
@@ -170,7 +170,7 @@ s32 func_020201b8(s32 a) {
 }
 
 void func_020201a0(u32 a) {
-    func_ov011_0212b384(func_02020608(a), a);
+    func_ov011_0212b384(GetObjectBySlot(a), a);
 }
 
 void func_0202018c(s8 a, u32 b) {

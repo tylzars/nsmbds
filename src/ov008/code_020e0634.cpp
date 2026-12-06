@@ -515,8 +515,8 @@ void EndKp::func_ov008_020e0a7c() {
         return;
     }
     if (mUnk_d4 == 0) {
-        mUnk_dc.mUnk_5bc[data_02085a7c] |= 1;
-        mUnk_dc.mUnk_5bc[data_02085a7c] &= ~2;
+        mUnk_dc.mUnk_5bc[gCurrentSlot] |= 1;
+        mUnk_dc.mUnk_5bc[gCurrentSlot] &= ~2;
         mUnk_dc.SetupTransition(2, 0, 0);
         mUnk_dc.mUnk_5bc[0] |= 1;
         mUnk_dc.mUnk_5bc[0] &= ~2;

@@ -300,8 +300,8 @@ s32 UnkStruct_020e41d4::AdvanceOnExecute() {
 
 void SetGlobalLight(void) {
     UnkStruct_02039208 lightVector(0, 0, -4088);
-    lightVector.func_02045808(0);
-    lightVector.func_02045760(12288);
+    lightVector.RotateYZ(0);
+    lightVector.RotateXZ(12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
 }

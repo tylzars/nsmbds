@@ -38,7 +38,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd420() {
     mControlPoints[0].mUnk_04 = -mControlPoints[1].mUnk_04;
     mControlPoints[0].mUnk_08 = -mControlPoints[1].mUnk_08;
     {
-        UnkStruct_020391e8 g = func_02045fb8(&mEndOffset, &mControlPoints[1].mUnk_04);
+        UnkStruct_020391e8 g = ComputePairDifference(&mEndOffset, &mControlPoints[1].mUnk_04);
         mControlPoints[2].mUnk_04 = g.mUnk_04;
         mControlPoints[2].mUnk_08 = g.mUnk_08;
     }
@@ -241,7 +241,7 @@ void UnkStruct_020ccb50::FlushAndDraw() {
 }
 
 UnkStruct_02039208 UnkStruct_020ccb50::GetOffsetPosition() {
-    return func_02045bdc(&mOffset, &mPosition);
+    return ComputeVectorSum(&mOffset, &mPosition);
 }
 
 void UnkStruct_020ccb50::func_ov010_020ccb50() {

@@ -39,7 +39,7 @@ s32 UnkStruct_0218def4::TryInitOnCreate() {
 
 BOOL UnkStruct_0218def4::AdvanceNormalState() {
     func_ov117_0218c9b0(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

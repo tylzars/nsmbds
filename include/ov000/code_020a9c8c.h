@@ -33,4 +33,4 @@ extern const Unk020c28f4 data_ov000_020c28f4[19];
 extern const Unk020c2abc data_ov000_020c2abc[19];
 extern u8 data_020391e8[];
 extern s32 data_02085a84;
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;

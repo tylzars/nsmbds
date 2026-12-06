@@ -139,7 +139,7 @@ BOOL WaterlandUzu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     mWaterlandUzuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     mWaterlandUzuNsbta.func_02018c54();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

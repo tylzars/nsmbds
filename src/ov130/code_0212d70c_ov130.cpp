@@ -136,7 +136,7 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
 }
 
 s32 UnkStruct_02138c98::AdvanceOnExecute() {
-    func_0200e6f4();
+    AdvanceRandomAndSetCaller();
     if (mUnk_64.func_ov130_02136ec4() != 0) {
         return 1;
     }
@@ -229,12 +229,12 @@ s32 UnkStruct_02138c98::AdvanceOnExecute() {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     data_ov130_02137de4 = 332;
-                    func_02024bec(332, 0, 0x7fff);
+                    RequestObjectIfChangedWithValue(332, 0, 0x7fff);
                     func_ov130_021232bc(30);
                     mUnk_6a0 = 5;
                 }
             } else if (mUnk_5e8.func_ov130_021242c4(0) != 0) {
-                func_02024bec(0x14a, 0, 0);
+                RequestObjectIfChangedWithValue(0x14a, 0, 0);
                 func_ov130_021232bc(31);
             } else {
                 if (mUnk_6a2 < 6 && mUnk_548.func_ov130_021245d0(0) != 0) {

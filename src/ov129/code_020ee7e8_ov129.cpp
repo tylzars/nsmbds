@@ -484,11 +484,11 @@ void MultiPiece::StartMoveToSlot(s32 slotIndex) {
     mTargetPos.mUnk_08 = (slotIndex / 5 * 48) << 12;
     mSlotIndex = slotIndex;
     {
-        UnkStruct_020391e8 stepSizes = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
+        UnkStruct_020391e8 stepSizes = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
         mSpeedPerCall.mUnk_04 = stepSizes.mUnk_04;
         mSpeedPerCall.mUnk_08 = stepSizes.mUnk_08;
     }
-    mSpeedPerCall.func_02045f14(292);
+    mSpeedPerCall.MultiplyInPlace(292);
     if (mSpeedPerCall.mUnk_04 < 0) {
         mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
     }
@@ -511,11 +511,11 @@ void MultiPiece::StartFlyToReserve(PlayerPieces *receivingPlayerPieces, s32 time
         mTargetPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
     }
     {
-        UnkStruct_020391e8 stepSizes = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
+        UnkStruct_020391e8 stepSizes = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
         mSpeedPerCall.mUnk_04 = stepSizes.mUnk_04;
         mSpeedPerCall.mUnk_08 = stepSizes.mUnk_08;
     }
-    mSpeedPerCall.func_02045f14(4096 / timer);
+    mSpeedPerCall.MultiplyInPlace(4096 / timer);
     if (mSpeedPerCall.mUnk_04 < 0) {
         mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
     }
@@ -681,7 +681,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
             func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
             func_02043464(&mImageIndexFixed, 0x4000, 0x300);
-            if (mPos.func_02045ddc(&mTargetPos.mUnk_04) != 0) {
+            if (mPos.ComputeDistanceTo(&mTargetPos.mUnk_04) != 0) {
                 return;
             }
             if (mImageIndexFixed != 0x4000) {
@@ -895,7 +895,7 @@ u8 PlayerPieces::ComputeWeightedKindAndLowerCount() {
     for (s32 i = 0; i < 8; i++) {
         countTotal += mKindCountsRemaining[i];
     }
-    s32 randomValue = (func_0200e6f4() & 0x7fffffff) >> 19;
+    s32 randomValue = (AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19;
     s32 remainingRange = countTotal * randomValue >> 12;
     for (s32 i = 0; i < 8; i++) {
         remainingRange -= mKindCountsRemaining[i];

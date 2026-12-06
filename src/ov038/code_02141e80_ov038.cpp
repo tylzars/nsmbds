@@ -72,7 +72,7 @@ BOOL Crow::func_ov038_021429cc() {
         UnkStruct_02039208 *r = &data_ov000_020caed8[mUnk_4e6];
         mUnk_5c.x = mUnk_5c.x + r->x;
         if (mUnk_4d8 >= 0xc000000) {
-            UnkStruct_02039208 *p = &func_02020608(mUnk_4e6)->mUnk_5c;
+            UnkStruct_02039208 *p = &GetObjectBySlot(mUnk_4e6)->mUnk_5c;
             mUnk_4c8.x = p->x;
             mUnk_4c8.y = p->y;
             mUnk_4c8.z = p->z;
@@ -107,7 +107,7 @@ BOOL Crow::func_ov038_0214270c() {
         mUnk_4e0 = 0x1c000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        UnkStruct_021284e8 *p = func_02020608(mUnk_4e6);
+        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_4e6);
         UnkStruct_02039208 *q = &p->mUnk_5c;
         if (mUnk_4d8 < 0x10000000) {
             mUnk_4d8 = mUnk_4d8 + (data_ov038_021432f8[mUnk_4e4] << 12);
@@ -228,7 +228,7 @@ s32 Crow::TryInitOnCreate() {
 
 BOOL Crow::AdvanceNormalState() {
     AdvanceCurrentFunc();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -256,7 +256,7 @@ const s16 data_ov038_021432e8[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x29
 void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     UnkStruct_02039208 v;
     UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
-    v = func_02045bdc(&mUnk_5c, &mUnk_8c);
+    v = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     CreateEmitterAt(0x9d, &v);
     CreateEmitterAt(0x9e, &v);
 }
@@ -276,7 +276,7 @@ const s32 data_ov038_021432d8[2] = {0x2000, -0x2000};
 void Crow::ReactToGroundPoundDive() {
     UnkStruct_02039208 a;
     UnkStruct_020986e0::ReactToGroundPoundDive();
-    a = func_02045bdc(&mUnk_5c, &mUnk_8c);
+    a = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
     CreateEmitterAt(0x9d, &a);
     CreateEmitterAt(0x9e, &a);
 }

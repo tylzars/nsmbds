@@ -57,8 +57,8 @@ void MultiRisingTarget::Reset(UnkStruct_020391e8 *homePos) {
 
 void MultiRisingTarget::StartParticlesAndScorePopup(s32 playerIndex, s32 scoreChange) {
     for (s32 i = 0; i < 3; i++) {
-        u16 angle = (func_0200e6f4() >> 16 & 0x7fff) << 1;
-        u16 speedAngle = (func_0200e6f4() >> 16 & 0x7fff) >> 1;
+        u16 angle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
+        u16 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) >> 1;
         s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
         s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
         mParticlePositions[i].mUnk_04 =
@@ -170,9 +170,9 @@ void MultiRisingTarget::Advance() {
         for (s32 i = 0; i < 3; i++) {
             mParticlePositions[i].mUnk_04 += mParticleVelocities[i].mUnk_04;
             mParticlePositions[i].mUnk_08 += mParticleVelocities[i].mUnk_08;
-            s32 reducedLength = mParticleVelocities[i].func_02045e10() * 6 / 8;
-            if (mParticleVelocities[i].func_02045cd0() != 0) {
-                mParticleVelocities[i].func_02045f14(reducedLength);
+            s32 reducedLength = mParticleVelocities[i].ComputeLength() * 6 / 8;
+            if (mParticleVelocities[i].TryNormalize() != 0) {
+                mParticleVelocities[i].MultiplyInPlace(reducedLength);
             }
         }
     }
@@ -561,8 +561,8 @@ void MultiParticlePool::AddBurst(UnkStruct_020030d8 *burstPos) {
             }
             mPositions[j].mUnk_04 = burstPos->mUnk_04;
             mPositions[j].mUnk_08 = burstPos->mUnk_08;
-            u16 angle = (func_0200e6f4() >> 16 & 0x7fff) << 1;
-            u16 speedAngle = (func_0200e6f4() >> 16 & 0x7fff) << 1;
+            u16 angle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
+            u16 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
             s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
             s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
             s32 columnVelocityBase = (s32) (((s64) columnDirection * 0x4000 + 0x800) >> 12);
@@ -572,8 +572,8 @@ void MultiParticlePool::AddBurst(UnkStruct_020030d8 *burstPos) {
             mVelocities[j].mUnk_08 = (s32) (((s64) speedFactor * rowVelocityBase + 0x800) >> 12);
             mActiveFlags[j] = 1;
             mLifeFrames[j] = 0;
-            mAngles[j] = (func_0200e6f4() >> 16 & 0x7fff) << 16 >> 15;
-            mImageIndices[j] = (func_0200e6f4() >> 16 & 0x7fff) << 2 >> 15;
+            mAngles[j] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 16 >> 15;
+            mImageIndices[j] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 2 >> 15;
             break;
         }
     }
@@ -584,9 +584,9 @@ void MultiParticlePool::Advance() {
         if (mActiveFlags[i] != 0) {
             mPositions[i].mUnk_04 += mVelocities[i].mUnk_04;
             mPositions[i].mUnk_08 += mVelocities[i].mUnk_08;
-            s32 reducedLength = (s64) (((&mVelocities[i]))->func_02045e10() * 6 / 8);
-            if (((&mVelocities[i]))->func_02045cd0() != 0) {
-                ((&mVelocities[i]))->func_02045f14(reducedLength);
+            s32 reducedLength = (s64) (((&mVelocities[i]))->ComputeLength() * 6 / 8);
+            if (((&mVelocities[i]))->TryNormalize() != 0) {
+                ((&mVelocities[i]))->MultiplyInPlace(reducedLength);
             }
             mLifeFrames[i]++;
             if (mLifeFrames[i] >= 15) {
@@ -747,7 +747,7 @@ void UnkStruct_020ec240::StartRound() {
 }
 
 void UnkStruct_020ec240::AdvanceRound() {
-    u32 randomValue = (func_0200e6f4() >> 16 & 0x7fff) * (mRoundFramesRemaining / 96 * 3 + 10) >> 15;
+    u32 randomValue = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * (mRoundFramesRemaining / 96 * 3 + 10) >> 15;
     s32 riseKind = 0;
     if (data_ov130_02139600 == 0) {
         if (randomValue - 1 <= 2) {
@@ -760,7 +760,7 @@ void UnkStruct_020ec240::AdvanceRound() {
             riseKind = 4;
         }
     } else if (randomValue - 1 <= 2) {
-        if (((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) == 0) {
+        if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) == 0) {
             riseKind = 1;
         } else {
             riseKind = 4;
@@ -774,7 +774,7 @@ void UnkStruct_020ec240::AdvanceRound() {
         }
     }
     if (riseKind != 0) {
-        mTargets[(func_0200e6f4() >> 16 & 0x7fff) * 20 >> 15].StartRise(riseKind);
+        mTargets[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15].StartRise(riseKind);
     }
     for (s32 i = 0; i < 20; i++) {
         mTargets[i].Advance();

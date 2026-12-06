@@ -759,7 +759,7 @@ s32 UnkStruct_020bb3b4::UpdateOnVBlank() {
 }
 
 void UnkStruct_020bb3b4::StartNextSceneRequest() {
-    func_02024bec(0x153, 0, 0);
+    RequestObjectIfChangedWithValue(0x153, 0, 0);
 }
 
 u32 UnkStruct_020bb3b4::GetTableSlot() {

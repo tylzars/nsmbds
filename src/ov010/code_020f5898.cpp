@@ -151,7 +151,7 @@ void RotatedStrip::FlushAndDrawStrip(UnkStruct_02039208 *pos) {
     s32 translateHorizontal = drawPos.x;
     s32 translateVertical = drawPos.y;
     const s32 translateDepth = drawPos.z;
-    if (data_ov000_020cadb4[data_02085a7c] != 0x1000) {
+    if (data_ov000_020cadb4[gCurrentSlot] != 0x1000) {
         translateHorizontal += 0x1000;
         translateVertical -= 0x1000;
     }
@@ -424,7 +424,7 @@ s32 UnkStruct_021271f0::TryInitOnCreate() {
 
 BOOL UnkStruct_021271f0::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     mPlayerUpwardContact = 0;
     return 1;
 }

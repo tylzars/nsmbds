@@ -165,7 +165,7 @@ void ThunderJugem::ReactToStomp() {
     if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) (&data_ov017_02133e78))) {
         return;
     }
-    UnkStruct_021284e8 *p = func_02020608(mUnk_582);
+    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_582);
     if (mUnk_57d == 1) {
         mUnk_57d = 0;
         func_ov000_0209ab90(6, 0, 0x18000, mUnk_11e);
@@ -190,7 +190,7 @@ void ThunderJugem::ReactToStomp() {
         UnkStruct_020391e8 u;
         u.mUnk_04 = data_ov017_021338f4[i];
         u.mUnk_08 = 0x2000;
-        func_02020608(data_02085a7c)->KnockBackOrNudgeLight(&u);
+        GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&u);
         mUnk_cc.x = data_ov017_021338e4[i ^ 1];
         return;
     }
@@ -258,7 +258,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
     if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e78)) {
         return;
     }
-    UnkStruct_021284e8 *p = func_02020608(data_02085a7c);
+    UnkStruct_021284e8 *p = GetObjectBySlot(gCurrentSlot);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -348,7 +348,7 @@ void ThunderJugem::ReactToBlueShellSlide() {
     s32 i = func_ov000_0209acd4(this, &mUnk_5c);
     v.mUnk_04 = data_ov017_021338f4[i];
     v.mUnk_08 = 0x2000;
-    func_02020608(data_02085a7c)->KnockBackOrNudgeLight(&v);
+    GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v);
     mUnk_cc.x = data_ov017_021338e4[i ^ 1];
     StartSoundId(0x1ae, &mUnk_5c);
     s32 r = func_ov017_021323c4();
@@ -457,7 +457,7 @@ BOOL ThunderJugem::func_ov017_02132118(s32 a) {
     r.mUnk_04 = mUnk_384.mUnk_08 << 12;
     r.mUnk_08 = data_ov017_02133910[a] << 11;
     r.mUnk_0c = mUnk_378.mUnk_08 << 11;
-    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &r, data_02085a7c)) {
+    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &r, gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;
@@ -773,7 +773,7 @@ BOOL ThunderJugem::func_ov017_021314dc() {
     } else if (s != -1) {
         func_ov017_02131cdc(1);
         if (mUnk_2cc == 0) {
-            func_ov010_0211f2ec(func_02020608(mUnk_581));
+            func_ov010_0211f2ec(GetObjectBySlot(mUnk_581));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
             SetCurrentFunc(&data_ov017_02133e60);
@@ -1159,7 +1159,7 @@ BOOL ThunderJugem::func_ov017_021306b4() {
         mUnk_120.func_ov000_020a4658();
     } else if (s != -1) {
         func_ov000_020a08c4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         u8 r = 0;
         if (mUnk_57c == 0) {
             if (mUnk_2bd != 0) {
@@ -1207,7 +1207,7 @@ BOOL ThunderJugem::func_ov017_0213040c() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        func_02020608(mUnk_582)->TryEnterInertAction(1);
+        GetObjectBySlot(mUnk_582)->TryEnterInertAction(1);
         mUnk_57c = 0;
         mUnk_4b8 = 1;
         mUnk_55a = 0;
@@ -1225,10 +1225,10 @@ BOOL ThunderJugem::func_ov017_0213040c() {
         func_02022134(26, v);
         func_02022134(27, v);
     } else if (s == -1) {
-        func_02020608(mUnk_581)->EnterDefaultAction();
+        GetObjectBySlot(mUnk_581)->EnterDefaultAction();
     } else {
-        func_ov000_0209c85c();
-        UnkStruct_021284e8 *p = func_02020608(mUnk_581);
+        AdvancePositionByAngle();
+        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_581);
         UnkStruct_02039208 *q = &p->mUnk_5c;
         UnkStruct_02039208 w(*q);
         w.y = mUnk_4d8.y;
@@ -1321,8 +1321,8 @@ void ThunderJugem::func_ov017_021301f8() {
     s32 y = mUnk_4f8 + 0x10000;
     for (; i < 11; i++) {
         s32 q = -y >> 12;
-        data_ov000_020cad40->func_ov000_020af30c(0x210, q, 0, 0);
-        data_ov000_020cad40->func_ov000_020af30c(0x360, q, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(0x210, q, 0, 0);
+        data_ov000_020cad40->WriteTileValueFromTable(0x360, q, 0, 0);
         y += 0x10000;
     }
 }
@@ -1339,7 +1339,7 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
-        func_02020608(data_ov000_020ca298)->mUnk_7b7 = 0;
+        GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
         mUnk_1d0.func_ov000_020ab010(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
         mUnk_558 = 0;
         mUnk_504 = mUnk_5c.y;
@@ -1354,7 +1354,7 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
         data_ov000_020cad08 |= 1;
     } else if (s != -1) {
         this->func_ov000_020a08a4();
-        this->func_ov000_0209c85c();
+        this->AdvancePositionByAngle();
         if (mUnk_558 == 0) {
             s32 t = mUnk_504 - 0x18000;
             if (mUnk_5c.y <= t) {
@@ -1429,7 +1429,7 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
                 func_02022134(3, v);
                 func_02022134(4, v);
                 func_02022134(5, v);
-                func_ov000_02099884(1);
+                RequestEndAndAdjustEntry(1);
             } else if (mUnk_562 == 0x51) {
                 AdvanceFogTable();
             } else if (mUnk_562 <= 0x50) {

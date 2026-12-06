@@ -59,7 +59,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     if (param_7 & 2) {
         n++;
     }
-    func_020202b0(n);
+    SetSlotCount(n);
     func_02020290(param_7);
     func_02020270(0, param_8);
     func_02020270(1, param_9);
@@ -86,7 +86,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     } else {
         data_02085abc |= 0x10;
     }
-    data_02085a7c = param_6;
+    gCurrentSlot = param_6;
     data_02085a20 = 1;
     data_02085a84 = param_2;
     func_020131fc(param_1, c);

@@ -191,7 +191,7 @@ BOOL Dossy::AdvanceNormalState() {
     }
     (this->*data_ov047_02148400[mUnk_708])();
     {
-        UnkStruct_02039208 v1 = func_02045bdc(&mUnk_6e8, &mUnk_6f8);
+        UnkStruct_02039208 v1 = ComputeVectorSum(&mUnk_6e8, &mUnk_6f8);
         mUnk_5c.x = v1.x;
         mUnk_5c.y = v1.y;
         mUnk_5c.z = v1.z;
@@ -206,7 +206,7 @@ BOOL Dossy::AdvanceNormalState() {
     for (j = 0; j < 2; j++) {
         mUnk_598[j].RefreshPointsFromOwner();
     }
-    func_ov000_0209adb0(2);
+    RequestEndIfOutOfBounds(2);
     return 1;
 }
 
@@ -222,7 +222,7 @@ void Dossy::func_ov047_021478a0() {
     }
     s32 i;
     for (i = 0; i < 2; i++) {
-        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_02020608(i);
+        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) GetObjectBySlot(i);
         if (v1 != 0) {
             v1->EnterDefaultAction();
         }
@@ -252,7 +252,7 @@ void Dossy::func_ov047_02147488() {
         StartSoundIdUnlessRunning(0xf1, &mUnk_5c);
         UnkStruct_02039208 v1(mUnk_5c);
         if (mUnk_718 < mUnk_6e8.y) {
-            v1.y = data_ov000_020cae0c[data_02085a7c] + 0x8000;
+            v1.y = data_ov000_020cae0c[gCurrentSlot] + 0x8000;
             mUnk_71c = func_02022890(mUnk_71c, data_ov047_0214829c[mUnk_70c], v1, 0, 0, 0, 0);
         }
     }
@@ -342,7 +342,7 @@ BOOL LoadDossyFiles(void) {
 
 void Dossy::func_ov047_021472f8() {
     UnkStruct_02039208 v1;
-    v1 = func_02045b90(&mUnk_6b8, &mUnk_5c);
+    v1 = ComputeVectorDifference(&mUnk_6b8, &mUnk_5c);
     s32 v2 = v1.y + MUL_FIXED12_ROUNDED(mScale.x, 0x8f3b);
     s32 v3;
     s32 v4;

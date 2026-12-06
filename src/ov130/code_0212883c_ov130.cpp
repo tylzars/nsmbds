@@ -381,7 +381,7 @@ s32 UnkStruct_02138af8::AdvanceOnExecute() {
             mUnk_340 = 12;
             break;
         case 12:
-            func_02024bec(data_ov130_02137de4, 0, 0x7fff);
+            RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0x7fff);
             mUnk_340 = 15;
             break;
         case 13: {
@@ -395,7 +395,7 @@ s32 UnkStruct_02138af8::AdvanceOnExecute() {
                 v13 = 1;
             }
             if (v13 == 0) {
-                func_02024bec(0x14d, 0, 0);
+                RequestObjectIfChangedWithValue(0x14d, 0, 0);
                 mUnk_340 = 15;
             }
             break;
@@ -460,11 +460,11 @@ s32 UnkStruct_02138af8::DrawObject() {
 }
 
 s32 UnkStruct_02138af8::Release() {
-    if (data_0203d2b0 == 0x14d) {
+    if (gRequestedObjectId == 0x14d) {
         if (mUnk_356 != 0) {
             func_020097ec();
         }
-    } else if (data_0203d2b0 == 0x14a) {
+    } else if (gRequestedObjectId == 0x14a) {
         ClearFourWordTable();
         func_02024f1c();
     }

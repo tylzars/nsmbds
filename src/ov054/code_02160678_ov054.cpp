@@ -50,7 +50,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
         return;
     }
     UnkStruct_020391e8 v1;
-    v1 = func_02045fb8(&v2->mUnk_00, &b->mUnk_00.mUnk_04);
+    v1 = ComputePairDifference(&v2->mUnk_00, &b->mUnk_00.mUnk_04);
     {
         UnkStruct_02039208 v3(*a);
         v3.x += 0x800;
@@ -79,7 +79,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
         v12.mUnk_08 <<= 4;
         u32 v13;
         {
-            UnkStruct_020391e8 v14 = b->mUnk_00.func_02045ff4(&v12.mUnk_04);
+            UnkStruct_020391e8 v14 = b->mUnk_00.ComputeSum(&v12.mUnk_04);
             v13 = (u16) (s16) (v7 >> 8);
             v38 = v14.mUnk_04 >> 6;
             v39 = v14.mUnk_08 >> 6;
@@ -90,7 +90,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
             reg_G3_VTX_16 = 0;
         }
         {
-            UnkStruct_020391e8 v16 = func_02045fb8(&b->mUnk_00, &v12.mUnk_04);
+            UnkStruct_020391e8 v16 = ComputePairDifference(&b->mUnk_00, &v12.mUnk_04);
             v38 = v16.mUnk_04 >> 6;
             v39 = v16.mUnk_08 >> 6;
             u32 v17 = (u16) v38 | ((u16) v39 << 16);
@@ -102,7 +102,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
     b = v2 + 1;
     v2 += 2;
     for (; v2 < c; v2++) {
-        v1 = func_02045fb8(&v2->mUnk_00, &b->mUnk_00.mUnk_04);
+        v1 = ComputePairDifference(&v2->mUnk_00, &b->mUnk_00.mUnk_04);
         s32 v19 = b->mUnk_0c - v5;
         u16 v20 = FX_Atan2Idx(v1.mUnk_08, v1.mUnk_04);
         s32 v21 = (u16) (s16) (v8 + (s16) ((((s16) ((s16) v20 - v8)) >> 1) + 0x4000)) >> 4;
@@ -116,7 +116,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
         u32 v24;
         u32 v25;
         {
-            UnkStruct_020391e8 v26 = b->mUnk_00.func_02045ff4(&v22.mUnk_04);
+            UnkStruct_020391e8 v26 = b->mUnk_00.ComputeSum(&v22.mUnk_04);
             v25 = (u16) (s16) (v19 >> 8);
             v40 = v26.mUnk_04 >> 6;
             v41 = v26.mUnk_08 >> 6;
@@ -124,7 +124,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
             reg_G3_VTX_XY = (u16) v40 | ((u16) v41 << 16);
         }
         {
-            UnkStruct_020391e8 v27 = func_02045fb8(&b->mUnk_00, &v22.mUnk_04);
+            UnkStruct_020391e8 v27 = ComputePairDifference(&b->mUnk_00, &v22.mUnk_04);
             v38 = v27.mUnk_04 >> 6;
             v39 = v27.mUnk_08 >> 6;
             reg_G3_TEXCOORD = v10 | v25;
@@ -159,7 +159,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
         v31.mUnk_08 <<= 4;
         u32 v32;
         {
-            UnkStruct_020391e8 v33 = b->mUnk_00.func_02045ff4(&v31.mUnk_04);
+            UnkStruct_020391e8 v33 = b->mUnk_00.ComputeSum(&v31.mUnk_04);
             v32 = (u16) (s16) (v37 >> 8);
             v38 = v33.mUnk_04 >> 6;
             v39 = v33.mUnk_08 >> 6;
@@ -168,7 +168,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
             reg_G3_VTX_XY = v34;
         }
         {
-            UnkStruct_020391e8 v35 = func_02045fb8(&b->mUnk_00, &v31.mUnk_04);
+            UnkStruct_020391e8 v35 = ComputePairDifference(&b->mUnk_00, &v31.mUnk_04);
             v38 = v35.mUnk_04 >> 6;
             v39 = v35.mUnk_08 >> 6;
             u32 v36 = (u16) v38 | ((u16) v39 << 16);
@@ -201,10 +201,10 @@ UnkStruct_020391e8 *UnkStruct_02161f04::func_ov054_021617fc(s32 a) {
     do {
         *v3++ = *v2++;
     } while (v3 < v4);
-    UnkStruct_020391e8 v5 = func_02045fb8(v2, &v2[-1].mUnk_04);
+    UnkStruct_020391e8 v5 = ComputePairDifference(v2, &v2[-1].mUnk_04);
     v5.mUnk_04 = v5.mUnk_04 << 1;
     v5.mUnk_08 = v5.mUnk_08 << 1;
-    UnkStruct_020391e8 v6 = v5.func_02045ff4(&v2[-1].mUnk_04);
+    UnkStruct_020391e8 v6 = v5.ComputeSum(&v2[-1].mUnk_04);
     v3->mUnk_04 = v6.mUnk_04;
     v3->mUnk_08 = v6.mUnk_08;
     return v3 + 1;
@@ -246,10 +246,10 @@ UnkStruct_020391e8 *UnkStruct_02160bd4::func_ov054_02161664(s32 a) {
     do {
         *v3++ = *v2++;
     } while (v3 < v4);
-    UnkStruct_020391e8 v5 = func_02045fb8(v2, &v2[-1].mUnk_04);
+    UnkStruct_020391e8 v5 = ComputePairDifference(v2, &v2[-1].mUnk_04);
     v5.mUnk_04 = v5.mUnk_04 << 1;
     v5.mUnk_08 = v5.mUnk_08 << 1;
-    UnkStruct_020391e8 v6 = v5.func_02045ff4(&v2[-1].mUnk_04);
+    UnkStruct_020391e8 v6 = v5.ComputeSum(&v2[-1].mUnk_04);
     v3->mUnk_04 = v6.mUnk_04;
     v3->mUnk_08 = v6.mUnk_08;
     return v3 + 1;
@@ -270,7 +270,7 @@ void UnkStruct_02160bd4::FlushAndDraw(UnkStruct_02039208 *a, s32 b) {
 }
 
 s32 UnkStruct_02161f04::func_ov054_02161540(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
-    UnkStruct_020391e8 v1 = func_02045fb8(b, &a->mUnk_04);
+    UnkStruct_020391e8 v1 = ComputePairDifference(b, &a->mUnk_04);
     v1.mUnk_04 += 0x80;
     v1.mUnk_04 >>= 8;
     v1.mUnk_08 += 0x80;
@@ -317,7 +317,7 @@ UnkStruct_02185938 *UnkStruct_02161f04::func_ov054_021612c8(UnkStruct_020391e8 *
         v5 = mUnk_20;
         v7 = mUnk_8c;
         for (v9 = v5 + 1; v9 < v4; v5++, v9++) {
-            v8 += v5->func_02045ddc(&v9->mUnk_04);
+            v8 += v5->ComputeDistanceTo(&v9->mUnk_04);
             *v7++ = v8;
         }
         v5 = mUnk_20;
@@ -474,7 +474,7 @@ UnkStruct_0200314c *UnkStruct_02160bd4::func_ov054_02160d10(UnkStruct_020391e8 *
         v3 = mUnk_1c;
         v5 = mUnk_88;
         for (v7 = v3 + 1; v7 < v2; v3++, v7++) {
-            v6 += v3->func_02045ddc(&v7->mUnk_04);
+            v6 += v3->ComputeDistanceTo(&v7->mUnk_04);
             *v5++ = v6;
         }
         v3 = mUnk_1c;
@@ -532,7 +532,7 @@ BOOL UnkStruct_02160bd4::TryLocateTexById(u32 a) {
 }
 
 s32 UnkStruct_02160bd4::func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c) {
-    UnkStruct_020391e8 v1 = func_02045fb8(b, &a->mUnk_04);
+    UnkStruct_020391e8 v1 = ComputePairDifference(b, &a->mUnk_04);
     c->mUnk_04 = v1.mUnk_04;
     c->mUnk_08 = v1.mUnk_08;
     v1.mUnk_04 += 0x80;
@@ -584,7 +584,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
         v9.mUnk_04 *= v4;
         v9.mUnk_08 *= v4;
         {
-            UnkStruct_020391e8 v10 = b->mUnk_00.func_02045ff4(&v9.mUnk_04);
+            UnkStruct_020391e8 v10 = b->mUnk_00.ComputeSum(&v9.mUnk_04);
             v28 = v10.mUnk_08 >> 6;
             v29 = v10.mUnk_04 >> 6;
             u32 v11 = (u16) v29 | ((u16) v28 << 16);
@@ -593,7 +593,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
             reg_G3_VTX_16 = 0;
         }
         {
-            UnkStruct_020391e8 v12 = func_02045fb8(&b->mUnk_00, &v9.mUnk_04);
+            UnkStruct_020391e8 v12 = ComputePairDifference(&b->mUnk_00, &v9.mUnk_04);
             u16 v27 = (s16) (v5 >> 8);
             v28 = v12.mUnk_08 >> 6;
             v29 = v12.mUnk_04 >> 6;
@@ -612,7 +612,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
             v16.mUnk_04 *= v4;
             v16.mUnk_08 *= v4;
             {
-                UnkStruct_020391e8 v17 = b->mUnk_00.func_02045ff4(&v16.mUnk_04);
+                UnkStruct_020391e8 v17 = b->mUnk_00.ComputeSum(&v16.mUnk_04);
                 v28 = v17.mUnk_08 >> 6;
                 v29 = v17.mUnk_04 >> 6;
                 u32 v18 = (u16) v29 | ((u16) v28 << 16);
@@ -620,7 +620,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
                 reg_G3_VTX_XY = v18;
             }
             {
-                UnkStruct_020391e8 v19 = func_02045fb8(&b->mUnk_00, &v16.mUnk_04);
+                UnkStruct_020391e8 v19 = ComputePairDifference(&b->mUnk_00, &v16.mUnk_04);
                 v28 = v19.mUnk_08 >> 6;
                 v29 = v19.mUnk_04 >> 6;
                 u32 v20 = (u16) v29 | ((u16) v28 << 16);
@@ -637,7 +637,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
         v22.mUnk_04 *= v4;
         v22.mUnk_08 *= v4;
         {
-            UnkStruct_020391e8 v23 = b->mUnk_00.func_02045ff4(&v22.mUnk_04);
+            UnkStruct_020391e8 v23 = b->mUnk_00.ComputeSum(&v22.mUnk_04);
             v28 = v23.mUnk_08 >> 6;
             v29 = v23.mUnk_04 >> 6;
             u32 v24 = (u16) v29 | ((u16) v28 << 16);
@@ -645,7 +645,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
             reg_G3_VTX_XY = v24;
         }
         {
-            UnkStruct_020391e8 v25 = func_02045fb8(&b->mUnk_00, &v22.mUnk_04);
+            UnkStruct_020391e8 v25 = ComputePairDifference(&b->mUnk_00, &v22.mUnk_04);
             v28 = v25.mUnk_08 >> 6;
             v29 = v25.mUnk_04 >> 6;
             u32 v26 = (u16) v29 | ((u16) v28 << 16);

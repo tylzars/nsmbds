@@ -97,7 +97,7 @@ void UnkStruct_020d0eac::InitChainsAndTarget() {
         if (v == 3) {
             gChainCount = 15;
         } else {
-            gChainCount = (func_0200e6a4() * 3 >> 12) + 3;
+            gChainCount = (AdvanceRandomAndSetCallerShifted() * 3 >> 12) + 3;
         }
     }
     if ((u32) mUnk_64 < 10) {
@@ -116,7 +116,7 @@ void UnkStruct_020d0eac::InitChainsAndTarget() {
             i++, p++;
         } while (i < (a = gChainCount));
     }
-    b = func_0200e6a4();
+    b = AdvanceRandomAndSetCallerShifted();
     a = (s32) b * a >> 12;
     mTargetChain = &mChains[a];
     mTargetChain->mIsSilent = 0;
@@ -191,7 +191,7 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
                 UnkStruct_020d0f3c *e = &mChains[i];
                 UnkStruct_020391e8 *u = (UnkStruct_020391e8 *) &e->mSegmentPos[0];
                 q = *u;
-                e->StartReactionOrHeadBlink(q.func_02045ddc(&p.mUnk_04));
+                e->StartReactionOrHeadBlink(q.ComputeDistanceTo(&p.mUnk_04));
             }
 
             func_ov130_021232bc(9);
@@ -341,7 +341,7 @@ void UnkStruct_020d0f3c::InitForMoveKind(s32 a, s32 b) {
     mIsSilent = 1;
     mIndex = a;
     mReactionCount = 0;
-    mWaveAngle = func_0200e6f4() & 0xfff0;
+    mWaveAngle = AdvanceRandomAndSetCaller() & 0xfff0;
     mWaveAnglePerCall = 1536;
     mIsReacting = 0;
     mUnk_a8 = 0;
@@ -395,15 +395,15 @@ void UnkStruct_020d0f3c::InitAtAlternatingSide(s32 a) {
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
         UnkStruct_020391e8 u(0, (16 + i * 2) << 12);
-        u.func_02045c28((s16) (mSegmentAngle[j] + 8192));
+        u.Rotate((s16) (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], mSegmentPos[j].func_02045ff4(&u.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&u.mUnk_04));
     }
     RefreshSegmentsFromAnchor();
     UnkStruct_020391e8 c(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
-    c.func_02045c28(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], mSegmentPos[1].func_02045ff4(&c.mUnk_04));
+    c.Rotate(mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&c.mUnk_04));
     mHandlerFunc = data_ov128_020ff21c;
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -422,14 +422,14 @@ void UnkStruct_020d0f3c::InitRowWithRandomTargetAngle(s32 a) {
     UnkStruct_020391e8 t(0, 0);
     t.mUnk_08 =
         (s32) (((s64) ((40 - m) << 12) * v4 + 0x800) >> 12) + (s32) (((s64) ((m + 152) << 12) * v0 + 0x800) >> 12);
-    if (func_0200e6f4() & 0x8000000) {
+    if (AdvanceRandomAndSetCaller() & 0x8000000) {
         mTargetAngle = -16384;
         t.mUnk_04 = 524288;
-        t.mUnk_04 += func_0200e6a4() << 7;
+        t.mUnk_04 += AdvanceRandomAndSetCallerShifted() << 7;
     } else {
         mTargetAngle = 16384;
         t.mUnk_04 = 524288;
-        t.mUnk_04 -= func_0200e6a4() << 7;
+        t.mUnk_04 -= AdvanceRandomAndSetCallerShifted() << 7;
     }
     for (s32 i = 0; i < 5; i++) {
         mSegmentPos[i].mUnk_04 = t.mUnk_04;
@@ -464,9 +464,9 @@ void UnkStruct_020d0f3c::InitRandomPositions(s32 a) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mUnk_04 = func_0200e6a4() << 8;
-        mSegmentPos[i].mUnk_08 = func_0200e6a4() * 192;
-        mSegmentAngle[i] = func_0200e6f4() >> 16;
+        mSegmentPos[i].mUnk_04 = AdvanceRandomAndSetCallerShifted() << 8;
+        mSegmentPos[i].mUnk_08 = AdvanceRandomAndSetCallerShifted() * 192;
+        mSegmentAngle[i] = AdvanceRandomAndSetCaller() >> 16;
     }
     mTargetAngle = (mSegmentAngle[0] + mSegmentAngle[1]) >> 1;
     ClampAnchorPosAndGetEdges();
@@ -507,9 +507,9 @@ void UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint() {
         if (mTimer >= 0) {
             return;
         }
-        mTimer = (func_0200e6a4() * 30 >> 12) + 60;
-        s32 a = func_0200e6a4() << 8;
-        s32 b = func_0200e6a4() * 192;
+        mTimer = (AdvanceRandomAndSetCallerShifted() * 30 >> 12) + 60;
+        s32 a = AdvanceRandomAndSetCallerShifted() << 8;
+        s32 b = AdvanceRandomAndSetCallerShifted() * 192;
         s16 e = func_02043b6c(a - mSegmentPos[1].mUnk_04, -(b - mSegmentPos[1].mUnk_08)) - mSegmentAngle[0];
         if (e > 8192) {
             e = 8192;
@@ -578,9 +578,9 @@ void UnkStruct_020d0f3c::WrapRowAtEdges() {
 void UnkStruct_020d0f3c::RefreshSegmentsFromAnchor() {
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 a = func_02045fb8(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
-        if (a.func_02045cd0()) {
-            a.func_02045f14((16 + i * 2) << 12);
+        UnkStruct_020391e8 a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        if (a.TryNormalize()) {
+            a.MultiplyInPlace((16 + i * 2) << 12);
             s16 y = -func_02043b6c(a.mUnk_04, a.mUnk_08);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
@@ -593,24 +593,23 @@ void UnkStruct_020d0f3c::RefreshSegmentsFromAnchor() {
                 y = e + 8192;
             }
             mSegmentAngle[i] = y;
-            a.func_02045c28(x - (y - mSegmentAngle[i]));
+            a.Rotate(x - (y - mSegmentAngle[i]));
         }
         func_ov128_020d2ea4_inline(&mSegmentPos[i],
-                                   ((UnkStruct_020391e8 *) &mSegmentPos[0] + j)->func_02045ff4(&a.mUnk_04));
+                                   ((UnkStruct_020391e8 *) &mSegmentPos[0] + j)->ComputeSum(&a.mUnk_04));
     }
     UnkStruct_020391e8 c(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
-    c.func_02045c28(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0],
-                               ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->func_02045ff4(&c.mUnk_04));
+    c.Rotate(mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&c.mUnk_04));
 }
 
 void UnkStruct_020d0f3c::RefreshSegmentsFromTail() {
     for (s32 i = 4; i >= 1; i--) {
         s32 j = i - 1;
-        UnkStruct_020391e8 a = func_02045fb8(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
-        if (a.func_02045cd0()) {
-            a.func_02045f14(mSegmentLength[i] + i * 8192);
+        UnkStruct_020391e8 a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        if (a.TryNormalize()) {
+            a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
             s16 y = -func_02043b6c(a.mUnk_04, a.mUnk_08);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
@@ -622,14 +621,13 @@ void UnkStruct_020d0f3c::RefreshSegmentsFromTail() {
                 x = d + 8192;
                 y = e + 8192;
             }
-            a.func_02045c28(x - (y - mSegmentAngle[i]));
+            a.Rotate(x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[j], func_02045fb8(&mSegmentPos[i], &a.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &a.mUnk_04));
     }
     UnkStruct_020391e8 c(0, -65536);
-    c.func_02045c28(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0],
-                               ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->func_02045ff4(&c.mUnk_04));
+    c.Rotate(mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&c.mUnk_04));
 }
 
 void UnkStruct_020d0f3c::UpdateSegmentAngles() {
@@ -640,9 +638,9 @@ void UnkStruct_020d0f3c::UpdateSegmentAngles() {
     func_02043604(&mSegmentAngle[1], mTargetAngle, 8, 256);
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 a = func_02045fb8(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
-        if (a.func_02045cd0()) {
-            a.func_02045f14(mSegmentLength[i] + i * 8192);
+        UnkStruct_020391e8 a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        if (a.TryNormalize()) {
+            a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
             s16 y = -func_02043b6c(a.mUnk_04, a.mUnk_08);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
@@ -657,18 +655,16 @@ void UnkStruct_020d0f3c::UpdateSegmentAngles() {
             func_02043604(&mSegmentAngle[i], y, 2, 256);
             b = mSegmentAngle[i];
             b = (s16) b;
-            a.func_02045c28(x - (y - b));
+            a.Rotate(x - (y - b));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i],
-                                   ((UnkStruct_020391e8 *) &mSegmentPos[j])->func_02045ff4(&a.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], ((UnkStruct_020391e8 *) &mSegmentPos[j])->ComputeSum(&a.mUnk_04));
     }
 
     s16 v = mTargetAngle - mSegmentAngle[1];
     UnkStruct_020391e8 c(0, -65536);
     func_02043604(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + v), 8, 256);
-    c.func_02045c28(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0],
-                               ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->func_02045ff4(&c.mUnk_04));
+    c.Rotate(mSegmentAngle[0]);
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&c.mUnk_04));
 }
 
 u8 UnkStruct_020d0f3c::ClampAnchorPosAndGetEdges() {
@@ -692,7 +688,7 @@ u8 UnkStruct_020d0f3c::ClampAnchorPosAndGetEdges() {
 
 s32 ComputeRandomMoveKind(void) {
     s32 kind = 3;
-    s32 roll = func_0200e6a4();
+    s32 roll = AdvanceRandomAndSetCallerShifted();
     if (roll < 1024) {
         kind = 0;
     } else if (roll < 2048) {
@@ -704,11 +700,11 @@ s32 ComputeRandomMoveKind(void) {
 }
 
 void RefreshSharedAppearanceIndices(s32 sharedCount) {
-    gSharedAppearanceBits = func_0200e6f4() & 15;
+    gSharedAppearanceBits = AdvanceRandomAndSetCaller() & 15;
     gSharedAppearanceCount = sharedCount;
     for (s32 i = 0; i < sharedCount; i++) {
         s32 chainCount = gChainCount;
-        s32 roll = func_0200e6a4();
+        s32 roll = AdvanceRandomAndSetCallerShifted();
         gSharedAppearanceIndices[i] = roll * chainCount >> 12;
         s32 j = 0;
         while (j < i) {
@@ -716,7 +712,7 @@ void RefreshSharedAppearanceIndices(s32 sharedCount) {
                 j++;
             } else {
                 chainCount = gChainCount;
-                roll = func_0200e6a4();
+                roll = AdvanceRandomAndSetCallerShifted();
                 gSharedAppearanceIndices[i] = roll * chainCount >> 12;
                 j = 0;
             }
@@ -732,13 +728,13 @@ u32 RefreshAppearance(s32 index, s32 mask) {
             break;
         }
     }
-    u32 value = (u16) (mask & func_0200e6f4());
+    u32 value = (u16) (mask & AdvanceRandomAndSetCaller());
     if (isShared != 0) {
         value = gSharedAppearanceBits | (u16) (value & 240);
     }
     for (s32 j = 0; j < index; j++) {
         if (value == gAppearanceByIndex[j]) {
-            value = (u16) (mask & func_0200e6f4());
+            value = (u16) (mask & AdvanceRandomAndSetCaller());
             if (isShared != 0) {
                 value = gSharedAppearanceBits | (u16) (value & 240);
             }
@@ -795,7 +791,7 @@ void UnkStruct_020d0f3c::StartReactionOrHeadBlink(s32 a) {
     mReactionCount++;
     if (mMoveHandlerFunc == data_ov128_020ff1e4 && mReactionCount < 3) {
         mIsReacting = 0;
-        mTimer = (func_0200e6f4() & 32) + 96;
+        mTimer = (AdvanceRandomAndSetCaller() & 32) + 96;
         if (mReactionCount == 1) {
             mResumeHandlerFunc = data_ov128_020ff1ec;
             mMoveHandlerFunc = mResumeHandlerFunc;
@@ -869,7 +865,7 @@ BOOL UnkStruct_020d0f3c::IsTouchable() {
 
 BOOL UnkStruct_020d0f3c::IsAnySegmentNearPoint(UnkStruct_020030d8 *a) {
     for (s32 i = 0; i < 5; i++) {
-        if (mSegmentPos[i].func_02045ddc(&a->mUnk_04) < 81920) {
+        if (mSegmentPos[i].ComputeDistanceTo(&a->mUnk_04) < 81920) {
             return TRUE;
         }
     }
@@ -884,7 +880,7 @@ void UnkStruct_020d0f3c::UpdateSpeedAndHandlerFunc() {
         }
         func_02043464(&mSpeed, mTargetSpeed, a);
         UnkStruct_020391e8 b(0, -mSpeed);
-        b.func_02045c28(mSegmentAngle[1]);
+        b.Rotate(mSegmentAngle[1]);
         mSegmentPos[1].mUnk_04 += b.mUnk_04;
         mSegmentPos[1].mUnk_08 += b.mUnk_08;
         if (mIsReacting != 0) {
@@ -946,9 +942,9 @@ void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume() {
     }
     UnkStruct_020391e8 a(0, -65536);
     func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
-    a.func_02045c28(mSegmentAngle[0]);
+    a.Rotate(mSegmentAngle[0]);
     {
-        UnkStruct_020391e8 b = mSegmentPos[1].func_02045ff4(&a.mUnk_04);
+        UnkStruct_020391e8 b = mSegmentPos[1].ComputeSum(&a.mUnk_04);
         mSegmentPos[0].mUnk_04 = b.mUnk_04;
         mSegmentPos[0].mUnk_08 = b.mUnk_08;
     }
@@ -993,9 +989,9 @@ void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink() {
     } else {
         UnkStruct_020391e8 a(0, -65536);
         func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
-        a.func_02045c28(mSegmentAngle[0]);
+        a.Rotate(mSegmentAngle[0]);
         {
-            UnkStruct_020391e8 b = mSegmentPos[1].func_02045ff4(&a.mUnk_04);
+            UnkStruct_020391e8 b = mSegmentPos[1].ComputeSum(&a.mUnk_04);
             mSegmentPos[0].mUnk_04 = b.mUnk_04;
             mSegmentPos[0].mUnk_08 = b.mUnk_08;
         }

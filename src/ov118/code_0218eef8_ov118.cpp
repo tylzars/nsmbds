@@ -61,7 +61,7 @@ void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
     if (b >= 2) {
         return;
     }
-    UnkStruct_021284e8 *v1 = func_02020608(b);
+    UnkStruct_021284e8 *v1 = GetObjectBySlot(b);
     if (v1 == 0) {
         return;
     }
@@ -318,7 +318,7 @@ s32 UnkStruct_02190048::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_02190048::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     func_ov118_0218f3b8();

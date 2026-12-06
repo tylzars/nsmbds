@@ -72,7 +72,7 @@ u8 data_0208884c[4];
 Unk02088850 *data_02088850;
 u32 data_02088858;
 u8 *data_02088854;
-u32 data_0208885c;
+u32 gRandomCallerAddress;
 void (*data_02088860)(void);
 void (*data_02088868)(u32 a, u32 b);
 

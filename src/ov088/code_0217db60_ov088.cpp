@@ -114,7 +114,7 @@ BOOL UnkStruct_02181f44::AdvanceNormalState() {
     AdvanceState();
     mUnk_3f4[0].RefreshPointsFromOwner();
     mUnk_3f4[1].RefreshPointsFromOwner();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

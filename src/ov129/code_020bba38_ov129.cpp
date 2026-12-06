@@ -207,18 +207,18 @@ void UnkStruct_020bbea0::StartFromFields(UnkStruct_020391e8 *startPos, s16 playe
     UnkStruct_020391e8 toTarget;
     if (remainingSigned >= 0) {
         UnkStruct_020391e8 tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
-        UnkStruct_020391e8 tallyToTarget = func_02045fb8(&tallyPos, &mPos.mUnk_04);
+        UnkStruct_020391e8 tallyToTarget = ComputePairDifference(&tallyPos, &mPos.mUnk_04);
         toTarget = tallyToTarget;
     } else {
         UnkStruct_020391e8 amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
-        UnkStruct_020391e8 amountToTarget = func_02045fb8(&amountPos, &mPos.mUnk_04);
+        UnkStruct_020391e8 amountToTarget = ComputePairDifference(&amountPos, &mPos.mUnk_04);
         toTarget = amountToTarget;
     }
     {
         UnkStruct_020391e8 direction = toTarget.func_02045e88(0x20000);
         mUnk_2c = direction;
     }
-    mSpeedPerCall = FX_Div(toTarget.func_02045e10(), 0x20000);
+    mSpeedPerCall = FX_Div(toTarget.ComputeLength(), 0x20000);
 }
 
 void UnkStruct_020bbea0::UpdateLiveItem() {

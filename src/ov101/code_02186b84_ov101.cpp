@@ -89,7 +89,7 @@ s32 ITekkyu::DrawObject() {
 BOOL ITekkyu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     mITekkyuNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

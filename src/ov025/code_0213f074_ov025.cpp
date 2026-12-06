@@ -202,7 +202,7 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
             mUnk_2bd = (v1 & 0x80000000) >> 31;
         } else {
             mUnk_1055 = 0;
-            mUnk_2bd = ((func_0200e6f4() & 0x7fff) << 1) >> 15;
+            mUnk_2bd = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
         }
         mUnk_dc.x = data_ov000_020c4ec4[mUnk_2bd] * 0x2400;
         mUnk_dc.y = 0x2400;
@@ -442,7 +442,7 @@ BOOL Gesso::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     func_ov025_0213fc84();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -625,10 +625,10 @@ void Gesso::func_v47() {
 
 BOOL Gesso::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
-    func_ov000_0209c85c();
+    AdvancePositionByAngle();
     func_ov025_0213fc84();
     func_ov000_0209c820(-0x300);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 

@@ -408,7 +408,7 @@ void UnkStruct_020e90c0::AdvanceStrokeDrawing() {
     if (mIsTouching != 0) {
         s32 deltaColumn = mTouchPosX - mPrevTouchPosX;
         s32 deltaRow = mTouchPosY - mPrevTouchPosY;
-        if (func_02046030(deltaColumn * deltaColumn + deltaRow * deltaRow) <= 3) {
+        if (ComputeSquareRoot(deltaColumn * deltaColumn + deltaRow * deltaRow) <= 3) {
             isShortSegment = 1;
         }
         if (isShortSegment == 0) {

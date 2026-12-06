@@ -66,7 +66,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218ee64() {
     if (v2 == 0) {
         return 0;
     }
-    UnkStruct_021284e8 *v3 = func_02020608(v1);
+    UnkStruct_021284e8 *v3 = GetObjectBySlot(v1);
     mSide = ((mUnk_5c.x - v3->mUnk_5c.x) & 0x80000000) >> 31;
     return 1;
 }
@@ -171,11 +171,11 @@ BOOL UnkStruct_0218f564::func_ov123_0218e8f4() {
         } else if (mStep == 5) {
             UnkStruct_02039208 v2(mTargetX - mUnk_5c.x, 0, 0);
             v2 = func_ov000_02098814(v2);
-            v2.func_02045abc(0x4000);
+            v2.MultiplyInPlace(0x4000);
             mUnk_cc.x = v2.x;
             mUnk_cc.y = 0;
             mUnk_cc.z = 0;
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             s32 v3 = mTargetX - mUnk_5c.x;
             if (v3 < 0) {
                 v3 = -v3;
@@ -191,11 +191,11 @@ BOOL UnkStruct_0218f564::func_ov123_0218e8f4() {
         } else if (mStep == 7) {
             UnkStruct_02039208 v4(mHomePos.x - mUnk_5c.x, 0, 0);
             v4 = func_ov000_02098814(v4);
-            v4.func_02045abc(0x4000);
+            v4.MultiplyInPlace(0x4000);
             mUnk_cc.x = v4.x;
             mUnk_cc.y = 0;
             mUnk_cc.z = 0;
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             s32 v5 = mHomePos.x - mUnk_5c.x;
             if (v5 < 0) {
                 v5 = -v5;
@@ -246,7 +246,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e690() {
     } else if (mCurrentFuncStep != -1) {
         if (mStep == 0) {
             func_ov000_020a08a4();
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             if (mUnk_cc.y < 0 && mUnk_5c.y <= mHomeY) {
                 mUnk_5c.y = mHomeY;
                 mUnk_420.func_ov000_020ab3b4();
@@ -299,7 +299,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e5c8() {
         if (func_ov123_0218ee64()) {
             mUnk_4d3 = 8;
             func_02006690();
-            func_02020608(data_02085a7c)->mUnk_780 |= 0x20000000;
+            GetObjectBySlot(gCurrentSlot)->mUnk_780 |= 0x20000000;
         }
         if (mWaitTimer != 0) {
             mWaitTimer--;

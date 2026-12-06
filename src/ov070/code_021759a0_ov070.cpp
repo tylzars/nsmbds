@@ -66,13 +66,13 @@ BOOL UnkStruct_0217749c::func_ov070_02175ad8(s32 a) {
         mUnk_3fc = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) func_020205ec();
+        UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) GetCurrentSlotObject();
         if (v2 == 0) {
-            func_ov000_02099884(0);
+            RequestEndAndAdjustEntry(0);
             return TRUE;
         }
         if (mUnk_2be != v2->mUnk_2be) {
-            func_ov000_02099884(0);
+            RequestEndAndAdjustEntry(0);
             return TRUE;
         }
         if (func_ov000_02098908(v2, mUnk_403) != 0) {

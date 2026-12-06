@@ -104,7 +104,7 @@ s32 BombMenbo::TryInitOnCreate() {
     mScale.z = 0xa3c;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    mUnk_5c.y = data_ov000_020cae0c[data_02085a7c];
+    mUnk_5c.y = data_ov000_020cae0c[gCurrentSlot];
     mUnk_120.func_ov000_020a47a0(this, &data_ov035_02143a1c, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_8c.x = 0;
@@ -159,15 +159,15 @@ s32 BombMenbo::DrawObject() {
 }
 
 BOOL BombMenbo::AdvanceNormalState() {
-    mUnk_5c.y = data_ov000_020cae0c[data_02085a7c];
+    mUnk_5c.y = data_ov000_020cae0c[gCurrentSlot];
     AdvanceCurrentFunc();
     s32 v = mUnk_4a4.y + 0x4000;
     mUnk_120.mUnk_14.mUnk_00 = mUnk_4a4.x;
     mUnk_120.mUnk_14.mUnk_04 = v;
     if ((mUnk_08 & 0x100) != 0) {
-        func_ov000_0209adb0(2);
+        RequestEndIfOutOfBounds(2);
     } else {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }
@@ -197,7 +197,7 @@ BOOL BombMenbo::func_ov035_02142944() {
         } else {
             s32 t = data_ov035_02143a00[mUnk_2bd];
             mUnk_cc.x = t + p->mUnk_cc.x;
-            mUnk_c4 = ((((func_0200e6f4() & 0x7fff) * 17) >> 15) << 4) + 0x100;
+            mUnk_c4 = ((((AdvanceRandomAndSetCaller() & 0x7fff) * 17) >> 15) << 4) + 0x100;
         }
         s32 v = mUnk_cc.x;
         if (v < 0) {
@@ -312,7 +312,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                     } else if (b <= 0) {
                         v = (a & 0x80000000) >> 31;
                     } else {
-                        v = (((func_0200e6f4() & 0x7fff) << 1) >> 15);
+                        v = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15);
                     }
                     if (mUnk_2bd == v) {
                         SetCurrentFunc(data_ov035_02143a80_inline());
@@ -376,7 +376,7 @@ void BombMenbo::ReactToStomp() {
     w.y = w.y + q->y;
     mUnk_120.func_ov000_020a4658();
     func_02022220(w);
-    func_0204d08c();
+    RequestEnd();
 }
 
 void BombMenbo::ReactToProjectile() {
@@ -389,7 +389,7 @@ void BombMenbo::ReactToProjectile() {
     func_ov000_0209ab90(1, q->x, q->y, mUnk_11e);
     StartSoundId(0x70, &w);
     func_02022220(w);
-    func_0204d08c();
+    RequestEnd();
 }
 
 void BombMenbo::ReactToEnemyContact() {
@@ -399,11 +399,11 @@ void BombMenbo::ReactToEnemyContact() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     func_02022220(w);
-    func_0204d08c();
+    RequestEnd();
 }
 
 void BombMenbo::ReactToPlayerAttack() {
-    UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
@@ -419,7 +419,7 @@ void BombMenbo::ReactToPlayerAttack() {
     StartSoundId(0x70, &w);
     func_ov000_0209d694();
     func_02022220(w);
-    func_0204d08c();
+    RequestEnd();
 }
 
 void BombMenbo::func_v47() {
@@ -427,7 +427,7 @@ void BombMenbo::func_v47() {
 }
 
 void BombMenbo::ReactToPowerThreeContact() {
-    func_02020608(mUnk_11e);
+    GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
@@ -437,11 +437,11 @@ void BombMenbo::ReactToPowerThreeContact() {
     func_020200d4(mUnk_11e, 10);
     StartSoundId(0x178, &w);
     func_02022220(w);
-    func_0204d08c();
+    RequestEnd();
 }
 
 void BombMenbo::ReactToBlueShellSlide() {
-    UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
@@ -457,7 +457,7 @@ void BombMenbo::ReactToBlueShellSlide() {
     StartSoundId(0x70, &w);
     func_ov000_0209d694();
     func_02022220(w);
-    func_0204d08c();
+    RequestEnd();
 }
 
 BOOL BombMenbo::IsOutsideView() {
@@ -467,7 +467,7 @@ BOOL BombMenbo::IsOutsideView() {
     v.mUnk_08 = mUnk_36c.mUnk_04 << 11;
     v.mUnk_0c = mUnk_36c.mUnk_08 << 11;
     mUnk_4b8 = 0;
-    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v, data_02085a7c) != 0) {
+    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v, gCurrentSlot) != 0) {
         mUnk_4b8 = 1;
     }
     return FALSE;

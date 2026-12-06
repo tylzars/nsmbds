@@ -62,7 +62,7 @@ s32 UnkStruct_02105e3c::DrawObject() {
     }
     DrawEntriesOnBoth(data_ov129_0211e988.mUnk_04, 240, 96, -1, 0);
     UnkStruct_02039208 lightVector(0, 0, -4088);
-    lightVector.func_02045808(-8192);
+    lightVector.RotateYZ(-8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     for (s32 i = 0; i < 4; i++) {

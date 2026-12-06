@@ -242,7 +242,7 @@ BOOL Battan::func_ov034_021444b0() {
     } else if (mCurrentFuncStep != -1) {
         func_ov034_021449c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         } else {
@@ -286,7 +286,7 @@ BOOL Battan::func_ov034_021443b8() {
     } else if (mCurrentFuncStep != -1) {
         func_ov034_021449c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -313,7 +313,7 @@ BOOL Battan::func_ov034_02144278() {
     } else if (mCurrentFuncStep != -1) {
         func_ov034_021449c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         } else {
@@ -347,7 +347,7 @@ BOOL Battan::func_ov034_021441b0() {
         mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_cc.y < 0) {
             mUnk_cc.y = 0;
             mUnk_bc = 0;
@@ -374,7 +374,7 @@ BOOL Battan::func_ov034_02144030() {
             func_ov034_021449c4();
         }
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -419,7 +419,7 @@ BOOL Battan::func_ov034_02143f0c() {
     } else if (mCurrentFuncStep != -1) {
         func_ov034_02144794();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -453,7 +453,7 @@ BOOL Battan::func_ov034_02143db0() {
             func_ov034_021449c4();
         }
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -487,7 +487,7 @@ BOOL Battan::func_ov034_02143d08() {
         *OFFSET_PTR(u8, this, 0x1c6) |= 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -506,7 +506,7 @@ BOOL Battan::func_ov034_02143c40() {
         mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_cc.y < 0) {
             mUnk_cc.y = 0;
             mUnk_bc = 0;
@@ -535,7 +535,7 @@ BOOL Battan::func_ov034_02143ad0() {
             func_ov034_02144794();
         }
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -574,7 +574,7 @@ BOOL Battan::func_ov034_021439a8() {
     } else if (mCurrentFuncStep != -1) {
         func_ov034_02144794();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -604,7 +604,7 @@ BOOL Battan::func_ov034_021438b4() {
         *OFFSET_PTR(u8, this, 0x1c6) |= 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mUnk_cc.y = 0;
         }
@@ -636,7 +636,7 @@ BOOL Battan::func_ov034_021437f4() {
             v1.z = 0;
             func_ov000_020a0b64(0x42, 3, &v1, 0, 0, 0);
         } else {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
         }
     }
     return TRUE;
@@ -828,7 +828,7 @@ s32 Battan::TryInitOnCreate() {
 
 BOOL Battan::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     mUnk_3c6[2] = 0;
     return TRUE;
 }

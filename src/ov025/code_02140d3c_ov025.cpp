@@ -56,7 +56,7 @@ BOOL UnkStruct_02140d3c::func_ov025_021410a4() {
     } else if (mCurrentFuncStep != -1) {
         mUnk_4a9 = mUnk_4a9 - 1;
         if (mUnk_4a9 == 0) {
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
             return TRUE;
         }
         if ((data_02088bd8 & 7) == 0) {
@@ -110,7 +110,7 @@ BOOL UnkStruct_02140d3c::AdvanceNormalState() {
             mUnk_11d = 0;
         }
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -143,7 +143,7 @@ s32 UnkStruct_02140d3c::Release() {
 
 void UnkStruct_02140d3c::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_3e4 = 1;
-    func_ov000_02099884(mUnk_3e4);
+    RequestEndAndAdjustEntry(mUnk_3e4);
 }
 
 s32 UnkStruct_02140d3c::ReactToHazard() {}

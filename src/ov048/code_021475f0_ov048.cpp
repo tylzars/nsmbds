@@ -101,7 +101,7 @@ BOOL BalanceA::func_ov048_021478e0(s32 a) {
         mUnk_bc = -0x300;
     } else if (v1 != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
     }
     return 1;
 }
@@ -129,7 +129,7 @@ BOOL BalanceA::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_48c.mAngle = mUnk_500;
     mUnk_48c.RefreshPointsFromOwner();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 

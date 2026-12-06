@@ -221,7 +221,7 @@ s32 UnkStruct_02184eec::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_02184eec::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     s32 v1 = func_ov090_02180b0c();

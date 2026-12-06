@@ -225,7 +225,7 @@ BOOL TogeMetBody::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
@@ -265,9 +265,9 @@ BOOL TogeMetBody::AdvanceDefeatedFlightState() {
         mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 + data_ov068_02178fd8[mUnk_2bd];
     }
     func_ov000_020a08a4();
-    func_ov000_0209c85c();
+    AdvancePositionByAngle();
     func_ov000_0209c820(-0x300);
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 
@@ -279,7 +279,7 @@ BOOL TogeMetBody::AdvanceSoundStartedFlightState() {
     }
     func_ov000_020a0a70();
     func_ov000_020a08a4();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 

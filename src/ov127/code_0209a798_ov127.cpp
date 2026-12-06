@@ -226,7 +226,7 @@ void Particle::AdvanceByKind() {
 
 void Particle::AdvanceWithDragAndGravity() {
     func_0204354c(&mTimer, 0, 1);
-    mVelocityOrStartPos.func_02045f14(0xff8);
+    mVelocityOrStartPos.MultiplyInPlace(0xff8);
     mVelocityOrStartPos.mUnk_04 += mGravityOrEndPos.mUnk_04;
     mVelocityOrStartPos.mUnk_08 += mGravityOrEndPos.mUnk_08;
     mPos.mUnk_04 += mVelocityOrStartPos.mUnk_04;
@@ -552,10 +552,10 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static UnkStruct_020030d8 gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = center.func_02045ff4(&c.mUnk_04);
-        a.func_02045c28(0x800);
-        c.func_02045c28(0x800);
-        UnkStruct_020030d8 velocity = b.func_02045ff4(&a.mUnk_04);
+        UnkStruct_020030d8 position = center.ComputeSum(&c.mUnk_04);
+        a.Rotate(0x800);
+        c.Rotate(0x800);
+        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mUnk_04);
         u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
@@ -919,10 +919,10 @@ void TouchButton::StartPulseWithBurst() {
     UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static UnkStruct_020030d8 gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = center.func_02045ff4(&c.mUnk_04);
-        a.func_02045c28(0x800);
-        c.func_02045c28(0x800);
-        UnkStruct_020030d8 velocity = b.func_02045ff4(&a.mUnk_04);
+        UnkStruct_020030d8 position = center.ComputeSum(&c.mUnk_04);
+        a.Rotate(0x800);
+        c.Rotate(0x800);
+        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mUnk_04);
         u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }

@@ -81,7 +81,7 @@ BOOL Bakudan::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_020a0a70();
     AdvanceVisualsAfterMove();
-    func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 
@@ -114,8 +114,8 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov035_02143484();
-        func_ov000_0209c85c();
-        s32 v = data_ov000_020cae0c[data_02085a7c];
+        AdvancePositionByAngle();
+        s32 v = data_ov000_020cae0c[gCurrentSlot];
         if (mUnk_5c.y <= v) {
             UnkStruct_02039208 b;
             if (mUnk_4cd == 0) {
@@ -172,7 +172,7 @@ void Bakudan::func_ov035_02143428() {
     a.z = p->z;
     a.z = 0x200000;
     func_02022220(*p);
-    func_ov000_02099884(1);
+    RequestEndAndAdjustEntry(1);
 }
 
 s32 Bakudan::TryInitOnCreate() {
@@ -185,7 +185,7 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.z = 0x1000;
     StartSoundId(0x96, &mUnk_5c);
     mUnk_1d0.func_ov000_020ab010(this, &data_ov035_02143a38, 0, 0, 0);
-    mUnk_4c4 = data_ov000_020cae0c[data_02085a7c];
+    mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
     mUnk_120.func_ov000_020a47a0(this, &data_ov035_02143a48, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_36c.mUnk_04 = 0x10;
@@ -200,8 +200,8 @@ s32 Bakudan::TryInitOnCreate() {
 
 BOOL Bakudan::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    func_ov000_0209adb0(0);
-    mUnk_4c4 = data_ov000_020cae0c[data_02085a7c];
+    RequestEndIfOutOfBounds(0);
+    mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
     return TRUE;
 }
 

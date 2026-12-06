@@ -1399,7 +1399,7 @@ void UnkStruct_020d5a10::RefreshCircleWindowEdges(s32 windowIndex) {
         v9 = 96 - v2;
         b = v2 * 2;
         if (v9 <= v3) {
-            v6 = (mCircleCenterX >> 12) - (v5 = func_02046030((s64) ((b - (v4 = v3 - 96 + v2)) * v4)));
+            v6 = (mCircleCenterX >> 12) - (v5 = ComputeSquareRoot((s64) ((b - (v4 = v3 - 96 + v2)) * v4)));
             v7 = v5 + (mCircleCenterX >> 12);
             if (v6 < 0) {
                 v6 = 0;

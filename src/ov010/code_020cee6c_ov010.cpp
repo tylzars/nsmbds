@@ -178,7 +178,7 @@ void UnkStruct_020cee6c::func_ov010_020cf040(u32 a) {
     if (!func_ov010_020cf040_inline()) {
         return;
     }
-    UnkStruct_021284e8 *p = func_02020608(a);
+    UnkStruct_021284e8 *p = GetObjectBySlot(a);
     u8 r = (((u32) (p->mUnk_5c.x - mUnk_5c.x)) & 0x80000000) >> 31;
     UnkStruct_020391e8 v;
     v.mUnk_04 = data_ov000_020c4ec4[r] * 0xc00;
@@ -207,7 +207,7 @@ void UnkStruct_020cee6c::func_ov010_020cefd0() {
 }
 
 void UnkStruct_020cee6c::func_ov010_020cef38(u32 a) {
-    UnkStruct_021284e8 *p = func_02020608(a);
+    UnkStruct_021284e8 *p = GetObjectBySlot(a);
     s32 v = p->mUnk_6bc->mUnk_20 + 0x480;
     if (func_ov011_0212bb90(p)) {
         v = MUL_FIXED12_ROUNDED(v, 0xd80);

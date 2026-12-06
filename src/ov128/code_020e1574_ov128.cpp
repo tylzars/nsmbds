@@ -575,7 +575,7 @@ void UnkStruct_020e1544::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         mUnk_2520B[shotIndex].mGrabOffsetY = v2 << 12;
         v2 = 128 - (mUnk_2520B[shotIndex].mPosX >> 12);
         v1 = 32 - (mUnk_2520B[shotIndex].mPosY >> 12);
-        v1 = func_02046030(v2 * v2 + v1 * v1);
+        v1 = ComputeSquareRoot(v2 * v2 + v1 * v1);
         v2 = mUnk_2520B[shotIndex].mDragDistance;
         mUnk_2520B[shotIndex].mDragDistance = v1;
         if (v1 > v2) {
@@ -594,10 +594,10 @@ void UnkStruct_020e1544::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         dx = 128 - (mUnk_2520B[shotIndex].mPosX >> 12);
         dy = 32 - (mUnk_2520B[shotIndex].mPosY >> 12);
         z = dx * dx + dy * dy;
-        rootZ = func_02046030(z);
+        rootZ = ComputeSquareRoot(z);
         if (rootZ >= 16) {
             mUnk_2520B[shotIndex].mAimAngle = func_02043b6c(dy, dx);
-            mUnk_2520B[shotIndex].mSpeed = func_02046030(z) << 8;
+            mUnk_2520B[shotIndex].mSpeed = ComputeSquareRoot(z) << 8;
             mUnk_2520B[shotIndex].mSpeed += mUnk_2520B[shotIndex].mSpeed >> 3;
             mUnk_2520B[shotIndex].mSpeed += 6144;
             if (mUnk_2520B[shotIndex].mSpeed >= 37888) {

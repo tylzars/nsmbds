@@ -65,7 +65,7 @@ data_02085a6c kind:bss(size=0x2) addr:0x02085a6c
 data_02085a70 kind:bss addr:0x02085a70
 data_02085a74 kind:bss addr:0x02085a74
 data_02085a78 kind:bss addr:0x02085a78
-data_02085a7c kind:bss addr:0x02085a7c
+gCurrentSlot kind:bss addr:0x02085a7c
 data_02085a80 kind:bss addr:0x02085a80
 data_02085a84 kind:bss addr:0x02085a84
 data_02085a88 kind:bss addr:0x02085a88
@@ -198,7 +198,7 @@ data_0208884c kind:bss(size=0x4) addr:0x0208884c
 data_02088850 kind:bss(size=0x4) addr:0x02088850
 data_02088854 kind:bss(size=0x4) addr:0x02088854
 data_02088858 kind:bss(size=0x4) addr:0x02088858
-data_0208885c kind:bss(size=0x4) addr:0x0208885c
+gRandomCallerAddress kind:bss(size=0x4) addr:0x0208885c
 data_02088860 kind:bss(size=0x4) addr:0x02088860
 data_02088864 kind:bss(size=0x4) addr:0x02088864
 data_02088868 kind:bss(size=0x4) addr:0x02088868
@@ -212,7 +212,7 @@ data_020888b0 kind:bss(size=0x20) addr:0x020888b0
 data_020888e0 kind:bss(size=0x3e) addr:0x020888e0
 data_02088920 kind:bss(size=0x68) addr:0x02088920
 data_02088988 kind:bss(size=0xc0) addr:0x02088988
-data_02088a48 kind:bss(size=0x1) addr:0x02088a48
+gRandomAdvanceCount kind:bss(size=0x1) addr:0x02088a48
 data_02088a4c kind:bss(size=0x1) addr:0x02088a4c
 data_02088a50 kind:bss(size=0x1) addr:0x02088a50
 data_02088a54 kind:bss addr:0x02088a54
@@ -220,7 +220,7 @@ data_02088a58 kind:bss addr:0x02088a58
 data_02088a5c kind:bss addr:0x02088a5c
 gReservedMask kind:bss addr:0x02088a60
 data_02088a64 kind:bss addr:0x02088a64
-data_02088a68 kind:bss addr:0x02088a68
+gByteExchangeRandomState kind:bss addr:0x02088a68
 @3074 kind:bss addr:0x02088a6c local
 @3075 kind:bss addr:0x02088a78 local
 gParticipantMasks kind:bss addr:0x02088a84
@@ -300,13 +300,13 @@ data_0208aebc kind:bss addr:0x0208aebc
 data_0208af3c kind:bss addr:0x0208af3c
 data_0208af44 kind:bss addr:0x0208af44
 data_0208af84 kind:bss(size=0x100) addr:0x0208af84
-data_0208b084 kind:bss(size=0x1) addr:0x0208b084
+gEntryId kind:bss(size=0x1) addr:0x0208b084
 data_0208b088 kind:bss addr:0x0208b088
 data_0208b08c kind:bss addr:0x0208b08c
 data_0208b090 kind:bss addr:0x0208b090
 data_0208b094 kind:bss addr:0x0208b094
 data_0208b098 kind:bss addr:0x0208b098
-data_0208b09c kind:bss addr:0x0208b09c
+gFlatItemIndex kind:bss addr:0x0208b09c
 data_0208b0a0 kind:bss addr:0x0208b0a0
 @3358 kind:bss addr:0x0208b0a8 local
 data_0208b0b4 kind:bss addr:0x0208b0b4
@@ -328,11 +328,11 @@ data_0208b338 kind:bss addr:0x0208b338
 data_0208b33c kind:bss addr:0x0208b33c
 data_0208b340 kind:bss addr:0x0208b340
 data_0208b344 kind:bss addr:0x0208b344
-data_0208b348 kind:bss addr:0x0208b348
+gSlotCount kind:bss addr:0x0208b348
 data_0208b34c kind:bss addr:0x0208b34c
 data_0208b350 kind:bss addr:0x0208b350
 data_0208b354 kind:bss addr:0x0208b354
-data_0208b35c kind:bss addr:0x0208b35c
+gObjectBySlot kind:bss addr:0x0208b35c
 data_0208b364 kind:bss addr:0x0208b364
 data_0208b36c kind:bss addr:0x0208b36c
 data_0208b374 kind:bss addr:0x0208b374
@@ -416,7 +416,7 @@ data_0208b608 kind:bss addr:0x0208b608
 data_0208b60c kind:bss addr:0x0208b60c
 data_0208b610 kind:bss(size=0x4) addr:0x0208b610
 data_0208b614 kind:bss addr:0x0208b614
-data_0208b618 kind:bss addr:0x0208b618
+gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c
 data_0208b620 kind:bss addr:0x0208b620
 @3351 kind:bss addr:0x0208b628 local

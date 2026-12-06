@@ -97,7 +97,7 @@ void Koopafire::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
     func_02022220(burstPos);
     StartSoundId(0x70, &mUnk_5c);
-    func_ov000_02099884(1);
+    RequestEndAndAdjustEntry(1);
 }
 
 BOOL Koopafire::AdvanceCurrentFunc(s32 handlerArg) {
@@ -154,7 +154,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
             UnkStruct_02039208 burstPos;
             func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
             func_02022220(burstPos);
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
             return 1;
         }
     }
@@ -191,7 +191,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
             UnkStruct_02039208 burstPos;
             func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
             func_02022220(burstPos);
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
             return 1;
         }
     }
@@ -234,7 +234,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             mAimFrames = mAimFrames + 1;
             mAimFrames = mAimFrames & 0x1f;
             if (mAimFrames == 0) {
-                UnkStruct_021284e8 *player = func_020205ec();
+                UnkStruct_021284e8 *player = GetCurrentSlotObject();
                 UnkStruct_020391e8 aimPoint;
                 aimPoint.mUnk_04 = player->mUnk_5c.x;
                 aimPoint.mUnk_08 = player->mUnk_5c.y;
@@ -250,14 +250,14 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
                 mUnk_cc.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             mNsbtaAnmObj.func_02018c54();
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 UnkStruct_02039208 burstPos;
                 func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
                 func_02022220(burstPos);
-                func_ov000_02099884(1);
+                RequestEndAndAdjustEntry(1);
                 return 1;
             }
         }
@@ -298,7 +298,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 mUnk_cc.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             mNsbtaAnmObj.func_02018c54();
             mTimer = mTimer - 1;
             if (mTimer < 0xf0) {
@@ -308,7 +308,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             mAimFrames = mAimFrames + 1;
             mAimFrames = mAimFrames & 0x1f;
             if (mAimFrames == 0) {
-                UnkStruct_021284e8 *player = func_020205ec();
+                UnkStruct_021284e8 *player = GetCurrentSlotObject();
                 UnkStruct_020391e8 aimPoint;
                 aimPoint.mUnk_04 = player->mUnk_5c.x;
                 aimPoint.mUnk_08 = player->mUnk_5c.y;
@@ -324,14 +324,14 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 mUnk_cc.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
             mNsbtaAnmObj.func_02018c54();
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 UnkStruct_02039208 burstPos;
                 func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
                 func_02022220(burstPos);
-                func_ov000_02099884(1);
+                RequestEndAndAdjustEntry(1);
                 return 1;
             }
         }
@@ -407,7 +407,7 @@ void Koopafire::ClearModelAngle() {
 }
 
 void Koopafire::InitAimPosFromPlayerOffset() {
-    UnkStruct_021284e8 *player = func_020205ec();
+    UnkStruct_021284e8 *player = GetCurrentSlotObject();
     UnkStruct_020391e8 aimPoint;
     aimPoint.mUnk_04 = player->mUnk_5c.x;
     aimPoint.mUnk_08 = player->mUnk_5c.y;
@@ -447,18 +447,18 @@ BOOL Koopafire::AdvanceNormalState() {
             func_ov013_02138dec_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
             func_02022220(burstPos);
         }
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
         return 1;
     }
     if (IsOffscreenLeftTopBottom() == 0) {
         return 1;
     }
-    func_ov000_02099884(1);
+    RequestEndAndAdjustEntry(1);
     return 1;
 }
 
 BOOL Koopafire::IsOffscreenLeftTopBottom() {
-    s32 slotIndex = data_02085a7c;
+    s32 slotIndex = gCurrentSlot;
     if (mUnk_5c.x + 0x14000 < data_ov000_020cae1c[slotIndex] - 0x20000) {
         return 1;
     }

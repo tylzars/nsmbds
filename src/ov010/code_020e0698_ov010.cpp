@@ -350,7 +350,7 @@ void UnkStruct_02126428::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
         return;
     }
     mUnk_2bd = func_ov000_020a0444(other);
-    if (func_020202a0() == 1) {
+    if (GetSlotCount() == 1) {
         mUnk_3d2 = 2;
     }
     if (mUsesSecondDrawSet == 1) {
@@ -386,7 +386,7 @@ void UnkStruct_02126428::NudgeUpLight() {
 
 void UnkStruct_02126428::AdvanceStepsToLanding() {
     if (mStep == 0) {
-        if (mUnk_5c.y - 0x10000 <= -data_ov000_020cad94[func_02020608(data_02085a7c)->mUnk_11e]) {
+        if (mUnk_5c.y - 0x10000 <= -data_ov000_020cad94[GetObjectBySlot(gCurrentSlot)->mUnk_11e]) {
             mStep = 1;
         }
     } else if (mStep == 1) {
@@ -524,7 +524,7 @@ BOOL UnkStruct_02126428::AdvanceDefeatedFlightState() {
     func_ov000_020a0a70();
     func_ov000_0209c820(-0x300);
     AdvanceDrawIndex();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }
 
@@ -547,7 +547,7 @@ BOOL UnkStruct_02126428::AdvanceDefaultMove() {
     } else if (mCurrentFuncStep != -1) {
         if (mSkipMove == 0) {
             func_ov000_020a08a4();
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
         }
         mUnk_9c.mUnk_04 = 0;
         u32 contactBits = func_ov000_020991f8();
@@ -574,7 +574,7 @@ BOOL UnkStruct_02126428::AdvanceStopFlipSequence() {
     } else if (mCurrentFuncStep != -1) {
         if (mSkipMove == 0) {
             func_ov000_020a08a4();
-            func_ov000_0209c85c();
+            AdvancePositionByAngle();
         }
         if ((func_ov000_020991f8() & 1) != 0) {
             mUnk_3ec = 0;
@@ -604,7 +604,7 @@ BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer() {
             mEndTimer = mEndTimer - 1;
         } else {
             mUnk_120.func_ov000_020a4658();
-            func_ov000_02099884(1);
+            RequestEndAndAdjustEntry(1);
         }
         AdvanceDrawIndex();
     }
@@ -625,8 +625,8 @@ BOOL UnkStruct_02126428::AdvanceSpinFall() {
     } else if (mCurrentFuncStep != -1) {
         mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 + 0x800;
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
-        if (func_020202a0() == 1) {
+        AdvancePositionByAngle();
+        if (GetSlotCount() == 1) {
             AdvanceStepsToLanding();
         }
         AdvanceDrawIndex();
@@ -646,7 +646,7 @@ BOOL UnkStruct_02126428::AdvanceFallUntilGround() {
         mUnk_dc.z = 0;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 1) != 0) {
             SetCurrentFunc(func_ov010_0212633c_inline(), 0);
         }
@@ -670,7 +670,7 @@ BOOL UnkStruct_02126428::AdvanceFacingMove() {
         mUnk_cc.z = 0;
         mUnk_dc.y = -0x8000;
     } else if (mCurrentFuncStep != -1) {
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020a08a4();
         mFacingFrames = mFacingFrames + 1;
         u32 contactBits = func_ov000_020991f8();
@@ -723,7 +723,7 @@ BOOL UnkStruct_02126428::AdvanceReverseFlipSequence() {
         mSequenceIndex = 0;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
         TrySetVelocityY(0x3000);
         func_ov000_0209c820(-0x300);
@@ -753,7 +753,7 @@ BOOL UnkStruct_02126428::AdvanceToTarget(s32 funcArgument) {
             mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
         }
     } else if (mCurrentFuncStep != -1) {
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         u8 arrivedCount = 0;
         if (mDirection == 0) {
             if (mUnk_5c.y >= mTargetY) {
@@ -847,7 +847,7 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
         if (mIsSmall != 0) {
             SetCurrentFunc(func_ov010_02126304_inline(), 0);
         } else if ((initWord & 0xf) == 1) {
-            if (func_020202a0() == 1) {
+            if (GetSlotCount() == 1) {
                 mUnk_40c.mUnk_00 = 0xc0000000;
                 mUnk_40c.mUnk_04 = 0;
                 mUnk_40c.mUnk_08 = 0;
@@ -872,13 +872,13 @@ BOOL UnkStruct_02126428::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     BOOL v1 = data_02085a84 != 0;
     if (v1) {
-        UnkStruct_02039208 v2 = func_02045bdc(&mUnk_5c, &mUnk_8c);
+        UnkStruct_02039208 v2 = ComputeVectorSum(&mUnk_5c, &mUnk_8c);
         if (func_ov000_020a76d4(v2.x, v2.y)) {
             func_v55();
             return 1;
         }
     }
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     if (mUnk_3d2 != 0) {
         mUnk_3d2 = mUnk_3d2 - 1;
     }

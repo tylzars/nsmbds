@@ -2,7 +2,7 @@
 #include "ov010/code_02108bec.h"
 
 u8 data_0208b320;
-s32 data_0208b348;
+s32 gSlotCount;
 s32 data_0208b340;
 u8 data_0208b328[4];
 s32 data_0208b34c;
@@ -16,7 +16,7 @@ s16 data_0208b334[2];
 s8 data_0208b324[4];
 s32 data_0208b394[2];
 s32 data_0208b354[2];
-UnkStruct_021284e8 *data_0208b35c[2];
+UnkStruct_021284e8 *gObjectBySlot[2];
 s32 data_0208b36c[2];
 s32 data_0208b374[2];
 u32 data_0208b37c[2];

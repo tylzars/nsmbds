@@ -326,7 +326,7 @@ public:
 
 extern s16 data_0203c30c;
 
-extern u16 data_0203d2b0;
+extern u16 gRequestedObjectId;
 
 extern s32 data_02085338;
 

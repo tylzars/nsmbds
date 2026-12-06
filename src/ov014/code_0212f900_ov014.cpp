@@ -470,7 +470,7 @@ static inline BOOL func_ov014_02130c10_inline(Unk021330fcFn *a, Unk021330fcFn *b
 }
 
 void Kuribo::func_ov014_021320f0() {
-    s32 a = func_02020608(data_02085a7c)->mPower;
+    s32 a = GetObjectBySlot(gCurrentSlot)->mPower;
     u16 o = mUnk_7aa;
     if (a == 3) {
         mUnk_7aa = 1;
@@ -570,7 +570,7 @@ void Kuribo::ReactToPlayerAttack() {
 }
 
 void Kuribo::ReactToPowerThreeContact() {
-    UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_02020608(mUnk_11e);
+    UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) GetObjectBySlot(mUnk_11e);
     if (mUnk_77e != 0) {
         return;
     }
@@ -817,7 +817,7 @@ void Kuribo::func_ov014_02131684() {
 }
 
 BOOL Kuribo::func_ov014_02131650() {
-    u8 o = func_02020608((func_020205ec())->mUnk_11e)->mUnk_2be;
+    u8 o = GetObjectBySlot((GetCurrentSlotObject())->mUnk_11e)->mUnk_2be;
     if (o == mUnk_2be) {
         mUnk_7b0 = 1;
         return 1;
@@ -836,7 +836,7 @@ BOOL Kuribo::func_ov014_02131544() {
         mUnk_cc.z = 0;
     } else if (s != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
         if ((data_0208af3c & ((u64) 1 << (mUnk_33c - 1))) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline16(), 0);
@@ -859,7 +859,7 @@ BOOL Kuribo::func_ov014_02131410() {
         mUnk_7a8 = 0;
         mUnk_7b3 = 1;
     } else if (s != -1) {
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if (mUnk_7a8 == 0) {
             func_ov014_0213186c();
             if (mUnk_5c.x <= mUnk_748) {
@@ -909,7 +909,7 @@ BOOL Kuribo::func_ov014_0213127c() {
         mScale.y = mScale.x;
         mScale.z = mScale.x;
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            func_ov010_0211f2ec(func_02020608(0));
+            func_ov010_0211f2ec(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
             func_ov014_02132c04();
@@ -976,7 +976,7 @@ BOOL Kuribo::func_ov014_02130f30() {
         func_ov014_021311e0();
         func_ov014_02131934();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 4) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline19(), 0);
             mUnk_78c = 0;
@@ -1025,7 +1025,7 @@ BOOL Kuribo::func_ov014_02130d60() {
         func_ov014_021311e0();
         func_ov014_02131934();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
         if (mUnk_78e == 0) {
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
@@ -1070,7 +1070,7 @@ BOOL Kuribo::func_ov014_02130c10() {
     } else if (s != -1) {
         func_ov000_020a08c4();
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             Unk021330fcFn t = func_ov014_0212f900_inline24();
@@ -1103,9 +1103,9 @@ BOOL Kuribo::func_ov014_02130a44() {
         func_02022134(15, v);
     } else if (s != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
-        UnkStruct_021284e8 *p = func_02020608(mUnk_7b2);
+        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_7b2);
         UnkStruct_02039208 w;
         UnkStruct_02039208 *q = &p->mUnk_5c;
         s32 x = q->x;
@@ -1130,7 +1130,7 @@ BOOL Kuribo::func_ov014_02130a44() {
 BOOL Kuribo::func_ov014_02130858() {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
-        UnkStruct_021284e8 *p = func_02020608(mUnk_7b2);
+        UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_7b2);
         mUnk_7b1 = mUnk_7b2;
         p->EnterDefaultAction();
         UnkStruct_02039208 v;
@@ -1162,10 +1162,10 @@ BOOL Kuribo::func_ov014_02130858() {
         mKuriboNsbtp.func_02018c74(4, 0x40000000, 0x800, 0);
         mUnk_5b0 = func_ov014_0212f900_inline26();
     } else if (s == -1) {
-        func_02020608(mUnk_7b1)->mUnk_778 &= ~0x80000;
+        GetObjectBySlot(mUnk_7b1)->mUnk_778 &= ~0x80000;
     } else {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline27(), 0);
@@ -1191,7 +1191,7 @@ BOOL Kuribo::func_ov014_02130700() {
         mUnk_796 = 1;
     } else if (s != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
         mUnk_768 = mUnk_768 + (u16) mUnk_790;
         mUnk_790 = mUnk_790 - mUnk_792;
@@ -1228,7 +1228,7 @@ BOOL Kuribo::func_ov014_021305f8() {
         data_ov000_020cad08 |= 1;
     } else if (s != -1) {
         func_ov000_020a08a4();
-        func_ov000_0209c85c();
+        AdvancePositionByAngle();
         func_ov000_020991f8();
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             StartSoundId(0x8a, &mUnk_5c);
@@ -1263,7 +1263,7 @@ BOOL Kuribo::func_ov014_0213040c() {
         mUnk_796 = 1;
     } else if (s != -1) {
         if (mUnk_7a4 == 0) {
-            UnkStruct_021284e8 *p = func_02020608(mUnk_7b2);
+            UnkStruct_021284e8 *p = GetObjectBySlot(mUnk_7b2);
             UnkStruct_02039208 *w = &p->mUnk_5c;
             s32 z = w->z;
             s32 x = w->x;
@@ -1293,7 +1293,7 @@ BOOL Kuribo::func_ov014_0213028c() {
         mUnk_2cd = 0x80;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mUnk_7a4 == 0) {
-            func_02020608(mUnk_7b2)->EnterDefaultAction();
+            GetObjectBySlot(mUnk_7b2)->EnterDefaultAction();
         }
         mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
         mKuriboNsbtp.func_02018c74(3, 0x40000000, 0x800, 0);
@@ -1334,7 +1334,7 @@ BOOL Kuribo::func_ov014_021300b8() {
         mFogState = 0;
         AdvanceFogTable();
         if (mUnk_7a4 == 0) {
-            func_02020608(data_ov000_020ca298)->mUnk_7b7 = 0;
+            GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
         }
     } else if (s != -1) {
         UnkStruct_02039208 v = mUnk_5c;
@@ -1379,7 +1379,7 @@ BOOL Kuribo::func_ov014_0212ffbc() {
         func_02022134(3, v);
         func_02022134(4, v);
         func_02022134(5, v);
-        func_ov000_02099884(1);
+        RequestEndAndAdjustEntry(1);
     }
     return 1;
 }
@@ -1497,7 +1497,7 @@ BOOL Kuribo::AdvanceNormalState() {
         mUnk_760 &= ~4;
     }
     mUnk_4e8.func_ov000_020a4714();
-    mUnk_75c = func_02020608(data_02085a7c)->mUnk_cc.y;
+    mUnk_75c = GetObjectBySlot(gCurrentSlot)->mUnk_cc.y;
     return 1;
 }
 

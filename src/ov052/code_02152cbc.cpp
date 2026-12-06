@@ -61,7 +61,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     s32 v8;
     s32 v22;
     s32 v7;
-    s32 v6 = data_02085a7c;
+    s32 v6 = gCurrentSlot;
     if (v4[0] == 0xff) {
         if (func_02020260(0) == 0) {
             v4[0] = data_0208b168[0]->mUnk_00;
@@ -184,7 +184,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     func_ov000_020a3d78(v15);
     SetHandler(v15);
     func_ov000_020acce4(v15);
-    func_ov010_020ce60c(data_0208b0a0[data_02085a7c]->mUnk_12);
+    func_ov010_020ce60c(data_0208b0a0[gCurrentSlot]->mUnk_12);
     u32 v17 = func_02020280();
     BOOL v18 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
@@ -193,11 +193,11 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     UnkStruct_020391f8 *v20 = NULL;
     UnkStruct_021284e8 *v21 = NULL;
     for (v22 = 0; v22 < 2; v22++) {
-        v21->func_02020618(v22);
+        v21->SetSlotObject(v22);
         if ((v17 & (1 << v22)) != 0) {
             s32 v25 = func_0201e4a8(v4[v22]);
-            func_02020590(v22, func_02020260(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24), &data_ov000_020ca928[v22],
-                          v20);
+            CreateSlotObject(v22, func_02020260(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24), &data_ov000_020ca928[v22],
+                             v20);
         }
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
@@ -219,7 +219,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     func_020071d0();
     s32 v27;
     for (v27 = 0; v27 < 2; v27++) {
-        UnkStruct_021284e8 *v28 = func_02020608(v27);
+        UnkStruct_021284e8 *v28 = GetObjectBySlot(v27);
         if (v28 != 0) {
             v28->func_ov010_020ff838();
         }

@@ -199,7 +199,7 @@ s32 UnkStruct_02182454::TryInitOnCreate() {
 }
 
 BOOL UnkStruct_02182454::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);

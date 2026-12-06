@@ -469,7 +469,7 @@ static inline Unk02127324Fn func_ov010_020f855c_inline() {
 }
 
 BOOL CarryingSegmentChain::AdvanceNormalState() {
-    if (func_ov000_0209adb0(0) != 0) {
+    if (RequestEndIfOutOfBounds(0) != 0) {
         return 1;
     }
     AdvanceCurrentFunc(0);

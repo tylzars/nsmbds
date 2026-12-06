@@ -244,9 +244,9 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     s32 boardMaterial;
     s32 slotMaterial;
     s32 e;
-    mainLight.func_02045808(-0x1000);
-    mainLight.func_02045760(0x1000);
-    secondLight.func_02045760(mLightAngle);
+    mainLight.RotateYZ(-0x1000);
+    mainLight.RotateXZ(0x1000);
+    secondLight.RotateXZ(mLightAngle);
     reg_G3_LIGHT_VECTOR = (((s16) mainLight.x >> 3) & 0x3ff) | ((((s16) mainLight.y >> 3) & 0x3ff) << 10) |
                           ((((s16) mainLight.z >> 3) & 0x3ff) << 20);
     reg_G3_LIGHT_VECTOR = (((s16) secondLight.x >> 3) & 0x3ff) | ((((s16) secondLight.y >> 3) & 0x3ff) << 10) |
@@ -656,12 +656,12 @@ void UnkStruct_0209dba8::StartNextPath() {
     mPos.z = firstPoint->z;
     mPointIndex = mPointIndex + 1;
     {
-        UnkStruct_02039208 t = func_02045b90(&mPos, &mPath->mUnk_04[mPointIndex]);
+        UnkStruct_02039208 t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
         mDirection.x = t.x;
         mDirection.y = t.y;
         mDirection.z = t.z;
     }
-    if (mDirection.func_020458b0() == 0) {
+    if (mDirection.TryNormalize() == 0) {
         mDirection.x = 0xb50;
         mDirection.y = 0xb50;
         mDirection.z = 0;
@@ -698,12 +698,12 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
         if (mPointIndex < mPath->mUnk_00 - 1) {
             mPointIndex = mPointIndex + 1;
             {
-                UnkStruct_02039208 t = func_02045b90(&mPos, &mPath->mUnk_04[mPointIndex]);
+                UnkStruct_02039208 t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
                 mDirection.x = t.x;
                 mDirection.y = t.y;
                 mDirection.z = t.z;
             }
-            if (mDirection.func_020458b0() == 0) {
+            if (mDirection.TryNormalize() == 0) {
                 mDirection.x = 0xb50;
                 mDirection.y = 0xb50;
                 mDirection.z = 0;
@@ -736,7 +736,7 @@ void UnkStruct_0209dba8::AdvanceTimerThenStartPath() {
         return;
     }
     mModel.func_ov130_02124ca8(mKinoWalkFile.mUnk_04, 0, 0, 0, 0x800, 0);
-    mTimer = (func_0200e6a4() * 600 >> 12) + 600;
+    mTimer = (AdvanceRandomAndSetCallerShifted() * 600 >> 12) + 600;
     mIsFacingPoint = 0;
     mHandlerFunc = func_ov127_020b1a1c_inline();
 }
@@ -752,10 +752,10 @@ void Camera::RefreshMatrices() {
     UnkStruct_02039208 forwardVector;
     UnkStruct_02039208 sideVector;
     VEC_Subtract(&mCamTarget, &mCamPos, &forwardVector);
-    if (forwardVector.func_020458b0()) {
-        sideVector.func_02045958(&forwardVector, &upDirection);
-        if (sideVector.func_020458b0() != 0) {
-            upDirection.func_02045958(&sideVector, &forwardVector);
+    if (forwardVector.TryNormalize()) {
+        sideVector.SetToCrossProduct(&forwardVector, &upDirection);
+        if (sideVector.TryNormalize() != 0) {
+            upDirection.SetToCrossProduct(&sideVector, &forwardVector);
         } else {
             upDirection.x = 0;
             upDirection.y = 0;

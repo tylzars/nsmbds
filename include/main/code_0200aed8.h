@@ -26,7 +26,7 @@ struct Unk0212f62c {
     /* 04 */ s32 mUnk_04;
 };
 
-extern s32 data_02085a7c;
+extern s32 gCurrentSlot;
 extern u32 data_ov000_020ca8d0;
 extern s32 data_ov000_020cad94[];
 extern s32 data_ov000_020cae1c[];

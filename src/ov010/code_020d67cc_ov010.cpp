@@ -268,7 +268,7 @@ void ScrollingQuadGrid::SetTexOffsetCoarse(u32 a) {
 
 s32 ScrollingQuadGrid::TryInitOnCreate() {
     u32 v1 = mUnk_08;
-    s32 v2 = data_02085a7c;
+    s32 v2 = gCurrentSlot;
     mUnk_2be = func_0201f000(&mUnk_5c);
     if (func_ov000_020a10a0() == 0) {
         return 0;
@@ -400,7 +400,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mTexCoordEnd.mUnk_04 = mQuadWidth << 8;
     mTexCoordEnd.mUnk_08 = mQuadHeight << 8;
     if (mKind <= 1) {
-        s32 v4 = data_02085a7c;
+        s32 v4 = gCurrentSlot;
         data_ov000_020cadac[v4] = 0;
         data_ov000_020cae0c[v4] = 0;
         mTexCoordEnd.mUnk_04 = mTexCoordEnd.mUnk_04 << 1;
@@ -453,7 +453,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
 }
 
 void ScrollingQuadGrid::ComputePosX() {
-    s8 slotIndex = data_02085a7c;
+    s8 slotIndex = gCurrentSlot;
     s32 quadWidth = mQuadWidth;
     s64 tableValue;
     tableValue = (s64) data_ov000_020cae1c[slotIndex];
@@ -470,7 +470,7 @@ void ScrollingQuadGrid::ComputePosX() {
 }
 
 void ScrollingQuadGrid::ComputePosY() {
-    s32 slotIndex = (s8) data_02085a7c;
+    s32 slotIndex = (s8) gCurrentSlot;
     s32 quadHeight = mQuadHeight;
     s32 tableValue;
     tableValue = data_ov000_020cad94[slotIndex];
@@ -541,7 +541,7 @@ void ScrollingQuadGrid::AdvanceScroll() {
 
 BOOL ScrollingQuadGrid::AdvanceNormalState() {
     if (mKind <= 1) {
-        s32 v1 = data_02085a7c;
+        s32 v1 = gCurrentSlot;
         data_ov000_020cadac[v1] = 0;
         data_ov000_020cae0c[v1] = 0;
     }
@@ -601,7 +601,7 @@ s32 ScrollingQuadGrid::DrawObject() {
 }
 
 s32 ScrollingQuadGrid::TryPassExecuteGate() {
-    if (this->func_ov000_0209adb0(2) == 1) {
+    if (this->RequestEndIfOutOfBounds(2) == 1) {
         return 0;
     }
     return UnkStruct_020986e0::TryPassExecuteGate();

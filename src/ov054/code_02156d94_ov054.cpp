@@ -73,7 +73,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
                     mUnk_3fc = mUnk_3fc - 1;
                 }
                 if (mUnk_3fc == 0) {
-                    func_ov000_02099884(1);
+                    RequestEndAndAdjustEntry(1);
                 }
             }
         }
@@ -104,6 +104,6 @@ s32 UnkStruct_0216d4f0::TryInitOnCreate() {
 
 BOOL UnkStruct_0216d4f0::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov000_0209adb0(0);
+    RequestEndIfOutOfBounds(0);
     return 1;
 }

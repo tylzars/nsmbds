@@ -22,7 +22,7 @@ extern u8 data_02088a58[4];
 extern u8 data_02088a5c[4];
 extern u8 data_02088a64[4];
 extern s32 data_02085a90;
-extern u8 data_02088a48;
+extern u8 gRandomAdvanceCount;
 
 void operator delete(void *a);
 

@@ -95,17 +95,17 @@ public:
     void AddMissile(UnkStruct_02039208 *b, s32 c);
     void StartBurstAtPos();
     s32 ApproachTarget(UnkStruct_02039208 *b, s32 c, s32 d, s32 e);
-    void func_02045760(s32 b);
-    void func_02045808(s32 b);
-    BOOL func_020458b0();
+    void RotateXZ(s32 b);
+    void RotateYZ(s32 b);
+    BOOL TryNormalize();
     UnkStruct_02039208 func_02045908();
-    UnkStruct_02039208 func_02045958(Vec3 *b, Vec3 *c);
-    UnkStruct_02039208 func_020459ac(Vec3 *b);
-    s32 func_020459fc(Vec3 *b);
-    BOOL func_02045a40(Vec3 *b);
-    BOOL func_02045a80(Vec3 *b);
-    void func_02045abc(s32 b);
-    UnkStruct_02039208 func_02045b24(s32 b);
+    UnkStruct_02039208 SetToCrossProduct(Vec3 *b, Vec3 *c);
+    UnkStruct_02039208 ComputeCrossProduct(Vec3 *b);
+    s32 ComputeDistanceTo(Vec3 *b);
+    BOOL IsNotEqualTo(Vec3 *b);
+    BOOL IsEqualTo(Vec3 *b);
+    void MultiplyInPlace(s32 b);
+    UnkStruct_02039208 ComputeMultiplied(s32 b);
     UnkStruct_0201325c *func_ov028_0213bf90();
     UnkStruct_02039208(s32 a, s32 b, s32 c) {
         x = a;

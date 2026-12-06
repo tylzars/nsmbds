@@ -132,12 +132,12 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
                 SetCurrentFunc(&data_ov111_0218a768);
             } else if (mHeightLevel == 3) {
                 mUnk_5c.y = mHomeY;
-                func_0204d08c();
+                RequestEnd();
                 UnkStruct_020391e8 v3;
                 v3.mUnk_04 = mUnk_5c.x - 0x8000;
                 v3.mUnk_08 = mUnk_5c.y + 0x10000;
                 for (s32 v4 = 0; v4 < 4; v4++) {
-                    data_ov000_020cad40->func_ov000_020af30c(v3.mUnk_04 >> 12, -(v3.mUnk_08 >> 12), 1, 0);
+                    data_ov000_020cad40->WriteTileValueFromTable(v3.mUnk_04 >> 12, -(v3.mUnk_08 >> 12), 1, 0);
                     v3.mUnk_08 = v3.mUnk_08 + 0x10000;
                 }
             } else {
@@ -219,7 +219,7 @@ BOOL UnkStruct_0218a52c::AdvanceNormalState() {
     mUnk_407 = -1;
     mUnk_408 = -1;
     if (func_ov111_0218a1b4_inline(&data_ov111_0218a760)) {
-        func_ov000_0209adb0(0);
+        RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }
