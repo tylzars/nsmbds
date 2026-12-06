@@ -1401,7 +1401,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown() {
         mUnk_35c.z = MUL_FIXED12_ROUNDED(mScaleFactor.z, mScale.z);
         mDefeatFrames++;
         if (mDefeatFrames == 7) {
-            (func_02020608(0))->func_v20(0x6480, 0, 0, 1, 0);
+            func_02020608(0)->func_v20(0x6480, 0, 0, 1, 0);
         }
         if (mDefeatFrames >= 0x10) {
             mUnk_35c.x = mScale.x;

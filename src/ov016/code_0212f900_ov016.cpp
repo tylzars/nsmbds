@@ -264,7 +264,7 @@ void UnkStruct_02133a9c::func_v49() {
         v = v;
         if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &data_ov016_02133c40) && mUnk_960 != 0) {
             (p)->func_v46();
-            (p)->func_v20(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
+            p->func_v20(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
             s32 x = p->mUnk_b4 >> 2;
             s32 y = x < 0 ? -x : x;
             if (y < 0x2000) {

@@ -792,7 +792,7 @@ void UnkStruct_021446e4::func_v50() {
         }
         SetCurrentFunc(data_ov033_02144640);
     }
-    (v1)->func_v20(v2, 0, 1, 1, 0);
+    v1->func_v20(v2, 0, 1, 1, 0);
     func_02012398(mUnk_34c, &mUnk_5c);
     mUnk_3bc = 0x30;
     mUnk_3a8 = 0x1000;

@@ -194,7 +194,7 @@ void UnkStruct_ov017_0212f900::func_v49() {
         mUnk_cc.x = data_ov017_021338e4[i ^ 1];
         return;
     }
-    (p)->func_v20(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
+    p->func_v20(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 w;
     w.x = q->x;
