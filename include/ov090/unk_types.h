@@ -72,7 +72,7 @@ class UnkStruct_0217e0a8 {
 public:
     virtual ~UnkStruct_0217e0a8();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
     void func_ov090_0217df68(s32 a);
     void func_ov090_0217df90(UnkStruct_02039208 *a, s32 b);

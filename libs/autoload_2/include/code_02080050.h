@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_02080050(u8 *a, u32 b, u32 c, void (*d)(void *), void (*e)(void *));
+void __cxa_vec_ctor(u8 *a, u32 b, u32 c, void (*d)(void *), void (*e)(void *));
 
 #ifdef __cplusplus
 }

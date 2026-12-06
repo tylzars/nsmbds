@@ -208,7 +208,7 @@ void *func_0204c0c4(u32 a) {
     return func_0204c0f8(a);
 }
 
-void func_0204c0b8(void *a) {
+void operator delete(void *a) {
     func_0204c0dc(a);
 }
 

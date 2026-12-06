@@ -23,9 +23,9 @@ func_0207e548:
     .size func_0207e548, . - func_0207e548
 
 // Saves r4-r11, sp and the return address in a block on the stack and continues in func_0207e954 with its address.
-    .global func_0207e578
-    .type func_0207e578, @function
-func_0207e578:
+    .global __rethrow
+    .type __rethrow, @function
+__rethrow:
     // ip = the sp of the caller, then make room on the stack
     mov ip, sp
     sub sp, sp, #112
@@ -50,4 +50,4 @@ func_0207e578:
     // go on with the saved block as the argument; the block stays on the stack
     mov r0, sp
     b func_0207e954
-    .size func_0207e578, . - func_0207e578
+    .size __rethrow, . - __rethrow

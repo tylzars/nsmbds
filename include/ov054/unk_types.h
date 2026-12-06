@@ -1012,7 +1012,7 @@ public:
         return func_0204c0d0(a);
     }
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 
     /* 04 */ UnkStruct_020194e0 mUnk_04;

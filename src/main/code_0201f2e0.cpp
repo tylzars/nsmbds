@@ -248,7 +248,7 @@ void func_0201f624(s32 a, s32 b) {
             total += data_0208b220[slot];
         }
         data_0208b130[6] = total;
-        func_0204c0b8(r);
+        operator delete(r);
     }
     h = (Unk0201f624B *) data_0208b168[10];
     cnt = data_0208b130[10];

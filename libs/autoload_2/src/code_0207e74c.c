@@ -230,7 +230,7 @@ void func_0207e954(Unk0207e614 *a) {
     func_0207e548(a, &f, f.mUnk_00 + s[1]);
 }
 
-void func_0207e918(Unk0207e74cR *a) {
+void __end__catch(Unk0207e74cR *a) {
     void (*f)(void *a, s32 b);
 
     if (a->mUnk_00 == 0) {

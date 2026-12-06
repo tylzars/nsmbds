@@ -30,7 +30,7 @@ void func_0207ec78(Unk0207e614 *a, Unk0207e614F *b, u32 *c, u32 d);
 u8 *func_0207ea9c(Unk0207e614 *a, Unk0207e614F *b, u32 *c);
 void func_0207ea34(Unk0207e614 *a, s32 b, s32 c);
 void func_0207e954(Unk0207e614 *a);
-void func_0207e918(Unk0207e74cR *a);
+void __end__catch(Unk0207e74cR *a);
 u8 *func_0207e880(u8 *a, u32 *b);
 u8 *func_0207e7e8(u8 *a, u32 *b);
 s32 SwiReadBytes(void *fileHandle, u8 *buffer, u32 *countPtr);

@@ -5,7 +5,6 @@ alias _Z13func_02004598v func_02004598 0
 alias func_020045ec _Z13func_020045ecv 0
 
 alias _ZN18UnkStruct_0201325cD2Ev _ZN18UnkStruct_0201325cD1Ev 0
-alias _ZdlPv func_0204c0b8 0
 
 alias func_02007f70 _ZN18UnkStruct_020076ac13func_02007f70Ev 0
 alias func_020083cc _ZN18UnkStruct_020076ac13func_020083ccEhii 0
@@ -29,7 +28,6 @@ alias _Z13func_0204ef04v func_0204ef04 0
 
 
 
-alias __cxa_vec_cleanup func_0207ff4c 0
 
 
 
@@ -39,7 +37,6 @@ alias __cxa_vec_cleanup func_0207ff4c 0
 
 
 
-alias __cxa_vec_ctor func_02080050 0
 
 alias _Znwm _ZN18UnkStruct_0201325cnwEm 0
 
@@ -3654,7 +3651,6 @@ alias func_ov123_0218d918 _ZN18UnkStruct_0218f5648func_v12Ev 0
 alias func_ov123_0218d91c _ZN18UnkStruct_0218f5647func_v9Ev 0
 alias func_ov123_0218db80 _ZN18UnkStruct_0218f5647func_v6Ev 0
 
-alias __cxa_vec_new func_02080104 0
 alias func_ov109_021899e0 _ZN18UnkStruct_0218ba408func_v21Ev 0
 alias func_ov109_021899e8 _ZN18UnkStruct_0218ba408func_v49Ev 0
 alias func_ov109_021899f8 _ZN18UnkStruct_0218ba407func_v3Ev 0
@@ -4071,7 +4067,6 @@ alias func_ov116_0218ed68 _ZN18UnkStruct_0218f17c8func_v15Ev 0
 alias func_ov116_0218ee3c _Z19func_ov116_0218ee3cv 0
 alias func_ov116_0218ee90 _Z19func_ov116_0218ee90v 0
 
-alias __cxa_vec_delete func_0207ff0c 0
 alias func_ov109_0218ae20 _ZN18UnkStruct_0218ba4019func_ov109_0218ae20Ev 0
 alias func_ov109_0218afe8 _ZN18UnkStruct_0218ba4019func_ov109_0218afe8Ev 0
 alias func_ov109_0218b01c _ZN18UnkStruct_0218ba4019func_ov109_0218b01cEv 0
@@ -4578,5 +4573,3 @@ alias _Z28WM_GetDispersionBeaconPeriodv WM_GetDispersionBeaconPeriod 0
 
 inner data_ov054_0216cd20 0x60
 alias data_02097fd0 data_02097f80 0x50
-alias __end__catch func_0207e918 0
-alias __rethrow func_0207e578 0

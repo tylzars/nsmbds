@@ -227,7 +227,7 @@ public:
     UnkStruct_020d4968();
     virtual ~UnkStruct_020d4968();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
     BOOL func_ov009_020d48d8(u8 a, s32 b);
     void func_ov009_020d4688(s32 a);

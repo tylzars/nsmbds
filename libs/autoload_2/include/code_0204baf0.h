@@ -32,7 +32,6 @@ u32 func_0204c02c(void);
 void func_0204c078(s32 a);
 void func_0204c09c(s32 a);
 void func_0204c0ac(void *a);
-void func_0204c0b8(void *a);
 void *func_0204c0c4(u32 a);
 void *func_0204c0d0(u32 a);
 void func_0204c0dc(void *a);

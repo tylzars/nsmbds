@@ -1183,7 +1183,7 @@ public:
     void DrawIconsAndScore();
     void InitPosAndPlayerMask(UnkStruct_020391e8 *a, s32 b);
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 
     /* 04 */ UnkStruct_020391e8 mPos;
@@ -1210,7 +1210,7 @@ public:
     void Start(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
     void InitModel();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 
     /* 04 */ UnkStruct_02124c48 mModel;

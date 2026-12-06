@@ -46,7 +46,7 @@ public:
     UnkStruct_020a4820();
     virtual ~UnkStruct_020a4820();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
     u16 func_ov000_020a445c(UnkStruct_02039208 *b, Unk020a47a0 *c, u8 d, s32 e);
     u16 func_ov000_020a44b0(s32 b);

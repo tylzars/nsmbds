@@ -33,7 +33,7 @@ public:
     UnkStruct_020a6c28();
     virtual ~UnkStruct_020a6c28();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
     u32 func_ov000_020a8140();
     void func_01ffe0a8(u32 b, u32 c);

@@ -35,11 +35,11 @@ UnkStruct_0215fe4c *func_ov054_0215fea8(void) {
 void func_ov054_0215fea4(void *a) {}
 
 UnkStruct_0215fe4c::UnkStruct_0215fe4c() {
-    func_02080050((u8 *) mUnk_64, 5, 4, func_ov054_0215fea4, func_02003878);
+    __cxa_vec_ctor((u8 *) mUnk_64, 5, 4, func_ov054_0215fea4, func_02003878);
 }
 
 UnkStruct_0215fe4c::~UnkStruct_0215fe4c() {
-    func_0207ff4c(mUnk_64, 5, 4, (void (*)(void *)) func_02003878);
+    __cxa_vec_cleanup(mUnk_64, 5, 4, (void (*)(void *)) func_02003878);
 }
 
 s32 UnkStruct_0215fe4c::func_v0() {

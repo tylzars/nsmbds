@@ -73,7 +73,7 @@ public:
     FrameCycles();
     virtual ~FrameCycles();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 };
 
@@ -103,7 +103,7 @@ public:
     void UpdateTileDrawBits(UnkStruct_02039208 *a);
     void UpdateVelocityY();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 
     /* 04 */ Unk020e3c0cFn mCurrentFunc;
@@ -138,7 +138,7 @@ public:
     void DrawProjectiles();
     BOOL func_ov010_020e4008();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 
     /* 004 */ Projectile mProjectiles[16];
@@ -164,7 +164,7 @@ public:
     Transient();
     virtual ~Transient();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
     void DrawEntryTable();
     void SetupEntryTable();
@@ -250,7 +250,7 @@ public:
     BOOL AddTransient(s32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
     BOOL func_ov010_020e6834();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 
     /* 0004 */ Transient mTransients[32];
@@ -387,7 +387,7 @@ public:
     UnkStruct_020f46f4();
     virtual ~UnkStruct_020f46f4();
     static void operator delete(void *a) {
-        func_0204c0b8(a);
+        ::operator delete(a);
     }
 
     /* 004 */ u8 mUnk_004[0xe1c - 0x4];

@@ -3,7 +3,7 @@
 
 extern void func_0204c0ac(void *a);
 
-void func_0207ff0c(void *a, u32 b, u32 c, void (*d)(void *)) {
+void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     if (a == NULL) {
         return;
     }

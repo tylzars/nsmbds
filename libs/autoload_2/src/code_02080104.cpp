@@ -2,7 +2,7 @@
 #include "code_0204baf0.h"
 #include "code_020801c4.h"
 
-extern "C" void *func_02080104(u32 a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *)) {
+extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *)) {
     u8 *p;
     u8 *q;
     u8 *r;

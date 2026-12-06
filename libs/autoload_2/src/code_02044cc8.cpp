@@ -178,7 +178,7 @@ void func_02045538(Unk02044cc8 *self) {
 
 Unk02044cc8 *func_02045518(Unk02044cc8 *self) {
     *(void **) self = &data_0208519c[2];
-    func_0204c0b8(self);
+    operator delete(self);
     return self;
 }
 
@@ -195,7 +195,7 @@ Unk02044cc8 *func_020454e8(Unk02044cc8 *self) {
 Unk02044cc8 *func_020454c0(Unk02044cc8 *self) {
     *(void **) self = &data_020850ec[2];
     func_02045508(self);
-    func_0204c0b8(self);
+    operator delete(self);
     return self;
 }
 
@@ -208,7 +208,7 @@ Unk02044cc8 *func_020454a0(Unk02044cc8 *self) {
 Unk02044cc8 *func_02045478(Unk02044cc8 *self) {
     *(void **) self = &data_02085144[2];
     func_02045508(self);
-    func_0204c0b8(self);
+    operator delete(self);
     return self;
 }
 

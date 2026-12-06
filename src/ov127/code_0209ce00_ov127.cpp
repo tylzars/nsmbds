@@ -5,5 +5,5 @@
 void func_ov127_0209ce24(void *a) {}
 
 void func_ov127_0209ce00(void) {
-    func_0207ff4c(gButtons, 6, 0x148, func_ov127_0209ce24);
+    __cxa_vec_cleanup(gButtons, 6, 0x148, func_ov127_0209ce24);
 }
