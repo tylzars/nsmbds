@@ -21,7 +21,7 @@ static inline void *func_v32_inline() {
 }
 
 static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
-    return a->mUnk_20e8;
+    return a->mObjPlttCopy;
 }
 
 static inline s16 func_ov128_020b9850_inline(s16 a) {

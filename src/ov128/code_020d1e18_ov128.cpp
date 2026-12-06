@@ -29,8 +29,8 @@ s32 UnkStruct_020d0eac::func_v0() {
     GX_LoadOBJPltt(v2, 0, 192);
     func_020087c0(v1);
     func_020087c0(v2);
-    mUnk_9c = data_ov128_020ff198;
-    mUnk_a0 = mUnk_9c;
+    mTargetAmount = data_ov128_020ff198;
+    mShownAmount = mTargetAmount;
     func_ov127_02099af0(32);
     func_v19(-1);
     *data_ov127_020b3eb4[0] = (*data_ov127_020b3eb4[0] & 0xc1fffcff) | 0x100;
@@ -59,15 +59,15 @@ void UnkStruct_020d0eac::func_v19(s32 a) {
         if ((u32) mUnk_64 > 9998) {
             mUnk_64 = 9998;
         }
-        if (data_ov128_02104384 != NULL) {
-            data_ov128_02104384->mUnk_a8 = 0;
+        if (gLiveObject != NULL) {
+            gLiveObject->mTallyCount = 0;
         }
-        func_ov128_020b949c(mUnk_a8);
+        SetLatestValueAndBeatBestIfLive(mTallyCount);
         mUnk_2530 = 20;
     } else {
         s32 b = mUnk_64;
-        if (data_ov128_02104384 != NULL) {
-            data_ov128_02104384->mUnk_a8 = b;
+        if (gLiveObject != NULL) {
+            gLiveObject->mTallyCount = b;
         }
         mUnk_2530 = 20;
     }
@@ -295,7 +295,7 @@ s32 UnkStruct_020d0eac::func_v6() {
 }
 
 s32 UnkStruct_020d0eac::func_v9() {
-    func_ov128_020bb07c(224, 20, 1);
+    DrawTally(224, 20, 1);
     func_ov128_020d1248();
     func_ov128_020d0f64();
     if (mUnk_2520 == data_ov128_020ff244) {
@@ -316,13 +316,13 @@ s32 UnkStruct_020d0eac::func_v9() {
     mUnk_2f4c->func_ov128_020d14b8();
     if (mUnk_2520 != data_ov128_020ff224) {
         func_ov127_02099fd0(data_ov128_02100dec[3], 128, 16, 0);
-        func_ov128_020b8cac(128, 40, mUnk_2530, 1, -1, 2048, 0);
+        DrawNumberWithMatrix(128, 40, mUnk_2530, 1, -1, 2048, 0);
     }
     return 1;
 }
 
 s32 UnkStruct_020d0eac::func_v3() {
-    func_ov128_020b92a0();
+    AddToTableIfLive();
     return 1;
 }
 

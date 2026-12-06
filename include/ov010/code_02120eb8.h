@@ -28,22 +28,22 @@ public:
     virtual s32 func_v15();
     virtual ~UnkStruct_021291d0();
     BOOL func_ov010_02120e40(s32 a);
-    BOOL func_ov010_02120eb8(s32 a);
+    BOOL AdvanceGrowPartQuadBarLength(s32 a);
     BOOL func_ov010_02120f64(s32 a);
     BOOL AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk021291d0Fn a, s32 b);
 
-    /* 120 */ Unk020abcfc mUnk_120;
-    /* 18c */ PartQuadBar mUnk_18c;
+    /* 120 */ Unk020abcfc mBounds;
+    /* 18c */ PartQuadBar mPartQuadBar;
     /* 378 */ Unk021291d0Fn mCurrentFunc;
     /* 380 */ Unk021291d0Fn mPrevFunc;
     /* 388 */ s32 mUnk_388;
     /* 38c */ s32 mTimer;
-    /* 390 */ s32 mUnk_390;
+    /* 390 */ s32 mPartQuadBarLength;
     /* 394 */ s8 mCurrentFuncStep;
     /* 395 */ u8 pad_395[3];
 };
 
 UnkStruct_021291d0 *func_ov010_021213e0(void);
-BOOL func_ov010_02121388(void);
-void func_ov010_021213a0(UnkStruct_021291d0 *a, UnkStruct_020986e0 *b);
+BOOL LoadPartQuadBarFilesWrapper(void);
+void func_ov010_021213a0(UnkStruct_021291d0 *owner, UnkStruct_020986e0 *other);

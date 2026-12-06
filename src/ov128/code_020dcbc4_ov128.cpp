@@ -344,7 +344,7 @@ void UnkStruct_020e1544::func_ov128_020e0d18() {
     mUnk_3ae8 = 0;
     mUnk_3aea = 0;
     mUnk_3ae0 = 0;
-    func_ov128_020b949c(0);
+    SetLatestValueAndBeatBestIfLive(0);
     func_ov128_020dd2e0();
     func_ov128_020dd1f8();
     func_ov128_020dd18c();
@@ -1443,8 +1443,8 @@ void UnkStruct_020e1544::func_ov128_020dde4c(s32 a, u16 b) {
             mUnk_2bb0[v1].mUnk_04 = mUnk_3818[a].mUnk_04;
             mUnk_2bb0[v1].mUnk_0a = 48;
             mUnk_2bb0[v1].mUnk_08 = b;
-            func_ov128_020b949c(mUnk_2bb0[v1].mUnk_08 + func_ov128_020b952c());
-            if ((u32) func_ov128_020b952c() < 0xbb8) {
+            SetLatestValueAndBeatBestIfLive(mUnk_2bb0[v1].mUnk_08 + GetLatestValueIfLive());
+            if ((u32) GetLatestValueIfLive() < 0xbb8) {
                 return;
             }
             if (mUnk_b2 != 0) {
@@ -1471,18 +1471,18 @@ void UnkStruct_020e1544::func_ov128_020ddda0() {
     s32 v1;
     for (v1 = 0; v1 < 30; v1++) {
         if (mUnk_2bb0[v1].mUnk_0a != 0) {
-            func_ov128_020b8ecc(mUnk_2bb0[v1].mUnk_00 >> 12, mUnk_2bb0[v1].mUnk_04 >> 12, mUnk_2bb0[v1].mUnk_08, -1, -1,
-                                0, 0);
+            DrawNumberUncapped(mUnk_2bb0[v1].mUnk_00 >> 12, mUnk_2bb0[v1].mUnk_04 >> 12, mUnk_2bb0[v1].mUnk_08, -1, -1,
+                               0, 0);
         }
     }
 }
 
 void UnkStruct_020e1544::func_ov128_020ddd88() {
-    func_ov128_020bae54(func_ov128_020b9588());
+    DrawEntryAndNumber(GetTopValueIfLive());
 }
 
 void UnkStruct_020e1544::func_ov128_020ddd6c() {
-    func_ov128_020baeb4(func_ov128_020b952c(), 6);
+    DrawNumberAndEntry(GetLatestValueIfLive(), 6);
 }
 
 void UnkStruct_020e1544::func_ov128_020ddcdc() {

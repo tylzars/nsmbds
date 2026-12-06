@@ -136,7 +136,7 @@ s32 UnkStruct_020d5a10::func_v0() {
     func_ov127_0209987c(14, 128, 168, 1, -1, 16);
     data_ov128_020fe3f0 = 128;
     data_ov128_020fe3cc = -28;
-    mUnk_a8 = 0;
+    mTallyCount = 0;
     return TRUE;
 }
 
@@ -146,7 +146,7 @@ s32 UnkStruct_020d5a10::func_v6() {
 }
 
 s32 UnkStruct_020d5a10::func_v9() {
-    func_ov128_020bb07c(224, 20, 1);
+    DrawTally(224, 20, 1);
     func_ov128_020d6298();
     func_ov128_020d6024();
     func_ov128_020d6d0c();
@@ -170,10 +170,10 @@ void UnkStruct_020d5a10::func_v19(s32 a) {
         if ((u32) mUnk_64 > 0x270e) {
             mUnk_64 = 0x270e;
         }
-        if (data_ov128_02104384 != NULL) {
-            data_ov128_02104384->mUnk_a8 = 0;
+        if (gLiveObject != NULL) {
+            gLiveObject->mTallyCount = 0;
         }
-        func_ov128_020b949c(data_ov128_02104384 != NULL ? data_ov128_02104384->mUnk_a8 : 0);
+        SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
     }
     func_ov127_020996ac(47);
     func_ov128_020d8a88();
@@ -974,7 +974,7 @@ void UnkStruct_020d5a10::func_ov128_020d6b70() {
         return;
     }
     func_ov127_02099fd0(data_ov128_02100dec[3], 128, 16, 0);
-    func_ov128_020b8cac(128, 40, mUnk_26ac_e.mUnk_980, 1, -1, 0x800, 0);
+    DrawNumberWithMatrix(128, 40, mUnk_26ac_e.mUnk_980, 1, -1, 0x800, 0);
 }
 
 void UnkStruct_020d5a10::func_ov128_020d6b24() {
@@ -1238,16 +1238,16 @@ void UnkStruct_020d5a10::func_ov128_020d60b0() {
         } else {
             mUnk_2690.mUnk_13 = 0;
             mUnk_2690.mUnk_11++;
-            UnkStruct_020bb3b4 *v1 = data_ov128_02104384;
+            UnkStruct_020bb3b4 *v1 = gLiveObject;
             if (v1 != 0) {
-                if (v1->mUnk_a8 < 9999) {
-                    v1->mUnk_a8++;
+                if (v1->mTallyCount < 9999) {
+                    v1->mTallyCount++;
                 }
-                if (v1->mUnk_a8 > v1->mUnk_ac) {
-                    v1->mUnk_ac = v1->mUnk_a8;
+                if (v1->mTallyCount > v1->mHighestTallyCount) {
+                    v1->mHighestTallyCount = v1->mTallyCount;
                 }
             }
-            func_ov128_020b949c(data_ov128_02104384 != 0 ? data_ov128_02104384->mUnk_a8 : 0);
+            SetLatestValueAndBeatBestIfLive(gLiveObject != 0 ? gLiveObject->mTallyCount : 0);
         }
     } else if (mUnk_2690.mUnk_12 != 0) {
         mUnk_2690.mUnk_0f++;

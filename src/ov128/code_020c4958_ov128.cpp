@@ -151,8 +151,8 @@ void UnkStruct_020c8224::func_v19(s32 a) {
         if ((u32) mUnk_64 > 0x270e) {
             mUnk_64 = 0x270e;
         }
-        func_ov128_020b949c(mUnk_36ec);
-        mUnk_a8 = mUnk_36ec;
+        SetLatestValueAndBeatBestIfLive(mUnk_36ec);
+        mTallyCount = mUnk_36ec;
     }
     func_ov128_020c6c00();
 }
@@ -216,8 +216,8 @@ s32 UnkStruct_020c8224::func_v6() {
                     }
                 }
             }
-            func_ov128_020b949c(mUnk_36ec);
-            mUnk_a8 = mUnk_36ec;
+            SetLatestValueAndBeatBestIfLive(mUnk_36ec);
+            mTallyCount = mUnk_36ec;
             break;
         }
 
@@ -320,7 +320,7 @@ s32 UnkStruct_020c8224::func_v6() {
 
 s32 UnkStruct_020c8224::func_v9() {
     Unk020fb410 c;
-    func_ov128_020bb07c(224, 20, 1);
+    DrawTally(224, 20, 1);
     if (mUnk_25a0 == 3 && mUnk_36d4 == 0) {
         data_0208b594 &= ~1;
         data_0208b590 &= ~1;

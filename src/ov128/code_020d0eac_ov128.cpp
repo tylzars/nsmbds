@@ -303,16 +303,16 @@ void func_ov128_020d0fd4(s32 *a) {
                 }
                 data_ov128_02105d34[i].mUnk_10 = 0;
                 data_ov128_02105d34[i].mUnk_0e++;
-                UnkStruct_020bb3b4 *p = data_ov128_02104384;
+                UnkStruct_020bb3b4 *p = gLiveObject;
                 if (p != NULL) {
-                    if (p->mUnk_a8 < 9999) {
-                        p->mUnk_a8++;
+                    if (p->mTallyCount < 9999) {
+                        p->mTallyCount++;
                     }
-                    if (p->mUnk_a8 > p->mUnk_ac) {
-                        p->mUnk_ac = p->mUnk_a8;
+                    if (p->mTallyCount > p->mHighestTallyCount) {
+                        p->mHighestTallyCount = p->mTallyCount;
                     }
                 }
-                func_ov128_020b949c(data_ov128_02104384 != NULL ? data_ov128_02104384->mUnk_a8 : 0);
+                SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
             } else if (data_ov128_02105d34[i].mUnk_0f != 0) {
                 data_ov128_02105d34[i].mUnk_0c++;
                 if (data_ov128_02105d34[i].mUnk_0c >= 8) {

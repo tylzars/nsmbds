@@ -21,21 +21,21 @@
 #include "code_02066e98.h"
 #include "code_02066e64.h"
 
-void func_ov128_020b8934(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-void func_ov128_020b8cac(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
-void func_ov128_020b8ecc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-void func_ov128_020b9028(s32 a);
+void DrawNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase);
+void DrawNumberWithMatrix(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 scale, u16 angle);
+void DrawNumberUncapped(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase);
+void DrawCenteredNumberAndEntry(s32 value);
 void func_ov128_020b907c(s32 a, s32 b, s32 c, s32 d);
-void func_ov128_020b914c(s32 a, s32 b);
-s32 func_ov128_020b921c(void);
-s32 func_ov128_020b9254(void);
-void func_ov128_020b92a0(void);
-void func_ov128_020b93b8(void);
-void func_ov128_020b93d8(u32 a);
-s32 func_ov128_020b947c(void);
-void func_ov128_020b949c(u32 a);
-s32 func_ov128_020b952c(void);
-u8 func_ov128_020b954c(void);
-void func_ov128_020b956c(s32 a);
-u32 func_ov128_020b9588(void);
-s32 func_ov128_020b96b4(void);
+void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue);
+s32 GetTableSecondIfLive(void);
+s32 GetTableFirstOrDefaultIfLive(void);
+void AddToTableIfLive(void);
+void ClearTopValueBeatenIfLive(void);
+void SetBestValueAndBeatTopIfLive(u32 value);
+s32 GetBestValueIfLive(void);
+void SetLatestValueAndBeatBestIfLive(u32 value);
+s32 GetLatestValueIfLive(void);
+u8 IsTopValueBeatenIfLive(void);
+void SetTopValueIfLive(s32 value);
+u32 GetTopValueIfLive(void);
+s32 GetKindIfLive(void);

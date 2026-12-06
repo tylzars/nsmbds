@@ -129,7 +129,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     func_ov127_0209987c(14, 128, 168, 1, -1, 16);
     data_ov128_020fe3e8 = 128;
     data_ov128_020fe3ec = -128;
-    mUnk_a8 = 0;
+    mTallyCount = 0;
     return 1;
 }
 
@@ -140,7 +140,7 @@ s32 UnkStruct_020e90c0::func_v6() {
 }
 
 s32 UnkStruct_020e90c0::func_v9() {
-    func_ov128_020bb07c(224, 20, 1);
+    DrawTally(224, 20, 1);
     func_ov128_020ea1ac();
     func_ov128_020ea608();
     func_ov128_020ea78c();
@@ -159,7 +159,7 @@ void UnkStruct_020e90c0::func_v19(s32 a) {
             mUnk_64 = 0x270e;
         }
     } else {
-        mUnk_a8 = 0;
+        mTallyCount = 0;
         mUnk_64 = 0;
         if ((u32) mUnk_64 > 0x270e) {
             mUnk_64 = 0x270e;
@@ -298,18 +298,18 @@ void UnkStruct_020e90c0::func_ov128_020ebf58() {
     mUnk_2acc = 0;
     if (mUnk_2adf != 0) {
         func_ov128_020ba26c(0);
-        UnkStruct_020bb3b4 *a = data_ov128_02104384;
+        UnkStruct_020bb3b4 *a = gLiveObject;
         if (a != NULL) {
-            if (a->mUnk_a8 < 9999) {
-                a->mUnk_a8++;
+            if (a->mTallyCount < 9999) {
+                a->mTallyCount++;
             }
-            if (a->mUnk_a8 > a->mUnk_ac) {
-                a->mUnk_ac = a->mUnk_a8;
+            if (a->mTallyCount > a->mHighestTallyCount) {
+                a->mHighestTallyCount = a->mTallyCount;
             }
         }
-        func_ov128_020b949c(data_ov128_02104384 != NULL ? data_ov128_02104384->mUnk_a8 : 0);
+        SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
     } else {
-        if (func_ov128_020b954c() != 0) {
+        if (IsTopValueBeatenIfLive() != 0) {
             mUnk_2adb = 0;
         }
         data_ov128_020fe420 = 128;
@@ -989,7 +989,7 @@ void UnkStruct_020e90c0::func_ov128_020ea608() {
     if (mUnk_2adb == 0) {
         return;
     }
-    func_ov128_020b8cac(128, 96, mUnk_2ad4, 1, 0, 2048, 0);
+    DrawNumberWithMatrix(128, 96, mUnk_2ad4, 1, 0, 2048, 0);
     func_ov127_02099fd0(data_ov128_02100dec[3], 128, 72, 0);
 }
 

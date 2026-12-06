@@ -268,7 +268,7 @@ s32 UnkStruct_020e6094::func_v0() {
     mUnk_2ea1 = 3;
     func_ov127_02099af0(32);
     func_ov127_0209987c(14, 128, 64, 0, -1, 16);
-    mUnk_a8 = 0;
+    mTallyCount = 0;
     return 1;
 }
 
@@ -280,7 +280,7 @@ s32 UnkStruct_020e6094::func_v6() {
 }
 
 s32 UnkStruct_020e6094::func_v9() {
-    func_ov128_020bb07c(224, 20, 1);
+    DrawTally(224, 20, 1);
     func_ov128_020e6a04();
     func_ov128_020e6a4c();
     func_ov128_020e60dc();
@@ -300,10 +300,10 @@ void UnkStruct_020e6094::func_v19(s32 a) {
         if ((u32) mUnk_64 > 9998) {
             mUnk_64 = 9998;
         }
-        if (data_ov128_02104384 != 0) {
-            data_ov128_02104384->mUnk_a8 = 0;
+        if (gLiveObject != 0) {
+            gLiveObject->mTallyCount = 0;
         }
-        func_ov128_020b949c(data_ov128_02104384 != 0 ? data_ov128_02104384->mUnk_a8 : 0);
+        SetLatestValueAndBeatBestIfLive(gLiveObject != 0 ? gLiveObject->mTallyCount : 0);
     }
     func_ov127_020996ac(47);
     func_ov128_020e8138();
@@ -432,16 +432,16 @@ void UnkStruct_020e6094::func_ov128_020e85d8() {
             func_ov128_020e6b44();
             mUnk_2ea2 = 0;
             mUnk_b2 = 0;
-            v4 = data_ov128_02104384;
+            v4 = gLiveObject;
             if (v4 != 0) {
-                if (v4->mUnk_a8 < 9999) {
-                    v4->mUnk_a8 = v4->mUnk_a8 + 1;
+                if (v4->mTallyCount < 9999) {
+                    v4->mTallyCount = v4->mTallyCount + 1;
                 }
-                if (v4->mUnk_a8 > v4->mUnk_ac) {
-                    v4->mUnk_ac = v4->mUnk_a8;
+                if (v4->mTallyCount > v4->mHighestTallyCount) {
+                    v4->mHighestTallyCount = v4->mTallyCount;
                 }
             }
-            func_ov128_020b949c(data_ov128_02104384 != 0 ? data_ov128_02104384->mUnk_a8 : 0);
+            SetLatestValueAndBeatBestIfLive(gLiveObject != 0 ? gLiveObject->mTallyCount : 0);
         } else {
             mUnk_2d80 = 16;
             mUnk_2b68 = 7;
@@ -1377,7 +1377,7 @@ void UnkStruct_020e6094::func_ov128_020e6a4c() {
     if (mUnk_2535 != 4) {
         v1 = mUnk_2520 >> 12;
         v2 = mUnk_2524 >> 12;
-        func_ov128_020b8ecc(v1, v2, mUnk_2e9e, -1, -1, 0, 0);
+        DrawNumberUncapped(v1, v2, mUnk_2e9e, -1, -1, 0, 0);
         v3 = 1;
         if (mUnk_2e9e >= 2) {
             v3 = 0;

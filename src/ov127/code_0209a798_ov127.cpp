@@ -810,7 +810,7 @@ void UnkStruct_020b7260::func_ov127_0209b32c() {
     f = a - (d >> 1);
     f = (s32) f;
     func_ov127_02099a00(mUnk_48, f, mUnk_10.mUnk_02, mUnk_1c, mUnk_18);
-    func_ov128_020b8ecc(b, mUnk_10.mUnk_02, c, mUnk_1c, mUnk_18, 2, 0);
+    DrawNumberUncapped(b, mUnk_10.mUnk_02, c, mUnk_1c, mUnk_18, 2, 0);
 }
 
 void UnkStruct_020b7260::func_ov127_0209b3e8() {}

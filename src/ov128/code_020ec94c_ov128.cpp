@@ -373,7 +373,7 @@ s32 UnkStruct_020ee494::func_v6() {
     func_ov128_020ed648();
     mUnk_3e30.func_ov128_020ecb00();
     if (a != data_ov128_02104ca0) {
-        func_ov128_020b949c(data_ov128_02104ca0);
+        SetLatestValueAndBeatBestIfLive(data_ov128_02104ca0);
     }
     return 1;
 }
@@ -393,7 +393,7 @@ s32 UnkStruct_020ee494::func_v9() {
             }
         }
     }
-    func_ov128_020baeb4(data_ov128_02104ca0, 4);
+    DrawNumberAndEntry(data_ov128_02104ca0, 4);
     s32 v1 = 1;
     s32 v2 = 1;
     if (mUnk_3e66 == 0) {
@@ -420,7 +420,7 @@ s32 UnkStruct_020ee494::func_v9() {
 }
 
 s32 UnkStruct_020ee494::func_v3() {
-    func_ov128_020b92a0();
+    AddToTableIfLive();
     return 1;
 }
 
@@ -659,7 +659,7 @@ void UnkStruct_020eca84::func_ov128_020ecbb0() {
     if (mUnk_2c == 0) {
         return;
     }
-    func_ov128_020b8ecc(mUnk_04.mUnk_04 >> 12, mUnk_04.mUnk_08 >> 12, mUnk_2a, -1, -1, 0, 0);
+    DrawNumberUncapped(mUnk_04.mUnk_04 >> 12, mUnk_04.mUnk_08 >> 12, mUnk_2a, -1, -1, 0, 0);
 }
 
 void UnkStruct_020eca9c::func_ov128_020ecba0() {

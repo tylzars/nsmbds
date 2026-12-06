@@ -10,9 +10,9 @@
 #include "code_0205803c.h"
 #include "code_020580c4.h"
 
-void func_ov128_020bae54(s32 a);
-void func_ov128_020baeb4(s32 a, s32 b);
-void func_ov128_020baf34(s32 a);
-void func_ov128_020baf64(s32 a);
+void DrawEntryAndNumber(s32 value);
+void DrawNumberAndEntry(s32 value, s32 digitCount);
+void RemoveFromTargetAmountIfLive(s32 amount);
+void AddToTargetAmountIfLive(s32 amount);
 s32 func_ov128_020bb5f8(s32 a);
 void func_ov128_020bb608(s32 a, s32 b, s32 c);

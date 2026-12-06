@@ -332,7 +332,7 @@ void UnkStruct_020e1544::func_ov128_020e5a18() {
     mUnk_3539 = 0;
     mUnk_353a = 0;
     mUnk_3530 = 0;
-    func_ov128_020b949c(0);
+    SetLatestValueAndBeatBestIfLive(0);
     func_ov128_020e44d4();
     func_ov128_020e2134();
 }
@@ -390,8 +390,8 @@ void UnkStruct_020e1544::func_ov128_020e57f0(s32 a) {
     if (mUnk_2520B[a].mUnk_36 != 0) {
         mUnk_2520B[a].mUnk_36--;
         if (mUnk_2520B[a].mUnk_36 == 32) {
-            func_ov128_020e2310(mUnk_2520B[a].mUnk_00, mUnk_2520B[a].mUnk_04, func_ov128_020b952c() + 1);
-            func_ov128_020b949c(func_ov128_020b952c() + 1);
+            func_ov128_020e2310(mUnk_2520B[a].mUnk_00, mUnk_2520B[a].mUnk_04, GetLatestValueIfLive() + 1);
+            SetLatestValueAndBeatBestIfLive(GetLatestValueIfLive() + 1);
         }
     }
     if ((mUnk_2520B[a].mUnk_04 >> 12) < 168) {
@@ -947,7 +947,7 @@ void UnkStruct_020e1544::func_ov128_020e4578() {
     if (mUnk_353a == 0) {
         return;
     }
-    func_ov128_020b9028(mUnk_3534);
+    DrawCenteredNumberAndEntry(mUnk_3534);
 }
 
 void UnkStruct_020e1544::func_ov128_020e44fc() {
@@ -1729,7 +1729,7 @@ void UnkStruct_020e1544::func_ov128_020e25a8() {
     if (v2 != 0) {
         return;
     }
-    if (func_ov128_020b954c()) {
+    if (IsTopValueBeatenIfLive()) {
         func_ov128_020e2554(1);
     } else {
         func_ov128_020e2554(0);
@@ -1749,14 +1749,14 @@ void UnkStruct_020e1544::func_ov128_020e2528() {
     if (mUnk_3520 < 2) {
         return;
     }
-    func_ov128_020bae54(func_ov128_020b9588());
+    DrawEntryAndNumber(GetTopValueIfLive());
 }
 
 void UnkStruct_020e1544::func_ov128_020e24f8() {
     if (mUnk_3520 < 2) {
         return;
     }
-    func_ov128_020baeb4(func_ov128_020b952c(), 6);
+    DrawNumberAndEntry(GetLatestValueIfLive(), 6);
 }
 
 void UnkStruct_020e1544::func_ov128_020e2480(s32 a, s32 b) {
@@ -1851,8 +1851,8 @@ void UnkStruct_020e1544::func_ov128_020e2214() {
     s32 v1;
     for (v1 = 0; v1 < 16; v1++) {
         if (mUnk_3360[v1].mUnk_15 != 0) {
-            func_ov128_020b8ecc(mUnk_3360[v1].mUnk_00 >> 12, mUnk_3360[v1].mUnk_04 >> 12, mUnk_3360[v1].mUnk_16, -1, -1,
-                                0, 0);
+            DrawNumberUncapped(mUnk_3360[v1].mUnk_00 >> 12, mUnk_3360[v1].mUnk_04 >> 12, mUnk_3360[v1].mUnk_16, -1, -1,
+                               0, 0);
         }
     }
 }
