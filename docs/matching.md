@@ -777,7 +777,7 @@
   later) -> each piece in its own local before the call, the narrowing one in a `u8` local placed before the last
   conditional; the local of the first piece declared before the others (ObjE3Ring::func_ov054_02153604).
 - The address of the second argument loaded before the address of the first one -> a `cond ? x : x` with the same value
-  in both arms as that argument: the value is still worked out first (func_ov130_02123824; also the first argument, an
+  in both arms as that argument: the value is still worked out first (InitSoundEngine; also the first argument, an
   address made before the stores that precede the call: NinePartQuad::DrawCorners).
 - A value computed before the vector copy that precedes its call -> a local for the value (func_ov054_021581fc).
 - A frame that nothing is stored to -> objects of a class with a destructor, default constructed and filled field by

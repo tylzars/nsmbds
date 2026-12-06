@@ -219,10 +219,10 @@ BOOL Floater::TryInitModelAndAnimation() {
     u16 c;
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&gFloaterModelFile);
     Unk0205a70c *anm = func_ov130_021249cc(&gFloaterAnmFile);
-    if (!mModel.func_ov130_021252a4(modelResource, anm, 0, 0, 0)) {
+    if (!mModel.TryInitModelAndAnm(modelResource, anm, 0, 0, 0)) {
         return 0;
     }
-    mModel.func_ov130_021251b0(anm, 0, 0, 0x800, 0);
+    mModel.StartAnm(anm, 0, 0, 0x800, 0);
     NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mUnk_58, 2);
     c = data_0208b61c->mUnk_0c;
     if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {

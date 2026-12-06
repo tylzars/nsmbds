@@ -188,7 +188,8 @@ typedef void (UnkStruct_021570b0::*Unk021570b0Fn)();
 
 struct Page {
     Page() : mEnterFunc(0), mHandlerFunc(0), mDrawFunc(0), mUnk_18(0) {}
-    Page(Unk021570b0Fn a, Unk021570b0Fn b, Unk021570b0Fn c) : mEnterFunc(a), mHandlerFunc(b), mDrawFunc(c), mUnk_18(0) {}
+    Page(Unk021570b0Fn a, Unk021570b0Fn b, Unk021570b0Fn c)
+        : mEnterFunc(a), mHandlerFunc(b), mDrawFunc(c), mUnk_18(0) {}
 
     /* 00 */ Unk021570b0Fn mEnterFunc;
     /* 08 */ Unk021570b0Fn mHandlerFunc;

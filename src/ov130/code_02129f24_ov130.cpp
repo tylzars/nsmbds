@@ -511,7 +511,7 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
                 mUnk_c60 = func_02022890_inline(mUnk_c60, 11, 0, 0, 0);
                 mUnk_c64 = func_02022890_inline(mUnk_c64, 12, 0, 0, 0);
             }
-            if (mUnk_c7b == 0 && func_ov130_02122d78() == 0) {
+            if (mUnk_c7b == 0 && CountPlayingSeqsOfPlayerOne() == 0) {
                 func_ov130_021234fc(127, 0x21dd);
                 mUnk_c7b = 1;
             }

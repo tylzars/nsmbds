@@ -176,9 +176,9 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     func_ov130_021249cc(&mLuigiDWinFile);
     func_ov130_021249cc(&mLuigiDWinEndFile);
     func_ov130_021249cc(&mLuigiDLoseFile);
-    mCharacterModel.func_ov130_02124fb8(mCharacterModelHeader, waitFileData, 0, 0, 0);
-    mCharacterModel.mUnk_04.mPtrUser = this;
-    mCharacterModel.func_ov130_02125470(HideNodesNotInMaskCallback, 0, 2, 2);
+    mCharacterModel.TryInitModelAndAnmEntries(mCharacterModelHeader, waitFileData, 0, 0, 0);
+    mCharacterModel.mRenderObject.mPtrUser = this;
+    mCharacterModel.SetRenderObjectCallback(HideNodesNotInMaskCallback, 0, 2, 2);
     mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mUnk_04, 0, 0, 0, 0x800, 0);
     SetIdentityMatrices();
     mUnk_08.x = data_0208b748.mUnk_04;
@@ -191,7 +191,7 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mVisibleNodeMask = mVisibleNodeMask & ~2;
     EnterReadyState();
     mBoardModelHeader = func_ov130_02124a00(&mCasinoBackModelFile);
-    mBoardModel.func_ov130_021255a4(mBoardModelHeader, 0, 0);
+    mBoardModel.InitRenderObject(mBoardModelHeader, 0, 0);
     func_0205a270(mBoardModel.mUnk_58, 1, 15);
     s32 boardMaterial =
         NNS_G3dGetResDictIdxByName((NNSG3dResDict *) ((u8 *) mBoardModel.mUnk_58 + mBoardModel.mUnk_58->mOfsMat + 4),
@@ -584,12 +584,12 @@ void UnkStruct_0209dba8::LoadModelsAndStart() {
     NNSG3dResFileHeader *shadowHeader = func_ov130_02124a00(&mShadowCylinderModelFile);
     void *waitFileData = func_ov130_021249cc(&mKinoWaitFile);
     func_ov130_021249cc(&mKinoWalkFile);
-    mModel.func_ov130_02124fb8(modelHeader, waitFileData, 0, 0, 0);
+    mModel.TryInitModelAndAnmEntries(modelHeader, waitFileData, 0, 0, 0);
     mModel.func_ov130_02124ca8(mKinoWaitFile.mUnk_04, 0, 0, 0, 0x800, 0);
-    mModel.mUnk_04.mPtrUser = this;
-    mModel.func_ov130_02125470(ApplyJointTiltCallback, 0, 6, 2);
+    mModel.mRenderObject.mPtrUser = this;
+    mModel.SetRenderObjectCallback(ApplyJointTiltCallback, 0, 6, 2);
     NNS_G3dMdlSetMdlPolygonIDAll(mModel.mUnk_58, 1);
-    mShadow.func_ov130_02124bf8(shadowHeader, 0, 0);
+    mShadow.LocateModelAndTex(shadowHeader, 0, 0);
     mUnk_104.x = 0x1000;
     mUnk_104.y = 0x1000;
     mUnk_104.z = 0x1000;

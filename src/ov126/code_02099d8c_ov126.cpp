@@ -170,7 +170,7 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
         func_02024ad0(&data_ov130_0213ad08);
     }
     data_ov130_0213ace4 = 0;
-    func_ov130_02122d88();
+    StopAndStartOutputEffect();
     func_ov130_021236b0(18);
     mUnk_370.func_ov130_021243c4(0xe8, 0xaa, 1, 0);
     mUnk_3d0.func_ov130_02124154(0xc8, 8, 1, 0);

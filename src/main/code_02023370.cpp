@@ -37,7 +37,7 @@ extern "C" u8 data_0203cfe4[8] = "Mario2d";
 
 s32 func_020236a4(void) {
     data_ov130_02139638 = 1;
-    func_ov130_02122ef4();
+    ClearPlayableSeqCounts();
     return 0;
 }
 
@@ -60,13 +60,13 @@ s32 func_02023664(void) {
 
 s32 func_0202364c(void) {
     data_ov130_02139638 = 0;
-    func_ov130_02122e5c();
+    SetPlayableSeqCounts();
     return 0;
 }
 
 s32 func_02023630(void) {
     if (data_0208b578 != 0) {
-        func_ov130_02123768();
+        AdvanceSound();
     }
     return 0;
 }
@@ -151,7 +151,7 @@ void KeyHistoryMainLoop(void) {
         func_02005938(0);
         data_0208b534 = 9;
         if (data_0208b578 != 0) {
-            func_ov130_02123768();
+            AdvanceSound();
         }
     }
 }

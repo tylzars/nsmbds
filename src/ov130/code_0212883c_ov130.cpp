@@ -358,7 +358,7 @@ s32 UnkStruct_02138af8::AdvanceOnExecute() {
         case 8:
             mUnk_344 -= 1;
             if (mUnk_344 == 0) {
-                func_ov130_02122d88();
+                StopAndStartOutputEffect();
                 func_ov130_02122f60();
                 func_ov130_02122f74(2);
                 func_0200e7c4(0);

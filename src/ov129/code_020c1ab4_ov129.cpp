@@ -87,7 +87,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
                     mVelocity.y = 2048;
                 }
                 mAnimationIndex = 2;
-                mModelAndAnimation.func_ov130_021251b0(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
+                mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
                 mModelAndAnimation.mUnk_90.mUnk_04 = 0;
                 StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
                 mHandlerFunc = data_ov129_021188fc;
@@ -118,7 +118,7 @@ void UnkStruct_020c3294::StartFallOut() {
     } else {
         func_ov130_021232a8(341);
     }
-    mModelAndAnimation.func_ov130_021251b0(data_ov129_02121ae4, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
     mTimer = 40;
     mHandlerFunc = data_ov129_0211890c;
 }
@@ -167,7 +167,7 @@ void UnkStruct_020c3294::StartTimerBeforeLaunchAtRandomX() {
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
     mVelocity.y = 0;
-    mModelAndAnimation.func_ov130_021251b0(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
+    mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
     mHandlerFunc = data_ov129_02118924;
 }
 
@@ -186,7 +186,7 @@ void UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX() {
         s32 launchSpeedX = mLaunchSpeedX;
         s32 centeredRandom = func_0200e6a4() - 2048;
         mVelocity.x = (s32) (((s64) (centeredRandom << 1) * launchSpeedX + 0x800) >> 12);
-        mModelAndAnimation.func_ov130_021251b0(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
+        mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
         mPrevPos.x = mPos.x;
         mPrevPos.y = mPos.y;
         mPrevPos.z = mPos.z;
@@ -209,7 +209,7 @@ void UnkStruct_020c3294::StartLaunchAlternatingSide() {
     ClearRibbonContactKind();
     mEdgeContactCount = 0;
     mAnimationIndex = 0;
-    mModelAndAnimation.func_ov130_021251b0(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
+    mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
     StartSoundForLocalPlayer(243, mPos.x);
     mUnk_8c = 0;
     mHandlerFunc = data_ov129_0211892c;
@@ -262,7 +262,7 @@ void UnkStruct_020c3294::StartImpulseMove() {
     } else {
         mAnimationIndex = 1;
     }
-    mModelAndAnimation.func_ov130_021251b0(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
+    mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
     mHandlerFunc = data_ov129_02118934;
@@ -308,7 +308,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
                 mVelocity.y = v5;
             }
             mAnimationIndex = 2;
-            mModelAndAnimation.func_ov130_021251b0(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
+            mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
             StartSoundBySideForLocalPlayer();
@@ -383,7 +383,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     }
     ClearRibbonContactKind();
     mEdgeContactCount = 0;
-    mModelAndAnimation.func_ov130_021251b0(data_ov129_02121af0, 0, 1073741824, 2048, 0);
+    mModelAndAnimation.StartAnm(data_ov129_02121af0, 0, 1073741824, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartIdOffsetSoundForLocalPlayer(4, mPos.x);
     StartSoundForLocalPlayer(324, mPos.x);
@@ -414,7 +414,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
         mPos.x = v2;
         if (func_02043464(&mEdgeContactCount, 5, 1) == 0) {
             mAnimationIndex = 2;
-            mModelAndAnimation.func_ov130_021251b0(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
+            mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
             s32 v3 = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
@@ -468,7 +468,7 @@ void UnkStruct_020c3294::StartLaunchUpThenReset() {
     mVelocity.x = 0;
     mVelocity.y = 8192;
     StartSoundForLocalPlayer(341, mPos.x);
-    mModelAndAnimation.func_ov130_021251b0(data_ov129_02121ae4, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     mHandlerFunc = data_ov129_02118944;
 }

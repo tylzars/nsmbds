@@ -243,7 +243,7 @@ void UnkStruct_02024a90::func_0200e510() {
     data_ov130_021395e0 = 0;
     func_ov130_021352d4();
     if (data_0208b578 != 0) {
-        func_ov130_02122e5c();
+        SetPlayableSeqCounts();
     }
     func_02023f04((u8) ((u32 *) &data_02088bdc.mUnk_248.mUnk_08[13][7])[17]);
 }

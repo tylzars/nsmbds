@@ -36,7 +36,7 @@ BOOL PartDropper::InitModelAndFallingParts() {
     func_ov130_021249cc(&mPickAnmFile);
     func_ov130_021249cc(&mLikeAnmFile);
     func_ov130_021249cc(&mHateAnmFile);
-    mModel.func_ov130_021252a4(modelResource, waitFileAnm, 0, 0, 0);
+    mModel.TryInitModelAndAnm(modelResource, waitFileAnm, 0, 0, 0);
     EnterReadyState();
     NNSG3dResFileHeader *partModelResource = func_ov130_02124a00(&mFallingPartModelFile);
     s32 i;
@@ -96,7 +96,7 @@ void Camera::ResetFallingPartsView() {
 }
 
 void PartDropper::EnterReadyState() {
-    mModel.func_ov130_021251b0(mWaitAnmFile.mUnk_04, 0, 0, 0x800, 0);
+    mModel.StartAnm(mWaitAnmFile.mUnk_04, 0, 0, 0x800, 0);
     mHandlerFunc = &PartDropper::NopHandler;
 }
 
@@ -104,7 +104,7 @@ void PartDropper::NopHandler() {}
 
 void PartDropper::StartDropPart() {
     s32 i;
-    mModel.func_ov130_021251b0(mPickAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mPickAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
     mModel.mUnk_90.mUnk_04 = 0;
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
@@ -130,14 +130,14 @@ void PartDropper::AdvanceDropThenEnterReady() {
 const MtxFx43 gFigureIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
 
 void PartDropper::StartLikeFileAnm() {
-    mModel.func_ov130_021251b0(mLikeAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mLikeAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = &PartDropper::func_ov127_0209f598;
 }
 
 void PartDropper::func_ov127_0209f598() {}
 
 void PartDropper::StartHateFileAnm() {
-    mModel.func_ov130_021251b0(mHateAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mHateAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = &PartDropper::func_ov127_0209f53c;
 }
 
@@ -146,7 +146,7 @@ void PartDropper::func_ov127_0209f53c() {}
 const Vec3 gUpVector = {0, 0x1000, 0};
 
 void FallingPart::InitModelAndDeactivate(NNSG3dResFileHeader *modelResource) {
-    mModel.func_ov130_021255a4(modelResource, 0, 0);
+    mModel.InitRenderObject(modelResource, 0, 0);
     mIsActive = 0;
 }
 

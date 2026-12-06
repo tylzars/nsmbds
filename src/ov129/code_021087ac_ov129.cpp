@@ -601,7 +601,7 @@ Thrower::~Thrower() {
 
 void Thrower::InitModelsAndSequences(s32 playerIndex) {
     NNSG3dResFileHeader *bodyModelFile = func_ov130_02124a00(&gBodyModelFile);
-    mBodyModel.func_ov130_02124fb8(bodyModelFile, func_ov130_021249cc(&gStandAnmFile), 0, 0, 0);
+    mBodyModel.TryInitModelAndAnmEntries(bodyModelFile, func_ov130_021249cc(&gStandAnmFile), 0, 0, 0);
     func_ov130_021249cc(&gRunAnmFile);
     func_ov130_021249cc(&gThrowAnmFile);
     func_ov130_021249cc(&gStruckAnmFile);
@@ -610,12 +610,12 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     func_ov130_021249cc(&gLoserSecondAnmFile);
     func_ov130_021249cc(&gLoserThirdAnmFile);
     NNSG3dResFileHeader *headModelFile = func_ov130_02124a00(&gHeadModelFile);
-    mHeadModel.func_ov130_02124fb8(headModelFile, func_ov130_021249cc(&gHeadAnmFile), 0, 0, 0);
+    mHeadModel.TryInitModelAndAnmEntries(headModelFile, func_ov130_021249cc(&gHeadAnmFile), 0, 0, 0);
     gModelTexPltt = mBodyModel.func_ov130_02125434(0)->mTexPlttBase;
-    mBodyModel.mUnk_04.mPtrUser = this;
-    mBodyModel.func_ov130_02125460(SetRenderCallbacks);
-    mHeadModel.mUnk_04.mPtrUser = this;
-    mHeadModel.func_ov130_02125470(SetMaterialPaletteWrapper, 0, 4, 2);
+    mBodyModel.mRenderObject.mPtrUser = this;
+    mBodyModel.SetInitFunc(SetRenderCallbacks);
+    mHeadModel.mRenderObject.mPtrUser = this;
+    mHeadModel.SetRenderObjectCallback(SetMaterialPaletteWrapper, 0, 4, 2);
     mBodyModel.mUnk_90.mUnk_08 = 0x800;
     mPlayerIndex = playerIndex;
     mRunMarkerSequence.func_ov130_02125a7c(&data_ov129_0211e8d8, 2, 0, 1, 1);
@@ -1174,7 +1174,7 @@ Missile::~Missile() {
 }
 
 void Missile::InitModel() {
-    mModel.func_ov130_02124bf8(func_ov130_02124a00(&gMissileModelFile), 0, NULL);
+    mModel.LocateModelAndTex(func_ov130_02124a00(&gMissileModelFile), 0, NULL);
     NNS_G3dMdlSetMdlDiffAll((NNSG3dResMdl *) mModel.mUnk_04, 0x7fff);
     NNS_G3dMdlSetMdlAmbAll((NNSG3dResMdl *) mModel.mUnk_04, 0x418c);
     mIsActive = 0;
@@ -1251,7 +1251,7 @@ void Missile::DrawModelAndTail() {
         v2.y += 0x4000;
     }
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
-    mModel.func_ov130_02124b88(&data_0208b6e8, 1, &missileScale, 0, 0);
+    mModel.DrawMaterialShape(&data_0208b6e8, 1, &missileScale, 0, 0);
     NNS_G3dGeFlushBuffer();
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &positionVectorMatrix);
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &positionMatrix);

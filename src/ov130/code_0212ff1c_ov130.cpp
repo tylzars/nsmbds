@@ -496,7 +496,7 @@ void UnkStruct_02138de4::func_ov130_02130d94() {
     func_02007684(mUnk_118, 0x400);
 }
 
-void UnkStruct_02138de4::func_ov130_02130d64() {
+void UnkStruct_02138de4::UploadMainAndSubBgPalettes() {
     GX_LoadBGPltt(mUnk_118, 0, 0x200);
     GXS_LoadBGPltt((u8 *) mUnk_118 + 0x200, 0, 0x200);
 }
@@ -506,7 +506,7 @@ void UnkStruct_02138de4::func_ov130_02130d30() {
         return;
     }
     mUnk_744 = 0;
-    func_ov130_02130d64();
+    UploadMainAndSubBgPalettes();
 }
 
 void UnkStruct_02138de4::func_ov130_02130ca8() {

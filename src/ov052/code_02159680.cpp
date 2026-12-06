@@ -15,7 +15,6 @@
 #include "code_02066e98.h"
 #include "autoload_2/code_0204c568.h"
 
-
 Unk0215c7b4 data_ov052_0215c7b4[2] = {{0x21,
                                        data_ov052_0215c1f8,
                                        0x22,
@@ -853,8 +852,10 @@ static inline Unk02159fd4Fn func_ov052_0215a170_inline() {
 }
 
 Unk0215cb50 data_ov052_0215cb50[5] = {
-    {func_ov052_0215a73c_inline(), func_ov052_0215a4d8_inline()}, {func_ov052_0215a47c_inline(), func_ov052_0215a438_inline()},
-    {func_ov052_0215a3d4_inline(), func_ov052_0215a3ac_inline()}, {func_ov052_0215a34c_inline(), func_ov052_0215a2bc_inline()},
+    {func_ov052_0215a73c_inline(), func_ov052_0215a4d8_inline()},
+    {func_ov052_0215a47c_inline(), func_ov052_0215a438_inline()},
+    {func_ov052_0215a3d4_inline(), func_ov052_0215a3ac_inline()},
+    {func_ov052_0215a34c_inline(), func_ov052_0215a2bc_inline()},
     {func_ov052_0215a1d8_inline(), func_ov052_0215a170_inline()},
 };
 

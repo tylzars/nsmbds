@@ -448,7 +448,7 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     mModelHeader = func_ov130_02124a00(&mUnk_5c74);
-    mModel.func_ov130_021255a4(mModelHeader, 0, 0);
+    mModel.InitRenderObject(mModelHeader, 0, 0);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     data_0208b594 |= 1;
     ResetGame();

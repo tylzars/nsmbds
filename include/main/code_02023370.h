@@ -5,11 +5,11 @@
 
 extern u8 data_ov130_02139638;
 
-void func_ov130_02122e5c(void);
-void func_ov130_02122ef4(void);
+void SetPlayableSeqCounts(void);
+void ClearPlayableSeqCounts(void);
 void func_ov130_02122f74(s32 a);
 void func_ov130_021232bc(s32 a);
-void func_ov130_02123768(void);
+void AdvanceSound(void);
 void func_ov130_02123904(void);
 
 BOOL func_02023370(void);

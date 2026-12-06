@@ -44,7 +44,7 @@ s32 UnkStruct_02126a38::TryPassCreateGate() {
     GX_LoadBGPltt(data_02039210, 0, 6);
     GXS_LoadBGPltt(data_02039210, 0, 6);
     mUnk_6c = 0;
-    func_ov130_02126c7c();
+    RefreshBg1Scr();
     data_0208b594 = 2;
     data_0208b590 = 2;
     func_02023ba8(0, 0);

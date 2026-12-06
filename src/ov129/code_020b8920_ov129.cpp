@@ -263,7 +263,7 @@ s32 UnkStruct_020b9698::TryPassExecuteGate() {
         return 0;
     }
     if (gSeqStartedLatch != 0) {
-        if (func_ov130_02122d78() == 0) {
+        if (CountPlayingSeqsOfPlayerOne() == 0) {
             func_ov130_02122d28();
             gSeqStartedLatch = 0;
         }

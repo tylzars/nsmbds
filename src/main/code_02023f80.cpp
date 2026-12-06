@@ -90,7 +90,7 @@ void func_02024650(u32 a, u32 b) {
 void func_02024620(void) {
     func_02005924();
     if (data_0208b578 != 0) {
-        func_ov130_02123768();
+        AdvanceSound();
     }
 }
 
@@ -170,7 +170,7 @@ void func_02024244(u32 a, u32 b) {
 s32 func_02024190(void) {
     BOOL x;
     if (data_0208b578 != 0) {
-        func_ov130_02123768();
+        AdvanceSound();
     }
     x = data_020887fc == 9;
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
@@ -198,7 +198,7 @@ void func_0202411c(void) {
     func_02024244(a, b);
     func_020051ec();
     if (data_0208b578 != 0) {
-        func_ov130_02122e5c();
+        SetPlayableSeqCounts();
         func_ov130_021232bc(50);
         func_ov130_02122e94();
         func_ov130_02123688(0);
@@ -245,7 +245,7 @@ void func_02023f80(u32 a, u32 b, BOOL c) {
     if (data_0208b578 != 0) {
         func_ov130_02122e94();
         func_ov130_02123688(0);
-        func_ov130_02123768();
+        AdvanceSound();
     }
     func_020045cc();
 }

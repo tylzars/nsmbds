@@ -122,7 +122,7 @@ void func_ov130_021229d4(void) {
     data_ov130_02137df0 = -1;
     func_02009084();
     func_ov130_02123688(0);
-    func_ov130_02122d88();
+    StopAndStartOutputEffect();
     func_ov130_02122f60();
     func_ov130_02137518(0);
     data_ov130_0213ac60 = 0;

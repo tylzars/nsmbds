@@ -144,7 +144,7 @@ UnkStruct_02125700::UnkStruct_02125700() {}
 
 UnkStruct_02125700::~UnkStruct_02125700() {}
 
-NNSG3dResMdl *func_ov130_021256bc(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c) {
+NNSG3dResMdl *FindModelAndTexUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c) {
     NNSG3dResMdlSet *s = NNS_G3dGetMdlSet(a);
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
     NNSG3dResMdl *m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
@@ -154,17 +154,17 @@ NNSG3dResMdl *func_ov130_021256bc(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **
 
 UnkStruct_021255fc::UnkStruct_021255fc() {
     mUnk_58 = 0;
-    mUnk_5c = 0;
+    mTex = 0;
 }
 
 UnkStruct_021255fc::~UnkStruct_021255fc() {}
 
-BOOL UnkStruct_021255fc::func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 c) {
-    mUnk_58 = func_ov130_021256bc(a, b, &mUnk_5c);
+BOOL UnkStruct_021255fc::InitRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c) {
+    mUnk_58 = FindModelAndTexUnguarded(a, b, &mTex);
     if (mUnk_58 == 0) {
         return 0;
     }
-    NNS_G3dRenderObjInit(&mUnk_04, mUnk_58);
+    NNS_G3dRenderObjInit(&mRenderObject, mUnk_58);
     NNS_G3dMdlSetMdlPolygonIDAll(mUnk_58, c);
     return 1;
 }
@@ -172,10 +172,10 @@ BOOL UnkStruct_021255fc::func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 
 void UnkStruct_021255fc::NopBeforeMatrixRefresh() {}
 
 void UnkStruct_021255fc::func_ov130_02125590() {
-    NNS_G3dDraw(&mUnk_04);
+    NNS_G3dDraw(&mRenderObject);
 }
 
-void UnkStruct_021255fc::func_ov130_02125584() {
+void UnkStruct_021255fc::FlushGlobalState() {
     NNS_G3dGlbFlushP();
 }
 
@@ -188,7 +188,7 @@ void UnkStruct_021255fc::DrawWithScale(const Vec3 *a) {
     } else {
         NNS_G3dGlbSetBaseScale(&data_ov130_02137c00);
     }
-    func_ov130_02125584();
+    FlushGlobalState();
     func_ov130_02125590();
 }
 
@@ -205,16 +205,16 @@ void UnkStruct_021255fc::DrawWithScaleAddress(s32 a) {
     } else {
         NNS_G3dGlbSetBaseScale(&data_ov130_02137bf4);
     }
-    func_ov130_02125584();
+    FlushGlobalState();
     func_ov130_02125590();
 }
 
-void UnkStruct_021255fc::func_ov130_02125470(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d) {
-    NNS_G3dRenderObjSetCallBack(&mUnk_04, a, b, c, d);
+void UnkStruct_021255fc::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d) {
+    NNS_G3dRenderObjSetCallBack(&mRenderObject, a, b, c, d);
 }
 
-void UnkStruct_021255fc::func_ov130_02125460(NNSG3dSbcCallBackFunc a) {
-    NNS_G3dRenderObjSetInitFunc(&mUnk_04, a);
+void UnkStruct_021255fc::SetInitFunc(NNSG3dSbcCallBackFunc a) {
+    NNS_G3dRenderObjSetInitFunc(&mRenderObject, a);
 }
 
 NNSG3dResMatData *UnkStruct_021255fc::func_ov130_02125434(s32 a) {
@@ -225,21 +225,21 @@ NNSG3dResMatData *UnkStruct_021255fc::func_ov130_02125434(s32 a) {
 
 UnkStruct_02125378::UnkStruct_02125378() {
     mUnk_a0 = 0;
-    mUnk_9c = 0;
+    mAnmObj = 0;
     mUnk_a8 = 0;
     mUnk_90.mUnk_04 = 0;
     mUnk_90.mUnk_08 = 0x1000;
 }
 
 UnkStruct_02125378::~UnkStruct_02125378() {
-    if (mUnk_9c != 0) {
-        func_0204c0ac(mUnk_9c);
-        mUnk_9c = 0;
+    if (mAnmObj != 0) {
+        func_0204c0ac(mAnmObj);
+        mAnmObj = 0;
     }
 }
 
-BOOL UnkStruct_02125378::func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e) {
-    if (func_ov130_021255a4(a, c, e) == 0) {
+BOOL UnkStruct_02125378::TryInitModelAndAnm(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e) {
+    if (InitRenderObject(a, c, e) == 0) {
         return 0;
     }
     mUnk_a4 = b;
@@ -252,33 +252,33 @@ BOOL UnkStruct_02125378::func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c
     }
     u32 v2 = NNS_G3dAnmObjCalcSizeRequired(v1, mUnk_58);
     mUnk_a0 = v1;
-    mUnk_9c = (NNSG3dAnmObj *) func_0204c0c4(v2);
-    if (mUnk_9c == 0) {
+    mAnmObj = (NNSG3dAnmObj *) func_0204c0c4(v2);
+    if (mAnmObj == 0) {
         return 0;
     }
     mUnk_a8 = d;
-    NNS_G3dAnmObjInit(mUnk_9c, (const NNSG3dResAnmHeader *) mUnk_a0, mUnk_58, 0);
+    NNS_G3dAnmObjInit(mAnmObj, (const NNSG3dResAnmHeader *) mUnk_a0, mUnk_58, 0);
     mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, 0, 0x1000, 0);
-    NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_9c);
+    NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnmObj);
     return 1;
 }
 
 void UnkStruct_02125378::DrawWithScale(const Vec3 *a) {
-    mUnk_9c->mFrame = mUnk_90.mUnk_04;
+    mAnmObj->mFrame = mUnk_90.mUnk_04;
     UnkStruct_021255fc::DrawWithScale(a);
 }
 
 void UnkStruct_02125378::DrawWithoutTransformSetup() {
-    mUnk_9c->mFrame = mUnk_90.mUnk_04;
+    mAnmObj->mFrame = mUnk_90.mUnk_04;
     UnkStruct_021255fc::DrawWithoutTransformSetup();
 }
 
 void UnkStruct_02125378::DrawWithScaleAddress(s32 a) {
-    mUnk_9c->mFrame = mUnk_90.mUnk_04;
+    mAnmObj->mFrame = mUnk_90.mUnk_04;
     UnkStruct_021255fc::DrawWithScaleAddress(a);
 }
 
-void UnkStruct_02125378::func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e) {
+void UnkStruct_02125378::StartAnm(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e) {
     Unk02018e74A *v1 = (Unk02018e74A *) func_0205a70c(a, b);
     if (mUnk_a0 == v1) {
         mUnk_90.func_0201fe74(c);
@@ -288,17 +288,17 @@ void UnkStruct_02125378::func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d
     mUnk_a0 = v1;
     mUnk_a4 = a;
     mUnk_a8 = b;
-    NNS_G3dRenderObjRemoveAnmObj(&mUnk_04, mUnk_9c);
-    NNS_G3dAnmObjInit(mUnk_9c, (const NNSG3dResAnmHeader *) v1, mUnk_58, 0);
+    NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnmObj);
+    NNS_G3dAnmObjInit(mAnmObj, (const NNSG3dResAnmHeader *) v1, mUnk_58, 0);
     mUnk_90.func_0201fe9c(v1->mUnk_04, c, d, e);
-    NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_9c);
+    NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnmObj);
 }
 
 UnkStruct_0212509cB::UnkStruct_0212509cB() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_a8[i].mUnk_00 = 0;
-        mUnk_a8[i].mUnk_04 = 0;
+        mUnk_a8[i].mAnmObj = 0;
+        mUnk_a8[i].mAdded = 0;
     }
     mUnk_a4 = 0;
     mUnk_b8 = 0;
@@ -313,18 +313,18 @@ UnkStruct_0212509cB::UnkStruct_0212509cB() {
 UnkStruct_0212509cB::~UnkStruct_0212509cB() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (mUnk_a8[i].mUnk_00 != 0) {
-            func_0204c0ac(mUnk_a8[i].mUnk_00);
-            mUnk_a8[i].mUnk_00 = 0;
+        if (mUnk_a8[i].mAnmObj != 0) {
+            func_0204c0ac(mUnk_a8[i].mAnmObj);
+            mUnk_a8[i].mAnmObj = 0;
         }
     }
 }
 
-BOOL UnkStruct_0212509cB::func_ov130_02124fb8(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e) {
+BOOL UnkStruct_0212509cB::TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e) {
     s32 i;
     Unk02018e74A *r;
     u32 n;
-    if (func_ov130_021255a4(a, c, e) == 0) {
+    if (InitRenderObject(a, c, e) == 0) {
         return 0;
     }
     mUnk_9c = b;
@@ -334,50 +334,50 @@ BOOL UnkStruct_0212509cB::func_ov130_02124fb8(NNSG3dResFileHeader *a, void *b, u
     }
     n = NNS_G3dAnmObjCalcSizeRequired(r, mUnk_58);
     for (i = 0; i < 2; i++) {
-        mUnk_a8[i].mUnk_00 = (NNSG3dAnmObj *) func_0204c0c4(n);
-        if (mUnk_a8[i].mUnk_00 == 0) {
+        mUnk_a8[i].mAnmObj = (NNSG3dAnmObj *) func_0204c0c4(n);
+        if (mUnk_a8[i].mAnmObj == 0) {
             return 0;
         }
-        NNS_G3dAnmObjInit(mUnk_a8[i].mUnk_00, r, mUnk_58, 0);
+        NNS_G3dAnmObjInit(mUnk_a8[i].mAnmObj, r, mUnk_58, 0);
     }
     mUnk_a0 = r;
     mUnk_b8 = d;
     mUnk_90.func_0201fe9c(r->mUnk_04, 0, 0x1000, 0);
-    func_ov130_02124f98(&mUnk_a8[mUnk_c8]);
+    AddAnmObjEntry(&mUnk_a8[mUnk_c8]);
     return 1;
 }
 
-void UnkStruct_0212509cB::func_ov130_02124f98(Unk0212509cB *a) {
-    NNS_G3dRenderObjAddAnmObj(&mUnk_04, a->mUnk_00);
-    a->mUnk_04 = 1;
+void UnkStruct_0212509cB::AddAnmObjEntry(Unk0212509cB *a) {
+    NNS_G3dRenderObjAddAnmObj(&mRenderObject, a->mAnmObj);
+    a->mAdded = 1;
 }
 
-void UnkStruct_0212509cB::func_ov130_02124f6c(Unk0212509cB *a) {
-    if (a->mUnk_04 == 0) {
+void UnkStruct_0212509cB::RemoveAnmObjEntry(Unk0212509cB *a) {
+    if (a->mAdded == 0) {
         return;
     }
-    NNS_G3dRenderObjRemoveAnmObj(&mUnk_04, a->mUnk_00);
-    a->mUnk_04 = 0;
+    NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, a->mAnmObj);
+    a->mAdded = 0;
 }
 
 void UnkStruct_0212509cB::DrawWithScale(const Vec3 *a) {
-    mUnk_a8[mUnk_c8].mUnk_00->mFrame = mUnk_90.mUnk_04;
-    mUnk_a8[mUnk_c8].mUnk_00->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mUnk_00->mRatio = 0x1000 - mUnk_c0;
+    mUnk_a8[mUnk_c8].mAnmObj->mFrame = mUnk_90.mUnk_04;
+    mUnk_a8[mUnk_c8].mAnmObj->mRatio = mUnk_c0;
+    mUnk_a8[mUnk_c9].mAnmObj->mRatio = 0x1000 - mUnk_c0;
     UnkStruct_021255fc::DrawWithScale(a);
 }
 
 void UnkStruct_0212509cB::DrawWithoutTransformSetup() {
-    mUnk_a8[mUnk_c8].mUnk_00->mFrame = mUnk_90.mUnk_04;
-    mUnk_a8[mUnk_c8].mUnk_00->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mUnk_00->mRatio = 0x1000 - mUnk_c0;
+    mUnk_a8[mUnk_c8].mAnmObj->mFrame = mUnk_90.mUnk_04;
+    mUnk_a8[mUnk_c8].mAnmObj->mRatio = mUnk_c0;
+    mUnk_a8[mUnk_c9].mAnmObj->mRatio = 0x1000 - mUnk_c0;
     UnkStruct_021255fc::DrawWithoutTransformSetup();
 }
 
 void UnkStruct_0212509cB::DrawWithScaleAddress(s32 a) {
-    mUnk_a8[mUnk_c8].mUnk_00->mFrame = mUnk_90.mUnk_04;
-    mUnk_a8[mUnk_c8].mUnk_00->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mUnk_00->mRatio = 0x1000 - mUnk_c0;
+    mUnk_a8[mUnk_c8].mAnmObj->mFrame = mUnk_90.mUnk_04;
+    mUnk_a8[mUnk_c8].mAnmObj->mRatio = mUnk_c0;
+    mUnk_a8[mUnk_c9].mAnmObj->mRatio = 0x1000 - mUnk_c0;
     UnkStruct_021255fc::DrawWithScaleAddress(a);
 }
 
@@ -391,7 +391,7 @@ void UnkStruct_0212509cB::func_ov130_02124e34() {
         return;
     }
     mUnk_c0 = 0x1000;
-    func_ov130_02124f6c(&mUnk_a8[mUnk_c9]);
+    RemoveAnmObjEntry(&mUnk_a8[mUnk_c9]);
 }
 
 void UnkStruct_0212509cB::func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 d, s32 e, u16 f) {
@@ -402,7 +402,7 @@ void UnkStruct_0212509cB::func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 
         return;
     }
     if (mUnk_bc == b && mUnk_c0 != 0x1000) {
-        mUnk_c0 = mUnk_a8[mUnk_c9].mUnk_00->mRatio;
+        mUnk_c0 = mUnk_a8[mUnk_c9].mAnmObj->mRatio;
     } else {
         mUnk_c0 = 0;
     }
@@ -412,34 +412,34 @@ void UnkStruct_0212509cB::func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 
     mUnk_b8 = b;
     mUnk_c9 = mUnk_c8;
     mUnk_c8 = (mUnk_c8 + 1) & 1;
-    func_ov130_02124f6c(&mUnk_a8[mUnk_c8]);
-    NNS_G3dAnmObjInit(mUnk_a8[mUnk_c8].mUnk_00, r, mUnk_58, 0);
-    func_ov130_02124f98(&mUnk_a8[mUnk_c8]);
+    RemoveAnmObjEntry(&mUnk_a8[mUnk_c8]);
+    NNS_G3dAnmObjInit(mUnk_a8[mUnk_c8].mAnmObj, r, mUnk_58, 0);
+    AddAnmObjEntry(&mUnk_a8[mUnk_c8]);
     mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, d, e, f);
     if (c <= 0) {
         mUnk_c0 = 0x1000;
-        func_ov130_02124f6c(&mUnk_a8[mUnk_c9]);
+        RemoveAnmObjEntry(&mUnk_a8[mUnk_c9]);
         return;
     }
     mUnk_c4 = FX_Div(0x1000, (c + 1) << 12);
-    mUnk_a8[mUnk_c8].mUnk_00->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mUnk_00->mRatio = 0x1000 - mUnk_c0;
+    mUnk_a8[mUnk_c8].mAnmObj->mRatio = mUnk_c0;
+    mUnk_a8[mUnk_c9].mAnmObj->mRatio = 0x1000 - mUnk_c0;
 }
 
 UnkStruct_02124c48::UnkStruct_02124c48() {}
 
 UnkStruct_02124c48::~UnkStruct_02124c48() {}
 
-void UnkStruct_02124c48::func_ov130_02124bf8(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c) {
+void UnkStruct_02124c48::LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c) {
     NNSG3dResMdlSet *s = NNS_G3dGetMdlSet(a);
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
     mUnk_04 = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
     if (c != 0) {
-        mUnk_08 = NNS_G3dGetTex(c);
+        mTex = NNS_G3dGetTex(c);
     }
 }
 
-void UnkStruct_02124c48::func_ov130_02124b88(void *a, s32 b, void *c, s32 d, s32 e) {
+void UnkStruct_02124c48::DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e) {
     NNS_G3dGeBufferOP_N(0x17, &data_027e0114, 12);
     NNS_G3dGeBufferOP_N(0x19, a, 12);
     if (c != 0) {
@@ -461,9 +461,9 @@ void UnkStruct_02124c48::func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8
     m->mPolyAttr |= (e << 16) | 0x70;
     data_0208b6e8 = *a;
     data_0208b6e8.mRows[3].y += 0x2000;
-    func_ov130_02124b88(&data_0208b6e8, 1, v1, 0, 0);
+    DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);
     m = OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
     m->mPolyAttr &= 0xc0ffff0f;
     m->mPolyAttr |= 0x010000b0;
-    func_ov130_02124b88(&data_0208b6e8, 1, v1, 0, 0);
+    DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);
 }

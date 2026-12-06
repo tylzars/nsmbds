@@ -8,11 +8,11 @@ extern Unk02010aa8 data_0203d0f4;
 extern Unk02010aa8 data_0203d130;
 extern Unk02010aa8 data_0203d16c;
 
-void func_ov130_02122e5c(void);
+void SetPlayableSeqCounts(void);
 void func_ov130_02122e94(void);
 void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
-void func_ov130_02123768(void);
+void AdvanceSound(void);
 
 void func_02023f80(u32 a, u32 b, BOOL c);
 void func_0202411c(void);

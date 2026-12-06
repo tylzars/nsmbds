@@ -32,7 +32,7 @@ typedef struct Unk02139700 {
     s32 func_ov130_02122aa8(s32 b, s32 c, s16 d);
     Unk02139708 *func_ov130_02122b68(s32 b);
     void func_ov130_02122bf8();
-    void func_ov130_02122c54();
+    void InitEntrySndHandles();
     void func_ov130_02122c84();
     /* 000 */ s32 mUnk_000;
     /* 004 */ u8 mUnk_004;
@@ -57,8 +57,8 @@ typedef struct Unk02137f60 {
 extern Unk02137f60 data_ov130_02137f60[];
 
 typedef struct Unk021385b0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mPlayerNo;
+    /* 04 */ s32 mPlayableSeqCount;
 } Unk021385b0;
 extern Unk021385b0 data_ov130_021385b0[];
 
@@ -101,7 +101,7 @@ public:
     virtual void SetEntryCount() = 0;
     virtual char *GetEntryText(s32 a) = 0;
     virtual void RequestEntryScene(s32 a) = 0;
-    void func_ov130_02126c7c();
+    void RefreshBg1Scr();
     void func_ov130_02126fc8();
     BOOL func_ov130_02127050();
     BOOL func_ov130_02127110();
@@ -884,7 +884,7 @@ public:
     void func_ov130_02130680();
     void func_ov130_02130990();
     void func_ov130_02130d30();
-    void func_ov130_02130d64();
+    void UploadMainAndSubBgPalettes();
     void func_ov130_02130d94();
     void func_ov130_02130dd4();
     void func_ov130_02130e00();

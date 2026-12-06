@@ -41,7 +41,7 @@ Unk02105e3cB::~Unk02105e3cB() {
 }
 
 void Unk02105e3cB::InitModel() {
-    mModel.func_ov130_021255a4(func_ov130_02124a00(&gBallModelFile), 0, 0);
+    mModel.InitRenderObject(func_ov130_02124a00(&gBallModelFile), 0, 0);
 }
 
 void Unk02105e3cB::ResetToStartPos() {

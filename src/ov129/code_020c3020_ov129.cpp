@@ -172,7 +172,7 @@ BOOL UnkStruct_020c3294::TryInitModelAndAnimation() {
     data_ov129_02121af0 = func_ov130_021249cc(&data_ov129_02121b4c);
     data_ov129_02121ae4 = func_ov130_021249cc(&data_ov129_02121b44);
     data_ov129_02121adc = func_ov130_021249cc(&data_ov129_02121b2c);
-    BOOL result = mModelAndAnimation.func_ov130_021252a4(modelFile, data_ov129_02121af8, 0, 0, 0);
+    BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelFile, data_ov129_02121af8, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != 0) {
         gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
@@ -194,7 +194,7 @@ void UnkStruct_020c3294::ResetToStart() {
     mVelocity.z = (s32) data_0208b748.mUnk_0c;
     mGravity = 0;
     mEdgeContactCount = 0;
-    mModelAndAnimation.func_ov130_021251b0(data_ov129_02121af8, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(data_ov129_02121af8, 0, 0, 2048, 0);
     mHandlerFunc = data_ov129_02118954;
 }
 
