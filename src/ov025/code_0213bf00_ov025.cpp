@@ -504,7 +504,7 @@ s32 UnkStruct_021416c4::func_v6() {
     return TRUE;
 }
 
-UnkStruct_021416c4::~UnkStruct_021416c4() {}
+inline UnkStruct_021416c4::~UnkStruct_021416c4() {}
 
 Unk021416c4Fn data_ov025_02141e20 = &UnkStruct_021416c4::func_ov025_0213cb90;
 Unk021416c4Fn data_ov025_02141e28 = &UnkStruct_021416c4::func_ov025_0213c13c;

@@ -1661,4 +1661,4 @@ UnkStruct_020e7368::~UnkStruct_020e7368() {}
 
 UnkStruct_020e7330::~UnkStruct_020e7330() {}
 
-UnkStruct_020e7260::~UnkStruct_020e7260() {}
+inline UnkStruct_020e7260::~UnkStruct_020e7260() {}

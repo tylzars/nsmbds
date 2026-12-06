@@ -327,8 +327,8 @@ _Z19func_ov129_020c58e4v kind:function(arm,size=0x4c) addr:0x020c58e4
 _Z19func_ov129_020c5930i kind:function(arm,size=0x5c) addr:0x020c5930
 _Z19func_ov129_020c598cP18UnkStruct_020c3ab0i kind:function(arm,size=0xac) addr:0x020c598c
 _Z19func_ov129_020c5a38P11Unk02044280S0_i kind:function(arm,size=0x4d0) addr:0x020c5a38
-_ZN18UnkStruct_020c5f08D1Ev kind:function(arm,size=0xac) addr:0x020c5f08
-_ZN18UnkStruct_020c5f08D0Ev kind:function(arm,size=0xb4) addr:0x020c5fb4
+_ZN18UnkStruct_020c5f08D1Ev kind:function(arm,size=0xac) addr:0x020c5f08 weak
+_ZN18UnkStruct_020c5f08D0Ev kind:function(arm,size=0xb4) addr:0x020c5fb4 weak
 _ZN18UnkStruct_020c5f088func_v33Ev kind:function(arm,size=0x18) addr:0x020c6068
 _ZN18UnkStruct_020c5f088func_v32Ev kind:function(arm,size=0x4) addr:0x020c6080
 _ZN18UnkStruct_020c5f0824ShuffleCorrectLanesOfEndEii kind:function(arm,size=0x144) addr:0x020c6084
@@ -556,8 +556,8 @@ _ZN18UnkStruct_020d0b147func_v9Ev kind:function(arm,size=0x24) addr:0x020d2d80
 _ZN18UnkStruct_020d0b147func_v6Ev kind:function(arm,size=0x54) addr:0x020d2da4
 _ZN18UnkStruct_020d0b147func_v0Ev kind:function(arm,size=0x1f0) addr:0x020d2df8
 _Z19func_ov129_020d2fe8v kind:function(arm,size=0x30) addr:0x020d2fe8
-_ZN18UnkStruct_020d3018D1Ev kind:function(arm,size=0x20) addr:0x020d3018
-_ZN18UnkStruct_020d3018D0Ev kind:function(arm,size=0x28) addr:0x020d3038
+_ZN18UnkStruct_020d3018D1Ev kind:function(arm,size=0x20) addr:0x020d3018 weak
+_ZN18UnkStruct_020d3018D0Ev kind:function(arm,size=0x28) addr:0x020d3038 weak
 _ZN18UnkStruct_020d301820UploadTileCycleImageEii kind:function(arm,size=0x90) addr:0x020d3060
 _ZN18UnkStruct_020d301817AdvanceTileCyclesEv kind:function(arm,size=0xe8) addr:0x020d30f0
 _ZN18UnkStruct_020d301815ResetTileCyclesEv kind:function(arm,size=0x84) addr:0x020d31d8
@@ -1095,8 +1095,8 @@ _ZN18UnkStruct_020ead907func_v9Ev kind:function(arm,size=0x60) addr:0x020ebfc8
 _ZN18UnkStruct_020ead907func_v6Ev kind:function(arm,size=0x84) addr:0x020ec028
 _ZN18UnkStruct_020ead907func_v0Ev kind:function(arm,size=0x118) addr:0x020ec0ac
 _Z19func_ov129_020ec1c4v kind:function(arm,size=0x7c) addr:0x020ec1c4
-_ZN18UnkStruct_020ec240D1Ev kind:function(arm,size=0x68) addr:0x020ec240
-_ZN18UnkStruct_020ec240D0Ev kind:function(arm,size=0x70) addr:0x020ec2a8
+_ZN18UnkStruct_020ec240D1Ev kind:function(arm,size=0x68) addr:0x020ec240 weak
+_ZN18UnkStruct_020ec240D0Ev kind:function(arm,size=0x70) addr:0x020ec2a8 weak
 _ZN17MultiRisingTargetD1Ev kind:function(arm,size=0x54) addr:0x020ec318
 _ZN9MultiPileD1Ev kind:function(arm,size=0x78) addr:0x020ec36c
 _ZN18UnkStruct_020ec24014AdvanceTargetsEv kind:function(arm,size=0x30) addr:0x020ec3e4
@@ -1187,8 +1187,8 @@ _ZN18UnkStruct_020f07e48func_v19Ei kind:function(arm,size=0xf0) addr:0x020f07e4
 _ZN18UnkStruct_020f07e47func_v0Ev kind:function(arm,size=0x120) addr:0x020f08d4
 _Z19func_ov129_020f09f4v kind:function(arm,size=0xc4) addr:0x020f09f4
 _ZN10MultiPieceC1Ev kind:function(arm,size=0x30) addr:0x020f0ab8
-_ZN18UnkStruct_020f0ae8D1Ev kind:function(arm,size=0x34) addr:0x020f0ae8
-_ZN18UnkStruct_020f0ae8D0Ev kind:function(arm,size=0x3c) addr:0x020f0b1c
+_ZN18UnkStruct_020f0ae8D1Ev kind:function(arm,size=0x34) addr:0x020f0ae8 weak
+_ZN18UnkStruct_020f0ae8D0Ev kind:function(arm,size=0x3c) addr:0x020f0b1c weak
 _ZN18UnkStruct_020f0ae814AddBonusSparksEi kind:function(arm,size=0xf0) addr:0x020f0b58
 _ZN18UnkStruct_020f0ae815DrawBonusSparksEv kind:function(arm,size=0x94) addr:0x020f0c48
 _ZN18UnkStruct_020f0ae818AdvanceBonusSparksEv kind:function(arm,size=0xdc) addr:0x020f0cdc
@@ -1728,8 +1728,8 @@ _Z15GetTeamOfPlayeri kind:function(arm,size=0x18) addr:0x0210d2e4
 _ZN18UnkStruct_021087ac20LoadBgAndObjGraphicsEv kind:function(arm,size=0x178) addr:0x0210d2fc
 _Z19func_ov129_0210d474v kind:function(arm,size=0x120) addr:0x0210d474
 _ZN10ScoreTokenC1Ev kind:function(arm,size=0x38) addr:0x0210d594
-_ZN18UnkStruct_0210d5ccD1Ev kind:function(arm,size=0x9c) addr:0x0210d5cc
-_ZN18UnkStruct_0210d5ccD0Ev kind:function(arm,size=0xa4) addr:0x0210d668
+_ZN18UnkStruct_0210d5ccD1Ev kind:function(arm,size=0x9c) addr:0x0210d5cc weak
+_ZN18UnkStruct_0210d5ccD0Ev kind:function(arm,size=0xa4) addr:0x0210d668 weak
 _ZN17MultiDraggedActorD1Ev kind:function(arm,size=0x28) addr:0x0210d70c
 _ZN13MultiEdgeShotD1Ev kind:function(arm,size=0x14) addr:0x0210d734
 _ZN11MultiFallerD1Ev kind:function(arm,size=0x14) addr:0x0210d748
@@ -1775,8 +1775,8 @@ _Z19func_ov129_02110304v kind:function(arm,size=0xd4) addr:0x02110304
 _ZN11MultiFallerC1Ev kind:function(arm,size=0x14) addr:0x021103d8
 _ZN13MultiEdgeShotC1Ev kind:function(arm,size=0x14) addr:0x021103ec
 _ZN17MultiDraggedActorC1Ev kind:function(arm,size=0x28) addr:0x02110400
-_ZN18UnkStruct_02110428D1Ev kind:function(arm,size=0x3c) addr:0x02110428
-_ZN18UnkStruct_02110428D0Ev kind:function(arm,size=0x44) addr:0x02110464
+_ZN18UnkStruct_02110428D1Ev kind:function(arm,size=0x3c) addr:0x02110428 weak
+_ZN18UnkStruct_02110428D0Ev kind:function(arm,size=0x44) addr:0x02110464 weak
 _ZN18UnkStruct_021104289DrawExtraEv kind:function(arm,size=0x4c) addr:0x021104a8
 _ZN18UnkStruct_0211042812AdvanceExtraEv kind:function(arm,size=0x5c) addr:0x021104f4
 _ZN18UnkStruct_0211042810StartExtraEv kind:function(arm,size=0x6c) addr:0x02110550
@@ -2084,44 +2084,44 @@ gMultiRoamerSpeedKindByPattern kind:data(any) addr:0x021161cc
 gMultiRoamerStartKindByPattern kind:data(any) addr:0x021161e0
 gExtraImageIndices kind:data(any) addr:0x021161f4
 gMultiTrapPointOffsets kind:data(any) addr:0x02116214
-gMultiRoamerCountByPattern kind:data(any) addr:0x0211623c
+gMultiRoamerCountByPattern kind:data(word[15]) addr:0x0211623c
 gMultiDrawingBgColors kind:data(any) addr:0x02116278
 __sinit_ov129_02116298 kind:function(arm,size=0x4) addr:0x02116298
 __sinit_ov129_0211629c kind:function(arm,size=0x194) addr:0x0211629c
 __sinit_ov129_02116430 kind:function(arm,size=0x17c) addr:0x02116430
 __sinit_code_020ccd94_ov129.cpp kind:function(arm,size=0x1cc) addr:0x021165ac local
 __sinit_ov129_02116778 kind:function(arm,size=0x238) addr:0x02116778
-__sinit_ov129_021169b0 kind:function(arm,size=0x150) addr:0x021169b0
+__sinit_code_020d3018_ov129.cpp kind:function(arm,size=0x150) addr:0x021169b0 local
 __sinit_ov129_02116b00 kind:function(arm,size=0x98) addr:0x02116b00
 __sinit_ov129_02116b98 kind:function(arm,size=0x2ac) addr:0x02116b98
 __sinit_ov129_02116e44 kind:function(arm,size=0xa0) addr:0x02116e44
 __sinit_ov129_02116ee4 kind:function(arm,size=0x250) addr:0x02116ee4
 __sinit_ov129_02117134 kind:function(arm,size=0x2e0) addr:0x02117134
 __sinit_ov129_02117414 kind:function(arm,size=0x150) addr:0x02117414
-__sinit_ov129_02117564 kind:function(arm,size=0x278) addr:0x02117564
+__sinit_code_020f0ae8_ov129.cpp kind:function(arm,size=0x278) addr:0x02117564 local
 __sinit_ov129_021177dc kind:function(arm,size=0x300) addr:0x021177dc
 __sinit_ov129_02117adc kind:function(arm,size=0x290) addr:0x02117adc
 __sinit_ov129_02117d6c kind:function(arm,size=0x1b4) addr:0x02117d6c
 __sinit_ov129_02117f20 kind:function(arm,size=0x1f4) addr:0x02117f20
-__sinit_ov129_02118114 kind:function(arm,size=0x228) addr:0x02118114
+__sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 local
 .p__sinit_ov129_02116298 kind:data(word) addr:0x0211833c
 .p__sinit_ov129_0211629c kind:data(word) addr:0x02118340
 .p__sinit_ov129_02116430 kind:data(word) addr:0x02118344
 .p__sinit_code_020ccd94_ov129.cpp kind:data(word) addr:0x02118348 local
 .p__sinit_ov129_02116778 kind:data(word) addr:0x0211834c
-.p__sinit_ov129_021169b0 kind:data(word) addr:0x02118350
+.p__sinit_code_020d3018_ov129.cpp kind:data(word) addr:0x02118350 local
 .p__sinit_ov129_02116b00 kind:data(word) addr:0x02118354
 .p__sinit_ov129_02116b98 kind:data(word) addr:0x02118358
 .p__sinit_ov129_02116e44 kind:data(word) addr:0x0211835c
 .p__sinit_ov129_02116ee4 kind:data(word) addr:0x02118360
 .p__sinit_ov129_02117134 kind:data(word) addr:0x02118364
 .p__sinit_ov129_02117414 kind:data(word) addr:0x02118368
-.p__sinit_ov129_02117564 kind:data(word) addr:0x0211836c
+.p__sinit_code_020f0ae8_ov129.cpp kind:data(word) addr:0x0211836c local
 .p__sinit_ov129_021177dc kind:data(word) addr:0x02118370
 .p__sinit_ov129_02117adc kind:data(word) addr:0x02118374
 .p__sinit_ov129_02117d6c kind:data(word) addr:0x02118378
 .p__sinit_ov129_02117f20 kind:data(word) addr:0x0211837c
-.p__sinit_ov129_02118114 kind:data(word) addr:0x02118380
+.p__sinit_code_02110428_ov129.cpp kind:data(word) addr:0x02118380 local
 gPlayerOrder kind:data(any) addr:0x021183a0
 _ZTV18UnkStruct_020b9698 kind:data(word[34]) addr:0x021183b0
 _ZTV18UnkStruct_020b979c kind:data(word[34]) addr:0x02118438
@@ -2432,7 +2432,7 @@ gSecondSetMissedImageIndices kind:data(any) addr:0x021195e8
 gBallMissedImageFrameCounts kind:data(any) addr:0x02119608
 _ZTV18UnkStruct_020d3018 kind:data(any) addr:0x02119628
 data_ov129_02119630 kind:data(any) addr:0x02119630
-gBallImageTable kind:data(any) addr:0x021196b0
+gBallImageTable kind:data(word[48]) addr:0x021196b0
 @4749 kind:data(any) addr:0x02119770 local
 @4760 kind:data(any) addr:0x02119778 local
 @4833 kind:data(any) addr:0x02119780 local
@@ -3836,7 +3836,7 @@ data_ov129_0212261c kind:bss addr:0x0212261c
 gReflectingImageStateAdvanceFuncs kind:bss addr:0x02122628
 gMultiRoundStateAdvanceFuncs kind:bss addr:0x02122640
 gMultiIntroActorStateAdvanceFuncs kind:bss addr:0x02122668
-gMultiRoamerStateAdvanceFuncs kind:bss addr:0x02122690
+gMultiRoamerStateAdvanceFuncs kind:bss(size=0x40) addr:0x02122690
 gMultiPixelRowScratch kind:bss(size=0x4) addr:0x021226d0
 _ZTV13DraggableCard kind:data(any) addr:0x0211b3e0
 _ZTV18UnkStruct_02100d04 kind:data(any) addr:0x0211b3fc

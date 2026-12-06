@@ -1962,4 +1962,4 @@ ScoreToken::~ScoreToken() {}
 
 Supply::~Supply() {}
 
-UnkStruct_021087ac::~UnkStruct_021087ac() {}
+inline UnkStruct_021087ac::~UnkStruct_021087ac() {}

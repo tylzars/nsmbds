@@ -1238,4 +1238,4 @@ UnkStruct_0201325c *CreateWithMaskedParam(UnkStruct_02039208 *pos, u32 param) {
     return func_ov000_020a0b64(0x28, (param & 0x1113) | 0x8000, pos, 0, 0, 0);
 }
 
-UnkStruct_021526e0::~UnkStruct_021526e0() {}
+inline UnkStruct_021526e0::~UnkStruct_021526e0() {}

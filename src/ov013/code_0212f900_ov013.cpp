@@ -3626,4 +3626,4 @@ BOOL KoopaNew::func_v21() {
 
 UnkStruct_0212fae0::~UnkStruct_0212fae0() {}
 
-KoopaNew::~KoopaNew() {}
+inline KoopaNew::~KoopaNew() {}

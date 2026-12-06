@@ -1726,4 +1726,4 @@ void UnkStruct_020ee5b0::DrawParticles() {
 
 UnkStruct_020ee7d0::~UnkStruct_020ee7d0() {}
 
-UnkStruct_020ee5b0::~UnkStruct_020ee5b0() {}
+inline UnkStruct_020ee5b0::~UnkStruct_020ee5b0() {}

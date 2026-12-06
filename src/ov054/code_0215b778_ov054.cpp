@@ -669,4 +669,4 @@ BOOL UnkStruct_0216e058::func_v21() {
     return 0;
 }
 
-UnkStruct_0216e058::~UnkStruct_0216e058() {}
+inline UnkStruct_0216e058::~UnkStruct_0216e058() {}

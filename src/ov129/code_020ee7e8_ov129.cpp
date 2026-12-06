@@ -1043,4 +1043,4 @@ BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
 
 MultiPiece::~MultiPiece() {}
 
-UnkStruct_020f07e4::~UnkStruct_020f07e4() {}
+inline UnkStruct_020f07e4::~UnkStruct_020f07e4() {}

@@ -155,7 +155,7 @@ void UnkStruct_020e58f0::func_ov008_020cccd4() {
     (this->*mUnk_108)();
 }
 
-UnkStruct_020e58f0::~UnkStruct_020e58f0() {}
+inline UnkStruct_020e58f0::~UnkStruct_020e58f0() {}
 
 extern void (UnkStruct_020e58f0::*data_ov008_020e58d8)();
 extern void (UnkStruct_020e58f0::*data_ov008_020e58e0)();

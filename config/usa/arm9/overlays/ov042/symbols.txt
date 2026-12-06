@@ -68,8 +68,8 @@ _Z19func_ov042_0214a8f8v kind:function(arm,size=0x64) addr:0x0214a8f8
 _Z19func_ov042_0214a95cv kind:function(arm,size=0x58) addr:0x0214a95c
 _ZN18UnkStruct_0214a9b4D1Ev kind:function(arm,size=0xac) addr:0x0214a9b4 weak
 _ZN18UnkStruct_0214a9b4D0Ev kind:function(arm,size=0xb4) addr:0x0214aa60 weak
-_ZN12ObjRotCannonD1Ev kind:function(arm,size=0xc4) addr:0x0214ab14
-_ZN12ObjRotCannonD0Ev kind:function(arm,size=0xcc) addr:0x0214abd8
+_ZN12ObjRotCannonD1Ev kind:function(arm,size=0xc4) addr:0x0214ab14 weak
+_ZN12ObjRotCannonD0Ev kind:function(arm,size=0xcc) addr:0x0214abd8 weak
 _ZN12ObjRotCannon8func_v21Ev kind:function(arm,size=0x28) addr:0x0214aca4
 _ZN12ObjRotCannon7func_v3Ev kind:function(arm,size=0x1c) addr:0x0214accc
 _ZN12ObjRotCannon8func_v12Ev kind:function(arm,size=0x4) addr:0x0214ace8
@@ -86,8 +86,8 @@ _ZN12ObjRotCannon14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe0) addr:0x0
 _ZN12ObjRotCannon8func_v15Ev kind:function(arm,size=0x74) addr:0x0214bb84
 _ZN12ObjRotCannon21LoadObjRotCannonFilesEv kind:function(arm,size=0x38) addr:0x0214bbf8
 _Z18CreateObjRotCannonv kind:function(arm,size=0xbc) addr:0x0214bc30
-_ZN7BombheiD1Ev kind:function(arm,size=0x68) addr:0x0214bcec
-_ZN7BombheiD0Ev kind:function(arm,size=0x70) addr:0x0214bd54
+_ZN7BombheiD1Ev kind:function(arm,size=0x68) addr:0x0214bcec weak
+_ZN7BombheiD0Ev kind:function(arm,size=0x70) addr:0x0214bd54 weak
 _Z19CreateBombheiByKindP18UnkStruct_02039208i kind:function(arm,size=0x34) addr:0x0214bdc4
 _ZN7Bombhei30ResetStateValueAndStartExplodeEv kind:function(arm,size=0x64) addr:0x0214bdf8
 _Z21ResolveSlidingContactP18UnkStruct_020a4820S0_ kind:function(arm,size=0x2bc) addr:0x0214be5c
@@ -126,8 +126,8 @@ _ZN7Bombhei14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0214e15
 _ZN7Bombhei8func_v15Ev kind:function(arm,size=0x58) addr:0x0214e244
 _Z16LoadBombheiFilesv kind:function(arm,size=0x34) addr:0x0214e29c
 _Z13CreateBombheiv kind:function(arm,size=0x38) addr:0x0214e2d0
-_ZN18UnkStruct_021526e0D1Ev kind:function(arm,size=0x88) addr:0x0214e308
-_ZN18UnkStruct_021526e0D0Ev kind:function(arm,size=0x90) addr:0x0214e390
+_ZN18UnkStruct_021526e0D1Ev kind:function(arm,size=0x88) addr:0x0214e308 weak
+_ZN18UnkStruct_021526e0D0Ev kind:function(arm,size=0x90) addr:0x0214e390 weak
 _Z21CreateWithMaskedParamP18UnkStruct_02039208j kind:function(arm,size=0x38) addr:0x0214e420
 _ZN18UnkStruct_021526e08func_v21Ev kind:function(arm,size=0x80) addr:0x0214e458
 _ZN18UnkStruct_021526e029TryResolveContactAndSetFacingEP18UnkStruct_020986e0 kind:function(arm,size=0x9c) addr:0x0214e4d8
@@ -341,6 +341,6 @@ gAdvanceCreateOrBreakApartFunc kind:bss(size=0x8) addr:0x02152820
 gAdvanceFlyAndCreateEmitterFunc kind:bss(size=0x8) addr:0x02152828
 gVelocityYByFixedHeading kind:data(any) addr:0x021518f8
 gVelocityXByFixedHeading kind:data(word[8]) addr:0x02151938
-_ZTV12ObjRotCannon kind:data(any) addr:0x02152244
-_ZTV7Bombhei kind:data(any) addr:0x0215246c
+_ZTV12ObjRotCannon kind:data(word[69]) addr:0x02152244
+_ZTV7Bombhei kind:data(word[69]) addr:0x0215246c
 _ZTV18UnkStruct_021526e0 kind:data(word[69]) addr:0x021526d8

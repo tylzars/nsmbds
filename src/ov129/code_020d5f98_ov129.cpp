@@ -1834,4 +1834,4 @@ MultiDie::~MultiDie() {}
 
 UnkStruct_020bbea0::~UnkStruct_020bbea0() {}
 
-UnkStruct_020d9000::~UnkStruct_020d9000() {}
+inline UnkStruct_020d9000::~UnkStruct_020d9000() {}

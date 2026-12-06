@@ -1651,7 +1651,7 @@ void UnkStruct_020e6094::DrawParticles() {
     }
 }
 
-UnkStruct_020e6094::~UnkStruct_020e6094() {}
+inline UnkStruct_020e6094::~UnkStruct_020e6094() {}
 
 void *gCellEntries[6] = {(void *) data_ov127_020b3d54.mUnk_00, (void *) data_ov127_020b3d54.mUnk_04,
                          (void *) data_ov127_020b3d54.mUnk_08, (void *) data_ov127_020b3d80.mUnk_00,

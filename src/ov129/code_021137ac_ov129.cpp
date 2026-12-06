@@ -620,6 +620,6 @@ FallOutMarker::~FallOutMarker() {}
 
 UnkStruct_020c3ab0::~UnkStruct_020c3ab0() {}
 
-UnkStruct_0211baac::~UnkStruct_0211baac() {}
+inline UnkStruct_0211baac::~UnkStruct_0211baac() {}
 
 inline UnkStruct_02110428::UnkStruct_02110428() {}

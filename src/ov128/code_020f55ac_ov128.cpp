@@ -831,4 +831,4 @@ Faller::~Faller() {}
 
 EdgeShot::~EdgeShot() {}
 
-UnkStruct_020f55ac::~UnkStruct_020f55ac() {}
+inline UnkStruct_020f55ac::~UnkStruct_020f55ac() {}

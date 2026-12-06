@@ -1341,4 +1341,4 @@ BOOL UnkStruct_020c8224::func_v37() {
 
 UnkStruct_020c4ad8::~UnkStruct_020c4ad8() {}
 
-UnkStruct_020c8224::~UnkStruct_020c8224() {}
+inline UnkStruct_020c8224::~UnkStruct_020c8224() {}

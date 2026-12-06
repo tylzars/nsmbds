@@ -1054,4 +1054,4 @@ UnkStruct_020d977c::~UnkStruct_020d977c() {}
 
 UnkStruct_020d9314::~UnkStruct_020d9314() {}
 
-UnkStruct_020d917c::~UnkStruct_020d917c() {}
+inline UnkStruct_020d917c::~UnkStruct_020d917c() {}

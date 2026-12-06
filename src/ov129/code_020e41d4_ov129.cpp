@@ -478,4 +478,4 @@ void UnkStruct_020391e8::RemoveLifeAndStartMarkerAtPos(s16 playerIndex) {
 
 RiseSwayMarker::~RiseSwayMarker() {}
 
-UnkStruct_020e41d4::~UnkStruct_020e41d4() {}
+inline UnkStruct_020e41d4::~UnkStruct_020e41d4() {}

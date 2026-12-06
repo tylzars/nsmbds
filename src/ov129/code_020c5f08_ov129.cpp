@@ -1417,4 +1417,4 @@ s32 UnkStruct_020c5f08::func_v33() {
     return (u8) mUnk_08 == 1;
 }
 
-UnkStruct_020c5f08::~UnkStruct_020c5f08() {}
+inline UnkStruct_020c5f08::~UnkStruct_020c5f08() {}

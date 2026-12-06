@@ -1543,7 +1543,7 @@ SinkingToken::~SinkingToken() {}
 
 RisingToken::~RisingToken() {}
 
-UnkStruct_020f9824::~UnkStruct_020f9824() {}
+inline UnkStruct_020f9824::~UnkStruct_020f9824() {}
 
 static inline Unk020f9824FnB func_ov129_020fc140_inline() {
     return &UnkStruct_020f9824::EnterShowCellsState;

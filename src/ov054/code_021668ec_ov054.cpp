@@ -51,4 +51,4 @@ s32 UnkStruct_02170414::func_v0() {
     return 0;
 }
 
-UnkStruct_02170414::~UnkStruct_02170414() {}
+inline UnkStruct_02170414::~UnkStruct_02170414() {}

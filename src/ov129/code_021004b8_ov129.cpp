@@ -945,4 +945,4 @@ BOOL UnkStruct_02100d04::IsAnyHandCardPlayable() {
 
 DraggableCard::~DraggableCard() {}
 
-UnkStruct_02100d04::~UnkStruct_02100d04() {}
+inline UnkStruct_02100d04::~UnkStruct_02100d04() {}

@@ -49,7 +49,7 @@ s32 UnkStruct_020a3a5c::func_v9() {
     return TRUE;
 }
 
-UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 UnkStruct_02003080 data_ov000_020caa84[4];
 u16 data_ov000_020caa30;

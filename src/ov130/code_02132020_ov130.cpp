@@ -833,7 +833,7 @@ void UnkStruct_02132210::func_v3() {
     func_ov130_02126290(data_02042590[mUnk_44 + mUnk_10], mUnk_04, mUnk_06);
 }
 
-UnkStruct_02138f3c::~UnkStruct_02138f3c() {}
+inline UnkStruct_02138f3c::~UnkStruct_02138f3c() {}
 
 u8 data_ov130_02138e38[2] = {0x88, 0xc5};
 

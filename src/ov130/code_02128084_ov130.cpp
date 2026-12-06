@@ -167,7 +167,7 @@ BOOL UnkStruct_02128218::func_ov130_02128134() {
     return v1;
 }
 
-UnkStruct_02138a58::~UnkStruct_02138a58() {}
+inline UnkStruct_02138a58::~UnkStruct_02138a58() {}
 
 u8 data_ov130_02138a24[2][2] = {{0x78, 0x1c}, {0x78, 0x1c}};
 

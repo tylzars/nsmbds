@@ -368,4 +368,4 @@ BOOL ObjRotCannon::func_v21() {
     return UnkStruct_020986e0::func_v21();
 }
 
-ObjRotCannon::~ObjRotCannon() {}
+inline ObjRotCannon::~ObjRotCannon() {}

@@ -868,4 +868,4 @@ MultiPile::~MultiPile() {}
 
 MultiRisingTarget::~MultiRisingTarget() {}
 
-UnkStruct_020ec240::~UnkStruct_020ec240() {}
+inline UnkStruct_020ec240::~UnkStruct_020ec240() {}

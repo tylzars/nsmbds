@@ -2217,4 +2217,4 @@ void UnkStruct_020f0ae8::AddBonusSparks(s32 bonusIndex) {
     }
 }
 
-UnkStruct_020f0ae8::~UnkStruct_020f0ae8() {}
+inline UnkStruct_020f0ae8::~UnkStruct_020f0ae8() {}

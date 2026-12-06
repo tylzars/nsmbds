@@ -1938,4 +1938,4 @@ void UnkStruct_020f53e4::DrawIntroNumber() {
     DrawFourDigitNumberWithMatrix(128, 96, mIntroNumber, 1, 0, 2048, 0, 0);
 }
 
-UnkStruct_020f53e4::~UnkStruct_020f53e4() {}
+inline UnkStruct_020f53e4::~UnkStruct_020f53e4() {}

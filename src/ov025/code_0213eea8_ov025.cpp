@@ -52,4 +52,4 @@ BOOL UnkStruct_0213eea8::func_v20() {
     return TRUE;
 }
 
-UnkStruct_0213eea8::~UnkStruct_0213eea8() {}
+inline UnkStruct_0213eea8::~UnkStruct_0213eea8() {}

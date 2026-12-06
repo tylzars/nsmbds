@@ -1632,4 +1632,4 @@ void UnkStruct_02110428::DrawExtra() {
     DrawEntriesOnUpper(data_ov129_02120bf0[mExtraImageIndex], mExtraPosX >> 12, mExtraPosY >> 12, -1, -1);
 }
 
-UnkStruct_02110428::~UnkStruct_02110428() {}
+inline UnkStruct_02110428::~UnkStruct_02110428() {}

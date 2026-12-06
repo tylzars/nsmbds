@@ -776,4 +776,4 @@ void func_ov128_020db4c8(void) {
 
 Piece::~Piece() {}
 
-UnkStruct_020db3bc::~UnkStruct_020db3bc() {}
+inline UnkStruct_020db3bc::~UnkStruct_020db3bc() {}

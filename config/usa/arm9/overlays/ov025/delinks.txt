@@ -7,6 +7,7 @@
 
 // provisional: file name and boundaries
 src/ov025/code_0213bf00_ov025.cpp:
+    complete
     .text       start:0x0213bf00 end:0x0213cf84
     .init       start:0x0214156c end:0x021415bc
     .rodata     start:0x021413d4 end:0x021413f0
@@ -24,6 +25,7 @@ src/ov025/code_0213cf84_ov025.cpp:
 
 // provisional: file name and boundaries
 src/ov025/code_0213eea8_ov025.cpp:
+    complete
     .text       start:0x0213eea8 end:0x0213f074
     .data       start:0x02141a50 end:0x02141b78
 
@@ -35,6 +37,7 @@ src/ov025/code_0213f074_ov025.cpp:
 
 // provisional: file name and boundaries
 src/ov025/code_02140d3c_ov025.cpp:
+    complete
     .text       start:0x02140d3c end:0x021413d4
     .rodata     start:0x02141524 end:0x0214156c
     .data       start:0x02141cdc end:0x02141e04

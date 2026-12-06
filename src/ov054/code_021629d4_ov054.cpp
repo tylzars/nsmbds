@@ -541,4 +541,4 @@ s32 UnkStruct_02170144::func_ov054_02162be0(UnkStruct_020a4820 *a) {
 
 s32 UnkStruct_02170144::func_v41() {}
 
-UnkStruct_02170144::~UnkStruct_02170144() {}
+inline UnkStruct_02170144::~UnkStruct_02170144() {}

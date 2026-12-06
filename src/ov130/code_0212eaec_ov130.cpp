@@ -503,7 +503,7 @@ void UnkStruct_02138d48::func_ov130_0212eb9c(s32 a) {
     }
 }
 
-UnkStruct_02138d48::~UnkStruct_02138d48() {}
+inline UnkStruct_02138d48::~UnkStruct_02138d48() {}
 
 u8 data_ov130_02138ce0[4] = {0x43, 0x44, 0x45, 0x44};
 

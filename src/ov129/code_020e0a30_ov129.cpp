@@ -1259,4 +1259,4 @@ CounterAddToken::~CounterAddToken() {}
 
 UnkStruct_020e0b50::~UnkStruct_020e0b50() {}
 
-UnkStruct_020e0a30::~UnkStruct_020e0a30() {}
+inline UnkStruct_020e0a30::~UnkStruct_020e0a30() {}

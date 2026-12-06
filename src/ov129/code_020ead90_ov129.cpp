@@ -695,4 +695,4 @@ void UnkStruct_020ead90::EnterResultWhenAllPairsMatched() {
     func_ov130_02122d50();
 }
 
-UnkStruct_020ead90::~UnkStruct_020ead90() {}
+inline UnkStruct_020ead90::~UnkStruct_020ead90() {}

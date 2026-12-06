@@ -608,7 +608,7 @@ void UnkStruct_02128a4c::func_ov130_0212893c() {
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-UnkStruct_02138af8::~UnkStruct_02138af8() {}
+inline UnkStruct_02138af8::~UnkStruct_02138af8() {}
 
 s16 data_ov130_02138aa0[2] = {-128, 104};
 

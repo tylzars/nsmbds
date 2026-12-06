@@ -639,4 +639,4 @@ UnkStruct_020e5864::~UnkStruct_020e5864() {}
 
 UnkStruct_020e582c::~UnkStruct_020e582c() {}
 
-UnkStruct_020e561c::~UnkStruct_020e561c() {}
+inline UnkStruct_020e561c::~UnkStruct_020e561c() {}

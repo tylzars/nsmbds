@@ -326,7 +326,7 @@ void UnkStruct_020e8c44::func_ov008_020d162c() {
     (this->*mUnk_108)();
 }
 
-UnkStruct_020e8c44::~UnkStruct_020e8c44() {}
+inline UnkStruct_020e8c44::~UnkStruct_020e8c44() {}
 
 void (UnkStruct_020e8c44::*data_ov008_020ee604[])() = {&UnkStruct_020e8c44::func_ov008_020d1880,
                                                        &UnkStruct_020e8c44::func_ov008_020d1808};

@@ -378,6 +378,6 @@ s32 UnkStruct_02179894::func_v3() {
     return 1;
 }
 
-UnkStruct_02179894::~UnkStruct_02179894() {}
+inline UnkStruct_02179894::~UnkStruct_02179894() {}
 
 u16 data_ov071_021799b8;

@@ -109,4 +109,4 @@ s32 UnkStruct_020e5830::func_v6() {
     return 1;
 }
 
-UnkStruct_020e5830::~UnkStruct_020e5830() {}
+inline UnkStruct_020e5830::~UnkStruct_020e5830() {}

@@ -1079,6 +1079,6 @@ MultiEdgeShot::~MultiEdgeShot() {}
 
 MultiDraggedActor::~MultiDraggedActor() {}
 
-UnkStruct_0210d5cc::~UnkStruct_0210d5cc() {}
+inline UnkStruct_0210d5cc::~UnkStruct_0210d5cc() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}

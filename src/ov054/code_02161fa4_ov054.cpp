@@ -195,4 +195,4 @@ s32 UnkStruct_0216ff78::func_v3() {
     return 1;
 }
 
-UnkStruct_0216ff78::~UnkStruct_0216ff78() {}
+inline UnkStruct_0216ff78::~UnkStruct_0216ff78() {}

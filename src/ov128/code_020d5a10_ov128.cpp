@@ -1467,7 +1467,7 @@ void UnkStruct_020d5a10::func_v5(s32 a) {
     data_02088828 = 0;
 }
 
-UnkStruct_020d5a10::~UnkStruct_020d5a10() {}
+inline UnkStruct_020d5a10::~UnkStruct_020d5a10() {}
 
 static inline Unk020d5a10Fn func_ov128_020d7590_inline() {
     return &UnkStruct_020d5a10::AdvanceMoveHorizontal;

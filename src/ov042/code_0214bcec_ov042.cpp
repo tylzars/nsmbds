@@ -945,4 +945,4 @@ UnkStruct_0201325c *CreateBombheiByKind(UnkStruct_02039208 *position, s32 kind) 
     return func_ov000_020a0b64(0x23, kind == 0 ? 0x80000000 : 0x20000000, position, 0, 0, 0);
 }
 
-Bombhei::~Bombhei() {}
+inline Bombhei::~Bombhei() {}

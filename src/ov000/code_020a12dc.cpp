@@ -1075,7 +1075,7 @@ void func_ov000_020a140c(void) {
     data_ov000_020ca8d0 &= ~4;
 }
 
-UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {}
+inline UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {}
 
 #include "main/code_02013c00.h"
 #include "main/code_0200a234.h"

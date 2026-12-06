@@ -148,4 +148,4 @@ void UnkStruct_02140d3c::func_v62(s32 a, s32 b, s32 c, u8 d) {
 
 s32 UnkStruct_02140d3c::func_v41() {}
 
-UnkStruct_02140d3c::~UnkStruct_02140d3c() {}
+inline UnkStruct_02140d3c::~UnkStruct_02140d3c() {}
