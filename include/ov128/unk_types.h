@@ -218,7 +218,6 @@ void RequestNextScene(void);
 struct Unk020247c8;
 void func_ov130_021232bc(s32 a);
 void func_ov130_021232a8(s32 a);
-void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
 struct Unk02099f14A {
     /* 00 */ u32 mUnk_00;
@@ -249,10 +248,6 @@ extern void *data_ov127_020b4a60[];
 extern void *data_ov127_020b4aa4[];
 void func_ov130_02123588(s32 a);
 void func_ov130_021235d0(void);
-
-extern "C" {
-void func_02023bfc(void);
-}
 
 class UnkStruct_020bb3b4 : public UnkStruct_02099be0 {
 public:

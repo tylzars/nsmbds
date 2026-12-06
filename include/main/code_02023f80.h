@@ -14,8 +14,6 @@ void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 void func_ov130_02123768(void);
 
-void func_02023bfc(void);
-
 void func_02023f80(u32 a, u32 b, BOOL c);
 void func_0202411c(void);
 s32 func_02024190(void);

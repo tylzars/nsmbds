@@ -1509,10 +1509,10 @@ data_02039838 kind:data(word[24]) addr:0x02039838
 @2952 kind:data(byte[9]) addr:0x02039908 local
 @2953 kind:data(byte[6]) addr:0x02039914 local
 @2954 kind:data(any) addr:0x0203991c local
-@1409 kind:data(any) addr:0x0203992c local
+@1407 kind:data(any) addr:0x0203992c local
 @2965 kind:data(any) addr:0x02039938 local
-@1411 kind:data(byte[15]) addr:0x02039944 local
-@1417 kind:data(byte[10]) addr:0x02039954 local
+@1409 kind:data(byte[15]) addr:0x02039944 local
+@1415 kind:data(byte[10]) addr:0x02039954 local
 @2984 kind:data(byte[5]) addr:0x02039960 local
 data_02039968 kind:data(any) addr:0x02039968
 data_0203996c kind:data(any) addr:0x0203996c

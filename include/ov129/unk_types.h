@@ -22,8 +22,6 @@ extern const u16 data_ov129_02114fe8[];
 extern const u16 data_ov129_02114ff0[];
 extern const u32 data_ov129_02114ff8[];
 
-extern void *data_ov129_0211bc44[];
-
 extern void *data_ov129_0211d498[];
 
 extern void *data_ov129_0211d408[];
@@ -1557,7 +1555,6 @@ void DrawEntryOnScreenWithNullMatrix(void *a, s32 b, s32 c, s32 d, s32 e);
 Unk020247c8 *DrawScaledEntryByRow(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
 void func_ov130_02126290(void *a, s32 b, s32 c);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 extern const s32 gPaletteByPlayer[];
 void DrawMatrixEntryOnScreen(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void DrawEntriesOnScreen(void *a, s32 b, s32 c, s32 d, s32 e);

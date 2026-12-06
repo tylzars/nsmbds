@@ -28,8 +28,6 @@ BOOL func_02024c04(u32 a, u32 b);
 void func_02024bec(u32 a, u32 b, u32 c);
 void func_02024b7c(void);
 BOOL func_02024b18(void);
-void func_02024ad0(void *a);
-void func_02024ab8(void);
 
 class UnkStruct_0203d2d0 : public UnkStruct_0203bce0 {
 public:
@@ -48,3 +46,8 @@ public:
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
 };
+
+extern "C" {
+void func_02024ab8(void);
+void func_02024ad0(void *a);
+}

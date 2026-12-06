@@ -27,3 +27,7 @@ s32 func_0204c974(u16 a);
 UnkStruct_0201325c *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d);
 void func_0204ca80(u16 a, Unk0204d2acN *b, u32 c, u32 d);
 s32 func_0204cba0(UnkStruct_0201325c *p);
+extern u8 data_0208fae8;
+extern u8 data_0208faec;
+extern u16 data_0208faf0;
+extern u16 data_0208faf4;

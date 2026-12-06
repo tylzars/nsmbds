@@ -8,7 +8,6 @@
 #include "main/code_0200a234.h"
 #include "ov000/code_020a6c28.h"
 
-struct Unk02021bf0;
 class UnkStruct_020a4820;
 class KoopaNew;
 
@@ -281,6 +280,5 @@ void SetDefeatProgress(s32 progress);
 void RotateJointByHeadAngle(Unk02021108A *callbackInfo);
 void RequestEdgeZoom(s32 a);
 void ClearShakesWrapper();
-Unk02021bf0 *func_02022a04(u32 a);
 
 extern Unk0212f900A data_ov013_0213b760;

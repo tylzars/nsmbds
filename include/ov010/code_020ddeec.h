@@ -14,5 +14,4 @@ extern Unk021261d4Fn data_ov010_021260b4;
 extern Unk021261d4Fn data_ov010_02126104;
 extern Unk021261d4Fn data_ov010_0212619c;
 extern Unk021261d4Fn data_ov010_021261ac;
-extern const s16 data_ov000_020c1f3c[2];
 extern u8 data_ov011_0212f018[];

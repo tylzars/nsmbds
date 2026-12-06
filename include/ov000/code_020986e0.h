@@ -311,7 +311,6 @@ class UnkStruct_021284e8;
 
 extern "C" {}
 
-BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c);
 u16 func_ov000_02099590(u32 a);
 u16 *func_ov000_02098788(u32 a);
 s32 func_ov000_020a6d18(s32 a, s32 b);
@@ -492,7 +491,6 @@ extern UnkStruct_021284e8 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d
 
 void func_ov000_02098c78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 void func_ov000_0209997c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 void func_ov000_020a04e4(u32 a);
 void func_ov000_020a04c0(void *a, void *b, s32 c);
 void func_ov000_020a04b4(u32 a);

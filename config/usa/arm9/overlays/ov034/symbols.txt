@@ -75,14 +75,14 @@ data_ov034_02144fd4 kind:data(any) addr:0x02144fd4
 data_ov034_02144fe0 kind:data(any) addr:0x02144fe0
 __sinit_ov034_02144ffc kind:function(arm,size=0x1b8) addr:0x02144ffc
 .p__sinit_ov034_02144ffc kind:data(word) addr:0x021451b4
-@3204 kind:data(any) addr:0x021451c0 local
-@3216 kind:data(any) addr:0x021451c8 local
-@3198 kind:data(any) addr:0x021451d0 local
-@3174 kind:data(any) addr:0x021451d8 local
-@3180 kind:data(any) addr:0x021451e0 local
-@3186 kind:data(any) addr:0x021451e8 local
-@3210 kind:data(any) addr:0x021451f0 local
-@3192 kind:data(any) addr:0x021451f8 local
+@3195 kind:data(any) addr:0x021451c0 local
+@3207 kind:data(any) addr:0x021451c8 local
+@3189 kind:data(any) addr:0x021451d0 local
+@3165 kind:data(any) addr:0x021451d8 local
+@3171 kind:data(any) addr:0x021451e0 local
+@3177 kind:data(any) addr:0x021451e8 local
+@3201 kind:data(any) addr:0x021451f0 local
+@3183 kind:data(any) addr:0x021451f8 local
 data_ov034_02145200 kind:data(any) addr:0x02145200
 data_ov034_02145320 kind:data(any) addr:0x02145320
 data_ov034_02145328 kind:data(any) addr:0x02145328

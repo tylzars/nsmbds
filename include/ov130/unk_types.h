@@ -998,12 +998,6 @@ extern u8 data_ov130_02138e34[];
 extern u8 data_ov130_02138e38[];
 extern s16 data_ov130_02138e40[];
 
-extern u8 data_0208ae0c;
-
-extern u16 data_0208ae28;
-
-void func_020189a8(u16 *a, u32 b, u8 c, u8 d);
-
 extern const s32 data_ov130_02137bf0;
 
 extern const Vec3 data_ov130_02137bf4;
@@ -1015,8 +1009,6 @@ extern s32 data_ov130_02137df0;
 extern s32 data_ov130_021385a4;
 
 extern s32 data_ov130_021395cc;
-
-extern u8 data_ov130_021395e4;
 
 extern u16 data_ov130_021395ec;
 
@@ -1162,8 +1154,6 @@ extern s32 data_ov130_0213ac68[4];
 
 void func_ov130_02137518(u32 a);
 
-void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
-
 extern u8 data_ov130_02138c10[];
 
 extern u8 data_ov130_02138c14[];
@@ -1189,8 +1179,6 @@ extern const u32 data_ov130_02137ca0[4];
 extern const u32 data_ov130_02137c80[4];
 
 extern u16 data_ov130_02139100[];
-extern u8 data_ov130_021395e4;
-extern volatile u8 data_ov130_0213ace8;
 extern u16 data_ov130_0213acec;
 extern u16 data_ov130_0213acf0;
 typedef struct Unk0213ad34 {
@@ -1263,9 +1251,4 @@ extern u8 data_ov130_0213952c[];
 extern u16 data_ov130_02139530[];
 extern u16 data_ov130_02139538[];
 
-extern s32 data_ov130_0213b334;
-extern s32 data_ov130_0213b338;
-extern s32 data_ov130_0213b33c;
-extern s32 data_ov130_0213b340;
-extern s32 data_ov130_0213b344;
 extern s32 data_ov130_0213b348;

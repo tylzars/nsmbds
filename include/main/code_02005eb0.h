@@ -41,8 +41,6 @@ typedef struct UnkStruct_020131fc {
 
 extern UnkStruct_02003090 data_02088f48;
 extern s32 data_020852a8;
-extern u16 data_0208faf0;
-extern u8 data_0208fae8;
 extern u32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
 extern u32 data_02085aa4;

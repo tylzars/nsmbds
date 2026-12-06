@@ -57,12 +57,12 @@ __sinit_ov089_0217f958 kind:function(arm,size=0xd0) addr:0x0217f958
 @6224 kind:data(any) addr:0x0217fa40 local
 @6249 kind:data(any) addr:0x0217fa48 local
 data_ov089_0217fa50 kind:data(any) addr:0x0217fa50 ambiguous
-@2640 kind:data(any) addr:0x0217fb70 local
-@2663 kind:data(any) addr:0x0217fb78 local
-@2667 kind:data(any) addr:0x0217fb80 local
-@2601 kind:data(any) addr:0x0217fb88 local
-@2592 kind:data(any) addr:0x0217fb90 local
-@2584 kind:data(any) addr:0x0217fb98 local
+@2633 kind:data(any) addr:0x0217fb70 local
+@2656 kind:data(any) addr:0x0217fb78 local
+@2660 kind:data(any) addr:0x0217fb80 local
+@2594 kind:data(any) addr:0x0217fb88 local
+@2585 kind:data(any) addr:0x0217fb90 local
+@2577 kind:data(any) addr:0x0217fb98 local
 data_ov089_0217fba0 kind:data(any) addr:0x0217fba0 ambiguous
 data_ov089_0217fcc0 kind:data(any) addr:0x0217fcc0
 data_ov089_0217fcc8 kind:data(any) addr:0x0217fcc8

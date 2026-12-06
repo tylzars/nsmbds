@@ -11,8 +11,6 @@
 #include "ov000/code_020ac7bc.h"
 #include "code_02044cc8.h"
 
-extern const s16 gObjRotCannonYawByFacing[2];
-
 const s32 gFallPitchPerCall[8] = {-0x680, 0x600, -0x580, 0x780, 0x700, -0x800, 0x500, -0x880};
 const s32 gFallStartVelocityY[8] = {0x2000, 0x2400, 0x2800, 0x2c00, 0x3000, 0x3400, 0x3800, 0x3c00};
 

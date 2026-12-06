@@ -162,8 +162,6 @@ void func_0204dcb4(s32 a, s32 b);
 void func_0204dd00(s32 a);
 void func_0204dd74(s32 a, s32 b);
 
-extern u8 data_0208faec;
-extern u16 data_0208faf4;
 extern Unk0204d2acN *data_0208faf8;
 extern u32 data_0208fb04;
 extern Unk0204d2acD *data_0208fb08;

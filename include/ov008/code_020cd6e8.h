@@ -7,6 +7,9 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
+struct Unk020e2dfc;
+struct Unk020e6e38;
+
 class Unk02015258;
 struct Unk020ee3b4;
 struct Unk020ee3fc;
@@ -70,6 +73,19 @@ extern s32 data_ov008_020e64ec[][2];
 extern s32 data_ov008_020e8794[][16];
 extern s32 data_ov008_020e61ac[];
 extern UnkStruct_020141b8 data_ov008_020ee58c;
+extern const s32 data_ov008_020e2d34[2];
+extern const u32 data_ov008_020e2d44[5];
+extern const s32 data_ov008_020e2d70[7];
+extern const u32 data_ov008_020e2d8c[8];
+extern const u32 data_ov008_020e2dac[9];
+extern const s16 data_ov008_020e2dd0[22];
+extern const Unk020e2dfc data_ov008_020e2dfc[8];
+extern s8 data_ov008_020e5a2c;
+extern u8 data_ov008_020e5a30[4];
+extern s32 data_ov008_020e5ec0[3];
+extern void *data_ov008_020e64d4[6];
+extern void *data_ov008_020e6d70[24];
+extern Unk020e6e38 data_ov008_020e6e38[9];
 
 class UnkStruct_020e67ec : public UnkStruct_020137b8 {
 public:

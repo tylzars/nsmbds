@@ -46,8 +46,6 @@ const u8 *data_ov008_020e953c[2][2] = {{(const u8 *) "mat_move00", (const u8 *) 
 const u8 data_ov008_020e2e44[16] = {8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 0, 0, 0, 0};
 
 u32 data_ov008_020e9508[3] = {4, 5, 6};
-extern u32 data_ov008_020e93ec[2];
-extern u32 data_ov008_020e943c[2];
 Unk0204c9a4W data_ov008_020e9520 = {{(UnkStruct_0201325c * (*) (void) ) func_ov008_020db1d8, 0x13f, 0x125}, 0};
 u32 data_ov008_020e955c[4] = {0x80, 0x10, 0x40, 0x20};
 s32 data_ov008_020e954c[4] = {15, 13, 12, 14};

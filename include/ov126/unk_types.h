@@ -136,7 +136,6 @@ extern UnkStruct_0209a850 data_ov126_0209a92c;
 extern const s32 data_ov126_0209a758[4];
 extern const s32 data_ov126_0209a768[4][9];
 
-extern UnkStruct_02136170 data_ov130_0213ad08;
 extern u8 data_ov130_021395e8;
 extern s32 data_ov130_021395f8;
 extern s32 data_ov130_02137df4;
@@ -146,7 +145,5 @@ void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 s32 func_ov130_02122758(s32 a);
 void func_ov130_02122f60(void);
-void func_ov130_021226e0(void);
-void func_ov130_02122d88(void);
 void func_ov130_021236b0(s32 a);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);

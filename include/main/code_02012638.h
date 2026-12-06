@@ -90,7 +90,6 @@ struct Unk02012abc {
 };
 
 extern Unk02088bdcA data_02088bdc;
-extern u16 data_02088b4c;
 extern s32 data_02088b78;
 extern s32 data_02088bd4;
 extern s32 data_02088bd8;

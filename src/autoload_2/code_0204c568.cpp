@@ -28,10 +28,6 @@ extern u64 _ll_udiv(u64 a, u64 b);
 
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"
-extern u8 data_0208fae8;
-extern u8 data_0208faec;
-extern u16 data_0208faf0;
-extern u16 data_0208faf4;
 extern s32 (*data_0208fafc)(u16 a);
 extern void (*data_0208fb00)(u16 a);
 extern s32 data_020852a8;
@@ -493,7 +489,6 @@ extern s32 data_020852a8;
 extern s32 data_0208027c[];
 
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
-extern void func_0205ddc8(s32 a, s32 b, s32 c);
 
 UnkStruct_0201325c::~UnkStruct_0201325c() {}
 

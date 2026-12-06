@@ -54,3 +54,4 @@ void func_ov130_02123904(void);
 s32 func_ov130_02123914(u32 a, void *b);
 void func_ov130_02123920(NNSSndHandle *a, s32 b, s32 c);
 void func_ov130_021226e0(void);
+extern u8 data_ov130_021395e4;

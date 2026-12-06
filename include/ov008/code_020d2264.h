@@ -267,3 +267,5 @@ extern void (UnkStruct_020d2264::*data_ov008_020ee65c[])();
 extern void (UnkStruct_020d2264::*data_ov008_020ee6fc[])();
 
 void func_ov008_020d24b0(Unk020d23b4 *a);
+extern u32 data_ov008_020e93ec[2];
+extern u32 data_ov008_020e943c[2];

@@ -48,8 +48,6 @@ inline RotatingPlatform::~RotatingPlatform() {}
 Unk02125368Fn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;
 
 RotatingPlatform *CreateRotatingPlatform(void);
-UnkStruct_021255a0 *func_ov010_020daa78(void);
-UnkStruct_02125484 *func_ov010_020daa04(void);
 BOOL LoadRotatingPlatformModel(void);
 
 Unk02125348 data_ov010_02125348 = {&CreateRotatingPlatform, 0x5b00fe, &LoadRotatingPlatformModel};

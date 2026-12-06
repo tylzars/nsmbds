@@ -26,8 +26,6 @@ struct Unk020207f4B {
 extern const u16 data_02026c70[2];
 extern u8 data_ov052_0215c89c;
 
-s32 func_0204e87c(s32 a, s32 b);
-
 void func_020204d0(s32 a, s32 b);
 s32 func_020204e0(u32 a);
 void func_02020544(u32 a);

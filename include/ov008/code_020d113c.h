@@ -6,7 +6,6 @@ class UnkStruct_020d2264;
 class UnkStruct_020e67ec;
 class UnkStruct_020e8c44;
 
-extern s8 data_ov008_020e5a2c;
 extern s32 data_ov008_020e8bfc[8][2];
 
 extern s32 data_ov008_020e8c8c[450];

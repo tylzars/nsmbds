@@ -57,7 +57,7 @@ __sinit_ov123_0218f144 kind:function(arm,size=0x130) addr:0x0218f144
 __sinit_ov123_0218f274 kind:function(arm,size=0x110) addr:0x0218f274
 .p__sinit_ov123_0218f144 kind:data(word) addr:0x0218f384
 .p__sinit_ov123_0218f274 kind:data(word) addr:0x0218f388
-@3750 kind:data(any) addr:0x0218f3a0 local
+@3741 kind:data(any) addr:0x0218f3a0 local
 @6594 kind:data(any) addr:0x0218f3a8 local
 @6592 kind:data(any) addr:0x0218f3b0 local
 @6590 kind:data(any) addr:0x0218f3b8 local

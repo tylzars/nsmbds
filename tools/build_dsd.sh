@@ -27,12 +27,14 @@ fi
 if [ ! -d "$work/ds-rom" ]; then
     git clone -q --depth 1 --branch "$DS_ROM_TAG" https://github.com/AetiasHax/ds-rom "$work/ds-rom"
     git -C "$work/ds-rom" apply "$root/tools/patches/ds-rom-banner-v3-size.patch"
+    git -C "$work/ds-rom" apply "$root/tools/patches/ds-rom-parallel-overlay-compress.patch"
 fi
 if [ ! -d "$work/ds-decomp" ]; then
     git clone -q --depth 1 --branch "$DSD_TAG" https://github.com/AetiasHax/ds-decomp "$work/ds-decomp"
     printf '\n[patch.crates-io]\nds-rom = { path = "../ds-rom/lib" }\n' >> "$work/ds-decomp/Cargo.toml"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-main-init.patch"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-overlay-tail-padding.patch"
+    git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-version-nsmb3.patch"
 fi
 
 cargo build --release -q --manifest-path "$work/ds-decomp/Cargo.toml" -p ds-decomp-cli

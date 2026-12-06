@@ -25,8 +25,6 @@ extern s32 data_0208ae58;
 extern u8 data_020391e8[];
 
 extern "C" {
-void func_02024ab8(void);
-void func_02024ad0(void *a);
 void func_0202337c(u32 a);
 void func_ov052_021535a0(void);
 }

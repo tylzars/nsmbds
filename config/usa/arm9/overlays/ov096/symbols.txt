@@ -71,7 +71,7 @@ data_ov096_02188040 kind:data(any) addr:0x02188040 ambiguous
 @6554 kind:data(any) addr:0x02188160 local
 @6540 kind:data(any) addr:0x02188168 local
 @6625 kind:data(any) addr:0x02188170 local
-@3927 kind:data(any) addr:0x02188178 local
+@3918 kind:data(any) addr:0x02188178 local
 @6487 kind:data(any) addr:0x02188180 local
 @6478 kind:data(any) addr:0x02188188 local
 @6461 kind:data(any) addr:0x02188190 local
@@ -86,9 +86,9 @@ data_ov096_02188040 kind:data(any) addr:0x02188040 ambiguous
 @6350 kind:data(any) addr:0x021881d8 local
 @6325 kind:data(any) addr:0x021881e0 local
 @6321 kind:data(any) addr:0x021881e8 local
-@3737 kind:data(any) addr:0x021881f0 local
+@3728 kind:data(any) addr:0x021881f0 local
 @6297 kind:data(any) addr:0x021881f8 local
-@3844 kind:data(any) addr:0x02188200 local
+@3835 kind:data(any) addr:0x02188200 local
 data_ov096_02188208 kind:data(any) addr:0x02188208 ambiguous
 _ZGVv2$4549 kind:bss addr:0x02188340 local
 _ZGVv3$4441 kind:bss addr:0x02188344 local

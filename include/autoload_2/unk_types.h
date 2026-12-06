@@ -6,7 +6,6 @@ typedef struct Unk0213965c {
     /* 00 */ u8 pad_00[0x3c];
     /* 3c */ u8 mUnk_3c;
 } Unk0213965c;
-extern Unk0213965c *data_ov130_0213965c;
 
 extern s32 data_0208533c;
 
