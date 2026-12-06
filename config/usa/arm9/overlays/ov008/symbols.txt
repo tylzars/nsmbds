@@ -222,7 +222,7 @@ _ZN18UnkStruct_020db20419func_ov008_020db48cEv kind:function(arm,size=0xc) addr:
 _ZN18UnkStruct_020db20419func_ov008_020db498Ev kind:function(arm,size=0x2f8) addr:0x020db498
 _ZN18UnkStruct_020db20419func_ov008_020db790Ev kind:function(arm,size=0x34) addr:0x020db790
 _ZN18UnkStruct_020db20419func_ov008_020db7c4Ev kind:function(arm,size=0x30) addr:0x020db7c4
-_ZN18UnkStruct_020db20419func_ov008_020db7f4Ev kind:function(arm,size=0x4) addr:0x020db7f4
+_ZN18UnkStruct_020db20415NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020db7f4
 _ZN18UnkStruct_020db20416AdvanceOnExecuteEv kind:function(arm,size=0x48) addr:0x020db7f8
 _ZN18UnkStruct_020db20410DrawObjectEv kind:function(arm,size=0x1bc) addr:0x020db840
 _ZN18UnkStruct_020db20418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020db9fc
@@ -321,7 +321,7 @@ _ZN18UnkStruct_020e9c0019func_ov008_020de288Eiii kind:function(arm,size=0x20) ad
 _ZN18UnkStruct_020e9c0019func_ov008_020de2a8Ev kind:function(arm,size=0x74) addr:0x020de2a8
 _ZN18UnkStruct_020e9c0019func_ov008_020de31cEi kind:function(arm,size=0x2c) addr:0x020de31c
 _ZN18UnkStruct_020e9c0019func_ov008_020de348Ev kind:function(arm,size=0xbc) addr:0x020de348
-_ZN18UnkStruct_020e9c0019func_ov008_020de404Ev kind:function(arm,size=0x4) addr:0x020de404
+_ZN18UnkStruct_020e9c0015NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020de404
 _ZN18UnkStruct_020e9c0016AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x020de408
 _ZN18UnkStruct_020e9c0010DrawObjectEv kind:function(arm,size=0xd4) addr:0x020de424
 _ZN18UnkStruct_020e9c0015TryInitOnCreateEv kind:function(arm,size=0x1b0) addr:0x020de4f8
@@ -339,7 +339,7 @@ _ZN18UnkStruct_020eeaa419func_ov008_020deab4Ei kind:function(arm,size=0x48) addr
 _ZN18UnkStruct_020eeaa419func_ov008_020deafcEv kind:function(arm,size=0x30) addr:0x020deafc
 _ZN18UnkStruct_020eeaa419func_ov008_020deb2cEv kind:function(arm,size=0x60) addr:0x020deb2c
 _ZN18UnkStruct_020eeaa419func_ov008_020deb8cEi kind:function(arm,size=0x78) addr:0x020deb8c
-_ZN18UnkStruct_020eeaa419func_ov008_020dec04Ev kind:function(arm,size=0x34) addr:0x020dec04
+_ZN18UnkStruct_020eeaa410ResetStateEv kind:function(arm,size=0x34) addr:0x020dec04
 _ZN18UnkStruct_020eeaa4D1Ev kind:function(arm,size=0x4) addr:0x020dec38
 _ZN18UnkStruct_020eeaa4C1Ev kind:function(arm,size=0x4) addr:0x020dec3c
 _Z19func_ov008_020dec40v kind:function(arm,size=0x48) addr:0x020dec40
@@ -353,7 +353,7 @@ _Z19func_ov008_020defc4v kind:function(arm,size=0xe4) addr:0x020defc4
 _Z19func_ov008_020df0a8v kind:function(arm,size=0x14) addr:0x020df0a8
 _Z19func_ov008_020df0bcv kind:function(arm,size=0x1c) addr:0x020df0bc
 _Z19func_ov008_020df0d8v kind:function(arm,size=0x38) addr:0x020df0d8
-_Z19func_ov008_020df110v kind:function(arm,size=0x268) addr:0x020df110
+_Z21AdvanceSubScreenStatev kind:function(arm,size=0x268) addr:0x020df110
 _Z18LoadScreenGraphicsv kind:function(arm,size=0x214) addr:0x020df378
 _Z17StartSubBlendFadev kind:function(arm,size=0x68) addr:0x020df58c
 _Z19func_ov008_020df5f4v kind:function(arm,size=0x44) addr:0x020df5f4
@@ -367,9 +367,9 @@ _Z19func_ov008_020dfa74i kind:function(arm,size=0x9c) addr:0x020dfa74
 _Z19func_ov008_020dfb10ii kind:function(arm,size=0xf8) addr:0x020dfb10
 _Z19func_ov008_020dfc08v kind:function(arm,size=0xb8) addr:0x020dfc08
 _Z19func_ov008_020dfcc0i kind:function(arm,size=0x19c) addr:0x020dfcc0
-_Z19func_ov008_020dfe5ciPhi kind:function(arm,size=0x244) addr:0x020dfe5c
-_Z19func_ov008_020e00a0v kind:function(arm,size=0x19c) addr:0x020e00a0
-_Z19func_ov008_020e023cv kind:function(arm,size=0x120) addr:0x020e023c
+_Z13AddLineGlyphsiPhi kind:function(arm,size=0x244) addr:0x020dfe5c
+_Z10DrawGlyphsv kind:function(arm,size=0x19c) addr:0x020e00a0
+_Z15ResetGlyphStatev kind:function(arm,size=0x120) addr:0x020e023c
 _Z19func_ov008_020e035cPhi kind:function(arm,size=0x54) addr:0x020e035c
 _Z19func_ov008_020e03b0j kind:function(arm,size=0x24) addr:0x020e03b0
 _Z19func_ov008_020e03d4j kind:function(arm,size=0x18) addr:0x020e03d4
@@ -400,28 +400,28 @@ _ZN5EndKp19func_ov008_020e0ce8Ev kind:function(arm,size=0x3c) addr:0x020e0ce8
 _ZN5EndKp19func_ov008_020e0d24Ev kind:function(arm,size=0x5c) addr:0x020e0d24
 _ZN5EndKp19func_ov008_020e0d80Ev kind:function(arm,size=0x3c) addr:0x020e0d80
 _ZN5EndKp19func_ov008_020e0dbcEv kind:function(arm,size=0x30) addr:0x020e0dbc
-_ZN5EndKp19func_ov008_020e0decEv kind:function(arm,size=0x8) addr:0x020e0dec
-_ZN5EndKp19func_ov008_020e0df4Ev kind:function(arm,size=0xcc) addr:0x020e0df4
-_ZN5EndKp19func_ov008_020e0ec0Ei kind:function(arm,size=0xd8) addr:0x020e0ec0
+_ZN5EndKp16NopTryEnterStateEv kind:function(arm,size=0x8) addr:0x020e0dec
+_ZN5EndKp12AdvanceStateEv kind:function(arm,size=0xcc) addr:0x020e0df4
+_ZN5EndKp13TryEnterStateEi kind:function(arm,size=0xd8) addr:0x020e0ec0
 _ZN5EndKp19func_ov008_020e0f98Ev kind:function(arm,size=0x8) addr:0x020e0f98
 _ZN5EndKp28DrawModelAndUpdateTransitionEv kind:function(arm,size=0xb8) addr:0x020e0fa0
 _ZN5EndKp19func_ov008_020e1058Ev kind:function(arm,size=0x18) addr:0x020e1058
 _ZN5EndKp19func_ov008_020e1070Ev kind:function(arm,size=0x5c) addr:0x020e1070
 _ZN5EndKp25TryInitModelAndAnmEntriesEv kind:function(arm,size=0x54) addr:0x020e10cc
-_ZN18UnkStruct_020e112019func_ov008_020e1120Ev kind:function(arm,size=0x4) addr:0x020e1120
-_ZN18UnkStruct_020e112019func_ov008_020e1124Ev kind:function(arm,size=0x8) addr:0x020e1124
+_ZN18UnkStruct_020e112015NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020e1120
+_ZN18UnkStruct_020e112016NopTryEnterStateEv kind:function(arm,size=0x8) addr:0x020e1124
 _ZN18UnkStruct_020e112019func_ov008_020e112cEv kind:function(arm,size=0x24c) addr:0x020e112c
 _ZN18UnkStruct_020e112019func_ov008_020e1378Ev kind:function(arm,size=0x110) addr:0x020e1378
 _ZN18UnkStruct_020e112019func_ov008_020e1488Ev kind:function(arm,size=0x24) addr:0x020e1488
 _ZN18UnkStruct_020e112012InitModelTexEv kind:function(arm,size=0xb4) addr:0x020e14ac
-_ZN18UnkStruct_020e112019func_ov008_020e1560Ev kind:function(arm,size=0xb4) addr:0x020e1560
-_ZN18UnkStruct_020e112019func_ov008_020e1614Ei kind:function(arm,size=0xc0) addr:0x020e1614
+_ZN18UnkStruct_020e112012AdvanceStateEv kind:function(arm,size=0xb4) addr:0x020e1560
+_ZN18UnkStruct_020e112013TryEnterStateEi kind:function(arm,size=0xc0) addr:0x020e1614
 _ZN18UnkStruct_020e112019func_ov008_020e16d4Ev kind:function(arm,size=0x94) addr:0x020e16d4
 _ZN18UnkStruct_020e112019func_ov008_020e1768Ev kind:function(arm,size=0x24) addr:0x020e1768
-_ZN18UnkStruct_020e112019func_ov008_020e178cEv kind:function(arm,size=0x28) addr:0x020e178c
+_ZN18UnkStruct_020e112026LoadStaffrollNewEnpgIfNullEv kind:function(arm,size=0x28) addr:0x020e178c
 _ZN18UnkStruct_020e112019func_ov008_020e17b4Ev kind:function(arm,size=0x10) addr:0x020e17b4
 _ZN18UnkStruct_020e112019func_ov008_020e17c4Ev kind:function(arm,size=0x24) addr:0x020e17c4
-_ZN18UnkStruct_020e112019func_ov008_020e17e8Ej kind:function(arm,size=0x24) addr:0x020e17e8
+_ZN18UnkStruct_020e112020LoadFileBufferIfNullEj kind:function(arm,size=0x24) addr:0x020e17e8
 _ZN18UnkStruct_020e112019func_ov008_020e180cEv kind:function(arm,size=0x24) addr:0x020e180c
 _ZN18UnkStruct_020e112017DrawQuadsOrModelsEv kind:function(arm,size=0x21c) addr:0x020e1830
 _ZN18UnkStruct_020e112019func_ov008_020e1a4cEv kind:function(arm,size=0x18) addr:0x020e1a4c
@@ -434,10 +434,10 @@ _ZN18UnkStruct_020ee2dc15TryInitOnCreateEv kind:function(arm,size=0x6c) addr:0x0
 _ZN18UnkStruct_020ee2dc26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x50) addr:0x020e1c5c
 _Z20DrawQuadWithModelTexiP12NNSG3dResMdljj kind:function(arm,size=0x1a4) addr:0x020e1cac
 _Z24UploadModelTexAndPaletteP12NNSG3dResMdlPKcPhjS3_i kind:function(arm,size=0xa0) addr:0x020e1e50
-_Z19func_ov008_020e1ef0v kind:function(arm,size=0x48) addr:0x020e1ef0
-_Z19func_ov008_020e1f38v kind:function(arm,size=0x50) addr:0x020e1f38
+_Z24LoadStaffrollAndEndFilesv kind:function(arm,size=0x48) addr:0x020e1ef0
+_Z16LoadEndKpjrFilesv kind:function(arm,size=0x50) addr:0x020e1f38
 _Z14LoadEndKpFilesv kind:function(arm,size=0x4c) addr:0x020e1f88
-_Z19func_ov008_020e1fd4v kind:function(arm,size=0x98) addr:0x020e1fd4
+_Z18LoadStaffrollFilesv kind:function(arm,size=0x98) addr:0x020e1fd4
 _Z19func_ov008_020e206cs kind:function(arm,size=0x38) addr:0x020e206c
 _Z19func_ov008_020e20a4s kind:function(arm,size=0x50) addr:0x020e20a4
 _Z19func_ov008_020e20f4v kind:function(arm,size=0x30) addr:0x020e20f4
@@ -454,12 +454,12 @@ _Z19func_ov008_020e24d8v kind:function(arm,size=0x3c) addr:0x020e24d8
 _Z19func_ov008_020e2514v kind:function(arm,size=0x3c) addr:0x020e2514
 _Z19func_ov008_020e2550v kind:function(arm,size=0x34) addr:0x020e2550
 _Z19func_ov008_020e2584v kind:function(arm,size=0xbc) addr:0x020e2584
-_Z19func_ov008_020e2640v kind:function(arm,size=0x374) addr:0x020e2640
+_Z28AdvanceFadeAndSelectionStatev kind:function(arm,size=0x374) addr:0x020e2640
 _Z19func_ov008_020e29b4v kind:function(arm,size=0x18) addr:0x020e29b4
-_Z19func_ov008_020e29ccv kind:function(arm,size=0x84) addr:0x020e29cc
+_Z24InitStateAndLoadObjFilesv kind:function(arm,size=0x84) addr:0x020e29cc
 _Z22GetMaterialIndexByNameP12NNSG3dResMdlPKc kind:function(arm,size=0x18) addr:0x020e2a50
-_ZN12Unk020207f4B19func_ov008_020e2a68Ev kind:function(arm,size=0x24) addr:0x020e2a68
-_ZN12Unk020207f4B19func_ov008_020e2a8cEv kind:function(arm,size=0x18) addr:0x020e2a8c
+_ZN12Unk020207f4B20ComputePaletteOffsetEv kind:function(arm,size=0x24) addr:0x020e2a68
+_ZN12Unk020207f4B20ComputeTextureOffsetEv kind:function(arm,size=0x18) addr:0x020e2a8c
 _Z24GetDictionaryIndexByNameP13NNSG3dResDictPKh kind:function(arm,size=0x3c) addr:0x020e2aa4
 _Z16UploadTexPalettePKvjj kind:function(arm,size=0x34) addr:0x020e2ae0
 _Z9UploadTexPKvjj kind:function(arm,size=0x34) addr:0x020e2b14
@@ -1065,7 +1065,7 @@ gCurveYValues kind:data(any) addr:0x020e97f0
 @2041 kind:data(any) addr:0x020e98bc local
 @2035 kind:data(any) addr:0x020e98c4 local
 data_ov008_020e98cc kind:data(any) addr:0x020e98cc ambiguous
-data_ov008_020e98d8 kind:data(any) addr:0x020e98d8
+gCursorFilePairs kind:data(any) addr:0x020e98d8
 _ZTV18UnkStruct_020db204 kind:data(word[22]) addr:0x020e98e8
 data_ov008_020e9940 kind:data(any) addr:0x020e9940
 data_ov008_020e9944 kind:data(any) addr:0x020e9944
@@ -1328,7 +1328,7 @@ data_ov008_020ee65c kind:bss addr:0x020ee65c
 data_ov008_020ee6fc kind:bss(size=0xa0) addr:0x020ee6fc
 data_ov008_020ee79c kind:bss addr:0x020ee79c
 data_ov008_020ee7bc kind:bss(size=0x20) addr:0x020ee7bc
-data_ov008_020ee7dc kind:bss(size=0x2) addr:0x020ee7dc
+gTexPlttBase kind:bss(size=0x2) addr:0x020ee7dc
 data_ov008_020ee7e0 kind:bss addr:0x020ee7e0
 data_ov008_020ee7e8 kind:bss addr:0x020ee7e8
 data_ov008_020ee7f8 kind:bss addr:0x020ee7f8

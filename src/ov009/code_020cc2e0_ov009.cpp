@@ -212,7 +212,7 @@ s32 UnkStruct_020ce6c4::TryInitOnCreate() {
         GXS_SetGraphicsMode(0);
         GX_SetBankForSubBG(128);
         GX_SetBankForSubOBJ(256);
-        func_ov009_020d34a0();
+        LoadMenuTitleSubScreenFiles();
         LoadSubBg2Graphics();
         func_ov000_020bd604();
         a = 0;
@@ -277,7 +277,7 @@ void UnkStruct_020ce6c4::NotifyEndRequested() {
     mUnk_1ac.func_ov009_020cd9ac();
 }
 
-void UnkStruct_020ce6c4::func_ov009_020d34a0() {
+void UnkStruct_020ce6c4::LoadMenuTitleSubScreenFiles() {
     MIi_CpuClearFast(0xc0, (u32 *) HW_DB_OAM, 0x400);
     void *a = func_02009c64(0x7a0, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(0x7a1, 0), a);
@@ -327,7 +327,7 @@ void UnkStruct_020ce6c4::AdvanceState0() {
 }
 
 void UnkStruct_020ce6c4::func_ov009_020d3264() {
-    func_ov009_020d34a0();
+    LoadMenuTitleSubScreenFiles();
     func_ov009_020ce7a4();
     mStep = 1;
     mUnk_77 = 12;
@@ -433,7 +433,7 @@ void UnkStruct_020ce6c4::func_ov009_020d2f2c() {
             mState = 1;
             mStep = 0;
             mState1Selected = 0;
-            func_ov009_020d2d74();
+            LoadMenuSelectSubScreenFiles();
             break;
         case 1:
             func_020131fc(6, 0);
@@ -503,7 +503,7 @@ void UnkStruct_020ce6c4::AdvanceState1() {
     (this->*v1[mStep])();
 }
 
-void UnkStruct_020ce6c4::func_ov009_020d2d74() {
+void UnkStruct_020ce6c4::LoadMenuSelectSubScreenFiles() {
     MIi_CpuClearFast(0xc0, (u32 *) HW_DB_OAM, 0x400);
     void *a = func_02009c64(0x79d, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(0x79e, 0), a);
@@ -2201,7 +2201,7 @@ Unk020dbbb0Fn gStateHandlers[30] = {
     h_020da674(), h_020da8f4(), h_020da734(), h_020da65c(), h_020da644(), h_020da6fc(),
 };
 static inline Unk020dbbb0Fn h_020da65c() {
-    return &Unk020dbbb0::func_ov009_020cd464;
+    return &Unk020dbbb0::AdvanceNoInputFrames;
 }
 static inline Unk020dbbb0Fn h_020da714() {
     return &Unk020dbbb0::func_ov009_020cd7c8;
@@ -2739,14 +2739,14 @@ void Unk020dbbb0::InitVramLoadFilesAndEnterState(UnkStruct_020ce6c4 *a) {
         mUnk_904 = data_02085a50;
     }
     mUnk_0ec.func_ov009_020cc560();
-    func_ov009_020cdd50();
+    LoadObjFileTablesAndPalette();
     LoadBgGraphics();
     LoadFilesAndInitEmitterManagers();
-    mUnk_048.func_ov009_020cd1f8();
+    mUnk_048.LoadMenuTitleLogoUBncl();
     SetLightAndMaterialFromTable(0);
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x143, data_ov009_020dbba8, 0, 0);
     func_ov009_020cdb24();
-    mUnk_0f0.func_ov009_020ce2f8();
+    mUnk_0f0.InitBuffersAndLoadCastleNcg();
     mUnk_905 = 0;
     if (data_ov009_020dbba8->mUnk_08 == 0) {
         func_ov009_020cdaac();
@@ -2756,7 +2756,7 @@ void Unk020dbbb0::InitVramLoadFilesAndEnterState(UnkStruct_020ce6c4 *a) {
     func_ov009_020cd334();
 }
 
-void UnkStruct_020ce048::func_ov009_020ce2f8() {
+void UnkStruct_020ce048::InitBuffersAndLoadCastleNcg() {
     if (mUnk_04 == 0) {
         mUnk_04 = func_0204c0c4(0x180);
     }
@@ -2906,7 +2906,7 @@ void Unk020dbbb0::LoadBgGraphics() {
     data_02085be4[3] = 0x120000;
 }
 
-void Unk020dbbb0::func_ov009_020cdd50() {
+void Unk020dbbb0::LoadObjFileTablesAndPalette() {
     data_02085e0c = 0;
     ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
@@ -3186,7 +3186,7 @@ void Unk020dbbb0::func_ov009_020cd54c() {
     func_ov009_020cdaac();
 }
 
-void Unk020dbbb0::func_ov009_020cd464() {
+void Unk020dbbb0::AdvanceNoInputFrames() {
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return;
     }
@@ -3278,7 +3278,7 @@ void Unk020dbbb0::func_ov009_020cd224(UnkStruct_020a0edc *a) {
     }
 }
 
-void UnkStruct_020cd014::func_ov009_020cd1f8() {
+void UnkStruct_020cd014::LoadMenuTitleLogoUBncl() {
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0x7a3, 0);
 }
 

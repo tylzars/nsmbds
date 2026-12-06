@@ -41,7 +41,7 @@ void func_ov008_020df0d8(void) {
     if (v1 > 5) {
         return;
     }
-    func_ov008_020e00a0();
+    DrawGlyphs();
 }
 
 BOOL func_ov008_020df0bc(void) {
@@ -175,7 +175,7 @@ UnkStruct_020eeaa4::UnkStruct_020eeaa4() {}
 
 UnkStruct_020eeaa4::~UnkStruct_020eeaa4() {}
 
-void UnkStruct_020eeaa4::func_ov008_020dec04() {
+void UnkStruct_020eeaa4::ResetState() {
     mUnk_00 = 8;
     mUnk_0c = 0;
     for (s32 i = 0; i < 4; i++) {
@@ -210,7 +210,7 @@ void UnkStruct_020eeaa4::func_ov008_020deb2c() {
     }
     mUnk_00 = mUnk_00 + 2;
     if (mUnk_00 >= 0x100) {
-        func_ov008_020dec04();
+        ResetState();
         return;
     }
     mUnk_04 = mUnk_00 * mUnk_00;
@@ -252,7 +252,7 @@ BOOL UnkStruct_020eeaa4::func_ov008_020dea8c() {
 }
 
 void UnkStruct_020eeaa4::func_ov008_020dea18(s32 a, s32 b) {
-    func_ov008_020dec04();
+    ResetState();
     mUnk_0c = 1;
     mUnk_10 = a;
     mUnk_14 = b;
@@ -412,7 +412,7 @@ s32 UnkStruct_020e9c00::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_020e9c00::func_ov008_020de404() {}
+void UnkStruct_020e9c00::NopStateHandler() {}
 
 void UnkStruct_020e9c00::func_ov008_020de348() {
     UnkStruct_02039208 v = func_ov008_020de288(0, -0xc0000, 0);
@@ -459,5 +459,5 @@ void UnkStruct_020e9c00::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
 }
 
-void (UnkStruct_020e9c00::*data_ov008_020ee890[])() = {&UnkStruct_020e9c00::func_ov008_020de404};
+void (UnkStruct_020e9c00::*data_ov008_020ee890[])() = {&UnkStruct_020e9c00::NopStateHandler};
 void (UnkStruct_020e9c00::*data_ov008_020ee888[])() = {&UnkStruct_020e9c00::func_ov008_020de348};

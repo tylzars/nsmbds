@@ -56,7 +56,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
 
-    /* 120 */ Unk020ee2dcC mUnk_120;
+    /* 120 */ Unk020ee2dcC mEndKp;
     /* 7c4 */ Unk020ee2dcD mUnk_7c4;
     /* 8c0 */ Unk020ee2dcE mUnk_8c0;
 };
@@ -110,12 +110,12 @@ void func_ov008_020df7d0(s32 a, s32 b);
 s32 func_ov008_020df81c(s32 a);
 BOOL func_ov008_020df8e8(void);
 BOOL func_ov008_020df92c(s32 a);
-void func_ov008_020e023c(void);
+void ResetGlyphState(void);
 void func_ov008_020dfa74(s32 a);
 void func_ov008_020dfb10(s32 a, s32 b);
 BOOL func_ov008_020dfc08(void);
 void func_ov008_020dfcc0(s32 a);
-void func_ov008_020dfe5c(s32 a, u8 *b, s32 c);
+void AddLineGlyphs(s32 a, u8 *b, s32 c);
 s32 func_ov008_020e035c(u8 *a, s32 b);
 s32 func_ov008_020e03b0(u32 a);
 s32 func_ov008_020e03d4(u32 a);

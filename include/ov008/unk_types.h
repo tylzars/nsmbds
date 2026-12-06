@@ -48,24 +48,24 @@ public:
     void func_ov008_020db498();
     void func_ov008_020db790();
     void func_ov008_020db7c4();
-    void func_ov008_020db7f4();
+    void NopStateHandler();
 
-    /* 120 */ UnkStruct_020194e0 mUnk_120;
+    /* 120 */ UnkStruct_020194e0 mCursorModel;
     /* 1c8 */ UnkStruct_020194e0 mUnk_1c8;
     /* 270 */ u8 *mUnk_270;
-    /* 274 */ UnkStruct_02039208 mUnk_274;
+    /* 274 */ UnkStruct_02039208 mNodePos;
     /* 284 */ void (UnkStruct_020db204::*mUnk_284)();
-    /* 28c */ s32 mUnk_28c;
+    /* 28c */ s32 mState;
     /* 290 */ s32 mUnk_290;
     /* 294 */ s32 mUnk_294;
-    /* 298 */ s32 mUnk_298;
-    /* 29c */ s32 mUnk_29c;
+    /* 298 */ s32 mIsAnimationReversed;
+    /* 29c */ s32 mIsModelShown;
     /* 2a0 */ s32 mUnk_2a0;
     /* 2a4 */ u32 mUnk_2a4;
-    /* 2a8 */ s32 mUnk_2a8;
+    /* 2a8 */ s32 mRemainingDistance;
     /* 2ac */ s32 mUnk_2ac;
     /* 2b0 */ u8 mUnk_2b0;
-    /* 2b1 */ u8 mUnk_2b1;
+    /* 2b1 */ u8 mFilePairIndex;
     /* 2b2 */ u8 pad_2b2[0x2];
 };
 
@@ -158,7 +158,7 @@ public:
     void func_ov008_020de2a8();
     void func_ov008_020de31c(s32 a);
     void func_ov008_020de348();
-    void func_ov008_020de404();
+    void NopStateHandler();
 
     /* 108 */ void (UnkStruct_020e9c00::*mUnk_108)();
     /* 110 */ UnkStruct_02039208 mUnk_110;
@@ -305,7 +305,7 @@ extern s32 data_ov008_020ee418;
 
 extern s32 data_ov008_020ee428;
 
-extern u16 data_ov008_020ee7dc;
+extern u16 gTexPlttBase;
 
 extern u8 data_ov008_020ee898;
 

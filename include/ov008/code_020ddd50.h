@@ -45,7 +45,7 @@ public:
     void func_ov008_020deafc();
     void func_ov008_020deb2c();
     void func_ov008_020deb8c(s32 a);
-    void func_ov008_020dec04();
+    void ResetState();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -93,13 +93,13 @@ void func_ov008_020defc4(void);
 void func_ov008_020df0a8(void);
 BOOL func_ov008_020df0bc(void);
 void func_ov008_020df0d8(void);
-void func_ov008_020df110(void);
+void AdvanceSubScreenState(void);
 void LoadScreenGraphics(void);
-BOOL func_ov008_020e1ef0(void);
+BOOL LoadStaffrollAndEndFiles(void);
 void func_ov008_020e2584(void);
-void func_ov008_020e2640(void);
+void AdvanceFadeAndSelectionState(void);
 void func_ov008_020e29b4(void);
-void func_ov008_020e29cc(void);
+void InitStateAndLoadObjFiles(void);
 void func_ov008_020e2d20(void);
 void UploadLastQueued(void);
-void func_ov008_020e00a0(void);
+void DrawGlyphs(void);

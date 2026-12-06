@@ -17,21 +17,21 @@ public:
     void func_ov008_020e0d24();
     BOOL func_ov008_020e0d80();
     void func_ov008_020e0dbc();
-    BOOL func_ov008_020e0dec();
-    void func_ov008_020e0df4();
-    BOOL func_ov008_020e0ec0(s32 a);
+    BOOL NopTryEnterState();
+    void AdvanceState();
+    BOOL TryEnterState(s32 a);
     BOOL func_ov008_020e0f98();
     BOOL DrawModelAndUpdateTransition();
     BOOL func_ov008_020e1058();
     BOOL func_ov008_020e1070();
     BOOL TryInitModelAndAnmEntries();
 
-    /* c4 */ UnkStruct_02039208 mUnk_c4;
+    /* c4 */ UnkStruct_02039208 mPos;
     /* d4 */ u8 mUnk_d4;
     /* d5 */ u8 mUnk_d5;
     /* d6 */ u8 mUnk_d6;
     /* d7 */ u8 pad_d7;
-    /* d8 */ s32 mUnk_d8;
+    /* d8 */ s32 mState;
     /* dc */ UnkStruct_020076ac mUnk_dc;
 };
 
@@ -46,20 +46,20 @@ typedef struct Unk020e4198 {
 
 class UnkStruct_020e1120 : public UnkStruct_020194e0 {
 public:
-    void func_ov008_020e1120();
-    BOOL func_ov008_020e1124();
+    void NopStateHandler();
+    BOOL NopTryEnterState();
     void func_ov008_020e112c();
     BOOL func_ov008_020e1378();
     void func_ov008_020e1488();
     BOOL InitModelTex();
-    void func_ov008_020e1560();
-    BOOL func_ov008_020e1614(s32 a);
+    void AdvanceState();
+    BOOL TryEnterState(s32 a);
     void func_ov008_020e16d4();
     void func_ov008_020e1768();
-    void func_ov008_020e178c();
+    void LoadStaffrollNewEnpgIfNull();
     u8 *func_ov008_020e17b4();
     void func_ov008_020e17c4();
-    void func_ov008_020e17e8(u32 a);
+    void LoadFileBufferIfNull(u32 a);
     BOOL func_ov008_020e180c();
     BOOL DrawQuadsOrModels();
     BOOL func_ov008_020e1a4c();

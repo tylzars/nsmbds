@@ -32,7 +32,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     void func_ov009_020d2c04();
-    void func_ov009_020d2d74();
+    void LoadMenuSelectSubScreenFiles();
     void AdvanceState1();
     void func_ov009_020d2f2c();
     void func_ov009_020d2fec();
@@ -42,7 +42,7 @@ public:
     void func_ov009_020d31fc();
     void func_ov009_020d3264();
     void AdvanceState0();
-    void func_ov009_020d34a0();
+    void LoadMenuTitleSubScreenFiles();
     void DrawState4();
     void DrawState3();
     void DrawState2();

@@ -73,9 +73,9 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     func_ov008_020e2d20();
     func_020058b0(UploadLastQueued);
     func_02013bdc();
-    func_ov008_020e1ef0();
+    LoadStaffrollAndEndFiles();
     LoadScreenGraphics();
-    func_ov008_020e29cc();
+    InitStateAndLoadObjFiles();
     func_ov000_020a0b64(0x13a, 0, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupLists(data_ov008_020e9b80, data_ov008_020e9b78);
     data_02085aa4 = -1;
@@ -103,8 +103,8 @@ s32 UnkStruct_020e9b98::DrawObject() {
 }
 
 s32 UnkStruct_020e9b98::AdvanceOnExecute() {
-    func_ov008_020df110();
-    func_ov008_020e2640();
+    AdvanceSubScreenState();
+    AdvanceFadeAndSelectionState();
     return 1;
 }
 

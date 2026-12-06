@@ -1134,7 +1134,7 @@ s32 func_ov008_020e035c(u8 *a, s32 b) {
     return v1;
 }
 
-void func_ov008_020e023c(void) {
+void ResetGlyphState(void) {
     data_ov008_020ee8c4 = 0;
     data_ov008_020ee8c8 = 0;
     data_ov008_020ee8ac = 0;
@@ -1160,7 +1160,7 @@ void func_ov008_020e023c(void) {
     data_ov008_020ee8bc = 0;
 }
 
-void func_ov008_020e00a0(void) {
+void DrawGlyphs(void) {
     BOOL v1 = 1;
     s32 v2;
     s32 v3;
@@ -1206,7 +1206,7 @@ void func_ov008_020e00a0(void) {
     }
 }
 
-void func_ov008_020dfe5c(s32 a, u8 *b, s32 c) {
+void AddLineGlyphs(s32 a, u8 *b, s32 c) {
     s32 v1 = 128 - (func_ov008_020e035c(b, 40) >> 1);
     s32 v2 = a - 88;
     s32 i;
@@ -1275,7 +1275,7 @@ void func_ov008_020dfcc0(s32 a) {
             p->mUnk_02 = data_ov008_020ea678[v1].mUnk_05;
             p->mUnk_03 = data_ov008_020ea678[v1].mUnk_06;
             p->mUnk_00 = data_ov008_020ee8c4;
-            func_ov008_020dfe5c(p->mUnk_02, data_ov008_020ea678[v1].mUnk_00, 0);
+            AddLineGlyphs(p->mUnk_02, data_ov008_020ea678[v1].mUnk_00, 0);
             p->mUnk_01 = data_ov008_020ee8c4 - 1;
             p->mUnk_08 = 0;
         }
@@ -1553,9 +1553,9 @@ void LoadScreenGraphics(void) {
     data_02085a88 = v2;
     GXS_LoadBGPltt(data_ov008_020e9c48, 0, 2);
     GX_LoadBGPltt(&data_ov008_020ee8a0, 0, 2);
-    func_ov008_020e023c();
+    ResetGlyphState();
     for (s32 i = 0; i < 4; i++) {
-        data_ov008_020eeaa4[i].func_ov008_020dec04();
+        data_ov008_020eeaa4[i].ResetState();
     }
     u8 *q = data_ov008_020ee924;
     for (s32 i = 0; i < 128; i++) {
@@ -1565,7 +1565,7 @@ void LoadScreenGraphics(void) {
     data_ov008_020ee89c = 0;
 }
 
-void func_ov008_020df110(void) {
+void AdvanceSubScreenState(void) {
     switch (data_ov008_020ee8b0) {
         case 0:
             data_ov008_020ee8b0 = 1;
@@ -1574,7 +1574,7 @@ void func_ov008_020df110(void) {
             if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
                 StartSeqUnlessCurrent(0x6c, 0);
                 GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
-                func_ov008_020e023c();
+                ResetGlyphState();
                 func_ov008_020dfcc0(0);
                 func_ov008_020df8e8();
                 data_ov008_020ee8b8 = 0;

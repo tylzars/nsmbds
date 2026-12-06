@@ -110,7 +110,7 @@ public:
     void func_ov009_020cd138();
     void func_ov009_020cd170();
     void func_ov009_020cd1c0();
-    void func_ov009_020cd1f8();
+    void LoadMenuTitleLogoUBncl();
 
     /* 00 */ UnkStruct_020cc85c mUnk_00[3];
     /* 78 */ s32 mUnk_78;
@@ -123,7 +123,7 @@ public:
     void StopDmaAndFreeBuffers();
     void func_ov009_020ce264();
     void func_ov009_020ce294();
-    void func_ov009_020ce2f8();
+    void InitBuffersAndLoadCastleNcg();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ void *mUnk_04;
@@ -158,7 +158,7 @@ typedef struct Unk020dbbb0 {
     void func_ov009_020cd9bc();
     void func_ov009_020cdb24();
     void LoadFilesAndInitEmitterManagers();
-    void func_ov009_020cdd50();
+    void LoadObjFileTablesAndPalette();
     void LoadBgGraphics();
     void InitVramLoadFilesAndEnterState(UnkStruct_020ce6c4 *a);
     void func_ov009_020cd2d0();
@@ -166,7 +166,7 @@ typedef struct Unk020dbbb0 {
     void UpdateState();
     void SetState(s32 a);
     void NopStateHandler();
-    void func_ov009_020cd464();
+    void AdvanceNoInputFrames();
     void func_ov009_020cd54c();
     void func_ov009_020cd580();
     void func_ov009_020cd5f0();

@@ -50,7 +50,7 @@ s32 UnkStruct_020ee2dc::TryCreateModelsOrLocateTex() {
     if (((UnkStruct_020e0590 *) &mUnk_7c4)->TryInitModelAndAnmEntries() == 0) {
         return 0;
     }
-    return ((EndKp *) &mUnk_120)->TryInitModelAndAnmEntries() != 0;
+    return ((EndKp *) &mEndKp)->TryInitModelAndAnmEntries() != 0;
 }
 
 s32 UnkStruct_020ee2dc::TryInitOnCreate() {
@@ -61,27 +61,27 @@ s32 UnkStruct_020ee2dc::TryInitOnCreate() {
     func_ov008_020e2124();
     ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1a64();
     ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e09c8();
-    ((EndKp *) &mUnk_120)->func_ov008_020e1070();
+    ((EndKp *) &mEndKp)->func_ov008_020e1070();
     return 1;
 }
 
 s32 UnkStruct_020ee2dc::AdvanceOnExecute() {
     ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1a4c();
     ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e09ac();
-    ((EndKp *) &mUnk_120)->func_ov008_020e1058();
+    ((EndKp *) &mEndKp)->func_ov008_020e1058();
     return 1;
 }
 
 s32 UnkStruct_020ee2dc::DrawObject() {
     ((UnkStruct_020e1120 *) &mUnk_8c0)->DrawQuadsOrModels();
     ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e0914();
-    ((EndKp *) &mUnk_120)->DrawModelAndUpdateTransition();
+    ((EndKp *) &mEndKp)->DrawModelAndUpdateTransition();
     return 1;
 }
 
 s32 UnkStruct_020ee2dc::Release() {
     ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e180c();
-    ((EndKp *) &mUnk_120)->func_ov008_020e0f98();
+    ((EndKp *) &mEndKp)->func_ov008_020e0f98();
     ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e090c();
     return 1;
 }
@@ -102,13 +102,13 @@ BOOL UnkStruct_020e1120::TryInitModelsAndAnms() {
 
 BOOL UnkStruct_020e1120::func_ov008_020e1a64() {
     mUnk_188 = 0;
-    func_ov008_020e178c();
-    func_ov008_020e1614(0);
+    LoadStaffrollNewEnpgIfNull();
+    TryEnterState(0);
     return 1;
 }
 
 BOOL UnkStruct_020e1120::func_ov008_020e1a4c() {
-    func_ov008_020e1560();
+    AdvanceState();
     return 1;
 }
 
@@ -192,7 +192,7 @@ BOOL UnkStruct_020e1120::func_ov008_020e180c() {
     return 1;
 }
 
-void UnkStruct_020e1120::func_ov008_020e17e8(u32 a) {
+void UnkStruct_020e1120::LoadFileBufferIfNull(u32 a) {
     if (mUnk_188 == 0) {
         mUnk_188 = (u8 *) LoadCompressedFileToHeap(a);
     }
@@ -212,7 +212,7 @@ u8 *UnkStruct_020e1120::func_ov008_020e17b4() {
     return mUnk_188;
 }
 
-void UnkStruct_020e1120::func_ov008_020e178c() {
+void UnkStruct_020e1120::LoadStaffrollNewEnpgIfNull() {
     if (mUnk_18c == 0) {
         mUnk_18c = (u8 *) LoadCompressedFileToHeap(0x4a1);
     }
@@ -253,7 +253,7 @@ static inline EndKpBoolFn h_20() {
     return &EndKp::func_ov008_020e0ce8;
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e1614(s32 a) {
+BOOL UnkStruct_020e1120::TryEnterState(s32 a) {
     static Unk020e1120BoolFn v1[3] = {h_21(), h_13(), h_17()};
     if (a < 3) {
         if ((this->*v1[a])() != 0) {
@@ -265,15 +265,15 @@ BOOL UnkStruct_020e1120::func_ov008_020e1614(s32 a) {
 }
 
 static inline Unk020e1120BoolFn h_17() {
-    return &UnkStruct_020e1120::func_ov008_020e1124;
+    return &UnkStruct_020e1120::NopTryEnterState;
 }
 s32 data_ov008_020ee214 = 1;
 u8 data_ov008_020f1468 __attribute__((aligned(4)));
 static inline Unk020e1120VoidFn h_14() {
-    return &UnkStruct_020e1120::func_ov008_020e1120;
+    return &UnkStruct_020e1120::NopStateHandler;
 }
 
-void UnkStruct_020e1120::func_ov008_020e1560() {
+void UnkStruct_020e1120::AdvanceState() {
     static Unk020e1120VoidFn v1[3] = {h_19(), h_15(), h_14()};
     if (mUnk_198 < 3) {
         (this->*v1[mUnk_198])();
@@ -284,7 +284,7 @@ BOOL UnkStruct_020e1120::InitModelTex() {
     mUnk_186 = 1;
     mUnk_192 = 0;
     mUnk_190 = 0x3f48 - (data_ov008_020ee214 + 0x41) * data_ov008_020ee210;
-    func_ov008_020e17e8(0x4a0);
+    LoadFileBufferIfNull(0x4a0);
     UploadModelTexAndPalette(mUnk_58, data_ov008_020e418c, func_ov008_020e17b4(), 0x10000,
                              func_ov008_020e17b4() + 0x10000, 0x200);
     func_ov008_020e17c4();
@@ -294,7 +294,7 @@ BOOL UnkStruct_020e1120::InitModelTex() {
 
 void UnkStruct_020e1120::func_ov008_020e1488() {
     if (func_ov008_020df0bc() != 0) {
-        func_ov008_020e1614(1);
+        TryEnterState(1);
     }
 }
 
@@ -330,7 +330,7 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
         u32 v1 = mUnk_17e;
         if (v1 < 105) {
             u32 v2 = v1 % 105;
-            func_ov008_020e17e8(data_ov008_020e4198[v2].mUnk_00);
+            LoadFileBufferIfNull(data_ov008_020e4198[v2].mUnk_00);
             u32 v3 = func_ov008_020e20a4(mUnk_17e);
             u32 v4 = (v3 + 1) & 1;
             u8 *v5 = func_ov008_020e17b4();
@@ -347,7 +347,7 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
     }
     if (mUnk_90.func_0201fe34() != 0) {
         if (mUnk_17e == -1) {
-            if (func_ov008_020e1614(2) != 0) {
+            if (TryEnterState(2) != 0) {
                 mUnk_185 = 1;
                 return;
             }
@@ -359,7 +359,7 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
         if (mUnk_17c == 0) {
             s16 v7 = mUnk_17e;
             mUnk_17e = func_ov008_020e206c(v7);
-            if (func_ov008_020e1614(1) == 0) {
+            if (TryEnterState(1) == 0) {
                 mUnk_17e = v7;
             } else {
                 if (mUnk_17e == -1) {
@@ -381,11 +381,11 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
     mUnk_180 = mUnk_180 + 1;
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e1124() {
+BOOL UnkStruct_020e1120::NopTryEnterState() {
     return 1;
 }
 
-void UnkStruct_020e1120::func_ov008_020e1120() {}
+void UnkStruct_020e1120::NopStateHandler() {}
 
 BOOL EndKp::TryInitModelAndAnmEntries() {
     void *v1 = FindSlotFileData(0x431);
@@ -396,20 +396,20 @@ BOOL EndKp::TryInitModelAndAnmEntries() {
 BOOL EndKp::func_ov008_020e1070() {
     func_02018fb8(1, 0, 0, 0x1800, 0);
     mUnk_90.mUnk_04 = 0;
-    mUnk_c4.x = data_ov008_020f14c0.x;
-    mUnk_c4.y = data_ov008_020f14c0.y;
-    mUnk_c4.z = data_ov008_020f14c0.z;
+    mPos.x = data_ov008_020f14c0.x;
+    mPos.y = data_ov008_020f14c0.y;
+    mPos.z = data_ov008_020f14c0.z;
     return 1;
 }
 
 BOOL EndKp::func_ov008_020e1058() {
-    func_ov008_020e0df4();
+    AdvanceState();
     return 1;
 }
 
 BOOL EndKp::DrawModelAndUpdateTransition() {
     UnkStruct_02039208 v1(0x1000, 0x1000, 0x1000);
-    func_02044814(&data_0208b6e8, mUnk_c4.x, mUnk_c4.y, mUnk_c4.z);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, -0x4000);
     mUnk_60 = data_0208b6e8;
     DrawWithScale(&v1);
@@ -427,11 +427,11 @@ static inline EndKpVoidFn h_12() {
     return &EndKp::func_ov008_020e0cb0;
 }
 
-BOOL EndKp::func_ov008_020e0ec0(s32 a) {
+BOOL EndKp::TryEnterState(s32 a) {
     static EndKpBoolFn v1[4] = {h_07(), h_09(), h_20(), h_04()};
     if (a < 4) {
         if ((this->*v1[a])() != 0) {
-            mUnk_d8 = a;
+            mState = a;
             return 1;
         }
     }
@@ -449,23 +449,23 @@ static inline EndKpBoolFn h_09() {
 }
 const u32 data_ov008_020e417c[2] = {0, 0x10000};
 static inline EndKpBoolFn h_07() {
-    return &EndKp::func_ov008_020e0dec;
+    return &EndKp::NopTryEnterState;
 }
 
-void EndKp::func_ov008_020e0df4() {
+void EndKp::AdvanceState() {
     static EndKpVoidFn v1[4] = {h_05(), h_11(), h_12(), h_16()};
-    if (mUnk_d8 < 4) {
-        (this->*v1[mUnk_d8])();
+    if (mState < 4) {
+        (this->*v1[mState])();
     }
 }
 
-BOOL EndKp::func_ov008_020e0dec() {
+BOOL EndKp::NopTryEnterState() {
     return 1;
 }
 
 void EndKp::func_ov008_020e0dbc() {
     if (data_ov008_020f146c != 0) {
-        func_ov008_020e0ec0(1);
+        TryEnterState(1);
     }
 }
 
@@ -477,10 +477,10 @@ BOOL EndKp::func_ov008_020e0d80() {
 
 void EndKp::func_ov008_020e0d24() {
     Vec3 *v1 = (Vec3 *) &func_ov008_020e0528()->x;
-    mUnk_c4.x = v1->x;
-    mUnk_c4.y = v1->y;
-    mUnk_c4.z = v1->z;
-    if (data_ov008_020f146c == 0 && func_ov008_020e0ec0(2) != 0) {
+    mPos.x = v1->x;
+    mPos.y = v1->y;
+    mPos.z = v1->z;
+    if (data_ov008_020f146c == 0 && TryEnterState(2) != 0) {
         return;
     }
     func_02019138();
@@ -493,7 +493,7 @@ BOOL EndKp::func_ov008_020e0ce8() {
 }
 
 void EndKp::func_ov008_020e0cb0() {
-    if (data_ov008_020f146c != 0 && func_ov008_020e0ec0(3) != 0) {
+    if (data_ov008_020f146c != 0 && TryEnterState(3) != 0) {
         return;
     }
     func_02019138();
@@ -507,11 +507,11 @@ BOOL EndKp::func_ov008_020e0c74() {
 
 void EndKp::func_ov008_020e0a7c() {
     Vec3 *v1 = (Vec3 *) &func_ov008_020e0528()->x;
-    mUnk_c4.x = v1->x;
-    mUnk_c4.y = v1->y;
-    mUnk_c4.z = v1->z;
+    mPos.x = v1->x;
+    mPos.y = v1->y;
+    mPos.z = v1->z;
     func_02019138();
-    if (mUnk_c4.x < 0xb4000) {
+    if (mPos.x < 0xb4000) {
         return;
     }
     if (mUnk_d4 == 0) {

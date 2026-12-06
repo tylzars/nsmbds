@@ -182,7 +182,7 @@
 - An index saved to the stack and its row address made again after a call -> the index has a local, shared with the
   earlier loops, and the first of the two reads uses the global it was set from (UnkStruct_02105e3c::func_v9).
 - An index read from a global in several parts, in a register above a later address -> the global has the sign of its
-  compare, and a part that calls between its stores reads the global itself, not a local (func_ov008_020dfe5c).
+  compare, and a part that calls between its stores reads the global itself, not a local (AddLineGlyphs).
 - An argument read from the data first, before the members of the call's other arguments change -> a local for it made
   before that change (KoopaNew::func_v51).
 - A value stored to a table and used again without a load -> a local; so is a product operand whose register is still

@@ -59,11 +59,11 @@ s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name) {
     return NNS_G3dGetResDictIdxByName(dict, &v1);
 }
 
-u32 Unk020207f4B::func_ov008_020e2a8c() {
+u32 Unk020207f4B::ComputeTextureOffset() {
     return (mUnk_14 & 0xffff) << 3;
 }
 
-s32 Unk020207f4B::func_ov008_020e2a68() {
+s32 Unk020207f4B::ComputePaletteOffset() {
     if (((mUnk_14 & 0x1c000000) >> 26) == 2) {
         return mUnk_1c << 3;
     } else {
@@ -75,7 +75,7 @@ s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name) {
     return GetDictionaryIndexByName((NNSG3dResDict *) ((u8 *) model + model->mOfsMat + 4), (const u8 *) name);
 }
 
-void func_ov008_020e29cc(void) {
+void InitStateAndLoadObjFiles(void) {
     data_ov008_020f15b4 = 0;
     data_ov008_020f15b0 = 0;
     ClearFileTableLoadedFlags();
@@ -91,7 +91,7 @@ void func_ov008_020e29b4(void) {
     FreeBlockIfNotNull(data_ov008_020f15c0);
 }
 
-void func_ov008_020e2640(void) {
+void AdvanceFadeAndSelectionState(void) {
     switch (data_ov008_020f15b4) {
         case 1: {
             u32 v1;
@@ -362,7 +362,7 @@ s32 func_ov008_020e206c(s16 a) {
     return -1;
 }
 
-BOOL func_ov008_020e1fd4(void) {
+BOOL LoadStaffrollFiles(void) {
     Unk02022cb4 *v1 = func_02009c64(0x434, 0);
     BOOL v2 = func_02009c64(0x49f, 0) != 0;
     BOOL v3 = func_02009c64(0x433, 0) != 0;
@@ -382,7 +382,7 @@ BOOL LoadEndKpFiles(void) {
     return 0;
 }
 
-BOOL func_ov008_020e1f38(void) {
+BOOL LoadEndKpjrFiles(void) {
     Unk02022cb4 *v1 = func_02009c64(0x57e, 0);
     BOOL v2 = func_02009c64(0x432, 0) != 0;
     if (v1 != 0 && v2 != 0) {
@@ -391,10 +391,10 @@ BOOL func_ov008_020e1f38(void) {
     return 0;
 }
 
-BOOL func_ov008_020e1ef0(void) {
-    BOOL v1 = func_ov008_020e1fd4();
+BOOL LoadStaffrollAndEndFiles(void) {
+    BOOL v1 = LoadStaffrollFiles();
     BOOL v2 = LoadEndKpFiles();
-    BOOL v3 = func_ov008_020e1f38();
+    BOOL v3 = LoadEndKpjrFiles();
     if (v1 != 0 && v2 != 0 && v3 != 0) {
         return 1;
     }
@@ -412,8 +412,8 @@ void UploadModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 
     materialIndex = GetMaterialIndexByName(model, materialName);
     v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
     v3 = OFFSET_PTR(Unk020207f4B, v1, *((u32 *) (v2->mData + v2->mSizeUnit * materialIndex)));
-    texOffset = v3->func_ov008_020e2a8c();
-    paletteOffset = v3->func_ov008_020e2a68();
+    texOffset = v3->ComputeTextureOffset();
+    paletteOffset = v3->ComputePaletteOffset();
     FlushCacheRangeOrAll(texData, texSize);
     GX_BeginLoadTex();
     GX_LoadTex(texData, texOffset, texSize);
