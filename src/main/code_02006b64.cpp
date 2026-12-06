@@ -108,7 +108,7 @@ extern u8 data_ov078_0217b390[];
 extern u8 data_ov079_0217c1c0[];
 extern u8 data_ov079_0217c1cc[];
 extern u8 data_ov012_021321ec[];
-extern u8 data_ov013_0213bbec[];
+extern u8 gKoopafireRecord[];
 extern u8 data_ov047_02148284[];
 extern u8 data_ov054_0216cec8[];
 extern u8 data_ov035_02143af0[];
@@ -436,7 +436,7 @@ void *data_0203997c[385] = {
     data_ov025_021416b0, data_ov078_0217b4c0, data_ov054_0216d60c, data_ov080_0217d810, data_ov022_0213c548,
     data_ov024_0213f928, data_ov010_021251f8, data_ov054_0216d01c, data_ov056_02175478, data_ov054_0216e16c,
     data_ov056_02175818, data_ov054_02170538, data_ov054_0217067c, data_ov034_02145388, data_ov078_0217b390,
-    data_ov079_0217c1c0, data_ov079_0217c1cc, data_ov012_021321ec, data_ov013_0213bbec, data_ov047_02148284,
+    data_ov079_0217c1c0, data_ov079_0217c1cc, data_ov012_021321ec, gKoopafireRecord,    data_ov047_02148284,
     data_ov054_0216cec8, data_ov035_02143af0, data_ov111_0218a518, data_ov010_021263fc, data_ov010_02126408,
     data_ov010_02126414, data_ov054_0216dd40, data_ov054_0216d284, data_ov056_02175484, data_ov056_02175490,
     data_ov027_0213cd18, data_ov036_02143770, data_ov054_0216d4dc, data_ov040_021469b0, data_ov010_021261b4,

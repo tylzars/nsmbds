@@ -11,59 +11,59 @@ struct Unk0213b59c {
     /* 00 */ u32 mUnk_00[6];
 };
 
-class UnkStruct_02138b6c;
-typedef BOOL (UnkStruct_02138b6c::*Unk02138b6cFn)(s32);
+class Koopafire;
+typedef BOOL (Koopafire::*Unk02138b6cFn)(s32);
 
-class UnkStruct_02138b6c : public UnkStruct_020986e0 {
+class Koopafire : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02138b6c() {}
-    virtual ~UnkStruct_02138b6c();
-    BOOL func_ov013_02139f78();
-    void func_ov013_02139e40();
+    Koopafire() {}
+    virtual ~Koopafire();
+    BOOL TryInitModelAndNsbta();
+    void BurstWithSoundAndRequestEnd();
     BOOL AdvanceCurrentFunc(s32 b);
-    s32 func_ov013_02139c88();
-    BOOL func_ov013_02139b6c(s32 a);
-    BOOL func_ov013_02139974(s32 a);
-    BOOL func_ov013_02139658(s32 a);
-    BOOL func_ov013_02139290(s32 a);
-    s16 func_ov013_02139248(UnkStruct_020391e8 *b);
-    BOOL func_ov013_02139138();
-    void func_ov013_02139088();
-    void func_ov013_02139058();
+    s32 ResolvePlayerContact();
+    BOOL AdvanceConstantLeftVelocity(s32 a);
+    BOOL AdvanceReduceSpeedThenCoast(s32 a);
+    BOOL AdvanceMoveLeftThenAimAtPlayer(s32 a);
+    BOOL AdvanceAimAtPointsThenAtPlayer(s32 a);
+    s16 ComputeAngleToPoint(UnkStruct_020391e8 *b);
+    BOOL InitAndEnterKindHandler();
+    void EnterKindHandler();
+    void SetEmitterIdsFromTable();
     void func_ov013_02139044();
-    void func_ov013_02139030();
-    void func_ov013_0213901c();
+    void SetAimedEmitterIds();
+    void SetAngledEmitterIds();
     void func_ov013_02139010();
-    void func_ov013_02139004();
-    void func_ov013_02138f48();
-    void func_ov013_02138f28();
-    BOOL func_ov013_02138dec();
-    BOOL func_ov013_02138d74();
-    BOOL func_ov013_02138c90();
+    void ClearModelAngle();
+    void InitAimPosFromPlayerOffset();
+    void SetAngleFromParam();
+    BOOL AdvanceHandlerAndResolveContact();
+    BOOL IsOffscreenLeftTopBottom();
+    BOOL DrawModel();
     void func_ov013_02138c8c();
     BOOL func_ov013_02138c84();
     BOOL func_ov013_02138c7c();
     BOOL func_ov013_02138b64();
     BOOL SetCurrentFunc(Unk02138b6cFn b, s32 c);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_02018c3c mUnk_484;
+    /* 3f4 */ UnkStruct_02019948 mModel;
+    /* 484 */ UnkStruct_02018c3c mNsbtaAnmObj;
     /* 4b0 */ Unk02138b6cFn mCurrentFunc;
     /* 4b8 */ s8 mCurrentFuncStep;
     /* 4b9 */ u8 pad_4b9[3];
-    /* 4bc */ u32 mUnk_4bc;
-    /* 4c0 */ u32 mUnk_4c0;
-    /* 4c4 */ s32 mUnk_4c4;
-    /* 4c8 */ s32 mUnk_4c8;
-    /* 4cc */ UnkStruct_020391e8 mUnk_4cc;
-    /* 4d8 */ UnkStruct_020391e8 mUnk_4d8;
-    /* 4e4 */ s32 mUnk_4e4;
-    /* 4e8 */ s16 mUnk_4e8;
-    /* 4ea */ s16 mUnk_4ea;
-    /* 4ec */ s16 mUnk_4ec;
-    /* 4ee */ s16 mUnk_4ee;
-    /* 4f0 */ s16 mUnk_4f0;
-    /* 4f2 */ s8 mUnk_4f2;
+    /* 4bc */ u32 mFirstEmitterHandle;
+    /* 4c0 */ u32 mSecondEmitterHandle;
+    /* 4c4 */ s32 mFirstEmitterId;
+    /* 4c8 */ s32 mSecondEmitterId;
+    /* 4cc */ UnkStruct_020391e8 mAimPos;
+    /* 4d8 */ UnkStruct_020391e8 mAimPosPerAim;
+    /* 4e4 */ s32 mSpeed;
+    /* 4e8 */ s16 mAimFrames;
+    /* 4ea */ s16 mTargetAngle;
+    /* 4ec */ s16 mApproachCallsRemaining;
+    /* 4ee */ s16 mAngle;
+    /* 4f0 */ s16 mTimer;
+    /* 4f2 */ s8 mPolygonIdOffset;
     /* 4f3 */ u8 pad_4f3;
 };
 
@@ -75,11 +75,11 @@ UnkStruct_0201325c *func_ov013_021388a8();
 UnkStruct_0201325c *func_ov013_021389a4();
 UnkStruct_0201325c *CreateKoopaNew();
 
-BOOL func_ov013_0213a008();
-BOOL func_ov013_0213a05c();
+BOOL LoadKoopafire1AndKoopafire2();
+BOOL LoadKoopafire1NsbmdAndNsbta();
 
-extern const s32 data_ov013_0213b678[];
-extern const s32 data_ov013_0213b6a8[][2];
+extern const s32 gVerticalOffsetsAndVelocities[];
+extern const s32 gEmitterIdPairs[][2];
 extern Unk021388a8Fn data_ov013_0213b7e8;
 extern Unk021388a8Fn data_ov013_0213b810;
 extern Unk021388a8Fn data_ov013_0213b830;

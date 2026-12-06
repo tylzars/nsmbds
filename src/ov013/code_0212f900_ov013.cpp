@@ -258,7 +258,7 @@ s32 GetDefeatProgress() {
 }
 
 BOOL LoadFirstKindFiles() {
-    func_ov013_0213a05c();
+    LoadKoopafire1NsbmdAndNsbta();
     func_02009c64(0x577, 0);
     func_02009c64(0x576, 0);
     func_02009c14(0x4d9, 0);
@@ -267,7 +267,7 @@ BOOL LoadFirstKindFiles() {
 }
 
 BOOL LoadSecondKindFiles() {
-    func_ov013_0213a05c();
+    LoadKoopafire1NsbmdAndNsbta();
     func_02009c14(0x4d9, 0);
     func_02009c64(0x4d8, 0);
     func_02009c14(0x4d2, 0);
@@ -280,7 +280,7 @@ BOOL LoadSecondKindFiles() {
 }
 
 BOOL LoadThirdKindFiles() {
-    func_ov013_0213a008();
+    LoadKoopafire1AndKoopafire2();
     func_02009c14(0x577, 0);
     func_02009c64(0x576, 0);
     return 1;
