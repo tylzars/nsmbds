@@ -323,7 +323,7 @@ void UnkStruct_020db204::func_ov008_020db498() {
         StartSoundId(39, 0);
     }
     if (mUnk_270[0] == 0xff) {
-        if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_08 & 0x10) != 0) {
+        if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mBits & 0x10) != 0) {
             this->RequestEnd();
             return;
         }

@@ -7,7 +7,7 @@ UnkStruct_020d2264 *func_ov008_020db1d8(void) {
 }
 
 BOOL Unk020ee424A::func_ov008_020db164() {
-    u16 v1 = data_ov008_020ee424[mUnk_00].mUnk_08;
+    u16 v1 = data_ov008_020ee424[mUnk_00].mBits;
     if ((u16) (v1 & 8) == 0) {
         return FALSE;
     }
@@ -25,7 +25,7 @@ BOOL Unk020ee424A::func_ov008_020db0f8() {
         return FALSE;
     }
     if ((u8) (data_02088bdc.mUnk_138.mUnk_00[data_02088bdc.mUnk_20][mUnk_01] & 0x40) == 0) {
-        if ((u8) (data_ov008_020ee3b4[mUnk_01].mUnk_02 & 1) != 0) {
+        if ((u8) (data_ov008_020ee3b4[mUnk_01].mBits & 1) != 0) {
             return FALSE;
         }
     }

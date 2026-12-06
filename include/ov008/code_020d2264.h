@@ -161,13 +161,13 @@ public:
     /* 1f24 */ UnkStruct_02039208 mUnk_1f24[5];
     /* 1f74 */ UnkStruct_020391f8 mUnk_1f74[5];
     /* 1fb0 */ UnkStruct_02039208 mUnk_1fb0[8];
-    /* 2030 */ UnkStruct_02039208 mUnk_2030;
+    /* 2030 */ UnkStruct_02039208 mCurveScale;
     /* 2040 */ UnkStruct_02039208 mUnk_2040;
     /* 2050 */ UnkStruct_02039208 mUnk_2050;
     /* 2060 */ UnkStruct_020391e8 mUnk_2060;
     /* 206c */ Unk020ee424A *mUnk_206c;
     /* 2070 */ void (UnkStruct_020d2264::*mUnk_2070)();
-    u8 func_ov008_020da724();
+    u8 ComputeRandomChoiceWrapper();
     void func_ov008_020daaac();
     /* 2078 */ s32 mUnk_2078;
     /* 207c */ s32 mUnk_207c;

@@ -282,7 +282,7 @@ extern s32 data_ov008_020ee3dc;
 
 extern s32 data_ov008_020ee3ec;
 
-extern s32 data_ov008_020ee3f0;
+extern s32 gState;
 
 extern s32 data_ov008_020ee400;
 
@@ -326,7 +326,7 @@ extern s32 data_ov008_020ee214;
 typedef struct Unk020ee3b4 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
+    /* 02 */ u8 mBits;
     /* 03 */ u8 pad_03;
 } Unk020ee3b4;
 extern Unk020ee3b4 *data_ov008_020ee3b4;
@@ -371,7 +371,7 @@ typedef struct Unk020ee424 {
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 mUnk_07;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mBits;
     /* 0a */ u8 pad_0a[2];
 } Unk020ee424;
 extern Unk020ee424 *data_ov008_020ee424;

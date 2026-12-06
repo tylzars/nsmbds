@@ -134,7 +134,7 @@ public:
     /* 884 */ Unk02003bf8B *mUnk_884;
 };
 
-extern void (UnkStruct_020e67ec::*data_ov008_020ee4b4[])();
+extern void (UnkStruct_020e67ec::*gStateHandlerTable[])();
 
 UnkStruct_020e59dc *func_ov008_020cd950(void);
 u8 func_ov008_020cda24(s32 a, s32 b, u32 c);
