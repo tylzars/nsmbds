@@ -249,14 +249,14 @@ void func_02006444(u32 a) {
     data_02088bdc.mUnk_33c.mUnk_08 = a;
     switch (a) {
         case 0:
-            func_0204dc98(1);
+            SetCaptureOutputEffectUnguarded(1);
             break;
         case 1:
-            func_0204dc98(2);
+            SetCaptureOutputEffectUnguarded(2);
             break;
         case 2:
         default:
-            func_0204dc98(0);
+            SetCaptureOutputEffectUnguarded(0);
             break;
     }
 }

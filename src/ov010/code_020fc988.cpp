@@ -5972,7 +5972,7 @@ BOOL UnkStruct_021284e8::AdvancePlaceAtEntrance(s32 flag) {
                         }
                         if (isUnblocked != 0) {
                             if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
-                                func_0204dcb4(0x7f, 1);
+                                SetAndMovePlayerVolume(0x7f, 1);
                                 if (mUnk_b68 == 0) {
                                     func_02011f04(func_0201e020(slot));
                                 }

@@ -621,7 +621,7 @@ s32 UnkStruct_020d2264::TryInitOnCreate() {
             mUnk_22e5 |= 2;
             v3 = 1;
         }
-        func_0204d98c(v3);
+        SetTrackMuteByFlag(v3);
     }
     func_ov008_020d2694(0);
     mUnk_22e2 = 0;

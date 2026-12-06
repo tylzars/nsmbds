@@ -37,10 +37,10 @@ void func_ov008_020e2c8c(void) {
     v2 = &data_ov008_020f164c[v1];
     switch (v2->mUnk_0c) {
         case 0:
-            func_ov008_020e2b14(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
+            UploadTex(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
             break;
         case 1:
-            func_ov008_020e2ae0(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
+            UploadTexPalette(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
             break;
     }
 }

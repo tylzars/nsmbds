@@ -98,8 +98,9 @@ s32 func_ov008_020e20f4(void);
 s32 func_ov008_020e206c(s16 a);
 u8 func_ov008_020e20a4(s16 a);
 BOOL func_ov008_020e2ba0(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f, u32 g, u32 h);
-void func_ov008_020e1e50(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f);
-void func_ov008_020e1cac(s32 a, NNSG3dResMdl *b, u32 c, u32 d);
+void UploadModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *texData, u32 texSize, u8 *plttData,
+                              s32 plttSize);
+void DrawQuadWithModelTex(s32 a, NNSG3dResMdl *b, u32 c, u32 d);
 void func_ov008_020e2d0c(void);
 void func_ov008_020e2550(void);
 BOOL func_ov008_020e2c70(void);

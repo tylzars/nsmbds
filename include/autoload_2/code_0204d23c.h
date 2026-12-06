@@ -147,20 +147,20 @@ UnkStruct_0201325c *func_0204d630(s32 a, UnkStruct_0201325c *b);
 UnkStruct_0201325c *func_0204d66c(s32 a, UnkStruct_0201325c *b);
 UnkStruct_0201325c *func_0204d6a8(s32 a);
 s32 func_0204d6ec(s32 a);
-void func_0204d98c(s32 a);
-s32 func_0204da18(void);
-void func_0204da6c(s32 a);
+void SetTrackMuteByFlag(s32 a);
+s32 CreatePlayerHeapAndSaveState(void);
+void SetCurrentSoundArchive(s32 a);
 void func_0204dad8(s32 a);
-void func_0204dae8(s32 a);
+void SetThreePlayersPlayableSeqCount(s32 a);
 void func_0204db48(s32 *a);
 extern "C" {
 BOOL func_0204dc2c(s32 a, s32 b, s32 c);
 s32 func_0204dc48(s32 a);
 s32 func_0204dc54(s32 a, s32 b, s32 c);
 s32 func_0204dc6c(s32 a, s32 b, s32 c);
-void func_0204dcb4(s32 a, s32 b);
+void SetAndMovePlayerVolume(s32 a, s32 b);
 }
-void func_0204dc98(u32 a);
+void SetCaptureOutputEffectUnguarded(u32 a);
 void func_0204dd00(s32 a);
 void func_0204dd74(s32 a, s32 b);
 

@@ -249,7 +249,7 @@ public:
     s32 func_ov000_020b303c(s32 b, s32 c, s32 d);
     void func_ov000_020b3078(u32 b);
     u32 func_ov000_020b30e8(u16 b, u16 c);
-    void func_01fffc20();
+    void StopOrResetDmaChannels();
     void func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32 f);
     u32 func_01fffe10(Unk01fffe10B *b);
     void func_ov000_020b3124(Unk020b3124A *b);

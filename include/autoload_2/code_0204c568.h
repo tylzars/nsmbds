@@ -16,10 +16,10 @@ typedef struct Unk0204c9a4W {
     /* 08 */ BOOL (*mUnk_08)(void);
 } Unk0204c9a4W;
 
-s32 func_0204c568(u8 *a, u32 b, u32 c);
-s32 func_0204c7f4(void *a, u8 *b);
-u64 func_0204c8c0(void);
-void func_0204c8fc(void);
+s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c);
+s32 InitBackupAndStoreString(void *a, u8 *b);
+u64 GetScaledTick(void);
+void InitTick(void);
 UnkStruct_0201325c *func_0204c908(u16 a, u32 b, u32 c);
 UnkStruct_0201325c *func_0204c920(u16 a, UnkStruct_0201325c *b, u32 c, u32 d);
 void func_0204c948(u16 a);

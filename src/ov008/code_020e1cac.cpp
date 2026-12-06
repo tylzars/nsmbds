@@ -35,28 +35,28 @@ s32 data_ov008_020f15b8;
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void func_ov008_020e2b14(const void *a, u32 b, u32 c) {
-    func_02007684(a, c);
+void UploadTex(const void *src, u32 offset, u32 size) {
+    func_02007684(src, size);
     GX_BeginLoadTex();
-    GX_LoadTex(a, b, c);
+    GX_LoadTex(src, offset, size);
     GX_EndLoadTex();
 }
 
-void func_ov008_020e2ae0(const void *a, u32 b, u32 c) {
-    func_02007684(a, c);
+void UploadTexPalette(const void *src, u32 offset, u32 size) {
+    func_02007684(src, size);
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(a, b, c);
+    GX_LoadTexPltt(src, offset, size);
     GX_EndLoadTexPltt();
 }
 
-s32 func_ov008_020e2aa4(NNSG3dResDict *a, const u8 *b) {
+s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name) {
     Unk0205a390K v1;
     v1.mUnk_00 = 0;
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0;
     v1.mUnk_0c = 0;
-    strcpy((u8 *) &v1, b);
-    return NNS_G3dGetResDictIdxByName(a, &v1);
+    strcpy((u8 *) &v1, name);
+    return NNS_G3dGetResDictIdxByName(dict, &v1);
 }
 
 u32 Unk020207f4B::func_ov008_020e2a8c() {
@@ -72,7 +72,7 @@ s32 Unk020207f4B::func_ov008_020e2a68() {
 }
 
 s32 func_ov008_020e2a50(NNSG3dResMdl *a, const char *b) {
-    return func_ov008_020e2aa4((NNSG3dResDict *) ((u8 *) a + a->mOfsMat + 4), (const u8 *) b);
+    return GetDictionaryIndexByName((NNSG3dResDict *) ((u8 *) a + a->mOfsMat + 4), (const u8 *) b);
 }
 
 void func_ov008_020e29cc(void) {
@@ -401,29 +401,30 @@ BOOL func_ov008_020e1ef0(void) {
     return 0;
 }
 
-void func_ov008_020e1e50(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f) {
-    Unk020207f4A *v1 = OFFSET_PTR(Unk020207f4A, a, a->mOfsMat);
+void UploadModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *texData, u32 texSize, u8 *plttData,
+                              s32 plttSize) {
+    Unk020207f4A *v1 = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     NNSG3dResDictEntryHeader *v2;
     Unk020207f4B *v3;
-    u32 v4;
-    s32 v5;
-    s32 v6;
-    v6 = func_ov008_020e2a50(a, b);
+    u32 texOffset;
+    s32 paletteOffset;
+    s32 materialIndex;
+    materialIndex = func_ov008_020e2a50(model, materialName);
     v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
-    v3 = OFFSET_PTR(Unk020207f4B, v1, *((u32 *) (v2->mData + v2->mSizeUnit * v6)));
-    v4 = v3->func_ov008_020e2a8c();
-    v5 = v3->func_ov008_020e2a68();
-    func_02007684(c, d);
+    v3 = OFFSET_PTR(Unk020207f4B, v1, *((u32 *) (v2->mData + v2->mSizeUnit * materialIndex)));
+    texOffset = v3->func_ov008_020e2a8c();
+    paletteOffset = v3->func_ov008_020e2a68();
+    func_02007684(texData, texSize);
     GX_BeginLoadTex();
-    GX_LoadTex(c, v4, d);
+    GX_LoadTex(texData, texOffset, texSize);
     GX_EndLoadTex();
-    func_02007684(e, (s64) f);
+    func_02007684(plttData, (s64) plttSize);
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(e, v5, f);
+    GX_LoadTexPltt(plttData, paletteOffset, plttSize);
     GX_EndLoadTexPltt();
 }
 
-void func_ov008_020e1cac(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
+void DrawQuadWithModelTex(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     Unk020207f4A *v1;
     Unk020207f4B *v2;
     MtxFx43 v3;

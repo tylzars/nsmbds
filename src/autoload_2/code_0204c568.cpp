@@ -69,7 +69,7 @@ void func_0204dd00(s32 a) {
     }
 }
 
-void func_0204dcb4(s32 a, s32 b) {
+void SetAndMovePlayerVolume(s32 a, s32 b) {
     data_0208fbf4 = a;
     if (func_0204e3f8() == 0) {
         return;
@@ -77,7 +77,7 @@ void func_0204dcb4(s32 a, s32 b) {
     NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, data_0208fbf4, b);
 }
 
-void func_0204dc98(u32 a) {
+void SetCaptureOutputEffectUnguarded(u32 a) {
     NNS_SndCaptureChangeOutputEffect(a);
     data_0208fbc8 = a;
 }
@@ -144,7 +144,7 @@ void func_0204db48(s32 *a) {
     }
 }
 
-void func_0204dae8(s32 a) {
+void SetThreePlayersPlayableSeqCount(s32 a) {
     if (a == 2) {
         NNS_SndPlayerSetPlayableSeqCount(6, a);
         NNS_SndPlayerSetPlayableSeqCount(7, a);
@@ -179,7 +179,7 @@ void func_0204dad8(s32 a) {
     data_0208fbc4 = a;
 }
 
-void func_0204da6c(s32 a) {
+void SetCurrentSoundArchive(s32 a) {
     switch (a) {
         case 0:
             data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fc28);
@@ -191,7 +191,7 @@ void func_0204da6c(s32 a) {
     }
 }
 
-s32 func_0204da18(void) {
+s32 CreatePlayerHeapAndSaveState(void) {
     s32 r;
 
     if (data_0208fbb8 == 0) {
@@ -204,7 +204,7 @@ s32 func_0204da18(void) {
     return r;
 }
 
-void func_0204d98c(s32 a) {
+void SetTrackMuteByFlag(s32 a) {
     data_0208fbc0 = a;
     if (data_0208fbd8 != 0x6b) {
         return;
@@ -797,15 +797,15 @@ UnkStruct_0201325c *func_0204c908(u16 a, u32 b, u32 c) {
     return func_0204c9a4(a, 0, b, c);
 }
 
-void func_0204c8fc(void) {
+void InitTick(void) {
     OS_InitTick();
 }
 
-u64 func_0204c8c0(void) {
+u64 GetScaledTick(void) {
     return OS_GetTick() * 64000 / 0x82ea;
 }
 
-s32 func_0204c7f4(void *a, u8 *b) {
+s32 InitBackupAndStoreString(void *a, u8 *b) {
     s32 r5;
     u32 i;
     u8 *p;
@@ -839,7 +839,7 @@ s32 func_0204c7f4(void *a, u8 *b) {
     return 0;
 }
 
-s32 func_0204c568(u8 *a, u32 b, u32 c) {
+s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
     u8 v1[10];
     s32 r7;
     u32 r8;

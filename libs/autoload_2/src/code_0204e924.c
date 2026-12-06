@@ -8,7 +8,7 @@
 #include "code_0205ea1c.h"
 #include "code_02066e98.h"
 
-extern void func_0204dcb4(s32 a, s32 b);
+extern void SetAndMovePlayerVolume(s32 a, s32 b);
 extern s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo);
 extern void NNS_SndMain(void);
 extern s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap);
@@ -306,7 +306,7 @@ void func_0204e924(void) {
 
     if (data_0208fbec != 0) {
         if (func_0204e304(29, 40) == 0) {
-            func_0204dcb4(0x7f, 30);
+            SetAndMovePlayerVolume(0x7f, 30);
             data_0208fbec = 0;
         }
     }
@@ -316,7 +316,7 @@ void func_0204e924(void) {
         }
     } else if (data_0208fbe0 != 0) {
         if (func_0204e304(25, 11) == 0) {
-            func_0204dcb4(0x7f, 30);
+            SetAndMovePlayerVolume(0x7f, 30);
             data_0208fbe8 = 0;
             data_0208fbe0 = 0;
         }

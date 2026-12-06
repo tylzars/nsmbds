@@ -133,7 +133,7 @@ void func_02004f3c(void) {
     func_01ffd0b0();
     func_020046d8();
     PM_Init();
-    func_0204c7f4((void *) 0xd01, data_02039808);
+    InitBackupAndStoreString((void *) 0xd01, data_02039808);
     func_02013100();
     func_02009424();
     func_020097d0();
@@ -145,7 +145,7 @@ void func_02004f3c(void) {
     }
     func_0202176c();
     func_02010444(2);
-    func_0204c8fc();
+    InitTick();
     func_02044ad8(0x38000, 0);
     func_0200a9d0();
     func_02006cf4();

@@ -5,7 +5,7 @@ extern s32 func_0204dc48(s32 a);
 extern s32 func_0204dc54(s32 a, s32 b, s32 c);
 extern s32 func_0204dc6c(s32 a, s32 b, s32 c);
 extern s32 func_0204dc2c(s32 a, s32 b, s32 c);
-extern void func_0204dcb4(s32 a, s32 b);
+extern void SetAndMovePlayerVolume(s32 a, s32 b);
 extern s32 NNS_SndPlayerWriteGlobalVariable(s32 a, s16 b);
 
 #include "autoload_3/data_0208fb98.h"
@@ -71,7 +71,7 @@ s32 func_0204e5ac(s32 a) {
     }
     data_0208fc08[i].mUnk_04 = 0;
     if (data_0208fbe8 != 0) {
-        func_0204dcb4(0, 0);
+        SetAndMovePlayerVolume(0, 0);
     }
     data_0208fbf8 = i;
     data_0208fbd8 = a;
@@ -244,17 +244,17 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         }
         NNS_SndArcPlayerStartSeqArc(e, b, a);
         if (b == 29 && a == 40) {
-            func_0204dcb4(0, 1);
+            SetAndMovePlayerVolume(0, 1);
             data_0208fbec = 1;
         }
         if (b == 25 && a == 10) {
-            func_0204dcb4(0, 1);
+            SetAndMovePlayerVolume(0, 1);
             data_0208fbe8 = 1;
             data_0208fbe4 = 1;
             data_0208fbe0 = 0;
         }
         if (b == 25 && a == 11) {
-            func_0204dcb4(0, 0);
+            SetAndMovePlayerVolume(0, 0);
             data_0208fbe0 = 1;
         }
         e->mUnk_04 = a;

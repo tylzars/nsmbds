@@ -124,7 +124,7 @@ BOOL UnkStruct_020e1120::func_ov008_020e1a4c() {
 BOOL UnkStruct_020e1120::func_ov008_020e1830() {
     if (mUnk_185 == 0) {
         if (mUnk_186 != 0) {
-            func_ov008_020e1cac(0, mUnk_58, data_ov008_020e417c[mUnk_194], data_ov008_020e4184[mUnk_194]);
+            DrawQuadWithModelTex(0, mUnk_58, data_ov008_020e417c[mUnk_194], data_ov008_020e4184[mUnk_194]);
         } else {
             static UnkStruct_02039208 v1(0x80000, -0x60000, 0);
             static UnkStruct_02039208 v2(0x80000, -0x60000, 0x4000);
@@ -139,7 +139,7 @@ BOOL UnkStruct_020e1120::func_ov008_020e1830() {
     }
     if (mUnk_184 == 0) {
         u8 v4 = (mUnk_194 + 1) & 1;
-        func_ov008_020e1cac(-0x1000, mUnk_58, data_ov008_020e417c[v4], data_ov008_020e4184[v4]);
+        DrawQuadWithModelTex(-0x1000, mUnk_58, data_ov008_020e417c[v4], data_ov008_020e4184[v4]);
     }
     return 1;
 }
@@ -233,8 +233,8 @@ BOOL UnkStruct_020e1120::func_ov008_020e14ac() {
     mUnk_192 = 0;
     mUnk_190 = 0x3f48 - (data_ov008_020ee214 + 0x41) * data_ov008_020ee210;
     func_ov008_020e17e8(0x4a0);
-    func_ov008_020e1e50(mUnk_58, data_ov008_020e418c, func_ov008_020e17b4(), 0x10000, func_ov008_020e17b4() + 0x10000,
-                        0x200);
+    UploadModelTexAndPalette(mUnk_58, data_ov008_020e418c, func_ov008_020e17b4(), 0x10000,
+                             func_ov008_020e17b4() + 0x10000, 0x200);
     func_ov008_020e17c4();
     mUnk_17e = func_ov008_020e20f4();
     return 1;

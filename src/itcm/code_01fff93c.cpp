@@ -90,7 +90,7 @@ void UnkStruct_020b2408::func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32
     } while (func_01fffe10(b) == 1);
 }
 
-void UnkStruct_020b2408::func_01fffc20() {
+void UnkStruct_020b2408::StopOrResetDmaChannels() {
     u16 a;
 
     a = data_02085a7c;

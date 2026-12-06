@@ -83,7 +83,7 @@ void func_020125d4(void) {
 }
 
 void func_020125c4(void) {
-    func_0204da6c(0);
+    SetCurrentSoundArchive(0);
 }
 
 void func_020123d8(void) {
@@ -348,7 +348,7 @@ void func_02011c84(const u32 *a, const u32 *b) {
 
 void func_02011c64(void) {
     func_0204eda8(6);
-    func_0204dae8(2);
+    SetThreePlayersPlayableSeqCount(2);
 }
 
 void func_02011c34(s32 a) {
@@ -391,7 +391,7 @@ void func_02011b84(void) {
     if (data_02088b60 != a) {
         func_0204ee14();
         func_0204eda8(a);
-        func_0204dae8(func_020202a0());
+        SetThreePlayersPlayableSeqCount(func_020202a0());
         data_02088b60 = a;
     }
     func_02012624();
@@ -428,7 +428,7 @@ void func_020119e8(void) {
     data_02088b5c = 0;
     if (data_02085a90 != -2) {
         if (func_ov000_020ad01c(data_ov000_020cad40, data_0208b168[2]->mUnk_02) != 0) {
-            if (func_0204da18() != 0) {
+            if (CreatePlayerHeapAndSaveState() != 0) {
                 data_02088b5c = 1;
             }
         }

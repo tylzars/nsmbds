@@ -149,8 +149,8 @@ public:
 
     void func_ov052_02155d64();
     void func_ov052_02155db4();
-    void func_ov052_02155dec();
-    void func_ov052_02155e84();
+    void CycleBg1BitsByTable();
+    void CycleBg1BitsAndPalette();
     void func_ov052_02155f54(s32 a);
     void func_ov052_02155f88();
     void func_ov052_02155f94();

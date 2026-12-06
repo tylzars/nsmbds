@@ -113,12 +113,12 @@ s32 func_02013050(void *a) {
 
 u32 func_0201301c(Unk02088f18 *a) {
     a->mUnk_04 |= 1;
-    return func_0204c568((u8 *) a, 20, 17) == 0;
+    return WriteBackupBlockToBothHalves((u8 *) a, 20, 17) == 0;
 }
 
 u32 func_02012ff0(Unk02088f18 *a) {
     func_02013064(a);
-    return func_0204c568((u8 *) a, 20, 17) == 0;
+    return WriteBackupBlockToBothHalves((u8 *) a, 20, 17) == 0;
 }
 
 void func_02012f9c(Unk02088bdc *a) {
@@ -140,12 +140,12 @@ s32 func_02012f64(u32 a, Unk02088bdc *b) {
 
 u32 func_02012f24(u32 a, Unk02088bdc *b) {
     b->mUnk_04 |= 1;
-    return func_0204c568((u8 *) b, 584, a * 5 + 2) == 0;
+    return WriteBackupBlockToBothHalves((u8 *) b, 584, a * 5 + 2) == 0;
 }
 
 u32 func_02012ee0(u32 a, Unk02088bdc *b) {
     func_02012f9c(b);
-    return func_0204c568((u8 *) b, 584, a * 5 + 2) == 0;
+    return WriteBackupBlockToBothHalves((u8 *) b, 584, a * 5 + 2) == 0;
 }
 
 u32 func_02012e08(u32 a, u32 b, Unk02088bdc *c) {
@@ -314,7 +314,7 @@ s32 func_020128c4(void *a) {
 }
 
 u32 func_0201289c(Unk02088e24 *a) {
-    return func_0204c568((u8 *) a, 244, 0) == 0;
+    return WriteBackupBlockToBothHalves((u8 *) a, 244, 0) == 0;
 }
 
 u32 func_02012824(u32 a, s32 b) {
@@ -361,7 +361,7 @@ void func_02012744(void) {
 void func_02012714(void) {
     func_02012638();
     func_02012624();
-    func_0204dae8(1);
+    SetThreePlayersPlayableSeqCount(1);
     data_02088b60 = 57;
 }
 

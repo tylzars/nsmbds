@@ -22,9 +22,9 @@ extern Unk020f164c data_ov008_020f164c[10];
 extern UnkStruct_020141b8 data_ov008_020f15d0;
 
 s32 func_ov008_020e2a50(NNSG3dResMdl *a, const char *b);
-s32 func_ov008_020e2aa4(NNSG3dResDict *a, const u8 *b);
-void func_ov008_020e2ae0(const void *a, u32 b, u32 c);
-void func_ov008_020e2b14(const void *a, u32 b, u32 c);
+s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name);
+void UploadTexPalette(const void *src, u32 offset, u32 size);
+void UploadTex(const void *src, u32 offset, u32 size);
 BOOL func_ov008_020e2b48(u8 *a, s32 b, s32 c, u8 d);
 BOOL func_ov008_020e22c8(s32 a);
 void func_ov008_020e21d0(s32 a, s32 b);

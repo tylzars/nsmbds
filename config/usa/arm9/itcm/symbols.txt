@@ -176,6 +176,6 @@ _ZN18UnkStruct_020a6c2813func_01fff290Eiij kind:function(arm,size=0x470) addr:0x
 _ZN18UnkStruct_020a6c2813func_01fff700EPK11Unk0216c014j kind:function(arm,size=0x16c) addr:0x01fff700
 _ZN18UnkStruct_020a6c2813func_01fff86cEPK11Unk0216c014j kind:function(arm,size=0xd0) addr:0x01fff86c
 _ZN18UnkStruct_020a6c2813func_01fff93cEj kind:function(arm,size=0x2e4) addr:0x01fff93c
-_ZN18UnkStruct_020b240813func_01fffc20Ev kind:function(arm,size=0x13c) addr:0x01fffc20
+_ZN18UnkStruct_020b240822StopOrResetDmaChannelsEv kind:function(arm,size=0x13c) addr:0x01fffc20
 _ZN18UnkStruct_020b240813func_01fffd5cEP12Unk01fffe10Biiii kind:function(arm,size=0xb4) addr:0x01fffd5c
 _ZN18UnkStruct_020b240813func_01fffe10EP12Unk01fffe10B kind:function(arm,size=0x174) addr:0x01fffe10

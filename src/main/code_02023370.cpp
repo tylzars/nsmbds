@@ -81,14 +81,14 @@ void func_02023544(void) {
     OS_EnableInterrupts();
     GX_VBlankIntr(1);
     a = ConnectionMB_IsMultiBootChild();
-    func_0204c8fc();
-    func_0204c8c0();
+    InitTick();
+    GetScaledTick();
     func_01ffd0b0();
     func_020046d8();
     PXI_Init();
     func_0202176c();
     func_02010444(4);
-    func_0204c7f4((void *) 0xd01, data_0203cfe4);
+    InitBackupAndStoreString((void *) 0xd01, data_0203cfe4);
     func_02009424();
     func_020097d0();
     if (a != 0) {
