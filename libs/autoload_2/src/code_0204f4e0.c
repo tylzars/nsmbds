@@ -300,7 +300,7 @@ s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
             e->mTextureVramAddr = mgr->mUnk_2c[p->mImageParam.mSharedTextureIndex].mTextureVramAddr;
         } else {
             r = vramAlloc(p->mTextureSize, p->mImageParam.mFormat == 5);
-            GX_LoadTex((u8 *) e->mHeader + 32, r, p->mTextureSize);
+            GX_LoadTex(e->mHeader + 1, r, p->mTextureSize);
             e->mTextureVramAddr = r;
         }
     }

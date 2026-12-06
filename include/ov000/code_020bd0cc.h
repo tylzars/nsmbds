@@ -3,6 +3,7 @@
 #include "types.h"
 
 class UnkStruct_020ba98c;
+class UnkStruct_020bdc78;
 
 extern u32 data_ov000_020cbfec;
 
@@ -36,4 +37,4 @@ void func_ov000_020bd5ac(void);
 void func_ov000_020bd5c4(void);
 void func_ov000_020bd604(void);
 void LoadSubBg2Graphics(void);
-void func_ov000_020bd6a4(void *a, s32 b);
+void func_ov000_020bd6a4(UnkStruct_020bdc78 *a, s32 b);

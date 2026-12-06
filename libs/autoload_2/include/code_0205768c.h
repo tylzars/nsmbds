@@ -35,7 +35,9 @@ typedef struct NNSG3dResDictTexData {
 typedef struct Unk0205768cE {
     /* 00 */ u8 mUnk_00[0x14];
     /* 14 */ u32 mUnk_14;
-    /* 18 */ u8 mUnk_18[8];
+    /* 18 */ u8 mUnk_18[4];
+    /* 1c */ u16 mUnk_1c;
+    /* 1e */ u8 pad_1e[2];
     /* 20 */ u16 mUnk_20;
     /* 22 */ u16 mUnk_22;
     /* 24 */ s32 mUnk_24;

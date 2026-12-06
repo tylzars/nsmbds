@@ -376,6 +376,11 @@ public:
     /* 10 */ s16 mChannelPerCall[3];
 };
 
+struct TexParams {
+    /* 00 */ u32 mTexImageParam;
+    /* 04 */ u32 mTexPlttBase;
+};
+
 class UnkStruct_020f46f4 {
 public:
     UnkStruct_020f46f4();
@@ -384,7 +389,8 @@ public:
         ::operator delete(a);
     }
 
-    /* 004 */ u8 mUnk_004[0xe1c - 0x4];
+    /* 004 */ TexParams *mUnk_004[22][28];
+    /* 9a4 */ TexParams mUnk_9a4[143];
 };
 
 struct PathPoint {
@@ -754,11 +760,6 @@ public:
     /* 71 */ u8 mReversed;
     /* 72 */ u8 mNoReverseOnBlock;
     /* 73 */ u8 pad_73;
-};
-
-struct TexParams {
-    /* 00 */ u32 mTexImageParam;
-    /* 04 */ u32 mTexPlttBase;
 };
 
 class ThreePartQuad {

@@ -197,8 +197,8 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
     mUnk_94[b].mUnk_00 = 0x100000;
     mUnk_94[b].mUnk_04 = 0;
     MI_CpuFill8((u8 *) &mUnk_94[1].mUnk_08, 0, 4);
-    mUnk_b2 = 0;
-    mUnk_b3 = 0xfb;
+    mUnk_b2[0] = 0;
+    mUnk_b2[1] = 0xfb;
     func_ov000_020bde28();
 }
 
@@ -350,7 +350,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 b) {
     mButtonState[b] = 4;
     mUnk_94[1].mUnk_08H[b] = 3;
     if (b == 0) {
-        (&mUnk_b2)[b] = 3;
+        mUnk_b2[b] = 3;
     }
     StartSoundId(233, 0);
 }
@@ -1019,7 +1019,7 @@ void SubScreenPanel::func_ov000_020be52c(s32 b, s32 c) {
 }
 
 void SubScreenPanel::func_ov000_020be4cc(s32 b) {
-    func_0200419c(11, data_ov052_0215c36c, 0, ((SubScreenPanel *) ((u8 *) this + b))->mUnk_b2, 0, 0, 0, 0, 0,
+    func_0200419c(11, data_ov052_0215c36c, 0, mUnk_b2[b], 0, 0, 0, 0, 0,
                   mUnk_94[b].mUnk_00 >> 12, mUnk_94[b].mUnk_04 >> 12);
 }
 
@@ -1271,7 +1271,7 @@ void UnkStruct_020bdc78::InitSubScreen() {
 }
 
 void UnkStruct_020bdc78::LoadSubScreenGraphics(s32 b) {
-    ((SubScreenPanel *) ((u8 *) this + 4))->LoadSubScreenGraphics(b);
+    mUnk_04.LoadSubScreenGraphics(b);
 }
 
 void UnkStruct_020bdc78::func_ov000_020bd8b0() {
@@ -1286,16 +1286,16 @@ void UnkStruct_020bdc78::func_ov000_020bd8b0() {
             (this->*v1[data_ov000_020cc004[i]])(i);
         } else if (data_ov000_020cc004[i] != 0) {
             (this->*v2[data_ov000_020cc004[i] - 1])(i);
-            func_ov000_020be084((u8 *) this + 4);
+            func_ov000_020be084(&mUnk_04);
         }
     }
 }
 
 void UnkStruct_020bdc78::func_ov000_020bd870(s32 b) {
-    if (data_ov000_020ca870 != 0 && ((SubScreenPanel *) this)->mUnk_b0[b] == 0) {
+    if (data_ov000_020ca870 != 0 && mUnk_04.mButtonState[b] == 0) {
         return;
     }
-    ((SubScreenPanel *) ((u8 *) this + 4))->AdvanceButtonState(b);
+    mUnk_04.AdvanceButtonState(b);
 }
 
 void UnkStruct_020bdc78::func_ov000_020bd6b4() {

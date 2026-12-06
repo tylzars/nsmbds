@@ -112,8 +112,7 @@ struct SubScreenPanel {
     /* ac */ u8 mButtonState[2];
     /* ae */ u8 mUnk_ae[2];
     /* b0 */ u8 mUnk_b0[2];
-    /* b2 */ u8 mUnk_b2;
-    /* b3 */ u8 mUnk_b3;
+    /* b2 */ u8 mUnk_b2[2];
     /* b4 */ Unk020c090cC mUnk_b4;
     /* c4 */ u8 pad_c4[0xc8 - 0xc4];
     /* c8 */ Unk020c090cB mUnk_c8[2];

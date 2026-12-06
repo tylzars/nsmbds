@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02057a78.h"
 
 typedef struct NNSG3dResMdl NNSG3dResMdl;
 
@@ -19,8 +20,7 @@ typedef struct Unk0205a094D {
 
 typedef struct Unk0205a094B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[6];
-    /* 0a */ u16 mUnk_0a;
+    /* 04 */ NNSG3dResDict mUnk_04;
 } Unk0205a094B;
 
 typedef struct Unk0205a094M {

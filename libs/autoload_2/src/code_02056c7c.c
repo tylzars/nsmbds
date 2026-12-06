@@ -87,7 +87,7 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
     do {
         switch (b->mUnk_00) {
         case 0x46494e46:
-            c = (Unk02057430A *) ((u8 *) b + 8);
+            c = (Unk02057430A *) (b + 1);
             c->mUnk_08 += (u32) file;
             if (c->mUnk_0c != 0) {
                 c->mUnk_0c += (u32) file;
@@ -97,13 +97,13 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
             }
             break;
         case 0x43574448:
-            c = (Unk02057430A *) ((u8 *) b + 8);
+            c = (Unk02057430A *) (b + 1);
             if (c->mUnk_04 != 0) {
                 c->mUnk_04 += (u32) file;
             }
             break;
         case 0x434d4150:
-            c = (Unk02057430A *) ((u8 *) b + 8);
+            c = (Unk02057430A *) (b + 1);
             if (c->mUnk_08 != 0) {
                 c->mUnk_08 += (u32) file;
             }
@@ -125,14 +125,14 @@ u16 GetGlyphIndex(NNSG2dFontCodeMap *pMap, u32 code) {
             c = pMap->mMapInfo + (code - pMap->mCcodeBegin);
             break;
         case 1:
-            c = *(u16 *) ((u8 *) pMap + (code - pMap->mCcodeBegin) * 2 + 12);
+            c = (&pMap->mMapInfo)[code - pMap->mCcodeBegin];
             break;
         case 2: {
             Unk0205735cB *q;
             Unk0205735cA *d;
             Unk0205735cA *e;
             Unk0205735cA *f;
-            q = (Unk0205735cB *) ((u8 *) pMap + 12);
+            q = (Unk0205735cB *) &pMap->mMapInfo;
             d = q->mUnk_02;
             e = &q->mUnk_02[q->mUnk_00 - 1];
             while (d <= e) {
@@ -179,11 +179,11 @@ void *NNS_G2dFontGetCharWidthsFromIndex(Unk02057268 *a, u32 b) {
     d = c->mUnk_0c;
     while (d != 0) {
         if (d->mUnk_00 <= b && b <= d->mUnk_02) {
-            return (u8 *) d + 8 + a->mUnk_0a * (b - d->mUnk_00);
+            return (u8 *) (d + 1) + a->mUnk_0a * (b - d->mUnk_00);
         }
         d = d->mUnk_04;
     }
-    return (u8 *) c + 4;
+    return &c->mUnk_04;
 }
 
 void *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {

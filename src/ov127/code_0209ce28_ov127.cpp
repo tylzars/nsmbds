@@ -21,6 +21,7 @@
 #include "code_02062f5c.h"
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
+#include "code_02055adc.h"
 
 const Vec3 gFacingPoint = {0, 0x8000, 0x100000};
 const s16 gLightPatternFrameCounts[8] = {0x78, 0x1e, 0x1e, 0x78, 0x1e, 0x1e, 0xb4, 0x78};
@@ -194,13 +195,13 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mBoardModel.InitRenderObject(mBoardModelHeader, 0, 0);
     func_0205a270(mBoardModel.mUnk_58, 1, 15);
     s32 boardMaterial =
-        NNS_G3dGetResDictIdxByName((NNSG3dResDict *) ((u8 *) mBoardModel.mUnk_58 + mBoardModel.mUnk_58->mOfsMat + 4),
+        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
                                    (const Unk0205a390K *) gBoardMaterialName);
     s32 lightMaterial =
-        NNS_G3dGetResDictIdxByName((NNSG3dResDict *) ((u8 *) mBoardModel.mUnk_58 + mBoardModel.mUnk_58->mOfsMat + 4),
+        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
                                    (const Unk0205a390K *) gLightMaterialName);
     s32 slotMaterial =
-        NNS_G3dGetResDictIdxByName((NNSG3dResDict *) ((u8 *) mBoardModel.mUnk_58 + mBoardModel.mUnk_58->mOfsMat + 4),
+        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
                                    (const Unk0205a390K *) gSlotMaterialName);
     NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mUnk_58, boardMaterial, 1);
     NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mUnk_58, slotMaterial, 1);
@@ -266,12 +267,12 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     }
     func_0205a2d8(mBoardModel.mUnk_58, 1, 0x400);
     boardMaterial =
-        NNS_G3dGetResDictIdxByName((NNSG3dResDict *) ((u8 *) mBoardModel.mUnk_58 + mBoardModel.mUnk_58->mOfsMat + 4),
+        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
                                    (const Unk0205a390K *) data_ov127_020a6d64);
-    NNS_G3dGetResDictIdxByName((NNSG3dResDict *) ((u8 *) mBoardModel.mUnk_58 + mBoardModel.mUnk_58->mOfsMat + 4),
+    NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
                                (const Unk0205a390K *) data_ov127_020a6d78);
     slotMaterial =
-        NNS_G3dGetResDictIdxByName((NNSG3dResDict *) ((u8 *) mBoardModel.mUnk_58 + mBoardModel.mUnk_58->mOfsMat + 4),
+        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
                                    (const Unk0205a390K *) data_ov127_020a6d8c);
     NNS_G3dMdlSetMdlEmi(mBoardModel.mUnk_58, boardMaterial,
                         (u16) (emissionLevels[0] | (emissionLevels[1] << 5) | (emissionLevels[2] << 10)));

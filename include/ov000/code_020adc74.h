@@ -3,8 +3,10 @@
 #include "types.h"
 
 class TileMapView;
+class UnkStruct_020f46f4;
 
 class TileMapView;
+class UnkStruct_020f46f4;
 typedef void (TileMapView::*Unk020c356cFn)();
 
 struct Unk020adc74C {
@@ -24,4 +26,4 @@ extern u8 data_ov000_020ca870;
 extern u32 data_ov000_020ca8c0;
 extern u32 data_ov000_020ca8d0;
 
-void FlushAndDrawQuadGrid(void *a, void *b, void *c, u32 d, u16 e);
+void FlushAndDrawQuadGrid(UnkStruct_020f46f4 *a, void *b, void *c, u32 d, u16 e);

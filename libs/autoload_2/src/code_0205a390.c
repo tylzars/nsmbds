@@ -2,12 +2,12 @@
 
 static inline void *func_0205a390_inline5(NNSG3dResDict *a, u32 i) {
     Unk0205a390E *e = (Unk0205a390E *) ((u8 *) a + a->mOfsEntry);
-    return (u8 *) e + 4 + e->mUnk_00 * i;
+    return (u8 *) (e + 1) + e->mUnk_00 * i;
 }
 
 static inline void *func_0205a390_inline4(const NNSG3dResDict *a, u32 i) {
     Unk0205a390E *e = (Unk0205a390E *) ((u8 *) a + a->mOfsEntry);
-    return (u8 *) e + 4 + e->mUnk_00 * i;
+    return (u8 *) (e + 1) + e->mUnk_00 * i;
 }
 
 static inline Unk0205a390E *func_0205a390_inline1(NNSG3dResDict *a) {

@@ -288,8 +288,8 @@ L3:
 
 void *func_0205a70c(Unk0205a70c *a, u32 b) {
     Unk0205a70cB *p = (Unk0205a70cB *) ((u8 *) a + *(s32 *) ((u8 *) a + a->mUnk_0c));
-    u8 *d = (u8 *) p + 8 + p->mUnk_0e;
-    s32 *e = (s32 *) (d + 4 + *(u16 *) d * b);
+    Unk0205a390E *d = (Unk0205a390E *) ((u8 *) &p->mUnk_08 + p->mUnk_08.mOfsEntry);
+    s32 *e = (s32 *) ((u8 *) (d + 1) + d->mUnk_00 * b);
 
     if (e != 0) {
         return (u8 *) p + *e;

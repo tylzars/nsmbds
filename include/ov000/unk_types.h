@@ -10,6 +10,7 @@
 #include "main/code_020030d8.h"
 #include "code_0205803c.h"
 #include "code_0205339c.h"
+#include "ov000/code_020c090c.h"
 
 class ReservedByte;
 
@@ -104,6 +105,8 @@ public:
     void func_ov000_020bd8b0();
     void LoadSubScreenGraphics(s32 b);
     void InitSubScreen();
+
+    /* 04 */ SubScreenPanel mUnk_04;
 };
 
 class UnkStruct_020c0e18 {

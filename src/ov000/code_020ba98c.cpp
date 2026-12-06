@@ -41,8 +41,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void func_ov000_020bd6a4(void *a, s32 b) {
-    ((SubScreenPanel *) ((u8 *) a + 4))->func_ov000_020bfe9c(b);
+void func_ov000_020bd6a4(UnkStruct_020bdc78 *a, s32 b) {
+    a->mUnk_04.func_ov000_020bfe9c(b);
 }
 
 void LoadSubBg2Graphics(void) {

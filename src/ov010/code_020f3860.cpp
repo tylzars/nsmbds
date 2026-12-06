@@ -185,9 +185,9 @@ s32 func_ov010_020f4658(void *a) {
     return 1;
 }
 
-void InitTexParamTable(void *owner) {
-    Unk0212a86c *ownRecord = (Unk0212a86c *) ((u8 *) owner + 0x9ac);
-    Unk0212a86c *ownRecordsEnd = (Unk0212a86c *) ((u8 *) owner + 0xe1c);
+void InitTexParamTable(UnkStruct_020f46f4 *owner) {
+    TexParams *ownRecord = &owner->mUnk_9a4[1];
+    TexParams *ownRecordsEnd = &owner->mUnk_9a4[143];
     Unk0212a86c *tableRecord = gTexParamTable;
     const Unk02121ec0 *sourceRow = gTexSourceTable;
     for (; ownRecord < ownRecordsEnd; ownRecord++) {
@@ -198,24 +198,24 @@ void InitTexParamTable(void *owner) {
     }
 }
 
-void FillQuadGridWithEntry(void *owner, s32 entryHandle) {
+void FillQuadGridWithEntry(UnkStruct_020f46f4 *owner, s32 entryHandle) {
     if (entryHandle != 0) {
-        entryHandle = (s32) ((u8 *) owner + 0x9a4) + entryHandle * 8;
-        FillQuadGrid((u8 *) owner + 4, entryHandle);
+        entryHandle = (s32) owner->mUnk_9a4 + entryHandle * 8;
+        FillQuadGrid(owner->mUnk_004, entryHandle);
     } else {
-        FillQuadGrid((u8 *) owner + 4, 0);
+        FillQuadGrid(owner->mUnk_004, 0);
     }
 }
 
-void InitQuadGrid(void *owner) {
+void InitQuadGrid(UnkStruct_020f46f4 *owner) {
     InitTexParamTable(owner);
     FillQuadGridWithEntry(owner, 0);
 }
 
-void FlushAndDrawQuadGrid(void *owner, void *pos, void *c, u32 alpha, u16 e) {
+void FlushAndDrawQuadGrid(UnkStruct_020f46f4 *owner, void *pos, void *c, u32 alpha, u16 e) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    DrawQuadGrid((TexParams **) ((u8 *) owner + 4), (UnkStruct_02039208 *) pos, (s32) c, alpha, e);
+    DrawQuadGrid(&owner->mUnk_004[0][0], (UnkStruct_02039208 *) pos, (s32) c, alpha, e);
 }
 
 static inline s32 func_ov010_020f40d0_inline(UnkStruct_020391e8 *e) {

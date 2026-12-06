@@ -10603,7 +10603,7 @@ void SlotPlayer::PlaceAtSlotObject() {
     mUnk_5c.x = placedHorizontal;
     mUnk_5c.y = placedVertical;
     mUnk_5c.z = placedDepth;
-    Unk0210e740A *v5 = (Unk0210e740A *) ((u8 *) otherObject + 0x9c);
+    UnkStruct_020391f8 *v5 = &otherObject->mUnk_9c;
     mUnk_9c.mUnk_04 = v5->mUnk_04;
     mUnk_9c.mUnk_06 = v5->mUnk_06;
     mUnk_9c.mUnk_08 = v5->mUnk_08;
@@ -15396,7 +15396,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
             v10.z = v18->z;
             if (IsGiantForContactFlags(v1)) {
                 UnkStruct_02039208 v11(0x17000, -0x1000, 0);
-                MtxFx43 v12 = *(MtxFx43 *) ((u8 *) v1 + 0x550);
+                MtxFx43 v12 = v1->mUnk_2c4.mUnk_1cc[4];
                 v12.mRows[3].z = 0;
                 v12.mRows[3].y = 0;
                 v12.mRows[3].x = 0;
@@ -15521,11 +15521,10 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 v1->mUnk_94c.func_ov010_02105640_inline(v8->x, v8->y, v8->z);
                 v1->mUnk_b10 = v8->x;
             }
-            if (((UnkStruct_0201d9b8 *) ((u8 *) v1 + 0x288))->func_0201d940() != 0) {
-                u8 *v19 = (u8 *) ((UnkStruct_0201d9b8 *) ((u8 *) v1 + 0x288))->func_0201d940()->mUnk_04;
-                if (v19 != 0 && *(u16 *) (v19 + 0xc) == 0xae) {
-                    v1->mUnk_b10 =
-                        *(s32 *) ((u8 *) ((UnkStruct_0201d9b8 *) ((u8 *) v1 + 0x288))->func_0201d940()->mUnk_04 + 0x80);
+            if (v1->mUnk_288.func_0201d940() != 0) {
+                UnkStruct_020a0edc *v19 = v1->mUnk_288.func_0201d940()->mUnk_04;
+                if (v19 != 0 && v19->mUnk_0c == 0xae) {
+                    v1->mUnk_b10 = v1->mUnk_288.func_0201d940()->mUnk_04->mUnk_7c.x;
                 }
             }
             if ((v1->mPrevContactFlags & 0x8001) == 0 && (v1->mPrevSurfaceFlags & 0x18) == 0) {
@@ -15803,7 +15802,7 @@ void SlotPlayer::AdvanceMovement() {
     if ((mUnk_780 & 0x10) != 0) {
         return;
     }
-    ((UnkStruct_0201a544 *) ((u8 *) this + 0x8c4))->func_0201aeb4();
+    mUnk_8c4.func_0201aeb4();
     mUnk_1d0.mUnk_a8 &= ~1;
     UpdateGravity();
     UpdateTargetVerticalSpeed();
@@ -15827,7 +15826,7 @@ void SlotPlayer::AdvanceMovement() {
             mUnk_5c.func_ov000_020a0aac_inline(mUnk_94c);
         }
         if (!func_ov010_02102108_inline(mPower, 3) && !func_ov010_02102534_inline1(this) && (mUnk_77c & 0x40) != 0) {
-            if (((UnkStruct_0201a544 *) ((u8 *) this + 0x8c4))->func_0201aed8() != 0) {
+            if (mUnk_8c4.func_0201aed8() != 0) {
                 this->TryEnterAttachedState();
             }
         }
@@ -17055,7 +17054,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     if (func_v13(v4, data_0208b720) == 0) {
         return 0;
     }
-    ((UnkStruct_0212db78 *) ((u8 *) v1 + 0x2c4))->func_ov011_0212d6a0(v1);
+    v1->mUnk_2c4.func_ov011_0212d6a0(v1);
     v1->mTexPatAnmIndex = -1;
     v1->StartTexPatAnm(0);
     v1->mUnk_2be = data_0208b0a0[v1->mUnk_11e]->mUnk_12;

@@ -245,7 +245,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
     }
     if (sendMat != 0) {
         p = (Unk0205a094B *) ((u8 *) resMdl + resMdl->mOfsMat);
-        dd = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
+        dd = (Unk0205a094D *) ((u8 *) &p->mUnk_04 + p->mUnk_04.mOfsEntry);
         e = (Unk0205a094E *) ((u8 *) dd + dd->mUnk_00 * matId);
         k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
         if ((k->mUnk_0c & 0x1f0000) == 0) {
@@ -700,13 +700,13 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
+            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) &p->mUnk_04 + p->mUnk_04.mOfsEntry);
             Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * state->mUnk_00[1]);
             Unk0205a094M *k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
             u32 g = k->mUnk_1e;
 
             if (g & 0x2000) {
-                u8 *q = (u8 *) k + 0x2c;
+                u8 *q = (u8 *) &k->mUnk_2c;
 
                 if (!(g & 2)) {
                     q += 8;
@@ -798,12 +798,12 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
+            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) &p->mUnk_04 + p->mUnk_04.mOfsEntry);
             Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * state->mUnk_00[1]);
             Unk0205a094M *k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
             u32 g = k->mUnk_1e;
             if (g & 0x2000) {
-                u8 *q = (u8 *) k + 0x2c;
+                u8 *q = (u8 *) &k->mUnk_2c;
                 if (!(g & 2)) {
                     q += 8;
                 }

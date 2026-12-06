@@ -3,6 +3,7 @@
 #include "types.h"
 
 class TileMapView;
+class UnkStruct_020f46f4;
 
 struct Unk020af0ccA {
     /* 00 */ u16 *mUnk_00;
@@ -36,7 +37,7 @@ extern u8 data_ov000_020c7558[];
 extern u16 data_ov000_020c74d4[];
 extern u8 data_ov000_020c723c[];
 
-void InitQuadGrid(void *a);
+void InitQuadGrid(UnkStruct_020f46f4 *a);
 s32 FillQuadGrid(void *a, s32 b);
 s32 func_ov010_020f4658(void *a);
 void LoadTexParamTable(void *a);

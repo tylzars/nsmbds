@@ -6,6 +6,7 @@
 #include "types.h"
 
 struct TexParams;
+class UnkStruct_020f46f4;
 
 struct Unk02121ec0 {
     /* 00 */ u32 mFileId;
@@ -87,8 +88,8 @@ public:
 };
 
 void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, u16 e);
-void FillQuadGridWithEntry(void *owner, s32 entryHandle);
-void InitTexParamTable(void *owner);
+void FillQuadGridWithEntry(UnkStruct_020f46f4 *owner, s32 entryHandle);
+void InitTexParamTable(UnkStruct_020f46f4 *owner);
 s32 ComputeWeightedSum(s32 firstValue, s32 middleValue, s32 lastValue, s64 firstWeight, s64 middleWeight,
                        s64 lastWeight);
 s64 GetCurveWeightLast(s32 curveParam);
