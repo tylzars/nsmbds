@@ -204,10 +204,10 @@ BOOL Gasagoso::func_ov080_0217b2a8() {
         mUnk_4ac.mUnk_08 = v2;
     }
     if ((mUnk_606 & 8) == 0) {
-        mUnk_5e0 = mUnk_5e0 + 0x800;
-        if (mUnk_5e0 >= 0) {
-            mUnk_5e0 = 0;
-            func_ov080_02179fe0(0);
+        mNodeRotationX = mNodeRotationX + 0x800;
+        if (mNodeRotationX >= 0) {
+            mNodeRotationX = 0;
+            SetRenderObjectCallback(0);
             mUnk_606 = mUnk_606 | 8;
         }
     }
@@ -788,11 +788,11 @@ void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    func_02044734(&data_0208b6e8, v1->mUnk_5e0);
+    func_02044734(&data_0208b6e8, v1->mNodeRotationX);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void Gasagoso::func_ov080_02179fe0(NNSG3dSbcCallBackFunc a) {
+void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
@@ -826,7 +826,7 @@ s32 Gasagoso::TryInitOnCreate() {
             mUnk_5fe = 1;
         }
     }
-    func_ov080_02179fe0((NNSG3dSbcCallBackFunc) WriteGasagosoNodeRotationX);
+    SetRenderObjectCallback((NNSG3dSbcCallBackFunc) WriteGasagosoNodeRotationX);
     func_ov080_0217a068(this);
     mScale.x = 0x2000;
     mScale.y = 0x2000;
@@ -882,7 +882,7 @@ s32 Gasagoso::TryInitOnCreate() {
     mUnk_5c.x = v3.x;
     mUnk_5c.y = v3.y;
     mUnk_9c.mUnk_04 = 0x3c00;
-    mUnk_5e0 = -0x3000;
+    mNodeRotationX = -0x3000;
     mUnk_3f4.func_02019440(1, 0, 0x800, 0);
     if (mUnk_5fe != 0) {
         SetCurrentFunc(&data_ov080_0217daa0);

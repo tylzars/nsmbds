@@ -55,7 +55,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
-    void func_ov080_02179fe0(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov080_0217a068(void *a);
     BOOL func_ov080_0217a22c();
     BOOL func_ov080_0217a2c8();
@@ -95,7 +95,7 @@ public:
     /* 5d4 */ s32 mUnk_5d4;
     /* 5d8 */ s32 mUnk_5d8;
     /* 5dc */ s32 mUnk_5dc;
-    /* 5e0 */ s16 mUnk_5e0;
+    /* 5e0 */ s16 mNodeRotationX;
     /* 5e2 */ u16 mUnk_5e2;
     /* 5e4 */ u16 mUnk_5e4;
     /* 5e6 */ u16 mUnk_5e6;

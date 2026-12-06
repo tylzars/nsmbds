@@ -28,7 +28,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0204c9a4W data_ov081_0217b708 = {{func_ov081_0217a704, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
 const Unk0216c014 data_ov081_0217b638 = {0, 0, 0};
-const Vec3 data_ov081_0217b644 = {0, 0x7000, 0};
+const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};
 const Unk020a47a0 data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 
 UnkStruct_0201325c *func_ov081_0217a764(void) {
@@ -78,11 +78,11 @@ void UnkStruct_0217b728::AdvanceCurrentFuncOrDefault(s32 a) {
 
 Unk0204c9a4W data_ov081_0217b714 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
 
-void UnkStruct_0217b728::func_ov081_0217a494() {
+void UnkStruct_0217b728::RefreshNodeOffsetPosition() {
     MtxFx43 v1;
     mUnk_3f4.TryGetNodeMatrix(6, &v1);
-    Vec3 v2 = data_ov081_0217b644;
-    MTX_MultVec43(&v2, &v1, &mUnk_5e4);
+    Vec3 v2 = gPakkunNodeOffset;
+    MTX_MultVec43(&v2, &v1, &mNodeOffsetPosition);
 }
 
 BOOL UnkStruct_0217b728::func_ov081_0217a34c(s32 a) {
@@ -189,9 +189,9 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
     mUnk_120.func_ov000_020a46bc();
     mUnk_534.func_ov000_020a46bc();
     mUnk_1d0.func_ov000_020ab010(this, &data_ov081_0217b638, 0, 0, 0);
-    mUnk_5e4.x = mUnk_5c.x;
-    mUnk_5e4.y = mUnk_5c.y;
-    mUnk_5e4.z = mUnk_5c.z;
+    mNodeOffsetPosition.x = mUnk_5c.x;
+    mNodeOffsetPosition.y = mUnk_5c.y;
+    mNodeOffsetPosition.z = mUnk_5c.z;
     mUnk_5f8 = 0;
     mUnk_5fb = 0;
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a34c, 0);
@@ -201,8 +201,8 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
 
 BOOL UnkStruct_0217b728::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    s32 v1 = mUnk_5e4.x - mUnk_5c.x;
-    s32 v2 = mUnk_5e4.y - mUnk_5c.y;
+    s32 v1 = mNodeOffsetPosition.x - mUnk_5c.x;
+    s32 v2 = mNodeOffsetPosition.y - mUnk_5c.y;
     mUnk_120.mUnk_14.mUnk_00 = v1;
     mUnk_120.mUnk_14.mUnk_04 = v2;
     func_ov000_0209adb0(0);
@@ -230,7 +230,7 @@ s32 UnkStruct_0217b728::DrawObject() {
     } else {
         mUnk_3f4.DrawWithScale(&mUnk_35c);
     }
-    func_ov081_0217a494();
+    RefreshNodeOffsetPosition();
     return TRUE;
 }
 

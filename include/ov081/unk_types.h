@@ -32,7 +32,7 @@ public:
     virtual void ReactToBlueShellSlide();
     BOOL func_ov081_0217a1f8(s32 a);
     BOOL func_ov081_0217a34c(s32 a);
-    void func_ov081_0217a494();
+    void RefreshNodeOffsetPosition();
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217b728Fn a, s32 b);
 
@@ -40,7 +40,7 @@ public:
     /* 49c */ UnkStruct_02019948 mUnk_49c;
     /* 52c */ Unk0217b728Fn mCurrentFunc;
     /* 534 */ UnkStruct_020a4820 mUnk_534;
-    /* 5e4 */ UnkStruct_02039208 mUnk_5e4;
+    /* 5e4 */ UnkStruct_02039208 mNodeOffsetPosition;
     /* 5f4 */ u8 pad_5f4[4];
     /* 5f8 */ u16 mUnk_5f8;
     /* 5fa */ u8 mUnk_5fa;
@@ -95,7 +95,7 @@ extern const Unk020a47a0 data_ov081_0217b650;
 extern const Unk020a47a0 data_ov081_0217b698;
 extern const Unk0216c014 data_ov081_0217b638;
 extern const Unk0216c014 data_ov081_0217b68c;
-extern const Vec3 data_ov081_0217b644;
+extern const Vec3 gPakkunNodeOffset;
 extern const Vec3 data_ov081_0217b674;
 extern const Vec3 data_ov081_0217b680;
 extern const s16 data_ov081_0217b66c[2];
