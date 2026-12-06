@@ -20,64 +20,64 @@ struct Unk020dcb2c {
     /* 9c4 */ u32 mUnk_9c4;
 };
 
-class UnkStruct_02125dec;
-typedef BOOL (UnkStruct_02125dec::*Unk02125decFn)(s32);
+class VerticalMover;
+typedef BOOL (VerticalMover::*Unk02125decFn)(s32);
 
-class UnkStruct_02125dec : public UnkStruct_02125c9c {
+class VerticalMover : public UnkStruct_02125c9c {
 public:
-    UnkStruct_02125dec() {}
-    virtual ~UnkStruct_02125dec() {}
+    VerticalMover() {}
+    virtual ~VerticalMover() {}
     virtual s32 func_v0();
     virtual BOOL func_v20();
-    BOOL func_ov010_020dcee8(s32 a);
-    BOOL func_ov010_020dd03c(s32 a);
+    BOOL AdvanceMovingState(s32 a);
+    BOOL AdvanceHiddenState(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02125decFn a, s32 b);
 
     /* 534 */ Unk02125decFn mCurrentFunc;
-    /* 53c */ s32 mUnk_53c[2];
-    /* 544 */ s32 mUnk_544;
+    /* 53c */ s32 mLimitYs[2];
+    /* 544 */ s32 mHomeY;
     /* 548 */ s32 mUnk_548;
-    /* 54c */ s16 mUnk_54c;
+    /* 54c */ s16 mMaxSpeed;
     /* 54e */ s8 mCurrentFuncStep;
-    /* 54f */ u8 mUnk_54f;
-    /* 550 */ u8 mUnk_550;
+    /* 54f */ u8 mLimitIndex;
+    /* 550 */ u8 mStartLimitIndex;
     /* 551 */ u8 pad_551[3];
 };
 
-class UnkStruct_02125f48;
-typedef BOOL (UnkStruct_02125f48::*Unk02125f48Fn)(s32);
-typedef BOOL (UnkStruct_02125f48::*Unk02125f48FnB)();
+class HorizontalMover;
+typedef BOOL (HorizontalMover::*Unk02125f48Fn)(s32);
+typedef BOOL (HorizontalMover::*Unk02125f48FnB)();
 
-class UnkStruct_02125f48 : public UnkStruct_02125b80 {
+class HorizontalMover : public UnkStruct_02125b80 {
 public:
-    UnkStruct_02125f48() {}
-    virtual ~UnkStruct_02125f48() {}
+    HorizontalMover() {}
+    virtual ~HorizontalMover() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
     virtual BOOL func_v20();
     virtual BOOL func_v21();
-    BOOL func_ov010_020dd7e0(s32 a);
-    BOOL func_ov010_020dd910(s32 a);
-    void func_ov010_020dd9c8();
-    void func_ov010_020dda54();
+    BOOL AdvanceMovingState(s32 a);
+    BOOL AdvanceHiddenState(s32 a);
+    void FlushAndDraw();
+    void NopDraw();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02125f48Fn a, s32 b);
 
     /* 4bc */ Unk02125f48Fn mCurrentFunc;
-    /* 4c4 */ Unk02125f48FnB mUnk_4c4;
+    /* 4c4 */ Unk02125f48FnB mDrawFunc;
     /* 4cc */ Unk020abcfc mUnk_4cc;
     /* 538 */ Unk0200ace4 mUnk_538;
     /* 548 */ s32 mUnk_548;
-    /* 54c */ s32 mUnk_54c;
-    /* 550 */ s32 mUnk_550[2];
-    /* 558 */ s32 mUnk_558;
+    /* 54c */ s32 mOffsetX;
+    /* 550 */ s32 mLimitOffsetXs[2];
+    /* 558 */ s32 mHalfLength;
     /* 55c */ s32 mUnk_55c;
-    /* 560 */ s16 mUnk_560;
-    /* 562 */ s16 mUnk_562;
+    /* 560 */ s16 mMaxSpeed;
+    /* 562 */ s16 mVelocityX;
     /* 564 */ s8 mCurrentFuncStep;
-    /* 565 */ u8 mUnk_565;
+    /* 565 */ u8 mStartLimitIndex;
     /* 566 */ u8 pad_566[2];
 };
 
@@ -112,8 +112,8 @@ public:
     virtual BOOL func_v67(UnkStruct_020986e0 *a);
     void func_ov010_020de06c();
     void func_ov010_020de080(s32 a, u32 b);
-    void func_ov010_020de11c();
-    void func_ov010_020de1c8();
+    void AdvanceEndTimerAndToggle();
+    void StartEndTimer();
     BOOL func_ov010_020de770(UnkStruct_020986e0 *a);
     BOOL func_ov010_020df548();
     BOOL func_ov010_020df644();
@@ -135,19 +135,19 @@ public:
     /* 438 */ Unk0216c014 mUnk_438;
     /* 444 */ Unk0216c014 mUnk_444;
     /* 450 */ Unk020abcfcB mUnk_450;
-    /* 460 */ u16 mUnk_460;
-    /* 462 */ u16 mUnk_462;
-    /* 464 */ u16 mUnk_464;
+    /* 460 */ u16 mEndTimer;
+    /* 462 */ u16 mEndToggleTimer;
+    /* 464 */ u16 mEndToggle;
     /* 466 */ u16 mUnk_466;
     /* 468 */ u16 mUnk_468;
-    /* 46a */ u8 mUnk_46a;
+    /* 46a */ u8 mHoldTimer;
     /* 46b */ u8 pad_46b;
-    /* 46c */ u8 mUnk_46c;
+    /* 46c */ u8 mDirectionY;
     /* 46d */ u8 mUnk_46d;
-    /* 46e */ u8 mUnk_46e;
-    /* 46f */ u8 mUnk_46f;
+    /* 46e */ u8 mUseEndTimer;
+    /* 46f */ u8 mDrawDirection;
     /* 470 */ u8 mUnk_470;
-    /* 471 */ u8 mUnk_471;
+    /* 471 */ u8 mStateNumber;
     /* 472 */ u8 mUnk_472;
     /* 473 */ s8 mCurrentFuncStep;
 };
@@ -158,21 +158,21 @@ extern Unk02125f48Fn data_ov010_02125f10;
 extern Unk02125f48Fn data_ov010_02125f18;
 extern Unk02125f48FnB data_ov010_02125f20;
 
-void func_ov010_020dcb2c(UnkStruct_02125dec *a, Unk020dcb2c *b);
-void func_ov010_020dcb88(UnkStruct_02125dec *a, Unk020dcb2c *b);
-void func_ov010_020dcbec(UnkStruct_02125dec *a, Unk020dcb2c *b);
-UnkStruct_02125dec *func_ov010_020dd210(void);
+void func_ov010_020dcb2c(VerticalMover *mover, Unk020dcb2c *other);
+void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other);
+void func_ov010_020dcbec(VerticalMover *mover, Unk020dcb2c *other);
+VerticalMover *CreateVerticalMover(void);
 
 struct Unk02125dd8 {
-    /* 00 */ UnkStruct_02125dec *(*mUnk_00)(void);
+    /* 00 */ VerticalMover *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };
-void func_ov010_020dda58(UnkStruct_02125f48 *a, Unk020dcb2c *b);
-void func_ov010_020ddb30(UnkStruct_02125f48 *a, Unk020dcb2c *b);
-void func_ov010_020ddb68(UnkStruct_02125f48 *a, Unk020dcb2c *b);
-UnkStruct_02125f48 *func_ov010_020ddcc0(void);
-UnkStruct_02125f48 *func_ov010_020ddd38(void);
+void func_ov010_020dda58(HorizontalMover *mover, Unk020dcb2c *other);
+void func_ov010_020ddb30(HorizontalMover *mover, Unk020dcb2c *other);
+void func_ov010_020ddb68(HorizontalMover *mover, Unk020dcb2c *other);
+HorizontalMover *CreateHorizontalMover(void);
+HorizontalMover *func_ov010_020ddd38(void);
 BOOL func_ov010_020df358(void);
 
 struct Unk021261b4 {
@@ -182,12 +182,12 @@ struct Unk021261b4 {
 };
 
 struct Unk02125f28 {
-    /* 00 */ UnkStruct_02125f48 *(*mUnk_00)(void);
+    /* 00 */ HorizontalMover *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
 void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b);
 
-extern const s16 data_ov010_02121728[2];
-extern const s16 data_ov010_0212172c[2];
+extern const s16 gVerticalMoverMaxSpeeds[2];
+extern const s16 gHorizontalMoverMaxSpeeds[2];
