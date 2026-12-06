@@ -155,7 +155,7 @@ void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *o
                     func_02022b64(0xe2, &otherPos);
                 }
                 AddDamageAndStartBlink(0x1e);
-                player->func_v20(0x4480, 0, 0, 1, 0);
+                player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
                 if (mDamageTaken < 0x5a) {
                     s32 stompPushSpeed;
                     if (otherPos.x < mBoundsAnchorPos.x) {
@@ -172,7 +172,7 @@ void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *o
                     player->mUnk_b4 = stompPushSpeed;
                     SetCurrentFunc(data_ov015_02134718, 0);
                 } else {
-                    player->func_v20(0x2480, 0, 0, 1, 0);
+                    player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
                     s32 finalPushSpeed;
                     if (mUnk_2bd != 0) {
                         finalPushSpeed = 0x1800;
@@ -299,7 +299,7 @@ void BossPackun::func_v50() {
     func_02012398(0x1ae, &mUnk_5c);
     AddDamageAndStartBlink(0x1e);
     player->mUnk_b4 = -player->mUnk_b4;
-    player->func_v20(0x4480, 0, 0, 1, 0);
+    player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
     if (mDamageTaken >= 0x5a) {
         func_02012398(0x70, &mUnk_5c);
         if (mDamageableKind == 1) {
@@ -345,7 +345,7 @@ void BossPackun::func_v43() {
             func_02022b64(0xe1, &playerPos);
         }
         if (mDamageTaken < 0x5a) {
-            player->func_v20(0x4480, 0, 0, 1, 0);
+            player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             s32 pushSpeed;
             if (mUnk_2bd == 0) {
                 pushSpeed = 0x3000;
@@ -363,7 +363,7 @@ void BossPackun::func_v43() {
         } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
             SetCurrentFunc(data_ov015_021346b0, 0);
         } else {
-            player->func_v20(0x4480, 0, 0, 1, 0);
+            player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             s32 finalPushSpeed;
             if (mUnk_2bd != 0) {
                 finalPushSpeed = 0x1800;
@@ -442,7 +442,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     if (result != 3) {
         UnkStruct_021284e8 *player = func_02020608(0);
         if ((func_02020608(0))->mPower == 4 && (player->mUnk_778 & 0x800000) == 0) {
-            player->func_v20(0x4480, 0, 0, 1, 0);
+            player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             return 1;
         }
         UnkStruct_02039208 playerPos;
@@ -481,7 +481,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
             Unk0213473cFn untilBitSetFunc = data_ov015_02134698;
             s32 speedAway;
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
-                player->func_v20(0x4480, 0, 0, 1, 0);
+                player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
                 if (playerPos.x < mBoundsAnchorPos.x) {
                     speedAway = -0x3000;
                     if (playerPos.x <= data_ov000_020cad6c[0] + 0x20000) {
@@ -501,7 +501,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         if (func_ov015_02132f80_inline(player->mPower, 3)) {
             SetCurrentFunc(gAdvanceDefeatScaleUpThenDownFunc, 0);
         } else {
-            player->func_v20(0x2480, 0, 0, 1, 0);
+            player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
             s32 speedBack;
             if (mUnk_2bd != 0) {
                 speedBack = 0x1800;
@@ -1401,7 +1401,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown() {
         mUnk_35c.z = MUL_FIXED12_ROUNDED(mScaleFactor.z, mScale.z);
         mDefeatFrames++;
         if (mDefeatFrames == 7) {
-            func_02020608(0)->func_v20(0x6480, 0, 0, 1, 0);
+            func_02020608(0)->TryJumpWithSpeed(0x6480, 0, 0, 1, 0);
         }
         if (mDefeatFrames >= 0x10) {
             mUnk_35c.x = mScale.x;

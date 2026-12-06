@@ -168,11 +168,11 @@ public:
     virtual BOOL func_v24();
     virtual BOOL func_v23();
     BOOL func_ov010_02104ea0();
-    virtual BOOL func_v22(s32 b);
+    virtual BOOL TryForceJumpWithSpeed(s32 b);
     BOOL TryStartJumpWithSpeed(s32 b, s16 c, u8 d, u8 e, s8 f);
     BOOL func_ov010_02105338(s32 b, s16 c, u8 d, u8 e, s8 f);
-    virtual BOOL func_v20(s32 b, s16 c, u8 d, u8 e, s8 f);
-    virtual BOOL func_v21(s32 b, s16 c, u8 d, u8 e, u8 f, s8 g);
+    virtual BOOL TryJumpWithSpeed(s32 b, s16 c, u8 d, u8 e, s8 f);
+    virtual BOOL TryJumpWithSpeedAndTimer(s32 b, s16 c, u8 d, u8 e, u8 f, s8 g);
     virtual BOOL func_v38();
     virtual BOOL func_v37(UnkStruct_020986e0 *b, s32 c, s32 d, s16 e, s32 f, s32 g, s16 h);
     void PlaceAtOffsetFromPointWithAngles(UnkStruct_02039208 *b, s32 c, s16 d);

@@ -123,7 +123,7 @@ void UnkStruct_0217eb74::func_ov086_0217df4c() {
                     v5 = v5 + 0x40000;
                 }
                 if (v2->mUnk_58.mUnk_08 + mUnk_5c.y < v1 - v5) {
-                    v4->func_v20(0x1000, 0, 0, 1, 0);
+                    v4->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                 }
             }
             v3 = v3->mUnk_0c;

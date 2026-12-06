@@ -90,7 +90,7 @@ void UnkStruct_0214929c::func_v66(UnkStruct_021284e8 *player, s32 inputAmount) {
     if (mUnk_5d0 != 0) {
         player->func_ov011_0212be70(scaledAmount, 0, 0, 1, player->mUnk_7b8);
     } else {
-        player->func_v20(scaledAmount, 0, 0, 1, player->mUnk_7b8);
+        player->TryJumpWithSpeed(scaledAmount, 0, 0, 1, player->mUnk_7b8);
     }
     data_ov000_020ca290 = 4;
 }
@@ -279,7 +279,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
                     func_02022b64(0xf6, &burstPosition);
                     func_02022b64(0xf7, &burstPosition);
                 }
-                kindOneObject->func_v20(scaledAmount, 0, 0, 1, kindOneObject->mUnk_7b8);
+                kindOneObject->TryJumpWithSpeed(scaledAmount, 0, 0, 1, kindOneObject->mUnk_7b8);
                 func_02012398(mUnk_34c, &mUnk_5c);
                 data_ov000_020ca290 = 4;
                 return 1;

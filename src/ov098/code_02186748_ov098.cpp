@@ -265,8 +265,6 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
     return FALSE;
 }
 
-
-
 BOOL UnkStruct_02189604::AdvanceResolveStrikeBreakAndSide() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {

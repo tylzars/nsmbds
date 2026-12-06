@@ -533,7 +533,7 @@ void UnkStruct_ov056_021726c0::func_v67() {
     v1->mTexPlttBase = v2 + data_ov056_02175940;
 }
 
-void UnkStruct_ov056_021726c0::func_v68() {
+void UnkStruct_ov056_021726c0::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(2, &mUnk_550);
     mUnk_560.x = mUnk_550.x;
     mUnk_560.y = mUnk_550.y;

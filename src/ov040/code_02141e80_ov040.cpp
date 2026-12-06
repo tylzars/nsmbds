@@ -683,7 +683,7 @@ BOOL UnkStruct_02146734::func_v20() {
     return TRUE;
 }
 
-void UnkStruct_02146734::func_v68() {}
+void UnkStruct_02146734::RefreshNodePositionsAfterDraw() {}
 
 s32 UnkStruct_02146734::func_v0() {
     mUnk_538 = 0;

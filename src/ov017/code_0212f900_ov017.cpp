@@ -194,7 +194,7 @@ void UnkStruct_ov017_0212f900::func_v49() {
         mUnk_cc.x = data_ov017_021338e4[i ^ 1];
         return;
     }
-    p->func_v20(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
+    p->TryJumpWithSpeed(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 w;
     w.x = q->x;
@@ -1556,7 +1556,7 @@ BOOL UnkStruct_ov017_0212f900::func_v20() {
     return 1;
 }
 
-void UnkStruct_ov017_0212f900::func_v68() {
+void UnkStruct_ov017_0212f900::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(5, &mUnk_4c8);
     mUnk_4c8.y -= 0x4000;
     mUnk_3f4.func_020196dc(6, &mUnk_4d8);

@@ -530,8 +530,6 @@ BOOL UnkStruct_02143784::func_ov036_02142420() {
     return TRUE;
 }
 
-
-
 BOOL UnkStruct_02143784::func_ov036_021422c0() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;

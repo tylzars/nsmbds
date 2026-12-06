@@ -449,7 +449,7 @@ s32 UnkStruct_ov123_0218c7c0::func_v6() {
     return TRUE;
 }
 
-void UnkStruct_ov123_0218c7c0::func_v68() {
+void UnkStruct_ov123_0218c7c0::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(8, &mJointPos);
 }
 

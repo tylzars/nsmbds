@@ -56,7 +56,7 @@ const s16 data_ov130_02137c0c[6] = {0x14, 0xc, 8, 6, 4, 0};
 void UnkStruct_02126a38::func_ov130_021271d0() {
     if (func_0200a4c8(0, 1) != 0) {
         func_ov130_021232bc(15);
-        func_v20(mUnk_6c);
+        RequestEntryScene(mUnk_6c);
         return;
     }
     if (func_02021514(0) == 0) {
@@ -72,18 +72,18 @@ void UnkStruct_02126a38::func_ov130_021271d0() {
         v3 = 10;
     }
     for (v4 = 0; v4 < v3; v4++) {
-        v6 = strlen((const u8 *) func_v19(v4));
+        v6 = strlen((const u8 *) GetEntryText(v4));
         v6 = v6 * 8 + 32;
         v7 = (v4 * 2 + 4) * 8 - 4;
         s32 v8 = v7 + 16;
         if (v1 >= 32 && v1 <= v6 && v2 >= v7 && v2 < v8 && mUnk_64 != 0) {
             func_ov130_021232bc(15);
             if (mUnk_68 < 10) {
-                func_v20(v4);
+                RequestEntryScene(v4);
             } else if (mUnk_6c <= mUnk_68 - 10) {
-                func_v20(v4 + mUnk_6c);
+                RequestEntryScene(v4 + mUnk_6c);
             } else {
-                func_v20(v4 + mUnk_68 - 10);
+                RequestEntryScene(v4 + mUnk_68 - 10);
             }
         }
     }
@@ -198,7 +198,7 @@ void UnkStruct_02126a38::func_ov130_02126c7c() {
             s32 v9;
             char *v8;
             if (v7 >= 0 && v7 < mUnk_68) {
-                v8 = func_v19(v7);
+                v8 = GetEntryText(v7);
             } else {
                 MIi_CpuClear16(32, a, 64);
                 MIi_CpuClear16(32, b, 64);

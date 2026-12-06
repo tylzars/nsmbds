@@ -563,8 +563,6 @@ s32 UnkStruct_ov046_02146c60::func_v15() {
     return 0;
 }
 
-
-
 BOOL UnkStruct_ov046_02146c60::func_v0() {
     if (func_ov000_020a0bf8(this, 0x70) >= 2) {
         return 0;
@@ -644,7 +642,7 @@ void UnkStruct_ov046_02146c60::func_v67() {
     }
 }
 
-void UnkStruct_ov046_02146c60::func_v68() {
+void UnkStruct_ov046_02146c60::RefreshNodePositionsAfterDraw() {
     UnkStruct_02039208 a;
     mUnk_3f4.func_020196dc(0, &mUnk_58c);
 }

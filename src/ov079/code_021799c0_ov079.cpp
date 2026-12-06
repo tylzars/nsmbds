@@ -52,7 +52,7 @@ void UnkStruct_0217bac8::func_v67() {
     }
 }
 
-void UnkStruct_0217bac8::func_v68() {
+void UnkStruct_0217bac8::RefreshNodePositionsAfterDraw() {
     if (mUnk_e1c == 2) {
         mUnk_3f4.func_020196dc(2, &mUnk_d98);
         mUnk_3f4.func_020196dc(3, &mUnk_da8);

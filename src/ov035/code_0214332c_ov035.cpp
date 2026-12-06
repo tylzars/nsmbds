@@ -197,8 +197,6 @@ s32 UnkStruct_02143c2c::func_v0() {
     return TRUE;
 }
 
-
-
 BOOL UnkStruct_02143c2c::func_v20() {
     AdvanceCurrentFunc(0);
     func_ov000_0209adb0(0);

@@ -11,15 +11,15 @@ UnkStruct_021389d0 *func_ov130_0212804c(void) {
     return new UnkStruct_021389d0();
 }
 
-void UnkStruct_021389d0::func_v18() {
+void UnkStruct_021389d0::SetEntryCount() {
     mUnk_68 = 5;
 }
 
-char *UnkStruct_021389d0::func_v19(s32 a) {
+char *UnkStruct_021389d0::GetEntryText(s32 a) {
     return data_ov130_02138980[a];
 }
 
-void UnkStruct_021389d0::func_v20(s32 a) {
+void UnkStruct_021389d0::RequestEntryScene(s32 a) {
     switch (a) {
         case 0:
             func_ov130_02137518(1);

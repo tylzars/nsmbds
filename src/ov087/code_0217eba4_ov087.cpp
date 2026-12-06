@@ -174,8 +174,6 @@ void UnkStruct_0217f8b0::func_ov087_0217ee2c() {
     func_02012314(0x9c, &v1);
 }
 
-
-
 BOOL UnkStruct_0217f8b0::func_ov087_0217ed44(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {

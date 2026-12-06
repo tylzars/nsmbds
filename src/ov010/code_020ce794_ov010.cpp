@@ -15,7 +15,7 @@ inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 void UnkStruct_020ce83c::func_v67() {}
 
-void UnkStruct_020ce83c::func_v68() {}
+void UnkStruct_020ce83c::RefreshNodePositionsAfterDraw() {}
 
 s32 UnkStruct_020ce83c::func_v9() {
     UnkStruct_02039208 a(mUnk_5c);
@@ -40,7 +40,7 @@ s32 UnkStruct_020ce83c::func_v9() {
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.func_v3(&mUnk_35c);
-    func_v68();
+    RefreshNodePositionsAfterDraw();
     return 1;
 }
 

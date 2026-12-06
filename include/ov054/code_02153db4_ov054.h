@@ -75,7 +75,7 @@ public:
     virtual void func_v56();
     virtual void func_v57();
     virtual void func_v67();
-    virtual void func_v68();
+    virtual void RefreshNodePositionsAfterDraw();
     void func_ov054_02155390(NNSG3dSbcCallBackFunc a);
     void func_ov054_0215545c(void *a);
     BOOL func_ov054_02155520();

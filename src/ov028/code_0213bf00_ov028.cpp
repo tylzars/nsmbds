@@ -1498,7 +1498,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213d4a8() {
             if (mUnk_596 == 1) {
                 UnkStruct_021284e8 *v1 = func_02020608(mUnk_5bf);
                 (v1)->func_v46();
-                v1->func_v20(v1->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
+                v1->TryJumpWithSpeed(v1->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
                 UnkStruct_02039208 *q = &v1->mUnk_5c;
                 UnkStruct_02039208 v8(*q);
                 s32 v2 = MUL_FIXED12_ROUNDED(mScale.y, 0xea00);
@@ -2066,7 +2066,7 @@ BOOL UnkStruct_021413e4::func_v20() {
     return TRUE;
 }
 
-void UnkStruct_021413e4::func_v68() {
+void UnkStruct_021413e4::RefreshNodePositionsAfterDraw() {
     UnkStruct_02039208 v1;
     if (mUnk_2bd != 0) {
         mUnk_3f4.func_020196dc(3, &v1);

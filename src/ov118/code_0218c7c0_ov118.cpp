@@ -191,8 +191,6 @@ BOOL UnkStruct_0218fc44::func_ov118_0218c88c() {
     return TRUE;
 }
 
-
-
 void UnkStruct_0218fc44::func_v12() {}
 
 s32 UnkStruct_0218fc44::func_v3() {

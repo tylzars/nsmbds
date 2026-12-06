@@ -135,9 +135,9 @@ void UnkStruct_021330fc::func_ov014_021329ec(UnkStruct_021284e8 *a, s32 b) {
     a->mUnk_cc.y = w;
     a->mUnk_cc.z = v;
     if (b != 0) {
-        a->func_v20(0x4000, 0, 1, 1, 0);
+        a->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
     } else {
-        a->func_v20(0x6000, 0, 1, 1, 0);
+        a->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
     }
 }
 
@@ -245,7 +245,7 @@ void UnkStruct_021330fc::func_ov014_02132264() {
                 v3->mUnk_cc.x = x0;
                 v3->mUnk_cc.y = x1;
                 v3->mUnk_cc.z = x2;
-                v3->func_v20(0x6000, 0, 1, 1, 0);
+                v3->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
             }
             return;
         } else if (v3->mPower == 4) {
@@ -297,10 +297,10 @@ void UnkStruct_021330fc::func_ov014_02132264() {
             Unk021330fcFn t5 = data_ov014_02133060;
             if (func_ov014_02132264_inline(&mCurrentFunc, &t5)) {
                 if (v3->mUnk_cc.y < 0) {
-                    v3->func_v20(0x4000, 0, 1, 1, 0);
+                    v3->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
                 if ((v3->mUnk_77c & 0x80000000) == 0) {
-                    v3->func_v20(0x4000, 0, 1, 1, 0);
+                    v3->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
                 return;
             } else {
@@ -1045,8 +1045,6 @@ BOOL UnkStruct_021330fc::func_ov014_02130858() {
     return 1;
 }
 
-
-
 BOOL UnkStruct_021330fc::func_ov014_02130700() {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
@@ -1085,8 +1083,6 @@ BOOL UnkStruct_021330fc::func_ov014_02130700() {
     }
     return 1;
 }
-
-
 
 BOOL UnkStruct_021330fc::func_ov014_021305f8() {
     s32 s = mCurrentFuncStep;
@@ -1373,7 +1369,7 @@ BOOL UnkStruct_021330fc::func_v20() {
     return 1;
 }
 
-void UnkStruct_021330fc::func_v68() {
+void UnkStruct_021330fc::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(2, &mUnk_728);
     mUnk_3f4.func_020196dc(3, &mUnk_738);
     mUnk_3f4.func_020196dc(5, &mUnk_708);

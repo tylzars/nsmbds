@@ -28,7 +28,7 @@ public:
     BOOL func_ov014_02130858();
     BOOL func_ov014_02130a44();
     BOOL func_ov014_02130c10();
-    void func_v68();
+    void RefreshNodePositionsAfterDraw();
     void func_ov014_0213209c();
     void func_ov014_021320f0();
     void func_ov014_02132264();

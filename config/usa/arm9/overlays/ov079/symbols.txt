@@ -1,7 +1,7 @@
 _ZN18UnkStruct_0217bac88func_v21Ev kind:function(arm,size=0x94) addr:0x021799c0
 _ZN18UnkStruct_0217bac87func_v3Ev kind:function(arm,size=0xcc) addr:0x02179a54
 _ZN18UnkStruct_0217bac88func_v12Ev kind:function(arm,size=0x4) addr:0x02179b20
-_ZN18UnkStruct_0217bac88func_v68Ev kind:function(arm,size=0x154) addr:0x02179b24
+_ZN18UnkStruct_0217bac829RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x154) addr:0x02179b24
 _ZN18UnkStruct_0217bac88func_v67Ev kind:function(arm,size=0x30) addr:0x02179c78
 _ZN18UnkStruct_0217bac88func_v20Ev kind:function(arm,size=0x134) addr:0x02179ca8
 _ZN18UnkStruct_0217bac87func_v0Ev kind:function(arm,size=0x9b0) addr:0x02179ddc

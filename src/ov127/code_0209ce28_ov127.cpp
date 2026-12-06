@@ -619,8 +619,6 @@ void UnkStruct_0209dba8::StartNextPath() {
     mHandlerFunc = data_ov127_020b1a0c;
 }
 
-
-
 void UnkStruct_0209dba8::AdvanceAlongPath() {
     s32 stepHorizontal;
     s32 absDirectionDepth;

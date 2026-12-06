@@ -20,9 +20,9 @@ public:
     BOOL func_ov011_0212bca4(s32 b, ...);
     BOOL func_ov011_0212be28(s32 b, s16 c, u8 d, u8 e, s8 f);
     BOOL func_ov011_0212beb8(s32 b, s16 c, u8 d, u8 e, s8 f);
-    virtual BOOL func_v20(s32 a, s16 b, u8 c, u8 d, s8 e);
-    virtual BOOL func_v21(s32 a, s16 b, u8 c, u8 d, u8 e, s8 f);
-    virtual BOOL func_v22(s32 a);
+    virtual BOOL TryJumpWithSpeed(s32 a, s16 b, u8 c, u8 d, s8 e);
+    virtual BOOL TryJumpWithSpeedAndTimer(s32 a, s16 b, u8 c, u8 d, u8 e, s8 f);
+    virtual BOOL TryForceJumpWithSpeed(s32 a);
     virtual BOOL func_v23();
     virtual BOOL func_v24();
     virtual BOOL func_v25(UnkStruct_020a11a8 *a, s32 b, u32 c, s32 d);

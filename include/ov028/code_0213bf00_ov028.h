@@ -37,7 +37,7 @@ public:
     virtual void func_v51();
     virtual void func_v56();
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v68();
+    virtual void RefreshNodePositionsAfterDraw();
     void func_ov028_0213c840(NNSG3dSbcCallBackFunc a);
     void func_ov028_0213c8d4(void *a);
     BOOL func_ov028_0213c948();

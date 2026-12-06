@@ -194,8 +194,6 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f304() {
     return TRUE;
 }
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk020ab18cA data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, (void *) func_ov089_0217f738, 0, 0};

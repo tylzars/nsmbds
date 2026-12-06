@@ -635,7 +635,7 @@ BOOL UnkStruct_0213f470::func_v20() {
     return TRUE;
 }
 
-void UnkStruct_0213f470::func_v68() {
+void UnkStruct_0213f470::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(3, &mUnk_670);
     if (mUnk_6c1 == 0) {
         return;

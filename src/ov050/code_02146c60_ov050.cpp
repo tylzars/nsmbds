@@ -63,7 +63,7 @@ void UnkStruct_021483c4::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         mUnk_340 = 0;
         SetCurrentFunc(data_ov050_02148340, 0);
     } else if (v1 == 2) {
-        ((UnkStruct_021284e8 *) b)->func_v20(0x3480, 0, 0, 1, 0);
+        ((UnkStruct_021284e8 *) b)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
         if (mUnk_cc.y > 0) {
             mUnk_cc.y = 0;
         }

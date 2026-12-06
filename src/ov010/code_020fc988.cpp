@@ -1281,7 +1281,7 @@ void func_ov010_0211ef3c(UnkStruct_021284e8 *object) {
     object->mUnk_5c.z = 0;
     object->SetCurrentFunc(0, 0);
     object->SetActionFunc(data_ov010_021283e8, 0);
-    object->func_v20(0, 0, 1, 1, 0);
+    object->TryJumpWithSpeed(0, 0, 1, 1, 0);
 }
 
 void UnkStruct_021284e8::func_ov010_0211eedc() {
@@ -9788,8 +9788,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210c640(Unk0210c640A *b) {
                 UnkStruct_02039208 v4 = mUnk_5c;
                 mUnk_a04[8] = func_02022890(mUnk_a04[8], 0x9a, v4, 0, 0, 0, 0);
             }
-            if ((u16) (mUnk_120.mUnk_a0 & 1) != 0 &&
-                func_ov010_0210c640_inline(func_02020608((s8) (mUnk_11e ^ 1)))) {
+            if ((u16) (mUnk_120.mUnk_a0 & 1) != 0 && func_ov010_0210c640_inline(func_02020608((s8) (mUnk_11e ^ 1)))) {
                 v5 = 0;
                 SetCurrentFunc(data_ov010_02127da0, (s32) &v5);
                 return 1;
@@ -11112,7 +11111,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherColli
                         secondObject->func_ov011_0212bc50(k);
                         secondObject->mJumpStage = 0;
                         secondObject->mUnk_ba1 = 4;
-                        if (secondObject->func_v20(0x3800, 8, 1, 0, 0) != 0) {
+                        if (secondObject->TryJumpWithSpeed(0x3800, 8, 1, 0, 0) != 0) {
                             secondObject->func_ov011_0212b838(0x6e, &secondObject->mUnk_5c);
                         }
                     }
@@ -11139,7 +11138,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherColli
                         firstObject->func_ov011_0212bc50(j);
                         firstObject->mJumpStage = 0;
                         firstObject->mUnk_ba1 = 4;
-                        if (firstObject->func_v20(0x3800, 8, 1, 0, 0) != 0) {
+                        if (firstObject->TryJumpWithSpeed(0x3800, 8, 1, 0, 0) != 0) {
                             firstObject->func_ov011_0212b838(0x6e, &firstObject->mUnk_5c);
                         }
                     }
@@ -13184,8 +13183,8 @@ BOOL UnkStruct_021284e8::func_v38() {
     return 1;
 }
 
-BOOL UnkStruct_021284e8::func_v21(s32 b, s16 c, u8 d, u8 e, u8 f, s8 g) {
-    BOOL v1 = func_v20(b, c, e, f, g);
+BOOL UnkStruct_021284e8::TryJumpWithSpeedAndTimer(s32 b, s16 c, u8 d, u8 e, u8 f, s8 g) {
+    BOOL v1 = TryJumpWithSpeed(b, c, e, f, g);
     if (v1 != 0) {
         mUnk_bbe = d;
         return 1;
@@ -13197,7 +13196,7 @@ static inline BOOL func_ov010_021041e8_inline(s32 a) {
     return a != 0;
 }
 
-BOOL UnkStruct_021284e8::func_v20(s32 b, s16 c, u8 d, u8 e, s8 f) {
+BOOL UnkStruct_021284e8::TryJumpWithSpeed(s32 b, s16 c, u8 d, u8 e, s8 f) {
     if (mUnk_7b0 != 0 || (mUnk_780 & 0x208000) != 0) {
         return 0;
     }
@@ -13293,7 +13292,7 @@ BOOL UnkStruct_021284e8::TryStartJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrame
     return 0;
 }
 
-BOOL UnkStruct_021284e8::func_v22(s32 b) {
+BOOL UnkStruct_021284e8::TryForceJumpWithSpeed(s32 b) {
     UnkStruct_020fc988 v1(b, 0x1000, 1);
     return func_ov010_02104f40(this, &v1);
 }

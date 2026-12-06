@@ -459,7 +459,7 @@ BOOL UnkStruct_0216d168::func_v20() {
 
 void UnkStruct_0216d168::func_v67() {}
 
-void UnkStruct_0216d168::func_v68() {
+void UnkStruct_0216d168::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(2, &mUnk_4b4);
 }
 

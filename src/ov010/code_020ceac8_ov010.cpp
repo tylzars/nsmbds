@@ -28,7 +28,7 @@ UnkStruct_020cee34::~UnkStruct_020cee34() {}
 
 void UnkStruct_020cee34::func_v67() {}
 
-void UnkStruct_020cee34::func_v68() {}
+void UnkStruct_020cee34::RefreshNodePositionsAfterDraw() {}
 
 s32 UnkStruct_020cee34::func_v9() {
     UnkStruct_02039208 a(mUnk_5c);
@@ -62,7 +62,7 @@ s32 UnkStruct_020cee34::func_v9() {
     } else {
         mUnk_3f4.func_v3(&mUnk_35c);
     }
-    func_v68();
+    RefreshNodePositionsAfterDraw();
     return 1;
 }
 

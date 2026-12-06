@@ -37,7 +37,7 @@ public:
     virtual ~UnkStruct_020ce83c() {}
     virtual s32 func_v9();
     virtual void func_v67();
-    virtual void func_v68();
+    virtual void RefreshNodePositionsAfterDraw();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020391e8 mUnk_484;
@@ -54,7 +54,7 @@ public:
     virtual s32 func_v9();
     virtual void func_v31();
     virtual void func_v67();
-    virtual void func_v68();
+    virtual void RefreshNodePositionsAfterDraw();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ s8 mUnk_49c;

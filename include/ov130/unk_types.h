@@ -98,9 +98,9 @@ public:
     virtual ~UnkStruct_02126a38();
     virtual s32 func_v1();
     virtual s32 func_v7();
-    virtual void func_v18() = 0;
-    virtual char *func_v19(s32 a) = 0;
-    virtual void func_v20(s32 a) = 0;
+    virtual void SetEntryCount() = 0;
+    virtual char *GetEntryText(s32 a) = 0;
+    virtual void RequestEntryScene(s32 a) = 0;
     void func_ov130_02126c7c();
     void func_ov130_02126fc8();
     BOOL func_ov130_02127050();
@@ -314,9 +314,9 @@ class UnkStruct_021389d0 : public UnkStruct_02126a38 {
 public:
     UnkStruct_021389d0() {}
     virtual ~UnkStruct_021389d0() {}
-    virtual void func_v18();
-    virtual char *func_v19(s32 a);
-    virtual void func_v20(s32 a);
+    virtual void SetEntryCount();
+    virtual char *GetEntryText(s32 a);
+    virtual void RequestEntryScene(s32 a);
 };
 
 class UnkStruct_02138904 : public UnkStruct_0203d2d0 {
@@ -987,9 +987,9 @@ public:
     virtual ~UnkStruct_02139140() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
-    virtual void func_v18();
-    virtual char *func_v19(s32 a);
-    virtual void func_v20(s32 a);
+    virtual void SetEntryCount();
+    virtual char *GetEntryText(s32 a);
+    virtual void RequestEntryScene(s32 a);
 };
 
 extern u8 data_ov130_02138e2c[];

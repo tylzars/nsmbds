@@ -29,7 +29,7 @@ public:
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v67();
-    virtual void func_v68();
+    virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov046_021470c8();
     BOOL func_ov046_021471dc();
     BOOL func_ov046_02147278();

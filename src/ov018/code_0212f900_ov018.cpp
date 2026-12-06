@@ -236,7 +236,7 @@ void UnkStruct_0213250c::func_v51() {
     func_02012398(0x1ae, &mUnk_5c);
     func_ov018_02132164(30);
     p->mUnk_b4 = -p->mUnk_b4;
-    p->func_v20(0x4480, 0, 1, 1, 0);
+    p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
     if (mUnk_53e >= 90) {
         mUnk_3f4.func_02019440(0, 0x40000000, 0x800, 0);
         mUnk_49c.func_02018c74(0, 0x40000000, 0x800, 0);
@@ -267,10 +267,10 @@ void UnkStruct_0213250c::func_v50() {
         func_ov018_02132164(60);
     }
     if (mUnk_53e < 90) {
-        p->func_v20(0x4480, 0, 1, 1, 0);
+        p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
         p->mUnk_b4 = mUnk_2bd != 0 ? -0x3000 : 0x3000;
     } else {
-        p->func_v20(0x4480, 0, 1, 1, 0);
+        p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
         p->mUnk_b4 = mUnk_2bd != 0 ? 0x1800 : -0x1800;
     }
     v.z += 0x40000;
@@ -557,7 +557,7 @@ BOOL UnkStruct_0213250c::func_ov018_02130b64(s32 a) {
         mUnk_35c.z = MUL_FIXED12_ROUNDED(v.z, mScale.z);
         mUnk_57f++;
         if (mUnk_57f == 7) {
-            func_02020608(0)->func_v20(0x6480, 0, 1, 1, 0);
+            func_02020608(0)->TryJumpWithSpeed(0x6480, 0, 1, 1, 0);
         }
         if (mUnk_57f >= 16) {
             mUnk_35c.x = mScale.x;
@@ -750,10 +750,6 @@ Unk02130324 *UnkStruct_0213250c::func_ov018_02130324(s32 a) {
     mUnk_569[a] = 0;
     return r;
 }
-
-
-
-
 
 void UnkStruct_0213250c::func_ov018_021302d8(s32 a) {
     if (a == 0) {

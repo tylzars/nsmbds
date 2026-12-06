@@ -5,8 +5,7 @@
 
 class UnkStruct_0213eea8 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_0213eea8() {
-    }
+    UnkStruct_0213eea8() {}
     virtual ~UnkStruct_0213eea8();
     virtual s32 func_v0();
     virtual s32 func_v15();

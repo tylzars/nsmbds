@@ -1854,7 +1854,7 @@ BOOL KoopaNew::func_ov013_021346c8() {
             mScaleFactor = 0x3200;
             mSlotObject->mUnk_b4 = mSavedSlotObjectVelocityX;
             mSlotObject->func_v46();
-            mSlotObject->func_v20(0x5000, 0, 1, 1, 0);
+            mSlotObject->TryJumpWithSpeed(0x5000, 0, 1, 1, 0);
             func_ov013_021372c0();
             SetKoopaNewCurrentFunc(this, data_ov013_0213b758, 1);
         }

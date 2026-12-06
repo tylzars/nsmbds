@@ -185,8 +185,6 @@ void UnkStruct_021894a8::KnockBackSlot(s32 slot) {
     (slotObject)->func_v29(&knockVector, 0);
 }
 
-
-
 void UnkStruct_021894a8::KnockBackContactSlots() {
     if (mContactSlots[0] != -1) {
         KnockBackSlot(mContactSlots[0]);

@@ -100,10 +100,6 @@ s32 UnkStruct_02186384::func_v9() {
     return 1;
 }
 
-
-
-
-
 BOOL UnkStruct_02186384::func_v20() {
     if (func_ov000_0209adb0(0) == 0) {
         AdvanceState();

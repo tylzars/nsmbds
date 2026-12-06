@@ -315,8 +315,6 @@ Unk021799c0Fn data_ov080_0217dab8 = data_ov080_0217d678;
 Unk021799c0Fn data_ov080_0217dab0 = data_ov080_0217d670;
 Unk021799c0Fn data_ov080_0217daa8 = data_ov080_0217d680;
 
-
-
 BOOL UnkStruct_ov080_021799c0::func_ov080_0217afc4() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {

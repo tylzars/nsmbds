@@ -22,7 +22,7 @@ s32 UnkStruct_02126a38::func_v1() {
     }
     func_02024ee0();
     mUnk_64 = 1;
-    func_v18();
+    SetEntryCount();
     reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);

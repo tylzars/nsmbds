@@ -649,8 +649,6 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
     return TRUE;
 }
 
-
-
 s32 UnkStruct_02178b04::func_v0() {
     s32 v1[2];
     if (func_v13(0xc0, data_0208b720) == 0) {

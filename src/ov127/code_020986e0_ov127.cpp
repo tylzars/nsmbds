@@ -408,7 +408,6 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
     }
 }
 
-
 void UnkStruct_02099be0::func_v18(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     s32 i;
     s32 pixelColumn;

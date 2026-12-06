@@ -505,7 +505,7 @@ void UnkStruct_0215d25c::func_v67() {
     v1->mTexPlttBase = v2 + data_ov054_02171898;
 }
 
-void UnkStruct_0215d25c::func_v68() {
+void UnkStruct_0215d25c::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(2, &mUnk_550);
     mUnk_560.x = mUnk_550.x;
     mUnk_560.y = mUnk_550.y;

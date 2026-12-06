@@ -20,7 +20,7 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual void func_v43();
-    virtual void func_v68();
+    virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov040_021421cc();
     BOOL func_ov040_02142620();
     void func_ov040_02142b2c();

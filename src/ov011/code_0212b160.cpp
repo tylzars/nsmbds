@@ -311,15 +311,15 @@ void UnkStruct_0212c2e4::func_ov011_0212c110() {
     func_ov011_0212c170();
 }
 
-BOOL UnkStruct_0212c2e4::func_v20(s32 a, s16 b, u8 c, u8 d, s8 e) {
+BOOL UnkStruct_0212c2e4::TryJumpWithSpeed(s32 a, s16 b, u8 c, u8 d, s8 e) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v21(s32 a, s16 b, u8 c, u8 d, u8 e, s8 f) {
+BOOL UnkStruct_0212c2e4::TryJumpWithSpeedAndTimer(s32 a, s16 b, u8 c, u8 d, u8 e, s8 f) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v22(s32 a) {
+BOOL UnkStruct_0212c2e4::TryForceJumpWithSpeed(s32 a) {
     return 0;
 }
 
@@ -515,7 +515,7 @@ void UnkStruct_0212c2e4::func_ov011_0212bf00() {
 }
 
 BOOL UnkStruct_0212c2e4::func_ov011_0212beb8(s32 b, s16 c, u8 d, u8 e, s8 f) {
-    if (func_v20(b, c, d, e, f)) {
+    if (TryJumpWithSpeed(b, c, d, e, f)) {
         mUnk_780 |= 0x2000;
         return 1;
     }
@@ -523,7 +523,7 @@ BOOL UnkStruct_0212c2e4::func_ov011_0212beb8(s32 b, s16 c, u8 d, u8 e, s8 f) {
 }
 
 BOOL UnkStruct_021284e8::func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f) {
-    if (func_v20(b, c, d, e, f)) {
+    if (TryJumpWithSpeed(b, c, d, e, f)) {
         mUnk_780 |= 0x40000;
         return 1;
     }
@@ -531,7 +531,7 @@ BOOL UnkStruct_021284e8::func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f) {
 }
 
 BOOL UnkStruct_0212c2e4::func_ov011_0212be28(s32 b, s16 c, u8 d, u8 e, s8 f) {
-    if (func_v20(b, c, d, e, f)) {
+    if (TryJumpWithSpeed(b, c, d, e, f)) {
         mUnk_778 |= 0x80000;
         return 1;
     }

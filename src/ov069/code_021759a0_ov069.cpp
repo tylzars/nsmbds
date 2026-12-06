@@ -382,8 +382,6 @@ BOOL UnkStruct_02178464::func_ov069_0217743c(s32 a, s32 b) {
     return FALSE;
 }
 
-
-
 BOOL UnkStruct_02178464::func_ov069_02177424() {
     return mUnk_6fe != 0;
 }
@@ -1048,7 +1046,7 @@ s32 UnkStruct_02178464::func_v3() {
     return TRUE;
 }
 
-void UnkStruct_02178464::func_v68() {
+void UnkStruct_02178464::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(5, &mUnk_6c4);
     if (mUnk_6f8 != 0) {
         UnkStruct_02039208 v1 = mUnk_6c4;

@@ -1,7 +1,7 @@
 _ZN18UnkStruct_021330fcD1Ev kind:function(arm,size=0xd0) addr:0x0212f900 weak
 _ZN18UnkStruct_021330fcD0Ev kind:function(arm,size=0xd8) addr:0x0212f9d0 weak
 _ZN18UnkStruct_021330fc7func_v3Ev kind:function(arm,size=0x50) addr:0x0212faa8
-_ZN18UnkStruct_021330fc8func_v68Ev kind:function(arm,size=0x6c) addr:0x0212faf8
+_ZN18UnkStruct_021330fc29RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x6c) addr:0x0212faf8
 _ZN18UnkStruct_021330fc8func_v20Ev kind:function(arm,size=0x19c) addr:0x0212fb64
 _ZN18UnkStruct_021330fc7func_v0Ev kind:function(arm,size=0x224) addr:0x0212fd00
 _ZN18UnkStruct_021330fc8func_v15Ev kind:function(arm,size=0x98) addr:0x0212ff24

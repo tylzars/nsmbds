@@ -3050,7 +3050,7 @@ void UnkStruct_020986e0::func_v66(UnkStruct_021284e8 *a, s32 b) {
         func_02022b64(0xf6, &v);
         func_02022b64(0xf7, &v);
     }
-    a->func_v20(c, 0, 0, 1, a->mUnk_7b8);
+    a->TryJumpWithSpeed(c, 0, 0, 1, a->mUnk_7b8);
     data_ov000_020ca290 = 4;
 }
 

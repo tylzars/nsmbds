@@ -33,7 +33,7 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual void func_v40();
-    void func_v68();
+    void RefreshNodePositionsAfterDraw();
     void func_ov016_021302b8(NNSG3dSbcCallBackFunc a);
     void func_ov016_02130368(void *a);
     BOOL func_ov016_02130434();

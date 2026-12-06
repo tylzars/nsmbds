@@ -212,7 +212,7 @@ void UnkStruct_020cee6c::func_ov010_020cef38(u32 a) {
     if (func_ov011_0212bb90(p)) {
         v = MUL_FIXED12_ROUNDED(v, 0xd80);
     }
-    p->func_v20(v, 0, 1, 1, 0);
+    p->TryJumpWithSpeed(v, 0, 1, 1, 0);
     mUnk_40b[a] = 1;
 }
 
