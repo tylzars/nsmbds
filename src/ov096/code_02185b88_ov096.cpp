@@ -79,7 +79,7 @@ void Kuruma4::func_ov096_02186a38() {
     } while (v1 < v2);
 }
 
-void Kuruma4::func_ov096_02186930() {
+void Kuruma4::DrawAtEachRoundedPosition() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v4 = mUnk_4b8 + 4;
     do {
@@ -194,9 +194,9 @@ void Kuruma4::func_ov096_02186618() {
 
 void Kuruma4::func_ov096_02186614() {}
 
-void Kuruma4::func_ov096_0218650c() {
+void Kuruma4::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
-    func_ov096_02186930();
+    DrawAtEachRoundedPosition();
     {
         UnkStruct_02039208 v1 = mUnk_5c;
         v1.z = v1.z - 0x400;
@@ -313,7 +313,7 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
             mUnk_6f8.StartOnLeftTileOrFall();
         }
         func_ov096_02186618();
-        mUnk_6e8 = &Kuruma4::func_ov096_0218650c;
+        mUnk_6e8 = &Kuruma4::FlushBufferAndDrawWithModel;
     } else if (v1 != -1) {
         if (mUnk_77c != 0 && (data_0208af3c & mUnk_334) == 0) {
             SetCurrentFunc(&Kuruma4::func_ov096_021861d4, 0);

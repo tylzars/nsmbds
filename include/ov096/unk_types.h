@@ -72,7 +72,7 @@ public:
     void func_ov096_021863d0();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02188054FnA a, s32 b);
-    void func_ov096_0218650c();
+    void FlushBufferAndDrawWithModel();
     void func_ov096_02186614();
     void func_ov096_02186618();
     void func_ov096_02186654();
@@ -81,7 +81,7 @@ public:
     BOOL func_ov096_021867f0(s16 *a);
     void func_ov096_02186850();
     void func_ov096_02186888();
-    void func_ov096_02186930();
+    void DrawAtEachRoundedPosition();
     void func_ov096_02186a38();
     void func_ov096_02186a7c();
     void func_ov096_02186ab8();

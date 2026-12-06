@@ -12,7 +12,7 @@ class WavePlatform;
 class UnkStruct_ov106_021899e0 {
 public:
     BOOL TryLocateNLiftLineTex();
-    void func_ov106_021899e0(UnkStruct_02039208 *a, s32 b, s32 c);
+    void DrawQuadAtPosition(UnkStruct_02039208 *a, s32 b, s32 c);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TexParams mUnk_08;
@@ -40,9 +40,9 @@ public:
     void func_ov106_0218a7d0();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0218ad74Fn a, s32 b);
-    void func_ov106_0218a92c();
+    void DrawModelThenFlushAndDrawQuads();
     void func_ov106_0218aad4();
-    void func_ov106_0218aad8();
+    void DrawModelAtTwoPositions();
     BOOL func_ov106_02189e60(s32 a);
     BOOL func_ov106_02189eec(s32 a);
     BOOL func_ov106_02189fe4(s32 a);

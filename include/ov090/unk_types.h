@@ -404,19 +404,19 @@ extern const Unk02184dccFn data_ov090_02184db0;
 
 class UnkStruct_021847cc {
 public:
-    void func_ov090_021847cc(UnkStruct_02039208 *a, u16 b);
+    void SetStripAndDrawTexturedStrip(UnkStruct_02039208 *a, u16 b);
     void func_ov090_02184890(UnkStruct_02039208 *a, s32 b);
     void func_ov090_02184ab8(s32 a);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ s16 mUnk_08[18][2];
-    /* 50 */ u32 mUnk_50;
-    /* 54 */ u32 mUnk_54;
+    /* 08 */ s16 mStripPoints[18][2];
+    /* 50 */ u32 mTexImageParam;
+    /* 54 */ u32 mTexPlttBase;
 };
 
 class UnkStruct_02184390 {
 public:
-    void func_ov090_02184390(UnkStruct_02039208 *a, u16 b);
+    void FlushBufferAndDrawAtOffsetPosition(UnkStruct_02039208 *a, u16 b);
     s32 func_ov090_02184430(s32 a);
     void func_ov090_021844a0(UnkStruct_020391e8 *a, s32 b);
     void func_ov090_02184520(UnkStruct_021854d4 *a);

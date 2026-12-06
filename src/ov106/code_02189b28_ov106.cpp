@@ -47,7 +47,7 @@ s32 SPulley::TryCreateModelsOrLocateTex() {
     return mUnk_484.TryLocateNLiftLineTex();
 }
 
-void SPulley::func_ov106_0218aad8() {
+void SPulley::DrawModelAtTwoPositions() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02019948 *v2 = &mSPulleyNsbmd;
     v1.y = v1.y + 0x4000;
@@ -66,8 +66,8 @@ void SPulley::func_ov106_0218aad8() {
 
 void SPulley::func_ov106_0218aad4() {}
 
-void SPulley::func_ov106_0218a92c() {
-    func_ov106_0218aad8();
+void SPulley::DrawModelThenFlushAndDrawQuads() {
+    DrawModelAtTwoPositions();
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     s32 v8;
@@ -86,7 +86,7 @@ void SPulley::func_ov106_0218a92c() {
         v7.func_ov010_02105640_inline(v1, v2 + 0x4000, v5 - 0x800);
         v7.x &= -0x1000;
         v7.y &= -0x1000;
-        mUnk_484.func_ov106_021899e0(&v7, v4 & -0x1000, 0);
+        mUnk_484.DrawQuadAtPosition(&v7, v4 & -0x1000, 0);
     }
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
@@ -99,7 +99,7 @@ void SPulley::func_ov106_0218a92c() {
         v9.y = v9.y & -0x1000;
         v9.x = v6;
         v9.x = v9.x & -0x1000;
-        mUnk_484.func_ov106_021899e0(&v9, v11 & -0x1000, 0);
+        mUnk_484.DrawQuadAtPosition(&v9, v11 & -0x1000, 0);
     }
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
@@ -110,7 +110,7 @@ void SPulley::func_ov106_0218a92c() {
         v12.x = v12.x & -0x1000;
         v12.y = v2 + 0x8000;
         v12.y = v12.y & -0x1000;
-        mUnk_484.func_ov106_021899e0(&v12, ((v6 - 0x4000) - v8) & -0x1000, 0xc000);
+        mUnk_484.DrawQuadAtPosition(&v12, ((v6 - 0x4000) - v8) & -0x1000, 0xc000);
     }
     reg_G3_MTX_POP = 1;
 }
@@ -212,7 +212,7 @@ BOOL SPulley::func_ov106_0218a3c0(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mUnk_4cc = 0;
-        mUnk_494 = &SPulley::func_ov106_0218a92c;
+        mUnk_494 = &SPulley::DrawModelThenFlushAndDrawQuads;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_4d0 != 0 && (data_0208af3c & mUnk_334) == 0) {
             func_ov106_0218a6a8();

@@ -47,10 +47,10 @@ void UnkStruct_021847cc::func_ov090_02184ab8(s32 a) {
     u32 v1;
     mUnk_00.func_02018b98(&v1, 0);
     v1 = v1 & ~0xf0000;
-    mUnk_50 = v1;
+    mTexImageParam = v1;
     u32 v2;
     mUnk_00.func_02018b68(&v2, 0);
-    mUnk_54 = v2;
+    mTexPlttBase = v2;
 }
 
 void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
@@ -64,10 +64,10 @@ void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
     v2 = (s16) (b / 7);
     v3 = 2;
     v4 = 0x1000;
-    mUnk_08[0][0] = -192;
-    mUnk_08[0][1] = -800;
-    mUnk_08[1][0] = 192;
-    mUnk_08[1][1] = -800;
+    mStripPoints[0][0] = -192;
+    mStripPoints[0][1] = -800;
+    mStripPoints[1][0] = 192;
+    mStripPoints[1][1] = -800;
     v8 = 0;
     v5 = 0;
     v6 = -0x32000;
@@ -84,25 +84,25 @@ void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
         s32 v11 = data_02080304[((u16) v8 >> 4) * 2];
         s32 v12 = data_02080304[((u16) v8 >> 4) * 2 + 1];
         UnkStruct_020391e8 v14(MUL_FIXED12_ROUNDED(v12, 0xc000), MUL_FIXED12_ROUNDED(v11, 0xc000));
-        mUnk_08[v3][0] = (v5 - v14.mUnk_04) >> 8;
-        mUnk_08[v3][1] = (v6 - v14.mUnk_08) >> 8;
-        mUnk_08[v3 + 1][0] = (v5 + v14.mUnk_04) >> 8;
-        mUnk_08[v3 + 1][1] = (v6 + v14.mUnk_08) >> 8;
+        mStripPoints[v3][0] = (v5 - v14.mUnk_04) >> 8;
+        mStripPoints[v3][1] = (v6 - v14.mUnk_08) >> 8;
+        mStripPoints[v3 + 1][0] = (v5 + v14.mUnk_04) >> 8;
+        mStripPoints[v3 + 1][1] = (v6 + v14.mUnk_08) >> 8;
         v7++;
         v8 = v8 + v2;
         v3 += 2;
     } while (v7 < 9);
 }
 
-void UnkStruct_021847cc::func_ov090_021847cc(UnkStruct_02039208 *a, u16 b) {
+void UnkStruct_021847cc::SetStripAndDrawTexturedStrip(UnkStruct_02039208 *a, u16 b) {
     UnkStruct_02039208 v1(0x100000, 0x100000, 0x100000);
-    data_0208b494 = (u16 *) mUnk_08;
+    data_0208b494 = (u16 *) mStripPoints;
     data_0208b4a0 = 0x12;
     data_0208b498 = data_ov090_02185484;
     data_0208b4b4.y = (data_0208b4b4.x = 0x100000);
     data_0208b4b4.z = 0x100000;
-    data_0208b49c = mUnk_50;
-    data_0208b4a4 = mUnk_54;
+    data_0208b49c = mTexImageParam;
+    data_0208b4a4 = mTexPlttBase;
     UnkStruct_02039208 v2 = *a;
     DrawTexturedStrip((Unk02021338 *) (&v2));
 }
@@ -211,7 +211,7 @@ s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
     return 0;
 }
 
-void UnkStruct_02184390::func_ov090_02184390(UnkStruct_02039208 *a, u16 b) {
+void UnkStruct_02184390::FlushBufferAndDrawAtOffsetPosition(UnkStruct_02039208 *a, u16 b) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     reg_G3_MTX_PUSH = 0;
@@ -381,8 +381,8 @@ BOOL UnkStruct_021854d4::AdvanceNormalState() {
 }
 
 s32 UnkStruct_021854d4::DrawObject() {
-    mUnk_480.func_ov090_02184390(&mUnk_414, mUnk_3fe);
-    mUnk_428.func_ov090_021847cc(&mUnk_414, mUnk_3fe);
+    mUnk_480.FlushBufferAndDrawAtOffsetPosition(&mUnk_414, mUnk_3fe);
+    mUnk_428.SetStripAndDrawTexturedStrip(&mUnk_414, mUnk_3fe);
     return TRUE;
 }
 
