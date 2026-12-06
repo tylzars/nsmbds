@@ -83,7 +83,7 @@ public:
     void func_ov000_020aad00(u32 b);
     void func_ov008_020e0534();
     void CreateWithVelocityAtThis(UnkStruct_02039208 *b);
-    BOOL func_ov010_020e3ce4(u8 b);
+    BOOL AddKindThreeProjectile(u8 b);
     BOOL AddDiagonalProjectile(u8 b, UnkStruct_02039208 *c);
     void SetTranslateScaleAndAttr(UnkStruct_02039208 *b);
     void SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *b, u16 c);

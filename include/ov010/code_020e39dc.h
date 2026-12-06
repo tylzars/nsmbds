@@ -17,8 +17,8 @@ void AddLiveThrottledParts(void);
 void RemoveTransientFromPool(s32 poolIndex);
 
 extern const s32 gFirstPartVelocityXs[4];
-extern const s32 data_ov010_021219dc[4];
-extern const s32 data_ov010_02121a0c[8];
+extern const s32 gScatterPartVelocityXs[4];
+extern const s32 gScatterPartOffsets[8];
 extern const s32 gFirstPartVelocityYRows[4][4];
 extern const s32 *gThrottledPartTables[4];
 extern u8 data_ov011_0212ed10[];

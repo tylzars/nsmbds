@@ -317,7 +317,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
         }
         if (func_ov056_021737ac() != -1) {
             UnkStruct_02039208 v3 = mUnk_560;
-            v3.func_ov010_020e3ce4(mUnk_2bd);
+            v3.AddKindThreeProjectile(mUnk_2bd);
             func_02012398(0x168, &mUnk_5c);
         }
         func_ov056_021736b4();

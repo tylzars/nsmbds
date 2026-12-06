@@ -15,24 +15,24 @@
 #include "main/code_02022a50.h"
 #include "ov000/code_020a6d3c.h"
 
-static inline Vec3 *func_ov010_020e2a3c_inline3(UnkStruct_02039208 *p) {
-    return p;
+static inline Vec3 *func_ov010_020e2a3c_inline3(UnkStruct_02039208 *vector) {
+    return vector;
 }
 
-static inline BOOL func_ov010_020e2a3c_inline2(UnkStruct_021284e8 *a) {
-    return a->mPower == 3;
+static inline BOOL func_ov010_020e2a3c_inline2(UnkStruct_021284e8 *slotObject) {
+    return slotObject->mPower == 3;
 }
 
-static inline BOOL func_ov010_020e2a3c_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
+static inline BOOL func_ov010_020e2a3c_inline(UnkStruct_021284e8 *slotObject) {
+    return slotObject->mUnk_79c != 0 || slotObject->mUnk_7c1 != 0;
 }
 
-static inline BOOL func_ov010_020e3198_inline(UnkStruct_021284e8 *a) {
-    return a->mPower == 4;
+static inline BOOL func_ov010_020e3198_inline(UnkStruct_021284e8 *slotObject) {
+    return slotObject->mPower == 4;
 }
 
-static inline BOOL func_ov010_020e3198_inline2(UnkStruct_021284e8 *a) {
-    return data_0208b350[a->mUnk_11e] != 0;
+static inline BOOL func_ov010_020e3198_inline2(UnkStruct_021284e8 *slotObject) {
+    return data_0208b350[slotObject->mUnk_11e] != 0;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -44,14 +44,14 @@ UnkStruct_0201d9b8 gProjectilePlacements[16];
 UnkStruct_020a4820 gProjectileCollider;
 extern "C" const s16 gProjectileDirectionAngles[2] = {0x4000, -16384};
 extern "C" const s32 gSlotKindVelocityXs[2] = {0x3a00, -14848};
-extern "C" const s32 data_ov010_02121884[2] = {0x1d00, -7424};
+extern "C" const s32 gKindThreeVelocityXs[2] = {0x1d00, -7424};
 extern "C" const s32 gDiagonalVelocityYs[2] = {0xb00, 0x500};
 extern "C" const s32 gDiagonalVelocityXs[2] = {0xb00, 0xe00};
 extern "C" const Unk0216c014 data_ov010_021218b4 = {0, 0x4000, 0x4000};
 extern "C" const Unk0216c014 data_ov010_0212189c = {0, 0, 0};
 extern "C" const Unk0216c014 data_ov010_021218a8 = {0, 0, 0x8000};
 extern "C" const Unk0200ace4 gProjectileBoundsRect = {0, 0, 0x8000, 0x8000};
-extern "C" const Unk020a47a0 gSlotColliderParams = {0, 0, 0x3000, 0x3000, 7, 1, 0x373, 0, 0, func_ov010_020e3198};
+extern "C" const Unk020a47a0 gSlotColliderParams = {0, 0, 0x3000, 0x3000, 7, 1, 0x373, 0, 0, SlotColliderCallback};
 
 ProjectilePool::ProjectilePool() {
     gProjectilePool = this;
@@ -70,9 +70,9 @@ BOOL ProjectilePool::func_ov010_020e4008() {
 
 void ProjectilePool::DrawProjectiles() {
     UnkStruct_020391e8 scale;
-    s16 v1[2];
-    v1[0] = 0;
-    v1[1] = 0;
+    s16 zeroRecord[2];
+    zeroRecord[0] = 0;
+    zeroRecord[1] = 0;
     s32 i = 0;
     Projectile *projectile = mProjectiles;
     for (; i < 16; i++) {
@@ -81,7 +81,7 @@ void ProjectilePool::DrawProjectiles() {
             scale.mUnk_08 = projectile->mScale.y;
             projectile->mEntryTable.func_0200b3f4(projectile->mPos.x, projectile->mPos.y + 0x4000,
                                                   (u8) (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3,
-                                                  &scale, 0, v1, 0);
+                                                  &scale, 0, zeroRecord, 0);
         }
         projectile++;
     }
@@ -159,7 +159,7 @@ BOOL UnkStruct_02039208::AddDiagonalProjectile(u8 direction, UnkStruct_02039208 
     return AddProjectileToPool(2, this, direction, unusedPos);
 }
 
-BOOL UnkStruct_02039208::func_ov010_020e3ce4(u8 direction) {
+BOOL UnkStruct_02039208::AddKindThreeProjectile(u8 direction) {
     if (gProjectileCounts[2] >= 12) {
         return 0;
     }
@@ -177,20 +177,20 @@ Projectile::Projectile() {
 Projectile::~Projectile() {}
 
 void Projectile::UpdateVelocityY() {
-    s32 v1 = mVelocityYLimit;
-    s32 v2 = mVelocity.y;
-    if (v2 < v1) {
-        s32 v3 = v2 - mVelocityYPerCall;
-        if (v3 <= v1) {
-            v1 = v3;
+    s32 clampedVelocity = mVelocityYLimit;
+    s32 velocity = mVelocity.y;
+    if (velocity < clampedVelocity) {
+        s32 velocityMinusPerCall = velocity - mVelocityYPerCall;
+        if (velocityMinusPerCall <= clampedVelocity) {
+            clampedVelocity = velocityMinusPerCall;
         }
-        mVelocity.y = v1;
-    } else if (v2 > v1) {
-        s32 v3 = v2 + mVelocityYPerCall;
-        if (v3 >= v1) {
-            v1 = v3;
+        mVelocity.y = clampedVelocity;
+    } else if (velocity > clampedVelocity) {
+        s32 velocityPlusPerCall = velocity + mVelocityYPerCall;
+        if (velocityPlusPerCall >= clampedVelocity) {
+            clampedVelocity = velocityPlusPerCall;
         }
-        mVelocity.y = v1;
+        mVelocity.y = clampedVelocity;
     }
 }
 
@@ -213,7 +213,7 @@ BOOL Projectile::SetupAtPosition(s8 kind, UnkStruct_02039208 *pos, u8 direction,
     mPrevPos.y = pos->y;
     mPrevPos.z = pos->z;
     mDirection = direction;
-    mUnk_88 = func_0201f000(&mPos);
+    mPosRectId = func_0201f000(&mPos);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -224,7 +224,7 @@ BOOL Projectile::SetupAtPosition(s8 kind, UnkStruct_02039208 *pos, u8 direction,
     if (mKind == 2) {
         SetupDiagonal();
     } else if (mKind == 3) {
-        func_ov010_020e2d4c();
+        SetupKindThree();
     } else {
         SetupSlotKind();
     }
@@ -269,8 +269,8 @@ BOOL Projectile::AdvanceSlotKind() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (func_0200aed8(&mPos, &gProjectileBoundsRect, mUnk_88) != 0 ||
-            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mUnk_88) != 0) {
+        if (func_0200aed8(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
+            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
             return 1;
         }
@@ -299,14 +299,14 @@ BOOL Projectile::AdvanceSlotKind() {
             if ((contactBits & 0x1f40) != 0 &&
                 ((contactBits & 0x400) == 0 || gProjectilePlacements[mPoolIndex].func_0201c1e4(0x200) == 0)) {
                 if (((UnkStruct_020a6c28 *) contact)->func_ov000_020a8140() != 0x3000) {
-                    BOOL v4 = ((UnkStruct_020a6c28 *) contact)->func_ov000_020a805c();
-                    u8 v5 = ((UnkStruct_020a6c28 *) contact)->func_ov000_020a7fd4();
+                    BOOL slopeClass = ((UnkStruct_020a6c28 *) contact)->func_ov000_020a805c();
+                    u8 slopeSide = ((UnkStruct_020a6c28 *) contact)->func_ov000_020a7fd4();
                     if (((UnkStruct_020a6c28 *) contact)->func_ov000_020a7ecc(mDirection) >= 0x2d16) {
                         func_02012398(0x125, &mPos);
                         CreateEmittersAndRemove();
                         return 1;
                     }
-                    func_ov010_020e3428(v4, v5);
+                    SetVelocityFromSlope(slopeClass, slopeSide);
                 }
             } else {
                 func_02012398(0x125, &mPos);
@@ -314,7 +314,7 @@ BOOL Projectile::AdvanceSlotKind() {
                 return 1;
             }
         }
-        if (func_ov010_020e30d8() != 0 ||
+        if (TryContactForSlot() != 0 ||
             (placement->func_0201d940() != 0 && (u16) (placement->func_0201d940()->mUnk_4e & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mUnk_a0 & 1) != 0) {
                 UnkStruct_020a4820 *collider = (UnkStruct_020a4820 *) &gProjectileCollider;
@@ -363,32 +363,32 @@ void Projectile::CreateEmittersAndRemove() {
     RemoveFromPool();
 }
 
-void Projectile::func_ov010_020e3428(s32 a, u8 b) {
-    s32 v1 = 0;
-    if (mDirection == b) {
-        v1 = 1;
+void Projectile::SetVelocityFromSlope(s32 slopeClass, u8 slopeSide) {
+    s32 sideIndex = 0;
+    if (mDirection == slopeSide) {
+        sideIndex = 1;
     }
-    mVelocity.x = data_ov000_020c4ec4[mDirection] * data_ov010_02121908[a][v1];
-    mVelocity.y = data_ov010_02121930[a][v1];
+    mVelocity.x = data_ov000_020c4ec4[mDirection] * gSlopeVelocityXs[slopeClass][sideIndex];
+    mVelocity.y = gSlopeVelocityYs[slopeClass][sideIndex];
     mVelocity.z = 0;
 }
 
-void Projectile::func_ov010_020e33c8(s32 a, u8 b) {
-    s32 v1 = 0;
-    if (mDirection == b) {
-        v1 = 1;
+void Projectile::SetKindThreeVelocityFromSlope(s32 slopeClass, u8 slopeSide) {
+    s32 sideIndex = 0;
+    if (mDirection == slopeSide) {
+        sideIndex = 1;
     }
-    mVelocity.x = data_ov000_020c4ec4[mDirection] * data_ov010_02121958[a][v1];
-    mVelocity.y = data_ov010_02121980[a][v1];
+    mVelocity.x = data_ov000_020c4ec4[mDirection] * gKindThreeSlopeVelocityXs[slopeClass][sideIndex];
+    mVelocity.y = gKindThreeSlopeVelocityYs[slopeClass][sideIndex];
     mVelocity.z = 0;
 }
 
-void func_ov010_020e3198(UnkStruct_020a4820 *self, UnkStruct_020a4820 *b) {
-    if ((u16) (b->mUnk_14.mUnk_14 & 2) == 0) {
+void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
+    if ((u16) (other->mUnk_14.mUnk_14 & 2) == 0) {
         return;
     }
     UnkStruct_020986e0 *selfOwner = (UnkStruct_020986e0 *) self->mUnk_04;
-    UnkStruct_020986e0 *otherOwner = (UnkStruct_020986e0 *) b->mUnk_04;
+    UnkStruct_020986e0 *otherOwner = (UnkStruct_020986e0 *) other->mUnk_04;
     self->mUnk_a6 = self->mUnk_a6 | 2;
     if (otherOwner->mUnk_11c == 2) {
         if ((otherOwner->mUnk_3b4 & 0x20) != 0) {
@@ -429,14 +429,14 @@ void func_ov010_020e3198(UnkStruct_020a4820 *self, UnkStruct_020a4820 *b) {
         if ((slotObject->mUnk_778 & 0x400000) != 0) {
             return;
         }
-        UnkStruct_020391e8 v5;
-        v5.mUnk_04 = data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mUnk_cc.x & 0x80000000) >> 31)] * 0x1600;
-        v5.mUnk_08 = 0;
-        slotObject->func_v30(&v5);
+        UnkStruct_020391e8 horizontalVector;
+        horizontalVector.mUnk_04 = data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mUnk_cc.x & 0x80000000) >> 31)] * 0x1600;
+        horizontalVector.mUnk_08 = 0;
+        slotObject->func_v30(&horizontalVector);
     }
 }
 
-BOOL Projectile::func_ov010_020e30d8() {
+BOOL Projectile::TryContactForSlot() {
     UnkStruct_021284e8 *slotObject = func_02020608(mKind);
     UnkStruct_020a4820 *collider = &gProjectileCollider;
     data_ov000_020ca8b8->mUnk_cc.x = mVelocity.x;
@@ -459,9 +459,9 @@ void Projectile::SetupDiagonal() {
     u8 flipY = (direction & 2) >> 1;
     mRotation.mUnk_06 = gProjectileDirectionAngles[direction & 1];
     s32 offCenter = 0;
-    u32 a;
-    a = mPos.y >> 12;
-    data_ov000_020ca858(mPos.x >> 12, a, &screenPos.mUnk_04, &screenPos.mUnk_08);
+    u32 pixelRow;
+    pixelRow = mPos.y >> 12;
+    data_ov000_020ca858(mPos.x >> 12, pixelRow, &screenPos.mUnk_04, &screenPos.mUnk_08);
     if (screenPos.mUnk_04 <= -0x50 || screenPos.mUnk_04 >= 0x50) {
         offCenter = 1;
     }
@@ -483,8 +483,8 @@ BOOL Projectile::AdvanceDiagonal() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (func_0200aed8(&mPos, &gProjectileBoundsRect, mUnk_88) != 0 ||
-            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mUnk_88) != 0) {
+        if (func_0200aed8(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
+            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
             return 1;
         }
@@ -494,7 +494,7 @@ BOOL Projectile::AdvanceDiagonal() {
             CreateEmittersAndRemove();
             return 1;
         }
-        if (func_ov010_020e2dc4() != 0) {
+        if (IsOverlappingObject() != 0) {
             UnkStruct_020a4820 *collider = &gProjectileCollider;
             UnkStruct_021284e8 *hitObject = func_ov000_020a3d68(collider);
             UnkStruct_021284e8 *hitObjectForSlot = func_ov000_020a3d68(collider);
@@ -515,39 +515,39 @@ BOOL Projectile::AdvanceDiagonal() {
     return 1;
 }
 
-BOOL Projectile::func_ov010_020e2dc4() {
+BOOL Projectile::IsOverlappingObject() {
     gProjectileCollider.func_ov000_020a4714();
     ((UnkStruct_020a4820 *) &gProjectileCollider)
-        ->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_021218d0, 0, 0);
+        ->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gOverlapColliderParams, 0, 0);
     return (u16) (gProjectileCollider.mUnk_a0 & 1) != 0;
 }
 
-void Projectile::func_ov010_020e2d4c() {
+void Projectile::SetupKindThree() {
     mRotation.mUnk_06 = gProjectileDirectionAngles[mDirection];
-    mVelocity.x = data_ov010_02121884[mDirection];
+    mVelocity.x = gKindThreeVelocityXs[mDirection];
     mVelocity.y = -0x1800;
     mVelocity.z = 0;
     mVelocityYPerCall = -0x700;
     mVelocityYLimit = -0x4000;
-    SetCurrentFunc((Unk020e3c0cFn) &Projectile::func_ov010_020e2a3c, 0);
+    SetCurrentFunc((Unk020e3c0cFn) &Projectile::AdvanceKindThree, 0);
 }
 
-extern "C" const Unk020a47a0 data_ov010_021218d0 = {0, 0, 0x3000, 0x3000, 4, 0, 3, 0, 0, NULL};
-extern "C" const s32 data_ov010_02121908[5][2] = {
+extern "C" const Unk020a47a0 gOverlapColliderParams = {0, 0, 0x3000, 0x3000, 4, 0, 3, 0, 0, NULL};
+extern "C" const s32 gSlopeVelocityXs[5][2] = {
     {0x3a00, 0x3a00}, {0x3800, 0x3a00}, {0x3800, 0x3a00}, {0x3300, 0x3a00}, {0x3100, 0x3a00}};
-extern "C" const s32 data_ov010_02121958[5][2] = {
+extern "C" const s32 gKindThreeSlopeVelocityXs[5][2] = {
     {0x2a00, 0x2a00}, {0x2800, 0x2a00}, {0x2800, 0x2a00}, {0x2300, 0x2a00}, {0x2100, 0x2a00}};
-extern "C" const s32 data_ov010_02121980[5][2] = {
+extern "C" const s32 gKindThreeSlopeVelocityYs[5][2] = {
     {0x3000, 0x3000}, {0x4c00, 0x2000}, {0x4c00, 0x2000}, {0x6800, 0x1000}, {0x9400, 0x800}};
-extern "C" const s32 data_ov010_02121930[5][2] = {
+extern "C" const s32 gSlopeVelocityYs[5][2] = {
     {0x4000, 0x4000}, {0x5c00, 0x3000}, {0x5c00, 0x3000}, {0x7800, 0x2000}, {0xa400, 0x1000}};
 
-BOOL Projectile::func_ov010_020e2a3c() {
+BOOL Projectile::AdvanceKindThree() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (func_0200aed8(&mPos, &gProjectileBoundsRect, mUnk_88) != 0 ||
-            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mUnk_88) != 0) {
+        if (func_0200aed8(&mPos, &gProjectileBoundsRect, mPosRectId) != 0 ||
+            func_ov000_0209ae88(&mPos, &gProjectileBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
             return 1;
         }
@@ -573,18 +573,18 @@ BOOL Projectile::func_ov010_020e2a3c() {
             }
             if ((contactBits & 0x1f40) != 0) {
                 if (contact->func_ov000_020a8140() != 0x3000) {
-                    BOOL v3 = contact->func_ov000_020a805c();
-                    u8 v4 = contact->func_ov000_020a7fd4();
+                    BOOL slopeClass = contact->func_ov000_020a805c();
+                    u8 slopeSide = contact->func_ov000_020a7fd4();
                     if (contact->func_ov000_020a7ecc(mDirection) >= 0x2d16) {
                         func_02012398(0x125, &mPos);
                         CreateEmittersAndRemove();
                         return 1;
                     }
-                    func_ov010_020e33c8(v3, v4);
+                    SetKindThreeVelocityFromSlope(slopeClass, slopeSide);
                 }
             }
         }
-        if (func_ov010_020e2dc4() != 0) {
+        if (IsOverlappingObject() != 0) {
             UnkStruct_020a4820 *collider = &gProjectileCollider;
             UnkStruct_021284e8 *hitObject = func_ov000_020a3d68(collider);
             UnkStruct_021284e8 *hitObjectForSlot = func_ov000_020a3d68(collider);

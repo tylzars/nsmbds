@@ -38,24 +38,24 @@ struct Unk02126414 {
     /* 08 */ u32 mUnk_08;
 };
 
-void func_ov010_020e3198(UnkStruct_020a4820 *self, UnkStruct_020a4820 *b);
+void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other);
 
 extern const u8 gHoldFrameCounts[4];
 extern const u8 gQuarterFrameCounts[4];
 extern const s16 gProjectileDirectionAngles[2];
 extern const s32 gDiagonalVelocityYs[2];
-extern const s32 data_ov010_02121884[2];
+extern const s32 gKindThreeVelocityXs[2];
 extern const s32 gDiagonalVelocityXs[2];
 extern const s32 gSlotKindVelocityXs[2];
 extern const Unk0216c014 data_ov010_0212189c;
 extern const Unk0216c014 data_ov010_021218a8;
 extern const Unk0216c014 data_ov010_021218b4;
 extern const Unk0200ace4 gProjectileBoundsRect;
-extern const Unk020a47a0 data_ov010_021218d0;
+extern const Unk020a47a0 gOverlapColliderParams;
 extern const Unk020a47a0 gSlotColliderParams;
-extern const s32 data_ov010_02121908[5][2];
-extern const s32 data_ov010_02121930[5][2];
-extern const s32 data_ov010_02121958[5][2];
-extern const s32 data_ov010_02121980[5][2];
+extern const s32 gSlopeVelocityXs[5][2];
+extern const s32 gSlopeVelocityYs[5][2];
+extern const s32 gKindThreeSlopeVelocityXs[5][2];
+extern const s32 gKindThreeSlopeVelocityYs[5][2];
 extern UnkStruct_020a6c28 gProjectileContacts[16];
 extern UnkStruct_0201d9b8 gProjectilePlacements[16];

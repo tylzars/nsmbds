@@ -13,30 +13,30 @@
 #include "main/code_020204d0.h"
 #include "ov010/code_020cd7e0.h"
 
-static inline s32 func_ov010_020e51c8_inline(s32 v2) {
-    return data_ov000_020cae1c[v2];
+static inline s32 func_ov010_020e51c8_inline(s32 slot) {
+    return data_ov000_020cae1c[slot];
 }
 
-static inline Vec3 *func_ov010_020e5920_inline(UnkStruct_02039208 *p) {
-    return p;
+static inline Vec3 *func_ov010_020e5920_inline(UnkStruct_02039208 *vector) {
+    return vector;
 }
 
-static inline BOOL func_ov010_020e481c_inline(UnkStruct_021284e8 *a) {
-    return a->mPower == 3;
+static inline BOOL func_ov010_020e481c_inline(UnkStruct_021284e8 *slotObject) {
+    return slotObject->mPower == 3;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s16 gThrottledPartsLive;
 TransientPool *gTransientPool;
-extern "C" const s32 data_ov010_021219bc[2] = {0x1800, -0x1800};
+extern "C" const s32 gFallInWorldVelocityXs[2] = {0x1800, -0x1800};
 extern "C" const u8 gSequenceStepCounts[8] = {5, 4, 3, 4, 3, 0, 0, 0};
 extern "C" const u8 gSequenceStepFrameCounts[8] = {3, 3, 6, 3, 6, 0, 0, 0};
-extern "C" const u16 data_ov010_021219c4[4] = {0, 1, 0xe, 1};
+extern "C" const u16 gDrawParamCycle[4] = {0, 1, 0xe, 1};
 extern "C" const s32 gFirstPartVelocityXs[4] = {0x2000, 0x2400, 0x2c00, 0x3000};
-extern "C" const s32 data_ov010_021219dc[4] = {-0x1000, 0x1000, -0x1000, 0x1000};
-extern "C" const s32 data_ov010_021219ec[8] = {0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x60000, 0x70000, 0x80000};
-extern "C" const s32 data_ov010_02121a0c[8] = {-0x4000, 0x4000, -0x4000, 0x4000, 0x4000, 0x4000, -0x4000, -0x4000};
+extern "C" const s32 gScatterPartVelocityXs[4] = {-0x1000, 0x1000, -0x1000, 0x1000};
+extern "C" const s32 gCountPositionXs[8] = {0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x60000, 0x70000, 0x80000};
+extern "C" const s32 gScatterPartOffsets[8] = {-0x4000, 0x4000, -0x4000, 0x4000, 0x4000, 0x4000, -0x4000, -0x4000};
 extern "C" const u8 gSequenceFrameIndices[40] = {0,    1,    2,    3,    4,    0xff, 0xff, 0xff, 5,    6,
                                                  7,    8,    0xff, 0xff, 0xff, 0xff, 9,    10,   0xb,  0xff,
                                                  0xff, 0xff, 0xff, 0xff, 0xc,  0xd,  0xe,  0xf,  0xff, 0xff,
@@ -45,26 +45,26 @@ extern "C" const s32 gFirstPartVelocityYRows[4][4] = {{0x2d00, 0x3f00, 0x3c00, 0
                                                       {0x3c00, 0x3800, 0x3b00, 0x2900},
                                                       {0x3f00, 0x4500, 0x3c00, 0x3600},
                                                       {0x4200, 0x3900, 0x3e00, 0x3800}};
-extern "C" const s32 data_ov010_02121a94[40] = {-0x4000, 0,      0x6000,  0x1000, -0x6000, 0x1000, -0x1000, 0x2800,
-                                                -0x1000, 0x1000, 0x4000,  0,      0x5000,  0x3000, -0x5000, 0x3000,
-                                                0x1000,  0x2800, 0x1000,  0x1000, -0x4000, 0x6c00, 0x6000,  0x3000,
-                                                -0x6000, 0x3000, -0x1800, 0x3000, -0x1800, 0x1800, 0x4000,  0x6c00,
-                                                0x5000,  0x1000, -0x5000, 0x1000, 0x1800,  0x3000, 0x1800,  0x1800};
-extern "C" const s32 data_ov010_02121b34[40] = {0,       0,      0x6000,  0x1000, -0x6000, 0x1000, -0x1000, 0x2800,
-                                                -0x1000, 0x1000, -0x4000, 0x3600, 0x5000,  0x3000, -0x5000, 0x3000,
-                                                0x1000,  0x2800, 0x1000,  0x1000, 0x4000,  0x3c00, 0x6000,  0x3000,
-                                                -0x6000, 0x3000, -0x1800, 0x3000, -0x1800, 0x1800, 0,       0x6c00,
-                                                0x5000,  0x1000, -0x5000, 0x1000, 0x1800,  0x3000, 0x1800,  0x1800};
-extern "C" const s32 data_ov010_02121bd4[40] = {-0x4000, 0,      0x2800,  0x800,  -0x2800, 0x800,  -0x1000, 0x2800,
-                                                -0x1000, 0x1000, 0x4000,  0,      0x3000,  0x1800, -0x3000, 0x1800,
-                                                0x1000,  0x2800, 0x1000,  0x1000, -0x4000, 0x6c00, 0x3000,  0x1800,
-                                                -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800, 0x4000,  0x6c00,
-                                                0x2800,  0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
-extern "C" const s32 data_ov010_02121c74[40] = {0,       0,      0x2800,  0x800,  -0x2800, 0x800,  -0x1000, 0x2800,
-                                                -0x1000, 0x1000, -0x4000, 0x3600, 0x3000,  0x1800, -0x3000, 0x1800,
-                                                0x1000,  0x2800, 0x1000,  0x1000, 0x4000,  0x3c00, 0x3000,  0x1800,
-                                                -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800, 0,       0x6c00,
-                                                0x2800,  0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
+extern "C" const s32 gThrottledPartRowsPowerThreeFirst[40] = {
+    -0x4000, 0,      0x6000, 0x1000, -0x6000, 0x1000, -0x1000, 0x2800, -0x1000, 0x1000,
+    0x4000,  0,      0x5000, 0x3000, -0x5000, 0x3000, 0x1000,  0x2800, 0x1000,  0x1000,
+    -0x4000, 0x6c00, 0x6000, 0x3000, -0x6000, 0x3000, -0x1800, 0x3000, -0x1800, 0x1800,
+    0x4000,  0x6c00, 0x5000, 0x1000, -0x5000, 0x1000, 0x1800,  0x3000, 0x1800,  0x1800};
+extern "C" const s32 gThrottledPartRowsPowerThreeSecond[40] = {
+    0,       0,      0x6000, 0x1000, -0x6000, 0x1000, -0x1000, 0x2800, -0x1000, 0x1000,
+    -0x4000, 0x3600, 0x5000, 0x3000, -0x5000, 0x3000, 0x1000,  0x2800, 0x1000,  0x1000,
+    0x4000,  0x3c00, 0x6000, 0x3000, -0x6000, 0x3000, -0x1800, 0x3000, -0x1800, 0x1800,
+    0,       0x6c00, 0x5000, 0x1000, -0x5000, 0x1000, 0x1800,  0x3000, 0x1800,  0x1800};
+extern "C" const s32 gThrottledPartRowsPlainFirst[40] = {
+    -0x4000, 0,      0x2800, 0x800,  -0x2800, 0x800,  -0x1000, 0x2800, -0x1000, 0x1000,
+    0x4000,  0,      0x3000, 0x1800, -0x3000, 0x1800, 0x1000,  0x2800, 0x1000,  0x1000,
+    -0x4000, 0x6c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
+    0x4000,  0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
+extern "C" const s32 gThrottledPartRowsPlainSecond[40] = {
+    0,       0,      0x2800, 0x800,  -0x2800, 0x800,  -0x1000, 0x2800, -0x1000, 0x1000,
+    -0x4000, 0x3600, 0x3000, 0x1800, -0x3000, 0x1800, 0x1000,  0x2800, 0x1000,  0x1000,
+    0x4000,  0x3c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
+    0,       0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
 
 TransientPool::TransientPool() {
     gTransientPool = this;
@@ -164,8 +164,8 @@ void RemoveTransientFromPool(s32 poolIndex) {
     gTransientPool->RemoveTransient(poolIndex);
 }
 
-extern "C" const s32 *gThrottledPartTables[4] = {data_ov010_02121bd4, data_ov010_02121c74, data_ov010_02121a94,
-                                                 data_ov010_02121b34};
+extern "C" const s32 *gThrottledPartTables[4] = {gThrottledPartRowsPlainFirst, gThrottledPartRowsPlainSecond,
+                                                 gThrottledPartRowsPowerThreeFirst, gThrottledPartRowsPowerThreeSecond};
 
 TransientPart::TransientPart() {}
 
@@ -173,9 +173,9 @@ Transient::Transient() {
     mPoolIndex = 0;
     mPresent = 0;
     mKind = 0;
-    Unk020e6334Fn v1 = 0;
-    mDrawFunc = v1;
-    mCurrentFunc = v1;
+    Unk020e6334Fn noFunc = 0;
+    mDrawFunc = noFunc;
+    mCurrentFunc = noFunc;
 }
 
 Transient::~Transient() {}
@@ -199,16 +199,16 @@ BOOL Transient::SetupAtPosition(s32 kind, UnkStruct_02039208 *pos, u32 c, s16 di
         {&Transient::SetupFrameSequence, &Transient::DrawSequenceFrame, &Transient::AdvanceFrameSequence},
         {&Transient::SetupFrameSequence, &Transient::DrawSequenceFrame, &Transient::AdvanceFrameSequence},
         {&Transient::SetupFrameSequence, &Transient::DrawSequenceFrame, &Transient::AdvanceFrameSequence},
-        {&Transient::NopHandler, &Transient::DrawFixedFrame, &Transient::func_ov010_020e5338},
-        {&Transient::NopHandler, &Transient::DrawFixedFrame, &Transient::func_ov010_020e50b4},
-        {&Transient::NopHandler, &Transient::DrawFixedFrame, &Transient::func_ov010_020e4fac},
+        {&Transient::NopHandler, &Transient::DrawFixedFrame, &Transient::AdvanceRiseThenToCountPosition},
+        {&Transient::NopHandler, &Transient::DrawFixedFrame, &Transient::AdvanceFallOnScreen},
+        {&Transient::NopHandler, &Transient::DrawFixedFrame, &Transient::AdvanceFallInWorld},
         {&Transient::SetupEntryTable, &Transient::DrawEntryTable, &Transient::AdvanceEntryTableThenRemove},
-        {&Transient::func_ov010_020e4eb8, &Transient::func_ov010_020e4e68, &Transient::AdvanceFramesThenRemove},
-        {&Transient::func_ov010_020e4dcc, &Transient::func_ov010_020e4d7c, &Transient::AdvanceFramesThenRemove},
+        {&Transient::SetupSixFrames, &Transient::DrawSixFrames, &Transient::AdvanceFramesThenRemove},
+        {&Transient::SetupFiveFrames, &Transient::DrawFiveFrames, &Transient::AdvanceFramesThenRemove},
         {&Transient::SetupFirstParts, &Transient::DrawFirstParts, &Transient::AdvanceFirstParts},
         {&Transient::SetupThrottledParts, &Transient::DrawThrottledParts, &Transient::AdvanceThrottledParts},
-        {&Transient::func_ov010_020e4378, &Transient::func_ov010_020e4280, &Transient::func_ov010_020e415c},
-        {&Transient::func_ov010_020e57c0, &Transient::DrawByInitValue, &Transient::func_ov010_020e555c}};
+        {&Transient::SetupScatteredParts, &Transient::DrawScatteredParts, &Transient::AdvanceScatteredParts},
+        {&Transient::func_ov010_020e57c0, &Transient::DrawByInitValue, &Transient::AdvanceRiseAndPulse}};
     mPresent = 1;
     mKind = kind;
     mPos.x = pos->x;
@@ -289,7 +289,7 @@ void Transient::AdvanceUntilTimerOrChange() {
     }
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_ae = 0x28;
+        mCounter = 0x28;
         return;
     }
     if (mCurrentFuncStep == -1) {
@@ -309,8 +309,8 @@ void Transient::AdvanceUntilTimerOrChange() {
     if (mPos.y > verticalLimit) {
         mPos.y = verticalLimit;
     }
-    if (mUnk_ae != 0) {
-        mUnk_ae = mUnk_ae - 1;
+    if (mCounter != 0) {
+        mCounter = mCounter - 1;
     } else {
         RemoveTransientFromPool(mPoolIndex);
     }
@@ -322,10 +322,10 @@ void Transient::DrawByInitValue() {
     UnkStruct_020391e8 scale;
     scale.mUnk_04 = mScale.x;
     scale.mUnk_08 = mScale.y;
-    func_0200d578(data_ov011_0212ee74[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mUnk_94, 3, &scale, 0, 0, 0);
+    func_0200d578(data_ov011_0212ee74[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3, &scale, 0, 0, 0);
 }
 
-void Transient::func_ov010_020e555c() {
+void Transient::AdvanceRiseAndPulse() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.y = 0x3000;
@@ -338,7 +338,7 @@ void Transient::func_ov010_020e555c() {
         mUnk_a4 = 0;
         mUnk_a6 = 0;
         mUnk_90 = 5;
-        mUnk_94 = 0;
+        mDrawParam = 0;
         return;
     }
     if (mCurrentFuncStep == -1) {
@@ -348,14 +348,14 @@ void Transient::func_ov010_020e555c() {
         UpdateVelocityY();
         UpdatePos();
         if (mVelocity.y <= -0x1800) {
-            mUnk_ae = 8;
+            mCounter = 8;
             mUnk_a0 = 1;
         }
     } else if (mUnk_a0 == 1) {
-        if (mUnk_ae != 0) {
-            mUnk_ae = mUnk_ae - 1;
+        if (mCounter != 0) {
+            mCounter = mCounter - 1;
         }
-        if (mUnk_ae == 0) {
+        if (mCounter == 0) {
             if (mInitValue == 7) {
                 mUnk_a0 = 2;
             } else {
@@ -395,7 +395,7 @@ void Transient::func_ov010_020e555c() {
     if (mUnk_a6 >= 4) {
         mUnk_a6 = 0;
     }
-    mUnk_94 = data_ov010_021219c4[mUnk_a6];
+    mDrawParam = gDrawParamCycle[mUnk_a6];
 }
 
 void Transient::SetupFrameSequence() {
@@ -412,11 +412,11 @@ void Transient::DrawSequenceFrame() {
 void Transient::AdvanceFrameSequence() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_ae = 0;
+        mCounter = 0;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_ae = mUnk_ae + 1;
-        if (mUnk_ae >= gSequenceStepFrameCounts[mUnk_a4]) {
-            mUnk_ae = 0;
+        mCounter = mCounter + 1;
+        if (mCounter >= gSequenceStepFrameCounts[mUnk_a4]) {
+            mCounter = 0;
             mUnk_a0 = mUnk_a0 + 1;
             if (mUnk_a0 >= gSequenceStepCounts[mUnk_a4]) {
                 RemoveTransientFromPool(mPoolIndex);
@@ -433,70 +433,71 @@ void Transient::DrawFixedFrame() {
     func_0200d578(&data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
 }
 
-void Transient::func_ov010_020e5338() {
+void Transient::AdvanceRiseThenToCountPosition() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.y = 0x2800;
-        mUnk_ae = 0x28;
+        mCounter = 0x28;
         mUnk_a0 = 0;
     } else if (mCurrentFuncStep != -1) {
         mVelocity.y = mVelocity.y - 0x100;
         if (mVelocity.y < 0) {
             mVelocity.y = 0;
         }
-        if (mUnk_ae == 0) {
+        if (mCounter == 0) {
             SetCurrentFunc(data_ov010_021267cc);
         } else {
-            mUnk_ae = mUnk_ae - 1;
+            mCounter = mCounter - 1;
             UpdatePos();
             mUnk_a0 = mUnk_a0 + 1;
         }
     }
 }
 
-void Transient::func_ov010_020e51c8() {
-    s32 c;
+void Transient::AdvanceToCountPosition() {
+    s32 relativeVertical;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        s32 v1 = func_020202e0(mSlotIndex) + 1;
-        if (v1 >= 8) {
-            v1 = 8;
+        s32 newCount = func_020202e0(mSlotIndex) + 1;
+        if (newCount >= 8) {
+            newCount = 8;
         }
-        func_020202f0(mSlotIndex, v1);
+        func_020202f0(mSlotIndex, newCount);
     } else if (mCurrentFuncStep != -1) {
-        s32 v1 = func_020202e0(mSlotIndex);
-        UnkStruct_02039208 a;
-        UnkStruct_02039208 b;
-        s32 v2 = data_02085a7c;
-        s32 v4 = func_ov010_020e51c8_inline(v2);
-        s32 v3 = data_ov000_020cad94[v2];
-        s32 v5 = -v3;
-        b.x = data_ov010_021219ec[v1 - 1];
-        b.y = 0x20000;
-        b.z = 0;
-        c = v5 - mPos.y;
-        a.x = mPos.x - v4;
-        a.y = c;
-        a.z = 0;
-        if (func_02043e30((UnkStruct_02039208 *) (&a), (UnkStruct_02039208 *) (&b), 0x8000) == 1) {
-            if (func_020202c0(mSlotIndex) < v1) {
-                func_020202d0(mSlotIndex, v1);
+        s32 count = func_020202e0(mSlotIndex);
+        UnkStruct_02039208 relativePosition;
+        UnkStruct_02039208 destination;
+        s32 currentSlot = data_02085a7c;
+        s32 viewLeft = func_ov010_020e51c8_inline(currentSlot);
+        s32 viewVerticalOffset = data_ov000_020cad94[currentSlot];
+        s32 viewTop = -viewVerticalOffset;
+        destination.x = gCountPositionXs[count - 1];
+        destination.y = 0x20000;
+        destination.z = 0;
+        relativeVertical = viewTop - mPos.y;
+        relativePosition.x = mPos.x - viewLeft;
+        relativePosition.y = relativeVertical;
+        relativePosition.z = 0;
+        if (func_02043e30((UnkStruct_02039208 *) (&relativePosition), (UnkStruct_02039208 *) (&destination), 0x8000) ==
+            1) {
+            if (func_020202c0(mSlotIndex) < count) {
+                func_020202d0(mSlotIndex, count);
             }
             func_02012398(0x17b, &mPos);
             RemoveTransientFromPool(mPoolIndex);
             return;
         }
-        mPos.x = a.x + v4;
-        mPos.y = v5 - a.y;
+        mPos.x = relativePosition.x + viewLeft;
+        mPos.y = viewTop - relativePosition.y;
         mUnk_a0 = mUnk_a0 + 1;
     }
 }
 
-void Transient::func_ov010_020e50b4() {
-    s32 v3 = data_02085a7c;
-    s32 v1;
-    s32 v2 = data_ov000_020cae1c[v3];
-    v1 = -data_ov000_020cad94[v3];
+void Transient::AdvanceFallOnScreen() {
+    s32 currentSlot = data_02085a7c;
+    s32 viewTop;
+    s32 viewLeft = data_ov000_020cae1c[currentSlot];
+    viewTop = -data_ov000_020cad94[currentSlot];
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_a0 = 0;
@@ -507,31 +508,32 @@ void Transient::func_ov010_020e50b4() {
         mVelocityLimit.y = -0x8000;
         mVelocityLimit.z = 0;
         mVelocityYPerCall = 0x300;
-        mUnk_80 = mPos.x;
-        mUnk_84 = mPos.y;
-        mPos.x = v2 + mUnk_80;
-        mPos.y = v1 - mUnk_84;
+        mScreenPosX = mPos.x;
+        mScreenPosY = mPos.y;
+        mPos.x = viewLeft + mScreenPosX;
+        mPos.y = viewTop - mScreenPosY;
     } else if (mCurrentFuncStep != -1) {
         UpdateVelocityY();
-        mUnk_80 = mUnk_80 + mVelocity.x;
-        mUnk_84 = mUnk_84 + mVelocity.y;
+        mScreenPosX = mScreenPosX + mVelocity.x;
+        mScreenPosY = mScreenPosY + mVelocity.y;
         mUnk_a0 = mUnk_a0 + 1;
-        mPos.x = v2 + mUnk_80;
-        mPos.y = v1 - mUnk_84;
-        if (mUnk_84 >= 0xe0000) {
+        mPos.x = viewLeft + mScreenPosX;
+        mPos.y = viewTop - mScreenPosY;
+        if (mScreenPosY >= 0xe0000) {
             RemoveTransientFromPool(mPoolIndex);
         }
     }
 }
 
-void Transient::func_ov010_020e4fac() {
-    s32 v1;
-    s32 v2;
+void Transient::AdvanceFallInWorld() {
+    s32 unusedHorizontal;
+    s32 unusedVertical;
     if (mCurrentFuncStep == 0) {
-        UnkStruct_021284e8 *v3 = data_ov000_020ca858(mPos.x >> 12, mPos.y >> 12, &v1, &v2);
+        UnkStruct_021284e8 *nearestObject =
+            data_ov000_020ca858(mPos.x >> 12, mPos.y >> 12, &unusedHorizontal, &unusedVertical);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_a0 = 0;
-        mVelocity.x = data_ov010_021219bc[v3->mUnk_2bd ^ 1];
+        mVelocity.x = gFallInWorldVelocityXs[nearestObject->mUnk_2bd ^ 1];
         mVelocity.y = 0;
         mVelocity.z = 0;
         mVelocityLimit.x = 0x4000;
@@ -542,8 +544,8 @@ void Transient::func_ov010_020e4fac() {
         UpdateVelocityY();
         UpdatePos();
         mUnk_a0 = mUnk_a0 + 1;
-        s32 v4 = data_ov000_020cad94[data_02085a7c];
-        if (-(v4 + mPos.y) >= 0xe0000) {
+        s32 viewVerticalOffset = data_ov000_020cad94[data_02085a7c];
+        if (-(viewVerticalOffset + mPos.y) >= 0xe0000) {
             RemoveTransientFromPool(mPoolIndex);
         }
     }
@@ -554,13 +556,13 @@ void Transient::SetupEntryTable() {
 }
 
 void Transient::DrawEntryTable() {
-    s16 v1[2];
+    s16 zeroRecord[2];
     UnkStruct_020391e8 scale;
-    v1[0] = 0;
-    v1[1] = 0;
+    zeroRecord[0] = 0;
+    zeroRecord[1] = 0;
     scale.mUnk_04 = 0x1000;
     scale.mUnk_08 = 0x1000;
-    mEntryTable.func_0200b3f4(mPos.x, mPos.y + 0x4000, mInitValue, 0, 3, &scale, 0, v1, 0);
+    mEntryTable.func_0200b3f4(mPos.x, mPos.y + 0x4000, mInitValue, 0, 3, &scale, 0, zeroRecord, 0);
 }
 
 void Transient::AdvanceEntryTableThenRemove() {
@@ -569,13 +571,13 @@ void Transient::AdvanceEntryTableThenRemove() {
     }
 }
 
-void Transient::func_ov010_020e4eb8() {
+void Transient::SetupSixFrames() {
     mUnk_a0 = 0;
     mUnk_a2 = 5;
-    mUnk_ae = 2;
+    mCounter = 2;
 }
 
-void Transient::func_ov010_020e4e68() {
+void Transient::DrawSixFrames() {
     func_0200d578(data_ov011_0212ee5c[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
 }
 
@@ -583,12 +585,12 @@ void Transient::AdvanceFramesThenRemove() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_a0 = 0;
-        mUnk_ae = 2;
+        mCounter = 2;
     } else if (mCurrentFuncStep != -1) {
-        if (func_020433c8(&mUnk_ae) == 0) {
+        if (func_020433c8(&mCounter) == 0) {
             mUnk_a0 = mUnk_a0 + 1;
             if (mUnk_a0 <= mUnk_a2) {
-                mUnk_ae = 2;
+                mCounter = 2;
             } else {
                 mUnk_a0 = mUnk_a2;
                 RemoveTransientFromPool(mPoolIndex);
@@ -597,13 +599,13 @@ void Transient::AdvanceFramesThenRemove() {
     }
 }
 
-void Transient::func_ov010_020e4dcc() {
+void Transient::SetupFiveFrames() {
     mUnk_a0 = 0;
     mUnk_a2 = 4;
-    mUnk_ae = 2;
+    mCounter = 2;
 }
 
-void Transient::func_ov010_020e4d7c() {
+void Transient::DrawFiveFrames() {
     func_0200d578(data_ov011_0212ed70[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
 }
 
@@ -638,7 +640,7 @@ void Transient::SetupFirstParts() {
         mFirstParts[i].mVelocity.x = horizontalVelocity;
         mFirstParts[i].mVelocity.y = verticalVelocity;
         mFirstParts[i].mVelocity.z = 0;
-        mFirstParts[i].mUnk_00 = (func_0200e6f4() & 0x7fff) * 3 >> 15;
+        mFirstParts[i].mDrawBits = (func_0200e6f4() & 0x7fff) * 3 >> 15;
         mFirstParts[i].mDrawFrameIndex = (func_0200e6f4() & 0x7fff) * 3 >> 15 & 1;
     }
 
@@ -647,7 +649,7 @@ void Transient::SetupFirstParts() {
     mVelocityLimit.z = 0;
     mUnk_a0 = 0;
     mVelocityYPerCall = -0x400;
-    mUnk_ae = 0x3c;
+    mCounter = 0x3c;
 }
 
 void Transient::DrawFirstParts() {
@@ -672,8 +674,8 @@ void Transient::AdvanceFirstParts() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_ae = mUnk_ae - 1;
-        if (mUnk_ae == 0) {
+        mCounter = mCounter - 1;
+        if (mCounter == 0) {
             RemoveTransientFromPool(mPoolIndex);
         }
         mUnk_a0 = mUnk_a0 + 1;
@@ -709,13 +711,13 @@ void Transient::SetupThrottledParts() {
     mVelocityLimit.z = 0;
     s8 slot = mSlotIndex & 3;
     if (gThrottledPartsLive >= 16) {
-        mUnk_ae = 0x40;
+        mCounter = 0x40;
         mUnk_90 = 2;
     } else if (gThrottledPartsLive >= 12) {
-        mUnk_ae = 0x60;
+        mCounter = 0x60;
         mUnk_90 = 3;
     } else {
-        mUnk_ae = 0x80;
+        mCounter = 0x80;
         mUnk_90 = 4;
     }
     if (slot != 3) {
@@ -770,11 +772,11 @@ void Transient::DrawThrottledParts() {
         variant = 0;
     }
     UnkStruct_02039208 partPos;
-    UnkStruct_020391f8 b(mUnk_6c);
+    UnkStruct_020391f8 rotation(mRotation);
     TransientPart *part = mSecondParts;
     for (i = 0; i < mUnk_90; i++) {
         partPos = part->mPos;
-        func_ov000_020a04c0(&partPos, &b, 1);
+        func_ov000_020a04c0(&partPos, &rotation, 1);
         func_0200d578(data_ov011_0212f23c[(u8) (variant << 2) + part->mDrawFrameIndex], partPos.x, partPos.y, 0, 0, 1,
                       0, 0, 0, 0);
         part++;
@@ -788,8 +790,8 @@ void Transient::AdvanceThrottledParts() {
         mUnk_a2 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_ae = mUnk_ae - 1;
-        if (mUnk_ae == 0) {
+        mCounter = mCounter - 1;
+        if (mCounter == 0) {
             RemoveTransientFromPool(mPoolIndex);
             return;
         }
@@ -811,8 +813,8 @@ void Transient::AdvanceThrottledParts() {
                 scaledVelocity.z = scaledVelocity.z >> 8;
             }
             {
-                UnkStruct_02039208 b(scaledVelocity.x, scaledVelocity.y, scaledVelocity.z);
-                AddOffsetToPos(&b);
+                UnkStruct_02039208 offset(scaledVelocity.x, scaledVelocity.y, scaledVelocity.z);
+                AddOffsetToPos(&offset);
             }
             part->mVelocity.x = mVelocity.x;
             part->mVelocity.y = mVelocity.y;
@@ -840,7 +842,7 @@ void RemoveLiveThrottledParts(void) {
     }
 }
 
-void Transient::func_ov010_020e4378() {
+void Transient::SetupScatteredParts() {
     s32 i = 0;
     u8 variant = mInitValue & 1;
     mVelocityYPerCall = -0x300;
@@ -852,55 +854,55 @@ void Transient::func_ov010_020e4378() {
         part->mPos.x = mPos.x;
         part->mPos.y = mPos.y;
         part->mPos.z = mPos.z;
-        part->mPos.x = part->mPos.x + (data_ov010_02121a0c[i] << variant);
-        part->mPos.y = part->mPos.y + (data_ov010_02121a0c[i + 4] << variant);
+        part->mPos.x = part->mPos.x + (gScatterPartOffsets[i] << variant);
+        part->mPos.y = part->mPos.y + (gScatterPartOffsets[i + 4] << variant);
         if (variant != 0) {
-            u32 v3 = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
-            part->mPos.x = part->mPos.x + (v3 << 12);
-            u32 v4 = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
-            part->mPos.y = part->mPos.y + (v4 << 12);
+            u32 extraPixelsHorizontal = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            part->mPos.x = part->mPos.x + (extraPixelsHorizontal << 12);
+            u32 extraPixelsVertical = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            part->mPos.y = part->mPos.y + (extraPixelsVertical << 12);
         }
-        part->mVelocity.x = data_ov010_021219dc[i];
+        part->mVelocity.x = gScatterPartVelocityXs[i];
         if ((((func_0200e6f4() & 0x7fff) << 1) >> 15) != 0) {
-            u32 v5 = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
-            part->mVelocity.x = part->mVelocity.x + v5 * 0x300;
+            u32 addedMultiple = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            part->mVelocity.x = part->mVelocity.x + addedMultiple * 0x300;
         } else {
-            u32 v5 = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
-            part->mVelocity.x = part->mVelocity.x - v5 * 0x300;
+            u32 subtractedMultiple = ((func_0200e6f4() & 0x7fff) * 5) >> 15;
+            part->mVelocity.x = part->mVelocity.x - subtractedMultiple * 0x300;
         }
         part->mVelocity.y = ((((func_0200e6f4() & 0x7fff) * 5) >> 15) << 10) + 0x1000;
         part->mDrawFrameIndex = ((func_0200e6f4() & 0x7fff) << 2) >> 15;
-        part->mUnk_00 = i & 1;
+        part->mDrawBits = i & 1;
         part++;
     }
 }
 
-void Transient::func_ov010_020e4280() {
+void Transient::DrawScatteredParts() {
     UnkStruct_02039208 partPos;
     s32 i = 0;
     TransientPart *part = mSecondParts;
-    UnkStruct_020391f8 b = mUnk_6c;
+    UnkStruct_020391f8 rotation = mRotation;
     u8 variant = mInitValue & 1;
     for (; i < 4; i++) {
         partPos.x = part->mPos.x;
         partPos.y = part->mPos.y;
         partPos.z = part->mPos.z;
-        func_ov000_020a04c0(&partPos, &b, 1);
+        func_ov000_020a04c0(&partPos, &rotation, 1);
         func_0200d578(data_ov054_0216fa18[variant ^ 1][0][part->mDrawFrameIndex][0], partPos.x, partPos.y,
-                      part->mUnk_00, 0, 0, 0, 0, 0, 0);
+                      part->mDrawBits, 0, 0, 0, 0, 0, 0);
         part++;
     }
 }
 
-void Transient::func_ov010_020e415c() {
+void Transient::AdvanceScatteredParts() {
     s32 i;
     TransientPart *part = mSecondParts;
     if (mCurrentFuncStep == 0) {
-        mUnk_ae = 0x80;
+        mCounter = 0x80;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_ae = mUnk_ae - 1;
-        if (mUnk_ae == 0) {
+        mCounter = mCounter - 1;
+        if (mCounter == 0) {
             RemoveTransientFromPool(mPoolIndex);
             return;
         }
@@ -919,7 +921,7 @@ void Transient::func_ov010_020e415c() {
             part->mPos.x = mPos.x;
             part->mPos.y = mPos.y;
             part->mPos.z = mPos.z;
-            if ((mUnk_ae & 3) == 0) {
+            if ((mCounter & 3) == 0) {
                 part->mDrawFrameIndex = part->mDrawFrameIndex + 1;
                 if (part->mDrawFrameIndex == 4) {
                     part->mDrawFrameIndex = 0;
