@@ -650,10 +650,10 @@ public:
     s32 SetSpeedWithDirection(s32 a);
     void SetPos(UnkStruct_020030d8 *a);
     void AdvanceTileCenterOrbit();
-    void func_ov010_020ea41c();
-    void func_ov010_020ea5e8();
-    void func_ov010_020ea7b4();
-    void func_ov010_020ea964();
+    void AdvanceSteepLowerLeft();
+    void AdvanceSteepLowerRight();
+    void AdvanceSteepRiseLeft();
+    void AdvanceSteepRiseRight();
     void AdvanceShallowLowerBottom();
     void AdvanceShallowLowerTop();
     void AdvanceShallowRiseTop();
@@ -698,10 +698,10 @@ public:
     void StartSmallOrbitBottomLeft();
     void StartSmallOrbitBottomRight();
     void StartTileCenterOrbit();
-    void func_ov010_020f0e10();
-    void func_ov010_020f0e74();
-    void func_ov010_020f0ed8();
-    void func_ov010_020f0f24();
+    void StartSteepLowerLeft();
+    void StartSteepLowerRight();
+    void StartSteepRiseLeft();
+    void StartSteepRiseRight();
     void StartShallowLowerBottom();
     void StartShallowLowerTop();
     void StartShallowRiseTop();
@@ -838,7 +838,7 @@ public:
     s32 SetSecondCurrentFunc(Unk02126d18FnA a, s32 b);
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
-    /* 428 */ UnkStruct_020030e8 mUnk_428;
+    /* 428 */ UnkStruct_020030e8 mLine;
     /* 498 */ UnkStruct_02039208 mDrawOffset;
     /* 4a8 */ Unk02126d18FnA mCurrentFunc;
     /* 4b0 */ Unk02126d18Fn mDrawFunc;

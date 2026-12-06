@@ -145,7 +145,7 @@ BOOL TileFollower::func_ov010_020f32d4(UnkStruct_020391e8 *tilePos, UnkStruct_02
         hitPos.mUnk_08 = tilePos->mUnk_08;
         mPos.mUnk_04 = hitPos.mUnk_04;
         mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0f24();
+        StartSteepRiseRight();
     }
     return hit;
 }
@@ -174,7 +174,7 @@ BOOL TileFollower::func_ov010_020f31c0(UnkStruct_020391e8 *tilePos, UnkStruct_02
         hitPos.mUnk_08 = tilePos->mUnk_08;
         mPos.mUnk_04 = hitPos.mUnk_04;
         mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0ed8();
+        StartSteepRiseLeft();
     }
     return hit;
 }
@@ -204,7 +204,7 @@ BOOL TileFollower::func_ov010_020f30a0(UnkStruct_020391e8 *tilePos, UnkStruct_02
         hitPos.mUnk_08 -= 0x10000;
         mPos.mUnk_04 = hitPos.mUnk_04;
         mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0e74();
+        StartSteepLowerRight();
     }
     return hit;
 }
@@ -233,7 +233,7 @@ BOOL TileFollower::func_ov010_020f2f8c(UnkStruct_020391e8 *tilePos, UnkStruct_02
         hitPos.mUnk_08 -= 0x10000;
         mPos.mUnk_04 = hitPos.mUnk_04;
         mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0e10();
+        StartSteepLowerLeft();
     }
     return hit;
 }

@@ -73,28 +73,28 @@ void TileFollower::StartShallowLowerBottom() {
     mHandlerFunc = &TileFollower::AdvanceShallowLowerBottom;
 }
 
-void TileFollower::func_ov010_020f0f24() {
+void TileFollower::StartSteepRiseRight() {
     mPos.mUnk_08 = (mPos.mUnk_08 & -0x10000) + ((mPos.mUnk_04 & 0x7fff) << 1);
     mHandlerKind = 12;
-    mHandlerFunc = &TileFollower::func_ov010_020ea964;
+    mHandlerFunc = &TileFollower::AdvanceSteepRiseRight;
 }
 
-void TileFollower::func_ov010_020f0ed8() {
+void TileFollower::StartSteepRiseLeft() {
     mPos.mUnk_08 = (mPos.mUnk_08 & -0x10000) + ((mPos.mUnk_04 & 0x7fff) << 1);
     mHandlerKind = 13;
-    mHandlerFunc = &TileFollower::func_ov010_020ea7b4;
+    mHandlerFunc = &TileFollower::AdvanceSteepRiseLeft;
 }
 
-void TileFollower::func_ov010_020f0e74() {
+void TileFollower::StartSteepLowerRight() {
     mPos.mUnk_08 = (mPos.mUnk_08 & -0x10000) + 0xffff - ((mPos.mUnk_04 & 0x7fff) << 1);
     mHandlerKind = 14;
-    mHandlerFunc = &TileFollower::func_ov010_020ea5e8;
+    mHandlerFunc = &TileFollower::AdvanceSteepLowerRight;
 }
 
-void TileFollower::func_ov010_020f0e10() {
+void TileFollower::StartSteepLowerLeft() {
     mPos.mUnk_08 = (mPos.mUnk_08 & -0x10000) + 0xffff - ((mPos.mUnk_04 & 0x7fff) << 1);
     mHandlerKind = 15;
-    mHandlerFunc = &TileFollower::func_ov010_020ea41c;
+    mHandlerFunc = &TileFollower::AdvanceSteepLowerLeft;
 }
 
 void TileFollower::StartTileCenterOrbit() {
@@ -246,12 +246,12 @@ void TileFollower::NopHandler() {}
 
 void TileFollower::AdvanceFall() {
     mPos.mUnk_04 += mVelocity.mUnk_04;
-    s32 v1 = mVelocity.mUnk_08 - 0x100;
-    if (v1 < -0x4000) {
-        v1 = -0x4000;
+    s32 fallVelocity = mVelocity.mUnk_08 - 0x100;
+    if (fallVelocity < -0x4000) {
+        fallVelocity = -0x4000;
     }
-    mVelocity.mUnk_08 = v1;
-    mPos.mUnk_08 += v1;
+    mVelocity.mUnk_08 = fallVelocity;
+    mPos.mUnk_08 += fallVelocity;
     StartOnCrossedTile();
 }
 
@@ -275,7 +275,7 @@ BOOL TileFollower::func_ov010_020f04ec() {
         StartShallowRiseBottom();
         return 0;
     } else if (tileValue == 13) {
-        func_ov010_020f0ed8();
+        StartSteepRiseLeft();
         return 0;
     } else if (tileValue == 17) {
         ReverseSpeed();
@@ -313,7 +313,7 @@ BOOL TileFollower::func_ov010_020f0348() {
         StartShallowLowerTop();
         return 0;
     } else if (tileValue == 15) {
-        func_ov010_020f0e10();
+        StartSteepLowerLeft();
         return 0;
     } else if (tileValue == 18) {
         ReverseSpeed();
@@ -380,7 +380,7 @@ void TileFollower::func_ov010_020f00d0() {
             lookupPos.mUnk_04 -= 1;
             mPos.mUnk_04 = lookupPos.mUnk_04;
             ReverseSpeed();
-            func_ov010_020f0e74();
+            StartSteepLowerRight();
         } else if (tileValue == 18) {
             mPos.mUnk_04 = lookupPos.mUnk_04;
             mAngle = 0;
@@ -432,7 +432,7 @@ void TileFollower::func_ov010_020efd10() {
     } else if (tileValue == 9) {
         StartShallowRiseTop();
     } else if (tileValue == 12) {
-        func_ov010_020f0f24();
+        StartSteepRiseRight();
     } else if (tileValue == 17) {
         ReverseSpeed();
         mAngle = 0x4000;
@@ -480,7 +480,7 @@ void TileFollower::func_ov010_020efd10() {
         } else if (tileValue == 14) {
             lookupPos.mUnk_08 -= 0x10000;
             mPos.mUnk_08 = lookupPos.mUnk_08;
-            func_ov010_020f0e74();
+            StartSteepLowerRight();
         } else if (tileValue == 18) {
             lookupPos.mUnk_08 -= 0x10000;
             mPos.mUnk_08 = lookupPos.mUnk_08;
@@ -564,7 +564,7 @@ void TileFollower::func_ov010_020efa74() {
                 lookupPos.mUnk_04 -= 1;
                 mPos.mUnk_04 = lookupPos.mUnk_04;
                 ReverseSpeed();
-                func_ov010_020f0f24();
+                StartSteepRiseRight();
             } else if (tileValue == 17) {
                 mPos.mUnk_04 = lookupPos.mUnk_04;
                 mAngle = 0x4000;

@@ -216,7 +216,7 @@ s32 SegmentChain::func_v0() {
     mUnk_3b4 = 1;
     mUnk_5c.z = 0;
     mAngle = 0x4000;
-    mUnk_414 = 0;
+    mSquashAmount = 0;
     UpdateSegmentsAndOffsets();
     mBounds.func_ov000_020ab81c(this, -0x10000, 0x40000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
     mBounds.func_ov000_020ab3b4();
@@ -241,7 +241,7 @@ s32 SegmentChain::func_v9() {
     } else {
         v1.z = 0;
     }
-    DrawSegmentChainAtPos(mTexParams, &v1, mSegments, (ChainSegment *) &mTargetAngle, mUnk_414);
+    DrawSegmentChainAtPos(mTexParams, &v1, mSegments, (ChainSegment *) &mTargetAngle, mSquashAmount);
     return 1;
 }
 
@@ -279,7 +279,7 @@ void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondP
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void DrawSegmentChain(Unk0212a86c *texParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 d) {
+void DrawSegmentChain(Unk0212a86c *texParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount) {
     Unk020f73d8A v1;
     Unk020f73d8A v2;
     Unk020f73d8A v3;
@@ -358,7 +358,7 @@ void DrawSegmentChain(Unk0212a86c *texParams, ChainSegment *segment, ChainSegmen
         v18 = segment->mLength;
         segment++;
     } while (segment < segmentsEnd);
-    s32 v21 = v18 - d;
+    s32 v21 = v18 - squashAmount;
     u16 v22 = 0x6000;
     s32 v23 = 0;
     s16 v24 = data_02080304[(v19 >> 4) << 1];
@@ -387,7 +387,7 @@ void DrawSegmentChain(Unk0212a86c *texParams, ChainSegment *segment, ChainSegmen
             Unk020f73d8C v38(func_ov010_020f73d8_inline9(v30).mUnk_00, func_ov010_020f73d8_inline9(v30).mUnk_04);
             func_ov010_020f73d8_inline3(&v7, v38);
         }
-        s32 v35 = func_ov010_020f73d8_inline1(d, v31) + 0x10000;
+        s32 v35 = func_ov010_020f73d8_inline1(squashAmount, v31) + 0x10000;
         {
             Unk020f73d8C v38;
             v38.mUnk_04 = v26;
@@ -449,7 +449,7 @@ void DrawSegmentChain(Unk0212a86c *texParams, ChainSegment *segment, ChainSegmen
 }
 
 void DrawSegmentChainAtPos(Unk0212a86c *texParams, UnkStruct_02039208 *pos, ChainSegment *segments,
-                           ChainSegment *segmentsEnd, s32 e) {
+                           ChainSegment *segmentsEnd, s32 squashAmount) {
     s32 depthPos = pos->z;
     s32 verticalPos = pos->y;
     s32 horizontalPos = pos->x;
@@ -465,7 +465,7 @@ void DrawSegmentChainAtPos(Unk0212a86c *texParams, UnkStruct_02039208 *pos, Chai
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;
-    DrawSegmentChain(texParams, segments, segmentsEnd, e);
+    DrawSegmentChain(texParams, segments, segmentsEnd, squashAmount);
 }
 
 void PartQuadBar::SetupPartTexParams(u32 setIndex, u32 singleBit, u32 horizontalBit, u32 firstPartKind,

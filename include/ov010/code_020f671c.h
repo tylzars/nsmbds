@@ -24,4 +24,4 @@ extern u8 data_ov010_021225ec[][2][2];
 
 void LoadPartQuadBarFiles(void);
 void DrawSegmentChainAtPos(Unk0212a86c *texParams, UnkStruct_02039208 *pos, ChainSegment *segments,
-                           ChainSegment *segmentsEnd, s32 e);
+                           ChainSegment *segmentsEnd, s32 squashAmount);

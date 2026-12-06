@@ -20,7 +20,7 @@ void TileFollower::func_ov010_020ef6d8() {
     } else if (tileValue == 11) {
         StartShallowLowerBottom();
     } else if (tileValue == 14) {
-        func_ov010_020f0e74();
+        StartSteepLowerRight();
     } else if (tileValue == 18) {
         ReverseSpeed();
         mAngle = 0;
@@ -72,7 +72,7 @@ void TileFollower::func_ov010_020ef6d8() {
             } else if (tileValue == 12) {
                 lookupPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_08 = lookupPos.mUnk_08;
-                func_ov010_020f0f24();
+                StartSteepRiseRight();
             } else if (tileValue == 17) {
                 lookupPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_08 = lookupPos.mUnk_08;

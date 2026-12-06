@@ -48,7 +48,7 @@ void RiderPlatform::UpdateRiders() {
     u8 *p = mRiderFlags;
     p[0] = 0;
     p[1] = 0;
-    Unk0201b0e8B *entry = mUnk_428.mUnk_10;
+    Unk0201b0e8B *entry = mLine.mUnk_10;
     if (entry != 0) {
         do {
             UnkStruct_020986e0 *carried = ((UnkStruct_020986e0 **) entry)[1];
@@ -70,14 +70,14 @@ s32 RiderPlatform::AdvanceLineAndRiders() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mDrawFunc = &RiderPlatform::FlushAndDraw;
-        mUnk_428.func_0201c080();
+        mLine.func_0201c080();
         u8 *flags = mRiderFlags;
         flags[0] = 0;
         flags[1] = 0;
     } else if (mCurrentFuncStep != -1) {
         UpdateRiders();
-        mUnk_428.mAngle = mUnk_9c.mUnk_08;
-        ((UnkStruct_0201c0f4 *) &mUnk_428)->func_v2();
+        mLine.mAngle = mUnk_9c.mUnk_08;
+        ((UnkStruct_0201c0f4 *) &mLine)->func_v2();
     }
     return 1;
 }
@@ -105,7 +105,7 @@ s32 RiderPlatform::func_v0() {
     s32 scaledSize = size << 3;
     s32 lineHalfLength = (scaledSize << 12) + 0x4000;
     mLineHalfLength = lineHalfLength;
-    mUnk_428.func_0201bd60(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mUnk_9c.mUnk_08, 0, 0);
+    mLine.func_0201bd60(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mUnk_9c.mUnk_08, 0, 0);
     mUnk_384.mUnk_04 = 0;
     mUnk_384.mUnk_08 = 0;
     mUnk_36c.mUnk_04 = (scaledSize << 1) + 0x10;
@@ -131,7 +131,7 @@ s32 RiderPlatform::func_v3() {
     if (mRemoveFromListPending == 0) {
         return 1;
     }
-    mUnk_428.func_0201c01c();
+    mLine.func_0201c01c();
     mRemoveFromListPending = 0;
     return 0;
 }

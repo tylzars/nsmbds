@@ -218,7 +218,7 @@ void TileFollower::func_ov010_020eb1f4() {
                 lookupPos.mUnk_04 += 0x10000;
                 lookupPos.mUnk_04 -= 1;
                 mPos.mUnk_04 = lookupPos.mUnk_04;
-                func_ov010_020f0f24();
+                StartSteepRiseRight();
             } else if (tileValue == 17) {
                 mPos.mUnk_04 = lookupPos.mUnk_04;
                 ReverseSpeed();
@@ -254,7 +254,7 @@ void TileFollower::func_ov010_020eb1f4() {
                     StartShallowLowerTop();
                 } else if (tileValue == 15) {
                     ReverseSpeed();
-                    func_ov010_020f0e10();
+                    StartSteepLowerLeft();
                 } else if (tileValue == 18) {
                     mAngle = 0x3fff;
                     StartSmallOrbitBottomLeft();
@@ -300,7 +300,7 @@ void TileFollower::func_ov010_020eb1f4() {
                         lookupPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_08 = lookupPos.mUnk_08;
                         ReverseSpeed();
-                        func_ov010_020f0ed8();
+                        StartSteepRiseLeft();
                     } else if (tileValue == 20) {
                         lookupPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_08 = lookupPos.mUnk_08;
@@ -324,29 +324,29 @@ void TileFollower::func_ov010_020eb1f4() {
 
 void TileFollower::AdvanceShallowRiseBottom() {
     UnkStruct_020391e8 prevPos;
-    UnkStruct_020391e8 *a;
-    s32 c;
-    s32 b;
-    UnkStruct_020391e8 *d;
+    UnkStruct_020391e8 *prevPosPtr;
+    s32 scaledSpeed;
+    s32 columnBase;
+    UnkStruct_020391e8 *lookupPosPtr;
     prevPos.mUnk_04 = mPos.mUnk_04;
     prevPos.mUnk_08 = mPos.mUnk_08;
     mVelocity.mUnk_04 = mSpeed;
-    c = mVelocity.mUnk_04 * 0xe42;
-    mVelocity.mUnk_04 = c;
+    scaledSpeed = mVelocity.mUnk_04 * 0xe42;
+    mVelocity.mUnk_04 = scaledSpeed;
     mVelocity.mUnk_04 = mVelocity.mUnk_04 >> 12;
     mVelocity.mUnk_08 = mVelocity.mUnk_04 >> 1;
     s32 oldY = mPos.mUnk_08;
     s32 oldHorizontal = mPos.mUnk_04;
     mPos.mUnk_04 = oldHorizontal + mVelocity.mUnk_04;
     mPos.mUnk_08 = oldY & -0x10000;
-    b = oldHorizontal & -0x10000;
-    b = (u32) b;
-    mPos.mUnk_08 = mPos.mUnk_08 + (mPos.mUnk_04 - b >> 1);
+    columnBase = oldHorizontal & -0x10000;
+    columnBase = (u32) columnBase;
+    mPos.mUnk_08 = mPos.mUnk_08 + (mPos.mUnk_04 - columnBase >> 1);
     if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v6;
         mPos.mUnk_04 = prevPos.mUnk_04;
-        a = (UnkStruct_020391e8 *) (&prevPos);
-        mPos.mUnk_08 = a->mUnk_08;
+        prevPosPtr = (UnkStruct_020391e8 *) (&prevPos);
+        mPos.mUnk_08 = prevPosPtr->mUnk_08;
         mVelocity.mUnk_04 = mSpeed;
         mVelocity.mUnk_04 = mVelocity.mUnk_04 * 0xe42;
         mVelocity.mUnk_04 = mVelocity.mUnk_04 >> 12;
@@ -354,8 +354,8 @@ void TileFollower::AdvanceShallowRiseBottom() {
     } else {
         UnkStruct_020391e8 lookupPos;
         lookupPos.mUnk_04 = mPos.mUnk_04;
-        d = (UnkStruct_020391e8 *) (&lookupPos);
-        d->mUnk_08 = mPos.mUnk_08;
+        lookupPosPtr = (UnkStruct_020391e8 *) (&lookupPos);
+        lookupPosPtr->mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
         s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
@@ -379,7 +379,7 @@ void TileFollower::AdvanceShallowRiseBottom() {
 
 void TileFollower::AdvanceShallowRiseTop() {
     UnkStruct_020391e8 prevPos;
-    s32 a;
+    s32 columnBase;
     prevPos.mUnk_04 = mPos.mUnk_04;
     prevPos.mUnk_08 = mPos.mUnk_08;
     mVelocity.mUnk_04 = mSpeed;
@@ -391,9 +391,9 @@ void TileFollower::AdvanceShallowRiseTop() {
     mPos.mUnk_04 = oldHorizontal + mVelocity.mUnk_04;
     mPos.mUnk_08 = oldY & -0x10000;
     mPos.mUnk_08 = mPos.mUnk_08 + 0x8000;
-    a = oldHorizontal & -0x10000;
-    a = (u32) a;
-    mPos.mUnk_08 = mPos.mUnk_08 + (mPos.mUnk_04 - a >> 1);
+    columnBase = oldHorizontal & -0x10000;
+    columnBase = (u32) columnBase;
+    mPos.mUnk_08 = mPos.mUnk_08 + (mPos.mUnk_04 - columnBase >> 1);
     if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v6;
         mPos.mUnk_04 = prevPos.mUnk_04;
@@ -438,8 +438,8 @@ void TileFollower::AdvanceShallowLowerTop() {
     mPos.mUnk_04 += mVelocity.mUnk_04;
     mPos.mUnk_08 = rowBase;
     mPos.mUnk_08 += 0xffff;
-    s32 v7 = mPos.mUnk_04 - columnBase;
-    mPos.mUnk_08 -= v7 >> 1;
+    s32 columnOffset = mPos.mUnk_04 - columnBase;
+    mPos.mUnk_08 -= columnOffset >> 1;
     if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v6;
         mPos.mUnk_04 = prevPos.mUnk_04;
@@ -474,9 +474,9 @@ void TileFollower::AdvanceShallowLowerTop() {
 }
 
 void TileFollower::AdvanceShallowLowerBottom() {
-    s32 b;
+    s32 columnBase;
     UnkStruct_020391e8 prevPos;
-    s32 a;
+    s32 prevVertical;
     prevPos.mUnk_04 = mPos.mUnk_04;
     prevPos.mUnk_08 = mPos.mUnk_08;
     mVelocity.mUnk_04 = mSpeed;
@@ -487,15 +487,15 @@ void TileFollower::AdvanceShallowLowerBottom() {
     s32 oldHorizontal = mPos.mUnk_04;
     mPos.mUnk_04 = oldHorizontal + mVelocity.mUnk_04;
     mPos.mUnk_08 = oldY & -0x10000;
-    b = oldHorizontal & -0x10000;
+    columnBase = oldHorizontal & -0x10000;
     mPos.mUnk_08 = mPos.mUnk_08 + 0x7fff;
-    b = (s32) b;
-    mPos.mUnk_08 = mPos.mUnk_08 - (mPos.mUnk_04 - b >> 1);
+    columnBase = (s32) columnBase;
+    mPos.mUnk_08 = mPos.mUnk_08 - (mPos.mUnk_04 - columnBase >> 1);
     if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v6;
         mPos.mUnk_04 = prevPos.mUnk_04;
-        a = *((volatile s32 *) (&prevPos.mUnk_08));
-        mPos.mUnk_08 = a;
+        prevVertical = *((volatile s32 *) (&prevPos.mUnk_08));
+        mPos.mUnk_08 = prevVertical;
         mVelocity.mUnk_04 = mSpeed;
         mVelocity.mUnk_04 = mVelocity.mUnk_04 * 0xe42;
         mVelocity.mUnk_04 = mVelocity.mUnk_04 >> 12;

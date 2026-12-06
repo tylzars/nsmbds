@@ -41,12 +41,12 @@ public:
     BOOL TryFindCarried();
     void SetParamsFromLowBits();
     BOOL AdvanceAngleToUpright(s32 a);
-    BOOL func_ov010_020f85c4(s32 a);
-    BOOL func_ov010_020f8644(s32 a);
-    BOOL func_ov010_020f8854(s32 a);
+    BOOL AdvanceSquashShrink(s32 a);
+    BOOL AdvanceSquashGrowth(s32 a);
+    BOOL AdvanceUntilZoomMatchesMinCalls(s32 a);
     BOOL AdvanceCarryToTargetAngle(s32 a);
     BOOL AdvanceCarryUntilTimer(s32 a);
-    BOOL func_ov010_020f8be4(s32 a);
+    BOOL AdvanceUntilCarriedBitSet(s32 a);
     BOOL AdvanceUntilCarriedFound(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02127324Fn a, s32 b);
@@ -54,7 +54,7 @@ public:
     /* 3f4 */ UnkStruct_02039208 mCarryOffset;
     /* 404 */ UnkStruct_020391e8 mTipOffset;
     /* 410 */ UnkStruct_020986e0 *mCarried;
-    /* 414 */ s32 mUnk_414;
+    /* 414 */ s32 mSquashAmount;
     /* 418 */ Unk020abcfc mBounds;
     /* 484 */ Unk0212a86c mTexParams[6];
     /* 4b4 */ ChainSegment mSegments[5];
