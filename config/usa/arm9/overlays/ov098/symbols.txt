@@ -1,5 +1,5 @@
-_ZN18UnkStruct_021894a8D1Ev kind:function(arm,size=0xf8) addr:0x02185600
-_ZN18UnkStruct_021894a8D0Ev kind:function(arm,size=0x100) addr:0x021856f8
+_ZN18UnkStruct_021894a8D1Ev kind:function(arm,size=0xf8) addr:0x02185600 weak
+_ZN18UnkStruct_021894a8D0Ev kind:function(arm,size=0x100) addr:0x021856f8 weak
 _ZN18UnkStruct_021894a87ReleaseEv kind:function(arm,size=0x24) addr:0x021857f8
 _ZN18UnkStruct_021894a810DrawObjectEv kind:function(arm,size=0x184) addr:0x0218581c
 _ZN18UnkStruct_021894a818AdvanceNormalStateEv kind:function(arm,size=0xd0) addr:0x021859a0
@@ -16,12 +16,12 @@ _ZN18UnkStruct_021894a813CreateContentEv kind:function(arm,size=0xc4) addr:0x021
 _ZN18UnkStruct_021894a827AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02186340
 _ZN18UnkStruct_021894a814SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02186388
 _Z19func_ov098_02186414v kind:function(arm,size=0x34) addr:0x02186414
-_ZN18UnkStruct_021894a830RecordSideAndBreakOnStateThreeEP12Unk021894a8A kind:function(arm,size=0x68) addr:0x02186448
-_ZN18UnkStruct_021894a828RecordVerticalStrikeAndBreakEP12Unk021894a8A kind:function(arm,size=0x60) addr:0x021864b0
-_ZN18UnkStruct_021894a826RecordContactAndScoreChainEP12Unk021894a8A kind:function(arm,size=0x154) addr:0x02186510
+_ZN18UnkStruct_021894a830RecordSideAndBreakOnStateThreeEPS_P12Unk021894a8A kind:function(arm,size=0x68) addr:0x02186448
+_ZN18UnkStruct_021894a828RecordVerticalStrikeAndBreakEPS_P12Unk021894a8A kind:function(arm,size=0x60) addr:0x021864b0
+_ZN18UnkStruct_021894a826RecordContactAndScoreChainEPS_P12Unk021894a8A kind:function(arm,size=0x154) addr:0x02186510
 _Z19func_ov098_02186664v kind:function(arm,size=0xe4) addr:0x02186664
-_ZN18UnkStruct_02189604D1Ev kind:function(arm,size=0xd4) addr:0x02186748
-_ZN18UnkStruct_02189604D0Ev kind:function(arm,size=0xdc) addr:0x0218681c
+_ZN18UnkStruct_02189604D1Ev kind:function(arm,size=0xd4) addr:0x02186748 weak
+_ZN18UnkStruct_02189604D0Ev kind:function(arm,size=0xdc) addr:0x0218681c weak
 _ZN18UnkStruct_021896047ReleaseEv kind:function(arm,size=0x24) addr:0x021868f8
 _ZN18UnkStruct_0218960410DrawObjectEv kind:function(arm,size=0x184) addr:0x0218691c
 _ZN18UnkStruct_0218960418AdvanceNormalStateEv kind:function(arm,size=0x100) addr:0x02186aa0
@@ -40,9 +40,9 @@ _ZN18UnkStruct_0218960429CreateContentAndSetPointValueEv kind:function(arm,size=
 _ZN18UnkStruct_0218960427AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021876b8
 _ZN18UnkStruct_0218960414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02187700
 _Z19func_ov098_0218778cv kind:function(arm,size=0x34) addr:0x0218778c
-_ZN18UnkStruct_0218960430RecordSideAndBreakOnStateThreeEP12Unk021894a8A kind:function(arm,size=0x68) addr:0x021877c0
-_ZN18UnkStruct_0218960428RecordVerticalStrikeAndBreakEP12Unk021894a8A kind:function(arm,size=0x60) addr:0x02187828
-_ZN18UnkStruct_0218960426RecordContactAndScoreChainEP12Unk021894a8A kind:function(arm,size=0x158) addr:0x02187888
+_ZN18UnkStruct_0218960430RecordSideAndBreakOnStateThreeEPS_P12Unk021894a8A kind:function(arm,size=0x68) addr:0x021877c0
+_ZN18UnkStruct_0218960428RecordVerticalStrikeAndBreakEPS_P12Unk021894a8A kind:function(arm,size=0x60) addr:0x02187828
+_ZN18UnkStruct_0218960426RecordContactAndScoreChainEPS_P12Unk021894a8A kind:function(arm,size=0x158) addr:0x02187888
 _Z19func_ov098_021879e0v kind:function(arm,size=0xc0) addr:0x021879e0
 _ZN18UnkStruct_0218972cD1Ev kind:function(arm,size=0x128) addr:0x02187aa0 weak
 _ZN18UnkStruct_0218972cD0Ev kind:function(arm,size=0x130) addr:0x02187bc8 weak
@@ -72,24 +72,24 @@ _ZN5MHole14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x021891cc
 _ZN5MHole26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x021892a0
 _Z14LoadMHoleNsbmdv kind:function(arm,size=0x24) addr:0x021892d8
 _Z11CreateMHolev kind:function(arm,size=0x48) addr:0x021892fc
-gCurveBreakValues kind:data(any) addr:0x02189344
+gCurveBreakValues kind:data(word) addr:0x02189344
 gStripBreakValues kind:data(any) addr:0x02189348
 gStripTimerValues kind:data(any) addr:0x0218934c
-gStripSideOffsets kind:data(any) addr:0x02189350
+gStripSideOffsets kind:data(word[2]) addr:0x02189350
 gMHoleColliderParams kind:data(any) addr:0x02189358
-__sinit_ov098_02189374 kind:function(arm,size=0x68) addr:0x02189374
-__sinit_ov098_021893dc kind:function(arm,size=0x68) addr:0x021893dc
-.p__sinit_ov098_02189374 kind:data(word) addr:0x02189444
-.p__sinit_ov098_021893dc kind:data(word) addr:0x02189448
-data_ov098_02189460 kind:data(any) addr:0x02189460
-data_ov098_02189468 kind:data(any) addr:0x02189468
-data_ov098_02189470 kind:data(any) addr:0x02189470
+__sinit_code_02185600_ov098.cpp kind:function(arm,size=0x68) addr:0x02189374 local
+__sinit_code_02186748_ov098.cpp kind:function(arm,size=0x68) addr:0x021893dc local
+.p__sinit_code_02185600_ov098.cpp kind:data(word) addr:0x02189444 local
+.p__sinit_code_02186748_ov098.cpp kind:data(word) addr:0x02189448 local
+@4143 kind:data(any) addr:0x02189460 local
+@4131 kind:data(any) addr:0x02189468 local
+@4137 kind:data(any) addr:0x02189470 local
 gCurveRecord kind:data(any) addr:0x02189478 ambiguous
 gCurveBoundsRecord kind:data(any) addr:0x02189484
 _ZTV18UnkStruct_021894a8 kind:data(word[71]) addr:0x021894a0
-data_ov098_021895bc kind:data(any) addr:0x021895bc
-data_ov098_021895c4 kind:data(any) addr:0x021895c4
-data_ov098_021895cc kind:data(any) addr:0x021895cc
+@4229 kind:data(any) addr:0x021895bc local
+@4235 kind:data(any) addr:0x021895c4 local
+@4241 kind:data(any) addr:0x021895cc local
 gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
 _ZTV18UnkStruct_02189604 kind:data(word[71]) addr:0x021895fc
@@ -104,9 +104,9 @@ data_ov098_02189718 kind:data(any) addr:0x02189718 ambiguous
 gMHoleRecord kind:data(any) addr:0x02189870 ambiguous
 gCurveBrokenFuncEntry kind:bss addr:0x021899a0
 gCurveDefaultFuncEntry kind:bss addr:0x021899a8
-gCurveInitialFuncEntry kind:bss addr:0x021899b0
+gCurveInitialFuncEntry kind:bss(size=0x8) addr:0x021899b0
 gStripStruckFuncEntry kind:bss addr:0x021899b8
 gStripBrokenFuncEntry kind:bss addr:0x021899c0
-gStripDefaultFuncEntry kind:bss addr:0x021899c8
+gStripDefaultFuncEntry kind:bss(size=0x8) addr:0x021899c8
 _ZTV18UnkStruct_0218972c kind:data(word[69]) addr:0x02189724
 _ZTV5MHole kind:data(word[69]) addr:0x0218987c

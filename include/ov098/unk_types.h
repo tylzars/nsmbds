@@ -57,12 +57,6 @@ struct Unk021894a8B {
 
 class UnkStruct_020cc2e0D {
 public:
-    void func_ov010_020cc2e0();
-    void Draw();
-    void GetPointPastEndAndAngle(s32 *a, s32 *b, u16 *c, s32 d);
-    void Update();
-    void InitAtPosition(UnkStruct_02039208 *a, u8 b);
-
     /* 000 */ UnkStruct_02039208 mUnk_000;
     /* 010 */ UnkStruct_020030d8 mUnk_010[62];
     /* 2f8 */ u8 pad_2f8[0x46c - 0x2f8];
@@ -95,9 +89,6 @@ public:
     void CreateContent();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021894a8Fn *a);
-    void RecordSideAndBreakOnStateThree(Unk021894a8A *a);
-    void RecordVerticalStrikeAndBreak(Unk021894a8A *a);
-    void RecordContactAndScoreChain(Unk021894a8A *a);
 
     /* 4a0 */ UnkStruct_020cd5c8 mCurve;
     /* 58c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
@@ -135,6 +126,9 @@ public:
     /* 6fc */ u8 mSideContactCode;
     /* 6fd */ s8 mCurrentFuncStep;
     /* 6fe */ u8 pad_6fe[2];
+    static void RecordContactAndScoreChain(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
+    static void RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
+    static void RecordSideAndBreakOnStateThree(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
 };
 
 class UnkStruct_02189604 : public UnkStruct_020ce83c {
@@ -158,9 +152,6 @@ public:
     void CreateContentAndSetPointValue();
     BOOL AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02189604Fn *a);
-    void RecordSideAndBreakOnStateThree(Unk021894a8A *a);
-    void RecordVerticalStrikeAndBreak(Unk021894a8A *a);
-    void RecordContactAndScoreChain(Unk021894a8A *a);
 
     /* 4a0 */ UnkStruct_020cc2e0D mStrip;
     /* 92c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
@@ -201,6 +192,9 @@ public:
     /* a9d */ u8 mSideContactCode;
     /* a9e */ u8 mUnk_a9e;
     /* a9f */ u8 pad_a9f[1];
+    static void RecordContactAndScoreChain(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
+    static void RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
+    static void RecordSideAndBreakOnStateThree(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
 };
 
 class UnkStruct_0218972c : public UnkStruct_020986e0 {
@@ -275,19 +269,7 @@ extern const u16 gStripBreakValues[2];
 extern const u8 gStripTimerValues[4];
 extern const s32 gStripSideOffsets[2];
 extern Unk020ab18cA gCurveBoundsRecord;
-void func_ov098_02186510(UnkStruct_021894a8 *a, Unk021894a8A *b);
-void func_ov098_021864b0(UnkStruct_021894a8 *a, Unk021894a8A *b);
-void func_ov098_02186448(UnkStruct_021894a8 *a, Unk021894a8A *b);
-void func_ov098_02187888(UnkStruct_02189604 *a, Unk021894a8A *b);
-void func_ov098_02187828(UnkStruct_02189604 *a, Unk021894a8A *b);
-void func_ov098_021877c0(UnkStruct_02189604 *a, Unk021894a8A *b);
 void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCollider);
 extern Unk020ab18cA gStripBoundsRecord;
 
-extern Unk021894a8Fn data_ov098_02189460;
-extern Unk021894a8Fn data_ov098_02189468;
-extern Unk021894a8Fn data_ov098_02189470;
 
-extern Unk02189604Fn data_ov098_021895bc;
-extern Unk02189604Fn data_ov098_021895c4;
-extern Unk02189604Fn data_ov098_021895cc;

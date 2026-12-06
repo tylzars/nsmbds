@@ -28,18 +28,18 @@ UnkStruct_0201325c *func_ov098_02186664(void) {
     return new UnkStruct_021894a8();
 }
 
-void UnkStruct_021894a8::RecordContactAndScoreChain(Unk021894a8A *contactObject) {
+void UnkStruct_021894a8::RecordContactAndScoreChain(UnkStruct_021894a8 *self, Unk021894a8A *contactObject) {
     BOOL isPlayer = contactObject->mUnk_11c == 1;
     if (isPlayer) {
         s8 contactSlot = contactObject->mUnk_11e;
-        mContactSlots[contactSlot] = contactSlot;
+        self->mContactSlots[contactSlot] = contactSlot;
         if (contactObject->mUnk_7ac == 3) {
-            mBreakSlots[contactSlot] = contactSlot;
-            mBreakCodes[contactSlot] = 3;
-            mIsBreakPending = 1;
+            self->mBreakSlots[contactSlot] = contactSlot;
+            self->mBreakCodes[contactSlot] = 3;
+            self->mIsBreakPending = 1;
         }
         if ((contactObject->mUnk_778 & 0x800000) != 0) {
-            mStrikeKind = 2;
+            self->mStrikeKind = 2;
         }
     }
     BOOL isKindTwo = contactObject->mUnk_11c == 2;
@@ -52,57 +52,57 @@ void UnkStruct_021894a8::RecordContactAndScoreChain(Unk021894a8A *contactObject)
     if (contactObject->mUnk_0c == 250) {
         return;
     }
-    if (mIsVerticalContact == 0) {
+    if (self->mIsVerticalContact == 0) {
         return;
     }
     if ((contactObject->mUnk_2c6 & 1) != 0) {
         contactObject->mUnk_2c6 = contactObject->mUnk_2c6 & ~1;
         u8 scoreKind = contactObject->mUnk_3de;
-        u8 chainCount = mUnk_3dd;
+        u8 chainCount = self->mUnk_3dd;
         if (scoreKind != 2) {
             if (scoreKind == 0) {
-                func_ov000_0209ab90(chainCount, 0, 0x18000, 0);
+                self->func_ov000_0209ab90(chainCount, 0, 0x18000, 0);
             } else {
-                func_ov000_0209aa04(chainCount, 0, 0x18000, 0);
+                self->func_ov000_0209aa04(chainCount, 0, 0x18000, 0);
             }
         }
         if (chainCount < 8) {
             chainCount = chainCount + 1;
         }
-        mUnk_3dd = chainCount;
+        self->mUnk_3dd = chainCount;
     }
     contactObject->mUnk_3b4 |= 0x80;
-    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - mUnk_5c.x) & 0x80000000) >> 31;
+    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mUnk_5c.x) & 0x80000000) >> 31;
 }
 
-void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(Unk021894a8A *contactObject) {
+void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, Unk021894a8A *contactObject) {
     BOOL isPlayer = contactObject->mUnk_11c == 1;
     if (!isPlayer) {
         return;
     }
     s8 contactSlot = contactObject->mUnk_11e;
     if (contactObject->mUnk_7ac == 3) {
-        mBreakSlots[contactSlot] = contactSlot;
-        mBreakCodes[contactSlot] = 2;
-        mIsBreakPending = 1;
+        self->mBreakSlots[contactSlot] = contactSlot;
+        self->mBreakCodes[contactSlot] = 2;
+        self->mIsBreakPending = 1;
     }
-    mVerticalContactSlots[contactSlot] = contactSlot;
-    mIsVerticalContact = 1;
-    mStrikeKind = 1;
+    self->mVerticalContactSlots[contactSlot] = contactSlot;
+    self->mIsVerticalContact = 1;
+    self->mStrikeKind = 1;
 }
 
-void UnkStruct_021894a8::RecordSideAndBreakOnStateThree(Unk021894a8A *contactObject) {
+void UnkStruct_021894a8::RecordSideAndBreakOnStateThree(UnkStruct_021894a8 *self, Unk021894a8A *contactObject) {
     BOOL isPlayer = contactObject->mUnk_11c == 1;
     if (!isPlayer) {
         return;
     }
     s8 contactSlot = contactObject->mUnk_11e;
-    u32 sideBit = ((contactObject->mUnk_60 - mUnk_5c.x) & 0x80000000) >> 31;
-    mSideContactCode = sideBit + 1;
+    u32 sideBit = ((contactObject->mUnk_60 - self->mUnk_5c.x) & 0x80000000) >> 31;
+    self->mSideContactCode = sideBit + 1;
     if (contactObject->mUnk_7ac == 3) {
-        mBreakSlots[contactSlot] = contactSlot;
-        mBreakCodes[contactSlot] = sideBit ^ 1;
-        mIsBreakPending = 1;
+        self->mBreakSlots[contactSlot] = contactSlot;
+        self->mBreakCodes[contactSlot] = sideBit ^ 1;
+        self->mIsBreakPending = 1;
     }
 }
 
@@ -419,9 +419,32 @@ s32 UnkStruct_021894a8::Release() {
     return TRUE;
 }
 
-Unk021894a8Fn gCurveDefaultFuncEntry = data_ov098_02189460;
-Unk021894a8Fn gCurveInitialFuncEntry = data_ov098_02189470;
-Unk021894a8Fn gCurveBrokenFuncEntry = data_ov098_02189468;
+Unk021894a8Fn gCurveDefaultFuncEntry;
+
+static inline Unk021894a8Fn func_ov098_02189468_inline() {
+    return &UnkStruct_021894a8::AdvanceEndWhenCurveFinished;
+}
+
+Unk021894a8Fn gCurveInitialFuncEntry;
+
+static inline Unk021894a8Fn func_ov098_02189470_inline() {
+    return &UnkStruct_021894a8::AdvanceStartCurveWhenFlagged;
+}
+
+Unk021894a8Fn gCurveBrokenFuncEntry;
+
+static inline Unk021894a8Fn func_ov098_02189460_inline() {
+    return &UnkStruct_021894a8::AdvanceResolveStrikeAndBreak;
+}
+
+struct Init {
+    Init() {
+        gCurveDefaultFuncEntry = func_ov098_02189460_inline();
+        gCurveInitialFuncEntry = func_ov098_02189470_inline();
+        gCurveBrokenFuncEntry = func_ov098_02189468_inline();
+    }
+};
+static Init sInit;
 
 const u16 gCurveBreakValues[2] = {3, 6};
 Unk0204c9a4W gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
@@ -429,6 +452,6 @@ Unk020ab18cA gCurveBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
                                    -0x8000,
-                                   (void *) func_ov098_02186510,
-                                   (Unk020abcfcFn) func_ov098_021864b0,
-                                   (Unk020abcfcFn) func_ov098_02186448};
+                                   (void *) UnkStruct_021894a8::RecordContactAndScoreChain,
+                                   (Unk020abcfcFn) UnkStruct_021894a8::RecordVerticalStrikeAndBreak,
+                                   (Unk020abcfcFn) UnkStruct_021894a8::RecordSideAndBreakOnStateThree};
