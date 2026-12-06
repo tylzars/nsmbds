@@ -2,68 +2,67 @@
 #include "ov127/code_020a6bd0_ov127.h"
 #include "ov127/code_020a5390_ov127.h"
 
-Unk020b88a4 data_ov127_020b88a4;
+MicState gMicState;
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UnkStruct_020a4f78::func_v4() {
-    mUnk_1c = 0;
+void RibbonTarget::func_v4() {
+    mRibbonContactKind = 0;
 }
 
-UnkStruct_020a4f78::UnkStruct_020a4f78() {
-    mUnk_1c = 0;
+RibbonTarget::RibbonTarget() {
+    mRibbonContactKind = 0;
 }
 
-Unk020b88a4 *func_ov127_020a4f9c() {
-    if (data_ov127_020b88a4.mUnk_2c == 0) {
+MicState *GetMicStateIfSetup() {
+    if (gMicState.mIsSetup == 0) {
         return 0;
     }
-    return &data_ov127_020b88a4;
+    return &gMicState;
 }
 
-void func_ov127_020a4fb4(u32 a) {
-    if (data_ov127_020b88a4.mUnk_38 == a) {
+void WriteMicAmpGain(u32 gain) {
+    if (gMicState.mAmpGain == gain) {
         return;
     }
-    if ((u8) a > 3) {
-        a = 3;
+    if ((u8) gain > 3) {
+        gain = 3;
     }
-    PM_SetAmpGain(a);
-    data_ov127_020b88a4.mUnk_38 = a;
+    PM_SetAmpGain(gain);
+    gMicState.mAmpGain = gain;
 }
 
-u16 func_ov127_020a4ff0() {
-    s16 v2;
-    u32 v4;
-    s16 v1;
-    s16 v3;
-    s16 *v8;
-    s8 *v7;
-    s32 v5;
-    s16 **v9;
-    Unk020b88a4 *a;
-    u32 b;
-    s32 c;
-    s32 d;
-    if (data_ov127_020b88a4.mUnk_3d != 0) {
-        if (data_ov127_020b88a4.mUnk_3c != 0) {
-            data_ov127_020b88a4.mUnk_1c = 0;
-            data_ov127_020b88a4.mUnk_1e = 0;
-            data_ov127_020b88a4.mUnk_3c = 0;
+u16 CopyMicSamples() {
+    s16 peakIndex;
+    u32 lastAddress;
+    s16 peakAmplitude;
+    s16 copiedCount;
+    s16 *halfwordDestination;
+    s8 *byteDestination;
+    s32 sampleValue;
+    s16 **sourcePtrAddress;
+    MicState *micState;
+    u32 flagsCopy;
+    s32 flagsReread;
+    s32 flagsLoaded;
+    if (gMicState.mPauseRemaining != 0) {
+        if (gMicState.mIsClearRequested != 0) {
+            gMicState.mPeakIndex = 0;
+            gMicState.mPeakAmplitude = 0;
+            gMicState.mIsClearRequested = 0;
         }
-        if (data_ov127_020b88a4.mUnk_3d != 255) {
-            data_ov127_020b88a4.mUnk_3d = data_ov127_020b88a4.mUnk_3d - 1;
+        if (gMicState.mPauseRemaining != 255) {
+            gMicState.mPauseRemaining = gMicState.mPauseRemaining - 1;
         }
-    } else if (data_ov127_020b88a4.mUnk_2c != 0 && data_ov127_020b88a4.mUnk_28 != 0 &&
-               data_ov127_020b88a4.mUnk_34 != 0) {
-        v4 = MIC_GetLastSamplingAddress();
-        v3 = (v2 = (v1 = 0));
-        DC_InvalidateRange((void *) ((u32) data_ov127_020b88a4.mUnk_34 & ~31), 32);
-        switch (data_ov127_020b88a4.mUnk_00.mType) {
+    } else if (gMicState.mIsSetup != 0 && gMicState.mIsSampling != 0 && gMicState.mReadPtr != 0) {
+        lastAddress = MIC_GetLastSamplingAddress();
+        copiedCount = (peakIndex = (peakAmplitude = 0));
+        DC_InvalidateRange((void *) ((u32) gMicState.mReadPtr & ~31), 32);
+        switch (gMicState.mAutoParam.mType) {
             case 0:
 
             case 2:
-                v7 = (s8 *) data_ov127_020b88a4.mUnk_20;
+                byteDestination = (s8 *) gMicState.mCopyBuffer;
                 break;
 
             case 1:
@@ -73,18 +72,18 @@ u16 func_ov127_020a4ff0() {
             case 4:
 
             case 5:
-                v8 = (s16 *) data_ov127_020b88a4.mUnk_20;
-                v9 = (s16 **) (&data_ov127_020b88d8);
+                halfwordDestination = (s16 *) gMicState.mCopyBuffer;
+                sourcePtrAddress = (s16 **) (&data_ov127_020b88d8);
                 break;
         }
 
-        while ((u32) data_ov127_020b88a4.mUnk_34 != v4 && v3 < data_ov127_020b88a4.mUnk_24) {
-            switch (data_ov127_020b88a4.mUnk_00.mType) {
+        while ((u32) gMicState.mReadPtr != lastAddress && copiedCount < gMicState.mCopyCapacity) {
+            switch (gMicState.mAutoParam.mType) {
                 case 0:
 
                 case 2:
-                    *v7 = *(data_ov127_020b88d8++);
-                    v5 = *(v7++);
+                    *byteDestination = *(data_ov127_020b88d8++);
+                    sampleValue = *(byteDestination++);
                     break;
 
                 case 1:
@@ -94,103 +93,102 @@ u16 func_ov127_020a4ff0() {
                 case 4:
 
                 case 5:
-                    *v8 = *((*v9)++);
-                    v5 = *(v8++);
+                    *halfwordDestination = *((*sourcePtrAddress)++);
+                    sampleValue = *(halfwordDestination++);
                     break;
             }
 
-            a = &data_ov127_020b88a4;
-            d = a->mUnk_30;
-            b = d;
-            if (data_ov127_020b88a4.mUnk_30 & 1 || b & 2) {
-                s16 w = (v5 < 0) ? (-v5) : (v5);
-                if (v1 < w) {
-                    c = data_ov127_020b88a4.mUnk_30;
-                    if (c & 2) {
-                        v1 = w;
+            micState = &gMicState;
+            flagsLoaded = micState->mPeakFlags;
+            flagsCopy = flagsLoaded;
+            if (gMicState.mPeakFlags & 1 || flagsCopy & 2) {
+                s16 amplitude = (sampleValue < 0) ? (-sampleValue) : (sampleValue);
+                if (peakAmplitude < amplitude) {
+                    flagsReread = gMicState.mPeakFlags;
+                    if (flagsReread & 2) {
+                        peakAmplitude = amplitude;
                     }
-                    if (c & 1) {
-                        v2 = v3;
+                    if (flagsReread & 1) {
+                        peakIndex = copiedCount;
                     }
                 }
             }
-            v3++;
-            if (data_ov127_020b88a4.mUnk_34 >=
-                (u8 *) data_ov127_020b88a4.mUnk_00.mBuffer + data_ov127_020b88a4.mUnk_00.mSize) {
-                data_ov127_020b88a4.mUnk_34 = data_ov127_020b88a4.mUnk_00.mBuffer;
+            copiedCount++;
+            if (gMicState.mReadPtr >= (u8 *) gMicState.mAutoParam.mBuffer + gMicState.mAutoParam.mSize) {
+                gMicState.mReadPtr = gMicState.mAutoParam.mBuffer;
             }
-            if (((u32) data_ov127_020b88a4.mUnk_34 & 31) == 0) {
-                DC_InvalidateRange(data_ov127_020b88a4.mUnk_34, 32);
+            if (((u32) gMicState.mReadPtr & 31) == 0) {
+                DC_InvalidateRange(gMicState.mReadPtr, 32);
             }
         }
 
-        if (v4 != 0 && (u32) data_ov127_020b88a4.mUnk_34 != v4) {
-            a->mUnk_34 = (void *) v4;
-            a = &data_ov127_020b88a4;
+        if (lastAddress != 0 && (u32) gMicState.mReadPtr != lastAddress) {
+            micState->mReadPtr = (void *) lastAddress;
+            micState = &gMicState;
         }
-        data_ov127_020b88a4.mUnk_1e = v1;
-        data_ov127_020b88a4.mUnk_1c = v2;
-        data_ov127_020b88a4.mUnk_26 = v3;
+        gMicState.mPeakAmplitude = peakAmplitude;
+        gMicState.mPeakIndex = peakIndex;
+        gMicState.mCopiedCount = copiedCount;
     } else {
-        data_ov127_020b88a4.mUnk_26 = 0;
-        data_ov127_020b88a4.mUnk_1c = 0;
-        data_ov127_020b88a4.mUnk_1e = 0;
+        gMicState.mCopiedCount = 0;
+        gMicState.mPeakIndex = 0;
+        gMicState.mPeakAmplitude = 0;
     }
-    return data_ov127_020b88a4.mUnk_26;
+    return gMicState.mCopiedCount;
 }
 
-void func_ov127_020a521c() {
-    if (data_ov127_020b88a4.mUnk_28 == 0) {
+void StopMicSampling() {
+    if (gMicState.mIsSampling == 0) {
         return;
     }
     MIC_StopAutoSampling();
-    data_ov127_020b88a4.mUnk_28 = 0;
+    gMicState.mIsSampling = 0;
 }
 
-u32 func_ov127_020a5254() {
-    u32 a;
-    void *b;
-    if (data_ov127_020b88a4.mUnk_28 != 0) {
+u32 StartMicSampling() {
+    u32 result;
+    void *buffer;
+    if (gMicState.mIsSampling != 0) {
         return 1;
     }
-    a = MIC_StartAutoSampling(&data_ov127_020b88a4.mUnk_00);
-    b = data_ov127_020b88a4.mUnk_00.mBuffer;
-    data_ov127_020b88a4.mUnk_28 = 1;
-    data_ov127_020b88a4.mUnk_34 = b;
-    return a;
+    result = MIC_StartAutoSampling(&gMicState.mAutoParam);
+    buffer = gMicState.mAutoParam.mBuffer;
+    gMicState.mIsSampling = 1;
+    gMicState.mReadPtr = buffer;
+    return result;
 }
 
-Unk020b88a4 *Unk020a5298A::func_ov127_020a5298() {
-    data_ov127_020b88a4.mUnk_2c = 1;
-    data_ov127_020b88a4.mUnk_1e = 0;
-    data_ov127_020b88a4.mUnk_1c = 0;
-    data_ov127_020b88a4.mUnk_26 = 0;
-    data_ov127_020b88a4.mUnk_28 = 0;
-    data_ov127_020b88a4.mUnk_20 = mUnk_08;
-    data_ov127_020b88a4.mUnk_30 = mUnk_18;
-    data_ov127_020b88a4.mUnk_24 = mUnk_0c;
-    data_ov127_020b88a4.mUnk_00.mType = mUnk_10;
-    data_ov127_020b88a4.mUnk_00.mBuffer = mUnk_00;
-    data_ov127_020b88a4.mUnk_00.mSize = mUnk_04;
-    data_ov127_020b88a4.mUnk_00.mRate = _u32_div_f(0x01ff61fe, mUnk_14);
-    data_ov127_020b88a4.mUnk_00.mLoopEnable = 1;
-    data_ov127_020b88a4.mUnk_00.mFullCallback = 0;
-    return &data_ov127_020b88a4;
+MicState *MicSetup::InitMicStateFromSetup() {
+    gMicState.mIsSetup = 1;
+    gMicState.mPeakAmplitude = 0;
+    gMicState.mPeakIndex = 0;
+    gMicState.mCopiedCount = 0;
+    gMicState.mIsSampling = 0;
+    gMicState.mCopyBuffer = mCopyBuffer;
+    gMicState.mPeakFlags = mPeakFlags;
+    gMicState.mCopyCapacity = mCopyCapacity;
+    gMicState.mAutoParam.mType = mSampleType;
+    gMicState.mAutoParam.mBuffer = mRingBuffer;
+    gMicState.mAutoParam.mSize = mRingBufferSize;
+    gMicState.mAutoParam.mRate = _u32_div_f(0x01ff61fe, mSampleRate);
+    gMicState.mAutoParam.mLoopEnable = 1;
+    gMicState.mAutoParam.mFullCallback = 0;
+    return &gMicState;
 }
 
-void func_ov127_020a532c() {
+void InitMicHardware() {
     MIC_Init();
     PM_Init();
     PM_SetAmp(1);
     PM_SetAmpGain(2);
-    data_ov127_020b88a4.mUnk_38 = 2;
-    data_ov127_020b88a4.mUnk_2c = 0;
+    gMicState.mAmpGain = 2;
+    gMicState.mIsSetup = 0;
 }
 
-u8 func_ov127_020a536c() {
-    return func_ov127_020a5390();
+u8 ComputeMicLevel() {
+    return ComputeMicLevelFromSamples();
 }
 
-void func_ov127_020a5378() {
-    (func_ov127_020a4f9c())->InitMicSampleAnalysis();
+void InitMicSampleAnalysisFromState() {
+    (GetMicStateIfSetup())->InitMicSampleAnalysis();
 }

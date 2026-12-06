@@ -1817,7 +1817,7 @@ alias func_ov042_0214daa0 _ZN18UnkStruct_0214bcec8func_v36Ev 0
 alias func_ov042_0214dae8 _ZN18UnkStruct_0214bcec8func_v35Ev 0
 
 
-alias _ZN18UnkStruct_020a4f78C2Ev _ZN18UnkStruct_020a4f78C1Ev 0
+alias _ZN12RibbonTargetC2Ev _ZN12RibbonTargetC1Ev 0
 
 
 

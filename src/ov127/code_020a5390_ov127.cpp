@@ -3,500 +3,520 @@
 #include "main/code_02009560.h"
 #include "main/code_0201fb30.h"
 
-u8 data_ov127_020b88e4;
-Unk020b88a4 *data_ov127_020b88ec;
-s32 data_ov127_020b88f8;
-s32 data_ov127_020b88f4;
-s32 data_ov127_020b88f0;
-u8 data_ov127_020b88fc[4];
-s32 data_ov127_020b88e8;
-s32 data_ov127_020b8900;
-s32 data_ov127_020b8904[7];
+u8 gMicLevel;
+MicState *gAnalysisMicState;
+s32 gMicCrossingRate;
+s32 gMicMatchCount;
+s32 gIsMicAnalysisActive;
+u8 gMicPeriodBuckets[4];
+s32 gMicPeakAmplitude;
+s32 gMicLoudCount;
+s32 gMicLongestPeriods[7];
 
-u8 func_ov127_020a5390() {
-    s32 v22;
-    u8 *v5;
-    u32 v7;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
+u8 ComputeMicLevelFromSamples() {
+    s32 tailCrossingIndex;
+    u8 *lastAddress;
+    u32 writeIndex;
+    s32 clampedRate;
+    s32 previousSample;
+    s32 shortestPeriod;
+    s32 longestPeriod;
+    s32 lastCrossingIndex;
+    s32 crossingsSeen;
+    s32 requiredMatches;
+    s32 windowSize;
     u32 v20;
-    s32 v21;
-    s8 *v6;
-    s32 v1;
-    s32 v2;
-    u32 v4;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v3;
-    s32 v11;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v27;
-    s32 v28;
-    s32 v26;
+    s32 bufferSize;
+    s8 *buffer;
+    s32 crossingCount;
+    s32 peakAmplitude;
+    u32 bucketWidth;
+    s32 hasMatch;
+    s32 amplitudeScanIndex;
+    s32 crossingScanIndex;
+    s32 loudCount;
+    s32 sampleValue;
+    s32 periodLength;
+    s32 bucketIndex;
+    s32 windowScale;
+    s32 crossingRate;
+    s32 scaledLongestPeriod;
+    s32 scaledLoudCount;
 
-    v1 = 0;
-    v12 = 0;
-    v2 = 0;
-    v13 = 0;
-    v16 = 9999;
-    v15 = 0;
-    v17 = 0;
-    v3 = 0;
-    v18 = 2;
-    v21 = data_ov127_020b88ec->mUnk_00.mSize;
-    v19 = v21;
-    v20 = _u32_div_f(0x1ff61fe, data_ov127_020b88ec->mUnk_00.mRate);
-    v4 = v20 * 25 / 8000;
-    if (data_ov127_020b88f0 == 0) {
+    crossingCount = 0;
+    clampedRate = 0;
+    peakAmplitude = 0;
+    previousSample = 0;
+    lastCrossingIndex = 9999;
+    longestPeriod = 0;
+    crossingsSeen = 0;
+    loudCount = 0;
+    requiredMatches = 2;
+    bufferSize = gAnalysisMicState->mAutoParam.mSize;
+    windowSize = bufferSize;
+    v20 = _u32_div_f(0x1ff61fe, gAnalysisMicState->mAutoParam.mRate);
+    bucketWidth = v20 * 25 / 8000;
+    if (gIsMicAnalysisActive == 0) {
         return 0;
     }
-    if (v21 > 1024) {
-        v19 = 1024;
+    if (bufferSize > 1024) {
+        windowSize = 1024;
     }
-    v14 = v19;
-    v5 = (u8 *) MIC_GetLastSamplingAddress();
-    v6 = (s8 *) data_ov127_020b88ec->mUnk_00.mBuffer;
-    v7 = (u32) v5 - (u32) v6;
-    if (v7 >= v19 / 8) {
-        v9 = v7 - v19 / 8;
-        DC_InvalidateRange(v6 + v9, v7);
-        for (; v9 < v7; v9++) {
-            if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-                v11 = GetMicSampleAmplitude(func_ov127_020a6cbc((u8) v6[v9]));
+    shortestPeriod = windowSize;
+    lastAddress = (u8 *) MIC_GetLastSamplingAddress();
+    buffer = (s8 *) gAnalysisMicState->mAutoParam.mBuffer;
+    writeIndex = (u32) lastAddress - (u32) buffer;
+    if (writeIndex >= windowSize / 8) {
+        amplitudeScanIndex = writeIndex - windowSize / 8;
+        DC_InvalidateRange(buffer + amplitudeScanIndex, writeIndex);
+        for (; amplitudeScanIndex < writeIndex; amplitudeScanIndex++) {
+            if (gAnalysisMicState->mAutoParam.mType == 0) {
+                sampleValue = GetMicSampleAmplitude(ClampMicSampleHalfword((u8) buffer[amplitudeScanIndex]));
             } else {
-                v11 = v6[v9];
-                if (v11 < 0) {
-                    v11 = -v11;
+                sampleValue = buffer[amplitudeScanIndex];
+                if (sampleValue < 0) {
+                    sampleValue = -sampleValue;
                 }
             }
-            if (v11 >= 125) {
-                v3++;
+            if (sampleValue >= 125) {
+                loudCount++;
             }
-            if (v11 > v2) {
-                v2 = v11;
+            if (sampleValue > peakAmplitude) {
+                peakAmplitude = sampleValue;
             }
         }
     } else {
-        v9 = v21 - (v19 / 8 - v7);
-        DC_InvalidateRange(v6 + v9, v19);
-        for (; v9 < v21; v9++) {
-            if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-                v11 = GetMicSampleAmplitude(func_ov127_020a6cd4((u8) v6[v9]));
+        amplitudeScanIndex = bufferSize - (windowSize / 8 - writeIndex);
+        DC_InvalidateRange(buffer + amplitudeScanIndex, windowSize);
+        for (; amplitudeScanIndex < bufferSize; amplitudeScanIndex++) {
+            if (gAnalysisMicState->mAutoParam.mType == 0) {
+                sampleValue = GetMicSampleAmplitude(ClampMicSample((u8) buffer[amplitudeScanIndex]));
             } else {
-                v11 = v6[v9];
-                if (v11 < 0) {
-                    v11 = -v11;
+                sampleValue = buffer[amplitudeScanIndex];
+                if (sampleValue < 0) {
+                    sampleValue = -sampleValue;
                 }
             }
-            if (v11 >= 125) {
-                v3++;
+            if (sampleValue >= 125) {
+                loudCount++;
             }
-            if (v11 > v2) {
-                v2 = v11;
+            if (sampleValue > peakAmplitude) {
+                peakAmplitude = sampleValue;
             }
         }
-        DC_InvalidateRange(v6, v7);
-        for (v9 = 0; v9 < v7; v9++) {
-            if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-                v11 = GetMicSampleAmplitude(func_ov127_020a6cd4((u8) v6[v9]));
+        DC_InvalidateRange(buffer, writeIndex);
+        for (amplitudeScanIndex = 0; amplitudeScanIndex < writeIndex; amplitudeScanIndex++) {
+            if (gAnalysisMicState->mAutoParam.mType == 0) {
+                sampleValue = GetMicSampleAmplitude(ClampMicSample((u8) buffer[amplitudeScanIndex]));
             } else {
-                v11 = v6[v9];
-                if (v11 < 0) {
-                    v11 = -v11;
+                sampleValue = buffer[amplitudeScanIndex];
+                if (sampleValue < 0) {
+                    sampleValue = -sampleValue;
                 }
             }
-            if (v11 >= 125) {
-                v3++;
+            if (sampleValue >= 125) {
+                loudCount++;
             }
-            if (v11 > v2) {
-                v2 = v11;
+            if (sampleValue > peakAmplitude) {
+                peakAmplitude = sampleValue;
             }
         }
     }
-    for (v24 = 0; v24 < 4; v24++) {
-        data_ov127_020b88fc[v24] = 0;
+    for (bucketIndex = 0; bucketIndex < 4; bucketIndex++) {
+        gMicPeriodBuckets[bucketIndex] = 0;
     }
-    if (v7 > v19) {
-        v10 = v21;
+    if (writeIndex > windowSize) {
+        crossingScanIndex = bufferSize;
     } else {
-        v10 = v21 - (v19 - v7);
+        crossingScanIndex = bufferSize - (windowSize - writeIndex);
     }
-    for (; v10 < v21; v10++) {
-        if (data_ov127_020b88ec->mUnk_00.mType != 0) {
-            v11 = v6[v10] + 127;
+    for (; crossingScanIndex < bufferSize; crossingScanIndex++) {
+        if (gAnalysisMicState->mAutoParam.mType != 0) {
+            sampleValue = buffer[crossingScanIndex] + 127;
         } else {
-            v11 = func_ov127_020a6cd4((u8) v6[v10]);
+            sampleValue = ClampMicSample((u8) buffer[crossingScanIndex]);
         }
-        if (v2 > 30) {
-            if (v11 > 127 && v13 <= 127) {
-                v17++;
-                if (v16 == 9999 || v17 < 3) {
-                    v1++;
-                    v16 = v10;
+        if (peakAmplitude > 30) {
+            if (sampleValue > 127 && previousSample <= 127) {
+                crossingsSeen++;
+                if (lastCrossingIndex == 9999 || crossingsSeen < 3) {
+                    crossingCount++;
+                    lastCrossingIndex = crossingScanIndex;
                 } else {
-                    v23 = v10 - v16;
-                    v1++;
-                    if (v23 > v15) {
-                        v15 = v23;
+                    periodLength = crossingScanIndex - lastCrossingIndex;
+                    crossingCount++;
+                    if (periodLength > longestPeriod) {
+                        longestPeriod = periodLength;
                     }
-                    if (v23 < v14) {
-                        v14 = v23;
+                    if (periodLength < shortestPeriod) {
+                        shortestPeriod = periodLength;
                     }
-                    v16 = v10;
-                    for (v24 = 0; v24 < 4; v24++) {
-                        if (v24 == 4) {
-                            if (v23 > v24 * v4) {
-                                data_ov127_020b88fc[v24]++;
-                                v24 = 4;
+                    lastCrossingIndex = crossingScanIndex;
+                    for (bucketIndex = 0; bucketIndex < 4; bucketIndex++) {
+                        if (bucketIndex == 4) {
+                            if (periodLength > bucketIndex * bucketWidth) {
+                                gMicPeriodBuckets[bucketIndex]++;
+                                bucketIndex = 4;
                             }
                         } else {
-                            if (v23 > v24 * v4) {
-                                if (v23 <= (v24 + 1) * v4) {
-                                    data_ov127_020b88fc[v24]++;
-                                    v24 = 4;
+                            if (periodLength > bucketIndex * bucketWidth) {
+                                if (periodLength <= (bucketIndex + 1) * bucketWidth) {
+                                    gMicPeriodBuckets[bucketIndex]++;
+                                    bucketIndex = 4;
                                 }
                             }
                         }
                     }
                 }
             }
-            v13 = v11;
+            previousSample = sampleValue;
         }
     }
-    if (v7 > v19) {
-        v10 = v7 - v19;
+    if (writeIndex > windowSize) {
+        crossingScanIndex = writeIndex - windowSize;
     } else {
-        v10 = 0;
+        crossingScanIndex = 0;
     }
-    if (v16 != 9999) {
-        v22 = v16 - v21;
+    if (lastCrossingIndex != 9999) {
+        tailCrossingIndex = lastCrossingIndex - bufferSize;
     } else {
-        v22 = v10;
+        tailCrossingIndex = crossingScanIndex;
     }
-    for (; v10 < v7; v10++) {
-        if (data_ov127_020b88ec->mUnk_00.mType != 0) {
-            v11 = v6[v10] + 127;
+    for (; crossingScanIndex < writeIndex; crossingScanIndex++) {
+        if (gAnalysisMicState->mAutoParam.mType != 0) {
+            sampleValue = buffer[crossingScanIndex] + 127;
         } else {
-            v11 = func_ov127_020a6cd4((u8) v6[v10]);
+            sampleValue = ClampMicSample((u8) buffer[crossingScanIndex]);
         }
-        if (v2 > 30) {
-            if (v11 > 127 && v13 <= 127) {
-                v23 = v10 - v22;
-                v1++;
-                v22 = v10;
-                if (v23 > v15) {
-                    v15 = v23;
+        if (peakAmplitude > 30) {
+            if (sampleValue > 127 && previousSample <= 127) {
+                periodLength = crossingScanIndex - tailCrossingIndex;
+                crossingCount++;
+                tailCrossingIndex = crossingScanIndex;
+                if (periodLength > longestPeriod) {
+                    longestPeriod = periodLength;
                 }
-                if (v23 < v14) {
-                    v14 = v23;
+                if (periodLength < shortestPeriod) {
+                    shortestPeriod = periodLength;
                 }
-                for (v24 = 0; v24 < 4; v24++) {
-                    if (v24 == 4) {
-                        if (v23 > v24 * v4) {
-                            data_ov127_020b88fc[v24]++;
-                            v24 = 4;
+                for (bucketIndex = 0; bucketIndex < 4; bucketIndex++) {
+                    if (bucketIndex == 4) {
+                        if (periodLength > bucketIndex * bucketWidth) {
+                            gMicPeriodBuckets[bucketIndex]++;
+                            bucketIndex = 4;
                         }
                     } else {
-                        if (v23 > v24 * v4) {
-                            if (v23 <= (v24 + 1) * v4) {
-                                data_ov127_020b88fc[v24]++;
-                                v24 = 4;
+                        if (periodLength > bucketIndex * bucketWidth) {
+                            if (periodLength <= (bucketIndex + 1) * bucketWidth) {
+                                gMicPeriodBuckets[bucketIndex]++;
+                                bucketIndex = 4;
                             }
                         }
                     }
                 }
             }
-            v13 = v11;
+            previousSample = sampleValue;
         }
     }
-    v25 = 1024 / (v19 / 10);
-    v26 = v3 * v25 / 10;
-    v27 = (v1 << 3) * v25 / 10;
-    for (v24 = 0; v24 < 4; v24++) {
-        data_ov127_020b88fc[v24] = data_ov127_020b88fc[v24] * v25 / 10;
+    windowScale = 1024 / (windowSize / 10);
+    scaledLoudCount = loudCount * windowScale / 10;
+    crossingRate = (crossingCount << 3) * windowScale / 10;
+    for (bucketIndex = 0; bucketIndex < 4; bucketIndex++) {
+        gMicPeriodBuckets[bucketIndex] = gMicPeriodBuckets[bucketIndex] * windowScale / 10;
     }
     v20 = _u32_div_f(8000, v20 / 10);
-    data_ov127_020b88e8 = v2;
-    data_ov127_020b88f8 = v27;
-    data_ov127_020b8900 = v26;
-    v28 = v15 * v20 / 10;
-    data_ov127_020b8904[0] = v28;
-    data_ov127_020b88e4 = 0;
-    v8 = 0;
-    if (v27 > 99) {
-        if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-            GetMicSampleAmplitude(func_ov127_020a6cd4(*v5));
+    gMicPeakAmplitude = peakAmplitude;
+    gMicCrossingRate = crossingRate;
+    gMicLoudCount = scaledLoudCount;
+    scaledLongestPeriod = longestPeriod * v20 / 10;
+    gMicLongestPeriods[0] = scaledLongestPeriod;
+    gMicLevel = 0;
+    hasMatch = 0;
+    if (crossingRate > 99) {
+        if (gAnalysisMicState->mAutoParam.mType == 0) {
+            GetMicSampleAmplitude(ClampMicSample(*lastAddress));
         }
-        v12 = v27;
-        if (v27 > 1883) {
-            v12 = 1883;
+        clampedRate = crossingRate;
+        if (crossingRate > 1883) {
+            clampedRate = 1883;
         }
         switch (data_ov127_020b6f04[0]) {
             case 2:
-                if (v27 >= 100 && v27 < 200) {
-                    if (v2 >= 70 && data_ov127_020b88fc[0] <= 9 && data_ov127_020b88fc[0] >= 5 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 3 && data_ov127_020b88fc[2] <= 7 &&
-                        data_ov127_020b88fc[2] >= 1 && data_ov127_020b88fc[3] <= 7 && data_ov127_020b88fc[3] >= 1 &&
-                        v28 <= 600 && v28 >= 80) {
-                        v8 = 1;
+                if (crossingRate >= 100 && crossingRate < 200) {
+                    if (peakAmplitude >= 70 && gMicPeriodBuckets[0] <= 9 && gMicPeriodBuckets[0] >= 5 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 3 && gMicPeriodBuckets[2] <= 7 &&
+                        gMicPeriodBuckets[2] >= 1 && gMicPeriodBuckets[3] <= 7 && gMicPeriodBuckets[3] >= 1 &&
+                        scaledLongestPeriod <= 600 && scaledLongestPeriod >= 80) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 200 && v27 < 300) {
-                    if (v2 >= 90 && data_ov127_020b88fc[0] <= 32 && data_ov127_020b88fc[0] >= 14 &&
-                        data_ov127_020b88fc[1] <= 6 && data_ov127_020b88fc[1] >= 2 && data_ov127_020b88fc[2] <= 5 &&
-                        data_ov127_020b88fc[2] >= 1 && data_ov127_020b88fc[3] <= 4 && v28 <= 500 && v28 >= 79) {
-                        v8 = 1;
+                } else if (crossingRate >= 200 && crossingRate < 300) {
+                    if (peakAmplitude >= 90 && gMicPeriodBuckets[0] <= 32 && gMicPeriodBuckets[0] >= 14 &&
+                        gMicPeriodBuckets[1] <= 6 && gMicPeriodBuckets[1] >= 2 && gMicPeriodBuckets[2] <= 5 &&
+                        gMicPeriodBuckets[2] >= 1 && gMicPeriodBuckets[3] <= 4 && scaledLongestPeriod <= 500 &&
+                        scaledLongestPeriod >= 79) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 300 && v27 < 400) {
-                    if (v2 >= 100 && data_ov127_020b88fc[0] <= 40 && data_ov127_020b88fc[0] >= 24 &&
-                        data_ov127_020b88fc[1] <= 19 && data_ov127_020b88fc[1] >= 2 && data_ov127_020b88fc[2] <= 4 &&
-                        data_ov127_020b88fc[2] >= 1 && data_ov127_020b88fc[3] <= 2 && v28 <= 400 && v28 >= 65) {
-                        v8 = 1;
+                } else if (crossingRate >= 300 && crossingRate < 400) {
+                    if (peakAmplitude >= 100 && gMicPeriodBuckets[0] <= 40 && gMicPeriodBuckets[0] >= 24 &&
+                        gMicPeriodBuckets[1] <= 19 && gMicPeriodBuckets[1] >= 2 && gMicPeriodBuckets[2] <= 4 &&
+                        gMicPeriodBuckets[2] >= 1 && gMicPeriodBuckets[3] <= 2 && scaledLongestPeriod <= 400 &&
+                        scaledLongestPeriod >= 65) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 400 && v27 < 500) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 89 && data_ov127_020b88fc[0] >= 31 &&
-                        data_ov127_020b88fc[1] <= 18 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 4 &&
-                        data_ov127_020b88fc[3] <= 1 && v28 <= 400 && v28 >= 35 && v26 >= 7) {
-                        v8 = 1;
+                } else if (crossingRate >= 400 && crossingRate < 500) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 89 && gMicPeriodBuckets[0] >= 31 &&
+                        gMicPeriodBuckets[1] <= 18 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 4 &&
+                        gMicPeriodBuckets[3] <= 1 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 35 &&
+                        scaledLoudCount >= 7) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 500 && v27 < 600) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 109 && data_ov127_020b88fc[0] >= 41 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 1 &&
-                        data_ov127_020b88fc[3] <= 1 && v28 <= 400 && v28 >= 30 && v26 >= 5) {
-                        v8 = 1;
+                } else if (crossingRate >= 500 && crossingRate < 600) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 109 && gMicPeriodBuckets[0] >= 41 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 1 &&
+                        gMicPeriodBuckets[3] <= 1 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 30 &&
+                        scaledLoudCount >= 5) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 600 && v27 < 700) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 130 && data_ov127_020b88fc[0] >= 66 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] == 0 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 400 && v28 >= 30 && v26 >= 6) {
-                        v8 = 1;
+                } else if (crossingRate >= 600 && crossingRate < 700) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 130 && gMicPeriodBuckets[0] >= 66 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] == 0 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 30 &&
+                        scaledLoudCount >= 6) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 700 && v27 < 800) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 142 && data_ov127_020b88fc[0] >= 66 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] == 0 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 200 && v28 >= 15 && v26 >= 7) {
-                        v8 = 1;
+                } else if (crossingRate >= 700 && crossingRate < 800) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 142 && gMicPeriodBuckets[0] >= 66 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] == 0 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 200 && scaledLongestPeriod >= 15 &&
+                        scaledLoudCount >= 7) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 800 && v27 < 900) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 150 && data_ov127_020b88fc[0] >= 76 &&
-                        data_ov127_020b88fc[1] <= 9 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] == 0 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 100 && v28 >= 15 && v26 >= 7) {
-                        v8 = 1;
+                } else if (crossingRate >= 800 && crossingRate < 900) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 150 && gMicPeriodBuckets[0] >= 76 &&
+                        gMicPeriodBuckets[1] <= 9 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] == 0 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 100 && scaledLongestPeriod >= 15 &&
+                        scaledLoudCount >= 7) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 900 && v27 < 1100) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 160 && data_ov127_020b88fc[0] >= 90 &&
-                        data_ov127_020b88fc[1] <= 7 && data_ov127_020b88fc[2] == 0 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 100 && v28 >= 15 && v26 >= 8) {
-                        v8 = 1;
+                } else if (crossingRate >= 900 && crossingRate < 1100) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 160 && gMicPeriodBuckets[0] >= 90 &&
+                        gMicPeriodBuckets[1] <= 7 && gMicPeriodBuckets[2] == 0 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 100 && scaledLongestPeriod >= 15 && scaledLoudCount >= 8) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1100 && v27 < 1300) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] < 170 && data_ov127_020b88fc[0] >= 120 &&
-                        data_ov127_020b88fc[1] <= 4 && data_ov127_020b88fc[2] < 2 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 100 && v28 >= 13 && v26 >= 9) {
-                        v8 = 1;
+                } else if (crossingRate >= 1100 && crossingRate < 1300) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] < 170 && gMicPeriodBuckets[0] >= 120 &&
+                        gMicPeriodBuckets[1] <= 4 && gMicPeriodBuckets[2] < 2 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 100 && scaledLongestPeriod >= 13 && scaledLoudCount >= 9) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1300 && v27 < 1500) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 190 && data_ov127_020b88fc[0] >= 150 &&
-                        data_ov127_020b88fc[1] <= 2 && data_ov127_020b88fc[2] == 0 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 100 && v28 >= 13 && v26 >= 15) {
-                        v8 = 1;
+                } else if (crossingRate >= 1300 && crossingRate < 1500) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 190 && gMicPeriodBuckets[0] >= 150 &&
+                        gMicPeriodBuckets[1] <= 2 && gMicPeriodBuckets[2] == 0 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 100 && scaledLongestPeriod >= 13 && scaledLoudCount >= 15) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1500 && v27 < 1883) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] >= 180 && data_ov127_020b88fc[1] <= 2 &&
-                        data_ov127_020b88fc[2] == 0 && data_ov127_020b88fc[3] == 0 && v28 <= 100 && v28 >= 9 &&
-                        v26 >= 28) {
-                        v8 = 1;
+                } else if (crossingRate >= 1500 && crossingRate < 1883) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] >= 180 && gMicPeriodBuckets[1] <= 2 &&
+                        gMicPeriodBuckets[2] == 0 && gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 100 &&
+                        scaledLongestPeriod >= 9 && scaledLoudCount >= 28) {
+                        hasMatch = 1;
                     }
                 } else {
-                    if (v2 == 127 && data_ov127_020b88fc[1] == 0 && data_ov127_020b88fc[2] == 0 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 100 && v28 >= 5 && v26 >= 28) {
-                        v8 = 1;
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[1] == 0 && gMicPeriodBuckets[2] == 0 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 100 && scaledLongestPeriod >= 5 &&
+                        scaledLoudCount >= 28) {
+                        hasMatch = 1;
                     }
                 }
                 break;
             case 1:
-                if (v27 >= 100 && v27 < 200) {
-                    if (v2 >= 70 && data_ov127_020b88fc[0] <= 9 && data_ov127_020b88fc[0] >= 1 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 7 &&
-                        data_ov127_020b88fc[3] <= 7 && v28 <= 600 && v28 >= 80) {
-                        v8 = 1;
+                if (crossingRate >= 100 && crossingRate < 200) {
+                    if (peakAmplitude >= 70 && gMicPeriodBuckets[0] <= 9 && gMicPeriodBuckets[0] >= 1 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 7 &&
+                        gMicPeriodBuckets[3] <= 7 && scaledLongestPeriod <= 600 && scaledLongestPeriod >= 80) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 200 && v27 < 300) {
-                    if (v2 >= 90 && data_ov127_020b88fc[0] <= 32 && data_ov127_020b88fc[0] >= 9 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 2 && data_ov127_020b88fc[2] <= 6 &&
-                        data_ov127_020b88fc[2] >= 1 && data_ov127_020b88fc[3] <= 4 && v28 <= 500 && v28 >= 79) {
-                        v8 = 1;
+                } else if (crossingRate >= 200 && crossingRate < 300) {
+                    if (peakAmplitude >= 90 && gMicPeriodBuckets[0] <= 32 && gMicPeriodBuckets[0] >= 9 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 2 && gMicPeriodBuckets[2] <= 6 &&
+                        gMicPeriodBuckets[2] >= 1 && gMicPeriodBuckets[3] <= 4 && scaledLongestPeriod <= 500 &&
+                        scaledLongestPeriod >= 79) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 300 && v27 < 400) {
-                    if (v2 >= 100 && data_ov127_020b88fc[0] <= 40 && data_ov127_020b88fc[0] >= 20 &&
-                        data_ov127_020b88fc[1] <= 19 && data_ov127_020b88fc[1] >= 2 && data_ov127_020b88fc[2] <= 5 &&
-                        data_ov127_020b88fc[2] >= 1 && data_ov127_020b88fc[3] <= 3 && v28 <= 400 && v28 >= 61) {
-                        v8 = 1;
+                } else if (crossingRate >= 300 && crossingRate < 400) {
+                    if (peakAmplitude >= 100 && gMicPeriodBuckets[0] <= 40 && gMicPeriodBuckets[0] >= 20 &&
+                        gMicPeriodBuckets[1] <= 19 && gMicPeriodBuckets[1] >= 2 && gMicPeriodBuckets[2] <= 5 &&
+                        gMicPeriodBuckets[2] >= 1 && gMicPeriodBuckets[3] <= 3 && scaledLongestPeriod <= 400 &&
+                        scaledLongestPeriod >= 61) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 400 && v27 < 500) {
-                    if (v2 >= 115 && data_ov127_020b88fc[0] <= 89 && data_ov127_020b88fc[0] >= 22 &&
-                        data_ov127_020b88fc[1] <= 18 && data_ov127_020b88fc[1] >= 6 && data_ov127_020b88fc[2] <= 4 &&
-                        data_ov127_020b88fc[3] <= 3 && v28 <= 400 && v28 >= 35) {
-                        v8 = 1;
+                } else if (crossingRate >= 400 && crossingRate < 500) {
+                    if (peakAmplitude >= 115 && gMicPeriodBuckets[0] <= 89 && gMicPeriodBuckets[0] >= 22 &&
+                        gMicPeriodBuckets[1] <= 18 && gMicPeriodBuckets[1] >= 6 && gMicPeriodBuckets[2] <= 4 &&
+                        gMicPeriodBuckets[3] <= 3 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 35) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 500 && v27 < 600) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 109 && data_ov127_020b88fc[0] >= 41 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 4 &&
-                        data_ov127_020b88fc[3] <= 1 && v28 <= 400 && v28 >= 30 && v26 >= 1) {
-                        v8 = 1;
+                } else if (crossingRate >= 500 && crossingRate < 600) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 109 && gMicPeriodBuckets[0] >= 41 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 4 &&
+                        gMicPeriodBuckets[3] <= 1 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 30 &&
+                        scaledLoudCount >= 1) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 600 && v27 < 700) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 130 && data_ov127_020b88fc[0] >= 61 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 3 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 400 && v28 >= 30 && v26 >= 6) {
-                        v8 = 1;
+                } else if (crossingRate >= 600 && crossingRate < 700) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 130 && gMicPeriodBuckets[0] >= 61 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 3 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 30 &&
+                        scaledLoudCount >= 6) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 700 && v27 < 800) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 142 && data_ov127_020b88fc[0] >= 66 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 1 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 200 && v28 >= 15 && v26 >= 7) {
-                        v8 = 1;
+                } else if (crossingRate >= 700 && crossingRate < 800) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 142 && gMicPeriodBuckets[0] >= 66 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 1 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 200 && scaledLongestPeriod >= 15 &&
+                        scaledLoudCount >= 7) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 800 && v27 < 900) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 150 && data_ov127_020b88fc[0] >= 76 &&
-                        data_ov127_020b88fc[1] <= 9 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 1 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 125 && v28 >= 15 && v26 >= 7) {
-                        v8 = 1;
+                } else if (crossingRate >= 800 && crossingRate < 900) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 150 && gMicPeriodBuckets[0] >= 76 &&
+                        gMicPeriodBuckets[1] <= 9 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 1 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 125 && scaledLongestPeriod >= 15 &&
+                        scaledLoudCount >= 7) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 900 && v27 < 1100) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 160 && data_ov127_020b88fc[0] >= 90 &&
-                        data_ov127_020b88fc[1] <= 7 && data_ov127_020b88fc[2] <= 1 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 115 && v28 >= 20 && v26 >= 8) {
-                        v8 = 1;
+                } else if (crossingRate >= 900 && crossingRate < 1100) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 160 && gMicPeriodBuckets[0] >= 90 &&
+                        gMicPeriodBuckets[1] <= 7 && gMicPeriodBuckets[2] <= 1 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 115 && scaledLongestPeriod >= 20 && scaledLoudCount >= 8) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1100 && v27 < 1300) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] < 170 && data_ov127_020b88fc[0] >= 120 &&
-                        data_ov127_020b88fc[1] <= 4 && data_ov127_020b88fc[2] <= 1 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 100 && v28 >= 32 && v26 >= 9) {
-                        v8 = 1;
+                } else if (crossingRate >= 1100 && crossingRate < 1300) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] < 170 && gMicPeriodBuckets[0] >= 120 &&
+                        gMicPeriodBuckets[1] <= 4 && gMicPeriodBuckets[2] <= 1 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 100 && scaledLongestPeriod >= 32 && scaledLoudCount >= 9) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1300 && v27 < 1500) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 190 && data_ov127_020b88fc[0] >= 150 &&
-                        data_ov127_020b88fc[1] <= 2 && data_ov127_020b88fc[2] == 0 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 100 && v28 >= 32 && v26 >= 15) {
-                        v8 = 1;
+                } else if (crossingRate >= 1300 && crossingRate < 1500) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 190 && gMicPeriodBuckets[0] >= 150 &&
+                        gMicPeriodBuckets[1] <= 2 && gMicPeriodBuckets[2] == 0 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 100 && scaledLongestPeriod >= 32 && scaledLoudCount >= 15) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1500 && v27 < 1883) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] >= 180 && data_ov127_020b88fc[1] <= 2 &&
-                        data_ov127_020b88fc[2] == 0 && data_ov127_020b88fc[3] == 0 && v28 <= 100 && v28 >= 28 &&
-                        v26 >= 28) {
-                        v8 = 1;
+                } else if (crossingRate >= 1500 && crossingRate < 1883) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] >= 180 && gMicPeriodBuckets[1] <= 2 &&
+                        gMicPeriodBuckets[2] == 0 && gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 100 &&
+                        scaledLongestPeriod >= 28 && scaledLoudCount >= 28) {
+                        hasMatch = 1;
                     }
                 } else {
-                    if (v2 == 127 && data_ov127_020b88fc[1] == 0 && data_ov127_020b88fc[2] == 0 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 100 && v28 >= 29 && v26 >= 28) {
-                        v8 = 1;
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[1] == 0 && gMicPeriodBuckets[2] == 0 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 100 && scaledLongestPeriod >= 29 &&
+                        scaledLoudCount >= 28) {
+                        hasMatch = 1;
                     }
                 }
                 break;
             case 0:
-                v18 = 1;
-                if (v27 >= 100 && v27 < 200) {
-                    if (v2 >= 30 && data_ov127_020b88fc[0] <= 13 && data_ov127_020b88fc[0] >= 1 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 7 &&
-                        data_ov127_020b88fc[3] <= 7 && v28 <= 600 && v28 >= 80) {
-                        v8 = v18;
+                requiredMatches = 1;
+                if (crossingRate >= 100 && crossingRate < 200) {
+                    if (peakAmplitude >= 30 && gMicPeriodBuckets[0] <= 13 && gMicPeriodBuckets[0] >= 1 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 7 &&
+                        gMicPeriodBuckets[3] <= 7 && scaledLongestPeriod <= 600 && scaledLongestPeriod >= 80) {
+                        hasMatch = requiredMatches;
                     }
-                } else if (v27 >= 200 && v27 < 300) {
-                    if (v2 >= 40 && data_ov127_020b88fc[0] <= 20 && data_ov127_020b88fc[0] >= 6 &&
-                        data_ov127_020b88fc[1] <= 17 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 6 &&
-                        data_ov127_020b88fc[3] <= 4 && v28 <= 500 && v28 >= 79) {
-                        v8 = 1;
+                } else if (crossingRate >= 200 && crossingRate < 300) {
+                    if (peakAmplitude >= 40 && gMicPeriodBuckets[0] <= 20 && gMicPeriodBuckets[0] >= 6 &&
+                        gMicPeriodBuckets[1] <= 17 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 6 &&
+                        gMicPeriodBuckets[3] <= 4 && scaledLongestPeriod <= 500 && scaledLongestPeriod >= 79) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 300 && v27 < 400) {
-                    if (v2 >= 50 && data_ov127_020b88fc[0] <= 40 && data_ov127_020b88fc[0] >= 20 &&
-                        data_ov127_020b88fc[1] <= 19 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 5 &&
-                        data_ov127_020b88fc[3] <= 3 && v28 <= 400 && v28 >= 61) {
-                        v8 = 1;
+                } else if (crossingRate >= 300 && crossingRate < 400) {
+                    if (peakAmplitude >= 50 && gMicPeriodBuckets[0] <= 40 && gMicPeriodBuckets[0] >= 20 &&
+                        gMicPeriodBuckets[1] <= 19 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 5 &&
+                        gMicPeriodBuckets[3] <= 3 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 61) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 400 && v27 < 500) {
-                    if (v2 >= 80 && data_ov127_020b88fc[0] <= 89 && data_ov127_020b88fc[0] >= 22 &&
-                        data_ov127_020b88fc[1] <= 18 && data_ov127_020b88fc[1] >= 6 && data_ov127_020b88fc[2] <= 4 &&
-                        data_ov127_020b88fc[3] <= 3 && v28 <= 400 && v28 >= 35) {
-                        v8 = 1;
+                } else if (crossingRate >= 400 && crossingRate < 500) {
+                    if (peakAmplitude >= 80 && gMicPeriodBuckets[0] <= 89 && gMicPeriodBuckets[0] >= 22 &&
+                        gMicPeriodBuckets[1] <= 18 && gMicPeriodBuckets[1] >= 6 && gMicPeriodBuckets[2] <= 4 &&
+                        gMicPeriodBuckets[3] <= 3 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 35) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 500 && v27 < 600) {
-                    if (v2 == 100 && data_ov127_020b88fc[0] <= 109 && data_ov127_020b88fc[0] >= 41 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 4 &&
-                        data_ov127_020b88fc[3] <= 1 && v28 <= 400 && v28 >= 30 && v26 >= 1) {
-                        v8 = 1;
+                } else if (crossingRate >= 500 && crossingRate < 600) {
+                    if (peakAmplitude == 100 && gMicPeriodBuckets[0] <= 109 && gMicPeriodBuckets[0] >= 41 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 4 &&
+                        gMicPeriodBuckets[3] <= 1 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 30 &&
+                        scaledLoudCount >= 1) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 600 && v27 < 700) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 130 && data_ov127_020b88fc[0] >= 61 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 3 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 400 && v28 >= 30 && v26 >= 6) {
-                        v8 = 1;
+                } else if (crossingRate >= 600 && crossingRate < 700) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 130 && gMicPeriodBuckets[0] >= 61 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 3 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 400 && scaledLongestPeriod >= 30 &&
+                        scaledLoudCount >= 6) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 700 && v27 < 800) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 142 && data_ov127_020b88fc[0] >= 66 &&
-                        data_ov127_020b88fc[1] <= 14 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 1 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 200 && v28 >= 15 && v26 >= 7) {
-                        v8 = 1;
+                } else if (crossingRate >= 700 && crossingRate < 800) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 142 && gMicPeriodBuckets[0] >= 66 &&
+                        gMicPeriodBuckets[1] <= 14 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 1 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 200 && scaledLongestPeriod >= 15 &&
+                        scaledLoudCount >= 7) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 800 && v27 < 900) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 150 && data_ov127_020b88fc[0] >= 76 &&
-                        data_ov127_020b88fc[1] <= 9 && data_ov127_020b88fc[1] >= 1 && data_ov127_020b88fc[2] <= 1 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 125 && v28 >= 15 && v26 >= 7) {
-                        v8 = 1;
+                } else if (crossingRate >= 800 && crossingRate < 900) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 150 && gMicPeriodBuckets[0] >= 76 &&
+                        gMicPeriodBuckets[1] <= 9 && gMicPeriodBuckets[1] >= 1 && gMicPeriodBuckets[2] <= 1 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 125 && scaledLongestPeriod >= 15 &&
+                        scaledLoudCount >= 7) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 900 && v27 < 1100) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 160 && data_ov127_020b88fc[0] >= 90 &&
-                        data_ov127_020b88fc[1] <= 7 && data_ov127_020b88fc[2] <= 1 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 115 && v28 >= 20 && v26 >= 8) {
-                        v8 = 1;
+                } else if (crossingRate >= 900 && crossingRate < 1100) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 160 && gMicPeriodBuckets[0] >= 90 &&
+                        gMicPeriodBuckets[1] <= 7 && gMicPeriodBuckets[2] <= 1 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 115 && scaledLongestPeriod >= 20 && scaledLoudCount >= 8) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1100 && v27 < 1300) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] < 170 && data_ov127_020b88fc[0] >= 120 &&
-                        data_ov127_020b88fc[1] <= 4 && data_ov127_020b88fc[2] <= 1 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 100 && v28 >= 32 && v26 >= 9) {
-                        v8 = 1;
+                } else if (crossingRate >= 1100 && crossingRate < 1300) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] < 170 && gMicPeriodBuckets[0] >= 120 &&
+                        gMicPeriodBuckets[1] <= 4 && gMicPeriodBuckets[2] <= 1 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 100 && scaledLongestPeriod >= 32 && scaledLoudCount >= 9) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1300 && v27 < 1500) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] <= 190 && data_ov127_020b88fc[0] >= 150 &&
-                        data_ov127_020b88fc[1] <= 2 && data_ov127_020b88fc[2] == 0 && data_ov127_020b88fc[3] == 0 &&
-                        v28 <= 100 && v28 >= 32 && v26 >= 15) {
-                        v8 = 1;
+                } else if (crossingRate >= 1300 && crossingRate < 1500) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] <= 190 && gMicPeriodBuckets[0] >= 150 &&
+                        gMicPeriodBuckets[1] <= 2 && gMicPeriodBuckets[2] == 0 && gMicPeriodBuckets[3] == 0 &&
+                        scaledLongestPeriod <= 100 && scaledLongestPeriod >= 32 && scaledLoudCount >= 15) {
+                        hasMatch = 1;
                     }
-                } else if (v27 >= 1500 && v27 < 1883) {
-                    if (v2 == 127 && data_ov127_020b88fc[0] >= 180 && data_ov127_020b88fc[1] <= 2 &&
-                        data_ov127_020b88fc[2] == 0 && data_ov127_020b88fc[3] == 0 && v28 <= 100 && v28 >= 28 &&
-                        v26 >= 28) {
-                        v8 = 1;
+                } else if (crossingRate >= 1500 && crossingRate < 1883) {
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[0] >= 180 && gMicPeriodBuckets[1] <= 2 &&
+                        gMicPeriodBuckets[2] == 0 && gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 100 &&
+                        scaledLongestPeriod >= 28 && scaledLoudCount >= 28) {
+                        hasMatch = 1;
                     }
                 } else {
-                    if (v2 == 127 && data_ov127_020b88fc[1] == 0 && data_ov127_020b88fc[2] == 0 &&
-                        data_ov127_020b88fc[3] == 0 && v28 <= 100 && v28 >= 29 && v26 >= 28) {
-                        v8 = 1;
+                    if (peakAmplitude == 127 && gMicPeriodBuckets[1] == 0 && gMicPeriodBuckets[2] == 0 &&
+                        gMicPeriodBuckets[3] == 0 && scaledLongestPeriod <= 100 && scaledLongestPeriod >= 29 &&
+                        scaledLoudCount >= 28) {
+                        hasMatch = 1;
                     }
                 }
                 break;
         }
     }
-    if (v8 == 1) {
-        if (data_ov127_020b88f4 >= v18) {
-            if (v12 >= 1883) {
-                data_ov127_020b88e4 = 255;
+    if (hasMatch == 1) {
+        if (gMicMatchCount >= requiredMatches) {
+            if (clampedRate >= 1883) {
+                gMicLevel = 255;
             } else {
-                data_ov127_020b88e4 = v12 / 7 - 13;
+                gMicLevel = clampedRate / 7 - 13;
             }
         } else {
-            data_ov127_020b88f4++;
+            gMicMatchCount++;
         }
     } else {
-        data_ov127_020b88f4 = 0;
+        gMicMatchCount = 0;
     }
-    return data_ov127_020b88e4;
+    return gMicLevel;
 }

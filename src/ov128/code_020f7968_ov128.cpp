@@ -212,20 +212,20 @@ s32 UnkStruct_020f7968::func_v0() {
     func_020087c0(fileData);
     mMicRingBuffer = func_02044a8c(1024, 32);
     mMicCopyBuffer = func_02044a8c(1024, 32);
-    mMicSetup.mUnk_00 = mMicRingBuffer;
-    mMicSetup.mUnk_04 = 1024;
-    mMicSetup.mUnk_08 = mMicCopyBuffer;
-    mMicSetup.mUnk_0c = 1000;
-    mMicSetup.mUnk_10 = 2;
-    mMicSetup.mUnk_14 = 8000;
-    mMicSetup.mUnk_18 = 2;
-    func_ov127_020a532c();
-    mMicSetup.func_ov127_020a5298();
-    func_ov127_020a4fb4(3);
-    func_ov127_020a5378();
-    func_ov127_020a5254();
-    func_ov127_020a6c28();
-    func_ov127_020a6bd0(1);
+    mMicSetup.mRingBuffer = mMicRingBuffer;
+    mMicSetup.mRingBufferSize = 1024;
+    mMicSetup.mCopyBuffer = mMicCopyBuffer;
+    mMicSetup.mCopyCapacity = 1000;
+    mMicSetup.mSampleType = 2;
+    mMicSetup.mSampleRate = 8000;
+    mMicSetup.mPeakFlags = 2;
+    InitMicHardware();
+    mMicSetup.InitMicStateFromSetup();
+    WriteMicAmpGain(3);
+    InitMicSampleAnalysisFromState();
+    StartMicSampling();
+    StartMicSampleAnalysis();
+    SetMicLimitLevel(1);
     SetScreenGap(32);
     func_v19(-1);
     return TRUE;
@@ -259,8 +259,8 @@ void UnkStruct_020f7968::func_v19(s32 a) {
 UnkStruct_020f7968::UnkStruct_020f7968() {}
 
 UnkStruct_020f7968::~UnkStruct_020f7968() {
-    func_ov127_020a521c();
-    if (func_ov127_020a6c18() != 0) {
+    StopMicSampling();
+    if (IsMicSampleAnalysisActive() != 0) {
         StopMicSampleAnalysis();
     }
     if (mMicRingBuffer != 0) {
@@ -552,8 +552,8 @@ void UnkStruct_020f7968::EnterFlyStateAfterCountdown(s32 playerIndex) {
 
 void UnkStruct_020f7968::AdvanceMicFlyUntilTop(s32 playerIndex) {
     if (func_0200513c() == 0) {
-        func_ov127_020a4ff0();
-        mMicLevel = func_ov127_020a536c();
+        CopyMicSamples();
+        mMicLevel = ComputeMicLevel();
     }
     AdvanceMoveWithMicLift(playerIndex);
     if (mPlayers[playerIndex].mPosY >> 12 > 64) {

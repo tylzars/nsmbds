@@ -136,18 +136,18 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
         s32 j2 = FX_Div((z < 0 ? -z : z), mHalfLength);
         if (func_ov128_020c39d8_inline3((z < 0 ? -z : z), mHalfLength) < 0x400000) {
             s32 l2 = (data_ov128_020fe708 * j2 + data_ov128_020fe6f0 * (4096 - j2)) >> 12;
-            crossedTarget->mUnk_1c = 2;
+            crossedTarget->mRibbonContactKind = 2;
             func_ov130_021231c8(320, 6, 0, l2, func_ov130_02123200(mCenter.x + 0x80000));
         } else {
             s32 l2 = (data_ov128_020fe6f4 * j2 + data_ov128_020fe700 * (4096 - j2)) >> 12;
-            crossedTarget->mUnk_1c = 1;
+            crossedTarget->mRibbonContactKind = 1;
             func_ov130_021231c8(317, 6, 0, l2, func_ov130_02123200(mCenter.x + 0x80000));
         }
-        crossedTarget->mUnk_04.x = mCrossDirection.x;
-        crossedTarget->mUnk_04.y = mCrossDirection.y;
-        crossedTarget->mUnk_04.z = mCrossDirection.z;
-        crossedTarget->mUnk_14 = z;
-        crossedTarget->mUnk_18 = mHalfLength;
+        crossedTarget->mCrossDirection.x = mCrossDirection.x;
+        crossedTarget->mCrossDirection.y = mCrossDirection.y;
+        crossedTarget->mCrossDirection.z = mCrossDirection.z;
+        crossedTarget->mCrossOffset = z;
+        crossedTarget->mCrossHalfLength = mHalfLength;
         mStatus = 3;
         RefreshGridOffsets(&mUnk_48, &mUnk_58);
         SetAlphaFadeHandlerFunc();
@@ -242,16 +242,16 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             s32 c2 = FX_Div((u < 0 ? -u : u), mHalfLength);
             if (func_ov128_020c3350_inline3((u < 0 ? -u : u), mHalfLength) < 0x400000) {
                 s32 f2 = (data_ov128_020fe6f8 * c2 + data_ov128_020fe6fc * (4096 - c2)) >> 12;
-                gRibbonTargets[j]->mUnk_1c = 2;
+                gRibbonTargets[j]->mRibbonContactKind = 2;
                 func_ov130_021231c8(320, 6, 0, f2, func_ov130_02123200(mCenter.x + 0x80000));
             } else {
                 s32 f2 = (data_ov128_020fe704 * c2 + data_ov128_020fe70c * (4096 - c2)) >> 12;
-                gRibbonTargets[j]->mUnk_1c = 1;
+                gRibbonTargets[j]->mRibbonContactKind = 1;
                 func_ov130_021231c8(317, 6, 0, f2, func_ov130_02123200(mCenter.x + 0x80000));
             }
-            gRibbonTargets[j]->mUnk_04 = mCrossDirection;
-            gRibbonTargets[j]->mUnk_14 = u;
-            gRibbonTargets[j]->mUnk_18 = mHalfLength;
+            gRibbonTargets[j]->mCrossDirection = mCrossDirection;
+            gRibbonTargets[j]->mCrossOffset = u;
+            gRibbonTargets[j]->mCrossHalfLength = mHalfLength;
             mAngle = 0;
             RefreshGridOffsets(&mUnk_48, &mUnk_58);
             if (--mCrossesLeft == 0) {
@@ -267,12 +267,12 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             if (b3.y < 0 && b3.y > -0x30000) {
                 if (b3.x > -0x8000 && b3.x < 0) {
                     if (m.x > 0) {
-                        gRibbonTargets[j]->mUnk_1c = 3;
+                        gRibbonTargets[j]->mRibbonContactKind = 3;
                     }
                 }
             } else if (c3.y < 0 && c3.y > -0x30000 && c3.x > 0 && c3.x < 0x8000) {
                 if (m.x < 0) {
-                    gRibbonTargets[j]->mUnk_1c = 3;
+                    gRibbonTargets[j]->mRibbonContactKind = 3;
                 }
             }
         }

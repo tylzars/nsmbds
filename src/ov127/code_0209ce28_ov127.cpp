@@ -324,10 +324,11 @@ UnkStruct_0209dcac::~UnkStruct_0209dcac() {
 }
 
 UnkStruct_0209dcac::UnkStruct_0209dcac()
-    : mUnk_24(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(0xd203), mCasinoBackModelFile(0xce00), mLuigiDWaitFile(0xd20c),
-      mLuigiDShuffleStartFile(0xd20b), mLuigiDShuffleFile(0xd20a), mLuigiDDealStartFile(0xd207), mLuigiDDealFile(0xd204),
-      mLuigiDDealEndFile(0xd205), mLuigiDDealEnd2File(0xd206), mLuigiDDealWaitFile(0xd208), mLuigiDWinStartFile(0xd20f), mLuigiDWinFile(0xd20d),
-      mLuigiDWinEndFile(0xd20e), mLuigiDLoseFile(0xd209) {
+    : mUnk_24(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(0xd203), mCasinoBackModelFile(0xce00),
+      mLuigiDWaitFile(0xd20c), mLuigiDShuffleStartFile(0xd20b), mLuigiDShuffleFile(0xd20a),
+      mLuigiDDealStartFile(0xd207), mLuigiDDealFile(0xd204), mLuigiDDealEndFile(0xd205), mLuigiDDealEnd2File(0xd206),
+      mLuigiDDealWaitFile(0xd208), mLuigiDWinStartFile(0xd20f), mLuigiDWinFile(0xd20d), mLuigiDWinEndFile(0xd20e),
+      mLuigiDLoseFile(0xd209) {
     mCharacterModelHeader = 0;
     mBoardModelHeader = 0;
     mIsShuffleSoundStarted = 0;
@@ -713,7 +714,8 @@ UnkStruct_0209dba8::~UnkStruct_0209dba8() {
 }
 
 UnkStruct_0209dba8::UnkStruct_0209dba8()
-    : mKinoDModelFile(0xd200), mShadowCylinderModelFile(0xcb00), mKinoWaitFile(0xd201), mKinoWalkFile(0xd202), mPathIndex(0) {
+    : mKinoDModelFile(0xd200), mShadowCylinderModelFile(0xcb00), mKinoWaitFile(0xd201), mKinoWalkFile(0xd202),
+      mPathIndex(0) {
     mTiltAngle = 0;
     mIsFacingPoint = 0;
 }

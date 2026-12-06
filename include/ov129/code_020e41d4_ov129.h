@@ -57,7 +57,7 @@ public:
     void AddGravityToCharactersAndScroll();
 
     /* f04 */ Unk020e41d4Fn mHandlerFunc;
-    /* f0c */ UnkStruct_020bf710 mCharacters[4];
+    /* f0c */ MultiCharacter mCharacters[4];
     /* 136c */ RiseSwayMarker mMarkers[8];
     /* 15ac */ u8 pad_15ac[0x10c];
     /* 16b8 */ PenMarkers mPenMarkers;

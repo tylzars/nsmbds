@@ -13,7 +13,7 @@ class UnkStruct_020c3294;
 
 typedef void (UnkStruct_020c3294::*Unk020c3294Fn)();
 
-class UnkStruct_020c3294 : public UnkStruct_020a4f78 {
+class UnkStruct_020c3294 : public RibbonTarget {
 public:
     UnkStruct_020c3294();
     ~UnkStruct_020c3294();

@@ -26,7 +26,7 @@ UnkStruct_020e41d4 *func_ov129_020e5550(void) {
     return new UnkStruct_020e41d4();
 }
 
-void RemoveLifeAndStartMarkerOfCharacter(UnkStruct_020bf710 *character) {
+void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character) {
     UnkStruct_020391e8 characterPos = character->ComputeScreenPos();
     UnkStruct_020391e8 startPos;
     startPos.mUnk_04 = characterPos.mUnk_04;
@@ -138,13 +138,12 @@ void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
         gravity = -10240;
     }
     for (s32 i = 0; i < 4; i++) {
-        UnkStruct_020bf710 *character = &mCharacters[i];
+        MultiCharacter *character = &mCharacters[i];
         if (data_02088854[character->func_v3()] & 2) {
             BOOL isBeforeRestart = TRUE;
-            BOOL isNotTimerRestartHandler = character->mHandlerFunc != &UnkStruct_020bf710::AdvanceTimerThenRestart;
+            BOOL isNotTimerRestartHandler = character->mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart;
             if (isNotTimerRestartHandler) {
-                BOOL isNotFallOutRestartHandler =
-                    character->mHandlerFunc != &UnkStruct_020bf710::AdvanceFallOutThenRestart;
+                BOOL isNotFallOutRestartHandler = character->mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart;
                 if (isNotFallOutRestartHandler) {
                     isBeforeRestart = FALSE;
                 }

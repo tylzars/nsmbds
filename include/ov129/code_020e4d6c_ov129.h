@@ -112,7 +112,7 @@ public:
     void StartCountdown();
 
     /* f04 */ Unk020e561cFn mHandlerFunc;
-    /* f0c */ UnkStruct_020bf710 mCharacters[4];
+    /* f0c */ MultiCharacter mCharacters[4];
     /* 136c */ UnkStruct_020a04a4 mUnk_136c[6];
     /* 1b64 */ UnkStruct_020e582c mCounterAddTokens[16];
     /* 1ea4 */ UnkStruct_020e5864 mContactAddTokens[8];
@@ -132,4 +132,4 @@ public:
 };
 
 UnkStruct_020e41d4 *func_ov129_020e5550(void);
-void RemoveLifeAndStartMarkerOfCharacter(UnkStruct_020bf710 *character);
+void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character);

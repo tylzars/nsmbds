@@ -630,8 +630,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
                 func_ov130_021232bc(129);
             }
             func_ov130_021232bc(gMultiCorrectSoundIdsByTier[soundTier] + mTargetKind * 8);
-            UnkStruct_020391e8 targetPos(mPosX[mTargetNumberOrPlacedCount - 1],
-                                         mPosY[mTargetNumberOrPlacedCount - 1]);
+            UnkStruct_020391e8 targetPos(mPosX[mTargetNumberOrPlacedCount - 1], mPosY[mTargetNumberOrPlacedCount - 1]);
             func_ov129_020e933c_inlineB(OFFSET_PTR(UnkStruct_020bba38, this, 0x504), &targetPos, playerIndex);
             return;
         }

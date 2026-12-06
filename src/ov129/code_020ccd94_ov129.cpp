@@ -50,8 +50,8 @@ void UnkStruct_020ccd94::func_v19(s32 a) {
 UnkStruct_020ccd94::UnkStruct_020ccd94() {}
 
 UnkStruct_020ccd94::~UnkStruct_020ccd94() {
-    func_ov127_020a521c();
-    if (func_ov127_020a6c18() != 0) {
+    StopMicSampling();
+    if (IsMicSampleAnalysisActive() != 0) {
         StopMicSampleAnalysis();
     }
     if (mMicRingBuffer != 0) {
@@ -448,8 +448,8 @@ void UnkStruct_020ccd94::EnterFlyStateAfterCountdown(s32 playerIndex) {
 
 void UnkStruct_020ccd94::AdvanceMicFlyUntilTop(s32 playerIndex) {
     if (playerIndex == data_020887f0 && func_0200513c() == 0) {
-        func_ov127_020a4ff0();
-        func_02010fd4(mMicLevelByte.mUnk_04, func_ov127_020a536c());
+        CopyMicSamples();
+        func_02010fd4(mMicLevelByte.mUnk_04, ComputeMicLevel());
     }
     AdvanceMoveWithMicLift(playerIndex);
     if ((mPlayers[playerIndex].mPosY >> 12) > 64) {

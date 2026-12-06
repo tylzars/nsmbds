@@ -24,13 +24,13 @@ static inline void SubtractVectorInPlace(UnkStruct_02039208 *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
-void (*gFallOutCallback)(UnkStruct_020bf710 *a);
+void (*gFallOutCallback)(MultiCharacter *a);
 const s32 gCharacterPlayerIndices[4] = {0, 1, 2, 3};
 s32 data_ov129_0211875c = 0x180;
 s32 gStartPosXByCount[3][4] = {-0x10000, 0x10000, 0, 0, -0x20000, 0, 0x20000, 0, -0x30000, -0x10000, 0x10000, 0x30000};
 u8 gIsEnding;
 Unk0205a70c *gCharacterFirejmpAnm;
-void (*gContactCallback)(UnkStruct_020bf710 *a, UnkStruct_020bf710 *b);
+void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
 s32 gCharacterLaunchVelocityY = 0x4c00;
 UnkStruct_021249ecD gCharacterJumpAnmFile(0xd305);
 s32 gCharacterGravity = 0xe0;
@@ -54,7 +54,7 @@ Unk020b3870 *gIndicator = data_ov127_020b3870;
 Unk0205a70c *gCharacterSdownAnm;
 s32 gCharacterCount;
 s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x48000};
-UnkStruct_020bf710 *gCharacters;
+MultiCharacter *gCharacters;
 UnkStruct_02124a5cD gModelFileForFirstPlayer(0xd307);
 const s32 gEntryLayoutXByCount[10] = {0, 0, 0x80, 0x80, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
 const Vec3 gCharacterDrawScale = {0x2000, 0x2000, 0x2000};
@@ -1085,9 +1085,9 @@ void UnkStruct_020bba38::StartFirstFreeSlotAtPos(UnkStruct_020391e8 *position, s
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_020bf710::UnkStruct_020bf710() : mModelFile(0) {}
+MultiCharacter::MultiCharacter() : mModelFile(0) {}
 
-UnkStruct_020bf710::~UnkStruct_020bf710() {
+MultiCharacter::~MultiCharacter() {
     if (mModelFile != 0) {
         func_0204430c(mModelFile);
         mModelFile = 0;
@@ -1107,7 +1107,7 @@ UnkStruct_020bf710::~UnkStruct_020bf710() {
     }
 }
 
-BOOL UnkStruct_020bf710::TryInitModelAndAnimation(s32 playerIndex) {
+BOOL MultiCharacter::TryInitModelAndAnimation(s32 playerIndex) {
     mPlayerIndex = playerIndex;
     switch (mPlayerIndex) {
         case 0:
@@ -1139,7 +1139,7 @@ BOOL UnkStruct_020bf710::TryInitModelAndAnimation(s32 playerIndex) {
     return 1;
 }
 
-void UnkStruct_020bf710::StartHiddenTimer() {
+void MultiCharacter::StartHiddenTimer() {
     if (gIsEnding != 0) {
         StartHidden();
         return;
@@ -1152,7 +1152,7 @@ void UnkStruct_020bf710::StartHiddenTimer() {
     mHandlerFunc = data_ov129_02118820;
 }
 
-void UnkStruct_020bf710::AdvanceHiddenTimerThenAppear() {
+void MultiCharacter::AdvanceHiddenTimerThenAppear() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
         mIsVisible = 1;
@@ -1174,22 +1174,22 @@ void UnkStruct_020bf710::AdvanceHiddenTimerThenAppear() {
     }
 }
 
-void UnkStruct_020bf710::StartHidden() {
+void MultiCharacter::StartHidden() {
     mIsVisible = 0;
     mPos.y = 0;
     mHandlerFunc = data_ov129_021187d0;
 }
 
-void UnkStruct_020bf710::AdvanceHidden() {
+void MultiCharacter::AdvanceHidden() {
     mPos.y = 0;
 }
 
-void UnkStruct_020bf710::StartLaunchAfterTimer(s32 timer) {
+void MultiCharacter::StartLaunchAfterTimer(s32 timer) {
     mTimer = timer;
     mHandlerFunc = data_ov129_021187d8;
 }
 
-void UnkStruct_020bf710::AdvanceLaunchAfterTimer() {
+void MultiCharacter::AdvanceLaunchAfterTimer() {
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         mPos.y = 0;
         return;
@@ -1202,11 +1202,11 @@ void UnkStruct_020bf710::AdvanceLaunchAfterTimer() {
     StartRisingMoveWithSound();
 }
 
-void UnkStruct_020bf710::StartRisingMove() {
+void MultiCharacter::StartRisingMove() {
     mHandlerFunc = data_ov129_021187e8;
 }
 
-void UnkStruct_020bf710::AdvanceRisingMove() {
+void MultiCharacter::AdvanceRisingMove() {
     if (mVelocity.y < 0) {
         StartFallingMove();
         AdvanceFallingMove();
@@ -1254,7 +1254,7 @@ void UnkStruct_020bf710::AdvanceRisingMove() {
     }
 }
 
-void UnkStruct_020bf710::StartRisingMoveWithSound() {
+void MultiCharacter::StartRisingMoveWithSound() {
     mModelAndAnimation.func_ov130_021251b0(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     if (mHandlerFunc == data_ov129_021187f0) {
@@ -1266,7 +1266,7 @@ void UnkStruct_020bf710::StartRisingMoveWithSound() {
     mHandlerFunc = data_ov129_02118800;
 }
 
-void UnkStruct_020bf710::StartRiseOffscreen() {
+void MultiCharacter::StartRiseOffscreen() {
     if (func_v2() == 0) {
         return;
     }
@@ -1279,7 +1279,7 @@ void UnkStruct_020bf710::StartRiseOffscreen() {
     mHandlerFunc = data_ov129_02118808;
 }
 
-void UnkStruct_020bf710::AdvanceRiseOffscreen() {
+void MultiCharacter::AdvanceRiseOffscreen() {
     if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gCharacterRollJumpAnmFile.mUnk_04, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) != 0 || mModelAndAnimation.mUnk_90.func_0201fd1c(24) != 0) {
             StartSoundWithPanFromX(324, mPos.x);
@@ -1292,7 +1292,7 @@ void UnkStruct_020bf710::AdvanceRiseOffscreen() {
     }
 }
 
-void UnkStruct_020bf710::StartLowerOffscreen() {
+void MultiCharacter::StartLowerOffscreen() {
     if (mHandlerFunc == data_ov129_02118768) {
         mVelocity.y = 0;
         StartHidden();
@@ -1309,18 +1309,18 @@ void UnkStruct_020bf710::StartLowerOffscreen() {
     mHandlerFunc = data_ov129_02118770;
 }
 
-void UnkStruct_020bf710::AdvanceLowerOffscreen() {
+void MultiCharacter::AdvanceLowerOffscreen() {
     if (mPos.y < -1179648) {
         mVelocity.y = 0;
         StartHidden();
     }
 }
 
-void UnkStruct_020bf710::StartFallingMove() {
+void MultiCharacter::StartFallingMove() {
     mHandlerFunc = data_ov129_02118780;
 }
 
-void UnkStruct_020bf710::AdvanceFallingMove() {
+void MultiCharacter::AdvanceFallingMove() {
     if (mUnk_14 == 1) {
         mUnk_14 = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
@@ -1422,7 +1422,7 @@ void UnkStruct_020bf710::AdvanceFallingMove() {
     }
 }
 
-void UnkStruct_020bf710::StartHurtWithPush() {
+void MultiCharacter::StartHurtWithPush() {
     UnkStruct_02039208 direction = func_02045b90(&mPos, &mUnk_04);
     if (direction.func_020458b0() != 0) {
         mVelocity.x = direction.x;
@@ -1439,7 +1439,7 @@ void UnkStruct_020bf710::StartHurtWithPush() {
     mHandlerFunc = data_ov129_02118788;
 }
 
-void UnkStruct_020bf710::AdvanceHurtTimer() {
+void MultiCharacter::AdvanceHurtTimer() {
     s32 playerIndex = mPlayerIndex;
     if (IsTouchPressed(playerIndex)) {
         s32 touchColumn = data_0208b4c8[playerIndex].mX;
@@ -1491,13 +1491,13 @@ void UnkStruct_020bf710::AdvanceHurtTimer() {
     }
 }
 
-void UnkStruct_020bf710::StartRequestedLaunch() {
+void MultiCharacter::StartRequestedLaunch() {
     mUnk_14 = 0;
     mVelocity.y = gCharacterRequestLaunchVelocityY;
     StartRisingMoveWithSound();
 }
 
-void UnkStruct_020bf710::StartHurtInPlace() {
+void MultiCharacter::StartHurtInPlace() {
     mUnk_14 = 0;
     mModelAndAnimation.func_ov130_021251b0(gCharacterSdownAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
@@ -1506,14 +1506,14 @@ void UnkStruct_020bf710::StartHurtInPlace() {
     mHandlerFunc = data_ov129_02118798;
 }
 
-void UnkStruct_020bf710::StartFallOutWithTimer() {
+void MultiCharacter::StartFallOutWithTimer() {
     func_ov130_021232a8(mPlayerIndex + 164);
     mModelAndAnimation.func_ov130_021251b0(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mTimer = 40;
     mHandlerFunc = data_ov129_021187a0;
 }
 
-void UnkStruct_020bf710::AdvanceTimerThenRestart() {
+void MultiCharacter::AdvanceTimerThenRestart() {
     mTimer--;
     if (mTimer == 0) {
         if (gIsEnding == 0) {
@@ -1535,7 +1535,7 @@ void UnkStruct_020bf710::AdvanceTimerThenRestart() {
     }
 }
 
-void UnkStruct_020bf710::StartFallOutLaunched() {
+void MultiCharacter::StartFallOutLaunched() {
     func_ov130_021232a8(mPlayerIndex + 164);
     mModelAndAnimation.func_ov130_021251b0(gCharacterFirejmpAnm, 0, 0, 2048, 0);
     mVelocity.x = 0;
@@ -1544,7 +1544,7 @@ void UnkStruct_020bf710::StartFallOutLaunched() {
     mHandlerFunc = data_ov129_021187b0;
 }
 
-void UnkStruct_020bf710::AdvanceFallOutThenRestart() {
+void MultiCharacter::AdvanceFallOutThenRestart() {
     if (mScreenPosY > 224) {
         if (gIsEnding == 0) {
             func_02043464(&gFallsRemaining, 0, 1);
@@ -1558,7 +1558,7 @@ void UnkStruct_020bf710::AdvanceFallOutThenRestart() {
     func_02043464(&mVelocity.y, -16384, 512);
 }
 
-void UnkStruct_020bf710::AdvanceHandlerAndMove() {
+void MultiCharacter::AdvanceHandlerAndMove() {
     if (mHandlerFunc != data_ov129_021187b8 && mHandlerFunc != data_ov129_021187c0) {
         func_02043464(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
     }
@@ -1569,7 +1569,7 @@ void UnkStruct_020bf710::AdvanceHandlerAndMove() {
     mModelAndAnimation.mUnk_90.func_0201feb8();
 }
 
-void UnkStruct_020bf710::DrawModelAndIndicator() {
+void MultiCharacter::DrawModelAndIndicator() {
     if (mIsVisible == 0) {
         return;
     }
@@ -1598,36 +1598,36 @@ void UnkStruct_020bf710::DrawModelAndIndicator() {
     mModelAndAnimation.func_v3(&gCharacterDrawScale);
 }
 
-void UnkStruct_020bf710::RefreshModelMatrix() {
+void MultiCharacter::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mUnk_06);
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
 }
 
-UnkStruct_020391e8 UnkStruct_020bf710::ComputeScreenPos() {
+UnkStruct_020391e8 MultiCharacter::ComputeScreenPos() {
     return UnkStruct_020391e8(mScreenPosX << 12, mScreenPosY << 12);
 }
 
-s32 UnkStruct_020bf710::func_v3() {
+s32 MultiCharacter::func_v3() {
     return mPlayerIndex;
 }
 
-UnkStruct_02039208 *UnkStruct_020bf710::func_v0() {
+UnkStruct_02039208 *MultiCharacter::func_v0() {
     return &mPos;
 }
 
-UnkStruct_02039208 *UnkStruct_020bf710::func_v1() {
+UnkStruct_02039208 *MultiCharacter::func_v1() {
     return &mVelocity;
 }
 
-BOOL UnkStruct_020bf710::func_v2() {
+BOOL MultiCharacter::func_v2() {
     return mHandlerFunc != data_ov129_021187c8 && mHandlerFunc != data_ov129_021187e0 &&
            mHandlerFunc != data_ov129_021187f8 && mHandlerFunc != data_ov129_02118810 &&
            mHandlerFunc != data_ov129_02118778 && mHandlerFunc != data_ov129_02118790 &&
            mHandlerFunc != data_ov129_021187a8;
 }
 
-BOOL UnkStruct_020bf710::TryInitCharacters(s32 playerCount) {
+BOOL MultiCharacter::TryInitCharacters(s32 playerCount) {
     if (playerCount == 2) {
         gCurrentCharacterPlayerIndices = gCharacterPlayerIndicesForTwo;
         playerCount = 4;
@@ -1643,7 +1643,7 @@ BOOL UnkStruct_020bf710::TryInitCharacters(s32 playerCount) {
         }
         gCharacters[i].StartHidden();
         gCharacters[i].RefreshModelMatrix();
-        UnkStruct_020bf710 *character = &gCharacters[i];
+        MultiCharacter *character = &gCharacters[i];
         s32 registeredCount = data_ov127_020b8630;
         if (i < 4) {
             data_ov127_020b8714[i] = character;
@@ -1738,7 +1738,7 @@ void AdvanceCharactersAndContacts(void) {
                                 SubtractVectorInPlace(&gCharacters[j].mVelocity, direction);
                                 if (direction.y > 2048) {
                                     UnkStruct_02039208 *v9 = &gCharacters[j].mPos;
-                                    UnkStruct_020bf710 *v10 = &gCharacters[i];
+                                    MultiCharacter *v10 = &gCharacters[i];
                                     v10->mUnk_04.x = v9->x;
                                     v10->mUnk_04.y = v9->y;
                                     v10->mUnk_04.z = v9->z;
@@ -1759,7 +1759,7 @@ void AdvanceCharactersAndContacts(void) {
                                     gCharacters[j].mVelocity.y = lowerVelocityY;
                                 } else if (direction.y < -2048) {
                                     UnkStruct_02039208 *v11 = &gCharacters[i].mPos;
-                                    UnkStruct_020bf710 *v12 = &gCharacters[j];
+                                    MultiCharacter *v12 = &gCharacters[j];
                                     v12->mUnk_04.x = v11->x;
                                     v12->mUnk_04.y = v11->y;
                                     v12->mUnk_04.z = v11->z;

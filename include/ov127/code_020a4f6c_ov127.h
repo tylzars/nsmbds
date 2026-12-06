@@ -9,37 +9,37 @@
 #include "code_0206d1cc.h"
 #include "code_0206cf30.h"
 
-class UnkStruct_020a4f78 {
+class RibbonTarget {
 public:
-    UnkStruct_020a4f78();
+    RibbonTarget();
     virtual UnkStruct_02039208 *func_v0() = 0;
     virtual UnkStruct_02039208 *func_v1() = 0;
     virtual UnkStruct_02039208 *func_v2() = 0;
     virtual BOOL func_v3() = 0;
     virtual void func_v4();
 
-    /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
+    /* 04 */ UnkStruct_02039208 mCrossDirection;
+    /* 14 */ s32 mCrossOffset;
+    /* 18 */ s32 mCrossHalfLength;
+    /* 1c */ u16 mRibbonContactKind;
 };
 
-typedef struct Unk020a5298A {
-    Unk020b88a4 *func_ov127_020a5298();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-} Unk020a5298A;
+typedef struct MicSetup {
+    MicState *InitMicStateFromSetup();
+    /* 00 */ void *mRingBuffer;
+    /* 04 */ s32 mRingBufferSize;
+    /* 08 */ void *mCopyBuffer;
+    /* 0c */ u16 mCopyCapacity;
+    /* 10 */ u32 mSampleType;
+    /* 14 */ u32 mSampleRate;
+    /* 18 */ s32 mPeakFlags;
+} MicSetup;
 
-Unk020b88a4 *func_ov127_020a4f9c();
-void func_ov127_020a4fb4(u32 a);
-u16 func_ov127_020a4ff0();
-void func_ov127_020a521c();
-u32 func_ov127_020a5254();
-void func_ov127_020a532c();
-u8 func_ov127_020a536c();
-void func_ov127_020a5378();
+MicState *GetMicStateIfSetup();
+void WriteMicAmpGain(u32 gain);
+u16 CopyMicSamples();
+void StopMicSampling();
+u32 StartMicSampling();
+void InitMicHardware();
+u8 ComputeMicLevel();
+void InitMicSampleAnalysisFromState();

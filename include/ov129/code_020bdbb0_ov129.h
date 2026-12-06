@@ -20,17 +20,17 @@
 #include "code_0205a70c.h"
 #include "ov130/code_02124a70_ov130.h"
 
-class UnkStruct_020bf710;
-typedef void (UnkStruct_020bf710::*Unk020bf710Fn)();
+class MultiCharacter;
+typedef void (MultiCharacter::*Unk020bf710Fn)();
 
-class UnkStruct_020bf710 : public UnkStruct_0209fd28 {
+class MultiCharacter : public UnkStruct_0209fd28 {
 public:
     virtual UnkStruct_02039208 *func_v0();
     virtual UnkStruct_02039208 *func_v1();
     virtual BOOL func_v2();
     virtual s32 func_v3();
-    UnkStruct_020bf710();
-    ~UnkStruct_020bf710();
+    MultiCharacter();
+    ~MultiCharacter();
     UnkStruct_020391e8 ComputeScreenPos();
     void RefreshModelMatrix();
     void DrawModelAndIndicator();

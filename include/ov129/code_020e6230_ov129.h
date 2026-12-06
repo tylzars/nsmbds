@@ -196,5 +196,5 @@ extern u8 *gMultiLayoutStylesByLevel[];
 
 void SetBothGlobalLights(void);
 UnkStruct_020e561c *func_ov129_020e701c(void);
-void RemoveFromCounterAndStartToken(UnkStruct_020bf710 *character);
-void StartContactCounterTokens(UnkStruct_020bf710 *addCharacter, UnkStruct_020bf710 *removeCharacter);
+void RemoveFromCounterAndStartToken(MultiCharacter *character);
+void StartContactCounterTokens(MultiCharacter *addCharacter, MultiCharacter *removeCharacter);

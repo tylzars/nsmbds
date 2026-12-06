@@ -30,8 +30,8 @@ s32 data_ov128_020ff398[4] = {17, 19, 28, 47};
 Unk020ff3a8 data_ov128_020ff3a8 = {func_ov128_020d58fc, 346, 346, 1, 12, data_ov128_020ff398};
 
 void UnkStruct_020d4a54::func_v19(s32 a) {
-    func_ov127_020a35e8();
-    func_ov127_020a34c4(0, 0);
+    HideIndicator();
+    ResetCharactersAndSpeeds(0, 0);
     data_ov127_020b8660 = 3;
     func_ov127_020a027c(0, 0);
     ClearNumberPopups();
@@ -39,7 +39,7 @@ void UnkStruct_020d4a54::func_v19(s32 a) {
 }
 
 BOOL UnkStruct_020d4a54::func_v20(s32 a) {
-    func_ov127_020a4c58(0, 0);
+    ResetFallMarkers(0, 0);
     return 1;
 }
 
@@ -95,7 +95,7 @@ s32 UnkStruct_020d4a54::func_v0() {
     }
     mNumberPopups->SetupPool(16);
     data_ov127_020b8634 = 1;
-    if (mUnk_2eb4->func_ov127_020a37fc(3) == 0) {
+    if (mUnk_2eb4->TryInitCharacters(3) == 0) {
         return 0;
     }
     SetScreenGap(16);
@@ -107,7 +107,7 @@ void UnkStruct_020d4a54::EnterStartTimer() {
     mTimer = 120;
     mScrollY = 0;
     mScrollYPerCall = -2048;
-    func_ov127_020a35fc();
+    ShowIndicator();
     mHandlerFunc = &UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll;
 }
 
@@ -119,7 +119,7 @@ void UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll() {
             mUnk_b3 = 1;
             mUnk_b0 = 0;
         }
-        func_ov127_020a3720();
+        PlaceCharactersFromStartTable();
         EnterScroll();
     }
     func_ov127_020a0050();
@@ -184,7 +184,7 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
         }
         SetLatestValueAndBeatBestIfLive((u32) data_ov127_020b865c);
     }
-    if (data_ov127_020b876c != 0) {
+    if (gCharacterFallsRemaining != 0) {
         return;
     }
     EnterScrollThenFinish();
@@ -202,13 +202,13 @@ void UnkStruct_020d4a54::AdvanceScrollThenEnterFinish() {
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         return;
     }
-    func_ov127_020a3698();
+    StartLowerCharactersOffscreen();
     func_ov127_0209fdd4();
     mHandlerFunc = &UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone;
 }
 
 void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
-    if (func_ov127_020a3610() != 0 && func_ov127_0209fd4c() != 0) {
+    if (IsEveryCharacterHidden() != 0 && func_ov127_0209fd4c() != 0) {
         SetLatestValueAndBeatBestIfLive((u32) data_ov127_020b865c);
         func_ov128_020ba26c(18);
         mUnk_b2 = 0;
@@ -252,7 +252,7 @@ s32 UnkStruct_020d4a54::func_v9() {
     func_ov127_020a3400();
     func_ov127_0209fff8();
     if (gCurrentCameraIndex == 1) {
-        s32 a = data_ov127_020b876c;
+        s32 a = gCharacterFallsRemaining;
         s32 y;
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {

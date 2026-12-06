@@ -37,7 +37,7 @@ UnkStruct_020e561c *func_ov129_020e701c(void) {
     return new UnkStruct_020e561c();
 }
 
-void StartContactCounterTokens(UnkStruct_020bf710 *addCharacter, UnkStruct_020bf710 *removeCharacter) {
+void StartContactCounterTokens(MultiCharacter *addCharacter, MultiCharacter *removeCharacter) {
     {
         UnkStruct_020391e8 addPos = addCharacter->ComputeScreenPos();
         addPos.StartContactCounterAddToken(addCharacter->func_v3());
@@ -46,7 +46,7 @@ void StartContactCounterTokens(UnkStruct_020bf710 *addCharacter, UnkStruct_020bf
     removePos.StartContactCounterRemoveToken(removeCharacter->func_v3());
 }
 
-void RemoveFromCounterAndStartToken(UnkStruct_020bf710 *character) {
+void RemoveFromCounterAndStartToken(MultiCharacter *character) {
     RemoveFromCounterIfLive((s16) character->func_v3(), 5);
     UnkStruct_020391e8 characterPos = character->ComputeScreenPos();
     UnkStruct_020391e8 startPos;

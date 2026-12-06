@@ -548,29 +548,29 @@ void func_ov127_020a32c0(s32 a) {
         a = 0x3000;
     }
     b = FX_Sqrt(a);
-    data_ov127_020b1c18 = MUL_FIXED12_ROUNDED(b, -0x2400);
-    data_ov127_020b1c1c = MUL_FIXED12_ROUNDED(a, 0xe0);
-    data_ov127_020b1c0c = MUL_FIXED12_ROUNDED(b, 0x4c00);
-    data_ov127_020b1c20 = MUL_FIXED12_ROUNDED(b, 0x200);
-    data_ov127_020b1c10 = MUL_FIXED12_ROUNDED(b, 0x180);
-    data_ov127_020b1c14 = MUL_FIXED12_ROUNDED(b, 0x5000);
+    gMaxFallVelocityY = MUL_FIXED12_ROUNDED(b, -0x2400);
+    gFallGravity = MUL_FIXED12_ROUNDED(a, 0xe0);
+    gLaunchVelocityY = MUL_FIXED12_ROUNDED(b, 0x4c00);
+    gLaunchVelocityXPerPixel = MUL_FIXED12_ROUNDED(b, 0x200);
+    gStartVelocityXFactor = MUL_FIXED12_ROUNDED(b, 0x180);
+    gRequestLaunchVelocityY = MUL_FIXED12_ROUNDED(b, 0x5000);
 }
 
 void func_ov127_020a3400() {
     s32 i;
-    for (i = 0; i < data_ov127_020b8770; i++) {
-        data_ov127_020b8778[i].func_ov127_020a39cc();
+    for (i = 0; i < gCharacterTotal; i++) {
+        gCharacterArray[i].DrawModelAndIndicator();
     }
-    func_ov127_020a4bf4();
+    DrawFallMarkers();
 }
 
 void func_ov127_020a3458() {
     s32 i;
-    data_ov127_020b8758 = data_ov127_020b8758 + 0x800;
-    for (i = 0; i < data_ov127_020b8770; i++) {
-        data_ov127_020b8778[i].func_ov127_020a3b14();
+    gIndicatorAngle = gIndicatorAngle + 0x800;
+    for (i = 0; i < gCharacterTotal; i++) {
+        gCharacterArray[i].AdvanceHandlerAndMove();
     }
-    func_ov127_020a4c24();
+    AdvanceFallMarkers();
 }
 
 static inline void func_ov127_020a1440_inline(UnkStruct_02039208 *a, Vec3 *b) {

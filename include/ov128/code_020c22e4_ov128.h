@@ -76,8 +76,8 @@ extern const s32 gRibbonTexCoords[16];
 extern u8 gRibbonTexImage[];
 extern u16 gRibbonTexPlttColors[];
 
-void func_ov127_020a4bf4(void);
-void func_ov127_020a4c24(void);
+void DrawFallMarkers(void);
+void AdvanceFallMarkers(void);
 u32 AllocPaletteVramOffset(u32 a, u32 b);
 
 void func_ov128_020c22e4(void);

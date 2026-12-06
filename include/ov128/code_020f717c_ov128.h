@@ -199,7 +199,7 @@ public:
     /* 2aff */ u8 mPromptImageIndex;
     /* 2b00 */ u8 mIsMicInputSeen;
     /* 2b01 */ u8 pad_2b01[0x3];
-    /* 2b04 */ Unk020a5298A mMicSetup;
+    /* 2b04 */ MicSetup mMicSetup;
     /* 2b20 */ s32 mState;
     /* 2b24 */ s32 mMicLevel;
     /* 2b28 */ u16 mCounter;

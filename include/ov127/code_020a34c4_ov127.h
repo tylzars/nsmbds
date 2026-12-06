@@ -26,88 +26,88 @@
 #include "code_0205a70c.h"
 #include "ov130/code_02124a70_ov130.h"
 
-class UnkStruct_020a4bb0;
-typedef void (UnkStruct_020a4bb0::*Unk020a4bb0Fn)();
+class Character;
+typedef void (Character::*Unk020a4bb0Fn)();
 
-class UnkStruct_020a4bb0 : public UnkStruct_0209fd28 {
+class Character : public UnkStruct_0209fd28 {
 public:
-    UnkStruct_020a4bb0();
-    ~UnkStruct_020a4bb0();
+    Character();
+    ~Character();
     virtual UnkStruct_02039208 *func_v0();
     virtual UnkStruct_02039208 *func_v1();
     virtual BOOL func_v2();
-    void func_ov127_020a397c();
-    void func_ov127_020a3ba4();
-    void func_ov127_020a3c50();
-    void func_ov127_020a3cdc();
-    void func_ov127_020a3e3c();
-    void func_ov127_020a3f0c();
-    void func_ov127_020a4310();
-    void func_ov127_020a432c();
-    void func_ov127_020a4360();
-    void func_ov127_020a4424();
-    void func_ov127_020a44e8();
-    void func_ov127_020a4748();
-    void func_ov127_020a4764();
-    void func_ov127_020a47c8(s16 a);
-    void func_ov127_020a47e8();
-    void func_ov127_020a47f4();
-    void func_ov127_020a481c();
-    void func_ov127_020a48e0();
-    BOOL func_ov127_020a4948();
-    void func_ov127_020a39cc();
-    void func_ov127_020a3b14();
-    BOOL func_ov127_020a37fc(s32 b);
+    void RefreshModelMatrix();
+    void AdvanceFallOut();
+    void StartFallOut();
+    void AdvanceHurtTimer();
+    void StartHurtWithPush();
+    void AdvanceFallingMove();
+    void StartFallingMove();
+    void AdvanceLowerOffscreen();
+    void StartLowerOffscreen();
+    void StartRisingMoveWithSound();
+    void AdvanceRisingMove();
+    void StartRisingMove();
+    void AdvanceLaunchAfterTimer();
+    void StartLaunchAfterTimer(s16 a);
+    void AdvanceHidden();
+    void StartHidden();
+    void AdvanceHiddenTimerThenAppear();
+    void StartHiddenTimer();
+    BOOL TryInitModelAndAnimation();
+    void DrawModelAndIndicator();
+    void AdvanceHandlerAndMove();
+    BOOL TryInitCharacters(s32 b);
 
-    /* 18 */ UnkStruct_02039208 mUnk_18;
-    /* 28 */ UnkStruct_02039208 mUnk_28;
-    /* 38 */ UnkStruct_020391f8 mUnk_38;
-    /* 44 */ s16 mUnk_44;
+    /* 18 */ UnkStruct_02039208 mPos;
+    /* 28 */ UnkStruct_02039208 mVelocity;
+    /* 38 */ UnkStruct_020391f8 mRotation;
+    /* 44 */ s16 mTimer;
     /* 46 */ u8 pad_46[0x1];
-    /* 47 */ u8 mUnk_47;
-    /* 48 */ s16 mUnk_48;
-    /* 4a */ s16 mUnk_4a;
-    /* 4c */ Unk020a4bb0Fn mUnk_4c;
-    /* 54 */ s32 mUnk_54;
+    /* 47 */ u8 mIsVisible;
+    /* 48 */ s16 mScreenPosX;
+    /* 4a */ s16 mScreenPosY;
+    /* 4c */ Unk020a4bb0Fn mHandlerFunc;
+    /* 54 */ s32 mAnimationIndex;
     /* 58 */ u8 pad_58[0x4];
-    /* 5c */ UnkStruct_02125378 mUnk_5c;
+    /* 5c */ UnkStruct_02125378 mModelAndAnimation;
     /* 108 */ u8 pad_108[0x8];
 };
 
-extern UnkStruct_020a4bb0 *data_ov127_020b8778;
+extern Character *gCharacterArray;
 
-typedef struct Unk020a8558 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk020a8558;
-extern const Unk020a8558 data_ov127_020a8558[][3];
+typedef struct StartEntry {
+    /* 00 */ s32 mLaunchFrameCounts;
+    /* 04 */ s32 mPosX;
+    /* 08 */ s32 mVelocityXFactor;
+} StartEntry;
+extern const StartEntry gStartTable[][3];
 
-extern const Vec3 data_ov127_020a854c;
-extern u32 data_ov127_020b8768;
-extern s32 data_ov127_020b876c;
+extern const Vec3 gModelDrawScale;
+extern u32 gStartCount;
+extern s32 gCharacterFallsRemaining;
 extern s32 data_ov127_020b8784;
 extern u16 gCurrentCameraIndex;
-extern Unk0205a70c **data_ov127_020b1c94[];
+extern Unk0205a70c **gAnmTable[];
 
-extern Unk020a4bb0Fn data_ov127_020b1c24;
-extern Unk020a4bb0Fn data_ov127_020b1c2c;
-extern Unk020a4bb0Fn data_ov127_020b1c34;
-extern Unk020a4bb0Fn data_ov127_020b1c3c;
-extern Unk020a4bb0Fn data_ov127_020b1c44;
-extern Unk020a4bb0Fn data_ov127_020b1c4c;
-extern Unk020a4bb0Fn data_ov127_020b1c54;
-extern Unk020a4bb0Fn data_ov127_020b1c5c;
-extern Unk020a4bb0Fn data_ov127_020b1c64;
-extern Unk020a4bb0Fn data_ov127_020b1c6c;
-extern Unk020a4bb0Fn data_ov127_020b1c74;
-extern Unk020a4bb0Fn data_ov127_020b1c7c;
-extern Unk020a4bb0Fn data_ov127_020b1c84;
-extern Unk020a4bb0Fn data_ov127_020b1c8c;
+extern Unk020a4bb0Fn gAdvanceRisingMoveFunc;
+extern Unk020a4bb0Fn gHiddenFuncForActive;
+extern Unk020a4bb0Fn gLaunchAfterTimerFuncForActive;
+extern Unk020a4bb0Fn gHiddenTimerThenAppearFuncForLower;
+extern Unk020a4bb0Fn gAdvanceLowerOffscreenFunc;
+extern Unk020a4bb0Fn gHiddenFuncForAllHidden;
+extern Unk020a4bb0Fn gAdvanceFallingMoveFunc;
+extern Unk020a4bb0Fn gAdvanceHurtTimerFunc;
+extern Unk020a4bb0Fn gAdvanceHiddenTimerThenAppearFunc;
+extern Unk020a4bb0Fn gAdvanceHiddenFunc;
+extern Unk020a4bb0Fn gAdvanceLaunchAfterTimerFunc;
+extern Unk020a4bb0Fn gAdvanceFallOutFunc;
+extern Unk020a4bb0Fn gRisingMoveFuncForStart;
+extern Unk020a4bb0Fn gLaunchAfterTimerFuncForSound;
 
-void func_ov127_020a34c4(s32 a, s32 b);
-void func_ov127_020a35e8();
-void func_ov127_020a35fc();
-BOOL func_ov127_020a3610();
-void func_ov127_020a3698();
-void func_ov127_020a3720();
+void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex);
+void HideIndicator();
+void ShowIndicator();
+BOOL IsEveryCharacterHidden();
+void StartLowerCharactersOffscreen();
+void PlaceCharactersFromStartTable();

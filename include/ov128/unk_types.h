@@ -156,10 +156,10 @@ void DrawMatrixEntryOnLowerAsIs(void *a, s32 b, s32 c, void *d);
 s32 GetScreenGap(void);
 BOOL TryActivateButtonOfKind(s32 a);
 void ResetButtonsParticlesAndTileSlots(void);
-u16 func_ov127_020a4ff0(void);
-u8 func_ov127_020a536c(void);
-void func_ov127_020a521c(void);
-s32 func_ov127_020a6c18(void);
+u16 CopyMicSamples(void);
+u8 ComputeMicLevel(void);
+void StopMicSampling(void);
+s32 IsMicSampleAnalysisActive(void);
 void StopMicSampleAnalysis(void);
 extern void *data_ov127_020b55ec[];
 extern void *data_ov127_020b6280[];
@@ -471,7 +471,7 @@ extern void *data_ov127_020b2e08[];
 
 void func_ov130_02123270(s32 a, s32 b);
 
-void func_ov127_020a4e04(s32 a, s32 b);
+void AddFallMarker(s32 a, s32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
 Unk0205a70c *func_ov130_021249cc(Unk0204430c *a);
 void *func_ov130_02124a5c(void *a, u32 b);
@@ -494,7 +494,7 @@ extern Piece *gFirstTouchedPiece;
 extern Piece *gSecondTouchedPiece;
 extern Piece *gFirstPiece;
 
-class UnkStruct_020c2008 : public UnkStruct_020a4f78 {
+class UnkStruct_020c2008 : public RibbonTarget {
 public:
     UnkStruct_020c2008();
     ~UnkStruct_020c2008();
@@ -1243,21 +1243,21 @@ extern void *data_ov127_020b44c8[];
 extern void *data_ov127_020b3fa4[];
 void DrawMatrixEntryOnBothPaletteOnly(void *a, s32 b, s32 c, s32 d, void *e);
 
-BOOL func_ov127_020a3610();
+BOOL IsEveryCharacterHidden();
 BOOL func_ov127_0209fd4c();
 void func_ov127_020a3400();
 void func_ov127_0209fff8();
 void func_ov127_020a0050();
 void func_ov127_020a3458();
-void func_ov127_020a3698();
+void StartLowerCharactersOffscreen();
 void func_ov127_0209fdd4();
 void func_ov127_0209ff10();
 void func_ov127_0209fe2c();
 void func_ov127_020a32c0(s32 a);
-void func_ov127_020a3720();
-void func_ov127_020a35fc();
-void func_ov127_020a35e8();
-void func_ov127_020a34c4(s32 a, s32 b);
+void PlaceCharactersFromStartTable();
+void ShowIndicator();
+void HideIndicator();
+void ResetCharactersAndSpeeds(s32 a, s32 b);
 void func_ov127_020a027c(void *a, s32 b);
 extern Unk0200bed4A *data_ov128_02101508;
 

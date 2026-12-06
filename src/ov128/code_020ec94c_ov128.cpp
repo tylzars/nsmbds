@@ -114,7 +114,7 @@ void UnkStruct_020ee494::func_v19(s32 a) {
     ResetArrayAndSpeeds(mUnk_64, mScrollY);
     ClearRibbonStatusesExceptLast(mUnk_64);
     ClearStackedPopups();
-    func_ov127_020a4c58(0, &data_ov127_020b387c);
+    ResetFallMarkers(0, &data_ov127_020b387c);
     mSideBlink.ClearActiveAndShown();
     mTouchEnabled = 0;
     mIsFinished = 0;
@@ -129,7 +129,7 @@ void UnkStruct_020ee494::func_v19(s32 a) {
 }
 
 BOOL UnkStruct_020ee494::func_v20(s32 a) {
-    func_ov127_020a4c58(0, &data_ov127_020b387c);
+    ResetFallMarkers(0, &data_ov127_020b387c);
     return 1;
 }
 

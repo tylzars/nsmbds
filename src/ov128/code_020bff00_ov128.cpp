@@ -92,7 +92,7 @@ void ResetArrayAndSpeeds(u32 a, s32 heightOffset) {
         gArray[c].ResetToStart();
         gArray[c].RefreshModelMatrix();
     }
-    func_ov127_020a4c58(0, NULL);
+    ResetFallMarkers(0, NULL);
 }
 
 void AdvanceArray(void) {
@@ -104,7 +104,7 @@ void AdvanceArray(void) {
     } else {
         UnkStruct_020ee494::UnblockSideSwap();
     }
-    func_ov127_020a4c24();
+    AdvanceFallMarkers();
 }
 
 void func_ov128_020c22e4(void) {
@@ -120,7 +120,7 @@ void func_ov128_020c22e4(void) {
     for (s32 c = 0; c < gArrayCount; c++) {
         gArray[c].func_ov128_020bffb8();
     }
-    func_ov127_020a4bf4();
+    DrawFallMarkers();
 }
 
 void func_ov128_020c225c(void) {
@@ -374,11 +374,11 @@ void UnkStruct_020c2008::StartFallingMove() {
 }
 
 void UnkStruct_020c2008::AdvanceFallingMove() {
-    if (mUnk_1c == 1) {
+    if (mRibbonContactKind == 1) {
         func_ov128_020c0ff0();
         return;
     }
-    if (mUnk_1c == 2) {
+    if (mRibbonContactKind == 2) {
         func_ov128_020c0abc();
         return;
     }
@@ -411,7 +411,7 @@ void UnkStruct_020c2008::AdvanceFallingMove() {
         }
         func_ov130_02123270(322, mPos.x + 524288);
         mVelocity.x *= -1;
-    } else if (mUnk_1c == 3) {
+    } else if (mRibbonContactKind == 3) {
         func_v4();
         mVelocity.x *= -1;
     }
@@ -442,7 +442,7 @@ void UnkStruct_020c2008::StartFallOut() {
 void UnkStruct_020c2008::AdvanceFallOut() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
-        func_ov127_020a4e04(mUnk_64, 192);
+        AddFallMarker(mUnk_64, 192);
         data_ov128_02104c9c = data_ov128_02104c9c - 1;
         func_02043464(&data_ov128_020fe614, 0, 1);
         func_ov130_021232a8(245);
@@ -474,12 +474,12 @@ void UnkStruct_020c2008::StartRisingMove() {
 }
 
 void UnkStruct_020c2008::func_ov128_020c0ff0() {
-    s32 a = mUnk_14;
-    s32 b = mUnk_18;
+    s32 a = mCrossOffset;
+    s32 b = mCrossHalfLength;
     if (a < 0) {
         a = -a;
     }
-    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 *p1 = &mCrossDirection;
     UnkStruct_02039208 d(*p1);
     {
         UnkStruct_02039208 e =
@@ -556,7 +556,7 @@ void UnkStruct_020c2008::AdvanceRisingMove() {
         }
         func_ov130_02123270(322, mPos.x + 524288);
         mVelocity.x *= -1;
-    } else if (mUnk_1c == 3) {
+    } else if (mRibbonContactKind == 3) {
         func_v4();
         mVelocity.x *= -1;
     }
@@ -583,13 +583,13 @@ static inline u32 func_ov128_020c0abc_inline3(u32 a, s32 x, s32 y, s32 z) {
 }
 
 void UnkStruct_020c2008::func_ov128_020c0abc() {
-    s32 a = mUnk_14;
-    s32 b = mUnk_18;
+    s32 a = mCrossOffset;
+    s32 b = mCrossHalfLength;
     s16 c[3];
     if (a < 0) {
         a = -a;
     }
-    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 *p1 = &mCrossDirection;
     UnkStruct_02039208 d(*p1);
     {
         UnkStruct_02039208 e =
@@ -681,7 +681,7 @@ void UnkStruct_020c2008::func_ov128_020c0824() {
         }
         func_ov130_02123270(322, mPos.x + 524288);
         mVelocity.x *= -1;
-    } else if (mUnk_1c == 3) {
+    } else if (mRibbonContactKind == 3) {
         func_v4();
         mVelocity.x *= -1;
     }

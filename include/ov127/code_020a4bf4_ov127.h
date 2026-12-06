@@ -10,26 +10,26 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov127/code_0209b898_ov127.h"
 
-class Unk020b882c {
+class FallMarker {
 public:
-    void func_ov127_020a4cac();
-    void func_ov127_020a4d4c();
-    void func_ov127_020a4df8();
-    Unk020b882c() {}
+    void DrawImage();
+    void AdvanceSwayAndRise();
+    void ClearActive();
+    FallMarker() {}
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
+    /* 00 */ UnkStruct_020391e8 mPos;
+    /* 0c */ UnkStruct_020391e8 mVelocity;
+    /* 18 */ s32 mSwayAmplitude;
+    /* 1c */ s32 mSwayAmplitudeFactor;
+    /* 20 */ s16 mIsActive;
+    /* 22 */ s16 mImageIndex;
+    /* 24 */ s16 mSwayAngle;
+    /* 26 */ s16 mTimer;
 };
 
-extern Unk020b882c data_ov127_020b882c[3];
+extern FallMarker gFallMarkers[3];
 
-void func_ov127_020a4bf4();
-void func_ov127_020a4c24();
-void func_ov127_020a4c58(s32 a, void **b);
-void func_ov127_020a4e04(s32 a, s32 b);
+void DrawFallMarkers();
+void AdvanceFallMarkers();
+void ResetFallMarkers(s32 fallOutCount, void **imageTable);
+void AddFallMarker(s32 screenColumn, s32 screenRow);

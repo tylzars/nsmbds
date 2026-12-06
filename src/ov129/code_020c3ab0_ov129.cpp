@@ -349,19 +349,19 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
         mUnk_58.z = v25.z;
         s32 v31 = FX_Div(func_ov129_020c4ea8_inline2(v23), mUnk_70);
         if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(v23), mUnk_70) < 0x400000) {
-            v21->mUnk_1c = 2;
+            v21->mRibbonContactKind = 2;
             StartSoundWithPitchAndPanFromX(0x140, mUnk_08.x,
                                            (data_ov129_021189b8 * v31 + data_ov129_021189b4 * (4096 - v31)) >> 12);
         } else {
-            v21->mUnk_1c = 1;
+            v21->mRibbonContactKind = 1;
             StartSoundWithPitchAndPanFromX(0x13d, mUnk_08.x,
                                            (data_ov129_021189c0 * v31 + data_ov129_021189a4 * (4096 - v31)) >> 12);
         }
-        v21->mUnk_04.x = mUnk_18.x;
-        v21->mUnk_04.y = mUnk_18.y;
-        v21->mUnk_04.z = mUnk_18.z;
-        v21->mUnk_14 = v23;
-        v21->mUnk_18 = mUnk_70;
+        v21->mCrossDirection.x = mUnk_18.x;
+        v21->mCrossDirection.y = mUnk_18.y;
+        v21->mCrossDirection.z = mUnk_18.z;
+        v21->mCrossOffset = v23;
+        v21->mCrossHalfLength = mUnk_70;
         mUnk_344 = 3;
         func_ov129_020c3ab0(&mUnk_48, &mUnk_58);
         func_ov129_020c4520();
@@ -439,20 +439,20 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 mUnk_58.z = v3.z;
                 s32 v18 = FX_Div(func_ov129_020c4ea8_inline2(v4), mUnk_70);
                 if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(v4), mUnk_70) < 0x400000) {
-                    data_ov129_02121bdc[i]->mUnk_1c = 2;
+                    data_ov129_02121bdc[i]->mRibbonContactKind = 2;
                     StartSoundWithPitchAndPanFromX(
                         0x140, mUnk_08.x, (data_ov129_021189a8 * v18 + data_ov129_021189ac * (4096 - v18)) >> 12);
                 } else {
-                    data_ov129_02121bdc[i]->mUnk_1c = 1;
+                    data_ov129_02121bdc[i]->mRibbonContactKind = 1;
                     StartSoundWithPitchAndPanFromX(
                         0x13d, mUnk_08.x, (data_ov129_021189b0 * v18 + data_ov129_021189bc * (4096 - v18)) >> 12);
                 }
-                UnkStruct_02039208 *q = &data_ov129_02121bdc[i]->mUnk_04;
+                UnkStruct_02039208 *q = &data_ov129_02121bdc[i]->mCrossDirection;
                 q->x = mUnk_18.x;
                 q->y = mUnk_18.y;
                 q->z = mUnk_18.z;
-                data_ov129_02121bdc[i]->mUnk_14 = v4;
-                data_ov129_02121bdc[i]->mUnk_18 = mUnk_70;
+                data_ov129_02121bdc[i]->mCrossOffset = v4;
+                data_ov129_02121bdc[i]->mCrossHalfLength = mUnk_70;
                 mUnk_33c = 0;
                 func_ov129_020c3ab0(&mUnk_48, &mUnk_58);
                 mUnk_340--;
@@ -469,12 +469,12 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 if (v19.y < 0x30000 && v19.y > 0) {
                     if (v19.x > -0x8000 && v19.x < 0) {
                         if (v3.x > 0) {
-                            data_ov129_02121bdc[i]->mUnk_1c = 3;
+                            data_ov129_02121bdc[i]->mRibbonContactKind = 3;
                         }
                     }
                 } else if (v20.y < 0x30000 && v20.y > 0 && v20.x > 0 && v20.x < 0x8000) {
                     if (v3.x < 0) {
-                        data_ov129_02121bdc[i]->mUnk_1c = 3;
+                        data_ov129_02121bdc[i]->mRibbonContactKind = 3;
                     }
                 }
             } else {
@@ -483,12 +483,12 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 if (v19.y < 0 && v19.y > -0x30000) {
                     if (v19.x > -0x8000 && v19.x < 0) {
                         if (v3.x > 0) {
-                            data_ov129_02121bdc[i]->mUnk_1c = 3;
+                            data_ov129_02121bdc[i]->mRibbonContactKind = 3;
                         }
                     }
                 } else if (v20.y < 0 && v20.y > -0x30000 && v20.x > 0 && v20.x < 0x8000) {
                     if (v3.x < 0) {
-                        data_ov129_02121bdc[i]->mUnk_1c = 3;
+                        data_ov129_02121bdc[i]->mRibbonContactKind = 3;
                     }
                 }
             }

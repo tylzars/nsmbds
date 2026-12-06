@@ -16,23 +16,23 @@
 class UnkStruct_02099be0;
 class TouchButton;
 
-typedef struct Unk020b88a4 {
+typedef struct MicState {
     void InitMicSampleAnalysis();
-    /* 00 */ MICAutoParam mUnk_00;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ void *mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d;
-} Unk020b88a4;
-extern Unk020b88a4 data_ov127_020b88a4;
+    /* 00 */ MICAutoParam mAutoParam;
+    /* 1c */ u16 mPeakIndex;
+    /* 1e */ u16 mPeakAmplitude;
+    /* 20 */ void *mCopyBuffer;
+    /* 24 */ u16 mCopyCapacity;
+    /* 26 */ u16 mCopiedCount;
+    /* 28 */ s32 mIsSampling;
+    /* 2c */ s32 mIsSetup;
+    /* 30 */ s32 mPeakFlags;
+    /* 34 */ void *mReadPtr;
+    /* 38 */ s32 mAmpGain;
+    /* 3c */ u8 mIsClearRequested;
+    /* 3d */ u8 mPauseRemaining;
+} MicState;
+extern MicState gMicState;
 
 class SceneForwarder : public UnkStruct_02023e00 {
 public:
@@ -194,9 +194,9 @@ extern void *data_ov129_0211bc44[];
 extern void *data_ov128_02100dec[];
 extern TouchButton gButtons[6];
 
-extern s32 data_ov127_020b1c10;
+extern s32 gStartVelocityXFactor;
 
-extern s32 data_ov127_020b1c20;
+extern s32 gLaunchVelocityXPerPixel;
 
 extern u8 data_ov127_020b6f04[];
 
@@ -226,41 +226,41 @@ extern u8 gTileSlotInUse[2][3];
 
 extern s32 data_ov127_020b8630;
 
-extern u8 data_ov127_020b8754;
+extern u8 gIsIndicatorShown;
 
-extern u16 data_ov127_020b8758;
+extern u16 gIndicatorAngle;
 
-extern s32 data_ov127_020b875c;
+extern s32 gStartTableIndex;
 
-extern Unk0205a70c *data_ov127_020b8760;
+extern Unk0205a70c *gAlternateJumpAnm;
 
-extern Unk0205a70c *data_ov127_020b8764;
+extern Unk0205a70c *gWjmpAnm;
 
-extern s32 data_ov127_020b8770;
+extern s32 gCharacterTotal;
 
-extern Unk0205a70c *data_ov127_020b8774;
+extern Unk0205a70c *gJumpAnm;
 
-extern Unk0205a70c *data_ov127_020b877c;
+extern Unk0205a70c *gStruggleAnm;
 
-extern Unk0205a70c *data_ov127_020b8780;
+extern Unk0205a70c *gSdownAnm;
 
-extern Unk0205a70c *data_ov127_020b8788;
+extern Unk0205a70c *gRollJumpAnm;
 
-extern u8 data_ov127_020b88e4;
+extern u8 gMicLevel;
 
-extern s32 data_ov127_020b88f4;
-extern s32 data_ov127_020b88e8;
-extern s32 data_ov127_020b88f8;
-extern s32 data_ov127_020b8900;
-extern s32 data_ov127_020b8904[];
+extern s32 gMicMatchCount;
+extern s32 gMicPeakAmplitude;
+extern s32 gMicCrossingRate;
+extern s32 gMicLoudCount;
+extern s32 gMicLongestPeriods[];
 
-extern s32 data_ov127_020b1c0c;
+extern s32 gLaunchVelocityY;
 
-extern s32 data_ov127_020b1c14;
+extern s32 gRequestLaunchVelocityY;
 
-extern s32 data_ov127_020b1c18;
+extern s32 gMaxFallVelocityY;
 
-extern s32 data_ov127_020b1c1c;
+extern s32 gFallGravity;
 
 class UnkStruct_020a04a4;
 extern UnkStruct_020a04a4 *data_ov127_020b8664;
@@ -285,13 +285,13 @@ extern const Unk020a710c data_ov127_020a746c[][3];
 extern const Unk020a710c data_ov127_020a6e0c[][4];
 extern const MtxFx43 data_ov127_020a6ddc;
 
-extern s32 data_ov127_020b8818;
-extern void **data_ov127_020b881c;
+extern s32 gFallOutCount;
+extern void **gFallMarkerImages;
 extern void *data_ov127_020b381c[];
-extern s32 data_ov127_020b88f0;
-extern Unk020b88a4 *data_ov127_020b88ec;
+extern s32 gIsMicAnalysisActive;
+extern MicState *gAnalysisMicState;
 extern s8 *data_ov127_020b88d8;
-extern u8 data_ov127_020b88fc[4];
+extern u8 gMicPeriodBuckets[4];
 
 extern s32 gWasKindOneOrTwoPressed;
 
@@ -462,12 +462,12 @@ public:
 
 extern UnkStruct_02124a5cB data_ov127_020b8670;
 extern UnkStruct_021249ecB data_ov127_020b8668;
-extern UnkStruct_02124a5cB data_ov127_020b87ac;
-extern UnkStruct_021249ecB data_ov127_020b87b4;
-extern UnkStruct_021249ecB data_ov127_020b87bc;
-extern UnkStruct_021249ecB data_ov127_020b8794;
-extern UnkStruct_021249ecB data_ov127_020b878c;
-extern UnkStruct_021249ecB data_ov127_020b879c;
-extern UnkStruct_021249ecB data_ov127_020b87a4;
+extern UnkStruct_02124a5cB gModelFile;
+extern UnkStruct_021249ecB gJumpAnmFile;
+extern UnkStruct_021249ecB gAlternateJumpAnmFile;
+extern UnkStruct_021249ecB gRollJumpAnmFile;
+extern UnkStruct_021249ecB gWjmpAnmFile;
+extern UnkStruct_021249ecB gSdownAnmFile;
+extern UnkStruct_021249ecB gStruggleAnmFile;
 
 extern MtxFx44 data_027e00d0;

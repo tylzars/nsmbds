@@ -219,7 +219,7 @@ public:
     /* f00 */ s32 mIsSubDispBitCleared;
 };
 
-class UnkStruct_020bf710;
+class MultiCharacter;
 
 typedef struct MultiMarker {
     /* 00 */ u16 mPosX;
@@ -487,7 +487,7 @@ public:
     /* 8b8 */ UnkStruct_02010dc4 mTopReachedByte;
     /* 8c0 */ UnkStruct_02010dc4 mRankTimerDoneByte;
     /* 8c8 */ UnkStruct_020c0c04 mRankRows;
-    /* 95c */ Unk020a5298A mMicSetup;
+    /* 95c */ MicSetup mMicSetup;
     /* 978 */ s32 mState;
     /* 97c */ u16 mCounter;
     /* 97e */ u16 mFramesToTopByPlayer[4];
@@ -830,16 +830,16 @@ extern void *data_ov127_020b5cac[];
 extern void *data_ov127_020b6280[];
 extern void *data_ov127_020b6854[];
 extern void *data_ov127_020b6e28[];
-u16 func_ov127_020a4ff0(void);
-void func_ov127_020a521c(void);
-s32 func_ov127_020a6c18(void);
+u16 CopyMicSamples(void);
+void StopMicSampling(void);
+s32 IsMicSampleAnalysisActive(void);
 void StopMicSampleAnalysis(void);
-void func_ov127_020a4fb4(u32 a);
-u32 func_ov127_020a5254(void);
-void func_ov127_020a532c(void);
-void func_ov127_020a5378(void);
-void func_ov127_020a6bd0(u8 a);
-void func_ov127_020a6c28(void);
+void WriteMicAmpGain(u32 a);
+u32 StartMicSampling(void);
+void InitMicHardware(void);
+void InitMicSampleAnalysisFromState(void);
+void SetMicLimitLevel(u8 a);
+void StartMicSampleAnalysis(void);
 
 extern Unk020ccd94Fn gMultiObstacleStateAdvanceFuncs[];
 extern Unk020ccd94FnB gMultiFollowerStateAdvanceFuncs[];
@@ -1335,14 +1335,14 @@ extern u8 gIsCharacterIndicatorShown;
 
 extern u16 gCharacterIndicatorAngle;
 
-extern UnkStruct_020bf710 *gCharacters;
+extern MultiCharacter *gCharacters;
 
 extern Unk0205a70c *gCharacterStruggleAnm;
 
 typedef struct Unk020b3870 Unk020b3870;
 extern Unk020b3870 *gIndicator;
 
-extern void (*gFallOutCallback)(UnkStruct_020bf710 *a);
+extern void (*gFallOutCallback)(MultiCharacter *a);
 
 extern Unk0205a70c *gCharacterJumpAnm;
 
@@ -1356,7 +1356,7 @@ extern Unk0205a70c *gCharacterSdownAnm;
 
 extern Unk0205a70c *gCharacterFirejmpAnm;
 
-extern void (*gContactCallback)(UnkStruct_020bf710 *a, UnkStruct_020bf710 *b);
+extern void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
 
 extern Unk0205a70c *data_ov129_02121adc;
 

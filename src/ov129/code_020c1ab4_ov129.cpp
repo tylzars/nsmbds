@@ -51,11 +51,11 @@ void UnkStruct_020c3294::StartFallingMove() {
 }
 
 void UnkStruct_020c3294::AdvanceFallingMove() {
-    if (mUnk_1c == 1) {
+    if (mRibbonContactKind == 1) {
         StartImpulseMove();
         return;
     }
-    if (mUnk_1c == 2) {
+    if (mRibbonContactKind == 2) {
         StartImpulseMoveWithEmitters();
         return;
     }
@@ -86,7 +86,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
                 return;
             }
         }
-    } else if (mUnk_1c == 3) {
+    } else if (mRibbonContactKind == 3) {
         func_v4();
         mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
     }
@@ -209,12 +209,12 @@ void UnkStruct_020c3294::StartLaunchAlternatingSide() {
 
 void UnkStruct_020c3294::StartImpulseMove() {
     RefreshSpeedsAddingToSquared(96);
-    s32 v1 = mUnk_14;
-    s32 v2 = mUnk_18;
+    s32 v1 = mCrossOffset;
+    s32 v2 = mCrossHalfLength;
     if (v1 < 0) {
         v1 = -v1;
     }
-    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 *p1 = &mCrossDirection;
     UnkStruct_02039208 contactVector(*p1);
     s32 velocityAlongContact = func_ov129_020c1ed0_dot(&mVelocity, contactVector);
     {
@@ -305,7 +305,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
             StartSoundBySideForLocalPlayer();
         }
-    } else if (mUnk_1c == 3) {
+    } else if (mRibbonContactKind == 3) {
         func_v4();
         mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
     }
@@ -321,12 +321,12 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
 
 void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     RefreshSpeedsAddingToSquared(96);
-    s32 v1 = mUnk_14;
-    s32 v2 = mUnk_18;
+    s32 v1 = mCrossOffset;
+    s32 v2 = mCrossHalfLength;
     if (v1 < 0) {
         v1 = -v1;
     }
-    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 *p1 = &mCrossDirection;
     UnkStruct_02039208 v3(*p1);
     s32 v4 = func_ov129_020c1ed0_dot(&mVelocity, v3);
     {
@@ -433,7 +433,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
             }
             StartSoundBySideForLocalPlayer();
         }
-    } else if (mUnk_1c == 3) {
+    } else if (mRibbonContactKind == 3) {
         func_v4();
         mVelocity.x *= -1;
     }
