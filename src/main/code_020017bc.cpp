@@ -9,7 +9,7 @@
 
 s32 UnkStruct_020ceb64::AdvanceOnExecute() {
     if (gSecondStartupThreadDone == 0) {
-        gSecondStartupThreadDone = func_02004c30();
+        gSecondStartupThreadDone = TryFreeThreadStackIfTerminated();
         if (gSecondStartupThreadDone == 0) {
             return 1;
         }

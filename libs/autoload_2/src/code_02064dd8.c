@@ -14,7 +14,7 @@ extern u8 data_02094444[200];
 
 struct OSThreadQueue;
 extern void OSi_RescheduleThread(void);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void OSi_UnlockAllMutex(OSThread *thread);
 
 void OSi_InsertThreadToList(OSThread *thread) {
@@ -169,7 +169,7 @@ void OSi_ExitThread_Destroy(void) {
     OS_WakeupThread(&a->mJoinQueue);
     OS_EnableScheduler();
     OSi_RescheduleThread();
-    func_020045ec();
+    HaltWithRegisters();
 }
 
 void OS_JoinThread(OSThread *thread) {

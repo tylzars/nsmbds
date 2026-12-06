@@ -2,7 +2,7 @@
 #include "code_02057678.h"
 #include "code_02056c38.h"
 
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 
 #include "autoload_3/data_0208fe9c.h"
 extern u32 (*data_02085338)(u32, u32);
@@ -56,7 +56,7 @@ u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *a, Unk02057268 *b) {
     } else if (func_02057520_inline3(a, 0x4e465452, 1)) {
         c = 1;
     } else {
-        func_020045ec();
+        HaltWithRegisters();
     }
     NNSi_G2dUnpackNFT(a);
     d = FindPartByTag(a, 0x46494e46);

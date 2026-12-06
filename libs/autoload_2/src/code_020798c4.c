@@ -12,7 +12,7 @@ extern Unk0209804c *data_0209804c;
 extern void MBi_CheckWmErrcode(u16 a, s32 b);
 extern void MBi_OnInitializeDone(void);
 extern u32 MBi_IsSendEnabled(void);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void OS_SpinWait(u32 a);
 
 u32 data_02085768 = 1;
@@ -177,7 +177,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
                     p_mbi_param->mUnk_51c(33, a);
                     return;
                 case 22:
-                    func_020045ec();
+                    HaltWithRegisters();
                     return;
                 case 23:
                     break;

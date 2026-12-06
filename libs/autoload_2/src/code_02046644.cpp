@@ -909,7 +909,7 @@ u16 func_0204afdc(void) {
 }
 
 extern "C" s32 _u32_div_f(s32 a, s32 b);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void WBT_End(void);
 extern void WBT_SetOwnAid(u32 a);
 extern s32 WBT_AidbitmapToAid(s32 a);
@@ -1074,7 +1074,7 @@ void func_0204ab94(Unk0204a1ccE *a) {
         return;
     }
     func_0204c09c(9);
-    func_020045ec();
+    HaltWithRegisters();
 }
 
 BOOL func_0204ab44(void) {
@@ -1258,7 +1258,7 @@ void func_0204a640(s32 a, s32 b) {
     data_0208b838.mUnk_0c = x.mUnk_16[6];
     data_0208b7b0 = func_02045040(data_0208b7fc, 0xc000, 32);
     if (MB_Init((u32) data_0208b7b0, (MBUserInfo *) &x, a, b, 1) != 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     MB_SetParentCommParam(0x100, 3);
     MB_CommSetParentStateCallback((void (*)(s32, s32, s32)) func_02049db4);
@@ -1274,7 +1274,7 @@ void func_0204a5e8(const u8 **a, u16 b) {
     if (func_0204a500(a) != 0) {
         return;
     }
-    func_020045ec();
+    HaltWithRegisters();
 }
 
 extern u8 data_02085220[];
@@ -1556,7 +1556,7 @@ void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
     case 11:
         break;
     default:
-        func_020045ec();
+        HaltWithRegisters();
         break;
     }
 }
@@ -2110,7 +2110,7 @@ void func_02048ed4(Unk02048ed4 *a) {
     func_020487c0((Unk02048120 *)h, a->mUnk_38);
     data_0208b7c4->mUnk_1c = a;
     if (func_020494f8(0, 1, h->mUnk_0b04 + a->mUnk_2c, a->mUnk_38) == 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 
@@ -2437,7 +2437,7 @@ void func_020484b0(Unk020484b0 *a) {
             return;
         }
         if (func_020494f8(2, 1, d->mUnk_b0c, 1) == 0) {
-            func_020045ec();
+            HaltWithRegisters();
         }
         return;
     case 12:
@@ -2474,7 +2474,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
 
     e = (Unk0208b7c4 *) c(d, 0x39c0, 0);
     if (e == 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     data_0208b7c4 = e;
     FS_Init(-1);
@@ -2493,7 +2493,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     e->mUnk_2c = 14;
     data_0208b80c = 0;
     if (WM_SetPortCallback(f, (void (*)(void *)) func_02048c50, NULL) != 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 

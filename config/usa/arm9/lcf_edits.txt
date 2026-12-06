@@ -2,12 +2,12 @@
 
 
 alias _Z13func_02004598v func_02004598 0
-alias func_020045ec _Z13func_020045ecv 0
+alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
 alias _ZN18UnkStruct_0201325cD2Ev _ZN18UnkStruct_0201325cD1Ev 0
 
-alias func_02007f70 _ZN18UnkStruct_020076ac13func_02007f70Ev 0
-alias func_020083cc _ZN18UnkStruct_020076ac13func_020083ccEhii 0
+alias UpdateTransition _ZN18UnkStruct_020076ac16UpdateTransitionEv 0
+alias SetupTransition _ZN18UnkStruct_020076ac15SetupTransitionEhii 0
 
 
 alias _Z13func_02044308Pvj func_02044308 0

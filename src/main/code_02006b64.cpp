@@ -569,7 +569,7 @@ void func_020072b4(void) {
     reg_G3_SWAP_BUFFERS = (data_02085a78 << 1) | data_02085a74;
 }
 
-void func_02007278(void) {
+void ResetGeometryEngineIfPowered(void) {
     u32 a;
 
     a = reg_GX_POWCNT & 0x20e;
@@ -653,7 +653,7 @@ void func_0200700c(void) {
 }
 
 BOOL func_02006fb8(void) {
-    func_02007278();
+    ResetGeometryEngineIfPowered();
     func_0200761c();
     func_02006f40();
     func_02006f14();
@@ -685,7 +685,7 @@ void func_02006f40(void) {
 
 void func_02006f14(void) {
     if (data_02085b14 != 0) {
-        data_02085b14->func_02007f70();
+        data_02085b14->UpdateTransition();
     }
 }
 

@@ -38,14 +38,14 @@ const u32 data_02026248[4] = {0x1000, 0x0, 0x0, 0x1000};
 
 u8 data_02039808[8] = {'M', 'a', 'r', 'i', 'o', '2', 'd', '\0'};
 
-void func_020051ec(void) {
+void EnableLcdPowerAndRestoreBacklight(void) {
     s32 a;
 
     a = 1;
     while (PM_GetLCDPower() != 1 && PM_SetLCDPower(a) != 1) {
-        func_02005924();
+        SuspendUntilNextIrq();
     }
-    func_02005510();
+    RestoreBacklightOrHalt();
     data_0208596c = 7;
 }
 
@@ -60,9 +60,9 @@ void func_02005198(void) {
         if (a > 0) {
             a -= b;
         } else {
-            func_02005230();
+            UpdateSleep();
         }
-        func_020058c0();
+        SuspendUntilIrqCountThenCallback();
         data_02039824();
     }
 }
@@ -70,8 +70,8 @@ void func_02005198(void) {
 void func_0200514c(u32 a) {
     if (data_0208596c != 0) {
         do {
-            func_02005230();
-            func_020058c0();
+            UpdateSleep();
+            SuspendUntilIrqCountThenCallback();
             data_02039824();
         } while (data_0208596c != 0);
     }
@@ -109,7 +109,7 @@ s32 func_020050c0(void) {
 
 void func_020050bc(void) {}
 
-BOOL func_02005098(void) {
+BOOL StopAllDma(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -131,11 +131,11 @@ void func_02004f3c(void) {
     GX_VBlankIntr(1);
     a = ConnectionMB_IsMultiBootChild();
     func_01ffd0b0();
-    func_020046d8();
+    ResetDisplayRegisters();
     PM_Init();
     InitBackupAndStoreString((void *) 0xd01, data_02039808);
     func_02013100();
-    func_02009424();
+    InitFileSystem();
     func_020097d0();
     if (a != 0) {
         OS_DisableIrqMask(0x100000);
@@ -173,11 +173,11 @@ void func_02004f3c(void) {
     func_02005620();
 }
 
-void func_02004ea8(void) {
-    func_02005924();
+void MainLoop(void) {
+    SuspendUntilNextIrq();
     GX_DispOn();
     while (1) {
-        func_02005230();
+        UpdateSleep();
         func_02021654();
         func_0200a594();
         func_02006fac();
@@ -190,7 +190,7 @@ void func_02004ea8(void) {
         NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = (data_02085a78 << 1) | data_02085a74;
         func_0201031c();
-        func_020058c0();
+        SuspendUntilIrqCountThenCallback();
         func_02010094();
         func_02014a30();
         func_02006f6c();
@@ -208,22 +208,22 @@ void func_02004e78(void) {
 void func_02004e5c(void) {
     func_02004e78();
     func_02004f3c();
-    func_02004ea8();
+    MainLoop();
 }
 
 void func_02004e20(void) {
     OS_Init();
     func_020050bc();
-    CARD_SetPulledOutCallback((s32(*)(s32)) func_02005098);
+    CARD_SetPulledOutCallback((s32(*)(s32)) StopAllDma);
     data_020850e8 = 1;
     func_020455d8();
     func_02012764();
 }
 
 void func_02004dfc(u32 a) {
-    func_02009510((u32) SDK_OVERLAY_OV001_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV001_ID);
     InitFileIdRangeFromBuildtime();
-    func_020094b8((u32) SDK_OVERLAY_OV001_ID);
+    DecrementOverlayCountOrHalt((u32) SDK_OVERLAY_OV001_ID);
 }
 
 void func_02004d90(s32 p) {
@@ -233,7 +233,7 @@ void func_02004d90(s32 p) {
     if (a != 0) {
         func_020125e8();
     }
-    func_02009510((u32) SDK_OVERLAY_OV000_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV000_ID);
     func_02004dfc(a);
     func_0200a0b4();
     data_0203981c = func_020050ec;
@@ -241,37 +241,39 @@ void func_02004d90(s32 p) {
     data_02039824 = func_020050c0;
 }
 
-BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
-    if (data_0208589c != 0) {
-        a(b);
+BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u32 priority, void *stackBlock,
+                              u32 stackSize) {
+    if (gThreadCreated != 0) {
+        threadFunction(threadArgument);
         return 1;
     }
-    data_0208589c = 1;
-    s32 f = e;
-    if (d == 0) {
-        data_020858a4 = data_0208b720;
-        d = func_02044b3c(data_0208b720, f, -4);
-        data_020858a8 = d;
+    gThreadCreated = 1;
+    s32 signedStackSize = stackSize;
+    if (stackBlock == 0) {
+        gThreadStackHeap = data_0208b720;
+        stackBlock = func_02044b3c(data_0208b720, signedStackSize, -4);
+        gThreadStackBlock = stackBlock;
     }
-    OS_CreateThread(&data_020858ac, a, b, (u8 *) d + f, f, c);
-    OS_SetThreadStackWarningOffset(&data_020858ac, 0x400);
-    func_020456c0(&data_020858ac, data_0208b72c);
-    OS_WakeupThreadDirect(&data_020858ac);
+    OS_CreateThread(&gThread, threadFunction, threadArgument, (u8 *) stackBlock + signedStackSize, signedStackSize,
+                    priority);
+    OS_SetThreadStackWarningOffset(&gThread, 0x400);
+    func_020456c0(&gThread, data_0208b72c);
+    OS_WakeupThreadDirect(&gThread);
     return 0;
 }
 
-BOOL func_02004c30(void) {
-    if (data_0208589c == 0) {
+BOOL TryFreeThreadStackIfTerminated(void) {
+    if (gThreadCreated == 0) {
         return 1;
     }
-    if (OS_IsThreadTerminated(&data_020858ac) == 0) {
+    if (OS_IsThreadTerminated(&gThread) == 0) {
         return 0;
     }
-    if (data_020858a8 != 0) {
-        func_02044b20(data_020858a4, data_020858a8);
-        data_020858a8 = 0;
+    if (gThreadStackBlock != 0) {
+        func_02044b20(gThreadStackHeap, gThreadStackBlock);
+        gThreadStackBlock = 0;
     }
-    data_0208589c = 0;
+    gThreadCreated = 0;
     return 1;
 }
 
@@ -279,7 +281,7 @@ void func_02004c24(void) {
     func_020056a8();
 }
 
-void func_02004be0(void) {
+void DisableEachVramBank(void) {
     GX_DisableBankForLCDC();
     GX_DisableBankForBG();
     GX_DisableBankForOBJ();
@@ -295,8 +297,8 @@ void func_02004be0(void) {
     GX_DisableBankForSubOBJExtPltt();
 }
 
-void func_020046d8(void) {
-    if (func_0200563c() == 0 || func_0200565c() == 1) {
+void ResetDisplayRegisters(void) {
+    if (func_0200563c() == 0 || GetMainFunctionIndex() == 1) {
         MIi_CpuClear16(0xffff, (void *) HW_BG_PLTT, 2);
         MIi_CpuClear16(0xffff, (void *) HW_DB_BG_PLTT, 2);
     } else {
@@ -305,7 +307,7 @@ void func_020046d8(void) {
     }
     reg_GX_POWCNT |= 0x8000;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
-    func_02004be0();
+    DisableEachVramBank();
     GX_HBlankIntr(0);
     GX_VBlankIntr(1);
     GX_SetGraphicsMode(1, 0, 0);

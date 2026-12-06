@@ -72,7 +72,7 @@
 - A temporary that reuses an older local can need a local of its own: the separate local changes the registers of the
   old one's later uses.
 - A value read once at the top that takes the last register, where an early one comes out -> a `T *const p = global;`
-  declaration at the top (func_02005eb0).
+  declaration at the top (PrintHaltScreenInfo).
 - A member value kept for several inline tests, in the wrong register with the locals around it -> a local for the
   value, passed to each test, its declaration among theirs (UnkStruct_020a4820::ResolveSlotObjectContact).
 - A pointer local and a shared zero in each other's registers -> the pointer set as the first statement after the calls,
@@ -195,7 +195,7 @@
 - A masked value on the stack above a shared address -> written twice, not in a local
   (UnkStruct_020b2408::func_ov000_020bc884).
 - Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mUnk_5be[i]`, no pointer
-  local, and a vector's fields passed as `&e.x` (func_02007f70).
+  local, and a vector's fields passed as `&e.x` (UpdateTransition).
 - `add rX, rY, #0x7800` for a store made before the stored value, or the strides of nested arrays multiplied in another
   order -> the real member arrays (`mUnk_7824[i].mUnk_000[j].mUnk_06`), not sums on a byte pointer
   (UnkStruct_020b2408::func_ov000_020b1194).
@@ -219,7 +219,7 @@
   `p->arr[i].m |= x` (MBi_CommParentRecvDataPerChild).
 - An index recomputed as `b - 1` at some uses and copied with `mov` at others -> a local for it and `b - 1` written out
   in those statements (MBi_CommParentRecvDataPerChild).
-- `ldr [r, #100]!` and then `[r, #4]` -> `u32 *p = &g[25];` with `p[0]`, `p[1]` (func_02005eb0).
+- `ldr [r, #100]!` and then `[r, #4]` -> `u32 *p = &g[25];` with `p[0]`, `p[1]` (PrintHaltScreenInfo).
 - The address of a member object passed to a method in a loop, kept in `fp` and made before the loop (`add fp, sl,
   #464`, then the constants) -> a pointer in two steps beside the call, `T *v = (T *) this; v = (T *) ((u8 *) v +
   0x1d0);` (UnkStruct_02188984::func_ov097_021872d0).
@@ -519,7 +519,7 @@
   (UnkStruct_020ee5b0::ResolveContacts, ResolveContacts).
 - The same zero stored to several stack slots before a loop and loaded back as call arguments -> plain literal `0`
   arguments, made once before the loop, not a local array of zeros; each loop has its own counter and pointer
-  (func_02009560).
+  (TryLoadOverlayAndCountReference).
 - A sum started from a copy of the loop counter's zero (`mov fp, r7`) and stepped by a local each turn -> no sum in the
   source, `e * i` at its uses (UnkStruct_020cbb38::AddPieces).
 - Two values that step by 32 in the outer loop, the second after the first -> no counters of their own: both from the
@@ -772,7 +772,7 @@
 - Argument registers rotated at one call -> compare the call with what the callee stores each parameter into; the
   arguments may be in another order (UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch).
 - A call result tested and passed to the next call of a loop condition -> its own local, `while ((w = f(a, m, z)) != -1
-  && g(c, m, w) != 0)`, while the size argument keeps its register (func_02008a6c).
+  && g(c, m, w) != 0)`, while the size argument keeps its register (LoadOpenFileStreamed).
 - Arguments of a call prepared in pieces around two `cond ? a : b` arguments (`sub` and `eor` first, their `and #255`
   later) -> each piece in its own local before the call, the narrowing one in a `u8` local placed before the last
   conditional; the local of the first piece declared before the others (ObjE3Ring::func_ov054_02153604).
@@ -1058,7 +1058,7 @@
 - A post-indexed load `ldr rX, [rY], #4` in a block whose values stand in their source order (three loads of a vector x,
   y, z, then their shifts) -> the read and the step are two statements, `x = *p; p++;`, not `x = *p++`
   (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
-- `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again (func_02005eb0).
+- `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again (PrintHaltScreenInfo).
 - A test of a point against a rectangle -> the far edges computed first, then a pointer to the point and its two fields,
   then one `&&` chain on the array elements (func_ov000_02098908, func_ov079_0217af9c).
 

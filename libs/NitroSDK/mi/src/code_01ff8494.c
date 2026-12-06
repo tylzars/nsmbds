@@ -1,6 +1,6 @@
 #include "code_01ff8494.h"
 
-void func_020045ec(void);
+void HaltWithRegisters(void);
 
 void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
     s32 channel;
@@ -29,7 +29,7 @@ void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
         }
         if (timing == 0x18000000 || timing == 0x20000000 || timing == 0x28000000 || timing == 0x30000000 ||
             timing == 0x38000000 || timing == 0x8000000 || timing == 0x10000000) {
-            func_020045ec();
+            HaltWithRegisters();
         }
     }
 }

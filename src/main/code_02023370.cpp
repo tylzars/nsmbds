@@ -84,12 +84,12 @@ void func_02023544(void) {
     InitTick();
     GetScaledTick();
     func_01ffd0b0();
-    func_020046d8();
+    ResetDisplayRegisters();
     PXI_Init();
     func_0202176c();
     func_02010444(4);
     InitBackupAndStoreString((void *) 0xd01, data_0203cfe4);
-    func_02009424();
+    InitFileSystem();
     func_020097d0();
     if (a != 0) {
         OS_DisableIrqMask(0x100000);
@@ -120,7 +120,7 @@ void KeyHistoryMainLoop(void) {
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, -16);
     while (1) {
         data_0208b534 = 11;
-        func_02005230();
+        UpdateSleep();
         data_0208b534 = 2;
         func_02023e00();
         data_0208b534 = 22;
@@ -145,7 +145,7 @@ void KeyHistoryMainLoop(void) {
         OS_DisableIrqMask(1);
         FlushAndSwapBuffersIfEnabled();
         data_0208b534 = 7;
-        func_020058c0();
+        SuspendUntilIrqCountThenCallback();
         data_0208b534 = 21;
         func_02010094();
         func_02005938(0);
@@ -166,7 +166,7 @@ void func_02023434(void) {
 
 void func_0202337c(u32 b) {
     u32 a;
-    func_02009510((u32) SDK_OVERLAY_OV130_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV130_ID);
     data_0208b528 = 1;
     a = ConnectionMB_IsMultiBootChild();
     func_ov130_02123904();

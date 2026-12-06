@@ -19,7 +19,7 @@ extern Unk02098060 data_02098060;
 extern void MBi_CheckWmErrcode(u16 a, s32 b);
 extern u32 MBi_IsSendEnabled(void);
 extern u32 MBi_CommEnd(void);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 
 extern u16 data_0208576c[];
@@ -227,7 +227,7 @@ void MBi_ChildCallback(WirelessMessage *a) {
         case 0x80:
             switch (a->mState) {
                 case 22:
-                    func_020045ec();
+                    HaltWithRegisters();
                     break;
                 case 23:
                     break;

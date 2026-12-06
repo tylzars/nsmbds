@@ -55,7 +55,7 @@ void func_02006f40(void);
 void func_02007168(void);
 void func_020071d0(void);
 void func_02007238(const MtxFx43 *a);
-void func_02007278(void);
+void ResetGeometryEngineIfPowered(void);
 void func_020072b4(void);
 void func_0200738c(void);
 void func_0200761c(void);

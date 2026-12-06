@@ -144,7 +144,7 @@ u32 func_0200fae0(u8 a) {
             }
         }
         data_02088860();
-        func_02005230();
+        UpdateSleep();
     }
     n = 0;
     for (j = 0; j < data_0208882c; j++) {

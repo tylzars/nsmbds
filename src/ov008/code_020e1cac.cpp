@@ -81,7 +81,7 @@ void func_ov008_020e29cc(void) {
     func_0200b87c();
     data_02087700 = 0;
     func_0200b83c(0);
-    func_02009a30(0x75c, 0, 1);
+    LoadMainObjPalette(0x75c, 0, 1);
     data_ov008_020f15d0.func_020144a8();
     data_ov008_020f15d0.func_0201443c();
     data_ov008_020f15c0 = func_020087f0(func_02017190(0));

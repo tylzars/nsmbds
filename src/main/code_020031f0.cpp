@@ -29,9 +29,9 @@ UnkStruct_020031f0 *func_02003844(void) {
 void func_020037e4(s32 param_0) {
     func_0200917c(9, 0);
     func_0200917c(5, 0);
-    func_02009510((u32) SDK_OVERLAY_OV011_ID);
-    func_02009510((u32) SDK_OVERLAY_OV010_ID);
-    func_02009510((u32) SDK_OVERLAY_OV052_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV011_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV010_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV052_ID);
     InitMainScreenLoadOverlaysAndFiles();
     func_020125c4();
     func_02011c64();
@@ -52,7 +52,7 @@ void func_0200379c(s32 a, UnkStruct_020031f0 *b) {
     b->func_02003250(a);
 }
 
-void UnkStruct_020031f0::func_02003580() {
+void UnkStruct_020031f0::SetupMainAndSubScreens() {
     DisableEachBank();
     GX_SetBankForOBJ(1);
     GX_SetBankForSubBG(0x80);
@@ -87,24 +87,24 @@ void UnkStruct_020031f0::func_02003580() {
         data_0208ae54[0] = 0;
         data_0208ae54[1] = 1;
     }
-    mUnk_64.func_02003f3c();
+    mUnk_64.LoadSubScreen();
 }
 
 s32 UnkStruct_020031f0::TryInitOnCreate() {
     u16 s;
 
     s = 0;
-    data_02088f48.mUnk_00.func_020083cc(0, 1, 0);
+    data_02088f48.mUnk_00.SetupTransition(0, 1, 0);
     GX_LoadBGPltt(&s, 0, 2);
     data_02088f30 = 0;
-    func_02003580();
+    SetupMainAndSubScreens();
     func_02010a84();
     func_02010a3c();
     mState = 0;
     func_02006674(1);
     mUnk_100 = 0;
-    data_02088f48.mUnk_00.mUnk_5ac[0] = 0x1000;
-    data_02088f48.mUnk_00.mUnk_5ac[1] = 0x1000;
+    data_02088f48.mUnk_00.mLevel[0] = 0x1000;
+    data_02088f48.mUnk_00.mLevel[1] = 0x1000;
     data_02085a84 = 2;
     mUnk_e4.func_02010bb0(2, func_0200379c, this);
     mUnk_104 = 0;

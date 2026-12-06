@@ -29,7 +29,7 @@ extern u32 MBi_defaultLoadSegList[];
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
 extern u32 MBi_SendMP(u32 a, s32 b, s32 c);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern s32 _u32_div_f(s32 a, s32 b);
 extern s32 MBi_GetGgid(void);
 extern u16 MBi_GetTgid(void);
@@ -498,7 +498,7 @@ void MBi_SetSegmentInfo(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d) {
             c->mUnk_0c = 0;
             return;
         }
-        func_020045ec();
+        HaltWithRegisters();
         return;
     case 1:
         q = a->mUnk_038;
@@ -525,7 +525,7 @@ void MBi_SetSegmentInfo(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d) {
             f1 = 1;
         }
         if (f1 == 1) {
-            func_020045ec();
+            HaltWithRegisters();
         }
         c->mUnk_08 = q[1];
         c->mUnk_04 = q[0];

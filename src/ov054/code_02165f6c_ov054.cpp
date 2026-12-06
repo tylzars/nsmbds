@@ -111,7 +111,7 @@ void Unk0217199c::func_ov054_02166594() {
 
 void Unk0217199c::func_ov054_02166504(UnkStruct_02018b68 *b, u32 c) {
     if (c >= 3) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     const Unk0217199cC *v3 = &data_ov054_0216c3b4[c];
     mUnk_c70 = v3;

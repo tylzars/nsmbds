@@ -1,9 +1,9 @@
     .text
-    .extern _Z13func_020045f8Pv
+    .extern _Z16HaltWithSnapshotPv
     .arm
 
 // Builds a register snapshot on the stack (cpsr, r0-r14 with sp as it was before the call, -1 in the pc slot) and calls
-// func_020045f8 with it; when that returns, returns to the caller with the stack restored.
+// HaltWithSnapshot with it; when that returns, returns to the caller with the stack restored.
     .global func_02004598
     .type func_02004598, @function
 func_02004598:
@@ -21,7 +21,7 @@ func_02004598:
     // pc slot = -1
     mvn r2, #0
     str r2, [sp, #64]
-    bl _Z13func_020045f8Pv
+    bl _Z16HaltWithSnapshotPv
     // r3 = the saved lr; drop the snapshot and return through it
     ldr r3, [sp, #60]
     add sp, sp, #68

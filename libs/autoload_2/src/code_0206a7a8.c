@@ -15,7 +15,7 @@
 extern void CARD_Init(void);
 extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dma), void *callbackArg,
                           s32 isAsync);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 
 #include "autoload_3/data_020960f8.h"
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
@@ -30,7 +30,7 @@ void FS_AttachOverlayTable(u32 selector, u32 data, u32 size) {
     if (data != 0 && selector == 0) {
         e = DGT_SetOverlayTableMode(1);
         if (FSi_CompareDigest((const Unk0206ae18 *)SDK_OVERLAYTABLE_DIGEST, (const u8 *)data, size) == 0) {
-            func_020045ec();
+            HaltWithRegisters();
         }
         DGT_SetOverlayTableMode(e);
     }

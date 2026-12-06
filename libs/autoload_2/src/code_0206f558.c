@@ -11,7 +11,7 @@ extern Unk0206f480 *wm9buf;
 #include "autoload_3/data_02096b48.h"
 #include "autoload_3/data_02096b98.h"
 
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void WmClearFifoRecvFlag(void);
 extern s32 WMi_CheckInitialized(void);
 
@@ -68,7 +68,7 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     if (d >= 0x2c) {
         if (d == 0x80) {
             if (callback->mUnk_02 == 0x13) {
-                func_020045ec();
+                HaltWithRegisters();
             }
             e = p->mUnk_0c8;
             if (e != 0) {

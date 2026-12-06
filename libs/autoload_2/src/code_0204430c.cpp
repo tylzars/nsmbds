@@ -17,7 +17,7 @@ extern Unk02044444 data_02080224;
 extern MtxFx43 data_0208022c;
 extern const s16 data_02080304[];
 
-void func_020045ec(void);
+void HaltWithRegisters(void);
 void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 void MTX_RotZ43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
@@ -66,7 +66,7 @@ s32 func_02044bf4(Unk02044cc8 *a) {
     func_020451f8(a);
     b = a->func_v19();
     if (b == 0 && (a->mUnk_10 & 0x4000)) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     func_020451dc(a);
     return b;
@@ -311,7 +311,7 @@ void func_020445e0(void) {
     TP_RequestAutoSamplingStartAsync(0, 4, (TPData *) data_0208b6a0, 9);
     TP_WaitBusy(2);
     if (TP_CheckError(2)) {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 

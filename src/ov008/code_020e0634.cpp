@@ -362,7 +362,7 @@ BOOL EndKp::func_ov008_020e0fa0() {
     mUnk_60 = data_0208b6e8;
     DrawWithScale(&v1);
     if (mUnk_d4 != 0 && mUnk_d6 == 0) {
-        mUnk_dc.func_02007f70();
+        mUnk_dc.UpdateTransition();
     }
     return 1;
 }
@@ -449,7 +449,7 @@ void EndKp::func_ov008_020e0a7c() {
     if (mUnk_d4 == 0) {
         mUnk_dc.mUnk_5bc[data_02085a7c] |= 1;
         mUnk_dc.mUnk_5bc[data_02085a7c] &= ~2;
-        mUnk_dc.func_020083cc(2, 0, 0);
+        mUnk_dc.SetupTransition(2, 0, 0);
         mUnk_dc.mUnk_5bc[0] |= 1;
         mUnk_dc.mUnk_5bc[0] &= ~2;
         mUnk_dc.func_02007cf8(0x4b, 0);

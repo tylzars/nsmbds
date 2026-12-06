@@ -70,7 +70,7 @@ void func_02017560(void) {
 
     data_0208adbc = &v;
     func_0201739c();
-    func_020051ec();
+    EnableLcdPowerAndRestoreBacklight();
     func_02012398(0xee, NULL);
     func_02017314();
     data_02039824 = func_02017274;
@@ -122,7 +122,7 @@ void func_02017314(void) {
     func_02006fac();
     data_0208adbc->func_02018060();
     data_0208b668++;
-    func_02005910();
+    SuspendUntilIrqCountReached();
     func_02010094();
     func_020123d8();
     func_02014a30();

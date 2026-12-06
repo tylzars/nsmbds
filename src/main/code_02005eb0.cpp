@@ -261,39 +261,39 @@ void func_02006444(u32 a) {
     }
 }
 
-void func_02006438(u16 *a, u16 b, s8 c) {
+void WriteMapEntry(u16 *a, u16 b, s8 c) {
     *a = b + c;
 }
 
-void func_020063f8(u16 *a, u16 b, const char *c) {
+void PrintStringToMap(u16 *a, u16 b, const char *c) {
     s32 d;
     d = *c;
     while (d != 0) {
-        func_02006438(a, b, *(c++));
+        WriteMapEntry(a, b, *(c++));
         a++;
         d = *c;
     }
 }
 
-void func_020063c4(u16 *a, u16 b, const char *c, char *d) {
+void PrintFormattedToMap(u16 *a, u16 b, const char *c, char *d) {
     char v1[129];
 
     OS_VSNPrintf(v1, 129, c, d);
-    func_020063f8(a, b, v1);
+    PrintStringToMap(a, b, v1);
 }
 
 void func_020063ac(UnkStruct_02005eb0 *a, u16 *b, const char *c) {
-    func_020063f8(b, a->mUnk_02, c);
+    PrintStringToMap(b, a->mUnk_02, c);
 }
 
 void func_02006370(UnkStruct_02005eb0 *a, u16 *b, const char *c, ...) {
     char *d;
 
     d = (char *) (((u32) &c & ~3) + 4);
-    func_020063c4(b, a->mUnk_02, c, d);
+    PrintFormattedToMap(b, a->mUnk_02, c, d);
 }
 
-BOOL func_02006300(u32 a, u32 b) {
+BOOL IsRangeInRamOrDtcm(u32 a, u32 b) {
     u32 c;
     u32 d;
     u32 e;
@@ -323,7 +323,7 @@ void func_0200626c(u16 *a, u32 b, u32 c) {
         return;
     }
     do {
-        if (func_02006300((u32) e, 4) == 0) {
+        if (IsRangeInRamOrDtcm((u32) e, 4) == 0) {
             return;
         }
         g.mUnk_02 = d;
@@ -342,19 +342,19 @@ void func_020061e4(void) {
     a.mUnk_00 = 0xd000;
     a.mUnk_02 = 0xd000;
     b = data_020859e8;
-    if (data_020859f8 != NULL) {
-        c = data_020859f8[14];
+    if (gRegisterSnapshot != NULL) {
+        c = gRegisterSnapshot[14];
     } else {
         c = data_020859f0;
     }
     func_02006370(&a, b + 0x20, "SP = %08X", c);
-    if (func_02006300(c, 4) == 0) {
+    if (IsRangeInRamOrDtcm(c, 4) == 0) {
         return;
     }
     func_0200626c(b + 0x40, c, 0x160);
 }
 
-void func_02005eb0(void) {
+void PrintHaltScreenInfo(void) {
     u16 *const b = data_020859ec;
     OSThread *f;
     s32 g;
@@ -384,12 +384,12 @@ void func_02005eb0(void) {
     if (d != 0xffff) {
         func_02006370(&a, b + 0xe0, "ProfName[%d]Step[%u]", d, data_0208fae8);
     }
-    u32 *const e = data_020859f8;
+    u32 *const e = gRegisterSnapshot;
     if (e != NULL) {
         for (u32 i = 0; i < 18; i++) {
             func_02006370(&a, b + (i + 2) * 32 + 20, "%.3s:%08X", data_02026258 + i * 3, e[i]);
         }
-        u32 *p = &data_020859f8[25];
+        u32 *p = &gRegisterSnapshot[25];
         func_02006370(&a, b + 0x294, "SPSR%08X", p[0]);
         func_02006370(&a, b + 0x2b4, "CP15%08X", p[1]);
     } else {

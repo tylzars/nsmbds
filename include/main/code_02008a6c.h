@@ -9,24 +9,24 @@ class Unk02044cc8;
 
 struct NNSFndArchive;
 
-struct Unk0203a6c0 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ Unk02044cc8 *mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ const char *mUnk_0c;
-    /* 10 */ const char *mUnk_10;
-    /* 14 */ void *mUnk_14;
+struct ArchiveSlot {
+    /* 00 */ void *mArchive;
+    /* 04 */ Unk02044cc8 *mHeap;
+    /* 08 */ u16 mFirstFileId;
+    /* 0a */ u16 mEndFileId;
+    /* 0c */ const char *mArchiveName;
+    /* 10 */ const char *mFilePath;
+    /* 14 */ void *mMemorySource;
 };
 
-struct Unk02085d0c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct LoadedOverlay {
+    /* 00 */ s32 mOverlayId;
+    /* 04 */ s32 mAddress;
+    /* 08 */ s32 mSize;
+    /* 0c */ s32 mReferenceCount;
 };
 
-extern Unk0203a6c0 data_0203a6c0[];
+extern ArchiveSlot gArchiveSlots[];
 extern u8 data_02026ce0[];
 extern u8 data_0203267c[];
 extern s8 data_0203a2cc;
@@ -40,21 +40,21 @@ void MI_UncompressLZ8(void *a, void *b);
 s32 MI_ReadUncompLZ8(MIUncompContextLZ *a, void *b, u32 c);
 }
 
-void func_020045ec(void);
-u32 func_020085e4(FSFile *a, const u8 *b);
-u32 func_02008648(FSFileID *a, const u8 *b);
+void HaltWithRegisters(void);
+u32 OpenFileOrHalt(FSFile *a, const u8 *b);
+u32 ConvertPathToFileIdOrHalt(FSFileID *a, const u8 *b);
 void func_02007684(const void *a, u32 b);
 void func_0200765c(const void *a, u32 b);
-BOOL func_02009560(u32 a);
+BOOL TryLoadOverlayAndCountReference(u32 a);
 
-void *func_02008a6c(FSFile *a, s32 b);
+void *LoadOpenFileStreamed(FSFile *a, s32 b);
 s32 func_02008cd8(const u8 *a, void *b, u32 c);
-s32 func_02008d14(FSFileID a, void *b, u32 c);
-s32 func_02008d80(FSFile *a, void *b, u32 c);
+s32 ReadFileIdToBuffer(FSFileID a, void *b, u32 c);
+s32 ReadOpenFileToBuffer(FSFile *a, void *b, u32 c);
 BOOL func_02008e00(void *a);
 FSFileID func_02008e2c(u32 a);
-BOOL func_02008e54(FSFile *a, u32 b);
-void *func_02008f50(u32 a);
+BOOL OpenFileByIdOrHalt(FSFile *a, u32 b);
+void *FindOrLoadArchiveFile(u32 a);
 void func_02008ff4(void);
 BOOL func_0200902c(s32 *a, s32 *b, s32 c, Unk02044cc8 *d);
 void func_02009084(void);
@@ -63,15 +63,15 @@ void func_020090f8(u32 a);
 BOOL func_02009134(const s32 *a, s32 b, Unk02044cc8 *c);
 BOOL func_0200917c(u32 a, Unk02044cc8 *b);
 BOOL func_02009190(u32 a, Unk02044cc8 *b);
-BOOL func_020091a4(u32 a, s32 b, Unk02044cc8 *c);
-void func_02009288(void *a, Unk02044cc8 *b);
-void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d);
+BOOL TryLoadArchiveSlot(u32 a, s32 b, Unk02044cc8 *c);
+void UnloadArchiveAndFree(void *a, Unk02044cc8 *b);
+void *LoadArchiveFromFile(const char *a, const char *b, Unk02044cc8 *c, s32 d);
 u16 func_0200936c(u32 a);
 u32 func_02009394(u32 a);
 void func_020093f8(s32 a, s32 b);
 BOOL func_02009410(u16 a);
-void func_02009424(void);
+void InitFileSystem(void);
 u32 func_02009478(u32 *a);
 void func_02009484(void);
-void func_020094b8(s32 a);
-void func_02009510(u32 p);
+void DecrementOverlayCountOrHalt(s32 a);
+void LoadOverlayOrHalt(u32 p);

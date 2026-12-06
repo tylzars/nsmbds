@@ -14,7 +14,7 @@ extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02097ec8.h"
 #include "code_0207a13c.h"
 
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void MBi_calc_sendblock(u32 a);
 extern s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
 extern s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
@@ -113,7 +113,7 @@ void MBi_ReloadCache(Unk02074b6cT *a) {
         FS_CloseFile(&file);
     }
     if (slot->mState != 2) {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 
@@ -173,7 +173,7 @@ s32 MBi_CommParentSendBlock(void) {
                     }
                 }
                 if (best == 0) {
-                    func_020045ec();
+                    HaltWithRegisters();
                 }
                 q->mUnk_00 = 2;
                 best->mState = 1;

@@ -212,14 +212,14 @@ BOOL func_0200e360(s32 a) {
     if (a == -1) {
         return 0;
     }
-    return func_02009560(a);
+    return TryLoadOverlayAndCountReference(a);
 }
 
 void func_0200e33c(s32 a) {
     if (a == -1) {
         return;
     }
-    func_020094b8(a);
+    DecrementOverlayCountOrHalt(a);
 }
 
 s32 func_0200e240(s32 a) {
@@ -285,7 +285,7 @@ void func_0200e0ac(s32 a) {
 }
 
 void func_0200e040(void) {
-    if (func_0200565c() == 0) {
+    if (GetMainFunctionIndex() == 0) {
         data_0208fafc = func_0200e240;
         data_0208fb00 = func_0200e198;
     } else {

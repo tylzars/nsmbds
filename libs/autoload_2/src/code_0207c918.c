@@ -14,7 +14,7 @@ extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 extern void WaitByLoop(s32 a);
 extern void DC_FlushAll(void);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void CTRDGi_SendtoPxi(u32 a);
 
 Unk020980c0 data_020980c0 __attribute__((aligned(32)));
@@ -93,7 +93,7 @@ void CTRDGi_CallbackForInitModuleInfo(s32 a, u32 b, s32 c) {
         CTRDGi_Work[0] = 1;
         return;
     }
-    func_020045ec();
+    HaltWithRegisters();
 }
 
 void CTRDGi_PulledOutCallback(s32 a, u32 b, s32 c) {
@@ -110,12 +110,12 @@ void CTRDGi_PulledOutCallback(s32 a, u32 b, s32 c) {
         CTRDG_TerminateForPulledOut();
         return;
     }
-    func_020045ec();
+    HaltWithRegisters();
 }
 
 void CTRDG_TerminateForPulledOut(void) {
     CTRDGi_SendtoPxi(2);
-    func_020045ec();
+    HaltWithRegisters();
 }
 
 void CTRDGi_InitCommon(void) {

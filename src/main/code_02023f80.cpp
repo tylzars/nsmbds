@@ -88,7 +88,7 @@ void func_02024650(u32 a, u32 b) {
 }
 
 void func_02024620(void) {
-    func_02005924();
+    SuspendUntilNextIrq();
     if (data_0208b578 != 0) {
         AdvanceSound();
     }
@@ -196,7 +196,7 @@ void func_0202411c(void) {
         b = 0;
     }
     func_02024244(a, b);
-    func_020051ec();
+    EnableLcdPowerAndRestoreBacklight();
     if (data_0208b578 != 0) {
         SetPlayableSeqCounts();
         func_ov130_021232bc(50);
@@ -241,7 +241,7 @@ void func_02023f80(u32 a, u32 b, BOOL c) {
         data_0208b590 = 14;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;
     }
-    func_020051ec();
+    EnableLcdPowerAndRestoreBacklight();
     if (data_0208b578 != 0) {
         func_ov130_02122e94();
         func_ov130_02123688(0);

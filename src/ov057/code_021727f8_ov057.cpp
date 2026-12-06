@@ -221,7 +221,7 @@ s32 UnkStruct_02175574::TryInitOnCreate() {
     mUnk_378.mUnk_08 = 0x6c;
     u32 v2 = mUnk_08 & 0xf;
     if (v2 > 1) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     func_ov057_02172eb8(v2);
     s32 v3 = 0x31000;

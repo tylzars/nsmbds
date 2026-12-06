@@ -1704,7 +1704,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     data_02087700 = 0x80;
     func_0200b83c(0);
     func_0200b83c(1);
-    func_02009a30(0x780, 0, 0);
+    LoadMainObjPalette(0x780, 0, 0);
     u8 *o = (u8 *) 0x6400000;
     u8 n = 0xff;
     for (s32 q = 0; q < 0x80; q++) {

@@ -71,7 +71,7 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
     func_0200b87c();
     data_02087700 = 0;
     func_0200b83c(0);
-    func_02009a30(0x75c, 0, 1);
+    LoadMainObjPalette(0x75c, 0, 1);
     mUnk_dc = func_020087f0(func_02017190(2));
     mUnk_64.func_020144a8();
     mUnk_64.func_0201443c();
@@ -182,7 +182,7 @@ s32 UnkStruct_020cccc8::AdvanceOnExecute() {
 }
 
 void UnkStruct_020cccc8::AdvanceState1() {
-    func_020051ec();
+    EnableLcdPowerAndRestoreBacklight();
     func_020045cc();
 }
 

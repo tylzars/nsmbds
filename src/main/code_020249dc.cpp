@@ -30,11 +30,11 @@ UnkStruct_0203d2d0::UnkStruct_0203d2d0() {
 }
 
 void func_02024ee8(void) {
-    func_020046d8();
+    ResetDisplayRegisters();
 }
 
 void func_02024ee0(void) {
-    func_02004be0();
+    DisableEachVramBank();
 }
 
 void func_02024e94(void) {

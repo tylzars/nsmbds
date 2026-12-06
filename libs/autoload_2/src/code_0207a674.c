@@ -14,7 +14,7 @@
 #include "code_02070ccc.h"
 #include "code_02077340.h"
 
-extern void _Z13func_020045ecv(void);
+extern void _Z17HaltWithRegistersv(void);
 extern void OS_ExitThread(void);
 extern void DC_WaitWriteBufferEmpty(void);
 extern s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
@@ -451,7 +451,7 @@ void func_0207b5c4(void) {
     case 10:
         break;
     default:
-        _Z13func_020045ecv();
+        _Z17HaltWithRegistersv();
         break;
     }
 }

@@ -4,7 +4,7 @@
 #include "code_0206b7b8.h"
 
 extern void PXI_Init(void);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 #include "autoload_3/data_02096170.h"
 #include "autoload_3/data_02096174.h"
 
@@ -85,7 +85,7 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
             }
             break;
         default:
-            func_020045ec();
+            HaltWithRegisters();
             break;
     }
 }

@@ -16,7 +16,7 @@ extern volatile u64 OSi_TickCounter;
 #include "autoload_3/data_020945c0.h"
 #include "autoload_3/data_020945d4.h"
 
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg);
 extern void CARD_LockRom(u16 a);
 extern void MI_StopDma(u32 a);
@@ -41,7 +41,7 @@ void OSi_CommonCallback(u32 tag, u32 data) {
         OSi_IsResetOccurred = 1;
         return;
     }
-    func_020045ec();
+    HaltWithRegisters();
 }
 
 void func_02066728(u32 a) {
@@ -51,7 +51,7 @@ void func_02066728(u32 a) {
 
 void func_020666a8(u32 a) {
     if (SYSTEM_WORK->mWmBootBuf.mBootType == 2) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     CARD_LockRom(OS_GetLockID());
     MI_StopDma(0);

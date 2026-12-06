@@ -6,7 +6,7 @@
 #include "autoload_3/data_02096b40.h"
 extern Unk0206f480 *wm9buf;
 
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void PXI_Init(void);
 extern void CARD_TerminateForPulledOut(void);
 
@@ -71,7 +71,7 @@ void CARDi_PulledOutCallback(u32 a, u32 b, s32 c) {
             CARD_TerminateForPulledOut();
         }
     } else {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 

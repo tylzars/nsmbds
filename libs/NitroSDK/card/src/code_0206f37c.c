@@ -3,12 +3,12 @@
 #include "registers.h"
 
 u32 PM_ForceToPowerOff(void);
-void func_020045ec(void);
+void HaltWithRegisters(void);
 
 void CARD_TerminateForPulledOut(void) {
     if (((s32) (*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK)) >> 15 != 0) {
         PM_ForceToPowerOff();
     }
     CARDi_SendtoPxi(1, 1);
-    func_020045ec();
+    HaltWithRegisters();
 }

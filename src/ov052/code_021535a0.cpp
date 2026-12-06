@@ -1197,11 +1197,11 @@ void UnkStruct_0215ae64::func_ov052_02153760() {
 void InitMainScreenLoadOverlaysAndFiles(void) {
     data_02085acc = 0;
     func_ov000_020a3168();
-    func_02009510((u32) SDK_OVERLAY_OV022_ID);
-    func_02009510((u32) SDK_OVERLAY_OV032_ID);
-    func_02009510((u32) SDK_OVERLAY_OV042_ID);
-    func_02009510((u32) SDK_OVERLAY_OV020_ID);
-    func_02009510((u32) SDK_OVERLAY_OV053_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV022_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV032_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV042_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV020_ID);
+    LoadOverlayOrHalt((u32) SDK_OVERLAY_OV053_ID);
     func_02009190(9, 0);
     func_ov053_0215cc9c();
     func_02009190(0, func_ov053_0215cc60());

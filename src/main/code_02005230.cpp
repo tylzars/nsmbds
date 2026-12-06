@@ -34,7 +34,7 @@ void (*data_02039814)(void) = (void (*)(void)) func_02005624;
 s32 (*data_0203981c)(void) = func_02005624;
 s32 (*data_02039820)(void) = func_02005624;
 void (*data_02039828[2])(void) = {func_02004e20, func_02004e20};
-void (*data_02039830[2])(void) = {func_02004e5c, func_02023434};
+void (*gMainFunctions[2])(void) = {func_02004e5c, func_02023434};
 u16 data_02039838[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                          0x0, 0x0, 0x3c0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                          0x0, 0x0, 0x1f,   0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
@@ -49,10 +49,10 @@ void func_02005e68(void) {
     func_02005ea8(0x007f007f, b, 0x800);
 }
 
-void func_02005d04(void) {
+void InitHaltScreen(void) {
     u8 *a;
 
-    func_020046d8();
+    ResetDisplayRegisters();
     reg_GX_POWCNT |= 1;
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
@@ -86,7 +86,7 @@ void func_02005cdc(void) {
     }
 }
 
-void func_02005b34(void) {
+void UpdateHaltScreen(void) {
     u16 t;
     u32 b;
     u32 c;
@@ -134,11 +134,11 @@ void func_02005b34(void) {
             }
             break;
         case 5:
-            func_02005d04();
-            func_02005eb0();
+            InitHaltScreen();
+            PrintHaltScreenInfo();
             d++;
         case 6:
-            func_02005eb0();
+            PrintHaltScreenInfo();
             func_020061e4();
             c = e & 4;
             if (c && (b & 1) && c) {
@@ -167,12 +167,12 @@ void func_02005b10(u32 p) {
     a = reg_OS_IME;
     reg_OS_IME = 0;
     while (1) {
-        func_02005b34();
+        UpdateHaltScreen();
     }
 }
 
 void func_02005ab0(void) {
-    data_020859a4 = NULL;
+    gIrqCountCallback = NULL;
     data_020859b0.mTail = NULL;
     data_020859b0.mHead = NULL;
     data_020859a8.mTail = NULL;
@@ -202,10 +202,10 @@ void func_02005a38(void) {
 void func_020059a8(void) {
     u32 *p;
 
-    data_020859a0++;
-    if (data_020859a0 >= data_0203996c && data_0208599c != 0) {
+    gIrqCount++;
+    if (gIrqCount >= data_0203996c && gSuspendedUntilIrqCount != 0) {
         OS_WakeupThread(&data_020859a8);
-        data_020859a0 = 0;
+        gIrqCount = 0;
         func_02023c78();
     }
     OS_WakeupThread(&data_020859b0);
@@ -215,7 +215,7 @@ void func_020059a8(void) {
 }
 
 void func_02005948(void) {
-    data_020859a4 = NULL;
+    gIrqCountCallback = NULL;
     data_020859b0.mTail = NULL;
     data_020859b0.mHead = NULL;
     data_020859a8.mTail = NULL;
@@ -225,36 +225,36 @@ void func_02005948(void) {
 }
 
 void func_02005938(s32 a) {
-    data_020859a0 = a;
+    gIrqCount = a;
 }
 
-void func_02005924(void) {
+void SuspendUntilNextIrq(void) {
     OS_SleepThread(&data_020859b0);
 }
 
-void func_02005910(void) {
+void SuspendUntilIrqCountReached(void) {
     OS_SleepThread(&data_020859a8);
 }
 
-void func_020058c0(void) {
+void SuspendUntilIrqCountThenCallback(void) {
     void (*a)(void);
 
-    data_0208599c = 1;
+    gSuspendedUntilIrqCount = 1;
     OS_EnableIrqMask(1);
-    func_02005910();
-    data_0208599c = 0;
-    a = data_020859a4;
+    SuspendUntilIrqCountReached();
+    gSuspendedUntilIrqCount = 0;
+    a = gIrqCountCallback;
     if (a != NULL) {
         a();
     }
 }
 
 void func_020058b0(void (*a)(void)) {
-    data_020859a4 = a;
+    gIrqCountCallback = a;
 }
 
 void func_0200589c(void) {
-    data_020859a4 = NULL;
+    gIrqCountCallback = NULL;
 }
 
 void func_020057a0(UnkStruct_020859b8 *a) {
@@ -288,7 +288,7 @@ void func_02005734(void) {
 }
 
 void func_02005700(void) {
-    if (data_020859a4 != func_0200578c) {
+    if (gIrqCountCallback != func_0200578c) {
         return;
     }
     func_0200589c();
@@ -301,19 +301,19 @@ void func_020056d4(s32 a, u32 b, u32 c) {
 }
 
 void func_020056a8(void) {
-    data_02039828[data_02085990]();
+    data_02039828[gMainFunctionIndex]();
 }
 
-void func_0200567c(void) {
-    data_02039830[data_02085990]();
+void RunMainFunction(void) {
+    gMainFunctions[gMainFunctionIndex]();
 }
 
-void func_0200566c(u32 a) {
-    data_02085990 = a;
+void SetMainFunctionIndex(u32 a) {
+    gMainFunctionIndex = a;
 }
 
-BOOL func_0200565c(void) {
-    return data_02085990;
+BOOL GetMainFunctionIndex(void) {
+    return gMainFunctionIndex;
 }
 
 void func_0200564c(u32 a) {
@@ -334,40 +334,40 @@ s32 func_02005624(void) {
 
 void func_02005620(void) {}
 
-void func_020055cc(void) {
-    if (data_02085970 != 0) {
+void SaveBacklight(void) {
+    if (gBacklightSaved != 0) {
         return;
     }
     PM_GetBackLight(&data_02085984, &data_02085988);
     PM_SetBackLight(2, 0);
-    data_02085970 = 1;
+    gBacklightSaved = 1;
 }
 
-void func_02005510(void) {
+void RestoreBacklightOrHalt(void) {
     s32 i;
 
-    if (data_02085970 == 0) {
+    if (gBacklightSaved == 0) {
         return;
     }
     if (PM_SetBackLight(0, data_02085984) == 0) {
         if (PM_SetBackLight(1, data_02085988) == 0) {
-            data_02085970 = 0;
+            gBacklightSaved = 0;
             return;
         }
     }
     for (i = 0; i < 10; i++) {
-        func_02005924();
+        SuspendUntilNextIrq();
         if (PM_SetBackLight(0, data_02085984) == 0) {
             if (PM_SetBackLight(1, data_02085988) == 0) {
-                data_02085970 = 0;
+                gBacklightSaved = 0;
                 return;
             }
         }
     }
-    func_020045ec();
+    HaltWithRegisters();
 }
 
-void func_020054bc(void) {
+void StopDmaByStartTiming(void) {
     u32 i;
     vu32 *p;
     u32 a;
@@ -385,7 +385,7 @@ void func_020054bc(void) {
     }
 }
 
-void func_02005230(void) {
+void UpdateSleep(void) {
     u8 a;
     u8 b;
     s32 c;
@@ -422,7 +422,7 @@ void func_02005230(void) {
     d = (h & 0x8000) >> 15;
     if (b == 0 && d != 0 && !f) {
         data_02039814();
-        func_020055cc();
+        SaveBacklight();
         b = 1;
     }
     if (b == 1) {
@@ -431,7 +431,7 @@ void func_02005230(void) {
     }
     if (b == 2) {
         if (!d) {
-            func_02005510();
+            RestoreBacklightOrHalt();
             b = 5;
             c = 1;
         } else if (c <= 0) {
@@ -447,7 +447,7 @@ void func_02005230(void) {
         data_02085978 = 1;
         data_02085980 = 0;
         if (!g) {
-            func_020054bc();
+            StopDmaByStartTiming();
             PM_GoSleepMode(12, 0, 0);
             b = 4;
         } else if (!d) {
@@ -456,7 +456,7 @@ void func_02005230(void) {
     }
     if (b == 4) {
         if (PM_GetLCDPower() == 1 || PM_SetLCDPower(1) == 1) {
-            func_02005510();
+            RestoreBacklightOrHalt();
             b = 5;
             c = 1;
         }

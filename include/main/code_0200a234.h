@@ -45,23 +45,23 @@ extern "C" {
 void DC_StoreRange(const void *address, u32 size);
 }
 
-class UnkStruct_0203ab60 {
+class FileSlot {
 public:
-    UnkStruct_0203ab60();
-    virtual ~UnkStruct_0203ab60();
+    FileSlot();
+    virtual ~FileSlot();
     void *func_0200a234(u32 a, u32 b);
 
     /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+    /* 06 */ s16 mReferenceCount;
+    /* 08 */ u16 mId;
     /* 0a */ u8 mUnk_0a;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ Unk02044cc8 *mUnk_10;
-    /* 14 */ void *mUnk_14;
+    /* 0c */ u32 mSize;
+    /* 10 */ Unk02044cc8 *mHeap;
+    /* 14 */ void *mData;
 };
 
-extern UnkStruct_0203ab60 data_02085e30[128];
-extern UnkStruct_0203ab60 data_02086a30[128];
+extern FileSlot data_02085e30[128];
+extern FileSlot data_02086a30[128];
 
 class Unk02039208A : public Vec3 {
 public:

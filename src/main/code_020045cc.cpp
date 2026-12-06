@@ -4,11 +4,11 @@
 #include "autoload_3/data_020859dc.h"
 
 void func_020046c0(u32 a, void *b) {
-    data_020859f8 = (u32 *) a;
+    gRegisterSnapshot = (u32 *) a;
     func_02005b10(a);
 }
 
-void func_02004664(s32 a, s32 b) {
+void SendPxiWordWithRetry(s32 a, s32 b) {
     s32 c;
     s32 d;
 
@@ -22,9 +22,9 @@ void func_02004664(s32 a, s32 b) {
     } while (PXI_SendWordByFifo(c, a, d) != 0);
 }
 
-void func_020045f8(void *a) {
+void HaltWithSnapshot(void *a) {
     OS_DisableInterrupts();
-    func_02004664(1, 1);
+    SendPxiWordWithRetry(1, 1);
     if (data_020858a0 == 0) {
         data_020858a0 = 1;
         func_020046c0((u32) a, data_02094384);
@@ -35,11 +35,11 @@ void func_020045f8(void *a) {
     }
 }
 
-void func_020045ec(void) {
+void HaltWithRegisters(void) {
     func_02004598();
 }
 
 void func_020045cc(void) {
     data_020858a0 = 1;
-    func_020045f8(0);
+    HaltWithSnapshot(0);
 }

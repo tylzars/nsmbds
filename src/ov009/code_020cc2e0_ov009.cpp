@@ -2914,7 +2914,7 @@ void Unk020dbbb0::func_ov009_020cdd50() {
     data_02087700 = (u32) data_02087710;
     func_0200b83c(4);
     func_0200b83c(5);
-    func_02009a30(0x778, 0, 1);
+    LoadMainObjPalette(0x778, 0, 1);
 }
 
 void Unk020dbbb0::func_ov009_020cdd0c() {

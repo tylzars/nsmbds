@@ -1,7 +1,7 @@
 #include "code_01ffa358.h"
 #include "code_01ffa438.h"
 
-void func_020045ec(void);
+void HaltWithRegisters(void);
 
 void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
     u32 end;
@@ -21,7 +21,7 @@ void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
     }
     if (srcTop == 0x4000000 || srcTop >= 0x8000000 || (end & 0xff000000) == 0x4000000 ||
         (end & 0xff000000) >= 0x8000000) {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 

@@ -29,7 +29,7 @@ char data_0203a2b4[] = "dFS_ConvertPathToFileID";
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void *func_020089a0(FSFile *a, s32 b) {
+void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
     void *e;
     s32 c;
     void *d;
@@ -38,7 +38,7 @@ void *func_020089a0(FSFile *a, s32 b) {
     c = a->mProp.p.mUnk_08 - a->mProp.p.mUnk_04;
     d = func_02044a8c(c, -4);
     func_02007684(d, c);
-    g = func_020085ac(a, d, c);
+    g = ReadFileOrHalt(a, d, c);
     if (g != c) {
         return 0;
     }
@@ -82,11 +82,11 @@ s32 func_02008934(u32 a, void *b) {
 s32 func_020088fc(u32 a, void *b, s32 c) {
     FSFile file;
 
-    func_02008e54(&file, func_02009394(a));
-    return func_02008d80(&file, b, c);
+    OpenFileByIdOrHalt(&file, func_02009394(a));
+    return ReadOpenFileToBuffer(&file, b, c);
 }
 
-void *func_02008828(u32 a, s32 b) {
+void *LoadFileIdToHeap(u32 a, s32 b) {
     FSFile file;
     FSFile file2;
     void *c;
@@ -94,7 +94,7 @@ void *func_02008828(u32 a, s32 b) {
     void *d;
     u8 *f;
 
-    c = func_02008f50(a);
+    c = FindOrLoadArchiveFile(a);
     if (c != 0) {
         if (func_02008e00(c) != 0) {
             f = (u8 *) c + 4;
@@ -102,7 +102,7 @@ void *func_02008828(u32 a, s32 b) {
             d = func_02044a6c(e);
             func_02067258(f, (u16 *) d);
         } else {
-            func_02008e54(&file, a);
+            OpenFileByIdOrHalt(&file, a);
             e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
             FS_CloseFile(&file);
             d = func_02044a8c(e, 32);
@@ -114,12 +114,12 @@ void *func_02008828(u32 a, s32 b) {
         }
         return d;
     }
-    func_02008e54(&file2, a);
+    OpenFileByIdOrHalt(&file2, a);
     return func_02008944(&file2, b);
 }
 
 void *func_02008810(u32 a, s32 b) {
-    return func_02008828(func_02009394(a), b);
+    return LoadFileIdToHeap(func_02009394(a), b);
 }
 
 void *func_02008800(u32 a) {
@@ -131,7 +131,7 @@ void *func_020087f0(u32 a) {
 }
 
 void *func_020087e0(u32 a) {
-    return func_02008828(a, 1);
+    return LoadFileIdToHeap(a, 1);
 }
 
 void func_020087c0(void *a) {
@@ -163,7 +163,7 @@ void *func_0200869c(u32 a) {
     s32 g;
 
     b = func_02009394(a);
-    c = func_02008f50(b);
+    c = FindOrLoadArchiveFile(b);
     if (c != 0) {
         e = func_02009478((u32 *) c);
         d = func_02044a6c(e);
@@ -171,11 +171,11 @@ void *func_0200869c(u32 a) {
         func_02008ff4();
         func_0200765c(d, e);
     } else {
-        func_02008e54(&file, b);
+        OpenFileByIdOrHalt(&file, b);
         e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
         c = func_02044a8c(e, -4);
         func_02007684(c, e);
-        g = func_020085ac(&file, c, e);
+        g = ReadFileOrHalt(&file, c, e);
         if (g != e) {
             return 0;
         }
@@ -190,7 +190,7 @@ void *func_0200869c(u32 a) {
     return d;
 }
 
-void func_02008670(const char *a) {
+void ExitThreadWithFunctionName(const char *a) {
     if (func_0200e660(0) == 0) {
         return;
     }
@@ -198,59 +198,59 @@ void func_02008670(const char *a) {
     OS_ExitThread();
 }
 
-u32 func_02008648(FSFileID *a, const u8 *b) {
+u32 ConvertPathToFileIdOrHalt(FSFileID *a, const u8 *b) {
     u32 c;
 
     c = FS_ConvertPathToFileID(a, b);
     if (c == 0) {
-        func_02008670(data_0203a2b4);
-        func_020045ec();
+        ExitThreadWithFunctionName(data_0203a2b4);
+        HaltWithRegisters();
     }
     return c;
 }
 
-u32 func_0200860c(FSFile *a, FSFileID b) {
+u32 OpenFileFastOrHalt(FSFile *a, FSFileID b) {
     u32 c;
 
     c = FS_OpenFileFast(a, b);
     if (c == 0) {
-        func_02008670(data_0203a2a0);
-        func_020045ec();
+        ExitThreadWithFunctionName(data_0203a2a0);
+        HaltWithRegisters();
     }
     return c;
 }
 
-u32 func_020085e4(FSFile *a, const u8 *b) {
+u32 OpenFileOrHalt(FSFile *a, const u8 *b) {
     u32 c;
 
     c = FS_OpenFile(a, b);
     if (c == 0) {
-        func_02008670(data_0203a280);
-        func_020045ec();
+        ExitThreadWithFunctionName(data_0203a280);
+        HaltWithRegisters();
     }
     return c;
 }
 
-s32 func_020085ac(FSFile *a, void *b, s32 c) {
+s32 ReadFileOrHalt(FSFile *a, void *b, s32 c) {
     s32 d;
 
     d = FS_ReadFile(a, b, c);
     if (d != c) {
-        func_02008670(data_0203a290);
-        func_020045ec();
+        ExitThreadWithFunctionName(data_0203a290);
+        HaltWithRegisters();
     }
     return d;
 }
 
-u32 func_020085a0(FSOverlayInfo *a, u32 b, u32 c) {
+u32 LoadOverlayInfoWrapper(FSOverlayInfo *a, u32 b, u32 c) {
     return FS_LoadOverlayInfo(a, b, c);
 }
 
-u32 func_02008594(u32 a, u32 b) {
+u32 LoadOverlayWrapper(u32 a, u32 b) {
     return FS_LoadOverlay(a, b);
 }
 
-u32 func_02008588(u32 a, u32 b) {
+u32 UnloadOverlayWrapper(u32 a, u32 b) {
     return FS_UnloadOverlay(a, b);
 }
 
@@ -262,7 +262,7 @@ UnkStruct_02008558::UnkStruct_02008558() {
     }
 }
 
-void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {
+void UnkStruct_020076ac::SetupTransition(u8 a, s32 b, s32 c) {
     s32 i;
     s32 d;
     u8 *p;
@@ -275,7 +275,7 @@ void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {
     }
     for (i = 0; i < 2; i++) {
         mUnk_5be[i] = 5;
-        mUnk_5b4[i] = 0;
+        mLevelPerFrame[i] = 0;
     }
     mUnk_5c2 = a;
     mUnk_5c3 = 4;
@@ -286,7 +286,7 @@ void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {
     if ((u8) (*p & 1) != 0) {
         switch (mUnk_5c2) {
             case 1:
-                func_02007970(1, d);
+                SetupHBlankWindows(1, d);
                 if (c != 0) {
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
                 }
@@ -310,7 +310,7 @@ void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {
     }
 }
 
-void UnkStruct_020076ac::func_02007f70() {
+void UnkStruct_020076ac::UpdateTransition() {
     s32 i;
     s32 f;
     u8 *q;
@@ -331,11 +331,11 @@ void UnkStruct_020076ac::func_02007f70() {
             continue;
         }
         if (mUnk_5be[i] & 2) {
-            mUnk_5ac[i] += mUnk_5b4[i];
-            if (mUnk_5ac[i] > 0) {
+            mLevel[i] += mLevelPerFrame[i];
+            if (mLevel[i] > 0) {
                 continue;
             }
-            mUnk_5ac[i] = 0;
+            mLevel[i] = 0;
             mUnk_5be[i] = 0;
             data_02085a28 &= ~(1 << i);
             if (i != c) {
@@ -356,11 +356,11 @@ void UnkStruct_020076ac::func_02007f70() {
             }
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30, data_02085c2c);
         } else if (mUnk_5be[i] & 0x10) {
-            mUnk_5ac[i] += mUnk_5b4[i];
-            if (mUnk_5ac[i] < 0x1000) {
+            mLevel[i] += mLevelPerFrame[i];
+            if (mLevel[i] < 0x1000) {
                 continue;
             }
-            mUnk_5ac[i] = 0x1000;
+            mLevel[i] = 0x1000;
             mUnk_5be[i] = 0x40;
             data_02085a28 &= ~(1 << i);
             if (i != c) {
@@ -409,28 +409,28 @@ void UnkStruct_020076ac::func_02007f70() {
                     if (*q >= 8) {
                         e.x = 0x1000;
                         e.y = 0x1000;
-                        e.z = mUnk_5ac[c];
+                        e.z = mLevel[c];
                     } else {
-                        s32 t = (0x1000 - mUnk_5ac[c]) * 384;
+                        s32 t = (0x1000 - mLevel[c]) * 384;
                         if (t < 0x1000) {
                             t = 0x1000;
                         }
                         e.x = t;
                         e.y = t;
                         e.z = t;
-                        if (*q != 0 && mUnk_5ac[c] < 0x400) {
-                            f = mUnk_5ac[c] >> 5;
+                        if (*q != 0 && mLevel[c] < 0x400) {
+                            f = mLevel[c] >> 5;
                         }
                     }
                     func_02013ba8(this, *q, &e.x, 0, f, mUnk_5a8);
                     break;
                 default:
-                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
+                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mLevel[c]) >> 12);
                     break;
             }
         }
         if ((u8) (mUnk_5bc[c] & 2) != 0) {
-            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
+            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, (mUnk_5a4 * mLevel[c]) >> 12);
         }
     }
 }

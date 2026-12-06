@@ -16,7 +16,7 @@ extern u16 mbi_life_table_no;
 
 extern s32 WM_SetIndCallback(s32 callback);
 extern void MBi_ParentCallback(WirelessMessage *a);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 
 void MBi_InitTaskThread(Unk02098080 *a, u32 b) {
     u32 c;
@@ -55,10 +55,10 @@ void MBi_SetTask(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
     Unk0207a414 *k;
     e = mbi_task_work;
     if (MBi_IsTaskAvailable() == 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     if (a->mUnk_04a != 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     if (d > 31) {
         i = OS_GetThreadPriority(&e->mUnk_00);
@@ -146,7 +146,7 @@ void MBi_AttachCacheBuffer(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e) {
     h = a->mList + 4;
     for (;; g++) {
         if (g >= h) {
-            func_020045ec();
+            HaltWithRegisters();
         }
         if (g->mUnk_0c == 0) {
             g->mUnk_00 = b;

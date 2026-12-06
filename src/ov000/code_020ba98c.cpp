@@ -95,9 +95,9 @@ void func_ov000_020bd3e8(void) {
     func_02009c64(0x77e, 0);
     func_02009c64(0x77d, 0);
     data_ov000_020cbfd4 = (u32 *) func_02009c64(0x77f, 0);
-    data_ov000_020cbfc8 = func_02009af0(0x77f);
+    data_ov000_020cbfc8 = GetFileSizeById(0x77f);
     data_ov000_020cbfdc = (u32 *) func_02009c64(0x780, 0);
-    data_ov000_020cbfe0 = func_02009af0(0x780);
+    data_ov000_020cbfe0 = GetFileSizeById(0x780);
 }
 
 void func_ov000_020bd364(void) {

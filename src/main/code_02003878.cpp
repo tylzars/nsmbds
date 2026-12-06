@@ -175,7 +175,7 @@ void func_0200419c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8
     func_0200c600((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
 }
 
-void UnkStruct_02003878::func_02003f3c() {
+void UnkStruct_02003878::LoadSubScreen() {
     Unk02003bf8D p0;
     Unk02003bf8D p1;
     Unk02003bf8D p2;

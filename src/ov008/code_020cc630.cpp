@@ -102,7 +102,7 @@ s32 UnkStruct_020e5888::TryInitOnCreate() {
     MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x800);
     data_02085e0c = 0;
     func_ov008_020cd478();
-    func_02009a30(0xc0080787, 0, 0);
+    LoadMainObjPalette(0xc0080787, 0, 0);
     u8 *e = (u8 *) 0x6400000;
     b = 0xff;
     for (s32 i = 0; i < 0x80; i++) {

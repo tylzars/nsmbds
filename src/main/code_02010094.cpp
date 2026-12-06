@@ -196,7 +196,7 @@ void func_0201097c(u32 a, u32 b) {
 }
 
 void func_02010964(void) {
-    func_02005924();
+    SuspendUntilNextIrq();
     func_020123d8();
 }
 

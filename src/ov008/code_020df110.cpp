@@ -1532,7 +1532,7 @@ void func_ov008_020df378(void) {
     void *v1 = func_020087f0(0x4a3);
     GXS_LoadBG0Char(v1, 0, 0x6000);
     func_020087c0(v1);
-    func_02009878(0x4a4, 0);
+    LoadSubBgPalette(0x4a4, 0);
     v1 = func_020087f0(0x4a5);
     GXS_LoadBG0Scr(v1, 0, 0x800);
     func_020087c0(v1);
@@ -1543,7 +1543,7 @@ void func_ov008_020df378(void) {
     v1 = func_020087f0(0x4a6);
     GX_LoadBG1Char(v1, 0, 0x5000);
     func_020087c0(v1);
-    func_02009918(0x4a7, 0, 0);
+    LoadMainBgPalette(0x4a7, 0, 0);
     v1 = func_020087f0(0x4a8);
     GX_LoadBG1Scr(v1, 0, 0x800);
     func_020087c0(v1);

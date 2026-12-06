@@ -112,8 +112,8 @@ char data_0203a654[] = "mario_model_mg.narc";
 char data_0203a668[] = "mg_menu_common.narc";
 char data_0203a6a8[] = "vs_wrecking_crew.narc";
 char data_0203a690[] = "vs_balloon_fight.narc";
-void *(*data_0203a390[2])(FSFile *, s32) = {func_02008a6c, func_020089a0};
-Unk0203a6c0 data_0203a6c0[48] = {
+void *(*data_0203a390[2])(FSFile *, s32) = {LoadOpenFileStreamed, LoadOpenFileViaTemporaryBuffer};
+ArchiveSlot gArchiveSlots[48] = {
     {NULL, 0, 0xc000, 0xc01c, data_0203a328, data_0203a3bc, NULL},
     {NULL, 0, 0xc100, 0xc10b, data_0203a344, data_0203a5dc, NULL},
     {NULL, 0, 0xc200, 0xc20e, data_0203a2e0, data_0203a4fc, NULL},
@@ -164,47 +164,47 @@ Unk0203a6c0 data_0203a6c0[48] = {
     {NULL, 0, 0xee07, 0xee07, data_0203a2f8, data_0203a3d4, NULL},
 };
 
-void func_02009510(u32 p) {
+void LoadOverlayOrHalt(u32 overlayId) {
     BOOL t;
 
-    if (func_02009560(p)) {
+    if (TryLoadOverlayAndCountReference(overlayId)) {
         return;
     }
     t = SYSTEM_WORK->mWmBootBuf.mBootType == 2;
     if (t) {
         OS_ExitThread();
     } else {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 
-void func_020094b8(s32 a) {
-    Unk02085d0c *v1;
+void DecrementOverlayCountOrHalt(s32 overlayId) {
+    LoadedOverlay *foundEntry;
     u32 i;
-    Unk02085d0c *p;
+    LoadedOverlay *entry;
 
-    v1 = 0;
-    p = data_02085d0c;
-    for (i = 0; i < 16; i++, p++) {
-        if (p->mUnk_00 == a) {
-            p->mUnk_0c--;
-            v1 = p;
+    foundEntry = 0;
+    entry = gLoadedOverlays;
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->mOverlayId == overlayId) {
+            entry->mReferenceCount--;
+            foundEntry = entry;
         }
     }
-    if (v1 == 0) {
-        func_020045ec();
+    if (foundEntry == 0) {
+        HaltWithRegisters();
     }
 }
 
 void func_02009484(void) {
     u32 i;
-    Unk02085d0c *p;
+    LoadedOverlay *p;
 
-    p = data_02085d0c;
+    p = gLoadedOverlays;
     for (i = 0; i < 16; i++, p++) {
-        p->mUnk_00 = -1;
-        p->mUnk_04 = 0;
-        p->mUnk_08 = 0;
+        p->mOverlayId = -1;
+        p->mAddress = 0;
+        p->mSize = 0;
     }
 }
 
@@ -212,7 +212,7 @@ u32 func_02009478(u32 *a) {
     return *a >> 8;
 }
 
-void func_02009424(void) {
+void InitFileSystem(void) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         FS_Init(-1);
     } else {
@@ -250,11 +250,11 @@ u32 func_02009394(u32 a) {
 u16 func_0200936c(u32 a) {
     FSFileID id;
 
-    func_02008648(&id, (const u8 *) a);
+    ConvertPathToFileIdOrHalt(&id, (const u8 *) a);
     return id.mFileId;
 }
 
-void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
+void *LoadArchiveFromFile(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
     FSFile f;
     void *r;
     void *m;
@@ -264,13 +264,13 @@ void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
 
     r = 0;
     FS_InitFile(&f);
-    func_020085e4(&f, (const u8 *) b);
+    OpenFileOrHalt(&f, (const u8 *) b);
     s = f.mProp.w.mUnk_08 - f.mProp.w.mUnk_04;
     n = (s + 15) & ~15;
     m = func_02044b3c(c, n + 0x70, d);
     p = (u8 *) m + 0x70;
     func_02007684(p, n);
-    if (s == func_020085ac(&f, p, s) && ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) a, p)) {
+    if (s == ReadFileOrHalt(&f, p, s) && ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) a, p)) {
         r = m;
     } else {
         func_02044b20(c, m);
@@ -279,56 +279,57 @@ void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
     return r;
 }
 
-void func_02009288(void *a, Unk02044cc8 *b) {
+void UnloadArchiveAndFree(void *a, Unk02044cc8 *b) {
     ArchiveUnload((struct NNSFndArchive *) a);
     func_02044b20(b, a);
 }
 
-BOOL func_020091a4(u32 a, s32 b, Unk02044cc8 *c) {
-    Unk0203a6c0 *p;
-    void *m;
-    s32 k;
+BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Unk02044cc8 *heap) {
+    ArchiveSlot *slot;
+    void *archiveBlock;
+    s32 alignment;
 
-    p = &data_0203a6c0[a];
-    if (c == 0) {
-        c = data_0208b730;
+    slot = &gArchiveSlots[slotIndex];
+    if (heap == 0) {
+        heap = data_0208b730;
     }
-    if (p->mUnk_14 != 0) {
-        p->mUnk_04 = c;
-        m = func_02044b3c(p->mUnk_04, 0x70, 16);
-        if (ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) p->mUnk_0c, p->mUnk_14)) {
-            p->mUnk_00 = m;
+    if (slot->mMemorySource != 0) {
+        slot->mHeap = heap;
+        archiveBlock = func_02044b3c(slot->mHeap, 0x70, 16);
+        if (ArchiveLoadFromMemory((struct NNSFndArchive *) archiveBlock, (const u8 *) slot->mArchiveName,
+                                  slot->mMemorySource)) {
+            slot->mArchive = archiveBlock;
         } else {
-            func_02044b20(p->mUnk_04, m);
-            p->mUnk_04 = 0;
+            func_02044b20(slot->mHeap, archiveBlock);
+            slot->mHeap = 0;
             return 0;
         }
         return 1;
     }
-    if (p->mUnk_00 == 0) {
-        if (b <= 0) {
-            k = -16;
+    if (slot->mArchive == 0) {
+        if (alignmentSelector <= 0) {
+            alignment = -16;
         } else {
-            k = 16;
+            alignment = 16;
         }
-        p->mUnk_04 = c;
+        slot->mHeap = heap;
         FS_ChangeDir((const u8 *) "/ARCHIVE");
-        p->mUnk_00 = func_020092b0(p->mUnk_0c, p->mUnk_10, p->mUnk_04, k);
+        slot->mArchive = LoadArchiveFromFile(slot->mArchiveName, slot->mFilePath, slot->mHeap, alignment);
     }
-    return p->mUnk_00 != 0;
+    return slot->mArchive != 0;
 }
 
 BOOL func_02009190(u32 a, Unk02044cc8 *b) {
-    return func_020091a4(a, 0, b);
+    return TryLoadArchiveSlot(a, 0, b);
 }
 
 BOOL func_0200917c(u32 a, Unk02044cc8 *b) {
-    return func_020091a4(a, 1, b);
+    return TryLoadArchiveSlot(a, 1, b);
 }
 
 BOOL func_02009134(const s32 *a, s32 b, Unk02044cc8 *c) {
     while (*a != '/') {
-        if (!func_020091a4(*a, b, c)) {
+        if (!TryLoadArchiveSlot(*a, b, c)) {
             return 0;
         }
         a++;
@@ -337,15 +338,15 @@ BOOL func_02009134(const s32 *a, s32 b, Unk02044cc8 *c) {
 }
 
 void func_020090f8(u32 a) {
-    Unk0203a6c0 *p;
+    ArchiveSlot *p;
 
-    p = &data_0203a6c0[a];
-    if (p->mUnk_00 == 0) {
+    p = &gArchiveSlots[a];
+    if (p->mArchive == 0) {
         return;
     }
-    func_02009288(p->mUnk_00, p->mUnk_04);
-    p->mUnk_00 = 0;
-    p->mUnk_04 = 0;
+    UnloadArchiveAndFree(p->mArchive, p->mHeap);
+    p->mArchive = 0;
+    p->mHeap = 0;
 }
 
 void func_020090d0(const s32 *a) {
@@ -357,15 +358,15 @@ void func_020090d0(const s32 *a) {
 
 void func_02009084(void) {
     u32 i;
-    Unk0203a6c0 *p;
+    ArchiveSlot *p;
     void *z;
 
-    p = data_0203a6c0;
+    p = gArchiveSlots;
     z = 0;
     for (i = 0; i < 48; i++, p++) {
-        if (p->mUnk_14 == 0 && p->mUnk_00 != 0) {
-            func_02009288(p->mUnk_00, p->mUnk_04);
-            p->mUnk_00 = z;
+        if (p->mMemorySource == 0 && p->mArchive != 0) {
+            UnloadArchiveAndFree(p->mArchive, p->mHeap);
+            p->mArchive = z;
         }
     }
 }
@@ -387,63 +388,63 @@ void func_02008ff4(void) {
     data_0203a2cc = -1;
 }
 
-void *func_02008f50(u32 a) {
+void *FindOrLoadArchiveFile(u32 a) {
     u32 i;
-    Unk0203a6c0 *p;
+    ArchiveSlot *p;
 
     if (a < 0x8000) {
         return 0;
     }
-    p = data_0203a6c0;
+    p = gArchiveSlots;
     for (i = 0; i < 48; i++, p++) {
-        if (p->mUnk_08 <= a && a < p->mUnk_0a) {
-            if (p->mUnk_00 == 0) {
+        if (p->mFirstFileId <= a && a < p->mEndFileId) {
+            if (p->mArchive == 0) {
                 if (func_02009190(i, 0)) {
                     data_0203a2cc = i;
                 }
-                if (p->mUnk_00 == 0) {
-                    func_020045ec();
+                if (p->mArchive == 0) {
+                    HaltWithRegisters();
                     return 0;
                 }
             }
-            return NNS_FndGetArchiveFileByIndex((struct NNSFndArchive *) p->mUnk_00, a - p->mUnk_08);
+            return NNS_FndGetArchiveFileByIndex((struct NNSFndArchive *) p->mArchive, a - p->mFirstFileId);
         }
     }
-    func_020045ec();
+    HaltWithRegisters();
     return 0;
 }
 
-BOOL func_02008e54(FSFile *a, u32 b) {
+BOOL OpenFileByIdOrHalt(FSFile *a, u32 b) {
     BOOL r;
     u32 i;
-    Unk0203a6c0 *p;
+    ArchiveSlot *p;
     FSFileID id;
 
     r = 0;
     FS_InitFile(a);
     if (b < 0x8000) {
         id = func_02008e2c(b);
-        r = func_0200860c(a, id);
+        r = OpenFileFastOrHalt(a, id);
     } else {
-        p = data_0203a6c0;
+        p = gArchiveSlots;
         for (i = 0; i < 48; i++, p++) {
-            if (p->mUnk_08 <= b && b < p->mUnk_0a) {
-                if (p->mUnk_00 == 0) {
+            if (p->mFirstFileId <= b && b < p->mEndFileId) {
+                if (p->mArchive == 0) {
                     if (func_02009190(i, 0)) {
                         data_0203a2cc = i;
                     }
-                    if (p->mUnk_00 == 0) {
-                        func_020045ec();
+                    if (p->mArchive == 0) {
+                        HaltWithRegisters();
                         return 0;
                     }
                 }
-                r = func_02056a5c(a, (struct NNSFndArchive *) p->mUnk_00, b - p->mUnk_08);
+                r = func_02056a5c(a, (struct NNSFndArchive *) p->mArchive, b - p->mFirstFileId);
                 break;
             }
         }
     }
     if (r == 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     return r;
 }
@@ -460,7 +461,7 @@ BOOL func_02008e00(void *a) {
     return memcmp((const u8 *) a, (const u8 *) "LZ77", 4) == 0;
 }
 
-s32 func_02008d80(FSFile *a, void *b, u32 c) {
+s32 ReadOpenFileToBuffer(FSFile *a, void *b, u32 c) {
     u32 n;
     s32 r;
 
@@ -469,7 +470,7 @@ s32 func_02008d80(FSFile *a, void *b, u32 c) {
         n = c;
     }
     func_02007684(b, n);
-    r = func_020085ac(a, b, n);
+    r = ReadFileOrHalt(a, b, n);
     FS_CloseFile(a);
     func_02008ff4();
     if (n != r) {
@@ -480,25 +481,25 @@ s32 func_02008d80(FSFile *a, void *b, u32 c) {
     return n;
 }
 
-s32 func_02008d14(FSFileID a, void *b, u32 c) {
+s32 ReadFileIdToBuffer(FSFileID a, void *b, u32 c) {
     FSFile f;
 
     FS_InitFile(&f);
-    if (!func_0200860c(&f, a)) {
-        func_020045ec();
+    if (!OpenFileFastOrHalt(&f, a)) {
+        HaltWithRegisters();
         return 0;
     }
-    return func_02008d80(&f, b, c);
+    return ReadOpenFileToBuffer(&f, b, c);
 }
 
 s32 func_02008cd8(const u8 *a, void *b, u32 c) {
     FSFileID id;
 
-    func_02008648(&id, a);
-    return func_02008d14(id, b, c);
+    ConvertPathToFileIdOrHalt(&id, a);
+    return ReadFileIdToBuffer(id, b, c);
 }
 
-void *func_02008a6c(FSFile *a, s32 b) {
+void *LoadOpenFileStreamed(FSFile *a, s32 b) {
     void *r;
     Unk02044cc8 *h;
     void *m;
@@ -521,9 +522,9 @@ void *func_02008a6c(FSFile *a, s32 b) {
     if (n < 8) {
         r = func_02044b3c(h, n, 4);
         if (r != 0) {
-            func_020085ac(a, r, n);
+            ReadFileOrHalt(a, r, n);
         }
-    } else if (func_020085ac(a, v1, 8) != -1) {
+    } else if (ReadFileOrHalt(a, v1, 8) != -1) {
         if (v1[0] == 0x37375a4c || v1[0] == 0x4c5a3737) {
             s = v1[1] >> 8;
             r = func_02044b3c(h, s, 4);
@@ -535,7 +536,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                     MI_CpuCopy8(&v1[1], m, 4);
                     DC_StoreAll();
                     DC_FlushAll();
-                    if (func_020085ac(a, (u8 *) m + 4, n - 8) != -1) {
+                    if (ReadFileOrHalt(a, (u8 *) m + 4, n - 8) != -1) {
                         MI_UncompressLZ8(m, r);
                     }
                 } else {
@@ -545,7 +546,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
                         c = &ctx;
                         s32 w;
-                        while ((w = func_020085ac(a, m, z)) != -1 && MI_ReadUncompLZ8(c, m, w) != 0) {
+                        while ((w = ReadFileOrHalt(a, m, z)) != -1 && MI_ReadUncompLZ8(c, m, w) != 0) {
                         }
                     }
                 }
@@ -559,7 +560,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
             r = func_02044b3c(h, n, 4);
             if (r != 0) {
                 MI_CpuCopy8(v1, r, 8);
-                func_020085ac(a, (u8 *) r + 8, n - 8);
+                ReadFileOrHalt(a, (u8 *) r + 8, n - 8);
             }
         }
     }

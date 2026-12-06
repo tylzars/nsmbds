@@ -20,7 +20,7 @@ public:
     UnkStruct_020076ac();
     virtual ~UnkStruct_020076ac();
     void func_020076ac(s32 idx);
-    void func_02007970(u32 flags, s32 idx);
+    void SetupHBlankWindows(u32 flags, s32 idx);
     void func_02007b90();
     void func_02007bb4();
     void func_02007bd8();
@@ -32,16 +32,16 @@ public:
     BOOL func_02007cf8(s32 param_1, s32 idx);
     BOOL func_02007df0(s32 param_1);
     BOOL func_02007e34(s32 param_1, s32 idx);
-    void func_02007f70();
-    void func_020083cc(u8 a, s32 b, s32 c);
+    void UpdateTransition();
+    void SetupTransition(u8 a, s32 b, s32 c);
     void func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e);
     BOOL func_020140a0();
 
     /* 0x004 */ UnkStruct_02019948 mUnk_04[10];
     /* 0x5a4 */ s32 mUnk_5a4;
     /* 0x5a8 */ s32 mUnk_5a8;
-    /* 0x5ac */ s32 mUnk_5ac[2];
-    /* 0x5b4 */ s32 mUnk_5b4[2];
+    /* 0x5ac */ s32 mLevel[2];
+    /* 0x5b4 */ s32 mLevelPerFrame[2];
     /* 0x5bc */ u8 mUnk_5bc[2];
     /* 0x5be */ u8 mUnk_5be[2];
     /* 0x5c0 */ u8 mUnk_5c0[2];

@@ -138,8 +138,8 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     mUnk_160.InitEmitterManagers(0);
     func_ov000_020a16f0();
     func_ov054_02166f68();
-    func_02009a30(0xc0080787, 0, 0);
-    func_020099c8(0xc002069d, 0xc00, 1);
+    LoadMainObjPalette(0xc0080787, 0, 0);
+    LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
     func_ov000_020a16a8(data_0208b0a0[data_02085a7c]->mUnk_12);
     InitKindModelsInPool();
     func_ov010_020e3e6c();
@@ -210,7 +210,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
     func_ov000_0209c350();
     func_ov000_020a76e8();
-    data_02088f48.mUnk_00.func_020083cc(2, 0, 0);
+    data_02088f48.mUnk_00.SetupTransition(2, 0, 0);
     u8 v24 = data_0208b098[0];
     if ((u8) (v24 & 2) != 0) {
         data_0208b098[0] = v24 & ~2;

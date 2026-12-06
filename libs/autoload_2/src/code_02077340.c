@@ -48,7 +48,7 @@ extern s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 user
 extern s32 WM_SetIndCallback(s32 callback);
 extern void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32));
 extern void MBi_ParentCallback(WirelessMessage *a);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern s32 WM_Disconnect(void (*callback)(void *), u32 aid);
 extern void MBi_EndTaskThread(void (*a)(void));
 extern void MBi_OnInitializeDone(void);
@@ -264,7 +264,7 @@ void MB_EndToIdle(void) {
 
     a = OS_DisableInterrupts();
     if (data_0209804c->mUnk_1320 != 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     MBi_CommEnd();
     OS_RestoreInterrupts(a);

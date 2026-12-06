@@ -19,7 +19,7 @@
 
 extern "C" {
 
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 
 extern const s16 data_02080304[];
 extern void (*data_0208b734)(Unk02044cc8 *a, void *b);
@@ -315,7 +315,7 @@ Unk02044cc8 *func_02045230(s32 a, Unk02044cc8 *b) {
 
 void func_020451f8(Unk02044cc8 *self) {
     if (OS_GetProcMode() != 31 && !(self->mUnk_10 & 0x2000)) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     self->func_v2();
 }
@@ -385,7 +385,7 @@ void *func_02045040(Unk02044cc8 *self, u32 a, s32 b) {
         data_0208b738(self, r, a, b);
     }
     if (r == NULL && (self->mUnk_10 & 0x4000)) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     func_020451dc(self);
     return r;
@@ -520,7 +520,7 @@ void func_02044d70(Unk02044cc8 *self, void *a) {
 
 void func_02044d50(Unk02044cc8 *self, void *a) {
     if (a != NULL) {
-        func_020045ec();
+        HaltWithRegisters();
     }
 }
 

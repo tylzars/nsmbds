@@ -71,7 +71,7 @@ void func_02017314(void);
 void func_0201739c(void);
 void func_02017510(void);
 void func_02017560(void);
-void func_020051ec(void);
+void EnableLcdPowerAndRestoreBacklight(void);
 void func_02005198(void);
 void func_0200514c(u32 a);
 void func_02010094(void);

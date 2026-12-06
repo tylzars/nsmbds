@@ -43,7 +43,7 @@ UnkStruct_0201325c *func_ov001_020cce88(void) {
 }
 
 s32 UnkStruct_020cd0f0::TryInitOnCreate() {
-    data_02088f48.mUnk_00.func_020083cc(0, 1, 0);
+    data_02088f48.mUnk_00.SetupTransition(0, 1, 0);
     if (func_0200563c() == 0) {
         ::DisableEachBank();
         GX_SetBankForBG(1);
@@ -100,10 +100,10 @@ s32 UnkStruct_020cd0f0::TryInitOnCreate() {
         func_02011c34(-1);
         func_02012398(0xe8, 0);
     }
-    gStartupThreadDone = func_02004cb8((void (*)(u32)) func_02004d90, 0, 0xf, 0, 0x1000);
+    gStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) func_02004d90, 0, 0xf, 0, 0x1000);
     if (func_0200563c() == 0) {
-        data_02088f48.mUnk_00.mUnk_5ac[0] = 0x1000;
-        data_02088f48.mUnk_00.mUnk_5ac[1] = 0x1000;
+        data_02088f48.mUnk_00.mLevel[0] = 0x1000;
+        data_02088f48.mUnk_00.mLevel[1] = 0x1000;
     }
     return 1;
 }
@@ -129,7 +129,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
     pressedBits = data_02087650[data_02087634].mPressedBits;
     func_02043398(&mTimer);
     if (gStartupThreadDone == 0) {
-        gStartupThreadDone = func_02004c30();
+        gStartupThreadDone = TryFreeThreadStackIfTerminated();
         if (gStartupThreadDone == 0) {
             return 1;
         }

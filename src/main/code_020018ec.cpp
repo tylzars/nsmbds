@@ -64,11 +64,11 @@ int main(void) {
         b = (SYSTEM_WORK->mUnk_020 & 0xf00) >> 8;
     }
     c = (SYSTEM_WORK->mUnk_020 & 0xf0000) >> 16;
-    func_0200566c(a);
+    SetMainFunctionIndex(a);
     func_0200564c(b);
     func_0200562c(c);
     while (1) {
-        func_0200567c();
+        RunMainFunction();
     }
 }
 
@@ -88,6 +88,6 @@ s32 UnkStruct_020ceb64::TryInitOnCreate() {
     func_02006674(1);
     data_0208b658.mUnk_0c = 0;
     func_02024ad0(&mUnk_70);
-    gSecondStartupThreadDone = func_02004cb8((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
+    gSecondStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
     return TRUE;
 }

@@ -44,15 +44,15 @@ BOOL UnkStruct_020076ac::func_02007e34(s32 param_1, s32 v1) {
     if (!(*p & 2)) {
         *p = 3;
         if (param_1 == 0) {
-            mUnk_5b4[v1] = -0x1000;
+            mLevelPerFrame[v1] = -0x1000;
         } else {
-            mUnk_5b4[v1] = FX_Div(-0x1000, param_1 << 12);
+            mLevelPerFrame[v1] = FX_Div(-0x1000, param_1 << 12);
         }
         if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
             switch (mUnk_5c2) {
                 case 1:
-                    func_02007970(1, v1);
+                    SetupHBlankWindows(1, v1);
                     break;
                 case 2:
                     mUnk_5c3 = 4;
@@ -92,14 +92,14 @@ BOOL UnkStruct_020076ac::func_02007cf8(s32 param_1, s32 v1) {
     if (!(*p & 0x10)) {
         *p = 0x18;
         if (param_1 == 0) {
-            mUnk_5b4[v1] = 0x1000;
+            mLevelPerFrame[v1] = 0x1000;
         } else {
-            mUnk_5b4[v1] = FX_Div(0x1000, param_1 << 12);
+            mLevelPerFrame[v1] = FX_Div(0x1000, param_1 << 12);
         }
         if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
             switch (mUnk_5c2) {
                 case 1:
-                    func_02007970(8, v1);
+                    SetupHBlankWindows(8, v1);
                     break;
                 case 2:
                     data_02085a28 |= 1 << v1;
@@ -199,7 +199,7 @@ void func_02007af8(void) {
     ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
 }
 
-void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
+void UnkStruct_020076ac::SetupHBlankWindows(u32 v1, s32 v2) {
     u16 t;
     u32 v;
     s32 i;
@@ -257,7 +257,7 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
     s32 g;
     switch (mUnk_5c0[v1]) {
         case 0:
-            v = mUnk_5ac[v1];
+            v = mLevel[v1];
             b = v << 7 >> 12;
             a = v * 96 >> 12;
             reg_G2_WIN0H = b << 8 & 0xff00 | 0x80;
@@ -269,7 +269,7 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
 
         case 1:
             for (e = 0; e < 96; e++) {
-                a = (s32) (((s64) mUnk_5ac[v1] << 8) + 0x800 >> 12) - (e << 7) / 96;
+                a = (s32) (((s64) mLevel[v1] << 8) + 0x800 >> 12) - (e << 7) / 96;
                 if (a < 0) {
                     a = 0;
                 } else if (a > 128) {
@@ -285,7 +285,7 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
             break;
 
         case 2:
-            a = 4096 - mUnk_5ac[v1];
+            a = 4096 - mLevel[v1];
             d = FX_Div(0x1000, a);
             for (e = 0; e < 96; e++) {
                 b = (s32) ((s64) (96 - e) * d + 0x800 >> 12);

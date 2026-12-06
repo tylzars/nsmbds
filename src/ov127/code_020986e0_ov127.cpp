@@ -602,7 +602,7 @@ void AllocCompressedTextureOffsets(s32 *texelOffsetOut, u32 *indexOffsetOut, u32
         return;
     }
     NopVramHook();
-    func_020045ec();
+    HaltWithRegisters();
     *texelOffsetOut = 0;
     *indexOffsetOut = 0x20000;
 }
@@ -647,7 +647,7 @@ void AllocTextureOffsetFromEnd(s32 *offsetOut, s32 size) {
         return;
     }
     NopVramHook();
-    func_020045ec();
+    HaltWithRegisters();
     *offsetOut = 0;
 }
 
@@ -662,7 +662,7 @@ u32 AllocPaletteVramOffset(u32 size, u32 fromStart) {
             return oldEdge;
         }
         gPaletteFreeStart = oldEdge;
-        func_020045ec();
+        HaltWithRegisters();
         return 0;
     }
     oldEdge = gPaletteFreeEnd;
@@ -672,7 +672,7 @@ u32 AllocPaletteVramOffset(u32 size, u32 fromStart) {
         return newEdge;
     }
     gPaletteFreeEnd = oldEdge;
-    func_020045ec();
+    HaltWithRegisters();
     return 0;
 }
 
@@ -742,7 +742,7 @@ void ResetVramAllocators(void) {
             slotCount = 2;
             break;
         default:
-            func_020045ec();
+            HaltWithRegisters();
             break;
     }
     NNS_GfdInitFrmTexVramManager(slotCount, 1);

@@ -19,7 +19,7 @@
 #include "code_0206dfdc.h"
 
 extern void func_02000b44(u32 a);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void CARD_CheckEnabled(void);
 extern void CARDi_SetRomOp(u32 a, u32 b);
 struct OSThreadQueue;
@@ -370,7 +370,7 @@ s32 CARD_IdentifyBackup(s32 type) {
 
     func_02000b44(0x02000b6c);
     if (type == 0) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     CARD_CheckEnabled();
     b = OS_DisableInterrupts();
@@ -497,7 +497,7 @@ void CARDi_LockResource(u32 owner, u32 target) {
     u32 c = OS_DisableInterrupts();
     if (p->mLockOwner == owner) {
         if (p->mLockTarget != target) {
-            func_020045ec();
+            HaltWithRegisters();
         }
     } else {
         while (p->mLockOwner != -3) {
@@ -517,10 +517,10 @@ void CARDi_UnlockResource(u32 owner, u32 target) {
     u32 c = OS_DisableInterrupts();
 
     if (p->mLockOwner != owner || p->mLockRef == 0) {
-        func_020045ec();
+        HaltWithRegisters();
     } else {
         if (p->mLockTarget != target) {
-            func_020045ec();
+            HaltWithRegisters();
         }
         p->mLockRef--;
         if (p->mLockRef == 0) {

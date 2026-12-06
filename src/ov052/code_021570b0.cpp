@@ -80,9 +80,9 @@ void func_ov052_0215934c(u32 a) {
 
 s32 UnkStruct_021570b0::TryInitOnCreate() {
     s32 i;
-    func_02009510((s32) SDK_OVERLAY_OV010_ID);
-    func_02009510((s32) SDK_OVERLAY_OV011_ID);
-    func_02009510((s32) SDK_OVERLAY_OV052_ID);
+    LoadOverlayOrHalt((s32) SDK_OVERLAY_OV010_ID);
+    LoadOverlayOrHalt((s32) SDK_OVERLAY_OV011_ID);
+    LoadOverlayOrHalt((s32) SDK_OVERLAY_OV052_ID);
     func_0200917c(5, 0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x8000000;
@@ -190,9 +190,9 @@ s32 UnkStruct_021570b0::DrawObject() {
 s32 UnkStruct_021570b0::Release() {
     mUnk_220.func_020180a4();
     mUnk_2d0.func_020180a4();
-    func_020094b8((s32) SDK_OVERLAY_OV010_ID);
-    func_020094b8((s32) SDK_OVERLAY_OV011_ID);
-    func_020094b8((s32) SDK_OVERLAY_OV052_ID);
+    DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV010_ID);
+    DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV011_ID);
+    DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV052_ID);
     if (data_0203bd30 == 5) {
         func_020090f8(5);
         func_0200917c(9, 0);
@@ -719,7 +719,7 @@ void UnkStruct_021570b0::func_ov052_02157ae8() {
     if (mUnk_168 != 0) {
         mUnk_16c = 1;
     } else {
-        mUnk_184.func_02003f3c();
+        mUnk_184.LoadSubScreen();
         data_02088f48.mUnk_00.func_02007bb4();
         mUnk_16c = 0;
     }
@@ -790,13 +790,13 @@ void UnkStruct_021570b0::func_ov052_021577ec() {
         }
         case 2:
             if (func_0200ec2c() == 0 || func_02047694() != 0) {
-                func_02004cb8(func_ov052_0215934c, 0, 20, 0, 0x1000);
+                StartThreadOrRunDirectly(func_ov052_0215934c, 0, 20, 0, 0x1000);
                 mUnk_16c = 3;
             }
             break;
         case 3: {
             BOOL a = data_02088800 == 2;
-            if (!a || func_02004c30() == 0) {
+            if (!a || TryFreeThreadStackIfTerminated() == 0) {
                 break;
             }
             mUnk_16c = 4;

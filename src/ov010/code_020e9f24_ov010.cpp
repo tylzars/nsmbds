@@ -304,7 +304,7 @@ s32 TileFollower::SetSpeedWithDirection(s32 speed) {
 
 void TileFollower::SetBlockOffset(UnkStruct_020030d8 *offset, u32 index) {
     if (index >= 3) {
-        func_020045ec();
+        HaltWithRegisters();
     }
     mBlockOffsets[index].mUnk_04 = offset->mUnk_04;
     mBlockOffsets[index].mUnk_08 = offset->mUnk_08;

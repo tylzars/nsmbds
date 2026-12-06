@@ -113,12 +113,12 @@ s32 UnkStruct_0216ccd8::TryInitOnCreate() {
     mUnk_64 = OS_GetTick();
     data_02088f48.mUnk_00.func_02007bd8();
     data_02085c28 = 0x10;
-    func_02004cb8((void (*)(u32)) func_ov054_02152ec4, (u32) this, 0x11, 0, 0x2000);
+    StartThreadOrRunDirectly((void (*)(u32)) func_ov054_02152ec4, (u32) this, 0x11, 0, 0x2000);
     return 1;
 }
 
 s32 UnkStruct_0216ccd8::Release() {
-    if (func_02004c30() == 0) {
+    if (TryFreeThreadStackIfTerminated() == 0) {
         return 0;
     }
     data_02088b54 &= ~1;

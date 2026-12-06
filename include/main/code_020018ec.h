@@ -237,7 +237,7 @@ public:
     void func_02003d74();
     void func_02003e20();
     void func_02003ed8();
-    void func_02003f3c();
+    void LoadSubScreen();
 
     /* 0x00 */ void (UnkStruct_02003878::*mUnk_00)();
     /* 0x08 */ void (UnkStruct_02003878::*mUnk_08)();
@@ -301,7 +301,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void func_02003250(s32 a);
-    void func_02003580();
+    void SetupMainAndSubScreens();
 
     /* 0x64 */ UnkStruct_02003878 mUnk_64;
     /* 0xe4 */ UnkStruct_02010b34 mUnk_e4;

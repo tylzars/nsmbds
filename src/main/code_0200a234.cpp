@@ -11,43 +11,43 @@
 #include "main/code_02007f70.h"
 #include "code_02044cc8.h"
 
-UnkStruct_0203ab60::UnkStruct_0203ab60() {
-    mUnk_06 = 0;
-    mUnk_08 = 0xffff;
+FileSlot::FileSlot() {
+    mReferenceCount = 0;
+    mId = 0xffff;
     mUnk_0a = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
+    mHeap = 0;
+    mData = 0;
 }
 
-UnkStruct_0203ab60::~UnkStruct_0203ab60() {
-    mUnk_08 = 0xffff;
-    mUnk_06 = 0;
-    if (mUnk_14 != 0) {
+FileSlot::~FileSlot() {
+    mId = 0xffff;
+    mReferenceCount = 0;
+    if (mData != 0) {
         func_0200a10c(this);
-        mUnk_10 = 0;
-        mUnk_14 = 0;
-        mUnk_0c = 0;
+        mHeap = 0;
+        mData = 0;
+        mSize = 0;
     }
 }
 
-void *UnkStruct_0203ab60::func_0200a234(u32 a, u32 b) {
+void *FileSlot::func_0200a234(u32 a, u32 b) {
     if (b == 1) {
-        mUnk_14 = func_0200869c(a);
+        mData = func_0200869c(a);
     } else {
-        mUnk_14 = func_020087f0(a);
+        mData = func_020087f0(a);
     }
-    if (mUnk_14 != 0) {
-        mUnk_08 = a;
+    if (mData != 0) {
+        mId = a;
         mUnk_0a = b;
-        mUnk_10 = data_0208b72c;
-        mUnk_0c = func_02044cc8(data_0208b72c, (s32) mUnk_14);
-        DC_StoreRange(mUnk_14, mUnk_0c);
+        mHeap = data_0208b72c;
+        mSize = func_02044cc8(data_0208b72c, (s32) mData);
+        DC_StoreRange(mData, mSize);
     }
-    return mUnk_14;
+    return mData;
 }
 
 s32 data_02085e0c;
 u32 data_02085e14;
-UnkStruct_0203ab60 data_02086a30[128];
-UnkStruct_0203ab60 data_02085e30[128];
+FileSlot data_02086a30[128];
+FileSlot data_02085e30[128];
 u8 *data_02085e10;

@@ -19,46 +19,46 @@
 const s32 data_020262d0[3] = {0x8, 0xa, 0x2f};
 const s32 data_020262dc[4] = {0x1b, 0x18, 0xb, 0x2f};
 
-void *func_0200a194(UnkStruct_0203ab60 *a, u32 b, u8 c) {
+void *LoadFileIntoSlot(FileSlot *a, u32 b, u8 c) {
     u32 t;
 
-    a->mUnk_14 = data_02085e10;
+    a->mData = data_02085e10;
     if (c == 1) {
-        a->mUnk_0c = func_02008784(b, a->mUnk_14);
+        a->mSize = func_02008784(b, a->mData);
     } else {
-        a->mUnk_0c = func_02008934(b, a->mUnk_14);
+        a->mSize = func_02008934(b, a->mData);
     }
-    t = (a->mUnk_0c + 15) & ~15;
-    data_02085e10 = (u8 *) a->mUnk_14 + t;
+    t = (a->mSize + 15) & ~15;
+    data_02085e10 = (u8 *) a->mData + t;
     data_02085e14 = data_02085e14 - t;
-    a->mUnk_08 = b;
+    a->mId = b;
     a->mUnk_0a = c;
-    a->mUnk_10 = 0;
-    DC_StoreRange(a->mUnk_14, a->mUnk_0c);
-    return a->mUnk_14;
+    a->mHeap = 0;
+    DC_StoreRange(a->mData, a->mSize);
+    return a->mData;
 }
 
-void *func_0200a138(UnkStruct_0203ab60 *a, u32 b) {
-    a->mUnk_14 = func_02044a6c(b);
-    if (a->mUnk_14 != 0) {
-        a->mUnk_08 = 0x7a5;
+void *func_0200a138(FileSlot *a, u32 b) {
+    a->mData = func_02044a6c(b);
+    if (a->mData != 0) {
+        a->mId = 0x7a5;
         a->mUnk_0a = 0;
-        a->mUnk_10 = data_0208b72c;
-        a->mUnk_0c = func_02044cc8(data_0208b72c, (s32) a->mUnk_14);
+        a->mHeap = data_0208b72c;
+        a->mSize = func_02044cc8(data_0208b72c, (s32) a->mData);
     }
-    return a->mUnk_14;
+    return a->mData;
 }
 
-void func_0200a10c(UnkStruct_0203ab60 *a) {
-    if (a->mUnk_10 == 0) {
+void func_0200a10c(FileSlot *a) {
+    if (a->mHeap == 0) {
         return;
     }
-    func_02044b20(a->mUnk_10, a->mUnk_14);
+    func_02044b20(a->mHeap, a->mData);
 }
 
 void func_0200a0b4(void) {
     s16 i;
-    UnkStruct_0203ab60 *p;
+    FileSlot *p;
 
     p = data_02086a30;
     for (i = 0; i < 128; i++, p++) {
@@ -70,14 +70,14 @@ void func_0200a0b4(void) {
     }
 }
 
-UnkStruct_0203ab60 *func_0200a020(u32 a, UnkStruct_0203ab60 *b, s32 c, s32 d, u8 e) {
-    UnkStruct_0203ab60 *t;
+FileSlot *func_0200a020(u32 a, FileSlot *b, s32 c, s32 d, u8 e) {
+    FileSlot *t;
     s32 i;
 
     t = 0;
     for (i = 0; i < c; i++, b++) {
-        if (b->mUnk_06 != 0) {
-            if ((u16) a == b->mUnk_08) {
+        if (b->mReferenceCount != 0) {
+            if ((u16) a == b->mId) {
                 return b;
             }
         } else if (d != 0) {
@@ -92,14 +92,14 @@ UnkStruct_0203ab60 *func_0200a020(u32 a, UnkStruct_0203ab60 *b, s32 c, s32 d, u8
     return t;
 }
 
-UnkStruct_0203ab60 *func_02009f8c(u32 a, UnkStruct_0203ab60 *b, s32 c, s32 d, u8 e) {
-    UnkStruct_0203ab60 *t;
+FileSlot *func_02009f8c(u32 a, FileSlot *b, s32 c, s32 d, u8 e) {
+    FileSlot *t;
     s32 i;
 
     t = 0;
     for (i = 0; i < c; i++, b++) {
-        if (b->mUnk_06 != 0) {
-            if ((u16) a == b->mUnk_08) {
+        if (b->mReferenceCount != 0) {
+            if ((u16) a == b->mId) {
                 return b;
             }
         } else if (d != 0) {
@@ -107,20 +107,20 @@ UnkStruct_0203ab60 *func_02009f8c(u32 a, UnkStruct_0203ab60 *b, s32 c, s32 d, u8
         }
     }
     if (t != 0) {
-        if (func_0200a194(t, a, e) == 0) {
+        if (LoadFileIntoSlot(t, a, e) == 0) {
             return 0;
         }
     }
     return t;
 }
 
-UnkStruct_0203ab60 *func_02009f2c(u32 a, UnkStruct_0203ab60 *b, s32 c) {
-    UnkStruct_0203ab60 *t;
+FileSlot *func_02009f2c(u32 a, FileSlot *b, s32 c) {
+    FileSlot *t;
     s32 i;
 
     t = 0;
     for (i = 0; i < c; i++, b++) {
-        if (b->mUnk_06 == 0) {
+        if (b->mReferenceCount == 0) {
             t = b;
             break;
         }
@@ -133,39 +133,39 @@ UnkStruct_0203ab60 *func_02009f2c(u32 a, UnkStruct_0203ab60 *b, s32 c) {
     return t;
 }
 
-void *func_02009ed4(u32 a, UnkStruct_0203ab60 *b, s32 c, u8 d) {
-    UnkStruct_0203ab60 *t;
+void *func_02009ed4(u32 a, FileSlot *b, s32 c, u8 d) {
+    FileSlot *t;
     void *r;
 
     t = func_0200a020(a, b, c, 1, d);
     if (t == 0) {
         return 0;
     }
-    r = t->mUnk_14;
-    if (t->mUnk_06 == 0) {
-        func_02009dec((NNSG3dResFileHeader *) r, 1);
+    r = t->mData;
+    if (t->mReferenceCount == 0) {
+        SetupResourceFile((NNSG3dResFileHeader *) r, 1);
     }
-    t->mUnk_06++;
+    t->mReferenceCount++;
     return r;
 }
 
-void *func_02009e7c(u32 a, UnkStruct_0203ab60 *b, s32 c, u8 d) {
-    UnkStruct_0203ab60 *t;
+void *func_02009e7c(u32 a, FileSlot *b, s32 c, u8 d) {
+    FileSlot *t;
     void *r;
 
     t = func_02009f8c(a, b, c, 1, d);
     if (t == 0) {
         return 0;
     }
-    r = t->mUnk_14;
-    if (t->mUnk_06 == 0) {
-        func_02009dec((NNSG3dResFileHeader *) r, 0);
+    r = t->mData;
+    if (t->mReferenceCount == 0) {
+        SetupResourceFile((NNSG3dResFileHeader *) r, 0);
     }
-    t->mUnk_06++;
+    t->mReferenceCount++;
     return r;
 }
 
-BOOL func_02009dec(NNSG3dResFileHeader *a, s32 b) {
+BOOL SetupResourceFile(NNSG3dResFileHeader *a, s32 b) {
     NNSG3dResTex *t;
 
     if (a->mSigVal == 0x30444d42 || a->mSigVal == 0x30585442) {
@@ -183,41 +183,41 @@ BOOL func_02009dec(NNSG3dResFileHeader *a, s32 b) {
     return 1;
 }
 
-void *func_02009dc0(u32 a, UnkStruct_0203ab60 *b, s32 c) {
-    UnkStruct_0203ab60 *t;
+void *func_02009dc0(u32 a, FileSlot *b, s32 c) {
+    FileSlot *t;
 
     t = func_02009f2c(a, b, c);
     if (t == 0) {
         return 0;
     }
-    t->mUnk_06++;
-    return t->mUnk_14;
+    t->mReferenceCount++;
+    return t->mData;
 }
 
-BOOL func_02009d6c(u32 a, UnkStruct_0203ab60 *b, s32 c) {
-    UnkStruct_0203ab60 *t;
+BOOL func_02009d6c(u32 a, FileSlot *b, s32 c) {
+    FileSlot *t;
 
     t = func_0200a020(a, b, c, 0, 0);
     if (t == 0) {
         return 0;
     }
-    t->mUnk_06--;
-    if (t->mUnk_06 == 0) {
-        t->~UnkStruct_0203ab60();
+    t->mReferenceCount--;
+    if (t->mReferenceCount == 0) {
+        t->~FileSlot();
     }
     return 1;
 }
 
-void func_02009d30(UnkStruct_0203ab60 *a, s32 b) {
+void func_02009d30(FileSlot *a, s32 b) {
     s32 i;
 
     for (i = 0; i < b; i++, a++) {
-        a->~UnkStruct_0203ab60();
+        a->~FileSlot();
     }
 }
 
-UnkStruct_0203ab60 *func_02009cd4(u32 a) {
-    UnkStruct_0203ab60 *t;
+FileSlot *func_02009cd4(u32 a) {
+    FileSlot *t;
 
     t = func_0200a020(a, data_02086a30, 128, 0, 0);
     if (t != 0) {
@@ -231,11 +231,11 @@ UnkStruct_0203ab60 *func_02009cd4(u32 a) {
 }
 
 NNSG3dResFileHeader *func_02009cb4(u32 a) {
-    UnkStruct_0203ab60 *t;
+    FileSlot *t;
 
     t = func_02009cd4(a);
     if (t != 0) {
-        return (NNSG3dResFileHeader *) t->mUnk_14;
+        return (NNSG3dResFileHeader *) t->mData;
     }
     return 0;
 }
@@ -272,14 +272,14 @@ void func_02009b64(void) {
     func_02009d30(data_02086a30, 128);
 }
 
-u32 func_02009af0(u32 a) {
+u32 GetFileSizeById(u32 a) {
     FSFile f;
     u32 r;
 
     r = 0;
     FS_InitFile(&f);
     FSFileID id = func_02008e2c(func_02009394(a));
-    if (func_0200860c(&f, id) != 0) {
+    if (OpenFileFastOrHalt(&f, id) != 0) {
         r = f.mProp.p.mUnk_08 - f.mProp.p.mUnk_04;
         FS_CloseFile(&f);
     }
@@ -300,10 +300,10 @@ void func_02009a98(u32 a, u32 b) {
     if (t == 0) {
         return;
     }
-    MI_CpuCopy8(t, (void *) (b + 0x6400000), func_02009cd4(a)->mUnk_0c);
+    MI_CpuCopy8(t, (void *) (b + 0x6400000), func_02009cd4(a)->mSize);
 }
 
-void func_02009a30(u32 a, u32 b, s32 c) {
+void LoadMainObjPalette(u32 a, u32 b, s32 c) {
     void *p;
 
     if (c != 0) {
@@ -318,7 +318,7 @@ void func_02009a30(u32 a, u32 b, s32 c) {
     func_020087c0(p);
 }
 
-void func_020099c8(u32 a, u32 b, s32 c) {
+void LoadMainObjExtendedPalette(u32 a, u32 b, s32 c) {
     void *p;
     u32 s;
 
@@ -337,7 +337,7 @@ void func_020099c8(u32 a, u32 b, s32 c) {
     func_020087c0(p);
 }
 
-void func_02009980(u32 a, u32 b) {
+void UploadMainObjExtendedPalette(u32 a, u32 b) {
     void *p;
     u32 s;
 
@@ -351,7 +351,7 @@ void func_02009980(u32 a, u32 b) {
     GX_EndLoadOBJExtPltt();
 }
 
-void func_02009918(u32 a, u32 b, s32 c) {
+void LoadMainBgPalette(u32 a, u32 b, s32 c) {
     void *p;
 
     if (c != 0) {
@@ -366,7 +366,7 @@ void func_02009918(u32 a, u32 b, s32 c) {
     func_020087c0(p);
 }
 
-void func_020098cc(u32 a, u32 b) {
+void UploadMainBgExtendedPalette(u32 a, u32 b) {
     void *p;
     u32 s;
 
@@ -380,7 +380,7 @@ void func_020098cc(u32 a, u32 b) {
     GX_EndLoadBGExtPltt();
 }
 
-void func_02009878(u32 a, u32 b) {
+void LoadSubBgPalette(u32 a, u32 b) {
     void *p;
     u32 s;
 
@@ -422,14 +422,14 @@ void func_020097d0(void) {
     func_02009134(data_020262d0, 0, 0);
 }
 
-void func_02009798(FSOverlayInfo *a) {
-    u8 *p;
-    s32 e;
+void InvalidateOverlayCaches(FSOverlayInfo *overlayInfo) {
+    u8 *address;
+    s32 size;
 
-    p = a->mRamAddress;
-    e = a->mRamSize + a->mBssSize;
-    IC_InvalidateRange(p, e);
-    DC_InvalidateRange(p, e);
+    address = overlayInfo->mRamAddress;
+    size = overlayInfo->mRamSize + overlayInfo->mBssSize;
+    IC_InvalidateRange(address, size);
+    DC_InvalidateRange(address, size);
 }
 
 static inline BOOL func_02009560_inline(u32 d) {
@@ -439,72 +439,72 @@ static inline BOOL func_02009560_inline(u32 d) {
     return d;
 }
 
-BOOL func_02009560(u32 a) {
-    Unk02085d0c *t;
+BOOL TryLoadOverlayAndCountReference(u32 overlayId) {
+    LoadedOverlay *freeEntry;
     u32 i;
-    u32 s;
+    u32 startAddress;
     u32 j;
-    Unk02085d0c *q;
-    u32 r;
-    u32 z;
-    u32 e;
-    Unk02085d0c *p;
+    LoadedOverlay *otherEntry;
+    u32 loadResult;
+    u32 size;
+    u32 endAddress;
+    LoadedOverlay *entry;
     FSOverlayInfo info;
     FSFileID id;
 
-    p = data_02085d0c;
-    t = 0;
-    for (i = 0; i < 16; i++, p++) {
-        if (p->mUnk_00 == a) {
-            p->mUnk_0c++;
+    entry = gLoadedOverlays;
+    freeEntry = 0;
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->mOverlayId == overlayId) {
+            entry->mReferenceCount++;
             return 1;
         }
-        if (p->mUnk_00 == -1 && t == 0) {
-            t = p;
+        if (entry->mOverlayId == -1 && freeEntry == 0) {
+            freeEntry = entry;
         }
     }
-    func_020085a0(&info, 0, a);
+    LoadOverlayInfoWrapper(&info, 0, overlayId);
     if (func_02009560_inline(0) != 0) {
         return 0;
     }
     FS_GetOverlayFileID(&id, &info);
-    s = (u32) info.mRamAddress;
-    z = info.mRamSize + info.mBssSize;
-    e = s + z;
-    q = data_02085d0c;
-    for (j = 0; j < 16; q++, j++) {
-        if (q->mUnk_00 == a || q->mUnk_00 == -1) {
+    startAddress = (u32) info.mRamAddress;
+    size = info.mRamSize + info.mBssSize;
+    endAddress = startAddress + size;
+    otherEntry = gLoadedOverlays;
+    for (j = 0; j < 16; otherEntry++, j++) {
+        if (otherEntry->mOverlayId == overlayId || otherEntry->mOverlayId == -1) {
             continue;
         }
-        if (q->mUnk_04 + q->mUnk_08 <= s || e <= q->mUnk_04) {
+        if (otherEntry->mAddress + otherEntry->mSize <= startAddress || endAddress <= otherEntry->mAddress) {
             continue;
         }
-        if (q->mUnk_0c == 0) {
-            func_02008588(0, q->mUnk_00);
-            func_020085a0(&info, 0, q->mUnk_00);
+        if (otherEntry->mReferenceCount == 0) {
+            UnloadOverlayWrapper(0, otherEntry->mOverlayId);
+            LoadOverlayInfoWrapper(&info, 0, otherEntry->mOverlayId);
             if (func_02009560_inline(0) != 0) {
                 return 0;
             }
-            func_02009798(&info);
-            q->mUnk_00 = -1;
-            q->mUnk_04 = 0;
-            q->mUnk_08 = 0;
-            if (t == 0) {
-                t = q;
+            InvalidateOverlayCaches(&info);
+            otherEntry->mOverlayId = -1;
+            otherEntry->mAddress = 0;
+            otherEntry->mSize = 0;
+            if (freeEntry == 0) {
+                freeEntry = otherEntry;
             }
         } else {
-            func_020045ec();
+            HaltWithRegisters();
         }
     }
-    if (t != 0) {
-        t->mUnk_00 = a;
-        t->mUnk_04 = s;
-        t->mUnk_08 = z;
-        t->mUnk_0c++;
+    if (freeEntry != 0) {
+        freeEntry->mOverlayId = overlayId;
+        freeEntry->mAddress = startAddress;
+        freeEntry->mSize = size;
+        freeEntry->mReferenceCount++;
     }
-    r = func_02008594(0, a);
+    loadResult = LoadOverlayWrapper(0, overlayId);
     if (data_020887f8 != 0) {
         func_02046bb4();
     }
-    return r != 0;
+    return loadResult != 0;
 }

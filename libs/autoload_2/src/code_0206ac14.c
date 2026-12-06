@@ -7,7 +7,7 @@
 #include "code_0206b1a8.h"
 
 extern s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
-extern void func_020045ec(void);
+extern void HaltWithRegisters(void);
 extern void MIi_UncompressBackward(u8 *a);
 extern void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);
 
@@ -55,7 +55,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
         }
         if (c == 0) {
             MI_CpuFill8(info->mRamAddress, 0, b);
-            func_020045ec();
+            HaltWithRegisters();
             return;
         }
     }
