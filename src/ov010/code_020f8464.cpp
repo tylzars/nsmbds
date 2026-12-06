@@ -9,10 +9,10 @@ UnkStruct_020391e8 data_ov010_0212ad0c(0, 0);
 
 void Unk020f8e78::func_ov010_020f95ac() {
     UnkStruct_02018b68 *v2;
-    Unk020daf10A *v1 = mUnk_00[0].func_ov010_020f5f38(&mUnk_28[0], 0x30000, 0, 9);
+    TexParams *v1 = mUnk_00[0].WriteTexParamsForRange(&mUnk_28[0], 0x30000, 0, 9);
     v2 = &mUnk_00[1];
     for (; v2 < (UnkStruct_02018b68 *) (&mUnk_28[0]); v2++, v1++) {
-        func_ov010_020f5f90(v2, v1, 0x30000, 0, 0);
+        WriteTexParams(v2, v1, 0x30000, 0, 0);
     }
 }
 
@@ -49,8 +49,8 @@ static inline void func_ov010_020f9434_inline2(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-void Unk020f8e78::func_ov010_020f9434(Unk020daf10A *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i) {
-    func_ov010_020f5d4c(b);
+void Unk020f8e78::func_ov010_020f9434(TexParams *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i) {
+    SetTexImageParamAndPlttBase(b);
     s16 v1 = c >> 8;
     s16 v2 = d >> 8;
     s16 v3 = e >> 8;
@@ -80,7 +80,7 @@ static inline void func_ov010_020f92ac_inline2(s16 a, s16 b, s16 x, s16 y) {
 void Unk020f8e78::func_ov010_020f92ac() {
     s16 v1 = mUnk_94 >> 6;
     s16 v2 = mUnk_98 >> 6;
-    func_ov010_020f5d4c(&mUnk_28[0]);
+    SetTexImageParamAndPlttBase(&mUnk_28[0]);
     reg_G3_BEGIN_VTXS = 1;
     func_ov010_020f92ac_inline1(0, 0x80, mUnk_aa, v1, 0);
     func_ov010_020f92ac_inline2(0, 0x100, mUnk_aa, v2);
@@ -158,9 +158,9 @@ void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b) {
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
-    func_ov010_020f5ee0();
+    SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
-    func_ov010_020f5eb4();
+    ResetTexMatrix();
     v1->func_ov010_020f92ac();
     u8 v5 = v1->mUnk_c4;
     if (v5 != 0) {

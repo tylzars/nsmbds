@@ -28,7 +28,7 @@ s32 UnkStruct_021897a0::func_v9() {
     UnkStruct_02039208 v1;
     s8 v2 = (func_020205ec())->mUnk_11e;
     if (mUnk_6ec != 0) {
-        mUnk_3f4.func_ov010_020f60f0(&mUnk_5c);
+        mUnk_3f4.FlushAndDrawStrip(&mUnk_5c);
     } else {
         v1.x = mUnk_5c.x;
         v1.y = mUnk_5c.y;
@@ -59,7 +59,7 @@ s32 UnkStruct_021897a0::func_v9() {
 s32 UnkStruct_021897a0::func_v6() {
     AdvanceCurrentFuncOrDefault();
     if (mUnk_6ec != 0) {
-        mUnk_3f4.func_ov010_020f631c();
+        mUnk_3f4.UpdateStripVertices();
     }
     func_ov000_0209adb0(0);
     mUnk_6fe[0] = -1;
@@ -83,7 +83,7 @@ s32 UnkStruct_021897a0::func_v0() {
     if (mUnk_6ec == 0) {
         mUnk_120.func_ov000_020a47a0(this, &data_ov100_02188f48, 0xff);
     } else {
-        mUnk_3f4.func_ov010_020f6280(0);
+        mUnk_3f4.InitWithAngle(0);
         mUnk_120.func_ov000_020a47a0(this, &data_ov100_02188f64, 0xff);
     }
     mScale.x = 0x1000;
@@ -117,7 +117,7 @@ s32 UnkStruct_021897a0::func_v15() {
         if (mUnk_4bc.func_02019948(func_02009cb4(0x52e), 0, 0) == 0) {
             return FALSE;
         }
-        if (mUnk_3f4.mUnk_00.func_ov010_020f62d4() == 0) {
+        if (mUnk_3f4.mUnk_00.TryLocateIKaitenAmiTex() == 0) {
             return FALSE;
         }
     }
@@ -156,7 +156,7 @@ BOOL UnkStruct_021897a0::func_ov100_02188050() {
             mUnk_6f0 += v1;
         }
         if (mUnk_6ec != 0) {
-            mUnk_3f4.mUnk_34 = mUnk_6f4;
+            mUnk_3f4.mAngle = mUnk_6f4;
         }
         func_ov100_021882d0();
         func_ov100_02188524(mUnk_6f4);
@@ -211,7 +211,7 @@ void UnkStruct_021897a0::func_ov100_021882d0() {
             v2.x = mUnk_5f0[0];
             v2.y = mUnk_5f8[0];
             v2.z = mUnk_600[0];
-            mUnk_3f4.func_ov010_020f601c(&v2, &v1);
+            mUnk_3f4.ProjectRotatedPoint(&v2, &v1);
             v1.x += mUnk_5e0.x;
             v1.y += mUnk_5e0.y;
             v1.z += mUnk_5e0.z;
@@ -221,7 +221,7 @@ void UnkStruct_021897a0::func_ov100_021882d0() {
             v2.x = mUnk_5f0[1];
             v2.y = mUnk_5f8[1];
             v2.z = mUnk_600[1];
-            mUnk_3f4.func_ov010_020f601c(&v2, &v1);
+            mUnk_3f4.ProjectRotatedPoint(&v2, &v1);
             v1.x += mUnk_5e0.x;
             v1.y += mUnk_5e0.y;
             v1.z += mUnk_5e0.z;
@@ -268,7 +268,7 @@ void UnkStruct_021897a0::func_ov100_02188564(s32 a, s32 b) {
     if (mUnk_6ec != 0) {
         UnkStruct_02039208 v2(mUnk_608[b], mUnk_648[b], mUnk_688[b]);
         UnkStruct_02039208 v3;
-        mUnk_3f4.func_ov010_020f601c(&v2, &v3);
+        mUnk_3f4.ProjectRotatedPoint(&v2, &v3);
         v1->mUnk_5c.x = mUnk_5e0.x + v3.x;
         v1->mUnk_5c.y = mUnk_5e0.y + v3.y;
         v1->mUnk_5c.z = mUnk_5e0.z + v3.z;
@@ -392,7 +392,7 @@ BOOL func_ov100_02188a68(void) {
     func_02009c64(0x55a, 0);
     func_02009c64(0x545, 0);
     func_02009c64(0x52e, 0);
-    func_ov010_020f6304();
+    LoadIKaitenAmiNsbtx();
     return TRUE;
 }
 

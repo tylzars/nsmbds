@@ -3,7 +3,7 @@
 #include "main/code_02025a44.h"
 #include "ov010/code_020f51f0.h"
 
-const Unk02121ec0 data_ov010_02121ec0[142] = {
+const Unk02121ec0 gTexSourceTable[142] = {
     {0xc70406f9, 4, 0},
     {0xc70406f9, 5, 0},
     {0xc70406f9, 0xa, 0},
@@ -148,235 +148,242 @@ const Unk02121ec0 data_ov010_02121ec0[142] = {
     {0x714, 0, 0},
 };
 
-BOOL TileFollower::func_ov010_020f3860(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    b->mUnk_04 += 0x10000;
-    b->mUnk_08 -= 0x10000;
-    c->mUnk_04 -= b->mUnk_04;
-    c->mUnk_08 -= b->mUnk_08;
-    d->mUnk_04 -= b->mUnk_04;
-    d->mUnk_08 -= b->mUnk_08;
-    UnkStruct_020391e8 v0;
-    BOOL v3;
+BOOL TileFollower::func_ov010_020f3860(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_04 += 0x10000;
+    tilePos->mUnk_08 -= 0x10000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = c->mUnk_04;
-        v1.mUnk_08 = c->mUnk_08;
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = d->mUnk_04;
-        v2.mUnk_08 = d->mUnk_08;
-        v3 = func_ov010_020f3fc0(0x10000, &v1, &v2, &v0.mUnk_08);
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mUnk_08);
     }
-    if (v3) {
-        v0.mUnk_04 = b->mUnk_04;
-        v0.mUnk_08 += b->mUnk_08;
-        mPos.mUnk_04 = v0.mUnk_04;
-        mPos.mUnk_08 = v0.mUnk_08;
+    if (hit) {
+        hitPos.mUnk_04 = tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
         if (mVelocity.mUnk_08 < 0) {
             if (mSpeed > 0) {
-                func_ov010_020f4370();
+                ReverseSpeed();
             }
         } else {
             if (mSpeed < 0) {
-                func_ov010_020f4370();
+                ReverseSpeed();
             }
         }
         func_ov010_020f10c0();
     }
-    return v3;
+    return hit;
 }
 
-BOOL TileFollower::func_ov010_020f39a0(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    b->mUnk_08 -= 0x10000;
-    c->mUnk_04 -= b->mUnk_04;
-    c->mUnk_08 -= b->mUnk_08;
-    d->mUnk_04 -= b->mUnk_04;
-    d->mUnk_08 -= b->mUnk_08;
-    UnkStruct_020391e8 v0;
-    BOOL v3;
+BOOL TileFollower::func_ov010_020f39a0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_08 -= 0x10000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = c->mUnk_04;
-        v1.mUnk_08 = c->mUnk_08;
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = d->mUnk_04;
-        v2.mUnk_08 = d->mUnk_08;
-        v3 = func_ov010_020f40d0(0, 0x10000, &v1, &v2, &v0);
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(0, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
-    if (v3) {
-        v0.mUnk_04 += b->mUnk_04;
-        v0.mUnk_08 += b->mUnk_08;
-        v0.mUnk_08 = b->mUnk_08;
-        mPos.mUnk_04 = v0.mUnk_04;
-        mPos.mUnk_08 = v0.mUnk_08;
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
         func_ov010_020f10f8();
     }
-    return v3;
+    return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3ab4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    b->mUnk_04 += 0x10000;
-    b->mUnk_08 -= 0x10000;
-    c->mUnk_04 -= b->mUnk_04;
-    c->mUnk_08 -= b->mUnk_08;
-    d->mUnk_04 -= b->mUnk_04;
-    d->mUnk_08 -= b->mUnk_08;
-    UnkStruct_020391e8 v0;
-    BOOL v3;
+BOOL TileFollower::func_ov010_020f3ab4(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_04 += 0x10000;
+    tilePos->mUnk_08 -= 0x10000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = c->mUnk_04;
-        v1.mUnk_08 = c->mUnk_08;
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = d->mUnk_04;
-        v2.mUnk_08 = d->mUnk_08;
-        v3 = func_ov010_020f3fc0(0x10000, &v1, &v2, &v0.mUnk_08);
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mUnk_08);
     }
-    if (v3) {
-        v0.mUnk_04 = b->mUnk_04;
-        v0.mUnk_08 += b->mUnk_08;
-        mPos.mUnk_04 = v0.mUnk_04;
-        mPos.mUnk_08 = v0.mUnk_08;
+    if (hit) {
+        hitPos.mUnk_04 = tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
         if (mVelocity.mUnk_08 < 0) {
             if (mSpeed > 0) {
-                func_ov010_020f4370();
+                ReverseSpeed();
             }
         } else {
             if (mSpeed < 0) {
-                func_ov010_020f4370();
+                ReverseSpeed();
             }
         }
         func_ov010_020f1168();
     }
-    return v3;
+    return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3bf4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    b->mUnk_08 -= 0x10000;
-    c->mUnk_04 -= b->mUnk_04;
-    c->mUnk_08 -= b->mUnk_08;
-    d->mUnk_04 -= b->mUnk_04;
-    d->mUnk_08 -= b->mUnk_08;
-    UnkStruct_020391e8 v0;
-    BOOL v3;
+BOOL TileFollower::func_ov010_020f3bf4(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_08 -= 0x10000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = c->mUnk_04;
-        v1.mUnk_08 = c->mUnk_08;
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = d->mUnk_04;
-        v2.mUnk_08 = d->mUnk_08;
-        v3 = func_ov010_020f40d0(0, 0x10000, &v1, &v2, &v0);
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(0, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
-    if (v3) {
-        v0.mUnk_04 += b->mUnk_04;
-        v0.mUnk_08 += b->mUnk_08;
-        v0.mUnk_08 = b->mUnk_08;
-        mPos.mUnk_04 = v0.mUnk_04;
-        mPos.mUnk_08 = v0.mUnk_08;
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
         func_ov010_020f1130();
     }
-    return v3;
+    return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3d08(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    c->mUnk_04 -= b->mUnk_04;
-    c->mUnk_08 -= b->mUnk_08;
-    d->mUnk_04 -= b->mUnk_04;
-    d->mUnk_08 -= b->mUnk_08;
-    UnkStruct_020391e8 v0;
-    BOOL v3;
+BOOL TileFollower::TryStartDiagonalLower(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                         UnkStruct_020391e8 *pos) {
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = c->mUnk_04;
-        v1.mUnk_08 = c->mUnk_08;
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = d->mUnk_04;
-        v2.mUnk_08 = d->mUnk_08;
-        v3 = func_ov010_020f40d0(-0x1000, 0x10000, &v1, &v2, &v0);
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(-0x1000, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
-    if (v3) {
-        v0.mUnk_04 += b->mUnk_04;
-        v0.mUnk_08 += b->mUnk_08;
-        v0.mUnk_08 = b->mUnk_08;
-        v0.mUnk_08 -= 0x10000;
-        mPos.mUnk_04 = v0.mUnk_04;
-        mPos.mUnk_08 = v0.mUnk_08;
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        hitPos.mUnk_08 -= 0x10000;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
         StartDiagonalLower();
     }
-    return v3;
+    return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3e1c(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    b->mUnk_08 -= 0x10000;
-    c->mUnk_04 -= b->mUnk_04;
-    c->mUnk_08 -= b->mUnk_08;
-    d->mUnk_04 -= b->mUnk_04;
-    d->mUnk_08 -= b->mUnk_08;
-    UnkStruct_020391e8 v0;
-    BOOL v3;
+BOOL TileFollower::TryStartDiagonalRise(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                        UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_08 -= 0x10000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = c->mUnk_04;
-        v1.mUnk_08 = c->mUnk_08;
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = d->mUnk_04;
-        v2.mUnk_08 = d->mUnk_08;
-        v3 = func_ov010_020f40d0(0x1000, 0x10000, &v1, &v2, &v0);
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(0x1000, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
-    if (v3) {
-        v0.mUnk_04 += b->mUnk_04;
-        v0.mUnk_08 += b->mUnk_08;
-        v0.mUnk_08 = b->mUnk_08;
-        mPos.mUnk_04 = v0.mUnk_04;
-        mPos.mUnk_08 = v0.mUnk_08;
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
         StartDiagonalRise();
     }
-    return v3;
+    return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3f30(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    s32 v1 = MUL_FIXED12_ROUNDED(d->mUnk_04, d->mUnk_04);
-    v1 += MUL_FIXED12_ROUNDED(d->mUnk_08, d->mUnk_08);
-    v1 -= b;
-    if (v1 == 0) {
+BOOL TileFollower::DoesMotionCrossCircle(s32 radiusSquared, UnkStruct_020391e8 *prevPos, UnkStruct_020391e8 *pos) {
+    s32 newSide = MUL_FIXED12_ROUNDED(pos->mUnk_04, pos->mUnk_04);
+    newSide += MUL_FIXED12_ROUNDED(pos->mUnk_08, pos->mUnk_08);
+    newSide -= radiusSquared;
+    if (newSide == 0) {
         return 1;
     }
-    s32 v2 = MUL_FIXED12_ROUNDED(c->mUnk_04, c->mUnk_04);
-    v2 += MUL_FIXED12_ROUNDED(c->mUnk_08, c->mUnk_08);
-    v2 -= b;
-    if ((v1 ^ v2) < 0) {
+    s32 oldSide = MUL_FIXED12_ROUNDED(prevPos->mUnk_04, prevPos->mUnk_04);
+    oldSide += MUL_FIXED12_ROUNDED(prevPos->mUnk_08, prevPos->mUnk_08);
+    oldSide -= radiusSquared;
+    if ((newSide ^ oldSide) < 0) {
         return 1;
     }
     return 0;
 }
 
-BOOL TileFollower::func_ov010_020f3fc0(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d, s32 *e) {
-    s32 v1 = c->mUnk_04;
-    if (v1 != 0 && d->mUnk_04 != 0 && (v1 ^ d->mUnk_04) >= 0) {
+BOOL TileFollower::TryGetCrossingYAtZeroX(s32 limit, UnkStruct_020391e8 *prevPos, UnkStruct_020391e8 *pos,
+                                          s32 *crossingY) {
+    s32 prevX = prevPos->mUnk_04;
+    if (prevX != 0 && pos->mUnk_04 != 0 && (prevX ^ pos->mUnk_04) >= 0) {
         return 0;
     }
-    UnkStruct_020391e8 v2 = func_02045fb8(d, &c->mUnk_04);
-    if (v2.mUnk_04 != 0) {
-        s32 v3 = FX_Div(v2.mUnk_08, v2.mUnk_04);
-        s32 v4 = d->mUnk_08 - MUL_FIXED12_ROUNDED(v3, d->mUnk_04);
-        if ((u32) v4 < (u32) b) {
-            s32 v5;
-            s32 v6;
-            if (d->mUnk_08 < c->mUnk_08) {
-                v5 = d->mUnk_08;
-                v6 = c->mUnk_08;
+    UnkStruct_020391e8 delta = func_02045fb8(pos, &prevPos->mUnk_04);
+    if (delta.mUnk_04 != 0) {
+        s32 slope = FX_Div(delta.mUnk_08, delta.mUnk_04);
+        s32 interceptY = pos->mUnk_08 - MUL_FIXED12_ROUNDED(slope, pos->mUnk_04);
+        if ((u32) interceptY < (u32) limit) {
+            s32 lowY;
+            s32 highY;
+            if (pos->mUnk_08 < prevPos->mUnk_08) {
+                lowY = pos->mUnk_08;
+                highY = prevPos->mUnk_08;
             } else {
-                v5 = c->mUnk_08;
-                v6 = d->mUnk_08;
+                lowY = prevPos->mUnk_08;
+                highY = pos->mUnk_08;
             }
-            if (v4 >= v5 && v4 <= v6) {
-                *e = v4;
+            if (interceptY >= lowY && interceptY <= highY) {
+                *crossingY = interceptY;
                 return 1;
             }
         }
-    } else if (d->mUnk_04 == 0) {
-        if ((u32) d->mUnk_08 < (u32) b) {
-            *e = d->mUnk_08;
+    } else if (pos->mUnk_04 == 0) {
+        if ((u32) pos->mUnk_08 < (u32) limit) {
+            *crossingY = pos->mUnk_08;
             return 1;
         }
     }
@@ -387,178 +394,178 @@ static inline s32 func_ov010_020f40d0_inline(UnkStruct_020391e8 *e) {
     return *((volatile s32 *) (&e->mUnk_04));
 }
 
-BOOL TileFollower::func_ov010_020f40d0(s32 b, s32 c, UnkStruct_020391e8 *d, UnkStruct_020391e8 *e,
-                                       UnkStruct_020391e8 *f) {
-    UnkStruct_020391e8 v1;
-    UnkStruct_020391e8 v2 = func_02045fb8(e, &d->mUnk_04);
+BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, UnkStruct_020391e8 *prevPos,
+                                             UnkStruct_020391e8 *pos, UnkStruct_020391e8 *outPoint) {
+    UnkStruct_020391e8 crossing;
+    UnkStruct_020391e8 delta = func_02045fb8(pos, &prevPos->mUnk_04);
     s32 a;
-    if (v2.mUnk_04 != 0) {
-        s32 v3 = FX_Div(v2.mUnk_08, v2.mUnk_04);
-        s32 v4 = e->mUnk_08 - (s32) ((s64) v3 * e->mUnk_04 + 0x800 >> 12);
-        s32 v5 = b - v3;
-        if (v5 != 0) {
-            s32 v6 = FX_Div(v4, v5);
-            v1.mUnk_04 = v6;
-            v1.mUnk_08 = (s32) ((s64) b * v6 + 0x800 >> 12);
+    if (delta.mUnk_04 != 0) {
+        s32 stepSlope = FX_Div(delta.mUnk_08, delta.mUnk_04);
+        s32 stepIntercept = pos->mUnk_08 - (s32) ((s64) stepSlope * pos->mUnk_04 + 0x800 >> 12);
+        s32 slopeDifference = lineSlope - stepSlope;
+        if (slopeDifference != 0) {
+            s32 crossingX = FX_Div(stepIntercept, slopeDifference);
+            crossing.mUnk_04 = crossingX;
+            crossing.mUnk_08 = (s32) ((s64) lineSlope * crossingX + 0x800 >> 12);
         } else {
-            if (v4 != 0) {
+            if (stepIntercept != 0) {
                 return 0;
             }
-            v1.mUnk_04 = func_ov010_020f40d0_inline(e);
-            v1.mUnk_08 = e->mUnk_08;
+            crossing.mUnk_04 = func_ov010_020f40d0_inline(pos);
+            crossing.mUnk_08 = pos->mUnk_08;
         }
-        if ((u32) v1.mUnk_04 < (u32) c) {
-            s32 v7;
-            s32 v8;
-            if (e->mUnk_04 < d->mUnk_04) {
-                v7 = e->mUnk_04;
-                v8 = d->mUnk_04;
+        if ((u32) crossing.mUnk_04 < (u32) xLimit) {
+            s32 lowHorizontal;
+            s32 highHorizontal;
+            if (pos->mUnk_04 < prevPos->mUnk_04) {
+                lowHorizontal = pos->mUnk_04;
+                highHorizontal = prevPos->mUnk_04;
             } else {
-                v7 = d->mUnk_04;
-                v8 = e->mUnk_04;
+                lowHorizontal = prevPos->mUnk_04;
+                highHorizontal = pos->mUnk_04;
             }
-            if (v1.mUnk_04 >= v7 && v1.mUnk_04 <= v8) {
-                f->mUnk_04 = ((UnkStruct_020391e8 *) (&v1))->mUnk_04;
-                f->mUnk_08 = ((UnkStruct_020391e8 *) (&v1))->mUnk_08;
+            if (crossing.mUnk_04 >= lowHorizontal && crossing.mUnk_04 <= highHorizontal) {
+                outPoint->mUnk_04 = ((UnkStruct_020391e8 *) (&crossing))->mUnk_04;
+                outPoint->mUnk_08 = ((UnkStruct_020391e8 *) (&crossing))->mUnk_08;
                 return 1;
             }
         }
-    } else if ((u32) e->mUnk_04 < (u32) c) {
-        a = e->mUnk_04;
-        v1.mUnk_04 = a;
-        v1.mUnk_08 = (s32) ((s64) b * a + 0x800 >> 12);
-        s32 v9;
-        s32 v10;
-        if (e->mUnk_08 < d->mUnk_08) {
-            v9 = e->mUnk_08;
-            v10 = d->mUnk_08;
+    } else if ((u32) pos->mUnk_04 < (u32) xLimit) {
+        a = pos->mUnk_04;
+        crossing.mUnk_04 = a;
+        crossing.mUnk_08 = (s32) ((s64) lineSlope * a + 0x800 >> 12);
+        s32 lowY;
+        s32 highY;
+        if (pos->mUnk_08 < prevPos->mUnk_08) {
+            lowY = pos->mUnk_08;
+            highY = prevPos->mUnk_08;
         } else {
-            v9 = d->mUnk_08;
-            v10 = e->mUnk_08;
+            lowY = prevPos->mUnk_08;
+            highY = pos->mUnk_08;
         }
-        if (v1.mUnk_08 >= v9 && v1.mUnk_08 <= v10) {
-            f->mUnk_04 = v1.mUnk_04;
-            f->mUnk_08 = v1.mUnk_08;
+        if (crossing.mUnk_08 >= lowY && crossing.mUnk_08 <= highY) {
+            outPoint->mUnk_04 = crossing.mUnk_04;
+            outPoint->mUnk_08 = crossing.mUnk_08;
             return 1;
         }
     }
     return 0;
 }
 
-BOOL TileFollower::func_ov010_020f4294() {
-    UnkStruct_020030d8 *v1 = mBlockOffsets;
-    UnkStruct_020030d8 *v3 = &mBlockOffsets[3];
+BOOL TileFollower::TryReverseOnBlock() {
+    UnkStruct_020030d8 *offset = mBlockOffsets;
+    UnkStruct_020030d8 *offsetsEnd = &mBlockOffsets[3];
     do {
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = mPos.mUnk_04;
-        v2.mUnk_08 = mPos.mUnk_08;
-        v2.mUnk_04 += v1->mUnk_04;
-        v2.mUnk_08 += v1->mUnk_08;
-        v2.mUnk_08 += 0x10000;
-        v2.mUnk_08 &= -0x10000;
-        if (func_ov000_020a6d18(v2.mUnk_04, v2.mUnk_08) == 0x22) {
+        UnkStruct_020391e8 probePos;
+        probePos.mUnk_04 = mPos.mUnk_04;
+        probePos.mUnk_08 = mPos.mUnk_08;
+        probePos.mUnk_04 += offset->mUnk_04;
+        probePos.mUnk_08 += offset->mUnk_08;
+        probePos.mUnk_08 += 0x10000;
+        probePos.mUnk_08 &= -0x10000;
+        if (func_ov000_020a6d18(probePos.mUnk_04, probePos.mUnk_08) == 0x22) {
             if (mNoReverseOnBlock == 0) {
-                func_ov010_020f4370();
+                ReverseSpeed();
             }
             mBlockedFlags |= 1;
             return 1;
         }
-        v1++;
-    } while (v1 < v3);
+        offset++;
+    } while (offset < offsetsEnd);
     return 0;
 }
 
-void TileFollower::func_ov010_020f4350() {
-    UnkStruct_020030d8 *v1 = mBlockOffsets;
-    UnkStruct_020030d8 *v2 = &mBlockOffsets[3];
+void TileFollower::ClearBlockOffsets() {
+    UnkStruct_020030d8 *offset = mBlockOffsets;
+    UnkStruct_020030d8 *offsetsEnd = &mBlockOffsets[3];
     do {
-        v1->mUnk_04 = 0;
-        v1->mUnk_08 = 0;
-        v1++;
-    } while (v1 < v2);
+        offset->mUnk_04 = 0;
+        offset->mUnk_08 = 0;
+        offset++;
+    } while (offset < offsetsEnd);
 }
 
-void TileFollower::func_ov010_020f4370() {
+void TileFollower::ReverseSpeed() {
     mSpeed = -mSpeed;
     mReversed ^= 1;
 }
 
-void func_ov010_020f438c(Unk020daf10A **a, UnkStruct_02039208 *b, s32 c, u32 d, u16 e) {
-    s16 v1;
-    s16 v2;
-    s32 v3 = b->z;
-    s32 v4 = b->y;
-    s32 v5 = b->x;
-    s32 f;
+void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 d, u16 e) {
+    s16 rowVertical;
+    s16 columnX;
+    s32 v3 = pos->z;
+    s32 v4 = pos->y;
+    s32 v5 = pos->x;
+    s32 nextRowY;
     reg_G3_MTX_TRANS = v5;
     reg_G3_MTX_TRANS = v4;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
-    func_ov010_020f5ee0();
+    SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = d << 16 | 0x80;
-    func_ov010_020f5eb4();
-    for (v1 = 0; v1 < 0x5800; v1 += 0x400) {
-        for (v2 = 0; v2 < 0x7000; v2 += 0x400) {
-            if (*a != 0) {
-                func_ov010_020f5d4c(*a);
+    ResetTexMatrix();
+    for (rowVertical = 0; rowVertical < 0x5800; rowVertical += 0x400) {
+        for (columnX = 0; columnX < 0x7000; columnX += 0x400) {
+            if (*cells != 0) {
+                SetTexImageParamAndPlttBase(*cells);
                 reg_G3_BEGIN_VTXS = 1;
                 reg_G3_TEXCOORD = 0;
-                f = v1 + 0x400;
-                reg_G3_VTX_16 = (u16) v2 | (u16) ((s16) f) << 16;
+                nextRowY = rowVertical + 0x400;
+                reg_G3_VTX_16 = (u16) columnX | (u16) ((s16) nextRowY) << 16;
                 reg_G3_VTX_16 = 0;
                 reg_G3_TEXCOORD = 0x1000000;
-                reg_G3_VTX_XY = (u16) v1 << 16 | (u16) v2;
+                reg_G3_VTX_XY = (u16) rowVertical << 16 | (u16) columnX;
                 reg_G3_TEXCOORD = 0x01000100;
-                reg_G3_VTX_XY = (u16) v1 << 16 | (u16) ((s16) (v2 + 0x400));
+                reg_G3_VTX_XY = (u16) rowVertical << 16 | (u16) ((s16) (columnX + 0x400));
                 reg_G3_TEXCOORD = 0x100;
-                reg_G3_VTX_XY = (u16) ((s16) (v2 + 0x400)) | (u16) ((s16) f) << 16;
+                reg_G3_VTX_XY = (u16) ((s16) (columnX + 0x400)) | (u16) ((s16) nextRowY) << 16;
                 reg_G3_END_VTXS = 0;
             }
-            a++;
+            cells++;
         }
     }
 }
 
-s32 func_ov010_020f451c(void *a, s32 b) {
-    s32 *v1;
-    for (v1 = (s32 *) a; v1 < (s32 *) ((u8 *) a + 0x9a0); v1++) {
-        *v1 = b;
+s32 FillQuadGrid(void *grid, s32 value) {
+    s32 *cell;
+    for (cell = (s32 *) grid; cell < (s32 *) ((u8 *) grid + 0x9a0); cell++) {
+        *cell = value;
     }
-    return b;
+    return value;
 }
 
-void func_ov010_020f453c(void *a, void *b, void *c, u32 d, u16 e) {
+void FlushAndDrawQuadGrid(void *owner, void *pos, void *c, u32 d, u16 e) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    func_ov010_020f438c((Unk020daf10A **) ((u8 *) a + 4), (UnkStruct_02039208 *) b, (s32) c, d, e);
+    DrawQuadGrid((TexParams **) ((u8 *) owner + 4), (UnkStruct_02039208 *) pos, (s32) c, d, e);
 }
 
-void func_ov010_020f4588(void *a) {
-    func_ov010_020f45e8(a);
-    func_ov010_020f45a4(a, 0);
+void InitQuadGrid(void *a) {
+    InitTexParamTable(a);
+    FillQuadGridWithEntry(a, 0);
 }
 
-void func_ov010_020f45a4(void *a, s32 b) {
-    if (b != 0) {
-        b = (s32) ((u8 *) a + 0x9a4) + b * 8;
-        func_ov010_020f451c((u8 *) a + 4, b);
+void FillQuadGridWithEntry(void *owner, s32 entryHandle) {
+    if (entryHandle != 0) {
+        entryHandle = (s32) ((u8 *) owner + 0x9a4) + entryHandle * 8;
+        FillQuadGrid((u8 *) owner + 4, entryHandle);
     } else {
-        func_ov010_020f451c((u8 *) a + 4, 0);
+        FillQuadGrid((u8 *) owner + 4, 0);
     }
 }
 
-void func_ov010_020f45e8(void *a) {
-    Unk0212a86c *v1 = (Unk0212a86c *) ((u8 *) a + 0x9ac);
-    Unk0212a86c *v2 = (Unk0212a86c *) ((u8 *) a + 0xe1c);
-    Unk0212a86c *v3 = data_ov010_0212a86c;
-    const Unk02121ec0 *v4 = data_ov010_02121ec0;
-    for (; v1 < v2; v1++) {
-        v1->mUnk_00 = v3->mUnk_00;
-        v1->mUnk_04 = v3->mUnk_04 + v4->mUnk_08;
-        v3++;
-        v4++;
+void InitTexParamTable(void *a) {
+    Unk0212a86c *ownRecord = (Unk0212a86c *) ((u8 *) a + 0x9ac);
+    Unk0212a86c *ownRecordsEnd = (Unk0212a86c *) ((u8 *) a + 0xe1c);
+    Unk0212a86c *tableRecord = gTexParamTable;
+    const Unk02121ec0 *sourceRow = gTexSourceTable;
+    for (; ownRecord < ownRecordsEnd; ownRecord++) {
+        ownRecord->mUnk_00 = tableRecord->mUnk_00;
+        ownRecord->mUnk_04 = tableRecord->mUnk_04 + sourceRow->mPlttBaseOffset;
+        tableRecord++;
+        sourceRow++;
     }
 }
 
@@ -566,27 +573,27 @@ s32 func_ov010_020f4658(void *a) {
     return 1;
 }
 
-void func_ov010_020f4660(void *a) {
-    Unk0212a86c *v2 = data_ov010_0212a86c;
-    const Unk02121ec0 *v1 = data_ov010_02121ec0;
-    BOOL v3 = data_02085a84 != 0;
-    const Unk02121ec0 *v4 = v1 + (v3 ? 0x44 : 0x8e);
+void LoadTexParamTable(void *a) {
+    Unk0212a86c *tableRecord = gTexParamTable;
+    const Unk02121ec0 *sourceRow = gTexSourceTable;
+    BOOL limited = data_02085a84 != 0;
+    const Unk02121ec0 *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
     do {
-        Unk02022cb4 *v5 = func_02009c64(v1->mUnk_00, 0);
-        if (v5 != 0) {
-            NNSG3dResTex *v6 = NNS_G3dGetTex((NNSG3dResFileHeader *) v5);
-            if (v6 != 0) {
-                func_02019afc(v6, v1->mUnk_04, &v2->mUnk_00);
-                func_02019a88(v6, 0, &v2->mUnk_04);
+        Unk02022cb4 *file = func_02009c64(sourceRow->mFileId, 0);
+        if (file != 0) {
+            NNSG3dResTex *tex = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
+            if (tex != 0) {
+                func_02019afc(tex, sourceRow->mUnk_04, &tableRecord->mUnk_00);
+                func_02019a88(tex, 0, &tableRecord->mUnk_04);
             }
         }
-        v1++;
-        v2++;
-    } while (v1 < v4);
+        sourceRow++;
+        tableRecord++;
+    } while (sourceRow < rowsEnd);
 }
 
 UnkStruct_020f46f4::~UnkStruct_020f46f4() {}
 
 UnkStruct_020f46f4::UnkStruct_020f46f4() {}
 
-Unk0212a86c data_ov010_0212a86c[142];
+Unk0212a86c gTexParamTable[142];

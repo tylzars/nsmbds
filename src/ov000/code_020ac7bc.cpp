@@ -5267,10 +5267,10 @@ void UnkStruct_020b2408::func_ov000_020af30c(u16 b, u16 c, u16 d, s32 e) {
 }
 
 void UnkStruct_020b2408::func_ov000_020af2dc() {
-    func_ov010_020f4660(this);
+    LoadTexParamTable(this);
     func_ov010_020f4658(&mUnk_bbc);
     func_ov010_020f6488();
-    func_ov010_020f4588(&mUnk_bbc);
+    InitQuadGrid(&mUnk_bbc);
 }
 
 void UnkStruct_020b2408::func_ov000_020af0cc(s32 b) {
@@ -5308,7 +5308,7 @@ void UnkStruct_020b2408::func_ov000_020af0cc(s32 b) {
     n &= ~0xf;
     w = (w + 0xffff) >> 16;
     v1 = (v1 + 0xffff) >> 16;
-    func_ov010_020f451c(mUnk_bbc.mUnk_004, 0);
+    FillQuadGrid(mUnk_bbc.mUnk_004, 0);
     p0 = mUnk_bbc.mUnk_004;
     v2 = data_ov000_020cad44;
     for (i = 0; i < v1; i++) {
@@ -5391,7 +5391,7 @@ void UnkStruct_020b2408::func_ov000_020aef4c(s32 b) {
     w.y += y;
     w.z = 0;
     func_ov000_020a04c0(&v, 0, 1);
-    func_ov010_020f453c(&mUnk_bbc, &v, &w, k, mUnk_a8ea);
+    FlushAndDrawQuadGrid(&mUnk_bbc, &v, &w, k, mUnk_a8ea);
 }
 
 void UnkStruct_020b2408::func_ov000_020aeef4() {

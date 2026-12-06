@@ -40,4 +40,4 @@ extern u8 data_ov000_020ca870;
 extern u32 data_ov000_020ca8c0;
 extern u32 data_ov000_020ca8d0;
 
-void func_ov010_020f453c(void *a, void *b, void *c, u32 d, u16 e);
+void FlushAndDrawQuadGrid(void *a, void *b, void *c, u32 d, u16 e);

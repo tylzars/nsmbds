@@ -48,10 +48,10 @@ extern u8 data_ov000_020c7558[];
 extern u16 data_ov000_020c74d4[];
 extern u8 data_ov000_020c723c[];
 
-void func_ov010_020f4588(void *a);
-s32 func_ov010_020f451c(void *a, s32 b);
+void InitQuadGrid(void *a);
+s32 FillQuadGrid(void *a, s32 b);
 s32 func_ov010_020f4658(void *a);
-void func_ov010_020f4660(void *a);
+void LoadTexParamTable(void *a);
 void func_ov010_020f6488(void);
 
 s32 func_ov000_020b05ac(s32 a);

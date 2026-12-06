@@ -156,22 +156,22 @@ BOOL UnkStruct_02188aac::func_ov097_02187ef4(s32 a) {
                 if (v8 < 0) {
                     u32 v9 = -v6;
                     mUnk_596 = v9 - v8;
-                    mUnk_590 = func_ov010_020f4984(v6, mUnk_596);
+                    mUnk_590 = ComputeAngleFromSineRatio(v6, mUnk_596);
                     mUnk_590 = 0x8000 - mUnk_590;
                 } else {
                     u32 v9 = -v6;
                     mUnk_596 = v9 + v8;
-                    mUnk_590 = func_ov010_020f4984(v6, mUnk_596);
+                    mUnk_590 = ComputeAngleFromSineRatio(v6, mUnk_596);
                 }
             } else {
                 s32 v8 = v7 >> 14;
                 if (v8 < 0) {
                     mUnk_596 = v6 - v8;
-                    mUnk_590 = func_ov010_020f4984(v6, mUnk_596);
+                    mUnk_590 = ComputeAngleFromSineRatio(v6, mUnk_596);
                     mUnk_590 = 0x8000 - mUnk_590;
                 } else {
                     mUnk_596 = v6 + v8;
-                    mUnk_590 = func_ov010_020f4984(v6, mUnk_596);
+                    mUnk_590 = ComputeAngleFromSineRatio(v6, mUnk_596);
                 }
             }
         }

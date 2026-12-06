@@ -28,7 +28,7 @@ struct Unk0218a3b0A {
 };
 
 BOOL func_ov054_02160ca8(u32 a);
-s32 func_ov010_020f4984(s32 a, s32 b);
+s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern Unk021899e0Fn data_ov107_0218a9a0[2];
 

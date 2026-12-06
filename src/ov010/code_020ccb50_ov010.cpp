@@ -53,7 +53,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d) {
 
 void UnkStruct_020cd5c8::DrawCurveStripAt(UnkStruct_02039208 *position) {
     UnkStruct_020391e8 *e =
-        func_ov010_020f4800((UnkStruct_020391e8 *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
+        WriteCurveFromControlPoints((UnkStruct_020391e8 *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
     s32 z = position->z;
     s32 y = position->y;
     s32 x = position->x;
@@ -87,7 +87,8 @@ void UnkStruct_020cd5c8::DrawCurveStripAt(UnkStruct_02039208 *position) {
 }
 
 void UnkStruct_020ccb50::DrawCurveStrip() {
-    UnkStruct_020391e8 *e = func_ov010_020f4800(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
+    UnkStruct_020391e8 *e =
+        WriteCurveFromControlPoints(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
     reg_G3_BEGIN_VTXS = 3;
     UnkStruct_020391e8 *p = &mControlPoints[4];
     s32 a = p->mUnk_04 + 0x1000;

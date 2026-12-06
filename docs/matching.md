@@ -322,7 +322,7 @@
 - A masked sum whose operands come out in the wrong order -> the sum is a local of its own and the mask is applied on
   the next line, `x = a + b; x = (x & m) >> 12;` (func_ov000_020a0500).
 - A sum of two squares compared against a limit -> built in steps, `v = a * a; v += b * b; v -= limit;`
-  (func_ov010_020f3f30).
+  (DoesMotionCrossCircle).
 - A sum started in both arms of an `if` and finished differently -> two statements in each arm (`v = a + b; v += c;`);
   one statement per arm changes which locals take the low registers (UnkStruct_02179398::func_ov071_02176a20).
 - Members loaded in another order than their uses, the sums after them -> each sum in the declaration of its own local,
@@ -397,7 +397,7 @@
 - The masked result of a call stays in r0 and its product with a kept value is made in r1 (`mul r1, r0, r8`) -> a local
   for the call's result, the shift and mask in the product (UnkStruct_0210d5cc::func_ov129_0210dfb8).
 - A rotation (`x * c + z * s`, `x * s - z * c`) whose two products are combined before the later uses -> `s16` sine and
-  cosine locals and each result built in steps, `s32 a = x * c; a += z * s;` (UnkStruct_020f601c::func_ov010_020f601c).
+  cosine locals and each result built in steps, `s32 a = x * c; a += z * s;` (RotatedStrip::ProjectRotatedPoint).
 - Two rotations that share two products -> step statements for each sum, `s32 x = MUL(a, c); s32 p = MUL(b, s); x -=
   p;`, and the second rotation's statements after the first result is stored (UnkStruct_02184c9c::func_ov090_0217f82c).
 - Two fixed-point products added to a vector -> the arguments computed into locals, the second product written first,
@@ -566,9 +566,9 @@
   before the loop and in its step: `for (i = 0, n = mUnk; i < n; i++, n = mUnk)`
   (UnkStruct_020e6094::func_ov128_020e7c00).
 - A loop's shift made once before it and stepped -> `(s32) ((u32) v << 8)` at the call, and the loop end in a local made
-  from the pointer (UnkStruct_020f601c::func_ov010_020f631c).
+  from the pointer (RotatedStrip::UpdateStripVertices).
 - The end of a pointer loop made from the pointer itself (`add r2, r3, #36`) -> a local `end = p + 18` set after the
-  pointer (UnkStruct_020f601c::func_ov010_020f60f0).
+  pointer (RotatedStrip::FlushAndDrawStrip).
 - A counter's copy to the stack stored before the index's zero -> both set in the `for` head (`for (u = t, i = 0;
   ...)`), and a segment length used only for the step in a local of its own (UnkStruct_0201a544::func_0201a834).
 - `for (j = 0, g = x; ...)` against `g = x;` before the loop: with the step start first, the address of x is kept off
@@ -833,7 +833,7 @@
   load behind the store before it (UnkStruct_020b2408::func_ov000_020ad270).
 - Members loaded ahead of three stores to one register, the stores in reverse of the loads (one load of the base
   pointer, then all loads, then the stores) -> an inline that takes the three values and stores them
-  (UnkStruct_021702c8::func_ov054_02165cb8, UnkStruct_020f601c::func_ov010_020f60f0,
+  (UnkStruct_021702c8::func_ov054_02165cb8, RotatedStrip::FlushAndDrawStrip,
   UnkStruct_021863d8::func_ov097_021863d8; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
 - A register written with several fields packed by `orr`, a shift pair or a load between them earlier than a one-line
   expression puts it -> an inline that takes every field as its own argument, constants included (`inline(a->x, 0, 3,

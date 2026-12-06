@@ -17,7 +17,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
     mPos.mUnk_04 += (s32) (((s64) posCosine * radius + 0x800) >> 12);
     s32 posSine = data_02080304[(mAngle >> 4) * 2];
     mPos.mUnk_08 += (s32) (((s64) posSine * radius + 0x800) >> 12);
-    if (func_ov010_020f4294()) {
+    if (TryReverseOnBlock()) {
         mPos.mUnk_04 = prevPos.mUnk_04;
         mPos.mUnk_08 = prevPos.mUnk_08;
         mAngle = prevAngle;
@@ -36,19 +36,19 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                 exitPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_04 = exitPos.mUnk_04;
                 mPos.mUnk_08 = exitPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 StartDiagonalLower();
             } else if (exitTile == 10) {
                 exitPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_04 = exitPos.mUnk_04;
                 mPos.mUnk_08 = exitPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 StartShallowLowerTop();
             } else if (exitTile == 15) {
                 exitPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_04 = exitPos.mUnk_04;
                 mPos.mUnk_08 = exitPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 func_ov010_020f0e10();
             } else if (exitTile == 18) {
                 exitPos.mUnk_08 -= 0x10000;
@@ -59,7 +59,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                 exitPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_04 = exitPos.mUnk_04;
                 mPos.mUnk_08 = exitPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0x7fff;
                 mAngle = mAngle - (s16) (signedAngle - 0x4000);
                 StartSmallOrbitTopRight();
@@ -72,7 +72,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                 exitPos.mUnk_08 -= 0x20000;
                 mPos.mUnk_04 = exitPos.mUnk_04;
                 mPos.mUnk_08 = exitPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0x7fff;
                 mAngle = mAngle - (s16) (signedAngle - 0x4000);
                 StartLargeOrbitTopRight();
@@ -83,31 +83,31 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     exitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = exitPos.mUnk_04;
                     mPos.mUnk_08 = exitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     StartDiagonalRise();
                 } else if (exitTile == 4) {
                     exitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = exitPos.mUnk_04;
                     mPos.mUnk_08 = exitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     func_ov010_020f1130();
                 } else if (exitTile == 5) {
                     exitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = exitPos.mUnk_04;
                     mPos.mUnk_08 = exitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     func_ov010_020f10f8();
                 } else if (exitTile == 8) {
                     exitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = exitPos.mUnk_04;
                     mPos.mUnk_08 = exitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     StartShallowRiseBottom();
                 } else if (exitTile == 13) {
                     exitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = exitPos.mUnk_04;
                     mPos.mUnk_08 = exitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     func_ov010_020f0ed8();
                 } else if (exitTile == 17) {
                     exitPos.mUnk_08 -= 0x10000;
@@ -120,7 +120,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     exitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = exitPos.mUnk_04;
                     mPos.mUnk_08 = exitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     mAngle = 0xbfff;
                     mAngle = mAngle - (s16) (signedAngle - 0x4000);
                     StartSmallOrbitTopLeft();
@@ -135,7 +135,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     exitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = exitPos.mUnk_04;
                     mPos.mUnk_08 = exitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     mAngle = 0xbfff;
                     mAngle = mAngle - (s16) (signedAngle - 0x4000);
                     StartLargeOrbitTopLeft();
@@ -151,7 +151,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     } else if (exitTile == 6) {
                         exitPos.mUnk_04 += 0x10000;
                         exitPos.mUnk_08 -= 0x10000;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         func_ov010_020f10c0();
                     } else if (exitTile == 11) {
                         exitPos.mUnk_04 += 0xffff;
@@ -169,7 +169,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                         exitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = exitPos.mUnk_04;
                         mPos.mUnk_08 = exitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         mAngle = 0xffff;
                         mAngle = mAngle - (s16) (signedAngle - 0x4000);
                         StartSmallOrbitBottomLeft();
@@ -178,7 +178,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                         exitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = exitPos.mUnk_04;
                         mPos.mUnk_08 = exitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         mAngle = 0xffff;
                         mAngle = mAngle - (s16) (signedAngle - 0x4000);
                         StartLargeOrbitBottomLeft();
@@ -187,7 +187,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                         mPos.mUnk_08 = mOrbitTilePos.mUnk_08;
                         mPos.mUnk_04 += radius;
                         mPos.mUnk_08 += radius;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         mVelocity.mUnk_04 = mSpeed;
                         mVelocity.mUnk_08 = 0;
                         StartFall();
@@ -218,7 +218,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                 otherExitPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_04 = otherExitPos.mUnk_04;
                 mPos.mUnk_08 = otherExitPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0x3fff;
                 mAngle = mAngle - (s16) (signedAngle - 0x8000);
                 StartSmallOrbitBottomLeft();
@@ -231,7 +231,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                 otherExitPos.mUnk_08 -= 0x20000;
                 mPos.mUnk_04 = otherExitPos.mUnk_04;
                 mPos.mUnk_08 = otherExitPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0x3fff;
                 mAngle = mAngle - (s16) (signedAngle - 0x8000);
                 StartLargeOrbitBottomLeft();
@@ -248,35 +248,35 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     otherExitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = otherExitPos.mUnk_04;
                     mPos.mUnk_08 = otherExitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     StartDiagonalRise();
                 } else if (otherExitTile == 4) {
                     otherExitPos.mUnk_04 += 0x10000;
                     otherExitPos.mUnk_08 -= 1;
                     mPos.mUnk_04 = otherExitPos.mUnk_04;
                     mPos.mUnk_08 = otherExitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     func_ov010_020f1168();
                 } else if (otherExitTile == 6) {
                     otherExitPos.mUnk_04 += 0x10000;
                     otherExitPos.mUnk_08 -= 1;
                     mPos.mUnk_04 = otherExitPos.mUnk_04;
                     mPos.mUnk_08 = otherExitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     func_ov010_020f10c0();
                 } else if (otherExitTile == 9) {
                     otherExitPos.mUnk_04 += 0xffff;
                     otherExitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = otherExitPos.mUnk_04;
                     mPos.mUnk_08 = otherExitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     StartShallowRiseTop();
                 } else if (otherExitTile == 12) {
                     otherExitPos.mUnk_04 += 0xffff;
                     otherExitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = otherExitPos.mUnk_04;
                     mPos.mUnk_08 = otherExitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     func_ov010_020f0f24();
                 } else if (otherExitTile == 17) {
                     otherExitPos.mUnk_08 -= 0x10000;
@@ -289,7 +289,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     otherExitPos.mUnk_08 -= 0x10000;
                     mPos.mUnk_04 = otherExitPos.mUnk_04;
                     mPos.mUnk_08 = otherExitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     mAngle = 0xffff;
                     mAngle = mAngle - (s16) (signedAngle - 0x8000);
                     StartSmallOrbitTopLeft();
@@ -306,7 +306,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     otherExitPos.mUnk_08 -= 0x20000;
                     mPos.mUnk_04 = otherExitPos.mUnk_04;
                     mPos.mUnk_08 = otherExitPos.mUnk_08;
-                    func_ov010_020f4370();
+                    ReverseSpeed();
                     mAngle = 0xffff;
                     mAngle = mAngle - (s16) (signedAngle - 0x8000);
                     StartLargeOrbitTopLeft();
@@ -318,34 +318,34 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                         otherExitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = otherExitPos.mUnk_04;
                         mPos.mUnk_08 = otherExitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         StartDiagonalLower();
                     } else if (otherExitTile == 5) {
                         otherExitPos.mUnk_04 += 0xffff;
                         otherExitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = otherExitPos.mUnk_04;
                         mPos.mUnk_08 = otherExitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         func_ov010_020f10f8();
                     } else if (otherExitTile == 11) {
                         otherExitPos.mUnk_04 += 0xffff;
                         otherExitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = otherExitPos.mUnk_04;
                         mPos.mUnk_08 = otherExitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         StartShallowLowerBottom();
                     } else if (otherExitTile == 14) {
                         otherExitPos.mUnk_04 += 0xffff;
                         otherExitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = otherExitPos.mUnk_04;
                         mPos.mUnk_08 = otherExitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         func_ov010_020f0e74();
                     } else if (otherExitTile == 19) {
                         otherExitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = otherExitPos.mUnk_04;
                         mPos.mUnk_08 = otherExitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         mAngle = 0xbfff;
                         mAngle = mAngle - (s16) (signedAngle - 0x8000);
                         StartSmallOrbitTopRight();
@@ -354,14 +354,14 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                         otherExitPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_04 = otherExitPos.mUnk_04;
                         mPos.mUnk_08 = otherExitPos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         mAngle = 0xbfff;
                         mAngle = mAngle - (s16) (signedAngle - 0x8000);
                         StartLargeOrbitTopRight();
                     } else {
                         mPos.mUnk_04 = mOrbitTilePos.mUnk_04;
                         mPos.mUnk_08 = mOrbitTilePos.mUnk_08;
-                        func_ov010_020f4370();
+                        ReverseSpeed();
                         mVelocity.mUnk_04 = 0;
                         mVelocity.mUnk_08 = mSpeed;
                         StartFall();

@@ -139,7 +139,7 @@ public:
     void func_ov088_0217f590();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08[9];
+    /* 08 */ TexParams mUnk_08[9];
     /* 50 */ u8 mUnk_50[7];
     /* 57 */ u8 pad_57;
 };
@@ -231,7 +231,7 @@ struct Unk0218258cA {
     void func_ov088_02180ea0(s32 a, s32 b);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
+    /* 08 */ TexParams mUnk_08;
     /* 10 */ u32 mUnk_10;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;

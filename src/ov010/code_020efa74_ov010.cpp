@@ -250,7 +250,7 @@ void TileFollower::AdvanceFall() {
     }
     mVelocity.mUnk_08 = v1;
     mPos.mUnk_08 += v1;
-    func_ov010_020f1284();
+    StartOnCrossedTile();
 }
 
 BOOL TileFollower::func_ov010_020f04ec() {
@@ -276,7 +276,7 @@ BOOL TileFollower::func_ov010_020f04ec() {
         func_ov010_020f0ed8();
         return 0;
     } else if (tileValue == 17) {
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0x7fff;
         StartSmallOrbitBottomRight();
         return 0;
@@ -285,7 +285,7 @@ BOOL TileFollower::func_ov010_020f04ec() {
         StartSmallOrbitTopLeft();
         return 0;
     } else if (tileValue == 25) {
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0x7fff;
         StartLargeOrbitBottomRight();
         return 0;
@@ -314,7 +314,7 @@ BOOL TileFollower::func_ov010_020f0348() {
         func_ov010_020f0e10();
         return 0;
     } else if (tileValue == 18) {
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0x3fff;
         StartSmallOrbitBottomLeft();
         return 0;
@@ -325,7 +325,7 @@ BOOL TileFollower::func_ov010_020f0348() {
     } else if (tileValue == 23) {
         lookupPos.mUnk_08 -= 0x20000;
         mPos.mUnk_08 = lookupPos.mUnk_08;
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0x3fff;
         StartLargeOrbitBottomLeft();
         return 0;
@@ -354,14 +354,14 @@ void TileFollower::func_ov010_020f00d0() {
             lookupPos.mUnk_04 &= -0x10000;
             lookupPos.mUnk_04 -= 1;
             mPos.mUnk_04 = lookupPos.mUnk_04;
-            func_ov010_020f4370();
+            ReverseSpeed();
             StartDiagonalLower();
         } else if (tileValue == 5) {
             lookupPos.mUnk_04 += 0x10000;
             lookupPos.mUnk_04 &= -0x10000;
             lookupPos.mUnk_04 -= 1;
             mPos.mUnk_04 = lookupPos.mUnk_04;
-            func_ov010_020f4370();
+            ReverseSpeed();
             func_ov010_020f10f8();
         } else if (tileValue == 6) {
             func_ov010_020f10c0();
@@ -370,14 +370,14 @@ void TileFollower::func_ov010_020f00d0() {
             lookupPos.mUnk_04 &= -0x10000;
             lookupPos.mUnk_04 -= 1;
             mPos.mUnk_04 = lookupPos.mUnk_04;
-            func_ov010_020f4370();
+            ReverseSpeed();
             StartShallowLowerBottom();
         } else if (tileValue == 14) {
             lookupPos.mUnk_04 += 0x10000;
             lookupPos.mUnk_04 &= -0x10000;
             lookupPos.mUnk_04 -= 1;
             mPos.mUnk_04 = lookupPos.mUnk_04;
-            func_ov010_020f4370();
+            ReverseSpeed();
             func_ov010_020f0e74();
         } else if (tileValue == 18) {
             mPos.mUnk_04 = lookupPos.mUnk_04;
@@ -385,7 +385,7 @@ void TileFollower::func_ov010_020f00d0() {
             StartSmallOrbitBottomLeft();
         } else if (tileValue == 19) {
             mPos.mUnk_04 = lookupPos.mUnk_04;
-            func_ov010_020f4370();
+            ReverseSpeed();
             mAngle = 0xbfff;
             StartSmallOrbitTopRight();
         } else if (tileValue == 26) {
@@ -396,7 +396,7 @@ void TileFollower::func_ov010_020f00d0() {
         } else if (tileValue == 30) {
             lookupPos.mUnk_04 -= 0x10000;
             mPos.mUnk_04 = lookupPos.mUnk_04;
-            func_ov010_020f4370();
+            ReverseSpeed();
             mAngle = 0xbfff;
             StartLargeOrbitTopRight();
         } else {
@@ -432,7 +432,7 @@ void TileFollower::func_ov010_020efd10() {
     } else if (tileValue == 12) {
         func_ov010_020f0f24();
     } else if (tileValue == 17) {
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0x4000;
         StartSmallOrbitBottomRight();
     } else if (tileValue == 20) {
@@ -443,7 +443,7 @@ void TileFollower::func_ov010_020efd10() {
         lookupPos.mUnk_08 -= 0x20000;
         mPos.mUnk_04 = lookupPos.mUnk_04;
         mPos.mUnk_08 = lookupPos.mUnk_08;
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0x4000;
         StartLargeOrbitBottomRight();
     } else if (tileValue == 28) {
@@ -469,7 +469,7 @@ void TileFollower::func_ov010_020efd10() {
             lookupPos.mUnk_08 -= 0x10000;
             mPos.mUnk_04 = lookupPos.mUnk_04;
             mPos.mUnk_08 = lookupPos.mUnk_08;
-            func_ov010_020f4370();
+            ReverseSpeed();
             func_ov010_020f10c0();
         } else if (tileValue == 11) {
             lookupPos.mUnk_08 -= 0x10000;
@@ -482,7 +482,7 @@ void TileFollower::func_ov010_020efd10() {
         } else if (tileValue == 18) {
             lookupPos.mUnk_08 -= 0x10000;
             mPos.mUnk_08 = lookupPos.mUnk_08;
-            func_ov010_020f4370();
+            ReverseSpeed();
             mAngle = 0;
             StartSmallOrbitBottomLeft();
         } else if (tileValue == 19) {
@@ -495,7 +495,7 @@ void TileFollower::func_ov010_020efd10() {
             lookupPos.mUnk_08 -= 0x10000;
             mPos.mUnk_04 = lookupPos.mUnk_04;
             mPos.mUnk_08 = lookupPos.mUnk_08;
-            func_ov010_020f4370();
+            ReverseSpeed();
             mAngle = 0;
             StartLargeOrbitBottomLeft();
         } else if (tileValue == 30) {
@@ -509,10 +509,10 @@ void TileFollower::func_ov010_020efd10() {
             s32 savedX = mPos.mUnk_04;
             mPos.mUnk_04 = savedX + 0x10000;
             mPos.mUnk_04 = mPos.mUnk_04 & -0x10000;
-            func_ov010_020f4370();
+            ReverseSpeed();
             if (func_ov010_020f0348()) {
                 mPos.mUnk_04 = savedX;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 StartFall();
             }
         }
@@ -537,31 +537,31 @@ void TileFollower::func_ov010_020efa74() {
             lookupPos.mUnk_04 -= 0x10000;
             s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
             if (tileValue == 6) {
-                func_ov010_020f4370();
+                ReverseSpeed();
                 func_ov010_020f10c0();
             } else if (tileValue == 4) {
-                func_ov010_020f4370();
+                ReverseSpeed();
                 func_ov010_020f1168();
             } else if (tileValue == 1) {
                 lookupPos.mUnk_04 += 0x10000;
                 lookupPos.mUnk_04 &= -0x10000;
                 lookupPos.mUnk_04 -= 1;
                 mPos.mUnk_04 = lookupPos.mUnk_04;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 StartDiagonalRise();
             } else if (tileValue == 9) {
                 lookupPos.mUnk_04 += 0x10000;
                 lookupPos.mUnk_04 &= -0x10000;
                 lookupPos.mUnk_04 -= 1;
                 mPos.mUnk_04 = lookupPos.mUnk_04;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 StartShallowRiseTop();
             } else if (tileValue == 12) {
                 lookupPos.mUnk_04 += 0x10000;
                 lookupPos.mUnk_04 &= -0x10000;
                 lookupPos.mUnk_04 -= 1;
                 mPos.mUnk_04 = lookupPos.mUnk_04;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 func_ov010_020f0f24();
             } else if (tileValue == 17) {
                 mPos.mUnk_04 = lookupPos.mUnk_04;
@@ -569,7 +569,7 @@ void TileFollower::func_ov010_020efa74() {
                 StartSmallOrbitBottomRight();
             } else if (tileValue == 20) {
                 mPos.mUnk_04 = lookupPos.mUnk_04;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0xffff;
                 StartSmallOrbitTopLeft();
             } else if (tileValue == 22) {
@@ -584,7 +584,7 @@ void TileFollower::func_ov010_020efa74() {
                 lookupPos.mUnk_08 -= 0x20000;
                 mPos.mUnk_04 = lookupPos.mUnk_04;
                 mPos.mUnk_08 = lookupPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0xffff;
                 StartLargeOrbitTopLeft();
             } else {

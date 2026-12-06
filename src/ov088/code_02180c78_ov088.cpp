@@ -397,7 +397,7 @@ void Unk0218258cA::func_ov088_02180e6c(s32 a, s32 b) {
 }
 
 void Unk0218258cA::func_ov088_02180d2c() {
-    func_ov010_020f5d4c(&mUnk_08);
+    SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     func_ov088_02180d2c_inline2(0, mUnk_20, 0xfe00, 0);
     func_ov088_02180d2c_inline1(0x1000000, mUnk_20, 0xfa00);
@@ -425,10 +425,10 @@ BOOL UnkStruct_02018b68::func_ov088_02180ce4() {
 void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {
     func_ov088_02180ea0(a, b);
     func_ov088_02180e6c(a, b);
-    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0x30000, 0, 0);
+    WriteTexParams(&mUnk_00, &mUnk_08, 0x30000, 0, 0);
 }
 
 void Unk0218258cA::func_ov088_02180c78(UnkStruct_02039208 *a) {
-    a->func_ov010_020f5d70(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
     func_ov088_02180d2c();
 }

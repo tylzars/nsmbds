@@ -207,7 +207,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021897a0Fn *a);
 
-    /* 3f4 */ UnkStruct_020f601c mUnk_3f4;
+    /* 3f4 */ RotatedStrip mUnk_3f4;
     /* 42c */ UnkStruct_02019948 mUnk_42c;
     /* 4bc */ UnkStruct_02019948 mUnk_4bc;
     /* 54c */ Unk021897a0Fn *mCurrentFuncEntry;
@@ -241,7 +241,7 @@ public:
 };
 
 BOOL ResetNextZIndex(void);
-void func_ov010_020f6304(void);
+void LoadIKaitenAmiNsbtx(void);
 
 extern const Unk02188e4cA data_ov100_02188e68;
 extern const Unk02188e4cA data_ov100_02188eb0;

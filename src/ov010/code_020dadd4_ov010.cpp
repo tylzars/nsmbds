@@ -45,9 +45,9 @@ BOOL ThreePartQuad::TryLocateTexById(u32 fileId) {
 }
 
 void ThreePartQuad::SetupTexParams() {
-    func_ov010_020f5f90(&mTexParts, &mFirstTexParams, 0, 0, 0);
-    func_ov010_020f5f90(&mTexParts, &mMiddleTexParams, 0x10000, 1, 1);
-    func_ov010_020f5f90(&mTexParts, &mLastTexParams, 0, 2, 2);
+    WriteTexParams(&mTexParts, &mFirstTexParams, 0, 0, 0);
+    WriteTexParams(&mTexParts, &mMiddleTexParams, 0x10000, 1, 1);
+    WriteTexParams(&mTexParts, &mLastTexParams, 0, 2, 2);
 }
 
 void ThreePartQuad::SetupWithFlipBits(s32 flipBits) {
@@ -68,7 +68,7 @@ void ThreePartQuad::DrawQuadsOfLength(UnkStruct_02039208 *drawPos, UnkStruct_020
     s32 currentX = origin->x;
     s16 topVertexY = originY >> 6;
     s16 bottomVertexY = (originY - 0x10000) >> 6;
-    func_ov010_020f5d4c(&mFirstTexParams);
+    SetTexImageParamAndPlttBase(&mFirstTexParams);
     s16 leftVertexX = currentX >> 6;
     reg_G3_BEGIN_VTXS = 1;
     func_ov010_020daf10_inline1(0, 0);
@@ -83,7 +83,7 @@ void ThreePartQuad::DrawQuadsOfLength(UnkStruct_02039208 *drawPos, UnkStruct_020
     func_ov010_020daf10_inline3(edgeVertexX, topVertexY);
     reg_G3_END_VTXS = 0;
     if (length - 0x20000 > 0) {
-        func_ov010_020f5d4c(&mMiddleTexParams);
+        SetTexImageParamAndPlttBase(&mMiddleTexParams);
         s32 middleLength = length - 0x20000;
         s16 middleTexCoordEnd = middleLength >> 8;
         currentX += middleLength;
@@ -100,7 +100,7 @@ void ThreePartQuad::DrawQuadsOfLength(UnkStruct_02039208 *drawPos, UnkStruct_020
         reg_G3_END_VTXS = 0;
         edgeVertexX = middleEndVertexX;
     }
-    func_ov010_020f5d4c(&mLastTexParams);
+    SetTexImageParamAndPlttBase(&mLastTexParams);
     s16 rightEndVertexX = (currentX + 0x10000) >> 6;
     reg_G3_BEGIN_VTXS = 1;
     func_ov010_020daf10_inline1(0, 0);

@@ -23,7 +23,7 @@ void TileFollower::func_ov010_020ea964() {
     mPos.mUnk_04 = oldHorizontal & -0x8000;
     a = (s32) a;
     mPos.mUnk_04 = mPos.mUnk_04 + (mPos.mUnk_08 - a >> 1);
-    if (func_ov010_020f4294()) {
+    if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v5;
         mPos.mUnk_04 = prevPos.mUnk_04;
         mPos.mUnk_08 = prevPos.mUnk_08;
@@ -70,7 +70,7 @@ void TileFollower::func_ov010_020ea7b4() {
     mPos.mUnk_04 = oldHorizontal & -0x8000;
     a = (u32) a;
     mPos.mUnk_04 = mPos.mUnk_04 + (mPos.mUnk_08 - a >> 1);
-    if (func_ov010_020f4294()) {
+    if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v5;
         mPos.mUnk_04 = prevPos.mUnk_04;
         mPos.mUnk_08 = prevPos.mUnk_08;
@@ -120,7 +120,7 @@ void TileFollower::func_ov010_020ea5e8() {
     mPos.mUnk_04 = mPos.mUnk_04 + 0x7fff;
     a = (s32) a;
     mPos.mUnk_04 = mPos.mUnk_04 - (mPos.mUnk_08 - a >> 1);
-    if (func_ov010_020f4294()) {
+    if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v5;
         mPos.mUnk_04 = prevPos.mUnk_04;
         mPos.mUnk_08 = prevPos.mUnk_08;
@@ -170,7 +170,7 @@ void TileFollower::func_ov010_020ea41c() {
     mPos.mUnk_04 = mPos.mUnk_04 + 0x7fff;
     a = (u32) a;
     mPos.mUnk_04 = mPos.mUnk_04 - (mPos.mUnk_08 - a >> 1);
-    if (func_ov010_020f4294()) {
+    if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v5;
         mPos.mUnk_04 = prevPos.mUnk_04;
         mPos.mUnk_08 = prevPos.mUnk_08;
@@ -215,7 +215,7 @@ void TileFollower::AdvanceTileCenterOrbit() {
     mPos.mUnk_08 = mOrbitCenter.mUnk_08;
     mPos.mUnk_04 += data_02080304[(mAngle >> 4) * 2 + 1] << 3;
     mPos.mUnk_08 += data_02080304[(mAngle >> 4) * 2] << 3;
-    if (func_ov010_020f4294()) {
+    if (TryReverseOnBlock()) {
         mPos.mUnk_04 = prevPos.mUnk_04;
         mPos.mUnk_08 = prevPos.mUnk_08;
         mAngle = prevAngle;
@@ -258,7 +258,7 @@ void TileFollower::AdvanceLargeOrbitTopLeft() {
 
 void TileFollower::InitAtPosWithSpeed(UnkStruct_020030d8 *pos, s32 speed, u8 noReverse) {
     mNoReverseOnBlock = noReverse;
-    func_ov010_020f4350();
+    ClearBlockOffsets();
     mVelocity.mUnk_04 = 0;
     mVelocity.mUnk_08 = 0;
     mPos.mUnk_04 = pos->mUnk_04;

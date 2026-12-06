@@ -393,7 +393,7 @@ s32 UnkStruct_0218ad74::func_v0() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    func_ov010_020f5f90(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
+    WriteTexParams(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
     u32 v1 = mUnk_08;
     s32 v2 = (v1 & 0xf00) >> 8;
     mUnk_4c0 = (v1 & 0xf) << 16;
@@ -449,14 +449,14 @@ void UnkStruct_ov106_021899e0::func_ov106_021899e0(UnkStruct_02039208 *a, s32 b,
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v1;
-    func_ov010_020f5f08(c);
+    ApplyRotZByAngle(c);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = b << 6;
     reg_G3_MTX_SCALE = 0x40000;
-    func_ov010_020f5ee0();
+    SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f00c0;
-    func_ov010_020f5eb4();
-    func_ov010_020f5d4c(&mUnk_08);
+    ResetTexMatrix();
+    SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = 0xffc0;

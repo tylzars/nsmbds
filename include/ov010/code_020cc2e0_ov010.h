@@ -143,5 +143,5 @@ public:
 };
 
 
-UnkStruct_020391e8 *func_ov010_020f4800(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, s32 d,
-                                        s32 e);
+UnkStruct_020391e8 *WriteCurveFromControlPoints(UnkStruct_020391e8 *firstPoint, UnkStruct_020391e8 *controlEnd,
+                                                UnkStruct_020391e8 *out, s32 count, s32 step);

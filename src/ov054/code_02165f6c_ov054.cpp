@@ -204,16 +204,16 @@ const Unk0217199cC data_ov054_0216c3b4[3] = {{1092, 2114, 0xd00, 0x888, 0xd00, 0
 void Unk0217199cB::func_ov054_021661cc(UnkStruct_02018b68 *b) {
     u32 *v1 = &mUnk_388[0];
     for (u32 v2 = 0; v2 < 8; v2++) {
-        *v1++ = b->func_ov010_020f5ff0(v2) | 0x10000;
+        *v1++ = b->GetTexImageParam(v2) | 0x10000;
     }
-    mUnk_380.mUnk_04 = b->func_ov010_020f5fc4(0);
+    mUnk_380.mTexPlttBase = b->GetPlttBase(0);
 }
 
 void Unk0217199cB::func_ov054_02166198(UnkStruct_02018b68 *b, u8 c) {
     mUnk_3ad = c;
     func_ov054_021661cc(b);
     mUnk_3a8 = &mUnk_388[0];
-    mUnk_380.mUnk_00 = mUnk_388[0];
+    mUnk_380.mTexImageParam = mUnk_388[0];
     mUnk_3ac = c;
 }
 
@@ -228,7 +228,7 @@ void Unk0217199cB::func_ov054_02166154() {
         v1 = &mUnk_388[0];
     }
     mUnk_3a8 = v1;
-    mUnk_380.mUnk_00 = *v1;
+    mUnk_380.mTexImageParam = *v1;
 }
 
 void Unk0217199cB::func_ov054_02165f6c(UnkStruct_02039208 *b, u32 c, s32 d) {
@@ -241,11 +241,11 @@ void Unk0217199cB::func_ov054_02165f6c(UnkStruct_02039208 *b, u32 c, s32 d) {
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
-    func_ov010_020f5ee0();
+    SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x4000080 | (c << 16);
-    func_ov010_020f5eb4();
-    Unk020daf10A *v15 = &mUnk_380;
-    func_ov010_020f5d4c(v15);
+    ResetTexMatrix();
+    TexParams *v15 = &mUnk_380;
+    SetTexImageParamAndPlttBase(v15);
     reg_G3_BEGIN_VTXS = 3;
     s32 v4 = (mUnk_000[0] + 0x800) & -0x1000;
     u16 v5 = v4 << 10 >> 16;

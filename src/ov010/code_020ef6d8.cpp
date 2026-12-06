@@ -14,14 +14,14 @@ void TileFollower::func_ov010_020ef6d8() {
     } else if (tileValue == 6) {
         lookupPos.mUnk_04 += 0x10000;
         mPos.mUnk_04 = lookupPos.mUnk_04;
-        func_ov010_020f4370();
+        ReverseSpeed();
         func_ov010_020f10c0();
     } else if (tileValue == 11) {
         StartShallowLowerBottom();
     } else if (tileValue == 14) {
         func_ov010_020f0e74();
     } else if (tileValue == 18) {
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0;
         StartSmallOrbitBottomLeft();
     } else if (tileValue == 19) {
@@ -30,7 +30,7 @@ void TileFollower::func_ov010_020ef6d8() {
     } else if (tileValue == 26) {
         lookupPos.mUnk_04 -= 0x10000;
         mPos.mUnk_04 = lookupPos.mUnk_04;
-        func_ov010_020f4370();
+        ReverseSpeed();
         mAngle = 0;
         StartLargeOrbitBottomLeft();
     } else if (tileValue == 30) {
@@ -42,10 +42,10 @@ void TileFollower::func_ov010_020ef6d8() {
         s32 savedX = mPos.mUnk_04;
         mPos.mUnk_04 = savedX + 0x10000;
         mPos.mUnk_04 = mPos.mUnk_04 & -0x10000;
-        func_ov010_020f4370();
+        ReverseSpeed();
         if (func_ov010_020f04ec()) {
             mPos.mUnk_04 = savedX;
-            func_ov010_020f4370();
+            ReverseSpeed();
             lookupPos.mUnk_08 -= 0x10000;
             tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
             if (tileValue == 1) {
@@ -75,7 +75,7 @@ void TileFollower::func_ov010_020ef6d8() {
             } else if (tileValue == 17) {
                 lookupPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_08 = lookupPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0x4000;
                 StartSmallOrbitBottomRight();
             } else if (tileValue == 20) {
@@ -88,7 +88,7 @@ void TileFollower::func_ov010_020ef6d8() {
                 lookupPos.mUnk_08 -= 0x20000;
                 mPos.mUnk_04 = lookupPos.mUnk_04;
                 mPos.mUnk_08 = lookupPos.mUnk_08;
-                func_ov010_020f4370();
+                ReverseSpeed();
                 mAngle = 0x4000;
                 StartLargeOrbitBottomRight();
             } else if (tileValue == 28) {

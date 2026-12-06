@@ -63,7 +63,7 @@ s32 UnkStruct_021291d0::func_v9() {
         func_ov000_020a04c0(&v1, &v2, 1);
         NNS_G3dGeFlushBuffer();
         G3_LoadMtx43(&data_02085b20);
-        func_ov010_020f64ac(&mUnk_18c, &v1, 0);
+        DrawAtSnappedPos(&mUnk_18c, &v1, 0);
     }
     return 1;
 }

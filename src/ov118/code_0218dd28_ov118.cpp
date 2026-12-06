@@ -30,7 +30,7 @@ void SetVertexCoord(u16 *outCoord, s32 value) {
 
 void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391e8 *controlPoints,
                      UnkStruct_020391e8 *controlPointsEnd, UnkStruct_020391e8 *curvePoints) {
-    UnkStruct_020391e8 *curveEnd = func_ov010_020f4800(controlPoints, controlPointsEnd, curvePoints, 4, 0x400);
+    UnkStruct_020391e8 *curveEnd = WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePoints, 4, 0x400);
     s32 v2 = pos->z;
     s32 v3 = pos->y;
     s32 v4 = pos->x;

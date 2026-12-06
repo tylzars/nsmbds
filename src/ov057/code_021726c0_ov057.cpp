@@ -6,8 +6,8 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_ov057_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b) {
-    a->func_ov010_020f5d70(&data_ov010_0212acf0);
-    func_ov010_020f5d4c(&mUnk_08);
+    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    SetTexImageParamAndPlttBase(&mUnk_08);
     s32 v3 = b << 10 >> 16;
     s32 v1 = (u16) v3 << 16;
     s32 v4 = b << 8 >> 16;
@@ -25,7 +25,7 @@ void UnkStruct_ov057_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b)
 }
 
 void UnkStruct_ov057_021726c0::func_ov057_0217278c() {
-    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0, 0, 0);
+    WriteTexParams(&mUnk_00, &mUnk_08, 0, 0, 0);
 }
 
 BOOL UnkStruct_ov057_021726c0::func_ov057_021727b0() {

@@ -52,7 +52,7 @@ typedef struct Unk0217199cB {
     void func_ov054_02166198(UnkStruct_02018b68 *b, u8 c);
     void func_ov054_021661cc(UnkStruct_02018b68 *b);
     /* 000 */ s32 mUnk_000[224];
-    /* 380 */ Unk020daf10A mUnk_380;
+    /* 380 */ TexParams mUnk_380;
     /* 388 */ u32 mUnk_388[8];
     /* 3a8 */ u32 *mUnk_3a8;
     /* 3ac */ u8 mUnk_3ac;
@@ -1211,7 +1211,7 @@ public:
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ Unk020daf10A mUnk_0c;
+    /* 0c */ TexParams mUnk_0c;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[3];
@@ -1256,9 +1256,9 @@ public:
     BOOL func_ov054_02161f5c();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
-    /* 10 */ Unk020daf10A mUnk_10;
-    /* 18 */ Unk020daf10A mUnk_18;
+    /* 08 */ TexParams mUnk_08;
+    /* 10 */ TexParams mUnk_10;
+    /* 18 */ TexParams mUnk_18;
     /* 20 */ UnkStruct_020391e8 mUnk_20[9];
     /* 8c */ s32 mUnk_8c[8];
     /* ac */ UnkStruct_02185938 mUnk_ac[27];

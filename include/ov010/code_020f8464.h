@@ -20,12 +20,12 @@ struct Unk020f8e78 {
     void func_ov010_020f9170();
     void func_ov010_020f9208();
     void func_ov010_020f92ac();
-    void func_ov010_020f9434(Unk020daf10A *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i);
+    void func_ov010_020f9434(TexParams *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i);
     void func_ov010_020f9508(s32 b, s32 c);
     void func_ov010_020f9588(s32 b, s32 c);
     void func_ov010_020f95ac();
     /* 00 */ UnkStruct_02018b68 mUnk_00[5];
-    /* 28 */ Unk020daf10A mUnk_28[13];
+    /* 28 */ TexParams mUnk_28[13];
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;

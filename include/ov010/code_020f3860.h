@@ -13,20 +13,20 @@
 #include "main/code_02009560.h"
 
 struct Unk02121ec0 {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ u32 mFileId;
     /* 04 */ u32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mPlttBaseOffset;
     /* 0a */ u8 pad_0a[2];
 };
 
 struct Unk0212a86c {
-    void func_ov010_020f64a0(u32 b, u32 c);
+    void SetTexParams(u32 b, u32 c);
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
 };
 
-extern const Unk02121ec0 data_ov010_02121ec0[];
-extern Unk0212a86c data_ov010_0212a86c[];
+extern const Unk02121ec0 gTexSourceTable[];
+extern Unk0212a86c gTexParamTable[];
 
 class UnkStruct_020f6528;
 typedef void (UnkStruct_020f6528::*Unk020f6528Fn)(UnkStruct_02039208 *, u16);
@@ -70,10 +70,10 @@ public:
     BOOL SetCurrentFunc(Unk021270c8Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020f6528 mUnk_3f4;
-    /* 5e0 */ Unk020abcfc mUnk_5e0;
-    /* 64c */ UnkStruct_02039208 mUnk_64c;
-    /* 65c */ UnkStruct_02039208 mUnk_65c;
-    /* 66c */ s32 mUnk_66c;
+    /* 5e0 */ Unk020abcfc mBounds;
+    /* 64c */ UnkStruct_02039208 mInitialPos;
+    /* 65c */ UnkStruct_02039208 mHomePos;
+    /* 66c */ s32 mDrawOffsetX;
     /* 670 */ s32 mUnk_670;
     /* 674 */ Unk021270c8Fn mCurrentFunc;
     /* 67c */ s16 mCurrentFuncStep;
@@ -82,23 +82,24 @@ public:
     /* 684 */ s32 mUnk_684;
     /* 688 */ u32 mUnk_688;
     /* 68c */ s32 mUnk_68c;
-    /* 690 */ s32 mUnk_690;
+    /* 690 */ s32 mDirection;
     /* 694 */ u32 mUnk_694;
     /* 698 */ u32 mUnk_698;
     /* 69c */ s32 mUnk_69c;
-    /* 6a0 */ s32 mUnk_6a0;
+    /* 6a0 */ s32 mEndTimer;
     /* 6a4 */ UnkStruct_02039208 mUnk_6a4;
     /* 6b4 */ u8 pad_6b4[4];
 };
 
-void func_ov010_020f438c(Unk020daf10A **a, UnkStruct_02039208 *b, s32 c, u32 d, u16 e);
-void func_ov010_020f45a4(void *a, s32 b);
-void func_ov010_020f45e8(void *a);
-s32 func_ov010_020f4734(s32 a, s32 b, s32 c, s64 d, s64 e, s64 f);
-s64 func_ov010_020f47a4(s32 a);
-s64 func_ov010_020f47bc(s32 a);
-s64 func_ov010_020f47e4(s32 a);
-s32 func_ov010_020f4984(s32 a, s32 b);
+void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 d, u16 e);
+void FillQuadGridWithEntry(void *owner, s32 entryHandle);
+void InitTexParamTable(void *a);
+s32 ComputeWeightedSum(s32 firstValue, s32 middleValue, s32 lastValue, s64 firstWeight, s64 middleWeight,
+                       s64 lastWeight);
+s64 GetCurveWeightLast(s32 curveParam);
+s64 GetCurveWeightMiddle(s32 curveParam);
+s64 GetCurveWeightFirst(s32 curveParam);
+s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator);
 
-void func_ov010_020f5eb4(void);
-void func_ov010_020f5ee0(void);
+void ResetTexMatrix(void);
+void SetDifAmbAndSpeEmi(void);

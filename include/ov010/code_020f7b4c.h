@@ -70,7 +70,7 @@ public:
 };
 
 void func_ov010_020f7b4c(void *a, Unk020f7b4cA *b, Unk020f7b4cA *c, Unk020f7b4cA *d, Unk020f7b4cA *e, s32 f, s32 g,
-                         Unk020daf10A *h);
+                         TexParams *h);
 s32 func_ov010_020f7c40(void *a, Unk02127324A *b, Unk02127324A *c);
 void func_ov010_020f6488(void);
 BOOL func_ov010_020f833c(void);

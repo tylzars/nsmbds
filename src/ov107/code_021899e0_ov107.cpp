@@ -112,21 +112,21 @@ void UnkStruct_0218a710::func_ov107_02189ea0() {
         if (v4 < 0) {
             a = -v1;
             mUnk_736 = a - v4;
-            mUnk_73e = func_ov010_020f4984(v1, mUnk_736);
+            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
             mUnk_73e = 0x8000 - mUnk_73e;
         } else {
             mUnk_736 = (s32) (-v1) + v4;
-            mUnk_73e = func_ov010_020f4984(v1, mUnk_736);
+            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
         }
     } else {
         s32 v5 = v4 >> 1;
         if (v5 < 0) {
             mUnk_736 = v1 - v5;
-            mUnk_73e = func_ov010_020f4984(v1, mUnk_736);
+            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
             mUnk_73e = 0x8000 - mUnk_73e;
         } else {
             mUnk_736 = v1 + v5;
-            mUnk_73e = func_ov010_020f4984(v1, mUnk_736);
+            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
         }
     }
 }

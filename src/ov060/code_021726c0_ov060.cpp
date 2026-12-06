@@ -21,8 +21,8 @@ static inline void func_ov060_021726c0_inline3(s16 x, s16 y) {
 
 void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
                                                    UnkStruct_020391e8 *d) {
-    UnkStruct_020391e8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
-    a->func_ov010_020f5d70(&data_ov010_0212acf0);
+    UnkStruct_020391e8 *v1 = WriteCurveFromControlPoints(b, c, d, 4, 0x400);
+    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
     s32 v2 = d->mUnk_04;
     reg_G3_TEXIMAGE_PARAM = mUnk_0c;
@@ -79,10 +79,10 @@ void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStr
 }
 
 void UnkStruct_ov060_021726c0::func_ov060_02172958() {
-    mUnk_08 = mUnk_00.func_ov010_020f5ff0(0) | 0x10000;
-    mUnk_0c = mUnk_00.func_ov010_020f5ff0(1);
-    mUnk_10 = mUnk_00.func_ov010_020f5ff0(2);
-    mTexPlttBase = mUnk_00.func_ov010_020f5fc4(0);
+    mUnk_08 = mUnk_00.GetTexImageParam(0) | 0x10000;
+    mUnk_0c = mUnk_00.GetTexImageParam(1);
+    mUnk_10 = mUnk_00.GetTexImageParam(2);
+    mTexPlttBase = mUnk_00.GetPlttBase(0);
 }
 
 BOOL UnkStruct_ov060_021726c0::func_ov060_021729a4() {

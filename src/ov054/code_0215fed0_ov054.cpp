@@ -93,7 +93,7 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v4 -= mUnk_10[1].mUnk_08;
             v4 <<= 1;
             v1[2].mUnk_08 = v4 + mUnk_10[1].mUnk_08;
-            mUnk_130 = func_ov010_020f4800(&v1[0], &v1[3], &mUnk_40[0], 4, 0x400);
+            mUnk_130 = WriteCurveFromControlPoints(&v1[0], &v1[3], &mUnk_40[0], 4, 0x400);
             break;
         case 2: {
             v1[0].mUnk_04 = (mUnk_10[0].mUnk_04 + mUnk_10[1].mUnk_04) >> 1;
@@ -104,7 +104,7 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v1[2].mUnk_08 = (mUnk_10[3].mUnk_08 + mUnk_10[1].mUnk_08) >> 1;
             mUnk_40[0].mUnk_04 = mUnk_10[0].mUnk_04;
             mUnk_40[0].mUnk_08 = mUnk_10[0].mUnk_08;
-            mUnk_130 = func_ov010_020f4800(&v1[0], &v1[3], &mUnk_40[1], 4, 0x400);
+            mUnk_130 = WriteCurveFromControlPoints(&v1[0], &v1[3], &mUnk_40[1], 4, 0x400);
             UnkStruct_020391e8 *v2 = mUnk_130;
             mUnk_130 = v2 + 1;
             v2->mUnk_04 = mUnk_10[3].mUnk_04;
@@ -126,7 +126,7 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v1[4].mUnk_08 = v6 >> 1;
             mUnk_40[0].mUnk_04 = mUnk_10[0].mUnk_04;
             mUnk_40[0].mUnk_08 = mUnk_10[0].mUnk_08;
-            mUnk_130 = func_ov010_020f4800(&v1[0], &v1[5], &mUnk_40[1], 4, 0x400);
+            mUnk_130 = WriteCurveFromControlPoints(&v1[0], &v1[5], &mUnk_40[1], 4, 0x400);
             UnkStruct_020391e8 *v2 = mUnk_130;
             mUnk_130 = v2 + 1;
             v2->mUnk_04 = mUnk_10[3].mUnk_04;

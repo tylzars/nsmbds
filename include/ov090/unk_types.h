@@ -40,7 +40,7 @@ public:
     BOOL func_ov090_0217e890();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
+    /* 08 */ TexParams mUnk_08;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;
@@ -91,7 +91,7 @@ public:
     BOOL func_ov090_0217e388();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
+    /* 08 */ TexParams mUnk_08;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
 };
@@ -115,7 +115,7 @@ public:
     BOOL func_ov090_0217e6c4();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
+    /* 08 */ TexParams mUnk_08;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
 };
@@ -152,7 +152,7 @@ public:
     BOOL func_ov090_0217ec10(u32 a);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
+    /* 08 */ TexParams mUnk_08;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;

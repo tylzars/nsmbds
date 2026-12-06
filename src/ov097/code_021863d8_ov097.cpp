@@ -21,8 +21,8 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
         s32 v4 = d >> 6;
         s16 v3 = v1 + 320;
         s16 v2 = v1 - 704;
-        a->func_ov010_020f5d70(&data_ov010_0212acf0);
-        func_ov010_020f5d4c(&mUnk_18[1]);
+        a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+        SetTexImageParamAndPlttBase(&mUnk_18[1]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov097_021863d8_inline1(0, 0);
         func_ov097_021863d8_inline2(v4, v3, 0);
@@ -35,7 +35,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
         func_ov097_021863d8_inline1(v7 >> 8, 0);
         func_ov097_021863d8_inline3(v4, v3);
         reg_G3_END_VTXS = 0;
-        func_ov010_020f5d4c(&mUnk_18[0]);
+        SetTexImageParamAndPlttBase(&mUnk_18[0]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov097_021863d8_inline1(0, 0);
         func_ov097_021863d8_inline3(v4, v3);
@@ -49,7 +49,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
         func_ov097_021863d8_inline1(v11 >> 8, 0);
         func_ov097_021863d8_inline3(v4, v3);
         reg_G3_END_VTXS = 0;
-        func_ov010_020f5d4c(&mUnk_18[2]);
+        SetTexImageParamAndPlttBase(&mUnk_18[2]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov097_021863d8_inline1(0, 0);
         func_ov097_021863d8_inline3(v4, v3);
@@ -66,12 +66,12 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
     if (c < 2) {
         return;
     }
-    a->func_ov010_020f5d70(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
     s16 *v1 = b + c;
     s32 v3 = d >> 6;
     s16 *v2 = c < 5 ? v1 - 1 : b + 4;
     if (b < v2) {
-        func_ov010_020f5d4c(&mUnk_18[1]);
+        SetTexImageParamAndPlttBase(&mUnk_18[1]);
         reg_G3_BEGIN_VTXS = 3;
         s32 v4 = *b;
         func_ov097_021863d8_inline1(0, 0);
@@ -106,7 +106,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
     }
     v2 = v1 - 5;
     if (b < v2) {
-        func_ov010_020f5d4c(&mUnk_18[0]);
+        SetTexImageParamAndPlttBase(&mUnk_18[0]);
         reg_G3_BEGIN_VTXS = 3;
         s32 v4 = *b;
         func_ov097_021863d8_inline1(0, 0);
@@ -141,7 +141,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
     }
     v2 = v1 - 1;
     if (b < v2) {
-        func_ov010_020f5d4c(&mUnk_18[2]);
+        SetTexImageParamAndPlttBase(&mUnk_18[2]);
         reg_G3_BEGIN_VTXS = 3;
         s32 v4 = *b;
         func_ov097_021863d8_inline1(0, 0);
@@ -179,9 +179,9 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
 void UnkStruct_021863d8::func_ov097_02186b70() {
     UnkStruct_02018b68 *v1 = mUnk_00;
     UnkStruct_02018b68 *v3 = &mUnk_00[3];
-    Unk020daf10A *v2 = mUnk_18;
+    TexParams *v2 = mUnk_18;
     do {
-        func_ov010_020f5f90(v1, v2, 0x10000, 0, 0);
+        WriteTexParams(v1, v2, 0x10000, 0, 0);
         v1++;
         v2++;
     } while (v1 < v3);

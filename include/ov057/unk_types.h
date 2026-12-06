@@ -16,7 +16,7 @@ public:
     BOOL func_ov057_021727b0();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
+    /* 08 */ TexParams mUnk_08;
 };
 
 class UnkStruct_02175574;

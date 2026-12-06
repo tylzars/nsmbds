@@ -713,36 +713,36 @@ public:
     void StartDiagonalRise();
     void StartFall();
     void SetNopHandlerFunc();
-    void func_ov010_020f1284();
-    BOOL func_ov010_020f25c4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f26d4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f27fc(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f2924(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f2a28(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f2b38(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f2c60(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f2d64(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f2e8c(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    void StartOnCrossedTile();
+    BOOL TryStartLargeOrbitTopLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartLargeOrbitTopRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartLargeOrbitBottomRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartLargeOrbitBottomLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartSmallOrbitTopLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartSmallOrbitTopRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartSmallOrbitBottomLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartSmallOrbitBottomRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartTileCenterOrbit(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f2f8c(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f30a0(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f31c0(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f32d4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f33f4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3524(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3638(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f374c(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartShallowLowerBottom(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartShallowLowerTop(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartShallowRiseTop(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartShallowRiseBottom(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f3860(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f39a0(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f3ab4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     BOOL func_ov010_020f3bf4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3d08(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3e1c(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3f30(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3fc0(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d, s32 *e);
-    BOOL func_ov010_020f4294();
-    void func_ov010_020f4350();
-    void func_ov010_020f4370();
-    BOOL func_ov010_020f40d0(s32 b, s32 c, UnkStruct_020391e8 *d, UnkStruct_020391e8 *e, UnkStruct_020391e8 *f);
+    BOOL TryStartDiagonalLower(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryStartDiagonalRise(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL DoesMotionCrossCircle(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    BOOL TryGetCrossingYAtZeroX(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d, s32 *e);
+    BOOL TryReverseOnBlock();
+    void ClearBlockOffsets();
+    void ReverseSpeed();
+    BOOL TryGetCrossingOnSlopeLine(s32 b, s32 c, UnkStruct_020391e8 *d, UnkStruct_020391e8 *e, UnkStruct_020391e8 *f);
 
     /* 00 */ UnkStruct_020030d8 mBlockOffsets[3];
     /* 24 */ Unk020ea010Fn mHandlerFunc;
@@ -761,9 +761,9 @@ public:
     /* 73 */ u8 pad_73;
 };
 
-struct Unk020daf10A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+struct TexParams {
+    /* 00 */ u32 mTexImageParam;
+    /* 04 */ u32 mTexPlttBase;
 };
 
 class ThreePartQuad {
@@ -775,9 +775,9 @@ public:
     BOOL TryLocateTexById(u32 a);
 
     /* 00 */ UnkStruct_02018b68 mTexParts;
-    /* 08 */ Unk020daf10A mFirstTexParams;
-    /* 10 */ Unk020daf10A mMiddleTexParams;
-    /* 18 */ Unk020daf10A mLastTexParams;
+    /* 08 */ TexParams mFirstTexParams;
+    /* 10 */ TexParams mMiddleTexParams;
+    /* 18 */ TexParams mLastTexParams;
     /* 20 */ UnkStruct_02039208 mScale;
     /* 30 */ u8 mFlipBits;
     /* 31 */ u8 pad_31[3];

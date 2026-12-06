@@ -14,34 +14,34 @@ public:
     virtual s32 func_v0();
     virtual BOOL func_v20();
     BOOL func_ov010_020f5a10();
-    BOOL func_ov010_020f5af8();
-    void func_ov010_020f5bb4();
+    BOOL IsOffsetTileValueZero();
+    void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021271f0Fn *a);
 
     /* 3f4 */ Unk021271f0Fn *mCurrentFuncEntry;
     /* 3f8 */ s32 mUnk_3f8;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ s32 mUnk_408;
+    /* 3fc */ s32 mOffsetTileCountX;
+    /* 400 */ s32 mOffsetDirectionX;
+    /* 404 */ s32 mOffsetTileCountY;
+    /* 408 */ s32 mOffsetDirectionY;
     /* 40c */ u16 mUnk_40c;
-    /* 40e */ u16 mUnk_40e;
+    /* 40e */ u16 mTimer;
     /* 410 */ u8 mUnk_410;
     /* 411 */ s8 mCurrentFuncStep;
     /* 412 */ u8 pad_412[2];
 };
 
-class UnkStruct_020f601c {
+class RotatedStrip {
 public:
-    void func_ov010_020f601c(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
-    void func_ov010_020f60f0(UnkStruct_02039208 *a);
-    void func_ov010_020f6280(u16 a);
-    void func_ov010_020f631c();
+    void ProjectRotatedPoint(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
+    void FlushAndDrawStrip(UnkStruct_02039208 *a);
+    void InitWithAngle(u16 a);
+    void UpdateStripVertices();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ s16 mUnk_08[18];
-    /* 2c */ Unk020daf10A mUnk_2c;
-    /* 34 */ u16 mUnk_34;
+    /* 08 */ s16 mStripVertices[18];
+    /* 2c */ TexParams mTexParams;
+    /* 34 */ u16 mAngle;
     /* 36 */ u8 pad_36[2];
 };
 
@@ -57,7 +57,7 @@ void func_ov010_020f5834(void);
 void func_ov010_020f5838(void);
 UnkStruct_021270c8 *func_ov010_020f584c(void);
 UnkStruct_021271f0 *func_ov010_020f5d1c(void);
-void func_ov010_020f5f08(s32 a);
-void func_ov010_020f6304(void);
+void ApplyRotZByAngle(s32 angle);
+void LoadIKaitenAmiNsbtx(void);
 BOOL func_ov010_020f63e0(Unk0212a86c *a);
 BOOL func_ov010_020f6640(Unk0212a86c *a);

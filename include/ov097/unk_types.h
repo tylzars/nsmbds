@@ -41,7 +41,7 @@ struct Unk021872d0A {
     /* 8e */ s8 mUnk_8e;
 };
 
-s32 func_ov010_020f4984(s32 a, s32 b);
+s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern UnkStruct_02039208 data_ov010_0212acf0;
 
@@ -107,7 +107,7 @@ public:
     static BOOL func_ov097_021875a8();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00[3];
-    /* 18 */ Unk020daf10A mUnk_18[3];
+    /* 18 */ TexParams mUnk_18[3];
 };
 
 class UnkStruct_02188984 : public UnkStruct_020986e0 {
@@ -157,7 +157,7 @@ public:
     BOOL func_ov097_021877e0();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08[2];
+    /* 08 */ TexParams mUnk_08[2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s16 mUnk_20;
