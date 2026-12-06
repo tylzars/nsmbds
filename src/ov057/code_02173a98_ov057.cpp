@@ -86,7 +86,7 @@ s32 Wanwan::TryCreateModelsOrLocateTex() {
     if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_3f4.func_ov057_02173a34();
+    return mUnk_3f4.TryInitModelRenderObject();
 }
 
 BOOL Wanwan::SetCurrentFunc(Unk02175764Fn newFunc, s32 b) {

@@ -191,7 +191,7 @@ s32 ObjBellows::TryInitOnCreate() {
     mUnk_505 = 0;
     mUnk_4f0 = 0x1000;
     mUnk_4f4 = 0x1000;
-    func_ov059_021738d8(func_ov059_02173900);
+    SetRenderObjectCallback(func_ov059_02173900);
     func_ov059_021739a4(this);
     mCurrentFunc = 0;
     SetCurrentFunc(&ObjBellows::func_ov059_02173ddc, 0);
@@ -247,6 +247,6 @@ void func_ov059_02173900(NNSG3dRS *a) {
     }
 }
 
-void ObjBellows::func_ov059_021738d8(NNSG3dSbcCallBackFunc a) {
+void ObjBellows::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mObjBellowsNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
 }

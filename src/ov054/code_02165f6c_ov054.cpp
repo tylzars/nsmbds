@@ -109,7 +109,7 @@ void Unk0217199c::func_ov054_02166594() {
     } while (v1 < v4);
 }
 
-void Unk0217199c::func_ov054_02166504(UnkStruct_02018b68 *b, u32 c) {
+void Unk0217199c::SetupRowOrHalt(UnkStruct_02018b68 *b, u32 c) {
     if (c >= 3) {
         HaltWithRegisters();
     }

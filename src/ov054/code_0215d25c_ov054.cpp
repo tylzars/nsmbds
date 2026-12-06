@@ -419,7 +419,7 @@ void func_ov054_0215d77c(NNSG3dRS *a) {
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void UnkStruct_0215d25c::func_ov054_0215d754(NNSG3dSbcCallBackFunc a) {
+void UnkStruct_0215d25c::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
@@ -439,7 +439,7 @@ s32 UnkStruct_0215d25c::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    func_ov054_0215d754(func_ov054_0215d77c);
+    SetRenderObjectCallback(func_ov054_0215d77c);
     func_ov054_0215d7e8(this);
     mUnk_584 = mUnk_5c.y + 0x10000;
     mUnk_588 = mUnk_5c.y - 0x10000;

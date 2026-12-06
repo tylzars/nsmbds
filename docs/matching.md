@@ -705,7 +705,7 @@
   are an enum type (or u32), not s32 (SPLUtil_SetTexture).
 - `lsl #10; asr #16` of a member, its registers in each other's places -> `(s16) (x >> 6)`, and `(s16) (x >> 7)` for
   `lsl #9`; kept in a local, the local is the `s16` and the stores cast it to `(u16)`
-  (UnkStruct_0215fed0::func_ov054_0215fed0, UnkStruct_021702c8::func_ov054_02165cb8).
+  (UnkStruct_0215fed0::func_ov054_0215fed0, UnkStruct_021702c8::DrawQuadIfInRange).
 - `lsl #24; asr #16` of a masked field, its sums in rotated registers -> an s16 local set from `(field) << 8`, not
   shifts written out (ApproachColor).
 - One more `lsl #16`, `asr #16` in a chain of 16-bit sums -> a sum in steps on an `s16` local (`l = x - k; l -= j;`):
@@ -833,7 +833,7 @@
   load behind the store before it (UnkStruct_020b2408::func_ov000_020ad270).
 - Members loaded ahead of three stores to one register, the stores in reverse of the loads (one load of the base
   pointer, then all loads, then the stores) -> an inline that takes the three values and stores them
-  (UnkStruct_021702c8::func_ov054_02165cb8, RotatedStrip::FlushAndDrawStrip,
+  (UnkStruct_021702c8::DrawQuadIfInRange, RotatedStrip::FlushAndDrawStrip,
   UnkStruct_021863d8::func_ov097_021863d8; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
 - A register written with several fields packed by `orr`, a shift pair or a load between them earlier than a one-line
   expression puts it -> an inline that takes every field as its own argument, constants included (`inline(a->x, 0, 3,

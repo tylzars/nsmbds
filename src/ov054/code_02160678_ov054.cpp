@@ -216,7 +216,7 @@ void UnkStruct_02161f04::func_ov054_021617c8() {
     func_ov054_02161f04();
 }
 
-void UnkStruct_02161f04::func_ov054_02161758(UnkStruct_02039208 *a, s32 b, s32 c) {
+void UnkStruct_02161f04::FlushAndDraw(UnkStruct_02039208 *a, s32 b, s32 c) {
     func_ov054_021618b4(c);
     UnkStruct_020391e8 *v1 = func_ov054_021617fc(c);
     NNS_G3dGeFlushBuffer();
@@ -261,7 +261,7 @@ void UnkStruct_02160bd4::func_ov054_0216160c(u8 a, s32 b) {
     func_ov054_02160bd4(a, b, 0x10000, 2);
 }
 
-void UnkStruct_02160bd4::func_ov054_0216159c(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_02160bd4::FlushAndDraw(UnkStruct_02039208 *a, s32 b) {
     func_ov054_0216171c(b);
     UnkStruct_020391e8 *v1 = func_ov054_02161664(b);
     NNS_G3dGeFlushBuffer();
@@ -527,7 +527,7 @@ BOOL func_ov054_02160ca8(u32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02160bd4::func_ov054_02160c7c(u32 a) {
+BOOL UnkStruct_02160bd4::TryLocateTexById(u32 a) {
     return mUnk_00.LocateTex(func_02009cb4(a)) != 0;
 }
 

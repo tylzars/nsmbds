@@ -82,7 +82,7 @@ typedef struct Unk0217199c {
     void func_ov054_02166264(UnkStruct_02039208 *b, s32 c);
     void func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 *c);
     void func_ov054_021664a8();
-    void func_ov054_02166504(UnkStruct_02018b68 *b, u32 c);
+    void SetupRowOrHalt(UnkStruct_02018b68 *b, u32 c);
     void func_ov054_02166594();
     void func_ov054_021665f0(s32 b);
     /* 000 */ Unk0217199cA mUnk_000[8];
@@ -124,7 +124,7 @@ public:
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
-    void func_ov054_0215d754(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov054_0215d7e8(void *a);
     BOOL func_ov054_0215d7f0();
     void func_ov054_0215db54();
@@ -929,8 +929,8 @@ public:
     BOOL func_ov054_02165458();
     BOOL func_ov054_0216561c();
     void func_ov054_02165768();
-    void func_ov054_02165bf0();
-    void func_ov054_02165cb8();
+    void DrawIfSetAndNotBelowBound();
+    void DrawQuadIfInRange();
     BOOL func_ov054_02165e9c(Unk021702c8Fn a);
     void func_ov054_02164744();
     void func_ov054_02164990();
@@ -1186,12 +1186,12 @@ class UnkStruct_02160bd4 {
 public:
     void func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d);
     s32 func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c);
-    BOOL func_ov054_02160c7c(u32 a);
+    BOOL TryLocateTexById(u32 a);
     void func_ov054_02160cc4(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, s32 *d,
                              UnkStruct_0200314c *e, s32 f);
     UnkStruct_0200314c *func_ov054_02160d10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 *c, UnkStruct_0200314c *d,
                                             s32 e);
-    void func_ov054_0216159c(UnkStruct_02039208 *a, s32 b);
+    void FlushAndDraw(UnkStruct_02039208 *a, s32 b);
     void func_ov054_0216160c(u8 a, s32 b);
     UnkStruct_020391e8 *func_ov054_02161664(s32 a);
     void func_ov054_0216171c(s32 a);
@@ -1235,7 +1235,7 @@ public:
     UnkStruct_02185938 *func_ov054_021614c8(UnkStruct_02185938 *a, UnkStruct_020391e8 *b, UnkStruct_02185938 **c,
                                             s32 d);
     s32 func_ov054_02161540(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
-    void func_ov054_02161758(UnkStruct_02039208 *a, s32 b, s32 c);
+    void FlushAndDraw(UnkStruct_02039208 *a, s32 b, s32 c);
     void func_ov054_021617c8();
     UnkStruct_020391e8 *func_ov054_021617fc(s32 a);
     void func_ov054_021618b4(s32 a);

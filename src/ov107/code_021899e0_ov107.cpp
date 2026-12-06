@@ -28,7 +28,7 @@ void UnkStruct_0218a710::SetSegmentLength(s32 a, s32 b) {
 }
 
 void UnkStruct_0218a710::DrawThroughPoints(UnkStruct_02039208 *a, s32 b) {
-    mUnk_3f4.func_ov054_0216159c(a, b);
+    mUnk_3f4.FlushAndDraw(a, b);
 }
 
 s32 UnkStruct_0218a710::TryInitOnCreate() {
@@ -95,7 +95,7 @@ s32 UnkStruct_0218a710::TryInitOnCreate() {
 }
 
 s32 UnkStruct_0218a710::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_ov054_02160c7c(0x5c2);
+    return mUnk_3f4.TryLocateTexById(0x5c2);
 }
 
 s32 UnkStruct_0218a710::Release() {

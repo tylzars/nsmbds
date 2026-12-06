@@ -82,7 +82,7 @@ BOOL func_ov090_0217df5c(u32 a) {
 }
 
 BOOL UnkStruct_0217de10::func_ov090_0217df50(u32 a) {
-    return ((UnkStruct_02160bd4 *) this)->func_ov054_02160c7c(a);
+    return ((UnkStruct_02160bd4 *) this)->TryLocateTexById(a);
 }
 
 void UnkStruct_0217de10::func_ov090_0217dea4(s32 a) {

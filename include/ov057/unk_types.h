@@ -93,7 +93,7 @@ public:
     void func_ov057_02173790(UnkStruct_02039208 *a);
     void func_ov057_02173954(UnkStruct_02039208 *a, s32 b);
     void func_ov057_021739b0(UnkStruct_02039208 *a);
-    BOOL func_ov057_02173a34();
+    BOOL TryInitModelRenderObject();
 
     /* 000 */ Unk02173200Fn mUnk_00;
     /* 008 */ UnkStruct_02039208 mUnk_08;

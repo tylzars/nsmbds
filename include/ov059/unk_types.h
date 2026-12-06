@@ -78,7 +78,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov059_021738d8(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov059_021739a4(void *a);
     BOOL func_ov059_02173bd4(s32 a);
     BOOL func_ov059_02173c74(s32 a);

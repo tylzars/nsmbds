@@ -33,7 +33,7 @@ void UnkStruct_02187ef4::SetSegmentLength(s32 a, s32 b) {
 }
 
 void UnkStruct_02187ef4::DrawThroughPoints(UnkStruct_02039208 *a, s32 b) {
-    mUnk_784.func_ov054_02161758(a, mUnk_720, b);
+    mUnk_784.FlushAndDraw(a, mUnk_720, b);
 }
 
 UnkStruct_02185938::~UnkStruct_02185938() {}
