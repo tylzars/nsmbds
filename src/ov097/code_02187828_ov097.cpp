@@ -250,7 +250,7 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
     v5 = v3 << 16;
     mUnk_58c = v5;
     mUnk_4a8.func_0201a2f8(this, 0, 0, 0xd000, -0x8000 - v5, 0, 0, &mScale, 1, 1);
-    mUnk_4a8.func_0201a448();
+    mUnk_4a8.AddToList();
     v6 = (v1 & 0x10) >> 4;
     mUnk_5a2 = v6;
     if (v6 != 0) {
@@ -331,7 +331,7 @@ s32 UnkStruct_02188aac::DrawObject() {
 }
 
 s32 UnkStruct_02188aac::Release() {
-    mUnk_4a8.func_0201a3e4();
+    mUnk_4a8.RemoveFromList();
     return TRUE;
 }
 

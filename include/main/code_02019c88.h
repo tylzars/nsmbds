@@ -13,20 +13,20 @@ public:
     UnkStruct_0201a524();
     virtual ~UnkStruct_0201a524();
     virtual s32 GetAngle();
-    void func_0201a3e4();
-    void func_0201a448();
+    void RemoveFromList();
+    void AddToList();
     void func_0201a4a0();
 
     /* 04 */ UnkStruct_020a0edc *mUnk_04;
-    /* 08 */ UnkStruct_0201a524 *mUnk_08;
-    /* 0c */ UnkStruct_0201a524 *mUnk_0c;
+    /* 08 */ UnkStruct_0201a524 *mPrev;
+    /* 0c */ UnkStruct_0201a524 *mNext;
     /* 10 */ UnkStruct_0201a544 *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s16 mUnk_1c;
     /* 1e */ s16 mUnk_1e;
     /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
+    /* 21 */ u8 mInList;
     /* 22 */ u8 mUnk_22;
     /* 23 */ u8 mUnk_23;
     /* 24 */ u8 mUnk_24;
@@ -61,15 +61,15 @@ public:
     virtual s32 GetAngle();
     void func_02019d20();
     void func_02019e18();
-    s16 func_02019ee8(u32 a);
-    void func_02019ef4(s16 a, s16 b, s16 c);
-    void func_02019f04(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d);
+    s16 GetAngleAtIndex(u32 a);
+    void SetAngles(s16 a, s16 b, s16 c);
+    void WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d);
     void func_02019fb0(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, UnkStruct_020030d8 *i,
                        u8 j, u8 k);
 
     /* 28 */ UnkStruct_020030d8 mUnk_28[4];
-    /* 58 */ s32 mUnk_58[3];
-    /* 64 */ s16 mUnk_64[3];
+    /* 58 */ s32 mLengths[3];
+    /* 64 */ s16 mAngles[3];
     /* 6a */ u8 pad_6a[2];
 };
 

@@ -55,6 +55,6 @@ s32 UnkStruct_020ce794::DrawObject() {
 }
 
 s32 UnkStruct_020ce794::AdvanceOnExecute() {
-    func_01ffded0();
+    RecordAllPairContacts();
     return 1;
 }

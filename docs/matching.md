@@ -644,8 +644,8 @@
   UnkStruct_020a1d3c::func_ov052_02152cbc).
 - Late `return`s that branch to the end -> a nested `if (a && b) { ... }` (UnkStruct_020b2408::func_ov000_020ad690).
 - Failed tests that branch to one shared `return 0` at the end, where early returns give a conditional return at each
-  test -> nest the tests (`if (a < 0) { ... return 1; }`) and put the single `return 0` last (func_01ffdbb8,
-  func_01ffdd88).
+  test -> nest the tests (`if (a < 0) { ... return 1; }`) and put the single `return 0` last (TrySetPairOverlapAtX,
+  TrySetPairOverlap).
 - An early return where a later part of the function runs without it -> a large `if` that ends before the last part, not
   around it; the larger `if` gives `popeq` where this gives `beq` to that part (NNS_G3dDraw1Mat1Shp).
 - The end of the function written out in both arms -> a `return` at the end of the first arm

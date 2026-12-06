@@ -67,7 +67,7 @@ BOOL UnkStruct_0216dd70::func_ov054_02159c94() {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         func_ov054_02159d0c();
-        if ((mUnk_48c & gFlags) != 0) {
+        if ((mFlagMask & gFlags) != 0) {
             mUnk_4a6 = 1;
         } else {
             mUnk_4a6 = 0;
@@ -79,7 +79,7 @@ BOOL UnkStruct_0216dd70::func_ov054_02159c94() {
 void UnkStruct_0216dd70::func_ov054_02159bc4() {
     mUnk_4aa = 0;
     mUnk_4a8 = 1;
-    if ((mUnk_48c & gFlags) != 0) {
+    if ((mFlagMask & gFlags) != 0) {
         mUnk_4a6 = 1;
     } else {
         mUnk_4a6 = 0;
@@ -87,11 +87,11 @@ void UnkStruct_0216dd70::func_ov054_02159bc4() {
     mUnk_4a6 = mUnk_4a6 ^ 1;
     if (mUnk_4a6 == 0) {
         if (mUnk_33c != 0) {
-            func_ov000_020995a4(mUnk_4a4, 0, 0, 0, 0);
+            func_ov000_020995a4(mFlagIndex, 0, 0, 0, 0);
         }
     } else {
         if (mUnk_33c != 0) {
-            func_ov000_020995a4(mUnk_4a4, 0, 1, 0, 0);
+            func_ov000_020995a4(mFlagIndex, 0, 1, 0, 0);
         }
     }
 }
@@ -120,8 +120,8 @@ BOOL UnkStruct_0216dd70::func_ov054_02159ab8() {
         }
         mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
         func_ov000_020a0a70();
-        if (mUnk_400 >= mUnk_5c.y) {
-            mUnk_5c.y = mUnk_400;
+        if (mHomeY >= mUnk_5c.y) {
+            mUnk_5c.y = mHomeY;
             mUnk_40b = 0;
             mUnk_40c = 0;
             mUnk_3f4.mUnk_04 = 0x1000;
@@ -158,8 +158,8 @@ BOOL UnkStruct_0216dd70::func_ov054_021599a4() {
         }
         mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
         func_ov000_020a0a70();
-        if (mUnk_400 <= mUnk_5c.y) {
-            mUnk_5c.y = mUnk_400;
+        if (mHomeY <= mUnk_5c.y) {
+            mUnk_5c.y = mHomeY;
             mUnk_40b = 0;
             mUnk_40c = 0;
             mUnk_3f4.mUnk_04 = 0x1000;
@@ -181,15 +181,15 @@ s32 UnkStruct_0216dd70::TryInitOnCreate() {
     mUnk_41c.func_ov000_020ab7b8(this, &data_ov054_0216dd4c, 0, 0, &mUnk_494);
     mUnk_41c.func_ov000_020ab3b4();
     mUnk_3dd = 1;
-    mUnk_400 = mUnk_5c.y;
+    mHomeY = mUnk_5c.y;
     ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
     SetCurrentFunc(&data_ov054_021717c8);
-    mUnk_48c = 0;
+    mFlagMask = 0;
     u8 v1 = data_ov000_020ca2a4.mUnk_00b[0];
     if (v1 != 0) {
-        mUnk_4a4 = v1 - 1;
-        mUnk_48c = (u64) 1 << mUnk_4a4;
-        if ((mUnk_48c & gFlags) != 0) {
+        mFlagIndex = v1 - 1;
+        mFlagMask = (u64) 1 << mFlagIndex;
+        if ((mFlagMask & gFlags) != 0) {
             mUnk_4a6 = 1;
         } else {
             mUnk_4a6 = 0;

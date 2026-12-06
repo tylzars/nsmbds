@@ -4,6 +4,6 @@
 
 class UnkStruct_020a4820;
 
-void func_01ffded0();
-BOOL func_01ffdd88(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-BOOL func_01ffdcd8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void RecordAllPairContacts();
+BOOL TrySetPairOverlap(UnkStruct_020a4820 *first, UnkStruct_020a4820 *second);
+BOOL TrySetPairOverlapWrapped(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

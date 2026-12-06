@@ -1172,7 +1172,7 @@ BOOL UnkStruct_0201a544::func_0201aed8() {
     UnkStruct_0201a524 *p;
 
     if (mUnk_08 == NULL) {
-        for (p = data_0208ae64; p != NULL; p = p->mUnk_08) {
+        for (p = data_0208ae64; p != NULL; p = p->mPrev) {
             if (mUnk_0c != p && func_0201ae24((UnkStruct_02019c88 *) p) != 0) {
                 mUnk_0c = p;
                 mUnk_08 = mUnk_0c;

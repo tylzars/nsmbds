@@ -19,7 +19,7 @@ void UnkStruct_020a6c28::func_01ffe0a8(u32 b, u32 c) {
     }
 }
 
-void func_01ffded0(void) {
+void RecordAllPairContacts(void) {
     UnkStruct_020a4820 *a;
     UnkStruct_020a4820 *b;
     u8 h;
@@ -90,68 +90,68 @@ void func_01ffded0(void) {
     } while (a != 0);
 }
 
-BOOL func_01ffdd88(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    Unk020a47a0 *p;
-    Unk020a47a0 *q;
-    UnkStruct_020a0edc *w;
-    UnkStruct_020a0edc *u;
-    s32 c;
-    s32 e;
-    s32 d;
-    s32 f;
-    s32 h;
-    s32 k;
-    s32 g;
-    s32 i;
-    s32 j;
-    s32 l;
-    s32 m;
-    s32 n;
+BOOL TrySetPairOverlap(UnkStruct_020a4820 *first, UnkStruct_020a4820 *second) {
+    Unk020a47a0 *firstBox;
+    Unk020a47a0 *secondBox;
+    UnkStruct_020a0edc *secondOwner;
+    UnkStruct_020a0edc *firstOwner;
+    s32 firstColumn;
+    s32 firstRow;
+    s32 secondColumn;
+    s32 secondRow;
+    s32 diffColumn;
+    s32 diffRow;
+    s32 negatedColumn;
+    s32 negatedRow;
+    s32 extentColumn;
+    s32 extentRow;
+    s32 halfOverlapColumn;
+    s32 halfOverlapRow;
 
-    u = a->mUnk_04;
-    w = b->mUnk_04;
-    if (u == w) {
+    firstOwner = first->mUnk_04;
+    secondOwner = second->mUnk_04;
+    if (firstOwner == secondOwner) {
         return 0;
     }
-    p = &a->mUnk_14;
-    q = &b->mUnk_14;
-    c = p->mUnk_00 + u->mUnk_5c.x;
-    e = p->mUnk_04 + u->mUnk_5c.y;
-    d = q->mUnk_00 + w->mUnk_5c.x;
-    f = q->mUnk_04 + w->mUnk_5c.y;
-    g = 0;
-    i = 0;
-    h = c - d;
-    if (h < 0) {
-        h = -h;
-        g = 1;
+    firstBox = &first->mUnk_14;
+    secondBox = &second->mUnk_14;
+    firstColumn = firstBox->mUnk_00 + firstOwner->mUnk_5c.x;
+    firstRow = firstBox->mUnk_04 + firstOwner->mUnk_5c.y;
+    secondColumn = secondBox->mUnk_00 + secondOwner->mUnk_5c.x;
+    secondRow = secondBox->mUnk_04 + secondOwner->mUnk_5c.y;
+    negatedColumn = 0;
+    negatedRow = 0;
+    diffColumn = firstColumn - secondColumn;
+    if (diffColumn < 0) {
+        diffColumn = -diffColumn;
+        negatedColumn = 1;
     }
-    k = e - f;
-    if (k < 0) {
-        k = -k;
-        i = 1;
+    diffRow = firstRow - secondRow;
+    if (diffRow < 0) {
+        diffRow = -diffRow;
+        negatedRow = 1;
     }
-    j = p->mUnk_08 + q->mUnk_08;
-    if (h - j < 0) {
-        l = p->mUnk_0c + q->mUnk_0c;
-        if (k - l < 0) {
-            if ((p->mUnk_16 & 1) == 0 && (q->mUnk_16 & 1) == 0) {
-                m = (j - h) / 2;
-                n = (l - k) / 2;
-                if (g != 0) {
-                    m = -m;
+    extentColumn = firstBox->mUnk_08 + secondBox->mUnk_08;
+    if (diffColumn - extentColumn < 0) {
+        extentRow = firstBox->mUnk_0c + secondBox->mUnk_0c;
+        if (diffRow - extentRow < 0) {
+            if ((firstBox->mUnk_16 & 1) == 0 && (secondBox->mUnk_16 & 1) == 0) {
+                halfOverlapColumn = (extentColumn - diffColumn) / 2;
+                halfOverlapRow = (extentRow - diffRow) / 2;
+                if (negatedColumn != 0) {
+                    halfOverlapColumn = -halfOverlapColumn;
                 }
-                if (i != 0) {
-                    n = -n;
+                if (negatedRow != 0) {
+                    halfOverlapRow = -halfOverlapRow;
                 }
-                a->mUnk_3c[q->mUnk_10] = m;
-                b->mUnk_3c[p->mUnk_10] = -m;
-                a->mUnk_64[q->mUnk_10] = n;
-                b->mUnk_64[p->mUnk_10] = -n;
-                a->mUnk_30.mUnk_04 = c;
-                a->mUnk_30.mUnk_08 = e;
-                b->mUnk_30.mUnk_04 = d;
-                b->mUnk_30.mUnk_08 = f;
+                first->mUnk_3c[secondBox->mUnk_10] = halfOverlapColumn;
+                second->mUnk_3c[firstBox->mUnk_10] = -halfOverlapColumn;
+                first->mUnk_64[secondBox->mUnk_10] = halfOverlapRow;
+                second->mUnk_64[firstBox->mUnk_10] = -halfOverlapRow;
+                first->mUnk_30.mUnk_04 = firstColumn;
+                first->mUnk_30.mUnk_08 = firstRow;
+                second->mUnk_30.mUnk_04 = secondColumn;
+                second->mUnk_30.mUnk_08 = secondRow;
             }
             return 1;
         }
@@ -159,7 +159,7 @@ BOOL func_01ffdd88(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return 0;
 }
 
-BOOL func_01ffdcd8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL TrySetPairOverlapWrapped(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     s32 c;
     s32 d;
     u32 e;
@@ -172,7 +172,7 @@ BOOL func_01ffdcd8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     c = a->mUnk_14.mUnk_00 + g->mUnk_5c.x & (e = data_02085aa4);
     f = b->mUnk_14.mUnk_00 + b->mUnk_04->mUnk_5c.x;
     d = f & e;
-    if (a->func_01ffdbb8(b, c, d) != 0) {
+    if (a->TrySetPairOverlapAtX(b, c, d) != 0) {
         return 1;
     }
     if (c < d) {
@@ -180,60 +180,60 @@ BOOL func_01ffdcd8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     } else {
         d += data_02085aa4 + 1;
     }
-    return a->func_01ffdbb8(b, c, d);
+    return a->TrySetPairOverlapAtX(b, c, d);
 }
 
-BOOL UnkStruct_020a4820::func_01ffdbb8(UnkStruct_020a4820 *b, s32 c, s32 d) {
-    Unk020a47a0 *p;
-    Unk020a47a0 *q;
-    s32 e;
-    s32 f;
-    s32 h;
-    s32 k;
-    s32 g;
-    s32 i;
-    s32 j;
-    s32 l;
-    s32 m;
-    s32 n;
+BOOL UnkStruct_020a4820::TrySetPairOverlapAtX(UnkStruct_020a4820 *otherCollider, s32 thisColumn, s32 otherColumn) {
+    Unk020a47a0 *box;
+    Unk020a47a0 *otherBox;
+    s32 thisRow;
+    s32 otherRow;
+    s32 diffColumn;
+    s32 diffRow;
+    s32 negatedColumn;
+    s32 negatedRow;
+    s32 extentColumn;
+    s32 extentRow;
+    s32 halfOverlapColumn;
+    s32 halfOverlapRow;
 
-    p = &mUnk_14;
-    q = &b->mUnk_14;
-    e = p->mUnk_04 + mUnk_04->mUnk_5c.y;
-    f = q->mUnk_04 + b->mUnk_04->mUnk_5c.y;
-    g = 0;
-    i = 0;
-    h = c - d;
-    if (h < 0) {
-        h = -h;
-        g = 1;
+    box = &mUnk_14;
+    otherBox = &otherCollider->mUnk_14;
+    thisRow = box->mUnk_04 + mUnk_04->mUnk_5c.y;
+    otherRow = otherBox->mUnk_04 + otherCollider->mUnk_04->mUnk_5c.y;
+    negatedColumn = 0;
+    negatedRow = 0;
+    diffColumn = thisColumn - otherColumn;
+    if (diffColumn < 0) {
+        diffColumn = -diffColumn;
+        negatedColumn = 1;
     }
-    k = e - f;
-    if (k < 0) {
-        k = -k;
-        i = 1;
+    diffRow = thisRow - otherRow;
+    if (diffRow < 0) {
+        diffRow = -diffRow;
+        negatedRow = 1;
     }
-    j = p->mUnk_08 + q->mUnk_08;
-    if (h - j < 0) {
-        l = p->mUnk_0c + q->mUnk_0c;
-        if (k - l < 0) {
-            if ((p->mUnk_16 & 1) == 0 && (q->mUnk_16 & 1) == 0) {
-                m = (j - h) / 2;
-                n = (l - k) / 2;
-                if (g != 0) {
-                    m = -m;
+    extentColumn = box->mUnk_08 + otherBox->mUnk_08;
+    if (diffColumn - extentColumn < 0) {
+        extentRow = box->mUnk_0c + otherBox->mUnk_0c;
+        if (diffRow - extentRow < 0) {
+            if ((box->mUnk_16 & 1) == 0 && (otherBox->mUnk_16 & 1) == 0) {
+                halfOverlapColumn = (extentColumn - diffColumn) / 2;
+                halfOverlapRow = (extentRow - diffRow) / 2;
+                if (negatedColumn != 0) {
+                    halfOverlapColumn = -halfOverlapColumn;
                 }
-                if (i != 0) {
-                    n = -n;
+                if (negatedRow != 0) {
+                    halfOverlapRow = -halfOverlapRow;
                 }
-                mUnk_3c[q->mUnk_10] = m;
-                b->mUnk_3c[p->mUnk_10] = -m;
-                mUnk_64[q->mUnk_10] = n;
-                b->mUnk_64[p->mUnk_10] = -n;
-                mUnk_30.mUnk_04 = c;
-                mUnk_30.mUnk_08 = e;
-                b->mUnk_30.mUnk_04 = d;
-                b->mUnk_30.mUnk_08 = f;
+                mUnk_3c[otherBox->mUnk_10] = halfOverlapColumn;
+                otherCollider->mUnk_3c[box->mUnk_10] = -halfOverlapColumn;
+                mUnk_64[otherBox->mUnk_10] = halfOverlapRow;
+                otherCollider->mUnk_64[box->mUnk_10] = -halfOverlapRow;
+                mUnk_30.mUnk_04 = thisColumn;
+                mUnk_30.mUnk_08 = thisRow;
+                otherCollider->mUnk_30.mUnk_04 = otherColumn;
+                otherCollider->mUnk_30.mUnk_08 = otherRow;
             }
             return 1;
         }

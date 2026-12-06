@@ -135,15 +135,15 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
         d = mUnk_00->mUnk_8c.x;
         g = mUnk_00->mUnk_5c.x;
         for (u = 0x4000, i = 0; u <= v2; u += 0x8000, t += 0x8000) {
-            w = a->mUnk_64[i];
+            w = a->mAngles[i];
             s = data_02080304[(w >> 4) * 2];
             c = data_02080304[(w >> 4) * 2 + 1];
-            elem58 = a->mUnk_58[i];
+            elem58 = a->mLengths[i];
             if (t >= elem58) {
                 i++;
                 t -= elem58;
                 v1 += elem58;
-                w += a->mUnk_64[i];
+                w += a->mAngles[i];
                 s = data_02080304[(w >> 4) * 2];
                 c = data_02080304[(w >> 4) * 2 + 1];
             }
@@ -287,7 +287,7 @@ u32 UnkStruct_0201a544::func_0201a630(s32 a) {
     t = mUnk_10;
     i = 0;
     do {
-        s32 w = o->mUnk_58[i];
+        s32 w = o->mLengths[i];
         if (t <= w) {
             break;
         }
@@ -337,15 +337,15 @@ s32 UnkStruct_0201a544::func_0201a544() {
                 return o->GetAngle();
             case 1:
                 i = mUnk_1a;
-                if (((UnkStruct_02019c88 *) o)->mUnk_58[i] == 0) {
+                if (((UnkStruct_02019c88 *) o)->mLengths[i] == 0) {
                     do {
                         if (i == 0) {
                             break;
                         }
                         i--;
-                    } while (((UnkStruct_02019c88 *) o)->mUnk_58[i] == 0);
+                    } while (((UnkStruct_02019c88 *) o)->mLengths[i] == 0);
                 }
-                return ((UnkStruct_02019c88 *) o)->func_02019ee8(i);
+                return ((UnkStruct_02019c88 *) o)->GetAngleAtIndex(i);
         }
     }
     return 0;
@@ -356,46 +356,46 @@ UnkStruct_0201a524::UnkStruct_0201a524() {
 }
 
 UnkStruct_0201a524::~UnkStruct_0201a524() {
-    func_0201a3e4();
+    RemoveFromList();
 }
 
 void UnkStruct_0201a524::func_0201a4a0() {
-    mUnk_08 = NULL;
-    mUnk_0c = NULL;
+    mPrev = NULL;
+    mNext = NULL;
     mUnk_10 = NULL;
-    mUnk_21 = 0;
+    mInList = 0;
     mUnk_24 = 0;
 }
 
-void UnkStruct_0201a524::func_0201a448() {
-    if (mUnk_21 != 0) {
+void UnkStruct_0201a524::AddToList() {
+    if (mInList != 0) {
         return;
     }
-    mUnk_08 = data_0208ae64;
+    mPrev = data_0208ae64;
     data_0208ae64 = this;
-    if (mUnk_08 == NULL) {
-        mUnk_0c = data_0208ae60;
+    if (mPrev == NULL) {
+        mNext = data_0208ae60;
         data_0208ae60 = this;
     } else {
-        mUnk_0c = mUnk_08->mUnk_0c;
-        mUnk_08->mUnk_0c = this;
+        mNext = mPrev->mNext;
+        mPrev->mNext = this;
     }
-    mUnk_21 = 1;
+    mInList = 1;
 }
 
-void UnkStruct_0201a524::func_0201a3e4() {
-    if (mUnk_21 == 0) {
+void UnkStruct_0201a524::RemoveFromList() {
+    if (mInList == 0) {
         return;
     }
-    if (mUnk_08 != NULL) {
-        mUnk_08->mUnk_0c = mUnk_0c;
+    if (mPrev != NULL) {
+        mPrev->mNext = mNext;
     } else {
-        data_0208ae60 = mUnk_0c;
+        data_0208ae60 = mNext;
     }
-    if (mUnk_0c != NULL) {
-        mUnk_0c->mUnk_08 = mUnk_08;
+    if (mNext != NULL) {
+        mNext->mPrev = mPrev;
     } else {
-        data_0208ae64 = mUnk_08;
+        data_0208ae64 = mPrev;
     }
     func_0201a4a0();
 }
@@ -487,8 +487,8 @@ void UnkStruct_02019c18::func_0201a020(s16 a) {
 void UnkStruct_02019c88::func_02019fb0(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h,
                                        UnkStruct_020030d8 *i, u8 j, u8 k) {
     mUnk_20 = 1;
-    func_02019f04(b, c, d, i);
-    func_02019ef4(e, f, g);
+    WriteLengths(b, c, d, i);
+    SetAngles(e, f, g);
     mUnk_04 = a;
     mUnk_22 = h;
     mUnk_23 = j;
@@ -496,32 +496,32 @@ void UnkStruct_02019c88::func_02019fb0(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
     func_02019e18();
 }
 
-void UnkStruct_02019c88::func_02019f04(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d) {
+void UnkStruct_02019c88::WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d) {
     s32 i;
 
     if (d == NULL) {
-        mUnk_58[0] = a;
-        mUnk_58[1] = b;
-        mUnk_58[2] = c;
+        mLengths[0] = a;
+        mLengths[1] = b;
+        mLengths[2] = c;
     } else {
-        mUnk_58[0] = (s32) (((s64) a * d->mUnk_08 + 0x800) >> 12);
-        mUnk_58[1] = (s32) (((s64) b * d->mUnk_08 + 0x800) >> 12);
-        mUnk_58[2] = (s32) (((s64) c * d->mUnk_08 + 0x800) >> 12);
+        mLengths[0] = (s32) (((s64) a * d->mUnk_08 + 0x800) >> 12);
+        mLengths[1] = (s32) (((s64) b * d->mUnk_08 + 0x800) >> 12);
+        mLengths[2] = (s32) (((s64) c * d->mUnk_08 + 0x800) >> 12);
     }
     mUnk_14 = 0;
     for (i = 0; i < 3; i++) {
-        mUnk_14 += mUnk_58[i];
+        mUnk_14 += mLengths[i];
     }
 }
 
-void UnkStruct_02019c88::func_02019ef4(s16 a, s16 b, s16 c) {
-    mUnk_64[0] = a;
-    mUnk_64[1] = b;
-    mUnk_64[2] = c;
+void UnkStruct_02019c88::SetAngles(s16 a, s16 b, s16 c) {
+    mAngles[0] = a;
+    mAngles[1] = b;
+    mAngles[2] = c;
 }
 
-s16 UnkStruct_02019c88::func_02019ee8(u32 a) {
-    return mUnk_64[a];
+s16 UnkStruct_02019c88::GetAngleAtIndex(u32 a) {
+    return mAngles[a];
 }
 
 void UnkStruct_02019c88::func_02019e18() {
@@ -531,11 +531,11 @@ void UnkStruct_02019c88::func_02019e18() {
     mUnk_28[0].mUnk_04 = v->x;
     mUnk_28[0].mUnk_08 = v->y;
     for (i = 0; i < 3; i++) {
-        u32 a = (u16) mUnk_64[i] >> 4;
+        u32 a = (u16) mAngles[i] >> 4;
         s32 s = data_02080304[a * 2];
         s32 c = data_02080304[a * 2 + 1];
-        mUnk_28[i + 1].mUnk_04 = mUnk_28[i].mUnk_04 + (s32) (((s64) s * mUnk_58[i] + 0x800) >> 12);
-        mUnk_28[i + 1].mUnk_08 = mUnk_28[i].mUnk_08 - (s32) (((s64) c * mUnk_58[i] + 0x800) >> 12);
+        mUnk_28[i + 1].mUnk_04 = mUnk_28[i].mUnk_04 + (s32) (((s64) s * mLengths[i] + 0x800) >> 12);
+        mUnk_28[i + 1].mUnk_08 = mUnk_28[i].mUnk_08 - (s32) (((s64) c * mLengths[i] + 0x800) >> 12);
     }
     func_02019d20();
     mUnk_24 = 0;
@@ -554,16 +554,16 @@ void UnkStruct_02019c88::func_02019d20() {
         s32 d;
         i = p->mUnk_1a;
         b = p->mUnk_14;
-        if (mUnk_58[i] == 0) {
+        if (mLengths[i] == 0) {
             do {
                 if (i == 0) {
                     break;
                 }
                 i = i - 1;
                 b = p->mUnk_10;
-            } while (mUnk_58[i] == 0);
+            } while (mLengths[i] == 0);
         }
-        a = (u16) func_02019ee8(i) >> 4;
+        a = (u16) GetAngleAtIndex(i) >> 4;
         v = &p->mUnk_00->mUnk_5c;
         d = (s32) ((s64) b * data_02080304[a * 2] + 0x800 >> 12);
         v->x = mUnk_28[i].mUnk_04 + d;
@@ -581,5 +581,5 @@ s32 UnkStruct_02019c18::GetAngle() {
 }
 
 s32 UnkStruct_02019c88::GetAngle() {
-    return mUnk_64[0];
+    return mAngles[0];
 }

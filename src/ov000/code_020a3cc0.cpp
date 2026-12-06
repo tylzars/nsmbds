@@ -9,7 +9,7 @@
 #include "code_01ffc968.h"
 
 BOOL(*data_ov000_020c6efc[3])
-(UnkStruct_020a4820 *, UnkStruct_020a4820 *) = {func_01ffdd88, func_01ffdcd8, func_01ffdcd8};
+(UnkStruct_020a4820 *, UnkStruct_020a4820 *) = {TrySetPairOverlap, TrySetPairOverlapWrapped, TrySetPairOverlapWrapped};
 
 UnkStruct_020a4820::UnkStruct_020a4820() {
     func_ov000_020a4808();

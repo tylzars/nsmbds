@@ -180,8 +180,8 @@ BOOL UnkStruct_0216d774::func_ov054_02157fc4() {
         mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
         func_ov000_020a0a70();
         func_ov054_021582b0();
-        if (mUnk_400 >= mUnk_5c.y) {
-            mUnk_5c.y = mUnk_400;
+        if (mHomeY >= mUnk_5c.y) {
+            mUnk_5c.y = mHomeY;
             mUnk_40b = 0;
             mUnk_40c = 0;
             mUnk_3f4.mUnk_04 = 0x1000;
@@ -223,8 +223,8 @@ BOOL UnkStruct_0216d774::func_ov054_02157e38() {
         mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
         func_ov000_020a0a70();
         func_ov054_021582b0();
-        if (mUnk_400 <= mUnk_5c.y) {
-            mUnk_5c.y = mUnk_400;
+        if (mHomeY <= mUnk_5c.y) {
+            mUnk_5c.y = mHomeY;
             mUnk_40b = 0;
             mUnk_40c = 0;
             mUnk_3f4.mUnk_04 = 0x1000;
@@ -264,7 +264,7 @@ s32 UnkStruct_0216d774::TryInitOnCreate() {
     mUnk_41c.func_ov000_020ab7b8(this, &data_ov054_0216d750, 0, 0, &mUnk_48c);
     mUnk_41c.func_ov000_020ab3b4();
     mUnk_3dd = 1;
-    mUnk_400 = mUnk_5c.y;
+    mHomeY = mUnk_5c.y;
     mUnk_4ba = 0;
     mUnk_4be = 0;
     ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();

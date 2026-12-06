@@ -80,7 +80,7 @@ s32 UnkStruct_0218a710::TryInitOnCreate() {
         }
     }
     mUnk_6b4.func_02019fb0(this, mUnk_724, mUnk_728, mUnk_72c, 0, 0, 0, 0, NULL, 1, v6);
-    mUnk_6b4.func_0201a448();
+    mUnk_6b4.AddToList();
     mUnk_730 = 0;
     UnkStruct_020030d8 v7;
     ResetPointsAndLengths();
@@ -88,7 +88,7 @@ s32 UnkStruct_0218a710::TryInitOnCreate() {
     for (v8 = 0; v8 < 3; v8++) {
         v7 = ComputePairDifference(&mUnk_6b4.mUnk_28[v8 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
         SetPointOffset(&v7, v8 + 1);
-        SetSegmentLength(mUnk_6b4.mUnk_58[v8], v8);
+        SetSegmentLength(mUnk_6b4.mLengths[v8], v8);
     }
     mUnk_3b4 = 1;
     return TRUE;
@@ -99,7 +99,7 @@ s32 UnkStruct_0218a710::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_0218a710::Release() {
-    mUnk_6b4.func_0201a3e4();
+    mUnk_6b4.RemoveFromList();
     return TRUE;
 }
 
@@ -124,7 +124,7 @@ BOOL UnkStruct_0218a710::AdvanceNormalState() {
     mUnk_781++;
     mUnk_781 &= 0x1f;
     mUnk_6b4.mUnk_1e = mUnk_73e;
-    mUnk_6b4.func_02019ef4(mUnk_9c.mUnk_08, mUnk_740[(mUnk_781 - 12) & 0x1f], mUnk_740[(mUnk_781 - 24) & 0x1f]);
+    mUnk_6b4.SetAngles(mUnk_9c.mUnk_08, mUnk_740[(mUnk_781 - 12) & 0x1f], mUnk_740[(mUnk_781 - 24) & 0x1f]);
     mUnk_6b4.func_02019e18();
     BOOL v1 = FALSE;
     s32 v2 = mUnk_73e;
@@ -146,7 +146,7 @@ BOOL UnkStruct_0218a710::AdvanceNormalState() {
     for (v4 = 0; v4 < 3; v4++) {
         v3 = ComputePairDifference(&mUnk_6b4.mUnk_28[v4 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
         SetPointOffset(&v3, v4 + 1);
-        SetSegmentLength(mUnk_6b4.mUnk_58[v4], v4);
+        SetSegmentLength(mUnk_6b4.mLengths[v4], v4);
     }
     if (v1) {
         s32 v6 = mUnk_736;
@@ -309,7 +309,7 @@ void UnkStruct_0218a710::func_ov107_02189c28(s32 a) {
     func_020437f4(&mUnk_724, v1, 0x100, 0x8000, 16);
     mUnk_728 = (mUnk_720 - mUnk_724) / 2;
     mUnk_72c = mUnk_720 - mUnk_724 - mUnk_728;
-    mUnk_6b4.func_02019f04(mUnk_724, mUnk_728, mUnk_72c, NULL);
+    mUnk_6b4.WriteLengths(mUnk_724, mUnk_728, mUnk_72c, NULL);
 }
 
 BOOL func_ov107_02189c08() {

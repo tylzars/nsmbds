@@ -67,7 +67,7 @@ public:
     void func_ov020_021312c8(UnkStruct_020a4820 *b);
     void func_ov025_0213f5fc(UnkStruct_020a4820 *b);
     void func_ov090_02181d38(UnkStruct_020a4820 *b);
-    BOOL func_01ffdbb8(UnkStruct_020a4820 *b, s32 c, s32 d);
+    BOOL TrySetPairOverlapAtX(UnkStruct_020a4820 *b, s32 c, s32 d);
 
     /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ u8 pad_08[4];
