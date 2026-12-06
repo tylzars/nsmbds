@@ -148,7 +148,6 @@ extern const s32 data_ov034_02144fb8[];
 extern const s32 data_ov034_02144fc0[];
 extern const Unk0216c014 data_ov034_02144fc8;
 
-
 extern Unk0214539cFn data_ov034_02145320;
 extern Unk0214539cFn data_ov034_02145328;
 extern Unk0214539cFn data_ov034_02145330;

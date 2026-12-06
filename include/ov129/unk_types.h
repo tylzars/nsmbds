@@ -1513,7 +1513,7 @@ extern s32 gActedPlayerCount;
 
 extern s32 gPlayerOrderOffset;
 
-extern s32 data_ov129_021220f8;
+extern s32 gMultiPenaltyTouchCount;
 extern void *data_ov129_0212213c[];
 extern u16 data_ov129_0211a7a0[];
 
