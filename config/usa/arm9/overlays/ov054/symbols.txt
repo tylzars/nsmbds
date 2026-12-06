@@ -694,7 +694,7 @@ _ZTV18UnkStruct_0216d168 kind:data(word[71]) addr:0x0216d160
 @6554 kind:data(any) addr:0x0216d27c local
 data_ov054_0216d284 kind:data(any) addr:0x0216d284 ambiguous
 _ZTV18UnkStruct_0216d298 kind:data(word[69]) addr:0x0216d290
-data_ov054_0216d3a4 kind:data(any) addr:0x0216d3a4
+@3123 kind:data(any) addr:0x0216d3a4 local
 @6554 kind:data(any) addr:0x0216d3ac local
 data_ov054_0216d3b4 kind:data(any) addr:0x0216d3b4 ambiguous
 _ZTV18UnkStruct_0216d3c8 kind:data(word[69]) addr:0x0216d3c0

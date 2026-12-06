@@ -198,6 +198,14 @@ PATH_ADD_FLAGS = {
     "libs/autoload_2/src/code_02080104.cpp": ["-Cpp_exceptions on"],
     "libs/autoload_2/src/code_020801c4.cpp": ["-Cpp_exceptions on"],
 }
+# Sources compiled with a precompiled prefix header: path -> header. The build precompiles the header with the
+# source's own flags into build/<ver>/pch/<header stem>.mch and compiles the source with -prefix on it. Objects the
+# compiler makes while the header is precompiled (an `&C::f` constant in an inline body) are written at the end of
+# each user's data, after its vtables.
+PATH_PREFIX_HEADERS = {
+    "src/ov010/code_020d0be4_ov010.cpp": "include/ov010/code_020d0be4_ov010_pch.h",
+    "src/ov054/code_02155f04_ov054.cpp": "include/ov054/code_02155f04_ov054_pch.h",
+}
 
 
 def path_setting(table: dict, path, default=None):
@@ -240,11 +248,21 @@ def emits_reversed(src) -> bool:
     descending address order."""
     return (path_setting(PATH_COMPILERS, src) or MWCC_VERSION).startswith(REVERSED_EMIT_COMPILERS)
 
-def source_flags(src) -> tuple[str | None, list[str]]:
-    """(compiler version or None for MWCC_VERSION, compiler flags) for one source file, language flag included."""
+def source_flags(src, prefix=True) -> tuple[str | None, list[str]]:
+    """(compiler version or None for MWCC_VERSION, compiler flags) for one source file, language flag included.
+    With prefix (default), a source of PATH_PREFIX_HEADERS also gets `-prefix` on its precompiled header."""
     drop = path_setting(PATH_DROP_FLAGS, src, [])
     flags = [f for f in CC_FLAGS if f not in drop] + path_setting(PATH_ADD_FLAGS, src, [])
+    if prefix and (mch := prefix_mch(src)):
+        # -prefix is looked up from the first include directory (include/)
+        flags += ["-prefix", f"{os.pardir}/{mch}"]
     return path_setting(PATH_COMPILERS, src), flags + [lang_flag(src)]
+
+
+def prefix_mch(src) -> str | None:
+    """The precompiled header (build/<ver>/pch/<stem>.mch, relative to the root) a source is compiled with, or None."""
+    header = PATH_PREFIX_HEADERS.get(str(src))
+    return f"build/{VERSION}/pch/{Path(header).stem}.mch" if header else None
 
 
 def lang_flag(src) -> str:

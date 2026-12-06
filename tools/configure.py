@@ -23,7 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from project import (CC_FLAGS, DECOMP_ME_COMPILER, DSD_INIT_FLAGS, GAME, LD_FLAGS, MWASM_VERSION,  # noqa: E402
-                     MWCC_VERSION, PATH_COMPILERS, REFERENCE_VERSION, VERSION, VERSIONS, source_flags)
+                     MWCC_VERSION, PATH_COMPILERS, PATH_PREFIX_HEADERS, REFERENCE_VERSION, VERSION, VERSIONS,
+                     prefix_mch, source_flags)
 from expand_incbin import select_version  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -152,6 +153,12 @@ w(f"rule mwcc\n  command = {PY} tools/check_protos.py --build $protos $basefile.
   f"{' '.join('-i ' + d for d in include_dirs)} "
   f"-d version_{ver.upper()} -MD -c $in -o $outdir\n"
   f"  depfile = $basefile.d\n  deps = gcc\n  description = MWCC $in\n")
+# A precompiled prefix header (tools/project.py PATH_PREFIX_HEADERS). With -precompile the compiler writes the -MD
+# depfile into the working folder as <header stem>.d; it is moved beside the .mch.
+w(f"rule mwcc_pch\n  command = {WINE} $cc $base_flags $cc_flags "
+  f"{' '.join('-i ' + d for d in include_dirs)} "
+  f"-d version_{ver.upper()} -MD -precompile $out $in && {PY} tools/transform_dep.py $stem.d $out.d && rm $stem.d\n"
+  f"  depfile = $out.d\n  deps = gcc\n  description = MWCC PCH $in\n")
 w(f"rule expand_incbin\n  command = {PY} tools/expand_incbin.py $in $out --version {ver}\n  description = EXPAND $in\n")
 w(f"rule mwasm\n  command = {WINE} {ASM} -proc arm5TE $in -o $out\n  description = MWASM $in\n")
 w(f"rule mwld\n  command = {WINE} {LD} {' '.join(LD_FLAGS)} @$objects $lcf -o $out\n  description = LINK $out\n")
@@ -203,6 +210,7 @@ build([lcf_raw, delinks["arm9_objects_file"], lcf_final], "lcf", dsd_config_file
 # The ROM links the delinked originals until a unit is complete; the compiled objects feed objdiff (report).
 compiled_objects = []
 protos = []
+pch_built = set()
 for src in sources:
     obj = build_dir / src.with_suffix(".o")
     compiled_objects.append(str(obj))
@@ -220,12 +228,20 @@ for src in sources:
         continue
     version, flags = source_flags(src)
     cc = str(MWCC_ROOT / version / "mwccarm.exe") if version else CC
+    mch = prefix_mch(src)
+    if mch and mch not in pch_built:  # one edge per header; its users share the flags it was precompiled with
+        pch_built.add(mch)
+        # the header is precompiled with the source's own flags (without the -prefix)
+        pch_flags = source_flags(src, prefix=False)[1]
+        build(mch, "mwcc_pch", [PATH_PREFIX_HEADERS[str(src)]], implicit=[cc, "tools/transform_dep.py"] + tool_outputs,
+              variables={"cc": cc, "base_flags": " ".join(pch_flags[:-1]), "cc_flags": pch_flags[-1],
+                         "stem": Path(mch).stem})
     # sources are src/ and libs/ files only: each one's object edge also writes its protos file
     protos.append(str((build_dir / "protos" / src).with_suffix(".txt")))
     build(f"{obj} | {protos[-1]}", "mwcc", [str(src)],
           implicit=[cc, "tools/demote_multidef.py", "tools/mark_data.py", "tools/check_protos.py", "tools/transform_dep.py",
                     "tools/elf32.py",
-                    "tools/protos_prefix.h"] + tool_outputs, variables={
+                    "tools/protos_prefix.h"] + ([mch] if mch else []) + tool_outputs, variables={
         "cc": cc,
         "base_flags": " ".join(flags[:-1]),
         "cc_flags": flags[-1],

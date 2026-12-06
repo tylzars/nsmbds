@@ -8,7 +8,6 @@ extern const Unk020a47a0 data_ov054_0216c06c;
 extern Unk0216d168Fn data_ov054_02171750;
 extern Unk0216d168Fn data_ov054_02171758;
 extern Unk0216d298Fn data_ov054_02171760;
-extern Unk02020608Fn1 data_ov054_0216d3a4;
 
 void func_ov054_021553b8(NNSG3dRS *a);
 void func_ov054_02155d78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

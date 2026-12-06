@@ -11,6 +11,8 @@
 #include "ov011/unk_types.h"
 #include "types.h"
 
+struct Unk0210c640A;
+
 extern Unk0200ace4 data_ov011_0212e268;
 extern const s32 data_ov011_0212e2b8[];
 extern const s32 data_ov011_0212e2f8[];
@@ -269,6 +271,7 @@ public:
     void func_ov010_0210c31c();
     BOOL func_ov010_0210c380();
     BOOL func_ov010_0210c504();
+    BOOL func_ov010_0210c640(Unk0210c640A *b);
     BOOL func_ov010_0210cc6c();
     BOOL func_ov010_0210cdac();
     BOOL func_ov010_0210ce70();
