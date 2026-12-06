@@ -35,6 +35,7 @@ src/ov009/code_020d9938.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d49dc.cpp:
+    complete
     .text       start:0x020d49dc end:0x020d52d0
     .init       start:0x020d9db8 end:0x020d9e28
     .rodata     start:0x020d98c8 end:0x020d98d4
@@ -44,6 +45,7 @@ src/ov009/code_020d49dc.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d52d0.cpp:
+    complete
     .text       start:0x020d52d0 end:0x020d598c
     .init       start:0x020d9e28 end:0x020d9f00
     .rodata     start:0x020d98d4 end:0x020d98f0
@@ -53,6 +55,7 @@ src/ov009/code_020d52d0.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d598c.cpp:
+    complete
     .text       start:0x020d598c end:0x020d5d8c
     .init       start:0x020d9f00 end:0x020d9f70
     .ctor       start:0x020da5ec end:0x020da5f0
@@ -61,6 +64,7 @@ src/ov009/code_020d598c.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d5d8c.cpp:
+    complete
     .text       start:0x020d5d8c end:0x020d76e0
     .init       start:0x020d9f70 end:0x020da3b8
     .rodata     start:0x020d98f0 end:0x020d98f4
@@ -70,6 +74,7 @@ src/ov009/code_020d5d8c.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d76e0.cpp:
+    complete
     .text       start:0x020d76e0 end:0x020d7d24
     .init       start:0x020da3b8 end:0x020da4a8
     .ctor       start:0x020da5f4 end:0x020da5f8
@@ -78,6 +83,7 @@ src/ov009/code_020d76e0.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d7d24.cpp:
+    complete
     .text       start:0x020d7d24 end:0x020d8918
     .init       start:0x020da4a8 end:0x020da518
     .rodata     start:0x020d98f4 end:0x020d9928
@@ -87,6 +93,7 @@ src/ov009/code_020d7d24.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d8918.cpp:
+    complete
     .text       start:0x020d8918 end:0x020d8c50
     .init       start:0x020da518 end:0x020da570
     .ctor       start:0x020da5fc end:0x020da600
@@ -102,6 +109,7 @@ src/ov009/code_020d8c50.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020d8fe8.cpp:
+    complete
     .text       start:0x020d8fe8 end:0x020d9620
     .init       start:0x020da570 end:0x020da5e0
     .rodata     start:0x020d9930 end:0x020d9938

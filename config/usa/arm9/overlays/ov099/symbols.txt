@@ -12,8 +12,8 @@ _ZN18UnkStruct_021863847func_v3Ev kind:function(arm,size=0x1c) addr:0x02185c50
 _ZN18UnkStruct_021863848func_v15Ev kind:function(arm,size=0x30) addr:0x02185c6c
 _ZN18UnkStruct_021863847func_v0Ev kind:function(arm,size=0x118) addr:0x02185c9c
 _Z19func_ov099_02185db4v kind:function(arm,size=0x40) addr:0x02185db4
-_ZN18UnkStruct_021864e4D1Ev kind:function(arm,size=0x5c) addr:0x02185df4
-_ZN18UnkStruct_021864e4D0Ev kind:function(arm,size=0x64) addr:0x02185e50
+_ZN18UnkStruct_021864e4D1Ev kind:function(arm,size=0x5c) addr:0x02185df4 weak
+_ZN18UnkStruct_021864e4D0Ev kind:function(arm,size=0x64) addr:0x02185e50 weak
 _Z19func_ov099_02185eb4v kind:function(arm,size=0x8) addr:0x02185eb4
 _ZN18UnkStruct_021864e412AdvanceStateEv kind:function(arm,size=0x74) addr:0x02185ebc
 _ZN18UnkStruct_021864e48SetStateEi kind:function(arm,size=0x2c) addr:0x02185f30
@@ -31,8 +31,8 @@ _ZN18UnkStruct_021864e48func_v12Ev kind:function(arm,size=0x4) addr:0x0218611c
 _ZN18UnkStruct_021864e47func_v3Ev kind:function(arm,size=0x8) addr:0x02186120
 _ZN18UnkStruct_021864e47func_v0Ev kind:function(arm,size=0x124) addr:0x02186128
 _Z19func_ov099_0218624cv kind:function(arm,size=0x2c) addr:0x0218624c
-__sinit_ov099_02186278 kind:function(arm,size=0xe0) addr:0x02186278
-.p__sinit_ov099_02186278 kind:data(word) addr:0x02186358
+__sinit_code_02185df4_ov099.cpp kind:function(arm,size=0xe0) addr:0x02186278 local
+.p__sinit_code_02185df4_ov099.cpp kind:data(word) addr:0x02186358 local
 @6175 kind:data(any) addr:0x02186360 local
 @6177 kind:data(any) addr:0x02186368 local
 data_ov099_02186370 kind:data(any) addr:0x02186370 ambiguous

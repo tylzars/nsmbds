@@ -337,9 +337,11 @@ src/main/code_02021108.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02021514.cpp:
+    complete
     .text       start:0x02021514 end:0x02021808
-    .autobss_3  start:0x0208b4c4 end:0x0208b4e8
     .init       start:0x02025f14 end:0x02025f18
+    .ctor       start:0x020391a4 end:0x020391a8
+    .autobss_3  start:0x0208b4c4 end:0x0208b4e8
 
 // provisional: file name and boundaries
 src/main/code_02021808.cpp:

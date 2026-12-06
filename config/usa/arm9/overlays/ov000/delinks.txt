@@ -60,6 +60,7 @@ src/ov000/code_020a489c.cpp:
 
 // provisional: file name and boundaries
 src/ov000/code_020ab18c.cpp:
+    complete
     .text       start:0x020ab18c end:0x020ac7bc
     .init       start:0x020c341c end:0x020c356c
     .ctor       start:0x020c4e94 end:0x020c4e98
@@ -76,6 +77,7 @@ src/ov000/code_020ac7bc.cpp:
 
 // provisional: file name and boundaries
 src/ov000/code_020ba98c.cpp:
+    complete
     .text       start:0x020ba98c end:0x020bd6b4
     .init       start:0x020c4608 end:0x020c4d64
     .ctor       start:0x020c4e9c end:0x020c4ea0

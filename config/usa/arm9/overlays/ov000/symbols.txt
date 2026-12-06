@@ -571,8 +571,8 @@ _ZN18UnkStruct_020b240819func_ov000_020ba7ecEi kind:function(arm,size=0xb0) addr
 _ZN18UnkStruct_020b240819func_ov000_020ba89cEi kind:function(arm,size=0xa8) addr:0x020ba89c
 __arraydtor$8205 kind:function(arm,size=0x24) addr:0x020ba944
 __arraydtor$10489 kind:function(arm,size=0x24) addr:0x020ba968
-_ZN18UnkStruct_020ba98cD1Ev kind:function(arm,size=0x4c) addr:0x020ba98c
-_ZN18UnkStruct_020ba98cD0Ev kind:function(arm,size=0x54) addr:0x020ba9d8
+_ZN18UnkStruct_020ba98cD1Ev kind:function(arm,size=0x4c) addr:0x020ba98c weak
+_ZN18UnkStruct_020ba98cD0Ev kind:function(arm,size=0x54) addr:0x020ba9d8 weak
 _Z19func_ov000_020baa2cj kind:function(arm,size=0x30) addr:0x020baa2c
 _ZN18UnkStruct_020ba98c7func_v6Ev kind:function(arm,size=0x28c) addr:0x020baa5c
 _ZN18UnkStruct_020b240819func_ov000_020bace8Ei kind:function(arm,size=0x11c) addr:0x020bace8
@@ -773,17 +773,17 @@ __sinit_ov000_020c2fd8 kind:function(arm,size=0x4) addr:0x020c2fd8
 __sinit_ov000_020c2fdc kind:function(arm,size=0x168) addr:0x020c2fdc
 __sinit_ov000_020c3144 kind:function(arm,size=0x50) addr:0x020c3144
 __sinit_ov000_020c3194 kind:function(arm,size=0x288) addr:0x020c3194
-__sinit_ov000_020c341c kind:function(arm,size=0x150) addr:0x020c341c
+__sinit_code_020ab18c.cpp kind:function(arm,size=0x150) addr:0x020c341c local
 __sinit_ov000_020c356c kind:function(arm,size=0x109c) addr:0x020c356c
-__sinit_code_020c4608.cpp kind:function(arm,size=0x75c) addr:0x020c4608
+__sinit_code_020ba98c.cpp kind:function(arm,size=0x75c) addr:0x020c4608 local
 __sinit_ov000_020c4d64 kind:function(arm,size=0x120) addr:0x020c4d64
 .p__sinit_ov000_020c2fd8 kind:data(word) addr:0x020c4e84
 .p__sinit_ov000_020c2fdc kind:data(word) addr:0x020c4e88
 .p__sinit_ov000_020c3144 kind:data(word) addr:0x020c4e8c
 .p__sinit_ov000_020c3194 kind:data(word) addr:0x020c4e90
-.p__sinit_ov000_020c341c kind:data(word) addr:0x020c4e94
+.p__sinit_code_020ab18c.cpp kind:data(word) addr:0x020c4e94 local
 .p__sinit_ov000_020c356c kind:data(word) addr:0x020c4e98
-.p__sinit_ov000_020c4608 kind:data(word) addr:0x020c4e9c
+.p__sinit_code_020ba98c.cpp kind:data(word) addr:0x020c4e9c local
 .p__sinit_ov000_020c4d64 kind:data(word) addr:0x020c4ea0
 data_ov000_020c4ec0 kind:data(any) addr:0x020c4ec0
 data_ov000_020c4ec4 kind:data(any) addr:0x020c4ec4

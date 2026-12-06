@@ -15,9 +15,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
-
 sys.path.insert(0, str(Path(__file__).parent))
+from elf32 import STT_FUNC, Elf  # noqa: E402
 from check_calls import ROOT, load_symbols, module_bytes, module_of  # noqa: E402
 from probe_compilers import thumb_branch_target  # noqa: E402
 from project import VERSION, module_paths  # noqa: E402  (tools/project.py)
@@ -119,50 +118,49 @@ def main():
             continue
         base, blob = module_bytes(module)
         local = tables[module]
-        with open(obj, "rb") as fh:
-            elf = ELFFile(fh)
-            syms = list(elf.get_section_by_name(".symtab").iter_symbols())
-            funcs = [s for s in syms if s["st_info"]["type"] == "STT_FUNC" and isinstance(s["st_shndx"], int)
-                     and s["st_size"] and s.name in local]
-            ours = {f.name: [] for f in funcs}  # (offset, address | 1, or the name when no symbols.txt has it)
-            for sec in elf.iter_sections():
-                if not sec.name.startswith(".rel"):
+        elf = Elf(obj.read_bytes())
+        syms = elf.symbol_list(elf.section(".symtab"))
+        funcs = [s for s in syms if s.type == STT_FUNC and s.defined()
+                 and s.size and s.name in local]
+        ours = {f.name: [] for f in funcs}  # (offset, address | 1, or the name when no symbols.txt has it)
+        for sec in elf.sections:
+            if not sec.name.startswith(".rel"):
+                continue
+            for r_offset, r_sym, r_type, _ in elf.relocations(sec):
+                if r_type not in (1, 10, 28, 29):  # ARM branches, Thumb bl/blx (10)
                     continue
-                for r in sec.iter_relocations():
-                    if r["r_info_type"] not in (1, 10, 28, 29):  # ARM branches, Thumb bl/blx (10)
-                        continue
-                    fn = next((f for f in funcs if f["st_shndx"] == sec["sh_info"]
-                               and f["st_value"] <= r["r_offset"] < f["st_value"] + f["st_size"]), None)
-                    if fn is None:
-                        continue
-                    target = syms[r["r_info_sym"]].name
-                    target = ALIASES.get(target, target)   # another spelling linked through lcf_edits.txt
-                    addr = local.get(target, tables["main"].get(target))
-                    if addr is None:
-                        addr = next((t[target] for t in tables.values() if target in t), None)
-                    ours[fn.name].append((r["r_offset"], target if addr is None else addr | 1))
-            for f in funcs:
-                if f.name.startswith("_ZThn"):  # this-adjusting thunks: the original tail-branches
+                fn = next((f for f in funcs if f.shndx == sec.info
+                           and f.value <= r_offset < f.value + f.size), None)
+                if fn is None:
                     continue
-                # scan the original over the ORIGINAL function's size, not ours
-                size, thumb = sizes.get(f.name, (f["st_size"], False))
-                theirs = original_callees(blob, base, local[f.name], size, thumb)
-                # literal-pool words can decode as branches: keep only targets that are known function starts
-                theirs = [a for a in theirs if a in names_at]
-                mine = [a for _, a in sorted(ours[f.name], key=lambda x: x[0])]
-                if mine != theirs:
-                    name = lambda a: a + "(unknown)" if isinstance(a, str) else names_at.get(a, hex(a))
-                    if Counter(mine) != Counter(theirs):
-                        extra = Counter(mine) - Counter(theirs)
-                        missing = Counter(theirs) - Counter(mine)
-                        fmt = lambda c: ", ".join(f"{name(a)}x{n}" for a, n in c.items())
-                        print(f"{obj.relative_to(ROOT)}: {f.name}: calls {fmt(extra) or '-'}; the original calls "
-                              f"{fmt(missing) or '-'}")
-                    else:
-                        fmt = lambda c: ", ".join(name(a) for a in c)
-                        print(f"{obj.relative_to(ROOT)}: {f.name}: calls in order {fmt(mine)}; the original calls in "
-                              f"order {fmt(theirs)}")
-                    problems += 1
+                target = syms[r_sym].name
+                target = ALIASES.get(target, target)   # another spelling linked through lcf_edits.txt
+                addr = local.get(target, tables["main"].get(target))
+                if addr is None:
+                    addr = next((t[target] for t in tables.values() if target in t), None)
+                ours[fn.name].append((r_offset, target if addr is None else addr | 1))
+        for f in funcs:
+            if f.name.startswith("_ZThn"):  # this-adjusting thunks: the original tail-branches
+                continue
+            # scan the original over the ORIGINAL function's size, not ours
+            size, thumb = sizes.get(f.name, (f.size, False))
+            theirs = original_callees(blob, base, local[f.name], size, thumb)
+            # literal-pool words can decode as branches: keep only targets that are known function starts
+            theirs = [a for a in theirs if a in names_at]
+            mine = [a for _, a in sorted(ours[f.name], key=lambda x: x[0])]
+            if mine != theirs:
+                name = lambda a: a + "(unknown)" if isinstance(a, str) else names_at.get(a, hex(a))
+                if Counter(mine) != Counter(theirs):
+                    extra = Counter(mine) - Counter(theirs)
+                    missing = Counter(theirs) - Counter(mine)
+                    fmt = lambda c: ", ".join(f"{name(a)}x{n}" for a, n in c.items())
+                    print(f"{obj.relative_to(ROOT)}: {f.name}: calls {fmt(extra) or '-'}; the original calls "
+                          f"{fmt(missing) or '-'}")
+                else:
+                    fmt = lambda c: ", ".join(name(a) for a in c)
+                    print(f"{obj.relative_to(ROOT)}: {f.name}: calls in order {fmt(mine)}; the original calls in "
+                          f"order {fmt(theirs)}")
+                problems += 1
     print(f"{problems} function(s) with different callees")
 
 

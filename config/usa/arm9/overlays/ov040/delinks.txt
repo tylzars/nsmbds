@@ -7,6 +7,7 @@
 
 // provisional: file name and boundaries
 src/ov040/code_02141e80_ov040.cpp:
+    complete
     .text       start:0x02141e80 end:0x02143b94
     .init       start:0x02146544 end:0x02146654
     .rodata     start:0x0214646c end:0x021464a4
@@ -23,6 +24,7 @@ src/ov040/code_02143b94_ov040.cpp:
 
 // provisional: file name and boundaries
 src/ov040/code_02144e80_ov040.cpp:
+    complete
     .text       start:0x02144e80 end:0x02146364
     .init       start:0x02146654 end:0x021466bc
     .rodata     start:0x021464b0 end:0x02146544

@@ -15,7 +15,8 @@ import shlex
 import sys
 from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
+sys.path.insert(0, str(Path(__file__).parent))
+from elf32 import SHN_UNDEF, Elf  # noqa: E402
 
 STB_WEAK = 2
 STB_MW_MULTIDEF = 13
@@ -29,14 +30,13 @@ for arg in sys.argv[1:]:
 
 for path in map(Path, paths):
     data = bytearray(path.read_bytes())
-    with open(path, "rb") as fh:
-        elf = ELFFile(fh)
-        symtab = elf.get_section_by_name(".symtab")
-        if symtab is None:
-            continue
-        base, size = symtab["sh_offset"], symtab["sh_entsize"]
-        for i, sym in enumerate(symtab.iter_symbols()):
-            if sym["st_info"]["bind"] == "STB_WEAK" and sym["st_shndx"] != "SHN_UNDEF":
-                p = base + i * size + 12  # st_info
-                data[p] = (STB_MW_MULTIDEF << 4) | (data[p] & 0xF)
+    elf = Elf(data)
+    symtab = elf.section(".symtab")
+    if symtab is None:
+        continue
+    base, size = symtab.offset, symtab.entsize
+    for i, _, _, info, shndx in elf.symbols(symtab):
+        if info >> 4 == STB_WEAK and shndx != SHN_UNDEF:
+            p = base + i * size + 12  # st_info
+            data[p] = (STB_MW_MULTIDEF << 4) | (data[p] & 0xF)
     path.write_bytes(data)

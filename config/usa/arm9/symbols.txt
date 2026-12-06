@@ -1389,7 +1389,7 @@ __sinit_02025c70 kind:function(arm,size=0x34) addr:0x02025c70
 __sinit_02025ca4 kind:function(arm,size=0x1d8) addr:0x02025ca4
 __sinit_02025e7c kind:function(arm,size=0x50) addr:0x02025e7c
 __sinit_code_02021108.cpp kind:function(arm,size=0x48) addr:0x02025ecc
-__sinit_code_02021514.cpp kind:function(arm,size=0x4) addr:0x02025f14
+__sinit_code_02021514.cpp kind:function(arm,size=0x4) addr:0x02025f14 local
 __sinit_code_02023f04.cpp kind:function(arm,size=0x38) addr:0x02025f18
 __sinit_code_020249dc.cpp kind:function(arm,size=0xc4) addr:0x02025f50
 __sinit_code_02043380.cpp kind:function(arm,size=0x5c) addr:0x02026014
@@ -1448,7 +1448,7 @@ data_02037450 kind:data(any) addr:0x02037450
 .p__sinit_02025ca4 kind:data(word) addr:0x02039198
 .p__sinit_02025e7c kind:data(word) addr:0x0203919c
 .p__sinit_02025ecc kind:data(word) addr:0x020391a0
-.p__sinit_02025f14 kind:data(word) addr:0x020391a4
+.p__sinit_code_02021514.cpp kind:data(word) addr:0x020391a4 local
 .p__sinit_02025f18 kind:data(word) addr:0x020391a8
 .p__sinit_02025f50 kind:data(word) addr:0x020391ac
 .p__sinit_02026014 kind:data(word) addr:0x020391b0

@@ -27,6 +27,7 @@ src/ov090/code_0217ef8c_ov090.cpp:
 
 // provisional: file name and boundaries
 src/ov090/code_0217fbc8_ov090.cpp:
+    complete
     .text       start:0x0217fbc8 end:0x021804c0
     .init       start:0x02184c08 end:0x02184c58
     .rodata     start:0x02184bd0 end:0x02184bdc

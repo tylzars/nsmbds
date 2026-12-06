@@ -7,6 +7,7 @@
 
 // provisional: file name and boundaries
 src/ov012/code_0212f900_ov012.cpp:
+    complete
     .text       start:0x0212f900 end:0x0213093c
     .init       start:0x02131fa8 end:0x02132038
     .rodata     start:0x02131ea0 end:0x02131f2c
@@ -16,6 +17,7 @@ src/ov012/code_0212f900_ov012.cpp:
 
 // provisional: file name and boundaries
 src/ov012/code_0213093c_ov012.cpp:
+    complete
     .text       start:0x0213093c end:0x02130f24
     .init       start:0x02132038 end:0x0213205c
     .rodata     start:0x02131f2c end:0x02131f98

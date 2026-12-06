@@ -268,8 +268,8 @@ _ZN12CrossWatcher8func_v12Ev kind:function(arm,size=0x4) addr:0x020d7fdc
 _ZN12CrossWatcher7func_v3Ev kind:function(arm,size=0x8) addr:0x020d7fe0
 _ZN12CrossWatcher7func_v0Ev kind:function(arm,size=0xb4) addr:0x020d7fe8
 _Z18CreateCrossWatcherv kind:function(arm,size=0x30) addr:0x020d809c
-_ZN24UnkStruct_ov010_02125228D1Ev kind:function(arm,size=0x84) addr:0x020d80cc
-_ZN24UnkStruct_ov010_02125228D0Ev kind:function(arm,size=0x8c) addr:0x020d8150
+_ZN24UnkStruct_ov010_02125228D1Ev kind:function(arm,size=0x84) addr:0x020d80cc weak
+_ZN24UnkStruct_ov010_02125228D0Ev kind:function(arm,size=0x8c) addr:0x020d8150 weak
 _ZN24UnkStruct_ov010_0212522819func_ov010_020d81dcEih kind:function(arm,size=0x60) addr:0x020d81dc
 _ZN18UnkStruct_0201325c19func_ov010_020d823cEPv kind:function(arm,size=0x8) addr:0x020d823c
 _ZN24UnkStruct_ov010_021252288func_v31Ev kind:function(arm,size=0x4) addr:0x020d8244
@@ -300,8 +300,8 @@ _Z19func_ov010_020d9cf0P24UnkStruct_ov010_02125228P18UnkStruct_020986e0 kind:fun
 _ZN24UnkStruct_ov010_0212522827AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x020d9d84
 _ZN24UnkStruct_ov010_0212522814SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x020d9dcc
 _Z19func_ov010_020d9e58v kind:function(arm,size=0x64) addr:0x020d9e58
-_ZN16RotatingPlatformD1Ev kind:function(arm,size=0x90) addr:0x020d9ebc
-_ZN16RotatingPlatformD0Ev kind:function(arm,size=0x98) addr:0x020d9f4c
+_ZN16RotatingPlatformD1Ev kind:function(arm,size=0x90) addr:0x020d9ebc weak
+_ZN16RotatingPlatformD0Ev kind:function(arm,size=0x98) addr:0x020d9f4c weak
 _ZN16RotatingPlatform7func_v3Ev kind:function(arm,size=0x1c) addr:0x020d9fe4
 _ZN16RotatingPlatform8func_v20Ev kind:function(arm,size=0xe4) addr:0x020da000
 _ZN16RotatingPlatform7func_v0Ev kind:function(arm,size=0x21c) addr:0x020da0e4
@@ -322,10 +322,10 @@ _Z23RecordSlotAndStartTimerP16RotatingPlatformP18UnkStruct_020986e0 kind:functio
 _Z19func_ov010_020daa04v kind:function(arm,size=0x74) addr:0x020daa04
 _Z19func_ov010_020daa78v kind:function(arm,size=0x74) addr:0x020daa78
 _Z22CreateRotatingPlatformv kind:function(arm,size=0x68) addr:0x020daaec
-_ZN18UnkStruct_021255a0D1Ev kind:function(arm,size=0x9c) addr:0x020dab54
-_ZN18UnkStruct_021255a0D0Ev kind:function(arm,size=0xa4) addr:0x020dabf0
-_ZN18UnkStruct_02125484D1Ev kind:function(arm,size=0x9c) addr:0x020dac94
-_ZN18UnkStruct_02125484D0Ev kind:function(arm,size=0xa4) addr:0x020dad30
+_ZN18UnkStruct_021255a0D1Ev kind:function(arm,size=0x9c) addr:0x020dab54 weak
+_ZN18UnkStruct_021255a0D0Ev kind:function(arm,size=0xa4) addr:0x020dabf0 weak
+_ZN18UnkStruct_02125484D1Ev kind:function(arm,size=0x9c) addr:0x020dac94 weak
+_ZN18UnkStruct_02125484D0Ev kind:function(arm,size=0xa4) addr:0x020dad30 weak
 _ZN18UnkStruct_021256bcD0Ev kind:function(arm,size=0x64) addr:0x020dadd4
 _ZN18UnkStruct_021256bcD1Ev kind:function(arm,size=0x5c) addr:0x020dae38
 _ZN18UnkStruct_021256bc7func_v0Ev kind:function(arm,size=0x38) addr:0x020dae94
@@ -1847,12 +1847,12 @@ data_ov010_02123014 kind:data(any) addr:0x02123014
 data_ov010_02123114 kind:data(any) addr:0x02123114
 data_ov010_02123214 kind:data(any) addr:0x02123214
 data_ov010_02123314 kind:data(any) addr:0x02123314
-__sinit_ov010_02123414 kind:function(arm,size=0x4) addr:0x02123414
+__sinit_code_020cd5c8_ov010.cpp kind:function(arm,size=0x4) addr:0x02123414 local
 __sinit_ov010_02123418 kind:function(arm,size=0x80) addr:0x02123418
 __sinit_ov010_02123498 kind:function(arm,size=0x90) addr:0x02123498
 __sinit_ov010_02123528 kind:function(arm,size=0x170) addr:0x02123528
-__sinit_ov010_02123698 kind:function(arm,size=0x150) addr:0x02123698
-__sinit_ov010_021237e8 kind:function(arm,size=0x24) addr:0x021237e8
+__sinit_code_020d80cc_ov010.cpp kind:function(arm,size=0x150) addr:0x02123698 local
+__sinit_code_020d9ebc_ov010.cpp kind:function(arm,size=0x24) addr:0x021237e8 local
 __sinit_ov010_0212380c kind:function(arm,size=0x58) addr:0x0212380c
 __sinit_ov010_02123864 kind:function(arm,size=0xb4) addr:0x02123864
 __sinit_ov010_02123918 kind:function(arm,size=0xfc) addr:0x02123918
@@ -1861,14 +1861,14 @@ __sinit_ov010_02123a18 kind:function(arm,size=0x24) addr:0x02123a18
 __sinit_ov010_02123a3c kind:function(arm,size=0x48) addr:0x02123a3c
 __sinit_ov010_02123a84 kind:function(arm,size=0x44) addr:0x02123a84
 __sinit_ov010_02123ac8 kind:function(arm,size=0x4) addr:0x02123ac8
-__sinit_ov010_02123acc kind:function(arm,size=0x4) addr:0x02123acc
+__sinit_code_020f9a44.cpp kind:function(arm,size=0x4) addr:0x02123acc local
 __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
-.p__sinit_ov010_02123414 kind:data(word) addr:0x02123bbc
+.p__sinit_code_020cd5c8_ov010.cpp kind:data(word) addr:0x02123bbc local
 .p__sinit_ov010_02123418 kind:data(word) addr:0x02123bc0
 .p__sinit_ov010_02123498 kind:data(word) addr:0x02123bc4
 .p__sinit_ov010_02123528 kind:data(word) addr:0x02123bc8
-.p__sinit_ov010_02123698 kind:data(word) addr:0x02123bcc
-.p__sinit_ov010_021237e8 kind:data(word) addr:0x02123bd0
+.p__sinit_code_020d80cc_ov010.cpp kind:data(word) addr:0x02123bcc local
+.p__sinit_code_020d9ebc_ov010.cpp kind:data(word) addr:0x02123bd0 local
 .p__sinit_ov010_0212380c kind:data(word) addr:0x02123bd4
 .p__sinit_ov010_02123864 kind:data(word) addr:0x02123bd8
 .p__sinit_ov010_02123918 kind:data(word) addr:0x02123bdc
@@ -1877,7 +1877,7 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 .p__sinit_ov010_02123a3c kind:data(word) addr:0x02123be8
 .p__sinit_ov010_02123a84 kind:data(word) addr:0x02123bec
 .p__sinit_ov010_02123ac8 kind:data(word) addr:0x02123bf0
-.p__sinit_ov010_02123acc kind:data(word) addr:0x02123bf4
+.p__sinit_code_020f9a44.cpp kind:data(word) addr:0x02123bf4 local
 .p__sinit_ov010_02123ad0 kind:data(word) addr:0x02123bf8
 @2848 kind:data(word[2]) addr:0x02123c00 local
 @6285 kind:data(any) addr:0x02123c08 local
@@ -1885,12 +1885,12 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 @6274 kind:data(any) addr:0x02123c18 local
 @6254 kind:data(any) addr:0x02123c20 local
 @6319 kind:data(word[2]) addr:0x02123c28 local
-data_ov010_02123c30 kind:data(any) addr:0x02123c30
-data_ov010_02123c38 kind:data(any) addr:0x02123c38
-data_ov010_02123c40 kind:data(any) addr:0x02123c40
-data_ov010_02123c48 kind:data(any) addr:0x02123c48
-data_ov010_02123c50 kind:data(any) addr:0x02123c50
-data_ov010_02123c58 kind:data(word[2]) addr:0x02123c58
+@2895 kind:data(any) addr:0x02123c30 local
+@2887 kind:data(any) addr:0x02123c38 local
+@2857 kind:data(any) addr:0x02123c40 local
+@2802 kind:data(any) addr:0x02123c48 local
+@2799 kind:data(any) addr:0x02123c50 local
+@2901 kind:data(word[2]) addr:0x02123c58 local
 @6148 kind:data(any) addr:0x02123c60 local
 @6146 kind:data(any) addr:0x02123c68 local
 @6144 kind:data(any) addr:0x02123c70 local
@@ -2010,8 +2010,8 @@ data_ov010_0212533c kind:data(any) addr:0x0212533c
 data_ov010_02125348 kind:data(any) addr:0x02125348
 data_ov010_02125354 kind:data(any) addr:0x02125354
 _ZTV16RotatingPlatform kind:data(any) addr:0x02125360
-_ZTV18UnkStruct_02125484 kind:data(any) addr:0x0212547c
-_ZTV18UnkStruct_021255a0 kind:data(any) addr:0x02125598
+_ZTV18UnkStruct_02125484 kind:data(any) addr:0x0212547c weak
+_ZTV18UnkStruct_021255a0 kind:data(word[71]) addr:0x02125598 weak
 _ZTV18UnkStruct_021256bc kind:data(word[69]) addr:0x021256b4
 _ZTV18UnkStruct_021257d0 kind:data(any) addr:0x021257c8
 @5643 kind:data(any) addr:0x021258dc local
@@ -2735,7 +2735,7 @@ data_ov010_02129194 kind:data(any) addr:0x02129194
 @5747 kind:data(any) addr:0x021291b4 local
 data_ov010_021291bc kind:data(any) addr:0x021291bc
 _ZTV18UnkStruct_021291d0 kind:data(any) addr:0x021291c8
-gPointValues kind:bss addr:0x02129220
+gPointValues kind:bss(size=0x100) addr:0x02129220
 data_ov010_02129320 kind:bss addr:0x02129320
 data_ov010_02129324 kind:bss addr:0x02129324
 gCamStateEnterFuncs kind:bss addr:0x02129328

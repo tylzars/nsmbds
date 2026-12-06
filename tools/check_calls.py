@@ -20,9 +20,8 @@ import struct
 import sys
 from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
-
 sys.path.insert(0, str(Path(__file__).parent))
+from elf32 import STT_FUNC, STT_SECTION, Elf  # noqa: E402
 from probe_compilers import module_bytes, thumb_branch_target  # noqa: E402
 from project import VERSION, module_paths, modules  # noqa: E402  (tools/project.py)
 
@@ -43,12 +42,22 @@ def load_symbols() -> dict[str, dict[str, int]]:
     return tables
 
 
+_DELINKS = {}
+
+
+def _delinks(module: str) -> str:
+    """The text of MODULE's delinks.txt ('' when it has none), read once."""
+    if module not in _DELINKS:
+        path = module_paths(module)[0] / "delinks.txt"
+        _DELINKS[module] = path.read_text() if path.is_file() else ""
+    return _DELINKS[module]
+
+
 def module_of(obj: Path) -> str | None:
     for ext in (".cpp", ".c"):
         rel = obj.relative_to(ROOT / f"build/{VERSION}").with_suffix(ext).as_posix()
         for module in modules():
-            path = module_paths(module)[0] / "delinks.txt"
-            if path.is_file() and f"{rel}:" in path.read_text():
+            if f"{rel}:" in _delinks(module):
                 return module
     return None
 
@@ -56,9 +65,8 @@ def module_of(obj: Path) -> str | None:
 def unit_range(obj: Path, module: str):
     """(start, end) of the .text range of the delinks entry that produces obj, or None."""
     rel = obj.relative_to(ROOT / f"build/{VERSION}").with_suffix("").as_posix()
-    path = module_paths(module)[0] / "delinks.txt"
     cur = None
-    for line in path.read_text().splitlines() if path.is_file() else ():
+    for line in _delinks(module).splitlines():
         if line and not line[0].isspace() and line.rstrip().endswith(":"):
             cur = line.rstrip()[:-1].rsplit(".", 1)[0]
         elif cur == rel and (m := re.match(r"\s+\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", line)):
@@ -81,24 +89,24 @@ def matched_functions() -> set[str]:
 
 def check_pointer(obj, r, funcs, syms, code, local, tables, base, blob) -> int:
     """1 if the original's pool word at this relocation isn't the address of the symbol the object points to."""
-    fn = next((s for s in funcs if s["st_value"] <= r["r_offset"] < s["st_value"] + s["st_size"]), None)
-    target = syms[r["r_info_sym"]]
-    if fn is None or not target.name or target["st_info"]["type"] == "STT_SECTION" or target.name[0] in "@$":
+    off, sym, _, r_addend = r
+    fn = next((s for s in funcs if s.value <= off < s.value + s.size), None)
+    target = syms[sym]
+    if fn is None or not target.name or target.type == STT_SECTION or target.name[0] in "@$":
         return 0  # file-local data: no address before linking
     want = local.get(target.name, tables["main"].get(target.name))
     if want is None:
         return 0
-    off = r["r_offset"]
-    site = local[fn.name] + off - fn["st_value"]
+    site = local[fn.name] + off - fn.value
     if not base <= site <= base + len(blob) - 4:
         return 0
     # mwcc writes RELA (the addend is in the entry); a REL object keeps it in the word itself
-    addend = r["r_addend"] if r.is_RELA() else struct.unpack_from("<I", code, off)[0]
+    addend = r_addend if r_addend is not None else struct.unpack_from("<I", code, off)[0]
     actual = struct.unpack_from("<I", blob, site - base)[0]
     if (actual | 1) == ((want + addend) | 1):  # a Thumb function pointer carries the Thumb bit
         return 0
     names = [n for t in tables.values() for n, a in t.items() if a == actual & ~1]
-    print(f"{obj.relative_to(ROOT)}: {fn.name}+{off - fn['st_value']:#x} points to {target.name} "
+    print(f"{obj.relative_to(ROOT)}: {fn.name}+{off - fn.value:#x} points to {target.name} "
           f"({want + addend:#010x}); the original points to {actual:#010x} {names[:1]}")
     return 1
 
@@ -118,54 +126,54 @@ def main():
         base, blob = module_bytes(module)
         local = tables[module]
         rng = unit_range(obj, module)
-        with open(obj, "rb") as fh:
-            elf = ELFFile(fh)
-            syms = list(elf.get_section_by_name(".symtab").iter_symbols())
-            for sec in elf.iter_sections():
-                if not sec.name.startswith(".rel"):
+        elf = Elf(obj.read_bytes())
+        syms = elf.symbol_list(elf.section(".symtab"))
+        for sec in elf.sections:
+            if not sec.name.startswith(".rel"):
+                continue
+            # a function this object emits but another unit owns (a C++ virtual destructor copy, an inline
+            # out-of-line copy) is checked in its own unit: only functions inside this unit's range count
+            funcs = [s for s in syms if s.type == STT_FUNC and s.shndx == sec.info
+                     and s.size and s.name in local and s.name in matched
+                     and (rng is None or rng[0] <= local[s.name] < rng[1])]
+            code = elf.section_data(elf.sections[sec.info])
+            for r in elf.relocations(sec):
+                r_offset, r_sym, r_type, _ = r
+                if r_type == 2:  # R_ARM_ABS32: a pointer word in a literal pool
+                    problems += check_pointer(obj, r, funcs, syms, code, local, tables, base, blob)
                     continue
-                # a function this object emits but another unit owns (a C++ virtual destructor copy, an inline
-                # out-of-line copy) is checked in its own unit: only functions inside this unit's range count
-                funcs = [s for s in syms if s["st_info"]["type"] == "STT_FUNC" and s["st_shndx"] == sec["sh_info"]
-                         and s["st_size"] and s.name in local and s.name in matched
-                         and (rng is None or rng[0] <= local[s.name] < rng[1])]
-                code = elf.get_section(sec["sh_info"]).data()
-                for r in sec.iter_relocations():
-                    if r["r_info_type"] == 2:  # R_ARM_ABS32: a pointer word in a literal pool
-                        problems += check_pointer(obj, r, funcs, syms, code, local, tables, base, blob)
+                if r_type not in (1, 10, 28, 29):  # ARM branches, Thumb bl/blx (10)
+                    continue
+                fn = next((s for s in funcs if s.value <= r_offset < s.value + s.size), None)
+                if fn is None:
+                    continue
+                target = syms[r_sym].name
+                want = local.get(target, tables["main"].get(target))
+                if want is None:
+                    continue
+                site = local[fn.name] + r_offset - fn.value
+                if not base <= site < base + len(blob):
+                    continue
+                if r_type == 10:
+                    hi, lo = struct.unpack_from("<HH", blob, site - base)
+                    if hi & 0xF800 != 0xF000 or lo & 0xE800 != 0xE800:  # not a bl/blx pair in the original
                         continue
-                    if r["r_info_type"] not in (1, 10, 28, 29):  # ARM branches, Thumb bl/blx (10)
+                    actual = thumb_branch_target(blob, site - base, site)
+                else:
+                    word = struct.unpack_from("<I", blob, site - base)[0]
+                    if word & 0x0E000000 != 0x0A000000:  # not a branch in the original
                         continue
-                    fn = next((s for s in funcs if s["st_value"] <= r["r_offset"] < s["st_value"] + s["st_size"]), None)
-                    if fn is None:
-                        continue
-                    target = syms[r["r_info_sym"]].name
-                    want = local.get(target, tables["main"].get(target))
-                    if want is None:
-                        continue
-                    site = local[fn.name] + r["r_offset"] - fn["st_value"]
-                    if not base <= site < base + len(blob):
-                        continue
-                    if r["r_info_type"] == 10:
-                        hi, lo = struct.unpack_from("<HH", blob, site - base)
-                        if hi & 0xF800 != 0xF000 or lo & 0xE800 != 0xE800:  # not a bl/blx pair in the original
-                            continue
-                        actual = thumb_branch_target(blob, site - base, site)
-                    else:
-                        word = struct.unpack_from("<I", blob, site - base)[0]
-                        if word & 0x0E000000 != 0x0A000000:  # not a branch in the original
-                            continue
-                        disp = word & 0xFFFFFF
-                        if disp & 0x800000:
-                            disp -= 1 << 24
-                        actual = site + 8 + disp * 4
-                        if word >> 28 == 0xF:  # BLX: bit 24 adds a halfword
-                            actual += (word >> 24 & 1) * 2
-                    if (actual | 1) != (want | 1):  # ignore the Thumb bit
-                        names = [n for t in tables.values() for n, a in t.items() if a == actual]
-                        print(f"{obj.relative_to(ROOT)}: {fn.name}+{r['r_offset'] - fn['st_value']:#x} calls {target} "
-                              f"({want:#010x}); the original calls {actual:#010x} {names[:1]}")
-                        problems += 1
+                    disp = word & 0xFFFFFF
+                    if disp & 0x800000:
+                        disp -= 1 << 24
+                    actual = site + 8 + disp * 4
+                    if word >> 28 == 0xF:  # BLX: bit 24 adds a halfword
+                        actual += (word >> 24 & 1) * 2
+                if (actual | 1) != (want | 1):  # ignore the Thumb bit
+                    names = [n for t in tables.values() for n, a in t.items() if a == actual]
+                    print(f"{obj.relative_to(ROOT)}: {fn.name}+{r_offset - fn.value:#x} calls {target} "
+                          f"({want:#010x}); the original calls {actual:#010x} {names[:1]}")
+                    problems += 1
     print(f"{problems} call(s) or pointer(s) differ")
     sys.exit(1 if problems else 0)
 

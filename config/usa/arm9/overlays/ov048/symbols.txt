@@ -30,8 +30,8 @@ _ZN18UnkStruct_0214893414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) ad
 _ZN18UnkStruct_021489348func_v15Ev kind:function(arm,size=0x38) addr:0x02147bc4
 _Z19func_ov048_02147bfcv kind:function(arm,size=0x24) addr:0x02147bfc
 _Z19func_ov048_02147c20v kind:function(arm,size=0x48) addr:0x02147c20
-_ZN18UnkStruct_02148a5cD1Ev kind:function(arm,size=0x78) addr:0x02147c68
-_ZN18UnkStruct_02148a5cD0Ev kind:function(arm,size=0x80) addr:0x02147ce0
+_ZN18UnkStruct_02148a5cD1Ev kind:function(arm,size=0x78) addr:0x02147c68 weak
+_ZN18UnkStruct_02148a5cD0Ev kind:function(arm,size=0x80) addr:0x02147ce0 weak
 _ZN18UnkStruct_02148a5c7func_v9Ev kind:function(arm,size=0x168) addr:0x02147d60
 _ZN18UnkStruct_02148a5c8func_v20Ev kind:function(arm,size=0x48) addr:0x02147ec8
 _ZN18UnkStruct_02148a5c7func_v0Ev kind:function(arm,size=0xc0) addr:0x02147f10
@@ -53,8 +53,8 @@ data_ov048_02148700 kind:data(any) addr:0x02148700
 data_ov048_02148704 kind:data(any) addr:0x02148704
 data_ov048_02148720 kind:data(any) addr:0x02148720
 data_ov048_02148740 kind:data(any) addr:0x02148740
-__sinit_ov048_021487a4 kind:function(arm,size=0x24) addr:0x021487a4
-.p__sinit_ov048_021487a4 kind:data(word) addr:0x021487c8
+__sinit_code_02147c68_ov048.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
+.p__sinit_code_02147c68_ov048.cpp kind:data(word) addr:0x021487c8 local
 @4432 kind:data(any) addr:0x021487e0 local
 data_ov048_021487e8 kind:data(any) addr:0x021487e8
 @4421 kind:data(any) addr:0x02148908 local

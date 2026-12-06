@@ -63,7 +63,7 @@ _ZN18UnkStruct_020bb3b48func_v29Ev kind:function(arm,size=0x4) addr:0x020bb318
 _ZN18UnkStruct_020bb3b4D2Ev kind:function(arm,size=0x30) addr:0x020bb31c
 _ZN18UnkStruct_020bb3b4D0Ev kind:function(arm,size=0x38) addr:0x020bb34c
 _ZN18UnkStruct_020bb3b4D1Ev kind:function(arm,size=0x30) addr:0x020bb384
-_ZN18UnkStruct_020bb3b4C1Ev kind:function(arm,size=0x11c) addr:0x020bb3b4
+_ZN18UnkStruct_020bb3b4C2Ev kind:function(arm,size=0x11c) addr:0x020bb3b4
 _ZN18UnkStruct_020bb4d0D1Ev kind:function(arm,size=0x34) addr:0x020bb4d0
 _ZN18UnkStruct_020bb4d0D0Ev kind:function(arm,size=0x3c) addr:0x020bb504
 _ZN18UnkStruct_020bb4d08func_v33Ev kind:function(arm,size=0x68) addr:0x020bb540
@@ -534,8 +534,8 @@ _ZN18UnkStruct_020d0eac7func_v0Ev kind:function(arm,size=0x1b0) addr:0x020d4688
 _ZN18UnkStruct_020d0eac17LoadMainAndSubBg3Ev kind:function(arm,size=0x17c) addr:0x020d4838
 _Z19func_ov128_020d49b4v kind:function(arm,size=0x64) addr:0x020d49b4
 _ZN18UnkStruct_020d0f3cC1Ev kind:function(arm,size=0x3c) addr:0x020d4a18
-_ZN18UnkStruct_020d4a54D1Ev kind:function(arm,size=0xa0) addr:0x020d4a54
-_ZN18UnkStruct_020d4a54D0Ev kind:function(arm,size=0xa8) addr:0x020d4af4
+_ZN18UnkStruct_020d4a54D1Ev kind:function(arm,size=0xa0) addr:0x020d4a54 weak
+_ZN18UnkStruct_020d4a54D0Ev kind:function(arm,size=0xa8) addr:0x020d4af4 weak
 _ZN18UnkStruct_020d4b9cD1Ev kind:function(arm,size=0x18) addr:0x020d4b9c
 _ZN18UnkStruct_020d4b9c9DrawPopupEv kind:function(arm,size=0x58) addr:0x020d4bb4
 _ZN18UnkStruct_020d4b9c11UpdatePopupEv kind:function(arm,size=0x6c) addr:0x020d4c0c
@@ -624,8 +624,8 @@ _ZN18UnkStruct_020d5a107func_v9Ev kind:function(arm,size=0x50) addr:0x020d8f3c
 _ZN18UnkStruct_020d5a107func_v6Ev kind:function(arm,size=0x48) addr:0x020d8f8c
 _ZN18UnkStruct_020d5a107func_v0Ev kind:function(arm,size=0x3a8) addr:0x020d8fd4
 _Z19func_ov128_020d937cv kind:function(arm,size=0x30) addr:0x020d937c
-_ZN18UnkStruct_020db350D1Ev kind:function(arm,size=0x50) addr:0x020d93ac
-_ZN18UnkStruct_020db350D0Ev kind:function(arm,size=0x58) addr:0x020d93fc
+_ZN18UnkStruct_020db350D1Ev kind:function(arm,size=0x50) addr:0x020d93ac weak
+_ZN18UnkStruct_020db350D0Ev kind:function(arm,size=0x58) addr:0x020d93fc weak
 _ZN18UnkStruct_020db35016DrawTallyIfShownEv kind:function(arm,size=0x34) addr:0x020d9454
 _ZN18UnkStruct_020db35015DrawTouchPromptEv kind:function(arm,size=0x30) addr:0x020d9488
 _ZN18UnkStruct_020db35023AdvanceTouchPromptBlinkEv kind:function(arm,size=0x5c) addr:0x020d94b8
@@ -701,8 +701,8 @@ _ZN18UnkStruct_020db3bc8func_v19Ei kind:function(arm,size=0x9c) addr:0x020dc928
 _ZN18UnkStruct_020db3bc7func_v0Ev kind:function(arm,size=0x130) addr:0x020dc9c4
 _Z19func_ov128_020dcaf4v kind:function(arm,size=0xa0) addr:0x020dcaf4
 _ZN5PieceC1Ev kind:function(arm,size=0x30) addr:0x020dcb94
-_ZN18UnkStruct_020e1544D1Ev kind:function(arm,size=0x20) addr:0x020dcbc4
-_ZN18UnkStruct_020e1544D0Ev kind:function(arm,size=0x28) addr:0x020dcbe4
+_ZN18UnkStruct_020e1544D1Ev kind:function(arm,size=0x20) addr:0x020dcbc4 weak
+_ZN18UnkStruct_020e1544D0Ev kind:function(arm,size=0x28) addr:0x020dcbe4 weak
 _ZN18UnkStruct_020e154411DrawRockersEv kind:function(arm,size=0x88) addr:0x020dcc0c
 _ZN18UnkStruct_020e154414AdvanceRockersEv kind:function(arm,size=0xb4) addr:0x020dcc94
 _ZN18UnkStruct_020e154410AddRockersEv kind:function(arm,size=0x78) addr:0x020dcd48
@@ -777,8 +777,8 @@ _ZN18UnkStruct_020e15447func_v9Ev kind:function(arm,size=0x5c) addr:0x020e0f2c
 _ZN18UnkStruct_020e15447func_v6Ev kind:function(arm,size=0x180) addr:0x020e0f88
 _ZN18UnkStruct_020e15447func_v0Ev kind:function(arm,size=0x43c) addr:0x020e1108
 _Z19func_ov128_020e1544v kind:function(arm,size=0x30) addr:0x020e1544
-_ZN18UnkStruct_020e6064D1Ev kind:function(arm,size=0x20) addr:0x020e1574
-_ZN18UnkStruct_020e6064D0Ev kind:function(arm,size=0x28) addr:0x020e1594
+_ZN18UnkStruct_020e6064D1Ev kind:function(arm,size=0x20) addr:0x020e1574 weak
+_ZN18UnkStruct_020e6064D0Ev kind:function(arm,size=0x28) addr:0x020e1594 weak
 _ZN18UnkStruct_020e154411DrawRunnersEv kind:function(arm,size=0x6c) addr:0x020e15bc
 _ZN18UnkStruct_020e154417SetRunnersEndPoseEv kind:function(arm,size=0x44) addr:0x020e1628
 _ZN18UnkStruct_020e154419StartRunIfShotBelowEi kind:function(arm,size=0x150) addr:0x020e166c
@@ -923,8 +923,8 @@ _ZN18UnkStruct_020e60947func_v9Ev kind:function(arm,size=0x48) addr:0x020e8bb8
 _ZN18UnkStruct_020e60947func_v6Ev kind:function(arm,size=0x54) addr:0x020e8c00
 _ZN18UnkStruct_020e60947func_v0Ev kind:function(arm,size=0x43c) addr:0x020e8c54
 _Z19func_ov128_020e9090v kind:function(arm,size=0x30) addr:0x020e9090
-_ZN18UnkStruct_020e90c0D1Ev kind:function(arm,size=0x20) addr:0x020e90c0
-_ZN18UnkStruct_020e90c0D0Ev kind:function(arm,size=0x28) addr:0x020e90e0
+_ZN18UnkStruct_020e90c0D1Ev kind:function(arm,size=0x20) addr:0x020e90c0 weak
+_ZN18UnkStruct_020e90c0D0Ev kind:function(arm,size=0x28) addr:0x020e90e0 weak
 _ZN18UnkStruct_020e90c018EnterDasherEndPoseEv kind:function(arm,size=0x64) addr:0x020e9108
 _ZN18UnkStruct_020e90c017RequestDasherStopEv kind:function(arm,size=0x18) addr:0x020e916c
 _ZN18UnkStruct_020e90c010DrawDasherEv kind:function(arm,size=0x74) addr:0x020e9184
@@ -1303,15 +1303,15 @@ gSideVelocityLimits kind:data(any) addr:0x020fb814
 gFixedAngleSpeeds kind:data(any) addr:0x020fb824
 gSideStartVelocitiesY kind:data(any) addr:0x020fb834
 gSideVelocityChanges kind:data(word[4]) addr:0x020fb844
-gEndRowLengths kind:data(any) addr:0x020fb854
-data_ov128_020fb864 kind:data(any) addr:0x020fb864
-data_ov128_020fb874 kind:data(any) addr:0x020fb874
-gSlideRowLengths kind:data(any) addr:0x020fb884
-data_ov128_020fb894 kind:data(any) addr:0x020fb894
-gRevealCounts kind:data(any) addr:0x020fb8a4
-gCardCounts kind:data(any) addr:0x020fb8b4
-gRowCounts kind:data(any) addr:0x020fb8c4
-data_ov128_020fb8d4 kind:data(word[4]) addr:0x020fb8d4
+gEndRowLengths kind:data(any) addr:0x020fb854 local
+data_ov128_020fb864 kind:data(any) addr:0x020fb864 local
+data_ov128_020fb874 kind:data(any) addr:0x020fb874 local
+gSlideRowLengths kind:data(any) addr:0x020fb884 local
+data_ov128_020fb894 kind:data(any) addr:0x020fb894 local
+gRevealCounts kind:data(any) addr:0x020fb8a4 local
+gCardCounts kind:data(any) addr:0x020fb8b4 local
+gRowCounts kind:data(any) addr:0x020fb8c4 local
+data_ov128_020fb8d4 kind:data(word[4]) addr:0x020fb8d4 local
 gMoverRightLimitImages kind:data(any) addr:0x020fb8e4
 gMoverLeftLimitImages kind:data(any) addr:0x020fb8e8
 gMoverRightImages kind:data(any) addr:0x020fb8ec
@@ -1359,7 +1359,7 @@ data_ov128_020fba64 kind:data(any) addr:0x020fba64
 data_ov128_020fba74 kind:data(any) addr:0x020fba74
 gRunnerStandImageShownFrames kind:data(any) addr:0x020fba84
 gRunnerLeftLimitsX kind:data(any) addr:0x020fba94
-gRunnerRightLimitsX kind:data(any) addr:0x020fbaac
+gRunnerRightLimitsX kind:data(word[6]) addr:0x020fbaac
 gLargeStepOffsets kind:data(any) addr:0x020fbac4
 gSmallStepOffsets kind:data(any) addr:0x020fbad8
 gDasherFirstRunStates kind:data(any) addr:0x020fbaec
@@ -1377,16 +1377,16 @@ gDrifterFastNextStep kind:data(any) addr:0x020fbc18
 gDrifterSlowNextStep kind:data(any) addr:0x020fbc1c
 gDrifterNextState kind:data(any) addr:0x020fbc20
 gTileEntries kind:data(word[66]) addr:0x020fbc28
-gFollowerTargetYSingle kind:data(any) addr:0x020fbd30
+gFollowerTargetYSingle kind:data(any) addr:0x020fbd30 local
 gObstacleOrbitStartDirections kind:data(any) addr:0x020fbd34
-gFollowerTargetXSingle kind:data(any) addr:0x020fbd38
+gFollowerTargetXSingle kind:data(any) addr:0x020fbd38 local
 gLayerMapOffsets kind:data(any) addr:0x020fbd3c
-gFollowerTargetXPair kind:data(any) addr:0x020fbd44
+gFollowerTargetXPair kind:data(any) addr:0x020fbd44 local
 gObstacleOrbitStartAngles kind:data(any) addr:0x020fbd4c
-gFollowerTargetYPair kind:data(any) addr:0x020fbd54
-gFollowerTargetXTriple kind:data(any) addr:0x020fbd5c
+gFollowerTargetYPair kind:data(any) addr:0x020fbd54 local
+gFollowerTargetXTriple kind:data(any) addr:0x020fbd5c local
 gDecorPosX kind:data(any) addr:0x020fbd68
-gFollowerTargetYTriple kind:data(any) addr:0x020fbd74
+gFollowerTargetYTriple kind:data(any) addr:0x020fbd74 local
 gObstacleOrbitStartOffsetX kind:data(any) addr:0x020fbd80
 gObstacleOrbitStartOffsetY kind:data(any) addr:0x020fbd90
 __sinit_ov128_020fbda0 kind:function(arm,size=0x4) addr:0x020fbda0
@@ -1398,14 +1398,14 @@ __sinit_ov128_020fc484 kind:function(arm,size=0x98) addr:0x020fc484
 __sinit_ov128_020fc51c kind:function(arm,size=0x280) addr:0x020fc51c
 __sinit_ov128_020fc79c kind:function(arm,size=0xa0) addr:0x020fc79c
 __sinit_ov128_020fc83c kind:function(arm,size=0x260) addr:0x020fc83c
-__sinit_ov128_020fca9c kind:function(arm,size=0x3b8) addr:0x020fca9c
+__sinit_code_020d93ac_ov128.cpp kind:function(arm,size=0x3b8) addr:0x020fca9c local
 __sinit_ov128_020fce54 kind:function(arm,size=0xb8) addr:0x020fce54
-__sinit_ov128_020fcf0c kind:function(arm,size=0x294) addr:0x020fcf0c
-__sinit_ov128_020fd1a0 kind:function(arm,size=0x2d0) addr:0x020fd1a0
+__sinit_code_020dcbc4_ov128.cpp kind:function(arm,size=0x294) addr:0x020fcf0c local
+__sinit_code_020e1574_ov128.cpp kind:function(arm,size=0x2d0) addr:0x020fd1a0 local
 __sinit_ov128_020fd470 kind:function(arm,size=0x314) addr:0x020fd470
-__sinit_ov128_020fd784 kind:function(arm,size=0x2c0) addr:0x020fd784
+__sinit_code_020e90c0_ov128.cpp kind:function(arm,size=0x2c0) addr:0x020fd784 local
 __sinit_ov128_020fda44 kind:function(arm,size=0x188) addr:0x020fda44
-__sinit_ov128_020fdbcc kind:function(arm,size=0x1cc) addr:0x020fdbcc
+__sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
 .p__sinit_ov128_020fbda0 kind:data(word) addr:0x020fdd98
 .p__sinit_ov128_020fbda4 kind:data(word) addr:0x020fdd9c
 .p__sinit_ov128_020fbdf4 kind:data(word) addr:0x020fdda0
@@ -1415,14 +1415,14 @@ __sinit_ov128_020fdbcc kind:function(arm,size=0x1cc) addr:0x020fdbcc
 .p__sinit_ov128_020fc51c kind:data(word) addr:0x020fddb0
 .p__sinit_ov128_020fc79c kind:data(word) addr:0x020fddb4
 .p__sinit_ov128_020fc83c kind:data(word) addr:0x020fddb8
-.p__sinit_ov128_020fca9c kind:data(word) addr:0x020fddbc
+.p__sinit_code_020d93ac_ov128.cpp kind:data(word) addr:0x020fddbc local
 .p__sinit_ov128_020fce54 kind:data(word) addr:0x020fddc0
-.p__sinit_ov128_020fcf0c kind:data(word) addr:0x020fddc4
-.p__sinit_ov128_020fd1a0 kind:data(word) addr:0x020fddc8
+.p__sinit_code_020dcbc4_ov128.cpp kind:data(word) addr:0x020fddc4 local
+.p__sinit_code_020e1574_ov128.cpp kind:data(word) addr:0x020fddc8 local
 .p__sinit_ov128_020fd470 kind:data(word) addr:0x020fddcc
-.p__sinit_ov128_020fd784 kind:data(word) addr:0x020fddd0
+.p__sinit_code_020e90c0_ov128.cpp kind:data(word) addr:0x020fddd0 local
 .p__sinit_ov128_020fda44 kind:data(word) addr:0x020fddd4
-.p__sinit_ov128_020fdbcc kind:data(word) addr:0x020fddd8
+.p__sinit_code_020f7968_ov128.cpp kind:data(word) addr:0x020fddd8 local
 _ZTV18UnkStruct_020bb3b4 kind:data(word[40]) addr:0x020fdde0
 _ZTV18UnkStruct_020bb4d0 kind:data(any) addr:0x020fde80
 data_ov128_020fdfc0 kind:data(any) addr:0x020fdfc0
@@ -1761,7 +1761,7 @@ gCardSlotsTwelve kind:data(any) addr:0x020ff7a0
 gCardSlotsSixteen kind:data(any) addr:0x020ff7d0
 gCardSlotsTwenty kind:data(any) addr:0x020ff810
 gCardImageIndices kind:data(any) addr:0x020ff860
-_ZTV18UnkStruct_020db350 kind:data(any) addr:0x020ff8d0
+_ZTV18UnkStruct_020db350 kind:data(word[40]) addr:0x020ff8d0
 data_ov128_020ff970 kind:data(any) addr:0x020ff970
 data_ov128_020ff974 kind:data(any) addr:0x020ff974
 gActivePieceCountFixed kind:data(any) addr:0x020ff978
@@ -2019,7 +2019,7 @@ gFollowerTargetYByCount kind:data(any) addr:0x02100bf0
 data_ov128_02100c00 kind:data(any) addr:0x02100c00
 gPlayerSequenceImages kind:data(any) addr:0x02100c14
 gPlayerSequenceFrameCounts kind:data(any) addr:0x02100c34
-_ZTV18UnkStruct_020f7968 kind:data(any) addr:0x02100c54
+_ZTV18UnkStruct_020f7968 kind:data(word[40]) addr:0x02100c54
 data_ov128_02100cf4 kind:data(any) addr:0x02100cf4
 data_ov128_02100cfc kind:data(any) addr:0x02100cfc
 data_ov128_02100d04 kind:data(any) addr:0x02100d04
@@ -2363,7 +2363,7 @@ gPairResultStepAdvanceFuncs kind:bss addr:0x02105fb4
 gPairStateAdvanceFuncs kind:bss addr:0x02105fd4
 gPairCardStateAdvanceFuncs kind:bss addr:0x02105ffc
 gPairDealStepAdvanceFuncs kind:bss addr:0x02106034
-data_ov128_02106084 kind:bss addr:0x02106084
+data_ov128_02106084 kind:bss(size=0x5c) addr:0x02106084
 gPairRemoveTimer kind:bss(size=0x2) addr:0x021060e0
 gLastVisiblePiece kind:bss addr:0x021060e4
 gKindCount kind:bss addr:0x021060e8
@@ -2377,10 +2377,10 @@ gMoverStateAdvanceFuncs kind:bss addr:0x0210614c
 gScrollStateAdvanceFuncs kind:bss addr:0x0210616c
 gShotStateAdvanceFuncs kind:bss addr:0x0210618c
 gFlyerStateAdvanceFuncs kind:bss addr:0x021061b4
-gFallerStateAdvanceFuncs kind:bss addr:0x021061dc
+gFallerStateAdvanceFuncs kind:bss(size=0x38) addr:0x021061dc
 gRunnerStateAdvanceFuncs kind:bss addr:0x02106214
 gThrownShotStateAdvanceFuncs kind:bss addr:0x0210623c
-gCatcherStateAdvanceFuncs kind:bss addr:0x0210627c
+gCatcherStateAdvanceFuncs kind:bss(size=0x78) addr:0x0210627c
 data_ov128_021062f4 kind:bss addr:0x021062f4
 gGridOffsetStepAdvanceFuncs kind:bss addr:0x02106304
 gCellEntries kind:bss addr:0x0210631c
@@ -2411,7 +2411,7 @@ gPenaltyTouchCount kind:bss addr:0x02106590
 gFollowerStateAdvanceFuncs kind:bss addr:0x02106594
 gObstacleStateAdvanceFuncs kind:bss addr:0x021065ac
 gClimbStateAdvanceFuncs kind:bss addr:0x021065cc
-gPlayerStateAdvanceFuncs kind:bss addr:0x021065ec
+gPlayerStateAdvanceFuncs kind:bss(size=0x30) addr:0x021065ec
 _ZTV18UnkStruct_020bbd50 kind:data(any) addr:0x020fdf20
 _ZTV3Die kind:data(any) addr:0x020feebc
 _ZTV10NoTouchDie kind:data(any) addr:0x020feed0
@@ -2419,8 +2419,8 @@ _ZTV18UnkStruct_020cbb68 kind:data(any) addr:0x020fef78
 _ZTV18UnkStruct_020d4a54 kind:data(word[40]) addr:0x020ff3bc
 _ZTV18UnkStruct_020d5a10 kind:data(any) addr:0x020ff5bc
 _ZTV5Piece kind:data(any) addr:0x020ff990
-_ZTV18UnkStruct_020e1544 kind:data(any) addr:0x020ffc14
-_ZTV18UnkStruct_020e6064 kind:data(any) addr:0x020ffe04
+_ZTV18UnkStruct_020e1544 kind:data(word[40]) addr:0x020ffc14
+_ZTV18UnkStruct_020e6064 kind:data(word[40]) addr:0x020ffe04
 _ZTV18UnkStruct_020e6094 kind:data(any) addr:0x02100470
 _ZTV18UnkStruct_020e90c0 kind:data(any) addr:0x02100624
 _ZTV18UnkStruct_020ee494 kind:data(any) addr:0x02100710

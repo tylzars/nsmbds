@@ -16,6 +16,7 @@ src/ov042/code_02146c60_ov042.cpp:
 
 // provisional: file name and boundaries
 src/ov042/code_02147514_ov042.cpp:
+    complete
     .text       start:0x02147514 end:0x0214929c
     .init       start:0x02151b80 end:0x02151bd0
     .rodata     start:0x0215182c end:0x02151874
@@ -25,6 +26,7 @@ src/ov042/code_02147514_ov042.cpp:
 
 // provisional: file name and boundaries
 src/ov042/code_0214929c_ov042.cpp:
+    complete
     .text       start:0x0214929c end:0x0214ab14
     .init       start:0x02151bd0 end:0x02151bf4
     .rodata     start:0x02151874 end:0x02151958
