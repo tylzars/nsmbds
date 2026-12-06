@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 class UnkStruct_02039208;
 
 BOOL AddSlotProjectile(s8 kind, UnkStruct_02039208 *pos, u8 direction);
@@ -22,8 +22,8 @@ extern const s32 gScatterPartOffsets[8];
 extern const s32 gFirstPartVelocityYRows[4][4];
 extern const s32 *gThrottledPartTables[4];
 extern u8 data_ov011_0212ed10[];
-extern Unk0200bed4A *data_ov011_0212ed70[];
-extern Unk0200bed4A *data_ov011_0212ee5c[];
-extern Unk0200bed4A *data_ov011_0212ea58[];
-extern Unk0200bed4A *data_ov011_0212f23c[];
-extern Unk0200bed4A *(*data_ov054_0216fa18[][2])[3];
+extern OamSourceEntry *data_ov011_0212ed70[];
+extern OamSourceEntry *data_ov011_0212ee5c[];
+extern OamSourceEntry *data_ov011_0212ea58[];
+extern OamSourceEntry *data_ov011_0212f23c[];
+extern OamSourceEntry *(*data_ov054_0216fa18[][2])[3];

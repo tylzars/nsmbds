@@ -1166,8 +1166,8 @@ public:
 
     /* 04 */ Supply *mNext;
     /* 08 */ Unk02108954Fn mHandlerFunc;
-    /* 10 */ UnkStruct_02125ae8 mSequence;
-    /* 48 */ UnkStruct_02125ae8 mHintSequence;
+    /* 10 */ FrameSequence mSequence;
+    /* 48 */ FrameSequence mHintSequence;
     /* 80 */ ScreenPoint mScreenPoint;
     /* 84 */ UnkStruct_02039208 mPos;
     /* 94 */ UnkStruct_020391e8 mScale;
@@ -1260,8 +1260,8 @@ public:
     /* 008 */ Unk0210beb4Fn mHandlerFunc;
     /* 010 */ UnkStruct_0212509cB mBodyModel;
     /* 0dc */ UnkStruct_0212509cB mHeadModel;
-    /* 1a8 */ UnkStruct_02125ae8 mRunMarkerSequence;
-    /* 1e0 */ UnkStruct_02125ae8 mAimMarkerSequence;
+    /* 1a8 */ FrameSequence mRunMarkerSequence;
+    /* 1e0 */ FrameSequence mAimMarkerSequence;
     /* 218 */ u8 pad_218[0x30];
     /* 248 */ s32 mPlayingSoundId;
     /* 24c */ s32 mPlayerIndex;

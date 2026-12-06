@@ -267,7 +267,7 @@ void UnkStruct_02017768::func_0201795c() {
 }
 
 void UnkStruct_02017768::func_020178c8() {
-    Unk0200bed4A *p = &mUnk_10[4];
+    OamSourceEntry *p = &mUnk_10[4];
     if (!AddSubOamEntriesWithScale(&mUnk_10[0], mUnk_98 + 0x10, mUnk_9c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0)) {
         return;
     }
@@ -275,7 +275,7 @@ void UnkStruct_02017768::func_020178c8() {
 }
 
 void UnkStruct_02017768::func_0201784c() {
-    Unk0200bed4A *p = &mUnk_10[5];
+    OamSourceEntry *p = &mUnk_10[5];
     if (!AddMainOamEntriesWithScale(&mUnk_10[0], mUnk_98, mUnk_9c, 0, 0, 0, NULL, 0, NULL, 0)) {
         return;
     }
@@ -296,8 +296,8 @@ void UnkStruct_02017768::func_020177c0() {
 const Unk020877a0 data_02026684 = {0x0, 0x0, 0x0, 0xffff};
 
 void UnkStruct_02017768::func_02017768() {
-    Unk0200bed4A *v1 = &mUnk_90;
-    Unk0200bed4A *p = mUnk_10;
+    OamSourceEntry *v1 = &mUnk_90;
+    OamSourceEntry *p = mUnk_10;
 
     if (p >= v1) {
         return;

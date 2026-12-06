@@ -54,7 +54,7 @@ const s32 data_ov130_02137bf0 = 360;
 const Vec3 data_ov130_02137bf4 = {0x1000, 0x1000, 0x1000};
 const Vec3 data_ov130_02137c00 = {0x1000, 0x1000, 0x1000};
 
-void UnkStruct_02125ae8::func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, u8 e) {
+void FrameSequence::func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, u8 e) {
     mUnk_04 = a->mUnk_00;
     mUnk_18 = a->mUnk_04;
     func_ov130_02125750();
@@ -71,7 +71,7 @@ void UnkStruct_02125ae8::func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, 
     mUnk_28 = 0;
 }
 
-void UnkStruct_02125ae8::func_ov130_021259e8() {
+void FrameSequence::func_ov130_021259e8() {
     if (mUnk_31 == 0) {
         return;
     }
@@ -95,7 +95,7 @@ void UnkStruct_02125ae8::func_ov130_021259e8() {
     func_ov130_02125750();
 }
 
-void UnkStruct_02125ae8::func_ov130_021257a8(s32 a, s32 b) {
+void FrameSequence::func_ov130_021257a8(s32 a, s32 b) {
     if (mUnk_32 == 0) {
         return;
     }
@@ -125,7 +125,7 @@ void UnkStruct_02125ae8::func_ov130_021257a8(s32 a, s32 b) {
     }
 }
 
-BOOL UnkStruct_02125ae8::func_ov130_02125760(s32 a) {
+BOOL FrameSequence::func_ov130_02125760(s32 a) {
     if (a >= mUnk_18) {
         return 0;
     }
@@ -136,7 +136,7 @@ BOOL UnkStruct_02125ae8::func_ov130_02125760(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02125ae8::func_ov130_02125750() {
+BOOL FrameSequence::func_ov130_02125750() {
     return func_ov130_02125760(0);
 }
 

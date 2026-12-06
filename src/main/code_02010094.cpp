@@ -38,7 +38,7 @@ extern "C" u16 data_0203ad6c[62] = L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd
                                    L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
                                    L"\xd7";
 extern "C" u16 data_0203ade8[66] = L"Grab and steal as many Big Stars as you\ncan from your bro to win!";
-extern "C" Unk0200bed4A data_0203abb0 = {0x40000000, 0xffff0000};
+extern "C" OamSourceEntry data_0203abb0 = {0x40000000, 0xffff0000};
 
 u8 data_02088838;
 u8 data_02088818;

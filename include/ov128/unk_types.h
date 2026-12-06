@@ -19,7 +19,7 @@ struct NNSG3dResFileHeader;
 
 extern void *data_ov128_02100dec[];
 
-extern Unk0200bed4A *data_ov128_02103088[];
+extern OamSourceEntry *data_ov128_02103088[];
 
 class UnkStruct_020bb3b4;
 extern UnkStruct_020bb3b4 *gLiveObject;
@@ -160,20 +160,20 @@ typedef struct Unk020fb410 {
     /* 00 */ s32 mUnk_00[14];
 } Unk020fb410;
 extern const Unk020fb410 gFigureShownFrameLimits;
-extern Unk0200bed4A *data_ov128_02104348[];
+extern OamSourceEntry *data_ov128_02104348[];
 extern void *data_ov127_020b2eb8[];
 extern void *data_ov127_020b2e48[];
 extern void *data_ov127_020b3748[];
 extern void *data_ov127_020b3654[];
-extern Unk0200bed4A *data_ov128_02101360[];
-extern Unk0200bed4A *data_ov128_02101564;
+extern OamSourceEntry *data_ov128_02101360[];
+extern OamSourceEntry *data_ov128_02101564;
 extern const s32 gZoneActorX[];
 extern const s32 gZoneActorY[];
 extern const s32 gEntranceActorX[];
 extern const s32 gEntranceActorY[];
 extern const s32 gCycleActorY[];
 extern void *data_ov127_020b3f74;
-extern Unk0200bed4A *data_ov128_021042d0[];
+extern OamSourceEntry *data_ov128_021042d0[];
 
 typedef struct Unk020fb3dc {
     /* 00 */ s32 mUnk_00[13];
@@ -197,9 +197,9 @@ s32 func_ov130_02123200(s32 a);
 void func_ov130_021232a8(s32 a);
 s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h);
 
-extern Unk0200bed4A *data_ov128_02100e44[];
+extern OamSourceEntry *data_ov128_02100e44[];
 
-extern Unk0200bed4A data_ov128_02101214[];
+extern OamSourceEntry data_ov128_02101214[];
 
 extern s32 gScaleCycleRemaining;
 
@@ -213,7 +213,7 @@ void DrawEntryOnScreenWithNullMatrix(void *a, s32 b, s32 c, s32 d, s32 e);
 void DrawMatrixEntryOnScreen(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void SetScreenGap(s32 a);
 void DrawMatrixEntryOnUpperAsIs(void *a, s32 b, s32 c, void *d);
-void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *a, s32 b, s32 c, void *d);
+void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *a, s32 b, s32 c, void *d);
 void RequestNextScene(void);
 struct Unk020247c8;
 void func_ov130_021232bc(s32 a);
@@ -749,9 +749,9 @@ extern s32 gSideSwapBlocked;
 
 extern const u16 gDrawingBgColors[];
 
-extern Unk0200bed4A *data_ov128_02101544;
+extern OamSourceEntry *data_ov128_02101544;
 
-extern Unk0200bed4A *data_ov128_0210152c[];
+extern OamSourceEntry *data_ov128_0210152c[];
 
 extern void *data_ov127_020b38d0;
 
@@ -781,8 +781,8 @@ extern u16 gPieceImageIndices[];
 extern s32 gPiecesPerKind;
 extern s32 gKindCount;
 extern void *gPieceImages[];
-extern Unk0200bed4A *data_ov128_021012c4;
-extern Unk0200bed4A *data_ov128_02104358;
+extern OamSourceEntry *data_ov128_021012c4;
+extern OamSourceEntry *data_ov128_02104358;
 extern const s32 gRockerX[];
 
 extern s32 gPiecesRemaining;
@@ -1218,7 +1218,7 @@ void ShowIndicator();
 void HideIndicator();
 void ResetCharactersAndSpeeds(s32 a, s32 b);
 void ClearScoreAndStartFloaters(void *a, s32 b);
-extern Unk0200bed4A *data_ov128_02101508;
+extern OamSourceEntry *data_ov128_02101508;
 
 extern Unk020ce2dcGFn gGameStateAdvanceFuncs[];
 extern Unk020ce2dcFn gBinStateAdvanceFuncs[];

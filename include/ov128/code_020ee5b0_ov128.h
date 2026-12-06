@@ -18,7 +18,7 @@ typedef struct Unk020fbc28 {
     /* 06 */ u16 mBottomRight;
 } Unk020fbc28;
 extern const Unk020fbc28 gTileEntries[];
-extern Unk0200bed4A *data_ov128_02104178[];
+extern OamSourceEntry *data_ov128_02104178[];
 
 void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
 

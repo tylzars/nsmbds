@@ -796,7 +796,7 @@ void UnkStruct_02159680::func_ov052_02159680(UnkStruct_0215954c *a) {
     func_ov052_02159a68(5, a);
 }
 
-Unk0200bed4A *data_ov052_0215c634[2] = {data_ov052_0215c120, data_ov052_0215c128};
+OamSourceEntry *data_ov052_0215c634[2] = {data_ov052_0215c120, data_ov052_0215c128};
 
 static inline Unk02159fd4FnB func_ov052_0215a73c_inline();
 static inline Unk02159b68Fn func_ov052_02159cb8_inline();

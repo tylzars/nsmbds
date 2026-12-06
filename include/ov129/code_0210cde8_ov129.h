@@ -115,8 +115,8 @@ public:
     /* 1490 */ s32 mEndTimer;
     /* 1494 */ s32 mAtTargetFrames;
     /* 1498 */ s32 mNextFallerIndex;
-    /* 149c */ UnkStruct_02125ae8 mDropperEntry;
-    /* 14d4 */ UnkStruct_02125ae8 mTrailEntry;
+    /* 149c */ FrameSequence mDropperEntry;
+    /* 14d4 */ FrameSequence mTrailEntry;
     /* 150c */ s32 mDropperSequenceIndex;
     /* 1510 */ s32 mTrailState;
     /* 1514 */ s32 mDropperPosX;

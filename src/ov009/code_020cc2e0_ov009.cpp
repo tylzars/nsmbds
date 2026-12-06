@@ -173,7 +173,7 @@ const s32 data_ov009_020d966c[3][2] = {{-0x86000, 0}, {-0x1b5000, 3}, {-0x74000,
 const u8 data_ov009_020d9620[4][2] = {{1, 2}, {0, 2}, {0, 1}, {0, 0}};
 const u32 data_ov009_020d9628[2] = {0x2e, 0x39};
 const s32 data_ov009_020d965c[4] = {0x1000, 0, 0, 0x1000};
-Unk0200bed4A data_ov009_020daa54[3] = {{0x81ef00ef, 0xe10a}, {0x81ef00ef, 0xe11a}, {0x81f100f1, 0xffffe12a}};
+OamSourceEntry data_ov009_020daa54[3] = {{0x81ef00ef, 0xe10a}, {0x81ef00ef, 0xe11a}, {0x81f100f1, 0xffffe12a}};
 static inline Unk020cc85cFn h_020da62c() {
     return &UnkStruct_020cc85c::func_ov009_020ccbec;
 }

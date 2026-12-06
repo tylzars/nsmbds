@@ -15,11 +15,11 @@
 #include "code_02057b94.h"
 
 class UnkStruct_02188844;
-class UnkStruct_0218629c;
+class HeightBump;
 class UnkStruct_02188aac;
 
 typedef void (UnkStruct_02188844::*Unk02188844Fn)();
-typedef void (UnkStruct_0218629c::*Unk0218629cFn)();
+typedef void (HeightBump::*Unk0218629cFn)();
 typedef BOOL (UnkStruct_02188aac::*Unk02188aacFn)(s32);
 
 struct Unk02185fc8A {
@@ -85,20 +85,20 @@ public:
     /* a2d */ u8 pad_a2d[3];
 };
 
-class UnkStruct_0218629c {
+class HeightBump {
 public:
-    BOOL func_ov097_0218629c(s32 a, s32 b);
-    void func_ov097_02186308();
-    void func_ov097_0218633c(s32 a);
-    void func_ov097_02186354();
-    void func_ov097_02186378();
-    void func_ov097_0218639c();
-    void func_ov097_021863d4();
+    BOOL TryStart(s32 a, s32 b);
+    void AdvanceHandler();
+    void Init(s32 a);
+    void StartRise();
+    void Reset();
+    void AdvanceRiseAndFall();
+    void NopHandler();
 
     /* 00 */ Unk0218629cFn mUnk_00;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 08 */ s32 mCenterX;
+    /* 0c */ s32 mRiseSpeed;
+    /* 10 */ s32 mHeight;
     /* 14 */ s8 mUnk_14;
     /* 15 */ u8 pad_15[3];
 };
@@ -129,7 +129,7 @@ public:
     /* 3f4 */ Unk0216c014 mUnk_3f4;
     /* 400 */ UnkStruct_021863d8 mUnk_400;
     /* 430 */ Unk020abcfc mUnk_430;
-    /* 49c */ UnkStruct_0218629c mUnk_49c[1];
+    /* 49c */ HeightBump mUnk_49c[1];
     /* 4b4 */ s16 mUnk_4b4[0x42];
     /* 538 */ s32 mUnk_538;
     /* 53c */ u8 mUnk_53c;

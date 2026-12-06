@@ -69,11 +69,11 @@ public:
     Unk02015258 *func_020146d0(void *a, s32 *b);
     Unk02015258 *func_020146e4(void *a, s32 *b, u32 c);
 
-    /* 00 */ Unk0200bed4A mUnk_00;
+    /* 00 */ OamSourceEntry mUnk_00;
     /* 08 */ u8 pad_08[0x38];
-    /* 40 */ Unk0200bed4A mUnk_40;
+    /* 40 */ OamSourceEntry mUnk_40;
     /* 48 */ u8 pad_48[8];
-    /* 50 */ Unk0200bed4A mUnk_50;
+    /* 50 */ OamSourceEntry mUnk_50;
     /* 58 */ u8 pad_58[8];
     /* 60 */ u32 mUnk_60;
     /* 64 */ u8 mUnk_64[6];

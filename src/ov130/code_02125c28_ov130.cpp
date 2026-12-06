@@ -50,7 +50,7 @@
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j) {
-    Unk0200bed4A *v1 = (Unk0200bed4A *) b;
+    OamSourceEntry *v1 = (OamSourceEntry *) b;
     s32 *v2;
     s32 *v3;
     s32 v9;
@@ -78,7 +78,7 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
         if (*v2 >= 128) {
             return;
         }
-        Unk0200bed4A *o = (Unk0200bed4A *) v1;
+        OamSourceEntry *o = (OamSourceEntry *) v1;
         v5 = o->mX;
         if (v5 >= 256) {
             v5 -= 512;
@@ -188,7 +188,7 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
                 m[2] = -m[2];
                 m[3] = -m[3];
             }
-            v9 = func_ov130_02125b4c(v4 - *v2, v3, m);
+            v9 = FindOrAddMatrix(v4 - *v2, v3, m);
             if (v9 == -1) {
                 if (v1->mUnk_06 == 0xffff) {
                     return;

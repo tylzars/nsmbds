@@ -119,7 +119,7 @@ public:
     /* 36b8 */ s32 mDropperTargetPosX;
     /* 36bc */ s32 mDropperVelocityX;
     /* 36c0 */ s32 mUnk_36c0;
-    /* 36c4 */ UnkStruct_02125ae8 mDropperEntry;
-    /* 36fc */ UnkStruct_02125ae8 mTrailEntry;
+    /* 36c4 */ FrameSequence mDropperEntry;
+    /* 36fc */ FrameSequence mTrailEntry;
     /* 3734 */ Unk020f55acFn mHandlerFunc;
 };

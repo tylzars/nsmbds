@@ -54,7 +54,7 @@ extern u8 data_0203ab6c;
 
 extern Unk020877a0 data_02087760[8];
 extern Unk020883e0 data_02087be0[128];
-extern Unk020877a0 data_020877a0[8];
+extern Unk020877a0 gSubEntryLists[8];
 extern Unk02087fe0 data_020877e0[128];
-extern Unk02087fe0 data_02087fe0[128];
-extern Unk020883e0 data_020883e0[128];
+extern Unk02087fe0 gSubOamRecords[128];
+extern Unk020883e0 gSubEntryPool[128];

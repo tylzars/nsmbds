@@ -146,13 +146,13 @@ data_0208768c kind:bss addr:0x0208768c
 data_02087690 kind:bss addr:0x02087690
 data_020876a0 kind:bss addr:0x020876a0
 data_020876b0 kind:bss addr:0x020876b0
-data_020876e0 kind:bss(size=0x2) addr:0x020876e0
+gSubSecondNextIndex kind:bss(size=0x2) addr:0x020876e0
 data_020876e4 kind:bss(size=0x2) addr:0x020876e4
 data_020876e8 kind:bss(size=0x2) addr:0x020876e8
-data_020876ec kind:bss(size=0x2) addr:0x020876ec
-data_020876f0 kind:bss(size=0x2) addr:0x020876f0
+gSubRemainingEntryCount kind:bss(size=0x2) addr:0x020876ec
+gSubFirstNextIndex kind:bss(size=0x2) addr:0x020876f0
 data_020876f4 kind:bss(size=0x2) addr:0x020876f4
-data_020876f8 kind:bss(size=0x4) addr:0x020876f8
+gSubMatrixRecordCount kind:bss(size=0x4) addr:0x020876f8
 data_020876fc kind:bss(size=0x4) addr:0x020876fc
 data_02087700 kind:bss(size=0x4) addr:0x02087700
 data_02087704 kind:bss(size=0x4) addr:0x02087704
@@ -162,11 +162,11 @@ data_02087710 kind:bss(size=0x4) addr:0x02087710
 @3199 kind:bss(size=0xc) addr:0x02087714 local
 data_02087720 kind:bss(size=0x30) addr:0x02087720
 data_02087760 kind:bss(size=0x40) addr:0x02087760
-data_020877a0 kind:bss(size=0x40) addr:0x020877a0
+gSubEntryLists kind:bss(size=0x40) addr:0x020877a0
 data_020877e0 kind:bss(size=0x400) addr:0x020877e0
 data_02087be0 kind:bss(size=0x400) addr:0x02087be0
-data_02087fe0 kind:bss(size=0x400) addr:0x02087fe0
-data_020883e0 kind:bss(size=0x400) addr:0x020883e0
+gSubOamRecords kind:bss(size=0x400) addr:0x02087fe0
+gSubEntryPool kind:bss(size=0x400) addr:0x020883e0
 data_020887e0 kind:bss(size=0x1) addr:0x020887e0
 data_020887e4 kind:bss addr:0x020887e4
 data_020887e8 kind:bss(size=0x1) addr:0x020887e8

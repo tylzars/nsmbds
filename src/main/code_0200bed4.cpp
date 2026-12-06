@@ -5,8 +5,8 @@
 #include "code_01ffaa50.h"
 #include "code_01ffc968.h"
 
-BOOL AddSubOamEntriesWithScale(Unk0200bed4A *entries, s32 anchorColumn, s32 anchorRow, u32 d, u8 e, u8 f,
-                               s32 *scaleRecord, u16 h, Unk0200c600 *i, u8 j) {
+BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 d, u8 e, u8 f,
+                               s32 *scaleRecord, u16 h, RotationCenter *i, u8 j) {
     MtxFx22 m;
     s32 p;
     u16 r;
@@ -32,20 +32,20 @@ BOOL AddSubOamEntriesWithScale(Unk0200bed4A *entries, s32 anchorColumn, s32 anch
     if (p < 0x1000 || (m.mElements[3] < 0 ? -m.mElements[3] : m.mElements[3]) < 0x1000 || h != 0) {
         Unk0200c600A v;
         v.mUnk_00 = 0;
-        v.mUnk_02 = 0;
+        v.mCenterY = 0;
         if (i != 0) {
             v.mUnk_00 = i->mUnk_00;
-            v.mUnk_02 = i->mUnk_02;
+            v.mCenterY = i->mCenterY;
         }
         Unk0200c600A w = v;
-        return func_0200b8c8(entries, anchorColumn, anchorRow, d, e, f, m.mElements, h, &w, j);
+        return AddSubOamEntriesWithScaleAndAngle(entries, anchorColumn, anchorRow, d, e, f, m.mElements, h, &w, j);
     } else {
         return AddSubOamEntriesWithMatrix(entries, anchorColumn, anchorRow, d, e, f, m.mElements, j);
     }
 }
 
-BOOL AddSubOamEntriesUnscaled(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
-    Unk0200bed4A o;
+BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
+    OamSourceEntry o;
     u32 g;
     u32 h;
     u32 k;
@@ -62,27 +62,27 @@ BOOL AddSubOamEntriesUnscaled(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, 
     n = (s32) (d & 0xc0) >> 6;
 
     do {
-        if (data_020876ec == 0) {
+        if (gSubRemainingEntryCount == 0) {
             return 0;
         }
         if ((u8) a->mUnk_06 != 1) {
-            v1 = a->mUnk_1e + (a->mUnk_0e << 2);
+            v1 = a->mSizeIndex + (a->mShapeIndex << 2);
             v3 = a->mX;
             if (v3 & 0x100) {
                 v3 = v3 | 0xfe00;
             }
             if (h != 0) {
-                x = b - v3 - data_02026314[v1].mUnk_00;
+                x = b - v3 - gEntrySizes[v1].mWidth;
             } else {
                 x = b + v3;
             }
-            if (x >= -data_02026314[v1].mUnk_00 && x < 256) {
+            if (x >= -gEntrySizes[v1].mWidth && x < 256) {
                 if (k != 0) {
-                    y = c - a->mUnk_00s - data_02026314[v1].mUnk_01;
+                    y = c - a->mUnk_00s - gEntrySizes[v1].mHeight;
                 } else {
                     y = c + a->mUnk_00s;
                 }
-                if (y >= -data_02026314[v1].mUnk_01 && y < 192) {
+                if (y >= -gEntrySizes[v1].mHeight && y < 192) {
                     o.mUnk_00 = a->mUnk_00 & 0xc000fc00;
                     o.mUnk_04h = a->mUnk_04h & ~0xf000;
                     o.mX = x;
@@ -92,19 +92,19 @@ BOOL AddSubOamEntriesUnscaled(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, 
                     o.mP = l;
                     o.mM = n;
                     if (d & 8) {
-                        o.mUnk_06 = data_020877a0[f].mUnk_02;
-                        *(Unk0200bed4A *) &data_020883e0[data_020876e0] = o;
-                        data_020877a0[f].mUnk_02 = data_020876e0;
-                        data_020877a0[f].mUnk_06++;
-                        data_020876e0--;
+                        o.mUnk_06 = gSubEntryLists[f].mUnk_02;
+                        *(OamSourceEntry *) &gSubEntryPool[gSubSecondNextIndex] = o;
+                        gSubEntryLists[f].mUnk_02 = gSubSecondNextIndex;
+                        gSubEntryLists[f].mUnk_06++;
+                        gSubSecondNextIndex--;
                     } else {
-                        o.mUnk_06 = data_020877a0[f].mUnk_00;
-                        *(Unk0200bed4A *) &data_020883e0[data_020876f0] = o;
-                        data_020877a0[f].mUnk_00 = data_020876f0;
-                        data_020877a0[f].mUnk_04++;
-                        data_020876f0++;
+                        o.mUnk_06 = gSubEntryLists[f].mUnk_00;
+                        *(OamSourceEntry *) &gSubEntryPool[gSubFirstNextIndex] = o;
+                        gSubEntryLists[f].mUnk_00 = gSubFirstNextIndex;
+                        gSubEntryLists[f].mUnk_04++;
+                        gSubFirstNextIndex++;
                     }
-                    data_020876ec--;
+                    gSubRemainingEntryCount--;
                 }
             }
         }
@@ -119,8 +119,8 @@ BOOL AddSubOamEntriesUnscaled(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, 
     return 1;
 }
 
-BOOL AddSubOamEntriesWithMatrix(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j) {
-    Unk0200bed4A o;
+BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j) {
+    OamSourceEntry o;
     s32 v2;
     s32 x;
     s32 v7;
@@ -134,7 +134,7 @@ BOOL AddSubOamEntriesWithMatrix(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f
     u32 v9;
     s32 y;
 
-    if (data_020876f8 >= 128) {
+    if (gSubMatrixRecordCount >= 128) {
         return 0;
     }
     k = (s32) (d & 0x30) >> 4;
@@ -147,22 +147,22 @@ BOOL AddSubOamEntriesWithMatrix(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f
     if (v3 < 0) {
         v3 = -v3;
     }
-    v11 = data_020876f8 / 4;
-    p = &data_02087fe0[data_020876f8];
-    p[0].mUnk_06 = v1[0].mUnk_00 >> 4;
-    p[1].mUnk_06 = v1[0].mUnk_04 >> 4;
-    p[2].mUnk_06 = v1[0].mUnk_08 >> 4;
-    p[3].mUnk_06 = v1[0].mUnk_0c >> 4;
-    data_020876f8 += 4;
+    v11 = gSubMatrixRecordCount / 4;
+    p = &gSubOamRecords[gSubMatrixRecordCount];
+    p[0].mMatrixValue = v1[0].mUnk_00 >> 4;
+    p[1].mMatrixValue = v1[0].mUnk_04 >> 4;
+    p[2].mMatrixValue = v1[0].mUnk_08 >> 4;
+    p[3].mMatrixValue = v1[0].mUnk_0c >> 4;
+    gSubMatrixRecordCount += 4;
 
     do {
-        if (data_020876ec == 0) {
+        if (gSubRemainingEntryCount == 0) {
             return 0;
         }
         if ((u8) a->mUnk_06 != 1) {
-            v9 = a->mUnk_1e + (a->mUnk_0e << 2);
-            w = data_02026314[v9].mUnk_00;
-            v4 = data_02026314[v9].mUnk_01;
+            v9 = a->mSizeIndex + (a->mShapeIndex << 2);
+            w = gEntrySizes[v9].mWidth;
+            v4 = gEntrySizes[v9].mHeight;
             v7 = a->mX;
             if (v7 & 0x100) {
                 v7 = (s16) (v7 | 0xfe00);
@@ -187,19 +187,19 @@ BOOL AddSubOamEntriesWithMatrix(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f
                     o.mL = e + a->mL;
                     o.mP = k;
                     if (d & 8) {
-                        o.mUnk_06 = data_020877a0[f].mUnk_02;
-                        *(Unk0200bed4A *) &data_020883e0[data_020876e0] = o;
-                        data_020877a0[f].mUnk_02 = data_020876e0;
-                        data_020877a0[f].mUnk_06++;
-                        data_020876e0--;
+                        o.mUnk_06 = gSubEntryLists[f].mUnk_02;
+                        *(OamSourceEntry *) &gSubEntryPool[gSubSecondNextIndex] = o;
+                        gSubEntryLists[f].mUnk_02 = gSubSecondNextIndex;
+                        gSubEntryLists[f].mUnk_06++;
+                        gSubSecondNextIndex--;
                     } else {
-                        o.mUnk_06 = data_020877a0[f].mUnk_00;
-                        *(Unk0200bed4A *) &data_020883e0[data_020876f0] = o;
-                        data_020877a0[f].mUnk_00 = data_020876f0;
-                        data_020877a0[f].mUnk_04++;
-                        data_020876f0++;
+                        o.mUnk_06 = gSubEntryLists[f].mUnk_00;
+                        *(OamSourceEntry *) &gSubEntryPool[gSubFirstNextIndex] = o;
+                        gSubEntryLists[f].mUnk_00 = gSubFirstNextIndex;
+                        gSubEntryLists[f].mUnk_04++;
+                        gSubFirstNextIndex++;
                     }
-                    data_020876ec--;
+                    gSubRemainingEntryCount--;
                 }
             }
         }

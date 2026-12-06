@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 struct Unk020247c8;
 
-void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *entries, s32 column, s32 row, void *matrix);
-s32 CopyEntriesWithTileOffset(Unk0200bed4A *sourceEntries, Unk0200bed4A *destEntries, s32 tileOffset);
+void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, void *matrix);
+s32 CopyEntriesWithTileOffset(OamSourceEntry *sourceEntries, OamSourceEntry *destEntries, s32 tileOffset);
 void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
 void DrawMatrixEntryOnLower(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
 void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);

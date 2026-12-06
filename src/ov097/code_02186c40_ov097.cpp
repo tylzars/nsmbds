@@ -19,8 +19,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline BOOL func_ov097_02186c40_inline(UnkStruct_0218629c *p) {
-    return p->mUnk_00 == &UnkStruct_0218629c::func_ov097_021863d4;
+static inline BOOL func_ov097_02186c40_inline(HeightBump *p) {
+    return p->mUnk_00 == &HeightBump::NopHandler;
 }
 
 inline UnkStruct_02019c18::UnkStruct_02019c18() {}
@@ -51,7 +51,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                     s32 v4 = v1->mUnk_8e;
                     if ((u32) v4 < 2) {
                         s32 v5 = v1->mUnk_18->mUnk_04;
-                        if (mUnk_49c[0].func_ov097_0218629c(v5 + 0x3000 - mUnk_5c.x, v4)) {
+                        if (mUnk_49c[0].TryStart(v5 + 0x3000 - mUnk_5c.x, v4)) {
                             mUnk_3f4.mUnk_04 = v5 + 0x3000 - mUnk_5c.x;
                             mUnk_1d0.func_ov000_020ab010(this, 0, &mUnk_3f4, 0, 0);
                             mUnk_1d0.mUnk_8e = v4;
@@ -70,12 +70,12 @@ void UnkStruct_02188984::func_ov097_021872d0() {
     do {
         UnkStruct_020986e0 *v7 = v6->mUnk_04;
         if (v7 != 0) {
-            UnkStruct_0218629c *v8 = mUnk_49c;
-            UnkStruct_0218629c *v9 = (UnkStruct_0218629c *) mUnk_4b4;
+            HeightBump *v8 = mUnk_49c;
+            HeightBump *v9 = (HeightBump *) mUnk_4b4;
             do {
                 BOOL v16 = func_ov097_02186c40_inline(v8);
                 if (!v16) {
-                    s32 v10 = v8->mUnk_08 + mUnk_5c.x;
+                    s32 v10 = v8->mCenterX + mUnk_5c.x;
                     BOOL v11 = v7->mUnk_11c == 1;
                     if (v11) {
                         s32 v12 = v7->mUnk_5c.x - v10;
@@ -132,10 +132,10 @@ s32 UnkStruct_02188984::TryInitOnCreate() {
     mUnk_3f4.mUnk_08 = data_ov097_021886d8[2];
     mUnk_378.mUnk_04 = v1 << 4;
     mUnk_378.mUnk_08 = 0x20;
-    UnkStruct_0218629c *v2 = mUnk_49c;
-    UnkStruct_0218629c *v3 = v2 + 1;
+    HeightBump *v2 = mUnk_49c;
+    HeightBump *v3 = v2 + 1;
     for (; v2 < v3; v2++) {
-        v2->func_ov097_0218633c(0);
+        v2->Init(0);
     }
     return TRUE;
 }
@@ -145,14 +145,14 @@ BOOL UnkStruct_02188984::AdvanceNormalState() {
         return TRUE;
     }
     func_ov097_021872d0();
-    UnkStruct_0218629c *v1 = mUnk_49c;
-    UnkStruct_0218629c *v2 = v1 + 1;
+    HeightBump *v1 = mUnk_49c;
+    HeightBump *v2 = v1 + 1;
     for (; v1 < v2; v1++) {
         BOOL v3 = func_ov097_02186c40_inline(v1);
         if (!v3) {
             mUnk_1d0.func_ov000_020aa990(0);
         }
-        v1->func_ov097_02186308();
+        v1->AdvanceHandler();
     }
     mUnk_430.func_ov000_020ab2cc();
     return TRUE;
@@ -162,11 +162,11 @@ void UnkStruct_02188984::func_ov097_02186ecc() {
     u32 v1 = mUnk_53c;
     s16 *v2 = mUnk_4b4;
     MIi_CpuClear16(0, v2, v1 * 2);
-    UnkStruct_0218629c *v3 = mUnk_49c;
-    UnkStruct_0218629c *v4 = v3 + 1;
+    HeightBump *v3 = mUnk_49c;
+    HeightBump *v4 = v3 + 1;
     for (; v3 < v4; v3++) {
-        s32 v5 = v3->mUnk_08;
-        s32 v6 = v3->mUnk_10;
+        s32 v5 = v3->mCenterX;
+        s32 v6 = v3->mHeight;
         if (data_02085a98 != 0) {
             s32 v9;
             s32 v7 = -0x3000;
@@ -206,8 +206,8 @@ void UnkStruct_02188984::func_ov097_02186ecc() {
 
 s32 UnkStruct_02188984::DrawObject() {
     func_ov097_02186ecc();
-    UnkStruct_0218629c *v1 = mUnk_49c;
-    UnkStruct_0218629c *v2 = v1 + 1;
+    HeightBump *v1 = mUnk_49c;
+    HeightBump *v2 = v1 + 1;
     BOOL v3 = FALSE;
     do {
         BOOL v5 = func_ov097_02186c40_inline(v1);

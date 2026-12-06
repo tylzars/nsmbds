@@ -27,7 +27,7 @@ UnkStruct_0201325c *func_ov004_020ccbf0(void) {
 
 Unk0204c9a4W data_ov004_020ccd30 = {{func_ov004_020ccbf0, 0x13b, 0x132}, NULL};
 
-Unk0200bed4A *data_ov004_020ccd3c[8] = {
+OamSourceEntry *data_ov004_020ccd3c[8] = {
     &data_ov054_0216f614, &data_ov054_0216f654, &data_ov054_0216f64c, &data_ov054_0216f644,
     &data_ov054_0216f63c, &data_ov054_0216f634, &data_ov054_0216f644, &data_ov054_0216f62c,
 };

@@ -1177,9 +1177,9 @@ extern u16 data_ov054_02171898;
 extern UnkStruct_0215fe4c *data_ov054_021718a4;
 extern Unk0215fe4cFn data_ov054_021718a8[2];
 extern Unk021718b8 data_ov054_021718b8[5];
-extern Unk0200bed4A *data_ov054_0216e294;
-extern Unk0200bed4A *data_ov054_0216e298;
-extern Unk0200bed4A *data_ov054_0216e29c;
+extern OamSourceEntry *data_ov054_0216e294;
+extern OamSourceEntry *data_ov054_0216e298;
+extern OamSourceEntry *data_ov054_0216e29c;
 extern Unk0216e294 *data_ov054_0216e358[];
 
 class UnkStruct_02160bd4 {

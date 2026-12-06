@@ -292,7 +292,7 @@ s32 UnkStruct_020fc7e8::DrawObject() {
                                             mQueuePositions[i].mUnk_08 >> 12);
         if (mIsShadowShownBySlot[i] == 1 && (mQueuePositions[i].mUnk_04 >> 12) >= 96) {
             func_ov130_02125c28(0, gQueueShadowImage, (mQueuePositions[i].mUnk_04 >> 12) + mQueueOffsetX / 4096, 176,
-                                -1, *((s8 *) ((UnkStruct_02125ae8 *) this + i) + 0x74b), 4096, 4096, 0, 1);
+                                -1, *((s8 *) ((FrameSequence *) this + i) + 0x74b), 4096, 4096, 0, 1);
         }
     }
     for (s32 i = 0; i < 11; i++) {
@@ -884,7 +884,7 @@ void UnkStruct_020fc7e8::AdvanceQueue() {
     if (mFrontFlightTimer > 0) {
         mFrontFlightTimer--;
         mFrontFlightVelocity.mUnk_08 += 0x200;
-        UnkStruct_02125ae8 *frontPiecePtr = &mQueuePieces[mQueueFrontIndex];
+        FrameSequence *frontPiecePtr = &mQueuePieces[mQueueFrontIndex];
         frontPiecePtr->mUnk_2c -= 0x200;
         if (mFrontFlightVelocity.mUnk_08 >= 0) {
             mQueuePieces[mQueueFrontIndex].mUnk_2f = 1;

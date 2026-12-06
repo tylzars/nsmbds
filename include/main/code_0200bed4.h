@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0200bed4A {
+struct OamSourceEntry {
     void DrawOnLowerWithMatrix(s32 b, s32 c, void *d);
     union {
         u32 mUnk_00;
@@ -17,10 +17,10 @@ struct Unk0200bed4A {
             u32 mM : 2;
             u32 mUnk_0c : 1;
             u32 mUnk_0d : 1;
-            u32 mUnk_0e : 2;
+            u32 mShapeIndex : 2;
             u32 mX : 9;
             u32 mA : 5;
-            u32 mUnk_1e : 2;
+            u32 mSizeIndex : 2;
         };
     };
     union {
@@ -38,9 +38,9 @@ struct Unk0200bed4A {
     };
 };
 
-struct Unk02026314 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+struct EntrySize {
+    /* 00 */ u8 mWidth;
+    /* 01 */ u8 mHeight;
 };
 
 struct Unk020877a0 {
@@ -67,21 +67,21 @@ struct Unk02087fe0 {
         /* 04 */ u32 mUnk_04;
         struct {
             u16 mUnk_04h;
-            s16 mUnk_06;
+            s16 mMatrixValue;
         };
     };
 };
 
-struct Unk0200c600 {
+struct RotationCenter {
     /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+    /* 02 */ s16 mCenterY;
 };
 
-struct Unk0200c600A : Unk0200c600 {
+struct Unk0200c600A : RotationCenter {
     Unk0200c600A() {}
     Unk0200c600A(const Unk0200c600A &a) {
         mUnk_00 = a.mUnk_00;
-        mUnk_02 = a.mUnk_02;
+        mCenterY = a.mCenterY;
     }
     ~Unk0200c600A() {}
 };
@@ -90,10 +90,12 @@ inline s32 func_0200b8c8_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-extern s32 data_020876f8;
-extern const Unk02026314 data_02026314[12];
+extern s32 gSubMatrixRecordCount;
+extern const EntrySize gEntrySizes[12];
 
-BOOL func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
-BOOL AddSubOamEntriesWithMatrix(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
-BOOL AddSubOamEntriesUnscaled(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j);
-BOOL AddSubOamEntriesWithScale(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
+BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h,
+                                       RotationCenter *i, u8 j);
+BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
+BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j);
+BOOL AddSubOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, RotationCenter *i,
+                               u8 j);

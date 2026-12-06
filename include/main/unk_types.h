@@ -130,8 +130,8 @@ typedef struct PathEntry {
 } PathEntry;
 extern s32 gSlotProgress[2];
 
-struct Unk0200bed4A;
-extern Unk0200bed4A *data_ov011_0212f180[];
+struct OamSourceEntry;
+extern OamSourceEntry *data_ov011_0212f180[];
 
 typedef struct Quaternion {
     void Blend(Quaternion *b, s32 c, Quaternion *d);

@@ -1,5 +1,5 @@
 #pragma once
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 
-extern Unk0200bed4A *data_ov054_0216f6e8;
+extern OamSourceEntry *data_ov054_0216f6e8;

@@ -80,7 +80,7 @@ static inline BOOL func_ov010_020e0764_inline(Unk02126428Fn *a, Unk02126428Fn b)
     return *a == b;
 }
 
-extern Unk0200bed4A *data_ov011_0212f2bc[];
+extern OamSourceEntry *data_ov011_0212f2bc[];
 
 UnkStruct_021261d4 *func_ov010_020e0638(void);
 UnkStruct_021261d4 *func_ov010_020e0668(void);

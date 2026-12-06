@@ -49,8 +49,8 @@ public:
 
     /* 097c */ RingPiece mPieces[21];
     /* 0d6c */ UnkStruct_020bfab8 mUnk_0d6c;
-    /* 0e68 */ UnkStruct_02125ae8 mUnk_0e68;
-    /* 0ea0 */ UnkStruct_02125ae8 mUnk_0ea0;
+    /* 0e68 */ FrameSequence mUnk_0e68;
+    /* 0ea0 */ FrameSequence mUnk_0ea0;
     /* 0ed8 */ PartDropper mUnk_0ed8;
     /* 23c8 */ u8 pad_23c8[0x4];
     /* 23cc */ PlayerCycle mPlayerCycle;

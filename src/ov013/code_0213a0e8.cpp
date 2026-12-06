@@ -425,7 +425,7 @@ s32 UnkStruct_0213b30c::TryInitOnCreate() {
 }
 
 s32 UnkStruct_0213b30c::DrawObject() {
-    Unk0200c600 drawOffset;
+    RotationCenter drawOffset;
     BOOL (UnkStruct_0213b30c::*clearHandler)(s32) = &UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep;
     if (func_ov013_0213a1f4_inline(&mCurrentFunc, &clearHandler) == 0) {
         UnkStruct_020391f8 angles = mUnk_9c;
@@ -433,7 +433,7 @@ s32 UnkStruct_0213b30c::DrawObject() {
         scalePair.mUnk_04 = 0x1000;
         scalePair.mUnk_08 = 0x1000;
         drawOffset.mUnk_00 = 0;
-        drawOffset.mUnk_02 = -8;
+        drawOffset.mCenterY = -8;
         AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mUnk_5c.x, mUnk_5c.y, 0, 0, 0,
                                   &scalePair, *(u16 *) &angles.mUnk_08, &drawOffset, 0);
     }

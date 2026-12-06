@@ -46,9 +46,9 @@ void LoadFileTableToObjVram(Unk0200b758 *table) {
 }
 
 void RefreshTileIndicesForOffset(Unk0200b758 *record, s32 newOffset) {
-    Unk0200bed4A **tables;
+    OamSourceEntry **tables;
     u32 tableCount;
-    Unk0200bed4A *entry;
+    OamSourceEntry *entry;
     u32 i;
     s32 oldOffset;
     tableCount = record->mUnk_08;
@@ -81,7 +81,8 @@ void LoadFileTableEntries(Unk0200b758 *table) {
     }
 }
 
-void WriteDecimalDigitTiles(Unk0200bed4A *entries, Unk0200bed4A **digitEntries, s32 value, s32 digitCount, u32 flags) {
+void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntries, s32 value, s32 digitCount,
+                            u32 flags) {
     s32 i;
     s32 divisor;
     s32 suppressZero;
@@ -189,9 +190,9 @@ s32 UnkStruct_0200b39c::AdvanceEntryTable() {
 }
 
 void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
-    AddMainOamEntriesScrolled(mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (Unk0200c600 *) h, i);
+    AddMainOamEntriesScrolled(mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (RotationCenter *) h, i);
 }
 
 void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
-    AddSubOamEntriesWithScale(mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
+    AddSubOamEntriesWithScale(mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (RotationCenter *) h, i);
 }

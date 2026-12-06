@@ -17,9 +17,9 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 static inline Unk0215fe4cFn func_ov054_0216e2c0_inline();
 static inline Unk0215fe4cFn func_ov054_0216e2f0_inline();
 
-Unk0200bed4A *data_ov054_0216e29c = &data_ov011_0212ec00;
-Unk0200bed4A *data_ov054_0216e294 = data_ov054_0216ed58;
-Unk0200bed4A *data_ov054_0216e298 = data_ov054_0216ed18;
+OamSourceEntry *data_ov054_0216e29c = &data_ov011_0212ec00;
+OamSourceEntry *data_ov054_0216e294 = data_ov054_0216ed58;
+OamSourceEntry *data_ov054_0216e298 = data_ov054_0216ed18;
 
 static inline Unk0215fe4cFn func_ov054_0216e300_inline() {
     return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f400;

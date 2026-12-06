@@ -690,7 +690,7 @@ void UnkStruct_020bb3b4::AdvanceButtons() {
 void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
     Unk02044280 *buttonPos[3];
     s32 i;
-    Unk0200bed4A *entry;
+    OamSourceEntry *entry;
     s32 wavePosition;
     s32 scale;
     buttonPos[0] = &mFirstButtonPos;

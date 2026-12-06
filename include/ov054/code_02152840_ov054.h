@@ -105,7 +105,7 @@ struct Unk0216efe4 {
     /* 0e */ u8 pad_0e[0x2a];
 };
 
-extern Unk0200bed4A *data_ov054_0216cca8[];
+extern OamSourceEntry *data_ov054_0216cca8[];
 extern void *data_ov054_0216cd20[];
 extern void *data_ov054_0216cd24[];
 extern Unk020ab18cA data_ov054_0216ced4;

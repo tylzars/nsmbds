@@ -27,7 +27,7 @@ public:
     /* 20 */ s32 mUnk_20;
     /* 24 */ u8 pad_24[0x4];
     /* 28 */ s32 mKindSwitchTimer;
-    /* 2c */ UnkStruct_02125ae8 mSwitchImage;
+    /* 2c */ FrameSequence mSwitchImage;
 };
 
 struct GridPos {
@@ -138,15 +138,15 @@ public:
     /* 194 */ u16 mSavedTiles[4];
     /* 19c */ s32 mBoardKinds[11][11];
     /* 380 */ UnkStruct_020bfab8 mEntriesAndCounters;
-    /* 47c */ UnkStruct_02125ae8 mUnk_47c;
-    /* 4b4 */ UnkStruct_02125ae8 mUnk_4b4;
-    /* 4ec */ UnkStruct_02125ae8 mUnk_4ec;
-    /* 524 */ UnkStruct_02125ae8 mUnk_524;
-    /* 55c */ UnkStruct_02125ae8 mPlacedCellMarker;
-    /* 594 */ UnkStruct_02125ae8 mPiecesByKind[5];
-    /* 6ac */ UnkStruct_02125ae8 mHintMarker;
-    /* 6e4 */ UnkStruct_02125ae8 mDroppingPiece;
-    /* 71c */ UnkStruct_02125ae8 mQueuePieces[5];
+    /* 47c */ FrameSequence mUnk_47c;
+    /* 4b4 */ FrameSequence mUnk_4b4;
+    /* 4ec */ FrameSequence mUnk_4ec;
+    /* 524 */ FrameSequence mUnk_524;
+    /* 55c */ FrameSequence mPlacedCellMarker;
+    /* 594 */ FrameSequence mPiecesByKind[5];
+    /* 6ac */ FrameSequence mHintMarker;
+    /* 6e4 */ FrameSequence mDroppingPiece;
+    /* 71c */ FrameSequence mQueuePieces[5];
     /* 834 */ s32 mQueueKinds[5];
     /* 848 */ u8 mIsEliminatedBySlot[5];
     /* 84d */ u8 mIsShadowShownBySlot[5];

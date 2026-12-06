@@ -5,7 +5,7 @@
 #include "main/code_020030d8.h"
 #include "autoload_2/code_0204d23c.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 class UnkStruct_02003090;
 
 class UnkStruct_020031f0;
@@ -180,7 +180,7 @@ public:
 };
 
 struct Unk0200b44cA {
-    /* 00 */ Unk0200bed4A *mUnk_00;
+    /* 00 */ OamSourceEntry *mUnk_00;
     /* 04 */ s32 mFrameCount;
     /* 08 */ u32 mUnk_08;
 };

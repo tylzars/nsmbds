@@ -4,7 +4,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 
 extern Unk0200ace4 data_ov000_020caef8[];
 
@@ -16,7 +16,7 @@ struct Unk0200b2ac {
 
 struct Unk0200b758 {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ Unk0200bed4A **mUnk_04;
+    /* 04 */ OamSourceEntry **mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
@@ -44,7 +44,7 @@ void CopyMatrix(s32 *a, s32 *b);
 UnkStruct_020391e8 func_0200b288(Unk0200ace4 *b, s16 c);
 UnkStruct_020391e8 func_0200b2ac(s32 b, s32 c, s16 d);
 extern "C" void FillWordPairs(u32 a, u32 b, void *c, u32 d);
-void WriteDecimalDigitTiles(Unk0200bed4A *a, Unk0200bed4A **b, s32 c, s32 d, u32 e);
+void WriteDecimalDigitTiles(OamSourceEntry *a, OamSourceEntry **b, s32 c, s32 d, u32 e);
 void LoadFileTableEntries(Unk0200b758 *a);
 void LoadFileTableByIndex(s32 a);
 void RefreshTileIndicesForOffset(Unk0200b758 *a, s32 b);

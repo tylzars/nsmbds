@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 class UnkStruct_020031f0;
 class UnkStruct_0201325c;
 
@@ -16,7 +16,7 @@ struct Unk0215c7b4 {
 };
 
 struct Unk0215c734 {
-    /* 00 */ Unk0200bed4A *mUnk_00;
+    /* 00 */ OamSourceEntry *mUnk_00;
     /* 04 */ s32 mUnk_04[5];
 };
 
@@ -28,7 +28,7 @@ struct Unk0215af30 {
 extern Unk0215c7b4 data_ov052_0215c7b4[];
 extern Unk0215c734 data_ov052_0215c734[];
 extern const Unk0215af30 data_ov052_0215af30[2];
-extern Unk0200bed4A *data_ov052_0215c634[2];
+extern OamSourceEntry *data_ov052_0215c634[2];
 
 BOOL func_ov052_0215acf4(s32 a);
 void func_ov052_02159370(s32 a, UnkStruct_020031f0 *b);

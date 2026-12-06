@@ -44,10 +44,10 @@ typedef struct Unk02125a7c {
     /* 04 */ s32 mUnk_04;
 } Unk02125a7c;
 
-class UnkStruct_02125ae8 {
+class FrameSequence {
 public:
-    UnkStruct_02125ae8();
-    virtual ~UnkStruct_02125ae8();
+    FrameSequence();
+    virtual ~FrameSequence();
     BOOL func_ov130_02125750();
     BOOL func_ov130_02125760(s32 a);
     void func_ov130_021257a8(s32 a, s32 b);

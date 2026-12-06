@@ -4,7 +4,7 @@
 #include "main/code_02025f50.h"
 #include "main/code_020249dc.h"
 
-class UnkStruct_020ccf0c : public UnkStruct_0203d054 {
+class UnkStruct_020ccf0c : public VirtualRoot {
 public:
     UnkStruct_020ccf0c();
     virtual ~UnkStruct_020ccf0c() {}

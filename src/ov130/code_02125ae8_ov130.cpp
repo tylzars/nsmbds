@@ -48,33 +48,34 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-s32 func_ov130_02125b4c(Unk020247c8 *a, s32 *b, s32 *c) {
-    u32 *d = (u32 *) c;
-    u16 v1 = d[0] >> 4;
-    u16 v2 = d[1] >> 4;
-    u16 v3 = d[2] >> 4;
-    u16 v4 = d[3] >> 4;
-    s32 n = *b;
-    for (s32 i = 0; i < n; i = (s32) (i + 4)) {
-        Unk020247c8 *p = &a[i];
-        if (v1 == p[0].mUnk_06 && v2 == p[1].mUnk_06 && v3 == p[2].mUnk_06 && v4 == p[3].mUnk_06) {
+s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix) {
+    u32 *matrixWords = (u32 *) matrix;
+    u16 firstValue = matrixWords[0] >> 4;
+    u16 secondValue = matrixWords[1] >> 4;
+    u16 thirdValue = matrixWords[2] >> 4;
+    u16 fourthValue = matrixWords[3] >> 4;
+    s32 usedCount = *usedCountPointer;
+    for (s32 i = 0; i < usedCount; i = i + 4U) {
+        Unk020247c8 *groupRecords = &records[i];
+        if (firstValue == groupRecords[0].mUnk_06 && secondValue == groupRecords[1].mUnk_06 &&
+            thirdValue == groupRecords[2].mUnk_06 && fourthValue == groupRecords[3].mUnk_06) {
             return i >> 2;
         }
     }
 
-    if (n >= 128) {
+    if (usedCount >= 128) {
         return -1;
     }
-    Unk020247c8 *p = &a[n];
-    p[0].mUnk_06 = c[0] >> 4;
-    p[1].mUnk_06 = c[1] >> 4;
-    p[2].mUnk_06 = c[2] >> 4;
-    p[3].mUnk_06 = c[3] >> 4;
-    s32 v5 = *b;
-    *b = v5 + 4;
-    return v5 >> 2;
+    Unk020247c8 *newRecords = &records[usedCount];
+    newRecords[0].mUnk_06 = matrix[0] >> 4;
+    newRecords[1].mUnk_06 = matrix[1] >> 4;
+    newRecords[2].mUnk_06 = matrix[2] >> 4;
+    newRecords[3].mUnk_06 = matrix[3] >> 4;
+    s32 oldUsedCount = *usedCountPointer;
+    *usedCountPointer = oldUsedCount + 4;
+    return oldUsedCount >> 2;
 }
 
-UnkStruct_02125ae8::UnkStruct_02125ae8() {}
+FrameSequence::FrameSequence() {}
 
-UnkStruct_02125ae8::~UnkStruct_02125ae8() {}
+FrameSequence::~FrameSequence() {}

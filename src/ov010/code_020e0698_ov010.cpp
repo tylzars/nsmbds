@@ -906,8 +906,8 @@ s32 UnkStruct_02126428::DrawObject() {
         v5.mUnk_04 = 0x880;
         v5.mUnk_08 = 0x880;
     }
-    Unk0200c600 v7;
-    v7.mUnk_02 = -8;
+    RotationCenter v7;
+    v7.mCenterY = -8;
     v7.mUnk_00 = v6 = 0;
     if (mUsesSecondDrawSet == 1) {
         v6 = 14;

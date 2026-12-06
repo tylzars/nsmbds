@@ -5,5 +5,5 @@ u8 data_0203d05c[0x20] = {0};
 #pragma explicit_zero_data off
 
 #pragma thumb on
-UnkStruct_0203d054::~UnkStruct_0203d054() {}
+VirtualRoot::~VirtualRoot() {}
 #pragma thumb off

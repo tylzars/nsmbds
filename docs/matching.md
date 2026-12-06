@@ -353,7 +353,7 @@
   its first parameter (UnkStruct_020db350::AdvanceCardToSlot).
 - Products through an inline function and through the macro set up the sign words of their operands in a different order
   before a loop; values in locals of their own (`v3 = mul(y, c);`) and an in-place update (`x -= x0;`) go with the
-  inline (func_0200b8c8, func_0200c7d4).
+  inline (AddSubOamEntriesWithScaleAndAngle, func_0200c7d4).
 - `umull` and two `mla` in a loop, with `asr #31` of the factors before the loop -> an inline with s64 parameters around
   the product, the factors halfword locals set after the counters (DrawSegmentChain).
 - Everything equal but the operand order of a few `smull`, and swapping the factors moves the registers -> swap the

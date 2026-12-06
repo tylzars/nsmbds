@@ -31,7 +31,7 @@
 #include "code_01ffa9a0.h"
 
 Unk0204c9a4V data_ov054_0216cca0 = {(UnkStruct_0201325c * (*) (void) ) func_ov054_02152e9c, 0xd, 0x14};
-Unk0200bed4A *data_ov054_0216cca8[10] = {
+OamSourceEntry *data_ov054_0216cca8[10] = {
     &data_ov054_0216ee9c, &data_ov054_0216ee5c, &data_ov054_0216ee7c, &data_ov054_0216ee6c, &data_ov054_0216ee74,
     &data_ov054_0216ee84, &data_ov054_0216ee64, &data_ov054_0216ee94, &data_ov054_0216ee8c, &data_ov054_0216ee54};
 
@@ -138,7 +138,7 @@ s32 UnkStruct_0216ccd8::DrawObject() {
     func_0200421c(30, data_ov054_0216cd24[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(31, data_ov054_0216cd20[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    Unk0200bed4A *v1 = data_ov054_0216efe4;
+    OamSourceEntry *v1 = data_ov054_0216efe4;
     if (func_02020260(0) == 1) {
         v1 = data_ov054_0216f01c;
     }

@@ -221,7 +221,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
 
     if (!func_020c03c8_inline1()) {
         WriteDecimalDigitTiles(data_ov054_0216f4c4, data_ov054_0216f554, func_02020334(b), 8, 1);
-        WriteDecimalDigitTiles((Unk0200bed4A *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554,
+        WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554,
                                func_02020570(b), 2, 3);
     } else {
         v1 = data_ov052_0215c8a0[b];

@@ -41,14 +41,14 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 
-extern Unk0200bed4A *data_ov054_0216ed80[53];
+extern OamSourceEntry *data_ov054_0216ed80[53];
 
 extern u8 data_ov054_0216ec70[];
-extern Unk0200bed4A data_ov054_0216eca0[3];
+extern OamSourceEntry data_ov054_0216eca0[3];
 extern u8 data_ov054_0216ecb8[];
-extern Unk0200bed4A data_ov054_0216ecd8[4];
-extern Unk0200bed4A data_ov054_0216ecf8[4];
-extern Unk0200bed4A data_ov054_0216ed38[4];
+extern OamSourceEntry data_ov054_0216ecd8[4];
+extern OamSourceEntry data_ov054_0216ecf8[4];
+extern OamSourceEntry data_ov054_0216ed38[4];
 
 static inline BOOL func_ov000_020a3310_inline(u8 a) {
     return a != 0 && a != 9 && a != 8;
@@ -167,9 +167,9 @@ void UnkStruct_020a1d3c::func_ov000_020a3568() {
         }
     }
     if (mUnk_6418 < 100) {
-        WriteDecimalDigitTiles(data_ov054_0216eca0, (Unk0200bed4A **) data_ov000_020c6db4, mUnk_6418, 2, 2);
+        WriteDecimalDigitTiles(data_ov054_0216eca0, (OamSourceEntry **) data_ov000_020c6db4, mUnk_6418, 2, 2);
     } else {
-        WriteDecimalDigitTiles(data_ov054_0216ed38, (Unk0200bed4A **) data_ov000_020c6db4, mUnk_6418, 3, 2);
+        WriteDecimalDigitTiles(data_ov054_0216ed38, (OamSourceEntry **) data_ov000_020c6db4, mUnk_6418, 3, 2);
     }
 }
 

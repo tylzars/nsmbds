@@ -16,7 +16,7 @@ extern const s32 gRoamerSpeedKindByPattern[];
 extern const s32 gRoamerStartKindByPattern[];
 extern const s32 gSideImageY[];
 extern u32 gStampMask[];
-extern Unk0200bed4A *data_ov128_02101558;
+extern OamSourceEntry *data_ov128_02101558;
 
 class SideBlink {
 public:

@@ -3,7 +3,7 @@
 #include "main/code_0200ce10.h"
 #include "code_01ffc968.h"
 
-BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, Unk0200c600 *i, u8 j) {
+BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, RotationCenter *i, u8 j) {
     s32 x;
     u8 k;
     u32 v9;
@@ -11,7 +11,7 @@ BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
     u8 n;
     s32 y;
     s32 v2;
-    Unk0200bed4A o;
+    OamSourceEntry o;
     s32 w;
     s16 v7;
     u16 v11;
@@ -32,10 +32,10 @@ BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
         prod[3] = (((s64) v2 * g[3]) + 0x800) >> 12;
         v11 = data_02087704 / 4;
         Unk02087fe0 *p = &data_020877e0[data_02087704];
-        p[0].mUnk_06 = prod[0] >> 4;
-        p[1].mUnk_06 = prod[1] >> 4;
-        p[2].mUnk_06 = prod[2] >> 4;
-        p[3].mUnk_06 = prod[3] >> 4;
+        p[0].mMatrixValue = prod[0] >> 4;
+        p[1].mMatrixValue = prod[1] >> 4;
+        p[2].mMatrixValue = prod[2] >> 4;
+        p[3].mMatrixValue = prod[3] >> 4;
         data_02087704 += 4;
         s32 recip = FX_Div(0x1000, g[0]);
         s.mUnk_04 = recip < 0 ? -recip : recip;
@@ -51,9 +51,9 @@ BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
             return 0;
         }
         if ((u8) a->mUnk_06 != 1) {
-            v9 = a->mUnk_1e + (a->mUnk_0e << 2);
-            w = data_02026314[v9].mUnk_00;
-            v4 = data_02026314[v9].mUnk_01;
+            v9 = a->mSizeIndex + (a->mShapeIndex << 2);
+            w = gEntrySizes[v9].mWidth;
+            v4 = gEntrySizes[v9].mHeight;
             v7 = a->mX;
             if (v7 & 0x100) {
                 v7 = v7 | 0xfe00;
@@ -74,7 +74,7 @@ BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
             }
             if (h != 0) {
                 s16 x0 = i->mUnk_00;
-                s16 y0 = i->mUnk_02;
+                s16 y0 = i->mCenterY;
                 x -= x0;
                 y -= y0;
                 s32 yTimesV2 = func_0200b8c8_inline(y, v2);
@@ -101,13 +101,13 @@ BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
                 o.mM = n;
                 if (d & 8) {
                     o.mUnk_06 = data_02087760[f].mUnk_02;
-                    *(Unk0200bed4A *) &data_02087be0[data_020876e8] = o;
+                    *(OamSourceEntry *) &data_02087be0[data_020876e8] = o;
                     data_02087760[f].mUnk_02 = data_020876e8;
                     data_02087760[f].mUnk_06++;
                     data_020876e8--;
                 } else {
                     o.mUnk_06 = data_02087760[f].mUnk_00;
-                    *(Unk0200bed4A *) &data_02087be0[data_020876f4] = o;
+                    *(OamSourceEntry *) &data_02087be0[data_020876f4] = o;
                     data_02087760[f].mUnk_00 = data_020876f4;
                     data_02087760[f].mUnk_04++;
                     data_020876f4++;

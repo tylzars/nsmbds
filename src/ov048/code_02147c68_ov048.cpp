@@ -250,9 +250,9 @@ s32 UnkStruct_02148a5c::DrawObject() {
     UnkStruct_020391e8 v2;
     v2.mUnk_04 = 0x1000;
     v2.mUnk_08 = 0x1000;
-    Unk0200c600 v3;
+    RotationCenter v3;
     v3.mUnk_00 = 0;
-    v3.mUnk_02 = 0;
+    v3.mCenterY = 0;
     UnkStruct_02039208 v4(mUnk_5c.x, mUnk_5c.y + 0x8000, 0);
     if (mUnk_4c8 == 0) {
         AddMainOamEntriesScrolled(data_ov054_0216fd78[mUnk_4d2], v4.x, v4.y, v1 & 0xff, 0, 3, &v2, mUnk_9c.mUnk_04, &v3,

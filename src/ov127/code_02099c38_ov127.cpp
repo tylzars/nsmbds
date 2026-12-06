@@ -222,10 +222,10 @@ void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32
     func_ov130_021262dc(entries, column, row, paletteBank, priority);
 }
 
-s32 CopyEntriesWithTileOffset(Unk0200bed4A *sourceEntries, Unk0200bed4A *destEntries, s32 tileOffset) {
+s32 CopyEntriesWithTileOffset(OamSourceEntry *sourceEntries, OamSourceEntry *destEntries, s32 tileOffset) {
     s32 copiedCount = 1;
     s32 index;
-    Unk0200bed4A *destPtr = destEntries;
+    OamSourceEntry *destPtr = destEntries;
     for (index = 0; index < 16; index++) {
         destEntries[index].mUnk_00 = sourceEntries->mUnk_00;
         destEntries[index].mUnk_04 = sourceEntries->mUnk_04;
@@ -244,15 +244,15 @@ s32 CopyEntriesWithTileOffset(Unk0200bed4A *sourceEntries, Unk0200bed4A *destEnt
     return copiedCount;
 }
 
-void Unk0200bed4A::DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix) {
-    Unk0200bed4A entryCopy = *this;
+void OamSourceEntry::DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix) {
+    OamSourceEntry entryCopy = *this;
     if (gActiveScene != 0 && gActiveScene->func_v27() == 2) {
         entryCopy.mT = mT - 0x200 & 0x3ff;
     }
     DrawMatrixEntryOnScreen(&entryCopy, column, row, 0, -1, matrix);
 }
 
-void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *entries, s32 column, s32 row, void *matrix) {
+void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, void *matrix) {
     do {
         entries->DrawOnLowerWithMatrix(column, row, matrix);
     } while ((entries++)->mUnk_06 != 0xffff);

@@ -25,8 +25,8 @@ UnkStruct_02127840 *func_ov010_020fc95c(void) {
 u8 data_ov010_021277c8[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
 
 u8 *data_ov010_0212771c[2] = {data_ov010_021277c8, data_ov010_021277bc};
-Unk0200bed4A *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
-Unk0200bed4A *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
+OamSourceEntry *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
+OamSourceEntry *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
 static inline Unk02127840Fn func_ov010_021276ec_inline() {
     return &UnkStruct_02127840::func_ov010_020fc54c;
 }
@@ -172,7 +172,7 @@ s32 UnkStruct_02127840::AdvanceOnExecute() {
     return 1;
 }
 
-Unk0200bed4A *data_ov010_02127754[2] = {data_ov052_0215c828, data_ov052_0215c828};
+OamSourceEntry *data_ov010_02127754[2] = {data_ov052_0215c828, data_ov052_0215c828};
 
 s32 gOvershootScales[11] = {2048, 2432, 2816, 3200, 3584, 3968, 4352, 4736, 4352, 4096, 0};
 
@@ -355,11 +355,11 @@ void UnkStruct_02127840::InitDropIn() {
 }
 
 void UnkStruct_02127840::DrawWithStretch() {
-    Unk0200c600 v1;
+    RotationCenter v1;
     s32 fixedHorizontal = mUnk_5c.x;
     s32 fixedVertical = mUnk_5c.y;
     v1.mUnk_00 = 0;
-    v1.mUnk_02 = 16;
+    v1.mCenterY = 16;
     mScale.x = ((0x1000 - mScale.y) >> 2) + 0x1000;
     AddMainOamEntriesWithScale(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mUnk_168, 0,
                                (UnkStruct_020391e8 *) &mScale, 0, &v1, 0);

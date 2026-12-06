@@ -180,7 +180,7 @@ extern const s32 data_ov009_020d965c[];
 extern void *data_ov009_020da9e4[];
 extern void *data_ov009_020da9f0[];
 extern void *data_ov009_020daa6c[];
-extern Unk0200bed4A data_ov009_020daa54[];
+extern OamSourceEntry data_ov009_020daa54[];
 extern u16 data_ov009_020dbb88[];
 
 void func_ov009_020d8bb8(SLogo *a);

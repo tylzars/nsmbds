@@ -147,7 +147,7 @@ public:
     /* 7044 */ u8 mPieceActive[128];
     /* 70c4 */ u8 mPieceIsRemoved[128];
     /* 7144 */ UnkStruct_020030d8 mPiecePos[128];
-    /* 7744 */ UnkStruct_02125ae8 mPieceSequences[128];
+    /* 7744 */ FrameSequence mPieceSequences[128];
     /* 9344 */ s32 mPieceKind[128];
     /* 9544 */ u8 mPieceTouched[128];
     /* 95c4 */ u8 mDecorActive[128];

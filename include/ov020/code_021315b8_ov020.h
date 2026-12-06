@@ -10,7 +10,7 @@ extern const s32 data_ov020_02132f00[];
 extern const s32 data_ov020_02132f08[];
 extern const s32 data_ov020_02132f10[];
 extern const Unk020a47a0 data_ov020_02132f18;
-extern Unk0200bed4A *data_ov052_0215c43c;
+extern OamSourceEntry *data_ov052_0215c43c;
 
 void LoadNinePartQuadFiles(void);
 

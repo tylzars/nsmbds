@@ -43,8 +43,8 @@ public:
 
     /* 04 */ void *mUnk_04;
     /* 08 */ Unk02017768Fn mUnk_08;
-    /* 10 */ Unk0200bed4A mUnk_10[16];
-    /* 90 */ Unk0200bed4A mUnk_90;
+    /* 10 */ OamSourceEntry mUnk_10[16];
+    /* 90 */ OamSourceEntry mUnk_90;
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
     /* a0 */ s32 mUnk_a0;

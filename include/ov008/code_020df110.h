@@ -7,7 +7,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 
 typedef struct Unk020ea678 {
     /* 00 */ u8 *mUnk_00;
@@ -90,7 +90,7 @@ extern u8 data_ov008_020ea3a8[0x68];
 extern u8 data_ov008_020ea410[0x68];
 extern u16 data_ov008_020ea478[0x100];
 extern u16 data_ov008_020e9c48[2];
-extern Unk0200bed4A data_ov008_020e9c68;
+extern OamSourceEntry data_ov008_020e9c68;
 extern u8 data_ov008_020eaa10[0x3800];
 extern u16 data_ov008_020ee8a0;
 extern s32 data_ov008_020ee8b8;

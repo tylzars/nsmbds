@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 class Unk02044cc8;
 struct Unk02088850;
 
@@ -92,7 +92,7 @@ extern u16 data_0203ac10[22];
 extern u16 data_0203ac3c[22];
 extern Unk02010aa8 data_0203ac68;
 extern Unk02010aa8 data_0203aca4;
-extern Unk0200bed4A data_0203abb0;
+extern OamSourceEntry data_0203abb0;
 extern Unk02010aa8 data_0203ace0;
 extern u16 data_0203ad1c[40];
 extern u16 data_0203ad6c[62];

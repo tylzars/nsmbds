@@ -21,11 +21,11 @@ extern s32 data_ov127_020b1cec[];
 extern s32 data_ov127_020b1cf4[];
 extern void *data_ov127_020b1cfc[];
 
-extern Unk0200bed4A *data_ov127_020b1d10[];
-extern Unk0200bed4A data_ov127_020b1d20[];
-extern Unk0200bed4A data_ov127_020b1db8[];
-extern Unk0200bed4A data_ov127_020b1e50[];
-extern Unk0200bed4A data_ov127_020b1ee8[];
+extern OamSourceEntry *data_ov127_020b1d10[];
+extern OamSourceEntry data_ov127_020b1d20[];
+extern OamSourceEntry data_ov127_020b1db8[];
+extern OamSourceEntry data_ov127_020b1e50[];
+extern OamSourceEntry data_ov127_020b1ee8[];
 
 extern void *data_ov127_020b1f80;
 extern void *data_ov127_020b1f84;

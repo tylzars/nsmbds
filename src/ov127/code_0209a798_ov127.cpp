@@ -53,7 +53,7 @@ static inline Unk020b7260Fn DrawEntriesPulse_inline() {
     return &TouchButton::DrawEntriesPulse;
 }
 
-Unk0200bed4A *gKindEntryLists[47] = {
+OamSourceEntry *gKindEntryLists[47] = {
     data_ov127_020b1d10[0], data_ov127_020b1d10[2], data_ov127_020b1f8c,    data_ov127_020b1fc8,
     data_ov127_020b1fe4,    data_ov127_020b1fb0,    data_ov127_020b1fb8,    data_ov127_020b1fd0,
     data_ov127_020b1f84,    data_ov127_020b1fec,    data_ov127_020b1fc0,    data_ov127_020b1fd8,
@@ -571,7 +571,7 @@ void TouchButton::func_ov127_0209c464() {
     if (mProgress == 0) {
         return;
     }
-    Unk0200bed4A *entry = mEntries;
+    OamSourceEntry *entry = mEntries;
     s32 scale;
     s32 spreadRemaining;
     if (mProgress < 0x1e000) {
@@ -624,7 +624,7 @@ void TouchButton::DrawEntriesBigGrowThenPulse() {
     if (mProgress == 0) {
         return;
     }
-    Unk0200bed4A *entry = mEntries;
+    OamSourceEntry *entry = mEntries;
     s32 scale;
     s32 spreadRemaining;
     if (mProgress < 0x1e000) {
@@ -677,7 +677,7 @@ void TouchButton::DrawEntriesGrowThenPulse() {
     if (mProgress == 0) {
         return;
     }
-    Unk0200bed4A *entry = mEntries;
+    OamSourceEntry *entry = mEntries;
     s32 scale;
     s32 spreadRemaining;
     if (mProgress < 0x1e000) {
@@ -782,7 +782,7 @@ void TouchButton::func_ov127_0209bbd8() {
     if (mProgress == 0) {
         return;
     }
-    Unk0200bed4A *entry = mEntries;
+    OamSourceEntry *entry = mEntries;
     if (mProgress < 0x18000) {
         s32 scale = 0x2000;
         s32 inverseScale;
@@ -820,7 +820,7 @@ void TouchButton::DrawEntriesShrinkInThenRock() {
     if (mProgress == 0) {
         return;
     }
-    Unk0200bed4A *entry = mEntries;
+    OamSourceEntry *entry = mEntries;
     if (mProgress < 0x18000) {
         s32 scale = 0x2000;
         s32 inverseScale;
@@ -869,7 +869,7 @@ void TouchButton::AdvanceGrowAndSlideThenBurst() {
 
 void TouchButton::DrawEntriesGrowAndSpread() {
     s32 scale;
-    Unk0200bed4A *entry;
+    OamSourceEntry *entry;
     s32 spreadRemaining;
     s32 inverseScale;
     u32 spreadFraction;
@@ -951,7 +951,7 @@ void TouchButton::func_ov127_0209b6a8() {
 }
 
 void TouchButton::DrawEntriesPulse() {
-    Unk0200bed4A *entry = mEntries;
+    OamSourceEntry *entry = mEntries;
     s32 wavePosition = mProgress >> 2;
     s32 entryPosition = 0x1000;
     s32 distance;
@@ -1003,7 +1003,7 @@ void TouchButton::AdvanceProgressCycle() {
 }
 
 void TouchButton::DrawEntriesRocking() {
-    Unk0200bed4A *entry = mEntries;
+    OamSourceEntry *entry = mEntries;
     s32 angle = (u16) mProgress;
     s32 matrix[4];
     s32 rockAngle;
@@ -1170,7 +1170,7 @@ void TouchButton::DrawEntriesBobbing() {
 void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle) {
     u8 *primaryVram;
     u8 *secondaryVram;
-    Unk0200bed4A *entryList;
+    OamSourceEntry *entryList;
     Unk020a6d00 slotFirstTiles;
     s32 i;
 
@@ -1380,7 +1380,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         s32 playerCount = 0;
         s32 placedCount = 0;
         s16 entryOffset;
-        Unk0200bed4A **playerLists = data_ov127_020b22c8;
+        OamSourceEntry **playerLists = data_ov127_020b22c8;
 
         mDrawFunc = DrawEntriesAndPlayerEntries_inline();
         for (i = 0; i < 4; i++) {

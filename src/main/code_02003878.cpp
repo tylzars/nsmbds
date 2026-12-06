@@ -17,11 +17,11 @@
 #include "code_02046644.h"
 #include "code_0205582c.h"
 
-extern Unk0200bed4A data_0203970c;
-extern Unk0200bed4A data_02039714;
-extern Unk0200bed4A data_0203971c;
-extern Unk0200bed4A data_02039724;
-extern Unk0200bed4A data_0203972c[2];
+extern OamSourceEntry data_0203970c;
+extern OamSourceEntry data_02039714;
+extern OamSourceEntry data_0203971c;
+extern OamSourceEntry data_02039724;
+extern OamSourceEntry data_0203972c[2];
 extern Unk02039774 data_02039774[2];
 extern Unk02039774 data_020397a8[8];
 
@@ -44,16 +44,16 @@ static inline void (UnkStruct_02003878::*func_02003d3c_inline())() {
     return &UnkStruct_02003878::func_02003d3c;
 }
 
-Unk0200bed4A data_0203973c[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
+OamSourceEntry data_0203973c[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
 Unk0203974c data_0203974c = {data_020397a8, 8, data_02039774, 2};
 Unk02039774 data_02039774[2] = {{&data_02039714, 0xc, 0}, {&data_02039724, 0xc, 0}};
-Unk0200bed4A data_0203975c[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
+OamSourceEntry data_0203975c[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
 Unk02039774 data_020397a8[8] = {{&data_0203971c, 6, 0}, {data_0203972c, 6, 0},  {&data_0203971c, 6, 0},
                                 {data_0203972c, 6, 0},  {&data_0203971c, 6, 0}, {data_0203972c, 6, 0},
                                 {&data_0203971c, 6, 0}, {data_0203972c, 6, 0}};
-Unk0200bed4A data_0203972c[2] = {{{0x41f800f0}, {0x1c}}, {{0x41f800e0}, {0xffff0020}}};
-Unk0200bed4A *data_0203978c[7] = {data_0203975c,  &data_0203971c, data_0203972c, data_0203973c,
-                                  &data_0203970c, &data_02039714, &data_02039724};
+OamSourceEntry data_0203972c[2] = {{{0x41f800f0}, {0x1c}}, {{0x41f800e0}, {0xffff0020}}};
+OamSourceEntry *data_0203978c[7] = {data_0203975c,  &data_0203971c, data_0203972c, data_0203973c,
+                                    &data_0203970c, &data_02039714, &data_02039724};
 
 void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c) {
     data_02085894[1] = a;
@@ -62,8 +62,8 @@ void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c) {
 }
 
 void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
-    Unk0200bed4A w;
-    Unk0200c600 q;
+    OamSourceEntry w;
+    RotationCenter q;
     s32 i;
     u8 *m;
     Unk02003bf8C *p;
@@ -80,7 +80,7 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
     u32 k;
     s32 l;
     q.mUnk_00 = 0;
-    q.mUnk_02 = 0;
+    q.mCenterY = 0;
     v3 = data_02085894[1];
     x = a->mX;
     y = a->mY;
@@ -112,14 +112,14 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
 
         case 1:
             t = (m[1] + 1) / 2;
-            q.mUnk_02 = t;
+            q.mCenterY = t;
             k = y - t;
             y = k + v2;
             break;
 
         case 2:
             t = m[1];
-            q.mUnk_02 = t;
+            q.mCenterY = t;
             h = y - t;
             y = h + v2;
             break;
@@ -165,15 +165,15 @@ void func_0200421c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8
     Unk02003bf8B *p = data_0208588c[0]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
-    AddMainOamEntriesWithScale((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (UnkStruct_020391e8 *) e, f,
-                               (Unk0200c600 *) g, h);
+    AddMainOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (UnkStruct_020391e8 *) e, f,
+                               (RotationCenter *) g, h);
 }
 
 void func_0200419c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
     Unk02003bf8B *p = data_0208588c[1]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
-    AddSubOamEntriesWithScale((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
+    AddSubOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (RotationCenter *) g, h);
 }
 
 void UnkStruct_02003878::LoadSubScreen() {
@@ -258,7 +258,7 @@ void UnkStruct_02003878::func_02003e20() {
     AddSubOamEntriesWithScale(data_0203978c[0], mUnk_50, mUnk_52, 16, 0, 0, 0, 0, 0, 0);
 }
 
-Unk0200bed4A data_0203970c = {{0x41f800f0}, {0xffff002a}};
+OamSourceEntry data_0203970c = {{0x41f800f0}, {0xffff002a}};
 
 static inline void (UnkStruct_02003878::*func_02003940_inline())() {
     return &UnkStruct_02003878::func_02003940;
@@ -282,7 +282,7 @@ void UnkStruct_02003878::func_02003d3c() {
     }
 }
 
-Unk0200bed4A data_02039714 = {{0x41f800f0}, {0xffff002e}};
+OamSourceEntry data_02039714 = {{0x41f800f0}, {0xffff002e}};
 
 void UnkStruct_02003878::func_02003cc8() {
     mUnk_58 = 0;
@@ -329,9 +329,9 @@ void UnkStruct_02003878::func_02003ba0() {
     AddSubOamEntriesWithScale(data_0203978c[4], mUnk_4c, mUnk_4e, 16, 0, 0, 0, 0, NULL, 0);
 }
 
-Unk0200bed4A data_02039724 = {{0x51f800f0}, {0xffff002e}};
+OamSourceEntry data_02039724 = {{0x51f800f0}, {0xffff002e}};
 
-Unk0200bed4A data_0203971c = {{0x41f800f0}, {0xffff0018}};
+OamSourceEntry data_0203971c = {{0x41f800f0}, {0xffff0018}};
 
 void UnkStruct_02003878::func_02003b54() {
     mUnk_58 = 1;

@@ -25,19 +25,19 @@ void ResetOamBuffers(void) {
     b = data_0202630c[1];
     FillWordPairs(a, b, data_020877e0, 0x400);
     FillWordPairs(a, b, data_02087be0, 0x400);
-    FillWordPairs(a, b, data_02087fe0, 0x400);
-    FillWordPairs(a, b, data_020883e0, 0x400);
+    FillWordPairs(a, b, gSubOamRecords, 0x400);
+    FillWordPairs(a, b, gSubEntryPool, 0x400);
     MIi_CpuClearFast(0, data_02087760, 0x40);
-    MIi_CpuClearFast(0, data_020877a0, 0x40);
+    MIi_CpuClearFast(0, gSubEntryLists, 0x40);
     data_020876e4 = 0x80;
     data_020876f4 = 0;
     data_020876e8 = 0x7f;
     data_02087708 = data_02087704;
     data_02087704 = 16;
-    data_020876ec = 0x80;
-    data_020876f0 = 0;
-    data_020876e0 = 0x7f;
-    data_020876f8 = 0;
+    gSubRemainingEntryCount = 0x80;
+    gSubFirstNextIndex = 0;
+    gSubSecondNextIndex = 0x7f;
+    gSubMatrixRecordCount = 0;
 }
 
 void func_0200dc48(void) {
@@ -59,10 +59,10 @@ void func_0200dc48(void) {
             m.mUnk_0c = -m.mUnk_0c;
         }
         Unk02087fe0 *n = &data_020877e0[j];
-        n[0].mUnk_06 = m.mUnk_00 >> 4;
-        n[1].mUnk_06 = m.mUnk_04 >> 4;
-        n[2].mUnk_06 = m.mUnk_08 >> 4;
-        n[3].mUnk_06 = m.mUnk_0c >> 4;
+        n[0].mMatrixValue = m.mUnk_00 >> 4;
+        n[1].mMatrixValue = m.mUnk_04 >> 4;
+        n[2].mMatrixValue = m.mUnk_08 >> 4;
+        n[3].mMatrixValue = m.mUnk_0c >> 4;
         j += 4;
         s32 recip = FX_Div(0x1000, m.mUnk_00);
         if (recip < 0) {
@@ -111,56 +111,56 @@ void BuildAndUploadOam(void) {
     }
     k = 0;
     for (i = 0; i < 8; i++) {
-        n2 = data_020877a0[i].mUnk_04;
+        n2 = gSubEntryLists[i].mUnk_04;
         d = k + n2 - 1;
-        s = data_020877a0[i].mUnk_00;
+        s = gSubEntryLists[i].mUnk_00;
         for (j = 0; j < n2; j++) {
-            data_02087fe0[d].mUnk_00 = data_020883e0[s].mUnk_00;
-            data_02087fe0[d].mUnk_04h = data_020883e0[s].mUnk_04h;
-            s = data_020883e0[s].mUnk_06;
+            gSubOamRecords[d].mUnk_00 = gSubEntryPool[s].mUnk_00;
+            gSubOamRecords[d].mUnk_04h = gSubEntryPool[s].mUnk_04h;
+            s = gSubEntryPool[s].mUnk_06;
             d--;
         }
         k += n2;
         d = k;
-        s = data_020877a0[i].mUnk_02;
-        n2 = data_020877a0[i].mUnk_06;
+        s = gSubEntryLists[i].mUnk_02;
+        n2 = gSubEntryLists[i].mUnk_06;
         for (j = 0; j < n2; j++) {
-            data_02087fe0[d].mUnk_00 = data_020883e0[s].mUnk_00;
-            data_02087fe0[d].mUnk_04h = data_020883e0[s].mUnk_04h;
-            s = data_020883e0[s].mUnk_06;
+            gSubOamRecords[d].mUnk_00 = gSubEntryPool[s].mUnk_00;
+            gSubOamRecords[d].mUnk_04h = gSubEntryPool[s].mUnk_04h;
+            s = gSubEntryPool[s].mUnk_06;
             d++;
         }
         k += n2;
     }
     func_02007684(data_020877e0, 0x400);
     GX_LoadOAM(data_020877e0, 0, 0x400);
-    func_02007684(data_02087fe0, 0x400);
-    GXS_LoadOAM(data_02087fe0, 0, 0x400);
+    func_02007684(gSubOamRecords, 0x400);
+    GXS_LoadOAM(gSubOamRecords, 0, 0x400);
 }
 
 u16 data_020876e8;
 u16 data_020876e4;
-u16 data_020876e0;
+u16 gSubSecondNextIndex;
 u16 data_020876f4;
-u16 data_020876ec;
-u16 data_020876f0;
+u16 gSubRemainingEntryCount;
+u16 gSubFirstNextIndex;
 Unk02087710 *data_02087710;
 s32 data_0208770c;
-s32 data_020876f8;
+s32 gSubMatrixRecordCount;
 s32 data_020876fc;
 u32 data_02087700;
 s32 data_02087704;
 u32 data_02087708;
 UnkStruct_020030d8 data_02087720[4];
 Unk020877a0 data_02087760[8];
-Unk020877a0 data_020877a0[8];
+Unk020877a0 gSubEntryLists[8];
 Unk020883e0 data_02087be0[128];
-Unk02087fe0 data_02087fe0[128];
+Unk02087fe0 gSubOamRecords[128];
 Unk02087fe0 data_020877e0[128];
-Unk020883e0 data_020883e0[128];
+Unk020883e0 gSubEntryPool[128];
 
-BOOL AddMainOamEntriesWithScale(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
-                                Unk0200c600 *i, u8 j) {
+BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+                                RotationCenter *i, u8 j) {
     MtxFx22 m;
     s32 p;
     u16 r;
@@ -186,10 +186,10 @@ BOOL AddMainOamEntriesWithScale(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f
     if (p < 0x1000 || (m.mElements[3] < 0 ? -m.mElements[3] : m.mElements[3]) < 0x1000 || h != 0) {
         Unk0200c600A v;
         v.mUnk_00 = 0;
-        v.mUnk_02 = 0;
+        v.mCenterY = 0;
         if (i != 0) {
             v.mUnk_00 = i->mUnk_00;
-            v.mUnk_02 = i->mUnk_02;
+            v.mCenterY = i->mCenterY;
         }
         Unk0200c600A w = v;
         return func_0200c7d4(a, b, c, d, e, f, m.mElements, -1, h, &w, j);
@@ -197,8 +197,8 @@ BOOL AddMainOamEntriesWithScale(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f
         return func_0200ce10(a, b, c, d, e, f, m.mElements, -1, j);
     }
 }
-void AddMainOamEntriesScrolled(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
-                               Unk0200c600 *i, u8 j) {
+void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+                               RotationCenter *i, u8 j) {
     s32 m[4];
     s32 p;
     s32 k;
@@ -253,10 +253,10 @@ void AddMainOamEntriesScrolled(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, 
     if (p < 0x1000 || (m[3] < 0 ? -m[3] : m[3]) < 0x1000 || h != 0) {
         Unk0200c600A v;
         v.mUnk_00 = 0;
-        v.mUnk_02 = 0;
+        v.mCenterY = 0;
         if (i != NULL) {
             v.mUnk_00 = i->mUnk_00;
-            v.mUnk_02 = i->mUnk_02;
+            v.mCenterY = i->mCenterY;
         }
         Unk0200c600A w = v;
         func_0200c7d4(a, b, c, d, e, f, m, k, h, &w, j);
@@ -265,8 +265,8 @@ void AddMainOamEntriesScrolled(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, 
     }
 }
 
-BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
-    Unk0200bed4A o;
+BOOL func_0200d2a4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
+    OamSourceEntry o;
     u32 g;
     u32 h;
     u32 k;
@@ -287,23 +287,23 @@ BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
             return 0;
         }
         if ((u8) a->mUnk_06 != 1) {
-            v1 = a->mUnk_1e + (a->mUnk_0e << 2);
+            v1 = a->mSizeIndex + (a->mShapeIndex << 2);
             v3 = a->mX;
             if (v3 & 0x100) {
                 v3 = v3 | 0xfe00;
             }
             if (h != 0) {
-                x = b - v3 - data_02026314[v1].mUnk_00;
+                x = b - v3 - gEntrySizes[v1].mWidth;
             } else {
                 x = b + v3;
             }
-            if (x >= -data_02026314[v1].mUnk_00 && x < 256) {
+            if (x >= -gEntrySizes[v1].mWidth && x < 256) {
                 if (k != 0) {
-                    y = c - a->mUnk_00s - data_02026314[v1].mUnk_01;
+                    y = c - a->mUnk_00s - gEntrySizes[v1].mHeight;
                 } else {
                     y = c + a->mUnk_00s;
                 }
-                if (y >= -data_02026314[v1].mUnk_01 && y < 192) {
+                if (y >= -gEntrySizes[v1].mHeight && y < 192) {
                     o.mUnk_00 = a->mUnk_00 & 0xc000fc00;
                     o.mUnk_04h = a->mUnk_04h & ~0xf000;
                     o.mX = x;
@@ -314,13 +314,13 @@ BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
                     o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = data_02087760[f].mUnk_02;
-                        *(Unk0200bed4A *) &data_02087be0[data_020876e8] = o;
+                        *(OamSourceEntry *) &data_02087be0[data_020876e8] = o;
                         data_02087760[f].mUnk_02 = data_020876e8;
                         data_02087760[f].mUnk_06++;
                         data_020876e8--;
                     } else {
                         o.mUnk_06 = data_02087760[f].mUnk_00;
-                        *(Unk0200bed4A *) &data_02087be0[data_020876f4] = o;
+                        *(OamSourceEntry *) &data_02087be0[data_020876f4] = o;
                         data_02087760[f].mUnk_00 = data_020876f4;
                         data_02087760[f].mUnk_04++;
                         data_020876f4++;
@@ -340,12 +340,12 @@ BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
     return 1;
 }
 
-BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, u8 j) {
+BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, u8 j) {
     s32 x;
     u32 v9;
     s32 w;
     s16 v7;
-    Unk0200bed4A o;
+    OamSourceEntry o;
     s32 v4;
     Unk02087fe0 *p;
     s32 y;
@@ -363,10 +363,10 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
         func_0200b8a4((Unk0200ace4 *) g, (Unk0200ace4 *) m);
         v11 = data_02087704 / 4;
         p = &data_020877e0[data_02087704];
-        p[0].mUnk_06 = m[0] >> 4;
-        p[1].mUnk_06 = m[1] >> 4;
-        p[2].mUnk_06 = m[2] >> 4;
-        p[3].mUnk_06 = m[3] >> 4;
+        p[0].mMatrixValue = m[0] >> 4;
+        p[1].mMatrixValue = m[1] >> 4;
+        p[2].mMatrixValue = m[2] >> 4;
+        p[3].mMatrixValue = m[3] >> 4;
         data_02087704 += 4;
         s32 recip = FX_Div(0x1000, g[0]);
         s.mUnk_04 = recip < 0 ? -recip : recip;
@@ -382,9 +382,9 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
             return 0;
         }
         if ((u8) a->mUnk_06 != 1) {
-            v9 = a->mUnk_1e + (a->mUnk_0e << 2);
-            w = data_02026314[v9].mUnk_00;
-            v4 = data_02026314[v9].mUnk_01;
+            v9 = a->mSizeIndex + (a->mShapeIndex << 2);
+            w = gEntrySizes[v9].mWidth;
+            v4 = gEntrySizes[v9].mHeight;
             v7 = a->mX;
             if (v7 & 0x100) {
                 v7 = v7 | 0xfe00;
@@ -415,13 +415,13 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
                     o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = data_02087760[f].mUnk_02;
-                        *(Unk0200bed4A *) &data_02087be0[data_020876e8] = o;
+                        *(OamSourceEntry *) &data_02087be0[data_020876e8] = o;
                         data_02087760[f].mUnk_02 = data_020876e8;
                         data_02087760[f].mUnk_06++;
                         data_020876e8--;
                     } else {
                         o.mUnk_06 = data_02087760[f].mUnk_00;
-                        *(Unk0200bed4A *) &data_02087be0[data_020876f4] = o;
+                        *(OamSourceEntry *) &data_02087be0[data_020876f4] = o;
                         data_02087760[f].mUnk_00 = data_020876f4;
                         data_02087760[f].mUnk_04++;
                         data_020876f4++;
@@ -442,5 +442,5 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
 }
 
 const u32 data_0202630c[2] = {704, 0};
-const Unk02026314 data_02026314[12] = {{8, 8},   {16, 16}, {32, 32}, {64, 64}, {16, 8},  {32, 8},
-                                       {32, 16}, {64, 32}, {8, 16},  {8, 32},  {16, 32}, {32, 64}};
+const EntrySize gEntrySizes[12] = {{8, 8},   {16, 16}, {32, 32}, {64, 64}, {16, 8},  {32, 8},
+                                   {32, 16}, {64, 32}, {8, 16},  {8, 32},  {16, 32}, {32, 64}};

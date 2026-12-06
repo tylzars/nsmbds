@@ -91,7 +91,7 @@ extern const s16 data_ov012_02131f38[8];
 extern const s32 data_ov012_02131f48[4];
 extern const s32 data_ov012_02131f58[7];
 extern const s32 data_ov012_02131f74[9];
-extern Unk0200bed4A *data_ov054_0216fd50[];
+extern OamSourceEntry *data_ov054_0216fd50[];
 
 extern s32 data_ov000_020ca8bc;
 extern s32 data_ov000_020ca8b4;

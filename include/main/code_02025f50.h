@@ -5,13 +5,13 @@
 
 struct Unk020247c8;
 
-class UnkStruct_0203d054 {
+class VirtualRoot {
 public:
-    UnkStruct_0203d054() {}
-    virtual ~UnkStruct_0203d054();
+    VirtualRoot() {}
+    virtual ~VirtualRoot();
 };
 
-class UnkStruct_02023a8c : public UnkStruct_0203d054 {
+class UnkStruct_02023a8c : public VirtualRoot {
 public:
     UnkStruct_02023a8c();
     virtual ~UnkStruct_02023a8c();

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0200a234.h"
 
-struct Unk0200bed4A;
+struct OamSourceEntry;
 
 struct Unk02055978;
 class UnkStruct_020391e8;
@@ -35,7 +35,7 @@ struct Unk02003bf8C {
 };
 
 struct Unk02039774 {
-    /* 00 */ const Unk0200bed4A *mUnk_00;
+    /* 00 */ const OamSourceEntry *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
@@ -48,7 +48,7 @@ struct Unk0203974c {
 };
 
 extern Unk0203974c data_0203974c;
-extern Unk0200bed4A *data_0203978c[7];
+extern OamSourceEntry *data_0203978c[7];
 
 void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c);
 void func_0200429c(Unk02003bf8D *out, s32 idx);
