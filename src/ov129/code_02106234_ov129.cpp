@@ -3,109 +3,109 @@
 #include "main/code_02021d78.h"
 #include "main/code_02010094.h"
 
-void Unk02105e3cB::func_ov129_021066e0(s32 b, UnkStruct_020391e8 *c) {
-    mUnk_78 -= b;
-    if (mUnk_78 < 0x4000) {
-        mUnk_78 = 0x4000;
+void Unk02105e3cB::ShrinkRadiusWithBurst(s32 shrinkAmount, UnkStruct_020391e8 *contactPosPtr) {
+    mRadius -= shrinkAmount;
+    if (mRadius < 0x4000) {
+        mRadius = 0x4000;
     }
-    if (b < 0x800) {
+    if (shrinkAmount < 0x800) {
         return;
     }
-    s32 m = mUnk_78;
-    s32 k = mUnk_04->mUnk_f3c[data_020887f0].mUnk_08 - c->mUnk_08 + 0x110000;
-    s32 h = c->mUnk_04 - 0x80000;
-    UnkStruct_02039208 v1(h, k, m);
-    u32 d;
+    s32 radius = mRadius;
+    s32 burstRow = mScene->mScrollPosByPlayer[data_020887f0].mUnk_08 - contactPosPtr->mUnk_08 + 0x110000;
+    s32 burstColumn = contactPosPtr->mUnk_04 - 0x80000;
+    UnkStruct_02039208 burstPos(burstColumn, burstRow, radius);
+    u32 firstBurstId;
     {
-        UnkStruct_02039208 v2(h, k, m);
-        d = func_02022890(0, 4, v2, 0, 0, 0, 0);
+        UnkStruct_02039208 firstBurstPos(burstColumn, burstRow, radius);
+        firstBurstId = func_02022890(0, 4, firstBurstPos, 0, 0, 0, 0);
     }
-    u32 e;
+    u32 secondBurstId;
     {
-        UnkStruct_02039208 v3(v1);
-        e = func_02022890(0, 5, v3, 0, 0, 0, 0);
+        UnkStruct_02039208 secondBurstPos(burstPos);
+        secondBurstId = func_02022890(0, 5, secondBurstPos, 0, 0, 0, 0);
     }
-    Unk02021bf0 *f = func_02022a04(d);
-    if (f != 0) {
-        f->mUnk_5c = (s16) ((mUnk_78 - 0x4000) * 11 / 60 + 0x3000);
-        f->mUnk_68 = (s16) ((mUnk_78 - 0x4000) * 36 / 10 / 60 + 0x1333);
-        f->mUnk_6c = (s16) ((mUnk_78 - 0x4000) * 26 / 10 / 60 + 0x1666);
-        f->mUnk_70 = (s16) ((mUnk_78 - 0x4000) * 8 / 10 / 60 + 0x666);
+    Unk02021bf0 *firstBurstPtr = func_02022a04(firstBurstId);
+    if (firstBurstPtr != 0) {
+        firstBurstPtr->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
+        firstBurstPtr->mUnk_68 = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
+        firstBurstPtr->mUnk_6c = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
+        firstBurstPtr->mUnk_70 = (s16) ((mRadius - 0x4000) * 8 / 10 / 60 + 0x666);
     }
-    Unk02021bf0 *g = func_02022a04(e);
-    if (g != 0) {
-        g->mUnk_68 = (s16) ((mUnk_78 - 0x4000) * 62 / 10 / 60 + 0x1ccc);
-        g->mUnk_70 = (s16) ((mUnk_78 - 0x4000) * 45 / 10 / 60 + 0x1800);
+    Unk02021bf0 *secondBurstPtr = func_02022a04(secondBurstId);
+    if (secondBurstPtr != 0) {
+        secondBurstPtr->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
+        secondBurstPtr->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
     }
-    if (mUnk_04->mUnk_f28 == 1) {
-        if (mUnk_08 == data_020887f0) {
-            func_ov130_02123270(0x11f, c->mUnk_04);
+    if (mScene->mState == 1) {
+        if (mPlayerIndex == data_020887f0) {
+            func_ov130_02123270(0x11f, contactPosPtr->mUnk_04);
         } else {
-            mUnk_04->func_ov129_02102f9c(0xd8, (s32 *) c);
+            mScene->StartSoundByVerticalDistance(0xd8, (s32 *) contactPosPtr);
         }
     }
 }
 
-void Unk02105e3cB::func_ov129_02106660() {
-    if (mUnk_48.mUnk_04 == 0 && mUnk_48.mUnk_08 == 0) {
+void Unk02105e3cB::BrakeVelocityAfterFinish() {
+    if (mVelocity.mUnk_04 == 0 && mVelocity.mUnk_08 == 0) {
         return;
     }
-    s32 a = mUnk_48.func_02045e10();
-    if (mUnk_10.mUnk_08 < 0xc0000) {
-        a -= 0x80;
+    s32 speed = mVelocity.func_02045e10();
+    if (mPos.mUnk_08 < 0xc0000) {
+        speed -= 0x80;
     }
-    if (a < 0) {
-        mUnk_48.mUnk_04 = 0;
-        mUnk_48.mUnk_08 = 0;
+    if (speed < 0) {
+        mVelocity.mUnk_04 = 0;
+        mVelocity.mUnk_08 = 0;
         return;
     }
-    if (mUnk_48.func_02045cd0() == 0) {
+    if (mVelocity.func_02045cd0() == 0) {
         return;
     }
-    mUnk_48.func_02045f14(a);
+    mVelocity.func_02045f14(speed);
 }
 
-void Unk02105e3cB::func_ov129_021065fc() {
-    if (mUnk_48.mUnk_04 == 0 && mUnk_48.mUnk_08 == 0) {
+void Unk02105e3cB::AccelerateVelocity() {
+    if (mVelocity.mUnk_04 == 0 && mVelocity.mUnk_08 == 0) {
         return;
     }
-    s32 a = mUnk_48.func_02045e10() + 0x100;
-    if (a >= 0x8000) {
-        a = 0x8000;
+    s32 speed = mVelocity.func_02045e10() + 0x100;
+    if (speed >= 0x8000) {
+        speed = 0x8000;
     }
-    if (mUnk_48.func_02045cd0() == 0) {
+    if (mVelocity.func_02045cd0() == 0) {
         return;
     }
-    mUnk_48.func_02045f14(a);
+    mVelocity.func_02045f14(speed);
 }
 
-BOOL Unk02105e3cB::func_ov129_021063ac(UnkStruct_020391e8 *a) {
-    s32 b = a->mUnk_08;
-    if (b < 0) {
+BOOL Unk02105e3cB::IsPointSolid(UnkStruct_020391e8 *pointPtr) {
+    s32 fixedRow = pointPtr->mUnk_08;
+    if (fixedRow < 0) {
         return 1;
     }
-    if (b >= mUnk_04->mUnk_103c << 16) {
+    if (fixedRow >= mScene->mRowCount << 16) {
         return 1;
     }
-    if (b >= mUnk_04->mUnk_f3c[mUnk_08].mUnk_08 + 0x1d0000) {
+    if (fixedRow >= mScene->mScrollPosByPlayer[mPlayerIndex].mUnk_08 + 0x1d0000) {
         return 1;
     }
-    s32 c = a->mUnk_04;
-    if (c < 0) {
+    s32 fixedColumn = pointPtr->mUnk_04;
+    if (fixedColumn < 0) {
         return 1;
     }
-    if (c >= 0x100000) {
+    if (fixedColumn >= 0x100000) {
         return 1;
     }
-    s32 d =
-        (b < 0) ? (mUnk_04->mUnk_1044[(c >> 12) / 16][0]) : (mUnk_04->mUnk_1044[(c >> (u32) 12) / 16][(b >> 12) / 16]);
-    s32 e = b >> 12;
-    s32 f = c >> 12;
-    s32 g = e & 15;
-    s32 h = f & 15;
-    s32 k = h + g;
-    s32 m = h - g;
-    switch (d) {
+    s32 tileKind = (fixedRow < 0) ? (mScene->mTileKinds[(fixedColumn >> 12) / 16][0])
+                                  : (mScene->mTileKinds[(fixedColumn >> (u32) 12) / 16][(fixedRow >> 12) / 16]);
+    s32 pixelRow = fixedRow >> 12;
+    s32 pixelColumn = fixedColumn >> 12;
+    s32 localRow = pixelRow & 15;
+    s32 localColumn = pixelColumn & 15;
+    s32 inTileTotal = localColumn + localRow;
+    s32 inTileDifference = localColumn - localRow;
+    switch (tileKind) {
         case 0:
             return 0;
 
@@ -118,36 +118,36 @@ BOOL Unk02105e3cB::func_ov129_021063ac(UnkStruct_020391e8 *a) {
         case 2:
 
         case 14:
-            return (c >> 12 & 8) == 0;
+            return (fixedColumn >> 12 & 8) == 0;
 
         case 3:
-            return k < 24;
+            return inTileTotal < 24;
 
         case 4:
-            return k < 8;
+            return inTileTotal < 8;
 
         case 5:
-            return m < 8;
+            return inTileDifference < 8;
 
         case 6:
-            return m < -8;
+            return inTileDifference < -8;
 
         case 7:
 
         case 15:
-            return (c >> 12 & 8) != 0;
+            return (fixedColumn >> 12 & 8) != 0;
 
         case 8:
-            return m >= 8;
+            return inTileDifference >= 8;
 
         case 9:
-            return m >= -8;
+            return inTileDifference >= -8;
 
         case 10:
-            return k >= 24;
+            return inTileTotal >= 24;
 
         case 11:
-            return k >= 8;
+            return inTileTotal >= 8;
 
         case 12:
             return 0;
@@ -157,27 +157,29 @@ BOOL Unk02105e3cB::func_ov129_021063ac(UnkStruct_020391e8 *a) {
     }
 }
 
-BOOL Unk02105e3cB::func_ov129_02106234(UnkStruct_020391e8 *a) {
+BOOL Unk02105e3cB::TryMarkPieceTouchedOrRemoved(UnkStruct_020391e8 *pointPtr) {
     for (s32 i = 0; i < 128; i++) {
-        if (mUnk_04->mUnk_7044[i] == 1 && mUnk_04->mUnk_70c4[i] == 0) {
-            s32 b = mUnk_04->mUnk_7144[i].mUnk_04;
-            s32 c = a->mUnk_04;
-            if (c < b + 0x10000 && c >= b - 0x10000) {
-                s32 d = mUnk_04->mUnk_7144[i].mUnk_08;
-                s32 e = a->mUnk_08;
-                if (e < d + 0x8000 && e >= d - 0x8000) {
-                    s32 f = d - e;
-                    s32 g = b - c;
-                    if ((s32) ((s64) g * g + 0x800 >> 12) + (s32) ((s64) f * f + 0x800 >> 12) / 4 <= 0x100000) {
-                        mUnk_04->mUnk_9544[i] = 1;
-                        if (mUnk_04->mUnk_9344[i] == 1) {
-                            mUnk_17a = 1;
-                            UnkStruct_020030d8 *h = &mUnk_04->mUnk_7144[i];
-                            mUnk_7c.mUnk_04 = h->mUnk_04;
-                            mUnk_7c.mUnk_08 = h->mUnk_08;
-                        } else if (mUnk_04->mUnk_9344[i] == 2) {
-                            mUnk_04->mUnk_70c4[i] = 1;
-                            mUnk_04->mUnk_7744[i].mUnk_31 = 1;
+        if (mScene->mPieceActive[i] == 1 && mScene->mPieceIsRemoved[i] == 0) {
+            s32 pieceColumn = mScene->mPiecePos[i].mUnk_04;
+            s32 pointColumn = pointPtr->mUnk_04;
+            if (pointColumn < pieceColumn + 0x10000 && pointColumn >= pieceColumn - 0x10000) {
+                s32 pieceRow = mScene->mPiecePos[i].mUnk_08;
+                s32 pointRow = pointPtr->mUnk_08;
+                if (pointRow < pieceRow + 0x8000 && pointRow >= pieceRow - 0x8000) {
+                    s32 rowDelta = pieceRow - pointRow;
+                    s32 columnDelta = pieceColumn - pointColumn;
+                    if ((s32) ((s64) columnDelta * columnDelta + 0x800 >> 12) +
+                            (s32) ((s64) rowDelta * rowDelta + 0x800 >> 12) / 4 <=
+                        0x100000) {
+                        mScene->mPieceTouched[i] = 1;
+                        if (mScene->mPieceKind[i] == 1) {
+                            mUpperPieceTouched = 1;
+                            UnkStruct_020030d8 *piecePtr = &mScene->mPiecePos[i];
+                            mUpperPiecePos.mUnk_04 = piecePtr->mUnk_04;
+                            mUpperPiecePos.mUnk_08 = piecePtr->mUnk_08;
+                        } else if (mScene->mPieceKind[i] == 2) {
+                            mScene->mPieceIsRemoved[i] = 1;
+                            mScene->mPieceSequences[i].mUnk_31 = 1;
                         }
                         return 1;
                     }

@@ -1,47 +1,47 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02010094.h"
 
-void UnkStruct_02105e3c::func_ov129_0210411c() {
-    mUnk_1034 = 0x2fc0;
-    mUnk_1038 = 400;
-    mUnk_103c = 768;
+void UnkStruct_02105e3c::ResetGame() {
+    mStartY = 0x2fc0;
+    mFinishY = 400;
+    mRowCount = 768;
     reg_GX_POWCNT &= ~0x8000;
-    mUnk_f2c = 1;
+    mMainOnBottom = 1;
     func_ov127_02099af0(80);
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_1014[i] != 0) {
-            mUnk_1014[i]->func_ov129_021076ec();
-            mUnk_f24[i] = 0;
-            mUnk_f0c[i] = 0;
-            s32 a = mUnk_1014[i]->mUnk_10.mUnk_08;
-            mUnk_f3c[i].mUnk_04 = 0;
-            mUnk_f3c[i].mUnk_08 = a - 0x190000;
-            mUnk_1024[i] = 0;
+        if (mPlayers[i] != 0) {
+            mPlayers[i]->ResetToStartPos();
+            mIsFinishedByPlayer[i] = 0;
+            mElapsedFramesByPlayer[i] = 0;
+            s32 startRow = mPlayers[i]->mPos.mUnk_08;
+            mScrollPosByPlayer[i].mUnk_04 = 0;
+            mScrollPosByPlayer[i].mUnk_08 = startRow - 0x190000;
+            mMarkerRemainingByPlayer[i] = 0;
         }
     }
-    mUnk_f08 = 3600;
+    mFramesRemaining = 3600;
     if (data_ov127_020b6f48 == 0) {
-        func_02023b94(256, (mUnk_f3c[data_020887f0].mUnk_08 >> 12) + 272);
-        func_02023b80(0, (mUnk_f3c[data_020887f0].mUnk_08 >> 12) + 272);
-        reg_G2_BG2OFS = (((mUnk_f3c[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 0x100;
-        reg_G2_BG3OFS = ((mUnk_f3c[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
+        func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
+        func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
+        reg_G2_BG2OFS = (((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 0x100;
+        reg_G2_BG3OFS = ((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
     } else {
-        func_02023b94(0, mUnk_f3c[data_020887f0].mUnk_08 >> 12);
-        func_02023b80(0, mUnk_f3c[data_020887f0].mUnk_08 >> 12);
-        reg_G2_BG2OFS = (mUnk_f3c[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
-        reg_G2_BG3OFS = (mUnk_f3c[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
+        func_02023b94(0, mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12);
+        func_02023b80(0, mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12);
+        reg_G2_BG2OFS = (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
+        reg_G2_BG3OFS = (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
     }
-    func_ov129_0210302c();
-    mUnk_f1c = 3600;
-    mUnk_f28 = 0;
-    func_ov129_02108610();
-    mUnk_f30 = 241;
-    mUnk_f34 = 0;
-    mUnk_f04 = 0;
-    mUnk_f6c = 0;
+    RefreshCamerasAndModelMatrices();
+    mTimerSlideRemaining = 3600;
+    mState = 0;
+    ResetDrifters();
+    mCountdownRemaining = 241;
+    mEndFrames = 0;
+    mPieceCycleFrames = 0;
+    mMarkerCycleFrames = 0;
     mUnk_f38 = 0;
-    mUnk_f20 = 0;
+    mFinishedCount = 0;
     for (s32 i = 0; i < 4; i++) {
-        mUnk_1004[i] = i;
+        mRankByPlayer[i] = i;
     }
 }

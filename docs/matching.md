@@ -58,7 +58,7 @@
 - A second loop's pointer in a lower register than the first loop's counters, other saved registers rotated -> one
   pointer variable for both loops, declared outside them (SPLEmitter_Update, UnkStruct_0218e194::func_v20).
 - Two later loops whose counter sits after the halfword stepped beside it, the first loop's counter shared with them ->
-  a counter of its own for each loop, declared before the halfword (func_ov129_02106a18).
+  a counter of its own for each loop, declared before the halfword (ResolveContacts).
 - Pointers of a run of loops in other registers in each loop -> own locals per loop, declared in the opposite order of
   their registers (UnkStruct_020cc2e0B::func_ov010_020cc6b0).
 - A direction flag that takes its register before `this`, and three counters of separate loops in the lowest register ->
@@ -239,13 +239,13 @@
   by name (not through the walking pointers, which start after it), the values in s16 locals set before both stores
   (UnkStruct_02188844::func_v9).
 - Two table bytes loaded together, the second one first, before either is stored -> a local each in the order of the
-  loads, the first one used again for the next value (UnkStruct_0210beb4::func_ov129_0210b718;
+  loads, the first one used again for the next value (Thrower::AdvanceRunTowardTouchThenEnterReady;
   UnkStruct_0212aec4::func_ov130_0212a4f8, where the first is a constant stored before a computed value).
 - A table index made from another table, and two locals set from members and then subtracted -> the index in a local of
   its own, the locals loaded after the table value and then set again (UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget).
 - The address of a local object in a saved register and `add r0, rX, #4` for its base -> a reference local
   (`UnkStruct_02039208 &w = v;`) used for the calls; also one for the member that the call takes
-  (UnkStruct_0210beb4::func_ov129_0210926c).
+  (Thrower::ResolveSupplyContacts).
 - An array's zeros stored through a kept address, then single elements through sp (`add r4, sp, #8` with `str` through
   r4, then `str [sp, #8]`) -> `s32 m[4] = {0};` declared at that point and plain stores, not four stores or a clearing
   inline; the other locals declared where first used too (func_ov127_0209b5e0, func_ov127_0209bfc4, func_ov127_0209c210,
@@ -268,7 +268,7 @@
 - Stores of constants to several globals before a call, where the register move for the call's `this` comes before the
   last store's constant -> that last global is `volatile` too (func_ov130_02135b24).
 - `lsl rX, rC, #1` of a constant in a register (not the folded product) -> the local is set to the constant at the start
-  of the function and again in the block, then `d = d << 1` (UnkStruct_0210beb4::func_ov129_0210926c).
+  of the function and again in the block, then `d = d << 1` (Thrower::ResolveSupplyContacts).
 - A constant built in two instructions (`mov r, #0x4000; add r, r, #0x4000`, or `mov` then `sub`) and then stepped in a
   loop -> `s32 v = 0x4000; v += 0x4000;` with the step `v += c`, in a plain `for (s32 i = 1; i < 8; i++)` with the next
   values computed at the end of the body; a `do { } while` with the counter set earlier folds the sum.
@@ -516,7 +516,7 @@
   (UnkStruct_02151d88::func_v0).
 - A spilled flag loaded inside the first loop as the zero it stores, its store next to the counter's `mov rX, #0` -> the
   flag is first set after that loop, in a chain (`m = v = 0;`), and the loop stores 0
-  (UnkStruct_020ee5b0::ResolveContacts, func_ov129_02106a18).
+  (UnkStruct_020ee5b0::ResolveContacts, ResolveContacts).
 - The same zero stored to several stack slots before a loop and loaded back as call arguments -> plain literal `0`
   arguments, made once before the loop, not a local array of zeros; each loop has its own counter and pointer
   (func_02009560).
@@ -538,7 +538,7 @@
   and `add r7, #n`) -> the block indexed as rows (`((u8 (*)[0x400]) p)[i]`) and the word `i * 0x400`; no running offset
   variable (func_02047d48).
 - `asr #4; add lsr #27; lsl #11` of a value stepped by 0x10000 -> `(s16) ((i << 16) / 32)`, no second variable stepped
-  in the loop (func_ov129_02106a18).
+  in the loop (ResolveContacts).
 - A register stepped by 64 beside one stepped by 0x4000, the second used only after the loop -> one variable stepped by
   0x4000, `v >> 8` passed to the inlines in the loop (UnkStruct_021863d8::func_ov097_021863d8).
 - A counter that is kept up but not read in the loop -> the source indexes with it (`n = &table[j];` ... `j += 4;`) and
@@ -794,7 +794,7 @@
   loop by values kept on the stack -> each pair is a local of a class with an empty destructor, in a block of its own,
   changed by inlines that return a reference to it (`f(g(t, k), x, y)`) (DrawSegmentChain).
 - A class temporary in the wrong stack slot -> temporaries of calls made inside a static inline come after the
-  function's own; put the call, its array or its vector in one (UnkStruct_020daaec::func_v0, func_ov129_0210a1ac).
+  function's own; put the call, its array or its vector in one (UnkStruct_020daaec::func_v0, DrawModelAndTail).
 - A pair passed by address sits in the frame above pairs declared later, below the pairs of later calls -> it is a
   temporary in the call (`f(&T(d, e), &h)`), and so are the copies passed to the later calls (`&T(t)`); temporaries come
   after all declared objects (UnkStruct_0210d5cc::func_ov129_0210dfb8).
@@ -933,7 +933,7 @@
   that take a `u32` index).
 - Two members set from the fields of one table entry, both loaded first, the second field's load in front -> a local for
   the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,
-  Unk02105e3cB::func_ov129_021071e0).
+  Unk02105e3cB::UpdateTouchDragAndMove).
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
   copy from `*q` (UnkStruct_0212fae0::func_ov013_0212fb14, UnkStruct_021413e4::func_ov028_0213faac).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the
@@ -971,7 +971,7 @@
   in the swap, its members set one by one (UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - An 8-byte frame that nothing writes -> a halfword pair with a constructor and a destructor (Unk02044280;
-  func_ov129_0210c440).
+  ConvertToWorldPos).
 - A three-halfword rotation copied with ldrh, its vtable stored last -> copy construction `T b(other)`, not a
   declaration and an assignment, which loads with ldrsh (func_ov010_020fcacc).
 - A two-word pair class whose vtable store comes after the first load of its values -> copy construction from the object
@@ -985,7 +985,7 @@
   func_0200c32c, func_0200bed4).
 - Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) ADDRESS;` (func_020496c0).
 - `v += w` and `u -= w` on pairs where each component of `w` is loaded once and stays in a register -> an inline for
-  each with `const T &` for the second pair (func_ov129_021030ec).
+  each with `const T &` for the second pair (ResolvePlayerContacts).
 - Members just compared are loaded again into two vectors for a call, and `moveq #1; movne #0; cmp #0` of its result
   stands before their vtable stores -> a static inline that takes pointers to both, copies the members one by one and
   returns the compared result (UnkStruct_020c8224::AdvanceBridgeDrawing).

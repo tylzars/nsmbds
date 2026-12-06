@@ -17,43 +17,43 @@ public:
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) = 0;
 };
 
-class UnkStruct_0210d594 : public UnkStruct_0210921c {
+class ScoreToken : public UnkStruct_0210921c {
 public:
-    UnkStruct_0210d594();
-    ~UnkStruct_0210d594();
+    ScoreToken();
+    ~ScoreToken();
     virtual void func_v1();
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 20 */ s16 mUnk_20;
+    /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ s16 mUnk_30;
+    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
 
-class UnkStruct_021089d0;
-typedef void (UnkStruct_021089d0::*Unk021089d0Fn)();
+class TeamRoulette;
+typedef void (TeamRoulette::*Unk021089d0Fn)();
 
-class UnkStruct_021089d0 {
+class TeamRoulette {
 public:
-    UnkStruct_021089d0() {}
-    BOOL func_ov129_021089d0();
-    BOOL func_ov129_02108bf0();
-    void func_ov129_02108c38();
-    void func_ov129_02108c78();
-    void func_ov129_02108c9c();
-    void func_ov129_02108cbc();
-    void func_ov129_02108cd8();
-    void func_ov129_02108d0c();
-    BOOL func_ov129_02108d40();
-    void func_ov129_02108dc0(s32 a);
+    TeamRoulette() {}
+    BOOL TryDrawTeamLineup();
+    BOOL AdvanceHandlerFuncUntilFinished();
+    void AdvanceHoldThenStartPlayers();
+    void EnterHoldState();
+    void AdvanceTickThenEnterHoldState();
+    void EnterTickState();
+    void AdvanceSlideAndTick();
+    void EnterSlideState();
+    BOOL TryFinishTicks();
+    void StartWithTeamTableIndex(s32 a);
 
-    /* 00 */ Unk021089d0Fn mUnk_00;
-    /* 08 */ UnkStruct_020391e8 mUnk_08;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ Unk021089d0Fn mHandlerFunc;
+    /* 08 */ UnkStruct_020391e8 mPos;
+    /* 14 */ s32 mTickFramesRemaining;
+    /* 18 */ s32 mTicksRemaining;
+    /* 1c */ s32 mTeamTableIndex;
 };
 
 class UnkStruct_021087ac;
@@ -61,7 +61,7 @@ typedef void (UnkStruct_021087ac::*Unk021087acFn)();
 
 class UnkStruct_021087ac : public UnkStruct_020b9ce0 {
 public:
-    void func_ov129_0210d2fc();
+    void LoadBgAndObjGraphics();
     virtual ~UnkStruct_021087ac();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -70,39 +70,39 @@ public:
     virtual void func_v19(s32 a);
     virtual s32 func_v20(s32 a);
     virtual s32 func_v24();
-    void func_ov129_0210c954();
-    void func_ov129_0210c958();
-    void func_ov129_0210c974();
-    void func_ov129_0210cb28();
-    void func_ov129_0210cb64();
-    void func_ov129_0210cc28();
-    void func_ov129_0210cc44();
-    void func_ov129_0210ccf4();
-    void func_ov129_0210cd34();
-    void func_ov129_0210cd60();
+    void NopHandler();
+    void EnterResultState();
+    void AdvanceEndTimerThenEnterResult();
+    void EnterEndState();
+    void AdvanceSecondsThenEnterEnd();
+    void EnterMainState();
+    void AdvanceCountdownThenEnterMain();
+    void EnterCountdownState();
+    void AdvanceRouletteThenEnterCountdown();
+    void EnterRouletteOrCountdownState();
 
-    /* f04 */ Unk021087acFn mUnk_f04;
-    /* f0c */ s32 mUnk_f0c;
-    /* f10 */ s16 mUnk_f10;
-    /* f12 */ s16 mUnk_f12;
-    /* f14 */ s16 mUnk_f14;
-    /* f16 */ s16 mUnk_f16;
-    /* f18 */ UnkStruct_021089d0 mUnk_f18;
-    /* f38 */ UnkStruct_0210beb4 mUnk_f38[4];
-    /* 19d8 */ UnkStruct_0210a80c mUnk_19d8[32];
-    /* 23d8 */ UnkStruct_02108954 mUnk_23d8[6];
-    /* 27e0 */ UnkStruct_02109004 mUnk_27e0[2];
-    /* 2818 */ UnkStruct_0210d594 mUnk_2818[8];
+    /* f04 */ Unk021087acFn mHandlerFunc;
+    /* f0c */ s32 mTeamTableIndex;
+    /* f10 */ s16 mSecondsRemaining;
+    /* f12 */ s16 mSecondFramesRemaining;
+    /* f14 */ s16 mCountdownRemaining;
+    /* f16 */ s16 mIsBannerClearPending;
+    /* f18 */ TeamRoulette mRoulette;
+    /* f38 */ Thrower mPlayers[4];
+    /* 19d8 */ Missile mMissiles[32];
+    /* 23d8 */ Supply mSupplies[6];
+    /* 27e0 */ TeamScore mTeamScores[2];
+    /* 2818 */ ScoreToken mScoreTokens[8];
     /* 29b8 */ u8 pad_29b8[0x10c];
 };
 
-extern Unk021089d0Fn data_ov129_0211b5c8;
-extern Unk021089d0Fn data_ov129_0211b608;
-extern Unk021089d0Fn data_ov129_0211b640;
-extern Unk021089d0Fn data_ov129_0211b688;
-extern const s32 data_ov129_0211611c[][4];
-extern const s32 data_ov129_0211614c[][4];
+extern Unk021089d0Fn gAdvanceSlideAndTickFunc;
+extern Unk021089d0Fn gAdvanceHoldThenStartPlayersFunc;
+extern Unk021089d0Fn gAdvanceTickThenEnterHoldStateFunc;
+extern Unk021089d0Fn gAdvanceSlideAndTickInDrawFunc;
+extern const s32 gTeamRowsThreePlayers[][4];
+extern const s32 gTeamRowsFourPlayers[][4];
 extern void *data_ov129_0211d344[];
 
-void func_ov129_0210ac14();
-void func_ov129_0210c2e8(s32 a, s32 b);
+void EnterRunToTargetStateForPlayers();
+void AddTeamScore(s32 playerIndex, s32 amount);

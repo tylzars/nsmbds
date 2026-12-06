@@ -141,7 +141,7 @@ public:
 
 extern Unk02125a7c data_ov127_020b5494[];
 extern Unk02125a7c data_ov127_020b4ca0[];
-extern const s32 data_ov129_021160fc[];
+extern const s32 gTeamRowTwoPlayers[];
 extern Unk0210d5ccFn data_ov129_0211b7f8;
 extern Unk0210d5ccFn data_ov129_0211b800;
 extern Unk0210d5ccFn data_ov129_0211b808;

@@ -1,206 +1,207 @@
 #include "ov129/code_0210378c_ov129.h"
 
-void UnkStruct_02105e3c::func_ov129_0210378c() {
+void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
     for (s32 i = 0; i < 128; i++) {
-        mUnk_7044[i] = 0;
-        mUnk_70c4[i] = 0;
-        mUnk_9344[i] = 0;
-        mUnk_9544[i] = 0;
-        mUnk_7744[i].func_ov130_02125a7c(data_ov129_0211e678, 2, 1, 1, 1);
-        mUnk_7744[i].mUnk_31 = 0;
-        mUnk_7744[i].mUnk_28 = func_ov127_02099ae0();
-        mUnk_7744[i].func_ov130_02125760(0);
+        mPieceActive[i] = 0;
+        mPieceIsRemoved[i] = 0;
+        mPieceKind[i] = 0;
+        mPieceTouched[i] = 0;
+        mPieceSequences[i].func_ov130_02125a7c(data_ov129_0211e678, 2, 1, 1, 1);
+        mPieceSequences[i].mUnk_31 = 0;
+        mPieceSequences[i].mUnk_28 = func_ov127_02099ae0();
+        mPieceSequences[i].func_ov130_02125760(0);
     }
     for (s32 i = 0; i < 128; i++) {
-        mUnk_95c4[i] = 0;
+        mDecorActive[i] = 0;
     }
-    mUnk_1040 = 0;
-    s32 h = 2;
-    s32 j = 13;
-    s32 a = 0;
-    s32 b = 0;
-    s32 g = mUnk_103c - 1;
-    s32 m;
-    s32 n;
-    s32 k = 18;
-    for (; g >= 0; g--) {
-        m = a;
-        n = b;
-        a = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
-        b = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
-        if (g >= mUnk_103c - 8) {
-            a = 0;
-            b = 0;
-        } else if (g <= mUnk_1038 / 16) {
-            a = 0;
-            b = 0;
+    mFinishCenterX = 0;
+    s32 leftWall = 2;
+    s32 rightWall = 13;
+    s32 leftSlope = 0;
+    s32 rightSlope = 0;
+    s32 row = mRowCount - 1;
+    s32 prevLeftSlope;
+    s32 prevRightSlope;
+    s32 pieceCooldown = 18;
+    for (; row >= 0; row--) {
+        prevLeftSlope = leftSlope;
+        prevRightSlope = rightSlope;
+        leftSlope = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+        rightSlope = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+        if (row >= mRowCount - 8) {
+            leftSlope = 0;
+            rightSlope = 0;
+        } else if (row <= mFinishY / 16) {
+            leftSlope = 0;
+            rightSlope = 0;
         } else {
-            s32 p = j - h;
-            if (p <= 11) {
-                if (a == 1) {
-                    a = 0;
+            s32 gapWidth = rightWall - leftWall;
+            if (gapWidth <= 11) {
+                if (leftSlope == 1) {
+                    leftSlope = 0;
                 }
-                if (b == 1) {
-                    b = 0;
+                if (rightSlope == 1) {
+                    rightSlope = 0;
                 }
-            } else if (p == 12 && a == 1 && b == 1) {
-                a = 0;
-                b = 0;
-            } else if (p >= 14) {
-                if (a == 2) {
-                    a = 0;
+            } else if (gapWidth == 12 && leftSlope == 1 && rightSlope == 1) {
+                leftSlope = 0;
+                rightSlope = 0;
+            } else if (gapWidth >= 14) {
+                if (leftSlope == 2) {
+                    leftSlope = 0;
                 }
-                if (b == 2) {
-                    b = 0;
+                if (rightSlope == 2) {
+                    rightSlope = 0;
                 }
-            } else if (p == 13 && a == 2 && b == 2) {
-                a = 0;
-                b = 0;
+            } else if (gapWidth == 13 && leftSlope == 2 && rightSlope == 2) {
+                leftSlope = 0;
+                rightSlope = 0;
             }
         }
-        switch (a) {
+        switch (leftSlope) {
             case 0:
                 break;
             case 1:
-                if (m == 2) {
-                    a = 0;
-                } else if (h >= 6) {
-                    if (m == 0) {
-                        a = 2;
-                        h--;
+                if (prevLeftSlope == 2) {
+                    leftSlope = 0;
+                } else if (leftWall >= 6) {
+                    if (prevLeftSlope == 0) {
+                        leftSlope = 2;
+                        leftWall--;
                     } else {
-                        a = 0;
+                        leftSlope = 0;
                     }
                 }
                 break;
             case 2:
-                if (m == 1) {
-                    a = 0;
-                } else if (h < 1) {
-                    if (m == 0) {
-                        a = 1;
+                if (prevLeftSlope == 1) {
+                    leftSlope = 0;
+                } else if (leftWall < 1) {
+                    if (prevLeftSlope == 0) {
+                        leftSlope = 1;
                     } else {
-                        a = 0;
+                        leftSlope = 0;
                     }
                 } else {
-                    h--;
+                    leftWall--;
                 }
                 break;
             default:
-                a = 0;
+                leftSlope = 0;
                 break;
         }
-        switch (b) {
+        switch (rightSlope) {
             case 0:
                 break;
             case 1:
-                if (n == 2) {
-                    b = 0;
-                } else if (j <= 10) {
-                    if (n == 0) {
-                        b = 2;
-                        j++;
+                if (prevRightSlope == 2) {
+                    rightSlope = 0;
+                } else if (rightWall <= 10) {
+                    if (prevRightSlope == 0) {
+                        rightSlope = 2;
+                        rightWall++;
                     } else {
-                        b = 0;
+                        rightSlope = 0;
                     }
                 }
                 break;
             case 2:
-                if (n == 1) {
-                    b = 0;
-                } else if (j >= 15) {
-                    if (n == 0) {
-                        b = 1;
+                if (prevRightSlope == 1) {
+                    rightSlope = 0;
+                } else if (rightWall >= 15) {
+                    if (prevRightSlope == 0) {
+                        rightSlope = 1;
                     } else {
-                        b = 0;
+                        rightSlope = 0;
                     }
                 } else {
-                    j++;
+                    rightWall++;
                 }
                 break;
             default:
-                b = 0;
+                rightSlope = 0;
                 break;
         }
-        for (s32 i = 0; i < h; i++) {
-            mUnk_1044[i][g] = 1;
+        for (s32 i = 0; i < leftWall; i++) {
+            mTileKinds[i][row] = 1;
         }
-        switch (a) {
+        switch (leftSlope) {
             case 0:
-                mUnk_1044[h][g] = 2;
-                mUnk_1044[h + 1][g] = 0;
+                mTileKinds[leftWall][row] = 2;
+                mTileKinds[leftWall + 1][row] = 0;
                 break;
             case 1:
-                mUnk_1044[h][g] = 3;
-                mUnk_1044[h + 1][g] = 4;
+                mTileKinds[leftWall][row] = 3;
+                mTileKinds[leftWall + 1][row] = 4;
                 break;
             case 2:
-                mUnk_1044[h][g] = 5;
-                mUnk_1044[h + 1][g] = 6;
+                mTileKinds[leftWall][row] = 5;
+                mTileKinds[leftWall + 1][row] = 6;
                 break;
         }
-        for (s32 i = h + 2; i < j - 1; i++) {
-            mUnk_1044[i][g] = 0;
+        for (s32 i = leftWall + 2; i < rightWall - 1; i++) {
+            mTileKinds[i][row] = 0;
         }
-        switch (b) {
+        switch (rightSlope) {
             case 0:
-                mUnk_1044[j - 1][g] = 0;
-                mUnk_1044[j][g] = 7;
+                mTileKinds[rightWall - 1][row] = 0;
+                mTileKinds[rightWall][row] = 7;
                 break;
             case 1:
-                mUnk_1044[j - 1][g] = 8;
-                mUnk_1044[j][g] = 9;
+                mTileKinds[rightWall - 1][row] = 8;
+                mTileKinds[rightWall][row] = 9;
                 break;
             case 2:
-                mUnk_1044[j - 1][g] = 10;
-                mUnk_1044[j][g] = 11;
+                mTileKinds[rightWall - 1][row] = 10;
+                mTileKinds[rightWall][row] = 11;
                 break;
         }
-        for (s32 i = j + 1; i < 16; i++) {
-            mUnk_1044[i][g] = 1;
+        for (s32 i = rightWall + 1; i < 16; i++) {
+            mTileKinds[i][row] = 1;
         }
-        if (a == 1) {
-            h++;
+        if (leftSlope == 1) {
+            leftWall++;
         }
-        if (b == 1) {
-            j--;
+        if (rightSlope == 1) {
+            rightWall--;
         }
-        if (g == mUnk_1038 / 16 - 1) {
-            mUnk_1040 = ((j + h + 1) * 16 / 2) << 12;
+        if (row == mFinishY / 16 - 1) {
+            mFinishCenterX = ((rightWall + leftWall + 1) * 16 / 2) << 12;
         }
-        if (g > mUnk_1038 / 16 + 17) {
-            if (k > 0) {
-                k--;
+        if (row > mFinishY / 16 + 17) {
+            if (pieceCooldown > 0) {
+                pieceCooldown--;
             } else {
-                if (j - h >= 13) {
+                if (rightWall - leftWall >= 13) {
                     if (((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) == 0) {
-                        s32 q = h + ((func_0200e6f4() >> 16 & 0x7fff) * (j - h - 3) >> 15) + 2;
-                        mUnk_1044[q][g] = 12;
-                        k = 16;
+                        s32 pieceColumn =
+                            leftWall + ((func_0200e6f4() >> 16 & 0x7fff) * (rightWall - leftWall - 3) >> 15) + 2;
+                        mTileKinds[pieceColumn][row] = 12;
+                        pieceCooldown = 16;
                         for (s32 i = 0; i < 128; i++) {
-                            if (mUnk_7044[i] == 0) {
-                                mUnk_7144[i].mUnk_04 = (q * 16 + 8) << 12;
-                                mUnk_7144[i].mUnk_08 = (g * 16 + 8) << 12;
-                                mUnk_7044[i] = 1;
+                            if (mPieceActive[i] == 0) {
+                                mPiecePos[i].mUnk_04 = (pieceColumn * 16 + 8) << 12;
+                                mPiecePos[i].mUnk_08 = (row * 16 + 8) << 12;
+                                mPieceActive[i] = 1;
                                 break;
                             }
                         }
                     }
-                } else if (j - h >= 10) {
+                } else if (rightWall - leftWall >= 10) {
                     if (((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) == 0) {
-                        s32 q;
+                        s32 sidePieceColumn;
                         if (((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) == 0) {
-                            q = h + 2;
+                            sidePieceColumn = leftWall + 2;
                         } else {
-                            q = j - 2;
+                            sidePieceColumn = rightWall - 2;
                         }
-                        mUnk_1044[q][g] = 12;
-                        k = 16;
+                        mTileKinds[sidePieceColumn][row] = 12;
+                        pieceCooldown = 16;
                         for (s32 i = 0; i < 128; i++) {
-                            if (mUnk_7044[i] == 0) {
-                                mUnk_7144[i].mUnk_04 = (q * 16 + 8) << 12;
-                                mUnk_7144[i].mUnk_08 = (g * 16 + 8) << 12;
-                                mUnk_7044[i] = 1;
+                            if (mPieceActive[i] == 0) {
+                                mPiecePos[i].mUnk_04 = (sidePieceColumn * 16 + 8) << 12;
+                                mPiecePos[i].mUnk_08 = (row * 16 + 8) << 12;
+                                mPieceActive[i] = 1;
                                 break;
                             }
                         }
@@ -210,44 +211,44 @@ void UnkStruct_02105e3c::func_ov129_0210378c() {
         }
     }
     for (s32 i = 0; i < 128; i++) {
-        if (mUnk_7044[i] == 1) {
-            if (mUnk_7144[i].mUnk_08 < (mUnk_103c << 16) / 2) {
-                s32 q = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
-                if (q <= 1) {
-                    mUnk_9344[i] = 2;
+        if (mPieceActive[i] == 1) {
+            if (mPiecePos[i].mUnk_08 < (mRowCount << 16) / 2) {
+                s32 removableRoll = (func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15;
+                if (removableRoll <= 1) {
+                    mPieceKind[i] = 2;
                 }
             } else if (((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) == 0) {
-                mUnk_9344[i] = 2;
+                mPieceKind[i] = 2;
             }
         }
     }
-    for (s32 i = mUnk_1038 / 16 - 1; i <= mUnk_1038 / 16; i++) {
-        for (s32 q = 0; q < 16; q++) {
-            u16 r = mUnk_1044[q][i];
-            if (r == 0) {
-                mUnk_1044[q][i] = 13;
-            } else if (r == 2) {
-                mUnk_1044[q][i] = 14;
-            } else if (r == 7) {
-                mUnk_1044[q][i] = 15;
+    for (s32 i = mFinishY / 16 - 1; i <= mFinishY / 16; i++) {
+        for (s32 pieceColumn = 0; pieceColumn < 16; pieceColumn++) {
+            u16 tileKind = mTileKinds[pieceColumn][i];
+            if (tileKind == 0) {
+                mTileKinds[pieceColumn][i] = 13;
+            } else if (tileKind == 2) {
+                mTileKinds[pieceColumn][i] = 14;
+            } else if (tileKind == 7) {
+                mTileKinds[pieceColumn][i] = 15;
             }
         }
     }
-    s32 c = 0;
+    s32 decorCount = 0;
     s32 i;
-    for (i = mUnk_103c - 1; i >= 0; i--) {
-        for (s32 q = 0; q < 16; q++) {
-            if (mUnk_1044[q][i] == 1) {
-                s32 r = (func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15;
-                if (r < 4) {
-                    mUnk_1044[q][i] = r + 29;
-                } else if (r == 4) {
-                    if (c < 128) {
-                        mUnk_9844[c].mUnk_04 = (q * 16 + 8) << 12;
-                        mUnk_9844[c].mUnk_08 = (i * 16 + 8) << 12;
-                        mUnk_95c4[c] = 1;
-                        mUnk_9644[c] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
-                        c++;
+    for (i = mRowCount - 1; i >= 0; i--) {
+        for (s32 pieceColumn = 0; pieceColumn < 16; pieceColumn++) {
+            if (mTileKinds[pieceColumn][i] == 1) {
+                s32 decorRoll = (func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15;
+                if (decorRoll < 4) {
+                    mTileKinds[pieceColumn][i] = decorRoll + 29;
+                } else if (decorRoll == 4) {
+                    if (decorCount < 128) {
+                        mDecorPos[decorCount].mUnk_04 = (pieceColumn * 16 + 8) << 12;
+                        mDecorPos[decorCount].mUnk_08 = (i * 16 + 8) << 12;
+                        mDecorActive[decorCount] = 1;
+                        mDecorKind[decorCount] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
+                        decorCount++;
                     }
                 }
             }

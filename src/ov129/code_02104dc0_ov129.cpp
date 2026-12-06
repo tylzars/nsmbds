@@ -1,10 +1,10 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02010094.h"
 
-BOOL UnkStruct_02105e3c::func_ov129_02104f14() {
+BOOL UnkStruct_02105e3c::IsAllTied() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (mUnk_1004[i] > 0) {
+            if (mRankByPlayer[i] > 0) {
                 return 0;
             }
         }
@@ -12,43 +12,43 @@ BOOL UnkStruct_02105e3c::func_ov129_02104f14() {
     return 1;
 }
 
-s32 UnkStruct_02105e3c::func_ov129_02104f04(s32 a) {
-    return mUnk_1004[a];
+s32 UnkStruct_02105e3c::GetRank(s32 playerIndex) {
+    return mRankByPlayer[playerIndex];
 }
 
-void UnkStruct_02105e3c::func_ov129_02104dc0() {
-    s32 a = 0;
-    s32 b = 0;
+void UnkStruct_02105e3c::RefreshRanks() {
+    s32 finishedCount = 0;
+    s32 maxRank = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_1014[i] != 0 && mUnk_1014[i]->mUnk_17c != 0) {
-            s32 c = 0;
-            a++;
+        if (mPlayers[i] != 0 && mPlayers[i]->mIsFinished != 0) {
+            s32 rank = 0;
+            finishedCount++;
             for (s32 j = 0; j < 4; j++) {
-                if (mUnk_1014[j] != 0 && mUnk_1014[j]->mUnk_17c != 0) {
-                    if (mUnk_f0c[i] > mUnk_f0c[j]) {
-                        c++;
+                if (mPlayers[j] != 0 && mPlayers[j]->mIsFinished != 0) {
+                    if (mElapsedFramesByPlayer[i] > mElapsedFramesByPlayer[j]) {
+                        rank++;
                     }
                 }
             }
-            mUnk_1004[i] = c;
-            if (b < c) {
-                b = c;
+            mRankByPlayer[i] = rank;
+            if (maxRank < rank) {
+                maxRank = rank;
             }
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_1014[i] != 0 && mUnk_1014[i]->mUnk_17c == 0) {
-            s32 c = a;
+        if (mPlayers[i] != 0 && mPlayers[i]->mIsFinished == 0) {
+            s32 unfinishedRank = finishedCount;
             for (s32 j = 0; j < 4; j++) {
-                if (mUnk_1014[j] != 0 && mUnk_1014[j]->mUnk_17c == 0) {
-                    if (mUnk_1014[i]->mUnk_10.mUnk_08 > mUnk_1014[j]->mUnk_10.mUnk_08) {
-                        c++;
+                if (mPlayers[j] != 0 && mPlayers[j]->mIsFinished == 0) {
+                    if (mPlayers[i]->mPos.mUnk_08 > mPlayers[j]->mPos.mUnk_08) {
+                        unfinishedRank++;
                     }
                 }
             }
-            mUnk_1004[i] = c;
-            if (b < c) {
-                b = c;
+            mRankByPlayer[i] = unfinishedRank;
+            if (maxRank < unfinishedRank) {
+                maxRank = unfinishedRank;
             }
         }
     }

@@ -16,34 +16,34 @@
 #include "code_0207fcd4.h"
 #include "ov130/code_02124a70_ov130.h"
 
-extern Unk02108954Fn data_ov129_0211b5b8;
-extern Unk02108954Fn data_ov129_0211b5c0;
+extern Unk02108954Fn gAdvanceTouchNearInMissileFunc;
+extern Unk02108954Fn gSupplyNopHandlerFunc;
 extern Unk02108954Fn data_ov129_0211b5d0;
 extern Unk02108954Fn data_ov129_0211b5d8;
-extern Unk02108954Fn data_ov129_0211b5e0;
-extern Unk02108954Fn data_ov129_0211b620;
-extern Unk02108954Fn data_ov129_0211b630;
-extern Unk02108954Fn data_ov129_0211b650;
-extern Unk02108954Fn data_ov129_0211b690;
+extern Unk02108954Fn gAdvanceTouchNearInPushFunc;
+extern Unk02108954Fn gAdvanceScaleUpInDrawFunc;
+extern Unk02108954Fn gAdvanceScaleUpFunc;
+extern Unk02108954Fn gAdvanceTouchNearThenEnterBurstFunc;
+extern Unk02108954Fn gAdvanceScaleDownThenEnterReadyFunc;
 extern Unk02125a7c data_ov129_0211e678[];
 extern Unk02125a7c data_ov129_0211e878;
-extern const Vec3 data_ov129_021160c8;
+extern const Vec3 gMissileScale;
 
-s32 func_ov129_0210d2e4(s32 a);
-void func_ov129_0210c4cc(s32 a, Unk0210926cA *b);
-void func_ov129_0210c3cc(s32 a, Unk0210926cA *b, UnkStruct_02039208 *c);
-void func_ov129_0210c39c(s32 a, UnkStruct_02039208 *b, Unk0210926cA *c);
-void func_ov129_0210c508(s32 a, Unk0210926cA *b);
-s32 func_ov129_0210d298(s32 a);
+s32 GetTeamOfPlayer(s32 playerIndex);
+void MirrorPointForSecondTeam(s32 playerIndex, ScreenPoint *screenPointPtr);
+void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, UnkStruct_02039208 *worldPosPtr);
+void ConvertWorldToTeamPoint(s32 playerIndex, UnkStruct_02039208 *worldPosPtr, ScreenPoint *screenPointPtr);
+void MirrorPointForOpponent(s32 playerIndex, ScreenPoint *screenPointPtr);
+s32 IsPlayerOnOpposingTeam(s32 playerIndex);
 
-void func_ov129_02109480();
-void func_ov129_021094c8();
-void func_ov129_02109510();
-void func_ov129_021095c4();
-void func_ov129_02109678();
-void func_ov129_021096c0();
-void func_ov129_02109708();
-void func_ov129_02109ff4();
-void func_ov129_0210a048();
-void func_ov129_0210a09c();
-void func_ov129_0210a0e0(UnkStruct_0210a80c *a, s32 b);
+void EnterNopStateForSupplies();
+void EnterReadyStateForSupplies();
+void HideHintOnLocalSideSupplies();
+void ShowHintOnLocalSideSupplies();
+void DrawSupplies();
+void UpdateSupplies();
+void ResetSupplies();
+void DrawMissiles();
+void UpdateMissiles();
+void ClearMissiles();
+void InitMissiles(Missile *missilePtr, s32 missileCount);

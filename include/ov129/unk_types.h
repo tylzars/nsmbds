@@ -83,18 +83,18 @@ extern u64 gDeckRefillMask;
 
 extern u64 gDeckAvailableMask;
 
-extern UnkStruct_021249ecD data_ov129_0212251c;
-extern UnkStruct_021249ecD data_ov129_02122524;
-extern UnkStruct_021249ecD data_ov129_0212252c;
-extern UnkStruct_021249ecD data_ov129_02122534;
-extern UnkStruct_02124a5cD data_ov129_0212253c;
-extern UnkStruct_021249ecD data_ov129_02122544;
-extern UnkStruct_021249ecD data_ov129_0212254c;
-extern UnkStruct_02124a5cD data_ov129_02122554;
-extern UnkStruct_021249ecD data_ov129_0212255c;
-extern UnkStruct_021249ecD data_ov129_02122564;
-extern UnkStruct_02124a5cD data_ov129_0212256c;
-extern UnkStruct_021249ecD data_ov129_02122574;
+extern UnkStruct_021249ecD gWinnerAnmFile;
+extern UnkStruct_021249ecD gLoserFirstAnmFile;
+extern UnkStruct_021249ecD gLoserSecondAnmFile;
+extern UnkStruct_021249ecD gStruckAnmFile;
+extern UnkStruct_02124a5cD gMissileModelFile;
+extern UnkStruct_021249ecD gLoserThirdAnmFile;
+extern UnkStruct_021249ecD gRunAnmFile;
+extern UnkStruct_02124a5cD gBodyModelFile;
+extern UnkStruct_021249ecD gHeadAnmFile;
+extern UnkStruct_021249ecD gStandAnmFile;
+extern UnkStruct_02124a5cD gHeadModelFile;
+extern UnkStruct_021249ecD gThrowAnmFile;
 
 class UnkStruct_020ba4b8;
 typedef void (UnkStruct_020ba4b8::*Unk020ba4b8Fn)();
@@ -1135,155 +1135,155 @@ public:
     /* a4 */ s32 mUnk_a4;
 };
 
-class UnkStruct_0210a80c;
-class UnkStruct_02108954;
-typedef void (UnkStruct_02108954::*Unk02108954Fn)();
+class Missile;
+class Supply;
+typedef void (Supply::*Unk02108954Fn)();
 
-struct Unk0210926cA {
-    void func_ov129_0210c324(s16 b, s16 c);
-    void func_ov129_0210c440(UnkStruct_02039208 *b);
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+struct ScreenPoint {
+    void StartScoreToken(s16 b, s16 c);
+    void ConvertToWorldPos(UnkStruct_02039208 *b);
+    /* 00 */ s16 mPosX;
+    /* 02 */ s16 mPosY;
 };
 
 class UnkStruct_0211b7ec {
 public:
-    virtual BOOL func_v0(UnkStruct_0210a80c *a) = 0;
+    virtual BOOL func_v0(Missile *a) = 0;
 };
 
-class UnkStruct_02108954 : public UnkStruct_0211b7ec {
+class Supply : public UnkStruct_0211b7ec {
 public:
-    UnkStruct_02108954();
-    ~UnkStruct_02108954();
-    virtual BOOL func_v0(UnkStruct_0210a80c *a);
-    void func_ov129_02109824();
-    void func_ov129_021098e8();
-    void func_ov129_02109928(Unk0210926cA *a);
-    void func_ov129_021099e8();
-    void func_ov129_02109acc();
-    void func_ov129_02109b7c();
-    void func_ov129_02109bd0();
+    Supply();
+    ~Supply();
+    virtual BOOL func_v0(Missile *a);
+    void DrawSequences();
+    void AdvanceHandlerFuncAndSequences();
+    void Init(ScreenPoint *a);
+    void AdvanceScaleDownThenEnterReady();
+    void EnterScaleDownState();
+    void AdvanceScaleUpThenEnterScaleDown();
+    void EnterScaleUpState();
     void func_ov129_02109bf4();
-    void func_ov129_02109bf8();
-    void func_ov129_02109c8c();
-    void func_ov129_02109de8();
-    void func_ov129_02109e04();
-    void func_ov129_02109e08();
-    void func_ov129_02109fb8();
-    void func_ov129_02109808(s32 b);
+    void EnterBurstState();
+    void AdvanceTouchNearThenEnterBurst();
+    void EnterReadyState();
+    void NopHandler();
+    void EnterNopState();
+    void AddToTargetList();
+    void SetPool(s32 b);
 
-    /* 04 */ UnkStruct_02108954 *mUnk_04;
-    /* 08 */ Unk02108954Fn mUnk_08;
-    /* 10 */ UnkStruct_02125ae8 mUnk_10;
-    /* 48 */ UnkStruct_02125ae8 mUnk_48;
-    /* 80 */ Unk0210926cA mUnk_80;
-    /* 84 */ UnkStruct_02039208 mUnk_84;
-    /* 94 */ UnkStruct_020391e8 mUnk_94;
+    /* 04 */ Supply *mNext;
+    /* 08 */ Unk02108954Fn mHandlerFunc;
+    /* 10 */ UnkStruct_02125ae8 mSequence;
+    /* 48 */ UnkStruct_02125ae8 mHintSequence;
+    /* 80 */ ScreenPoint mScreenPoint;
+    /* 84 */ UnkStruct_02039208 mPos;
+    /* 94 */ UnkStruct_020391e8 mScale;
     /* a0 */ u8 pad_a0[0x4];
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
+    /* a4 */ s32 mCounter;
+    /* a8 */ s32 mIsHintShown;
 };
 
-class UnkStruct_02109004 {
+class TeamScore {
 public:
-    UnkStruct_02109004();
-    virtual ~UnkStruct_02109004();
-    void func_ov129_02108df8();
-    void func_ov129_02108fdc(UnkStruct_020391e8 *a, s32 b);
+    TeamScore();
+    virtual ~TeamScore();
+    void DrawIconsAndScore();
+    void InitPosAndPlayerMask(UnkStruct_020391e8 *a, s32 b);
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
 
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
+    /* 04 */ UnkStruct_020391e8 mPos;
+    /* 10 */ s32 mScore;
+    /* 14 */ s32 mPlayerMask;
+    /* 18 */ s16 mImageIndex;
+    /* 1a */ s16 mImageShownFrames;
 };
 
-class UnkStruct_0210beb4;
+class Thrower;
 
 struct Unk02125434A {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ u16 mUnk_1c;
 };
 
-class UnkStruct_0210a80c {
+class Missile {
 public:
-    UnkStruct_0210a80c();
-    virtual ~UnkStruct_0210a80c();
-    void func_ov129_0210a1ac();
-    void func_ov129_0210a590();
-    BOOL func_ov129_0210a5f4();
-    void func_ov129_0210a650(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
-    void func_ov129_0210a7b8();
+    Missile();
+    virtual ~Missile();
+    void DrawModelAndTail();
+    void UpdateFlightAndContacts();
+    BOOL TryContactTargets();
+    void Start(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
+    void InitModel();
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
 
-    /* 04 */ UnkStruct_02124c48 mUnk_04;
-    /* 10 */ UnkStruct_02039208 mUnk_10;
-    /* 20 */ UnkStruct_02039208 mUnk_20;
-    /* 30 */ UnkStruct_02039208 mUnk_30;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
+    /* 04 */ UnkStruct_02124c48 mModel;
+    /* 10 */ UnkStruct_02039208 mPos;
+    /* 20 */ UnkStruct_02039208 mVelocity;
+    /* 30 */ UnkStruct_02039208 mSideDirection;
+    /* 40 */ s32 mTrailLength;
+    /* 44 */ s32 mIsActive;
+    /* 48 */ s32 mFramesRemaining;
+    /* 4c */ s32 mPlayerIndex;
 };
 
-class UnkStruct_0210beb4;
-typedef void (UnkStruct_0210beb4::*Unk0210beb4Fn)();
+class Thrower;
+typedef void (Thrower::*Unk0210beb4Fn)();
 
-class UnkStruct_0210beb4 : public UnkStruct_0211b7ec {
+class Thrower : public UnkStruct_0211b7ec {
 public:
-    UnkStruct_0210beb4();
-    virtual BOOL func_v0(UnkStruct_0210a80c *a);
-    virtual ~UnkStruct_0210beb4();
-    void func_ov129_0210926c();
-    void func_ov129_0210ad10();
-    void func_ov129_0210ad74();
-    BOOL func_ov129_0210b1e8();
+    Thrower();
+    virtual BOOL func_v0(Missile *a);
+    virtual ~Thrower();
+    void ResolveSupplyContacts();
+    void RefreshModelMatrix();
+    void DrawModelsAndMarkers();
+    BOOL IsAmmoCountShown();
     void func_ov129_0210b1fc();
-    void func_ov129_0210b248(s32 a);
-    void func_ov129_0210b2d8();
-    void func_ov129_0210b324();
-    void func_ov129_0210b388();
-    void func_ov129_0210b3f0();
-    void func_ov129_0210b494();
-    void func_ov129_0210b634();
-    void func_ov129_0210b718();
-    void func_ov129_0210b8ac();
-    void func_ov129_0210b90c();
-    void func_ov129_0210b9f4();
-    void func_ov129_0210ba74();
-    void func_ov129_0210baa0();
-    void func_ov129_0210baf8();
-    void func_ov129_0210bafc();
-    void func_ov129_0210bb5c();
-    void func_ov129_0210bbb4();
-    void func_ov129_0210bce8(s32 a);
-    void func_ov129_0210c138(NNSG3dRS *b);
+    void EnterLoserState(s32 a);
+    void AdvanceRotationToFront();
+    void EnterWinnerState();
+    void AdvanceStruckThenEnterReadyOrRun();
+    void EnterStruckState();
+    void AdvanceThrowThenEnterReadyOrRun();
+    void EnterThrowState();
+    void AdvanceRunTowardTouchThenEnterReady();
+    void EnterRunTowardTouchState();
+    void AdvanceTouchThenEnterRunOrThrow();
+    void EnterReadyState();
+    void AdvanceRunToTargetThenEnterStand();
+    void EnterRunToTargetState();
+    void NopHandler();
+    void EnterStandState();
+    void AdvanceHandlerFuncAndTimers();
+    void ResetPosAndAmmo();
+    void InitModelsAndSequences(s32 a);
+    void SetMaterialPalette(NNSG3dRS *b);
 
     /* 004 */ u8 pad_004[0x4];
-    /* 008 */ Unk0210beb4Fn mUnk_008;
-    /* 010 */ UnkStruct_0212509cB mUnk_10;
-    /* 0dc */ UnkStruct_0212509cB mUnk_dc;
-    /* 1a8 */ UnkStruct_02125ae8 mUnk_1a8;
-    /* 1e0 */ UnkStruct_02125ae8 mUnk_1e0;
+    /* 008 */ Unk0210beb4Fn mHandlerFunc;
+    /* 010 */ UnkStruct_0212509cB mBodyModel;
+    /* 0dc */ UnkStruct_0212509cB mHeadModel;
+    /* 1a8 */ UnkStruct_02125ae8 mRunMarkerSequence;
+    /* 1e0 */ UnkStruct_02125ae8 mAimMarkerSequence;
     /* 218 */ u8 pad_218[0x30];
-    /* 248 */ s32 mUnk_248;
-    /* 24c */ s32 mUnk_24c;
-    /* 250 */ s32 mUnk_250;
-    /* 254 */ s32 mUnk_254;
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ UnkStruct_02039208 mUnk_260;
-    /* 270 */ UnkStruct_02039208 mUnk_270;
-    /* 280 */ UnkStruct_02039208 mUnk_280;
-    /* 290 */ UnkStruct_020391f8 mUnk_290;
-    /* 29c */ Unk0210926cA mUnk_29c;
-    /* 2a0 */ Unk0210926cA mUnk_2a0;
-    /* 2a4 */ s16 mUnk_2a4;
+    /* 248 */ s32 mPlayingSoundId;
+    /* 24c */ s32 mPlayerIndex;
+    /* 250 */ s32 mAmmoCount;
+    /* 254 */ s32 mBlinkRemaining;
+    /* 258 */ s32 mEmptyWarningRemaining;
+    /* 25c */ s32 mIsMarkerShown;
+    /* 260 */ UnkStruct_02039208 mPos;
+    /* 270 */ UnkStruct_02039208 mTargetPos;
+    /* 280 */ UnkStruct_02039208 mAimPos;
+    /* 290 */ UnkStruct_020391f8 mRotation;
+    /* 29c */ ScreenPoint mAimTouchPoint;
+    /* 2a0 */ ScreenPoint mRunTouchPoint;
+    /* 2a4 */ s16 mAimAngle;
     /* 2a6 */ u8 pad_2a6[0x2];
 };
 
@@ -1397,23 +1397,23 @@ extern s32 gMultiKindCount;
 
 extern u8 gIsSwitchSoundStarted;
 
-extern UnkStruct_0210beb4 *data_ov129_021224f0;
+extern Thrower *gPlayers;
 
-extern s32 data_ov129_02122508;
+extern s32 gPlayerCount;
 
-extern s32 data_ov129_021224f4;
+extern s32 gMissileCount;
 
-extern UnkStruct_02108954 *data_ov129_021224f8;
+extern Supply *gSupplies;
 
-extern s32 data_ov129_02122500;
+extern s32 gModelTexPltt;
 
-extern UnkStruct_0210a80c *data_ov129_02122504;
+extern Missile *gMissiles;
 
-extern s32 data_ov129_0212250c;
+extern s32 gIsHintActive;
 
-extern s32 data_ov129_02122514;
+extern s32 gSupplyCount;
 
-extern UnkStruct_02108954 *data_ov129_02122518;
+extern Supply *gTargetListHead;
 
 extern s32 gCharacterRequestLaunchVelocityY;
 
@@ -1517,30 +1517,30 @@ extern s32 gMultiPenaltyTouchCount;
 extern void *gMultiPieceImages[];
 extern u16 gMultiPieceImageIndices[];
 
-extern const s32 *data_ov129_02122510;
+extern const s32 *gTeamRow;
 
 typedef struct Unk0211b72c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk0211b72c;
-extern Unk0211b72c data_ov129_0211b72c[];
+extern Unk0211b72c gTeamStartPositions[];
 
 extern void *data_ov129_0211ea68[];
-extern const Vec3 data_ov129_021160d4;
-extern const u16 data_ov129_0211617c[];
+extern const Vec3 gPlayerModelScale;
+extern const u16 gShadowVertices[];
 
-extern Unk0210beb4Fn data_ov129_0211b5f0;
-extern Unk0210beb4Fn data_ov129_0211b610;
-extern Unk0210beb4Fn data_ov129_0211b618;
+extern Unk0210beb4Fn gAdvanceRotationToFrontFunc;
+extern Unk0210beb4Fn gAdvanceRunToTargetInClampFunc;
+extern Unk0210beb4Fn gNopHandlerInClampFunc;
 extern Unk0210beb4Fn data_ov129_0211b628;
-extern Unk0210beb4Fn data_ov129_0211b638;
-extern Unk0210beb4Fn data_ov129_0211b648;
-extern Unk0210beb4Fn data_ov129_0211b658;
-extern Unk0210beb4Fn data_ov129_0211b660;
-extern Unk0210beb4Fn data_ov129_0211b668;
-extern Unk0210beb4Fn data_ov129_0211b670;
-extern Unk0210beb4Fn data_ov129_0211b678;
+extern Unk0210beb4Fn gNopHandlerInContactFunc;
+extern Unk0210beb4Fn gAdvanceThrowFunc;
+extern Unk0210beb4Fn gAdvanceStruckFunc;
+extern Unk0210beb4Fn gAdvanceRunTowardTouchFunc;
+extern Unk0210beb4Fn gAdvanceTouchFunc;
+extern Unk0210beb4Fn gAdvanceRunToTargetFunc;
+extern Unk0210beb4Fn gNopHandlerInStandFunc;
 
 extern s32 gPlayerOrder[4];
 extern void *data_ov129_0211d2d8[];

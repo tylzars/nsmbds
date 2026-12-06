@@ -26,17 +26,17 @@ struct Unk021160e0 {
 
 extern Unk02125a7c data_ov129_0211e8d8;
 extern Unk02125a7c data_ov129_0211e8a8;
-extern const s32 data_ov129_021160ec[];
-extern const Unk0211610c data_ov129_0211610c;
-extern const Unk021160e0 data_ov129_021160e0;
-extern Unk021087acFn data_ov129_0211b5b0;
-extern Unk021087acFn data_ov129_0211b5e8;
-extern Unk021087acFn data_ov129_0211b5f8;
-extern Unk021087acFn data_ov129_0211b600;
-extern Unk021087acFn data_ov129_0211b680;
+extern const s32 gPlayerTexPlttOffsets[];
+extern const Unk0211610c gHalfScaleMatrix;
+extern const Unk021160e0 gLoserPoseOrders;
+extern Unk021087acFn gAdvanceRouletteFunc;
+extern Unk021087acFn gNopHandlerAfterResultFunc;
+extern Unk021087acFn gAdvanceSecondsThenEnterEndFunc;
+extern Unk021087acFn gAdvanceEndTimerThenEnterResultFunc;
+extern Unk021087acFn gAdvanceCountdownThenEnterMainFunc;
 
-void func_ov129_0210c10c(NNSG3dRS *a);
-void func_ov129_0210c164(NNSG3dRS *a);
-void func_ov129_0210c17c(NNSG3dRS *a);
-void func_ov129_0210c404(UnkStruct_02039208 *a, Unk0210926cA *b);
-void func_ov129_0210c490(s32 a, Unk0210926cA *b);
+void SetRenderCallbacks(NNSG3dRS *renderState);
+void SetMaterialPaletteWrapper(NNSG3dRS *renderState);
+void ApplyNodeScale(NNSG3dRS *renderState);
+void ConvertToScreenPoint(UnkStruct_02039208 *worldPosPtr, ScreenPoint *screenPointPtr);
+void func_ov129_0210c490(s32 playerIndex, ScreenPoint *screenPointPtr);
