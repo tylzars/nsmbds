@@ -7,16 +7,16 @@
 #include "main/code_02018fb8.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_0213f074;
+class Gesso;
 
-typedef BOOL (UnkStruct_0213f074::*Unk0213f074Fn)(s32);
+typedef BOOL (Gesso::*Unk0213f074Fn)(s32);
 
 class UnkStruct_021284e8;
 
-class UnkStruct_0213f074 : public UnkStruct_020986e0 {
+class Gesso : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213f074() {}
-    virtual ~UnkStruct_0213f074();
+    Gesso() {}
+    virtual ~Gesso();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

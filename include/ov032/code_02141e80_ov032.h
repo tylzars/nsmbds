@@ -7,14 +7,14 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_02143a00;
+class VPakkun;
 
-typedef BOOL (UnkStruct_02143a00::*Unk02143a00Fn)(s32);
+typedef BOOL (VPakkun::*Unk02143a00Fn)(s32);
 
-class UnkStruct_02143a00 : public UnkStruct_020986e0 {
+class VPakkun : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02143a00() {}
-    virtual ~UnkStruct_02143a00() {}
+    VPakkun() {}
+    virtual ~VPakkun() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -45,7 +45,7 @@ public:
     BOOL func_ov032_02142ebc(s32 a);
     BOOL func_ov032_021430d8(s32 a);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mVPakkunNsbmdAndNsbca;
     /* 49c */ Unk02143a00Fn mCurrentFunc;
     /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
     /* 4b4 */ UnkStruct_02039208 mUnk_4b4;

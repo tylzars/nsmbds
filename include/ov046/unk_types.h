@@ -7,16 +7,17 @@
 #include "ov000/unk_types.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_ov046_02146c60;
+class Bakubaku;
 
-typedef BOOL (UnkStruct_ov046_02146c60::*Unk02146c60Fn)();
+typedef BOOL (Bakubaku::*Unk02146c60Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_ov046_02146c60 : public UnkStruct_020cee34 {
+// Bakubaku is a Japanese word for the sound of munching.
+class Bakubaku : public UnkStruct_020cee34 {
 public:
-    UnkStruct_ov046_02146c60() {}
-    virtual ~UnkStruct_ov046_02146c60() {}
+    Bakubaku() {}
+    virtual ~Bakubaku() {}
     virtual BOOL TryInitOnCreate();
     virtual s32 Release();
     virtual s32 TryCreateModelsOrLocateTex();

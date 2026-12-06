@@ -833,32 +833,33 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL func_ov054_021622ac();
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mSFlagNsbmdAndNsbca;
     /* 49c */ PathProgressTracker mUnk_49c;
     /* 4bc */ UnkStruct_02162628 mUnk_4bc;
     /* 518 */ u8 mUnk_518;
     /* 519 */ u8 mUnk_519;
 };
 
-class UnkStruct_02170098 : public UnkStruct_020a0edc {
+class EfWater : public UnkStruct_020a0edc {
 public:
-    UnkStruct_02170098();
+    EfWater();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
-    virtual ~UnkStruct_02170098();
+    virtual ~EfWater();
 
-    /* 120 */ UnkStruct_020194e0 mUnk_120;
-    /* 1c8 */ Unk02018f28E mUnk_1c8;
+    /* 120 */ UnkStruct_020194e0 mEfWaterNsbmdAndNsbca;
+    /* 1c8 */ Unk02018f28E mEfWaterNsbma;
 };
 
-class UnkStruct_02170144;
-typedef void (UnkStruct_02170144::*Unk02170144Fn)();
+class WYougan;
+typedef void (WYougan::*Unk02170144Fn)();
 
-class UnkStruct_02170144 : public UnkStruct_020986e0 {
+// WYougan: yougan is Japanese for lava.
+class WYougan : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_02170144();
+    virtual ~WYougan();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -879,7 +880,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02170144Fn a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mWYouganNsbmd;
     /* 484 */ Unk02170144Fn mCurrentFunc;
     /* 48c */ UnkStruct_020a4820 mUnk_48c[10];
     /* b6c */ UnkStruct_020030d8 mUnk_b6c[10];

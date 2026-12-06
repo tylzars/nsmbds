@@ -16,11 +16,11 @@ static inline BOOL func_ov010_020e7490_inline(UnkStruct_021284e8 *a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_020e7e78::UnkStruct_020e7e78() {}
+IHanmmerKindModel::IHanmmerKindModel() {}
 
-UnkStruct_020e7e78::~UnkStruct_020e7e78() {}
+IHanmmerKindModel::~IHanmmerKindModel() {}
 
-s32 UnkStruct_020e7e78::TryCreateModel() {
+s32 IHanmmerKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x527);
     if (modelFile != 0) {
         if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
@@ -32,7 +32,7 @@ s32 UnkStruct_020e7e78::TryCreateModel() {
     return 0;
 }
 
-void UnkStruct_020e7e78::DrawProjectileModel(s32 projectileAddress) {
+void IHanmmerKindModel::DrawProjectileModel(s32 projectileAddress) {
     ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
     UnkStruct_02039208 drawPos;
     UnkStruct_02039208 *posAddress = &projectile->mPos;

@@ -894,20 +894,20 @@ public:
     /* 169 */ u8 mValuesVisible;
 };
 
-class UnkStruct_020e7a3c : public KindModel {
+class BoomerangKindModel : public KindModel {
 public:
-    UnkStruct_020e7a3c();
-    virtual ~UnkStruct_020e7a3c();
+    BoomerangKindModel();
+    virtual ~BoomerangKindModel();
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ UnkStruct_02019948 mModelRender;
 };
 
-class UnkStruct_020e7e78 : public KindModel {
+class IHanmmerKindModel : public KindModel {
 public:
-    UnkStruct_020e7e78();
-    virtual ~UnkStruct_020e7e78();
+    IHanmmerKindModel();
+    virtual ~IHanmmerKindModel();
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
@@ -934,10 +934,10 @@ public:
     /* 04 */ UnkStruct_02019948 mModelRender;
 };
 
-class UnkStruct_020e8f90 : public KindModel {
+class Bone0KindModel : public KindModel {
 public:
-    UnkStruct_020e8f90();
-    virtual ~UnkStruct_020e8f90();
+    Bone0KindModel();
+    virtual ~Bone0KindModel();
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 

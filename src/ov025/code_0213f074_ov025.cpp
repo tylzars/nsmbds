@@ -28,18 +28,18 @@ const s32 data_ov025_021414f4[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 const s32 data_ov025_021414e0[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 
 UnkStruct_0201325c *func_ov025_02140c70(void) {
-    return new UnkStruct_0213f074;
+    return new Gesso;
 }
 
 UnkStruct_0201325c *func_ov025_02140ba4(void) {
-    return new UnkStruct_0213f074;
+    return new Gesso;
 }
 
 UnkStruct_0201325c *func_ov025_02140ad8(void) {
-    return new UnkStruct_0213f074;
+    return new Gesso;
 }
 
-void UnkStruct_0213f074::UpdateVerticalVelocityToTarget() {
+void Gesso::UpdateVerticalVelocityToTarget() {
     s32 v1 = mUnk_cc.y;
     s32 v2 = mUnk_dc.y;
     if (v1 < v2) {
@@ -62,7 +62,7 @@ BOOL func_ov025_02140a60(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0213f074::TryCreateModelsOrLocateTex() {
+s32 Gesso::TryCreateModelsOrLocateTex() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         NNSG3dResFileHeader *v1 = func_02009cb4(0x50c);
         void *v2 = func_02009cb4(0x50b);
@@ -73,7 +73,7 @@ s32 UnkStruct_0213f074::TryCreateModelsOrLocateTex() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f074::SetCurrentFunc(Unk0213f074Fn newFunc, s32 b) {
+BOOL Gesso::SetCurrentFunc(Unk0213f074Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -86,11 +86,11 @@ BOOL UnkStruct_0213f074::SetCurrentFunc(Unk0213f074Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0213f074::AdvanceCurrentFunc(s32 a) {
+void Gesso::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0213f074::func_ov025_02140728(s32 a) {
+BOOL Gesso::func_ov025_02140728(s32 a) {
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[0].func_02019440(1, 0x40000000, 0x800, 0);
         mScale.x = 0;
@@ -114,7 +114,7 @@ BOOL UnkStruct_0213f074::func_ov025_02140728(s32 a) {
                 mScale.y = v2;
                 mScale.z = v2;
                 func_ov025_021401b4();
-                SetCurrentFunc(&UnkStruct_0213f074::func_ov025_021404c0, 0);
+                SetCurrentFunc(&Gesso::func_ov025_021404c0, 0);
                 return TRUE;
             }
             mScale.x = v2;
@@ -126,7 +126,7 @@ BOOL UnkStruct_0213f074::func_ov025_02140728(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f074::func_ov025_021404c0(s32 a) {
+BOOL Gesso::func_ov025_021404c0(s32 a) {
     UnkStruct_02039208 v1;
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[0].func_02019440(1, 0x40000000, 0x800, 0);
@@ -176,7 +176,7 @@ BOOL UnkStruct_0213f074::func_ov025_021404c0(s32 a) {
                     v5 = -v5;
                 }
                 if ((v5 < 0x30 && mUnk_1050 != 0 && mUnk_1054 == 0) || mUnk_5c.y < v1.y + 0x10000) {
-                    SetCurrentFunc(&UnkStruct_0213f074::func_ov025_021402fc, 0);
+                    SetCurrentFunc(&Gesso::func_ov025_021402fc, 0);
                     return TRUE;
                 }
             }
@@ -190,7 +190,7 @@ static inline BOOL func_0213f5fc_inline(s32 a, s32 b) {
     return a == b;
 }
 
-BOOL UnkStruct_0213f074::func_ov025_021402fc(s32 a) {
+BOOL Gesso::func_ov025_021402fc(s32 a) {
     if (mCurrentFuncStep == 0) {
         mUnk_1055 = mUnk_1055 + 1;
         mUnk_3f4[0].func_02019440(0, 0x40000000, 0x800, 0);
@@ -219,7 +219,7 @@ BOOL UnkStruct_0213f074::func_ov025_021402fc(s32 a) {
         mUnk_1d0.func_01ffe778(0, 0);
         s32 v3 = mUnk_cc.y;
         if (v3 <= 0 && mUnk_dc.y == -0x800) {
-            SetCurrentFunc(&UnkStruct_0213f074::func_ov025_021404c0, 0);
+            SetCurrentFunc(&Gesso::func_ov025_021404c0, 0);
             return TRUE;
         }
         if (v3 == 0x2400) {
@@ -232,7 +232,7 @@ BOOL UnkStruct_0213f074::func_ov025_021402fc(s32 a) {
     return TRUE;
 }
 
-void UnkStruct_0213f074::func_ov025_021401b4() {
+void Gesso::func_ov025_021401b4() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_744 = data_ov025_02141508;
         mUnk_744.mUnk_08 = data_ov025_021414f4[i];
@@ -247,7 +247,7 @@ void UnkStruct_0213f074::func_ov025_021401b4() {
     }
 }
 
-void UnkStruct_0213f074::func_ov025_02140004() {
+void Gesso::func_ov025_02140004() {
     mUnk_1d0.func_ov000_020ab010(this, &data_ov025_021414c8, &data_ov025_021414bc, &data_ov025_021414d4, 0);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -305,7 +305,7 @@ void UnkStruct_0213f074::func_ov025_02140004() {
     mUnk_104c = 0x3f;
 }
 
-s32 UnkStruct_0213f074::TryInitOnCreate() {
+s32 Gesso::TryInitOnCreate() {
     s32 v1;
     if (mUnk_0c == 0x8f) {
         mUnk_104e = 1;
@@ -328,14 +328,14 @@ s32 UnkStruct_0213f074::TryInitOnCreate() {
     func_ov025_02140004();
     func_ov025_0213fc84();
     if (mUnk_11d != 0) {
-        SetCurrentFunc(&UnkStruct_0213f074::func_ov025_021404c0, 0);
+        SetCurrentFunc(&Gesso::func_ov025_021404c0, 0);
     } else {
-        SetCurrentFunc(&UnkStruct_0213f074::func_ov025_02140728, 0);
+        SetCurrentFunc(&Gesso::func_ov025_02140728, 0);
     }
     return TRUE;
 }
 
-void UnkStruct_0213f074::func_ov025_0213fe40() {
+void Gesso::func_ov025_0213fe40() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_1038[i] = mUnk_1038[i] + 1;
         if (mUnk_1038[i] >= 0x30) {
@@ -352,7 +352,7 @@ void UnkStruct_0213f074::func_ov025_0213fe40() {
     }
 }
 
-void UnkStruct_0213f074::func_ov025_0213fcd0() {
+void Gesso::func_ov025_0213fcd0() {
     UnkStruct_02003080 *v1 = &mUnk_ae0[mUnk_1038[0]];
     s32 a;
     v1->x = mUnk_5c.x;
@@ -376,7 +376,7 @@ void UnkStruct_0213f074::func_ov025_0213fcd0() {
     }
 }
 
-void UnkStruct_0213f074::func_ov025_0213fc84() {
+void Gesso::func_ov025_0213fc84() {
     u8 v1;
     if (mUnk_0c == 0x91) {
         v1 = mUnk_104e;
@@ -389,7 +389,7 @@ void UnkStruct_0213f074::func_ov025_0213fc84() {
     }
 }
 
-BOOL UnkStruct_0213f074::AdvanceNormalState() {
+BOOL Gesso::AdvanceNormalState() {
     s32 v1 = 0x800;
     if (mUnk_11d != 0) {
         s32 v2 = mScale.y;
@@ -446,7 +446,7 @@ BOOL UnkStruct_0213f074::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_0213f074::DrawObject() {
+s32 Gesso::DrawObject() {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
     UnkStruct_020391f8 v3;
@@ -482,9 +482,9 @@ s32 UnkStruct_0213f074::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_0213f074::NotifyEndRequested() {}
+void Gesso::NotifyEndRequested() {}
 
-s32 UnkStruct_0213f074::Release() {
+s32 Gesso::Release() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_760[i].func_ov000_020a4658();
     }
@@ -492,7 +492,7 @@ s32 UnkStruct_0213f074::Release() {
 }
 
 void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_0213f074 *v1 = (UnkStruct_0213f074 *) a->mUnk_04;
+    Gesso *v1 = (Gesso *) a->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) b->mUnk_04;
     u8 v3 = a->mUnk_9c;
     a->mUnk_a6 = a->mUnk_a6 | 2;
@@ -537,7 +537,7 @@ void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     }
 }
 
-void UnkStruct_0213f074::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_760[i].func_ov000_020a4658();
     }
@@ -549,12 +549,12 @@ void UnkStruct_0213f074::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_9c.mUnk_04 = -0x8000;
 }
 
-void UnkStruct_0213f074::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
+void Gesso::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
     StartDefeatedFlight(a, b, c, 0);
     func_02012398(0x178, &mUnk_5c);
 }
 
-void UnkStruct_0213f074::ReactToEnemyContact() {
+void Gesso::ReactToEnemyContact() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
         mUnk_760[v1].func_ov000_020a4658();
@@ -566,7 +566,7 @@ void UnkStruct_0213f074::ReactToEnemyContact() {
     }
 }
 
-void UnkStruct_0213f074::ReactToPlayerAttack() {
+void Gesso::ReactToPlayerAttack() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
         mUnk_760[v1].func_ov000_020a4658();
@@ -578,7 +578,7 @@ void UnkStruct_0213f074::ReactToPlayerAttack() {
     }
 }
 
-void UnkStruct_0213f074::ReactToProjectile() {
+void Gesso::ReactToProjectile() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
         UnkStruct_02003080 *v4 = &mUnk_fc0[v1];
@@ -599,7 +599,7 @@ void UnkStruct_0213f074::ReactToProjectile() {
     }
 }
 
-void UnkStruct_0213f074::ReactToPowerThreeContact() {
+void Gesso::ReactToPowerThreeContact() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
         mUnk_760[v1].func_ov000_020a4658();
@@ -611,7 +611,7 @@ void UnkStruct_0213f074::ReactToPowerThreeContact() {
     }
 }
 
-void UnkStruct_0213f074::func_v47() {
+void Gesso::func_v47() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
         mUnk_760[v1].func_ov000_020a4658();
@@ -623,7 +623,7 @@ void UnkStruct_0213f074::func_v47() {
     }
 }
 
-BOOL UnkStruct_0213f074::AdvanceDefeatedFlightState() {
+BOOL Gesso::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_0209c85c();
     func_ov025_0213fc84();
@@ -632,6 +632,6 @@ BOOL UnkStruct_0213f074::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 UnkStruct_0213f074::ReactToHazard() {}
+s32 Gesso::ReactToHazard() {}
 
-inline UnkStruct_0213f074::~UnkStruct_0213f074() {}
+inline Gesso::~Gesso() {}

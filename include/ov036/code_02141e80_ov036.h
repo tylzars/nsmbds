@@ -5,16 +5,16 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_02143784;
+class Donketu;
 
-typedef BOOL (UnkStruct_02143784::*Unk02143784Fn)();
+typedef BOOL (Donketu::*Unk02143784Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02143784 : public UnkStruct_020cee34 {
+class Donketu : public UnkStruct_020cee34 {
 public:
-    UnkStruct_02143784() {}
-    virtual ~UnkStruct_02143784() {}
+    Donketu() {}
+    virtual ~Donketu() {}
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();

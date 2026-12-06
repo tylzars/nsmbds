@@ -6,18 +6,18 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_0214337c;
+class Crow;
 class UnkStruct_021434a4;
 
-typedef BOOL (UnkStruct_0214337c::*Unk0214337cFn)();
+typedef BOOL (Crow::*Unk0214337cFn)();
 typedef BOOL (UnkStruct_021434a4::*Unk021434a4Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0214337c : public UnkStruct_020986e0 {
+class Crow : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0214337c() {}
-    virtual ~UnkStruct_0214337c() {}
+    Crow() {}
+    virtual ~Crow() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -36,7 +36,7 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0214337cFn a);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mCrowNsbmdAndNsbca;
     /* 49c */ Unk0214337cFn mCurrentFunc;
     /* 4a4 */ Unk0214337cFn mPrevFunc;
     /* 4ac */ Unk020a47a0 mUnk_4ac;

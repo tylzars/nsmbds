@@ -7,26 +7,26 @@
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
 
-class UnkStruct_02131d04;
+class SFlag;
 class UnkStruct_02132378;
 
-typedef BOOL (UnkStruct_02131d04::*Unk02131d04Fn)(s32);
+typedef BOOL (SFlag::*Unk02131d04Fn)(s32);
 typedef BOOL (UnkStruct_02132378::*Unk02132378Fn)(s32);
 
-class UnkStruct_02131d04 : public UnkStruct_020a0edc {
+class SFlag : public UnkStruct_020a0edc {
 public:
-    UnkStruct_02131d04();
+    SFlag();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
-    virtual ~UnkStruct_02131d04();
+    virtual ~SFlag();
 
     BOOL func_ov012_02131944(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02131d04Fn a, s32 b);
 
-    /* 120 */ UnkStruct_020194e0 mUnk_120;
+    /* 120 */ UnkStruct_020194e0 mSFlagNsbmdAndNsbca;
     /* 1c8 */ Unk02131d04Fn mCurrentFunc;
     /* 1d0 */ Unk02131d04Fn mPrevFunc;
     /* 1d8 */ s32 mUnk_1d8;

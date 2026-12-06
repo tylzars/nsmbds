@@ -24,7 +24,7 @@ const Unk020a47a0 data_ov027_0213cca8 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x83, 
 const s32 data_ov027_0213cc84[2] = {0x1000, -0x1000};
 
 UnkStruct_0201325c *func_ov027_0213cc28(void) {
-    return new UnkStruct_0213cd2c;
+    return new Basabasa;
 }
 
 BOOL func_ov027_0213cbd4(void) {
@@ -35,7 +35,7 @@ BOOL func_ov027_0213cbd4(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_0213cd2c::SetCurrentFunc(Unk0213cd2cFn newFunc) {
+BOOL Basabasa::SetCurrentFunc(Unk0213cd2cFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();
@@ -46,11 +46,11 @@ BOOL UnkStruct_0213cd2c::SetCurrentFunc(Unk0213cd2cFn newFunc) {
     return TRUE;
 }
 
-void UnkStruct_0213cd2c::AdvanceCurrentFunc() {
+void Basabasa::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-void UnkStruct_0213cd2c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void Basabasa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 1) {
@@ -64,12 +64,12 @@ void UnkStruct_0213cd2c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
     }
 }
 
-void UnkStruct_0213cd2c::ReactToStomp() {
+void Basabasa::ReactToStomp() {
     mUnk_120.func_ov000_020a4658();
     StartDefeatedFlight(0, 0, -0x300, 0);
 }
 
-BOOL UnkStruct_0213cd2c::func_ov027_0213c814() {
+BOOL Basabasa::func_ov027_0213c814() {
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[mUnk_54e].func_02019440(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -91,7 +91,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c814() {
             ((v5 & 0x14) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[1]) != 0)) {
             mUnk_2bd = (v1 & 0x80000000) >> 31;
             mUnk_54f = v3->mUnk_11e;
-            SetCurrentFunc(&UnkStruct_0213cd2c::func_ov027_0213c73c);
+            SetCurrentFunc(&Basabasa::func_ov027_0213c73c);
             return TRUE;
         }
         if (v3 != 0 && v2 < 0) {
@@ -104,7 +104,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c814() {
             if (v6 < 0x50) {
                 mUnk_2bd = (v1 & 0x80000000) >> 31;
                 mUnk_54f = v3->mUnk_11e;
-                SetCurrentFunc(&UnkStruct_0213cd2c::func_ov027_0213c73c);
+                SetCurrentFunc(&Basabasa::func_ov027_0213c73c);
             }
         }
         mUnk_3f4[mUnk_54e].mUnk_90.func_0201feb8();
@@ -112,7 +112,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c814() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213cd2c::func_ov027_0213c73c() {
+BOOL Basabasa::func_ov027_0213c73c() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         func_02012398(0xa5, &mUnk_5c);
@@ -123,7 +123,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c73c() {
         func_ov000_020a0a70();
         if (v1 != 0) {
             if (v1->mUnk_5c.y - mUnk_5c.y > -0x20000) {
-                SetCurrentFunc(&UnkStruct_0213cd2c::func_ov027_0213c5a0);
+                SetCurrentFunc(&Basabasa::func_ov027_0213c5a0);
             }
         }
         mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + (data_ov000_020c4ed0[mUnk_2bd] << 2);
@@ -131,7 +131,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c73c() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213cd2c::func_ov027_0213c5a0() {
+BOOL Basabasa::func_ov027_0213c5a0() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         mUnk_54e = 1;
@@ -158,7 +158,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c5a0() {
             if (mUnk_9c.mUnk_04 == 0 && mUnk_cc.y == 0) {
                 s32 v4 = (v1->mUnk_5c.x + v1->mUnk_8c.x) - (mUnk_5c.x + mUnk_8c.x);
                 if ((((v4 & 0x80000000) >> 31) ^ mUnk_2bd) != 0) {
-                    SetCurrentFunc(&UnkStruct_0213cd2c::func_ov027_0213c4fc);
+                    SetCurrentFunc(&Basabasa::func_ov027_0213c4fc);
                 }
             }
         }
@@ -167,7 +167,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c5a0() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213cd2c::func_ov027_0213c4fc() {
+BOOL Basabasa::func_ov027_0213c4fc() {
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[mUnk_54e].func_02019440(0, 0, 0x1000, 0);
         mUnk_c0 = 0x1000;
@@ -181,7 +181,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c4fc() {
     return TRUE;
 }
 
-s32 UnkStruct_0213cd2c::TryCreateModelsOrLocateTex() {
+s32 Basabasa::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4ba);
     void *v2 = func_02009cb4(0x4b9);
     if (mUnk_3f4[0].func_02019530(v1, v2, 0, 0, 0) == 0) {
@@ -195,7 +195,7 @@ s32 UnkStruct_0213cd2c::TryCreateModelsOrLocateTex() {
     return FALSE;
 }
 
-s32 UnkStruct_0213cd2c::TryInitOnCreate() {
+s32 Basabasa::TryInitOnCreate() {
     if (func_ov000_020a76d4(mUnk_5c.x, mUnk_5c.y + 0x11000) == 0) {
         return FALSE;
     }
@@ -227,11 +227,11 @@ s32 UnkStruct_0213cd2c::TryInitOnCreate() {
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;
     mUnk_cc.z = 0;
-    SetCurrentFunc(&UnkStruct_0213cd2c::func_ov027_0213c814);
+    SetCurrentFunc(&Basabasa::func_ov027_0213c814);
     return TRUE;
 }
 
-BOOL UnkStruct_0213cd2c::AdvanceNormalState() {
+BOOL Basabasa::AdvanceNormalState() {
     AdvanceCurrentFunc();
     func_ov000_0209adb0(0);
     if (mUnk_3d2 != 0) {
@@ -240,7 +240,7 @@ BOOL UnkStruct_0213cd2c::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_0213cd2c::DrawObject() {
+s32 Basabasa::DrawObject() {
     UnkStruct_02039208 a = mUnk_5c;
     UnkStruct_020391f8 b = mUnk_9c;
     UnkStruct_02039208 c;
@@ -266,13 +266,13 @@ s32 UnkStruct_0213cd2c::DrawObject() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213cd2c::func_ov027_0213bff8(UnkStruct_020986e0 *a) {
+BOOL Basabasa::func_ov027_0213bff8(UnkStruct_020986e0 *a) {
     if (a->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 v1 = func_ov000_020a0444(a);
         mUnk_3d2 = 2;
         mUnk_54c = mUnk_9c.mUnk_06;
-        if (func_ov027_0213bff8_inline(&mCurrentFunc, &UnkStruct_0213cd2c::func_ov027_0213c5a0) ||
-            func_ov027_0213bff8_inline(&mCurrentFunc, &UnkStruct_0213cd2c::func_ov027_0213c4fc)) {
+        if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c5a0) ||
+            func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c4fc)) {
             if (mUnk_2bd != v1) {
                 mUnk_54c = data_ov000_020c4ec8[v1];
             }

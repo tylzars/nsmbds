@@ -185,7 +185,7 @@ UnkStruct_02133d1c *func_ov017_02133208(UnkStruct_02039208 *a) {
     return (UnkStruct_02133d1c *) func_ov000_020a0b64(0x61, 0, a, 0, 0, 0);
 }
 
-void UnkStruct_02133d1c::func_ov017_02133200(UnkStruct_ov017_0212f900 *b) {
+void UnkStruct_02133d1c::func_ov017_02133200(ThunderJugem *b) {
     mUnk_3fc = b;
 }
 

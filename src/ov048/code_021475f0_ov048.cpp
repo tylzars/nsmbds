@@ -21,7 +21,7 @@ BOOL func_ov048_02147bfc(void) {
 }
 
 s32 UnkStruct_02148934::TryCreateModelsOrLocateTex() {
-    return mUnk_3fc.func_02019948(func_02009cb4(0x4b2), 0, 0) != 0;
+    return mBalanceANsbmd.func_02019948(func_02009cb4(0x4b2), 0, 0) != 0;
 }
 
 BOOL UnkStruct_02148934::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {
@@ -136,8 +136,8 @@ BOOL UnkStruct_02148934::AdvanceNormalState() {
 s32 UnkStruct_02148934::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
-    mUnk_3fc.mUnk_60 = data_0208b6e8;
-    mUnk_3fc.DrawWithScale(&mScale);
+    mBalanceANsbmd.mUnk_60 = data_0208b6e8;
+    mBalanceANsbmd.DrawWithScale(&mScale);
     return 1;
 }
 

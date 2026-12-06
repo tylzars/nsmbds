@@ -27,12 +27,12 @@ public:
     /* 6c */ void *mUnk_6c;
 };
 
-class UnkStruct_0216cda4;
-typedef BOOL (UnkStruct_0216cda4::*Unk0216cda4Fn)(s32);
+class ObjE3Ring;
+typedef BOOL (ObjE3Ring::*Unk0216cda4Fn)(s32);
 
-class UnkStruct_0216cda4 : public UnkStruct_020986e0 {
+class ObjE3Ring : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0216cda4();
+    virtual ~ObjE3Ring();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -47,7 +47,7 @@ public:
     BOOL func_ov054_02153804(s32 a);
     BOOL SetCurrentFunc(Unk0216cda4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mObjE3RingNsbmd;
     /* 484 */ Unk02018f28E mUnk_484;
     /* 4a4 */ Unk0216cda4Fn mCurrentFunc;
     /* 4ac */ Unk0216cda4Fn mPrevFunc;
@@ -116,7 +116,7 @@ extern Unk0216cef8Fn data_ov054_02171730;
 extern Unk0216cef8Fn data_ov054_02171738;
 
 BOOL func_ov054_02153498(void);
-UnkStruct_0216cda4 *func_ov054_02153954(void);
+ObjE3Ring *func_ov054_02153954(void);
 void func_ov054_02152ec4(UnkStruct_0216ccd8 *a);
 UnkStruct_0216ccd8 *func_ov054_02152e9c(void);
 

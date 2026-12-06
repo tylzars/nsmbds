@@ -36,7 +36,7 @@
   written twice as an expression takes its register after every local (func_ov000_0209bddc).
 - Registers of a later loop in the order index, count, mask, stepped pointer -> the count is a local of an earlier loop
   set to 0 again, and the mask is `1 << i` at each use; a new local for either takes its register before the pointer
-  (UnkStruct_0213ec04::func_ov023_0213c8f8).
+  (Sanbo::func_ov023_0213c8f8).
 - The arguments of a call loaded at the start of a loop's body, mixed, in other registers -> every argument in a local
   declared first in the block and set in the order of the loads (UnkStruct_020e90c0::DrawRoamers,
   UnkStruct_02110428::DrawRoamers, where the byte offset `n * 4` is also a local, used for the second table).
@@ -659,7 +659,7 @@
   has; write the assignment, only the last compare survives.
 - A compare whose flags nothing reads, then `b` to the end -> an if that only sets a local not read again, with an else
   if on that same local (`if (a < b) { r = 0; } else if (r == 1) { r = 1; }`), in the first arm of the if
-  (UnkStruct_0213250c::func_v61).
+  (Bosspuku::func_v61).
 - `movne rA, #1` / `moveq rA, #0` (or `moveq #1; movne #0`) then `cmp rA, #0` inside a chain of conditions or before a
   branch, or a chain that ends in one compare against zero -> an inline returning a `BOOL` (func_ov010_020fcacc,
   func_ov000_020ac7bc).
@@ -775,7 +775,7 @@
   && g(c, m, w) != 0)`, while the size argument keeps its register (func_02008a6c).
 - Arguments of a call prepared in pieces around two `cond ? a : b` arguments (`sub` and `eor` first, their `and #255`
   later) -> each piece in its own local before the call, the narrowing one in a `u8` local placed before the last
-  conditional; the local of the first piece declared before the others (UnkStruct_0216cda4::func_ov054_02153604).
+  conditional; the local of the first piece declared before the others (ObjE3Ring::func_ov054_02153604).
 - The address of the second argument loaded before the address of the first one -> a `cond ? x : x` with the same value
   in both arms as that argument: the value is still worked out first (func_ov130_02123824; also the first argument, an
   address made before the stores that precede the call: NinePartQuad::DrawCorners).
@@ -873,8 +873,8 @@
 ## Classes, Constructors, Destructors And Vtables
 - Two words compared, the second only when the first is not zero -> `==` on a pointer to member, through an inline that
   takes the member pointer by value (func_ov010_020fcacc, func_ov000_020ac288). The member by pointer and the constant
-  by value where the second words are read through pointers (UnkStruct_02170144::func_ov054_02162c44,
-  UnkStruct_02170144::func_v9, Bombhei::func_v9).
+  by value where the second words are read through pointers (WYougan::func_ov054_02162c44,
+  WYougan::func_v9, Bombhei::func_v9).
 - A member function pointer compared with a copied constant, registers rotated -> the compare in an inline that takes
   the constant by value, the member first, and the later flag declared before the `s8` value
   (UnkStruct_020d0be4::func_ov010_020d475c).
@@ -949,7 +949,7 @@
   (UnkStruct_020c3294::StartImpulseMoveWithEmitters); all of them in such inlines when a later temporary sits below them in the
   frame (UnkStruct_020c2008::func_ov128_020c0abc).
 - A returned vector copied into a member and its vtable stored again right after the copy, before other stores -> assign
-  the call's result to the member (`m = f(...)`), no local (UnkStruct_0213ec04::func_v23, UnkStruct_0213ec04::func_v24,
+  the call's result to the member (`m = f(...)`), no local (Sanbo::func_v23, Sanbo::func_v24,
   func_ov023_0213d53c).
 - The vtable of a vector or local object stored again right after a call (that takes its address), not at the end of the
   block -> the object and that call in an inner scope of their own, `{ C v(x, y); f(&v); }`
@@ -964,7 +964,7 @@
   passed by const reference to an inline, which reads both values (func_ov057_02173248, func_ov057_021735a0).
 - A vector member set from three values with no frame slot -> an inline setter (x, y, z), not `m = T(a, b, c)`, which
   leaves a slot, and not three locals, which change the order of the loads (UnkStruct_021284e8::func_v42,
-  func_ov010_020fcacc, func_ov010_020fe118, UnkStruct_0213ec04::func_v23).
+  func_ov010_020fcacc, func_ov010_020fe118, Sanbo::func_v23).
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
   (UnkStruct_020a4820::ResolveSlotObjectContact).
 - Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (Unk02044280)

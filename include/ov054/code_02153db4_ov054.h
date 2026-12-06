@@ -55,13 +55,13 @@ public:
     /* 51f */ u8 pad_51f[1];
 };
 
-class UnkStruct_0216d168;
-typedef BOOL (UnkStruct_0216d168::*Unk0216d168Fn)();
+class JumpStep;
+typedef BOOL (JumpStep::*Unk0216d168Fn)();
 
-class UnkStruct_0216d168 : public UnkStruct_020ce83c {
+class JumpStep : public UnkStruct_020ce83c {
 public:
-    UnkStruct_0216d168() {}
-    virtual ~UnkStruct_0216d168();
+    JumpStep() {}
+    virtual ~JumpStep();
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();

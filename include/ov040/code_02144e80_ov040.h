@@ -5,14 +5,14 @@
 #include "ov010/code_020cd7e0.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_021469c4;
+class KoopaKey;
 
-typedef BOOL (UnkStruct_021469c4::*Unk021469c4Fn)();
+typedef BOOL (KoopaKey::*Unk021469c4Fn)();
 
-class UnkStruct_021469c4 : public UnkStruct_020ce83c {
+class KoopaKey : public UnkStruct_020ce83c {
 public:
-    UnkStruct_021469c4() {}
-    virtual ~UnkStruct_021469c4() {}
+    KoopaKey() {}
+    virtual ~KoopaKey() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();

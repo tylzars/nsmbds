@@ -20,18 +20,18 @@ _Z19func_ov012_0213085cv kind:function(arm,size=0x4) addr:0x0213085c
 _Z19func_ov012_02130860v kind:function(arm,size=0x4) addr:0x02130860
 _Z19func_ov012_02130864v kind:function(arm,size=0x68) addr:0x02130864
 _Z19func_ov012_021308ccv kind:function(arm,size=0x70) addr:0x021308cc
-_ZN18UnkStruct_02132200D1Ev kind:function(arm,size=0x80) addr:0x0213093c weak
-_ZN18UnkStruct_02132200D0Ev kind:function(arm,size=0x88) addr:0x021309bc weak
-_ZN18UnkStruct_021322007ReleaseEv kind:function(arm,size=0x8) addr:0x02130a44
-_ZN18UnkStruct_0213220018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02130a4c
-_ZN18UnkStruct_0213220010DrawObjectEv kind:function(arm,size=0x128) addr:0x02130a50
-_ZN18UnkStruct_0213220018AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x02130b78
-_ZN18UnkStruct_0213220015TryInitOnCreateEv kind:function(arm,size=0x174) addr:0x02130b98
-_ZN18UnkStruct_0213220026TryCreateModelsOrLocateTexEv kind:function(arm,size=0x78) addr:0x02130d0c
-_ZN18UnkStruct_0213220019func_ov012_02130d84Ev kind:function(arm,size=0x3c) addr:0x02130d84
-_ZN18UnkStruct_0213220019func_ov012_02130dc0Ev kind:function(arm,size=0x8) addr:0x02130dc0
-_ZN18UnkStruct_0213220027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02130dc8
-_ZN18UnkStruct_0213220014SetCurrentFuncEPMS_FvvE kind:function(arm,size=0x8c) addr:0x02130e10
+_ZN8YajirusiD1Ev kind:function(arm,size=0x80) addr:0x0213093c weak
+_ZN8YajirusiD0Ev kind:function(arm,size=0x88) addr:0x021309bc weak
+_ZN8Yajirusi7ReleaseEv kind:function(arm,size=0x8) addr:0x02130a44
+_ZN8Yajirusi18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02130a4c
+_ZN8Yajirusi10DrawObjectEv kind:function(arm,size=0x128) addr:0x02130a50
+_ZN8Yajirusi18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x02130b78
+_ZN8Yajirusi15TryInitOnCreateEv kind:function(arm,size=0x174) addr:0x02130b98
+_ZN8Yajirusi26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x78) addr:0x02130d0c
+_ZN8Yajirusi19func_ov012_02130d84Ev kind:function(arm,size=0x3c) addr:0x02130d84
+_ZN8Yajirusi19func_ov012_02130dc0Ev kind:function(arm,size=0x8) addr:0x02130dc0
+_ZN8Yajirusi27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02130dc8
+_ZN8Yajirusi14SetCurrentFuncEPMS_FvvE kind:function(arm,size=0x8c) addr:0x02130e10
 _Z19func_ov012_02130e9cv kind:function(arm,size=0x34) addr:0x02130e9c
 _Z19func_ov012_02130ed0v kind:function(arm,size=0x54) addr:0x02130ed0
 _ZN18UnkStruct_02132378D1Ev kind:function(arm,size=0xdc) addr:0x02130f24 weak
@@ -48,16 +48,16 @@ _ZN18UnkStruct_0213237819func_ov012_02131734Ev kind:function(arm,size=0x34) addr
 _ZN18UnkStruct_0213237818AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02131768
 _ZN18UnkStruct_0213237814SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x021317a4
 _Z19func_ov012_02131888v kind:function(arm,size=0xbc) addr:0x02131888
-_ZN18UnkStruct_02131d0419func_ov012_02131944Ei kind:function(arm,size=0x9c) addr:0x02131944
-_ZN18UnkStruct_02131d0427AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x021319e0
-_ZN18UnkStruct_02131d0414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02131a40
-_ZN18UnkStruct_02131d0416AdvanceOnExecuteEv kind:function(arm,size=0x4c) addr:0x02131b24
-_ZN18UnkStruct_02131d0410DrawObjectEv kind:function(arm,size=0xd4) addr:0x02131b70
-_ZN18UnkStruct_02131d0415TryInitOnCreateEv kind:function(arm,size=0x68) addr:0x02131c44
-_ZN18UnkStruct_02131d0426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02131cac
-_ZN18UnkStruct_02131d04D0Ev kind:function(arm,size=0x34) addr:0x02131d04
-_ZN18UnkStruct_02131d04D1Ev kind:function(arm,size=0x2c) addr:0x02131d38
-_ZN18UnkStruct_02131d04C1Ev kind:function(arm,size=0x60) addr:0x02131d64
+_ZN5SFlag19func_ov012_02131944Ei kind:function(arm,size=0x9c) addr:0x02131944
+_ZN5SFlag27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x021319e0
+_ZN5SFlag14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02131a40
+_ZN5SFlag16AdvanceOnExecuteEv kind:function(arm,size=0x4c) addr:0x02131b24
+_ZN5SFlag10DrawObjectEv kind:function(arm,size=0xd4) addr:0x02131b70
+_ZN5SFlag15TryInitOnCreateEv kind:function(arm,size=0x68) addr:0x02131c44
+_ZN5SFlag26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02131cac
+_ZN5SFlagD0Ev kind:function(arm,size=0x34) addr:0x02131d04
+_ZN5SFlagD1Ev kind:function(arm,size=0x2c) addr:0x02131d38
+_ZN5SFlagC1Ev kind:function(arm,size=0x60) addr:0x02131d64
 _Z19func_ov012_02131dc4v kind:function(arm,size=0x80) addr:0x02131dc4
 _Z19func_ov012_02131e44v kind:function(arm,size=0x34) addr:0x02131e44
 _Z19func_ov012_02131e78v kind:function(arm,size=0x28) addr:0x02131e78
@@ -110,5 +110,5 @@ _ZGVb$6311 kind:bss addr:0x02132528 local
 @6314 kind:bss addr:0x0213252c local
 b$6311 kind:bss(size=0x10) addr:0x02132538 local
 data_ov012_02132548 kind:bss(size=0x4) addr:0x02132548
-_ZTV18UnkStruct_02132200 kind:data(word[71]) addr:0x021321f8
-_ZTV18UnkStruct_02131d04 kind:data(word[22]) addr:0x021324a0
+_ZTV8Yajirusi kind:data(word[71]) addr:0x021321f8
+_ZTV5SFlag kind:data(word[22]) addr:0x021324a0

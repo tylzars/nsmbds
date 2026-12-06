@@ -22,25 +22,25 @@ extern "C" const u8 data_ov054_0216c000[4] = {0x11, 0x21, 0, 0};
 extern "C" const Unk0216c014 data_ov054_0216c014 = {0, 0, 0};
 
 Unk0204c9a4W data_ov054_0216d154 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02155ea4, 0xed, 0x32},
-                                    UnkStruct_0216d168::func_ov054_02155e80};
+                                    JumpStep::func_ov054_02155e80};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0216d168Fn data_ov054_02171750 = &UnkStruct_0216d168::func_ov054_021556c4;
-Unk0216d168Fn data_ov054_02171758 = &UnkStruct_0216d168::func_ov054_02155520;
+Unk0216d168Fn data_ov054_02171750 = &JumpStep::func_ov054_021556c4;
+Unk0216d168Fn data_ov054_02171758 = &JumpStep::func_ov054_02155520;
 
-inline UnkStruct_0216d168::~UnkStruct_0216d168() {}
+inline JumpStep::~JumpStep() {}
 
-UnkStruct_0216d168 *func_ov054_02155ea4(void) {
-    return new UnkStruct_0216d168;
+JumpStep *func_ov054_02155ea4(void) {
+    return new JumpStep;
 }
 
-BOOL UnkStruct_0216d168::func_ov054_02155e80() {
+BOOL JumpStep::func_ov054_02155e80() {
     func_02009c64(0x563, 0);
     return 1;
 }
 
-BOOL UnkStruct_0216d168::func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b) {
+BOOL JumpStep::func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b) {
     UnkStruct_02039208 v8;
     UnkStruct_02039208 *v1 = &b->mUnk_5c;
     s32 v2 = v1->x;
@@ -63,7 +63,7 @@ BOOL UnkStruct_0216d168::func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_02
 
 void func_ov054_02155d78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
-    UnkStruct_0216d168 *v2 = (UnkStruct_0216d168 *) a->mUnk_04;
+    JumpStep *v2 = (JumpStep *) a->mUnk_04;
     s8 v3 = v1->mUnk_11e;
     if (v2->mUnk_4f8[v3] != 0) {
         return;
@@ -83,7 +83,7 @@ void func_ov054_02155d78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     }
 }
 
-BOOL UnkStruct_0216d168::SetCurrentFunc(Unk0216d168Fn *a) {
+BOOL JumpStep::SetCurrentFunc(Unk0216d168Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -96,22 +96,22 @@ BOOL UnkStruct_0216d168::SetCurrentFunc(Unk0216d168Fn *a) {
     return TRUE;
 }
 
-void UnkStruct_0216d168::AdvanceCurrentFuncOrDefault() {
+void JumpStep::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&data_ov054_02171750);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-s32 UnkStruct_0216d168::ReactToHazard() {
+s32 JumpStep::ReactToHazard() {
     mUnk_cc.y = 0x2000;
 }
 
-void UnkStruct_0216d168::NudgeUpLight() {}
+void JumpStep::NudgeUpLight() {}
 
-void UnkStruct_0216d168::NudgeUpHeavy() {}
+void JumpStep::NudgeUpHeavy() {}
 
-BOOL UnkStruct_0216d168::func_ov054_02155be0() {
+BOOL JumpStep::func_ov054_02155be0() {
     if (mUnk_500 != 0) {
         if (mUnk_506 == 0) {
             mUnk_506 = data_ov054_0216c000[mUnk_4e0];
@@ -126,7 +126,7 @@ BOOL UnkStruct_0216d168::func_ov054_02155be0() {
     return 1;
 }
 
-BOOL UnkStruct_0216d168::func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b) {
+BOOL JumpStep::func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b) {
     if (mUnk_4ec[b] != 0) {
         if (a->func_ov011_0212c630() == 0) {
             mUnk_4ec[b] = 0;
@@ -138,7 +138,7 @@ BOOL UnkStruct_0216d168::func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b) {
     return 0;
 }
 
-void UnkStruct_0216d168::func_ov054_02155938(s32 a) {
+void JumpStep::func_ov054_02155938(s32 a) {
     UnkStruct_021284e8 *v1 = func_02020608(a);
     if ((v1->mUnk_1d0.mUnk_7c & 0xe000) != 0) {
         mUnk_4fc[a] = 0;
@@ -190,7 +190,7 @@ void UnkStruct_0216d168::func_ov054_02155938(s32 a) {
     }
 }
 
-BOOL UnkStruct_0216d168::func_ov054_021556c4() {
+BOOL JumpStep::func_ov054_021556c4() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -274,7 +274,7 @@ BOOL UnkStruct_0216d168::func_ov054_021556c4() {
     return 1;
 }
 
-BOOL UnkStruct_0216d168::AdvanceThrownReverseKeepSpeedState() {
+BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     func_ov000_020a08a4();
     func_ov000_0209c85c();
     func_ov000_020990d4();
@@ -296,7 +296,7 @@ BOOL UnkStruct_0216d168::AdvanceThrownReverseKeepSpeedState() {
         if (mUnk_cc.y == 0) {
             mUnk_340 = 0;
             mUnk_cc.x = 0;
-            UnkStruct_0216d168::StopBeingThrown();
+            JumpStep::StopBeingThrown();
             mUnk_11e = -1;
             return 1;
         }
@@ -315,16 +315,16 @@ BOOL UnkStruct_0216d168::AdvanceThrownReverseKeepSpeedState() {
     return 1;
 }
 
-BOOL UnkStruct_0216d168::func_ov054_02155520() {
+BOOL JumpStep::func_ov054_02155520() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
     return 1;
 }
 
-void UnkStruct_0216d168::StartBeingCarried() {}
+void JumpStep::StartBeingCarried() {}
 
-void UnkStruct_0216d168::StopBeingCarried() {
+void JumpStep::StopBeingCarried() {
     if (mUnk_11e == -1) {
         return;
     }
@@ -336,25 +336,25 @@ void UnkStruct_0216d168::StopBeingCarried() {
     mUnk_502 = 0;
 }
 
-void UnkStruct_0216d168::StartBeingThrown() {
+void JumpStep::StartBeingThrown() {
     func_ov000_020990d4();
     mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
     func_ov000_02099040();
 }
 
-void UnkStruct_0216d168::StopBeingThrown() {
+void JumpStep::StopBeingThrown() {
     mUnk_5c.z = 0x80000;
     SetCurrentFunc(&data_ov054_02171750);
     mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov054_02155d78;
 }
 
-void UnkStruct_0216d168::func_ov054_0215545c(void *a) {
+void JumpStep::func_ov054_0215545c(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
 void func_ov054_021553b8(NNSG3dRS *a) {
     if (a->mC[1] == 1) {
-        UnkStruct_0216d168 *v1 = (UnkStruct_0216d168 *) a->mRenderObj->mPtrUser;
+        JumpStep *v1 = (JumpStep *) a->mRenderObj->mPtrUser;
         if (v1 != 0) {
             a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
             a->mJntAnmResult->mScale.x = v1->mUnk_4e4;
@@ -363,7 +363,7 @@ void func_ov054_021553b8(NNSG3dRS *a) {
         }
     }
     if (a->mC[1] == 2) {
-        UnkStruct_0216d168 *v1 = (UnkStruct_0216d168 *) a->mRenderObj->mPtrUser;
+        JumpStep *v1 = (JumpStep *) a->mRenderObj->mPtrUser;
         if (v1 != 0) {
             a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
             a->mJntAnmResult->mScale.x = v1->mUnk_4e8;
@@ -373,15 +373,15 @@ void func_ov054_021553b8(NNSG3dRS *a) {
     }
 }
 
-void UnkStruct_0216d168::func_ov054_02155390(NNSG3dSbcCallBackFunc a) {
+void JumpStep::func_ov054_02155390(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
-s32 UnkStruct_0216d168::TryCreateModelsOrLocateTex() {
+s32 JumpStep::TryCreateModelsOrLocateTex() {
     return mUnk_3f4.func_02019948(func_02009cb4(0x563), 0, 0) != 0;
 }
 
-s32 UnkStruct_0216d168::TryInitOnCreate() {
+s32 JumpStep::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -442,7 +442,7 @@ s32 UnkStruct_0216d168::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_0216d168::AdvanceNormalState() {
+BOOL JumpStep::AdvanceNormalState() {
     if (mUnk_505 != 0) {
         mUnk_505 = mUnk_505 - 1;
     }
@@ -457,13 +457,13 @@ BOOL UnkStruct_0216d168::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_0216d168::func_v67() {}
+void JumpStep::func_v67() {}
 
-void UnkStruct_0216d168::RefreshNodePositionsAfterDraw() {
+void JumpStep::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(2, &mUnk_4b4);
 }
 
-BOOL UnkStruct_0216d168::AdvanceBeingCarriedState() {
+BOOL JumpStep::AdvanceBeingCarriedState() {
     UnkStruct_020986e0::AdvanceBeingCarriedState();
     mUnk_9c.mUnk_06 = 0;
     return TRUE;

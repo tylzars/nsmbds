@@ -10,7 +10,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_0201325c *func_ov012_02130ed0(void) {
-    return new UnkStruct_02132200();
+    return new Yajirusi();
 }
 
 BOOL func_ov012_02130e9c(void) {
@@ -19,7 +19,7 @@ BOOL func_ov012_02130e9c(void) {
     return 1;
 }
 
-BOOL UnkStruct_02132200::SetCurrentFunc(Unk02132200Fn *a) {
+BOOL Yajirusi::SetCurrentFunc(Unk02132200Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -32,18 +32,18 @@ BOOL UnkStruct_02132200::SetCurrentFunc(Unk02132200Fn *a) {
     return 1;
 }
 
-void UnkStruct_02132200::AdvanceCurrentFuncOrDefault() {
+void Yajirusi::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&data_ov012_02132520);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_02132200::func_ov012_02130dc0() {
+BOOL Yajirusi::func_ov012_02130dc0() {
     return 0;
 }
 
-BOOL UnkStruct_02132200::func_ov012_02130d84() {
+BOOL Yajirusi::func_ov012_02130d84() {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
@@ -53,7 +53,7 @@ BOOL UnkStruct_02132200::func_ov012_02130d84() {
     return 1;
 }
 
-s32 UnkStruct_02132200::TryCreateModelsOrLocateTex() {
+s32 Yajirusi::TryCreateModelsOrLocateTex() {
     if ((mUnk_08 & 1) == 0) {
         if (mUnk_3f4.func_02019948(func_02009cb4(0x615), 0, 0) == 0) {
             return 0;
@@ -66,7 +66,7 @@ s32 UnkStruct_02132200::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-s32 UnkStruct_02132200::TryInitOnCreate() {
+s32 Yajirusi::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -104,13 +104,13 @@ s32 UnkStruct_02132200::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_02132200::AdvanceNormalState() {
+BOOL Yajirusi::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     func_ov000_0209adb0(0);
     return 1;
 }
 
-s32 UnkStruct_02132200::DrawObject() {
+s32 Yajirusi::DrawObject() {
     UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b(mUnk_9c);
     func_ov000_02099440();
@@ -126,13 +126,13 @@ s32 UnkStruct_02132200::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02132200::NotifyEndRequested() {}
+void Yajirusi::NotifyEndRequested() {}
 
-s32 UnkStruct_02132200::Release() {
+s32 Yajirusi::Release() {
     return 1;
 }
 
-Unk02132200Fn data_ov012_02132520 = (Unk02132200Fn) &UnkStruct_02132200::func_ov012_02130d84;
+Unk02132200Fn data_ov012_02132520 = (Unk02132200Fn) &Yajirusi::func_ov012_02130d84;
 
 const s32 data_ov012_02131f2c[3] = {0, -0x20000, 0x20000};
 const s16 data_ov012_02131f38[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000, -0x4000, -0x2000};

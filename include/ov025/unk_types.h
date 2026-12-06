@@ -50,16 +50,16 @@ public:
     /* 43d */ u8 pad_43d[3];
 };
 
-class UnkStruct_0213cf84;
+class Pukupuku;
 
-typedef BOOL (UnkStruct_0213cf84::*Unk0213cf84Fn)();
+typedef BOOL (Pukupuku::*Unk0213cf84Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0213cf84 : public UnkStruct_020cee34 {
+class Pukupuku : public UnkStruct_020cee34 {
 public:
-    UnkStruct_0213cf84() {}
-    virtual ~UnkStruct_0213cf84() {}
+    Pukupuku() {}
+    virtual ~Pukupuku() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

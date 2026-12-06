@@ -18,5 +18,5 @@ BOOL func_ov009_020d5330(void);
 UnkStruct_0201325c *func_ov009_020d5958(void);
 void func_ov009_020d58ac(UnkStruct_020d52d0 *a);
 BOOL func_ov009_020d59ec(void);
-void func_ov009_020d5cd8(UnkStruct_020d598c *a);
+void func_ov009_020d5cd8(ShellGreenB *a);
 UnkStruct_0201325c *func_ov009_020d5d58(void);

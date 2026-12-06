@@ -18,8 +18,8 @@
 Unk0204c9a4W data_ov054_02170084 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021629ac, 0x12e, 0x112},
                                     func_ov054_02162968};
 
-UnkStruct_02170098 *func_ov054_021629ac(void) {
-    return new UnkStruct_02170098;
+EfWater *func_ov054_021629ac(void) {
+    return new EfWater;
 }
 
 BOOL func_ov054_02162968(void) {
@@ -29,44 +29,45 @@ BOOL func_ov054_02162968(void) {
     return 1;
 }
 
-UnkStruct_02170098::UnkStruct_02170098() {}
+EfWater::EfWater() {}
 
-UnkStruct_02170098::~UnkStruct_02170098() {}
+EfWater::~EfWater() {}
 
-s32 UnkStruct_02170098::TryCreateModelsOrLocateTex() {
+s32 EfWater::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4f8);
     void *v2 = func_02009cb4(0x4f6);
-    if (mUnk_120.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mEfWaterNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    return ((UnkStruct_02018c3c *) &mUnk_1c8)->func_02018e74(&mUnk_120.mUnk_04, func_02009cb4(0x4f7), 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mEfWaterNsbma)
+               ->func_02018e74(&mEfWaterNsbmdAndNsbca.mUnk_04, func_02009cb4(0x4f7), 0, 0) != 0;
 }
 
-s32 UnkStruct_02170098::TryInitOnCreate() {
+s32 EfWater::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_120.mUnk_90.func_0201fe74(0x40000000);
-    func_0205a270(mUnk_120.mUnk_58, 1, 0x8000);
-    NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_120.mUnk_58, 0);
-    func_0205a270(mUnk_120.mUnk_58, 1, 0x3f000000);
-    NNS_G3dMdlSetMdlPolygonID(mUnk_120.mUnk_58, 0, 5);
-    NNS_G3dMdlSetMdlPolygonID(mUnk_120.mUnk_58, 1, 6);
+    mEfWaterNsbmdAndNsbca.mUnk_90.func_0201fe74(0x40000000);
+    func_0205a270(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 0x8000);
+    NNS_G3dMdlSetMdlFogEnableFlagAll(mEfWaterNsbmdAndNsbca.mUnk_58, 0);
+    func_0205a270(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 0x3f000000);
+    NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mUnk_58, 0, 5);
+    NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 6);
     return 1;
 }
 
-s32 UnkStruct_02170098::DrawObject() {
+s32 EfWater::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    mUnk_120.mUnk_60 = data_0208b6e8;
-    mUnk_120.DrawWithScale(&mScale);
+    mEfWaterNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mEfWaterNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }
 
-s32 UnkStruct_02170098::AdvanceOnExecute() {
-    if (mUnk_120.mUnk_90.func_0201fe34() != 0) {
+s32 EfWater::AdvanceOnExecute() {
+    if (mEfWaterNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
         this->func_0204d08c();
     }
-    mUnk_120.mUnk_90.func_0201feb8();
-    *mUnk_1c8.mUnk_00.mUnk_14 = mUnk_120.mUnk_90.mUnk_04;
+    mEfWaterNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    *mEfWaterNsbma.mUnk_00.mUnk_14 = mEfWaterNsbmdAndNsbca.mUnk_90.mUnk_04;
     return 1;
 }

@@ -3,10 +3,11 @@
 #include "types.h"
 #include "ov010/code_020cd7e0.h"
 
-class UnkStruct_0213eea8 : public UnkStruct_020cee34 {
+// ObjWakame: wakame is Japanese for seaweed.
+class ObjWakame : public UnkStruct_020cee34 {
 public:
-    UnkStruct_0213eea8() {}
-    virtual ~UnkStruct_0213eea8();
+    ObjWakame() {}
+    virtual ~ObjWakame();
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();

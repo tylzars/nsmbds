@@ -19,11 +19,11 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_020e8f90::UnkStruct_020e8f90() {}
+Bone0KindModel::Bone0KindModel() {}
 
-UnkStruct_020e8f90::~UnkStruct_020e8f90() {}
+Bone0KindModel::~Bone0KindModel() {}
 
-s32 UnkStruct_020e8f90::TryCreateModel() {
+s32 Bone0KindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x4d2);
     if (modelFile != 0) {
         if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
@@ -33,7 +33,7 @@ s32 UnkStruct_020e8f90::TryCreateModel() {
     return 0;
 }
 
-void UnkStruct_020e8f90::DrawProjectileModel(s32 projectileAddress) {
+void Bone0KindModel::DrawProjectileModel(s32 projectileAddress) {
     ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
     UnkStruct_02039208 drawPos;
     UnkStruct_02039208 *posAddress = &projectile->mPos;

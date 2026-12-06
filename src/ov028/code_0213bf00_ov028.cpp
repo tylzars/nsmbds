@@ -1320,7 +1320,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213de28() {
         }
         mUnk_54c = v2;
         if (v2 >= 0x7000) {
-            *mUnk_4e4.mUnk_14 = 0x2000;
+            *mKoopaJrNsbva.mUnk_14 = 0x2000;
         }
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             if (mUnk_58e == 0) {
@@ -1395,7 +1395,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213db18() {
             }
         }
         if (v2 < 0x7000) {
-            *mUnk_4e4.mUnk_14 = mUnk_548;
+            *mKoopaJrNsbva.mUnk_14 = mUnk_548;
         }
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &data_ov028_02141590) != 0) {
@@ -1582,8 +1582,8 @@ BOOL UnkStruct_021413e4::func_ov028_0213d120() {
         mUnk_5b8 = 0;
         mUnk_5bc = 0;
         mUnk_584 = 0;
-        if (*mUnk_4e4.mUnk_14 == 0x2000) {
-            *mUnk_4e4.mUnk_14 = mUnk_548;
+        if (*mKoopaJrNsbva.mUnk_14 == 0x2000) {
+            *mKoopaJrNsbva.mUnk_14 = mUnk_548;
         }
         if (mUnk_574 == 0) {
             data_ov000_020ca298 = func_02020608(data_02085a7c)->mUnk_11e;
@@ -1826,7 +1826,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213c948() {
         mUnk_5bd = 0;
         mUnk_3f4.func_02019440(7, 0, 0x2000, 0);
         mUnk_590 = 0x20;
-        *mUnk_4e4.mUnk_14 = 0x1000;
+        *mKoopaJrNsbva.mUnk_14 = 0x1000;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_5bd == 0) {
             if (mUnk_590 != 0) {
@@ -1905,7 +1905,7 @@ s32 UnkStruct_021413e4::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x574);
-    return ((UnkStruct_02018c3c *) &mUnk_4e4)->func_02018e74(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->func_02018e74(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
 }
 
 s32 UnkStruct_021413e4::TryInitOnCreate() {
@@ -1927,7 +1927,7 @@ s32 UnkStruct_021413e4::TryInitOnCreate() {
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     mUnk_58c = data_ov028_02140e84[mUnk_570];
     mUnk_548 = data_ov028_02140f38[mUnk_570];
-    *mUnk_4e4.mUnk_14 = mUnk_548;
+    *mKoopaJrNsbva.mUnk_14 = mUnk_548;
     mUnk_1d0.func_ov000_020ab010(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov028_02140f68, 0);
     s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, 0x800);

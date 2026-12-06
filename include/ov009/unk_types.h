@@ -138,13 +138,13 @@ public:
 class UnkStruct_020ce6c4;
 class UnkStruct_020d5d8c;
 class UnkStruct_020d52d0;
-class UnkStruct_020d76e0;
-class UnkStruct_020d598c;
+class Peach;
+class ShellGreenB;
 class UnkStruct_020d5238;
-class UnkStruct_020d875c;
-class UnkStruct_020d8918;
+class Kinoji;
+class SLogo;
 class UnkStruct_020d8c50;
-class UnkStruct_020d950c;
+class TtlBird;
 extern UnkStruct_020ce6c4 *data_ov009_020dbba8;
 
 typedef struct Unk020dbbb0 {
@@ -189,14 +189,14 @@ typedef struct Unk020dbbb0 {
     /* 010 */ UnkStruct_020d5d8c *mUnk_010;
     /* 014 */ UnkStruct_020d5d8c *mUnk_014;
     /* 018 */ UnkStruct_020d52d0 *mUnk_018;
-    /* 01c */ UnkStruct_020d76e0 *mUnk_01c;
-    /* 020 */ UnkStruct_020d598c *mUnk_020;
+    /* 01c */ Peach *mUnk_01c;
+    /* 020 */ ShellGreenB *mUnk_020;
     /* 024 */ UnkStruct_020d5238 *mUnk_024;
-    /* 028 */ UnkStruct_020d875c *mUnk_028;
-    /* 02c */ UnkStruct_020d8918 *mUnk_02c;
+    /* 028 */ Kinoji *mUnk_028;
+    /* 02c */ SLogo *mUnk_02c;
     /* 030 */ UnkStruct_020d8c50 *mUnk_030;
     /* 034 */ UnkStruct_020d8c50 *mUnk_034;
-    /* 038 */ UnkStruct_020d950c *mUnk_038;
+    /* 038 */ TtlBird *mUnk_038;
     // the handler that waits for input also zeroes it on a key press or touch
     /* 03c */ s32 mStateFrames;
     /* 040 */ s32 mUnk_040;
@@ -216,11 +216,11 @@ typedef struct Unk020dbbb0 {
 } Unk020dbbb0;
 extern Unk020dbbb0 *data_ov009_020dbbb0;
 
-class UnkStruct_020d875c;
-extern UnkStruct_020d875c *data_ov009_020dc164;
+class Kinoji;
+extern Kinoji *data_ov009_020dc164;
 
-class UnkStruct_020d950c;
-extern UnkStruct_020d950c *data_ov009_020dc1a0;
+class TtlBird;
+extern TtlBird *data_ov009_020dc1a0;
 
 class UnkStruct_020d4968 {
 public:
@@ -312,7 +312,7 @@ public:
     void func_ov009_020d5634();
     void func_ov009_020d570c();
 
-    /* 120 */ UnkStruct_020194e0 mUnk_120;
+    /* 120 */ UnkStruct_020194e0 mKoopajrDemoNsbmdAndKoopajrTtlNsbca;
     /* 1c8 */ Unk020d52d0Fn mStateHandler;
     /* 1d0 */ s32 mStateNumber;
     /* 1d4 */ Unk020dbbb0 *mCreator;
@@ -321,13 +321,13 @@ public:
     /* 1e0 */ s32 mFrameTableIndex;
 };
 
-class UnkStruct_020d598c;
-typedef void (UnkStruct_020d598c::*Unk020d598cFn)();
+class ShellGreenB;
+typedef void (ShellGreenB::*Unk020d598cFn)();
 
-class UnkStruct_020d598c : public UnkStruct_020a0edc {
+class ShellGreenB : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d598c() {}
-    virtual ~UnkStruct_020d598c() {}
+    ShellGreenB() {}
+    virtual ~ShellGreenB() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -340,7 +340,7 @@ public:
     void func_ov009_020d5ae0();
     void func_ov009_020d5b48();
 
-    /* 120 */ UnkStruct_02019948 mUnk_120;
+    /* 120 */ UnkStruct_02019948 mShellGreenBNsbmd;
     /* 1b0 */ Unk020d598cFn mStateHandler;
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ Unk020dbbb0 *mCreator;
@@ -418,13 +418,13 @@ public:
     /* 514 */ s32 mObjectId;
 };
 
-class UnkStruct_020d76e0;
-typedef void (UnkStruct_020d76e0::*Unk020d76e0Fn)();
+class Peach;
+typedef void (Peach::*Unk020d76e0Fn)();
 
-class UnkStruct_020d76e0 : public UnkStruct_020a0edc {
+class Peach : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d76e0() {}
-    virtual ~UnkStruct_020d76e0() {}
+    Peach() {}
+    virtual ~Peach() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -442,7 +442,7 @@ public:
     void func_ov009_020d7a68();
     void func_ov009_020d7abc();
 
-    /* 120 */ UnkStruct_020194e0 mUnk_120;
+    /* 120 */ UnkStruct_020194e0 mPeachNsbmdAndPeachTtlNsbca;
     /* 1c8 */ Unk020d76e0Fn mStateHandler;
     /* 1d0 */ s32 mStateNumber;
     /* 1d4 */ Unk020dbbb0 *mCreator;
@@ -499,28 +499,28 @@ public:
     /* 28 */ UnkStruct_02039208 mPos;
 };
 
-class UnkStruct_020d875c : public UnkStruct_020a0edc {
+class Kinoji : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d875c();
-    virtual ~UnkStruct_020d875c();
+    Kinoji();
+    virtual ~Kinoji();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
 
-    /* 120 */ UnkStruct_020194e0 mUnk_120;
+    /* 120 */ UnkStruct_020194e0 mKinojiNsbmdAndNsbca;
     /* 1c8 */ Unk020dbbb0 *mCreator;
     /* 1cc */ UnkStruct_020d7d24 mEntries[5];
 };
 
-class UnkStruct_020d8918;
-typedef void (UnkStruct_020d8918::*Unk020d8918Fn)();
+class SLogo;
+typedef void (SLogo::*Unk020d8918Fn)();
 
-class UnkStruct_020d8918 : public UnkStruct_020a0edc {
+class SLogo : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d8918() {}
-    virtual ~UnkStruct_020d8918() {}
+    SLogo() {}
+    virtual ~SLogo() {}
     virtual s32 TryInitOnCreate();
     void SetState(s32 a);
     void NopStateHandler();
@@ -532,7 +532,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
 
-    /* 120 */ UnkStruct_02019948 mUnk_120;
+    /* 120 */ UnkStruct_02019948 mSLogoNsbmd;
     /* 1b0 */ Unk020d8918Fn mStateHandler;
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ Unk020dbbb0 *mCreator;
@@ -592,17 +592,17 @@ public:
 
 extern Unk020d8fe8Fn data_ov009_020dc1a4[];
 
-class UnkStruct_020d950c : public UnkStruct_020a0edc {
+class TtlBird : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d950c();
-    virtual ~UnkStruct_020d950c();
+    TtlBird();
+    virtual ~TtlBird();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
 
-    /* 120 */ UnkStruct_020194e0 mUnk_120;
+    /* 120 */ UnkStruct_020194e0 mTtlBirdNsbmdAndNsbca;
     /* 1c8 */ Unk020dbbb0 *mCreator;
     /* 1cc */ UnkStruct_020d8fe8 mEntries[2];
 };

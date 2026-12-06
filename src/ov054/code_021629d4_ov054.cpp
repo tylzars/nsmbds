@@ -21,39 +21,39 @@
 #include "code_0205a094.h"
 
 static inline Unk02170144Fn func_ov054_021629d4_inline9() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_02163f5c;
+    return (Unk02170144Fn) &WYougan::func_ov054_02163f5c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline7() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_0216400c;
+    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline5() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_021636f0;
+    return (Unk02170144Fn) &WYougan::func_ov054_021636f0;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline8() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_0216400c;
+    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline6() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_0216400c;
+    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline2() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_0216400c;
+    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline3() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_02163f5c;
+    return (Unk02170144Fn) &WYougan::func_ov054_02163f5c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline4() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_0216400c;
+    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline1() {
-    return (Unk02170144Fn) &UnkStruct_02170144::func_ov054_0216400c;
+    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
 Unk0204c9a4W data_ov054_02170130 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021644ec, 0x79, 0x8c},
@@ -94,11 +94,11 @@ static inline BOOL func_ov054_021634f4_inline2(UnkStruct_021284e8 *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
-UnkStruct_02170144 *func_ov054_021644ec(void) {
-    return new UnkStruct_02170144;
+WYougan *func_ov054_021644ec(void) {
+    return new WYougan;
 }
 
-BOOL UnkStruct_02170144::SetCurrentFunc(Unk02170144Fn a) {
+BOOL WYougan::SetCurrentFunc(Unk02170144Fn a) {
     if (mCurrentFunc != a) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -111,14 +111,14 @@ BOOL UnkStruct_02170144::SetCurrentFunc(Unk02170144Fn a) {
     return TRUE;
 }
 
-void UnkStruct_02170144::AdvanceCurrentFuncOrDefault() {
+void WYougan::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(func_ov054_021629d4_inline2());
     }
     (this->*mCurrentFunc)();
 }
 
-s32 UnkStruct_02170144::func_ov054_02164370() {
+s32 WYougan::func_ov054_02164370() {
     s32 i;
     for (i = 0; i < 10; i++) {
         if ((u16) (mUnk_d4e & (u16) (1 << i)) == 0 && (u16) (mUnk_d54 & (u16) (1 << i)) == 0) {
@@ -128,7 +128,7 @@ s32 UnkStruct_02170144::func_ov054_02164370() {
     return -1;
 }
 
-void UnkStruct_02170144::func_ov054_02164244(s32 a) {
+void WYougan::func_ov054_02164244(s32 a) {
     if (((func_0200e6f4() & 0x7fff) * 3) >> 15 != 0) {
         mUnk_c5c[a].mUnk_04 = 0x200;
         mUnk_c5c[a].mUnk_08 = 0x200;
@@ -147,11 +147,11 @@ void UnkStruct_02170144::func_ov054_02164244(s32 a) {
     mUnk_d50 &= (u16) ~(1 << a);
 }
 
-BOOL UnkStruct_02170144::IsOutsideView() {
+BOOL WYougan::IsOutsideView() {
     return mUnk_d4e == mUnk_d50;
 }
 
-BOOL UnkStruct_02170144::func_ov054_0216400c() {
+BOOL WYougan::func_ov054_0216400c() {
     s32 i;
     if (mCurrentFuncStep == 0) {
         mUnk_d56 = 0;
@@ -201,7 +201,7 @@ BOOL UnkStruct_02170144::func_ov054_0216400c() {
     return 1;
 }
 
-BOOL UnkStruct_02170144::func_ov054_02163f5c() {
+BOOL WYougan::func_ov054_02163f5c() {
     if (mCurrentFuncStep == 0) {
         if (data_ov000_020ca294 != 0) {
             func_ov000_02099884(1);
@@ -219,7 +219,7 @@ BOOL UnkStruct_02170144::func_ov054_02163f5c() {
     return 1;
 }
 
-void UnkStruct_02170144::func_ov054_02163c0c(s32 a) {
+void WYougan::func_ov054_02163c0c(s32 a) {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_d5b);
     s32 v2;
     s32 b;
@@ -277,7 +277,7 @@ void UnkStruct_02170144::func_ov054_02163c0c(s32 a) {
     }
 }
 
-BOOL UnkStruct_02170144::func_ov054_021636f0() {
+BOOL WYougan::func_ov054_021636f0() {
     UnkStruct_02039208 v1;
     s32 i;
     u16 v4;
@@ -387,7 +387,7 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
 }
 
 BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_02170144 *v2 = (UnkStruct_02170144 *) a->mUnk_04;
+    WYougan *v2 = (WYougan *) a->mUnk_04;
     UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
     s32 y;
     UnkStruct_020030d8 *c;
@@ -434,19 +434,19 @@ BOOL func_ov054_021634c8(void) {
     return 1;
 }
 
-s32 UnkStruct_02170144::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(0x60a), 0, 0) != 0;
+s32 WYougan::TryCreateModelsOrLocateTex() {
+    return mWYouganNsbmd.func_02019948(func_02009cb4(0x60a), 0, 0) != 0;
 }
 
-s32 UnkStruct_02170144::TryInitOnCreate() {
+s32 WYougan::TryInitOnCreate() {
     UnkStruct_020391e8 v1;
     UnkStruct_020391e8 v2;
     s32 v3 = data_02085a7c;
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
+    func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x80);
+    func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x400);
     mUnk_d5b = func_ov000_020a069c(0, 0)->mUnk_11e;
     v1.mUnk_04 = data_ov000_020caf18[v3].mUnk_08;
     v1.mUnk_08 = data_ov000_020caf38[v3].mUnk_08;
@@ -458,12 +458,12 @@ s32 UnkStruct_02170144::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_02170144::AdvanceNormalState() {
+BOOL WYougan::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     return 1;
 }
 
-s32 UnkStruct_02170144::DrawObject() {
+s32 WYougan::DrawObject() {
     UnkStruct_02039208 v2;
     UnkStruct_020391f8 v3;
     UnkStruct_020391e8 v4;
@@ -498,17 +498,17 @@ s32 UnkStruct_02170144::DrawObject() {
                 func_ov000_020a04c0(&v2, &v3, 1);
                 func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
                 func_020448e0(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);
-                mUnk_3f4.mUnk_60 = data_0208b6e8;
-                mUnk_3f4.DrawWithScale(&mScale);
+                mWYouganNsbmd.mUnk_60 = data_0208b6e8;
+                mWYouganNsbmd.DrawWithScale(&mScale);
             }
         }
     }
     return 1;
 }
 
-void UnkStruct_02170144::NotifyEndRequested() {}
+void WYougan::NotifyEndRequested() {}
 
-s32 UnkStruct_02170144::Release() {
+s32 WYougan::Release() {
     s32 i;
     for (i = 0; i < 10; i++) {
         mUnk_48c[i].func_ov000_020a4658();
@@ -529,7 +529,7 @@ s32 UnkStruct_02039208::func_ov054_02162f00(u8 b) {
     return (s32) func_ov000_020a0b64(0x79, 0, this, NULL, NULL, NULL);
 }
 
-void UnkStruct_02170144::RequestEndOnEvent(UnkStruct_020986e0 *a) {
+void WYougan::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
         if ((u16) (mUnk_d4e & (u16) (1 << i)) != 0 && (u16) (mUnk_d50 & (u16) (1 << i)) == 0) {
@@ -542,7 +542,7 @@ void UnkStruct_02170144::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     this->func_0204d08c();
 }
 
-void UnkStruct_02170144::func_ov054_02162c44(s32 a) {
+void WYougan::func_ov054_02162c44(s32 a) {
     UnkStruct_02039208 v1;
     UnkStruct_020391e8 v2;
     UnkStruct_020391e8 v3;
@@ -565,7 +565,7 @@ void UnkStruct_02170144::func_ov054_02162c44(s32 a) {
     AddTransientToPool(0x17, &v1, 0, 0, -1, (u16) (mUnk_d4c & (u16) (1 << a)) != 0);
 }
 
-s32 UnkStruct_02170144::func_ov054_02162be0(UnkStruct_020a4820 *a) {
+s32 WYougan::func_ov054_02162be0(UnkStruct_020a4820 *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
         if ((u16) (mUnk_d4e & (u16) (1 << i)) != 0 && a == &mUnk_48c[i]) {
@@ -575,6 +575,6 @@ s32 UnkStruct_02170144::func_ov054_02162be0(UnkStruct_020a4820 *a) {
     return -1;
 }
 
-s32 UnkStruct_02170144::ReactToHazard() {}
+s32 WYougan::ReactToHazard() {}
 
-inline UnkStruct_02170144::~UnkStruct_02170144() {}
+inline WYougan::~WYougan() {}

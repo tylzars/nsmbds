@@ -329,11 +329,11 @@ BOOL ModelProjectilePool::InitKindModels() {
     for (; i < 5; i++) {
         switch (i) {
             case 0:
-                mKindModels[(u32) i] = new UnkStruct_020e7a3c();
+                mKindModels[(u32) i] = new BoomerangKindModel();
                 modelSlot = &mKindModels[(u32) i];
                 break;
             case 1:
-                mKindModels[(u32) i] = new UnkStruct_020e7e78();
+                mKindModels[(u32) i] = new IHanmmerKindModel();
                 modelSlot = &mKindModels[(u32) i];
                 break;
             case 2:
@@ -345,7 +345,7 @@ BOOL ModelProjectilePool::InitKindModels() {
                 modelSlot = &mKindModels[(u32) i];
                 break;
             case 4:
-                mKindModels[(u32) i] = new UnkStruct_020e8f90();
+                mKindModels[(u32) i] = new Bone0KindModel();
                 modelSlot = &mKindModels[(u32) i];
                 break;
             default:

@@ -11,16 +11,16 @@
 #include "ov000/code_020a6c28.h"
 #include "code_02057b94.h"
 
-class UnkStruct_0213f470;
+class Karon;
 
-typedef BOOL (UnkStruct_0213f470::*Unk0213f470Fn)();
+typedef BOOL (Karon::*Unk0213f470Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0213f470 : public UnkStruct_020cee34 {
+class Karon : public UnkStruct_020cee34 {
 public:
-    UnkStruct_0213f470() {}
-    virtual ~UnkStruct_0213f470() {}
+    Karon() {}
+    virtual ~Karon() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 TryPassExecuteGate();
@@ -48,7 +48,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f470Fn *a);
 
-    /* 4bc */ UnkStruct_020194e0 mUnk_4bc;
+    /* 4bc */ UnkStruct_020194e0 mKaronHeadNsbmdAndNsbca;
     /* 564 */ UnkStruct_020a6c28 mUnk_564;
     /* 61c */ UnkStruct_0201d9b8 mUnk_61c;
     /* 650 */ UnkStruct_02039208 mUnk_650;
@@ -81,7 +81,7 @@ public:
     /* 6c7 */ u8 pad_6c7;
 };
 
-class UnkStruct_0213f58c : public UnkStruct_0213f470 {
+class UnkStruct_0213f58c : public Karon {
 public:
     UnkStruct_0213f58c() {}
     virtual ~UnkStruct_0213f58c() {}

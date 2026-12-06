@@ -14,21 +14,21 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 Unk0204c9a4W data_ov009_020dacdc = {{func_ov009_020d5d58, 0x133, 0x12a}, func_ov009_020d59ec};
 
 Unk020d598cFn data_ov009_020dbf9c[4] = {
-    &UnkStruct_020d598c::func_ov009_020d5b48,
-    &UnkStruct_020d598c::func_ov009_020d5ae0,
-    &UnkStruct_020d598c::func_ov009_020d5a94,
-    &UnkStruct_020d598c::func_ov009_020d5a40,
+    &ShellGreenB::func_ov009_020d5b48,
+    &ShellGreenB::func_ov009_020d5ae0,
+    &ShellGreenB::func_ov009_020d5a94,
+    &ShellGreenB::func_ov009_020d5a40,
 };
 
 UnkStruct_0201325c *func_ov009_020d5d58(void) {
-    return new UnkStruct_020d598c();
+    return new ShellGreenB();
 }
 
-s32 UnkStruct_020d598c::TryInitOnCreate() {
+s32 ShellGreenB::TryInitOnCreate() {
     return func_v13(0x40, data_0208b720);
 }
 
-void func_ov009_020d5cd8(UnkStruct_020d598c *a) {
+void func_ov009_020d5cd8(ShellGreenB *a) {
     a->mUnk_5c.x = 0x150000;
     a->mUnk_5c.y = -0xa0000;
     a->mUnk_5c.z = 0;
@@ -42,28 +42,28 @@ void func_ov009_020d5cd8(UnkStruct_020d598c *a) {
     a->SetState(0);
 }
 
-s32 UnkStruct_020d598c::TryCreateModelsOrLocateTex() {
-    return mUnk_120.func_02019948(func_02009cb4(0x5d5), 0, 0) != 0;
+s32 ShellGreenB::TryCreateModelsOrLocateTex() {
+    return mShellGreenBNsbmd.func_02019948(func_02009cb4(0x5d5), 0, 0) != 0;
 }
 
-s32 UnkStruct_020d598c::Release() {
+s32 ShellGreenB::Release() {
     return TRUE;
 }
 
-void UnkStruct_020d598c::NotifyEndRequested() {}
+void ShellGreenB::NotifyEndRequested() {}
 
-s32 UnkStruct_020d598c::DrawObject() {
+s32 ShellGreenB::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_0204496c(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
-    mUnk_120.mUnk_60 = data_0208b6e8;
-    mUnk_120.DrawWithScale(&mScale);
+    mShellGreenBNsbmd.mUnk_60 = data_0208b6e8;
+    mShellGreenBNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
 
-s32 UnkStruct_020d598c::AdvanceOnExecute() {
+s32 ShellGreenB::AdvanceOnExecute() {
     if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }
@@ -76,7 +76,7 @@ s32 UnkStruct_020d598c::AdvanceOnExecute() {
     return TRUE;
 }
 
-void UnkStruct_020d598c::func_ov009_020d5b48() {
+void ShellGreenB::func_ov009_020d5b48() {
     if (mCreator->mState != 0xe) {
         return;
     }
@@ -87,7 +87,7 @@ void UnkStruct_020d598c::func_ov009_020d5b48() {
     SetState(1);
 }
 
-void UnkStruct_020d598c::func_ov009_020d5ae0() {
+void ShellGreenB::func_ov009_020d5ae0() {
     mKind6Id = func_02022890(mKind6Id, 6, mUnk_5c, NULL, NULL, NULL, NULL);
     if (mUnk_5c.x >= -0x20000) {
         return;
@@ -97,7 +97,7 @@ void UnkStruct_020d598c::func_ov009_020d5ae0() {
     SetState(2);
 }
 
-void UnkStruct_020d598c::func_ov009_020d5a94() {
+void ShellGreenB::func_ov009_020d5a94() {
     if (mStateFrames < 0x1e) {
         return;
     }
@@ -107,7 +107,7 @@ void UnkStruct_020d598c::func_ov009_020d5a94() {
     SetState(3);
 }
 
-void UnkStruct_020d598c::func_ov009_020d5a40() {
+void ShellGreenB::func_ov009_020d5a40() {
     if (mStateFrames == 4) {
         func_ov009_020d8cf4(mCreator->mUnk_030, this, 1);
         return;
@@ -118,7 +118,7 @@ void UnkStruct_020d598c::func_ov009_020d5a40() {
     func_ov009_020d8cf4(mCreator->mUnk_034, this, 1);
 }
 
-void UnkStruct_020d598c::SetState(s32 a) {
+void ShellGreenB::SetState(s32 a) {
     mStateNumber = a;
     mKind6Id = 0;
     mStateFrames = 0;

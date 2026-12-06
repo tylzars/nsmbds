@@ -7,8 +7,8 @@
 #include "main/code_02018fb8.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_021482f4;
-typedef void (UnkStruct_021482f4::*Unk021482f4Fn)();
+class Dossy;
+typedef void (Dossy::*Unk021482f4Fn)();
 
 struct Unk021482f4A {
     u32 mUnk_00 : 8;
@@ -23,10 +23,10 @@ public:
     virtual void UpdateSpeedAndVelocity(s32 *a);
 };
 
-class UnkStruct_021482f4 : public UnkStruct_020986e0 {
+class Dossy : public UnkStruct_020986e0 {
 public:
-    UnkStruct_021482f4() {}
-    virtual ~UnkStruct_021482f4() {}
+    Dossy() {}
+    virtual ~Dossy() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -40,7 +40,7 @@ public:
     void func_ov047_021478a0();
     void func_ov047_0214793c();
 
-    /* 3f4 */ UnkStruct_02018fb8 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02018fb8 mDossyNsbmdAndNsbca;
     /* 4b8 */ UnkStruct_020030e8 mUnk_4b8[2];
     /* 598 */ UnkStruct_020030a4 mUnk_598[2];
     /* 678 */ UnkStruct_0201c0f4 *mUnk_678[4];

@@ -7,7 +7,7 @@
 #include "ov010/code_020cd7e0.h"
 
 class UnkStruct_021526e0;
-class UnkStruct_ov017_0212f900;
+class ThunderJugem;
 class UnkStruct_02133d1c;
 
 typedef BOOL (UnkStruct_02133d1c::*Unk02133d1cFn)(s32);
@@ -23,10 +23,10 @@ public:
     BOOL func_ov017_02133304(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02133d1cFn a, s32 b);
-    void func_ov017_02133200(UnkStruct_ov017_0212f900 *b);
+    void func_ov017_02133200(ThunderJugem *b);
 
     /* 3f4 */ Unk02133d1cFn mCurrentFunc;
-    /* 3fc */ UnkStruct_ov017_0212f900 *mUnk_3fc;
+    /* 3fc */ ThunderJugem *mUnk_3fc;
     /* 400 */ UnkStruct_02039208 mUnk_400[2];
     /* 420 */ s32 mUnk_420;
     /* 424 */ s32 mUnk_424;
@@ -52,14 +52,14 @@ public:
     /* 45e */ u8 mUnk_45e[2];
 };
 
-class UnkStruct_ov017_0212f900;
+class ThunderJugem;
 struct UnkStruct_020a4820;
 
-typedef BOOL (UnkStruct_ov017_0212f900::*Unk0212f900Fn)();
+typedef BOOL (ThunderJugem::*Unk0212f900Fn)();
 
-class UnkStruct_ov017_0212f900 : public UnkStruct_020cee34 {
+class ThunderJugem : public UnkStruct_020cee34 {
 public:
-    virtual ~UnkStruct_ov017_0212f900() {}
+    virtual ~ThunderJugem() {}
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();

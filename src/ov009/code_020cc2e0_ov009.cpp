@@ -2581,16 +2581,16 @@ void Unk020dbbb0::func_ov009_020cdb24() {
     UnkStruct_020d5238 *v4 = (UnkStruct_020d5238 *) func_ov000_020a0b64(0x131, 0, 0, 0, 0, 0);
     v4->mCreator = this;
     mUnk_024 = v4;
-    UnkStruct_020d598c *v5 = (UnkStruct_020d598c *) func_ov000_020a0b64(0x133, 0, 0, 0, 0, 0);
+    ShellGreenB *v5 = (ShellGreenB *) func_ov000_020a0b64(0x133, 0, 0, 0, 0, 0);
     v5->mCreator = this;
     mUnk_020 = v5;
-    UnkStruct_020d76e0 *v6 = (UnkStruct_020d76e0 *) func_ov000_020a0b64(0x135, 0, 0, 0, 0, 0);
+    Peach *v6 = (Peach *) func_ov000_020a0b64(0x135, 0, 0, 0, 0, 0);
     v6->mCreator = this;
     mUnk_01c = v6;
-    UnkStruct_020d875c *v7 = (UnkStruct_020d875c *) func_ov000_020a0b64(0x136, 0, 0, 0, 0, 0);
+    Kinoji *v7 = (Kinoji *) func_ov000_020a0b64(0x136, 0, 0, 0, 0, 0);
     v7->mCreator = this;
     mUnk_028 = v7;
-    UnkStruct_020d8918 *v8 = (UnkStruct_020d8918 *) func_ov000_020a0b64(0x137, 0, 0, 0, 0, 0);
+    SLogo *v8 = (SLogo *) func_ov000_020a0b64(0x137, 0, 0, 0, 0, 0);
     v8->mCreator = this;
     mUnk_02c = v8;
     UnkStruct_020d8c50 *v9 = (UnkStruct_020d8c50 *) func_ov000_020a0b64(0x138, 0, 0, 0, 0, 0);
@@ -2599,7 +2599,7 @@ void Unk020dbbb0::func_ov009_020cdb24() {
     UnkStruct_020d8c50 *v10 = (UnkStruct_020d8c50 *) func_ov000_020a0b64(0x138, 1, 0, 0, 0, 0);
     v10->mCreator = this;
     mUnk_034 = v10;
-    UnkStruct_020d950c *v11 = (UnkStruct_020d950c *) func_ov000_020a0b64(0x139, 0, 0, 0, 0, 0);
+    TtlBird *v11 = (TtlBird *) func_ov000_020a0b64(0x139, 0, 0, 0, 0, 0);
     v11->mCreator = this;
     mUnk_038 = v11;
 }

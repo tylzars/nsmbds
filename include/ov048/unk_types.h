@@ -70,7 +70,7 @@ public:
     BOOL SetCurrentFunc(Unk02148934Fn a, s32 b);
 
     /* 3f4 */ Unk02148934Fn mCurrentFunc;
-    /* 3fc */ UnkStruct_02019948 mUnk_3fc;
+    /* 3fc */ UnkStruct_02019948 mBalanceANsbmd;
     /* 48c */ UnkStruct_020030e8 mUnk_48c;
     /* 4fc */ u8 pad_4fc[4];
     /* 500 */ s16 mUnk_500;

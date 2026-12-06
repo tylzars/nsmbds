@@ -11,4 +11,4 @@ extern Unk0216d298Fn data_ov054_02171760;
 
 void func_ov054_021553b8(NNSG3dRS *a);
 void func_ov054_02155d78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-UnkStruct_0216d168 *func_ov054_02155ea4(void);
+JumpStep *func_ov054_02155ea4(void);

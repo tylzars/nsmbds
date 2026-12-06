@@ -43,7 +43,7 @@ public:
     BOOL func_ov050_02147860(s32 a);
     BOOL SetCurrentFunc(Unk021483c4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mPukupukuNsbmdAndNsbca;
     /* 49c */ s32 mUnk_49c;
     /* 4a0 */ s32 mUnk_4a0;
     /* 4a4 */ s32 mUnk_4a4;

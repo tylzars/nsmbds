@@ -5,16 +5,17 @@
 #include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_0213cd2c;
+class Basabasa;
 
-typedef BOOL (UnkStruct_0213cd2c::*Unk0213cd2cFn)();
+typedef BOOL (Basabasa::*Unk0213cd2cFn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0213cd2c : public UnkStruct_020986e0 {
+// Basabasa is a Japanese word for the sound of flapping.
+class Basabasa : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213cd2c() {}
-    virtual ~UnkStruct_0213cd2c() {}
+    Basabasa() {}
+    virtual ~Basabasa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();

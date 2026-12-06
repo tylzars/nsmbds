@@ -247,21 +247,21 @@ _ZN18UnkStruct_020d52d026TryCreateModelsOrLocateTexEv kind:function(arm,size=0x5
 _Z19func_ov009_020d58acP18UnkStruct_020d52d0 kind:function(arm,size=0x80) addr:0x020d58ac
 _ZN18UnkStruct_020d52d015TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d592c
 _Z19func_ov009_020d5958v kind:function(arm,size=0x34) addr:0x020d5958
-_ZN18UnkStruct_020d598cD1Ev kind:function(arm,size=0x2c) addr:0x020d598c weak
-_ZN18UnkStruct_020d598cD0Ev kind:function(arm,size=0x34) addr:0x020d59b8 weak
+_ZN11ShellGreenBD1Ev kind:function(arm,size=0x2c) addr:0x020d598c weak
+_ZN11ShellGreenBD0Ev kind:function(arm,size=0x34) addr:0x020d59b8 weak
 _Z19func_ov009_020d59ecv kind:function(arm,size=0x24) addr:0x020d59ec
-_ZN18UnkStruct_020d598c8SetStateEi kind:function(arm,size=0x30) addr:0x020d5a10
-_ZN18UnkStruct_020d598c19func_ov009_020d5a40Ev kind:function(arm,size=0x54) addr:0x020d5a40
-_ZN18UnkStruct_020d598c19func_ov009_020d5a94Ev kind:function(arm,size=0x4c) addr:0x020d5a94
-_ZN18UnkStruct_020d598c19func_ov009_020d5ae0Ev kind:function(arm,size=0x68) addr:0x020d5ae0
-_ZN18UnkStruct_020d598c19func_ov009_020d5b48Ev kind:function(arm,size=0x4c) addr:0x020d5b48
-_ZN18UnkStruct_020d598c16AdvanceOnExecuteEv kind:function(arm,size=0x7c) addr:0x020d5b94
-_ZN18UnkStruct_020d598c10DrawObjectEv kind:function(arm,size=0x84) addr:0x020d5c10
-_ZN18UnkStruct_020d598c18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d5c94
-_ZN18UnkStruct_020d598c7ReleaseEv kind:function(arm,size=0x8) addr:0x020d5c98
-_ZN18UnkStruct_020d598c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x020d5ca0
-_Z19func_ov009_020d5cd8P18UnkStruct_020d598c kind:function(arm,size=0x54) addr:0x020d5cd8
-_ZN18UnkStruct_020d598c15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d5d2c
+_ZN11ShellGreenB8SetStateEi kind:function(arm,size=0x30) addr:0x020d5a10
+_ZN11ShellGreenB19func_ov009_020d5a40Ev kind:function(arm,size=0x54) addr:0x020d5a40
+_ZN11ShellGreenB19func_ov009_020d5a94Ev kind:function(arm,size=0x4c) addr:0x020d5a94
+_ZN11ShellGreenB19func_ov009_020d5ae0Ev kind:function(arm,size=0x68) addr:0x020d5ae0
+_ZN11ShellGreenB19func_ov009_020d5b48Ev kind:function(arm,size=0x4c) addr:0x020d5b48
+_ZN11ShellGreenB16AdvanceOnExecuteEv kind:function(arm,size=0x7c) addr:0x020d5b94
+_ZN11ShellGreenB10DrawObjectEv kind:function(arm,size=0x84) addr:0x020d5c10
+_ZN11ShellGreenB18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d5c94
+_ZN11ShellGreenB7ReleaseEv kind:function(arm,size=0x8) addr:0x020d5c98
+_ZN11ShellGreenB26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x020d5ca0
+_Z19func_ov009_020d5cd8P11ShellGreenB kind:function(arm,size=0x54) addr:0x020d5cd8
+_ZN11ShellGreenB15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d5d2c
 _Z19func_ov009_020d5d58v kind:function(arm,size=0x34) addr:0x020d5d58
 _ZN18UnkStruct_020d5d8cD1Ev kind:function(arm,size=0x2c) addr:0x020d5d8c weak
 _ZN18UnkStruct_020d5d8cD0Ev kind:function(arm,size=0x34) addr:0x020d5db8 weak
@@ -320,26 +320,26 @@ _ZN18UnkStruct_020d5d8c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x2
 _Z19func_ov009_020d75acP18UnkStruct_020d5d8c kind:function(arm,size=0xd0) addr:0x020d75ac
 _ZN18UnkStruct_020d5d8c15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d767c
 _Z19func_ov009_020d76a8v kind:function(arm,size=0x38) addr:0x020d76a8
-_ZN18UnkStruct_020d76e0D1Ev kind:function(arm,size=0x2c) addr:0x020d76e0 weak
-_ZN18UnkStruct_020d76e0D0Ev kind:function(arm,size=0x34) addr:0x020d770c weak
+_ZN5PeachD1Ev kind:function(arm,size=0x2c) addr:0x020d76e0 weak
+_ZN5PeachD0Ev kind:function(arm,size=0x34) addr:0x020d770c weak
 _Z19func_ov009_020d7740v kind:function(arm,size=0x34) addr:0x020d7740
-_ZN18UnkStruct_020d76e08SetStateEi kind:function(arm,size=0x2c) addr:0x020d7774
-_ZN18UnkStruct_020d76e019func_ov009_020d77a0Ev kind:function(arm,size=0x1c) addr:0x020d77a0
-_ZN18UnkStruct_020d76e019func_ov009_020d77bcEv kind:function(arm,size=0x9c) addr:0x020d77bc
-_ZN18UnkStruct_020d76e019func_ov009_020d7858Ev kind:function(arm,size=0x98) addr:0x020d7858
-_ZN18UnkStruct_020d76e019func_ov009_020d78f0Ev kind:function(arm,size=0x74) addr:0x020d78f0
-_ZN18UnkStruct_020d76e019func_ov009_020d7964Ev kind:function(arm,size=0x4c) addr:0x020d7964
-_ZN18UnkStruct_020d76e019func_ov009_020d79b0Ev kind:function(arm,size=0x6c) addr:0x020d79b0
-_ZN18UnkStruct_020d76e019func_ov009_020d7a1cEv kind:function(arm,size=0x4c) addr:0x020d7a1c
-_ZN18UnkStruct_020d76e019func_ov009_020d7a68Ev kind:function(arm,size=0x54) addr:0x020d7a68
-_ZN18UnkStruct_020d76e019func_ov009_020d7abcEv kind:function(arm,size=0x2c) addr:0x020d7abc
-_ZN18UnkStruct_020d76e016AdvanceOnExecuteEv kind:function(arm,size=0x6c) addr:0x020d7ae8
-_ZN18UnkStruct_020d76e010DrawObjectEv kind:function(arm,size=0x84) addr:0x020d7b54
-_ZN18UnkStruct_020d76e018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d7bd8
-_ZN18UnkStruct_020d76e07ReleaseEv kind:function(arm,size=0x8) addr:0x020d7bdc
-_ZN18UnkStruct_020d76e026TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x020d7be4
-_Z19func_ov009_020d7c3cP18UnkStruct_020d76e0 kind:function(arm,size=0x88) addr:0x020d7c3c
-_ZN18UnkStruct_020d76e015TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d7cc4
+_ZN5Peach8SetStateEi kind:function(arm,size=0x2c) addr:0x020d7774
+_ZN5Peach19func_ov009_020d77a0Ev kind:function(arm,size=0x1c) addr:0x020d77a0
+_ZN5Peach19func_ov009_020d77bcEv kind:function(arm,size=0x9c) addr:0x020d77bc
+_ZN5Peach19func_ov009_020d7858Ev kind:function(arm,size=0x98) addr:0x020d7858
+_ZN5Peach19func_ov009_020d78f0Ev kind:function(arm,size=0x74) addr:0x020d78f0
+_ZN5Peach19func_ov009_020d7964Ev kind:function(arm,size=0x4c) addr:0x020d7964
+_ZN5Peach19func_ov009_020d79b0Ev kind:function(arm,size=0x6c) addr:0x020d79b0
+_ZN5Peach19func_ov009_020d7a1cEv kind:function(arm,size=0x4c) addr:0x020d7a1c
+_ZN5Peach19func_ov009_020d7a68Ev kind:function(arm,size=0x54) addr:0x020d7a68
+_ZN5Peach19func_ov009_020d7abcEv kind:function(arm,size=0x2c) addr:0x020d7abc
+_ZN5Peach16AdvanceOnExecuteEv kind:function(arm,size=0x6c) addr:0x020d7ae8
+_ZN5Peach10DrawObjectEv kind:function(arm,size=0x84) addr:0x020d7b54
+_ZN5Peach18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d7bd8
+_ZN5Peach7ReleaseEv kind:function(arm,size=0x8) addr:0x020d7bdc
+_ZN5Peach26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x020d7be4
+_Z19func_ov009_020d7c3cP5Peach kind:function(arm,size=0x88) addr:0x020d7c3c
+_ZN5Peach15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d7cc4
 _Z19func_ov009_020d7cf0v kind:function(arm,size=0x34) addr:0x020d7cf0
 _ZN18UnkStruct_020d7d2413InitFromTableEi kind:function(arm,size=0x7c) addr:0x020d7d24
 _ZN18UnkStruct_020d7d2415ClampPosYToAreaEv kind:function(arm,size=0x8c) addr:0x020d7da0
@@ -354,34 +354,34 @@ _ZN18UnkStruct_020d7d2419func_ov009_020d8360Ev kind:function(arm,size=0xa0) addr
 _ZN18UnkStruct_020d7d2419func_ov009_020d8400Ev kind:function(arm,size=0x90) addr:0x020d8400
 _ZN18UnkStruct_020d7d2412AdvanceStateEv kind:function(arm,size=0x54) addr:0x020d8490
 _Z19func_ov009_020d84e4v kind:function(arm,size=0x30) addr:0x020d84e4
-_Z19func_ov009_020d8514P18UnkStruct_020d875c kind:function(arm,size=0x50) addr:0x020d8514
-_ZN18UnkStruct_020d875c16AdvanceOnExecuteEv kind:function(arm,size=0x4c) addr:0x020d8564
-_ZN18UnkStruct_020d875c10DrawObjectEv kind:function(arm,size=0xcc) addr:0x020d85b0
-_ZN18UnkStruct_020d875c7ReleaseEv kind:function(arm,size=0x18) addr:0x020d867c
-_ZN18UnkStruct_020d875c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x54) addr:0x020d8694
-_ZN18UnkStruct_020d875c15TryInitOnCreateEv kind:function(arm,size=0x4c) addr:0x020d86e8
+_Z19func_ov009_020d8514P6Kinoji kind:function(arm,size=0x50) addr:0x020d8514
+_ZN6Kinoji16AdvanceOnExecuteEv kind:function(arm,size=0x4c) addr:0x020d8564
+_ZN6Kinoji10DrawObjectEv kind:function(arm,size=0xcc) addr:0x020d85b0
+_ZN6Kinoji7ReleaseEv kind:function(arm,size=0x18) addr:0x020d867c
+_ZN6Kinoji26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x54) addr:0x020d8694
+_ZN6Kinoji15TryInitOnCreateEv kind:function(arm,size=0x4c) addr:0x020d86e8
 _ZN18UnkStruct_020d7d24D1Ev kind:function(arm,size=0x10) addr:0x020d8734
 _ZN18UnkStruct_020d7d24C1Ev kind:function(arm,size=0x18) addr:0x020d8744
-_ZN18UnkStruct_020d875cD0Ev kind:function(arm,size=0x4c) addr:0x020d875c
-_ZN18UnkStruct_020d875cD1Ev kind:function(arm,size=0x44) addr:0x020d87a8
-_ZN18UnkStruct_020d875cC1Ev kind:function(arm,size=0x5c) addr:0x020d87ec
+_ZN6KinojiD0Ev kind:function(arm,size=0x4c) addr:0x020d875c
+_ZN6KinojiD1Ev kind:function(arm,size=0x44) addr:0x020d87a8
+_ZN6KinojiC1Ev kind:function(arm,size=0x5c) addr:0x020d87ec
 _Z19func_ov009_020d8848v kind:function(arm,size=0x28) addr:0x020d8848
 _Z19func_ov009_020d8870Piis kind:function(arm,size=0x58) addr:0x020d8870
 _Z19func_ov009_020d88c8Piis kind:function(arm,size=0x50) addr:0x020d88c8
-_ZN18UnkStruct_020d8918D1Ev kind:function(arm,size=0x2c) addr:0x020d8918 weak
-_ZN18UnkStruct_020d8918D0Ev kind:function(arm,size=0x34) addr:0x020d8944 weak
+_ZN5SLogoD1Ev kind:function(arm,size=0x2c) addr:0x020d8918 weak
+_ZN5SLogoD0Ev kind:function(arm,size=0x34) addr:0x020d8944 weak
 _Z19func_ov009_020d8978v kind:function(arm,size=0x24) addr:0x020d8978
-_ZN18UnkStruct_020d89188SetStateEi kind:function(arm,size=0x24) addr:0x020d899c
-_ZN18UnkStruct_020d891815NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020d89c0
-_ZN18UnkStruct_020d891819func_ov009_020d89c4Ev kind:function(arm,size=0x7c) addr:0x020d89c4
-_ZN18UnkStruct_020d891819func_ov009_020d8a40Ev kind:function(arm,size=0x64) addr:0x020d8a40
-_ZN18UnkStruct_020d891816AdvanceOnExecuteEv kind:function(arm,size=0x50) addr:0x020d8aa4
-_ZN18UnkStruct_020d891810DrawObjectEv kind:function(arm,size=0x80) addr:0x020d8af4
-_ZN18UnkStruct_020d891818NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d8b74
-_ZN18UnkStruct_020d89187ReleaseEv kind:function(arm,size=0x8) addr:0x020d8b78
-_ZN18UnkStruct_020d891826TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x020d8b80
-_Z19func_ov009_020d8bb8P18UnkStruct_020d8918 kind:function(arm,size=0x38) addr:0x020d8bb8
-_ZN18UnkStruct_020d891815TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d8bf0
+_ZN5SLogo8SetStateEi kind:function(arm,size=0x24) addr:0x020d899c
+_ZN5SLogo15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020d89c0
+_ZN5SLogo19func_ov009_020d89c4Ev kind:function(arm,size=0x7c) addr:0x020d89c4
+_ZN5SLogo19func_ov009_020d8a40Ev kind:function(arm,size=0x64) addr:0x020d8a40
+_ZN5SLogo16AdvanceOnExecuteEv kind:function(arm,size=0x50) addr:0x020d8aa4
+_ZN5SLogo10DrawObjectEv kind:function(arm,size=0x80) addr:0x020d8af4
+_ZN5SLogo18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d8b74
+_ZN5SLogo7ReleaseEv kind:function(arm,size=0x8) addr:0x020d8b78
+_ZN5SLogo26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x020d8b80
+_Z19func_ov009_020d8bb8P5SLogo kind:function(arm,size=0x38) addr:0x020d8bb8
+_ZN5SLogo15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d8bf0
 _Z19func_ov009_020d8c1cv kind:function(arm,size=0x34) addr:0x020d8c1c
 _ZN18UnkStruct_020d8c50D1Ev kind:function(arm,size=0x2c) addr:0x020d8c50 weak
 _ZN18UnkStruct_020d8c50D0Ev kind:function(arm,size=0x34) addr:0x020d8c7c weak
@@ -402,17 +402,17 @@ _ZN18UnkStruct_020d8fe819func_ov009_020d914cEv kind:function(arm,size=0x60) addr
 _ZN18UnkStruct_020d8fe819func_ov009_020d91acEv kind:function(arm,size=0x24) addr:0x020d91ac
 _ZN18UnkStruct_020d8fe812AdvanceStateEv kind:function(arm,size=0xcc) addr:0x020d91d0
 _Z19func_ov009_020d929cv kind:function(arm,size=0x34) addr:0x020d929c
-_Z19func_ov009_020d92d0P18UnkStruct_020d950c kind:function(arm,size=0x50) addr:0x020d92d0
-_ZN18UnkStruct_020d950c16AdvanceOnExecuteEv kind:function(arm,size=0x4c) addr:0x020d9320
-_ZN18UnkStruct_020d950c10DrawObjectEv kind:function(arm,size=0xbc) addr:0x020d936c
-_ZN18UnkStruct_020d950c7ReleaseEv kind:function(arm,size=0x18) addr:0x020d9428
-_ZN18UnkStruct_020d950c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x020d9440
-_ZN18UnkStruct_020d950c15TryInitOnCreateEv kind:function(arm,size=0x4c) addr:0x020d9498
+_Z19func_ov009_020d92d0P7TtlBird kind:function(arm,size=0x50) addr:0x020d92d0
+_ZN7TtlBird16AdvanceOnExecuteEv kind:function(arm,size=0x4c) addr:0x020d9320
+_ZN7TtlBird10DrawObjectEv kind:function(arm,size=0xbc) addr:0x020d936c
+_ZN7TtlBird7ReleaseEv kind:function(arm,size=0x18) addr:0x020d9428
+_ZN7TtlBird26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x020d9440
+_ZN7TtlBird15TryInitOnCreateEv kind:function(arm,size=0x4c) addr:0x020d9498
 _ZN18UnkStruct_020d8fe8D1Ev kind:function(arm,size=0x10) addr:0x020d94e4
 _ZN18UnkStruct_020d8fe8C1Ev kind:function(arm,size=0x18) addr:0x020d94f4
-_ZN18UnkStruct_020d950cD0Ev kind:function(arm,size=0x4c) addr:0x020d950c
-_ZN18UnkStruct_020d950cD1Ev kind:function(arm,size=0x44) addr:0x020d9558
-_ZN18UnkStruct_020d950cC1Ev kind:function(arm,size=0x5c) addr:0x020d959c
+_ZN7TtlBirdD0Ev kind:function(arm,size=0x4c) addr:0x020d950c
+_ZN7TtlBirdD1Ev kind:function(arm,size=0x44) addr:0x020d9558
+_ZN7TtlBirdC1Ev kind:function(arm,size=0x5c) addr:0x020d959c
 _Z19func_ov009_020d95f8v kind:function(arm,size=0x28) addr:0x020d95f8
 data_ov009_020d9620 kind:data(any) addr:0x020d9620
 data_ov009_020d9628 kind:data(any) addr:0x020d9628
@@ -609,7 +609,7 @@ _ZTV18UnkStruct_020d52d0 kind:data(word[22]) addr:0x020dac64
 @5261 kind:data(any) addr:0x020daccc local
 @5259 kind:data(any) addr:0x020dacd4 local
 data_ov009_020dacdc kind:data(any) addr:0x020dacdc
-_ZTV18UnkStruct_020d598c kind:data(word[22]) addr:0x020dace8
+_ZTV11ShellGreenB kind:data(word[22]) addr:0x020dace8
 @1788 kind:data(any) addr:0x020dad40 local
 @1878 kind:data(any) addr:0x020dad48 local
 @2040 kind:data(any) addr:0x020dad50 local
@@ -666,18 +666,18 @@ _ZTV18UnkStruct_020d5d8c kind:data(word[22]) addr:0x020daeac
 @5271 kind:data(any) addr:0x020daf3c local
 @5269 kind:data(any) addr:0x020daf44 local
 data_ov009_020daf4c kind:data(any) addr:0x020daf4c
-_ZTV18UnkStruct_020d76e0 kind:data(word[22]) addr:0x020daf58
+_ZTV5Peach kind:data(word[22]) addr:0x020daf58
 @5323 kind:data(any) addr:0x020dafb0 local
 @5321 kind:data(any) addr:0x020dafb8 local
 @5319 kind:data(any) addr:0x020dafc0 local
 @5317 kind:data(any) addr:0x020dafc8 local
 data_ov009_020dafd0 kind:data(any) addr:0x020dafd0
-_ZTV18UnkStruct_020d875c kind:data(word[22]) addr:0x020dafdc
+_ZTV6Kinoji kind:data(word[22]) addr:0x020dafdc
 @5321 kind:data(any) addr:0x020db034 local
 @5317 kind:data(any) addr:0x020db03c local
 @5319 kind:data(any) addr:0x020db044 local
 data_ov009_020db04c kind:data(any) addr:0x020db04c
-_ZTV18UnkStruct_020d8918 kind:data(word[22]) addr:0x020db058
+_ZTV5SLogo kind:data(word[22]) addr:0x020db058
 data_ov009_020db0b0 kind:data(any) addr:0x020db0b0
 _ZTV18UnkStruct_020d8c50 kind:data(word[22]) addr:0x020db0bc
 @5317 kind:data(any) addr:0x020db114 local
@@ -685,7 +685,7 @@ _ZTV18UnkStruct_020d8c50 kind:data(word[22]) addr:0x020db0bc
 @5321 kind:data(any) addr:0x020db124 local
 @5323 kind:data(any) addr:0x020db12c local
 data_ov009_020db134 kind:data(any) addr:0x020db134
-_ZTV18UnkStruct_020d950c kind:data(word[22]) addr:0x020db140
+_ZTV7TtlBird kind:data(word[22]) addr:0x020db140
 data_ov009_020db198 kind:data(any) addr:0x020db198
 data_ov009_020db1a4 kind:data(any) addr:0x020db1a4
 data_ov009_020db1c4 kind:data(any) addr:0x020db1c4

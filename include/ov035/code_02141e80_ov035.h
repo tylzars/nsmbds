@@ -6,18 +6,18 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_02143b04;
-class UnkStruct_02143c2c;
+class BombMenbo;
+class Bakudan;
 
-typedef BOOL (UnkStruct_02143b04::*Unk02143b04Fn)();
-typedef BOOL (UnkStruct_02143c2c::*Unk02143c2cFn)(s32);
+typedef BOOL (BombMenbo::*Unk02143b04Fn)();
+typedef BOOL (Bakudan::*Unk02143c2cFn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02143b04 : public UnkStruct_020986e0 {
+class BombMenbo : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02143b04() {}
-    virtual ~UnkStruct_02143b04() {}
+    BombMenbo() {}
+    virtual ~BombMenbo() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -41,7 +41,7 @@ public:
     BOOL AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk02143b04Fn a);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mBombMenboNsbmdAndNsbca;
     /* 49c */ Unk02143b04Fn mCurrentFunc;
     /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
     /* 4b4 */ u8 mUnk_4b4;
@@ -55,10 +55,11 @@ public:
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02143c2c : public UnkStruct_020986e0 {
+// Bakudan is Japanese for a bomb.
+class Bakudan : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02143c2c() {}
-    virtual ~UnkStruct_02143c2c() {}
+    Bakudan() {}
+    virtual ~Bakudan() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -78,8 +79,8 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02143c2cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02018f28 mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mBakudanNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02018f28 mBakudanNsbtp;
     /* 4b4 */ u8 pad_4b4[8];
     /* 4bc */ Unk02143c2cFn mCurrentFunc;
     /* 4c4 */ s32 mUnk_4c4;

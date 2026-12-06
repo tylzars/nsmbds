@@ -115,7 +115,7 @@ BOOL func_ov054_0216236c(void) {
 s32 UnkStruct_0216ff78::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5c5);
     void *v2 = func_02009cb4(0x5c4);
-    return mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0;
+    return mSFlagNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL UnkStruct_0216ff78::func_ov054_021622ac() {
@@ -156,7 +156,7 @@ s32 UnkStruct_0216ff78::TryInitOnCreate() {
         }
     }
     mUnk_519 = 0;
-    mUnk_4bc.mUnk_00 = &mUnk_3f4;
+    mUnk_4bc.mUnk_00 = &mSFlagNsbmdAndNsbca;
     return 1;
 }
 

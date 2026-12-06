@@ -18,15 +18,15 @@
 #include "code_02044cc8.h"
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline3() {
-    return (Unk021469c4Fn) &UnkStruct_021469c4::func_ov040_0214560c;
+    return (Unk021469c4Fn) &KoopaKey::func_ov040_0214560c;
 }
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline2() {
-    return (Unk021469c4Fn) &UnkStruct_021469c4::func_ov040_021455f0;
+    return (Unk021469c4Fn) &KoopaKey::func_ov040_021455f0;
 }
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
-    return (Unk021469c4Fn) &UnkStruct_021469c4::func_ov040_02145dec;
+    return (Unk021469c4Fn) &KoopaKey::func_ov040_02145dec;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -36,7 +36,7 @@ static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
 }
 
 UnkStruct_0201325c *func_ov040_021462ec(void) {
-    return new UnkStruct_021469c4();
+    return new KoopaKey();
 }
 
 BOOL func_ov040_021462c8(void) {
@@ -44,7 +44,7 @@ BOOL func_ov040_021462c8(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_021469c4::SetCurrentFunc(Unk021469c4Fn *newFuncEntry) {
+BOOL KoopaKey::SetCurrentFunc(Unk021469c4Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -57,18 +57,18 @@ BOOL UnkStruct_021469c4::SetCurrentFunc(Unk021469c4Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_021469c4::AdvanceCurrentFuncOrDefault() {
+void KoopaKey::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&data_ov040_02146c40);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-s32 UnkStruct_021469c4::ReactToHazard() {
+s32 KoopaKey::ReactToHazard() {
     mUnk_cc.y = 0x2000;
 }
 
-BOOL UnkStruct_021469c4::func_ov040_02146118() {
+BOOL KoopaKey::func_ov040_02146118() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) != 0) {
         data_ov000_020ca298 = mUnk_120.mUnk_a7;
         mUnk_120.func_ov000_020a4658();
@@ -87,16 +87,16 @@ BOOL UnkStruct_021469c4::func_ov040_02146118() {
     return FALSE;
 }
 
-void UnkStruct_021469c4::func_ov040_021460bc() {
+void KoopaKey::func_ov040_021460bc() {
     mUnk_520 = func_02022890(mUnk_520, 0xcd, mUnk_5c, 0, 0, 0, 0);
     mUnk_524 = func_02022890(mUnk_524, 0xce, mUnk_5c, 0, 0, 0, 0);
 }
 
-void UnkStruct_021469c4::func_ov040_02146084() {
+void KoopaKey::func_ov040_02146084() {
     mUnk_528 = func_02022890(mUnk_528, 0xcc, mUnk_5c, 0, 0, 0, 0);
 }
 
-BOOL UnkStruct_021469c4::func_ov040_02145dec() {
+BOOL KoopaKey::func_ov040_02145dec() {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -173,7 +173,7 @@ BOOL UnkStruct_021469c4::func_ov040_02145dec() {
     return TRUE;
 }
 
-BOOL UnkStruct_021469c4::func_ov040_02145d04(u32 a) {
+BOOL KoopaKey::func_ov040_02145d04(u32 a) {
     data_ov000_020cad40->func_ov000_020af30c(mUnk_4b8.x >> 12, -mUnk_4b8.y >> 12, 0, 0);
     func_ov000_0209ee64(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
     UnkStruct_02039208 b(mUnk_4b8);
@@ -187,7 +187,7 @@ BOOL UnkStruct_021469c4::func_ov040_02145d04(u32 a) {
     return FALSE;
 }
 
-BOOL UnkStruct_021469c4::func_ov040_0214560c() {
+BOOL KoopaKey::func_ov040_0214560c() {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
@@ -388,27 +388,27 @@ BOOL UnkStruct_021469c4::func_ov040_0214560c() {
     return TRUE;
 }
 
-BOOL UnkStruct_021469c4::func_ov040_021455f0() {
+BOOL KoopaKey::func_ov040_021455f0() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
     return TRUE;
 }
 
-void UnkStruct_021469c4::StartBeingThrown() {
+void KoopaKey::StartBeingThrown() {
     mUnk_9c.mUnk_06 = 0;
 }
 
-void UnkStruct_021469c4::StopBeingThrown() {
+void KoopaKey::StopBeingThrown() {
     mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02099fb4;
     SetCurrentFunc(&data_ov040_02146c40);
 }
 
-s32 UnkStruct_021469c4::TryCreateModelsOrLocateTex() {
+s32 KoopaKey::TryCreateModelsOrLocateTex() {
     return mUnk_3f4.func_02019948(func_02009cb4(0x575), 0, 0) != 0;
 }
 
-s32 UnkStruct_021469c4::TryInitOnCreate() {
+s32 KoopaKey::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -486,12 +486,12 @@ s32 UnkStruct_021469c4::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_021469c4::AdvanceNormalState() {
+BOOL KoopaKey::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     return 1;
 }
 
-void UnkStruct_021469c4::func_ov040_021450e0() {
+void KoopaKey::func_ov040_021450e0() {
     s32 b = 0x4000;
     s32 a = -0x2000;
     if (mCurrentFuncEntry != &data_ov040_02146c48) {
@@ -516,7 +516,7 @@ void UnkStruct_021469c4::func_ov040_021450e0() {
     func_ov000_0209a144(b, a, 0);
 }
 
-s32 UnkStruct_021469c4::DrawObject() {
+s32 KoopaKey::DrawObject() {
     if (mUnk_536 != 0) {
         func_ov040_021450e0();
         UnkStruct_02039208 a(mUnk_5c);

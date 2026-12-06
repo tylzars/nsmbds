@@ -8,10 +8,10 @@
 #include "main/code_0200a234.h"
 
 class UnkStruct_021320d0;
-class UnkStruct_02132200;
+class Yajirusi;
 
 typedef void (UnkStruct_021320d0::*Unk021320d0Fn)();
-typedef void (UnkStruct_02132200::*Unk02132200Fn)();
+typedef void (Yajirusi::*Unk02132200Fn)();
 
 class UnkStruct_021320d0 : public UnkStruct_020cee34 {
 public:
@@ -53,9 +53,10 @@ public:
     /* 75b */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_02132200 : public UnkStruct_020ce83c {
+// Yajirusi is Japanese for an arrow sign.
+class Yajirusi : public UnkStruct_020ce83c {
 public:
-    virtual ~UnkStruct_02132200() {}
+    virtual ~Yajirusi() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

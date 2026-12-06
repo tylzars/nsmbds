@@ -183,9 +183,9 @@ extern void *data_ov009_020daa6c[];
 extern Unk0200bed4A data_ov009_020daa54[];
 extern u16 data_ov009_020dbb88[];
 
-void func_ov009_020d8bb8(UnkStruct_020d8918 *a);
+void func_ov009_020d8bb8(SLogo *a);
 void func_ov009_020d8f1c(UnkStruct_020d8c50 *a);
-void func_ov009_020d92d0(UnkStruct_020d950c *a);
+void func_ov009_020d92d0(TtlBird *a);
 BOOL func_ov009_020d8978(void);
 BOOL func_ov009_020d7340(void);
 BOOL func_ov009_020d8cb0(void);

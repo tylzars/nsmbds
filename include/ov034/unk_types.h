@@ -9,18 +9,18 @@
 
 struct Unk0204c9a4W;
 
-class UnkStruct_02145214;
-class UnkStruct_0214539c;
+class NetNokonoko;
+class Battan;
 
-typedef BOOL (UnkStruct_02145214::*Unk02145214Fn)(s32);
-typedef BOOL (UnkStruct_0214539c::*Unk0214539cFn)();
+typedef BOOL (NetNokonoko::*Unk02145214Fn)(s32);
+typedef BOOL (Battan::*Unk0214539cFn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02145214 : public UnkStruct_020986e0 {
+class NetNokonoko : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02145214() {}
-    virtual ~UnkStruct_02145214() {}
+    NetNokonoko() {}
+    virtual ~NetNokonoko() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -40,7 +40,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02145214Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mNetNokonokoNsbmdAndNsbca;
     /* 49c */ Unk02145214Fn mCurrentFunc;
     /* 4a4 */ Unk02145214Fn mPrevFunc;
     /* 4ac */ s32 mUnk_4ac;
@@ -50,10 +50,11 @@ public:
     /* 4b6 */ u8 pad_4b6[2];
 };
 
-class UnkStruct_0214539c : public UnkStruct_020cee34 {
+// Battan is a Japanese word for the sound of something dropping or slamming flat.
+class Battan : public UnkStruct_020cee34 {
 public:
-    UnkStruct_0214539c() {}
-    virtual ~UnkStruct_0214539c() {}
+    Battan() {}
+    virtual ~Battan() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -126,7 +127,6 @@ extern const s32 data_ov034_02144fb0[];
 extern const s32 data_ov034_02144fb8[];
 extern const s32 data_ov034_02144fc0[];
 extern const Unk0216c014 data_ov034_02144fc8;
-
 
 extern Unk0214539cFn data_ov034_021454c4;
 extern Unk0214539cFn data_ov034_021454cc;

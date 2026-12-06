@@ -5,14 +5,15 @@
 #include "main/code_02018b1c.h"
 #include "ov000/code_020a6c28.h"
 
-class UnkStruct_0213f6f0;
+class Dossun;
 
-typedef BOOL (UnkStruct_0213f6f0::*Unk0213f6f0Fn)();
+typedef BOOL (Dossun::*Unk0213f6f0Fn)();
 
-class UnkStruct_0213f6f0 : public UnkStruct_020ce83c {
+// Dossun is a Japanese word for the sound of a heavy thud.
+class Dossun : public UnkStruct_020ce83c {
 public:
-    UnkStruct_0213f6f0() {}
-    virtual ~UnkStruct_0213f6f0() {}
+    Dossun() {}
+    virtual ~Dossun() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -34,7 +35,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f6f0Fn *a);
 
-    /* 4a0 */ UnkStruct_02018c3c mUnk_4a0;
+    /* 4a0 */ UnkStruct_02018c3c mDossunNsbtp;
     /* 4cc */ Unk0213f6f0Fn *mCurrentFuncEntry;
     /* 4d0 */ Unk0216c014 mUnk_4d0;
     /* 4dc */ s32 mUnk_4dc;
@@ -48,7 +49,7 @@ public:
     /* 4f2 */ u8 pad_4f2[2];
 };
 
-class UnkStruct_0213f80c : public UnkStruct_0213f6f0 {
+class UnkStruct_0213f80c : public Dossun {
 public:
     UnkStruct_0213f80c() {}
     virtual ~UnkStruct_0213f80c() {}

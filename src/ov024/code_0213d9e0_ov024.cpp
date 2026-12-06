@@ -10,7 +10,7 @@
 #include "code_02044cc8.h"
 
 UnkStruct_0201325c *func_ov024_0213e400(void) {
-    return new UnkStruct_0213f6f0;
+    return new Dossun;
 }
 
 UnkStruct_0201325c *func_ov024_0213e398(void) {
@@ -23,7 +23,7 @@ BOOL func_ov024_0213e364(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::SetCurrentFunc(Unk0213f6f0Fn *newFuncEntry) {
+BOOL Dossun::SetCurrentFunc(Unk0213f6f0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -36,41 +36,41 @@ BOOL UnkStruct_0213f6f0::SetCurrentFunc(Unk0213f6f0Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_0213f6f0::AdvanceCurrentFuncOrDefault() {
+void Dossun::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&data_ov024_0213faa0);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0213f6f0::ReactToPowerThreeContact() {
+void Dossun::ReactToPowerThreeContact() {
     UnkStruct_020986e0::ReactToPowerThreeContact();
     mUnk_9c.mUnk_06 = 0;
 }
 
-void UnkStruct_0213f6f0::func_v47() {
+void Dossun::func_v47() {
     UnkStruct_020986e0::func_v47();
     mUnk_9c.mUnk_06 = 0;
 }
 
-void UnkStruct_0213f6f0::ReactToPlayerAttack() {
+void Dossun::ReactToPlayerAttack() {
     UnkStruct_020986e0::ReactToPlayerAttack();
     mUnk_9c.mUnk_06 = 0;
 }
 
-void UnkStruct_0213f6f0::ReactToPlayerSlide() {
+void Dossun::ReactToPlayerSlide() {
     UnkStruct_020986e0::ReactToPlayerSlide();
     mUnk_9c.mUnk_06 = 0;
 }
 
-s32 UnkStruct_0213f6f0::ReactToHazard() {
+s32 Dossun::ReactToHazard() {
     UnkStruct_020986e0::ReactToHazard();
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     mUnk_9c.mUnk_06 = 0;
     return 0;
 }
 
-BOOL UnkStruct_0213f6f0::AdvanceDefeatedFlightState() {
+BOOL Dossun::AdvanceDefeatedFlightState() {
     mUnk_9c.mUnk_06 = 0;
     func_ov000_020a08a4();
     func_ov000_020a0a70();
@@ -78,7 +78,7 @@ BOOL UnkStruct_0213f6f0::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::AdvanceSoundStartedFlightState() {
+BOOL Dossun::AdvanceSoundStartedFlightState() {
     mUnk_9c.mUnk_06 = 0;
     func_ov000_020a0a70();
     func_ov000_020a08a4();
@@ -86,7 +86,7 @@ BOOL UnkStruct_0213f6f0::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::func_ov024_0213e0cc() {
+BOOL Dossun::func_ov024_0213e0cc() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mUnk_4f1 = 0;
@@ -106,21 +106,21 @@ BOOL UnkStruct_0213f6f0::func_ov024_0213e0cc() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::func_ov024_0213e04c() {
+BOOL Dossun::func_ov024_0213e04c() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_4a0.func_02018c74(0, 0x40000000, 0x800, 0);
+        mDossunNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
     } else if (v1 != -1) {
-        if (mUnk_4a0.mUnk_20.func_0201fe34() != 0) {
+        if (mDossunNsbtp.mUnk_20.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov024_0213fa98);
         }
-        mUnk_4a0.func_02018c54();
+        mDossunNsbtp.func_02018c54();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::func_ov024_0213dfa8() {
+BOOL Dossun::func_ov024_0213dfa8() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -141,7 +141,7 @@ BOOL UnkStruct_0213f6f0::func_ov024_0213dfa8() {
     return TRUE;
 }
 
-void UnkStruct_0213f6f0::func_ov024_0213df50() {
+void Dossun::func_ov024_0213df50() {
     if (mUnk_4e4 == 0) {
         func_02022b64(0x1c, &mUnk_5c);
         func_02022b64(0x1d, &mUnk_5c);
@@ -152,7 +152,7 @@ void UnkStruct_0213f6f0::func_ov024_0213df50() {
     }
 }
 
-BOOL UnkStruct_0213f6f0::func_ov024_0213de60() {
+BOOL Dossun::func_ov024_0213de60() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -187,7 +187,7 @@ BOOL UnkStruct_0213f6f0::func_ov024_0213de60() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::func_ov024_0213ddec() {
+BOOL Dossun::func_ov024_0213ddec() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -196,17 +196,17 @@ BOOL UnkStruct_0213f6f0::func_ov024_0213ddec() {
         if (v2 != 0) {
             mUnk_4f1 = v2 - 1;
             if (mUnk_4f1 == 0x20) {
-                mUnk_4a0.mUnk_20.mUnk_08 = -0x800;
+                mDossunNsbtp.mUnk_20.mUnk_08 = -0x800;
             }
         } else {
             SetCurrentFunc(&data_ov024_0213fab0);
         }
-        mUnk_4a0.func_02018c54();
+        mDossunNsbtp.func_02018c54();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::func_ov024_0213dd74() {
+BOOL Dossun::func_ov024_0213dd74() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -222,19 +222,19 @@ BOOL UnkStruct_0213f6f0::func_ov024_0213dd74() {
     return TRUE;
 }
 
-s32 UnkStruct_0213f6f0::TryCreateModelsOrLocateTex() {
+s32 Dossun::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x4f2);
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;
     }
     void *v2 = func_02009cb4(0x4f3);
-    if (mUnk_4a0.func_02018cf4(&mUnk_3f4.mUnk_04, v2, 0, mUnk_3f4.mUnk_5c) != 0) {
+    if (mDossunNsbtp.func_02018cf4(&mUnk_3f4.mUnk_04, v2, 0, mUnk_3f4.mUnk_5c) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 UnkStruct_0213f6f0::TryInitOnCreate() {
+s32 Dossun::TryInitOnCreate() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
@@ -286,7 +286,7 @@ s32 UnkStruct_0213f6f0::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f6f0::AdvanceNormalState() {
+BOOL Dossun::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     func_ov000_0209adb0(0);
     return TRUE;
@@ -309,27 +309,27 @@ Unk0204c9a4W data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, func_ov02
 Unk0213f6f0Fn data_ov024_0213fa98;
 
 static inline Unk0213f6f0Fn func_ov024_0213e04c_inline() {
-    return &UnkStruct_0213f6f0::func_ov024_0213e04c;
+    return &Dossun::func_ov024_0213e04c;
 }
 
 static inline Unk0213f6f0Fn func_ov024_0213ddec_inline() {
-    return &UnkStruct_0213f6f0::func_ov024_0213ddec;
+    return &Dossun::func_ov024_0213ddec;
 }
 
 static inline Unk0213f6f0Fn func_ov024_0213dd74_inline() {
-    return &UnkStruct_0213f6f0::func_ov024_0213dd74;
+    return &Dossun::func_ov024_0213dd74;
 }
 
 static inline Unk0213f6f0Fn func_ov024_0213de60_inline() {
-    return &UnkStruct_0213f6f0::func_ov024_0213de60;
+    return &Dossun::func_ov024_0213de60;
 }
 
 static inline Unk0213f6f0Fn func_ov024_0213e0cc_inline() {
-    return &UnkStruct_0213f6f0::func_ov024_0213e0cc;
+    return &Dossun::func_ov024_0213e0cc;
 }
 
 static inline Unk0213f6f0Fn func_ov024_0213dfa8_inline() {
-    return &UnkStruct_0213f6f0::func_ov024_0213dfa8;
+    return &Dossun::func_ov024_0213dfa8;
 }
 
 struct Init {
@@ -344,6 +344,6 @@ struct Init {
 };
 static Init sInit;
 
-s32 UnkStruct_0213f6f0::Release() {
+s32 Dossun::Release() {
     return TRUE;
 }

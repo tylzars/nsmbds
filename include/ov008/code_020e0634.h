@@ -8,7 +8,7 @@
 
 struct Unk0204c9a4W;
 
-class UnkStruct_020e0a7c : public UnkStruct_02018fb8 {
+class EndKp : public UnkStruct_02018fb8 {
 public:
     void func_ov008_020e0a7c();
     BOOL func_ov008_020e0c74();

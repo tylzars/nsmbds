@@ -93,7 +93,7 @@ public:
     /* 4d8 */ s32 mUnk_4d8;
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ s32 mUnk_4e0;
-    /* 4e4 */ UnkStruct_02018f28 mUnk_4e4;
+    /* 4e4 */ UnkStruct_02018f28 mKoopaJrNsbva;
     /* 4fc */ u8 pad_4fc[8];
     /* 504 */ Unk021413e4Fn *mCurrentFuncEntry;
     /* 508 */ u8 pad_508[8];

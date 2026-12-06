@@ -7,17 +7,17 @@
 #include "main/code_020030d8.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_0213ec04;
+class Sanbo;
 
-typedef BOOL (UnkStruct_0213ec04::*Unk0213ec04Fn)(s32);
+typedef BOOL (Sanbo::*Unk0213ec04Fn)(s32);
 
 extern const s16 data_ov023_0213eb14[9][2];
 extern const s32 data_ov023_0213eb38[9][2];
 
-class UnkStruct_0213ec04 : public UnkStruct_020986e0 {
+class Sanbo : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213ec04() {}
-    virtual ~UnkStruct_0213ec04() {}
+    Sanbo() {}
+    virtual ~Sanbo() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

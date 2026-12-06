@@ -41,8 +41,8 @@ public:
     void AdvanceCurrentFunc();
     void SetCurrentFunc(Unk0213d88cFn a);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02018f28 mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mHanabiNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02018f28 mHanabiNsbtp;
     /* 4b4 */ u8 pad_4b4[8];
     /* 4bc */ Unk0213d88cFn mCurrentFunc;
     /* 4c4 */ Unk0213d88cFn mPrevFunc;

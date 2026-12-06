@@ -21,7 +21,7 @@ const Unk020d98f4 data_ov009_020d98f4[5] = {
     {0xaa, 0, -0x80, 0xae, 0, -0x92, 0x14, 0},
 };
 
-UnkStruct_020d875c *data_ov009_020dc164;
+Kinoji *data_ov009_020dc164;
 
 Unk020d7d24Fn data_ov009_020dc168[4] = {
     &UnkStruct_020d7d24::func_ov009_020d8400,
@@ -41,14 +41,14 @@ void func_ov009_020d8870(s32 *a, s32 b, s16 c) {
 }
 
 UnkStruct_0201325c *func_ov009_020d8848(void) {
-    return new UnkStruct_020d875c();
+    return new Kinoji();
 }
 
-UnkStruct_020d875c::UnkStruct_020d875c() {
+Kinoji::Kinoji() {
     mCreator = NULL;
 }
 
-UnkStruct_020d875c::~UnkStruct_020d875c() {}
+Kinoji::~Kinoji() {}
 
 UnkStruct_020d7d24::UnkStruct_020d7d24() {
     mState = 0;
@@ -56,7 +56,7 @@ UnkStruct_020d7d24::UnkStruct_020d7d24() {
 
 UnkStruct_020d7d24::~UnkStruct_020d7d24() {}
 
-s32 UnkStruct_020d875c::TryInitOnCreate() {
+s32 Kinoji::TryInitOnCreate() {
     if (!func_v13(0x80, data_0208b720)) {
         return FALSE;
     }
@@ -65,18 +65,18 @@ s32 UnkStruct_020d875c::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_020d875c::TryCreateModelsOrLocateTex() {
+s32 Kinoji::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x571);
     void *v2 = func_02009cb4(0x570);
-    return mUnk_120.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return mKinojiNsbmdAndNsbca.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 
-s32 UnkStruct_020d875c::Release() {
+s32 Kinoji::Release() {
     data_ov009_020dc164 = NULL;
     return TRUE;
 }
 
-s32 UnkStruct_020d875c::DrawObject() {
+s32 Kinoji::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
@@ -86,25 +86,25 @@ s32 UnkStruct_020d875c::DrawObject() {
             func_02044814(&data_0208b6e8, mEntries[v1].mPos.x, mEntries[v1].mPos.y, mEntries[v1].mPos.z);
             func_0204485c(&data_0208b6e8, mEntries[v1].mUnk_06);
             func_02044888(&data_0208b6e8, mEntries[v1].mAngle);
-            mUnk_120.DrawWithMatrixAndScale(&data_0208b6e8, &v2);
+            mKinojiNsbmdAndNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &v2);
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_020d875c::AdvanceOnExecute() {
+s32 Kinoji::AdvanceOnExecute() {
     if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }
     for (s32 v1 = 0; v1 < 5; v1++) {
         mEntries[v1].AdvanceState();
     }
-    mUnk_120.mUnk_90.func_0201feb8();
+    mKinojiNsbmdAndNsbca.mUnk_90.func_0201feb8();
     return TRUE;
 }
 
-void func_ov009_020d8514(UnkStruct_020d875c *a) {
-    a->mUnk_120.func_02019440(0, 0, 0x800, 0);
+void func_ov009_020d8514(Kinoji *a) {
+    a->mKinojiNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
     for (s32 v2 = 0; v2 < 5; v2++) {
         a->mEntries[v2].InitFromTable(v2);
     }
@@ -192,7 +192,7 @@ void UnkStruct_020d7d24::func_ov009_020d813c() {
             mAngle = 0x4000;
             mWaitLimit = (func_0200e6f4() >> 16 & 0xff) + 0x3c;
             mDirectionSign = mDirectionSign == 1 ? -1 : 1;
-            data_ov009_020dc164->mUnk_120.mUnk_90.mUnk_08 = 0x2000;
+            data_ov009_020dc164->mKinojiNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x2000;
         }
         mWaitFrames = mWaitFrames + 1;
     }
@@ -216,7 +216,7 @@ void UnkStruct_020d7d24::func_ov009_020d7f48() {
                 }
                 mWaitFrames = 0;
                 mMotionKind = 5;
-                data_ov009_020dc164->mUnk_120.mUnk_90.mUnk_08 = 0x1000;
+                data_ov009_020dc164->mKinojiNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x1000;
                 mUnk_06 = 0;
             }
             mWaitFrames = mWaitFrames + 1;

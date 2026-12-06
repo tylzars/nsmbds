@@ -37,25 +37,25 @@ _ZN18UnkStruct_0214688414SetCurrentFuncEMS_FviEi kind:function(arm,size=0xf8) ad
 _ZN18UnkStruct_0214688426TryCreateModelsOrLocateTexEv kind:function(arm,size=0xec) addr:0x02144cc0
 _Z19func_ov040_02144dacv kind:function(arm,size=0x74) addr:0x02144dac
 _Z19func_ov040_02144e20v kind:function(arm,size=0x60) addr:0x02144e20
-_ZN18UnkStruct_021469c4D1Ev kind:function(arm,size=0xa0) addr:0x02144e80 weak
-_ZN18UnkStruct_021469c4D0Ev kind:function(arm,size=0xa8) addr:0x02144f20 weak
-_ZN18UnkStruct_021469c410DrawObjectEv kind:function(arm,size=0x118) addr:0x02144fc8
-_ZN18UnkStruct_021469c419func_ov040_021450e0Ev kind:function(arm,size=0xb4) addr:0x021450e0
-_ZN18UnkStruct_021469c418AdvanceNormalStateEv kind:function(arm,size=0x18) addr:0x02145194
-_ZN18UnkStruct_021469c415TryInitOnCreateEv kind:function(arm,size=0x3e0) addr:0x021451ac
-_ZN18UnkStruct_021469c426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0214558c
-_ZN18UnkStruct_021469c415StopBeingThrownEv kind:function(arm,size=0x20) addr:0x021455c4
-_ZN18UnkStruct_021469c416StartBeingThrownEv kind:function(arm,size=0xc) addr:0x021455e4
-_ZN18UnkStruct_021469c419func_ov040_021455f0Ev kind:function(arm,size=0x1c) addr:0x021455f0
-_ZN18UnkStruct_021469c419func_ov040_0214560cEv kind:function(arm,size=0x6f8) addr:0x0214560c
-_ZN18UnkStruct_021469c419func_ov040_02145d04Ej kind:function(arm,size=0xe8) addr:0x02145d04
-_ZN18UnkStruct_021469c419func_ov040_02145decEv kind:function(arm,size=0x298) addr:0x02145dec
-_ZN18UnkStruct_021469c419func_ov040_02146084Ev kind:function(arm,size=0x38) addr:0x02146084
-_ZN18UnkStruct_021469c419func_ov040_021460bcEv kind:function(arm,size=0x5c) addr:0x021460bc
-_ZN18UnkStruct_021469c419func_ov040_02146118Ev kind:function(arm,size=0xd0) addr:0x02146118
-_ZN18UnkStruct_021469c413ReactToHazardEv kind:function(arm,size=0xc) addr:0x021461e8
-_ZN18UnkStruct_021469c427AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021461f4
-_ZN18UnkStruct_021469c414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0214623c
+_ZN8KoopaKeyD1Ev kind:function(arm,size=0xa0) addr:0x02144e80 weak
+_ZN8KoopaKeyD0Ev kind:function(arm,size=0xa8) addr:0x02144f20 weak
+_ZN8KoopaKey10DrawObjectEv kind:function(arm,size=0x118) addr:0x02144fc8
+_ZN8KoopaKey19func_ov040_021450e0Ev kind:function(arm,size=0xb4) addr:0x021450e0
+_ZN8KoopaKey18AdvanceNormalStateEv kind:function(arm,size=0x18) addr:0x02145194
+_ZN8KoopaKey15TryInitOnCreateEv kind:function(arm,size=0x3e0) addr:0x021451ac
+_ZN8KoopaKey26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0214558c
+_ZN8KoopaKey15StopBeingThrownEv kind:function(arm,size=0x20) addr:0x021455c4
+_ZN8KoopaKey16StartBeingThrownEv kind:function(arm,size=0xc) addr:0x021455e4
+_ZN8KoopaKey19func_ov040_021455f0Ev kind:function(arm,size=0x1c) addr:0x021455f0
+_ZN8KoopaKey19func_ov040_0214560cEv kind:function(arm,size=0x6f8) addr:0x0214560c
+_ZN8KoopaKey19func_ov040_02145d04Ej kind:function(arm,size=0xe8) addr:0x02145d04
+_ZN8KoopaKey19func_ov040_02145decEv kind:function(arm,size=0x298) addr:0x02145dec
+_ZN8KoopaKey19func_ov040_02146084Ev kind:function(arm,size=0x38) addr:0x02146084
+_ZN8KoopaKey19func_ov040_021460bcEv kind:function(arm,size=0x5c) addr:0x021460bc
+_ZN8KoopaKey19func_ov040_02146118Ev kind:function(arm,size=0xd0) addr:0x02146118
+_ZN8KoopaKey13ReactToHazardEv kind:function(arm,size=0xc) addr:0x021461e8
+_ZN8KoopaKey27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021461f4
+_ZN8KoopaKey14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0214623c
 _Z19func_ov040_021462c8v kind:function(arm,size=0x24) addr:0x021462c8
 _Z19func_ov040_021462ecv kind:function(arm,size=0x78) addr:0x021462ec
 _ZN18UnkStruct_02146aecD1Ev kind:function(arm,size=0x5c) addr:0x02146364 weak
@@ -96,7 +96,7 @@ data_ov040_02146870 kind:data(any) addr:0x02146870
 @3611 kind:data(any) addr:0x021469a0 local
 @3601 kind:data(any) addr:0x021469a8 local
 data_ov040_021469b0 kind:data(any) addr:0x021469b0
-_ZTV18UnkStruct_021469c4 kind:data(word[71]) addr:0x021469bc
+_ZTV8KoopaKey kind:data(word[71]) addr:0x021469bc
 data_ov040_02146ad8 kind:data(any) addr:0x02146ad8
 data_ov040_02146c00 kind:bss addr:0x02146c00
 data_ov040_02146c08 kind:bss addr:0x02146c08

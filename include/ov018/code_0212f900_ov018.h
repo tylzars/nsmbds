@@ -8,10 +8,10 @@
 #include "main/code_0200a234.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_0213250c;
+class Bosspuku;
 class UnkStruct_021284e8;
 
-typedef BOOL (UnkStruct_0213250c::*Unk0213250cFn)(s32);
+typedef BOOL (Bosspuku::*Unk0213250cFn)(s32);
 
 struct Unk02130324 {
     /* 000 */ u8 pad_000[4];
@@ -22,10 +22,10 @@ struct Unk02130324 {
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0213250c : public UnkStruct_020986e0 {
+class Bosspuku : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213250c() {}
-    virtual ~UnkStruct_0213250c() {}
+    Bosspuku() {}
+    virtual ~Bosspuku() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -54,8 +54,8 @@ public:
     void func_ov018_02132164(s32 a);
     static BOOL func_ov018_021322fc();
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02018c3c mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mBosspukuNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02018c3c mBosspukuNsbtp;
     /* 4c8 */ UnkStruct_02039208 mUnk_4c8;
     /* 4d8 */ UnkStruct_02039208 mUnk_4d8;
     /* 4e8 */ s32 mUnk_4e8;

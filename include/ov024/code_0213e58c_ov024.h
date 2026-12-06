@@ -7,16 +7,16 @@
 #include "main/code_020018ec.h"
 #include "main/code_02018b1c.h"
 
-class UnkStruct_0213f93c;
+class Firebar1;
 
-typedef BOOL (UnkStruct_0213f93c::*Unk0213f93cFn)();
+typedef BOOL (Firebar1::*Unk0213f93cFn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0213f93c : public UnkStruct_020986e0 {
+class Firebar1 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213f93c() {}
-    virtual ~UnkStruct_0213f93c() {}
+    Firebar1() {}
+    virtual ~Firebar1() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -29,8 +29,8 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f93cFn *a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_02018c3c mUnk_484;
+    /* 3f4 */ UnkStruct_02019948 mFirebar1Nsbmd;
+    /* 484 */ UnkStruct_02018c3c mFirebar1Nsbtp;
     /* 4b0 */ Unk0213f93cFn *mCurrentFuncEntry;
     /* 4b4 */ UnkStruct_020a4820 mUnk_4b4[32];
     /* 1ab4 */ UnkStruct_02003080 mUnk_1ab4[32];

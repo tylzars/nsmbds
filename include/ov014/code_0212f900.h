@@ -8,13 +8,14 @@
 #include "main/code_0200a234.h"
 #include "ov010/code_020cd7e0.h"
 
-class UnkStruct_021330fc;
-typedef void (UnkStruct_021330fc::*Unk021330fcFn)(s32);
+class Kuribo;
+typedef void (Kuribo::*Unk021330fcFn)(s32);
 
-class UnkStruct_021330fc : public UnkStruct_020cee34 {
+// Kuribo: kuri is Japanese for a chestnut.
+class Kuribo : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021330fc() {}
-    virtual ~UnkStruct_021330fc() {}
+    Kuribo() {}
+    virtual ~Kuribo() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -66,7 +67,7 @@ public:
     void UpdateScalePulse();
     static BOOL func_ov014_02132e4c();
 
-    /* 4bc */ UnkStruct_02018c3c mUnk_4bc;
+    /* 4bc */ UnkStruct_02018c3c mKuriboNsbtp;
     /* 4e8 */ UnkStruct_020a4820 mUnk_4e8;
     /* 598 */ s32 mUnk_598;
     /* 59c */ s32 mUnk_59c;

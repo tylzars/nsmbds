@@ -635,21 +635,21 @@ _ZN15ModelProjectile21ApplyFirstKindContactEv kind:function(arm,size=0x1a0) addr
 _ZN15ModelProjectile16AdvanceFirstKindEv kind:function(arm,size=0x234) addr:0x020e7630
 _ZN15ModelProjectile13DrawKindModelEv kind:function(arm,size=0x18) addr:0x020e7864
 _ZN15ModelProjectile14SetupFirstKindEv kind:function(arm,size=0x3c) addr:0x020e787c
-_ZN18UnkStruct_020e7a3c19DrawProjectileModelEi kind:function(arm,size=0x124) addr:0x020e78b8
-_ZN18UnkStruct_020e7a3c14TryCreateModelEv kind:function(arm,size=0x60) addr:0x020e79dc
-_ZN18UnkStruct_020e7a3cD0Ev kind:function(arm,size=0x34) addr:0x020e7a3c
-_ZN18UnkStruct_020e7a3cD1Ev kind:function(arm,size=0x2c) addr:0x020e7a70
-_ZN18UnkStruct_020e7a3cC1Ev kind:function(arm,size=0x28) addr:0x020e7a9c
+_ZN18BoomerangKindModel19DrawProjectileModelEi kind:function(arm,size=0x124) addr:0x020e78b8
+_ZN18BoomerangKindModel14TryCreateModelEv kind:function(arm,size=0x60) addr:0x020e79dc
+_ZN18BoomerangKindModelD0Ev kind:function(arm,size=0x34) addr:0x020e7a3c
+_ZN18BoomerangKindModelD1Ev kind:function(arm,size=0x2c) addr:0x020e7a70
+_ZN18BoomerangKindModelC1Ev kind:function(arm,size=0x28) addr:0x020e7a9c
 _Z19func_ov010_020e7ac4P18UnkStruct_020a4820S0_ kind:function(arm,size=0x24) addr:0x020e7ac4
 _ZN15ModelProjectile22ApplySecondKindContactEv kind:function(arm,size=0xcc) addr:0x020e7ae8
 _ZN15ModelProjectile17AdvanceSecondKindEv kind:function(arm,size=0x118) addr:0x020e7bb4
 _ZN15ModelProjectile19func_ov010_020e7cccEv kind:function(arm,size=0x18) addr:0x020e7ccc
 _ZN15ModelProjectile15SetupSecondKindEv kind:function(arm,size=0x3c) addr:0x020e7ce4
-_ZN18UnkStruct_020e7e7819DrawProjectileModelEi kind:function(arm,size=0xf8) addr:0x020e7d20
-_ZN18UnkStruct_020e7e7814TryCreateModelEv kind:function(arm,size=0x60) addr:0x020e7e18
-_ZN18UnkStruct_020e7e78D0Ev kind:function(arm,size=0x34) addr:0x020e7e78
-_ZN18UnkStruct_020e7e78D1Ev kind:function(arm,size=0x2c) addr:0x020e7eac
-_ZN18UnkStruct_020e7e78C1Ev kind:function(arm,size=0x28) addr:0x020e7ed8
+_ZN17IHanmmerKindModel19DrawProjectileModelEi kind:function(arm,size=0xf8) addr:0x020e7d20
+_ZN17IHanmmerKindModel14TryCreateModelEv kind:function(arm,size=0x60) addr:0x020e7e18
+_ZN17IHanmmerKindModelD0Ev kind:function(arm,size=0x34) addr:0x020e7e78
+_ZN17IHanmmerKindModelD1Ev kind:function(arm,size=0x2c) addr:0x020e7eac
+_ZN17IHanmmerKindModelC1Ev kind:function(arm,size=0x28) addr:0x020e7ed8
 _ZN15ModelProjectile21ApplyThirdKindContactEv kind:function(arm,size=0x10c) addr:0x020e7f00
 _ZN15ModelProjectile16AdvanceThirdKindEv kind:function(arm,size=0xf4) addr:0x020e800c
 _ZN15ModelProjectile27DrawKindModelAfterFirstCallEv kind:function(arm,size=0x2c) addr:0x020e8100
@@ -673,11 +673,11 @@ _ZN15ModelProjectile21ApplyFifthKindContactEv kind:function(arm,size=0x10c) addr
 _ZN15ModelProjectile16AdvanceFifthKindEv kind:function(arm,size=0x148) addr:0x020e8c80
 _ZN15ModelProjectile19func_ov010_020e8dc8Ev kind:function(arm,size=0x2c) addr:0x020e8dc8
 _ZN15ModelProjectile14SetupFifthKindEv kind:function(arm,size=0x3c) addr:0x020e8df4
-_ZN18UnkStruct_020e8f9019DrawProjectileModelEi kind:function(arm,size=0x120) addr:0x020e8e30
-_ZN18UnkStruct_020e8f9014TryCreateModelEv kind:function(arm,size=0x40) addr:0x020e8f50
-_ZN18UnkStruct_020e8f90D0Ev kind:function(arm,size=0x34) addr:0x020e8f90
-_ZN18UnkStruct_020e8f90D1Ev kind:function(arm,size=0x2c) addr:0x020e8fc4
-_ZN18UnkStruct_020e8f90C1Ev kind:function(arm,size=0x28) addr:0x020e8ff0
+_ZN14Bone0KindModel19DrawProjectileModelEi kind:function(arm,size=0x120) addr:0x020e8e30
+_ZN14Bone0KindModel14TryCreateModelEv kind:function(arm,size=0x40) addr:0x020e8f50
+_ZN14Bone0KindModelD0Ev kind:function(arm,size=0x34) addr:0x020e8f90
+_ZN14Bone0KindModelD1Ev kind:function(arm,size=0x2c) addr:0x020e8fc4
+_ZN14Bone0KindModelC1Ev kind:function(arm,size=0x28) addr:0x020e8ff0
 _ZN13ColorApproach13ApproachColorEii kind:function(arm,size=0x108) addr:0x020e9018
 _ZN13ColorApproach15ApproachChannelEPsss kind:function(arm,size=0x50) addr:0x020e9120
 _ZN13ColorApproachD0Ev kind:function(arm,size=0x20) addr:0x020e9170
@@ -2228,10 +2228,10 @@ _ZTV15ModelProjectile kind:data(any) addr:0x02126a6c
 _ZTV9KindModel kind:data(word[6]) addr:0x02126a7c
 @6186 kind:data(any) addr:0x02126a94 local
 @6183 kind:data(any) addr:0x02126a9c local
-_ZTV18UnkStruct_020e7a3c kind:data(word[6]) addr:0x02126aa4
+_ZTV18BoomerangKindModel kind:data(word[6]) addr:0x02126aa4
 @6190 kind:data(any) addr:0x02126abc local
 @6187 kind:data(any) addr:0x02126ac4 local
-_ZTV18UnkStruct_020e7e78 kind:data(word[6]) addr:0x02126acc
+_ZTV17IHanmmerKindModel kind:data(word[6]) addr:0x02126acc
 @6197 kind:data(any) addr:0x02126ae4 local
 @6194 kind:data(any) addr:0x02126aec local
 _ZTV14ThirdKindModel kind:data(word[6]) addr:0x02126af4
@@ -2240,7 +2240,7 @@ _ZTV14ThirdKindModel kind:data(word[6]) addr:0x02126af4
 _ZTV15FourthKindModel kind:data(word[6]) addr:0x02126b1c
 @6194 kind:data(any) addr:0x02126b34 local
 @6197 kind:data(any) addr:0x02126b3c local
-_ZTV18UnkStruct_020e8f90 kind:data(word[6]) addr:0x02126b44
+_ZTV14Bone0KindModel kind:data(word[6]) addr:0x02126b44
 _ZTV13ColorApproach kind:data(any) addr:0x02126b5c
 _ZTV18UnkStruct_020e91dc kind:data(word[4]) addr:0x02126b6c
 data_ov010_02126b7c kind:data(any) addr:0x02126b7c
