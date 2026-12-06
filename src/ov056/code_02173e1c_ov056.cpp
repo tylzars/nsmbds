@@ -202,7 +202,7 @@ BOOL UnkStruct_02173e1c::func_ov056_021744ec() {
             if (mUnk_692 == 2) {
                 mUnk_68e = 0x2d;
                 SetCurrentFunc(&data_ov056_0217596c);
-                func_ov010_020f982c(3, mUnk_2be);
+                StartShakeOnMatchingSlots(3, mUnk_2be);
                 func_02012398(0x8a, &mUnk_5c);
                 func_ov056_02174de4(func_020205ec()->mUnk_11e);
             } else {

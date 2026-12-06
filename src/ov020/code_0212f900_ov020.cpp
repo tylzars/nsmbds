@@ -36,12 +36,12 @@ UnkStruct_0201325c *func_ov020_021314a0() {
 }
 
 BOOL func_ov020_02131488() {
-    func_ov010_020f966c();
+    LoadNinePartQuadFiles();
     return TRUE;
 }
 
 s32 UnkStruct_021330a4::func_v15() {
-    return mUnk_3f4->func_ov010_020f9620();
+    return mUnk_3f4->TryLocateAllNinePartQuadTex();
 }
 
 BOOL UnkStruct_021330a4::SetCurrentFunc(Unk021330a4Fn newFunc, s32 b) {
@@ -593,7 +593,7 @@ s32 UnkStruct_021330a4::func_v0() {
             l -= 2;
             break;
     }
-    mUnk_3f4[0].func_ov010_020f8f70(l, k, data_ov020_02132ea8[c & 7]);
+    mUnk_3f4[0].SetupNinePartQuadSize(l, k, data_ov020_02132ea8[c & 7]);
     mUnk_828.mUnk_04 = d << 15;
     mUnk_828.mUnk_08 = i << 15;
     switch (c) {
@@ -750,7 +750,7 @@ s32 UnkStruct_021330a4::func_v9() {
     v1.z = v1.z + 0x800;
     v1.x = v1.x & ~0xfff;
     v1.y = v1.y & ~0xfff;
-    func_ov010_020f8e78(mUnk_3f4, &v1);
+    DrawNinePartQuad(mUnk_3f4, &v1);
     return TRUE;
 }
 

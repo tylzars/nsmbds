@@ -327,7 +327,7 @@ BOOL UnkStruct_0214bcec::func_ov042_0214d420() {
         func_02022b64(25, &mUnk_5c);
         func_02012398(0x69, &mUnk_5c);
         if (mUnk_4b9 != 0) {
-            func_ov010_020f982c(4, mUnk_2be);
+            StartShakeOnMatchingSlots(4, mUnk_2be);
         }
         mUnk_4b0 = 0;
         mUnk_4b5 = 1;

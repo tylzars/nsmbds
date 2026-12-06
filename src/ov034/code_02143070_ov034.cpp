@@ -548,7 +548,7 @@ BOOL UnkStruct_0214539c::func_ov034_02143ad0() {
             mUnk_9c.mUnk_04 = 0x4000;
             SetCurrentFunc(&data_ov034_021454cc);
             func_ov034_02144d6c();
-            func_ov010_020f982c(3, mUnk_2be);
+            StartShakeOnMatchingSlots(3, mUnk_2be);
             func_02012398(0x8a, &mUnk_5c);
         }
         mUnk_4ac.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_04, mScale.y);

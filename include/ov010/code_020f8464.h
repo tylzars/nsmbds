@@ -11,78 +11,78 @@
 #include "main/code_02013c00.h"
 #include "main/code_02003bf8.h"
 
-struct Unk020f8e78 {
-    void func_ov010_020f8fac();
-    void func_ov010_020f9008();
-    void func_ov010_020f9064();
-    void func_ov010_020f90bc();
-    void func_ov010_020f9114();
-    void func_ov010_020f9170();
-    void func_ov010_020f9208();
-    void func_ov010_020f92ac();
-    void func_ov010_020f9434(TexParams *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i);
-    void func_ov010_020f9508(s32 b, s32 c);
-    void func_ov010_020f9588(s32 b, s32 c);
-    void func_ov010_020f95ac();
-    /* 00 */ UnkStruct_02018b68 mUnk_00[5];
-    /* 28 */ TexParams mUnk_28[13];
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s16 mUnk_a8;
-    /* aa */ s16 mUnk_aa;
-    /* ac */ s16 mUnk_ac;
-    /* ae */ s16 mUnk_ae;
-    /* b0 */ s16 mUnk_b0;
-    /* b2 */ s16 mUnk_b2;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ u8 mUnk_c4;
-    /* c5 */ u8 mUnk_c5;
-    /* c6 */ u8 mUnk_c6;
+struct NinePartQuad {
+    void DrawLeftMargin();
+    void DrawRightMargin();
+    void DrawBottomMargin();
+    void DrawTopMargin();
+    void DrawCenter();
+    void DrawVerticalEdges();
+    void DrawHorizontalEdges();
+    void DrawCorners();
+    void DrawTexturedQuad(TexParams *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i);
+    void RefreshVertexCoords(s32 b, s32 c);
+    void RefreshExtents(s32 b, s32 c);
+    void SetupTexParams();
+    /* 00 */ UnkStruct_02018b68 mTexParts[5];
+    /* 28 */ TexParams mTexParams[13];
+    /* 90 */ s32 mMarginTopY;
+    /* 94 */ s32 mOuterTopY;
+    /* 98 */ s32 mCenterTopY;
+    /* 9c */ s32 mCenterBottomY;
+    /* a0 */ s32 mOuterBottomY;
+    /* a4 */ s32 mMarginBottomY;
+    /* a8 */ s16 mMarginLeftX;
+    /* aa */ s16 mOuterLeftX;
+    /* ac */ s16 mCenterLeftX;
+    /* ae */ s16 mCenterRightX;
+    /* b0 */ s16 mOuterRightX;
+    /* b2 */ s16 mMarginRightX;
+    /* b4 */ s32 mCenterWidthExtent;
+    /* b8 */ s32 mCenterHeightExtent;
+    /* bc */ s32 mOuterWidthExtent;
+    /* c0 */ s32 mOuterHeightExtent;
+    /* c4 */ u8 mCenterWidth;
+    /* c5 */ u8 mCenterHeight;
+    /* c6 */ u8 mMarginBits;
     /* c7 */ u8 pad_c7;
 };
 
-struct Unk020f96a0 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
+struct Shake {
+    /* 00 */ u32 mMagnitudeTarget;
+    /* 04 */ u32 mMagnitude;
+    /* 08 */ u32 mEaseFactor;
+    /* 0c */ u32 mMaxEaseStep;
+    /* 10 */ u32 mMinEaseStep;
+    /* 14 */ u32 mBits;
 };
 
 struct Unk02127478 {
-    /* 00 */ UnkStruct_0212748c *(*mUnk_00)(void);
+    /* 00 */ CarryingSegmentChain *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-extern Unk02127324Fn data_ov010_02127430;
+extern Unk02127324Fn gCarryingSegmentChainInitialFunc;
 extern Unk02127324Fn data_ov010_02127438;
 extern Unk02127324Fn data_ov010_02127440;
-extern Unk02127324Fn data_ov010_02127448;
+extern Unk02127324Fn gAdvanceAngleToUprightFunc;
 extern Unk02127324Fn data_ov010_02127450;
 extern Unk02127324Fn data_ov010_02127458;
 extern Unk02127324Fn data_ov010_02127460;
-extern Unk02127324Fn data_ov010_02127468;
-extern Unk02127324Fn data_ov010_02127470;
-extern Unk02122638 data_ov010_02122638[];
-extern Unk02122638 data_ov010_02122658;
-extern u32 data_ov010_02122668[5];
+extern Unk02127324Fn gAdvanceCarryToTargetAngleFunc;
+extern Unk02127324Fn gAdvanceCarryUntilTimerFunc;
+extern ChainParams gChainParams[];
+extern ChainParams gDefaultChainParams;
+extern u32 gNinePartQuadFileIds[5];
 extern u32 data_ov010_0212267c[];
-extern u32 data_ov010_021275d8[10][6];
-extern Unk020f96a0 data_ov010_0212ad28[2];
+extern u32 gShakePresets[10][6];
+extern Shake gShakes[2];
 
-UnkStruct_0212748c *func_ov010_020f8e14(void);
-void func_ov010_020f96a0(s32 a, u32 b, u32 c, BOOL d);
-void func_ov010_020f97dc(s32 a, u32 b, u32 c);
-void func_ov010_020f982c(s32 a, u8 b);
-void func_ov010_020f9888(s32 a, Unk020f96a0 *b);
-void func_ov010_020f98f4(void);
-void func_ov010_020f99f4(void);
+CarryingSegmentChain *CreateCarryingSegmentChain(void);
+void StartShake(s32 presetIndex, u32 bitIndex, u32 slotIndex, BOOL applyBits);
+void StartShakeOnSlotAndMatchingOther(s32 presetIndex, u32 matchValue, u32 slotIndex);
+void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
+void SetShake(s32 slotIndex, Shake *shake);
+void ClearShakesWrapper(void);
+void ClearShakes(void);

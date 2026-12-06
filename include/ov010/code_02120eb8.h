@@ -34,7 +34,7 @@ public:
     BOOL SetCurrentFunc(Unk021291d0Fn a, s32 b);
 
     /* 120 */ Unk020abcfc mUnk_120;
-    /* 18c */ UnkStruct_020f6528 mUnk_18c;
+    /* 18c */ PartQuadBar mUnk_18c;
     /* 378 */ Unk021291d0Fn mCurrentFunc;
     /* 380 */ Unk021291d0Fn mPrevFunc;
     /* 388 */ s32 mUnk_388;

@@ -535,7 +535,7 @@ BOOL UnkStruct_0213250c::func_ov018_02130d98(s32 a) {
         }
         if (v != 0) {
             func_02012398(0x1b1, &mUnk_5c);
-            func_ov010_020f982c(4, mUnk_2be);
+            StartShakeOnMatchingSlots(4, mUnk_2be);
             UnkStruct_02039208 w(mUnk_4d8);
             w.y = w.y - 0x18000;
             func_02022134(11, w);

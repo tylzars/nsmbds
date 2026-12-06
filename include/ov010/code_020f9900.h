@@ -45,12 +45,12 @@ public:
     /* 1c */ u8 mUnk_1c;
 };
 
-struct Unk02127598 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct DirectionFactors {
+    /* 00 */ s32 mFactorX;
+    /* 04 */ s32 mFactorY;
 };
 
-extern Unk02127598 data_ov010_02127598[];
+extern DirectionFactors gShakeDirections[];
 extern Unk0212ad68 data_ov010_0212adbc[];
 extern u8 data_ov010_0212ae3c[];
 extern u8 data_ov010_0212ae40[];

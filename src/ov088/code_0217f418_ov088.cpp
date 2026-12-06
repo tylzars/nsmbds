@@ -441,7 +441,7 @@ void UnkStruct_0217f418::func_ov088_0217f590() {
 }
 
 void UnkStruct_0217f418::func_ov088_0217f418(UnkStruct_02039208 *a, u16 b) {
-    a->SetTranslateScaleRotZAndAttr(&data_ov010_0212acf0, b);
+    a->SetTranslateScaleRotZAndAttr(&gDrawScale, b);
     u8 *v2 = mUnk_50;
     u8 *v3 = v2 + 7;
     s16 v1 = -0xe00;

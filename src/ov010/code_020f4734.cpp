@@ -254,9 +254,9 @@ s32 UnkStruct_021270c8::func_v0() {
     if (v3 >= 25) {
         v3 -= 25;
     }
-    mUnk_3f4.func_ov010_020f6528(mUnk_680 << 16, mUnk_688, v4, data_ov010_02127058[v3], data_ov010_0212708c[v3], 0);
+    mUnk_3f4.SetupLengthAndParts(mUnk_680 << 16, mUnk_688, v4, data_ov010_02127058[v3], data_ov010_0212708c[v3], 0);
     if (mUnk_68c == 21 || mUnk_68c == 46) {
-        mUnk_3f4.mUnk_1eb = 1;
+        mUnk_3f4.mReversed = 1;
     }
     mDrawOffsetX = 0;
     switch (mUnk_68c) {

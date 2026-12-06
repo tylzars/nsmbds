@@ -6,7 +6,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_ov057_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b) {
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     s32 v3 = b << 10 >> 16;
     s32 v1 = (u16) v3 << 16;

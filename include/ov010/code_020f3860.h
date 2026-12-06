@@ -28,28 +28,28 @@ struct Unk0212a86c {
 extern const Unk02121ec0 gTexSourceTable[];
 extern Unk0212a86c gTexParamTable[];
 
-class UnkStruct_020f6528;
-typedef void (UnkStruct_020f6528::*Unk020f6528Fn)(UnkStruct_02039208 *, u16);
+class PartQuadBar;
+typedef void (PartQuadBar::*Unk020f6528Fn)(UnkStruct_02039208 *, u16);
 
-class UnkStruct_020f6528 {
+class PartQuadBar {
 public:
-    void func_ov010_020f6528(s32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-    void func_ov010_020f7158(u32 a, u32 b, u32 c, u32 d, u32 e);
-    void func_ov010_020f6798(UnkStruct_02039208 *a, u16 b);
-    void func_ov010_020f6b7c(UnkStruct_02039208 *a, u16 b);
-    void func_ov010_020f6d44(UnkStruct_02039208 *a, u16 b);
-    void func_ov010_020f6e80(UnkStruct_02039208 *a, u16 b);
-    void func_ov010_020f6fb4(UnkStruct_020391e8 *a, Unk0212a86c *b, s32 c, s32 d, UnkStruct_020391e8 *e);
+    void SetupLengthAndParts(s32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
+    void SetupPartTexParams(u32 a, u32 b, u32 c, u32 d, u32 e);
+    void DrawDoubleHorizontal(UnkStruct_02039208 *a, u16 b);
+    void DrawDoubleVertical(UnkStruct_02039208 *a, u16 b);
+    void DrawSingleHorizontal(UnkStruct_02039208 *a, u16 b);
+    void DrawSingleVertical(UnkStruct_02039208 *a, u16 b);
+    void DrawTexturedQuad(UnkStruct_020391e8 *a, Unk0212a86c *b, s32 c, s32 d, UnkStruct_020391e8 *e);
 
-    /* 000 */ Unk0212a86c mUnk_00[0x38];
-    /* 1c0 */ Unk0212a86c *mUnk_1c0[6];
-    /* 1d8 */ Unk0212a86c **mUnk_1d8;
-    /* 1dc */ Unk020f6528Fn mUnk_1dc;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ u8 mUnk_1e8;
-    /* 1e9 */ u8 mUnk_1e9;
-    /* 1ea */ u8 mUnk_1ea;
-    /* 1eb */ u8 mUnk_1eb;
+    /* 000 */ Unk0212a86c mTexParams[0x38];
+    /* 1c0 */ Unk0212a86c *mPartTexParams[6];
+    /* 1d8 */ Unk0212a86c **mPartTexParamsEnd;
+    /* 1dc */ Unk020f6528Fn mDrawFunc;
+    /* 1e4 */ s32 mLength;
+    /* 1e8 */ u8 mShapeBits;
+    /* 1e9 */ u8 mFirstPartKind;
+    /* 1ea */ u8 mLastPartKind;
+    /* 1eb */ u8 mReversed;
 };
 
 class UnkStruct_021270c8;
@@ -69,7 +69,7 @@ public:
     BOOL func_ov010_020f5574(s32 a);
     BOOL SetCurrentFunc(Unk021270c8Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020f6528 mUnk_3f4;
+    /* 3f4 */ PartQuadBar mUnk_3f4;
     /* 5e0 */ Unk020abcfc mBounds;
     /* 64c */ UnkStruct_02039208 mInitialPos;
     /* 65c */ UnkStruct_02039208 mHomePos;

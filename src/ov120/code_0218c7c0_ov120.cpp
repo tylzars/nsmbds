@@ -284,7 +284,7 @@ s32 UnkStruct_0218df24::func_ov120_0218d120(s32 *outFrame, u8 *outHoldStart, u32
 }
 
 void UnkStruct_0218df24::func_ov120_0218d1b8() {
-    func_ov010_020f982c(4, mUnk_2be);
+    StartShakeOnMatchingSlots(4, mUnk_2be);
     if (func_ov120_0218d818() == 0) {
         return;
     }

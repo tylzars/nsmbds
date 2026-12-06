@@ -43,7 +43,7 @@ struct Unk021872d0A {
 
 s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
-extern UnkStruct_02039208 data_ov010_0212acf0;
+extern UnkStruct_02039208 gDrawScale;
 
 class UnkStruct_02188844 : public UnkStruct_020986e0 {
 public:

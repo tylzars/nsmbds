@@ -73,10 +73,10 @@ BOOL UnkStruct_021270c8::func_ov010_020f51f0(s32 a) {
                 }
                 if (mDirection < 2) {
                     mUnk_69c = mUnk_69c + 1;
-                    mUnk_3f4.mUnk_1e4 = (mUnk_680 << 16) - (mUnk_69c << 12);
+                    mUnk_3f4.mLength = (mUnk_680 << 16) - (mUnk_69c << 12);
                 } else {
                     mUnk_69c = mHomePos.y - mUnk_5c.y;
-                    mUnk_3f4.mUnk_1e4 = (mUnk_680 << 16) - mUnk_69c;
+                    mUnk_3f4.mLength = (mUnk_680 << 16) - mUnk_69c;
                 }
             }
         }
@@ -179,7 +179,7 @@ void func_ov010_020f5834(void) {}
 void func_ov010_020f5838(void) {}
 
 s32 UnkStruct_021270c8::func_v15() {
-    return func_ov010_020f6640(mUnk_3f4.mUnk_00);
+    return TryFillPartQuadBarTexParams(mUnk_3f4.mTexParams);
 }
 
 UnkStruct_021270c8 *func_ov010_020f584c(void) {
@@ -582,12 +582,12 @@ void Unk0212a86c::SetTexParams(u32 b, u32 c) {
 }
 
 void DrawAtSnappedPos(void *a, UnkStruct_02039208 *pos, u16 angle) {
-    UnkStruct_020f6528 *drawer = (UnkStruct_020f6528 *) a;
+    PartQuadBar *drawer = (PartQuadBar *) a;
     UnkStruct_02039208 snappedPos;
     snappedPos.x = pos->x;
     snappedPos.y = pos->y;
     snappedPos.z = pos->z;
     snappedPos.x &= -0x1000;
     snappedPos.y &= -0x1000;
-    (drawer->*drawer->mUnk_1dc)(&snappedPos, angle);
+    (drawer->*drawer->mDrawFunc)(&snappedPos, angle);
 }

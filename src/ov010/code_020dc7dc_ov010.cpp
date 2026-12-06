@@ -22,7 +22,7 @@ void UnkStruct_02125c9c::FlushAndDraw() {
     drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    func_ov010_020f8e78(mUnk_3f4, &drawPos);
+    DrawNinePartQuad(mUnk_3f4, &drawPos);
 }
 
 s32 UnkStruct_02125c9c::func_v0() {

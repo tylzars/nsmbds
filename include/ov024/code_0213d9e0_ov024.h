@@ -89,4 +89,4 @@ extern const Unk0213f6f0Fn data_ov024_0213f6c8;
 BOOL func_ov024_0213e364(void);
 UnkStruct_0201325c *func_ov024_0213e398(void);
 UnkStruct_0201325c *func_ov024_0213e400(void);
-void func_ov010_020f982c(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 a, u8 b);

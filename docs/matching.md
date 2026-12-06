@@ -191,7 +191,7 @@
   (UnkStruct_0211baac::func_v23).
 - A parameter's array address made at entry before the other constants -> a local for it declared before them.
 - A table pointer kept in a register -> the table indexed directly, not a local copy of its address
-  (UnkStruct_02127324::func_ov010_020f7f28).
+  (SegmentChain::UpdateSegmentsAndOffsets).
 - A masked value on the stack above a shared address -> written twice, not in a local
   (UnkStruct_020b2408::func_ov000_020bc884).
 - Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mUnk_5be[i]`, no pointer
@@ -228,7 +228,7 @@
   (UnkStruct_ov010_02125228::func_ov010_020d9890).
 - A second `*p++ = &table[i];` whose pointer step takes the lower register (`add ip, lr, #4` while the table addresses
   take r4 and r5) -> the value in two steps, `T *v = table; v += i; *p++ = v;`
-  (UnkStruct_020f6528::func_ov010_020f7158).
+  (PartQuadBar::SetupPartTexParams).
 - The offset of an array element (`mul r, i, #size`) made once and shared by two element accesses, in a late register ->
   a `u32` byte offset local declared before the later locals and added to the base as an integer, `v = i * 12; e = (T *)
   ((u32) h + v);`; a plain index shares it in an early register (func_02048890).
@@ -288,7 +288,7 @@
 - A constant base kept in a register for both arms of a sign test -> set the result to it first, then step (`e = 0x4000;
   s32 q = f(c)->y; if (q < 0) e -= q; else e += q;`) (UnkStruct_020b2408::func_ov000_020b2408).
 - Registers of the constants in the prologue follow the order of named pieces: splitting the shift pair (`v = (m -
-  0x4000) << 16; v >>= 4;`) swapped the last two (UnkStruct_02127324::func_ov010_020f7f28).
+  0x4000) << 16; v >>= 4;`) swapped the last two (SegmentChain::UpdateSegmentsAndOffsets).
 - Constants set up before a loop in an order that depends on the loop's blocks -> statements after an if/else (where the
   two arms meet) change it: move a statement from before the if/else to after it
   (UnkStruct_020bcfc4::func_ov129_020bd2a8).
@@ -355,7 +355,7 @@
   before a loop; values in locals of their own (`v3 = mul(y, c);`) and an in-place update (`x -= x0;`) go with the
   inline (func_0200b8c8, func_0200c7d4).
 - `umull` and two `mla` in a loop, with `asr #31` of the factors before the loop -> an inline with s64 parameters around
-  the product, the factors halfword locals set after the counters (func_ov010_020f73d8).
+  the product, the factors halfword locals set after the counters (DrawSegmentChain).
 - Everything equal but the operand order of a few `smull`, and swapping the factors moves the registers -> swap the
   factors and put the cast on the second one: `a * (s64) b` (Unk021395d0::func_ov130_021377e8).
 - `smull` with the factors swapped -> the first factor in a local (`v = table[i]; x = MUL_FIXED12_ROUNDED(v, n);`)
@@ -388,7 +388,7 @@
   -> step statements after the product: `s32 v = (s32) (... >> 32); v += a / 2; v += 0xe000;`; a limit also used in the
   sums is a local (UnkStruct_02185244::func_ov090_02182cac).
 - A table value loaded once and multiplied twice later -> `s16` locals for it, read before the first product, with
-  `MUL_FIXED12_ROUNDED(constant, value)` (UnkStruct_02127324::func_ov010_020f7f28).
+  `MUL_FIXED12_ROUNDED(constant, value)` (SegmentChain::UpdateSegmentsAndOffsets).
 - `mul` of a table halfword where a twin product is `smulbb`, the product in the register of the index before it -> the
   value in a local, multiplied in its own statement: `s32 v; v = t[i]; v = v * 0x60U;`
   (UnkStruct_021821b4::func_ov088_0217eee8).
@@ -442,7 +442,7 @@
 - A negated limit added later as `add` -> name it in a block, `s32 n = -e; if (g > n) { *a = f + n; }`, with the product
   through an inline (func_020437f4).
 - `add rD, product, rX, asr #1` although `rX >> 1` is also kept -> the second shift goes through an inline that shifts a
-  member in place and returns a reference (func_ov010_020f73d8).
+  member in place and returns a reference (DrawSegmentChain).
 - A value shifted once for a local and once inside an `add` with a shifted operand -> shift it where it is loaded (`s32
   v4 = table[a] >> 12;`) (func_ov000_0209b320).
 - `add d, rX, rY, asr #n` where rX is never written, so that a local looks unset -> a value shifted twice and added to
@@ -595,7 +595,7 @@
   with g an s32 set from `(u16) (k + 0x170)`) and the loop on a u16 copy of the start value
   (UnkStruct_020b2408::func_ov000_020b0714).
 - A halfword read in a loop kept on the stack and also copied to the next turn's register, both used after the loop ->
-  the next turn's variable is an s32, the halfword a u16 declared before the loop (func_ov010_020f73d8).
+  the next turn's variable is an s32, the halfword a u16 declared before the loop (DrawSegmentChain).
 - A local that takes its register before the sum of a loop run twice in the function -> the loop written out with a
   declared local for the sum, not an inline (func_0204c114).
 - Two products of a loop summed at the end -> the value whose sum is finished first is written first, each product in a
@@ -698,7 +698,7 @@
   parameter is `u32` and the function reads its low half; matching the caller needs the type changed in the callee
   (UnkStruct_0212db78::func_ov011_0212d154).
 - `ldrh` of a stack argument in the callee and `lsl #10; asr #16` in the callers -> the parameter is `s16` and the
-  callers pass `x >> 6` (Unk020f8e78::func_ov010_020f9434).
+  callers pass `x >> 6` (NinePartQuad::DrawTexturedQuad).
 - `mov r3, r2` of a parameter at the entry, the caller holding the argument as a `u16` -> the parameter is a `u16` and
   the function assigns it again later (Unk020ba33cA::func_ov000_020baefc, Unk020ba33cA::func_ov000_020bb010).
 - The packed write from bitfields, where a compare (`cmp rX, #2`) has to stay after the store -> the inline's parameters
@@ -778,7 +778,7 @@
   conditional; the local of the first piece declared before the others (UnkStruct_0216cda4::func_ov054_02153604).
 - The address of the second argument loaded before the address of the first one -> a `cond ? x : x` with the same value
   in both arms as that argument: the value is still worked out first (func_ov130_02123824; also the first argument, an
-  address made before the stores that precede the call: Unk020f8e78::func_ov010_020f92ac).
+  address made before the stores that precede the call: NinePartQuad::DrawCorners).
 - A value computed before the vector copy that precedes its call -> a local for the value (func_ov054_021581fc).
 - A frame that nothing is stored to -> objects of a class with a destructor, default constructed and filled field by
   field, keep their stack slots while their fields live in registers; the slot sizes say which classes
@@ -792,7 +792,7 @@
   (UnkStruct_020fc7e8::func_ov129_020fe63c).
 - Many 8-byte frame slots above the locals that nothing writes, a sum made as `add rX, product, base`, `smull` inside a
   loop by values kept on the stack -> each pair is a local of a class with an empty destructor, in a block of its own,
-  changed by inlines that return a reference to it (`f(g(t, k), x, y)`) (func_ov010_020f73d8).
+  changed by inlines that return a reference to it (`f(g(t, k), x, y)`) (DrawSegmentChain).
 - A class temporary in the wrong stack slot -> temporaries of calls made inside a static inline come after the
   function's own; put the call, its array or its vector in one (UnkStruct_020daaec::func_v0, func_ov129_0210a1ac).
 - A pair passed by address sits in the frame above pairs declared later, below the pairs of later calls -> it is a
@@ -855,7 +855,7 @@
   UnkStruct_0217e9fc::func_ov090_0217e9fc, UnkStruct_ov049_02146c60::func_ov049_02146c60,
   UnkStruct_0217e190::func_ov090_0217e190, UnkStruct_0217f418::func_ov088_0217f418,
   UnkStruct_ov060_021726c0::func_ov060_021726c0, ThreePartQuad::DrawQuadsOfLength,
-  Unk020f8e78::func_ov010_020f9434). Where the first use must not go through an inline, its store is written out and the
+  NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the
   local is `s32` (UnkStruct_0217e190::func_ov090_0217e190).
 - A vertex member loaded before the texcoord member whose store comes first -> one inline that takes the texcoord and
   the vertex pair and stores both (Unk0218258cA::func_ov088_02180d2c).

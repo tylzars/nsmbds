@@ -22,7 +22,7 @@ static inline void func_ov060_021726c0_inline3(s16 x, s16 y) {
 void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
                                                    UnkStruct_020391e8 *d) {
     UnkStruct_020391e8 *v1 = WriteCurveFromControlPoints(b, c, d, 4, 0x400);
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
     s32 v2 = d->mUnk_04;
     reg_G3_TEXIMAGE_PARAM = mUnk_0c;

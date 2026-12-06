@@ -429,6 +429,6 @@ void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {
 }
 
 void Unk0218258cA::func_ov088_02180c78(UnkStruct_02039208 *a) {
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     func_ov088_02180d2c();
 }

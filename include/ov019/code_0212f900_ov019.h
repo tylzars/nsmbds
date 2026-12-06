@@ -288,7 +288,7 @@ extern const s32 data_ov019_02137138[];
 extern const s32 data_ov019_02137150[];
 extern const s32 data_ov019_02137160[];
 
-void func_ov010_020f982c(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 a, u8 b);
 class UnkStruct_0201325c;
 
 extern const s16 data_ov019_02137190[][2];

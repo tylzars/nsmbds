@@ -187,7 +187,7 @@ struct Unk02125f28 {
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b);
+void DrawNinePartQuad(UnkStruct_02018b68 *holders, UnkStruct_02039208 *pos);
 
 extern const s16 gVerticalMoverMaxSpeeds[2];
 extern const s16 gHorizontalMoverMaxSpeeds[2];

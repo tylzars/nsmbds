@@ -153,6 +153,6 @@ extern const s32 data_ov018_021323e4[3][2];
 extern const Unk020a47a0 data_ov018_021323fc;
 extern const u8 data_ov018_02132418[8][4];
 
-void func_ov010_020f982c(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 a, u8 b);
 s32 func_ov040_021462c8(void);
 s32 func_ov050_0214822c(void);

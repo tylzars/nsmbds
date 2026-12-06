@@ -5982,12 +5982,12 @@ void UnkStruct_020b2408::func_ov000_020ad690(s32 b) {
     s32 k = (x - y) << 12;
     u = MUL_FIXED12_ROUNDED(k, s) + (y << 12);
     data_ov000_020cadcc[b] = u;
-    q = u + data_ov010_0212ad18[b];
+    q = u + gSlotShakeOffsetsX[b];
     data_ov000_020cae1c[b] = q;
     d = g[0].mUnk_06;
     w = MUL_FIXED12_ROUNDED(s, ((data_ov000_020caf38[b].mUnk_08 >> 12) - d) << 12) + (d << 12);
     data_ov000_020cadd4[b] = w;
-    d = w + data_ov010_0212ad20[b];
+    d = w + gSlotShakeOffsetsY[b];
     data_ov000_020cad94[b] = d;
     if (s == 0x1000) {
         if (!(u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
@@ -6102,8 +6102,8 @@ void UnkStruct_020b2408::func_ov000_020ad270(s32 b) {
     func_ov000_020ad594(&o2);
     Unk020bbbdcG *g = mUnk_a864[b].mUnk_00;
     t = data_ov000_020cadb4[b];
-    o2.mUnk_04 += data_ov010_0212ad18[b];
-    o2.mUnk_08 += data_ov010_0212ad20[b];
+    o2.mUnk_04 += gSlotShakeOffsetsX[b];
+    o2.mUnk_08 += gSlotShakeOffsetsY[b];
     x = o2.mUnk_04 + data_ov000_020caf18[b].mUnk_08;
     o1.mUnk_04 = x;
     o1.mUnk_08 = o2.mUnk_08 + data_ov000_020caf38[b].mUnk_08;

@@ -240,7 +240,7 @@ extern const s32 data_ov028_02140f48[];
 extern const s32 data_ov028_02140f58[];
 
 void func_ov010_020fa838(s32 a);
-void func_ov010_020f982c(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 a, u8 b);
 void func_ov013_02138898(s32 a);
 
 extern const u16 data_ov028_02140e84[];

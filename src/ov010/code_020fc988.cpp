@@ -5507,7 +5507,7 @@ BOOL UnkStruct_021284e8::func_ov010_02115c70() {
         case 3:
             if ((mUnk_788 & 1) != 0) {
                 if (func_ov010_021209c0(5) != 0 || func_ov010_021209c0(0x19) != 0) {
-                    func_ov010_020f97dc(0, mUnk_2be, mUnk_11e);
+                    StartShakeOnSlotAndMatchingOther(0, mUnk_2be, mUnk_11e);
                 }
             }
             break;
@@ -6537,7 +6537,7 @@ BOOL UnkStruct_021284e8::func_ov010_02113814() {
             }
             if (mUnk_b4 != 0) {
                 if (func_ov010_02113814_inline1(this) != 0) {
-                    func_ov010_020f97dc(1, mUnk_2be, mUnk_11e);
+                    StartShakeOnSlotAndMatchingOther(1, mUnk_2be, mUnk_11e);
                     func_ov010_020fede8();
                 }
                 func_ov010_02113f14(0);
@@ -6546,7 +6546,7 @@ BOOL UnkStruct_021284e8::func_ov010_02113814() {
             if (func_ov010_02113814_inline1(this) != 0) {
                 func_ov010_02120bb8(0x43, 0, 0, 0x1000, 0);
                 func_ov010_02108dc8(0);
-                func_ov010_020f97dc(1, mUnk_2be, mUnk_11e);
+                StartShakeOnSlotAndMatchingOther(1, mUnk_2be, mUnk_11e);
                 func_ov010_020fede8();
             } else if ((mUnk_788 & 0x800000) != 0) {
                 func_ov010_02120bb8(0x67, 0, 0, 0x1000, 0);
@@ -7110,7 +7110,7 @@ BOOL UnkStruct_021284e8::func_ov010_02111f78(s32 b) {
                             func_ov010_020fecd4();
                             switch (mUnk_7ac) {
                                 case 3:
-                                    func_ov010_020f97dc(2, mUnk_2be, mUnk_11e);
+                                    StartShakeOnSlotAndMatchingOther(2, mUnk_2be, mUnk_11e);
                                     func_ov000_0209e038();
                                     if (data_ov000_020ca2b0 == 0) {
                                         func_ov011_0212b838(0x14e, &mUnk_5c);
@@ -7352,7 +7352,7 @@ BOOL UnkStruct_021284e8::func_ov010_02111888(s32 b) {
                 func_ov010_02111f08();
                 if ((mUnk_78c & 1) == 0) {
                     if (func_ov010_02111888_inline3(this) != 0) {
-                        func_ov010_020f97dc(1, mUnk_2be, mUnk_11e);
+                        StartShakeOnSlotAndMatchingOther(1, mUnk_2be, mUnk_11e);
                     }
                     if ((mUnk_788 & 0x1000000) != 0) {
                         func_ov010_021006ac(data_ov010_02127f30, 1);

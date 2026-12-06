@@ -26,7 +26,7 @@ typedef BOOL (UnkStruct_021388a8::*Unk021388a8FnB)(s32);
 
 class UnkStruct_021284e8;
 
-void func_ov010_020f982c(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 a, u8 b);
 BOOL func_ov013_0213886c();
 s32 func_ov013_02138888();
 

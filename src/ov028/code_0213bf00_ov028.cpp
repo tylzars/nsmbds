@@ -589,7 +589,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213d120() {
             if (mUnk_592 == 0) {
                 mUnk_11d = 0;
                 func_0204d08c();
-                func_ov010_020f982c(6, mUnk_2be);
+                StartShakeOnMatchingSlots(6, mUnk_2be);
             }
         }
         if (v1 != 0) {

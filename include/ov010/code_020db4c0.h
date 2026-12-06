@@ -118,7 +118,7 @@ HorizontalQuadMover *CreateHorizontalQuadMover(void);
 HorizontalQuadMover *func_ov010_020dc5e0(void);
 BOOL func_ov010_020dc7c4(void);
 
-void func_ov010_020f966c(void);
+void LoadNinePartQuadFiles(void);
 
 extern const s16 gVerticalQuadMoverMaxSpeeds[2];
 extern const s16 gHorizontalQuadMoverMaxSpeeds[2];

@@ -24,7 +24,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
     {
         UnkStruct_02039208 v3(*a);
         v3.x += 0x800;
-        v3.SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+        v3.SetTranslateScaleAndAttr(&gDrawScale);
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = -0x8000;
@@ -506,7 +506,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02
     {
         UnkStruct_02039208 v3(*a);
         v3.x += 0x800;
-        v3.SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+        v3.SetTranslateScaleAndAttr(&gDrawScale);
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = -0x8000;

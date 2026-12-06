@@ -7,70 +7,70 @@ struct Unk020f7b4cA {
     /* 02 */ u16 mUnk_02;
 };
 
-struct Unk02122638 {
+struct ChainParams {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mTargetAngle;
     /* 04 */ s16 mUnk_04;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 pad_07;
 };
 
-class UnkStruct_02127324;
-typedef BOOL (UnkStruct_02127324::*Unk02127324Fn)(s32);
+class SegmentChain;
+typedef BOOL (SegmentChain::*Unk02127324Fn)(s32);
 
-class UnkStruct_02127324 : public UnkStruct_020986e0 {
+class SegmentChain : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02127324() {}
-    virtual ~UnkStruct_02127324() {}
+    SegmentChain() {}
+    virtual ~SegmentChain() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    void func_ov010_020f7f28();
-    void func_ov010_020f812c();
-    BOOL func_ov010_020f8158();
-    BOOL func_ov010_020f8200();
-    void func_ov010_020f8530();
-    BOOL func_ov010_020f855c(s32 a);
+    void UpdateSegmentsAndOffsets();
+    void UpdateTiltAngle();
+    BOOL AdvanceAngleToTarget();
+    BOOL TryFindCarried();
+    void SetParamsFromLowBits();
+    BOOL AdvanceAngleToUpright(s32 a);
     BOOL func_ov010_020f85c4(s32 a);
     BOOL func_ov010_020f8644(s32 a);
     BOOL func_ov010_020f8854(s32 a);
-    BOOL func_ov010_020f89f0(s32 a);
-    BOOL func_ov010_020f8af8(s32 a);
+    BOOL AdvanceCarryToTargetAngle(s32 a);
+    BOOL AdvanceCarryUntilTimer(s32 a);
     BOOL func_ov010_020f8be4(s32 a);
-    BOOL func_ov010_020f8c9c(s32 a);
+    BOOL AdvanceUntilCarriedFound(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02127324Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02039208 mUnk_3f4;
-    /* 404 */ UnkStruct_020391e8 mUnk_404;
-    /* 410 */ UnkStruct_020986e0 *mUnk_410;
+    /* 3f4 */ UnkStruct_02039208 mCarryOffset;
+    /* 404 */ UnkStruct_020391e8 mTipOffset;
+    /* 410 */ UnkStruct_020986e0 *mCarried;
     /* 414 */ s32 mUnk_414;
-    /* 418 */ Unk020abcfc mUnk_418;
-    /* 484 */ Unk0212a86c mUnk_484[6];
-    /* 4b4 */ Unk02127324A mUnk_4b4[5];
-    /* 4dc */ u16 mUnk_4dc;
-    /* 4de */ s16 mUnk_4de;
-    /* 4e0 */ s16 mUnk_4e0;
-    /* 4e2 */ u8 mUnk_4e2;
+    /* 418 */ Unk020abcfc mBounds;
+    /* 484 */ Unk0212a86c mTexParams[6];
+    /* 4b4 */ ChainSegment mSegments[5];
+    /* 4dc */ u16 mTargetAngle;
+    /* 4de */ s16 mTiltAngle;
+    /* 4e0 */ s16 mAngle;
+    /* 4e2 */ u8 mCarriedSlot;
     /* 4e3 */ u8 pad_4e3;
-    /* 4e4 */ Unk02122638 *mUnk_4e4;
+    /* 4e4 */ ChainParams *mParams;
     /* 4e8 */ Unk02127324Fn mCurrentFunc;
     /* 4f0 */ s8 mCurrentFuncStep;
-    /* 4f1 */ u8 mUnk_4f1;
+    /* 4f1 */ u8 mTimer;
     /* 4f2 */ u8 pad_4f2[2];
 };
 
-class UnkStruct_0212748c : public UnkStruct_02127324 {
+class CarryingSegmentChain : public SegmentChain {
 public:
-    virtual ~UnkStruct_0212748c();
+    virtual ~CarryingSegmentChain();
     virtual s32 func_v0();
     virtual BOOL func_v20();
 };
 
-void func_ov010_020f7b4c(void *a, Unk020f7b4cA *b, Unk020f7b4cA *c, Unk020f7b4cA *d, Unk020f7b4cA *e, s32 f, s32 g,
-                         TexParams *h);
-s32 func_ov010_020f7c40(void *a, Unk02127324A *b, Unk02127324A *c);
+void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondPoint, Unk020f7b4cA *fourthPoint,
+                        Unk020f7b4cA *thirdPoint, s32 f, s32 g, TexParams *texParams);
+s32 ComputeSegmentLengthSum(void *a, ChainSegment *segment, ChainSegment *segmentsEnd);
 void func_ov010_020f6488(void);
 BOOL func_ov010_020f833c(void);

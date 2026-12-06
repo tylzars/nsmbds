@@ -17,7 +17,7 @@ inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
 void UnkStruct_02187620::func_ov097_02187620(UnkStruct_02039208 *a, u16 b) {
-    a->SetTranslateScaleRotZAndAttr(&data_ov010_0212acf0, b);
+    a->SetTranslateScaleRotZAndAttr(&gDrawScale, b);
     s16 v1 = -mUnk_20;
     SetTexImageParamAndPlttBase(&mUnk_08[0]);
     reg_G3_BEGIN_VTXS = 1;

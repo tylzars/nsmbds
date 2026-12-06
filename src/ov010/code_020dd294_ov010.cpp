@@ -108,7 +108,7 @@ void HorizontalMover::FlushAndDraw() {
     position.y = position.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    func_ov010_020f8e78(mUnk_3f4, &position);
+    DrawNinePartQuad(mUnk_3f4, &position);
 }
 
 BOOL HorizontalMover::AdvanceHiddenState(s32 a) {

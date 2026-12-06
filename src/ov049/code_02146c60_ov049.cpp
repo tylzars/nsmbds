@@ -25,7 +25,7 @@ static inline void func_ov049_02146c60_inline3(s16 x, s16 y) {
 }
 
 void UnkStruct_ov049_02146c60::func_ov049_02146c60(UnkStruct_02039208 *a) {
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     s16 v4 = mUnk_14;
@@ -86,7 +86,7 @@ void func_ov049_02146ea4(void) {
 }
 
 void UnkStruct_02146ebc::func_ov049_02146ebc(UnkStruct_02039208 *a, s32 b, s32 c) {
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     u32 v1 = (u16) (b << 8 >> 16) << 16;
     s32 v2 = c << 10 >> 16;
     u32 v3 = (u16) v2 << 16;

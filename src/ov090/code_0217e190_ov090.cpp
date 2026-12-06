@@ -95,7 +95,7 @@ void UnkStruct_0217ec74::func_ov090_0217edb0() {
 }
 
 void UnkStruct_0217ec74::func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c) {
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     u32 v1 = (u16) (b << 8 >> 16) << 16;
     s32 v2 = c << 10 >> 16;
     u32 v3 = (u16) v2 << 16;
@@ -149,7 +149,7 @@ void UnkStruct_0217e9fc::func_ov090_0217eba0(s32 a, s32 b) {
 }
 
 void UnkStruct_0217e9fc::func_ov090_0217e9fc(UnkStruct_02039208 *a) {
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     s16 v4 = mUnk_14;
@@ -302,7 +302,7 @@ void UnkStruct_0217e4f0::func_ov090_0217e66c(s32 a, s32 b) {
 }
 
 void UnkStruct_0217e4f0::func_ov090_0217e4f0(UnkStruct_02039208 *a, s32 b) {
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     s32 v0 = -b;
     reg_G3_BEGIN_VTXS = 1;
@@ -403,7 +403,7 @@ void UnkStruct_0217e190::func_ov090_0217e190(UnkStruct_02039208 *a, s32 b) {
     s32 v7;
     s32 v8;
     s32 v11;
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 3;
     v1 = mUnk_10;

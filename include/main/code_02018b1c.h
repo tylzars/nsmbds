@@ -24,8 +24,8 @@ public:
     u32 GetPlttBase(u32 b);
     u32 GetTexImageParam(u32 b);
     BOOL TryLocateIKaitenAmiTex();
-    void func_ov010_020f8f70(s32 b, s32 c, s32 d);
-    BOOL func_ov010_020f9620();
+    void SetupNinePartQuadSize(s32 b, s32 c, s32 d);
+    BOOL TryLocateAllNinePartQuadTex();
     BOOL func_ov088_0217f5cc();
     BOOL func_ov088_02180ce4();
 

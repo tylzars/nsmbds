@@ -26,7 +26,7 @@ void func_ov010_021213a0(UnkStruct_021291d0 *a, UnkStruct_020986e0 *b) {
 }
 
 BOOL func_ov010_02121388(void) {
-    func_ov010_020f671c();
+    LoadPartQuadBarFiles();
     return 1;
 }
 
@@ -39,7 +39,7 @@ UnkStruct_021291d0::UnkStruct_021291d0() {
 UnkStruct_021291d0::~UnkStruct_021291d0() {}
 
 s32 UnkStruct_021291d0::func_v15() {
-    return func_ov010_020f6640(mUnk_18c.mUnk_00);
+    return TryFillPartQuadBarTexParams(mUnk_18c.mTexParams);
 }
 
 s32 UnkStruct_021291d0::func_v0() {
@@ -51,7 +51,7 @@ s32 UnkStruct_021291d0::func_v0() {
     mUnk_120.func_ov000_020ab81c((UnkStruct_020986e0 *) this, -0x10000, mUnk_390, 0xf000, 0, func_ov010_021213a0, 0, 0,
                                  0, 0, 0);
     mUnk_120.func_ov000_020ab3b4();
-    mUnk_18c.func_ov010_020f6528(mUnk_390, 0, 0, 0, 1, 0);
+    mUnk_18c.SetupLengthAndParts(mUnk_390, 0, 0, 0, 1, 0);
     SetCurrentFunc(&UnkStruct_021291d0::func_ov010_02120eb8, 0);
     return 1;
 }
@@ -128,7 +128,7 @@ BOOL UnkStruct_021291d0::func_ov010_02120eb8(s32 a) {
                 func_020200c4(mUnk_11e, 2);
             }
             mUnk_120.mUnk_3c.mUnk_08 = mUnk_390;
-            mUnk_18c.mUnk_1e4 = mUnk_390;
+            mUnk_18c.mLength = mUnk_390;
             break;
     }
     return 1;

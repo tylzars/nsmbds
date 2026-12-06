@@ -18,7 +18,7 @@
 #include "autoload_2/code_02045760.h"
 #include "main/code_02012638.h"
 
-void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b);
+void DrawNinePartQuad(UnkStruct_02018b68 *a, UnkStruct_02039208 *b);
 
 struct Unk02132eb0 {
     /* 00 */ s16 mUnk_00;

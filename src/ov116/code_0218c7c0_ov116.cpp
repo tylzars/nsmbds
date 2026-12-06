@@ -27,7 +27,7 @@
 void UnkStruct_ov116_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
                                                    UnkStruct_020391e8 *d) {
     UnkStruct_020391e8 *v1 = WriteCurveFromControlPoints(b, c, d, 4, 0x400);
-    a->SetTranslateScaleAndAttr(&data_ov010_0212acf0);
+    a->SetTranslateScaleAndAttr(&gDrawScale);
     func_ov116_0218ca24(d, v1);
     s32 v2 = d->mUnk_08 >> 6;
     func_ov116_0218c960(d->mUnk_04, v2);

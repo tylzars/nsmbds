@@ -3,42 +3,42 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk02127478 data_ov010_02127478 = {func_ov010_020f8e14, 0xf900ca, func_ov010_020f833c};
+Unk02127478 data_ov010_02127478 = {CreateCarryingSegmentChain, 0xf900ca, func_ov010_020f833c};
 
-UnkStruct_020391e8 data_ov010_0212ad0c(0, 0);
+UnkStruct_020391e8 gZeroTexOffset(0, 0);
 
-void Unk020f8e78::func_ov010_020f95ac() {
-    UnkStruct_02018b68 *v2;
-    TexParams *v1 = mUnk_00[0].WriteTexParamsForRange(&mUnk_28[0], 0x30000, 0, 9);
-    v2 = &mUnk_00[1];
-    for (; v2 < (UnkStruct_02018b68 *) (&mUnk_28[0]); v2++, v1++) {
-        WriteTexParams(v2, v1, 0x30000, 0, 0);
+void NinePartQuad::SetupTexParams() {
+    UnkStruct_02018b68 *holder;
+    TexParams *nextParams = mTexParts[0].WriteTexParamsForRange(&mTexParams[0], 0x30000, 0, 9);
+    holder = &mTexParts[1];
+    for (; holder < (UnkStruct_02018b68 *) (&mTexParams[0]); holder++, nextParams++) {
+        WriteTexParams(holder, nextParams, 0x30000, 0, 0);
     }
 }
 
-void Unk020f8e78::func_ov010_020f9588(s32 b, s32 c) {
-    s32 v1 = b << 16;
-    s32 v2 = c << 16;
-    mUnk_b4 = v1;
-    mUnk_b8 = v2;
-    mUnk_bc = v1 + 0x20000;
-    mUnk_c0 = v2 + 0x10000;
+void NinePartQuad::RefreshExtents(s32 centerWidth, s32 centerHeight) {
+    s32 centerWidthExtent = centerWidth << 16;
+    s32 centerHeightExtent = centerHeight << 16;
+    mCenterWidthExtent = centerWidthExtent;
+    mCenterHeightExtent = centerHeightExtent;
+    mOuterWidthExtent = centerWidthExtent + 0x20000;
+    mOuterHeightExtent = centerHeightExtent + 0x10000;
 }
 
-void Unk020f8e78::func_ov010_020f9508(s32 b, s32 c) {
-    s32 v1 = b << 15;
-    mUnk_ae = v1 >> 6;
-    mUnk_ac = -v1 >> 6;
-    mUnk_b0 = v1 + 0x10000 >> 6;
-    mUnk_aa = -(v1 + 0x10000) >> 6;
-    mUnk_b2 = v1 + 0x20000 >> 6;
-    mUnk_a8 = -(v1 + 0x20000) >> 6;
-    mUnk_98 = (s32) (c << 15);
-    mUnk_9c = -((s32) (c << 15));
-    mUnk_94 = (s32) (c << 15) + 0x8000;
-    mUnk_a0 = -((s32) (c << 15) + 0x8000);
-    mUnk_90 = (s32) (c << 15) + 0x18000;
-    mUnk_a4 = -((s32) (c << 15) + 0x18000);
+void NinePartQuad::RefreshVertexCoords(s32 centerWidth, s32 centerHeight) {
+    s32 halfWidth = centerWidth << 15;
+    mCenterRightX = halfWidth >> 6;
+    mCenterLeftX = -halfWidth >> 6;
+    mOuterRightX = halfWidth + 0x10000 >> 6;
+    mOuterLeftX = -(halfWidth + 0x10000) >> 6;
+    mMarginRightX = halfWidth + 0x20000 >> 6;
+    mMarginLeftX = -(halfWidth + 0x20000) >> 6;
+    mCenterTopY = (s32) (centerHeight << 15);
+    mCenterBottomY = -((s32) (centerHeight << 15));
+    mOuterTopY = (s32) (centerHeight << 15) + 0x8000;
+    mOuterBottomY = -((s32) (centerHeight << 15) + 0x8000);
+    mMarginTopY = (s32) (centerHeight << 15) + 0x18000;
+    mMarginBottomY = -((s32) (centerHeight << 15) + 0x18000);
 }
 
 static inline void func_ov010_020f9434_inline1(s16 s, s16 t) {
@@ -49,20 +49,21 @@ static inline void func_ov010_020f9434_inline2(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-void Unk020f8e78::func_ov010_020f9434(TexParams *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i) {
-    SetTexImageParamAndPlttBase(b);
-    s16 v1 = c >> 8;
-    s16 v2 = d >> 8;
-    s16 v3 = e >> 8;
+void NinePartQuad::DrawTexturedQuad(TexParams *texParams, s32 startV, s32 endV, s32 uExtent, s16 upperY,
+                                    s16 lowerVertical, s16 leftX, s16 rightX) {
+    SetTexImageParamAndPlttBase(texParams);
+    s16 startTexV = startV >> 8;
+    s16 endTexV = endV >> 8;
+    s16 uTex = uExtent >> 8;
     reg_G3_BEGIN_VTXS = 1;
-    func_ov010_020f9434_inline1(0, v1);
-    func_ov010_020f9434_inline2(h, f);
-    func_ov010_020f9434_inline1(0, v2);
-    func_ov010_020f9434_inline2(h, g);
-    func_ov010_020f9434_inline1(v3, v2);
-    func_ov010_020f9434_inline2(i, g);
-    func_ov010_020f9434_inline1(v3, v1);
-    func_ov010_020f9434_inline2(i, f);
+    func_ov010_020f9434_inline1(0, startTexV);
+    func_ov010_020f9434_inline2(leftX, upperY);
+    func_ov010_020f9434_inline1(0, endTexV);
+    func_ov010_020f9434_inline2(leftX, lowerVertical);
+    func_ov010_020f9434_inline1(uTex, endTexV);
+    func_ov010_020f9434_inline2(rightX, lowerVertical);
+    func_ov010_020f9434_inline1(uTex, startTexV);
+    func_ov010_020f9434_inline2(rightX, upperY);
     reg_G3_END_VTXS = 0;
 }
 
@@ -77,36 +78,41 @@ static inline void func_ov010_020f92ac_inline2(s16 a, s16 b, s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-void Unk020f8e78::func_ov010_020f92ac() {
-    s16 v1 = mUnk_94 >> 6;
-    s16 v2 = mUnk_98 >> 6;
-    SetTexImageParamAndPlttBase(&mUnk_28[0]);
+void NinePartQuad::DrawCorners() {
+    s16 outerTop = mOuterTopY >> 6;
+    s16 centerTop = mCenterTopY >> 6;
+    SetTexImageParamAndPlttBase(&mTexParams[0]);
     reg_G3_BEGIN_VTXS = 1;
-    func_ov010_020f92ac_inline1(0, 0x80, mUnk_aa, v1, 0);
-    func_ov010_020f92ac_inline2(0, 0x100, mUnk_aa, v2);
-    func_ov010_020f92ac_inline2(0x100, 0x100, mUnk_ac, v2);
-    func_ov010_020f92ac_inline2(0x100, 0x80, mUnk_ac, v1);
+    func_ov010_020f92ac_inline1(0, 0x80, mOuterLeftX, outerTop, 0);
+    func_ov010_020f92ac_inline2(0, 0x100, mOuterLeftX, centerTop);
+    func_ov010_020f92ac_inline2(0x100, 0x100, mCenterLeftX, centerTop);
+    func_ov010_020f92ac_inline2(0x100, 0x80, mCenterLeftX, outerTop);
     reg_G3_END_VTXS = 0;
-    func_ov010_020f9434(v1 ? &mUnk_28[2] : &mUnk_28[2], 0x8000, 0x10000, 0x10000, v1, v2, mUnk_ae, mUnk_b0);
-    s16 v3 = mUnk_9c >> 6;
-    s16 v4 = mUnk_a0 >> 6;
-    func_ov010_020f9434(&mUnk_28[6], 0, 0x8000, 0x10000, v3, v4, mUnk_aa, mUnk_ac);
-    func_ov010_020f9434(&mUnk_28[8], 0, 0x8000, 0x10000, v3, v4, mUnk_ae, mUnk_b0);
+    DrawTexturedQuad(outerTop ? &mTexParams[2] : &mTexParams[2], 0x8000, 0x10000, 0x10000, outerTop, centerTop,
+                     mCenterRightX, mOuterRightX);
+    s16 centerBottom = mCenterBottomY >> 6;
+    s16 outerBottom = mOuterBottomY >> 6;
+    DrawTexturedQuad(&mTexParams[6], 0, 0x8000, 0x10000, centerBottom, outerBottom, mOuterLeftX, mCenterLeftX);
+    DrawTexturedQuad(&mTexParams[8], 0, 0x8000, 0x10000, centerBottom, outerBottom, mCenterRightX, mOuterRightX);
 }
 
-void Unk020f8e78::func_ov010_020f9208() {
-    s32 v1 = mUnk_b4;
-    func_ov010_020f9434(&mUnk_28[1], 0x8000, 0x10000, v1, mUnk_94 >> 6, mUnk_98 >> 6, mUnk_ac, mUnk_ae);
-    func_ov010_020f9434(&mUnk_28[7], 0, 0x8000, v1, mUnk_9c >> 6, mUnk_a0 >> 6, mUnk_ac, mUnk_ae);
+void NinePartQuad::DrawHorizontalEdges() {
+    s32 centerWidthExtent = mCenterWidthExtent;
+    DrawTexturedQuad(&mTexParams[1], 0x8000, 0x10000, centerWidthExtent, mOuterTopY >> 6, mCenterTopY >> 6,
+                     mCenterLeftX, mCenterRightX);
+    DrawTexturedQuad(&mTexParams[7], 0, 0x8000, centerWidthExtent, mCenterBottomY >> 6, mOuterBottomY >> 6,
+                     mCenterLeftX, mCenterRightX);
 }
 
-void Unk020f8e78::func_ov010_020f9170() {
-    s32 v3 = 0;
-    v3 += mUnk_b8;
-    s16 v1 = mUnk_98 >> 6;
-    s16 v2 = mUnk_9c >> 6;
-    func_ov010_020f9434(&mUnk_28[3], 0, v3, 0x10000, v1, v2, mUnk_aa, mUnk_ac);
-    func_ov010_020f9434(&mUnk_28[5], 0, v3, 0x10000, v1, v2, mUnk_ae, mUnk_b0);
+void NinePartQuad::DrawVerticalEdges() {
+    s32 centerHeightExtent = 0;
+    centerHeightExtent += mCenterHeightExtent;
+    s16 centerTop = mCenterTopY >> 6;
+    s16 centerBottom = mCenterBottomY >> 6;
+    DrawTexturedQuad(&mTexParams[3], 0, centerHeightExtent, 0x10000, centerTop, centerBottom, mOuterLeftX,
+                     mCenterLeftX);
+    DrawTexturedQuad(&mTexParams[5], 0, centerHeightExtent, 0x10000, centerTop, centerBottom, mCenterRightX,
+                     mOuterRightX);
 }
 
 static inline void func_ov010_020f8e78_inline(s32 x, s32 y, s32 z) {
@@ -116,83 +122,88 @@ static inline void func_ov010_020f8e78_inline(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = v.z;
 }
 
-void Unk020f8e78::func_ov010_020f9114() {
-    s32 v1 = 0;
-    v1 += mUnk_b8;
-    func_ov010_020f9434(&mUnk_28[4], 0, v1, mUnk_b4, mUnk_98 >> 6, mUnk_9c >> 6, mUnk_ac, mUnk_ae);
+void NinePartQuad::DrawCenter() {
+    s32 centerHeightExtent = 0;
+    centerHeightExtent += mCenterHeightExtent;
+    DrawTexturedQuad(&mTexParams[4], 0, centerHeightExtent, mCenterWidthExtent, mCenterTopY >> 6, mCenterBottomY >> 6,
+                     mCenterLeftX, mCenterRightX);
 }
 
-void Unk020f8e78::func_ov010_020f90bc() {
-    func_ov010_020f9434(&mUnk_28[10], 0, 0x10000, mUnk_bc, mUnk_90 >> 6, mUnk_94 >> 6, mUnk_aa, mUnk_b0);
+void NinePartQuad::DrawTopMargin() {
+    DrawTexturedQuad(&mTexParams[10], 0, 0x10000, mOuterWidthExtent, mMarginTopY >> 6, mOuterTopY >> 6, mOuterLeftX,
+                     mOuterRightX);
 }
 
-void Unk020f8e78::func_ov010_020f9064() {
-    func_ov010_020f9434(&mUnk_28[9], 0, 0x10000, mUnk_bc, mUnk_a0 >> 6, mUnk_a4 >> 6, mUnk_aa, mUnk_b0);
+void NinePartQuad::DrawBottomMargin() {
+    DrawTexturedQuad(&mTexParams[9], 0, 0x10000, mOuterWidthExtent, mOuterBottomY >> 6, mMarginBottomY >> 6,
+                     mOuterLeftX, mOuterRightX);
 }
 
-void Unk020f8e78::func_ov010_020f9008() {
-    s32 v1 = 0;
-    v1 += mUnk_c0;
-    func_ov010_020f9434(&mUnk_28[12], 0, v1, 0x10000, mUnk_94 >> 6, mUnk_a0 >> 6, mUnk_b0, mUnk_b2);
+void NinePartQuad::DrawRightMargin() {
+    s32 outerHeightExtent = 0;
+    outerHeightExtent += mOuterHeightExtent;
+    DrawTexturedQuad(&mTexParams[12], 0, outerHeightExtent, 0x10000, mOuterTopY >> 6, mOuterBottomY >> 6, mOuterRightX,
+                     mMarginRightX);
 }
 
-void Unk020f8e78::func_ov010_020f8fac() {
-    s32 v1 = 0;
-    v1 += mUnk_c0;
-    func_ov010_020f9434(&mUnk_28[11], 0, v1, 0x10000, mUnk_94 >> 6, mUnk_a0 >> 6, mUnk_a8, mUnk_aa);
+void NinePartQuad::DrawLeftMargin() {
+    s32 outerHeightExtent = 0;
+    outerHeightExtent += mOuterHeightExtent;
+    DrawTexturedQuad(&mTexParams[11], 0, outerHeightExtent, 0x10000, mOuterTopY >> 6, mOuterBottomY >> 6, mMarginLeftX,
+                     mOuterLeftX);
 }
 
-void UnkStruct_02018b68::func_ov010_020f8f70(s32 b, s32 c, s32 d) {
-    Unk020f8e78 *v1 = (Unk020f8e78 *) this;
-    v1->mUnk_c4 = b;
-    v1->mUnk_c5 = c;
-    v1->mUnk_c6 = d;
-    v1->func_ov010_020f9588(b, c);
-    v1->func_ov010_020f9508(b, c);
-    v1->func_ov010_020f95ac();
+void UnkStruct_02018b68::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits) {
+    NinePartQuad *ninePartQuad = (NinePartQuad *) this;
+    ninePartQuad->mCenterWidth = centerWidth;
+    ninePartQuad->mCenterHeight = centerHeight;
+    ninePartQuad->mMarginBits = marginBits;
+    ninePartQuad->RefreshExtents(centerWidth, centerHeight);
+    ninePartQuad->RefreshVertexCoords(centerWidth, centerHeight);
+    ninePartQuad->SetupTexParams();
 }
 
-void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b) {
-    Unk020f8e78 *v1 = (Unk020f8e78 *) a;
-    func_ov010_020f8e78_inline(b->x, b->y, b->z);
+void DrawNinePartQuad(UnkStruct_02018b68 *holders, UnkStruct_02039208 *pos) {
+    NinePartQuad *ninePartQuad = (NinePartQuad *) holders;
+    func_ov010_020f8e78_inline(pos->x, pos->y, pos->z);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
     ResetTexMatrix();
-    v1->func_ov010_020f92ac();
-    u8 v5 = v1->mUnk_c4;
-    if (v5 != 0) {
-        v1->func_ov010_020f9208();
+    ninePartQuad->DrawCorners();
+    u8 centerWidth = ninePartQuad->mCenterWidth;
+    if (centerWidth != 0) {
+        ninePartQuad->DrawHorizontalEdges();
     }
-    u8 v6 = v1->mUnk_c5;
-    if (v6 != 0) {
-        v1->func_ov010_020f9170();
+    u8 centerHeight = ninePartQuad->mCenterHeight;
+    if (centerHeight != 0) {
+        ninePartQuad->DrawVerticalEdges();
     }
-    if (v5 != 0 && v6 != 0) {
-        v1->func_ov010_020f9114();
+    if (centerWidth != 0 && centerHeight != 0) {
+        ninePartQuad->DrawCenter();
     }
-    u8 v7 = v1->mUnk_c6;
-    if (v7 & 1) {
-        v1->func_ov010_020f90bc();
+    u8 marginBits = ninePartQuad->mMarginBits;
+    if (marginBits & 1) {
+        ninePartQuad->DrawTopMargin();
     }
-    if (v7 & 2) {
-        v1->func_ov010_020f9064();
+    if (marginBits & 2) {
+        ninePartQuad->DrawBottomMargin();
     }
-    if (v7 & 4) {
-        v1->func_ov010_020f9008();
+    if (marginBits & 4) {
+        ninePartQuad->DrawRightMargin();
     }
-    if (v7 & 8) {
-        v1->func_ov010_020f8fac();
+    if (marginBits & 8) {
+        ninePartQuad->DrawLeftMargin();
     }
 }
 
-UnkStruct_0212748c *func_ov010_020f8e14(void) {
-    return new UnkStruct_0212748c();
+CarryingSegmentChain *CreateCarryingSegmentChain(void) {
+    return new CarryingSegmentChain();
 }
 
-BOOL UnkStruct_02127324::SetCurrentFunc(Unk02127324Fn a, s32 b) {
+BOOL SegmentChain::SetCurrentFunc(Unk02127324Fn a, s32 b) {
     if (mCurrentFunc != a) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -204,122 +215,123 @@ BOOL UnkStruct_02127324::SetCurrentFunc(Unk02127324Fn a, s32 b) {
     }
     return 1;
 }
-void UnkStruct_02127324::AdvanceCurrentFunc(s32 a) {
+void SegmentChain::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f8c9c(s32 a) {
+BOOL SegmentChain::AdvanceUntilCarriedFound(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        if (func_ov010_020f8200() != 0) {
+        if (TryFindCarried() != 0) {
             SetCurrentFunc(data_ov010_02127438, 0);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f8be4(s32 a) {
+BOOL SegmentChain::func_ov010_020f8be4(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) mUnk_410;
-        UnkStruct_02039208 v2(mUnk_5c);
-        v2.y += 0x40000;
-        v2.z = -0x80000;
-        v1->func_v60(&v2);
+        UnkStruct_021284e8 *carried = (UnkStruct_021284e8 *) mCarried;
+        UnkStruct_02039208 carriedPos(mUnk_5c);
+        carriedPos.y += 0x40000;
+        carriedPos.z = -0x80000;
+        carried->func_v60(&carriedPos);
     } else if (mCurrentFuncStep != -1) {
-        if ((((UnkStruct_021284e8 *) mUnk_410)->mUnk_77c & 0x80000) != 0) {
-            SetCurrentFunc(data_ov010_02127470, 0);
+        if ((((UnkStruct_021284e8 *) mCarried)->mUnk_77c & 0x80000) != 0) {
+            SetCurrentFunc(gAdvanceCarryUntilTimerFunc, 0);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f8af8(s32 a) {
+BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4f1 = 0x10;
-        func_ov010_020f8530();
+        mTimer = 0x10;
+        SetParamsFromLowBits();
     } else if (mCurrentFuncStep != -1) {
-        func_ov010_020f7f28();
-        UnkStruct_02039208 v1(mUnk_3f4);
-        v1.x += mUnk_5c.x;
-        v1.y += mUnk_5c.y;
-        ((UnkStruct_021284e8 *) mUnk_410)->func_v36(this, &v1, 0, mUnk_4e4->mUnk_04);
-        mUnk_4f1--;
-        if (mUnk_4f1 == 0) {
-            SetCurrentFunc(data_ov010_02127468, 0);
+        UpdateSegmentsAndOffsets();
+        UnkStruct_02039208 carryPos(mCarryOffset);
+        carryPos.x += mUnk_5c.x;
+        carryPos.y += mUnk_5c.y;
+        ((UnkStruct_021284e8 *) mCarried)->func_v36(this, &carryPos, 0, mParams->mUnk_04);
+        mTimer--;
+        if (mTimer == 0) {
+            SetCurrentFunc(gAdvanceCarryToTargetAngleFunc, 0);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f89f0(s32 a) {
+BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4dc = mUnk_4e4->mUnk_02;
+        mTargetAngle = mParams->mTargetAngle;
     } else if (mCurrentFuncStep != -1) {
-        BOOL v1 = func_ov010_020f8158();
-        func_ov010_020f812c();
-        func_ov010_020f7f28();
-        UnkStruct_02039208 v2(mUnk_3f4);
-        UnkStruct_021284e8 *v3 = (UnkStruct_021284e8 *) mUnk_410;
-        if (v1 != 0) {
+        BOOL reached = AdvanceAngleToTarget();
+        UpdateTiltAngle();
+        UpdateSegmentsAndOffsets();
+        UnkStruct_02039208 carryPos(mCarryOffset);
+        UnkStruct_021284e8 *carried = (UnkStruct_021284e8 *) mCarried;
+        if (reached != 0) {
             SetCurrentFunc(data_ov010_02127460, 0);
         } else {
-            v2.x += mUnk_5c.x;
-            v2.y += mUnk_5c.y;
-            v3->func_v36(this, &v2, mUnk_4de, mUnk_4e4->mUnk_04);
+            carryPos.x += mUnk_5c.x;
+            carryPos.y += mUnk_5c.y;
+            carried->func_v36(this, &carryPos, mTiltAngle, mParams->mUnk_04);
             func_02012314(0x116, &mUnk_5c);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f8854(s32 a) {
+BOOL SegmentChain::func_ov010_020f8854(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4f1 = 0x80;
-        data_ov000_020caccc[mUnk_4e2] = 1;
-        data_ov010_0212ae74[mUnk_4e2][3]++;
+        mTimer = 0x80;
+        data_ov000_020caccc[mCarriedSlot] = 1;
+        data_ov010_0212ae74[mCarriedSlot][3]++;
     } else if (mCurrentFuncStep != -1) {
-        func_ov010_020f7f28();
-        UnkStruct_02039208 v1(mUnk_3f4);
-        u8 v3 = mUnk_4e2;
-        UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) mUnk_410;
-        mUnk_4f1--;
-        if ((data_ov000_020cadb4[v3] == data_ov010_0212ae6c[v3] || mUnk_4f1 == 0) && mUnk_4f1 <= 0x62) {
+        UpdateSegmentsAndOffsets();
+        UnkStruct_02039208 v1(mCarryOffset);
+        u8 v3 = mCarriedSlot;
+        UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) mCarried;
+        mTimer--;
+        if ((data_ov000_020cadb4[v3] == data_ov010_0212ae6c[v3] || mTimer == 0) && mTimer <= 0x62) {
             v1.x += mUnk_5c.x;
             v1.y += mUnk_5c.y;
-            v2->func_v36(this, &v1, mUnk_4de, mUnk_4e4->mUnk_04);
+            v2->func_v36(this, &v1, mTiltAngle, mParams->mUnk_04);
             SetCurrentFunc(data_ov010_02127458, 0);
         } else {
             v1.x += mUnk_5c.x;
             v1.y += mUnk_5c.y;
-            v2->func_v36(this, &v1, mUnk_4de, mUnk_4e4->mUnk_04);
+            v2->func_v36(this, &v1, mTiltAngle, mParams->mUnk_04);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f8644(s32 a) {
+BOOL SegmentChain::func_ov010_020f8644(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4f1 = 8;
+        mTimer = 8;
     } else if (mCurrentFuncStep != -1) {
-        func_ov010_020f7f28();
-        UnkStruct_02039208 v1(mUnk_3f4);
-        UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) mUnk_410;
+        UpdateSegmentsAndOffsets();
+        UnkStruct_02039208 v1(mCarryOffset);
+        UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) mCarried;
         mUnk_414 += 0x1000;
-        mUnk_4f1--;
-        if (mUnk_4f1 == 0) {
-            v2->func_v37(this, mUnk_4e4->mUnk_00, mUnk_4de, mUnk_4e4->mUnk_04, 0, 1, mUnk_4e4->mUnk_06);
-            func_02012290(((u32 *) data_ov010_02122630)[func_02020260(mUnk_4e2)], &mUnk_5c);
+        mTimer--;
+        if (mTimer == 0) {
+            v2->func_v37(this, mParams->mUnk_00, mTiltAngle, mParams->mUnk_04, 0, 1, mParams->mUnk_06);
+            func_02012290(((u32 *) data_ov010_02122630)[func_02020260(mCarriedSlot)], &mUnk_5c);
             {
-                UnkStruct_02039208 v4(mUnk_5c.x + mUnk_404.mUnk_04, mUnk_5c.y + mUnk_404.mUnk_08, mUnk_5c.z + 0x1000);
+                UnkStruct_02039208 v4(mUnk_5c.x + mTipOffset.mUnk_04, mUnk_5c.y + mTipOffset.mUnk_08,
+                                      mUnk_5c.z + 0x1000);
                 s16 v5[3];
-                v5[0] = data_02080304[((u16) mUnk_4e0 >> 4) * 2 + 1];
-                v5[1] = data_02080304[((u16) mUnk_4e0 >> 4) * 2];
+                v5[0] = data_02080304[((u16) mAngle >> 4) * 2 + 1];
+                v5[1] = data_02080304[((u16) mAngle >> 4) * 2];
                 v5[2] = 0;
                 func_02022a7c(0x98, &v4, v5);
                 func_02022a7c(0x99, &v4, v5);
@@ -328,56 +340,56 @@ BOOL UnkStruct_02127324::func_ov010_020f8644(s32 a) {
         } else {
             v1.x += mUnk_5c.x;
             v1.y += mUnk_5c.y;
-            if (mUnk_4de == 0) {
+            if (mTiltAngle == 0) {
                 v1.x -= 0x8000;
             }
-            v2->func_v36(this, &v1, mUnk_4de, mUnk_4e4->mUnk_04);
+            v2->func_v36(this, &v1, mTiltAngle, mParams->mUnk_04);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f85c4(s32 a) {
+BOOL SegmentChain::func_ov010_020f85c4(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4f1 = 8;
+        mTimer = 8;
     } else if (mCurrentFuncStep == -1) {
         mUnk_414 = 0;
     } else {
         mUnk_414 -= 0x1000;
-        mUnk_4f1--;
-        if (mUnk_4f1 == 0) {
-            SetCurrentFunc(data_ov010_02127448, 0);
+        mTimer--;
+        if (mTimer == 0) {
+            SetCurrentFunc(gAdvanceAngleToUprightFunc, 0);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_02127324::func_ov010_020f855c(s32 a) {
+BOOL SegmentChain::AdvanceAngleToUpright(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4dc = 0x4000;
+        mTargetAngle = 0x4000;
     } else if (mCurrentFuncStep != -1) {
-        BOOL v1 = func_ov010_020f8158();
-        if (v1 != 0) {
+        BOOL reached = AdvanceAngleToTarget();
+        if (reached != 0) {
             SetCurrentFunc(data_ov010_02127440, 0);
         }
-        func_ov010_020f7f28();
+        UpdateSegmentsAndOffsets();
     }
     return 1;
 }
 
-void UnkStruct_02127324::func_ov010_020f8530() {
-    s32 v1 = mUnk_08 & 7;
-    if ((u32) v1 < 6) {
-        mUnk_4e4 = data_ov010_02122638 + v1;
+void SegmentChain::SetParamsFromLowBits() {
+    s32 lowBits = mUnk_08 & 7;
+    if ((u32) lowBits < 6) {
+        mParams = gChainParams + lowBits;
     } else {
-        mUnk_4e4 = &data_ov010_02122658;
+        mParams = &gDefaultChainParams;
     }
 }
 
-s32 UnkStruct_0212748c::func_v0() {
-    if (UnkStruct_02127324::func_v0() == 0) {
+s32 CarryingSegmentChain::func_v0() {
+    if (SegmentChain::func_v0() == 0) {
         return 0;
     }
     s32 v1 = ((u8) (data_0208b168[0]->mUnk_02 & 8) != 0) ? 0x1e0 : 0x260;
@@ -388,19 +400,19 @@ s32 UnkStruct_0212748c::func_v0() {
     mUnk_378.mUnk_04 = 0x80;
     mUnk_378.mUnk_08 = 0x60;
     mCurrentFunc = 0;
-    SetCurrentFunc(data_ov010_02127430, 0);
+    SetCurrentFunc(gCarryingSegmentChainInitialFunc, 0);
     return 1;
 }
 
-BOOL UnkStruct_0212748c::func_v20() {
+BOOL CarryingSegmentChain::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
     }
     AdvanceCurrentFunc(0);
-    return UnkStruct_02127324::func_v20();
+    return SegmentChain::func_v20();
 }
 
-UnkStruct_0212748c::~UnkStruct_0212748c() {}
+CarryingSegmentChain::~CarryingSegmentChain() {}
 
 BOOL func_ov010_020f833c(void) {
     func_ov010_020f6488();

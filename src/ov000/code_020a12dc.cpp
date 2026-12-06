@@ -405,7 +405,7 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
     }
     mUnk_160.func_02022c3c();
     func_ov010_020fad9c();
-    func_ov010_020f9900();
+    UpdateShakes();
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         goto end;
     }
@@ -800,7 +800,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     UpdateTransientPool();
     UpdateModelProjectilePool();
     func_ov010_020fad9c();
-    func_ov010_020f9900();
+    UpdateShakes();
     func_ov000_0209b764();
     s32 v1 = (func_020205ec())->func_ov011_0212b1d4();
     s32 a = data_ov000_020c6ddc[v1].mUnk_00;

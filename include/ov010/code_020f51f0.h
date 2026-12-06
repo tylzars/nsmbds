@@ -49,7 +49,7 @@ extern Unk021271f0Fn data_ov010_0212acdc;
 extern Unk020a47a0 data_ov010_02122568;
 extern Unk020a47a0 data_ov010_02122584;
 extern u32 data_ov010_021225a0[6];
-extern u8 data_ov010_021225f8[];
+extern u8 gPartQuadBarTexSourceIndices[];
 extern u8 data_ov010_02122630[];
 
 void func_ov010_020f5830(void);
@@ -60,4 +60,4 @@ UnkStruct_021271f0 *func_ov010_020f5d1c(void);
 void ApplyRotZByAngle(s32 angle);
 void LoadIKaitenAmiNsbtx(void);
 BOOL func_ov010_020f63e0(Unk0212a86c *a);
-BOOL func_ov010_020f6640(Unk0212a86c *a);
+BOOL TryFillPartQuadBarTexParams(Unk0212a86c *texParams);

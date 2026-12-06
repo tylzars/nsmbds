@@ -128,7 +128,7 @@ public:
     /* 519 */ u8 pad_519[3];
 };
 
-void func_ov010_020f982c(s32 a, u8 b);
+void StartShakeOnMatchingSlots(s32 a, u8 b);
 
 extern u16 data_ov034_021454c0;
 

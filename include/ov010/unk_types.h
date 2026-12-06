@@ -33,7 +33,7 @@ extern TransientPool *gTransientPool;
 
 extern UnkStruct_020a4820 gModelProjectileCollider;
 
-extern UnkStruct_02039208 data_ov010_0212acf0;
+extern UnkStruct_02039208 gDrawScale;
 extern UnkStruct_020391e8 data_ov010_0212af9c;
 extern UnkStruct_020391e8 data_ov010_0212afa8;
 extern UnkStruct_02039208 data_ov010_0212afc0;

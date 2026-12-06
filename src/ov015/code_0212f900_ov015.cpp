@@ -868,7 +868,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
                         if (mUnk_6e5 != 0) {
                             mUnk_698 = 5;
                             mUnk_3f4.func_02018fb8(5, 10, 0x40000000, 0x800, 0);
-                            func_ov010_020f982c(6, mUnk_2be);
+                            StartShakeOnMatchingSlots(6, mUnk_2be);
                             mUnk_6da = 5;
                         } else {
                             SetCurrentFunc(data_ov015_02134628, 0);
@@ -971,7 +971,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131bd0() {
     if (mCurrentFuncStep == 0) {
         mUnk_698 = 10;
         mUnk_3f4.func_02018fb8(10, 10, 0x40000000, 0x800, 0);
-        func_ov010_020f982c(3, mUnk_2be);
+        StartShakeOnMatchingSlots(3, mUnk_2be);
         func_02012398(0xbe, &mUnk_5c);
         mUnk_cc.x >>= 10;
         mUnk_cc.y = 0;
@@ -995,7 +995,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131bd0() {
         } else if (mUnk_6ea != 1 && (u16) t == 31) {
             mUnk_6ea = 1;
             func_02012398(0xba, &mUnk_5c);
-            func_ov010_020f982c(6, mUnk_2be);
+            StartShakeOnMatchingSlots(6, mUnk_2be);
             if (mUnk_2bd != 0) {
                 func_020220d8(8, mUnk_5c, &mUnk_5c.y);
                 func_020220d8(9, mUnk_5c, &mUnk_5c.y);
