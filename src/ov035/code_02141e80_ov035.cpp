@@ -387,7 +387,7 @@ void BombMenbo::ReactToProjectile() {
     mUnk_120.func_ov000_020a4658();
     func_ov000_0209d694();
     func_ov000_0209ab90(1, q->x, q->y, mUnk_11e);
-    func_02012398(0x70, &w);
+    StartSoundId(0x70, &w);
     func_02022220(w);
     func_0204d08c();
 }
@@ -416,7 +416,7 @@ void BombMenbo::ReactToPlayerAttack() {
         p->mUnk_7b9 = 8;
     }
     func_ov000_0209ab90(p->mUnk_7b9, q->x, q->y, mUnk_11e);
-    func_02012398(0x70, &w);
+    StartSoundId(0x70, &w);
     func_ov000_0209d694();
     func_02022220(w);
     func_0204d08c();
@@ -435,7 +435,7 @@ void BombMenbo::ReactToPowerThreeContact() {
     mUnk_120.func_ov000_020a4658();
     func_ov000_0209ab90(1, q->x, q->y, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
-    func_02012398(0x178, &w);
+    StartSoundId(0x178, &w);
     func_02022220(w);
     func_0204d08c();
 }
@@ -454,7 +454,7 @@ void BombMenbo::ReactToBlueShellSlide() {
         p->mUnk_7bb = 8;
     }
     func_ov000_0209ab90(p->mUnk_7bb, q->x, q->y, mUnk_11e);
-    func_02012398(0x70, &w);
+    StartSoundId(0x70, &w);
     func_ov000_0209d694();
     func_02022220(w);
     func_0204d08c();

@@ -68,11 +68,11 @@ s32 UnkStruct_020e41d4::TryAllowSceneFinish(s32 a) {
 }
 
 void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
-    void *bg3Chars = func_020087f0(0xea00);
-    void *bg3Screen = func_020087f0(0xea02);
-    void *bg2Screen = func_020087f0(0xea03);
-    void *backgroundOneScreen = func_020087f0(0xea04);
-    void *backgroundPalette = func_020087f0(0xea01);
+    void *bg3Chars = LoadFileToHeapAndStoreCache(0xea00);
+    void *bg3Screen = LoadFileToHeapAndStoreCache(0xea02);
+    void *bg2Screen = LoadFileToHeapAndStoreCache(0xea03);
+    void *backgroundOneScreen = LoadFileToHeapAndStoreCache(0xea04);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xea01);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT &= ~0x40;
@@ -88,20 +88,20 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
     MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
     func_02067258(backgroundOneScreen, (u16 *) ((u8 *) G2_GetBG1ScrPtr() + 0x800));
     GX_LoadBGPltt(backgroundPalette, 96, 416);
-    func_020087c0(bg3Chars);
-    func_020087c0(bg3Screen);
-    func_020087c0(backgroundOneScreen);
-    func_020087c0(bg2Screen);
-    func_020087c0(backgroundPalette);
+    FreeBlockIfNotNull(bg3Chars);
+    FreeBlockIfNotNull(bg3Screen);
+    FreeBlockIfNotNull(backgroundOneScreen);
+    FreeBlockIfNotNull(bg2Screen);
+    FreeBlockIfNotNull(backgroundPalette);
 }
 
 s32 UnkStruct_020e41d4::TryInitOnCreate() {
-    void *objChars = func_020087f0(0xea06);
-    void *objPalette = func_020087f0(0xea05);
+    void *objChars = LoadFileToHeapAndStoreCache(0xea06);
+    void *objPalette = LoadFileToHeapAndStoreCache(0xea05);
     func_02067258(objChars, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(objPalette, 0, 128);
-    func_020087c0(objChars);
-    func_020087c0(objPalette);
+    FreeBlockIfNotNull(objChars);
+    FreeBlockIfNotNull(objPalette);
     LoadMainBg1ToBg3();
     data_0208b594 = 31;
     G3X_SetFog(0, 0, 2, 4096);

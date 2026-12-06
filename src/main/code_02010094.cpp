@@ -192,7 +192,7 @@ BOOL func_020109c8(void) {
 
 void func_0201097c(u32 a, u32 b) {
     data_0203abb0.mUnk_04h = a | (b << 12);
-    func_0200c600(&data_0203abb0, 2, 0xae, 0x10, 0, 0, NULL, 0, NULL, 0);
+    AddSubOamEntriesWithScale(&data_0203abb0, 2, 0xae, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
 void func_02010964(void) {

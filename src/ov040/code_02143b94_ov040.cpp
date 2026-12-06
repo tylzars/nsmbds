@@ -103,7 +103,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954() {
             case 0:
                 if ((data_ov000_020ca8c0 & 0x200000) != 0) {
                     mUnk_3f4.func_02019440(3, 0x40000000, 0x1000, 0);
-                    func_02012398(0x19a, &mUnk_5c);
+                    StartSoundId(0x19a, &mUnk_5c);
                     mUnk_562 = 1;
                 }
                 break;
@@ -114,7 +114,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954() {
                     mUnk_cc.x = 0x2000;
                     mUnk_cc.y = 0;
                     mUnk_562 = 2;
-                    func_02012398(0x199, &mUnk_5c);
+                    StartSoundId(0x199, &mUnk_5c);
                     data_ov000_020ca8c0 |= 0x40000;
                 }
                 break;
@@ -142,7 +142,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954() {
                             mUnk_564 = mUnk_564 - 1;
                             if (mUnk_564 == 0) {
                                 CreateEmitterAt(225, &mUnk_52c);
-                                func_02012398(0x16e, &mUnk_52c);
+                                StartSoundId(0x16e, &mUnk_52c);
                             }
                         }
                     }
@@ -167,14 +167,14 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
             case 0:
                 if (mUnk_568 != 0) {
                     mUnk_3f4.func_02019440(3, 0x40000000, 0x1000, 0);
-                    func_02012398(0x19a, &mUnk_5c);
+                    StartSoundId(0x19a, &mUnk_5c);
                     mUnk_568 = 0;
                     mUnk_562 = 40;
                 }
                 break;
             case 40:
                 if (mUnk_568 != 0) {
-                    func_02012398(0x199, &mUnk_5c);
+                    StartSoundId(0x199, &mUnk_5c);
                     mUnk_3f4.func_02019440(1, 0x40000000, 0x1000, 0);
                     mUnk_9c.mUnk_06 = -0x4000;
                     mUnk_568 = 0;
@@ -219,7 +219,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
             case 2:
                 if (mUnk_568 != 0) {
                     mUnk_3f4.func_02019440(6, 0x40000000, 0x1000, 0);
-                    func_02011e7c(0x6f, 0);
+                    StartSeqUnlessCurrent(0x6f, 0);
                     data_ov000_020ca8c0 |= 0x1000000;
                     mUnk_562 = 3;
                 } else if (mUnk_9c.mUnk_06 != 0) {
@@ -287,7 +287,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
             case 11:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
-                    func_02012398(0x1ad, &mUnk_5c);
+                    StartSoundId(0x1ad, &mUnk_5c);
                     mUnk_564 = 70;
                     mUnk_562 = 20;
                 }
@@ -302,7 +302,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
                     mUnk_564 = 75;
                     mUnk_566 = 5;
                     mUnk_562 = 21;
-                    func_02012398(0x19b, &mUnk_5c);
+                    StartSoundId(0x19b, &mUnk_5c);
                 } else if (mUnk_564 == 30) {
                     data_ov000_020ca8c0 |= 0x8000000;
                 }
@@ -323,12 +323,12 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
             case 22:
                 mUnk_566 = mUnk_566 + 1;
                 if (mUnk_566 == 91) {
-                    func_02012398(0x1ab, &mUnk_5c);
+                    StartSoundId(0x1ab, &mUnk_5c);
                     mUnk_564 = 0;
                     mUnk_562 = 25;
                 } else if (mUnk_566 == 71) {
                     data_ov000_020ca8c0 |= 0x2000000;
-                    func_02012398(0x1a5, &mUnk_5c);
+                    StartSoundId(0x1a5, &mUnk_5c);
                 }
                 break;
             case 25:
@@ -336,7 +336,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
                 if (mUnk_564 == 41) {
                     data_02088f48.mUnk_00.mUnk_5c5 = 0;
                     mUnk_564 = 88;
-                    func_02012398(0x19c, &mUnk_5c);
+                    StartSoundId(0x19c, &mUnk_5c);
                     mUnk_562 = 26;
                 }
                 break;
@@ -381,7 +381,7 @@ BOOL UnkStruct_02146884::func_ov040_02144060() {
                             mUnk_564 = mUnk_564 - 1;
                             if (mUnk_564 == 0) {
                                 CreateEmitterAt(225, &mUnk_52c);
-                                func_02012398(0x16e, &mUnk_52c);
+                                StartSoundId(0x16e, &mUnk_52c);
                             }
                         }
                     }

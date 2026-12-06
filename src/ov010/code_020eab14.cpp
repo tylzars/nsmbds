@@ -24,7 +24,7 @@ void TileFollower::AdvanceDiagonalRise() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 1) {
             if ((lookupPos.mUnk_04 & 0xffff) < 0x8000) {
                 func_ov010_020f00d0();
@@ -58,7 +58,7 @@ void TileFollower::AdvanceDiagonalLower() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 2) {
             if ((lookupPos.mUnk_04 & 0xffff) < 0x8000) {
                 func_ov010_020efa74();
@@ -90,7 +90,7 @@ void TileFollower::func_ov010_020eb8dc() {
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_04 -= 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 4) {
             if ((mPos.mUnk_08 & 0xffff) < 0x8000) {
                 if (tileValue == 6) {
@@ -133,7 +133,7 @@ void TileFollower::func_ov010_020eb7bc() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 4) {
             if ((lookupPos.mUnk_04 & 0xffff) < 0x8000) {
                 func_ov010_020f1168();
@@ -165,7 +165,7 @@ void TileFollower::func_ov010_020eb6bc() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 5) {
             if ((lookupPos.mUnk_04 & 0xffff) < 0x8000) {
                 mPos.mUnk_08 -= 1;
@@ -198,7 +198,7 @@ void TileFollower::func_ov010_020eb1f4() {
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
         lookupPos.mUnk_04 -= 0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 6) {
             if ((mPos.mUnk_08 & 0xffff) < 0x8000) {
                 func_ov010_020f00d0();
@@ -245,7 +245,7 @@ void TileFollower::func_ov010_020eb1f4() {
                 StartLargeOrbitTopLeft();
             } else {
                 lookupPos.mUnk_04 += 0x10000;
-                tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+                tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
                 if (tileValue == 2) {
                     ReverseSpeed();
                     StartDiagonalLower();
@@ -275,7 +275,7 @@ void TileFollower::func_ov010_020eb1f4() {
                     StartLargeOrbitTopRight();
                 } else {
                     lookupPos.mUnk_08 += 0x10000;
-                    tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+                    tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
                     if (tileValue == 1) {
                         lookupPos.mUnk_08 -= 0x10000;
                         mPos.mUnk_08 = lookupPos.mUnk_08;
@@ -358,7 +358,7 @@ void TileFollower::AdvanceShallowRiseBottom() {
         lookupPosPtr->mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 8) {
             if (tileValue == 9) {
                 StartShallowRiseTop();
@@ -408,7 +408,7 @@ void TileFollower::AdvanceShallowRiseTop() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 9) {
             if (tileValue == 8) {
                 StartShallowRiseBottom();
@@ -454,7 +454,7 @@ void TileFollower::AdvanceShallowLowerTop() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 10) {
             if (tileValue == 11) {
                 StartShallowLowerBottom();
@@ -506,7 +506,7 @@ void TileFollower::AdvanceShallowLowerBottom() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 11) {
             if (tileValue == 10) {
                 StartShallowLowerTop();

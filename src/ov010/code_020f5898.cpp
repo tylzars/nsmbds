@@ -378,7 +378,7 @@ BOOL UnkStruct_021271f0::IsOffsetTileValueZero() {
             probePos.y = probePos.y - (mOffsetTileCountY << 16);
         }
     }
-    if (func_ov000_020a6d18(probePos.x, probePos.y) == 0) {
+    if (GetTileValueAtFixedPos(probePos.x, probePos.y) == 0) {
         return 1;
     }
     return 0;
@@ -396,7 +396,7 @@ BOOL UnkStruct_021271f0::AdvanceCreateOnUpwardContact() {
         if (IsOffsetTileValueZero() == 0) {
             mOffsetTileFilled = 1;
         }
-        if (func_ov000_020a6d18(mUnk_5c.x, mUnk_5c.y) == 0) {
+        if (GetTileValueAtFixedPos(mUnk_5c.x, mUnk_5c.y) == 0) {
             if (mTimer == 0 && mPlayerUpwardContact != 0 && mOffsetTileFilled == 0) {
                 func_ov000_0209e7d0(mUnk_5c.x - 0x8000, mUnk_5c.y + 0x8000, 0x20040033, 0, 2, 0, 0, 1);
                 mTimer = 16;

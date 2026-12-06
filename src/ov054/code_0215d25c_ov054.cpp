@@ -152,7 +152,7 @@ void UnkStruct_0215d25c::ReactToProjectile() {
     } else if (mUnk_3de == 1) {
         func_ov000_0209ab90(4, 0, 0x18000, mUnk_11e);
     }
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     mUnk_dc.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
     func_ov054_0215de14();
@@ -391,7 +391,7 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
             UnkStruct_02039208 v5(0x1000, 0x1000, 0x1000);
             AddModelProjectileWithRotation(1, &v4, 0, mUnk_2bd | 0x10, &v5, 0);
             mUnk_5b6 = 3;
-            func_02012398(0x135, &mUnk_5c);
+            StartSoundId(0x135, &mUnk_5c);
         }
         func_ov054_0215db54();
         mUnk_3f4.mUnk_90.func_0201feb8();

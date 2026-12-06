@@ -47,15 +47,15 @@ void func_ov000_020bd6a4(void *a, s32 b) {
 
 void func_ov000_020bd63c(void) {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf04;
-    func_02008784(0x770, G2S_GetBG2CharPtr());
-    func_02008784(0x772, G2S_GetBG2ScrPtr());
-    func_02008784(0x771, (void *) (HW_DB_BG_PLTT + 0x1a0));
+    LoadCompressedFileInto(0x770, G2S_GetBG2CharPtr());
+    LoadCompressedFileInto(0x772, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(0x771, (void *) (HW_DB_BG_PLTT + 0x1a0));
 }
 
 void func_ov000_020bd604(void) {
     u8 *a = (u8 *) HW_DB_OBJ_VRAM;
-    func_02008784(0x773, a + 0x2140);
-    func_02008784(0x774, (void *) (HW_DB_OBJ_PLTT + 0x1c0));
+    LoadCompressedFileInto(0x773, a + 0x2140);
+    LoadCompressedFileInto(0x774, (void *) (HW_DB_OBJ_PLTT + 0x1c0));
 }
 
 void func_ov000_020bd5c4(void) {
@@ -183,7 +183,7 @@ void UnkStruct_020b2408::func_ov000_020bcfc4() {
     b = data_ov000_020cacbc;
     if (b != 0xffff) {
         if (data_ov000_020c9584[b] != 0x7a5) {
-            func_02008784(data_ov000_020c9584[b], p + 0x3000);
+            LoadCompressedFileInto(data_ov000_020c9584[b], p + 0x3000);
         }
         func_ov000_020b84cc(this, b);
     }
@@ -191,7 +191,7 @@ void UnkStruct_020b2408::func_ov000_020bcfc4() {
     b = data_0208b168[0]->mUnk_06;
     if (b != 0xffff) {
         if (data_ov000_020c9454[b] != 0x7a5) {
-            func_02008784(data_ov000_020c9454[b], p + 0x9000);
+            LoadCompressedFileInto(data_ov000_020c9454[b], p + 0x9000);
         }
         func_ov000_020b84cc(this, b);
     }
@@ -201,7 +201,7 @@ void UnkStruct_020b2408::func_ov000_020bcfc4() {
         return;
     }
     if (data_ov000_020c96b4[b] != 0x7a5) {
-        func_02008784(data_ov000_020c96b4[b], p + 0x4000);
+        LoadCompressedFileInto(data_ov000_020c96b4[b], p + 0x4000);
     }
     func_ov000_020b84cc(this, b);
 }
@@ -212,7 +212,7 @@ void func_ov000_020bcf40(void *a, u16 b) {
     for (i = 0; data_ov000_020c9110[i] != 0x4c; i++) {
         if (b == data_ov000_020c9110[i]) {
             data_ov000_020cad4c = (u8 *) func_0204c0c4(data_ov000_020c9108[i] << 1);
-            func_02008784(data_ov000_020c9394[i], data_ov000_020cad4c);
+            LoadCompressedFileInto(data_ov000_020c9394[i], data_ov000_020cad4c);
             return;
         }
     }
@@ -231,7 +231,7 @@ void UnkStruct_020b2408::func_ov000_020bce40(u16 b) {
     for (i = 0; data_ov000_020c9118[i] != 0x4c; i++) {
         if (b == data_ov000_020c9118[i]) {
             data_ov000_020cad3c = (u16 *) func_0204c0c4(data_ov000_020c910c[i] << 1);
-            func_02008784(data_ov000_020c93a0[i], data_ov000_020cad3c);
+            LoadCompressedFileInto(data_ov000_020c93a0[i], data_ov000_020cad3c);
             for (j = 0; j < 4; j++) {
                 mUnk_4f2[j].mUnk_02 = 0;
                 mUnk_4f2[j].mUnk_00 = 0;
@@ -247,7 +247,7 @@ void func_ov000_020bcdbc(void *a, u16 b) {
     for (i = 0; data_ov000_020c9120[i] != 0x4c; i++) {
         if (b == data_ov000_020c9120[i]) {
             data_ov000_020cad04 = (u8 *) func_0204c0c4(data_ov000_020c9104[i] << 1);
-            func_02008784(data_ov000_020c93ac[i], data_ov000_020cad04);
+            LoadCompressedFileInto(data_ov000_020c93ac[i], data_ov000_020cad04);
             return;
         }
     }
@@ -274,7 +274,7 @@ void UnkStruct_020b2408::func_ov000_020bcbe8() {
     e = (Unk020bc67cA *) data_0208b168[2];
     b = e->mUnk_04;
     if (b != 0xffff && data_ov000_020c9a44[b] != 0x7a5) {
-        func_02008784(data_ov000_020c9a44[b], p);
+        LoadCompressedFileInto(data_ov000_020c9a44[b], p);
         func_ov000_020bcf40(this, b);
         func_02007684(p, 0x400);
         GX_BeginLoadBGExtPltt();
@@ -285,7 +285,7 @@ void UnkStruct_020b2408::func_ov000_020bcbe8() {
     e = (Unk020bc67cA *) data_0208b168[3];
     b = e->mUnk_04;
     if (b != 0xffff && data_ov000_020c9b74[b] != 0x7a5) {
-        func_02008784(data_ov000_020c9b74[b], p);
+        LoadCompressedFileInto(data_ov000_020c9b74[b], p);
         func_ov000_020bce40(b);
         func_02007684(p, 0x400);
         GX_BeginLoadBGExtPltt();
@@ -300,7 +300,7 @@ void UnkStruct_020b2408::func_ov000_020bcbe8() {
     if (data_ov000_020c9ca4[b] == 0x7a5) {
         return;
     }
-    func_02008784(data_ov000_020c9ca4[b], p);
+    LoadCompressedFileInto(data_ov000_020c9ca4[b], p);
     func_ov000_020bcdbc(this, b);
     func_02007684(p, 0x400);
     GX_BeginLoadBGExtPltt();
@@ -330,7 +330,7 @@ void UnkStruct_020b2408::func_ov000_020bc884() {
         if (e->mUnk_02 != 0xffff && e->mUnk_0c != 0xffff) {
             h = data_ov000_020c9914[(u8) e->mUnk_02];
             if (h != 0x7a5) {
-                func_02008784(h, v1);
+                LoadCompressedFileInto(h, v1);
                 s = d;
                 for (j = 0; j < 32; j++) {
                     MIi_CpuCopy16(v1 + (j << 6) * 2, s, 0x40);
@@ -351,7 +351,7 @@ void UnkStruct_020b2408::func_ov000_020bc884() {
             if (g->mUnk_0c != 0xffff) {
                 h = data_ov000_020c97e4[(u8) z];
                 if (h != 0x7a5) {
-                    func_02008784(h, v1);
+                    LoadCompressedFileInto(h, v1);
                     MIi_CpuCopy16(v1, v2, 0x2000);
                 }
             }
@@ -753,7 +753,7 @@ s32 UnkStruct_020ba98c::TryInitOnCreate() {
     func_ov000_020af96c();
     if (data_ov000_020cacbc != 0xffff) {
         if (data_ov000_020c9dd4[data_ov000_020cacbc] != 0x7a5) {
-            func_020088fc(data_ov000_020c9dd4[data_ov000_020cacbc], data_ov000_020cad30 + 0x800, 0x1800);
+            ReadFileToBufferWithLimit(data_ov000_020c9dd4[data_ov000_020cacbc], data_ov000_020cad30 + 0x800, 0x1800);
         }
     }
     func_ov000_020bcfc4();

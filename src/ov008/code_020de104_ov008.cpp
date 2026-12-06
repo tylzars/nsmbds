@@ -354,7 +354,7 @@ s32 UnkStruct_020eeaa4::func_ov008_020de770() {
 
 void func_ov008_020de72c(s32 a, s32 b, s32 c) {
     UnkStruct_02039208 v(a, b, 0x76543210);
-    func_02012398(c, &v);
+    StartSoundId(c, &v);
 }
 
 UnkStruct_020e9c00 *func_ov008_020de6a8(void) {

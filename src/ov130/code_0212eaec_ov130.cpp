@@ -67,16 +67,16 @@ s32 UnkStruct_02138d48::TryInitOnCreate() {
             RenderTextToScreenMap(127, 0, 0, 1, 0);
         }
     }
-    func_02008784(0xc80d, G2_GetBG2CharPtr());
-    void *v1 = func_020087f0(0xc809);
+    LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
+    void *v1 = LoadFileToHeapAndStoreCache(0xc809);
     GX_LoadBGPltt(v1, 0, 0x200);
-    func_020087c0(v1);
-    func_02008784(0xd801, G2_GetBG2ScrPtr());
-    func_02008784(0xc807, G2_GetBG3ScrPtr());
-    func_02008784(0xc80e, (void *) HW_OBJ_VRAM);
-    v1 = func_020087f0(0xc80a);
+    FreeBlockIfNotNull(v1);
+    LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+    v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GX_LoadOBJPltt(v1, 0, 0x200);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4710;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xc318;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4110;
@@ -85,20 +85,20 @@ s32 UnkStruct_02138d48::TryInitOnCreate() {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-    func_02008784(0xd817, G2S_GetBG1CharPtr());
-    func_02008784(0xc80d, G2S_GetBG3CharPtr());
-    v1 = func_020087f0(0xc809);
+    LoadCompressedFileInto(0xd817, G2S_GetBG1CharPtr());
+    LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
+    v1 = LoadFileToHeapAndStoreCache(0xc809);
     GXS_LoadBGPltt(v1, 0, 0x200);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     func_ov130_0212efe4();
-    func_02008784(0xd814, G2S_GetBG0ScrPtr());
-    func_02008784(0xd80b, G2S_GetBG1ScrPtr());
-    func_02008784(0xd80e, G2S_GetBG2ScrPtr());
-    func_02008784(0xc807, G2S_GetBG3ScrPtr());
-    func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
-    v1 = func_020087f0(0xc80a);
+    LoadCompressedFileInto(0xd814, G2S_GetBG0ScrPtr());
+    LoadCompressedFileInto(0xd80b, G2S_GetBG1ScrPtr());
+    LoadCompressedFileInto(0xd80e, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v1, 0, 0x200);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     mUnk_1c5 = 0;
     mUnk_1bc = 0;
     mUnk_1c0 = 0;
@@ -397,7 +397,7 @@ u8 func_ov130_0212f084(void) {
 void UnkStruct_02138d48::func_ov130_0212efe4() {
     u16 *v1;
     if (mUnk_1cd != 4) {
-        v1 = (u16 *) func_020087f0(data_ov130_02137c90[mUnk_1cd]);
+        v1 = (u16 *) LoadFileToHeapAndStoreCache(data_ov130_02137c90[mUnk_1cd]);
         s32 v2;
         if (mUnk_1cd == 3) {
             v2 = 8;
@@ -408,20 +408,20 @@ void UnkStruct_02138d48::func_ov130_0212efe4() {
             GXS_LoadBGPltt(v1 + v3 * 32, (v3 + 7) * 32, 32);
         }
     } else {
-        v1 = (u16 *) func_020087f0(0xc809);
+        v1 = (u16 *) LoadFileToHeapAndStoreCache(0xc809);
         GXS_LoadBGPltt(v1 + 192, 96, 96);
     }
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
 }
 
 void UnkStruct_02138d48::func_ov130_0212ef70(s32 a) {
-    u8 *v1 = (u8 *) func_020087f0(data_ov130_02137c90[mUnk_1cd]);
+    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(data_ov130_02137c90[mUnk_1cd]);
     if (a == 0) {
         GXS_LoadBGPltt(v1 + (mUnk_1c6 * 2 + 1) * 32, (mUnk_1c6 + 7) * 32, 32);
     } else {
         GXS_LoadBGPltt(v1 + mUnk_1c6 * 64, (mUnk_1c6 + 7) * 32, 32);
     }
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
 }
 
 void UnkStruct_02138d48::func_ov130_0212ef6c() {}

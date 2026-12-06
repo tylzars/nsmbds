@@ -107,7 +107,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
                 mScale.z = 0x1000;
                 mUnk_754 = 8;
                 func_02020300(mUnk_756, 8000);
-                func_02012398(0x178, &mUnk_550);
+                StartSoundId(0x178, &mUnk_550);
                 SetCurrentFunc(&data_ov012_02132510);
                 mUnk_570.func_ov000_020ab350();
                 mUnk_5dc.func_ov000_020a4658();
@@ -138,7 +138,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
                     mUnk_754 = 9;
                 }
                 if (mUnk_754 == 9) {
-                    func_02012398(0x17b, &mUnk_550);
+                    StartSoundId(0x17b, &mUnk_550);
                     func_02020544(mUnk_756);
                 } else {
                     func_02020300(mUnk_756, data_ov012_02131f0c[n]);
@@ -216,7 +216,7 @@ BOOL UnkStruct_021320d0::func_ov012_02130104() {
         if ((p->mUnk_778 & 0x4000) != 0) {
             mUnk_550.y -= 0x1800;
             mUnk_73c += 0x1800;
-            func_02012314(0x13f, &mUnk_550);
+            StartSoundIdUnlessRunning(0x13f, &mUnk_550);
             if (mUnk_550.y <= mUnk_748) {
                 mUnk_550.y = mUnk_748;
                 SetCurrentFunc(&data_ov012_02132518);
@@ -348,7 +348,7 @@ s32 UnkStruct_021320d0::DrawObject() {
         UnkStruct_02039208 c;
         c.x = mUnk_740 + 0xc000;
         c.y = mUnk_73c;
-        func_0200d578(data_ov054_0216fd50[mUnk_754 - 1], c.x, c.y, 12, 0, 1, 0, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov054_0216fd50[mUnk_754 - 1], c.x, c.y, 12, 0, 1, 0, 0, 0, 0);
     } else {
         a.x = mUnk_550.x;
         a.y = mUnk_550.y;
@@ -365,7 +365,7 @@ s32 UnkStruct_021320d0::DrawObject() {
             UnkStruct_02039208 d(mUnk_5c);
             d.x = d.x - 0x10000;
             d.y = mUnk_73c;
-            func_0200d578(data_ov054_0216fd50[mUnk_754 - 1], d.x, d.y, 12, 0, 1, 0, 0, 0, 0);
+            AddMainOamEntriesScrolled(data_ov054_0216fd50[mUnk_754 - 1], d.x, d.y, 12, 0, 1, 0, 0, 0, 0);
         }
     }
     return 1;

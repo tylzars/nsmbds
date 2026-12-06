@@ -177,7 +177,7 @@ BOOL Dossun::func_ov024_0213de60() {
                 SetCurrentFunc(&data_ov024_0213fab8);
                 mUnk_4f1 = 0x40;
                 mUnk_cc.y = 0;
-                if (func_02012398(0x8a, &mUnk_5c) != 0) {
+                if (StartSoundId(0x8a, &mUnk_5c) != 0) {
                     StartShakeOnMatchingSlots(3, mUnk_2be);
                     CreateEmittersAtPosition();
                 }

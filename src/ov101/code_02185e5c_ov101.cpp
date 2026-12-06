@@ -202,7 +202,7 @@ BOOL UnkStruct_02186a00::func_ov101_0218604c(s32 a) {
             default:
                 if (v1 == 1) {
                     mCurrentFuncStep = v1 + 1;
-                    func_02012398(0x86, &mUnk_5c);
+                    StartSoundId(0x86, &mUnk_5c);
                 }
                 if (func_020433b0(&mUnk_5e8) == 0 || (data_ov000_020ca8c0 & 3) != 0) {
                     mScale.x -= 0x1e0;

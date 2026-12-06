@@ -64,7 +64,7 @@ void UnkStruct_0216d030::func_ov054_02154c4c() {
     func_02006868(mUnk_50c);
     func_ov000_0209ab90(4, 0, 0x18000, 0);
     SetPointValue(mUnk_4f0.x, mUnk_4f0.y, 1);
-    func_02012398(0x123, &mUnk_5c);
+    StartSoundId(0x123, &mUnk_5c);
     if (mUnk_516 != 0) {
         BOOL v2 = 0;
         if (mUnk_504 == 0) {

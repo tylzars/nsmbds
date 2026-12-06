@@ -149,7 +149,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b38c() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
-        func_02012398(0xb3, &mUnk_5c);
+        StartSoundId(0xb3, &mUnk_5c);
         mUnk_59b = 1;
         mUnk_55c.x = mUnk_53c.x;
         mUnk_55c.y = mUnk_53c.y;
@@ -240,7 +240,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b100() {
                 v3->mUnk_cc.x = data_ov082_0217b8b8[mUnk_2bd];
                 v3->mUnk_cc.y = 0;
                 v3->mUnk_cc.z = 0;
-                func_02012398(0xb4, &mUnk_5c);
+                StartSoundId(0xb4, &mUnk_5c);
             }
         }
     }

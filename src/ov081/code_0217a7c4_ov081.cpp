@@ -313,30 +313,30 @@ void Pakkun::ReactToProjectile() {
     mUnk_592 = 1;
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     if (mUnk_0c == 101) {
-        func_02012398(0x7b, &mUnk_5c);
+        StartSoundId(0x7b, &mUnk_5c);
         SetCurrentFunc(func_ov081_0217afcc_inline7(), 0);
         return;
     }
     mUnk_594 = mUnk_594 + 1;
     mUnk_2cc = 0x10;
     if (mUnk_594 < 3) {
-        func_02012398(0x125, &mUnk_5c);
-        func_02012398(0x7a, &mUnk_5c);
+        StartSoundId(0x125, &mUnk_5c);
+        StartSoundId(0x7a, &mUnk_5c);
         return;
     }
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(func_ov081_0217afcc_inline4(), 0);
 }
 
 void Pakkun::func_v48() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(func_ov081_0217afcc_inline3(), 0);
 }
 
 void Pakkun::ReactToEnemyContact() {
     SetCurrentFunc(func_ov081_0217afcc_inline2(), 0);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
 }
 
 void Pakkun::ReactToPlayerAttack() {
@@ -348,7 +348,7 @@ void Pakkun::ReactToPlayerAttack() {
         v1->mUnk_7b9 = 8;
     }
     func_ov000_0209ab90(v1->mUnk_7b9, 0, 0x18000, mUnk_11e);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(func_ov081_0217afcc_inline5(), 0);
 }
 
@@ -360,14 +360,14 @@ void Pakkun::ReactToPowerThreeContact() {
     func_02020608(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
-    func_02012398(0x178, &mUnk_5c);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x178, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(func_ov081_0217afcc_inline(), 0);
 }
 
 void Pakkun::ReactToBlueShellSlide() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(func_ov081_0217afcc_inline6(), 0);
 }
 

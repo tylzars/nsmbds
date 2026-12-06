@@ -263,7 +263,7 @@ void Sanbo::func_ov023_0213d0b8() {
     }
     mUnk_1d0.mUnk_7c = 0;
     mUnk_340 = 3;
-    func_02012398(0x178, &mUnk_5c);
+    StartSoundId(0x178, &mUnk_5c);
     mUnk_5c.z = 0x180000;
 }
 
@@ -442,13 +442,13 @@ void Sanbo::ReactToProjectile() {
         }
     }
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov023_0213c8f8();
 }
 
 void Sanbo::func_v48() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov023_0213c8f8();
 }
 
@@ -462,7 +462,7 @@ void Sanbo::ReactToPlayerAttack() {
         a->mUnk_7b9 = 8;
     }
     func_ov000_0209ab90(a->mUnk_7b9, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov023_0213d1cc();
 }
 
@@ -475,7 +475,7 @@ void Sanbo::ReactToPowerThreeContact() {
 
 void Sanbo::ReactToBlueShellSlide() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov023_0213c8f8();
 }
 

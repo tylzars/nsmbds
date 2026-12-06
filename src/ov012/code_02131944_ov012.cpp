@@ -112,7 +112,7 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
                 if (s == 1) {
                     if (data_ov012_02132548 != 0) {
                         mCurrentFuncStep = s + 1;
-                        func_02012398(0x12b, &mUnk_5c);
+                        StartSoundId(0x12b, &mUnk_5c);
                         mUnk_1d8 = mUnk_1d8 + 0x2000;
                     }
                 } else {

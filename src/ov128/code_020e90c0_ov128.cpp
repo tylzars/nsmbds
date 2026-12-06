@@ -79,20 +79,20 @@ s32 UnkStruct_020e90c0::TryInitOnCreate() {
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x9310;
-    void *fileData = func_020087f0(0xd900);
+    void *fileData = LoadFileToHeapAndStoreCache(0xd900);
     func_02067258(fileData, (u16 *) G2_GetBG2CharPtr());
-    func_020087c0(fileData);
-    fileData = func_020087f0(0xd901);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xd901);
     GX_LoadBGPltt(fileData, 96, 416);
-    func_020087c0(fileData);
-    fileData = func_020087f0(0xd903);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xd903);
     GX_LoadBG3Scr(fileData, 0, 2048);
-    func_020087c0(fileData);
-    fileData = func_020087f0(0xd902);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xd902);
     GX_LoadBG3Scr(fileData, 2048, 2048);
-    func_020087c0(fileData);
-    void *objImageData = func_020087f0(0xd907);
-    void *objPaletteData = func_020087f0(0xd908);
+    FreeBlockIfNotNull(fileData);
+    void *objImageData = LoadFileToHeapAndStoreCache(0xd907);
+    void *objPaletteData = LoadFileToHeapAndStoreCache(0xd908);
     func_02067258(objImageData, (u16 *) 0x06400000);
     GX_LoadOBJPltt(objPaletteData, 0, 256);
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & 0x43 | 0x218;
@@ -107,19 +107,19 @@ s32 UnkStruct_020e90c0::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & 0x43 | 0x408;
-    fileData = func_020087f0(0xd904);
+    fileData = LoadFileToHeapAndStoreCache(0xd904);
     func_02067258(fileData, (u16 *) G2S_GetBG2CharPtr());
-    func_020087c0(fileData);
-    fileData = func_020087f0(0xd905);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xd905);
     GXS_LoadBGPltt(fileData, 96, 416);
-    func_020087c0(fileData);
-    fileData = func_020087f0(0xd906);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xd906);
     GXS_LoadBG2Scr(fileData, 0, 2048);
-    func_020087c0(fileData);
+    FreeBlockIfNotNull(fileData);
     func_02067258(objImageData, (u16 *) 0x06600000);
     GXS_LoadOBJPltt(objPaletteData, 0, 256);
-    func_020087c0(objImageData);
-    func_020087c0(objPaletteData);
+    FreeBlockIfNotNull(objImageData);
+    FreeBlockIfNotNull(objPaletteData);
     SetScreenGap(32);
     ResetRoundState();
     mPatternIndex = 255;
@@ -176,9 +176,9 @@ void UnkStruct_020e90c0::ResetForStartCode(s32 isReset) {
     RemoveButtonsOfKind(47);
     mEntryTimer = 32;
     OpenButton(14, 128, 168, 1, -1, 16);
-    void *fileData = func_020087f0(0xd907);
+    void *fileData = LoadFileToHeapAndStoreCache(0xd907);
     func_02067258(fileData, (u16 *) HW_OBJ_VRAM);
-    func_020087c0(fileData);
+    FreeBlockIfNotNull(fileData);
 }
 
 void UnkStruct_020e90c0::func_v29() {
@@ -1505,10 +1505,10 @@ void UnkStruct_020e90c0::AdvanceStopAndLoadImages(s32 dasherIndex) {
     mDashers[dasherIndex].mVelocityX = 0;
     mDashers[dasherIndex].mVelocityY = 0;
     mDashers[dasherIndex].mIsVisible = 0;
-    void *fileData = func_020087f0(0xd909);
+    void *fileData = LoadFileToHeapAndStoreCache(0xd909);
     func_02067258(fileData, (u16 *) HW_OBJ_VRAM);
     mDashers[dasherIndex].mState = 7;
-    func_020087c0(fileData);
+    FreeBlockIfNotNull(fileData);
 }
 
 void UnkStruct_020e90c0::func_ov128_020e9344() {}

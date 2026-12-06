@@ -245,7 +245,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     u32 v28 = ComputeCreateArgument(0, func_02020260(data_02085a7c), data_02085a5c);
     func_ov000_020a0b64(0x12, v28, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
-        func_02011d60(0x166);
+        TrySetTempoRatio(0x166);
     }
     u8 v29 = data_02088bdc.mUnk_70.mUnk_00[data_02088bdc.mUnk_20][(u8) data_02088bdc.mUnk_28];
     data_ov000_020ca8ac = 0;

@@ -7,7 +7,7 @@ void TileFollower::func_ov010_020ef6d8() {
     lookupPos.mUnk_08 = mPos.mUnk_08;
     lookupPos.mUnk_08 += 0x10000;
     lookupPos.mUnk_08 &= -0x10000;
-    s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+    s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
     if (tileValue == 2) {
         StartDiagonalLower();
     } else if (tileValue == 5) {
@@ -48,7 +48,7 @@ void TileFollower::func_ov010_020ef6d8() {
             mPos.mUnk_04 = savedX;
             ReverseSpeed();
             lookupPos.mUnk_08 -= 0x10000;
-            tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+            tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
             if (tileValue == 1) {
                 lookupPos.mUnk_08 -= 0x10000;
                 mPos.mUnk_08 = lookupPos.mUnk_08;

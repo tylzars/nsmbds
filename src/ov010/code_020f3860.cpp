@@ -294,7 +294,7 @@ BOOL TileFollower::TryReverseOnBlock() {
         probePos.mUnk_08 += offset->mUnk_08;
         probePos.mUnk_08 += 0x10000;
         probePos.mUnk_08 &= -0x10000;
-        if (func_ov000_020a6d18(probePos.mUnk_04, probePos.mUnk_08) == 0x22) {
+        if (GetTileValueAtFixedPos(probePos.mUnk_04, probePos.mUnk_08) == 0x22) {
             if (mNoReverseOnBlock == 0) {
                 ReverseSpeed();
             }

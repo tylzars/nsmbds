@@ -29,7 +29,7 @@ void func_ov052_02152c7c(void) {
     func_ov000_020a2eec();
     func_0200dee0((u8 *) data_0208b168[13], 0);
     func_02009d30(data_02085e30, 0x80);
-    func_02011d60(0x100);
+    TrySetTempoRatio(0x100);
 }
 
 void func_ov052_02152bf0(void) {
@@ -38,7 +38,7 @@ void func_ov052_02152bf0(void) {
     func_020090f8(7);
     Unk02022cb4 *a = func_020232e8();
     if (a != 0) {
-        func_020087c0(a);
+        FreeBlockIfNotNull(a);
     }
     func_020090f8(9);
     func_ov053_0215cc70();
@@ -47,7 +47,7 @@ void func_ov052_02152bf0(void) {
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV042_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV020_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV053_ID);
-    func_02008970();
+    SetFileLoadLevelToStreamed();
 }
 
 UnkStruct_0201325c *func_ov052_02152bc8(void) {
@@ -71,7 +71,7 @@ s32 UnkStruct_0215b5d0::TryInitOnCreate() {
     GXS_LoadBGPltt(data_ov052_0215c880, 0, 2);
     data_02085e0c = 1;
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0xc00a078e, 0);
-    func_02008784(0xc009078d, (void *) 0x6400000);
+    LoadCompressedFileInto(0xc009078d, (void *) 0x6400000);
     LoadMainObjPalette(0xc015075e, 0, 1);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetGraphicsMode(0);

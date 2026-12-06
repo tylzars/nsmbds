@@ -212,7 +212,7 @@ s32 UnkStruct_020e8c44::AdvanceOnExecute() {
         f = 0;
     }
     if (f != 0) {
-        func_02012314(0xec, 0);
+        StartSoundIdUnlessRunning(0xec, 0);
     }
     data_ov008_020ee3c4 = d;
     mUnk_fc.mUnk_04 = mUnk_118.x >> 4;
@@ -280,9 +280,9 @@ void UnkStruct_020e8c44::func_ov008_020d1850() {
 void UnkStruct_020e8c44::func_ov008_020d1808() {
     mUnk_148 = mUnk_148 ^ 1;
     if (mUnk_148 != 0) {
-        func_02012398(0x2e, 0);
+        StartSoundId(0x2e, 0);
     } else {
-        func_02012398(0x2f, 0);
+        StartSoundId(0x2f, 0);
     }
     mUnk_164 = 0;
 }

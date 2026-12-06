@@ -121,7 +121,7 @@ BOOL WCannon::func_ov089_0217f4f8() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 1) {
-            func_02012398(0x19d, &mUnk_5c);
+            StartSoundId(0x19d, &mUnk_5c);
         }
         if (mTimer == 0) {
             mUnk_6b8.x = mUnk_6b8.x + 0x1000;
@@ -146,14 +146,14 @@ BOOL WCannon::func_ov089_0217f3c4() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 1) {
-            func_02012398(0x19e, &mUnk_5c);
+            StartSoundId(0x19e, &mUnk_5c);
         }
         if (mTimer == 0) {
             mUnk_6e4 = mUnk_6e4 - 0x100;
             if (mUnk_6e4 <= -0x4000) {
                 mUnk_6e4 = -0x4000;
                 if (mUnk_6ee == 0) {
-                    func_02012398(0x19f, &mUnk_5c);
+                    StartSoundId(0x19f, &mUnk_5c);
                     mUnk_6ee = 1;
                 }
             }
@@ -163,7 +163,7 @@ BOOL WCannon::func_ov089_0217f3c4() {
                 mUnk_6e0 = mUnk_6e2;
                 SetCurrentFunc(&data_ov089_0217fe40);
             }
-            func_02012314(0x1a0, &mUnk_5c);
+            StartSoundIdUnlessRunning(0x1a0, &mUnk_5c);
         }
     }
     return TRUE;
@@ -178,7 +178,7 @@ BOOL WCannon::func_ov089_0217f304() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 1) {
-            func_02012398(0x19e, &mUnk_5c);
+            StartSoundId(0x19e, &mUnk_5c);
         }
         if (mTimer == 0) {
             s32 v1 = mUnk_6e4;
@@ -186,7 +186,7 @@ BOOL WCannon::func_ov089_0217f304() {
             mUnk_6e4 = v1 + 0x100;
             if (mUnk_6e4 >= v2) {
                 mUnk_6e4 = v2;
-                func_02012398(0x19f, &mUnk_5c);
+                StartSoundId(0x19f, &mUnk_5c);
                 SetCurrentFunc(&data_ov089_0217fe50);
             }
         }
@@ -214,9 +214,9 @@ BOOL WCannon::func_ov089_0217f14c() {
                 SetCurrentFunc(&data_ov089_0217fe60);
                 func_0201ec30(1);
                 if (func_02020260(mUnk_6f3) == 0) {
-                    func_02012398(0x44, &mUnk_5c);
+                    StartSoundId(0x44, &mUnk_5c);
                 } else {
-                    func_02012398(0x140, &mUnk_5c);
+                    StartSoundId(0x140, &mUnk_5c);
                 }
                 UnkStruct_02039208 v2 = func_02045b90(&mUnk_544, &mUnk_534);
                 v2.func_02045908();

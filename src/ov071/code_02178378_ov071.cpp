@@ -150,11 +150,11 @@ void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
         }
         *mKabochanNsbtp.mUnk_14 = 0x1000;
         if (mUnk_4c9 == 0) {
-            func_02012398(0xa4, &mUnk_5c);
+            StartSoundId(0xa4, &mUnk_5c);
             mUnk_3b4 = mUnk_3b4 | 0x2000;
             return;
         }
-        func_02012398(0xa3, &mUnk_5c);
+        StartSoundId(0xa3, &mUnk_5c);
         mUnk_4ca = 0x20;
         mUnk_4cc = 0x1000;
         mUnk_cc.x = mUnk_cc.x << 1;

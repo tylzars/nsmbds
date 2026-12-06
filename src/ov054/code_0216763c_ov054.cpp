@@ -115,7 +115,7 @@ BOOL UnkStruct_021706ac::AdvanceNormalState() {
 }
 
 s32 UnkStruct_021706ac::DrawObject() {
-    func_0200d578(data_ov054_0216f70c, mUnk_5c.x + mUnk_474, mUnk_5c.y + 0x10000, 0x10, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216f70c, mUnk_5c.x + mUnk_474, mUnk_5c.y + 0x10000, 0x10, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 

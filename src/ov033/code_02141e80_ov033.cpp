@@ -717,7 +717,7 @@ void UnkStruct_021446e4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         }
     } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline18())) {
         v1->TryJumpWithSpeed(v2, 0, 1, 1, 0);
-        func_02012398(mUnk_34c, &mUnk_5c);
+        StartSoundId(mUnk_34c, &mUnk_5c);
     } else {
         if (func_ov000_0209a80c(a, 0x480, 1, 1) != 0) {
             mUnk_3bc = 0x18;
@@ -834,7 +834,7 @@ void UnkStruct_021446e4::ReactToEnemyContact() {
 void UnkStruct_021446e4::ReactToProjectile() {
     mUnk_2bd = mUnk_3ee;
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     mUnk_dc.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
 }
@@ -852,7 +852,7 @@ void UnkStruct_021446e4::ReactToPlayerAttack() {
         v2->mUnk_7b9 = 8;
     }
     func_ov000_0209ab90(v2->mUnk_7b9, v3->x, v3->y, mUnk_11e);
-    func_02012398(0x70, &v1);
+    StartSoundId(0x70, &v1);
     StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 
@@ -881,7 +881,7 @@ void UnkStruct_021446e4::ReactToGroundPoundDive() {
         SetCurrentFunc(func_ov033_02141e80_inline22());
     }
     v1->TryJumpWithSpeed(v2, 0, 1, 1, 0);
-    func_02012398(mUnk_34c, &mUnk_5c);
+    StartSoundId(mUnk_34c, &mUnk_5c);
     mUnk_3bc = 0x30;
     mUnk_3a8 = 0x1000;
     mUnk_404 = 1;

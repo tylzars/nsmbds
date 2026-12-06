@@ -264,7 +264,7 @@ BOOL UnkStruct_02184eec::AdvanceNormalState() {
     v3[1].RefreshPointsFromOwner();
     v3[2].RefreshPointsFromOwner();
     if ((mUnk_6e6 < -256 && mUnk_6e4 < 0) || (mUnk_6e6 > 256 && mUnk_6e4 > 0)) {
-        func_02012314(0x12f, &mUnk_5c);
+        StartSoundIdUnlessRunning(0x12f, &mUnk_5c);
     }
     return TRUE;
 }

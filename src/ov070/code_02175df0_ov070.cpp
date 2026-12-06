@@ -160,7 +160,7 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
                                   mUnk_5c.y + (data_02080304[v2 * 2] << 2), mUnk_5c.z + 0x20000);
             UnkStruct_0201325c *v4 = func_ov000_020a0b64(0x6d, 0, &v3, 0, 0, 0);
             if (v4 != 0) {
-                func_02012398(0x8c, &mUnk_5c);
+                StartSoundId(0x8c, &mUnk_5c);
                 ((KeronpaBody *) v4)->func_ov070_02177108(mUnk_854);
             }
         } else if (mUnk_85a == 0) {
@@ -187,7 +187,7 @@ BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
         CreateEmitterAt(0x17, &mUnk_5c);
         CreateEmitterAt(0x18, &mUnk_5c);
         CreateEmitterAt(0x19, &mUnk_5c);
-        func_02012398(0x69, &mUnk_5c);
+        StartSoundId(0x69, &mUnk_5c);
         mUnk_120.mUnk_14.mUnk_14 = 0;
         mUnk_120.mUnk_14.mUnk_08 = 0x12000;
         mUnk_120.mUnk_14.mUnk_0c = 0x12000;

@@ -123,7 +123,7 @@ s32 UnkStruct_020e5888::TryInitOnCreate() {
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13e, this, 0, 0);
     func_ov000_020a0b64(0x13d, p, 0, 0, 0, 0);
-    func_02011c34(-1);
+    ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
 }
 
@@ -143,7 +143,7 @@ s32 UnkStruct_020e5888::AdvanceOnExecute() {
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) != 0xc) {
         return 1;
     }
-    func_02011e3c(0x1e);
+    StopSeqAndClearRequest(0x1e);
     func_020131fc(2, 0);
     return 1;
 }

@@ -236,7 +236,7 @@ u32 TryLoadIndexedFile(u32 index, void *destination) {
         s32 fileId = data_0203c960[index];
 
         if (fileId != 0x7a5) {
-            func_02008934(fileId, destination);
+            ReadFileToBuffer(fileId, destination);
             return 1;
         }
     }

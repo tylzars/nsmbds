@@ -8,7 +8,7 @@
 #include "code_0204de10.h"
 #include "code_0204e924.h"
 
-u32 data_0203aeb0[451][2] = {
+u32 gSoundSeqArcTable[451][2] = {
     {0, 0},       {0, 1},       {0, 2},       {0, 3},       {0, 4},       {0, 5},       {0, 6},       {0, 7},
     {0, 8},       {0, 9},       {0x0, 0xa},   {0x0, 0xb},   {0x0, 0xc},   {0x0, 0xd},   {0x0, 0xe},   {0x0, 0xf},
     {0x0, 0x10},  {0x0, 0x11},  {1, 0},       {1, 1},       {1, 2},       {1, 3},       {1, 4},       {1, 5},
@@ -71,14 +71,14 @@ void func_02012624(void) {
     data_02088b58 = 0;
 }
 
-void func_020125e8(void) {
+void InitSoundHeapAndCapture(void) {
     func_0204f2e0(func_02044a6c(0xc0000), 0xc0000);
     func_0204f1dc(func_02044a8c(0x1000, 32), 0x1000);
     func_0204f2d4();
     func_02012714();
 }
 
-void func_020125d4(void) {
+void InitSoundArchiveOnMemory(void) {
     func_0204f20c(data_02037450);
 }
 
@@ -91,15 +91,15 @@ void func_020123d8(void) {
         return;
     }
     if (data_02088b8c[data_02085a7c] == 0 && (data_02088b54 & 2) == 0) {
-        if (data_02088b68 == -2 && data_02088b7c != 0 && data_02088b78 != 0) {
+        if (gSoundRequest == -2 && data_02088b7c != 0 && data_02088b78 != 0) {
             if (--data_02088b7c == 0) {
-                data_02088b68 = -3;
+                gSoundRequest = -3;
             }
         }
-        if (data_02088b68 != -2) {
-            if (data_02088b68 != data_02088b80 || data_02088b68 == 18) {
+        if (gSoundRequest != -2) {
+            if (gSoundRequest != data_02088b80 || gSoundRequest == 18) {
                 data_02088b7c = 0;
-                if (data_02088b68 == -1) {
+                if (gSoundRequest == -1) {
                     if (data_02088b80 == data_02088b88) {
                         if (data_02088b88 == 18) {
                             if (data_02088b50 != 0) {
@@ -109,83 +109,83 @@ void func_020123d8(void) {
                             data_02088b50 = 0;
                         }
                         if (data_02088b50 != 0) {
-                            data_02088b68 = data_02088b88;
+                            gSoundRequest = data_02088b88;
                         } else {
-                            func_02011e3c(30);
+                            StopSeqAndClearRequest(30);
                             data_02088b7c = 60;
                         }
                     } else {
-                        data_02088b68 = data_02088b80;
+                        gSoundRequest = data_02088b80;
                     }
-                } else if (data_02088b68 == -3) {
-                    func_02011e7c(data_02088b70, 0);
-                    data_02088b68 = -1;
-                } else if (data_02088b68 == 18) {
+                } else if (gSoundRequest == -3) {
+                    StartSeqUnlessCurrent(data_02088b70, 0);
+                    gSoundRequest = -1;
+                } else if (gSoundRequest == 18) {
                     data_02088b50++;
-                    func_02011e7c(data_02088b68, 1);
+                    StartSeqUnlessCurrent(gSoundRequest, 1);
                 } else {
                     data_02088b50 = 0;
-                    func_02011e7c(data_02088b68, 0);
+                    StartSeqUnlessCurrent(gSoundRequest, 0);
                 }
-                data_02088b80 = data_02088b68;
-                data_02088b68 = -2;
+                data_02088b80 = gSoundRequest;
+                gSoundRequest = -2;
             }
         }
     }
     func_0204e924();
     func_0204db48(data_02088b94);
-    func_02011f5c();
+    RefreshSoundBounds();
 }
 
-BOOL func_02012398(u32 a, UnkStruct_02039208 *b) {
-    return func_02012038(data_0203aeb0[a][0], data_0203aeb0[a][1], b, 127, 0);
+BOOL StartSoundId(u32 soundId, UnkStruct_02039208 *position) {
+    return StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 0);
 }
 
-void func_02012354(u32 a, UnkStruct_02039208 *b, s32 c) {
-    func_02012038(data_0203aeb0[a][0], data_0203aeb0[a][1], b, c, 0);
+void StartSoundIdWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+    StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 0);
 }
 
-void func_02012314(u32 a, UnkStruct_02039208 *b) {
-    func_02012038(data_0203aeb0[a][0], data_0203aeb0[a][1], b, 127, 1);
+void StartSoundIdUnlessRunning(u32 soundId, UnkStruct_02039208 *position) {
+    StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 1);
 }
 
-void func_020122d0(u32 a, UnkStruct_02039208 *b, s32 c) {
-    func_02012038(data_0203aeb0[a][0], data_0203aeb0[a][1], b, c, 1);
+void StartSoundIdUnlessRunningWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+    StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 1);
 }
 
-void func_02012290(u32 a, UnkStruct_02039208 *b) {
-    func_02012038(data_0203aeb0[a][0], data_0203aeb0[a][1], b, 127, 2);
+void StartSoundIdStacked(u32 soundId, UnkStruct_02039208 *position) {
+    StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 2);
 }
 
-void func_0201224c(u32 a, UnkStruct_02039208 *b, s32 c) {
-    func_02012038(data_0203aeb0[a][0], data_0203aeb0[a][1], b, c, 2);
+void StartSoundIdStackedWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+    StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 2);
 }
 
 void func_0201220c(u32 a, UnkStruct_02039208 *b) {
-    func_02012038(data_0203aeb0[a][0], data_0203aeb0[a][1], b, 127, 1);
+    StartSeqArcIfWithinBounds(gSoundSeqArcTable[a][0], gSoundSeqArcTable[a][1], b, 127, 1);
 }
 
-void func_020121e4(u32 a) {
-    func_0204dd74(data_0203aeb0[a][1], data_0203aeb0[a][0]);
+void StopSoundId(u32 soundId) {
+    func_0204dd74(gSoundSeqArcTable[soundId][1], gSoundSeqArcTable[soundId][0]);
 }
 
-BOOL func_02012038(u32 a, u32 b, UnkStruct_02039208 *c, s32 d, s32 e) {
+BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, UnkStruct_02039208 *position, s32 volume, s32 level) {
     s32 f[3];
 
-    if (a == 41) {
+    if (seqArc == 41) {
         return 0;
     }
-    if (c != NULL) {
-        if (c->z == 0x76543210) {
-            f[0] = c->x;
-            f[1] = c->y;
+    if (position != NULL) {
+        if (position->z == 0x76543210) {
+            f[0] = position->x;
+            f[1] = position->y;
         } else {
             s32 g = data_02085aa4;
 
             if (g == -1) {
-                f[0] = (c->x - data_ov000_020cae1c[data_02085a7c]) >> 12;
+                f[0] = (position->x - data_ov000_020cae1c[data_02085a7c]) >> 12;
             } else {
-                s32 h = c->x & g;
+                s32 h = position->x & g;
                 s32 i = data_ov000_020cae1c[data_02085a7c];
 
                 if (i > h) {
@@ -193,43 +193,43 @@ BOOL func_02012038(u32 a, u32 b, UnkStruct_02039208 *c, s32 d, s32 e) {
                 }
                 f[0] = (h - i) >> 12;
             }
-            f[1] = -(c->y + data_ov000_020cad94[data_02085a7c]) >> 12;
+            f[1] = -(position->y + data_ov000_020cad94[data_02085a7c]) >> 12;
         }
-        if (f[0] < data_02088ba4[0]) {
+        if (f[0] < gSoundBounds[0]) {
             return 0;
         }
-        if (f[0] > data_02088ba4[1]) {
+        if (f[0] > gSoundBounds[1]) {
             return 0;
         }
-        if (f[1] < data_02088ba4[2]) {
+        if (f[1] < gSoundBounds[2]) {
             return 0;
         }
-        if (f[1] > data_02088ba4[3]) {
+        if (f[1] > gSoundBounds[3]) {
             return 0;
         }
-        f[2] = d;
-        func_0204e2f8(b, a, f, e);
-    } else if (d != 127) {
-        f[2] = d;
+        f[2] = volume;
+        func_0204e2f8(index, seqArc, f, level);
+    } else if (volume != 127) {
+        f[2] = volume;
         f[0] = 128;
         f[1] = 96;
-        func_0204e2f8(b, a, f, e);
+        func_0204e2f8(index, seqArc, f, level);
     } else {
-        func_0204e2f8(b, a, NULL, e);
+        func_0204e2f8(index, seqArc, NULL, level);
     }
     return 1;
 }
 
-void func_02011f5c(void) {
+void RefreshSoundBounds(void) {
     s64 a = data_ov000_020cadb4[data_02085a7c];
 
-    data_02088ba4[0] = (a * -128 + 0x800) >> 12;
-    data_02088ba4[1] = (a * 0x17f + 0x800) >> 12;
-    data_02088ba4[2] = (a * -63 + 0x800) >> 12;
-    data_02088ba4[3] = (a * 0x11f + 0x800) >> 12;
+    gSoundBounds[0] = (a * -128 + 0x800) >> 12;
+    gSoundBounds[1] = (a * 0x17f + 0x800) >> 12;
+    gSoundBounds[2] = (a * -63 + 0x800) >> 12;
+    gSoundBounds[3] = (a * 0x11f + 0x800) >> 12;
 }
 
-s32 func_02011f04(s32 a) {
+s32 StartSeqRememberingId(s32 a) {
     data_02088b70 = a & 127;
     if (a & 128) {
         return 0;
@@ -237,10 +237,10 @@ s32 func_02011f04(s32 a) {
     if (data_02088b80 != -1) {
         return 0;
     }
-    return func_02011e7c(a, 0);
+    return StartSeqUnlessCurrent(a, 0);
 }
 
-s32 func_02011e7c(s32 a, s32 b) {
+s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force) {
     s32 c;
 
     data_02088b80 = -1;
@@ -248,21 +248,21 @@ s32 func_02011e7c(s32 a, s32 b) {
         return 0;
     }
     c = 0;
-    if (data_02088b64 != a || b != 0) {
-        if (a < 112) {
-            data_02088b64 = a;
-            c = func_0204e5ac(a);
-            func_0204e52c(data_02088b4c);
+    if (gCurrentSeqId != sequenceId || force != 0) {
+        if (sequenceId < 112) {
+            gCurrentSeqId = sequenceId;
+            c = func_0204e5ac(sequenceId);
+            func_0204e52c(gTempoRatio);
         } else {
-            func_02011e3c(0);
+            StopSeqAndClearRequest(0);
         }
     }
     return c;
 }
 
-void func_02011e3c(s32 a) {
-    data_02088b64 = -1;
-    data_02088b68 = -2;
+void StopSeqAndClearRequest(s32 a) {
+    gCurrentSeqId = -1;
+    gSoundRequest = -2;
     data_02088b80 = -1;
     func_0204e420(a);
 }
@@ -273,46 +273,46 @@ static inline BOOL func_02011df4_inline(void) {
 
 void func_02011df4(s32 a) {
     if (func_02011df4_inline()) {
-        func_02011e3c(a);
+        StopSeqAndClearRequest(a);
     }
     data_02088b74 = 1;
 }
 
-BOOL func_02011dd4(void) {
+BOOL IsCurrentSeqSlotEmpty(void) {
     return func_0204e3f8() == 0;
 }
 
-void func_02011dc4(s32 a) {
-    data_02088b68 = a;
+void SetSoundRequest(s32 request) {
+    gSoundRequest = request;
 }
 
 void func_02011d94(s32 a) {
     if (data_02088b80 == a) {
-        data_02088b68 = -1;
+        gSoundRequest = -1;
         data_02088b88 = a;
     }
 }
 
-s32 func_02011d60(u16 a) {
-    if (data_02088b4c == a) {
+s32 TrySetTempoRatio(u16 ratio) {
+    if (gTempoRatio == ratio) {
         return 0;
     }
-    data_02088b4c = a;
-    return func_0204e52c(a);
+    gTempoRatio = ratio;
+    return func_0204e52c(ratio);
 }
 
 void func_02011d40(void) {
-    func_02011e3c(0);
+    StopSeqAndClearRequest(0);
     func_0204dd00(0);
 }
 
-void func_02011d24(s32 a) {
+void ResetHeapAndLoadGroup(s32 groupId) {
     func_0204ef04();
-    func_0204eda8(a);
+    func_0204eda8(groupId);
     func_02012714();
 }
 
-void func_02011ce4(s32 a, s32 b) {
+void ResetHeapAndLoadSeqAndGroup(s32 a, s32 b) {
     func_0204ef04();
     if (a != 112) {
         func_0204f194(a);
@@ -323,7 +323,7 @@ void func_02011ce4(s32 a, s32 b) {
     func_02012714();
 }
 
-void func_02011c84(const u32 *a, const u32 *b) {
+void ResetHeapAndLoadSeqAndGroupLists(const u32 *a, const u32 *b) {
     func_0204ef04();
     if (a != NULL) {
         for (;;) {
@@ -351,7 +351,7 @@ void func_02011c64(void) {
     SetThreePlayersPlayableSeqCount(2);
 }
 
-void func_02011c34(s32 a) {
+void ResetHeapAndLoadSeqAndGroupZero(s32 a) {
     func_0204ef04();
     if (a != -1) {
         func_0204f194(a);
@@ -360,7 +360,7 @@ void func_02011c34(s32 a) {
     func_02012714();
 }
 
-void func_02011bf8(u32 *a) {
+void ResetHeapLoadSeqListAndGroupZero(u32 *a) {
     func_0204ef04();
     if (a != NULL) {
         for (;;) {
@@ -397,7 +397,7 @@ void func_02011b84(void) {
     func_02012624();
 }
 
-void func_02011b64(void) {
+void ResetHeapAndLoadGroupOne(void) {
     func_0204ef04();
     func_0204eda8(1);
     func_02012714();

@@ -96,29 +96,29 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x210;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
-    void *v2 = func_020087f0(0xc80d);
+    void *v2 = LoadFileToHeapAndStoreCache(0xc80d);
     u32 v3 = *(u32 *) v2 >> 8;
     func_02067258(v2, (u16 *) G2_GetBG3CharPtr());
     u32 *v10 = (u32 *) G2S_GetBG3CharPtr();
     MIi_CpuCopyFast((const u32 *) G2_GetBG3CharPtr(), v10, v3);
-    func_020087c0(v2);
-    void *v4 = func_020087f0(0xc809);
+    FreeBlockIfNotNull(v2);
+    void *v4 = LoadFileToHeapAndStoreCache(0xc809);
     GX_LoadBGPltt(v4, 0, 0x200);
     GXS_LoadBGPltt(v4, 0, 0x200);
-    func_020087c0(v4);
-    func_02008784(0xc806, G2_GetBG1ScrPtr());
-    func_02008784(0xc804, G2_GetBG2ScrPtr());
-    void *v5 = func_020087f0(0xc807);
+    FreeBlockIfNotNull(v4);
+    LoadCompressedFileInto(0xc806, G2_GetBG1ScrPtr());
+    LoadCompressedFileInto(0xc804, G2_GetBG2ScrPtr());
+    void *v5 = LoadFileToHeapAndStoreCache(0xc807);
     u32 v6 = *(u32 *) v5 >> 8;
     func_02067258(v5, (u16 *) G2_GetBG3ScrPtr());
     u32 *v11 = (u32 *) G2S_GetBG3ScrPtr();
     MIi_CpuCopyFast((const u32 *) G2_GetBG3ScrPtr(), v11, v6);
-    func_020087c0(v5);
-    func_02008784(0xd500, G2S_GetBG2ScrPtr());
-    func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
-    void *v7 = func_020087f0(0xc80a);
+    FreeBlockIfNotNull(v5);
+    LoadCompressedFileInto(0xd500, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    void *v7 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v7, 0, 0x200);
-    func_020087c0(v7);
+    FreeBlockIfNotNull(v7);
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
@@ -465,7 +465,7 @@ s32 UnkStruct_02138af8::Release() {
             func_020097ec();
         }
     } else if (data_0203d2b0 == 0x14a) {
-        func_ov130_0212b9b0();
+        ClearFourWordTable();
         func_02024f1c();
     }
     func_020090f8(21);

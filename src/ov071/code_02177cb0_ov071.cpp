@@ -80,7 +80,7 @@ s32 UnkStruct_02178264::TryInitOnCreate() {
 
 s32 UnkStruct_02178264::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y, 0);
-    func_0200d578(data_ov054_0216fd78[0], v1.x, v1.y, 0, 0, 3, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216fd78[0], v1.x, v1.y, 0, 0, 3, 0, 0, 0, 0);
     return 1;
 }
 

@@ -153,7 +153,7 @@ void UnkStruct_0209a850::func_ov126_02099770() {
     if (mUnk_408 == 0) {
         return;
     }
-    func_020087c0(mUnk_408);
+    FreeBlockIfNotNull(mUnk_408);
     mUnk_408 = 0;
 }
 
@@ -174,9 +174,9 @@ void UnkStruct_0209a850::func_ov126_020996c8(s32 a) {
         return;
     }
     if (mUnk_408 != 0) {
-        func_020087c0(mUnk_408);
+        FreeBlockIfNotNull(mUnk_408);
     }
-    mUnk_408 = func_020087f0(0xc809);
+    mUnk_408 = LoadFileToHeapAndStoreCache(0xc809);
 }
 
 static inline Unk020995dcA func_ov126_020995dc_inline() {
@@ -257,28 +257,28 @@ void UnkStruct_0209a8c0::func_ov126_02099394() {
     s32 v3;
     void *v1;
     void *v2;
-    v2 = func_020087f0(0xc809);
+    v2 = LoadFileToHeapAndStoreCache(0xc809);
     v1 = v2;
     func_02007684(v1, 0x200);
     GXS_LoadBGPltt(v1, 0, 224);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     switch (data_ov130_021395f8) {
         case 0:
-            v2 = func_020087f0(0xd816);
+            v2 = LoadFileToHeapAndStoreCache(0xd816);
             break;
 
         case 1:
-            v2 = func_020087f0(0xd818);
+            v2 = LoadFileToHeapAndStoreCache(0xd818);
             break;
 
         case 2:
-            v2 = func_020087f0(0xd819);
+            v2 = LoadFileToHeapAndStoreCache(0xd819);
             break;
 
         case 3:
 
         default:
-            v2 = func_020087f0(0xd800);
+            v2 = LoadFileToHeapAndStoreCache(0xd800);
             break;
     }
 
@@ -287,7 +287,7 @@ void UnkStruct_0209a8c0::func_ov126_02099394() {
         GXS_LoadBGPltt((u8 *) v2 + v3 * 64, 224 + v3 * 32, 32);
     }
 
-    func_020087c0(v2);
+    FreeBlockIfNotNull(v2);
 }
 
 void UnkStruct_0209a8c0::func_ov126_02099374() {

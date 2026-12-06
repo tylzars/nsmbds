@@ -583,7 +583,7 @@ void Transient::CopySlotValue() {
 }
 
 void Transient::DrawByKind() {
-    func_0200d578(data_ov054_0216fd50[mKind], mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216fd50[mKind], mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
 }
 
 void Transient::AdvanceUntilTimerOrChange() {
@@ -627,7 +627,8 @@ void Transient::DrawByInitValue() {
     UnkStruct_020391e8 scale;
     scale.mUnk_04 = mScale.x;
     scale.mUnk_08 = mScale.y;
-    func_0200d578(data_ov011_0212ee74[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3, &scale, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212ee74[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3, &scale,
+                              0, 0, 0);
 }
 
 void Transient::AdvanceRiseAndPulse() {
@@ -711,7 +712,7 @@ void Transient::SetupFrameSequence() {
 }
 
 void Transient::DrawSequenceFrame() {
-    func_0200d578(data_ov011_0212f08c[mUnk_a2], mPos.x, mPos.y, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f08c[mUnk_a2], mPos.x, mPos.y, 0, 0, 0, 0, 0, 0, 0);
 }
 
 void Transient::AdvanceFrameSequence() {
@@ -735,7 +736,7 @@ void Transient::AdvanceFrameSequence() {
 void Transient::NopHandler() {}
 
 void Transient::DrawFixedFrame() {
-    func_0200d578(&data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(&data_ov052_0215c4a8, mPos.x, mPos.y, 12, 0, 1, 0, 0, 0, 0);
 }
 
 void Transient::AdvanceRiseThenToCountPosition() {
@@ -788,7 +789,7 @@ void Transient::AdvanceToCountPosition() {
             if (func_020202c0(mSlotIndex) < count) {
                 func_020202d0(mSlotIndex, count);
             }
-            func_02012398(0x17b, &mPos);
+            StartSoundId(0x17b, &mPos);
             RemoveTransientFromPool(mPoolIndex);
             return;
         }
@@ -883,7 +884,7 @@ void Transient::SetupSixFrames() {
 }
 
 void Transient::DrawSixFrames() {
-    func_0200d578(data_ov011_0212ee5c[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212ee5c[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
 }
 
 void Transient::AdvanceFramesThenRemove() {
@@ -911,7 +912,7 @@ void Transient::SetupFiveFrames() {
 }
 
 void Transient::DrawFiveFrames() {
-    func_0200d578(data_ov011_0212ed70[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212ed70[mUnk_a0], mPos.x, mPos.y, 4, 0, 0, 0, 0, 0, 0);
 }
 
 void Transient::SetupFirstParts() {
@@ -970,8 +971,8 @@ void Transient::DrawFirstParts() {
     }
     s32 i = 0;
     for (; i < 4; i++) {
-        func_0200d578(data_ov011_0212ea58[mFirstParts[i].mDrawFrameIndex], mFirstParts[i].mPos.x, mFirstParts[i].mPos.y,
-                      0, drawParam, 1, &scale, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212ea58[mFirstParts[i].mDrawFrameIndex], mFirstParts[i].mPos.x,
+                                  mFirstParts[i].mPos.y, 0, drawParam, 1, &scale, 0, 0, 0);
     }
 }
 
@@ -1082,8 +1083,8 @@ void Transient::DrawThrottledParts() {
     for (i = 0; i < mUnk_90; i++) {
         partPos = part->mPos;
         func_ov000_020a04c0(&partPos, &rotation, 1);
-        func_0200d578(data_ov011_0212f23c[(u8) (variant << 2) + part->mDrawFrameIndex], partPos.x, partPos.y, 0, 0, 1,
-                      0, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212f23c[(u8) (variant << 2) + part->mDrawFrameIndex], partPos.x,
+                                  partPos.y, 0, 0, 1, 0, 0, 0, 0);
         part++;
     }
 }
@@ -1193,8 +1194,8 @@ void Transient::DrawScatteredParts() {
         partPos.y = part->mPos.y;
         partPos.z = part->mPos.z;
         func_ov000_020a04c0(&partPos, &rotation, 1);
-        func_0200d578(data_ov054_0216fa18[variant ^ 1][0][part->mDrawFrameIndex][0], partPos.x, partPos.y,
-                      part->mDrawBits, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov054_0216fa18[variant ^ 1][0][part->mDrawFrameIndex][0], partPos.x, partPos.y,
+                                  part->mDrawBits, 0, 0, 0, 0, 0, 0);
         part++;
     }
 }

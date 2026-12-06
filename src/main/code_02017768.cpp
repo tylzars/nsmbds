@@ -59,12 +59,12 @@ UnkStruct_02017768::UnkStruct_02017768() {
 UnkStruct_02017768::~UnkStruct_02017768() {}
 
 void UnkStruct_02017768::func_020180c0(s32 a) {
-    mUnk_04 = func_020087f0(func_02017190(a));
+    mUnk_04 = LoadFileToHeapAndStoreCache(func_02017190(a));
     func_0201803c();
 }
 
 void UnkStruct_02017768::func_020180a4() {
-    func_020087c0(mUnk_04);
+    FreeBlockIfNotNull(mUnk_04);
     mUnk_04 = 0;
 }
 
@@ -263,34 +263,34 @@ void UnkStruct_02017768::func_020179a0(s32 *a, u32 b, u32 c) {
 
 void UnkStruct_02017768::func_0201795c() {
     func_020177c0();
-    func_0200d87c(&mUnk_10[0], 0x14, 0x30, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mUnk_10[0], 0x14, 0x30, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void UnkStruct_02017768::func_020178c8() {
     Unk0200bed4A *p = &mUnk_10[4];
-    if (!func_0200c600(&mUnk_10[0], mUnk_98 + 0x10, mUnk_9c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0)) {
+    if (!AddSubOamEntriesWithScale(&mUnk_10[0], mUnk_98 + 0x10, mUnk_9c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0)) {
         return;
     }
-    func_0200c600(p, mUnk_a0 + 0x10, mUnk_a4 + 0x6c, 0x10, 0, 0, NULL, 0, NULL, 0);
+    AddSubOamEntriesWithScale(p, mUnk_a0 + 0x10, mUnk_a4 + 0x6c, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
 void UnkStruct_02017768::func_0201784c() {
     Unk0200bed4A *p = &mUnk_10[5];
-    if (!func_0200d87c(&mUnk_10[0], mUnk_98, mUnk_9c, 0, 0, 0, NULL, 0, NULL, 0)) {
+    if (!AddMainOamEntriesWithScale(&mUnk_10[0], mUnk_98, mUnk_9c, 0, 0, 0, NULL, 0, NULL, 0)) {
         return;
     }
-    func_0200d87c(p, mUnk_a0, mUnk_a4, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(p, mUnk_a0, mUnk_a4, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void UnkStruct_02017768::func_0201780c() {
-    func_0200c600(&mUnk_10[0], mUnk_98, mUnk_9c, 0x10, 0, 0, NULL, 0, NULL, 0);
+    AddSubOamEntriesWithScale(&mUnk_10[0], mUnk_98, mUnk_9c, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
 void UnkStruct_02017768::func_020177c0() {
     if (mCycleFrames < 0) {
         return;
     }
-    func_0200d87c(&mUnk_90, 0xd8, 0x83, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mUnk_90, 0xd8, 0x83, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 const Unk020877a0 data_02026684 = {0x0, 0x0, 0x0, 0xffff};

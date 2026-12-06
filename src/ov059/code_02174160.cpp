@@ -58,7 +58,7 @@ BOOL ObjCork::func_ov059_0217441c(s32 a) {
         mUnk_dc.y = 0x8000;
         mUnk_dc.z = 0;
         mUnk_bc = 0;
-        func_02012398(0x1c1, &mUnk_5c);
+        StartSoundId(0x1c1, &mUnk_5c);
     } else if (v1 != -1) {
         if (func_ov000_0209adb0(0) != 0) {
             return TRUE;

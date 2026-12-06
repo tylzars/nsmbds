@@ -312,7 +312,7 @@ BOOL UnkStruct_02185244::func_ov090_02182a90() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_02012398(0x12e, &mUnk_5c);
+        StartSoundId(0x12e, &mUnk_5c);
     } else if (v1 == -1) {
         mUnk_708 = -0x8000;
         mTimer = 16;
@@ -388,7 +388,7 @@ BOOL UnkStruct_02185244::func_ov090_02182840() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_02012398(0x12d, &mUnk_5c);
+        StartSoundId(0x12d, &mUnk_5c);
     } else if (v1 == -1) {
         mUnk_708 = 0;
         mTimer = 16;

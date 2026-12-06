@@ -92,7 +92,7 @@ BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mUnk_120.func_ov000_020a47a0(this, &data_ov010_02122568, 0);
         mEndTimer = 0xb4;
-        func_02012398(0x89, &mUnk_5c);
+        StartSoundId(0x89, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mUnk_120.func_ov000_020a4658();

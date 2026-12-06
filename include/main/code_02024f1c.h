@@ -34,7 +34,7 @@ extern u16 data_0203d31c;
 extern Unk0203d320 data_0203d320;
 
 extern "C" {
-void func_ov130_0212b9b0(void);
+void ClearFourWordTable(void);
 }
 
 void func_02024f1c(void);

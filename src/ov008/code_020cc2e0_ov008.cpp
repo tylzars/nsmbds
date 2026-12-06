@@ -62,7 +62,7 @@ s32 UnkStruct_020e5830::TryInitOnCreate() {
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, -16);
     mUnk_64 = 0;
     mUnk_68 = 0;
-    func_02011c34(-1);
+    ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
 }
 

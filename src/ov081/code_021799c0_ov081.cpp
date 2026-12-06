@@ -110,9 +110,9 @@ BOOL UnkStruct_0217b728::func_ov081_0217a34c(s32 a) {
         s32 v3 = mUnk_3f4.mUnk_90.mUnk_04;
         if (v3 == 0xf000 || v3 == 0x1d000 || v3 == 0x33000 || v3 == 0x4a000) {
             if (mUnk_0c == 99) {
-                func_02012398(0x78, &mUnk_5c);
+                StartSoundId(0x78, &mUnk_5c);
             } else {
-                func_02012398(0x79, &mUnk_5c);
+                StartSoundId(0x79, &mUnk_5c);
             }
         }
     }
@@ -245,31 +245,31 @@ void UnkStruct_0217b728::ReactToProjectile() {
     mUnk_5fb = 1;
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     if (mUnk_0c == 99) {
-        func_02012398(0x7b, &mUnk_5c);
+        StartSoundId(0x7b, &mUnk_5c);
         SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
         return;
     }
     mUnk_5f8 = mUnk_5f8 + 1;
     mUnk_2cc = 0x10;
     if (mUnk_5f8 < 3) {
-        func_02012398(0x125, &mUnk_5c);
-        func_02012398(0x7a, &mUnk_5c);
+        StartSoundId(0x125, &mUnk_5c);
+        StartSoundId(0x7a, &mUnk_5c);
         return;
     }
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 
 void UnkStruct_0217b728::func_v48() {
     func_02020608(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 
 void UnkStruct_0217b728::ReactToEnemyContact() {
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
 }
 
 void UnkStruct_0217b728::ReactToPlayerAttack() {
@@ -281,7 +281,7 @@ void UnkStruct_0217b728::ReactToPlayerAttack() {
         v1->mUnk_7b9 = 8;
     }
     func_ov000_0209ab90(v1->mUnk_7b9, 0, 0x18000, mUnk_11e);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 
@@ -293,14 +293,14 @@ void UnkStruct_0217b728::ReactToPowerThreeContact() {
     func_02020608(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
-    func_02012398(0x178, &mUnk_5c);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x178, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 
 void UnkStruct_0217b728::ReactToBlueShellSlide() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 

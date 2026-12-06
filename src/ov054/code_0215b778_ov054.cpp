@@ -554,7 +554,7 @@ BOOL UnkStruct_0216e058::AdvanceNormalState() {
             }
             func_020200d4((s8) v1, 10);
             AddTransientToPool(0x16, &mUnk_5c, 0, 0, mUnk_11e, v5 | v2);
-            func_02012398(0x177, &mUnk_5c);
+            StartSoundId(0x177, &mUnk_5c);
             mUnk_70c.func_ov000_020ab350();
             mUnk_648 = 1;
             func_ov000_02099884(1);

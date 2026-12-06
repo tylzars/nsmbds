@@ -310,7 +310,7 @@ BOOL UnkStruct_02179194::AdvanceBeingCarriedState() {
         mUnk_2bd = (func_02020608(mUnk_11e))->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             mUnk_120.func_ov000_020a4658();
-            func_02012398(0x70, &mUnk_5c);
+            StartSoundId(0x70, &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return TRUE;
@@ -645,7 +645,7 @@ s32 UnkStruct_02179194::Release() {
 }
 
 s32 UnkStruct_02179194::ReactToHazard() {
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     s32 v1 = mUnk_340;
     if (v1 != 0) {
         if (v1 == 9) {

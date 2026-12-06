@@ -202,7 +202,7 @@ void UnkStruct_021371a0::func_ov130_02136d68() {
     if (v1 == data_02088bdc.mUnk_33c.mUnk_08) {
         return;
     }
-    func_02023f04(v1);
+    SetCaptureOutputFromLevel(v1);
     mUnk_0e0[0].func_ov130_0213640c(v1);
     func_ov130_021232bc(32);
 }

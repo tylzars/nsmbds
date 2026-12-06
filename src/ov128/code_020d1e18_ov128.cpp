@@ -30,14 +30,14 @@ static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkSt
 
 s32 UnkStruct_020d0eac::TryInitOnCreate() {
     LoadMainAndSubBg3();
-    u8 *v1 = (u8 *) func_020087f0(0xd006);
-    void *v2 = func_020087f0(0xd007);
+    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(0xd006);
+    void *v2 = LoadFileToHeapAndStoreCache(0xd007);
     func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v2, 0, 192);
     GX_LoadOBJPltt(v2, 0, 192);
-    func_020087c0(v1);
-    func_020087c0(v2);
+    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(v2);
     mTargetAmount = gInitialTargetAmount;
     mShownAmount = mTargetAmount;
     SetScreenGap(32);

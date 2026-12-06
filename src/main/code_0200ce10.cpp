@@ -159,8 +159,8 @@ Unk02087fe0 data_02087fe0[128];
 Unk02087fe0 data_020877e0[128];
 Unk020883e0 data_020883e0[128];
 
-BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h, Unk0200c600 *i,
-                   u8 j) {
+BOOL AddMainOamEntriesWithScale(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+                                Unk0200c600 *i, u8 j) {
     MtxFx22 m;
     s32 p;
     u16 r;
@@ -197,8 +197,8 @@ BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_0
         return func_0200ce10(a, b, c, d, e, f, m.mElements, -1, j);
     }
 }
-void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h, Unk0200c600 *i,
-                   u8 j) {
+void AddMainOamEntriesScrolled(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+                               Unk0200c600 *i, u8 j) {
     s32 m[4];
     s32 p;
     s32 k;

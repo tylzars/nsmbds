@@ -314,7 +314,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
             if (v4 != 0) {
                 UnkStruct_02039208 v5(mUnk_5c);
                 v5.x = v5.x + (mUnk_4c0 >> 1);
-                func_02012314(9, &v5);
+                StartSoundIdUnlessRunning(9, &v5);
             }
             mUnk_4cc = v4;
             func_ov106_0218a654();

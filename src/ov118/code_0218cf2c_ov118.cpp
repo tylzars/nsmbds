@@ -68,7 +68,7 @@ BOOL SavageLift::func_ov118_0218d9f8(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (func_ov118_0218da5c() != 0) {
-            func_02012398(0x5f, &mUnk_5c);
+            StartSoundId(0x5f, &mUnk_5c);
             AdvanceSequence();
         }
     }
@@ -160,9 +160,9 @@ BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
         func_ov118_0218d140(0x40);
     } else {
         if (mUnk_cc.y > 0x2000) {
-            func_02012314(0xac, &mUnk_5c);
+            StartSoundIdUnlessRunning(0xac, &mUnk_5c);
         } else if (mUnk_cc.y < -0x2000) {
-            func_02012314(0xab, &mUnk_5c);
+            StartSoundIdUnlessRunning(0xab, &mUnk_5c);
         }
         s32 distanceLimit = (argument & 0xff) << 16;
         s32 travelled = mUnk_5c.y - mHomeY;
@@ -198,7 +198,7 @@ BOOL SavageLift::func_ov118_0218d470(s32 argument) {
         }
         mUnk_5c.y = mHomeY + MUL_FIXED12_ROUNDED(sineValue, 0xa000);
         mSineAngle = (mSineAngle + 0x800) & 0xffff;
-        func_02012314(0xaa, &mUnk_5c);
+        StartSoundIdUnlessRunning(0xaa, &mUnk_5c);
         mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_510;
         if (mUnk_9c.mUnk_08 <= -0x2000) {
             mUnk_9c.mUnk_08 = -0x2000;

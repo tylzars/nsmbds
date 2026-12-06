@@ -84,7 +84,7 @@ BOOL BalanceA::func_ov048_02147948(s32 a) {
         s32 v2 = mUnk_502;
         s32 v3 = mUnk_500;
         if ((v2 >= 0 && v3 < 0) || (v2 <= 0 && v3 > 0)) {
-            func_02012398(0x83, &mUnk_5c);
+            StartSoundId(0x83, &mUnk_5c);
         }
         mUnk_502 = mUnk_500;
     }

@@ -142,7 +142,7 @@ BOOL SandTornado::AdvanceNormalState() {
     v1.x = v4;
     v1.y = v2;
     v1.z = v3;
-    func_02012314(0x67, &v1);
+    StartSoundIdUnlessRunning(0x67, &v1);
     return TRUE;
 }
 

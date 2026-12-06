@@ -49,11 +49,11 @@ typedef struct Unk021006fc {
 } Unk021006fc;
 
 void UnkStruct_020ee494::LoadBgAndObjGraphics() {
-    void *bg2CharData = func_020087f0(0xda01);
-    void *bg2ScreenData = func_020087f0(0xda00);
-    void *bgPaletteData = func_020087f0(0xda02);
-    void *objCharData = func_020087f0(0xda05);
-    void *objPaletteData = func_020087f0(0xda04);
+    void *bg2CharData = LoadFileToHeapAndStoreCache(0xda01);
+    void *bg2ScreenData = LoadFileToHeapAndStoreCache(0xda00);
+    void *bgPaletteData = LoadFileToHeapAndStoreCache(0xda02);
+    void *objCharData = LoadFileToHeapAndStoreCache(0xda05);
+    void *objPaletteData = LoadFileToHeapAndStoreCache(0xda04);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
@@ -66,11 +66,11 @@ void UnkStruct_020ee494::LoadBgAndObjGraphics() {
     reg_G2_BG3CNT &= ~0x40;
     func_02067258(objCharData, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(objPaletteData, 0, 96);
-    func_020087c0(bg2CharData);
-    func_020087c0(bg2ScreenData);
-    func_020087c0(bgPaletteData);
-    func_020087c0(objCharData);
-    func_020087c0(objPaletteData);
+    FreeBlockIfNotNull(bg2CharData);
+    FreeBlockIfNotNull(bg2ScreenData);
+    FreeBlockIfNotNull(bgPaletteData);
+    FreeBlockIfNotNull(objCharData);
+    FreeBlockIfNotNull(objPaletteData);
     InitDrawingBg(3);
 }
 

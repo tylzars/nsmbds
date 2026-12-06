@@ -223,7 +223,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
     if (mStep == 3) {
         if (func_ov010_020fc2b4_inline() == 0) {
             data_02088b78 = 1;
-            func_02011f04(func_0201e020(data_02085a7c));
+            StartSeqRememberingId(func_0201e020(data_02085a7c));
             UnkStruct_021284e8 *v1 = func_02020608(data_02085a7c);
             if (func_02020178(data_02085a7c) > 60) {
                 v1->func_ov011_0212b740(2);
@@ -280,7 +280,8 @@ void UnkStruct_02127840::InitSlideIn() {
 }
 
 void UnkStruct_02127840::DrawAtPosition() {
-    func_0200d87c(mOamSourceEntry, mUnk_5c.x >> 12, mUnk_5c.y, 0, mUnk_168, 0, (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, mUnk_5c.x >> 12, mUnk_5c.y, 0, mUnk_168, 0,
+                               (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
     DrawSlotValues();
 }
 
@@ -360,8 +361,8 @@ void UnkStruct_02127840::DrawWithStretch() {
     v1.mUnk_00 = 0;
     v1.mUnk_02 = 16;
     mScale.x = ((0x1000 - mScale.y) >> 2) + 0x1000;
-    func_0200d87c(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mUnk_168, 0,
-                  (UnkStruct_020391e8 *) &mScale, 0, &v1, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mUnk_168, 0,
+                               (UnkStruct_020391e8 *) &mScale, 0, &v1, 0);
     DrawSlotValues();
 }
 
@@ -447,7 +448,7 @@ void UnkStruct_02127840::InitScaleIn() {
 }
 
 void UnkStruct_02127840::DrawAtScreenCenter() {
-    func_0200d87c(&data_ov054_0216f6ec, 0x80, 0x60, 0, 0, 0, (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(&data_ov054_0216f6ec, 0x80, 0x60, 0, 0, 0, (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
 }
 
 void UnkStruct_02127840::AdvanceScaleOrRequestEnd() {
@@ -466,7 +467,7 @@ void UnkStruct_02127840::InitRecordAndY() {
 }
 
 void UnkStruct_02127840::DrawAtCenterX() {
-    func_0200d87c(mOamSourceEntry, 0x80, mUnk_140, 0, 0, 0, (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mUnk_140, 0, 0, 0, (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
     DrawSlotValues();
 }
 
@@ -493,17 +494,17 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
             mScale.y = v3;
             mScale.z = v3;
             mUnk_140 = 0x44;
-            func_02011e7c(8, 0);
+            StartSeqUnlessCurrent(8, 0);
         } else if ((s32) func_020204c0(slot) < (s32) func_020204c0(otherSlot)) {
             mState = 1;
             InitSlideIn();
             mUnk_5c.y = 0x44;
-            func_02011e7c(4, 0);
+            StartSeqUnlessCurrent(4, 0);
         } else {
             mState = 2;
             InitDropIn();
             mUnk_140 = 0x44000;
-            func_02011e7c(8, 0);
+            StartSeqUnlessCurrent(8, 0);
         }
         func_0204e52c(0x100);
         return;
@@ -541,7 +542,7 @@ void UnkStruct_02127840::AdvanceHoldThenSlide() {
         return;
     }
     mState = 1;
-    func_02011e7c(4, 0);
+    StartSeqUnlessCurrent(4, 0);
     func_0204e52c(0x100);
     func_ov052_02159508();
 }
@@ -553,7 +554,7 @@ void UnkStruct_02127840::AdvanceHoldThenDrop() {
     }
     mTimer = 20;
     mState = 2;
-    func_02011e7c(8, 0);
+    StartSeqUnlessCurrent(8, 0);
     func_0204e52c(0x100);
     func_ov052_02159508();
 }
@@ -586,26 +587,26 @@ void UnkStruct_02127840::DrawSlotValues() {
     s32 firstX;
     s32 firstTens = (firstValue / 10) % 10;
     firstX = firstTens != 0 ? 50 : 56;
-    func_0200d87c(data_ov052_0215c4c0[0], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    func_0200d87c(data_ov052_0215c4c0[2], firstX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c4c0[0], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c4c0[2], firstX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
     firstX += 29;
     if (firstTens != 0) {
-        func_0200d87c(data_ov052_0215c54c[firstTens], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(data_ov052_0215c54c[firstTens], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
         firstX += 14;
     }
-    func_0200d87c(data_ov052_0215c54c[firstValue % 10], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    func_0200d87c(&data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c54c[firstValue % 10], firstX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(&data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
     s32 secondX = firstTens != 0 ? 0x90 : 0x98;
-    func_0200d87c(data_ov052_0215c4c0[1], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    func_0200d87c(data_ov052_0215c4c0[2], secondX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c4c0[1], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c4c0[2], secondX + 16, 0x78, 0, 0, 0, 0, 0, 0, 0);
     secondX += 29;
     s32 secondTens = (secondValue / 10) % 10;
     if (secondTens != 0) {
-        func_0200d87c(data_ov052_0215c54c[secondTens], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(data_ov052_0215c54c[secondTens], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
         secondX += 14;
     }
-    func_0200d87c(data_ov052_0215c54c[secondValue % 10], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
-    func_0200d87c(&data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(data_ov052_0215c54c[secondValue % 10], secondX, 0x78, 0, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesWithScale(&data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, 0, 0, 0, 0);
 }
 
 u32 ComputeCreateArgument(u32 state, u32 variantFlag, u32 highFlag) {

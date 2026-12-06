@@ -110,7 +110,7 @@ void MHole::StartSoundOnZeroCrossing() {
             return;
         }
     }
-    func_02012398(0xae, &mUnk_5c);
+    StartSoundId(0xae, &mUnk_5c);
 }
 
 BOOL MHole::AdvanceWaveOnContact(s32 a) {
@@ -151,7 +151,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                         mWaveAngle = 0;
                         mWaveAmplitude = 0x3000;
                         mPitchOffset = 0;
-                        func_02012398(0xad, &mUnk_5c);
+                        StartSoundId(0xad, &mUnk_5c);
                     }
                     mWasKindOneContact = 1;
                     break;

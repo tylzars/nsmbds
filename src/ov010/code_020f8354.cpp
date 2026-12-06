@@ -336,7 +336,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
             carryPos.x += mUnk_5c.x;
             carryPos.y += mUnk_5c.y;
             carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
-            func_02012314(0x116, &mUnk_5c);
+            StartSoundIdUnlessRunning(0x116, &mUnk_5c);
         }
     }
     return 1;
@@ -381,7 +381,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
         if (mTimer == 0) {
             carried->TryLaunchFromCarriedState(this, mParams->mUnk_00, mTiltAngle, mParams->mUnk_04, 0, 1,
                                                mParams->mUnk_06);
-            func_02012290(((u32 *) data_ov010_02122630)[func_02020260(mCarriedSlot)], &mUnk_5c);
+            StartSoundIdStacked(((u32 *) data_ov010_02122630)[func_02020260(mCarriedSlot)], &mUnk_5c);
             {
                 UnkStruct_02039208 tipPos(mUnk_5c.x + mTipOffset.mUnk_04, mUnk_5c.y + mTipOffset.mUnk_08,
                                           mUnk_5c.z + 0x1000);

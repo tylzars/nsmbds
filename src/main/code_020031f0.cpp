@@ -108,7 +108,7 @@ s32 UnkStruct_020031f0::TryInitOnCreate() {
     data_02085a84 = 2;
     mUnk_e4.func_02010bb0(2, func_0200379c, this);
     mUnk_104 = 0;
-    func_02008980();
+    SetFileLoadLevelToTemporaryBuffer();
     return TRUE;
 }
 

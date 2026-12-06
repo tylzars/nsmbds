@@ -42,7 +42,7 @@ s32 Kuruma4::TryCreateModelsOrLocateTex() {
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 BOOL Kuruma4::func_ov096_02186b50(UnkStruct_020391e8 *a) {
-    return (func_ov000_020a6d18(a->mUnk_04, a->mUnk_08) & 0x10000) != 0;
+    return (GetTileValueAtFixedPos(a->mUnk_04, a->mUnk_08) & 0x10000) != 0;
 }
 
 void Kuruma4::func_ov096_02186ab8() {

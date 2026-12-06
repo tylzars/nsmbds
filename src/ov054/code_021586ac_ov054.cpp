@@ -382,8 +382,8 @@ s32 UnkStruct_0216d9f4::DrawObject() {
     if (mUnk_4b8 != 0) {
         v1 = 2;
     }
-    func_0200d578(data_ov011_0212f180[data_ov054_0216c114[v1]], mUnk_5c.x, mUnk_5c.y, 0x20, 0, 0, &mUnk_3f4,
-                  mUnk_9c.mUnk_08, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[data_ov054_0216c114[v1]], mUnk_5c.x, mUnk_5c.y, 0x20, 0, 0, &mUnk_3f4,
+                              mUnk_9c.mUnk_08, 0, 0);
     return 1;
 }
 

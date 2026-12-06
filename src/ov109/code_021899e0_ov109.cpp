@@ -1093,12 +1093,12 @@ void UnkStruct_0218ba40::DrawElements() {
 
 void UnkStruct_020391e8::func_ov109_02189aac() {
     UnkStruct_020030d8 v1(0x1000, 0x1000);
-    func_0200d578(data_ov011_0212f180[14], mUnk_04 + 0x8000, mUnk_08 - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[14], mUnk_04 + 0x8000, mUnk_08 - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
 }
 
 void UnkStruct_02039208::func_ov109_02189a38() {
     UnkStruct_020030d8 v1(0x1000, 0x1000);
-    func_0200d578(data_ov011_0212f180[14], x + 0x8000, y - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[14], x + 0x8000, y - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
 }
 
 void UnkStruct_0218ba40::NotifyEndRequested() {}

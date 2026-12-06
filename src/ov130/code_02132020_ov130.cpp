@@ -93,41 +93,41 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x210;
         reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x4010;
         v4 = data_020887f0;
-        func_02008784(0xc80d, G2_GetBG2CharPtr());
-        v3 = func_020087f0(0xc809);
+        LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
+        v3 = LoadFileToHeapAndStoreCache(0xc809);
         GX_LoadBGPltt(v3, 0, 0x200);
-        func_020087c0(v3);
-        func_02008784(0xd802, G2_GetBG2ScrPtr());
-        func_02008784(0xc807, G2_GetBG3ScrPtr());
-        func_02008784(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
-        func_02008784(0xc80e, (void *) HW_OBJ_VRAM);
-        v3 = func_020087f0(0xc80a);
+        FreeBlockIfNotNull(v3);
+        LoadCompressedFileInto(0xd802, G2_GetBG2ScrPtr());
+        LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
+        LoadCompressedFileInto(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
+        LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+        v3 = LoadFileToHeapAndStoreCache(0xc80a);
         GX_LoadOBJPltt(v3, 0, 0x200);
-        func_020087c0(v3);
+        FreeBlockIfNotNull(v3);
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x410;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x210;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4010;
         if (func_ov130_02137508() == 2) {
-            func_02008784(0xd80a, G2S_GetBG2ScrPtr());
+            LoadCompressedFileInto(0xd80a, G2S_GetBG2ScrPtr());
         } else {
             if (data_ov130_021395f4 != 2) {
-                func_02008784(0xd806, G2S_GetBG2ScrPtr());
+                LoadCompressedFileInto(0xd806, G2S_GetBG2ScrPtr());
             } else {
-                func_02008784(0xd807, G2S_GetBG2ScrPtr());
+                LoadCompressedFileInto(0xd807, G2S_GetBG2ScrPtr());
             }
-            func_02008784(0xc808, (u8 *) G2S_GetBG3ScrPtr() + 0x800);
-            func_02008784(0xd809, G2S_GetBG1ScrPtr());
+            LoadCompressedFileInto(0xc808, (u8 *) G2S_GetBG3ScrPtr() + 0x800);
+            LoadCompressedFileInto(0xd809, G2S_GetBG1ScrPtr());
         }
-        func_02008784(0xc807, G2S_GetBG3ScrPtr());
-        func_02008784(0xc80d, G2S_GetBG3CharPtr());
-        v3 = func_020087f0(0xc809);
+        LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
+        LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
+        v3 = LoadFileToHeapAndStoreCache(0xc809);
         GXS_LoadBGPltt(v3, 0, 0x200);
-        func_020087c0(v3);
-        func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
-        v3 = func_020087f0(0xc80a);
+        FreeBlockIfNotNull(v3);
+        LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+        v3 = LoadFileToHeapAndStoreCache(0xc80a);
         GXS_LoadOBJPltt(v3, 0, 0x200);
-        func_020087c0(v3);
+        FreeBlockIfNotNull(v3);
         func_02023ba8(0, 0);
         func_02023b94(0, 0);
         func_02023b80(0, 0);

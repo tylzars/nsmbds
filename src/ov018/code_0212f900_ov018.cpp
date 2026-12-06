@@ -180,7 +180,7 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
         w.mUnk_08 = 0x2000;
         p->KnockBackOrNudgeLight(&w);
         mUnk_524 = 8;
-        func_02012398(0x151, &mUnk_5c);
+        StartSoundId(0x151, &mUnk_5c);
         CreateEmitterAt(0x56, &v);
         CreateEmitterAt(0x57, &v);
     } else {
@@ -195,12 +195,12 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
         }
         if (r == 1) {
             if (func_ov018_021318d8_inline(p->mPower, 3)) {
-                func_02012398(0x1af, &mUnk_5c);
+                StartSoundId(0x1af, &mUnk_5c);
                 func_ov018_02132164(90);
                 func_020200d4(0, 10);
             } else {
                 if (func_ov018_021318d8_inline(p->mPower, 4)) {
-                    func_02012398(0x6e, &mUnk_5c);
+                    StartSoundId(0x6e, &mUnk_5c);
                     CreateEmitterAt(0xe2, &v);
                 }
                 func_ov018_02132164(30);
@@ -219,7 +219,7 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
                 }
             }
         } else if (r == 2) {
-            func_02012398(0x149, &mUnk_5c);
+            StartSoundId(0x149, &mUnk_5c);
         } else if (func_ov018_021318d8_inline(p->mPower, 3)) {
             if (mUnk_57d == 0) {
                 r = 1;
@@ -255,7 +255,7 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
                 func_02022134(8, u);
                 func_02022134(9, u);
                 func_02022134(10, u);
-                func_02012398(0x151, &mUnk_5c);
+                StartSoundId(0x151, &mUnk_5c);
             }
         } else {
             p->TryTakeDamage(this, 0, 0x4000, 0);
@@ -268,7 +268,7 @@ void Bosspuku::ReactToProjectile() {
         return;
     }
     func_ov018_02132164(10);
-    func_02012398(0x1ae, &mUnk_5c);
+    StartSoundId(0x1ae, &mUnk_5c);
     if (mUnk_53e < 90) {
         return;
     }
@@ -276,7 +276,7 @@ void Bosspuku::ReactToProjectile() {
     mBosspukuNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
     mUnk_57c = mUnk_57b;
     mUnk_57b = 2;
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     SetCurrentFunc(func_ov018_0212f900_inline4(), 0);
 }
 
@@ -293,7 +293,7 @@ void Bosspuku::ReactToBlueShellSlide() {
     v.x = q->x;
     v.y = q->y;
     v.z = q->z;
-    func_02012398(0x1ae, &mUnk_5c);
+    StartSoundId(0x1ae, &mUnk_5c);
     func_ov018_02132164(30);
     p->mUnk_b4 = -p->mUnk_b4;
     p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
@@ -302,7 +302,7 @@ void Bosspuku::ReactToBlueShellSlide() {
         mBosspukuNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
         mUnk_57c = mUnk_57b;
         mUnk_57b = 2;
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
         SetCurrentFunc(func_ov018_0212f900_inline5(), 0);
     }
 }
@@ -318,12 +318,12 @@ void Bosspuku::ReactToGroundPoundDive() {
     v.y = q->y;
     v.z = q->z;
     if (func_ov018_021318d8_inline(p->mPower, 3)) {
-        func_02012398(0x1af, &mUnk_5c);
-        func_02012398(0x14e, &mUnk_5c);
+        StartSoundId(0x1af, &mUnk_5c);
+        StartSoundId(0x14e, &mUnk_5c);
         func_ov018_02132164(90);
         func_020200d4(0, 10);
     } else {
-        func_02012398(0x1b2, &mUnk_5c);
+        StartSoundId(0x1b2, &mUnk_5c);
         func_ov018_02132164(60);
     }
     if (mUnk_53e < 90) {
@@ -489,7 +489,7 @@ BOOL Bosspuku::func_ov018_021311a0(s32 a) {
             CreateEmitterAt(0x113, &x);
             x.y = x.y - 0x8000;
             func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
-            func_02012398(0x173, &mUnk_5c);
+            StartSoundId(0x173, &mUnk_5c);
             func_ov054_021646e0(mUnk_5c.x, 3);
             SetCurrentFunc(func_ov018_0212f900_inline10(), 0);
             return 1;
@@ -540,7 +540,7 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
             mUnk_1d0.mUnk_7c = 0;
         }
         if (v != 0) {
-            func_02012398(0x1b1, &mUnk_5c);
+            StartSoundId(0x1b1, &mUnk_5c);
             StartShakeOnMatchingSlots(4, mUnk_2be);
             UnkStruct_02039208 w(mNodeOffsetPosition);
             w.y = w.y - 0x18000;
@@ -563,7 +563,7 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
                 CreateEmitterAt(0x113, &x);
                 x.y = x.y - 0x8000;
                 func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
-                func_02012398(0x173, &mUnk_5c);
+                StartSoundId(0x173, &mUnk_5c);
                 func_ov054_021646e0(mUnk_5c.x, 3);
                 mUnk_cc.x = data_ov018_021323e4[mUnk_53e / 30][mUnk_2bd];
                 mUnk_cc.y = -0x1800;
@@ -590,7 +590,7 @@ BOOL Bosspuku::func_ov018_02130b64(s32 a) {
         func_02020608(0)->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
-        func_02011e3c(60);
+        StopSeqAndClearRequest(60);
         mUnk_3e6 = 1;
         func_02022134(14, mUnk_5c);
         func_02022134(15, mUnk_5c);
@@ -635,7 +635,7 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
         func_02020608(0)->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
-        func_02011e3c(60);
+        StopSeqAndClearRequest(60);
         mUnk_3e6 = 1;
         mUnk_120.func_ov000_020a4658();
         mUnk_579 = 0;
@@ -726,7 +726,7 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                     CreateEmitterAt(0x113, &x);
                     x.y = x.y - 0x8000;
                     func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
-                    func_02012398(0x173, &mUnk_5c);
+                    StartSoundId(0x173, &mUnk_5c);
                     func_ov054_021646e0(mUnk_5c.x, 3);
                     UnkStruct_02039208 y(mUnk_5c);
                     func_ov000_020a0b64(0x5d, 0, &y, 0, 0, 0);
@@ -790,7 +790,7 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                 }
                 G3X_SetFogTable(mUnk_548);
                 if (mUnk_508 == 0) {
-                    func_02012398(0x1b3, &mUnk_5c);
+                    StartSoundId(0x1b3, &mUnk_5c);
                 }
                 mUnk_508 = func_02022824(mUnk_508, 6, mUnk_5c, 0, 0, 0, func_02021cfc());
                 mUnk_50c = func_02022824(mUnk_50c, 7, mUnk_5c, 0, 0, 0, func_02021cfc());

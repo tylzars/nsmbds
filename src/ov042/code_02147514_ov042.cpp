@@ -311,7 +311,7 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
         mTopPartVelocity.y = gPartVelocityYTable[(func_0200e6f4() & 0x7fff) * 4 >> 15];
         mMiddlePartVelocity.y = gPartVelocityYTable[(func_0200e6f4() & 0x7fff) * 4 >> 15];
         mVelocityXPerCall = gVelocityXPerCallBySide[mIsRightOfPlayer];
-        func_02012398(0x171, &partPos);
+        StartSoundId(0x171, &partPos);
         mIsBrokenApart = 1;
         mEndTimer = 600;
         mBounds.func_ov000_020ab350();

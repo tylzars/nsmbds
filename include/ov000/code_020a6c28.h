@@ -81,7 +81,7 @@ public:
     void func_ov000_020aad48(u16 a, u16 b, s32 c, UnkStruct_02039208 *d);
     u8 func_ov000_020a6ca8();
     u32 func_ov000_020a9c8c();
-    s32 func_ov000_020a9d3c(s32 a, s32 b);
+    s32 TrySetTileBlock(s32 a, s32 b);
     void func_ov000_020a9da4(u32 a);
     u32 func_ov000_020a9f28(u32 a);
     u32 func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d);

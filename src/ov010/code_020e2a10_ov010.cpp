@@ -195,7 +195,7 @@ void Projectile::UpdateVelocityY() {
 }
 
 void Projectile::UpdateTileDrawBits(UnkStruct_02039208 *pos) {
-    if ((func_ov000_020a6d18(pos->x, pos->y) & 0x3000) != 0) {
+    if ((GetTileValueAtFixedPos(pos->x, pos->y) & 0x3000) != 0) {
         mTileDrawBits = 0x10;
     } else {
         mTileDrawBits = 0;
@@ -285,14 +285,14 @@ BOOL Projectile::AdvanceSlotKind() {
                                   &data_ov010_021218a8, &data_ov010_021218b4, placement, 0);
         UpdateTileDrawBits(&mPos);
         if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
-            func_02012398(0x125, &mPos);
+            StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();
             return 1;
         }
         u32 contactBits = ((UnkStruct_020a6c28 *) contact)->mUnk_7c;
         if ((contactBits & 0xff7f) != 0) {
             if ((contactBits & 0xe03f) != 0) {
-                func_02012398(0x125, &mPos);
+                StartSoundId(0x125, &mPos);
                 CreateEmittersAndRemove();
                 return 1;
             }
@@ -302,14 +302,14 @@ BOOL Projectile::AdvanceSlotKind() {
                     BOOL slopeClass = ((UnkStruct_020a6c28 *) contact)->func_ov000_020a805c();
                     u8 slopeSide = ((UnkStruct_020a6c28 *) contact)->func_ov000_020a7fd4();
                     if (((UnkStruct_020a6c28 *) contact)->func_ov000_020a7ecc(mDirection) >= 0x2d16) {
-                        func_02012398(0x125, &mPos);
+                        StartSoundId(0x125, &mPos);
                         CreateEmittersAndRemove();
                         return 1;
                     }
                     SetVelocityFromSlope(slopeClass, slopeSide);
                 }
             } else {
-                func_02012398(0x125, &mPos);
+                StartSoundId(0x125, &mPos);
                 CreateEmittersAndRemove();
                 return 1;
             }
@@ -323,7 +323,7 @@ BOOL Projectile::AdvanceSlotKind() {
                 if (func_ov000_02098dd8(mPos.y, (UnkStruct_020a4820 *) collider, hitObjectForSlot->mUnk_11e) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-                        func_02012398(0x125, &mPos);
+                        StartSoundId(0x125, &mPos);
                     }
                     CreateEmittersAndRemove();
                     return 1;
@@ -344,7 +344,7 @@ BOOL Projectile::AdvanceSlotKind() {
 
 void Projectile::SetupSlotKind() {
     if (func_ov000_020a7684(mPos.x, mPos.y) != 0) {
-        func_02012398(0x125, &mPos);
+        StartSoundId(0x125, &mPos);
         CreateEmittersAndRemove();
         return;
     }
@@ -446,7 +446,7 @@ BOOL Projectile::TryContactForSlot() {
     collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gSlotColliderParams, slotObject->mUnk_120.mUnk_a4, 0);
     if ((u16) (collider->mUnk_a0 & 0x331) != 0) {
         if ((u8) (collider->mUnk_a5 & 1) != 0) {
-            func_02012398(0x125, &mPos);
+            StartSoundId(0x125, &mPos);
         }
         return 1;
     }
@@ -491,7 +491,7 @@ BOOL Projectile::AdvanceDiagonal() {
         }
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
-            func_02012398(0x125, &mPos);
+            StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();
             return 1;
         }
@@ -504,7 +504,7 @@ BOOL Projectile::AdvanceDiagonal() {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-                        func_02012398(0x125, &mPos);
+                        StartSoundId(0x125, &mPos);
                         CreateEmittersAndRemove();
                     } else {
                         hitObject->TryTakeDamage(0, 0, 0x4000, 0);
@@ -562,14 +562,14 @@ BOOL Projectile::AdvanceKindThree() {
             ->func_ov000_020a9090(&mPos, (UnkStruct_02039208 *) &mVelocity, (s8 *) &mKind, &data_ov010_0212189c,
                                   &data_ov010_021218a8, &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
         if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
-            func_02012398(0x125, &mPos);
+            StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();
             return 1;
         }
         u32 contactBits = contact->mUnk_7c;
         if ((contactBits & 0xff7f) != 0) {
             if ((contactBits & 0xe03f) != 0) {
-                func_02012398(0x125, &mPos);
+                StartSoundId(0x125, &mPos);
                 CreateEmittersAndRemove();
                 return 1;
             }
@@ -578,7 +578,7 @@ BOOL Projectile::AdvanceKindThree() {
                     BOOL slopeClass = contact->func_ov000_020a805c();
                     u8 slopeSide = contact->func_ov000_020a7fd4();
                     if (contact->func_ov000_020a7ecc(mDirection) >= 0x2d16) {
-                        func_02012398(0x125, &mPos);
+                        StartSoundId(0x125, &mPos);
                         CreateEmittersAndRemove();
                         return 1;
                     }
@@ -595,7 +595,7 @@ BOOL Projectile::AdvanceKindThree() {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
-                        func_02012398(0x125, &mPos);
+                        StartSoundId(0x125, &mPos);
                     } else {
                         hitObject->TryTakeDamage(0, 0, 0x4000, 0);
                     }

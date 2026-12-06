@@ -172,7 +172,7 @@ void WaterlandUzu::func_ov087_0217ee2c() {
     v1.x = v2;
     v1.y = v3;
     v1.z = v4;
-    func_02012314(0x9c, &v1);
+    StartSoundIdUnlessRunning(0x9c, &v1);
 }
 
 BOOL WaterlandUzu::func_ov087_0217ed44(s32 a) {

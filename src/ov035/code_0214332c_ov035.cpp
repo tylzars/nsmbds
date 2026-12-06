@@ -58,13 +58,13 @@ const Unk0216c014 data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
 Unk0204c9a4W data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov035_02143428();
 }
 
 s32 Bakudan::ReactToHazard() {
     mUnk_2bd = mUnk_3e2;
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov035_02143428();
 }
 
@@ -125,7 +125,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
                 b.y = v;
                 b.z = v2;
                 func_020221fc(b);
-                func_02012398(0x173, &mUnk_5c);
+                StartSoundId(0x173, &mUnk_5c);
                 func_ov054_021646e0(mUnk_5c.x, 1);
                 mUnk_4cd = 1;
             } else if (mUnk_4cd == 1) {
@@ -183,7 +183,7 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    func_02012398(0x96, &mUnk_5c);
+    StartSoundId(0x96, &mUnk_5c);
     mUnk_1d0.func_ov000_020ab010(this, &data_ov035_02143a38, 0, 0, 0);
     mUnk_4c4 = data_ov000_020cae0c[data_02085a7c];
     mUnk_120.func_ov000_020a47a0(this, &data_ov035_02143a48, 0);

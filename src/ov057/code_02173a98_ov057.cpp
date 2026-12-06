@@ -288,7 +288,7 @@ BOOL Wanwan::func_ov057_021749fc(s32 a) {
         s32 v6 = mUnk_894;
         if (mUnk_5c.y < v6) {
             mUnk_5c.y = v6;
-            func_02012398(5, &mUnk_5c);
+            StartSoundId(5, &mUnk_5c);
             if (mUnk_2bd != 0) {
                 if (mUnk_5c.x <= mUnk_874.x) {
                     s32 v7 = func_ov057_02174f5c();
@@ -368,7 +368,7 @@ BOOL Wanwan::func_ov057_021748b4(s32 a) {
         s32 v4 = mUnk_894;
         if (mUnk_5c.y < v4) {
             mUnk_5c.y = v4;
-            func_02012398(5, &mUnk_5c);
+            StartSoundId(5, &mUnk_5c);
             if (v3 != 0) {
                 mUnk_8a5 = mUnk_8a5 - 1;
                 if (mUnk_8a5 != 0) {
@@ -411,8 +411,8 @@ BOOL Wanwan::func_ov057_02174698(s32 a) {
             b = ((s64) v5 * v5 + 0x800 >> 12);
             b += (s32) ((s64) v6 * (s64) v6 + 0x800 >> 12);
             if (b > 0xe10000) {
-                func_02012398(6, &mUnk_5c);
-                func_02012398(5, &mUnk_5c);
+                StartSoundId(6, &mUnk_5c);
+                StartSoundId(5, &mUnk_5c);
                 mUnk_8a2 = 1;
                 mUnk_cc.x = 0;
                 mUnk_cc.y = 0;
@@ -430,7 +430,7 @@ BOOL Wanwan::func_ov057_02174698(s32 a) {
         }
         func_ov057_02175158();
         if (mWanwanNsbmdAndNsbca.mUnk_90.func_0201fd1c(3) != 0 || mWanwanNsbmdAndNsbca.mUnk_90.func_0201fd1c(9) != 0) {
-            func_02012398(4, &mUnk_5c);
+            StartSoundId(4, &mUnk_5c);
         }
         mUnk_8a1 = mUnk_8a1 + 1;
         if (mUnk_8a1 >= 0x80) {
@@ -498,7 +498,7 @@ BOOL Wanwan::func_ov057_0217430c(s32 a) {
         s32 v6 = mUnk_894;
         if (mUnk_5c.y < v6) {
             mUnk_5c.y = v6;
-            func_02012398(5, &mUnk_5c);
+            StartSoundId(5, &mUnk_5c);
             if (mUnk_8a3 != 0) {
                 if (mUnk_2bd != 0) {
                     if (mUnk_5c.x <= mUnk_874.x - 0x8000) {
@@ -575,8 +575,8 @@ BOOL Wanwan::func_ov057_02174224(s32 a) {
             mUnk_5c.y = mUnk_894;
             mUnk_cc.y = 0x4000;
             mUnk_894 = mUnk_894 + 0x20000;
-            func_02012398(6, &mUnk_5c);
-            func_02012398(5, &mUnk_5c);
+            StartSoundId(6, &mUnk_5c);
+            StartSoundId(5, &mUnk_5c);
         }
         func_ov057_02175158();
     }

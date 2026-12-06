@@ -406,7 +406,7 @@ void UnkStruct_020986e0::func_ov088_0217f734() {
     }
     v1.func_ov000_020a0aac_inline(v2);
     func_02022220(v1);
-    func_02012398(0x70, &v1);
+    StartSoundId(0x70, &v1);
     func_ov000_02099884(1);
     func_ov000_0209ab90(1, 0, 0x18000, data_02085a7c);
 }

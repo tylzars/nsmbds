@@ -1194,10 +1194,11 @@ void func_ov008_020e00a0(void) {
                     v3 = 0;
                 }
             }
-            v1 &= func_0200c32c(&data_ov008_020e9c68,
-                                data_ov008_020ef264[j] + (data_ov008_020ef664[j] >> 4) + (data_ov008_020efc64[j] >> 8),
-                                data_ov008_020ef464[j] + (data_ov008_020ef864[j] >> 4) + (data_ov008_020efe64[j] >> 8),
-                                4, v2 + v3, 0, 0);
+            v1 &= AddSubOamEntriesUnscaled(
+                &data_ov008_020e9c68,
+                data_ov008_020ef264[j] + (data_ov008_020ef664[j] >> 4) + (data_ov008_020efc64[j] >> 8),
+                data_ov008_020ef464[j] + (data_ov008_020ef864[j] >> 4) + (data_ov008_020efe64[j] >> 8), 4, v2 + v3, 0,
+                0);
             j++;
             q++;
             r++;
@@ -1529,24 +1530,24 @@ void func_ov008_020df378(void) {
     GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xf00;
-    void *v1 = func_020087f0(0x4a3);
+    void *v1 = LoadFileToHeapAndStoreCache(0x4a3);
     GXS_LoadBG0Char(v1, 0, 0x6000);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     LoadSubBgPalette(0x4a4, 0);
-    v1 = func_020087f0(0x4a5);
+    v1 = LoadFileToHeapAndStoreCache(0x4a5);
     GXS_LoadBG0Scr(v1, 0, 0x800);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xf80;
     reg_G2_BG1OFS = 0;
-    v1 = func_020087f0(0x4a6);
+    v1 = LoadFileToHeapAndStoreCache(0x4a6);
     GX_LoadBG1Char(v1, 0, 0x5000);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     LoadMainBgPalette(0x4a7, 0, 0);
-    v1 = func_020087f0(0x4a8);
+    v1 = LoadFileToHeapAndStoreCache(0x4a8);
     GX_LoadBG1Scr(v1, 0, 0x800);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     u32 v2 = data_02085a88 | 2;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 << 8);
     data_02085a88 = v2;
@@ -1571,7 +1572,7 @@ void func_ov008_020df110(void) {
             break;
         case 1:
             if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
-                func_02011e7c(0x6c, 0);
+                StartSeqUnlessCurrent(0x6c, 0);
                 GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
                 func_ov008_020e023c();
                 func_ov008_020dfcc0(0);
@@ -1599,7 +1600,7 @@ void func_ov008_020df110(void) {
                 data_ov008_020ee898 = 1;
             } else if (data_ov008_020ee898 == 1) {
                 if (data_ov008_020ee8c8 >= data_ov008_020ee8cc - 1) {
-                    func_02011e3c(300);
+                    StopSeqAndClearRequest(300);
                     data_ov008_020ee898 = 2;
                 }
             }

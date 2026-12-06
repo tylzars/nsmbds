@@ -203,7 +203,7 @@ void Togepuku::func_ov058_02172908() {
         CreateEmitterAt(0x10e, &v3);
         CreateEmitterAt(0x10f, &v3);
         CreateEmitterAt(0x113, &v3);
-        func_02012398(0x173, &mUnk_5c);
+        StartSoundId(0x173, &mUnk_5c);
     }
 }
 

@@ -77,7 +77,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     func_ov008_020df378();
     func_ov008_020e29cc();
     func_ov000_020a0b64(0x13a, 0, 0, 0, 0, 0);
-    func_02011c84(data_ov008_020e9b80, data_ov008_020e9b78);
+    ResetHeapAndLoadSeqAndGroupLists(data_ov008_020e9b80, data_ov008_020e9b78);
     data_02085aa4 = -1;
     data_ov000_020cae1c[0] = 0;
     data_ov000_020cad94[0] = 0;

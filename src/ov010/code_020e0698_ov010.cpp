@@ -915,8 +915,8 @@ s32 UnkStruct_02126428::DrawObject() {
     if (mHidden != 0) {
         return 1;
     }
-    func_0200d578(data_ov011_0212f2bc[mDrawIndex + v6], position.x, position.y, v3, 0, 3, &v5, (u16) v2.mUnk_04, &v7,
-                  0);
+    AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + v6], position.x, position.y, v3, 0, 3, &v5,
+                              (u16) v2.mUnk_04, &v7, 0);
     if (data_02085a98 == 1) {
         BOOL shifted = 0;
         if (position.x < 0x10000) {
@@ -927,8 +927,8 @@ s32 UnkStruct_02126428::DrawObject() {
             shifted = 1;
         }
         if (shifted != 0) {
-            func_0200d578(data_ov011_0212f2bc[mDrawIndex + v6], position.x, position.y, v3, 0, 3, &v5, (u16) v2.mUnk_04,
-                          &v7, 2);
+            AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + v6], position.x, position.y, v3, 0, 3, &v5,
+                                      (u16) v2.mUnk_04, &v7, 2);
         }
     }
     return 1;

@@ -61,9 +61,9 @@ BOOL UnkStruct_020d4a54::TryAllowSceneFinish(s32 a) {
 }
 
 void UnkStruct_020d4a54::LoadBg2() {
-    void *v1 = func_020087f0(0xd100);
-    void *v2 = func_020087f0(0xd102);
-    void *v3 = func_020087f0(0xd101);
+    void *v1 = LoadFileToHeapAndStoreCache(0xd100);
+    void *v2 = LoadFileToHeapAndStoreCache(0xd102);
+    void *v3 = LoadFileToHeapAndStoreCache(0xd101);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
@@ -72,18 +72,18 @@ void UnkStruct_020d4a54::LoadBg2() {
     func_02067258(v1, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 16384));
     func_02067258(v2, (u16 *) G2_GetBG2ScrPtr());
     GX_LoadBGPltt(v3, 96, 416);
-    func_020087c0(v1);
-    func_020087c0(v2);
-    func_020087c0(v3);
+    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(v2);
+    FreeBlockIfNotNull(v3);
 }
 
 s32 UnkStruct_020d4a54::TryInitOnCreate() {
-    void *v1 = func_020087f0(0xd105);
-    void *v2 = func_020087f0(0xd103);
+    void *v1 = LoadFileToHeapAndStoreCache(0xd105);
+    void *v2 = LoadFileToHeapAndStoreCache(0xd103);
     func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(v2, 0, 128);
-    func_020087c0(v1);
-    func_020087c0(v2);
+    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(v2);
     LoadBg2();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);

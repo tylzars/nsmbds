@@ -113,7 +113,7 @@ data_02085c30 kind:bss addr:0x02085c30
 data_02085c34 kind:bss addr:0x02085c34
 data_02085c38 kind:bss(size=0xc0) addr:0x02085c38
 data_02085cf8 kind:bss addr:0x02085cf8
-data_02085cfc kind:bss(size=0x1) addr:0x02085cfc
+gFileLoadLevel kind:bss(size=0x1) addr:0x02085cfc
 data_02085d00 kind:bss(size=0x2) addr:0x02085d00
 data_02085d04 kind:bss(size=0x2) addr:0x02085d04
 data_02085d08 kind:bss addr:0x02085d08
@@ -227,14 +227,14 @@ gParticipantMasks kind:bss addr:0x02088a84
 gSendBytes kind:bss addr:0x02088a94
 gSendQueue kind:bss addr:0x02088ab4
 data_02088adc kind:bss(size=0x70) addr:0x02088adc
-data_02088b4c kind:bss(size=0x2) addr:0x02088b4c
+gTempoRatio kind:bss(size=0x2) addr:0x02088b4c
 data_02088b50 kind:bss(size=0x2) addr:0x02088b50
 data_02088b54 kind:bss addr:0x02088b54
 data_02088b58 kind:bss addr:0x02088b58
 data_02088b5c kind:bss addr:0x02088b5c
 data_02088b60 kind:bss addr:0x02088b60
-data_02088b64 kind:bss addr:0x02088b64
-data_02088b68 kind:bss addr:0x02088b68
+gCurrentSeqId kind:bss addr:0x02088b64
+gSoundRequest kind:bss addr:0x02088b68
 data_02088b6c kind:bss addr:0x02088b6c
 data_02088b70 kind:bss addr:0x02088b70
 data_02088b74 kind:bss addr:0x02088b74
@@ -245,7 +245,7 @@ data_02088b84 kind:bss addr:0x02088b84
 data_02088b88 kind:bss addr:0x02088b88
 data_02088b8c kind:bss addr:0x02088b8c
 data_02088b94 kind:bss addr:0x02088b94
-data_02088ba4 kind:bss addr:0x02088ba4
+gSoundBounds kind:bss addr:0x02088ba4
 data_02088bb4 kind:bss addr:0x02088bb4
 data_02088bd4 kind:bss addr:0x02088bd4
 data_02088bd8 kind:bss addr:0x02088bd8

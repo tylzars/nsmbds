@@ -320,7 +320,7 @@ void UnkStruct_0213746c::func_ov019_021363dc() {
         }
         if (mUnk_8ae != 0) {
             if (mUnk_8ae == 0x1c && func_020129b0() != 0) {
-                func_02011f04(7);
+                StartSeqRememberingId(7);
             }
             mUnk_8ae--;
         } else {
@@ -351,7 +351,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
         data_ov000_020ca86c = 1;
         mUnk_d74[0].mAngleX = 0;
         mUnk_8ad = 0;
-        func_02012398(0x1be, &mUnk_5c);
+        StartSoundId(0x1be, &mUnk_5c);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep == -1) {
         mUnk_c4 = 0;
@@ -382,7 +382,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
                 mUnk_cc.x = 0;
                 mUnk_dc.x = 0x400;
                 mUnk_cc.y = 0x3800;
-                func_02012398(0x151, &mUnk_5c);
+                StartSoundId(0x151, &mUnk_5c);
                 e.x = mUnk_5c.x + mUnk_d14[0].x + mUnk_978[0].mUnk_04;
                 e.y = mUnk_5c.y + mUnk_d14[0].y;
                 e.z = 0x200000;
@@ -614,8 +614,8 @@ void UnkStruct_0213746c::func_ov019_021353fc() {
         mUnk_8c2 = 0x50;
         mUnk_cc.x = 0;
         mUnk_8c4 = 0x60;
-        func_020121e4(0x1ba);
-        func_020121e4(0x1be);
+        StopSoundId(0x1ba);
+        StopSoundId(0x1be);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep == -1) {
         mUnk_8bf = 0;
@@ -640,7 +640,7 @@ void UnkStruct_0213746c::func_ov019_021353fc() {
                 mUnk_8c6 = 1;
                 mFogPulseTimer = 6;
                 func_02021f58(0x8000);
-                func_02012398(0x1b3, &mUnk_5c);
+                StartSoundId(0x1b3, &mUnk_5c);
             }
         } else if (mFogState == 1) {
             mFogTableByte += 12;
@@ -712,7 +712,7 @@ void UnkStruct_0213746c::func_ov019_021351f0() {
         p->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
-        func_02011e3c(0x3c);
+        StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
         func_02022134(0, e);
         func_02022134(1, e);
@@ -734,7 +734,7 @@ void UnkStruct_0213746c::func_ov019_021351f0() {
         mUnk_858.y = 0x1800;
         mUnk_858.z = 0;
         StartShakeOnMatchingSlots(9, mUnk_2be);
-        func_02012398(0x1b8, &e);
+        StartSoundId(0x1b8, &e);
         func_020200d4(p->mUnk_11e, 10);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -904,8 +904,8 @@ void UnkStruct_0213746c::func_ov019_021346ac() {
     if (mUnk_cc.x == 0) {
         if (mUnk_8ab != 0) {
             mUnk_8ab = 0;
-            func_020121e4(0x1ba);
-            func_020121e4(0x1be);
+            StopSoundId(0x1ba);
+            StopSoundId(0x1be);
         }
         return;
     }
@@ -920,9 +920,9 @@ void UnkStruct_0213746c::func_ov019_021346ac() {
         mUnk_8ab = 1;
         Unk0213746cFn t = func_ov019_02135920_inline3();
         if (func_ov019_0213454c_inline(&mCurrentFunc, &t)) {
-            func_02012398(0x1ba, &mUnk_5c);
+            StartSoundId(0x1ba, &mUnk_5c);
         }
-        func_02012398(0x1be, &mUnk_5c);
+        StartSoundId(0x1be, &mUnk_5c);
     }
     if ((mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
         return;
@@ -977,7 +977,7 @@ void UnkStruct_0213746c::func_ov019_02134320(s32 a) {
         mUnk_4a4[a].func_02019440(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mUnk_4a4[a].mUnk_90.mUnk_04 = 0;
         mUnk_950[a] ^= 1;
-        func_02012398(0x1bb, &mUnk_5c);
+        StartSoundId(0x1bb, &mUnk_5c);
         mUnk_940[a]++;
     } else if (mUnk_940[a] != -1) {
         mUnk_d74[a].mAngleY += data_ov019_02137190[mUnk_8b2 + a][mUnk_950[a]];
@@ -1073,7 +1073,7 @@ void UnkStruct_0213746c::func_ov019_02133ccc(s32 a) {
                     e.x = mUnk_5c.x + mUnk_d14[a].x + data_ov000_020c4ec4[mUnk_950[a]] * 0xd000;
                     e.y = mUnk_5c.y + mUnk_d14[a].y;
                     e.z = 0;
-                    func_02012398(0x1b9, &e);
+                    StartSoundId(0x1b9, &e);
                 }
             } else {
                 if (mUnk_4a4[a].mUnk_90.func_0201fe34() != 0) {
@@ -1233,7 +1233,7 @@ void UnkStruct_0213746c::func_ov019_02133510(s32 a) {
         }
         if (mUnk_4a4[a].mUnk_90.mUnk_04 == 0x5000) {
             StartShakeOnMatchingSlots(2, mUnk_2be);
-            func_02012398(0x1bc, &mUnk_5c);
+            StartSoundId(0x1bc, &mUnk_5c);
         }
     }
 }
@@ -1480,7 +1480,7 @@ void UnkStruct_0213746c::func_ov019_021327a4() {
             if (p != 0) {
                 p->mIsCarried = 0;
                 func_ov019_021329c0(p);
-                func_02012398(0x1b7, &mUnk_80c);
+                StartSoundId(0x1b7, &mUnk_80c);
             }
             mUnk_7ec = 0;
         }
@@ -2017,7 +2017,7 @@ void UnkStruct_0213746c::ReactToProjectile() {
         e.mUnk_08 = c;
         func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mUnk_11e);
     }
-    func_02012398(0x1ae, &mUnk_5c);
+    StartSoundId(0x1ae, &mUnk_5c);
 }
 
 void UnkStruct_0213746c::ReactToPlayerAttack() {
@@ -2041,7 +2041,7 @@ void UnkStruct_0213746c::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_020391e8 e;
     if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-        func_02012398(0x1b2, &mUnk_5c);
+        StartSoundId(0x1b2, &mUnk_5c);
     }
     p->mUnk_b4 = data_ov019_0213704c[mUnk_3ee ^ 1];
     p->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
@@ -2076,8 +2076,8 @@ void UnkStruct_0213746c::func_ov019_021309b8() {
     UnkStruct_021284e8 *p = func_02020608(0);
     s32 v = mUnk_5c.x - p->mUnk_5c.x;
     mUnk_3f4.func_ov019_02136f18();
-    func_020121e4(0x1ba);
-    func_020121e4(0x1be);
+    StopSoundId(0x1ba);
+    StopSoundId(0x1be);
     mUnk_8be = 1;
     mUnk_8c1 = 1;
     mUnk_2cc = 0;
@@ -2092,9 +2092,9 @@ void UnkStruct_0213746c::func_ov019_021309b8() {
     mUnk_858.z = 0;
     SetCurrentFunc(func_ov019_021351f0_inline());
     func_ov019_0213651c(func_ov019_021321d8_inline());
-    func_02012398(0x1af, &mUnk_5c);
+    StartSoundId(0x1af, &mUnk_5c);
     if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-        func_02012398(0x1b2, &mUnk_5c);
+        StartSoundId(0x1b2, &mUnk_5c);
     }
 }
 
@@ -2114,7 +2114,7 @@ void UnkStruct_0213746c::ReactToEnemyContact() {
         e.mUnk_08 = c;
         func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mUnk_11e);
     }
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
 }
 
 void UnkStruct_0213746c::ReactToBlueShellSlide() {
@@ -2125,7 +2125,7 @@ void UnkStruct_0213746c::ReactToBlueShellSlide() {
     s32 v = mUnk_870;
     func_ov019_02130ff8(0x1000);
     s32 w = mUnk_870 >> 12;
-    func_02012398(0x1ae, &mUnk_5c);
+    StartSoundId(0x1ae, &mUnk_5c);
     if (w > (v >> 12)) {
         s32 c = mUnk_80c.y - mUnk_5c.y + 0x18000;
         s32 d = mUnk_80c.x - mUnk_5c.x;
@@ -2258,7 +2258,7 @@ void func_ov019_02130328(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, &f);
+        StartSoundId(0x151, &f);
     } else {
         if (a->mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -2299,7 +2299,7 @@ void func_ov019_02130150(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, &f);
+        StartSoundId(0x151, &f);
     } else {
         if (a->mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -2340,7 +2340,7 @@ void func_ov019_0212ff78(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, &f);
+        StartSoundId(0x151, &f);
     } else {
         if (a->mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -2379,7 +2379,7 @@ void func_ov019_0212fd4c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
             }
             func_02022134(0x14, f);
             func_02022134(0x15, f);
-            func_02012398(0x151, &f);
+            StartSoundId(0x151, &f);
         } else {
             if (a->mUnk_8ac == 0) {
                 e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -2432,7 +2432,7 @@ void func_ov019_0212fb74(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, &f);
+        StartSoundId(0x151, &f);
     } else {
         if (a->mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -2473,7 +2473,7 @@ void func_ov019_0212f99c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, &f);
+        StartSoundId(0x151, &f);
     } else {
         if (a->mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;

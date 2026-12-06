@@ -82,19 +82,19 @@ void UnkStruct_020b979c::func_v30() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *p = func_020087f0(0xdb01);
+    void *p = LoadFileToHeapAndStoreCache(0xdb01);
     u8 *q = (u8 *) HW_OBJ_VRAM;
     q += 0x4000;
     func_02067258(p, (u16 *) q);
     q = (u8 *) HW_DB_OBJ_VRAM;
     q += 0x4000;
     func_02067258(p, (u16 *) q);
-    func_020087c0(p);
-    p = func_020087f0(0xdb00);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(0xdb00);
     func_02007684(p, 0x100);
     GX_LoadOBJPltt(p, 0x100, 0x100);
     GXS_LoadOBJPltt(p, 0x100, 0x100);
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
     ResetButtonsParticlesAndTileSlots();
     func_02006674(1);
     G3X_SetFog(0, 0, 2, 0x1000);
@@ -142,34 +142,34 @@ s32 UnkStruct_020b979c::func_v27() {
 }
 
 void UnkStruct_020b9698::LoadMainBg3() {
-    void *p = func_020087f0(0xcd00);
+    void *p = LoadFileToHeapAndStoreCache(0xcd00);
     data_0208b594 = data_0208b594 | 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x214;
     func_02067258(p, (u16 *) G2_GetBG3CharPtr());
-    func_020087c0(p);
-    p = func_020087f0(0xcd01);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(0xcd01);
     GX_LoadBGPltt(p, 0x60, 0x1a0);
-    func_020087c0(p);
-    p = func_020087f0(0xcd03);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(0xcd03);
     GX_LoadBG3Scr(p, 0, 0x800);
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
 }
 
 void UnkStruct_020b9698::LoadSubBg3() {
-    void *p = func_020087f0(0xcd00);
+    void *p = LoadFileToHeapAndStoreCache(0xcd00);
     data_0208b590 = data_0208b590 | 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
     func_02067258(p, (u16 *) G2S_GetBG3CharPtr());
-    func_020087c0(p);
-    p = func_020087f0(0xcd01);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(0xcd01);
     GXS_LoadBGPltt(p, 0x60, 0x1a0);
-    func_020087c0(p);
-    p = func_020087f0(0xcd02);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(0xcd02);
     GXS_LoadBG3Scr(p, 0, 0x800);
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -325,19 +325,19 @@ void UnkStruct_020b9698::func_v30() {
     data_0208b594 = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *p = func_020087f0(0xdb01);
+    void *p = LoadFileToHeapAndStoreCache(0xdb01);
     u8 *q = (u8 *) HW_OBJ_VRAM;
     q += 0x4000;
     func_02067258(p, (u16 *) q);
     q = (u8 *) HW_DB_OBJ_VRAM;
     q += 0x4000;
     func_02067258(p, (u16 *) q);
-    func_020087c0(p);
-    p = func_020087f0(0xdb00);
+    FreeBlockIfNotNull(p);
+    p = LoadFileToHeapAndStoreCache(0xdb00);
     func_02007684(p, 0x100);
     GX_LoadOBJPltt(p, 0x100, 0x100);
     GXS_LoadOBJPltt(p, 0x100, 0x100);
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
     data_0208b590 = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);

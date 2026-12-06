@@ -121,9 +121,9 @@ void UnkStruct_020d52d0::func_ov009_020d570c() {
 void UnkStruct_020d52d0::func_ov009_020d5634() {
     u16 v1 = data_ov009_020d98e0[mFrameTableIndex];
     if (v1 == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.mUnk_04 << 4) >> 16) {
-        func_02012398(0x104, &mUnk_5c);
+        StartSoundId(0x104, &mUnk_5c);
         if (mUnk_08 != 0 && mFrameTableIndex == 1) {
-            func_02011e7c(0x6e, 0);
+            StartSeqUnlessCurrent(0x6e, 0);
         }
         mFrameTableIndex = mFrameTableIndex + 1;
     }
@@ -140,7 +140,7 @@ void UnkStruct_020d52d0::func_ov009_020d5634() {
 void UnkStruct_020d52d0::func_ov009_020d55b0() {
     u16 v1 = data_ov009_020d98d4[mFrameTableIndex];
     if (v1 == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.mUnk_04 << 4) >> 16) {
-        func_02012398(0x104, &mUnk_5c);
+        StartSoundId(0x104, &mUnk_5c);
         mFrameTableIndex = mFrameTableIndex + 1;
     }
     if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.func_0201fe34() != 1) {
@@ -180,7 +180,7 @@ void UnkStruct_020d52d0::func_ov009_020d5504() {
 void UnkStruct_020d52d0::func_ov009_020d5480() {
     u32 v1 = ((u32) mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.mUnk_04 << 4) >> 16;
     if (v1 == 3 || v1 == 13) {
-        func_02012398(0x104, &mUnk_5c);
+        StartSoundId(0x104, &mUnk_5c);
     }
     mKind7Id = func_02022890(mKind7Id, 7, mUnk_5c, NULL, NULL, NULL, NULL);
     if (mUnk_5c.x <= 0x120000) {

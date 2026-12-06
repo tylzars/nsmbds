@@ -94,16 +94,16 @@ UnkStruct_020d917c *func_ov129_020dbb30(void) {
 s32 UnkStruct_020d917c::TryInitOnCreate() {
     SetScreenGap(16);
     LoadMainBg3();
-    void *bgCharFile = func_020087f0(0xcd13);
-    void *bgPaletteFile = func_020087f0(0xcd05);
-    void *bgScreenFile = func_020087f0(0xcd12);
+    void *bgCharFile = LoadFileToHeapAndStoreCache(0xcd13);
+    void *bgPaletteFile = LoadFileToHeapAndStoreCache(0xcd05);
+    void *bgScreenFile = LoadFileToHeapAndStoreCache(0xcd12);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x410;
     func_02067258(bgCharFile, (u16 *) G2_GetBG2CharPtr());
     GX_LoadBGPltt(bgPaletteFile, 448, 64);
     GX_LoadBG2Scr(bgScreenFile, 0, 2048);
-    func_020087c0(bgCharFile);
-    func_020087c0(bgPaletteFile);
-    func_020087c0(bgScreenFile);
+    FreeBlockIfNotNull(bgCharFile);
+    FreeBlockIfNotNull(bgPaletteFile);
+    FreeBlockIfNotNull(bgScreenFile);
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
@@ -111,14 +111,14 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
     LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *objCharFile = func_020087f0(0xe101);
-    void *objPaletteFile = func_020087f0(0xe100);
+    void *objCharFile = LoadFileToHeapAndStoreCache(0xe101);
+    void *objPaletteFile = LoadFileToHeapAndStoreCache(0xe100);
     func_02067258(objCharFile, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
     func_02067258(objCharFile, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
-    func_020087c0(objCharFile);
-    func_020087c0(objPaletteFile);
+    FreeBlockIfNotNull(objCharFile);
+    FreeBlockIfNotNull(objPaletteFile);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mUnk_c0.ResetView();
     if (mUnk_12b0.LoadModelsAndStart() == 0) {

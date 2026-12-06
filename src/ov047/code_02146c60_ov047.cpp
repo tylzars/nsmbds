@@ -249,7 +249,7 @@ void Dossy::func_ov047_02147840() {
 void Dossy::func_ov047_02147488() {
     mUnk_688.AdvanceAlongPath(&mUnk_714);
     if ((u16) (mUnk_688.mFlags & 4) == 0) {
-        func_02012314(0xf1, &mUnk_5c);
+        StartSoundIdUnlessRunning(0xf1, &mUnk_5c);
         UnkStruct_02039208 v1(mUnk_5c);
         if (mUnk_718 < mUnk_6e8.y) {
             v1.y = data_ov000_020cae0c[data_02085a7c] + 0x8000;

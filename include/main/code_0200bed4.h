@@ -94,6 +94,6 @@ extern s32 data_020876f8;
 extern const Unk02026314 data_02026314[12];
 
 BOOL func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
-BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
-BOOL func_0200c32c(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j);
-BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
+BOOL AddSubOamEntriesWithMatrix(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
+BOOL AddSubOamEntriesUnscaled(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j);
+BOOL AddSubOamEntriesWithScale(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);

@@ -166,7 +166,7 @@ BOOL UnkStruct_0218a710::AdvanceNormalState() {
             v9.x = mUnk_6b4.mUnk_28[1].mUnk_04;
             v9.y = mUnk_6b4.mUnk_28[1].mUnk_08;
             v9.z = 0;
-            func_02012354(3, &v9, (u8) v8);
+            StartSoundIdWithVolume(3, &v9, (u8) v8);
         }
     }
     return TRUE;

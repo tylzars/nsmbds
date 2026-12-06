@@ -355,8 +355,8 @@ void Kuribo::func_ov014_02132264() {
                 SetCurrentFunc(func_ov014_0212f900_inline6(), 0);
                 mUnk_7b2 = v3->mUnk_11e;
                 func_020200d4((s8) mUnk_7b2, 10);
-                func_02012398(100, &mUnk_5c);
-                func_02012398(0x14e, &mUnk_5c);
+                StartSoundId(100, &mUnk_5c);
+                StartSoundId(0x14e, &mUnk_5c);
                 func_ov000_0209ab90(6, 0, 0x48000, mUnk_11e);
                 func_ov014_021321a4();
             } else {
@@ -397,7 +397,7 @@ void Kuribo::func_ov014_02132264() {
                         mUnk_7a2 = 5;
                         mUnk_79e = 1;
                         mUnk_786 += 0x1e;
-                        func_02012398(0x6e, &mUnk_5c);
+                        StartSoundId(0x6e, &mUnk_5c);
                         func_ov014_021328b8(1);
                     }
                     func_ov014_021329ec(v3, 1);
@@ -417,7 +417,7 @@ void Kuribo::func_ov014_02132264() {
                     mUnk_7b2 = v3->mUnk_11e;
                     mUnk_5b0 = func_ov014_0212f900_inline11();
                     v3->func_ov010_02102aec(1);
-                    func_02012398(0x60, &mUnk_5c);
+                    StartSoundId(0x60, &mUnk_5c);
                     mUnk_786 += 0x5a;
                     u16 k = mUnk_782;
                     if (!func_ov014_021328b8(0)) {
@@ -556,17 +556,17 @@ void Kuribo::ReactToProjectile() {
     }
     mUnk_7a2 = 5;
     mUnk_79e = 1;
-    func_02012398(0x1ae, &mUnk_5c);
+    StartSoundId(0x1ae, &mUnk_5c);
     mUnk_786 += 10;
     if (func_ov014_021328b8(1) != 0) {
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
     }
 }
 
 void Kuribo::ReactToPlayerAttack() {
     func_ov014_021321a4();
     SetCurrentFunc(func_ov014_0212f900_inline13(), 0);
-    func_02012398(0x134, &mUnk_5c);
+    StartSoundId(0x134, &mUnk_5c);
 }
 
 void Kuribo::ReactToPowerThreeContact() {
@@ -613,12 +613,12 @@ void Kuribo::ReactToGroundPoundDive() {}
 void Kuribo::ReactToBlueShellSlide() {
     func_ov014_02132080();
     mUnk_786 += 90;
-    func_02012398(0x1ae, &mUnk_5c);
+    StartSoundId(0x1ae, &mUnk_5c);
     u16 s = mUnk_782;
     if (func_ov014_021328b8(1) == 0) {
         func_ov000_0209ab90(data_ov014_02132f68[s], 0, 0x48000, mUnk_11e);
     } else {
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
     }
     Kuribo::ReactToPowerThreeContact();
 }
@@ -749,11 +749,11 @@ void Kuribo::func_ov014_0213186c() {
     if (mUnk_782 == 2) {
         if (t == 0x1000 || t == 0x2000 || t == 0x10000 || t == 0x11000) {
             mUnk_780 = 4;
-            func_02012398(0x65, &mUnk_5c);
+            StartSoundId(0x65, &mUnk_5c);
         }
     } else if (t == 0x1000 || t == 0x10000) {
         mUnk_780 = 3;
-        func_02012398(0x65, &mUnk_5c);
+        StartSoundId(0x65, &mUnk_5c);
     }
 }
 
@@ -768,12 +768,12 @@ void Kuribo::func_ov014_02131684() {
             if (t == 0x1000 || t == 0x2000 || t == 0x10000 || t == 0x11000) {
                 mUnk_780 = 4;
                 StartShakeOnMatchingSlots(4, mUnk_2be);
-                func_02012398(0x5f, &mUnk_5c);
+                StartSoundId(0x5f, &mUnk_5c);
             }
         } else if (t == 0x1000 || t == 0x10000) {
             mUnk_780 = 3;
             StartShakeOnMatchingSlots(4, mUnk_2be);
-            func_02012398(0x5f, &mUnk_5c);
+            StartSoundId(0x5f, &mUnk_5c);
         }
     }
     if (mUnk_7ac != 0) {
@@ -889,8 +889,8 @@ BOOL Kuribo::func_ov014_0213127c() {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
         mUnk_3f4.func_02019440(4, 0x40000000, 0x800, 0);
-        func_02012398(0x5e, &mUnk_5c);
-        func_02011e7c(7, 0);
+        StartSoundId(0x5e, &mUnk_5c);
+        StartSeqUnlessCurrent(7, 0);
         StartShakeOnMatchingSlots(7, mUnk_2be);
         mUnk_7ae = 1;
         func_0202000c(1);
@@ -1231,7 +1231,7 @@ BOOL Kuribo::func_ov014_021305f8() {
         func_ov000_0209c85c();
         func_ov000_020991f8();
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            func_02012398(0x8a, &mUnk_5c);
+            StartSoundId(0x8a, &mUnk_5c);
             SetCurrentFunc(func_ov014_0212f900_inline29(), 0);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1299,7 +1299,7 @@ BOOL Kuribo::func_ov014_0213028c() {
         mKuriboNsbtp.func_02018c74(3, 0x40000000, 0x800, 0);
         mUnk_780 = 0;
         if (func_ov014_02131650() != 0) {
-            func_02011e3c(0x1e);
+            StopSeqAndClearRequest(0x1e);
         }
     } else if (s != -1) {
         s32 t = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
@@ -1308,11 +1308,11 @@ BOOL Kuribo::func_ov014_0213028c() {
         }
         if (mUnk_780 == 0 && t == 0x2c000) {
             mUnk_780 = 3;
-            func_02012398(0x61, &mUnk_5c);
+            StartSoundId(0x61, &mUnk_5c);
             StartShakeOnMatchingSlots(4, mUnk_2be);
         }
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            func_02012398(0x8a, &mUnk_5c);
+            StartSoundId(0x8a, &mUnk_5c);
             SetCurrentFunc(func_ov014_0212f900_inline31(), 0);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1329,7 +1329,7 @@ BOOL Kuribo::func_ov014_021300b8() {
         data_ov000_020ca298 = 0;
         mUnk_7ae = 0;
         data_ov000_020ca8c0 |= 1;
-        func_02011e3c(0x3c);
+        StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
         mFogState = 0;
         AdvanceFogTable();
@@ -1343,8 +1343,8 @@ BOOL Kuribo::func_ov014_021300b8() {
         mUnk_770 = func_02022824(mUnk_770, 7, v, 0, 0, 0, (s32 *) func_02021cfc());
         AdvanceFogTable();
         if (mUnk_2cd == 1) {
-            func_02012398(0x62, &mUnk_5c);
-            func_02012398(0x1b3, &mUnk_5c);
+            StartSoundId(0x62, &mUnk_5c);
+            StartSoundId(0x1b3, &mUnk_5c);
         }
         if (mUnk_2cd == 0) {
             mScale.x -= 0x200;
@@ -1354,7 +1354,7 @@ BOOL Kuribo::func_ov014_021300b8() {
             mScale.y = mScale.x;
             mScale.z = mScale.x;
             if (mScale.x == 0) {
-                func_02012398(0x63, &mUnk_5c);
+                StartSoundId(0x63, &mUnk_5c);
                 SetCurrentFunc(func_ov014_0212f900_inline32(), 0);
             }
         }

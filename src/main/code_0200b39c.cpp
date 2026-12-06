@@ -35,7 +35,7 @@ void LoadFileTableToObjVram(Unk0200b758 *table) {
     if (table->mUnk_00 != 0x7a5) {
         do {
             if (offset < 0x20000) {
-                loadedSize = func_02008784(table->mUnk_00, (void *) (offset + 0x6400000));
+                loadedSize = LoadCompressedFileInto(table->mUnk_00, (void *) (offset + 0x6400000));
                 RefreshTileIndicesForOffset(table, offset >> 7);
             }
             table++;
@@ -189,9 +189,9 @@ s32 UnkStruct_0200b39c::AdvanceEntryTable() {
 }
 
 void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200d578(mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (Unk0200c600 *) h, i);
+    AddMainOamEntriesScrolled(mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (Unk0200c600 *) h, i);
 }
 
 void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200c600(mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
+    AddSubOamEntriesWithScale(mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
 }

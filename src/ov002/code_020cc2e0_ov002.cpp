@@ -468,7 +468,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
             data_02088bdc.mUnk_228.mUnk_00[0][1][1] = 1;
             break;
     }
-    func_02011e3c(30);
+    StopSeqAndClearRequest(30);
 }
 
 void UnkStruct_020cd2b8::func_ov002_020cc328() {

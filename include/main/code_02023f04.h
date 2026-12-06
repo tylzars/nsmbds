@@ -9,5 +9,5 @@ extern UnkStruct_02006ee4 data_0208b5e8;
 
 void SetCaptureOutputEffect(u32 a);
 
-void func_02023f04(u32 a);
+void SetCaptureOutputFromLevel(u32 a);
 void InitRandomFromTicks(void);

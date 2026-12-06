@@ -82,7 +82,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
     } else if (mCurrentFuncStep != -1) {
         UpdateVelocityY();
         UpdatePos();
-        func_02012314(0x137, &mPos);
+        StartSoundIdUnlessRunning(0x137, &mPos);
         mRotation.mUnk_08 = mRotation.mUnk_08 + mRotationPerCall;
         if (mColliderEnabled != 0) {
             if (ApplyFifthKindContact() == 2) {
@@ -90,7 +90,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
                 mVelocity.y = 0;
                 mRotationPerCall = -0xc00;
                 CreateEmitterAt(0x86, &mPos);
-                func_02012314(0x137, &mPos);
+                StartSoundIdUnlessRunning(0x137, &mPos);
                 mColliderEnabled = 0;
             }
         }
@@ -110,17 +110,17 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
         if (object != 0) {
             if (!func_ov010_020e8410_inline(object)) {
                 if (GetBlueShellSlideKind(object) == 1) {
-                    func_02012398(0xe2, &mPos);
+                    StartSoundId(0xe2, &mPos);
                     return 2;
                 }
                 if (GetBlueShellSlideKind(object) == 2) {
-                    func_02012398(0xe2, &mPos);
+                    StartSoundId(0xe2, &mPos);
                     return 2;
                 }
                 object->TryTakeDamage(0, 0, 0x4000, 0);
                 return 1;
             }
-            func_02012398(0x70, &mPos);
+            StartSoundId(0x70, &mPos);
             return 2;
         }
     }

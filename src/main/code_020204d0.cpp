@@ -20,7 +20,7 @@ static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *s, u32 i);
 
 void func_020210dc(s32 a) {
     func_0204e87c(0, 30);
-    func_02011e7c(a, 0);
+    StartSeqUnlessCurrent(a, 0);
     func_0204e52c(0x100);
 }
 

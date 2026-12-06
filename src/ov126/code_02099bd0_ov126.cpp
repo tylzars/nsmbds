@@ -43,27 +43,27 @@ void UnkStruct_0209a8c0::func_ov126_02099bd0(s32 a) {
     void *v1;
     switch (a / 9) {
         case 0:
-            v1 = func_020087f0(0xd816);
+            v1 = LoadFileToHeapAndStoreCache(0xd816);
             break;
 
         case 1:
-            v1 = func_020087f0(0xd818);
+            v1 = LoadFileToHeapAndStoreCache(0xd818);
             break;
 
         case 2:
-            v1 = func_020087f0(0xd819);
+            v1 = LoadFileToHeapAndStoreCache(0xd819);
             break;
 
         case 3:
 
         default:
-            v1 = func_020087f0(0xd800);
+            v1 = LoadFileToHeapAndStoreCache(0xd800);
             break;
     }
     func_02007684(v1, 0x200);
     s32 v2 = data_ov126_0209a768[a / 9][a % 9];
     GXS_LoadBGPltt((u8 *) v1 + v2 * 64 + 32, v2 * 32 + 224, 32);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
 }
 
 const s32 data_ov126_0209a768[4][9] = {

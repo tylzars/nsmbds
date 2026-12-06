@@ -72,7 +72,7 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
-    mUnk_dc = func_020087f0(func_02017190(2));
+    mUnk_dc = LoadFileToHeapAndStoreCache(func_02017190(2));
     mUnk_64.func_020144a8();
     mUnk_64.func_0201443c();
     u32 a = mUnk_08 & 0xff;
@@ -115,14 +115,14 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
     if (a == 0) {
         func_ov005_020cc2e0();
     }
-    func_02012398(0xee, 0);
+    StartSoundId(0xee, 0);
     data_02088f48.mUnk_00.func_02007bd8();
     data_02088f30 = 0;
     return 1;
 }
 
 s32 UnkStruct_020cccc8::Release() {
-    func_020087c0(mUnk_dc);
+    FreeBlockIfNotNull(mUnk_dc);
     func_02009b64();
     data_02088f48.mUnk_00.func_02007bfc();
     data_02088f30 = 1;
@@ -198,7 +198,7 @@ void UnkStruct_020cccc8::func_ov005_020cc664() {
     if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
         return;
     }
-    func_02012398(0xe9, 0);
+    StartSoundId(0xe9, 0);
     switch (mState) {
         case 3:
             func_ov005_020cc3a4(9);
@@ -252,15 +252,15 @@ void UnkStruct_020cccc8::func_ov005_020cc4a4() {
     if ((a & 0x20) != 0) {
         if (mSelectedIndex > 0) {
             mSelectedIndex = mSelectedIndex - 1;
-            func_02012398(0xe5, 0);
+            StartSoundId(0xe5, 0);
         }
     } else if ((a & 0x10) != 0) {
         if (mSelectedIndex < 1) {
             mSelectedIndex = mSelectedIndex + 1;
-            func_02012398(0xe5, 0);
+            StartSoundId(0xe5, 0);
         }
     } else if ((a & 1) != 0) {
-        func_02012398(0xe9, 0);
+        StartSoundId(0xe9, 0);
         if (mSelectedIndex != 0) {
             func_020131fc(4, 0);
             mState = 0;

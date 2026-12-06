@@ -90,7 +90,7 @@ void Battan::func_ov034_02144c08(s32 a) {
     v2.z = 0;
     func_ov000_020a0b64(0x42, 3, &v2, 0, 0, 0);
     func_ov000_0209ab90(1, 0, 0x18000, a);
-    func_02012398(0x8b, &mUnk_5c);
+    StartSoundId(0x8b, &mUnk_5c);
     SetCurrentFunc(&data_ov034_021454d4);
     mUnk_11d = 0;
     mUnk_120.func_ov000_020a4658();
@@ -212,7 +212,7 @@ void Battan::func_ov034_021446c4() {
         s32 v1 = ((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) + 1;
         if (v1 == 4 || v1 == 5 || (s32) v1 == 0x22 || v1 == 0x23) {
             mUnk_2cc = 3;
-            func_02012398(0x89, &mUnk_5c);
+            StartSoundId(0x89, &mUnk_5c);
         }
     } else {
         if (mUnk_2cc != 0) {
@@ -221,14 +221,14 @@ void Battan::func_ov034_021446c4() {
         u32 v1 = ((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) + 1;
         if (v1 == 4 || v1 == 0x22) {
             mUnk_2cc = 2;
-            func_02012398(0x89, &mUnk_5c);
+            StartSoundId(0x89, &mUnk_5c);
         }
     }
 }
 
 BOOL Battan::func_ov034_0214467c(const Unk0216c014 *a) {
-    return func_ov000_020a6d18(mUnk_5c.x + a->mUnk_04 + data_ov034_02144fb0[mUnk_2bd],
-                               mUnk_5c.y + a->mUnk_08 - 0x4000) == 0;
+    return GetTileValueAtFixedPos(mUnk_5c.x + a->mUnk_04 + data_ov034_02144fb0[mUnk_2bd],
+                                  mUnk_5c.y + a->mUnk_08 - 0x4000) == 0;
 }
 
 BOOL Battan::func_ov034_021444b0() {
@@ -399,7 +399,7 @@ BOOL Battan::func_ov034_02144030() {
             mUnk_9c.mUnk_04 = 0x4000;
             SetCurrentFunc(&data_ov034_02145504);
             CreateEmittersAtOffsetPosition();
-            func_02012398(0x8a, &mUnk_5c);
+            StartSoundId(0x8a, &mUnk_5c);
         }
         if (mUnk_4fc == 0) {
             mUnk_4ac.mUnk_08 = -mUnk_9c.mUnk_04;
@@ -553,7 +553,7 @@ BOOL Battan::func_ov034_02143ad0() {
             SetCurrentFunc(&data_ov034_021454cc);
             CreateEmittersAtOffsetPosition();
             StartShakeOnMatchingSlots(3, mUnk_2be);
-            func_02012398(0x8a, &mUnk_5c);
+            StartSoundId(0x8a, &mUnk_5c);
         }
         mUnk_4ac.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_04, mScale.y);
         mUnk_3f4.mUnk_90.func_0201feb8();

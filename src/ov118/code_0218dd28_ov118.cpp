@@ -196,7 +196,7 @@ void WTurntable::AdvanceState1And3() {
         if (mStepTimer != 0) {
             return;
         }
-        func_02012398(10, &mUnk_5c);
+        StartSoundId(10, &mUnk_5c);
         mStep = 30;
         return;
     }
@@ -208,7 +208,7 @@ void WTurntable::AdvanceState1And3() {
         }
         mNode2Angle.mUnk_08 = -0x4000;
         mNode3Angle.mUnk_08 = 0;
-        func_02012398(10, &mUnk_5c);
+        StartSoundId(10, &mUnk_5c);
         mStep = 30;
         return;
     }

@@ -106,7 +106,7 @@ s32 BigPukupuku::ReactToHazard() {
     mUnk_120.func_ov000_020a4658();
     mUnk_dc.y = -0x1000;
     StartDefeatedFlight(data_ov067_021766c8[mUnk_3e2], 0x1800, -0x100, 0);
-    return func_02012398(0x70, &mUnk_5c);
+    return StartSoundId(0x70, &mUnk_5c);
 }
 
 void BigPukupuku::ReactToPlayerAttack() {
@@ -126,7 +126,7 @@ void BigPukupuku::ReactToProjectile() {
     mUnk_120.func_ov000_020a4658();
     func_ov000_0209d694();
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     mUnk_dc.y = -0x1000;
     StartDefeatedFlight(data_ov067_021766c8[mUnk_2bd], 0x1800, -0x100, 0);
 }

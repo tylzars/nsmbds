@@ -100,7 +100,7 @@ void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
-    func_02008784(0xd405, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xd405, (void *) HW_DB_OBJ_VRAM);
     UploadObjPltt(222, mUnk_60, 0);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
 }
@@ -121,17 +121,17 @@ void UnkStruct_020bb3b4::func_v36() {
     data_0208b594 = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *loadedFile = func_020087f0(0xd404);
+    void *loadedFile = LoadFileToHeapAndStoreCache(0xd404);
     u16 *mainObjVram = (u16 *) HW_OBJ_VRAM;
     u16 *subObjVram = (u16 *) HW_DB_OBJ_VRAM;
     func_02067258((const u8 *) loadedFile, mainObjVram + 0x2000);
     func_02067258((const u8 *) loadedFile, subObjVram + 0x2000);
-    func_020087c0(loadedFile);
-    loadedFile = func_020087f0(0xd403);
+    FreeBlockIfNotNull(loadedFile);
+    loadedFile = LoadFileToHeapAndStoreCache(0xd403);
     func_02007684(loadedFile, 256);
     GX_LoadOBJPltt(loadedFile, 256, 256);
     GXS_LoadOBJPltt(loadedFile, 256, 256);
-    func_020087c0(loadedFile);
+    FreeBlockIfNotNull(loadedFile);
     data_0208b590 = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);

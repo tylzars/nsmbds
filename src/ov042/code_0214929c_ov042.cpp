@@ -119,7 +119,7 @@ void UnkStruct_0214929c::RequestEndOnEvent(UnkStruct_020986e0 *touchingObject) {
         } else {
             func_02022244(burstPosition);
         }
-        func_02012398(0x70, &burstPosition);
+        StartSoundId(0x70, &burstPosition);
         func_ov000_02099884(1);
     }
 }
@@ -231,7 +231,7 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     CreateEmitterAt(0x76, &burstPosition);
     CreateEmitterAt(0x77, &burstPosition);
     CreateEmitterAt(0x78, &burstPosition);
-    func_02012398(0x70, &centerPosition);
+    StartSoundId(0x70, &centerPosition);
     func_ov000_02099884(1);
 }
 
@@ -280,7 +280,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
                     CreateEmitterAt(0xf7, &burstPosition);
                 }
                 kindOneObject->TryJumpWithSpeed(scaledAmount, 0, 0, 1, kindOneObject->mUnk_7b8);
-                func_02012398(mUnk_34c, &mUnk_5c);
+                StartSoundId(mUnk_34c, &mUnk_5c);
                 data_ov000_020ca290 = 4;
                 return 1;
             }
@@ -621,15 +621,15 @@ UnkStruct_0201325c *TryCreateSmallShotBelowCount(UnkStruct_02039208 *position, u
     }
     if (parameter & 0xf0000000) {
         if (parameter & 0x20000000) {
-            func_02012398(0x68, position);
+            StartSoundId(0x68, position);
         }
     } else {
-        func_02012398(0x68, position);
+        StartSoundId(0x68, position);
     }
     return func_ov000_020a0b64(0x1b, parameter, position, 0, 0, 0);
 }
 
 UnkStruct_0201325c *CreateBigShot(UnkStruct_02039208 *position, u32 parameter) {
-    func_02012398(0x68, position);
+    StartSoundId(0x68, position);
     return func_ov000_020a0b64(0xee, parameter, position, 0, 0, 0);
 }

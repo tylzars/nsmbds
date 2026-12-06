@@ -289,7 +289,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
                 mHasLanded = 1;
                 func_ov000_020998e4(0x300, 0x800, 0x800);
                 if (mHasCreatorBit != 0 && mUnk_cc.y != 0) {
-                    func_02012398(0x1bd, &mUnk_5c);
+                    StartSoundId(0x1bd, &mUnk_5c);
                 }
             }
             mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
@@ -316,7 +316,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mUnk_3c6[mUnk_11e] = 10;
         mUnk_120.mUnk_14.mUnk_11 = 10;
         mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveSlidingContact;
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mUnk_3dd = 0;
@@ -385,7 +385,7 @@ BOOL Bombhei::AdvanceBeingCarriedState() {
         mUnk_2bd = func_02020608(mUnk_11e)->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             mUnk_120.func_ov000_020a4658();
-            func_02012398(0x70, &mUnk_5c);
+            StartSoundId(0x70, &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
@@ -420,7 +420,7 @@ void Bombhei::SetFacingAndPushVelocity() {
 BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
         mUnk_3dd = 0;
         mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveMovingContact;
         mUnk_bc = -0x300;
@@ -464,7 +464,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
         CreateEmitterAt(23, &mUnk_5c);
         CreateEmitterAt(24, &mUnk_5c);
         CreateEmitterAt(25, &mUnk_5c);
-        func_02012398(0x69, &mUnk_5c);
+        StartSoundId(0x69, &mUnk_5c);
         if (mHasCreatorBit != 0) {
             StartShakeOnMatchingSlots(4, mUnk_2be);
         }
@@ -519,7 +519,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
                         initByte = gTransientInitByteByTileValue[0x80003 - tileFlags];
                     }
                     AddTransientToPool(transientKind, &piecePosition, l14, l14, 3, (initByte << 8) | 2);
-                    func_02012398(0x177, &piecePosition);
+                    StartSoundId(0x177, &piecePosition);
                 }
                 blockColumn = blockColumn + 16;
             }
@@ -813,7 +813,7 @@ s32 Bombhei::ReactToHazard() {
         }
         mUnk_340 = 0;
     }
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     mUnk_2bd = mUnk_3e2;
     mUnk_cc.x = data_ov000_020c4ed4[mUnk_2bd];
     mUnk_cc.y = 0x3000;
@@ -887,9 +887,9 @@ void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820
             }
         }
         if (chainCount < 8) {
-            func_02012398(0x70 + chainCount, &other->mUnk_5c);
+            StartSoundId(0x70 + chainCount, &other->mUnk_5c);
         } else {
-            func_02012398(0x77, &other->mUnk_5c);
+            StartSoundId(0x77, &other->mUnk_5c);
         }
     } else if (other->mUnk_11c == 1) {
         if (func_ov000_02098dd8(bomb->mUnk_5c.y, ownCollider, other->mUnk_11e) != 0) {
@@ -930,7 +930,7 @@ void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *o
             }
             bomb->mUnk_cc.x = -bomb->mUnk_cc.x;
             bomb->mUnk_dc.x = -bomb->mUnk_dc.x;
-            func_02012398(0x16f, &bomb->mUnk_5c);
+            StartSoundId(0x16f, &bomb->mUnk_5c);
             return;
         }
         if (bomb->mHasCreatorBit != 0 && other->mUnk_0c == 0x2b) {
@@ -946,7 +946,7 @@ void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *o
             } else if (other->mUnk_3de == 1) {
                 other->func_ov000_0209aa04(4, 0, 0x18000, bomb->mLastPlayerSlot);
             }
-            func_02012398(0x70, &bomb->mUnk_5c);
+            StartSoundId(0x70, &bomb->mUnk_5c);
         }
         ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
     } else if (other->mUnk_11c == 1) {
@@ -1007,7 +1007,7 @@ void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *
             }
             bomb->mUnk_cc.x = -bomb->mUnk_cc.x;
             bomb->mUnk_dc.x = -bomb->mUnk_dc.x;
-            func_02012398(0x16f, &bomb->mUnk_5c);
+            StartSoundId(0x16f, &bomb->mUnk_5c);
             return;
         }
         if (bomb->mUnk_3dd < other->mUnk_3dd) {
@@ -1036,9 +1036,9 @@ void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *
             other->func_ov000_0209aa04(n, 0, 0x18000, bomb->mUnk_11e);
         }
         if (n < 8) {
-            func_02012398(0x70 + n, &bomb->mUnk_5c);
+            StartSoundId(0x70 + n, &bomb->mUnk_5c);
         } else {
-            func_02012398(0x77, &bomb->mUnk_5c);
+            StartSoundId(0x77, &bomb->mUnk_5c);
         }
     } else if (other->mUnk_11c == 1) {
         if (func_ov000_02098dd8(bomb->mUnk_5c.y, ownCollider, other->mUnk_11e) != 0) {

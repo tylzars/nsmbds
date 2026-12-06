@@ -551,7 +551,7 @@ void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 
 void Gesso::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
     StartDefeatedFlight(a, b, c, 0);
-    func_02012398(0x178, &mUnk_5c);
+    StartSoundId(0x178, &mUnk_5c);
 }
 
 void Gesso::ReactToEnemyContact() {
@@ -560,7 +560,7 @@ void Gesso::ReactToEnemyContact() {
         mUnk_760[v1].func_ov000_020a4658();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        func_02012398(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
         UnkStruct_020986e0::ReactToEnemyContact();
     }
@@ -572,7 +572,7 @@ void Gesso::ReactToPlayerAttack() {
         mUnk_760[v1].func_ov000_020a4658();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        func_02012398(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
         UnkStruct_020986e0::ReactToPlayerAttack();
     }
@@ -593,7 +593,7 @@ void Gesso::ReactToProjectile() {
         mUnk_760[mUnk_1058].func_ov000_020a4658();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        func_02012398(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
         UnkStruct_020986e0::ReactToProjectile();
     }
@@ -605,7 +605,7 @@ void Gesso::ReactToPowerThreeContact() {
         mUnk_760[v1].func_ov000_020a4658();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        func_02012398(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
         UnkStruct_020986e0::ReactToPowerThreeContact();
     }
@@ -617,7 +617,7 @@ void Gesso::func_v47() {
         mUnk_760[v1].func_ov000_020a4658();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
-        func_02012398(0x70, &mUnk_fc0[mUnk_1058]);
+        StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
         UnkStruct_020986e0::func_v47();
     }

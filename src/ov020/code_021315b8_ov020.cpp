@@ -57,9 +57,9 @@ void UnkStruct_021331e8::func_ov020_02132510(UnkStruct_021284e8 *a, s32 b) {
         }
     }
     if (b == func_020205ec()->mUnk_11e) {
-        func_02012398(0x53, 0);
+        StartSoundId(0x53, 0);
     } else {
-        func_02012398(0x54, 0);
+        StartSoundId(0x54, 0);
     }
     func_02020454(b);
     s32 c = func_0202046c(b);
@@ -237,7 +237,7 @@ void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
         mUnk_474[b] = p->mUnk_04;
         mUnk_4da[b] = d;
         if (a != 0) {
-            func_02012398(0x55, 0);
+            StartSoundId(0x55, 0);
         }
     }
 }
@@ -447,7 +447,7 @@ s32 UnkStruct_021331e8::TryInitOnCreate() {
         mUnk_dc.x = 0x1000;
         mUnk_dc.y = -0x4000;
         mUnk_dc.z = 0;
-        func_02012398(0x55, &mUnk_5c);
+        StartSoundId(0x55, &mUnk_5c);
         SetCurrentFunc(&data_ov020_02133540);
     }
     if (mUnk_4c0 != 0) {
@@ -550,7 +550,7 @@ s32 UnkStruct_021331e8::DrawObject() {
         UnkStruct_02039208 v2(mUnk_5c);
         UnkStruct_020391f8 v3(mUnk_9c);
         func_ov000_020a04c0(&v2, &v3, 1);
-        func_0200d578(data_ov052_0215c43c, v2.x, v2.y + 0x10000, a, 0, 3, &v1, v3.mUnk_04, 0, 0);
+        AddMainOamEntriesScrolled(data_ov052_0215c43c, v2.x, v2.y + 0x10000, a, 0, 3, &v1, v3.mUnk_04, 0, 0);
     }
     return TRUE;
 }

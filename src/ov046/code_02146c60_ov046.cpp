@@ -401,10 +401,10 @@ BOOL Bakubaku::func_ov046_02147278() {
     } else {
         v2 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x10000 && mUnk_5bc != v2) {
-            func_02012398(0x93, &mUnk_5c);
+            StartSoundId(0x93, &mUnk_5c);
         }
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
-            func_02012398(0x94, &mUnk_5c);
+            StartSoundId(0x94, &mUnk_5c);
         }
         mUnk_5bc = v2;
         if (v2 == 0x21000 && mUnk_5d8 == 0) {
@@ -529,11 +529,11 @@ BOOL Bakubaku::func_ov046_021470c8() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_5ce = 0x40;
-        func_02012398(0x99, &mUnk_5c);
+        StartSoundId(0x99, &mUnk_5c);
     } else if (v1 != -1) {
         s32 v2 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
-            func_02012398(0x94, &mUnk_5c);
+            StartSoundId(0x94, &mUnk_5c);
         }
         mUnk_5bc = v2;
         mUnk_5c4 -= 0x200;

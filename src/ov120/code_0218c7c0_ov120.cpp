@@ -252,7 +252,7 @@ void ITestKui::AdvanceMotion() {
     v8.x = mUnk_5c.x;
     v8.y = yLimit;
     v8.z = 0x200000;
-    func_02012398(0x173, &mUnk_5c);
+    StartSoundId(0x173, &mUnk_5c);
     if (atOrBelowLimit != 0) {
         CreateEmitterAt(0x110, &v8);
         CreateEmitterAt(0x111, &v8);
@@ -298,7 +298,7 @@ void ITestKui::func_ov120_0218d1b8() {
     v1.x = func_0200acc4(0);
     v1.y = v3;
     v1.z = v2;
-    func_02012398(0x8a, &v1);
+    StartSoundId(0x8a, &v1);
     func_ov120_0218d834();
 }
 

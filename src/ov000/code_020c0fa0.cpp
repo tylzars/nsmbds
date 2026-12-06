@@ -105,7 +105,7 @@ void func_ov000_020c18f0(void) {
                 } else {
                     data_ov000_020cc2d0++;
                 }
-                func_02012398(229, 0);
+                StartSoundId(229, 0);
                 break;
             case 2:
                 data_ov000_020cc2b8 = 0;
@@ -114,20 +114,20 @@ void func_ov000_020c18f0(void) {
                 } else {
                     data_ov000_020cc2d0--;
                 }
-                func_02012398(229, 0);
+                StartSoundId(229, 0);
                 break;
             case 1:
             case 4:
             case 5:
                 data_ov000_020cc2b8 = 1;
                 data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
-                func_02012398(229, 0);
+                StartSoundId(229, 0);
                 break;
             case 6:
                 data_ov000_020cc2b8 = 2;
                 data_ov000_020cc2c0 = 5;
                 data_ov000_020cc2bc = 3;
-                func_02012398(233, 0);
+                StartSoundId(233, 0);
                 if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
@@ -140,9 +140,9 @@ void func_ov000_020c18f0(void) {
             data_ov000_020cc2c0 = 5;
             data_ov000_020cc2bc = 3;
             if ((v3 & 2) != 0) {
-                func_02012398(234, 0);
+                StartSoundId(234, 0);
             } else {
-                func_02012398(233, 0);
+                StartSoundId(233, 0);
                 if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
@@ -152,12 +152,12 @@ void func_ov000_020c18f0(void) {
             if ((v4 & 0x80) != 0 || (v4 & 1) != 0) {
                 if (data_ov000_020cc2b8 < 2) {
                     data_ov000_020cc2b8++;
-                    func_02012398(229, 0);
+                    StartSoundId(229, 0);
                 }
             } else if ((v4 & 0x40) != 0) {
                 if (data_ov000_020cc2b8 != 0) {
                     data_ov000_020cc2b8--;
-                    func_02012398(229, 0);
+                    StartSoundId(229, 0);
                 }
             } else if ((v4 & 0x20) != 0) {
                 v5 = data_ov000_020cc2b8;
@@ -171,7 +171,7 @@ void func_ov000_020c18f0(void) {
                     data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
                 }
                 if (v5 != 2) {
-                    func_02012398(229, 0);
+                    StartSoundId(229, 0);
                 }
             } else if ((v4 & 0x10) != 0) {
                 v5 = data_ov000_020cc2b8;
@@ -185,7 +185,7 @@ void func_ov000_020c18f0(void) {
                     data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
                 }
                 if (v5 != 2) {
-                    func_02012398(229, 0);
+                    StartSoundId(229, 0);
                 }
             }
         }

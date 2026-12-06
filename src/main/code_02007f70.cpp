@@ -59,31 +59,31 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
     return e;
 }
 
-void func_02008990(u8 a) {
-    data_02085cfc = a;
+void SetFileLoadLevel(u8 a) {
+    gFileLoadLevel = a;
 }
 
-void func_02008980(void) {
-    func_02008990(1);
+void SetFileLoadLevelToTemporaryBuffer(void) {
+    SetFileLoadLevel(1);
 }
 
-void func_02008970(void) {
-    func_02008990(0);
+void SetFileLoadLevelToStreamed(void) {
+    SetFileLoadLevel(0);
 }
 
-void *func_02008944(FSFile *a, s32 b) {
-    return data_0203a390[data_02085cfc](a, b);
+void *LoadOpenFileByLevel(FSFile *a, s32 b) {
+    return data_0203a390[gFileLoadLevel](a, b);
 }
 
-s32 func_02008934(u32 a, void *b) {
-    return func_020088fc(a, b, -1);
+s32 ReadFileToBuffer(u32 fileId, void *buffer) {
+    return ReadFileToBufferWithLimit(fileId, buffer, -1);
 }
 
-s32 func_020088fc(u32 a, void *b, s32 c) {
+s32 ReadFileToBufferWithLimit(u32 fileId, void *buffer, s32 limit) {
     FSFile file;
 
-    OpenFileByIdOrHalt(&file, func_02009394(a));
-    return ReadOpenFileToBuffer(&file, b, c);
+    OpenFileByIdOrHalt(&file, func_02009394(fileId));
+    return ReadOpenFileToBuffer(&file, buffer, limit);
 }
 
 void *LoadFileIdToHeap(u32 a, s32 b) {
@@ -115,46 +115,46 @@ void *LoadFileIdToHeap(u32 a, s32 b) {
         return d;
     }
     OpenFileByIdOrHalt(&file2, a);
-    return func_02008944(&file2, b);
+    return LoadOpenFileByLevel(&file2, b);
 }
 
-void *func_02008810(u32 a, s32 b) {
-    return LoadFileIdToHeap(func_02009394(a), b);
+void *LoadFileToHeap(u32 fileId, s32 storeCache) {
+    return LoadFileIdToHeap(func_02009394(fileId), storeCache);
 }
 
-void *func_02008800(u32 a) {
-    return func_02008810(a, 0);
+void *LoadFileToHeapNoCacheStore(u32 fileId) {
+    return LoadFileToHeap(fileId, 0);
 }
 
-void *func_020087f0(u32 a) {
-    return func_02008810(a, 1);
+void *LoadFileToHeapAndStoreCache(u32 fileId) {
+    return LoadFileToHeap(fileId, 1);
 }
 
-void *func_020087e0(u32 a) {
+void *LoadFileIdToHeapAndStoreCache(u32 a) {
     return LoadFileIdToHeap(a, 1);
 }
 
-void func_020087c0(void *a) {
-    if (a != 0) {
-        func_02044a50(a);
+void FreeBlockIfNotNull(void *block) {
+    if (block != 0) {
+        func_02044a50(block);
     }
 }
 
-u32 func_02008784(u32 a, void *b) {
-    void *c;
-    u32 d;
+u32 LoadCompressedFileInto(u32 fileId, void *destination) {
+    void *block;
+    u32 size;
 
-    c = func_02008800(a);
-    if (c == 0) {
+    block = LoadFileToHeapNoCacheStore(fileId);
+    if (block == 0) {
         return 0;
     }
-    d = func_02009478((u32 *) c);
-    func_02067258(c, (u16 *) b);
-    func_020087c0(c);
-    return d;
+    size = func_02009478((u32 *) block);
+    func_02067258(block, (u16 *) destination);
+    FreeBlockIfNotNull(block);
+    return size;
 }
 
-void *func_0200869c(u32 a) {
+void *LoadCompressedFileToHeap(u32 a) {
     FSFile file;
     u32 b;
     void *c;

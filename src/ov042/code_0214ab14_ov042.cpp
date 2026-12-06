@@ -162,7 +162,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
         mFallVelocities[segmentIndex].x = gFallStartVelocityX[segmentIndex] + ((randomMultiple >> 15) << 8);
         mFallVelocities[segmentIndex].y = gFallStartVelocityY[velocityIndex];
         mFallVelocities[segmentIndex].z = 0;
-        func_02012398(0x171, &mUnk_5c);
+        StartSoundId(0x171, &mUnk_5c);
         *stepPtr = *stepPtr + 1;
     } else if (*stepPtr != -1) {
         mFallVelocities[segmentIndex].y -= 0x380;

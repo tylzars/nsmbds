@@ -167,7 +167,7 @@ BOOL UnkStruct_0216ff78::AdvanceNormalState() {
             func_02006740();
             mUnk_49c.RefreshProgressFromPosition();
             mUnk_4bc.mUnk_56 = 1;
-            func_02012398(0x13a, &v1->mUnk_5c);
+            StartSoundId(0x13a, &v1->mUnk_5c);
             mUnk_519 = 1;
             mUnk_3e9 = 1;
             mUnk_3e4 = 1;

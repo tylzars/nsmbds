@@ -9,9 +9,9 @@ void InitRandomFromTicks(void) {
     func_02044308(&data_0208b5e8, a);
 }
 
-void func_02023f04(u32 a) {
-    data_02088bdc.mUnk_33c.mUnk_08 = a;
-    switch (a) {
+void SetCaptureOutputFromLevel(u32 level) {
+    data_02088bdc.mUnk_33c.mUnk_08 = level;
+    switch (level) {
         case 0:
             SetCaptureOutputEffect(1);
             break;

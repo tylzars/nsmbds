@@ -67,7 +67,7 @@ s32 UnkStruct_0217f770::TryInitOnCreate() {
     mUnk_478.mUnk_08 = mUnk_478.mUnk_08 - (data_ov087_0217f520[mUnk_486] >> 1);
     s32 v1 = 0;
     do {
-        u32 v2 = func_ov000_020a6d18(mUnk_478.mUnk_04, mUnk_478.mUnk_08);
+        u32 v2 = GetTileValueAtFixedPos(mUnk_478.mUnk_04, mUnk_478.mUnk_08);
         if ((v2 & 0x1000000) != 0 && (v2 & 0x10000) != 0 && (v2 & 0x20) == 0) {
             mUnk_488 = 1;
             break;
@@ -176,7 +176,7 @@ BOOL UnkStruct_0217f770::AdvanceNormalState() {
         mUnk_3f4[i].func_ov087_0217e244();
     }
     if (mUnk_488 != 0) {
-        if (func_ov000_020a6d18(mUnk_478.mUnk_04, mUnk_478.mUnk_08) == 0) {
+        if (GetTileValueAtFixedPos(mUnk_478.mUnk_04, mUnk_478.mUnk_08) == 0) {
             mUnk_3e4 = 1;
             func_ov000_0209adb0(0);
             return TRUE;
@@ -186,7 +186,7 @@ BOOL UnkStruct_0217f770::AdvanceNormalState() {
         func_ov000_0209adb0(0);
         return TRUE;
     }
-    func_02012314(0x9b, &mUnk_5c);
+    StartSoundIdUnlessRunning(0x9b, &mUnk_5c);
     mUnk_484 = mUnk_484 + 1;
     if ((mUnk_484 & 0xf) == 0) {
         func_ov087_0217e740();
@@ -296,7 +296,7 @@ void UnkStruct_0217e420::func_ov087_0217e14c() {
         v1.mUnk_04 = v1.mUnk_04 + (data_ov087_0217f4ec[((u32) data_02088bd8 & 0xc) >> 2] << 12);
     }
     UnkStruct_020391e8 v2(0x1000, 0x1000);
-    func_0200d578(data_ov054_0216f714, v1.mUnk_04, v1.mUnk_08, 0x20, 0, 3, &v2, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216f714, v1.mUnk_04, v1.mUnk_08, 0x20, 0, 3, &v2, 0, 0, 0);
 }
 
 UnkStruct_0217e420::~UnkStruct_0217e420() {}

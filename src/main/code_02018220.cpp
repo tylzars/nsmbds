@@ -75,20 +75,20 @@ void InitTextRendering(void) {
     gTopLineBuffer = (u32 *) b;
     gBottomLineBuffer = OFFSET_PTR(u32, b, a * 32);
     gGlyphWidths = gGlyphWidthTable;
-    FreeAndSetFontData(func_020087f0(0xca01));
-    FreeAndSetTextData(func_020087f0(0xca05));
+    FreeAndSetFontData(LoadFileToHeapAndStoreCache(0xca01));
+    FreeAndSetTextData(LoadFileToHeapAndStoreCache(0xca05));
 }
 
 void FreeAndSetTextData(void *textData) {
     if (gTextData != 0) {
-        func_020087c0(gTextData);
+        FreeBlockIfNotNull(gTextData);
     }
     gTextData = textData;
 }
 
 void FreeAndSetFontData(void *fontData) {
     if (gFontData != 0) {
-        func_020087c0(gFontData);
+        FreeBlockIfNotNull(gFontData);
     }
     gFontData = fontData;
 }

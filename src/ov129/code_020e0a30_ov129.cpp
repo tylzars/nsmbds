@@ -59,42 +59,42 @@ UnkStruct_020e0a30 *func_ov129_020e4064(void) {
 }
 
 void UnkStruct_020e0a30::LoadMainAndSubBg3() {
-    void *backgroundChars = func_020087f0(0xd000);
-    void *bgScreen = func_020087f0(0xd002);
-    void *backgroundPalette = func_020087f0(0xd001);
+    void *backgroundChars = LoadFileToHeapAndStoreCache(0xd000);
+    void *bgScreen = LoadFileToHeapAndStoreCache(0xd002);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xd001);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x614;
     func_02067258(backgroundChars, (u16 *) G2_GetBG3CharPtr());
     GX_LoadBG3Scr(bgScreen, 0, 2048);
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     data_0208b594 |= 8;
-    func_020087c0(backgroundChars);
-    func_020087c0(bgScreen);
-    func_020087c0(backgroundPalette);
-    backgroundChars = func_020087f0(0xd003);
-    bgScreen = func_020087f0(0xd005);
-    backgroundPalette = func_020087f0(0xd004);
+    FreeBlockIfNotNull(backgroundChars);
+    FreeBlockIfNotNull(bgScreen);
+    FreeBlockIfNotNull(backgroundPalette);
+    backgroundChars = LoadFileToHeapAndStoreCache(0xd003);
+    bgScreen = LoadFileToHeapAndStoreCache(0xd005);
+    backgroundPalette = LoadFileToHeapAndStoreCache(0xd004);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x614;
     func_02067258(backgroundChars, (u16 *) G2S_GetBG3CharPtr());
     GXS_LoadBG3Scr(bgScreen, 0, 2048);
     GXS_LoadBGPltt(backgroundPalette, 96, 416);
     data_0208b590 |= 8;
-    func_020087c0(backgroundChars);
-    func_020087c0(bgScreen);
-    func_020087c0(backgroundPalette);
+    FreeBlockIfNotNull(backgroundChars);
+    FreeBlockIfNotNull(bgScreen);
+    FreeBlockIfNotNull(backgroundPalette);
 }
 
 s32 UnkStruct_020e0a30::TryInitOnCreate() {
     LoadMainAndSubBg3();
-    void *objChars = func_020087f0(0xd006);
-    void *objPalette = func_020087f0(0xd007);
+    void *objChars = LoadFileToHeapAndStoreCache(0xd006);
+    void *objPalette = LoadFileToHeapAndStoreCache(0xd007);
     func_02067258(objChars, (u16 *) HW_OBJ_VRAM);
     func_02067258(objChars, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(objPalette, 0, 192);
     GX_LoadOBJPltt(objPalette, 0, 192);
-    func_020087c0(objChars);
-    func_020087c0(objPalette);
+    FreeBlockIfNotNull(objChars);
+    FreeBlockIfNotNull(objPalette);
     SetScreenGap(32);
     mUnk_0f5c.ResetAll();
     mUnk_0f5c.PlaceEntriesAndCountersAtFixedY();

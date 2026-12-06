@@ -32,9 +32,9 @@ FileSlot::~FileSlot() {
 
 void *FileSlot::func_0200a234(u32 a, u32 b) {
     if (b == 1) {
-        mData = func_0200869c(a);
+        mData = LoadCompressedFileToHeap(a);
     } else {
-        mData = func_020087f0(a);
+        mData = LoadFileToHeapAndStoreCache(a);
     }
     if (mData != 0) {
         mId = a;

@@ -96,17 +96,17 @@ void func_02024620(void) {
 
 void func_02024564(void) {
     void *p;
-    func_02008784(0xc80d, G2_GetBG3CharPtr());
-    func_02008784(0xc80d, G2S_GetBG3CharPtr());
-    p = func_020087f0(0xc809);
+    LoadCompressedFileInto(0xc80d, G2_GetBG3CharPtr());
+    LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
+    p = LoadFileToHeapAndStoreCache(0xc809);
     GX_LoadBGPltt(p, 0, 512);
     MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
     GXS_LoadBGPltt(p, 0, 512);
     MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
-    func_020087c0(p);
-    func_02008784(0xc808, G2_GetBG3ScrPtr());
-    func_02008784(0xc808, G2S_GetBG3ScrPtr());
-    func_02008784(0xc805, G2S_GetBG2ScrPtr());
+    FreeBlockIfNotNull(p);
+    LoadCompressedFileInto(0xc808, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(0xc808, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(0xc805, G2S_GetBG2ScrPtr());
 }
 
 void func_02024244(u32 a, u32 b) {

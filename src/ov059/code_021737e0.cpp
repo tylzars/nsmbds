@@ -125,7 +125,7 @@ BOOL ObjBellows::func_ov059_02173c74(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_02012398(0x1bf, &mUnk_5c);
+        StartSoundId(0x1bf, &mUnk_5c);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
         s32 v3 = 0x10000;
@@ -150,7 +150,7 @@ BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_02012398(0x1c0, &mUnk_5c);
+        StartSoundId(0x1c0, &mUnk_5c);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
         s32 v3 = 0x20000;

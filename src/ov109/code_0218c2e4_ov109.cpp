@@ -79,7 +79,7 @@ BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
     if (v5 >= 0x10000) {
         UnkStruct_0218ba40 *v6 = mOwner;
         if (this == &v6->mEnds[v6->mUnk_3f3]) {
-            func_02012398(0x85, &mPos);
+            StartSoundId(0x85, &mPos);
             mOwner->func_ov109_0218a03c();
             mOwner->func_ov109_02189f60();
         }

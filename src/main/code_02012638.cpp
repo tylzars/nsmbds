@@ -370,14 +370,14 @@ void func_02012638(void) {
     data_02088b70 = -1;
     data_02088b6c = 0;
     data_02088b74 = 1;
-    data_02088b64 = -1;
+    gCurrentSeqId = -1;
     data_02088b94[0] = 0;
-    data_02088b4c = 0x100;
+    gTempoRatio = 0x100;
     data_02088b94[1] = 0;
     data_02088b94[2] = 0;
     data_02088b94[3] = 0;
     data_02088b88 = -2;
-    data_02088b68 = -2;
+    gSoundRequest = -2;
     data_02088b80 = -1;
     data_02088b7c = 0;
     data_02088b8c[0] = 0;

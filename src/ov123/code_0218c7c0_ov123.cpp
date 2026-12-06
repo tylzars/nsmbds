@@ -116,7 +116,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
             func_ov123_0218d4c0();
             if (mCreateStep == 0) {
                 if (((mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000) == 0x63000) {
-                    func_02012398(0x189, &mUnk_5c);
+                    StartSoundId(0x189, &mUnk_5c);
                     mCreateStep = 1;
                     func_ov123_0218d614();
                     mUnk_50c = mUnk_50c + 1;
@@ -154,7 +154,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
         } else if (mStep == 3) {
             if (mWaitTimer == 0) {
                 mStep = 4;
-                func_02012398(0x18d, &mUnk_5c);
+                StartSoundId(0x18d, &mUnk_5c);
                 mUnk_51f = 1;
                 mWaitTimer = 48;
             }
@@ -163,7 +163,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
                 mUnk_520 = 1;
                 mStep = 5;
                 mWaitTimer = 80;
-                func_02012398(0x18c, &mUnk_5c);
+                StartSoundId(0x18c, &mUnk_5c);
             }
         } else if (mStep == 5) {
             if (mWaitTimer == 0) {
@@ -188,7 +188,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d028() {
             if (mUnk_516 == 0) {
                 mUnk_516 = 1;
                 mSoundPending = 1;
-                func_02011dc4(29);
+                SetSoundRequest(29);
             }
             if (v3 == (mUnk_514 & v2)) {
                 SetCurrentFunc(&data_ov123_0218f7d8);
@@ -249,7 +249,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cec8() {
             if (func_ov000_020a0bf8(this, 32) != 0) {
                 SetCurrentFunc(&data_ov123_0218f7e0);
             } else if (mUnk_2cc == 0) {
-                func_02011e3c(30);
+                StopSeqAndClearRequest(30);
                 func_ov000_020a189c(1);
                 mTimeoutLatch = 1;
             }
@@ -284,7 +284,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
                 if (((mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000) == 0x63000) {
                     mCreateStep = 1;
                     func_ov123_0218d5a4();
-                    func_02012398(0x189, &mUnk_5c);
+                    StartSoundId(0x189, &mUnk_5c);
                 }
             }
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0 && mCreateStep == 1) {
@@ -351,7 +351,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
     } else if (v1 != -1) {
         if (mUnk_2cc == 0) {
             func_0204d08c();
-            func_02011e3c(30);
+            StopSeqAndClearRequest(30);
             func_ov000_020a189c(2);
         }
     }
@@ -440,7 +440,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
 
 s32 UnkStruct_ov123_0218c7c0::AdvanceOnExecute() {
     if (mSoundPending != 0) {
-        if (func_02011dd4() != 0) {
+        if (IsCurrentSeqSlotEmpty() != 0) {
             func_02011d94(29);
             mSoundPending = 0;
         }

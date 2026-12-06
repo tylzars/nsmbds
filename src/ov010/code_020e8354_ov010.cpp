@@ -100,7 +100,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             func_02022134(0x1d, emitterPos);
             s32 emitterArgument = -0xa0000 - data_ov000_020cad94[data_02085a7c];
             func_020220d8(0x1e, emitterPos, &emitterArgument);
-            func_02012398(0x177, &mPos);
+            StartSoundId(0x177, &mPos);
             RemoveFromPool();
         } else if (ApplyFourthKindContact() != 0) {
             mUnk_7c = 0;
@@ -145,17 +145,17 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
             emitterPos.y = verticalPos;
             emitterPos.z = 0x101000;
             if (GetBlueShellSlideKind(object) == 1) {
-                func_02012398(0x1b4, &mPos);
+                StartSoundId(0x1b4, &mPos);
                 func_02022220(emitterPos);
                 return 1;
             }
             if (GetBlueShellSlideKind(object) == 2) {
-                func_02012398(0x1b4, &mPos);
+                StartSoundId(0x1b4, &mPos);
                 func_02022220(emitterPos);
                 return 1;
             }
             if (func_ov010_020e8410_inline(object)) {
-                func_02012398(0x70, &mPos);
+                StartSoundId(0x70, &mPos);
                 func_02022220(emitterPos);
             } else {
                 if (func_ov000_02098dd8(mPos.y, collider, object->mUnk_11e) != 0) {

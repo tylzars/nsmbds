@@ -129,7 +129,7 @@ void UnkStruct_020e59dc::func_ov008_020cd664() {}
 void UnkStruct_020e59dc::func_ov008_020cd5e8() {
     u16 k = data_02087650[data_02087634].mPressedBits;
     if ((k & 1) != 0) {
-        func_02012398(0x2c, 0);
+        StartSoundId(0x2c, 0);
         func_020131fc(9, mUnk_5bb);
         return;
     }
@@ -158,7 +158,7 @@ void UnkStruct_020e59dc::func_ov008_020cd54c() {
     if (mUnk_5b0 != 0) {
         return;
     }
-    func_02012398(0x16, 0);
+    StartSoundId(0x16, 0);
     func_ov008_020cd520(0);
     if (mUnk_5ba != 0) {
         mUnk_5bb = mUnk_5bb - 1;

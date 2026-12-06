@@ -61,14 +61,14 @@ const s32 data_ov128_020fb8d4[4] = {0x0, 0xc, 0xc, 0xf};
 s32 UnkStruct_020db350::TryInitOnCreate() {
     data_0208b594 = 17;
     LoadSubBg3();
-    u8 *v1 = (u8 *) func_020087f0(0xcd14);
-    void *v2 = func_020087f0(0xcd07);
+    u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(0xcd14);
+    void *v2 = LoadFileToHeapAndStoreCache(0xcd07);
     func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(v2, 0, 256);
     func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v2, 0, 256);
-    func_020087c0(v1);
-    func_020087c0(v2);
+    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(v2);
     data_0208b590 = 24;
     ResetCardsAndCounters();
     mUnk_2520.ResetView();

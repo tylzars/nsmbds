@@ -370,7 +370,7 @@ s32 NetNokonoko::Release() {
 }
 
 s32 NetNokonoko::ReactToHazard() {
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     mUnk_120.func_ov000_020a4658();
     mUnk_2bd = mUnk_3e2;
     mUnk_dc.y = -0x4000;
@@ -387,7 +387,7 @@ s32 NetNokonoko::func_ov034_02142138(const Unk0216c014 *a) {
     }
     v2 = (s64) (mUnk_5c.y + a->mUnk_08);
     v2 = v2 + 0x1000;
-    s32 v3 = func_ov000_020a6d18(v1, v2);
+    s32 v3 = GetTileValueAtFixedPos(v1, v2);
     if (v3 & 0x4000000) {
         if ((u32) v3 >= 0x4000002) {
             return v3;

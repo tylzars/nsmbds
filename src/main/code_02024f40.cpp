@@ -31,8 +31,8 @@ s32 UnkStruct_0203d330::Release() {
         delete[] mUnk_64;
         mUnk_64 = 0;
     }
-    func_ov130_0212b9b0();
+    ClearFourWordTable();
     func_02024f1c();
-    func_02023f04(0);
+    SetCaptureOutputFromLevel(0);
     return 1;
 }

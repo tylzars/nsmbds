@@ -114,7 +114,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
                 soundPos.x = data_ov000_020cae1c[slotIndex] + data_ov000_020cada4[slotIndex] + 0x40000;
                 soundPos.y = player->mUnk_5c.y;
                 soundPos.z = 0;
-                func_02012398(104, &soundPos);
+                StartSoundId(104, &soundPos);
             }
             if (mTimer == 0) {
                 mTimer = ((func_ov000_0209a0e8() >> 16) & 0x3f) + 240;
@@ -145,7 +145,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
                     createPos.y = -(data_ov000_020cad94[mSlotIndex] + data_ov042_0215180c[i]);
                     createPos.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
-                    func_02012398(104, &createPos);
+                    StartSoundId(104, &createPos);
                 }
             }
         }
@@ -173,7 +173,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
                     createPos.y = -(data_ov000_020cad94[mSlotIndex] + data_ov042_0215180c[i]);
                     createPos.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
-                    func_02012398(104, &createPos);
+                    StartSoundId(104, &createPos);
                 }
             }
         }

@@ -100,7 +100,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
         } else {
             mRotation.mUnk_04 = mRotation.mUnk_04 + 0x800;
         }
-        func_02012314(0x136, &mPos);
+        StartSoundIdUnlessRunning(0x136, &mPos);
         UpdatePos();
         if (ApplyFirstKindContact() == 0) {
             if (func_0200aed8(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0 ||

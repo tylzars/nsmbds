@@ -94,7 +94,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
                 UnkStruct_02039208 *v6 = &v1->mUnk_5c;
                 UnkStruct_02039208 v3 = *v6;
-                func_02012290(0x16a, &v3);
+                StartSoundIdStacked(0x16a, &v3);
             }
         }
         return 1;
@@ -125,7 +125,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156124() {
                 if (mUnk_41c == 2 && mUnk_41a == 10) {
                     UnkStruct_02039208 v3 = mUnk_404->mUnk_5c;
                     if (mUnk_41e == 0) {
-                        func_02012290(0x16a, &v3);
+                        StartSoundIdStacked(0x16a, &v3);
                     }
                 }
                 if (mUnk_41a == 1) {

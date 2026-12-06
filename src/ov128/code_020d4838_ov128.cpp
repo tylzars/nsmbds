@@ -19,28 +19,28 @@ UnkStruct_020d0eac *func_ov128_020d49b4(void) {
 }
 
 void UnkStruct_020d0eac::LoadMainAndSubBg3() {
-    void *v1 = func_020087f0(0xd000);
-    void *v2 = func_020087f0(0xd002);
-    void *v3 = func_020087f0(0xd001);
+    void *v1 = LoadFileToHeapAndStoreCache(0xd000);
+    void *v2 = LoadFileToHeapAndStoreCache(0xd002);
+    void *v3 = LoadFileToHeapAndStoreCache(0xd001);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1214;
     func_02067258(v1, (u16 *) G2_GetBG3CharPtr());
     GX_LoadBG3Scr(v2, 0, 2048);
     GX_LoadBGPltt(v3, 96, 416);
     data_0208b594 |= 8;
-    func_020087c0(v1);
-    func_020087c0(v2);
-    func_020087c0(v3);
-    v1 = func_020087f0(0xd003);
-    v2 = func_020087f0(0xd005);
-    v3 = func_020087f0(0xd004);
+    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(v2);
+    FreeBlockIfNotNull(v3);
+    v1 = LoadFileToHeapAndStoreCache(0xd003);
+    v2 = LoadFileToHeapAndStoreCache(0xd005);
+    v3 = LoadFileToHeapAndStoreCache(0xd004);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x614;
     func_02067258(v1, (u16 *) G2S_GetBG3CharPtr());
     GXS_LoadBG3Scr(v2, 0, 2048);
     GXS_LoadBGPltt(v3, 96, 416);
     data_0208b590 |= 8;
-    func_020087c0(v1);
-    func_020087c0(v2);
-    func_020087c0(v3);
+    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(v2);
+    FreeBlockIfNotNull(v3);
 }

@@ -64,7 +64,7 @@ BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
                 continue;
             }
             SetPointValue(mUnk_5c.x, mUnk_5c.y, 1);
-            func_02012398(0x17f, &mUnk_5c);
+            StartSoundId(0x17f, &mUnk_5c);
             func_ov000_0209ab90(4, 0, mUnk_8c.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
             if (mUnk_33c != 0) {

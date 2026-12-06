@@ -117,12 +117,12 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     void *v2;
     SetScreenGap(32);
     LoadSubBg3();
-    v1 = func_020087f0(0xcd14);
-    v2 = func_020087f0(0xcd07);
+    v1 = LoadFileToHeapAndStoreCache(0xcd14);
+    v2 = LoadFileToHeapAndStoreCache(0xcd07);
     func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v2, 0, 256);
-    func_020087c0(v1);
-    func_020087c0(v2);
+    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(v2);
     data_0208b594 = 17;
     data_0208b590 = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;

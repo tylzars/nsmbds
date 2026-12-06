@@ -19,7 +19,7 @@ struct Unk020c2abc {
     /* 08 */ s32 mUnk_08;
 };
 
-u32 func_ov000_020a9cf4(u32 a, u16 b);
+u32 GetTileValueAt(u32 coordColumn, u16 coordRow);
 s32 func_ov000_020aab74(void *a, s32 b);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 

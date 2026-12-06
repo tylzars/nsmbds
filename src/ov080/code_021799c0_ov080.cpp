@@ -249,7 +249,7 @@ BOOL Gasagoso::func_ov080_0217b190() {
             v4 = -v4;
         }
         if (v4 <= 0x60) {
-            func_02012398(0xa0, &mUnk_5c);
+            StartSoundId(0xa0, &mUnk_5c);
             SetCurrentFunc(&data_ov080_0217db00);
             mUnk_5fe = 0;
         }
@@ -264,7 +264,7 @@ BOOL Gasagoso::func_ov080_0217b104() {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         if (func_ov080_0217b224() != 0) {
-            func_02012398(0xa0, &mUnk_5c);
+            StartSoundId(0xa0, &mUnk_5c);
             if (mUnk_604 != 0) {
                 SetCurrentFunc(&data_ov080_0217daf0);
             } else {
@@ -487,13 +487,13 @@ void Gasagoso::func_ov080_0217aa14() {
     if (v1 == 0x1000 || v1 == 0x2000) {
         if (mUnk_5dc >= 0x8000) {
             mUnk_5dc = v1;
-            func_02012398(0xa1, &mUnk_5c);
+            StartSoundId(0xa1, &mUnk_5c);
         }
     }
     if (v1 == 0xe000 || v1 == 0xf000) {
         if (mUnk_5dc < 0x8000) {
             mUnk_5dc = v1;
-            func_02012398(0xa1, &mUnk_5c);
+            StartSoundId(0xa1, &mUnk_5c);
         }
     }
 }
@@ -579,7 +579,7 @@ BOOL Gasagoso::func_ov080_0217a6c0() {
         mUnk_cc.x = 0;
         mUnk_cc.y = 0x4000;
         mUnk_bc = -0x500;
-        func_02012398(0x9f, &mUnk_5c);
+        StartSoundId(0x9f, &mUnk_5c);
     } else if (v1 != -1) {
         func_ov000_020a08a4();
         func_ov000_0209c85c();

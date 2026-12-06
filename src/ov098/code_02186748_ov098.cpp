@@ -258,7 +258,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         SetCurrentFunc(&gStripStruckFuncEntry);
         if (mUnk_2cd == 0) {
             mUnk_2cd = 0x10;
-            func_02012398(0x70, &mUnk_5c);
+            StartSoundId(0x70, &mUnk_5c);
         }
         return TRUE;
     }

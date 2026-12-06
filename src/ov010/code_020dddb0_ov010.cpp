@@ -678,7 +678,7 @@ BOOL UnkStruct_021261d4::AdvanceBeingCarriedState() {
         mUnk_2bd = func_02020608(mUnk_11e)->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             mUnk_120.func_ov000_020a4658();
-            func_02012398(0x70, &mUnk_5c);
+            StartSoundId(0x70, &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
@@ -976,7 +976,7 @@ s32 UnkStruct_021261d4::DrawObject() {
 }
 
 s32 UnkStruct_021261d4::ReactToHazard() {
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     if (mUnk_340 != 0) {
         if (mUnk_340 == 9) {
             StopSlide();

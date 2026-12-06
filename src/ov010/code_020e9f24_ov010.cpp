@@ -38,7 +38,7 @@ void TileFollower::AdvanceSteepRiseRight() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 12) {
             if (tileValue == 13) {
                 StartSteepRiseLeft();
@@ -85,7 +85,7 @@ void TileFollower::AdvanceSteepRiseLeft() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 13) {
             if (tileValue == 12) {
                 StartSteepRiseRight();
@@ -135,7 +135,7 @@ void TileFollower::AdvanceSteepLowerRight() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 14) {
             if (tileValue == 15) {
                 StartSteepLowerLeft();
@@ -185,7 +185,7 @@ void TileFollower::AdvanceSteepLowerLeft() {
         lookupPos.mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue != 15) {
             if (tileValue == 14) {
                 StartSteepLowerRight();
@@ -318,7 +318,7 @@ void TileFollower::StartOnLeftTileOrFall() {
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;
         lookupPos.mUnk_04 -= 0x10000;
-        s32 tileValue = func_ov000_020a6d18(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
         if (tileValue == 6) {
             func_ov010_020f10c0();
         } else if (tileValue == 4) {

@@ -94,7 +94,7 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
                             CreateEmitterAt(0x77, &v1);
                             CreateEmitterAt(0x78, &v1);
                         }
-                        func_02012398(0x70, &v1);
+                        StartSoundId(0x70, &v1);
                     }
                 }
             }

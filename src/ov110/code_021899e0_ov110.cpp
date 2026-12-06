@@ -110,7 +110,7 @@ void WAwa::func_ov110_0218a2ec(s32 a) {
         v1->mUnk_b4 = mUnk_4a4[a].mUnk_04;
         v1->mUnk_cc.y = mUnk_4a4[a].mUnk_08;
         mUnk_4ce[a] = a;
-        func_02012398(0x15e, &mUnk_5c);
+        StartSoundId(0x15e, &mUnk_5c);
     } else {
         mUnk_4d3[a] = -1;
         mUnk_4ca[a] = 0;

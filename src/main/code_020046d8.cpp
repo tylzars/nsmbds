@@ -90,7 +90,7 @@ s32 func_02005100(u32 a, u32 b) {
     if (func_02005100_inline(data_020887fc)) {
         return 0;
     }
-    func_02012398(a, 0);
+    StartSoundId(a, 0);
     return b;
 }
 
@@ -152,9 +152,9 @@ void func_02004f3c(void) {
     func_0200e508();
     func_0200700c();
     if (a != 0) {
-        func_020125d4();
+        InitSoundArchiveOnMemory();
     } else {
-        func_020125e8();
+        InitSoundHeapAndCapture();
     }
     func_02043d10();
     data_0208fb98 = (Unk0201f3a4B **) data_0203997c;
@@ -231,7 +231,7 @@ void func_02004d90(s32 p) {
 
     a = ConnectionMB_IsMultiBootChild();
     if (a != 0) {
-        func_020125e8();
+        InitSoundHeapAndCapture();
     }
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV000_ID);
     func_02004dfc(a);

@@ -120,16 +120,16 @@ s32 UnkStruct_02138bc8::TryInitOnCreate() {
     for (v5 = 0; v5 < mUnk_c6e; v5++) {
         data_ov130_0213acd4[v5] = func_ov130_02132dac(data_ov130_0213acd0[v5]);
     }
-    func_02008784(0xc80d, G2_GetBG2CharPtr());
-    v12 = func_020087f0(0xc809);
+    LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
+    v12 = LoadFileToHeapAndStoreCache(0xc809);
     GX_LoadBGPltt(v12, 0, 0x200);
-    func_020087c0(v12);
-    func_02008784(0xd803, G2_GetBG1ScrPtr());
-    func_02008784(0xc807, G2_GetBG2ScrPtr());
-    func_02008784(0xc80e, (void *) HW_OBJ_VRAM);
-    v12 = func_020087f0(0xc80a);
+    FreeBlockIfNotNull(v12);
+    LoadCompressedFileInto(0xd803, G2_GetBG1ScrPtr());
+    LoadCompressedFileInto(0xc807, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+    v12 = LoadFileToHeapAndStoreCache(0xc80a);
     GX_LoadOBJPltt(v12, 0, 0x200);
-    func_020087c0(v12);
+    FreeBlockIfNotNull(v12);
     func_02023ba8(0, 0);
     func_02023b94(0, 0);
     data_0208b594 = 0x16;
@@ -149,15 +149,15 @@ s32 UnkStruct_02138bc8::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4008;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
-    func_02008784(0xc80d, G2S_GetBG2CharPtr());
-    v12 = func_020087f0(0xc809);
+    LoadCompressedFileInto(0xc80d, G2S_GetBG2CharPtr());
+    v12 = LoadFileToHeapAndStoreCache(0xc809);
     GXS_LoadBGPltt(v12, 0, 0x200);
-    func_020087c0(v12);
-    func_02008784(0xc808, G2S_GetBG2ScrPtr());
-    func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
-    v12 = func_020087f0(0xc80a);
+    FreeBlockIfNotNull(v12);
+    LoadCompressedFileInto(0xc808, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    v12 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v12, 0, 0x200);
-    func_020087c0(v12);
+    FreeBlockIfNotNull(v12);
     func_02023b44(0, 0);
     data_0208b590 = 0x14;
     v6 = 0;
@@ -426,7 +426,7 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
                 for (v2 = 0; v2 < mUnk_c6e; v2++) {
                     mUnk_1a4[v2].mUnk_50 = 0;
                 }
-                func_02008784(0xd804, G2_GetBG1ScrPtr());
+                LoadCompressedFileInto(0xd804, G2_GetBG1ScrPtr());
                 func_ov130_0212b04c();
                 for (v2 = 0; v2 < mUnk_c6e; v2++) {
                     mUnk_1a4[v2].func_ov130_0212a478(mUnk_c89);
@@ -753,7 +753,7 @@ void UnkStruct_02138bc8::func_ov130_0212b9d4() {
     }
 }
 
-void func_ov130_0212b9b0(void) {
+void ClearFourWordTable(void) {
     s32 v1;
     for (v1 = 0; v1 < 4; v1++) {
         data_ov130_0213ac68[v1] = 0;
@@ -963,17 +963,17 @@ void UnkStruct_02138bc8::func_ov130_0212b04c() {
     s32 v1;
     s32 v2;
     if (data_ov130_0213acd0[data_020887f0] == 0) {
-        func_02008784(0xd813, G2_GetBG2ScrPtr());
-        func_02008784(0xd813, G2S_GetBG2ScrPtr());
+        LoadCompressedFileInto(0xd813, G2_GetBG2ScrPtr());
+        LoadCompressedFileInto(0xd813, G2S_GetBG2ScrPtr());
         v1 = 0x10000;
         if (mUnk_c74 == 3) {
-            func_02008784(0xd81a, G2S_GetBG3CharPtr());
-            func_02008784(0xd811, G2S_GetBG3ScrPtr());
+            LoadCompressedFileInto(0xd81a, G2S_GetBG3CharPtr());
+            LoadCompressedFileInto(0xd811, G2S_GetBG3ScrPtr());
             mUnk_c54 = 61;
             v2 = 1;
         } else {
-            func_02008784(0xd81a, G2_GetBG3CharPtr());
-            func_02008784(0xd811, G2_GetBG3ScrPtr());
+            LoadCompressedFileInto(0xd81a, G2_GetBG3CharPtr());
+            LoadCompressedFileInto(0xd811, G2_GetBG3ScrPtr());
             v2 = 0;
             if (mUnk_c74 == 2) {
                 mUnk_c54 = -19;
@@ -982,17 +982,17 @@ void UnkStruct_02138bc8::func_ov130_0212b04c() {
             }
         }
     } else {
-        func_02008784(0xc807, G2_GetBG2ScrPtr());
-        func_02008784(0xc807, G2S_GetBG2ScrPtr());
+        LoadCompressedFileInto(0xc807, G2_GetBG2ScrPtr());
+        LoadCompressedFileInto(0xc807, G2S_GetBG2ScrPtr());
         v1 = 0x1000;
         if (mUnk_c74 == 3) {
-            func_02008784(0xd81b, G2S_GetBG3CharPtr());
-            func_02008784(0xd812, G2S_GetBG3ScrPtr());
+            LoadCompressedFileInto(0xd81b, G2S_GetBG3CharPtr());
+            LoadCompressedFileInto(0xd812, G2S_GetBG3ScrPtr());
             mUnk_c54 = 61;
             v2 = 1;
         } else {
-            func_02008784(0xd81b, G2_GetBG3CharPtr());
-            func_02008784(0xd812, G2_GetBG3ScrPtr());
+            LoadCompressedFileInto(0xd81b, G2_GetBG3CharPtr());
+            LoadCompressedFileInto(0xd812, G2_GetBG3ScrPtr());
             v2 = 0;
             if (mUnk_c74 == 2) {
                 mUnk_c54 = -19;

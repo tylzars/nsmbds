@@ -126,7 +126,7 @@ BOOL UnkStruct_021291d0::AdvanceGrowPartQuadBarLength(s32 argument) {
         default:
             if (step == 1) {
                 mCurrentFuncStep = step + 1;
-                func_02012398(0x4f, &mUnk_5c);
+                StartSoundId(0x4f, &mUnk_5c);
             }
             mPartQuadBarLength = mPartQuadBarLength + 0x1000;
             if (mPartQuadBarLength > 0x30000) {

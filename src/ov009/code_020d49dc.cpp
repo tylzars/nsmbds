@@ -99,7 +99,7 @@ void UnkStruct_020d5238::func_ov009_020d4fbc() {
     mStateFrames = 0;
     mUnk_12c = 0x7000;
     mUnk_122 = 0;
-    func_02012398(0x105, &mUnk_5c);
+    StartSoundId(0x105, &mUnk_5c);
 }
 
 void UnkStruct_020d5238::func_ov009_020d4f20() {
@@ -113,7 +113,7 @@ void UnkStruct_020d5238::func_ov009_020d4f20() {
         mStateFrames = 0;
         mUnk_122 = 0;
         mUnk_12c = 0x16000;
-        func_02012398(0x102, &mUnk_5c);
+        StartSoundId(0x102, &mUnk_5c);
     } else {
         mStateFrames++;
     }
@@ -143,7 +143,7 @@ void UnkStruct_020d5238::func_ov009_020d4dd8() {
         } else if (mStateFrames >= 0x28) {
             mStateFrames = 0;
             mUnk_120 = mUnk_120 | 1;
-            func_02012398(0x102, &mUnk_5c);
+            StartSoundId(0x102, &mUnk_5c);
         }
     }
     if (mCreator->mState != 6) {

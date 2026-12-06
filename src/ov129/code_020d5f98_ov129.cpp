@@ -67,16 +67,16 @@ UnkStruct_020d9000 *func_ov129_020d9000(void) {
 s32 UnkStruct_020d9000::TryInitOnCreate() {
     SetScreenGap(16);
     LoadMainBg3();
-    void *bgCharsFile = func_020087f0(0xcd13);
-    void *bgPaletteFile = func_020087f0(0xcd05);
-    void *bgScreenFile = func_020087f0(0xcd06);
+    void *bgCharsFile = LoadFileToHeapAndStoreCache(0xcd13);
+    void *bgPaletteFile = LoadFileToHeapAndStoreCache(0xcd05);
+    void *bgScreenFile = LoadFileToHeapAndStoreCache(0xcd06);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x410;
     func_02067258(bgCharsFile, (u16 *) G2_GetBG2CharPtr());
     GX_LoadBGPltt(bgPaletteFile, 448, 64);
     GX_LoadBG2Scr(bgScreenFile, 0, 2048);
-    func_020087c0(bgCharsFile);
-    func_020087c0(bgPaletteFile);
-    func_020087c0(bgScreenFile);
+    FreeBlockIfNotNull(bgCharsFile);
+    FreeBlockIfNotNull(bgPaletteFile);
+    FreeBlockIfNotNull(bgScreenFile);
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
@@ -84,14 +84,14 @@ s32 UnkStruct_020d9000::TryInitOnCreate() {
     LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *objCharsFile = func_020087f0(0xcd14);
-    void *objPaletteFile = func_020087f0(0xcd07);
+    void *objCharsFile = LoadFileToHeapAndStoreCache(0xcd14);
+    void *objPaletteFile = LoadFileToHeapAndStoreCache(0xcd07);
     func_02067258(objCharsFile, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
     func_02067258(objCharsFile, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
-    func_020087c0(objCharsFile);
-    func_020087c0(objPaletteFile);
+    FreeBlockIfNotNull(objCharsFile);
+    FreeBlockIfNotNull(objPaletteFile);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mUnk_c0.ResetView();
     if (mUnk_129c.LoadModelsAndStart() == 0) {
@@ -296,20 +296,20 @@ static inline Unk020d9000Fn func_ov129_020d78a4_inline() {
 void LoadChangeIconsToSubObjVram(void) {
     u8 *iconDest = func_ov129_020d87a0_inline() + 0x3000;
     for (s32 i = 0; i < 4; i++) {
-        void *iconFile = func_020087f0(gChangeIconFileIds[i]);
+        void *iconFile = LoadFileToHeapAndStoreCache(gChangeIconFileIds[i]);
         func_02067258(iconFile, (u16 *) iconDest);
         iconDest += 1024;
-        func_020087c0(iconFile);
+        FreeBlockIfNotNull(iconFile);
     }
 }
 
 void LoadKonomamaIconsToSubObjVram(void) {
     u8 *iconDest = func_ov129_020d87a0_inline() + 0x3000;
     for (s32 i = 0; i < 4; i++) {
-        void *iconFile = func_020087f0(gKonomamaIconFileIds[i]);
+        void *iconFile = LoadFileToHeapAndStoreCache(gKonomamaIconFileIds[i]);
         func_02067258(iconFile, (u16 *) iconDest);
         iconDest += 1024;
-        func_020087c0(iconFile);
+        FreeBlockIfNotNull(iconFile);
     }
 }
 

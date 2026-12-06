@@ -152,7 +152,7 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
                 data_0208883c |= 0x8000;
             } else {
                 data_02088f2c = 0;
-                func_02011e3c(30);
+                StopSeqAndClearRequest(30);
                 data_02088f48.mUnk_00.func_02007c44();
                 data_02088f48.mUnk_00.func_02007bfc();
                 func_020131fc(4, 0);

@@ -65,17 +65,17 @@ void UnkStruct_020bbd50::func_v36() {
     reg_GX_DISPCNT &= 0xffcfffef;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *v1 = func_020087f0(0xd404);
+    void *v1 = LoadFileToHeapAndStoreCache(0xd404);
     u16 *a = (u16 *) HW_OBJ_VRAM;
     u16 *b = (u16 *) HW_DB_OBJ_VRAM;
     func_02067258(v1, a + 0x2000);
     func_02067258(v1, b + 0x2000);
-    func_020087c0(v1);
-    v1 = func_020087f0(0xd403);
+    FreeBlockIfNotNull(v1);
+    v1 = LoadFileToHeapAndStoreCache(0xd403);
     func_02007684(v1, 256);
     GX_LoadOBJPltt(v1, 256, 256);
     GXS_LoadOBJPltt(v1, 256, 256);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     ResetButtonsParticlesAndTileSlots();
     func_02006674(1);
     G3X_SetFog(0, 0, 2, 4096);
@@ -123,17 +123,17 @@ BOOL UnkStruct_020bbd50::func_v27() {
 }
 
 void UnkStruct_020bbd50::LoadSubBg3() {
-    void *v1 = func_020087f0(52480);
+    void *v1 = LoadFileToHeapAndStoreCache(52480);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
     func_02067258(v1, (u16 *) G2S_GetBG3CharPtr());
-    func_020087c0(v1);
-    v1 = func_020087f0(0xcd01);
+    FreeBlockIfNotNull(v1);
+    v1 = LoadFileToHeapAndStoreCache(0xcd01);
     GXS_LoadBGPltt(v1, 96, 416);
-    func_020087c0(v1);
-    v1 = func_020087f0(0xcd02);
+    FreeBlockIfNotNull(v1);
+    v1 = LoadFileToHeapAndStoreCache(0xcd02);
     GXS_LoadBG3Scr(v1, 0, 2048);
-    func_020087c0(v1);
+    FreeBlockIfNotNull(v1);
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -229,10 +229,10 @@ void UnkStruct_020bb4d0::func_v36() {
     GX_SetBankForBGExtPltt(0);
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
-    data_ov128_02104398 = func_020087f0(0xd404);
+    data_ov128_02104398 = LoadFileToHeapAndStoreCache(0xd404);
     u16 *a = (u16 *) HW_OBJ_VRAM;
     func_02067258(data_ov128_02104398, a + 0x2000);
-    data_ov128_02104394 = func_020087f0(0xd403);
+    data_ov128_02104394 = LoadFileToHeapAndStoreCache(0xd403);
     GX_LoadOBJPltt(data_ov128_02104394, 256, 256);
     GXS_LoadOBJPltt(data_ov128_02104394, 256, 256);
     ResetVramAllocators();
@@ -301,8 +301,8 @@ void UnkStruct_020bb4d0::ProcessDeleteResult(s32 a) {
         NNS_G3dGlbLightVector(1, 0, -2896, -2896);
         NNS_G3dGlbLightColor(1, 0x7fff);
         func_ov128_020bb91c();
-        func_020087c0(data_ov128_02104398);
-        func_020087c0(data_ov128_02104394);
+        FreeBlockIfNotNull(data_ov128_02104398);
+        FreeBlockIfNotNull(data_ov128_02104394);
     }
     data_ov130_0213ace0 = 0;
     UnkStruct_020bb3b4::ProcessDeleteResult(a);

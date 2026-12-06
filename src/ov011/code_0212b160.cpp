@@ -740,28 +740,28 @@ void UnkStruct_0212c2e4::func_ov011_0212b878(s32 b) {
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b864(u32 b, UnkStruct_02039208 *c) {
-    func_02012314(b, c);
+    StartSoundIdUnlessRunning(b, c);
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b84c(u32 b, UnkStruct_02039208 *c, s32 d) {
-    func_020122d0(b, c, d);
+    StartSoundIdUnlessRunningWithVolume(b, c, d);
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b838(u32 b, UnkStruct_02039208 *c) {
-    func_02012290(b, c);
+    StartSoundIdStacked(b, c);
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b820(u32 b, UnkStruct_02039208 *c, s32 d) {
-    func_0201224c(b, c, d);
+    StartSoundIdStackedWithVolume(b, c, d);
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b810(u32 b) {
-    func_020121e4(b);
+    StopSoundId(b);
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b7f0(s32 b) {
     func_0204e87c(b, 30);
-    func_02011e3c(b);
+    StopSeqAndClearRequest(b);
 }
 
 void UnkStruct_0212c2e4::func_ov011_0212b7bc(s32 b) {
@@ -779,7 +779,7 @@ void UnkStruct_0212c2e4::func_ov011_0212b740(s32 b) {
         return;
     }
     mUnk_77c |= 0x800000;
-    func_02011dc4(b);
+    SetSoundRequest(b);
     mUnk_798 = b;
 }
 

@@ -171,13 +171,13 @@ void func_0202337c(u32 b) {
     a = ConnectionMB_IsMultiBootChild();
     func_ov130_02123904();
     if (a != 0) {
-        func_02023f04((u8) ((u32 *) &data_02088bdc.mUnk_248.mUnk_08[13][7])[17]);
+        SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mUnk_248.mUnk_08[13][7])[17]);
     }
     func_02004dfc(a);
     if (a == 0) {
         func_ov130_02122f74(0);
     }
-    func_02023318((Unk02022cb4 *) func_020087f0(0x6c0));
+    func_02023318((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6c0));
     data_02039814 = (void (*)(void)) func_020236a4;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0203981c = func_02023670;

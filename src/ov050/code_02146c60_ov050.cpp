@@ -174,7 +174,7 @@ void UnkStruct_021483c4::ReactToGroundPoundDive() {
         CreateEmitterAt(0xbb, &v3);
         CreateEmitterAt(0xbc, &v3);
     }
-    func_02012398(0x70, &v2);
+    StartSoundId(0x70, &v2);
     mUnk_340 = 0;
     SetCurrentFunc(func_ov050_02146c60_inline5(), 1);
 }
@@ -375,7 +375,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
         if (mUnk_5c.y + 0xc000 > v4) {
             UnkStruct_02039208 v5(mUnk_5c.x, v4, mUnk_5c.z);
             func_020221fc(v5);
-            func_02012398(0x173, &mUnk_5c);
+            StartSoundId(0x173, &mUnk_5c);
             func_ov054_021646e0(mUnk_5c.x, 1);
             SetCurrentFunc(func_ov050_02146c60_inline11(), 0);
             return 1;
@@ -459,7 +459,7 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
             if (mUnk_5c.y + 0xc000 < v7) {
                 UnkStruct_02039208 v8(mUnk_5c.x, v7, mUnk_5c.z);
                 func_020221fc(v8);
-                func_02012398(0x173, &mUnk_5c);
+                StartSoundId(0x173, &mUnk_5c);
                 func_ov054_021646e0(mUnk_5c.x, 1);
                 mUnk_cc.x = data_ov050_021482f4[mUnk_4c0][mUnk_2bd];
                 mUnk_cc.y = -0x1800;
@@ -527,7 +527,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
         if (mUnk_5c.y + 0x8000 < v3 && mUnk_4c2 == 0) {
             UnkStruct_02039208 v4(mUnk_5c.x, v3, mUnk_5c.z);
             func_020221fc(v4);
-            func_02012398(0x173, &mUnk_5c);
+            StartSoundId(0x173, &mUnk_5c);
             func_ov054_021646e0(mUnk_5c.x, 1);
             mUnk_4c2 = 1;
         }

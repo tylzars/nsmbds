@@ -150,12 +150,12 @@ void Crasher::func_ov108_0218a8c0() {
     }
     s32 v1 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
     if (v1 == 0x2000 && mUnk_504 == 0) {
-        func_02012398(0xa9, &mUnk_5c);
+        StartSoundId(0xa9, &mUnk_5c);
         mUnk_504 = 8;
     }
     if (v1 == 0x19000 || v1 == 0x1a000) {
         if (mUnk_504 == 0) {
-            func_02012398(0xa9, &mUnk_5c);
+            StartSoundId(0xa9, &mUnk_5c);
             mUnk_504 = 8;
         }
     }

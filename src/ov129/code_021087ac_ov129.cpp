@@ -58,12 +58,12 @@ UnkStruct_021087ac *func_ov129_0210d474() {
 }
 
 void UnkStruct_021087ac::LoadBgAndObjGraphics() {
-    void *objectChars = func_020087f0(0xe904);
-    void *objectPalette = func_020087f0(0xe905);
-    void *backgroundChars = func_020087f0(0xe900);
-    void *backgroundScreen = func_020087f0(0xe903);
-    void *foregroundScreen = func_020087f0(0xe902);
-    void *backgroundPalette = func_020087f0(0xdf02);
+    void *objectChars = LoadFileToHeapAndStoreCache(0xe904);
+    void *objectPalette = LoadFileToHeapAndStoreCache(0xe905);
+    void *backgroundChars = LoadFileToHeapAndStoreCache(0xe900);
+    void *backgroundScreen = LoadFileToHeapAndStoreCache(0xe903);
+    void *foregroundScreen = LoadFileToHeapAndStoreCache(0xe902);
+    void *backgroundPalette = LoadFileToHeapAndStoreCache(0xdf02);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
@@ -76,12 +76,12 @@ void UnkStruct_021087ac::LoadBgAndObjGraphics() {
     GX_LoadBGPltt(backgroundPalette, 256, 256);
     func_02067258(objectChars, (u16 *) 0x06400000);
     GX_LoadOBJPltt(objectPalette, 0, 256);
-    func_020087c0(backgroundChars);
-    func_020087c0(backgroundScreen);
-    func_020087c0(foregroundScreen);
-    func_020087c0(backgroundPalette);
-    func_020087c0(objectChars);
-    func_020087c0(objectPalette);
+    FreeBlockIfNotNull(backgroundChars);
+    FreeBlockIfNotNull(backgroundScreen);
+    FreeBlockIfNotNull(foregroundScreen);
+    FreeBlockIfNotNull(backgroundPalette);
+    FreeBlockIfNotNull(objectChars);
+    FreeBlockIfNotNull(objectPalette);
 }
 
 s32 GetTeamOfPlayer(s32 playerIndex) {

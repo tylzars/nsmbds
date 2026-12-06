@@ -91,13 +91,13 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
         player->mUnk_7b7 = 0;
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
-        func_02011e3c(0x3c);
+        StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
         player->func_ov010_0211f2a4();
         mTimerEndCount = 1;
         mTimer = 2;
         mFlagIndex = mUnk_33c - 1;
-        func_02012398(8, &mUnk_5c);
+        StartSoundId(8, &mUnk_5c);
         mBounds.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, (void *) FlagContacted,
                                     (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -434,8 +434,8 @@ s32 UnkStruct_0213b30c::DrawObject() {
         scalePair.mUnk_08 = 0x1000;
         drawOffset.mUnk_00 = 0;
         drawOffset.mUnk_02 = -8;
-        func_0200d578(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mUnk_5c.x, mUnk_5c.y, 0, 0, 0, &scalePair,
-                      *(u16 *) &angles.mUnk_08, &drawOffset, 0);
+        AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mUnk_5c.x, mUnk_5c.y, 0, 0, 0,
+                                  &scalePair, *(u16 *) &angles.mUnk_08, &drawOffset, 0);
     }
     return 1;
 }

@@ -81,7 +81,7 @@ BOOL Basabasa::func_ov027_0213c814() {
             mUnk_2bd = (((v1 & 0x80000000) >> 31)) ^ 1;
             s8 v4 = v3->mUnk_11e;
             func_ov000_0209ab90(1, 0, 0x18000, v4);
-            func_02012398(0x70, &mUnk_5c);
+            StartSoundId(0x70, &mUnk_5c);
             mUnk_dc.y = -0x4000;
             StartDefeatedFlight(data_ov000_020c4ed4[mUnk_2bd], 0, -0x300, 0);
             return TRUE;
@@ -115,7 +115,7 @@ BOOL Basabasa::func_ov027_0213c814() {
 BOOL Basabasa::func_ov027_0213c73c() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_54f);
     if (mCurrentFuncStep == 0) {
-        func_02012398(0xa5, &mUnk_5c);
+        StartSoundId(0xa5, &mUnk_5c);
         mUnk_c0 = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {

@@ -252,7 +252,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_0217336c() {
             UnkStruct_02039208 v4 = mUnk_560;
             UnkStruct_02039208 v5(0x1000, 0x1000, 0x1000);
             AddModelProjectileWithRotation(1, &v4, 0, mUnk_2bd, &v5, 0);
-            func_02012398(0x135, &mUnk_5c);
+            StartSoundId(0x135, &mUnk_5c);
             mUnk_5a6 = 3;
         }
         func_ov056_021736b4();
@@ -331,7 +331,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
         if (func_ov056_021737ac() != -1) {
             UnkStruct_02039208 v3 = mUnk_560;
             v3.AddKindThreeProjectile(mUnk_2bd);
-            func_02012398(0x168, &mUnk_5c);
+            StartSoundId(0x168, &mUnk_5c);
         }
         func_ov056_021736b4();
         mUnk_3f4.mUnk_90.func_0201feb8();

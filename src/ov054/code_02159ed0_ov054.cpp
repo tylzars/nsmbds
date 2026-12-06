@@ -246,7 +246,7 @@ BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
             return 0;
         }
         func_02022244(v4);
-        func_02012398(7, &v3);
+        StartSoundId(7, &v3);
         v6->mUnk_33c = data_ov000_020ca2a4.mUnk_00;
         v6->mUnk_334 = data_ov000_020ca2cc.mUnk_00;
         mUnk_600 = v6->mUnk_04;
@@ -517,7 +517,7 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
             }
             func_020200d4((s8) v7, 10);
             AddTransientToPool(0x16, &mUnk_5c, 0, 0, mUnk_11e, v3 | v1);
-            func_02012398(0x177, &mUnk_5c);
+            StartSoundId(0x177, &mUnk_5c);
             if (mUnk_5f0 >= 4) {
                 func_ov054_0215acd0(0xc0000);
             }

@@ -96,7 +96,7 @@ void Koopafire::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     UnkStruct_02039208 burstPos;
     func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
     func_02022220(burstPos);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov000_02099884(1);
 }
 
@@ -112,15 +112,15 @@ s32 Koopafire::ResolvePlayerContact() {
         UnkStruct_021284e8 *touchedObject = func_ov000_020a3d68(&mUnk_120);
         if (func_ov013_02139c88_inline(data_0208b350[touchedObject->mUnk_11e]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {
-                func_02012398(0x125, &mUnk_5c);
+                StartSoundId(0x125, &mUnk_5c);
                 return 1;
             }
             if (GetBlueShellSlideKind(touchedObject) == 2) {
-                func_02012398(0x125, &mUnk_5c);
+                StartSoundId(0x125, &mUnk_5c);
                 return 1;
             }
             if (func_ov013_02139c88_inline_s8(touchedObject->mPower) != 0) {
-                func_02012398(0x125, &mUnk_5c);
+                StartSoundId(0x125, &mUnk_5c);
                 return 1;
             }
             if (func_ov013_02139c88_inline_79c(touchedObject) == 0) {
@@ -439,7 +439,7 @@ BOOL Koopafire::AdvanceNormalState() {
     func_ov013_02138dec_inline(&emitterPos, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z + 0x1000);
     mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, mFirstEmitterId, emitterPos, 0, 0, 0, 0);
     mSecondEmitterHandle = func_02022824(mSecondEmitterHandle, mSecondEmitterId, emitterPos, 0, 0, 0, 0);
-    func_02012314(223, &mUnk_5c);
+    StartSoundIdUnlessRunning(223, &mUnk_5c);
     s32 contactResult = ResolvePlayerContact();
     if (contactResult != 0) {
         if (contactResult == 1) {

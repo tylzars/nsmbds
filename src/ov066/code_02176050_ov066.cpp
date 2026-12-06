@@ -180,7 +180,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178088(s32 a) {
         mUnk_120.mUnk_14.mUnk_08 = ((s64) data_ov066_021788b0.mUnk_08 * v9 + 0x800 >> 12);
         mUnk_120.mUnk_14.mUnk_0c = ((s64) data_ov066_021788b0.mUnk_0c * v10 + 0x800 >> 12);
         mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 & ~0x93;
-        func_02012398(0x7d, &mUnk_5c);
+        StartSoundId(0x7d, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v3 != -1) {
         func_ov000_020a08c4();
@@ -891,7 +891,7 @@ s32 UnkStruct_02178b04::Release() {
 }
 
 s32 UnkStruct_02178b04::ReactToHazard() {
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     mUnk_2bd = mUnk_3e2;
     func_ov066_02177a40();
     mUnk_3e4 = 1;
@@ -922,7 +922,7 @@ void UnkStruct_02178b04::ReactToEnemyContact() {
 void UnkStruct_02178b04::ReactToProjectile() {
     func_ov000_0209d694();
     func_ov000_0209ab90(4, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
     mUnk_120.func_ov000_020a47a0(this, &mUnk_580, 0);
@@ -944,9 +944,9 @@ void UnkStruct_02178b04::ReactToPlayerAttack() {
     s32 v2 = v1->mUnk_7b9;
     func_ov000_0209aa04(v2, 0, 0x18000, mUnk_11e);
     if ((u32) v2 < 8) {
-        func_02012398(v2 + 0x70, &mUnk_5c);
+        StartSoundId(v2 + 0x70, &mUnk_5c);
     } else {
-        func_02012398(0x77, &mUnk_5c);
+        StartSoundId(0x77, &mUnk_5c);
     }
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
@@ -961,7 +961,7 @@ void UnkStruct_02178b04::ReactToPlayerAttack() {
 void UnkStruct_02178b04::ReactToBlueShellSlide() {
     func_02020608(mUnk_11e);
     func_ov000_0209ab90(4, 0, 0x18000, mUnk_11e);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
     mUnk_120.func_ov000_020a47a0(this, &mUnk_580, 0);

@@ -103,7 +103,7 @@ void ShellGreenB::func_ov009_020d5a94() {
     }
     mCreator->mUnk_0c4.func_ov009_020cc304();
     mCreator->SetState(0xf);
-    func_02012398(0x103, NULL);
+    StartSoundId(0x103, NULL);
     SetState(3);
 }
 

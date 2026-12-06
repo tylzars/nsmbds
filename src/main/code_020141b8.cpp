@@ -71,7 +71,7 @@ void func_02017560(void) {
     data_0208adbc = &v;
     func_0201739c();
     EnableLcdPowerAndRestoreBacklight();
-    func_02012398(0xee, NULL);
+    StartSoundId(0xee, NULL);
     func_02017314();
     data_02039824 = func_02017274;
     func_02005198();
@@ -114,7 +114,7 @@ void func_0201739c(void) {
     v = func_02017274_inline() ? 0x13 : 0x12;
     data_0208adbc->func_02017bb0(&v);
     func_02014a44();
-    func_02011e3c(0);
+    StopSeqAndClearRequest(0);
 }
 
 void func_02017314(void) {
@@ -202,7 +202,7 @@ void func_02017184(void *a, u32 b) {
 }
 
 void func_02017164(void *a, u32 b) {
-    NNS_G2dFontInitUTF16((struct Unk02057268 *) a, func_020087f0(b));
+    NNS_G2dFontInitUTF16((struct Unk02057268 *) a, LoadFileToHeapAndStoreCache(b));
 }
 
 u32 func_02017134(void *a) {
@@ -1350,11 +1350,11 @@ void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, 
 }
 
 void func_0201486c(s32 a, s32 b, UnkStruct_020391e8 *c) {
-    func_0200d87c(data_ov011_0212f54c, a + 0x80, b + 0x60, 0, 0, 0, c, 0, NULL, 0);
+    AddMainOamEntriesWithScale(data_ov011_0212f54c, a + 0x80, b + 0x60, 0, 0, 0, c, 0, NULL, 0);
 }
 
 void func_02014824(s32 a, s32 b) {
-    func_0200d87c(&data_ov011_0212e9e8, a + 0xdc, b + 0x87, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&data_ov011_0212e9e8, a + 0xdc, b + 0x87, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 UnkStruct_020141b8::UnkStruct_020141b8() {}
@@ -1405,12 +1405,12 @@ void UnkStruct_020141b8::func_020145f8(s32 a, s32 b) {
         mUnk_76 = 0;
         return;
     }
-    func_0200d87c(&mUnk_00, a + 0x10, b + 0x30 + mUnk_74, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mUnk_00, a + 0x10, b + 0x30 + mUnk_74, 0, 0, 0, NULL, 0, NULL, 0);
     if (mUnk_75 != 1) {
         return;
     }
-    func_0200d87c(&mUnk_50, a + 0x90, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
-    func_0200d87c(&mUnk_40, a + 0x30, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mUnk_50, a + 0x90, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mUnk_40, a + 0x30, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void UnkStruct_020141b8::func_020144bc(s32 a, s32 b, s32 c) {
@@ -1419,12 +1419,12 @@ void UnkStruct_020141b8::func_020144bc(s32 a, s32 b, s32 c) {
     }
     if (mUnk_75 == 1) {
         s32 d = c + func_0201424c();
-        func_0200d87c(&data_ov011_0212ea00, b + func_02014240(a), d, 0, 0, 0, NULL, 0, NULL, 0);
-        func_0200d87c(&data_ov011_0212e700, b + func_02014234(a), d, 0, 0, 0, NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&data_ov011_0212ea00, b + func_02014240(a), d, 0, 0, 0, NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&data_ov011_0212e700, b + func_02014234(a), d, 0, 0, 0, NULL, 0, NULL, 0);
     } else {
         s32 d = c + func_02014220(a);
-        func_0200d87c(&data_ov011_0212ea00, b + func_02014214(a), d, 0, 0, 0, NULL, 0, NULL, 0);
-        func_0200d87c(&data_ov011_0212e700, b + func_02014208(a), d, 0, 0, 0, NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&data_ov011_0212ea00, b + func_02014214(a), d, 0, 0, 0, NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&data_ov011_0212e700, b + func_02014208(a), d, 0, 0, 0, NULL, 0, NULL, 0);
     }
 }
 
@@ -1437,24 +1437,24 @@ void UnkStruct_020141b8::func_0201443c() {
     void *p;
     s32 v[2];
 
-    p = func_020087f0(func_02017190(3));
+    p = LoadFileToHeapAndStoreCache(func_02017190(3));
     v[0] = 0;
     v[1] = 1;
     func_02014368(p, &v[0], 0x1d380);
     func_02014300(p, &v[1], 0x1d180);
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
 }
 
 void UnkStruct_020141b8::func_020143d0() {
     void *p;
     s32 v[2];
 
-    p = func_020087f0(func_02017190(4));
+    p = LoadFileToHeapAndStoreCache(func_02017190(4));
     v[0] = 17;
     v[1] = 18;
     func_02014368(p, &v[0], 0x1d380);
     func_02014300(p, &v[1], 0x1d180);
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
 }
 
 void UnkStruct_020141b8::func_02014368(void *a, s32 *b, u32 c) {

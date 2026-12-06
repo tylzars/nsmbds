@@ -298,9 +298,9 @@ BOOL UnkStruct_021897a0::func_ov100_02188050() {
         mUnk_6f4 = 0;
         mUnk_6f0 = 0;
         if (mUnk_6ec != 0) {
-            func_02012398(0xf4, &mUnk_5c);
+            StartSoundId(0xf4, &mUnk_5c);
         } else {
-            func_02012398(0xf3, &mUnk_5c);
+            StartSoundId(0xf3, &mUnk_5c);
         }
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_6ec != 0) {

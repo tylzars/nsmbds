@@ -159,7 +159,7 @@
 - A pool address loaded once into a saved register at the start of a block and used for every field and for `&p->f`
   after calls -> `T *const p = &data` at the start of an inline; a plain `T *p` is folded into `&data`.
 - A word read again after its bits were taken apart -> the first reads are bit-fields of a struct and the second is the
-  whole word; two reads of the same whole word are merged into one (func_0200d2a4, func_0200c32c).
+  whole word; two reads of the same whole word are merged into one (func_0200d2a4, AddSubOamEntriesUnscaled).
 - A byte loaded once and tested with `ands r1, r0, #n`, then used again as r0 in the next block -> one of the two reads
   is an 8-bit bit-field of a struct and the other a plain `*p`; two plain reads give `ands r0, r1` (func_0207f730).
 - A global table read again after a store to a member of `this` -> the table is declared as plain integers, not as a
@@ -690,10 +690,10 @@
 - `and #255` or a `lsl #16; lsr #16` pair at each call, not moved out of a loop, or a value cut to 16 bits just before a
   call with the cut not repeated in the loop around the call -> the callee's parameter is u8 or u16, not a cast at the
   call or in the local, which give other registers and another stack size (func_ov000_0209eefc, called by
-  func_ov000_020abcfc; func_ov000_020a9cf4, called by func_ov000_020a7818; `PM_GoSleepMode` calls
+  func_ov000_020abcfc; GetTileValueAt, called by func_ov000_020a7818; `PM_GoSleepMode` calls
   `PMi_SendSleepStart(u32 a, u16 b)`).
 - A stack argument kept in a register is loaded as a whole word whatever its width; the missing narrowing where it is
-  passed on shows that the parameter is already narrow (func_0200d578).
+  passed on shows that the parameter is already narrow (AddMainOamEntriesScrolled).
 - A caller that passes a word with no `lsl`/`lsr` to a function that reads it with `ldrh` from the stack -> the
   parameter is `u32` and the function reads its low half; matching the caller needs the type changed in the callee
   (UnkStruct_0212db78::func_ov011_0212d154).
@@ -982,7 +982,7 @@
   object built from the three members adds stack space (func_ov033_02143208).
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
   to another table; storing the two words through the members lets that other store move in between (func_0200d2a4,
-  func_0200c32c, func_0200bed4).
+  AddSubOamEntriesUnscaled, AddSubOamEntriesWithMatrix).
 - Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) ADDRESS;` (func_020496c0).
 - `v += w` and `u -= w` on pairs where each component of `w` is loaded once and stays in a register -> an inline for
   each with `const T &` for the second pair (ResolvePlayerContacts).

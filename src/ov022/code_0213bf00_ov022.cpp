@@ -71,7 +71,7 @@ BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
         mTimer = 60;
         mTimerTableIndex = 0;
     } else if (mCurrentFuncStep != -1) {
-        if (func_ov000_020a6d18(mUnk_5c.x + 0x8000, mUnk_5c.y - 0x8000) == 0) {
+        if (GetTileValueAtFixedPos(mUnk_5c.x + 0x8000, mUnk_5c.y - 0x8000) == 0) {
             func_ov000_02099884(1);
             return TRUE;
         }

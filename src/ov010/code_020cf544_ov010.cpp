@@ -119,7 +119,7 @@ BOOL UnkStruct_020cf544::func_ov010_020d07e8() {
             v1 = v2;
         }
         if (!func_ov010_020d060c(v1)) {
-            func_02012398(0x16c, &mUnk_5c);
+            StartSoundId(0x16c, &mUnk_5c);
             mUnk_2cc = 8;
             if (mUnk_cc.y < 0) {
                 mUnk_cc.y = -mUnk_cc.y;
@@ -215,7 +215,7 @@ void UnkStruct_020cf544::func_ov010_020d03a4() {
     CreateEmitterAt(0x78, &b);
     a.y += data_ov010_02121408[v1];
     func_ov000_0209c178(0x26, 0, &a);
-    func_02012290(0xa2, &mUnk_5c);
+    StartSoundIdStacked(0xa2, &mUnk_5c);
 }
 
 void UnkStruct_020cf544::func_ov010_020d030c() {
@@ -224,7 +224,7 @@ void UnkStruct_020cf544::func_ov010_020d030c() {
     a.x += data_ov010_02121428[mUnk_2bd];
     a.y += 0xc000;
     func_ov000_020a0b64(0x1f, v1 | 0x40000000, &a, 0, 0, 0);
-    func_02012290(0xa2, &mUnk_5c);
+    StartSoundIdStacked(0xa2, &mUnk_5c);
 }
 
 void UnkStruct_020cf544::func_ov010_020d0288() {
@@ -284,7 +284,7 @@ void UnkStruct_020cf544::func_ov010_020d0058() {
     }
     if (v4 == 13) {
         func_ov010_020d0530();
-        func_02012398(0x174, &mUnk_5c);
+        StartSoundId(0x174, &mUnk_5c);
         return;
     }
     if (v4 == 30) {
@@ -301,10 +301,10 @@ void UnkStruct_020cf544::func_ov010_020d0058() {
         return;
     }
     if (mUnk_4ec == 5) {
-        func_02012398(0x175, &mUnk_5c);
+        StartSoundId(0x175, &mUnk_5c);
         return;
     }
-    func_02012398(0x174, &mUnk_5c);
+    StartSoundId(0x174, &mUnk_5c);
 }
 
 BOOL UnkStruct_020cf544::func_ov010_020cff44() {
@@ -498,7 +498,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
     func_ov010_020cee6c();
     mUnk_412 = 1;
     if (mUnk_4ec == 2 || mUnk_4ec == 4) {
-        func_02012398(0x16c, &mUnk_5c);
+        StartSoundId(0x16c, &mUnk_5c);
         func_ov010_020d06a8();
         if (mUnk_4ec != 2) {
             mUnk_2cc = 8;
@@ -582,7 +582,7 @@ s32 UnkStruct_020cf544::DrawObject() {
         v2 = 0x8000;
         v3 = 0;
     }
-    func_0200d578(data_ov011_0212f180[v1], a.x, a.y + v2, v3, 0, 0, &mUnk_3f4, mUnk_502, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[v1], a.x, a.y + v2, v3, 0, 0, &mUnk_3f4, mUnk_502, 0, 0);
     return 1;
 }
 

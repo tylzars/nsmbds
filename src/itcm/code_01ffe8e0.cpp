@@ -54,7 +54,7 @@ u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
     g = (e & ~0xffff) >> 12;
     q = (f & ~0xffff) >> 12;
     h = q;
-    i = func_ov000_020a9cf4(g, h);
+    i = GetTileValueAt(g, h);
     if (i == 0x80000000 || i == 0x10000) {
         goto fin;
     }
@@ -82,7 +82,7 @@ u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
 again:
     for (u = 0; u < l; u++) {
         if (mUnk_b5 != 0) {
-            if (func_ov000_020a9cf4(g, h - 16) & 0x200000) {
+            if (GetTileValueAt(g, h - 16) & 0x200000) {
                 i = 0x20000a;
             }
         }
@@ -90,7 +90,7 @@ again:
             if ((i & 0x002000ff) == 0x0020000a) {
                 v = (f & 0xffff0000) - 1;
                 x = (v & ~0xffff) >> 12;
-                z = func_ov000_020a9cf4(g, x);
+                z = GetTileValueAt(g, x);
                 if (z & 0x200000) {
                     i = z;
                     f = v;
@@ -162,7 +162,7 @@ again:
             f += 0x4000;
             h = (f & ~0xffff) >> 12;
             s = h;
-            i = func_ov000_020a9cf4(g, h);
+            i = GetTileValueAt(g, h);
         }
     }
     if (c != 0) {
@@ -175,14 +175,14 @@ again:
             h1 = g - 16;
             i1 = 1;
         }
-        z2 = func_ov000_020a9cf4(h1, q);
+        z2 = GetTileValueAt(h1, q);
         for (a1 = 0; a1 < 4; a1++) {
             i = func_01ffef50(z2, j2, a1, i1);
             if (i != 0) {
                 goto again;
             }
         }
-        i = func_ov000_020a9cf4(h1, q - 16);
+        i = GetTileValueAt(h1, q - 16);
         for (; a1 < 8; a1++) {
             z = func_01ffef50(i, j2, a1, i1);
             if (z != 0) {

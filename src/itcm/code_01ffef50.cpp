@@ -96,7 +96,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     g = -(f + c);
     h = (e->x + b) >> 12;
     i = g >> 12;
-    j = func_ov000_020a9cf4(h, i);
+    j = GetTileValueAt(h, i);
     if (j == 0x100007) {
         return 0;
     }
@@ -137,7 +137,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
             func_020200d4(mUnk_8e, 10);
         }
         if (d & 0x4000000) {
-            func_02012398(0x178, &u);
+            StartSoundId(0x178, &u);
         }
         k |= 0x10000000;
         if (!(d & 0x10000000)) {
@@ -230,12 +230,12 @@ u32 UnkStruct_020a6c28::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
     g = -(f->y + c);
     i = (f->x + b) >> 12;
     h = g >> 12;
-    j = func_ov000_020a9cf4(i, h);
+    j = GetTileValueAt(i, h);
     l = (h & 0xfff0) << 12;
     m = (i & 0xfff0) << 12;
     n = -l;
     k = 0;
-    if (func_ov000_020a9d3c(i, h) != 0) {
+    if (TrySetTileBlock(i, h) != 0) {
         UnkStruct_02039208 o(i << 12, -(h << 12), 0);
         if ((j & 0x200) && !(d & 0x40000000)) {
             if (d & 0x800000) {
@@ -252,7 +252,7 @@ u32 UnkStruct_020a6c28::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
                 if (func_ov000_0209e7d0(m, n, j & 0xff, 1, 3, 0, mUnk_8e, func_ov000_020a6ca8()) != 0) {
                     k |= 0x80000000;
                 } else if (d & 0x4000000) {
-                    func_02012398(0x178, &o);
+                    StartSoundId(0x178, &o);
                 }
                 if (j == 0x100003) {
                     k |= 0x1000000;

@@ -126,7 +126,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
             mUnk_b4 = 0;
             mUnk_120.func_ov000_020a4658();
             mUnk_dc.y = -0x4000;
-            func_02012398(0x70, &mUnk_5c);
+            StartSoundId(0x70, &mUnk_5c);
             mUnk_2bd = ((mUnk_5c.x & 0x8000) >> 15) ^ 1;
             func_ov000_0209ab90(1, 0, 0x18000, 0);
             StartDefeatedFlight(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
@@ -233,7 +233,7 @@ void TogeMetBody::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 
     if (b->mUnk_0c == 0xf0) {
         mUnk_3ee = (a->mUnk_3c[4] & 0x80000000) >> 31;
         func_ov000_0209ab90(1, 0, 0x18000, 0);
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
         mUnk_3b4 = mUnk_3b4 | 0x40;
         return;
     }

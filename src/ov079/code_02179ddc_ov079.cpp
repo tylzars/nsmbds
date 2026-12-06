@@ -414,9 +414,9 @@ void UnkStruct_0217bac8::func_ov079_0217af00() {
         if (mUnk_e0c != v1) {
             if (mUnk_e18 != 0) {
                 if (mUnk_2bd == 0) {
-                    func_02012398(0x92, &mUnk_d28);
+                    StartSoundId(0x92, &mUnk_d28);
                 } else {
-                    func_02012398(0x92, &mUnk_5c);
+                    StartSoundId(0x92, &mUnk_5c);
                 }
             }
             mUnk_e0c = v1;
@@ -588,7 +588,7 @@ BOOL UnkStruct_0217bac8::func_ov079_0217a8b4() {
         } else {
             mUnk_3f4.func_02019440(3, 0x40000000, 0x800, 0);
         }
-        func_02012398(0x95, &mUnk_5c);
+        StartSoundId(0x95, &mUnk_5c);
     } else if (v1 != -1) {
         s32 v2 = mUnk_dfc;
         s32 v3 = mUnk_d58.x - v2;

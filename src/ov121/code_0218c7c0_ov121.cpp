@@ -102,7 +102,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             }
             func_ov121_0218d088();
             if (mPrevBits == 0) {
-                func_02012398(0x6b, &mUnk_5c);
+                StartSoundId(0x6b, &mUnk_5c);
                 mUnk_4a4 = 1;
             }
         } else {
@@ -140,7 +140,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
                 mUnk_cc.x = -mUnk_cc.x >> 1;
             }
             mUnk_dc.x = -mUnk_dc.x;
-            func_02012398(0x6b, &mUnk_5c);
+            StartSoundId(0x6b, &mUnk_5c);
         }
         mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 - (mUnk_cc.x >> 2);
         if (mUnk_cc.x != 0) {
@@ -148,7 +148,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
             if (mDrawOffsetY > 0xe000) {
                 mDrawOffsetY = 0xe000;
             }
-            func_02012314(0x6a, &mUnk_5c);
+            StartSoundIdUnlessRunning(0x6a, &mUnk_5c);
         }
     }
     return TRUE;
@@ -177,12 +177,12 @@ BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
                 s32 v4 = v2->mUnk_cc.x;
                 if (v3 == ((v4 & 0x80000000) >> 31)) {
                     v2->mUnk_cc.x = -v4;
-                    func_02012398(0x6b, &v2->mUnk_5c);
+                    StartSoundId(0x6b, &v2->mUnk_5c);
                 }
             } else {
                 v1->mUnk_3ee = v3;
                 v1->mUnk_3b4 = v1->mUnk_3b4 | 0x40;
-                func_02012398(0x70, &v2->mUnk_5c);
+                StartSoundId(0x70, &v2->mUnk_5c);
             }
         }
     }

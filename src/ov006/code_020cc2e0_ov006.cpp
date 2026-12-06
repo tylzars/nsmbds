@@ -48,7 +48,7 @@ s32 UnkStruct_020cc300::TryInitOnCreate() {
     mSelectedIndex = 0;
     mFirstIndex = 0;
     mSecondIndex = 0;
-    func_02011b64();
+    ResetHeapAndLoadGroupOne();
     return 1;
 }
 
@@ -68,7 +68,7 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
         return 1;
     }
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
-        func_02011e3c(30);
+        StopSeqAndClearRequest(30);
         func_020131fc(2, 0);
     }
     func_0200a42c(&mSelectedIndex, 2);
@@ -79,7 +79,7 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
             if ((a & 2) != 0) {
                 func_02011d40();
             } else if ((a & 1) != 0) {
-                func_02011e7c(mFirstIndex, 0);
+                StartSeqUnlessCurrent(mFirstIndex, 0);
             }
             break;
         }
@@ -89,9 +89,9 @@ s32 UnkStruct_020cc300::AdvanceOnExecute() {
             if ((a & 2) != 0) {
                 func_02011d40();
             } else if ((a & 1) != 0) {
-                func_02012398(mSecondIndex, 0);
+                StartSoundId(mSecondIndex, 0);
             } else if ((a & 0x400) != 0) {
-                func_02012290(mSecondIndex, 0);
+                StartSoundIdStacked(mSecondIndex, 0);
             }
             break;
         }

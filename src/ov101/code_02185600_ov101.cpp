@@ -155,7 +155,7 @@ BOOL UnkStruct_02185cd8::func_ov101_02185600(s32 a) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         mUnk_514.func_02018c54();
-        func_02012314(0x87, &mUnk_5c);
+        StartSoundIdUnlessRunning(0x87, &mUnk_5c);
     }
     return TRUE;
 }

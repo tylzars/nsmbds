@@ -124,7 +124,7 @@ void UnkStruct_0217c6b8::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 
 s32 UnkStruct_0217c6b8::ReactToHazard() {
     mUnk_dc.y = -0x4000;
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
     UnkStruct_020986e0::StartDefeatedFlight(data_ov000_020c4ed4[mUnk_3e2], 0x3000, -0x300, 0);
     mUnk_340 = 0;
     return SetCurrentFunc(&data_ov077_0217c800);
@@ -154,7 +154,7 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217bcdc() {
     if (mCurrentFuncStep == 0) {
         mUnk_1360.x = data_ov077_0217c49c[mUnk_17b0];
         mUnk_1360.y = data_ov077_0217c4ac[mUnk_17b0];
-        func_02012398(0x7f, &mUnk_5c);
+        StartSoundId(0x7f, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_cc.func_ov000_020a0aac_inline(*&mUnk_1360);

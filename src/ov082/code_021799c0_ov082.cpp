@@ -105,7 +105,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             }
             mUnk_cc.y = 0;
             mUnk_4d4 = func_02022890(mUnk_4d4, 0xf2, mUnk_5c, 0, 0, 0, 0);
-            func_02012314(0xb7, &mUnk_5c);
+            StartSoundIdUnlessRunning(0xb7, &mUnk_5c);
         }
         if (mUnk_1d0.func_ov000_020aa990(v2) != 0) {
             mUnk_3b4 = mUnk_3b4 | 0x40;
@@ -147,7 +147,7 @@ BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if ((b->mUnk_14.mUnk_14 & 0x400) != 0 || v1->mUnk_0c == 0x9c) {
             v1->mUnk_3ee = v3;
             v1->mUnk_3b4 = v1->mUnk_3b4 | 0x40;
-            func_02012398(0x70, &v2->mUnk_5c);
+            StartSoundId(0x70, &v2->mUnk_5c);
         }
     }
     return TRUE;
@@ -248,7 +248,7 @@ void IYukidama::ReactToEnemyContact() {
         func_02022244(v1);
     }
     func_ov000_02099884(1);
-    func_02012398(0xb6, &v1);
+    StartSoundId(0xb6, &v1);
 }
 
 BOOL IYukidama::AdvanceDefeatedFlightState() {

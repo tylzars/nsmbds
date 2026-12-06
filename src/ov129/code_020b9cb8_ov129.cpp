@@ -36,11 +36,11 @@ void UnkStruct_020b9ce0::func_v30() {
     GX_SetBankForBGExtPltt(0);
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
-    gObjCharsFile = func_020087f0(0xdb01);
+    gObjCharsFile = LoadFileToHeapAndStoreCache(0xdb01);
     u8 *objVram = (u8 *) HW_OBJ_VRAM;
     objVram += 0x4000;
     func_02067258((const u8 *) gObjCharsFile, (u16 *) objVram);
-    gObjPlttFile = func_020087f0(0xdb00);
+    gObjPlttFile = LoadFileToHeapAndStoreCache(0xdb00);
     GX_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     GXS_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     ResetVramAllocators();
@@ -124,8 +124,8 @@ void UnkStruct_020b9ce0::ProcessDeleteResult(s32 a) {
         reg_G3_LIGHT_VECTOR = 0x696a5800;
         reg_G3_LIGHT_COLOR = 0x40007fff;
         ClearMainOamOnly();
-        func_020087c0(gObjCharsFile);
-        func_020087c0(gObjPlttFile);
+        FreeBlockIfNotNull(gObjCharsFile);
+        FreeBlockIfNotNull(gObjPlttFile);
     }
     data_ov130_0213ace0 = 0;
     UnkStruct_020b9698::ProcessDeleteResult(a);

@@ -83,7 +83,7 @@ BOOL UnkStruct_02179434::func_ov068_02178b9c(s32 a) {
     if (v1 == 0) {
         mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
         mUnk_59f = 0x78;
-        func_02012398(0x82, &mUnk_5c);
+        StartSoundId(0x82, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov068_02178d24();

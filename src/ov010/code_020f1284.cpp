@@ -30,7 +30,7 @@ void TileFollower::StartOnCrossedTile() {
     BOOL started;
     for (; cell.mUnk_08 < scanEnd.mUnk_08; cell.mUnk_08 += 0x10000) {
         for (cell.mUnk_04 = scanStart.mUnk_04; cell.mUnk_04 < scanEnd.mUnk_04; cell.mUnk_04 += 0x10000) {
-            switch (func_ov000_020a6d18(cell.mUnk_04, cell.mUnk_08)) {
+            switch (GetTileValueAtFixedPos(cell.mUnk_04, cell.mUnk_08)) {
                 case 1: {
                     UnkStruct_020391e8 tilePosCopy(cell.mUnk_04, cell.mUnk_08);
                     UnkStruct_020391e8 prevPosCopy(prevPosRounded.mUnk_04, prevPosRounded.mUnk_08);

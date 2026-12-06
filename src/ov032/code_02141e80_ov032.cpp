@@ -282,7 +282,7 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
         mVPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
         s32 v3 = mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04;
         if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
-            func_02012398(0x78, &mUnk_5c);
+            StartSoundId(0x78, &mUnk_5c);
         }
         if (mVPakkunNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
             if ((mUnk_598 & 2) != 0 && mUnk_596 == 0) {
@@ -369,7 +369,7 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
         mVPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
         s32 v3 = mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04;
         if (v3 == 0x6000 || v3 == 0x13000 || v3 == 0x21000) {
-            func_02012398(0x78, &mUnk_5c);
+            StartSoundId(0x78, &mUnk_5c);
         }
     }
     return TRUE;
@@ -412,7 +412,7 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
         mVPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
         s32 v3 = mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04;
         if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
-            func_02012398(0x78, &mUnk_5c);
+            StartSoundId(0x78, &mUnk_5c);
         }
         if (mVPakkunNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
             if ((mUnk_598 & 2) != 0) {
@@ -491,7 +491,7 @@ s32 VPakkun::TryInitOnCreate() {
 }
 
 BOOL VPakkun::AdvanceNormalState() {
-    if (func_ov000_020a6d18(mUnk_4d0.mUnk_04, mUnk_4d0.mUnk_08) == 0) {
+    if (GetTileValueAtFixedPos(mUnk_4d0.mUnk_04, mUnk_4d0.mUnk_08) == 0) {
         func_ov000_02099884(1);
         return TRUE;
     }
@@ -556,7 +556,7 @@ void VPakkun::ReactToProjectile() {
     v1.y = v1.y + v3->y;
     func_ov032_02141fd4();
     func_ov000_0209ab90(1, v3->x, v3->y, mUnk_11e);
-    func_02012398(0x7b, &v1);
+    StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline8(), 0);
 }
 
@@ -566,13 +566,13 @@ void VPakkun::func_v48() {
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     func_ov000_0209ab90(1, v3->x, v3->y, mUnk_11e);
-    func_02012398(0x7b, &v1);
+    StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline9(), 0);
 }
 
 void VPakkun::ReactToEnemyContact() {
     SetCurrentFunc(func_ov032_02141e80_inline10(), 0);
-    func_02012398(0x7b, &mUnk_5c);
+    StartSoundId(0x7b, &mUnk_5c);
 }
 
 void VPakkun::ReactToPlayerAttack() {
@@ -588,7 +588,7 @@ void VPakkun::ReactToPlayerAttack() {
         v2->mUnk_7b9 = 8;
     }
     func_ov000_0209ab90(v2->mUnk_7b9, v3->x, v3->y, mUnk_11e);
-    func_02012398(0x7b, &v1);
+    StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline11(), 0);
 }
 
@@ -604,8 +604,8 @@ void VPakkun::ReactToPowerThreeContact() {
     v1.y = v1.y + v3->y;
     func_ov000_0209ab90(1, v3->x, v3->y, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
-    func_02012398(0x178, &v1);
-    func_02012398(0x7b, &v1);
+    StartSoundId(0x178, &v1);
+    StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline12(), 0);
 }
 
@@ -616,7 +616,7 @@ void VPakkun::ReactToBlueShellSlide() {
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     func_ov000_0209ab90(1, v3->x, v3->y, mUnk_11e);
-    func_02012398(0x7b, &v1);
+    StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline13(), 0);
 }
 

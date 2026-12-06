@@ -112,7 +112,7 @@ void UnkStruct_02173e1c::func_ov056_02174e90() {
     v2.y = 0x1000;
     v2.z = 0x1000;
     AddModelProjectileWithDirection(2, &v1, 0, mUnk_2bd, (s32) &v2);
-    func_02012398(0x135, &mUnk_5c);
+    StartSoundId(0x135, &mUnk_5c);
 }
 
 void UnkStruct_02173e1c::func_ov056_02174e50() {
@@ -413,7 +413,7 @@ BOOL UnkStruct_02173e1c::func_ov056_021744ec() {
                 mUnk_68e = 0x2d;
                 SetCurrentFunc(&data_ov056_0217596c);
                 StartShakeOnMatchingSlots(3, mUnk_2be);
-                func_02012398(0x8a, &mUnk_5c);
+                StartSoundId(0x8a, &mUnk_5c);
                 func_ov056_02174de4(func_020205ec()->mUnk_11e);
             } else {
                 mUnk_692 = 0;

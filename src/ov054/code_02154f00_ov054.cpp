@@ -172,7 +172,7 @@ void JumpStep::func_ov054_02155938(s32 a) {
     v1->mUnk_5c.y = mUnk_4b4.y + data_ov054_0216c00c[mUnk_4e0];
     v1->mUnk_5c.x = mUnk_4cc[a];
     if (mUnk_506 == 1) {
-        func_02012398(0x172, &mUnk_5c);
+        StartSoundId(0x172, &mUnk_5c);
         if (mUnk_4fc[a] == 0) {
             return;
         }
@@ -308,7 +308,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
         mUnk_2bd = v1 ^ 1;
         mUnk_cc.x = -mUnk_cc.x;
         mUnk_dc.x = -mUnk_dc.x;
-        func_02012398(0x16f, &mUnk_5c);
+        StartSoundId(0x16f, &mUnk_5c);
     }
     func_ov000_0209c820(-0x300);
     func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);

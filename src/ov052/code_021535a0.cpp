@@ -221,31 +221,31 @@ UnkStruct_0201325c *func_ov052_02155d3c(void) {
 }
 
 void UnkStruct_0215ae64::LoadBgAndObjCharFiles() {
-    func_02008784(0xc90d, G2_GetBG2CharPtr());
-    func_02008784(0xc90d, G2S_GetBG1CharPtr());
-    func_02008784(0xc920, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc90d, G2_GetBG2CharPtr());
+    LoadCompressedFileInto(0xc90d, G2S_GetBG1CharPtr());
+    LoadCompressedFileInto(0xc920, (void *) HW_DB_OBJ_VRAM);
 }
 
 void UnkStruct_0215ae64::func_ov052_02155c9c() {
-    func_02008784(0xc90e, (void *) HW_BG_PLTT);
-    func_02008784(0xc910, (void *) HW_OBJ_PLTT);
+    LoadCompressedFileInto(0xc90e, (void *) HW_BG_PLTT);
+    LoadCompressedFileInto(0xc910, (void *) HW_OBJ_PLTT);
     MIi_CpuCopyFast((const u32 *) HW_BG_PLTT, (u32 *) HW_DB_BG_PLTT, 0xe0);
     MIi_CpuCopyFast((const u32 *) HW_OBJ_PLTT, (u32 *) HW_DB_OBJ_PLTT, 0x1a0);
 }
 
 void UnkStruct_0215ae64::LoadBgScreenFiles() {
-    func_02008784(0xc916, G2_GetBG2ScrPtr());
-    func_02008784(0xc90c, G2_GetBG3ScrPtr());
-    func_02008784(0xc913, G2S_GetBG0ScrPtr());
+    LoadCompressedFileInto(0xc916, G2_GetBG2ScrPtr());
+    LoadCompressedFileInto(0xc90c, G2_GetBG3ScrPtr());
+    LoadCompressedFileInto(0xc913, G2S_GetBG0ScrPtr());
     mSubBg1ScreenData = func_02009c64(0xc912, 1);
     mSubBg1ScreenSize = func_02009acc(0xc912);
     MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
-    func_02008784(0xc915, (u8 *) G2S_GetBG1ScrPtr() + 0x800);
+    LoadCompressedFileInto(0xc915, (u8 *) G2S_GetBG1ScrPtr() + 0x800);
     MI_CpuFill8((u8 *) G2S_GetBG1ScrPtr() + 0x1000, 0, 0x1000);
-    func_02008784(0xc911, G2S_GetBG2ScrPtr());
-    func_02008784(0xc914, (u8 *) G2S_GetBG2ScrPtr() + 0x800);
+    LoadCompressedFileInto(0xc911, G2S_GetBG2ScrPtr());
+    LoadCompressedFileInto(0xc914, (u8 *) G2S_GetBG2ScrPtr() + 0x800);
     MI_CpuFill8((u8 *) G2S_GetBG2ScrPtr() + 0x1000, 0, 0x1000);
-    func_02008784(0xc90f, G2S_GetBG3ScrPtr());
+    LoadCompressedFileInto(0xc90f, G2S_GetBG3ScrPtr());
 }
 
 void UnkStruct_0215ae64::func_ov052_02155b00() {
@@ -374,7 +374,7 @@ s32 UnkStruct_0215ae64::TryInitOnCreate() {
         func_ov052_02155b00();
     }
     func_02005734();
-    func_02011e7c(0x1f, 0);
+    StartSeqUnlessCurrent(0x1f, 0);
     mUnk_5c = 0x20;
     return 1;
 }
@@ -621,10 +621,10 @@ void UnkStruct_0215ae64::AdvanceRowLevelsAndSelectedRow() {
     if (e != mState) {
         mUnk_144 = 3;
         MI_CpuCopy8((void *) 0x05000474, (void *) 0x050004b4, 6);
-        func_02012398(0xe9, 0);
+        StartSoundId(0xe9, 0);
     } else if (a != data_ov052_0215c894 || b != data_ov052_0215c88c || c != data_ov052_0215c89c ||
                d != data_ov052_0215c888 || f != mSelectedRow) {
-        func_02012398(0xe5, 0);
+        StartSoundId(0xe5, 0);
     }
     if (mSelectedRow >= 4) {
         func_020056d4(0, 0, 0x40);
@@ -809,12 +809,12 @@ void UnkStruct_0215ae64::AdvanceSelectedEntryByInput() {
     if (b != mState) {
         mUnk_66 = 30;
         if (mUnk_68 != 0) {
-            func_02012398(0xea, 0);
+            StartSoundId(0xea, 0);
         } else {
-            func_02012398(0xe9, 0);
+            StartSoundId(0xe9, 0);
         }
     } else if (a != gSelectedEntry) {
-        func_02012398(0xe5, 0);
+        StartSoundId(0xe5, 0);
     }
 }
 
@@ -856,7 +856,7 @@ void UnkStruct_0215ae64::func_ov052_0215459c() {
     data_02088f48.mUnk_00.func_02007c44();
     data_02088f48.mUnk_00.func_02007bfc();
     data_02085a58 = 0;
-    func_02011e3c(0x1e);
+    StopSeqAndClearRequest(0x1e);
 }
 
 void UnkStruct_0215ae64::func_ov052_0215454c() {
@@ -1230,7 +1230,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     func_ov000_020a1758();
     data_02087710 = (Unk02087710 *) data_02087700;
     data_ov000_020cad40->func_ov000_020adff0();
-    func_020232f8((Unk02022cb4 *) func_020087f0(0x6cd));
+    func_020232f8((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6cd));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
     data_ov000_020ca8cc = func_02009c64(func_02017190(4), 0);
 }

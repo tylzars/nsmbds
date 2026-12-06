@@ -351,7 +351,7 @@ BOOL WYougan::func_ov054_021636f0() {
                                 func_02022528(v1.x, v1.y, v1.z);
                             }
                             if ((v6 & 0x10000000) == 0) {
-                                func_02012398(0x42, &v1);
+                                StartSoundId(0x42, &v1);
                             }
                             mUnk_48c[i].func_ov000_020a4658();
                             mUnk_d4e &= (u16) ~(1 << i);
@@ -406,8 +406,8 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
                 v4.x = v5->mUnk_04;
                 v4.y = y;
                 v4.z = 0x80000;
-                func_02012398(0x178, &v4);
-                func_02012398(0x42, &v4);
+                StartSoundId(0x178, &v4);
+                StartSoundId(0x42, &v4);
                 v4.x -= v2->mUnk_5c.x;
                 v4.y -= v2->mUnk_5c.y;
                 v2->func_ov000_0209ab90(1, v4.x, v4.y, v1->mUnk_11e);
@@ -421,7 +421,7 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
             s32 v3 = v2->func_ov054_02162be0(a);
             if (v3 != -1) {
                 v2->mUnk_d52 |= (u16) (1 << v3);
-                func_02012398(0x42, &v2->mUnk_5c);
+                StartSoundId(0x42, &v2->mUnk_5c);
             }
         }
     }
@@ -487,8 +487,8 @@ s32 WYougan::DrawObject() {
                 v4.mUnk_04 = mUnk_b6c[i].mUnk_04 - v6.mUnk_04 + v5.mUnk_04;
                 s32 k = mUnk_b6c[i].mUnk_08;
                 v4.mUnk_08 = -(v5.mUnk_08 - (k + v6.mUnk_08));
-                func_0200d578(&data_ov054_0216f838, v4.mUnk_04, v4.mUnk_08, mUnk_d5c[i], 0, 0, &mUnk_c5c[i],
-                              mUnk_cd4[i].mAngleX, 0, 0);
+                AddMainOamEntriesScrolled(&data_ov054_0216f838, v4.mUnk_04, v4.mUnk_08, mUnk_d5c[i], 0, 0, &mUnk_c5c[i],
+                                          mUnk_cd4[i].mAngleX, 0, 0);
             } else {
                 v2.func_ov010_02105640_inline(mUnk_b6c[i].mUnk_04, mUnk_b6c[i].mUnk_08, 0x80000);
                 v3.mUnk_04 = mUnk_cd4[i].mAngleX;
@@ -525,7 +525,7 @@ s32 UnkStruct_02039208::func_ov054_02162f00(u8 b) {
     if (func_0200aed8(this, &v1, b) != 0) {
         return 0;
     }
-    func_02012398(0x43, this);
+    StartSoundId(0x43, this);
     return (s32) func_ov000_020a0b64(0x79, 0, this, NULL, NULL, NULL);
 }
 

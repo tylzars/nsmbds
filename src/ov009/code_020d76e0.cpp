@@ -112,7 +112,7 @@ void Peach::func_ov009_020d79b0() {
     mUnk_9c.mUnk_06 = 0x4000;
     mUnk_9c.mUnk_08 = 0;
     mPeachNsbmdAndPeachTtlNsbca.func_02019440(4, 0x40000000, 0x1000, 0);
-    func_02012398(0x10c, &mUnk_5c);
+    StartSoundId(0x10c, &mUnk_5c);
     SetState(4);
 }
 
@@ -132,7 +132,7 @@ void Peach::func_ov009_020d78f0() {
     mUnk_9c.mUnk_06 = -0x8000;
     mUnk_9c.mUnk_08 = 0;
     mPeachNsbmdAndPeachTtlNsbca.func_02019440(5, 0x40000000, 0x1000, 0);
-    func_02012398(0x10a, &mUnk_5c);
+    StartSoundId(0x10a, &mUnk_5c);
     SetState(6);
 }
 
@@ -159,7 +159,7 @@ void Peach::func_ov009_020d77bc() {
     mUnk_5c.x = mCreator->mUnk_018->mUnk_5c.x;
     if (mStateFrames == 4) {
         UnkStruct_02039208 v1;
-        func_02012398(0x10b, &mUnk_5c);
+        StartSoundId(0x10b, &mUnk_5c);
     }
     if (mCreator->mState != 0x17) {
         return;

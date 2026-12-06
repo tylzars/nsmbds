@@ -2617,7 +2617,7 @@ void UnkStruct_021284e8::StartPowerRevert(u32 fixedFrame) {
     }
     mPower = mPrevPower;
     mRequestedPower = mPower;
-    func_020121e4(data_ov010_02122688[mUnk_7aa]);
+    StopSoundId(data_ov010_02122688[mUnk_7aa]);
 }
 
 BOOL UnkStruct_021284e8::AdvancePowerRevert() {
@@ -4278,7 +4278,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211c434() {
                         func_ov010_0211efb0();
                         func_020200c4(createdSlot, 3);
                         if (createdSlot == data_02085a7c) {
-                            func_02011f04(func_0201e020(createdSlot));
+                            StartSeqRememberingId(func_0201e020(createdSlot));
                         }
                     }
                     break;
@@ -5974,7 +5974,7 @@ BOOL UnkStruct_021284e8::AdvancePlaceAtEntrance(s32 flag) {
                             if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
                                 SetAndMovePlayerVolume(0x7f, 1);
                                 if (mUnk_b68 == 0) {
-                                    func_02011f04(func_0201e020(slot));
+                                    StartSeqRememberingId(func_0201e020(slot));
                                 }
                             }
                         }
@@ -6322,7 +6322,7 @@ BOOL UnkStruct_021284e8::func_ov010_02117c70() {
     }
     if (mUnk_11e == data_02085a7c) {
         if (DoesAnmReachFrame(0x29) != 0) {
-            func_02012290(data_ov010_021226f8[mUnk_7aa], 0);
+            StartSoundIdStacked(data_ov010_021226f8[mUnk_7aa], 0);
         }
     }
     return IsAnmAtEnd();
@@ -6337,7 +6337,7 @@ BOOL UnkStruct_021284e8::func_ov010_02117bc8() {
     }
     if (mUnk_11e == data_02085a7c) {
         if (DoesAnmReachFrame(0x29) != 0) {
-            func_02012290(data_ov010_021226f8[mUnk_7aa], 0);
+            StartSoundIdStacked(data_ov010_021226f8[mUnk_7aa], 0);
         }
     }
     if (DoesAnmReachFrame(0x3b) == 0) {
@@ -6349,7 +6349,7 @@ BOOL UnkStruct_021284e8::func_ov010_02117bc8() {
 
 void UnkStruct_021284e8::func_ov010_02117b80() {
     StartAnm(0x88, 0, 0, 0x1000, 0);
-    func_02012290(data_ov010_021226f8[mUnk_7aa], 0);
+    StartSoundIdStacked(data_ov010_021226f8[mUnk_7aa], 0);
 }
 
 BOOL UnkStruct_021284e8::func_ov010_02117b74() {
@@ -6358,12 +6358,12 @@ BOOL UnkStruct_021284e8::func_ov010_02117b74() {
 
 void UnkStruct_021284e8::func_ov010_02117b2c() {
     StartAnm(0x87, 0, 0, 0x1000, 0);
-    func_02012290(data_ov010_021226f8[mUnk_7aa], 0);
+    StartSoundIdStacked(data_ov010_021226f8[mUnk_7aa], 0);
 }
 
 void UnkStruct_021284e8::func_ov010_02117ae4() {
     StartAnm(0x93, 0, 0, 0x1000, 0);
-    func_02012290(data_ov010_021226f8[mUnk_7aa], 0);
+    StartSoundIdStacked(data_ov010_021226f8[mUnk_7aa], 0);
 }
 
 void UnkStruct_021284e8::func_ov010_02117ab8() {
@@ -11217,7 +11217,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210d044() {
                 v4.x = v6;
                 v4.y = v5->y;
                 v4.z = v5->z;
-                if (func_ov000_020a764c(v6, v4.y, 0x4000000) != 0) {
+                if (GetTileBitsAtWrappedPos(v6, v4.y, 0x4000000) != 0) {
                     func_ov010_020fe004(&v4);
                     func_ov011_0212b838(0xf3, &mUnk_5c);
                 }
@@ -15456,7 +15456,7 @@ void UnkStruct_021284e8::RefreshContactFlags(BOOL a) {
                 v1->mUnk_790 |= 1;
                 break;
         }
-        if (func_ov000_020a6ce4(v1->mUnk_5c.x, v3, 0x3000) != 0) {
+        if (IsTileKindAtFixedPos(v1->mUnk_5c.x, v3, 0x3000) != 0) {
             v1->mUnk_788 |= 0x20000;
         }
         if ((v4 & 0x8000000) != 0) {
@@ -15663,10 +15663,10 @@ void UnkStruct_021284e8::RefreshContactFlags(BOOL a) {
         if ((v1->mUnk_1d0.mUnk_7c & 0x80000) != 0) {
             v1->mUnk_788 |= 0x200;
         }
-        if (func_ov000_020a764c(v1->mUnk_5c.x, v1->mUnk_5c.y + v1->mUnk_808, 0x4000000) != 0) {
+        if (GetTileBitsAtWrappedPos(v1->mUnk_5c.x, v1->mUnk_5c.y + v1->mUnk_808, 0x4000000) != 0) {
             v1->mUnk_790 = 0x400;
         }
-        if (func_ov000_020a764c(v1->mUnk_5c.x, v1->mUnk_5c.y + v1->mUnk_80c, 0x4000000) != 0) {
+        if (GetTileBitsAtWrappedPos(v1->mUnk_5c.x, v1->mUnk_5c.y + v1->mUnk_80c, 0x4000000) != 0) {
             v1->mUnk_790 = 0x800;
         }
     }

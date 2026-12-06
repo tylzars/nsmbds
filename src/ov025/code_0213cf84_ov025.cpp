@@ -170,7 +170,7 @@ s32 Pukupuku::ReactToHazard() {
     mUnk_120.func_ov000_020a4658();
     mUnk_dc.y = -0x1000;
     StartDefeatedFlight(data_ov025_02141440[mUnk_3e2], 0x1800, -0x100, 0);
-    func_02012398(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mUnk_5c);
 }
 
 void Pukupuku::ReactToPlayerAttack() {
@@ -208,13 +208,13 @@ void Pukupuku::ReactToProjectile() {
     if (mUnk_d14 == 2) {
         func_ov000_0209d694();
         func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
         mUnk_dc.y = -0x4000;
         StartDefeatedFlight(data_ov025_02141440[mUnk_2bd], 0x3000, -0x300, 0);
     } else {
         func_ov000_0209d694();
         func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-        func_02012398(0x70, &mUnk_5c);
+        StartSoundId(0x70, &mUnk_5c);
         mUnk_dc.y = -0x1000;
         StartDefeatedFlight(data_ov025_02141440[mUnk_2bd], 0x1800, -0x100, 0);
     }

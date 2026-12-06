@@ -425,14 +425,14 @@ s32 UnkStruct_0215fe4c::DrawObject() {
         s32 v2;
         for (v2 = 0; v2 < 5; v2++) {
             if ((mUnk_7e & (1 << v2)) != 0) {
-                func_0200d87c(data_ov054_0216e29c, mUnk_64[v2].mUnk_00, mUnk_7a + mUnk_64[v2].mUnk_02, 0, 0, 0, &v1, 0,
-                              0, 0);
+                AddMainOamEntriesWithScale(data_ov054_0216e29c, mUnk_64[v2].mUnk_00, mUnk_7a + mUnk_64[v2].mUnk_02, 0,
+                                           0, 0, &v1, 0, 0, 0);
             }
         }
     }
     if (mUnk_7c != 0) {
-        func_0200d87c(data_ov054_0216e294, mUnk_60, mUnk_62 + mUnk_78, 0, 0, 0, 0, 0, 0, 0);
-        func_0200d87c(data_ov054_0216e298, mUnk_5c, mUnk_5e + mUnk_78, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(data_ov054_0216e294, mUnk_60, mUnk_62 + mUnk_78, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(data_ov054_0216e298, mUnk_5c, mUnk_5e + mUnk_78, 0, 0, 0, 0, 0, 0, 0);
     }
     return TRUE;
 }

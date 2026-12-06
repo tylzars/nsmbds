@@ -84,11 +84,11 @@ void func_ov008_020e29cc(void) {
     LoadMainObjPalette(0x75c, 0, 1);
     data_ov008_020f15d0.func_020144a8();
     data_ov008_020f15d0.func_0201443c();
-    data_ov008_020f15c0 = func_020087f0(func_02017190(0));
+    data_ov008_020f15c0 = LoadFileToHeapAndStoreCache(func_02017190(0));
 }
 
 void func_ov008_020e29b4(void) {
-    func_020087c0(data_ov008_020f15c0);
+    FreeBlockIfNotNull(data_ov008_020f15c0);
 }
 
 void func_ov008_020e2640(void) {
@@ -130,15 +130,15 @@ void func_ov008_020e2640(void) {
                     return;
                 }
                 data_ov008_020f15b0 = data_ov008_020f15b0 - 1;
-                func_02012398(0xe5, 0);
+                StartSoundId(0xe5, 0);
             } else if ((v1 & 0x10) != 0) {
                 if (data_ov008_020f15b0 >= 1) {
                     return;
                 }
                 data_ov008_020f15b0 = data_ov008_020f15b0 + 1;
-                func_02012398(0xe5, 0);
+                StartSoundId(0xe5, 0);
             } else if ((v1 & 1) != 0) {
-                func_02012398(0xe9, 0);
+                StartSoundId(0xe9, 0);
                 switch (data_ov008_020f15b4) {
                     case 5:
                         if (data_ov008_020f15b0 != 0) {
@@ -157,7 +157,7 @@ void func_ov008_020e2640(void) {
                         break;
                 }
             } else if ((v1 & 2) != 0) {
-                func_02012398(0xe9, 0);
+                StartSoundId(0xe9, 0);
                 switch (data_ov008_020f15b4) {
                     case 5:
                         func_ov008_020e24d8();
@@ -189,7 +189,7 @@ void func_ov008_020e2640(void) {
             if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
                 return;
             }
-            func_02012398(0xe9, 0);
+            StartSoundId(0xe9, 0);
             func_020131fc(4, 0);
             data_ov008_020f15b4 = 9;
             break;

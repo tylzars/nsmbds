@@ -35,7 +35,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     m = (k & 0xfff0) << 12;
     n = -((l & 0xfff0) << 12);
     p = 0;
-    j = func_ov000_020a9cf4(k, l);
+    j = GetTileValueAt(k, l);
     o = 0x08990000;
     if (mUnk_7c & 0x200) {
         o &= ~0x800000;
@@ -72,7 +72,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
             func_020200d4(mUnk_8e, 10);
         }
         if (d & 0x4000000) {
-            func_02012398(0x178, &u);
+            StartSoundId(0x178, &u);
         }
         q |= 0x10000000;
         goto end;
@@ -93,7 +93,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
                 q |= 0x80000000;
             }
             if (d & 0x4000000) {
-                func_02012398(0x178, &u);
+                StartSoundId(0x178, &u);
             }
             if (d & 0x10000000) {
                 return 0;

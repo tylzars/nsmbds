@@ -47,7 +47,7 @@ BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d);
 u32 func_ov000_020a6f50(s32 a, s32 b, s32 c, s32 d);
 u32 func_ov000_020a7560(u32 a, s32 b, s32 c, u32 d);
 u32 func_ov000_020a75cc(s32 a, s32 b);
-u32 func_ov000_020a764c(u32 a, s32 b, u32 c);
+u32 GetTileBitsAtWrappedPos(u32 a, s32 b, u32 c);
 BOOL func_ov000_020a7684(u32 a, s32 b);
 BOOL func_ov000_020a76d4(s32 a, s32 b);
 void func_ov000_020a76e8();

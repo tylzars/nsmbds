@@ -132,7 +132,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_02087700 = (u32) data_02087710;
     func_ov000_020a1730();
     func_ov000_020a16f0();
-    func_02008784(0xc01b, (void *) 0x05000200);
+    LoadCompressedFileInto(0xc01b, (void *) 0x05000200);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
     func_ov000_020a16a8(data_0208b0a0[v6]->mUnk_12);
     InitKindModelsInPool();
@@ -227,7 +227,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     u32 v29 = ComputeCreateArgument(0, func_02020260(v6), data_02085a5c);
     func_ov000_020a0b64(0x12, v29, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
-        func_02011d60(0x166);
+        TrySetTempoRatio(0x166);
     }
     data_ov000_020ca8ac = 0;
     data_ov000_020ca884 = 0;

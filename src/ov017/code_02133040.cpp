@@ -51,7 +51,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
         mUnk_454 = 9;
         mUnk_456 = 3;
         mUnk_458 = 0;
-        func_02012398(0x5d, &mUnk_5c);
+        StartSoundId(0x5d, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mUnk_3e9 = 0;
@@ -208,7 +208,7 @@ void UnkStruct_020a4820::func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_02
     q->mUnk_400[i].y = s->y;
     q->mUnk_400[i].z = 0x200000;
     q->mUnk_3fc->mUnk_574 = 1;
-    func_02012398(data_ov017_02133cf8[i], &q->mUnk_400[i]);
+    StartSoundId(data_ov017_02133cf8[i], &q->mUnk_400[i]);
 }
 
 Unk0204c9a4W data_ov017_02133d08 = {{func_ov017_0213383c, 0x61, 0xfd}, 0};

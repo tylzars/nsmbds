@@ -145,9 +145,9 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
             w.mUnk_04 = w.mUnk_04 & ~0x3ff | r->mUnk_08 & 0x3ff;
         }
         if (c == 0) {
-            func_0200d87c(&w, x, y, g, f, z1, d, e, &q, 1);
+            AddMainOamEntriesWithScale(&w, x, y, g, f, z1, d, e, &q, 1);
         } else {
-            func_0200c600(&w, x, y, g, f, z2, (s32 *) d, e, &q, 1);
+            AddSubOamEntriesWithScale(&w, x, y, g, f, z2, (s32 *) d, e, &q, 1);
         }
         p++;
         r++;
@@ -165,14 +165,15 @@ void func_0200421c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8
     Unk02003bf8B *p = data_0208588c[0]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
-    func_0200d87c((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (UnkStruct_020391e8 *) e, f, (Unk0200c600 *) g, h);
+    AddMainOamEntriesWithScale((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (UnkStruct_020391e8 *) e, f,
+                               (Unk0200c600 *) g, h);
 }
 
 void func_0200419c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
     Unk02003bf8B *p = data_0208588c[1]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
-    func_0200c600((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
+    AddSubOamEntriesWithScale((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
 }
 
 void UnkStruct_02003878::LoadSubScreen() {
@@ -187,7 +188,7 @@ void UnkStruct_02003878::LoadSubScreen() {
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
-    r = (Unk02003bf8E *) func_020087f0(0xc80b);
+    r = (Unk02003bf8E *) LoadFileToHeapAndStoreCache(0xc80b);
     data_0208588c[0] = r;
     func_0200429c(&p0, 0);
     mUnk_50 = p0.x;
@@ -199,7 +200,7 @@ void UnkStruct_02003878::LoadSubScreen() {
     mUnk_54 = p2.x;
     mUnk_56 = p2.y;
     data_0208588c[0] = 0;
-    func_020087c0(r);
+    FreeBlockIfNotNull(r);
     mUnk_42 += 8;
     mUnk_56 += 12;
     mUnk_44 = mUnk_54;
@@ -221,16 +222,16 @@ void UnkStruct_02003878::LoadSubScreen() {
     }
     mUnk_70 = 0;
     func_02003d74();
-    func_02008784(0xc80c, (void *) HW_DB_OBJ_VRAM);
-    func_02008784(0xc800, G2S_GetBG3CharPtr());
-    func_02008784(0xc802, G2S_GetBG3ScrPtr());
-    s = func_0200869c(0xc801);
-    t = func_0200869c(0xc803);
+    LoadCompressedFileInto(0xc80c, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc800, G2S_GetBG3CharPtr());
+    LoadCompressedFileInto(0xc802, G2S_GetBG3ScrPtr());
+    s = LoadCompressedFileToHeap(0xc801);
+    t = LoadCompressedFileToHeap(0xc803);
     GXS_LoadBGPltt(s, 0, 0x200);
     GXS_LoadBGPltt(data_02085880, 0, 2);
     GXS_LoadOBJPltt(t, 0, 0x40);
-    func_020087c0(s);
-    func_020087c0(t);
+    FreeBlockIfNotNull(s);
+    FreeBlockIfNotNull(t);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG1OFS = 0;
@@ -242,9 +243,9 @@ void UnkStruct_02003878::LoadSubScreen() {
 void UnkStruct_02003878::func_02003ed8() {
     (this->*mUnk_00)();
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        func_02012314(0x1c2, 0);
+        StartSoundIdUnlessRunning(0x1c2, 0);
     } else {
-        func_02012314(0xe4, 0);
+        StartSoundIdUnlessRunning(0xe4, 0);
     }
 }
 
@@ -253,8 +254,8 @@ void UnkStruct_02003878::func_02003e20() {
         (this->*mUnk_08)();
     }
     func_0200387c();
-    func_0200c600(data_0203978c[3], mUnk_54, mUnk_56, 16, 0, 0, 0, 0, 0, 0);
-    func_0200c600(data_0203978c[0], mUnk_50, mUnk_52, 16, 0, 0, 0, 0, 0, 0);
+    AddSubOamEntriesWithScale(data_0203978c[3], mUnk_54, mUnk_56, 16, 0, 0, 0, 0, 0, 0);
+    AddSubOamEntriesWithScale(data_0203978c[0], mUnk_50, mUnk_52, 16, 0, 0, 0, 0, 0, 0);
 }
 
 Unk0200bed4A data_0203970c = {{0x41f800f0}, {0xffff002a}};
@@ -325,7 +326,7 @@ void UnkStruct_02003878::func_02003ba0() {
     if (mUnk_58 == 0) {
         return;
     }
-    func_0200c600(data_0203978c[4], mUnk_4c, mUnk_4e, 16, 0, 0, 0, 0, NULL, 0);
+    AddSubOamEntriesWithScale(data_0203978c[4], mUnk_4c, mUnk_4e, 16, 0, 0, 0, 0, NULL, 0);
 }
 
 Unk0200bed4A data_02039724 = {{0x51f800f0}, {0xffff002e}};

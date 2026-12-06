@@ -64,7 +64,7 @@ s32 UnkStruct_020cc59c::TryInitOnCreate() {
     LoadFileTableToObjVramOnce(0);
     LoadFileTableToObjVramOnce(6);
     LoadMainObjPalette(0x75c, 0, 1);
-    func_02011c34(20);
+    ResetHeapAndLoadSeqAndGroupZero(20);
     func_ov000_020a0b64(0x13b, 0, 0, 0, 0, 0);
     data_02088f48.mUnk_00.func_02007bd8();
     return 1;

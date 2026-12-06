@@ -5,23 +5,24 @@
 #include "code_01ffaa50.h"
 #include "code_01ffc968.h"
 
-BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
+BOOL AddSubOamEntriesWithScale(Unk0200bed4A *entries, s32 anchorColumn, s32 anchorRow, u32 d, u8 e, u8 f,
+                               s32 *scaleRecord, u16 h, Unk0200c600 *i, u8 j) {
     MtxFx22 m;
     s32 p;
     u16 r;
     MTX_Identity22_(&m);
-    if (g != 0) {
-        m.mElements[0] = FX_Div(m.mElements[0], g[1]);
-        m.mElements[3] = FX_Div(m.mElements[3], g[2]);
+    if (scaleRecord != 0) {
+        m.mElements[0] = FX_Div(m.mElements[0], scaleRecord[1]);
+        m.mElements[3] = FX_Div(m.mElements[3], scaleRecord[2]);
     }
     if (d & 4 || m.mElements[0] == 0x1000 && m.mElements[3] == 0x1000 && h == 0) {
-        return func_0200c32c(a, b, c, d, e, f, j);
+        return AddSubOamEntriesUnscaled(entries, anchorColumn, anchorRow, d, e, f, j);
     }
     r = (d & 3) << 12;
-    if ((a->mUnk_02 ^ r) & 0x1000) {
+    if ((entries->mUnk_02 ^ r) & 0x1000) {
         m.mElements[0] = -m.mElements[0];
     }
-    if ((a->mUnk_02 ^ r) & 0x2000) {
+    if ((entries->mUnk_02 ^ r) & 0x2000) {
         m.mElements[3] = -m.mElements[3];
     }
     p = m.mElements[0];
@@ -37,13 +38,13 @@ BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
             v.mUnk_02 = i->mUnk_02;
         }
         Unk0200c600A w = v;
-        return func_0200b8c8(a, b, c, d, e, f, m.mElements, h, &w, j);
+        return func_0200b8c8(entries, anchorColumn, anchorRow, d, e, f, m.mElements, h, &w, j);
     } else {
-        return func_0200bed4(a, b, c, d, e, f, m.mElements, j);
+        return AddSubOamEntriesWithMatrix(entries, anchorColumn, anchorRow, d, e, f, m.mElements, j);
     }
 }
 
-BOOL func_0200c32c(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
+BOOL AddSubOamEntriesUnscaled(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
     Unk0200bed4A o;
     u32 g;
     u32 h;
@@ -118,7 +119,7 @@ BOOL func_0200c32c(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
     return 1;
 }
 
-BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j) {
+BOOL AddSubOamEntriesWithMatrix(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j) {
     Unk0200bed4A o;
     s32 v2;
     s32 x;

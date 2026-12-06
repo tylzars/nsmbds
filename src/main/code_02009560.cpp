@@ -24,9 +24,9 @@ void *LoadFileIntoSlot(FileSlot *a, u32 b, u8 c) {
 
     a->mData = data_02085e10;
     if (c == 1) {
-        a->mSize = func_02008784(b, a->mData);
+        a->mSize = LoadCompressedFileInto(b, a->mData);
     } else {
-        a->mSize = func_02008934(b, a->mData);
+        a->mSize = ReadFileToBuffer(b, a->mData);
     }
     t = (a->mSize + 15) & ~15;
     data_02085e10 = (u8 *) a->mData + t;
@@ -289,7 +289,7 @@ u32 GetFileSizeById(u32 a) {
 u32 func_02009acc(u32 a) {
     u32 v;
 
-    func_020088fc(a, &v, 4);
+    ReadFileToBufferWithLimit(a, &v, 4);
     return v >> 8;
 }
 
@@ -307,15 +307,15 @@ void LoadMainObjPalette(u32 a, u32 b, s32 c) {
     void *p;
 
     if (c != 0) {
-        p = func_0200869c(a);
+        p = LoadCompressedFileToHeap(a);
     } else {
-        p = func_020087f0(a);
+        p = LoadFileToHeapAndStoreCache(a);
     }
     if (p == 0) {
         return;
     }
     GX_LoadOBJPltt(p, b, func_02044cc8(data_0208b72c, (s32) p));
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
 }
 
 void LoadMainObjExtendedPalette(u32 a, u32 b, s32 c) {
@@ -323,9 +323,9 @@ void LoadMainObjExtendedPalette(u32 a, u32 b, s32 c) {
     u32 s;
 
     if (c != 0) {
-        p = func_0200869c(a);
+        p = LoadCompressedFileToHeap(a);
     } else {
-        p = func_020087f0(a);
+        p = LoadFileToHeapAndStoreCache(a);
     }
     if (p == 0) {
         return;
@@ -334,7 +334,7 @@ void LoadMainObjExtendedPalette(u32 a, u32 b, s32 c) {
     GX_BeginLoadOBJExtPltt();
     GX_LoadOBJExtPltt(p, b, s);
     GX_EndLoadOBJExtPltt();
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
 }
 
 void UploadMainObjExtendedPalette(u32 a, u32 b) {
@@ -355,15 +355,15 @@ void LoadMainBgPalette(u32 a, u32 b, s32 c) {
     void *p;
 
     if (c != 0) {
-        p = func_0200869c(a);
+        p = LoadCompressedFileToHeap(a);
     } else {
-        p = func_020087f0(a);
+        p = LoadFileToHeapAndStoreCache(a);
     }
     if (p == 0) {
         return;
     }
     GX_LoadBGPltt(p, b, func_02044cc8(data_0208b72c, (s32) p));
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
 }
 
 void UploadMainBgExtendedPalette(u32 a, u32 b) {
@@ -384,13 +384,13 @@ void LoadSubBgPalette(u32 a, u32 b) {
     void *p;
     u32 s;
 
-    p = func_020087f0(a);
+    p = LoadFileToHeapAndStoreCache(a);
     s = func_02044cc8(data_0208b72c, (s32) p);
     if (p == 0) {
         return;
     }
     GXS_LoadBGPltt(p, b, s);
-    func_020087c0(p);
+    FreeBlockIfNotNull(p);
 }
 
 void *func_02009864(void *a, u32 b) {
@@ -407,7 +407,7 @@ void func_02009828(void *a, u32 b) {
 }
 
 void *func_0200981c(u32 a) {
-    return func_020087e0(a);
+    return LoadFileIdToHeapAndStoreCache(a);
 }
 
 BOOL func_02009800(void) {

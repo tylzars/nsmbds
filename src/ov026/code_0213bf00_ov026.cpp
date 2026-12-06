@@ -189,7 +189,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
                 return TRUE;
             }
             v2 = v2 << 2;
-            func_02012314(0x3e, &mUnk_5c);
+            StartSoundIdUnlessRunning(0x3e, &mUnk_5c);
         }
         mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + v2;
         if (mUnk_9c.mUnk_06 == data_ov000_020c4ec8[mUnk_2bd]) {
@@ -248,7 +248,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         }
         mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
-    func_02012314(0x3e, &mUnk_5c);
+    StartSoundIdUnlessRunning(0x3e, &mUnk_5c);
     return TRUE;
 }
 
@@ -306,7 +306,7 @@ BOOL Hanabi::func_ov026_0213cd88() {
         }
         mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
-    func_02012314(0x3e, &mUnk_5c);
+    StartSoundIdUnlessRunning(0x3e, &mUnk_5c);
     return TRUE;
 }
 
@@ -332,8 +332,8 @@ BOOL Hanabi::func_ov026_0213cc44() {
         }
         mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
-    func_02012314(0x3e, &mUnk_5c);
-    func_02012314(0x3f, &mUnk_5c);
+    StartSoundIdUnlessRunning(0x3e, &mUnk_5c);
+    StartSoundIdUnlessRunning(0x3f, &mUnk_5c);
     return TRUE;
 }
 
@@ -341,7 +341,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
     if (mCurrentFuncStep == 0) {
         mUnk_cc.y = 0x4000;
         mUnk_4ec = ((func_0200e6f4() & 0x7fff) * 3 >> 15) * 4 + 0x10;
-        func_02012398(0x40, &mUnk_5c);
+        StartSoundId(0x40, &mUnk_5c);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_0209c85c();
@@ -363,7 +363,7 @@ BOOL Hanabi::func_ov026_0213ca74() {
             CreateEmitterAt(0xb3, &a);
             CreateEmitterAt(0xb4, &a);
         }
-        func_02012398(0x41, &mUnk_5c);
+        StartSoundId(0x41, &mUnk_5c);
         mUnk_4f1 = 0;
         mUnk_120.mUnk_14.mUnk_11 = 10;
         mUnk_120.mUnk_14.mUnk_12 = 0x13;
@@ -612,9 +612,9 @@ void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
             v2->func_ov000_0209aa04(v6, 0, 0x18000, v1->mUnk_4f2);
         }
         if (v6 < 8) {
-            func_02012398(0x70 + v6, &v2->mUnk_5c);
+            StartSoundId(0x70 + v6, &v2->mUnk_5c);
         } else {
-            func_02012398(0x77, &v2->mUnk_5c);
+            StartSoundId(0x77, &v2->mUnk_5c);
         }
     } else if (v2->mUnk_11c == 1) {
         if (func_ov000_02098dd8(v1->mUnk_5c.y, a, v2->mUnk_11e) != 0) {

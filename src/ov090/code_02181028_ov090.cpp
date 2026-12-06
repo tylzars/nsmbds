@@ -234,9 +234,9 @@ void UnkStruct_0218509c::func_ov090_02181b30() {
     UnkStruct_02039208 v1 = mUnk_5c;
     v1.y = v1.y + mUnk_588;
     if (mUnk_598 < 0) {
-        func_02012314(300, &v1);
+        StartSoundIdUnlessRunning(300, &v1);
     } else if (mUnk_598 > 0) {
-        func_02012314(304, &v1);
+        StartSoundIdUnlessRunning(304, &v1);
     }
 }
 

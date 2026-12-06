@@ -99,7 +99,7 @@ void Karon::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *
                 mSavedFuncEntry = mCurrentFuncEntry;
                 SetCurrentFunc(&data_ov024_0213fa78);
                 mUnk_6ae = 0;
-                func_02012398(0x88, &mUnk_5c);
+                StartSoundId(0x88, &mUnk_5c);
             }
         } else {
             v1 += 1;
@@ -142,13 +142,13 @@ void Karon::ReactToGroundPoundDive() {
     }
     func_ov000_0209ab90(v1->mUnk_7b7, 0, 0x18000, v1->mUnk_11e);
     a.func_ov000_020a0aac_inline(v2);
-    func_02012398(0x70, &a);
+    StartSoundId(0x70, &a);
     mSavedFuncEntry = mCurrentFuncEntry;
     if (mUnk_6ba == 0) {
         mUnk_6ae = 1;
     }
     SetCurrentFunc(&data_ov024_0213fa78);
-    func_02012398(0x88, &a);
+    StartSoundId(0x88, &a);
 }
 
 void Karon::ReactToPlayerAttack() {
@@ -461,7 +461,7 @@ BOOL Karon::func_ov024_0213c710() {
         }
         if (v2 == 0 && mUnk_6b8 == 0) {
             mUnk_6b8 = 1;
-            func_02012398(0x8e, &mUnk_5c);
+            StartSoundId(0x8e, &mUnk_5c);
             mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
         }
         if (((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) >= 0x38) {

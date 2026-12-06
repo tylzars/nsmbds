@@ -166,14 +166,14 @@ Unk020ead90Fn gMultiPairCardStateAdvanceFuncs[7] = {func_ov129_020eb55c_inline()
 s32 UnkStruct_020ead90::TryInitOnCreate() {
     data_0208b594 = 17;
     LoadSubBg3();
-    void *objectChars = func_020087f0(52500);
-    void *objectPalette = func_020087f0(52487);
+    void *objectChars = LoadFileToHeapAndStoreCache(52500);
+    void *objectPalette = LoadFileToHeapAndStoreCache(52487);
     func_02067258(objectChars, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(objectPalette, 0, 256);
     func_02067258(objectChars, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(objectPalette, 0, 256);
-    func_020087c0(objectChars);
-    func_020087c0(objectPalette);
+    FreeBlockIfNotNull(objectChars);
+    FreeBlockIfNotNull(objectPalette);
     data_0208b590 = 24;
     ResetCardsAndCounters();
     mEntriesAndCounters.ResetAll();
