@@ -645,9 +645,9 @@ BOOL UnkStruct_021284e8::func_ov010_021204cc() {
         func_ov010_021205d4();
     }
     s32 v2 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
-    mUnk_ec.x = v2;
-    mUnk_ec.y = v2;
-    mUnk_ec.z = v2;
+    mScale.x = v2;
+    mScale.y = v2;
+    mScale.z = v2;
     func_ov010_02107e44(0);
     func_ov010_02103074(1);
     return 1;
@@ -700,9 +700,9 @@ BOOL UnkStruct_021284e8::func_ov010_02120130() {
         mUnk_758 = mUnk_ae0;
     }
     s32 v1 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
-    mUnk_ec.x = v1;
-    mUnk_ec.y = v1;
-    mUnk_ec.z = v1;
+    mScale.x = v1;
+    mScale.y = v1;
+    mScale.z = v1;
     if (func_ov010_02120a14() != 0) {
         func_ov010_02107e44(2);
         data_ov000_020cab18 = 1;
@@ -757,9 +757,9 @@ s32 UnkStruct_021284e8::func_ov010_02120004() {
     s32 v3 = data_ov010_02122e8c[mUnk_ba9][v1];
     s32 v4 = MUL_FIXED12_ROUNDED(v2, 0xe66);
     s32 v5 = MUL_FIXED12_ROUNDED(v3, 0xe66);
-    mUnk_ec.x = v4;
-    mUnk_ec.y = v5;
-    mUnk_ec.z = v4;
+    mScale.x = v4;
+    mScale.y = v5;
+    mScale.z = v4;
     if ((mUnk_77c & 0x400000) != 0) {
         mUnk_b0c = data_ov010_02122f50[mUnk_ba9][v1];
     } else {
@@ -865,9 +865,9 @@ BOOL UnkStruct_021284e8::func_ov010_0211fc24() {
         mUnk_b0c = 0;
         mUnk_ba6 = 3;
         s32 v3 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
-        mUnk_ec.x = v3;
-        mUnk_ec.y = v3;
-        mUnk_ec.z = v3;
+        mScale.x = v3;
+        mScale.y = v3;
+        mScale.z = v3;
     } else {
         mUnk_ba7 = mUnk_ba7 - 1;
         s32 v4 = func_ov010_02120004();
@@ -939,9 +939,9 @@ BOOL UnkStruct_021284e8::func_ov010_0211f9b4() {
         mUnk_758 = mUnk_ae0;
     }
     s32 v1 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
-    mUnk_ec.x = v1;
-    mUnk_ec.y = v1;
-    mUnk_ec.z = v1;
+    mScale.x = v1;
+    mScale.y = v1;
+    mScale.z = v1;
     if (func_ov010_02120a14() != 0 && mUnk_758 == mUnk_ae0) {
         func_ov010_021207fc();
         func_ov000_020bffdc(mUnk_11e, 5);
@@ -1036,9 +1036,9 @@ void UnkStruct_021284e8::func_ov010_0211f758(s32 b) {
     func_ov010_02108c94();
     mUnk_758 = mUnk_6bc->mUnk_00;
     s32 v3 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
-    mUnk_ec.x = v3;
-    mUnk_ec.y = v3;
-    mUnk_ec.z = v3;
+    mScale.x = v3;
+    mScale.y = v3;
+    mScale.z = v3;
     func_ov011_0212bac8();
     mUnk_baf = mUnk_7ac == 5;
     mUnk_af8 = mUnk_6bc->mUnk_38;
@@ -2664,7 +2664,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211c1b8() {
             func_ov010_02120bb8(0x90, 0, 0, 0x1800, 0);
             mUnk_b60 = 0x3c;
             func_ov010_0211c2e8();
-            func_ov010_020d0cec(&mUnk_5c);
+            CreateWithStartValuesAtPosition(&mUnk_5c);
             func_ov011_0212b908();
             break;
         case -1:
@@ -15177,9 +15177,9 @@ void UnkStruct_021284e8::func_ov010_020ffe90() {
     mUnk_b0c = 0;
     mUnk_bc1 = 0;
     s32 v2 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
-    mUnk_ec.x = v2;
-    mUnk_ec.y = v2;
-    mUnk_ec.z = v2;
+    mScale.x = v2;
+    mScale.y = v2;
+    mScale.z = v2;
     mUnk_bcb = 0;
     mUnk_b98 = 0;
     mUnk_1d0.func_ov000_020ab0b0();
@@ -16486,10 +16486,10 @@ BOOL UnkStruct_021284e8::func_v9() {
     data_ov010_0212afc0.y = mUnk_5c.y;
     data_ov010_0212afc0.z = mUnk_5c.z;
     data_ov010_0212afd0.func_ov010_02105640_inline(
-        func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mUnk_ec.x, mUnk_ae4), mUnk_af8),
+        func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.x, mUnk_ae4), mUnk_af8),
         func_ov010_020fcacc_inline3(
-            func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mUnk_ec.y, mUnk_ae4), mUnk_afc), mUnk_b00),
-        func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mUnk_ec.z, mUnk_ae4), mUnk_af8));
+            func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.y, mUnk_ae4), mUnk_afc), mUnk_b00),
+        func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.z, mUnk_ae4), mUnk_af8));
     UnkStruct_020391f8 v1(mUnk_9c);
     func_ov000_020a04c0(&data_ov010_0212afc0, &v1, 1);
     switch (mUnk_76c) {

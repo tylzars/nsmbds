@@ -287,9 +287,9 @@ s32 UnkStruct_0216ded8::func_v0() {
     mUnk_5cc.x = mUnk_5c.x;
     mUnk_5cc.y = mUnk_5c.y;
     mUnk_5cc.z = mUnk_5c.z;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     func_ov054_0215a9ec();
     mUnk_608.func_ov000_020ab010(this, &data_ov054_0216c160, &data_ov054_0216c13c, &data_ov054_0216c148, 0);
     mUnk_5f4 = 0;
@@ -333,7 +333,7 @@ void UnkStruct_0216ded8::func_ov054_0215a9ec() {
     v1.mUnk_10 = (void *) func_ov054_0215a6f4;
     v1.mUnk_14 = (Unk020abcfcFn) func_ov054_0215a8d8;
     v1.mUnk_18 = (Unk020abcfcFn) func_ov054_0215a540;
-    mUnk_6c0.func_ov000_020ab7b8(this, &v1, 0, 0, &mUnk_ec);
+    mUnk_6c0.func_ov000_020ab7b8(this, &v1, 0, 0, &mScale);
     mUnk_6c0.mUnk_60 = 0x40000;
     mUnk_6c0.mUnk_6b = 0x10;
     mUnk_6c0.func_ov000_020ab3b4();
@@ -591,7 +591,7 @@ s32 UnkStruct_0216ded8::func_v9() {
             func_0205a270(v3->mUnk_58, 1, 0x1f0000);
             NNS_G3dMdlSetMdlAlphaAll(v3->mUnk_58, mUnk_5f8);
         }
-        v3->func_v3(&mUnk_ec);
+        v3->func_v3(&mScale);
     }
     return 1;
 }

@@ -159,9 +159,9 @@ void UnkStruct_0214929c::func_v49() {
         mUnk_4f4.func_ov000_020a4658();
     }
     if (mUnk_5c8 != 0) {
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
     }
 }
 
@@ -172,9 +172,9 @@ void UnkStruct_0214929c::func_v46() {
         mUnk_4f4.func_ov000_020a4658();
     }
     if (mUnk_5c8 != 0) {
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
     }
 }
 
@@ -301,10 +301,10 @@ void UnkStruct_0214929c::func_ov042_02149e8c() {
 }
 
 void UnkStruct_0214929c::func_ov042_02149e6c() {
-    mUnk_ec.z = mUnk_ec.z + 32;
-    s32 t = mUnk_ec.y;
-    if (mUnk_ec.z >= t) {
-        mUnk_ec.z = t;
+    mScale.z = mScale.z + 32;
+    s32 t = mScale.y;
+    if (mScale.z >= t) {
+        mScale.z = t;
     }
 }
 
@@ -443,9 +443,9 @@ s32 UnkStruct_0214929c::func_v0() {
     r5 = r2 & 15;
     r4 = r2 >> 4 & 15;
     if (mUnk_5c8 == 0) {
-        mUnk_ec.x = 0x5000;
-        mUnk_ec.y = 0x5000;
-        mUnk_ec.z = 0x5000;
+        mScale.x = 0x5000;
+        mScale.y = 0x5000;
+        mScale.z = 0x5000;
         mUnk_120.func_ov000_020a47a0(this, &data_ov042_021518c0, 0);
         mUnk_8c.x = 0;
         mUnk_8c.y = 0;
@@ -455,9 +455,9 @@ s32 UnkStruct_0214929c::func_v0() {
         mUnk_378.mUnk_04 = 0x40;
         mUnk_378.mUnk_08 = 0x30;
     } else {
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
         mUnk_120.func_ov000_020a47a0(this, &data_ov042_021518dc, 0);
         mUnk_8c.x = 0;
         mUnk_8c.y = 0;
@@ -504,7 +504,7 @@ s32 UnkStruct_0214929c::func_v0() {
         mUnk_9c.mUnk_06 = -0x4000;
         mUnk_9c.mUnk_04 = data_ov042_021518ac[r5];
         mUnk_5da = 0;
-        mUnk_ec.z = mUnk_ec.y;
+        mScale.z = mScale.y;
         SetCurrentFunc(&data_ov042_02152828);
     }
     if (mUnk_5c8 == 0) {

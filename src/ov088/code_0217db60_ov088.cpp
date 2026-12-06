@@ -39,9 +39,9 @@ s32 UnkStruct_02181f44::func_v0() {
         return FALSE;
     }
     Unk02181f44A v1 = *(Unk02181f44A *) &mUnk_08;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_564 = v1.mUnk_10 << 11;
     if (mUnk_564 == 0) {
         mUnk_564 = 0x3000;

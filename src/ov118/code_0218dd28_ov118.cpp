@@ -396,7 +396,7 @@ s32 UnkStruct_0218ff00::func_v9() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3(&mUnk_ec);
+    mUnk_3f4.func_v3(&mScale);
     ComputeJointPos();
     return TRUE;
 }
@@ -421,7 +421,7 @@ s32 UnkStruct_0218ff00::func_v0() {
     mUnk_2bd = (u8) v1.mUnk_14 & 1;
     mUnk_9c.mUnk_06 = gAngleBySide[mUnk_2bd];
     mUnk_9c.mUnk_08 = 0;
-    mUnk_484.func_0201bd60(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mUnk_ec);
+    mUnk_484.func_0201bd60(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
     mUnk_484.func_0201c080();
     mUnk_3b4 = 1;
     mUnk_36c.mUnk_04 = 0x200;

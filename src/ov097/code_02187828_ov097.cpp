@@ -35,7 +35,7 @@ s32 UnkStruct_02188aac::func_v9() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3(&mUnk_ec);
+    mUnk_3f4.func_v3(&mScale);
     UnkStruct_02039208 v2(mUnk_5c);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
@@ -103,13 +103,13 @@ s32 UnkStruct_02188aac::func_v0() {
     mUnk_598 = FX_Div(0x200000, v4) >> 12;
     mUnk_59a = FX_Div(-0x800000, v4) >> 12;
     mUnk_59c = FX_Div(-0x200000, v4) >> 12;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_5c.z = 0x100000;
     v5 = v3 << 16;
     mUnk_58c = v5;
-    mUnk_4a8.func_0201a2f8(this, 0, 0, 0xd000, -0x8000 - v5, 0, 0, &mUnk_ec, 1, 1);
+    mUnk_4a8.func_0201a2f8(this, 0, 0, 0xd000, -0x8000 - v5, 0, 0, &mScale, 1, 1);
     mUnk_4a8.func_0201a448();
     v6 = (v1 & 0x10) >> 4;
     mUnk_5a2 = v6;

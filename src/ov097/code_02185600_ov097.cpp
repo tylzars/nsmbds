@@ -152,9 +152,9 @@ s32 UnkStruct_02188844::func_v9() {
     *v4++ = (v6 - 0x10000) >> 8;
     data_0208b494 = (u16 *) data_ov097_02188c70;
     data_0208b498 = data_ov097_02188c00;
-    data_0208b4b4.x = mUnk_ec.x;
-    data_0208b4b4.y = mUnk_ec.y;
-    data_0208b4b4.z = mUnk_ec.z;
+    data_0208b4b4.x = mScale.x;
+    data_0208b4b4.y = mScale.y;
+    data_0208b4b4.z = mScale.z;
     data_0208b4a0 = 0x1c;
     data_0208b49c = mUnk_a0c[1];
     data_0208b4a4 = mUnk_a14;
@@ -238,9 +238,9 @@ s32 UnkStruct_02188844::func_v0() {
     }
     mUnk_5c.z = 0;
     mUnk_a2c = v1.mUnk_02 & 1;
-    mUnk_ec.x = 0x100000;
-    mUnk_ec.y = 0x100000;
-    mUnk_ec.z = 0x100000;
+    mScale.x = 0x100000;
+    mScale.y = 0x100000;
+    mScale.z = 0x100000;
     SetState(0);
     mUnk_9e4.func_0201dbcc(0x400, 0x180, 0, 0x7fffffff);
     u8 v2 = v1.mUnk_01 & 1;

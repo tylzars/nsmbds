@@ -529,15 +529,15 @@ s32 UnkStruct_020cf544::func_v0() {
     } else {
         SetCurrentFunc(&data_ov010_02129350);
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     if (mUnk_50f == 3) {
         mUnk_418 = 1;
     }
-    mUnk_4b4.x = mUnk_ec.x;
-    mUnk_4b4.y = mUnk_ec.y;
-    mUnk_4b4.z = mUnk_ec.z;
+    mUnk_4b4.x = mScale.x;
+    mUnk_4b4.y = mScale.y;
+    mUnk_4b4.z = mScale.z;
     mUnk_488.mUnk_10 = func_ov010_020cf290;
     mUnk_488.mUnk_14 = (Unk020abcfcFn) func_ov010_020cf194;
     mUnk_488.mUnk_18 = 0;

@@ -24,9 +24,9 @@ void func_ov009_020d8bb8(UnkStruct_020d8918 *a) {
     a->mUnk_5c.x = 0x81000;
     a->mUnk_5c.y = -0x80000;
     a->mUnk_5c.z = 0;
-    a->mUnk_ec.x = 0x800;
-    a->mUnk_ec.y = 0x800;
-    a->mUnk_ec.z = 0x800;
+    a->mScale.x = 0x800;
+    a->mScale.y = 0x800;
+    a->mScale.z = 0x800;
     a->SetState(0);
 }
 
@@ -50,7 +50,7 @@ s32 UnkStruct_020d8918::func_v9() {
     }
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     mUnk_120.mUnk_60 = data_0208b6e8;
-    mUnk_120.func_v3(&mUnk_ec);
+    mUnk_120.func_v3(&mScale);
     return TRUE;
 }
 

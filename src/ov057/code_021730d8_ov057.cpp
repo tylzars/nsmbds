@@ -427,9 +427,9 @@ s32 UnkStruct_02175764::func_v0() {
     mUnk_9c.mUnk_06 = 0;
     mUnk_89c = 0;
     s32 v1 = data_ov057_021754ec;
-    mUnk_ec.x = v1;
-    mUnk_ec.y = v1;
-    mUnk_ec.z = v1;
+    mScale.x = v1;
+    mScale.y = v1;
+    mScale.z = v1;
     mUnk_894 = mUnk_874.y + data_ov057_021754e0;
     mUnk_884.x = mUnk_874.x;
     mUnk_884.y = mUnk_874.y;

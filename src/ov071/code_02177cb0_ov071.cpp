@@ -41,9 +41,9 @@ UnkStruct_02178264::UnkStruct_02178264() {
     mUnk_3f4.y = mUnk_5c.y;
     mUnk_3f4.z = mUnk_5c.z;
     mUnk_42c = 1;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
 }
 
 UnkStruct_02178264::~UnkStruct_02178264() {

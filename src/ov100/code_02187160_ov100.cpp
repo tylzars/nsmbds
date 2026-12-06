@@ -19,7 +19,7 @@ s32 UnkStruct_0218952c::func_v9() {
         func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
         func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
         mUnk_4a4.mUnk_60 = data_0208b6e8;
-        mUnk_4a4.func_v3(&mUnk_ec);
+        mUnk_4a4.func_v3(&mScale);
     }
     return TRUE;
 }

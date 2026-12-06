@@ -68,26 +68,26 @@ s32 UnkStruct_0216d168::func_v0() {
     mUnk_4e8 = mUnk_4e4;
     if (mUnk_4e0 == 0) {
         mUnk_1d0.func_ov000_020ab010(this, &data_ov054_0216c014, &data_ov054_0216c020, &data_ov054_0216c04c, 0);
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
         mUnk_2bc = 1;
         mUnk_3c0 = 1;
     } else {
         mUnk_1d0.func_ov000_020ab010(this, &data_ov054_0216c05c, &data_ov054_0216c02c, &data_ov054_0216c03c, 0);
-        mUnk_ec.x = 0x2000;
-        mUnk_ec.y = 0x2000;
-        mUnk_ec.z = 0x2000;
+        mScale.x = 0x2000;
+        mScale.y = 0x2000;
+        mScale.z = 0x2000;
         mUnk_2bc = 2;
         mUnk_3c0 = 2;
     }
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     mUnk_120.func_ov000_020a47a0(this, &data_ov054_0216c06c, 0);
-    mUnk_4d4 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0xc000);
-    mUnk_4d8 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0xc000);
+    mUnk_4d4 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
+    mUnk_4d8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4a4 = 0;
     mUnk_4a8 = mUnk_4d4;
-    mUnk_4ac = MUL_FIXED12_ROUNDED(mUnk_ec.x, 0x8000);
+    mUnk_4ac = MUL_FIXED12_ROUNDED(mScale.x, 0x8000);
     mUnk_4b0 = mUnk_4d8;
     mUnk_120.mUnk_14.mUnk_00 = mUnk_4a4;
     mUnk_120.mUnk_14.mUnk_04 = mUnk_4a8;

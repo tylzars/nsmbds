@@ -46,9 +46,9 @@ s32 UnkStruct_0217bac8::func_v0() {
     }
     if (mUnk_e1c == 2) {
         mUnk_5c.z = 0xc0000;
-        mUnk_ec.x = 0x400;
-        mUnk_ec.y = 0x3f00;
-        mUnk_ec.z = 0x29a0;
+        mScale.x = 0x400;
+        mScale.y = 0x3f00;
+        mScale.z = 0x29a0;
         mUnk_36c.mUnk_04 = 0x2d0;
         mUnk_36c.mUnk_08 = 0x80;
         mUnk_384.mUnk_04 = 0;
@@ -67,10 +67,10 @@ s32 UnkStruct_0217bac8::func_v0() {
         if (mUnk_e1c == 0) {
             mUnk_5c.x = mUnk_5c.x + data_ov079_0217c0d4[mUnk_2bd];
         }
-        mUnk_ec.x = 0xd80;
-        mUnk_ec.y = 0xd80;
-        mUnk_ec.z = 0xd80;
-        mUnk_ec.z = 0x900;
+        mScale.x = 0xd80;
+        mScale.y = 0xd80;
+        mScale.z = 0xd80;
+        mScale.z = 0x900;
         mUnk_36c.mUnk_04 = 0xa0;
         mUnk_36c.mUnk_08 = 0x40;
         mUnk_384.mUnk_04 = 0;
@@ -79,12 +79,12 @@ s32 UnkStruct_0217bac8::func_v0() {
         mUnk_378.mUnk_08 = 0;
     }
     mUnk_120.func_ov000_020a47a0(this, &data_ov079_0217c13c, 0);
-    mUnk_c6c = (((s64) mUnk_ec.x << 13) + 0x800 >> 12);
-    mUnk_c70 = (((s64) mUnk_ec.y << 13) + 0x800 >> 12);
-    mUnk_c74 = ((s64) mUnk_ec.x * 0x5c000 + 0x800 >> 12);
-    mUnk_c78 = ((s64) mUnk_ec.y * 0x8000 + 0x800 >> 12);
-    mUnk_e00 = -(s32) ((s64) mUnk_ec.z * 6 + 0x800 >> 12);
-    mUnk_e04 = ((s64) mUnk_ec.z * 22 + 0x800 >> 12);
+    mUnk_c6c = (((s64) mScale.x << 13) + 0x800 >> 12);
+    mUnk_c70 = (((s64) mScale.y << 13) + 0x800 >> 12);
+    mUnk_c74 = ((s64) mScale.x * 0x5c000 + 0x800 >> 12);
+    mUnk_c78 = ((s64) mScale.y * 0x8000 + 0x800 >> 12);
+    mUnk_e00 = -(s32) ((s64) mScale.z * 6 + 0x800 >> 12);
+    mUnk_e04 = ((s64) mScale.z * 22 + 0x800 >> 12);
     mUnk_e08 = 0;
     mUnk_df8 = 0;
     mUnk_4a0.mUnk_04 = 0;
@@ -256,9 +256,9 @@ s32 UnkStruct_0217bac8::func_v0() {
     } else {
         mUnk_df8 = 0xc000;
         mUnk_9c.mUnk_06 = 0;
-        mUnk_e00 = -(s32) ((s64) mUnk_ec.z * 5 + 0x800 >> 12);
-        mUnk_c70 = ((s64) mUnk_ec.y * -0x2000 + 0x800 >> 12);
-        mUnk_c78 = ((s64) mUnk_ec.y * 0xc000 + 0x800 >> 12);
+        mUnk_e00 = -(s32) ((s64) mScale.z * 5 + 0x800 >> 12);
+        mUnk_c70 = ((s64) mScale.y * -0x2000 + 0x800 >> 12);
+        mUnk_c78 = ((s64) mScale.y * 0xc000 + 0x800 >> 12);
         SetCurrentFunc(data_ov079_0217c1b8);
         mUnk_120.func_ov000_020a46bc();
     }

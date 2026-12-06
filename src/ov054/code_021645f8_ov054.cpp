@@ -109,9 +109,9 @@ BOOL UnkStruct_021702c8::func_v20() {
         mUnk_40c.y = 0x70000 - v3;
     }
     s32 v4 = data_ov000_020cadb4[v1];
-    mUnk_ec.x = v4;
-    mUnk_ec.y = v4;
-    mUnk_ec.z = v4;
+    mScale.x = v4;
+    mScale.y = v4;
+    mScale.z = v4;
     s32 v5 = data_ov000_020cae1c[v1];
     if (data_ov000_020cacdc[v1] == 0) {
         mUnk_45c = v5;
@@ -462,9 +462,9 @@ void UnkStruct_021702c8::func_ov054_02165768() {
     }
     mUnk_430 = 0;
     mUnk_3b4 = 1;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_458 = (v1 & 0xff00) << 8;
     mUnk_470 = 0;
     mUnk_460 = data_ov000_020ca2cc.mUnk_00;

@@ -155,12 +155,12 @@ s32 UnkStruct_0218972c::func_v9() {
     v1.z = mUnk_5c.z + 0x10000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mUnk_60c.mUnk_60 = data_0208b6e8;
-    mUnk_60c.func_v3(&mUnk_ec);
+    mUnk_60c.func_v3(&mScale);
     v1.x = mUnk_3f4.mUnk_14.mUnk_04;
     v1.y = mUnk_3f4.mUnk_14.mUnk_08 - 0x5000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mUnk_60c.mUnk_60 = data_0208b6e8;
-    mUnk_60c.func_v3(&mUnk_ec);
+    mUnk_60c.func_v3(&mScale);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     v1.x = mUnk_5c.x;
@@ -192,9 +192,9 @@ s32 UnkStruct_0218972c::func_v0() {
         return FALSE;
     }
     mUnk_5c.z = 0x100000;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     Unk02188514A v1 = *(Unk02188514A *) &mUnk_08;
     mUnk_7ac = (u8) v1.mUnk_1c << 15;
     if (mUnk_7ac == 0) {

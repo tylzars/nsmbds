@@ -92,15 +92,15 @@ s32 UnkStruct_0216d9f4::func_v0() {
         mUnk_378.mUnk_04 = 0x40;
         mUnk_378.mUnk_08 = 0x40;
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     u32 v1 = mUnk_08;
     mUnk_4ac = v1 & 0xf;
     mUnk_4b4 = (v1 >> 4) & 0xf;
-    mUnk_48c.x = mUnk_ec.x;
-    mUnk_48c.y = mUnk_ec.y;
-    mUnk_48c.z = mUnk_ec.z;
+    mUnk_48c.x = mScale.x;
+    mUnk_48c.y = mScale.y;
+    mUnk_48c.z = mScale.z;
     mUnk_420.func_ov000_020ab7b8(this, &data_ov054_0216d9d0, 0, 0, &mUnk_48c);
     mUnk_420.mUnk_60 = 0x80000;
     mUnk_420.mUnk_6b = 0x10;

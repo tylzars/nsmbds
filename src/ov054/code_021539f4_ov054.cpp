@@ -61,9 +61,9 @@ s32 UnkStruct_0216cef8::func_v0() {
     mUnk_52a = 0;
     mUnk_4a4.func_ov000_020ab7b8(this, &data_ov054_0216ced4, 0x20002, 0, 0);
     mUnk_4a4.func_ov000_020ab3b4();
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_49d = 0xff;
     mUnk_49c = 0;
     mUnk_484.mUnk_04 = 0;

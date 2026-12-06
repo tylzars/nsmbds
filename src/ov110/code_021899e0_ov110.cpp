@@ -31,9 +31,9 @@ Unk0218a814Fn data_ov110_0218a948 = &UnkStruct_0218a814::func_ov110_02189de0;
 s32 UnkStruct_0218a814::func_v9() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
-    mUnk_35c.x = mUnk_ec.x;
-    mUnk_35c.y = mUnk_ec.y;
-    mUnk_35c.z = mUnk_ec.z;
+    mUnk_35c.x = mScale.x;
+    mUnk_35c.y = mScale.y;
+    mUnk_35c.z = mScale.z;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
@@ -61,9 +61,9 @@ s32 UnkStruct_0218a814::func_v0() {
             mUnk_5c.x -= v2 << 13;
         }
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_120.func_ov000_020a47a0(this, &data_ov110_0218a724, 0);
     mUnk_120.mUnk_aa = 1;
     mUnk_120.func_ov000_020a46bc();
@@ -101,19 +101,19 @@ BOOL UnkStruct_0218a814::func_ov110_02189de0() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_11d = 1;
-        mUnk_ec.x = 0;
-        mUnk_ec.y = 0;
-        mUnk_ec.z = 0;
+        mScale.x = 0;
+        mScale.y = 0;
+        mScale.z = 0;
     } else if (v1 == -1) {
         mUnk_120.func_ov000_020a46bc();
     } else {
-        mUnk_ec.x += 0x400;
-        if (mUnk_ec.x >= 0x1000) {
-            mUnk_ec.x = 0x1000;
+        mScale.x += 0x400;
+        if (mScale.x >= 0x1000) {
+            mScale.x = 0x1000;
             SetCurrentFunc(&gDefaultFuncEntryOv110);
         }
-        mUnk_ec.y = mUnk_ec.x;
-        mUnk_ec.z = mUnk_ec.x;
+        mScale.y = mScale.x;
+        mScale.z = mScale.x;
     }
     return TRUE;
 }
@@ -133,19 +133,19 @@ BOOL UnkStruct_0218a814::func_ov110_02189efc() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_120.func_ov000_020a4658();
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
     } else if (v1 == -1) {
         mUnk_11d = 0;
     } else {
-        mUnk_ec.x -= 0x400;
-        if (mUnk_ec.x <= 0) {
-            mUnk_ec.x = 0;
+        mScale.x -= 0x400;
+        if (mScale.x <= 0) {
+            mScale.x = 0;
             SetCurrentFunc(&data_ov110_0218a950);
         }
-        mUnk_ec.y = mUnk_ec.x;
-        mUnk_ec.z = mUnk_ec.x;
+        mScale.y = mScale.x;
+        mScale.z = mScale.x;
     }
     return TRUE;
 }
@@ -162,12 +162,12 @@ BOOL UnkStruct_0218a814::func_ov110_02189f90() {
         mUnk_4ca[1] = 0;
         mUnk_4d2 = ((func_0200e6f4() & 0x7fff) << 2) >> 15;
         if (mUnk_4d2 == 1) {
-            mUnk_ec.y = 0x1100;
-            mUnk_ec.x = 0xf80;
+            mScale.y = 0x1100;
+            mScale.x = 0xf80;
         }
         if (mUnk_4d2 == 3) {
-            mUnk_ec.y = 0xf80;
-            mUnk_ec.x = 0x1100;
+            mScale.y = 0xf80;
+            mScale.x = 0x1100;
         }
     } else if (v1 != -1) {
         func_ov110_0218a2ac();
@@ -222,36 +222,36 @@ void UnkStruct_0218a814::func_ov110_0218a148(s32 a) {
         v1 = mUnk_4c0;
     }
     if (mUnk_4d2 == 0) {
-        mUnk_ec.y = mUnk_ec.y + mUnk_4bc;
-        mUnk_ec.x = mUnk_ec.x - (mUnk_4bc >> 1);
-        if (mUnk_ec.y >= v1) {
+        mScale.y = mScale.y + mUnk_4bc;
+        mScale.x = mScale.x - (mUnk_4bc >> 1);
+        if (mScale.y >= v1) {
             mUnk_4d2 = (mUnk_4d2 + 1) & 3;
         }
         return;
     }
     if (mUnk_4d2 == 1) {
-        mUnk_ec.y = mUnk_ec.y - mUnk_4bc;
-        mUnk_ec.x = mUnk_ec.x + (mUnk_4bc >> 1);
-        if (mUnk_ec.y <= 0x1000) {
+        mScale.y = mScale.y - mUnk_4bc;
+        mScale.x = mScale.x + (mUnk_4bc >> 1);
+        if (mScale.y <= 0x1000) {
             mUnk_4d2 = (mUnk_4d2 + 1) & 3;
         }
         return;
     }
     if (mUnk_4d2 == 2) {
-        mUnk_ec.x = mUnk_ec.x + mUnk_4bc;
-        mUnk_ec.y = mUnk_ec.y - (mUnk_4bc >> 1);
-        if (mUnk_ec.x >= v1) {
+        mScale.x = mScale.x + mUnk_4bc;
+        mScale.y = mScale.y - (mUnk_4bc >> 1);
+        if (mScale.x >= v1) {
             mUnk_4d2 = (mUnk_4d2 + 1) & 3;
         }
         return;
     }
-    mUnk_ec.x = mUnk_ec.x - mUnk_4bc;
-    mUnk_ec.y = mUnk_ec.y + (mUnk_4bc >> 1);
-    if (mUnk_ec.x > 0x1000) {
+    mScale.x = mScale.x - mUnk_4bc;
+    mScale.y = mScale.y + (mUnk_4bc >> 1);
+    if (mScale.x > 0x1000) {
         return;
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
     mUnk_4d2 = (mUnk_4d2 + 1) & 3;
 }
 

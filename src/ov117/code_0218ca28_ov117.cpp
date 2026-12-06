@@ -24,9 +24,9 @@ s32 UnkStruct_0218e0c4::func_v0() {
     Unk0218e0c4A v1 = *(Unk0218e0c4A *) &mUnk_08;
     mUnk_2bd = v1.mUnk_00;
     mUnk_5c.z = 0x60000;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     switch (mUnk_2bd) {
         case 1:
             mUnk_5c.x = mUnk_5c.x - 0x1000;
@@ -101,7 +101,7 @@ s32 UnkStruct_0218e0c4::func_v9() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mUnk_3f4[mUnk_59c].mUnk_60 = data_0208b6e8;
-    mUnk_3f4[mUnk_59c].func_v3(&mUnk_ec);
+    mUnk_3f4[mUnk_59c].func_v3(&mScale);
     return TRUE;
 }
 

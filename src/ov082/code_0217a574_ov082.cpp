@@ -195,9 +195,9 @@ s32 UnkStruct_0217babc::func_v0() {
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
     func_0205a2d8(mUnk_49c.mUnk_58, 1, 0x80);
     func_0205a2d8(mUnk_49c.mUnk_58, 1, 0x400);
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov082_0217b8a4[mUnk_2bd];
     mUnk_8c.x = 0;

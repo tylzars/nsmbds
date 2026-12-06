@@ -32,9 +32,9 @@ UnkStruct_02187180::UnkStruct_02187180() {
     Unk02187180Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
 }
 
 UnkStruct_02187180::~UnkStruct_02187180() {}

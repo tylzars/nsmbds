@@ -1238,10 +1238,10 @@ BOOL UnkStruct_02133a9c::func_ov016_02130a1c() {
             mUnk_5c.y = mUnk_930 - 0x8000;
         }
         if (mUnk_976 == 0) {
-            mUnk_ec.y -= 0x100;
-            mUnk_ec.x += 0x100;
-            if (mUnk_ec.x >= 0x1800) {
-                mUnk_ec.x = 0x1800;
+            mScale.y -= 0x100;
+            mScale.x += 0x100;
+            if (mScale.x >= 0x1800) {
+                mScale.x = 0x1800;
                 mUnk_94e = 0x20;
                 mUnk_976++;
             }
@@ -1253,12 +1253,12 @@ BOOL UnkStruct_02133a9c::func_ov016_02130a1c() {
                 mUnk_976++;
             }
         } else {
-            mUnk_ec.y += 0x200;
-            mUnk_ec.x -= 0x200;
-            if (mUnk_ec.x <= 0x1000) {
-                mUnk_ec.x = 0x1000;
-                mUnk_ec.y = 0x1000;
-                mUnk_ec.z = 0x1000;
+            mScale.y += 0x200;
+            mScale.x -= 0x200;
+            if (mScale.x <= 0x1000) {
+                mScale.x = 0x1000;
+                mScale.y = 0x1000;
+                mScale.z = 0x1000;
                 SetCurrentFunc(&data_ov016_02133bc8);
                 func_ov016_021325e8();
             }
@@ -1503,9 +1503,9 @@ s32 UnkStruct_02133a9c::func_v0() {
     mUnk_5c.y = mUnk_91c;
     mUnk_918 = mUnk_5c.y + 0x50000;
     mUnk_920 = mUnk_5c.y + 0x38000;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     mUnk_93c = 0;

@@ -63,7 +63,7 @@ void UnkStruct_021821b4::func_ov088_0217f258() {
     }
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3(&mUnk_ec);
+    mUnk_3f4.func_v3(&mScale);
 }
 
 BOOL UnkStruct_021821b4::SetCurrentFunc(Unk021821b4FnA newFunc, s32 b) {
@@ -199,9 +199,9 @@ s32 UnkStruct_021821b4::func_v0() {
         return FALSE;
     }
     mUnk_484.func_ov010_020db118(0);
-    mUnk_ec.x = 0x2000;
-    mUnk_ec.y = 0x2000;
-    mUnk_ec.z = 0x2000;
+    mScale.x = 0x2000;
+    mScale.y = 0x2000;
+    mScale.z = 0x2000;
     mUnk_9c.mUnk_08 = 0;
     func_ov088_0217f0e4();
     func_ov088_0217eee8();

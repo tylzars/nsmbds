@@ -57,7 +57,7 @@ void UnkStruct_02177754::func_ov070_02177108(s32 a) {
 s32 UnkStruct_02177754::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3(&mUnk_ec);
+    mUnk_3f4.func_v3(&mScale);
     return TRUE;
 }
 
@@ -94,9 +94,9 @@ s32 UnkStruct_02177754::func_v0() {
     mUnk_378.mUnk_08 = 0x10;
     mUnk_2c6 = 0x230;
     mUnk_2c8 = 0;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_4a4 = 0x3000;
     func_ov070_02177108(0);
     mUnk_cc.x = 0;

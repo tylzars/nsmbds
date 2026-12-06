@@ -2620,9 +2620,9 @@ s32 UnkStruct_020e59dc::func_v0() {
     mUnk_9c.mUnk_04 = 0;
     mUnk_9c.mUnk_06 = 0;
     mUnk_9c.mUnk_08 = 0;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_5b4 = 0x30000;
     mUnk_5b8 = 0;
     mUnk_5bb = 0;

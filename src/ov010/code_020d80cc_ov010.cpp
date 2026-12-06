@@ -649,9 +649,9 @@ s32 UnkStruct_ov010_02125228::func_v0() {
     mUnk_4e3 = 0;
     mUnk_4dc = 0;
     mUnk_4d9 = 0;
-    mUnk_ec.x = 0x1200;
-    mUnk_ec.y = 0x1200;
-    mUnk_ec.z = 0x1200;
+    mScale.x = 0x1200;
+    mScale.y = 0x1200;
+    mScale.z = 0x1200;
     mUnk_3b4 = mUnk_3b4 & ~6;
     mUnk_444.func_ov000_020ab7b8(this, &data_ov010_02125204, 0x20000, 0, 0);
     if (mUnk_4c4 != 0) {

@@ -87,9 +87,9 @@ void UnkStruct_0213f074::AdvanceCurrentFunc(s32 a) {
 BOOL UnkStruct_0213f074::func_ov025_02140728(s32 a) {
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[0].func_02019440(1, 0x40000000, 0x800, 0);
-        mUnk_ec.x = 0;
-        mUnk_ec.y = 0;
-        mUnk_ec.z = 0;
+        mScale.x = 0;
+        mScale.y = 0;
+        mScale.z = 0;
         mUnk_1048 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -104,16 +104,16 @@ BOOL UnkStruct_0213f074::func_ov025_02140728(s32 a) {
             if (v2 >= 0x1000) {
                 mUnk_1048 = 0x1000;
                 v2 = mUnk_1048;
-                mUnk_ec.x = v2;
-                mUnk_ec.y = v2;
-                mUnk_ec.z = v2;
+                mScale.x = v2;
+                mScale.y = v2;
+                mScale.z = v2;
                 func_ov025_021401b4();
                 SetCurrentFunc(&UnkStruct_0213f074::func_ov025_02140728, 0);
                 return TRUE;
             }
-            mUnk_ec.x = v2;
-            mUnk_ec.y = v2;
-            mUnk_ec.z = v2;
+            mScale.x = v2;
+            mScale.y = v2;
+            mScale.z = v2;
         }
         mUnk_3f4[0].mUnk_90.func_0201feb8();
     }
@@ -243,9 +243,9 @@ void UnkStruct_0213f074::func_ov025_021401b4() {
 
 void UnkStruct_0213f074::func_ov025_02140004() {
     mUnk_1d0.func_ov000_020ab010(this, &data_ov025_021414c8, &data_ov025_021414bc, &data_ov025_021414d4, 0);
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_8c.x = 0;
     mUnk_8c.y = 0x6000;
     mUnk_8c.z = 0;
@@ -386,8 +386,8 @@ void UnkStruct_0213f074::func_ov025_0213fc84() {
 BOOL UnkStruct_0213f074::func_v20() {
     s32 v1 = 0x800;
     if (mUnk_11d != 0) {
-        s32 v2 = mUnk_ec.y;
-        mUnk_ec.y = (data_02088bd8 & 0x20) != 0 ? v2 + 0x20 : v2 - 0x20;
+        s32 v2 = mScale.y;
+        mScale.y = (data_02088bd8 & 0x20) != 0 ? v2 + 0x20 : v2 - 0x20;
         if (mUnk_0c == 0x91) {
             if (mUnk_1056 != 0) {
                 mUnk_1056 = mUnk_1056 - 1;
@@ -462,7 +462,7 @@ s32 UnkStruct_0213f074::func_v9() {
                 v2.y = mUnk_35c.y;
                 v2.z = mUnk_35c.z;
             } else {
-                v2.func_ov010_02105640_inline(mUnk_ec.x >> 1, mUnk_ec.y >> 1, mUnk_ec.z >> 1);
+                v2.func_ov010_02105640_inline(mScale.x >> 1, mScale.y >> 1, mScale.z >> 1);
             }
             if (mUnk_1056 != 0) {
                 NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 2);

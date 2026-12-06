@@ -26,9 +26,9 @@ s32 UnkStruct_021257d0::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     return UnkStruct_021256bc::func_v0();
 }
 

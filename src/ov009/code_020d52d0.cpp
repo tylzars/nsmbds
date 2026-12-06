@@ -31,9 +31,9 @@ void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
     a->mUnk_9c.mUnk_04 = 0;
     a->mUnk_9c.mUnk_06 = -0x8000;
     a->mUnk_9c.mUnk_08 = 0;
-    a->mUnk_ec.x = 0x1200;
-    a->mUnk_ec.y = 0x1200;
-    a->mUnk_ec.z = 0x1200;
+    a->mScale.x = 0x1200;
+    a->mScale.y = 0x1200;
+    a->mScale.z = 0x1200;
     a->mUnk_b4 = 0;
     a->mUnk_c4 = 0;
     a->SetState(0);
@@ -57,7 +57,7 @@ s32 UnkStruct_020d52d0::func_v9() {
     }
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_0204496c(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
-    mUnk_120.func_v4(&data_0208b6e8, &mUnk_ec);
+    mUnk_120.func_v4(&data_0208b6e8, &mScale);
     return TRUE;
 }
 
@@ -162,9 +162,9 @@ void UnkStruct_020d52d0::func_ov009_020d5424() {
         return;
     }
     mAngle = 0x7400;
-    mUnk_ec.x = 0x400;
-    mUnk_ec.y = 0x400;
-    mUnk_ec.z = 0x400;
+    mScale.x = 0x400;
+    mScale.y = 0x400;
+    mScale.z = 0x400;
     mUnk_9c.mUnk_04 = 0;
     mUnk_9c.mUnk_06 = -0x4000;
     mUnk_9c.mUnk_08 = 0;

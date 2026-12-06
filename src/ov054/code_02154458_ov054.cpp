@@ -72,9 +72,9 @@ s32 UnkStruct_0216d030::func_v0() {
     mUnk_4e0.x = mUnk_5c.x;
     mUnk_4e0.y = mUnk_5c.y;
     mUnk_4e0.z = mUnk_5c.z;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     if (((v1 >> 16) & 0xf) != 0) {
         mUnk_120.func_ov000_020a47a0(this, &data_ov054_0216bfe4, 0);
     } else {

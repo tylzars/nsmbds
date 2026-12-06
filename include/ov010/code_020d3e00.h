@@ -24,19 +24,19 @@ public:
     virtual s32 func_v41();
     BOOL func_ov010_020d561c(u8 a);
     void func_ov010_020d56b0();
-    void func_ov010_020d56e0(u8 a);
-    BOOL func_ov010_020d5750(Unk020d5240Fn a, u8 b);
+    void AdvanceCurrentFuncOrDefault(u8 a);
+    BOOL SetCurrentFunc(Unk020d5240Fn a, u8 b);
 
-    /* 41c */ Unk020abcfc mUnk_41c;
-    /* 488 */ Unk020ab18cA mUnk_488;
-    /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
-    /* 4b4 */ Unk020d5240Fn mUnk_4b4[5];
-    /* 4dc */ u16 mUnk_4dc;
+    /* 41c */ Unk020abcfc mBounds;
+    /* 488 */ Unk020ab18cA mBoundsRecord;
+    /* 4a4 */ UnkStruct_02039208 mBoundsScale;
+    /* 4b4 */ Unk020d5240Fn mCurrentFuncs[5];
+    /* 4dc */ u16 mEndTimer;
     /* 4de */ u8 pad_4de[2];
     /* 4e0 */ u16 mUnk_4e0;
-    /* 4e2 */ u16 mUnk_4e2;
-    /* 4e4 */ u16 mUnk_4e4;
-    /* 4e6 */ s8 mUnk_4e6[5];
+    /* 4e2 */ u16 mCurrentFuncSlot;
+    /* 4e4 */ u16 mInList;
+    /* 4e6 */ s8 mCurrentFuncSteps[5];
     /* 4eb */ u8 mUnk_4eb;
 };
 
@@ -60,5 +60,5 @@ struct Unk0212435c {
 extern Unk02124350 data_ov010_02124350;
 extern Unk0212435c data_ov010_0212435c;
 
-extern s32 data_ov010_021215b0[15];
-extern s32 data_ov010_021215ec[15];
+extern s32 gShakeOffsetX[15];
+extern s32 gShakeOffsetY[15];

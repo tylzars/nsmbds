@@ -254,9 +254,9 @@ s32 UnkStruct_0213ed58::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_1d0.func_ov000_020ab010(this, &data_ov023_0213eb8c, 0, 0, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov023_0213ebb4, 0);
     mUnk_120.func_ov000_020a46bc();

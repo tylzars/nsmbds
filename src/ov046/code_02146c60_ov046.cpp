@@ -84,9 +84,9 @@ BOOL UnkStruct_ov046_02146c60::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_ec.x = 0x1400;
-    mUnk_ec.y = 0x1400;
-    mUnk_ec.z = 0x1400;
+    mScale.x = 0x1400;
+    mScale.y = 0x1400;
+    mScale.z = 0x1400;
     mUnk_5da = 0;
     mUnk_5d4 = 0;
     mUnk_56c = 0;
@@ -617,9 +617,9 @@ void UnkStruct_ov046_02146c60::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e
 
 void UnkStruct_ov046_02146c60::func_v40() {
     if (mUnk_3bc == 0) {
-        mUnk_35c.x = mUnk_ec.x;
-        mUnk_35c.y = mUnk_ec.y;
-        mUnk_35c.z = mUnk_ec.z;
+        mUnk_35c.x = mScale.x;
+        mUnk_35c.y = mScale.y;
+        mUnk_35c.z = mScale.z;
         mUnk_3a8 = 0x1000;
         return;
     }

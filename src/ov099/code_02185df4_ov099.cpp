@@ -21,9 +21,9 @@ UnkStruct_0201325c *func_ov099_0218624c() {
 s32 UnkStruct_021864e4::func_v0() {
     Unk021864e4A a = *(Unk021864e4A *) &mUnk_08;
     mUnk_2bd = a.mUnk_00 >> 28 & 1;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_40c = a.mUnk_00 << 4 >> 28;
     if (mUnk_40c < 1) {
         mUnk_40c = 1;

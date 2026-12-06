@@ -23,9 +23,9 @@ s32 UnkStruct_021891cc::func_v0() {
     if (UnkStruct_02188fe8::func_v0() == 0) {
         return FALSE;
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     func_ov100_021869dc();
     u32 v1 = mUnk_08;
     mUnk_5c.y = mUnk_5c.y - (((v1 & 0x10000000) >> 28) << 15);
@@ -410,9 +410,9 @@ void UnkStruct_021891cc::func_ov100_02186820() {
 
 void UnkStruct_021891cc::func_ov100_0218688c() {
     mUnk_496 = 0x1000;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_4a2 = 2;
 }
 
@@ -451,9 +451,9 @@ void UnkStruct_021891cc::func_ov100_021868f8() {
         }
         mUnk_498 = v2;
         mUnk_496 = v3;
-        mUnk_ec.x = v3;
-        mUnk_ec.y = v3;
-        mUnk_ec.z = v3;
+        mScale.x = v3;
+        mScale.y = v3;
+        mScale.z = v3;
     } else if (mUnk_4a2 == 3) {
         s32 v5 = mUnk_496 - 0x1c0;
         if (v5 <= 0x200) {
@@ -461,9 +461,9 @@ void UnkStruct_021891cc::func_ov100_021868f8() {
             mUnk_4a2 = 0;
         }
         mUnk_496 = v5;
-        mUnk_ec.x = v5;
-        mUnk_ec.y = v5;
-        mUnk_ec.z = v5;
+        mScale.x = v5;
+        mScale.y = v5;
+        mScale.z = v5;
     }
 }
 

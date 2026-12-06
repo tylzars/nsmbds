@@ -927,7 +927,7 @@ s32 UnkStruct_0212c2e4::func_ov011_0212b210(s32 b) {
 }
 
 s32 UnkStruct_021284e8::func_ov011_0212b1d4() {
-    s32 v = mUnk_ec.y;
+    s32 v = mScale.y;
     if (v < 0xacc) {
         return 0;
     }

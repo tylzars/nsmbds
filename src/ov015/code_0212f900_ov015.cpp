@@ -1376,17 +1376,17 @@ BOOL UnkStruct_0213473c::func_ov015_02130c90() {
             mUnk_71c.x -= 0x400;
             mUnk_71c.y += 0x200;
         }
-        mUnk_35c.x = MUL_FIXED12_ROUNDED(mUnk_71c.x, mUnk_ec.x);
-        mUnk_35c.y = MUL_FIXED12_ROUNDED(mUnk_71c.y, mUnk_ec.y);
-        mUnk_35c.z = MUL_FIXED12_ROUNDED(mUnk_71c.z, mUnk_ec.z);
+        mUnk_35c.x = MUL_FIXED12_ROUNDED(mUnk_71c.x, mScale.x);
+        mUnk_35c.y = MUL_FIXED12_ROUNDED(mUnk_71c.y, mScale.y);
+        mUnk_35c.z = MUL_FIXED12_ROUNDED(mUnk_71c.z, mScale.z);
         mUnk_719++;
         if (mUnk_719 == 7) {
             (func_02020608(0))->func_v20(0x6480, 0, 0, 1, 0);
         }
         if (mUnk_719 >= 0x10) {
-            mUnk_35c.x = mUnk_ec.x;
-            mUnk_35c.y = mUnk_ec.y;
-            mUnk_35c.z = mUnk_ec.z;
+            mUnk_35c.x = mScale.x;
+            mUnk_35c.y = mScale.y;
+            mUnk_35c.z = mScale.z;
             SetCurrentFunc(data_ov015_02134568, 0);
         }
     }
@@ -1724,9 +1724,9 @@ s32 UnkStruct_0213473c::func_v0() {
     }
     func_ov015_0212ff68(func_ov015_0212ff90);
     func_ov015_021300f8(this);
-    mUnk_ec.x = 0x1200;
-    mUnk_ec.y = 0x1200;
-    mUnk_ec.z = 0x1200;
+    mScale.x = 0x1200;
+    mScale.y = 0x1200;
+    mScale.z = 0x1200;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = -0x3000;
     mUnk_618.x = mUnk_5c.x;

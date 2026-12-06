@@ -34,7 +34,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
     if (mUnk_2bd != 0) {
         a = 0x1400;
         b = 0x400;
-        if (mUnk_ec.y >= 0x1000) {
+        if (mScale.y >= 0x1000) {
             UnkStruct_020a6c28 *n = mUnk_3f4.mUnk_0c[0];
             while (n != 0) {
                 UnkStruct_020986e0 *o = n->mUnk_04;
@@ -59,7 +59,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
         mUnk_49c = mUnk_49c - 1;
         return;
     }
-    if (func_020437f4(&mUnk_ec.y, a, b, 0x800, 0x10) != 0) {
+    if (func_020437f4(&mScale.y, a, b, 0x800, 0x10) != 0) {
         return;
     }
     if (mUnk_2bd != 0) {
@@ -84,7 +84,7 @@ void UnkStruct_02186384::func_ov099_021858d8() {
         mUnk_49c = mUnk_49c - 1;
         return;
     }
-    if (func_020437f4(&mUnk_ec.y, a, b, 0x800, 0x10) == 0) {
+    if (func_020437f4(&mScale.y, a, b, 0x800, 0x10) == 0) {
         mUnk_49c = 4;
     }
 }
@@ -92,8 +92,8 @@ void UnkStruct_02186384::func_ov099_021858d8() {
 BOOL UnkStruct_02186384::func_v20() {
     if (func_ov000_0209adb0(0) == 0) {
         AdvanceState();
-        mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mUnk_ec);
-        mUnk_4a2 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0x40000) >> 8;
+        mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
+        mUnk_4a2 = MUL_FIXED12_ROUNDED(mScale.y, 0x40000) >> 8;
         mUnk_4a2 = FX_Div(mUnk_4a2, 0x8000);
     }
     return TRUE;
@@ -128,7 +128,7 @@ s32 UnkStruct_02186384::func_v9() {
     reg_G3_TEXPLTT_BASE = mUnk_48c;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_BEGIN_VTXS = 3;
-    s64 c = MUL_FIXED12_ROUNDED(0x1000 - mUnk_ec.y, 0x20000);
+    s64 c = MUL_FIXED12_ROUNDED(0x1000 - mScale.y, 0x20000);
     s32 a;
     s32 b;
     for (i = 0, a = 0, b = 0; i < 9; i++) {
@@ -170,10 +170,10 @@ s32 UnkStruct_02186384::func_v0() {
     }
     Unk02186384A a = *(Unk02186384A *) &mUnk_08;
     SetState(a.mUnk_00 >> 28);
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
-    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mUnk_ec);
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
     mUnk_3f4.func_ov000_020ab3b4();
     mUnk_49c = 4;
     mUnk_3b4 = 1;

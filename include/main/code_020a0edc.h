@@ -60,7 +60,7 @@ public:
     /* c8 */ s32 mUnk_c8;
     /* cc */ UnkStruct_02039208 mUnk_cc;
     /* dc */ UnkStruct_02039208 mUnk_dc;
-    /* ec */ UnkStruct_02039208 mUnk_ec;
+    /* ec */ UnkStruct_02039208 mScale;
     /* fc */ UnkStruct_02039208 mUnk_fc;
     /* 10c */ UnkStruct_02039208 mUnk_10c;
     /* 11c */ u8 mUnk_11c;

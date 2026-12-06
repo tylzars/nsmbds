@@ -115,20 +115,20 @@ s32 UnkStruct_0218e194::func_v9() {
         func_ov000_020a04c0(&v1, &v2, 1);
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
-        v3.x = mUnk_ec.x;
-        v3.y = mUnk_ec.y;
-        v3.z = mUnk_ec.z;
+        v3.x = mScale.x;
+        v3.y = mScale.y;
+        v3.z = mScale.z;
         if (mSegmentKind[i] == 0) {
-            s32 v4 = mUnk_ec.z + 0x400;
-            s32 v5 = mUnk_ec.y + 0x400;
-            s32 v6 = mUnk_ec.x + 0x400;
+            s32 v4 = mScale.z + 0x400;
+            s32 v5 = mScale.y + 0x400;
+            s32 v6 = mScale.x + 0x400;
             v3.x = v6;
             v3.y = v5;
             v3.z = v4;
         } else if (mSegmentKind[i] & 1) {
-            s32 v4 = mUnk_ec.z + 0x300;
-            s32 v5 = mUnk_ec.y + 0x300;
-            s32 v6 = mUnk_ec.x + 0x300;
+            s32 v4 = mScale.z + 0x300;
+            s32 v5 = mScale.y + 0x300;
+            s32 v6 = mScale.x + 0x300;
             v3.x = v6;
             v3.y = v5;
             v3.z = v4;

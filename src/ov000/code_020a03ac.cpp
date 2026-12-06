@@ -57,13 +57,13 @@ UnkStruct_020a0edc::UnkStruct_020a0edc() {
     }
     if (data_ov000_020ca868 != 0) {
         s32 v = *data_ov000_020ca868;
-        mUnk_ec.x = v;
-        mUnk_ec.y = v;
-        mUnk_ec.z = v;
+        mScale.x = v;
+        mScale.y = v;
+        mScale.z = v;
     } else {
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
     }
     if (data_ov000_020ca864 != 0) {
         func_ov000_020a0b5c(*data_ov000_020ca864);

@@ -234,9 +234,9 @@ s32 UnkStruct_0218a710::func_v0() {
         return FALSE;
     }
     Unk0218a3b0A v1 = *(Unk0218a3b0A *) &mUnk_08;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_9c.mUnk_08 = 0;
     mUnk_780 = 0;
     s32 v2 = (u8) v1.mUnk_00;

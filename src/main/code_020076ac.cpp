@@ -46,14 +46,14 @@ BOOL UnkStruct_020076ac::func_02007e34(s32 param_1, s32 v1) {
         if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
             switch (mUnk_5c2) {
-            case 1:
-                func_02007970(1, v1);
-                break;
-            case 2:
-                mUnk_5c3 = 4;
-                data_02085a28 |= 1 << v1;
-                reg_GX_DISPCNT &= ~0x1f00;
-                break;
+                case 1:
+                    func_02007970(1, v1);
+                    break;
+                case 2:
+                    mUnk_5c3 = 4;
+                    data_02085a28 |= 1 << v1;
+                    reg_GX_DISPCNT &= ~0x1f00;
+                    break;
             }
         }
     }
@@ -93,12 +93,12 @@ BOOL UnkStruct_020076ac::func_02007cf8(s32 param_1, s32 v1) {
         }
         if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
             switch (mUnk_5c2) {
-            case 1:
-                func_02007970(8, v1);
-                break;
-            case 2:
-                data_02085a28 |= 1 << v1;
-                break;
+                case 1:
+                    func_02007970(8, v1);
+                    break;
+                case 2:
+                    data_02085a28 |= 1 << v1;
+                    break;
             }
         }
     }
@@ -176,79 +176,69 @@ void UnkStruct_020076ac::func_02007b90() {
 }
 
 void func_02007af8(void) {
-  u32 v;
-  u32 w;
-  u32 l;
-  u32 a;
-  l = reg_GX_VCOUNT;
-  if ((s32) l < 192)
-  {
-    v = data_02085c38[l];
-    reg_G2_WIN0H = v << 8 & 0xff00 | 0x80;
-    reg_G2_WIN0V = 192;
-    w = data_02085c38[l];
-    reg_G2_WIN1H = 256 - w & 0xff | 0x8000;
-    reg_G2_WIN1V = 192;
-  }
-  a = (u32) data_027e0000;
-  a = (s32) a;
-  ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    u32 v;
+    u32 w;
+    u32 l;
+    u32 a;
+    l = reg_GX_VCOUNT;
+    if ((s32) l < 192) {
+        v = data_02085c38[l];
+        reg_G2_WIN0H = v << 8 & 0xff00 | 0x80;
+        reg_G2_WIN0V = 192;
+        w = data_02085c38[l];
+        reg_G2_WIN1H = 256 - w & 0xff | 0x8000;
+        reg_G2_WIN1V = 192;
+    }
+    a = (u32) data_027e0000;
+    a = (s32) a;
+    ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
 }
 
 void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
-  u16 t;
-  u32 v;
-  s32 i;
-  s32 a;
-  reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000 | 0x6000;
-  v = reg_G2_WININ & ~0x3f | 0x1f;
-  v |= 0x20;
-  reg_G2_WININ = v;
-  v = reg_G2_WININ & ~0x3f00 | 0x1f00;
-  v |= 0x2000;
-  reg_G2_WININ = v;
-  reg_G2_WINOUT &= ~0x3f;
-  if (v1 & 1)
-  {
-    reg_G2_WIN0H = 0x8080;
-    reg_G2_WIN0V = 0;
-    reg_G2_WIN1H = 0;
-    reg_G2_WIN1V = 0;
-    for (i = 0; i < 192; i++)
-    {
-      data_02085c38[i] = 0x80;
+    u16 t;
+    u32 v;
+    s32 i;
+    s32 a;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000 | 0x6000;
+    v = reg_G2_WININ & ~0x3f | 0x1f;
+    v |= 0x20;
+    reg_G2_WININ = v;
+    v = reg_G2_WININ & ~0x3f00 | 0x1f00;
+    v |= 0x2000;
+    reg_G2_WININ = v;
+    reg_G2_WINOUT &= ~0x3f;
+    if (v1 & 1) {
+        reg_G2_WIN0H = 0x8080;
+        reg_G2_WIN0V = 0;
+        reg_G2_WIN1H = 0;
+        reg_G2_WIN1V = 0;
+        for (i = 0; i < 192; i++) {
+            data_02085c38[i] = 0x80;
+        }
+
+    } else {
+        reg_G2_WIN0H = 0x80;
+        reg_G2_WIN0V = 0xc0;
+        reg_G2_WIN1H = 0x8000;
+        reg_G2_WIN1V = 0xc0;
+        for (a = 0; a < 192; a++) {
+            data_02085c38[a] = 0;
+        }
     }
+    switch (mUnk_5c0[v2]) {
+        case 1:
 
-  }
-  else
-  {
-    reg_G2_WIN0H = 0x80;
-    reg_G2_WIN0V = 0xc0;
-    reg_G2_WIN1H = 0x8000;
-    reg_G2_WIN1V = 0xc0;
-    for (a = 0; a < 192; a++)
-    {
-      data_02085c38[a] = 0;
+        case 2:
+            t = reg_OS_IME;
+            reg_OS_IME = 0;
+            OS_SetIrqFunction(2, (void (*)(u32)) func_02007af8);
+            OS_EnableIrqMask(2);
+            GX_HBlankIntr(1);
+            t = reg_OS_IME;
+            reg_OS_IME = 1;
+            func_020076ac(v2);
+            break;
     }
-
-  }
-  switch (mUnk_5c0[v2])
-  {
-    case 1:
-
-    case 2:
-      t = reg_OS_IME;
-      reg_OS_IME = 0;
-      OS_SetIrqFunction(2, (void (*)(u32)) func_02007af8);
-      OS_EnableIrqMask(2);
-      GX_HBlankIntr(1);
-      t = reg_OS_IME;
-      reg_OS_IME = 1;
-      func_020076ac(v2);
-      break;
-
-  }
-
 }
 
 void UnkStruct_020076ac::func_020076ac(s32 v1) {

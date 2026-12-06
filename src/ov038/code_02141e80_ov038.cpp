@@ -76,9 +76,9 @@ s32 UnkStruct_0214337c::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_ec.x = 0xc00;
-    mUnk_ec.y = 0xc00;
-    mUnk_ec.z = 0xc00;
+    mScale.x = 0xc00;
+    mScale.y = 0xc00;
+    mScale.z = 0xc00;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov038_021432cc[mUnk_2bd];
     mUnk_8c.x = 0;

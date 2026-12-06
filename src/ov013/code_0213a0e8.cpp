@@ -395,9 +395,9 @@ BOOL UnkStruct_0213b30c::func_v20() {
 s32 UnkStruct_0213b30c::func_v0() {
     mUnk_4b0 = mUnk_08 & 1;
     mUnk_5c.x = mUnk_5c.x + 0x8000;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_3f4.func_ov000_020ab81c(this, -0x8000, 0x10000, 0x10000, 0, (void *) func_ov013_0213b2dc,
                                  (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
     mUnk_3f4.func_ov000_020ab3b4();

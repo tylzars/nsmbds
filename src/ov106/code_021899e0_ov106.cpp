@@ -50,12 +50,12 @@ void UnkStruct_0218ad74::func_ov106_0218aad8() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, mUnk_4d4);
     v2->mUnk_60 = data_0208b6e8;
-    v2->func_v3(&mUnk_ec);
+    v2->func_v3(&mScale);
     v1.x = mUnk_5c.x + mUnk_4c0 - 0x4000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, mUnk_4d4);
     v2->mUnk_60 = data_0208b6e8;
-    v2->func_v3(&mUnk_ec);
+    v2->func_v3(&mScale);
 }
 
 void UnkStruct_0218ad74::func_ov106_0218aad4() {}
@@ -390,9 +390,9 @@ s32 UnkStruct_0218ad74::func_v0() {
     if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     func_ov010_020f5f90(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
     u32 v1 = mUnk_08;
     s32 v2 = (v1 & 0xf00) >> 8;

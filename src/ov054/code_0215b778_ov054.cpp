@@ -78,7 +78,7 @@ s32 UnkStruct_0216e058::func_v9() {
     func_0205a2d8(v3->mUnk_58, 1, 0x80);
     func_0205a2d8(v3->mUnk_58, 1, 0x400);
     v3->mUnk_60 = data_0208b6e8;
-    v3->func_v3(&mUnk_ec);
+    v3->func_v3(&mScale);
     return 1;
 }
 
@@ -351,7 +351,7 @@ void UnkStruct_0216e058::func_ov054_0215c3f4() {
     v1.mUnk_10 = (void *) func_ov054_0215c184;
     v1.mUnk_14 = (Unk020abcfcFn) func_ov054_0215c368;
     v1.mUnk_18 = (Unk020abcfcFn) func_ov054_0215bfd0;
-    mUnk_70c.func_ov000_020ab7b8(this, &v1, 0, 0, &mUnk_ec);
+    mUnk_70c.func_ov000_020ab7b8(this, &v1, 0, 0, &mScale);
     mUnk_70c.mUnk_60 = 0x40000;
     mUnk_70c.mUnk_6b = 16;
     mUnk_70c.func_ov000_020ab3b4();
@@ -414,9 +414,9 @@ s32 UnkStruct_0216e058::func_v0() {
     mUnk_620.x = mUnk_5c.x;
     mUnk_620.y = mUnk_5c.y;
     mUnk_620.z = mUnk_5c.z;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_605 = 0;
     mUnk_647 = 0;
     func_ov054_0215c3f4();

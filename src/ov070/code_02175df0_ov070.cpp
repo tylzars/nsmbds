@@ -240,9 +240,9 @@ s32 UnkStruct_02177634::func_v0() {
     mUnk_378.mUnk_08 = 0x80;
     mUnk_2c6 = 0;
     mUnk_2c8 = 0;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     func_ov070_02176bbc();
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;

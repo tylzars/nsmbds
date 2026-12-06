@@ -25,7 +25,7 @@ void UnkStruct_ov056_021726c0::func_v68() {
         func_020448b4(&data_0208b6e8, v1.mUnk_04);
         func_0204485c(&data_0208b6e8, v1.mUnk_08);
         mUnk_4bc.mUnk_60 = data_0208b6e8;
-        mUnk_4bc.func_v3(&mUnk_ec);
+        mUnk_4bc.func_v3(&mScale);
     } else if (mUnk_58e == 2) {
         if (func_ov056_0217377c() == -1) {
             return;
@@ -38,7 +38,7 @@ void UnkStruct_ov056_021726c0::func_v68() {
         func_0204485c(&data_0208b6e8, v2.mUnk_08);
         func_02044a24(&data_0208b6e8, 0, -0x8000, 0);
         mUnk_4bc.mUnk_60 = data_0208b6e8;
-        mUnk_4bc.func_v3(&mUnk_ec);
+        mUnk_4bc.func_v3(&mScale);
     }
 }
 
@@ -88,9 +88,9 @@ s32 UnkStruct_ov056_021726c0::func_v0() {
     mUnk_57c = 0;
     mUnk_5a2 = 0;
     mUnk_5a4 = 0;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_1d0.func_ov000_020ab010(this, &data_ov056_021752c0, 0, &data_ov056_021752cc, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov056_021752d8, 0);
     mUnk_120.func_ov000_020a46bc();

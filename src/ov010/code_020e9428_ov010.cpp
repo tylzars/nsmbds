@@ -95,9 +95,9 @@ s32 UnkStruct_02126d18::func_v0() {
     mUnk_498.y = 0x8000;
     mUnk_498.z = 0;
     mUnk_3f4.func_ov010_020db118(0);
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     s32 v2 = v1 << 3;
     s32 v3 = (v2 << 12) + 0x4000;
     mUnk_4bc = v3;

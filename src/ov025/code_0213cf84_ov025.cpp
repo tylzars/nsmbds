@@ -608,9 +608,9 @@ s32 UnkStruct_0213cf84::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_120.func_ov000_020a47a0(this, data_ov025_021414a0, 0);
     mUnk_120.func_ov000_020a46bc();
     u8 v1 = 0;

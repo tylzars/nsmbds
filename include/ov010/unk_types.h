@@ -949,7 +949,7 @@ public:
     /* 04 */ UnkStruct_02019948 mUnk_04;
 };
 
-extern u16 data_ov010_02129368;
+extern u16 gMatTexPlttBaseAddend;
 
 extern u8 data_ov010_02129434;
 

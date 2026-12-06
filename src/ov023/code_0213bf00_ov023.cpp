@@ -189,9 +189,9 @@ s32 UnkStruct_0213ec04::func_v0() {
     mUnk_8c.x = 0;
     mUnk_8c.y = b;
     mUnk_8c.z = 0;
-    mUnk_ec.x = 0x1200;
-    mUnk_ec.y = 0x1200;
-    mUnk_ec.z = 0x1200;
+    mScale.x = 0x1200;
+    mScale.y = 0x1200;
+    mScale.z = 0x1200;
     mUnk_bc = -0x300;
     mUnk_dc.x = 0;
     mUnk_dc.y = -0x4000;

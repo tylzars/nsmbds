@@ -925,9 +925,9 @@ s32 UnkStruct_0217c6b8::func_v0() {
     mUnk_36c.mUnk_08 = 0xc0;
     mUnk_378.mUnk_04 = 0x200;
     mUnk_378.mUnk_08 = 0xc0;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_484.mUnk_04 = 0;
     mUnk_484.mUnk_08 = 0;
     mUnk_490.mUnk_04 = 0;
@@ -1000,7 +1000,7 @@ s32 UnkStruct_0217c6b8::func_v9() {
         }
         func_0204485c(&data_0208b6e8, b.mUnk_08);
         mUnk_530.mUnk_60 = data_0208b6e8;
-        mUnk_530.func_v3(&mUnk_ec);
+        mUnk_530.func_v3(&mScale);
     }
     return TRUE;
 }

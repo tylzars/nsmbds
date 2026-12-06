@@ -3594,9 +3594,9 @@ void UnkStruct_020986e0::func_v40() {
         mUnk_3a8 = 0x1000;
     }
     if (mUnk_3bc == 0) {
-        mUnk_35c.x = mUnk_ec.x;
-        mUnk_35c.y = mUnk_ec.y;
-        mUnk_35c.z = mUnk_ec.z;
+        mUnk_35c.x = mScale.x;
+        mUnk_35c.y = mScale.y;
+        mUnk_35c.z = mScale.z;
         mUnk_3a8 = 0x1000;
         return;
     }
@@ -3610,20 +3610,20 @@ void UnkStruct_020986e0::func_v40() {
 
 void UnkStruct_020986e0::func_ov000_02099440() {
     if (mUnk_2c6 & 0x4000) {
-        mUnk_35c.x = mUnk_ec.x;
-        mUnk_35c.y = mUnk_ec.y;
-        mUnk_35c.z = mUnk_ec.z;
+        mUnk_35c.x = mScale.x;
+        mUnk_35c.y = mScale.y;
+        mUnk_35c.z = mScale.z;
         return;
     }
     if (mUnk_3a8 == 0x1000) {
-        mUnk_35c.x = mUnk_ec.x;
-        mUnk_35c.y = mUnk_ec.y;
-        mUnk_35c.z = mUnk_ec.z;
+        mUnk_35c.x = mScale.x;
+        mUnk_35c.y = mScale.y;
+        mUnk_35c.z = mScale.z;
         return;
     }
-    mUnk_35c.x = MUL_FIXED12_ROUNDED(mUnk_3a8, mUnk_ec.x);
-    mUnk_35c.y = MUL_FIXED12_ROUNDED(mUnk_3a8, mUnk_ec.y);
-    mUnk_35c.z = MUL_FIXED12_ROUNDED(mUnk_3a8, mUnk_ec.z);
+    mUnk_35c.x = MUL_FIXED12_ROUNDED(mUnk_3a8, mScale.x);
+    mUnk_35c.y = MUL_FIXED12_ROUNDED(mUnk_3a8, mScale.y);
+    mUnk_35c.z = MUL_FIXED12_ROUNDED(mUnk_3a8, mScale.z);
 }
 
 BOOL UnkStruct_020986e0::func_ov000_020993ec(const s16 *a, const s16 *b) {

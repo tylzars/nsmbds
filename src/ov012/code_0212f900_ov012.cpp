@@ -92,9 +92,9 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
             p->func_ov010_02104474(&v);
             if (f != 0) {
                 func_020200d4((s8) mUnk_756, 200);
-                mUnk_ec.x = 0x1000;
-                mUnk_ec.y = 0x1000;
-                mUnk_ec.z = 0x1000;
+                mScale.x = 0x1000;
+                mScale.y = 0x1000;
+                mScale.z = 0x1000;
                 mUnk_754 = 8;
                 func_02020300(mUnk_756, 8000);
                 func_02012398(0x178, &mUnk_550);
@@ -282,9 +282,9 @@ s32 UnkStruct_021320d0::func_v0() {
     mUnk_560.z = 0x1000;
     mUnk_570.func_ov000_020ab7b8(this, &data_ov012_021320ac, 0, 0, &mUnk_560);
     mUnk_570.func_ov000_020ab3b4();
-    mUnk_ec.x = 0xb30;
-    mUnk_ec.y = 0xb30;
-    mUnk_ec.z = 0xb30;
+    mScale.x = 0xb30;
+    mScale.y = 0xb30;
+    mScale.z = 0xb30;
 
     mUnk_9c.mUnk_06 = -0x4000;
     data_ov000_020ca2b4 = mUnk_5c.x + 0x2000;

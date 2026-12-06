@@ -504,9 +504,9 @@ s32 UnkStruct_021483c4::func_v0() {
     }
     mUnk_4a0 = mUnk_08 & 3;
     mUnk_4a4 = (mUnk_08 >> 4) & 1;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     mUnk_8c.x = 0;

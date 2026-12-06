@@ -14,9 +14,9 @@ s32 UnkStruct_0218e194::func_v0() {
     mUnk_5c.x = mUnk_424.x;
     mUnk_5c.y = mUnk_424.y;
     mUnk_5c.z = mUnk_424.z;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[0];
     mWaveKind = 3;
     mWaveCount = 0;

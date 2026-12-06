@@ -38,9 +38,9 @@ s32 UnkStruct_ov123_0218c7c0::func_v0() {
         if (func_v13(0x80, data_0208b720) == 0) {
             return FALSE;
         }
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
         mUnk_2bd = 1;
         mUnk_9c.mUnk_06 = 0;
         mChildMask = 0;

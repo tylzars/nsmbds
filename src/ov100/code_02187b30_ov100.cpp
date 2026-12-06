@@ -41,7 +41,7 @@ s32 UnkStruct_021897a0::func_v9() {
         func_02044888(&data_0208b6e8, mUnk_9c.mUnk_06);
         func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
         mUnk_42c.mUnk_60 = data_0208b6e8;
-        mUnk_42c.func_v3(&mUnk_ec);
+        mUnk_42c.func_v3(&mScale);
     }
     v1.x = mUnk_5d0.x;
     v1.y = mUnk_5d0.y;
@@ -52,7 +52,7 @@ s32 UnkStruct_021897a0::func_v9() {
     }
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mUnk_4bc.mUnk_60 = data_0208b6e8;
-    mUnk_4bc.func_v3(&mUnk_ec);
+    mUnk_4bc.func_v3(&mScale);
     return TRUE;
 }
 
@@ -86,9 +86,9 @@ s32 UnkStruct_021897a0::func_v0() {
         mUnk_3f4.func_ov010_020f6280(0);
         mUnk_120.func_ov000_020a47a0(this, &data_ov100_02188f64, 0xff);
     }
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_5c.z = 0;
     mUnk_5d0.x = mUnk_5c.x;
     mUnk_5d0.y = mUnk_5c.y;
@@ -273,9 +273,9 @@ void UnkStruct_021897a0::func_ov100_02188564(s32 a, s32 b) {
         v1->mUnk_5c.y = mUnk_5e0.y + v3.y;
         v1->mUnk_5c.z = mUnk_5e0.z + v3.z;
         s32 v4 = func_ov100_02188770(mUnk_608[b], mUnk_9c.mUnk_06);
-        v1->mUnk_ec.x = v4;
-        v1->mUnk_ec.y = v4;
-        v1->mUnk_ec.z = v4;
+        v1->mScale.x = v4;
+        v1->mScale.y = v4;
+        v1->mScale.z = v4;
     } else {
         s32 v5 = (u16) a >> 4;
         s32 v6 = data_02080304[v5 * 2];
@@ -289,9 +289,9 @@ void UnkStruct_021897a0::func_ov100_02188564(s32 a, s32 b) {
         v1->mUnk_5c.x = mUnk_5e0.x + (v9 + v10);
         v1->mUnk_5c.z = mUnk_5e0.z + (v11 - v8);
         s32 v4 = func_ov100_02188770(v12, mUnk_9c.mUnk_06);
-        v1->mUnk_ec.x = v4;
-        v1->mUnk_ec.y = v4;
-        v1->mUnk_ec.z = v4;
+        v1->mScale.x = v4;
+        v1->mScale.y = v4;
+        v1->mScale.z = v4;
     }
 }
 

@@ -141,9 +141,9 @@ s32 data_ov017_02133cf8[2] = {0x80, 0x81};
 
 s32 UnkStruct_02133d1c::func_v0() {
     mUnk_45e[0] = mUnk_45e[1] = 0;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_5c.z = 0x200000;
     mUnk_438 = 0;
     mUnk_43c = 0;

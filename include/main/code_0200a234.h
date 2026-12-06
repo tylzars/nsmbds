@@ -93,7 +93,7 @@ public:
     BOOL func_ov000_020a6d3c(UnkStruct_02039208 *b);
     void func_ov000_020aad00(u32 b);
     void func_ov008_020e0534();
-    void func_ov010_020d0d18(UnkStruct_02039208 *b);
+    void CreateWithVelocityAtThis(UnkStruct_02039208 *b);
     BOOL func_ov010_020e3ce4(u8 b);
     BOOL func_ov010_020e3d4c(u8 b, UnkStruct_02039208 *c);
     void func_ov010_020f5d70(UnkStruct_02039208 *b);

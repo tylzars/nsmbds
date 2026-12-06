@@ -52,15 +52,15 @@ s32 UnkStruct_0218a52c::func_v0() {
     mUnk_4c8 = mUnk_08 & 0xf;
     mHomeY = mUnk_5c.y;
     mUnk_4c0 = 0x1000;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_4d6 = 0;
     mHeightLevel = 0;
     mHeight = 0;
-    mUnk_4a4.x = mUnk_ec.x;
-    mUnk_4a4.y = mUnk_ec.y;
-    mUnk_4a4.z = mUnk_ec.z;
+    mUnk_4a4.x = mScale.x;
+    mUnk_4a4.y = mScale.y;
+    mUnk_4a4.z = mScale.z;
     mUnk_488.mUnk_10 = (void *) func_ov010_020cf384;
     mUnk_488.mUnk_14 = (Unk020abcfcFn) func_ov010_020cf210;
     mUnk_488.mUnk_18 = 0;
@@ -207,7 +207,7 @@ BOOL UnkStruct_0218a52c::func_ov111_0218a1b4() {
         }
         if (func_ov111_0218a1b4_inline(&data_ov111_0218a768) || func_ov111_0218a1b4_inline(&data_ov111_0218a760)) {
             if (mTimer == 0) {
-                mUnk_4c0 = mUnk_ec.y & -0x1000;
+                mUnk_4c0 = mScale.y & -0x1000;
             }
             SetCurrentFunc(&gDefaultFuncEntryOv111);
         }

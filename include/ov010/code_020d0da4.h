@@ -3,7 +3,7 @@
 #include "ov010/code_020d0288.h"
 #include "ov010/unk_types.h"
 
-extern u16 data_ov010_021214f4[];
+extern u16 gTexPlttBases[];
 extern u16 data_ov010_021214d4[];
 extern u16 data_ov010_021214bc[];
 extern u16 data_ov010_02121580[];

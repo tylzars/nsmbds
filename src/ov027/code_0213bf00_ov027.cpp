@@ -199,17 +199,17 @@ s32 UnkStruct_0213cd2c::func_v0() {
         return FALSE;
     }
     if ((mUnk_08 & 1) != 0) {
-        mUnk_ec.x = 0x2000;
-        mUnk_ec.y = 0x2000;
-        mUnk_ec.z = 0x2000;
+        mScale.x = 0x2000;
+        mScale.y = 0x2000;
+        mScale.z = 0x2000;
         mUnk_120.func_ov000_020a47a0(this, &data_ov027_0213cca8, 0);
         mUnk_8c.x = 0;
         mUnk_8c.y = 0x10000;
         mUnk_8c.z = 0;
     } else {
-        mUnk_ec.x = 0x1000;
-        mUnk_ec.y = 0x1000;
-        mUnk_ec.z = 0x1000;
+        mScale.x = 0x1000;
+        mScale.y = 0x1000;
+        mScale.z = 0x1000;
         mUnk_120.func_ov000_020a47a0(this, &data_ov027_0213cc8c, 0);
         mUnk_8c.x = 0;
         mUnk_8c.y = 0x8000;

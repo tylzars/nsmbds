@@ -148,7 +148,7 @@ s32 UnkStruct_02143a00::func_v9() {
     } else {
         mUnk_3f4.mUnk_04.mFlag = mUnk_3f4.mUnk_04.mFlag & ~4;
     }
-    mUnk_3f4.func_v3(&mUnk_ec);
+    mUnk_3f4.func_v3(&mScale);
     func_ov032_021432a8();
     return TRUE;
 }
@@ -213,9 +213,9 @@ s32 UnkStruct_02143a00::func_v0() {
     mUnk_3f4.func_02019838(func_ov032_0214257c, 0, 6, 2);
     mUnk_3f4.mUnk_04.mPtrUser = this;
     mUnk_5c.z = -0x100000;
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mUnk_120.func_ov000_020a47a0(this, &data_ov032_0214391c, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_4dc.func_ov000_020a47a0(this, &data_ov032_0214391c, 0);

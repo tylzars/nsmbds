@@ -33,12 +33,12 @@ s32 UnkStruct_02189604::func_v9() {
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
             mUnk_3f4.mUnk_60 = data_0208b6e8;
-            mUnk_3f4.func_v3(&mUnk_ec);
+            mUnk_3f4.func_v3(&mScale);
         } else {
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
             mUnk_92c.mUnk_60 = data_0208b6e8;
-            mUnk_92c.func_v3(&mUnk_ec);
+            mUnk_92c.func_v3(&mScale);
         }
     }
     return TRUE;
@@ -94,9 +94,9 @@ s32 UnkStruct_02189604::func_v0() {
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
     func_0205a2d8(mUnk_92c.mUnk_58, 1, 0x80);
     func_0205a2d8(mUnk_92c.mUnk_58, 1, 0x400);
-    mUnk_ec.x = 0x1000;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     u32 v1 = mUnk_08;
     if (GetPointValue(mUnk_a50.mUnk_04, mUnk_a50.mUnk_08) != 0) {
         mUnk_a6c = 0;
@@ -128,9 +128,9 @@ s32 UnkStruct_02189604::func_v0() {
     mUnk_4a0.GetPointPastEndAndAngle(&v4.mUnk_04, &v4.mUnk_08, &v5, 0x1000);
     mUnk_5c.x = v4.mUnk_04;
     mUnk_5c.y = v4.mUnk_08;
-    mUnk_a34.x = mUnk_ec.x;
-    mUnk_a34.y = mUnk_ec.y;
-    mUnk_a34.z = mUnk_ec.z;
+    mUnk_a34.x = mScale.x;
+    mUnk_a34.y = mScale.y;
+    mUnk_a34.z = mScale.z;
     mUnk_9c4.func_ov000_020ab7b8(this, &data_ov098_021895e0, 0, 0, &mUnk_a34);
     mUnk_9c4.mUnk_60 = 0x80000;
     mUnk_9c4.mUnk_6b = 0x10;

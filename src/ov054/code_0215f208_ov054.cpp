@@ -106,7 +106,7 @@ void UnkStruct_0215fe4c::func_ov054_0215f400() {
 void UnkStruct_0215fe4c::func_ov054_0215f5a0(UnkStruct_02039208 *a, s32 b) {
     UnkStruct_02039208 v1(0, 0x6000, 0x100000);
     func_ov054_0215f62c(&v1, a, b);
-    a->func_ov010_020d0d18(&v1);
+    a->CreateWithVelocityAtThis(&v1);
 }
 
 void UnkStruct_0215fe4c::func_ov054_0215f5fc(UnkStruct_02039208 *a, s32 b) {

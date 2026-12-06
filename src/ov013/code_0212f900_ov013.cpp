@@ -551,8 +551,8 @@ void UnkStruct_021388a8::func_ov013_021379bc() {
         v = 768 - r * 192;
     }
     v += data_ov013_0213b424[mUnk_a69];
-    mUnk_ec.z = v;
-    mUnk_ec.y = v;
+    mScale.z = v;
+    mScale.y = v;
 }
 
 void UnkStruct_021388a8::func_ov013_02137914(UnkStruct_021284e8 *b) {
@@ -1816,8 +1816,8 @@ BOOL UnkStruct_021388a8::func_ov013_021346c8() {
         if (x < 0x1000) {
             x = 0x1000;
         }
-        mUnk_ec.z = MUL_FIXED12_ROUNDED(ratio, entry);
-        mUnk_ec.y = (entry << 12) / x;
+        mScale.z = MUL_FIXED12_ROUNDED(ratio, entry);
+        mScale.y = (entry << 12) / x;
         UnkStruct_02039208 position = mUnk_acc->mUnk_5c;
         s32 y = mUnk_a6c.y + z / x;
         position.y = y;
@@ -1848,14 +1848,14 @@ BOOL UnkStruct_021388a8::func_ov013_021345b0() {
         if (x < 0x1000) {
             x = 0x1000;
         }
-        mUnk_ec.z = (s32) ((s64) u * w + 0x800 >> 12);
-        mUnk_ec.y = (w << 12) / x;
+        mScale.z = (s32) ((s64) u * w + 0x800 >> 12);
+        mScale.y = (w << 12) / x;
         mUnk_ac8 -= 0x16a8;
         if (mUnk_ac8 < 0x1000) {
             mUnk_ac8 = 0x1000;
-            mUnk_ec.x = w;
-            mUnk_ec.y = w;
-            mUnk_ec.z = w;
+            mScale.x = w;
+            mScale.y = w;
+            mScale.z = w;
             func_ov013_02137550(1);
         }
     }
@@ -1881,8 +1881,8 @@ BOOL UnkStruct_021388a8::func_ov013_021343c8() {
     } else if (s == 1) {
         func_v31();
         s32 r = mUnk_ac8;
-        mUnk_ec.z = MUL_FIXED12_ROUNDED((r - 0x1000) / 12 + 0x1000, 0x1440);
-        mUnk_ec.y = 0x1440000 / r;
+        mScale.z = MUL_FIXED12_ROUNDED((r - 0x1000) / 12 + 0x1000, 0x1440);
+        mScale.y = 0x1440000 / r;
         UnkStruct_02039208 v = mUnk_acc->mUnk_5c;
         s32 y = mUnk_a6c.y + 0xc000 / r;
         v.y = y;
@@ -2790,9 +2790,9 @@ s32 UnkStruct_021388a8::func_v0() {
         return 0;
     }
     func_ov013_021316dc();
-    mUnk_ec.x = 0x1200;
-    mUnk_ec.y = 0x1200;
-    mUnk_ec.z = 0x1200;
+    mScale.x = 0x1200;
+    mScale.y = 0x1200;
+    mScale.z = 0x1200;
     func_ov013_02131694();
     (this->*mUnk_a20)();
     mUnk_aec.func_ov000_020a46bc();
@@ -2820,9 +2820,9 @@ s32 UnkStruct_021388a8::func_v0() {
     }
     func_ov013_02131564();
     s32 v = data_ov013_0213b424[mUnk_a69];
-    mUnk_ec.x = v;
-    mUnk_ec.y = v;
-    mUnk_ec.z = v;
+    mScale.x = v;
+    mScale.y = v;
+    mScale.z = v;
     mUnk_ab4 = 0;
     mUnk_ab5 = 0;
     func_ov013_021315f8();
@@ -3254,11 +3254,11 @@ void UnkStruct_021388a8::func_ov013_02130ae4() {
     if (mUnk_ad7 != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         UnkStruct_02018fb8 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_ec);
+        p->func_v3(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_ec);
+        p->func_v3(&mScale);
     }
     func_ov013_02131114();
     if (mUnk_a6a & 2) {
@@ -3276,7 +3276,7 @@ void UnkStruct_021388a8::func_ov013_02130a14() {
     func_020448e0(&data_0208b6e8, r.mUnk_04, r.mUnk_06, r.mUnk_08);
     mUnk_4b8.mUnk_60 = data_0208b6e8;
     UnkStruct_020194e0 *p = &mUnk_4b8;
-    p->func_v3(&mUnk_ec);
+    p->func_v3(&mScale);
 }
 
 void UnkStruct_021388a8::func_ov013_021308bc() {
@@ -3288,11 +3288,11 @@ void UnkStruct_021388a8::func_ov013_021308bc() {
     if (mUnk_ad7 != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         UnkStruct_02018fb8 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_ec);
+        p->func_v3(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_ec);
+        p->func_v3(&mScale);
     }
     func_ov013_02131114();
     if (mUnk_a6a & 1) {
@@ -3315,11 +3315,11 @@ void UnkStruct_021388a8::func_ov013_0213077c() {
     if (mUnk_ad7 != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         UnkStruct_02018fb8 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_ec);
+        p->func_v3(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_ec);
+        p->func_v3(&mScale);
     }
     func_ov013_02131114();
     if (mUnk_a6a & 2) {
