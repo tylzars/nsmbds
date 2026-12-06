@@ -1190,5 +1190,3 @@ void NoTouchDie::func_v0() {
     DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]],
                        (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
 }
-
-UnkStruct_020cbb68::~UnkStruct_020cbb68() {}

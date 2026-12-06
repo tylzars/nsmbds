@@ -84,6 +84,7 @@ def check(module: str, unit: dict, syms: dict[str, int]):
                 funcs_by_sec.setdefault(s["st_shndx"], []).append(s)
         # sections something in the object relocates to; with -dead the linker strips an unreferenced local one
         used = set()
+        used_names = set()  # symbols an alloc section relocates to
         syms_list = list(symtab.iter_symbols())
         local_only: dict[int, bool] = {}
         for s in syms_list:
@@ -93,6 +94,7 @@ def check(module: str, unit: dict, syms: dict[str, int]):
             if isinstance(sec, RelocationSection) and elf.get_section(sec["sh_info"])["sh_flags"] & 2:
                 for r in sec.iter_relocations():
                     t = syms_list[r["r_info_sym"]]["st_shndx"]
+                    used_names.add(syms_list[r["r_info_sym"]].name)
                     if isinstance(t, int):
                         used.add(t)
         order = []
@@ -116,7 +118,13 @@ def check(module: str, unit: dict, syms: dict[str, int]):
     # An out-of-line structor also emits its base-object copy (C2/D2); when nothing uses it the linker drops it.
     # Accept an unknown C2/D2 only when its complete-object sibling (C1/D1) is known and in this unit.
     # The mirror case: a body only ever built as a base object keeps its C2/D2 copy, and the C1/D1 is dropped.
+    # A D0 (deleting destructor) that no alloc section references is stripped too (-dead): a class whose destructor
+    # is not virtual still gets a D0 from an out-of-line `X::~X() {}`. Accept it when its D1 is known and in this unit.
     def stripped_copy(n):
+        m0 = re.match(r"^(_ZN.*)D0(E.*)$", n)
+        if m0 and n not in used_names:
+            d1 = m0.group(1) + "D1" + m0.group(2)
+            return d1 in syms and d1 in order
         m = re.match(r"^(_ZN.*)([CD])([12])(E.*)$", n)
         if not m:
             return False

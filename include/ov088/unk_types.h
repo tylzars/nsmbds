@@ -35,7 +35,6 @@ extern const s16 data_ov088_02181cb4[2];
 
 class UnkStruct_02181f44 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_02181f44() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

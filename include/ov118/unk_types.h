@@ -190,7 +190,6 @@ struct Unk0218f0ac {
 class UnkStruct_02190048 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02190048() {}
-    virtual ~UnkStruct_02190048() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

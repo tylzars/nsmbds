@@ -12,8 +12,8 @@ public:
     UnkStruct_020c984c();
     ~UnkStruct_020c984c();
     virtual UnkStruct_020391e8 func_v0();
-    virtual void func_v3();
-    virtual void func_v4();
+    virtual void func_v2();
+    virtual void func_v1();
     void StartDrawMoveToPosInFrames(UnkStruct_020391e8 *a, s32 b);
 
     /* 54 */ UnkStruct_020391e8 mDrawPos;

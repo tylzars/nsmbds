@@ -459,40 +459,4 @@ void func_ov008_020e1cac(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     reg_G3_MTX_POP = 1;
 }
 
-s32 UnkStruct_020ee2dc::func_v15() {
-    if (((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1a8c() == 0) {
-        return 0;
-    }
-    if (((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e0a24() == 0) {
-        return 0;
-    }
-    return ((UnkStruct_020e0a7c *) &mUnk_120)->func_ov008_020e10cc() != 0;
-}
-
-s32 UnkStruct_020ee2dc::func_v0() {
-    if (func_v13(0x200, data_0208b720) == 0) {
-        return 0;
-    }
-    data_ov008_020f146c = 0;
-    func_ov008_020e2124();
-    ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1a64();
-    ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e09c8();
-    ((UnkStruct_020e0a7c *) &mUnk_120)->func_ov008_020e1070();
-    return 1;
-}
-
-s32 UnkStruct_020ee2dc::func_v6() {
-    ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1a4c();
-    ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e09ac();
-    ((UnkStruct_020e0a7c *) &mUnk_120)->func_ov008_020e1058();
-    return 1;
-}
-
-s32 UnkStruct_020ee2dc::func_v9() {
-    ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1830();
-    ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e0914();
-    ((UnkStruct_020e0a7c *) &mUnk_120)->func_ov008_020e0fa0();
-    return 1;
-}
-
 UnkStruct_020141b8 data_ov008_020f15d0;

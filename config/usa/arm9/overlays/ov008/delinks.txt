@@ -121,14 +121,15 @@ src/ov008/code_020df110.cpp:
 
 // provisional: file name and boundaries
 src/ov008/code_020e0634.cpp:
-    .text       start:0x020e0410 end:0x020e1b90
+    .text       start:0x020e0410 end:0x020e1cac
     .init       start:0x020e573c end:0x020e57ac
     .rodata     start:0x020e417c end:0x020e4d14
     .ctor       start:0x020e5808 end:0x020e580c
 
 // provisional: file name and boundaries
-src/ov008/code_020e1b90.cpp:
-    .text       start:0x020e1b90 end:0x020e2b48
+src/ov008/code_020e1cac.cpp:
+    complete
+    .text       start:0x020e1cac end:0x020e2b48
     .init       start:0x020e57ac end:0x020e57e0
     .ctor       start:0x020e580c end:0x020e5810
     .bss        start:0x020f15b0 end:0x020f1648

@@ -660,7 +660,7 @@ __sinit_ov008_020e54cc kind:function(arm,size=0x1d0) addr:0x020e54cc
 __sinit_ov008_020e569c kind:function(arm,size=0x50) addr:0x020e569c
 __sinit_code_020df110.cpp kind:function(arm,size=0x50) addr:0x020e56ec local
 __sinit_ov008_020e573c kind:function(arm,size=0x70) addr:0x020e573c
-__sinit_ov008_020e57ac kind:function(arm,size=0x34) addr:0x020e57ac
+__sinit_code_020e1cac.cpp kind:function(arm,size=0x34) addr:0x020e57ac local
 __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_ov008_020e4d14 kind:data(word) addr:0x020e57e4
 .p__sinit_code_020cd340.cpp kind:data(word) addr:0x020e57e8 local
@@ -672,7 +672,7 @@ __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_ov008_020e569c kind:data(word) addr:0x020e5800
 .p__sinit_code_020df110.cpp kind:data(word) addr:0x020e5804 local
 .p__sinit_ov008_020e573c kind:data(word) addr:0x020e5808
-.p__sinit_ov008_020e57ac kind:data(word) addr:0x020e580c
+.p__sinit_code_020e1cac.cpp kind:data(word) addr:0x020e580c local
 .p__sinit_code_020e2b48.cpp kind:data(word) addr:0x020e5810 local
 data_ov008_020e5820 kind:data(any) addr:0x020e5820
 data_ov008_020e5878 kind:data(any) addr:0x020e5878
@@ -1251,7 +1251,7 @@ data_ov008_020ee2b0 kind:data(any) addr:0x020ee2b0
 data_ov008_020ee2b8 kind:data(any) addr:0x020ee2b8
 data_ov008_020ee2c0 kind:data(any) addr:0x020ee2c0
 data_ov008_020ee2c8 kind:data(any) addr:0x020ee2c8
-data_ov008_020ee2d4 kind:data(any) addr:0x020ee2d4
+_ZTV18UnkStruct_020ee2dc kind:data(any) addr:0x020ee2d4
 data_ov008_020ee2dc kind:data(word[20]) addr:0x020ee2dc
 data_ov008_020ee32c kind:data(any) addr:0x020ee32c
 data_ov008_020ee340 kind:bss(size=0x4) addr:0x020ee340
