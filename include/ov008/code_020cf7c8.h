@@ -12,4 +12,4 @@ typedef struct Unk020e6e38 {
 
 extern Unk020ee3fc *data_ov008_020ee41c;
 
-void func_ov000_020a3b24(u32 a);
+void SetLightAndMaterialFromTable(u32 a);

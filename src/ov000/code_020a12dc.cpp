@@ -218,7 +218,7 @@ s32 UnkStruct_020a1d3c::TryInitOnCreate() {
     return 1;
 }
 
-void func_ov000_020a3168(void) {
+void InitMainScreenVram(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     func_0201df50();
     func_02012768();

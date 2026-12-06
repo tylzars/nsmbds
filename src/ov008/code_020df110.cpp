@@ -1517,7 +1517,7 @@ BOOL func_ov008_020df5f4(void) {
     return v1;
 }
 
-void func_ov008_020df58c(void) {
+void StartSubBlendFade(void) {
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 1, 32, 0, 16);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
     data_ov008_020ee8b0 = 7;
@@ -1621,7 +1621,7 @@ void func_ov008_020df110(void) {
             break;
         case 6:
             if (data_ov008_020ee89c != 0) {
-                func_ov008_020df58c();
+                StartSubBlendFade();
             }
             break;
         case 7:

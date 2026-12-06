@@ -1242,7 +1242,7 @@ UnkStruct_020bdcc8::UnkStruct_020bdcc8() {}
 
 UnkStruct_020bdcc8::~UnkStruct_020bdcc8() {}
 
-void UnkStruct_020bdc78::func_ov000_020bdafc() {
+void UnkStruct_020bdc78::InitSubScreen() {
     s32 i;
 
     GX_SetBankForSubBG(0x80);

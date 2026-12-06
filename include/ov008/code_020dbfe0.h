@@ -232,7 +232,7 @@ public:
     void func_ov008_020dc238();
     void func_ov008_020dc260();
     BOOL func_ov008_020dc284(u32 a);
-    void func_ov008_020dc328(const u16 (*a)[2], s32 b);
+    void WriteSubBg0ScrTileIndices(const u16 (*a)[2], s32 b);
 
     /* 0 */ u32 mUnk_00;
 };

@@ -190,4 +190,4 @@ BOOL LoadSLogoNsbmd(void);
 BOOL func_ov009_020d7340(void);
 BOOL func_ov009_020d8cb0(void);
 BOOL LoadTtlBirdFiles(void);
-void func_ov000_020a3b24(u32 a);
+void SetLightAndMaterialFromTable(u32 a);

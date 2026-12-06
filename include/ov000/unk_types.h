@@ -103,7 +103,7 @@ public:
     void func_ov000_020bd870(s32 b);
     void func_ov000_020bd8b0();
     void func_ov000_020bdaec(s32 b);
-    void func_ov000_020bdafc();
+    void InitSubScreen();
 };
 
 class UnkStruct_020c0e18 {
@@ -180,8 +180,8 @@ extern s32 data_ov000_020cadb4[2];
 extern s32 data_ov000_020cadc4[2];
 extern s32 data_ov000_020cadec[2];
 extern s32 data_ov000_020cadf4[2];
-extern u16 data_ov000_020caa2c;
-extern u16 data_ov000_020caa30;
+extern u16 gMaterialAmbient;
+extern u16 gMaterialDiffuse;
 extern s32 data_ov000_020cae1c[2];
 extern s32 data_ov000_020cae24[2];
 extern s32 data_ov000_020cc004[];

@@ -13,7 +13,7 @@ u8 func_ov052_02153a9c(void);
 
 void func_ov053_0215cc9c(void);
 Unk02044cc8 *func_ov053_0215cc60(void);
-void func_ov000_020a3168(void);
+void InitMainScreenVram(void);
 
 extern Unk02022cb4 *data_ov000_020ca8d4;
 extern void *data_ov052_0215b7c4[5];

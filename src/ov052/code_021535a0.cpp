@@ -1196,7 +1196,7 @@ void UnkStruct_0215ae64::func_ov052_02153760() {
 
 void InitMainScreenLoadOverlaysAndFiles(void) {
     data_02085acc = 0;
-    func_ov000_020a3168();
+    InitMainScreenVram();
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV022_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV032_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV042_ID);

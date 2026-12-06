@@ -2973,7 +2973,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211ecb0() {
 }
 
 void UnkStruct_021284e8::func_ov010_0211ebe4() {
-    u16 firstColor = data_ov000_020caa30;
+    u16 firstColor = gMaterialDiffuse;
     data_0208b334[mUnk_11e] = 0;
     mUnk_6f4.mChannels[0] = (firstColor & 0x1f) << 8;
     mUnk_6f4.mChannels[1] = ((firstColor & 0x3e0) >> 5) << 8;
@@ -2981,7 +2981,7 @@ void UnkStruct_021284e8::func_ov010_0211ebe4() {
     mUnk_6f4.mTargetChannels[0] = -1;
     mUnk_6f4.mTargetChannels[1] = -1;
     mUnk_6f4.mTargetChannels[2] = -1;
-    u16 secondColor = data_ov000_020caa2c;
+    u16 secondColor = gMaterialAmbient;
     mUnk_70c.mChannels[0] = (secondColor & 0x1f) << 8;
     mUnk_70c.mChannels[1] = ((secondColor & 0x3e0) >> 5) << 8;
     mUnk_70c.mChannels[2] = ((secondColor & 0x7c00) >> 10) << 8;
@@ -4186,8 +4186,8 @@ BOOL UnkStruct_021284e8::func_ov010_0211c61c(s32 kind) {
                     }
                     break;
                 case 2: {
-                    BOOL firstColorDone = mUnk_6f4.ApproachColor(data_ov000_020caa30, 16);
-                    BOOL secondColorDone = mUnk_70c.ApproachColor(data_ov000_020caa2c, 16);
+                    BOOL firstColorDone = mUnk_6f4.ApproachColor(gMaterialDiffuse, 16);
+                    BOOL secondColorDone = mUnk_70c.ApproachColor(gMaterialAmbient, 16);
                     if (firstColorDone == 1) {
                         if (secondColorDone == 1) {
                             mActionFuncStep++;
@@ -4481,14 +4481,14 @@ BOOL UnkStruct_021284e8::func_ov010_0211b5c8() {
             func_ov010_0211f048();
             func_ov011_0212b7f0(0x20);
             data_ov000_020ca8c0 |= 0x10000;
-            s32 firstColor = data_ov000_020caa30;
+            s32 firstColor = gMaterialDiffuse;
             mUnk_6f4.mChannels[0] = (firstColor & 0x1f) << 8;
             mUnk_6f4.mChannels[1] = ((firstColor & 0x3e0) >> 5) << 8;
             mUnk_6f4.mChannels[2] = ((firstColor & 0x7c00) >> 10) << 8;
             mUnk_6f4.mTargetChannels[0] = -1;
             mUnk_6f4.mTargetChannels[1] = -1;
             mUnk_6f4.mTargetChannels[2] = -1;
-            s32 secondColor = data_ov000_020caa2c;
+            s32 secondColor = gMaterialAmbient;
             mUnk_70c.mChannels[0] = (secondColor & 0x1f) << 8;
             mUnk_70c.mChannels[1] = ((secondColor & 0x3e0) >> 5) << 8;
             mUnk_70c.mChannels[2] = ((secondColor & 0x7c00) >> 10) << 8;
@@ -4799,14 +4799,14 @@ BOOL UnkStruct_021284e8::func_ov010_0211aec8() {
             mUnk_9c.mUnk_04 = 0;
             mUnk_b60 = 0;
             {
-                u16 firstColor = data_ov000_020caa30;
+                u16 firstColor = gMaterialDiffuse;
                 mUnk_6f4.mChannels[0] = (firstColor & 0x1f) << 8;
                 mUnk_6f4.mChannels[1] = ((firstColor & 0x3e0) >> 5) << 8;
                 mUnk_6f4.mChannels[2] = ((firstColor & 0x7c00) >> 10) << 8;
                 mUnk_6f4.mTargetChannels[0] = -1;
                 mUnk_6f4.mTargetChannels[1] = -1;
                 mUnk_6f4.mTargetChannels[2] = -1;
-                u16 secondColor = data_ov000_020caa2c;
+                u16 secondColor = gMaterialAmbient;
                 mUnk_70c.mChannels[0] = (secondColor & 0x1f) << 8;
                 mUnk_70c.mChannels[1] = ((secondColor & 0x3e0) >> 5) << 8;
                 mUnk_70c.mChannels[2] = ((secondColor & 0x7c00) >> 10) << 8;
@@ -5061,14 +5061,14 @@ BOOL UnkStruct_021284e8::func_ov010_0211a370() {
             mUnk_cc.z = 0;
             mUnk_9c.mUnk_04 = 0;
             mUnk_b60 = 0;
-            s32 firstColor = data_ov000_020caa30;
+            s32 firstColor = gMaterialDiffuse;
             mUnk_6f4.mChannels[0] = (firstColor & 0x1f) << 8;
             mUnk_6f4.mChannels[1] = ((firstColor & 0x3e0) >> 5) << 8;
             mUnk_6f4.mChannels[2] = ((firstColor & 0x7c00) >> 10) << 8;
             mUnk_6f4.mTargetChannels[0] = -1;
             mUnk_6f4.mTargetChannels[1] = -1;
             mUnk_6f4.mTargetChannels[2] = -1;
-            s32 secondColor = data_ov000_020caa2c;
+            s32 secondColor = gMaterialAmbient;
             mUnk_70c.mChannels[0] = (secondColor & 0x1f) << 8;
             mUnk_70c.mChannels[1] = ((secondColor & 0x3e0) >> 5) << 8;
             mUnk_70c.mChannels[2] = ((secondColor & 0x7c00) >> 10) << 8;
@@ -5746,14 +5746,14 @@ static inline Unk02020608Fn1 func_ov010_02127aa0_inline() {
 
 void UnkStruct_021284e8::SetupByEntranceType(u8 entranceType) {
     mUnk_9c.mUnk_06 = func_ov011_0212c27c(mUnk_2bd);
-    u16 firstColor = data_ov000_020caa30;
+    u16 firstColor = gMaterialDiffuse;
     mUnk_6f4.mChannels[0] = (firstColor & 0x1f) << 8;
     mUnk_6f4.mChannels[1] = ((firstColor & 0x3e0) >> 5) << 8;
     mUnk_6f4.mChannels[2] = ((firstColor & 0x7c00) >> 10) << 8;
     mUnk_6f4.mTargetChannels[0] = -1;
     mUnk_6f4.mTargetChannels[1] = -1;
     mUnk_6f4.mTargetChannels[2] = -1;
-    u16 secondColor = data_ov000_020caa2c;
+    u16 secondColor = gMaterialAmbient;
     mUnk_70c.mChannels[0] = (secondColor & 0x1f) << 8;
     mUnk_70c.mChannels[1] = ((secondColor & 0x3e0) >> 5) << 8;
     mUnk_70c.mChannels[2] = ((secondColor & 0x7c00) >> 10) << 8;
@@ -16218,14 +16218,14 @@ void UnkStruct_021284e8::ClearColorTimerAndResetColors() {
     if (mUnk_11e == data_02085a7c) {
         if (data_0208b350[mUnk_11e] <= 0x3c) {
             func_ov011_0212b710();
-            s32 v1 = data_ov000_020caa30;
+            s32 v1 = gMaterialDiffuse;
             mUnk_6f4.mChannels[0] = (v1 & 0x1f) << 8;
             mUnk_6f4.mChannels[1] = ((v1 & 0x3e0) >> 5) << 8;
             mUnk_6f4.mChannels[2] = ((v1 & 0x7c00) >> 10) << 8;
             mUnk_6f4.mTargetChannels[0] = -1;
             mUnk_6f4.mTargetChannels[1] = -1;
             mUnk_6f4.mTargetChannels[2] = -1;
-            s32 v2 = data_ov000_020caa2c;
+            s32 v2 = gMaterialAmbient;
             mUnk_70c.mChannels[0] = (v2 & 0x1f) << 8;
             mUnk_70c.mChannels[1] = ((v2 & 0x3e0) >> 5) << 8;
             mUnk_70c.mChannels[2] = ((v2 & 0x7c00) >> 10) << 8;
@@ -17058,14 +17058,14 @@ s32 UnkStruct_021284e8::TryInitOnCreate() {
     v1->mTexPatAnmIndex = -1;
     v1->StartTexPatAnm(0);
     v1->mUnk_2be = data_0208b0a0[v1->mUnk_11e]->mUnk_12;
-    s32 v5 = data_ov000_020caa30;
+    s32 v5 = gMaterialDiffuse;
     v1->mUnk_6f4.mChannels[0] = (v5 & 0x1f) << 8;
     v1->mUnk_6f4.mChannels[1] = ((v5 & 0x3e0) >> 5) << 8;
     v1->mUnk_6f4.mChannels[2] = ((v5 & 0x7c00) >> 10) << 8;
     v1->mUnk_6f4.mTargetChannels[0] = -1;
     v1->mUnk_6f4.mTargetChannels[1] = -1;
     v1->mUnk_6f4.mTargetChannels[2] = -1;
-    s32 v6 = data_ov000_020caa2c;
+    s32 v6 = gMaterialAmbient;
     v1->mUnk_70c.mChannels[0] = (v6 & 0x1f) << 8;
     v1->mUnk_70c.mChannels[1] = ((v6 & 0x3e0) >> 5) << 8;
     v1->mUnk_70c.mChannels[2] = ((v6 & 0x7c00) >> 10) << 8;
@@ -17334,8 +17334,8 @@ BOOL UnkStruct_021284e8::AdvanceSlotTimersAndBlink() {
                 firstColor = 0;
                 secondColor = 0x3e0;
             } else {
-                firstColor = data_ov000_020caa30;
-                secondColor = data_ov000_020caa2c;
+                firstColor = gMaterialDiffuse;
+                secondColor = gMaterialAmbient;
             }
             mUnk_6f4.ApproachColor(firstColor, 0x20);
             mUnk_70c.ApproachColor(secondColor, 0x20);
@@ -17350,8 +17350,8 @@ BOOL UnkStruct_021284e8::AdvanceSlotTimersAndBlink() {
                 gZoomFactorCounts[mUnk_11e][1]--;
             }
         }
-        mUnk_6f4.ApproachColor(data_ov000_020caa30, 0x20);
-        mUnk_70c.ApproachColor(data_ov000_020caa2c, 0x20);
+        mUnk_6f4.ApproachColor(gMaterialDiffuse, 0x20);
+        mUnk_70c.ApproachColor(gMaterialAmbient, 0x20);
     }
     if (data_0208b350[mUnk_11e] > 10) {
         mUnk_7b5 = 1;

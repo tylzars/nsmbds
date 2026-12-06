@@ -21,7 +21,7 @@ extern s32 data_ov008_020f15bc;
 extern QueuedUpload gQueuedUploads[10];
 extern UnkStruct_020141b8 data_ov008_020f15d0;
 
-s32 func_ov008_020e2a50(NNSG3dResMdl *a, const char *b);
+s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name);
 s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name);
 void UploadTexPalette(const void *src, u32 offset, u32 size);
 void UploadTex(const void *src, u32 offset, u32 size);

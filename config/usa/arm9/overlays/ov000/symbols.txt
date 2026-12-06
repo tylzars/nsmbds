@@ -220,7 +220,7 @@ _Z19func_ov000_020a2eecv kind:function(arm,size=0x4) addr:0x020a2eec
 _ZN18UnkStruct_020a1d3c7ReleaseEv kind:function(arm,size=0x204) addr:0x020a2ef0
 _ZN18UnkStruct_020a1d3c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x20) addr:0x020a30f4
 _Z19func_ov000_020a3114v kind:function(arm,size=0x54) addr:0x020a3114
-_Z19func_ov000_020a3168v kind:function(arm,size=0x1a8) addr:0x020a3168
+_Z18InitMainScreenVramv kind:function(arm,size=0x1a8) addr:0x020a3168
 _ZN18UnkStruct_020a1d3c15TryInitOnCreateEv kind:function(arm,size=0x194) addr:0x020a3310
 _ZN18UnkStruct_020a1d3cC1Ev kind:function(arm,size=0xc4) addr:0x020a34a4
 _ZN18UnkStruct_020a1d3c19func_ov000_020a3568Ev kind:function(arm,size=0x1a8) addr:0x020a3568
@@ -230,8 +230,8 @@ __arraydtor$6866 kind:function(arm,size=0x24) addr:0x020a3a38
 _ZN18UnkStruct_020a3a5cD1Ev kind:function(arm,size=0x2c) addr:0x020a3a5c weak
 _ZN18UnkStruct_020a3a5cD0Ev kind:function(arm,size=0x34) addr:0x020a3a88 weak
 _ZN18UnkStruct_020a3a5c10DrawObjectEv kind:function(arm,size=0x1c) addr:0x020a3abc
-_Z19func_ov000_020a3ad8v kind:function(arm,size=0x4c) addr:0x020a3ad8
-_Z19func_ov000_020a3b24j kind:function(arm,size=0x11c) addr:0x020a3b24
+_Z17SetMaterialColorsv kind:function(arm,size=0x4c) addr:0x020a3ad8
+_Z28SetLightAndMaterialFromTablej kind:function(arm,size=0x11c) addr:0x020a3b24
 _Z19func_ov000_020a3c40iP18UnkStruct_02039208 kind:function(arm,size=0x5c) addr:0x020a3c40
 __arraydtor$838 kind:function(arm,size=0x24) addr:0x020a3c9c local
 _ZN18UnkStruct_020a482019func_ov000_020a3cc0EPS_ kind:function(arm,size=0xa8) addr:0x020a3cc0
@@ -620,7 +620,7 @@ _ZN18UnkStruct_020bdc7819func_ov000_020bd6b4Ev kind:function(arm,size=0x1bc) add
 _ZN18UnkStruct_020bdc7819func_ov000_020bd870Ei kind:function(arm,size=0x40) addr:0x020bd870
 _ZN18UnkStruct_020bdc7819func_ov000_020bd8b0Ev kind:function(arm,size=0x23c) addr:0x020bd8b0
 _ZN18UnkStruct_020bdc7819func_ov000_020bdaecEi kind:function(arm,size=0x10) addr:0x020bdaec
-_ZN18UnkStruct_020bdc7819func_ov000_020bdafcEv kind:function(arm,size=0x17c) addr:0x020bdafc
+_ZN18UnkStruct_020bdc7813InitSubScreenEv kind:function(arm,size=0x17c) addr:0x020bdafc
 _ZN18UnkStruct_020bdcc8D0Ev kind:function(arm,size=0x2c) addr:0x020bdc78
 _ZN18UnkStruct_020bdcc8D1Ev kind:function(arm,size=0x24) addr:0x020bdca4
 _ZN18UnkStruct_020bdcc8C1Ev kind:function(arm,size=0x24) addr:0x020bdcc8
@@ -1307,9 +1307,9 @@ data_ov000_020ca968 kind:bss addr:0x020ca968
 data_ov000_020ca988 kind:bss addr:0x020ca988
 data_ov000_020ca9b0 kind:bss(size=0x78) addr:0x020ca9b0
 data_ov000_020caa28 kind:bss(size=0x2) addr:0x020caa28
-data_ov000_020caa2c kind:bss(size=0x2) addr:0x020caa2c
-data_ov000_020caa30 kind:bss(size=0x2) addr:0x020caa30
-data_ov000_020caa34 kind:bss(size=0x2) addr:0x020caa34
+gMaterialAmbient kind:bss(size=0x2) addr:0x020caa2c
+gMaterialDiffuse kind:bss(size=0x2) addr:0x020caa30
+gMaterialEmission kind:bss(size=0x2) addr:0x020caa34
 data_ov000_020caa38 kind:bss addr:0x020caa38
 data_ov000_020caa3c kind:bss addr:0x020caa3c
 data_ov000_020caa40 kind:bss addr:0x020caa40

@@ -48,7 +48,7 @@ void UnkStruct_020dda80::func_ov008_020ddbb4(MtxFx43 *a, Unk02018e74A *b) {
     } else {
         mUnk_004.mUnk_3c3 = mUnk_004.mUnk_3c3 & ~0x10;
     }
-    mUnk_004.func_ov011_0212d154(a, b, mUnk_3c8[1], 0, data_ov000_020caa30, data_ov000_020caa2c, 0);
+    mUnk_004.func_ov011_0212d154(a, b, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }
 
 void UnkStruct_020dda80::func_ov008_020ddb90(s32 a) {

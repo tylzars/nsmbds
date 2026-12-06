@@ -17,7 +17,7 @@
 #include "ov054/code_02152840_ov054.h"
 
 void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
-    func_ov000_020a3168();
+    InitMainScreenVram();
     s32 v1;
     s32 v2;
     for (v1 = 0; v1 < 2; v1++) {

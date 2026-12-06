@@ -49,7 +49,7 @@ void func_ov010_020ce624(u32 a) {
 }
 
 void func_ov010_020ce60c(u32 a) {
-    func_ov000_020a3b24(func_0201f0d8(a));
+    SetLightAndMaterialFromTable(func_0201f0d8(a));
 }
 
 s32 UnkStruct_02123cc0::TryInitOnCreate() {

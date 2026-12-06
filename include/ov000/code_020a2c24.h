@@ -37,5 +37,5 @@ void func_02018b1c(void);
 
 void func_ov000_020a2eec(void);
 void func_ov000_020a3114(void);
-void func_ov000_020a3168(void);
+void InitMainScreenVram(void);
 UnkStruct_020a1d3c *func_ov000_020a3a0c(void);

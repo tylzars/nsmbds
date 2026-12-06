@@ -2745,7 +2745,7 @@ void Unk020dbbb0::func_ov009_020ce35c(UnkStruct_020ce6c4 *a) {
     func_ov009_020cddb0();
     func_ov009_020cdd0c();
     mUnk_048.func_ov009_020cd1f8();
-    func_ov000_020a3b24(0);
+    SetLightAndMaterialFromTable(0);
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x143, data_ov009_020dbba8, 0, 0);
     func_ov009_020cdb24();
     mUnk_0f0.func_ov009_020ce2f8();

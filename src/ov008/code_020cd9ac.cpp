@@ -1726,7 +1726,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     data_02085c34 = 0x3e;
     data_02085c30 = 0x10;
     data_02085c2c = 0x10;
-    func_ov000_020a3b24(0);
+    SetLightAndMaterialFromTable(0);
     mUnk_64.InitEmitterManagers(1);
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x142, this, 0, 0);
     data_ov008_020ee3c0 = (UnkStruct_020d2264 *) func_ov000_020a0b64(0x13f, b, 0, 0, 0, 0);

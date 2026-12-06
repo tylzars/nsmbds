@@ -102,7 +102,7 @@ extern s32 data_ov008_020ef064[];
 extern s32 data_ov008_020efa64[];
 extern u8 data_ov008_020f1468;
 
-void func_ov008_020df58c(void);
+void StartSubBlendFade(void);
 BOOL func_ov008_020df5f4(void);
 BOOL func_ov008_020df638(s32 a);
 void func_ov008_020df738(void);

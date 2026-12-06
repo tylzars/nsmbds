@@ -16,10 +16,10 @@ struct Unk020c2544 {
 extern const Unk020c2544 data_ov000_020c2544[6];
 extern UnkStruct_02003080 data_ov000_020caa84[4];
 extern u16 data_ov000_020caa40[];
-extern u16 data_ov000_020caa2c;
-extern u16 data_ov000_020caa30;
-extern u16 data_ov000_020caa34;
+extern u16 gMaterialAmbient;
+extern u16 gMaterialDiffuse;
+extern u16 gMaterialEmission;
 
-void func_ov000_020a3ad8(void);
-void func_ov000_020a3b24(u32 a);
+void SetMaterialColors(void);
+void SetLightAndMaterialFromTable(u32 tableIndex);
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);

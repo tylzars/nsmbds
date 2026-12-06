@@ -123,7 +123,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
         reg_GX_POWCNT |= 0x8000;
         data_0208b098[data_02085a7c] &= ~1;
     }
-    ((UnkStruct_020bdc78 *) &mUnk_64)->func_ov000_020bdafc();
+    ((UnkStruct_020bdc78 *) &mUnk_64)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
     data_ov000_020ca8b8 = (UnkStruct_020a0edc *) func_ov000_020a0b64(0x145, 0, 0, 0, 0, 0);
