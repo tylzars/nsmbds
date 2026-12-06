@@ -45,9 +45,9 @@ public:
     /* 43d */ u8 mWaveCount;
     /* 43e */ u8 mUnk_43e;
     /* 43f */ u8 mWaitTimer;
-    /* 440 */ UnkStruct_020194e0 mUnk_440;
+    /* 440 */ UnkStruct_020194e0 mTHeadNsbmdAndTHanachanHeadNsbca;
     /* 4e8 */ UnkStruct_02019948 mUnk_4e8[4];
-    /* 728 */ UnkStruct_02018c3c mUnk_728;
+    /* 728 */ UnkStruct_02018c3c mTHanachanNsbtp;
     /* 754 */ u8 pad_754[0x83c - 0x754];
     /* 83c */ UnkStruct_02003080 mSegmentPos[29];
     /* a0c */ UnkStruct_02003080 mPrevSegmentPos[29];

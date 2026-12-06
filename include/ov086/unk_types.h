@@ -8,9 +8,9 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_0217ec9c;
+class SandTornado;
 
-typedef BOOL (UnkStruct_0217ec9c::*Unk0217ec9cFn)(s32);
+typedef BOOL (SandTornado::*Unk0217ec9cFn)(s32);
 
 class UnkStruct_0217eb74 : public UnkStruct_021256bc {
 public:
@@ -40,10 +40,10 @@ public:
     /* 622 */ u8 pad_622[2];
 };
 
-class UnkStruct_0217ec9c : public UnkStruct_020986e0 {
+class SandTornado : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217ec9c();
-    virtual ~UnkStruct_0217ec9c();
+    SandTornado();
+    virtual ~SandTornado();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -52,8 +52,8 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217ec9cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02018c3c mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mSandTornadoNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02018c3c mSandTornadoNsbta;
     /* 4c8 */ Unk0217ec9cFn mCurrentFunc;
     /* 4d0 */ Unk0217ec9cFn mPrevFunc;
     /* 4d8 */ s32 mUnk_4d8;

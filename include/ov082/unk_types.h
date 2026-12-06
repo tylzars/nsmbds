@@ -8,15 +8,16 @@
 #include "ov000/code_020a6c28.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_0217b93c;
-typedef BOOL (UnkStruct_0217b93c::*Unk0217b93cFn)(s32);
+class IYukidama;
+typedef BOOL (IYukidama::*Unk0217b93cFn)(s32);
 
 class UnkStruct_0217babc;
 typedef BOOL (UnkStruct_0217babc::*Unk0217babcFn)();
 
-class UnkStruct_0217b93c : public UnkStruct_020986e0 {
+// IYukidama: yukidama is Japanese for a snowball.
+class IYukidama : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0217b93c() {}
+    virtual ~IYukidama() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -32,7 +33,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217b93cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mIYukidamaNsbmd;
     /* 484 */ Unk0217b93cFn mCurrentFunc;
     /* 48c */ Unk020abcfcB mUnk_48c;
     /* 49c */ Unk020abcfcB mUnk_49c;

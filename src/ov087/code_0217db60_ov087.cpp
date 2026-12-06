@@ -23,10 +23,10 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_0201325c *func_ov087_0217dfe8(void) {
-    return new UnkStruct_0217f62c;
+    return new WMaruta;
 }
 
-s32 UnkStruct_0217f62c::TryInitOnCreate() {
+s32 WMaruta::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -40,18 +40,18 @@ s32 UnkStruct_0217f62c::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_0217f62c::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(0x5fc), 0, 0) != 0;
+s32 WMaruta::TryCreateModelsOrLocateTex() {
+    return mWMarutaNsbmd.func_02019948(func_02009cb4(0x5fc), 0, 0) != 0;
 }
 
-s32 UnkStruct_0217f62c::Release() {
+s32 WMaruta::Release() {
     mUnk_484.func_0201c01c();
     return TRUE;
 }
 
-void UnkStruct_0217f62c::NotifyEndRequested() {}
+void WMaruta::NotifyEndRequested() {}
 
-s32 UnkStruct_0217f62c::DrawObject() {
+s32 WMaruta::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_ov000_020a04c0(&v1, &v2, 1);
@@ -59,12 +59,12 @@ s32 UnkStruct_0217f62c::DrawObject() {
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
     func_020448b4(&data_0208b6e8, v2.mUnk_04);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mWMarutaNsbmd.mUnk_60 = data_0208b6e8;
+    mWMarutaNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
 
-BOOL UnkStruct_0217f62c::AdvanceNormalState() {
+BOOL WMaruta::AdvanceNormalState() {
     if (mUnk_484.mUnk_10 != 0) {
         if (mUnk_b4 < 0x400) {
             mUnk_b4 += 2;

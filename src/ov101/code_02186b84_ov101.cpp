@@ -21,7 +21,7 @@ const Unk020a47a0 data_ov101_02187440 = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 
 Unk0204c9a4W data_ov101_021876d8 = {{func_ov101_02187250, 0x82, 0x94}, func_ov101_0218721c};
 
 UnkStruct_0201325c *func_ov101_02187250(void) {
-    return new UnkStruct_02187180;
+    return new ITekkyu;
 }
 
 BOOL func_ov101_0218721c(void) {
@@ -30,7 +30,7 @@ BOOL func_ov101_0218721c(void) {
     return TRUE;
 }
 
-UnkStruct_02187180::UnkStruct_02187180() {
+ITekkyu::ITekkyu() {
     Unk02187180Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
@@ -39,13 +39,13 @@ UnkStruct_02187180::UnkStruct_02187180() {
     mScale.z = 0x1000;
 }
 
-UnkStruct_02187180::~UnkStruct_02187180() {}
+ITekkyu::~ITekkyu() {}
 
-s32 UnkStruct_02187180::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019530(func_02009cb4(0x553), func_02009cb4(0x552), 0, 0, 0) != 0;
+s32 ITekkyu::TryCreateModelsOrLocateTex() {
+    return mITekkyuNsbmdAndNsbca.func_02019530(func_02009cb4(0x553), func_02009cb4(0x552), 0, 0, 0) != 0;
 }
 
-s32 UnkStruct_02187180::TryInitOnCreate() {
+s32 ITekkyu::TryInitOnCreate() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
@@ -68,7 +68,7 @@ s32 UnkStruct_02187180::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_02187180::DrawObject() {
+s32 ITekkyu::DrawObject() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
     UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
@@ -81,19 +81,19 @@ s32 UnkStruct_02187180::DrawObject() {
     func_ov000_020a04c0(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&v3);
+    mITekkyuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mITekkyuNsbmdAndNsbca.DrawWithScale(&v3);
     return TRUE;
 }
 
-BOOL UnkStruct_02187180::AdvanceNormalState() {
+BOOL ITekkyu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    mUnk_3f4.mUnk_90.func_0201feb8();
+    mITekkyuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     func_ov000_0209adb0(0);
     return TRUE;
 }
 
-BOOL UnkStruct_02187180::SetCurrentFunc(Unk02187180Fn newFunc, s32 b) {
+BOOL ITekkyu::SetCurrentFunc(Unk02187180Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -107,14 +107,14 @@ BOOL UnkStruct_02187180::SetCurrentFunc(Unk02187180Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02187180::AdvanceCurrentFuncOrDefault(s32 a) {
+void ITekkyu::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&UnkStruct_02187180::func_ov101_02186c5c, 0);
+        SetCurrentFunc(&ITekkyu::func_ov101_02186c5c, 0);
     }
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02187180::func_ov101_02186c5c(s32 a) {
+BOOL ITekkyu::func_ov101_02186c5c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {
         switch (v1) {
@@ -131,7 +131,7 @@ BOOL UnkStruct_02187180::func_ov101_02186c5c(s32 a) {
     return TRUE;
 }
 
-void UnkStruct_02187180::func_ov101_02186b84() {
+void ITekkyu::func_ov101_02186b84() {
     u16 v1 = mUnk_9c.mUnk_08;
     s16 v2 = data_02080304[(v1 >> 4) * 2 + 1];
     s16 v3 = data_02080304[(v1 >> 4) * 2];

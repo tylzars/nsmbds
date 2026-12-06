@@ -50,8 +50,8 @@ s32 UnkStruct_0218e194::DrawObject() {
             v3.z = v4;
         }
         if (mSegmentKind[i] == 0) {
-            mUnk_440.mUnk_60 = data_0208b6e8;
-            mUnk_440.DrawWithScale(&v3);
+            mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_60 = data_0208b6e8;
+            mTHeadNsbmdAndTHanachanHeadNsbca.DrawWithScale(&v3);
         } else {
             mUnk_4e8[mSegmentKind[i] - 1].mUnk_60 = data_0208b6e8;
             mUnk_4e8[mSegmentKind[i] - 1].DrawWithScale(&v3);

@@ -11,12 +11,12 @@
 #include "code_02057b94.h"
 
 class UnkStruct_0218fc44;
-class UnkStruct_0218fd9c;
-class UnkStruct_0218ff00;
+class SavageLift;
+class WTurntable;
 class UnkStruct_021284e8;
 
 typedef BOOL (UnkStruct_0218fc44::*Unk0218fc44Fn)(s32);
-typedef BOOL (UnkStruct_0218fd9c::*Unk0218fd9cFn)(s32);
+typedef BOOL (SavageLift::*Unk0218fd9cFn)(s32);
 
 class UnkStruct_0218fc44 : public UnkStruct_020986e0 {
 public:
@@ -42,10 +42,10 @@ public:
     /* 3ff */ s8 mPrevBitSet;
 };
 
-class UnkStruct_0218fd9c : public UnkStruct_020986e0 {
+class SavageLift : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218fd9c() {}
-    virtual ~UnkStruct_0218fd9c() {}
+    SavageLift() {}
+    virtual ~SavageLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -67,7 +67,7 @@ public:
     void SetCurrentFunc(Unk0218fd9cFn a, s32 b);
     void AdvanceSequence();
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mSavageLiftNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ Unk0218fd9cFn mCurrentFunc;
     /* 4fc */ s16 mCurrentFuncStep;
@@ -86,7 +86,7 @@ public:
     /* 524 */ u8 pad_524[4];
 };
 
-typedef void (UnkStruct_0218ff00::*Unk0218ff00Fn)();
+typedef void (WTurntable::*Unk0218ff00Fn)();
 
 struct Unk0218ff00A {
     u32 mUnk_00 : 4;
@@ -99,10 +99,10 @@ struct Unk0218ff00A {
     u32 mUnk_1c : 4;
 };
 
-class UnkStruct_0218ff00 : public UnkStruct_020986e0 {
+class WTurntable : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218ff00() {}
-    virtual ~UnkStruct_0218ff00() {}
+    WTurntable() {}
+    virtual ~WTurntable() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -122,7 +122,7 @@ public:
     void AdvanceState0();
     void EnterState0();
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mWTurntableNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ UnkStruct_020391f8 mNode2Angle;
     /* 500 */ UnkStruct_020391f8 mNode3Angle;

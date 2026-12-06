@@ -46,7 +46,7 @@ s32 UnkStruct_021737bc::func_ov058_02173424(UnkStruct_020986e0 *a) {
     v1.z = 0x80000;
     Unk0209bf10B *v6 = func_ov000_0209c178(0x102, 0x10, &v1);
     if (v6 != 0) {
-        ((UnkStruct_02173694 *) v6)->mUnk_4ac = ((Unk0209bf10B *) this)->mUnk_04;
+        ((Togepuku *) v6)->mUnk_4ac = ((Unk0209bf10B *) this)->mUnk_04;
         return v6->mUnk_04;
     }
     return 0;

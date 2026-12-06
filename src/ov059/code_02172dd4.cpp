@@ -17,8 +17,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline void func_ov059_021732fc_inline(UnkStruct_021749a4 *a) {
-    a->SetCurrentFunc(&UnkStruct_021749a4::func_ov059_0217441c, 0);
+static inline void func_ov059_021732fc_inline(ObjCork *a) {
+    a->SetCurrentFunc(&ObjCork::func_ov059_0217441c, 0);
 }
 
 static inline BOOL func_ov059_02173568_inline(UnkStruct_020986e0 *a) {
@@ -110,7 +110,7 @@ BOOL UnkStruct_0217472c::func_ov059_0217340c(s32 a) {
         mUnk_4b5 = 20;
     } else if (v1 != -1) {
         if (mUnk_4b5 <= 10) {
-            UnkStruct_021749a4 *v2 = mUnk_4a0;
+            ObjCork *v2 = mUnk_4a0;
             v2->mUnk_5c.y = v2->mUnk_5c.y + (mUnk_4ac << 1);
         }
         mUnk_4b0 = mUnk_4b0 + mUnk_4ac;
@@ -182,7 +182,7 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
         v1.x += 0x1000;
         v1.y += 0x30000;
         v1.z -= 0x10000;
-        mUnk_4a0 = (UnkStruct_021749a4 *) func_ov000_020a0b64(0xcd, 0, &v1, 0, 0, 0);
+        mUnk_4a0 = (ObjCork *) func_ov000_020a0b64(0xcd, 0, &v1, 0, 0, 0);
         if (mUnk_4a0 == 0) {
             return FALSE;
         }
@@ -198,7 +198,7 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
         UnkStruct_02039208 v2 = mUnk_5c;
         v2.x += v4;
         v2.y += (s32) ((v3 & 0x1f000) >> 12) << 27 >> 11;
-        mUnk_4a4 = (UnkStruct_0217487c *) func_ov000_020a0b64(0xcb, 0, &v2, 0, 0, 0);
+        mUnk_4a4 = (ObjBellows *) func_ov000_020a0b64(0xcb, 0, &v2, 0, 0, 0);
         if (mUnk_4a4 == 0) {
             return FALSE;
         }

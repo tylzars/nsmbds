@@ -8,8 +8,8 @@
 #include "main/code_020030d8.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_0217f8b0;
-typedef BOOL (UnkStruct_0217f8b0::*Unk0217f8b0Fn)(s32);
+class WaterlandUzu;
+typedef BOOL (WaterlandUzu::*Unk0217f8b0Fn)(s32);
 
 class UnkStruct_0217e420 {
 public:
@@ -29,10 +29,11 @@ public:
     /* 1d */ u8 pad_1d[3];
 };
 
-class UnkStruct_0217f62c : public UnkStruct_020986e0 {
+// WMaruta: maruta is Japanese for a log.
+class WMaruta : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217f62c() {}
-    virtual ~UnkStruct_0217f62c() {}
+    WMaruta() {}
+    virtual ~WMaruta() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -40,7 +41,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mWMarutaNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ s16 mUnk_4f4;
     /* 4f6 */ u8 pad_4f6[2];
@@ -71,10 +72,11 @@ public:
     /* 489 */ u8 pad_489[3];
 };
 
-class UnkStruct_0217f8b0 : public UnkStruct_020986e0 {
+// WaterlandUzu: uzu is Japanese for a whirlpool.
+class WaterlandUzu : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217f8b0();
-    virtual ~UnkStruct_0217f8b0();
+    WaterlandUzu();
+    virtual ~WaterlandUzu();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -86,8 +88,8 @@ public:
     BOOL AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217f8b0Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02018c3c mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mWaterlandUzuNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02018c3c mWaterlandUzuNsbta;
     /* 4c8 */ Unk0217f8b0Fn mCurrentFunc;
     /* 4d0 */ Unk0217f8b0Fn mPrevFunc;
     /* 4d8 */ u8 pad_4d8[4];

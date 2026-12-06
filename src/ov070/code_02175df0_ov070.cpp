@@ -34,17 +34,17 @@ BOOL func_ov070_02176e7c(void) {
 }
 
 s32 UnkStruct_02177634::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.func_02019530(func_02009cb4(0x56c), func_02009cb4(0x56b), 0, 0, 0) == 0) {
+    if (mKeronpaNsbmdAndNsbca.func_02019530(func_02009cb4(0x56c), func_02009cb4(0x56b), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_49c.func_02019948(func_02009cb4(0x56d), 0, 0) == 0) {
+    if (mKeronpaBodyNsbmd.func_02019948(func_02009cb4(0x56d), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mUnk_52c)
-            ->func_02018e74(&mUnk_49c.mUnk_04, func_02009cb4(0x56e), 0, mUnk_49c.mUnk_5c) == 0) {
+    if (((UnkStruct_02018c3c *) &mKeronpaBodyNsbtp)
+            ->func_02018e74(&mKeronpaBodyNsbmd.mUnk_04, func_02009cb4(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
-    *mUnk_52c.mUnk_14 = 0;
+    *mKeronpaBodyNsbtp.mUnk_14 = 0;
     return TRUE;
 }
 
@@ -151,7 +151,7 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
         mCurrentFuncStep = v1 + 1;
         func_ov070_02176bbc();
         mUnk_85a = 0x20;
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x1000, 0);
+        mKeronpaNsbmdAndNsbca.func_02019440(1, 0x40000000, 0x1000, 0);
     } else if (v1 != -1) {
         mUnk_85a = mUnk_85a - 1;
         if (mUnk_85a == 1) {
@@ -161,7 +161,7 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
             UnkStruct_0201325c *v4 = func_ov000_020a0b64(0x6d, 0, &v3, 0, 0, 0);
             if (v4 != 0) {
                 func_02012398(0x8c, &mUnk_5c);
-                ((UnkStruct_02177754 *) v4)->func_ov070_02177108(mUnk_854);
+                ((KeronpaBody *) v4)->func_ov070_02177108(mUnk_854);
             }
         } else if (mUnk_85a == 0) {
             mUnk_857 = mUnk_857 - 1;
@@ -252,7 +252,7 @@ s32 UnkStruct_02177634::TryInitOnCreate() {
     mUnk_bc = 0;
     mUnk_120.func_ov000_020a47a0(this, &data_ov070_02177444, 0);
     mUnk_120.func_ov000_020a46bc();
-    mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+    mKeronpaNsbmdAndNsbca.func_02019440(0, 0, 0x1000, 0);
     mUnk_859 = 8;
     mUnk_85a = 0x40;
     mCurrentFunc = 0;
@@ -269,12 +269,12 @@ BOOL UnkStruct_02177634::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    if (mUnk_3f4.mUnk_a4 == 1 && mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+    if (mKeronpaNsbmdAndNsbca.mUnk_a4 == 1 && mKeronpaNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+        mKeronpaNsbmdAndNsbca.func_02019440(0, 0, 0x1000, 0);
     }
-    mUnk_3f4.mUnk_90.func_0201feb8();
+    mKeronpaNsbmdAndNsbca.mUnk_90.func_0201feb8();
     mUnk_85b = mUnk_85b + 1;
-    *mUnk_52c.mUnk_14 = (mUnk_85b & 7) << 12;
+    *mKeronpaBodyNsbtp.mUnk_14 = (mUnk_85b & 7) << 12;
     u8 v1 = mUnk_858;
     mUnk_858 = mUnk_858 + 1;
     UnkStruct_020030d8 *v2 = &mUnk_54c[v1 & 0x3f];
@@ -296,8 +296,8 @@ s32 UnkStruct_02177634::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_020448b4(&data_0208b6e8, -data_02080304[(mUnk_854 >> 4) * 2]);
     func_02044888(&data_0208b6e8, data_02080304[(mUnk_854 >> 4) * 2 + 1]);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mUnk_35c);
+    mKeronpaNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mKeronpaNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
     s32 v1 = mUnk_857;
     s32 v2 = mUnk_858 - 1 - (mUnk_859 >> 1);
     s32 v3 = mUnk_5c.z - 0x20000;
@@ -306,9 +306,9 @@ s32 UnkStruct_02177634::DrawObject() {
         UnkStruct_020030d8 *v4 = &mUnk_54c[v2 & 0x3f];
         UnkStruct_02039208 v5(v4->mUnk_04, v4->mUnk_08, v3);
         func_02044814(&data_0208b6e8, v5.x, v5.y, v5.z);
-        mUnk_49c.mUnk_60 = data_0208b6e8;
+        mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
         static UnkStruct_02039208 v6(0xb33, 0xb33, 0xb33);
-        mUnk_49c.DrawWithScale(&v6);
+        mKeronpaBodyNsbmd.DrawWithScale(&v6);
         v3 = v3 - 0x1000;
     }
     if (mCurrentFunc == &UnkStruct_02177634::func_ov070_02176904) {
@@ -320,8 +320,8 @@ s32 UnkStruct_02177634::DrawObject() {
                                mUnk_5c.z + 0x1f000);
         UnkStruct_02039208 v11(v9, v9, v9);
         func_02044814(&data_0208b6e8, v10.x, v10.y, v10.z);
-        mUnk_49c.mUnk_60 = data_0208b6e8;
-        mUnk_49c.DrawWithScale(&v11);
+        mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
+        mKeronpaBodyNsbmd.DrawWithScale(&v11);
     }
     return TRUE;
 }

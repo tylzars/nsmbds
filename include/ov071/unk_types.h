@@ -8,14 +8,14 @@
 #include "main/code_02018fb8.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_02177be4;
+class Finger;
 
-typedef BOOL (UnkStruct_02177be4::*Unk02177be4Fn)(s32);
+typedef BOOL (Finger::*Unk02177be4Fn)(s32);
 
-class UnkStruct_02177be4 : public UnkStruct_020986e0 {
+class Finger : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02177be4();
-    virtual ~UnkStruct_02177be4();
+    Finger();
+    virtual ~Finger();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -24,7 +24,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02177be4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02018fb8 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02018fb8 mFingerNsbmdAndNsbca;
     /* 4b8 */ Unk02177be4Fn mCurrentFunc;
     /* 4c0 */ Unk02177be4Fn mPrevFunc;
     /* 4c8 */ u8 pad_4c8[8];
@@ -65,16 +65,17 @@ public:
     /* 42d */ u8 pad_42d[3];
 };
 
-class UnkStruct_02179894;
+class Kabochan;
 
-typedef BOOL (UnkStruct_02179894::*Unk02179894Fn)(s32);
+typedef BOOL (Kabochan::*Unk02179894Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02179894 : public UnkStruct_020986e0 {
+// Kabochan: kabocha is Japanese for a pumpkin and chan is an affectionate suffix.
+class Kabochan : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02179894() {}
-    virtual ~UnkStruct_02179894();
+    Kabochan() {}
+    virtual ~Kabochan();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -94,8 +95,8 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02179894Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02018f28 mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mKabochanNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02018f28 mKabochanNsbtp;
     /* 4b4 */ u8 pad_4b4[0xc];
     /* 4c0 */ Unk02179894Fn mCurrentFunc;
     /* 4c8 */ s8 mCurrentFuncStep;
@@ -142,7 +143,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02179398Fn *a);
 
-    /* 4bc */ UnkStruct_02018c3c mUnk_4bc;
+    /* 4bc */ UnkStruct_02018c3c mBalloonTeresaNsbtp;
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ s32 mUnk_4ec;
     /* 4f0 */ s32 mUnk_4f0;

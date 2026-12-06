@@ -11,11 +11,11 @@
 #include "code_02057b94.h"
 
 class UnkStruct_02181f44;
-class UnkStruct_021821b4;
+class AJiku;
 
 typedef void (UnkStruct_02181f44::*Unk02181f44Fn)();
-typedef void (UnkStruct_021821b4::*Unk021821b4Fn)();
-typedef BOOL (UnkStruct_021821b4::*Unk021821b4FnA)(s32);
+typedef void (AJiku::*Unk021821b4Fn)();
+typedef BOOL (AJiku::*Unk021821b4FnA)(s32);
 
 struct Unk02181f44A {
     u32 mUnk_00 : 4;
@@ -76,9 +76,9 @@ public:
     /* 569 */ u8 pad_569[3];
 };
 
-class UnkStruct_02182064 : public UnkStruct_020986e0 {
+class Swing : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_02182064() {}
+    virtual ~Swing() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -86,16 +86,17 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mSwingNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ s32 mUnk_4f4;
     /* 4f8 */ u16 mUnk_4f8;
     /* 4fa */ u16 mUnk_4fa;
 };
 
-class UnkStruct_021821b4 : public UnkStruct_021256bc {
+// AJiku: jiku is Japanese for an axis or axle.
+class AJiku : public UnkStruct_021256bc {
 public:
-    virtual ~UnkStruct_021821b4() {}
+    virtual ~AJiku() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -115,8 +116,8 @@ public:
     void func_ov088_0217f258();
     void func_ov088_0217f300();
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ ThreePartQuad mUnk_484;
+    /* 3f4 */ UnkStruct_02019948 mAJikuNsbmd;
+    /* 484 */ ThreePartQuad mWheelLiftNsbtx;
     /* 4b8 */ Unk021821b4Fn mUnk_4b8;
     /* 4c0 */ Unk021821b4FnA mCurrentFunc;
     /* 4c8 */ UnkStruct_020030e8 mUnk_4c8[4];
@@ -217,8 +218,8 @@ public:
     /* 4da */ u8 pad_4da[2];
 };
 
-class UnkStruct_0218258c;
-typedef BOOL (UnkStruct_0218258c::*Unk0218258cFnA)(s32);
+class WNegi;
+typedef BOOL (WNegi::*Unk0218258cFnA)(s32);
 
 extern const s16 data_ov088_02181d30[2][4];
 extern const s16 data_ov088_02181d40[2][4];
@@ -244,9 +245,10 @@ struct Unk0218258cA {
     /* 2a */ u8 pad_2a[2];
 };
 
-class UnkStruct_0218258c : public UnkStruct_020986e0 {
+// WNegi: negi is Japanese for a green onion.
+class WNegi : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218258c() {}
+    virtual ~WNegi() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -263,7 +265,7 @@ public:
     void func_ov088_02181864(UnkStruct_020986e0 *b, Unk020abcfc *c);
     void func_ov088_02181a00(UnkStruct_020986e0 *b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
     /* 484 */ Unk0218258cA mUnk_484;
     /* 4b0 */ Unk020abcfc mUnk_4b0;
     /* 51c */ Unk020abcfc mUnk_51c;

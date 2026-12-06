@@ -79,8 +79,8 @@ s32 UnkStruct_0218df24::DrawObject() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
-    mUnk_3f8.mUnk_60 = data_0208b6e8;
-    UnkStruct_02019948 *p = &mUnk_3f8;
+    mITestKuiNsbmd.mUnk_60 = data_0208b6e8;
+    UnkStruct_02019948 *p = &mITestKuiNsbmd;
     p->DrawWithScale(&mScale);
     return TRUE;
 }
@@ -242,7 +242,7 @@ s32 UnkStruct_0218df24::TryInitOnCreate() {
 }
 
 s32 UnkStruct_0218df24::TryCreateModelsOrLocateTex() {
-    if (!mUnk_3f8.func_02019948(func_02009cb4(0x554), 0, 0)) {
+    if (!mITestKuiNsbmd.func_02019948(func_02009cb4(0x554), 0, 0)) {
         return 0;
     }
     return 1;

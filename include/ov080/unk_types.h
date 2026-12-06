@@ -10,13 +10,13 @@
 #include "ov010/code_020cc2e0_ov010.h"
 #include "code_02057b94.h"
 
-class UnkStruct_ov080_021799c0;
+class Gasagoso;
 class UnkStruct_0217b918;
-class UnkStruct_0217bff0;
+class Gamaguchi;
 
-typedef BOOL (UnkStruct_ov080_021799c0::*Unk021799c0Fn)();
+typedef BOOL (Gasagoso::*Unk021799c0Fn)();
 typedef BOOL (UnkStruct_0217b918::*Unk0217b918Fn)();
-typedef BOOL (UnkStruct_0217bff0::*Unk0217bff0Fn)();
+typedef BOOL (Gamaguchi::*Unk0217bff0Fn)();
 
 class UnkStruct_0201325c;
 
@@ -37,9 +37,10 @@ struct Unk021799c0A {
 
 class UnkStruct_020a4820;
 
-class UnkStruct_ov080_021799c0 : public UnkStruct_020cee34 {
+// Gasagoso is a Japanese word for the sound of rustling.
+class Gasagoso : public UnkStruct_020cee34 {
 public:
-    virtual ~UnkStruct_ov080_021799c0() {}
+    virtual ~Gasagoso() {}
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
@@ -145,9 +146,10 @@ public:
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0217bff0 : public UnkStruct_020cee34 {
+// Gamaguchi: gama is Japanese for a toad and guchi for a mouth.
+class Gamaguchi : public UnkStruct_020cee34 {
 public:
-    virtual ~UnkStruct_0217bff0() {}
+    virtual ~Gamaguchi() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();

@@ -21,23 +21,20 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_0201325c *func_ov118_0218dce0(void) {
-    return new UnkStruct_0218fd9c;
+    return new SavageLift;
 }
 
-void UnkStruct_0218fd9c::AdvanceSequence() {
-    static Unk0218fd9cFn kindHandlers[7] = {&UnkStruct_0218fd9c::func_ov118_0218d3b0,
-                                            &UnkStruct_0218fd9c::func_ov118_0218d9f8,
-                                            &UnkStruct_0218fd9c::AdvanceVelocityUntilDistance,
-                                            &UnkStruct_0218fd9c::func_ov118_0218d470,
-                                            &UnkStruct_0218fd9c::func_ov118_0218d70c,
-                                            &UnkStruct_0218fd9c::func_ov118_0218d950,
-                                            &UnkStruct_0218fd9c::AdvanceWaitTimer};
+void SavageLift::AdvanceSequence() {
+    static Unk0218fd9cFn kindHandlers[7] = {
+        &SavageLift::func_ov118_0218d3b0, &SavageLift::func_ov118_0218d9f8, &SavageLift::AdvanceVelocityUntilDistance,
+        &SavageLift::func_ov118_0218d470, &SavageLift::func_ov118_0218d70c, &SavageLift::func_ov118_0218d950,
+        &SavageLift::AdvanceWaitTimer};
     mSequenceTableIndex = mSequenceTableIndex + 1;
     SetCurrentFunc(kindHandlers[gSequenceTable[mSequenceTableIndex].mKind],
                    gSequenceTable[mSequenceTableIndex].mFuncArgument);
 }
 
-void UnkStruct_0218fd9c::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
+void SavageLift::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -51,7 +48,7 @@ void UnkStruct_0218fd9c::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
     }
 }
 
-BOOL UnkStruct_0218fd9c::func_ov118_0218da5c() {
+BOOL SavageLift::func_ov118_0218da5c() {
     Unk0201b0e8B *v1 = mUnk_484.mUnk_10;
     while (v1 != 0) {
         UnkStruct_020986e0 *v2 = v1->mUnk_04;
@@ -64,7 +61,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218da5c() {
     return FALSE;
 }
 
-BOOL UnkStruct_0218fd9c::func_ov118_0218d9f8(s32 a) {
+BOOL SavageLift::func_ov118_0218d9f8(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mUnk_cc.y = 0;
@@ -78,7 +75,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d9f8(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::func_ov118_0218d950(s32 a) {
+BOOL SavageLift::func_ov118_0218d950(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mUnk_cc.y = -0x800;
@@ -99,7 +96,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d950(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::func_ov118_0218d70c(s32 a) {
+BOOL SavageLift::func_ov118_0218d70c(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mHomeY = mUnk_5c.y;
@@ -149,7 +146,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d70c(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::AdvanceVelocityUntilDistance(s32 argument) {
+BOOL SavageLift::AdvanceVelocityUntilDistance(s32 argument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mUnk_cc.y = (((argument >> 16) & 0xff) << 8) & ~0xff;
@@ -179,7 +176,7 @@ BOOL UnkStruct_0218fd9c::AdvanceVelocityUntilDistance(s32 argument) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::func_ov118_0218d470(s32 argument) {
+BOOL SavageLift::func_ov118_0218d470(s32 argument) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mUnk_cc.y = 0;
@@ -225,7 +222,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d470(s32 argument) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::AdvanceWaitTimer(s32 waitFrames) {
+BOOL SavageLift::AdvanceWaitTimer(s32 waitFrames) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mUnk_cc.y = 0;
@@ -240,7 +237,7 @@ BOOL UnkStruct_0218fd9c::AdvanceWaitTimer(s32 waitFrames) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::func_ov118_0218d3b0(s32 a) {
+BOOL SavageLift::func_ov118_0218d3b0(s32 a) {
     s16 step = mCurrentFuncStep;
     if (step == 0) {
         mUnk_cc.y = 0;
@@ -252,7 +249,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d3b0(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::AdvanceNormalState() {
+BOOL SavageLift::AdvanceNormalState() {
     AdvanceCurrentFuncWithArgument();
     func_ov000_0209c85c();
     mUnk_484.RefreshPointsFromOwner();
@@ -260,7 +257,7 @@ BOOL UnkStruct_0218fd9c::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_0218fd9c::AdvanceCurrentFuncWithArgument() {
+void SavageLift::AdvanceCurrentFuncWithArgument() {
     if (mCurrentFunc != 0) {
         s32 v1 = gSequenceTable[mSequenceTableIndex].mFuncArgument;
         (this->*mCurrentFunc)(v1);
@@ -272,12 +269,12 @@ BOOL func_ov118_0218d2ec(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0218fd9c::TryCreateModelsOrLocateTex() {
+s32 SavageLift::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5d3);
-    return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
+    return mSavageLiftNsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 
-s32 UnkStruct_0218fd9c::TryInitOnCreate() {
+s32 SavageLift::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -299,7 +296,7 @@ s32 UnkStruct_0218fd9c::TryInitOnCreate() {
     return TRUE;
 }
 
-void UnkStruct_0218fd9c::func_ov118_0218d178() {
+void SavageLift::func_ov118_0218d178() {
     mUnk_484.func_0201bd60(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mScale);
     mUnk_484.mUnk_51 = 1;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~0x40;
@@ -308,15 +305,15 @@ void UnkStruct_0218fd9c::func_ov118_0218d178() {
     mUnk_484.func_0201c080();
 }
 
-void UnkStruct_0218fd9c::func_ov118_0218d16c(s32 a) {
+void SavageLift::func_ov118_0218d16c(s32 a) {
     mUnk_484.mAngle = a;
 }
 
-void UnkStruct_0218fd9c::func_ov118_0218d158(s32 a) {
+void SavageLift::func_ov118_0218d158(s32 a) {
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | a;
 }
 
-void UnkStruct_0218fd9c::func_ov118_0218d140(s32 a) {
+void SavageLift::func_ov118_0218d140(s32 a) {
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~a;
 }
 
@@ -325,18 +322,18 @@ const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80
                                         {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
                                         {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
 
-s32 UnkStruct_0218fd9c::DrawObject() {
+s32 SavageLift::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mSavageLiftNsbmd.mUnk_60 = data_0208b6e8;
+    mSavageLiftNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
 
-s32 UnkStruct_0218fd9c::Release() {
+s32 SavageLift::Release() {
     mUnk_484.func_0201c01c();
     return TRUE;
 }

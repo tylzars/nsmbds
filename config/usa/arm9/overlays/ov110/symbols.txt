@@ -1,24 +1,24 @@
-_ZN18UnkStruct_0218a814D1Ev kind:function(arm,size=0xa0) addr:0x021899e0 weak
-_ZN18UnkStruct_0218a814D0Ev kind:function(arm,size=0xa8) addr:0x02189a80 weak
-_ZN18UnkStruct_0218a81410DrawObjectEv kind:function(arm,size=0x110) addr:0x02189b28
-_ZN18UnkStruct_0218a81418AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x02189c38
-_ZN18UnkStruct_0218a81415TryInitOnCreateEv kind:function(arm,size=0x150) addr:0x02189c58
-_ZN18UnkStruct_0218a81426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02189da8
-_ZN18UnkStruct_0218a81419func_ov110_02189de0Ev kind:function(arm,size=0x98) addr:0x02189de0
-_ZN18UnkStruct_0218a81419func_ov110_02189e78Ev kind:function(arm,size=0x84) addr:0x02189e78
-_ZN18UnkStruct_0218a81419func_ov110_02189efcEv kind:function(arm,size=0x94) addr:0x02189efc
-_ZN18UnkStruct_0218a81419func_ov110_02189f90Ev kind:function(arm,size=0x1b8) addr:0x02189f90
-_ZN18UnkStruct_0218a81419func_ov110_0218a148Ei kind:function(arm,size=0x164) addr:0x0218a148
-_ZN18UnkStruct_0218a81419func_ov110_0218a2acEv kind:function(arm,size=0x40) addr:0x0218a2ac
-_ZN18UnkStruct_0218a81419func_ov110_0218a2ecEi kind:function(arm,size=0xb0) addr:0x0218a2ec
-_ZN18UnkStruct_0218a81419ReactToPlayerAttackEv kind:function(arm,size=0x4) addr:0x0218a39c
-_ZN18UnkStruct_0218a81417ReactToProjectileEv kind:function(arm,size=0x4) addr:0x0218a3a0
-_ZN18UnkStruct_0218a81413ReactToHazardEv kind:function(arm,size=0x4) addr:0x0218a3a4
-_ZN18UnkStruct_0218a81412ReactToStompEv kind:function(arm,size=0x4) addr:0x0218a3a8
-_ZN18UnkStruct_0218a81424ReactToPowerThreeContactEv kind:function(arm,size=0x50) addr:0x0218a3ac
-_ZN18UnkStruct_0218a81424ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x1a8) addr:0x0218a3fc
-_ZN18UnkStruct_0218a81427AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218a5a4
-_ZN18UnkStruct_0218a81414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218a5ec
+_ZN4WAwaD1Ev kind:function(arm,size=0xa0) addr:0x021899e0 weak
+_ZN4WAwaD0Ev kind:function(arm,size=0xa8) addr:0x02189a80 weak
+_ZN4WAwa10DrawObjectEv kind:function(arm,size=0x110) addr:0x02189b28
+_ZN4WAwa18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x02189c38
+_ZN4WAwa15TryInitOnCreateEv kind:function(arm,size=0x150) addr:0x02189c58
+_ZN4WAwa26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02189da8
+_ZN4WAwa19func_ov110_02189de0Ev kind:function(arm,size=0x98) addr:0x02189de0
+_ZN4WAwa19func_ov110_02189e78Ev kind:function(arm,size=0x84) addr:0x02189e78
+_ZN4WAwa19func_ov110_02189efcEv kind:function(arm,size=0x94) addr:0x02189efc
+_ZN4WAwa19func_ov110_02189f90Ev kind:function(arm,size=0x1b8) addr:0x02189f90
+_ZN4WAwa19func_ov110_0218a148Ei kind:function(arm,size=0x164) addr:0x0218a148
+_ZN4WAwa19func_ov110_0218a2acEv kind:function(arm,size=0x40) addr:0x0218a2ac
+_ZN4WAwa19func_ov110_0218a2ecEi kind:function(arm,size=0xb0) addr:0x0218a2ec
+_ZN4WAwa19ReactToPlayerAttackEv kind:function(arm,size=0x4) addr:0x0218a39c
+_ZN4WAwa17ReactToProjectileEv kind:function(arm,size=0x4) addr:0x0218a3a0
+_ZN4WAwa13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0218a3a4
+_ZN4WAwa12ReactToStompEv kind:function(arm,size=0x4) addr:0x0218a3a8
+_ZN4WAwa24ReactToPowerThreeContactEv kind:function(arm,size=0x50) addr:0x0218a3ac
+_ZN4WAwa24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x1a8) addr:0x0218a3fc
+_ZN4WAwa27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218a5a4
+_ZN4WAwa14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218a5ec
 _Z19func_ov110_0218a678v kind:function(arm,size=0x24) addr:0x0218a678
 _Z19func_ov110_0218a69cv kind:function(arm,size=0x88) addr:0x0218a69c
 data_ov110_0218a724 kind:data(any) addr:0x0218a724
@@ -29,8 +29,8 @@ __sinit_code_021899e0_ov110.cpp kind:function(arm,size=0x90) addr:0x0218a740 loc
 @6201 kind:data(any) addr:0x0218a7f0 local
 @6199 kind:data(any) addr:0x0218a7f8 local
 data_ov110_0218a800 kind:data(any) addr:0x0218a800 ambiguous
-gDefaultFuncEntryOv110 kind:bss addr:0x0218a940
+gWAwaDefaultFuncEntry kind:bss addr:0x0218a940
 data_ov110_0218a948 kind:bss addr:0x0218a948
 data_ov110_0218a950 kind:bss addr:0x0218a950
 data_ov110_0218a958 kind:bss addr:0x0218a958
-_ZTV18UnkStruct_0218a814 kind:data(word[71]) addr:0x0218a80c
+_ZTV4WAwa kind:data(word[71]) addr:0x0218a80c

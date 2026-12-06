@@ -18,7 +18,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-
 Unk0204c9a4W data_ov054_021702b4 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165f14, 0x117, 0x136},
                                     func_ov054_02165b88};
 Unk0204c9a4W data_ov054_0217029c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165ebc, 0x119, 0x137},
@@ -51,10 +50,9 @@ static inline Unk021702c8Fn func_ov054_02170250_inline() {
     return &UnkStruct_021702c8::func_ov054_02165bf0;
 }
 
-Unk02171954 data_ov054_02171954[3] = {
-    {0, func_ov054_02170270_inline(), 0},
-    {0, func_ov054_02170258_inline(), 0},
-    {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
+Unk02171954 data_ov054_02171954[3] = {{0, func_ov054_02170270_inline(), 0},
+                                      {0, func_ov054_02170258_inline(), 0},
+                                      {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
 Unk0217199c data_ov054_0217199c;
 
 static inline Unk021702c8Fn func_ov054_02170268_inline() {
@@ -72,7 +70,6 @@ static inline Unk021702c8Fn func_ov054_02170270_inline() {
 static inline Unk021702c8Fn func_ov054_02170260_inline() {
     return &UnkStruct_021702c8::func_ov054_02165cb8;
 }
-
 
 static inline void func_ov054_02165cb8_inline2(s16 a, s16 c) {
     reg_G3_TEXCOORD = (u16) a | c << 16;

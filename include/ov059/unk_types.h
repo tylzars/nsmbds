@@ -7,13 +7,13 @@
 #include "code_02057b94.h"
 
 class UnkStruct_0217472c;
-class UnkStruct_0217487c;
-class UnkStruct_021749a4;
+class ObjBellows;
+class ObjCork;
 struct Unk0212a86c;
 
 typedef BOOL (UnkStruct_0217472c::*Unk0217472cFn)(s32);
-typedef BOOL (UnkStruct_0217487c::*Unk0217487cFn)(s32);
-typedef BOOL (UnkStruct_021749a4::*Unk021749a4Fn)(s32);
+typedef BOOL (ObjBellows::*Unk0217487cFn)(s32);
+typedef BOOL (ObjCork::*Unk021749a4Fn)(s32);
 
 struct Unk021727e0A {
     /* 00 */ u32 mTexImageParam;
@@ -56,8 +56,8 @@ public:
     /* 3f4 */ Unk0217472cA mUnk_3f4;
     /* 42c */ Unk020abcfc mUnk_42c;
     /* 498 */ Unk0217472cFn mCurrentFunc;
-    /* 4a0 */ UnkStruct_021749a4 *mUnk_4a0;
-    /* 4a4 */ UnkStruct_0217487c *mUnk_4a4;
+    /* 4a0 */ ObjCork *mUnk_4a0;
+    /* 4a4 */ ObjBellows *mUnk_4a4;
     /* 4a8 */ UnkStruct_020986e0 *mUnk_4a8;
     /* 4ac */ s32 mUnk_4ac;
     /* 4b0 */ s32 mUnk_4b0;
@@ -69,10 +69,10 @@ public:
     /* 4b9 */ u8 pad_4b9[3];
 };
 
-class UnkStruct_0217487c : public UnkStruct_020986e0 {
+class ObjBellows : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217487c() {}
-    virtual ~UnkStruct_0217487c() {}
+    ObjBellows() {}
+    virtual ~ObjBellows() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -90,7 +90,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217487cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mObjBellowsNsbmd;
     /* 484 */ Unk020abcfc mUnk_484;
     /* 4f0 */ s32 mUnk_4f0;
     /* 4f4 */ s32 mUnk_4f4;
@@ -102,10 +102,10 @@ public:
     /* 507 */ u8 pad_507;
 };
 
-class UnkStruct_021749a4 : public UnkStruct_020986e0 {
+class ObjCork : public UnkStruct_020986e0 {
 public:
-    UnkStruct_021749a4() {}
-    virtual ~UnkStruct_021749a4() {}
+    ObjCork() {}
+    virtual ~ObjCork() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -116,7 +116,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021749a4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mObjCorkNsbmd;
     /* 484 */ Unk020abcfc mUnk_484;
     /* 4f0 */ Unk021749a4Fn mCurrentFunc;
     /* 4f8 */ u32 mUnk_4f8;

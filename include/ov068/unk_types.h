@@ -47,8 +47,8 @@ public:
     void func_ov068_02177454(s32 a);
     BOOL SetCurrentFunc(Unk02179194Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mMetBodyNsbmdAndMetNsbca;
+    /* 49c */ UnkStruct_02019948 mMetShellNsbmd;
     /* 52c */ Unk02179194Fn mCurrentFunc;
     /* 534 */ Unk02179194Fn mPrevFunc;
     /* 53c */ Unk020a47a0 mUnk_53c;
@@ -73,14 +73,15 @@ extern const Unk0216c014 data_ov068_02178f98;
 extern const Unk0216c014 data_ov068_02178fa4;
 extern const Unk020a47a0 data_ov068_02178fb4;
 
-class UnkStruct_021792e4;
-typedef BOOL (UnkStruct_021792e4::*Unk021792e4Fn)(s32);
+class TogeMetBody;
+typedef BOOL (TogeMetBody::*Unk021792e4Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021792e4 : public UnkStruct_020986e0 {
+// TogeMetBody: toge is Japanese for a spike.
+class TogeMetBody : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_021792e4() {}
+    virtual ~TogeMetBody() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -97,7 +98,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021792e4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mTogeMetBodyNsbmdAndMetNsbca;
     /* 49c */ Unk021792e4Fn mCurrentFunc;
     /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
     /* 4b4 */ UnkStruct_020030d8 mUnk_4b4[64];

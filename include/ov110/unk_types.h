@@ -6,15 +6,16 @@
 #include "ov000/unk_types.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_0218a814;
-typedef BOOL (UnkStruct_0218a814::*Unk0218a814Fn)();
+class WAwa;
+typedef BOOL (WAwa::*Unk0218a814Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0218a814 : public UnkStruct_020ce83c {
+// WAwa: awa is Japanese for bubbles or foam.
+class WAwa : public UnkStruct_020ce83c {
 public:
-    UnkStruct_0218a814() {}
-    virtual ~UnkStruct_0218a814() {}
+    WAwa() {}
+    virtual ~WAwa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -52,7 +53,7 @@ public:
 };
 
 extern const Unk020a47a0 data_ov110_0218a724;
-extern Unk0218a814Fn gDefaultFuncEntryOv110;
+extern Unk0218a814Fn gWAwaDefaultFuncEntry;
 extern Unk0218a814Fn data_ov110_0218a948;
 extern Unk0218a814Fn data_ov110_0218a950;
 extern Unk0218a814Fn data_ov110_0218a958;

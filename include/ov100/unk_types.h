@@ -93,36 +93,36 @@ extern const u8 data_ov100_02188e54[4];
 extern const s16 data_ov100_02188e58[2][2];
 extern const s16 data_ov100_02188e60[2][2];
 
-class UnkStruct_021892ec : public UnkStruct_021891cc {
+class RectLift : public UnkStruct_021891cc {
 public:
-    virtual ~UnkStruct_021892ec() {}
+    virtual ~RectLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
 
-    /* 4a4 */ UnkStruct_02019948 mUnk_4a4;
+    /* 4a4 */ UnkStruct_02019948 mRectLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[4];
 };
 
-class UnkStruct_0218940c : public UnkStruct_021891cc {
+class TriLift : public UnkStruct_021891cc {
 public:
-    virtual ~UnkStruct_0218940c() {}
+    virtual ~TriLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
 
-    /* 4a4 */ UnkStruct_02019948 mUnk_4a4;
+    /* 4a4 */ UnkStruct_02019948 mTriLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[3];
 };
 
-class UnkStruct_0218952c : public UnkStruct_021891cc {
+class SquareLift : public UnkStruct_021891cc {
 public:
-    virtual ~UnkStruct_0218952c() {}
+    virtual ~SquareLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
 
-    /* 4a4 */ UnkStruct_02019948 mUnk_4a4;
+    /* 4a4 */ UnkStruct_02019948 mSquareLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[4];
 };
 

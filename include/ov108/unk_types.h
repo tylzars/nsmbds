@@ -6,16 +6,16 @@
 #include "ov000/code_020a6c28.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_ov108_021899e0;
+class Crasher;
 
-typedef BOOL (UnkStruct_ov108_021899e0::*Unk021899e0Fn)();
+typedef BOOL (Crasher::*Unk021899e0Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_ov108_021899e0 : public UnkStruct_020cee34 {
+class Crasher : public UnkStruct_020cee34 {
 public:
-    UnkStruct_ov108_021899e0() {}
-    virtual ~UnkStruct_ov108_021899e0() {}
+    Crasher() {}
+    virtual ~Crasher() {}
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
@@ -82,7 +82,7 @@ public:
 extern const s32 data_ov108_0218ada4[2];
 extern const s32 data_ov108_0218adac[2];
 extern const Unk020a47a0 data_ov108_0218adb4;
-extern Unk021899e0Fn gDefaultFuncEntryOv108;
+extern Unk021899e0Fn gCrasherDefaultFuncEntry;
 extern Unk021899e0Fn data_ov108_0218b028;
 extern Unk021899e0Fn data_ov108_0218b030;
 extern Unk021899e0Fn data_ov108_0218b038;

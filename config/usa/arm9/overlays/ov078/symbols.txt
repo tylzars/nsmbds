@@ -1,31 +1,31 @@
-_ZN18UnkStruct_021799c0D1Ev kind:function(arm,size=0x34) addr:0x021799c0 weak
-_ZN18UnkStruct_021799c0D0Ev kind:function(arm,size=0x3c) addr:0x021799f4 weak
-_ZN18UnkStruct_021799c07ReleaseEv kind:function(arm,size=0x18) addr:0x02179a30
-_ZN18UnkStruct_021799c018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02179a48
-_ZN18UnkStruct_021799c010DrawObjectEv kind:function(arm,size=0x18) addr:0x02179a4c
-_ZN18UnkStruct_021799c018AdvanceNormalStateEv kind:function(arm,size=0x3c) addr:0x02179a64
-_ZN18UnkStruct_021799c015TryInitOnCreateEv kind:function(arm,size=0x394) addr:0x02179aa0
-_ZN18UnkStruct_021799c019func_ov078_02179e34Ev kind:function(arm,size=0x78) addr:0x02179e34
-_ZN18UnkStruct_021799c026TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02179eac
-_ZN18UnkStruct_021799c026AdvanceDefeatedFlightStateEv kind:function(arm,size=0x70) addr:0x02179f04
-_ZN18UnkStruct_021799c019func_ov078_02179f74Ev kind:function(arm,size=0x4bc) addr:0x02179f74
-_ZN18UnkStruct_021799c019func_ov078_0217a430Ev kind:function(arm,size=0x134) addr:0x0217a430
-_ZN18UnkStruct_021799c019func_ov078_0217a564Ei kind:function(arm,size=0x28) addr:0x0217a564
-_ZN18UnkStruct_021799c019func_ov078_0217a58cEv kind:function(arm,size=0x114) addr:0x0217a58c
-_ZN18UnkStruct_021799c019func_ov078_0217a6a0Ev kind:function(arm,size=0xb0) addr:0x0217a6a0
-_ZN18UnkStruct_021799c018ReactToPlayerSlideEv kind:function(arm,size=0xc) addr:0x0217a750
-_ZN18UnkStruct_021799c019ReactToPlayerPlungeEv kind:function(arm,size=0xc) addr:0x0217a75c
-_ZN18UnkStruct_021799c019ReactToMovingPlayerEv kind:function(arm,size=0xc) addr:0x0217a768
-_ZN18UnkStruct_021799c019ReactToEnemyContactEv kind:function(arm,size=0xc) addr:0x0217a774
-_ZN18UnkStruct_021799c08func_v47Ev kind:function(arm,size=0xc) addr:0x0217a780
-_ZN18UnkStruct_021799c024ReactToPowerThreeContactEv kind:function(arm,size=0x24) addr:0x0217a78c
-_ZN18UnkStruct_021799c019ReactToPlayerAttackEv kind:function(arm,size=0xc) addr:0x0217a7b0
-_ZN18UnkStruct_021799c017ReactToProjectileEv kind:function(arm,size=0x4c) addr:0x0217a7bc
-_ZN18UnkStruct_021799c024ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x80) addr:0x0217a808
-_ZN18UnkStruct_021799c019func_ov078_0217a888Ev kind:function(arm,size=0x4c) addr:0x0217a888
-_ZN18UnkStruct_021799c019func_ov078_0217a8d4Ev kind:function(arm,size=0x30) addr:0x0217a8d4
-_ZN18UnkStruct_021799c027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217a904
-_ZN18UnkStruct_021799c014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217a94c
+_ZN6HojiroD1Ev kind:function(arm,size=0x34) addr:0x021799c0 weak
+_ZN6HojiroD0Ev kind:function(arm,size=0x3c) addr:0x021799f4 weak
+_ZN6Hojiro7ReleaseEv kind:function(arm,size=0x18) addr:0x02179a30
+_ZN6Hojiro18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02179a48
+_ZN6Hojiro10DrawObjectEv kind:function(arm,size=0x18) addr:0x02179a4c
+_ZN6Hojiro18AdvanceNormalStateEv kind:function(arm,size=0x3c) addr:0x02179a64
+_ZN6Hojiro15TryInitOnCreateEv kind:function(arm,size=0x394) addr:0x02179aa0
+_ZN6Hojiro19func_ov078_02179e34Ev kind:function(arm,size=0x78) addr:0x02179e34
+_ZN6Hojiro26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02179eac
+_ZN6Hojiro26AdvanceDefeatedFlightStateEv kind:function(arm,size=0x70) addr:0x02179f04
+_ZN6Hojiro19func_ov078_02179f74Ev kind:function(arm,size=0x4bc) addr:0x02179f74
+_ZN6Hojiro19func_ov078_0217a430Ev kind:function(arm,size=0x134) addr:0x0217a430
+_ZN6Hojiro19func_ov078_0217a564Ei kind:function(arm,size=0x28) addr:0x0217a564
+_ZN6Hojiro19func_ov078_0217a58cEv kind:function(arm,size=0x114) addr:0x0217a58c
+_ZN6Hojiro19func_ov078_0217a6a0Ev kind:function(arm,size=0xb0) addr:0x0217a6a0
+_ZN6Hojiro18ReactToPlayerSlideEv kind:function(arm,size=0xc) addr:0x0217a750
+_ZN6Hojiro19ReactToPlayerPlungeEv kind:function(arm,size=0xc) addr:0x0217a75c
+_ZN6Hojiro19ReactToMovingPlayerEv kind:function(arm,size=0xc) addr:0x0217a768
+_ZN6Hojiro19ReactToEnemyContactEv kind:function(arm,size=0xc) addr:0x0217a774
+_ZN6Hojiro8func_v47Ev kind:function(arm,size=0xc) addr:0x0217a780
+_ZN6Hojiro24ReactToPowerThreeContactEv kind:function(arm,size=0x24) addr:0x0217a78c
+_ZN6Hojiro19ReactToPlayerAttackEv kind:function(arm,size=0xc) addr:0x0217a7b0
+_ZN6Hojiro17ReactToProjectileEv kind:function(arm,size=0x4c) addr:0x0217a7bc
+_ZN6Hojiro24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x80) addr:0x0217a808
+_ZN6Hojiro19func_ov078_0217a888Ev kind:function(arm,size=0x4c) addr:0x0217a888
+_ZN6Hojiro19func_ov078_0217a8d4Ev kind:function(arm,size=0x30) addr:0x0217a8d4
+_ZN6Hojiro27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0217a904
+_ZN6Hojiro14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217a94c
 _Z19func_ov078_0217a9d8v kind:function(arm,size=0x34) addr:0x0217a9d8
 _Z19func_ov078_0217aa0cv kind:function(arm,size=0x3c) addr:0x0217aa0c
 _ZN18UnkStruct_0217b4d4D1Ev kind:function(arm,size=0x60) addr:0x0217aa48 weak
@@ -77,5 +77,5 @@ data_ov078_0217b4c0 kind:data(any) addr:0x0217b4c0 ambiguous
 data_ov078_0217b5e0 kind:bss addr:0x0217b5e0
 data_ov078_0217b5e8 kind:bss(size=0x8) addr:0x0217b5e8
 data_ov078_0217b5f0 kind:bss(size=0x8) addr:0x0217b5f0
-_ZTV18UnkStruct_021799c0 kind:data(word[71]) addr:0x0217b39c
+_ZTV6Hojiro kind:data(word[71]) addr:0x0217b39c
 _ZTV18UnkStruct_0217b4d4 kind:data(any) addr:0x0217b4cc

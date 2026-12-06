@@ -18,38 +18,38 @@ _ZN18UnkStruct_0217472c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) ad
 _ZN18UnkStruct_0217472c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x02173770
 _Z19func_ov059_02173780v kind:function(arm,size=0x20) addr:0x02173780
 _Z19func_ov059_021737a0v kind:function(arm,size=0x40) addr:0x021737a0
-_ZN18UnkStruct_0217487cD1Ev kind:function(arm,size=0x78) addr:0x021737e0 weak
-_ZN18UnkStruct_0217487cD0Ev kind:function(arm,size=0x80) addr:0x02173858 weak
-_ZN18UnkStruct_0217487c19func_ov059_021738d8EPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x021738d8
+_ZN10ObjBellowsD1Ev kind:function(arm,size=0x78) addr:0x021737e0 weak
+_ZN10ObjBellowsD0Ev kind:function(arm,size=0x80) addr:0x02173858 weak
+_ZN10ObjBellows19func_ov059_021738d8EPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x021738d8
 _Z19func_ov059_02173900P8NNSG3dRS kind:function(arm,size=0xa4) addr:0x02173900
-_ZN18UnkStruct_0217487c19func_ov059_021739a4EPv kind:function(arm,size=0x8) addr:0x021739a4
-_ZN18UnkStruct_0217487c7ReleaseEv kind:function(arm,size=0x64) addr:0x021739ac
-_ZN18UnkStruct_0217487c10DrawObjectEv kind:function(arm,size=0x64) addr:0x02173a10
-_ZN18UnkStruct_0217487c18AdvanceNormalStateEv kind:function(arm,size=0x30) addr:0x02173a74
-_ZN18UnkStruct_0217487c15TryInitOnCreateEv kind:function(arm,size=0x130) addr:0x02173aa4
-_ZN18UnkStruct_0217487c19func_ov059_02173bd4Ei kind:function(arm,size=0xa0) addr:0x02173bd4
-_ZN18UnkStruct_0217487c19func_ov059_02173c74Ei kind:function(arm,size=0xbc) addr:0x02173c74
-_ZN18UnkStruct_0217487c19func_ov059_02173d30Ei kind:function(arm,size=0xac) addr:0x02173d30
-_ZN18UnkStruct_0217487c19func_ov059_02173ddcEi kind:function(arm,size=0x4c) addr:0x02173ddc
-_ZN18UnkStruct_0217487c19func_ov059_02173e28Ei kind:function(arm,size=0xb0) addr:0x02173e28
-_ZN18UnkStruct_0217487c19func_ov059_02173ed8Ei kind:function(arm,size=0x50) addr:0x02173ed8
-_ZN18UnkStruct_0217487c19func_ov059_02173f28Ev kind:function(arm,size=0x7c) addr:0x02173f28
-_ZN18UnkStruct_0217487c18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02173fa4
-_ZN18UnkStruct_0217487c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02173fe0
-_ZN18UnkStruct_0217487c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x34) addr:0x021740c4
+_ZN10ObjBellows19func_ov059_021739a4EPv kind:function(arm,size=0x8) addr:0x021739a4
+_ZN10ObjBellows7ReleaseEv kind:function(arm,size=0x64) addr:0x021739ac
+_ZN10ObjBellows10DrawObjectEv kind:function(arm,size=0x64) addr:0x02173a10
+_ZN10ObjBellows18AdvanceNormalStateEv kind:function(arm,size=0x30) addr:0x02173a74
+_ZN10ObjBellows15TryInitOnCreateEv kind:function(arm,size=0x130) addr:0x02173aa4
+_ZN10ObjBellows19func_ov059_02173bd4Ei kind:function(arm,size=0xa0) addr:0x02173bd4
+_ZN10ObjBellows19func_ov059_02173c74Ei kind:function(arm,size=0xbc) addr:0x02173c74
+_ZN10ObjBellows19func_ov059_02173d30Ei kind:function(arm,size=0xac) addr:0x02173d30
+_ZN10ObjBellows19func_ov059_02173ddcEi kind:function(arm,size=0x4c) addr:0x02173ddc
+_ZN10ObjBellows19func_ov059_02173e28Ei kind:function(arm,size=0xb0) addr:0x02173e28
+_ZN10ObjBellows19func_ov059_02173ed8Ei kind:function(arm,size=0x50) addr:0x02173ed8
+_ZN10ObjBellows19func_ov059_02173f28Ev kind:function(arm,size=0x7c) addr:0x02173f28
+_ZN10ObjBellows18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02173fa4
+_ZN10ObjBellows14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02173fe0
+_ZN10ObjBellows26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x34) addr:0x021740c4
 _Z19func_ov059_021740f8v kind:function(arm,size=0x20) addr:0x021740f8
 _Z19func_ov059_02174118v kind:function(arm,size=0x48) addr:0x02174118
-_ZN18UnkStruct_021749a4D1Ev kind:function(arm,size=0x78) addr:0x02174160 weak
-_ZN18UnkStruct_021749a4D0Ev kind:function(arm,size=0x80) addr:0x021741d8 weak
-_ZN18UnkStruct_021749a47ReleaseEv kind:function(arm,size=0x24) addr:0x02174258
-_ZN18UnkStruct_021749a410DrawObjectEv kind:function(arm,size=0x70) addr:0x0217427c
-_ZN18UnkStruct_021749a418AdvanceNormalStateEv kind:function(arm,size=0x28) addr:0x021742ec
-_ZN18UnkStruct_021749a415TryInitOnCreateEv kind:function(arm,size=0x108) addr:0x02174314
-_ZN18UnkStruct_021749a419func_ov059_0217441cEi kind:function(arm,size=0xf8) addr:0x0217441c
-_ZN18UnkStruct_021749a419func_ov059_02174514Ei kind:function(arm,size=0x1c) addr:0x02174514
-_ZN18UnkStruct_021749a418AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02174530
-_ZN18UnkStruct_021749a414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02174564
-_ZN18UnkStruct_021749a426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02174638
+_ZN7ObjCorkD1Ev kind:function(arm,size=0x78) addr:0x02174160 weak
+_ZN7ObjCorkD0Ev kind:function(arm,size=0x80) addr:0x021741d8 weak
+_ZN7ObjCork7ReleaseEv kind:function(arm,size=0x24) addr:0x02174258
+_ZN7ObjCork10DrawObjectEv kind:function(arm,size=0x70) addr:0x0217427c
+_ZN7ObjCork18AdvanceNormalStateEv kind:function(arm,size=0x28) addr:0x021742ec
+_ZN7ObjCork15TryInitOnCreateEv kind:function(arm,size=0x108) addr:0x02174314
+_ZN7ObjCork19func_ov059_0217441cEi kind:function(arm,size=0xf8) addr:0x0217441c
+_ZN7ObjCork19func_ov059_02174514Ei kind:function(arm,size=0x1c) addr:0x02174514
+_ZN7ObjCork18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02174530
+_ZN7ObjCork14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02174564
+_ZN7ObjCork26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02174638
 _Z19func_ov059_02174670v kind:function(arm,size=0x24) addr:0x02174670
 _Z19func_ov059_02174694v kind:function(arm,size=0x44) addr:0x02174694
 @4419 kind:data(any) addr:0x021746e0 local
@@ -70,5 +70,5 @@ data_ov059_02174868 kind:data(any) addr:0x02174868 ambiguous
 @4424 kind:data(any) addr:0x02174988 local
 data_ov059_02174990 kind:data(any) addr:0x02174990 ambiguous
 _ZTV18UnkStruct_0217472c kind:data(word[69]) addr:0x02174724
-_ZTV18UnkStruct_0217487c kind:data(word[69]) addr:0x02174874
-_ZTV18UnkStruct_021749a4 kind:data(word[69]) addr:0x0217499c
+_ZTV10ObjBellows kind:data(word[69]) addr:0x02174874
+_ZTV7ObjCork kind:data(word[69]) addr:0x0217499c

@@ -17,7 +17,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0201325c *func_ov121_0218d274(void) {
-    return new UnkStruct_0218dfbc;
+    return new IronBall;
 }
 
 BOOL func_ov121_0218d250(void) {
@@ -25,14 +25,14 @@ BOOL func_ov121_0218d250(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0218dfbc::TryCreateModelsOrLocateTex() {
-    if (!mUnk_3f4.func_02019948(func_02009cb4(0x55d), 0, 0)) {
+s32 IronBall::TryCreateModelsOrLocateTex() {
+    if (!mIronBallNsbmd.func_02019948(func_02009cb4(0x55d), 0, 0)) {
         return 0;
     }
     return 1;
 }
 
-BOOL UnkStruct_0218dfbc::SetCurrentFunc(Unk0218dfbcFn newFunc) {
+BOOL IronBall::SetCurrentFunc(Unk0218dfbcFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -45,7 +45,7 @@ BOOL UnkStruct_0218dfbc::SetCurrentFunc(Unk0218dfbcFn newFunc) {
     return TRUE;
 }
 
-void UnkStruct_0218dfbc::AdvanceCurrentFunc() {
+void IronBall::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
@@ -53,7 +53,7 @@ Unk0204c9a4W data_ov121_0218dfa8 = {{func_ov121_0218d274, 0x67, 0xe0}, func_ov12
 const Unk0216c014 data_ov121_0218dedc = {0x6002001, 0x8000, 0x17000, {0xe000}};
 const s32 data_ov121_0218defc[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
-void UnkStruct_0218dfbc::func_ov121_0218d088() {
+void IronBall::func_ov121_0218d088() {
     s32 v1 = mUnk_1d0.func_ov000_020a805c();
     u8 v2 = mUnk_1d0.func_ov000_020a7fd4();
     mUnk_c4 = data_ov121_0218defc[v1];
@@ -67,7 +67,7 @@ void UnkStruct_0218dfbc::func_ov121_0218d088() {
     }
 }
 
-BOOL UnkStruct_0218dfbc::func_ov121_0218cd6c() {
+BOOL IronBall::func_ov121_0218cd6c() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -155,9 +155,9 @@ BOOL UnkStruct_0218dfbc::func_ov121_0218cd6c() {
 }
 
 BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_0218dfbc *v2;
+    IronBall *v2;
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    v2 = (UnkStruct_0218dfbc *) a->mUnk_04;
+    v2 = (IronBall *) a->mUnk_04;
     if (v1->mUnk_11c == 1) {
         if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
             return TRUE;
@@ -189,7 +189,7 @@ BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return TRUE;
 }
 
-s32 UnkStruct_0218dfbc::TryInitOnCreate() {
+s32 IronBall::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -250,37 +250,37 @@ s32 UnkStruct_0218dfbc::TryInitOnCreate() {
     } else {
         mUnk_4a4 = 1;
     }
-    SetCurrentFunc(&UnkStruct_0218dfbc::func_ov121_0218cd6c);
+    SetCurrentFunc(&IronBall::func_ov121_0218cd6c);
     mUnk_3b4 = 1;
     return TRUE;
 }
 
-BOOL UnkStruct_0218dfbc::AdvanceNormalState() {
+BOOL IronBall::AdvanceNormalState() {
     AdvanceCurrentFunc();
     func_ov000_0209adb0(0);
     return TRUE;
 }
 
-s32 UnkStruct_0218dfbc::DrawObject() {
+s32 IronBall::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     v1.y = v1.y + mDrawOffsetY;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    UnkStruct_02019948 *p = &mUnk_3f4;
+    mIronBallNsbmd.mUnk_60 = data_0208b6e8;
+    UnkStruct_02019948 *p = &mIronBallNsbmd;
     p->DrawWithScale(&mScale);
     return TRUE;
 }
 
-void UnkStruct_0218dfbc::NotifyEndRequested() {}
+void IronBall::NotifyEndRequested() {}
 
-s32 UnkStruct_0218dfbc::Release() {
+s32 IronBall::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_0218dfbc::ReactToHazard() {}
+s32 IronBall::ReactToHazard() {}
 
 const Unk0216c014 data_ov121_0218decc = {1, -0x8000, 0x7000, {0}};
 const s16 gVelocityXByIndexAndSide[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};

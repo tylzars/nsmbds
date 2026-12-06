@@ -26,7 +26,7 @@ BOOL func_ov121_0218dcbc(void) {
 }
 
 s32 UnkStruct_0218e0e4::TryCreateModelsOrLocateTex() {
-    if (!mUnk_3f4.func_02019948(func_02009cb4(0x4bd), 0, 0)) {
+    if (!mBigIronBallNsbmd.func_02019948(func_02009cb4(0x4bd), 0, 0)) {
         return 0;
     }
     return 1;
@@ -256,8 +256,8 @@ s32 UnkStruct_0218e0e4::DrawObject() {
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    UnkStruct_02019948 *p = &mUnk_3f4;
+    mBigIronBallNsbmd.mUnk_60 = data_0208b6e8;
+    UnkStruct_02019948 *p = &mBigIronBallNsbmd;
     p->DrawWithScale(&mScale);
     return TRUE;
 }

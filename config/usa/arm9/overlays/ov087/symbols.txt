@@ -1,12 +1,12 @@
-_ZN18UnkStruct_0217f62cD1Ev kind:function(arm,size=0x8c) addr:0x0217db60 weak
-_ZN18UnkStruct_0217f62cD0Ev kind:function(arm,size=0x94) addr:0x0217dbec weak
+_ZN7WMarutaD1Ev kind:function(arm,size=0x8c) addr:0x0217db60 weak
+_ZN7WMarutaD0Ev kind:function(arm,size=0x94) addr:0x0217dbec weak
 _Z19func_ov087_0217dc80v kind:function(arm,size=0x24) addr:0x0217dc80
-_ZN18UnkStruct_0217f62c18AdvanceNormalStateEv kind:function(arm,size=0x16c) addr:0x0217dca4
-_ZN18UnkStruct_0217f62c10DrawObjectEv kind:function(arm,size=0xf8) addr:0x0217de10
-_ZN18UnkStruct_0217f62c18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217df08
-_ZN18UnkStruct_0217f62c7ReleaseEv kind:function(arm,size=0x24) addr:0x0217df0c
-_ZN18UnkStruct_0217f62c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0217df30
-_ZN18UnkStruct_0217f62c15TryInitOnCreateEv kind:function(arm,size=0x80) addr:0x0217df68
+_ZN7WMaruta18AdvanceNormalStateEv kind:function(arm,size=0x16c) addr:0x0217dca4
+_ZN7WMaruta10DrawObjectEv kind:function(arm,size=0xf8) addr:0x0217de10
+_ZN7WMaruta18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217df08
+_ZN7WMaruta7ReleaseEv kind:function(arm,size=0x24) addr:0x0217df0c
+_ZN7WMaruta26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0217df30
+_ZN7WMaruta15TryInitOnCreateEv kind:function(arm,size=0x80) addr:0x0217df68
 _Z19func_ov087_0217dfe8v kind:function(arm,size=0x48) addr:0x0217dfe8
 _ZN18UnkStruct_0217f770D1Ev kind:function(arm,size=0x80) addr:0x0217e030 weak
 _ZN18UnkStruct_0217f770D0Ev kind:function(arm,size=0x88) addr:0x0217e0b0 weak
@@ -27,19 +27,19 @@ _Z19func_ov087_0217ea04v kind:function(arm,size=0x68) addr:0x0217ea04
 _Z19func_ov087_0217ea6cv kind:function(arm,size=0x68) addr:0x0217ea6c
 _Z19func_ov087_0217ead4v kind:function(arm,size=0x68) addr:0x0217ead4
 _Z19func_ov087_0217eb3cv kind:function(arm,size=0x68) addr:0x0217eb3c
-_ZN18UnkStruct_0217f8b019func_ov087_0217eba4Ei kind:function(arm,size=0xa4) addr:0x0217eba4
-_ZN18UnkStruct_0217f8b019func_ov087_0217ec48Ei kind:function(arm,size=0xfc) addr:0x0217ec48
-_ZN18UnkStruct_0217f8b019func_ov087_0217ed44Ei kind:function(arm,size=0xe8) addr:0x0217ed44
-_ZN18UnkStruct_0217f8b019func_ov087_0217ee2cEv kind:function(arm,size=0x4c) addr:0x0217ee2c
-_ZN18UnkStruct_0217f8b027AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217ee78
-_ZN18UnkStruct_0217f8b014SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0217eee0
-_ZN18UnkStruct_0217f8b018AdvanceNormalStateEv kind:function(arm,size=0x44) addr:0x0217efd4
-_ZN18UnkStruct_0217f8b010DrawObjectEv kind:function(arm,size=0x94) addr:0x0217f018
-_ZN18UnkStruct_0217f8b015TryInitOnCreateEv kind:function(arm,size=0xe0) addr:0x0217f0ac
-_ZN18UnkStruct_0217f8b026TryCreateModelsOrLocateTexEv kind:function(arm,size=0x94) addr:0x0217f18c
-_ZN18UnkStruct_0217f8b0D0Ev kind:function(arm,size=0x80) addr:0x0217f220
-_ZN18UnkStruct_0217f8b0D1Ev kind:function(arm,size=0x78) addr:0x0217f2a0
-_ZN18UnkStruct_0217f8b0C1Ev kind:function(arm,size=0x70) addr:0x0217f318
+_ZN12WaterlandUzu19func_ov087_0217eba4Ei kind:function(arm,size=0xa4) addr:0x0217eba4
+_ZN12WaterlandUzu19func_ov087_0217ec48Ei kind:function(arm,size=0xfc) addr:0x0217ec48
+_ZN12WaterlandUzu19func_ov087_0217ed44Ei kind:function(arm,size=0xe8) addr:0x0217ed44
+_ZN12WaterlandUzu19func_ov087_0217ee2cEv kind:function(arm,size=0x4c) addr:0x0217ee2c
+_ZN12WaterlandUzu27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217ee78
+_ZN12WaterlandUzu14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0217eee0
+_ZN12WaterlandUzu18AdvanceNormalStateEv kind:function(arm,size=0x44) addr:0x0217efd4
+_ZN12WaterlandUzu10DrawObjectEv kind:function(arm,size=0x94) addr:0x0217f018
+_ZN12WaterlandUzu15TryInitOnCreateEv kind:function(arm,size=0xe0) addr:0x0217f0ac
+_ZN12WaterlandUzu26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x94) addr:0x0217f18c
+_ZN12WaterlandUzuD0Ev kind:function(arm,size=0x80) addr:0x0217f220
+_ZN12WaterlandUzuD1Ev kind:function(arm,size=0x78) addr:0x0217f2a0
+_ZN12WaterlandUzuC1Ev kind:function(arm,size=0x70) addr:0x0217f318
 _Z19func_ov087_0217f388P18UnkStruct_020a4820S0_ kind:function(arm,size=0xf8) addr:0x0217f388
 _Z19func_ov087_0217f480v kind:function(arm,size=0x40) addr:0x0217f480
 _Z19func_ov087_0217f4c0v kind:function(arm,size=0x2c) addr:0x0217f4c0
@@ -64,6 +64,6 @@ data_ov087_0217f75c kind:data(any) addr:0x0217f75c ambiguous
 @6201 kind:data(any) addr:0x0217f88c local
 @6267 kind:data(any) addr:0x0217f894 local
 data_ov087_0217f89c kind:data(any) addr:0x0217f89c ambiguous
-_ZTV18UnkStruct_0217f62c kind:data(word[69]) addr:0x0217f624
+_ZTV7WMaruta kind:data(word[69]) addr:0x0217f624
 _ZTV18UnkStruct_0217f770 kind:data(word[69]) addr:0x0217f768
-_ZTV18UnkStruct_0217f8b0 kind:data(word[69]) addr:0x0217f8a8
+_ZTV12WaterlandUzu kind:data(word[69]) addr:0x0217f8a8

@@ -27,14 +27,16 @@ BOOL func_ov119_0218df34(void) {
 s32 UnkStruct_0218e194::TryCreateModelsOrLocateTex() {
     s32 i;
     void *v1 = func_02009cb4(0x5e3);
-    if (mUnk_440.func_02019530((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0, 0) == 0) {
+    if (mTHeadNsbmdAndTHanachanHeadNsbca.func_02019530((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0, 0) ==
+        0) {
         return FALSE;
     }
-    mUnk_440.func_02019440(0, 0, 0x800, 0);
-    if (mUnk_728.func_02018cf4(&mUnk_440.mUnk_04, func_02009cb4(0x5e0), 0, mUnk_440.mUnk_5c) == 0) {
+    mTHeadNsbmdAndTHanachanHeadNsbca.func_02019440(0, 0, 0x800, 0);
+    if (mTHanachanNsbtp.func_02018cf4(&mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_04, func_02009cb4(0x5e0), 0,
+                                      mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
-    mUnk_728.func_02018c74(0, 0x40000000, 0x800, 0);
+    mTHanachanNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
     mWaitTimer = 0;
     for (i = 0; i < 4; i++) {
         if (mUnk_4e8[i].func_02019948(func_02009cb4(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {

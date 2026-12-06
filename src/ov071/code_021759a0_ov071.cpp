@@ -433,7 +433,7 @@ void UnkStruct_02179398::func_ov071_02176758(s32 a) {
                 func_02012314(0xa6, &mUnk_5c);
                 if (mUnk_3f4.mUnk_a4 != 1) {
                     mUnk_3f4.func_02019440(1, 0, 0x800, 0);
-                    mUnk_4bc.func_02018c74(0, 0, 0x800, 0);
+                    mBalloonTeresaNsbtp.func_02018c74(0, 0, 0x800, 0);
                 }
                 func_ov071_02176dd0();
                 func_ov071_02176e24();
@@ -441,13 +441,13 @@ void UnkStruct_02179398::func_ov071_02176758(s32 a) {
                 func_ov071_02176d6c();
                 if (mUnk_3f4.mUnk_a4 != 2) {
                     mUnk_3f4.func_02019440(2, 0, 0x800, 0);
-                    mUnk_4bc.func_02018c74(1, 0, 0x800, 0);
+                    mBalloonTeresaNsbtp.func_02018c74(1, 0, 0x800, 0);
                 }
                 func_ov071_02176ee4();
             } else {
                 if (mUnk_3f4.mUnk_a4 != 0) {
                     mUnk_3f4.func_02019440(0, 0, 0x800, 0);
-                    mUnk_4bc.func_02018c74(0, 0, 0x800, 0);
+                    mBalloonTeresaNsbtp.func_02018c74(0, 0, 0x800, 0);
                 }
                 if (mUnk_5ab != 2) {
                     if (mUnk_550 == 0xc00) {
@@ -555,7 +555,7 @@ BOOL UnkStruct_02179398::func_ov071_021763ac() {
             mUnk_5a2 = 0;
         } else {
             mUnk_3f4.func_02019440(0, 0, 0x800, 0);
-            mUnk_4bc.func_02018c74(0, 0, 0x800, 0);
+            mBalloonTeresaNsbtp.func_02018c74(0, 0, 0x800, 0);
         }
     } else if (v1 != -1) {
         if (mUnk_560 == 1) {
@@ -582,7 +582,7 @@ BOOL UnkStruct_02179398::func_ov071_021763ac() {
             }
         }
         if (mUnk_564 != 0) {
-            mUnk_4bc.func_02018c54();
+            mBalloonTeresaNsbtp.func_02018c54();
             mUnk_3f4.mUnk_90.func_0201feb8();
         } else {
             func_ov071_021771c4();
@@ -652,7 +652,7 @@ s32 UnkStruct_02179398::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *v3 = func_02009cb4(0x4b5);
-    if (mUnk_4bc.func_02018cf4(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c)) {
+    if (mBalloonTeresaNsbtp.func_02018cf4(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c)) {
         return 1;
     }
     return 0;

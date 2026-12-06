@@ -10,7 +10,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0201325c *func_ov059_02174694(void) {
-    return new UnkStruct_021749a4;
+    return new ObjCork;
 }
 
 BOOL func_ov059_02174670(void) {
@@ -18,11 +18,11 @@ BOOL func_ov059_02174670(void) {
     return TRUE;
 }
 
-s32 UnkStruct_021749a4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(0x5a4), 0, 0) != 0;
+s32 ObjCork::TryCreateModelsOrLocateTex() {
+    return mObjCorkNsbmd.func_02019948(func_02009cb4(0x5a4), 0, 0) != 0;
 }
 
-BOOL UnkStruct_021749a4::SetCurrentFunc(Unk021749a4Fn newFunc, s32 b) {
+BOOL ObjCork::SetCurrentFunc(Unk021749a4Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -35,11 +35,11 @@ BOOL UnkStruct_021749a4::SetCurrentFunc(Unk021749a4Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_021749a4::AdvanceCurrentFunc(s32 a) {
+void ObjCork::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_021749a4::func_ov059_02174514(s32 a) {
+BOOL ObjCork::func_ov059_02174514(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -47,7 +47,7 @@ BOOL UnkStruct_021749a4::func_ov059_02174514(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_021749a4::func_ov059_0217441c(s32 a) {
+BOOL ObjCork::func_ov059_0217441c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -72,7 +72,7 @@ BOOL UnkStruct_021749a4::func_ov059_0217441c(s32 a) {
     return TRUE;
 }
 
-s32 UnkStruct_021749a4::TryInitOnCreate() {
+s32 ObjCork::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -91,25 +91,25 @@ s32 UnkStruct_021749a4::TryInitOnCreate() {
     mUnk_484.func_ov000_020ab3b4();
     mUnk_4f8 = 0;
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_021749a4::func_ov059_02174514, 0);
+    SetCurrentFunc(&ObjCork::func_ov059_02174514, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_021749a4::AdvanceNormalState() {
+BOOL ObjCork::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_484.func_ov000_020ab2cc();
     return TRUE;
 }
 
-s32 UnkStruct_021749a4::DrawObject() {
+s32 ObjCork::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mObjCorkNsbmd.mUnk_60 = data_0208b6e8;
+    mObjCorkNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
 
-s32 UnkStruct_021749a4::Release() {
+s32 ObjCork::Release() {
     mUnk_484.func_ov000_020ab350();
     return TRUE;
 }

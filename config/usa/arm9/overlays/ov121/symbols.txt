@@ -1,17 +1,17 @@
-_ZN18UnkStruct_0218dfbcD1Ev kind:function(arm,size=0x68) addr:0x0218c7c0 weak
-_ZN18UnkStruct_0218dfbcD0Ev kind:function(arm,size=0x70) addr:0x0218c828 weak
-_ZN18UnkStruct_0218dfbc13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0218c898
-_ZN18UnkStruct_0218dfbc7ReleaseEv kind:function(arm,size=0x8) addr:0x0218c89c
-_ZN18UnkStruct_0218dfbc18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218c8a4
-_ZN18UnkStruct_0218dfbc10DrawObjectEv kind:function(arm,size=0xf8) addr:0x0218c8a8
-_ZN18UnkStruct_0218dfbc18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x0218c9a0
-_ZN18UnkStruct_0218dfbc15TryInitOnCreateEv kind:function(arm,size=0x274) addr:0x0218c9c0
+_ZN8IronBallD1Ev kind:function(arm,size=0x68) addr:0x0218c7c0 weak
+_ZN8IronBallD0Ev kind:function(arm,size=0x70) addr:0x0218c828 weak
+_ZN8IronBall13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0218c898
+_ZN8IronBall7ReleaseEv kind:function(arm,size=0x8) addr:0x0218c89c
+_ZN8IronBall18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218c8a4
+_ZN8IronBall10DrawObjectEv kind:function(arm,size=0xf8) addr:0x0218c8a8
+_ZN8IronBall18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x0218c9a0
+_ZN8IronBall15TryInitOnCreateEv kind:function(arm,size=0x274) addr:0x0218c9c0
 _Z19func_ov121_0218cc34P18UnkStruct_020a4820S0_ kind:function(arm,size=0x138) addr:0x0218cc34
-_ZN18UnkStruct_0218dfbc19func_ov121_0218cd6cEv kind:function(arm,size=0x31c) addr:0x0218cd6c
-_ZN18UnkStruct_0218dfbc19func_ov121_0218d088Ev kind:function(arm,size=0x84) addr:0x0218d088
-_ZN18UnkStruct_0218dfbc18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0218d10c
-_ZN18UnkStruct_0218dfbc14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x0218d148
-_ZN18UnkStruct_0218dfbc26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0218d218
+_ZN8IronBall19func_ov121_0218cd6cEv kind:function(arm,size=0x31c) addr:0x0218cd6c
+_ZN8IronBall19func_ov121_0218d088Ev kind:function(arm,size=0x84) addr:0x0218d088
+_ZN8IronBall18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0218d10c
+_ZN8IronBall14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x0218d148
+_ZN8IronBall26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0218d218
 _Z19func_ov121_0218d250v kind:function(arm,size=0x24) addr:0x0218d250
 _Z19func_ov121_0218d274v kind:function(arm,size=0x38) addr:0x0218d274
 _ZN18UnkStruct_0218e0e4D1Ev kind:function(arm,size=0x68) addr:0x0218d2ac weak
@@ -54,6 +54,6 @@ data_ov121_0218dfa8 kind:data(any) addr:0x0218dfa8 ambiguous
 @4415 kind:data(any) addr:0x0218e0c8 local
 data_ov121_0218e0d0 kind:data(any) addr:0x0218e0d0 ambiguous
 data_ov121_0218e1f0 kind:data(any) addr:0x0218e1f0 ambiguous
-_ZTV18UnkStruct_0218dfbc kind:data(word[69]) addr:0x0218dfb4
+_ZTV8IronBall kind:data(word[69]) addr:0x0218dfb4
 _ZTV18UnkStruct_0218e0e4 kind:data(word[69]) addr:0x0218e0dc
 _ZTV18UnkStruct_0218e204 kind:data(word[69]) addr:0x0218e1fc

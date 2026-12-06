@@ -17,13 +17,13 @@ struct Unk0217fd20B {
 };
 
 class UnkStruct_0217fa64;
-class UnkStruct_0217fbb4;
-class UnkStruct_0217fd20;
+class Seesaw;
+class WCannon;
 
 typedef BOOL (UnkStruct_0217fa64::*Unk0217fa64Fn)(s32);
-typedef BOOL (UnkStruct_0217fbb4::*Unk0217fbb4FnA)(s32);
-typedef void (UnkStruct_0217fbb4::*Unk0217fbb4FnB)();
-typedef BOOL (UnkStruct_0217fd20::*Unk0217fd20Fn)();
+typedef BOOL (Seesaw::*Unk0217fbb4FnA)(s32);
+typedef void (Seesaw::*Unk0217fbb4FnB)();
+typedef BOOL (WCannon::*Unk0217fd20Fn)();
 
 class UnkStruct_0217fa64 : public UnkStruct_021257d0 {
 public:
@@ -47,10 +47,10 @@ public:
     /* 4bd */ u8 pad_4bd[3];
 };
 
-class UnkStruct_0217fbb4 : public UnkStruct_020986e0 {
+class Seesaw : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217fbb4() {}
-    virtual ~UnkStruct_0217fbb4() {}
+    Seesaw() {}
+    virtual ~Seesaw() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -64,7 +64,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217fbb4FnA a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mSeesawNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ Unk0217fbb4FnA mCurrentFunc;
     /* 4fc */ Unk0217fbb4FnB mUnk_4fc;
@@ -75,10 +75,10 @@ public:
     /* 50b */ u8 pad_50b;
 };
 
-class UnkStruct_0217fd20 : public UnkStruct_020986e0 {
+class WCannon : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217fd20() {}
-    virtual ~UnkStruct_0217fd20() {}
+    WCannon() {}
+    virtual ~WCannon() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -96,11 +96,11 @@ public:
     BOOL func_ov089_0217f5a4();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217fd20Fn *a);
-    void func_ov089_0217f0f4(UnkStruct_0217fd20 *b);
+    void func_ov089_0217f0f4(WCannon *b);
 
-    /* 3f4 */ UnkStruct_02018c3c mUnk_3f4;
+    /* 3f4 */ UnkStruct_02018c3c mWCannonNsbtp;
     /* 420 */ Unk020abcfc mUnk_420;
-    /* 48c */ UnkStruct_020194e0 mUnk_48c;
+    /* 48c */ UnkStruct_020194e0 mWCannonNsbmdAndNsbca;
     /* 534 */ UnkStruct_02039208 mUnk_534;
     /* 544 */ UnkStruct_02039208 mUnk_544;
     /* 554 */ UnkStruct_02039208 mUnk_554;
@@ -134,7 +134,7 @@ extern Unk020ab18cA data_ov089_0217fcfc;
 extern const s16 data_ov089_0217f938[2];
 extern const Unk020a47a0 data_ov089_0217f93c;
 extern Unk0217fd20Fn data_ov089_0217fe40;
-extern Unk0217fd20Fn gDefaultFuncEntryOv089;
+extern Unk0217fd20Fn gWCannonDefaultFuncEntry;
 extern Unk0217fd20Fn data_ov089_0217fe50;
 extern Unk0217fd20Fn data_ov089_0217fe58;
 extern Unk0217fd20Fn data_ov089_0217fe60;
@@ -142,4 +142,4 @@ extern Unk0217fd20Fn data_ov089_0217fe68;
 
 void func_ov089_0217f030(NNSG3dRS *a);
 
-void func_ov089_0217f738(UnkStruct_0217fd20 *a, UnkStruct_021284e8 *b);
+void func_ov089_0217f738(WCannon *a, UnkStruct_021284e8 *b);

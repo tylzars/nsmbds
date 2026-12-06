@@ -4,12 +4,12 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_0218dfbc;
-typedef BOOL (UnkStruct_0218dfbc::*Unk0218dfbcFn)();
+class IronBall;
+typedef BOOL (IronBall::*Unk0218dfbcFn)();
 
-class UnkStruct_0218dfbc : public UnkStruct_020986e0 {
+class IronBall : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218dfbc() {}
+    virtual ~IronBall() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -22,7 +22,7 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0218dfbcFn a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mIronBallNsbmd;
     /* 484 */ Unk0218dfbcFn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;
@@ -56,7 +56,7 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0218e0e4Fn a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mBigIronBallNsbmd;
     /* 484 */ Unk0218e0e4Fn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;

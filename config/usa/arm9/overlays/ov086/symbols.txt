@@ -14,16 +14,16 @@ _ZN18UnkStruct_0217eb7419func_ov086_0217e214Ei kind:function(arm,size=0x74) addr
 _ZN18UnkStruct_0217eb7426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x5c) addr:0x0217e288
 _Z19func_ov086_0217e2e4v kind:function(arm,size=0x40) addr:0x0217e2e4
 _Z19func_ov086_0217e324v kind:function(arm,size=0xa0) addr:0x0217e324
-_ZN18UnkStruct_0217ec9c19func_ov086_0217e3c4Ei kind:function(arm,size=0x1c) addr:0x0217e3c4
-_ZN18UnkStruct_0217ec9c27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217e3e0
-_ZN18UnkStruct_0217ec9c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0217e448
-_ZN18UnkStruct_0217ec9c18AdvanceNormalStateEv kind:function(arm,size=0x88) addr:0x0217e53c
-_ZN18UnkStruct_0217ec9c10DrawObjectEv kind:function(arm,size=0x94) addr:0x0217e5c4
-_ZN18UnkStruct_0217ec9c15TryInitOnCreateEv kind:function(arm,size=0xdc) addr:0x0217e658
-_ZN18UnkStruct_0217ec9c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x98) addr:0x0217e734
-_ZN18UnkStruct_0217ec9cD0Ev kind:function(arm,size=0x80) addr:0x0217e7cc
-_ZN18UnkStruct_0217ec9cD1Ev kind:function(arm,size=0x78) addr:0x0217e84c
-_ZN18UnkStruct_0217ec9cC1Ev kind:function(arm,size=0x38) addr:0x0217e8c4
+_ZN11SandTornado19func_ov086_0217e3c4Ei kind:function(arm,size=0x1c) addr:0x0217e3c4
+_ZN11SandTornado27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0217e3e0
+_ZN11SandTornado14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x0217e448
+_ZN11SandTornado18AdvanceNormalStateEv kind:function(arm,size=0x88) addr:0x0217e53c
+_ZN11SandTornado10DrawObjectEv kind:function(arm,size=0x94) addr:0x0217e5c4
+_ZN11SandTornado15TryInitOnCreateEv kind:function(arm,size=0xdc) addr:0x0217e658
+_ZN11SandTornado26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x98) addr:0x0217e734
+_ZN11SandTornadoD0Ev kind:function(arm,size=0x80) addr:0x0217e7cc
+_ZN11SandTornadoD1Ev kind:function(arm,size=0x78) addr:0x0217e84c
+_ZN11SandTornadoC1Ev kind:function(arm,size=0x38) addr:0x0217e8c4
 _Z19func_ov086_0217e8fcP18UnkStruct_020a4820S0_ kind:function(arm,size=0x1a8) addr:0x0217e8fc
 _Z19func_ov086_0217eaa4v kind:function(arm,size=0x44) addr:0x0217eaa4
 _Z19func_ov086_0217eae8v kind:function(arm,size=0x2c) addr:0x0217eae8
@@ -41,4 +41,4 @@ _ZGVv2$6158 kind:bss addr:0x0217edc0 local
 @6161 kind:bss addr:0x0217edc4 local
 v2$6158 kind:bss addr:0x0217edd0 local
 _ZTV18UnkStruct_0217eb74 kind:data(word[69]) addr:0x0217eb6c
-_ZTV18UnkStruct_0217ec9c kind:data(word[69]) addr:0x0217ec94
+_ZTV11SandTornado kind:data(word[69]) addr:0x0217ec94

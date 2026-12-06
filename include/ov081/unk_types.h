@@ -7,10 +7,10 @@
 #include "main/code_0200a234.h"
 
 class UnkStruct_0217b728;
-class UnkStruct_0217b8a4;
+class Pakkun;
 
 typedef BOOL (UnkStruct_0217b728::*Unk0217b728Fn)(s32);
-typedef BOOL (UnkStruct_0217b8a4::*Unk0217b8a4Fn)(s32);
+typedef BOOL (Pakkun::*Unk0217b8a4Fn)(s32);
 
 class UnkStruct_0217b728 : public UnkStruct_020986e0 {
 public:
@@ -50,9 +50,9 @@ public:
     /* 5fe */ u8 pad_5fe[2];
 };
 
-class UnkStruct_0217b8a4 : public UnkStruct_020986e0 {
+class Pakkun : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0217b8a4() {}
+    virtual ~Pakkun() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -76,7 +76,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217b8a4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mPakkunNsbmdAndNsbca;
     /* 49c */ Unk0217b8a4Fn mCurrentFunc;
     /* 4a4 */ UnkStruct_020a4820 mUnk_4a4;
     /* 554 */ Unk020a47a0 mUnk_554;

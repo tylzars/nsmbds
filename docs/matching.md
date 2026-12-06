@@ -391,7 +391,7 @@
   `MUL_FIXED12_ROUNDED(constant, value)` (SegmentChain::UpdateSegmentsAndOffsets).
 - `mul` of a table halfword where a twin product is `smulbb`, the product in the register of the index before it -> the
   value in a local, multiplied in its own statement: `s32 v; v = t[i]; v = v * 0x60U;`
-  (UnkStruct_021821b4::func_ov088_0217eee8).
+  (AJiku::func_ov088_0217eee8).
 - Two table halfwords used in several products, the second one's register taken by the first product -> `s16` locals for
   both (func_ov130_02125c28).
 - The masked result of a call stays in r0 and its product with a kept value is made in r1 (`mul r1, r0, r8`) -> a local
@@ -866,7 +866,7 @@
 - A scroll register written from a position -> x and y as whole numbers into locals first, combined in each register
   write, `(x & 0x1ff) | (y << 16 & 0x1ff0000)`; the repeated expression is shared (UnkStruct_0215ae64::func_v0).
 - Two bytes stored through the address of a byte array member -> a small clearing inline with a stepped pointer
-  (UnkStruct_0218258c::func_v0).
+  (WNegi::func_v0).
 - `cmp` with the local on the left and the freshly loaded global on the right can come from a helper inline that returns
   the global: `while (f == helper())`.
 
@@ -953,7 +953,7 @@
   func_ov023_0213d53c).
 - The vtable of a vector or local object stored again right after a call (that takes its address), not at the end of the
   block -> the object and that call in an inner scope of their own, `{ C v(x, y); f(&v); }`
-  (UnkStruct_02100d04::AdvanceCardDragsAndFinishes, UnkStruct_0218258c::func_v0).
+  (UnkStruct_02100d04::AdvanceCardDragsAndFinishes, WNegi::func_v0).
 - A 16-byte frame slot above the other temporaries that nothing writes, a member set from one value three times -> the
   member is assigned a constructed vector (`m = T(k, k, k)`; UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).

@@ -24,7 +24,7 @@ static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0201325c *func_ov086_0217eae8(void) {
-    return new UnkStruct_0217ec9c;
+    return new SandTornado;
 }
 
 BOOL func_ov086_0217eaa4(void) {
@@ -86,21 +86,22 @@ void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     }
 }
 
-UnkStruct_0217ec9c::UnkStruct_0217ec9c() {}
+SandTornado::SandTornado() {}
 
-UnkStruct_0217ec9c::~UnkStruct_0217ec9c() {}
+SandTornado::~SandTornado() {}
 
-s32 UnkStruct_0217ec9c::TryCreateModelsOrLocateTex() {
+s32 SandTornado::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5ce);
     void *v2 = func_02009cb4(0x5cd);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mSandTornadoNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x5cf);
-    return mUnk_49c.func_02018cf4(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c) != 0;
+    return mSandTornadoNsbta.func_02018cf4(&mSandTornadoNsbmdAndNsbca.mUnk_04, v3, 0,
+                                           mSandTornadoNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
-s32 UnkStruct_0217ec9c::TryInitOnCreate() {
+s32 SandTornado::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -110,29 +111,29 @@ s32 UnkStruct_0217ec9c::TryInitOnCreate() {
     mUnk_5c.z = 0x100000;
     mUnk_4d8 = 0;
     mUnk_4dc = 0;
-    NNS_G3dMdlSetMdlPolygonID(mUnk_3f4.mUnk_58, 0, 5);
-    NNS_G3dMdlSetMdlPolygonID(mUnk_3f4.mUnk_58, 1, 6);
-    mUnk_3f4.func_02019440(0, 0, 0x800, 0);
-    mUnk_49c.func_02018c74(0, 0, 0x800, 0);
+    NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 0, 5);
+    NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 1, 6);
+    mSandTornadoNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+    mSandTornadoNsbta.func_02018c74(0, 0, 0x800, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov086_0217eb40, 0);
     mUnk_120.func_ov000_020a46bc();
     return TRUE;
 }
 
-s32 UnkStruct_0217ec9c::DrawObject() {
+s32 SandTornado::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_02044888(&data_0208b6e8, mUnk_9c.mUnk_06);
     func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04 + 0x800);
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mSandTornadoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mSandTornadoNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }
 
-BOOL UnkStruct_0217ec9c::AdvanceNormalState() {
+BOOL SandTornado::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    mUnk_3f4.mUnk_90.func_0201feb8();
-    mUnk_49c.func_02018c54();
+    mSandTornadoNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    mSandTornadoNsbta.func_02018c54();
     func_ov000_0209adb0(0);
     UnkStruct_02039208 v1;
     s32 v3 = mUnk_5c.z;
@@ -145,7 +146,7 @@ BOOL UnkStruct_0217ec9c::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217ec9c::SetCurrentFunc(Unk0217ec9cFn newFunc, s32 b) {
+BOOL SandTornado::SetCurrentFunc(Unk0217ec9cFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -159,14 +160,14 @@ BOOL UnkStruct_0217ec9c::SetCurrentFunc(Unk0217ec9cFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0217ec9c::AdvanceCurrentFuncOrDefault(s32 a) {
+void SandTornado::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&UnkStruct_0217ec9c::func_ov086_0217e3c4, 0);
+        SetCurrentFunc(&SandTornado::func_ov086_0217e3c4, 0);
     }
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0217ec9c::func_ov086_0217e3c4(s32 a) {
+BOOL SandTornado::func_ov086_0217e3c4(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }

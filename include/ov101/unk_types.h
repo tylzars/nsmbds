@@ -12,11 +12,11 @@
 
 class UnkStruct_02185cd8;
 class UnkStruct_02186a00;
-class UnkStruct_02187180;
+class ITekkyu;
 
 typedef BOOL (UnkStruct_02185cd8::*Unk02185cd8Fn)(s32);
 typedef BOOL (UnkStruct_02186a00::*Unk02186a00Fn)(s32);
-typedef BOOL (UnkStruct_02187180::*Unk02187180Fn)(s32);
+typedef BOOL (ITekkyu::*Unk02187180Fn)(s32);
 
 struct Unk021872a8 {
     /* 00 */ s32 mUnk_00;
@@ -108,10 +108,11 @@ public:
     /* 5f2 */ u8 pad_5f2[2];
 };
 
-class UnkStruct_02187180 : public UnkStruct_020986e0 {
+// ITekkyu: tekkyu is Japanese for an iron ball.
+class ITekkyu : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02187180();
-    virtual ~UnkStruct_02187180();
+    ITekkyu();
+    virtual ~ITekkyu();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -121,7 +122,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02187180Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mITekkyuNsbmdAndNsbca;
     /* 49c */ Unk02187180Fn mCurrentFunc;
     /* 4a4 */ Unk02187180Fn mPrevFunc;
     /* 4ac */ UnkStruct_02003080 mUnk_4ac[2];

@@ -70,20 +70,20 @@ void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391
 }
 
 UnkStruct_0201325c *func_ov118_0218ecbc(void) {
-    return new UnkStruct_0218ff00;
+    return new WTurntable;
 }
 
-s32 UnkStruct_0218ff00::TryCreateModelsOrLocateTex() {
+s32 WTurntable::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x608);
-    return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
+    return mWTurntableNsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 
-s32 UnkStruct_0218ff00::Release() {
+s32 WTurntable::Release() {
     mUnk_484.func_0201c01c();
     return TRUE;
 }
 
-BOOL UnkStruct_0218ff00::AdvanceNormalState() {
+BOOL WTurntable::AdvanceNormalState() {
     AdvanceState();
     s32 v1 = mJointPos.x - mUnk_5c.x;
     s32 v2 = mJointPos.y - mUnk_5c.y;
@@ -98,11 +98,11 @@ BOOL UnkStruct_0218ff00::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_0218ff00::EnterState0() {
+void WTurntable::EnterState0() {
     mUnk_5da = 0;
 }
 
-void UnkStruct_0218ff00::AdvanceState0() {
+void WTurntable::AdvanceState0() {
     s32 v1;
     BOOL v2 = FALSE;
     UnkStruct_021284e8 *v3 = FindKind1Object(&v1);
@@ -148,7 +148,7 @@ static inline BOOL func_ov118_0218e288_inline(UnkStruct_021284e8 *a) {
     return TRUE;
 }
 
-void UnkStruct_0218ff00::EnterState1And3() {
+void WTurntable::EnterState1And3() {
     if (mUnk_5da >= 0) {
         mStep = 0;
     } else {
@@ -158,7 +158,7 @@ void UnkStruct_0218ff00::EnterState1And3() {
     mFlipTimer = 0x40;
 }
 
-void UnkStruct_0218ff00::AdvanceState1And3() {
+void WTurntable::AdvanceState1And3() {
     BOOL v1 = 0;
     u16 v2 = mStep;
     if (v2 == 0) {
@@ -249,11 +249,11 @@ void UnkStruct_0218ff00::AdvanceState1And3() {
     mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mUnk_9c.mUnk_06), &mTargetAngle, &mTargetPos);
 }
 
-void UnkStruct_0218ff00::EnterState2() {
+void WTurntable::EnterState2() {
     mStep = 0x5a;
 }
 
-void UnkStruct_0218ff00::AdvanceState2() {
+void WTurntable::AdvanceState2() {
     s32 v1;
     s32 v2;
     BOOL v3 = FALSE;
@@ -299,13 +299,13 @@ void UnkStruct_0218ff00::AdvanceState2() {
     }
 }
 
-void UnkStruct_0218ff00::SetState(s32 state) {
+void WTurntable::SetState(s32 state) {
     mState = state;
     mStateFunc = gStateAdvanceFuncs[state];
     mEnterPending = 1;
 }
 
-void UnkStruct_0218ff00::AdvanceState() {
+void WTurntable::AdvanceState() {
     if (mEnterPending != 0) {
         (this->*gStateEnterFuncs[mState])();
         mEnterPending = 0;
@@ -318,7 +318,7 @@ void UnkStruct_0218ff00::AdvanceState() {
     }
 }
 
-s32 UnkStruct_0218ff00::ComputeSineFactor(s32 amplitude, s32 angle) {
+s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
     s16 shiftedAngle = angle - 0x4000;
     if (shiftedAngle >= -0x4000 && shiftedAngle <= 0x4000) {
         return (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) shiftedAngle) >> 4) * 2 + 1]) >> 7) + 0x1000;
@@ -331,7 +331,7 @@ s32 UnkStruct_0218ff00::ComputeSineFactor(s32 amplitude, s32 angle) {
     return v2;
 }
 
-UnkStruct_021284e8 *UnkStruct_0218ff00::FindKind1Object(s32 *outValue) {
+UnkStruct_021284e8 *WTurntable::FindKind1Object(s32 *outValue) {
     Unk0201b0e8B *listEntry = mUnk_484.mUnk_10;
     while (listEntry != 0) {
         UnkStruct_021284e8 *object = (UnkStruct_021284e8 *) listEntry->mUnk_04;
@@ -360,12 +360,12 @@ BOOL func_ov118_0218e264(void) {
     return TRUE;
 }
 
-void UnkStruct_0218ff00::SetCallbackUser(void *a) {
-    mUnk_3f4.mUnk_04.mPtrUser = a;
+void WTurntable::SetCallbackUser(void *a) {
+    mWTurntableNsbmd.mUnk_04.mPtrUser = a;
 }
 
 void ApplyNodeAngles(NNSG3dRS *a) {
-    UnkStruct_0218ff00 *v1 = (UnkStruct_0218ff00 *) a->mRenderObj->mPtrUser;
+    WTurntable *v1 = (WTurntable *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
         func_020446b4(&data_0208b6e8, v1->mNode2Angle.mUnk_08);
@@ -382,30 +382,30 @@ void ApplyNodeAngles(NNSG3dRS *a) {
     }
 }
 
-void UnkStruct_0218ff00::SetNodeCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.func_02019838(a, 0, 6, 2);
+void WTurntable::SetNodeCallback(NNSG3dSbcCallBackFunc a) {
+    mWTurntableNsbmd.func_02019838(a, 0, 6, 2);
 }
 
-void UnkStruct_0218ff00::ComputeJointPos() {
+void WTurntable::ComputeJointPos() {
     MtxFx43 v1;
-    mUnk_3f4.func_0201972c(3, &v1);
+    mWTurntableNsbmd.func_0201972c(3, &v1);
     Vec3 v2 = gJointOffset;
     MTX_MultVec43(&v2, &v1, &mJointPos);
 }
 
-s32 UnkStruct_0218ff00::DrawObject() {
+s32 WTurntable::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mWTurntableNsbmd.mUnk_60 = data_0208b6e8;
+    mWTurntableNsbmd.DrawWithScale(&mScale);
     ComputeJointPos();
     return TRUE;
 }
 
-s32 UnkStruct_0218ff00::TryInitOnCreate() {
+s32 WTurntable::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -435,11 +435,11 @@ s32 UnkStruct_0218ff00::TryInitOnCreate() {
     return TRUE;
 }
 
-Unk0218ff00Fn gStateEnterFuncs[4] = {&UnkStruct_0218ff00::EnterState0, &UnkStruct_0218ff00::EnterState1And3,
-                                     &UnkStruct_0218ff00::EnterState2, &UnkStruct_0218ff00::EnterState1And3};
+Unk0218ff00Fn gStateEnterFuncs[4] = {&WTurntable::EnterState0, &WTurntable::EnterState1And3, &WTurntable::EnterState2,
+                                     &WTurntable::EnterState1And3};
 
-Unk0218ff00Fn gStateAdvanceFuncs[4] = {&UnkStruct_0218ff00::AdvanceState0, &UnkStruct_0218ff00::AdvanceState1And3,
-                                       &UnkStruct_0218ff00::AdvanceState2, &UnkStruct_0218ff00::AdvanceState1And3};
+Unk0218ff00Fn gStateAdvanceFuncs[4] = {&WTurntable::AdvanceState0, &WTurntable::AdvanceState1And3,
+                                       &WTurntable::AdvanceState2, &WTurntable::AdvanceState1And3};
 
 const s16 gAnglePerFrameBySide[2] = {0x200, -0x200};
 const Vec3 gJointOffset = {-0x10000, 0xa000, 0};

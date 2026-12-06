@@ -31,10 +31,10 @@ static inline BOOL func_ov082_02179f7c_inline2(s32 a) {
 }
 
 UnkStruct_0201325c *func_ov082_0217a53c(void) {
-    return new UnkStruct_0217b93c;
+    return new IYukidama;
 }
 
-BOOL UnkStruct_0217b93c::SetCurrentFunc(Unk0217b93cFn newFunc, s32 b) {
+BOOL IYukidama::SetCurrentFunc(Unk0217b93cFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -47,11 +47,11 @@ BOOL UnkStruct_0217b93c::SetCurrentFunc(Unk0217b93cFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0217b93c::AdvanceCurrentFunc(s32 a) {
+void IYukidama::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0217b93c::func_ov082_0217a0ac(s32 a) {
+BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mUnk_4d0 = 0;
@@ -158,16 +158,16 @@ BOOL func_ov082_02179f58(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0217b93c::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(0x55c), 0, 0) != 0;
+s32 IYukidama::TryCreateModelsOrLocateTex() {
+    return mIYukidamaNsbmd.func_02019948(func_02009cb4(0x55c), 0, 0) != 0;
 }
 
-s32 UnkStruct_0217b93c::TryInitOnCreate() {
+s32 IYukidama::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
+    func_0205a2d8(mIYukidamaNsbmd.mUnk_58, 1, 0x80);
+    func_0205a2d8(mIYukidamaNsbmd.mUnk_58, 1, 0x400);
     mUnk_36c.mUnk_04 = 0x40;
     mUnk_36c.mUnk_08 = 0x40;
     mUnk_384.mUnk_04 = 0;
@@ -201,11 +201,11 @@ s32 UnkStruct_0217b93c::TryInitOnCreate() {
     mUnk_dc.x = 0;
     mUnk_dc.y = -0x4000;
     mUnk_dc.z = 0;
-    SetCurrentFunc(&UnkStruct_0217b93c::func_ov082_0217a0ac, 0);
+    SetCurrentFunc(&IYukidama::func_ov082_0217a0ac, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_0217b93c::AdvanceNormalState() {
+BOOL IYukidama::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     func_ov000_0209adb0(0);
     return TRUE;
@@ -214,32 +214,32 @@ BOOL UnkStruct_0217b93c::AdvanceNormalState() {
 Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, func_ov082_02179f58};
 const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
-s32 UnkStruct_0217b93c::DrawObject() {
+s32 IYukidama::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     v1.y = v1.y + mUnk_8c.y;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mIYukidamaNsbmd.mUnk_60 = data_0208b6e8;
+    mIYukidamaNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
 
-void UnkStruct_0217b93c::NotifyEndRequested() {}
+void IYukidama::NotifyEndRequested() {}
 
-s32 UnkStruct_0217b93c::Release() {
+s32 IYukidama::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_0217b93c::ReactToHazard() {
+s32 IYukidama::ReactToHazard() {
     mUnk_2bd = mUnk_3e2;
     mUnk_cc.x = data_ov000_020c4ed4[mUnk_2bd];
     mUnk_cc.y = 0x3000;
     mUnk_cc.z = 0;
 }
 
-void UnkStruct_0217b93c::ReactToEnemyContact() {
+void IYukidama::ReactToEnemyContact() {
     UnkStruct_02039208 v1;
     v1 = func_02045bdc(&mUnk_5c, &mUnk_8c);
     if (mScale.x < 0xc00) {
@@ -251,7 +251,7 @@ void UnkStruct_0217b93c::ReactToEnemyContact() {
     func_02012398(0xb6, &v1);
 }
 
-BOOL UnkStruct_0217b93c::AdvanceDefeatedFlightState() {
+BOOL IYukidama::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_0209c85c();
     func_ov000_0209c820(-0x300);
@@ -259,14 +259,14 @@ BOOL UnkStruct_0217b93c::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b93c::AdvanceSoundStartedFlightState() {
+BOOL IYukidama::AdvanceSoundStartedFlightState() {
     func_ov000_020a0a70();
     func_ov000_020a08a4();
     func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 
-void UnkStruct_0217b93c::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void IYukidama::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     s16 v1 = mUnk_9c.mUnk_06;
     UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
     mUnk_9c.mUnk_06 = v1;

@@ -182,7 +182,7 @@ public:
     void func_ov097_02188460(void *a);
     BOOL func_ov097_02187ef4(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
     /* 484 */ UnkStruct_02187620 mUnk_484;
     /* 4a8 */ UnkStruct_02019c18 mUnk_4a8;
     /* 504 */ TileFollower mUnk_504;

@@ -14703,7 +14703,8 @@ BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_020986e0 *b) {
         return 0;
     }
     if (func_ov010_02105738_inline(b->mUnk_11c, 1) != 0) {
-        if (func_ov010_02105738_inline(((UnkStruct_021284e8 *) b)->mUnk_7a9, 0) == 0 && func_ov010_02105738_inline(((UnkStruct_021284e8 *) b)->mUnk_7a9, 1) == 0) {
+        if (func_ov010_02105738_inline(((UnkStruct_021284e8 *) b)->mUnk_7a9, 0) == 0 &&
+            func_ov010_02105738_inline(((UnkStruct_021284e8 *) b)->mUnk_7a9, 1) == 0) {
             return 0;
         }
         if (func_ov010_02105738_inline(mUnk_7a9, 0) == 0 && func_ov010_02105738_inline(mUnk_7a9, 1) == 0) {

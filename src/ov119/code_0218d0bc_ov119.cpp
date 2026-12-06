@@ -212,13 +212,13 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
     }
-    mUnk_440.mUnk_90.func_0201feb8();
+    mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_90.func_0201feb8();
     if (mWaitTimer != 0) {
         mWaitTimer--;
     } else {
-        mUnk_728.func_02018c54();
-        if (mUnk_728.mUnk_20.func_0201fe34()) {
-            mUnk_728.func_02018c3c(0);
+        mTHanachanNsbtp.func_02018c54();
+        if (mTHanachanNsbtp.mUnk_20.func_0201fe34()) {
+            mTHanachanNsbtp.func_02018c3c(0);
             mWaitTimer = 0x60;
         }
     }

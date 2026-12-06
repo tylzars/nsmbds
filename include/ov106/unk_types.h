@@ -18,14 +18,14 @@ public:
     /* 08 */ TexParams mUnk_08;
 };
 
-class UnkStruct_0218ad74;
+class SPulley;
 
-typedef BOOL (UnkStruct_0218ad74::*Unk0218ad74Fn)(s32);
-typedef void (UnkStruct_0218ad74::*Unk0218ad74FnA)();
+typedef BOOL (SPulley::*Unk0218ad74Fn)(s32);
+typedef void (SPulley::*Unk0218ad74FnA)();
 
-class UnkStruct_0218ad74 : public UnkStruct_021256bc {
+class SPulley : public UnkStruct_021256bc {
 public:
-    virtual ~UnkStruct_0218ad74() {}
+    virtual ~SPulley() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -50,7 +50,7 @@ public:
     BOOL func_ov106_0218a3c0(s32 a);
     BOOL func_ov106_0218a4e4(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mSPulleyNsbmd;
     /* 484 */ UnkStruct_ov106_021899e0 mUnk_484;
     /* 494 */ Unk0218ad74FnA mUnk_494;
     /* 49c */ Unk0218ad74Fn mCurrentFunc;

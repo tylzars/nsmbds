@@ -16,7 +16,7 @@
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_0201325c *func_ov089_0217e84c(void) {
-    return new UnkStruct_0217fbb4;
+    return new Seesaw;
 }
 
 BOOL func_ov089_0217e828(void) {
@@ -26,12 +26,12 @@ BOOL func_ov089_0217e828(void) {
 
 Unk0204c9a4W data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, func_ov089_0217e828};
 
-s32 UnkStruct_0217fbb4::TryCreateModelsOrLocateTex() {
+s32 Seesaw::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5d4);
-    return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
+    return mSeesawNsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 
-BOOL UnkStruct_0217fbb4::SetCurrentFunc(Unk0217fbb4FnA newFunc, s32 b) {
+BOOL Seesaw::SetCurrentFunc(Unk0217fbb4FnA newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -44,11 +44,11 @@ BOOL UnkStruct_0217fbb4::SetCurrentFunc(Unk0217fbb4FnA newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0217fbb4::AdvanceCurrentFunc(s32 a) {
+void Seesaw::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0217fbb4::func_ov089_0217e670() {
+BOOL Seesaw::func_ov089_0217e670() {
     s32 v2 = 0;
     s32 v3 = 0;
     Unk0201b0e8B *v1 = mUnk_484.mUnk_10;
@@ -71,23 +71,23 @@ BOOL UnkStruct_0217fbb4::func_ov089_0217e670() {
     return v2;
 }
 
-BOOL UnkStruct_0217fbb4::func_ov089_0217e5cc(s32 a) {
+BOOL Seesaw::func_ov089_0217e5cc(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_4fc = &UnkStruct_0217fbb4::func_ov089_0217e42c;
+        mUnk_4fc = &Seesaw::func_ov089_0217e42c;
         mUnk_484.func_0201c01c();
     } else if (mCurrentFuncStep != -1) {
         if ((data_0208af3c & mUnk_334) != 0) {
-            SetCurrentFunc(&UnkStruct_0217fbb4::func_ov089_0217e430, 0);
+            SetCurrentFunc(&Seesaw::func_ov089_0217e430, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217fbb4::func_ov089_0217e430(s32 a) {
+BOOL Seesaw::func_ov089_0217e430(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_4fc = &UnkStruct_0217fbb4::func_ov089_0217e3c0;
+        mUnk_4fc = &Seesaw::func_ov089_0217e3c0;
         mUnk_484.func_0201c080();
         mUnk_50a = 0;
         mUnk_509 = 0;
@@ -126,23 +126,23 @@ BOOL UnkStruct_0217fbb4::func_ov089_0217e430(s32 a) {
         mUnk_9c.mUnk_08 = v2;
         if (mUnk_504 != 0) {
             if ((data_0208af3c & mUnk_334) == 0) {
-                SetCurrentFunc(&UnkStruct_0217fbb4::func_ov089_0217e5cc, 0);
+                SetCurrentFunc(&Seesaw::func_ov089_0217e5cc, 0);
             }
         }
     }
     return TRUE;
 }
 
-void UnkStruct_0217fbb4::func_ov089_0217e42c() {}
+void Seesaw::func_ov089_0217e42c() {}
 
-void UnkStruct_0217fbb4::func_ov089_0217e3c0() {
+void Seesaw::func_ov089_0217e3c0() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mSeesawNsbmd.mUnk_60 = data_0208b6e8;
+    mSeesawNsbmd.DrawWithScale(&mScale);
 }
 
-s32 UnkStruct_0217fbb4::TryInitOnCreate() {
+s32 Seesaw::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -158,14 +158,14 @@ s32 UnkStruct_0217fbb4::TryInitOnCreate() {
     u32 v2 = v1 & 0x10000000;
     mUnk_504 = v2;
     if (v2 != 0) {
-        SetCurrentFunc(&UnkStruct_0217fbb4::func_ov089_0217e5cc, 0);
+        SetCurrentFunc(&Seesaw::func_ov089_0217e5cc, 0);
     } else {
-        SetCurrentFunc(&UnkStruct_0217fbb4::func_ov089_0217e430, 0);
+        SetCurrentFunc(&Seesaw::func_ov089_0217e430, 0);
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217fbb4::AdvanceNormalState() {
+BOOL Seesaw::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_484.mAngle = mUnk_9c.mUnk_08;
     mUnk_484.RefreshPointsFromOwner();
@@ -173,12 +173,12 @@ BOOL UnkStruct_0217fbb4::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_0217fbb4::DrawObject() {
+s32 Seesaw::DrawObject() {
     (this->*mUnk_4fc)();
     return TRUE;
 }
 
-s32 UnkStruct_0217fbb4::Release() {
+s32 Seesaw::Release() {
     mUnk_484.func_0201c01c();
     return TRUE;
 }

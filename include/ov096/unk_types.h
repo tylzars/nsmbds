@@ -10,10 +10,10 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_02188054;
+class Kuruma4;
 
-typedef void (UnkStruct_02188054::*Unk02188054Fn)();
-typedef BOOL (UnkStruct_02188054::*Unk02188054FnA)(s32);
+typedef void (Kuruma4::*Unk02188054Fn)();
+typedef BOOL (Kuruma4::*Unk02188054FnA)(s32);
 
 void func_ov054_02161f8c(void);
 
@@ -58,7 +58,8 @@ public:
     /* 8a */ u8 pad_8a[2];
 };
 
-class UnkStruct_02188054 : public UnkStruct_021256bc {
+// Kuruma4: kuruma is Japanese for a car or cart.
+class Kuruma4 : public UnkStruct_021256bc {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
@@ -86,8 +87,8 @@ public:
     void func_ov096_02186ab8();
     BOOL func_ov096_02186b50(UnkStruct_020391e8 *a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ ThreePartQuad mUnk_484;
+    /* 3f4 */ UnkStruct_02019948 mKuruma4Nsbmd;
+    /* 484 */ ThreePartQuad mKurumaLiftNsbtx;
     /* 4b8 */ UnkStruct_02185d68 mUnk_4b8[4];
     /* 6e8 */ Unk02188054Fn mUnk_6e8;
     /* 6f0 */ Unk02188054FnA mCurrentFunc;
@@ -100,13 +101,13 @@ public:
     /* 785 */ u8 mUnk_785;
 };
 
-class UnkStruct_0218821c;
+class Barrel;
 
-typedef BOOL (UnkStruct_0218821c::*Unk0218821cFn)(s32);
+typedef BOOL (Barrel::*Unk0218821cFn)(s32);
 
-class UnkStruct_0218821c : public UnkStruct_020986e0 {
+class Barrel : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218821c() {}
+    virtual ~Barrel() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -124,7 +125,7 @@ public:
     BOOL func_ov096_02187cb0();
     void SetCurrentFunc(Unk0218821cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02019948 mBarrelNsbmd;
     /* 484 */ Unk0218821cFn mCurrentFunc;
     /* 48c */ s16 mCurrentFuncStep;
     /* 48e */ u8 pad_48e[2];

@@ -74,10 +74,10 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-class UnkStruct_02173200;
-typedef void (UnkStruct_02173200::*Unk02173200Fn)(UnkStruct_02039208 *);
+class WanwanChain;
+typedef void (WanwanChain::*Unk02173200Fn)(UnkStruct_02039208 *);
 
-class UnkStruct_02173200 {
+class WanwanChain {
 public:
     void func_ov057_02173200();
     void func_ov057_02173248(UnkStruct_02039208 *a);
@@ -99,7 +99,7 @@ public:
     /* 008 */ UnkStruct_02039208 mUnk_08;
     /* 018 */ UnkStruct_021730d8 mUnk_18[7];
     /* 1a0 */ UnkStruct_020030d8 mUnk_1a0[32];
-    /* 320 */ UnkStruct_02019948 mUnk_320;
+    /* 320 */ UnkStruct_02019948 mWanwanChainNsbmd;
     /* 3b0 */ s32 mUnk_3b0;
     /* 3b4 */ UnkStruct_02039208 mUnk_3b4;
     /* 3c4 */ s32 mUnk_3c4;
@@ -112,14 +112,14 @@ public:
 extern const s32 data_ov057_021754cc;
 extern const s32 data_ov057_021754d0;
 
-class UnkStruct_02175764;
-typedef BOOL (UnkStruct_02175764::*Unk02175764Fn)(s32);
+class Wanwan;
+typedef BOOL (Wanwan::*Unk02175764Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02175764 : public UnkStruct_020986e0 {
+class Wanwan : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_02175764() {}
+    virtual ~Wanwan() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -144,9 +144,9 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02175764Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02173200 mUnk_3f4;
+    /* 3f4 */ WanwanChain mUnk_3f4;
     /* 7c4 */ Unk02175764Fn mCurrentFunc;
-    /* 7cc */ UnkStruct_020194e0 mUnk_7cc;
+    /* 7cc */ UnkStruct_020194e0 mWanwanNsbmdAndNsbca;
     /* 874 */ UnkStruct_02039208 mUnk_874;
     /* 884 */ UnkStruct_02039208 mUnk_884;
     /* 894 */ s32 mUnk_894;

@@ -15,7 +15,7 @@
 #include "code_02044cc8.h"
 
 UnkStruct_0201325c *func_ov078_0217aa0c() {
-    return new UnkStruct_021799c0;
+    return new Hojiro;
 }
 
 BOOL func_ov078_0217a9d8() {
@@ -24,7 +24,7 @@ BOOL func_ov078_0217a9d8() {
     return TRUE;
 }
 
-BOOL UnkStruct_021799c0::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
+BOOL Hojiro::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -37,20 +37,20 @@ BOOL UnkStruct_021799c0::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_021799c0::AdvanceCurrentFuncOrDefault() {
+void Hojiro::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&data_ov078_0217b5e0);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_021799c0::func_ov078_0217a8d4() {
+void Hojiro::func_ov078_0217a8d4() {
     if (mUnk_5a8 == 0) {
         mUnk_4bc.func_ov000_020a4658();
     }
 }
 
-void UnkStruct_021799c0::func_ov078_0217a888() {
+void Hojiro::func_ov078_0217a888() {
     mUnk_3ee = mUnk_2bd;
     UnkStruct_020986e0::ReactToPlayerAttack();
     mUnk_bc = -0x100;
@@ -59,7 +59,7 @@ void UnkStruct_021799c0::func_ov078_0217a888() {
     func_ov078_0217a8d4();
 }
 
-void UnkStruct_021799c0::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void Hojiro::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b;
     BOOL e1 = v1->mUnk_79c != 0 || v1->mUnk_7c1 != 0;
     if (e1) {
@@ -71,7 +71,7 @@ void UnkStruct_021799c0::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-void UnkStruct_021799c0::ReactToProjectile() {
+void Hojiro::ReactToProjectile() {
     mUnk_3ee = mUnk_2bd;
     UnkStruct_020986e0::ReactToProjectile();
     mUnk_bc = -0x100;
@@ -80,36 +80,36 @@ void UnkStruct_021799c0::ReactToProjectile() {
     func_ov078_0217a8d4();
 }
 
-void UnkStruct_021799c0::ReactToPlayerAttack() {
+void Hojiro::ReactToPlayerAttack() {
     func_ov078_0217a888();
 }
 
-void UnkStruct_021799c0::ReactToPowerThreeContact() {
+void Hojiro::ReactToPowerThreeContact() {
     func_020200d4(mUnk_11e, 10);
     func_ov078_0217a888();
 }
 
-void UnkStruct_021799c0::func_v47() {
+void Hojiro::func_v47() {
     func_ov078_0217a888();
 }
 
-void UnkStruct_021799c0::ReactToEnemyContact() {
+void Hojiro::ReactToEnemyContact() {
     func_ov078_0217a888();
 }
 
-void UnkStruct_021799c0::ReactToMovingPlayer() {
+void Hojiro::ReactToMovingPlayer() {
     func_ov078_0217a888();
 }
 
-void UnkStruct_021799c0::ReactToPlayerPlunge() {
+void Hojiro::ReactToPlayerPlunge() {
     func_ov078_0217a888();
 }
 
-void UnkStruct_021799c0::ReactToPlayerSlide() {
+void Hojiro::ReactToPlayerSlide() {
     func_ov078_0217a888();
 }
 
-void UnkStruct_021799c0::func_ov078_0217a6a0() {
+void Hojiro::func_ov078_0217a6a0() {
     u16 v1 = mUnk_9c.mUnk_08;
     if (v1 > 0x8000) {
         v1 = 0x10000 - v1;
@@ -126,7 +126,7 @@ void UnkStruct_021799c0::func_ov078_0217a6a0() {
     mUnk_4bc.mUnk_14.mUnk_0c = mUnk_588;
 }
 
-BOOL UnkStruct_021799c0::func_ov078_0217a58c() {
+BOOL Hojiro::func_ov078_0217a58c() {
     s32 v1 = data_ov078_0217b268[mUnk_5bd];
     if (mUnk_5bd != 0) {
         if (mUnk_590 - data_ov078_0217b268[3] < mUnk_5c.x) {
@@ -158,7 +158,7 @@ BOOL UnkStruct_021799c0::func_ov078_0217a58c() {
     return FALSE;
 }
 
-void UnkStruct_021799c0::func_ov078_0217a564(s32 a) {
+void Hojiro::func_ov078_0217a564(s32 a) {
     mUnk_59c -= a;
     if (mUnk_59c <= 0x1000) {
         mUnk_59c = 0x1000;
@@ -166,7 +166,7 @@ void UnkStruct_021799c0::func_ov078_0217a564(s32 a) {
     mUnk_3f4.mUnk_90.mUnk_08 = mUnk_59c;
 }
 
-BOOL UnkStruct_021799c0::func_ov078_0217a430() {
+BOOL Hojiro::func_ov078_0217a430() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -200,7 +200,7 @@ BOOL UnkStruct_021799c0::func_ov078_0217a430() {
     return TRUE;
 }
 
-BOOL UnkStruct_021799c0::func_ov078_02179f74() {
+BOOL Hojiro::func_ov078_02179f74() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -338,7 +338,7 @@ BOOL UnkStruct_021799c0::func_ov078_02179f74() {
     return TRUE;
 }
 
-BOOL UnkStruct_021799c0::AdvanceDefeatedFlightState() {
+BOOL Hojiro::AdvanceDefeatedFlightState() {
     func_020433f8(&mUnk_9c.mUnk_08, -0x8000, 0x400);
     if (mUnk_cc.y < 0) {
         func_020433f8(&mUnk_9c.mUnk_04, -0x1000, 0x2a);
@@ -350,13 +350,13 @@ BOOL UnkStruct_021799c0::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 UnkStruct_021799c0::TryCreateModelsOrLocateTex() {
+s32 Hojiro::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x524);
     void *v2 = func_02009cb4(0x523);
     return mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0;
 }
 
-void UnkStruct_021799c0::func_ov078_02179e34() {
+void Hojiro::func_ov078_02179e34() {
     UnkStruct_021284e8 *v1 = func_020205ec();
     UnkStruct_02039208 v4 = v1->mUnk_5c;
     UnkStruct_02039208 v5 = v1->mUnk_8c;
@@ -370,7 +370,7 @@ void UnkStruct_021799c0::func_ov078_02179e34() {
     }
 }
 
-s32 UnkStruct_021799c0::TryInitOnCreate() {
+s32 Hojiro::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -474,7 +474,7 @@ s32 UnkStruct_021799c0::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_021799c0::AdvanceNormalState() {
+BOOL Hojiro::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     func_ov000_0209adb0(0);
     if (mUnk_5a8 == 0) {
@@ -483,20 +483,20 @@ BOOL UnkStruct_021799c0::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_021799c0::DrawObject() {
+s32 Hojiro::DrawObject() {
     UnkStruct_020cee34::DrawObject();
     return TRUE;
 }
 
-void UnkStruct_021799c0::NotifyEndRequested() {}
+void Hojiro::NotifyEndRequested() {}
 
-s32 UnkStruct_021799c0::Release() {
+s32 Hojiro::Release() {
     func_ov078_0217a8d4();
     return TRUE;
 }
 
-Unk021799c0Fn data_ov078_0217b5e0 = &UnkStruct_021799c0::func_ov078_0217a430;
-Unk021799c0Fn data_ov078_0217b5e8 = &UnkStruct_021799c0::func_ov078_02179f74;
+Unk021799c0Fn data_ov078_0217b5e0 = &Hojiro::func_ov078_0217a430;
+Unk021799c0Fn data_ov078_0217b5e8 = &Hojiro::func_ov078_02179f74;
 
 Unk0204c9a4W data_ov078_0217b390 = {{func_ov078_0217aa0c, 0x4a, 0x56}, func_ov078_0217a9d8};
 const s16 data_ov078_0217b1fc[2] = {0x4000, -0x4000};

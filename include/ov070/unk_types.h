@@ -57,9 +57,9 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02177634Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
-    /* 52c */ UnkStruct_02018f28 mUnk_52c;
+    /* 3f4 */ UnkStruct_020194e0 mKeronpaNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02019948 mKeronpaBodyNsbmd;
+    /* 52c */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
     /* 544 */ u8 pad_544[8];
     /* 54c */ UnkStruct_020030d8 mUnk_54c[64];
     /* 84c */ Unk02177634Fn mCurrentFunc;
@@ -74,9 +74,9 @@ public:
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02177754 : public UnkStruct_020986e0 {
+class KeronpaBody : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_02177754() {}
+    virtual ~KeronpaBody() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -88,8 +88,8 @@ public:
     void func_ov070_02177314();
     void func_ov070_02177108(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_02018f28 mUnk_484;
+    /* 3f4 */ UnkStruct_02019948 mKeronpaBodyNsbmd;
+    /* 484 */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
     /* 49c */ u8 pad_49c[8];
     /* 4a4 */ s32 mUnk_4a4;
     /* 4a8 */ s16 mUnk_4a8;

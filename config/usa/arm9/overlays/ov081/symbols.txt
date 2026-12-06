@@ -24,30 +24,30 @@ _ZN18UnkStruct_0217b72826TryCreateModelsOrLocateTexEv kind:function(arm,size=0x9
 _Z19func_ov081_0217a6c0v kind:function(arm,size=0x44) addr:0x0217a6c0
 _Z19func_ov081_0217a704v kind:function(arm,size=0x60) addr:0x0217a704
 _Z19func_ov081_0217a764v kind:function(arm,size=0x60) addr:0x0217a764
-_ZN18UnkStruct_0217b8a4D1Ev kind:function(arm,size=0x84) addr:0x0217a7c4 weak
-_ZN18UnkStruct_0217b8a4D0Ev kind:function(arm,size=0x8c) addr:0x0217a848 weak
-_ZN18UnkStruct_0217b8a413ReactToHazardEv kind:function(arm,size=0x4) addr:0x0217a8d4
-_ZN18UnkStruct_0217b8a413IsOutsideViewEv kind:function(arm,size=0x7c) addr:0x0217a8d8
-_ZN18UnkStruct_0217b8a418ReactToPlayerSlideEv kind:function(arm,size=0x54) addr:0x0217a954
-_ZN18UnkStruct_0217b8a424ReactToPowerThreeContactEv kind:function(arm,size=0x80) addr:0x0217a9a8
-_ZN18UnkStruct_0217b8a48func_v47Ev kind:function(arm,size=0x1c) addr:0x0217aa28
-_ZN18UnkStruct_0217b8a419ReactToPlayerAttackEv kind:function(arm,size=0x90) addr:0x0217aa44
-_ZN18UnkStruct_0217b8a419ReactToEnemyContactEv kind:function(arm,size=0x2c) addr:0x0217aad4
-_ZN18UnkStruct_0217b8a48func_v48Ev kind:function(arm,size=0x54) addr:0x0217ab00
-_ZN18UnkStruct_0217b8a417ReactToProjectileEv kind:function(arm,size=0xd4) addr:0x0217ab54
-_ZN18UnkStruct_0217b8a47ReleaseEv kind:function(arm,size=0x24) addr:0x0217ac28
-_ZN18UnkStruct_0217b8a418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217ac4c
-_ZN18UnkStruct_0217b8a410DrawObjectEv kind:function(arm,size=0xe4) addr:0x0217ac50
-_ZN18UnkStruct_0217b8a419func_ov081_0217ad34Ev kind:function(arm,size=0x50) addr:0x0217ad34
-_ZN18UnkStruct_0217b8a419func_ov081_0217ad84Ev kind:function(arm,size=0x50) addr:0x0217ad84
-_ZN18UnkStruct_0217b8a418AdvanceNormalStateEv kind:function(arm,size=0x54) addr:0x0217add4
-_ZN18UnkStruct_0217b8a415TryInitOnCreateEv kind:function(arm,size=0x1a4) addr:0x0217ae28
-_ZN18UnkStruct_0217b8a419func_ov081_0217afccEi kind:function(arm,size=0x150) addr:0x0217afcc
-_ZN18UnkStruct_0217b8a419func_ov081_0217b11cEi kind:function(arm,size=0x130) addr:0x0217b11c
-_ZN18UnkStruct_0217b8a419func_ov081_0217b24cEi kind:function(arm,size=0x190) addr:0x0217b24c
-_ZN18UnkStruct_0217b8a418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217b3dc
-_ZN18UnkStruct_0217b8a414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217b418
-_ZN18UnkStruct_0217b8a426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x0217b4fc
+_ZN6PakkunD1Ev kind:function(arm,size=0x84) addr:0x0217a7c4 weak
+_ZN6PakkunD0Ev kind:function(arm,size=0x8c) addr:0x0217a848 weak
+_ZN6Pakkun13ReactToHazardEv kind:function(arm,size=0x4) addr:0x0217a8d4
+_ZN6Pakkun13IsOutsideViewEv kind:function(arm,size=0x7c) addr:0x0217a8d8
+_ZN6Pakkun18ReactToPlayerSlideEv kind:function(arm,size=0x54) addr:0x0217a954
+_ZN6Pakkun24ReactToPowerThreeContactEv kind:function(arm,size=0x80) addr:0x0217a9a8
+_ZN6Pakkun8func_v47Ev kind:function(arm,size=0x1c) addr:0x0217aa28
+_ZN6Pakkun19ReactToPlayerAttackEv kind:function(arm,size=0x90) addr:0x0217aa44
+_ZN6Pakkun19ReactToEnemyContactEv kind:function(arm,size=0x2c) addr:0x0217aad4
+_ZN6Pakkun8func_v48Ev kind:function(arm,size=0x54) addr:0x0217ab00
+_ZN6Pakkun17ReactToProjectileEv kind:function(arm,size=0xd4) addr:0x0217ab54
+_ZN6Pakkun7ReleaseEv kind:function(arm,size=0x24) addr:0x0217ac28
+_ZN6Pakkun18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217ac4c
+_ZN6Pakkun10DrawObjectEv kind:function(arm,size=0xe4) addr:0x0217ac50
+_ZN6Pakkun19func_ov081_0217ad34Ev kind:function(arm,size=0x50) addr:0x0217ad34
+_ZN6Pakkun19func_ov081_0217ad84Ev kind:function(arm,size=0x50) addr:0x0217ad84
+_ZN6Pakkun18AdvanceNormalStateEv kind:function(arm,size=0x54) addr:0x0217add4
+_ZN6Pakkun15TryInitOnCreateEv kind:function(arm,size=0x1a4) addr:0x0217ae28
+_ZN6Pakkun19func_ov081_0217afccEi kind:function(arm,size=0x150) addr:0x0217afcc
+_ZN6Pakkun19func_ov081_0217b11cEi kind:function(arm,size=0x130) addr:0x0217b11c
+_ZN6Pakkun19func_ov081_0217b24cEi kind:function(arm,size=0x190) addr:0x0217b24c
+_ZN6Pakkun18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217b3dc
+_ZN6Pakkun14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217b418
+_ZN6Pakkun26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x0217b4fc
 _Z19func_ov081_0217b554v kind:function(arm,size=0x34) addr:0x0217b554
 _Z19func_ov081_0217b588v kind:function(arm,size=0x58) addr:0x0217b588
 _Z19func_ov081_0217b5e0v kind:function(arm,size=0x58) addr:0x0217b5e0
@@ -84,4 +84,4 @@ data_ov081_0217b714 kind:data(any) addr:0x0217b714 ambiguous
 data_ov081_0217b884 kind:data(any) addr:0x0217b884 ambiguous
 data_ov081_0217b890 kind:data(any) addr:0x0217b890 ambiguous
 _ZTV18UnkStruct_0217b728 kind:data(word[69]) addr:0x0217b720
-_ZTV18UnkStruct_0217b8a4 kind:data(word[69]) addr:0x0217b89c
+_ZTV6Pakkun kind:data(word[69]) addr:0x0217b89c

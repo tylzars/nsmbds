@@ -7,18 +7,18 @@
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_021799c0;
+class Hojiro;
 class UnkStruct_0217b4d4;
 
-typedef BOOL (UnkStruct_021799c0::*Unk021799c0Fn)();
+typedef BOOL (Hojiro::*Unk021799c0Fn)();
 typedef BOOL (UnkStruct_0217b4d4::*Unk0217b4d4Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021799c0 : public UnkStruct_020cee34 {
+class Hojiro : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021799c0() {}
-    virtual ~UnkStruct_021799c0() {}
+    Hojiro() {}
+    virtual ~Hojiro() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

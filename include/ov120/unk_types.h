@@ -53,7 +53,7 @@ public:
 
     /* 3f4 */ s8 mKind;
     /* 3f5 */ u8 pad_3f5[3];
-    /* 3f8 */ UnkStruct_02019948 mUnk_3f8;
+    /* 3f8 */ UnkStruct_02019948 mITestKuiNsbmd;
     /* 488 */ UnkStruct_020a4820 mUnk_488;
     /* 538 */ UnkStruct_020a4820 mUnk_538;
     /* 5e8 */ u8 pad_5e8[0xa];

@@ -5,15 +5,15 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_021759a0;
+class BigPukupuku;
 class UnkStruct_020a4820;
 
-typedef BOOL (UnkStruct_021759a0::*Unk021759a0Fn)();
+typedef BOOL (BigPukupuku::*Unk021759a0Fn)();
 
-class UnkStruct_021759a0 : public UnkStruct_020cee34 {
+class BigPukupuku : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021759a0() {}
-    virtual ~UnkStruct_021759a0() {}
+    BigPukupuku() {}
+    virtual ~BigPukupuku() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void NotifyEndRequested();

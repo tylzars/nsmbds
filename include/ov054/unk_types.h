@@ -975,7 +975,6 @@ public:
     /* 482 */ u16 mUnk_482;
 };
 
-
 class UnkStruct_02170414 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02170414() {}
