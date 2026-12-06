@@ -11,6 +11,7 @@ typedef BOOL (Bombhei::*Unk0214bcecFn)(s32);
 
 class UnkStruct_020a4820;
 
+// Bombhei: hei is Japanese for a soldier, so a bomb soldier.
 class Bombhei : public UnkStruct_020986e0 {
 public:
     virtual ~Bombhei();

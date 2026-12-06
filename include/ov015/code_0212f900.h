@@ -17,6 +17,7 @@ typedef void (BossPackun::*Unk0213473cFn)(s32);
 
 class UnkStruct_020a4820;
 
+// BossPackun: packun is the Japanese name of the Piranha Plant.
 class BossPackun : public UnkStruct_020986e0 {
 public:
     static void *operator new(unsigned long size) {
