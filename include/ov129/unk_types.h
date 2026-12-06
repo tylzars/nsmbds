@@ -856,41 +856,41 @@ extern void *data_ov127_020b555c[];
 extern void *data_ov127_020b56ec[];
 void func_ov127_02099680(s32 a, u8 b);
 
-class UnkStruct_020d5ee8;
+class PlayerDice;
 
-class UnkStruct_020d53d0 {
+class MultiDie {
 public:
-    UnkStruct_020d53d0();
-    ~UnkStruct_020d53d0();
+    MultiDie();
+    ~MultiDie();
     virtual void func_v0(UnkStruct_020391e8 a);
     virtual void func_v1();
     virtual s32 func_v2();
-    void func_ov129_020d5f28();
-    void func_ov129_020d5f70(s32 a);
-    s32 func_ov129_020d6c10(UnkStruct_020d53d0 *a);
-    void func_ov129_020d6814();
-    s32 func_ov129_020d6834();
-    s32 func_ov129_020d6ad8(s16 *a);
-    BOOL func_ov129_020d6fcc();
-    s32 func_ov129_020d6ff8(s32 a);
-    s32 func_ov129_020d7024(s32 a);
-    s32 func_ov129_020d7050(s32 a);
-    void func_ov129_020d66a8();
-    void func_ov129_020d675c(UnkStruct_020391e8 *a, UnkStruct_020d5ee8 *b);
+    void StartMoveOffLeft();
+    void StartMoveToColumn(s32 a);
+    s32 CompareByRepeats(MultiDie *a);
+    void StartMoveAllToRowY();
+    s32 SortByRepeatsAndSetTargets();
+    s32 ComputeRepeatKindAndTopValues(s16 *a);
+    BOOL DoesEveryDieShowFinalImage();
+    s32 DoesEveryDieHaveState(s32 a);
+    s32 CountWithState(s32 a);
+    s32 GetFirstIndexByState(s32 a);
+    void ResetKeepingHomePos();
+    void InitWithHomePosAndOwner(UnkStruct_020391e8 *a, PlayerDice *b);
 
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
-    /* 1c */ UnkStruct_020391e8 mUnk_1c;
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ UnkStruct_020d5ee8 *mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ u8 mUnk_42;
+    /* 04 */ UnkStruct_020391e8 mPos;
+    /* 10 */ UnkStruct_020391e8 mHomePos;
+    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 28 */ UnkStruct_020391e8 mTargetPos;
+    /* 34 */ s32 mImageIndexFixed;
+    /* 38 */ PlayerDice *mOwner;
+    /* 3c */ s32 mIsBlinking;
+    /* 40 */ s16 mTimer;
+    /* 42 */ u8 mValue;
     /* 43 */ u8 pad_43[0x2];
-    /* 45 */ u8 mUnk_45;
-    /* 46 */ u8 mUnk_46;
-    /* 47 */ u8 mUnk_47;
+    /* 45 */ u8 mState;
+    /* 46 */ u8 mIsRevealed;
+    /* 47 */ u8 mIsRepeated;
 };
 
 class UnkStruct_020e717c {
@@ -1507,7 +1507,7 @@ extern u32 data_ov129_02121bd4;
 
 extern UnkStruct_020c3294 *data_ov129_02121bdc[5];
 
-extern s32 data_ov129_02121d9c;
+extern s32 gPlayerOrderIndex;
 
 extern s32 data_ov129_02121df4;
 
