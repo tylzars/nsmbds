@@ -159,15 +159,15 @@ public:
     void func_ov130_0212a014();
     void func_ov130_0212a100(Unk02138bb0A *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
-    /* 04 */ Unk02138bb0A mUnk_04;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 04 */ Unk02138bb0A mMatrix;
+    /* 14 */ s32 mCenterX;
+    /* 18 */ s32 mCenterY;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mAmplitude;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 mUnk_30;
+    /* 30 */ u8 mDirection;
     /* 31 */ u8 pad_31[0x3];
 };
 extern UnkStruct_02138bb0 data_ov130_0213ac78;
@@ -393,16 +393,16 @@ public:
     void func_ov130_0212ada0(s32 a, s32 b, s32 c, s32 d, u8 *e, u8 f);
 
     /* 40 */ UnkStruct_020391e8 mUnk_40;
-    /* 4c */ s32 mUnk_4c;
+    /* 4c */ s32 mIndex;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 5c */ s32 mCount;
+    /* 60 */ s32 mCountRemaining;
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
+    /* 70 */ s32 mCycle;
     /* 74 */ s32 mUnk_74;
     /* 78 */ u8 mUnk_78;
     /* 79 */ u8 pad_79[0x3];
@@ -463,7 +463,7 @@ public:
     virtual void DrawItem();
     void func_ov130_02132cd0(s32 a, s32 b, s32 c);
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mIndex;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
@@ -662,8 +662,8 @@ public:
     /* 20f */ u8 pad_20f[0x1];
     /* 210 */ Unk021305c4A mUnk_210;
     /* 212 */ u8 pad_212[0x2];
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ s32 mUnk_218;
+    /* 214 */ s32 mSavedScrollX;
+    /* 218 */ s32 mSavedScrollY;
     /* 21c */ s16 mUnk_21c;
 };
 
@@ -733,10 +733,10 @@ public:
     virtual s32 DrawObject();
     void func_ov130_0212af50();
     void func_ov130_0212b04c();
-    void func_ov130_0212b2a8();
+    void RefreshChoiceIndex();
     BOOL func_ov130_0212b374();
     void func_ov130_0212b654();
-    void func_ov130_0212b818();
+    void SortIndices();
     void func_ov130_0212b9d4();
     void func_ov130_0212ba4c();
     void func_ov130_0212bad4();
@@ -754,38 +754,38 @@ public:
     /* c28 */ u8 mUnk_c28[4];
     /* c2c */ u8 pad_c2c[0x8];
     /* c34 */ s32 mUnk_c34;
-    /* c38 */ s32 mUnk_c38;
+    /* c38 */ s32 mFixedY;
     /* c3c */ s32 mUnk_c3c;
     /* c40 */ s32 mUnk_c40;
-    /* c44 */ s32 mUnk_c44;
+    /* c44 */ s32 mFixedYPerCall;
     /* c48 */ s32 mUnk_c48;
     /* c4c */ s32 mUnk_c4c;
-    /* c50 */ s32 mUnk_c50;
+    /* c50 */ s32 mCycle;
     /* c54 */ s32 mUnk_c54;
     /* c58 */ s32 mUnk_c58;
     /* c5c */ s32 mUnk_c5c;
     /* c60 */ u32 mUnk_c60;
     /* c64 */ u32 mUnk_c64;
-    /* c68 */ u16 mUnk_c68;
+    /* c68 */ u16 mTimer;
     /* c6a */ s16 mUnk_c6a;
-    /* c6c */ u16 mUnk_c6c;
-    /* c6e */ u8 mUnk_c6e;
-    /* c6f */ u8 mUnk_c6f;
+    /* c6c */ u16 mStepTimer;
+    /* c6e */ u8 mCount;
+    /* c6f */ u8 mState;
     /* c70 */ u8 mUnk_c70;
     /* c71 */ u8 mUnk_c71;
     /* c72 */ u8 mUnk_c72;
-    /* c73 */ u8 mUnk_c73;
+    /* c73 */ u8 mIndex;
     /* c74 */ u8 mUnk_c74;
     /* c75 */ u8 mUnk_c75;
     /* c76 */ u8 mUnk_c76;
-    /* c77 */ u8 mUnk_c77;
+    /* c77 */ u8 mStep;
     /* c78 */ u8 mUnk_c78;
     /* c79 */ u8 pad_c79[0x1];
     /* c7a */ u8 mUnk_c7a;
     /* c7b */ s8 mUnk_c7b;
-    /* c7c */ u8 mUnk_c7c;
+    /* c7c */ u8 mChoiceIndex;
     /* c7d */ u8 pad_c7d[0xc];
-    /* c89 */ u8 mUnk_c89[4];
+    /* c89 */ u8 mIndices[4];
     /* c8d */ u8 mUnk_c8d[4];
     /* c91 */ u8 mUnk_c91[4];
     /* c95 */ u8 mUnk_c95[4];
@@ -863,11 +863,11 @@ public:
     void func_ov130_021301c0();
     void func_ov130_02130200(s32 a, s32 b);
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
+    /* 00 */ UnkStruct_020391e8 mPos;
+    /* 0c */ UnkStruct_020391e8 mTargetPos;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mIndex;
+    /* 20 */ s32 mTimer;
 };
 
 class UnkStruct_02138de4 : public UnkStruct_0203d2d0 {
@@ -895,25 +895,25 @@ public:
     u8 func_ov130_02131080();
     void func_ov130_02131538(s32 a);
     void func_ov130_02131614();
-    void func_ov130_02131674();
+    void RefreshScroll();
 
-    /* 64 */ s32 mUnk_64;
+    /* 64 */ s32 mState;
     /* 68 */ UnkStruct_0213008c mUnk_68[4];
     /* f8 */ UnkStruct_020391e8 mUnk_f8;
     /* 104 */ UnkStruct_020391e8 mUnk_104;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ u16 mUnk_118[0x200];
-    /* 518 */ s32 mUnk_518;
-    /* 51c */ s32 mUnk_51c;
-    /* 520 */ u8 mUnk_520;
+    /* 110 */ s32 mScrollX;
+    /* 114 */ s32 mScrollY;
+    /* 118 */ u16 mSavedPltt[0x200];
+    /* 518 */ s32 mSelectedIndex;
+    /* 51c */ s32 mSelectedTimer;
+    /* 520 */ u8 mChoiceLatch;
     /* 521 */ u8 pad_521[0x3];
     /* 524 */ UnkStruct_021305c4 mUnk_524;
     /* 744 */ u8 mUnk_744;
     /* 745 */ u8 mUnk_745;
     /* 746 */ u8 mUnk_746;
     /* 747 */ u8 pad_747[0x1];
-    /* 748 */ s32 mUnk_748;
+    /* 748 */ s32 mTimer;
     /* 74c */ UnkStruct_02123c30 mUnk_74c[4];
     /* 88c */ UnkStruct_02124450 mUnk_88c;
     /* 8ec */ UnkStruct_021241bc mUnk_8ec;
@@ -945,21 +945,21 @@ public:
     /* 3d0 */ UnkStruct_021323a8 mUnk_3d0;
     /* 420 */ UnkStruct_02132210 mUnk_420;
     /* 468 */ UnkStruct_02132210 mUnk_468;
-    /* 4b0 */ s32 mUnk_4b0;
+    /* 4b0 */ s32 mCycle;
     /* 4b4 */ s32 mUnk_4b4;
     /* 4b8 */ s32 mUnk_4b8;
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ u8 pad_4c0[0x4];
-    /* 4c4 */ u16 mUnk_4c4;
+    /* 4c4 */ u16 mTimer;
     /* 4c6 */ s16 mUnk_4c6;
-    /* 4c8 */ u8 mUnk_4c8;
+    /* 4c8 */ u8 mSelectedIndex;
     /* 4c9 */ u8 mUnk_4c9;
     /* 4ca */ u8 mUnk_4ca;
-    /* 4cb */ u8 mUnk_4cb;
+    /* 4cb */ u8 mInitLatch;
     /* 4cc */ s8 mUnk_4cc;
     /* 4cd */ u8 mUnk_4cd;
     /* 4ce */ u8 mUnk_4ce;
-    /* 4cf */ u8 mUnk_4cf[5][6];
+    /* 4cf */ u8 mValues[5][6];
     /* 4ed */ u8 pad_4ed[0x3];
 };
 
@@ -1134,11 +1134,11 @@ extern u8 data_ov130_02138b40[];
 
 extern u8 data_ov130_02138b44[];
 
-extern u8 data_ov130_02138b48[];
+extern u8 gOffsetY[];
 
-extern u8 data_ov130_02138b4c[];
+extern u8 gSpacingY[];
 
-extern s32 data_ov130_02138b50[];
+extern s32 gAmplitudeByDirection[];
 
 u8 IsChoiceOwnIndex(void);
 
@@ -1206,7 +1206,7 @@ void func_ov130_02137430(s32 a);
 
 s32 GetRoundIndex(void);
 
-extern const s32 data_ov130_02137cb0[4];
+extern const s32 gEntryCounts[4];
 
 typedef struct Unk02137df8 {
     /* 00 */ u16 mUnk_00;
