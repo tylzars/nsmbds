@@ -61,5 +61,5 @@ struct Unk0212435c {
 extern Unk02124350 data_ov010_02124350;
 extern Unk0212435c data_ov010_0212435c;
 
-extern s32 gShakeOffsetX[15];
-extern s32 gShakeOffsetY[15];
+extern const s32 gShakeOffsetX[15];
+extern const s32 gShakeOffsetY[15];

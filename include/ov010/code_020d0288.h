@@ -144,21 +144,23 @@ public:
 UnkStruct_0201325c *CreateWithStartValuesAtPosition(UnkStruct_02039208 *a);
 UnkStruct_020cf544 *func_ov010_020d0aac(void);
 
+void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other);
+
 extern const s32 data_ov010_02121408[2];
 extern const s32 data_ov010_02121410[2];
 extern const s32 data_ov010_02121418[2];
 extern const s32 data_ov010_02121420[2];
 extern const s32 data_ov010_02121428[2];
 extern const s32 data_ov010_02121430[2];
-extern u8 data_ov010_021214b4[8];
-extern Unk0216c014 data_ov010_021214fc;
-extern Unk0216c014 data_ov010_02121514;
-extern Unk0216c014 data_ov010_0212152c;
-extern s32 data_ov010_0212154c[6];
-extern u16 data_ov010_021214b0[2];
-extern s32 data_ov010_021214c4[2];
-extern s32 data_ov010_021214dc[2];
-extern s32 gMotionDirectionOffsetY[4];
-extern Unk0216c014 data_ov010_02121508;
-extern Unk0216c014 data_ov010_02121520;
-extern Unk0216c014 data_ov010_0212153c;
+extern const u8 data_ov010_021214b4[8];
+extern const Unk0216c014 data_ov010_021214fc;
+extern const Unk0216c014 data_ov010_02121514;
+extern const Unk0216c014 data_ov010_0212152c;
+extern const s32 data_ov010_0212154c[6];
+extern const u16 data_ov010_021214b0[2];
+extern const s32 data_ov010_021214c4[2];
+extern const s32 data_ov010_021214dc[2];
+extern const s32 gMotionDirectionOffsetY[4];
+extern const Unk0216c014 data_ov010_02121508;
+extern const Unk0216c014 data_ov010_02121520;
+extern const Unk0216c014 data_ov010_0212153c;

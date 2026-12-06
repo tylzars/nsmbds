@@ -58,7 +58,6 @@ public:
     void func_ov000_020a4808();
     void ResolveSlotObjectContact(UnkStruct_020a4820 *b);
     BOOL func_ov000_020a3cc0(UnkStruct_020a4820 *a);
-    void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *b);
     void SlotColliderCallback(UnkStruct_020a4820 *b);
     void func_ov010_020e7ac4(UnkStruct_020a4820 *b);
     void ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *b);

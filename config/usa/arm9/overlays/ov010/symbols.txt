@@ -166,7 +166,7 @@ _ZN18UnkStruct_020d0be425StartEndTimerWhenTwoSlotsEv kind:function(arm,size=0x34
 _ZN18UnkStruct_020d0be413ReactToHazardEv kind:function(arm,size=0x7c) addr:0x020d4de8
 _ZN18UnkStruct_020d0be427AdvanceHandlerFuncOrDefaultEv kind:function(arm,size=0x54) addr:0x020d4e64
 _ZN18UnkStruct_020d0be414SetHandlerFuncEMS_FvvE kind:function(arm,size=0x98) addr:0x020d4eb8
-_ZN18UnkStruct_020a482028RecordSlotOrReverseVelocityXEPS_ kind:function(arm,size=0x88) addr:0x020d4f50
+_Z28RecordSlotOrReverseVelocityXP18UnkStruct_020a4820S0_ kind:function(arm,size=0x88) addr:0x020d4f50
 _Z19func_ov010_020d4fd8v kind:function(arm,size=0x94) addr:0x020d4fd8
 _Z19func_ov010_020d506cv kind:function(arm,size=0x60) addr:0x020d506c
 _Z19func_ov010_020d50ccv kind:function(arm,size=0x54) addr:0x020d50cc
@@ -1939,9 +1939,11 @@ data_ov010_02124340 kind:data(any) addr:0x02124340
 data_ov010_02124348 kind:data(any) addr:0x02124348
 data_ov010_02124350 kind:data(any) addr:0x02124350
 data_ov010_0212435c kind:data(any) addr:0x0212435c
-data_ov010_02124370 kind:data(any) addr:0x02124370
-data_ov010_02124484 kind:data(any) addr:0x02124484
-data_ov010_02124590 kind:data(any) addr:0x02124590
+_ZTV18UnkStruct_020d0be4 kind:data(word[69]) addr:0x02124368
+data_ov010_02124370 kind:data(word[67]) addr:0x02124370
+_ZTV18UnkStruct_020d5120 kind:data(word[69]) addr:0x0212447c
+data_ov010_02124484 kind:data(word[67]) addr:0x02124484
+data_ov010_02124590 kind:data(word[2]) addr:0x02124590
 @6136 kind:data(any) addr:0x02124598 local
 @6079 kind:data(any) addr:0x021245a0 local
 data_ov010_021245a8 kind:data(any) addr:0x021245a8
