@@ -145,15 +145,12 @@ w(f"rule extract\n  command = {DSD} rom extract --rom $in --output-path $outdir 
 w(f"rule delink\n  command = {DSD} delink -c $config && {PY} tools/mark_data.py @{build_dir}/delink_multidef.rsp && {PY} tools/delink_multidef.py @{build_dir}/delink_multidef.rsp\n"
   f"  rspfile = {build_dir}/delink_multidef.rsp\n  rspfile_content = $out\n  description = DELINK\n")
 w(f"rule lcf\n  command = {DSD} lcf -c $config && {PY} tools/lcf_force_active.py $lcf_raw $lcf_final --config-dir {config_dir}\n  description = LCF\n")
-w(f"rule mwcc\n  command = {WINE} $cc $base_flags $cc_flags {' '.join('-i ' + d for d in include_dirs)} "
+# The compile also writes $protos, the calls that have no declaration in scope (tools/check_protos.py --build): one
+# compile with -requireprotos when it passes, else the compile and the -requireprotos check apart.
+w(f"rule mwcc\n  command = {PY} tools/check_protos.py --build $protos -- {WINE} $cc $base_flags $cc_flags "
+  f"{' '.join('-i ' + d for d in include_dirs)} "
   f"-d version_{ver.upper()} -MD -c $in -o $outdir && {PY} tools/transform_dep.py $basefile.d $basefile.d && {PY} tools/demote_multidef.py $out && {PY} tools/mark_data.py $out\n"
   f"  depfile = $basefile.d\n  deps = gcc\n  description = MWCC $in\n")
-# The same compile with -requireprotos, writing the calls that have no declaration in scope (tools/check_protos.py).
-# tools/protos_prefix.h declares the compiler intrinsics; -prefix looks it up from the first include directory.
-w(f"rule protos\n  command = {PY} tools/check_protos.py --one $out $basefile.d -- {WINE} $cc $base_flags $cc_flags "
-  f"{' '.join('-i ' + d for d in include_dirs)} -prefix ../tools/protos_prefix.h -d version_{ver.upper()} -MD -c $in "
-  f"-o $outdir\n"
-  f"  depfile = $basefile.d\n  deps = gcc\n  description = PROTOS $in\n")
 w(f"rule expand_incbin\n  command = {PY} tools/expand_incbin.py $in $out --version {ver}\n  description = EXPAND $in\n")
 w(f"rule mwasm\n  command = {WINE} {ASM} -proc arm5TE $in -o $out\n  description = MWASM $in\n")
 w(f"rule mwld\n  command = {WINE} {LD} {' '.join(LD_FLAGS)} @$objects $lcf -o $out\n  description = LINK $out\n")
@@ -220,23 +217,18 @@ for src in sources:
         continue
     version, flags = source_flags(src)
     cc = str(MWCC_ROOT / version / "mwccarm.exe") if version else CC
-    build(str(obj), "mwcc", [str(src)], implicit=[cc, "tools/demote_multidef.py", "tools/mark_data.py"] + tool_outputs, variables={
+    # sources are src/ and libs/ files only: each one's object edge also writes its protos file
+    protos.append(str((build_dir / "protos" / src).with_suffix(".txt")))
+    build(f"{obj} | {protos[-1]}", "mwcc", [str(src)],
+          implicit=[cc, "tools/demote_multidef.py", "tools/mark_data.py", "tools/check_protos.py",
+                    "tools/protos_prefix.h"] + tool_outputs, variables={
         "cc": cc,
         "base_flags": " ".join(flags[:-1]),
         "cc_flags": flags[-1],
         "outdir": str(obj.parent),
         "basefile": str(obj.with_suffix("")),
+        "protos": protos[-1],
     })
-    if src.parts[0] in ("src", "libs"):
-        pobj = build_dir / "protos" / src.with_suffix(".o")
-        protos.append(str(pobj.with_suffix(".txt")))
-        build(protos[-1], "protos", [str(src)], implicit=[cc, "tools/check_protos.py", "tools/protos_prefix.h"] + tool_outputs, variables={
-            "cc": cc,
-            "base_flags": " ".join(flags[:-1]).replace("-w off", "-w on -requireprotos"),
-            "cc_flags": flags[-1],
-            "outdir": str(pobj.parent),
-            "basefile": str(pobj.with_suffix("")),
-        })
 build("protos", "phony", protos)
 
 # ---- link / rom ----

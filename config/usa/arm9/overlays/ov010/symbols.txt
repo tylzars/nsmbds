@@ -2293,15 +2293,15 @@ data_ov010_021271dc kind:data(word[3]) addr:0x021271dc
 @6567 kind:data(any) addr:0x0212730c local
 @6562 kind:data(any) addr:0x02127314 local
 _ZTV12SegmentChain kind:data(word[69]) addr:0x0212731c
-gCarryingSegmentChainInitialFunc kind:data(any) addr:0x02127430
-data_ov010_02127438 kind:data(any) addr:0x02127438
-data_ov010_02127440 kind:data(any) addr:0x02127440
-gAdvanceAngleToUprightFunc kind:data(any) addr:0x02127448
-data_ov010_02127450 kind:data(any) addr:0x02127450
-data_ov010_02127458 kind:data(any) addr:0x02127458
-data_ov010_02127460 kind:data(any) addr:0x02127460
-gAdvanceCarryToTargetAngleFunc kind:data(any) addr:0x02127468
-gAdvanceCarryUntilTimerFunc kind:data(any) addr:0x02127470
+@3392 kind:data(any) addr:0x02127430 local
+@3343 kind:data(any) addr:0x02127438 local
+@3374 kind:data(any) addr:0x02127440 local
+@3398 kind:data(any) addr:0x02127448 local
+@3334 kind:data(any) addr:0x02127450 local
+@3314 kind:data(any) addr:0x02127458 local
+@3293 kind:data(any) addr:0x02127460 local
+@3275 kind:data(any) addr:0x02127468 local
+@3259 kind:data(any) addr:0x02127470 local
 data_ov010_02127478 kind:data(word[3]) addr:0x02127478
 _ZTV20CarryingSegmentChain kind:data(word[69]) addr:0x02127484
 gShakeDirections kind:data(any) addr:0x02127598

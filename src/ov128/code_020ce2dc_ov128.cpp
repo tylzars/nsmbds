@@ -20,51 +20,26 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 
-extern Unk020ce2dcFn data_ov128_020ff018;
-extern Unk020ce2dcFn data_ov128_020ff020;
-extern Unk020ce2dcFn data_ov128_020ff028;
-extern Unk020ce2dcFn data_ov128_020ff030;
-extern Unk020ce2dcGFn data_ov128_020ff038;
-extern Unk020ce2dcFn data_ov128_020ff040;
-extern Unk020ce2dcGFn data_ov128_020ff048;
-extern Unk020ce2dcGFn data_ov128_020ff050;
-extern Unk020ce2dcFn data_ov128_020ff058;
-extern Unk020ce2dcFn data_ov128_020ff060;
-extern Unk020ce2dcFn data_ov128_020ff068;
-extern Unk020ce2dcFn data_ov128_020ff070;
-extern Unk020ce2dcFn data_ov128_020ff078;
-extern Unk020ce2dcFn data_ov128_020ff080;
-extern Unk020ce2dcFn data_ov128_020ff088;
-extern Unk020ce2dcFn data_ov128_020ff090;
-extern Unk020ce2dcGFn data_ov128_020ff098;
-extern Unk020ce2dcFn data_ov128_020ff0a0;
-extern Unk020ce2dcGFn data_ov128_020ff0a8;
-extern Unk020ce2dcGFn data_ov128_020ff0b0;
-extern Unk020ce2dcFn data_ov128_020ff0b8;
-extern Unk020ce2dcFn data_ov128_020ff0c8;
-extern Unk020ce2dcFn data_ov128_020ff0d0;
-extern Unk020ce2dcFn data_ov128_020ff0d8;
-
-const s32 gRiseExitRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
-const s32 gSpinnerRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
+const s32 gSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
+const s32 gIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u8 gActorSequenceImages[16] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x5, 0x6, 0x5, 0x6, 0x5, 0x6, 0x7, 0x0, 0x0};
-const s32 gFallVelocityChoicesX[3] = {0x0, 0xc00, -0xc00};
-const s32 gFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
+const s32 gBinRowY[3] = {0x30, 0x70, 0xb0};
+const s32 gRiseExitRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u16 gDropImageFrameCounts[8] = {0x4, 0x4, 0x4, 0x4, 0x4, 0x4, 0x4, 0x0};
 const u16 gActorSequenceFrameCounts[14] = {0x3c, 0x6, 0x4, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x3, 0x3, 0x4, 0x28, 0x4};
 const u8 gActorCycleImages[4] = {0x0, 0x8, 0x9, 0x8};
 const u16 gFragmentAngles[4] = {0xb000, 0xd000, 0x9000, 0xf000};
 const s32 gFragmentOffsets[8] = {-0x4, -0x4, 0x4, -0x4, -0x4, 0x4, 0x4, 0x4};
-const s32 gBinRowY[3] = {0x30, 0x70, 0xb0};
+const u8 gActorSecondSequenceFrameCounts[12] = {0x1e, 0x4, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x4, 0x78};
 const s32 gSpinnerVelocityChoicesX[2] = {0xc00, -0xc00};
 const u8 gActorSecondSequenceImages[12] = {0x0, 0xa, 0xb, 0xc, 0xd, 0xe, 0xd, 0xe, 0xd, 0xe, 0xd, 0xe};
-const s32 gSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
-const s32 gSpinnerRowExtent[6] = {0x12, 0x12, 0x12, 0x1a, 0x1a, 0x1a};
-const s32 gSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
-const u8 gActorSecondSequenceFrameCounts[12] = {0x1e, 0x4, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x4, 0x78};
+const s32 gSpinnerRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gFallRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
+const s32 gFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
+const s32 gFallVelocityChoicesX[3] = {0x0, 0xc00, -0xc00};
+const s32 gSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u8 gActorCycleFrameCounts[4] = {0x4, 0x4, 0x6, 0x4};
-const s32 gIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
+const s32 gSpinnerRowExtent[6] = {0x12, 0x12, 0x12, 0x1a, 0x1a, 0x1a};
 
 static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkStruct_020391e8 &b) {
     a->mUnk_04 += b.mUnk_04;
@@ -220,6 +195,20 @@ typedef struct Unk020ff0e0 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 *mUnk_10;
 } Unk020ff0e0;
+
+static inline Unk020ce2dcGFn func_ov128_020d0940_inline();
+static inline Unk020ce2dcGFn func_ov128_020d05c8_inline();
+static inline Unk020ce2dcFn func_ov128_020cffbc_inline();
+static inline Unk020ce2dcGFn func_ov128_020d078c_inline();
+static inline Unk020ce2dcGFn func_ov128_020d0a74_inline();
+static inline Unk020ce2dcFn func_ov128_020cfd38_inline();
+static inline Unk020ce2dcGFn func_ov128_020d06d4_inline();
+static inline Unk020ce2dcGFn func_ov128_020d0aac_inline();
+static inline Unk020ce2dcFn func_ov128_020ced54_inline();
+
+static inline Unk020ce2dcFn func_ov128_020cf5e0_inline() {
+    return &UnkStruct_020ce2dc::AdvanceBinImageAndHandleTouch;
+}
 
 extern s32 data_ov128_020ff0c0[];
 Unk020ff0e0 data_ov128_020ff0e0 = {func_ov128_020d0e7c, 348, 348, 1, 11, data_ov128_020ff0c0};
@@ -1233,16 +1222,113 @@ void UnkStruct_020ce2dc::AdvanceTimerAndAlternatingOffset() {
 
 UnkStruct_020ce2dc::~UnkStruct_020ce2dc() {}
 
-Unk020ce2dcGFn gGameStateAdvanceFuncs[6] = {data_ov128_020ff048, data_ov128_020ff098, data_ov128_020ff0b0,
-                                            data_ov128_020ff050, data_ov128_020ff0a8, data_ov128_020ff038};
+static inline Unk020ce2dcFn func_ov128_020ce7b8_inline() {
+    return &UnkStruct_020ce2dc::AdvanceSpinnerTimerThenFall;
+}
 
-Unk020ce2dcFn gDropStateAdvanceFuncs[6] = {data_ov128_020ff040, data_ov128_020ff018, data_ov128_020ff068,
-                                           data_ov128_020ff0d0, data_ov128_020ff028, data_ov128_020ff060};
+static inline Unk020ce2dcFn func_ov128_020cfd3c_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropIntoBin;
+}
 
-Unk020ce2dcFn gBinStateAdvanceFuncs[3] = {data_ov128_020ff0c8, data_ov128_020ff058, data_ov128_020ff020};
+static inline Unk020ce2dcFn func_ov128_020cfdf0_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropSeekBin;
+}
 
-Unk020ce2dcFn gActorStateAdvanceFuncs[5] = {data_ov128_020ff078, data_ov128_020ff090, data_ov128_020ff088,
-                                            data_ov128_020ff0a0, data_ov128_020ff030};
+s32 data_ov128_020ff0c0[2] = {0x2d, 0x2f};
+static inline Unk020ce2dcFn func_ov128_020d01b8_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropTimerThenFall;
+}
 
-Unk020ce2dcFn gSpinnerStateAdvanceFuncs[4] = {data_ov128_020ff080, data_ov128_020ff070, data_ov128_020ff0d8,
-                                              data_ov128_020ff0b8};
+static inline Unk020ce2dcFn func_ov128_020ce820_inline() {
+    return &UnkStruct_020ce2dc::AdvanceSpinnerRise;
+}
+
+Unk020ce2dcGFn gGameStateAdvanceFuncs[6] = {func_ov128_020d0aac_inline(), func_ov128_020d0a74_inline(),
+                                            func_ov128_020d0940_inline(), func_ov128_020d078c_inline(),
+                                            func_ov128_020d06d4_inline(), func_ov128_020d05c8_inline()};
+
+static inline Unk020ce2dcGFn func_ov128_020d0940_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropsBinsUntilAllTouched;
+}
+
+static inline Unk020ce2dcFn func_ov128_020ceb3c_inline() {
+    return &UnkStruct_020ce2dc::ClearActorImageIndex;
+}
+
+static inline Unk020ce2dcGFn func_ov128_020d05c8_inline() {
+    return &UnkStruct_020ce2dc::AdvanceFinishAfterTimerOrTouch;
+}
+
+static inline Unk020ce2dcFn func_ov128_020cfbb0_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropRiseThenAddToAmount;
+}
+
+static inline Unk020ce2dcFn func_ov128_020ceb54_inline() {
+    return &UnkStruct_020ce2dc::AdvanceActorCycleThenTimer;
+}
+
+static inline Unk020ce2dcFn func_ov128_020cf504_inline() {
+    return &UnkStruct_020ce2dc::AdvanceBinJump;
+}
+
+Unk020ce2dcFn gDropStateAdvanceFuncs[6] = {func_ov128_020d01b8_inline(), func_ov128_020cffbc_inline(),
+                                           func_ov128_020cfdf0_inline(), func_ov128_020cfd3c_inline(),
+                                           func_ov128_020cfd38_inline(), func_ov128_020cfbb0_inline()};
+
+static inline Unk020ce2dcFn func_ov128_020cf4f0_inline() {
+    return &UnkStruct_020ce2dc::func_ov128_020cf4f0;
+}
+
+static inline Unk020ce2dcFn func_ov128_020cffbc_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropFallThroughRows;
+}
+
+static inline Unk020ce2dcFn func_ov128_020cea58_inline() {
+    return &UnkStruct_020ce2dc::AdvanceActorSequenceAndUnblock;
+}
+
+Unk020ce2dcFn gBinStateAdvanceFuncs[3] = {func_ov128_020cf5e0_inline(), func_ov128_020cf504_inline(),
+                                          func_ov128_020cf4f0_inline()};
+
+static inline Unk020ce2dcGFn func_ov128_020d078c_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropsBinsThenSetLatestValue;
+}
+
+static inline Unk020ce2dcFn func_ov128_020ce8e8_inline() {
+    return (Unk020ce2dcFn) &UnkStruct_020ce2dc::func_ov128_020ce8e8;
+}
+
+static inline Unk020ce2dcGFn func_ov128_020d0a74_inline() {
+    return &UnkStruct_020ce2dc::AdvanceDropsAndBinsBeforeTouch;
+}
+
+static inline Unk020ce2dcFn func_ov128_020cec44_inline() {
+    return &UnkStruct_020ce2dc::AdvanceActorSequenceThenNextState;
+}
+
+static inline Unk020ce2dcFn func_ov128_020cfd38_inline() {
+    return &UnkStruct_020ce2dc::func_ov128_020cfd38;
+}
+
+Unk020ce2dcFn gActorStateAdvanceFuncs[5] = {func_ov128_020ced54_inline(), func_ov128_020cec44_inline(),
+                                            func_ov128_020ceb54_inline(), func_ov128_020ceb3c_inline(),
+                                            func_ov128_020cea58_inline()};
+
+static inline Unk020ce2dcGFn func_ov128_020d06d4_inline() {
+    return &UnkStruct_020ce2dc::AdvanceTimerThenBlankBinTiles;
+}
+
+static inline Unk020ce2dcGFn func_ov128_020d0aac_inline() {
+    return &UnkStruct_020ce2dc::func_ov128_020d0aac;
+}
+
+static inline Unk020ce2dcFn func_ov128_020ced54_inline() {
+    return &UnkStruct_020ce2dc::AdvanceActorTimer;
+}
+
+static inline Unk020ce2dcFn func_ov128_020ce5fc_inline() {
+    return &UnkStruct_020ce2dc::AdvanceSpinnerFall;
+}
+
+Unk020ce2dcFn gSpinnerStateAdvanceFuncs[4] = {func_ov128_020ce8e8_inline(), func_ov128_020ce820_inline(),
+                                              func_ov128_020ce7b8_inline(), func_ov128_020ce5fc_inline()};

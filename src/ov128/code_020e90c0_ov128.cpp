@@ -22,34 +22,6 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 
-extern Unk020e90c0Fn data_ov128_02100518;
-extern Unk020e90c0Fn data_ov128_02100520;
-extern Unk020e90c0Fn data_ov128_02100528;
-extern Unk020e90c0FnB data_ov128_02100530;
-extern Unk020e90c0Fn data_ov128_02100538;
-extern Unk020e90c0FnB data_ov128_02100540;
-extern Unk020e90c0Fn data_ov128_02100548;
-extern Unk020e90c0Fn data_ov128_02100550;
-extern Unk020e90c0Fn data_ov128_02100558;
-extern Unk020e90c0Fn data_ov128_02100560;
-extern Unk020e90c0Fn data_ov128_02100568;
-extern Unk020e90c0Fn data_ov128_02100570;
-extern Unk020e90c0Fn data_ov128_02100578;
-extern Unk020e90c0Fn data_ov128_02100580;
-extern Unk020e90c0Fn data_ov128_02100588;
-extern Unk020e90c0FnB data_ov128_02100590;
-extern Unk020e90c0Fn data_ov128_02100598;
-extern Unk020e90c0Fn data_ov128_021005a0;
-extern Unk020e90c0FnB data_ov128_021005a8;
-extern Unk020e90c0Fn data_ov128_021005b0;
-extern Unk020e90c0Fn data_ov128_021005b8;
-extern Unk020e90c0Fn data_ov128_021005c0;
-extern Unk020e90c0Fn data_ov128_021005c8;
-extern Unk020e90c0Fn data_ov128_021005d0;
-extern Unk020e90c0Fn data_ov128_021005d8;
-extern Unk020e90c0Fn data_ov128_021005e0;
-extern Unk020e90c0FnB data_ov128_021005e8;
-
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
@@ -58,8 +30,8 @@ UnkStruct_020e90c0 *func_ov128_020ec91c(void) {
     return new UnkStruct_020e90c0();
 }
 
-const u8 gDasherFirstRunStates[4] = {2, 3, 0, 0};
 const u16 gDasherStandFrameCounts[2] = {8, 12};
+const u8 gDasherFirstRunStates[4] = {2, 3, 0, 0};
 const u8 gIntroActorMoveImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
 const u8 gIntroActorStandImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
 const u16 gBlinkStepFrameCounts[8] = {24, 24, 8, 8, 4, 4, 4, 4};
@@ -76,6 +48,21 @@ typedef struct Unk021005f0 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 *mUnk_10;
 } Unk021005f0;
+
+static inline Unk020e90c0FnB func_ov128_020ec258_inline();
+static inline Unk020e90c0FnB func_ov128_020ec054_inline();
+static inline Unk020e90c0FnB func_ov128_020ec238_inline();
+static inline Unk020e90c0FnB func_ov128_020ec1ac_inline();
+static inline Unk020e90c0Fn func_ov128_020eb82c_inline();
+static inline Unk020e90c0Fn func_ov128_020eb0dc_inline();
+static inline Unk020e90c0FnB func_ov128_020ebf58_inline();
+static inline Unk020e90c0Fn func_ov128_020e9d44_inline();
+static inline Unk020e90c0Fn func_ov128_020eb7b0_inline();
+static inline Unk020e90c0Fn func_ov128_020e9f6c_inline();
+
+static inline Unk020e90c0Fn func_ov128_020e9c98_inline() {
+    return &UnkStruct_020e90c0::AdvanceTimerThenEndIntro;
+}
 
 extern s32 data_ov128_02100510[];
 Unk021005f0 data_ov128_021005f0 = {func_ov128_020ec91c, 354, 354, 1, 11, data_ov128_02100510};
@@ -1599,16 +1586,125 @@ void UnkStruct_020e90c0::EnterDasherEndPose() {
     mIsCountdownShown = 0;
 }
 
-Unk020e90c0FnB gRoundStateAdvanceFuncs[5] = {data_ov128_021005a8, data_ov128_02100530, data_ov128_021005e8,
-                                             data_ov128_02100590, data_ov128_02100540};
+static inline Unk020e90c0Fn func_ov128_020e93a4_inline() {
+    return &UnkStruct_020e90c0::AdvanceRunOutThenEnterStop;
+}
 
-Unk020e90c0Fn gRoamerStateAdvanceFuncs[8] = {data_ov128_02100568, data_ov128_021005e0, data_ov128_021005d8,
-                                             data_ov128_021005d0, data_ov128_021005c8, data_ov128_021005c0,
-                                             data_ov128_021005b8, data_ov128_021005b0};
+static inline Unk020e90c0Fn func_ov128_020eb49c_inline() {
+    return &UnkStruct_020e90c0::AdvanceFadeThenEnterMoveAndTrap;
+}
 
-Unk020e90c0Fn gIntroActorStateAdvanceFuncs[5] = {data_ov128_02100598, data_ov128_02100538, data_ov128_02100588,
-                                                 data_ov128_02100580, data_ov128_02100518};
+static inline Unk020e90c0Fn func_ov128_020eb420_inline() {
+    return &UnkStruct_020e90c0::AdvanceMoveReverseAndTrap;
+}
 
-Unk020e90c0Fn gDasherStateAdvanceFuncs[9] = {data_ov128_02100558, data_ov128_02100550, data_ov128_021005a0,
-                                             data_ov128_02100528, data_ov128_02100578, data_ov128_02100570,
-                                             data_ov128_02100560, data_ov128_02100520, data_ov128_02100548};
+static inline Unk020e90c0Fn func_ov128_020eb354_inline() {
+    return &UnkStruct_020e90c0::AdvanceMoveAndTrapUntilTimer;
+}
+
+static inline Unk020e90c0Fn func_ov128_020eb2d4_inline() {
+    return &UnkStruct_020e90c0::AdvanceTimerThenAddBurstAndRemove;
+}
+
+Unk020e90c0FnB gRoundStateAdvanceFuncs[5] = {func_ov128_020ec258_inline(), func_ov128_020ec238_inline(),
+                                             func_ov128_020ec1ac_inline(), func_ov128_020ec054_inline(),
+                                             func_ov128_020ebf58_inline()};
+
+static inline Unk020e90c0Fn func_ov128_020eae98_inline() {
+    return &UnkStruct_020e90c0::AdvanceTimerThenReverseAndFade;
+}
+
+static inline Unk020e90c0FnB func_ov128_020ec258_inline() {
+    return &UnkStruct_020e90c0::AdvanceStartThenEnterIntro;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e96ac_inline() {
+    return &UnkStruct_020e90c0::AdvanceRunLeft;
+}
+
+static inline Unk020e90c0Fn func_ov128_020ea0c8_inline() {
+    return &UnkStruct_020e90c0::AdvanceStartThenEnterMoveIn;
+}
+
+static inline Unk020e90c0FnB func_ov128_020ec054_inline() {
+    return &UnkStruct_020e90c0::AdvanceNumberingThenEnterResult;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e9ed0_inline() {
+    return &UnkStruct_020e90c0::AdvanceStandThenEnterLower;
+}
+
+static inline Unk020e90c0FnB func_ov128_020ec238_inline() {
+    return &UnkStruct_020e90c0::AdvanceIntro;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e9344_inline() {
+    return (Unk020e90c0Fn) &UnkStruct_020e90c0::func_ov128_020e9344;
+}
+
+Unk020e90c0Fn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline(), func_ov128_020eb7b0_inline(),
+                                             func_ov128_020eb49c_inline(), func_ov128_020eb420_inline(),
+                                             func_ov128_020eb354_inline(), func_ov128_020eb2d4_inline(),
+                                             func_ov128_020eb0dc_inline(), func_ov128_020eae98_inline()};
+
+static inline Unk020e90c0FnB func_ov128_020ec1ac_inline() {
+    return &UnkStruct_020e90c0::AdvanceDrawingAndCountdown;
+}
+
+static inline Unk020e90c0Fn func_ov128_020eb82c_inline() {
+    return &UnkStruct_020e90c0::AdvanceSetupThenEnterMove;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e9348_inline() {
+    return &UnkStruct_020e90c0::AdvanceStopAndLoadImages;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e9960_inline() {
+    return &UnkStruct_020e90c0::AdvanceRiseThenEnterTimer;
+}
+
+static inline Unk020e90c0Fn func_ov128_020eb0dc_inline() {
+    return &UnkStruct_020e90c0::AdvanceFadeThenEnterReverseTimer;
+}
+
+Unk020e90c0Fn gIntroActorStateAdvanceFuncs[5] = {func_ov128_020ea0c8_inline(), func_ov128_020e9f6c_inline(),
+                                                 func_ov128_020e9ed0_inline(), func_ov128_020e9d44_inline(),
+                                                 func_ov128_020e9c98_inline()};
+
+static inline Unk020e90c0FnB func_ov128_020ebf58_inline() {
+    return &UnkStruct_020e90c0::AdvanceResultTimerThenChangeTally;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e9d44_inline() {
+    return &UnkStruct_020e90c0::AdvanceLowerThenRise;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e94b8_inline() {
+    return &UnkStruct_020e90c0::AdvanceTimerThenEnterOppositeRun;
+}
+
+static inline Unk020e90c0Fn func_ov128_020eb7b0_inline() {
+    return &UnkStruct_020e90c0::AdvanceMoveUntilIntroEnds;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e9588_inline() {
+    return &UnkStruct_020e90c0::AdvanceRunRight;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e91f8_inline() {
+    return &UnkStruct_020e90c0::AdvanceEndPoseRiseThenImages;
+}
+
+static inline Unk020e90c0Fn func_ov128_020e9f6c_inline() {
+    return &UnkStruct_020e90c0::AdvanceMoveInThenEnterPose;
+}
+
+s32 data_ov128_02100510[2] = {0x19, 0x2f};
+static inline Unk020e90c0Fn func_ov128_020e97e8_inline() {
+    return &UnkStruct_020e90c0::AdvanceTimerThenEnterRandomRun;
+}
+
+Unk020e90c0Fn gDasherStateAdvanceFuncs[9] = {
+    func_ov128_020e9960_inline(), func_ov128_020e97e8_inline(), func_ov128_020e96ac_inline(),
+    func_ov128_020e9588_inline(), func_ov128_020e94b8_inline(), func_ov128_020e93a4_inline(),
+    func_ov128_020e9348_inline(), func_ov128_020e9344_inline(), func_ov128_020e91f8_inline()};

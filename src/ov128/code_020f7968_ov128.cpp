@@ -31,24 +31,6 @@
 #include "main/code_02025f18.h"
 #include "ov127/code_02099c38_ov127.h"
 
-extern Unk020f8fb8Fn data_ov128_02100b20;
-extern Unk020f8fb8Fn data_ov128_02100b28;
-extern Unk020f7968Fn data_ov128_02100b30;
-extern Unk020f7968Fn data_ov128_02100b38;
-extern Unk020f7968Fn data_ov128_02100b40;
-extern Unk020f7968Fn data_ov128_02100b48;
-extern Unk020f7968Fn data_ov128_02100b58;
-extern Unk020f8fb8Fn data_ov128_02100b60;
-extern Unk020f7968Fn data_ov128_02100b68;
-extern Unk020f7968Fn data_ov128_02100b70;
-extern Unk020f7968Fn data_ov128_02100b80;
-extern Unk020f7968FnB data_ov128_02100b90;
-extern Unk020f7968FnB data_ov128_02100b98;
-extern Unk020f7968FnB data_ov128_02100ba0;
-extern Unk020f7968Fn data_ov128_02100ba8;
-extern Unk020f7968FnB data_ov128_02100bb0;
-extern Unk020f7968Fn data_ov128_02100bb8;
-
 UnkStruct_020f7968 *func_ov128_020fb27c() {
     return new UnkStruct_020f7968;
 }
@@ -76,23 +58,24 @@ extern u8 gCrashEndImages[];
 extern u8 gCrashImages[];
 extern u8 gCrashImageFrameCounts[];
 extern u8 gTopImageFrameCounts[];
+extern u8 gTopImages[];
 
-const s32 gFollowerTargetXSingle[1] = {0};
 const s32 gFollowerTargetYSingle[1] = {-28};
 const u8 gObstacleOrbitStartDirections[4] = {0, 0, 1, 1};
-const u16 gLayerMapOffsets[4] = {28672, 22528, 16384, 0};
-const s32 gFollowerTargetXPair[2] = {-8, 8};
-const u16 gObstacleOrbitStartAngles[4] = {0, 16384, 32768, 49152};
+const s32 gFollowerTargetXSingle[1] = {0};
 const s32 gFollowerTargetYPair[2] = {-28, -28};
-const s32 gFollowerTargetYTriple[3] = {-28, -30, -28};
+const u16 gObstacleOrbitStartAngles[4] = {0, 16384, 32768, 49152};
+const s32 gFollowerTargetXPair[2] = {-8, 8};
+const u16 gLayerMapOffsets[4] = {28672, 22528, 16384, 0};
 const s32 gFollowerTargetXTriple[3] = {-12, 0, 12};
 const s32 gDecorPosX[3] = {48, 112, 176};
+const s32 gFollowerTargetYTriple[3] = {-28, -30, -28};
 const s32 gObstacleOrbitStartOffsetX[4] = {112, 0, -112, 0};
 const s32 gObstacleOrbitStartOffsetY[4] = {0, 84, 0, -84};
 
-u8 gTopImages[8] = {18, 19, 20, 21, 22, 23, 24, 25};
-u8 gHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
+s32 data_ov128_02100b50[2] = {0x23, 0x2f};
 u8 gHurtImages[12] = {6, 7, 8, 7, 8, 7, 8, 7, 6, 0, 0, 0};
+u8 gHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
 const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTargetXSingle, gFollowerTargetXPair,
                                          gFollowerTargetXTriple};
 const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTargetYSingle, gFollowerTargetYPair,
@@ -1596,13 +1579,108 @@ void UnkStruct_020f7968::AdvanceMicPrompt() {
     }
 }
 
-Unk020f7968FnB gClimbStateAdvanceFuncs[4] = {data_ov128_02100b90, data_ov128_02100b98, data_ov128_02100ba0,
-                                             data_ov128_02100bb0};
+static inline Unk020f7968Fn func_ov128_020fa0d0_inline();
+static inline Unk020f7968Fn func_ov128_020f9da8_inline();
+static inline Unk020f7968Fn func_ov128_020f9fd8_inline();
+static inline Unk020f7968FnB func_ov128_020fa964_inline();
+static inline Unk020f8fb8Fn func_ov128_020f8fb8_inline();
+static inline Unk020f7968Fn func_ov128_020f9e04_inline();
+static inline Unk020f7968FnB func_ov128_020fa800_inline();
+static inline Unk020f7968Fn func_ov128_020f9ec8_inline();
 
-Unk020f7968Fn gPlayerStateAdvanceFuncs[6] = {data_ov128_02100b70, data_ov128_02100b68, data_ov128_02100ba8,
-                                             data_ov128_02100b38, data_ov128_02100b58, data_ov128_02100b40};
+static inline Unk020f7968Fn func_ov128_020f9f3c_inline() {
+    return &UnkStruct_020f7968::AdvanceRiseThenStandAtTop;
+}
 
-Unk020f8fb8Fn gFollowerStateAdvanceFuncs[3] = {data_ov128_02100b20, data_ov128_02100b28, data_ov128_02100b60};
+u8 gPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
+static inline Unk020f7968FnB func_ov128_020fa8ec_inline() {
+    return &UnkStruct_020f7968::AdvanceCountdownThenStartRun;
+}
 
-Unk020f7968Fn gObstacleStateAdvanceFuncs[4] = {data_ov128_02100b30, data_ov128_02100b48, data_ov128_02100b80,
-                                               data_ov128_02100bb8};
+static inline Unk020f7968FnB func_ov128_020fa890_inline() {
+    return &UnkStruct_020f7968::EnterEndStateOrAdvanceRun;
+}
+
+Unk020f7968FnB gClimbStateAdvanceFuncs[4] = {func_ov128_020fa964_inline(), func_ov128_020fa8ec_inline(),
+                                             func_ov128_020fa890_inline(), func_ov128_020fa800_inline()};
+
+static inline Unk020f7968Fn func_ov128_020f8078_inline() {
+    return &UnkStruct_020f7968::AdvanceOrbit;
+}
+
+u8 gTopImageFrameCounts[8] = {6, 1, 2, 5, 13, 2, 4, 8};
+u8 gCrashImages[8] = {11, 12, 13, 14, 15, 16, 15, 0};
+u8 gCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 120, 0};
+static inline Unk020f8fb8Fn func_ov128_020f9390_inline() {
+    return &UnkStruct_020f7968::EnterFollowStateAtPlayer;
+}
+
+static inline Unk020f8fb8Fn func_ov128_020f8a5c_inline() {
+    return &UnkStruct_020f7968::AdvanceMicStateSteps;
+}
+
+Unk020f7968Fn gPlayerStateAdvanceFuncs[6] = {func_ov128_020fa0d0_inline(), func_ov128_020f9fd8_inline(),
+                                             func_ov128_020f9f3c_inline(), func_ov128_020f9ec8_inline(),
+                                             func_ov128_020f9e04_inline(), func_ov128_020f9da8_inline()};
+
+static inline Unk020f7968Fn func_ov128_020f83b8_inline() {
+    return &UnkStruct_020f7968::AdvanceTimerThenEnterMoveState;
+}
+
+static inline Unk020f7968Fn func_ov128_020fa0d0_inline() {
+    return &UnkStruct_020f7968::EnterFlyStateAfterCountdown;
+}
+
+static inline Unk020f7968Fn func_ov128_020f8204_inline() {
+    return &UnkStruct_020f7968::AdvanceMoveToSideEdge;
+}
+
+Unk020f8fb8Fn gFollowerStateAdvanceFuncs[3] = {func_ov128_020f9390_inline(), func_ov128_020f8fb8_inline(),
+                                               func_ov128_020f8a5c_inline()};
+
+static inline Unk020f7968Fn func_ov128_020f9da8_inline() {
+    return &UnkStruct_020f7968::AdvanceTimerThenSetCrashEndImages;
+}
+
+static inline Unk020f7968Fn func_ov128_020f9fd8_inline() {
+    return &UnkStruct_020f7968::AdvanceMicFlyUntilTop;
+}
+
+static inline Unk020f7968Fn func_ov128_020f8174_inline() {
+    return &UnkStruct_020f7968::AdvanceTimerFlippingDirection;
+}
+
+static inline Unk020f7968FnB func_ov128_020fa964_inline() {
+    return &UnkStruct_020f7968::StartCountdownAndMarker;
+}
+
+Unk020f7968Fn gObstacleStateAdvanceFuncs[4] = {func_ov128_020f83b8_inline(), func_ov128_020f8204_inline(),
+                                               func_ov128_020f8174_inline(), func_ov128_020f8078_inline()};
+
+u8 gFallImageFrameCounts[4] = {4, 4, 5, 5};
+u8 data_ov128_02100b08[4] = {9, 6, 4, 120};
+u8 gFlyImageFrameCounts[4] = {120, 4, 4, 0};
+u8 data_ov128_02100af4[4] = {26, 27, 28, 15};
+u8 gStartImages[4] = {0, 1, 2, 1};
+u8 gFallImages[4] = {6, 7, 9, 10};
+u8 gStartImageFrameCounts[4] = {12, 12, 12, 12};
+u8 gFlyImages[4] = {3, 4, 5, 0};
+u8 gCrashEndImages[4] = {17, 15, 17, 15};
+u8 gCrashEndImageFrameCounts[4] = {200, 8, 10, 8};
+static inline Unk020f8fb8Fn func_ov128_020f8fb8_inline() {
+    return &UnkStruct_020f7968::EnterMicStateOrAdvanceOffsets;
+}
+
+static inline Unk020f7968Fn func_ov128_020f9e04_inline() {
+    return &UnkStruct_020f7968::AdvanceFallUntilGround;
+}
+
+static inline Unk020f7968FnB func_ov128_020fa800_inline() {
+    return &UnkStruct_020f7968::AdvanceCounterThenFinishRun;
+}
+
+static inline Unk020f7968Fn func_ov128_020f9ec8_inline() {
+    return &UnkStruct_020f7968::EnterFlyStateWhenHurtImagesEnd;
+}
+
+u8 gTopImages[8] = {18, 19, 20, 21, 22, 23, 24, 25};

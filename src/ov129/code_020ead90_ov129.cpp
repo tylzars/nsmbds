@@ -35,8 +35,8 @@ const s32 gMultiSlideRowLengths[3] = {4, 6, 5};
 const s32 gMultiFirstRowEndCounts[3] = {4, 6, 5};
 const s32 gMultiSecondRowEndCounts[3] = {8, 0xc, 0xa};
 const s32 gMultiFourthRowEndCounts[3] = {0x10, 0x12, 0x14};
-u16 *gMultiCardSlotTables[3] = {gMultiCardSlotsSixteen, gMultiCardSlotsEighteen, gMultiCardSlotsTwenty};
 u16 gMultiCardImageShownFrames[6] = {8, 6, 4, 6, 0x18, 0x18};
+u16 *gMultiCardSlotTables[3] = {gMultiCardSlotsSixteen, gMultiCardSlotsEighteen, gMultiCardSlotsTwenty};
 s32 data_ov129_0211a450[4] = {0x12, 0xe, 0xd, 0x2f};
 Unk02118e0c data_ov129_0211a460 = {(void *) func_ov129_020ec1c4, 0x16e016e, 2, 6, data_ov129_0211a450};
 u16 gMultiCardSlotsSixteen[32] = {0x50, 0xa8, 0x70, 0xa8, 0x90, 0xa8, 0xb0, 0xa8, 0x50, 0x78, 0x70,
@@ -60,17 +60,108 @@ void *gMultiCardImages[23] = {
     data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48, data_ov127_020b2d40.mUnk_4c,
     data_ov127_020b2d40.mUnk_50, data_ov127_020b2d40.mUnk_54, data_ov127_020b2d40.mUnk_58};
 
-Unk020ead90FnB gMultiPairStateAdvanceFuncs[5] = {data_ov129_0211a3b0, data_ov129_0211a410, data_ov129_0211a3c8,
-                                                 data_ov129_0211a3d0, data_ov129_0211a3a8};
+static inline Unk020ead90FnB func_ov129_020ebeec_inline();
+static inline Unk020ead90FnB func_ov129_020ebf34_inline();
+static inline Unk020ead90FnB func_ov129_020eb6e8_inline();
+static inline Unk020ead90FnB func_ov129_020eb9c8_inline();
+static inline Unk020ead90FnB func_ov129_020ebecc_inline();
+static inline Unk020ead90FnB func_ov129_020ebe88_inline();
+static inline Unk020ead90FnB func_ov129_020eb88c_inline();
 
-Unk020ead90FnB gMultiPairDealStepAdvanceFuncs[6] = {data_ov129_0211a400, data_ov129_0211a3c0, data_ov129_0211a3a0,
-                                                    data_ov129_0211a430, data_ov129_0211a428, data_ov129_0211a418};
+static inline Unk020ead90FnB func_ov129_020ebe64_inline() {
+    return &UnkStruct_020ead90::AdvanceCardsAndTimer;
+}
 
-Unk020ead90FnB gMultiPairResultStepAdvanceFuncs[2] = {data_ov129_0211a3f0, (Unk020ead90FnB) data_ov129_0211a398};
+static inline Unk020ead90FnB func_ov129_020eb6e4_inline() {
+    return (Unk020ead90FnB) &UnkStruct_020ead90::func_ov129_020eb6e4;
+}
 
-Unk020ead90Fn gMultiPairCardStateAdvanceFuncs[7] = {data_ov129_0211a3d8, data_ov129_0211a3b8, data_ov129_0211a408,
-                                                    data_ov129_0211a3f8, data_ov129_0211a3e8, data_ov129_0211a3e0,
-                                                    data_ov129_0211a420};
+static inline Unk020ead90Fn func_ov129_020eb558_inline() {
+    return &UnkStruct_020ead90::NopCardStateHandler;
+}
+
+static inline Unk020ead90FnB func_ov129_020eb964_inline() {
+    return &UnkStruct_020ead90::AdvanceDealSecondRow;
+}
+
+static inline Unk020ead90FnB func_ov129_020eb8f0_inline() {
+    return &UnkStruct_020ead90::AdvanceDealThirdRow;
+}
+
+Unk020ead90FnB gMultiPairStateAdvanceFuncs[5] = {func_ov129_020ebf34_inline(), func_ov129_020ebeec_inline(),
+                                                 func_ov129_020ebecc_inline(), func_ov129_020ebe88_inline(),
+                                                 func_ov129_020ebe64_inline()};
+
+static inline Unk020ead90Fn func_ov129_020eb324_inline() {
+    return &UnkStruct_020ead90::AdvanceCardOpenThenHideMarkers;
+}
+
+static inline Unk020ead90FnB func_ov129_020eba2c_inline2() {
+    return &UnkStruct_020ead90::StartDealSequenceAfterCycle;
+}
+
+static inline Unk020ead90Fn func_ov129_020eb55c_inline() {
+    return &UnkStruct_020ead90::AdvanceCardToSlot;
+}
+
+static inline Unk020ead90FnB func_ov129_020ebeec_inline() {
+    return &UnkStruct_020ead90::AdvanceDealStepAndCards;
+}
+
+static inline Unk020ead90FnB func_ov129_020ebf34_inline() {
+    return &UnkStruct_020ead90::SetupCardsAndEnterDealState;
+}
+
+static inline Unk020ead90FnB func_ov129_020eb7c4_inline() {
+    return &UnkStruct_020ead90::EnterMatchStateAndBlinkEntry;
+}
+
+Unk020ead90FnB gMultiPairDealStepAdvanceFuncs[6] = {func_ov129_020eba2c_inline2(), func_ov129_020eb9c8_inline(),
+                                                    func_ov129_020eb964_inline(),  func_ov129_020eb8f0_inline(),
+                                                    func_ov129_020eb88c_inline(),  func_ov129_020eb7c4_inline()};
+
+static inline Unk020ead90Fn func_ov129_020eb320_inline() {
+    return &UnkStruct_020ead90::func_ov129_020eb320;
+}
+
+static inline Unk020ead90Fn func_ov129_020eb290_inline() {
+    return &UnkStruct_020ead90::AdvanceCardClose;
+}
+
+Unk020ead90FnB gMultiPairResultStepAdvanceFuncs[2] = {func_ov129_020eb6e8_inline(), func_ov129_020eb6e4_inline()};
+
+static inline Unk020ead90FnB func_ov129_020eb6e8_inline() {
+    return &UnkStruct_020ead90::AdvanceResultTimerThenShowRank;
+}
+
+static inline Unk020ead90FnB func_ov129_020eb9c8_inline() {
+    return &UnkStruct_020ead90::AdvanceDealFirstRow;
+}
+
+static inline Unk020ead90FnB func_ov129_020ebecc_inline() {
+    return &UnkStruct_020ead90::AdvanceCardsAndResolvePair;
+}
+
+static inline Unk020ead90FnB func_ov129_020ebe88_inline() {
+    return &UnkStruct_020ead90::AdvanceResultStep;
+}
+
+static inline Unk020ead90FnB func_ov129_020eb88c_inline() {
+    return &UnkStruct_020ead90::AdvanceDealFourthRow;
+}
+
+static inline Unk020ead90Fn func_ov129_020eb3e0_inline() {
+    return &UnkStruct_020ead90::AdvanceCardUntilPressed;
+}
+
+static inline Unk020ead90Fn func_ov129_020eb180_inline() {
+    return &UnkStruct_020ead90::AdvanceCardSlideOff;
+}
+
+Unk020ead90Fn gMultiPairCardStateAdvanceFuncs[7] = {func_ov129_020eb55c_inline(), func_ov129_020eb558_inline(),
+                                                    func_ov129_020eb3e0_inline(), func_ov129_020eb324_inline(),
+                                                    func_ov129_020eb320_inline(), func_ov129_020eb290_inline(),
+                                                    func_ov129_020eb180_inline()};
 
 s32 UnkStruct_020ead90::func_v0() {
     data_0208b594 = 17;

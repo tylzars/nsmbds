@@ -10,7 +10,11 @@ delinks.txt (main, ITCM, DTCM). Run `ninja report` first so the objects exist. E
 
   check_units.py
 """
+import multiprocessing
+import os
 import re
+import struct
+from bisect import bisect_left
 
 from elftools.elf.elffile import ELFFile
 import sys
@@ -30,18 +34,29 @@ def linked_names():
     if not linked.exists():
         return None
     with open(linked, "rb") as f:
-        return {sym.name for sym in ELFFile(f).get_section_by_name(".symtab").iter_symbols()}
+        elf = ELFFile(f)
+        symtab = elf.get_section_by_name(".symtab")
+        # read straight from the table (one symbol at a time through ELFFile takes seconds for the whole link): each
+        # symbol's name offset into the string table, the name decoded as ELFFile decodes it
+        data, strtab = symtab.data(), elf.get_section(symtab["sh_link"]).data()
+        size, endian = symtab["sh_entsize"], "<" if elf.little_endian else ">"
+        names = set()
+        for (off,) in struct.iter_unpack(endian + "I" + f"{size - 4}x", data):
+            raw = strtab[off:strtab.index(b"\0", off)]
+            names.add(raw.decode("utf-8", errors="replace") if raw else "")
+        return names
 
 
-def check_module(module, linked):
-    """Prints one line per unit of the module; returns the number of units with problems."""
+def load_module(module, linked):
+    """What check_unit reads for one module, or None for a module without a delinks.txt."""
     cfg, extracted, _ = module_paths(module)
     if not (cfg / "delinks.txt").is_file():
-        return 0
+        return None
     text = (cfg / "symbols.txt").read_text()
     funcs = sorted((int(m.group(3), 16), int(m.group(2), 16), m.group(1)) for m in SYM.finditer(text))
     labels = set(re.findall(r"^(\S+) kind:label", text, re.M))
-    data_starts = {int(m.group(2), 16): m.group(1) for m in re.finditer(r"^(\S+) kind:data\S* addr:(0x[0-9a-f]+)", text, re.M)}
+    data_starts = {int(m.group(2), 16): m.group(1)
+                   for m in re.finditer(r"^(\S+) kind:data\S* addr:(0x[0-9a-f]+)", text, re.M)}
     # `place <stub>.o <function or .text> <unit>.o` edits: the stub's range is compiled in <unit>
     placed = {}
     edits = cfg / "lcf_edits.txt"
@@ -56,72 +71,85 @@ def check_module(module, linked):
         if t:
             units.append((int(t.group(1), 16), int(t.group(2), 16), m.group(1), "complete" in m.group(2)))
     units.sort()
-    base = module_base(module)
-    code = extracted.read_bytes()
-    failed = 0
-    for i, (start, end, src, done) in enumerate(units):
-        probs = []
-        stripped = []
-        orig = [f for f in funcs if start <= f[0] < end]
-        data_only = not orig and start in data_starts  # a unit of data only (an assembled table)
-        # An assembler unit may open with padding or a table and carry pools and tables after its last routine.
-        assembled = src.endswith(".s")
-        if (not orig or orig[0][0] != start) and not data_only and not assembled:
-            probs.append(f"start {start:#x} is not a function start")
-        if start % 4 or end % 4:
-            # The linker places every section on a 4-byte boundary: an end at a halfword (after a Thumb function)
-            # moves everything after the unit. End the range after the padding.
-            probs.append(f"range {start:#x}-{end:#x} is not 4-byte aligned")
-        last = max((f[0] + f[1] for f in orig), default=end if data_only else start)
-        if last > end:
-            probs.append(f"a function runs past the end ({last:#x})")
-        elif any(code[last - base:end - base]) and not assembled:
-            probs.append(f"non-zero bytes after the last function ({last:#x}-{end:#x})")
-        if i + 1 < len(units) and units[i + 1][0] < end:
-            probs.append(f"overlaps {units[i + 1][2]}")
-        obj = BUILD / re.sub(r"\.(c|cpp|s)$", ".o", src)
-        place = placed.get(Path(src).stem)
-        if place:
-            unit_src = next(u for u in sources if Path(u).stem == place[1])
-            obj = BUILD / re.sub(r"\.(c|cpp|s)$", ".o", unit_src)
-        if obj.exists():
-            # every defined function symbol, whatever its binding (inline C++ functions get an unusual one)
-            with open(obj, "rb") as f:
-                elf = ELFFile(f)
-                kind = "STT_OBJECT" if data_only else "STT_FUNC"  # a data unit holds objects, a code unit functions
-                syms_ = [sym for sym in elf.get_section_by_name(".symtab").iter_symbols()
-                         if sym["st_info"]["type"] == kind and sym["st_shndx"] != "SHN_UNDEF"
-                         and not sym.name.startswith(("$", "@", "."))]
-                defined = {sym.name for sym in syms_}
-                # the copies mwcc emits of another class's inline functions (STB_WEAK, or its processor-specific
-                # bind 13/14): the link keeps one of them, wherever the ROM has it, so they are no unit problem
-                weak = {sym.name for sym in syms_ if sym["st_info"]["bind"] == "STB_WEAK"
-                        or isinstance(sym["st_info"]["bind"], int) and sym["st_info"]["bind"] >= 13}
-            if place and place[0] != ".text":
-                defined &= {place[0]}  # one function placed from a unit defining others
-            # a data-only unit holds every data symbol in its range
-            names = {f[2] for f in orig} | ({n for a, n in data_starts.items() if start <= a < end} if data_only else set())
-            if missing := sorted(names - defined - labels):
-                probs.append("in the range but not in the source: " + ", ".join(missing))
-            variants = {XTOR.sub(r"\1?\2", n) for n in names}
-            extra = sorted(n for n in defined - names if XTOR.sub(r"\1?\2", n) not in variants and n not in weak)
-            if done and linked is not None:
-                stripped = [n for n in extra if n not in linked]
-                extra = [n for n in extra if n in linked]
-            if extra:
-                probs.append("in the source but not in the range: " + ", ".join(extra))
-        else:
-            probs.append("no object (run ninja report)")
-        failed += bool(probs)
-        state = "linked " if done else "pending"
-        note = f" (stripped by the link: {', '.join(stripped)})" if stripped else ""
-        print(f"{module:5} {state} {src:44} {start:#x}-{end:#x} " + ("; ".join(probs) or "OK") + note)
-    return failed
+    return (module, linked, funcs, [f[0] for f in funcs], labels, data_starts, placed, sources, units,
+            module_base(module), extracted.read_bytes())
+
+
+MODS = []  # load_module() of every module with units; set before the worker processes are forked
+
+
+def check_unit(job):
+    """(True if the unit has problems, its line) for job (module index in MODS, unit index)."""
+    module, linked, funcs, addrs, labels, data_starts, placed, sources, units, base, code = MODS[job[0]]
+    i = job[1]
+    start, end, src, done = units[i]
+    probs = []
+    stripped = []
+    orig = funcs[bisect_left(addrs, start):bisect_left(addrs, end)]
+    data_only = not orig and start in data_starts  # a unit of data only (an assembled table)
+    # An assembler unit may open with padding or a table and carry pools and tables after its last routine.
+    assembled = src.endswith(".s")
+    if (not orig or orig[0][0] != start) and not data_only and not assembled:
+        probs.append(f"start {start:#x} is not a function start")
+    if start % 4 or end % 4:
+        # The linker places every section on a 4-byte boundary: an end at a halfword (after a Thumb function)
+        # moves everything after the unit. End the range after the padding.
+        probs.append(f"range {start:#x}-{end:#x} is not 4-byte aligned")
+    last = max((f[0] + f[1] for f in orig), default=end if data_only else start)
+    if last > end:
+        probs.append(f"a function runs past the end ({last:#x})")
+    elif any(code[last - base:end - base]) and not assembled:
+        probs.append(f"non-zero bytes after the last function ({last:#x}-{end:#x})")
+    if i + 1 < len(units) and units[i + 1][0] < end:
+        probs.append(f"overlaps {units[i + 1][2]}")
+    obj = BUILD / re.sub(r"\.(c|cpp|s)$", ".o", src)
+    place = placed.get(Path(src).stem)
+    if place:
+        unit_src = next(u for u in sources if Path(u).stem == place[1])
+        obj = BUILD / re.sub(r"\.(c|cpp|s)$", ".o", unit_src)
+    if obj.exists():
+        # every defined function symbol, whatever its binding (inline C++ functions get an unusual one)
+        with open(obj, "rb") as f:
+            elf = ELFFile(f)
+            kind = "STT_OBJECT" if data_only else "STT_FUNC"  # a data unit holds objects, a code unit functions
+            syms_ = [sym for sym in elf.get_section_by_name(".symtab").iter_symbols()
+                     if sym["st_info"]["type"] == kind and sym["st_shndx"] != "SHN_UNDEF"
+                     and not sym.name.startswith(("$", "@", "."))]
+            defined = {sym.name for sym in syms_}
+            # the copies mwcc emits of another class's inline functions (STB_WEAK, or its processor-specific
+            # bind 13/14): the link keeps one of them, wherever the ROM has it, so they are no unit problem
+            weak = {sym.name for sym in syms_ if sym["st_info"]["bind"] == "STB_WEAK"
+                    or isinstance(sym["st_info"]["bind"], int) and sym["st_info"]["bind"] >= 13}
+        if place and place[0] != ".text":
+            defined &= {place[0]}  # one function placed from a unit defining others
+        # a data-only unit holds every data symbol in its range
+        names = {f[2] for f in orig} | ({n for a, n in data_starts.items() if start <= a < end} if data_only else set())
+        if missing := sorted(names - defined - labels):
+            probs.append("in the range but not in the source: " + ", ".join(missing))
+        variants = {XTOR.sub(r"\1?\2", n) for n in names}
+        extra = sorted(n for n in defined - names if XTOR.sub(r"\1?\2", n) not in variants and n not in weak)
+        if done and linked is not None:
+            stripped = [n for n in extra if n not in linked]
+            extra = [n for n in extra if n in linked]
+        if extra:
+            probs.append("in the source but not in the range: " + ", ".join(extra))
+    else:
+        probs.append("no object (run ninja report)")
+    state = "linked " if done else "pending"
+    note = f" (stripped by the link: {', '.join(stripped)})" if stripped else ""
+    return bool(probs), f"{module:5} {state} {src:44} {start:#x}-{end:#x} " + ("; ".join(probs) or "OK") + note
 
 
 def main():
     linked = linked_names()
-    failed = sum(check_module(m, linked) for m in modules())
+    MODS[:] = [d for d in (load_module(m, linked) for m in modules()) if d]
+    # one line per unit, module by module in unit order; the units are read in forked worker processes
+    jobs = [(k, i) for k, d in enumerate(MODS) for i in range(len(d[8]))]
+    failed = 0
+    with multiprocessing.get_context("fork").Pool(min(8, os.cpu_count() or 1)) as pool:
+        for bad, line in pool.imap(check_unit, jobs, chunksize=16):
+            failed += bad
+            print(line)
     # summary last: verify.sh shows a check's last line
     print(f"{failed} unit(s) with problems")
     sys.exit(1 if failed else 0)

@@ -205,29 +205,7 @@ public:
 };
 
 typedef void (UnkStruct_020f9824::*Unk020f9824Fn)(s32);
-extern Unk020f9824Fn data_ov129_0211ac14;
-extern Unk020f9824Fn data_ov129_0211ac34;
-extern Unk020f9824Fn data_ov129_0211ac44;
-extern Unk020f9824Fn data_ov129_0211ac94;
-extern Unk020f9824Fn data_ov129_0211ac9c;
-extern Unk020f9824Fn data_ov129_0211aca4;
-extern Unk020f9824Fn data_ov129_0211acac;
 typedef void (UnkStruct_020f9824::*Unk020f9824FnB)();
-extern Unk020f9824FnB data_ov129_0211abfc;
-extern Unk020f9824FnB data_ov129_0211ac04;
-extern Unk020f9824FnB data_ov129_0211ac0c;
-extern Unk020f9824FnB data_ov129_0211ac1c;
-extern Unk020f9824FnB data_ov129_0211ac24;
-extern Unk020f9824FnB data_ov129_0211ac2c;
-extern Unk020f9824FnB data_ov129_0211ac3c;
-extern Unk020f9824FnB data_ov129_0211ac4c;
-extern Unk020f9824FnB data_ov129_0211ac54;
-extern Unk020f9824FnB data_ov129_0211ac5c;
-extern Unk020f9824FnB data_ov129_0211ac64;
-extern Unk020f9824FnB data_ov129_0211ac6c;
-extern Unk020f9824FnB data_ov129_0211ac74;
-extern Unk020f9824FnB data_ov129_0211ac7c;
-extern Unk020f9824FnB data_ov129_0211ac8c;
 
 extern Unk020f9824Fn gMultiGridCellStateAdvanceFuncs[];
 extern Unk020f9824FnB gMultiGridStateAdvanceFuncs[];

@@ -1537,24 +1537,124 @@ void UnkStruct_020f0ae8::DrawBonuses() {
     }
 }
 
-Unk020f0ae8Fn gMultiShotStateAdvanceFuncs[4] = {data_ov129_0211a8d4, data_ov129_0211a8a4, data_ov129_0211a8fc,
-                                                data_ov129_0211a8b4};
+static inline Unk020f0ae8Fn func_ov129_020f2130_inline();
+static inline Unk020f0ae8Fn func_ov129_020f46a4_inline();
+static inline Unk020f0ae8Fn func_ov129_020f2d80_inline();
+static inline Unk020f0ae8Fn func_ov129_020f4038_inline();
+static inline Unk020f0ae8Fn func_ov129_020f2360_inline();
+static inline Unk020f0ae8Fn func_ov129_020f2c50_inline();
 
-Unk020f0ae8Fn gMultiFlyerStateAdvanceFuncs[4] = {data_ov129_0211a8bc, data_ov129_0211a8ac, data_ov129_0211a884,
-                                                 data_ov129_0211a8dc};
+static inline Unk020f0ae8Fn func_ov129_020f254c_inline() {
+    return &UnkStruct_020f0ae8::AdvanceOrbitUntilRepeatsEnd;
+}
 
-Unk020f0ae8Fn gMultiFlyerSweepStepAdvanceFuncs[4] = {(Unk020f0ae8Fn) data_ov129_0211a914, data_ov129_0211a934,
-                                                     data_ov129_0211a92c, data_ov129_0211a924};
+static inline Unk020f0ae8Fn func_ov129_020f44f8_inline() {
+    return &UnkStruct_020f0ae8::AdvanceFlightThenEnterRemove;
+}
 
-Unk020f0ae8Fn gMultiFlyerOrbitStepAdvanceFuncs[3] = {(Unk020f0ae8Fn) data_ov129_0211a90c, data_ov129_0211a904,
-                                                     data_ov129_0211a8e4};
+static inline Unk020f0ae8Fn func_ov129_020f2198_inline() {
+    return &UnkStruct_020f0ae8::AdvanceWaveUntilOffScreen;
+}
 
-Unk020f0ae8Fn gMultiFlyerWaveStepAdvanceFuncs[3] = {(Unk020f0ae8Fn) data_ov129_0211a8ec, data_ov129_0211a89c,
-                                                    data_ov129_0211a88c};
+static inline Unk020f0ae8Fn func_ov129_020f4128_inline() {
+    return &UnkStruct_020f0ae8::AdvanceDragThenLaunchOnRelease;
+}
 
-Unk020f0ae8Fn gMultiBonusStateAdvanceFuncs[3] = {data_ov129_0211a894, data_ov129_0211a8cc, data_ov129_0211a91c};
+Unk020f0ae8Fn gMultiShotStateAdvanceFuncs[4] = {func_ov129_020f4038_inline(), func_ov129_020f4128_inline(),
+                                                func_ov129_020f44f8_inline(), func_ov129_020f46a4_inline()};
 
-Unk020f0ae8Fn gMultiFlyerMarkerStateAdvanceFuncs[2] = {data_ov129_0211a8c4, data_ov129_0211a8f4};
+static inline Unk020f0ae8Fn func_ov129_020f2d38_inline() {
+    return &UnkStruct_020f0ae8::AdvanceSweep;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f27c4_inline() {
+    return &UnkStruct_020f0ae8::AdvanceOrbit;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f2408_inline() {
+    return &UnkStruct_020f0ae8::AdvanceOrbitUntilOffScreen;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f1c68_inline() {
+    return &UnkStruct_020f0ae8::ShowAndEnterFollowState;
+}
+
+Unk020f0ae8Fn gMultiFlyerStateAdvanceFuncs[4] = {func_ov129_020f2d80_inline(), func_ov129_020f2d38_inline(),
+                                                 func_ov129_020f27c4_inline(), func_ov129_020f2360_inline()};
+
+static inline Unk020f0ae8Fn func_ov129_020f29fc_inline() {
+    return &UnkStruct_020f0ae8::AdvanceSweepMove;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f2994_inline() {
+    return &UnkStruct_020f0ae8::AdvanceSweepPause;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f288c_inline() {
+    return &UnkStruct_020f0ae8::AdvanceSweepUntilOffScreen;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f1a50_inline() {
+    return &UnkStruct_020f0ae8::AdvanceFloatAwayThenAddBonus;
+}
+
+Unk020f0ae8Fn gMultiFlyerSweepStepAdvanceFuncs[4] = {func_ov129_020f2c50_inline(), func_ov129_020f29fc_inline(),
+                                                     func_ov129_020f2994_inline(), func_ov129_020f288c_inline()};
+
+static inline Unk020f0ae8Fn func_ov129_020f2c50_inline() {
+    return (Unk020f0ae8Fn) &UnkStruct_020f0ae8::StartSweep;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f2674_inline() {
+    return (Unk020f0ae8Fn) &UnkStruct_020f0ae8::StartOrbit;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f2d80_inline() {
+    return &UnkStruct_020f0ae8::EnterRandomPatternState;
+}
+
+Unk020f0ae8Fn gMultiFlyerOrbitStepAdvanceFuncs[3] = {func_ov129_020f2674_inline(), func_ov129_020f254c_inline(),
+                                                     func_ov129_020f2408_inline()};
+
+static inline Unk020f0ae8Fn func_ov129_020f1700_inline() {
+    return &UnkStruct_020f0ae8::func_ov129_020f1700;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f225c_inline() {
+    return (Unk020f0ae8Fn) &UnkStruct_020f0ae8::StartWave;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f46a4_inline() {
+    return &UnkStruct_020f0ae8::RemoveShot;
+}
+
+Unk020f0ae8Fn gMultiFlyerWaveStepAdvanceFuncs[3] = {func_ov129_020f225c_inline(), func_ov129_020f2198_inline(),
+                                                    func_ov129_020f2130_inline()};
+
+static inline Unk020f0ae8Fn func_ov129_020f4038_inline() {
+    return &UnkStruct_020f0ae8::AdvanceUntilGrabbedThenEnterDrag;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f1c20_inline() {
+    return &UnkStruct_020f0ae8::AdvanceFollowFlyer;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f1770_inline() {
+    return &UnkStruct_020f0ae8::FollowFlyerAndRefreshTilt;
+}
+
+Unk020f0ae8Fn gMultiBonusStateAdvanceFuncs[3] = {func_ov129_020f1c68_inline(), func_ov129_020f1c20_inline(),
+                                                 func_ov129_020f1a50_inline()};
+
+static inline Unk020f0ae8Fn func_ov129_020f2130_inline() {
+    return &UnkStruct_020f0ae8::RemoveFlyer;
+}
+
+static inline Unk020f0ae8Fn func_ov129_020f2360_inline() {
+    return &UnkStruct_020f0ae8::AdvanceWave;
+}
+
+Unk020f0ae8Fn gMultiFlyerMarkerStateAdvanceFuncs[2] = {func_ov129_020f1770_inline(), func_ov129_020f1700_inline()};
 
 const u8 gContactSparkImageIndices[4] = {2, 0, 1, 2};
 const u16 gContactSparkImageFrameCounts[4] = {8, 3, 2, 2};

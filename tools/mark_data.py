@@ -13,6 +13,7 @@ A section dsd names .autobss_<n> / .autodata_<n> (a unit's .bss / .data placed i
 Run on the delinked objects after `dsd delink` and on each compiled object. Arguments may also come from a shell-quoted response file (`@path`).
 """
 import re
+import os
 import shlex
 import shutil
 import struct
@@ -72,6 +73,11 @@ for path in map(Path, paths):
             secs = [s.name for s in ELFFile(fh).iter_sections() if s.name and s.name != ".shstrtab"]
         subprocess.run([OBJCOPY, "--strip-all"] + [a for n in secs for a in ("-R", n)] + [str(have), str(path)],
                        check=True)
+    elif path.name.startswith("_dsd_gap@") and path.exists() and have is not None \
+            and path.stat().st_mtime < have.stat().st_mtime:
+        # an empty gap object dsd did not write this run: its bytes stay, its time follows the run, else ninja
+        # sees the delink step as never finished after any config change (a stale report in verify --rom)
+        os.utime(path)
 
 for path in map(Path, paths):
     with open(path, "rb") as fh:

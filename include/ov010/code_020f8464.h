@@ -57,15 +57,6 @@ struct Unk02127478 {
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-extern Unk02127324Fn gCarryingSegmentChainInitialFunc;
-extern Unk02127324Fn data_ov010_02127438;
-extern Unk02127324Fn data_ov010_02127440;
-extern Unk02127324Fn gAdvanceAngleToUprightFunc;
-extern Unk02127324Fn data_ov010_02127450;
-extern Unk02127324Fn data_ov010_02127458;
-extern Unk02127324Fn data_ov010_02127460;
-extern Unk02127324Fn gAdvanceCarryToTargetAngleFunc;
-extern Unk02127324Fn gAdvanceCarryUntilTimerFunc;
 extern ChainParams gChainParams[];
 extern ChainParams gDefaultChainParams;
 extern u32 gNinePartQuadFileIds[5];

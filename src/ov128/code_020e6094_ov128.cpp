@@ -36,34 +36,6 @@
 const s32 gLargeStepOffsets[5] = {0x2, -0x2, 0x2, -0x2, 0x2};
 const s32 gSmallStepOffsets[5] = {0x1, -0x1, 0x1, -0x1, 0x1};
 
-extern Unk020e6094FnB data_ov128_020ffea4;
-extern Unk020e6094FnB data_ov128_020ffeac;
-extern Unk020e6094FnB data_ov128_020ffeb4;
-extern Unk020e6094FnB data_ov128_020ffec4;
-extern Unk020e6094FnB data_ov128_020ffecc;
-extern Unk020e6094FnA data_ov128_020ffed4;
-extern Unk020e6094FnA data_ov128_020ffedc;
-extern Unk020e6094FnB data_ov128_020ffee4;
-extern Unk020e6094FnB data_ov128_020ffeec;
-extern Unk020e6094FnB data_ov128_020ffef4;
-extern Unk020e6094FnA data_ov128_020ffefc;
-extern Unk020e6094FnB data_ov128_020fff04;
-extern Unk020e6094FnB data_ov128_020fff0c;
-extern Unk020e6094FnB data_ov128_020fff14;
-extern Unk020e6094FnB data_ov128_020fff1c;
-extern Unk020e6094FnA data_ov128_020fff24;
-extern Unk020e6094FnB data_ov128_020fff2c;
-extern Unk020e6094FnB data_ov128_020fff34;
-extern Unk020e6094FnB data_ov128_020fff3c;
-extern Unk020e6094FnA data_ov128_020fff44;
-extern Unk020e6094FnB data_ov128_020fff4c;
-extern Unk020e6094FnB data_ov128_020fff54;
-extern Unk020e6094FnA data_ov128_020fff5c;
-extern Unk020e6094FnA data_ov128_020fff64;
-extern Unk020e6094FnB data_ov128_020fff74;
-extern Unk020e6094FnB data_ov128_020fff7c;
-extern Unk020e6094FnB data_ov128_020fff84;
-
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
@@ -144,55 +116,55 @@ u8 data_ov128_021062f4[16];
 u8 data_ov128_0210634c[28];
 u16 gCellPosYGridFive[26] = {32, 32, 32,  32,  32,  64,  64,  64,  64,  64,  96,  96,  96,
                              96, 96, 128, 128, 128, 128, 128, 160, 160, 160, 160, 160, 0};
-u8 data_ov128_0210002c[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov128_02100064[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
 u16 gCellPosYGridSix[36] = {16,  16,  16,  16,  16,  16,  48,  48,  48,  48,  48,  48,  80,  80,  80,  80,  80,  80,
                             112, 112, 112, 112, 112, 112, 144, 144, 144, 144, 144, 144, 176, 176, 176, 176, 176, 176};
-u8 data_ov128_02100064[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
-u16 data_ov128_020ffff0[8] = {248, 16888, 8378, 0, 243, 6, 8345, 65535};
+u8 data_ov128_02100080[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
+u16 data_ov128_020fffb0[8] = {238, 496, 8377, 0, 252, 508, 8313, 65535};
+u8 data_ov128_02100210[36] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1,
+                              1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1};
+u16 data_ov128_02100014[12] = {245, 5, 8313, 0, 248, 16888, 8314, 0, 245, 501, 8345, 65535};
+u8 data_ov128_02100234[36] = {0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
+                              1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0};
+u16 gCellPosYGridFour[16] = {48, 48, 48, 48, 80, 80, 80, 80, 112, 112, 112, 112, 144, 144, 144, 144};
 u8 data_ov128_02100258[36] = {0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1,
                               0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0};
-u16 data_ov128_02100014[12] = {245, 5, 8313, 0, 248, 16888, 8314, 0, 245, 501, 8345, 65535};
+u16 data_ov128_021002cc[20] = {242,  16881, 8378,  0,   243,  16885, 8217, 0, 33011, 5,
+                               8219, 0,     16387, 501, 8281, 0,     3,    5, 8283,  65535};
 u8 data_ov128_0210015c[36] = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0,
                               0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0};
+Unk02100000 data_ov128_02100000 = {func_ov128_020e9090, 350, 350, 2, 5, data_ov128_020fff6c};
+u16 data_ov128_0210027c[20] = {238,  16877, 8378, 0,     3,    496, 8313, 0,     1,    9,
+                               8345, 0,     248,  16888, 8314, 0,   238,  28677, 8378, 65535};
 u8 gLevelNewPatternValues[32] = {1, 0, 1, 0, 1, 2, 0, 2, 0, 2, 1, 0, 1, 0, 0, 2,
                                  0, 0, 2, 0, 1, 0, 0, 2, 0, 2, 0, 0, 2, 0, 0, 0};
 u8 data_ov128_02100180[36] = {1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1,
                               1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1};
-u16 data_ov128_0210027c[20] = {238,  16877, 8378, 0,     3,    496, 8313, 0,     1,    9,
-                               8345, 0,     248,  16888, 8314, 0,   238,  28677, 8378, 65535};
-u8 data_ov128_021001a4[36] = {0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1,
-                              1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0};
-Unk02100000 data_ov128_02100000 = {func_ov128_020e9090, 350, 350, 2, 5, data_ov128_020fff6c};
-u16 data_ov128_021002cc[20] = {242,  16881, 8378,  0,   243,  16885, 8217, 0, 33011, 5,
-                               8219, 0,     16387, 501, 8281, 0,     3,    5, 8283,  65535};
-u8 gScrambleTouchCountByLevel[32] = {1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 3,
-                                     3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0};
-u8 data_ov128_021001ec[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0,
-                              0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0};
 u16 data_ov128_0210035c[32] = {245, 5, 8313, 0, 244, 16884, 8217, 0, 33012, 4,     8219, 0, 16388, 500,   8281, 0,
                                4,   4, 8283, 0, 239, 16877, 8314, 0, 3,     16878, 8378, 0, 1,     16386, 8378, 65535};
-void *gParticleEntries[8] = {data_ov128_0210035c, data_ov128_0210027c, data_ov128_021002a4, data_ov128_020fffb0,
-                             data_ov128_021002cc, data_ov128_02100014, data_ov128_020ffff0, data_ov128_020ffebc};
-u16 gCellPosXGridFour[16] = {80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176};
+u8 gScrambleTouchCountByLevel[32] = {1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 3,
+                                     3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0};
+u8 gGridSideByLevel[32] = {4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 4,
+                           4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 0, 0};
 u8 gCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
-u8 data_ov128_02100210[36] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1,
-                              1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1};
-u8 data_ov128_02100234[36] = {0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
-                              1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0};
-u8 data_ov128_02100080[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
+u8 data_ov128_021001a4[36] = {0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1,
+                              1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0};
+u8 data_ov128_021001c8[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0,
+                              0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov128_0210002c[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 u16 gCellPosXGridFive[26] = {64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 64,  96,  128,
                              160, 192, 64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 0};
 u8 data_ov128_020fffc0[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
 u16 data_ov128_021002a4[20] = {239,  9, 8377, 0, 252,  493, 8377, 0,     241,  500,
                                8313, 0, 255,  8, 8377, 0,   248,  16888, 8378, 65535};
-u8 data_ov128_021001c8[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0,
-                              0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov128_021001ec[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0,
+                              0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0};
 u16 *gCellPosYTables[3] = {gCellPosYGridFour, gCellPosYGridFive, gCellPosYGridSix};
 u16 gCellPosXGridSix[36] = {48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208,
                             48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208};
-u8 data_ov128_020fffe0[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
-u16 data_ov128_020fffb0[8] = {238, 496, 8377, 0, 252, 508, 8313, 65535};
 u8 data_ov128_020fffd0[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
+u8 data_ov128_020fffe0[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
+u16 data_ov128_020ffff0[8] = {248, 16888, 8378, 0, 243, 6, 8345, 65535};
 u8 *gPatternCells[17] = {data_ov128_020fffc0, data_ov128_020fffd0, data_ov128_020fffe0, data_ov128_021062f4,
                          data_ov128_0210002c, data_ov128_02100048, data_ov128_02100064, data_ov128_0210634c,
                          data_ov128_02100080, data_ov128_0210015c, data_ov128_02100180, data_ov128_021001a4,
@@ -200,9 +172,9 @@ u8 *gPatternCells[17] = {data_ov128_020fffc0, data_ov128_020fffd0, data_ov128_02
                          data_ov128_02100258};
 u16 *gCellPosXTables[3] = {gCellPosXGridFour, gCellPosXGridFive, gCellPosXGridSix};
 u8 data_ov128_02100048[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
-u8 gGridSideByLevel[32] = {4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 4,
-                           4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 0, 0};
-u16 gCellPosYGridFour[16] = {48, 48, 48, 48, 80, 80, 80, 80, 112, 112, 112, 112, 144, 144, 144, 144};
+void *gParticleEntries[8] = {data_ov128_0210035c, data_ov128_0210027c, data_ov128_021002a4, data_ov128_020fffb0,
+                             data_ov128_021002cc, data_ov128_02100014, data_ov128_020ffff0, data_ov128_020ffebc};
+u16 gCellPosXGridFour[16] = {80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176};
 
 s32 UnkStruct_020e6094::func_v0() {
     data_0208b594 |= 8;
@@ -1685,19 +1657,161 @@ void *gCellEntries[6] = {(void *) data_ov127_020b3d54.mUnk_00, (void *) data_ov1
                          (void *) data_ov127_020b3d54.mUnk_08, (void *) data_ov127_020b3d80.mUnk_00,
                          (void *) data_ov127_020b3d80.mUnk_04, (void *) data_ov127_020b3d80.mUnk_08};
 
-Unk020e6094FnB gGridStateAdvanceFuncs[8] = {data_ov128_020fff0c, data_ov128_020fff84, data_ov128_020fff7c,
-                                            data_ov128_020ffee4, data_ov128_020ffeac, data_ov128_020ffec4,
-                                            data_ov128_020ffeb4, data_ov128_020fff74};
+static inline Unk020e6094FnB func_ov128_020e8510_inline();
+static inline Unk020e6094FnB func_ov128_020e6b64_inline();
+static inline Unk020e6094FnB func_ov128_020e6cd8_inline();
+static inline Unk020e6094FnB func_ov128_020e8840_inline();
+static inline Unk020e6094FnB func_ov128_020e8a1c_inline();
+static inline Unk020e6094FnA func_ov128_020e84fc_inline();
+static inline Unk020e6094FnB func_ov128_020e6c6c_inline();
+static inline Unk020e6094FnB func_ov128_020e6c24_inline();
+static inline Unk020e6094FnB func_ov128_020e8a90_inline();
+static inline Unk020e6094FnB func_ov128_020e6e0c_inline();
+static inline Unk020e6094FnB func_ov128_020e85d8_inline();
+static inline Unk020e6094FnB func_ov128_020e7220_inline();
+static inline Unk020e6094FnB func_ov128_020e88d0_inline();
+static inline Unk020e6094FnB func_ov128_020e87bc_inline();
+static inline Unk020e6094FnB func_ov128_020e6fa8_inline();
+static inline Unk020e6094FnB func_ov128_020e68b8_inline();
+static inline Unk020e6094FnA func_ov128_020e67d8_inline();
+static inline Unk020e6094FnB func_ov128_020e68b4_inline();
+static inline Unk020e6094FnB func_ov128_020e68f8_inline();
+static inline Unk020e6094FnB func_ov128_020e72bc_inline();
+static inline Unk020e6094FnA func_ov128_020e664c_inline();
+static inline Unk020e6094FnB func_ov128_020e8980_inline();
+static inline Unk020e6094FnA func_ov128_020e672c_inline();
+static inline Unk020e6094FnA func_ov128_020e82a0_inline();
+static inline Unk020e6094FnA func_ov128_020e8420_inline();
+static inline Unk020e6094FnA func_ov128_020e8388_inline();
+static inline Unk020e6094FnB func_ov128_020e6b68_inline();
 
-Unk020e6094FnA gGridCellStateAdvanceFuncs[4] = {data_ov128_020fff44, data_ov128_020fff64, data_ov128_020fff24,
-                                                data_ov128_020ffedc};
+Unk020e6094FnB gGridStateAdvanceFuncs[8] = {func_ov128_020e8a90_inline(), func_ov128_020e8a1c_inline(),
+                                            func_ov128_020e8980_inline(), func_ov128_020e88d0_inline(),
+                                            func_ov128_020e8840_inline(), func_ov128_020e87bc_inline(),
+                                            func_ov128_020e85d8_inline(), func_ov128_020e8510_inline()};
 
-Unk020e6094FnB gGridSolutionStepAdvanceFuncs[4] = {data_ov128_020ffecc, data_ov128_020fff54, data_ov128_020fff04,
-                                                   data_ov128_020fff34};
+Unk020e6094FnA gGridCellStateAdvanceFuncs[4] = {func_ov128_020e84fc_inline(), func_ov128_020e8420_inline(),
+                                                func_ov128_020e8388_inline(), func_ov128_020e82a0_inline()};
 
-Unk020e6094FnB gGridTouchCounterStepAdvanceFuncs[5] = {data_ov128_020fff14, data_ov128_020fff3c, data_ov128_020fff2c,
-                                                       data_ov128_020ffeec, data_ov128_020fff4c};
+Unk020e6094FnB gGridSolutionStepAdvanceFuncs[4] = {func_ov128_020e72bc_inline(), func_ov128_020e7220_inline(),
+                                                   func_ov128_020e6fa8_inline(), func_ov128_020e6e0c_inline()};
 
-Unk020e6094FnB gGridMarkerStepAdvanceFuncs[3] = {data_ov128_020ffef4, data_ov128_020ffea4, data_ov128_020fff1c};
+Unk020e6094FnB gGridTouchCounterStepAdvanceFuncs[5] = {func_ov128_020e6cd8_inline(), func_ov128_020e6c6c_inline(),
+                                                       func_ov128_020e6c24_inline(), func_ov128_020e6b68_inline(),
+                                                       func_ov128_020e6b64_inline()};
 
-Unk020e6094FnA gGridOffsetStepAdvanceFuncs[3] = {data_ov128_020fff5c, data_ov128_020ffed4, data_ov128_020ffefc};
+Unk020e6094FnB gGridMarkerStepAdvanceFuncs[3] = {func_ov128_020e68f8_inline(), func_ov128_020e68b8_inline(),
+                                                 func_ov128_020e68b4_inline()};
+
+Unk020e6094FnA gGridOffsetStepAdvanceFuncs[3] = {func_ov128_020e67d8_inline(), func_ov128_020e672c_inline(),
+                                                 func_ov128_020e664c_inline()};
+
+static inline Unk020e6094FnB func_ov128_020e8510_inline() {
+    return &UnkStruct_020e6094::AdvanceSlideOutState;
+}
+
+static inline Unk020e6094FnB func_ov128_020e6b64_inline() {
+    return &UnkStruct_020e6094::func_ov128_020e6b64;
+}
+
+static inline Unk020e6094FnB func_ov128_020e6cd8_inline() {
+    return &UnkStruct_020e6094::StartTouchCounterSlideIn;
+}
+
+static inline Unk020e6094FnB func_ov128_020e8840_inline() {
+    return &UnkStruct_020e6094::AdvanceUndoState;
+}
+
+static inline Unk020e6094FnB func_ov128_020e8a1c_inline() {
+    return &UnkStruct_020e6094::AdvanceTouchCounterState;
+}
+
+static inline Unk020e6094FnA func_ov128_020e84fc_inline() {
+    return &UnkStruct_020e6094::AdvanceCellNoneState;
+}
+
+static inline Unk020e6094FnB func_ov128_020e6c6c_inline() {
+    return &UnkStruct_020e6094::AdvanceTouchCounterSlideIn;
+}
+
+static inline Unk020e6094FnB func_ov128_020e6c24_inline() {
+    return &UnkStruct_020e6094::AdvanceTouchCounterHold;
+}
+
+static inline Unk020e6094FnB func_ov128_020e8a90_inline() {
+    return &UnkStruct_020e6094::StartTouchCounterAndEnterNextState;
+}
+
+static inline Unk020e6094FnB func_ov128_020e6e0c_inline() {
+    return &UnkStruct_020e6094::AdvanceNextScrambleTouch;
+}
+
+s32 data_ov128_020fff6c[2] = {0x1e, 0x2f};
+static inline Unk020e6094FnB func_ov128_020e85d8_inline() {
+    return &UnkStruct_020e6094::AdvanceResultState;
+}
+
+static inline Unk020e6094FnB func_ov128_020e7220_inline() {
+    return &UnkStruct_020e6094::AdvanceToggleAllCells;
+}
+
+static inline Unk020e6094FnB func_ov128_020e88d0_inline() {
+    return &UnkStruct_020e6094::AdvanceMismatchThenEnterUndoState;
+}
+
+static inline Unk020e6094FnB func_ov128_020e87bc_inline() {
+    return &UnkStruct_020e6094::AdvanceSolutionState;
+}
+
+static inline Unk020e6094FnB func_ov128_020e6fa8_inline() {
+    return &UnkStruct_020e6094::AdvanceRebuildScrambledCells;
+}
+
+static inline Unk020e6094FnB func_ov128_020e68b8_inline() {
+    return &UnkStruct_020e6094::AdvanceMarkerLower;
+}
+
+static inline Unk020e6094FnA func_ov128_020e67d8_inline() {
+    return (Unk020e6094FnA) &UnkStruct_020e6094::NopOffsetStepHandler;
+}
+
+static inline Unk020e6094FnB func_ov128_020e68b4_inline() {
+    return &UnkStruct_020e6094::func_ov128_020e68b4;
+}
+
+static inline Unk020e6094FnB func_ov128_020e68f8_inline() {
+    return &UnkStruct_020e6094::AdvanceMarkerRise;
+}
+
+static inline Unk020e6094FnB func_ov128_020e72bc_inline() {
+    return &UnkStruct_020e6094::StartSolutionOnButtonTouch;
+}
+
+static inline Unk020e6094FnA func_ov128_020e664c_inline() {
+    return &UnkStruct_020e6094::AdvanceSmallOffsetStepThenFinish;
+}
+
+u16 data_ov128_020ffebc[4] = {252, 508, 8345, 65535};
+static inline Unk020e6094FnB func_ov128_020e8980_inline() {
+    return &UnkStruct_020e6094::AdvanceTouchState;
+}
+
+static inline Unk020e6094FnA func_ov128_020e672c_inline() {
+    return &UnkStruct_020e6094::AdvanceLargeOffsetStep;
+}
+
+static inline Unk020e6094FnA func_ov128_020e82a0_inline() {
+    return &UnkStruct_020e6094::AdvanceCellSlide;
+}
+
+static inline Unk020e6094FnA func_ov128_020e8420_inline() {
+    return &UnkStruct_020e6094::AdvanceCellFlip;
+}
+
+static inline Unk020e6094FnA func_ov128_020e8388_inline() {
+    return &UnkStruct_020e6094::AdvanceCellBlink;
+}
+
+static inline Unk020e6094FnB func_ov128_020e6b68_inline() {
+    return &UnkStruct_020e6094::AdvanceTouchCounterSlideOut;
+}

@@ -14,7 +14,6 @@ typedef struct Unk0211554c {
 
 extern const Unk0211554c gGroupStartPosYByPlayerCount;
 extern const Unk0211554c gGroupSpacingYByPlayerCount;
-extern Unk020d9000Fn data_ov129_021197c8;
 extern const u8 gSuitOrderBySuit[];
 extern void **data_ov129_02119964;
 extern s32 data_ov129_02121d98;

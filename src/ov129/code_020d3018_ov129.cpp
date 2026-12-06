@@ -18,8 +18,8 @@
 #include "code_02067258.h"
 
 const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
-const s32 gEdgePointPosY[4] = {0x60, -0x10, 0x60, 0xd0};
 const s32 gEdgePointPosX[4] = {-0x10, 0x80, 0x110, 0x80};
+const s32 gEdgePointPosY[4] = {0x60, -0x10, 0x60, 0xd0};
 
 UnkStruct_020d3018 *func_ov129_020d51d8(void) {
     return new UnkStruct_020d3018();
@@ -241,45 +241,41 @@ void UnkStruct_020d3018::AddBall() {
     mAddTimer = 768;
 }
 
-u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
-u8 gSecondSetMovingImageIndices[4] = {2, 3, 0, 0};
-u8 gBallMovingImageFrameCounts[4] = {8, 8, 0, 0};
-u8 data_ov129_021194b4[4] = {5, 5, 5, 5};
-u8 data_ov129_021194b8[4] = {6, 7, 6, 7};
 u8 data_ov129_021194bc[4] = {0xa, 0xb, 0xe, 0xf};
-u8 data_ov129_021194c0[4] = {0xc, 0xd, 0xe, 0xf};
-u8 data_ov129_021194c4[4] = {4, 5, 4, 5};
+u8 data_ov129_021194b4[4] = {5, 5, 5, 5};
+u8 gSecondSetMovingImageIndices[4] = {2, 3, 0, 0};
 u8 data_ov129_021194c8[4] = {3, 3, 3, 3};
-u8 gBallImageCountByGroup[8] = {2, 4, 4, 6, 0x1d, 0, 0, 0};
-u8 gBallRemovalImageFrameCounts[8] = {0xc, 6, 6, 6, 6, 6, 0, 0};
-u8 gFirstSetRemovalImageIndices[8] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
+u8 gBallMovingImageFrameCounts[4] = {8, 8, 0, 0};
+u8 data_ov129_021194c4[4] = {4, 5, 4, 5};
+u8 data_ov129_021194c0[4] = {0xc, 0xd, 0xe, 0xf};
+u8 data_ov129_021194b8[4] = {6, 7, 6, 7};
+u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
 u8 gSecondSetRemovalImageIndices[8] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
+
+static inline Unk020d3018FnB func_ov129_020d4d74_inline() {
+    return &UnkStruct_020d3018::EnterMainState;
+}
+
+static inline Unk020d3018Fn func_ov129_020d4900_inline() {
+    return &UnkStruct_020d3018::AdvanceShowThenMove;
+}
+
+static inline Unk020d3018Fn func_ov129_020d46fc_inline() {
+    return &UnkStruct_020d3018::AdvanceByStep;
+}
+
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
                                       0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
+Unk02118e0c data_ov129_02119598 = {(void *) func_ov129_020d51d8, 0x1700170, 1, 8, data_ov129_02119544};
 u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, data_ov129_021194c4, data_ov129_021194bc,
                                 gFirstSetRemovalImageIndices, gFirstSetMissedImageIndices};
 u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, data_ov129_021194b8, data_ov129_021194c0,
                                  gSecondSetRemovalImageIndices, gSecondSetMissedImageIndices};
-u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, data_ov129_021194b4, data_ov129_021194c8,
-                                       gBallRemovalImageFrameCounts, gBallMissedImageFrameCounts};
 u8 gSecondSetMissedImageIndices[32] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1b, 0x1c, 0x1b, 0x1c, 0x1d, 0x1e,
                                        0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x25, 0x27, 0x28,
                                        0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x28, 0,    0};
 u8 gBallMissedImageFrameCounts[32] = {4, 4, 8, 0xb, 4,   4,   4, 4, 4, 3, 3, 3, 3, 3,    3, 4,
                                       4, 4, 3, 3,   0xa, 0xc, 7, 6, 7, 5, 6, 4, 5, 0x50, 0, 0};
-
-Unk020d3018FnB gBallGameStateFuncs[3] = {&UnkStruct_020d3018::EnterMainState, &UnkStruct_020d3018::AdvanceMainState,
-                                         &UnkStruct_020d3018::AdvanceEndedState};
-
-Unk020d3018Fn gBallStateFuncs[5] = {&UnkStruct_020d3018::AdvanceShowThenMove, &UnkStruct_020d3018::AdvanceMoveAndLand,
-                                    &UnkStruct_020d3018::AdvanceTimerThenStartRemoval,
-                                    &UnkStruct_020d3018::NopStateHandler, &UnkStruct_020d3018::AdvanceByStep};
-
-Unk020d3018Fn gBallStepFuncs[2] = {&UnkStruct_020d3018::AdvanceMoveThenNextStep,
-                                   &UnkStruct_020d3018::AdvanceReflectedMoveAndLand};
-
-Unk020d3018Fn gPaddleStateFuncs[2] = {&UnkStruct_020d3018::AdvanceStartDragIfDown,
-                                      &UnkStruct_020d3018::AdvanceDragUntilRelease};
 
 static inline s32 func_ov129_020d3638_inline1(u32 k) {
     return data_0208b4c8[k].mX;
@@ -892,10 +888,8 @@ extern u8 data_ov127_020b3010[];
 extern u8 data_ov127_020b3000[];
 extern u8 data_ov127_020b3030[];
 extern u8 data_ov127_020b3098[];
-const u8 gPaletteCycleOrder[8] = {3, 2, 1, 0, 1, 2, 0, 0};
 const u16 gTileCycleCharOffsets[4] = {0x7800, 0x7820, 0x7c00, 0x7c20};
-const u16 gFirstTileCycleFrameCounts[6] = {4, 4, 4, 2, 4, 0};
-const u16 gSecondTileCycleFrameCounts[6] = {0xa, 0xa, 8, 8, 4, 0};
+const u8 gPaletteCycleOrder[8] = {3, 2, 1, 0, 1, 2, 0, 0};
 const u16 gThirdTileCycleChars[6] = {0x68a0, 0x68c0, 0x68e0, 0x6900, 0x60a0, 0};
 const u16 gThirdTileCycleFrameCounts[6] = {8, 6, 4, 3, 4, 0};
 const u16 gFourthTileCycleFrameCounts[6] = {0xc, 0xa, 8, 4, 4, 0};
@@ -903,6 +897,8 @@ const u16 gFourthTileCycleChars[6] = {0x6ca0, 0x6cc0, 0x6ce0, 0x6d00, 0x60a0, 0}
 const u16 gPaletteCycleFrameCounts[6] = {0x78, 0xc, 8, 0xc, 8, 0xc};
 const u16 gFirstTileCycleChars[6] = {0x60a0, 0x60c0, 0x60e0, 0x6100, 0x60a0, 0};
 const u16 gSecondTileCycleChars[6] = {0x64a0, 0x64c0, 0x64e0, 0x6500, 0x60a0, 0};
+const u16 gFirstTileCycleFrameCounts[6] = {4, 4, 4, 2, 4, 0};
+const u16 gSecondTileCycleFrameCounts[6] = {0xa, 0xa, 8, 8, 4, 0};
 const s32 gFirstPalette[8] = {0x265d55be, 0x369d22dd, 0x22dd22dd, 0x22fd22fd,
                               0x231d231d, 0x233d233d, 0x235d235d, 0x4b7d235d};
 const s32 gSecondPalette[8] = {0x1e1e55be, 0x327e16be, 0x16be16be, 0x16de16de,
@@ -911,14 +907,19 @@ const s32 gThirdPalette[8] = {0x11df55be, 0x2e5f0e9f, 0xe9f0e9f, 0xebf0ebf,
                               0xedf0edf,  0xeff0eff,  0xf3f0f1f, 0x4f9f0f5f};
 const s32 gFourthPalette[8] = {0x99f55be, 0x2a3f025f, 0x27f027f, 0x29f029f,
                                0x2bf02bf, 0x2df02df,  0x31f02ff, 0x4f9f033f};
-s32 data_ov129_02119544[2] = {0xc, 0x2f};
+
+static inline Unk020d3018Fn func_ov129_020d4744_inline() {
+    return &UnkStruct_020d3018::AdvanceTimerThenStartRemoval;
+}
+
 void *gPaletteTable[4] = {(void *) gFirstPalette, (void *) gSecondPalette, (void *) gThirdPalette,
                           (void *) gFourthPalette};
 const u16 *gTileCycleChars[4] = {gFirstTileCycleChars, gSecondTileCycleChars, gThirdTileCycleChars,
                                  gFourthTileCycleChars};
 const u16 *gTileCycleFrameCounts[4] = {gFirstTileCycleFrameCounts, gSecondTileCycleFrameCounts,
                                        gThirdTileCycleFrameCounts, gFourthTileCycleFrameCounts};
-Unk02118e0c data_ov129_02119598 = {(void *) func_ov129_020d51d8, 0x1700170, 1, 8, data_ov129_02119544};
+u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, data_ov129_021194b4, data_ov129_021194c8,
+                                       gBallRemovalImageFrameCounts, gBallMissedImageFrameCounts};
 void *gBallImageTable[48] = {
     data_ov129_02120e80, data_ov129_02120e78, data_ov129_02120e70, data_ov129_02120e68, data_ov127_020b3148,
     data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130, data_ov127_020b3128, data_ov127_020b3120,
@@ -930,6 +931,56 @@ void *gBallImageTable[48] = {
     data_ov129_02120e94, data_ov129_02120eb4, data_ov129_02120ee4, data_ov129_02120ef4, data_ov129_02120edc,
     data_ov129_02120ebc, data_ov129_02120f04, data_ov129_02120f14, data_ov129_021211a4, data_ov129_0212100c,
     data_ov129_02121124, data_ov129_02120f24, data_ov129_02120f44};
+
+static inline Unk020d3018Fn func_ov129_020d47a8_inline() {
+    return &UnkStruct_020d3018::AdvanceMoveAndLand;
+}
+
+s32 data_ov129_02119544[2] = {0xc, 0x2f};
+u8 gBallImageCountByGroup[8] = {2, 4, 4, 6, 0x1d, 0, 0, 0};
+
+static inline Unk020d3018Fn func_ov129_020d3910_inline() {
+    return &UnkStruct_020d3018::AdvanceStartDragIfDown;
+}
+
+u8 gBallRemovalImageFrameCounts[8] = {0xc, 6, 6, 6, 6, 6, 0, 0};
+
+static inline Unk020d3018Fn func_ov129_020d4740_inline() {
+    return &UnkStruct_020d3018::NopStateHandler;
+}
+
+static inline Unk020d3018Fn func_ov129_020d3638_inline() {
+    return &UnkStruct_020d3018::AdvanceDragUntilRelease;
+}
+
+static inline Unk020d3018Fn func_ov129_020d46c8_inline() {
+    return &UnkStruct_020d3018::AdvanceMoveThenNextStep;
+}
+
+static inline Unk020d3018FnB func_ov129_020d4d34_inline() {
+    return &UnkStruct_020d3018::AdvanceMainState;
+}
+
+static inline Unk020d3018FnB func_ov129_020d4ca4_inline() {
+    return &UnkStruct_020d3018::AdvanceEndedState;
+}
+
+static inline Unk020d3018Fn func_ov129_020d4564_inline() {
+    return &UnkStruct_020d3018::AdvanceReflectedMoveAndLand;
+}
+
+u8 gFirstSetRemovalImageIndices[8] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
+
+Unk020d3018FnB gBallGameStateFuncs[3] = {func_ov129_020d4d74_inline(), func_ov129_020d4d34_inline(),
+                                         func_ov129_020d4ca4_inline()};
+
+Unk020d3018Fn gBallStateFuncs[5] = {func_ov129_020d4900_inline(), func_ov129_020d47a8_inline(),
+                                    func_ov129_020d4744_inline(), func_ov129_020d4740_inline(),
+                                    func_ov129_020d46fc_inline()};
+
+Unk020d3018Fn gBallStepFuncs[2] = {func_ov129_020d46c8_inline(), func_ov129_020d4564_inline()};
+
+Unk020d3018Fn gPaddleStateFuncs[2] = {func_ov129_020d3910_inline(), func_ov129_020d3638_inline()};
 
 void UnkStruct_020d3018::AdvancePaddleScale(s32 paddleIndex) {
     if (mPaddles[paddleIndex].mScaleState == 0) {

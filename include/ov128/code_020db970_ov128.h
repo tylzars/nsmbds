@@ -267,7 +267,7 @@ extern const s32 gRunnerLeftLimitsX[];
 extern const u8 gRunnerEndPoseImageShownFrames[];
 extern const u8 gRunnerEndPoseImages[];
 extern const u16 gRunnerStandImageShownFrames[];
-extern u16 *data_ov128_020ffcc4[];
+extern const u16 *data_ov128_020ffcc4[];
 extern const s32 gRunnerStartX[];
 
 class UnkStruct_020e1544 : public UnkStruct_020bb3b4 {

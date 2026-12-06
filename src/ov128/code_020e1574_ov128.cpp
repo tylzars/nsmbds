@@ -29,35 +29,6 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-extern Unk020e1544Fn data_ov128_020ffcb4;
-extern Unk020e1544Fn data_ov128_020ffcbc;
-extern Unk020e1544Fn data_ov128_020ffccc;
-extern Unk020e1544Fn data_ov128_020ffcd4;
-extern Unk020e1544Fn data_ov128_020ffcdc;
-extern Unk020e1544Fn data_ov128_020ffce4;
-extern Unk020e1544Fn data_ov128_020ffcec;
-extern Unk020e1544Fn data_ov128_020ffcf4;
-extern Unk020e1544Fn data_ov128_020ffcfc;
-extern Unk020e1544Fn data_ov128_020ffd04;
-extern Unk020e1544Fn data_ov128_020ffd0c;
-extern Unk020e1544Fn data_ov128_020ffd14;
-extern Unk020e1544Fn data_ov128_020ffd1c;
-extern Unk020e1544Fn data_ov128_020ffd24;
-extern Unk020e1544Fn data_ov128_020ffd2c;
-extern Unk020e1544Fn data_ov128_020ffd34;
-extern Unk020e1544Fn data_ov128_020ffd3c;
-extern Unk020e1544Fn data_ov128_020ffd44;
-extern Unk020e1544Fn data_ov128_020ffd4c;
-extern Unk020e1544Fn data_ov128_020ffd54;
-extern Unk020e1544Fn data_ov128_020ffd5c;
-extern Unk020e1544Fn data_ov128_020ffd64;
-extern Unk020e1544Fn data_ov128_020ffd6c;
-extern Unk020e1544Fn data_ov128_020ffd74;
-extern Unk020e1544Fn data_ov128_020ffd7c;
-extern Unk020e1544Fn data_ov128_020ffd84;
-extern Unk020e1544Fn data_ov128_020ffd8c;
-extern Unk020e1544Fn data_ov128_020ffd94;
-
 static inline s32 func_ov128_020e4e88_inline1(s32 k) {
     return data_0208b4c8[k].mX;
 }
@@ -115,48 +86,60 @@ extern const s32 data_ov128_020fba40[];
 extern const s32 data_ov128_020fba48[];
 extern const s32 data_ov128_020fba50[];
 
+const u8 gShotGroundImages[4] = {0x1, 0x2, 0x3, 0x4};
 const u8 gRunnerReverseImagesFromRight[4] = {0x6, 0x5, 0x4, 0x0};
 const u8 gRunnerReverseImagesFromLeft[4] = {0x4, 0x5, 0x6, 0x0};
-const u8 gShotGroundImages[4] = {0x1, 0x2, 0x3, 0x4};
-const u8 gCatcherCountByLayout[8] = {0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x0, 0x0};
+const s32 data_ov128_020fb9b8[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fb9b0[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9d8[2] = {-0x50, -0x90};
+const s32 gRunnerStartX[2] = {0x40, 0xc0};
 const u8 gRunnerRunRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
 const u8 gRunnerRunLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
-const s32 data_ov128_020fb9a8[2] = {-0x50, -0x90};
-const s32 data_ov128_020fb9b0[2] = {-0x50, -0x90};
-const s32 data_ov128_020fb9b8[2] = {0xc00, 0xc00};
-const s32 gRunnerStartX[2] = {0x40, 0xc0};
-const s32 data_ov128_020fb9c8[2] = {0xc00, 0xc00};
 const s32 data_ov128_020fb9d0[2] = {-0x80, -0x80};
-const s32 data_ov128_020fb9d8[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9a8[2] = {-0x50, -0x90};
 const s32 data_ov128_020fb9e0[2] = {-0x50, -0x90};
-const s32 data_ov128_020fb9e8[2] = {-0x50, -0x90};
-const s32 data_ov128_020fb9f0[2] = {-0x50, -0x90};
+const u8 gCatcherCountByLayout[8] = {0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x0, 0x0};
 const s32 gCatcherSweepRowsY[2] = {-0x68, -0x98};
-const s32 data_ov128_020fba00[2] = {0xc00, 0xc00};
-const s32 data_ov128_020fba08[2] = {0x2000, 0x800};
-const u8 gRunnerEndPoseImageShownFrames[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
-const u8 gRunnerEndPoseImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
-const s32 data_ov128_020fba20[2] = {-0x68, -0x98};
-const s32 data_ov128_020fba28[2] = {-0x68, -0x98};
-const s32 data_ov128_020fba30[2] = {0xc00, 0xc00};
-const s32 data_ov128_020fba38[2] = {-0x48, -0xa8};
-const s32 data_ov128_020fba40[2] = {-0x80, -0x80};
-const s32 data_ov128_020fba48[2] = {-0x48, -0xa8};
 const s32 data_ov128_020fba50[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fba48[2] = {-0x48, -0xa8};
+const s32 data_ov128_020fba40[2] = {-0x80, -0x80};
+const s32 data_ov128_020fba38[2] = {-0x48, -0xa8};
+const s32 data_ov128_020fba30[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fba28[2] = {-0x68, -0x98};
+const s32 data_ov128_020fba20[2] = {-0x68, -0x98};
+const u8 gRunnerEndPoseImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
+const u8 gRunnerEndPoseImageShownFrames[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
+const s32 data_ov128_020fba08[2] = {0x2000, 0x800};
+const s32 data_ov128_020fba00[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fb9c8[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fb9f0[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9e8[2] = {-0x50, -0x90};
 const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
 extern const u16 data_ov128_020fba64[8];
 const u16 data_ov128_020fba64[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
 extern const u16 data_ov128_020fba74[8];
 const u16 data_ov128_020fba74[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
+static inline Unk020e1544Fn func_ov128_020e4e88_inline();
+static inline Unk020e1544Fn func_ov128_020e56d4_inline();
+static inline Unk020e1544Fn func_ov128_020e5584_inline();
+static inline Unk020e1544Fn func_ov128_020e57f0_inline();
+static inline Unk020e1544Fn func_ov128_020e29d0_inline();
+static inline Unk020e1544Fn func_ov128_020e57d8_inline();
+static inline Unk020e1544Fn func_ov128_020e5478_inline();
+
+static inline Unk020e1544Fn func_ov128_020e41f4_inline() {
+    return &UnkStruct_020e1544::AdvanceTimerThenEnterFromSide;
+}
+
 const u16 gRunnerStandImageShownFrames[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4b, 0x0};
 const s32 gRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
 const s32 gRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
 s32 data_ov128_020ffd9c[3] = {29, 43, 47};
 Unk020ffda8 data_ov128_020ffda8 = {func_ov128_020e6064, 343, 343, 1, 7, data_ov128_020ffd9c};
-const s32 *gCatcherEndRowsY[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data_ov128_020fb9e8,
-                                  data_ov128_020fb9e0, data_ov128_020fb9a8, data_ov128_020fb9d8};
 const s32 *gCatcherSpeedLimitsX[6] = {data_ov128_020fb9c8, data_ov128_020fb9b8, data_ov128_020fba08,
                                       data_ov128_020fba30, data_ov128_020fba50, data_ov128_020fba00};
+const s32 *gCatcherEndRowsY[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data_ov128_020fb9e8,
+                                  data_ov128_020fb9e0, data_ov128_020fb9a8, data_ov128_020fb9d8};
 const s32 *gCatcherDescentRowsY[6] = {data_ov128_020fba48, data_ov128_020fba40, data_ov128_020fba38,
                                       data_ov128_020fb9d0, data_ov128_020fba28, data_ov128_020fba20};
 
@@ -176,6 +159,7 @@ s32 UnkStruct_020e6064::func_v0() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x1210;
     a = func_020087f0(0xeb06);
     func_02067258((const u8 *) a, (u16 *) G2_GetBG3CharPtr());
+    const u16 *data_ov128_020ffcc4[2] = {data_ov128_020fba64, data_ov128_020fba74};
     func_020087c0(a);
     a = func_020087f0(0xeb07);
     GX_LoadBGPltt(a, 96, 416);
@@ -2201,14 +2185,127 @@ void UnkStruct_020e1544::DrawRunners() {
     }
 }
 
-Unk020e1544Fn gThrownShotStateAdvanceFuncs[8] = {data_ov128_020ffd44, data_ov128_020ffcec, data_ov128_020ffd14,
-                                                 data_ov128_020ffcb4, data_ov128_020ffcd4, data_ov128_020ffcdc,
-                                                 data_ov128_020ffd4c, data_ov128_020ffcbc};
+static inline Unk020e1544Fn func_ov128_020e4de0_inline() {
+    return &UnkStruct_020e1544::AdvanceUntilGrabbedThenEnterDrag;
+}
+
+static inline Unk020e1544Fn func_ov128_020e2bac_inline() {
+    return &UnkStruct_020e1544::AdvanceTimerThenFlyToCenter;
+}
+
+static inline Unk020e1544Fn func_ov128_020e2b14_inline() {
+    return &UnkStruct_020e1544::AdvanceDropCaughtShots;
+}
+
+static inline Unk020e1544Fn func_ov128_020e19f0_inline() {
+    return &UnkStruct_020e1544::AdvanceRunRight;
+}
+
+static inline Unk020e1544Fn func_ov128_020e1ed4_inline() {
+    return &UnkStruct_020e1544::AdvanceStandOrEndPoseImages;
+}
+
+static inline Unk020e1544Fn func_ov128_020e1c60_inline() {
+    return &UnkStruct_020e1544::AdvanceRunLeft;
+}
+
+static inline Unk020e1544Fn func_ov128_020e51e4_inline() {
+    return &UnkStruct_020e1544::AdvanceFlightThenEnterFall;
+}
+
+static inline Unk020e1544Fn func_ov128_020e17bc_inline() {
+    return &UnkStruct_020e1544::EnterRandomEndMove;
+}
+
+Unk020e1544Fn gThrownShotStateAdvanceFuncs[8] = {func_ov128_020e4de0_inline(), func_ov128_020e4e88_inline(),
+                                                 func_ov128_020e51e4_inline(), func_ov128_020e5478_inline(),
+                                                 func_ov128_020e5584_inline(), func_ov128_020e56d4_inline(),
+                                                 func_ov128_020e57d8_inline(), func_ov128_020e57f0_inline()};
+
+static inline Unk020e1544Fn func_ov128_020e3a88_inline() {
+    return &UnkStruct_020e1544::AdvanceRectangleCycle;
+}
+
+static inline Unk020e1544Fn func_ov128_020e2e18_inline() {
+    return &UnkStruct_020e1544::AdvanceSideToSideUntilAtSavedX;
+}
+
+static inline Unk020e1544Fn func_ov128_020e3e14_inline() {
+    return &UnkStruct_020e1544::AdvanceSweepBetweenLimits;
+}
+
+static inline Unk020e1544Fn func_ov128_020e3688_inline() {
+    return &UnkStruct_020e1544::AdvanceZigzagSweep;
+}
+
+static inline Unk020e1544Fn func_ov128_020e3274_inline() {
+    return &UnkStruct_020e1544::AdvanceSweepAndMoveToRow;
+}
+
+static inline Unk020e1544Fn func_ov128_020e2f48_inline() {
+    return &UnkStruct_020e1544::AdvanceFallThenEnterSideToSide;
+}
+
+static inline Unk020e1544Fn func_ov128_020e4e88_inline() {
+    return &UnkStruct_020e1544::AdvanceDragThenLaunchOnRelease;
+}
+
+static inline Unk020e1544Fn func_ov128_020e31d0_inline() {
+    return &UnkStruct_020e1544::AdvanceTimerThenResumeMove;
+}
+
+static inline Unk020e1544Fn func_ov128_020e2038_inline() {
+    return &UnkStruct_020e1544::ShowAndEnterStand;
+}
+
+static inline Unk020e1544Fn func_ov128_020e56d4_inline() {
+    return &UnkStruct_020e1544::AdvanceGroundMoveThenEnterRemove;
+}
+
+static inline Unk020e1544Fn func_ov128_020e5584_inline() {
+    return &UnkStruct_020e1544::AdvanceLandedThenEnterGroundMove;
+}
+
+static inline Unk020e1544Fn func_ov128_020e2d78_inline() {
+    return &UnkStruct_020e1544::AdvanceTimerThenRiseToSavedY;
+}
+
+static inline Unk020e1544Fn func_ov128_020e4050_inline() {
+    return &UnkStruct_020e1544::AdvanceDescentThenEnterLayoutMove;
+}
+
+static inline Unk020e1544Fn func_ov128_020e3978_inline() {
+    return &UnkStruct_020e1544::AdvanceOrbit;
+}
+
+static inline Unk020e1544Fn func_ov128_020e3048_inline() {
+    return &UnkStruct_020e1544::AdvanceLowerThenEnterRise;
+}
 
 Unk020e1544Fn gCatcherStateAdvanceFuncs[15] = {
-    data_ov128_020ffd84, data_ov128_020ffd94, data_ov128_020ffd8c, data_ov128_020ffd04, data_ov128_020ffd7c,
-    data_ov128_020ffd74, data_ov128_020ffd6c, data_ov128_020ffd64, data_ov128_020ffd5c, data_ov128_020ffd54,
-    data_ov128_020ffcfc, data_ov128_020ffccc, data_ov128_020ffd3c, data_ov128_020ffd34, data_ov128_020ffcf4};
+    func_ov128_020e41f4_inline(), func_ov128_020e4050_inline(), func_ov128_020e3e14_inline(),
+    func_ov128_020e3a88_inline(), func_ov128_020e3978_inline(), func_ov128_020e3688_inline(),
+    func_ov128_020e3274_inline(), func_ov128_020e31d0_inline(), func_ov128_020e3048_inline(),
+    func_ov128_020e2f48_inline(), func_ov128_020e2e18_inline(), func_ov128_020e2d78_inline(),
+    func_ov128_020e2bac_inline(), func_ov128_020e2b14_inline(), func_ov128_020e29d0_inline()};
 
-Unk020e1544Fn gRunnerStateAdvanceFuncs[5] = {data_ov128_020ffce4, data_ov128_020ffd24, data_ov128_020ffd1c,
-                                             data_ov128_020ffd2c, data_ov128_020ffd0c};
+const u16 *data_ov128_020ffcc4[2] = {data_ov128_020fba64, data_ov128_020fba74};
+static inline Unk020e1544Fn func_ov128_020e57f0_inline() {
+    return &UnkStruct_020e1544::AdvanceFallAndAddValue;
+}
+
+static inline Unk020e1544Fn func_ov128_020e29d0_inline() {
+    return &UnkStruct_020e1544::AdvanceTimerThenFlyUpAndOut;
+}
+
+static inline Unk020e1544Fn func_ov128_020e57d8_inline() {
+    return &UnkStruct_020e1544::RemoveShot;
+}
+
+static inline Unk020e1544Fn func_ov128_020e5478_inline() {
+    return &UnkStruct_020e1544::AdvanceFallUntilGround;
+}
+
+Unk020e1544Fn gRunnerStateAdvanceFuncs[5] = {func_ov128_020e2038_inline(), func_ov128_020e1ed4_inline(),
+                                             func_ov128_020e1c60_inline(), func_ov128_020e19f0_inline(),
+                                             func_ov128_020e17bc_inline()};

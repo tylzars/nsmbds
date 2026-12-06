@@ -30,32 +30,6 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-extern Unk020e1544Fn data_ov128_020ffad0;
-extern Unk020e1544Fn data_ov128_020ffad8;
-extern Unk020e1544Fn data_ov128_020ffae0;
-extern Unk020e1544Fn data_ov128_020ffae8;
-extern Unk020e1544Fn data_ov128_020ffaf0;
-extern Unk020e1544Fn data_ov128_020ffaf8;
-extern Unk020e1544Fn data_ov128_020ffb00;
-extern Unk020e1544Fn data_ov128_020ffb08;
-extern Unk020e1544Fn data_ov128_020ffb10;
-extern Unk020e1544Fn data_ov128_020ffb18;
-extern Unk020e1544Fn data_ov128_020ffb20;
-extern Unk020e1544Fn data_ov128_020ffb28;
-extern Unk020e1544Fn data_ov128_020ffb30;
-extern Unk020e1544Fn data_ov128_020ffb38;
-extern Unk020e1544Fn data_ov128_020ffb40;
-extern Unk020e1544Fn data_ov128_020ffb48;
-extern Unk020e1544Fn data_ov128_020ffb50;
-extern Unk020e1544Fn data_ov128_020ffb58;
-extern Unk020e1544Fn data_ov128_020ffb60;
-extern Unk020e1544Fn data_ov128_020ffb68;
-extern Unk020e1544Fn data_ov128_020ffb70;
-extern Unk020e1544Fn data_ov128_020ffb78;
-extern Unk020e1544Fn data_ov128_020ffb80;
-extern Unk020e1544Fn data_ov128_020ffb88;
-extern Unk020e1544Fn data_ov128_020ffb90;
-
 static inline s32 func_ov128_020e0554_inline1(s32 k) {
     return data_0208b4c8[k].mX;
 }
@@ -94,26 +68,126 @@ typedef struct Unk020ffbb0 {
     /* 10 */ s32 *mUnk_10;
 } Unk020ffbb0;
 
+static inline Unk020e1544Fn func_ov128_020df3b4_inline() {
+    return &UnkStruct_020e1544::AdvanceFallerAcceleratingFall;
+}
+
+static inline Unk020e1544Fn func_ov128_020dcf80_inline() {
+    return &UnkStruct_020e1544::AdvanceScrollUntilTop;
+}
+
+static inline Unk020e1544Fn func_ov128_020e04a8_inline() {
+    return &UnkStruct_020e1544::AdvanceShotUntilGrabbed;
+}
+
+static inline Unk020e1544Fn func_ov128_020dd804_inline() {
+    return &UnkStruct_020e1544::AdvanceFlyerDescendAndSweep;
+}
+
+static inline Unk020e1544Fn func_ov128_020dd590_inline() {
+    return &UnkStruct_020e1544::AdvanceFlyerTimerThenSweep;
+}
+
+static inline Unk020e1544Fn func_ov128_020dd5fc_inline() {
+    return &UnkStruct_020e1544::AdvanceFlyerSweep;
+}
+
+static inline Unk020e1544Fn func_ov128_020dcde8_inline() {
+    return &UnkStruct_020e1544::AdvanceScrollDownThenRestart;
+}
+
+static inline Unk020e1544Fn func_ov128_020dd884_inline() {
+    return &UnkStruct_020e1544::AdvanceFlyerTimerThenEnter;
+}
+
+static inline Unk020e1544Fn func_ov128_020de498_inline() {
+    return &UnkStruct_020e1544::AdvanceMoverCycleThenRestart;
+}
+
+static inline Unk020e1544Fn func_ov128_020e0ac0_inline() {
+    return &UnkStruct_020e1544::AdvanceShotAlongAngleThenClear;
+}
+
+static inline Unk020e1544Fn func_ov128_020de784_inline() {
+    return &UnkStruct_020e1544::AdvanceMoverLeftThenRight;
+}
+
+static inline Unk020e1544Fn func_ov128_020dfabc_inline() {
+    return &UnkStruct_020e1544::AdvanceFallerStraightFall;
+}
+
+static inline Unk020e1544Fn func_ov128_020dcee0_inline() {
+    return &UnkStruct_020e1544::AdvanceScrollUntilXLimit;
+}
+
+static inline Unk020e1544Fn func_ov128_020e0c00_inline() {
+    return &UnkStruct_020e1544::ClearShotActiveAndShown;
+}
+
+static inline Unk020e1544Fn func_ov128_020dd4dc_inline() {
+    return &UnkStruct_020e1544::AdvanceFlyerUntilOffScreen;
+}
+
+static inline Unk020e1544Fn func_ov128_020dfbf0_inline() {
+    return &UnkStruct_020e1544::AdvanceFallerTimerThenStartFall;
+}
+
+static inline Unk020e1544Fn func_ov128_020e090c_inline() {
+    return &UnkStruct_020e1544::AdvanceShotFlight;
+}
+
+static inline Unk020e1544Fn func_ov128_020df508_inline() {
+    return &UnkStruct_020e1544::AdvanceFallerSidewaysFall;
+}
+
+static inline Unk020e1544Fn func_ov128_020df0fc_inline() {
+    return &UnkStruct_020e1544::AdvanceFallerSpinningAway;
+}
+
+static inline Unk020e1544Fn func_ov128_020df048_inline() {
+    return &UnkStruct_020e1544::AdvanceFallerTimerThenBurst;
+}
+
+static inline Unk020e1544Fn func_ov128_020de988_inline() {
+    return &UnkStruct_020e1544::StartMoverInRandomDirection;
+}
+
+static inline Unk020e1544Fn func_ov128_020e0554_inline() {
+    return &UnkStruct_020e1544::AdvanceShotDragThenLaunch;
+}
+
+static inline Unk020e1544Fn func_ov128_020de584_inline() {
+    return &UnkStruct_020e1544::AdvanceMoverRightThenLeft;
+}
+
+static inline Unk020e1544Fn func_ov128_020dd054_inline() {
+    return &UnkStruct_020e1544::AdvanceScrollTimerThenStart;
+}
+
+static inline Unk020e1544Fn func_ov128_020df2bc_inline() {
+    return &UnkStruct_020e1544::AdvanceFallerAngleTowardMoveAngle;
+}
+
 const u8 gMoverCycleFrameCounts[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
 const s32 gFallerColumnX[5] = {0x18, 0x50, 0x80, 0xb0, 0xe0};
+const s32 gMoverStartX[2] = {0x38, 0xc8};
 const u8 gMoverCycleImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
 const s32 gMoverDirectionStates[2] = {0x1, 0x2};
-const u8 gMoverLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
-const s32 gTargetX[4] = {0x38, 0x68, 0x98, 0xc8};
+const s32 gMoverRightLimits[4] = {0x6c, 0xf0, 0x5c, 0xe0};
 const s32 gSoundIdBySentAwayCount[6] = {0x126, 0x127, 0x128, 0x129, 0x12a, 0x12a};
 u16 gScoreBySentAwayCount[6] = {100, 200, 400, 800, 1600, 3200};
 u8 gSideEntryFlagsByLevel[80] = {1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0,
                                  0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0,
                                  1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0};
-const s32 gMoverRightLimits[4] = {0x6c, 0xf0, 0x5c, 0xe0};
+const s32 gTargetX[4] = {0x38, 0x68, 0x98, 0xc8};
 const u8 gMoverRightLimitImages[4] = {0x6, 0x5, 0x4, 0x0};
-const s32 gMoverStartX[2] = {0x38, 0xc8};
+const u8 gMoverRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
 s32 data_ov128_020ffb98[3] = {29, 43, 47};
 Unk020ffbb0 data_ov128_020ffbb0 = {func_ov128_020e1544, 342, 342, 1, 8, data_ov128_020ffb98};
 const s32 gMoverLeftLimits[4] = {0x10, 0x94, 0x20, 0xa4};
 const u8 gMoverLeftLimitImages[4] = {0x4, 0x5, 0x6, 0x0};
 const s32 gRockerX[3] = {0x30, 0x70, 0xb0};
-const u8 gMoverRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
+const u8 gMoverLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
 
 s32 UnkStruct_020e1544::func_v0() {
     void *a;
@@ -1965,18 +2039,21 @@ void UnkStruct_020e1544::DrawRockers() {
     }
 }
 
-Unk020e1544Fn gShotStateAdvanceFuncs[5] = {data_ov128_020ffb10, data_ov128_020ffb18, data_ov128_020ffb88,
-                                           data_ov128_020ffad8, data_ov128_020ffb30};
+Unk020e1544Fn gShotStateAdvanceFuncs[5] = {func_ov128_020e04a8_inline(), func_ov128_020e0554_inline(),
+                                           func_ov128_020e090c_inline(), func_ov128_020e0ac0_inline(),
+                                           func_ov128_020e0c00_inline()};
 
-Unk020e1544Fn gFallerStateAdvanceFuncs[7] = {data_ov128_020ffb90, data_ov128_020ffae0, data_ov128_020ffb20,
-                                             data_ov128_020ffb40, data_ov128_020ffb48, data_ov128_020ffb78,
-                                             data_ov128_020ffb70};
+Unk020e1544Fn gFallerStateAdvanceFuncs[7] = {func_ov128_020dfbf0_inline(), func_ov128_020dfabc_inline(),
+                                             func_ov128_020df508_inline(), func_ov128_020df3b4_inline(),
+                                             func_ov128_020df2bc_inline(), func_ov128_020df0fc_inline(),
+                                             func_ov128_020df048_inline()};
 
-Unk020e1544Fn gMoverStateAdvanceFuncs[4] = {data_ov128_020ffb68, data_ov128_020ffb60, data_ov128_020ffb58,
-                                            data_ov128_020ffaf8};
+Unk020e1544Fn gMoverStateAdvanceFuncs[4] = {func_ov128_020de988_inline(), func_ov128_020de784_inline(),
+                                            func_ov128_020de584_inline(), func_ov128_020de498_inline()};
 
-Unk020e1544Fn gFlyerStateAdvanceFuncs[5] = {data_ov128_020ffb00, data_ov128_020ffae8, data_ov128_020ffaf0,
-                                            data_ov128_020ffb38, data_ov128_020ffad0};
+Unk020e1544Fn gFlyerStateAdvanceFuncs[5] = {func_ov128_020dd884_inline(), func_ov128_020dd804_inline(),
+                                            func_ov128_020dd5fc_inline(), func_ov128_020dd590_inline(),
+                                            func_ov128_020dd4dc_inline()};
 
-Unk020e1544Fn gScrollStateAdvanceFuncs[4] = {data_ov128_020ffb50, data_ov128_020ffb28, data_ov128_020ffb80,
-                                             data_ov128_020ffb08};
+Unk020e1544Fn gScrollStateAdvanceFuncs[4] = {func_ov128_020dd054_inline(), func_ov128_020dcf80_inline(),
+                                             func_ov128_020dcee0_inline(), func_ov128_020dcde8_inline()};

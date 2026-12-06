@@ -39,14 +39,96 @@ extern u8 data_ov127_020b3010[];
 extern u8 data_ov127_020b3000[];
 extern u8 data_ov127_020b3030[];
 extern u8 data_ov127_020b3098[];
+s32 data_ov129_021192fc[2] = {0xc, 0x2f};
+
+static inline Unk020d0b14Fn func_ov129_020d12d8_inline() {
+    return &UnkStruct_020d0b14::AdvanceEntranceFrameUp;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d25b8_inline() {
+    return &UnkStruct_020d0b14::AdvanceTimerThenShow;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d13d0_inline() {
+    return &UnkStruct_020d0b14::ClearEntranceActorCounter;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d0d88_inline() {
+    return (Unk020d0b14Fn) &UnkStruct_020d0b14::func_ov129_020d0d88;
+}
+
+static inline Unk020d0b14FnB func_ov129_020d2c70_inline() {
+    return &UnkStruct_020d0b14::AdvancePiecesAndEntranceActors;
+}
+
+static inline Unk020d0b14FnB func_ov129_020d2cb0_inline() {
+    return &UnkStruct_020d0b14::SetupEntranceActorsThenEnterState;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d1fdc_inline() {
+    return &UnkStruct_020d0b14::SetRiseSpeedAndNextStep;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d1264_inline() {
+    return &UnkStruct_020d0b14::AdvanceEntranceFrameDown;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d0cd0_inline() {
+    return &UnkStruct_020d0b14::StopZoneTileBlockAndWrite;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d2344_inline() {
+    return &UnkStruct_020d0b14::AdvanceDragUntilRelease;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d22e8_inline() {
+    return &UnkStruct_020d0b14::AdvanceTimerThenStartRemoval;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d22e4_inline() {
+    return (Unk020d0b14Fn) &UnkStruct_020d0b14::NopStateHandler;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d204c_inline() {
+    return &UnkStruct_020d0b14::AdvanceMoveInZone;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d1e60_inline() {
+    return &UnkStruct_020d0b14::AdvanceFallToTargetY;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d0cec_inline() {
+    return &UnkStruct_020d0b14::AdvanceZoneTileBlockImage;
+}
+
+static inline Unk020d0b14FnB func_ov129_020d2c88_inline() {
+    return &UnkStruct_020d0b14::AdvanceMainState;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d1ebc_inline() {
+    return &UnkStruct_020d0b14::AdvanceRiseOffscreenThenRelocate;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d12d4_inline() {
+    return (Unk020d0b14Fn) &UnkStruct_020d0b14::func_ov129_020d12d4;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d1e00_inline() {
+    return &UnkStruct_020d0b14::AdvanceRestartPiece;
+}
+
+static inline Unk020d0b14Fn func_ov129_020d2004_inline() {
+    return &UnkStruct_020d0b14::AdvanceByStep;
+}
+
 u8 gSideZeroZoneImageIndices[2] = {0, 1};
-u8 gSideOneZoneImageIndices[2] = {2, 3};
+u8 gPieceZoneImageFrameCounts[2] = {8, 8};
+u8 gPieceImageCountByGroup[4] = {2, 4, 4, 6};
 u8 gSideZeroMovingImageIndices[4] = {4, 5, 4, 5};
-u8 gSideOneMovingImageIndices[4] = {6, 7, 6, 7};
-u8 gSideOneExpiringImageIndices[4] = {0xc, 0xd, 0xe, 0xf};
+u8 gPieceExpiringImageFrameCounts[4] = {3, 3, 3, 3};
 u8 gSideZeroExpiringImageIndices[4] = {0xa, 0xb, 0xe, 0xf};
 u8 gSideOneRemovalImageIndices[6] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17};
-u8 gSideZeroRemovalImageIndices[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
+u8 gPieceRemovalImageFrameCounts[6] = {0xc, 6, 6, 6, 6, 6};
 u8 *gSideZeroImageIndices[4] = {gSideZeroZoneImageIndices, gSideZeroMovingImageIndices, gSideZeroExpiringImageIndices,
                                 gSideZeroRemovalImageIndices};
 u8 *gSideOneImageIndices[4] = {gSideOneZoneImageIndices, gSideOneMovingImageIndices, gSideOneExpiringImageIndices,
@@ -447,18 +529,17 @@ void UnkStruct_020d0b14::AdvanceTimerThenStartRemoval(s32 pieceIndex) {
     mPieces[pieceIndex].mImageShownFrames = 0;
 }
 
-const s32 gEntranceActorPosX[4] = {0x80, 0x80, 0x80, 0x80};
 const s32 gEntranceActorPosY[4] = {8, 0xb8, 8, 0xb8};
 const u16 gZoneTileBlockFrameCounts[8] = {2, 4, 1, 2, 1, 0x78, 2, 1};
+const s32 gCycleActorPosY[4] = {0x10, 0xb4, 0x10, 0xb4};
 const s32 gZoneTileBlockColumns[8] = {1, 1, 0x19, 0x19, 1, 1, 0x19, 0x19};
 const s32 gZoneTileBlockRows[8] = {0, 0xe, 0, 0xe, 0, 0xe, 0, 0xe};
-u8 gPieceZoneImageFrameCounts[2] = {8, 8};
+u8 gSideOneZoneImageIndices[2] = {2, 3};
+u8 gSideOneExpiringImageIndices[4] = {0xc, 0xd, 0xe, 0xf};
 u8 gPieceMovingImageFrameCounts[4] = {5, 5, 5, 5};
-u8 gPieceExpiringImageFrameCounts[4] = {3, 3, 3, 3};
-u8 gPieceImageCountByGroup[4] = {2, 4, 4, 6};
-u8 gPieceRemovalImageFrameCounts[6] = {0xc, 6, 6, 6, 6, 6};
-u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
-                                        gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
+u8 gSideOneMovingImageIndices[4] = {6, 7, 6, 7};
+u8 gSideZeroRemovalImageIndices[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
+const u16 *gZoneTileBlockTiles[4] = {gSideZeroTopTiles, gSideZeroBottomTiles, gSideOneTopTiles, gSideOneBottomTiles};
 
 void UnkStruct_020d0b14::NopStateHandler() {}
 
@@ -1041,7 +1122,14 @@ void UnkStruct_020d0b14::StartLaunchOfZoneHalf(s32 slotIndex) {
 }
 
 const u8 gZoneTileBlockSecondRowCounts[9] = {7, 9, 8, 9, 8, 9, 8, 7, 6};
-const s32 gCycleActorPosY[4] = {0x10, 0xb4, 0x10, 0xb4};
+const s32 gEntranceActorPosX[4] = {0x80, 0x80, 0x80, 0x80};
+const u16 gSideZeroBottomTiles[72] = {
+    0xe324, 0xe300, 0xe343, 0xe2e0, 0xe2e1, 0xe2e2, 0xe344, 0xe320, 0xe303, 0xe360, 0xe362, 0xe363,
+    0xc30e, 0xc30e, 0xc30e, 0xc30e, 0xc30e, 0xc30e, 0xd240, 0xd200, 0xd240, 0xd200, 0xd240, 0xd200,
+    0xd260, 0xd279, 0xd27a, 0xd27b, 0xd27c, 0xd220, 0xd240, 0xd299, 0xd29a, 0xd29b, 0xd29c, 0xd200,
+    0xd260, 0xd2b9, 0xd2ba, 0xd2bb, 0xd2bc, 0xd220, 0xd240, 0xd2d9, 0xd2da, 0xd2db, 0xd2dc, 0xd200,
+    0xd260, 0xd220, 0xd260, 0xd220, 0xd260, 0xd220, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267,
+    0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
 const u16 gSideOneTopTiles[72] = {
     0xe2f6, 0xe2f7, 0xe2f8, 0xe2fc, 0xe2f7, 0xe2f8, 0xe316, 0xe317, 0xe318, 0xe31c, 0xe317, 0xe318,
     0xe336, 0xe337, 0xe338, 0xe33c, 0xe337, 0xe338, 0xb380, 0xb381, 0xb380, 0xb381, 0xb380, 0xb381,
@@ -1056,6 +1144,11 @@ const u16 gSideOneBottomTiles[72] = {
     0xb3a0, 0xb2cf, 0xb2d0, 0xb2d1, 0xb2d2, 0xb3a1, 0xb380, 0xb2ef, 0xb2f0, 0xb2f1, 0xb2f2, 0xb381,
     0xb3a0, 0xb3a1, 0xb3a0, 0xb3a1, 0xb3a0, 0xb3a1, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267,
     0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
+
+static inline Unk020d0b14Fn func_ov129_020d2434_inline() {
+    return &UnkStruct_020d0b14::AdvanceLifeTimerAndMove;
+}
+
 const u16 gSideZeroTopTiles[72] = {
     0xe2f7, 0xe2f8, 0xe2fb, 0xe30a, 0xe30b, 0xe30c, 0xe317, 0xe318, 0xe31b, 0xe32a, 0xe32b, 0xe32c,
     0xe337, 0xe338, 0xe33b, 0xe34a, 0xe34b, 0xe34c, 0xd240, 0xd200, 0xd240, 0xd200, 0xd240, 0xd200,
@@ -1063,15 +1156,26 @@ const u16 gSideZeroTopTiles[72] = {
     0xd260, 0xd2b5, 0xd2b6, 0xd2b7, 0xd2b8, 0xd220, 0xd240, 0xd2d5, 0xd2d6, 0xd2d7, 0xd2d8, 0xd200,
     0xd260, 0xd220, 0xd260, 0xd220, 0xd260, 0xd220, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267,
     0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
-const u16 gSideZeroBottomTiles[72] = {
-    0xe324, 0xe300, 0xe343, 0xe2e0, 0xe2e1, 0xe2e2, 0xe344, 0xe320, 0xe303, 0xe360, 0xe362, 0xe363,
-    0xc30e, 0xc30e, 0xc30e, 0xc30e, 0xc30e, 0xc30e, 0xd240, 0xd200, 0xd240, 0xd200, 0xd240, 0xd200,
-    0xd260, 0xd279, 0xd27a, 0xd27b, 0xd27c, 0xd220, 0xd240, 0xd299, 0xd29a, 0xd29b, 0xd29c, 0xd200,
-    0xd260, 0xd2b9, 0xd2ba, 0xd2bb, 0xd2bc, 0xd220, 0xd240, 0xd2d9, 0xd2da, 0xd2db, 0xd2dc, 0xd200,
-    0xd260, 0xd220, 0xd260, 0xd220, 0xd260, 0xd220, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267,
-    0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
-s32 data_ov129_021192fc[2] = {0xc, 0x2f};
-const u16 *gZoneTileBlockTiles[4] = {gSideZeroTopTiles, gSideZeroBottomTiles, gSideOneTopTiles, gSideOneBottomTiles};
+
+Unk020d0b14FnB gPieceGameStateFuncs[3] = {func_ov129_020d2cb0_inline(), func_ov129_020d2c88_inline(),
+                                          func_ov129_020d2c70_inline()};
+
+Unk020d0b14Fn gPieceStateFuncs[7] = {func_ov129_020d25b8_inline(), func_ov129_020d2434_inline(),
+                                     func_ov129_020d2344_inline(), func_ov129_020d22e8_inline(),
+                                     func_ov129_020d22e4_inline(), func_ov129_020d204c_inline(),
+                                     func_ov129_020d2004_inline()};
+
+Unk020d0b14Fn gPieceStepFuncs[4] = {func_ov129_020d1fdc_inline(), func_ov129_020d1ebc_inline(),
+                                    func_ov129_020d1e60_inline(), func_ov129_020d1e00_inline()};
+
+Unk020d0b14Fn gEntranceActorStateFuncs[4] = {func_ov129_020d13d0_inline(), func_ov129_020d12d8_inline(),
+                                             func_ov129_020d12d4_inline(), func_ov129_020d1264_inline()};
+
+Unk020d0b14Fn gZoneTileBlockStateFuncs[3] = {func_ov129_020d0d88_inline(), func_ov129_020d0cec_inline(),
+                                             func_ov129_020d0cd0_inline()};
+
+u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
+                                        gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
 Unk02118e0c data_ov129_021193ac = {(void *) func_ov129_020d2fe8, 0x16f016f, 1, 8, data_ov129_021192fc};
 
 void UnkStruct_020d0b14::func_ov129_020d0d88() {}
@@ -1136,27 +1240,3 @@ UnkStruct_020d0b14::~UnkStruct_020d0b14() {}
 UnkStruct_020ccd94 *func_ov129_020d0ae8(void) {
     return new UnkStruct_020ccd94();
 }
-
-Unk020d0b14FnB gPieceGameStateFuncs[3] = {&UnkStruct_020d0b14::SetupEntranceActorsThenEnterState,
-                                          &UnkStruct_020d0b14::AdvanceMainState,
-                                          &UnkStruct_020d0b14::AdvancePiecesAndEntranceActors};
-
-Unk020d0b14Fn gPieceStateFuncs[7] = {&UnkStruct_020d0b14::AdvanceTimerThenShow,
-                                     &UnkStruct_020d0b14::AdvanceLifeTimerAndMove,
-                                     &UnkStruct_020d0b14::AdvanceDragUntilRelease,
-                                     &UnkStruct_020d0b14::AdvanceTimerThenStartRemoval,
-                                     (Unk020d0b14Fn) &UnkStruct_020d0b14::NopStateHandler,
-                                     &UnkStruct_020d0b14::AdvanceMoveInZone,
-                                     &UnkStruct_020d0b14::AdvanceByStep};
-
-Unk020d0b14Fn gPieceStepFuncs[4] = {
-    &UnkStruct_020d0b14::SetRiseSpeedAndNextStep, &UnkStruct_020d0b14::AdvanceRiseOffscreenThenRelocate,
-    &UnkStruct_020d0b14::AdvanceFallToTargetY, &UnkStruct_020d0b14::AdvanceRestartPiece};
-
-Unk020d0b14Fn gEntranceActorStateFuncs[4] = {
-    &UnkStruct_020d0b14::ClearEntranceActorCounter, &UnkStruct_020d0b14::AdvanceEntranceFrameUp,
-    (Unk020d0b14Fn) &UnkStruct_020d0b14::func_ov129_020d12d4, &UnkStruct_020d0b14::AdvanceEntranceFrameDown};
-
-Unk020d0b14Fn gZoneTileBlockStateFuncs[3] = {(Unk020d0b14Fn) &UnkStruct_020d0b14::func_ov129_020d0d88,
-                                             &UnkStruct_020d0b14::AdvanceZoneTileBlockImage,
-                                             &UnkStruct_020d0b14::StopZoneTileBlockAndWrite};

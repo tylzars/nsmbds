@@ -1809,7 +1809,7 @@ data_02085340 kind:data(any) addr:0x02085340
 data_02085344 kind:data(any) addr:0x02085344
 data_02085348 kind:data(any) addr:0x02085348
 data_02085350 kind:data(any) addr:0x02085350
-data_02085364 kind:data(any) addr:0x02085364
+data_02085364 kind:data(word[30]) addr:0x02085364
 data_020853dc kind:data(any) addr:0x020853dc
 data_020853e0 kind:data(any) addr:0x020853e0
 data_020853e4 kind:data(any) addr:0x020853e4
@@ -1819,7 +1819,7 @@ data_020853f0 kind:data(any) addr:0x020853f0
 data_020853f4 kind:data(any) addr:0x020853f4
 data_020853f8 kind:data(any) addr:0x020853f8
 data_020853fc kind:data(any) addr:0x020853fc
-data_02085400 kind:data(any) addr:0x02085400
+data_02085400 kind:data(word[20]) addr:0x02085400
 NNS_G3dSendJointSRT_FuncArray kind:data(any) addr:0x02085450
 NNS_G3dGetJointScale_FuncArray kind:data(any) addr:0x0208545c
 NNS_G3dSendTexSRT_FuncArray kind:data(word[4]) addr:0x02085468
@@ -1833,7 +1833,7 @@ data_02085530 kind:data(any) addr:0x02085530
 data_02085578 kind:data(word[32]) addr:0x02085578
 data_020855f8 kind:data(any) addr:0x020855f8
 data_02085618 kind:data(word[8]) addr:0x02085618
-data_02085638 kind:data(any) addr:0x02085638
+data_02085638 kind:data(word[54]) addr:0x02085638
 data_02085710 kind:data(byte[2]) addr:0x02085710
 data_02085714 kind:data(word) addr:0x02085714
 OSi_ConsoleTypeCache kind:data(word) addr:0x02085718

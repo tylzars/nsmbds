@@ -31,30 +31,6 @@
 #include "code_02067258.h"
 #include "code_01ffa438.h"
 
-extern Unk020d5a10Fn data_ov128_020ff45c;
-extern Unk020d5a10Fn data_ov128_020ff464;
-extern Unk020d5a10Fn data_ov128_020ff46c;
-extern Unk020d5a10FnB data_ov128_020ff47c;
-extern Unk020d5a10Fn data_ov128_020ff484;
-extern Unk020d5a10Fn data_ov128_020ff494;
-extern Unk020d5a10Fn data_ov128_020ff49c;
-extern Unk020d5a10Fn data_ov128_020ff4a4;
-extern Unk020d5a10Fn data_ov128_020ff4ac;
-extern Unk020d5a10Fn data_ov128_020ff4b4;
-extern Unk020d5a10Fn data_ov128_020ff4bc;
-extern Unk020d5a10Fn data_ov128_020ff4c4;
-extern Unk020d5a10Fn data_ov128_020ff4cc;
-extern Unk020d5a10Fn data_ov128_020ff4d4;
-extern Unk020d5a10Fn data_ov128_020ff4dc;
-extern Unk020d5a10FnB data_ov128_020ff4e4;
-extern Unk020d5a10FnB data_ov128_020ff4ec;
-extern Unk020d5a10FnB data_ov128_020ff4f4;
-extern Unk020d5a10Fn data_ov128_020ff4fc;
-extern Unk020d5a10Fn data_ov128_020ff504;
-extern Unk020d5a10Fn data_ov128_020ff50c;
-extern Unk020d5a10Fn data_ov128_020ff514;
-extern Unk020d5a10Fn data_ov128_020ff51c;
-
 typedef struct Unk020ff560 {
     /* 00 */ UnkStruct_020d5a10 *(*mUnk_00)(void);
     /* 04 */ s16 mUnk_04;
@@ -64,23 +40,40 @@ typedef struct Unk020ff560 {
     /* 10 */ s32 *mUnk_10;
 } Unk020ff560;
 
-extern s32 data_ov128_020ff474[];
+static inline Unk020d5a10FnB func_ov128_020d8d90_inline();
+static inline Unk020d5a10FnB func_ov128_020d8d58_inline();
+static inline Unk020d5a10Fn func_ov128_020d6fa4_inline();
+static inline Unk020d5a10Fn func_ov128_020d76cc_inline();
+static inline Unk020d5a10FnB func_ov128_020d8bd0_inline();
+static inline Unk020d5a10Fn func_ov128_020d68f0_inline();
+static inline Unk020d5a10Fn func_ov128_020d7a98_inline();
+static inline Unk020d5a10Fn func_ov128_020d65f8_inline();
+static inline Unk020d5a10Fn func_ov128_020d693c_inline();
+
+static inline Unk020d5a10FnB func_ov128_020d8df0_inline() {
+    return &UnkStruct_020d5a10::StartCurtainsAndRefreshTarget;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d7900_inline() {
+    return &UnkStruct_020d5a10::AdvanceMoveAtFixedAngle;
+}
 
 const u16 gCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0x0};
-u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const s32 gSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
 u8 gTargetFirstFlags[20] = {0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const s32 gHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 gReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+u8 gPatternPieceStates[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
+const s32 gKindAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 gVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 u8 gTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
                            1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
-const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
-const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 gHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 gRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 gSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
+const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
 const s32 gSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
-u8 gPatternPieceStates[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
-const s32 gVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-const s32 gKindAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+extern s32 data_ov128_020ff474[];
 Unk020ff560 data_ov128_020ff560 = {func_ov128_020d937c, 341, 341, 1, 10, data_ov128_020ff474};
 const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
@@ -1476,15 +1469,106 @@ void UnkStruct_020d5a10::func_v5(s32 a) {
 
 UnkStruct_020d5a10::~UnkStruct_020d5a10() {}
 
-Unk020d5a10FnB gFindStateAdvanceFuncs[4] = {data_ov128_020ff47c, data_ov128_020ff4f4, data_ov128_020ff4ec,
-                                            data_ov128_020ff4e4};
+static inline Unk020d5a10Fn func_ov128_020d7590_inline() {
+    return &UnkStruct_020d5a10::AdvanceMoveHorizontal;
+}
 
-Unk020d5a10Fn gFindPieceStateAdvanceFuncs[10] = {
-    data_ov128_020ff4c4, data_ov128_020ff494, data_ov128_020ff49c, data_ov128_020ff46c, data_ov128_020ff4cc,
-    data_ov128_020ff45c, data_ov128_020ff51c, data_ov128_020ff514, data_ov128_020ff50c, data_ov128_020ff504};
+static inline Unk020d5a10Fn func_ov128_020d7468_inline() {
+    return &UnkStruct_020d5a10::AdvanceMoveAtRandomAngle;
+}
 
-Unk020d5a10Fn gFindCurtainStateAdvanceFuncs[3] = {data_ov128_020ff4b4, data_ov128_020ff4ac, data_ov128_020ff4fc};
+static inline Unk020d5a10Fn func_ov128_020d7220_inline() {
+    return &UnkStruct_020d5a10::AdvanceMoveSideToSide;
+}
 
-Unk020d5a10Fn gFindCurtainMoveStepAdvanceFuncs[3] = {data_ov128_020ff484, data_ov128_020ff464, data_ov128_020ff4bc};
+static inline Unk020d5a10Fn func_ov128_020d7050_inline() {
+    return &UnkStruct_020d5a10::AdvanceMoveAndReflect;
+}
 
-Unk020d5a10Fn gFindWindowStateAdvanceFuncs[3] = {data_ov128_020ff4dc, data_ov128_020ff4d4, data_ov128_020ff4a4};
+Unk020d5a10FnB gFindStateAdvanceFuncs[4] = {func_ov128_020d8df0_inline(), func_ov128_020d8d90_inline(),
+                                            func_ov128_020d8d58_inline(), func_ov128_020d8bd0_inline()};
+
+static inline Unk020d5a10Fn func_ov128_020d6380_inline() {
+    return &UnkStruct_020d5a10::AdvanceCurtainToCenterTimed;
+}
+
+static inline Unk020d5a10FnB func_ov128_020d8d90_inline() {
+    return &UnkStruct_020d5a10::PlacePiecesAndAdvanceCurtains;
+}
+
+s32 data_ov128_020ff474[2] = {0x17, 0x2f};
+static inline Unk020d5a10Fn func_ov128_020d6488_inline() {
+    return &UnkStruct_020d5a10::AdvanceCurtainToCenter;
+}
+
+static inline Unk020d5a10FnB func_ov128_020d8d58_inline() {
+    return &UnkStruct_020d5a10::AdvanceSecondsPiecesTouchAndPopups;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d67c0_inline() {
+    return &UnkStruct_020d5a10::AdvanceCurtainToEdge;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d5da8_inline() {
+    return &UnkStruct_020d5a10::GrowCircleWindow;
+}
+
+u16 data_ov128_020ff48c[4] = {0x308, 0x300, 0x318, 0x310};
+static inline Unk020d5a10Fn func_ov128_020d7a80_inline() {
+    return &UnkStruct_020d5a10::ClearPieceVelocity;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d77ec_inline() {
+    return &UnkStruct_020d5a10::AdvanceMoveAtKindAngle;
+}
+
+Unk020d5a10Fn gFindPieceStateAdvanceFuncs[10] = {func_ov128_020d7a98_inline(), func_ov128_020d7a80_inline(),
+                                                 func_ov128_020d7900_inline(), func_ov128_020d77ec_inline(),
+                                                 func_ov128_020d76cc_inline(), func_ov128_020d7590_inline(),
+                                                 func_ov128_020d7468_inline(), func_ov128_020d7220_inline(),
+                                                 func_ov128_020d7050_inline(), func_ov128_020d6fa4_inline()};
+
+static inline Unk020d5a10Fn func_ov128_020d5d04_inline() {
+    return &UnkStruct_020d5a10::DisableCircleWindow;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d6fa4_inline() {
+    return &UnkStruct_020d5a10::AdvancePieceBlink;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d5e14_inline2() {
+    return &UnkStruct_020d5a10::EnableCircleWindow;
+}
+
+Unk020d5a10Fn gFindCurtainStateAdvanceFuncs[3] = {func_ov128_020d693c_inline(), func_ov128_020d68f0_inline(),
+                                                  func_ov128_020d6380_inline()};
+
+static inline Unk020d5a10Fn func_ov128_020d76cc_inline() {
+    return &UnkStruct_020d5a10::AdvanceMoveVertical;
+}
+
+static inline Unk020d5a10FnB func_ov128_020d8bd0_inline() {
+    return &UnkStruct_020d5a10::AdvanceResultState;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d68f0_inline() {
+    return &UnkStruct_020d5a10::AdvanceCurtainMoveStep;
+}
+
+Unk020d5a10Fn gFindCurtainMoveStepAdvanceFuncs[3] = {func_ov128_020d67c0_inline(), func_ov128_020d65f8_inline(),
+                                                     func_ov128_020d6488_inline()};
+
+static inline Unk020d5a10Fn func_ov128_020d7a98_inline() {
+    return &UnkStruct_020d5a10::EnterMovementByPattern;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d65f8_inline() {
+    return &UnkStruct_020d5a10::AdvanceCurtainBackToCenter;
+}
+
+static inline Unk020d5a10Fn func_ov128_020d693c_inline() {
+    return &UnkStruct_020d5a10::StartCurtainSlide;
+}
+
+Unk020d5a10Fn gFindWindowStateAdvanceFuncs[3] = {func_ov128_020d5e14_inline2(), func_ov128_020d5da8_inline(),
+                                                 func_ov128_020d5d04_inline()};

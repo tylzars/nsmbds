@@ -3,14 +3,19 @@
 
 The build compiles with -w off, and the compiler then accepts a call to an undeclared function without a word
 (an implicit int declaration). That hides a missing #include whenever a declaration moves to its own file's
-header. `ninja protos` compiles each src/ and libs/ file once more with -requireprotos and writes what it finds to
-build/<ver>/protos/<path>.txt; ninja reruns a file only when it or a header it includes changes. This runs that
-target and prints the results.
+header. The build compiles each src/ and libs/ file with -w on -requireprotos first: when that compile passes,
+its object is the build's object (the flags change only the messages, no object byte) and the file has no finding.
+Otherwise the file is compiled as usual, then once more with -requireprotos, which writes what it finds to
+build/<ver>/protos/<path>.txt. `ninja protos` builds those files; ninja reruns a file only when it or a header it
+includes changes. This runs that target and prints the results.
 
   check_protos.py                          run `ninja protos` and list every call without a declaration
-  check_protos.py --one OUT DEP -- CMD...  (used by the build) run one compile, write its findings to OUT and
-                                           its ninja depfile to DEP
+  check_protos.py --build OUT -- CMD...    (used by the build) run the build's compile CMD (-w off) and write the
+                                           findings of its -requireprotos check to OUT
+  check_protos.py --one OUT DEP -- CMD...  run one -requireprotos compile, write its findings to OUT and its ninja
+                                           depfile to DEP
 """
+import os
 import re
 import subprocess
 import sys
@@ -40,7 +45,36 @@ def one(out, dep, cmd):
     Path(out).write_text("".join(lines))
 
 
+def requireprotos(cmd):
+    """CMD with its -w off turned into -w on -requireprotos (unchanged without a -w off)."""
+    for i in range(len(cmd) - 1):
+        if cmd[i:i + 2] == ["-w", "off"]:
+            return cmd[:i] + ["-w", "on", "-requireprotos"] + cmd[i + 2:]
+    return list(cmd)
+
+
+def build_one(out, cmd):
+    """The build's compile CMD and the findings in OUT: one compile when the -requireprotos compile passes."""
+    if subprocess.run(requireprotos(cmd), cwd=ROOT, capture_output=True).returncode == 0:
+        Path(out).write_text("")
+        return
+    # Something to report (a call without a declaration, an intrinsic, an error): the build's own compile with its
+    # messages as they are, then the check as its own compile into build/<ver>/protos/. tools/protos_prefix.h
+    # declares the compiler intrinsics; -prefix looks it up from the first include directory.
+    run = subprocess.run(cmd, cwd=ROOT)
+    if run.returncode:
+        sys.exit(run.returncode)
+    base = Path(out).with_suffix("")
+    check = requireprotos(cmd)
+    at = check.index("-d")
+    check[at:at] = ["-prefix", f"{os.pardir}/tools/protos_prefix.h"]
+    check[check.index("-o") + 1] = str(base.parent)
+    one(out, f"{base}.d", check)
+
+
 def main():
+    if sys.argv[1:2] == ["--build"]:
+        return build_one(sys.argv[2], sys.argv[4:])
     if sys.argv[1:2] == ["--one"]:
         return one(sys.argv[2], sys.argv[3], sys.argv[5:])
     build = subprocess.run(["ninja", "protos"], cwd=ROOT, capture_output=True, text=True)

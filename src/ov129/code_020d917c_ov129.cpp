@@ -26,18 +26,64 @@ static inline u8 ComputeRankStrength(u8 rankIndex) {
 }
 
 u64 gDeckRefillMask;
-const Unk02115608 data_ov129_02115618 = {1, 1, 1, 1};
-const Unk0211554c gOtherSpacingYByPlayerCount = {0, 0x38000, 0x38000};
+const Unk02115608 data_ov129_021155f8 = {1, 1, 1, 1};
+const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 
+s32 gCurrentBannerId = 0x2f;
+void **data_ov129_02119964 = data_ov129_0211d12c;
 s32 data_ov129_021199e4[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
 Unk02118e0c data_ov129_021199f8 = {(void *) func_ov129_020dbb30, 0x17b017b, 2, 6, data_ov129_021199e4};
 
-s32 gActedPlayerCount;
+s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
-const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
+const Unk0211554c gOtherSpacingYByPlayerCount = {0, 0x38000, 0x38000};
 s32 gCounterPosXByPlayer[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
-const Unk02115608 data_ov129_021155f8 = {1, 1, 1, 1};
 const Unk02115608 data_ov129_02115608 = {1, 1, 1, 1};
+const Unk02115608 data_ov129_02115618 = {1, 1, 1, 1};
+
+static inline Unk020d917cFn func_ov129_020db06c_inline() {
+    return &UnkStruct_020d917c::AdvanceArrivalAndStartTokens;
+}
+
+static inline Unk020d917cFn func_ov129_020daccc_inline() {
+    return &UnkStruct_020d917c::AdvanceConfirmByPlayerOrder;
+}
+
+static inline Unk020d917cFn func_ov129_020dac78_inline() {
+    return &UnkStruct_020d917c::AdvanceOwnOffsetMove;
+}
+
+static inline Unk020d917cFn func_ov129_020dac40_inline() {
+    return &UnkStruct_020d917c::AdvanceStartOwnReveal;
+}
+
+static inline Unk020d917cFn func_ov129_020dab74_inline() {
+    return &UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer;
+}
+
+static inline Unk020d917cFn func_ov129_020da8c8_inline2() {
+    return &UnkStruct_020d917c::AdvanceTimerThenFlagWinners;
+}
+
+static inline Unk020d917cFn func_ov129_020db294_inline() {
+    return &UnkStruct_020d917c::AdvanceFirstPlayerCycle;
+}
+
+static inline Unk020d917cFn func_ov129_020da2f8_inline() {
+    return &UnkStruct_020d917c::AdvanceTimerThenStartRankMessage;
+}
+
+static inline Unk020d917cFn func_ov129_020da80c_inline() {
+    return &UnkStruct_020d917c::NopHandler;
+}
+
+static inline Unk020d917cFn func_ov129_020da82c_inline() {
+    return &UnkStruct_020d917c::AdvanceTimerAndTallyPayout;
+}
+
+static inline Unk020d917cFn func_ov129_020da6fc_inline() {
+    return &UnkStruct_020d917c::AdvanceCountersToFinalPositions;
+}
 
 UnkStruct_020d9314::UnkStruct_020d9314() {}
 
@@ -185,7 +231,7 @@ s32 UnkStruct_020d917c::func_v20(s32 requestCode) {
     if (func_02043750(requestCode, 13, 16) != 0 || requestCode == 12) {
         return 1;
     }
-    if (mHandlerFunc == data_ov129_02119974) {
+    if (mHandlerFunc == &UnkStruct_020d917c::NopHandler) {
         if (DoesAnotherRoundRemain() != 0) {
             return 1;
         }
@@ -220,7 +266,7 @@ void UnkStruct_020d917c::StartFirstPlayerCycle() {
         data_0208b594 |= 1;
     }
     mTimer = 1;
-    mHandlerFunc = data_ov129_0211998c;
+    mHandlerFunc = func_ov129_020db294_inline();
 }
 
 void UnkStruct_020d917c::AdvanceFirstPlayerCycle() {
@@ -245,7 +291,7 @@ void UnkStruct_020d917c::StartArrival() {
         data_0208b594 &= ~12;
         data_0208b594 |= 1;
     }
-    mHandlerFunc = data_ov129_021199c4;
+    mHandlerFunc = func_ov129_020db06c_inline();
 }
 
 void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
@@ -293,13 +339,13 @@ BOOL UnkStruct_020d917c::AdvancePlayerOrderAndIsDone() {
             OpenButton(playerInOrder + 28, 128, 119, 0, -1, 4);
             gCurrentBannerId = playerInOrder + 28u;
             mTimer = 20;
-            if (mHandlerFunc == data_ov129_0211999c) {
+            if (mHandlerFunc == &UnkStruct_020d917c::AdvanceArrivalAndStartTokens) {
                 mPlayerCounters[playerInOrder].mRaiseLimit = 4;
             } else {
                 mPlayerCounters[playerInOrder].mRaiseLimit = 5;
             }
         }
-        mHandlerFunc = data_ov129_021199ac;
+        mHandlerFunc = func_ov129_020daccc_inline();
         return 0;
     }
     gPlayerOrderOffset = 0;
@@ -366,7 +412,7 @@ void UnkStruct_020d917c::AdvanceConfirmByPlayerOrder() {
 }
 
 void UnkStruct_020d917c::StartOwnOffsetMove() {
-    mHandlerFunc = data_ov129_021199b4;
+    mHandlerFunc = func_ov129_020dac78_inline();
 }
 
 void UnkStruct_020d917c::AdvanceOwnOffsetMove() {
@@ -378,7 +424,7 @@ void UnkStruct_020d917c::AdvanceOwnOffsetMove() {
 
 void UnkStruct_020d917c::CountRoundAndStartReveal() {
     mRoundIndex++;
-    mHandlerFunc = data_ov129_021199a4;
+    mHandlerFunc = func_ov129_020dac40_inline();
 }
 
 void UnkStruct_020d917c::AdvanceStartOwnReveal() {
@@ -393,7 +439,7 @@ void UnkStruct_020d917c::StartOwnReveal() {
     ownCard->mIsRevealed = 1;
     func_ov130_021232a8(267);
     mPlayerCards[data_020887f0].mState = 6;
-    mHandlerFunc = data_ov129_0211996c;
+    mHandlerFunc = func_ov129_020dab74_inline();
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer() {
@@ -405,7 +451,7 @@ void UnkStruct_020d917c::AdvanceTimerThenStartWinnerTimer() {
 
 void UnkStruct_020d917c::StartWinnerTimer() {
     mTimer = 120;
-    mHandlerFunc = data_ov129_02119994;
+    mHandlerFunc = func_ov129_020da8c8_inline2();
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
@@ -465,7 +511,7 @@ void UnkStruct_020d917c::StartPayoutTimers() {
     mTimer = 120;
     mPayoutTimer = 60;
     mUnk_1a1e = 0;
-    mHandlerFunc = data_ov129_021199cc;
+    mHandlerFunc = func_ov129_020da82c_inline();
 }
 
 void UnkStruct_020d917c::AdvanceTimerAndTallyPayout() {
@@ -479,7 +525,7 @@ void UnkStruct_020d917c::AdvanceTimerAndTallyPayout() {
 }
 
 void UnkStruct_020d917c::StartNopHandler() {
-    mHandlerFunc = data_ov129_02119984;
+    mHandlerFunc = func_ov129_020da80c_inline();
 }
 
 void UnkStruct_020d917c::NopHandler() {}
@@ -499,10 +545,10 @@ void UnkStruct_020d917c::StartCountersToFinalPositions() {
         }
     }
     func_ov130_02122d50();
-    mHandlerFunc = data_ov129_021199bc;
+    mHandlerFunc = func_ov129_020da6fc_inline();
 }
 
-s32 gPlayerOrderOffset;
+s32 gActedPlayerCount;
 const u8 gSuitOrderBySuit[8] = {0, 3, 2, 1, 4, 0, 0, 0};
 
 void UnkStruct_020d917c::AdvanceCountersToFinalPositions() {
@@ -548,7 +594,7 @@ void UnkStruct_020d917c::FlagTopAmountAndStartRankTimer() {
     }
     mTimer = 60;
     mIsPayoutShown = 0;
-    mHandlerFunc = data_ov129_0211997c;
+    mHandlerFunc = func_ov129_020da2f8_inline();
 }
 
 void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {

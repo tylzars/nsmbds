@@ -16,15 +16,18 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 
-const s32 gMultiFollowerTargetYPair[2] = {-0x1c, -0x1c};
+const u16 gMultiObstacleOrbitStartAngles[4] = {0, 0x4000, 0x8000, 0xc000};
 const s32 gMultiStartXAndSpacingByCount[10] = {0, 0, 0, 0, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
+u8 gMultiTopNotFirstImageFrameCounts[4] = {9, 6, 4, 0x78};
 u8 gMultiFlyImages[4] = {3, 4, 5, 0};
 u8 gMultiTopNotFirstImages[4] = {0x1a, 0x1b, 0x1c, 0xf};
-u8 gMultiFallImages[4] = {6, 7, 9, 0xa};
-u8 gMultiStartImages[4] = {0, 1, 2, 1};
+u8 gMultiCrashEndImageFrameCounts[4] = {0xc8, 8, 0xa, 8};
 u8 gMultiCrashEndImages[4] = {0x11, 0xf, 0x11, 0xf};
-u8 gMultiCrashImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xf, 0};
-u8 gMultiTopFirstImages[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+s32 data_ov129_021190d0[2] = {0x23, 0x2f};
+static inline Unk020ccd94FnB func_ov129_020cdf4c_inline() {
+    return &UnkStruct_020ccd94::AdvanceMicStateSteps;
+}
+
 u8 gMultiHurtImages[12] = {6, 7, 8, 7, 8, 7, 8, 7, 6, 0, 0, 0};
 u8 *gMultiPlayerSequenceImages[8] = {gMultiStartImages,    gMultiFlyImages,         gMultiHurtImages,
                                      gMultiFallImages,     gMultiTopNotFirstImages, gMultiTopFirstImages,
@@ -535,28 +538,33 @@ void UnkStruct_020ccd94::AdvanceFallUntilGround(s32 playerIndex) {
 const s32 gMultiFollowerTargetXSingle = 0;
 const u8 gMultiObstacleOrbitStartDirections[4] = {0, 0, 1, 1};
 const s32 gMultiFollowerTargetXPair[2] = {-8, 8};
-const u16 gMultiLayerMapOffsets[4] = {0x7000, 0x5800, 0x4000, 0};
+const s32 gMultiFollowerTargetYPair[2] = {-0x1c, -0x1c};
 const s32 gMultiFollowerTargetYTriple[3] = {-0x1c, -0x1e, -0x1c};
 const s32 gMultiDecorPosX[3] = {0x30, 0x70, 0xb0};
-u8 gMultiFlyImageFrameCounts[4] = {0x78, 4, 4, 0};
-u8 gMultiTopNotFirstImageFrameCounts[4] = {9, 6, 4, 0x78};
 u8 gMultiStartImageFrameCounts[4] = {0xc, 0xc, 0xc, 0xc};
-u8 gMultiCrashEndImageFrameCounts[4] = {0xc8, 8, 0xa, 8};
+u8 gMultiFallImages[4] = {6, 7, 9, 0xa};
 u8 gMultiFallImageFrameCounts[4] = {4, 4, 5, 5};
-u8 gMultiCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 0x78, 0};
-s32 data_ov129_021190d0[2] = {0x23, 0x2f};
-u8 gMultiTopFirstImageFrameCounts[8] = {6, 1, 2, 5, 0xd, 2, 4, 8};
+u8 gMultiFlyImageFrameCounts[4] = {0x78, 4, 4, 0};
+u8 gMultiStartImages[4] = {0, 1, 2, 1};
+static inline Unk020ccd94FnC func_ov129_020d0138_inline() {
+    return &UnkStruct_020ccd94::StartCountdownAndLocalMarker;
+}
+
+static inline Unk020ccd94Fn func_ov129_020cd580_inline() {
+    return &UnkStruct_020ccd94::AdvanceTimerFlippingDirection;
+}
+
 u8 gMultiPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
+static inline Unk020ccd94FnC func_ov129_020cfff8_inline() {
+    return &UnkStruct_020ccd94::EnterEndStateOrAdvanceRun;
+}
+
 u8 gMultiHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
 const s32 *gMultiFollowerTargetXByCount[4] = {&gMultiFollowerTargetXSingle, &gMultiFollowerTargetXSingle,
                                               gMultiFollowerTargetXPair, gMultiFollowerTargetXTriple};
 const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMultiFollowerTargetYSingle,
                                               gMultiFollowerTargetYPair, gMultiFollowerTargetYTriple};
 Unk02118e0c data_ov129_021191a0 = {(void *) func_ov129_020d0ae8, 0x17d017d, 1, 0xc, data_ov129_021190d0};
-u8 *gMultiPlayerSequenceFrameCounts[8] = {gMultiStartImageFrameCounts,       gMultiFlyImageFrameCounts,
-                                          gMultiHurtImageFrameCounts,        gMultiFallImageFrameCounts,
-                                          gMultiTopNotFirstImageFrameCounts, gMultiTopFirstImageFrameCounts,
-                                          gMultiCrashEndImageFrameCounts,    gMultiCrashImageFrameCounts};
 
 void UnkStruct_020ccd94::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     if (mPlayers[playerIndex].mUnk_8c[2] == 0) {
@@ -1185,7 +1193,7 @@ void UnkStruct_020ccd94::AdvanceMarkersThenClearOnMicInput() {
 }
 
 const s32 gMultiFollowerTargetYSingle = -0x1c;
-const u16 gMultiObstacleOrbitStartAngles[4] = {0, 0x4000, 0x8000, 0xc000};
+const u16 gMultiLayerMapOffsets[4] = {0x7000, 0x5800, 0x4000, 0};
 const s32 gMultiFollowerTargetXTriple[3] = {-0xc, 0, 0xc};
 const s32 gMultiObstacleOrbitStartOffsetX[4] = {0x70, 0, -0x70, 0};
 const s32 gMultiObstacleOrbitStartOffsetY[4] = {0, 0x54, 0, -0x54};
@@ -1623,19 +1631,80 @@ void UnkStruct_020ccd94::AdvanceMicPrompt() {
     }
 }
 
-Unk020ccd94FnC gMultiClimbStateAdvanceFuncs[4] = {
-    &UnkStruct_020ccd94::StartCountdownAndLocalMarker, &UnkStruct_020ccd94::AdvanceCountdownThenStartRun,
-    &UnkStruct_020ccd94::EnterEndStateOrAdvanceRun, &UnkStruct_020ccd94::AdvanceCounterThenShowRankMessage};
+static inline Unk020ccd94Fn func_ov129_020cd60c_inline() {
+    return &UnkStruct_020ccd94::AdvanceMoveToSideEdge;
+}
 
-Unk020ccd94Fn gMultiPlayerStateAdvanceFuncs[6] = {
-    &UnkStruct_020ccd94::EnterFlyStateAfterCountdown, &UnkStruct_020ccd94::AdvanceMicFlyUntilTop,
-    &UnkStruct_020ccd94::AdvanceRiseThenStandAtTop,   &UnkStruct_020ccd94::EnterFlyStateWhenHurtImagesEnd,
-    &UnkStruct_020ccd94::AdvanceFallUntilGround,      &UnkStruct_020ccd94::AdvanceTimerThenSetCrashEndImages};
+static inline Unk020ccd94Fn func_ov129_020cf3dc_inline() {
+    return &UnkStruct_020ccd94::AdvanceMicFlyUntilTop;
+}
 
-Unk020ccd94FnB gMultiFollowerStateAdvanceFuncs[3] = {&UnkStruct_020ccd94::EnterFollowStateAtPlayer,
-                                                     &UnkStruct_020ccd94::EnterMicStateOrAdvanceOffsets,
-                                                     &UnkStruct_020ccd94::AdvanceMicStateSteps};
+static inline Unk020ccd94Fn func_ov129_020cf19c_inline() {
+    return &UnkStruct_020ccd94::AdvanceTimerThenSetCrashEndImages;
+}
 
-Unk020ccd94Fn gMultiObstacleStateAdvanceFuncs[4] = {
-    &UnkStruct_020ccd94::AdvanceTimerThenEnterMoveState, &UnkStruct_020ccd94::AdvanceMoveToSideEdge,
-    &UnkStruct_020ccd94::AdvanceTimerFlippingDirection, &UnkStruct_020ccd94::AdvanceOrbit};
+static inline Unk020ccd94FnB func_ov129_020ce3f4_inline() {
+    return &UnkStruct_020ccd94::EnterMicStateOrAdvanceOffsets;
+}
+
+static inline Unk020ccd94Fn func_ov129_020cf4f0_inline() {
+    return &UnkStruct_020ccd94::EnterFlyStateAfterCountdown;
+}
+
+static inline Unk020ccd94FnB func_ov129_020ce74c_inline() {
+    return &UnkStruct_020ccd94::EnterFollowStateAtPlayer;
+}
+
+static inline Unk020ccd94FnC func_ov129_020d00c8_inline() {
+    return &UnkStruct_020ccd94::AdvanceCountdownThenStartRun;
+}
+
+static inline Unk020ccd94FnC func_ov129_020cff64_inline() {
+    return &UnkStruct_020ccd94::AdvanceCounterThenShowRankMessage;
+}
+
+u8 gMultiCrashImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xf, 0};
+
+static inline Unk020ccd94Fn func_ov129_020cd7b4_inline() {
+    return &UnkStruct_020ccd94::AdvanceTimerThenEnterMoveState;
+}
+
+static inline Unk020ccd94Fn func_ov129_020cf300_inline() {
+    return &UnkStruct_020ccd94::AdvanceRiseThenStandAtTop;
+}
+
+u8 gMultiTopFirstImages[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+
+static inline Unk020ccd94Fn func_ov129_020cf298_inline() {
+    return &UnkStruct_020ccd94::EnterFlyStateWhenHurtImagesEnd;
+}
+
+static inline Unk020ccd94Fn func_ov129_020cf1ec_inline() {
+    return &UnkStruct_020ccd94::AdvanceFallUntilGround;
+}
+
+u8 gMultiTopFirstImageFrameCounts[8] = {6, 1, 2, 5, 0xd, 2, 4, 8};
+
+static inline Unk020ccd94Fn func_ov129_020cd488_inline() {
+    return &UnkStruct_020ccd94::AdvanceOrbit;
+}
+
+u8 gMultiCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 0x78, 0};
+
+Unk020ccd94FnC gMultiClimbStateAdvanceFuncs[4] = {func_ov129_020d0138_inline(), func_ov129_020d00c8_inline(),
+                                                  func_ov129_020cfff8_inline(), func_ov129_020cff64_inline()};
+
+Unk020ccd94Fn gMultiPlayerStateAdvanceFuncs[6] = {func_ov129_020cf4f0_inline(), func_ov129_020cf3dc_inline(),
+                                                  func_ov129_020cf300_inline(), func_ov129_020cf298_inline(),
+                                                  func_ov129_020cf1ec_inline(), func_ov129_020cf19c_inline()};
+
+Unk020ccd94FnB gMultiFollowerStateAdvanceFuncs[3] = {func_ov129_020ce74c_inline(), func_ov129_020ce3f4_inline(),
+                                                     func_ov129_020cdf4c_inline()};
+
+Unk020ccd94Fn gMultiObstacleStateAdvanceFuncs[4] = {func_ov129_020cd7b4_inline(), func_ov129_020cd60c_inline(),
+                                                    func_ov129_020cd580_inline(), func_ov129_020cd488_inline()};
+
+u8 *gMultiPlayerSequenceFrameCounts[8] = {gMultiStartImageFrameCounts,       gMultiFlyImageFrameCounts,
+                                          gMultiHurtImageFrameCounts,        gMultiFallImageFrameCounts,
+                                          gMultiTopNotFirstImageFrameCounts, gMultiTopFirstImageFrameCounts,
+                                          gMultiCrashEndImageFrameCounts,    gMultiCrashImageFrameCounts};
