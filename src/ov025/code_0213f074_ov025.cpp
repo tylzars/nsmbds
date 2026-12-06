@@ -64,8 +64,8 @@ BOOL LoadGessoFiles(void) {
 
 s32 Gesso::TryCreateModelsOrLocateTex() {
     for (s32 i = 0; i < mUnk_104e; i++) {
-        NNSG3dResFileHeader *v1 = func_02009cb4(0x50c);
-        void *v2 = func_02009cb4(0x50b);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(0x50c);
+        void *v2 = FindSlotFileData(0x50b);
         if (mUnk_3f4[i].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }

@@ -340,7 +340,7 @@ BOOL LoadITestKuiNsbmd(void) {
 }
 
 s32 ITestKui::TryCreateModelsOrLocateTex() {
-    if (!mITestKuiNsbmd.InitModelRenderObject(func_02009cb4(0x554), 0, 0)) {
+    if (!mITestKuiNsbmd.InitModelRenderObject(FindSlotFileData(0x554), 0, 0)) {
         return 0;
     }
     return 1;

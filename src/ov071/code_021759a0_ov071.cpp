@@ -646,12 +646,12 @@ BOOL BalloonTeresa::func_ov071_02176184() {
 }
 
 s32 BalloonTeresa::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x4b4);
-    void *v2 = func_02009cb4(0x4b3);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4b4);
+    void *v2 = FindSlotFileData(0x4b3);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = func_02009cb4(0x4b5);
+    void *v3 = FindSlotFileData(0x4b5);
     if (mBalloonTeresaNsbtp.func_02018cf4(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c)) {
         return 1;
     }

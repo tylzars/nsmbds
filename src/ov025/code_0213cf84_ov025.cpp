@@ -588,8 +588,8 @@ BOOL Pukupuku::func_ov025_0213d98c() {
 }
 
 s32 Pukupuku::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x5bc);
-    void *v2 = func_02009cb4(0x5bb);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5bc);
+    void *v2 = FindSlotFileData(0x5bb);
     return mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

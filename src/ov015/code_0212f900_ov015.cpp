@@ -273,15 +273,15 @@ s32 BossPackun::Release() {
 }
 
 BOOL BossPackun::LoadBossPackunFiles() {
-    func_02009c14(0x4dd, 0);
+    AcquireBufferFileInActiveSlots(0x4dd, 0);
     func_02009c64(0x4dc, 0);
     LoadKoopaKeyNsbmd();
     return 1;
 }
 
 s32 BossPackun::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *modelFile = func_02009cb4(0x4dd);
-    void *animFile = func_02009cb4(0x4dc);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4dd);
+    void *animFile = FindSlotFileData(0x4dc);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animFile, 0, 0, 0) != 0;
 }
 

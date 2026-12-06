@@ -73,8 +73,8 @@ void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
 }
 
 s32 UnkStruct_020d52d0::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x57e);
-    void *v2 = func_02009cb4(0x581);
+    void *v1 = FindSlotFileData(0x57e);
+    void *v2 = FindSlotFileData(0x581);
     return mKoopajrDemoNsbmdAndKoopajrTtlNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 

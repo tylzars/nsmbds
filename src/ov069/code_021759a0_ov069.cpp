@@ -893,18 +893,18 @@ BOOL UnkStruct_02178464::AdvanceDefeatedFlightState() {
 }
 
 s32 UnkStruct_02178464::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x50f);
-    void *v2 = func_02009cb4(0x50d);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x50f);
+    void *v2 = FindSlotFileData(0x50d);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_4bc.InitModelRenderObject(func_02009cb4(0x512), 0, 0) == 0) {
+    if (mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x512), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_54c.func_02018cf4(&mUnk_3f4.mUnk_04, func_02009cb4(0x50e), 0, mUnk_3f4.mUnk_5c) == 0) {
+    if (mUnk_54c.func_02018cf4(&mUnk_3f4.mUnk_04, FindSlotFileData(0x50e), 0, mUnk_3f4.mUnk_5c) == 0) {
         return FALSE;
     }
-    return mUnk_578.func_02018cf4(&mUnk_4bc.mUnk_04, func_02009cb4(0x511), 0, mUnk_4bc.mUnk_5c) != 0;
+    return mUnk_578.func_02018cf4(&mUnk_4bc.mUnk_04, FindSlotFileData(0x511), 0, mUnk_4bc.mUnk_5c) != 0;
 }
 
 s32 UnkStruct_02178464::TryInitOnCreate() {

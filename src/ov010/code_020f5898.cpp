@@ -68,7 +68,7 @@ void LoadIDokanNsbtx(void) {
 
 BOOL TryFillIDokanTexParams(Unk0212a86c *records) {
     const u32 *texIndexPtr = gIDokanTexIndices;
-    NNSG3dResTex *tex = NNS_G3dGetTex(func_02009cb4(0xc70406f9));
+    NNSG3dResTex *tex = NNS_G3dGetTex(FindSlotFileData(0xc70406f9));
     s32 recordIndex;
     u32 texImageParam;
     u32 paletteBase;
@@ -129,7 +129,7 @@ void LoadIKaitenAmiNsbtx(void) {
 }
 
 BOOL UnkStruct_02018b68::TryLocateIKaitenAmiTex() {
-    return LocateTex(func_02009cb4(0x52d)) != 0;
+    return LocateTex(FindSlotFileData(0x52d)) != 0;
 }
 
 void RotatedStrip::InitWithAngle(u16 angle) {

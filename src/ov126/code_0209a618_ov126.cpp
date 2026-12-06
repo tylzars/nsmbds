@@ -19,7 +19,7 @@ s32 UnkStruct_0209a8c0::Release() {
     }
     func_ov130_02122f60();
     if (func_0202334c(gRequestedObjectId) == 0) {
-        func_020090f8(20);
+        UnloadArchiveSlot(20);
         func_020097ec();
     }
     data_ov130_021395e8 = 0;

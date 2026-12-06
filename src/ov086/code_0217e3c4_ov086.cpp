@@ -91,12 +91,12 @@ SandTornado::SandTornado() {}
 SandTornado::~SandTornado() {}
 
 s32 SandTornado::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x5ce);
-    void *v2 = func_02009cb4(0x5cd);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5ce);
+    void *v2 = FindSlotFileData(0x5cd);
     if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x5cf);
+    void *v3 = FindSlotFileData(0x5cf);
     return mSandTornadoNsbta.func_02018cf4(&mSandTornadoNsbmdAndNsbca.mUnk_04, v3, 0,
                                            mSandTornadoNsbmdAndNsbca.mUnk_5c) != 0;
 }

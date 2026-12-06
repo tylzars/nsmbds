@@ -42,8 +42,8 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
     if (g != c) {
         return 0;
     }
-    if (func_02008e00(d) != 0) {
-        c = func_02009478(OFFSET_PTR(u32, d, 4));
+    if (DoesStartWithLz77Signature(d) != 0) {
+        c = GetUncompressedSize(OFFSET_PTR(u32, d, 4));
         e = func_02044a6c(c);
         func_02067258(OFFSET_PTR(u8, d, 4), (u16 *) e);
     } else {
@@ -52,7 +52,7 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
     }
     func_02044a50(d);
     FS_CloseFile(a);
-    func_02008ff4();
+    UnloadLookupLoadedArchive();
     if (b != 0) {
         StoreCacheRangeOrAll(e, c);
     }
@@ -82,7 +82,7 @@ s32 ReadFileToBuffer(u32 fileId, void *buffer) {
 s32 ReadFileToBufferWithLimit(u32 fileId, void *buffer, s32 limit) {
     FSFile file;
 
-    OpenFileByIdOrHalt(&file, func_02009394(fileId));
+    OpenFileByIdOrHalt(&file, ComputeFileTableId(fileId));
     return ReadOpenFileToBuffer(&file, buffer, limit);
 }
 
@@ -96,9 +96,9 @@ void *LoadFileIdToHeap(u32 a, s32 b) {
 
     c = FindOrLoadArchiveFile(a);
     if (c != 0) {
-        if (func_02008e00(c) != 0) {
+        if (DoesStartWithLz77Signature(c) != 0) {
             f = (u8 *) c + 4;
-            e = func_02009478((u32 *) f);
+            e = GetUncompressedSize((u32 *) f);
             d = func_02044a6c(e);
             func_02067258(f, (u16 *) d);
         } else {
@@ -108,7 +108,7 @@ void *LoadFileIdToHeap(u32 a, s32 b) {
             d = func_02044a8c(e, 32);
             MI_CpuCopy8(c, d, e);
         }
-        func_02008ff4();
+        UnloadLookupLoadedArchive();
         if (b != 0) {
             StoreCacheRangeOrAll(d, e);
         }
@@ -119,7 +119,7 @@ void *LoadFileIdToHeap(u32 a, s32 b) {
 }
 
 void *LoadFileToHeap(u32 fileId, s32 storeCache) {
-    return LoadFileIdToHeap(func_02009394(fileId), storeCache);
+    return LoadFileIdToHeap(ComputeFileTableId(fileId), storeCache);
 }
 
 void *LoadFileToHeapNoCacheStore(u32 fileId) {
@@ -148,7 +148,7 @@ u32 LoadCompressedFileInto(u32 fileId, void *destination) {
     if (block == 0) {
         return 0;
     }
-    size = func_02009478((u32 *) block);
+    size = GetUncompressedSize((u32 *) block);
     func_02067258(block, (u16 *) destination);
     FreeBlockIfNotNull(block);
     return size;
@@ -162,13 +162,13 @@ void *LoadCompressedFileToHeap(u32 a) {
     u32 e;
     s32 g;
 
-    b = func_02009394(a);
+    b = ComputeFileTableId(a);
     c = FindOrLoadArchiveFile(b);
     if (c != 0) {
-        e = func_02009478((u32 *) c);
+        e = GetUncompressedSize((u32 *) c);
         d = func_02044a6c(e);
         func_02067258(c, (u16 *) d);
-        func_02008ff4();
+        UnloadLookupLoadedArchive();
         StoreCacheRangeOrAll(d, e);
     } else {
         OpenFileByIdOrHalt(&file, b);
@@ -179,12 +179,12 @@ void *LoadCompressedFileToHeap(u32 a) {
         if (g != e) {
             return 0;
         }
-        e = func_02009478((u32 *) c);
+        e = GetUncompressedSize((u32 *) c);
         d = func_02044a6c(e);
         func_02067258(c, (u16 *) d);
         func_02044a50(c);
         FS_CloseFile(&file);
-        func_02008ff4();
+        UnloadLookupLoadedArchive();
         StoreCacheRangeOrAll(d, e);
     }
     return d;

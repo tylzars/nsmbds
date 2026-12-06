@@ -26,7 +26,7 @@ BOOL LoadTriLiftNsbmd(void) {
 }
 
 s32 TriLift::TryCreateModelsOrLocateTex() {
-    return mTriLiftNsbmd.InitModelRenderObject(func_02009cb4(0x5ed), 0, 0) != 0;
+    return mTriLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5ed), 0, 0) != 0;
 }
 
 s32 TriLift::TryInitOnCreate() {

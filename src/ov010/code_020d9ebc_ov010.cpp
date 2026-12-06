@@ -303,7 +303,7 @@ void RotatingPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
 }
 
 s32 RotatingPlatform::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.InitModelRenderObject(func_02009cb4(0xc70d05d6), 0, 0) != 0;
+    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(0xc70d05d6), 0, 0) != 0;
 }
 
 s32 RotatingPlatform::TryInitOnCreate() {

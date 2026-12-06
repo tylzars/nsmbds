@@ -26,7 +26,7 @@ BOOL LoadSquareLiftNsbmd(void) {
 }
 
 s32 SquareLift::TryCreateModelsOrLocateTex() {
-    return mSquareLiftNsbmd.InitModelRenderObject(func_02009cb4(0x5d7), 0, 0) != 0;
+    return mSquareLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5d7), 0, 0) != 0;
 }
 
 s32 SquareLift::TryInitOnCreate() {

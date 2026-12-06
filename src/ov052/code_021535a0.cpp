@@ -238,7 +238,7 @@ void UnkStruct_0215ae64::LoadBgScreenFiles() {
     LoadCompressedFileInto(0xc90c, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(0xc913, G2S_GetBG0ScrPtr());
     mSubBg1ScreenData = func_02009c64(0xc912, 1);
-    mSubBg1ScreenSize = func_02009acc(0xc912);
+    mSubBg1ScreenSize = GetFileUncompressedSize(0xc912);
     MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
     LoadCompressedFileInto(0xc915, (u8 *) G2S_GetBG1ScrPtr() + 0x800);
     MI_CpuFill8((u8 *) G2S_GetBG1ScrPtr() + 0x1000, 0, 0x1000);
@@ -1202,10 +1202,10 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV042_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV020_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV053_ID);
-    func_02009190(9, 0);
+    TryLoadArchiveSlotNegativeAlignment(9, 0);
     func_ov053_0215cc9c();
-    func_02009190(0, func_ov053_0215cc60());
-    func_02009190(7, func_ov053_0215cc60());
+    TryLoadArchiveSlotNegativeAlignment(0, func_ov053_0215cc60());
+    TryLoadArchiveSlotNegativeAlignment(7, func_ov053_0215cc60());
     s32 i;
     s32 j;
     for (i = 0; i < 2; i++) {

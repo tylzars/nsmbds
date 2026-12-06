@@ -198,11 +198,11 @@ BOOL UnkStruct_0216d030::func_ov054_02154918() {
 
 s32 UnkStruct_0216d030::TryCreateModelsOrLocateTex() {
     if (mUnk_508 == 0) {
-        if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x4e9), 0, 0) == 0) {
+        if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4e9), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x4c2), 0, 0) == 0) {
+        if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4c2), 0, 0) == 0) {
             return FALSE;
         }
     }

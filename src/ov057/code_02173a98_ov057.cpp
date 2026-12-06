@@ -81,8 +81,8 @@ BOOL LoadWanwanFiles(void) {
 }
 
 s32 Wanwan::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x60e);
-    void *v2 = func_02009cb4(0x60d);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x60e);
+    void *v2 = FindSlotFileData(0x60d);
     if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

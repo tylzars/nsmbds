@@ -47,12 +47,12 @@ BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
 }
 
 s32 UnkStruct_0217b728::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x5b2);
-    void *v2 = func_02009cb4(0x5b1);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b2);
+    void *v2 = FindSlotFileData(0x5b1);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    NNSG3dResFileHeader *v3 = func_02009cb4(0x4e1);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(0x4e1);
     return mUnk_49c.InitModelRenderObject(v3, 0, 0) != 0;
 }
 

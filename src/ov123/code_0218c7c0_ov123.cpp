@@ -359,7 +359,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
 }
 
 s32 UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.TryInitModelAndAnm(func_02009cb4(0x571), func_02009cb4(0x570), 0, 0, 0) != 0;
+    return mUnk_3f4.TryInitModelAndAnm(FindSlotFileData(0x571), FindSlotFileData(0x570), 0, 0, 0) != 0;
 }
 
 s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {

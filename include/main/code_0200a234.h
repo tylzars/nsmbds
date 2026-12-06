@@ -60,7 +60,7 @@ public:
     /* 14 */ void *mData;
 };
 
-extern FileSlot data_02085e30[128];
+extern FileSlot gAlternateFileSlots[128];
 extern FileSlot data_02086a30[128];
 
 class Unk02039208A : public Vec3 {

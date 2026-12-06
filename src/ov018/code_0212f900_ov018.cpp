@@ -126,12 +126,12 @@ BOOL Bosspuku::LoadBosspukuFiles() {
 }
 
 s32 Bosspuku::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *a = func_02009cb4(0x4df);
-    void *b = func_02009cb4(0x4de);
+    NNSG3dResFileHeader *a = FindSlotFileData(0x4df);
+    void *b = FindSlotFileData(0x4de);
     if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = func_02009cb4(0x4e0);
+    void *c = FindSlotFileData(0x4e0);
     return mBosspukuNsbtp.func_02018cf4(&mBosspukuNsbmdAndNsbca.mUnk_04, c, 0, mBosspukuNsbmdAndNsbca.mUnk_5c) != 0;
 }
 

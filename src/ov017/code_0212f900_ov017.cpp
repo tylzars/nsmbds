@@ -1447,8 +1447,8 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
 }
 
 s32 ThunderJugem::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *a = func_02009cb4(0x5e5);
-    void *b = func_02009cb4(0x5e4);
+    NNSG3dResFileHeader *a = FindSlotFileData(0x5e5);
+    void *b = FindSlotFileData(0x5e4);
     return mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 

@@ -55,11 +55,11 @@ BOOL Yajirusi::func_ov012_02130d84() {
 
 s32 Yajirusi::TryCreateModelsOrLocateTex() {
     if ((mUnk_08 & 1) == 0) {
-        if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x615), 0, 0) == 0) {
+        if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x615), 0, 0) == 0) {
             return 0;
         }
     } else {
-        if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x616), 0, 0) == 0) {
+        if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x616), 0, 0) == 0) {
             return 0;
         }
     }

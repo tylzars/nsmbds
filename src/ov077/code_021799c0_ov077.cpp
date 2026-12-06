@@ -900,13 +900,13 @@ BOOL UnkStruct_0217c6b8::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0217c6b8::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x60b), 0, 0) == 0) {
+    if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x60b), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_4a0.InitModelRenderObject(func_02009cb4(0x60c), 0, 0) == 0) {
+    if (mUnk_4a0.InitModelRenderObject(FindSlotFileData(0x60c), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_530.InitModelRenderObject(func_02009cb4(0x559), 0, 0) != 0;
+    return mUnk_530.InitModelRenderObject(FindSlotFileData(0x559), 0, 0) != 0;
 }
 
 s32 UnkStruct_0217c6b8::TryInitOnCreate() {

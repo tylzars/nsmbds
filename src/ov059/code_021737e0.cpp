@@ -23,7 +23,7 @@ BOOL LoadObjBellowsNsbmd(void) {
 }
 
 s32 ObjBellows::TryCreateModelsOrLocateTex() {
-    return mObjBellowsNsbmd.InitModelRenderObject(func_02009cb4(0x5a0), 0, 0) != 0;
+    return mObjBellowsNsbmd.InitModelRenderObject(FindSlotFileData(0x5a0), 0, 0) != 0;
 }
 
 BOOL ObjBellows::SetCurrentFunc(Unk0217487cFn newFunc, s32 b) {

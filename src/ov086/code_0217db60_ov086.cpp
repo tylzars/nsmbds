@@ -29,7 +29,7 @@ BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void) {
 }
 
 s32 UnkStruct_0217eb74::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(data_ov086_0217eb20[mUnk_621 & 1]);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(data_ov086_0217eb20[mUnk_621 & 1]);
     if (mUnk_3f4.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }

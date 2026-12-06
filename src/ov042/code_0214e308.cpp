@@ -223,15 +223,15 @@ BOOL LoadTogezoPaipoAndShellFiles(void) {
 }
 
 s32 UnkStruct_021526e0::TryCreateModelsOrLocateTex() {
-    if (mPaipoNsbmd.InitModelRenderObject(func_02009cb4(0xc70c05b0), 0, 0) == 0) {
+    if (mPaipoNsbmd.InitModelRenderObject(FindSlotFileData(0xc70c05b0), 0, 0) == 0) {
         return 0;
     }
-    NNSG3dResFileHeader *togezoModel = func_02009cb4(0xc70f05eb);
-    void *togezoAnimation = func_02009cb4(0xc70e05ea);
+    NNSG3dResFileHeader *togezoModel = FindSlotFileData(0xc70f05eb);
+    void *togezoAnimation = FindSlotFileData(0xc70e05ea);
     if (mTogezoNsbmdAndNsbca.TryInitModelAndAnm(togezoModel, togezoAnimation, 0, 0, 0) == 0) {
         return 0;
     }
-    return mTogezoShellNsbmd.InitModelRenderObject(func_02009cb4(0xc71005ec), 0, 0) != 0;
+    return mTogezoShellNsbmd.InitModelRenderObject(FindSlotFileData(0xc71005ec), 0, 0) != 0;
 }
 
 BOOL UnkStruct_021526e0::SetCurrentFunc(Unk021526e0Fn newFunc) {

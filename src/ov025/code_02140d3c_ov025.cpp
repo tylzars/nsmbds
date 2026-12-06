@@ -27,8 +27,8 @@ UnkStruct_0201325c *func_ov025_0214139c(void) {
 }
 
 s32 UnkStruct_02140d3c::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x50c);
-    void *v2 = func_02009cb4(0x50b);
+    void *v1 = FindSlotFileData(0x50c);
+    void *v2 = FindSlotFileData(0x50b);
     return mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 

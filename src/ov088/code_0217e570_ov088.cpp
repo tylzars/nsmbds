@@ -58,7 +58,7 @@ s32 Swing::TryInitOnCreate() {
 }
 
 s32 Swing::TryCreateModelsOrLocateTex() {
-    return mSwingNsbmd.InitModelRenderObject(func_02009cb4(0x5d9), 0, 0) != 0;
+    return mSwingNsbmd.InitModelRenderObject(FindSlotFileData(0x5d9), 0, 0) != 0;
 }
 
 s32 Swing::Release() {

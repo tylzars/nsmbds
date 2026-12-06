@@ -279,12 +279,12 @@ void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 WCannon::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x5f9);
-    void *v2 = func_02009cb4(0x5f8);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5f9);
+    void *v2 = FindSlotFileData(0x5f8);
     if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x5fa);
+    void *v3 = FindSlotFileData(0x5fa);
     return mWCannonNsbtp.func_02018cf4(&mWCannonNsbmdAndNsbca.mUnk_04, v3, 0, mWCannonNsbmdAndNsbca.mUnk_5c) != 0;
 }
 

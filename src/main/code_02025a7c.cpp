@@ -3,5 +3,5 @@
 u16 data_02085d00;
 s16 data_02085d04;
 u8 gFileLoadLevel;
-FSArchive *data_02085d08;
+FSArchive *gFileSystemArchive;
 LoadedOverlay gLoadedOverlays[16];

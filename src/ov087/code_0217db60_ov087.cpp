@@ -41,7 +41,7 @@ s32 WMaruta::TryInitOnCreate() {
 }
 
 s32 WMaruta::TryCreateModelsOrLocateTex() {
-    return mWMarutaNsbmd.InitModelRenderObject(func_02009cb4(0x5fc), 0, 0) != 0;
+    return mWMarutaNsbmd.InitModelRenderObject(FindSlotFileData(0x5fc), 0, 0) != 0;
 }
 
 s32 WMaruta::Release() {

@@ -42,7 +42,7 @@ ITekkyu::ITekkyu() {
 ITekkyu::~ITekkyu() {}
 
 s32 ITekkyu::TryCreateModelsOrLocateTex() {
-    return mITekkyuNsbmdAndNsbca.TryInitModelAndAnm(func_02009cb4(0x553), func_02009cb4(0x552), 0, 0, 0) != 0;
+    return mITekkyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x553), FindSlotFileData(0x552), 0, 0, 0) != 0;
 }
 
 s32 ITekkyu::TryInitOnCreate() {

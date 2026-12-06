@@ -84,8 +84,8 @@ BOOL UnkStruct_02170528::TryInitModelAndAnmByKind(s32 a) {
             break;
     }
     mUnk_e4 = mUnk_ac->mUnk_04;
-    NNSG3dResFileHeader *v2 = func_02009cb4(mUnk_d0);
-    void *v3 = func_02009cb4(mUnk_d4);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(mUnk_d0);
+    void *v3 = FindSlotFileData(mUnk_d4);
     if (mUnk_04.TryInitModelAndAnm(v2, v3, 0, 0, 0) == 0) {
         return 0;
     }

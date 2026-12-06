@@ -270,7 +270,7 @@ BOOL LoadSavageLiftNsbmd(void) {
 }
 
 s32 SavageLift::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x5d3);
+    void *v1 = FindSlotFileData(0x5d3);
     return mSavageLiftNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 

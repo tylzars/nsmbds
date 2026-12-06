@@ -27,7 +27,7 @@ BOOL UnkStruct_020076ac::TryInitModelRenderObjectSlots() {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (mUnk_04[i].InitModelRenderObject(func_02009cb4(0xc5300614), gModelIndices[i], 14) == 0) {
+        if (mUnk_04[i].InitModelRenderObject(FindSlotFileData(0xc5300614), gModelIndices[i], 14) == 0) {
             return FALSE;
         }
     }

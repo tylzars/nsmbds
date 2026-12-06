@@ -709,27 +709,27 @@ BOOL LoadFirstKindFiles() {
     LoadKoopafire1NsbmdAndNsbta();
     func_02009c64(0x577, 0);
     func_02009c64(0x576, 0);
-    func_02009c14(0x4d9, 0);
-    func_02009c14(0x4da, 0);
+    AcquireBufferFileInActiveSlots(0x4d9, 0);
+    AcquireBufferFileInActiveSlots(0x4da, 0);
     return 1;
 }
 
 BOOL LoadSecondKindFiles() {
     LoadKoopafire1NsbmdAndNsbta();
-    func_02009c14(0x4d9, 0);
+    AcquireBufferFileInActiveSlots(0x4d9, 0);
     func_02009c64(0x4d8, 0);
-    func_02009c14(0x4d2, 0);
-    func_02009c14(0x4d3, 0);
-    func_02009c14(0x4d4, 0);
-    func_02009c14(0x4d5, 0);
-    func_02009c14(0x4d6, 0);
-    func_02009c14(0x4d7, 0);
+    AcquireBufferFileInActiveSlots(0x4d2, 0);
+    AcquireBufferFileInActiveSlots(0x4d3, 0);
+    AcquireBufferFileInActiveSlots(0x4d4, 0);
+    AcquireBufferFileInActiveSlots(0x4d5, 0);
+    AcquireBufferFileInActiveSlots(0x4d6, 0);
+    AcquireBufferFileInActiveSlots(0x4d7, 0);
     return 1;
 }
 
 BOOL LoadThirdKindFiles() {
     LoadKoopafire1AndKoopafire2();
-    func_02009c14(0x577, 0);
+    AcquireBufferFileInActiveSlots(0x577, 0);
     func_02009c64(0x576, 0);
     return 1;
 }
@@ -737,31 +737,31 @@ BOOL LoadThirdKindFiles() {
 s32 KoopaNew::TryCreateModelsOrLocateTex() {
     s32 kind = mKind;
     if (kind == 0) {
-        void *modelFile = func_02009cb4(0x577);
-        void *pairFile = func_02009cb4(0x576);
+        void *modelFile = FindSlotFileData(0x577);
+        void *pairFile = FindSlotFileData(0x576);
         if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
-        modelFile = func_02009cb4(0x4d9);
-        pairFile = func_02009cb4(0x4da);
+        modelFile = FindSlotFileData(0x4d9);
+        pairFile = FindSlotFileData(0x4da);
         if (mSecondModel.TryInitModelAndAnm((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
     } else if (kind == 1) {
-        void *modelFile = func_02009cb4(0x4d9);
-        void *pairFile = func_02009cb4(0x4d8);
+        void *modelFile = FindSlotFileData(0x4d9);
+        void *pairFile = FindSlotFileData(0x4d8);
         if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
         Unk0213b59c fileIds = gPieceModelFileIds;
         for (s32 i = 0; i < 6; i++) {
-            if (mPieceModels[i].InitModelRenderObject(func_02009cb4(fileIds.mUnk_00[i]), 0, 0) == 0) {
+            if (mPieceModels[i].InitModelRenderObject(FindSlotFileData(fileIds.mUnk_00[i]), 0, 0) == 0) {
                 return 0;
             }
         }
     } else if (kind == 2) {
-        void *modelFile = func_02009cb4(0x577);
-        void *pairFile = func_02009cb4(0x576);
+        void *modelFile = FindSlotFileData(0x577);
+        void *pairFile = FindSlotFileData(0x576);
         if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }

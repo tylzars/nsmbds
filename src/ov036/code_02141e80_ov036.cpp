@@ -586,8 +586,8 @@ BOOL Donketu::func_ov036_02142204() {
 }
 
 s32 Donketu::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x4f1);
-    void *v2 = func_02009cb4(0x4f0);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f1);
+    void *v2 = FindSlotFileData(0x4f0);
     return mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

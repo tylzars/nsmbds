@@ -194,46 +194,46 @@ s32 ScrollingQuadGrid::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1;
     switch (mUnk_0c) {
         case 0x11f:
-            v1 = func_02009cb4(0x6e8);
+            v1 = FindSlotFileData(0x6e8);
             break;
         case 0x120:
-            v1 = func_02009cb4(0x6e7);
+            v1 = FindSlotFileData(0x6e7);
             break;
         case 0x121:
-            v1 = func_02009cb4(0x6e9);
+            v1 = FindSlotFileData(0x6e9);
             break;
         case 0x122:
-            v1 = func_02009cb4(0x6ea);
+            v1 = FindSlotFileData(0x6ea);
             break;
         case 0x123:
-            v1 = func_02009cb4(0x6eb);
+            v1 = FindSlotFileData(0x6eb);
             break;
         case 0x124:
-            v1 = func_02009cb4(0x6ec);
+            v1 = FindSlotFileData(0x6ec);
             break;
         case 0x125:
-            v1 = func_02009cb4(0x6ed);
+            v1 = FindSlotFileData(0x6ed);
             break;
         case 0x126:
-            v1 = func_02009cb4(0x6ee);
+            v1 = FindSlotFileData(0x6ee);
             break;
         case 0x127:
-            v1 = func_02009cb4(0x6ef);
+            v1 = FindSlotFileData(0x6ef);
             break;
         case 0x128:
-            v1 = func_02009cb4(0x6f0);
+            v1 = FindSlotFileData(0x6f0);
             break;
         case 0x129:
-            v1 = func_02009cb4(0x6f3);
+            v1 = FindSlotFileData(0x6f3);
             break;
         case 0x12a:
-            v1 = func_02009cb4(0x6f4);
+            v1 = FindSlotFileData(0x6f4);
             break;
         case 0x12b:
-            v1 = func_02009cb4(0x6f1);
+            v1 = FindSlotFileData(0x6f1);
             break;
         case 0x12c:
-            v1 = func_02009cb4(0x6f2);
+            v1 = FindSlotFileData(0x6f2);
             break;
     }
     if (v1 == 0) {

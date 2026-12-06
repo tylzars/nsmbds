@@ -240,21 +240,21 @@ BOOL UnkStruct_021320d0::func_ov012_021300bc() {
 
 s32 UnkStruct_021320d0::TryCreateModelsOrLocateTex() {
     if (mUnk_74c == 0) {
-        NNSG3dResFileHeader *a = func_02009cb4(0x5a8);
-        void *b = func_02009cb4(0x5a7);
+        NNSG3dResFileHeader *a = FindSlotFileData(0x5a8);
+        void *b = FindSlotFileData(0x5a7);
         if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_4c0.InitModelRenderObject(func_02009cb4(0x4aa), 0, 0) == 0) {
+        if (mUnk_4c0.InitModelRenderObject(FindSlotFileData(0x4aa), 0, 0) == 0) {
             return 0;
         }
     } else {
-        NNSG3dResFileHeader *a = func_02009cb4(0x5a9);
-        void *b = func_02009cb4(0x5a7);
+        NNSG3dResFileHeader *a = FindSlotFileData(0x5a9);
+        void *b = FindSlotFileData(0x5a7);
         if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_4c0.InitModelRenderObject(func_02009cb4(0x4ab), 0, 0) == 0) {
+        if (mUnk_4c0.InitModelRenderObject(FindSlotFileData(0x4ab), 0, 0) == 0) {
             return 0;
         }
     }

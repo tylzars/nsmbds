@@ -255,12 +255,12 @@ BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
 }
 
 s32 UnkStruct_0217babc::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x506);
-    void *v2 = func_02009cb4(0x505);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x506);
+    void *v2 = FindSlotFileData(0x505);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_49c.InitModelRenderObject(func_02009cb4(0x55c), 0, 0) != 0;
+    return mUnk_49c.InitModelRenderObject(FindSlotFileData(0x55c), 0, 0) != 0;
 }
 
 s32 UnkStruct_0217babc::TryInitOnCreate() {

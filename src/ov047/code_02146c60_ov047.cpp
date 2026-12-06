@@ -144,8 +144,8 @@ s32 Dossy::TryInitOnCreate() {
 }
 
 s32 Dossy::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x4f5);
-    return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, func_02009cb4(0x4f4), 0, 0, 0) != 0;
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f5);
+    return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, FindSlotFileData(0x4f4), 0, 0, 0) != 0;
 }
 
 s32 Dossy::Release() {

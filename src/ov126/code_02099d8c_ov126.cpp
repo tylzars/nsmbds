@@ -30,7 +30,7 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     u8 *v5;
     s32 i;
     func_02009800();
-    func_02009190(20, 0);
+    TryLoadArchiveSlotNegativeAlignment(20, 0);
     data_ov130_0213ace0 = 0;
     func_ov130_02122f84(2, 0);
     func_02023bd0();

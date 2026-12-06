@@ -74,7 +74,7 @@ UnkStruct_020bb3b4::UnkStruct_020bb3b4() {
     mBestValueCopy = 0;
     mInsertIndex = -1;
     SetTopValueIfLive(func_02012824(GetTableSlot(), 0));
-    func_02009134(data_0208fb98[mUnk_0c]->mUnk_10, 0, 0);
+    TryLoadArchiveSlotList(data_0208fb98[mUnk_0c]->mUnk_10, 0, 0);
 }
 
 UnkStruct_020bb3b4::~UnkStruct_020bb3b4() {

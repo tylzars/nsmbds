@@ -89,12 +89,12 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
 }
 
 s32 Kabochan::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x565);
-    void *v2 = func_02009cb4(0x564);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x565);
+    void *v2 = FindSlotFileData(0x564);
     if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = func_02009cb4(0x566);
+    void *v3 = FindSlotFileData(0x566);
     return ((UnkStruct_02018c3c *) &mKabochanNsbtp)
                ->InitAnmObj(&mKabochanNsbmdAndNsbca.mUnk_04, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
 }

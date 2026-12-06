@@ -83,7 +83,7 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV010_ID);
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV011_ID);
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV052_ID);
-    func_0200917c(5, 0);
+    TryLoadArchiveSlotPositiveAlignment(5, 0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x8000000;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -194,10 +194,10 @@ s32 UnkStruct_021570b0::Release() {
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV011_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV052_ID);
     if (data_0203bd30 == 5) {
-        func_020090f8(5);
-        func_0200917c(9, 0);
+        UnloadArchiveSlot(5);
+        TryLoadArchiveSlotPositiveAlignment(9, 0);
     } else {
-        func_020090f8(5);
+        UnloadArchiveSlot(5);
         SetFileLoadLevelToStreamed();
     }
     func_0200f608();

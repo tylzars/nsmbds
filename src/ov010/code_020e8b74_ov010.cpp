@@ -24,7 +24,7 @@ Bone0KindModel::Bone0KindModel() {}
 Bone0KindModel::~Bone0KindModel() {}
 
 s32 Bone0KindModel::TryCreateModel() {
-    NNSG3dResFileHeader *modelFile = func_02009cb4(0x4d2);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4d2);
     if (modelFile != 0) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;

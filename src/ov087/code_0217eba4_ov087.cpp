@@ -98,12 +98,12 @@ WaterlandUzu::WaterlandUzu() {
 WaterlandUzu::~WaterlandUzu() {}
 
 s32 WaterlandUzu::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x611);
-    void *v2 = func_02009cb4(0x610);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x611);
+    void *v2 = FindSlotFileData(0x610);
     if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mWaterlandUzuNsbta.func_02018cf4(&mWaterlandUzuNsbmdAndNsbca.mUnk_04, func_02009cb4(0x612), 0,
+    return mWaterlandUzuNsbta.func_02018cf4(&mWaterlandUzuNsbmdAndNsbca.mUnk_04, FindSlotFileData(0x612), 0,
                                             mWaterlandUzuNsbmdAndNsbca.mUnk_5c) != 0;
 }
 

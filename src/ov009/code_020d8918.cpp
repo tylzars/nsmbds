@@ -40,7 +40,7 @@ void func_ov009_020d8bb8(SLogo *a) {
 }
 
 s32 SLogo::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x5c9);
+    void *v1 = FindSlotFileData(0x5c9);
     return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 

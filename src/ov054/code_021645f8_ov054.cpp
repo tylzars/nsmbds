@@ -205,19 +205,19 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1;
     switch (mUnk_0c) {
         case 0x116:
-            v1 = func_02009cb4(0x706);
+            v1 = FindSlotFileData(0x706);
             break;
         case 0x117:
-            v1 = func_02009cb4(0x724);
+            v1 = FindSlotFileData(0x724);
             break;
         case 0x119:
-            v1 = func_02009cb4(0x6fa);
+            v1 = FindSlotFileData(0x6fa);
             break;
         case 0x118:
-            v1 = func_02009cb4(0x725);
+            v1 = FindSlotFileData(0x725);
             break;
         default:
-            v1 = func_02009cb4(0x706);
+            v1 = FindSlotFileData(0x706);
             break;
     }
     if (v1 == 0) {
@@ -233,17 +233,17 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
     mTexImageParam = mTexImageParam | 0x10000;
     switch (mUnk_0c) {
         case 0x117:
-            if (mUnk_3f8.LocateTex(func_02009cb4(0x617)) == 0) {
+            if (mUnk_3f8.LocateTex(FindSlotFileData(0x617)) == 0) {
                 return 0;
             }
             break;
         case 0x119:
-            if (mUnk_3f8.LocateTex(func_02009cb4(0x4ef)) == 0) {
+            if (mUnk_3f8.LocateTex(FindSlotFileData(0x4ef)) == 0) {
                 return 0;
             }
             break;
         default:
-            if (mUnk_3f8.LocateTex(func_02009cb4(0x5d8)) == 0) {
+            if (mUnk_3f8.LocateTex(FindSlotFileData(0x5d8)) == 0) {
                 return 0;
             }
             break;

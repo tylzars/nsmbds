@@ -98,18 +98,18 @@ BOOL func_ov066_021787ac(void) {
 }
 
 s32 UnkStruct_02178b04::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x561);
-    void *v2 = func_02009cb4(0x560);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x561);
+    void *v2 = FindSlotFileData(0x560);
     if (mUnk_3f4[0].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     mUnk_3f4[0].func_02019440(0, 0, 0x800, 0);
-    NNSG3dResFileHeader *v3 = func_02009cb4(0x55f);
-    void *v4 = func_02009cb4(0x55e);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(0x55f);
+    void *v4 = FindSlotFileData(0x55e);
     if (mUnk_3f4[1].TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v5 = func_02009cb4(0x562);
+    void *v5 = FindSlotFileData(0x562);
     return mUnk_544.func_02018cf4(&mUnk_3f4[1].mUnk_04, v5, 0, mUnk_3f4[1].mUnk_5c) != 0;
 }
 

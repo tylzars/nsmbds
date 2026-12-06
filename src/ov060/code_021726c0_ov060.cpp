@@ -23,7 +23,7 @@ void LoadIKumoNsbtx(void) {
 }
 
 BOOL UnkStruct_ov060_021726c0::TryLocateIKumoTex() {
-    return mUnk_00.LocateTex(func_02009cb4(0x544)) != 0;
+    return mUnk_00.LocateTex(FindSlotFileData(0x544)) != 0;
 }
 
 void UnkStruct_ov060_021726c0::func_ov060_02172958() {

@@ -21,7 +21,7 @@ IHanmmerKindModel::IHanmmerKindModel() {}
 IHanmmerKindModel::~IHanmmerKindModel() {}
 
 s32 IHanmmerKindModel::TryCreateModel() {
-    NNSG3dResFileHeader *modelFile = func_02009cb4(0x527);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x527);
     if (modelFile != 0) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;

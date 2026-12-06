@@ -49,9 +49,9 @@ void func_ov054_0215e444(void) {
 void func_ov054_0215e3a4(void) {
     func_ov000_020a2eec();
     func_0200dee0((u8 *) data_0208b168[13], 0);
-    func_02009d30(data_02085e30, 0x80);
+    ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     if ((u8) (data_02085a20 & 2) != 0) {
-        func_02009d30(data_02086a30, 0x80);
+        ReleaseAllSlotFiles(data_02086a30, 0x80);
     }
     func_02005a88();
     if ((data_02085acc & 4) == 0) {
@@ -424,12 +424,12 @@ void UnkStruct_0215d25c::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 UnkStruct_0215d25c::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x514);
-    void *v2 = func_02009cb4(0x513);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x514);
+    void *v2 = FindSlotFileData(0x513);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_4bc.InitModelRenderObject(func_02009cb4(0x527), 0, 0) != 0;
+    return mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x527), 0, 0) != 0;
 }
 
 s32 UnkStruct_0215d25c::TryInitOnCreate() {

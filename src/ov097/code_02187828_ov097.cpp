@@ -35,7 +35,7 @@ BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
 }
 
 s32 UnkStruct_02188aac::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x5fd);
+    void *v1 = FindSlotFileData(0x5fd);
     if (mWNegiNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;
     }

@@ -772,7 +772,7 @@ BOOL TryFillPartQuadBarTexParams(Unk0212a86c *texParams) {
     do {
         if (*indexCursor < rowLimit) {
             row = &gTexSourceTable[*indexCursor];
-            tex = NNS_G3dGetTex(func_02009cb4(row->mFileId));
+            tex = NNS_G3dGetTex(FindSlotFileData(row->mFileId));
             if (func_02019afc(tex, row->mTexIndex, &texParams->mTexImageParam) == 0) {
                 return 0;
             }

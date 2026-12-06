@@ -435,7 +435,7 @@ BOOL LoadWYouganNsbmdAndObjVramFiles(void) {
 }
 
 s32 WYougan::TryCreateModelsOrLocateTex() {
-    return mWYouganNsbmd.InitModelRenderObject(func_02009cb4(0x60a), 0, 0) != 0;
+    return mWYouganNsbmd.InitModelRenderObject(FindSlotFileData(0x60a), 0, 0) != 0;
 }
 
 s32 WYougan::TryInitOnCreate() {

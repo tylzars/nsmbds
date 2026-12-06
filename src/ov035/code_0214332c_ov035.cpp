@@ -30,12 +30,12 @@ BOOL LoadBakudanFiles(void) {
 }
 
 s32 Bakudan::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x4b0);
-    void *v2 = func_02009cb4(0x4af);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4b0);
+    void *v2 = FindSlotFileData(0x4af);
     if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x4b1);
+    void *v3 = FindSlotFileData(0x4b1);
     if (((UnkStruct_02018c3c *) &mBakudanNsbtp)
             ->InitAnmObj(&mBakudanNsbmdAndNsbca.mUnk_04, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;

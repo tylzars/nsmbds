@@ -378,7 +378,7 @@ void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 JumpStep::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.InitModelRenderObject(func_02009cb4(0x563), 0, 0) != 0;
+    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x563), 0, 0) != 0;
 }
 
 s32 JumpStep::TryInitOnCreate() {

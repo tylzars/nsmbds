@@ -44,7 +44,7 @@ BOOL LoadAJikuFilesAndResetNextZIndex(void) {
 }
 
 s32 AJiku::TryCreateModelsOrLocateTex() {
-    if (mAJikuNsbmd.InitModelRenderObject(func_02009cb4(0x4a9), 0, 0) == 0) {
+    if (mAJikuNsbmd.InitModelRenderObject(FindSlotFileData(0x4a9), 0, 0) == 0) {
         return FALSE;
     }
     return mWheelLiftNsbtx.TryLocateTexById(0x613);

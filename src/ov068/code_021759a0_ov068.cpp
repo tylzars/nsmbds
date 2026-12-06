@@ -452,10 +452,10 @@ BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
 }
 
 s32 UnkStruct_02179194::TryCreateModelsOrLocateTex() {
-    if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(func_02009cb4(0x590), func_02009cb4(0x58f), 0, 0, 0) == 0) {
+    if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(0x590), FindSlotFileData(0x58f), 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mMetShellNsbmd.InitModelRenderObject(func_02009cb4(0x591), 0, 0) != 0;
+    return mMetShellNsbmd.InitModelRenderObject(FindSlotFileData(0x591), 0, 0) != 0;
 }
 
 s32 UnkStruct_02179194::TryInitOnCreate() {

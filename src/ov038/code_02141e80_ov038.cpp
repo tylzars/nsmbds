@@ -198,8 +198,8 @@ BOOL LoadCrowFiles(void) {
 }
 
 s32 Crow::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x4ed);
-    void *v2 = func_02009cb4(0x4ec);
+    void *v1 = FindSlotFileData(0x4ed);
+    void *v2 = FindSlotFileData(0x4ec);
     if (mCrowNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

@@ -100,16 +100,16 @@ BOOL UnkStruct_02179434::func_ov068_02178b9c(s32 a) {
 }
 
 s32 UnkStruct_02179434::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.TryInitModelAndAnm(func_02009cb4(0x4c1), func_02009cb4(0x4c0), 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(FindSlotFileData(0x4c1), FindSlotFileData(0x4c0), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_49c.InitModelRenderObject(func_02009cb4(0x4f9), 0, 0) == 0) {
+    if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x4f9), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_52c.func_02018cf4(&mUnk_49c.mUnk_04, func_02009cb4(0x4fb), 0, mUnk_49c.mUnk_5c) == 0) {
+    if (mUnk_52c.func_02018cf4(&mUnk_49c.mUnk_04, FindSlotFileData(0x4fb), 0, mUnk_49c.mUnk_5c) == 0) {
         return FALSE;
     }
-    return ((UnkStruct_02018c3c *) &mUnk_558)->InitAnmObj(&mUnk_49c.mUnk_04, func_02009cb4(0x4fa), 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mUnk_558)->InitAnmObj(&mUnk_49c.mUnk_04, FindSlotFileData(0x4fa), 0, 0) != 0;
 }
 
 s32 UnkStruct_02179434::TryInitOnCreate() {

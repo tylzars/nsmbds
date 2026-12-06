@@ -32,7 +32,7 @@ FourthKindModel::FourthKindModel() {}
 FourthKindModel::~FourthKindModel() {}
 
 s32 FourthKindModel::TryCreateModel() {
-    NNSG3dResFileHeader *modelFile = func_02009cb4(0x54f);
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x54f);
     if (modelFile != 0) {
         if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;

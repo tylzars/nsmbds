@@ -27,15 +27,15 @@ UnkStruct_020031f0 *func_02003844(void) {
 }
 
 void func_020037e4(s32 param_0) {
-    func_0200917c(9, 0);
-    func_0200917c(5, 0);
+    TryLoadArchiveSlotPositiveAlignment(9, 0);
+    TryLoadArchiveSlotPositiveAlignment(5, 0);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV011_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV010_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV052_ID);
     InitMainScreenLoadOverlaysAndFiles();
     SetCurrentSoundArchiveToZero();
     LoadGroupSixAndSetPlayableCountTwo();
-    func_020090f8(5);
+    UnloadArchiveSlot(5);
 }
 
 void func_020037b4(s32 p) {

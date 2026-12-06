@@ -116,14 +116,14 @@ data_02085cf8 kind:bss addr:0x02085cf8
 gFileLoadLevel kind:bss(size=0x1) addr:0x02085cfc
 data_02085d00 kind:bss(size=0x2) addr:0x02085d00
 data_02085d04 kind:bss(size=0x2) addr:0x02085d04
-data_02085d08 kind:bss addr:0x02085d08
+gFileSystemArchive kind:bss addr:0x02085d08
 gLoadedOverlays kind:bss(size=0x100) addr:0x02085d0c
 data_02085e0c kind:bss addr:0x02085e0c
-data_02085e10 kind:bss addr:0x02085e10
-data_02085e14 kind:bss addr:0x02085e14
+gSlotBufferNext kind:bss addr:0x02085e10
+gSlotBufferRemaining kind:bss addr:0x02085e14
 @3461 kind:bss addr:0x02085e18 local
 @3463 kind:bss addr:0x02085e24 local
-data_02085e30 kind:bss addr:0x02085e30
+gAlternateFileSlots kind:bss addr:0x02085e30
 data_02086a30 kind:bss(size=0xc00) addr:0x02086a30
 data_02087630 kind:bss(size=0x1) addr:0x02087630
 data_02087634 kind:bss(size=0x1) addr:0x02087634

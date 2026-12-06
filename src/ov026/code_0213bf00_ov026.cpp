@@ -390,12 +390,12 @@ BOOL LoadHanabiFiles(void) {
 }
 
 s32 Hanabi::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x516);
-    void *v2 = func_02009cb4(0x515);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x516);
+    void *v2 = FindSlotFileData(0x515);
     if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x517);
+    void *v3 = FindSlotFileData(0x517);
     if (((UnkStruct_02018c3c *) &mHanabiNsbtp)
             ->InitAnmObj(&mHanabiNsbmdAndNsbca.mUnk_04, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;

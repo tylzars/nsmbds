@@ -1542,16 +1542,16 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2314() {
 
 s32 UnkStruct_020d0be4::TryCreateModelsOrLocateTex() {
     if (mMode == 10) {
-        if (!mModelRender.InitModelRenderObject(func_02009cb4(0xc50b0528), 0, 0)) {
+        if (!mModelRender.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0)) {
             return 0;
         }
     } else {
-        NNSG3dResFileHeader *modelHeader = func_02009cb4(0xc52f05a2);
-        void *secondFile = func_02009cb4(0xc52e05a1);
+        NNSG3dResFileHeader *modelHeader = FindSlotFileData(0xc52f05a2);
+        void *secondFile = FindSlotFileData(0xc52e05a1);
         if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, secondFile, 0, 0, 0)) {
             return 0;
         }
-        if (!mModelRender.InitModelRenderObject(func_02009cb4(0xc50b0528), 0, 0)) {
+        if (!mModelRender.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0)) {
             return 0;
         }
     }

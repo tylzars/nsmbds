@@ -23,8 +23,8 @@ BOOL LoadObjWakameFiles(void) {
 }
 
 s32 ObjWakame::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x5af);
-    void *v2 = func_02009cb4(0x5ae);
+    void *v1 = FindSlotFileData(0x5af);
+    void *v2 = FindSlotFileData(0x5ae);
     return mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 3) != 0;
 }
 

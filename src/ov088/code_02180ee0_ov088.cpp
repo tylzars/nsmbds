@@ -57,7 +57,7 @@ BOOL LoadWNegiFiles(void) {
 }
 
 s32 WNegi::TryCreateModelsOrLocateTex() {
-    if (mWNegiNsbmd.InitModelRenderObject(func_02009cb4(0x5fd), 0, 0) == 0) {
+    if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(0x5fd), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.mUnk_00.TryLocateObjLiftBlockTex();

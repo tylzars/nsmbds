@@ -643,8 +643,8 @@ BOOL Battan::func_ov034_021437f4() {
 }
 
 s32 Battan::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x4bc);
-    void *v2 = func_02009cb4(0x4bb);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4bc);
+    void *v2 = FindSlotFileData(0x4bb);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

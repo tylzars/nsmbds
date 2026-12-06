@@ -54,7 +54,7 @@ BOOL LoadMHoleNsbmd(void) {
 }
 
 s32 MHole::TryCreateModelsOrLocateTex() {
-    return mModel.InitModelRenderObject(func_02009cb4(0x58a), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(0x58a), 0, 0) != 0;
 }
 
 BOOL MHole::SetCurrentFunc(Unk02189884Fn newFunc, s32 handlerArg) {

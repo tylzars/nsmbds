@@ -81,7 +81,7 @@ static inline s32 func_v20_inline(s32 a, s32 b) {
 }
 
 s32 UnkStruct_0218972c::TryCreateModelsOrLocateTex() {
-    if (mRopeEndNsbmd.InitModelRenderObject(func_02009cb4(0x5c3), 0, 0) == 0) {
+    if (mRopeEndNsbmd.InitModelRenderObject(FindSlotFileData(0x5c3), 0, 0) == 0) {
         return FALSE;
     }
     return mRopeNsbtx.TryLocateRopeTex();

@@ -71,16 +71,16 @@ static inline Unk0218f17cFn func_ov116_0218f0e0_inline() {
 }
 
 s32 UnkStruct_0218f17c::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4[0].InitModelRenderObject(func_02009cb4(0x54b), 0, 0) == 0) {
+    if (mUnk_3f4[0].InitModelRenderObject(FindSlotFileData(0x54b), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_3f4[1].InitModelRenderObject(func_02009cb4(0x549), 0, 0) == 0) {
+    if (mUnk_3f4[1].InitModelRenderObject(FindSlotFileData(0x549), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_3f4[2].InitModelRenderObject(func_02009cb4(0x54a), 0, 0) == 0) {
+    if (mUnk_3f4[2].InitModelRenderObject(FindSlotFileData(0x54a), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_3f4[3].InitModelRenderObject(func_02009cb4(0x54c), 0, 0) != 0;
+    return mUnk_3f4[3].InitModelRenderObject(FindSlotFileData(0x54c), 0, 0) != 0;
 }
 
 void UnkStruct_0218f17c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {

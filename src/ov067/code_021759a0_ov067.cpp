@@ -277,7 +277,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
 }
 
 s32 BigPukupuku::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.TryInitModelAndAnm(func_02009cb4(0x4bf), func_02009cb4(0x4be), 0, 0, 0) != 0;
+    return mUnk_3f4.TryInitModelAndAnm(FindSlotFileData(0x4bf), FindSlotFileData(0x4be), 0, 0, 0) != 0;
 }
 
 s32 BigPukupuku::TryInitOnCreate() {

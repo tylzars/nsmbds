@@ -35,7 +35,7 @@ BOOL LoadBarrelNsbmd(void) {
 }
 
 s32 Barrel::TryCreateModelsOrLocateTex() {
-    return mBarrelNsbmd.InitModelRenderObject(func_02009cb4(0x4b6), 0, 0) != 0;
+    return mBarrelNsbmd.InitModelRenderObject(FindSlotFileData(0x4b6), 0, 0) != 0;
 }
 
 void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 b) {

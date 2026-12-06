@@ -86,7 +86,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d8b0(u32 a) {
         if (mUnk_40[i].mUnk_00 == 0) {
             return 0;
         }
-        if (mUnk_40[i].mUnk_00->InitModelRenderObject(func_02009cb4(data_ov011_0212e53c[mUnk_3c0]),
+        if (mUnk_40[i].mUnk_00->InitModelRenderObject(FindSlotFileData(data_ov011_0212e53c[mUnk_3c0]),
                                                       data_ov011_0212e524[i], 1) == 0) {
             return 0;
         }
@@ -97,7 +97,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d8b0(u32 a) {
     }
     q = mUnk_40[mUnk_3c1].mUnk_00;
     m = q->mUnk_58;
-    v = func_02009cb4(a);
+    v = FindSlotFileData(a);
     if (v == 0) {
         return 0;
     }
@@ -156,8 +156,8 @@ BOOL UnkStruct_0212db78::func_ov011_0212d710() {
             } else {
                 r = 0;
             }
-            if (mUnk_40[i].mUnk_04[j]->InitModelRenderObject(func_02009cb4(data_ov011_0212e584[mUnk_3c0][j]), r, 1) ==
-                0) {
+            if (mUnk_40[i].mUnk_04[j]->InitModelRenderObject(FindSlotFileData(data_ov011_0212e584[mUnk_3c0][j]), r,
+                                                             1) == 0) {
                 return 0;
             }
             NNS_G3dMdlSetMdlPolygonIDAll(mUnk_40[i].mUnk_04[j]->mUnk_58, 1);
@@ -165,7 +165,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d710() {
         }
     }
     m = mUnk_40[0].mUnk_04[0]->mUnk_58;
-    v = func_02009cb4(data_ov011_0212e228[mUnk_3c0]);
+    v = FindSlotFileData(data_ov011_0212e228[mUnk_3c0]);
     if (v == 0) {
         return 0;
     }

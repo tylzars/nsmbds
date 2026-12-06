@@ -42,8 +42,8 @@ SFlag::SFlag() {
 SFlag::~SFlag() {}
 
 s32 SFlag::TryCreateModelsOrLocateTex() {
-    void *a = func_02009cb4(0x5c5);
-    void *b = func_02009cb4(0x5c4);
+    void *a = FindSlotFileData(0x5c5);
+    void *b = FindSlotFileData(0x5c4);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) != 0;
 }
 

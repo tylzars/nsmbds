@@ -355,7 +355,7 @@ void func_02012768(void) {
 void func_02012764(void) {}
 
 void func_02012744(void) {
-    func_02008cd8(&data_0203bcc8, &gBuildtimeText, 32);
+    ReadFileByPathToBuffer(&data_0203bcc8, &gBuildtimeText, 32);
 }
 
 void func_02012714(void) {

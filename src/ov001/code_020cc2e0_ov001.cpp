@@ -29,12 +29,12 @@ u8 gStartupThreadDone;
 Unk0204c9a4V data_ov001_020cd0e0 = {func_ov001_020cce88, 0, 7};
 
 void InitFileIdRangeFromBuildtime(void) {
-    func_02009410(0x7a5);
-    u16 buildtimeFileId = func_0200936c((u32) "/BUILDTIME");
+    SetFileIdCount(0x7a5);
+    u16 buildtimeFileId = GetFileIdByPath((u32) "/BUILDTIME");
     u32 fileIdOffset = buildtimeFileId - 1;
-    func_020093f8(1, buildtimeFileId);
+    RefreshFileIdOffset(1, buildtimeFileId);
     for (u32 i = 0; i < 0x7a5; i++) {
-        func_020093f8(i, (u16) (i + fileIdOffset));
+        RefreshFileIdOffset(i, (u16) (i + fileIdOffset));
     }
 }
 

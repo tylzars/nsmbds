@@ -21,10 +21,10 @@ BOOL func_ov048_02147550(void) {
 }
 
 s32 UnkStruct_021487fc::TryCreateModelsOrLocateTex() {
-    if (mUnk_3fc[0].InitModelRenderObject(func_02009cb4(0x5fb), 0, 0) == 0) {
+    if (mUnk_3fc[0].InitModelRenderObject(FindSlotFileData(0x5fb), 0, 0) == 0) {
         return 0;
     }
-    return mUnk_3fc[1].InitModelRenderObject(func_02009cb4(0x5ff), 0, 0) != 0;
+    return mUnk_3fc[1].InitModelRenderObject(FindSlotFileData(0x5ff), 0, 0) != 0;
 }
 
 BOOL UnkStruct_021487fc::SetCurrentFunc(Unk021487fcFn newFunc, s32 b) {

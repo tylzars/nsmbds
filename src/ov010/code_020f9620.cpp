@@ -140,7 +140,7 @@ BOOL UnkStruct_02018b68::TryLocateAllNinePartQuadTex() {
     const u32 *idCursor = gNinePartQuadFileIds;
     UnkStruct_02018b68 *holder = this;
     do {
-        if (holder->LocateTex(func_02009cb4(*idCursor)) == 0) {
+        if (holder->LocateTex(FindSlotFileData(*idCursor)) == 0) {
             return 0;
         }
         holder++;

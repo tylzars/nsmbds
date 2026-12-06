@@ -70,7 +70,7 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
     if (v1 == 0) {
         mUnk_340 = 14;
     }
-    func_0200917c(21, 0);
+    TryLoadArchiveSlotPositiveAlignment(21, 0);
     if (mUnk_33c == 0) {
         mUnk_356 = 0;
     } else {
@@ -468,7 +468,7 @@ s32 UnkStruct_02138af8::Release() {
         ClearFourWordTable();
         func_02024f1c();
     }
-    func_020090f8(21);
+    UnloadArchiveSlot(21);
     return 1;
 }
 

@@ -67,7 +67,7 @@ s32 UnkStruct_020e59dc::TryInitOnCreate() {
 
 s32 UnkStruct_020e59dc::TryCreateModelsOrLocateTex() {
     for (s32 i = 0; i < 8; i++) {
-        if (mUnk_120[i].InitModelRenderObject(func_02009cb4(data_ov008_020e59b4[i]), 0, 0) == 0) {
+        if (mUnk_120[i].InitModelRenderObject(FindSlotFileData(data_ov008_020e59b4[i]), 0, 0) == 0) {
             return 0;
         }
     }

@@ -383,23 +383,23 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
 
 s32 UnkStruct_02151d88::TryCreateModelsOrLocateTex() {
     if (mKind == 0) {
-        void *modelFile = func_02009cb4(0x58d);
-        void *nsbcaFile = func_02009cb4(0x58c);
+        void *modelFile = FindSlotFileData(0x58d);
+        void *nsbcaFile = FindSlotFileData(0x58c);
         if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) modelFile, nsbcaFile, 0, 0, 0) ==
             0) {
             return 0;
         }
-        if (mUnk_514.InitModelRenderObject(func_02009cb4(0x58e), 0, 0) == 0) {
+        if (mUnk_514.InitModelRenderObject(FindSlotFileData(0x58e), 0, 0) == 0) {
             return 0;
         }
     } else {
-        if (mIKillerHoudaiNsbmd.InitModelRenderObject(func_02009cb4(0xc7070531), 0, 0) == 0) {
+        if (mIKillerHoudaiNsbmd.InitModelRenderObject(FindSlotFileData(0xc7070531), 0, 0) == 0) {
             return 0;
         }
-        if (mIKillerAshibaNsbmd.InitModelRenderObject(func_02009cb4(0xc705052f), 0, 0) == 0) {
+        if (mIKillerAshibaNsbmd.InitModelRenderObject(FindSlotFileData(0xc705052f), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_514.InitModelRenderObject(func_02009cb4(0xc7060530), 0, 0) == 0) {
+        if (mUnk_514.InitModelRenderObject(FindSlotFileData(0xc7060530), 0, 0) == 0) {
             return 0;
         }
     }

@@ -1899,12 +1899,12 @@ void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 KoopaJr::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x573);
-    void *v2 = func_02009cb4(0x57c);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x573);
+    void *v2 = FindSlotFileData(0x57c);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x574);
+    void *v3 = FindSlotFileData(0x574);
     return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnmObj(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
 }
 

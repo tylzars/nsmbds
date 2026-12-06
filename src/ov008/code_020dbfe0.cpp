@@ -17,23 +17,23 @@ UnkStruct_020dc13c::UnkStruct_020dc13c() {}
 UnkStruct_020dc13c::~UnkStruct_020dc13c() {}
 
 BOOL UnkStruct_020dc13c::TryInitModelsAndAnms(s32 a) {
-    if (mUnk_004.TryInitModelAndAnm(func_02009cb4(data_ov008_020e9940[a][0]), func_02009cb4(data_ov008_020e9940[a][1]),
-                                    0, 0, 0) == 0) {
+    if (mUnk_004.TryInitModelAndAnm(FindSlotFileData(data_ov008_020e9940[a][0]),
+                                    FindSlotFileData(data_ov008_020e9940[a][1]), 0, 0, 0) == 0) {
         return 0;
     }
     if (a == 0) {
-        if (mUnk_0d8.InitModelRenderObject(func_02009cb4(0x61f), 0, 0) == 0) {
+        if (mUnk_0d8.InitModelRenderObject(FindSlotFileData(0x61f), 0, 0) == 0) {
             return 0;
         }
     } else if (a == 1) {
-        if (mUnk_0ac.func_02018cf4(&mUnk_004.mUnk_04, func_02009cb4(0x5b5), 0, mUnk_004.mUnk_5c) == 0) {
+        if (mUnk_0ac.func_02018cf4(&mUnk_004.mUnk_04, FindSlotFileData(0x5b5), 0, mUnk_004.mUnk_5c) == 0) {
             return 0;
         }
         mUnk_0ac.func_02018c3c(1);
-        if (mUnk_0d8.InitModelRenderObject(func_02009cb4(0x627), 0, 0) == 0) {
+        if (mUnk_0d8.InitModelRenderObject(FindSlotFileData(0x627), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_168.func_02018cf4(&mUnk_0d8.mUnk_04, func_02009cb4(0x626), 0, 0) == 0) {
+        if (mUnk_168.func_02018cf4(&mUnk_0d8.mUnk_04, FindSlotFileData(0x626), 0, 0) == 0) {
             return 0;
         }
     }

@@ -31,7 +31,7 @@ BOOL UnkStruct_021863d8::TryLocateAllTex() {
     const u16 *v3 = &gFileIdsOv097[3];
     UnkStruct_02018b68 *v1 = mUnk_00;
     do {
-        if (!v1++->LocateTex(func_02009cb4(*v2))) {
+        if (!v1++->LocateTex(FindSlotFileData(*v2))) {
             return FALSE;
         }
         v2++;

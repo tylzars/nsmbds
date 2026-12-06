@@ -1385,12 +1385,12 @@ BOOL Kuribo::func_ov014_0212ffbc() {
 }
 
 s32 Kuribo::TryCreateModelsOrLocateTex() {
-    void *a = func_02009cb4(0x583);
-    void *b = func_02009cb4(0x582);
+    void *a = FindSlotFileData(0x583);
+    void *b = FindSlotFileData(0x582);
     if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = func_02009cb4(0x584);
+    void *c = FindSlotFileData(0x584);
     return mKuriboNsbtp.func_02018cf4(&mUnk_3f4.mUnk_04, c, 0, mUnk_3f4.mUnk_5c) != 0;
 }
 

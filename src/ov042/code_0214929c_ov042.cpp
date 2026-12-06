@@ -418,11 +418,11 @@ BOOL UnkStruct_0214929c::AdvanceFlyAndCreateEmitter() {
 
 s32 UnkStruct_0214929c::TryCreateModelsOrLocateTex() {
     if (mIsSmall != 0) {
-        if (!mModel.InitModelRenderObject(func_02009cb4(0xc70a056f), 0, 0)) {
+        if (!mModel.InitModelRenderObject(FindSlotFileData(0xc70a056f), 0, 0)) {
             return 0;
         }
     } else {
-        if (!mModel.InitModelRenderObject(func_02009cb4(0x58b), 0, 0)) {
+        if (!mModel.InitModelRenderObject(FindSlotFileData(0x58b), 0, 0)) {
             return 0;
         }
     }

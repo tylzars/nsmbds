@@ -453,12 +453,12 @@ BOOL UnkStruct_02173e1c::func_ov056_021743f4() {
 }
 
 s32 UnkStruct_02173e1c::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x522);
-    void *v2 = func_02009cb4(0x521);
+    void *v1 = FindSlotFileData(0x522);
+    void *v2 = FindSlotFileData(0x521);
     if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x589);
+    void *v3 = FindSlotFileData(0x589);
     return mUnk_57c.InitModelRenderObject((NNSG3dResFileHeader *) v3, 0, 0) != 0;
 }
 

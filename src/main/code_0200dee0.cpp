@@ -304,8 +304,8 @@ void func_0200dee0(u8 *a, s32 b) {
 
     data_02085abc &= ~0x40;
     f = 0;
-    data_02085e10 = 0;
-    data_02085e14 = 0;
+    gSlotBufferNext = 0;
+    gSlotBufferRemaining = 0;
     if (a == NULL) {
         return;
     }

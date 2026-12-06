@@ -60,17 +60,17 @@ BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
 }
 
 s32 UnkStruct_02146884::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *a = func_02009cb4(0x5b7);
-    void *b = func_02009cb4(0x5b6);
+    NNSG3dResFileHeader *a = FindSlotFileData(0x5b7);
+    void *b = FindSlotFileData(0x5b6);
     if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
     if (data_02088bdc.mUnk_20 == 1) {
-        if (mUnk_49c.InitModelRenderObject(func_02009cb4(0x5f2), 0, 0) == 0) {
+        if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x5f2), 0, 0) == 0) {
             return 0;
         }
     } else if (data_02088bdc.mUnk_20 == 4) {
-        if (mUnk_49c.InitModelRenderObject(func_02009cb4(0x5f3), 0, 0) == 0) {
+        if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x5f3), 0, 0) == 0) {
             return 0;
         }
     }

@@ -6,5 +6,5 @@
 extern u16 data_02085d00;
 extern s16 data_02085d04;
 extern u8 gFileLoadLevel;
-extern struct FSArchive *data_02085d08;
+extern struct FSArchive *gFileSystemArchive;
 extern LoadedOverlay gLoadedOverlays[16];

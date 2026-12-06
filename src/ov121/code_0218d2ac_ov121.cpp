@@ -26,7 +26,7 @@ BOOL LoadBigIronBallNsbmd(void) {
 }
 
 s32 BigIronBall::TryCreateModelsOrLocateTex() {
-    if (!mBigIronBallNsbmd.InitModelRenderObject(func_02009cb4(0x4bd), 0, 0)) {
+    if (!mBigIronBallNsbmd.InitModelRenderObject(FindSlotFileData(0x4bd), 0, 0)) {
         return 0;
     }
     return 1;

@@ -171,13 +171,13 @@ s32 UnkStruct_020db204::TryCreateModelsOrLocateTex() {
     Unk020daaacA v1 = *(Unk020daaacA *) &mUnk_08;
     s32 v2 = data_02088bdc.mUnk_20;
     mUnk_2b1 = (v1.mUnk_00 >> 28) & 1;
-    void *v3 = func_02009cb4(data_ov008_020e98d8[mUnk_2b1].mUnk_00);
-    void *v4 = func_02009cb4(data_ov008_020e98d8[mUnk_2b1].mUnk_04);
+    void *v3 = FindSlotFileData(data_ov008_020e98d8[mUnk_2b1].mUnk_00);
+    void *v4 = FindSlotFileData(data_ov008_020e98d8[mUnk_2b1].mUnk_04);
     if (mUnk_120.TryInitModelAndAnm((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v5 = func_02009cb4(0x629);
-    void *v6 = func_02009cb4(func_ov008_020ce214(v2, 1));
+    void *v5 = FindSlotFileData(0x629);
+    void *v6 = FindSlotFileData(func_ov008_020ce214(v2, 1));
     if (mUnk_1c8.TryInitModelAndAnm((NNSG3dResFileHeader *) v5, v6, 0, 0, 0) != 0) {
         return 1;
     }

@@ -72,10 +72,10 @@ BOOL LoadKoopafire1AndKoopafire2() {
 
 s32 Koopafire::TryCreateModelsOrLocateTex() {
     u32 kind = mUnk_08 & 15;
-    if (mModel.InitModelRenderObject(func_02009cb4(gModelFileIdByKind[kind]), 0, 0) == 0) {
+    if (mModel.InitModelRenderObject(FindSlotFileData(gModelFileIdByKind[kind]), 0, 0) == 0) {
         return 0;
     }
-    void *nsbtaFile = func_02009cb4(gNsbtaFileIdByKind[kind]);
+    void *nsbtaFile = FindSlotFileData(gNsbtaFileIdByKind[kind]);
     return mNsbtaAnmObj.func_02018cf4(&mModel.mUnk_04, nsbtaFile, 0, mModel.mUnk_5c) != 0;
 }
 

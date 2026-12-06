@@ -60,7 +60,7 @@ void func_ov000_020bd604(void) {
 
 void func_ov000_020bd5c4(void) {
     data_ov000_020cbfe8 = (Unk020cbfe8 *) func_02009c64(0x75b, 1);
-    data_ov000_020cbfec = func_02009acc(0x75b);
+    data_ov000_020cbfec = GetFileUncompressedSize(0x75b);
 }
 
 void func_ov000_020bd5ac(void) {
@@ -77,18 +77,18 @@ void func_ov000_020bd504(void) {
     func_02009c64(0x785, 0);
     func_02009c64(0x784, 0);
     data_ov000_020cbfd4 = (u32 *) func_02009c64(0x786, 1);
-    data_ov000_020cbfc8 = func_02009acc(0x786);
+    data_ov000_020cbfc8 = GetFileUncompressedSize(0x786);
     data_ov000_020cbfdc = (u32 *) func_02009c64(0x75a, 1);
-    data_ov000_020cbfe0 = func_02009acc(0x75a);
+    data_ov000_020cbfe0 = GetFileUncompressedSize(0x75a);
 }
 
 void func_ov000_020bd474(void) {
     func_02009c64(0x79b, 0);
     func_02009c64(0x79a, 0);
     data_ov000_020cbff0 = (u32 *) func_02009c64(0x79c, 1);
-    data_ov000_020cbfcc = func_02009acc(0x79c);
+    data_ov000_020cbfcc = GetFileUncompressedSize(0x79c);
     data_ov000_020cbfd8 = (u32 *) func_02009c64(0x775, 1);
-    data_ov000_020cbfd0 = func_02009acc(0x775);
+    data_ov000_020cbfd0 = GetFileUncompressedSize(0x775);
 }
 
 void LoadSubObjGraphicsFiles(void) {
@@ -101,23 +101,23 @@ void LoadSubObjGraphicsFiles(void) {
 }
 
 void func_ov000_020bd364(void) {
-    data_0208588c[1] = (Unk02003bf8E *) func_02009cb4(0x785);
-    data_02085884[1] = (Unk02055a0c *) func_02009cb4(0x784);
+    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x785);
+    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x784);
     MIi_CpuCopyFast(data_ov000_020cbfd4, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfc8);
     MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
 }
 
 void func_ov000_020bd2e0(void) {
-    data_0208588c[1] = (Unk02003bf8E *) func_02009cb4(0x79b);
-    data_02085884[1] = (Unk02055a0c *) func_02009cb4(0x79a);
+    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x79b);
+    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x79a);
     MIi_CpuCopyFast(data_ov000_020cbff0, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfcc);
     MIi_CpuCopyFast(data_ov000_020cbfd8, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfd0);
 }
 
 void UploadSubObjGraphicsAndPalette(void) {
-    data_02085894[1] = (Unk02055978 *) func_02009cb4(0x77f);
-    data_0208588c[1] = (Unk02003bf8E *) func_02009cb4(0x77e);
-    data_02085884[1] = (Unk02055a0c *) func_02009cb4(0x77d);
+    data_02085894[1] = (Unk02055978 *) FindSlotFileData(0x77f);
+    data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x77e);
+    data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x77d);
     GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
     MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
 }

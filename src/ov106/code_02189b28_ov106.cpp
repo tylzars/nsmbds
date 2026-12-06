@@ -41,7 +41,7 @@ BOOL LoadSPulleyFilesAndResetNextZIndex(void) {
 }
 
 s32 SPulley::TryCreateModelsOrLocateTex() {
-    if (mSPulleyNsbmd.InitModelRenderObject(func_02009cb4(0x5ca), 0, 0) == 0) {
+    if (mSPulleyNsbmd.InitModelRenderObject(FindSlotFileData(0x5ca), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.TryLocateNLiftLineTex();

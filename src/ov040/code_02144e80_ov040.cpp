@@ -405,7 +405,7 @@ void KoopaKey::StopBeingThrown() {
 }
 
 s32 KoopaKey::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.InitModelRenderObject(func_02009cb4(0x575), 0, 0) != 0;
+    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x575), 0, 0) != 0;
 }
 
 s32 KoopaKey::TryInitOnCreate() {

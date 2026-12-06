@@ -621,14 +621,14 @@ BOOL UnkStruct_0217bac8::AdvanceDefeatedFlightState() {
 
 s32 UnkStruct_0217bac8::TryCreateModelsOrLocateTex() {
     if (mUnk_0c == 0x4c) {
-        NNSG3dResFileHeader *v1 = func_02009cb4(0x595);
-        void *v2 = func_02009cb4(0x594);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(0x595);
+        void *v2 = FindSlotFileData(0x594);
         if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        NNSG3dResFileHeader *v1 = func_02009cb4(0x593);
-        void *v2 = func_02009cb4(0x592);
+        NNSG3dResFileHeader *v1 = FindSlotFileData(0x593);
+        void *v2 = FindSlotFileData(0x592);
         if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }

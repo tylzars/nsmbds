@@ -435,18 +435,18 @@ void UnkStruct_ov056_021726c0::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) 
 }
 
 s32 UnkStruct_ov056_021726c0::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x514);
-    void *v2 = func_02009cb4(0x513);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x514);
+    void *v2 = FindSlotFileData(0x513);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mUnk_58e == 2) {
-        if (mUnk_4bc.InitModelRenderObject(func_02009cb4(0x4db), 0, 0) == 0) {
+        if (mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x4db), 0, 0) == 0) {
             return FALSE;
         }
     }
     if (mUnk_58e == 0) {
-        if (mUnk_4bc.InitModelRenderObject(func_02009cb4(0x527), 0, 0) == 0) {
+        if (mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x527), 0, 0) == 0) {
             return FALSE;
         }
     }

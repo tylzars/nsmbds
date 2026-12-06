@@ -113,8 +113,8 @@ BOOL LoadSFlagNsbmdAndNsbca(void) {
 }
 
 s32 UnkStruct_0216ff78::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x5c5);
-    void *v2 = func_02009cb4(0x5c4);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c5);
+    void *v2 = FindSlotFileData(0x5c4);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

@@ -134,12 +134,12 @@ UnkStruct_0201325c *func_ov033_021443dc(void) {
 s32 UnkStruct_021446e4::TryCreateModelsOrLocateTex() {
     for (s32 i = 0; i < 5; i++) {
         UnkStruct_020194e0 *q = &mUnk_f84[i];
-        NNSG3dResFileHeader *v4 = func_02009cb4(data_ov033_0214452c[i]);
-        void *v5 = func_02009cb4(data_ov033_02144540[i]);
+        NNSG3dResFileHeader *v4 = FindSlotFileData(data_ov033_0214452c[i]);
+        void *v5 = FindSlotFileData(data_ov033_02144540[i]);
         if (mUnk_f84[i].TryInitModelAndAnm(v4, v5, 0, 0, 0) == 0) {
             return FALSE;
         }
-        void *v6 = func_02009cb4(data_ov033_02144554[i]);
+        void *v6 = FindSlotFileData(data_ov033_02144554[i]);
         if (((UnkStruct_02018c3c *) &mUnk_12cc[i])->InitAnmObj(&q->mUnk_04, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
             return FALSE;
         }

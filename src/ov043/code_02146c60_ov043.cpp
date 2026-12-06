@@ -527,23 +527,23 @@ BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 b) {
 }
 
 s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
-    void *a = func_02009cb4(0x5ba);
-    void *b = func_02009cb4(0x5b9);
+    void *a = FindSlotFileData(0x5ba);
+    void *b = FindSlotFileData(0x5b9);
     if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = func_02009cb4(0x573);
-    void *d = func_02009cb4(0x580);
+    void *c = FindSlotFileData(0x573);
+    void *d = FindSlotFileData(0x580);
     if (mUnk_49c.TryInitModelAndAnm((NNSG3dResFileHeader *) c, d, 0, 0, 0) == 0) {
         return 0;
     }
-    void *e = func_02009cb4(0x574);
+    void *e = FindSlotFileData(0x574);
     if (((UnkStruct_02018c3c *) &mUnk_8bc)->InitAnmObj(&mUnk_49c.mUnk_04, e, 0, 0) == 0) {
         return 0;
     }
     u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
     for (s32 i = 0; i < 5; i++) {
-        if (mUnk_5ec[i].InitModelRenderObject(func_02009cb4(v1[i]), 0, 0) == 0) {
+        if (mUnk_5ec[i].InitModelRenderObject(FindSlotFileData(v1[i]), 0, 0) == 0) {
             return 0;
         }
     }
@@ -551,17 +551,17 @@ s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
 }
 
 BOOL func_ov043_021487d0(void) {
-    func_02009c14(0x5ba, 0);
-    func_02009c14(0x5b9, 0);
+    AcquireBufferFileInActiveSlots(0x5ba, 0);
+    AcquireBufferFileInActiveSlots(0x5b9, 0);
     func_02009c64(0x573, 0);
     func_02009c64(0x574, 0);
     func_02009c64(0x580, 0);
     LoadThirdKindFiles();
-    func_02009c14(0x4d3, 0);
-    func_02009c14(0x4d4, 0);
-    func_02009c14(0x4d5, 0);
-    func_02009c14(0x4d6, 0);
-    func_02009c14(0x4d7, 0);
+    AcquireBufferFileInActiveSlots(0x4d3, 0);
+    AcquireBufferFileInActiveSlots(0x4d4, 0);
+    AcquireBufferFileInActiveSlots(0x4d5, 0);
+    AcquireBufferFileInActiveSlots(0x4d6, 0);
+    AcquireBufferFileInActiveSlots(0x4d7, 0);
     LoadKoopaJrFilesAndObjVramFiles();
     return 1;
 }

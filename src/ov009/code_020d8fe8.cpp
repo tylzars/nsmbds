@@ -51,8 +51,8 @@ s32 TtlBird::TryInitOnCreate() {
 }
 
 s32 TtlBird::TryCreateModelsOrLocateTex() {
-    void *v1 = func_02009cb4(0x5ef);
-    void *v2 = func_02009cb4(0x5ee);
+    void *v1 = FindSlotFileData(0x5ef);
+    void *v2 = FindSlotFileData(0x5ee);
     return mTtlBirdNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 

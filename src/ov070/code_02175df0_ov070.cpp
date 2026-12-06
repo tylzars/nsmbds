@@ -34,14 +34,14 @@ BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
 }
 
 s32 UnkStruct_02177634::TryCreateModelsOrLocateTex() {
-    if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(func_02009cb4(0x56c), func_02009cb4(0x56b), 0, 0, 0) == 0) {
+    if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x56c), FindSlotFileData(0x56b), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mKeronpaBodyNsbmd.InitModelRenderObject(func_02009cb4(0x56d), 0, 0) == 0) {
+    if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x56d), 0, 0) == 0) {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mKeronpaBodyNsbtp)
-            ->InitAnmObj(&mKeronpaBodyNsbmd.mUnk_04, func_02009cb4(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) == 0) {
+            ->InitAnmObj(&mKeronpaBodyNsbmd.mUnk_04, FindSlotFileData(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
     *mKeronpaBodyNsbtp.mUnk_14 = 0;

@@ -2106,7 +2106,7 @@ void UnkStruct_021284e8::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKin
             entryIndex = row->mUnk_04;
             break;
     }
-    void *file = func_02009cb4(fileId);
+    void *file = FindSlotFileData(fileId);
     if (file != NULL) {
         void *entry = func_0205a70c((Unk0205a70c *) file, entryIndex);
         if (entry != NULL) {
@@ -2143,7 +2143,7 @@ void UnkStruct_021284e8::func_ov010_02120a98() {
 
 void UnkStruct_021284e8::StartSecondAnm(s32 tableIndex) {
     const Unk02122844 *row = &gSecondAnmTable[tableIndex];
-    void *file = func_02009cb4(row->mUnk_00);
+    void *file = FindSlotFileData(row->mUnk_00);
     if (file == NULL) {
         return;
     }
@@ -2190,7 +2190,7 @@ void UnkStruct_021284e8::StartTexPatAnm(s32 anmIndex) {
     }
     mTexPatAnmIndex = anmIndex;
     const Unk0212f714 *row = data_ov011_0212f714[tableSetIndex] + mTexPatAnmIndex;
-    void *file = func_02009cb4(data_ov011_0212e228[tableSetIndex]);
+    void *file = FindSlotFileData(data_ov011_0212e228[tableSetIndex]);
     if (file == NULL) {
         return;
     }
@@ -16820,7 +16820,7 @@ BOOL UnkStruct_021284e8::TryCreateModelsOrLocateTex() {
         return 0;
     }
     if (!func_ov010_021002c4_inline()) {
-        if (func_02009cb4(0x601) != 0 || func_02009cb4(0x607) != 0) {
+        if (FindSlotFileData(0x601) != 0 || FindSlotFileData(0x607) != 0) {
             UnkStruct_02170528 *v1 = new UnkStruct_02170528();
             mUnk_7c4 = v1;
             if (mUnk_7c4 == 0) {
@@ -16834,7 +16834,7 @@ BOOL UnkStruct_021284e8::TryCreateModelsOrLocateTex() {
             v3->mUnk_b0.y = mUnk_5c.y;
             v3->mUnk_b0.z = mUnk_5c.z;
         }
-        if (func_02009cb4(0x603) != 0 || func_02009cb4(0x605) != 0) {
+        if (FindSlotFileData(0x603) != 0 || FindSlotFileData(0x605) != 0) {
             UnkStruct_02170528 *v2 = new UnkStruct_02170528();
             mUnk_7c8 = v2;
             if (mUnk_7c8 == 0) {
@@ -17045,10 +17045,10 @@ s32 UnkStruct_021284e8::TryInitOnCreate() {
     v1->mPrevPower = v1->mRequestedPower;
     v1->mUnk_2bd = v1->mUnk_5c.x <= func_0200acc4(v1->mUnk_11e) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     s32 v4 = 0x700;
-    if (func_02009cb4(0x601) != 0 || func_02009cb4(0x607) != 0) {
+    if (FindSlotFileData(0x601) != 0 || FindSlotFileData(0x607) != 0) {
         v4 += 0x100;
     }
-    if (func_02009cb4(0x603) != 0 || func_02009cb4(0x605) != 0) {
+    if (FindSlotFileData(0x603) != 0 || FindSlotFileData(0x605) != 0) {
         v4 += 0x120;
     }
     if (func_v13(v4, data_0208b720) == 0) {

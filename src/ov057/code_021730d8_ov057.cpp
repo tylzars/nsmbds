@@ -76,7 +76,7 @@ BOOL LoadWanwanChainNsbmd(void) {
 }
 
 BOOL WanwanChain::TryInitModelRenderObject() {
-    mUnk_3b0 = mWanwanChainNsbmd.InitModelRenderObject(func_02009cb4(0x60f), 0, 0);
+    mUnk_3b0 = mWanwanChainNsbmd.InitModelRenderObject(FindSlotFileData(0x60f), 0, 0);
     return mUnk_3b0 != 0;
 }
 

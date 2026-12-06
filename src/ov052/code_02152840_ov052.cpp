@@ -28,19 +28,19 @@ u16 data_ov052_0215c880[2];
 void func_ov052_02152c7c(void) {
     func_ov000_020a2eec();
     func_0200dee0((u8 *) data_0208b168[13], 0);
-    func_02009d30(data_02085e30, 0x80);
+    ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     TrySetTempoRatio(0x100);
 }
 
 void func_ov052_02152bf0(void) {
-    func_02009d30(data_02086a30, 0x80);
-    func_020090f8(0);
-    func_020090f8(7);
+    ReleaseAllSlotFiles(data_02086a30, 0x80);
+    UnloadArchiveSlot(0);
+    UnloadArchiveSlot(7);
     Unk02022cb4 *a = func_020232e8();
     if (a != 0) {
         FreeBlockIfNotNull(a);
     }
-    func_020090f8(9);
+    UnloadArchiveSlot(9);
     func_ov053_0215cc70();
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV022_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV032_ID);
@@ -86,7 +86,7 @@ s32 UnkStruct_0215b5d0::TryInitOnCreate() {
 }
 
 s32 UnkStruct_0215b5d0::Release() {
-    func_02009d30(data_02085e30, 0x80);
+    ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     data_02088f48.mUnk_00.func_02007bfc();
     func_0200e7b8(0);
     func_0201dfe8();

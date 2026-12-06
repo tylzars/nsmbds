@@ -120,7 +120,7 @@ void func_ov130_021229d4(void) {
     data_ov130_021395fc = 0;
     data_ov130_021395f0 = 0;
     data_ov130_02137df0 = -1;
-    func_02009084();
+    UnloadArchiveSlotsLoadedFromFile();
     func_ov130_02123688(0);
     StopAndStartOutputEffect();
     func_ov130_02122f60();
@@ -208,7 +208,7 @@ void func_ov130_021227a0(s32 a) {
     if (v1 != v2) {
         v3 = data_0208fb98[v2];
         if (v1 == 0x181) {
-            func_02009134(v3->mUnk_10, 0, 0);
+            TryLoadArchiveSlotList(v3->mUnk_10, 0, 0);
         } else {
             func_0200902c(v3->mUnk_10, data_0208fb98[v1]->mUnk_10, 1, 0);
         }

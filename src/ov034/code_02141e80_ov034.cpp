@@ -72,8 +72,8 @@ BOOL LoadNetNokonokoFiles(void) {
 }
 
 s32 NetNokonoko::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x599);
-    void *v2 = func_02009cb4(0x598);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x599);
+    void *v2 = FindSlotFileData(0x598);
     if (mNetNokonokoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

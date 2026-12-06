@@ -166,8 +166,8 @@ BOOL LoadTogepukuFiles(void) {
 }
 
 s32 Togepuku::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = func_02009cb4(0x5e9);
-    void *v2 = func_02009cb4(0x5e8);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5e9);
+    void *v2 = FindSlotFileData(0x5e8);
     return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
