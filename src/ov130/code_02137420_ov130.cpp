@@ -28,17 +28,17 @@ static inline s32 func_ov130_021377e8_inline(s32 a, s32 b) {
     return (a * (s64) b + 0x800) >> 12;
 }
 
-const Unk021395d0 data_ov130_02137d2c = {0, 0, 0, 0x1000};
-s32 data_ov130_021395cc = 5;
-Unk021395d0 data_ov130_021395d0 = {0, 0, 0, 0x1000};
-s32 data_ov130_0213b344;
-s32 data_ov130_0213b340;
-s32 data_ov130_0213b338;
+const Quaternion gIdentityQuaternion = {0, 0, 0, 0x1000};
+s32 gRoundCount = 5;
+Quaternion gInitialQuaternion = {0, 0, 0, 0x1000};
+s32 gMenuLevel;
+s32 gPressedEntry;
+s32 gStoredEntryIndex;
 s32 data_ov130_0213b348;
-s32 data_ov130_0213b33c;
-s32 data_ov130_0213b334;
+s32 gChoiceIndex;
+s32 gRoundIndex;
 
-void Unk021395d0::func_ov130_02137b44() {
+void Quaternion::Normalize() {
     s64 v3;
     s64 a;
     s64 b;
@@ -57,7 +57,7 @@ void Unk021395d0::func_ov130_02137b44() {
     mW = (s32) ((s64) v1 * mW + 0x800 >> 12);
 }
 
-void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
+void WriteRotationMatrix(Quaternion *a, MtxFx43 *b) {
     s32 v1 = MUL_FIXED12_ROUNDED(a->mX, a->mX);
     s32 v2 = MUL_FIXED12_ROUNDED(a->mX, a->mY);
     s32 v3 = MUL_FIXED12_ROUNDED(a->mX, a->mZ);
@@ -80,14 +80,14 @@ void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void func_ov130_021379bc(Unk021395d0 *a, MtxFx43 *b) {
-    func_ov130_021379dc(a, b);
+void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b) {
+    WriteRotationMatrix(a, b);
     b->mRows[3].x = 0;
     b->mRows[3].y = 0;
     b->mRows[3].z = 0;
 }
 
-void Unk021395d0::func_ov130_021377e8(Unk021395d0 *b, Unk021395d0 *c) {
+void Quaternion::Multiply(Quaternion *b, Quaternion *c) {
     s32 b0 = b->mX;
     s32 a0 = mX;
     s32 b3 = b->mW;
@@ -106,14 +106,14 @@ void Unk021395d0::func_ov130_021377e8(Unk021395d0 *b, Unk021395d0 *c) {
             MUL_FIXED12_ROUNDED(a2, b2);
 }
 
-void Unk021395d0::func_ov130_021376f8(Unk021395d0 *b, s32 c, Unk021395d0 *d) {
+void Quaternion::Blend(Quaternion *b, s32 c, Quaternion *d) {
     d->mX = MUL_FIXED12_ROUNDED(mX, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mX, c);
     d->mY = MUL_FIXED12_ROUNDED(mY, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mY, c);
     d->mZ = MUL_FIXED12_ROUNDED(mZ, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mZ, c);
     d->mW = MUL_FIXED12_ROUNDED(mW, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mW, c);
 }
 
-void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
+void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
     UnkStruct_02039208 v1;
     v1.x = c->x;
     v1.y = c->y;
@@ -134,63 +134,63 @@ void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_020392
             a->mZ = MUL_FIXED12_ROUNDED(v1.z, v5);
             a->mW = s >> 1;
         } else {
-            *a = data_ov130_02137d2c;
+            *a = gIdentityQuaternion;
         }
     } else {
-        *a = data_ov130_02137d2c;
+        *a = gIdentityQuaternion;
     }
 }
 
-void func_ov130_02137518(u32 a) {
-    data_ov130_0213b344 = a;
+void SetMenuLevel(u32 a) {
+    gMenuLevel = a;
 }
 
-s32 func_ov130_02137508(void) {
-    return data_ov130_0213b344;
+s32 GetMenuLevel(void) {
+    return gMenuLevel;
 }
 
-void func_ov130_021374f8(s32 a) {
-    data_ov130_0213b340 = a;
+void SetPressedEntry(s32 a) {
+    gPressedEntry = a;
 }
 
-s32 func_ov130_021374e8(void) {
-    return data_ov130_0213b340;
+s32 GetPressedEntry(void) {
+    return gPressedEntry;
 }
 
-void func_ov130_021374d8(u8 a) {
-    data_ov130_0213b33c = a;
+void SetChoiceIndex(u8 a) {
+    gChoiceIndex = a;
 }
 
-s32 func_ov130_021374c8(void) {
-    return data_ov130_0213b33c;
+s32 GetChoiceIndex(void) {
+    return gChoiceIndex;
 }
 
-u8 func_ov130_021374a0(void) {
-    return data_ov130_0213b33c == data_020887f0;
+u8 IsChoiceOwnIndex(void) {
+    return gChoiceIndex == data_020887f0;
 }
 
-void func_ov130_02137490(s32 a) {
-    data_ov130_0213b338 = a;
+void SetStoredEntryIndex(s32 a) {
+    gStoredEntryIndex = a;
 }
 
-s32 func_ov130_02137480(void) {
-    return data_ov130_0213b338;
+s32 GetStoredEntryIndex(void) {
+    return gStoredEntryIndex;
 }
 
-void func_ov130_02137470(s32 a) {
-    data_ov130_021395cc = a;
+void SetRoundCount(s32 a) {
+    gRoundCount = a;
 }
 
-s32 func_ov130_02137460(void) {
-    return data_ov130_021395cc;
+s32 GetRoundCount(void) {
+    return gRoundCount;
 }
 
-void func_ov130_02137450(s32 a) {
-    data_ov130_0213b334 = a;
+void SetRoundIndex(s32 a) {
+    gRoundIndex = a;
 }
 
-s32 func_ov130_02137440(void) {
-    return data_ov130_0213b334;
+s32 GetRoundIndex(void) {
+    return gRoundIndex;
 }
 
 void func_ov130_02137430(s32 a) {

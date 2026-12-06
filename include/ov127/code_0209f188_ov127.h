@@ -23,7 +23,7 @@ public:
     /* 10 */ UnkStruct_02039208 mVelocity;
     /* 20 */ UnkStruct_02039208 mGravity;
     /* 30 */ UnkStruct_02039208 mUpAxis;
-    /* 40 */ Unk021395d0 mRotation;
+    /* 40 */ Quaternion mRotation;
     /* 50 */ s32 mIsActive;
     /* 54 */ UnkStruct_021255fc mModel;
     /* e4 */ s16 mTimer;

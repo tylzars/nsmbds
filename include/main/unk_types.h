@@ -133,16 +133,16 @@ extern s32 gSlotProgress[2];
 struct Unk0200bed4A;
 extern Unk0200bed4A *data_ov011_0212f180[];
 
-typedef struct Unk021395d0 {
-    void func_ov130_021376f8(Unk021395d0 *b, s32 c, Unk021395d0 *d);
-    void func_ov130_021377e8(Unk021395d0 *b, Unk021395d0 *c);
-    void func_ov130_02137b44();
+typedef struct Quaternion {
+    void Blend(Quaternion *b, s32 c, Quaternion *d);
+    void Multiply(Quaternion *b, Quaternion *c);
+    void Normalize();
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;
     /* 08 */ s32 mZ;
     /* 0c */ s32 mW;
-} Unk021395d0;
-extern Unk021395d0 data_ov130_021395d0;
+} Quaternion;
+extern Quaternion gInitialQuaternion;
 
 typedef struct Unk02139604 {
     /* 00 */ u16 mUnk_00;

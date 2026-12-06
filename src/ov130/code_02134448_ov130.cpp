@@ -76,7 +76,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
-    func_ov130_021374f8(0);
+    SetPressedEntry(0);
     mUnk_228 = 0;
     mUnk_224 = mUnk_228;
     func_02023ba8(0, 0);
@@ -86,7 +86,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     data_0208b594 = 30;
     data_0208b590 = 24;
     func_ov130_02134670();
-    func_ov130_021374d8(0);
+    SetChoiceIndex(0);
     mUnk_22e = 0;
     for (s32 v2 = 0; v2 < data_02088804; v2++) {
         mUnk_64[v2].func_ov130_02123b20(v2, 0, 0);
@@ -138,13 +138,13 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
             UnkStruct_02134608 *v6 = mUnk_1a4;
             for (s32 v5 = 0; v5 < 2; v5++, v6++) {
                 if (v6->func_ov130_02134528() != 0) {
-                    func_ov130_021374f8(v5 + 1);
+                    SetPressedEntry(v5 + 1);
                     func_ov130_021232bc(2);
                 }
             }
-            if (func_ov130_021374e8() != 0) {
-                if (func_ov130_021374e8() == 2) {
-                    func_ov130_02137450(0);
+            if (GetPressedEntry() != 0) {
+                if (GetPressedEntry() == 2) {
+                    SetRoundIndex(0);
                     data_ov130_02137de4 = 336;
                     RequestObjectIfChangedWithValue(336, 0, 0x7fff);
                 } else {

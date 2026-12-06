@@ -42,7 +42,7 @@ void func_02025808(s32 a) {
 
 void func_020257e0(s32 a) {
     func_0202337c(0);
-    func_ov130_02137518(2);
+    SetMenuLevel(2);
     func_02025808(0);
 }
 

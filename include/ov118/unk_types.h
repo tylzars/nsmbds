@@ -29,8 +29,8 @@ public:
     static BOOL func_ov118_0218c88c();
     BOOL UpdateMaskBit();
     void func_ov118_0218cae4();
-    BOOL func_ov118_0218cb3c(s32 a);
-    BOOL func_ov118_0218cbd0(s32 a);
+    BOOL DisableOnSecondStep(s32 a);
+    BOOL EnableOnSecondStep(s32 a);
     BOOL func_ov118_0218cc64(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0218fc44Fn a, s32 b);

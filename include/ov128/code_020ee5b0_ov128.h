@@ -20,7 +20,7 @@ typedef struct Unk020fbc28 {
 extern const Unk020fbc28 gTileEntries[];
 extern Unk0200bed4A *data_ov128_02104178[];
 
-void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
 
 class UnkStruct_020ee5b0;
 typedef void (UnkStruct_020ee5b0::*Unk020ee5b0Fn)(s32);
@@ -127,7 +127,7 @@ public:
     /* 5c38 */ UnkStruct_020391f8 mRotation;
     /* 5c44 */ UnkStruct_020391f8 mPrevRotation;
     /* 5c50 */ UnkStruct_02039208 mUnk_5c50;
-    /* 5c60 */ Unk021395d0 mOrientation;
+    /* 5c60 */ Quaternion mOrientation;
     /* 5c70 */ s32 mRadius;
     /* 5c74 */ UnkStruct_02124a48D mUnk_5c74;
     /* 5c7c */ UnkStruct_021255fc mModel;

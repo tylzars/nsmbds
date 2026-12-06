@@ -12,7 +12,7 @@
 struct MtxFx43;
 struct MtxFx44;
 struct NNSG3dResFileHeader;
-struct Unk021395d0;
+struct Quaternion;
 
 class UnkStruct_02099be0;
 class TouchButton;
@@ -177,7 +177,7 @@ extern Unk0200bed4A *data_ov127_020b22c8[];
 extern const u8 *gKindChars[];
 extern void *data_ov127_020b6ef0[];
 void DrawNumberUncapped(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-s32 func_ov130_02137508(void);
+s32 GetMenuLevel(void);
 extern Unk0200bed4A *data_ov127_020b1d10[];
 
 extern void *data_ov129_0211bc44[];
@@ -364,8 +364,8 @@ void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
 struct Unk020247c8;
 void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 
-void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
-void func_ov130_021379bc(Unk021395d0 *a, MtxFx43 *b);
+void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b);
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c);
 void func_ov130_021232a8(s32 a);

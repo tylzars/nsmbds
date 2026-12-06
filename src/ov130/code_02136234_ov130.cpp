@@ -64,7 +64,7 @@ UnkStruct_021371a0::~UnkStruct_021371a0() {}
 
 void UnkStruct_021371a0::func_ov130_021370c4(s32 a) {
     mUnk_20e = a;
-    if (func_ov130_02137508() == 2) {
+    if (GetMenuLevel() == 2) {
         mUnk_008[0].func_ov130_02136630(0, 0, 0, a);
         mUnk_008[1].func_ov130_02136630(1, 1, 3, a);
         mUnk_008[2].func_ov130_02136630(2, 2, 2, a);
@@ -362,7 +362,7 @@ void UnkStruct_021371a0::func_ov130_0213672c(s32 a) {
             return;
         case 2:
             mUnk_0e0[3].mUnk_10 = 0;
-            func_ov130_02137508();
+            GetMenuLevel();
             for (j = 0; j < 4; j++) {
                 mUnk_1f8[j] = &mUnk_0e0[j];
             }

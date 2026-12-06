@@ -103,7 +103,7 @@ s32 UnkStruct_02138904::TryInitOnCreate() {
     mUnk_108.func_ov130_0212764c(1);
     mUnk_64.func_ov130_021243c4(0xe5, 0xa7, 1, 0);
     mUnk_14c.func_ov130_0212752c();
-    func_ov130_02137518(0);
+    SetMenuLevel(0);
     func_02006674(1);
     mUnk_19c = 0;
     if (data_ov130_0213ac64 == 0) {
@@ -167,14 +167,14 @@ s32 UnkStruct_02138904::AdvanceOnExecute() {
             mUnk_14c.mUnk_48 = 1;
             if (mUnk_c4.func_ov130_021275d8() != 0) {
                 RequestObjectIfChangedWithValue(0x14d, 0, 0x7fff);
-                func_ov130_02137518(2);
+                SetMenuLevel(2);
                 func_ov130_021234fc(70, -0x3ccc);
                 if (func_ov130_02127794_inlineB() != 0) {
                     func_0200f3d8();
                 }
             } else if (mUnk_108.func_ov130_021275d8() != 0) {
                 RequestObjectIfChangedWithValue(0x153, 0, 0x7fff);
-                func_ov130_02137518(1);
+                SetMenuLevel(1);
                 func_ov130_02123688(30);
                 data_ov130_0213ac60 = 0;
             } else if (mUnk_64.func_ov130_021242c4(-1) != 0 || (data_02087650[data_02087634].mPressedBits & 2) != 0) {

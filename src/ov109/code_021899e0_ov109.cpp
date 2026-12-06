@@ -405,8 +405,8 @@ BOOL UnkStruct_0218ba40::func_ov109_0218b550() {
         if (IsAtPathEnd()) {
             (this->*mUnk_40c)();
         } else {
-            mEnds[0].func_ov109_0218c2e4();
-            mEnds[1].func_ov109_0218c2e4();
+            mEnds[0].AdvanceAlongPath();
+            mEnds[1].AdvanceAlongPath();
         }
     }
     return TRUE;

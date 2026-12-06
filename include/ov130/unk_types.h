@@ -11,7 +11,7 @@
 
 struct NNSSndArc;
 struct NNSSndHeap;
-struct Unk021395d0;
+struct Quaternion;
 
 typedef struct Unk02139708 {
     void func_ov130_02122cc8();
@@ -1008,7 +1008,7 @@ extern s32 data_ov130_02137df0;
 
 extern s32 data_ov130_021385a4;
 
-extern s32 data_ov130_021395cc;
+extern s32 gRoundCount;
 
 extern u16 data_ov130_021395ec;
 
@@ -1036,15 +1036,15 @@ extern u8 data_ov130_0213accc[4];
 
 extern volatile u8 data_ov130_0213ace8;
 
-extern s32 data_ov130_0213b334;
+extern s32 gRoundIndex;
 
-extern s32 data_ov130_0213b338;
+extern s32 gStoredEntryIndex;
 
-extern s32 data_ov130_0213b33c;
+extern s32 gChoiceIndex;
 
-extern s32 data_ov130_0213b340;
+extern s32 gPressedEntry;
 
-extern s32 data_ov130_0213b344;
+extern s32 gMenuLevel;
 
 extern s32 data_ov130_021395f0;
 
@@ -1140,19 +1140,19 @@ extern u8 data_ov130_02138b4c[];
 
 extern s32 data_ov130_02138b50[];
 
-u8 func_ov130_021374a0(void);
+u8 IsChoiceOwnIndex(void);
 
-s32 func_ov130_021374c8(void);
+s32 GetChoiceIndex(void);
 
-void func_ov130_021374d8(u8 a);
+void SetChoiceIndex(u8 a);
 
-s32 func_ov130_021374e8(void);
+s32 GetPressedEntry(void);
 
 void func_ov130_021346cc(u8 a, u8 b);
 
 extern s32 data_ov130_0213ac68[4];
 
-void func_ov130_02137518(u32 a);
+void SetMenuLevel(u32 a);
 
 extern u8 data_ov130_02138c10[];
 
@@ -1204,7 +1204,7 @@ s32 func_ov130_02137420(void);
 
 void func_ov130_02137430(s32 a);
 
-s32 func_ov130_02137440(void);
+s32 GetRoundIndex(void);
 
 extern const s32 data_ov130_02137cb0[4];
 
@@ -1218,13 +1218,13 @@ typedef struct Unk02137df8 {
 } Unk02137df8;
 extern Unk02137df8 data_ov130_02137df8[];
 
-s32 func_ov130_02137460(void);
+s32 GetRoundCount(void);
 
-void func_ov130_02137470(s32 a);
+void SetRoundCount(s32 a);
 
-s32 func_ov130_02137480(void);
+s32 GetStoredEntryIndex(void);
 
-void func_ov130_02137490(s32 a);
+void SetStoredEntryIndex(s32 a);
 
 extern u8 data_ov130_02138e3c[];
 
@@ -1238,13 +1238,13 @@ extern s16 data_ov130_02138f8c[];
 
 extern u8 data_ov130_0213acd4[4];
 
-void func_ov130_02137450(s32 a);
+void SetRoundIndex(s32 a);
 
-void func_ov130_021374f8(s32 a);
+void SetPressedEntry(s32 a);
 
-s32 func_ov130_02137508(void);
+s32 GetMenuLevel(void);
 
-extern const Unk021395d0 data_ov130_02137d2c;
+extern const Quaternion gIdentityQuaternion;
 
 extern u8 data_ov130_02139520[];
 extern u8 data_ov130_0213952c[];

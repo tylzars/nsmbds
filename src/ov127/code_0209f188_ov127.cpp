@@ -166,8 +166,8 @@ void FallingPart::StartFall(UnkStruct_02039208 startPos, UnkStruct_02039208 star
     mUpAxis.y = upDirection.y;
     mUpAxis.z = upDirection.z;
     mUpAxis.RotateYZ((s16) AdvanceRandomAndSetCaller());
-    mRotation = data_ov130_021395d0;
-    func_ov130_02137528(&mRotation, &upDirection, &mUpAxis);
+    mRotation = gInitialQuaternion;
+    WriteQuaternionBetweenVectors(&mRotation, &upDirection, &mUpAxis);
     mIsActive = 1;
 }
 
@@ -203,12 +203,12 @@ void FallingPart::AdvanceFallAndTumble() {
     func_ov127_0209f240_inlineB(&mVelocity, &dragVector);
     UnkStruct_02039208 airflowVector(velocityWithWind.x, velocityWithWind.y, velocityWithWind.z);
     if (airflowVector.TryNormalize()) {
-        Unk021395d0 airflowRotation;
-        Unk021395d0 stepRotation = data_ov130_021395d0;
-        func_ov130_02137528(&airflowRotation, &mUpAxis, &airflowVector);
-        stepRotation.func_ov130_021376f8(&airflowRotation, 0x200, &stepRotation);
-        stepRotation.func_ov130_02137b44();
-        mRotation.func_ov130_021377e8(&stepRotation, &mRotation);
+        Quaternion airflowRotation;
+        Quaternion stepRotation = gInitialQuaternion;
+        WriteQuaternionBetweenVectors(&airflowRotation, &mUpAxis, &airflowVector);
+        stepRotation.Blend(&airflowRotation, 0x200, &stepRotation);
+        stepRotation.Normalize();
+        mRotation.Multiply(&stepRotation, &mRotation);
     }
 }
 
@@ -223,7 +223,7 @@ void FallingPart::RefreshAndDrawModel() {
 
 void FallingPart::RefreshModelMatrix() {
     MtxFx43 rotationMatrix;
-    func_ov130_021379bc(&mRotation, &rotationMatrix);
+    WriteRotationMatrixAtOrigin(&mRotation, &rotationMatrix);
     MTX_MultVec33(&gUpVector, (MtxFx33 *) &rotationMatrix, &mUpAxis);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     MTX_Concat43(&rotationMatrix, &data_0208b6e8, &data_0208b6e8);

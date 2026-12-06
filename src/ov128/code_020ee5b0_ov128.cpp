@@ -933,9 +933,9 @@ void UnkStruct_020ee5b0::ResetGame() {
     mUnk_5c50.y = v1.y;
     mUnk_5c50.z = v1.z;
     { UnkStruct_02039208 v2 = mUnk_5c50.func_02045908(); }
-    mOrientation = data_ov130_021395d0;
-    func_ov130_02137528(&mOrientation, &v1, &mUnk_5c50);
-    mOrientation.func_ov130_02137b44();
+    mOrientation = gInitialQuaternion;
+    WriteQuaternionBetweenVectors(&mOrientation, &v1, &mUnk_5c50);
+    mOrientation.Normalize();
     RefreshCameraAndModelMatrix();
     for (s32 i = 0; i < 32; i++) {
         mPointContactNow[i] = 0;

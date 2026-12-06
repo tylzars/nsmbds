@@ -17,7 +17,7 @@
 #include "code_02044cc8.h"
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline2() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cbd0;
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::EnableOnSecondStep;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline1() {
@@ -37,7 +37,7 @@ static inline Unk0218fc44Fn func_ov118_0218c7c0_inline4() {
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cb3c;
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::DisableOnSecondStep;
 }
 
 static inline BOOL func_ov118_0218cdb4_inline(UnkStruct_021284e8 *a) {
@@ -116,7 +116,7 @@ BOOL UnkStruct_0218fc44::func_ov118_0218cc64(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::func_ov118_0218cbd0(s32 a) {
+BOOL UnkStruct_0218fc44::EnableOnSecondStep(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -132,7 +132,7 @@ BOOL UnkStruct_0218fc44::func_ov118_0218cbd0(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::func_ov118_0218cb3c(s32 a) {
+BOOL UnkStruct_0218fc44::DisableOnSecondStep(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;

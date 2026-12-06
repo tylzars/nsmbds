@@ -168,7 +168,7 @@
   a read that stays before the call -> the call in its own statement, its result in its own local (func_ov000_020a1470).
 - Members read more than once into registers that do not fit a local for each -> read the member directly in every
   expression (`a->mUnk_00 * a->mUnk_04`); the loads are still done once, but their registers change
-  (func_ov130_021379dc). Likewise `0x1000 - ((b + c) << 1)` in place; `lsl` then `rsb` is this form.
+  (WriteRotationMatrix). Likewise `0x1000 - ((b + c) << 1)` in place; `lsl` then `rsb` is this form.
 - A global read several times and the global plus one, both kept in registers after the locals -> the global and the sum
   written out at each use, no locals for them (func_0200ace4).
 - A halfword loaded once, in r3, and used for a table index and then for its own update -> read the member twice (`t[m
@@ -357,7 +357,7 @@
 - `umull` and two `mla` in a loop, with `asr #31` of the factors before the loop -> an inline with s64 parameters around
   the product, the factors halfword locals set after the counters (DrawSegmentChain).
 - Everything equal but the operand order of a few `smull`, and swapping the factors moves the registers -> swap the
-  factors and put the cast on the second one: `a * (s64) b` (Unk021395d0::func_ov130_021377e8).
+  factors and put the cast on the second one: `a * (s64) b` (Quaternion::Multiply).
 - `smull` with the factors swapped -> the first factor in a local (`v = table[i]; x = MUL_FIXED12_ROUNDED(v, n);`)
   (UnkStruct_020e1544::AimFallerAtRandomTarget).
 - A product scaled in a second statement (`v = f(..); v = v * 9 / 10;`) takes a lower register

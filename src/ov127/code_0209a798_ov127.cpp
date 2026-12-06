@@ -467,8 +467,8 @@ static inline Unk020b7260Fn AdvanceGrowThenPulse_inline4() {
 void Particle::DrawFixedEntry() {
     s32 column = mPos.mUnk_04 >> 12;
     s32 row = mPos.mUnk_08 >> 12;
-    DrawEntryOnScreenWithNullMatrix(func_ov130_02137508() == 2 ? data_ov129_0211bc44[2] : data_ov128_02100dec[2],
-                                    column, row, -1, -1);
+    DrawEntryOnScreenWithNullMatrix(GetMenuLevel() == 2 ? data_ov129_0211bc44[2] : data_ov128_02100dec[2], column, row,
+                                    -1, -1);
 }
 
 void AdvanceParticlePool(void) {

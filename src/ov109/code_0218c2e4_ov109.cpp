@@ -46,7 +46,7 @@ void UnkStruct_0218c4d0::DrawEnd() {
     mPos.func_ov109_02189a38();
 }
 
-BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
+BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
     s8 *v1 = mOwner->mDirectionCodes;
     if (v1 == NULL) {
         return FALSE;

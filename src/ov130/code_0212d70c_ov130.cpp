@@ -92,14 +92,14 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
         RenderTextToScreenMap(118, 0, 0, 1, 0);
         func_ov130_021347e4(118, 6);
     } else {
-        data_0208ae0c = func_ov130_021374c8();
+        data_0208ae0c = GetChoiceIndex();
         RenderTextToScreenMap(125, 0, 0, 1, 0);
     }
     mUnk_6a0 = 0;
     mUnk_6a1 = 0;
     mUnk_6a2 = 4;
     func_ov130_02134670();
-    func_ov130_02137450(0);
+    SetRoundIndex(0);
     mUnk_69c = 0;
     for (v1 = 0; v1 < 8; v1++) {
         data_ov130_0213acac[v1] = 0;
@@ -224,8 +224,8 @@ s32 UnkStruct_02138c98::AdvanceOnExecute() {
                     } else {
                         func_ov130_02137430(5);
                     }
-                    func_ov130_02137490(v2);
-                    func_ov130_02137470(mUnk_6a2);
+                    SetStoredEntryIndex(v2);
+                    SetRoundCount(mUnk_6a2);
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
                     data_ov130_02137de4 = 332;

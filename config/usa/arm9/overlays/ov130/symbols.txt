@@ -537,25 +537,25 @@ _ZN18UnkStruct_021371a0D1Ev kind:function(arm,size=0x64) addr:0x02137270
 _ZN18UnkStruct_021371a0C2Ev kind:function(arm,size=0x14c) addr:0x021372d4
 _Z19func_ov130_02137420v kind:function(arm,size=0x10) addr:0x02137420
 _Z19func_ov130_02137430i kind:function(arm,size=0x10) addr:0x02137430
-_Z19func_ov130_02137440v kind:function(arm,size=0x10) addr:0x02137440
-_Z19func_ov130_02137450i kind:function(arm,size=0x10) addr:0x02137450
-_Z19func_ov130_02137460v kind:function(arm,size=0x10) addr:0x02137460
-_Z19func_ov130_02137470i kind:function(arm,size=0x10) addr:0x02137470
-_Z19func_ov130_02137480v kind:function(arm,size=0x10) addr:0x02137480
-_Z19func_ov130_02137490i kind:function(arm,size=0x10) addr:0x02137490
-_Z19func_ov130_021374a0v kind:function(arm,size=0x28) addr:0x021374a0
-_Z19func_ov130_021374c8v kind:function(arm,size=0x10) addr:0x021374c8
-_Z19func_ov130_021374d8h kind:function(arm,size=0x10) addr:0x021374d8
-_Z19func_ov130_021374e8v kind:function(arm,size=0x10) addr:0x021374e8
-_Z19func_ov130_021374f8i kind:function(arm,size=0x10) addr:0x021374f8
-_Z19func_ov130_02137508v kind:function(arm,size=0x10) addr:0x02137508
-_Z19func_ov130_02137518j kind:function(arm,size=0x10) addr:0x02137518
-_Z19func_ov130_02137528P11Unk021395d0P18UnkStruct_02039208S2_ kind:function(arm,size=0x1d0) addr:0x02137528
-_ZN11Unk021395d019func_ov130_021376f8EPS_iS0_ kind:function(arm,size=0xf0) addr:0x021376f8
-_ZN11Unk021395d019func_ov130_021377e8EPS_S0_ kind:function(arm,size=0x1d4) addr:0x021377e8
-_Z19func_ov130_021379bcP11Unk021395d0P7MtxFx43 kind:function(arm,size=0x20) addr:0x021379bc
-_Z19func_ov130_021379dcP11Unk021395d0P7MtxFx43 kind:function(arm,size=0x168) addr:0x021379dc
-_ZN11Unk021395d019func_ov130_02137b44Ev kind:function(arm,size=0xac) addr:0x02137b44
+_Z13GetRoundIndexv kind:function(arm,size=0x10) addr:0x02137440
+_Z13SetRoundIndexi kind:function(arm,size=0x10) addr:0x02137450
+_Z13GetRoundCountv kind:function(arm,size=0x10) addr:0x02137460
+_Z13SetRoundCounti kind:function(arm,size=0x10) addr:0x02137470
+_Z19GetStoredEntryIndexv kind:function(arm,size=0x10) addr:0x02137480
+_Z19SetStoredEntryIndexi kind:function(arm,size=0x10) addr:0x02137490
+_Z16IsChoiceOwnIndexv kind:function(arm,size=0x28) addr:0x021374a0
+_Z14GetChoiceIndexv kind:function(arm,size=0x10) addr:0x021374c8
+_Z14SetChoiceIndexh kind:function(arm,size=0x10) addr:0x021374d8
+_Z15GetPressedEntryv kind:function(arm,size=0x10) addr:0x021374e8
+_Z15SetPressedEntryi kind:function(arm,size=0x10) addr:0x021374f8
+_Z12GetMenuLevelv kind:function(arm,size=0x10) addr:0x02137508
+_Z12SetMenuLevelj kind:function(arm,size=0x10) addr:0x02137518
+_Z29WriteQuaternionBetweenVectorsP10QuaternionP18UnkStruct_02039208S2_ kind:function(arm,size=0x1d0) addr:0x02137528
+_ZN10Quaternion5BlendEPS_iS0_ kind:function(arm,size=0xf0) addr:0x021376f8
+_ZN10Quaternion8MultiplyEPS_S0_ kind:function(arm,size=0x1d4) addr:0x021377e8
+_Z27WriteRotationMatrixAtOriginP10QuaternionP7MtxFx43 kind:function(arm,size=0x20) addr:0x021379bc
+_Z19WriteRotationMatrixP10QuaternionP7MtxFx43 kind:function(arm,size=0x168) addr:0x021379dc
+_ZN10Quaternion9NormalizeEv kind:function(arm,size=0xac) addr:0x02137b44
 data_ov130_02137bf0 kind:data(any) addr:0x02137bf0
 data_ov130_02137bf4 kind:data(any) addr:0x02137bf4
 data_ov130_02137c00 kind:data(word[3]) addr:0x02137c00
@@ -573,7 +573,7 @@ data_ov130_02137c90 kind:data(any) addr:0x02137c90
 data_ov130_02137ca0 kind:data(word[4]) addr:0x02137ca0
 data_ov130_02137cb0 kind:data(word[4]) addr:0x02137cb0
 @4394 kind:data(word[27]) addr:0x02137cc0 local
-data_ov130_02137d2c kind:data(any) addr:0x02137d2c
+gIdentityQuaternion kind:data(any) addr:0x02137d2c
 __sinit_ov130_02137d3c kind:function(arm,size=0x14) addr:0x02137d3c
 __sinit_code_02129f24_ov130.cpp kind:function(arm,size=0x24) addr:0x02137d50 local
 __sinit_code_0212ff1c_ov130.cpp kind:function(arm,size=0x18) addr:0x02137d74 local
@@ -695,8 +695,8 @@ data_ov130_02139530 kind:data(any) addr:0x02139530
 data_ov130_02139538 kind:data(any) addr:0x02139538
 data_ov130_02139540 kind:data(word[3]) addr:0x02139540
 data_ov130_0213954c kind:data(any) addr:0x0213954c
-data_ov130_021395cc kind:data(any) addr:0x021395cc
-data_ov130_021395d0 kind:data(any) addr:0x021395d0
+gRoundCount kind:data(any) addr:0x021395cc
+gInitialQuaternion kind:data(any) addr:0x021395d0
 data_ov130_021395e0 kind:bss(size=0x1) addr:0x021395e0
 data_ov130_021395e4 kind:bss(size=0x1) addr:0x021395e4
 data_ov130_021395e8 kind:bss(size=0x1) addr:0x021395e8
@@ -751,11 +751,11 @@ data_ov130_0213acf8 kind:bss addr:0x0213acf8
 @4554 kind:bss addr:0x0213acfc local
 data_ov130_0213ad08 kind:bss addr:0x0213ad08
 data_ov130_0213ad34 kind:bss(size=0x600) addr:0x0213ad34
-data_ov130_0213b334 kind:bss addr:0x0213b334
-data_ov130_0213b338 kind:bss addr:0x0213b338
-data_ov130_0213b33c kind:bss addr:0x0213b33c
-data_ov130_0213b340 kind:bss addr:0x0213b340
-data_ov130_0213b344 kind:bss addr:0x0213b344
+gRoundIndex kind:bss addr:0x0213b334
+gStoredEntryIndex kind:bss addr:0x0213b338
+gChoiceIndex kind:bss addr:0x0213b33c
+gPressedEntry kind:bss addr:0x0213b340
+gMenuLevel kind:bss addr:0x0213b344
 data_ov130_0213b348 kind:bss(size=0x4) addr:0x0213b348
 _ZTV18UnkStruct_02124000 kind:data(any) addr:0x02138690
 _ZTV18UnkStruct_02123c30 kind:data(any) addr:0x021386a8
