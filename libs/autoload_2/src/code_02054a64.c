@@ -37,18 +37,18 @@ void SPLBehavior_ApplySpin(Unk020554c8 *a, ParticleInstance *b) {
     s32 d;
 
     switch (a->mUnk_02) {
-        case 0:
-            d = a->mUnk_00 >> 4;
-            MTX_RotX33_((Unk01ffb74c *) &c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
-            break;
-        case 1:
-            d = a->mUnk_00 >> 4;
-            MTX_RotY33_((Unk01ffb74c *) &c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
-            break;
-        case 2:
-            d = a->mUnk_00 >> 4;
-            MTX_RotZ33_(&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
-            break;
+    case 0:
+        d = a->mUnk_00 >> 4;
+        MTX_RotX33_((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        break;
+    case 1:
+        d = a->mUnk_00 >> 4;
+        MTX_RotY33_((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        break;
+    case 2:
+        d = a->mUnk_00 >> 4;
+        MTX_RotZ33_(&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        break;
     }
     MTX_MultVec33(&b->mOffset, &c, &b->mOffset);
 }
@@ -228,24 +228,24 @@ void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr) {
 
     b = data_02080294;
     switch ((*emtr->mUnk_20)->mUnk_00_6) {
-        case 2:
-            c.x = 0x1000;
-            c.y = 0;
-            c.z = 0;
-            break;
-        case 1:
-            c.x = 0;
-            c.y = 0x1000;
-            c.z = 0;
-            break;
-        case 0:
-            c.x = 0;
-            c.y = 0;
-            c.z = 0x1000;
-            break;
-        default:
-            VEC_Fx16Normalize(&emtr->mUnk_50, &c);
-            break;
+    case 2:
+        c.x = 0x1000;
+        c.y = 0;
+        c.z = 0;
+        break;
+    case 1:
+        c.x = 0;
+        c.y = 0x1000;
+        c.z = 0;
+        break;
+    case 0:
+        c.x = 0;
+        c.y = 0;
+        c.z = 0x1000;
+        break;
+    default:
+        VEC_Fx16Normalize(&emtr->mUnk_50, &c);
+        break;
     }
     d = VEC_Fx16DotProduct(&b, &c);
     if (d == 0x1000 || d == -0x1000) {

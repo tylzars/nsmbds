@@ -7,9 +7,9 @@ void func_0205a2d8(NNSG3dResMdl *a, s32 b, u16 c) {
     Unk0205a094B *p = (Unk0205a094B *) ((u8 *) a + a->mOfsMat);
 
     for (i = 0; i < n; i++) {
-        Unk0205a094D *d = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
-        Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * i);
-        Unk0205a094M *m = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
+        Unk0205a094D *d = (Unk0205a094D *)((u8 *)p + 4 + p->mUnk_0a);
+        Unk0205a094E *e = (Unk0205a094E *)((u8 *)d + d->mUnk_00 * i);
+        Unk0205a094M *m = (Unk0205a094M *)((u8 *)p + e->mUnk_04);
         if (b != 0) {
             m->mUnk_1e |= c;
         } else {
@@ -24,9 +24,9 @@ void func_0205a270(NNSG3dResMdl *a, s32 b, u32 c) {
     Unk0205a094B *p = (Unk0205a094B *) ((u8 *) a + a->mOfsMat);
 
     for (i = 0; i < n; i++) {
-        Unk0205a094D *d = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
-        Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * i);
-        Unk0205a094M *m = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
+        Unk0205a094D *d = (Unk0205a094D *)((u8 *)p + 4 + p->mUnk_0a);
+        Unk0205a094E *e = (Unk0205a094E *)((u8 *)d + d->mUnk_00 * i);
+        Unk0205a094M *m = (Unk0205a094M *)((u8 *)p + e->mUnk_04);
         if (b != 0) {
             m->mUnk_10 |= c;
         } else {

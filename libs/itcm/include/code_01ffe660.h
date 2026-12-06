@@ -11,6 +11,9 @@ typedef struct Unk020cabfc {
     /* 04 */ s32 mUnk_04;
 } Unk020cabfc;
 
+
+
+
 #ifdef __cplusplus
 }
 #endif

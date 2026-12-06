@@ -29,20 +29,20 @@ extern u16 WM_GetAllowedChannel(void);
 u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *a, u8 *b) {
     a->mType = *b++;
     switch (a->mType) {
-        case 4:
-            a->mFid = *b++;
-            a->mFid |= *b++ << 8;
-            a->mSeqno = *b++;
-            a->mSeqno |= *b++ << 8;
-            break;
-        case 1:
-        case 2:
-        case 3:
-        case 5:
-        case 6:
-            break;
-        default:
-            return 0;
+    case 4:
+        a->mFid = *b++;
+        a->mFid |= *b++ << 8;
+        a->mSeqno = *b++;
+        a->mSeqno |= *b++ << 8;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+    case 6:
+        break;
+    default:
+        return 0;
     }
     return b;
 }
@@ -97,23 +97,23 @@ void MBi_WMStateOutStartConnect(Unk0207b298 *a) {
     }
     v = a->mUnk_08;
     switch (v) {
-        case 1:
-        case 2:
-            break;
-        case 9:
-            if (wmWork->mUnk_00 != 0) {
-                wmWork->mUnk_00(10, 0);
-            }
-            break;
-        case 7:
-            if (wmWork->mUnk_00 != 0) {
-                wmWork->mUnk_00(6, a);
-            }
-            break;
-        default:
-            break;
-        case 26:
-            break;
+    case 1:
+    case 2:
+        break;
+    case 9:
+        if (wmWork->mUnk_00 != 0) {
+            wmWork->mUnk_00(10, 0);
+        }
+        break;
+    case 7:
+        if (wmWork->mUnk_00 != 0) {
+            wmWork->mUnk_00(6, a);
+        }
+        break;
+    default:
+        break;
+    case 26:
+        break;
     }
 }
 
@@ -175,30 +175,30 @@ void ChildStateOutStartMP(Unk0207b298 *a) {
         wmWork->mUnk_00(256, &m);
     } else {
         switch (a->mUnk_04) {
-            case 10:
-                wmWork->mUnk_1a = 1;
-                wmWork->mUnk_20 = 0;
-                wmWork->mUnk_1e = 0;
-                if (wmWork->mUnk_00 != 0) {
-                    wmWork->mUnk_00(20, 0);
-                }
-                if (wmWork->mUnk_00 != 0) {
-                    wmWork->mUnk_00(25, 0);
-                }
-                break;
-            case 12:
-            case 13:
-                break;
-            case 11:
-            default:
-                w = a->mUnk_00;
-                if (wmWork->mUnk_00 == 0) {
-                    return;
-                }
-                n.mUnk_02 = 1;
-                n.mUnk_00 = w;
-                wmWork->mUnk_00(256, &n);
-                break;
+        case 10:
+            wmWork->mUnk_1a = 1;
+            wmWork->mUnk_20 = 0;
+            wmWork->mUnk_1e = 0;
+            if (wmWork->mUnk_00 != 0) {
+                wmWork->mUnk_00(20, 0);
+            }
+            if (wmWork->mUnk_00 != 0) {
+                wmWork->mUnk_00(25, 0);
+            }
+            break;
+        case 12:
+        case 13:
+            break;
+        case 11:
+        default:
+            w = a->mUnk_00;
+            if (wmWork->mUnk_00 == 0) {
+                return;
+            }
+            n.mUnk_02 = 1;
+            n.mUnk_00 = w;
+            wmWork->mUnk_00(256, &n);
+            break;
         }
     }
 }
@@ -346,16 +346,16 @@ void ChildPortCallback(Unk0207b298 *a) {
         return;
     }
     switch (a->mUnk_04) {
-        case 7:
-        case 9:
-        case 25:
-        case 26:
-            break;
-        case 21:
-            if (wmWork->mUnk_00 != 0) {
-                wmWork->mUnk_00(9, a);
-            }
-            break;
+    case 7:
+    case 9:
+    case 25:
+    case 26:
+        break;
+    case 21:
+        if (wmWork->mUnk_00 != 0) {
+            wmWork->mUnk_00(9, a);
+        }
+        break;
     }
 }
 
@@ -419,40 +419,40 @@ void func_0207b5c4(void) {
     }
     mbf_work->mUnk_5f04 = 1;
     switch (mbf_work->mUnk_5f0e) {
-        case 0:
-            if (mbf_work->mUnk_5ef8 != 0) {
-                mbf_work->mUnk_5ef8 = 0;
-                return;
-            }
-            if (mbf_work->mUnk_5efc != 0) {
-                return;
-            }
-            MBFi_EndComplete();
-            break;
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 6:
-        case 14:
-        case 19:
-            MBi_WMReset();
-            break;
-        case 5:
-        case 7:
-        case 8:
-        case 9:
-            MBi_WMDisconnect();
-            break;
-        case 11:
-        case 12:
-            MBFi_EndComplete();
-            break;
-        case 10:
-            break;
-        default:
-            _Z13func_020045ecv();
-            break;
+    case 0:
+        if (mbf_work->mUnk_5ef8 != 0) {
+            mbf_work->mUnk_5ef8 = 0;
+            return;
+        }
+        if (mbf_work->mUnk_5efc != 0) {
+            return;
+        }
+        MBFi_EndComplete();
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 6:
+    case 14:
+    case 19:
+        MBi_WMReset();
+        break;
+    case 5:
+    case 7:
+    case 8:
+    case 9:
+        MBi_WMDisconnect();
+        break;
+    case 11:
+    case 12:
+        MBFi_EndComplete();
+        break;
+    case 10:
+        break;
+    default:
+        _Z13func_020045ecv();
+        break;
     }
 }
 
@@ -531,25 +531,25 @@ void MBFi_StateOutStartScanParent(Unk0207b298 *a) {
         return;
     }
     switch (a->mUnk_08) {
-        case 3:
-            return;
-        case 5:
-            if (a->mUnk_3c == mbf_work->mUnk_05e4) {
-                DC_InvalidateRange(&mbf_work->mUnk_04c0, 0xc0);
-                MB_RecvGameInfoBeacon((u32) MBFi_CommBeaconRecvCallback, a->mUnk_12, &mbf_work->mUnk_04c0);
-                MB_CountGameInfoLifetime((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 1);
-            }
-        case 4:
-            MB_CountGameInfoLifetime((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 0);
-            if (mbf_work->mUnk_5ef8 != 0) {
-                MBFi_StateInStartScan();
-            } else {
-                MBFi_StateInEndScan();
-            }
-            break;
-        default:
-            MBFi_ScanErrorCallback(10, 1);
-            break;
+    case 3:
+        return;
+    case 5:
+        if (a->mUnk_3c == mbf_work->mUnk_05e4) {
+            DC_InvalidateRange(&mbf_work->mUnk_04c0, 0xc0);
+            MB_RecvGameInfoBeacon((u32) MBFi_CommBeaconRecvCallback, a->mUnk_12, &mbf_work->mUnk_04c0);
+            MB_CountGameInfoLifetime((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 1);
+        }
+    case 4:
+        MB_CountGameInfoLifetime((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 0);
+        if (mbf_work->mUnk_5ef8 != 0) {
+            MBFi_StateInStartScan();
+        } else {
+            MBFi_StateInEndScan();
+        }
+        break;
+    default:
+        MBFi_ScanErrorCallback(10, 1);
+        break;
     }
 }
 
@@ -602,16 +602,16 @@ void MBFi_ScanUnlock(void) {
 
 void MBFi_CommBeaconRecvCallback(s32 a, Unk0207af04 *b, u16 c) {
     switch (a) {
-        case 0:
-        case 2:
-        case 4:
-            break;
-        case 1:
-            MBFi_ScanCallback(0, b, c);
-            break;
-        case 3:
-            MBFi_ScanCallback(1, b, c);
-            break;
+    case 0:
+    case 2:
+    case 4:
+        break;
+    case 1:
+        MBFi_ScanCallback(0, b, c);
+        break;
+    case 3:
+        MBFi_ScanCallback(1, b, c);
+        break;
     }
 }
 
@@ -800,51 +800,51 @@ void MBFi_CommChildRecvData(WMPortRecvCallback *a) {
 
     MBi_SetRecvBufferFromParent(&m, a->mData);
     switch (m.mType) {
-        case 1:
-            if (mbf_work->mUnk_5f0e != 2) {
-                return;
-            }
-            MBFi_CommChangeChildState(5, 0);
-            break;
-        case 2:
-            if (mbf_work->mUnk_5f0e != 5) {
-                return;
-            }
-            MBFi_CommChangeChildState(6, 0);
-            break;
-        case 6:
-            if (mbf_work->mUnk_5f0e != 5) {
-                return;
-            }
-            MBFi_CommChangeChildState(14, 0);
-            break;
-        case 3:
-            if (mbf_work->mUnk_5f0e != 5) {
-                return;
-            }
-            MBFi_CommChangeChildState(7, 0);
-            break;
-        case 4:
-            if (mbf_work->mUnk_5f0e == 7) {
-                MBFi_CommChangeChildState(8, 0);
-            }
-            if (mbf_work->mUnk_5f0e != 8) {
-                return;
-            }
-            MBFi_CommChangeChildState(9, 0);
-            break;
-        case 5:
-            if (mbf_work->mUnk_5f0e == 9) {
-                MBFi_CommChangeChildState(10, 0);
-                return;
-            }
-            if (mbf_work->mUnk_5f0e != 10) {
-                return;
-            }
-            MBi_WMDisconnect();
-            break;
-        case 0:
-            break;
+    case 1:
+        if (mbf_work->mUnk_5f0e != 2) {
+            return;
+        }
+        MBFi_CommChangeChildState(5, 0);
+        break;
+    case 2:
+        if (mbf_work->mUnk_5f0e != 5) {
+            return;
+        }
+        MBFi_CommChangeChildState(6, 0);
+        break;
+    case 6:
+        if (mbf_work->mUnk_5f0e != 5) {
+            return;
+        }
+        MBFi_CommChangeChildState(14, 0);
+        break;
+    case 3:
+        if (mbf_work->mUnk_5f0e != 5) {
+            return;
+        }
+        MBFi_CommChangeChildState(7, 0);
+        break;
+    case 4:
+        if (mbf_work->mUnk_5f0e == 7) {
+            MBFi_CommChangeChildState(8, 0);
+        }
+        if (mbf_work->mUnk_5f0e != 8) {
+            return;
+        }
+        MBFi_CommChangeChildState(9, 0);
+        break;
+    case 5:
+        if (mbf_work->mUnk_5f0e == 9) {
+            MBFi_CommChangeChildState(10, 0);
+            return;
+        }
+        if (mbf_work->mUnk_5f0e != 10) {
+            return;
+        }
+        MBi_WMDisconnect();
+        break;
+    case 0:
+        break;
     }
 }
 
@@ -859,40 +859,40 @@ void MBFi_CommChildSendData(void) {
     } l;
 
     switch (mbf_work->mUnk_5f0e) {
-        case 5:
-            l.mUnk_00 = mbf_work->mUnk_5f08;
-            l.mUnk_1a = 1;
-            l.mUnk_1c = mbf_work->mUnk_5f0c;
-            MI_CpuCopy8(mbf_work->mUnk_05c4, l.mUnk_04, 22);
-            m.mUnk_00 = 7;
-            m.mUnk_02 = MBi_SendRequestDataPiece(m.mUnk_03, &l);
-            if (MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0) == 0) {
-                return;
-            }
-            MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
-            break;
-        case 7:
-            m.mUnk_00 = 8;
-            MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-            MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
-            break;
-        case 9:
-            m.mUnk_00 = 10;
-            MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-            MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
-            break;
-        case 10:
-            m.mUnk_00 = 11;
-            MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-            MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
-            break;
-        case 8:
-            break;
-        default:
-            m.mUnk_00 = 0;
-            MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
-            MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
-            break;
+    case 5:
+        l.mUnk_00 = mbf_work->mUnk_5f08;
+        l.mUnk_1a = 1;
+        l.mUnk_1c = mbf_work->mUnk_5f0c;
+        MI_CpuCopy8(mbf_work->mUnk_05c4, l.mUnk_04, 22);
+        m.mUnk_00 = 7;
+        m.mUnk_02 = MBi_SendRequestDataPiece(m.mUnk_03, &l);
+        if (MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0) == 0) {
+            return;
+        }
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        break;
+    case 7:
+        m.mUnk_00 = 8;
+        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        break;
+    case 9:
+        m.mUnk_00 = 10;
+        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        break;
+    case 10:
+        m.mUnk_00 = 11;
+        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        break;
+    case 8:
+        break;
+    default:
+        m.mUnk_00 = 0;
+        MBi_MakeChildSendBuffer(&m, mbf_work->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, mbf_work->mUnk_04a0);
+        break;
     }
 }
 

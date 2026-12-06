@@ -2036,12 +2036,12 @@ _ZTV18UnkStruct_02125b80 kind:data(any) addr:0x02125b78
 @5723 kind:data(any) addr:0x02125dc8 local
 @5727 kind:data(any) addr:0x02125dd0 local
 data_ov010_02125dd8 kind:data(any) addr:0x02125dd8
-data_ov010_02125ef8 kind:data(any) addr:0x02125ef8
-data_ov010_02125f00 kind:data(any) addr:0x02125f00
-data_ov010_02125f08 kind:data(any) addr:0x02125f08
-data_ov010_02125f10 kind:data(any) addr:0x02125f10
-data_ov010_02125f18 kind:data(any) addr:0x02125f18
-data_ov010_02125f20 kind:data(any) addr:0x02125f20
+@2262 kind:data(any) addr:0x02125ef8 local
+@2268 kind:data(any) addr:0x02125f00 local
+@2251 kind:data(any) addr:0x02125f08 local
+@2245 kind:data(any) addr:0x02125f10 local
+@2257 kind:data(any) addr:0x02125f18 local
+@2239 kind:data(any) addr:0x02125f20 local
 data_ov010_02125f28 kind:data(any) addr:0x02125f28
 data_ov010_02125f34 kind:data(any) addr:0x02125f34
 data_ov010_02126054 kind:data(any) addr:0x02126054

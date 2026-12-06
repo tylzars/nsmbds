@@ -14,7 +14,7 @@ void (*OS_GetIrqFunction(u32 a))(u32) {
             if (i >= 3 && i <= 6) {
                 return data_027e0058[i + 1].mUnk_00;
             }
-            return (void (*)(u32)) * p;
+            return (void (*)(u32)) *p;
         }
     }
     return 0;

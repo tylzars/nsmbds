@@ -29,7 +29,7 @@ void FS_AttachOverlayTable(u32 selector, u32 data, u32 size) {
 
     if (data != 0 && selector == 0) {
         e = DGT_SetOverlayTableMode(1);
-        if (FSi_CompareDigest((const Unk0206ae18 *) SDK_OVERLAYTABLE_DIGEST, (const u8 *) data, size) == 0) {
+        if (FSi_CompareDigest((const Unk0206ae18 *)SDK_OVERLAYTABLE_DIGEST, (const u8 *)data, size) == 0) {
             func_020045ec();
         }
         DGT_SetOverlayTableMode(e);

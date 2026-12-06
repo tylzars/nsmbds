@@ -44,7 +44,7 @@ u32 FS_ConvertPathToFileID(FSFileID *fileID, const u8 *path) {
     FSFile file;
 
     FS_InitFile(&file);
-    return FSi_FindPath(&file, path, (FileCommandData *) fileID, (FileCommandData *) 0) != 0;
+    return FSi_FindPath(&file, path, (FileCommandData *)fileID, (FileCommandData *)0) != 0;
 }
 
 // Opens a file from an archive by byte range and file index.
@@ -110,11 +110,11 @@ u32 FS_WaitAsync(FSFile *file) {
         if (needsRun) {
             file->mStat |= FILE_STAT_SYNC;
             do {
-                OS_SleepThread((OSThreadQueue *) &file->mQueue);
+                OS_SleepThread((OSThreadQueue *)&file->mQueue);
             } while ((file->mStat & FILE_STAT_STARTED) == 0);
         } else {
             do {
-                OS_SleepThread((OSThreadQueue *) &file->mQueue);
+                OS_SleepThread((OSThreadQueue *)&file->mQueue);
             } while (((file->mStat & FILE_STAT_BUSY) ? 1 : 0) != 0);
         }
     }

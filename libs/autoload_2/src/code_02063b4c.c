@@ -46,12 +46,12 @@ void GX_LoadTex(const void *src, u32 offset, u32 size) {
             if (data_02085714 != -1 && n > 0x30) {
                 MI_DmaCopy32(data_02085714, src, (void *) f, n);
             } else {
-                MIi_CpuCopy32((const u32 *) src, (u32 *) ((void *) f), n);
+                MIi_CpuCopy32((const u32 *)src, (u32 *)((void *) f), n);
             }
             if (data_02085714 != -1) {
                 MI_DmaCopy32Async(data_02085714, (u8 *) src + n, d, size - n, 0, 0);
             } else {
-                MIi_CpuCopy32((const u32 *) ((u8 *) src + n), (u32 *) d, size - n);
+                MIi_CpuCopy32((const u32 *)((u8 *) src + n), (u32 *)d, size - n);
             }
             return;
         }
@@ -59,7 +59,7 @@ void GX_LoadTex(const void *src, u32 offset, u32 size) {
     if (data_02085714 != -1) {
         MI_DmaCopy32Async(data_02085714, src, (void *) f, size, 0, 0);
     } else {
-        MIi_CpuCopy32((const u32 *) src, (u32 *) ((void *) f), size);
+        MIi_CpuCopy32((const u32 *)src, (u32 *)((void *) f), size);
     }
 }
 
@@ -87,7 +87,7 @@ void GX_LoadTexPltt(const void *a, u32 b, u32 c) {
     if (data_02085714 != -1) {
         MI_DmaCopy32Async(data_02085714, a, (void *) d, c, 0, 0);
     } else {
-        MIi_CpuCopy32((const u32 *) a, (u32 *) ((void *) d), c);
+        MIi_CpuCopy32((const u32 *)a, (u32 *)((void *) d), c);
     }
 }
 

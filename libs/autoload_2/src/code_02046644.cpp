@@ -225,7 +225,7 @@ void func_0204c09c(s32 a) {
 }
 
 void func_0204c078(s32 a) {
-    if ((u32) (data_0208b808 - 9) > 1) {
+    if ((u32)(data_0208b808 - 9) > 1) {
         data_0208b818 = a;
     }
 }
@@ -290,7 +290,7 @@ void func_0204befc(WirelessMessage *a) {
 u32 func_0204be88(void) {
     s32 a;
 
-    if ((u32) (data_0208b808 - 4) <= 2) {
+    if ((u32)(data_0208b808 - 4) <= 2) {
         return 1;
     }
     a = WM_StartParent((void (*)(void *)) func_0204bd2c);
@@ -316,36 +316,36 @@ void func_0204bd2c(Unk0204baf0 *a) {
         return;
     }
     switch (a->mUnk_08) {
-        case 7:
-            if (data_0208b7e0 != 0 && data_0208b7e0(a) == 0) {
-                c = WM_Disconnect(NULL, a->mUnk_10);
-                if (c != 2) {
-                    func_0204c078(c);
-                    func_0204c09c(9);
-                }
-            } else {
-                data_0208b7ac |= b;
-            }
-            break;
-        case 9:
-            data_0208b7a0 = a->mUnk_12;
-            data_0208b7ac = data_0208b7ac & (~b);
-            break;
-        case 0:
-            if (func_0204bc8c() == 0) {
+    case 7:
+        if (data_0208b7e0 != 0 && data_0208b7e0(a) == 0) {
+            c = WM_Disconnect(NULL, a->mUnk_10);
+            if (c != 2) {
+                func_0204c078(c);
                 func_0204c09c(9);
             }
-            break;
-        case 2:
-        case 26:
-            break;
+        } else {
+            data_0208b7ac |= b;
+        }
+        break;
+    case 9:
+        data_0208b7a0 = a->mUnk_12;
+        data_0208b7ac = data_0208b7ac & (~b);
+        break;
+    case 0:
+        if (func_0204bc8c() == 0) {
+            func_0204c09c(9);
+        }
+        break;
+    case 2:
+    case 26:
+        break;
     }
 }
 
 u32 func_0204bc8c(void) {
     s32 a;
 
-    if ((u32) (data_0208b808 - 4) <= 2) {
+    if ((u32)(data_0208b808 - 4) <= 2) {
         return 1;
     }
     func_0204c09c(4);
@@ -367,34 +367,34 @@ void func_0204bb80(Unk0204baf0 *a) {
         return;
     }
     switch (a->mUnk_04) {
-        case 10:
-            if (data_0208b7cc == 2) {
-                if (data_0208b808 == 4) {
-                    if (func_0204bb40() != 0) {
-                        return;
-                    }
-                    func_0204c09c(9);
+    case 10:
+        if (data_0208b7cc == 2) {
+            if (data_0208b808 == 4) {
+                if (func_0204bb40() != 0) {
                     return;
                 }
-                if (data_0208b808 == 6) {
-                    return;
-                }
-            } else if (data_0208b7cc == 4) {
-                b = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
-                if (b != 0) {
-                    func_0204c078(b);
-                    func_0204c09c(9);
-                } else {
-                    func_0204c09c(5);
-                }
+                func_0204c09c(9);
                 return;
             }
-            func_0204c09c(4);
-            break;
-        case 11:
-        case 12:
-        case 13:
-            break;
+            if (data_0208b808 == 6) {
+                return;
+            }
+        } else if (data_0208b7cc == 4) {
+            b = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
+            if (b != 0) {
+                func_0204c078(b);
+                func_0204c09c(9);
+            } else {
+                func_0204c09c(5);
+            }
+            return;
+        }
+        func_0204c09c(4);
+        break;
+    case 11:
+    case 12:
+    case 13:
+        break;
     }
 }
 
@@ -452,7 +452,7 @@ void func_0204ba74(Unk0204ae54 *m) {
 BOOL func_0204ba40(void) {
     s32 r;
 
-    r = WM_EndParent((WirelessMessageCallback) func_0204ba10);
+    r = WM_EndParent((WirelessMessageCallback)func_0204ba10);
     if (r == 2) {
         return 1;
     }
@@ -608,7 +608,7 @@ BOOL func_0204b710(void) {
 BOOL func_0204b6dc(void) {
     s32 r;
 
-    r = WM_EndScan((WirelessMessageCallback) func_0204b648);
+    r = WM_EndScan((WirelessMessageCallback)func_0204b648);
     if (r == 2) {
         return 1;
     }
@@ -756,35 +756,35 @@ void func_0204b27c(Unk0204ae54 *m) {
         return;
     }
     switch (m->mUnk_04 - 10) {
-        case 0:
-            if (data_0208b7cc == 3) {
-                if (data_0208b808 == 6) {
-                    return;
-                }
-                if (data_0208b808 == 4) {
-                    if (func_0204b210() != 0) {
-                        return;
-                    }
-                    func_0204a7bc();
-                    return;
-                }
-            } else if (data_0208b7cc == 5) {
-                r = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
-                if (r != 0) {
-                    func_0204c078(r);
-                    func_0204a7bc();
-                    return;
-                }
-                func_0204c09c(5);
+    case 0:
+        if (data_0208b7cc == 3) {
+            if (data_0208b808 == 6) {
                 return;
             }
-            func_0204c09c(4);
+            if (data_0208b808 == 4) {
+                if (func_0204b210() != 0) {
+                    return;
+                }
+                func_0204a7bc();
+                return;
+            }
+        } else if (data_0208b7cc == 5) {
+            r = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
+            if (r != 0) {
+                func_0204c078(r);
+                func_0204a7bc();
+                return;
+            }
+            func_0204c09c(5);
             return;
-        case 1:
-        case 2:
-        case 3:
-        default:
-            return;
+        }
+        func_0204c09c(4);
+        return;
+    case 1:
+    case 2:
+    case 3:
+    default:
+        return;
     }
 }
 
@@ -825,7 +825,7 @@ BOOL func_0204b16c(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_EndMP((WirelessMessageCallback) func_0204b128);
+    r = WM_EndMP((WirelessMessageCallback)func_0204b128);
     if (r == 2) {
         return 1;
     }
@@ -870,7 +870,7 @@ BOOL func_0204b078(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_Reset((WirelessMessageCallback) func_0204b044);
+    r = WM_Reset((WirelessMessageCallback)func_0204b044);
     if (r == 2) {
         return 1;
     }
@@ -1081,7 +1081,7 @@ BOOL func_0204ab44(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_Initialize(data_0208d8e0, (WirelessMessageCallback) func_0204aae4, 1);
+    r = WM_Initialize(data_0208d8e0, (WirelessMessageCallback)func_0204aae4, 1);
     if (r == 2) {
         return 1;
     }
@@ -1146,11 +1146,11 @@ BOOL func_0204a970(s32 a, void *b) {
 }
 
 void func_0204a960(s32 a) {
-    data_0208b7e0 = (s32(*)(Unk0204baf0 *)) a;
+    data_0208b7e0 = (s32 (*)(Unk0204baf0 *)) a;
 }
 
 s32 func_0204a940(s32 a) {
-    return (s32) WM_GetSharedDataAddress(&data_0208c8a0, (WMDataSet *) data_0208bc40, a);
+    return (s32)WM_GetSharedDataAddress(&data_0208c8a0, (WMDataSet *)data_0208bc40, a);
 }
 
 BOOL func_0204a8d8(u8 *a) {
@@ -1190,38 +1190,38 @@ void func_0204a7bc(void) {
     }
     func_0204c09c(3);
     switch (data_0208b7cc) {
-        case 3:
-            if (func_0204b1a8() != 0) {
-                return;
-            }
-            func_0204a8b0();
-            break;
-        case 1:
-        case 5:
-            if (func_0204b16c() != 0) {
-                return;
-            }
-            func_0204a8b0();
-            break;
-        case 2:
-            if (func_0204baf0() != 0) {
-                return;
-            }
-            func_0204a8b0();
-            break;
-        case 0:
-        case 4:
-            if (func_0204bab4() != 0) {
-                return;
-            }
-            func_0204a8b0();
-            break;
+    case 3:
+        if (func_0204b1a8() != 0) {
+            return;
+        }
+        func_0204a8b0();
+        break;
+    case 1:
+    case 5:
+        if (func_0204b16c() != 0) {
+            return;
+        }
+        func_0204a8b0();
+        break;
+    case 2:
+        if (func_0204baf0() != 0) {
+            return;
+        }
+        func_0204a8b0();
+        break;
+    case 0:
+    case 4:
+        if (func_0204bab4() != 0) {
+            return;
+        }
+        func_0204a8b0();
+        break;
     }
 }
 
 BOOL func_0204a77c(void) {
     func_0204c09c(3);
-    if (WM_End((WirelessMessageCallback) func_0204b010) == 2) {
+    if (WM_End((WirelessMessageCallback)func_0204b010) == 2) {
         return 1;
     }
     func_0204c09c(9);
@@ -1236,7 +1236,7 @@ void func_0204a640(s32 a, s32 b) {
     Unk0204a1ccB x;
     Unk0204a1ccC o;
 
-    OS_GetOwnerInfo((OwnerInfo *) &o);
+    OS_GetOwnerInfo((OwnerInfo *)&o);
     x.mUnk_00 = (x.mUnk_00 & ~0xf) | (o.mUnk_01 & 0xf);
     x.mUnk_01 = o.mUnk_18;
     MI_CpuCopy8(o.mUnk_04, x.mUnk_02, o.mUnk_18 * 2);
@@ -1473,91 +1473,91 @@ void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
     u8 *p;
 
     switch (b) {
-        case 2:
-            if (func_02049d94() != 2) {
-                return;
-            }
-            intr = OS_DisableInterrupts();
-            data_0208b838.mUnk_02 |= 1 << a;
-            OS_RestoreInterrupts(intr);
-            data_0208b920[a - 1].mUnk_16[0] = c->mUnk_0a[0];
-            data_0208b920[a - 1].mUnk_16[1] = c->mUnk_0a[1];
-            data_0208b920[a - 1].mUnk_16[2] = c->mUnk_0a[2];
-            data_0208b920[a - 1].mUnk_16[3] = c->mUnk_0a[3];
-            data_0208b920[a - 1].mUnk_16[4] = c->mUnk_0a[4];
-            data_0208b920[a - 1].mUnk_16[5] = c->mUnk_0a[5];
-            data_0208b920[a - 1].mUnk_1c = a;
-            break;
-        case 3:
-            if (func_02049cb8(a) == 6) {
-                return;
-            }
-            m = ~(1 << a);
-            intr = OS_DisableInterrupts();
-            data_0208b838.mUnk_02 &= m;
-            data_0208b838.mUnk_04 &= m;
-            data_0208b838.mUnk_06 &= m;
-            data_0208b838.mUnk_08 &= m;
-            data_0208b838.mUnk_0a &= m;
-            data_0208b838.mUnk_0c &= m;
-            OS_RestoreInterrupts(intr);
-            func_0204a090();
-            break;
-        case 10:
-            if (func_02049d94() != 2) {
-                func_0204a3a8(a);
-                return;
-            }
-            data_0208b838.mUnk_04 |= 1 << a;
-            func_0204a46c(a);
-            p = MB_CommGetChildUser(a);
-            if (p != 0) {
-                MI_CpuCopy8(p, &data_0208b920[a - 1], 22);
-            }
-            break;
-        case 14:
-            data_0208b838.mUnk_04 &= ~(1 << a);
-            data_0208b838.mUnk_06 |= 1 << a;
-            func_0204a2e4(a);
-            break;
-        case 7:
-            data_0208b838.mUnk_08 &= ~(1 << a);
-            data_0208b838.mUnk_0a |= 1 << a;
-            break;
-        case 9:
-            data_0208b838.mUnk_0a &= ~(1 << a);
-            data_0208b838.mUnk_0c |= 1 << a;
-            func_0204a090();
-            break;
-        case 12:
-            if (func_02049d94() == 4) {
-                func_02049da4(5);
-            } else {
-                func_02049da4(0);
-            }
-            data_0208b824 = 1;
-            break;
-        case 13:
-            switch (c->mUnk_00) {
-                case 1:
-                case 2:
-                case 9:
-                    func_02049da4(7);
-                    break;
-                case 8:
-                    break;
-            }
-            break;
+    case 2:
+        if (func_02049d94() != 2) {
+            return;
+        }
+        intr = OS_DisableInterrupts();
+        data_0208b838.mUnk_02 |= 1 << a;
+        OS_RestoreInterrupts(intr);
+        data_0208b920[a - 1].mUnk_16[0] = c->mUnk_0a[0];
+        data_0208b920[a - 1].mUnk_16[1] = c->mUnk_0a[1];
+        data_0208b920[a - 1].mUnk_16[2] = c->mUnk_0a[2];
+        data_0208b920[a - 1].mUnk_16[3] = c->mUnk_0a[3];
+        data_0208b920[a - 1].mUnk_16[4] = c->mUnk_0a[4];
+        data_0208b920[a - 1].mUnk_16[5] = c->mUnk_0a[5];
+        data_0208b920[a - 1].mUnk_1c = a;
+        break;
+    case 3:
+        if (func_02049cb8(a) == 6) {
+            return;
+        }
+        m = ~(1 << a);
+        intr = OS_DisableInterrupts();
+        data_0208b838.mUnk_02 &= m;
+        data_0208b838.mUnk_04 &= m;
+        data_0208b838.mUnk_06 &= m;
+        data_0208b838.mUnk_08 &= m;
+        data_0208b838.mUnk_0a &= m;
+        data_0208b838.mUnk_0c &= m;
+        OS_RestoreInterrupts(intr);
+        func_0204a090();
+        break;
+    case 10:
+        if (func_02049d94() != 2) {
+            func_0204a3a8(a);
+            return;
+        }
+        data_0208b838.mUnk_04 |= 1 << a;
+        func_0204a46c(a);
+        p = MB_CommGetChildUser(a);
+        if (p != 0) {
+            MI_CpuCopy8(p, &data_0208b920[a - 1], 22);
+        }
+        break;
+    case 14:
+        data_0208b838.mUnk_04 &= ~(1 << a);
+        data_0208b838.mUnk_06 |= 1 << a;
+        func_0204a2e4(a);
+        break;
+    case 7:
+        data_0208b838.mUnk_08 &= ~(1 << a);
+        data_0208b838.mUnk_0a |= 1 << a;
+        break;
+    case 9:
+        data_0208b838.mUnk_0a &= ~(1 << a);
+        data_0208b838.mUnk_0c |= 1 << a;
+        func_0204a090();
+        break;
+    case 12:
+        if (func_02049d94() == 4) {
+            func_02049da4(5);
+        } else {
+            func_02049da4(0);
+        }
+        data_0208b824 = 1;
+        break;
+    case 13:
+        switch (c->mUnk_00) {
         case 1:
-        case 4:
-        case 5:
-        case 6:
+        case 2:
+        case 9:
+            func_02049da4(7);
+            break;
         case 8:
-        case 11:
             break;
-        default:
-            func_020045ec();
-            break;
+        }
+        break;
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 11:
+        break;
+    default:
+        func_020045ec();
+        break;
     }
 }
 
@@ -1668,7 +1668,7 @@ u8 *func_02049b20(u32 a) {
 }
 
 s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d) {
-    MI_CpuCopy8((const void *) c, b, d);
+    MI_CpuCopy8((const void *)c, b, d);
     return 0;
 }
 
@@ -1687,19 +1687,19 @@ s32 func_02049af8(FSArchive *a, const void *b, u32 c, u32 d) {
 
 s32 func_02049a74(FSFile *a, u32 b) {
     switch (b) {
-        case 0:
-            if (data_0208b7c4 == 0 || data_0208b7c4->mUnk_0c != 2) {
-                return 5;
-            }
-            if (a->mArg.w.mUnk_08 == 0) {
-                return 0;
-            }
-            func_02048ed4((Unk02048ed4 *) a);
-            return 6;
-        case 1:
-            return 4;
-        default:
-            return 8;
+    case 0:
+        if (data_0208b7c4 == 0 || data_0208b7c4->mUnk_0c != 2) {
+            return 5;
+        }
+        if (a->mArg.w.mUnk_08 == 0) {
+            return 0;
+        }
+        func_02048ed4((Unk02048ed4 *)a);
+        return 6;
+    case 1:
+        return 4;
+    default:
+        return 8;
     }
 }
 
@@ -1832,9 +1832,9 @@ u32 ReloadRomArchiveFromBlock(u32 *a) {
     FS_SetArchiveProc(h, func_02049a74, -1);
     r = *a++;
     for (i = 0; i < 4; i++) {
-        v[i].mUnk_00 = (u32) (a + 1);
+        v[i].mUnk_00 = (u32)(a + 1);
         v[i].mUnk_04 = *a;
-        a = (u32 *) (v[i].mUnk_00 + ((v[i].mUnk_04 + 31) & ~31));
+        a = (u32 *)(v[i].mUnk_00 + ((v[i].mUnk_04 + 31) & ~31));
     }
     FS_LoadArchive(h, 0, v[0].mUnk_00, v[0].mUnk_04, v[1].mUnk_00, v[1].mUnk_04, FSi_ReadMemoryCore, func_02049af8);
     FS_AttachOverlayTable(0, v[2].mUnk_00, v[2].mUnk_04);
@@ -1955,13 +1955,13 @@ void func_020492a0(void) {
         return;
     }
     switch (f->mUnk_00.f.mUnk_0a) {
-        case 0:
-            f->mUnk_00.f.mUnk_0a = 1;
-            break;
-        case 2:
-            f->mUnk_00.f.mUnk_0a = 3;
-            h->mUnk_355c = h->mUnk_355c & ~a;
-            break;
+    case 0:
+        f->mUnk_00.f.mUnk_0a = 1;
+        break;
+    case 2:
+        f->mUnk_00.f.mUnk_0a = 3;
+        h->mUnk_355c = h->mUnk_355c & ~a;
+        break;
     }
     if (func_020494f8(f->mUnk_00.f.mUnk_0a, a, f->mUnk_04, 1) == 0) {
         return;
@@ -2107,7 +2107,7 @@ void func_02048f3c(Unk02048890 *h, Unk02048890N *n) {
 void func_02048ed4(Unk02048ed4 *a) {
     Unk02048890 *h = &data_0208b7c4->mUnk_440;
 
-    func_020487c0((Unk02048120 *) h, a->mUnk_38);
+    func_020487c0((Unk02048120 *)h, a->mUnk_38);
     data_0208b7c4->mUnk_1c = a;
     if (func_020494f8(0, 1, h->mUnk_0b04 + a->mUnk_2c, a->mUnk_38) == 0) {
         func_020045ec();
@@ -2167,37 +2167,37 @@ void func_02048c50(Unk02048c50 *a) {
         return;
     }
     switch (a->mUnk_04) {
-        case 7:
-            if (g->mUnk_00 == 0) {
-                return;
-            }
-            if (g->mUnk_08 != 0) {
-                return;
-            }
-            func_02048dfc();
-            break;
-        case 9:
-            if (g->mUnk_00 == 0) {
-                return;
-            }
-            bit = 1 << a->mUnk_12;
-            h->mUnk_3558 = h->mUnk_3558 & ~bit;
-            func_020742d4(bit);
-            break;
-        case 21:
-            x = a->mUnk_0c;
-            y = a->mUnk_10;
-            if (g->mUnk_00 != 0) {
-                u16 k = a->mUnk_12;
-                h->mUnk_3558 = h->mUnk_3558 | (1 << k);
-                WBT_MpParentRecvHook((u8 *) x, y, k);
-            } else {
-                WBT_MpChildRecvHook((u8 *) x, y);
-            }
-            break;
-        case 25:
-        case 26:
-            break;
+    case 7:
+        if (g->mUnk_00 == 0) {
+            return;
+        }
+        if (g->mUnk_08 != 0) {
+            return;
+        }
+        func_02048dfc();
+        break;
+    case 9:
+        if (g->mUnk_00 == 0) {
+            return;
+        }
+        bit = 1 << a->mUnk_12;
+        h->mUnk_3558 = h->mUnk_3558 & ~bit;
+        func_020742d4(bit);
+        break;
+    case 21:
+        x = a->mUnk_0c;
+        y = a->mUnk_10;
+        if (g->mUnk_00 != 0) {
+            u16 k = a->mUnk_12;
+            h->mUnk_3558 = h->mUnk_3558 | (1 << k);
+            WBT_MpParentRecvHook((u8 *) x, y, k);
+        } else {
+            WBT_MpChildRecvHook((u8*) x, y);
+        }
+        break;
+    case 25:
+    case 26:
+        break;
     }
 }
 
@@ -2231,127 +2231,127 @@ void func_02048890(Unk02048890M *p) {
         return;
     }
     switch (p->mUnk_04) {
-        case 2:
-        case 8:
-            break;
-        case 10:
-            argsA = &p->mUnk_14;
+    case 2:
+    case 8:
+        break;
+    case 10:
+        argsA = &p->mUnk_14;
+        state = &data_0208b7c4->mUnk_440;
+        entryOffset = index * sizeof(Unk02048890E);
+        slot = &state->mUnk_0000[index];
+        slot->mUnk_00 = argsA->mUnk_00;
+        slot->mUnk_04 = argsA->mUnk_04;
+        slot->mUnk_08 = argsA->mUnk_08.b[0];
+        *(Unk02048890B2 *) &slot->mUnk_09 = *(Unk02048890B2 *) &argsA->mUnk_08.b[1];
+        slot->mUnk_0b = argsA->mUnk_08.b[3];
+        switch (argsA->mUnk_00.f.mUnk_0a) {
+        case 0:
+            bitsC = argsA->mUnk_00.f.mUnk_0c;
+            word = argsA->mUnk_04;
+            joined = (argsA->mUnk_00.f.mUnk_0b << 8) | argsA->mUnk_08.b[0];
             state = &data_0208b7c4->mUnk_440;
-            entryOffset = index * sizeof(Unk02048890E);
-            slot = &state->mUnk_0000[index];
-            slot->mUnk_00 = argsA->mUnk_00;
-            slot->mUnk_04 = argsA->mUnk_04;
-            slot->mUnk_08 = argsA->mUnk_08.b[0];
-            *(Unk02048890B2 *) &slot->mUnk_09 = *(Unk02048890B2 *) &argsA->mUnk_08.b[1];
-            slot->mUnk_0b = argsA->mUnk_08.b[3];
-            switch (argsA->mUnk_00.f.mUnk_0a) {
-                case 0:
-                    bitsC = argsA->mUnk_00.f.mUnk_0c;
-                    word = argsA->mUnk_04;
-                    joined = (argsA->mUnk_00.f.mUnk_0b << 8) | argsA->mUnk_08.b[0];
-                    state = &data_0208b7c4->mUnk_440;
-                    if (state->mUnk_3560 != 0 || joined != data_0208b7c4->mUnk_28) {
-                        state->mUnk_3560 = 1;
-                        state->mUnk_3568 = state->mUnk_3568 | (1 << index);
-                        state->mUnk_355c = state->mUnk_355c | (1 << index);
-                        return;
-                    }
-                    node = func_0204916c(state, word, bitsC);
-                    if (node != 0) {
-                        state->mUnk_354c = state->mUnk_354c | (1 << index);
-                        ((Unk02048890E *) ((u8 *) state->mUnk_0000 + entryOffset))->mUnk_04 = node->mUnk_8c;
-                        node->mUnk_84 = node->mUnk_84 + 1;
-                        mask = 1 << index;
-                    } else {
-                        node = func_020490f4(state, word, bitsC);
-                        node->mUnk_88 = node->mUnk_88 | (1 << index);
-                        mask = 1 << index;
-                    }
-                    state->mUnk_355c = state->mUnk_355c | mask;
-                    break;
-                case 2:
-                    stateB = &data_0208b7c4->mUnk_440;
-                    irqState = OS_DisableInterrupts();
-                    stateB->mUnk_354c = stateB->mUnk_354c | (1 << index);
-                    entryFound = func_020490bc(stateB, argsA->mUnk_04);
-                    if (entryFound != 0) {
-                        entryFound->mUnk_84 = entryFound->mUnk_84 - 1;
-                        if (entryFound->mUnk_84 <= 0) {
-                            entryFound->mUnk_88 = 0;
-                            WBT_UnregisterBlock(argsA->mUnk_04);
-                            func_02048f84(stateB, entryFound);
-                            func_02047e94();
-                        }
-                    }
-                    OS_RestoreInterrupts(irqState);
-                    break;
-            }
-            break;
-        case 13:
-            argsB = &p->mUnk_14;
-            {
-                u32 w = argsB->mUnk_00.w;
-                state = &data_0208b7c4->mUnk_440;
-                argsB->mUnk_08.w = 0;
-                target = func_020490bc(state, w);
-            }
-            if (target == 0) {
+            if (state->mUnk_3560 != 0 || joined != data_0208b7c4->mUnk_28) {
+                state->mUnk_3560 = 1;
+                state->mUnk_3568 = state->mUnk_3568 | (1 << index);
+                state->mUnk_355c = state->mUnk_355c | (1 << index);
                 return;
             }
-            length = argsB->mUnk_0c;
-            oldBlock = target->mUnk_98;
-            newBlock = argsB->mUnk_04;
-            if (target->mUnk_9c != 2) {
-                if (!((target->mUnk_38.mStat & 1) ? TRUE : FALSE)) {
-                    target->mUnk_9c = 2;
+            node = func_0204916c(state, word, bitsC);
+            if (node != 0) {
+                state->mUnk_354c = state->mUnk_354c | (1 << index);
+                ((Unk02048890E *) ((u8 *) state->mUnk_0000 + entryOffset))->mUnk_04 = node->mUnk_8c;
+                node->mUnk_84 = node->mUnk_84 + 1;
+                mask = 1 << index;
+            } else {
+                node = func_020490f4(state, word, bitsC);
+                node->mUnk_88 = node->mUnk_88 | (1 << index);
+                mask = 1 << index;
+            }
+            state->mUnk_355c = state->mUnk_355c | mask;
+            break;
+        case 2:
+            stateB = &data_0208b7c4->mUnk_440;
+            irqState = OS_DisableInterrupts();
+            stateB->mUnk_354c = stateB->mUnk_354c | (1 << index);
+            entryFound = func_020490bc(stateB, argsA->mUnk_04);
+            if (entryFound != 0) {
+                entryFound->mUnk_84 = entryFound->mUnk_84 - 1;
+                if (entryFound->mUnk_84 <= 0) {
+                    entryFound->mUnk_88 = 0;
+                    WBT_UnregisterBlock(argsA->mUnk_04);
+                    func_02048f84(stateB, entryFound);
+                    func_02047e94();
                 }
             }
-            position = length * oldBlock;
-            target->mUnk_98 = newBlock;
-            for (i = 0; i < 2; i++) {
-                if (i == target->mUnk_9c) {
-                    continue;
-                }
-                offset = position - target->mUnk_a4[i];
-                if (offset < 0) {
-                    continue;
-                }
-                if (offset + length > 0x400) {
-                    continue;
-                }
-                argsB->mUnk_04 = oldBlock;
-                argsB->mUnk_08.p = &target->mUnk_c0[i][offset];
+            OS_RestoreInterrupts(irqState);
+            break;
+        }
+        break;
+    case 13:
+        argsB = &p->mUnk_14;
+        {
+            u32 w = argsB->mUnk_00.w;
+            state = &data_0208b7c4->mUnk_440;
+            argsB->mUnk_08.w = 0;
+            target = func_020490bc(state, w);
+        }
+        if (target == 0) {
+            return;
+        }
+        length = argsB->mUnk_0c;
+        oldBlock = target->mUnk_98;
+        newBlock = argsB->mUnk_04;
+        if (target->mUnk_9c != 2) {
+            if (!((target->mUnk_38.mStat & 1) ? TRUE : FALSE)) {
+                target->mUnk_9c = 2;
+            }
+        }
+        position = length * oldBlock;
+        target->mUnk_98 = newBlock;
+        for (i = 0; i < 2; i++) {
+            if (i == target->mUnk_9c) {
+                continue;
+            }
+            offset = position - target->mUnk_a4[i];
+            if (offset < 0) {
+                continue;
+            }
+            if (offset + length > 0x400) {
+                continue;
+            }
+            argsB->mUnk_04 = oldBlock;
+            argsB->mUnk_08.p = &target->mUnk_c0[i][offset];
+            break;
+        }
+        if (target->mUnk_9c != 2) {
+            return;
+        }
+        newPosition = length * newBlock;
+        j = 0;
+        do {
+            offset = newPosition - target->mUnk_a4[j];
+            if (offset >= 0 && offset + length <= 0x400) {
                 break;
             }
-            if (target->mUnk_9c != 2) {
-                return;
+            j++;
+        } while (j < 2);
+        if (j < 2) {
+            return;
+        }
+        j = target->mUnk_a0;
+        do {
+            j++;
+            if (j >= 2) {
+                j = 0;
             }
-            newPosition = length * newBlock;
-            j = 0;
-            do {
-                offset = newPosition - target->mUnk_a4[j];
-                if (offset >= 0 && offset + length <= 0x400) {
-                    break;
-                }
-                j++;
-            } while (j < 2);
-            if (j < 2) {
-                return;
-            }
-            j = target->mUnk_a0;
-            do {
-                j++;
-                if (j >= 2) {
-                    j = 0;
-                }
-            } while (j == i);
-            target->mUnk_a0 = j;
-            target->mUnk_9c = j;
-            newPosition &= -512;
-            target->mUnk_a4[j] = newPosition;
-            FS_SeekFile(&target->mUnk_38, newPosition, 0);
-            FS_ReadFileAsync(&target->mUnk_38, target->mUnk_c0[j], 0x400);
-            break;
+        } while (j == i);
+        target->mUnk_a0 = j;
+        target->mUnk_9c = j;
+        newPosition &= -512;
+        target->mUnk_a4[j] = newPosition;
+        FS_SeekFile(&target->mUnk_38, newPosition, 0);
+        FS_ReadFileAsync(&target->mUnk_38, target->mUnk_c0[j], 0x400);
+        break;
     }
 }
 
@@ -2395,76 +2395,76 @@ void func_020484b0(Unk020484b0 *a) {
     c = data_0208b7c4;
     d = &c->mUnk_440_a;
     switch (a->mUnk_00) {
-        case 2:
-            if (a->mUnk_08 != 0) {
-                return;
-            }
-            c->mUnk_28 = a->mUnk_14.mUnk_0b.mUnk_16 + 14;
-            data_0208b7c4->mUnk_2c = a->mUnk_14.mUnk_0b.mUnk_18 + 14;
-            if (data_0208b7c4->mUnk_20 == 0) {
-                func_02074450(1, 0, d, (u32) func_020484b0);
-                return;
-            }
-            if (data_0208b7c4->mUnk_1c == 0) {
-                return;
-            }
-            func_020487c0(d, -1);
-            func_02048ed4(data_0208b7c4->mUnk_1c);
+    case 2:
+        if (a->mUnk_08 != 0) {
             return;
-        case 6:
-            c->mUnk_24 = d->mUnk_000[b]->mUnk_04;
-            h = data_0208b7c4->mUnk_24;
-            e = OS_DisableInterrupts();
-            f = data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, h, 0);
-            OS_RestoreInterrupts(e);
-            data_0208b7c4->mUnk_20 = f;
-            func_020487c0(d, data_0208b7c4->mUnk_24);
-            d->mUnk_040[b] = data_0208b7c4->mUnk_20;
-            func_020743f8(1, 0x20000, d->mUnk_040, data_0208b7c4->mUnk_24, d->mUnk_080, (u32) func_020484b0);
+        }
+        c->mUnk_28 = a->mUnk_14.mUnk_0b.mUnk_16 + 14;
+        data_0208b7c4->mUnk_2c = a->mUnk_14.mUnk_0b.mUnk_18 + 14;
+        if (data_0208b7c4->mUnk_20 == 0) {
+            func_02074450(1, 0, d, (u32) func_020484b0);
             return;
-        case 4:
-            if (a->mUnk_08 != 0) {
+        }
+        if (data_0208b7c4->mUnk_1c == 0) {
+            return;
+        }
+        func_020487c0(d, -1);
+        func_02048ed4(data_0208b7c4->mUnk_1c);
+        return;
+    case 6:
+        c->mUnk_24 = d->mUnk_000[b]->mUnk_04;
+        h = data_0208b7c4->mUnk_24;
+        e = OS_DisableInterrupts();
+        f = data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, h, 0);
+        OS_RestoreInterrupts(e);
+        data_0208b7c4->mUnk_20 = f;
+        func_020487c0(d, data_0208b7c4->mUnk_24);
+        d->mUnk_040[b] = data_0208b7c4->mUnk_20;
+        func_020743f8(1, 0x20000, d->mUnk_040, data_0208b7c4->mUnk_24, d->mUnk_080, (u32) func_020484b0);
+        return;
+    case 4:
+        if (a->mUnk_08 != 0) {
+            return;
+        }
+        if (c->mUnk_0c != 2) {
+            DC_FlushRange(c->mUnk_20, c->mUnk_24);
+            d->mUnk_b04 = ReloadRomArchiveFromBlock((u32 *)data_0208b7c4->mUnk_20);
+            data_0208b7c4->mUnk_0c = 2;
+            if (data_0208b7c4->mUnk_10 == 0) {
                 return;
             }
-            if (c->mUnk_0c != 2) {
-                DC_FlushRange(c->mUnk_20, c->mUnk_24);
-                d->mUnk_b04 = ReloadRomArchiveFromBlock((u32 *) data_0208b7c4->mUnk_20);
-                data_0208b7c4->mUnk_0c = 2;
-                if (data_0208b7c4->mUnk_10 == 0) {
-                    return;
-                }
-                data_0208b7c4->mUnk_10(0);
+            data_0208b7c4->mUnk_10(0);
+            return;
+        }
+        if (func_020494f8(2, 1, d->mUnk_b0c, 1) == 0) {
+            func_020045ec();
+        }
+        return;
+    case 12:
+        if (a->mUnk_04 != 10) {
+            return;
+        }
+        i = &a->mUnk_14.mUnk_0a;
+        switch (i->mUnk_00) {
+        case 1:
+            if (i->mUnk_0c == 0) {
+                func_02074498(1, (u32) func_020484b0);
                 return;
             }
-            if (func_020494f8(2, 1, d->mUnk_b0c, 1) == 0) {
-                func_020045ec();
-            }
+            d->mUnk_b0c = i->mUnk_04;
+            d->mUnk_040[b] = data_0208b7c4->mUnk_1c->mUnk_30;
+            func_020743f8(1, d->mUnk_b0c, d->mUnk_040, data_0208b7c4->mUnk_1c->mUnk_38, d->mUnk_080,
+                          (u32) func_020484b0);
             return;
-        case 12:
-            if (a->mUnk_04 != 10) {
-                return;
-            }
-            i = &a->mUnk_14.mUnk_0a;
-            switch (i->mUnk_00) {
-                case 1:
-                    if (i->mUnk_0c == 0) {
-                        func_02074498(1, (u32) func_020484b0);
-                        return;
-                    }
-                    d->mUnk_b0c = i->mUnk_04;
-                    d->mUnk_040[b] = data_0208b7c4->mUnk_1c->mUnk_30;
-                    func_020743f8(1, d->mUnk_b0c, d->mUnk_040, data_0208b7c4->mUnk_1c->mUnk_38, d->mUnk_080,
-                                  (u32) func_020484b0);
-                    return;
-                case 3:
-                    g = c->mUnk_1c;
-                    j = g->mUnk_08;
-                    c->mUnk_1c = 0;
-                    g->mUnk_2c = g->mUnk_2c + g->mUnk_38;
-                    FS_NotifyArchiveAsyncEnd(j, 0);
-                    return;
-            }
+        case 3:
+            g = c->mUnk_1c;
+            j = g->mUnk_08;
+            c->mUnk_1c = 0;
+            g->mUnk_2c = g->mUnk_2c + g->mUnk_38;
+            FS_NotifyArchiveAsyncEnd(j, 0);
             return;
+        }
+        return;
     }
 }
 
@@ -2737,7 +2737,7 @@ void func_02047cf0(void) {
 }
 
 void func_02047cac(void) {
-    u8 *p = (u8 *) &data_0208c3c0;
+    u8 *p = (u8 *)&data_0208c3c0;
 
     if (OS_IsThreadTerminated((OSThread *) (p + 0x400)) == 0) {
         p += 0x400;
@@ -2893,7 +2893,7 @@ u32 func_02047708(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(0);
     }
-    if (func_02070e48((void (*)(void *)) func_02047750, 1) != 2) {
+    if (func_02070e48((void (*)(void *))func_02047750, 1) != 2) {
         return 0;
     } else {
         return 1;
@@ -2910,7 +2910,7 @@ u32 func_020476a4(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(func_02047ed4());
     }
-    if (func_02070e48((void (*)(void *)) func_020476ec, 0) != 2) {
+    if (func_02070e48((void (*)(void *))func_020476ec, 0) != 2) {
         return 0;
     } else {
         return 1;
@@ -2951,13 +2951,13 @@ u32 func_020473bc(u32 a, u8 b, u32 c, u16 d) {
     }
     if (data_0208b800 != 0) {
         t = OS_GetTick();
-        while (func_02070e48((void (*)(void *)) func_020476ec, 0) != 2) {
+        while (func_02070e48((void (*)(void *))func_020476ec, 0) != 2) {
             if (func_020473bc_inline(t)) {
                 func_02046ca4();
                 return 0;
             }
         }
-        func_02048204(1, (void (*)(s32 a)) func_02047c00, func_02047c0c, NULL, 0xfc, 0, 1);
+        func_02048204(1, (void (*)(s32 a))func_02047c00, func_02047c0c, NULL, 0xfc, 0, 1);
         func_02047ea8(0);
         t = OS_GetTick();
         while (func_02047694() == 0) {
@@ -3067,8 +3067,7 @@ u32 func_02046fdc(u32 a) {
             }
             data_0208b820 = 1;
             if (data_0208b800 != 0) {
-                func_02048120(1, (void (*)(s32 a)) func_02047c00, (void *(*) (void *, s32, void *) ) func_02047c0c,
-                              NULL);
+                func_02048120(1, (void (*)(s32 a))func_02047c00, (void * (*)(void *, s32, void *))func_02047c0c, NULL);
                 func_020480a4();
             }
             return 1;
@@ -3240,44 +3239,44 @@ u32 func_02046adc(u32 a, u32 b) {
 u32 func_020468c4(u32 a) {
     data_0208b820 = 0;
     switch (func_02049d94()) {
-        case 1:
-            func_0204a5e8((const u8 **) data_0208b81c, data_020851f8);
-            break;
-        case 2:
-            data_0208b820 = 1;
-            if (a == 6) {
-                func_0204a0d0();
-                data_0208b800 = 0;
-            }
-            if (func_02049d80(2) != 0 || func_02049d80(3) != 0 || func_02049d80(4) != 0) {
-                if (a == 3) {
-                    func_0204a230();
-                }
-            }
-            break;
-        case 3:
-            data_0208b820 = 1;
-            if (AreMultiBootChildrenBootable() != 0) {
-                func_0204a0ec();
-            } else if (func_02049d80(2) == 0 && func_02049d80(3) == 0 && func_02049d80(4) == 0) {
-                func_0204a0d0();
-                data_0208b800 = 0;
-            }
-            break;
-        case 4:
-            data_0208b820 = 1;
-            if (func_02049d80(5) == 0 && func_02049d80(4) == 0) {
-                func_0204a0d0();
-                data_0208b800 = 0;
-            }
-            break;
-        case 5:
-            data_0208b820 = 1;
-            break;
-        case 7:
+    case 1:
+        func_0204a5e8((const u8 **) data_0208b81c, data_020851f8);
+        break;
+    case 2:
+        data_0208b820 = 1;
+        if (a == 6) {
             func_0204a0d0();
             data_0208b800 = 0;
-            break;
+        }
+        if (func_02049d80(2) != 0 || func_02049d80(3) != 0 || func_02049d80(4) != 0) {
+            if (a == 3) {
+                func_0204a230();
+            }
+        }
+        break;
+    case 3:
+        data_0208b820 = 1;
+        if (AreMultiBootChildrenBootable() != 0) {
+            func_0204a0ec();
+        } else if (func_02049d80(2) == 0 && func_02049d80(3) == 0 && func_02049d80(4) == 0) {
+            func_0204a0d0();
+            data_0208b800 = 0;
+        }
+        break;
+    case 4:
+        data_0208b820 = 1;
+        if (func_02049d80(5) == 0 && func_02049d80(4) == 0) {
+            func_0204a0d0();
+            data_0208b800 = 0;
+        }
+        break;
+    case 5:
+        data_0208b820 = 1;
+        break;
+    case 7:
+        func_0204a0d0();
+        data_0208b800 = 0;
+        break;
     }
     if (data_0208b824 != 0) {
         if (data_0208b82c != 0) {

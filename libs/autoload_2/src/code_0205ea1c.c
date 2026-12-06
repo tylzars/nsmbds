@@ -341,7 +341,7 @@ void NNS_SndArcInitOnMemory(NNSSndArc *arc, u8 *data) {
     u32 i;
     NNSSndArcFileInfo *e;
 
-    MIi_CpuCopy32((const u32 *) data, (u32 *) arc, 48);
+    MIi_CpuCopy32((const u32 *)data, (u32 *)arc, 48);
     arc->mInfo = arc->mHeader.mInfoOffset == 0 ? 0 : (NNSSndArcInfo *) (data + arc->mHeader.mInfoOffset);
     arc->mFat = arc->mHeader.mFatOffset == 0 ? 0 : (NNSSndArcFat *) (data + arc->mHeader.mFatOffset);
     arc->mSymbol =

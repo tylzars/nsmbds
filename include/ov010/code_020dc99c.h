@@ -152,11 +152,6 @@ public:
     /* 473 */ s8 mCurrentFuncStep;
 };
 
-extern Unk02125f48Fn data_ov010_02125f00;
-extern Unk02125f48Fn data_ov010_02125f08;
-extern Unk02125f48Fn data_ov010_02125f10;
-extern Unk02125f48Fn data_ov010_02125f18;
-extern Unk02125f48FnB data_ov010_02125f20;
 
 void func_ov010_020dcb2c(VerticalMover *mover, Unk020dcb2c *other);
 void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other);

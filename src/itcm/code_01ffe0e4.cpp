@@ -101,7 +101,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
             if ((j & 0x100) && (d & 0x8000000)) {
                 return 0;
             }
-        } else if ((j & 0x1000000) && (d & 0x1800) && !(u8) (mUnk_a8 & 2)) {
+        } else if ((j & 0x1000000) && (d & 0x1800) && !(u8)(mUnk_a8 & 2)) {
             u8 v = 0;
             if (mUnk_1c->x < 0) {
                 v = 1;
@@ -186,8 +186,8 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
         } else {
             mUnk_b0 |= 8;
         }
-        if (mUnk_b1 < (s8) (u8) j) {
-            mUnk_b1 = (u8) j;
+        if (mUnk_b1 < (s8)(u8)j) {
+            mUnk_b1 = (u8)j;
         }
     } else if (j & 0x08990000) {
         mUnk_b0 |= 0x80;

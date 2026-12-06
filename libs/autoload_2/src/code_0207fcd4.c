@@ -42,35 +42,35 @@ BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c) {
         p = b;
     }
     switch (*(u8 *) a) {
-        case '!':
-        case '*':
-            e = a[0];
-            d = p[0];
-            p++;
-            a++;
-            if (e != d) {
-                return FALSE;
-            }
-            for (;;) {
-                if (*a == *p++) {
-                    if (*a++ == '!') {
-                        for (n = 0; *a != '!';) {
-                            n = n * 10 + *a++ - '0';
-                        }
-                        *c = n;
-                        return TRUE;
+    case '!':
+    case '*':
+        e = a[0];
+        d = p[0];
+        p++;
+        a++;
+        if (e != d) {
+            return FALSE;
+        }
+        for (;;) {
+            if (*a == *p++) {
+                if (*a++ == '!') {
+                    for (n = 0; *a != '!';) {
+                        n = n * 10 + *a++ - '0';
                     }
-                } else {
-                    while (*a++ != '!') {
-                    }
-                    while (*a++ != '!') {
-                    }
-                    if (*a == 0) {
-                        return FALSE;
-                    }
-                    p = b + 1;
+                    *c = n;
+                    return TRUE;
                 }
+            } else {
+                while (*a++ != '!') {
+                }
+                while (*a++ != '!') {
+                }
+                if (*a == 0) {
+                    return FALSE;
+                }
+                p = b + 1;
             }
+        }
     }
     while ((*a == 'P' || *a == 'R') && *a == *p) {
         a++;

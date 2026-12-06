@@ -36,7 +36,7 @@ void OS_UnlockMutex(OSMutex *mutex) {
         if (mutex->mLockCount == 0) {
             OSi_DequeueItem(c, mutex);
             mutex->mHolder = 0;
-            OS_WakeupThread((OSThreadQueue *) mutex);
+            OS_WakeupThread((OSThreadQueue *)mutex);
         }
     }
     OS_RestoreInterrupts(b);
@@ -49,7 +49,7 @@ void OSi_UnlockAllMutex(OSThread *thread) {
         b = OSi_RemoveMutexLinkFromQueue(&thread->mMutexQueue);
         b->mLockCount = 0;
         b->mHolder = 0;
-        OS_WakeupThread((OSThreadQueue *) b);
+        OS_WakeupThread((OSThreadQueue *)b);
     }
 }
 

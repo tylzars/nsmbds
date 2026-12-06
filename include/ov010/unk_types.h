@@ -16,11 +16,6 @@
 
 class Unk02044cc8;
 
-typedef struct Unk02125ef8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk02125ef8;
-extern Unk02125ef8 data_ov010_02125ef8;
 
 extern UnkStruct_020391f8 gSpinRotation;
 extern UnkStruct_020391f8 gQuarterRotation;

@@ -6,8 +6,8 @@ void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
     u32 i = frame >> 12;
     u8 *p = jntAnm + desc->mUnk_04;
     u32 fl = desc->mUnk_00;
-    Unk0205aa80W *q = (Unk0205aa80W *) p;
-    Unk0205aa80H *h = (Unk0205aa80H *) p;
+    Unk0205aa80W *q = (Unk0205aa80W *)p;
+    Unk0205aa80H *h = (Unk0205aa80H *)p;
     u32 lim;
     u32 j;
     u32 k;
@@ -54,7 +54,7 @@ void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
             }
             {
                 s32 v1 = q[j].mUnk_04;
-                s64 v2 = ((s64) v1 << 1) + v1;
+                s64 v2 = ((s64)v1 << 1) + v1;
                 out[1] = (v2 + q[k].mUnk_04) >> 2;
             }
         }

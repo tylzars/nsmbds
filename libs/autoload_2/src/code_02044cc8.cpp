@@ -27,6 +27,7 @@ extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
 #include "autoload_3/data_0208b718.h"
 #include "autoload_3/data_02094264.h"
 extern void (*data_0208b728)(void *a, void *b);
+
 }
 
 u16 data_020850e8 __attribute__((aligned(4))) = 3;

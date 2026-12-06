@@ -118,7 +118,7 @@ void func_020461ac(void) {
 
 BOOL func_02046160(void) {
     if (WM_Init(data_0208d8e0, 1) == 0) {
-        if (WM_Enable((WirelessMessageCallback) func_020461ac) == 2) {
+        if (WM_Enable((WirelessMessageCallback)func_020461ac) == 2) {
             return 1;
         }
         func_02046090();
@@ -134,7 +134,7 @@ BOOL func_02046090(void) {
     u64 a;
 
     if (data_0208b7c8 != 0) {
-        if (WM_Disable((WirelessMessageCallback) func_0204614c) != 2) {
+        if (WM_Disable((WirelessMessageCallback)func_0204614c) != 2) {
             return 0;
         }
         a = OS_GetTick();

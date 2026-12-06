@@ -86,30 +86,30 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
     }
     do {
         switch (b->mUnk_00) {
-            case 0x46494e46:
-                c = (Unk02057430A *) ((u8 *) b + 8);
+        case 0x46494e46:
+            c = (Unk02057430A *) ((u8 *) b + 8);
+            c->mUnk_08 += (u32) file;
+            if (c->mUnk_0c != 0) {
+                c->mUnk_0c += (u32) file;
+            }
+            if (c->mUnk_10 != 0) {
+                c->mUnk_10 += (u32) file;
+            }
+            break;
+        case 0x43574448:
+            c = (Unk02057430A *) ((u8 *) b + 8);
+            if (c->mUnk_04 != 0) {
+                c->mUnk_04 += (u32) file;
+            }
+            break;
+        case 0x434d4150:
+            c = (Unk02057430A *) ((u8 *) b + 8);
+            if (c->mUnk_08 != 0) {
                 c->mUnk_08 += (u32) file;
-                if (c->mUnk_0c != 0) {
-                    c->mUnk_0c += (u32) file;
-                }
-                if (c->mUnk_10 != 0) {
-                    c->mUnk_10 += (u32) file;
-                }
-                break;
-            case 0x43574448:
-                c = (Unk02057430A *) ((u8 *) b + 8);
-                if (c->mUnk_04 != 0) {
-                    c->mUnk_04 += (u32) file;
-                }
-                break;
-            case 0x434d4150:
-                c = (Unk02057430A *) ((u8 *) b + 8);
-                if (c->mUnk_08 != 0) {
-                    c->mUnk_08 += (u32) file;
-                }
-                break;
-            case 0x43474c50:
-                break;
+            }
+            break;
+        case 0x43474c50:
+            break;
         }
         b = (Unk02057210A *) ((u8 *) b + b->mUnk_04);
         d++;

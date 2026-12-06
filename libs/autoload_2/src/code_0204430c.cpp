@@ -24,6 +24,7 @@ void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 void MTX_RotX43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 u32 TP_GetLatestIndexInAuto(void);
 void TP_Init(void);
+
 }
 
 s32 func_02044cb8(s32 a, s32 b) {
@@ -281,7 +282,8 @@ void func_020446b4(MtxFx43 *a, s16 b) {
     MTX_RotZ43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
 }
 
-void func_020446b0(void) {}
+void func_020446b0(void) {
+}
 
 u16 func_02044644(void) {
     s32 a;

@@ -113,7 +113,7 @@ s32 WM_Finish(void) {
         return r;
     }
     WmClearFifoRecvFlag();
-    PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b)) NULL);
+    PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b))NULL);
     wm9buf = NULL;
     wmInitialized = 0;
     return 0;

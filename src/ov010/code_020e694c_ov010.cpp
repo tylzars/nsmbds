@@ -401,7 +401,6 @@ void ModelProjectilePool::DrawModelProjectiles() {
 }
 
 void ModelProjectilePool::DrawWithKindModel(Transient *projectile) {
-// a is a ModelProjectile passed as UnkStruct_020e6334; its member at offset aa is mKindModelIndex here
     mKindModels[projectile->mPoolIndex]->func_v3((s32) projectile);
 }
 

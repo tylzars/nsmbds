@@ -99,8 +99,7 @@ again:
                 }
             }
             y = i & 0xff;
-            w = data_ov000_020c29d8[y].mUnk_00 +
-                (s32) (((s64) (e & 0xffff) * data_ov000_020c29d8[y].mUnk_04 + 0x800) >> 12);
+            w = data_ov000_020c29d8[y].mUnk_00 + (s32)(((s64)(e & 0xffff) * data_ov000_020c29d8[y].mUnk_04 + 0x800) >> 12);
             if ((f & 0xffff) >= w - 1) {
                 f1 = func_ov000_020aabfc(i, b);
                 if (f1 != 0) {

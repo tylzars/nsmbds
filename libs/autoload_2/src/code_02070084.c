@@ -13,16 +13,16 @@ u16 WM_GetLinkLevel(void) {
     }
     DC_InvalidateRange(w->mUnk_04, 2);
     switch (w->mUnk_04->mUnk_00) {
-        case 9:
-            DC_InvalidateRange(&w->mUnk_04->mUnk_182, 2);
-            if (w->mUnk_04->mUnk_182 == 0) {
-                return 0;
-            }
-        case 10:
-        case 11:
-            DC_InvalidateRange(&w->mUnk_04->mUnk_bc, 2);
-            return w->mUnk_04->mUnk_bc;
-        default:
+    case 9:
+        DC_InvalidateRange(&w->mUnk_04->mUnk_182, 2);
+        if (w->mUnk_04->mUnk_182 == 0) {
             return 0;
+        }
+    case 10:
+    case 11:
+        DC_InvalidateRange(&w->mUnk_04->mUnk_bc, 2);
+        return w->mUnk_04->mUnk_bc;
+    default:
+        return 0;
     }
 }

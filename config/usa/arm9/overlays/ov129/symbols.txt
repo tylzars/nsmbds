@@ -3753,7 +3753,7 @@ gMultiCurtainMoveStepAdvanceFuncs kind:bss addr:0x02121f4c
 gMultiFindCurtainStateAdvanceFuncs kind:bss addr:0x02121f5c
 gMultiFindWindowStateAdvanceFuncs kind:bss addr:0x02121f74
 gMultiFindStateAdvanceFuncs kind:bss addr:0x02121f8c
-gMultiFindPieceStateAdvanceFuncs kind:bss addr:0x02121fac
+gMultiFindPieceStateAdvanceFuncs kind:bss(size=0x50) addr:0x02121fac
 gMultiPairResultStepAdvanceFuncs kind:bss addr:0x02121ffc
 gMultiPairStateAdvanceFuncs kind:bss addr:0x0212200c
 gMultiPairDealStepAdvanceFuncs kind:bss addr:0x02122034

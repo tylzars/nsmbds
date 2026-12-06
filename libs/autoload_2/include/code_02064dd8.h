@@ -69,6 +69,7 @@ typedef struct OSThread {
     /* bc */ u32 mUnk_bc;
 } OSThread;
 
+
 typedef struct Unk020942b4 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

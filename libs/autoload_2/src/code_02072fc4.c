@@ -32,21 +32,21 @@ s32 MBi_CommParentSendData(void) {
     p = data_0209804c;
     for (i = 1; i <= 15; i++) {
         switch (p->mUnk_14e8[i - 1]) {
-            case 2:
-                f[0] |= 1 << i;
-                break;
-            case 5:
-                f[1] |= 1 << i;
-                break;
-            case 4:
-                f[2] |= 1 << i;
-                break;
-            case 8:
-                f[3] |= 1 << i;
-                break;
-            case 11:
-                f[4] |= 1 << i;
-                break;
+        case 2:
+            f[0] |= 1 << i;
+            break;
+        case 5:
+            f[1] |= 1 << i;
+            break;
+        case 4:
+            f[2] |= 1 << i;
+            break;
+        case 8:
+            f[3] |= 1 << i;
+            break;
+        case 11:
+            f[4] |= 1 << i;
+            break;
         }
     }
     if (f[3] != 0) {
@@ -168,7 +168,7 @@ s32 TrySetNextRequest(Unk02072498E *a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    MIi_CpuCopy32((const u32 *) a, (u32 *) &data_02097674.mUnk_9c, 156);
+    MIi_CpuCopy32((const u32 *)a, (u32 *)&data_02097674.mUnk_9c, 156);
     OS_RestoreInterrupts(s);
     return 1;
 }
@@ -331,7 +331,7 @@ s32 func_02074450(s32 a, s32 b, void *c, u32 d) {
     ev.mUnk_00 = 6;
     ev.mUnk_10.mUnk_w = d;
     ev.mUnk_14.d.mUnk_18 = 40;
-    MIi_CpuCopy32((const u32 *) c, (u32 *) ev.mUnk_14.d.mUnk_1c, 64);
+    MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
     return TrySetNextRequest(&ev);
 }
 
@@ -343,8 +343,8 @@ s32 func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, u32 f) {
     ev.mUnk_00 = 4;
     ev.mUnk_10.mUnk_w = f;
     ev.mUnk_14.d.mUnk_18 = d;
-    MIi_CpuCopy32((const u32 *) c, (u32 *) ev.mUnk_14.d.mUnk_1c, 64);
-    MIi_CpuCopy32((const u32 *) e, (u32 *) ev.mUnk_14.d.mUnk_5c, 64);
+    MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
+    MIi_CpuCopy32((const u32 *)e, (u32 *)ev.mUnk_14.d.mUnk_5c, 64);
     return TrySetNextRequest(&ev);
 }
 
@@ -1035,25 +1035,25 @@ void WBTi_NotifySystemCallback(Unk02072498 *a, s32 b, s32 c, u16 d) {
     e->mUnk_0d = s->mUnk_02;
     e->mUnk_0e = d;
     switch (b) {
-        case 8:
-            e->mUnk_14.a.mUnk_14 = s->mUnk_10;
-            break;
-        case 2:
-            e->mUnk_14.b.mUnk_14 = s->mUnk_0a;
-            e->mUnk_14.b.mUnk_16 = s->mUnk_06;
-            e->mUnk_14.b.mUnk_18 = s->mUnk_04;
-            break;
-        case 10:
-            if (s->mUnk_0d > 9) {
-                e->mUnk_14.c.mUnk_1d = 0;
-            } else {
-                e->mUnk_14.c.mUnk_1d = s->mUnk_0d;
-                MI_CpuCopy8(s->mUnk_20, e->mUnk_14.c.mUnk_14, e->mUnk_14.c.mUnk_1d);
-            }
-            break;
-        case 12:
-        case 14:
-            break;
+    case 8:
+        e->mUnk_14.a.mUnk_14 = s->mUnk_10;
+        break;
+    case 2:
+        e->mUnk_14.b.mUnk_14 = s->mUnk_0a;
+        e->mUnk_14.b.mUnk_16 = s->mUnk_06;
+        e->mUnk_14.b.mUnk_18 = s->mUnk_04;
+        break;
+    case 10:
+        if (s->mUnk_0d > 9) {
+            e->mUnk_14.c.mUnk_1d = 0;
+        } else {
+            e->mUnk_14.c.mUnk_1d = s->mUnk_0d;
+            MI_CpuCopy8(s->mUnk_20, e->mUnk_14.c.mUnk_14, e->mUnk_14.c.mUnk_1d);
+        }
+        break;
+    case 12:
+    case 14:
+        break;
     }
     e->mUnk_04 = b;
     if (e->mUnk_10.mUnk_cb != 0) {
@@ -1075,25 +1075,25 @@ void WBTi_NotifyCompletionCallback(Unk02072498 *a, s32 b, s32 c) {
     if (a->mUnk_00.mUnk_08 & m) {
         a->mUnk_00.mUnk_08 &= ~m;
         switch (b) {
-            case 0:
-            case 1:
-            case 2:
-                break;
-            case 3:
-                a->mUnk_00.mUnk_14.b.mUnk_14 = s->mUnk_0a;
-                a->mUnk_00.mUnk_14.b.mUnk_16 = s->mUnk_06;
-                a->mUnk_00.mUnk_14.b.mUnk_18 = s->mUnk_04;
-                break;
-                break;
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-                break;
+        case 0:
+        case 1:
+        case 2:
+            break;
+        case 3:
+            a->mUnk_00.mUnk_14.b.mUnk_14 = s->mUnk_0a;
+            a->mUnk_00.mUnk_14.b.mUnk_16 = s->mUnk_06;
+            a->mUnk_00.mUnk_14.b.mUnk_18 = s->mUnk_04;
+            break;
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+            break;
         }
         a->mUnk_00.mUnk_04 = b;
         a->mUnk_00.mUnk_0e = 0;

@@ -56,20 +56,20 @@ u32 func_02055978(Unk02055978 *a) {
 
 s32 GetLayoutAxisStartX(Unk02055930 a, s32 b) {
     switch (a.mUnk_0c) {
-        case 1:
-            return a.mUnk_00 - (b + 1) / 2;
-        case 2:
-            return a.mUnk_00 - b;
+    case 1:
+        return a.mUnk_00 - (b + 1) / 2;
+    case 2:
+        return a.mUnk_00 - b;
     }
     return a.mUnk_00;
 }
 
 s32 GetLayoutAxisStartY(Unk02055930 a, s32 b) {
     switch (a.mUnk_0c) {
-        case 1:
-            return a.mUnk_00 - (b + 1) / 2;
-        case 2:
-            return a.mUnk_00 - b;
+    case 1:
+        return a.mUnk_00 - (b + 1) / 2;
+    case 2:
+        return a.mUnk_00 - b;
     }
     return a.mUnk_00;
 }

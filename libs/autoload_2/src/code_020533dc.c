@@ -53,18 +53,18 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, Par
         e->mBaseAlpha = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1)) >> 5;
         e->mAnimAlpha = 31;
         switch (d->mUnk_00_3) {
-            case 0:
-                e->mAngle = 0;
-                e->mAngleSpeed = 0;
-                break;
-            case 1:
-                e->mAngle = ptcl->mAngle;
-                e->mAngleSpeed = 0;
-                break;
-            case 2:
-                e->mAngle = ptcl->mAngle;
-                e->mAngleSpeed = ptcl->mAngleSpeed;
-                break;
+        case 0:
+            e->mAngle = 0;
+            e->mAngleSpeed = 0;
+            break;
+        case 1:
+            e->mAngle = ptcl->mAngle;
+            e->mAngleSpeed = 0;
+            break;
+        case 2:
+            e->mAngle = ptcl->mAngle;
+            e->mAngleSpeed = ptcl->mAngleSpeed;
+            break;
         }
         e->mLife = d->mUnk_06;
         e->mAge = 0;

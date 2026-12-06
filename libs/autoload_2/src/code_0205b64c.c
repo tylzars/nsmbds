@@ -6,6 +6,7 @@
 
 extern NNSG3dFuncAnm data_020853e8;
 
+
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3dMatAnmResult *pResult) {
     const NNSG3dResDict *dict;
     const u8 *table;

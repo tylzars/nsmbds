@@ -40,7 +40,7 @@ void MIC_Init(void) {
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     ((OSSystemWork *) 0x027ffc00)->mMicLastAddress = 0;
-    PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b)) MicCommonCallback);
+    PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b))MicCommonCallback);
 }
 
 u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), u32 arg) {

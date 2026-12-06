@@ -5,16 +5,15 @@
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_0202614c.h"
 
-#pragma define_section ITCM ".text"                                                                                    \
-                            ".bss" abs32 RWX
+#pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin
 
-u32 data_01ffd1b8[2] = {0x1c, 1};
-u32 data_01ffd1b0[2] = {0x18, 1};
-u32 data_01ffd1a8[2] = {0x28, 1};
-u32 data_01ffd1a0[2] = {0x24, 1};
-u32 data_01ffd198[2] = {0x20, 1};
-u32 data_01ffd1c0[2] = {0x2c, 1};
+u32 data_01ffd1b8[2] = { 0x1c, 1 };
+u32 data_01ffd1b0[2] = { 0x18, 1 };
+u32 data_01ffd1a8[2] = { 0x28, 1 };
+u32 data_01ffd1a0[2] = { 0x24, 1 };
+u32 data_01ffd198[2] = { 0x20, 1 };
+u32 data_01ffd1c0[2] = { 0x2c, 1 };
 
 s32 func_01ffd524(UnkStruct_0201325c *a, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
     s32 value;
@@ -48,7 +47,8 @@ s32 UnkStruct_0201325c::func_v7() {
     return 1;
 }
 
-void UnkStruct_0201325c::func_v8(s32 a) {}
+void UnkStruct_0201325c::func_v8(s32 a) {
+}
 
 s32 UnkStruct_0201325c::func_v9() {
     return 1;
@@ -61,7 +61,8 @@ s32 UnkStruct_0201325c::func_v10() {
     return 1;
 }
 
-void UnkStruct_0201325c::func_v11(s32 a) {}
+void UnkStruct_0201325c::func_v11(s32 a) {
+}
 
 static inline BOOL func_01ffd290_inline(u8 a) {
     BOOL result;
