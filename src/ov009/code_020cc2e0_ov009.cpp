@@ -2030,9 +2030,9 @@ void UnkStruct_020ce6c4::DrawState4() {
     a = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
     f = mState4Selected != 0;
     c = mUnk_84;
-    func_0200419c(2, data_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
+    func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
     func_0200419c(data_ov009_020da9fc[mUnk_a0], data_ov009_020daa08[mUnk_a0], 0, f, 0, 0, 0, 0, 0, c, 0);
-    func_0200419c(0, data_0216e5c4, 0, f, 0, 0, 0, 0, 0, c, 0);
+    func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, c, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && a == 2) || (i == 1 && a == 3) ||
             (mState4Selected == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -2059,14 +2059,14 @@ void UnkStruct_020ce6c4::DrawState4() {
             e = 0;
         }
     }
-    func_0200419c(9, data_0216e40c, 0, e, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(9, data_ov054_0216e40c, 0, e, 0, 0, 0, 0, 0, b, 0);
     f = mState4Selected != 1;
-    func_0200419c(6, data_0216e49c, 0, f, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, b, 0);
     for (i = 0; i < 2; i++) {
         func_0200419c(data_ov009_020daa44[mUnk_a4][i], data_ov009_020da8fc[i], 0, f, 0, 0, 0, 0, 0, b, 0);
     }
     func_0200419c(data_ov009_020da9ac[mUnk_a4], data_ov009_020da92c[mUnk_a4], 0, f, 0, 0, 0, 0, 0, b, 0);
-    func_0200419c(1, data_0216e674, 0, f, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, b, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && a == 4) || (i == 1 && a == 5) ||
             (mState4Selected == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -2089,7 +2089,7 @@ void UnkStruct_020ce6c4::DrawState4() {
     } else {
         e = 1;
     }
-    func_0200419c(0x12, data_0216e4cc, 0, e, 0, 0, 0, 0, 0, d, mUnk_8c + d);
+    func_0200419c(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, d, mUnk_8c + d);
 }
 
 void UnkStruct_020ce6c4::func_ov009_020ceaec(s32 a, u8 b) {

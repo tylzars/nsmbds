@@ -287,10 +287,10 @@ void func_ov000_020c0fa0(void) {
     }
     f = data_ov000_020cc2b8 != 0;
     c = data_ov000_020cc2c8;
-    func_0200419c(2, data_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
+    func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
     func_0200419c(data_ov000_020ca240[data_ov000_020cc2d0], data_ov000_020ca24c[data_ov000_020cc2d0], 0, f, 0, 0, 0, 0,
                   0, c, 0);
-    func_0200419c(0, data_0216e5c4, 0, f, 0, 0, 0, 0, 0, c, 0);
+    func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, c, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && a == 2) || (i == 1 && a == 3) ||
             (data_ov000_020cc2b8 == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -317,15 +317,15 @@ void func_ov000_020c0fa0(void) {
             e = 0;
         }
     }
-    func_0200419c(9, data_0216e40c, 0, e, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(9, data_ov054_0216e40c, 0, e, 0, 0, 0, 0, 0, b, 0);
     f = data_ov000_020cc2b8 != 1;
-    func_0200419c(6, data_0216e49c, 0, f, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(6, data_ov054_0216e49c, 0, f, 0, 0, 0, 0, 0, b, 0);
     for (i = 0; i < 2; i++) {
         func_0200419c(data_ov000_020ca258[data_ov000_020cc2d4][i], data_ov000_020ca220[i], 0, f, 0, 0, 0, 0, 0, b, 0);
     }
     func_0200419c(data_ov000_020ca228[data_ov000_020cc2d4], data_ov000_020ca218[data_ov000_020cc2d4], 0, f, 0, 0, 0, 0,
                   0, b, 0);
-    func_0200419c(1, data_0216e674, 0, f, 0, 0, 0, 0, 0, b, 0);
+    func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, b, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && a == 4) || (i == 1 && a == 5) ||
             (data_ov000_020cc2b8 == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
@@ -348,5 +348,5 @@ void func_ov000_020c0fa0(void) {
         e = 1;
     }
     d = data_ov000_020cc2cc;
-    func_0200419c(0x12, data_0216e4cc, 0, e, 0, 0, 0, 0, 0, d, data_ov000_020cc2d8 + d);
+    func_0200419c(0x12, data_ov054_0216e4cc, 0, e, 0, 0, 0, 0, 0, d, data_ov000_020cc2d8 + d);
 }
