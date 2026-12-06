@@ -194,7 +194,9 @@ if edits.exists():
             start = addrs[base]
             for name, addr in sorted(addrs.items(), key=lambda kv: kv[1]):
                 if start < addr < start + size:
-                    aliases.append((blk, f"        {name} = {base} + {addr - start:#x};"))
+                    # a compiler-local object (@N, name$N) is no linker symbol: its inner names get the plain address
+                    value = f"{addr:#x}" if base.startswith("@") or "$" in base else f"{base} + {addr - start:#x}"
+                    aliases.append((blk, f"        {name} = {value};"))
         else:
             raise SystemExit(f"lcf_edits: unknown edit {words[0]!r}")
 lcf = lcf.replace("SECTIONS {\n", "SECTIONS {\n" + "\n".join(sdk) + "\n", 1)

@@ -194,6 +194,7 @@ public:
     void func_ov000_020bb390();
     void func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL d);
     void func_ov000_020bc67c(s32 b);
+    void func_ov000_020bc870();
     void func_ov000_020bc884();
     s32 func_ov000_020b5ac8(s32 a);
     void func_ov000_020b5ad8(Unk020bbbdcG *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 d);

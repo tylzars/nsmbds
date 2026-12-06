@@ -33,48 +33,55 @@
 #include "code_01ffb720.h"
 #include "code_01ffbc3c.h"
 
-s8 data_ov013_0213be60;
 s8 gDefeatProgress;
-const s16 gFacingAngleByDirection[2] = {0x4000, -16384};
+s8 data_ov013_0213be60;
 const s16 gRotationPerCallByDirection[2] = {0x444, -1092};
-const u16 data_ov013_0213b384[3] = {0xf, 0xf, 0x10};
-const u16 data_ov013_0213b36c[3] = {8, 7, 8};
-const u16 data_ov013_0213b3ec[3] = {0xd, 0xc, 0xd};
-const u16 data_ov013_0213b374[3] = {0xd, 0xc, 0xd};
-const u16 data_ov013_0213b3b4[3] = {1, 1, 1};
-const u16 data_ov013_0213b35c[3] = {2, 2, 2};
+const s16 gFacingAngleByDirection[2] = {0x4000, -16384};
 const u16 data_ov013_0213b3a4[3] = {0xe, 0xe, 0xe};
-const u16 data_ov013_0213b3bc[3] = {6, 6, 6};
-const u16 data_ov013_0213b3cc[3] = {5, 5, 5};
-const u16 data_ov013_0213b3dc[3] = {1, 1, 1};
-const u16 data_ov013_0213b3c4[3] = {8, 7, 8};
 const u16 data_ov013_0213b37c[3] = {9, 8, 9};
-const u16 data_ov013_0213b364[3] = {0xa, 9, 0xa};
-const u16 data_ov013_0213b3e4[3] = {0x800, 0xc00, 0x800};
-const u16 data_ov013_0213b3d4[3] = {3, 3, 3};
+const u16 data_ov013_0213b3ec[3] = {0xd, 0xc, 0xd};
+const u16 data_ov013_0213b3b4[3] = {1, 1, 1};
+const u16 data_ov013_0213b3bc[3] = {6, 6, 6};
 const u16 data_ov013_0213b3ac[3] = {0xb, 0xa, 0xb};
-const u16 data_ov013_0213b394[3] = {4, 4, 4};
+const u16 data_ov013_0213b36c[3] = {8, 7, 8};
+const u16 data_ov013_0213b364[3] = {0xa, 9, 0xa};
+const u16 data_ov013_0213b3dc[3] = {1, 1, 1};
+const u16 data_ov013_0213b35c[3] = {2, 2, 2};
+const u16 data_ov013_0213b3cc[3] = {5, 5, 5};
+const u16 data_ov013_0213b384[3] = {0xf, 0xf, 0x10};
+const u16 data_ov013_0213b3d4[3] = {3, 3, 3};
+const u16 data_ov013_0213b374[3] = {0xd, 0xc, 0xd};
 const u16 data_ov013_0213b39c[3] = {0x800, 0xc00, 0x800};
+const u16 data_ov013_0213b394[3] = {4, 4, 4};
 const u16 data_ov013_0213b38c[3] = {1, 1, 1};
-const s16 gJumpTimersSecondKind[4] = {0xd, 0xe, 0xf, 0xe};
-const Unk0213b3f4 gMoveParamByDirection = {{8, 0x10008}};
-const u32 gJumpFramePosThirdKind[2] = {0x2f000, 0x29800};
-const s32 gPushXByScale[2] = {0x2000, 0x4000};
-const Unk0213b484 gAttackChoiceMasks = {{1, 3}};
-const Unk0213b40c data_ov013_0213b40c = {{0xc000, 0x10000}};
-const Unk0213b41c gPushXBySide = {{0x2000, -8192}};
-const Unk0213b414 gJumpSpeedXByDirection = {{-2048, 0x800}};
-const s32 gPushYByScale[2] = {0x2000, 0x3200};
+const u16 data_ov013_0213b3e4[3] = {0x800, 0xc00, 0x800};
+const u16 data_ov013_0213b3c4[3] = {8, 7, 8};
 const s32 gBodyScaleByIndex[2] = {0x1440, 0x1b00};
+const u32 gJumpFramePosThirdKind[2] = {0x2f000, 0x29800};
+const Unk0213b41c gPushXBySide = {{0x2000, -8192}};
 const Unk0213b42c gRecoilSpeeds = {{0x1200, 0x1400}};
 const s8 gDefeatPieceIndices[8] = {0, 1, 1, 2, 2, 3, 4, -1};
 const s8 gBreakPieceIndices[8] = {5, 0, 1, 1, 2, 2, 3, 4};
 const u32 gActionFramePosSecondKind[2] = {0x2b000, 0x28800};
-const s16 gJumpTimersFirstKind[4] = {0xc, 0xf, 0x12, 0x14};
 const u32 gAttackFramePosThirdKind[2] = {0x2f000, 0x29800};
-const u32 gJumpFramePosFirstKind[2] = {0x2f000, 0x29800};
-const u32 gAttackFramePosFirstKind[2] = {0x2f000, 0x29800};
+const Unk0213b40c data_ov013_0213b40c = {{0xc000, 0x10000}};
+const Unk0213b3f4 gMoveParamByDirection = {{8, 0x10008}};
+const Unk0213b414 gJumpSpeedXByDirection = {{-2048, 0x800}};
+const s32 gPushXByScale[2] = {0x2000, 0x4000};
+const s32 gPushYByScale[2] = {0x2000, 0x3200};
+const Unk0213b484 gAttackChoiceMasks = {{1, 3}};
+const s16 gJumpTimersFirstKind[4] = {0xc, 0xf, 0x12, 0x14};
+const s16 gJumpTimersSecondKind[4] = {0xd, 0xe, 0xf, 0xe};
 const s16 gJumpTimersThirdKind[4] = {9, 0xb, 0xd, 0xf};
+const u32 gAttackFramePosFirstKind[2] = {0x2f000, 0x29800};
+const u32 gJumpFramePosFirstKind[2] = {0x2f000, 0x29800};
+const s16 gBarrageAngles[6] = {-25088, -29824, 0x7970, 0x6680, 0x5400, 0};
+const Unk0213b498 gMoveSpeedByKind = {{0x580, 0x840, 0x580}};
+const u32 gJumpEndFramePosByKind[3] = {0x31800, 0x20000, 0x31800};
+const u32 gJumpAirFramePosByKind[3] = {0x23000, 0x10000, 0x23000};
+const s32 gJumpSpeedYByKind[3] = {0x6400, 0x6400, 0x7400};
+const Unk0213b4c8 gThreeObjectParams = {{2, 1, 0x102}};
+const Unk0216c014 data_ov013_0213b4d4 = {0, 0, 0};
 const Unk0216c014 data_ov013_0213b4e0 = {-1073741824, 0, 0x48000};
 const Unk0216c014 data_ov013_0213b4ec = {0, 0x10000, 0x8000};
 const s32 gDamageLevelValues[3] = {6, 5, 4};
@@ -84,13 +91,6 @@ const u32 gTripleParticleFirstIdByKind[3] = {0, 3, 0xc};
 const u32 gTripleParticleSecondIdByKind[3] = {1, 4, 0xd};
 const u32 gTripleParticleThirdIdByKind[3] = {2, 5, 0xe};
 const Unk0213b540 data_ov013_0213b540 = {{0x100, 0xc0, 0xc0}};
-const s16 gBarrageAngles[6] = {-25088, -29824, 0x7970, 0x6680, 0x5400, 0};
-const Unk0213b498 gMoveSpeedByKind = {{0x580, 0x840, 0x580}};
-const u32 gJumpEndFramePosByKind[3] = {0x31800, 0x20000, 0x31800};
-const u32 gJumpAirFramePosByKind[3] = {0x23000, 0x10000, 0x23000};
-const s32 gJumpSpeedYByKind[3] = {0x6400, 0x6400, 0x7400};
-const Unk0213b4c8 gThreeObjectParams = {{2, 1, 0x102}};
-const Unk0216c014 data_ov013_0213b4d4 = {0, 0, 0};
 const Unk0213b54c gMaxBoundEdgeOffsets = {{{-98304, 0x18000}, {-131072, 0x20000}}};
 const Unk0213b54c gMinBoundEdgeOffsets = {{{0x30000, -196608}, {0x38000, -229376}}};
 const s16 gAttackTimersFirstKind[8] = {0x19, 0xc, 0x19, 0x19, 0x19, 0xc, 0xc, 0x19};
@@ -98,10 +98,10 @@ const s16 gAttackTimersSecondKind[8] = {0xc, 6, 0xc, 0xc, 0xc, 6, 6, 0xc};
 const s16 gAttackTimersThirdKind[8] = {0x15, 0xa, 0x15, 0x15, 0x15, 0xa, 0xa, 0x15};
 const Unk0213b59c gPieceModelFileIds = {{0x4d2, 0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7}};
 const Unk0213b5b4 gHeadParticleIdsByKind[3] = {{3, 4}, {6, 7}, {0x11, 0x12}};
-const Unk020a47a0 gBodyBoxLarge = {-0x8000, 0x1d000, 0x12000, 0x1d000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
 const Unk020a47a0 gHeadBoxLarge = {0xe000, 0, 0x18000, 0xe000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
 const Unk020a47a0 gBodyBoxSmall = {-0x5000, 0x16000, 0xd000, 0x16000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
 const Unk020a47a0 gHeadBoxSmall = {0x7000, 0, 0x10000, 0xa000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
+const Unk020a47a0 gBodyBoxLarge = {-0x8000, 0x1d000, 0x12000, 0x1d000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
 const u32 gKindParticleIds[3][5] = {{7, 8, 9, 0xa, 0xb}, {0xa, 0xb, 0xc, 0xd, 0xe}, {0x1b, 0x1c, 0x1d, 0x1e, 0x1f}};
 Unk0204c9a4W gFirstKindRecord = {{CreateKoopaNew, 0x83, 0x95}, LoadFirstKindFiles};
 Unk0204c9a4W gSecondKindRecord = {{func_ov013_021389a4, 0x84, 0x96}, LoadSecondKindFiles};
@@ -221,6 +221,454 @@ static inline BOOL func_021388a8_v20_inline(const Unk0212f900A *a, const Unk0212
         }
     }
     return r == 0;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9a0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02136528;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b998_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceThrows;
+}
+
+static inline void func_ov013_0213b990_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetThirdBodyBoxSmall;
+}
+
+static inline Unk021388a8FnC func_ov013_0213b988_inline() {
+    return &KoopaNew::func_ov013_02137d88;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b980_inline() {
+    return &KoopaNew::AdvanceAttackAndJumpTimers;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b978_inline() {
+    return &KoopaNew::AdvanceAttackAndJumpTimers;
+}
+
+static inline Unk021388a8FnA func_ov013_0213b7c8_inline() {
+    return &KoopaNew::CreateBarrageObjectAtPos;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b970_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b968_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02136b5c;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b960_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceThrows;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b958_inline() {
+    return &KoopaNew::DrawFirstKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b950_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceJump;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b948_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134dd4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b940_inline() {
+    return &KoopaNew::DrawPieces;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b938_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b930_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8FnB func_ov013_0213b928_inline() {
+    return &KoopaNew::TryStartActionSecondKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b920_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b918_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b910_inline() {
+    return &KoopaNew::DrawPieces;
+}
+
+static inline Unk021388a8FnE func_ov013_0213b908_inline() {
+    return &KoopaNew::GetEdgeReachedSecondKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b900_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b788_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceUntilFlag;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8f0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021337c4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8e8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceReduceSpeedToStop;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8e0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134dd4;
+}
+
+static inline Unk021388a8FnD func_ov013_0213b8d8_inline() {
+    return &KoopaNew::TryStartBarrage;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8d0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceBreakIntoPieces;
+}
+
+static inline void func_ov013_0213b8c8_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetHeadBoxSmall;
+}
+
+static inline Unk021388a8FnD func_ov013_0213b8c0_inline() {
+    return &KoopaNew::func_ov013_02138b64;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8b8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceBreakIntoPieces;
+}
+
+static inline void func_ov013_0213b8b0_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetFourthBodyBoxSmall;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8a8_inline() {
+    return &KoopaNew::AdvanceMoveSoundEvents;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8a0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02133f00;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b898_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b890_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_0213340c;
+}
+
+static inline void func_ov013_0213b888_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::func_ov013_021328e4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b880_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceMoveToEdge;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b830_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceRecoilAfterContact;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b878_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021354c8;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b850_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceDefeatThirdKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b860_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021346c8;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b868_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021343c8;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba70_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceDefeatFirstKind;
+}
+
+static inline void func_ov013_0213ba60_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetThirdBodyBoxSmall;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9b8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceFallToGround;
+}
+
+static inline Unk021388a8FnB func_ov013_0213b9c0_inline() {
+    return &KoopaNew::TryStartActionFirstKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9d8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceJump;
+}
+
+static inline Unk021388a8FnD func_ov013_0213b9e8_inline() {
+    return &KoopaNew::func_ov013_02138b64;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9f0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceJump;
+}
+
+static inline Unk021388a8FnE func_ov013_0213ba00_inline() {
+    return (Unk021388a8FnE) &KoopaNew::GetEdgeReachedThirdKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba10_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceJump;
+}
+
+static inline Unk021388a8FnC func_ov013_0213ba20_inline() {
+    return &KoopaNew::func_ov013_02137e38;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba30_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceDefeatedIntoPieces;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba40_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b7f8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02133fc4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b7f0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134dd4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9b0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02136690;
+}
+
+static inline void func_ov013_0213b700_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetThirdBodyBoxLarge;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9a8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021367e0;
+}
+
+static inline void func_ov013_0213b7d8_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetSecondBodyBoxSmall;
+}
+
+static inline void func_ov013_0213b7d0_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetFourthBodyBoxLarge;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b718_inline() {
+    return &KoopaNew::AdvanceMoveEventsWithShake;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b7c0_inline() {
+    return &KoopaNew::AdvanceMoveEventsWithShake;
+}
+
+static inline void func_ov013_0213b7b8_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::AdvanceStartEventsWithShake;
+}
+
+static inline void func_ov013_0213b7b0_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::func_ov013_0213290c;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b7a8_inline() {
+    return &KoopaNew::DrawSecondKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b7a0_inline() {
+    return &KoopaNew::AdvanceAllTimers;
+}
+
+static inline void func_ov013_0213b798_inline(Unk021388a8FnA *out) {
+    *out = &KoopaNew::CreateObjectAtPos;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b790_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b748_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021363f4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b780_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134a44;
+}
+
+static inline Unk021388a8FnD func_ov013_0213b760_inline() {
+    return &KoopaNew::AdvanceUntilFlag;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b770_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02134be4;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b778_inline() {
+    return &KoopaNew::SetBodyBoxSmall;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b810_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02133f00;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b818_inline() {
+    return &KoopaNew::DrawThirdKind;
+}
+
+static inline void func_ov013_0213b828_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetSecondBodyBoxSmall;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b838_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02133008;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b858_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceBarrage;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b870_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02135710;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba68_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceRecoilAfterDamage;
+}
+
+static inline void func_ov013_0213ba50_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetSecondBodyBoxLarge;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9e0_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceThrows;
+}
+
+static inline Unk021388a8FnE func_ov013_0213b9f8_inline() {
+    return (Unk021388a8FnE) &KoopaNew::GetEdgeReachedFirstKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba18_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02136b5c;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba38_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021346c8;
+}
+
+static inline void func_ov013_0213b9c8_inline(Unk021388a8FnA *out) {
+    *out = &KoopaNew::CreateObjectAtPos;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b7e8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021354c8;
+}
+
+static inline void func_ov013_0213b7e0_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetHeadBoxSmall;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b720_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceLanding;
+}
+
+static inline void func_ov013_0213b728_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::AdvanceStartEventsWithShake;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b730_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceBarrage;
+}
+
+static inline Unk021388a8FnD func_ov013_0213b740_inline() {
+    return &KoopaNew::func_ov013_02138b64;
+}
+
+static inline Unk021388a8FnC func_ov013_0213b750_inline() {
+    return &KoopaNew::func_ov013_02137e38;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b768_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_02135710;
+}
+
+static inline void func_ov013_0213b800_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::AdvanceStartEventsWithSound;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b820_inline() {
+    return &KoopaNew::ResetJumpTimerAndAdvanceAttackTimer;
+}
+
+static inline Unk021388a8FnB func_ov013_0213b840_inline() {
+    return &KoopaNew::TryStartActionThirdKind;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b8f8_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceMoveToEdge;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b9d0_inline() {
+    return &KoopaNew::SetBodyBoxLarge;
+}
+
+static inline void func_ov013_0213ba08_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetHeadBoxLarge;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba48_inline() {
+    return &KoopaNew::SetBodyBoxSmall;
+}
+
+static inline void func_ov013_0213b710_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::SetFourthBodyBoxSmall;
+}
+
+static inline Unk021388a8FnA func_ov013_0213b708_inline() {
+    return &KoopaNew::CreateThreeObjectsAtPos;
+}
+
+static inline void func_ov013_0213b738_inline(Unk021388a8Fn *out) {
+    *out = &KoopaNew::func_ov013_021328bc;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b758_inline() {
+    return (Unk021388a8Fn) &KoopaNew::func_ov013_021345b0;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b808_inline() {
+    return &KoopaNew::DrawSecondModel;
+}
+
+static inline Unk021388a8Fn func_ov013_0213b848_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceDefeatSecondKind;
+}
+
+static inline void func_ov013_0213ba58_inline(Unk021388a8FnA *out) {
+    *out = &KoopaNew::CreateObjectAtPosWithFlags;
+}
+
+static inline Unk021388a8Fn func_ov013_0213ba28_inline() {
+    return (Unk021388a8Fn) &KoopaNew::AdvanceMoveToEdge;
+}
+
+BOOL KoopaNew::func_ov013_02138b64() {
+    return 0;
 }
 
 UnkStruct_0201325c *CreateKoopaNew() {
@@ -381,21 +829,21 @@ void KoopaNew::StartDefeatFromContact(UnkStruct_021284e8 *slotObject) {
     UnkStruct_02039208 particlePos;
     if (mKind == 1) {
         u32 framePos = mBodyModel.mUnk_90.mUnk_04;
-        Unk021388a8Fn firstFunc = data_ov013_0213b950;
+        Unk021388a8Fn firstFunc = func_ov013_0213b950_inline();
         if (func_ov013_02138154_inline_fn((Unk021388a8Fn *) &mCurrentFunc, &firstFunc)) {
             if (framePos >= 0x12000) {
                 func_ov013_02138dec_inline(&particlePos, mUnk_5c.x, mUnk_5c.y + 0x36000, mUnk_5c.z);
                 StartFiveParticlesAt(&particlePos);
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b8a0, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b8a0_inline(), 1);
                 return;
             }
         } else {
-            Unk021388a8Fn secondFunc = data_ov013_0213b7e8;
+            Unk021388a8Fn secondFunc = func_ov013_0213b7e8_inline();
             if (func_ov013_02138154_inline_fn((Unk021388a8Fn *) &mCurrentFunc, &secondFunc)) {
                 if (framePos >= 0x18000 && framePos <= 0x2b000) {
                     func_ov013_02138dec_inline(&particlePos, mUnk_5c.x, mUnk_5c.y + 0x36000, mUnk_5c.z);
                     StartFiveParticlesAt(&particlePos);
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b810, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b810_inline(), 1);
                     return;
                 }
             }
@@ -426,7 +874,7 @@ void KoopaNew::StartRecoilFromContact(UnkStruct_021284e8 *slotObject) {
     if (speedSize > 0x3800) {
         mHandlerParam = 1;
     }
-    SetKoopaNewCurrentFunc(this, data_ov013_0213b830, 1);
+    SetKoopaNewCurrentFunc(this, func_ov013_0213b830_inline(), 1);
     func_ov013_021378a4(slotObject);
 }
 
@@ -531,7 +979,7 @@ void KoopaNew::func_v43() {
 }
 
 void KoopaNew::func_v51() {
-    Unk021388a8Fn blockedFunc = data_ov013_0213b7f8;
+    Unk021388a8Fn blockedFunc = func_ov013_0213b7f8_inline();
     if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) &mCurrentFunc, &blockedFunc)) {
         return;
     }
@@ -564,7 +1012,7 @@ void KoopaNew::func_v51() {
         return;
     }
     mHandlerParam = 2;
-    SetKoopaNewCurrentFunc(this, data_ov013_0213ba68, 1);
+    SetKoopaNewCurrentFunc(this, func_ov013_0213ba68_inline(), 1);
 }
 
 void KoopaNew::UpdatePulseScale() {
@@ -649,13 +1097,13 @@ void KoopaNew::ToggleDirectionAndStartMoveToEdge() {
 BOOL KoopaNew::StartMoveToEdge() {
     Unk0213b3f4 moveParams = gMoveParamByDirection;
     mHandlerParam = moveParams.mUnk_00[mMoveDirection];
-    SetKoopaNewCurrentFunc(this, data_ov013_0213b880, 1);
+    SetKoopaNewCurrentFunc(this, func_ov013_0213b880_inline(), 1);
     return 1;
 }
 
 void KoopaNew::StartRandomAttack(s32 argument) {
-    static Unk021388a8Fn attackFuncs[4] = {data_ov013_0213b768, data_ov013_0213b878, data_ov013_0213b730,
-                                           data_ov013_0213b870};
+    static Unk021388a8Fn attackFuncs[4] = {func_ov013_0213b768_inline(), func_ov013_0213b878_inline(), func_ov013_0213b730_inline(),
+                                           func_ov013_0213b870_inline()};
     Unk0213b484 masks = gAttackChoiceMasks;
     u32 randomValue = (func_0200e6f4() & 0x7fff) * 0x7fff;
     s32 mask = masks.mUnk_00[func_ov013_02138888()];
@@ -663,12 +1111,12 @@ void KoopaNew::StartRandomAttack(s32 argument) {
 }
 
 void KoopaNew::StartDefeatSequence(s32 argument) {
-    static Unk021388a8Fn kindFuncs[3] = {data_ov013_0213ba70, data_ov013_0213b848, data_ov013_0213b850};
+    static Unk021388a8Fn kindFuncs[3] = {func_ov013_0213ba70_inline(), func_ov013_0213b848_inline(), func_ov013_0213b850_inline()};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
 void KoopaNew::func_ov013_021374b8(s32 argument) {
-    static Unk021388a8Fn kindFuncs[3] = {data_ov013_0213b860, data_ov013_0213b868, data_ov013_0213ba38};
+    static Unk021388a8Fn kindFuncs[3] = {func_ov013_0213b860_inline(), func_ov013_0213b868_inline(), func_ov013_0213ba38_inline()};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
@@ -684,7 +1132,7 @@ BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
         if (mEndProgress == 0) {
             mIsEdgeZoomRequested = 0;
             func_02020300(data_02085a7c, 4000);
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b8f0, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b8f0_inline(), 1);
         } else if (mKind == 2) {
             if (func_ov013_0213886c() == 0) {
                 func_02020300(data_02085a7c, 4000);
@@ -758,7 +1206,7 @@ BOOL KoopaNew::TryStartActionFirstKind(s32 index) {
     if (mJumpTimer <= 0 && framePos == gJumpFramePosFirstKind[index]) {
         StartJumpTimer();
         if (TrySetJumpDirection() != 0) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b9f0, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b9f0_inline(), 1);
             return 1;
         }
     }
@@ -790,14 +1238,14 @@ BOOL KoopaNew::TryStartActionSecondKind(s32 index) {
     if (mJumpTimer <= 0) {
         StartJumpTimer();
         if (TrySetJumpDirection() != 0) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b9d8, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b9d8_inline(), 1);
             return 1;
         }
     }
     if (mThrowTimer > 0) {
         return 0;
     }
-    SetKoopaNewCurrentFunc(this, data_ov013_0213b9e0, 1);
+    SetKoopaNewCurrentFunc(this, func_ov013_0213b9e0_inline(), 1);
     StartThrowTimer();
     return 1;
 }
@@ -812,7 +1260,7 @@ BOOL KoopaNew::TryStartActionThirdKind(s32 index) {
     if (mJumpTimer <= 0 && framePos == gJumpFramePosThirdKind[index]) {
         StartJumpTimer();
         if (TrySetJumpDirection() != 0) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213ba10, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213ba10_inline(), 1);
             return 1;
         }
     }
@@ -830,7 +1278,7 @@ BOOL KoopaNew::TrySetJumpDirection() {
     s32 middleBound = minBound + maxBound >> 1;
     leftEdge = GetMinBoundEdgePosX();
     rightEdge = GetMaxBoundEdgePosX();
-    firstFunc = data_ov013_0213ba18;
+    firstFunc = func_ov013_0213ba18_inline();
     if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) (&mCurrentFunc), &firstFunc)) {
         if (mUnk_5c.x < middleBound) {
             mHandlerParam = 0x10000;
@@ -838,7 +1286,7 @@ BOOL KoopaNew::TrySetJumpDirection() {
             mHandlerParam = 0;
         }
     } else {
-        Unk021388a8Fn secondFunc = data_ov013_0213ba28;
+        Unk021388a8Fn secondFunc = func_ov013_0213ba28_inline();
         if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) (&mCurrentFunc), &secondFunc)) {
             if (mUnk_cc.x < 0) {
                 if (leftEdge <= innerMin - 0x18000) {
@@ -898,7 +1346,7 @@ BOOL KoopaNew::func_ov013_02136b5c() {
         }
         if (mFaceTimer > 0) {
             if (TryFaceAfterTimer() != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213ba40, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213ba40_inline(), 1);
                 return 1;
             }
         } else {
@@ -928,7 +1376,7 @@ BOOL KoopaNew::AdvanceUntilFlag() {
     } else if (funcStep != -1) {
         if ((data_0208af3c & (1ULL << (mUnk_33c - 1))) != 0) {
             mHandlerParam = 0;
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b9b8, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b9b8_inline(), 1);
         }
     }
     return 1;
@@ -953,9 +1401,9 @@ BOOL KoopaNew::AdvanceFallToGround() {
         if (ownPos.func_ov000_020a6d3c(&groundPos) != 0) {
             if (mUnk_5c.y - groundPos.y <= 0x2000) {
                 if (mKind == 1) {
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b9b0, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b9b0_inline(), 1);
                 } else {
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b9a8, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b9a8_inline(), 1);
                 }
             }
         }
@@ -1045,7 +1493,7 @@ BOOL KoopaNew::func_ov013_02136690() {
                 func_02012398(218, &mUnk_5c);
             }
             if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b9a0, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b9a0_inline(), 1);
             }
         }
     }
@@ -1078,7 +1526,7 @@ BOOL KoopaNew::func_ov013_02136528() {
             (this->*mMoveEventsFunc)();
             UpdateHeadAngleTowardSlotObject();
             if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b998, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b998_inline(), 1);
             }
         }
     }
@@ -1147,13 +1595,13 @@ BOOL KoopaNew::AdvanceBarrage() {
         mBarrageIndex = 0;
         mFirstEmitterHandle = 0;
         mSecondEmitterHandle = 0;
-        Unk021388a8FnA creatorFunc = data_ov013_0213b7c8;
+        Unk021388a8FnA creatorFunc = func_ov013_0213b7c8_inline();
         mParticleKind = 3;
         mCreateObjectFunc = creatorFunc;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
         ClearShakesWrapper();
-        Unk021388a8FnA creatorFunc = data_ov013_0213b708;
+        Unk021388a8FnA creatorFunc = func_ov013_0213b708_inline();
         mParticleKind = 2;
         mCreateObjectFunc = creatorFunc;
     } else if (funcStep == 1) {
@@ -1185,7 +1633,7 @@ BOOL KoopaNew::AdvanceBarrage() {
         }
         if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
             mAttackTimer = 12;
-            mTimerFunc = data_ov013_0213b978;
+            mTimerFunc = func_ov013_0213b978_inline();
             StartMoveToEdge();
         }
     }
@@ -1217,7 +1665,7 @@ BOOL KoopaNew::AdvanceMoveToEdge() {
         (this->*mMoveEventsFunc)();
         if (mFaceTimer > 0) {
             if (TryFaceAfterTimer() != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b970, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b970_inline(), 1);
                 return 1;
             }
         } else {
@@ -1228,12 +1676,12 @@ BOOL KoopaNew::AdvanceMoveToEdge() {
         UpdateHeadAngleTowardSlotObject();
         s32 edgeResult = GetEdgeReached();
         if (edgeResult == 1) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b968, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b968_inline(), 1);
         } else if (edgeResult == 2) {
             mPendingDirection = -1;
             mMoveDirection = 0;
             StartThrowTimer();
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b960, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b960_inline(), 1);
         }
     }
     return 1;
@@ -1335,7 +1783,7 @@ BOOL KoopaNew::AdvanceJump() {
             BOOL hasGround = ownPos.func_ov000_020a6d3c(&groundPos);
             if (mUnk_cc.y < 0 && hasGround != 0) {
                 if (mUnk_5c.y - groundPos.y <= 0x10000) {
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b720, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b720_inline(), 1);
                     return 1;
                 }
             }
@@ -1346,7 +1794,7 @@ BOOL KoopaNew::AdvanceJump() {
         } else {
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b938, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b938_inline(), 1);
                     return 1;
                 }
             } else {
@@ -1381,7 +1829,7 @@ BOOL KoopaNew::AdvanceLanding() {
             }
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b930, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b930_inline(), 1);
                     return 1;
                 }
             } else {
@@ -1444,7 +1892,7 @@ BOOL KoopaNew::func_ov013_02135710() {
             }
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b920, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b920_inline(), 1);
                     return 1;
                 }
             } else {
@@ -1494,7 +1942,7 @@ BOOL KoopaNew::func_ov013_021354c8() {
             } else if (framePos <= 0xd000 || framePos >= 0x32000) {
                 if (mFaceTimer > 0) {
                     if (TryFaceAfterTimer() != 0) {
-                        SetKoopaNewCurrentFunc(this, data_ov013_0213b918, 1);
+                        SetKoopaNewCurrentFunc(this, func_ov013_0213b918_inline(), 1);
                         return 1;
                     }
                 } else {
@@ -1550,7 +1998,7 @@ BOOL KoopaNew::AdvanceThrows() {
             }
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, data_ov013_0213b790, 1);
+                    SetKoopaNewCurrentFunc(this, func_ov013_0213b790_inline(), 1);
                     return 1;
                 }
             } else {
@@ -1679,7 +2127,7 @@ BOOL KoopaNew::func_ov013_02134dd4() {
             mMainCollider.func_ov000_020a46bc();
             (this->*mSetHeadBoxFunc)();
             mHeadCollider.func_ov000_020a46bc();
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b900, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b900_inline(), 1);
         } else if (mUnk_9c.mUnk_06 <= gFacingAngleByDirection[1]) {
             mUnk_9c.mUnk_06 = gFacingAngleByDirection[1];
             (this->*mSetBodyBoxFunc)();
@@ -1688,7 +2136,7 @@ BOOL KoopaNew::func_ov013_02134dd4() {
             mHeadCollider.func_ov000_020a46bc();
             mMoveDirection = 0;
             mHandlerParam = 0;
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b8f8, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b8f8_inline(), 1);
         }
     }
     return 1;
@@ -1731,7 +2179,7 @@ BOOL KoopaNew::func_ov013_02134be4() {
             (this->*mSetHeadBoxFunc)();
             mHeadCollider.func_ov000_020a46bc();
             if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b780, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b780_inline(), 1);
             }
         }
     }
@@ -1773,7 +2221,7 @@ BOOL KoopaNew::func_ov013_02134a44() {
         }
         UpdateHeadAngleTowardSlotObject();
         if (mUnk_2bd != func_ov000_0209acd4(this, &mUnk_5c)) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b8e8, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b8e8_inline(), 1);
         }
     }
     return 1;
@@ -1804,7 +2252,7 @@ BOOL KoopaNew::AdvanceReduceSpeedToStop() {
         } else {
             mUnk_cc.x = 0;
             if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b8e0, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b8e0_inline(), 1);
             }
         }
     }
@@ -1856,7 +2304,7 @@ BOOL KoopaNew::func_ov013_021346c8() {
             mSlotObject->EnterDefaultAction();
             mSlotObject->TryJumpWithSpeed(0x5000, 0, 1, 1, 0);
             func_ov013_021372c0();
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b758, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b758_inline(), 1);
         }
     }
     return 1;
@@ -1919,7 +2367,7 @@ BOOL KoopaNew::func_ov013_021343c8() {
             mScaleFactor = 0x7800;
             func_ov013_021372c0();
             mSlotObject->EnterDefaultAction();
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b8d0, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b8d0_inline(), 1);
         }
     }
     return 1;
@@ -1947,7 +2395,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
             func_ov013_02134054_inline(&burstPos, mUnk_5c.x, mUnk_5c.y + 0x18000, mUnk_5c.z);
             ResetPieces(&burstPos, (s8 *) gBreakPieceIndices, 8);
             mTimer = 200;
-            mDrawFunc = data_ov013_0213b940;
+            mDrawFunc = func_ov013_0213b940_inline();
             mCurrentFuncStep = 2;
         }
     } else if (funcStep == 2) {
@@ -2021,7 +2469,7 @@ BOOL KoopaNew::func_ov013_02133f00() {
     } else if (funcStep != -1) {
         func_v31();
         if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b8b8, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b8b8_inline(), 1);
         }
     }
     return 1;
@@ -2089,9 +2537,9 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage() {
         }
         if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
             if (func_ov000_0209acd4(this, &mUnk_5c) != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b948, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b948_inline(), 1);
             } else {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b770, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b770_inline(), 1);
             }
         }
     }
@@ -2162,9 +2610,9 @@ BOOL KoopaNew::AdvanceRecoilAfterContact() {
         }
         if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
             if (func_ov000_0209acd4(this, &mUnk_5c) != 0) {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b7f0, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b7f0_inline(), 1);
             } else {
-                SetKoopaNewCurrentFunc(this, data_ov013_0213b898, 1);
+                SetKoopaNewCurrentFunc(this, func_ov013_0213b898_inline(), 1);
             }
         }
     }
@@ -2294,7 +2742,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind() {
         func_ov000_0209c85c();
         if (mUnk_5c.y + 0x50000 < data_ov000_020cae0c[data_02085a7c] - 0x4000) {
             UpdateEmittersAtSlotHeight();
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b890, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b890_inline(), 1);
         }
     }
     return 1;
@@ -2329,7 +2777,7 @@ BOOL KoopaNew::func_ov013_0213340c() {
             mTimer--;
         }
         if (func_ov013_02133008_inline(mTimer)) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213b838, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213b838_inline(), 1);
         }
     }
     return 1;
@@ -2403,7 +2851,7 @@ BOOL KoopaNew::func_ov013_02133008() {
         UpdateEmittersAtSlotHeight();
         func_02012314(220, &mUnk_5c);
         mSecondModel.func_02019440(0, 0, 0x800, 0);
-        mDrawFunc = data_ov013_0213b808;
+        mDrawFunc = func_ov013_0213b808_inline();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
         func_ov000_02099884(1);
@@ -2679,7 +3127,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind() {
             mTimer--;
         }
         if (func_ov013_02132570_inline(mTimer)) {
-            SetKoopaNewCurrentFunc(this, data_ov013_0213ba30, 1);
+            SetKoopaNewCurrentFunc(this, func_ov013_0213ba30_inline(), 1);
         }
     }
     return 1;
@@ -2689,7 +3137,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
-        mDrawFunc = data_ov013_0213b910;
+        mDrawFunc = func_ov013_0213b910_inline();
         UnkStruct_02039208 burstPos;
         func_ov013_021322f4_inline(&burstPos, mUnk_5c.x, data_ov000_020cad94[data_02085a7c] - 0x90000, mUnk_5c.z);
         mFirstEmitterHandle = 0;
@@ -2894,14 +3342,14 @@ BOOL KoopaNew::TryStartBarrage() {
     if (func_ov013_0213886c() == 0) {
         return 0;
     }
-    SetKoopaNewCurrentFunc(this, data_ov013_0213b858, 1);
-    mTryInterruptFunc = data_ov013_0213b8c0;
+    SetKoopaNewCurrentFunc(this, func_ov013_0213b858_inline(), 1);
+    mTryInterruptFunc = func_ov013_0213b8c0_inline();
     return 1;
 }
 
 void KoopaNew::SetupKindFuncs() {
     if (mUnk_0c == 0x83) {
-        void (KoopaNew::*createObjectFunc)(UnkStruct_02039208 *);
+        Unk021388a8FnA createObjectFunc;
         Unk021388a8Fn headBoxFunc;
         Unk021388a8Fn secondBodyBoxFunc;
         Unk021388a8Fn thirdBodyBoxFunc;
@@ -2910,31 +3358,31 @@ void KoopaNew::SetupKindFuncs() {
         Unk021388a8Fn impactFunc;
         mKind = 0;
         mScaleIndex = 0;
-        mDrawFunc = data_ov013_0213b958;
-        mTimerFunc = data_ov013_0213b980;
-        mTryActionFunc = data_ov013_0213b9c0;
-        createObjectFunc = data_ov013_0213b9c8;
+        mDrawFunc = func_ov013_0213b958_inline();
+        mTimerFunc = func_ov013_0213b980_inline();
+        mTryActionFunc = func_ov013_0213b9c0_inline();
+        func_ov013_0213b9c8_inline(&createObjectFunc);
         mParticleKind = 0;
         mCreateObjectFunc = createObjectFunc;
-        mTryInterruptFunc = data_ov013_0213b9e8;
-        mEdgeReachedFunc = data_ov013_0213b9f8;
-        mContactFunc = data_ov013_0213ba20;
-        fourthBodyBoxFunc = data_ov013_0213b710;
-        thirdBodyBoxFunc = data_ov013_0213b990;
-        secondBodyBoxFunc = data_ov013_0213b7d8;
-        headBoxFunc = data_ov013_0213b7e0;
-        mSetBodyBoxFunc = data_ov013_0213ba48;
+        mTryInterruptFunc = func_ov013_0213b9e8_inline();
+        mEdgeReachedFunc = func_ov013_0213b9f8_inline();
+        mContactFunc = func_ov013_0213ba20_inline();
+        func_ov013_0213b710_inline(&fourthBodyBoxFunc);
+        func_ov013_0213b990_inline(&thirdBodyBoxFunc);
+        func_ov013_0213b7d8_inline(&secondBodyBoxFunc);
+        func_ov013_0213b7e0_inline(&headBoxFunc);
+        mSetBodyBoxFunc = func_ov013_0213ba48_inline();
         mSetHeadBoxFunc = headBoxFunc;
         mSetSecondBodyBoxFunc = secondBodyBoxFunc;
         mSetThirdBodyBoxFunc = thirdBodyBoxFunc;
         mSetFourthBodyBoxFunc = fourthBodyBoxFunc;
-        impactFunc = data_ov013_0213b7b0;
-        startMoveEventsFunc = data_ov013_0213b7b8;
-        mMoveEventsFunc = data_ov013_0213b7c0;
+        func_ov013_0213b7b0_inline(&impactFunc);
+        func_ov013_0213b7b8_inline(&startMoveEventsFunc);
+        mMoveEventsFunc = func_ov013_0213b7c0_inline();
         mStartMoveEventsFunc = startMoveEventsFunc;
         mImpactFunc = impactFunc;
     } else if (mUnk_0c == 0x84) {
-        void (KoopaNew::*createObjectFunc)(UnkStruct_02039208 *);
+        Unk021388a8FnA createObjectFunc;
         Unk021388a8Fn headBoxFunc;
         Unk021388a8Fn secondBodyBoxFunc;
         Unk021388a8Fn thirdBodyBoxFunc;
@@ -2943,31 +3391,31 @@ void KoopaNew::SetupKindFuncs() {
         Unk021388a8Fn impactFunc;
         mKind = 1;
         mScaleIndex = 0;
-        mDrawFunc = data_ov013_0213b7a8;
-        mTimerFunc = data_ov013_0213b7a0;
-        mTryActionFunc = data_ov013_0213b928;
-        createObjectFunc = data_ov013_0213b798;
+        mDrawFunc = func_ov013_0213b7a8_inline();
+        mTimerFunc = func_ov013_0213b7a0_inline();
+        mTryActionFunc = func_ov013_0213b928_inline();
+        func_ov013_0213b798_inline(&createObjectFunc);
         mParticleKind = 0;
         mCreateObjectFunc = createObjectFunc;
-        mTryInterruptFunc = data_ov013_0213b740;
-        mEdgeReachedFunc = data_ov013_0213b908;
-        mContactFunc = data_ov013_0213b750;
-        fourthBodyBoxFunc = data_ov013_0213b8b0;
-        thirdBodyBoxFunc = data_ov013_0213ba60;
-        secondBodyBoxFunc = data_ov013_0213b828;
-        headBoxFunc = data_ov013_0213b8c8;
-        mSetBodyBoxFunc = data_ov013_0213b778;
+        mTryInterruptFunc = func_ov013_0213b740_inline();
+        mEdgeReachedFunc = func_ov013_0213b908_inline();
+        mContactFunc = func_ov013_0213b750_inline();
+        func_ov013_0213b8b0_inline(&fourthBodyBoxFunc);
+        func_ov013_0213ba60_inline(&thirdBodyBoxFunc);
+        func_ov013_0213b828_inline(&secondBodyBoxFunc);
+        func_ov013_0213b8c8_inline(&headBoxFunc);
+        mSetBodyBoxFunc = func_ov013_0213b778_inline();
         mSetHeadBoxFunc = headBoxFunc;
         mSetSecondBodyBoxFunc = secondBodyBoxFunc;
         mSetThirdBodyBoxFunc = thirdBodyBoxFunc;
         mSetFourthBodyBoxFunc = fourthBodyBoxFunc;
-        impactFunc = data_ov013_0213b888;
-        startMoveEventsFunc = data_ov013_0213b800;
-        mMoveEventsFunc = data_ov013_0213b8a8;
+        func_ov013_0213b888_inline(&impactFunc);
+        func_ov013_0213b800_inline(&startMoveEventsFunc);
+        mMoveEventsFunc = func_ov013_0213b8a8_inline();
         mStartMoveEventsFunc = startMoveEventsFunc;
         mImpactFunc = impactFunc;
     } else if (mUnk_0c == 0x85) {
-        void (KoopaNew::*createObjectFunc)(UnkStruct_02039208 *);
+        Unk021388a8FnA createObjectFunc;
         Unk021388a8Fn headBoxFunc;
         Unk021388a8Fn secondBodyBoxFunc;
         Unk021388a8Fn thirdBodyBoxFunc;
@@ -2976,27 +3424,27 @@ void KoopaNew::SetupKindFuncs() {
         Unk021388a8Fn impactFunc;
         mKind = 2;
         mScaleIndex = 1;
-        mDrawFunc = data_ov013_0213b818;
-        mTimerFunc = data_ov013_0213b820;
-        mTryActionFunc = data_ov013_0213b840;
-        createObjectFunc = data_ov013_0213ba58;
+        mDrawFunc = func_ov013_0213b818_inline();
+        mTimerFunc = func_ov013_0213b820_inline();
+        mTryActionFunc = func_ov013_0213b840_inline();
+        func_ov013_0213ba58_inline(&createObjectFunc);
         mParticleKind = 1;
         mCreateObjectFunc = createObjectFunc;
-        mTryInterruptFunc = data_ov013_0213b8d8;
-        mEdgeReachedFunc = data_ov013_0213ba00;
-        mContactFunc = data_ov013_0213b988;
-        fourthBodyBoxFunc = data_ov013_0213b7d0;
-        thirdBodyBoxFunc = data_ov013_0213b700;
-        secondBodyBoxFunc = data_ov013_0213ba50;
-        headBoxFunc = data_ov013_0213ba08;
-        mSetBodyBoxFunc = data_ov013_0213b9d0;
+        mTryInterruptFunc = func_ov013_0213b8d8_inline();
+        mEdgeReachedFunc = func_ov013_0213ba00_inline();
+        mContactFunc = func_ov013_0213b988_inline();
+        func_ov013_0213b7d0_inline(&fourthBodyBoxFunc);
+        func_ov013_0213b700_inline(&thirdBodyBoxFunc);
+        func_ov013_0213ba50_inline(&secondBodyBoxFunc);
+        func_ov013_0213ba08_inline(&headBoxFunc);
+        mSetBodyBoxFunc = func_ov013_0213b9d0_inline();
         mSetHeadBoxFunc = headBoxFunc;
         mSetSecondBodyBoxFunc = secondBodyBoxFunc;
         mSetThirdBodyBoxFunc = thirdBodyBoxFunc;
         mSetFourthBodyBoxFunc = fourthBodyBoxFunc;
-        impactFunc = data_ov013_0213b738;
-        startMoveEventsFunc = data_ov013_0213b728;
-        mMoveEventsFunc = data_ov013_0213b718;
+        func_ov013_0213b738_inline(&impactFunc);
+        func_ov013_0213b728_inline(&startMoveEventsFunc);
+        mMoveEventsFunc = func_ov013_0213b718_inline();
         mStartMoveEventsFunc = startMoveEventsFunc;
         mImpactFunc = impactFunc;
     }
@@ -3021,7 +3469,7 @@ void KoopaNew::InitTimersAndStartFirstFunc() {
     mJumpTimer = 2;
     mThrowTimer = 4;
     if (mKind == 2) {
-        SetKoopaNewCurrentFunc(this, data_ov013_0213b748, 1);
+        SetKoopaNewCurrentFunc(this, func_ov013_0213b748_inline(), 1);
         return;
     }
     u32 paramFlags = mUnk_08 & 0xf;
@@ -3029,7 +3477,7 @@ void KoopaNew::InitTimersAndStartFirstFunc() {
         ToggleDirectionAndStartMoveToEdge();
         return;
     }
-    SetKoopaNewCurrentFunc(this, data_ov013_0213b788, 1);
+    SetKoopaNewCurrentFunc(this, func_ov013_0213b788_inline(), 1);
 }
 
 void KoopaNew::RefreshBounds() {
@@ -3252,7 +3700,8 @@ BOOL KoopaNew::func_v20() {
     if (mIsEdgeZoomRequested != 0) {
         RequestEdgeZoom(mUnk_5c.x);
     }
-    Unk0212f900A listedFuncs = data_ov013_0213b760;
+    Unk0212f900A listedFuncs;
+    *(Unk021388a8FnD *) &listedFuncs = func_ov013_0213b760_inline();
     if (!func_021388a8_v20_inline(&mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
         UnkStruct_02039208 focusPos;
         focusPos.func_ov010_02105640_inline(mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);

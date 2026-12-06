@@ -10,7 +10,4 @@ struct Unk0210e740A {
     /* 08 */ s16 mUnk_08;
 };
 
-extern Unk02020608Fn1 data_ov010_02127e30;
-extern Unk02020608Fn1 data_ov010_02127e28;
-extern Unk02020608Fn1 data_ov010_02127e40;
 extern u32 data_ov010_0212279c[][2];

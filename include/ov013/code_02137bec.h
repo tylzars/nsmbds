@@ -43,7 +43,6 @@ public:
     void func_ov013_02138c8c();
     BOOL func_ov013_02138c84();
     BOOL func_ov013_02138c7c();
-    BOOL func_ov013_02138b64();
     BOOL SetCurrentFunc(Unk02138b6cFn b, s32 c);
 
     /* 3f4 */ UnkStruct_02019948 mModel;
@@ -80,10 +79,5 @@ BOOL LoadKoopafire1NsbmdAndNsbta();
 
 extern const s32 gVerticalOffsetsAndVelocities[];
 extern const s32 gEmitterIdPairs[][2];
-extern Unk021388a8Fn data_ov013_0213b7e8;
-extern Unk021388a8Fn data_ov013_0213b810;
-extern Unk021388a8Fn data_ov013_0213b830;
-extern Unk021388a8Fn data_ov013_0213b8a0;
-extern Unk021388a8Fn data_ov013_0213b950;
 extern s8 data_ov013_0213be60;
 extern s8 gDefeatProgress;

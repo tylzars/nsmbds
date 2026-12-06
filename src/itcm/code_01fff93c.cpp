@@ -219,6 +219,6 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
     mUnk_54.x = 0;
     mUnk_54.y = 0;
     mUnk_54.z = 0;
-    func_01fff93c_inlineB((u8 *) this, &data_ov000_020cab5c[mUnk_9a]);
+    func_01fff93c_inlineB((u8 *) this, (const Unk020cac04 *) &data_ov000_020cab5c[mUnk_9a]);
     return c;
 }

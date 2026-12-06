@@ -8,8 +8,3 @@ struct Unk0213b42c {
 };
 
 extern const u32 gKindParticleIds[][5];
-extern Unk021388a8Fn data_ov013_0213b7f0;
-extern Unk021388a8Fn data_ov013_0213b808;
-extern Unk021388a8Fn data_ov013_0213b838;
-extern Unk021388a8Fn data_ov013_0213b890;
-extern Unk021388a8Fn data_ov013_0213b898;

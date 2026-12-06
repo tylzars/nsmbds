@@ -29,7 +29,7 @@ src/ov040/code_02144e80_ov040.cpp:
     .init       start:0x02146654 end:0x021466bc
     .rodata     start:0x021464b0 end:0x02146544
     .ctor       start:0x021466c0 end:0x021466c4
-    .data       start:0x021469b0 end:0x02146ad8
+    .data       start:0x02146990 end:0x02146ad8
     .bss        start:0x02146c40 end:0x02146c58
 
 // provisional: file name and boundaries

@@ -25,6 +25,7 @@ struct Unk020a94c8D {
 class UnkStruct_020391e8;
 
 typedef u32 (UnkStruct_020a6c28::*Unk020a8d20Fn)();
+typedef void (UnkStruct_020a6c28::*Unk020a6c28VFn)();
 
 extern s32 data_ov000_020cab18;
 extern Unk020cac04Fn data_ov000_020cabec;

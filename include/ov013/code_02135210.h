@@ -18,16 +18,3 @@ typedef void (KoopaNew::*Unk021388a8FnA)(UnkStruct_02039208 *);
 
 void AddModelProjectileWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
 
-extern Unk021388a8Fn data_ov013_0213b720;
-extern Unk021388a8Fn data_ov013_0213b790;
-extern Unk021388a8FnA data_ov013_0213b708;
-extern Unk021388a8FnA data_ov013_0213b7c8;
-extern Unk021388a8Fn data_ov013_0213b918;
-extern Unk021388a8Fn data_ov013_0213b920;
-extern Unk021388a8Fn data_ov013_0213b930;
-extern Unk021388a8Fn data_ov013_0213b938;
-extern Unk021388a8Fn data_ov013_0213b960;
-extern Unk021388a8Fn data_ov013_0213b968;
-extern Unk021388a8Fn data_ov013_0213b970;
-extern Unk021388a8Fn data_ov013_0213b978;
-extern Unk021388a8Fn data_ov013_0213b998;

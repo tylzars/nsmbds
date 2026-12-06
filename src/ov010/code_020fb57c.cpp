@@ -9,6 +9,10 @@
 #include "ov010/code_020fad9c.h"
 #include "ov010/code_020fc2b4.h"
 #include "ov010/code_02108bec.h"
+#include "ov054/code_0216f6c4_ov054.h"
+
+extern u8 data_ov010_021277bc[12];
+extern u8 data_ov010_021277c8[12];
 
 static inline BOOL func_ov010_020fc2b4_inline(void) {
     return data_02085a84 != 0;
@@ -19,6 +23,96 @@ UnkStruct_02127840 *func_ov010_020fc95c(void) {
 }
 
 u8 data_ov010_021277c8[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
+
+u8 *data_ov010_0212771c[2] = {data_ov010_021277c8, data_ov010_021277bc};
+Unk0200bed4A *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
+Unk0200bed4A *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
+static inline Unk02127840Fn func_ov010_021276ec_inline() {
+    return &UnkStruct_02127840::func_ov010_020fc54c;
+}
+static inline Unk02127840Fn func_ov010_021276f4_inline() {
+    return &UnkStruct_02127840::InitDropIn;
+}
+static inline Unk02127840Fn func_ov010_02127774_inline() {
+    return &UnkStruct_02127840::InitScaleIn;
+}
+static inline Unk02127840Fn func_ov010_021276dc_inline() {
+    return &UnkStruct_02127840::InitSlideInWithHold;
+}
+
+
+static inline Unk02127840Fn func_ov010_021277b4_inline() {
+    return &UnkStruct_02127840::InitDropInWithHold;
+}
+
+static inline Unk02127840Fn func_ov010_021277ac_inline() {
+    return &UnkStruct_02127840::AdvanceHoldThenSlide;
+}
+
+static inline Unk02127840Fn func_ov010_021277a4_inline() {
+    return &UnkStruct_02127840::InitRecordAndY;
+}
+
+static inline Unk02127840Fn func_ov010_0212779c_inline() {
+    return &UnkStruct_02127840::NopDraw;
+}
+
+static inline Unk02127840Fn func_ov010_02127794_inline() {
+    return &UnkStruct_02127840::DrawAtPosition;
+}
+
+static inline Unk02127840Fn func_ov010_0212778c_inline() {
+    return &UnkStruct_02127840::DrawWithStretch;
+}
+
+static inline Unk02127840Fn func_ov010_02127784_inline() {
+    return &UnkStruct_02127840::DrawAtScreenCenter;
+}
+
+static inline Unk02127840Fn func_ov010_0212777c_inline() {
+    return &UnkStruct_02127840::DrawAtCenterX;
+}
+
+static inline Unk02127840Fn func_ov010_02127714_inline() {
+    return &UnkStruct_02127840::DrawAtPosition;
+}
+
+static inline Unk02127840Fn func_ov010_0212776c_inline() {
+    return &UnkStruct_02127840::DrawWithStretch;
+}
+
+u32 data_ov010_0212770c[2] = {0x692, 0x68e};
+
+static inline Unk02127840Fn func_ov010_0212775c_inline() {
+    return &UnkStruct_02127840::InitSlideIn;
+}
+
+u32 data_ov010_02127704[2] = {0xc5060693, 0xc504068f};
+
+u32 data_ov010_0212774c[2] = {0xc5080696, 0xc5050691};
+
+static inline Unk02127840Fn func_ov010_02127744_inline() {
+    return &UnkStruct_02127840::AdvanceDropInAndOut;
+}
+
+static inline Unk02127840Fn func_ov010_02127734_inline() {
+    return &UnkStruct_02127840::AdvanceScaleOrRequestEnd;
+}
+
+static inline Unk02127840Fn func_ov010_0212773c_inline() {
+    return &UnkStruct_02127840::AdvanceScaleInThenCompare;
+}
+
+static inline Unk02127840Fn func_ov010_0212772c_inline() {
+    return &UnkStruct_02127840::AdvanceSlideInAndOut;
+}
+
+static inline Unk02127840Fn func_ov010_02127724_inline() {
+    return &UnkStruct_02127840::AdvanceHoldThenDrop;
+}
+
+
+
 
 s32 UnkStruct_02127840::func_v0() {
     u32 argument = mUnk_08;
@@ -39,9 +133,9 @@ s32 UnkStruct_02127840::func_v0() {
             data_02088b78 = 0;
         }
     }
-    static Unk02127840Fn handlers[7] = {data_ov010_021276ec, data_ov010_0212775c, data_ov010_021276f4,
-                                        data_ov010_02127774, data_ov010_021277a4, data_ov010_021276dc,
-                                        data_ov010_021277b4};
+    static Unk02127840Fn handlers[7] = {func_ov010_021276ec_inline(), func_ov010_0212775c_inline(), func_ov010_021276f4_inline(),
+                                        func_ov010_02127774_inline(), func_ov010_021277a4_inline(), func_ov010_021276dc_inline(),
+                                        func_ov010_021277b4_inline()};
     (this->*handlers[mState])();
     return 1;
 }
@@ -53,14 +147,19 @@ s32 UnkStruct_02127840::func_v3() {
     return 1;
 }
 
+
 void UnkStruct_02127840::func_v12() {}
 
 s32 UnkStruct_02127840::func_v9() {
-    static Unk02127840Fn handlers[7] = {data_ov010_0212779c, data_ov010_02127794, data_ov010_0212778c,
-                                        data_ov010_02127784, data_ov010_0212777c, data_ov010_02127714,
-                                        data_ov010_0212776c};
+    static Unk02127840Fn handlers[7] = {func_ov010_0212779c_inline(), func_ov010_02127794_inline(), func_ov010_0212778c_inline(),
+                                        func_ov010_02127784_inline(), func_ov010_0212777c_inline(), func_ov010_02127714_inline(),
+                                        func_ov010_0212776c_inline()};
     (this->*handlers[mState])();
     return 1;
+}
+
+static inline Unk02127840Fn func_ov010_021276fc_inline() {
+    return &UnkStruct_02127840::func_ov010_020fc2b4;
 }
 
 Unk021277d4 data_ov010_021277d4 = {func_ov010_020fc95c, 0x190012, 0};
@@ -68,12 +167,14 @@ Unk021277d4 data_ov010_021277d4 = {func_ov010_020fc95c, 0x190012, 0};
 u8 data_ov010_021277bc[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
 
 s32 UnkStruct_02127840::func_v6() {
-    static Unk02127840Fn handlers[7] = {data_ov010_021276fc, data_ov010_0212772c, data_ov010_02127744,
-                                        data_ov010_02127734, data_ov010_0212773c, data_ov010_021277ac,
-                                        data_ov010_02127724};
+    static Unk02127840Fn handlers[7] = {func_ov010_021276fc_inline(), func_ov010_0212772c_inline(), func_ov010_02127744_inline(),
+                                        func_ov010_02127734_inline(), func_ov010_0212773c_inline(), func_ov010_021277ac_inline(),
+                                        func_ov010_02127724_inline()};
     (this->*handlers[mState])();
     return 1;
 }
+
+Unk0200bed4A *data_ov010_02127754[2] = {data_ov052_0215c828, data_ov052_0215c828};
 
 s32 gOvershootScales[11] = {2048, 2432, 2816, 3200, 3584, 3968, 4352, 4736, 4352, 4096, 0};
 

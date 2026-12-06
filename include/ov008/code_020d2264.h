@@ -263,8 +263,10 @@ public:
     /* 22fb */ u8 mUnk_22fb;
 };
 
-extern void (UnkStruct_020d2264::*data_ov008_020ee65c[])();
-extern void (UnkStruct_020d2264::*data_ov008_020ee6fc[])();
+typedef void (UnkStruct_020d2264::*Unk020d2264Fn)();
+
+extern Unk020d2264Fn data_ov008_020ee65c[];
+extern Unk020d2264Fn data_ov008_020ee6fc[];
 
 void func_ov008_020d24b0(Unk020d23b4 *a);
 extern u32 data_ov008_020e93ec[2];

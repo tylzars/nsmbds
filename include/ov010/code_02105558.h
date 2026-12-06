@@ -11,30 +11,6 @@ struct Unk02105558A {
     /* 0c */ s16 mUnk_0c;
 };
 
-extern Unk02020608Fn1 data_ov010_02127c10;
-extern Unk02020608Fn1 data_ov010_02127c28;
-extern Unk02020608Fn1 data_ov010_02127c08;
-extern Unk02020608Fn1 data_ov010_02128048;
-extern Unk02020608Fn1 data_ov010_02127c30;
-extern Unk02020608Fn1 data_ov010_02127c40;
-extern Unk02020608Fn1 data_ov010_02127c50;
-extern Unk02020608Fn1 data_ov010_02127c48;
-extern Unk02020608Fn1 data_ov010_02127c58;
-extern Unk02020608Fn1 data_ov010_02127c80;
-extern Unk02020608Fn1 data_ov010_021280d8;
-extern Unk02020608Fn1 data_ov010_021280c8;
-extern Unk02020608Fn1 data_ov010_021280b8;
-extern Unk02020608Fn1 data_ov010_021280a0;
-extern Unk02020608Fn1 data_ov010_02127c68;
-extern Unk02020608Fn1 data_ov010_02127a50;
-extern Unk02020608Fn1 data_ov010_02127c90;
-extern Unk02020608Fn1 data_ov010_02127c88;
-extern Unk02020608Fn1 data_ov010_02127a80;
-extern Unk02020608Fn1 data_ov010_02127ca8;
-extern Unk02020608Fn1 data_ov010_02128120;
-extern Unk02020608Fn1 data_ov010_02127c98;
-extern Unk02020608Fn1 data_ov010_02127cc0;
-extern Unk02020608Fn1 data_ov010_02128148;
 extern s32 data_ov010_021226b0[];
 
 void func_ov010_0211f184(UnkStruct_021284e8 *object, Unk02105558A *actionArgument);

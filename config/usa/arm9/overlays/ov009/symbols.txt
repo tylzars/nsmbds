@@ -594,14 +594,14 @@ _ZTV18UnkStruct_020d4968 kind:data(word[4]) addr:0x020dab84
 @5259 kind:data(any) addr:0x020dabac local
 data_ov009_020dabb4 kind:data(any) addr:0x020dabb4
 _ZTV18UnkStruct_020d5238 kind:data(word[22]) addr:0x020dabc0
-data_ov009_020dac18 kind:data(any) addr:0x020dac18
-data_ov009_020dac20 kind:data(any) addr:0x020dac20
-data_ov009_020dac28 kind:data(any) addr:0x020dac28
-data_ov009_020dac30 kind:data(any) addr:0x020dac30
-data_ov009_020dac38 kind:data(any) addr:0x020dac38
-data_ov009_020dac40 kind:data(any) addr:0x020dac40
-data_ov009_020dac48 kind:data(any) addr:0x020dac48
-data_ov009_020dac50 kind:data(any) addr:0x020dac50
+@1575 kind:data(any) addr:0x020dac18 local
+@1581 kind:data(any) addr:0x020dac20 local
+@1569 kind:data(any) addr:0x020dac28 local
+@1563 kind:data(any) addr:0x020dac30 local
+@1605 kind:data(any) addr:0x020dac38 local
+@1599 kind:data(any) addr:0x020dac40 local
+@1593 kind:data(any) addr:0x020dac48 local
+@1587 kind:data(any) addr:0x020dac50 local
 data_ov009_020dac58 kind:data(any) addr:0x020dac58
 _ZTV18UnkStruct_020d52d0 kind:data(word[22]) addr:0x020dac64
 @5263 kind:data(any) addr:0x020dacbc local
@@ -610,50 +610,50 @@ _ZTV18UnkStruct_020d52d0 kind:data(word[22]) addr:0x020dac64
 @5259 kind:data(any) addr:0x020dacd4 local
 data_ov009_020dacdc kind:data(any) addr:0x020dacdc
 _ZTV18UnkStruct_020d598c kind:data(word[22]) addr:0x020dace8
-data_ov009_020dad40 kind:data(any) addr:0x020dad40
-data_ov009_020dad48 kind:data(any) addr:0x020dad48
-data_ov009_020dad50 kind:data(any) addr:0x020dad50
-data_ov009_020dad58 kind:data(any) addr:0x020dad58
-data_ov009_020dad60 kind:data(any) addr:0x020dad60
-data_ov009_020dad68 kind:data(any) addr:0x020dad68
-data_ov009_020dad70 kind:data(any) addr:0x020dad70
-data_ov009_020dad78 kind:data(any) addr:0x020dad78
-data_ov009_020dad80 kind:data(any) addr:0x020dad80
-data_ov009_020dad88 kind:data(any) addr:0x020dad88
-data_ov009_020dad90 kind:data(any) addr:0x020dad90
-data_ov009_020dad98 kind:data(any) addr:0x020dad98
-data_ov009_020dada0 kind:data(any) addr:0x020dada0
-data_ov009_020dada8 kind:data(any) addr:0x020dada8
-data_ov009_020dadb0 kind:data(any) addr:0x020dadb0
-data_ov009_020dadb8 kind:data(any) addr:0x020dadb8
-data_ov009_020dadc0 kind:data(any) addr:0x020dadc0
-data_ov009_020dadc8 kind:data(any) addr:0x020dadc8
-data_ov009_020dadd0 kind:data(any) addr:0x020dadd0
-data_ov009_020dadd8 kind:data(any) addr:0x020dadd8
-data_ov009_020dade0 kind:data(any) addr:0x020dade0
-data_ov009_020dade8 kind:data(any) addr:0x020dade8
-data_ov009_020dadf0 kind:data(any) addr:0x020dadf0
-data_ov009_020dadf8 kind:data(any) addr:0x020dadf8
-data_ov009_020dae00 kind:data(any) addr:0x020dae00
-data_ov009_020dae08 kind:data(any) addr:0x020dae08
-data_ov009_020dae10 kind:data(any) addr:0x020dae10
-data_ov009_020dae18 kind:data(any) addr:0x020dae18
-data_ov009_020dae20 kind:data(any) addr:0x020dae20
-data_ov009_020dae28 kind:data(any) addr:0x020dae28
-data_ov009_020dae30 kind:data(any) addr:0x020dae30
-data_ov009_020dae38 kind:data(any) addr:0x020dae38
-data_ov009_020dae40 kind:data(any) addr:0x020dae40
-data_ov009_020dae48 kind:data(any) addr:0x020dae48
-data_ov009_020dae50 kind:data(any) addr:0x020dae50
-data_ov009_020dae58 kind:data(any) addr:0x020dae58
-data_ov009_020dae60 kind:data(any) addr:0x020dae60
-data_ov009_020dae68 kind:data(any) addr:0x020dae68
-data_ov009_020dae70 kind:data(any) addr:0x020dae70
-data_ov009_020dae78 kind:data(any) addr:0x020dae78
-data_ov009_020dae80 kind:data(any) addr:0x020dae80
-data_ov009_020dae88 kind:data(any) addr:0x020dae88
-data_ov009_020dae90 kind:data(any) addr:0x020dae90
-data_ov009_020dae98 kind:data(any) addr:0x020dae98
+@1788 kind:data(any) addr:0x020dad40 local
+@1878 kind:data(any) addr:0x020dad48 local
+@2040 kind:data(any) addr:0x020dad50 local
+@2034 kind:data(any) addr:0x020dad58 local
+@2028 kind:data(any) addr:0x020dad60 local
+@1974 kind:data(any) addr:0x020dad68 local
+@2016 kind:data(any) addr:0x020dad70 local
+@2010 kind:data(any) addr:0x020dad78 local
+@2004 kind:data(any) addr:0x020dad80 local
+@1998 kind:data(any) addr:0x020dad88 local
+@1992 kind:data(any) addr:0x020dad90 local
+@1986 kind:data(any) addr:0x020dad98 local
+@1980 kind:data(any) addr:0x020dada0 local
+@2022 kind:data(any) addr:0x020dada8 local
+@1968 kind:data(any) addr:0x020dadb0 local
+@1962 kind:data(any) addr:0x020dadb8 local
+@1956 kind:data(any) addr:0x020dadc0 local
+@1950 kind:data(any) addr:0x020dadc8 local
+@1944 kind:data(any) addr:0x020dadd0 local
+@1938 kind:data(any) addr:0x020dadd8 local
+@1932 kind:data(any) addr:0x020dade0 local
+@1926 kind:data(any) addr:0x020dade8 local
+@1920 kind:data(any) addr:0x020dadf0 local
+@1914 kind:data(any) addr:0x020dadf8 local
+@1908 kind:data(any) addr:0x020dae00 local
+@1902 kind:data(any) addr:0x020dae08 local
+@1896 kind:data(any) addr:0x020dae10 local
+@1890 kind:data(any) addr:0x020dae18 local
+@1884 kind:data(any) addr:0x020dae20 local
+@1782 kind:data(any) addr:0x020dae28 local
+@1872 kind:data(any) addr:0x020dae30 local
+@1866 kind:data(any) addr:0x020dae38 local
+@1860 kind:data(any) addr:0x020dae40 local
+@1854 kind:data(any) addr:0x020dae48 local
+@1848 kind:data(any) addr:0x020dae50 local
+@1842 kind:data(any) addr:0x020dae58 local
+@1836 kind:data(any) addr:0x020dae60 local
+@1830 kind:data(any) addr:0x020dae68 local
+@1824 kind:data(any) addr:0x020dae70 local
+@1818 kind:data(any) addr:0x020dae78 local
+@1812 kind:data(any) addr:0x020dae80 local
+@1806 kind:data(any) addr:0x020dae88 local
+@1800 kind:data(any) addr:0x020dae90 local
+@1794 kind:data(any) addr:0x020dae98 local
 data_ov009_020daea0 kind:data(any) addr:0x020daea0
 _ZTV18UnkStruct_020d5d8c kind:data(word[22]) addr:0x020daeac
 @5277 kind:data(any) addr:0x020daf04 local

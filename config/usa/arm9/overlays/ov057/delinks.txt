@@ -14,12 +14,13 @@ src/ov057/code_021727f8_ov057.cpp:
     complete
     .text       start:0x021727f8 end:0x021730d8
     .rodata     start:0x021754cc end:0x021754d4
-    .data       start:0x02175560 end:0x02175680
+    .data       start:0x02175540 end:0x02175680
 
 // provisional: file name and boundaries
 src/ov057/code_021730d8_ov057.cpp:
     complete
     .text       start:0x021730d8 end:0x02173a98
+    .data       start:0x02175680 end:0x021756b0
 
 // provisional: file name and boundaries
 src/ov057/code_02173a98_ov057.cpp:

@@ -15,16 +15,183 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+static inline Unk020d5d8cFn data_ov009_020dae28_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6ae0;
+}
+static inline Unk020d5d8cFn data_ov009_020dad40_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d72f8;
+}
+static inline Unk020d5d8cFn data_ov009_020dae98_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d7298;
+}
+static inline Unk020d5d8cFn data_ov009_020dae90_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d7238;
+}
+static inline Unk020d5d8cFn data_ov009_020dae88_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d71b8;
+}
+static inline Unk020d5d8cFn data_ov009_020dae80_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d70e8;
+}
+static inline Unk020d5d8cFn data_ov009_020dae78_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d702c;
+}
+static inline Unk020d5d8cFn data_ov009_020dae70_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6fd0;
+}
+static inline Unk020d5d8cFn data_ov009_020dae68_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6f5c;
+}
+static inline Unk020d5d8cFn data_ov009_020dae60_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6f00;
+}
+static inline Unk020d5d8cFn data_ov009_020dae58_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6e70;
+}
+static inline Unk020d5d8cFn data_ov009_020dae50_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6d88;
+}
+static inline Unk020d5d8cFn data_ov009_020dae48_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6cec;
+}
+static inline Unk020d5d8cFn data_ov009_020dae40_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6c74;
+}
+static inline Unk020d5d8cFn data_ov009_020dae38_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6bb8;
+}
+static inline Unk020d5d8cFn data_ov009_020dae30_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6b58;
+}
+static inline Unk020d5d8cFn data_ov009_020dad48_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d5e1c;
+}
+static inline Unk020d5d8cFn data_ov009_020dae20_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6a80;
+}
+static inline Unk020d5d8cFn data_ov009_020dae18_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6a04;
+}
+static inline Unk020d5d8cFn data_ov009_020dae10_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6998;
+}
+static inline Unk020d5d8cFn data_ov009_020dae08_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6904;
+}
+static inline Unk020d5d8cFn data_ov009_020dae00_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6880;
+}
+static inline Unk020d5d8cFn data_ov009_020dadf8_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6808;
+}
+static inline Unk020d5d8cFn data_ov009_020dadf0_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d67a8;
+}
+static inline Unk020d5d8cFn data_ov009_020dade8_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d61b0;
+}
+static inline Unk020d5d8cFn data_ov009_020dade0_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d66b0;
+}
+static inline Unk020d5d8cFn data_ov009_020dadd8_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6614;
+}
+static inline Unk020d5d8cFn data_ov009_020dadd0_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d65a0;
+}
+static inline Unk020d5d8cFn data_ov009_020dadc8_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6470;
+}
+static inline Unk020d5d8cFn data_ov009_020dadc0_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6434;
+}
+static inline Unk020d5d8cFn data_ov009_020dadb8_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d63e4;
+}
+static inline Unk020d5d8cFn data_ov009_020dadb0_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6388;
+}
+static inline Unk020d5d8cFn data_ov009_020dad68_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6014;
+}
+static inline Unk020d5d8cFn data_ov009_020dada0_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d62d0;
+}
+static inline Unk020d5d8cFn data_ov009_020dad98_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6218;
+}
+static inline Unk020d5d8cFn data_ov009_020dad90_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d61e4;
+}
+static inline Unk020d5d8cFn data_ov009_020dad88_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d5f14;
+}
+static inline Unk020d5d8cFn data_ov009_020dad80_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6168;
+}
+static inline Unk020d5d8cFn data_ov009_020dad78_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6128;
+}
+static inline Unk020d5d8cFn data_ov009_020dad70_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d60a4;
+}
+static inline Unk020d5d8cFn data_ov009_020dada8_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d632c;
+}
+static inline Unk020d5d8cFn data_ov009_020dad60_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d5fa8;
+}
+static inline Unk020d5d8cFn data_ov009_020dad58_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d6724;
+}
+static inline Unk020d5d8cFn data_ov009_020dad50_inline() {
+    return &UnkStruct_020d5d8c::func_ov009_020d5eb0;
+}
 Unk020d5d8cFn data_ov009_020dbfbc[44] = {
-    data_ov009_020dad40, data_ov009_020dae98, data_ov009_020dae90, data_ov009_020dae88, data_ov009_020dae80,
-    data_ov009_020dae78, data_ov009_020dae70, data_ov009_020dae68, data_ov009_020dae60, data_ov009_020dae58,
-    data_ov009_020dae50, data_ov009_020dae48, data_ov009_020dae40, data_ov009_020dae38, data_ov009_020dae30,
-    data_ov009_020dae28, data_ov009_020dae20, data_ov009_020dae18, data_ov009_020dae10, data_ov009_020dae08,
-    data_ov009_020dae00, data_ov009_020dadf8, data_ov009_020dadf0, data_ov009_020dad58, data_ov009_020dade0,
-    data_ov009_020dadd8, data_ov009_020dadd0, data_ov009_020dadc8, data_ov009_020dadc0, data_ov009_020dadb8,
-    data_ov009_020dadb0, data_ov009_020dada8, data_ov009_020dada0, data_ov009_020dad98, data_ov009_020dad90,
-    data_ov009_020dade8, data_ov009_020dad80, data_ov009_020dad78, data_ov009_020dad70, data_ov009_020dad68,
-    data_ov009_020dad60, data_ov009_020dad88, data_ov009_020dad50, data_ov009_020dad48,
+    data_ov009_020dad40_inline(),
+    data_ov009_020dae98_inline(),
+    data_ov009_020dae90_inline(),
+    data_ov009_020dae88_inline(),
+    data_ov009_020dae80_inline(),
+    data_ov009_020dae78_inline(),
+    data_ov009_020dae70_inline(),
+    data_ov009_020dae68_inline(),
+    data_ov009_020dae60_inline(),
+    data_ov009_020dae58_inline(),
+    data_ov009_020dae50_inline(),
+    data_ov009_020dae48_inline(),
+    data_ov009_020dae40_inline(),
+    data_ov009_020dae38_inline(),
+    data_ov009_020dae30_inline(),
+    data_ov009_020dae28_inline(),
+    data_ov009_020dae20_inline(),
+    data_ov009_020dae18_inline(),
+    data_ov009_020dae10_inline(),
+    data_ov009_020dae08_inline(),
+    data_ov009_020dae00_inline(),
+    data_ov009_020dadf8_inline(),
+    data_ov009_020dadf0_inline(),
+    data_ov009_020dad58_inline(),
+    data_ov009_020dade0_inline(),
+    data_ov009_020dadd8_inline(),
+    data_ov009_020dadd0_inline(),
+    data_ov009_020dadc8_inline(),
+    data_ov009_020dadc0_inline(),
+    data_ov009_020dadb8_inline(),
+    data_ov009_020dadb0_inline(),
+    data_ov009_020dada8_inline(),
+    data_ov009_020dada0_inline(),
+    data_ov009_020dad98_inline(),
+    data_ov009_020dad90_inline(),
+    data_ov009_020dade8_inline(),
+    data_ov009_020dad80_inline(),
+    data_ov009_020dad78_inline(),
+    data_ov009_020dad70_inline(),
+    data_ov009_020dad68_inline(),
+    data_ov009_020dad60_inline(),
+    data_ov009_020dad88_inline(),
+    data_ov009_020dad50_inline(),
+    data_ov009_020dad48_inline(),
 };
 
 Unk0204c9a4W data_ov009_020daea0 = {{func_ov009_020d76a8, 0x134, 0x12b}, func_ov009_020d7340};

@@ -493,7 +493,3 @@ BOOL Koopafire::func_ov013_02138c7c() {
 }
 
 Koopafire::~Koopafire() {}
-
-BOOL Koopafire::func_ov013_02138b64() {
-    return 0;
-}

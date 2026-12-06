@@ -18,35 +18,9 @@ struct Unk021277d4 {
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02127840Fn data_ov010_021276dc;
-extern Unk02127840Fn data_ov010_021276ec;
-extern Unk02127840Fn data_ov010_021276f4;
-extern Unk02127840Fn data_ov010_021276fc;
-extern Unk02127840Fn data_ov010_02127714;
-extern Unk02127840Fn data_ov010_02127724;
-extern Unk02127840Fn data_ov010_0212772c;
-extern Unk02127840Fn data_ov010_02127734;
-extern Unk02127840Fn data_ov010_0212773c;
-extern Unk02127840Fn data_ov010_02127744;
-extern Unk02127840Fn data_ov010_0212775c;
-extern Unk02127840Fn data_ov010_0212776c;
-extern Unk02127840Fn data_ov010_02127774;
-extern Unk02127840Fn data_ov010_0212777c;
-extern Unk02127840Fn data_ov010_02127784;
-extern Unk02127840Fn data_ov010_0212778c;
-extern Unk02127840Fn data_ov010_02127794;
-extern Unk02127840Fn data_ov010_0212779c;
-extern Unk02127840Fn data_ov010_021277a4;
-extern Unk02127840Fn data_ov010_021277ac;
-extern Unk02127840Fn data_ov010_021277b4;
+extern Unk0200bed4A data_ov052_0215c828[];
+extern Unk0200bed4A data_ov052_0215c84c[];
 extern s16 gZoomFactorLimits[];
-extern Unk0200bed4A *data_ov010_021276e4[];
-extern u32 data_ov010_02127704[];
-extern u32 data_ov010_0212770c[];
-extern u8 *data_ov010_0212771c[];
-extern u32 data_ov010_0212774c[];
-extern Unk0200bed4A *data_ov010_02127754[];
-extern Unk0200bed4A *data_ov010_02127764[];
 extern s32 gOvershootScales[];
 extern s32 gPulseScales[];
 

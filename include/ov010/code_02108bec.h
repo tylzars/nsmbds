@@ -12,6 +12,10 @@
 #include "types.h"
 
 struct Unk0210c640A;
+class UnkStruct_020fc988;
+class UnkStruct_020fc9f8;
+struct Unk02110b60A;
+struct Unk02119ed4;
 
 extern Unk0200ace4 data_ov011_0212e268;
 extern const s32 data_ov011_0212e2b8[];
@@ -503,6 +507,11 @@ public:
     BOOL func_ov010_0211ecec();
     BOOL AdvanceActionFuncOrDefault(s32 b);
     BOOL SetActionFunc(Unk02020608Fn1 b, s32 c);
+    BOOL func_ov010_021135b8(UnkStruct_020fc9f8 *b);
+    BOOL func_ov010_02112a20(UnkStruct_020fc988 *b);
+    BOOL func_ov010_02110b60(Unk02110b60A *b);
+    void func_ov010_0211ef3c();
+    BOOL func_ov010_02119ed4(Unk02119ed4 *record);
     void func_ov010_0211ee7c();
     void func_ov010_0211eedc();
     void func_ov010_0211efb0();

@@ -91,10 +91,10 @@ _ZTV18UnkStruct_02146734 kind:data(word[71]) addr:0x0214672c
 @3369 kind:data(any) addr:0x02146860 local
 @3364 kind:data(any) addr:0x02146868 local
 data_ov040_02146870 kind:data(any) addr:0x02146870
-data_ov040_02146990 kind:data(any) addr:0x02146990
-data_ov040_02146998 kind:data(any) addr:0x02146998
-data_ov040_021469a0 kind:data(any) addr:0x021469a0
-data_ov040_021469a8 kind:data(any) addr:0x021469a8
+@3876 kind:data(any) addr:0x02146990 local
+@3606 kind:data(any) addr:0x02146998 local
+@3611 kind:data(any) addr:0x021469a0 local
+@3601 kind:data(any) addr:0x021469a8 local
 data_ov040_021469b0 kind:data(any) addr:0x021469b0
 _ZTV18UnkStruct_021469c4 kind:data(word[71]) addr:0x021469bc
 data_ov040_02146ad8 kind:data(any) addr:0x02146ad8

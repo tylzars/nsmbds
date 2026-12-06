@@ -17,6 +17,18 @@
 #include "ov040/code_02143b94_ov040.h"
 #include "code_02044cc8.h"
 
+static inline Unk021469c4Fn func_ov040_02144e80_inline3() {
+    return (Unk021469c4Fn) &UnkStruct_021469c4::func_ov040_0214560c;
+}
+
+static inline Unk021469c4Fn func_ov040_02144e80_inline2() {
+    return (Unk021469c4Fn) &UnkStruct_021469c4::func_ov040_021455f0;
+}
+
+static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
+    return (Unk021469c4Fn) &UnkStruct_021469c4::func_ov040_02145dec;
+}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
@@ -454,7 +466,7 @@ s32 UnkStruct_021469c4::func_v0() {
             if (v6 == 0) {
                 break;
             }
-            BOOL v7 = v6->mCurrentFunc == data_ov040_02146990;
+            BOOL v7 = v6->mCurrentFunc == (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147998;
             if (v7 == 0) {
                 UnkStruct_02039208 *w = &v6->mUnk_5c;
                 b.x = w->x;
@@ -522,9 +534,9 @@ s32 UnkStruct_021469c4::func_v9() {
     return 1;
 }
 
-Unk021469c4Fn data_ov040_02146c40 = data_ov040_021469a0;
-Unk021469c4Fn data_ov040_02146c50 = data_ov040_02146998;
-Unk021469c4Fn data_ov040_02146c48 = data_ov040_021469a8;
+Unk021469c4Fn data_ov040_02146c40 = func_ov040_02144e80_inline1();
+Unk021469c4Fn data_ov040_02146c50 = func_ov040_02144e80_inline2();
+Unk021469c4Fn data_ov040_02146c48 = func_ov040_02144e80_inline3();
 const Unk0216c014 data_ov040_021464b0 = {0, 0xc000, 0x8000};
 const Unk0216c014 data_ov040_021464bc = {0, 0, 0};
 const Unk020a47a0 data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, 0};

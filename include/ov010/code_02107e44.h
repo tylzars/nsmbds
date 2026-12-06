@@ -11,4 +11,3 @@ extern const Unk02107e44B data_ov010_02123014;
 extern const Unk02107e44B data_ov010_02123114;
 extern const Unk02107e44B data_ov010_02123214;
 extern const Unk02107e44B data_ov010_02123314;
-extern Unk02020608Fn1 data_ov010_02127d18;

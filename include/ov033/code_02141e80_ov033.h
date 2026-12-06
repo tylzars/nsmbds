@@ -20,6 +20,8 @@ struct Unk021445c4 {
 
 class UnkStruct_02018f28D : public UnkStruct_02018f28 {
 public:
+    UnkStruct_02018f28D();
+    virtual ~UnkStruct_02018f28D();
     /* 18 */ u8 pad_18[8];
 };
 

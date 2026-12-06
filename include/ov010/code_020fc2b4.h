@@ -25,7 +25,6 @@ extern const Unk0200ace4 data_ov010_0212272c;
 extern const Unk0200ace4 data_ov010_0212273c;
 extern const Unk0200ace4 data_ov010_021227cc;
 extern const u32 data_ov010_021228e4[8];
-extern Unk02020608Fn1 data_ov010_021280c0;
 
 void func_ov052_021594c4(void);
 

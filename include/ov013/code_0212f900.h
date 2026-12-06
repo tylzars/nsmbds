@@ -37,6 +37,8 @@ public:
 class UnkStruct_020a4820;
 
 typedef void (KoopaNew::*Unk021388a8FnC)(UnkStruct_021284e8 *);
+typedef BOOL (KoopaNew::*Unk021388a8FnD)();
+typedef s32 (KoopaNew::*Unk021388a8FnE)();
 
 class KoopaNew : public UnkStruct_020986e0 {
 public:
@@ -157,6 +159,7 @@ public:
     BOOL AdvanceFallToGround();
     BOOL AdvanceUntilFlag();
     BOOL func_ov013_02136b5c();
+    BOOL func_ov013_02138b64();
 
     /* 3f4 */ UnkStruct_02018fb8 mBodyModel;
     /* 4b8 */ UnkStruct_020194e0 mSecondModel;
@@ -281,4 +284,3 @@ void RotateJointByHeadAngle(Unk02021108A *callbackInfo);
 void RequestEdgeZoom(s32 a);
 void ClearShakesWrapper();
 
-extern Unk0212f900A data_ov013_0213b760;

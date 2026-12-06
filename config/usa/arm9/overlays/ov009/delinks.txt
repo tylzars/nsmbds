@@ -52,7 +52,7 @@ src/ov009/code_020d52d0.cpp:
     .init       start:0x020d9e28 end:0x020d9f00
     .rodata     start:0x020d98d4 end:0x020d98f0
     .ctor       start:0x020da5e8 end:0x020da5ec
-    .data       start:0x020dac58 end:0x020dacbc
+    .data       start:0x020dac18 end:0x020dacbc
     .bss        start:0x020dbf5c end:0x020dbf9c
 
 // provisional: file name and boundaries
@@ -71,7 +71,7 @@ src/ov009/code_020d5d8c.cpp:
     .init       start:0x020d9f70 end:0x020da3b8
     .rodata     start:0x020d98f0 end:0x020d98f4
     .ctor       start:0x020da5f0 end:0x020da5f4
-    .data       start:0x020daea0 end:0x020daf04
+    .data       start:0x020dad40 end:0x020daf04
     .bss        start:0x020dbfbc end:0x020dc11c
 
 // provisional: file name and boundaries

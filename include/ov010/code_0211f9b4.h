@@ -23,9 +23,6 @@ struct Unk02122844 {
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02020608Fn1 data_ov010_02128250;
-extern Unk02020608Fn1 data_ov010_02127a48;
-extern Unk02020608Fn1 data_ov010_021278d0;
 extern u32 data_ov010_02122688[];
 extern const s32 gPowerChangeScaleRows[7][7];
 extern const s32 gPowerChangeOffsetRows[7][7];

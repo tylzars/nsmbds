@@ -1,5 +1,5 @@
-_ZN24UnkStruct_ov056_021726c0D1Ev kind:function(arm,size=0x50) addr:0x021726c0
-_ZN24UnkStruct_ov056_021726c0D0Ev kind:function(arm,size=0x58) addr:0x02172710
+_ZN24UnkStruct_ov056_021726c0D1Ev kind:function(arm,size=0x50) addr:0x021726c0 weak
+_ZN24UnkStruct_ov056_021726c0D0Ev kind:function(arm,size=0x58) addr:0x02172710 weak
 _ZN24UnkStruct_ov056_021726c029RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x250) addr:0x02172768
 _ZN24UnkStruct_ov056_021726c08func_v67Ev kind:function(arm,size=0x44) addr:0x021729b8
 _ZN24UnkStruct_ov056_021726c08func_v20Ev kind:function(arm,size=0x70) addr:0x021729fc
@@ -71,12 +71,12 @@ data_ov056_021752b0 kind:data(any) addr:0x021752b0
 data_ov056_021752b8 kind:data(any) addr:0x021752b8
 data_ov056_021752c0 kind:data(any) addr:0x021752c0
 data_ov056_021752cc kind:data(any) addr:0x021752cc
-data_ov056_021752d8 kind:data(any) addr:0x021752d8
+data_ov056_021752d8 kind:data(word[7]) addr:0x021752d8
 data_ov056_021752f4 kind:data(any) addr:0x021752f4
 data_ov056_02175310 kind:data(any) addr:0x02175310
-__sinit_ov056_0217532c kind:function(arm,size=0x68) addr:0x0217532c
+__sinit_code_021726c0_ov056.cpp kind:function(arm,size=0x68) addr:0x0217532c local
 __sinit_ov056_02175394 kind:function(arm,size=0xb0) addr:0x02175394
-.p__sinit_ov056_0217532c kind:data(word) addr:0x02175444
+.p__sinit_code_021726c0_ov056.cpp kind:data(word) addr:0x02175444 local
 .p__sinit_ov056_02175394 kind:data(word) addr:0x02175448
 @6184 kind:data(any) addr:0x02175460 local
 @6180 kind:data(any) addr:0x02175468 local
@@ -93,13 +93,13 @@ data_ov056_02175808 kind:data(any) addr:0x02175808
 data_ov056_02175810 kind:data(any) addr:0x02175810
 data_ov056_02175818 kind:data(any) addr:0x02175818 ambiguous
 _ZTV18UnkStruct_02173e1c kind:data(any) addr:0x02175824
-data_ov056_02175940 kind:bss addr:0x02175940
+data_ov056_02175940 kind:bss(size=0x2) addr:0x02175940
 data_ov056_02175944 kind:bss addr:0x02175944
 data_ov056_0217594c kind:bss addr:0x0217594c
-data_ov056_02175954 kind:bss addr:0x02175954
+data_ov056_02175954 kind:bss(size=0x8) addr:0x02175954
 data_ov056_0217595c kind:bss addr:0x0217595c
 data_ov056_02175964 kind:bss addr:0x02175964
 data_ov056_0217596c kind:bss addr:0x0217596c
 data_ov056_02175974 kind:bss addr:0x02175974
 data_ov056_0217597c kind:bss addr:0x0217597c
-_ZTV24UnkStruct_ov056_021726c0 kind:data(any) addr:0x0217549c
+_ZTV24UnkStruct_ov056_021726c0 kind:data(word[71]) addr:0x0217549c

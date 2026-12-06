@@ -54,10 +54,6 @@ public:
     /* 48b */ u8 mUnk_48b;
 };
 
-extern Unk02175574Fn data_ov057_02175540;
-extern Unk02175574Fn data_ov057_02175548;
-extern Unk02175574Fn data_ov057_02175550;
-extern Unk02175574Fn data_ov057_02175558;
 
 class UnkStruct_021730d8;
 typedef void (UnkStruct_021730d8::*Unk021730d8Fn)();
@@ -79,8 +75,6 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-extern Unk021730d8Fn data_ov057_02175680;
-extern Unk021730d8Fn data_ov057_02175688;
 
 class UnkStruct_02173200;
 typedef void (UnkStruct_02173200::*Unk02173200Fn)(UnkStruct_02039208 *);
@@ -117,10 +111,6 @@ public:
     /* 3cf */ u8 pad_3cf[1];
 };
 
-extern Unk02173200Fn data_ov057_02175690;
-extern Unk02173200Fn data_ov057_02175698;
-extern Unk02173200Fn data_ov057_021756a0;
-extern Unk02173200Fn data_ov057_021756a8;
 extern const s32 data_ov057_021754cc;
 extern const s32 data_ov057_021754d0;
 

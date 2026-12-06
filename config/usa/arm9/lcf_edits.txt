@@ -703,7 +703,7 @@ alias func_ov013_021388a8 _Z19func_ov013_021388a8v 0
 alias func_ov013_02138988 _ZN18UnkStruct_0212fae0C1Ev 0
 alias func_ov013_021389a4 _Z19func_ov013_021389a4v 0
 alias CreateKoopaNew _Z14CreateKoopaNewv 0
-alias func_ov013_02138b64 _ZN9Koopafire19func_ov013_02138b64Ev 0
+alias func_ov013_02138b64 _ZN8KoopaNew19func_ov013_02138b64Ev 0
 alias func_ov013_02138c7c _ZN9Koopafire19func_ov013_02138c7cEv 0
 alias func_ov013_02138c84 _ZN9Koopafire19func_ov013_02138c84Ev 0
 alias func_ov013_02138c8c _ZN9Koopafire19func_ov013_02138c8cEv 0
@@ -4580,3 +4580,9 @@ alias data_02097fd0 data_02097f80 0x50
 inner gSubBg2ScrData 0x2b8
 alias data_ov002_020cd2b8 _ZTV18UnkStruct_020cd2b8 8
 alias data_ov097_02188844 _ZTV18UnkStruct_02188844 8
+inner @3639 8
+alias _ZN19UnkStruct_02018f28DC1Ev _ZN18UnkStruct_02018f28C1Ev 0
+alias _ZN19UnkStruct_02018f28DD1Ev _ZN18UnkStruct_02018f28D1Ev 0
+alias data_ov010_02126a0c _ZTV13TransientPool 8
+alias data_ov010_02126a2c _ZTV9Transient 8
+inner kindFuncs$3707 0x258

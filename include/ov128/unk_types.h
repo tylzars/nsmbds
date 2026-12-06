@@ -416,28 +416,6 @@ extern s32 gStartPositionIndex;
 class UnkStruct_020c2008;
 typedef void (UnkStruct_020c2008::*Unk020c2008Fn)();
 
-extern Unk020c2008Fn data_ov128_020fe618;
-extern Unk020c2008Fn data_ov128_020fe620;
-extern Unk020c2008Fn data_ov128_020fe630;
-extern Unk020c2008Fn data_ov128_020fe640;
-extern Unk020c2008Fn data_ov128_020fe648;
-extern Unk020c2008Fn data_ov128_020fe658;
-extern Unk020c2008Fn data_ov128_020fe668;
-extern Unk020c2008Fn data_ov128_020fe670;
-extern Unk020c2008Fn data_ov128_020fe680;
-extern Unk020c2008Fn data_ov128_020fe690;
-extern Unk020c2008Fn data_ov128_020fe6a0;
-extern Unk020c2008Fn data_ov128_020fe6b0;
-extern Unk020c2008Fn data_ov128_020fe6b8;
-extern Unk020c2008Fn data_ov128_020fe628;
-extern Unk020c2008Fn data_ov128_020fe638;
-extern Unk020c2008Fn data_ov128_020fe650;
-extern Unk020c2008Fn data_ov128_020fe660;
-extern Unk020c2008Fn data_ov128_020fe678;
-extern Unk020c2008Fn data_ov128_020fe688;
-extern Unk020c2008Fn data_ov128_020fe698;
-extern Unk020c2008Fn data_ov128_020fe6a8;
-extern Unk020c2008Fn data_ov128_020fe6c0;
 
 extern Unk0205a70c **data_ov128_020fe6c8[];
 

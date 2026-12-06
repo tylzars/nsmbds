@@ -56,17 +56,13 @@ public:
     /* 537 */ u8 pad_537;
 };
 
-extern const Unk021469c4Fn data_ov040_021469a0;
 extern Unk021469c4Fn data_ov040_02146c40;
-extern const Unk021469c4Fn data_ov040_021469a8;
 extern Unk021469c4Fn data_ov040_02146c48;
-extern const Unk021469c4Fn data_ov040_02146998;
 extern Unk021469c4Fn data_ov040_02146c50;
 
 extern const Unk0216c014 data_ov040_021464b0;
 extern const Unk0216c014 data_ov040_021464bc;
 extern const Unk020a47a0 data_ov040_021464c8;
-extern Unk02148004Fn data_ov040_02146990;
 
 extern const s32 data_ov040_021464e4[8][3];
 

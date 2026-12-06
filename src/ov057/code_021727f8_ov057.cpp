@@ -11,6 +11,22 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
+static inline Unk02175574Fn func_ov057_021727f8_inline1() {
+    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172b30;
+}
+
+static inline Unk02175574Fn func_ov057_021727f8_inline3() {
+    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172c7c;
+}
+
+static inline Unk02175574Fn func_ov057_021727f8_inline4() {
+    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172c7c;
+}
+
+static inline Unk02175574Fn func_ov057_021727f8_inline2() {
+    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172b30;
+}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0201325c *func_ov057_02173098(void) {
@@ -130,11 +146,11 @@ BOOL UnkStruct_02175574::func_ov057_02172c7c(s32 a) {
         if (v2 != 1) {
             if (v2 == 2) {
                 mUnk_48b = 1;
-                SetCurrentFunc(data_ov057_02175550, 0);
+                SetCurrentFunc(func_ov057_021727f8_inline1(), 0);
             }
         } else {
             mUnk_48b = 0;
-            SetCurrentFunc(data_ov057_02175548, 0);
+            SetCurrentFunc(func_ov057_021727f8_inline2(), 0);
         }
     }
     return TRUE;
@@ -170,7 +186,7 @@ BOOL UnkStruct_02175574::func_ov057_02172b30(s32 a) {
             v6 = v6 | v5;
             SetPointValue(mUnk_5c.x, mUnk_5c.y, v6);
             if (v5 < 3) {
-                SetCurrentFunc(data_ov057_02175558, 0);
+                SetCurrentFunc(func_ov057_021727f8_inline3(), 0);
             } else {
                 mUnk_48a = 2;
                 for (s32 i = 0; i < 3; i++) {
@@ -216,7 +232,7 @@ s32 UnkStruct_02175574::func_v0() {
     mUnk_3f4.func_ov000_020ab81c(this, -0x7000, v3, 0x6000, -0xf000, 0, 0, 0, 0, 0, 0);
     mUnk_3f4.func_ov000_020ab3b4();
     mCurrentFunc = 0;
-    SetCurrentFunc(data_ov057_02175540, 0);
+    SetCurrentFunc(func_ov057_021727f8_inline4(), 0);
     return TRUE;
 }
 
@@ -252,5 +268,5 @@ s32 UnkStruct_02175574::func_v3() {
 }
 
 Unk0204c9a4W data_ov057_02175560 = {{func_ov057_02173098, 0x2c, 0x3a}, func_ov057_0217307c};
-const s32 data_ov057_021754d0 = 0;
 const s32 data_ov057_021754cc = 0x1000;
+const s32 data_ov057_021754d0 = 0;

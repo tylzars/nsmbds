@@ -80,20 +80,6 @@ static inline BOOL func_ov010_020e0764_inline(Unk02126428Fn *a, Unk02126428Fn b)
     return *a == b;
 }
 
-extern Unk021261d4Fn data_ov010_021260dc;
-extern Unk021261d4Fn data_ov010_02126174;
-extern Unk021261d4Fn data_ov010_02126184;
-extern Unk021261d4Fn data_ov010_0212618c;
-extern Unk021261d4Fn data_ov010_02126194;
-extern Unk021261d4Fn data_ov010_021261a4;
-extern Unk02126428Fn data_ov010_021262e4;
-extern Unk02126428Fn data_ov010_02126304;
-extern Unk02126428Fn data_ov010_0212632c;
-extern Unk02126428Fn data_ov010_02126344;
-extern Unk02126428Fn data_ov010_0212635c;
-extern Unk02126428Fn data_ov010_0212637c;
-extern Unk02126428Fn data_ov010_02126384;
-extern Unk02126428Fn data_ov010_021263a4;
 extern Unk0200bed4A *data_ov011_0212f2bc[];
 
 UnkStruct_021261d4 *func_ov010_020e0638(void);
