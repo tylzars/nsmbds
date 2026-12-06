@@ -13,7 +13,7 @@
 extern s32 (*data_0208484c[])(FSFile *a);
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
-static inline s32 FSi_TranslateCommand_inline(FSFile *a) {
+static inline s32 IsFileSync_inline(FSFile *a) {
     if (a->mStat & FILE_STAT_SYNC) {
         return 1;
     }
@@ -26,7 +26,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command) {
     u32 d = 1 << command;
     u32 f;
 
-    if (FSi_TranslateCommand_inline(file)) {
+    if (IsFileSync_inline(file)) {
         c->mFlag |= 0x200;
     } else {
         c->mFlag |= 0x100;
@@ -51,7 +51,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command) {
         e = data_0208484c[command](file);
     }
     if (e == 6) {
-        if (FSi_TranslateCommand_inline(file)) {
+        if (IsFileSync_inline(file)) {
             f = OS_DisableInterrupts();
             if (c->mFlag & 0x200) {
                 do {
@@ -61,7 +61,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command) {
             e = file->mError;
             OS_RestoreInterrupts(f);
         }
-    } else if (FSi_TranslateCommand_inline(file)) {
+    } else if (IsFileSync_inline(file)) {
         c->mFlag &= ~0x200;
         file->mError = e;
     } else {
