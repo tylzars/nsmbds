@@ -21,7 +21,7 @@ BOOL LoadBalanceANsbmd(void) {
 }
 
 s32 BalanceA::TryCreateModelsOrLocateTex() {
-    return mBalanceANsbmd.func_02019948(func_02009cb4(0x4b2), 0, 0) != 0;
+    return mBalanceANsbmd.InitModelRenderObject(func_02009cb4(0x4b2), 0, 0) != 0;
 }
 
 BOOL BalanceA::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {

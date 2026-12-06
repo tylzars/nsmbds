@@ -60,11 +60,11 @@ const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x12
                                        {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
 s32 Sanbo::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4[0].func_02019948(func_02009cb4(0x5cc), 0, 0) == 0) {
+    if (mUnk_3f4[0].InitModelRenderObject(func_02009cb4(0x5cc), 0, 0) == 0) {
         return FALSE;
     }
     for (s32 i = 1; i < mUnk_ff9; i++) {
-        if (mUnk_3f4[i].func_02019948(func_02009cb4(0x5cb), 0, 0) == 0) {
+        if (mUnk_3f4[i].InitModelRenderObject(func_02009cb4(0x5cb), 0, 0) == 0) {
             return FALSE;
         }
     }

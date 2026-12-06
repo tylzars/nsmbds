@@ -3,7 +3,7 @@
 #include "main/code_02025f18.h"
 #include "code_01ffa9a0.h"
 
-void func_02023f5c(void) {
+void InitRandomFromTicks(void) {
     u32 a = OS_GetTick() << 16;
     a |= OS_GetTick();
     func_02044308(&data_0208b5e8, a);
@@ -13,13 +13,13 @@ void func_02023f04(u32 a) {
     data_02088bdc.mUnk_33c.mUnk_08 = a;
     switch (a) {
         case 0:
-            func_02023868(1);
+            SetCaptureOutputEffect(1);
             break;
         case 1:
-            func_02023868(2);
+            SetCaptureOutputEffect(2);
             break;
         default:
-            func_02023868(0);
+            SetCaptureOutputEffect(0);
             break;
     }
 }

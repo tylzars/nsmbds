@@ -287,7 +287,7 @@ BOOL WAwa::func_ov110_02189de0() {
 }
 
 s32 WAwa::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(0x5f4), 0, 0) != 0;
+    return mUnk_3f4.InitModelRenderObject(func_02009cb4(0x5f4), 0, 0) != 0;
 }
 
 s32 WAwa::TryInitOnCreate() {

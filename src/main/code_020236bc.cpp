@@ -11,7 +11,7 @@
 #include "code_02062f5c.h"
 #include "code_01ff9010.h"
 
-void func_02023868(u32 a) {
+void SetCaptureOutputEffect(u32 a) {
     if (data_0208b578 == 0) {
         return;
     }
@@ -19,7 +19,7 @@ void func_02023868(u32 a) {
     data_0208b57c = a;
 }
 
-void func_0202375c(u32 a) {
+void InitG3xAndG3d(u32 a) {
     NNS_G3dGeUseFastDma(1);
     NNS_G3dGeFlushBuffer();
     G3X_Init();
@@ -38,7 +38,7 @@ void func_0202375c(u32 a) {
 }
 
 void func_02023700(void) {
-    func_0202375c(0);
+    InitG3xAndG3d(0);
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x30);
     data_02085b20 = data_0208022c;
@@ -52,8 +52,6 @@ void func_020236c4(void) {
     reg_G3_MTX_MODE = 2;
 }
 
-void func_020236c0(void) {
-}
+void func_020236c0(void) {}
 
-void func_020236bc(void) {
-}
+void func_020236bc(void) {}

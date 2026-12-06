@@ -33,7 +33,7 @@ BOOL LoadKuruma4FilesAndResetNextZIndex(void) {
 }
 
 s32 Kuruma4::TryCreateModelsOrLocateTex() {
-    if (mKuruma4Nsbmd.func_02019948(func_02009cb4(0x587), 0, 0) == 0) {
+    if (mKuruma4Nsbmd.InitModelRenderObject(func_02009cb4(0x587), 0, 0) == 0) {
         return FALSE;
     }
     return mKurumaLiftNsbtx.TryLocateTexById(0x588);

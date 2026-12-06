@@ -91,12 +91,12 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
 s32 Kabochan::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x565);
     void *v2 = func_02009cb4(0x564);
-    if (mKabochanNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
     void *v3 = func_02009cb4(0x566);
     return ((UnkStruct_02018c3c *) &mKabochanNsbtp)
-               ->func_02018e74(&mKabochanNsbmdAndNsbca.mUnk_04, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
+               ->InitAnmObj(&mKabochanNsbmdAndNsbca.mUnk_04, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
 BOOL Kabochan::SetCurrentFunc(Unk02179894Fn newFunc, s32 b) {
@@ -165,8 +165,8 @@ void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
         v2.x = mUnk_5c.x;
         v2.y = v9;
         v2.z = 0x200000;
-        func_02022b64(0x4f, &v2);
-        func_02022b64(0x50, &v2);
+        CreateEmitterAt(0x4f, &v2);
+        CreateEmitterAt(0x50, &v2);
         return;
     }
     s32 v3 = a->mUnk_3c[0];
@@ -218,9 +218,9 @@ void Kabochan::ReactToStomp() {
     v1.x = mUnk_5c.x;
     v1.y = v2;
     v1.z = 0x200000;
-    func_02022b64(0x4c, &v1);
-    func_02022b64(0x4d, &v1);
-    func_02022b64(0x4e, &v1);
+    CreateEmitterAt(0x4c, &v1);
+    CreateEmitterAt(0x4d, &v1);
+    CreateEmitterAt(0x4e, &v1);
     func_ov000_02099884(1);
 }
 

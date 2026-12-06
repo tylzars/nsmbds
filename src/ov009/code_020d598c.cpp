@@ -43,7 +43,7 @@ void func_ov009_020d5cd8(ShellGreenB *a) {
 }
 
 s32 ShellGreenB::TryCreateModelsOrLocateTex() {
-    return mShellGreenBNsbmd.func_02019948(func_02009cb4(0x5d5), 0, 0) != 0;
+    return mShellGreenBNsbmd.InitModelRenderObject(func_02009cb4(0x5d5), 0, 0) != 0;
 }
 
 s32 ShellGreenB::Release() {

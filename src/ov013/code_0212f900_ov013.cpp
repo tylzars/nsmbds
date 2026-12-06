@@ -739,30 +739,30 @@ s32 KoopaNew::TryCreateModelsOrLocateTex() {
     if (kind == 0) {
         void *modelFile = func_02009cb4(0x577);
         void *pairFile = func_02009cb4(0x576);
-        if (mBodyModel.func_020192a8((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
         modelFile = func_02009cb4(0x4d9);
         pairFile = func_02009cb4(0x4da);
-        if (mSecondModel.func_02019530((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mSecondModel.TryInitModelAndAnm((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
     } else if (kind == 1) {
         void *modelFile = func_02009cb4(0x4d9);
         void *pairFile = func_02009cb4(0x4d8);
-        if (mBodyModel.func_020192a8((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
         Unk0213b59c fileIds = gPieceModelFileIds;
         for (s32 i = 0; i < 6; i++) {
-            if (mPieceModels[i].func_02019948(func_02009cb4(fileIds.mUnk_00[i]), 0, 0) == 0) {
+            if (mPieceModels[i].InitModelRenderObject(func_02009cb4(fileIds.mUnk_00[i]), 0, 0) == 0) {
                 return 0;
             }
         }
     } else if (kind == 2) {
         void *modelFile = func_02009cb4(0x577);
         void *pairFile = func_02009cb4(0x576);
-        if (mBodyModel.func_020192a8((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
     }
@@ -3311,7 +3311,7 @@ s32 KoopaNew::TryInitOnCreate() {
     InitTimersAndStartFirstFunc();
     func_ov013_02138898(0);
     SetDefeatProgress(0);
-    mBodyModel.func_02019838((NNSG3dSbcCallBackFunc) RotateJointByHeadAngle, 0, 6, 2);
+    mBodyModel.SetRenderObjectCallback((NNSG3dSbcCallBackFunc) RotateJointByHeadAngle, 0, 6, 2);
     mBodyModel.mUnk_04.mPtrUser = this;
     mUnk_3b4 = 1;
     mUnk_3e6 = 1;
@@ -3610,28 +3610,28 @@ void KoopaNew::SetFourthBodyBoxLarge() {
 
 void KoopaNew::UpdateHeadPos() {
     MtxFx43 jointMatrix;
-    mBodyModel.func_0201972c(15, &jointMatrix);
+    mBodyModel.TryGetNodeMatrix(15, &jointMatrix);
     Vec3 originVec = {0, 0, 0};
     MTX_MultVec43(&originVec, &jointMatrix, &mHeadPos);
 }
 
 void KoopaNew::UpdateThrowPos() {
     MtxFx43 jointMatrix;
-    mBodyModel.func_0201972c(10, &jointMatrix);
+    mBodyModel.TryGetNodeMatrix(10, &jointMatrix);
     Vec3 originVec = {0, 0, 0};
     MTX_MultVec43(&originVec, &jointMatrix, &mThrowPos);
 }
 
 void KoopaNew::UpdateFirstParticlePos() {
     MtxFx43 jointMatrix;
-    mBodyModel.func_0201972c(3, &jointMatrix);
+    mBodyModel.TryGetNodeMatrix(3, &jointMatrix);
     Vec3 originVec = {0, 0, 0};
     MTX_MultVec43(&originVec, &jointMatrix, &mFirstParticlePos);
 }
 
 void KoopaNew::UpdateSecondParticlePos() {
     MtxFx43 jointMatrix;
-    mBodyModel.func_0201972c(6, &jointMatrix);
+    mBodyModel.TryGetNodeMatrix(6, &jointMatrix);
     Vec3 originVec = {0, 0, 0};
     MTX_MultVec43(&originVec, &jointMatrix, &mSecondParticlePos);
 }
@@ -3863,7 +3863,7 @@ void RotateJointByHeadAngle(Unk02021108A *callbackInfo) {
     s32 tableIndex = (headAngle >> 4) * 2;
     MTX_RotZ43_(&rotationMatrix, data_02080304[tableIndex], data_02080304[tableIndex + 1]);
     MTX_Concat43(&jointMatrix, &rotationMatrix, &jointMatrix);
-    func_0200b26c(jointMatrix.mAxes.mElements, renderData->mUnk_28.mAxes.mElements);
+    CopyMatrix(jointMatrix.mAxes.mElements, renderData->mUnk_28.mAxes.mElements);
 }
 
 void KoopaNew::func_ov013_021305a0() {

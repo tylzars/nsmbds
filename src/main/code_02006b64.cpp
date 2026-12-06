@@ -557,7 +557,7 @@ void func_0200738c(void) {
 }
 
 void func_020072b4(void) {
-    func_02019b6c();
+    InitG3d();
     NNS_G3dGeFlushBuffer();
     G3X_InitTable();
     G3X_InitMtxStack();
@@ -666,12 +666,12 @@ BOOL func_02006fb8(void) {
 }
 
 void func_02006fac(void) {
-    func_0200dd94();
+    ResetOamBuffers();
 }
 
 void func_02006f6c(void) {
     func_0200738c();
-    func_0200da60();
+    BuildAndUploadOam();
     if (data_0203bd34 == 3) {
         data_ov000_020cad40->func_ov000_020ae7c0();
     }

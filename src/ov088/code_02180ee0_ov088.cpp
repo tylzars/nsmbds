@@ -57,7 +57,7 @@ BOOL LoadWNegiFiles(void) {
 }
 
 s32 WNegi::TryCreateModelsOrLocateTex() {
-    if (mWNegiNsbmd.func_02019948(func_02009cb4(0x5fd), 0, 0) == 0) {
+    if (mWNegiNsbmd.InitModelRenderObject(func_02009cb4(0x5fd), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.mUnk_00.TryLocateObjLiftBlockTex();
@@ -356,10 +356,10 @@ void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
         func_020446b4(&data_0208b6e8, v1->mUnk_686);
         func_02044888(&data_0208b6e8, 0);
         func_020448b4(&data_0208b6e8, 0);
-        func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
 
 void WNegi::func_ov088_021810a8(NNSG3dSbcCallBackFunc a) {
-    mWNegiNsbmd.func_02019838(a, 0, 6, 2);
+    mWNegiNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
 }

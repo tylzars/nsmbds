@@ -17,7 +17,7 @@ public:
     virtual ~UnkStruct_02018b68();
     BOOL func_02018b68(u32 *a, u32 b);
     BOOL func_02018b98(u32 *a, u32 b);
-    BOOL func_02018bc8(NNSG3dResFileHeader *a);
+    BOOL LocateTex(NNSG3dResFileHeader *a);
     TexParams *WriteTexParamsForRange(TexParams *b, u32 c, u32 d, u32 e);
     u32 GetPlttBase(u32 b);
     u32 GetTexImageParam(u32 b);
@@ -38,11 +38,11 @@ public:
     void func_02018c54();
     void func_02018c74(s32 a, u32 b, s32 c, u16 d);
     BOOL func_02018cf4(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
-    void func_02018da8();
-    void func_02018dc0();
+    void RemoveAnmObj();
+    void AddAnmObj();
     BOOL func_02018dd8(s32 a);
     void func_02018e28(s32 a, s32 b);
-    BOOL func_02018e74(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
+    BOOL InitAnmObj(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
 
     /* 18 */ s32 mUnk_18;
     /* 1c */ u16 mUnk_1c;
@@ -53,6 +53,6 @@ extern const u32 data_02026ae4[];
 
 BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);
-void func_02019b6c(void);
+void InitG3d(void);
 
 extern "C" {}

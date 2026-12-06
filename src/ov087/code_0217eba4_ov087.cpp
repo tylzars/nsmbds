@@ -100,7 +100,7 @@ WaterlandUzu::~WaterlandUzu() {}
 s32 WaterlandUzu::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x611);
     void *v2 = func_02009cb4(0x610);
-    if (mWaterlandUzuNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mWaterlandUzuNsbta.func_02018cf4(&mWaterlandUzuNsbmdAndNsbca.mUnk_04, func_02009cb4(0x612), 0,

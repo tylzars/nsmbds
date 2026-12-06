@@ -315,7 +315,7 @@ void UnkStruct_020d5d8c::func_ov009_020d7238() {
 
 void UnkStruct_020d5d8c::func_ov009_020d71b8() {
     if (mUnk_120.mUnk_004.func_ov011_0212ccc4() == 0xb) {
-        func_02022b64(3, &mUnk_5c);
+        CreateEmitterAt(3, &mUnk_5c);
     }
     if (mUnk_120.mUnk_004.func_ov011_0212cce0() == 0) {
         return;
@@ -470,7 +470,7 @@ void UnkStruct_020d5d8c::func_ov009_020d6cec() {
 
 void UnkStruct_020d5d8c::func_ov009_020d6c74() {
     if (mUnk_120.mUnk_004.func_ov011_0212ccc4() == 0xd) {
-        func_02022b64(3, &mUnk_5c);
+        CreateEmitterAt(3, &mUnk_5c);
     }
     if (mUnk_120.mUnk_004.func_ov011_0212ccc4() < 0x28) {
         return;
@@ -584,7 +584,7 @@ void UnkStruct_020d5d8c::func_ov009_020d6904() {
 
 void UnkStruct_020d5d8c::func_ov009_020d6880() {
     if (mUnk_120.mUnk_004.func_ov011_0212ccc4() == 0xd) {
-        func_02022b64(3, &mUnk_5c);
+        CreateEmitterAt(3, &mUnk_5c);
     }
     if (mUnk_120.mUnk_004.func_ov011_0212ccc4() < 0x28) {
         return;
@@ -677,7 +677,7 @@ void UnkStruct_020d5d8c::func_ov009_020d65a0() {
     mUnk_b4 = 0x3000;
     mUnk_c4 = 0;
     mUnk_120.func_ov009_020d47a0(3, 0);
-    func_02022b64(3, &mUnk_5c);
+    CreateEmitterAt(3, &mUnk_5c);
     SetState(0x1b);
 }
 
@@ -692,8 +692,8 @@ void UnkStruct_020d5d8c::func_ov009_020d6470() {
             {
                 UnkStruct_02039208 v1 = mUnk_5c;
                 v1.y += 0x18000;
-                func_02022b64(4, &v1);
-                func_02022b64(5, &v1);
+                CreateEmitterAt(4, &v1);
+                CreateEmitterAt(5, &v1);
             }
             func_02012398(0x109, &mUnk_5c);
             mCreator->mUnk_0c4.func_ov009_020cc2ec();
@@ -712,7 +712,7 @@ void UnkStruct_020d5d8c::func_ov009_020d6470() {
     mUnk_cc.y = 0;
     mUnk_bc = 0;
     mUnk_120.func_ov009_020d47a0(4, 0);
-    func_02022b64(3, &mUnk_5c);
+    CreateEmitterAt(3, &mUnk_5c);
     SetState(0x1c);
 }
 
@@ -823,7 +823,7 @@ void UnkStruct_020d5d8c::func_ov009_020d6128() {
 
 void UnkStruct_020d5d8c::func_ov009_020d60a4() {
     if (mUnk_120.mUnk_004.func_ov011_0212ccc4() == 0xd) {
-        func_02022b64(3, &mUnk_5c);
+        CreateEmitterAt(3, &mUnk_5c);
     }
     if (mUnk_120.mUnk_004.func_ov011_0212ccc4() < 0x28) {
         return;

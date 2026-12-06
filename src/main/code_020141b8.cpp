@@ -96,7 +96,7 @@ void func_0201739c(void) {
 
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GXS_DB_DISPCNT &= ~0x1f00;
-    func_0201325c();
+    DisableEachBank();
     GX_SetBankForOBJ(1);
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
@@ -557,7 +557,7 @@ UnkStruct_02016428::UnkStruct_02016428() {}
 
 UnkStruct_02016428::~UnkStruct_02016428() {}
 
-void func_020164b4(void *a) {
+void WriteOwnerNickname(void *a) {
     UnkStruct_02016258 *o = (UnkStruct_02016258 *) a;
     OwnerInfo info;
     u16 *p;
@@ -851,7 +851,6 @@ static inline Unk020148b4A data_0203bfd4_inline() {
     return (Unk020148b4A) &UnkStruct_020148b4::func_02014ae8;
 }
 
-
 void UnkStruct_02015ec0::ProcessCommand(Unk02016b34 *a) {
     static Unk0203c184 v2[6] = {
         {1, 0, data_0203bfec_inline()}, {1, 1, data_0203c014_inline()}, {1, 2, data_0203bfcc_inline()},
@@ -970,7 +969,7 @@ UnkStruct_020148b4::UnkStruct_020148b4()
 UnkStruct_020148b4::~UnkStruct_020148b4() {}
 
 void UnkStruct_020148b4::func_02015524() {
-    func_020164b4(&mUnk_15ec);
+    WriteOwnerNickname(&mUnk_15ec);
     u32 n = mUnk_1628.GetTextBufferSize();
     MI_CpuFill8(mUnk_1628.GetTextBuffer(), 0, n);
     func_020157b0(4);
@@ -1020,11 +1019,11 @@ void UnkStruct_020148b4::ProcessCharacter(Unk02016c7c *a) {
     func_0201518c(a);
 }
 
-
 void UnkStruct_020148b4::ProcessCommand(Unk02016b34 *a) {
     static Unk0203c244 v2[7] = {
-        {1, 0, data_0203bfdc_inline()}, {1, 1, data_0203bffc_inline()}, {1, 2, data_0203bfc4_inline()},    {1, 3, data_0203c01c_inline()},
-        {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()}, {0xff, 0, data_0203c004_inline()},
+        {1, 0, data_0203bfdc_inline()},    {1, 1, data_0203bffc_inline()}, {1, 2, data_0203bfc4_inline()},
+        {1, 3, data_0203c01c_inline()},    {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()},
+        {0xff, 0, data_0203c004_inline()},
     };
     u32 k0 = a->mUnk_00;
     u32 k1 = a->mUnk_04;

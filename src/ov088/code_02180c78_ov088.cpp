@@ -61,7 +61,7 @@ void LoadObjLiftBlockNsbtx(void) {
 }
 
 BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTex() {
-    return func_02018bc8(func_02009cb4(0x5aa)) != 0;
+    return LocateTex(func_02009cb4(0x5aa)) != 0;
 }
 
 void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {

@@ -299,11 +299,11 @@ void WriteNodeTranslation(NNSG3dRS *renderState) {
 }
 
 void RotatingPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
-    mUnk_3f4.func_02019838(callback, 0, 6, 2);
+    mUnk_3f4.SetRenderObjectCallback(callback, 0, 6, 2);
 }
 
 s32 RotatingPlatform::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(0xc70d05d6), 0, 0) != 0;
+    return mUnk_3f4.InitModelRenderObject(func_02009cb4(0xc70d05d6), 0, 0) != 0;
 }
 
 s32 RotatingPlatform::TryInitOnCreate() {

@@ -145,7 +145,7 @@ s32 Dossy::TryInitOnCreate() {
 
 s32 Dossy::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4f5);
-    return mDossyNsbmdAndNsbca.func_020192a8(v1, func_02009cb4(0x4f4), 0, 0, 0) != 0;
+    return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, func_02009cb4(0x4f4), 0, 0, 0) != 0;
 }
 
 s32 Dossy::Release() {
@@ -175,9 +175,9 @@ s32 Dossy::DrawObject() {
     func_02044888(&data_0208b6e8, v2.mUnk_06);
     mDossyNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mDossyNsbmdAndNsbca.DrawWithScale(&mScale);
-    mDossyNsbmdAndNsbca.func_020196dc(4, &mUnk_6b8);
-    mDossyNsbmdAndNsbca.func_020196dc(3, &mUnk_6c8);
-    mDossyNsbmdAndNsbca.func_020196dc(8, &mUnk_6d8);
+    mDossyNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_6b8);
+    mDossyNsbmdAndNsbca.TryGetNodePosition(3, &mUnk_6c8);
+    mDossyNsbmdAndNsbca.TryGetNodePosition(8, &mUnk_6d8);
     return 1;
 }
 

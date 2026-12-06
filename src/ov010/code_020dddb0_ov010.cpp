@@ -1109,10 +1109,10 @@ void UnkStruct_021261d4::ReactToGroundPoundDive() {
         position.x = centerX;
         position.y = centerY;
         position.z = 0x200000;
-        func_02022b64(0xb6, &position);
-        func_02022b64(0xb7, &position);
-        func_02022b64(0xb8, &position);
-        func_02022b64(0xb9, &position);
+        CreateEmitterAt(0xb6, &position);
+        CreateEmitterAt(0xb7, &position);
+        CreateEmitterAt(0xb8, &position);
+        CreateEmitterAt(0xb9, &position);
         SetCurrentFunc(func_ov010_021261ac_inline());
         mUnk_3df = 1;
         StartSlideFromStriker((UnkStruct_020986e0 *) object);

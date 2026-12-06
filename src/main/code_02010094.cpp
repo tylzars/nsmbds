@@ -232,7 +232,7 @@ s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d) {
     return r;
 }
 
-void func_02010834(Unk02010740 *a) {
+void RunQueuedCallback(Unk02010740 *a) {
     Unk020106d4 *e = &a->mUnk_00[a->mUnk_64];
     void (*f)(s32);
 
@@ -267,7 +267,7 @@ BOOL func_02010784(Unk02010740 *a, s32 b) {
         func_0201081c(a, b);
         return 1;
     }
-    if (func_020106d4(&a->mUnk_00[b]) != 0) {
+    if (IsTimeLimitExceeded(&a->mUnk_00[b]) != 0) {
         data_0208883c |= 0x8000;
     }
     return 0;
@@ -285,7 +285,7 @@ BOOL func_02010740(Unk02010740 *a) {
     return r;
 }
 
-BOOL func_020106d4(Unk020106d4 *a) {
+BOOL IsTimeLimitExceeded(Unk020106d4 *a) {
     u64 d;
 
     if (a->mUnk_00 != 0) {
@@ -465,7 +465,7 @@ void func_02010094(void) {
     } else {
         func_02046ca4();
     }
-    func_0200ef4c();
+    DeleteMessageThread();
     data_020887fc = 9;
     if (data_02088864 != NULL) {
         data_02088864();

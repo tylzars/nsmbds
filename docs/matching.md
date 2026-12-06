@@ -724,7 +724,7 @@
   stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;` (UnkStruct_0218972c::func_v0).
 - The index of a later loop and a sum beside it swapped (r5 / r6) -> the index is an `unsigned long`, the type of a
   subscript; `u32` and `s32` indexes are converted at each use and the converted value gets its own register
-  (func_0200da60).
+  (BuildAndUploadOam).
 - A counter compared unsigned that is made before the loop as two values (an address of the loop kept in it while a
   constant address is moved out) -> the counter is `unsigned long`, not `u32` (func_0200a594).
 - A small unsigned index used for several tables, taking its register before the loads beside it -> a `long` local set

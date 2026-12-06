@@ -743,9 +743,9 @@ void UnkStruct_020d0be4::CreateEmittersSoundAndRequestEnd() {
     position.z = mUnk_5c.z;
     position.y += 0x8000;
     position.z = 0x200000;
-    func_02022b64(0x76, &position);
-    func_02022b64(0x77, &position);
-    func_02022b64(0x78, &position);
+    CreateEmitterAt(0x76, &position);
+    CreateEmitterAt(0x77, &position);
+    CreateEmitterAt(0x78, &position);
     func_02012398(0x7c, &mUnk_5c);
     ((UnkStruct_0201325c *) this)->func_0204d08c();
 }
@@ -1150,8 +1150,8 @@ BOOL UnkStruct_020d0be4::func_ov010_020d31ac() {
 void UnkStruct_020d0be4::CreateEmittersAtOffsetY(s32 offsetIndex) {
     UnkStruct_02039208 position(mUnk_5c);
     position.y += gMotionDirectionOffsetY[offsetIndex];
-    func_02022b64(0x79, &position);
-    func_02022b64(0x7a, &position);
+    CreateEmitterAt(0x79, &position);
+    CreateEmitterAt(0x7a, &position);
 }
 
 BOOL UnkStruct_020d0be4::func_ov010_020d2e00() {
@@ -1259,9 +1259,9 @@ void UnkStruct_020d0be4::CreateWithStartValuesAtPos() {
 void UnkStruct_020d0be4::func_ov010_020d2bd4() {
     UnkStruct_02039208 a(mUnk_5c);
     a.y += 0x8000;
-    func_02022b64(0x76, &a);
-    func_02022b64(0x77, &a);
-    func_02022b64(0x78, &a);
+    CreateEmitterAt(0x76, &a);
+    CreateEmitterAt(0x77, &a);
+    CreateEmitterAt(0x78, &a);
     mUnk_1d0.func_ov000_020ab010(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     mKind = 6;
@@ -1542,16 +1542,16 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2314() {
 
 s32 UnkStruct_020d0be4::TryCreateModelsOrLocateTex() {
     if (mMode == 10) {
-        if (!mModelRender.func_02019948(func_02009cb4(0xc50b0528), 0, 0)) {
+        if (!mModelRender.InitModelRenderObject(func_02009cb4(0xc50b0528), 0, 0)) {
             return 0;
         }
     } else {
         NNSG3dResFileHeader *modelHeader = func_02009cb4(0xc52f05a2);
         void *secondFile = func_02009cb4(0xc52e05a1);
-        if (!mModelAndAnimation.func_02019530(modelHeader, secondFile, 0, 0, 0)) {
+        if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, secondFile, 0, 0, 0)) {
             return 0;
         }
-        if (!mModelRender.func_02019948(func_02009cb4(0xc50b0528), 0, 0)) {
+        if (!mModelRender.InitModelRenderObject(func_02009cb4(0xc50b0528), 0, 0)) {
             return 0;
         }
     }

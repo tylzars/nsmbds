@@ -109,7 +109,7 @@ s32 UnkStruct_02148b1c::DrawObject() {
 
 void UnkStruct_02148b1c::RefreshNodePosition() {
     MtxFx43 a;
-    mUnk_3f4.func_0201972c(1, &a);
+    mUnk_3f4.TryGetNodeMatrix(1, &a);
     Vec3 b = {0, 0, 0};
     MTX_MultVec43(&b, &a, &mNodePosition);
 }
@@ -529,21 +529,21 @@ BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 b) {
 s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
     void *a = func_02009cb4(0x5ba);
     void *b = func_02009cb4(0x5b9);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
         return 0;
     }
     void *c = func_02009cb4(0x573);
     void *d = func_02009cb4(0x580);
-    if (mUnk_49c.func_02019530((NNSG3dResFileHeader *) c, d, 0, 0, 0) == 0) {
+    if (mUnk_49c.TryInitModelAndAnm((NNSG3dResFileHeader *) c, d, 0, 0, 0) == 0) {
         return 0;
     }
     void *e = func_02009cb4(0x574);
-    if (((UnkStruct_02018c3c *) &mUnk_8bc)->func_02018e74(&mUnk_49c.mUnk_04, e, 0, 0) == 0) {
+    if (((UnkStruct_02018c3c *) &mUnk_8bc)->InitAnmObj(&mUnk_49c.mUnk_04, e, 0, 0) == 0) {
         return 0;
     }
     u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
     for (s32 i = 0; i < 5; i++) {
-        if (mUnk_5ec[i].func_02019948(func_02009cb4(v1[i]), 0, 0) == 0) {
+        if (mUnk_5ec[i].InitModelRenderObject(func_02009cb4(v1[i]), 0, 0) == 0) {
             return 0;
         }
     }

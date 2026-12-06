@@ -31,7 +31,7 @@ ThirdKindModel::~ThirdKindModel() {}
 s32 ThirdKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x589);
     if (modelFile != 0) {
-        if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
+        if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
         }
     }

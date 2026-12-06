@@ -1727,7 +1727,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     data_02085c30 = 0x10;
     data_02085c2c = 0x10;
     func_ov000_020a3b24(0);
-    mUnk_64.func_02022dd0(1);
+    mUnk_64.InitEmitterManagers(1);
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x142, this, 0, 0);
     data_ov008_020ee3c0 = (UnkStruct_020d2264 *) func_ov000_020a0b64(0x13f, b, 0, 0, 0, 0);
     func_02013188(0x141, this, 0, 0);
@@ -1899,7 +1899,7 @@ void UnkStruct_020e67ec::ProcessExecuteResult(s32 a) {
 
 s32 UnkStruct_020e67ec::AdvanceOnExecute() {
     func_0200a814();
-    mUnk_64.func_02022c3c();
+    mUnk_64.AdvanceEmitterManagers();
     (this->*data_ov008_020ee4b4[data_ov008_020ee3f0])();
     if ((data_02088bdc.mUnk_08 & 0x80) == 0) {
         s32 b = func_02012a20();

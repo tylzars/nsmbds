@@ -12,7 +12,7 @@
 #include "code_02060f04.h"
 #include "code_02066e98.h"
 
-void func_0201325c(void) {
+void DisableEachBank(void) {
     GX_DisableBankForLCDC();
     GX_DisableBankForBG();
     GX_DisableBankForOBJ();

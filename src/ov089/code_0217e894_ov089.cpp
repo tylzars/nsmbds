@@ -265,23 +265,23 @@ void func_ov089_0217f030(NNSG3dRS *a) {
         Vec3 *v4 = &v3->mUnk_6b8;
         v1->mTrans = *v4;
         func_02044734(&data_0208b6e8, v3->mUnk_6e0);
-        func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (v2 == 4) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
         func_020446b4(&data_0208b6e8, v3->mUnk_6e4);
-        func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
 
 void WCannon::func_ov089_0217f000(NNSG3dSbcCallBackFunc a) {
-    mWCannonNsbmdAndNsbca.func_02019838(a, 0, 6, 2);
+    mWCannonNsbmdAndNsbca.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 WCannon::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5f9);
     void *v2 = func_02009cb4(0x5f8);
-    if (mWCannonNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x5fa);
@@ -379,8 +379,8 @@ s32 WCannon::DrawObject() {
     func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mWCannonNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);
-    mWCannonNsbmdAndNsbca.func_020196dc(4, &mUnk_534);
-    mWCannonNsbmdAndNsbca.func_020196dc(8, &mUnk_544);
+    mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_534);
+    mWCannonNsbmdAndNsbca.TryGetNodePosition(8, &mUnk_544);
     return TRUE;
 }
 

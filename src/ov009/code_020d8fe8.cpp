@@ -53,7 +53,7 @@ s32 TtlBird::TryInitOnCreate() {
 s32 TtlBird::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5ef);
     void *v2 = func_02009cb4(0x5ee);
-    return mTtlBirdNsbmdAndNsbca.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return mTtlBirdNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 
 s32 TtlBird::Release() {

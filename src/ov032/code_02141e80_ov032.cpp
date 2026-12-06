@@ -117,7 +117,7 @@ BOOL LoadVPakkunFiles(void) {
 s32 VPakkun::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0xc71205f1);
     void *v2 = func_02009cb4(0xc71105f0);
-    return mVPakkunNsbmdAndNsbca.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return mVPakkunNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL VPakkun::SetCurrentFunc(Unk02143a00Fn newFunc, s32 b) {
@@ -191,7 +191,7 @@ void VPakkun::func_ov032_02143324() {
 
 void VPakkun::RefreshNodeOffsetPositions() {
     MtxFx43 v1;
-    mVPakkunNsbmdAndNsbca.func_0201972c(6, &v1);
+    mVPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
     Vec3 v2 = data_ov032_02143870;
     MTX_MultVec43(&v2, &v1, &mUnk_4a4);
     v2.y = 0x6000;
@@ -469,7 +469,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_4d0.mUnk_08 = mUnk_5c.y + data_ov032_021438ec[mUnk_598];
     mUnk_596 = mUnk_08 & 1;
     mUnk_594 = 0;
-    mVPakkunNsbmdAndNsbca.func_02019838(WriteVPakkunNodeRotationX, 0, 6, 2);
+    mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, 0, 6, 2);
     mVPakkunNsbmdAndNsbca.mUnk_04.mPtrUser = this;
     mUnk_5c.z = -0x100000;
     mScale.x = 0x1000;
@@ -521,7 +521,7 @@ void WriteVPakkunNodeRotationX(NNSG3dRS *a) {
     }
     v1->mFlag = v1->mFlag & ~2;
     func_02044734(&data_0208b6e8, v3->mUnk_594);
-    func_0200b26c(data_0208b6e8.mAxes.mElements, v1->mRot.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, v1->mRot.mElements);
 }
 
 s32 VPakkun::DrawObject() {

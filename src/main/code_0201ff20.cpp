@@ -145,7 +145,7 @@ u32 func_02020220(s32 a) {
     return data_0208b328[a];
 }
 
-void func_0202020c(s32 a, u32 b) {
+void SetMatTexPlttBase(s32 a, u32 b) {
     data_0208b3bc[a] = b;
 }
 
@@ -153,7 +153,7 @@ u32 func_020201f8(s32 a) {
     return data_0208b3bc[a];
 }
 
-void func_020201e8(s32 a, s32 b) {
+void SetMatTexImageParam(s32 a, s32 b) {
     data_0208b414[a] = b;
 }
 

@@ -9,7 +9,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffb720.h"
 
-void func_02021338(Unk02021338 *a) {
+void DrawTexturedStrip(Unk02021338 *a) {
     u16 *p = data_0208b494;
     u32 *q = data_0208b498;
     s32 n = data_0208b4a0;
@@ -125,7 +125,7 @@ void func_02021108(Unk02021108A *a) {
     MTX_Copy33To43_(&r4->mUnk_28.mAxes, &m);
     func_020446b4(&data_0208b6e8, *(s16 *) (r5 + 0xb98));
     MTX_Concat43(&m, &data_0208b6e8, &data_0208b6e8);
-    func_0200b26c(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
 }
 
 u16 *data_0208b494;

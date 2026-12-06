@@ -435,7 +435,7 @@ BOOL func_ov054_021634c8(void) {
 }
 
 s32 WYougan::TryCreateModelsOrLocateTex() {
-    return mWYouganNsbmd.func_02019948(func_02009cb4(0x60a), 0, 0) != 0;
+    return mWYouganNsbmd.InitModelRenderObject(func_02009cb4(0x60a), 0, 0) != 0;
 }
 
 s32 WYougan::TryInitOnCreate() {

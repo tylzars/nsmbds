@@ -76,7 +76,7 @@ BOOL LoadWanwanChainNsbmd(void) {
 }
 
 BOOL WanwanChain::func_ov057_02173a34() {
-    mUnk_3b0 = mWanwanChainNsbmd.func_02019948(func_02009cb4(0x60f), 0, 0);
+    mUnk_3b0 = mWanwanChainNsbmd.InitModelRenderObject(func_02009cb4(0x60f), 0, 0);
     return mUnk_3b0 != 0;
 }
 

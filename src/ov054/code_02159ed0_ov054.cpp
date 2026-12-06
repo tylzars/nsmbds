@@ -55,13 +55,13 @@ BOOL func_ov054_0215b69c(void) {
 s32 UnkStruct_0216ded8::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5b4);
     void *v2 = func_02009cb4(0x5b3);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    if (mUnk_49c.func_02019948(func_02009cb4(0x529), 0, 0) == 0) {
+    if (mUnk_49c.InitModelRenderObject(func_02009cb4(0x529), 0, 0) == 0) {
         return 0;
     }
-    return mUnk_52c.func_02019948(func_02009cb4(0xc50b0528), 0, 0) != 0;
+    return mUnk_52c.InitModelRenderObject(func_02009cb4(0xc50b0528), 0, 0) != 0;
 }
 
 void UnkStruct_0216ded8::SetCurrentFunc(Unk0216ded8Fn b, s32 c) {

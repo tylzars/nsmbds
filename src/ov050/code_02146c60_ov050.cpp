@@ -30,7 +30,7 @@ BOOL LoadPukupukuFiles() {
 s32 UnkStruct_021483c4::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5bc);
     void *v2 = func_02009cb4(0x5bb);
-    return mPukupukuNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) != 0;
+    return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline1() {
@@ -170,9 +170,9 @@ void UnkStruct_021483c4::ReactToGroundPoundDive() {
         v3.x = v5;
         v3.y = v4;
         v3.z = 0x200000;
-        func_02022b64(0xba, &v3);
-        func_02022b64(0xbb, &v3);
-        func_02022b64(0xbc, &v3);
+        CreateEmitterAt(0xba, &v3);
+        CreateEmitterAt(0xbb, &v3);
+        CreateEmitterAt(0xbc, &v3);
     }
     func_02012398(0x70, &v2);
     mUnk_340 = 0;

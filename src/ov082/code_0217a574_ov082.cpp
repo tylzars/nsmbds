@@ -257,10 +257,10 @@ BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
 s32 UnkStruct_0217babc::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x506);
     void *v2 = func_02009cb4(0x505);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_49c.func_02019948(func_02009cb4(0x55c), 0, 0) != 0;
+    return mUnk_49c.InitModelRenderObject(func_02009cb4(0x55c), 0, 0) != 0;
 }
 
 s32 UnkStruct_0217babc::TryInitOnCreate() {
@@ -355,10 +355,10 @@ s32 UnkStruct_0217babc::DrawObject() {
         mUnk_3f4.mUnk_04.mFlag &= ~4;
     }
     mUnk_3f4.DrawWithScale(&mUnk_35c);
-    mUnk_3f4.func_020196dc(7, &mUnk_53c);
+    mUnk_3f4.TryGetNodePosition(7, &mUnk_53c);
     MtxFx43 v4;
     Vec3 v3 = data_ov082_0217b8c0;
-    mUnk_3f4.func_0201972c(data_ov082_0217b8a8[mUnk_2bd], &v4);
+    mUnk_3f4.TryGetNodeMatrix(data_ov082_0217b8a8[mUnk_2bd], &v4);
     MTX_MultVec43(&v3, &v4, &mUnk_54c);
     if (mUnk_59b != 0 && mUnk_59a == 0) {
         v1.x = mUnk_55c.x;

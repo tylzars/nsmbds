@@ -400,7 +400,7 @@ BOOL UnkStruct_02178464::func_ov069_02177370(s32 a) {
                 if (mUnk_6f8 == 0) {
                     mUnk_5a4.mUnk_4e |= 0x2000;
                 }
-                func_02022b64(0xa0, &mUnk_5c);
+                CreateEmitterAt(0xa0, &mUnk_5c);
                 mUnk_700 = 1;
             }
             return TRUE;
@@ -413,7 +413,7 @@ void UnkStruct_02178464::func_ov069_02177320() {
     if (mUnk_700 == 0) {
         return;
     }
-    func_02022b64(0xa0, &mUnk_5c);
+    CreateEmitterAt(0xa0, &mUnk_5c);
     mUnk_700 = 0;
     if (mUnk_6f8 == 0) {
         mUnk_5a4.mUnk_4e &= ~0x2000;
@@ -609,7 +609,7 @@ BOOL UnkStruct_02178464::func_ov069_02176bd0() {
         mUnk_6fa = 1;
         mUnk_cc.x = data_ov069_021781d4[mUnk_2bd];
         mUnk_cc.y = 0x6000;
-        func_02022b64(0xa0, &mUnk_5c);
+        CreateEmitterAt(0xa0, &mUnk_5c);
         func_02012398(0xb1, &mUnk_5c);
         if (mUnk_6f8 == 0) {
             mUnk_5a4.mUnk_4e |= 0x2000;
@@ -621,7 +621,7 @@ BOOL UnkStruct_02178464::func_ov069_02176bd0() {
             mUnk_cc.x = 0;
             mUnk_cc.y = 0;
             SetCurrentFunc(&data_ov069_021785d0);
-            func_02022b64(0xa0, &mUnk_5c);
+            CreateEmitterAt(0xa0, &mUnk_5c);
             if (mUnk_6f8 == 0) {
                 mUnk_5a4.mUnk_4e &= ~0x2000;
             }
@@ -895,10 +895,10 @@ BOOL UnkStruct_02178464::AdvanceDefeatedFlightState() {
 s32 UnkStruct_02178464::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x50f);
     void *v2 = func_02009cb4(0x50d);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_4bc.func_02019948(func_02009cb4(0x512), 0, 0) == 0) {
+    if (mUnk_4bc.InitModelRenderObject(func_02009cb4(0x512), 0, 0) == 0) {
         return FALSE;
     }
     if (mUnk_54c.func_02018cf4(&mUnk_3f4.mUnk_04, func_02009cb4(0x50e), 0, mUnk_3f4.mUnk_5c) == 0) {
@@ -1047,7 +1047,7 @@ s32 UnkStruct_02178464::Release() {
 }
 
 void UnkStruct_02178464::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.func_020196dc(5, &mUnk_6c4);
+    mUnk_3f4.TryGetNodePosition(5, &mUnk_6c4);
     if (mUnk_6f8 != 0) {
         UnkStruct_02039208 v1 = mUnk_6c4;
         s32 v3 = v1.y + mUnk_6d8;

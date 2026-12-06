@@ -472,7 +472,7 @@ void UnkStruct_021570b0::AdvanceThirdPage() {
             return;
         }
         if (func_ov052_021575a8() != 0) {
-            func_0200e944(mUnk_5c, mUnk_60, 0);
+            UploadObjPltt(mUnk_5c, mUnk_60, 0);
             mUnk_16c = 1;
             mUnk_220.func_02017b94();
             return;

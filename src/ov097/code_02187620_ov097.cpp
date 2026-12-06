@@ -22,7 +22,7 @@ void LoadWBouNsbtx(void) {
 }
 
 BOOL UnkStruct_02187620::TryLocateWBouTex() {
-    return mUnk_00.func_02018bc8(func_02009cb4(0x5f7)) != 0;
+    return mUnk_00.LocateTex(func_02009cb4(0x5f7)) != 0;
 }
 
 void UnkStruct_02187620::func_ov097_021877b4(s32 a) {

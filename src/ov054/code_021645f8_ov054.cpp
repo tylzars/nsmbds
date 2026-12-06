@@ -233,17 +233,17 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
     mUnk_41c = mUnk_41c | 0x10000;
     switch (mUnk_0c) {
         case 0x117:
-            if (mUnk_3f8.func_02018bc8(func_02009cb4(0x617)) == 0) {
+            if (mUnk_3f8.LocateTex(func_02009cb4(0x617)) == 0) {
                 return 0;
             }
             break;
         case 0x119:
-            if (mUnk_3f8.func_02018bc8(func_02009cb4(0x4ef)) == 0) {
+            if (mUnk_3f8.LocateTex(func_02009cb4(0x4ef)) == 0) {
                 return 0;
             }
             break;
         default:
-            if (mUnk_3f8.func_02018bc8(func_02009cb4(0x5d8)) == 0) {
+            if (mUnk_3f8.LocateTex(func_02009cb4(0x5d8)) == 0) {
                 return 0;
             }
             break;

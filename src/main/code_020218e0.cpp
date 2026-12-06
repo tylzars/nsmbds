@@ -98,7 +98,7 @@ u32 func_0202308c(s32 a) {
     return r;
 }
 
-void UnkStruct_02023180::func_02022dd0(s32 a) {
+void UnkStruct_02023180::InitEmitterManagers(s32 a) {
     u32 s;
     u32 *p;
     s32 t;
@@ -157,7 +157,7 @@ void UnkStruct_02023180::func_02022dd0(s32 a) {
         func_02044e20((struct Unk02044cc8 *) h, (s32) mUnk_04, v);
     }
     if (func_0200565c() == 0 && (data_02085abc & 0x40) != 0 && func_02022d98(data_02085a94) != NULL) {
-        func_02022cb4();
+        InitSecondEmitterManager();
     }
     data_0208b51c = mUnk_0c;
     data_0203cf80 = 1;
@@ -185,7 +185,7 @@ u32 func_02022d68(void) {
     return 0x6c3;
 }
 
-void UnkStruct_02023180::func_02022cb4() {
+void UnkStruct_02023180::InitSecondEmitterManager() {
     u32 c;
     s32 b;
 
@@ -201,7 +201,7 @@ void UnkStruct_02023180::func_02022cb4() {
     func_02044e20((struct Unk02044cc8 *) c, (s32) mUnk_08, b);
 }
 
-void UnkStruct_02023180::func_02022c3c() {
+void UnkStruct_02023180::AdvanceEmitterManagers() {
     if (data_0203cf80 != 0 || (func_0200565c() == 0 && func_02022c3c_inline())) {
         func_02021ae8(&mUnk_14);
         SPLManager_Update(mUnk_0c);
@@ -223,7 +223,7 @@ void func_02022be4(void) {
     ((void (*)(Unk0204f4e0M *, const MtxFx43 *)) SPLManager_Draw)(data_0208b520->mUnk_10, &data_02085b20);
 }
 
-Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b) {
+Unk02021bf0 *CreateEmitterAt(u32 a, UnkStruct_02039208 *b) {
     UnkStruct_02039208 v;
 
     v.x = b->x;
@@ -235,7 +235,7 @@ Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b) {
     return (Unk02021bf0 *) SPLManager_CreateEmitter((struct Unk0204f334 *) data_0208b520->mUnk_0c, a, (s32) &v.x);
 }
 
-Unk02021bf0 *func_02022aac(u32 a, UnkStruct_02039208 *b, void *c, Unk02022aacFn d) {
+Unk02021bf0 *CreateEmitterAtWithOptionalCallback(u32 a, UnkStruct_02039208 *b, void *c, Unk02022aacFn d) {
     UnkStruct_02039208 v;
 
     v.x = b->x;
@@ -258,7 +258,7 @@ void func_02022a90(Unk02021bf0 *a, void *b) {
 }
 
 Unk02021bf0 *func_02022a7c(u32 a, UnkStruct_02039208 *b, void *c) {
-    return func_02022aac(a, b, c, func_02022a90);
+    return CreateEmitterAtWithOptionalCallback(a, b, c, func_02022a90);
 }
 
 void func_02022a70(Unk02021bf0 *a, void *b) {
@@ -270,7 +270,7 @@ void func_02022a64(Unk02021bf0 *a, void *b) {
 }
 
 Unk02021bf0 *func_02022a50(u32 a, UnkStruct_02039208 *b, void *c) {
-    return func_02022aac(a, b, c, func_02022a64);
+    return CreateEmitterAtWithOptionalCallback(a, b, c, func_02022a64);
 }
 
 void func_02022a44(Unk02021bf0 *a, void *b) {
@@ -278,7 +278,7 @@ void func_02022a44(Unk02021bf0 *a, void *b) {
 }
 
 void *func_02022a30(u32 a, UnkStruct_02039208 &b, void *c) {
-    return func_02022aac(a, &b, c, func_02022a44);
+    return CreateEmitterAtWithOptionalCallback(a, &b, c, func_02022a44);
 }
 
 Unk02021bf0 *func_02022a04(u32 a) {
@@ -533,29 +533,29 @@ void func_02022274(s32 a, s32 b, s32 c) {
 }
 
 void func_02022244(UnkStruct_02039208 &a) {
-    func_02022b64(118, &a);
-    func_02022b64(119, &a);
-    func_02022b64(120, &a);
+    CreateEmitterAt(118, &a);
+    CreateEmitterAt(119, &a);
+    CreateEmitterAt(120, &a);
 }
 
 void func_02022220(UnkStruct_02039208 &a) {
-    func_02022b64(121, &a);
-    func_02022b64(122, &a);
+    CreateEmitterAt(121, &a);
+    CreateEmitterAt(122, &a);
 }
 
 void func_020221fc(UnkStruct_02039208 &a) {
-    func_02022b64(165, &a);
-    func_02022b64(166, &a);
+    CreateEmitterAt(165, &a);
+    CreateEmitterAt(166, &a);
 }
 
 void func_020221d8(UnkStruct_02039208 &a) {
-    func_02022b64(161, &a);
-    func_02022b64(162, &a);
+    CreateEmitterAt(161, &a);
+    CreateEmitterAt(162, &a);
 }
 
 void func_020221b4(UnkStruct_02039208 &a) {
-    func_02022b64(163, &a);
-    func_02022b64(164, &a);
+    CreateEmitterAt(163, &a);
+    CreateEmitterAt(164, &a);
 }
 
 void *func_02022134(u32 a, UnkStruct_02039208 &b) {
@@ -575,7 +575,7 @@ void *func_020220d8(u32 a, UnkStruct_02039208 &b, void *c) {
         return NULL;
     }
     data_0208b51c = m;
-    r = func_02022aac(a, &b, c, func_02022a70);
+    r = CreateEmitterAtWithOptionalCallback(a, &b, c, func_02022a70);
     data_0208b51c = data_0208b520->mUnk_0c;
     return r;
 }
@@ -753,8 +753,8 @@ s32 *func_02021cfc(void) {
     return NULL;
 }
 
-s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
-                  UnkStruct_02021ae8 *h) {
+s32 CreateEmitterEntry(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
+                       UnkStruct_02021ae8 *h) {
     Unk0204f4e0M *x = data_0208b51c;
     Unk0204f4e0R *p = x->mUnk_28[c].mUnk_00;
     p->mUnk_00.mUnk_b14 = 0;
@@ -864,7 +864,7 @@ s32 func_0202194c(Unk02021bac *a, u32 b, s32 *c, const s16 *d, const s32 *e, con
             if (a->mUnk_00 == 0) {
                 a->mUnk_00++;
             }
-            if (func_02021c10(&a->mUnk_08[a->mUnk_04], a->mUnk_00, b, c, d, e, f, g) == 0) {
+            if (CreateEmitterEntry(&a->mUnk_08[a->mUnk_04], a->mUnk_00, b, c, d, e, f, g) == 0) {
                 return 0;
             }
             func_02021920(a, &a->mUnk_08[a->mUnk_04]);

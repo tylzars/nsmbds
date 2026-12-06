@@ -83,7 +83,7 @@ s32 UnkStruct_020137b8::TryPassCreateGate() {
 }
 
 void UnkStruct_020137b8::ProcessCreateResult(s32 b) {
-    func_0200e944(mUnk_5c, mUnk_60, 1);
+    UploadObjPltt(mUnk_5c, mUnk_60, 1);
     if (b == 2) {
         data_02085b14 = &data_02088f48.mUnk_00;
     }

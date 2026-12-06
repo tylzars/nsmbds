@@ -159,7 +159,7 @@ BOOL LoadIYukidamaNsbmd(void) {
 }
 
 s32 IYukidama::TryCreateModelsOrLocateTex() {
-    return mIYukidamaNsbmd.func_02019948(func_02009cb4(0x55c), 0, 0) != 0;
+    return mIYukidamaNsbmd.InitModelRenderObject(func_02009cb4(0x55c), 0, 0) != 0;
 }
 
 s32 IYukidama::TryInitOnCreate() {

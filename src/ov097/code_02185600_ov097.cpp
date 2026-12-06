@@ -80,7 +80,7 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
 }
 
 s32 UnkStruct_02188844::TryCreateModelsOrLocateTex() {
-    return mUnk_a04.func_02018bc8(func_02009cb4(0x551)) != 0;
+    return mUnk_a04.LocateTex(func_02009cb4(0x551)) != 0;
 }
 
 s32 UnkStruct_02188844::Release() {
@@ -135,7 +135,7 @@ s32 UnkStruct_02188844::DrawObject() {
     data_0208b4a0 = 0x1c;
     data_0208b49c = mUnk_a0c[1];
     data_0208b4a4 = mUnk_a14;
-    func_02021338((Unk02021338 *) &v1);
+    DrawTexturedStrip((Unk02021338 *) &v1);
     u32 *w3 = data_ov097_02188c00;
     s16 *w4 = data_ov097_02188c70;
     UnkStruct_020030d8 *w2 = mPoints;

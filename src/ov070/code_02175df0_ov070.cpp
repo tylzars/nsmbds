@@ -34,14 +34,14 @@ BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
 }
 
 s32 UnkStruct_02177634::TryCreateModelsOrLocateTex() {
-    if (mKeronpaNsbmdAndNsbca.func_02019530(func_02009cb4(0x56c), func_02009cb4(0x56b), 0, 0, 0) == 0) {
+    if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(func_02009cb4(0x56c), func_02009cb4(0x56b), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mKeronpaBodyNsbmd.func_02019948(func_02009cb4(0x56d), 0, 0) == 0) {
+    if (mKeronpaBodyNsbmd.InitModelRenderObject(func_02009cb4(0x56d), 0, 0) == 0) {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mKeronpaBodyNsbtp)
-            ->func_02018e74(&mKeronpaBodyNsbmd.mUnk_04, func_02009cb4(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) == 0) {
+            ->InitAnmObj(&mKeronpaBodyNsbmd.mUnk_04, func_02009cb4(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
     *mKeronpaBodyNsbtp.mUnk_14 = 0;
@@ -180,13 +180,13 @@ BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
         mCurrentFuncStep = v1 + 1;
         mUnk_85a = 0x10;
         mUnk_120.func_ov000_020a4658();
-        func_02022b64(0x13, &mUnk_5c);
-        func_02022b64(0x14, &mUnk_5c);
-        func_02022b64(0x15, &mUnk_5c);
-        func_02022b64(0x16, &mUnk_5c);
-        func_02022b64(0x17, &mUnk_5c);
-        func_02022b64(0x18, &mUnk_5c);
-        func_02022b64(0x19, &mUnk_5c);
+        CreateEmitterAt(0x13, &mUnk_5c);
+        CreateEmitterAt(0x14, &mUnk_5c);
+        CreateEmitterAt(0x15, &mUnk_5c);
+        CreateEmitterAt(0x16, &mUnk_5c);
+        CreateEmitterAt(0x17, &mUnk_5c);
+        CreateEmitterAt(0x18, &mUnk_5c);
+        CreateEmitterAt(0x19, &mUnk_5c);
         func_02012398(0x69, &mUnk_5c);
         mUnk_120.mUnk_14.mUnk_14 = 0;
         mUnk_120.mUnk_14.mUnk_08 = 0x12000;

@@ -184,12 +184,12 @@ BOOL Basabasa::func_ov027_0213c4fc() {
 s32 Basabasa::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4ba);
     void *v2 = func_02009cb4(0x4b9);
-    if (mUnk_3f4[0].func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4[0].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     NNSG3dResFileHeader *v3 = func_02009cb4(0x4b8);
     void *v4 = func_02009cb4(0x4b7);
-    if (mUnk_3f4[1].func_02019530(v3, v4, 0, 0, 0) != 0) {
+    if (mUnk_3f4[1].TryInitModelAndAnm(v3, v4, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;

@@ -93,7 +93,7 @@ SandTornado::~SandTornado() {}
 s32 SandTornado::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5ce);
     void *v2 = func_02009cb4(0x5cd);
-    if (mSandTornadoNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x5cf);

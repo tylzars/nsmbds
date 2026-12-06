@@ -23,7 +23,7 @@ IHanmmerKindModel::~IHanmmerKindModel() {}
 s32 IHanmmerKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x527);
     if (modelFile != 0) {
-        if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
+        if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
         }
         func_0205a2d8(mModelRender.mUnk_58, 1, 0x80);

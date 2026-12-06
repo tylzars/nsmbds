@@ -73,8 +73,8 @@ void UnkStruct_021331e8::func_ov020_02132510(UnkStruct_021284e8 *a, s32 b) {
     }
     UnkStruct_02039208 v1(mUnk_5c);
     v1.y = v1.y + 0x10000;
-    func_02022b64(0xf8, &v1);
-    func_02022b64(0xfa, &v1);
+    CreateEmitterAt(0xf8, &v1);
+    CreateEmitterAt(0xfa, &v1);
 }
 
 void UnkStruct_021331e8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {

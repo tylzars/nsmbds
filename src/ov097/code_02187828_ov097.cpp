@@ -36,7 +36,7 @@ BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
 
 s32 UnkStruct_02188aac::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5fd);
-    if (mWNegiNsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
+    if (mWNegiNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.TryLocateWBouTex();
@@ -55,11 +55,11 @@ void func_ov097_021883dc(NNSG3dRS *a) {
     func_020446b4(&data_0208b6e8, v1->mUnk_578.mUnk_08);
     func_02044888(&data_0208b6e8, v1->mUnk_578.mUnk_06);
     func_020448b4(&data_0208b6e8, v1->mUnk_578.mUnk_04);
-    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void UnkStruct_02188aac::func_ov097_021883b4(NNSG3dSbcCallBackFunc a) {
-    mWNegiNsbmd.func_02019838(a, 0, 6, 2);
+    mWNegiNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 BOOL UnkStruct_02188aac::SetCurrentFunc(Unk02188aacFn newFunc, s32 b) {

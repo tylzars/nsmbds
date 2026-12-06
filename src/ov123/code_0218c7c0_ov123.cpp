@@ -82,8 +82,8 @@ u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
 void UnkStruct_ov123_0218c7c0::func_ov123_0218d4c0() {
     s32 v1 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
     if (v1 == 0x64000) {
-        func_02022b64(0xd8, &mUnk_5c);
-        func_02022b64(0, &mUnk_5c);
+        CreateEmitterAt(0xd8, &mUnk_5c);
+        CreateEmitterAt(0, &mUnk_5c);
     }
     if (v1 >= 0x32000 && v1 <= 0x64000) {
         mUnk_504 = func_02022890(mUnk_504, 0xd9, mJointPos, 0, 0, 0, 0);
@@ -359,7 +359,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
 }
 
 s32 UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019530(func_02009cb4(0x571), func_02009cb4(0x570), 0, 0, 0) != 0;
+    return mUnk_3f4.TryInitModelAndAnm(func_02009cb4(0x571), func_02009cb4(0x570), 0, 0, 0) != 0;
 }
 
 s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
@@ -450,7 +450,7 @@ s32 UnkStruct_ov123_0218c7c0::AdvanceOnExecute() {
 }
 
 void UnkStruct_ov123_0218c7c0::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.func_020196dc(8, &mJointPos);
+    mUnk_3f4.TryGetNodePosition(8, &mJointPos);
 }
 
 Unk0218c7c0Fn data_ov123_0218f7a0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218d180;

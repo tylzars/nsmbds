@@ -104,7 +104,7 @@ void UnkStruct_021847cc::func_ov090_021847cc(UnkStruct_02039208 *a, u16 b) {
     data_0208b49c = mUnk_50;
     data_0208b4a4 = mUnk_54;
     UnkStruct_02039208 v2 = *a;
-    func_02021338((Unk02021338 *) (&v2));
+    DrawTexturedStrip((Unk02021338 *) (&v2));
 }
 
 void UnkStruct_02184390::func_ov090_02184788() {
@@ -231,7 +231,7 @@ BOOL func_ov090_02184364(void) {
 
 s32 UnkStruct_021854d4::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x53c);
-    BOOL v2 = mUnk_428.mUnk_00.func_02018bc8((NNSG3dResFileHeader *) v1) != 0;
+    BOOL v2 = mUnk_428.mUnk_00.LocateTex((NNSG3dResFileHeader *) v1) != 0;
     if (v2 == 0) {
         return FALSE;
     }

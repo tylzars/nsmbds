@@ -10,7 +10,7 @@ void LoadIYukiYukaNsbtx(void) {
 }
 
 BOOL UnkStruct_ov116_0218c7c0::TryLocateIYukiYukaTex() {
-    return func_02018bc8(func_02009cb4(0x55b)) != 0;
+    return LocateTex(func_02009cb4(0x55b)) != 0;
 }
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218ca24(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {

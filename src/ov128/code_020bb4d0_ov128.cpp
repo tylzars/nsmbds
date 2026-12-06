@@ -87,7 +87,7 @@ void UnkStruct_020bbd50::func_v36() {
 
 void UnkStruct_020bbd50::ProcessCreateResult(s32 a) {
     if (a == 2) {
-        mUnk_25e8.func_02022dd0(0);
+        mUnk_25e8.InitEmitterManagers(0);
     }
     UnkStruct_020bb3b4::ProcessCreateResult(a);
 }
@@ -97,7 +97,7 @@ s32 UnkStruct_020bbd50::TryPassExecuteGate() {
         return 0;
     }
     if ((data_0208b668 & 1) != 0) {
-        mUnk_25e8.func_02022c3c();
+        mUnk_25e8.AdvanceEmitterManagers();
     }
     return 1;
 }
@@ -261,7 +261,7 @@ s32 UnkStruct_020bb4d0::TryPassCreateGate() {
 
 void UnkStruct_020bb4d0::ProcessCreateResult(s32 a) {
     if (a == 2) {
-        mUnk_26b4.func_02022dd0(0);
+        mUnk_26b4.InitEmitterManagers(0);
     }
     UnkStruct_020bb3b4::ProcessCreateResult(a);
 }
@@ -271,7 +271,7 @@ s32 UnkStruct_020bb4d0::TryPassExecuteGate() {
         return 0;
     }
     if (data_0208b668 & 1) {
-        mUnk_26b4.func_02022c3c();
+        mUnk_26b4.AdvanceEmitterManagers();
     }
     return 1;
 }

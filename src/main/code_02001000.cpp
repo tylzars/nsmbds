@@ -145,7 +145,7 @@ BOOL func_02001270(void) {
             data_020887f8 = 2;
             data_02088814 = 1;
         }
-        func_0200efdc();
+        CreateMessageThread();
         return 1;
     }
     data_02088850->mUnk_1d = 0;

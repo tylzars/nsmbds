@@ -168,7 +168,7 @@ BOOL LoadTogepukuFiles(void) {
 s32 Togepuku::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5e9);
     void *v2 = func_02009cb4(0x5e8);
-    return mTogepukuNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) != 0;
+    return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 s32 Togepuku::TryInitOnCreate() {
@@ -200,9 +200,9 @@ void Togepuku::func_ov058_02172908() {
         func_ov054_021646e0(mUnk_5c.x, 2);
         UnkStruct_02039208 v3;
         v3.func_ov010_02105640_inline(mUnk_5c.x, v2, mUnk_5c.z);
-        func_02022b64(0x10e, &v3);
-        func_02022b64(0x10f, &v3);
-        func_02022b64(0x113, &v3);
+        CreateEmitterAt(0x10e, &v3);
+        CreateEmitterAt(0x10f, &v3);
+        CreateEmitterAt(0x113, &v3);
         func_02012398(0x173, &mUnk_5c);
     }
 }

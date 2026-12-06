@@ -83,7 +83,7 @@ s32 UnkStruct_020b9ce0::TryPassCreateGate() {
 
 void UnkStruct_020b9ce0::ProcessCreateResult(s32 a) {
     if (a == 2) {
-        mEmitterManagers.func_02022dd0(0);
+        mEmitterManagers.InitEmitterManagers(0);
     }
     mIsSubDispBitCleared = 0;
     UnkStruct_020b9698::ProcessCreateResult(a);
@@ -94,7 +94,7 @@ s32 UnkStruct_020b9ce0::TryPassExecuteGate() {
         return 0;
     }
     if (data_0208b668 & 1) {
-        mEmitterManagers.func_02022c3c();
+        mEmitterManagers.AdvanceEmitterManagers();
     }
     return 1;
 }

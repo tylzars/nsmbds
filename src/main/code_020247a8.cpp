@@ -21,7 +21,7 @@ void func_0202499c(void) {
     func_0202486c();
 }
 
-void func_02024904(void) {
+void UploadOam(void) {
     if (data_0208b5f8 != 0) {
         if (((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
             GX_LoadOAM(data_0208b608, 0, 0x400);

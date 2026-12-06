@@ -230,7 +230,7 @@ s32 UnkStruct_02138bc8::TryInitOnCreate() {
     func_02006674(1);
     func_ov130_021236b0(0x16);
     func_02023bfc();
-    mUnk_424.func_02022dd0(0);
+    mUnk_424.InitEmitterManagers(0);
     return 1;
 }
 
@@ -241,7 +241,7 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
     s32 v4;
     u8 v5;
     if (data_0208b668 & 1) {
-        mUnk_424.func_02022c3c();
+        mUnk_424.AdvanceEmitterManagers();
     }
     switch (mUnk_c6f) {
         case 0:

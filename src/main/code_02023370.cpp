@@ -98,10 +98,10 @@ void func_02023544(void) {
         func_02012744();
     }
     func_02044ad8(0x3b000, 0);
-    func_02023e6c();
+    InitDisplayAndG3x();
     func_02043d10();
     data_0208fb98 = (Unk0201f3a4B **) data_0203997c;
-    func_02023f5c();
+    InitRandomFromTicks();
     func_02024b7c();
     reg_G3_LIGHT_VECTOR = 0x296a5800;
     reg_G3_LIGHT_COLOR = 0x7fff;
@@ -113,7 +113,7 @@ void func_02023544(void) {
     func_02005620();
 }
 
-void func_02023460(void) {
+void KeyHistoryMainLoop(void) {
     u32 a;
     u8 b;
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, -16);
@@ -143,7 +143,7 @@ void func_02023460(void) {
         data_0208b668++;
         data_0208b534 = 6;
         OS_DisableIrqMask(1);
-        func_02023c28();
+        FlushAndSwapBuffersIfEnabled();
         data_0208b534 = 7;
         func_020058c0();
         data_0208b534 = 21;
@@ -161,7 +161,7 @@ void func_02023434(void) {
     func_02044c70(data_0208b730, 2);
     func_02023544();
     func_02044c70(data_0208b730, 3);
-    func_02023460();
+    KeyHistoryMainLoop();
 }
 
 void func_0202337c(u32 b) {

@@ -392,7 +392,7 @@ void Kuribo::func_ov014_02132264() {
                         v.z = s->z;
                         {
                             UnkStruct_02039208 w(v.x, v.y, v.z + 0x40000);
-                            func_02022b64(0xe2, &w);
+                            CreateEmitterAt(0xe2, &w);
                         }
                         mUnk_7a2 = 5;
                         mUnk_79e = 1;
@@ -540,8 +540,8 @@ void Kuribo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 
             v.x += data_ov014_02132f48[k];
             v.y += 0x8000;
             v.z = 0x200000;
-            func_02022b64(0x56, &v);
-            func_02022b64(0x57, &v);
+            CreateEmitterAt(0x56, &v);
+            CreateEmitterAt(0x57, &v);
         }
     } else {
         b->func_v25(this, 0, 0x4000, 0);
@@ -1387,7 +1387,7 @@ BOOL Kuribo::func_ov014_0212ffbc() {
 s32 Kuribo::TryCreateModelsOrLocateTex() {
     void *a = func_02009cb4(0x583);
     void *b = func_02009cb4(0x582);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
         return 0;
     }
     void *c = func_02009cb4(0x584);
@@ -1502,10 +1502,10 @@ BOOL Kuribo::AdvanceNormalState() {
 }
 
 void Kuribo::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.func_020196dc(2, &mUnk_728);
-    mUnk_3f4.func_020196dc(3, &mUnk_738);
-    mUnk_3f4.func_020196dc(5, &mUnk_708);
-    mUnk_3f4.func_020196dc(6, &mUnk_718);
+    mUnk_3f4.TryGetNodePosition(2, &mUnk_728);
+    mUnk_3f4.TryGetNodePosition(3, &mUnk_738);
+    mUnk_3f4.TryGetNodePosition(5, &mUnk_708);
+    mUnk_3f4.TryGetNodePosition(6, &mUnk_718);
 }
 
 s32 Kuribo::Release() {

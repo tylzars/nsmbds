@@ -40,7 +40,7 @@ BOOL func_0200aed8(UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c);
 BOOL func_0200b000(UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c, s32 d);
 u16 func_0200b0f0(s32 a);
 BOOL func_0200b104(UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c, s32 d);
-void func_0200b26c(s32 *a, s32 *b);
+void CopyMatrix(s32 *a, s32 *b);
 UnkStruct_020391e8 func_0200b288(Unk0200ace4 *b, s16 c);
 UnkStruct_020391e8 func_0200b2ac(s32 b, s32 c, s16 d);
 extern "C" void FillWordPairs(u32 a, u32 b, void *c, u32 d);

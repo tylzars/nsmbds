@@ -251,9 +251,9 @@ void UnkStruct_02126428::StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b) {
         v.x = x;
         v.y = y;
         v.z = 0x200000;
-        func_02022b64(0xf5, &v);
-        func_02022b64(0xf6, &v);
-        func_02022b64(0xf7, &v);
+        CreateEmitterAt(0xf5, &v);
+        CreateEmitterAt(0xf6, &v);
+        CreateEmitterAt(0xf7, &v);
     }
     a->TryJumpWithSpeed(c, 0, 0, 1, a->mUnk_7b8);
     data_ov000_020ca290 = 4;

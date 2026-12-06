@@ -24,7 +24,7 @@ void LoadWTutaNsbtx(void) {
 }
 
 BOOL UnkStruct_02161f04::TryLocateWTutaTex() {
-    return mUnk_00.func_02018bc8(func_02009cb4(0x609)) != 0;
+    return mUnk_00.LocateTex(func_02009cb4(0x609)) != 0;
 }
 
 void UnkStruct_02161f04::func_ov054_02161f04() {
@@ -528,7 +528,7 @@ BOOL func_ov054_02160ca8(u32 a) {
 }
 
 BOOL UnkStruct_02160bd4::func_ov054_02160c7c(u32 a) {
-    return mUnk_00.func_02018bc8(func_02009cb4(a)) != 0;
+    return mUnk_00.LocateTex(func_02009cb4(a)) != 0;
 }
 
 s32 UnkStruct_02160bd4::func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c) {

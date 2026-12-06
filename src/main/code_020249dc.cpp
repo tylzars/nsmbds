@@ -45,7 +45,7 @@ void func_02024e94(void) {
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_DIF_AMB = 0x7fff;
     reg_G3_SPE_EMI = 0;
-    func_0202375c(0);
+    InitG3xAndG3d(0);
 }
 
 BOOL UnkStruct_0203d2d0::func_02024e50() {
@@ -72,7 +72,7 @@ s32 UnkStruct_0203d2d0::TryPassCreateGate() {
 }
 
 void UnkStruct_0203d2d0::ProcessCreateResult(s32 b) {
-    func_0200e944(mUnk_5c, mUnk_60, 0);
+    UploadObjPltt(mUnk_5c, mUnk_60, 0);
     UnkStruct_0203bce0::ProcessCreateResult(b);
 }
 

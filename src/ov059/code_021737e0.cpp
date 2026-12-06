@@ -23,7 +23,7 @@ BOOL LoadObjBellowsNsbmd(void) {
 }
 
 s32 ObjBellows::TryCreateModelsOrLocateTex() {
-    return mObjBellowsNsbmd.func_02019948(func_02009cb4(0x5a0), 0, 0) != 0;
+    return mObjBellowsNsbmd.InitModelRenderObject(func_02009cb4(0x5a0), 0, 0) != 0;
 }
 
 BOOL ObjBellows::SetCurrentFunc(Unk0217487cFn newFunc, s32 b) {
@@ -248,5 +248,5 @@ void func_ov059_02173900(NNSG3dRS *a) {
 }
 
 void ObjBellows::func_ov059_021738d8(NNSG3dSbcCallBackFunc a) {
-    mObjBellowsNsbmd.func_02019838(a, 0, 6, 2);
+    mObjBellowsNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
 }

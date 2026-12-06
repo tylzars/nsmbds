@@ -54,20 +54,20 @@ void UnkStruct_0217bac8::func_v67() {
 
 void UnkStruct_0217bac8::RefreshNodePositionsAfterDraw() {
     if (mUnk_e1c == 2) {
-        mUnk_3f4.func_020196dc(2, &mUnk_d98);
-        mUnk_3f4.func_020196dc(3, &mUnk_da8);
-        mUnk_3f4.func_020196dc(4, &mUnk_db8);
-        mUnk_3f4.func_020196dc(5, &mUnk_dc8);
-        mUnk_3f4.func_020196dc(6, &mUnk_dd8);
-        mUnk_3f4.func_020196dc(7, &mUnk_de8);
-        mUnk_3f4.func_020196dc(8, &mUnk_d28);
-        mUnk_3f4.func_020196dc(10, &mUnk_d38);
-        mUnk_3f4.func_020196dc(9, &mUnk_d48);
-        mUnk_3f4.func_020196dc(11, &mUnk_d68);
-        mUnk_3f4.func_020196dc(13, &mUnk_d78);
-        mUnk_3f4.func_020196dc(12, &mUnk_d88);
+        mUnk_3f4.TryGetNodePosition(2, &mUnk_d98);
+        mUnk_3f4.TryGetNodePosition(3, &mUnk_da8);
+        mUnk_3f4.TryGetNodePosition(4, &mUnk_db8);
+        mUnk_3f4.TryGetNodePosition(5, &mUnk_dc8);
+        mUnk_3f4.TryGetNodePosition(6, &mUnk_dd8);
+        mUnk_3f4.TryGetNodePosition(7, &mUnk_de8);
+        mUnk_3f4.TryGetNodePosition(8, &mUnk_d28);
+        mUnk_3f4.TryGetNodePosition(10, &mUnk_d38);
+        mUnk_3f4.TryGetNodePosition(9, &mUnk_d48);
+        mUnk_3f4.TryGetNodePosition(11, &mUnk_d68);
+        mUnk_3f4.TryGetNodePosition(13, &mUnk_d78);
+        mUnk_3f4.TryGetNodePosition(12, &mUnk_d88);
     } else {
-        mUnk_3f4.func_020196dc(5, &mUnk_d58);
+        mUnk_3f4.TryGetNodePosition(5, &mUnk_d58);
     }
 }
 

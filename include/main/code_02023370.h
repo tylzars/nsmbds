@@ -15,7 +15,7 @@ void func_ov130_02123904(void);
 BOOL func_02023370(void);
 void func_0202337c(u32 a);
 void func_02023434(void);
-void func_02023460(void);
+void KeyHistoryMainLoop(void);
 void func_02023544(void);
 s32 func_02023630(void);
 s32 func_0202364c(void);

@@ -128,7 +128,7 @@ BOOL Bosspuku::LoadBosspukuFiles() {
 s32 Bosspuku::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *a = func_02009cb4(0x4df);
     void *b = func_02009cb4(0x4de);
-    if (mBosspukuNsbmdAndNsbca.func_02019530(a, b, 0, 0, 0) == 0) {
+    if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
     void *c = func_02009cb4(0x4e0);
@@ -181,8 +181,8 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
         p->KnockBackOrNudgeLight(&w);
         mUnk_524 = 8;
         func_02012398(0x151, &mUnk_5c);
-        func_02022b64(0x56, &v);
-        func_02022b64(0x57, &v);
+        CreateEmitterAt(0x56, &v);
+        CreateEmitterAt(0x57, &v);
     } else {
         Unk0213250cFn t = func_ov018_0212f900_inline1();
         if (func_ov018_021317f0_inline(&mCurrentFunc, &t)) {
@@ -201,7 +201,7 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
             } else {
                 if (func_ov018_021318d8_inline(p->mPower, 4)) {
                     func_02012398(0x6e, &mUnk_5c);
-                    func_02022b64(0xe2, &v);
+                    CreateEmitterAt(0xe2, &v);
                 }
                 func_ov018_02132164(30);
             }
@@ -335,9 +335,9 @@ void Bosspuku::ReactToGroundPoundDive() {
     }
     v.z += 0x40000;
     if (func_ov018_021318d8_inline(p->mPower, 4) || func_ov018_021318d8_inline(p->mPower, 0)) {
-        func_02022b64(0xe2, &v);
+        CreateEmitterAt(0xe2, &v);
     } else {
-        func_02022b64(0xe1, &v);
+        CreateEmitterAt(0xe1, &v);
     }
     if (mUnk_53e >= 90) {
         mBosspukuNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x800, 0);
@@ -484,9 +484,9 @@ BOOL Bosspuku::func_ov018_021311a0(s32 a) {
         if (mUnk_5c.y + 0xc000 > g) {
             UnkStruct_02039208 x(mUnk_5c.x, g, mUnk_5c.z);
             s32 h = 0x1800;
-            func_02022b64(0x10e, &x);
-            func_02022b64(0x10f, &x);
-            func_02022b64(0x113, &x);
+            CreateEmitterAt(0x10e, &x);
+            CreateEmitterAt(0x10f, &x);
+            CreateEmitterAt(0x113, &x);
             x.y = x.y - 0x8000;
             func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
             func_02012398(0x173, &mUnk_5c);
@@ -558,9 +558,9 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
             if (mUnk_5c.y + 0xc000 < v6) {
                 UnkStruct_02039208 x(mUnk_5c.x, v6, mUnk_5c.z);
                 s32 h = 0x1800;
-                func_02022b64(0x10e, &x);
-                func_02022b64(0x10f, &x);
-                func_02022b64(0x113, &x);
+                CreateEmitterAt(0x10e, &x);
+                CreateEmitterAt(0x10f, &x);
+                CreateEmitterAt(0x113, &x);
                 x.y = x.y - 0x8000;
                 func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
                 func_02012398(0x173, &mUnk_5c);
@@ -721,9 +721,9 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                     mUnk_579 = 1;
                     UnkStruct_02039208 x(mUnk_5c.x, data_ov000_020cae0c[data_02085a7c], mUnk_5c.z);
                     s32 h = 0x1800;
-                    func_02022b64(0x10e, &x);
-                    func_02022b64(0x10f, &x);
-                    func_02022b64(0x113, &x);
+                    CreateEmitterAt(0x10e, &x);
+                    CreateEmitterAt(0x10f, &x);
+                    CreateEmitterAt(0x113, &x);
                     x.y = x.y - 0x8000;
                     func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
                     func_02012398(0x173, &mUnk_5c);
@@ -1016,7 +1016,7 @@ void Bosspuku::func_ov018_0212fbd4() {
 
 void Bosspuku::func_ov018_0212fb84() {
     MtxFx43 m;
-    mBosspukuNsbmdAndNsbca.func_0201972c(1, &m);
+    mBosspukuNsbmdAndNsbca.TryGetNodeMatrix(1, &m);
     Vec3 t = data_ov018_021323c8;
     MTX_MultVec43(&t, &m, &mUnk_4d8);
 }

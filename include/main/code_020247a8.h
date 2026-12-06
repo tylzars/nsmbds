@@ -13,7 +13,7 @@ extern const u8 data_02026cd4[12];
 extern u8 data_0208b5f8;
 
 void func_0202499c(void);
-void func_02024904(void);
+void UploadOam(void);
 void func_020248dc(void);
 void func_0202486c(void);
 void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g);

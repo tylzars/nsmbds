@@ -12,12 +12,12 @@ public:
 
 extern u8 data_0203d07c;
 
-void func_02023e6c(void);
+void InitDisplayAndG3x(void);
 void func_02023e50(void);
 void func_02023e00(void);
 void func_02023c78(void);
 void func_02023c54(void);
-void func_02023c28(void);
+void FlushAndSwapBuffersIfEnabled(void);
 void func_02023bfc(void);
 void func_02023bd0(void);
 void func_02023bbc(u32 a, u32 b);

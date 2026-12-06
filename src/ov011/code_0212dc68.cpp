@@ -41,7 +41,7 @@ UnkStruct_0212e130::UnkStruct_0212e130() {}
 UnkStruct_0212e130::~UnkStruct_0212e130() {}
 
 BOOL UnkStruct_0212e130::func_ov011_0212e0f8() {
-    return mUnk_04.func_02019948(func_02009cb4(0xc52d06dd), 0, 1) != 0;
+    return mUnk_04.InitModelRenderObject(func_02009cb4(0xc52d06dd), 0, 1) != 0;
 }
 
 BOOL UnkStruct_0212e130::func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e) {
@@ -99,10 +99,10 @@ UnkStruct_0212dec0::~UnkStruct_0212dec0() {}
 
 BOOL UnkStruct_0212dec0::func_ov011_0212de44(u8 a) {
     mTableIndex = a;
-    if (mUnk_04.func_02019948(func_02009cb4(data_ov011_0212e5a4[a]), 0, 1) == 0) {
+    if (mUnk_04.InitModelRenderObject(func_02009cb4(data_ov011_0212e5a4[a]), 0, 1) == 0) {
         return 0;
     }
-    return ((UnkStruct_02018c3c *) &mUnk_94)->func_02018e74(&mUnk_04.mUnk_04, func_02009cb4(0xc51b06ce), 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mUnk_94)->InitAnmObj(&mUnk_04.mUnk_04, func_02009cb4(0xc51b06ce), 0, 0) != 0;
 }
 
 BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f) {

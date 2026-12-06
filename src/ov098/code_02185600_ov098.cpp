@@ -281,10 +281,10 @@ BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
 }
 
 s32 UnkStruct_021894a8::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.func_02019948(func_02009cb4(0x529), 0, 0) == 0) {
+    if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x529), 0, 0) == 0) {
         return FALSE;
     }
-    return mIHatenaBlockNsbmd.func_02019948(func_02009cb4(0xc50b0528), 0, 0) != 0;
+    return mIHatenaBlockNsbmd.InitModelRenderObject(func_02009cb4(0xc50b0528), 0, 0) != 0;
 }
 
 s32 UnkStruct_021894a8::TryInitOnCreate() {

@@ -136,11 +136,11 @@ s32 UnkStruct_021446e4::TryCreateModelsOrLocateTex() {
         UnkStruct_020194e0 *q = &mUnk_f84[i];
         NNSG3dResFileHeader *v4 = func_02009cb4(data_ov033_0214452c[i]);
         void *v5 = func_02009cb4(data_ov033_02144540[i]);
-        if (mUnk_f84[i].func_02019530(v4, v5, 0, 0, 0) == 0) {
+        if (mUnk_f84[i].TryInitModelAndAnm(v4, v5, 0, 0, 0) == 0) {
             return FALSE;
         }
         void *v6 = func_02009cb4(data_ov033_02144554[i]);
-        if (((UnkStruct_02018c3c *) &mUnk_12cc[i])->func_02018e74(&q->mUnk_04, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
+        if (((UnkStruct_02018c3c *) &mUnk_12cc[i])->InitAnmObj(&q->mUnk_04, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
             return FALSE;
         }
         mUnk_f84[i].func_02019440(0, 0, 0x800, 0);
@@ -231,7 +231,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143f4c() {
 BOOL UnkStruct_021446e4::func_ov033_02143db0() {
     if (mCurrentFuncStep == 0) {
         mUnk_f84[0].func_02019440(1, 0, 0x800, 0);
-        func_02022b64(0xae, &mUnk_5c);
+        CreateEmitterAt(0xae, &mUnk_5c);
         u32 v1 = mUnk_08 & 1;
         mUnk_3fe = mUnk_17c0[0];
         for (s32 i = 0; i < 120; i++) {
@@ -308,7 +308,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143ca4() {
 BOOL UnkStruct_021446e4::func_ov033_02143ad0() {
     if (mCurrentFuncStep == 0) {
         mUnk_f84[0].func_02019440(1, 0, 0x800, 0);
-        func_02022b64(0xae, &mUnk_5c);
+        CreateEmitterAt(0xae, &mUnk_5c);
         mUnk_3ff = 0;
         mUnk_cc.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;

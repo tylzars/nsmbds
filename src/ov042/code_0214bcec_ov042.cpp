@@ -188,7 +188,7 @@ BOOL LoadBombheiFiles() {
 s32 Bombhei::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0xc70904d1);
     void *animationFile = func_02009cb4(0xc70804d0);
-    if (mBombheiNsbmdAndNsbca.func_02019530(modelFile, animationFile, 0, 0, 0) != 0) {
+    if (mBombheiNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0) {
         return 1;
     }
     return 0;
@@ -457,13 +457,13 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
 BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        func_02022b64(19, &mUnk_5c);
-        func_02022b64(20, &mUnk_5c);
-        func_02022b64(21, &mUnk_5c);
-        func_02022b64(22, &mUnk_5c);
-        func_02022b64(23, &mUnk_5c);
-        func_02022b64(24, &mUnk_5c);
-        func_02022b64(25, &mUnk_5c);
+        CreateEmitterAt(19, &mUnk_5c);
+        CreateEmitterAt(20, &mUnk_5c);
+        CreateEmitterAt(21, &mUnk_5c);
+        CreateEmitterAt(22, &mUnk_5c);
+        CreateEmitterAt(23, &mUnk_5c);
+        CreateEmitterAt(24, &mUnk_5c);
+        CreateEmitterAt(25, &mUnk_5c);
         func_02012398(0x69, &mUnk_5c);
         if (mHasCreatorBit != 0) {
             StartShakeOnMatchingSlots(4, mUnk_2be);

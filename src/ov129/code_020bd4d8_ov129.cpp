@@ -1379,17 +1379,17 @@ void MultiCharacter::AdvanceFallingMove() {
                 mModelAndAnimation.mUnk_90.mUnk_04 = 0;
                 {
                     UnkStruct_02039208 v7(mPos.x, mPos.y, mPos.z);
-                    func_02022b64(0, &v7);
+                    CreateEmitterAt(0, &v7);
                 }
                 if (mPlayerIndex == data_020887f0) {
                     HideLocalCharacterIndicator();
                     {
                         UnkStruct_02039208 v8(touchWorldPos);
-                        func_02022b64(1, &v8);
+                        CreateEmitterAt(1, &v8);
                     }
                     {
                         UnkStruct_02039208 v9(touchWorldPos);
-                        func_02022b64(2, &v9);
+                        CreateEmitterAt(2, &v9);
                     }
                 }
                 StartSoundWithIdOffsetAndPanFromX(mPlayerIndex, mAnimationIndex, mPos.x);

@@ -28,9 +28,9 @@ extern s32 (*data_0208fafc)(s32 a);
 extern void (*data_0208fb00)(s32 a);
 extern s32 data_02085a84;
 
-void func_0200da60(void);
+void BuildAndUploadOam(void);
 void func_0200dc48(void);
-void func_0200dd94(void);
+void ResetOamBuffers(void);
 void func_0200dee0(u8 *a, s32 b);
 void func_0200e040(void);
 void func_0200e0ac(s32 a);

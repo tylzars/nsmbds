@@ -254,8 +254,8 @@ void ITestKui::AdvanceMotion() {
     v8.z = 0x200000;
     func_02012398(0x173, &mUnk_5c);
     if (atOrBelowLimit != 0) {
-        func_02022b64(0x110, &v8);
-        func_02022b64(0x111, &v8);
+        CreateEmitterAt(0x110, &v8);
+        CreateEmitterAt(0x111, &v8);
         func_ov054_021646e0(mUnk_5c.x, 3);
     } else {
         func_ov054_021646e0(mUnk_5c.x, 2);
@@ -340,7 +340,7 @@ BOOL LoadITestKuiNsbmd(void) {
 }
 
 s32 ITestKui::TryCreateModelsOrLocateTex() {
-    if (!mITestKuiNsbmd.func_02019948(func_02009cb4(0x554), 0, 0)) {
+    if (!mITestKuiNsbmd.InitModelRenderObject(func_02009cb4(0x554), 0, 0)) {
         return 0;
     }
     return 1;

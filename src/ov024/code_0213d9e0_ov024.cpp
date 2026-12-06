@@ -143,12 +143,12 @@ BOOL Dossun::func_ov024_0213dfa8() {
 
 void Dossun::CreateEmittersAtPosition() {
     if (mUnk_4e4 == 0) {
-        func_02022b64(0x1c, &mUnk_5c);
-        func_02022b64(0x1d, &mUnk_5c);
+        CreateEmitterAt(0x1c, &mUnk_5c);
+        CreateEmitterAt(0x1d, &mUnk_5c);
     } else {
-        func_02022b64(0x1e, &mUnk_5c);
-        func_02022b64(0x1f, &mUnk_5c);
-        func_02022b64(0x20, &mUnk_5c);
+        CreateEmitterAt(0x1e, &mUnk_5c);
+        CreateEmitterAt(0x1f, &mUnk_5c);
+        CreateEmitterAt(0x20, &mUnk_5c);
     }
 }
 
@@ -224,7 +224,7 @@ BOOL Dossun::func_ov024_0213dd74() {
 
 s32 Dossun::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x4f2);
-    if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
+    if (mUnk_3f4.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;
     }
     void *v2 = func_02009cb4(0x4f3);

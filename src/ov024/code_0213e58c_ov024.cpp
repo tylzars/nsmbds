@@ -103,7 +103,7 @@ BOOL Firebar1::func_ov024_0213ecc0() {
 
 s32 Firebar1::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x503);
-    if (mFirebar1Nsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
+    if (mFirebar1Nsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;
     }
     void *v2 = func_02009cb4(0x504);

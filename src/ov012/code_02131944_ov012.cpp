@@ -44,7 +44,7 @@ SFlag::~SFlag() {}
 s32 SFlag::TryCreateModelsOrLocateTex() {
     void *a = func_02009cb4(0x5c5);
     void *b = func_02009cb4(0x5c4);
-    return mSFlagNsbmdAndNsbca.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) != 0;
+    return mSFlagNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) != 0;
 }
 
 s32 SFlag::TryInitOnCreate() {

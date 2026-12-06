@@ -5367,7 +5367,7 @@ BOOL UnkStruct_021284e8::func_ov010_02119ed4(Unk02119ed4 *record) {
                         UnkStruct_02039208 v2(object->mUnk_5c.x + 0x3000, object->mUnk_5c.y, object->mUnk_5c.z);
                         object->mActionFuncStep++;
                         object->mUnk_b60 = 90;
-                        func_02022b64(0x7e, &object->mUnk_5c);
+                        CreateEmitterAt(0x7e, &object->mUnk_5c);
                         object->func_ov011_0212b838(0x1a1, &object->mUnk_5c);
                     }
                     break;
@@ -7566,18 +7566,18 @@ BOOL UnkStruct_021284e8::func_ov010_02114e9c(s32 b) {
                                     v3.x = p1->x;
                                     v3.y = p1->y;
                                     v3.z = p1->z;
-                                    func_02022b64(0x91, &v3);
+                                    CreateEmitterAt(0x91, &v3);
                                     Vec3 *p0 = &mUnk_2c4.mUnk_1cc[0].mRows[3];
                                     v3.x = p0->x;
                                     v3.y = p0->y;
                                     v3.z = p0->z;
-                                    func_02022b64(0x91, &v3);
+                                    CreateEmitterAt(0x91, &v3);
                                     break;
                                 }
                                 case 4:
                                     break;
                                 default:
-                                    func_02022b64(0x10c, &mUnk_5c);
+                                    CreateEmitterAt(0x10c, &mUnk_5c);
                                     break;
                             }
                         }
@@ -7603,18 +7603,18 @@ BOOL UnkStruct_021284e8::func_ov010_02114e9c(s32 b) {
                                 v5.x = p1->x;
                                 v5.y = p1->y;
                                 v5.z = p1->z;
-                                func_02022b64(0x91, &v5);
+                                CreateEmitterAt(0x91, &v5);
                                 Vec3 *p0 = &mUnk_2c4.mUnk_1cc[0].mRows[3];
                                 v5.x = p0->x;
                                 v5.y = p0->y;
                                 v5.z = p0->z;
-                                func_02022b64(0x91, &v5);
+                                CreateEmitterAt(0x91, &v5);
                                 break;
                             }
                             case 4:
                                 break;
                             default:
-                                func_02022b64(0x10c, &mUnk_5c);
+                                CreateEmitterAt(0x10c, &mUnk_5c);
                                 break;
                         }
                     } else {
@@ -8180,18 +8180,18 @@ BOOL UnkStruct_021284e8::func_ov010_02113814() {
                     v1.x = v2->x;
                     v1.y = v2->y;
                     v1.z = v2->z;
-                    func_02022b64(0x92, &v1);
+                    CreateEmitterAt(0x92, &v1);
                     Vec3 *v3 = &mUnk_2c4.mUnk_1cc[2].mRows[3];
                     v1.x = v3->x;
                     v1.y = v3->y;
                     v1.z = v3->z;
-                    func_02022b64(0x92, &v1);
+                    CreateEmitterAt(0x92, &v1);
                     break;
                 }
                 case 4:
                     break;
                 default:
-                    func_02022b64(0x10c, &mUnk_5c);
+                    CreateEmitterAt(0x10c, &mUnk_5c);
                     break;
             }
             if (mUnk_bc3 == 0) {
@@ -12214,8 +12214,8 @@ BOOL UnkStruct_021284e8::func_ov010_0210b090() {
 }
 
 void UnkStruct_02039208::CreateEmittersAtThis() {
-    func_02022b64(0x5c, this);
-    func_02022b64(0x5d, this);
+    CreateEmitterAt(0x5c, this);
+    CreateEmitterAt(0x5d, this);
 }
 
 s32 UnkStruct_021284e8::ComputeContactSide(UnkStruct_021284e8 *other) {
@@ -17463,7 +17463,7 @@ void UnkStruct_021284e8::func_ov010_020fede8() {
         return;
     }
     UnkStruct_02039208 emitterPos(mUnk_5c.x, mUnk_5c.y, mUnk_5c.z + 0x40000);
-    func_02022b64(0x34, &emitterPos);
+    CreateEmitterAt(0x34, &emitterPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020fed8c() {
@@ -17471,7 +17471,7 @@ void UnkStruct_021284e8::func_ov010_020fed8c() {
         return;
     }
     UnkStruct_02039208 emitterPos(mUnk_5c.x, mUnk_5c.y, mUnk_5c.z + 0x40000);
-    func_02022b64(0xe2, &emitterPos);
+    CreateEmitterAt(0xe2, &emitterPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020fecd4() {
@@ -17480,19 +17480,19 @@ void UnkStruct_021284e8::func_ov010_020fecd4() {
     }
     UnkStruct_02039208 emitterPos(mUnk_5c.x, mUnk_5c.y, mUnk_5c.z + 0x40000);
     if (IsGiantForEmitters(this)) {
-        func_02022b64(0x2d, &emitterPos);
-        func_02022b64(0x2e, &emitterPos);
-        func_02022b64(0x2f, &emitterPos);
-        func_02022b64(0x30, &emitterPos);
-        func_02022b64(0x31, &emitterPos);
+        CreateEmitterAt(0x2d, &emitterPos);
+        CreateEmitterAt(0x2e, &emitterPos);
+        CreateEmitterAt(0x2f, &emitterPos);
+        CreateEmitterAt(0x30, &emitterPos);
+        CreateEmitterAt(0x31, &emitterPos);
     } else {
-        func_02022b64(0xe1, &emitterPos);
+        CreateEmitterAt(0xe1, &emitterPos);
     }
 }
 
 void UnkStruct_021284e8::func_ov010_020fecb0() {
-    func_02022b64(0xee, &mUnk_5c);
-    func_02022b64(0xef, &mUnk_5c);
+    CreateEmitterAt(0xee, &mUnk_5c);
+    CreateEmitterAt(0xef, &mUnk_5c);
 }
 
 void UnkStruct_021284e8::func_ov010_020fec84() {
@@ -17503,8 +17503,8 @@ void UnkStruct_021284e8::func_ov010_020fec84() {
 
 void UnkStruct_021284e8::func_ov010_020fec28() {
     UnkStruct_02039208 emitterPos(mUnk_5c.x, mUnk_5c.y + mUnk_7f0, mUnk_5c.z);
-    func_02022b64(0x87, &emitterPos);
-    func_02022b64(0x88, &emitterPos);
+    CreateEmitterAt(0x87, &emitterPos);
+    CreateEmitterAt(0x88, &emitterPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020febfc() {
@@ -17526,21 +17526,21 @@ void UnkStruct_021284e8::func_ov010_020fe970() {
                     case 0:
                     case 4:
                         sizeArgument = 0x1000;
-                        func_02022b64(0x114, &groundPos);
-                        func_02022b64(0x115, &groundPos);
-                        func_02022b64(0x116, &groundPos);
+                        CreateEmitterAt(0x114, &groundPos);
+                        CreateEmitterAt(0x115, &groundPos);
+                        CreateEmitterAt(0x116, &groundPos);
                         break;
                     case 3:
                         sizeArgument = 0x3000;
-                        func_02022b64(0x110, &groundPos);
-                        func_02022b64(0x111, &groundPos);
-                        func_02022b64(0x112, &groundPos);
+                        CreateEmitterAt(0x110, &groundPos);
+                        CreateEmitterAt(0x111, &groundPos);
+                        CreateEmitterAt(0x112, &groundPos);
                         break;
                     default:
                         sizeArgument = 0x1800;
-                        func_02022b64(0x10e, &groundPos);
-                        func_02022b64(0x10f, &groundPos);
-                        func_02022b64(0x113, &groundPos);
+                        CreateEmitterAt(0x10e, &groundPos);
+                        CreateEmitterAt(0x10f, &groundPos);
+                        CreateEmitterAt(0x113, &groundPos);
                         break;
                 }
                 groundPos.y = groundPos.y - 0x8000;
@@ -17554,15 +17554,15 @@ void UnkStruct_021284e8::func_ov010_020fe970() {
                 switch (mPower) {
                     case 0:
                     case 4:
-                        func_02022b64(0xe7, &groundPos);
-                        func_02022b64(0xe8, &groundPos);
-                        func_02022b64(0xe9, &groundPos);
+                        CreateEmitterAt(0xe7, &groundPos);
+                        CreateEmitterAt(0xe8, &groundPos);
+                        CreateEmitterAt(0xe9, &groundPos);
                         break;
                     case 3:
                     default:
-                        func_02022b64(0xe4, &groundPos);
-                        func_02022b64(0xe5, &groundPos);
-                        func_02022b64(0xe6, &groundPos);
+                        CreateEmitterAt(0xe4, &groundPos);
+                        CreateEmitterAt(0xe5, &groundPos);
+                        CreateEmitterAt(0xe6, &groundPos);
                         break;
                 }
             }
@@ -17655,19 +17655,19 @@ void UnkStruct_021284e8::func_ov010_020fe118() {
             if (surfaceDistance > 0x30000) {
                 if (DoesAnmReachFrame(0) != 0) {
                     if (mUnk_2bd == 1) {
-                        func_02022b64(0x8d, &emitterPos);
-                        func_02022b64(0x8e, &emitterPos);
+                        CreateEmitterAt(0x8d, &emitterPos);
+                        CreateEmitterAt(0x8e, &emitterPos);
                     } else {
-                        func_02022b64(0x89, &emitterPos);
-                        func_02022b64(0x8a, &emitterPos);
+                        CreateEmitterAt(0x89, &emitterPos);
+                        CreateEmitterAt(0x8a, &emitterPos);
                     }
                 } else if (DoesAnmReachFrame(0x13) != 0) {
                     if (mUnk_2bd == 1) {
-                        func_02022b64(0x8f, &emitterPos);
-                        func_02022b64(0x90, &emitterPos);
+                        CreateEmitterAt(0x8f, &emitterPos);
+                        CreateEmitterAt(0x90, &emitterPos);
                     } else {
-                        func_02022b64(0x8b, &emitterPos);
-                        func_02022b64(0x8c, &emitterPos);
+                        CreateEmitterAt(0x8b, &emitterPos);
+                        CreateEmitterAt(0x8c, &emitterPos);
                     }
                 }
             } else if (surfaceDistance < 0x10000) {
@@ -17675,9 +17675,9 @@ void UnkStruct_021284e8::func_ov010_020fe118() {
                     sizeArgument = 0x1800;
                     emitterPos.func_ov010_02105640_inline(mUnk_5c.x + (mUnk_2bd == 1 ? -0x10000 : 0x10000),
                                                           mSurfacePosY, mUnk_5c.z + 0x20000);
-                    func_02022b64(0x10e, &emitterPos);
-                    func_02022b64(0x10f, &emitterPos);
-                    func_02022b64(0x113, &emitterPos);
+                    CreateEmitterAt(0x10e, &emitterPos);
+                    CreateEmitterAt(0x10f, &emitterPos);
+                    CreateEmitterAt(0x113, &emitterPos);
                     func_ov000_020a0b64(0x12e, 0, &emitterPos, 0, &sizeArgument, 0);
                     if (data_ov000_020cace0[mUnk_11e] == 1) {
                         func_ov054_021646e0(mUnk_5c.x, 2);
@@ -17690,9 +17690,9 @@ void UnkStruct_021284e8::func_ov010_020fe118() {
             }
             if (DoesAnmReachFrame(0) != 0) {
                 if (mUnk_2bd == 1) {
-                    func_02022b64(0x3b, &mUnk_5c);
+                    CreateEmitterAt(0x3b, &mUnk_5c);
                 } else {
-                    func_02022b64(0x39, &mUnk_5c);
+                    CreateEmitterAt(0x39, &mUnk_5c);
                 }
                 return;
             }
@@ -17700,9 +17700,9 @@ void UnkStruct_021284e8::func_ov010_020fe118() {
                 return;
             }
             if (mUnk_2bd == 1) {
-                func_02022b64(0x3c, &mUnk_5c);
+                CreateEmitterAt(0x3c, &mUnk_5c);
             } else {
-                func_02022b64(0x3a, &mUnk_5c);
+                CreateEmitterAt(0x3a, &mUnk_5c);
             }
         }
         return;
@@ -17768,19 +17768,19 @@ void UnkStruct_021284e8::func_ov010_020fe028() {
 }
 
 void UnkStruct_021284e8::func_ov010_020fe004(UnkStruct_02039208 *emitterPos) {
-    func_02022b64(0x117, emitterPos);
-    func_02022b64(0x118, emitterPos);
+    CreateEmitterAt(0x117, emitterPos);
+    CreateEmitterAt(0x118, emitterPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020fdf9c(UnkStruct_02039208 *emitterPos, s32 facingIndex) {
     if (facingIndex == 1) {
-        func_02022b64(0x104, emitterPos);
-        func_02022b64(0x105, emitterPos);
-        func_02022b64(0x106, emitterPos);
+        CreateEmitterAt(0x104, emitterPos);
+        CreateEmitterAt(0x105, emitterPos);
+        CreateEmitterAt(0x106, emitterPos);
     } else {
-        func_02022b64(0x107, emitterPos);
-        func_02022b64(0x108, emitterPos);
-        func_02022b64(0x109, emitterPos);
+        CreateEmitterAt(0x107, emitterPos);
+        CreateEmitterAt(0x108, emitterPos);
+        CreateEmitterAt(0x109, emitterPos);
     }
 }
 
@@ -17794,8 +17794,8 @@ void UnkStruct_021284e8::func_ov010_020fdf24(UnkStruct_02039208 *emitterPos, s32
 
 void UnkStruct_021284e8::func_ov010_020fded0() {
     UnkStruct_02039208 emitterPos(mUnk_5c);
-    func_02022b64(0xf3, &emitterPos);
-    func_02022b64(0xf4, &emitterPos);
+    CreateEmitterAt(0xf3, &emitterPos);
+    CreateEmitterAt(0xf4, &emitterPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020fddac() {
@@ -17819,31 +17819,31 @@ void UnkStruct_021284e8::func_ov010_020fddac() {
 void UnkStruct_021284e8::func_ov010_020fdd38() {
     UnkStruct_02039208 emitterPos(mUnk_5c);
     if (mPower == 0 || mPower == 4) {
-        func_02022b64(0x103, &emitterPos);
+        CreateEmitterAt(0x103, &emitterPos);
     } else {
-        func_02022b64(0x9f, &emitterPos);
+        CreateEmitterAt(0x9f, &emitterPos);
     }
 }
 
 void UnkStruct_021284e8::func_ov010_020fdc6c() {
     UnkStruct_02039208 emitterPos(mUnk_5c);
-    func_02022b64(0x21, &emitterPos);
-    func_02022b64(0x22, &emitterPos);
-    func_02022b64(0x23, &emitterPos);
-    func_02022b64(0x24, &emitterPos);
-    func_02022b64(0x25, &emitterPos);
-    func_02022b64(0x26, &emitterPos);
-    func_02022b64(0x27, &emitterPos);
-    func_02022b64(0x28, &emitterPos);
-    func_02022b64(0x29, &emitterPos);
-    func_02022b64(0x2a, &emitterPos);
-    func_02022b64(0x2b, &emitterPos);
-    func_02022b64(0x2c, &emitterPos);
+    CreateEmitterAt(0x21, &emitterPos);
+    CreateEmitterAt(0x22, &emitterPos);
+    CreateEmitterAt(0x23, &emitterPos);
+    CreateEmitterAt(0x24, &emitterPos);
+    CreateEmitterAt(0x25, &emitterPos);
+    CreateEmitterAt(0x26, &emitterPos);
+    CreateEmitterAt(0x27, &emitterPos);
+    CreateEmitterAt(0x28, &emitterPos);
+    CreateEmitterAt(0x29, &emitterPos);
+    CreateEmitterAt(0x2a, &emitterPos);
+    CreateEmitterAt(0x2b, &emitterPos);
+    CreateEmitterAt(0x2c, &emitterPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020fdc24() {
     UnkStruct_02039208 emitterPos(mUnk_5c);
-    func_02022b64(0xa9, &emitterPos);
+    CreateEmitterAt(0xa9, &emitterPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020fdbcc(UnkStruct_02039208 *emitterPos) {
@@ -17851,7 +17851,7 @@ void UnkStruct_021284e8::func_ov010_020fdbcc(UnkStruct_02039208 *emitterPos) {
     u32 rowIndex = ((func_0200e6f4() & 0x7fff) * 3) >> 15;
     const u32 *idRow = data_ov010_02122a70[rowIndex];
     for (i = 0; i < 5; i++) {
-        func_02022b64(*idRow, emitterPos);
+        CreateEmitterAt(*idRow, emitterPos);
         idRow++;
     }
 }
@@ -17862,12 +17862,12 @@ void UnkStruct_021284e8::func_ov010_020fdb44() {
     jointPos.x = jointRow->x;
     jointPos.y = jointRow->y;
     jointPos.z = jointRow->z;
-    func_02022b64(0x73, &jointPos);
+    CreateEmitterAt(0x73, &jointPos);
     jointRow = &mUnk_2c4.mUnk_1cc[7].mRows[3];
     jointPos.x = jointRow->x;
     jointPos.y = jointRow->y;
     jointPos.z = jointRow->z;
-    func_02022b64(0x73, &jointPos);
+    CreateEmitterAt(0x73, &jointPos);
 }
 
 void UnkStruct_021284e8::func_ov010_020fdad0() {

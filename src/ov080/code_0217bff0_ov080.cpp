@@ -67,7 +67,7 @@ static inline BOOL func_ov080_0217c5f8_inline(Unk0217bff0Fn *a, Unk0217bff0Fn *b
 
 static inline void func_ov080_0217c32c_inline(Gamaguchi *a, u32 b) {
     UnkStruct_02039208 v1(a->mUnk_5c.x, a->mUnk_5c.y + 0xc000, a->mUnk_5c.z);
-    func_02022b64(b, &v1);
+    CreateEmitterAt(b, &v1);
 }
 
 void Gamaguchi::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
@@ -183,7 +183,7 @@ BOOL Gamaguchi::func_ov080_0217cb80() {
         if (func_ov000_02099250(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
             UnkStruct_02039208 v2(mUnk_5c.x, mUnk_5c.y + 0xc000, mUnk_5c.z);
-            func_02022b64(0x6b, &v2);
+            CreateEmitterAt(0x6b, &v2);
         }
     }
     return TRUE;
@@ -248,7 +248,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         mUnk_4d8 = 0;
         mUnk_4c4 = 0;
         UnkStruct_02039208 v2(mUnk_5c.x + data_ov080_0217d300[mUnk_2bd], mUnk_5c.y, mUnk_5c.z);
-        func_02022b64(0x6e, &v2);
+        CreateEmitterAt(0x6e, &v2);
     } else if (v1 != -1) {
         if (mUnk_4d4 != 0) {
             mUnk_4d4 = mUnk_4d4 - 1;
@@ -307,7 +307,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         if (v3 != 0) {
             func_02012398(0x9f, &mUnk_5c);
             UnkStruct_02039208 v4(mUnk_5c.x + data_ov080_0217d300[mUnk_2bd], mUnk_5c.y, mUnk_5c.z);
-            func_02022b64(0x6e, &v4);
+            CreateEmitterAt(0x6e, &v4);
         }
         func_ov000_020993ec(data_ov000_020c4ec8, data_ov000_020c4ed0);
         if (((mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000) != 0x8000 || mUnk_4d8 != 0) {
@@ -407,7 +407,7 @@ BOOL Gamaguchi::func_ov080_0217c2bc() {
 s32 Gamaguchi::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x508);
     void *v2 = func_02009cb4(0x507);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
+    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;

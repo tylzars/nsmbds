@@ -18,7 +18,7 @@
 
 u8 data_0203ab68[4] = {0, 1, 2, 3};
 
-void func_0200dd94(void) {
+void ResetOamBuffers(void) {
     u32 a;
     u32 b;
     a = data_0202630c[0];
@@ -78,7 +78,7 @@ void func_0200dc48(void) {
     }
 }
 
-void func_0200da60(void) {
+void BuildAndUploadOam(void) {
     unsigned long i;
     u32 j;
     s32 k;

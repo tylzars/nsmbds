@@ -200,7 +200,7 @@ BOOL LoadCrowFiles(void) {
 s32 Crow::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x4ed);
     void *v2 = func_02009cb4(0x4ec);
-    if (mCrowNsbmdAndNsbca.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
+    if (mCrowNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -257,8 +257,8 @@ void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     UnkStruct_02039208 v;
     UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
     v = func_02045bdc(&mUnk_5c, &mUnk_8c);
-    func_02022b64(0x9d, &v);
-    func_02022b64(0x9e, &v);
+    CreateEmitterAt(0x9d, &v);
+    CreateEmitterAt(0x9e, &v);
 }
 
 const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
@@ -277,8 +277,8 @@ void Crow::ReactToGroundPoundDive() {
     UnkStruct_02039208 a;
     UnkStruct_020986e0::ReactToGroundPoundDive();
     a = func_02045bdc(&mUnk_5c, &mUnk_8c);
-    func_02022b64(0x9d, &a);
-    func_02022b64(0x9e, &a);
+    CreateEmitterAt(0x9d, &a);
+    CreateEmitterAt(0x9e, &a);
 }
 
 s32 Crow::DrawObject() {

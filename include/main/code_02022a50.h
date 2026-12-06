@@ -52,9 +52,9 @@ class UnkStruct_02023180 {
 public:
     UnkStruct_02023180();
     virtual ~UnkStruct_02023180();
-    void func_02022c3c();
-    void func_02022cb4();
-    void func_02022dd0(s32 a);
+    void AdvanceEmitterManagers();
+    void InitSecondEmitterManager();
+    void InitEmitterManagers(s32 a);
 
     /* 04 */ Unk02022cb4 *mUnk_04;
     /* 08 */ Unk02022cb4 *mUnk_08;
@@ -91,8 +91,8 @@ void func_02022a64(Unk02021bf0 *a, void *b);
 void func_02022a70(Unk02021bf0 *a, void *b);
 Unk02021bf0 *func_02022a7c(u32 a, UnkStruct_02039208 *b, void *c);
 void func_02022a90(Unk02021bf0 *a, void *b);
-Unk02021bf0 *func_02022aac(u32 a, UnkStruct_02039208 *b, void *c, Unk02022aacFn d);
-Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
+Unk02021bf0 *CreateEmitterAtWithOptionalCallback(u32 a, UnkStruct_02039208 *b, void *c, Unk02022aacFn d);
+Unk02021bf0 *CreateEmitterAt(u32 a, UnkStruct_02039208 *b);
 void func_02022be4(void);
 u32 func_02022d68(void);
 const Unk02022d98 *func_02022d98(s32 a);

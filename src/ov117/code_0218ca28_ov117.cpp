@@ -133,10 +133,10 @@ BOOL func_ov117_0218ddf0(void) {
 }
 
 s32 UnkStruct_0218e0c4::TryCreateModelsOrLocateTex() {
-    if (!mUnk_3f4[0].func_02019948(func_02009cb4(0x5f5), 0, 0)) {
+    if (!mUnk_3f4[0].InitModelRenderObject(func_02009cb4(0x5f5), 0, 0)) {
         return 0;
     }
-    return mUnk_3f4[1].func_02019948(func_02009cb4(0x5f6), 0, 0) ? 1 : 0;
+    return mUnk_3f4[1].InitModelRenderObject(func_02009cb4(0x5f6), 0, 0) ? 1 : 0;
 }
 
 void func_ov117_0218dd4c(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b) {

@@ -45,7 +45,7 @@ UnkStruct_0201325c *func_ov001_020cce88(void) {
 s32 UnkStruct_020cd0f0::TryInitOnCreate() {
     data_02088f48.mUnk_00.func_020083cc(0, 1, 0);
     if (func_0200563c() == 0) {
-        ::func_0201325c();
+        ::DisableEachBank();
         GX_SetBankForBG(1);
         GX_SetBankForOBJ(2);
         GX_SetBankForSubBG(4);

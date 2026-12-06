@@ -361,14 +361,14 @@ BOOL UnkStruct_021897a0::func_ov100_02188050() {
 
 s32 UnkStruct_021897a0::TryCreateModelsOrLocateTex() {
     if (mUnk_6ec == 0) {
-        if (mUnk_42c.func_02019948(func_02009cb4(0x55a), 0, 0) == 0) {
+        if (mUnk_42c.InitModelRenderObject(func_02009cb4(0x55a), 0, 0) == 0) {
             return FALSE;
         }
-        if (mUnk_4bc.func_02019948(func_02009cb4(0x545), 0, 0) == 0) {
+        if (mUnk_4bc.InitModelRenderObject(func_02009cb4(0x545), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mUnk_4bc.func_02019948(func_02009cb4(0x52e), 0, 0) == 0) {
+        if (mUnk_4bc.InitModelRenderObject(func_02009cb4(0x52e), 0, 0) == 0) {
             return FALSE;
         }
         if (mUnk_3f4.mTexHolder.TryLocateIKaitenAmiTex() == 0) {

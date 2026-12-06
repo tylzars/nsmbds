@@ -59,7 +59,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154208() {
         func_02020354(func_020205ec()->mUnk_11e);
         data_ov000_020ca2d4[mUnk_51c] = data_ov000_020ca2d4[mUnk_51c] + 1;
         UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y + 0x8000, 0x200000);
-        func_02022b64(0xea, &v1);
+        CreateEmitterAt(0xea, &v1);
         mUnk_52a = data_ov000_020ca2d4[mUnk_51c];
         if (mUnk_52a >= 8) {
             mUnk_52a = 8;

@@ -11,7 +11,7 @@ void LoadNLiftLineNsbtx(void) {
 }
 
 BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTex() {
-    return mUnk_00.func_02018bc8(func_02009cb4(0x597)) != 0;
+    return mUnk_00.LocateTex(func_02009cb4(0x597)) != 0;
 }
 
 void UnkStruct_ov106_021899e0::func_ov106_021899e0(UnkStruct_02039208 *a, s32 b, s32 c) {

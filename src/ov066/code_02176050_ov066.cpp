@@ -100,13 +100,13 @@ BOOL func_ov066_021787ac(void) {
 s32 UnkStruct_02178b04::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x561);
     void *v2 = func_02009cb4(0x560);
-    if (mUnk_3f4[0].func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4[0].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     mUnk_3f4[0].func_02019440(0, 0, 0x800, 0);
     NNSG3dResFileHeader *v3 = func_02009cb4(0x55f);
     void *v4 = func_02009cb4(0x55e);
-    if (mUnk_3f4[1].func_02019530(v3, v4, 0, 0, 0) == 0) {
+    if (mUnk_3f4[1].TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v5 = func_02009cb4(0x562);
@@ -488,7 +488,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
     v1->mUnk_780 = v1->mUnk_780 | 0x200000;
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {
-        func_02022b64(0xcb, &mUnk_5c);
+        CreateEmitterAt(0xcb, &mUnk_5c);
         data_ov000_020caccc[v1->mUnk_11e] = 1;
         UnkStruct_02039208 *v3 = &v1->mUnk_5c;
         mUnk_5c.x = v3->x;
@@ -837,7 +837,7 @@ s32 UnkStruct_02178b04::DrawObject() {
             mUnk_3f4[1].mUnk_04.mFlag = mUnk_3f4[1].mUnk_04.mFlag & ~4;
         }
         mUnk_3f4[1].DrawWithScale(&mUnk_35c);
-        mUnk_3f4[1].func_020196dc(4, &mUnk_59c);
+        mUnk_3f4[1].TryGetNodePosition(4, &mUnk_59c);
     }
     return TRUE;
 }
@@ -897,7 +897,7 @@ s32 UnkStruct_02178b04::ReactToHazard() {
     mUnk_3e4 = 1;
     mUnk_5e1 = mUnk_5e1 | 1;
     mUnk_5e0 = mUnk_5e0 | 1;
-    func_02022b64(0xca, &mUnk_5c);
+    CreateEmitterAt(0xca, &mUnk_5c);
 }
 
 void UnkStruct_02178b04::ReactToStomp() {
@@ -905,7 +905,7 @@ void UnkStruct_02178b04::ReactToStomp() {
     mUnk_3e4 = 1;
     mUnk_5e1 = mUnk_5e1 | 1;
     mUnk_5e0 = mUnk_5e0 | 1;
-    func_02022b64(0xca, &mUnk_5c);
+    CreateEmitterAt(0xca, &mUnk_5c);
 }
 
 void UnkStruct_02178b04::ReactToEnemyContact() {

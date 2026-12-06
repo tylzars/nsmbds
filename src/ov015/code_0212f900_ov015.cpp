@@ -282,7 +282,7 @@ BOOL BossPackun::LoadBossPackunFiles() {
 s32 BossPackun::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x4dd);
     void *animFile = func_02009cb4(0x4dc);
-    return mModelAndAnimation.func_020192a8(modelFile, animFile, 0, 0, 0) != 0;
+    return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animFile, 0, 0, 0) != 0;
 }
 
 void BossPackun::AddDamageAndStartBlink(s32 amount) {
@@ -351,7 +351,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
                 SetCurrentFunc(func_ov015_02134710_inline(), 0);
             } else {
                 if (func_ov015_02132f80_inline(player->mPower, 4)) {
-                    func_02022b64(0xe2, &otherPos);
+                    CreateEmitterAt(0xe2, &otherPos);
                 }
                 AddDamageAndStartBlink(0x1e);
                 player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
@@ -402,8 +402,8 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
         player->KnockBackOrNudgeLight(&pushVelocity);
         mContactTimer = 8;
         func_02012398(0x151, &mUnk_5c);
-        func_02022b64(0x56, &otherPos);
-        func_02022b64(0x57, &otherPos);
+        CreateEmitterAt(0x56, &otherPos);
+        CreateEmitterAt(0x57, &otherPos);
     } else {
         s32 sidePushSpeed;
         if (otherPos.x < mBoundsAnchorPos.x) {
@@ -539,9 +539,9 @@ void BossPackun::ReactToGroundPoundDive() {
         }
         playerPos.z += 0x40000;
         if (func_ov015_02132f80_inline(player->mPower, 4) || func_ov015_02132f80_inline(player->mPower, 0)) {
-            func_02022b64(0xe2, &playerPos);
+            CreateEmitterAt(0xe2, &playerPos);
         } else {
-            func_02022b64(0xe1, &playerPos);
+            CreateEmitterAt(0xe1, &playerPos);
         }
         if (mDamageTaken < 0x5a) {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
@@ -656,12 +656,12 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                 if (func_ov015_02132f80_inline(player->mPower, 3)) {
                     func_02012398(0x1af, &mUnk_5c);
                     func_02012398(0x14e, &mUnk_5c);
-                    func_02022b64(0xe1, &playerPos);
+                    CreateEmitterAt(0xe1, &playerPos);
                     damageAmount = 0x5a;
                     func_020200d4(0, 10);
                 } else {
                     func_02012398(0x1b2, &mUnk_5c);
-                    func_02022b64(0xe2, &playerPos);
+                    CreateEmitterAt(0xe2, &playerPos);
                     damageAmount = 0x3c;
                 }
             } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
@@ -672,7 +672,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                 damageAmount = 0x1e;
             }
         } else {
-            func_02022b64(0xe2, &playerPos);
+            CreateEmitterAt(0xe2, &playerPos);
             damageAmount = 0x1e;
         }
         AddDamageAndStartBlink(damageAmount);
@@ -1914,13 +1914,13 @@ void ApplyJointRotations(NNSG3dRS *renderState) {
             func_020446b4(&data_0208b6e8, boss->mFirstJointRotation.mUnk_08);
             func_02044888(&data_0208b6e8, boss->mFirstJointRotation.mUnk_06);
             func_020448b4(&data_0208b6e8, boss->mFirstJointRotation.mUnk_04);
-            func_0200b26c(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
+            CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         } else if (renderState->mC[1] == 2) {
             renderState->mJntAnmResult->mFlag &= ~2;
             func_020446b4(&data_0208b6e8, boss->mSecondJointRotation.mUnk_08);
             func_02044888(&data_0208b6e8, boss->mSecondJointRotation.mUnk_06);
             func_020448b4(&data_0208b6e8, boss->mSecondJointRotation.mUnk_04);
-            func_0200b26c(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
+            CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         }
     } else if (boss->mJointOverrideKind == 2) {
         if (renderState->mC[1] == 4) {
@@ -1928,24 +1928,24 @@ void ApplyJointRotations(NNSG3dRS *renderState) {
             func_020446b4(&data_0208b6e8, boss->mThirdJointRotation.mUnk_08);
             func_02044888(&data_0208b6e8, boss->mThirdJointRotation.mUnk_06);
             func_020448b4(&data_0208b6e8, boss->mThirdJointRotation.mUnk_04);
-            func_0200b26c(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
+            CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         }
     }
 }
 
 void BossPackun::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
-    mModelAndAnimation.func_02019838(callback, 0, 6, 2);
+    mModelAndAnimation.SetRenderObjectCallback(callback, 0, 6, 2);
 }
 
 void BossPackun::RefreshNodePositions() {
     MtxFx43 nodeMatrix;
-    mModelAndAnimation.func_0201972c(5, &nodeMatrix);
+    mModelAndAnimation.TryGetNodeMatrix(5, &nodeMatrix);
     Vec3 anchorOffset = gBoundsAnchorOffset;
     MTX_MultVec43(&anchorOffset, &nodeMatrix, &mBoundsAnchorPos);
-    mModelAndAnimation.func_0201972c(3, &nodeMatrix);
+    mModelAndAnimation.TryGetNodeMatrix(3, &nodeMatrix);
     Vec3 firstOrigin = {0, 0, 0};
     MTX_MultVec43(&firstOrigin, &nodeMatrix, &mColliderAnchorPos);
-    mModelAndAnimation.func_0201972c(7, &nodeMatrix);
+    mModelAndAnimation.TryGetNodeMatrix(7, &nodeMatrix);
     Vec3 secondOrigin = {0, 0, 0};
     MTX_MultVec43(&secondOrigin, &nodeMatrix, &mUnk_648);
 }

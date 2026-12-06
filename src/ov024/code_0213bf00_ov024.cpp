@@ -514,12 +514,12 @@ BOOL Karon::func_ov024_0213c664() {
 s32 Karon::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x568);
     void *v2 = func_02009cb4(0x567);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     NNSG3dResFileHeader *v3 = func_02009cb4(0x56a);
     void *v4 = func_02009cb4(0x569);
-    if (mKaronHeadNsbmdAndNsbca.func_02019530(v3, v4, 0, 0, 0) != 0) {
+    if (mKaronHeadNsbmdAndNsbca.TryInitModelAndAnm(v3, v4, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -542,11 +542,11 @@ void WriteKaronNodeRotationZ(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
     func_020446b4(&data_0208b6e8, v1->mUnk_6ac);
-    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.func_02019838(a, 0, 6, 2);
+    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 Karon::TryInitOnCreate() {
@@ -636,7 +636,7 @@ BOOL Karon::AdvanceNormalState() {
 }
 
 void Karon::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.func_020196dc(3, &mUnk_670);
+    mUnk_3f4.TryGetNodePosition(3, &mUnk_670);
     if (mUnk_6c1 == 0) {
         return;
     }

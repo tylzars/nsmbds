@@ -648,7 +648,7 @@ BOOL BalloonTeresa::func_ov071_02176184() {
 s32 BalloonTeresa::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4b4);
     void *v2 = func_02009cb4(0x4b3);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
     void *v3 = func_02009cb4(0x4b5);
@@ -817,11 +817,11 @@ s32 BalloonTeresa::DrawObject() {
     if (mUnk_564 != 0) {
         UnkStruct_020cee34::DrawObject();
         UnkStruct_02039208 v1;
-        mUnk_3f4.func_020196dc(0, &v1);
+        mUnk_3f4.TryGetNodePosition(0, &v1);
         mUnk_4f8 = func_02045b90(&v1, &mUnk_5c);
         mUnk_4f8.y = mUnk_4f8.y - 0x6000;
-        mUnk_3f4.func_020196dc(4, &mUnk_518);
-        mUnk_3f4.func_020196dc(3, &mUnk_528);
+        mUnk_3f4.TryGetNodePosition(4, &mUnk_518);
+        mUnk_3f4.TryGetNodePosition(3, &mUnk_528);
     } else {
         UnkStruct_02039208 v3(mUnk_5c);
         UnkStruct_020391f8 v4(mUnk_9c);

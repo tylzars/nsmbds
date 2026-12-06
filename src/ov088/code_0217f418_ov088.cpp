@@ -22,7 +22,7 @@ void LoadBLiftNsbtx(void) {
 }
 
 BOOL UnkStruct_02018b68::TryLocateBLiftTex() {
-    return func_02018bc8(func_02009cb4(0x4ac)) != 0;
+    return LocateTex(func_02009cb4(0x4ac)) != 0;
 }
 
 void UnkStruct_0217f418::func_ov088_0217f590() {

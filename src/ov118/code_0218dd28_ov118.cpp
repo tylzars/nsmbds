@@ -75,7 +75,7 @@ UnkStruct_0201325c *func_ov118_0218ecbc(void) {
 
 s32 WTurntable::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x608);
-    return mWTurntableNsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
+    return mWTurntableNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 
 s32 WTurntable::Release() {
@@ -371,24 +371,24 @@ void ApplyNodeAngles(NNSG3dRS *a) {
         func_020446b4(&data_0208b6e8, v1->mNode2Angle.mUnk_08);
         func_02044888(&data_0208b6e8, v1->mNode2Angle.mUnk_06);
         func_020448b4(&data_0208b6e8, v1->mNode2Angle.mUnk_04);
-        func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (a->mC[1] == 3) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
         func_020446b4(&data_0208b6e8, v1->mNode3Angle.mUnk_08);
         func_02044888(&data_0208b6e8, v1->mNode3Angle.mUnk_06);
         func_020448b4(&data_0208b6e8, v1->mNode3Angle.mUnk_04);
-        func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+        CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
 
 void WTurntable::SetNodeCallback(NNSG3dSbcCallBackFunc a) {
-    mWTurntableNsbmd.func_02019838(a, 0, 6, 2);
+    mWTurntableNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 void WTurntable::ComputeJointPos() {
     MtxFx43 v1;
-    mWTurntableNsbmd.func_0201972c(3, &v1);
+    mWTurntableNsbmd.TryGetNodeMatrix(3, &v1);
     Vec3 v2 = gJointOffset;
     MTX_MultVec43(&v2, &v1, &mJointPos);
 }

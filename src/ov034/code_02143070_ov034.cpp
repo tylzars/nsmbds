@@ -57,13 +57,13 @@ void Battan::CreateEmittersAtOffsetPosition() {
     v1.x = v1.x + mUnk_120.mUnk_14.mUnk_00;
     v1.z = 0x200000;
     if (mUnk_4fc == 0) {
-        func_02022b64(9, &v1);
-        func_02022b64(10, &v1);
-        func_02022b64(11, &v1);
+        CreateEmitterAt(9, &v1);
+        CreateEmitterAt(10, &v1);
+        CreateEmitterAt(11, &v1);
     } else {
-        func_02022b64(0x1e, &v1);
-        func_02022b64(0x1f, &v1);
-        func_02022b64(0x20, &v1);
+        CreateEmitterAt(0x1e, &v1);
+        CreateEmitterAt(0x1f, &v1);
+        CreateEmitterAt(0x20, &v1);
     }
 }
 
@@ -72,15 +72,15 @@ void Battan::func_ov034_02144c08(s32 a) {
     v1.x = v1.x + mUnk_120.mUnk_14.mUnk_00;
     v1.y = v1.y + mUnk_120.mUnk_14.mUnk_04;
     if (mUnk_4fc == 0) {
-        func_02022b64(5, &v1);
-        func_02022b64(6, &v1);
-        func_02022b64(7, &v1);
-        func_02022b64(8, &v1);
+        CreateEmitterAt(5, &v1);
+        CreateEmitterAt(6, &v1);
+        CreateEmitterAt(7, &v1);
+        CreateEmitterAt(8, &v1);
     } else {
-        func_02022b64(1, &v1);
-        func_02022b64(2, &v1);
-        func_02022b64(3, &v1);
-        func_02022b64(4, &v1);
+        CreateEmitterAt(1, &v1);
+        CreateEmitterAt(2, &v1);
+        CreateEmitterAt(3, &v1);
+        CreateEmitterAt(4, &v1);
     }
     s32 v4 = mUnk_5c.y + 0x4000;
     s32 v3 = mUnk_5c.x + data_ov034_02144fb8[mUnk_2bd];
@@ -645,7 +645,7 @@ BOOL Battan::func_ov034_021437f4() {
 s32 Battan::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4bc);
     void *v2 = func_02009cb4(0x4bb);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;

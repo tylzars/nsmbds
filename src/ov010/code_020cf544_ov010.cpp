@@ -181,9 +181,9 @@ void UnkStruct_020cf544::func_ov010_020d0530() {
         mUnk_50f = 1;
     }
     b.y += data_ov010_02121410[v1];
-    func_02022b64(0x76, &b);
-    func_02022b64(0x77, &b);
-    func_02022b64(0x78, &b);
+    CreateEmitterAt(0x76, &b);
+    CreateEmitterAt(0x77, &b);
+    CreateEmitterAt(0x78, &b);
     a.y += data_ov010_02121418[v1];
     func_ov000_0209c178(0x21, 0, &a);
 }
@@ -210,9 +210,9 @@ void UnkStruct_020cf544::func_ov010_020d03a4() {
         mUnk_50f = 1;
     }
     b.y += data_ov010_02121430[v1];
-    func_02022b64(0x76, &b);
-    func_02022b64(0x77, &b);
-    func_02022b64(0x78, &b);
+    CreateEmitterAt(0x76, &b);
+    CreateEmitterAt(0x77, &b);
+    CreateEmitterAt(0x78, &b);
     a.y += data_ov010_02121408[v1];
     func_ov000_0209c178(0x26, 0, &a);
     func_02012290(0xa2, &mUnk_5c);

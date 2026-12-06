@@ -114,7 +114,7 @@ void func_0200f144(void) {
     func_0200f7cc(6);
 }
 
-void func_0200f098(u32 a) {
+void RunMessageThread(u32 a) {
     OSMessage m;
 
     while (1) {
@@ -129,25 +129,25 @@ void func_0200f098(u32 a) {
         }
         data_02088808 = 1;
         if (m == (OSMessage) 1) {
-            func_02010834(&data_02088920);
+            RunQueuedCallback(&data_02088920);
         } else if (m == (OSMessage) 2) {
             return;
         }
     }
 }
 
-void func_0200efdc(void) {
+void CreateMessageThread(void) {
     OS_InitMessageQueue(&data_020888b0, data_02088884, 5);
     data_0208886c = data_0208b72c;
     data_02088870 = (u8 *) func_02044b3c(data_0208b72c, 0x1000, -4);
-    OS_CreateThread(&data_02088988, (void (*)(u32)) func_0200f098, 0, data_02088870 + 0x1000, 0x1000, 15);
+    OS_CreateThread(&data_02088988, (void (*)(u32)) RunMessageThread, 0, data_02088870 + 0x1000, 0x1000, 15);
     OS_SetThreadStackWarningOffset(&data_02088988, 1024);
     func_020456c0(&data_02088988, data_0208b72c);
     OS_WakeupThreadDirect(&data_02088988);
     data_020887ec = 1;
 }
 
-void func_0200ef4c(void) {
+void DeleteMessageThread(void) {
     if (data_020887ec == 0) {
         return;
     }
@@ -386,7 +386,7 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
     MIi_CpuCopyFast(c, p + 0x40, 0x40);
 }
 
-void func_0200e944(u32 a, u32 b, u32 c) {
+void UploadObjPltt(u32 a, u32 b, u32 c) {
     BOOL f = 0;
     BOOL t = 0;
 

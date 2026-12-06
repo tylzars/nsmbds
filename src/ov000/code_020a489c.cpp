@@ -435,7 +435,7 @@ void UnkStruct_020a6c28::func_ov000_020aad48(u16 a, u16 b, s32 c, UnkStruct_0203
 
 void UnkStruct_02039208::func_ov000_020aad00(u32 b) {
     if (b == 0x20004) {
-        func_02022b64(149, this);
+        CreateEmitterAt(149, this);
         return;
     }
     func_020222ec(x, y, z);

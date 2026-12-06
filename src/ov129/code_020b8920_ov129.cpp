@@ -106,7 +106,7 @@ void UnkStruct_020b979c::func_v30() {
 
 void UnkStruct_020b979c::ProcessCreateResult(s32 a) {
     if (a == 2) {
-        mEmitterManagers.func_02022dd0(0);
+        mEmitterManagers.InitEmitterManagers(0);
     }
     UnkStruct_020b9698::ProcessCreateResult(a);
 }
@@ -116,7 +116,7 @@ s32 UnkStruct_020b979c::TryPassExecuteGate() {
         return 0;
     }
     if (data_0208b668 & 1) {
-        mEmitterManagers.func_02022c3c();
+        mEmitterManagers.AdvanceEmitterManagers();
     }
     return 1;
 }

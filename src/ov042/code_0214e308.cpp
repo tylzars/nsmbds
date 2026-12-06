@@ -223,15 +223,15 @@ BOOL LoadTogezoPaipoAndShellFiles(void) {
 }
 
 s32 UnkStruct_021526e0::TryCreateModelsOrLocateTex() {
-    if (mPaipoNsbmd.func_02019948(func_02009cb4(0xc70c05b0), 0, 0) == 0) {
+    if (mPaipoNsbmd.InitModelRenderObject(func_02009cb4(0xc70c05b0), 0, 0) == 0) {
         return 0;
     }
     NNSG3dResFileHeader *togezoModel = func_02009cb4(0xc70f05eb);
     void *togezoAnimation = func_02009cb4(0xc70e05ea);
-    if (mTogezoNsbmdAndNsbca.func_02019530(togezoModel, togezoAnimation, 0, 0, 0) == 0) {
+    if (mTogezoNsbmdAndNsbca.TryInitModelAndAnm(togezoModel, togezoAnimation, 0, 0, 0) == 0) {
         return 0;
     }
-    return mTogezoShellNsbmd.func_02019948(func_02009cb4(0xc71005ec), 0, 0) != 0;
+    return mTogezoShellNsbmd.InitModelRenderObject(func_02009cb4(0xc71005ec), 0, 0) != 0;
 }
 
 BOOL UnkStruct_021526e0::SetCurrentFunc(Unk021526e0Fn newFunc) {
@@ -1352,10 +1352,10 @@ void UnkStruct_021526e0::ReactToGroundPoundDive() {
         emitterPos.x = horizontalMiddle;
         emitterPos.y = verticalMiddle;
         emitterPos.z = 0x200000;
-        func_02022b64(0xb6, &emitterPos);
-        func_02022b64(0xb7, &emitterPos);
-        func_02022b64(0xb8, &emitterPos);
-        func_02022b64(0xb9, &emitterPos);
+        CreateEmitterAt(0xb6, &emitterPos);
+        CreateEmitterAt(0xb7, &emitterPos);
+        CreateEmitterAt(0xb8, &emitterPos);
+        CreateEmitterAt(0xb9, &emitterPos);
         SetCurrentFunc(func_ov042_0214e308_inline40());
         mUnk_3df = 1;
         StartSlideFromStriker((UnkStruct_020986e0 *) slotObject);

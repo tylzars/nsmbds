@@ -427,7 +427,7 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
         UpdateTransientPool();
         UpdateFrameCycles();
     }
-    mUnk_160.func_02022c3c();
+    mUnk_160.AdvanceEmitterManagers();
     UpdateZoom();
     UpdateShakes();
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
@@ -819,7 +819,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     func_0200a814();
     func_02021808();
     data_02088bd8 += 1;
-    mUnk_160.func_02022c3c();
+    mUnk_160.AdvanceEmitterManagers();
     UpdateSlotKindsOrRemoveInPool();
     UpdateTransientPool();
     UpdateModelProjectilePool();

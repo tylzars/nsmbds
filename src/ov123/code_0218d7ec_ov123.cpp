@@ -83,9 +83,9 @@ void UnkStruct_0218f564::func_ov123_0218ed84(u8 a) {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 v2(mUnk_5c);
     v2.y += 0x18000;
-    func_02022b64(0x76, &v2);
-    func_02022b64(0x77, &v2);
-    func_02022b64(0x78, &v2);
+    CreateEmitterAt(0x76, &v2);
+    CreateEmitterAt(0x77, &v2);
+    CreateEmitterAt(0x78, &v2);
     func_ov000_020a0b64(0x20, v3, &v1, 0, 0, 0);
     func_02012398(0x174, &mUnk_5c);
 }
@@ -94,9 +94,9 @@ void UnkStruct_0218f564::func_ov123_0218eccc(u8 a) {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 v2(mUnk_5c);
     v2.y += 0x18000;
-    func_02022b64(0x76, &v2);
-    func_02022b64(0x77, &v2);
-    func_02022b64(0x78, &v2);
+    CreateEmitterAt(0x76, &v2);
+    CreateEmitterAt(0x77, &v2);
+    CreateEmitterAt(0x78, &v2);
     func_ov000_020a0b64(0x20, a | 0x30, &v1, 0, 0, 0);
     func_02012398(0x174, &mUnk_5c);
 }

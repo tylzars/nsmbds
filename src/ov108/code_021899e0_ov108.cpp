@@ -486,7 +486,7 @@ BOOL Crasher::AdvanceDefeatedFlightState() {
 s32 Crasher::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4eb);
     void *v2 = func_02009cb4(0x4ea);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     return TRUE;

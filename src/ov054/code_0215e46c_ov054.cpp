@@ -135,7 +135,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     func_0200b87c();
     data_02087700 = (u32) data_02087710;
     func_ov000_020a1730();
-    mUnk_160.func_02022dd0(0);
+    mUnk_160.InitEmitterManagers(0);
     func_ov000_020a16f0();
     func_ov054_02166f68();
     func_02009a30(0xc0080787, 0, 0);

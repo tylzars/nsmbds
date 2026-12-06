@@ -157,8 +157,8 @@ void KoopaJr::func_ov028_02140a90(UnkStruct_020986e0 *a) {
         v3.x = v3.x + data_ov028_02140e9c[v1];
         v3.y = v3.y + 0x8000;
         v3.z = 0x200000;
-        func_02022b64(0x56, &v3);
-        func_02022b64(0x57, &v3);
+        CreateEmitterAt(0x56, &v3);
+        CreateEmitterAt(0x57, &v3);
         mUnk_5b0 = 10;
         return;
     }
@@ -208,10 +208,10 @@ void KoopaJr::CreateEmittersAtMidpoint() {
     v2.x = (v3.x + v4.x) >> 1;
     v2.y = (v3.y + v4.y) >> 1;
     v2.z = 0x200000;
-    func_02022b64(0xb6, &v2);
-    func_02022b64(0xb7, &v2);
-    func_02022b64(0xb8, &v2);
-    func_02022b64(0xb9, &v2);
+    CreateEmitterAt(0xb6, &v2);
+    CreateEmitterAt(0xb7, &v2);
+    CreateEmitterAt(0xb8, &v2);
+    CreateEmitterAt(0xb9, &v2);
 }
 
 void KoopaJr::func_ov028_0214069c(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
@@ -350,9 +350,9 @@ void KoopaJr::ReactToStomp() {
         v4.x = mUnk_5c.x + data_ov028_02140e94[v3];
         v4.y = v6;
         v4.z = 0x200000;
-        func_02022b64(0x55, &v4);
-        func_02022b64(0x56, &v4);
-        func_02022b64(0x57, &v4);
+        CreateEmitterAt(0x55, &v4);
+        CreateEmitterAt(0x56, &v4);
+        CreateEmitterAt(0x57, &v4);
         return;
     }
     u32 v5 = func_ov028_02140c40();
@@ -852,14 +852,14 @@ BOOL KoopaJr::func_ov028_0213f0b8() {
         mUnk_cc.x = 0;
         mUnk_cc.y = 0x3000;
         mUnk_cc.z = 0;
-        func_02022b64(0xa0, &mUnk_5c);
+        CreateEmitterAt(0xa0, &mUnk_5c);
         func_02012398(0x195, &mUnk_5c);
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
         func_ov000_0209c85c();
         if ((func_ov000_020991f8() & 1) != 0) {
             func_02012398(0x37, &mUnk_5c);
-            func_02022b64(0xa0, &mUnk_5c);
+            CreateEmitterAt(0xa0, &mUnk_5c);
             SetCurrentFunc(&data_ov028_02141510);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1117,7 +1117,7 @@ BOOL KoopaJr::func_ov028_0213e6a8() {
         }
         func_02012398(0x195, &mUnk_5c);
         mUnk_5bb = 0;
-        func_02022b64(0xa0, &mUnk_5c);
+        CreateEmitterAt(0xa0, &mUnk_5c);
         mUnk_5c.x = mUnk_5c.x & -0x1000;
     } else if (mCurrentFuncStep != -1) {
         func_ov000_020a08a4();
@@ -1129,7 +1129,7 @@ BOOL KoopaJr::func_ov028_0213e6a8() {
         if ((func_ov000_020991f8() & 1) != 0) {
             SetCurrentFunc(&data_ov028_021415b8);
             func_02012398(0x37, &mUnk_5c);
-            func_02022b64(0xa0, &mUnk_5c);
+            CreateEmitterAt(0xa0, &mUnk_5c);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
     }
@@ -1620,7 +1620,7 @@ BOOL KoopaJr::func_ov028_0213d120() {
                     mUnk_4a0.mUnk_08 = 0xe000;
                 }
                 func_02012398(0x37, &mUnk_5c);
-                func_02022b64(0x51, &mUnk_5c);
+                CreateEmitterAt(0x51, &mUnk_5c);
                 mUnk_5bc = mUnk_5bc + 1;
             }
         } else if (mUnk_5bd == 2) {
@@ -1891,21 +1891,21 @@ void WriteKoopaJrNodeRotationY(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
     func_020446f4(&data_0208b6e8, v1->mUnk_5b2);
-    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.func_02019838(a, 0, 6, 2);
+    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 KoopaJr::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x573);
     void *v2 = func_02009cb4(0x57c);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x574);
-    return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->func_02018e74(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnmObj(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
 }
 
 s32 KoopaJr::TryInitOnCreate() {
@@ -2069,11 +2069,11 @@ BOOL KoopaJr::AdvanceNormalState() {
 void KoopaJr::RefreshNodePositionsAfterDraw() {
     UnkStruct_02039208 v1;
     if (mUnk_2bd != 0) {
-        mUnk_3f4.func_020196dc(3, &v1);
+        mUnk_3f4.TryGetNodePosition(3, &v1);
     } else {
-        mUnk_3f4.func_020196dc(6, &v1);
+        mUnk_3f4.TryGetNodePosition(6, &v1);
     }
-    mUnk_3f4.func_020196dc(7, &mUnk_52c);
+    mUnk_3f4.TryGetNodePosition(7, &mUnk_52c);
     u16 v2 = mUnk_584;
     if (v2 == 0) {
         if (mUnk_5be == 2) {

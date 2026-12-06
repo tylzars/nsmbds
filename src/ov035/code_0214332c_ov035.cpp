@@ -32,12 +32,12 @@ BOOL LoadBakudanFiles(void) {
 s32 Bakudan::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4b0);
     void *v2 = func_02009cb4(0x4af);
-    if (mBakudanNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x4b1);
     if (((UnkStruct_02018c3c *) &mBakudanNsbtp)
-            ->func_02018e74(&mBakudanNsbmdAndNsbca.mUnk_04, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
+            ->InitAnmObj(&mBakudanNsbmdAndNsbca.mUnk_04, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
     *mBakudanNsbtp.mUnk_14 = 0;
@@ -137,8 +137,8 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
                         b.x = v3;
                         b.y = t + 0x8000;
                         b.z = v4;
-                        func_02022b64(0xdb, &b);
-                        func_02022b64(0xdc, &b);
+                        CreateEmitterAt(0xdb, &b);
+                        CreateEmitterAt(0xdc, &b);
                     }
                     mUnk_4cd = 2;
                 }

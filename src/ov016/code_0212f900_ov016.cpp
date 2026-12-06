@@ -154,8 +154,8 @@ void UnkStruct_02133a9c::func_ov016_021332a4(UnkStruct_021284e8 *b) {
         w.x = w.x + data_ov016_0213373c[i];
         w.y = w.y + 0x8000;
         w.z = 0x200000;
-        func_02022b64(0x56, &w);
-        func_02022b64(0x57, &w);
+        CreateEmitterAt(0x56, &w);
+        CreateEmitterAt(0x57, &w);
     } else {
         b->TryTakeDamage(this, 0, 0x4000, 0);
     }
@@ -199,7 +199,7 @@ void UnkStruct_02133a9c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
                         q.x = v.x;
                         q.y = v.y;
                         q.z = v.z + 0x40000;
-                        func_02022b64(0xe2, &q);
+                        CreateEmitterAt(0xe2, &q);
                     }
                     func_02012398(0x6e, &mUnk_5c);
                 }
@@ -349,7 +349,7 @@ void UnkStruct_02133a9c::ReactToGroundPoundDive() {
             q.x = v.x;
             q.y = v.y;
             q.z = v.z + 0x40000;
-            func_02022b64(0xe2, &q);
+            CreateEmitterAt(0xe2, &q);
         }
         func_02012398(0x1b2, &mUnk_5c);
     } else {
@@ -358,7 +358,7 @@ void UnkStruct_02133a9c::ReactToGroundPoundDive() {
             q.x = v.x;
             q.y = v.y;
             q.z = v.z + 0x40000;
-            func_02022b64(0xe1, &q);
+            CreateEmitterAt(0xe1, &q);
         }
         func_02012398(0x1b2, &mUnk_5c);
     }
@@ -1459,15 +1459,15 @@ BOOL UnkStruct_02133a9c::func_ov016_02130434() {
 s32 UnkStruct_02133a9c::TryCreateModelsOrLocateTex() {
     void *a = func_02009cb4(0x5d1);
     void *b = func_02009cb4(0x5d0);
-    if (!mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0)) {
+    if (!mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0)) {
         return 0;
     }
     void *c = func_02009cb4(0x5d2);
-    if (!((UnkStruct_02018c3c *) &mUnk_54c)->func_02018e74(&mUnk_3f4.mUnk_04, c, 0, 0)) {
+    if (!((UnkStruct_02018c3c *) &mUnk_54c)->InitAnmObj(&mUnk_3f4.mUnk_04, c, 0, 0)) {
         return 0;
     }
     void *d = func_02009cb4(0x550);
-    return mUnk_4bc.func_02019948((NNSG3dResFileHeader *) d, 0, 0) != 0;
+    return mUnk_4bc.InitModelRenderObject((NNSG3dResFileHeader *) d, 0, 0) != 0;
 }
 
 void UnkStruct_02133a9c::func_ov016_02130368(void *a) {
@@ -1492,11 +1492,11 @@ void WriteNodeRotationYOrX(NNSG3dRS *a) {
     } else {
         func_02044734(&data_0208b6e8, p->mUnk_93e);
     }
-    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void UnkStruct_02133a9c::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.func_02019838(a, 0, 6, 2);
+    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 UnkStruct_02133a9c::TryInitOnCreate() {
@@ -1696,32 +1696,32 @@ void UnkStruct_02133a9c::RefreshNodePositionsAfterDraw() {
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mUnk_4bc.mUnk_60 = data_0208b6e8;
     mUnk_4bc.DrawWithScale(&c);
-    mUnk_3f4.func_0201972c(1, &m);
+    mUnk_3f4.TryGetNodeMatrix(1, &m);
     {
         Vec3 t = data_ov016_02133744;
         MTX_MultVec43(&t, &m, &mUnk_8ac);
     }
-    mUnk_3f4.func_0201972c(2, &m);
+    mUnk_3f4.TryGetNodeMatrix(2, &m);
     {
         Vec3 t = data_ov016_0213375c;
         MTX_MultVec43(&t, &m, &mUnk_8bc);
     }
-    mUnk_3f4.func_0201972c(3, &m);
+    mUnk_3f4.TryGetNodeMatrix(3, &m);
     {
         Vec3 t = data_ov016_02133780;
         MTX_MultVec43(&t, &m, &mUnk_8cc);
     }
-    mUnk_3f4.func_0201972c(4, &m);
+    mUnk_3f4.TryGetNodeMatrix(4, &m);
     {
         Vec3 t = data_ov016_02133750;
         MTX_MultVec43(&t, &m, &mUnk_8dc);
     }
-    mUnk_3f4.func_0201972c(6, &m);
+    mUnk_3f4.TryGetNodeMatrix(6, &m);
     {
         Vec3 t = data_ov016_02133768;
         MTX_MultVec43(&t, &m, &mUnk_8ec);
     }
-    mUnk_3f4.func_020196dc(8, &mUnk_8fc);
+    mUnk_3f4.TryGetNodePosition(8, &mUnk_8fc);
 }
 
 void UnkStruct_02133a9c::NotifyEndRequested() {

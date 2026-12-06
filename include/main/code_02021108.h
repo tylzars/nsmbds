@@ -165,7 +165,7 @@ extern "C" {}
 
 void func_02021108(Unk02021108A *a);
 void func_020211f0(void);
-void func_02021338(Unk02021338 *a);
+void DrawTexturedStrip(Unk02021338 *a);
 s32 func_02021514(u32 *a);
 s32 func_02021580(u32 *a);
 void func_020215bc(s32 a, u8 b, u8 c, u8 d);
@@ -182,6 +182,6 @@ Unk020218e0 *func_02021a48(Unk02021bac *a, u32 b);
 void func_02021a88(Unk02021bac *a);
 void func_02021ae8(Unk02021bac *a);
 void func_02021bf0(Unk020218e0 *a);
-s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
-                  UnkStruct_02021ae8 *h);
+s32 CreateEmitterEntry(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
+                       UnkStruct_02021ae8 *h);
 s32 *func_02021cfc(void);

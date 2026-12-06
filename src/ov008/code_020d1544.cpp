@@ -112,7 +112,7 @@ void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b) {
         s32 c = 0x2f000;
         func_02022a50(data_ov008_020e952c[b], &v1, &c);
     } else {
-        func_02022b64(data_ov008_020e952c[b], &v1);
+        CreateEmitterAt(data_ov008_020e952c[b], &v1);
     }
 }
 

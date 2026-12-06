@@ -26,7 +26,7 @@ Bone0KindModel::~Bone0KindModel() {}
 s32 Bone0KindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x4d2);
     if (modelFile != 0) {
-        if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
+        if (mModelRender.InitModelRenderObject(modelFile, 0, 0) != 0) {
             return 1;
         }
     }
@@ -89,7 +89,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
                 mVelocity.x = -mVelocity.x;
                 mVelocity.y = 0;
                 mRotationPerCall = -0xc00;
-                func_02022b64(0x86, &mPos);
+                CreateEmitterAt(0x86, &mPos);
                 func_02012314(0x137, &mPos);
                 mColliderEnabled = 0;
             }

@@ -101,7 +101,7 @@ void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
     func_02008784(0xd405, (void *) HW_DB_OBJ_VRAM);
-    func_0200e944(222, mUnk_60, 0);
+    UploadObjPltt(222, mUnk_60, 0);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
 }
 

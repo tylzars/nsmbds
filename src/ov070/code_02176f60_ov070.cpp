@@ -37,11 +37,11 @@ BOOL LoadKeronpaBodyFiles(void) {
 }
 
 s32 KeronpaBody::TryCreateModelsOrLocateTex() {
-    if (mKeronpaBodyNsbmd.func_02019948(func_02009cb4(0x56d), 0, 0) == 0) {
+    if (mKeronpaBodyNsbmd.InitModelRenderObject(func_02009cb4(0x56d), 0, 0) == 0) {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mKeronpaBodyNsbtp)
-            ->func_02018e74(&mKeronpaBodyNsbmd.mUnk_04, func_02009cb4(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) == 0) {
+            ->InitAnmObj(&mKeronpaBodyNsbmd.mUnk_04, func_02009cb4(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
     *mKeronpaBodyNsbtp.mUnk_14 = 0;
@@ -49,8 +49,8 @@ s32 KeronpaBody::TryCreateModelsOrLocateTex() {
 }
 
 void KeronpaBody::func_ov070_02177314() {
-    func_02022b64(0xac, &mUnk_5c);
-    func_02022b64(0xad, &mUnk_5c);
+    CreateEmitterAt(0xac, &mUnk_5c);
+    CreateEmitterAt(0xad, &mUnk_5c);
     func_0204d08c();
 }
 

@@ -83,9 +83,9 @@ void UnkStruct_0214929c::StartPlayerStompJump(UnkStruct_021284e8 *player, s32 in
     }
     if (player->mUnk_778 & 0x80000000) {
         UnkStruct_02039208 burstPosition(player->mUnk_5c.x, player->mUnk_5c.y, 0x200000);
-        func_02022b64(0xf5, &burstPosition);
-        func_02022b64(0xf6, &burstPosition);
-        func_02022b64(0xf7, &burstPosition);
+        CreateEmitterAt(0xf5, &burstPosition);
+        CreateEmitterAt(0xf6, &burstPosition);
+        CreateEmitterAt(0xf7, &burstPosition);
     }
     if (mUnk_5d0 != 0) {
         player->func_ov011_0212be70(scaledAmount, 0, 0, 1, player->mUnk_7b8);
@@ -228,9 +228,9 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     burstPosition.x = mUnk_5c.x;
     burstPosition.y = verticalPosition;
     burstPosition.z = 0x200000;
-    func_02022b64(0x76, &burstPosition);
-    func_02022b64(0x77, &burstPosition);
-    func_02022b64(0x78, &burstPosition);
+    CreateEmitterAt(0x76, &burstPosition);
+    CreateEmitterAt(0x77, &burstPosition);
+    CreateEmitterAt(0x78, &burstPosition);
     func_02012398(0x70, &centerPosition);
     func_ov000_02099884(1);
 }
@@ -275,9 +275,9 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
                 }
                 if (kindOneObject->mUnk_778 & 0x80000000) {
                     UnkStruct_02039208 burstPosition(kindOneObject->mUnk_5c.x, kindOneObject->mUnk_5c.y, 0x200000);
-                    func_02022b64(0xf5, &burstPosition);
-                    func_02022b64(0xf6, &burstPosition);
-                    func_02022b64(0xf7, &burstPosition);
+                    CreateEmitterAt(0xf5, &burstPosition);
+                    CreateEmitterAt(0xf6, &burstPosition);
+                    CreateEmitterAt(0xf7, &burstPosition);
                 }
                 kindOneObject->TryJumpWithSpeed(scaledAmount, 0, 0, 1, kindOneObject->mUnk_7b8);
                 func_02012398(mUnk_34c, &mUnk_5c);
@@ -418,11 +418,11 @@ BOOL UnkStruct_0214929c::AdvanceFlyAndCreateEmitter() {
 
 s32 UnkStruct_0214929c::TryCreateModelsOrLocateTex() {
     if (mIsSmall != 0) {
-        if (!mModel.func_02019948(func_02009cb4(0xc70a056f), 0, 0)) {
+        if (!mModel.InitModelRenderObject(func_02009cb4(0xc70a056f), 0, 0)) {
             return 0;
         }
     } else {
-        if (!mModel.func_02019948(func_02009cb4(0x58b), 0, 0)) {
+        if (!mModel.InitModelRenderObject(func_02009cb4(0x58b), 0, 0)) {
             return 0;
         }
     }

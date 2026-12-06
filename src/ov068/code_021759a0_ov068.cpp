@@ -452,10 +452,10 @@ BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
 }
 
 s32 UnkStruct_02179194::TryCreateModelsOrLocateTex() {
-    if (mMetBodyNsbmdAndMetNsbca.func_02019530(func_02009cb4(0x590), func_02009cb4(0x58f), 0, 0, 0) == 0) {
+    if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(func_02009cb4(0x590), func_02009cb4(0x58f), 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mMetShellNsbmd.func_02019948(func_02009cb4(0x591), 0, 0) != 0;
+    return mMetShellNsbmd.InitModelRenderObject(func_02009cb4(0x591), 0, 0) != 0;
 }
 
 s32 UnkStruct_02179194::TryInitOnCreate() {
@@ -686,10 +686,10 @@ void UnkStruct_02179194::ReactToGroundPoundDive() {
     v3.z = 0x200000;
     v3.x = v5 >> 1;
     v3.y = v4;
-    func_02022b64(0xb6, &v3);
-    func_02022b64(0xb7, &v3);
-    func_02022b64(0xb8, &v3);
-    func_02022b64(0xb9, &v3);
+    CreateEmitterAt(0xb6, &v3);
+    CreateEmitterAt(0xb7, &v3);
+    CreateEmitterAt(0xb8, &v3);
+    CreateEmitterAt(0xb9, &v3);
     SetCurrentFunc(func_ov068_021759a0_inline24(), 0);
     mUnk_3df = 1;
     StartSlideFromStriker((UnkStruct_020986e0 *) v1);

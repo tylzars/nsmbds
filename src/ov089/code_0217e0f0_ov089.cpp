@@ -28,7 +28,7 @@ Unk0204c9a4W data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, LoadSeesa
 
 s32 Seesaw::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5d4);
-    return mSeesawNsbmd.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
+    return mSeesawNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 
 BOOL Seesaw::SetCurrentFunc(Unk0217fbb4FnA newFunc, s32 b) {

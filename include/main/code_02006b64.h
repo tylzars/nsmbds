@@ -42,8 +42,8 @@ extern u32 data_02085acc;
 
 extern "C" {
 void func_0200e50c(void);
-void func_0200da60(void);
-void func_0200dd94(void);
+void BuildAndUploadOam(void);
+void ResetOamBuffers(void);
 void DC_StoreAll(void);
 void DC_FlushAll(void);
 

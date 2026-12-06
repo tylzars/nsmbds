@@ -129,7 +129,7 @@ void LoadIKaitenAmiNsbtx(void) {
 }
 
 BOOL UnkStruct_02018b68::TryLocateIKaitenAmiTex() {
-    return func_02018bc8(func_02009cb4(0x52d)) != 0;
+    return LocateTex(func_02009cb4(0x52d)) != 0;
 }
 
 void RotatedStrip::InitWithAngle(u16 angle) {

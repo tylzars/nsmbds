@@ -86,8 +86,8 @@ BOOL UnkStruct_0212db78::func_ov011_0212d8b0(u32 a) {
         if (mUnk_40[i].mUnk_00 == 0) {
             return 0;
         }
-        if (mUnk_40[i].mUnk_00->func_02019948(func_02009cb4(data_ov011_0212e53c[mUnk_3c0]), data_ov011_0212e524[i],
-                                              1) == 0) {
+        if (mUnk_40[i].mUnk_00->InitModelRenderObject(func_02009cb4(data_ov011_0212e53c[mUnk_3c0]),
+                                                      data_ov011_0212e524[i], 1) == 0) {
             return 0;
         }
         if (mUnk_40[i].mUnk_00->mUnk_58->mInfo.mFirstUnusedMtxStackID > 30) {
@@ -156,7 +156,8 @@ BOOL UnkStruct_0212db78::func_ov011_0212d710() {
             } else {
                 r = 0;
             }
-            if (mUnk_40[i].mUnk_04[j]->func_02019948(func_02009cb4(data_ov011_0212e584[mUnk_3c0][j]), r, 1) == 0) {
+            if (mUnk_40[i].mUnk_04[j]->InitModelRenderObject(func_02009cb4(data_ov011_0212e584[mUnk_3c0][j]), r, 1) ==
+                0) {
                 return 0;
             }
             NNS_G3dMdlSetMdlPolygonIDAll(mUnk_40[i].mUnk_04[j]->mUnk_58, 1);
@@ -185,7 +186,7 @@ void UnkStruct_0212db78::func_ov011_0212d6c0(NNSG3dSbcCallBackFunc a) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_40[i].mUnk_00->func_02019838(a, 0, 6, 2);
+        mUnk_40[i].mUnk_00->SetRenderObjectCallback(a, 0, 6, 2);
     }
 }
 
@@ -564,14 +565,14 @@ void UnkStruct_0212db78::func_ov011_0212c98c() {
     UnkStruct_02019948 *p;
 
     p = mUnk_40[mUnk_3c1].mUnk_00;
-    p->func_0201972c(11, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x30));
-    p->func_0201972c(14, mUnk_1cc);
-    p->func_0201972c(4, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x90));
-    p->func_0201972c(7, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x60));
-    p->func_0201972c(8, (MtxFx43 *) ((u8 *) mUnk_1cc + 0xf0));
-    p->func_0201972c(15, (MtxFx43 *) ((u8 *) mUnk_1cc + 0xc0));
-    p->func_0201972c(10, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x120));
-    p->func_0201972c(13, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x150));
-    p->func_0201972c(3, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x180));
-    p->func_0201972c(6, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x1b0));
+    p->TryGetNodeMatrix(11, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x30));
+    p->TryGetNodeMatrix(14, mUnk_1cc);
+    p->TryGetNodeMatrix(4, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x90));
+    p->TryGetNodeMatrix(7, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x60));
+    p->TryGetNodeMatrix(8, (MtxFx43 *) ((u8 *) mUnk_1cc + 0xf0));
+    p->TryGetNodeMatrix(15, (MtxFx43 *) ((u8 *) mUnk_1cc + 0xc0));
+    p->TryGetNodeMatrix(10, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x120));
+    p->TryGetNodeMatrix(13, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x150));
+    p->TryGetNodeMatrix(3, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x180));
+    p->TryGetNodeMatrix(6, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x1b0));
 }

@@ -132,7 +132,7 @@ void ThunderJugem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020
             v.x = q->x;
             v.y = q->y;
             v.z = q->z;
-            func_02022b64(0xe2, &UnkStruct_02039208(v.x, v.y, v.z + 0x40000));
+            CreateEmitterAt(0xe2, &UnkStruct_02039208(v.x, v.y, v.z + 0x40000));
         }
         func_ov000_0209cfc4(b);
         mUnk_582 = b->mUnk_11e;
@@ -279,7 +279,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
             w.x = v.x;
             w.y = v.y;
             w.z = v.z + 0x40000;
-            func_02022b64(0xe2, &w);
+            CreateEmitterAt(0xe2, &w);
         }
         func_02012398(0x1b2, &mUnk_5c);
     } else {
@@ -288,7 +288,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
             w.x = v.x;
             w.y = v.y;
             w.z = v.z + 0x40000;
-            func_02022b64(0xe1, &w);
+            CreateEmitterAt(0xe1, &w);
         }
         func_02012398(0x1b2, &mUnk_5c);
     }
@@ -1449,7 +1449,7 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
 s32 ThunderJugem::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *a = func_02009cb4(0x5e5);
     void *b = func_02009cb4(0x5e4);
-    return mUnk_3f4.func_02019530(a, b, 0, 0, 0) != 0;
+    return mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 
 s32 ThunderJugem::TryInitOnCreate() {
@@ -1557,9 +1557,9 @@ BOOL ThunderJugem::AdvanceNormalState() {
 }
 
 void ThunderJugem::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.func_020196dc(5, &mUnk_4c8);
+    mUnk_3f4.TryGetNodePosition(5, &mUnk_4c8);
     mUnk_4c8.y -= 0x4000;
-    mUnk_3f4.func_020196dc(6, &mUnk_4d8);
+    mUnk_3f4.TryGetNodePosition(6, &mUnk_4d8);
 }
 
 static inline Unk0212f900Fn func_ov017_021319b0_inline();

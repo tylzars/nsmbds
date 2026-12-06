@@ -36,11 +36,11 @@ EfWater::~EfWater() {}
 s32 EfWater::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4f8);
     void *v2 = func_02009cb4(0x4f6);
-    if (mEfWaterNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mEfWaterNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
     return ((UnkStruct_02018c3c *) &mEfWaterNsbma)
-               ->func_02018e74(&mEfWaterNsbmdAndNsbca.mUnk_04, func_02009cb4(0x4f7), 0, 0) != 0;
+               ->InitAnmObj(&mEfWaterNsbmdAndNsbca.mUnk_04, func_02009cb4(0x4f7), 0, 0) != 0;
 }
 
 s32 EfWater::TryInitOnCreate() {

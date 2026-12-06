@@ -328,15 +328,15 @@ void Character::AdvanceFallingMove() {
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             {
                 UnkStruct_02039208 b(mPos.x, mPos.y, mPos.z);
-                func_02022b64(0, &b);
+                CreateEmitterAt(0, &b);
             }
             {
                 UnkStruct_02039208 c(penPos.x, penPos.y, penPos.z);
-                func_02022b64(1, &c);
+                CreateEmitterAt(1, &c);
             }
             {
                 UnkStruct_02039208 d(penPos.x, penPos.y, penPos.z);
-                func_02022b64(2, &d);
+                CreateEmitterAt(2, &d);
             }
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
             func_ov130_02123270(0x152, mScreenPosX << 12);

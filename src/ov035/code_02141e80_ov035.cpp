@@ -124,7 +124,7 @@ s32 BombMenbo::TryInitOnCreate() {
 s32 BombMenbo::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4cf);
     void *v2 = func_02009cb4(0x4ce);
-    if (mBombMenboNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) != 0) {
+    if (mBombMenboNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -153,7 +153,7 @@ s32 BombMenbo::DrawObject() {
         mBombMenboNsbmdAndNsbca.mUnk_04.mFlag = mBombMenboNsbmdAndNsbca.mUnk_04.mFlag & ~4;
     }
     mBombMenboNsbmdAndNsbca.DrawWithScale(&mScale);
-    mBombMenboNsbmdAndNsbca.func_020196dc(1, &mUnk_4a4);
+    mBombMenboNsbmdAndNsbca.TryGetNodePosition(1, &mUnk_4a4);
     mUnk_4a4.func_ov128_020c0abc_inline(mUnk_5c);
     return TRUE;
 }

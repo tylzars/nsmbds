@@ -19,7 +19,7 @@ BOOL LoadObjCorkNsbmd(void) {
 }
 
 s32 ObjCork::TryCreateModelsOrLocateTex() {
-    return mObjCorkNsbmd.func_02019948(func_02009cb4(0x5a4), 0, 0) != 0;
+    return mObjCorkNsbmd.InitModelRenderObject(func_02009cb4(0x5a4), 0, 0) != 0;
 }
 
 BOOL ObjCork::SetCurrentFunc(Unk021749a4Fn newFunc, s32 b) {

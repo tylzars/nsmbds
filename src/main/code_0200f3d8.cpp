@@ -312,7 +312,7 @@ BOOL func_0200f6b0(void) {
         if (data_02088810 != 0) {
             data_020887f8 = 2;
         }
-        func_0200efdc();
+        CreateMessageThread();
         return 1;
     }
     return 0;
@@ -399,6 +399,6 @@ void func_0200f3d8(void) {
     } else {
         func_02046ca4();
     }
-    func_0200ef4c();
+    DeleteMessageThread();
     func_0200f310();
 }

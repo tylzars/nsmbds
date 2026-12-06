@@ -374,11 +374,11 @@ void WriteJumpStepNodeScale(NNSG3dRS *a) {
 }
 
 void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.func_02019838(a, 0, 6, 2);
+    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 JumpStep::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(0x563), 0, 0) != 0;
+    return mUnk_3f4.InitModelRenderObject(func_02009cb4(0x563), 0, 0) != 0;
 }
 
 s32 JumpStep::TryInitOnCreate() {
@@ -460,7 +460,7 @@ BOOL JumpStep::AdvanceNormalState() {
 void JumpStep::func_v67() {}
 
 void JumpStep::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.func_020196dc(2, &mUnk_4b4);
+    mUnk_3f4.TryGetNodePosition(2, &mUnk_4b4);
 }
 
 BOOL JumpStep::AdvanceBeingCarriedState() {

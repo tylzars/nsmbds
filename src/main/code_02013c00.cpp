@@ -27,7 +27,7 @@ BOOL UnkStruct_020076ac::func_020140a0() {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (mUnk_04[i].func_02019948(func_02009cb4(0xc5300614), data_02026634[i], 14) == 0) {
+        if (mUnk_04[i].InitModelRenderObject(func_02009cb4(0xc5300614), data_02026634[i], 14) == 0) {
             return FALSE;
         }
     }

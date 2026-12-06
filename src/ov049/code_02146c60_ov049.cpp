@@ -67,7 +67,7 @@ void LoadIKinokoKukiU3Nsbtx(void) {
 }
 
 BOOL UnkStruct_02146ebc::TryLocateIKinokoKukiU3Tex() {
-    return mUnk_00.func_02018bc8(func_02009cb4(0x541)) != 0;
+    return mUnk_00.LocateTex(func_02009cb4(0x541)) != 0;
 }
 
 void UnkStruct_02146ebc::func_ov049_02146ff8() {
@@ -114,7 +114,7 @@ void LoadIKinokoAshib3UNsbtx(void) {
 }
 
 BOOL UnkStruct_ov049_02146c60::TryLocateIKinokoAshib3UTex() {
-    return mUnk_00.func_02018bc8(func_02009cb4(0x533)) != 0;
+    return mUnk_00.LocateTex(func_02009cb4(0x533)) != 0;
 }
 
 void UnkStruct_ov049_02146c60::func_ov049_02146e58(s32 a) {

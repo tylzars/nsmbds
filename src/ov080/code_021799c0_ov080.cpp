@@ -769,7 +769,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
 s32 Gasagoso::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x50a);
     void *v2 = func_02009cb4(0x509);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
+    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -789,11 +789,11 @@ void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
     func_02044734(&data_0208b6e8, v1->mUnk_5e0);
-    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void Gasagoso::func_ov080_02179fe0(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.func_02019838(a, 0, 6, 2);
+    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 Gasagoso::TryInitOnCreate() {

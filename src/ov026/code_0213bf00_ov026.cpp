@@ -359,9 +359,9 @@ BOOL Hanabi::func_ov026_0213ca74() {
     if (mCurrentFuncStep == 0) {
         {
             UnkStruct_02039208 a = func_02045bdc(&mUnk_5c, &mUnk_8c);
-            func_02022b64(0xb2, &a);
-            func_02022b64(0xb3, &a);
-            func_02022b64(0xb4, &a);
+            CreateEmitterAt(0xb2, &a);
+            CreateEmitterAt(0xb3, &a);
+            CreateEmitterAt(0xb4, &a);
         }
         func_02012398(0x41, &mUnk_5c);
         mUnk_4f1 = 0;
@@ -392,12 +392,12 @@ BOOL LoadHanabiFiles(void) {
 s32 Hanabi::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x516);
     void *v2 = func_02009cb4(0x515);
-    if (mHanabiNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x517);
     if (((UnkStruct_02018c3c *) &mHanabiNsbtp)
-            ->func_02018e74(&mHanabiNsbmdAndNsbca.mUnk_04, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
+            ->InitAnmObj(&mHanabiNsbmdAndNsbca.mUnk_04, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
     *mHanabiNsbtp.mUnk_14 = 0;
@@ -569,7 +569,7 @@ s32 Hanabi::DrawObject() {
     }
     mHanabiNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
     if (mUnk_4f0 != 0) {
-        mHanabiNsbmdAndNsbca.func_020196dc(2, &mUnk_4cc);
+        mHanabiNsbmdAndNsbca.TryGetNodePosition(2, &mUnk_4cc);
     }
     return TRUE;
 }

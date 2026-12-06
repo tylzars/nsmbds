@@ -6,12 +6,11 @@ struct MtxFx44;
 
 extern MtxFx43 data_0208022c;
 
-extern "C" {
-}
+extern "C" {}
 
 void func_020236bc(void);
 void func_020236c0(void);
 void func_020236c4(void);
 void func_02023700(void);
-void func_0202375c(u32 a);
-void func_02023868(u32 a);
+void InitG3xAndG3d(u32 a);
+void SetCaptureOutputEffect(u32 a);

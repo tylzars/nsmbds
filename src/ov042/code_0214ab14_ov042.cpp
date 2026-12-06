@@ -28,10 +28,10 @@ BOOL ObjRotCannon::LoadObjRotCannonFiles() {
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 ObjRotCannon::TryCreateModelsOrLocateTex() {
-    if (mModels[0].func_02019948(func_02009cb4(0x5ab), 0, 0) == 0) {
+    if (mModels[0].InitModelRenderObject(func_02009cb4(0x5ab), 0, 0) == 0) {
         return 0;
     }
-    return mModels[1].func_02019948(func_02009cb4(0x5ac), 0, 0) != 0;
+    return mModels[1].InitModelRenderObject(func_02009cb4(0x5ac), 0, 0) != 0;
 }
 
 BOOL ObjRotCannon::SetCurrentFunc(Unk0214ab14Fn newFunc, s32 segmentIndex) {

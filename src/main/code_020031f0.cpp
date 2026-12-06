@@ -53,7 +53,7 @@ void func_0200379c(s32 a, UnkStruct_020031f0 *b) {
 }
 
 void UnkStruct_020031f0::func_02003580() {
-    func_0201325c();
+    DisableEachBank();
     GX_SetBankForOBJ(1);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);

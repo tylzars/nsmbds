@@ -156,7 +156,7 @@ u32 func_0201712c(void *a);
 u32 func_02017134(void *a);
 
 void func_02016438(void *a, void *b, u32 c);
-void func_020164b4(void *a);
+void WriteOwnerNickname(void *a);
 u16 func_02016a90(Unk02016b34 *a);
 void func_02016aac(Unk02016b34 *a, u16 *b);
 void func_02016ac8(Unk02016b34 *a, u8 *b);

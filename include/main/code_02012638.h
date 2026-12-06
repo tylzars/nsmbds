@@ -158,4 +158,4 @@ void func_02013164(void);
 UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c);
 UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d);
 void func_020131d8(u32 a);
-void func_0201325c(void);
+void DisableEachBank(void);

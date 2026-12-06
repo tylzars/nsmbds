@@ -35,17 +35,17 @@ public:
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
-    BOOL func_02019948(NNSG3dResFileHeader *a, u32 b, s32 c);
+    BOOL InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c);
     void func_02019934();
-    void func_02019928();
-    void func_02019838(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
+    void FlushGlobalState();
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
     NNSG3dResMatData *func_0201980c(u32 a);
     NNSG3dResMat *func_020197fc();
-    s32 func_020197e0(u8 *a);
+    s32 GetMatIndexByName(u8 *a);
     NNSG3dResDict *func_020197d4();
-    s32 func_020197bc(u8 *a);
-    BOOL func_0201972c(s32 a, MtxFx43 *b);
-    BOOL func_020196dc(s32 a, UnkStruct_02039208 *b);
+    s32 GetNodeIndexByName(u8 *a);
+    BOOL TryGetNodeMatrix(s32 a, MtxFx43 *b);
+    BOOL TryGetNodePosition(s32 a, UnkStruct_02039208 *b);
     BOOL func_0201967c(s32 a);
 
     /* 04 */ NNSG3dRenderObj mUnk_04;
@@ -73,7 +73,7 @@ public:
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
-    BOOL func_02019530(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
+    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
     void func_02019440(s32 a, s32 b, s32 c, u16 d);
     void func_ov034_02142104(u32 b, u32 c);
     void func_ov071_02178678(u32 b, s32 c);
@@ -91,9 +91,9 @@ public:
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
-    BOOL func_020192a8(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
-    void func_02019288(Unk02018fb8B *a);
-    void func_0201925c(Unk02018fb8B *a);
+    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
+    void AddAnmObjEntry(Unk02018fb8B *a);
+    void RemoveAnmObjEntry(Unk02018fb8B *a);
     void func_02019138();
     void func_02018fb8(s32 a, s32 b, s32 c, s32 d, u16 e);
 
@@ -109,5 +109,5 @@ public:
 };
 
 void func_02019b78(void);
-NNSG3dResMdl *func_02019b7c(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c);
-BOOL func_02019740(NNSG3dResDict *a, s32 b, MtxFx43 *c);
+NNSG3dResMdl *FindModelAndTex(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c);
+BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c);

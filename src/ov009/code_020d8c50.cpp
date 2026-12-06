@@ -38,13 +38,13 @@ s32 UnkStruct_020d8c50::TryCreateModelsOrLocateTex() {
     if (mUnk_08 == 0) {
         void *v1 = func_02009cb4(0x5c7);
         void *v2 = func_02009cb4(0x5c6);
-        if (!mUnk_120.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
+        if (!mUnk_120.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
             return FALSE;
         }
     } else {
         void *v1 = func_02009cb4(0x5c8);
         void *v2 = func_02009cb4(0x5c6);
-        if (!mUnk_120.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
+        if (!mUnk_120.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
             return FALSE;
         }
     }

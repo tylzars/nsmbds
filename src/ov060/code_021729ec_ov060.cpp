@@ -76,7 +76,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
                     if (v11 < 2) {
                         v1.mUnk_00[v11] = 1;
                         if (mUnk_1e58.mUnk_00[v11] == 0) {
-                            func_02022b64(0xa8, &v24->mUnk_5c);
+                            CreateEmitterAt(0xa8, &v24->mUnk_5c);
                         }
                         s32 v12 = v2;
                         s32 v14;

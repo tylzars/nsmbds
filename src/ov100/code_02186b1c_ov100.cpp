@@ -25,7 +25,7 @@ BOOL LoadRectLiftNsbmd(void) {
 }
 
 s32 RectLift::TryCreateModelsOrLocateTex() {
-    return mRectLiftNsbmd.func_02019948(func_02009cb4(0x5c1), 0, 0) != 0;
+    return mRectLiftNsbmd.InitModelRenderObject(func_02009cb4(0x5c1), 0, 0) != 0;
 }
 
 s32 RectLift::TryInitOnCreate() {

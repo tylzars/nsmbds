@@ -49,11 +49,11 @@ BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
 s32 UnkStruct_0217b728::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5b2);
     void *v2 = func_02009cb4(0x5b1);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     NNSG3dResFileHeader *v3 = func_02009cb4(0x4e1);
-    return mUnk_49c.func_02019948(v3, 0, 0) != 0;
+    return mUnk_49c.InitModelRenderObject(v3, 0, 0) != 0;
 }
 
 BOOL UnkStruct_0217b728::SetCurrentFunc(Unk0217b728Fn newFunc, s32 b) {
@@ -80,7 +80,7 @@ Unk0204c9a4W data_ov081_0217b714 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakku
 
 void UnkStruct_0217b728::func_ov081_0217a494() {
     MtxFx43 v1;
-    mUnk_3f4.func_0201972c(6, &v1);
+    mUnk_3f4.TryGetNodeMatrix(6, &v1);
     Vec3 v2 = data_ov081_0217b644;
     MTX_MultVec43(&v2, &v1, &mUnk_5e4);
 }

@@ -73,9 +73,9 @@ void UnkStruct_0216d030::func_ov054_02154c4c() {
         func_ov000_020995a4((u8) (mUnk_516 - 1), mUnk_51d, 1, 0, v2);
     }
     UnkStruct_02039208 v1 = mUnk_5c;
-    func_02022b64(0xf8, &v1);
-    func_02022b64(0xf9, &v1);
-    func_02022b64(0xfa, &v1);
+    CreateEmitterAt(0xf8, &v1);
+    CreateEmitterAt(0xf9, &v1);
+    CreateEmitterAt(0xfa, &v1);
     if (mUnk_508 != 0) {
         mUnk_120.func_ov000_020a4658();
         this->func_0204d08c();
@@ -198,11 +198,11 @@ BOOL UnkStruct_0216d030::func_ov054_02154918() {
 
 s32 UnkStruct_0216d030::TryCreateModelsOrLocateTex() {
     if (mUnk_508 == 0) {
-        if (mUnk_3f4.func_02019948(func_02009cb4(0x4e9), 0, 0) == 0) {
+        if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x4e9), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mUnk_3f4.func_02019948(func_02009cb4(0x4c2), 0, 0) == 0) {
+        if (mUnk_3f4.InitModelRenderObject(func_02009cb4(0x4c2), 0, 0) == 0) {
             return FALSE;
         }
     }

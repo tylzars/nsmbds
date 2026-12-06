@@ -120,7 +120,7 @@ void func_ov090_0217ddf4(u32 a) {
 }
 
 BOOL UnkStruct_0217db60::func_ov090_0217ddc0(u32 a) {
-    return mUnk_00.func_02018bc8(func_02009cb4(data_ov090_02184bb4[a])) != 0;
+    return mUnk_00.LocateTex(func_02009cb4(data_ov090_02184bb4[a])) != 0;
 }
 
 void UnkStruct_0217db60::func_ov090_0217dda4(s32 a) {

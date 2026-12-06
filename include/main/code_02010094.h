@@ -66,7 +66,7 @@ void func_020014f0(void);
 void func_020014ec(void);
 BOOL func_02001198(Unk02010aa8 *a);
 BOOL func_02001270(void);
-BOOL func_020106d4(Unk020106d4 *a);
+BOOL IsTimeLimitExceeded(Unk020106d4 *a);
 void func_0201081c(Unk02010740 *a, s32 b);
 void func_02010930(Unk02010740 *a);
 void func_02010964(void);

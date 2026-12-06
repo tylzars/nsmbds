@@ -83,7 +83,7 @@ BOOL LoadWanwanFiles(void) {
 s32 Wanwan::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x60e);
     void *v2 = func_02009cb4(0x60d);
-    if (mWanwanNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_3f4.func_ov057_02173a34();

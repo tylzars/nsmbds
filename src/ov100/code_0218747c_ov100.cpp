@@ -27,7 +27,7 @@ BOOL func_ov100_02187a88(void) {
 }
 
 s32 UnkStruct_02189664::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.func_02019948(func_02009cb4(gFileIdsOv100[mUnk_56f & 1]), 0, 0) != 0;
+    return mUnk_3f4.InitModelRenderObject(func_02009cb4(gFileIdsOv100[mUnk_56f & 1]), 0, 0) != 0;
 }
 
 BOOL UnkStruct_02189664::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {

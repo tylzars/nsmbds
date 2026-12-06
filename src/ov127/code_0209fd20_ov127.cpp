@@ -1064,11 +1064,11 @@ void Floater::AddScoreAndPark() {
     u16 d;
     {
         UnkStruct_02039208 firstCreatePos(mPos.x, mPos.y, mPos.z);
-        firstCreated = func_02022b64(9, &firstCreatePos);
+        firstCreated = CreateEmitterAt(9, &firstCreatePos);
     }
     {
         UnkStruct_02039208 secondCreatePos(mPos.x, mPos.y, mPos.z);
-        secondCreated = func_02022b64(10, &secondCreatePos);
+        secondCreated = CreateEmitterAt(10, &secondCreatePos);
     }
     c = (mScale << 28) >> 16;
     if (firstCreated) {

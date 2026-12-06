@@ -84,7 +84,7 @@ BOOL LoadPakkunFiles(void) {
 s32 Pakkun::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5b2);
     void *v2 = func_02009cb4(0x5b1);
-    return mPakkunNsbmdAndNsbca.func_02019530(v1, v2, 0, 0, 0) != 0;
+    return mPakkunNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL Pakkun::SetCurrentFunc(Unk0217b8a4Fn newFunc, s32 b) {
@@ -269,14 +269,14 @@ BOOL Pakkun::AdvanceNormalState() {
 
 void Pakkun::func_ov081_0217ad84() {
     MtxFx43 v1;
-    mPakkunNsbmdAndNsbca.func_0201972c(6, &v1);
+    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
     Vec3 v2 = data_ov081_0217b674;
     MTX_MultVec43(&v2, &v1, &mUnk_570);
 }
 
 void Pakkun::func_ov081_0217ad34() {
     MtxFx43 v1;
-    mPakkunNsbmdAndNsbca.func_0201972c(6, &v1);
+    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &v1);
     Vec3 v2 = data_ov081_0217b680;
     MTX_MultVec43(&v2, &v1, &mUnk_580);
 }

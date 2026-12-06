@@ -117,10 +117,10 @@ void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0
             v7.x = v9;
             v7.y = v8;
             v7.z = 0x200000;
-            func_02022b64(0xb6, &v7);
-            func_02022b64(0xb7, &v7);
-            func_02022b64(0xb8, &v7);
-            func_02022b64(0xb9, &v7);
+            CreateEmitterAt(0xb6, &v7);
+            CreateEmitterAt(0xb7, &v7);
+            CreateEmitterAt(0xb8, &v7);
+            CreateEmitterAt(0xb9, &v7);
         }
         if (mUnk_4ec == 0) {
             if (b->mUnk_5c.x >= mUnk_5c.x) {
@@ -588,7 +588,7 @@ BOOL Donketu::func_ov036_02142204() {
 s32 Donketu::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4f1);
     void *v2 = func_02009cb4(0x4f0);
-    return mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0;
+    return mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 s32 Donketu::TryInitOnCreate() {

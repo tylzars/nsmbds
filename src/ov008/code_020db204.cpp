@@ -70,7 +70,7 @@ void UnkStruct_020dc13c::func_ov008_020dbdf8(MtxFx43 *a, UnkStruct_02039208 *b, 
     mUnk_004.DrawWithScale(b);
     if (mUnk_194 == 0) {
         MtxFx43 v3;
-        if (mUnk_004.func_0201972c(3, &v3) == 0) {
+        if (mUnk_004.TryGetNodeMatrix(3, &v3) == 0) {
             return;
         }
         data_0208b6e8 = v3;
@@ -171,12 +171,12 @@ s32 UnkStruct_020db204::TryCreateModelsOrLocateTex() {
     mUnk_2b1 = (v1.mUnk_00 >> 28) & 1;
     void *v3 = func_02009cb4(data_ov008_020e98d8[mUnk_2b1].mUnk_00);
     void *v4 = func_02009cb4(data_ov008_020e98d8[mUnk_2b1].mUnk_04);
-    if (mUnk_120.func_02019530((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) == 0) {
+    if (mUnk_120.TryInitModelAndAnm((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) == 0) {
         return 0;
     }
     void *v5 = func_02009cb4(0x629);
     void *v6 = func_02009cb4(func_ov008_020ce214(v2, 1));
-    if (mUnk_1c8.func_02019530((NNSG3dResFileHeader *) v5, v6, 0, 0, 0) != 0) {
+    if (mUnk_1c8.TryInitModelAndAnm((NNSG3dResFileHeader *) v5, v6, 0, 0, 0) != 0) {
         return 1;
     }
     return 0;
@@ -195,7 +195,7 @@ s32 UnkStruct_020db204::DrawObject() {
             UnkStruct_02039208 v1(0x1000, 0x1000, 0x1000);
             func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
             mUnk_1c8.DrawWithMatrixAndScale(&data_0208b6e8, &v1);
-            mUnk_1c8.func_0201972c(0, &data_0208b6e8);
+            mUnk_1c8.TryGetNodeMatrix(0, &data_0208b6e8);
             mUnk_274.x = data_0208b6e8.mRows[3].x;
             mUnk_274.y = data_0208b6e8.mRows[3].y;
             mUnk_274.z = data_0208b6e8.mRows[3].z;
@@ -282,12 +282,12 @@ void UnkStruct_020db204::func_ov008_020db498() {
                 v3 = -v3;
             }
             if (v3 < 16) {
-                func_02022b64(13, &mUnk_274);
+                CreateEmitterAt(13, &mUnk_274);
                 mUnk_2b0 = 0;
             }
         } else {
             if (v3 > 16) {
-                func_02022b64(13, &mUnk_274);
+                CreateEmitterAt(13, &mUnk_274);
                 mUnk_2b0 = 1;
             } else {
                 mUnk_2a4 = func_02022890(mUnk_2a4, 21, mUnk_274, 0, 0, 0, 0);

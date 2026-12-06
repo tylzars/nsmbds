@@ -557,7 +557,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
 s32 Bakubaku::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *a = func_02009cb4(0x4ae);
     void *b = func_02009cb4(0x4ad);
-    if (mUnk_3f4.func_02019530(a, b, 0, 0, 0)) {
+    if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0)) {
         return 1;
     }
     return 0;
@@ -644,7 +644,7 @@ void Bakubaku::func_v67() {
 
 void Bakubaku::RefreshNodePositionsAfterDraw() {
     UnkStruct_02039208 a;
-    mUnk_3f4.func_020196dc(0, &mUnk_58c);
+    mUnk_3f4.TryGetNodePosition(0, &mUnk_58c);
 }
 
 s32 Bakubaku::Release() {

@@ -98,12 +98,12 @@ s32 UnkStruct_020ee2dc::Release() {
 BOOL UnkStruct_020e1120::func_ov008_020e1a8c() {
     void *v1 = func_02009cb4(0x434);
     void *v2 = func_02009cb4(0x433);
-    if (func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
     void *v3 = func_02009cb4(0x49f);
     void *v4 = func_02009cb4(0x433);
-    if (mUnk_a8.func_02019530((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) == 0) {
+    if (mUnk_a8.TryInitModelAndAnm((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) == 0) {
         return 0;
     }
     return mUnk_150.func_02018cf4(&mUnk_04, func_02009cb4(0x435), 0, mUnk_5c) != 0;
@@ -338,7 +338,7 @@ void UnkStruct_020e1120::func_ov008_020e1120() {}
 BOOL EndKp::func_ov008_020e10cc() {
     void *v1 = func_02009cb4(0x431);
     void *v2 = func_02009cb4(0x430);
-    return func_020192a8((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return UnkStruct_02018fb8::TryInitModelAndAnmEntries((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL EndKp::func_ov008_020e1070() {
@@ -496,7 +496,7 @@ void EndKp::func_ov008_020e0a7c() {
 BOOL UnkStruct_020e0590::func_ov008_020e0a24() {
     void *v1 = func_02009cb4(0x57e);
     void *v2 = func_02009cb4(0x432);
-    return func_020192a8((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return UnkStruct_02018fb8::TryInitModelAndAnmEntries((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL UnkStruct_020e0590::func_ov008_020e09c8() {

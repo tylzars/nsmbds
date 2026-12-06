@@ -44,7 +44,7 @@ inline RotatingPlatform::~RotatingPlatform() {}
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 BOOL ThreePartQuad::TryLocateTexById(u32 fileId) {
-    return mTexParts.func_02018bc8(func_02009cb4(fileId)) != 0;
+    return mTexParts.LocateTex(func_02009cb4(fileId)) != 0;
 }
 
 void ThreePartQuad::SetupTexParams() {

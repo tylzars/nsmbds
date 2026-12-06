@@ -510,8 +510,8 @@ UnkStruct_02039208 UnkStruct_0212c2e4::GetPositionWithHeightOffset() {
 void UnkStruct_0212c2e4::StartEmitterTimer() {}
 
 void UnkStruct_0212c2e4::CreateEmitterPair() {
-    func_02022b64(0xaa, &mUnk_5c);
-    func_02022b64(0xab, &mUnk_5c);
+    CreateEmitterAt(0xaa, &mUnk_5c);
+    CreateEmitterAt(0xab, &mUnk_5c);
 }
 
 BOOL UnkStruct_0212c2e4::func_ov011_0212beb8(s32 b, s16 c, u8 d, u8 e, s8 f) {

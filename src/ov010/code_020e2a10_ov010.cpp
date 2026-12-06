@@ -359,8 +359,8 @@ void Projectile::SetupSlotKind() {
 }
 
 void Projectile::CreateEmittersAndRemove() {
-    func_02022b64(0xac, &mPos);
-    func_02022b64(0xad, &mPos);
+    CreateEmitterAt(0xac, &mPos);
+    CreateEmitterAt(0xad, &mPos);
     RemoveFromPool();
 }
 

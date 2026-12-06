@@ -90,9 +90,9 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
                         v1.z = mUnk_5c.z;
                         if (mUnk_40c != 2) {
                             func_ov000_020a6e70(v1.x, v1.y, 0, -1);
-                            func_02022b64(0x76, &v1);
-                            func_02022b64(0x77, &v1);
-                            func_02022b64(0x78, &v1);
+                            CreateEmitterAt(0x76, &v1);
+                            CreateEmitterAt(0x77, &v1);
+                            CreateEmitterAt(0x78, &v1);
                         }
                         func_02012398(0x70, &v1);
                     }

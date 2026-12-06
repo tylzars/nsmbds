@@ -145,11 +145,11 @@ BOOL LoadObjE3RingFiles(void) {
 }
 
 s32 ObjE3Ring::TryCreateModelsOrLocateTex() {
-    if (mObjE3RingNsbmd.func_02019948(func_02009cb4(0x5a5), 0, 0) == 0) {
+    if (mObjE3RingNsbmd.InitModelRenderObject(func_02009cb4(0x5a5), 0, 0) == 0) {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mUnk_484.mUnk_00)
-            ->func_02018e74(&mObjE3RingNsbmd.mUnk_04, func_02009cb4(0x5a6), 0, mObjE3RingNsbmd.mUnk_5c) == 0) {
+            ->InitAnmObj(&mObjE3RingNsbmd.mUnk_04, func_02009cb4(0x5a6), 0, mObjE3RingNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
     ((UnkStruct_02018c3c *) &mUnk_484.mUnk_00)->func_02018e28(0, 0);

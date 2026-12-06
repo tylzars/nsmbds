@@ -58,7 +58,7 @@ s32 Swing::TryInitOnCreate() {
 }
 
 s32 Swing::TryCreateModelsOrLocateTex() {
-    return mSwingNsbmd.func_02019948(func_02009cb4(0x5d9), 0, 0) != 0;
+    return mSwingNsbmd.InitModelRenderObject(func_02009cb4(0x5d9), 0, 0) != 0;
 }
 
 s32 Swing::Release() {

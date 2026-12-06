@@ -27,8 +27,8 @@ BOOL func_ov119_0218df34(void) {
 s32 UnkStruct_0218e194::TryCreateModelsOrLocateTex() {
     s32 i;
     void *v1 = func_02009cb4(0x5e3);
-    if (mTHeadNsbmdAndTHanachanHeadNsbca.func_02019530((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0, 0) ==
-        0) {
+    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0,
+                                                            0) == 0) {
         return FALSE;
     }
     mTHeadNsbmdAndTHanachanHeadNsbca.func_02019440(0, 0, 0x800, 0);
@@ -39,7 +39,7 @@ s32 UnkStruct_0218e194::TryCreateModelsOrLocateTex() {
     mTHanachanNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
     mWaitTimer = 0;
     for (i = 0; i < 4; i++) {
-        if (mUnk_4e8[i].func_02019948(func_02009cb4(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {
+        if (mUnk_4e8[i].InitModelRenderObject(func_02009cb4(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {
             return FALSE;
         }
     }

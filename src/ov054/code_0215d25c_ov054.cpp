@@ -416,20 +416,20 @@ void func_ov054_0215d77c(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
     func_020446f4(&data_0208b6e8, v1->mUnk_590);
-    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void UnkStruct_0215d25c::func_ov054_0215d754(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.func_02019838(a, 0, 6, 2);
+    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 UnkStruct_0215d25c::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x514);
     void *v2 = func_02009cb4(0x513);
-    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_4bc.func_02019948(func_02009cb4(0x527), 0, 0) != 0;
+    return mUnk_4bc.InitModelRenderObject(func_02009cb4(0x527), 0, 0) != 0;
 }
 
 s32 UnkStruct_0215d25c::TryInitOnCreate() {
@@ -506,7 +506,7 @@ void UnkStruct_0215d25c::func_v67() {
 }
 
 void UnkStruct_0215d25c::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.func_020196dc(2, &mUnk_550);
+    mUnk_3f4.TryGetNodePosition(2, &mUnk_550);
     mUnk_560.x = mUnk_550.x;
     mUnk_560.y = mUnk_550.y;
     mUnk_560.z = mUnk_550.z;

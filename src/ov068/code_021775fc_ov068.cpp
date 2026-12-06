@@ -80,7 +80,7 @@ s32 TogeMetBody::TryInitOnCreate() {
 }
 
 s32 TogeMetBody::TryCreateModelsOrLocateTex() {
-    if (mTogeMetBodyNsbmdAndMetNsbca.func_02019530(func_02009cb4(0x5e7), func_02009cb4(0x58f), 0, 0, 0) == 0) {
+    if (mTogeMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(func_02009cb4(0x5e7), func_02009cb4(0x58f), 0, 0, 0) == 0) {
         return FALSE;
     }
     mTogeMetBodyNsbmdAndMetNsbca.func_02019440(0, 0, 0x1000, 0);

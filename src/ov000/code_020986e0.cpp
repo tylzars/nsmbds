@@ -843,8 +843,8 @@ void UnkStruct_020986e0::StartSlideFromStriker(UnkStruct_020986e0 *a) {
         v.x = f;
         v.y = e;
         v.z = 0x200000;
-        func_02022b64(0xd2, &v);
-        func_02022b64(0xd3, &v);
+        CreateEmitterAt(0xd2, &v);
+        CreateEmitterAt(0xd3, &v);
     }
     mUnk_2bd = func_ov000_020a047c(a);
     s32 d = a->mUnk_cc.x;
@@ -1731,7 +1731,7 @@ void UnkStruct_020986e0::ReactToPowerThreeContact() {
         v.x = f;
         v.y = e;
         v.z = 0x200000;
-        func_02022b64(0x86, &v);
+        CreateEmitterAt(0x86, &v);
     }
     StartDefeatedFlightWithSound(d, 0x3000, -0x300);
 }
@@ -1762,7 +1762,7 @@ void UnkStruct_020986e0::func_v47() {
         v.x = f;
         v.y = e;
         v.z = 0x200000;
-        func_02022b64(0x86, &v);
+        CreateEmitterAt(0x86, &v);
     }
     StartDefeatedFlightWithSound(data_ov000_020c1f68[mUnk_2bd], 0x4000, 0);
 }
@@ -1837,9 +1837,9 @@ void UnkStruct_020986e0::ReactToGroundPoundDive() {
         v.x = i + j >> 1;
         v.y = a;
         v.z = 0x200000;
-        func_02022b64(0xba, &v);
-        func_02022b64(0xbb, &v);
-        func_02022b64(0xbc, &v);
+        CreateEmitterAt(0xba, &v);
+        CreateEmitterAt(0xbb, &v);
+        CreateEmitterAt(0xbc, &v);
     }
     func_02012398(0x70, &w);
     func_ov000_02099884(1);
@@ -3046,9 +3046,9 @@ void UnkStruct_020986e0::StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b) {
         v.x = x;
         v.y = y;
         v.z = 0x200000;
-        func_02022b64(0xf5, &v);
-        func_02022b64(0xf6, &v);
-        func_02022b64(0xf7, &v);
+        CreateEmitterAt(0xf5, &v);
+        CreateEmitterAt(0xf6, &v);
+        CreateEmitterAt(0xf7, &v);
     }
     a->TryJumpWithSpeed(c, 0, 0, 1, a->mUnk_7b8);
     data_ov000_020ca290 = 4;

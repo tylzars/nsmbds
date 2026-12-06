@@ -22,7 +22,7 @@
 extern "C" u8 data_0203d07c = 1;
 
 #pragma thumb on
-void func_02023e6c(void) {
+void InitDisplayAndG3x(void) {
     func_020446b0();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_VBlankIntr(1);
@@ -70,7 +70,7 @@ void func_02023c78(void) {
         }
     }
     func_020248dc();
-    func_02024904();
+    UploadOam();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | (data_0208b594 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | (data_0208b590 << 8);
     if ((reg_GX_DISPCNT & 8) == 0) {
@@ -95,7 +95,7 @@ void func_02023c54(void) {
     data_0208b584 = 0;
 }
 
-void func_02023c28(void) {
+void FlushAndSwapBuffersIfEnabled(void) {
     if (data_0203d07c != 0) {
         NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = 3;
@@ -104,14 +104,14 @@ void func_02023c28(void) {
 }
 
 void func_02023bfc(void) {
-    func_02023c28();
+    FlushAndSwapBuffersIfEnabled();
     reg_GX_POWCNT |= 8;
     reg_GX_POWCNT |= 4;
     data_0203d07c = 1;
 }
 
 void func_02023bd0(void) {
-    func_02023c28();
+    FlushAndSwapBuffersIfEnabled();
     reg_GX_POWCNT &= ~8;
     reg_GX_POWCNT &= ~4;
     data_0203d07c = 0;

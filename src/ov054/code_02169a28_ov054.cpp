@@ -468,12 +468,12 @@ BOOL UnkStruct_02169a28::func_ov054_0216ad58() {
             UnkStruct_02039208 v3 = mUnk_5c;
             if (mUnk_580 == 1) {
                 v3.y += 0x8000;
-                func_02022b64(0xfe, &v3);
-                func_02022b64(0x100, &v3);
+                CreateEmitterAt(0xfe, &v3);
+                CreateEmitterAt(0x100, &v3);
             } else {
                 v3.y += 0x8000;
-                func_02022b64(0xfd, &v3);
-                func_02022b64(0xff, &v3);
+                CreateEmitterAt(0xfd, &v3);
+                CreateEmitterAt(0xff, &v3);
             }
             if (mUnk_598 != 0) {
                 data_ov000_020cac8c = mUnk_598;
@@ -648,9 +648,9 @@ void UnkStruct_02169a28::func_ov054_0216a890(s32 a) {
     func_ov054_0216a44c();
     mUnk_4e8.func_ov000_020ab3b4();
     UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y + 0x8000 + a, 0x200000);
-    func_02022b64(0x76, &v1);
-    func_02022b64(0x77, &v1);
-    func_02022b64(0x78, &v1);
+    CreateEmitterAt(0x76, &v1);
+    CreateEmitterAt(0x77, &v1);
+    CreateEmitterAt(0x78, &v1);
     func_02012398(7, &mUnk_5c);
 }
 
