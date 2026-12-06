@@ -11,10 +11,6 @@ extern "C" const Unk020c2544 data_ov000_020c2544[6] = {
     {-0x600, -0x300, -0x1000, 0x7fff, 0x7fff, 0x18c6, 0x212a},
 };
 
-void func_ov000_020a3c9c(void) {
-    func_0207ff4c(data_ov000_020caa84, 4, 16, (void (*)(void *)) func_02003080);
-}
-
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b) {
     b->func_02045908();
     data_ov000_020caa84[a].x = b->x;

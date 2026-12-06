@@ -55,7 +55,7 @@ int main(void) {
 UnkStruct_02003070::~UnkStruct_02003070() {}
 
 UnkStruct_02003090::UnkStruct_02003090() {
-    func_0201413c((UnkStruct_020076ac *) this);
+    ((UnkStruct_020076ac *) this)->UnkStruct_020076ac::~UnkStruct_020076ac();
 }
 
 UnkStruct_020030a4::~UnkStruct_020030a4() {}

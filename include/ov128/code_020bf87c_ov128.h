@@ -18,5 +18,3 @@ void func_ov128_020bfb64(void);
 void func_ov128_020bfc54(s32 a);
 void func_ov128_020bfce0(void);
 void func_ov128_020bfdc8(void);
-void func_ov128_020bfeac(void);
-void func_ov128_020bfed0(void *a);

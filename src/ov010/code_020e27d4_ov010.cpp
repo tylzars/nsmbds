@@ -8,8 +8,6 @@
 #include "ov010/code_020e39dc.h"
 #include "ov010/code_020e24a8.h"
 
-void func_ov000_020ab110(UnkStruct_020a6c28 *a);
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 u8 data_ov010_02129444;

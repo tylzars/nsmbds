@@ -10,8 +10,6 @@ void func_ov010_020e3e3c(void);
 void func_ov010_020e3e54(void);
 BOOL func_ov010_020e3e6c(void);
 BOOL func_ov010_020e3e84(void);
-void func_ov010_020e4114(void);
-void func_ov010_020e4138(void);
 void func_ov010_020e4510(void);
 void func_ov010_020e4538(void);
 void func_ov010_020e64f0(s32 a);

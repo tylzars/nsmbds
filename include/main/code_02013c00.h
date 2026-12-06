@@ -125,8 +125,6 @@ UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 
 UnkStruct_021284e8 *func_02020608(u32 a);
-void func_02019a10(void *a);
-void func_02019a30(void *a);
 struct Unk020148b4C;
 struct Unk020148b4B;
 class UnkStruct_020148b4;
@@ -140,6 +138,5 @@ u32 func_02017190(u32 a);
 Unk02015258 *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e);
 s32 func_0201424c(void);
 UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a);
-UnkStruct_020076ac *func_0201413c(UnkStruct_020076ac *a);
 void func_02014824(s32 a, s32 b);
 void func_0201486c(s32 a, s32 b, UnkStruct_020391e8 *c);

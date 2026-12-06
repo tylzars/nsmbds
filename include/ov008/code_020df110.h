@@ -31,7 +31,7 @@ public:
         ((UnkStruct_020076ac *) this)->func_02008558();
     }
     ~Unk020ee2dcA() {
-        func_0201413c((UnkStruct_020076ac *) this);
+        ((UnkStruct_020076ac *) this)->UnkStruct_020076ac::~UnkStruct_020076ac();
     }
 
     /* 000 */ u8 pad_000[0x5c8];
@@ -114,7 +114,6 @@ extern Unk0200bed4A data_ov008_020e9c68;
 extern u8 data_ov008_020eaa10[0x3800];
 extern u16 data_ov008_020ee8a0;
 extern s32 data_ov008_020ee8b8;
-extern s32 data_ov008_020ee8e4[];
 extern u8 data_ov008_020ee9a4[];
 extern u16 data_ov008_020eeb64[];
 extern s32 data_ov008_020eec64[];

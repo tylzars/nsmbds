@@ -62,7 +62,6 @@ extern s32 data_ov000_020cada4[];
 extern s32 data_ov000_020cae1c[];
 
 extern "C" {
-void *func_0200a308(void *a);
 void DC_StoreRange(const void *address, u32 size);
 }
 

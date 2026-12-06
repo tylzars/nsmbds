@@ -53,7 +53,6 @@ public:
 
 extern const u32 data_02026ae4[];
 
-void func_02018f58(void *a);
 void func_020090f8(u32 a);
 BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);

@@ -11,5 +11,3 @@
 #include "autoload_2/code_02045760.h"
 
 UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b);
-void func_ov128_020c48e4(void);
-void func_ov128_020c4908(void *a);

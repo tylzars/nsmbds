@@ -82,10 +82,6 @@ UnkStruct_020c2740::UnkStruct_020c2740() {
 
 UnkStruct_020c2740::~UnkStruct_020c2740() {}
 
-void func_ov128_020c48e4(void) {
-    func_0207ff4c(data_ov128_02104dfc, 4, 836, (void (*)(void *)) func_ov128_020c4908);
-}
-
 UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b) {
     Unk02044280 c = a->func_02044280(b);
     if (func_ov128_020c44c8_inline(&c) < 8) {

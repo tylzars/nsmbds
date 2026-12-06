@@ -27,10 +27,6 @@ UnkStruct_020bfee8::UnkStruct_020bfee8() {}
 
 UnkStruct_020bfee8::~UnkStruct_020bfee8() {}
 
-void func_ov128_020bfeac(void) {
-    func_0207ff4c(data_ov128_02104894, 20, 48, (void (*)(void *)) func_ov128_020bfed0);
-}
-
 void func_ov128_020bfdc8(void) {
     for (s32 a = 0; a < 20; a++) {
         data_ov128_02104894[a].func_ov128_020beae0();

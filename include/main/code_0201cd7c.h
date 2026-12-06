@@ -91,7 +91,6 @@ public:
 #include "code_0204baf0.h"
 
 void func_0201d708(s32 a);
-void func_0201d9e4(void *a);
 
 extern u8 data_ov000_020ca850;
 extern u32 data_02085aa4;

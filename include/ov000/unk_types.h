@@ -1,6 +1,5 @@
 #pragma once
 
-#include "main/code_020030d8.h"
 #include "code_0204baf0.h"
 
 #include "types.h"
@@ -103,7 +102,6 @@ public:
 
 class UnkStruct_020bdc78 {
 public:
-    UnkStruct_020bdc78();
     virtual ~UnkStruct_020bdc78();
     void func_ov000_020bd6b4();
     void func_ov000_020bd870(s32 b);
@@ -117,8 +115,13 @@ public:
     UnkStruct_020c0e18();
     virtual ~UnkStruct_020c0e18();
 
-    /* 04 */ u8 pad_04[0xb0];
-    /* b4 */ s32 mUnk_b4;
+    /* 04 */ u8 pad_04[0x74];
+    /* 78 */ UnkStruct_020391e8 mUnk_78[2];
+    /* 90 */ UnkStruct_020391e8 mUnk_90[2];
+    /* a8 */ u8 pad_a8[0xc];
+    /* b4 */ UnkStruct_020391e8 mUnk_b4;
+    /* c0 */ u8 pad_c0[4];
+    /* c4 */ UnkStruct_020391e8 mUnk_c4[3];
 };
 
 extern u16 data_ov000_020c7818[];

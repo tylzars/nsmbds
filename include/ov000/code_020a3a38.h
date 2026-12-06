@@ -32,4 +32,3 @@ void func_ov000_020a3a38(void);
 void func_ov000_020a3ad8(void);
 void func_ov000_020a3b24(u32 a);
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);
-void func_ov000_020a3c9c(void);

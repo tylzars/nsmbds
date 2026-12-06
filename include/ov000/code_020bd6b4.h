@@ -15,18 +15,13 @@
 typedef void (UnkStruct_020bdc78::*Unk020bd6b4Fn)(s32);
 typedef void (Unk020c090cA::*Unk020be378Fn)();
 
-class UnkStruct_020bdca4 {
-public:
-    UnkStruct_020bdca4();
-    virtual ~UnkStruct_020bdca4();
-};
-
 class UnkStruct_020bdcc8 {
 public:
     UnkStruct_020bdcc8();
     virtual ~UnkStruct_020bdcc8();
 
-    /* 0x04 */ u8 pad_04[0xf8];
+    /* 0x04 */ UnkStruct_020c0e18 mUnk_04;
+    /* 0xec */ u8 pad_ec[0x10];
 };
 
 struct Unk020bde4cA {
@@ -83,5 +78,3 @@ extern UnkStruct_020030d8 data_ov000_020cc14c[2];
 
 void func_ov000_020be084(void *a);
 s32 func_ov000_020be490(void);
-void *func_ov000_020c0e88(void *a);
-void *func_ov000_020c0ef0(void *a);

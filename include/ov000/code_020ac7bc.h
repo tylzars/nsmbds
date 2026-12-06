@@ -17,7 +17,6 @@ class UnkStruct_020b2408;
 
 class UnkStruct_020391e8;
 
-void func_ov010_020f4714(void *a);
 class UnkStruct_020b2408;
 s32 func_ov000_020ad01c(UnkStruct_020b2408 *a, s32 b);
 void func_ov000_020acce4(s32 a);
