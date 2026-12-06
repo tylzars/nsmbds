@@ -2,8 +2,8 @@
 
 extern s32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
-extern u8 data_00000000[];
-extern u8 data_00000600[];
+extern void SDK_SYS_STACKSIZE(void);
+extern void SDK_IRQ_STACKSIZE(void);
 extern u32 OS_GetConsoleType(void);
 
 void *OS_GetInitArenaHi(s32 id) {
@@ -22,8 +22,8 @@ void *OS_GetInitArenaHi(s32 id) {
 
         case 4: {
             u32 lo = (u32) data_027e0000;
-            u32 hi = lo + 0x3f80 - (u32) data_00000600;
-            s32 k = (s32) data_00000000;
+            u32 hi = lo + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
+            s32 k = (s32) SDK_SYS_STACKSIZE;
             if (k == 0) {
                 if (lo < 0x027e0840) {
                     lo = 0x027e0840;

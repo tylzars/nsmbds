@@ -53,8 +53,8 @@ void OSi_RemoveThreadFromList(OSThread *thread) {
     }
 }
 
-extern u8 data_00000000[];
-extern u8 data_00000600[];
+extern void SDK_SYS_STACKSIZE(void);
+extern void SDK_IRQ_STACKSIZE(void);
 
 void OS_InitThread(void) {
     u8 *t;
@@ -71,9 +71,9 @@ void OS_InitThread(void) {
     data_02094384.mProfiler = 0;
     data_020942b4.mUnk_08 = &data_02094384;
     data_020942b4.mUnk_04 = &data_02094384;
-    e = (s32) data_00000000 <= 0 ? (u8 *) 0x027e0840 - (s32) data_00000000
-                                 : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - (s32) data_00000000;
-    t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
+    e = (s32) SDK_SYS_STACKSIZE <= 0 ? (u8 *) 0x027e0840 - (s32) SDK_SYS_STACKSIZE
+                                 : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) - (s32) SDK_SYS_STACKSIZE;
+    t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
     data_02094384.mStackBottom = t;
     data_02094384.mStackTop = e;
     data_02094384.mStackWarningOffset = 0;

@@ -24,15 +24,15 @@ void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg) {
     d->mUnk_00 = 1;
 }
 
-extern u8 data_00000600[];
+extern void SDK_IRQ_STACKSIZE(void);
 
 void OS_SetIrqStackChecker(void) {
     *(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) = 0xfddb597d;
-    *(u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) = 0x7bf9dd5b;
+    *(u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) = 0x7bf9dd5b;
 }
 
 s32 func_02063ed8(void) {
-    u32 *p = (u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
+    u32 *p = (u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
 
     if (*p != 0x7bf9dd5b) {
         return 1;
