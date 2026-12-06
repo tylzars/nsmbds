@@ -22,7 +22,6 @@ alias _Z13func_0204ef04v func_0204ef04 0
 
 alias _ZN18UnkStruct_020137b8C2Ev _ZN18UnkStruct_020137b8C1Ev 0
 
-alias _Z13func_02014170P18UnkStruct_020076ac _ZN18UnkStruct_020076acC1Ev 0
 
 
 

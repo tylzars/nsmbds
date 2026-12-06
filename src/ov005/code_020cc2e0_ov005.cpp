@@ -102,7 +102,7 @@ s32 UnkStruct_020cccc8::func_v0() {
         func_ov005_020cc2e0();
     }
     func_02012398(0xee, 0);
-    data_02088f48.func_02007bd8();
+    data_02088f48.mUnk_00.func_02007bd8();
     data_02088f30 = 0;
     return 1;
 }
@@ -110,7 +110,7 @@ s32 UnkStruct_020cccc8::func_v0() {
 s32 UnkStruct_020cccc8::func_v3() {
     func_020087c0(mUnk_dc);
     func_02009b64();
-    data_02088f48.func_02007bfc();
+    data_02088f48.mUnk_00.func_02007bfc();
     data_02088f30 = 1;
     return 1;
 }
@@ -135,7 +135,7 @@ s32 UnkStruct_020cccc8::func_v9() {
 }
 
 s32 UnkStruct_020cccc8::func_v6() {
-    if (data_02088f48.func_02007cb0() == 0) {
+    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 1;
     }
     switch (mState) {

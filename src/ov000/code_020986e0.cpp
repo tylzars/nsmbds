@@ -2400,7 +2400,7 @@ void func_ov000_0209b040(s32 a) {
                 }
                 if (h != 0) {
                     if (func_020202a0() == 2) {
-                        if (!((u8) (data_02088f48.mUnk_5be[a ^ 1] & 0x49))) {
+                        if (!((u8) (data_02088f48.mUnk_00.mUnk_5be[a ^ 1] & 0x49))) {
                             if (func_ov000_0209bddc(v1, e, a ^ 1)) {
                                 h = 0;
                             }

@@ -30,7 +30,7 @@ void func_02007168(void);
 }
 
 extern s32 data_02088bd8;
-extern UnkStruct_020076ac data_02088f48;
+extern UnkStruct_02003090 data_02088f48;
 extern u32 data_ov000_020ca8c0;
 extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca2c0;

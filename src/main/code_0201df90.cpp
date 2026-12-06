@@ -379,13 +379,13 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
             func_0201e8c4(p);
             u8 *q = &data_0208b098[c];
             *q &= ~6;
-            data_02088f48.mUnk_5c0[c] = (d = func_02013b98(func_02020260(c)));
+            data_02088f48.mUnk_00.mUnk_5c0[c] = (d = func_02013b98(func_02020260(c)));
             if (f & 0x10) {
                 if ((u8) (*q & 1) == 0) {
-                    data_02088f48.mUnk_5c0[c] = 8;
+                    data_02088f48.mUnk_00.mUnk_5c0[c] = 8;
                     *q |= 3;
                 } else {
-                    data_02088f48.mUnk_5c0[c] = 9;
+                    data_02088f48.mUnk_00.mUnk_5c0[c] = 9;
                     *q |= 5;
                 }
             } else if (func_0201e400(data_0208b084)->mUnk_0f & 1) {

@@ -31,7 +31,7 @@ struct Unk0203967c {
 };
 extern Unk0203967c data_0203967c;
 extern UnkStruct_02016428 data_0208adcc;
-extern UnkStruct_020076ac data_02088f48;
+extern UnkStruct_02003090 data_02088f48;
 extern u8 data_02088f30;
 extern s32 data_02085a84;
 extern u8 data_0208ae54[];
@@ -76,11 +76,6 @@ public:
 };
 
 typedef UnkStruct_02039208 UnkStruct_02003080;
-
-class UnkStruct_02003090 {
-public:
-    UnkStruct_02003090();
-};
 
 struct UnkStruct_020a0edc;
 struct Unk0201b0e8B;
@@ -353,6 +348,9 @@ public:
 };
 
 void *operator new(unsigned long a);
+inline void *operator new(unsigned long a, void *p) {
+    return p;
+}
 void operator delete(void *a);
 
 int main(void);

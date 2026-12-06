@@ -1913,7 +1913,7 @@ s32 UnkStruct_020e67ec::func_v6() {
 }
 
 void UnkStruct_020e67ec::func_ov008_020cefd4() {
-    if (data_02088f48.func_02007cb0() == 0) {
+    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return;
     }
     if (data_ov008_020ee378 != 0) {

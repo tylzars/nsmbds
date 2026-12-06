@@ -56,7 +56,7 @@ typedef struct UnkStruct_020131fc {
     /* 0x02 */ u16 mUnk_02;
 } UnkStruct_020131fc;
 
-extern UnkStruct_020076ac data_02088f48;
+extern UnkStruct_02003090 data_02088f48;
 extern s32 data_020852a8;
 extern u16 data_0208faf0;
 extern u8 data_0208fae8;

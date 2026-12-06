@@ -61,7 +61,7 @@ data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
 @6427 kind:data(any) addr:0x021775d8 local
 @6507 kind:data(any) addr:0x021775e0 local
 @6500 kind:data(any) addr:0x021775e8 local
-@6314 kind:data(any) addr:0x021775f0 local
+@6322 kind:data(any) addr:0x021775f0 local
 @6402 kind:data(any) addr:0x021775f8 local
 @6395 kind:data(any) addr:0x02177600 local
 @6378 kind:data(any) addr:0x02177608 local

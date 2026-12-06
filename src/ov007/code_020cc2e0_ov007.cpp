@@ -67,7 +67,7 @@ s32 UnkStruct_020cc5d8::func_v9() {
 }
 
 s32 UnkStruct_020cc5d8::func_v6() {
-    if (data_02088f48.func_02007cb0() == 0) {
+    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 1;
     }
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {

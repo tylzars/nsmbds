@@ -80,7 +80,7 @@ void UnkStruct_02127840::func_ov010_020fc548() {}
 
 void UnkStruct_02127840::func_ov010_020fc2b4() {
     if (mUnk_12c == 0) {
-        if (data_02088f48.func_02007cb0() == 0) {
+        if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
             return;
         }
         mUnk_134 = mUnk_134 - 1;
@@ -147,7 +147,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
 }
 
 static inline BOOL func_ov010_020fba20_inline(void) {
-    return (data_02088f48.mUnk_5be[data_02085a7c] & 8) == 0;
+    return (data_02088f48.mUnk_00.mUnk_5be[data_02085a7c] & 8) == 0;
 }
 
 static inline BOOL func_ov010_020fc214_inline(void) {

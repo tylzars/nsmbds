@@ -965,7 +965,7 @@ s32 UnkStruct_020d2264::func_v6() {
     for (e = 0; e < 4; e++) {
         if ((mUnk_22a0[e] & 0x1e) != 0) {
             if ((mUnk_22a0[e] & 2) != 0) {
-                if (data_02088f48.func_02007cb0() != 0) {
+                if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
                     mUnk_e00[e].mUnk_90.func_0201feb8();
                     if ((mUnk_22a0[e] & 0x20) != 0) {
                         mUnk_22a0[e] = mUnk_22a0[e] & ~0x20;

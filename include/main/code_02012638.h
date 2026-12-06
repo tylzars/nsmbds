@@ -120,7 +120,7 @@ extern u8 data_02085974;
 extern u8 data_02088f30;
 extern u8 data_02088f34;
 extern u32 data_02088f38;
-extern UnkStruct_020076ac data_02088f48;
+extern UnkStruct_02003090 data_02088f48;
 
 extern "C" {
 s32 func_02020570(s32 a);

@@ -239,14 +239,12 @@ u32 func_02008588(u32 a, u32 b) {
     return FS_UnloadOverlay(a, b);
 }
 
-UnkStruct_020076ac *UnkStruct_020076ac::func_02008558() {
+UnkStruct_02008558::UnkStruct_02008558() {
     s32 i;
 
-    func_02014170(this);
     for (i = 0; i < 2; i++) {
-        mUnk_5bc[i] = 3;
+        mUnk_00.mUnk_5bc[i] = 3;
     }
-    return this;
 }
 
 void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {

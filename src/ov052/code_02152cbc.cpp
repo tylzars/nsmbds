@@ -182,9 +182,9 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
     func_ov000_0209c350();
     func_ov000_020a76e8();
-    data_02088f48.func_020083cc(2, 0, 0);
-    data_02088f48.mUnk_5c0[0] = func_02013b98(func_02020260(0));
-    data_02088f48.mUnk_5c0[1] = func_02013b98(func_02020260(1));
+    data_02088f48.mUnk_00.func_020083cc(2, 0, 0);
+    data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(func_02020260(0));
+    data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(func_02020260(1));
     func_ov010_020fb464(v7);
     if (v7 != v8) {
         u8 v26 = 0;

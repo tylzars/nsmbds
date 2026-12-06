@@ -533,5 +533,5 @@ void UnkStruct_020cd2b8::func_ov002_020cc328() {
         i = gEntryTable[mSelectedIndex].mUnk_04;
     }
     func_020131fc(i, gEntryTable[mSelectedIndex].mUnk_08);
-    data_02088f48.func_02007bfc();
+    data_02088f48.mUnk_00.func_02007bfc();
 }

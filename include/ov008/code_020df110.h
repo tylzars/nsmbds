@@ -25,18 +25,6 @@ typedef struct Unk020ea678 {
     /* 07 */ u8 mUnk_07;
 } Unk020ea678;
 
-class Unk020ee2dcA {
-public:
-    Unk020ee2dcA() {
-        ((UnkStruct_020076ac *) this)->func_02008558();
-    }
-    ~Unk020ee2dcA() {
-        ((UnkStruct_020076ac *) this)->UnkStruct_020076ac::~UnkStruct_020076ac();
-    }
-
-    /* 000 */ u8 pad_000[0x5c8];
-};
-
 class Unk020ee2dcB {
 public:
     /* 00 */ UnkStruct_02018f28 mUnk_00;
@@ -48,7 +36,7 @@ public:
     /* 00 */ UnkStruct_02018fb8 mUnk_00;
     /* c4 */ UnkStruct_02039208 mUnk_c4;
     /* d4 */ u8 pad_d4[0x8];
-    /* dc */ Unk020ee2dcA mUnk_dc;
+    /* dc */ UnkStruct_02008558 mUnk_dc;
 };
 
 class Unk020ee2dcD {

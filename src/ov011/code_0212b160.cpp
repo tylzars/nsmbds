@@ -897,7 +897,7 @@ BOOL UnkStruct_0212c2e4::func_ov011_0212b2bc() {
         mUnk_7b3 = 1;
         func_0202048c(i);
         if (data_02088f34 == 0) {
-            data_02088f48.mUnk_5c0[mUnk_11e] = 2;
+            data_02088f48.mUnk_00.mUnk_5c0[mUnk_11e] = 2;
         }
         if (func_ov011_0212b740_inline()) {
             if (r != 0) {

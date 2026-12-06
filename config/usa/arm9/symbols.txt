@@ -44,7 +44,7 @@ _ZN18UnkStruct_020ceb647func_v0Ev kind:function(arm,size=0xd4) addr:0x020018ec
 main kind:function(arm,size=0x70) addr:0x02003000
 _ZN18UnkStruct_02003070D1Ev kind:function(arm,size=0x10) addr:0x02003070
 _ZN18UnkStruct_02039208D1Ev kind:function(arm,size=0x10) addr:0x02003080
-_ZN18UnkStruct_02003090C1Ev kind:function(arm,size=0x14) addr:0x02003090
+_ZN18UnkStruct_02003090D1Ev kind:function(arm,size=0x14) addr:0x02003090
 _ZN18UnkStruct_020030a4D1Ev kind:function(arm,size=0x34) addr:0x020030a4
 _ZN18UnkStruct_020391e8D1Ev kind:function(arm,size=0x10) addr:0x020030d8
 _ZN18UnkStruct_020030e8D1Ev kind:function(arm,size=0x2c) addr:0x020030e8
@@ -220,7 +220,7 @@ _ZN18UnkStruct_020076ac13func_02007df0Ei kind:function(arm,size=0x44) addr:0x020
 _ZN18UnkStruct_020076ac13func_02007e34Eii kind:function(arm,size=0x13c) addr:0x02007e34
 _ZN18UnkStruct_020076ac13func_02007f70Ev kind:function(arm,size=0x45c) addr:0x02007f70
 _ZN18UnkStruct_020076ac13func_020083ccEhii kind:function(arm,size=0x18c) addr:0x020083cc
-_ZN18UnkStruct_020076ac13func_02008558Ev kind:function(arm,size=0x30) addr:0x02008558
+_ZN18UnkStruct_02008558C1Ev kind:function(arm,size=0x30) addr:0x02008558
 _Z13func_02008588jj kind:function(arm,size=0xc) addr:0x02008588
 _Z13func_02008594jj kind:function(arm,size=0xc) addr:0x02008594
 _Z13func_020085a0P13FSOverlayInfojj kind:function(arm,size=0xc) addr:0x020085a0
@@ -1508,9 +1508,9 @@ data_02039838 kind:data(word[24]) addr:0x02039838
 @2952 kind:data(byte[9]) addr:0x02039908 local
 @2953 kind:data(byte[6]) addr:0x02039914 local
 @2954 kind:data(any) addr:0x0203991c local
-@2955 kind:data(any) addr:0x0203992c local
-@2956 kind:data(any) addr:0x02039938 local
-@2957 kind:data(byte[15]) addr:0x02039944 local
+@2964 kind:data(any) addr:0x0203992c local
+@2965 kind:data(any) addr:0x02039938 local
+@2966 kind:data(byte[15]) addr:0x02039944 local
 @2972 kind:data(byte[10]) addr:0x02039954 local
 @2984 kind:data(byte[5]) addr:0x02039960 local
 data_02039968 kind:data(any) addr:0x02039968

@@ -27,7 +27,7 @@ void func_020131fc(u32 a, u32 b) {
     data_0203bd30 = a;
     data_02085974 |= 0x40;
     data_02088f38 = b;
-    data_02088f48.func_02007b90();
+    data_02088f48.mUnk_00.func_02007b90();
 }
 
 void func_020131d8(u32 a) {

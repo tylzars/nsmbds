@@ -62,7 +62,7 @@ s32 UnkStruct_0215b5d0::func_v0() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
     data_02085a8c = 0x10;
-    data_02088f48.func_02007bfc();
+    data_02088f48.mUnk_00.func_02007bfc();
     mUnk_64 = 0;
     data_02085c28 = 0x10;
     func_0200ee9c((void (*)(s32)) func_02018b40, 0, 10, 2);
@@ -73,7 +73,7 @@ void UnkStruct_0215b5d0::func_v12() {}
 
 s32 UnkStruct_0215b5d0::func_v3() {
     func_02009d30(data_02085e30, 0x80);
-    data_02088f48.func_02007bfc();
+    data_02088f48.mUnk_00.func_02007bfc();
     func_0200e7b8(0);
     func_0201dfe8();
     return 1;

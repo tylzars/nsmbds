@@ -477,7 +477,7 @@ s32 func_020202a0(void);
 extern s32 data_ov010_0212ae6c[2];
 extern u8 data_ov000_020ca3cc[];
 extern u16 data_ov000_020ca64c[];
-extern UnkStruct_020076ac data_02088f48;
+extern UnkStruct_02003090 data_02088f48;
 extern s32 data_02085a98;
 extern s32 data_02085a84;
 extern u32 data_02085abc;

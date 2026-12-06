@@ -363,7 +363,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213caac() {
         if (mUnk_2cc == 0) {
             data_ov000_020ca298 = func_02020608(data_02085a7c)->mUnk_11e;
             func_0204d08c();
-            data_02088f48.mUnk_5a8 = 4;
+            data_02088f48.mUnk_00.mUnk_5a8 = 4;
             func_ov000_020a189c(1);
         }
     }

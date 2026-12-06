@@ -354,7 +354,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
             case 31:
                 mUnk_490 = mUnk_490 - 1;
                 if (mUnk_490 == 0) {
-                    data_02088f48.mUnk_5a8 = 3;
+                    data_02088f48.mUnk_00.mUnk_5a8 = 3;
                     data_ov000_020ca8c0 = data_ov000_020ca8c0 | 0x10;
                     mUnk_4a2 = 20;
                 }

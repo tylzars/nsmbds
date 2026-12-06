@@ -37,7 +37,6 @@ public:
     BOOL func_02007e34(s32 param_1, s32 idx);
     void func_02007f70();
     void func_020083cc(u8 a, s32 b, s32 c);
-    UnkStruct_020076ac *func_02008558();
     void func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e);
     BOOL func_020140a0();
 
@@ -53,4 +52,17 @@ public:
     /* 0x5c3 */ u8 mUnk_5c3;
     /* 0x5c4 */ u8 mUnk_5c4;
     /* 0x5c5 */ u8 mUnk_5c5;
+};
+
+class UnkStruct_02008558 {
+public:
+    UnkStruct_02008558();
+    ~UnkStruct_02008558() {}
+
+    /* 0x000 */ UnkStruct_020076ac mUnk_00;
+};
+
+class UnkStruct_02003090 : public UnkStruct_02008558 {
+public:
+    ~UnkStruct_02003090();
 };

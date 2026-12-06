@@ -32,7 +32,7 @@ s32 UnkStruct_020a11a8::func_v7() {
     if (((UnkStruct_020a0edc *) this)->UnkStruct_020a0edc::func_v7() == 0) {
         return 0;
     }
-    if (data_02088f48.func_02007cb0() == 0) {
+    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 0;
     }
     func_ov000_020aba48(&mUnk_1d0);
