@@ -2227,14 +2227,14 @@ gStartPosXForSix kind:data(any) addr:0x02118834
 data_ov129_02118854 kind:data(any) addr:0x02118854
 gStartPosXByCount kind:data(any) addr:0x02118864
 _ZTV18UnkStruct_020bf8a4 kind:data(word[6]) addr:0x02118894
-data_ov129_021188ac kind:data(any) addr:0x021188ac
+_ZTV18UnkStruct_020bfab8 kind:data(word[4]) addr:0x021188ac
 data_ov129_021188b4 kind:data(word[2]) addr:0x021188b4
-data_ov129_021188bc kind:data(any) addr:0x021188bc
-data_ov129_021188c4 kind:data(any) addr:0x021188c4
-data_ov129_021188cc kind:data(any) addr:0x021188cc
-data_ov129_021188d4 kind:data(any) addr:0x021188d4
-data_ov129_021188dc kind:data(any) addr:0x021188dc
-data_ov129_021188e4 kind:data(any) addr:0x021188e4
+@1997 kind:data(any) addr:0x021188bc local
+@2003 kind:data(any) addr:0x021188c4 local
+@1985 kind:data(any) addr:0x021188cc local
+@1979 kind:data(any) addr:0x021188d4 local
+@1973 kind:data(any) addr:0x021188dc local
+@1991 kind:data(word[2]) addr:0x021188e4 local
 data_ov129_021188ec kind:data(any) addr:0x021188ec
 data_ov129_021188f4 kind:data(any) addr:0x021188f4
 data_ov129_021188fc kind:data(any) addr:0x021188fc
@@ -3682,7 +3682,7 @@ gCharacterFirejmpAnmFile kind:bss addr:0x02121a64
 @4481 kind:bss addr:0x02121ab4 local
 @4478 kind:bss addr:0x02121ac0 local
 @4479 kind:bss(size=0xc) addr:0x02121acc local
-gLiveCounters kind:bss addr:0x02121ad8
+gLiveCounters kind:bss(size=0x4) addr:0x02121ad8
 data_ov129_02121adc kind:bss addr:0x02121adc
 data_ov129_02121ae0 kind:bss addr:0x02121ae0
 data_ov129_02121ae4 kind:bss addr:0x02121ae4
