@@ -1,7 +1,7 @@
 _ZN18UnkStruct_0217db6019func_ov090_0217db60EP18UnkStruct_02039208i kind:function(arm,size=0x1f0) addr:0x0217db60
 _ZN18UnkStruct_0217db6019func_ov090_0217dd50Eii kind:function(arm,size=0x54) addr:0x0217dd50
 _ZN18UnkStruct_0217db6019func_ov090_0217dda4Ei kind:function(arm,size=0x1c) addr:0x0217dda4
-_ZN18UnkStruct_0217db6019func_ov090_0217ddc0Ej kind:function(arm,size=0x34) addr:0x0217ddc0
+_ZN18UnkStruct_0217db6024TryLocateTexByTableIndexEj kind:function(arm,size=0x34) addr:0x0217ddc0
 _Z19func_ov090_0217ddf4j kind:function(arm,size=0x1c) addr:0x0217ddf4
 _ZN18UnkStruct_0217de1019func_ov090_0217de10EP18UnkStruct_02039208i kind:function(arm,size=0x48) addr:0x0217de10
 _ZN18UnkStruct_0217de1019func_ov090_0217de58Eihit kind:function(arm,size=0x4c) addr:0x0217de58
@@ -121,7 +121,7 @@ _ZN18UnkStruct_0218509c24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStr
 _Z19func_ov090_02181d38P18UnkStruct_020a4820S0_ kind:function(arm,size=0x38) addr:0x02181d38
 _ZN18UnkStruct_0218509c18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02181d70
 _ZN18UnkStruct_0218509c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02181da4
-_ZN18UnkStruct_0218509c19func_ov090_02181e78Ev kind:function(arm,size=0x30) addr:0x02181e78
+_ZN18UnkStruct_0218509c28FlushBufferAndDrawAtPositionEv kind:function(arm,size=0x30) addr:0x02181e78
 _ZN18UnkStruct_0218509c19func_ov090_02181ea8Ev kind:function(arm,size=0x4) addr:0x02181ea8
 _ZN18UnkStruct_0218509c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x1c) addr:0x02181eac
 _Z19func_ov090_02181ec8v kind:function(arm,size=0x18) addr:0x02181ec8

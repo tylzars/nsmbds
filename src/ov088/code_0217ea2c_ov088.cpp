@@ -52,9 +52,9 @@ s32 AJiku::TryCreateModelsOrLocateTex() {
 
 void AJiku::func_ov088_0217f300() {}
 
-void AJiku::func_ov088_0217f258() {
+void AJiku::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
-    func_ov088_0217ef5c();
+    DrawAtFourOffsets();
     {
         UnkStruct_02039208 v1 = mUnk_5c;
         v1.z = v1.z - 0x400;
@@ -109,20 +109,20 @@ void AJiku::func_ov088_0217f074() {
     } while (v1 < v2);
 }
 
-void AJiku::func_ov088_0217ef5c() {
-    UnkStruct_020030e8 *v1 = mUnk_4c8;
-    UnkStruct_020030e8 *v4 = v1 + 4;
+void AJiku::DrawAtFourOffsets() {
+    UnkStruct_020030e8 *record = mUnk_4c8;
+    UnkStruct_020030e8 *recordsEnd = record + 4;
     do {
-        UnkStruct_02039208 v2 = mUnk_5c;
-        v2.x = v2.x + v1->mUnk_58.mUnk_04;
-        v2.y = v2.y + v1->mUnk_58.mUnk_08;
-        v2.x = v2.x & -0x1000;
-        v2.y = v2.y & -0x1000;
+        UnkStruct_02039208 position = mUnk_5c;
+        position.x = position.x + record->mUnk_58.mUnk_04;
+        position.y = position.y + record->mUnk_58.mUnk_08;
+        position.x = position.x & -0x1000;
+        position.y = position.y & -0x1000;
         G3_LoadMtx43(&data_02085b20);
         static UnkStruct_02039208 v3(-0x30000, 0x8000, 0);
-        mWheelLiftNsbtx.DrawQuadsOfLength(&v2, &v3, 0x60000, 0);
-        v1++;
-    } while (v1 < v4);
+        mWheelLiftNsbtx.DrawQuadsOfLength(&position, &v3, 0x60000, 0);
+        record++;
+    } while (record < recordsEnd);
 }
 
 void AJiku::func_ov088_0217eee8() {
@@ -178,7 +178,7 @@ BOOL AJiku::func_ov088_0217ed20(s32 a) {
         mCurrentFuncStep = v1 + 1;
         mUnk_9c.mUnk_08 = 0;
         func_ov088_0217ee80();
-        mUnk_4b8 = &AJiku::func_ov088_0217f258;
+        mUnk_4b8 = &AJiku::FlushBufferAndDrawWithModel;
     } else if (v1 != -1) {
         if (mUnk_688 != 0 && (data_0208af3c & mUnk_334) == 0) {
             SetCurrentFunc(&AJiku::func_ov088_0217ede8, 0);

@@ -52,7 +52,7 @@ void func_ov090_0217e088(u32 a) {
 }
 
 BOOL UnkStruct_0217e0a8::func_ov090_0217e058(u32 a) {
-    if (mUnk_04.func_ov090_0217ddc0(a) == 0) {
+    if (mUnk_04.TryLocateTexByTableIndex(a) == 0) {
         return FALSE;
     }
     return mUnk_1c.func_ov090_0217df50(0x53b);
@@ -119,7 +119,7 @@ void func_ov090_0217ddf4(u32 a) {
     func_02009c64(data_ov090_02184bb4[a], 0);
 }
 
-BOOL UnkStruct_0217db60::func_ov090_0217ddc0(u32 a) {
+BOOL UnkStruct_0217db60::TryLocateTexByTableIndex(u32 a) {
     return mUnk_00.LocateTex(func_02009cb4(data_ov090_02184bb4[a])) != 0;
 }
 

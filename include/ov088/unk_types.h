@@ -107,13 +107,13 @@ public:
     void func_ov088_0217ee80();
     void func_ov088_0217eeb4();
     void func_ov088_0217eee8();
-    void func_ov088_0217ef5c();
+    void DrawAtFourOffsets();
     void func_ov088_0217f074();
     void func_ov088_0217f0b0();
     void func_ov088_0217f0e4();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021821b4FnA a, s32 b);
-    void func_ov088_0217f258();
+    void FlushBufferAndDrawWithModel();
     void func_ov088_0217f300();
 
     /* 3f4 */ UnkStruct_02019948 mAJikuNsbmd;
@@ -197,7 +197,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    void func_ov088_02180748();
+    void FlushBufferAndDrawAtRoundedPosition();
     void func_ov088_021807cc();
     BOOL func_ov088_021807d0(s32 a);
     BOOL func_ov088_021808f8(s32 a);
@@ -254,7 +254,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov088_021810a8(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov088_02181140(void *a);
     BOOL func_ov088_02181628(s32 a);
     BOOL func_ov088_02181710(s32 a);

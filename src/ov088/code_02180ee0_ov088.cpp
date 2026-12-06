@@ -260,7 +260,7 @@ s32 WNegi::TryInitOnCreate() {
     v1 = mUnk_08;
     v2 = v1 & 3;
     v3 = (v1 & 0x3000) >> 12;
-    func_ov088_021810a8(WriteWNegiNodeRotationZ);
+    SetRenderObjectCallback(WriteWNegiNodeRotationZ);
     func_ov088_02181140(this);
     mUnk_484.func_ov088_02180c9c(v2 + 4, v3 + 3);
     v4 = (v2 + 4) << 15;
@@ -350,16 +350,16 @@ void WNegi::func_ov088_02181140(void *a) {
 }
 
 void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
-    WNegi *v1 = (WNegi *) a->mRenderObj->mPtrUser;
+    WNegi *user = (WNegi *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        func_020446b4(&data_0208b6e8, v1->mUnk_686);
+        func_020446b4(&data_0208b6e8, user->mUnk_686);
         func_02044888(&data_0208b6e8, 0);
         func_020448b4(&data_0208b6e8, 0);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
 
-void WNegi::func_ov088_021810a8(NNSG3dSbcCallBackFunc a) {
+void WNegi::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mWNegiNsbmd.SetRenderObjectCallback(a, 0, 6, 2);
 }

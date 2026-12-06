@@ -35,7 +35,7 @@ static inline Unk0218509cFnB func_ov090_02181028_inline16() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline11() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::func_ov090_02181e78;
+    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline1() {
@@ -51,7 +51,7 @@ static inline Unk0218509cFnB func_ov090_02181028_inline3() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline4() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::func_ov090_02181e78;
+    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline5() {
@@ -67,7 +67,7 @@ static inline Unk0218509cFnB func_ov090_02181028_inline7() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline8() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::func_ov090_02181e78;
+    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline9() {
@@ -79,7 +79,7 @@ static inline Unk0218509cFnB func_ov090_02181028_inline10() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline15() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::func_ov090_02181e78;
+    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline12() {
@@ -125,7 +125,7 @@ s32 UnkStruct_0218509c::TryCreateModelsOrLocateTex() {
 
 void UnkStruct_0218509c::func_ov090_02181ea8() {}
 
-void UnkStruct_0218509c::func_ov090_02181e78() {
+void UnkStruct_0218509c::FlushBufferAndDrawAtPosition() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     mUnk_544.func_ov090_0217ee6c(&mUnk_5c);

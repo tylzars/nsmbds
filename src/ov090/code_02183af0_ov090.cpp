@@ -235,7 +235,7 @@ s32 UnkStruct_021854d4::TryCreateModelsOrLocateTex() {
     if (v2 == 0) {
         return FALSE;
     }
-    return mUnk_480.mUnk_194.func_ov090_0217ddc0(2);
+    return mUnk_480.mUnk_194.TryLocateTexByTableIndex(2);
 }
 
 BOOL UnkStruct_021854d4::SetCurrentFunc(Unk021854d4Fn newFunc, s32 b) {

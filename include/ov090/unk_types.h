@@ -36,7 +36,7 @@ public:
     void func_ov090_0217db60(UnkStruct_02039208 *a, s32 b);
     void func_ov090_0217dd50(s32 a, s32 b);
     void func_ov090_0217dda4(s32 a);
-    BOOL func_ov090_0217ddc0(u32 a);
+    BOOL TryLocateTexByTableIndex(u32 a);
     BOOL TryLocateIKinokoAshibSTex();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
@@ -304,7 +304,7 @@ public:
     void func_ov090_02181d08();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0218509cFnB a, s32 b);
-    void func_ov090_02181e78();
+    void FlushBufferAndDrawAtPosition();
     void func_ov090_02181ea8();
 
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
