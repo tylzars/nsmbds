@@ -108,9 +108,7 @@ s32 UnkStruct_020e9b98::func_v6() {
     return 1;
 }
 
-UnkStruct_020e9b98::~UnkStruct_020e9b98() {}
-
-UnkStruct_020dda80::UnkStruct_020dda80() {}
+inline UnkStruct_020e9b98::~UnkStruct_020e9b98() {}
 
 Unk0204c9a4V data_ov008_020e9b88 = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020de0d8, 0xc, 0x13};
 

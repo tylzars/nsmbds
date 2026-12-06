@@ -43,12 +43,12 @@ s32 func_02044c70(Unk02044cc8 *a, s32 b) {
     return c;
 }
 
-s32 func_02044c58(void) {
-    return 0;
-}
-
 u16 func_02044c60(Unk02044cc8 *a, u16 b) {
     return NNS_FndSetGroupIDForExpHeap(a->mUnk_14, b);
+}
+
+s32 func_02044c58(void) {
+    return 0;
 }
 
 s32 func_02044c48(Unk02044cc8 *a) {

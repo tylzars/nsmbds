@@ -20,8 +20,6 @@
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
 
-UnkStruct_02019c18::~UnkStruct_02019c18() {}
-
 UnkStruct_02019bc8::UnkStruct_02019bc8() {}
 
 UnkStruct_02019bc8::~UnkStruct_02019bc8() {}

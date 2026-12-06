@@ -11,6 +11,8 @@ const Unk020e4010B data_ov008_020e4010[6] = {
     {0x6e3, 9, 0x1000, 0, 10, 0}, {0x6e3, 2, 0x1000, 0, 5, 0},          {0x6e3, 0, 0x1000, 0, 5, 0},
     {0x6e3, 3, 0x1000, 0, 0, 0},  {0x6e3, 4, 0x1000, 0x40000000, 0, 0}, {0x6e3, 5, 0x1000, 0x40000000, 0, 0}};
 
+UnkStruct_020dda80::UnkStruct_020dda80() {}
+
 UnkStruct_020dda80::~UnkStruct_020dda80() {}
 
 BOOL UnkStruct_020dda80::func_ov008_020ddc28(u8 a, s32 b, s32 c) {

@@ -114,7 +114,7 @@ BOOL UnkStruct_0213f074::func_ov025_02140728(s32 a) {
                 mScale.y = v2;
                 mScale.z = v2;
                 func_ov025_021401b4();
-                SetCurrentFunc(&UnkStruct_0213f074::func_ov025_02140728, 0);
+                SetCurrentFunc(&UnkStruct_0213f074::func_ov025_021404c0, 0);
                 return TRUE;
             }
             mScale.x = v2;
@@ -176,7 +176,7 @@ BOOL UnkStruct_0213f074::func_ov025_021404c0(s32 a) {
                     v5 = -v5;
                 }
                 if ((v5 < 0x30 && mUnk_1050 != 0 && mUnk_1054 == 0) || mUnk_5c.y < v1.y + 0x10000) {
-                    SetCurrentFunc(&UnkStruct_0213f074::func_ov025_02140728, 0);
+                    SetCurrentFunc(&UnkStruct_0213f074::func_ov025_021402fc, 0);
                     return TRUE;
                 }
             }

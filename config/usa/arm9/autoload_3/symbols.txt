@@ -124,7 +124,7 @@ data_02085e14 kind:bss addr:0x02085e14
 @3461 kind:bss addr:0x02085e18 local
 @3463 kind:bss addr:0x02085e24 local
 data_02085e30 kind:bss addr:0x02085e30
-data_02086a30 kind:bss addr:0x02086a30
+data_02086a30 kind:bss(size=0xc00) addr:0x02086a30
 data_02087630 kind:bss(size=0x1) addr:0x02087630
 data_02087634 kind:bss(size=0x1) addr:0x02087634
 gRepeatTimers kind:bss addr:0x02087638
@@ -226,7 +226,7 @@ data_02088a68 kind:bss addr:0x02088a68
 data_02088a84 kind:bss addr:0x02088a84
 data_02088a94 kind:bss addr:0x02088a94
 data_02088ab4 kind:bss addr:0x02088ab4
-data_02088adc kind:bss addr:0x02088adc
+data_02088adc kind:bss(size=0x70) addr:0x02088adc
 data_02088b4c kind:bss(size=0x2) addr:0x02088b4c
 data_02088b50 kind:bss(size=0x2) addr:0x02088b50
 data_02088b54 kind:bss addr:0x02088b54

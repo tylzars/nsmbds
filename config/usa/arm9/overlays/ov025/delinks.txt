@@ -31,6 +31,7 @@ src/ov025/code_0213eea8_ov025.cpp:
 
 // provisional: file name and boundaries
 src/ov025/code_0213f074_ov025.cpp:
+    complete
     .text       start:0x0213f074 end:0x02140d3c
     .rodata     start:0x021414bc end:0x02141524
     .data       start:0x02141b78 end:0x02141cdc

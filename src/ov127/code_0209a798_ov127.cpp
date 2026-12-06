@@ -164,75 +164,22 @@ Unk020b7260Fn gStyleDrawFuncs[16] = {
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-void DrawParticlePool(void) {
+Particle::Particle() {}
+
+Particle::~Particle() {}
+
+void AddToParticlePool(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStruct_020030d8 *velocityOrStartPos,
+                       UnkStruct_020030d8 *gravityOrEndPos, void (*arrivalFunc)()) {
     s32 i;
-    Particle *particle = gParticles;
+    if (position == 0) {
+        return;
+    }
     for (i = 0; i < 64; i++) {
-        if (particle->mTimer != 0) {
-            particle->DrawByKind();
+        if (gParticles[i].mTimer == 0) {
+            gParticles[i].Start(kind, frames, position, velocityOrStartPos, gravityOrEndPos, arrivalFunc);
+            return;
         }
-        particle++;
     }
-}
-
-void AdvanceParticlePool(void) {
-    s32 i;
-    Particle *particle = gParticles;
-    for (i = 0; i < 64; i++) {
-        if (particle->mTimer != 0) {
-            particle->AdvanceByKind();
-        }
-        particle++;
-    }
-}
-
-void Particle::DrawFixedEntry() {
-    s32 column = mPos.mUnk_04 >> 12;
-    s32 row = mPos.mUnk_08 >> 12;
-    DrawEntryOnScreenWithNullMatrix(func_ov130_02137508() == 2 ? data_ov129_0211bc44[2] : data_ov128_02100dec[2],
-                                    column, row, -1, -1);
-}
-
-void Particle::DrawEntryByTimer() {
-    static void *entryLists[16] = {
-        data_ov127_020b1cfc[0], data_ov127_020b1cfc[0], data_ov127_020b1cfc[0], data_ov127_020b1cfc[0],
-        data_ov127_020b1cfc[0], data_ov127_020b1cfc[4], data_ov127_020b1cfc[4], data_ov127_020b1cfc[3],
-        data_ov127_020b1cfc[2], data_ov127_020b1cfc[1], data_ov127_020b1cfc[2], data_ov127_020b1cfc[2],
-        data_ov127_020b1cfc[3], data_ov127_020b1cfc[4], data_ov127_020b1cfc[4], data_ov127_020b1cfc[0],
-    };
-    DrawEntryOnScreenWithNullMatrix(entryLists[mTimer & 15], mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
-}
-
-void Particle::DrawByKind() {
-    (this->*gParticleDrawFuncs[mKind])();
-}
-
-void Particle::AdvanceBetweenPoints() {
-    s32 remainingFraction;
-    s32 elapsedFraction;
-    if (func_0204354c(&mTimer, 0, 1) && mArrivalFunc != 0) {
-        mArrivalFunc();
-    }
-    remainingFraction = FX_Div(mTimer << 12, mTotalFrameCounts << 12);
-    elapsedFraction = FX_Div((mTotalFrameCounts - mTimer) << 12, mTotalFrameCounts << 12);
-    s32 remainingSquared = MUL_FIXED12_ROUNDED(remainingFraction, remainingFraction);
-    s32 heightDifference = mVelocityOrStartPos.mUnk_08 - mGravityOrEndPos.mUnk_08;
-    mPos.mUnk_04 = MUL_FIXED12_ROUNDED(mVelocityOrStartPos.mUnk_04, remainingFraction) +
-                   MUL_FIXED12_ROUNDED(mGravityOrEndPos.mUnk_04, elapsedFraction);
-    mPos.mUnk_08 = mGravityOrEndPos.mUnk_08 + MUL_FIXED12_ROUNDED(remainingSquared, heightDifference);
-}
-
-void Particle::AdvanceWithDragAndGravity() {
-    func_0204354c(&mTimer, 0, 1);
-    mVelocityOrStartPos.func_02045f14(0xff8);
-    mVelocityOrStartPos.mUnk_04 += mGravityOrEndPos.mUnk_04;
-    mVelocityOrStartPos.mUnk_08 += mGravityOrEndPos.mUnk_08;
-    mPos.mUnk_04 += mVelocityOrStartPos.mUnk_04;
-    mPos.mUnk_08 += mVelocityOrStartPos.mUnk_08;
-}
-
-void Particle::AdvanceByKind() {
-    (this->*gParticleAdvanceFuncs[mKind])();
 }
 
 void Particle::Start(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStruct_020030d8 *velocityOrStartPos,
@@ -253,206 +200,152 @@ void Particle::Start(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStru
     mArrivalFunc = arrivalFunc;
 }
 
-void AddToParticlePool(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStruct_020030d8 *velocityOrStartPos,
-                       UnkStruct_020030d8 *gravityOrEndPos, void (*arrivalFunc)()) {
+void Particle::AdvanceByKind() {
+    (this->*gParticleAdvanceFuncs[mKind])();
+}
+
+void Particle::AdvanceWithDragAndGravity() {
+    func_0204354c(&mTimer, 0, 1);
+    mVelocityOrStartPos.func_02045f14(0xff8);
+    mVelocityOrStartPos.mUnk_04 += mGravityOrEndPos.mUnk_04;
+    mVelocityOrStartPos.mUnk_08 += mGravityOrEndPos.mUnk_08;
+    mPos.mUnk_04 += mVelocityOrStartPos.mUnk_04;
+    mPos.mUnk_08 += mVelocityOrStartPos.mUnk_08;
+}
+
+void Particle::AdvanceBetweenPoints() {
+    s32 remainingFraction;
+    s32 elapsedFraction;
+    if (func_0204354c(&mTimer, 0, 1) && mArrivalFunc != 0) {
+        mArrivalFunc();
+    }
+    remainingFraction = FX_Div(mTimer << 12, mTotalFrameCounts << 12);
+    elapsedFraction = FX_Div((mTotalFrameCounts - mTimer) << 12, mTotalFrameCounts << 12);
+    s32 remainingSquared = MUL_FIXED12_ROUNDED(remainingFraction, remainingFraction);
+    s32 heightDifference = mVelocityOrStartPos.mUnk_08 - mGravityOrEndPos.mUnk_08;
+    mPos.mUnk_04 = MUL_FIXED12_ROUNDED(mVelocityOrStartPos.mUnk_04, remainingFraction) +
+                   MUL_FIXED12_ROUNDED(mGravityOrEndPos.mUnk_04, elapsedFraction);
+    mPos.mUnk_08 = mGravityOrEndPos.mUnk_08 + MUL_FIXED12_ROUNDED(remainingSquared, heightDifference);
+}
+
+void Particle::DrawByKind() {
+    (this->*gParticleDrawFuncs[mKind])();
+}
+
+void Particle::DrawEntryByTimer() {
+    static void *entryLists[16] = {
+        data_ov127_020b1cfc[0], data_ov127_020b1cfc[0], data_ov127_020b1cfc[0], data_ov127_020b1cfc[0],
+        data_ov127_020b1cfc[0], data_ov127_020b1cfc[4], data_ov127_020b1cfc[4], data_ov127_020b1cfc[3],
+        data_ov127_020b1cfc[2], data_ov127_020b1cfc[1], data_ov127_020b1cfc[2], data_ov127_020b1cfc[2],
+        data_ov127_020b1cfc[3], data_ov127_020b1cfc[4], data_ov127_020b1cfc[4], data_ov127_020b1cfc[0],
+    };
+    DrawEntryOnScreenWithNullMatrix(entryLists[mTimer & 15], mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
+}
+
+void Particle::DrawFixedEntry() {
+    s32 column = mPos.mUnk_04 >> 12;
+    s32 row = mPos.mUnk_08 >> 12;
+    DrawEntryOnScreenWithNullMatrix(func_ov130_02137508() == 2 ? data_ov129_0211bc44[2] : data_ov128_02100dec[2],
+                                    column, row, -1, -1);
+}
+
+void AdvanceParticlePool(void) {
     s32 i;
-    if (position == 0) {
-        return;
-    }
+    Particle *particle = gParticles;
     for (i = 0; i < 64; i++) {
-        if (gParticles[i].mTimer == 0) {
-            gParticles[i].Start(kind, frames, position, velocityOrStartPos, gravityOrEndPos, arrivalFunc);
-            return;
+        if (particle->mTimer != 0) {
+            particle->AdvanceByKind();
         }
+        particle++;
     }
 }
 
-Particle::Particle() {}
-
-Particle::~Particle() {}
-
-void TouchButton::DrawEntriesGrowAndSpread() {
-    s32 scale;
-    Unk0200bed4A *entry;
-    s32 spreadRemaining;
-    s32 inverseScale;
-    u32 spreadFraction;
-    s32 spreadShift;
-    s32 scaledOffset;
-    if (mProgress == 0) {
-        return;
-    }
-    scale = ((s64) mProgress * 0xcc + 0x800 >> 12);
-    entry = mEntries;
-    spreadFraction = ((s64) FX_Div(scale, 0x1000) * 0x1000 + 0x800 >> 12);
-    spreadRemaining = spreadFraction;
-    inverseScale = FX_Inv(scale);
-    s32 matrix[4] = {0};
-    matrix[0] = inverseScale;
-    matrix[3] = inverseScale;
-    spreadRemaining = 0x1000 - spreadRemaining;
-    do {
-        s32 entryOffset;
-        entryOffset = entry->mX;
-        if (entryOffset > 256) {
-            entryOffset = (s16) (entryOffset - 512);
+void DrawParticlePool(void) {
+    s32 i;
+    Particle *particle = gParticles;
+    for (i = 0; i < 64; i++) {
+        if (particle->mTimer != 0) {
+            particle->DrawByKind();
         }
-        scaledOffset = entryOffset * spreadRemaining;
-        scaledOffset = (s32) scaledOffset;
-        spreadShift = scaledOffset * 16;
-        spreadShift = spreadShift >> 16;
-        DrawMatrixEntryOnScreen(entry, mPos.mUnk_00 - spreadShift, mPos.mUnk_02, mScreen, mPriority, matrix);
-    } while ((entry++)->mUnk_06 != 0xffff);
-}
-
-void TouchButton::AdvanceGrowAndSlideThenBurst() {
-    func_02043464(&mProgress, mProgressEnd, 0x1000);
-    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 16)) {
-        StartPulseWithBurst();
+        particle++;
     }
 }
 
-void TouchButton::StartGrowAndSlide() {
-    mProgress = 0;
-    mProgressEnd = 0x14000;
-    mPos.mUnk_02 = 0x60;
+TouchButton::TouchButton() {
+    mKind = 47;
 }
 
-void TouchButton::DrawEntriesShrinkInThenRock() {
-    if (mProgress == 0) {
-        return;
-    }
-    Unk0200bed4A *entry = mEntries;
-    if (mProgress < 0x18000) {
-        s32 scale = 0x2000;
-        s32 inverseScale;
-        if (mProgress >= 0x14000) {
-            inverseScale = 0x1000;
-        } else {
-            scale -= MUL_FIXED12_ROUNDED(mProgress, FX_Div(0x1000, 0x18000));
-            inverseScale = FX_Inv(scale);
-        }
-        s32 scaleMatrix[4] = {0};
-        scaleMatrix[0] = inverseScale;
-        scaleMatrix[3] = inverseScale;
-        do {
-            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, scaleMatrix);
-        } while ((entry++)->mUnk_06 != 0xffff);
-    } else {
-        u16 angle = mProgress - 0x18000;
-        do {
-            s32 rockMatrix[4];
-            s32 tableValue = MUL_FIXED12_ROUNDED(data_02080304[(angle >> 4) * 2], 0x800);
-            s32 tableIndex = ((u16) tableValue >> 4) * 2;
-            s32 rockCosine = MUL_FIXED12_ROUNDED(data_02080304[tableIndex + 1], 0x1000);
-            tableValue = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], 0x1000);
-            rockMatrix[0] = rockCosine;
-            rockMatrix[3] = rockCosine;
-            rockMatrix[1] = tableValue;
-            rockMatrix[2] = -tableValue;
-            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, rockMatrix);
-            angle += 0x4000;
-        } while ((entry++)->mUnk_06 != 0xffff);
+void TouchButton::StartSlideFromTop() {
+    mPos.mUnk_02 = -8;
+}
+
+BOOL TouchButton::func_ov127_0209c93c() {
+    return func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
+}
+
+void TouchButton::StartSlideFromBottom() {
+    mPos.mUnk_02 = 200;
+}
+
+BOOL TouchButton::AdvanceSlideVertical() {
+    return func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
+}
+
+void TouchButton::StartSlideFromLeft() {
+    mPos.mUnk_00 = -64;
+}
+
+void TouchButton::func_ov127_0209c8dc() {
+    if (func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
+        mIsEnabled = 1;
     }
 }
 
-void TouchButton::func_ov127_0209bbd8() {
-    if (mProgress == 0) {
-        return;
-    }
-    Unk0200bed4A *entry = mEntries;
-    if (mProgress < 0x18000) {
-        s32 scale = 0x2000;
-        s32 inverseScale;
-        if (mProgress >= 0x14000) {
-            inverseScale = 0x1000;
-        } else {
-            scale -= MUL_FIXED12_ROUNDED(mProgress, FX_Div(0x1000, 0x18000));
-            inverseScale = FX_Inv(scale);
-        }
-        s32 scaleMatrix[4] = {0};
-        scaleMatrix[0] = inverseScale;
-        scaleMatrix[3] = inverseScale;
-        do {
-            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, scaleMatrix);
-        } while ((entry++)->mUnk_06 != 0xffff);
-    } else {
-        u16 angle = mProgress - 0x18000;
-        do {
-            s32 rockMatrix[4];
-            s32 tableValue = MUL_FIXED12_ROUNDED(data_02080304[(angle >> 4) * 2], 0x800);
-            s32 tableIndex = ((u16) tableValue >> 4) * 2;
-            s32 rockCosine = MUL_FIXED12_ROUNDED(data_02080304[tableIndex + 1], 0x1000);
-            tableValue = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], 0x1000);
-            rockMatrix[0] = rockCosine;
-            rockMatrix[3] = rockCosine;
-            rockMatrix[1] = tableValue;
-            rockMatrix[2] = -tableValue;
-            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, rockMatrix);
-            angle += 0x4000;
-        } while ((entry++)->mUnk_06 != 0xffff);
+void TouchButton::StartSlideFromRight() {
+    mPos.mUnk_00 = 320;
+}
+
+void TouchButton::AdvanceSlideThenEnable() {
+    if (func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
+        mIsEnabled = 1;
     }
 }
 
-void TouchButton::AdvanceShrinkInThenRock() {
-    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
-        mProgress = 0x18000;
-    }
-}
-
-void TouchButton::StartShrinkInThenRock() {
-    mProgress = 0;
-    mProgressEnd = 0x27000;
-}
-
-BOOL TouchButton::IsPressFinished() {
-    if (mHandlerFunc == data_ov127_020b1900) {
-        if (mProgress == mProgressEnd) {
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
-void TouchButton::DrawPressedEntry() {
-    DrawEntriesOnScreen(data_ov127_020b1d10[mKind == 0 ? 1 : 3], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
-}
-
-void TouchButton::DrawUnpressedEntry() {
-    DrawEntriesOnScreen(data_ov127_020b1d10[mKind == 0 ? 0 : 2], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
-}
-
-BOOL TouchButton::AdvancePressedProgress() {
-    return func_02043464(&mProgress, mProgressEnd, 0x1000);
-}
-
-void TouchButton::StartPressed() {
-    gIsPressEnabled = 0;
-    switch (mKind) {
-        case 0:
-            func_ov130_021232bc(30);
-            break;
-        case 1:
-        case 2:
-            func_ov130_021232bc(31);
-            break;
-    }
-    mProgress = 0;
-    mProgressEnd = 0x10000;
-    mHandlerFunc = gAdvancePressedProgressFunc;
-    mDrawFunc = gDrawPressedEntryFunc;
-}
-
-void TouchButton::DrawEntries() {
-    DrawEntriesOnScreen(mEntries, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
-}
-
-void TouchButton::StartGrowThenPulse() {
+void TouchButton::StartGrowThenPulseWithBurst() {
+    s32 i;
     mProgress = 0;
     mProgressEnd = ((mEntryCount + 1) * 4 + 30) << 12;
+    if (func_0202334c(data_0208b61c->mUnk_0c) == 0) {
+        return;
+    }
+    UnkStruct_020030d8 a;
+    a.mUnk_04 = 0;
+    a.mUnk_08 = -0x2000;
+    UnkStruct_020030d8 b;
+    b.mUnk_04 = 0;
+    b.mUnk_08 = -0x1800;
+    UnkStruct_020030d8 c;
+    c.mUnk_04 = 0;
+    c.mUnk_08 = -0x4000;
+    UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
+    static UnkStruct_020030d8 gravity(0, 0xc0);
+    for (i = 0; i < 32; i++) {
+        UnkStruct_020030d8 position = center.func_02045ff4(&c.mUnk_04);
+        a.func_02045c28(0x800);
+        c.func_02045c28(0x800);
+        UnkStruct_020030d8 velocity = b.func_02045ff4(&a.mUnk_04);
+        u32 randomBits = func_020442b0(&data_0208b5e8.mUnk_00) & 0x7fffffff;
+        AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
+    }
 }
 
-void TouchButton::DrawEntriesGrowThenPulse() {
+void TouchButton::AdvanceGrowThenPulse() {
+    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
+        mProgress = 0x1e000;
+    }
+}
+
+void TouchButton::func_ov127_0209c464() {
     if (mProgress == 0) {
         return;
     }
@@ -479,7 +372,8 @@ void TouchButton::DrawEntriesGrowThenPulse() {
                 entryOffset = (s16) (entryOffset - 512);
             }
             entryOffset = entryOffset * spreadRemaining;
-            s32 spreadShift = entryOffset * 16 >> 16;
+            entryOffset = entryOffset * 16;
+            s32 spreadShift = entryOffset >> 16;
             DrawMatrixEntryOnScreen(entry, mPos.mUnk_00 - spreadShift, mPos.mUnk_02, mScreen, mPriority, matrix);
         } while ((entry++)->mUnk_06 != 0xffff);
     } else {
@@ -557,7 +451,7 @@ void TouchButton::DrawEntriesBigGrowThenPulse() {
     }
 }
 
-void TouchButton::func_ov127_0209c464() {
+void TouchButton::DrawEntriesGrowThenPulse() {
     if (mProgress == 0) {
         return;
     }
@@ -584,8 +478,7 @@ void TouchButton::func_ov127_0209c464() {
                 entryOffset = (s16) (entryOffset - 512);
             }
             entryOffset = entryOffset * spreadRemaining;
-            entryOffset = entryOffset * 16;
-            s32 spreadShift = entryOffset >> 16;
+            s32 spreadShift = entryOffset * 16 >> 16;
             DrawMatrixEntryOnScreen(entry, mPos.mUnk_00 - spreadShift, mPos.mUnk_02, mScreen, mPriority, matrix);
         } while ((entry++)->mUnk_06 != 0xffff);
     } else {
@@ -610,19 +503,193 @@ void TouchButton::func_ov127_0209c464() {
     }
 }
 
-void TouchButton::AdvanceGrowThenPulse() {
+void TouchButton::StartGrowThenPulse() {
+    mProgress = 0;
+    mProgressEnd = ((mEntryCount + 1) * 4 + 30) << 12;
+}
+
+void TouchButton::DrawEntries() {
+    DrawEntriesOnScreen(mEntries, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+}
+
+void TouchButton::StartPressed() {
+    gIsPressEnabled = 0;
+    switch (mKind) {
+        case 0:
+            func_ov130_021232bc(30);
+            break;
+        case 1:
+        case 2:
+            func_ov130_021232bc(31);
+            break;
+    }
+    mProgress = 0;
+    mProgressEnd = 0x10000;
+    mHandlerFunc = gAdvancePressedProgressFunc;
+    mDrawFunc = gDrawPressedEntryFunc;
+}
+
+BOOL TouchButton::AdvancePressedProgress() {
+    return func_02043464(&mProgress, mProgressEnd, 0x1000);
+}
+
+void TouchButton::DrawUnpressedEntry() {
+    DrawEntriesOnScreen(data_ov127_020b1d10[mKind == 0 ? 0 : 2], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+}
+
+void TouchButton::DrawPressedEntry() {
+    DrawEntriesOnScreen(data_ov127_020b1d10[mKind == 0 ? 1 : 3], mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+}
+
+BOOL TouchButton::IsPressFinished() {
+    if (mHandlerFunc == data_ov127_020b1900) {
+        if (mProgress == mProgressEnd) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void TouchButton::StartShrinkInThenRock() {
+    mProgress = 0;
+    mProgressEnd = 0x27000;
+}
+
+void TouchButton::AdvanceShrinkInThenRock() {
     if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
-        mProgress = 0x1e000;
+        mProgress = 0x18000;
     }
 }
 
-void TouchButton::StartGrowThenPulseWithBurst() {
-    s32 i;
-    mProgress = 0;
-    mProgressEnd = ((mEntryCount + 1) * 4 + 30) << 12;
-    if (func_0202334c(data_0208b61c->mUnk_0c) == 0) {
+void TouchButton::func_ov127_0209bbd8() {
+    if (mProgress == 0) {
         return;
     }
+    Unk0200bed4A *entry = mEntries;
+    if (mProgress < 0x18000) {
+        s32 scale = 0x2000;
+        s32 inverseScale;
+        if (mProgress >= 0x14000) {
+            inverseScale = 0x1000;
+        } else {
+            scale -= MUL_FIXED12_ROUNDED(mProgress, FX_Div(0x1000, 0x18000));
+            inverseScale = FX_Inv(scale);
+        }
+        s32 scaleMatrix[4] = {0};
+        scaleMatrix[0] = inverseScale;
+        scaleMatrix[3] = inverseScale;
+        do {
+            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, scaleMatrix);
+        } while ((entry++)->mUnk_06 != 0xffff);
+    } else {
+        u16 angle = mProgress - 0x18000;
+        do {
+            s32 rockMatrix[4];
+            s32 tableValue = MUL_FIXED12_ROUNDED(data_02080304[(angle >> 4) * 2], 0x800);
+            s32 tableIndex = ((u16) tableValue >> 4) * 2;
+            s32 rockCosine = MUL_FIXED12_ROUNDED(data_02080304[tableIndex + 1], 0x1000);
+            tableValue = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], 0x1000);
+            rockMatrix[0] = rockCosine;
+            rockMatrix[3] = rockCosine;
+            rockMatrix[1] = tableValue;
+            rockMatrix[2] = -tableValue;
+            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, rockMatrix);
+            angle += 0x4000;
+        } while ((entry++)->mUnk_06 != 0xffff);
+    }
+}
+
+void TouchButton::DrawEntriesShrinkInThenRock() {
+    if (mProgress == 0) {
+        return;
+    }
+    Unk0200bed4A *entry = mEntries;
+    if (mProgress < 0x18000) {
+        s32 scale = 0x2000;
+        s32 inverseScale;
+        if (mProgress >= 0x14000) {
+            inverseScale = 0x1000;
+        } else {
+            scale -= MUL_FIXED12_ROUNDED(mProgress, FX_Div(0x1000, 0x18000));
+            inverseScale = FX_Inv(scale);
+        }
+        s32 scaleMatrix[4] = {0};
+        scaleMatrix[0] = inverseScale;
+        scaleMatrix[3] = inverseScale;
+        do {
+            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, scaleMatrix);
+        } while ((entry++)->mUnk_06 != 0xffff);
+    } else {
+        u16 angle = mProgress - 0x18000;
+        do {
+            s32 rockMatrix[4];
+            s32 tableValue = MUL_FIXED12_ROUNDED(data_02080304[(angle >> 4) * 2], 0x800);
+            s32 tableIndex = ((u16) tableValue >> 4) * 2;
+            s32 rockCosine = MUL_FIXED12_ROUNDED(data_02080304[tableIndex + 1], 0x1000);
+            tableValue = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], 0x1000);
+            rockMatrix[0] = rockCosine;
+            rockMatrix[3] = rockCosine;
+            rockMatrix[1] = tableValue;
+            rockMatrix[2] = -tableValue;
+            DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, rockMatrix);
+            angle += 0x4000;
+        } while ((entry++)->mUnk_06 != 0xffff);
+    }
+}
+
+void TouchButton::StartGrowAndSlide() {
+    mProgress = 0;
+    mProgressEnd = 0x14000;
+    mPos.mUnk_02 = 0x60;
+}
+
+void TouchButton::AdvanceGrowAndSlideThenBurst() {
+    func_02043464(&mProgress, mProgressEnd, 0x1000);
+    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 16)) {
+        StartPulseWithBurst();
+    }
+}
+
+void TouchButton::DrawEntriesGrowAndSpread() {
+    s32 scale;
+    Unk0200bed4A *entry;
+    s32 spreadRemaining;
+    s32 inverseScale;
+    u32 spreadFraction;
+    s32 spreadShift;
+    s32 scaledOffset;
+    if (mProgress == 0) {
+        return;
+    }
+    scale = ((s64) mProgress * 0xcc + 0x800 >> 12);
+    entry = mEntries;
+    spreadFraction = ((s64) FX_Div(scale, 0x1000) * 0x1000 + 0x800 >> 12);
+    spreadRemaining = spreadFraction;
+    inverseScale = FX_Inv(scale);
+    s32 matrix[4] = {0};
+    matrix[0] = inverseScale;
+    matrix[3] = inverseScale;
+    spreadRemaining = 0x1000 - spreadRemaining;
+    do {
+        s32 entryOffset;
+        entryOffset = entry->mX;
+        if (entryOffset > 256) {
+            entryOffset = (s16) (entryOffset - 512);
+        }
+        scaledOffset = entryOffset * spreadRemaining;
+        scaledOffset = (s32) scaledOffset;
+        spreadShift = scaledOffset * 16;
+        spreadShift = spreadShift >> 16;
+        DrawMatrixEntryOnScreen(entry, mPos.mUnk_00 - spreadShift, mPos.mUnk_02, mScreen, mPriority, matrix);
+    } while ((entry++)->mUnk_06 != 0xffff);
+}
+
+void TouchButton::StartPulseWithBurst() {
+    s32 i;
+    mProgress = 0;
+    mProgressEnd = (mEntryCount + 1) << 14;
+    mHandlerFunc = data_ov127_020b1788;
+    mDrawFunc = gDrawEntriesPulseFunc;
     UnkStruct_020030d8 a;
     a.mUnk_04 = 0;
     a.mUnk_08 = -0x2000;
@@ -644,75 +711,147 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     }
 }
 
-void TouchButton::AdvanceSlideThenEnable() {
-    if (func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
-        mIsEnabled = 1;
+void TouchButton::func_ov127_0209b6a8() {
+    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
+        mProgress = 0;
     }
 }
 
-void TouchButton::StartSlideFromRight() {
-    mPos.mUnk_00 = 320;
+void TouchButton::DrawEntriesPulse() {
+    Unk0200bed4A *entry = mEntries;
+    s32 wavePosition = mProgress >> 2;
+    s32 entryPosition = 0x1000;
+    s32 distance;
+    s32 inverseScale;
+    do {
+        distance = wavePosition - entryPosition;
+        inverseScale = 0x1000;
+        if (distance < 0) {
+            distance = -distance;
+        }
+        if (distance < 0x1000) {
+            inverseScale += (s32) (((s64) (0x1000 - distance) * 0x400 + 0x800) >> 12);
+        }
+        inverseScale = FX_Inv(inverseScale);
+        s32 matrix[4] = {0};
+        matrix[0] = inverseScale;
+        matrix[3] = inverseScale;
+        DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, matrix);
+        entryPosition += 0x1000;
+    } while ((entry++)->mUnk_06 != 0xffff);
 }
 
-void TouchButton::func_ov127_0209c8dc() {
-    if (func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall)) {
-        mIsEnabled = 1;
-    }
-}
-
-void TouchButton::StartSlideFromLeft() {
-    mPos.mUnk_00 = -64;
-}
-
-BOOL TouchButton::AdvanceSlideVertical() {
-    return func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
-}
-
-void TouchButton::StartSlideFromBottom() {
-    mPos.mUnk_02 = 200;
-}
-
-BOOL TouchButton::func_ov127_0209c93c() {
-    return func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
-}
-
-void TouchButton::StartSlideFromTop() {
-    mPos.mUnk_02 = -8;
-}
-
-TouchButton::TouchButton() {
-    mKind = 47;
-}
-
-void TouchButton::DrawEntriesBobbing() {
-    Unk020b7260A positions[2];
-    ((Unk020b7260A *) positions)->mUnk_00 = mPos.mUnk_00;
-    positions[0].mUnk_02 = mPos.mUnk_02;
-    positions[1].mUnk_00 = mPos.mUnk_00;
-    positions[1].mUnk_02 = mPos.mUnk_02;
-    if (mProgress != mProgressEnd && mProgress != 0) {
-        positions[0].mUnk_02 -= data_02080304[((u16) mProgress >> 4) * 2] >> 11;
-        positions[1].mUnk_02 -= data_02080304[((u16) (mProgress - 0x4000) >> 4) * 2] >> 11;
-    } else if (mProgress == 0) {
-        positions[1].mUnk_02 -= data_02080304[0x1800] >> 11;
-    }
-    DrawEntriesOnScreen(mEntries, positions[0].mUnk_00, positions[0].mUnk_02, mScreen, mPriority);
-}
-
-void TouchButton::AdvanceSlideDownThenBob() {
-    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 8)) {
-        func_02043464(&mProgress, mProgressEnd, 0x800);
-    }
-}
-
-void TouchButton::StartSlideDownAndBob() {
+void TouchButton::StartSlideFromAboveScreen() {
     mProgress = 0;
-    mProgressEnd = 0x8000;
-    mPos.mUnk_02 = -32;
-    if (mScreen == -1) {
-        mScreen = 0;
+    mPos.mUnk_02 = -(gScreenGap + 0x60);
+}
+
+void TouchButton::AdvanceFramesThenSlideAndRock() {
+    if (mProgress < 48) {
+        mProgress++;
+        return;
     }
-    mHandlerFunc = gAdvanceSlideDownThenBobFunc;
+    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 16)) {
+        EnterRockingState();
+    }
+}
+
+void TouchButton::EnterRockingState() {
+    mProgress = 0;
+    mProgressEnd = 0x27000;
+    mHandlerFunc = gAdvanceProgressCycleFunc;
+    mDrawFunc = gDrawEntriesRockingFunc;
+}
+
+void TouchButton::AdvanceProgressCycle() {
+    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
+        mProgress = 0;
+    }
+}
+
+void TouchButton::DrawEntriesRocking() {
+    Unk0200bed4A *entry = mEntries;
+    s32 angle = (u16) mProgress;
+    s32 matrix[4];
+    s32 rockAngle;
+    s32 rockSine;
+    do {
+        s32 tableValue = data_02080304[(angle >> 4) * 2];
+        rockAngle = ((s64) tableValue * 0x800 + 0x800) >> 12;
+        tableValue = data_02080304[((u16) rockAngle >> 4) * 2 + 1];
+        rockSine = data_02080304[((u16) rockAngle >> 4) * 2];
+        matrix[0] = ((s64) tableValue * 0x1000 + 0x800) >> 12;
+        matrix[3] = matrix[0];
+        matrix[1] = ((s64) rockSine * 0x1000 + 0x800) >> 12;
+        matrix[2] = -matrix[1];
+        DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, matrix);
+        angle = (u16) (angle + 0x4000);
+    } while ((entry++)->mUnk_06 != 0xffff);
+}
+
+void TouchButton::NopHandler() {}
+
+void TouchButton::DrawEntriesAndNumber() {
+    s32 number;
+    s32 currentColumn;
+    s32 numberColumn = mEntries->mX;
+    s32 numberWidth;
+    s32 power;
+    s32 labelColumn;
+    currentColumn = mPos.mUnk_00;
+    currentColumn = (s16) currentColumn;
+    currentColumn = (u32) currentColumn;
+    number = func_ov127_02099664() + 1;
+    number = (s32) number;
+    if (numberColumn > 256) {
+        numberColumn -= 512;
+    }
+    if (numberColumn < 0) {
+        numberColumn = -numberColumn;
+    }
+    numberColumn = mPos.mUnk_00 + numberColumn + 16;
+    numberWidth = 16;
+    power = 1;
+    if (number > 1) {
+        do {
+            power = power * 10;
+            numberWidth += 16;
+        } while (power < number);
+    }
+    numberColumn -= numberWidth >> 1;
+    labelColumn = currentColumn - (numberWidth >> 1);
+    labelColumn = (s32) labelColumn;
+    DrawEntriesOnScreen(mEntries, labelColumn, mPos.mUnk_02, mScreen, mPriority);
+    DrawNumberUncapped(numberColumn, mPos.mUnk_02, number, mScreen, mPriority, 2, 0);
+}
+
+void TouchButton::StartSlideFromRightAndProgress() {
+    mPos.mUnk_00 = 320;
+    mProgress = 0;
+    mProgressEnd = 30;
+}
+
+BOOL TouchButton::AdvanceSlideHorizontal() {
+    return func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall);
+}
+
+void TouchButton::DrawEntriesAndPlayerMarker() {
+    s32 player = mKind - 28;
+    s32 entryOffset = mEntries->mX;
+    s32 markerColumn;
+    s32 shiftedColumn;
+    if (entryOffset > 256) {
+        entryOffset -= 512;
+    }
+    shiftedColumn = mPos.mUnk_00 + entryOffset;
+    entryOffset = shiftedColumn;
+    if (data_0203bcd4 == 74) {
+        markerColumn = entryOffset - 16;
+    } else {
+        markerColumn = entryOffset - 12;
+    }
+    DrawEntriesOnScreen(mEntries, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
+    DrawEntriesOnScreen(data_ov127_020b6ef0[player], markerColumn, mPos.mUnk_02, mScreen, mPriority);
 }
 
 void TouchButton::DrawEntriesAndPlayerEntries() {
@@ -764,174 +903,35 @@ void TouchButton::DrawEntriesAndPlayerEntries() {
     }
 }
 
-void TouchButton::DrawEntriesAndPlayerMarker() {
-    s32 player = mKind - 28;
-    s32 entryOffset = mEntries->mX;
-    s32 markerColumn;
-    s32 shiftedColumn;
-    if (entryOffset > 256) {
-        entryOffset -= 512;
-    }
-    shiftedColumn = mPos.mUnk_00 + entryOffset;
-    entryOffset = shiftedColumn;
-    if (data_0203bcd4 == 74) {
-        markerColumn = entryOffset - 16;
-    } else {
-        markerColumn = entryOffset - 12;
-    }
-    DrawEntriesOnScreen(mEntries, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority);
-    DrawEntriesOnScreen(data_ov127_020b6ef0[player], markerColumn, mPos.mUnk_02, mScreen, mPriority);
-}
-
-BOOL TouchButton::AdvanceSlideHorizontal() {
-    return func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall);
-}
-
-void TouchButton::StartSlideFromRightAndProgress() {
-    mPos.mUnk_00 = 320;
+void TouchButton::StartSlideDownAndBob() {
     mProgress = 0;
-    mProgressEnd = 30;
+    mProgressEnd = 0x8000;
+    mPos.mUnk_02 = -32;
+    if (mScreen == -1) {
+        mScreen = 0;
+    }
+    mHandlerFunc = gAdvanceSlideDownThenBobFunc;
 }
 
-void TouchButton::DrawEntriesAndNumber() {
-    s32 number;
-    s32 currentColumn;
-    s32 numberColumn = mEntries->mX;
-    s32 numberWidth;
-    s32 power;
-    s32 labelColumn;
-    currentColumn = mPos.mUnk_00;
-    currentColumn = (s16) currentColumn;
-    currentColumn = (u32) currentColumn;
-    number = func_ov127_02099664() + 1;
-    number = (s32) number;
-    if (numberColumn > 256) {
-        numberColumn -= 512;
-    }
-    if (numberColumn < 0) {
-        numberColumn = -numberColumn;
-    }
-    numberColumn = mPos.mUnk_00 + numberColumn + 16;
-    numberWidth = 16;
-    power = 1;
-    if (number > 1) {
-        do {
-            power = power * 10;
-            numberWidth += 16;
-        } while (power < number);
-    }
-    numberColumn -= numberWidth >> 1;
-    labelColumn = currentColumn - (numberWidth >> 1);
-    labelColumn = (s32) labelColumn;
-    DrawEntriesOnScreen(mEntries, labelColumn, mPos.mUnk_02, mScreen, mPriority);
-    DrawNumberUncapped(numberColumn, mPos.mUnk_02, number, mScreen, mPriority, 2, 0);
-}
-
-void TouchButton::NopHandler() {}
-
-void TouchButton::DrawEntriesRocking() {
-    Unk0200bed4A *entry = mEntries;
-    s32 angle = (u16) mProgress;
-    s32 matrix[4];
-    s32 rockAngle;
-    s32 rockSine;
-    do {
-        s32 tableValue = data_02080304[(angle >> 4) * 2];
-        rockAngle = ((s64) tableValue * 0x800 + 0x800) >> 12;
-        tableValue = data_02080304[((u16) rockAngle >> 4) * 2 + 1];
-        rockSine = data_02080304[((u16) rockAngle >> 4) * 2];
-        matrix[0] = ((s64) tableValue * 0x1000 + 0x800) >> 12;
-        matrix[3] = matrix[0];
-        matrix[1] = ((s64) rockSine * 0x1000 + 0x800) >> 12;
-        matrix[2] = -matrix[1];
-        DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, matrix);
-        angle = (u16) (angle + 0x4000);
-    } while ((entry++)->mUnk_06 != 0xffff);
-}
-
-void TouchButton::AdvanceProgressCycle() {
-    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
-        mProgress = 0;
+void TouchButton::AdvanceSlideDownThenBob() {
+    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 8)) {
+        func_02043464(&mProgress, mProgressEnd, 0x800);
     }
 }
 
-void TouchButton::EnterRockingState() {
-    mProgress = 0;
-    mProgressEnd = 0x27000;
-    mHandlerFunc = gAdvanceProgressCycleFunc;
-    mDrawFunc = gDrawEntriesRockingFunc;
-}
-
-void TouchButton::AdvanceFramesThenSlideAndRock() {
-    if (mProgress < 48) {
-        mProgress++;
-        return;
+void TouchButton::DrawEntriesBobbing() {
+    Unk020b7260A positions[2];
+    ((Unk020b7260A *) positions)->mUnk_00 = mPos.mUnk_00;
+    positions[0].mUnk_02 = mPos.mUnk_02;
+    positions[1].mUnk_00 = mPos.mUnk_00;
+    positions[1].mUnk_02 = mPos.mUnk_02;
+    if (mProgress != mProgressEnd && mProgress != 0) {
+        positions[0].mUnk_02 -= data_02080304[((u16) mProgress >> 4) * 2] >> 11;
+        positions[1].mUnk_02 -= data_02080304[((u16) (mProgress - 0x4000) >> 4) * 2] >> 11;
+    } else if (mProgress == 0) {
+        positions[1].mUnk_02 -= data_02080304[0x1800] >> 11;
     }
-    if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 16)) {
-        EnterRockingState();
-    }
-}
-
-void TouchButton::StartSlideFromAboveScreen() {
-    mProgress = 0;
-    mPos.mUnk_02 = -(gScreenGap + 0x60);
-}
-
-void TouchButton::DrawEntriesPulse() {
-    Unk0200bed4A *entry = mEntries;
-    s32 wavePosition = mProgress >> 2;
-    s32 entryPosition = 0x1000;
-    s32 distance;
-    s32 inverseScale;
-    do {
-        distance = wavePosition - entryPosition;
-        inverseScale = 0x1000;
-        if (distance < 0) {
-            distance = -distance;
-        }
-        if (distance < 0x1000) {
-            inverseScale += (s32) (((s64) (0x1000 - distance) * 0x400 + 0x800) >> 12);
-        }
-        inverseScale = FX_Inv(inverseScale);
-        s32 matrix[4] = {0};
-        matrix[0] = inverseScale;
-        matrix[3] = inverseScale;
-        DrawMatrixEntryOnScreen(entry, mPos.mUnk_00, mPos.mUnk_02, mScreen, mPriority, matrix);
-        entryPosition += 0x1000;
-    } while ((entry++)->mUnk_06 != 0xffff);
-}
-
-void TouchButton::func_ov127_0209b6a8() {
-    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
-        mProgress = 0;
-    }
-}
-
-void TouchButton::StartPulseWithBurst() {
-    s32 i;
-    mProgress = 0;
-    mProgressEnd = (mEntryCount + 1) << 14;
-    mHandlerFunc = data_ov127_020b1788;
-    mDrawFunc = gDrawEntriesPulseFunc;
-    UnkStruct_020030d8 a;
-    a.mUnk_04 = 0;
-    a.mUnk_08 = -0x2000;
-    UnkStruct_020030d8 b;
-    b.mUnk_04 = 0;
-    b.mUnk_08 = -0x1800;
-    UnkStruct_020030d8 c;
-    c.mUnk_04 = 0;
-    c.mUnk_08 = -0x4000;
-    UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
-    static UnkStruct_020030d8 gravity(0, 0xc0);
-    for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = center.func_02045ff4(&c.mUnk_04);
-        a.func_02045c28(0x800);
-        c.func_02045c28(0x800);
-        UnkStruct_020030d8 velocity = b.func_02045ff4(&a.mUnk_04);
-        u32 randomBits = func_020442b0(&data_0208b5e8.mUnk_00) & 0x7fffffff;
-        AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
-    }
+    DrawEntriesOnScreen(mEntries, positions[0].mUnk_00, positions[0].mUnk_02, mScreen, mPriority);
 }
 
 void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle) {

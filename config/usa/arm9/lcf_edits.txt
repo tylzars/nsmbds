@@ -4314,7 +4314,7 @@ alias func_ov120_0218d9dc _Z19func_ov120_0218d9dcv 0
 alias func_ov120_0218da30 _Z19func_ov120_0218da30v 0
 alias func_ov120_0218da84 _Z19func_ov120_0218da84v 0
 alias func_ov120_0218dad8 _Z19func_ov120_0218dad8v 0
-alias func_ov120_0218db2c __arraydtor$5109 0
+alias func_ov120_0218db2c __arraydtor$3547 0
 
 alias func_ov110_021899e0 _ZN18UnkStruct_0218a814D1Ev 0
 alias func_ov110_02189a80 _ZN18UnkStruct_0218a814D0Ev 0
@@ -4510,6 +4510,7 @@ alias data_0203968c _ZTV18UnkStruct_020031f0 8
 alias data_0203bce0 _ZTV18UnkStruct_0203bce0 8
 alias data_ov129_021191fc _ZTV18UnkStruct_020ccd94 8
 alias data_ov129_02119630 _ZTV18UnkStruct_020d3018 8
+alias data_ov129_02119428 _ZTV18UnkStruct_020d0b14 8
 
 alias func_ov002_020cc2e0 _ZN18UnkStruct_020cd2b8D1Ev 0
 alias func_ov002_020cc300 _ZN18UnkStruct_020cd2b8D0Ev 0

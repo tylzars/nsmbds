@@ -127,7 +127,13 @@ src/ov129/code_020d0448_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_020d0ae8_ov129.cpp:
-    .text       start:0x020d0ae8 end:0x020d3018
+    complete
+    .text       start:0x020d0ae8 end:0x020d0b14
+
+// provisional: file name and boundaries
+src/ov129/code_020d0b14_ov129.cpp:
+    complete
+    .text       start:0x020d0b14 end:0x020d3018
     .init       start:0x02116778 end:0x021169b0
     .rodata     start:0x02115144 end:0x02115410
     .ctor       start:0x0211834c end:0x02118350

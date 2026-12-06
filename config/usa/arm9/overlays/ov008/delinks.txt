@@ -28,15 +28,16 @@ src/ov008/code_020ccc04.cpp:
 
 // provisional: file name and boundaries
 src/ov008/code_020cd340.cpp:
-    .text       start:0x020cd3f8 end:0x020cd6e8
+    complete
+    .text       start:0x020cd3f8 end:0x020cd9ac
     .init       start:0x020e4d64 end:0x020e4de4
     .ctor       start:0x020e57e8 end:0x020e57ec
     .data       start:0x020e5988 end:0x020e5a2c
     .bss        start:0x020ee354 end:0x020ee374
 
 // provisional: file name and boundaries
-src/ov008/code_020cd6e8.cpp:
-    .text       start:0x020cd6e8 end:0x020d1544
+src/ov008/code_020cd9ac.cpp:
+    .text       start:0x020cd9ac end:0x020d1544
     .init       start:0x020e4de4 end:0x020e4f0c
     .rodata     start:0x020e2d34 end:0x020e2e3c
     .ctor       start:0x020e57ec end:0x020e57f0
@@ -61,7 +62,13 @@ src/ov008/code_020d2264.cpp:
 
 // provisional: file name and boundaries
 src/ov008/code_020daaac.cpp:
-    .text       start:0x020daaac end:0x020dbfe0
+    complete
+    .text       start:0x020daaac end:0x020db204
+
+// provisional: file name and boundaries
+src/ov008/code_020db204.cpp:
+    complete
+    .text       start:0x020db204 end:0x020dbfe0
     .init       start:0x020e53ec end:0x020e54cc
     .rodata     start:0x020e2e54 end:0x020e2e58
     .ctor       start:0x020e57f8 end:0x020e57fc
@@ -84,13 +91,14 @@ src/ov008/code_020dd21c_ov008.cpp:
 // provisional: file name and boundaries
 src/ov008/code_020dd9f8.cpp:
     complete
-    .text       start:0x020dd9f8 end:0x020ddd50
+    .text       start:0x020dd9f8 end:0x020ddd74
     .rodata     start:0x020e3fec end:0x020e40a0
     .data       start:0x020e9b68 end:0x020e9b78
 
 // provisional: file name and boundaries
-src/ov008/code_020ddd50.cpp:
-    .text       start:0x020ddd50 end:0x020de104
+src/ov008/code_020ddd74.cpp:
+    complete
+    .text       start:0x020ddd74 end:0x020de104
     .data       start:0x020e9b78 end:0x020e9be0
 
 // provisional: file name and boundaries
@@ -104,6 +112,7 @@ src/ov008/code_020de104_ov008.cpp:
 
 // provisional: file name and boundaries
 src/ov008/code_020df110.cpp:
+    complete
     .text       start:0x020df110 end:0x020e0410
     .init       start:0x020e56ec end:0x020e573c
     .ctor       start:0x020e5804 end:0x020e5808

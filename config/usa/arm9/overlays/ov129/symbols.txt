@@ -500,8 +500,8 @@ _ZN18UnkStruct_020ccd947func_v9Ev kind:function(arm,size=0x50) addr:0x020d0390
 _ZN18UnkStruct_020ccd947func_v6Ev kind:function(arm,size=0x68) addr:0x020d03e0
 _ZN18UnkStruct_020ccd947func_v0Ev kind:function(arm,size=0x6a0) addr:0x020d0448
 _Z19func_ov129_020d0ae8v kind:function(arm,size=0x2c) addr:0x020d0ae8
-_ZN18UnkStruct_020d0b14D1Ev kind:function(arm,size=0x20) addr:0x020d0b14
-_ZN18UnkStruct_020d0b14D0Ev kind:function(arm,size=0x28) addr:0x020d0b34
+_ZN18UnkStruct_020d0b14D1Ev kind:function(arm,size=0x20) addr:0x020d0b14 weak
+_ZN18UnkStruct_020d0b14D0Ev kind:function(arm,size=0x28) addr:0x020d0b34 weak
 _ZN18UnkStruct_020d0b1418WriteZoneTileBlockEi kind:function(arm,size=0x174) addr:0x020d0b5c
 _ZN18UnkStruct_020d0b1425StopZoneTileBlockAndWriteEi kind:function(arm,size=0x1c) addr:0x020d0cd0
 _ZN18UnkStruct_020d0b1425AdvanceZoneTileBlockImageEi kind:function(arm,size=0x9c) addr:0x020d0cec
@@ -2090,7 +2090,7 @@ __sinit_ov129_02116298 kind:function(arm,size=0x4) addr:0x02116298
 __sinit_ov129_0211629c kind:function(arm,size=0x194) addr:0x0211629c
 __sinit_ov129_02116430 kind:function(arm,size=0x17c) addr:0x02116430
 __sinit_code_020ccd94_ov129.cpp kind:function(arm,size=0x1cc) addr:0x021165ac local
-__sinit_ov129_02116778 kind:function(arm,size=0x238) addr:0x02116778
+__sinit_code_020d0b14_ov129.cpp kind:function(arm,size=0x238) addr:0x02116778 local
 __sinit_code_020d3018_ov129.cpp kind:function(arm,size=0x150) addr:0x021169b0 local
 __sinit_ov129_02116b00 kind:function(arm,size=0x98) addr:0x02116b00
 __sinit_ov129_02116b98 kind:function(arm,size=0x2ac) addr:0x02116b98
@@ -2108,7 +2108,7 @@ __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 lo
 .p__sinit_ov129_0211629c kind:data(word) addr:0x02118340
 .p__sinit_ov129_02116430 kind:data(word) addr:0x02118344
 .p__sinit_code_020ccd94_ov129.cpp kind:data(word) addr:0x02118348 local
-.p__sinit_ov129_02116778 kind:data(word) addr:0x0211834c
+.p__sinit_code_020d0b14_ov129.cpp kind:data(word) addr:0x0211834c local
 .p__sinit_code_020d3018_ov129.cpp kind:data(word) addr:0x02118350 local
 .p__sinit_ov129_02116b00 kind:data(word) addr:0x02118354
 .p__sinit_ov129_02116b98 kind:data(word) addr:0x02118358
@@ -3722,7 +3722,7 @@ gZoneTileBlockStateFuncs kind:bss addr:0x02121c90
 gPieceGameStateFuncs kind:bss addr:0x02121ca8
 gPieceStepFuncs kind:bss addr:0x02121cc0
 gEntranceActorStateFuncs kind:bss addr:0x02121ce0
-gPieceStateFuncs kind:bss addr:0x02121d00
+gPieceStateFuncs kind:bss(size=0x38) addr:0x02121d00
 gBallStepFuncs kind:bss addr:0x02121d38
 gPaddleStateFuncs kind:bss addr:0x02121d48
 gBallGameStateFuncs kind:bss addr:0x02121d58

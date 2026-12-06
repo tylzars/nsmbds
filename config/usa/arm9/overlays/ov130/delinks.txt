@@ -85,6 +85,7 @@ src/ov130/code_0212883c_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02129f24_ov130.cpp:
+    complete
     .text       start:0x02129f24 end:0x0212d70c
     .init       start:0x02137d50 end:0x02137d74
     .rodata     start:0x02137c2c end:0x02137c80
@@ -108,6 +109,7 @@ src/ov130/code_0212eaec_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_0212ff1c_ov130.cpp:
+    complete
     .text       start:0x0212ff1c end:0x02132020
     .init       start:0x02137d74 end:0x02137d8c
     .rodata     start:0x02137cb0 end:0x02137cc0

@@ -287,9 +287,9 @@ _ZN10FallMarker9DrawImageEv kind:function(arm,size=0xa0) addr:0x020a4cac
 _ZN10FallMarker18AdvanceSwayAndRiseEv kind:function(arm,size=0xac) addr:0x020a4d4c
 _ZN10FallMarker11ClearActiveEv kind:function(arm,size=0xc) addr:0x020a4df8
 _Z13AddFallMarkerii kind:function(arm,size=0x11c) addr:0x020a4e04
-__arraydtor$3543 kind:function(arm,size=0x24) addr:0x020a4f20
-_ZN10FallMarkerD1Ev kind:function(arm,size=0x14) addr:0x020a4f44
-_ZN10FallMarkerC1Ev kind:function(arm,size=0x14) addr:0x020a4f58
+__arraydtor$960 kind:function(arm,size=0x24) addr:0x020a4f20 local
+_ZN10FallMarkerD1Ev kind:function(arm,size=0x14) addr:0x020a4f44 weak
+_ZN10FallMarkerC1Ev kind:function(arm,size=0x14) addr:0x020a4f58 weak
 _ZN12RibbonTarget7func_v4Ev kind:function(arm,size=0xc) addr:0x020a4f6c
 _ZN12RibbonTargetC2Ev kind:function(arm,size=0x24) addr:0x020a4f78
 _Z18GetMicStateIfSetupv kind:function(arm,size=0x18) addr:0x020a4f9c
@@ -310,7 +310,7 @@ _ZN8MicState21InitMicSampleAnalysisEv kind:function(arm,size=0x64) addr:0x020a6c
 _Z21GetMicSampleAmplitudei kind:function(arm,size=0x1c) addr:0x020a6ca0
 _Z22ClampMicSampleHalfwordj kind:function(arm,size=0x18) addr:0x020a6cbc
 _Z14ClampMicSamplej kind:function(arm,size=0xc) addr:0x020a6cd4
-gDrawingBgPalette kind:data(any) addr:0x020a6ce0
+gDrawingBgPalette kind:data(word[8]) addr:0x020a6ce0
 gSlotFirstTiles kind:data(any) addr:0x020a6d00
 gFacingPoint kind:data(any) addr:0x020a6d0c
 gLightPatternFrameCounts kind:data(any) addr:0x020a6d18
@@ -329,16 +329,16 @@ gStartLayouts kind:data(any) addr:0x020a746c
 gLateAppearRecords kind:data(any) addr:0x020a7cdc
 gModelDrawScale kind:data(any) addr:0x020a854c
 gStartTable kind:data(any) addr:0x020a8558
-__sinit_ov127_020a8774 kind:function(arm,size=0x14) addr:0x020a8774
+__sinit_code_020986e0_ov127.cpp kind:function(arm,size=0x14) addr:0x020a8774 local
 __sinit_ov127_020a8788 kind:function(arm,size=0x7b8) addr:0x020a8788
 __sinit_ov127_020a8f40 kind:function(arm,size=0x64) addr:0x020a8f40
 __sinit_ov127_020a8fa4 kind:function(arm,size=0x12c) addr:0x020a8fa4
-__sinit_ov127_020a90d0 kind:function(arm,size=0x50) addr:0x020a90d0
-.p__sinit_ov127_020a8774 kind:data(word) addr:0x020a9120
+__sinit_code_020a4bf4_ov127.cpp kind:function(arm,size=0x50) addr:0x020a90d0 local
+.p__sinit_code_020986e0_ov127.cpp kind:data(word) addr:0x020a9120 local
 .p__sinit_ov127_020a8788 kind:data(word) addr:0x020a9124
 .p__sinit_ov127_020a8f40 kind:data(word) addr:0x020a9128
 .p__sinit_ov127_020a8fa4 kind:data(word) addr:0x020a912c
-.p__sinit_ov127_020a90d0 kind:data(word) addr:0x020a9130
+.p__sinit_code_020a4bf4_ov127.cpp kind:data(word) addr:0x020a9130 local
 data_ov127_020a9140 kind:data(any) addr:0x020a9140
 data_ov127_020a92b8 kind:data(any) addr:0x020a92b8
 data_ov127_020a9434 kind:data(any) addr:0x020a9434
@@ -1220,7 +1220,7 @@ gCurrentCameraIndex kind:bss addr:0x020b6f48
 gDotRowScratch kind:bss addr:0x020b6f4c
 gActiveScene kind:bss addr:0x020b6f50
 gScreenGap kind:bss addr:0x020b6f54
-gSceneForwarder kind:bss addr:0x020b6f58
+gSceneForwarder kind:bss(size=0x8) addr:0x020b6f58
 data_ov127_020b6f60 kind:bss addr:0x020b6f60
 gShownPlayerMask kind:bss addr:0x020b6f64
 data_ov127_020b6f68 kind:bss addr:0x020b6f68
@@ -1315,7 +1315,7 @@ data_ov127_020b880c kind:bss addr:0x020b880c
 gFallOutCount kind:bss addr:0x020b8818
 gFallMarkerImages kind:bss addr:0x020b881c
 @3681 kind:bss addr:0x020b8820 local
-gFallMarkers kind:bss addr:0x020b882c
+gFallMarkers kind:bss(size=0x78) addr:0x020b882c
 gMicState kind:bss addr:0x020b88a4
 data_ov127_020b88d8 kind:bss(size=0xc) addr:0x020b88d8
 gMicLevel kind:bss(size=0x1) addr:0x020b88e4
@@ -1327,4 +1327,4 @@ gMicCrossingRate kind:bss addr:0x020b88f8
 gMicPeriodBuckets kind:bss addr:0x020b88fc
 gMicLoudCount kind:bss addr:0x020b8900
 gMicLongestPeriods kind:bss addr:0x020b8904
-_ZTV18UnkStruct_02099be0 kind:data(any) addr:0x020b16e4
+_ZTV18UnkStruct_02099be0 kind:data(word[31]) addr:0x020b16e4

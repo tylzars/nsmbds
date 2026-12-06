@@ -306,7 +306,7 @@ _Z19func_ov054_0215fea8v kind:function(arm,size=0x28) addr:0x0215fea8
 _ZN18UnkStruct_0215fed019func_ov054_0215fed0EP18UnkStruct_02039208 kind:function(arm,size=0x248) addr:0x0215fed0
 _ZN18UnkStruct_0215fed019func_ov054_02160118Ev kind:function(arm,size=0x54) addr:0x02160118
 _ZN18UnkStruct_0215fed019func_ov054_0216016cEv kind:function(arm,size=0x2c0) addr:0x0216016c
-__arraydtor$6267 kind:function(arm,size=0x24) addr:0x0216042c
+__arraydtor$2770 kind:function(arm,size=0x24) addr:0x0216042c local
 _ZN18UnkStruct_0215fed019func_ov054_02160450Ev kind:function(arm,size=0xf8) addr:0x02160450
 _ZN18UnkStruct_0215fed019func_ov054_02160548Ev kind:function(arm,size=0x8c) addr:0x02160548
 _ZN18UnkStruct_0215fed019func_ov054_021605d4Eii kind:function(arm,size=0x50) addr:0x021605d4
@@ -1242,7 +1242,7 @@ data_ov054_021718a8 kind:bss addr:0x021718a8
 data_ov054_021718b8 kind:bss(size=0x50) addr:0x021718b8
 _ZGVv1$6363 kind:bss addr:0x02171908 local
 @6365 kind:bss addr:0x0217190c local
-v1$6363 kind:bss addr:0x02171918 local
+v1$6363 kind:bss(size=0x3c) addr:0x02171918 local
 data_ov054_02171954 kind:bss addr:0x02171954
 data_ov054_0217199c kind:bss(size=0xc80) addr:0x0217199c
 data_ov054_0217261c kind:bss(size=0x8) addr:0x0217261c

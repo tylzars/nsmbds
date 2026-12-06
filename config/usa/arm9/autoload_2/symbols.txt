@@ -1775,7 +1775,7 @@ data_020851f8 kind:data(byte[2]) addr:0x020851f8
 data_020851fc kind:data(byte[2]) addr:0x020851fc
 data_02085200 kind:data(byte[2]) addr:0x02085200
 data_02085204 kind:data(any) addr:0x02085204
-data_02085208 kind:data(any) addr:0x02085208
+data_02085208 kind:data(word[6]) addr:0x02085208
 data_02085220 kind:data(any) addr:0x02085220
 data_02085224 kind:data(any) addr:0x02085224
 data_02085228 kind:data(any) addr:0x02085228

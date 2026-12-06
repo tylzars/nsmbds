@@ -11,10 +11,11 @@ src/ov127/code_020a9140_ov127.cpp:
 
 // provisional: file name and boundaries
 src/ov127/code_020986e0_ov127.cpp:
+    complete
     .text       start:0x020986e0 end:0x02099c38
     .init       start:0x020a8774 end:0x020a8788
-    .ctor       start:0x020a9120 end:0x020a9124
     .rodata     start:0x020a6ce0 end:0x020a6d00
+    .ctor       start:0x020a9120 end:0x020a9124
     .data       start:0x020b16cc end:0x020b1760
     .bss        start:0x020b6f20 end:0x020b6f60
 
@@ -68,6 +69,7 @@ src/ov127/code_020a34c4_ov127.cpp:
 
 // provisional: file name and boundaries
 src/ov127/code_020a4bf4_ov127.cpp:
+    complete
     .text       start:0x020a4bf4 end:0x020a4f6c
     .init       start:0x020a90d0 end:0x020a9120
     .ctor       start:0x020a9130 end:0x020a9134

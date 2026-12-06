@@ -8,66 +8,6 @@ s32 gFallOutCount;
 void **gFallMarkerImages;
 FallMarker gFallMarkers[3];
 
-void DrawFallMarkers() {
-    s32 i;
-    for (i = 2; i >= 0; i--) {
-        gFallMarkers[i].DrawImage();
-    }
-}
-
-void AdvanceFallMarkers() {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        gFallMarkers[i].AdvanceSwayAndRise();
-    }
-}
-
-void ResetFallMarkers(s32 fallOutCount, void **imageTable) {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        gFallMarkers[i].ClearActive();
-    }
-    gFallOutCount = fallOutCount;
-    gFallMarkerImages = imageTable;
-}
-
-void FallMarker::DrawImage() {
-    void *image;
-    if (mIsActive == 0) {
-        return;
-    }
-    if (gFallMarkerImages != 0) {
-        image = gFallMarkerImages[mImageIndex];
-    } else {
-        image = data_ov127_020b381c[mImageIndex];
-    }
-    DrawEntriesOnLower(
-        image, (mPos.mUnk_04 + MUL_FIXED12_ROUNDED(mSwayAmplitude, data_02080304[((u16) mSwayAngle >> 4) * 2])) >> 12,
-        mPos.mUnk_08 >> 12, -1, -1);
-}
-
-void FallMarker::AdvanceSwayAndRise() {
-    if (mIsActive == 0) {
-        return;
-    }
-    mSwayAngle = mSwayAngle + 0x200;
-    mSwayAmplitude = MUL_FIXED12_ROUNDED(mSwayAmplitude, mSwayAmplitudeFactor);
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 - 64;
-    func_02043464(&mSwayAmplitudeFactor, 0x800, 16);
-    if (func_0204354c(&mTimer, 0, 1)) {
-        if (mImageIndex != 2) {
-            mIsActive = 0;
-        }
-        return;
-    }
-    mPos.mUnk_04 = mPos.mUnk_04 + mVelocity.mUnk_04;
-    mPos.mUnk_08 = mPos.mUnk_08 + mVelocity.mUnk_08;
-}
-
-void FallMarker::ClearActive() {
-    mIsActive = 0;
-}
-
 void AddFallMarker(s32 screenColumn, s32 screenRow) {
     s32 i;
     s32 clampedHorizontal;
@@ -96,5 +36,65 @@ void AddFallMarker(s32 screenColumn, s32 screenRow) {
             gFallOutCount++;
             return;
         }
+    }
+}
+
+void FallMarker::ClearActive() {
+    mIsActive = 0;
+}
+
+void FallMarker::AdvanceSwayAndRise() {
+    if (mIsActive == 0) {
+        return;
+    }
+    mSwayAngle = mSwayAngle + 0x200;
+    mSwayAmplitude = MUL_FIXED12_ROUNDED(mSwayAmplitude, mSwayAmplitudeFactor);
+    mVelocity.mUnk_08 = mVelocity.mUnk_08 - 64;
+    func_02043464(&mSwayAmplitudeFactor, 0x800, 16);
+    if (func_0204354c(&mTimer, 0, 1)) {
+        if (mImageIndex != 2) {
+            mIsActive = 0;
+        }
+        return;
+    }
+    mPos.mUnk_04 = mPos.mUnk_04 + mVelocity.mUnk_04;
+    mPos.mUnk_08 = mPos.mUnk_08 + mVelocity.mUnk_08;
+}
+
+void FallMarker::DrawImage() {
+    void *image;
+    if (mIsActive == 0) {
+        return;
+    }
+    if (gFallMarkerImages != 0) {
+        image = gFallMarkerImages[mImageIndex];
+    } else {
+        image = data_ov127_020b381c[mImageIndex];
+    }
+    DrawEntriesOnLower(
+        image, (mPos.mUnk_04 + MUL_FIXED12_ROUNDED(mSwayAmplitude, data_02080304[((u16) mSwayAngle >> 4) * 2])) >> 12,
+        mPos.mUnk_08 >> 12, -1, -1);
+}
+
+void ResetFallMarkers(s32 fallOutCount, void **imageTable) {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        gFallMarkers[i].ClearActive();
+    }
+    gFallOutCount = fallOutCount;
+    gFallMarkerImages = imageTable;
+}
+
+void AdvanceFallMarkers() {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        gFallMarkers[i].AdvanceSwayAndRise();
+    }
+}
+
+void DrawFallMarkers() {
+    s32 i;
+    for (i = 2; i >= 0; i--) {
+        gFallMarkers[i].DrawImage();
     }
 }

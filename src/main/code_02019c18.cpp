@@ -5,6 +5,8 @@
 #include "main/code_0201b518.h"
 #include "main/code_0200aed8.h"
 
+inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
+
 static inline Unk0201a544Fn func_0201a630_inline() {
     return &UnkStruct_0201a544::func_0201a630;
 }

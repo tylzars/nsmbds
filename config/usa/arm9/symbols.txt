@@ -314,8 +314,8 @@ _ZN18UnkStruct_0203ab6013func_0200a234Ejj kind:function(arm,size=0x7c) addr:0x02
 _ZN18UnkStruct_0203ab60D0Ev kind:function(arm,size=0x58) addr:0x0200a2b0
 _ZN18UnkStruct_0203ab60D1Ev kind:function(arm,size=0x50) addr:0x0200a308
 _ZN18UnkStruct_0203ab60C1Ev kind:function(arm,size=0x30) addr:0x0200a358
-__arraydtor$1713 kind:function(arm,size=0x24) addr:0x0200a388
-__arraydtor$1711 kind:function(arm,size=0x24) addr:0x0200a3ac
+__arraydtor$796 kind:function(arm,size=0x24) addr:0x0200a388 local
+__arraydtor$794 kind:function(arm,size=0x24) addr:0x0200a3ac local
 _Z13func_0200a3d0Pii kind:function(arm,size=0x5c) addr:0x0200a3d0
 _Z13func_0200a42cPii kind:function(arm,size=0x5c) addr:0x0200a42c
 _Z13func_0200a488Pjj kind:function(arm,size=0x40) addr:0x0200a488
@@ -1065,8 +1065,8 @@ _ZN18UnkStruct_0201fe7413func_0201fe74Ej kind:function(arm,size=0x14) addr:0x020
 _ZN18UnkStruct_0201fe7413func_0201fe88Ev kind:function(arm,size=0x14) addr:0x0201fe88
 _ZN18UnkStruct_0201fe7413func_0201fe9cEjjit kind:function(arm,size=0x1c) addr:0x0201fe9c
 _ZN18UnkStruct_0201fe7413func_0201feb8Ev kind:function(arm,size=0x68) addr:0x0201feb8
-_ZN18UnkStruct_0201ff20D1Ev kind:function(arm,size=0x20) addr:0x0201ff20
-_ZN18UnkStruct_0201ff20D0Ev kind:function(arm,size=0x28) addr:0x0201ff40
+_ZN18UnkStruct_0201ff20D1Ev kind:function(arm,size=0x20) addr:0x0201ff20 weak
+_ZN18UnkStruct_0201ff20D0Ev kind:function(arm,size=0x28) addr:0x0201ff40 weak
 _ZN18UnkStruct_020a0edc8func_v18Ei kind:function(arm,size=0x8) addr:0x0201ff68
 _ZN18UnkStruct_020a0edc8func_v19Ei kind:function(arm,size=0x10) addr:0x0201ff70
 _ZN18UnkStruct_0201ff207func_v7Ev kind:function(arm,size=0x44) addr:0x0201ff80
@@ -1333,8 +1333,8 @@ _Z13func_02024ee0v kind:function(thumb,size=0x8) addr:0x02024ee0
 _Z13func_02024ee8v kind:function(thumb,size=0x8) addr:0x02024ee8
 _ZN18UnkStruct_0203d2d0C2Ev kind:function(thumb,size=0x2c) addr:0x02024ef0
 _Z13func_02024f1cv kind:function(arm,size=0x24) addr:0x02024f1c
-_ZN18UnkStruct_0203d330D1Ev kind:function(arm,size=0x38) addr:0x02024f40
-_ZN18UnkStruct_0203d330D0Ev kind:function(arm,size=0x40) addr:0x02024f78
+_ZN18UnkStruct_0203d330D1Ev kind:function(arm,size=0x38) addr:0x02024f40 weak
+_ZN18UnkStruct_0203d330D0Ev kind:function(arm,size=0x40) addr:0x02024f78 weak
 _ZN18UnkStruct_0203d3307func_v3Ev kind:function(arm,size=0x48) addr:0x02024fb8
 _ZN18UnkStruct_0203d3307func_v9Ev kind:function(arm,size=0x9c) addr:0x02025000
 _ZN18UnkStruct_0203d3307func_v6Ev kind:function(arm,size=0x34c) addr:0x0202509c
@@ -1378,11 +1378,11 @@ _Z13func_0202584cv kind:function(arm,size=0x2c) addr:0x0202584c
 @EX@020801c4 kind:data(word[3]) addr:0x02025a38
 __sinit_code_02006b64.cpp kind:function(arm,size=0x38) addr:0x02025a44 local
 __sinit_code_02025a7c.cpp kind:function(arm,size=0x4) addr:0x02025a7c local
-__sinit_02025a80 kind:function(arm,size=0x88) addr:0x02025a80
+__sinit_code_0200a234.cpp kind:function(arm,size=0x88) addr:0x02025a80 local
 __sinit_02025b08 kind:function(arm,size=0x4) addr:0x02025b08
 __sinit_02025b0c kind:function(arm,size=0x50) addr:0x02025b0c
-__sinit_02025b5c kind:function(arm,size=0x40) addr:0x02025b5c
-__sinit_02025b9c kind:function(arm,size=0x5c) addr:0x02025b9c
+__sinit_code_02010094.cpp kind:function(arm,size=0x40) addr:0x02025b5c local
+__sinit_code_02010c18.cpp kind:function(arm,size=0x5c) addr:0x02025b9c local
 __sinit_02025bf8 kind:function(arm,size=0x34) addr:0x02025bf8
 __sinit_02025c2c kind:function(arm,size=0x44) addr:0x02025c2c
 __sinit_02025c70 kind:function(arm,size=0x34) addr:0x02025c70
@@ -1437,11 +1437,11 @@ data_0203267c kind:data(any) addr:0x0203267c
 data_02037450 kind:data(any) addr:0x02037450
 __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_code_02025a7c.cpp kind:data(word) addr:0x02039174 local
-.p__sinit_02025a80 kind:data(word) addr:0x02039178
+.p__sinit_code_0200a234.cpp kind:data(word) addr:0x02039178 local
 .p__sinit_02025b08 kind:data(word) addr:0x0203917c
 .p__sinit_02025b0c kind:data(word) addr:0x02039180
-.p__sinit_02025b5c kind:data(word) addr:0x02039184
-.p__sinit_02025b9c kind:data(word) addr:0x02039188
+.p__sinit_code_02010094.cpp kind:data(word) addr:0x02039184 local
+.p__sinit_code_02010c18.cpp kind:data(word) addr:0x02039188 local
 .p__sinit_02025bf8 kind:data(word) addr:0x0203918c
 .p__sinit_02025c2c kind:data(word) addr:0x02039190
 .p__sinit_02025c70 kind:data(word) addr:0x02039194
@@ -1625,7 +1625,7 @@ data_0203a6c0 kind:data(any) addr:0x0203a6c0
 @3016 kind:data(byte[5]) addr:0x0203ab40 local
 @3156 kind:data(byte[9]) addr:0x0203ab48 local
 @3193 kind:data(word) addr:0x0203ab54 local
-_ZTV18UnkStruct_0203ab60 kind:data(any) addr:0x0203ab58
+_ZTV18UnkStruct_0203ab60 kind:data(word[4]) addr:0x0203ab58
 data_0203ab68 kind:data(any) addr:0x0203ab68
 data_0203ab6c kind:data(byte[1]) addr:0x0203ab6c
 data_0203ab70 kind:data(byte[1]) addr:0x0203ab70
@@ -1643,7 +1643,7 @@ data_0203aca4 kind:data(any) addr:0x0203aca4
 data_0203ace0 kind:data(any) addr:0x0203ace0
 data_0203ad1c kind:data(any) addr:0x0203ad1c
 data_0203ad6c kind:data(any) addr:0x0203ad6c
-data_0203ade8 kind:data(any) addr:0x0203ade8
+data_0203ade8 kind:data(word[33]) addr:0x0203ade8
 data_0203ae6c kind:data(byte[2]) addr:0x0203ae6c
 _ZTV18UnkStruct_02011968 kind:data(any) addr:0x0203ae70
 _ZTV18UnkStruct_02010b34 kind:data(any) addr:0x0203ae80
@@ -1764,7 +1764,7 @@ data_0203c8c8 kind:data(any) addr:0x0203c8c8
 data_0203c900 kind:data(any) addr:0x0203c900
 data_0203c960 kind:data(any) addr:0x0203c960
 data_0203cc44 kind:data(any) addr:0x0203cc44
-_ZTV18UnkStruct_0201ff20 kind:data(any) addr:0x0203cf28
+_ZTV18UnkStruct_0201ff20 kind:data(word[22]) addr:0x0203cf28
 data_0203cf80 kind:data(byte) addr:0x0203cf80
 _ZTV18UnkStruct_02023180 kind:data(any) addr:0x0203cf84
 _ZTV18UnkStruct_02021d20 kind:data(any) addr:0x0203cf94
@@ -1795,7 +1795,7 @@ _ZTV18UnkStruct_0203d2d0 kind:data(any) addr:0x0203d2c8
 data_0203d318 kind:data(any) addr:0x0203d318
 data_0203d31c kind:data(any) addr:0x0203d31c
 data_0203d320 kind:data(any) addr:0x0203d320
-_ZTV18UnkStruct_0203d330 kind:data(any) addr:0x0203d328
+_ZTV18UnkStruct_0203d330 kind:data(word[20]) addr:0x0203d328
 data_0203d378 kind:data(any) addr:0x0203d378
 data_0203d380 kind:data(any) addr:0x0203d380
 data_0203d388 kind:data(any) addr:0x0203d388

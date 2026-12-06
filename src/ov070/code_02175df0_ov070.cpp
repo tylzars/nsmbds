@@ -15,12 +15,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static const s32 data_ov070_unused[2] = {0, 0};
 
-inline void UnkStruct_02177634::func_v46() {
-    UnkStruct_020986e0::func_v46();
-    mUnk_340 = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
-}
-
 static inline BOOL func_ov070_0217606c_inline(UnkStruct_020986e0 *a) {
     UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) a;
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
@@ -387,6 +381,12 @@ void UnkStruct_02177634::func_v45() {
 
 void UnkStruct_02177634::func_v51() {
     UnkStruct_020986e0::func_v51();
+    mUnk_340 = 0;
+    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+}
+
+void UnkStruct_02177634::func_v46() {
+    UnkStruct_020986e0::func_v46();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }

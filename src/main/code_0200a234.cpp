@@ -11,6 +11,14 @@
 #include "main/code_02007f70.h"
 #include "code_02044cc8.h"
 
+UnkStruct_0203ab60::UnkStruct_0203ab60() {
+    mUnk_06 = 0;
+    mUnk_08 = 0xffff;
+    mUnk_0a = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+}
+
 UnkStruct_0203ab60::~UnkStruct_0203ab60() {
     mUnk_08 = 0xffff;
     mUnk_06 = 0;
@@ -20,14 +28,6 @@ UnkStruct_0203ab60::~UnkStruct_0203ab60() {
         mUnk_14 = 0;
         mUnk_0c = 0;
     }
-}
-
-UnkStruct_0203ab60::UnkStruct_0203ab60() {
-    mUnk_06 = 0;
-    mUnk_08 = 0xffff;
-    mUnk_0a = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
 }
 
 void *UnkStruct_0203ab60::func_0200a234(u32 a, u32 b) {

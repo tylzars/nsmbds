@@ -476,6 +476,6 @@ s32 data_02088874;
 OSMessage data_02088884[5];
 UnkStruct_02088898 data_02088898;
 OSMessageQueue data_020888b0;
-Unk020888e0 data_020888e0;
+Unk020888e0 data_020888e0 __attribute__((aligned(32)));
 UnkStruct_02088920 data_02088920;
 OSThread data_02088988;

@@ -15,7 +15,13 @@ src/ov059/code_021727e0_ov059.cpp:
 
 // provisional: file name and boundaries
 src/ov059/code_02172d98.cpp:
-    .text       start:0x02172d98 end:0x021737e0
+    complete
+    .text       start:0x02172d98 end:0x02172dd4
+
+// provisional: file name and boundaries
+src/ov059/code_02172dd4.cpp:
+    complete
+    .text       start:0x02172dd4 end:0x021737e0
     .data       start:0x021746e0 end:0x02174838
 
 // provisional: file name and boundaries

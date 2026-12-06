@@ -111,9 +111,9 @@ void func_0200e564(void) {
     }
 }
 
-UnkStruct_0200e514::~UnkStruct_0200e514() {}
-
 UnkStruct_0200e514::UnkStruct_0200e514() {}
+
+UnkStruct_0200e514::~UnkStruct_0200e514() {}
 
 void UnkStruct_0200e514::func_0200e510() {}
 
