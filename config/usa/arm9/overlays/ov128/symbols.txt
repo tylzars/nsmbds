@@ -851,8 +851,8 @@ _ZN18UnkStruct_020e60647func_v9Ev kind:function(arm,size=0x4c) addr:0x020e5b3c
 _ZN18UnkStruct_020e60647func_v6Ev kind:function(arm,size=0x144) addr:0x020e5b88
 _ZN18UnkStruct_020e60647func_v0Ev kind:function(arm,size=0x398) addr:0x020e5ccc
 _Z19func_ov128_020e6064v kind:function(arm,size=0x30) addr:0x020e6064
-_ZN18UnkStruct_020e6094D1Ev kind:function(arm,size=0x20) addr:0x020e6094
-_ZN18UnkStruct_020e6094D0Ev kind:function(arm,size=0x28) addr:0x020e60b4
+_ZN18UnkStruct_020e6094D1Ev kind:function(arm,size=0x20) addr:0x020e6094 weak
+_ZN18UnkStruct_020e6094D0Ev kind:function(arm,size=0x28) addr:0x020e60b4 weak
 _ZN18UnkStruct_020e609413DrawParticlesEv kind:function(arm,size=0x68) addr:0x020e60dc
 _ZN18UnkStruct_020e609416AdvanceParticlesEv kind:function(arm,size=0xc0) addr:0x020e6144
 _ZN18UnkStruct_020e609411AddParticleEiii kind:function(arm,size=0xe4) addr:0x020e6204
@@ -1361,7 +1361,7 @@ gRunnerStandImageShownFrames kind:data(any) addr:0x020fba84
 gRunnerLeftLimitsX kind:data(any) addr:0x020fba94
 gRunnerRightLimitsX kind:data(word[6]) addr:0x020fbaac
 gLargeStepOffsets kind:data(any) addr:0x020fbac4
-gSmallStepOffsets kind:data(any) addr:0x020fbad8
+gSmallStepOffsets kind:data(word[5]) addr:0x020fbad8
 gDasherFirstRunStates kind:data(any) addr:0x020fbaec
 gDasherStandFrameCounts kind:data(any) addr:0x020fbaf0
 gIntroActorStandImages kind:data(any) addr:0x020fbaf4
@@ -1402,7 +1402,7 @@ __sinit_code_020d93ac_ov128.cpp kind:function(arm,size=0x3b8) addr:0x020fca9c lo
 __sinit_ov128_020fce54 kind:function(arm,size=0xb8) addr:0x020fce54
 __sinit_code_020dcbc4_ov128.cpp kind:function(arm,size=0x294) addr:0x020fcf0c local
 __sinit_code_020e1574_ov128.cpp kind:function(arm,size=0x2d0) addr:0x020fd1a0 local
-__sinit_ov128_020fd470 kind:function(arm,size=0x314) addr:0x020fd470
+__sinit_code_020e6094_ov128.cpp kind:function(arm,size=0x314) addr:0x020fd470 local
 __sinit_code_020e90c0_ov128.cpp kind:function(arm,size=0x2c0) addr:0x020fd784 local
 __sinit_ov128_020fda44 kind:function(arm,size=0x188) addr:0x020fda44
 __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
@@ -1419,7 +1419,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_ov128_020fce54 kind:data(word) addr:0x020fddc0
 .p__sinit_code_020dcbc4_ov128.cpp kind:data(word) addr:0x020fddc4 local
 .p__sinit_code_020e1574_ov128.cpp kind:data(word) addr:0x020fddc8 local
-.p__sinit_ov128_020fd470 kind:data(word) addr:0x020fddcc
+.p__sinit_code_020e6094_ov128.cpp kind:data(word) addr:0x020fddcc local
 .p__sinit_code_020e90c0_ov128.cpp kind:data(word) addr:0x020fddd0 local
 .p__sinit_ov128_020fda44 kind:data(word) addr:0x020fddd4
 .p__sinit_code_020f7968_ov128.cpp kind:data(word) addr:0x020fddd8 local
@@ -2389,7 +2389,7 @@ data_ov128_0210634c kind:bss addr:0x0210634c
 gGridCellStateAdvanceFuncs kind:bss addr:0x02106368
 gGridSolutionStepAdvanceFuncs kind:bss addr:0x02106388
 gGridTouchCounterStepAdvanceFuncs kind:bss addr:0x021063a8
-gGridStateAdvanceFuncs kind:bss addr:0x021063d0
+gGridStateAdvanceFuncs kind:bss(size=0x40) addr:0x021063d0
 gRoundStateAdvanceFuncs kind:bss addr:0x02106410
 gIntroActorStateAdvanceFuncs kind:bss addr:0x02106438
 gRoamerStateAdvanceFuncs kind:bss addr:0x02106460
@@ -2421,7 +2421,7 @@ _ZTV18UnkStruct_020d5a10 kind:data(word[40]) addr:0x020ff5bc
 _ZTV5Piece kind:data(any) addr:0x020ff990
 _ZTV18UnkStruct_020e1544 kind:data(word[40]) addr:0x020ffc14
 _ZTV18UnkStruct_020e6064 kind:data(word[40]) addr:0x020ffe04
-_ZTV18UnkStruct_020e6094 kind:data(any) addr:0x02100470
+_ZTV18UnkStruct_020e6094 kind:data(word[40]) addr:0x02100470
 _ZTV18UnkStruct_020e90c0 kind:data(any) addr:0x02100624
 _ZTV18UnkStruct_020ee494 kind:data(any) addr:0x02100710
 _ZTV18UnkStruct_020f31d8 kind:data(any) addr:0x0210094c

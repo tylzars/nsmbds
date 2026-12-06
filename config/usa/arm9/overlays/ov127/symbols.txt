@@ -144,7 +144,7 @@ _ZN18UnkStruct_0209dba814ApplyJointTiltEP8NNSG3dRS kind:function(arm,size=0x74) 
 _Z22ApplyJointTiltCallbackP8NNSG3dRS kind:function(arm,size=0x18) addr:0x0209db08
 _ZN18UnkStruct_0209dba8D1Ev kind:function(arm,size=0x88) addr:0x0209db20
 _ZN18UnkStruct_0209dba8C1Ev kind:function(arm,size=0x94) addr:0x0209dba8
-_ZN18UnkStruct_0209dc3cD1Ev kind:function(arm,size=0x20) addr:0x0209dc3c
+_ZN18UnkStruct_0209dc3cD1Ev kind:function(arm,size=0x20) addr:0x0209dc3c weak
 _ZN6Camera9ResetViewEv kind:function(arm,size=0x50) addr:0x0209dc5c
 _ZN18UnkStruct_0209dcac19SetIdentityMatricesEv kind:function(arm,size=0x78) addr:0x0209dcac
 _ZN18UnkStruct_0209dcac10AdvanceWinEv kind:function(arm,size=0x118) addr:0x0209dd24
@@ -169,7 +169,7 @@ _ZN18UnkStruct_0209dcac18HideNodesNotInMaskEP8NNSG3dRS kind:function(arm,size=0x
 _Z26HideNodesNotInMaskCallbackP8NNSG3dRS kind:function(arm,size=0x18) addr:0x0209eed8
 _ZN18UnkStruct_0209dcacD1Ev kind:function(arm,size=0x120) addr:0x0209eef0
 _ZN18UnkStruct_0209dcacC1Ev kind:function(arm,size=0x150) addr:0x0209f010
-_ZN18UnkStruct_0209dc3cD0Ev kind:function(arm,size=0x28) addr:0x0209f160
+_ZN18UnkStruct_0209dc3cD0Ev kind:function(arm,size=0x28) addr:0x0209f160 weak
 _ZN11FallingPart18RefreshModelMatrixEv kind:function(arm,size=0x7c) addr:0x0209f188
 _ZN11FallingPart19RefreshAndDrawModelEv kind:function(arm,size=0x3c) addr:0x0209f204
 _ZN11FallingPart20AdvanceFallAndTumbleEv kind:function(arm,size=0x1a8) addr:0x0209f240
@@ -452,7 +452,7 @@ data_ov127_020b1a5c kind:data(any) addr:0x020b1a5c
 data_ov127_020b1a80 kind:data(any) addr:0x020b1a80
 data_ov127_020b1aa4 kind:data(any) addr:0x020b1aa4
 data_ov127_020b1ad4 kind:data(any) addr:0x020b1ad4
-_ZTV18UnkStruct_0209dc3c kind:data(any) addr:0x020b1b04
+_ZTV18UnkStruct_0209dc3c kind:data(word[4]) addr:0x020b1b04 weak
 @3801 kind:data(any) addr:0x020b1b14 local
 @3823 kind:data(any) addr:0x020b1b1c local
 @3849 kind:data(any) addr:0x020b1b24 local

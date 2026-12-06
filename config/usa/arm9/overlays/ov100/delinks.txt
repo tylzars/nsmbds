@@ -48,6 +48,7 @@ src/ov100/code_0218747c_ov100.cpp:
 
 // provisional: file name and boundaries
 src/ov100/code_02187b30_ov100.cpp:
+    complete
     .text       start:0x02187b30 end:0x02188d04
     .init       start:0x02188f80 end:0x02188fd0
     .rodata     start:0x02188f38 end:0x02188f80

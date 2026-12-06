@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
+from elftools.elf.relocation import RelocationSection
 from project import VERSION  # noqa: E402  (tools/project.py)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,6 +82,19 @@ def check(module: str, unit: dict, syms: dict[str, int]):
                 binds_by_sec.setdefault(s["st_shndx"], set()).add(s["st_info"]["bind"])
             if s["st_info"]["type"] == "STT_FUNC" and isinstance(s["st_shndx"], int) and not s.name.startswith("$"):
                 funcs_by_sec.setdefault(s["st_shndx"], []).append(s)
+        # sections something in the object relocates to; with -dead the linker strips an unreferenced local one
+        used = set()
+        syms_list = list(symtab.iter_symbols())
+        local_only: dict[int, bool] = {}
+        for s in syms_list:
+            if isinstance(s["st_shndx"], int) and s["st_info"]["type"] == "STT_OBJECT":
+                local_only[s["st_shndx"]] = local_only.get(s["st_shndx"], True) and s["st_info"]["bind"] == "STB_LOCAL"
+        for sec in elf.iter_sections():
+            if isinstance(sec, RelocationSection) and elf.get_section(sec["sh_info"])["sh_flags"] & 2:
+                for r in sec.iter_relocations():
+                    t = syms_list[r["r_info_sym"]]["st_shndx"]
+                    if isinstance(t, int):
+                        used.add(t)
         order = []
         extra = {}
         for idx, sec in enumerate(elf.iter_sections()):
@@ -95,6 +109,8 @@ def check(module: str, unit: dict, syms: dict[str, int]):
                     order.append(next((n for n in names if n in syms), names[0]))
             elif binds_by_sec.get(idx) and binds_by_sec[idx] <= {"STB_WEAK", 14}:
                 continue  # demoted inline statics (singletons, guards): main's original copy wins
+            elif local_only.get(idx) and idx not in used:
+                continue  # an unreferenced static object (.bss, .data, .rodata): stripped at link
             else:
                 extra[sec.name] = extra.get(sec.name, 0) + sec["sh_size"]
     # An out-of-line structor also emits its base-object copy (C2/D2); when nothing uses it the linker drops it.
@@ -127,7 +143,9 @@ def check(module: str, unit: dict, syms: dict[str, int]):
         problems.append("out of order: " + ", ".join(bad[:8]) + (" ..." if len(bad) > 8 else ""))
     # a .bss placed in an autoload has its range as `.autobss_<n>` (data_ranges.py)
     auto = any(re.match(r"\.autobss_\d+$", k) for k in unit["ranges"])
-    missing = {k: v for k, v in extra.items() if k not in unit["ranges"] and not (k == ".bss" and auto)}
+    def has_range(k):
+        return k in unit["ranges"] or (k in (".init", ".ctor") and ".main" + k[1:] in unit["ranges"])
+    missing = {k: v for k, v in extra.items() if not has_range(k) and not (k == ".bss" and auto)}
     if missing:
         kind = kind or "DATA"
         problems.append("no range for " + ", ".join(f"{k} ({v:#x} bytes)" for k, v in sorted(missing.items())))

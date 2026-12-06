@@ -7,6 +7,7 @@
 
 // provisional: file name and boundaries
 src/ov123/code_0218c7c0_ov123.cpp:
+    complete
     .text       start:0x0218c7c0 end:0x0218d7ec
     .init       start:0x0218f144 end:0x0218f274
     .rodata     start:0x0218f110 end:0x0218f128

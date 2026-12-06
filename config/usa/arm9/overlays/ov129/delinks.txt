@@ -200,12 +200,13 @@ src/ov129/code_020e7260_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_020ead90_ov129.cpp:
+    complete
     .text       start:0x020ead90 end:0x020ec240
     .init       start:0x02117134 end:0x02117414
     .rodata     start:0x02115864 end:0x021158a0
     .ctor       start:0x02118364 end:0x02118368
-    .bss        start:0x02121ffc end:0x021220f8
     .data       start:0x0211a398 end:0x0211a644
+    .bss        start:0x02121ffc end:0x021220f8
 
 // provisional: file name and boundaries
 src/ov129/code_020ec240_ov129.cpp:

@@ -1,5 +1,5 @@
-_ZN18UnkStruct_02186384D1Ev kind:function(arm,size=0x70) addr:0x02185600
-_ZN18UnkStruct_02186384D0Ev kind:function(arm,size=0x78) addr:0x02185670
+_ZN18UnkStruct_02186384D1Ev kind:function(arm,size=0x70) addr:0x02185600 weak
+_ZN18UnkStruct_02186384D0Ev kind:function(arm,size=0x78) addr:0x02185670 weak
 _Z19func_ov099_021856e8v kind:function(arm,size=0x24) addr:0x021856e8
 _ZN18UnkStruct_0218638412AdvanceStateEv kind:function(arm,size=0x34) addr:0x0218570c
 _ZN18UnkStruct_021863848SetStateEi kind:function(arm,size=0x80) addr:0x02185740
@@ -49,5 +49,5 @@ _ZGVv$6173 kind:bss addr:0x02186600 local
 v$6173 kind:bss(size=0x10) addr:0x02186604 local
 gStateEnterFuncsOv099 kind:bss addr:0x02186614
 gStateAdvanceFuncsOv099 kind:bss(size=0x20) addr:0x02186634
-_ZTV18UnkStruct_02186384 kind:data(any) addr:0x0218637c
+_ZTV18UnkStruct_02186384 kind:data(word[69]) addr:0x0218637c
 _ZTV18UnkStruct_021864e4 kind:data(word[69]) addr:0x021864dc

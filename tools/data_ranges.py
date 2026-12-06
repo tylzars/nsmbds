@@ -172,6 +172,8 @@ def analyse(src: str):
                 scan(idx, base[idx], contents[idx])
         # Data sections addressed by a named symbol that symbols.txt already knows. A .bss of main or an autoload
         # may lie in another autoload's .bss (`.autobss_<n>`): its name is looked up in that autoload's symbols.txt.
+        # Compiler-numbered names (`@N`) are numbered per file: a row of that name is another file's object as
+        # often as this one's, so those sections are placed by their relocations only.
         auto_syms = {}
         if module == "main" or module.startswith("autoload_"):
             for apath in sorted(CFG.glob("autoload_*/symbols.txt")):
@@ -181,6 +183,8 @@ def analyse(src: str):
         for idx in data_secs:
             if idx not in base:
                 for n in names_in.get(idx, []):
+                    if n.startswith("@"):
+                        continue
                     at = syms.get(n)
                     if at is None and data_secs[idx]["sh_type"] == "SHT_NOBITS":
                         at = auto_syms.get(n)
@@ -227,6 +231,15 @@ def analyse(src: str):
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
                 scan(idx, base[idx], contents[idx])
 
+    # A weak or multidef object (an inline class's vtable) that every user file emits is kept once, from the first
+    # file in link order: the one whose range holds it. Placed inside another unit's range of its kind, this
+    # unit's copy is the one the linker drops, so it is not part of this unit.
+    others = [u for u in parse_units(delinks_path) if u["file"] != unit["file"]]
+    for idx in list(data_secs):
+        if idx in base and binds_in.get(idx) and binds_in[idx] <= {13, 14, "STB_LOPROC", "STB_WEAK"} \
+                and any(lo <= base[idx] < hi for u in others for k, (lo, hi) in u["ranges"].items()
+                        if k == data_secs[idx].name):
+            del data_secs[idx]
     # Sections used only by functions the original doesn't have (e.g. the unused C2 copy of a C++ constructor,
     # which the linker strips along with its strings) are dropped from the unit.
     users: dict[int, set] = {}

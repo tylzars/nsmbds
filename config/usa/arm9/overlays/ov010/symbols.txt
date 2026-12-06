@@ -216,8 +216,8 @@ _ZN18UnkStruct_02124cb8D0Ev kind:function(arm,size=0x64) addr:0x020d6580 weak
 _ZN18UnkStruct_02124cb88func_v20Ev kind:function(arm,size=0x1c) addr:0x020d65e4
 _ZN18UnkStruct_02124cb87func_v0Ev kind:function(arm,size=0x1a0) addr:0x020d6600
 _Z19func_ov010_020d67a0v kind:function(arm,size=0x2c) addr:0x020d67a0
-_ZN17ScrollingQuadGridD1Ev kind:function(arm,size=0x7c) addr:0x020d67cc
-_ZN17ScrollingQuadGridD0Ev kind:function(arm,size=0x84) addr:0x020d6848
+_ZN17ScrollingQuadGridD1Ev kind:function(arm,size=0x7c) addr:0x020d67cc weak
+_ZN17ScrollingQuadGridD0Ev kind:function(arm,size=0x84) addr:0x020d6848 weak
 _ZN17ScrollingQuadGrid7func_v7Ev kind:function(arm,size=0x28) addr:0x020d68cc
 _ZN17ScrollingQuadGrid7func_v9Ev kind:function(arm,size=0x3d0) addr:0x020d68f4
 _ZN17ScrollingQuadGrid8func_v20Ev kind:function(arm,size=0x40) addr:0x020d6cc4
@@ -1850,7 +1850,7 @@ data_ov010_02123314 kind:data(any) addr:0x02123314
 __sinit_code_020cd5c8_ov010.cpp kind:function(arm,size=0x4) addr:0x02123414 local
 __sinit_code_020cdd1c_ov010.cpp kind:function(arm,size=0x80) addr:0x02123418 local
 __sinit_ov010_02123498 kind:function(arm,size=0x90) addr:0x02123498
-__sinit_ov010_02123528 kind:function(arm,size=0x170) addr:0x02123528
+__sinit_code_020d67cc_ov010.cpp kind:function(arm,size=0x170) addr:0x02123528 local
 __sinit_code_020d80cc_ov010.cpp kind:function(arm,size=0x150) addr:0x02123698 local
 __sinit_code_020d9ebc_ov010.cpp kind:function(arm,size=0x24) addr:0x021237e8 local
 __sinit_ov010_0212380c kind:function(arm,size=0x58) addr:0x0212380c
@@ -1866,7 +1866,7 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 .p__sinit_code_020cd5c8_ov010.cpp kind:data(word) addr:0x02123bbc local
 .p__sinit_code_020cdd1c_ov010.cpp kind:data(word) addr:0x02123bc0 local
 .p__sinit_ov010_02123498 kind:data(word) addr:0x02123bc4
-.p__sinit_ov010_02123528 kind:data(word) addr:0x02123bc8
+.p__sinit_code_020d67cc_ov010.cpp kind:data(word) addr:0x02123bc8 local
 .p__sinit_code_020d80cc_ov010.cpp kind:data(word) addr:0x02123bcc local
 .p__sinit_code_020d9ebc_ov010.cpp kind:data(word) addr:0x02123bd0 local
 .p__sinit_ov010_0212380c kind:data(word) addr:0x02123bd4

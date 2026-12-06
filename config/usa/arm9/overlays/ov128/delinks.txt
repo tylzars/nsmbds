@@ -175,12 +175,13 @@ src/ov128/code_020e1574_ov128.cpp:
 
 // provisional: file name and boundaries
 src/ov128/code_020e6094_ov128.cpp:
+    complete
     .text       start:0x020e6094 end:0x020e90c0
-    .data       start:0x020ffea4 end:0x02100510
     .init       start:0x020fd470 end:0x020fd784
-    .ctor       start:0x020fddcc end:0x020fddd0
-    .bss        start:0x021062f4 end:0x02106410
     .rodata     start:0x020fbac4 end:0x020fbaec
+    .ctor       start:0x020fddcc end:0x020fddd0
+    .data       start:0x020ffea4 end:0x02100510
+    .bss        start:0x021062f4 end:0x02106410
 
 // provisional: file name and boundaries
 src/ov128/code_020e90c0_ov128.cpp:
