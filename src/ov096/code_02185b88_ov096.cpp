@@ -358,7 +358,7 @@ s32 UnkStruct_02188054::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bcD::func_v66() == 0) {
+    if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
     mUnk_484.func_ov010_020db118(0);

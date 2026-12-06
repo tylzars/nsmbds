@@ -21,7 +21,6 @@
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
 struct Unk0205a390;
-struct Unk0205a390K;
 
 struct Unk02018fb8B {
     /* 00 */ NNSG3dAnmObj *mUnk_00;

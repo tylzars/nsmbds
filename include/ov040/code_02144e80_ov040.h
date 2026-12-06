@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
+#include "ov049/unk_types.h"
 #include "ov040/code_02143b94_ov040.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov011/code_0212b160.h"
@@ -66,17 +67,6 @@ extern const Unk021469c4Fn data_ov040_021469a8;
 extern Unk021469c4Fn data_ov040_02146c48;
 extern const Unk021469c4Fn data_ov040_02146998;
 extern Unk021469c4Fn data_ov040_02146c50;
-
-class UnkStruct_02148004;
-
-typedef BOOL (UnkStruct_02148004::*Unk02148004Fn)();
-
-struct Unk021451acA {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ UnkStruct_02039208 mUnk_5c;
-    /* 6c */ u8 pad_6c[0x580 - 0x6c];
-    /* 580 */ Unk02148004Fn mUnk_580;
-};
 
 extern const Unk0216c014 data_ov040_021464b0;
 extern const Unk0216c014 data_ov040_021464bc;

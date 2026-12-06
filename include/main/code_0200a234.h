@@ -19,8 +19,6 @@ struct Unk0200ace4 {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unk0201e1d4C;
-
 struct Unk0208b168 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;

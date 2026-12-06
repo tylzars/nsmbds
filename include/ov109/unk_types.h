@@ -27,12 +27,6 @@ struct Unk0218b6ecA {
     /* 9c4 */ u32 mUnk_9c4;
 };
 
-struct Unk02189c28A {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 pad_04[0xc];
-};
-
 extern s8 gInstanceCount;
 extern const Unk0218ba40Fn data_ov109_0218c5c0;
 extern const Unk0218ba40Fn data_ov109_0218c5c8;

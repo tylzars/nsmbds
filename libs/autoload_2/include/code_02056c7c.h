@@ -53,11 +53,12 @@ typedef struct NNSG2dFontCodeMap {
 } NNSG2dFontCodeMap;
 
 typedef struct Unk02057268B {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ u8 pad_00[2];
+    /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ s8 mUnk_06;
     /* 07 */ u8 mUnk_07;
-    /* 08 */ u32 mUnk_08;
+    /* 08 */ struct Unk02015258A *mUnk_08;
     /* 0c */ Unk02057268C *mUnk_0c;
     /* 10 */ NNSG2dFontCodeMap *mUnk_10;
 } Unk02057268B;

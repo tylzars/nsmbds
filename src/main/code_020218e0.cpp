@@ -117,8 +117,7 @@ void UnkStruct_02023180::func_02022dd0(s32 a) {
     data_0208b50c = p;
     data_0208b510 = (u32) p;
     data_0208b514 = (u32) p + s;
-    mUnk_0c =
-        (Unk02021c10B *) SPLManager_Create((void *(*) (u32)) func_0202308c, data_0208b500, data_0208b4f8, 15, 16, 62);
+    mUnk_0c = SPLManager_Create((void *(*) (u32)) func_0202308c, data_0208b500, data_0208b4f8, 15, 16, 62);
     if (func_0200565c() == 0) {
         mUnk_0c->mUnk_3c = 0;
         t = 0;
@@ -134,13 +133,13 @@ void UnkStruct_02023180::func_02022dd0(s32 a) {
         mUnk_0c->mUnk_3c = 0x8000;
         mUnk_04 = func_02023308();
     }
-    SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_0c, (struct ParticleFileHeader *) mUnk_04);
+    SPLManager_LoadResources(mUnk_0c, (struct ParticleFileHeader *) mUnk_04);
     if (func_0200565c() == 0) {
-        SPLManager_UploadTextures((struct Unk0204f4e0M *) mUnk_0c);
-        SPLManager_UploadPalettes((struct Unk0204f4e0M *) mUnk_0c);
+        SPLManager_UploadTextures(mUnk_0c);
+        SPLManager_UploadPalettes(mUnk_0c);
     } else {
-        SPLManager_UploadTexturesEx((Unk0204f4e0M *) mUnk_0c, (s32(*)(s32, s32)) func_020232c8);
-        SPLManager_UploadPalettesEx((Unk0204f4e0M *) mUnk_0c, (s32(*)(s32, s32)) func_020232bc);
+        SPLManager_UploadTexturesEx(mUnk_0c, (s32(*)(s32, s32)) func_020232c8);
+        SPLManager_UploadPalettesEx(mUnk_0c, (s32(*)(s32, s32)) func_020232bc);
     }
     if (func_0200565c() == 0 && !func_02022c3c_inline()) {
         u32 h = (u32) data_0208b72c;
@@ -181,13 +180,12 @@ void UnkStruct_02023180::func_02022cb4() {
     u32 c;
     s32 b;
 
-    mUnk_10 =
-        (Unk02021c10B *) SPLManager_Create((void *(*) (u32)) func_0202308c, data_0208b504, data_0208b4fc, 15, 16, 62);
+    mUnk_10 = SPLManager_Create((void *(*) (u32)) func_0202308c, data_0208b504, data_0208b4fc, 15, 16, 62);
     mUnk_10->mUnk_3c = 0;
     mUnk_08 = func_02009c64(func_02022d68(), 0);
-    SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_10, (struct ParticleFileHeader *) mUnk_08);
-    SPLManager_UploadTextures((struct Unk0204f4e0M *) mUnk_10);
-    SPLManager_UploadPalettes((struct Unk0204f4e0M *) mUnk_10);
+    SPLManager_LoadResources(mUnk_10, (struct ParticleFileHeader *) mUnk_08);
+    SPLManager_UploadTextures(mUnk_10);
+    SPLManager_UploadPalettes(mUnk_10);
     b = mUnk_08->mUnk_18;
     c = (u32) data_0208b72c;
     func_02044b14((Unk02044cc8 *) c);
@@ -197,9 +195,9 @@ void UnkStruct_02023180::func_02022cb4() {
 void UnkStruct_02023180::func_02022c3c() {
     if (data_0203cf80 != 0 || (func_0200565c() == 0 && func_02022c3c_inline())) {
         func_02021ae8(&mUnk_14);
-        SPLManager_Update((struct Unk0204f4e0M *) mUnk_0c);
+        SPLManager_Update(mUnk_0c);
         if (mUnk_10 != NULL) {
-            SPLManager_Update((struct Unk0204f4e0M *) mUnk_10);
+            SPLManager_Update(mUnk_10);
         }
     }
     data_0203cf80 = 1;
@@ -209,11 +207,11 @@ void func_02022be4(void) {
     if (data_0208b520 == NULL) {
         return;
     }
-    ((void (*)(Unk02021c10B *, const MtxFx43 *)) SPLManager_Draw)(data_0208b520->mUnk_0c, &data_02085b20);
+    ((void (*)(Unk0204f4e0M *, const MtxFx43 *)) SPLManager_Draw)(data_0208b520->mUnk_0c, &data_02085b20);
     if (data_0208b520->mUnk_10 == NULL) {
         return;
     }
-    ((void (*)(Unk02021c10B *, const MtxFx43 *)) SPLManager_Draw)(data_0208b520->mUnk_10, &data_02085b20);
+    ((void (*)(Unk0204f4e0M *, const MtxFx43 *)) SPLManager_Draw)(data_0208b520->mUnk_10, &data_02085b20);
 }
 
 Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b) {
@@ -293,9 +291,9 @@ u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *
     if (n != NULL) {
         n->mUnk_08 = 1;
         o = n->mUnk_0c;
-        o->mUnk_28 = v.x + o->mUnk_20->mUnk_00->mUnk_04;
-        o->mUnk_2c = v.y + o->mUnk_20->mUnk_00->mUnk_08;
-        o->mUnk_30 = v.z + o->mUnk_20->mUnk_00->mUnk_0c;
+        o->mUnk_28 = v.x + o->mUnk_20->mUnk_00->mUnk_04.x;
+        o->mUnk_2c = v.y + o->mUnk_20->mUnk_00->mUnk_04.y;
+        o->mUnk_30 = v.z + o->mUnk_20->mUnk_00->mUnk_04.z;
         if (d != NULL) {
             o->mUnk_50 = d[0];
             o->mUnk_52 = d[1];
@@ -317,7 +315,7 @@ u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *
 }
 
 u32 func_02022824(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
-    Unk02021c10B *m = data_0208b520->mUnk_10;
+    Unk0204f4e0M *m = data_0208b520->mUnk_10;
     u32 r;
 
     if (m == NULL) {
@@ -561,7 +559,7 @@ void *func_02022134(u32 a, UnkStruct_02039208 &b) {
 }
 
 void *func_020220d8(u32 a, UnkStruct_02039208 &b, void *c) {
-    Unk02021c10B *m = data_0208b520->mUnk_10;
+    Unk0204f4e0M *m = data_0208b520->mUnk_10;
     void *r;
 
     if (m == NULL) {
@@ -600,7 +598,7 @@ BOOL func_02022074(u32 a) {
 
 BOOL func_02022020(u32 a) {
     BOOL r;
-    Unk02021c10B *m = data_0208b520->mUnk_10;
+    Unk0204f4e0M *m = data_0208b520->mUnk_10;
 
     if (m == NULL) {
         return FALSE;
@@ -682,7 +680,7 @@ UnkStruct_02021eb8::UnkStruct_02021eb8() {
 void UnkStruct_02021eb8::func_v0(Unk02021bf0 *b) {
     b->mUnk_24 |= 2;
     b->mUnk_4e = mUnk_04;
-    ((void (*)(Unk02021c10B *)) func_0204f324)(data_0208b51c);
+    ((void (*)(Unk0204f4e0M *)) func_0204f324)(data_0208b51c);
 }
 
 BOOL UnkStruct_02021eb8::func_v1(Unk02021bf0 *b, s32 c) {
@@ -691,10 +689,10 @@ BOOL UnkStruct_02021eb8::func_v1(Unk02021bf0 *b, s32 c) {
 }
 
 BOOL UnkStruct_02021e00::func_v1(Unk02021bf0 *b, s32 c) {
-    Unk02021d78B *n = b->mUnk_08;
+    Unk0204f4e0P *n = b->mUnk_08;
 
     while (n != NULL) {
-        if (func_ov000_020a6e70(n->mUnk_08 + n->mUnk_38, n->mUnk_0c + n->mUnk_3c, 0, -1) == 0) {
+        if (func_ov000_020a6e70(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
             n->mUnk_26 = n->mUnk_24;
         }
         n = n->mUnk_00;
@@ -703,7 +701,7 @@ BOOL UnkStruct_02021e00::func_v1(Unk02021bf0 *b, s32 c) {
 }
 
 BOOL UnkStruct_02021d78::func_v1(Unk02021bf0 *b, s32 c) {
-    Unk02021d78B *n = b->mUnk_08;
+    Unk0204f4e0P *n = b->mUnk_08;
 
     if (c != 0) {
         b->mUnk_24 &= ~2;
@@ -714,7 +712,7 @@ BOOL UnkStruct_02021d78::func_v1(Unk02021bf0 *b, s32 c) {
         }
     }
     while (n != NULL) {
-        if (func_ov000_020a6e70(n->mUnk_08 + n->mUnk_38, n->mUnk_0c + n->mUnk_3c, 0, -1) == 0) {
+        if (func_ov000_020a6e70(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
             n->mUnk_26 = n->mUnk_24;
         }
         n = n->mUnk_00;
@@ -724,7 +722,7 @@ BOOL UnkStruct_02021d78::func_v1(Unk02021bf0 *b, s32 c) {
 
 BOOL UnkStruct_02021d20::func_v1(Unk02021bf0 *b, s32 c) {
     if (c == 0) {
-        Unk02021d78B *p = b->mUnk_08;
+        Unk0204f4e0P *p = b->mUnk_08;
         while (p != NULL) {
             p->mUnk_26 = p->mUnk_24;
             p = p->mUnk_00;
@@ -739,18 +737,18 @@ BOOL UnkStruct_02021d20::func_v1(Unk02021bf0 *b, s32 c) {
     return 1;
 }
 
-u8 *func_02021cfc(void) {
+s32 *func_02021cfc(void) {
     if (data_0208b520 != NULL) {
-        return (u8 *) data_0208b520 + 0x778;
+        return &data_0208b520->mUnk_778;
     }
     return NULL;
 }
 
 s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
                   UnkStruct_02021ae8 *h) {
-    Unk02021c10B *x = data_0208b51c;
-    Unk02021c10A *p = x->mUnk_28[c].mUnk_00;
-    p->mUnk_00 &= ~0x4000;
+    Unk0204f4e0M *x = data_0208b51c;
+    Unk0204f4e0R *p = x->mUnk_28[c].mUnk_00;
+    p->mUnk_00.mUnk_b14 = 0;
     a->mUnk_0c = (Unk02021bf0 *) SPLManager_CreateEmitter((struct Unk0204f334 *) x, c, (s32) d);
     if (a->mUnk_0c == NULL) {
         return 0;
@@ -902,7 +900,7 @@ u16 data_0208b4fc;
 u32 data_0208b510;
 u32 data_0208b514;
 Unk02022cb4 *data_0208b518;
-Unk02021c10B *data_0208b51c;
+Unk0204f4e0M *data_0208b51c;
 Unk02021d78C *data_0208b520;
 Unk02022cb4 *data_0208b524;
 u32 *data_0208b50c;

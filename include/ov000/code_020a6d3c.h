@@ -36,18 +36,10 @@ extern Unk020c7010 data_ov000_020c7100[13];
 extern Unk020c7010 data_ov000_020c7134[13];
 extern u16 data_ov000_020c7168[50];
 
-struct Unk020a70a0B {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 pad_68[0x11e - 0x68];
-    /* 11e */ s8 mUnk_11e;
-};
-
 struct Unk020a70a0 {
     void func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d);
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk020a70a0B *mUnk_04;
+    /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ u8 pad_08[0xc];
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

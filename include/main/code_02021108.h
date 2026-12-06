@@ -11,7 +11,9 @@
 #include "code_01ffb720.h"
 #include "code_0204430c.h"
 struct Unk0204f334;
-struct Unk0204f334N;
+struct Unk0204f4e0F;
+struct Unk0204f4e0M;
+struct Unk0204f4e0P;
 
 struct Unk02021108C {
     /* 00 */ u8 pad_00[0x28];
@@ -70,39 +72,13 @@ public:
     virtual BOOL func_v1(Unk02021bf0 *a, s32 b);
 };
 
-struct Unk02021d78R {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unk02021d78Q {
-    /* 00 */ Unk02021d78R *mUnk_00;
-};
-
-struct Unk02021d78B {
-    /* 00 */ Unk02021d78B *mUnk_00;
-    /* 04 */ u8 pad_04[4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x10];
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u8 pad_28[0x10];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-};
-
 struct Unk02021bf0 {
     /* 00 */ u8 pad_00[8];
-    /* 08 */ Unk02021d78B *mUnk_08;
+    /* 08 */ Unk0204f4e0P *mUnk_08;
     /* 0c */ u8 pad_0c[8];
-    /* 14 */ Unk02021d78B *mUnk_14;
+    /* 14 */ Unk0204f4e0P *mUnk_14;
     /* 18 */ u8 pad_18[8];
-    /* 20 */ Unk02021d78Q *mUnk_20;
+    /* 20 */ Unk0204f4e0F *mUnk_20;
     /* 24 */ u32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
@@ -150,30 +126,10 @@ struct Unk02021bac {
     /* 708 */ Unk020218e0 *mUnk_708[16];
 };
 
-struct Unk02021c10A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 pad_04[0x3c];
-    /* 40 */ u16 mUnk_40;
-};
-
-struct Unk02021c10D {
-    /* 00 */ Unk02021c10A *mUnk_00;
-    /* 04 */ u8 pad_04[0x1c];
-};
-
-struct Unk02021c10B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x14];
-    /* 28 */ Unk02021c10D *mUnk_28;
-    /* 2c */ u8 pad_2c[0x10];
-    /* 3c */ s32 mUnk_3c;
-};
-
 struct Unk02021d78C {
     /* 000 */ u8 pad_000[0xc];
-    /* 00c */ Unk02021c10B *mUnk_0c;
-    /* 010 */ Unk02021c10B *mUnk_10;
+    /* 00c */ Unk0204f4e0M *mUnk_0c;
+    /* 010 */ Unk0204f4e0M *mUnk_10;
     /* 014 */ Unk02021bac mUnk_14;
     /* 75c */ u32 mUnk_75c;
     /* 760 */ s32 mUnk_760[2];
@@ -234,4 +190,4 @@ void func_02021bac(Unk02021bac *a);
 void func_02021bf0(Unk020218e0 *a);
 s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
                   UnkStruct_02021ae8 *h);
-u8 *func_02021cfc(void);
+s32 *func_02021cfc(void);

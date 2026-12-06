@@ -29,7 +29,6 @@ struct Unk020c9388 {
 extern u8 data_ov000_020c93b8[];
 s32 func_ov000_020baa2c(u32 a);
 
-struct Unk020b063cB;
 class UnkStruct_020b2408;
 class UnkStruct_02039208;
 

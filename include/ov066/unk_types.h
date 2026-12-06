@@ -13,7 +13,6 @@ extern const Unk020a47a0 data_ov066_021788cc;
 
 extern const Unk0200ace4 data_ov066_021788e8[2];
 
-struct Unk0209bf10B;
 class UnkStruct_021284e8;
 
 class UnkStruct_0217895c;

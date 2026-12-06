@@ -256,11 +256,6 @@ extern const s32 data_ov019_021370b4[];
 extern const s32 data_ov019_0213712c[];
 extern const Vec3 data_ov019_02137144;
 
-class Unk0213746cF : public Vec3 {
-public:
-    virtual ~Unk0213746cF();
-};
-
 class UnkStruct_0201325c;
 UnkStruct_0201325c *func_ov042_0214bdc4(UnkStruct_02039208 *a, s32 b);
 

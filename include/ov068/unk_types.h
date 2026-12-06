@@ -98,18 +98,6 @@ extern const Unk020a47a0 data_ov068_02178fb4;
 class UnkStruct_021792e4;
 typedef BOOL (UnkStruct_021792e4::*Unk021792e4Fn)(s32);
 
-struct Unk021792e4A {
-    /* 00 */ u8 pad_00[0x4c];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 pad_50[0x24];
-    /* 74 */ s32 mUnk_74;
-};
-
-struct Unk021792e4B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u16 mUnk_0c;
-};
-
 class UnkStruct_020a4820;
 
 class UnkStruct_021792e4 : public UnkStruct_020986e0 {

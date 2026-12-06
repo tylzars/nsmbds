@@ -7,15 +7,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020030d8.h"
-
-struct Unk02175574A {
-    /* 000 */ u8 pad_000[0x11c];
-    /* 11c */ u8 mUnk_11c;
-    /* 11d */ u8 pad_11d[0x778 - 0x11d];
-    /* 778 */ u32 mUnk_778;
-    /* 77c */ u8 pad_77c[0x7ac - 0x77c];
-    /* 7ac */ s8 mUnk_7ac;
-};
+#include "ov011/code_0212b160.h"
 
 class UnkStruct_ov057_021726c0 {
 public:

@@ -53,14 +53,6 @@ struct Unk02014dbcB {
     /* 04 */ u8 *mUnk_04;
 };
 
-struct Unk02014ec8A {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u32 mUnk_08;
-};
-
 class UnkStruct_02015ec0;
 class UnkStruct_020148b4;
 
@@ -68,17 +60,6 @@ struct Unk02015258A {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02;
-};
-
-struct Unk02015258X {
-    /* 00 */ u8 mUnk_00[2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ Unk02015258A *mUnk_08;
-};
-
-struct Unk02015258B {
-    /* 00 */ Unk02015258X *mUnk_00;
 };
 
 struct Unk02089524 {
@@ -110,7 +91,7 @@ public:
 
     /* 18 */ UnkStruct_020148b4 *mUnk_18;
     /* 1c */ u32 mUnk_1c;
-    /* 20 */ Unk02015258B *mUnk_20;
+    /* 20 */ Unk02057268 *mUnk_20;
     /* 24 */ u8 mUnk_24;
     /* 28 */ u32 mUnk_28;
     /* 2c */ u32 mUnk_2c;
@@ -124,8 +105,8 @@ public:
     void func_02015b04();
     u32 func_02015cf4(u32 a);
     u32 func_02015d48(u8 *a);
-    s32 func_02015da4(u8 *a, Unk02015258B *b, u32 c, u32 d);
-    u32 func_02015e18(UnkStruct_020148b4 *b, Unk02015258B *c, u32 d);
+    s32 func_02015da4(u8 *a, Unk02057268 *b, u32 c, u32 d);
+    u32 func_02015e18(UnkStruct_020148b4 *b, Unk02057268 *c, u32 d);
 };
 
 class Unk02015258 {
@@ -142,14 +123,14 @@ public:
     /* 018 */ u32 mUnk_18;
     /* 01c */ u32 mUnk_1c;
     /* 020 */ UnkStruct_0201659c mUnk_20;
-    /* 144 */ Unk02015258B *mUnk_144;
+    /* 144 */ Unk02057268 *mUnk_144;
     /* 148 */ u32 mUnk_148;
     /* 14c */ u8 mUnk_14c[4];
     /* 150 */ u8 mUnk_150;
     /* 151 */ u8 mUnk_151;
     /* 152 */ u8 mUnk_152;
     /* 153 */ u8 mUnk_153;
-    /* 154 */ const Unk02014ec8A *mUnk_154;
+    /* 154 */ const Unk020148b4C *mUnk_154;
     /* 158 */ u32 mUnk_158;
 };
 
@@ -184,7 +165,7 @@ public:
     void func_02014bd8();
     void func_02014c08(Unk02015258 *a);
     void func_02014d24();
-    void func_02014ec8(const Unk02014ec8A *a);
+    void func_02014ec8(const Unk020148b4C *a);
     void func_02014fe8(Unk02014dbcB *a);
     void func_0201518c(Unk02016c7c *a);
     Unk02015258 *func_02015258();

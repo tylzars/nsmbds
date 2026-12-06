@@ -10,11 +10,6 @@
 #include "main/code_02005eb0.h"
 #include "autoload_2/code_02043380.h"
 
-class Unk020f9fdcC : public Vec3 {
-public:
-    virtual ~Unk020f9fdcC();
-};
-
 struct Unk020fa730A {
     s32 func_ov010_020fa444(UnkStruct_02039208 *b);
     s32 func_ov010_020fa524(s32 b);

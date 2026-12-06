@@ -3,13 +3,7 @@
 #include "ov054/code_0216821c_ov054.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_0201e64c.h"
-
-struct Unk02168bacA {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[6];
-};
+#include "main/code_0201f624.h"
 
 UnkStruct_02170960 *func_ov054_02169380(void);
 UnkStruct_02170a74 *func_ov054_021693bc(void);

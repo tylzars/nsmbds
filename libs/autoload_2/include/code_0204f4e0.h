@@ -151,7 +151,9 @@ typedef struct Unk0204f4e0P {
     /* 14 */ Vec3 mUnk_14;
     /* 20 */ u16 mUnk_20;
     /* 22 */ s16 mUnk_22;
-    /* 24 */ u8 mUnk_24[8];
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u16 mUnk_26;
+    /* 28 */ u8 pad_28[4];
     /* 2c */ u8 mUnk_2c;
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u16 mUnk_2e_a : 5;

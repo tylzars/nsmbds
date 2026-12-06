@@ -33,12 +33,6 @@ struct Unk020adc74C {
 };
 
 
-struct Unk020adc74D {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[6];
-    /* 08 */ s32 mUnk_08;
-};
-
 extern u8 *data_ov000_020c7258;
 extern u32 data_ov000_020c76f4[];
 extern u8 data_ov000_020cacc0[2];

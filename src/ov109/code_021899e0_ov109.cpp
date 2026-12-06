@@ -85,7 +85,7 @@ BOOL UnkStruct_0218ba40::func_v20() {
 void UnkStruct_0218ba40::InitDirectionCodes() {
     Unk020fa730A *v1 = func_ov010_020fa77c((mUnk_08 >> 4) & 0xf);
     u8 v2 = (mUnk_08 >> 16) & 0xff;
-    Unk02189c28A *v3 = (Unk02189c28A *) data_0208b168[11] + v1->mUnk_02;
+    Unk020fa118A *v3 = (Unk020fa118A *) data_0208b168[11] + v1->mUnk_02;
     s32 v4 = 0;
     s32 v5;
     s32 v7;
@@ -247,9 +247,9 @@ void UnkStruct_0218ba40::InitPositions() {
 
 void UnkStruct_0218ba40::func_ov109_0218a1e0() {
     Unk020fa730A *v1 = func_ov010_020fa77c((mUnk_08 >> 4) & 0xf);
-    Unk02189c28A *v2 = &((Unk02189c28A *) data_0208b168[11])[v1->mUnk_02];
+    Unk020fa118A *v2 = &((Unk020fa118A *) data_0208b168[11])[v1->mUnk_02];
     s32 v3 = (mUnk_08 >> 16) & 0xff;
-    Unk02189c28A *v13 = &v2[v3];
+    Unk020fa118A *v13 = &v2[v3];
     s32 v4 = (v13[0].mUnk_00 << 12) & 0xffff0000;
     s32 v12 = v13[0].mUnk_02;
     UnkStruct_02039208 v6;

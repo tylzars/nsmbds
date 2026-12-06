@@ -2257,7 +2257,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
     s32 f;
     u16 j;
     u16 i;
-    Unk020a70a0B *q;
+    UnkStruct_020a0edc *q;
     u32 m1;
     u32 m2;
     u32 m3;
@@ -2276,8 +2276,8 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
     s8 e;
     q = mUnk_04;
     f = 0;
-    y = -(q->mUnk_64 + mUnk_18 + mUnk_20) >> 12;
-    x0 = (q->mUnk_60 + mUnk_14 - mUnk_1c) >> 12;
+    y = -(q->mUnk_5c.y + mUnk_18 + mUnk_20) >> 12;
+    x0 = (q->mUnk_5c.x + mUnk_14 - mUnk_1c) >> 12;
     n1 = mUnk_1c >> 11;
     n2 = mUnk_20 >> 11;
     m1 = a & 0x1800;

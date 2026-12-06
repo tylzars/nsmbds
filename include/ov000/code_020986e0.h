@@ -109,7 +109,6 @@ class UnkStruct_02039208;
 struct Unk0201eef8A;
 struct Unk0209dab8A;
 
-struct Unk020abcfcB;
 struct Unk0216c014;
 
 class UnkStruct_020986e0;

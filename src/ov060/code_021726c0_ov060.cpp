@@ -245,7 +245,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
         Unk0201b0e8B *v7 = mUnk_41c[v2].mUnk_10;
         while (v7 != 0) {
             UnkStruct_020986e0 *v24 = v7->mUnk_04;
-            Unk021734f4A *v8 = (Unk021734f4A *) v24;
+            UnkStruct_0212c2e4 *v8 = (UnkStruct_0212c2e4 *) v24;
             if (v8->mUnk_11c == 1) {
                 s8 v21 = v8->mUnk_7ac;
                 u32 v22 = v8->mUnk_778;

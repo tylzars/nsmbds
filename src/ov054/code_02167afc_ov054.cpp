@@ -471,7 +471,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
 
 BOOL UnkStruct_0217084c::func_ov054_02168bac() {
     s32 v1[4];
-    Unk02168bacA *v2 = (Unk02168bacA *) data_0208b168[6];
+    Unk0209b040A *v2 = (Unk0209b040A *) data_0208b168[6];
     u8 *v3 = data_ov000_020ca3cc;
     func_0201eef8(mUnk_416, v1);
     s32 v4 = v1[0] + v1[2];

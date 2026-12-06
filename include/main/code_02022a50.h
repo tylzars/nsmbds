@@ -14,7 +14,6 @@
 #include "code_0204430c.h"
 struct Unk0204f334;
 struct ParticleFileHeader;
-struct Unk0204f4e0M;
 
 class UnkStruct_02023180;
 
@@ -64,8 +63,8 @@ public:
 
     /* 04 */ Unk02022cb4 *mUnk_04;
     /* 08 */ Unk02022cb4 *mUnk_08;
-    /* 0c */ Unk02021c10B *mUnk_0c;
-    /* 10 */ Unk02021c10B *mUnk_10;
+    /* 0c */ Unk0204f4e0M *mUnk_0c;
+    /* 10 */ Unk0204f4e0M *mUnk_10;
     /* 14 */ Unk02021bac mUnk_14;
     /* 75c */ s32 mUnk_75c;
     /* 760 */ Unk02021eb8 mUnk_760;

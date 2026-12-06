@@ -140,20 +140,6 @@ public:
     /* d4f */ u8 pad_d4f;
 };
 
-class UnkStruct_0213eea8 {
-public:
-    UnkStruct_0213eea8();
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-};
-
 BOOL func_ov025_0213ed3c(void);
 
 extern const u8 data_ov025_021413d4[];

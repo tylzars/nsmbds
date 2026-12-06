@@ -640,8 +640,8 @@ u32 func_020161e4(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d)
     return r;
 }
 
-void func_020161d8(Unk02015258 *a, const void *b, s32 c) {
-    a->mUnk_154 = (const Unk02014ec8A *) b;
+void func_020161d8(Unk02015258 *a, const Unk020148b4C *b, s32 c) {
+    a->mUnk_154 = b;
     a->mUnk_158 = c;
 }
 
@@ -672,7 +672,7 @@ void func_02016000(Unk02015258 *a, u32 b, s32 c, s32 d, void *e) {
     a->mUnk_1c = d;
     u32 n = a->mUnk_20.func_v6();
     MI_CpuFill8(a->mUnk_20.func_v7(), 0, n);
-    a->mUnk_144 = (Unk02015258B *) e;
+    a->mUnk_144 = (Unk02057268 *) e;
     a->mUnk_148 = 0;
     for (i = 0; i < 3; i++) {
         a->mUnk_14c[i] = 13;
@@ -728,7 +728,7 @@ UnkStruct_02015ec0::UnkStruct_02015ec0(UnkStruct_020148b4 *b)
 
 UnkStruct_02015ec0::~UnkStruct_02015ec0() {}
 
-u32 UnkStruct_02015ec0::func_02015e18(UnkStruct_020148b4 *b, Unk02015258B *c, u32 d) {
+u32 UnkStruct_02015ec0::func_02015e18(UnkStruct_020148b4 *b, Unk02057268 *c, u32 d) {
     mUnk_30 = 0;
     mUnk_1c = 0;
     mUnk_20 = c;
@@ -741,7 +741,7 @@ u32 UnkStruct_02015ec0::func_02015e18(UnkStruct_020148b4 *b, Unk02015258B *c, u3
     return mUnk_1c;
 }
 
-s32 UnkStruct_02015ec0::func_02015da4(u8 *a, Unk02015258B *b, u32 c, u32 d) {
+s32 UnkStruct_02015ec0::func_02015da4(u8 *a, Unk02057268 *b, u32 c, u32 d) {
     mUnk_30 = 1;
     mUnk_1c = 0;
     mUnk_20 = b;
@@ -771,12 +771,12 @@ u32 UnkStruct_02015ec0::func_02015d48(u8 *a) {
 }
 
 u32 UnkStruct_02015ec0::func_02015cf4(u32 a) {
-    Unk02015258B *o = mUnk_20;
-    u32 r = NNS_G2dFontFindGlyphIndex((struct Unk02057268 *) o, (u16) a);
+    Unk02057268 *o = mUnk_20;
+    u32 r = NNS_G2dFontFindGlyphIndex(o, (u16) a);
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
-    Unk02014dbcA *h = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex((struct Unk02057268 *) o, r);
+    Unk02014dbcA *h = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex(o, r);
     return h->mUnk_02 + mUnk_24;
 }
 
@@ -959,11 +959,11 @@ void UnkStruct_020148b4::func_v2() {
 }
 
 void UnkStruct_020148b4::func_v3() {
-    const Unk02014ec8A *p = mUnk_15d8->mUnk_154;
+    const Unk020148b4C *p = mUnk_15d8->mUnk_154;
     if (p == 0) {
         return;
     }
-    const Unk02014ec8A *v1 = p + mUnk_15d8->mUnk_158;
+    const Unk020148b4C *v1 = p + mUnk_15d8->mUnk_158;
     for (; p < v1; p++) {
         func_02014ec8(p);
     }
@@ -1012,25 +1012,25 @@ Unk02015258 *UnkStruct_020148b4::func_02015258() {
     return r;
 }
 
-static inline Unk02015258B *func_0201518c_inline(Unk02015258 *s) {
+static inline Unk02057268 *func_0201518c_inline(Unk02015258 *s) {
     return s->mUnk_144;
 }
 
 void UnkStruct_020148b4::func_0201518c(Unk02016c7c *a) {
     Unk02015258 *s = mUnk_15d8;
-    Unk02015258B *o = func_0201518c_inline(s);
+    Unk02057268 *o = func_0201518c_inline(s);
     u32 v = a->mUnk_04;
     if (v == 10) {
         mUnk_15e0 += s->mUnk_151 + 16;
         func_02014d24();
         return;
     }
-    u32 r = NNS_G2dFontFindGlyphIndex((struct Unk02057268 *) o, (u16) v);
+    u32 r = NNS_G2dFontFindGlyphIndex(o, (u16) v);
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
     Unk02014dbcB v1;
-    v1.mUnk_00 = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex((struct Unk02057268 *) o, r);
+    v1.mUnk_00 = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex(o, r);
     Unk02015258A *h = o->mUnk_00->mUnk_08;
     v1.mUnk_04 = (u8 *) h + 8 + r * h->mUnk_02;
     func_02014fe8(&v1);
@@ -1110,7 +1110,7 @@ void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
     }
 }
 
-void UnkStruct_020148b4::func_02014ec8(const Unk02014ec8A *a) {
+void UnkStruct_020148b4::func_02014ec8(const Unk020148b4C *a) {
     u32 w;
     u32 h;
     u32 v1 = mUnk_15d8->mUnk_18;

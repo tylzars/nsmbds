@@ -10,7 +10,6 @@
 #include "main/code_0201f2e0.h"
 
 class UnkStruct_020b2408;
-struct Unk020b16a0E;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
@@ -25,17 +24,6 @@ struct Unk020bbbdcB {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-};
-
-struct Unk020bbbdcC {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x3c - 0x1c];
 };
 
 struct Unk020bbbdcG {

@@ -8,6 +8,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a6d3c.h"
 #include "code_02044cc8.h"
+#include "ov043/unk_types.h"
 
 struct Unk0213b414 {
     /* 00 */ s32 mUnk_00[2];
@@ -15,11 +16,6 @@ struct Unk0213b414 {
 
 struct Unk0213b498 {
     /* 00 */ s32 mUnk_00[3];
-};
-
-struct Unk0204d66cA {
-    /* 00 */ u8 pad_00[0xacd];
-    /* acd */ u8 mUnk_acd;
 };
 
 typedef void (UnkStruct_021388a8::*Unk021388a8FnA)(UnkStruct_02039208 *);

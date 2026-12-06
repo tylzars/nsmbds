@@ -85,7 +85,7 @@ BOOL UnkStruct_021469c4::func_ov040_02145dec() {
             v2 = 0;
         }
         mUnk_b4 = 0;
-        Unk02143634A *v3 = (Unk02143634A *) func_0204d66c(0x10a, 0);
+        UnkStruct_02146aec *v3 = (UnkStruct_02146aec *) func_0204d66c(0x10a, 0);
         mUnk_4c8.x = data_ov040_021464e4[v2][0];
         mUnk_4c8.y = data_ov040_021464e4[v2][1];
         mUnk_4c8.z = data_ov040_021464e4[v2][2];
@@ -414,7 +414,7 @@ s32 UnkStruct_021469c4::func_v0() {
         s32 v1 = data_ov000_020cae1c[0] << 4 >> 16;
         data_ov000_020cad40->func_ov000_020acf50(v1, 1);
         data_ov000_020cad40->func_ov000_020acf50((s16) (v1 + 0x100), 0);
-        Unk02143634A *v2 = (Unk02143634A *) func_0204d66c(0x10a, 0);
+        UnkStruct_02146aec *v2 = (UnkStruct_02146aec *) func_0204d66c(0x10a, 0);
         UnkStruct_02039208 *w = &v2->mUnk_5c;
         UnkStruct_02039208 a = *w;
         a.x = (data_ov000_020cae1c[0] & 0x0ffff000) + 0xf0000;
@@ -432,20 +432,20 @@ s32 UnkStruct_021469c4::func_v0() {
     mUnk_514 = mUnk_510 >> 20 & 0xff;
     if (mUnk_518 == 3) {
         UnkStruct_02039208 b;
-        Unk02143634A *v5 = (Unk02143634A *) func_0204d66c(0xf2, 0);
+        UnkStruct_020986e0 *v5 = (UnkStruct_020986e0 *) func_0204d66c(0xf2, 0);
         UnkStruct_02039208 *w2 = &v5->mUnk_5c;
         b.x = w2->x;
         b.y = w2->y;
         b.z = w2->z;
         b.y = b.y + 0x10000;
         func_02022220(b);
-        ((UnkStruct_0201325c *) v5)->func_0204d08c();
-        Unk021451acA *v6 = (Unk021451acA *) func_0204d66c(0xc0, 0);
+        v5->func_0204d08c();
+        UnkStruct_02148004 *v6 = (UnkStruct_02148004 *) func_0204d66c(0xc0, 0);
         while (1) {
             if (v6 == 0) {
                 break;
             }
-            BOOL v7 = v6->mUnk_580 == data_ov040_02146990;
+            BOOL v7 = v6->mCurrentFunc == data_ov040_02146990;
             if (v7 == 0) {
                 UnkStruct_02039208 *w = &v6->mUnk_5c;
                 b.x = w->x;
@@ -453,9 +453,9 @@ s32 UnkStruct_021469c4::func_v0() {
                 b.z = w->z;
                 b.y = b.y + 0x30000;
                 func_02022244(b);
-                ((UnkStruct_0201325c *) v6)->func_0204d08c();
+                v6->func_0204d08c();
             }
-            v6 = (Unk021451acA *) func_0204d66c(0xc0, (UnkStruct_0201325c *) v6);
+            v6 = (UnkStruct_02148004 *) func_0204d66c(0xc0, v6);
         }
     }
     SetCurrentFunc(&data_ov040_02146c40);

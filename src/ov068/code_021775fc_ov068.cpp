@@ -63,21 +63,21 @@ Unk0204c9a4W data_ov068_021792c0 = {{func_ov068_021784c8, 0x93, 0xaa}, func_ov06
 s32 data_ov068_021792cc[4] = {0x1000, 0x0, -0x1000, 0x0};
 
 void UnkStruct_021792e4::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    if (((Unk021792e4B *) b)->mUnk_0c == 0xf0) {
-        mUnk_3ee = (((Unk021792e4A *) a)->mUnk_4c & 0x80000000) >> 31;
+    if (b->mUnk_0c == 0xf0) {
+        mUnk_3ee = (a->mUnk_3c[4] & 0x80000000) >> 31;
         func_ov000_0209ab90(1, 0, 0x18000, 0);
         func_02012398(0x70, &mUnk_5c);
         mUnk_3b4 = mUnk_3b4 | 0x40;
         return;
     }
     if ((mUnk_7bd & 1) != 0) {
-        s32 v2 = ((Unk021792e4A *) a)->mUnk_74;
+        s32 v2 = a->mUnk_64[4];
         s32 v1 = mUnk_cc.y;
         if ((v1 < 0 && v2 > 0) || (v1 > 0 && v2 < 0)) {
             SetCurrentFunc(&UnkStruct_021792e4::func_ov068_02177ba4, 0);
         }
     } else {
-        s32 v2 = ((Unk021792e4A *) a)->mUnk_4c;
+        s32 v2 = a->mUnk_3c[4];
         s32 v1 = mUnk_cc.x;
         if ((v1 < 0 && v2 > 0) || (v1 > 0 && v2 < 0)) {
             SetCurrentFunc(&UnkStruct_021792e4::func_ov068_02177ba4, 0);

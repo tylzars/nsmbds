@@ -3,14 +3,15 @@
 #include "ov000/code_020ab18c.h"
 #include "ov000/code_020c341c.h"
 #include "main/code_02025a44.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline BOOL func_ov000_020ac288_inline(Unk020ac21cA *a) {
+static inline BOOL func_ov000_020ac288_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_11c == 1;
 }
 
-static inline BOOL func_ov000_020ac288_inline2(Unk020ac21cA *a, Unk02020608Fn1 b) {
+static inline BOOL func_ov000_020ac288_inline2(UnkStruct_021284e8 *a, Unk02020608Fn1 b) {
     return a->mUnk_980 == b;
 }
 
@@ -50,7 +51,7 @@ u32 UnkStruct_020a6c28::func_ov000_020ac288(u32 a, s32 b) {
     if (!func_ov000_020aaea0(&o2)) {
         return 0;
     }
-    Unk020ac21cA *p = (Unk020ac21cA *) mUnk_04;
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) mUnk_04;
     if (p != 0 && func_ov000_020ac288_inline(p)) {
         if (func_ov000_020ac288_inline2(p, data_ov000_020c722c)) {
             UnkStruct_02039208 o4;

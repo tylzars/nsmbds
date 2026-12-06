@@ -7,11 +7,6 @@ class UnkStruct_02146884;
 
 typedef void (UnkStruct_02146884::*Unk02146884Fn)(s32);
 
-struct Unk02143634A {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ UnkStruct_02039208 mUnk_5c;
-};
-
 class UnkStruct_02146884 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02146884() {}
