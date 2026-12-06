@@ -7,6 +7,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 const u32 data_02026634[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
+u8 data_0203bd88[4] = {3, 4, 0, 0};
 
 static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
     VEC_Add(a, &b->mUnk_cc, a);

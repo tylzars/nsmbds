@@ -20,7 +20,7 @@ src/ov090/code_0217e190_ov090.cpp:
 src/ov090/code_0217ef8c_ov090.cpp:
     .text       start:0x0217ef8c end:0x0217fbc8
     .rodata     start:0x02184bc8 end:0x02184bd0
-    .data       start:0x02184c88 end:0x02184da8
+    .data       start:0x02184c70 end:0x02184da8
 
 // provisional: file name and boundaries
 src/ov090/code_0217fbc8_ov090.cpp:

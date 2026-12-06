@@ -53,6 +53,7 @@ src/ov010/code_020cee6c_ov010.cpp:
 // provisional: file name and boundaries
 src/ov010/code_020d0be4_ov010.cpp:
     .text       start:0x020d0be4 end:0x020d5240
+    .bss        start:0x02129368 end:0x0212936c
 
 // provisional: file name and boundaries
 src/ov010/code_020d5240_ov010.cpp:

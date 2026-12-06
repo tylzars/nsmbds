@@ -11,5 +11,5 @@ src/ov036/code_02141e80_ov036.cpp:
     .init       start:0x021435ac end:0x021436fc
     .rodata     start:0x02143560 end:0x021435ac
     .ctor       start:0x021436fc end:0x02143700
-    .data       start:0x02143770 end:0x02143898
+    .data       start:0x02143720 end:0x02143898
     .bss        start:0x021438a0 end:0x021438f0

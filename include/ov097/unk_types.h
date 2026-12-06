@@ -147,7 +147,6 @@ extern u32 data_ov097_02188c00[28];
 extern s16 data_ov097_02188c70[56];
 extern const s16 data_ov097_021886e4[2];
 extern const s32 data_ov097_021886e8[2];
-extern Unk02188aacFn data_ov097_02188a90;
 
 class UnkStruct_02187620 {
 public:

@@ -6,6 +6,18 @@
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 
+s8 data_ov000_020cc2bc;
+u8 data_ov000_020cc2c0;
+u8 data_ov000_020cc2b4;
+u8 data_ov000_020cc2b8;
+s32 data_ov000_020cc2c8;
+s32 data_ov000_020cc2c4;
+s32 data_ov000_020cc2d0;
+s32 data_ov000_020cc2d4;
+s32 data_ov000_020cc2cc;
+s32 data_ov000_020cc2d8;
+s32 data_ov000_020cc2dc;
+
 static inline u32 func_020c14e0_inline1(void) {
     return (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
 }

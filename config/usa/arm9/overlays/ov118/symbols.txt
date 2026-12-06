@@ -103,13 +103,13 @@ data_ov118_0218fc18 kind:data(any) addr:0x0218fc18
 data_ov118_0218fc20 kind:data(any) addr:0x0218fc20
 gDefaultFunc kind:data(any) addr:0x0218fc28
 data_ov118_0218fc30 kind:data(any) addr:0x0218fc30
-data_ov118_0218fd50 kind:data(any) addr:0x0218fd50
-data_ov118_0218fd58 kind:data(any) addr:0x0218fd58
-data_ov118_0218fd60 kind:data(any) addr:0x0218fd60
-data_ov118_0218fd68 kind:data(any) addr:0x0218fd68
-data_ov118_0218fd70 kind:data(any) addr:0x0218fd70
-data_ov118_0218fd78 kind:data(any) addr:0x0218fd78
-data_ov118_0218fd80 kind:data(any) addr:0x0218fd80
+@4569 kind:data(any) addr:0x0218fd50 local
+@4571 kind:data(any) addr:0x0218fd58 local
+@4559 kind:data(any) addr:0x0218fd60 local
+@4567 kind:data(any) addr:0x0218fd68 local
+@4565 kind:data(any) addr:0x0218fd70 local
+@4563 kind:data(any) addr:0x0218fd78 local
+@4561 kind:data(any) addr:0x0218fd80 local
 data_ov118_0218fd88 kind:data(any) addr:0x0218fd88
 gAngleBySide kind:data(any) addr:0x0218fea8
 data_ov118_0218feac kind:data(any) addr:0x0218feac

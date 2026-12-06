@@ -132,7 +132,7 @@ s32 UnkStruct_02188aac::func_v0() {
     }
     mTimer = 0;
     mCurrentFunc = 0;
-    SetCurrentFunc(data_ov097_02188a90, 0);
+    SetCurrentFunc(&UnkStruct_02188aac::func_ov097_02187ef4, 0);
     return TRUE;
 }
 

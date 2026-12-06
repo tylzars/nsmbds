@@ -48,10 +48,11 @@ s32 UnkStruct_020a3a5c::func_v9() {
 UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 UnkStruct_02003080 data_ov000_020caa84[4];
-u16 data_ov000_020caa34;
 u16 data_ov000_020caa30;
 u16 data_ov000_020caa2c;
-s32 data_ov000_020caa3c;
+u16 data_ov000_020caa34;
+u16 data_ov000_020caa28;
 UnkStruct_020a0edc *data_ov000_020caa38;
+s32 data_ov000_020caa3c;
 u16 data_ov000_020caa40[4];
 MtxFx43 data_ov000_020caa54;

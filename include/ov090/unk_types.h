@@ -24,9 +24,6 @@ class UnkStruct_02184dcc;
 typedef BOOL (UnkStruct_02184c9c::*Unk02184c9cFn)(s32);
 typedef BOOL (UnkStruct_02184dcc::*Unk02184dccFn)();
 
-extern Unk02184c9cFn data_ov090_02184c70;
-extern Unk02184c9cFn data_ov090_02184c78;
-extern Unk02184c9cFn data_ov090_02184c80;
 extern Unk02184dccFn gDefaultFuncEntryOv090;
 extern Unk02184dccFn data_ov090_021855e8;
 extern const u32 data_ov090_02184bc8[];

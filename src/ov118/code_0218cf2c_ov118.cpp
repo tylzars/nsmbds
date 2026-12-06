@@ -315,10 +315,19 @@ void UnkStruct_0218fd9c::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
     }
 }
 
+Unk0204c9a4W data_ov118_0218fd88 = {{func_ov118_0218dce0, 0xd7, 0x107}, func_ov118_0218d2ec};
+const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80008},  {4, 0}, {2, 0x80008},
+                                        {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
+                                        {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
+
 void UnkStruct_0218fd9c::AdvanceSequence() {
-    static Unk0218fd9cFn kindHandlers[7] = {data_ov118_0218fd60, data_ov118_0218fd80, data_ov118_0218fd78,
-                                            data_ov118_0218fd70, data_ov118_0218fd68, data_ov118_0218fd50,
-                                            data_ov118_0218fd58};
+    static Unk0218fd9cFn kindHandlers[7] = {&UnkStruct_0218fd9c::func_ov118_0218d3b0,
+                                            &UnkStruct_0218fd9c::func_ov118_0218d9f8,
+                                            &UnkStruct_0218fd9c::AdvanceVelocityUntilDistance,
+                                            &UnkStruct_0218fd9c::func_ov118_0218d470,
+                                            &UnkStruct_0218fd9c::func_ov118_0218d70c,
+                                            &UnkStruct_0218fd9c::func_ov118_0218d950,
+                                            &UnkStruct_0218fd9c::AdvanceWaitTimer};
     mSequenceTableIndex = mSequenceTableIndex + 1;
     SetCurrentFunc(kindHandlers[gSequenceTable[mSequenceTableIndex].mKind],
                    gSequenceTable[mSequenceTableIndex].mFuncArgument);
@@ -327,8 +336,3 @@ void UnkStruct_0218fd9c::AdvanceSequence() {
 UnkStruct_0201325c *func_ov118_0218dce0(void) {
     return new UnkStruct_0218fd9c;
 }
-
-const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80008},  {4, 0}, {2, 0x80008},
-                                        {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
-                                        {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
-Unk0204c9a4W data_ov118_0218fd88 = {{func_ov118_0218dce0, 0xd7, 0x107}, func_ov118_0218d2ec};

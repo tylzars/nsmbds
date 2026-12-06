@@ -229,8 +229,12 @@ s32 func_02013bdc(void) {
     return 1;
 }
 
+u8 data_0203bd28 = 1;
+u16 data_0203bd2c = 0x181;
+u16 data_0203bd34 = 0x181;
+u16 data_0203bd30 = 0x181;
 u8 data_02088f34;
-u8 data_02088f30;
 u8 data_02088f2c;
+u8 data_02088f30;
 u32 data_02088f38;
 UnkStruct_02003090 data_02088f48;

@@ -31,12 +31,6 @@ extern Unk02181f44Fn gStateEnterFuncsOv088[6];
 extern Unk02181f44Fn gStateAdvanceFuncsOv088[6];
 extern Unk0201bc50A data_ov088_02181f0c[2];
 extern const s16 data_ov088_02181cb4[2];
-extern Unk021821b4FnA data_ov088_02182170;
-extern Unk021821b4Fn data_ov088_02182178;
-extern Unk021821b4FnA data_ov088_02182180;
-extern Unk021821b4FnA data_ov088_02182188;
-extern Unk021821b4Fn data_ov088_02182190;
-extern Unk021821b4FnA data_ov088_02182198;
 
 class UnkStruct_02181f44 : public UnkStruct_020986e0 {
 public:
@@ -135,10 +129,6 @@ public:
 class UnkStruct_021822f4;
 typedef BOOL (UnkStruct_021822f4::*Unk021822f4FnA)(s32);
 
-extern Unk021822f4FnA data_ov088_021822c0;
-extern Unk021822f4FnA data_ov088_021822c8;
-extern Unk021822f4FnA data_ov088_021822d0;
-extern Unk021822f4FnA data_ov088_021822d8;
 extern const s16 data_ov088_02181cb8[4];
 extern const s32 data_ov088_02181cc0[2];
 extern const s32 data_ov088_02181cc8[2];
@@ -192,14 +182,6 @@ class UnkStruct_02182454;
 typedef void (UnkStruct_02182454::*Unk02182454Fn)();
 typedef BOOL (UnkStruct_02182454::*Unk02182454FnA)(s32);
 
-extern Unk02182454Fn data_ov088_02182400;
-extern Unk02182454FnA data_ov088_02182408;
-extern Unk02182454FnA data_ov088_02182410;
-extern Unk02182454FnA data_ov088_02182418;
-extern Unk02182454FnA data_ov088_02182420;
-extern Unk02182454FnA data_ov088_02182428;
-extern Unk02182454Fn data_ov088_02182430;
-extern Unk02182454FnA data_ov088_02182438;
 struct Unk02181cd0A {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -238,23 +220,8 @@ public:
 class UnkStruct_0218258c;
 typedef BOOL (UnkStruct_0218258c::*Unk0218258cFnA)(s32);
 
-extern Unk0218258cFnA data_ov088_02182560;
-extern Unk0218258cFnA data_ov088_02182568;
-extern Unk0218258cFnA data_ov088_02182570;
 extern const s16 data_ov088_02181d30[2][4];
 extern const s16 data_ov088_02181d40[2][4];
-extern const Unk02181f44Fn data_ov088_02181ea0;
-extern const Unk02181f44Fn data_ov088_02181ea8;
-extern const Unk02181f44Fn data_ov088_02181eb0;
-extern const Unk02181f44Fn data_ov088_02181eb8;
-extern const Unk02181f44Fn data_ov088_02181ec0;
-extern const Unk02181f44Fn data_ov088_02181ec8;
-extern const Unk02181f44Fn data_ov088_02181ed0;
-extern const Unk02181f44Fn data_ov088_02181ed8;
-extern const Unk02181f44Fn data_ov088_02181ee0;
-extern const Unk02181f44Fn data_ov088_02181ee8;
-extern const Unk02181f44Fn data_ov088_02181ef0;
-extern const Unk02181f44Fn data_ov088_02181ef8;
 
 struct Unk0218258cA {
     void func_ov088_02180c78(UnkStruct_02039208 *a);

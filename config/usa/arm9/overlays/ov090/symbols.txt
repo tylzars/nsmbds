@@ -195,9 +195,9 @@ data_ov090_02184c00 kind:data(any) addr:0x02184c00
 __sinit_ov090_02184c08 kind:function(arm,size=0x50) addr:0x02184c08
 .p__sinit_ov090_02184c08 kind:data(word) addr:0x02184c58
 _ZTV18UnkStruct_0217e0a8 kind:data(any) addr:0x02184c60
-data_ov090_02184c70 kind:data(any) addr:0x02184c70
-data_ov090_02184c78 kind:data(any) addr:0x02184c78
-data_ov090_02184c80 kind:data(any) addr:0x02184c80
+@6820 kind:data(any) addr:0x02184c70 local
+@6816 kind:data(any) addr:0x02184c78 local
+@6775 kind:data(any) addr:0x02184c80 local
 data_ov090_02184c88 kind:data(any) addr:0x02184c88 ambiguous
 data_ov090_02184da8 kind:data(any) addr:0x02184da8
 data_ov090_02184db0 kind:data(any) addr:0x02184db0

@@ -187,10 +187,4 @@ public:
     /* 5a1 */ u8 pad_5a1[3];
 };
 
-extern Unk02179434Fn data_ov068_021793f0;
-extern Unk02179434Fn data_ov068_021793f8;
-extern Unk02179434Fn data_ov068_02179400;
-extern Unk02179434Fn data_ov068_02179408;
-extern Unk02179434Fn data_ov068_02179410;
-extern Unk02179434Fn data_ov068_02179418;
 extern const Unk020a47a0 data_ov068_02179088;

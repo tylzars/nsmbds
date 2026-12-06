@@ -2744,7 +2744,7 @@ data_ov010_02129348 kind:bss addr:0x02129348
 data_ov010_02129350 kind:bss addr:0x02129350
 data_ov010_02129358 kind:bss addr:0x02129358
 data_ov010_02129360 kind:bss(size=0x8) addr:0x02129360
-gMatTexPlttBaseAddend kind:bss addr:0x02129368
+gMatTexPlttBaseAddend kind:bss(size=0x2) addr:0x02129368
 gWaveAdvanceFuncs kind:bss(size=0x70) addr:0x0212936c
 data_ov010_021293dc kind:bss addr:0x021293dc
 data_ov010_021293e4 kind:bss addr:0x021293e4

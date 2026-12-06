@@ -1656,6 +1656,7 @@ data_0203bd28 kind:data(any) addr:0x0203bd28
 data_0203bd2c kind:data(any) addr:0x0203bd2c
 data_0203bd30 kind:data(any) addr:0x0203bd30
 data_0203bd34 kind:data(any) addr:0x0203bd34
+_ZTV18UnkStruct_020137b8 kind:data(any) addr:0x0203bd38
 data_0203bd40 kind:data(any) addr:0x0203bd40
 data_0203bd88 kind:data(any) addr:0x0203bd88
 _ZTV18UnkStruct_020076ac kind:data(any) addr:0x0203bd8c

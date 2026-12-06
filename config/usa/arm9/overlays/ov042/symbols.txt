@@ -231,9 +231,9 @@ __sinit_ov042_02151bd0 kind:function(arm,size=0x24) addr:0x02151bd0
 .p__sinit_ov042_02151b18 kind:data(word) addr:0x02151bf4
 .p__sinit_ov042_02151b80 kind:data(word) addr:0x02151bf8
 .p__sinit_ov042_02151bd0 kind:data(word) addr:0x02151bfc
-data_ov042_02151c20 kind:data(any) addr:0x02151c20
-data_ov042_02151c28 kind:data(any) addr:0x02151c28
-data_ov042_02151c30 kind:data(any) addr:0x02151c30
+@6242 kind:data(any) addr:0x02151c20 local
+@6236 kind:data(any) addr:0x02151c28 local
+@6248 kind:data(any) addr:0x02151c30 local
 data_ov042_02151c38 kind:data(any) addr:0x02151c38
 _ZTV18UnkStruct_02151c4c kind:data(word[69]) addr:0x02151c44
 @6262 kind:data(any) addr:0x02151d58 local

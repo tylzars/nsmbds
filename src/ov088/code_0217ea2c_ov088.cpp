@@ -30,8 +30,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-const s16 data_ov088_02181cb4[] = {0x80, -0x80};
-
 Unk0204c9a4W data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, func_ov088_0217f354};
 
 UnkStruct_0201325c *func_ov088_0217f384(void) {
@@ -163,11 +161,11 @@ BOOL UnkStruct_021821b4::func_ov088_0217ede8(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_4b8 = data_ov088_02182190;
+        mUnk_4b8 = &UnkStruct_021821b4::func_ov088_0217f300;
         func_ov088_0217eeb4();
     } else if (v1 != -1) {
         if ((data_0208af3c & mUnk_334) != 0) {
-            SetCurrentFunc(data_ov088_02182188, 0);
+            SetCurrentFunc(&UnkStruct_021821b4::func_ov088_0217ed20, 0);
         }
     }
     return TRUE;
@@ -179,10 +177,10 @@ BOOL UnkStruct_021821b4::func_ov088_0217ed20(s32 a) {
         mCurrentFuncStep = v1 + 1;
         mUnk_9c.mUnk_08 = 0;
         func_ov088_0217ee80();
-        mUnk_4b8 = data_ov088_02182178;
+        mUnk_4b8 = &UnkStruct_021821b4::func_ov088_0217f258;
     } else if (v1 != -1) {
         if (mUnk_688 != 0 && (data_0208af3c & mUnk_334) == 0) {
-            SetCurrentFunc(data_ov088_02182170, 0);
+            SetCurrentFunc(&UnkStruct_021821b4::func_ov088_0217ede8, 0);
         } else {
             mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_68c;
             func_ov088_0217eee8();
@@ -190,6 +188,8 @@ BOOL UnkStruct_021821b4::func_ov088_0217ed20(s32 a) {
     }
     return TRUE;
 }
+
+const s16 data_ov088_02181cb4[] = {0x80, -0x80};
 
 s32 UnkStruct_021821b4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
@@ -211,9 +211,9 @@ s32 UnkStruct_021821b4::func_v0() {
     u32 v2 = v1 & 0x10000000;
     mUnk_688 = v2;
     if (v2 != 0) {
-        SetCurrentFunc(data_ov088_02182180, 0);
+        SetCurrentFunc(&UnkStruct_021821b4::func_ov088_0217ede8, 0);
     } else {
-        SetCurrentFunc(data_ov088_02182198, 0);
+        SetCurrentFunc(&UnkStruct_021821b4::func_ov088_0217ed20, 0);
     }
     return TRUE;
 }

@@ -22,7 +22,7 @@ src/ov071/code_02177644_ov071.cpp:
 src/ov071/code_02177cb0_ov071.cpp:
     .text       start:0x02177cb0 end:0x02178378
     .rodata     start:0x02179280 end:0x021792a4
-    .data       start:0x02179710 end:0x02179830
+    .data       start:0x021796f0 end:0x02179830
 
 // provisional: file name and boundaries
 src/ov071/code_02178378_ov071.cpp:

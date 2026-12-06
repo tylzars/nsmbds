@@ -75,14 +75,14 @@ __sinit_ov040_02146544 kind:function(arm,size=0x110) addr:0x02146544
 __sinit_ov040_02146654 kind:function(arm,size=0x68) addr:0x02146654
 .p__sinit_ov040_02146544 kind:data(word) addr:0x021466bc
 .p__sinit_ov040_02146654 kind:data(word) addr:0x021466c0
-data_ov040_021466e0 kind:data(any) addr:0x021466e0
-data_ov040_021466e8 kind:data(any) addr:0x021466e8
-data_ov040_021466f0 kind:data(any) addr:0x021466f0
-data_ov040_021466f8 kind:data(any) addr:0x021466f8
-data_ov040_02146700 kind:data(any) addr:0x02146700
-data_ov040_02146708 kind:data(any) addr:0x02146708
-data_ov040_02146710 kind:data(any) addr:0x02146710
-data_ov040_02146718 kind:data(any) addr:0x02146718
+@7003 kind:data(any) addr:0x021466e0 local
+@6997 kind:data(any) addr:0x021466e8 local
+@6991 kind:data(any) addr:0x021466f0 local
+@6985 kind:data(any) addr:0x021466f8 local
+@6979 kind:data(any) addr:0x02146700 local
+@6973 kind:data(any) addr:0x02146708 local
+@6967 kind:data(any) addr:0x02146710 local
+@6961 kind:data(any) addr:0x02146718 local
 data_ov040_02146720 kind:data(any) addr:0x02146720
 _ZTV18UnkStruct_02146734 kind:data(word[71]) addr:0x0214672c
 data_ov040_02146848 kind:data(any) addr:0x02146848
