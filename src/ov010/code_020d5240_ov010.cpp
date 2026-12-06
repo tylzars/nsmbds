@@ -124,7 +124,7 @@ s32 UnkStruct_020d5240::func_v0() {
     }
     func_ov010_020cee6c();
     SetCurrentFunc(&UnkStruct_020d5240::func_ov010_020d561c, (u8) mCurrentFuncSlot);
-    func_ov010_020e653c(0x16, &mUnk_5c, 0, 0, v4, v2 | ((u8) ((initWord >> 20) & 0xf) << 8));
+    AddTransientToPool(0x16, &mUnk_5c, 0, 0, v4, v2 | ((u8) ((initWord >> 20) & 0xf) << 8));
     return 1;
 }
 

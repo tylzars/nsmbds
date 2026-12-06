@@ -28,7 +28,7 @@ s32 UnkStruct_0218f564::func_v3() {
 void UnkStruct_0218f564::func_v12() {}
 
 s32 UnkStruct_0218f564::func_v9() {
-    u8 v1 = data_ov010_0212944c;
+    u8 v1 = gQuarterFrameIndex;
     s32 v2 = mUnk_3f4.mUnk_08 << 3;
     if (mKind == 0) {
         s32 v3 = 1;

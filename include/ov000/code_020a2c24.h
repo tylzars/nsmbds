@@ -46,7 +46,7 @@ extern u8 data_ov000_020ca874;
 extern u8 data_ov000_020ca28c;
 extern u8 data_ov000_020ca88c;
 
-void func_ov010_020e3e54(void);
+void DrawProjectilePool(void);
 void func_ov010_020e6a10(void);
 void func_ov010_020e694c(void);
 BOOL func_ov010_020e65b4(void);

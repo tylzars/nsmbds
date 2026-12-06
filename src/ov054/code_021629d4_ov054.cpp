@@ -83,7 +83,7 @@ void UnkStruct_02170144::func_ov054_02162c44(s32 a) {
         v1.x = mUnk_b6c[a].mUnk_04;
         v1.y = mUnk_b6c[a].mUnk_08;
     }
-    func_ov010_020e653c(0x17, &v1, 0, 0, -1, (u16) (mUnk_d4c & (u16) (1 << a)) != 0);
+    AddTransientToPool(0x17, &v1, 0, 0, -1, (u16) (mUnk_d4c & (u16) (1 << a)) != 0);
 }
 
 void UnkStruct_02170144::func_v54(UnkStruct_020986e0 *a) {

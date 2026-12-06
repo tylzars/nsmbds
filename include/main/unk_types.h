@@ -363,11 +363,11 @@ extern s32 data_ov000_020cad2c;
 
 extern s32 data_ov000_020cad54;
 
-extern u8 data_ov010_02129438;
+extern u8 gCycleFrameIndex;
 
-extern u8 data_ov010_0212943c;
+extern u8 gHoldFrameIndex;
 
-extern u8 data_ov010_0212944c;
+extern u8 gQuarterFrameIndex;
 
 extern u8 data_ov010_0212ad58;
 

@@ -38,9 +38,9 @@ public:
 
     /* 0x0064 */ UnkStruct_020bdcc8 mUnk_64;
     /* 0x0160 */ UnkStruct_02023180 mUnk_160;
-    /* 0x0954 */ UnkStruct_020e2948 mUnk_954;
-    /* 0x0958 */ UnkStruct_020e4010 mUnk_958;
-    /* 0x121c */ UnkStruct_020e683c mUnk_121c;
+    /* 0x0954 */ FrameCycles mUnk_954;
+    /* 0x0958 */ ProjectilePool mUnk_958;
+    /* 0x121c */ TransientPool mUnk_121c;
     /* 0x4cc4 */ UnkStruct_020e6da4 mUnk_4cc4;
     /* 0x6360 */ UnkStruct_02019948 mUnk_6360;
     /* 0x63f0 */ UnkStruct_020391e8 mUnk_63f0;

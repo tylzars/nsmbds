@@ -133,7 +133,7 @@ BOOL UnkStruct_021270c8::func_ov010_020f5574(s32 a) {
         if (mUnk_68c != 1 && mUnk_68c != 26) {
             v1.y -= v2;
         }
-        func_ov010_020e653c(21, &v1, 0, mUnk_690, mUnk_694, mUnk_698 | mUnk_688);
+        AddTransientToPool(21, &v1, 0, mUnk_690, mUnk_694, mUnk_698 | mUnk_688);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_68c == 1 || mUnk_68c == 26) {

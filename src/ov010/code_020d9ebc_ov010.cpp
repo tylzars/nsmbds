@@ -199,7 +199,7 @@ void RotatingPlatform::AdvanceAngle() {
             mAnglePerCall = 0x3aa;
         }
         if (reachedMinimum != 0) {
-            if (AdvanceAngleToTarget(&mUnk_9c.mUnk_06, data_ov010_02129474.mUnk_06, mAnglePerCall) != 0) {
+            if (AdvanceAngleToTarget(&mUnk_9c.mUnk_06, gQuarterRotation.mUnk_06, mAnglePerCall) != 0) {
                 mAngleToTargetPending = 0;
             }
         } else {
@@ -207,12 +207,12 @@ void RotatingPlatform::AdvanceAngle() {
         }
     } else {
         mAnglePerCallRamp = 0;
-        if (data_ov010_0212944c == 0) {
+        if (gQuarterFrameIndex == 0) {
             mAnglePerCall = 0;
         } else {
             mAnglePerCall = 0x2aa;
         }
-        mUnk_9c.mUnk_06 = data_ov010_02129474.mUnk_06;
+        mUnk_9c.mUnk_06 = gQuarterRotation.mUnk_06;
     }
 }
 

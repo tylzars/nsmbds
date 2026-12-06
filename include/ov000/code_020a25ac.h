@@ -7,11 +7,11 @@ class UnkStruct_020b2408;
 
 BOOL func_0200a814(void);
 void func_02021808(void);
-void func_ov010_020e3e3c(void);
+void UpdateProjectilePool(void);
 void func_ov010_020e69dc(void);
 void func_0201dc04(void);
-void func_ov010_020e650c(void);
-BOOL func_ov010_020e27d4(void);
+void UpdateTransientPool(void);
+BOOL UpdateFrameCycles(void);
 void func_ov010_020fad9c(void);
 void func_ov010_020f9900(void);
 u8 func_ov052_02153a9c(void);

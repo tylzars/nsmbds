@@ -506,7 +506,7 @@ BOOL UnkStruct_0216ded8::func_v20() {
                 v3 = 0x300;
             }
             func_020200d4((s8) v7, 10);
-            func_ov010_020e653c(0x16, &mUnk_5c, 0, 0, mUnk_11e, v3 | v1);
+            AddTransientToPool(0x16, &mUnk_5c, 0, 0, mUnk_11e, v3 | v1);
             func_02012398(0x177, &mUnk_5c);
             if (mUnk_5f0 >= 4) {
                 func_ov054_0215acd0(0xc0000);

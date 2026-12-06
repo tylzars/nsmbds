@@ -579,7 +579,7 @@ s32 UnkStruct_020cf544::func_v9() {
     s32 v2;
     s32 v1 = data_ov010_02121488[mUnk_4f0];
     if (v1 == 0) {
-        v1 = data_ov010_0212944c;
+        v1 = gQuarterFrameIndex;
     }
     v2 = mUnk_3f4.mUnk_08 << 3;
     u8 v3 = 16;

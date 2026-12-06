@@ -457,7 +457,7 @@ s32 UnkStruct_021331e8::func_v0() {
         mUnk_8c.x = 0;
         mUnk_8c.y = 0x10000;
         mUnk_8c.z = 0;
-        mUnk_9c.mUnk_06 = data_ov010_0212945c.mUnk_06;
+        mUnk_9c.mUnk_06 = gSpinRotation.mUnk_06;
         mUnk_5c.z = 0x180000;
         mUnk_4d2 = 0;
         mUnk_4d0 = 5;
@@ -498,7 +498,7 @@ BOOL UnkStruct_021331e8::func_v20() {
     AdvanceCurrentFuncOrDefault();
     func_ov020_02131bbc();
     if (mUnk_4c0 != 0) {
-        mUnk_9c.mUnk_06 = data_ov010_0212945c.mUnk_06;
+        mUnk_9c.mUnk_06 = gSpinRotation.mUnk_06;
     }
     if (mUnk_4c0 == 2 || mUnk_4c0 == 3) {
         if (mUnk_cc.x < 0) {

@@ -499,7 +499,7 @@ void UnkStruct_02143a00::func_ov032_02143324() {
         v2 |= (u8) (mUnk_597 << 1);
     }
     UnkStruct_02039208 v3(0x1e99, 0x1e99, 0x1e99);
-    v1.func_ov010_020e3d4c(v2, &v3);
+    v1.AddDiagonalProjectile(v2, &v3);
 }
 
 BOOL UnkStruct_02143a00::func_ov032_021433c4() {

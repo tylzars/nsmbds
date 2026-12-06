@@ -21,15 +21,15 @@ typedef struct Unk02125ef8 {
 } Unk02125ef8;
 extern Unk02125ef8 data_ov010_02125ef8;
 
-extern UnkStruct_020391f8 data_ov010_0212945c;
-extern UnkStruct_020391f8 data_ov010_02129474;
+extern UnkStruct_020391f8 gSpinRotation;
+extern UnkStruct_020391f8 gQuarterRotation;
 
-extern s8 data_ov010_02129480[3];
+extern s8 gProjectileCounts[3];
 
-extern UnkStruct_020a4820 data_ov010_021294ac;
+extern UnkStruct_020a4820 gProjectileCollider;
 
-class UnkStruct_020e683c;
-extern UnkStruct_020e683c *data_ov010_0212a420;
+class TransientPool;
+extern TransientPool *gTransientPool;
 
 extern UnkStruct_020a4820 data_ov010_0212a704;
 
@@ -67,155 +67,155 @@ public:
     virtual s32 func_v9();
 };
 
-class UnkStruct_020e2948 {
+class FrameCycles {
 public:
-    UnkStruct_020e2948();
-    virtual ~UnkStruct_020e2948();
+    FrameCycles();
+    virtual ~FrameCycles();
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
 };
 
-class UnkStruct_020e3c0c;
-typedef BOOL (UnkStruct_020e3c0c::*Unk020e3c0cFn)(s32);
+class Projectile;
+typedef BOOL (Projectile::*Unk020e3c0cFn)(s32);
 
-class UnkStruct_020e3c0c {
+class Projectile {
 public:
-    UnkStruct_020e3c0c();
-    virtual ~UnkStruct_020e3c0c();
-    void func_ov010_020e2a10();
+    Projectile();
+    virtual ~Projectile();
+    void UpdateSlotKindOrRemove();
     BOOL func_ov010_020e2a3c();
     void func_ov010_020e2d4c();
     BOOL func_ov010_020e2dc4();
-    BOOL func_ov010_020e2e1c();
-    void func_ov010_020e2fd8();
+    BOOL AdvanceDiagonal();
+    void SetupDiagonal();
     BOOL func_ov010_020e30d8();
     void func_ov010_020e33c8(s32 a, u8 b);
     void func_ov010_020e3428(s32 a, u8 b);
-    void func_ov010_020e3488();
-    void func_ov010_020e34b4();
-    BOOL func_ov010_020e3568();
+    void CreateEmittersAndRemove();
+    void SetupSlotKind();
+    BOOL AdvanceSlotKind();
     BOOL SetCurrentFunc(Unk020e3c0cFn a, s32 b);
-    void func_ov010_020e39dc();
-    void func_ov010_020e3a3c();
-    BOOL func_ov010_020e3a8c(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d, u8 e);
-    void func_ov010_020e3b98(UnkStruct_02039208 *a);
-    void func_ov010_020e3bc4();
+    void Update();
+    void RemoveFromPool();
+    BOOL SetupAtPosition(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d, u8 e);
+    void UpdateTileDrawBits(UnkStruct_02039208 *a);
+    void UpdateVelocityY();
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
 
     /* 04 */ Unk020e3c0cFn mCurrentFunc;
-    /* 0c */ UnkStruct_02039208 mUnk_0c;
-    /* 1c */ UnkStruct_02039208 mUnk_1c;
-    /* 2c */ UnkStruct_02039208 mUnk_2c;
-    /* 3c */ UnkStruct_02039208 mUnk_3c;
-    /* 4c */ UnkStruct_020391f8 mUnk_4c;
-    /* 58 */ UnkStruct_0200b39c mUnk_58;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
+    /* 0c */ UnkStruct_02039208 mPos;
+    /* 1c */ UnkStruct_02039208 mPrevPos;
+    /* 2c */ UnkStruct_02039208 mVelocity;
+    /* 3c */ UnkStruct_02039208 mScale;
+    /* 4c */ UnkStruct_020391f8 mRotation;
+    /* 58 */ UnkStruct_0200b39c mEntryTable;
+    /* 70 */ s32 mVelocityYPerCall;
+    /* 74 */ s32 mVelocityYLimit;
     /* 78 */ u8 pad_78[8];
-    /* 80 */ s8 mUnk_80;
-    /* 81 */ s8 mUnk_81;
+    /* 80 */ s8 mPresent;
+    /* 81 */ s8 mKind;
     /* 82 */ s8 mUnk_82;
     /* 83 */ s8 mCurrentFuncStep;
-    /* 84 */ u8 mUnk_84;
-    /* 85 */ u8 mUnk_85;
-    /* 86 */ u8 mUnk_86;
-    /* 87 */ u8 mUnk_87;
+    /* 84 */ u8 mTileDrawBits;
+    /* 85 */ u8 mDirection;
+    /* 86 */ u8 mPoolIndex;
+    /* 87 */ u8 mTrailFrames;
     /* 88 */ u8 mUnk_88;
     /* 89 */ u8 pad_89[3];
 };
 
-class UnkStruct_020e4010 {
+class ProjectilePool {
 public:
-    UnkStruct_020e4010();
-    virtual ~UnkStruct_020e4010();
-    BOOL func_ov010_020e3e8c(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d);
-    void func_ov010_020e3ee0();
-    void func_ov010_020e3f1c();
-    void func_ov010_020e3f58();
+    ProjectilePool();
+    virtual ~ProjectilePool();
+    BOOL AddProjectile(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d);
+    void UpdateSlotKindsOrRemove();
+    void UpdateProjectiles();
+    void DrawProjectiles();
     BOOL func_ov010_020e4008();
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
 
-    /* 004 */ UnkStruct_020e3c0c mUnk_004[16];
+    /* 004 */ Projectile mProjectiles[16];
 };
 
-class UnkStruct_020e6320 {
+class TransientPart {
 public:
-    UnkStruct_020e6320();
-    ~UnkStruct_020e6320();
+    TransientPart();
+    ~TransientPart();
 
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mDrawFrameIndex;
     /* 02 */ u8 pad_02[2];
-    /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ UnkStruct_02039208 mUnk_14;
+    /* 04 */ UnkStruct_02039208 mPos;
+    /* 14 */ UnkStruct_02039208 mVelocity;
 };
 
-class UnkStruct_020e6334;
-typedef void (UnkStruct_020e6334::*Unk020e6334Fn)();
+class Transient;
+typedef void (Transient::*Unk020e6334Fn)();
 
-class UnkStruct_020e6334 {
+class Transient {
 public:
-    UnkStruct_020e6334();
-    virtual ~UnkStruct_020e6334();
+    Transient();
+    virtual ~Transient();
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
-    void func_ov010_020e4ef8();
-    void func_ov010_020e4f74();
+    void DrawEntryTable();
+    void SetupEntryTable();
     void func_ov010_020e4fac();
     void func_ov010_020e50b4();
     void func_ov010_020e51c8();
     void func_ov010_020e5338();
-    void func_ov010_020e53dc();
-    void func_ov010_020e5424();
-    void func_ov010_020e5428();
-    void func_ov010_020e54f0();
-    void func_ov010_020e553c();
+    void DrawFixedFrame();
+    void NopHandler();
+    void AdvanceFrameSequence();
+    void DrawSequenceFrame();
+    void SetupFrameSequence();
     void func_ov010_020e555c();
-    void func_ov010_020e573c();
+    void DrawByInitValue();
     void func_ov010_020e57c0();
-    void func_ov010_020e57c4();
-    void func_ov010_020e588c();
-    void func_ov010_020e58e0();
-    void func_ov010_020e5964();
-    void func_ov010_020e59a8();
-    void func_ov010_020e59ec();
-    void func_ov010_020e59f8(Unk020e6334Fn a);
-    BOOL func_ov010_020e5ac4(s32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
+    void AdvanceUntilTimerOrChange();
+    void DrawByKind();
+    void CopySlotValue();
+    void AdvanceCurrentFunc();
+    void Draw();
+    void ClearPresent();
+    void SetCurrentFunc(Unk020e6334Fn a);
+    BOOL SetupAtPosition(s32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
     void func_ov010_020e415c();
     void func_ov010_020e4280();
     void func_ov010_020e4378();
-    void func_ov010_020e4550();
-    void func_ov010_020e4710();
-    void func_ov010_020e481c();
-    void func_ov010_020e4a6c();
-    void func_ov010_020e4b6c();
-    void func_ov010_020e4c3c();
+    void AdvanceThrottledParts();
+    void DrawThrottledParts();
+    void SetupThrottledParts();
+    void AdvanceFirstParts();
+    void DrawFirstParts();
+    void SetupFirstParts();
     void func_ov010_020e4d7c();
     void func_ov010_020e4dcc();
-    void func_ov010_020e4de8();
+    void AdvanceFramesThenRemove();
     void func_ov010_020e4e68();
     void func_ov010_020e4eb8();
-    void func_ov010_020e4ed4();
-    void func_ov010_020e58fc();
-    void func_ov010_020e5920(UnkStruct_02039208 *a);
-    void func_ov010_020e5940();
+    void AdvanceEntryTableThenRemove();
+    void UpdateVelocityY();
+    void AddOffsetToPos(UnkStruct_02039208 *a);
+    void UpdatePos();
     void func_ov010_020e69f4();
 
-    /* 04 */ Unk020e6334Fn mUnk_04;
-    /* 0c */ Unk020e6334Fn mUnk_0c;
-    /* 14 */ UnkStruct_0200b39c mUnk_14;
-    /* 2c */ UnkStruct_02039208 mUnk_2c;
-    /* 3c */ UnkStruct_02039208 mUnk_3c;
-    /* 4c */ UnkStruct_02039208 mUnk_4c;
-    /* 5c */ UnkStruct_02039208 mUnk_5c;
+    /* 04 */ Unk020e6334Fn mDrawFunc;
+    /* 0c */ Unk020e6334Fn mCurrentFunc;
+    /* 14 */ UnkStruct_0200b39c mEntryTable;
+    /* 2c */ UnkStruct_02039208 mPos;
+    /* 3c */ UnkStruct_02039208 mVelocity;
+    /* 4c */ UnkStruct_02039208 mVelocityLimit;
+    /* 5c */ UnkStruct_02039208 mScale;
     /* 6c */ UnkStruct_020391f8 mUnk_6c;
-    /* 78 */ s32 mUnk_78;
+    /* 78 */ s32 mVelocityYPerCall;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
@@ -227,34 +227,34 @@ public:
     /* a2 */ s16 mUnk_a2;
     /* a4 */ s16 mUnk_a4;
     /* a6 */ s16 mUnk_a6;
-    /* a8 */ s16 mUnk_a8;
-    /* aa */ s8 mUnk_aa;
-    /* ab */ s8 mUnk_ab;
-    /* ac */ s8 mUnk_ac;
-    /* ad */ s8 mUnk_ad;
+    /* a8 */ s16 mDirection;
+    /* aa */ s8 mPoolIndex;
+    /* ab */ s8 mPresent;
+    /* ac */ s8 mKind;
+    /* ad */ s8 mCurrentFuncStep;
     /* ae */ u8 mUnk_ae;
-    /* af */ s8 mUnk_af;
-    /* b0 */ u32 mUnk_b0;
-    /* b4 */ UnkStruct_020e6320 mUnk_b4[4];
-    /* 144 */ UnkStruct_020e6320 mUnk_144[4];
+    /* af */ s8 mSlotIndex;
+    /* b0 */ u32 mInitValue;
+    /* b4 */ TransientPart mFirstParts[4];
+    /* 144 */ TransientPart mSecondParts[4];
 };
 
-class UnkStruct_020e683c {
+class TransientPool {
 public:
-    UnkStruct_020e683c();
-    virtual ~UnkStruct_020e683c();
-    void func_ov010_020e65cc(s32 a);
-    void func_ov010_020e66bc();
-    void func_ov010_020e6710();
-    BOOL func_ov010_020e6764(s32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
+    TransientPool();
+    virtual ~TransientPool();
+    void RemoveTransient(s32 a);
+    void UpdateTransients();
+    void DrawTransients();
+    BOOL AddTransient(s32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
     BOOL func_ov010_020e6834();
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
 
-    /* 0004 */ UnkStruct_020e6334 mUnk_04[32];
-    /* 3a84 */ s8 mUnk_3a84[32];
-    /* 3aa4 */ s8 mUnk_3aa4;
+    /* 0004 */ Transient mTransients[32];
+    /* 3a84 */ s8 mActiveIndices[32];
+    /* 3aa4 */ s8 mActiveCount;
 };
 
 class UnkStruct_020e73e0;
@@ -343,7 +343,7 @@ public:
     virtual ~UnkStruct_020e6da4();
     void func_ov010_020e6a40();
     void func_ov010_020e6abc();
-    void func_ov010_020e6af8(UnkStruct_020e6334 *a);
+    void func_ov010_020e6af8(Transient *a);
     void func_ov010_020e6b24();
     BOOL func_ov010_020e6b60(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
     BOOL func_ov010_020e6bbc(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
@@ -953,13 +953,13 @@ extern u16 gMatTexPlttBaseAddend;
 
 extern u8 gNextZIndex;
 
-extern u8 data_ov010_02129440;
+extern u8 gHoldTimer;
 
-extern u8 data_ov010_02129444;
+extern u8 gCycleFrames;
 
-extern u8 data_ov010_02129448;
+extern u8 gQuarterTimer;
 
-extern s16 data_ov010_0212a41c;
+extern s16 gThrottledPartsLive;
 
 extern u16 data_ov010_0212ae48;
 
@@ -967,7 +967,7 @@ extern s32 data_ov010_0212af60;
 
 extern s32 data_ov010_0212af68;
 
-extern UnkStruct_020e4010 *data_ov010_02129484;
+extern ProjectilePool *gProjectilePool;
 
 extern UnkStruct_020e6da4 *data_ov010_0212a680;
 

@@ -68,7 +68,7 @@ BOOL UnkStruct_020e73e0::func_ov010_020e8904() {
     if (mUnk_b1 == 0) {
         mUnk_b1 = mUnk_b1 + 1;
     } else {
-        ((UnkStruct_020e6334 *) this)->func_ov010_020e69f4();
+        ((Transient *) this)->func_ov010_020e69f4();
     }
     return 1;
 }

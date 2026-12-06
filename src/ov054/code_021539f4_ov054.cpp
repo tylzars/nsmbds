@@ -33,7 +33,7 @@ s32 UnkStruct_0216cef8::func_v9() {
         if (mUnk_528 == 0) {
             return TRUE;
         }
-        u8 v2 = data_ov010_02129438;
+        u8 v2 = gCycleFrameIndex;
         u8 v3 = func_ov000_02098798(0);
         func_0200d578(data_ov011_0212f180[v2 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v3, 1, 3, 0, 0, 0, 0);
     }

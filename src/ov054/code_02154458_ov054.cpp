@@ -60,7 +60,7 @@ s32 UnkStruct_0216d030::func_v0() {
     mUnk_5c.y -= 0x10000;
     mUnk_5c.z = 0x180000;
     mUnk_510 = (v1 >> 12) & 0xf;
-    mUnk_9c.mUnk_06 = data_ov010_0212945c.mUnk_06;
+    mUnk_9c.mUnk_06 = gSpinRotation.mUnk_06;
     mUnk_518 = 0;
     mUnk_3de = 2;
     if ((v1 & 0xf) != 0) {
@@ -192,7 +192,7 @@ BOOL UnkStruct_0216d030::func_ov054_02154b44() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         func_ov054_02154c14();
-        mUnk_9c.mUnk_06 = data_ov010_0212945c.mUnk_06;
+        mUnk_9c.mUnk_06 = gSpinRotation.mUnk_06;
     }
     return TRUE;
 }

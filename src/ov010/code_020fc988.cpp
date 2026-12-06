@@ -579,7 +579,7 @@ BOOL UnkStruct_021284e8::func_ov010_021206a0() {
         mUnk_ba6 = 3;
         mUnk_7ab = mUnk_7ac;
         mUnk_ba7 = 60;
-        func_ov010_020e657c(17, &mUnk_5c, mUnk_11e);
+        AddTransientForSlotToPool(17, &mUnk_5c, mUnk_11e);
     } else if (mUnk_7ad == 3) {
         func_ov010_02120618();
     } else if (mUnk_7ad == 5) {
@@ -7649,7 +7649,7 @@ static inline BOOL func_ov010_02110dc0_inline1(UnkStruct_021284e8 *a) {
 }
 
 static inline BOOL func_ov010_02110dc0_inline2(UnkStruct_021284e8 *a) {
-    return data_ov010_02129480[a->mUnk_11e] >= 2;
+    return gProjectileCounts[a->mUnk_11e] >= 2;
 }
 
 static inline u8 func_ov010_02110dc0_inline3() {
@@ -7704,7 +7704,7 @@ BOOL UnkStruct_021284e8::func_ov010_02110dc0() {
                     v2 = mUnk_b50;
                 }
                 func_ov011_0212b838(0x168, &mUnk_5c);
-                func_ov010_020e3d90(mUnk_11e, &v1, v2);
+                AddSlotProjectile(mUnk_11e, &v1, v2);
             }
             if ((u32) func_ov010_021209f4() >= 5) {
                 if ((mUnk_788 & 1) != 0) {
@@ -14819,7 +14819,7 @@ BOOL UnkStruct_021284e8::func_ov010_021011b8() {
 
 BOOL UnkStruct_021284e8::func_ov010_02100fe0() {
     if (func_ov010_02100814_inline(mUnk_7ac, 2) != 0 && func_ov010_02100b60_inline(this) == 0 &&
-        func_ov010_02100fe0_inline(data_ov010_02129480[mUnk_11e], 2) == 0) {
+        func_ov010_02100fe0_inline(gProjectileCounts[mUnk_11e], 2) == 0) {
         if (func_ov010_021007b4_inline(this, data_ov010_021279a8) != 0 ||
             func_ov010_021007b4_inline(this, data_ov010_02127de0) != 0 ||
             (func_ov010_021007b4_inline(this, data_ov010_02127dd0) != 0 && mUnk_ba0 != 2)) {
@@ -16146,7 +16146,7 @@ void UnkStruct_021284e8::func_ov010_020fda30() {
     UnkStruct_02039208 v1 = func_ov000_020a0728();
     v1.x = v1.x + data_ov010_02122aac[v2];
     v1.y = v1.y + data_ov010_02122aec[v2];
-    if (func_ov010_020e657c(0x14, &v1, mUnk_11e) != 0) {
+    if (AddTransientForSlotToPool(0x14, &v1, mUnk_11e) != 0) {
         mUnk_bc0 = 4;
     }
 }

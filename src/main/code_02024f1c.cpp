@@ -6,8 +6,7 @@ u16 data_0203d318 = 0x181;
 u16 data_0203d31c = 0x181;
 Unk0203d320 data_0203d320 = {func_0202584c, 0x1470147};
 
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {
-}
+inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 s32 UnkStruct_0203d330::func_v9() {
     s32 i;

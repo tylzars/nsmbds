@@ -379,7 +379,7 @@ BOOL UnkStruct_0214bcec::func_ov042_0214d420() {
                     } else {
                         q = data_ov042_021519dc[0x80003 - v3];
                     }
-                    func_ov010_020e653c(l10, &o, l14, l14, 3, (q << 8) | 2);
+                    AddTransientToPool(l10, &o, l14, l14, 3, (q << 8) | 2);
                     func_02012398(0x177, &o);
                 }
                 r8 = r8 + 16;

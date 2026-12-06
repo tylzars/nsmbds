@@ -16,8 +16,8 @@ extern u8 data_ov000_020cac78;
 extern u8 data_ov000_020cac88;
 extern s32 data_ov000_020cad58;
 extern u32 data_ov000_020c9dd4[];
-extern u8 data_ov010_02129438;
-extern u8 data_ov010_0212943c;
+extern u8 gCycleFrameIndex;
+extern u8 gHoldFrameIndex;
 extern s32 data_ov000_020cad54;
 extern s32 data_ov000_020cad2c;
 

@@ -54,7 +54,7 @@ u16 func_0206f480(void) {
 
 void CARD_InitPulledOutCallback(void) {
     PXI_Init();
-    PXI_SetFifoRecvCallback(14, (void (*)(u32 a, u32 b))CARDi_PulledOutCallback);
+    PXI_SetFifoRecvCallback(14, (void (*)(u32 a, u32 b)) CARDi_PulledOutCallback);
     CARD_UserCallback = 0;
 }
 

@@ -823,7 +823,7 @@ s32 UnkStruct_ov010_02125228::func_v9() {
     } else {
         u8 v2;
         if (mKind == 0) {
-            v2 = data_ov010_02129438;
+            v2 = gCycleFrameIndex;
         } else {
             v2 = mDrawFrameIndex;
         }

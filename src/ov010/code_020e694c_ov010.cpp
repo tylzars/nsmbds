@@ -44,7 +44,7 @@ Unk020e73e0Fn data_ov010_0212a6a8[5] = {
     &UnkStruct_020e73e0::func_ov010_020e8df4};
 
 BOOL UnkStruct_020e73e0::func_ov010_020e7864() {
-    ((UnkStruct_020e6334 *) this)->func_ov010_020e69f4();
+    ((Transient *) this)->func_ov010_020e69f4();
     return 1;
 }
 
@@ -394,8 +394,8 @@ void UnkStruct_020e6da4::func_ov010_020e6b24() {
     }
 }
 
-void UnkStruct_020e6da4::func_ov010_020e6af8(UnkStruct_020e6334 *a) {
-    mUnk_1684[a->mUnk_aa]->func_v3((s32) a);
+void UnkStruct_020e6da4::func_ov010_020e6af8(Transient *a) {
+    mUnk_1684[a->mPoolIndex]->func_v3((s32) a);
 }
 
 void UnkStruct_020e6da4::func_ov010_020e6abc() {
@@ -431,7 +431,7 @@ void func_ov010_020e6a10(void) {
     data_ov010_0212a680->func_ov010_020e6b24();
 }
 
-void UnkStruct_020e6334::func_ov010_020e69f4() {
+void Transient::func_ov010_020e69f4() {
     data_ov010_0212a680->func_ov010_020e6af8(this);
 }
 

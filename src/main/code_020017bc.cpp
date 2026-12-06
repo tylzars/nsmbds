@@ -15,17 +15,17 @@ s32 UnkStruct_020ceb64::func_v6() {
     }
     if (mUnk_70.func_ov001_020cd060() != 0) {
         switch (mUnk_6c) {
-        case 0:
-            switch (func_020128c4(&data_02088bdc.mUnk_248)) {
-                case 0:
-                    break;
-                case 3:
-                    func_020128fc();
-                    break;
-            }
-            break;
-        case 7:
-            break;
+            case 0:
+                switch (func_020128c4(&data_02088bdc.mUnk_248)) {
+                    case 0:
+                        break;
+                    case 3:
+                        func_020128fc();
+                        break;
+                }
+                break;
+            case 7:
+                break;
         }
         mUnk_6c = 7;
         if (func_02043398(&mUnk_64) == 0) {

@@ -45,7 +45,7 @@ UnkStruct_020ce794 *func_ov010_020ce810(void) {
 }
 
 s32 UnkStruct_020ce794::func_v9() {
-    func_ov010_020e6524();
+    DrawTransientPool();
     NNS_G3dGeFlushBuffer();
     return 1;
 }

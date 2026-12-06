@@ -2,8 +2,8 @@
 
 #include "ov010/code_020e4ef8.h"
 
-typedef struct Unk020e5ac4 {
-    /* 00 */ Unk020e6334Fn mUnk_00;
-    /* 08 */ Unk020e6334Fn mUnk_08;
-    /* 10 */ Unk020e6334Fn mUnk_10;
-} Unk020e5ac4;
+typedef struct TransientKindFuncs {
+    /* 00 */ Unk020e6334Fn mSetupFunc;
+    /* 08 */ Unk020e6334Fn mDrawFunc;
+    /* 10 */ Unk020e6334Fn mInitialFunc;
+} TransientKindFuncs;

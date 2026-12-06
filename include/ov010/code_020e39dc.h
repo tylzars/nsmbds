@@ -3,22 +3,22 @@
 #include "ov010/code_020e24a8.h"
 #include "autoload_2/code_02043380.h"
 
-BOOL func_ov010_020e3d90(s8 a, UnkStruct_02039208 *b, u8 c);
-BOOL func_ov010_020e3dec(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d);
-void func_ov010_020e3e24(void);
-void func_ov010_020e3e3c(void);
-void func_ov010_020e3e54(void);
+BOOL AddSlotProjectile(s8 kind, UnkStruct_02039208 *pos, u8 direction);
+BOOL AddProjectileToPool(s8 kind, UnkStruct_02039208 *pos, u8 direction, UnkStruct_02039208 *unusedPos);
+void UpdateSlotKindsOrRemoveInPool(void);
+void UpdateProjectilePool(void);
+void DrawProjectilePool(void);
 BOOL func_ov010_020e3e6c(void);
 BOOL func_ov010_020e3e84(void);
-void func_ov010_020e4510(void);
-void func_ov010_020e4538(void);
-void func_ov010_020e64f0(s32 a);
+void RemoveLiveThrottledParts(void);
+void AddLiveThrottledParts(void);
+void RemoveTransientFromPool(s32 poolIndex);
 
-extern const s32 data_ov010_021219cc[4];
+extern const s32 gFirstPartVelocityXs[4];
 extern const s32 data_ov010_021219dc[4];
 extern const s32 data_ov010_02121a0c[8];
-extern const s32 data_ov010_02121a54[4][4];
-extern const s32 *data_ov010_02126a14[4];
+extern const s32 gFirstPartVelocityYRows[4][4];
+extern const s32 *gThrottledPartTables[4];
 extern u8 data_ov011_0212ed10[];
 extern Unk0200bed4A *data_ov011_0212ed70[];
 extern Unk0200bed4A *data_ov011_0212ee5c[];

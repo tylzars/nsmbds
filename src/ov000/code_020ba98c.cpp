@@ -738,9 +738,9 @@ s32 UnkStruct_020ba98c::func_v0() {
     mUnk_52d = 1;
     func_ov000_020b69d4();
     mUnk_4cc = 0xffff;
-    mUnk_4ca = (u16) (data_ov010_0212943c - 1) & 3;
+    mUnk_4ca = (u16) (gHoldFrameIndex - 1) & 3;
     func_ov000_020b807c();
-    func_ov000_020b8364(data_ov010_02129438);
+    func_ov000_020b8364(gCycleFrameIndex);
     p = (u8 *) G2_GetBG2CharPtr();
     MIi_CpuCopy16(data_ov000_020cad10 + 0x1300, p + 0x1480, 0x80);
     MIi_CpuCopy16(data_ov000_020cad10 + 0x1380, p + 0x1c80, 0x80);

@@ -312,7 +312,7 @@ s32 UnkStruct_020a1d3c::func_v9() {
     data_02085a38 = 0;
     (this->*data_ov000_020ca968[mUnk_63fc])();
     func_020205ec();
-    func_ov010_020e3e54();
+    DrawProjectilePool();
     func_ov010_020e6a10();
     if (!((u8) (data_02088f48.mUnk_00.mUnk_5be[data_02085a7c] & 0x49))) {
         func_ov000_020a3710();
@@ -397,11 +397,11 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
     func_02007168();
     if (!((u8) (data_ov000_020ca850 & 0x26))) {
         data_02088bd8 += 1;
-        func_ov010_020e3e3c();
+        UpdateProjectilePool();
         func_ov010_020e69dc();
         func_0201dc04();
-        func_ov010_020e650c();
-        func_ov010_020e27d4();
+        UpdateTransientPool();
+        UpdateFrameCycles();
     }
     mUnk_160.func_02022c3c();
     func_ov010_020fad9c();
@@ -796,8 +796,8 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     func_02021808();
     data_02088bd8 += 1;
     mUnk_160.func_02022c3c();
-    func_ov010_020e3e24();
-    func_ov010_020e650c();
+    UpdateSlotKindsOrRemoveInPool();
+    UpdateTransientPool();
     func_ov010_020e69dc();
     func_ov010_020fad9c();
     func_ov010_020f9900();

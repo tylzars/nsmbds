@@ -74,7 +74,7 @@ void func_02020544(u32 a);
 
 extern "C" {}
 struct Unk02021bf0;
-BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
+BOOL AddTransientForSlotToPool(s8 a, UnkStruct_02039208 *b, s8 c);
 BOOL func_ov011_0212bd68(UnkStruct_021284e8 *a, s32 b);
 void func_ov011_0212bdb8(UnkStruct_021284e8 *a, s32 b);
 BOOL func_ov011_0212bb90(UnkStruct_021284e8 *a);
@@ -384,7 +384,7 @@ struct Unk0209dab8C {
 };
 
 class UnkStruct_020b2408;
-BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
+BOOL AddTransientForSlotToPool(s8 a, UnkStruct_02039208 *b, s8 c);
 u32 func_0202046c(s32 a);
 void func_0202047c(u32 a, u32 b);
 void func_02020300(u32 a, s32 b);

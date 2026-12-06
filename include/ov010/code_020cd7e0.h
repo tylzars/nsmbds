@@ -90,7 +90,7 @@ u16 GetPointValue(u32 positionX, u32 positionY);
 void ResetPointValues(void);
 
 void func_ov000_020a3b24(u32 a);
-void func_ov010_020e6524(void);
+void DrawTransientPool(void);
 
 extern PointValue gPointValues[32];
 extern s32 data_ov010_02129320;

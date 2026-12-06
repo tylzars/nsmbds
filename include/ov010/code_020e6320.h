@@ -3,9 +3,9 @@
 #include "ov010/code_020e4ef8.h"
 #include "ov010/code_020cd7e0.h"
 
-void func_ov010_020e650c(void);
-void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
-BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
+void UpdateTransientPool(void);
+void AddTransientToPool(u32 kind, UnkStruct_02039208 *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
+BOOL AddTransientForSlotToPool(s8 kind, UnkStruct_02039208 *pos, s8 slotIndex);
 BOOL func_ov010_020e65b4(void);
 void func_ov010_020e694c(void);
 void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);

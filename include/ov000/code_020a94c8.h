@@ -5,7 +5,6 @@
 #include "code_01ffe660.h"
 #include "main/code_0201cd7c.h"
 
-
 typedef u32 (UnkStruct_020a6c28::*Unk020a94c8Fn)(u32, s32, u32);
 typedef u32 (UnkStruct_020a6c28::*Unk020cac04Fn)(u32, s32);
 
@@ -26,7 +25,6 @@ struct Unk020a94c8D {
 class UnkStruct_020391e8;
 
 typedef u32 (UnkStruct_020a6c28::*Unk020a8d20Fn)();
-
 
 u32 func_ov000_020a75cc(s32 a, s32 b);
 

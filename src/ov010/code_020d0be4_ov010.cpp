@@ -397,7 +397,7 @@ void UnkStruct_020d0be4::AdvanceShakeTimer() {
     position.z = mUnk_5c.z;
     position.x += gShakeOffsetX[randomIndex];
     position.y += gShakeOffsetY[randomIndex] + 0x8000;
-    func_ov010_020e657c(19, &position, -1);
+    AddTransientForSlotToPool(19, &position, -1);
 }
 
 u16 func_ov010_020d4530(s32 a) {
@@ -1026,7 +1026,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d31ac() {
                 if (v2 < 0) {
                     v2 = 7;
                 }
-                func_ov010_020e653c(0x18, &mUnk_5c, 0, 0, mSlotIndex, v2);
+                AddTransientToPool(0x18, &mUnk_5c, 0, 0, mSlotIndex, v2);
             }
             this->func_0204d08c();
         }

@@ -1015,7 +1015,7 @@ void func_ov000_0209ee64(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g) {
     if (f < 0) {
         f = 0;
     }
-    func_ov010_020e653c(0x16, &v, 0, 0, f, h);
+    AddTransientToPool(0x16, &v, 0, 0, f, h);
     func_02012398(0x177, &v);
 }
 
@@ -1305,7 +1305,7 @@ void UnkStruct_020986e0::func_ov000_0209e264(s32 a, s32 b, u32 c) {
     v.z = 0;
     v.x = a + mUnk_5c.x;
     v.y = b + mUnk_5c.y;
-    func_ov010_020e657c(data_ov000_020c1f50[c], &v, -1);
+    AddTransientForSlotToPool(data_ov000_020c1f50[c], &v, -1);
 }
 
 static inline BOOL func_0209e13c_inline(void) {
@@ -2895,7 +2895,7 @@ void func_ov000_0209ac0c(UnkStruct_02039208 *a, u32 b, s32 c) {
     if (c == -1) {
         return;
     }
-    func_ov010_020e657c(data_ov000_020c1f84[b], a, c);
+    AddTransientForSlotToPool(data_ov000_020c1f84[b], a, c);
     if (b != 8) {
         func_02020300(c, data_ov000_020c2078[b]);
     } else {
@@ -2933,14 +2933,14 @@ void func_ov000_0209ab04(s32 a, s32 b) {
 }
 
 void func_ov000_0209aad0(UnkStruct_02039208 *a, u32 b, s32 c) {
-    func_ov010_020e653c(24, a, 0, 0, c, b);
+    AddTransientToPool(24, a, 0, 0, c, b);
 }
 
 void func_ov000_0209aa5c(UnkStruct_02039208 *a, u32 b, s32 c) {
     if (c == -1) {
         return;
     }
-    func_ov010_020e657c(data_ov000_020c1f90[b], a, c);
+    AddTransientForSlotToPool(data_ov000_020c1f90[b], a, c);
     if (b < 5) {
         func_02020300(c, data_ov000_020c20c8[b]);
     } else {
@@ -2963,7 +2963,7 @@ void func_ov000_0209a990(UnkStruct_02039208 *a, u32 b, s32 c) {
     if (c == -1) {
         return;
     }
-    func_ov010_020e657c(data_ov000_020c1f78[b], a, c);
+    AddTransientForSlotToPool(data_ov000_020c1f78[b], a, c);
     if (b < 5) {
         func_02020300(c, data_ov000_020c2050[b]);
     } else {

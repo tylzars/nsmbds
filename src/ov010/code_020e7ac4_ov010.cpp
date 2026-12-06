@@ -58,7 +58,7 @@ extern "C" const Unk0200ace4 data_ov010_02121dc8 = {0, 0x8000, 0x8000, 0x8000};
 extern "C" const Unk020a47a0 data_ov010_02121dd8 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
 
 BOOL UnkStruct_020e73e0::func_ov010_020e7ccc() {
-    ((UnkStruct_020e6334 *) this)->func_ov010_020e69f4();
+    ((Transient *) this)->func_ov010_020e69f4();
     return 1;
 }
 
