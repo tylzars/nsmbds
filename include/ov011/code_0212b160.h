@@ -151,7 +151,7 @@ public:
     /* 754 */ s32 mUnk_754;
     /* 758 */ s32 mPowerScale;
     /* 75c */ u8 pad_75c[0x768 - 0x75c];
-    /* 768 */ s32 mUnk_768;
+    /* 768 */ s32 mSurfacePosY;
     /* 76c */ s32 mAnmIndex;
     /* 770 */ s32 mUnk_770;
     /* 774 */ s32 mUnk_774;

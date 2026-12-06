@@ -74,7 +74,7 @@
 - A value read once at the top that takes the last register, where an early one comes out -> a `T *const p = global;`
   declaration at the top (func_02005eb0).
 - A member value kept for several inline tests, in the wrong register with the locals around it -> a local for the
-  value, passed to each test, its declaration among theirs (UnkStruct_020a4820::func_ov010_02109614).
+  value, passed to each test, its declaration among theirs (UnkStruct_020a4820::ResolveSlotObjectContact).
 - A pointer local and a shared zero in each other's registers -> the pointer set as the first statement after the calls,
   one pointer stepped through the loop (UnkStruct_0215fed0::func_ov054_0215fed0).
 - A zeroed counter in ip and the next one in fp, both stored to each other's homes -> the order of their zero
@@ -620,7 +620,7 @@
 - `if (p == 0 || p->next == 0) { p = def; } else { p = p->next; }` gives a branch over a `mov`; setting a default first
   gives a conditional `mov`.
 - A branch over two plain moves where predicated moves would do -> a `switch` with the constant case first and the empty
-  `case 0:` next to `default:`, not an if chain (func_ov010_02106c04).
+  `case 0:` next to `default:`, not an if chain (AdvanceTargetSpeedFromInput).
 - `b - cmp 0, beq; cmp 2, beq; b` chains -> `switch` with those cases (func_020492a0).
 - A chain of `cmp rX, #0/#1/#2/#3` with `bne` to the next test, and one `and rX, rX, #255` before it -> `if`/`else if`
   on a u8 local holding the bitfield, not a `switch` (SPLDraw_Billboard).
@@ -633,9 +633,9 @@
 - `cmp rX, #0; beq` and then the same `cmp` again for a conditional store -> the value tested in both the outer and an
   inner `if` (UnkStruct_020b2408::func_ov000_020b0714).
 - The first of two joined tests branches to the second compare, not past it -> one BOOL set from the first, overwritten
-  by the second inside `if`, then tested (func_ov010_02106c04, func_ov010_0210efdc).
+  by the second inside `if`, then tested (AdvanceTargetSpeedFromInput, func_ov010_0210efdc).
 - A conditional branch after a predicated store (`strlt; blt`) into an else chain -> `a && b` in one condition, not
-  nested ifs (func_ov010_02106c04).
+  nested ifs (AdvanceTargetSpeedFromInput).
 - A member loaded once for two compares and again for its own update, both branches of the first `if` going to the
   second compare -> `if (m == 0 && b) ... else if (m != 0) m--`, not a nested `if`
   (BossPackun::AdvanceChaseThenLeap).
@@ -966,7 +966,7 @@
   leaves a slot, and not three locals, which change the order of the loads (UnkStruct_021284e8::func_v42,
   func_ov010_020fcacc, func_ov010_020fe118, UnkStruct_0213ec04::func_v23).
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
-  (UnkStruct_020a4820::func_ov010_02109614).
+  (UnkStruct_020a4820::ResolveSlotObjectContact).
 - Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (Unk02044280)
   in the swap, its members set one by one (UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).

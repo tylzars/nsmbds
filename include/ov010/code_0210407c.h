@@ -58,5 +58,5 @@ struct Unk02104d28 {
 void func_ov010_02113074(UnkStruct_021284e8 *a, UnkStruct_020fc988 *b);
 void func_ov010_02114274(UnkStruct_021284e8 *a, UnkStruct_020fc9f8 *b);
 
-s32 func_ov010_021045ec(UnkStruct_021284e8 *a, s32 b);
-BOOL func_ov010_02104f40(UnkStruct_021284e8 *a, UnkStruct_020fc988 *b);
+s32 func_ov010_021045ec(UnkStruct_021284e8 *object, s32 argument);
+BOOL func_ov010_02104f40(UnkStruct_021284e8 *object, UnkStruct_020fc988 *record);

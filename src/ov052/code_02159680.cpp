@@ -143,7 +143,7 @@ void UnkStruct_0215ae64B::func_ov052_0215ab08() {
         if (v4 != -1) {
             v5 = func_02020608(v4);
             if (v5) {
-                v5->func_ov010_02104428();
+                v5->FlagSelfAndOtherSlotObject();
                 data_ov052_0215c8a0[v4]++;
                 data_ov052_0215ca08 = v4;
                 data_ov052_0215c884++;
@@ -158,7 +158,7 @@ void UnkStruct_0215ae64B::func_ov052_0215ab08() {
     } else {
         v5 = func_02020608(mUnk_20c);
         if (v5) {
-            v5->func_ov010_02104428();
+            v5->FlagSelfAndOtherSlotObject();
         }
     }
 }

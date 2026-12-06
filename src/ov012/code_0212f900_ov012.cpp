@@ -99,7 +99,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
             v.x = g;
             v.y = h;
             v.z = 0;
-            p->func_ov010_02104474(&v);
+            p->SetTargetPosAndFlag(&v);
             if (f != 0) {
                 func_020200d4((s8) mUnk_756, 200);
                 mScale.x = 0x1000;

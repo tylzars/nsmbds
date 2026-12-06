@@ -30,4 +30,4 @@ extern Unk02020608Fn1 data_ov010_021280c0;
 void func_ov052_021594c4(void);
 
 UnkStruct_02127840 *func_ov010_020fc95c(void);
-UnkStruct_02039208 func_ov010_020fca8c(s32 a);
+UnkStruct_02039208 ComputeHalfHeightOffset(s32 power);

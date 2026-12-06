@@ -39,7 +39,7 @@ extern UnkStruct_020391e8 data_ov010_0212af9c;
 extern UnkStruct_020391e8 data_ov010_0212afa8;
 extern UnkStruct_02039208 data_ov010_0212afc0;
 extern UnkStruct_02039208 data_ov010_0212afd0;
-extern UnkStruct_02039208 data_ov010_0212afe0;
+extern UnkStruct_02039208 gContactPosition;
 
 typedef struct Unk0212e3b8 {
     /* 00 */ s32 mUnk_00;
@@ -980,4 +980,4 @@ extern s32 gZoomIncreasePerCall;
 
 extern s32 gZoomYOffset;
 
-extern s32 data_ov010_0212af64;
+extern s32 gContactSide;
