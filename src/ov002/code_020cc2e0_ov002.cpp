@@ -34,7 +34,12 @@ extern char data_ov002_020cd288[];
 extern char data_ov002_020cd290[];
 UnkStruct_0201325c *func_ov002_020cd0e8(void);
 
-const u8 gChoiceBits[4] = {0, 1, 3, 0};
+char data_ov002_020cd278[] = "ERROR";
+char data_ov002_020cd250[] = "CRSIN";
+char data_ov002_020cd230[] = "MGVS";
+char data_ov002_020cd290[] = "ENDIN";
+char data_ov002_020cd258[] = "KINOK";
+char data_ov002_020cd260[] = "GOVER";
 const Unk020cd118 gEntryTable[14] = {
     {data_ov002_020cd258, 0x9, 0x9, 0xa000}, {data_ov002_020cd288, 0x9, 0x9, 0xc000},
     {data_ov002_020cd238, 0x9, 0x9, 0xa001}, {data_ov002_020cd280, 0x8, 0x8, 0x0},
@@ -44,24 +49,22 @@ const Unk020cd118 gEntryTable[14] = {
     {data_ov002_020cd270, 0x10, 0x10, 0x0},  {data_ov002_020cd268, 0x6, 0x6, 0x0},
     {data_ov002_020cd278, 0xb, 0xb, 0x0},    {data_ov002_020cd230, 0x146, 0x146, 0x0},
 };
-u8 data_ov002_020cd220[3] = {1, 1, 3};
-char data_ov002_020cd224[] = "KEY";
-char data_ov002_020cd230[] = "MGVS";
-char data_ov002_020cd228[] = "SAVE";
-char data_ov002_020cd288[] = "KINO2";
 char data_ov002_020cd280[] = "WORLD";
 char data_ov002_020cd270[] = "SOUND";
-char data_ov002_020cd278[] = "ERROR";
-char data_ov002_020cd268[] = "ENTRY";
-char data_ov002_020cd238[] = "KINO3";
-u8 data_ov002_020cd240[3][2] = {{0, 0}, {1, 0}, {0, 1}};
-char data_ov002_020cd248[] = "TITLE";
-char data_ov002_020cd250[] = "CRSIN";
-char data_ov002_020cd258[] = "KINOK";
-char data_ov002_020cd260[] = "GOVER";
-char data_ov002_020cd290[] = "ENDIN";
+const u8 gChoiceBits[4] = {0, 1, 3, 0};
+char data_ov002_020cd224[] = "KEY";
+Unk0204c9a4V data_ov002_020cd298 = {func_ov002_020cd0e8, 2, 9};
 s32 data_ov002_020cd304;
+u8 data_ov002_020cd240[3][2] = {{0, 0}, {1, 0}, {0, 1}};
+void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])() = {&UnkStruct_020cd2b8::func_ov002_020cc514,
+                                                        &UnkStruct_020cd2b8::func_ov002_020cc328};
+char data_ov002_020cd228[] = "SAVE";
+u8 data_ov002_020cd220[3] = {1, 1, 3};
+char data_ov002_020cd248[] = "TITLE";
 s32 data_ov002_020cd300;
+char data_ov002_020cd288[] = "KINO2";
+char data_ov002_020cd238[] = "KINO3";
+char data_ov002_020cd268[] = "ENTRY";
 
 static inline u32 func_ov002_020cc514_inline(void) {
     return ((vu16 *) gRepeatBits)[0];
@@ -70,8 +73,6 @@ static inline u32 func_ov002_020cc514_inline(void) {
 UnkStruct_0201325c *func_ov002_020cd0e8(void) {
     return new UnkStruct_020cd2b8();
 }
-
-Unk0204c9a4V data_ov002_020cd298 = {func_ov002_020cd0e8, 2, 9};
 
 s32 UnkStruct_020cd2b8::func_v0() {
     return 1;
@@ -97,9 +98,6 @@ s32 UnkStruct_020cd2b8::func_v9() {
 s32 UnkStruct_020cd2b8::func_v6() {
     return 1;
 }
-
-void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])() = {&UnkStruct_020cd2b8::func_ov002_020cc514,
-                                                        &UnkStruct_020cd2b8::func_ov002_020cc328};
 
 void UnkStruct_020cd2b8::func_ov002_020cc514() {
     u32 a = data_02087634;

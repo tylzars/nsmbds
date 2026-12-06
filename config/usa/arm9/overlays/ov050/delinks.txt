@@ -9,5 +9,5 @@ src/ov050/code_02146c60_ov050.cpp:
     complete
     .text       start:0x02146c60 end:0x02148298
     .rodata     start:0x02148298 end:0x02148328
-    .data       start:0x021483b0 end:0x021484d0
+    .data       start:0x02148340 end:0x021484d0
 

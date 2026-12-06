@@ -24,7 +24,7 @@ src/ov052/code_021535a0.cpp:
     .init       start:0x0215af88 end:0x0215afbc
     .rodata     start:0x0215aee4 end:0x0215af18
     .ctor       start:0x0215b5b0 end:0x0215b5b4
-    .data       start:0x0215b788 end:0x0215b85c
+    .data       start:0x0215b618 end:0x0215b85c
     .bss        start:0x0215c8a4 end:0x0215ca00
 
 // provisional: file name and boundaries
@@ -32,7 +32,7 @@ src/ov052/code_02155d64.cpp:
     complete
     .text       start:0x02155d64 end:0x021570b0
     .rodata     start:0x0215af18 end:0x0215af24
-    .data       start:0x0215bbbc end:0x0215bdb4
+    .data       start:0x0215bb14 end:0x0215bdb4
     .bss        start:0x0215ca00 end:0x0215ca6c
 
 // provisional: file name and boundaries

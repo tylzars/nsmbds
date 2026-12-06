@@ -7,8 +7,10 @@
 
 // provisional: file name and boundaries
 src/ov002/code_020cc2e0_ov002.cpp:
+    complete
     .text       start:0x020cc2e0 end:0x020cd114
     .init       start:0x020cd1c0 end:0x020cd1fc
     .rodata     start:0x020cd114 end:0x020cd1c0
     .ctor       start:0x020cd1fc end:0x020cd200
+    .data       start:0x020cd220 end:0x020cd300
     .bss        start:0x020cd300 end:0x020cd318

@@ -14,4 +14,4 @@ src/ov049/code_021471dc_ov049.cpp:
     complete
     .text       start:0x021471dc end:0x02147f5c
     .rodata     start:0x02147f5c end:0x02147f78
-    .data       start:0x02147ff0 end:0x02148110
+    .data       start:0x02147f80 end:0x02148110

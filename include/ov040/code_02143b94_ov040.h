@@ -44,11 +44,6 @@ public:
 
 extern const s32 data_ov040_02146480[];
 extern const Unk0216c014 data_ov040_021464a4;
-extern Unk02146884Fn data_ov040_02146848;
-extern Unk02146884Fn data_ov040_02146850;
-extern Unk02146884Fn data_ov040_02146858;
-extern Unk02146884Fn data_ov040_02146860;
-extern Unk02146884Fn data_ov040_02146868;
 
 UnkStruct_0201325c *func_ov040_02144e20(void);
 BOOL func_ov040_02144dac(void);

@@ -13,20 +13,6 @@ typedef BOOL (UnkStruct_02148004::*Unk02148004Fn)(s32);
 typedef void (UnkStruct_02148004::*Unk02148004FnB)();
 
 extern const Unk020a47a0 data_ov049_02147f5c;
-extern Unk02148004FnB data_ov049_02147f80;
-extern Unk02148004Fn data_ov049_02147f88;
-extern Unk02148004FnB data_ov049_02147f90;
-extern Unk02148004Fn data_ov049_02147f98;
-extern Unk02148004Fn data_ov049_02147fa0;
-extern Unk02148004Fn data_ov049_02147fa8;
-extern Unk02148004Fn data_ov049_02147fb0;
-extern Unk02148004FnB data_ov049_02147fb8;
-extern Unk02148004Fn data_ov049_02147fc0;
-extern Unk02148004FnB data_ov049_02147fc8;
-extern Unk02148004Fn data_ov049_02147fd0;
-extern Unk02148004Fn data_ov049_02147fd8;
-extern Unk02148004FnB data_ov049_02147fe0;
-extern Unk02148004Fn data_ov049_02147fe8;
 
 class UnkStruct_02146ebc {
 public:

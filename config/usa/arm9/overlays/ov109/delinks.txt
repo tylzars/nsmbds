@@ -9,7 +9,7 @@ src/ov109/code_021899e0_ov109.cpp:
     complete
     .text       start:0x021899e0 end:0x0218c2e4
     .rodata     start:0x0218c584 end:0x0218c5b4
-    .data       start:0x0218c638 end:0x0218c790
+    .data       start:0x0218c5c0 end:0x0218c790
     .bss        start:0x0218c7a0 end:0x0218c7a4
 
 // provisional: file name and boundaries

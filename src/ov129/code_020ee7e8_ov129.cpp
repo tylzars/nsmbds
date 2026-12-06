@@ -33,6 +33,30 @@
 #include "main/code_02023f80.h"
 #include "ov127/code_02099c38_ov127.h"
 
+static inline Unk020f07e4Fn func_ov129_0211a744_inline() {
+    return &UnkStruct_020f07e4::NopHandler;
+}
+
+static inline Unk020f07e4Fn func_ov129_0211a75c_inline() {
+    return &UnkStruct_020f07e4::AdvanceSecondsAndPieces;
+}
+
+static inline Unk020f07e4Fn func_ov129_0211a74c_inline() {
+    return &UnkStruct_020f07e4::AdvanceTimerThenShowResult;
+}
+
+static inline Unk020f07e4Fn func_ov129_0211a73c_inline() {
+    return &UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy;
+}
+
+static inline Unk020f07e4Fn func_ov129_0211a754_inline() {
+    return &UnkStruct_020f07e4::AdvanceClearingPieces;
+}
+
+static inline Unk020f07e4Fn func_ov129_0211a764_inline() {
+    return &UnkStruct_020f07e4::AdvanceDealThenCountdown;
+}
+
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
 UnkStruct_020f07e4 *func_ov129_020f09f4(void) {
@@ -97,7 +121,7 @@ void UnkStruct_020f07e4::ResetTimersAndEnterDealState() {
     mTimer = 30;
     mCountPos.mUnk_04 = 458752;
     mCountPos.mUnk_08 = -196608;
-    mHandlerFunc = data_ov129_0211a764;
+    mHandlerFunc = func_ov129_0211a764_inline();
 }
 
 s32 gMultiPiecesPerKind;
@@ -163,7 +187,7 @@ void *gMultiPieceImages[38] = {
 
 void UnkStruct_020f07e4::EnterRoundState() {
     mDealProgress = 0;
-    mHandlerFunc = data_ov129_0211a75c;
+    mHandlerFunc = func_ov129_0211a75c_inline();
 }
 
 void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
@@ -252,7 +276,7 @@ void UnkStruct_020f07e4::EndRound() {
     mPlayerPieces[0].mIsEnded = 1;
     mPlayerPieces[1].mIsEnded = 1;
     func_ov130_02122d50();
-    mHandlerFunc = data_ov129_0211a73c;
+    mHandlerFunc = func_ov129_0211a73c_inline();
 }
 
 void UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy() {
@@ -273,7 +297,7 @@ void UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy() {
 
 void UnkStruct_020f07e4::EnterClearingState() {
     mTimer = 4;
-    mHandlerFunc = data_ov129_0211a754;
+    mHandlerFunc = func_ov129_0211a754_inline();
 }
 
 void UnkStruct_020f07e4::AdvanceClearingPieces() {
@@ -301,7 +325,7 @@ void UnkStruct_020f07e4::AdvanceClearingPieces() {
 
 void UnkStruct_020f07e4::EnterResultState() {
     mTimer = 60;
-    mHandlerFunc = data_ov129_0211a74c;
+    mHandlerFunc = func_ov129_0211a74c_inline();
 }
 
 void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
@@ -331,7 +355,7 @@ void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
 }
 
 void UnkStruct_020f07e4::EnterNopState() {
-    mHandlerFunc = data_ov129_0211a744;
+    mHandlerFunc = func_ov129_0211a744_inline();
 }
 
 void UnkStruct_020f07e4::NopHandler() {}

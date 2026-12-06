@@ -85,11 +85,11 @@ __sinit_code_02144e80_ov040.cpp kind:function(arm,size=0x68) addr:0x02146654 loc
 @6961 kind:data(any) addr:0x02146718 local
 data_ov040_02146720 kind:data(any) addr:0x02146720
 _ZTV18UnkStruct_02146734 kind:data(word[71]) addr:0x0214672c
-data_ov040_02146848 kind:data(any) addr:0x02146848
-data_ov040_02146850 kind:data(any) addr:0x02146850
-data_ov040_02146858 kind:data(any) addr:0x02146858
-data_ov040_02146860 kind:data(any) addr:0x02146860
-data_ov040_02146868 kind:data(any) addr:0x02146868
+@3354 kind:data(any) addr:0x02146848 local
+@3359 kind:data(any) addr:0x02146850 local
+@3374 kind:data(any) addr:0x02146858 local
+@3369 kind:data(any) addr:0x02146860 local
+@3364 kind:data(any) addr:0x02146868 local
 data_ov040_02146870 kind:data(any) addr:0x02146870
 data_ov040_02146990 kind:data(any) addr:0x02146990
 data_ov040_02146998 kind:data(any) addr:0x02146998

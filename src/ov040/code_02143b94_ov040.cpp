@@ -18,6 +18,26 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
+static inline Unk02146884Fn func_ov040_02143b94_inline3() {
+    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144060;
+}
+
+static inline Unk02146884Fn func_ov040_02143b94_inline5() {
+    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144170;
+}
+
+static inline Unk02146884Fn func_ov040_02143b94_inline4() {
+    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144954;
+}
+
+static inline Unk02146884Fn func_ov040_02143b94_inline1() {
+    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144954;
+}
+
+static inline Unk02146884Fn func_ov040_02143b94_inline2() {
+    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144170;
+}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 const Unk0216c014 data_ov040_021464a4 = {0, 0, 0};
@@ -409,20 +429,20 @@ s32 UnkStruct_02146884::func_v0() {
     if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
         if (func_020129b0() == 0) {
             if ((mUnk_08 & 1) != 0) {
-                SetCurrentFunc(data_ov040_02146860, 0);
+                SetCurrentFunc(func_ov040_02143b94_inline1(), 0);
             } else {
-                SetCurrentFunc(data_ov040_02146858, 0);
+                SetCurrentFunc(func_ov040_02143b94_inline2(), 0);
             }
             mUnk_569 = 1;
         } else {
-            SetCurrentFunc(data_ov040_02146848, 0);
+            SetCurrentFunc(func_ov040_02143b94_inline3(), 0);
             mUnk_569 = 0;
         }
     } else {
         if ((mUnk_08 & 1) != 0) {
-            SetCurrentFunc(data_ov040_02146868, 0);
+            SetCurrentFunc(func_ov040_02143b94_inline4(), 0);
         } else {
-            SetCurrentFunc(data_ov040_02146850, 0);
+            SetCurrentFunc(func_ov040_02143b94_inline5(), 0);
         }
         mUnk_569 = 1;
     }

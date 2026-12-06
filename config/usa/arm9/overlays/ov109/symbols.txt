@@ -60,24 +60,24 @@ _ZN18UnkStruct_0218c4d07InitEndEP18UnkStruct_0218ba40P18UnkStruct_02039208tPiS4_
 _ZN18UnkStruct_0218c4d0D1Ev kind:function(arm,size=0x44) addr:0x0218c4d0
 _ZN18UnkStruct_0218c4d0C1Ev kind:function(arm,size=0x44) addr:0x0218c514
 _Z19func_ov109_0218c558v kind:function(arm,size=0x2c) addr:0x0218c558
-@6410 kind:data(any) addr:0x0218c584 local
+@3714 kind:data(any) addr:0x0218c584 local
 gDirectionOffsetX kind:data(any) addr:0x0218c58c
 gDirectionOffsetY kind:data(any) addr:0x0218c5a0
-data_ov109_0218c5c0 kind:data(any) addr:0x0218c5c0
-data_ov109_0218c5c8 kind:data(any) addr:0x0218c5c8
-data_ov109_0218c5d0 kind:data(any) addr:0x0218c5d0
-data_ov109_0218c5d8 kind:data(any) addr:0x0218c5d8
-data_ov109_0218c5e0 kind:data(any) addr:0x0218c5e0
-data_ov109_0218c5e8 kind:data(any) addr:0x0218c5e8
-data_ov109_0218c5f0 kind:data(any) addr:0x0218c5f0
-data_ov109_0218c5f8 kind:data(any) addr:0x0218c5f8
-data_ov109_0218c600 kind:data(any) addr:0x0218c600
-data_ov109_0218c608 kind:data(any) addr:0x0218c608
-data_ov109_0218c610 kind:data(any) addr:0x0218c610
-data_ov109_0218c618 kind:data(any) addr:0x0218c618
-data_ov109_0218c620 kind:data(any) addr:0x0218c620
-data_ov109_0218c628 kind:data(any) addr:0x0218c628
-data_ov109_0218c630 kind:data(any) addr:0x0218c630
+@3105 kind:data(any) addr:0x0218c5c0 local
+@3125 kind:data(any) addr:0x0218c5c8 local
+@3090 kind:data(any) addr:0x0218c5d0 local
+@3095 kind:data(any) addr:0x0218c5d8 local
+@3100 kind:data(any) addr:0x0218c5e0 local
+@3160 kind:data(any) addr:0x0218c5e8 local
+@3155 kind:data(any) addr:0x0218c5f0 local
+@3150 kind:data(any) addr:0x0218c5f8 local
+@3145 kind:data(any) addr:0x0218c600 local
+@3140 kind:data(any) addr:0x0218c608 local
+@3135 kind:data(any) addr:0x0218c610 local
+@3130 kind:data(any) addr:0x0218c618 local
+@3110 kind:data(any) addr:0x0218c620 local
+@3120 kind:data(any) addr:0x0218c628 local
+@3115 kind:data(any) addr:0x0218c630 local
 data_ov109_0218c638 kind:data(any) addr:0x0218c638
 data_ov109_0218c644 kind:data(any) addr:0x0218c644
 data_ov109_0218c660 kind:data(any) addr:0x0218c660

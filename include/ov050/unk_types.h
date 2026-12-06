@@ -8,20 +8,6 @@
 class UnkStruct_021483c4;
 typedef BOOL (UnkStruct_021483c4::*Unk021483c4Fn)(s32);
 
-extern Unk021483c4Fn data_ov050_02148340;
-extern Unk021483c4Fn data_ov050_02148348;
-extern Unk021483c4Fn data_ov050_02148350;
-extern Unk021483c4Fn data_ov050_02148358;
-extern Unk021483c4Fn data_ov050_02148360;
-extern Unk021483c4Fn data_ov050_02148368;
-extern Unk021483c4Fn data_ov050_02148370;
-extern Unk021483c4Fn data_ov050_02148378;
-extern Unk021483c4Fn data_ov050_02148380;
-extern Unk021483c4Fn data_ov050_02148388;
-extern Unk021483c4Fn data_ov050_02148390;
-extern Unk021483c4Fn data_ov050_02148398;
-extern Unk021483c4Fn data_ov050_021483a0;
-extern Unk021483c4Fn data_ov050_021483a8;
 extern const s16 data_ov050_02148298[2];
 extern const s32 data_ov050_0214829c[2];
 extern const s32 data_ov050_021482a4[3];

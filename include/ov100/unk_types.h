@@ -92,32 +92,6 @@ extern const Unk02188e4cA data_ov100_02188e4c;
 extern const u8 data_ov100_02188e54[4];
 extern const s16 data_ov100_02188e58[2][2];
 extern const s16 data_ov100_02188e60[2][2];
-extern Unk021891ccFn data_ov100_021890f4;
-extern Unk021891ccFn data_ov100_021890fc;
-extern Unk021891ccFn data_ov100_02189104;
-extern Unk021891ccFn data_ov100_0218910c;
-extern Unk021891ccFn data_ov100_02189114;
-extern Unk021891ccFn data_ov100_0218911c;
-extern Unk021891ccFn data_ov100_02189124;
-extern Unk021891ccFn data_ov100_0218912c;
-extern Unk021891ccFn data_ov100_02189134;
-extern Unk021891ccFn data_ov100_0218913c;
-extern Unk021891ccFn data_ov100_02189144;
-extern Unk021891ccFn data_ov100_0218914c;
-extern Unk021891ccFn data_ov100_02189154;
-extern Unk021891ccFn data_ov100_0218915c;
-extern Unk021891ccFn data_ov100_02189164;
-extern Unk021891ccFn data_ov100_0218916c;
-extern Unk021891ccFn data_ov100_02189174;
-extern Unk021891ccFn data_ov100_0218917c;
-extern Unk021891ccFn data_ov100_02189184;
-extern Unk021891ccFn data_ov100_0218918c;
-extern Unk021891ccFn data_ov100_02189194;
-extern Unk021891ccFn data_ov100_0218919c;
-extern Unk021891ccFn data_ov100_021891a4;
-extern Unk021891ccFn data_ov100_021891ac;
-extern Unk021891ccFn data_ov100_021891b4;
-extern Unk021891ccFn data_ov100_021891bc;
 
 class UnkStruct_021892ec : public UnkStruct_021891cc {
 public:
