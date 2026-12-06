@@ -15,12 +15,12 @@ typedef struct Unk0207fc54 {
 } Unk0207fc54;
 
 extern Unk0207fc54 *data_020986cc;
-extern void (*data_02039170[])(void);
+extern void (*__sinit__[])(void);
 
 void __call_static_initializers(void) {
     void (**p)(void);
 
-    for (p = data_02039170; p != 0 && *p != 0; p++) {
+    for (p = __sinit__; p != 0 && *p != 0; p++) {
         (*p)();
     }
 }
