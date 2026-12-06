@@ -159,11 +159,3 @@ extern const s32 data_ov079_0217c11c[2];
 extern const s32 data_ov079_0217c124[2];
 extern const s32 data_ov079_0217c134[2];
 
-extern Unk0217bac8Fn data_ov079_0217c180;
-extern Unk0217bac8Fn data_ov079_0217c188;
-extern Unk0217bac8Fn data_ov079_0217c190;
-extern Unk0217bac8Fn data_ov079_0217c198;
-extern Unk0217bac8Fn data_ov079_0217c1a0;
-extern Unk0217bac8Fn data_ov079_0217c1a8;
-extern Unk0217bac8Fn data_ov079_0217c1b0;
-extern Unk0217bac8Fn data_ov079_0217c1b8;

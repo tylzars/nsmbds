@@ -1056,14 +1056,14 @@ data_ov008_020e96d0 kind:data(any) addr:0x020e96d0
 data_ov008_020e9760 kind:data(any) addr:0x020e9760
 data_ov008_020e97f0 kind:data(any) addr:0x020e97f0
 @10486 kind:data(byte[9]) addr:0x020e9880 local
-data_ov008_020e988c kind:data(any) addr:0x020e988c
-data_ov008_020e9894 kind:data(any) addr:0x020e9894
-data_ov008_020e989c kind:data(any) addr:0x020e989c
-data_ov008_020e98a4 kind:data(any) addr:0x020e98a4
-data_ov008_020e98ac kind:data(any) addr:0x020e98ac
-data_ov008_020e98b4 kind:data(any) addr:0x020e98b4
-data_ov008_020e98bc kind:data(any) addr:0x020e98bc
-data_ov008_020e98c4 kind:data(any) addr:0x020e98c4
+@3742 kind:data(any) addr:0x020e988c local
+@3766 kind:data(any) addr:0x020e9894 local
+@3730 kind:data(any) addr:0x020e989c local
+@3736 kind:data(any) addr:0x020e98a4 local
+@3772 kind:data(any) addr:0x020e98ac local
+@3748 kind:data(any) addr:0x020e98b4 local
+@3760 kind:data(any) addr:0x020e98bc local
+@3754 kind:data(any) addr:0x020e98c4 local
 data_ov008_020e98cc kind:data(any) addr:0x020e98cc ambiguous
 data_ov008_020e98d8 kind:data(any) addr:0x020e98d8
 _ZTV18UnkStruct_020db204 kind:data(any) addr:0x020e98e8

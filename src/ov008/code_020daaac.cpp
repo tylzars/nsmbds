@@ -2,20 +2,45 @@
 #include "ov008/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
 
-extern void (UnkStruct_020db204::*data_ov008_020e9894)();
-extern void (UnkStruct_020db204::*data_ov008_020e988c)();
-extern void (UnkStruct_020db204::*data_ov008_020e98c4)();
-extern void (UnkStruct_020db204::*data_ov008_020e98bc)();
-extern void (UnkStruct_020db204::*data_ov008_020e98ac)();
-extern void (UnkStruct_020db204::*data_ov008_020e98a4)();
-extern void (UnkStruct_020db204::*data_ov008_020e989c)();
-extern void (UnkStruct_020db204::*data_ov008_020e98b4)();
+typedef void (UnkStruct_020db204::*Unk020db204Fn)();
 
-void (UnkStruct_020db204::*data_ov008_020ee79c[])() = {data_ov008_020e9894, data_ov008_020e988c, data_ov008_020e98c4,
-                                                       data_ov008_020e98bc};
+static inline Unk020db204Fn func_ov008_020db404_inline() {
+    return &UnkStruct_020db204::func_ov008_020db404;
+}
 
-void (UnkStruct_020db204::*data_ov008_020ee7bc[])() = {data_ov008_020e98ac, data_ov008_020e98a4, data_ov008_020e989c,
-                                                       data_ov008_020e98b4};
+static inline Unk020db204Fn func_ov008_020db498_inline() {
+    return &UnkStruct_020db204::func_ov008_020db498;
+}
+
+static inline Unk020db204Fn func_ov008_020db790_inline() {
+    return &UnkStruct_020db204::func_ov008_020db790;
+}
+
+static inline Unk020db204Fn func_ov008_020db380_inline() {
+    return &UnkStruct_020db204::func_ov008_020db380;
+}
+
+static inline Unk020db204Fn func_ov008_020db48c_inline() {
+    return &UnkStruct_020db204::func_ov008_020db48c;
+}
+
+static inline Unk020db204Fn func_ov008_020db3d8_inline() {
+    return &UnkStruct_020db204::func_ov008_020db3d8;
+}
+
+static inline Unk020db204Fn func_ov008_020db7f4_inline() {
+    return &UnkStruct_020db204::func_ov008_020db7f4;
+}
+
+static inline Unk020db204Fn func_ov008_020db7c4_inline() {
+    return &UnkStruct_020db204::func_ov008_020db7c4;
+}
+
+void (UnkStruct_020db204::*data_ov008_020ee79c[])() = {func_ov008_020db7f4_inline(), func_ov008_020db790_inline(),
+                                                       func_ov008_020db48c_inline(), func_ov008_020db3d8_inline()};
+
+void (UnkStruct_020db204::*data_ov008_020ee7bc[])() = {func_ov008_020db7c4_inline(), func_ov008_020db498_inline(),
+                                                       func_ov008_020db404_inline(), func_ov008_020db380_inline()};
 
 const u16 data_ov008_020e2e54[2] = {0, 0xffff};
 Unk020e98d8 data_ov008_020e98d8[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};

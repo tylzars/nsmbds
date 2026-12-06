@@ -119,16 +119,16 @@ data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
 @6212 kind:data(any) addr:0x02179700 local
 @6109 kind:data(any) addr:0x02179708 local
 data_ov071_02179710 kind:data(any) addr:0x02179710 ambiguous
-data_ov071_02179830 kind:data(any) addr:0x02179830
-data_ov071_02179838 kind:data(any) addr:0x02179838
-data_ov071_02179840 kind:data(any) addr:0x02179840
-data_ov071_02179848 kind:data(any) addr:0x02179848
-data_ov071_02179850 kind:data(any) addr:0x02179850
-data_ov071_02179858 kind:data(any) addr:0x02179858
-data_ov071_02179860 kind:data(any) addr:0x02179860
-data_ov071_02179868 kind:data(any) addr:0x02179868
-data_ov071_02179870 kind:data(any) addr:0x02179870
-data_ov071_02179878 kind:data(any) addr:0x02179878
+@5891 kind:data(any) addr:0x02179830 local
+@5885 kind:data(any) addr:0x02179838 local
+@5897 kind:data(any) addr:0x02179840 local
+@5849 kind:data(any) addr:0x02179848 local
+@5861 kind:data(any) addr:0x02179850 local
+@5903 kind:data(any) addr:0x02179858 local
+@5867 kind:data(any) addr:0x02179860 local
+@5873 kind:data(any) addr:0x02179868 local
+@5855 kind:data(any) addr:0x02179870 local
+@5879 kind:data(any) addr:0x02179878 local
 data_ov071_02179880 kind:data(any) addr:0x02179880 ambiguous
 data_ov071_021799a0 kind:bss addr:0x021799a0
 data_ov071_021799a8 kind:bss addr:0x021799a8

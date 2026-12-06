@@ -63,7 +63,7 @@ src/ov008/code_020daaac.cpp:
     .init       start:0x020e53ec end:0x020e54cc
     .rodata     start:0x020e2e54 end:0x020e2e58
     .ctor       start:0x020e57f8 end:0x020e57fc
-    .data       start:0x020e98cc end:0x020e9940
+    .data       start:0x020e988c end:0x020e9940
     .bss        start:0x020ee79c end:0x020ee7dc
 
 // provisional: file name and boundaries
