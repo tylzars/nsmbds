@@ -26,16 +26,13 @@ src/ov127/code_02099c38_ov127.cpp:
 
 // provisional: file name and boundaries
 src/ov127/code_0209a798_ov127.cpp:
-    .text       start:0x0209a798 end:0x0209ce00
+    complete
+    .text       start:0x0209a798 end:0x0209ce28
     .init       start:0x020a8788 end:0x020a8f40
     .rodata     start:0x020a6d00 end:0x020a6d0c
     .ctor       start:0x020a9124 end:0x020a9128
     .data       start:0x020b1760 end:0x020b19cc
-
-// provisional: file name and boundaries
-src/ov127/code_0209ce00_ov127.cpp:
-    complete
-    .text       start:0x0209ce00 end:0x0209ce28
+    .bss        start:0x020b6f60 end:0x020b8610
 
 // provisional: file name and boundaries
 src/ov127/code_0209ce28_ov127.cpp:
