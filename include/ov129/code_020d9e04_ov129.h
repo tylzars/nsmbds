@@ -26,6 +26,6 @@ extern Unk020d917cFn data_ov129_021199b4;
 extern Unk020d917cFn data_ov129_021199bc;
 extern Unk020d917cFn data_ov129_021199c4;
 extern Unk020d917cFn data_ov129_021199cc;
-extern s32 data_ov129_021199d4[];
+extern s32 gCounterPosXByPlayer[];
 
-void func_ov129_020d9f68(s32 a);
+void ResetDeckMasks(s32 a);

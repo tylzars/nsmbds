@@ -274,7 +274,7 @@ void UnkStruct_020def04::func_v19(s32 a) {
     mUnk_23fc = 0;
     mUnk_2448 = &UnkStruct_020def04::func_ov129_020dfaa4;
     mUnk_2408 = 0;
-    mUnk_2410 = 0;
+    mResultTimer = 0;
     mUnk_2418 = 2;
     mUnk_23fd = 0;
     mUnk_242c = 0;
@@ -290,7 +290,7 @@ void UnkStruct_020def04::func_v19(s32 a) {
     mUnk_23fe = 0;
     mUnk_2400 = 0;
     mUnk_23ff = 0;
-    mUnk_2428 = 0;
+    mNextPlayerTimer = 0;
 }
 
 void UnkStruct_020def04::func_ov129_020dfc48() {
@@ -399,5 +399,5 @@ void UnkStruct_020def04::func_ov129_020df994() {
     }
     func_ov127_0209987c(mUnk_2420 + 28, 128, 184, 0, -1, 4);
     mUnk_2400 = 1;
-    mUnk_2448 = &UnkStruct_020def04::func_ov129_020df340;
+    mUnk_2448 = &UnkStruct_020def04::AdvanceDraggingAndTakePieces;
 }

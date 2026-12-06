@@ -99,20 +99,20 @@ public:
     /* 1c */ UnkStruct_020391e8 mAmountPos;
     /* 28 */ UnkStruct_020391e8 mMarkerPos;
     /* 34 */ s32 mOffsetY;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
+    /* 38 */ s32 mIsTouchEnabled;
+    /* 3c */ s32 mIsConfirmed;
+    /* 40 */ s32 mHasGivenUp;
+    /* 44 */ s32 mCanGiveUp;
     /* 48 */ s32 mIsMarkerHidden;
     /* 4c */ s32 mIsAmountHidden;
     /* 50 */ s32 mIsTallyShown;
     /* 54 */ u8 pad_54[0x4];
     /* 58 */ s32 mAmount;
     /* 5c */ s32 mTally;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+    /* 60 */ s32 mRaiseCount;
+    /* 64 */ s32 mRaiseLimit;
     /* 68 */ s32 mLayer;
-    /* 6c */ s32 mUnk_6c;
+    /* 6c */ s32 mGiveUpTimer;
     /* 70 */ u8 mPlayerIndex;
 };
 

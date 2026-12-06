@@ -79,9 +79,9 @@ extern UnkStruct_02124a5cD gModelFileForOtherPlayers;
 extern UnkStruct_021249ecD gCharacterStruggleAnmFile;
 extern UnkStruct_021249ecD gCharacterFirejmpAnmFile;
 
-extern u64 data_ov129_02121dfc;
+extern u64 gDeckRefillMask;
 
-extern u64 data_ov129_02121e04;
+extern u64 gDeckAvailableMask;
 
 extern UnkStruct_021249ecD data_ov129_0212251c;
 extern UnkStruct_021249ecD data_ov129_02122524;
@@ -1313,7 +1313,7 @@ extern s32 gBottomScreenY;
 
 extern s32 gCharacterLaunchVelocityXPerPixel;
 
-extern s32 data_ov129_02119968;
+extern s32 gCurrentBannerId;
 
 extern s32 data_ov129_0211b5ac;
 
@@ -1509,9 +1509,9 @@ extern UnkStruct_020c3294 *data_ov129_02121bdc[5];
 
 extern s32 gPlayerOrderIndex;
 
-extern s32 data_ov129_02121df4;
+extern s32 gActedPlayerCount;
 
-extern s32 data_ov129_02121df8;
+extern s32 gPlayerOrderOffset;
 
 extern s32 data_ov129_021220f8;
 extern void *data_ov129_0212213c[];

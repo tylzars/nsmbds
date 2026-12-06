@@ -524,7 +524,7 @@
   source, `e * i` at its uses (UnkStruct_020cbb38::AddPieces).
 - Two values that step by 32 in the outer loop, the second after the first -> no counters of their own: both from the
   loop variable inside the loop (`p = base + i * 32 + o; v = v1 + i * 32;`), every local declared at the top
-  (UnkStruct_020dbc74::func_ov129_020dbd48, UnkStruct_020ce2dc::WriteBinMarkerTiles and WriteBinTiles).
+  (UnkStruct_020dbc74::WriteBinMarkerTiles, UnkStruct_020ce2dc::WriteBinMarkerTiles and WriteBinTiles).
 - A constant start value kept in a register (`add r0, r5, r0, asr #1`) instead of folded into the sum -> `c += (s16) (x
   >> 1);` with the cast; the loop's other values from `i` (`i * 6144`), not counters
   (UnkStruct_020d0f3c::DrawSegmentsInRow, UnkStruct_020e0b50::func_ov129_020e0f44).
@@ -732,7 +732,7 @@
   (UnkStruct_02179398::func_ov071_02176a20).
 - One element's address multiplied again at each use (`mla`) and one saved register more than needed, the index masked
   with `and #255` once -> the `u8` index goes into an `s32` local that all the member accesses use
-  (UnkStruct_020d917c::func_ov129_020daccc).
+  (UnkStruct_020d917c::AdvanceConfirmByPlayerOrder).
 - Locals compared through casts (`<= (u32) h`), in other registers than their declaration order gives -> give the locals
   the type of the compare and drop the cast, also when the cast names the local's own type (func_0200b104).
 - A pointer passed as `(s32) p` to a parameter that should be a pointer, or the address of a loop's local built before
@@ -770,7 +770,7 @@
 - A second call with no load of its first argument -> it takes the result of the first call: a local (`r = f(0x1000, s);
   t = r; u = f(r, w);`) (UnkStruct_020b2408::func_ov000_020ad690).
 - Argument registers rotated at one call -> compare the call with what the callee stores each parameter into; the
-  arguments may be in another order (UnkStruct_020dbc74::func_ov129_020dd614).
+  arguments may be in another order (UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch).
 - A call result tested and passed to the next call of a loop condition -> its own local, `while ((w = f(a, m, z)) != -1
   && g(c, m, w) != 0)`, while the size argument keeps its register (func_02008a6c).
 - Arguments of a call prepared in pieces around two `cond ? a : b` arguments (`sub` and `eor` first, their `and #255`
@@ -804,9 +804,9 @@
 ## Inlines
 - The same two members tested twice with no load shared (and the index shifted again) -> two inlines whose index
   parameters have different types (`s32` and `u8`), one with a flag and one that returns the `&&`
-  (UnkStruct_020dbc74::func_ov129_020dd614).
+  (UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch).
 - A byte made from a byte with a special case, twice for the same pair of values -> an inline with a `u8` result and two
-  returns, called at each compare (UnkStruct_020d917c::func_ov129_020da8c8).
+  returns, called at each compare (UnkStruct_020d917c::AdvanceTimerThenFlagWinners).
 - A masked member loaded before a table read that it is compared with -> the masked read is a static inline
   (func_ov010_02114e9c).
 - A table entry address formed first and the field loaded from it (`add r1, base, c, lsl #4; ldr [r1, #8]`) where the
@@ -911,7 +911,7 @@
 - A 2x2 matrix from an angle and a scale: both products, then four stores -> `data_02080304_inline4` of
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
-  next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::func_ov129_020dc76c,
+  next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::DrawSpinner,
   UnkStruct_020e1544::DrawFallers, DrawFourDigitNumberWithMatrix).
 - A pointer copied before the first of two member stores and stepped between them (`mov r1, r4; ...; add r4, r4, #12;
   str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (UnkStruct_02160bd4::func_ov054_02161664,

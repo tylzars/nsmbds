@@ -21,8 +21,8 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
     if (mIsMarkerHidden == 0 || (data_0208b668 & 16)) {
         DrawEntryByIndex(mPlayerIndex, markerDrawX, markerDrawY, mLayer, -1);
     }
-    if (mUnk_38 != 0 && mUnk_40 == 0 && mPlayerIndex == data_020887f0) {
-        if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mUnk_60 < mUnk_64) {
+    if (mIsTouchEnabled != 0 && mHasGivenUp == 0 && mPlayerIndex == data_020887f0) {
+        if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
             UnkStruct_020391e8 touchPos = func_v3();
             s32 touchDrawY;
             s32 touchDrawX;
@@ -38,13 +38,13 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
         void *entry;
         if (data_0203bcd4 == 74) {
             entry = data_ov129_02121260[2];
-        } else if (mUnk_44 == 0) {
+        } else if (mCanGiveUp == 0) {
             entry = data_ov127_020b3488[1];
         } else {
             entry = data_ov127_020b3488[0];
         }
         func_ov127_02099dc8(entry, 128, (mOffsetY >> 12) + 56, -1, -1);
-        if (mUnk_44 != 0) {
+        if (mCanGiveUp != 0) {
             func_ov127_02099dc8(data_ov129_02121260[1], 128, (mOffsetY >> 12) + 93, -1, -1);
         }
     }
@@ -134,7 +134,7 @@ void UnkStruct_020bc97c::func_v1(s32 a) {
     if (mTally > gHighestTally) {
         gHighestTally = mTally;
     }
-    mUnk_40 = 1;
+    mHasGivenUp = 1;
     func_ov130_021232a8(0x10f);
 }
 

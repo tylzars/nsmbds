@@ -7,7 +7,7 @@
 #include "ov129/code_020d8980_ov129.h"
 #include "ov129/code_020d9e04_ov129.h"
 
-extern const Unk0211554c data_ov129_021155e0;
-extern const Unk0211554c data_ov129_021155ec;
+extern const Unk0211554c gOtherStartPosYByPlayerCount;
+extern const Unk0211554c gOtherSpacingYByPlayerCount;
 
 UnkStruct_020d917c *func_ov129_020dbb30(void);

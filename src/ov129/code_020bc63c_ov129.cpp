@@ -8,34 +8,34 @@ void UnkStruct_020bc97c::func_v0(s32 a, s32 b) {
     mTally = 0;
     mIsMarkerHidden = 0;
     mIsAmountHidden = 0;
-    mUnk_38 = 0;
+    mIsTouchEnabled = 0;
     mIsTallyShown = 1;
 }
 
 void UnkStruct_020bc97c::func_ov129_020bc950() {
     mTally = 0;
-    mUnk_64 = 5;
-    mUnk_40 = 0;
+    mRaiseLimit = 5;
+    mHasGivenUp = 0;
     mLayer = 0;
     mIsMarkerHidden = 0;
     mIsAmountHidden = 0;
-    mUnk_38 = 0;
-    mUnk_44 = 0;
+    mIsTouchEnabled = 0;
+    mCanGiveUp = 0;
 }
 
 void UnkStruct_020bc97c::AdvanceTouchInput() {
-    if (mUnk_38 == 0) {
+    if (mIsTouchEnabled == 0) {
         return;
     }
     if (func_02043464(&mOffsetY, 0, 0x8000) == 0) {
         return;
     }
-    if (mUnk_40 != 0) {
-        if (func_02043464(&mUnk_6c, 0, 1) == 0) {
+    if (mHasGivenUp != 0) {
+        if (func_02043464(&mGiveUpTimer, 0, 1) == 0) {
             return;
         }
         data_ov129_021219b4++;
-        mUnk_3c = 1;
+        mIsConfirmed = 1;
         return;
     }
     u8 playerIndex = mPlayerIndex;
@@ -50,7 +50,7 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     }
     s32 horizontalDelta = data_0208b4c8[playerIndex].mX - (mTouchPos.mUnk_04 >> 12);
     s32 verticalDelta = data_0208b4c8[playerIndex].mY - (mTouchPos.mUnk_08 >> 12);
-    if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mUnk_60 < mUnk_64) {
+    if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
         if (horizontalDelta < 0) {
             horizontalDelta = -horizontalDelta;
         }
@@ -61,16 +61,16 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
             if (verticalDelta < 18) {
                 gHighestTally++;
                 func_ov130_021232a8(0x112);
-                mUnk_60++;
-                mUnk_44 = 0;
+                mRaiseCount++;
+                mCanGiveUp = 0;
                 if (GetAmount() != 0) {
-                    if (mUnk_60 != mUnk_64) {
+                    if (mRaiseCount != mRaiseLimit) {
                         return;
                     }
                 }
                 data_ov129_021219b4++;
                 StartTokensFromAmountToTallyOrSound(gHighestTally - mTally);
-                mUnk_3c = 1;
+                mIsConfirmed = 1;
                 return;
             }
         }
@@ -94,11 +94,11 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
                 }
             }
             data_ov129_021219b4++;
-            mUnk_3c = 1;
+            mIsConfirmed = 1;
             return;
         }
     }
-    if (mUnk_44 == 0) {
+    if (mCanGiveUp == 0) {
         return;
     }
     s32 v9 = data_0208b4c8[playerIndex].mX - 128;
@@ -120,5 +120,5 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
         UnkStruct_020391e8 v11 = func_v2();
         func_ov127_0209987c(22, 128, v11.mUnk_08 >> 12, mLayer, -1, 14);
     }
-    mUnk_6c = 90;
+    mGiveUpTimer = 90;
 }
