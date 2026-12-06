@@ -10,4 +10,4 @@
 #include "autoload_2/code_02043fe0.h"
 #include "autoload_2/code_02045760.h"
 
-UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b);
+UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk02044280 *secondPoint);

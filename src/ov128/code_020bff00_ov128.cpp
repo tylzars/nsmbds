@@ -58,7 +58,7 @@ BOOL UnkStruct_020c2008::TryInitArray(s32 b) {
         }
         UnkStruct_020c2008 *d = &gArray[c];
         if (c < 5) {
-            data_ov128_02104de8[c] = d;
+            gRibbonTargets[c] = d;
         }
     }
     return TRUE;

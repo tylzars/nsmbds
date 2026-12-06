@@ -47,7 +47,7 @@
   (UnkStruct_020d0be4::func_v0).
 - `this` and the loop's bases in the lowest saved registers, the counter and a kept result after them, a clamped value
   last -> the clamped value and its second set in an inner block are two locals declared before the counter, and the
-  kept result comes from an inline call (UnkStruct_020c2740::func_ov128_020c3350,
+  kept result comes from an inline call (UnkStruct_020c2740::ApplyCrossedTargets,
   UnkStruct_020c3ab0::func_ov129_020c4780).
 - A loop's counter, a sum and a count in r1, r2 and r8, its inner counter after them -> the three are locals of the
   block that holds the loop, declared sum, counter, count (UnkStruct_02138bc8::func_v0).
@@ -108,7 +108,7 @@
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (func_ov129_020cf044,
   func_ov127_020a2b74, func_ov127_020a2f54, func_ov000_020ac7bc, UnkStruct_02100d04::func_ov129_02100d04, func_0201f624,
-  UnkStruct_020c2740::func_ov128_020c39d8, UnkStruct_020c3ab0::func_ov129_020c4ea8).
+  UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (func_ov090_021830a4).
 - A table index in ip and the element pointer in a lower register -> the index has its own local (`s32 n = a[i].n;
@@ -122,7 +122,7 @@
   and no inline that adds the base (func_ov000_020b16a0).
 - A volatile element tested, then used as an index without a second load -> a local for it (func_ov000_020b16a0).
 - A struct element's address made after a call whose result it stores -> the result in a local first
-  (UnkStruct_020cbb38::func_ov128_020caae4); for `+=` too, the raw result in a `u32` local and no pointer to the element
+  (UnkStruct_020cbb38::AddPieces); for `+=` too, the raw result in a `u32` local and no pointer to the element
   (UnkStruct_020d5a10::func_ov128_020d7e28, func_ov128_020d8390).
 - A call result shifted and scaled after stores that reload constants into `r2` and not `r0` -> the raw result in a
   `u32` local, scaled after the stores (UnkStruct_020f7968::func_ov128_020f850c).
@@ -299,7 +299,7 @@
 - `add rX, rY, #0` after a stored zero -> the zero in a local that is stored and then added to in place (`z += n`)
   (UnkStruct_021330a4::func_v0).
 - A spilled zero with a `mov r0, #0` of its own beside another local's zero -> it is set earlier than the other, before
-  the tests above them (UnkStruct_020cbb38::func_ov128_020caae4).
+  the tests above them (UnkStruct_020cbb38::AddPieces).
 - A zero that stays in one register across calls -> a second local for another value read before it (`s32 k = g->x; s32
   z = 0;`) (func_020492a0).
 - A zero kept in a register and OR-ed with the first call result, where it folds to `orr #0` -> set the zero before the
@@ -328,7 +328,7 @@
 - Members loaded in another order than their uses, the sums after them -> each sum in the declaration of its own local,
   in the order of the loads, and a product's sum in two steps (`v = a * 5; v += b;`) (UnkStruct_020ee918::func_v0).
 - Two shifted members joined with a constant, the two loads in each other's registers -> the last `orr` operand first:
-  `(b << 16) | ((a << 24) | K)` (ScrollingQuadGrid::func_v9, UnkStruct_020c2740::func_ov128_020c2a14,
+  `(b << 16) | ((a << 24) | K)` (ScrollingQuadGrid::func_v9, UnkStruct_020c2740::DrawVertexGrid,
   UnkStruct_020c3ab0::func_ov129_020c3d84).
 - A sum of a global and a shifted difference compared with a member, its three loads in rotated registers -> the shifted
   difference first (`((m - k) << 12) + g`; UnkStruct_0213473c::func_ov015_02131dbc).
@@ -408,7 +408,7 @@
   product (`f(v < 0 ? -v : v, t)`), not a local changed by an `if` (func_ov010_0210efdc).
 - `cmp rX, #0; rsblt rX, rX, #0` of one abs value and `subs; rsbmi; movpl` of others, the differences in the wrong
   registers -> one inline `return a < 0 ? -a : a` for all of them, not `if (a < 0) a = -a`
-  (UnkStruct_020c5f08::func_ov129_020c6b74, UnkStruct_020c8224::func_ov128_020c51b4).
+  (UnkStruct_020c5f08::func_ov129_020c6b74, UnkStruct_020c8224::AdvanceBridgeDrawing).
 - `rsblt rA, rB, #0` then `movge rA, rB` is `v = x < 0 ? -x : x`; `mov rA, rB` ahead of the compare is a copy followed
   by an `if`.
 - Absolute value of a member of a local pair (`rsbmi`/`lslmi`/`asrmi` in place) -> `if (d.x < 0) d.x = -d.x;` on the
@@ -422,7 +422,7 @@
   difference is computed before the first one and its `if (v < 0) v = -v`, and each arm of the outer `if` has its own
   local (UnkStruct_0217c6b8::func_ov077_0217a3d8).
 - `4096 - v` made between the compare and the moves of an abs value -> a local for it before the abs values, each abs
-  value in a local of its own (UnkStruct_020c2740::func_ov128_020c39d8, UnkStruct_020c3ab0::func_ov129_020c4ea8).
+  value in a local of its own (UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - Two halves whose signs are fixed under conditions interleaved -> a local for each, both divided first, then the two
   `if`s.
 - A quotient by ten made twice, the second multiplied with `smull` -> `n % 10`, not `n - n / 10 * 10`
@@ -436,7 +436,7 @@
   (UnkStruct_02110428::func_ov129_02111c24).
 - Two loads, then the second value's `asr` after the sum it is compared with -> the local of the sum's input is
   multiplied in place first (`b *= 16; e = b + 56;`), and the locals are declared `f, b, c, g, e, h`
-  (UnkStruct_020cbb38::func_ov128_020c9ec8).
+  (UnkStruct_020cbb38::AdvanceMoveToGridSlot).
 - A negated table value subtracted by `rsb; sub`, not folded into an add -> loaded into a local, `x = -x;` in its own
   statement, then `x = w - x;` (UnkStruct_020b2408::func_ov000_020b0714).
 - A negated limit added later as `add` -> name it in a block, `s32 n = -e; if (g > n) { *a = f + n; }`, with the product
@@ -521,16 +521,16 @@
   arguments, made once before the loop, not a local array of zeros; each loop has its own counter and pointer
   (func_02009560).
 - A sum started from a copy of the loop counter's zero (`mov fp, r7`) and stepped by a local each turn -> no sum in the
-  source, `e * i` at its uses (UnkStruct_020cbb38::func_ov128_020caae4).
+  source, `e * i` at its uses (UnkStruct_020cbb38::AddPieces).
 - Two values that step by 32 in the outer loop, the second after the first -> no counters of their own: both from the
   loop variable inside the loop (`p = base + i * 32 + o; v = v1 + i * 32;`), every local declared at the top
-  (UnkStruct_020dbc74::func_ov129_020dbd48, UnkStruct_020ce2dc::func_ov128_020ce398 and func_ov128_020ce444).
+  (UnkStruct_020dbc74::func_ov129_020dbd48, UnkStruct_020ce2dc::WriteBinMarkerTiles and WriteBinTiles).
 - A constant start value kept in a register (`add r0, r5, r0, asr #1`) instead of folded into the sum -> `c += (s16) (x
   >> 1);` with the cast; the loop's other values from `i` (`i * 6144`), not counters
   (UnkStruct_020d0f3c::func_ov128_020d14b8, UnkStruct_020e0b50::func_ov129_020e0f44).
 - A value summed in each turn of the outer loop in a stack slot after the counter, other stepped values in registers
   below the counter -> products of the counters (`i * k`, `j * 256 - 384`), no stepped variables; their order follows
-  the lines (UnkStruct_020c2740::func_ov128_020c39d8, UnkStruct_020c3ab0::func_ov129_020c4ea8).
+  the lines (UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - The first value of a stepped loop variable stored after the branch that skips the loop, not before its compare -> a
   product of the counter in the condition (`d + h * 3 >= e`), no stepped variable
   (UnkStruct_020b2408::func_ov000_020b4d94).
@@ -585,7 +585,7 @@
 - A limit kept on the stack -> a local set with the pointers (UnkStruct_020cc2e0B::func_ov010_020cc6b0).
 - A row number kept as a counter of its own (+4) and the bases `this + N` added again in every outer iteration -> the
   row spelled out at each use, `p = &a[c * 4]`, `t[(c + 1) * 4 + l]`, no local for it
-  (UnkStruct_020c2740::func_ov128_020c2a14, UnkStruct_020c3ab0::func_ov129_020c3d84).
+  (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
 - Two coordinates of a nested loop, the parts made from the outer counter not taken out of the inner loop -> both made
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
   (UnkStruct_020f53e4::func_ov129_020f7c50, UnkStruct_02110428::func_v18, UnkStruct_020e90c0::func_v18).
@@ -627,7 +627,7 @@
 - A compare with a case that only branches to the default -> list the case next to `default:` (func_ov010_020fcacc).
 - A short last arm behind its own branch where it would be predicated, both arms returning -> the arms are in a `switch`
   case; the long arm returns, the short arm breaks, and `return` follows the switch
-  (UnkStruct_020c8224::func_ov128_020c5e28).
+  (UnkStruct_020c8224::AdvanceTokens).
 - A `switch` case that reuses the shifted switch value as an index (`add r0, r2, r0` from `lsl r0, r3, #2` before the
   compare) -> index with the variable, `a[x]`, not with the case number (UnkStruct_0212db78::func_ov011_0212d154).
 - `cmp rX, #0; beq` and then the same `cmp` again for a conditional store -> the value tested in both the outer and an
@@ -649,7 +649,7 @@
 - An early return where a later part of the function runs without it -> a large `if` that ends before the last part, not
   around it; the larger `if` gives `popeq` where this gives `beq` to that part (NNS_G3dDraw1Mat1Shp).
 - The end of the function written out in both arms -> a `return` at the end of the first arm
-  (UnkStruct_020c2740::func_ov128_020c39d8, UnkStruct_020c3ab0::func_ov129_020c4ea8).
+  (UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - The last block of a function, inside an `if`: an address sum stands before a store that comes out in front of it ->
   the block ends with a `return` of its own (UnkStruct_020a1d3c::func_ov000_020a1d3c).
 - A last constant in r0 and the base of its store in r1 (`mov r0, #1; strb r0, [r1]`) -> the function returns that
@@ -750,7 +750,7 @@
   declaration; the sine table is (UnkStruct_020d3018::func_ov129_020d3430).
 - A difference of two table words kept over a call in a register that is not the one of a local -> the tables are
   declared `const` and the expression is written at every use; its register follows where it is first used again
-  (UnkStruct_020ce2dc::func_ov128_020cfdf0).
+  (UnkStruct_020ce2dc::AdvanceDropSeekBin).
 
 ## Calls, Parameters And Frames
 - A callback call that also loads r1 -> the pointer type has a second parameter (func_ov000_020ac288). When r1 is not
@@ -955,7 +955,7 @@
   block -> the object and that call in an inner scope of their own, `{ C v(x, y); f(&v); }`
   (UnkStruct_02100d04::func_ov129_02100d04, UnkStruct_0218258c::func_v0).
 - A 16-byte frame slot above the other temporaries that nothing writes, a member set from one value three times -> the
-  member is assigned a constructed vector (`m = T(k, k, k)`; UnkStruct_020c2740::func_ov128_020c39d8,
+  member is assigned a constructed vector (`m = T(k, k, k)`; UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A 16-byte frame slot below the other vectors that nothing writes -> a vector local built from the values and then
   copied into the member, in a branch without calls; 16 bytes too many per set -> an inline setter instead of `v =
@@ -968,7 +968,7 @@
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
   (UnkStruct_020a4820::func_ov010_02109614).
 - Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (Unk02044280)
-  in the swap, its members set one by one (UnkStruct_020c2740::func_ov128_020c39d8,
+  in the swap, its members set one by one (UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - An 8-byte frame that nothing writes -> a halfword pair with a constructor and a destructor (Unk02044280;
   func_ov129_0210c440).
@@ -988,7 +988,7 @@
   each with `const T &` for the second pair (func_ov129_021030ec).
 - Members just compared are loaded again into two vectors for a call, and `moveq #1; movne #0; cmp #0` of its result
   stands before their vtable stores -> a static inline that takes pointers to both, copies the members one by one and
-  returns the compared result (UnkStruct_020c8224::func_ov128_020c51b4).
+  returns the compared result (UnkStruct_020c8224::AdvanceBridgeDrawing).
 - A matrix row copied with one direct load and then `add rX, this, #k` for the other two -> a `Vec3 *` to the row and
   three member stores (func_ov010_021152d0, func_ov010_02114e9c, UnkStruct_021284e8::func_v42).
 - An array element's address stepped in a register of its own, two more spilled words around it -> a `Vec3 *` to the
@@ -1057,7 +1057,7 @@
   store and the pointer step (`*p = x; v += 0x10; p++;`).
 - A post-indexed load `ldr rX, [rY], #4` in a block whose values stand in their source order (three loads of a vector x,
   y, z, then their shifts) -> the read and the step are two statements, `x = *p; p++;`, not `x = *p++`
-  (UnkStruct_020c2740::func_ov128_020c2a14, UnkStruct_020c3ab0::func_ov129_020c3d84).
+  (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
 - `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again (func_02005eb0).
 - A test of a point against a rectangle -> the far edges computed first, then a pointer to the point and its two fields,
   then one `&&` chain on the array elements (func_ov000_02098908, func_ov079_0217af9c).

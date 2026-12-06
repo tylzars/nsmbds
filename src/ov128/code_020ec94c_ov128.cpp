@@ -85,7 +85,7 @@ s32 UnkStruct_020ee494::func_v0() {
         return 0;
     }
     mUnk_3d40->func_ov128_020ecea4(5);
-    func_ov128_020c43f4();
+    UploadRibbonTex();
     func_ov127_02099af0(16);
     func_v19(-1);
     return 1;
@@ -112,7 +112,7 @@ void UnkStruct_020ee494::func_v19(s32 a) {
     mUnk_3e44 = mUnk_3e40;
     mUnk_3e48 = 0;
     ResetArrayAndSpeeds(mUnk_64, mUnk_3e40);
-    func_ov128_020c43cc(mUnk_64);
+    ClearRibbonStatusesExceptLast(mUnk_64);
     func_ov128_020ecdc8();
     func_ov127_020a4c58(0, &data_ov127_020b387c);
     mUnk_3e30.func_ov128_020ecb90();
@@ -146,7 +146,7 @@ void UnkStruct_020ee494::func_ov128_020edf6c() {
 }
 
 void UnkStruct_020ee494::func_ov128_020ede00() {
-    func_ov128_020c438c();
+    AdvanceRibbons();
     mUnk_3e3c--;
     if (mUnk_3e3c == 0) {
         if (mUnk_b3 == 0) {
@@ -155,7 +155,7 @@ void UnkStruct_020ee494::func_ov128_020ede00() {
             mUnk_b0 = 0;
         }
         MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
-        func_ov128_020c446c();
+        SetupFixedRibbon();
         func_ov130_02123270(318, 0x8000);
         func_ov128_020edd94();
         return;
@@ -213,7 +213,7 @@ void UnkStruct_020ee494::func_ov128_020edc78() {
 void UnkStruct_020ee494::func_ov128_020ed9c8() {
     s32 a = gOffscreenCount;
     s32 i;
-    func_ov128_020c438c();
+    AdvanceRibbons();
     AdvanceArray();
     if (gOffscreenCount > a) {
         if (gOffscreenCount == 3) {
@@ -414,7 +414,7 @@ s32 UnkStruct_020ee494::func_v9() {
     func_ov127_0209a024(data_ov128_0210152c[v2], 240, b - 32, -1, 2);
     if (mUnk_3e6e == 0) {
         func_ov128_020c22e4();
-        func_ov128_020c4298();
+        DrawRibbons();
     }
     return 1;
 }
@@ -468,7 +468,7 @@ s32 UnkStruct_020ee494::func_v23() {
         } else {
             Unk02044280 v1 = mUnk_3e60;
             Unk02044280 v2 = mUnk_3e5c;
-            if (func_ov128_020c44c8(&v1, &v2) != NULL) {
+            if (TryAllocRibbonFromPoints(&v1, &v2) != NULL) {
                 func_ov130_02123270(318, (mUnk_3e60.mUnk_00 + mUnk_3e5c.mUnk_00) << 11);
             } else {
                 func_ov130_021232bc(9);

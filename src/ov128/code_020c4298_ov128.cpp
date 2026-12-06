@@ -3,9 +3,9 @@
 #include "ov128/code_020c22e4_ov128.h"
 #include "autoload_3/data_02085b10.h"
 
-u16 data_ov128_020fe728[16] = {0x1f,   0x3f,   0x45f,  0xc9f,  0x14ff, 0x1d1f, 0x255f, 0x319f,
-                               0x421f, 0x4a5f, 0x52bf, 0x5eff, 0x6f7f, 0x739f, 0x7bdf, 0x7fff};
-u8 data_ov128_020fe748[1024] = {
+u16 gRibbonTexPlttColors[16] = {0x1f,   0x3f,   0x45f,  0xc9f,  0x14ff, 0x1d1f, 0x255f, 0x319f,
+                                0x421f, 0x4a5f, 0x52bf, 0x5eff, 0x6f7f, 0x739f, 0x7bdf, 0x7fff};
+u8 gRibbonTexImage[1024] = {
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -61,10 +61,10 @@ u8 data_ov128_020fe748[1024] = {
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 
-Unk02104dd4 *data_ov128_02104dd4;
-UnkStruct_020c2008 *data_ov128_02104de8[5];
-UnkStruct_020c2740 data_ov128_02104dfc[4];
-Unk02104dd8 *data_ov128_02104dd8;
+Unk02104dd4 *gRibbonTexOffset;
+UnkStruct_020c2008 *gRibbonTargets[5];
+UnkStruct_020c2740 gRibbons[4];
+Unk02104dd8 *gRibbonTexPlttOffset;
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -77,19 +77,20 @@ static inline s32 func_ov128_020c44c8_inline(Unk02044280 *p) {
 }
 
 UnkStruct_020c2740::UnkStruct_020c2740() {
-    mUnk_340 = 0;
+    mStatus = 0;
 }
 
 UnkStruct_020c2740::~UnkStruct_020c2740() {}
 
-UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b) {
-    Unk02044280 c = a->func_02044280(b);
+UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk02044280 *secondPoint) {
+    Unk02044280 c = firstPoint->func_02044280(secondPoint);
     if (func_ov128_020c44c8_inline(&c) < 8) {
         return 0;
     }
     UnkStruct_020391e8 e(c.mUnk_00 << 12, c.mUnk_02 << 12);
     UnkStruct_020391e8 f((s32) c.mUnk_00 >> 1 << 12, c.mUnk_02 >> 1 << 12);
-    UnkStruct_020391e8 g(a->mUnk_00 + b->mUnk_00 >> 1 << 12, a->mUnk_02 + b->mUnk_02 >> 1 << 12);
+    UnkStruct_020391e8 g(firstPoint->mUnk_00 + secondPoint->mUnk_00 >> 1 << 12,
+                         firstPoint->mUnk_02 + secondPoint->mUnk_02 >> 1 << 12);
     if (f.func_02045cd0() == 0) {
         return 0;
     }
@@ -106,26 +107,27 @@ UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b) {
         f.func_02045f14(FX_Div(98304, i.func_02045e10()));
         UnkStruct_020391e8 j = g.func_02045ff4(&f.mUnk_04);
         UnkStruct_020391e8 k = func_02045fb8(&g, &f.mUnk_04);
-        a->mUnk_00 = j.mUnk_04 >> 12;
-        a->mUnk_02 = j.mUnk_08 >> 12;
-        b->mUnk_00 = k.mUnk_04 >> 12;
-        b->mUnk_02 = k.mUnk_08 >> 12;
+        firstPoint->mUnk_00 = j.mUnk_04 >> 12;
+        firstPoint->mUnk_02 = j.mUnk_08 >> 12;
+        secondPoint->mUnk_00 = k.mUnk_04 >> 12;
+        secondPoint->mUnk_02 = k.mUnk_08 >> 12;
     }
-    for (s32 l = 0; l < 3; l++) {
-        if (data_ov128_02104dfc[l].mUnk_340 == 0) {
-            for (s32 m = 0; m < 4; m++) {
-                if (l != m && data_ov128_02104dfc[m].mUnk_340 == 1) {
-                    Unk02044280 n = b->func_02044280(a);
-                    Unk02044280 o = data_ov128_02104dfc[m].mUnk_68.func_02044280(a);
-                    Unk02044280 p = data_ov128_02104dfc[m].mUnk_6c.func_02044280(a);
+    for (s32 slot = 0; slot < 3; slot++) {
+        if (gRibbons[slot].mStatus == 0) {
+            for (s32 otherSlot = 0; otherSlot < 4; otherSlot++) {
+                if (slot != otherSlot && gRibbons[otherSlot].mStatus == 1) {
+                    Unk02044280 n = secondPoint->func_02044280(firstPoint);
+                    Unk02044280 o = gRibbons[otherSlot].mFirstPoint.func_02044280(firstPoint);
+                    Unk02044280 p = gRibbons[otherSlot].mSecondPoint.func_02044280(firstPoint);
                     if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
                             (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
                         0) {
-                        Unk02044280 q = data_ov128_02104dfc[m].mUnk_6c.func_02044280(&data_ov128_02104dfc[m].mUnk_68);
+                        Unk02044280 q =
+                            gRibbons[otherSlot].mSecondPoint.func_02044280(&gRibbons[otherSlot].mFirstPoint);
                         n = q;
-                        Unk02044280 r = a->func_02044280(&data_ov128_02104dfc[m].mUnk_68);
+                        Unk02044280 r = firstPoint->func_02044280(&gRibbons[otherSlot].mFirstPoint);
                         o = r;
-                        Unk02044280 s = b->func_02044280(&data_ov128_02104dfc[m].mUnk_68);
+                        Unk02044280 s = secondPoint->func_02044280(&gRibbons[otherSlot].mFirstPoint);
                         p = s;
                         if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
                                 (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
@@ -136,62 +138,62 @@ UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b) {
                 }
             }
 
-            s16 t[2];
-            s16 u[2];
-            t[0] = a->mUnk_00;
-            t[1] = a->mUnk_02;
-            u[0] = b->mUnk_00;
-            u[1] = b->mUnk_02;
-            data_ov128_02104dfc[l].func_ov128_020c39d8(t, u);
-            data_ov128_02104dfc[l].mUnk_33c = 1;
-            data_ov128_02104dfc[l].mUnk_33e = 0;
-            data_ov128_02104dfc[l].mUnk_336 = l;
-            return &data_ov128_02104dfc[l];
+            s16 firstPointArray[2];
+            s16 secondPointArray[2];
+            firstPointArray[0] = firstPoint->mUnk_00;
+            firstPointArray[1] = firstPoint->mUnk_02;
+            secondPointArray[0] = secondPoint->mUnk_00;
+            secondPointArray[1] = secondPoint->mUnk_02;
+            gRibbons[slot].SetupFromPoints(firstPointArray, secondPointArray);
+            gRibbons[slot].mCrossesLeft = 1;
+            gRibbons[slot].mColorIndex = 0;
+            gRibbons[slot].mPolygonId = slot;
+            return &gRibbons[slot];
         }
     }
 
     return 0;
 }
 
-void func_ov128_020c446c(void) {
+void SetupFixedRibbon(void) {
     s16 a[2];
     s16 b[2];
     a[0] = 24;
     a[1] = 176;
     b[0] = 232;
     b[1] = 176;
-    data_ov128_02104dfc[3].func_ov128_020c39d8(a, b);
-    data_ov128_02104dfc[3].mUnk_33c = 3;
-    data_ov128_02104dfc[3].mUnk_33e = 0;
-    data_ov128_02104dfc[3].mUnk_336 = 3;
+    gRibbons[3].SetupFromPoints(a, b);
+    gRibbons[3].mCrossesLeft = 3;
+    gRibbons[3].mColorIndex = 0;
+    gRibbons[3].mPolygonId = 3;
 }
 
-void func_ov128_020c43f4(void) {
-    func_ov127_02098994((s32 *) &data_ov128_02104dd4, 1024);
-    data_ov128_02104dd8 = (Unk02104dd8 *) func_ov127_020988f0(32, 0);
+void UploadRibbonTex(void) {
+    func_ov127_02098994((s32 *) &gRibbonTexOffset, 1024);
+    gRibbonTexPlttOffset = (Unk02104dd8 *) func_ov127_020988f0(32, 0);
     GX_BeginLoadTex();
-    GX_LoadTex(data_ov128_020fe748, (u32) data_ov128_02104dd4, 1024);
+    GX_LoadTex(gRibbonTexImage, (u32) gRibbonTexOffset, 1024);
     GX_EndLoadTex();
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(data_ov128_020fe728, (u32) data_ov128_02104dd8, 32);
+    GX_LoadTexPltt(gRibbonTexPlttColors, (u32) gRibbonTexPlttOffset, 32);
     GX_EndLoadTexPltt();
 }
 
-void func_ov128_020c43cc(s32 param_1) {
+void ClearRibbonStatusesExceptLast(s32 param_1) {
     for (s32 a = 0; a < 3; a++) {
-        data_ov128_02104dfc[a].mUnk_340 = 0;
+        gRibbons[a].mStatus = 0;
     }
 }
 
-void func_ov128_020c438c(void) {
+void AdvanceRibbons(void) {
     for (s32 a = 0; a < 4; a++) {
-        if (data_ov128_02104dfc[a].mUnk_340 != 0) {
-            data_ov128_02104dfc[a].func_ov128_020c2e6c();
+        if (gRibbons[a].mStatus != 0) {
+            gRibbons[a].AdvanceHandlerFunc();
         }
     }
 }
 
-void func_ov128_020c4298(void) {
+void DrawRibbons(void) {
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
@@ -201,8 +203,8 @@ void func_ov128_020c4298(void) {
                           ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;
     for (s32 b = 0; b < 4; b++) {
-        if (data_ov128_02104dfc[b].mUnk_340 != 0) {
-            data_ov128_02104dfc[b].func_ov128_020c2a14();
+        if (gRibbons[b].mStatus != 0) {
+            gRibbons[b].DrawVertexGrid();
         }
     }
 }

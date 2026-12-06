@@ -171,7 +171,7 @@ extern void *data_ov127_020b4574[];
 typedef struct Unk020fb410 {
     /* 00 */ s32 mUnk_00[14];
 } Unk020fb410;
-extern const Unk020fb410 data_ov128_020fb410;
+extern const Unk020fb410 gFigureShownFrameLimits;
 extern Unk0200bed4A *data_ov128_02104348[];
 extern void *data_ov127_020b2eb8[];
 extern void *data_ov127_020b2e48[];
@@ -179,18 +179,18 @@ extern void *data_ov127_020b3748[];
 extern void *data_ov127_020b3654[];
 extern Unk0200bed4A *data_ov128_02101360[];
 extern Unk0200bed4A *data_ov128_02101564;
-extern const s32 data_ov128_020fb5c0[];
-extern const s32 data_ov128_020fb5b8[];
-extern const s32 data_ov128_020fb5d0[];
-extern const s32 data_ov128_020fb5c8[];
-extern const s32 data_ov128_020fb5d8[];
+extern const s32 gZoneActorX[];
+extern const s32 gZoneActorY[];
+extern const s32 gEntranceActorX[];
+extern const s32 gEntranceActorY[];
+extern const s32 gCycleActorY[];
 extern void *data_ov127_020b3f74;
 extern Unk0200bed4A *data_ov128_021042d0[];
 
 typedef struct Unk020fb3dc {
     /* 00 */ s32 mUnk_00[13];
 } Unk020fb3dc;
-extern const Unk020fb3dc data_ov128_020fb3dc;
+extern const Unk020fb3dc gWrongFigureFrameOrder;
 
 typedef struct Unk020fb4a0 {
     /* 00 */ s32 mUnk_00;
@@ -201,7 +201,7 @@ typedef struct Unk020fb4a0 {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
 } Unk020fb4a0;
-extern const Unk020fb4a0 data_ov128_020fb4a0[];
+extern const Unk020fb4a0 gLayouts[];
 void func_ov130_02123624(void);
 void func_ov130_02123688(s32 a);
 void func_ov130_02123314(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
@@ -556,46 +556,46 @@ public:
     /* 84 */ UnkStruct_02125378 mModelAndAnimation;
 };
 
-class UnkStruct_020cbc90 {
+class Die {
 public:
-    UnkStruct_020cbc90() {}
-    ~UnkStruct_020cbc90() {}
+    Die() {}
+    ~Die() {}
     virtual void func_v0();
     virtual void func_v1();
     virtual s32 func_v2();
-    void func_ov128_020cc568();
-    void func_ov128_020cc614(UnkStruct_020391e8 *a);
-    void func_ov128_020cc6c8();
-    void func_ov128_020cc980();
-    s32 func_ov128_020cca04(s16 *b);
-    s32 func_ov128_020ccb3c(UnkStruct_020cbc90 *b);
-    BOOL func_ov128_020ccd68();
-    BOOL func_ov128_020ccd94(s32 b);
-    s32 func_ov128_020ccdc0(s32 b);
-    s32 func_ov128_020ccdec(s32 b);
+    void ResetKeepingHomePos();
+    void InitWithHomePos(UnkStruct_020391e8 *a);
+    void StartMoveAllToRowY();
+    void StartRerollSingleValues();
+    s32 ComputeRepeatKindAndTopValues(s16 *b);
+    s32 CompareByRepeats(Die *b);
+    BOOL DoesEveryDieShowFinalImage();
+    BOOL DoesEveryDieHaveState(s32 b);
+    s32 CountWithState(s32 b);
+    s32 GetFirstIndexByState(s32 b);
 
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
-    /* 1c */ UnkStruct_020391e8 mUnk_1c;
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ u8 mUnk_3a;
-    /* 3b */ u8 mUnk_3b;
-    /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d;
+    /* 04 */ UnkStruct_020391e8 mPos;
+    /* 10 */ UnkStruct_020391e8 mHomePos;
+    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 28 */ UnkStruct_020391e8 mTargetPos;
+    /* 34 */ s32 mImageIndexFixed;
+    /* 38 */ s16 mTimer;
+    /* 3a */ u8 mValue;
+    /* 3b */ u8 mState;
+    /* 3c */ u8 mIsRevealed;
+    /* 3d */ u8 mIsRepeated;
     /* 3e */ u8 pad_3e[0x2];
 };
 
-class UnkStruct_020cbcb8 : public UnkStruct_020cbc90 {
+class NoTouchDie : public Die {
 public:
-    UnkStruct_020cbcb8() {}
-    ~UnkStruct_020cbcb8() {}
+    NoTouchDie() {}
+    ~NoTouchDie() {}
     virtual void func_v0();
     virtual void func_v1();
     virtual s32 func_v2();
-    void func_ov128_020cbf4c();
-    void func_ov128_020cbf94(s32 a);
+    void StartMoveOffLeft();
+    void StartMoveToColumn(s32 a);
 };
 
 class UnkStruct_020cbb68 : public UnkStruct_020bbd50 {
@@ -609,17 +609,17 @@ public:
     virtual void func_v19(s32 a);
     virtual BOOL func_v20(s32 a);
     virtual void func_v21();
-    void func_ov128_020cbfbc();
-    void func_ov128_020cd144();
+    void DrawValueColumnAndConfirmButton();
+    void AdvanceStateAndDice();
 
     /* 2ddc */ UnkStruct_0209dcac mUnk_2ddc;
-    /* 314c */ UnkStruct_020cbc90 mUnk_314c[5];
-    /* 328c */ UnkStruct_020cbcb8 mUnk_328c[5];
-    /* 33cc */ s16 mUnk_33cc;
-    /* 33ce */ s16 mUnk_33ce;
+    /* 314c */ Die mTouchDice[5];
+    /* 328c */ NoTouchDie mNoTouchDice[5];
+    /* 33cc */ s16 mState;
+    /* 33ce */ s16 mTimer;
     /* 33d0 */ s16 mUnk_33d0[5];
-    /* 33da */ s16 mUnk_33da;
-    /* 33dc */ s16 mUnk_33dc;
+    /* 33da */ s16 mAlternatingFrames;
+    /* 33dc */ s16 mShownHighestTallyCount;
     /* 33de */ u8 mUnk_33de;
     /* 33df */ u8 pad_33df[0x1];
 };
@@ -759,11 +759,11 @@ extern Unk0205a70c *data_ov128_02104cac;
 
 extern Unk0205a70c *data_ov128_02104cb0;
 
-extern s32 data_ov128_02105c14;
+extern s32 gConfirmEvent;
 
 extern s32 data_ov128_02105c18;
 
-extern s32 data_ov128_02105c1c;
+extern s32 gConfirmLatch;
 
 extern s16 data_ov128_02105d1c;
 
@@ -808,7 +808,7 @@ extern s32 gLatestDigitsY;
 
 extern s32 gLatestValueCenteredY;
 
-extern s32 data_ov128_020fee98;
+extern s32 gRerollsRemaining;
 
 extern s32 data_ov128_020ff194;
 
@@ -865,10 +865,10 @@ extern s32 data_ov128_02104c9c;
 extern s32 gOffscreenCount;
 
 typedef struct Unk02104dd4 Unk02104dd4;
-extern Unk02104dd4 *data_ov128_02104dd4;
+extern Unk02104dd4 *gRibbonTexOffset;
 
 typedef struct Unk02104dd8 Unk02104dd8;
-extern Unk02104dd8 *data_ov128_02104dd8;
+extern Unk02104dd8 *gRibbonTexPlttOffset;
 
 extern s32 data_ov128_02105ee0;
 
@@ -880,92 +880,92 @@ extern s32 data_ov128_0210658c;
 
 extern s32 data_ov128_02106590;
 
-typedef struct Unk020ce2dcA {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+typedef struct Bin {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mHomeY;
+    /* 0c */ s32 mVelocityY;
+    /* 10 */ u16 mImageShownFrames;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u8 mUnk_14;
+    /* 14 */ u8 mState;
     /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
+    /* 16 */ u8 mIsShown;
+    /* 17 */ u8 mDropCount;
+    /* 18 */ u8 mIsBlocked;
+    /* 19 */ u8 mIsTouched;
+    /* 1a */ u8 mReleasedCount;
+    /* 1b */ u8 mImageIndex;
     /* 1c */ u8 pad_1c[0x4];
-} Unk020ce2dcA;
+} Bin;
 
-typedef struct Unk020ce2dcF {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-} Unk020ce2dcF;
+typedef struct Drop {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mVelocityX;
+    /* 0c */ s32 mVelocityY;
+    /* 10 */ u16 mTimer;
+    /* 12 */ u16 mImageShownFrames;
+    /* 14 */ u8 mTargetRow;
+    /* 15 */ u8 mState;
+    /* 16 */ u8 mIsShown;
+    /* 17 */ u8 mIsActive;
+    /* 18 */ u8 mImageIndex;
+    /* 19 */ u8 mLandingsRemaining;
+    /* 1a */ u8 mCurrentRow;
+    /* 1b */ u8 mBinIndex;
+} Drop;
 
-typedef struct Unk020ce2dcE {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+typedef struct Fragment {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mVelocityX;
+    /* 0c */ s32 mVelocityY;
+    /* 10 */ u16 mTimer;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
+    /* 14 */ u8 mIsActive;
+    /* 15 */ u8 mIsShown;
+    /* 16 */ u8 mImageIndex;
     /* 17 */ u8 pad_17[0x1];
-} Unk020ce2dcE;
+} Fragment;
 
-typedef struct Unk020ce2dcD {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+typedef struct CountNumber {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ u16 mTimer;
+    /* 0a */ u16 mNumber;
+    /* 0c */ u8 mIsActive;
+    /* 0d */ u8 mIsShown;
     /* 0e */ u8 pad_0e[0x2];
-} Unk020ce2dcD;
+} CountNumber;
 
-typedef struct Unk020ce2dcC {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
+typedef struct Actor {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ u16 mTimer;
+    /* 0a */ u16 mImageShownFrames;
+    /* 0c */ u8 mIsActive;
+    /* 0d */ u8 mState;
+    /* 0e */ u8 mIsShown;
+    /* 0f */ u8 mImageIndex;
+    /* 10 */ u8 mSequenceIndex;
     /* 11 */ u8 pad_11[0x3];
-} Unk020ce2dcC;
+} Actor;
 
-typedef struct Unk020ce2dcB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
+typedef struct Spinner {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mVelocityX;
+    /* 0c */ s32 mVelocityY;
+    /* 10 */ u16 mAngle;
+    /* 12 */ u16 mTimer;
+    /* 14 */ u8 mIsActive;
+    /* 15 */ u8 mIsShown;
+    /* 16 */ u8 mImageIndex;
+    /* 17 */ u8 mState;
+    /* 18 */ u8 mLandingsRemaining;
+    /* 19 */ u8 mCurrentRow;
     /* 1a */ u8 pad_1a[0x2];
-} Unk020ce2dcB;
+} Spinner;
 
 class UnkStruct_020ce2dc;
 typedef void (UnkStruct_020ce2dc::*Unk020ce2dcFn)(s32);
@@ -978,92 +978,92 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v19(s32 a);
-    void func_ov128_020d0940();
-    void func_ov128_020d0a74();
+    void AdvanceDropsBinsUntilAllTouched();
+    void AdvanceDropsAndBinsBeforeTouch();
     void func_ov128_020d0aac();
-    void func_ov128_020ce324();
-    void func_ov128_020ce398(s32 a);
-    void func_ov128_020ce444(s32 a);
-    void func_ov128_020ce524();
-    void func_ov128_020ce5fc(s32 a);
-    void func_ov128_020ce7b8(s32 a);
-    void func_ov128_020ce820(s32 a);
-    void func_ov128_020ce8c0();
+    void AdvanceTimerAndAlternatingOffset();
+    void WriteBinMarkerTiles(s32 a);
+    void WriteBinTiles(s32 a);
+    void DrawSpinner();
+    void AdvanceSpinnerFall(s32 a);
+    void AdvanceSpinnerTimerThenFall(s32 a);
+    void AdvanceSpinnerRise(s32 a);
+    void StartSpinnerRise();
     void func_ov128_020ce8e8();
-    void func_ov128_020ce8ec();
-    void func_ov128_020ce944();
-    void func_ov128_020ce980();
-    void func_ov128_020ce994();
-    void func_ov128_020ce9bc();
-    void func_ov128_020cea08();
-    void func_ov128_020cea58(s32 a);
-    void func_ov128_020ceb3c(s32 a);
-    void func_ov128_020ceb54(s32 a);
-    void func_ov128_020cec44(s32 a);
-    void func_ov128_020ced54(s32 a);
-    void func_ov128_020cedcc();
-    void func_ov128_020cee24();
-    void func_ov128_020cee68();
-    void func_ov128_020cee80();
-    void func_ov128_020ceecc();
-    void func_ov128_020cef58();
-    void func_ov128_020cefb4(s32 a);
-    void func_ov128_020ceff4();
-    void func_ov128_020cf058();
-    void func_ov128_020cf110(s32 a);
-    void func_ov128_020cf230();
-    void func_ov128_020cf2d4();
-    void func_ov128_020cf384();
-    void func_ov128_020cf3d4();
+    void AdvanceSpinner();
+    void InitSpinner();
+    void ClearSpinnerActiveAndShown();
+    void StartActorSequenceAndBlock();
+    void StartActorCycleUnlessBlocked();
+    void DrawActor();
+    void AdvanceActorSequenceAndUnblock(s32 a);
+    void ClearActorImageIndex(s32 a);
+    void AdvanceActorCycleThenTimer(s32 a);
+    void AdvanceActorSequenceThenNextState(s32 a);
+    void AdvanceActorTimer(s32 a);
+    void AdvanceActor();
+    void InitActor();
+    void ResetActorFlags();
+    void DrawAlternatingEntryNearEnd();
+    void DrawCountNumbers();
+    void AdvanceCountNumbers();
+    void StartCountNumber(s32 a);
+    void DrawFragments();
+    void AdvanceFragments();
+    void AddFragmentsAtBin(s32 a);
+    void DrawTopValueRow();
+    void DrawShownAmountRow();
+    void AdvanceCatchUpCount();
+    void DrawBinsAndCounts();
     void func_ov128_020cf4f0(s32 a);
-    void func_ov128_020cf504(s32 a);
-    void func_ov128_020cf5e0(s32 a);
-    void func_ov128_020cf848();
-    void func_ov128_020cf8a0();
-    void func_ov128_020cfa2c(s32 a);
-    void func_ov128_020cfb04();
-    void func_ov128_020cfbb0(s32 a);
+    void AdvanceBinJump(s32 a);
+    void AdvanceBinImageAndHandleTouch(s32 a);
+    void AdvanceBins();
+    void InitBins();
+    void StartDropRiseFromBin(s32 a);
+    void DrawDrops();
+    void AdvanceDropRiseThenAddToAmount(s32 a);
     void func_ov128_020cfd38(s32 a);
-    void func_ov128_020cfd3c(s32 a);
-    void func_ov128_020cfdf0(s32 a);
-    void func_ov128_020cffbc(s32 a);
-    void func_ov128_020d01b8(s32 a);
-    void func_ov128_020d0210(s32 a);
-    void func_ov128_020d0284();
-    void func_ov128_020d0338(s32 a);
-    void func_ov128_020d03b4();
-    void func_ov128_020d0478();
-    void func_ov128_020d05c8();
-    void func_ov128_020d06d4();
-    void func_ov128_020d078c();
+    void AdvanceDropIntoBin(s32 a);
+    void AdvanceDropSeekBin(s32 a);
+    void AdvanceDropFallThroughRows(s32 a);
+    void AdvanceDropTimerThenFall(s32 a);
+    void ReverseXVelocityAtSideLimits(s32 a);
+    void AdvanceDropsThenAllowTouch();
+    void AdvanceDropImageIndex(s32 a);
+    void InitDrops();
+    void ResetAllRecords();
+    void AdvanceFinishAfterTimerOrTouch();
+    void AdvanceTimerThenBlankBinTiles();
+    void AdvanceDropsBinsThenSetLatestValue();
 
-    /* 2520 */ Unk020ce2dcF mUnk_2520[40];
-    /* 2980 */ Unk020ce2dcA mUnk_2980[24];
+    /* 2520 */ Drop mDrops[40];
+    /* 2980 */ Bin mBins[24];
     /* 2c80 */ s32 mUnk_2c80;
     /* 2c84 */ s32 mUnk_2c84;
-    /* 2c88 */ u16 mUnk_2c88;
-    /* 2c8a */ u16 mUnk_2c8a;
-    /* 2c8c */ u16 mUnk_2c8c;
+    /* 2c88 */ u16 mReleasedDropCount;
+    /* 2c8a */ u16 mCatchUpDropCount;
+    /* 2c8c */ u16 mCatchUpFrames;
     /* 2c8e */ u8 pad_2c8e[0x5];
-    /* 2c93 */ u8 mUnk_2c93;
-    /* 2c94 */ Unk020ce2dcE mUnk_2c94[32];
-    /* 2f94 */ Unk020ce2dcD mUnk_2f94[24];
-    /* 3114 */ Unk020ce2dcC mUnk_3114[1];
-    /* 3128 */ Unk020ce2dcB mUnk_3128[1];
-    /* 3144 */ s32 mUnk_3144;
-    /* 3148 */ s32 mUnk_3148;
+    /* 2c93 */ u8 mIsCatchUpEnabled;
+    /* 2c94 */ Fragment mFragments[32];
+    /* 2f94 */ CountNumber mCountNumbers[24];
+    /* 3114 */ Actor mActors[1];
+    /* 3128 */ Spinner mSpinners[1];
+    /* 3144 */ s32 mState;
+    /* 3148 */ s32 mTimer;
     /* 314c */ s32 mUnk_314c;
-    /* 3150 */ s32 mUnk_3150;
+    /* 3150 */ s32 mTopValueAtStart;
     /* 3154 */ u8 pad_3154[0x2];
-    /* 3156 */ u16 mUnk_3156;
+    /* 3156 */ u16 mAlternatingOffsetTimer;
     /* 3158 */ u16 mUnk_3158;
     /* 315a */ u8 mUnk_315a;
     /* 315b */ u8 mUnk_315b;
-    /* 315c */ u8 mUnk_315c;
+    /* 315c */ u8 mDoesAmountBeatTopValue;
     /* 315d */ u8 mUnk_315d;
     /* 315e */ u8 mUnk_315e;
-    /* 315f */ u8 mUnk_315f;
-    /* 3160 */ u8 mUnk_3160;
+    /* 315f */ u8 mIsActorCycleBlocked;
+    /* 3160 */ u8 mAreAllFilledBinsTouched;
 };
 
 typedef void (UnkStruct_020ce2dc::*Unk020ce2dcGFn)();
@@ -1261,8 +1261,8 @@ void func_ov127_020a34c4(s32 a, s32 b);
 void func_ov127_020a027c(void *a, s32 b);
 extern Unk0200bed4A *data_ov128_02101508;
 
-extern Unk020ce2dcGFn data_ov128_02105cbc[];
-extern Unk020ce2dcFn data_ov128_02105c5c[];
-extern Unk020ce2dcFn data_ov128_02105cec[];
-extern Unk020ce2dcFn data_ov128_02105c74[];
-extern Unk020ce2dcFn data_ov128_02105c94[];
+extern Unk020ce2dcGFn gGameStateAdvanceFuncs[];
+extern Unk020ce2dcFn gBinStateAdvanceFuncs[];
+extern Unk020ce2dcFn gDropStateAdvanceFuncs[];
+extern Unk020ce2dcFn gSpinnerStateAdvanceFuncs[];
+extern Unk020ce2dcFn gActorStateAdvanceFuncs[];

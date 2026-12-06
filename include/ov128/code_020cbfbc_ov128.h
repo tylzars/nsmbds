@@ -13,10 +13,10 @@
 #include "main/unk_types.h"
 #include "autoload_2/code_02043380.h"
 
-extern void **data_ov128_020feefc[];
-extern s32 data_ov128_020feee4[];
-extern s32 data_ov128_020fef14[];
+extern void **gValueImageLists[];
+extern s32 gValueWeights[];
+extern s32 gSlotCountMultiplierByRepeatKind[];
 extern void *data_ov127_020b32c4[];
 
-BOOL func_ov128_020cc6e8(UnkStruct_020cbcb8 *a);
-void func_ov128_020cce9c(s32 a);
+BOOL SortByRepeatsAndSetTargets(NoTouchDie *a);
+void SetAllValueWeights(s32 weight);

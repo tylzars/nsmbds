@@ -13,4 +13,4 @@
 #include "main/code_02023f04.h"
 #include "autoload_2/code_02043fe0.h"
 
-void func_ov128_020cfd28(void);
+void AddOneToTargetAmountIfLive(void);
