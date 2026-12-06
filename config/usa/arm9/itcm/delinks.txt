@@ -259,4 +259,5 @@ src/itcm/code_01ffef50.cpp:
 
 // provisional: file name and boundaries
 src/itcm/code_01fff93c.cpp:
+    complete
     .text       start:0x01fff93c end:0x01ffff84

@@ -1098,7 +1098,7 @@ data_ov008_020e9a90 kind:data(any) addr:0x020e9a90
 data_ov008_020e9ab8 kind:data(any) addr:0x020e9ab8
 data_ov008_020e9ae4 kind:data(any) addr:0x020e9ae4
 data_ov008_020e9b20 kind:data(any) addr:0x020e9b20
-_ZTV18UnkStruct_020dda80 kind:data(any) addr:0x020e9b68
+_ZTV18UnkStruct_020dda80 kind:data(word[4]) addr:0x020e9b68
 data_ov008_020e9b78 kind:data(any) addr:0x020e9b78
 data_ov008_020e9b80 kind:data(any) addr:0x020e9b80
 data_ov008_020e9b88 kind:data(any) addr:0x020e9b88
