@@ -1652,6 +1652,7 @@ _ZTV18UnkStruct_02010dc4 kind:data(word[4]) addr:0x0203aea0
 data_0203aeb0 kind:data(word[902]) addr:0x0203aeb0
 data_0203bcc8 kind:data(any) addr:0x0203bcc8
 data_0203bcd4 kind:data(any) addr:0x0203bcd4
+_ZTV18UnkStruct_0203bce0 kind:data(any) addr:0x0203bcd8
 data_0203bce0 kind:data(any) addr:0x0203bce0
 data_0203bd28 kind:data(any) addr:0x0203bd28
 data_0203bd2c kind:data(any) addr:0x0203bd2c

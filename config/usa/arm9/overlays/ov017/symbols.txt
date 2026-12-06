@@ -55,8 +55,8 @@ _ZN24UnkStruct_ov017_0212f90018SetCurrentFuncOnlyEPMS_FivE kind:function(arm,siz
 _ZN24UnkStruct_ov017_0212f90014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02132f38
 _Z19func_ov017_02132fc4v kind:function(arm,size=0x3c) addr:0x02132fc4
 _Z19func_ov017_02133000v kind:function(arm,size=0x40) addr:0x02133000
-_ZN18UnkStruct_02133d1cD1Ev kind:function(arm,size=0x78) addr:0x02133040
-_ZN18UnkStruct_02133d1cD0Ev kind:function(arm,size=0x80) addr:0x021330b8
+_ZN18UnkStruct_02133d1cD1Ev kind:function(arm,size=0x78) addr:0x02133040 weak
+_ZN18UnkStruct_02133d1cD0Ev kind:function(arm,size=0x80) addr:0x021330b8 weak
 _ZN18UnkStruct_020a482019func_ov017_02133138EPS_S0_ kind:function(arm,size=0xc8) addr:0x02133138
 _ZN18UnkStruct_02133d1c19func_ov017_02133200EP24UnkStruct_ov017_0212f900 kind:function(arm,size=0x8) addr:0x02133200
 _Z19func_ov017_02133208P18UnkStruct_02039208 kind:function(arm,size=0x2c) addr:0x02133208

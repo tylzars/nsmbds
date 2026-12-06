@@ -456,6 +456,6 @@ gMatTexImageParams kind:bss(size=0x8) addr:0x0212f8e4
 gMatTexPlttBase kind:bss(size=0x2) addr:0x0212f8ec
 gMatTexImageParam kind:bss(size=0x4) addr:0x0212f8f0
 _ZTV18UnkStruct_0212b160 kind:data(any) addr:0x0212f71c
-_ZTV18UnkStruct_0212c2e4 kind:data(any) addr:0x0212f72c
+_ZTV18UnkStruct_0212c2e4 kind:data(word[73]) addr:0x0212f72c
 _ZTV18UnkStruct_0212db78 kind:data(any) addr:0x0212f860
 _ZTV18UnkStruct_0212e130 kind:data(word[4]) addr:0x0212f8c0

@@ -1290,8 +1290,8 @@ gSeekRowY kind:data(any) addr:0x020fb70c
 gSpinnerRowExtent kind:data(any) addr:0x020fb724
 gActorSequenceFrameCounts kind:data(any) addr:0x020fb73c
 gFragmentOffsets kind:data(word[8]) addr:0x020fb758
-gMoveKindByLatestValue kind:data(any) addr:0x020fb778
-gChainCountByLatestValue kind:data(word[10]) addr:0x020fb78c
+gMoveKindByLatestValue kind:data(any) addr:0x020fb778 local
+gChainCountByLatestValue kind:data(word[10]) addr:0x020fb78c local
 gCorrectSoundIdsByTier kind:data(any) addr:0x020fb7b4
 gCurtainStartXs kind:data(any) addr:0x020fb7bc
 gReflectSpeeds kind:data(any) addr:0x020fb7c4
@@ -1423,7 +1423,7 @@ __sinit_ov128_020fdbcc kind:function(arm,size=0x1cc) addr:0x020fdbcc
 .p__sinit_ov128_020fd784 kind:data(word) addr:0x020fddd0
 .p__sinit_ov128_020fda44 kind:data(word) addr:0x020fddd4
 .p__sinit_ov128_020fdbcc kind:data(word) addr:0x020fddd8
-_ZTV18UnkStruct_020bb3b4 kind:data(any) addr:0x020fdde0
+_ZTV18UnkStruct_020bb3b4 kind:data(word[40]) addr:0x020fdde0
 _ZTV18UnkStruct_020bb4d0 kind:data(any) addr:0x020fde80
 data_ov128_020fdfc0 kind:data(any) addr:0x020fdfc0
 data_ov128_020fe000 kind:data(any) addr:0x020fe000
@@ -2245,8 +2245,8 @@ data_ov128_02104394 kind:bss addr:0x02104394
 data_ov128_02104398 kind:bss addr:0x02104398
 data_ov128_0210439c kind:bss addr:0x0210439c
 data_ov128_021043a0 kind:bss(size=0x400) addr:0x021043a0
-_ZGVb$4127 kind:bss addr:0x021047a0 local
-b$4127 kind:bss(size=0xa0) addr:0x021047a4 local
+_ZGVenterFuncs$2184 kind:bss addr:0x021047a0 local
+enterFuncs$2184 kind:bss(size=0xa0) addr:0x021047a4 local
 gStatus kind:bss(size=0x2) addr:0x02104844
 gSoundPending kind:bss addr:0x02104848
 gHandlerFunc kind:bss addr:0x0210484c

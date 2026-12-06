@@ -526,11 +526,11 @@ data_ov052_0215c8ac kind:bss addr:0x0215c8ac
 data_ov052_0215c8b4 kind:bss addr:0x0215c8b4
 data_ov052_0215c8c0 kind:bss addr:0x0215c8c0
 data_ov052_0215c960 kind:bss(size=0xa0) addr:0x0215c960
-data_ov052_0215ca00 kind:bss addr:0x0215ca00
-data_ov052_0215ca04 kind:bss addr:0x0215ca04
+_ZGVdata_ov052_0215ca0c$1881 kind:bss addr:0x0215ca00 local
+_ZGVdata_ov052_0215ca3c$1775 kind:bss addr:0x0215ca04 local
 data_ov052_0215ca08 kind:bss addr:0x0215ca08
-data_ov052_0215ca0c kind:bss addr:0x0215ca0c
-data_ov052_0215ca3c kind:bss(size=0x30) addr:0x0215ca3c
+data_ov052_0215ca0c$1881 kind:bss addr:0x0215ca0c local
+data_ov052_0215ca3c$1775 kind:bss(size=0x30) addr:0x0215ca3c local
 data_ov052_0215ca6c kind:bss addr:0x0215ca6c
 data_ov052_0215ca88 kind:bss addr:0x0215ca88
 data_ov052_0215caa4 kind:bss addr:0x0215caa4

@@ -3629,14 +3629,14 @@ gObjCharsFile kind:bss(size=0x4) addr:0x021214d0
 gSecondCamera kind:bss(size=0x4) addr:0x021214d4
 gSubOamCopy kind:bss(size=0x400) addr:0x021214d8
 gSeqStartedLatch kind:bss(size=0x4) addr:0x021218d8
-_ZGVv1$4590 kind:bss addr:0x021218dc local
-v1$4590 kind:bss(size=0xc8) addr:0x021218e0 local
+_ZGVenterFuncs$1863 kind:bss addr:0x021218dc local
+enterFuncs$1863 kind:bss(size=0xc8) addr:0x021218e0 local
 gHighestTally kind:bss addr:0x021219a8
 gLivePool kind:bss addr:0x021219ac
 gTallyTotal kind:bss addr:0x021219b0
 data_ov129_021219b4 kind:bss addr:0x021219b4
 data_ov129_021219b8 kind:bss addr:0x021219b8
-gPlayerCounters kind:bss addr:0x021219c8
+gPlayerCounters kind:bss(size=0x10) addr:0x021219c8
 gIsEnding kind:bss(size=0x1) addr:0x021219d8
 gLaunchAtBottom kind:bss(size=0x1) addr:0x021219dc
 gIsCharacterIndicatorShown kind:bss(size=0x1) addr:0x021219e0

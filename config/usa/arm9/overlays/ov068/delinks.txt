@@ -19,6 +19,7 @@ src/ov068/code_021775fc_ov068.cpp:
 
 // provisional: file name and boundaries
 src/ov068/code_0217853c_ov068.cpp:
+    complete
     .text       start:0x0217853c end:0x02178f70
     .rodata     start:0x02179088 end:0x021790a4
     .data       start:0x021793f0 end:0x02179540

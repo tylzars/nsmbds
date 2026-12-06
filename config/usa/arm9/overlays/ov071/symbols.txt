@@ -134,6 +134,6 @@ data_ov071_021799a0 kind:bss addr:0x021799a0
 data_ov071_021799a8 kind:bss addr:0x021799a8
 data_ov071_021799b0 kind:bss addr:0x021799b0
 data_ov071_021799b8 kind:bss(size=0x2) addr:0x021799b8
-_ZTV18UnkStruct_02177be4 kind:data(any) addr:0x021795dc
-_ZTV18UnkStruct_02178264 kind:data(any) addr:0x0217971c
+_ZTV18UnkStruct_02177be4 kind:data(word[69]) addr:0x021795dc
+_ZTV18UnkStruct_02178264 kind:data(word[69]) addr:0x0217971c
 _ZTV18UnkStruct_02179894 kind:data(any) addr:0x0217988c

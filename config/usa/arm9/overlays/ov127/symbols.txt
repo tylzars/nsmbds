@@ -456,7 +456,7 @@ _ZTV18UnkStruct_0209dc3c kind:data(any) addr:0x020b1b04
 @3801 kind:data(any) addr:0x020b1b14 local
 @3823 kind:data(any) addr:0x020b1b1c local
 @3849 kind:data(any) addr:0x020b1b24 local
-@3839 kind:data(any) addr:0x020b1b2c local
+@3839 kind:data(word[2]) addr:0x020b1b2c local
 gAdvanceReflectInBoundsFunc kind:data(any) addr:0x020b1b34
 gAdvanceDiagonalShuttleFallingFunc kind:data(any) addr:0x020b1b3c
 gNopHandlerFuncForLateAppear kind:data(any) addr:0x020b1b44
@@ -1243,9 +1243,9 @@ gStyleDrawFuncs kind:bss addr:0x020b7124
 gKindEntryLists kind:bss addr:0x020b71a4
 gButtons kind:bss addr:0x020b7260
 gParticles kind:bss addr:0x020b7a10
-_ZGVv$3865 kind:bss addr:0x020b8610 local
+_ZGVupDirection$1396 kind:bss addr:0x020b8610 local
 @3868 kind:bss addr:0x020b8614 local
-v$3865 kind:bss(size=0x10) addr:0x020b8620 local
+upDirection$1396 kind:bss(size=0x10) addr:0x020b8620 local
 gContactTargetCount kind:bss addr:0x020b8630
 gIsScorePopupEnabled kind:bss addr:0x020b8634
 data_ov127_020b8638 kind:bss addr:0x020b8638

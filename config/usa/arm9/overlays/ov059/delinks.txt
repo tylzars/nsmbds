@@ -5,10 +5,12 @@
 
 // provisional: file name and boundaries
 src/ov059/code_021726c0_ov059.cpp:
+    complete
     .text       start:0x021726c0 end:0x021727e0
 
 // provisional: file name and boundaries
 src/ov059/code_021727e0_ov059.cpp:
+    complete
     .text       start:0x021727e0 end:0x02172d98
 
 // provisional: file name and boundaries
@@ -18,10 +20,12 @@ src/ov059/code_02172d98.cpp:
 
 // provisional: file name and boundaries
 src/ov059/code_021737e0.cpp:
+    complete
     .text       start:0x021737e0 end:0x02174160
     .data       start:0x02174838 end:0x02174988
 
 // provisional: file name and boundaries
 src/ov059/code_02174160.cpp:
+    complete
     .text       start:0x02174160 end:0x021746d8
     .data       start:0x02174988 end:0x02174ab0

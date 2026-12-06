@@ -686,8 +686,8 @@ _ZN13ColorApproachC1Ev kind:function(arm,size=0x3c) addr:0x020e91a0
 _ZN18UnkStruct_020e91dcD0Ev kind:function(arm,size=0x2c) addr:0x020e91dc
 _ZN18UnkStruct_020e91dcD1Ev kind:function(arm,size=0x1c) addr:0x020e9208
 _ZN18UnkStruct_020e91dcC1Ev kind:function(arm,size=0x34) addr:0x020e9224
-_ZN18UnkStruct_02126b90D1Ev kind:function(arm,size=0x2c) addr:0x020e9258
-_ZN18UnkStruct_02126b90D0Ev kind:function(arm,size=0x34) addr:0x020e9284
+_ZN18UnkStruct_02126b90D1Ev kind:function(arm,size=0x2c) addr:0x020e9258 weak
+_ZN18UnkStruct_02126b90D0Ev kind:function(arm,size=0x34) addr:0x020e9284 weak
 _ZN18UnkStruct_02126b907func_v3Ev kind:function(arm,size=0x8) addr:0x020e92b8
 _ZN18UnkStruct_02126b908func_v12Ev kind:function(arm,size=0x4) addr:0x020e92c0
 _ZN18UnkStruct_02126b907func_v9Ev kind:function(arm,size=0x8) addr:0x020e92c4
@@ -695,8 +695,8 @@ _ZN18UnkStruct_02126b907func_v6Ev kind:function(arm,size=0x1c) addr:0x020e92cc
 _ZN18UnkStruct_02126b907func_v0Ev kind:function(arm,size=0x28) addr:0x020e92e8
 _Z19func_ov010_020e9310v kind:function(arm,size=0x2c) addr:0x020e9310
 _Z19func_ov010_020e933cv kind:function(arm,size=0x2c) addr:0x020e933c
-_ZN18UnkStruct_02126bf4D1Ev kind:function(arm,size=0x5c) addr:0x020e9368
-_ZN18UnkStruct_02126bf4D0Ev kind:function(arm,size=0x64) addr:0x020e93c4
+_ZN18UnkStruct_02126bf4D1Ev kind:function(arm,size=0x5c) addr:0x020e9368 weak
+_ZN18UnkStruct_02126bf4D0Ev kind:function(arm,size=0x64) addr:0x020e93c4 weak
 _ZN13RiderPlatformD0Ev kind:function(arm,size=0xa4) addr:0x020e9428
 _ZN13RiderPlatformD1Ev kind:function(arm,size=0x9c) addr:0x020e94cc
 _ZN13RiderPlatform12IsAnyRiderOnEv kind:function(arm,size=0x30) addr:0x020e9568
@@ -997,8 +997,8 @@ _Z19AdvanceZoomToNormalv kind:function(arm,size=0xbc) addr:0x020fb0c4
 _Z15AdvanceEdgeZoomv kind:function(arm,size=0x1c8) addr:0x020fb180
 _Z17UpdateEdgeYOffsetii kind:function(arm,size=0x11c) addr:0x020fb348
 _Z9ResetZoomi kind:function(arm,size=0x118) addr:0x020fb464
-_ZN18UnkStruct_02127840D1Ev kind:function(arm,size=0x2c) addr:0x020fb57c
-_ZN18UnkStruct_02127840D0Ev kind:function(arm,size=0x34) addr:0x020fb5a8
+_ZN18UnkStruct_02127840D1Ev kind:function(arm,size=0x2c) addr:0x020fb57c weak
+_ZN18UnkStruct_02127840D0Ev kind:function(arm,size=0x34) addr:0x020fb5a8 weak
 _Z21ComputeCreateArgumentjjj kind:function(arm,size=0x18) addr:0x020fb5dc
 _ZN18UnkStruct_0212784014DrawSlotValuesEv kind:function(arm,size=0x30c) addr:0x020fb5f4
 _ZN18UnkStruct_0212784017AdvanceScaleTableEPiPh kind:function(arm,size=0x48) addr:0x020fb900
@@ -2242,16 +2242,16 @@ _ZTV18UnkStruct_020e8f90 kind:data(word[6]) addr:0x02126b44
 _ZTV13ColorApproach kind:data(any) addr:0x02126b5c
 _ZTV18UnkStruct_020e91dc kind:data(word[4]) addr:0x02126b6c
 data_ov010_02126b7c kind:data(any) addr:0x02126b7c
-_ZTV18UnkStruct_02126b90 kind:data(any) addr:0x02126b88
+_ZTV18UnkStruct_02126b90 kind:data(word[22]) addr:0x02126b88
 data_ov010_02126be0 kind:data(any) addr:0x02126be0
-_ZTV18UnkStruct_02126bf4 kind:data(any) addr:0x02126bec
+_ZTV18UnkStruct_02126bf4 kind:data(word[69]) addr:0x02126bec weak
 @6233 kind:data(any) addr:0x02126d00 local
 @6218 kind:data(any) addr:0x02126d08 local
 _ZTV13RiderPlatform kind:data(word[69]) addr:0x02126d10
 @6227 kind:data(any) addr:0x02126e24 local
 data_ov010_02126e2c kind:data(any) addr:0x02126e2c
 _ZTV12WavePlatform kind:data(word[69]) addr:0x02126e38
-@6273 kind:data(any) addr:0x02126f4c local
+@6273 kind:data(word[2]) addr:0x02126f4c local
 @5892 kind:data(any) addr:0x02126f54 local
 @5884 kind:data(any) addr:0x02126f5c local
 @5876 kind:data(any) addr:0x02126f64 local
@@ -2823,12 +2823,12 @@ gZoomPerCall kind:bss(size=0x8) addr:0x0212ae84
 gTargetZoom kind:bss(size=0x8) addr:0x0212ae8c
 gZoomFactor kind:bss(size=0x8) addr:0x0212ae94
 gEdgeZoomRequestXs kind:bss(size=0x8) addr:0x0212ae9c
-_ZGVv1$6065 kind:bss(size=0x4) addr:0x0212aea4 local
-_ZGVv1$6078 kind:bss(size=0x4) addr:0x0212aea8 local
-_ZGVv1$6042 kind:bss(size=0x4) addr:0x0212aeac local
-v1$6042 kind:bss(size=0x38) addr:0x0212aeb0 local
-v1$6078 kind:bss(size=0x38) addr:0x0212aee8 local
-v1$6065 kind:bss(size=0x38) addr:0x0212af20 local
+_ZGVhandlers$3326 kind:bss(size=0x4) addr:0x0212aea4 local
+_ZGVhandlers$3339 kind:bss(size=0x4) addr:0x0212aea8 local
+_ZGVhandlers$3303 kind:bss(size=0x4) addr:0x0212aeac local
+handlers$3303 kind:bss(size=0x38) addr:0x0212aeb0 local
+handlers$3339 kind:bss(size=0x38) addr:0x0212aee8 local
+handlers$3326 kind:bss(size=0x38) addr:0x0212af20 local
 data_ov010_0212af58 kind:bss addr:0x0212af58
 data_ov010_0212af5c kind:bss addr:0x0212af5c
 data_ov010_0212af60 kind:bss addr:0x0212af60

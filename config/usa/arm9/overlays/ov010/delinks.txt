@@ -228,50 +228,59 @@ src/ov010/code_020e694c_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020e787c_ov010.cpp:
+    complete
     .text       start:0x020e787c end:0x020e7ac4
     .data       start:0x02126a94 end:0x02126abc
 
 // provisional: file name and boundaries
 src/ov010/code_020e7ac4_ov010.cpp:
+    complete
     .text       start:0x020e7ac4 end:0x020e7f00
     .rodata     start:0x02121dbc end:0x02121df4
     .data       start:0x02126abc end:0x02126ae4
 
 // provisional: file name and boundaries
 src/ov010/code_020e7f00_ov010.cpp:
+    complete
     .text       start:0x020e7f00 end:0x020e8354
     .rodata     start:0x02121df4 end:0x02121e44
     .data       start:0x02126ae4 end:0x02126b0c
 
 // provisional: file name and boundaries
 src/ov010/code_020e8354_ov010.cpp:
+    complete
     .text       start:0x020e8354 end:0x020e8b74
     .rodata     start:0x02121e44 end:0x02121e94
     .data       start:0x02126b0c end:0x02126b34
 
 // provisional: file name and boundaries
 src/ov010/code_020e8b74_ov010.cpp:
+    complete
     .text       start:0x020e8b74 end:0x020e9018
     .rodata     start:0x02121e94 end:0x02121ec0
     .data       start:0x02126b34 end:0x02126b5c
 
 // provisional: file name and boundaries
 src/ov010/code_020e9018_ov010.cpp:
+    complete
     .text       start:0x020e9018 end:0x020e9258
     .data       start:0x02126b5c end:0x02126b7c
 
 // provisional: file name and boundaries
 src/ov010/code_020e9258_ov010.cpp:
+    complete
     .text       start:0x020e9258 end:0x020e933c
     .data       start:0x02126b7c end:0x02126be0
 
 // provisional: file name and boundaries
 src/ov010/code_020e933c_ov010.cpp:
+    complete
     .text       start:0x020e933c end:0x020e9428
     .data       start:0x02126be0 end:0x02126d00
 
 // provisional: file name and boundaries
 src/ov010/code_020e9428_ov010.cpp:
+    complete
     .text       start:0x020e9428 end:0x020e9a54
     .data       start:0x02126d00 end:0x02126e24
 
@@ -282,6 +291,7 @@ src/ov010/code_020e9a54_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020e9f24_ov010.cpp:
+    complete
     .text       start:0x020e9f24 end:0x020eab14
     .data       start:0x02126f4c end:0x02126f54
 
@@ -292,31 +302,38 @@ src/ov010/code_020eab14.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020ebc94.cpp:
+    complete
     .text       start:0x020ebc94 end:0x020ecb34
 
 // provisional: file name and boundaries
 src/ov010/code_020ecb34.cpp:
+    complete
     .text       start:0x020ecb34 end:0x020ed9dc
 
 // provisional: file name and boundaries
 src/ov010/code_020ed9dc.cpp:
+    complete
     .text       start:0x020ed9dc end:0x020ee84c
 
 // provisional: file name and boundaries
 src/ov010/code_020ee84c.cpp:
+    complete
     .text       start:0x020ee84c end:0x020ef6d8
 
 // provisional: file name and boundaries
 src/ov010/code_020ef6d8.cpp:
+    complete
     .text       start:0x020ef6d8 end:0x020efa74
 
 // provisional: file name and boundaries
 src/ov010/code_020efa74_ov010.cpp:
+    complete
     .text       start:0x020efa74 end:0x020f1284
     .data       start:0x02126f54 end:0x0212701c
 
 // provisional: file name and boundaries
 src/ov010/code_020f1284.cpp:
+    complete
     .text       start:0x020f1284 end:0x020f25c4
 
 // provisional: file name and boundaries
@@ -389,12 +406,14 @@ src/ov010/code_020f9fdc.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020fa838.cpp:
+    complete
     .text       start:0x020fa838 end:0x020fb57c
     .data       start:0x021276d4 end:0x021276dc
     .bss        start:0x0212ae3c end:0x0212aea4
 
 // provisional: file name and boundaries
 src/ov010/code_020fb57c.cpp:
+    complete
     .text       start:0x020fb57c end:0x020fc988
     .data       start:0x021277bc end:0x02127890
     .bss        start:0x0212aea4 end:0x0212af58
@@ -409,5 +428,6 @@ src/ov010/code_020fc988.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_02120eb8.cpp:
+    complete
     .text       start:0x02120eb8 end:0x02121408
     .data       start:0x0212919c end:0x02129220

@@ -25,6 +25,7 @@ src/ov012/code_0213093c_ov012.cpp:
 
 // provisional: file name and boundaries
 src/ov012/code_02130f24_ov012.cpp:
+    complete
     .text       start:0x02130f24 end:0x02131944
     .rodata     start:0x02131f98 end:0x02131fa8
     .data       start:0x02132314 end:0x02132484
@@ -32,6 +33,7 @@ src/ov012/code_02130f24_ov012.cpp:
 
 // provisional: file name and boundaries
 src/ov012/code_02131944_ov012.cpp:
+    complete
     .text       start:0x02131944 end:0x02131ea0
     .data       start:0x02132484 end:0x021324f8
     .bss        start:0x02132548 end:0x0213254c
