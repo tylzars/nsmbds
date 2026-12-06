@@ -692,8 +692,9 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
     if (absDirectionDepth < 0) {
         absDirectionDepth = -absDirectionDepth;
     }
-    arrivedHorizontal = func_02043464(&mPos.x, mPath->mUnk_04[mPointIndex].x, stepHorizontal);
-    arrivedDepth = func_02043464(&mPos.z, mPath->mUnk_04[mPointIndex].z, MUL_FIXED12_ROUNDED(absDirectionDepth, 0x1a9));
+    arrivedHorizontal = ApproachTargetValue(&mPos.x, mPath->mUnk_04[mPointIndex].x, stepHorizontal);
+    arrivedDepth =
+        ApproachTargetValue(&mPos.z, mPath->mUnk_04[mPointIndex].z, MUL_FIXED12_ROUNDED(absDirectionDepth, 0x1a9));
     if (arrivedHorizontal != 0 && arrivedDepth != 0) {
         if (mPointIndex < mPath->mUnk_00 - 1) {
             mPointIndex = mPointIndex + 1;

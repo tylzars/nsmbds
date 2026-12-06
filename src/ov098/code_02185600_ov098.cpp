@@ -260,7 +260,7 @@ BOOL UnkStruct_021894a8::AdvanceStartCurveWhenFlagged() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
-        if ((mUnk_334 & data_0208af3c) != 0) {
+        if ((mUnk_334 & gFlags) != 0) {
             SetCurrentFunc(&gCurveDefaultFuncEntry);
             mCurve.func_ov010_020cd644(0, 0);
         }
@@ -312,7 +312,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mCurveStartPos.z = mUnk_5c.z - 0x20000;
     mCurve.InitAtPosition(&mCurveStartPos, mFirstCurveExtent, mSecondCurveExtent);
     u16 startedCount = 0;
-    if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+    if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         mCurve.func_ov010_020cd644(0, 0);
         startedCount++;
     }

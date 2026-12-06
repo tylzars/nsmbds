@@ -80,7 +80,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
         StartSoundBySideForLocalPlayer();
         s32 v2 = mVelocity.y;
         if ((v2 > -2048 && mPos.y < 0) || (v2 < 2048 && mPos.y > 0)) {
-            if (func_02043464(&mEdgeContactCount, 5, 1) == 0) {
+            if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
                 if (mPos.y > 0) {
                     mVelocity.y = -2048;
                 } else {
@@ -129,10 +129,10 @@ void UnkStruct_020c3294::AdvanceFallOut() {
         data_ov129_02121b08--;
         s16 markerIndex;
         if (mPos.y > 0) {
-            func_02043464(&gFallOutsRemainingBySide[1], 0, 1);
+            ApproachTargetValue(&gFallOutsRemainingBySide[1], 0, 1);
             markerIndex = 2 - gFallOutsRemainingBySide[1];
         } else {
-            func_02043464(&gFallOutsRemainingBySide[0], 0, 1);
+            ApproachTargetValue(&gFallOutsRemainingBySide[0], 0, 1);
             markerIndex = 2 - gFallOutsRemainingBySide[0];
         }
         func_ov130_021232a8(245);
@@ -284,7 +284,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
             v2 = 589824;
         }
         mPos.x = v2;
-        if (func_02043464(&mEdgeContactCount, 5, 1) == 0) {
+        if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
             s32 v3 = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
             if (v3 < -5120) {
                 v3 = -5120;
@@ -412,7 +412,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
             v2 = 589824;
         }
         mPos.x = v2;
-        if (func_02043464(&mEdgeContactCount, 5, 1) == 0) {
+        if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;

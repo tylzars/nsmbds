@@ -40,7 +40,7 @@ s32 UnkStruct_021864e4::TryInitOnCreate() {
         b = 3;
     }
     mUnk_40d = 1 << b - 1;
-    if ((data_0208af3c & mUnk_334) != 0) {
+    if ((gFlags & mUnk_334) != 0) {
         mUnk_404 = 3;
         SetState(2);
         data_ov000_020cac9c = data_ov000_020cac9c | mUnk_40d;
@@ -72,7 +72,7 @@ BOOL UnkStruct_021864e4::AdvanceNormalState() {
 void UnkStruct_021864e4::func_ov099_021860f0() {}
 
 void UnkStruct_021864e4::func_ov099_021860a4() {
-    if ((data_0208af3c & mUnk_334) == 0) {
+    if ((gFlags & mUnk_334) == 0) {
         return;
     }
     SetState(1);
@@ -99,7 +99,7 @@ void UnkStruct_021864e4::func_ov099_0218602c() {
 void UnkStruct_021864e4::func_ov099_02186028() {}
 
 void UnkStruct_021864e4::func_ov099_02185fdc() {
-    if ((data_0208af3c & mUnk_334) != 0) {
+    if ((gFlags & mUnk_334) != 0) {
         return;
     }
     SetState(3);

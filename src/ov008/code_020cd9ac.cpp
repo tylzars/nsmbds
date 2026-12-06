@@ -1684,7 +1684,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     func_ov000_020bd594();
-    func_ov000_020bd240();
+    UploadSubObjGraphicsAndPalette();
     data_ov000_020cc2c0 = 0;
     data_ov000_020cc2c4 = 0;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | func_02055978(data_02085894[1]);

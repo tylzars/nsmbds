@@ -766,7 +766,7 @@ void func_02006b64(void) {
 
     data_02085a5c = 1;
     data_02085a64 = 0;
-    func_0201df50();
+    ClearFlagsAndTimers();
     func_02006918();
     for (i = 0; i < 2; i++) {
         func_020204d0(i, a);

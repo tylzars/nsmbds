@@ -33,8 +33,8 @@ void func_020037e4(s32 param_0) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV010_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV052_ID);
     InitMainScreenLoadOverlaysAndFiles();
-    func_020125c4();
-    func_02011c64();
+    SetCurrentSoundArchiveToZero();
+    LoadGroupSixAndSetPlayableCountTwo();
     func_020090f8(5);
 }
 

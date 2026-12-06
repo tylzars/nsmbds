@@ -17,9 +17,9 @@ void UnkStruct_020c3294::ResetIfPastYLimits() {
 void UnkStruct_020c3294::AdvanceVelocityAndPosition() {
     s32 v1 = mPos.y;
     if ((v1 < 0 || (v1 < 196608 && mVelocity.y < 0)) && (v1 <= -196608 || mVelocity.y <= 0)) {
-        func_02043464(&mVelocity.y, mVelocityYLimit, mGravity);
+        ApproachTargetValue(&mVelocity.y, mVelocityYLimit, mGravity);
     } else {
-        func_02043464(&mVelocity.y, -mVelocityYLimit, mGravity);
+        ApproachTargetValue(&mVelocity.y, -mVelocityYLimit, mGravity);
     }
     if (mPos.y < 0) {
         mRotation.mUnk_08 = 0;

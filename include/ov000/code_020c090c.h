@@ -23,9 +23,9 @@ struct Unk020c090cC {
 struct Unk020c090cA {
     void func_ov000_020bdcec();
     void func_ov000_020bde28();
-    void func_ov000_020bdee8();
+    void CycleSubBg1ScreenAndPalette();
     u32 func_ov000_020be144(s32 b);
-    void func_ov000_020be234();
+    void LoadSubBg3Screen();
     void func_ov000_020be268();
     void func_ov000_020be2d4();
     void func_ov000_020be31c();
@@ -74,12 +74,12 @@ struct Unk020c090cA {
     void func_ov000_020c00f0(s32 b);
     void func_ov000_020c0140(s32 b);
     void func_ov000_020c0194(s32 b);
-    void func_ov000_020c01f4(s32 b);
+    void StartIfTouchedOrPressed(s32 b);
     void func_ov000_020c02d0(s32 b);
     void func_ov000_020c031c(s32 b);
     void func_ov000_020c03c8(s32 b);
     void func_ov000_020c07e4(s32 b);
-    void func_ov000_020c090c(s32 b);
+    void LoadSubScreenGraphics(s32 b);
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

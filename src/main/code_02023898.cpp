@@ -89,7 +89,7 @@ void UnkStruct_02023a8c::func_02023934() {
     if (a < 0) {
         a = -a;
     }
-    func_02043464(&mUnk_04, b, a);
+    ApproachTargetValue(&mUnk_04, b, a);
 }
 
 UnkStruct_02023920::~UnkStruct_02023920() {}

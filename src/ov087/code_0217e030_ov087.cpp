@@ -182,7 +182,7 @@ BOOL UnkStruct_0217f770::AdvanceNormalState() {
             return TRUE;
         }
     }
-    if (mUnk_334 != 0 && (data_0208af3c & mUnk_334) == 0) {
+    if (mUnk_334 != 0 && (gFlags & mUnk_334) == 0) {
         RequestEndIfOutOfBounds(0);
         return TRUE;
     }

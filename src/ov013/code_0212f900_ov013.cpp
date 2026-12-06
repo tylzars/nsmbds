@@ -1124,7 +1124,7 @@ void KoopaNew::func_ov013_021374b8(s32 argument) {
 
 BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
     BOOL isNewlyLatched;
-    if ((data_0208af3c & (1ULL << (mUnk_33d - 1))) != 0 && mIsFlagLatched == 0) {
+    if ((gFlags & (1ULL << (mUnk_33d - 1))) != 0 && mIsFlagLatched == 0) {
         mIsFlagLatched = 1;
         isNewlyLatched = 1;
     } else {
@@ -1376,7 +1376,7 @@ BOOL KoopaNew::AdvanceUntilFlag() {
         mIsHeadAngleEnabled = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        if ((data_0208af3c & (1ULL << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & (1ULL << (mUnk_33c - 1))) != 0) {
             mHandlerParam = 0;
             SetKoopaNewCurrentFunc(this, func_ov013_0213b9b8_inline(), 1);
         }

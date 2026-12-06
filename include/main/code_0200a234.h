@@ -98,7 +98,7 @@ public:
     void RotateXZ(s32 b);
     void RotateYZ(s32 b);
     BOOL TryNormalize();
-    UnkStruct_02039208 func_02045908();
+    UnkStruct_02039208 Normalize();
     UnkStruct_02039208 SetToCrossProduct(Vec3 *b, Vec3 *c);
     UnkStruct_02039208 ComputeCrossProduct(Vec3 *b);
     s32 ComputeDistanceTo(Vec3 *b);
@@ -164,7 +164,7 @@ void func_0200a42c(s32 *a, s32 b);
 BOOL func_0200a488(u32 *a, u32 b);
 BOOL func_0200a4c8(u32 *a, u32 b);
 void func_0200a508(u32 a, u32 b);
-void func_0200a594(void);
+void UpdateInputAndRepeatBits(void);
 u32 func_0200a6e4(s32 a);
 void func_0200a784(u32 a, u32 b);
 BOOL func_0200a814(void);

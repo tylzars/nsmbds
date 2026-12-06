@@ -162,7 +162,7 @@ s32 UnkStruct_0218fc44::TryInitOnCreate() {
     }
     mUnk_120.func_ov000_020a47a0(this, &data_ov118_0218fa70, 0);
     mUnk_120.func_ov000_020a46bc();
-    if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+    if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         mBitSet = 1;
         mPrevBitSet = 1;
         mEnabled = 1;
@@ -183,7 +183,7 @@ BOOL UnkStruct_0218fc44::AdvanceNormalState() {
 }
 
 BOOL UnkStruct_0218fc44::UpdateMaskBit() {
-    if ((mUnk_334 & data_0208af3c) != 0) {
+    if ((mUnk_334 & gFlags) != 0) {
         mBitSet = 1;
     } else {
         mBitSet = 0;

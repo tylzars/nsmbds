@@ -130,7 +130,7 @@ s32 Dossy::TryInitOnCreate() {
     for (i = 0; i < 4; i++) {
         mUnk_678[i]->mUnk_55 = 11;
     }
-    if (data_ov000_020ca2cc.mUnk_00 == 0 || (data_0208af3c & data_ov000_020ca2cc.mUnk_00) != 0) {
+    if (data_ov000_020ca2cc.mUnk_00 == 0 || (gFlags & data_ov000_020ca2cc.mUnk_00) != 0) {
         mUnk_9c.mUnk_06 = data_ov047_02148260[mUnk_2bd];
         mUnk_708 = 2;
         for (i = 0; i < 4; i++) {
@@ -211,7 +211,7 @@ BOOL Dossy::AdvanceNormalState() {
 }
 
 void Dossy::func_ov047_0214793c() {
-    if ((data_0208af3c & mUnk_334) != 0) {
+    if ((gFlags & mUnk_334) != 0) {
         mUnk_708 = 1;
     }
 }

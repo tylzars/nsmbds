@@ -285,7 +285,7 @@ void func_ov000_020c153c(void) {
 }
 
 void func_ov000_020c14e0(void) {
-    func_ov000_020bd240();
+    UploadSubObjGraphicsAndPalette();
     func_020c14e0_inline2(func_020c14e0_inline1() | 7);
     data_ov000_020cc2b4 = 12;
     data_ov000_020cc2c0 = 10;

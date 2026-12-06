@@ -564,7 +564,7 @@ void UnkStruct_020c2008::AdvanceFallOut() {
     if (mTimer == 0) {
         AddFallMarker(mUnk_64, 192);
         data_ov128_02104c9c = data_ov128_02104c9c - 1;
-        func_02043464(&data_ov128_020fe614, 0, 1);
+        ApproachTargetValue(&data_ov128_020fe614, 0, 1);
         func_ov130_021232a8(245);
         ResetToStart();
         return;
@@ -871,7 +871,7 @@ void UnkStruct_020c2008::StartApproachRowHeight() {
 }
 
 void UnkStruct_020c2008::AdvanceApproachRowHeight() {
-    func_02043464(&mPos.y, gHeightByRow[mRow], 16384);
+    ApproachTargetValue(&mPos.y, gHeightByRow[mRow], 16384);
     if (mPos.x > 0) {
         func_020433f8(&mRotation.mUnk_06, 16384, 4096);
     } else {
@@ -920,17 +920,17 @@ void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
         return;
     }
     if (mPos.x > 0) {
-        func_02043464(&mVelocity.x, 16384, 2048);
+        ApproachTargetValue(&mVelocity.x, 16384, 2048);
         func_0204354c(&mRotation.mUnk_06, 16384, 4096);
     } else {
-        func_02043464(&mVelocity.x, -16384, 2048);
+        ApproachTargetValue(&mVelocity.x, -16384, 2048);
         func_0204354c(&mRotation.mUnk_06, -16384, 4096);
     }
     if (mPos.x <= 589824 && mPos.x >= -589824) {
         return;
     }
     func_ov130_02123270(332, 1048576);
-    func_02043464(&gOffscreenCount, 9999, 1);
+    ApproachTargetValue(&gOffscreenCount, 9999, 1);
     data_ov128_02104c9c = data_ov128_02104c9c - 1;
     data_ov128_02104c90 = data_ov128_02104c90 - 1;
     if (mPos.y > 0) {
@@ -968,7 +968,7 @@ void UnkStruct_020c2008::ResetIfBelowBottom() {
 }
 
 void UnkStruct_020c2008::AdvanceVelocityAndPosition() {
-    func_02043464(&mVelocity.y, gVelocityYLimit, mGravity);
+    ApproachTargetValue(&mVelocity.y, gVelocityYLimit, mGravity);
     mPos.func_ov000_020a0aac_inline(mVelocity);
 }
 

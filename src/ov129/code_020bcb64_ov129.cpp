@@ -43,9 +43,9 @@ void Card::AdvanceOpenProgressAndMove() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
             if (mFaceUpByPlayer[i] != 0) {
-                func_02043464(&mOpenProgressByPlayer[i], 0x4000, mOpenSpeedPerCall);
+                ApproachTargetValue(&mOpenProgressByPlayer[i], 0x4000, mOpenSpeedPerCall);
             } else {
-                func_02043464(&mOpenProgressByPlayer[i], 0, mOpenSpeedPerCall);
+                ApproachTargetValue(&mOpenProgressByPlayer[i], 0, mOpenSpeedPerCall);
             }
         }
     }

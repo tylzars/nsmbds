@@ -763,7 +763,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
                 StartSoundId(0xbc, &mUnk_5c);
                 mCounter = 0;
             }
-            if ((mUnk_334 & data_0208af3c) != 0) {
+            if ((mUnk_334 & gFlags) != 0) {
                 mUnk_120.func_ov000_020a46bc();
                 SetCurrentFunc(func_ov015_02134658_inline(), 0);
             }
@@ -776,7 +776,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
                 StartSoundId(0xbc, &mUnk_5c);
                 mCounter = 0;
             }
-            if ((mUnk_334 & data_0208af3c) != 0) {
+            if ((mUnk_334 & gFlags) != 0) {
                 AddDamageAndStartBlink(0);
                 mBlinkTimer = 0x5a;
                 mUnk_120.func_ov000_020a46bc();

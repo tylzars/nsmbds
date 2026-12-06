@@ -246,10 +246,10 @@ BOOL UnkStruct_02181f44::func_ov088_0217dcd8(s32 a) {
         return v1;
     }
     if (mUnk_568 != 0) {
-        if ((data_0208af3c & mUnk_334) == 0) {
+        if ((gFlags & mUnk_334) == 0) {
             return TRUE;
         }
-    } else if ((data_0208af3c & mUnk_334) != 0) {
+    } else if ((gFlags & mUnk_334) != 0) {
         return TRUE;
     }
     return FALSE;

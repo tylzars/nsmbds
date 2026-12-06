@@ -85,24 +85,24 @@ s32 UnkStruct_020bc97c::GetTally() {
 }
 
 void UnkStruct_020bc97c::AddToAmount(s32 step) {
-    func_02043464(&mAmount, 9999, step);
+    ApproachTargetValue(&mAmount, 9999, step);
 }
 
 void UnkStruct_020bc97c::RemoveFromAmount(s32 step) {
-    func_02043464(&mAmount, -9999, step);
+    ApproachTargetValue(&mAmount, -9999, step);
 }
 
 void UnkStruct_020bc97c::AddToTally(s32 step) {
-    func_02043464(&mTally, 9999, step);
-    func_02043464(&gTallyTotal, 9999, step);
+    ApproachTargetValue(&mTally, 9999, step);
+    ApproachTargetValue(&gTallyTotal, 9999, step);
     if (mTally > gHighestTally) {
         gHighestTally = mTally;
     }
 }
 
 void UnkStruct_020bc97c::RemoveFromTally(s32 step) {
-    func_02043464(&mTally, 0, step);
-    func_02043464(&gTallyTotal, 0, step);
+    ApproachTargetValue(&mTally, 0, step);
+    ApproachTargetValue(&gTallyTotal, 0, step);
 }
 
 void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
@@ -302,5 +302,5 @@ void UnkStruct_020391e8::StartTokenToAmount(s16 playerIndex, s32 count, s32 laye
 
 void UnkStruct_020bba38::AdvanceLiveListAndTimer() {
     func_ov129_020bf920();
-    func_02043464(&mTimer, 0, 1);
+    ApproachTargetValue(&mTimer, 0, 1);
 }

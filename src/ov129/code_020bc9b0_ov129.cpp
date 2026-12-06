@@ -24,7 +24,7 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
     if (mTimer <= 0) {
         return;
     }
-    if (func_02043464(&mTimer, 0, 1) != 0) {
+    if (ApproachTargetValue(&mTimer, 0, 1) != 0) {
         RemoveButtonsOfKind(25);
         mTimer = -1;
         return;
@@ -32,7 +32,7 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
     if (mNextPlayerTimer <= 0) {
         return;
     }
-    if (func_02043464(&mNextPlayerTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&mNextPlayerTimer, 0, 1) == 0) {
         return;
     }
     mCurrentPlayer++;

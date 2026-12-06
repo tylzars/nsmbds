@@ -453,7 +453,7 @@ void UnkStruct_021702c8::func_ov054_02164e68() {
         mUnk_468 = mUnk_460;
         do {
             if ((mUnk_470 & mUnk_468) == 0) {
-                if ((mUnk_468 & data_0208af3c) != 0) {
+                if ((mUnk_468 & gFlags) != 0) {
                     mUnk_470 |= mUnk_468;
                     mUnk_334 <<= 1;
                     mUnk_430 = 0;
@@ -461,7 +461,7 @@ void UnkStruct_021702c8::func_ov054_02164e68() {
                     break;
                 }
             } else {
-                if ((mUnk_468 & data_0208af3c) == 0) {
+                if ((mUnk_468 & gFlags) == 0) {
                     mUnk_470 ^= mUnk_468;
                     mUnk_334 >>= 1;
                     mUnk_430 = 0;

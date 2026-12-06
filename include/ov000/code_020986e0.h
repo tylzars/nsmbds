@@ -423,7 +423,7 @@ union Unk0209bf10D {
 
 extern "C" {}
 
-void func_ov000_0209c350(void);
+void InitFogAndClearTables(void);
 void func_ov000_0209c2f8(s32 a);
 void func_ov000_0209c288(void);
 Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, UnkStruct_02039208 *c);

@@ -225,7 +225,7 @@ BOOL WAwa::func_ov110_02189f90() {
         } else {
             func_ov110_0218a148(0);
         }
-        if (((Unk0209bf10B *) this)->mUnk_33c != 0 && (mUnk_334 & data_0208af3c) != 0) {
+        if (((Unk0209bf10B *) this)->mUnk_33c != 0 && (mUnk_334 & gFlags) != 0) {
             SetCurrentFunc(&data_ov110_0218a958);
         }
     }
@@ -258,7 +258,7 @@ BOOL WAwa::func_ov110_02189e78() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1 && ((Unk0209bf10B *) this)->mUnk_33c != 0 && (mUnk_334 & data_0208af3c) == 0) {
+    } else if (v1 != -1 && ((Unk0209bf10B *) this)->mUnk_33c != 0 && (mUnk_334 & gFlags) == 0) {
         SetCurrentFunc(&data_ov110_0218a948);
     }
     return TRUE;
@@ -323,7 +323,7 @@ s32 WAwa::TryInitOnCreate() {
     mUnk_8c.z = 0;
     mUnk_4ce[0] = -1;
     mUnk_4ce[1] = -1;
-    if (data_ov000_020ca2a4.mUnk_00 != 0 && (data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+    if (data_ov000_020ca2a4.mUnk_00 != 0 && (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         SetCurrentFunc(&data_ov110_0218a950);
         return 1;
     }

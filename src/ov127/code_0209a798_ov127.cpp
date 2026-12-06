@@ -562,7 +562,7 @@ void TouchButton::StartGrowThenPulseWithBurst() {
 }
 
 void TouchButton::AdvanceGrowThenPulse() {
-    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
+    if (ApproachTargetValue(&mProgress, mProgressEnd, 0x1000)) {
         mProgress = 0x1e000;
     }
 }
@@ -752,7 +752,7 @@ void TouchButton::StartPressed() {
 }
 
 BOOL TouchButton::AdvancePressedProgress() {
-    return func_02043464(&mProgress, mProgressEnd, 0x1000);
+    return ApproachTargetValue(&mProgress, mProgressEnd, 0x1000);
 }
 
 void TouchButton::DrawUnpressedEntry() {
@@ -773,7 +773,7 @@ void TouchButton::StartShrinkInThenRock() {
 }
 
 void TouchButton::AdvanceShrinkInThenRock() {
-    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
+    if (ApproachTargetValue(&mProgress, mProgressEnd, 0x1000)) {
         mProgress = 0x18000;
     }
 }
@@ -861,7 +861,7 @@ void TouchButton::StartGrowAndSlide() {
 }
 
 void TouchButton::AdvanceGrowAndSlideThenBurst() {
-    func_02043464(&mProgress, mProgressEnd, 0x1000);
+    ApproachTargetValue(&mProgress, mProgressEnd, 0x1000);
     if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 16)) {
         StartPulseWithBurst();
     }
@@ -945,7 +945,7 @@ static inline Unk020b7260Fn DrawEntriesGrowAndSpread_inline() {
 }
 
 void TouchButton::func_ov127_0209b6a8() {
-    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
+    if (ApproachTargetValue(&mProgress, mProgressEnd, 0x1000)) {
         mProgress = 0;
     }
 }
@@ -997,7 +997,7 @@ void TouchButton::EnterRockingState() {
 }
 
 void TouchButton::AdvanceProgressCycle() {
-    if (func_02043464(&mProgress, mProgressEnd, 0x1000)) {
+    if (ApproachTargetValue(&mProgress, mProgressEnd, 0x1000)) {
         mProgress = 0;
     }
 }
@@ -1148,7 +1148,7 @@ void TouchButton::StartSlideDownAndBob() {
 
 void TouchButton::AdvanceSlideDownThenBob() {
     if (func_0204354c(&mPos.mUnk_02, mFinalPosY, 8)) {
-        func_02043464(&mProgress, mProgressEnd, 0x800);
+        ApproachTargetValue(&mProgress, mProgressEnd, 0x800);
     }
 }
 

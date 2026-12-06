@@ -539,7 +539,7 @@ BOOL UnkStruct_02169a28::func_ov054_0216ac50() {
         mUnk_120.func_ov000_020a4658();
         mUnk_4e8.func_ov000_020ab350();
     } else if (v1 != -1) {
-        if ((mUnk_334 & data_0208af3c) == 0) {
+        if ((mUnk_334 & gFlags) == 0) {
             RequestEndAndAdjustEntry(1);
         }
     }
@@ -558,14 +558,14 @@ BOOL UnkStruct_02169a28::func_ov054_0216aad8() {
         u8 v2 = mUnk_33c;
         if (v2 != 0) {
             if (mUnk_590 == 0) {
-                if ((mUnk_334 & data_0208af3c) == 0) {
+                if ((mUnk_334 & gFlags) == 0) {
                     if (v2 != 0) {
                         func_ov000_020995a4(mUnk_5b0, 0, 0, 0, 0);
                     }
                     SetCurrentFunc(&data_ov054_02172674);
                 }
             } else {
-                if ((mUnk_334 & data_0208af3c) != 0) {
+                if ((mUnk_334 & gFlags) != 0) {
                     if (v2 != 0) {
                         func_ov000_020995a4(mUnk_5b0, 0, 1, 0, 0);
                     }
@@ -811,7 +811,7 @@ void UnkStruct_02169a28::func_ov054_0216a390() {
 
 BOOL UnkStruct_02169a28::func_ov054_0216a284() {
     if (mUnk_590 == 0) {
-        if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             if (mUnk_58c == 0) {
                 return 0;
             }
@@ -822,7 +822,7 @@ BOOL UnkStruct_02169a28::func_ov054_0216a284() {
         }
     } else {
         s32 v1 = 0;
-        if (data_0208af3c == 0) {
+        if (gFlags == 0) {
             v1 = 1;
         }
         if ((data_ov000_020ca2cc.mUnk_00 & v1) != 0) {
@@ -931,7 +931,7 @@ s32 UnkStruct_02169a28::TryInitOnCreate() {
             if (GetPointValue(mUnk_56c.mUnk_04, mUnk_56c.mUnk_08) != 0) {
                 v4++;
             } else if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-                if ((data_0208af3c & ((u64) 1 << (data_ov000_020ca2a4.mUnk_00b[0] - 1))) != 0) {
+                if ((gFlags & ((u64) 1 << (data_ov000_020ca2a4.mUnk_00b[0] - 1))) != 0) {
                     v4++;
                 }
             }
@@ -1003,7 +1003,7 @@ BOOL UnkStruct_02169a28::AdvanceNormalState() {
         u8 v1 = 1;
         if (mUnk_33d != 0) {
             mUnk_4e8.func_ov000_020ab350();
-            if ((data_0208af3c & ((u64) 1 << (mUnk_33d - 1))) == 0) {
+            if ((gFlags & ((u64) 1 << (mUnk_33d - 1))) == 0) {
                 v1 = 0;
                 mUnk_11d = 0;
             } else {

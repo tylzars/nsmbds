@@ -597,7 +597,7 @@ BOOL UnkStruct_02133a9c::func_ov016_021320d8() {
         mUnk_cc.y = z;
         mUnk_cc.z = z;
     } else if (s != -1) {
-        if ((data_0208af3c & ((u64) 1 << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) != 0) {
             SetCurrentFunc(&data_ov016_02133be8);
             StartShakeOnMatchingSlots(7, mUnk_2be);
             mUnk_94c = 1;

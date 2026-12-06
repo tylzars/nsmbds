@@ -175,7 +175,7 @@ s32 func_02024190(void) {
     x = data_020887fc == 9;
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
         func_02010094();
-        func_0200a594();
+        UpdateInputAndRepeatBits();
         if (data_02087650[data_02087634].mPressedBits & 1) {
             reg_GX_DISPCNT &= ~0x1f00;
             reg_GXS_DB_DISPCNT &= ~0x1f00;

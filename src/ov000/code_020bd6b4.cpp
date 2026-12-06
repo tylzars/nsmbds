@@ -94,7 +94,7 @@ UnkStruct_020c0e18::UnkStruct_020c0e18() {}
 
 UnkStruct_020c0e18::~UnkStruct_020c0e18() {}
 
-void Unk020c090cA::func_ov000_020c090c(s32 b) {
+void Unk020c090cA::LoadSubScreenGraphics(s32 b) {
     void *p;
     void *q;
     s32 i;
@@ -124,7 +124,7 @@ void Unk020c090cA::func_ov000_020c090c(s32 b) {
             }
             LoadCompressedFileInto(0x754, G2S_GetBG2ScrPtr());
             data_ov000_020cc0b4 = data_02088bdc.mUnk_38;
-            func_ov000_020be234();
+            LoadSubBg3Screen();
             p = LoadCompressedFileToHeap(0x753);
             GXS_LoadBGPltt(p, 0, 0x120);
             FreeBlockIfNotNull(p);
@@ -251,7 +251,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
         func_ov000_020be378();
     }
     func_ov000_020be084(this);
-    func_ov000_020bdee8();
+    CycleSubBg1ScreenAndPalette();
     if (func_020c01f4_inline1(b) == 0) {
         return;
     }
@@ -331,7 +331,7 @@ void Unk020c090cA::func_ov000_020c02d0(s32 b) {
     }
 }
 
-void Unk020c090cA::func_ov000_020c01f4(s32 b) {
+void Unk020c090cA::StartIfTouchedOrPressed(s32 b) {
     s32 v1 = 0;
 
     if (b != gCurrentSlot) {
@@ -1065,7 +1065,7 @@ void Unk020c090cA::func_ov000_020be2d4() {
     if (mUnk_6d != 0) {
         return;
     }
-    func_ov000_020be234();
+    LoadSubBg3Screen();
     mUnk_6c = 3;
     mUnk_6d = 1;
     StartSoundId(0x18f, 0);
@@ -1086,7 +1086,7 @@ void Unk020c090cA::func_ov000_020be268() {
     ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = mUnk_6e | mUnk_6e << 4;
 }
 
-void Unk020c090cA::func_ov000_020be234() {
+void Unk020c090cA::LoadSubBg3Screen() {
     LoadCompressedFileInto(data_ov000_020c2d94[data_ov000_020cc0b4], G2S_GetBG3ScrPtr());
 }
 
@@ -1112,7 +1112,7 @@ void func_ov000_020be084(void *a) {
     }
 }
 
-void Unk020c090cA::func_ov000_020bdee8() {
+void Unk020c090cA::CycleSubBg1ScreenAndPalette() {
     u16 *v1;
     const u16 *v2;
     s32 j;
@@ -1264,14 +1264,14 @@ void UnkStruct_020bdc78::InitSubScreen() {
     reg_G2S_DB_BG3OFS = 0;
     for (i = 0; i < func_020bd6b4_inline2(); i++) {
         data_ov000_020cc004[i] = 0;
-        func_ov000_020bdaec(i);
+        LoadSubScreenGraphics(i);
     }
     data_ov000_020cc2c0 = 0;
     data_ov000_020cc2c4 = 0;
 }
 
-void UnkStruct_020bdc78::func_ov000_020bdaec(s32 b) {
-    ((Unk020c090cA *) ((u8 *) this + 4))->func_ov000_020c090c(b);
+void UnkStruct_020bdc78::LoadSubScreenGraphics(s32 b) {
+    ((Unk020c090cA *) ((u8 *) this + 4))->LoadSubScreenGraphics(b);
 }
 
 void UnkStruct_020bdc78::func_ov000_020bd8b0() {

@@ -21,10 +21,10 @@ s32 PM_SetLCDPower(u32 a);
 }
 
 class UnkStruct_02039208;
-void func_020123d8(void);
+void UpdateSoundRequest(void);
 void func_0200e040(void);
 void func_0200e508(void);
-void func_02021654(void);
+void UpdateTouchRecords(void);
 void func_02006fac(void);
 u32 func_020132a0(void);
 void func_02010094(void);

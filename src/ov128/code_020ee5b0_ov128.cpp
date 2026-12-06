@@ -932,7 +932,7 @@ void UnkStruct_020ee5b0::ResetGame() {
     mUnk_5c50.x = v1.x;
     mUnk_5c50.y = v1.y;
     mUnk_5c50.z = v1.z;
-    { UnkStruct_02039208 v2 = mUnk_5c50.func_02045908(); }
+    { UnkStruct_02039208 v2 = mUnk_5c50.Normalize(); }
     mOrientation = gInitialQuaternion;
     WriteQuaternionBetweenVectors(&mOrientation, &v1, &mUnk_5c50);
     mOrientation.Normalize();

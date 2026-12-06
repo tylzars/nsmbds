@@ -180,7 +180,7 @@ void UnkStruct_020e41d4::ResetScrollAndTimers() {
 }
 
 void UnkStruct_020e41d4::AdvanceBottomRaiseThenStartLaunch() {
-    if (func_02043464(&mTileCycleCounter, 16384, 1024)) {
+    if (ApproachTargetValue(&mTileCycleCounter, 16384, 1024)) {
         mTileCycleCounter = 0;
     }
     s32 raisePerCall = 10240;
@@ -192,7 +192,7 @@ void UnkStruct_020e41d4::AdvanceBottomRaiseThenStartLaunch() {
     } else if (raiseRemaining < 65536) {
         raisePerCall = 7680;
     }
-    BOOL hasArrived = func_02043464(&mBottomRaise, mBottomRaiseTarget, raisePerCall);
+    BOOL hasArrived = ApproachTargetValue(&mBottomRaise, mBottomRaiseTarget, raisePerCall);
     mScrollY -= raisePerCall >> 1;
     AddGravityToCharactersAndScroll();
     if (func_0204354c(&mTimer, 0, 1) && hasArrived) {
@@ -208,20 +208,20 @@ void UnkStruct_020e41d4::EnterUntilAtMostOneHasLives() {
 }
 
 void UnkStruct_020e41d4::AdvanceUntilAtMostOneHasLives() {
-    if (func_02043464(&mTileCycleCounter, 16384, 1024)) {
+    if (ApproachTargetValue(&mTileCycleCounter, 16384, 1024)) {
         mTileCycleCounter = 0;
     }
-    func_02043464(&mBottomRaise, mBottomRaiseTarget, 128);
+    ApproachTargetValue(&mBottomRaise, mBottomRaiseTarget, 128);
     AddGravityToCharactersAndScroll();
     AdvanceCharactersAndContacts();
     if (func_0204354c(&mBottomRaiseTimer, 0, 1)) {
         func_ov130_021232a8(321);
-        func_02043464(&mBottomRaiseTarget, 507904, 32768);
+        ApproachTargetValue(&mBottomRaiseTarget, 507904, 32768);
         mBottomRaiseTimer = 480;
     }
     if (func_0204354c(&mLaunchScaleFrames, 270, 1)) {
         mLaunchScaleFrames = 0;
-        func_02043464(&mLaunchGravityScale, 14336, 320);
+        ApproachTargetValue(&mLaunchGravityScale, 14336, 320);
         RefreshLaunchAndGravity(mLaunchGravityScale);
     }
     s32 livingCount = 0;
@@ -324,7 +324,7 @@ void UnkStruct_020e41d4::AdvanceLifeLostTimersAndIcons() {
     if (isLastLifeTimerDone == 0) {
         return;
     }
-    if (!func_02043464(&mIconOffsetY, (GetScreenGap() << 12) + 786432, mIconOffsetYPerCall)) {
+    if (!ApproachTargetValue(&mIconOffsetY, (GetScreenGap() << 12) + 786432, mIconOffsetYPerCall)) {
         mIconOffsetYPerCall += 512;
     }
 }
@@ -409,7 +409,7 @@ void RiseSwayMarker::UpdateLiveItem() {
     mSwayAngle += 512;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mUnk_08 -= 48;
-    func_02043464(&mSwayAmplitudeFactor, 2048, 16);
+    ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;

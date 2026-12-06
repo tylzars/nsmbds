@@ -55,7 +55,7 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
     UnkStruct_02039208 secondVec(secondPoint[0] << 12, secondPoint[1] << 12, 0);
     mCenter = (ComputeVectorSum(&firstVec, &secondVec)).ComputeMultiplied(2048);
     mDirection = ComputeVectorDifference(&secondVec, &firstVec);
-    mDirection.func_02045908();
+    mDirection.Normalize();
     mCrossDirection = mDirection.ComputeCrossProduct((Vec3 *) &UnkStruct_02039208(0, 0, 4096).x);
     if (mCrossDirection.y < 0) {
         mCrossDirection.x = -mCrossDirection.x;
@@ -305,7 +305,7 @@ void UnkStruct_020c2740::AdvanceApplyTargetsAndMoveGrid() {
             *d = *e;
             d->x += (s32) (((s64) *f * b + 0x800) >> 12);
             d->y += (s32) (((s64) *f * c + 0x800) >> 12);
-            func_02043464(f, 0, 256);
+            ApproachTargetValue(f, 0, 256);
             e++;
             d++;
             f++;
@@ -343,7 +343,7 @@ void UnkStruct_020c2740::AdvanceAlphaFadeAndMoveGrid() {
             *d = *e;
             d->x += (s32) (((s64) *f * b + 0x800) >> 12);
             d->y += (s32) (((s64) *f * c + 0x800) >> 12);
-            func_02043464(f, 0, 256);
+            ApproachTargetValue(f, 0, 256);
             e++;
             d++;
             f++;

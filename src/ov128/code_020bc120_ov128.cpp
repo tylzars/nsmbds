@@ -41,14 +41,14 @@ void UnkStruct_020bfee8::AdvanceAfterTimerToTargetAddAmount() {
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         return;
     }
-    func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
     UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
             func_ov130_021232a8(0x10d);
             AddToTargetAmountIfLive(1);
-            func_02043464(&gAmountRemaining, 0, 1);
+            ApproachTargetValue(&gAmountRemaining, 0, 1);
             ResetSlot();
         }
     }
@@ -128,7 +128,7 @@ void UnkStruct_020be0d4::AdvanceTimerAndHandlerFunc() {
     if (mState == -1) {
         return;
     }
-    func_02043464(&mTimer, 0, 1);
+    ApproachTargetValue(&mTimer, 0, 1);
     if (mHandlerFunc == 0) {
         return;
     }

@@ -124,9 +124,9 @@ void KeyHistoryMainLoop(void) {
         data_0208b534 = 2;
         func_02023e00();
         data_0208b534 = 22;
-        func_02021654();
+        UpdateTouchRecords();
         data_0208b534 = 23;
-        func_0200a594();
+        UpdateInputAndRepeatBits();
         a = data_02087650[data_02087634].mDownBits;
         data_0208b530 = a;
         b = data_0208b52c;

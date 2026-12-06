@@ -1319,8 +1319,8 @@ void MultiDie::AdvanceState() {
             func_0204354c(&mTimer, 0, 1);
             return;
         }
-        BOOL isRowReached = func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (func_02043464(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 && isRowReached != 0) {
+        BOOL isRowReached = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
+        if (ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 && isRowReached != 0) {
             if (mOwner->mPlayerIndex == data_020887f0) {
                 func_ov130_021232a8(264);
             }
@@ -1329,37 +1329,38 @@ void MultiDie::AdvanceState() {
         }
     }
     if (mIsRevealed != 0) {
-        func_02043464(&mImageIndexFixed, 16384, 512);
+        ApproachTargetValue(&mImageIndexFixed, 16384, 512);
     } else {
-        func_02043464(&mImageIndexFixed, 0, 512);
+        ApproachTargetValue(&mImageIndexFixed, 0, 512);
     }
     if (mState == 3) {
-        func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08 - 65536, 8192);
+        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08 - 65536, 8192);
     } else if (mState == 5) {
-        BOOL isRowReachedAgain = func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (func_02043464(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 && isRowReachedAgain != 0) {
+        BOOL isRowReachedAgain = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
+        if (ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 &&
+            isRowReachedAgain != 0) {
             func_ov130_021232a8(264);
             mState = 2;
             mIsRevealed = 1;
         }
     } else if (mState == 2) {
-        func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, 16384);
+        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, 16384);
     } else if (mState == 4 && mImageIndexFixed == 0) {
-        if (func_02043464(&mPos.mUnk_08, GetOffscreenPosY(), 32768) != 0) {
+        if (ApproachTargetValue(&mPos.mUnk_08, GetOffscreenPosY(), 32768) != 0) {
             mPos.mUnk_04 = 524288;
             mState = 6;
             gMultiReplacedValueCounts[mValue]++;
             mValue = ComputeMultiValueAndLowerWeight();
         }
     } else if (mState == 7) {
-        if (func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, 24576) != 0) {
+        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, 24576) != 0) {
             mState = 8;
         }
     } else if (mState == 9) {
-        func_02043464(&mPos.mUnk_08, 524288, 24576);
+        ApproachTargetValue(&mPos.mUnk_08, 524288, 24576);
     } else if (mState == 10) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
-            func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
         }
     }
     PlayerDice *owner = mOwner;

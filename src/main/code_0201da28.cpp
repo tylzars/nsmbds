@@ -6,38 +6,38 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "main/code_02025a44.h"
 
-void func_0201df50(void) {
+void ClearFlagsAndTimers(void) {
     s32 i;
-    data_0208af3c = 0;
+    gFlags = 0;
     for (i = 0; i < 64; i++) {
-        data_0208af84[i] = 0;
-        data_0208af44[i] = 0;
+        gFlagTimers[i] = 0;
+        gFlagTimerBits[i] = 0;
     }
 }
 
 void func_0201de54(s32 a) {
     func_0201dd5c();
-    u64 m = data_0208af3c;
+    u64 m = gFlags;
     s32 i;
     for (i = 8; i <= 15; i++) {
         m &= ~(1ULL << i);
-        data_0208af84[i] = 0;
-        data_0208af44[i] = 0;
+        gFlagTimers[i] = 0;
+        gFlagTimerBits[i] = 0;
     }
 
-    data_0208af3c = m;
+    gFlags = m;
     for (i = 40; i <= 63; i++) {
         m &= ~(1ULL << i);
-        data_0208af84[i] = 0;
-        data_0208af44[i] = 0;
+        gFlagTimers[i] = 0;
+        gFlagTimerBits[i] = 0;
     }
 
-    data_0208af3c = m;
+    gFlags = m;
     s32 v = data_0208b168[0]->mUnk_18;
     if (a != 0) {
-        *((u16 *) (&data_0208af3c)) = v;
+        *((u16 *) (&gFlags)) = v;
     } else {
-        *((u8 *) (&data_0208af3c) + 1) = v >> 8;
+        *((u8 *) (&gFlags) + 1) = v >> 8;
     }
 }
 
@@ -45,15 +45,15 @@ void func_0201dd5c(void) {
     s32 i;
     s32 f = 0;
     for (i = 0; i < 64; i++) {
-        if (data_0208af84[i] != 0) {
-            data_0208af84[i] = 0;
-            if (data_0208af44[i] & 1) {
-                data_0208af3c |= 1ULL << i;
+        if (gFlagTimers[i] != 0) {
+            gFlagTimers[i] = 0;
+            if (gFlagTimerBits[i] & 1) {
+                gFlags |= 1ULL << i;
             } else {
-                data_0208af3c &= ~(1ULL << i);
+                gFlags &= ~(1ULL << i);
             }
             f = 1;
-            data_0208af44[i] = 0;
+            gFlagTimerBits[i] = 0;
         }
     }
     if (f != 0) {
@@ -71,18 +71,18 @@ void func_0201dc04(void) {
     u32 w = 16;
     UnkStruct_02039208 *z = 0;
     for (i = 0; i < 64; i++) {
-        if (data_0208af84[i] != 0) {
-            data_0208af84[i]--;
-            if (data_0208af84[i] == 0) {
-                if (data_0208af44[i] & 1) {
+        if (gFlagTimers[i] != 0) {
+            gFlagTimers[i]--;
+            if (gFlagTimers[i] == 0) {
+                if (gFlagTimerBits[i] & 1) {
                     func_02011d94(18);
-                    data_0208af3c |= 1ULL << i;
+                    gFlags |= 1ULL << i;
                 } else {
                     func_02011d94(18);
-                    data_0208af3c &= ~(1ULL << i);
+                    gFlags &= ~(1ULL << i);
                 }
-            } else if (data_0208af44[i] & 2) {
-                s32 v = data_0208af84[i];
+            } else if (gFlagTimerBits[i] & 2) {
+                s32 v = gFlagTimers[i];
                 if (v == 64 || v == 128 || v == 192) {
                     StartSoundId(x, y);
                 } else if ((v & 63) == 0) {
@@ -156,6 +156,6 @@ s32 UnkStruct_0201da28::func_0201da28(s32 a, s32 b, s32 c, s32 d) {
     return mUnk_00;
 }
 
-u64 data_0208af3c;
-u8 data_0208af44[64];
-s32 data_0208af84[64];
+u64 gFlags;
+u8 gFlagTimerBits[64];
+s32 gFlagTimers[64];

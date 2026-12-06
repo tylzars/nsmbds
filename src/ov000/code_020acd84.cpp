@@ -1250,7 +1250,7 @@ void UnkStruct_020b2408::func_ov000_020b7fe4() {
     MIi_CpuCopy16(data_ov000_020cad10 + ((u16) ((u16) ((s32) ((s32) (b << 1))) + 8) + 32 << 6), p + 0x100, 0x80);
 }
 
-void UnkStruct_020b2408::func_ov000_020b7f28() {
+void UnkStruct_020b2408::CycleBg2TenTileImages() {
     u16 i;
     u16 j;
     u16 v;
@@ -1389,7 +1389,7 @@ void UnkStruct_020b2408::func_ov000_020b793c() {
             }
             break;
         case 0:
-            if ((data_0208af3c & 0x4000000000000000ULL) != 0) {
+            if ((gFlags & 0x4000000000000000ULL) != 0) {
                 data_ov000_020cac78 = 1;
             }
             break;
@@ -1440,7 +1440,7 @@ void UnkStruct_020b2408::func_ov000_020b7764() {
     MIi_CpuCopy16(data_ov000_020cad38 + ((u16) (v + 32) << 6), p + 0x5380, 0x100);
 }
 
-void UnkStruct_020b2408::func_ov000_020b76c4() {
+void UnkStruct_020b2408::CycleBg2SixTileImages() {
     u8 *p;
     u16 v;
 
@@ -1581,7 +1581,7 @@ void UnkStruct_020b2408::func_ov000_020b7194() {
 void UnkStruct_020b2408::func_ov000_020b6ecc() {
     u8 *p;
     u16 i;
-    u32 t = (u32) (data_0208af3c >> 13);
+    u32 t = (u32) (gFlags >> 13);
     u8 r7 = mUnk_52a;
     u8 f = t & 7;
     u8 r6 = mUnk_52b;
@@ -1645,7 +1645,7 @@ void UnkStruct_020b2408::func_ov000_020b6ecc() {
     MIi_CpuCopy16(data_ov000_020cad38 + ((u16) (w + 48) << 6), p + 0x4300, 0x100);
 }
 
-void UnkStruct_020b2408::func_ov000_020b6e34() {
+void UnkStruct_020b2408::CycleBg1FourTileImages() {
     u8 *p;
     u16 v;
 
@@ -1773,7 +1773,7 @@ void UnkStruct_020b2408::func_ov000_020b69d4() {
     }
 }
 
-void UnkStruct_020b2408::func_ov000_020b6924() {
+void UnkStruct_020b2408::CycleBg3FourTileImages() {
     u8 *p;
     u16 v;
 
@@ -1804,7 +1804,7 @@ void UnkStruct_020b2408::func_ov000_020b67a8() {
     func_ov000_020b8184();
     func_ov000_020b807c();
     func_ov000_020b7fe4();
-    func_ov000_020b7f28();
+    CycleBg2TenTileImages();
     x = mUnk_47c[r6].mUnk_00;
     if (x != 0xffff) {
         if (data_ov000_020cb8a0[x] != 0) {
@@ -1829,7 +1829,7 @@ void UnkStruct_020b2408::func_ov000_020b67a8() {
     }
 }
 
-void UnkStruct_020b2408::func_ov000_020b668c() {
+void UnkStruct_020b2408::CycleTwoBgPalettes() {
     mUnk_4ec++;
     if (mUnk_4ec >= 16) {
         mUnk_4ec = 0;
@@ -1857,7 +1857,7 @@ void UnkStruct_020b2408::func_ov000_020b668c() {
     GX_EndLoadBGExtPltt();
 }
 
-void UnkStruct_020b2408::func_ov000_020b659c() {
+void UnkStruct_020b2408::CycleFourBgPalettes() {
     u16 c;
     u16 v;
     u16 d;
@@ -4559,7 +4559,7 @@ void UnkStruct_020b2408::func_ov000_020b0be4(s32 a) {
 void UnkStruct_020b2408::func_ov000_020b0acc(s32 a) {
     u8 v;
 
-    v = (data_0208af3c >> 35) & 0x1f;
+    v = (gFlags >> 35) & 0x1f;
     if (v == mUnk_a8ec) {
         return;
     }
@@ -4792,7 +4792,7 @@ u8 UnkStruct_020b2408::func_ov000_020b0308(u16 b, u16 c) {
     return 0;
 }
 
-u16 *UnkStruct_020b2408::func_ov000_020b02bc(u16 b, u16 c) {
+u16 *UnkStruct_020b2408::GetBg2ScreenEntryPtr(u16 b, u16 c) {
     u16 *p;
 
     if (data_ov000_020cac74 >= 4) {
@@ -4904,8 +4904,8 @@ void UnkStruct_020b2408::func_ov000_020afe68(u16 b, u16 c, u16 d) {
             q = data_ov000_020cafe0[func_ov000_020b0308(d, c)] + ((d & 0xf0) >> 4);
             r = q[c & 0xf0];
             r = func_ov000_020aff70(r, d, c) << 2;
-            MIi_CpuCopy16(p + r, func_ov000_020b02bc(b, c), 4);
-            MIi_CpuCopy16(p + (u16) (r + 2), func_ov000_020b02bc(b, c + 8), 4);
+            MIi_CpuCopy16(p + r, GetBg2ScreenEntryPtr(b, c), 4);
+            MIi_CpuCopy16(p + (u16) (r + 2), GetBg2ScreenEntryPtr(b, c + 8), 4);
         }
         c += 0x10;
     }
@@ -4926,8 +4926,8 @@ void UnkStruct_020b2408::func_ov000_020afd4c(u16 b, u16 c) {
             q = data_ov000_020cafe0[func_ov000_020b0308(b, c)] + ((b & 0xf0) >> 4);
             r = *(u16 *) ((u8 *) q + (c & 0xf0) * 2);
             r = func_ov000_020aff70(r, b, c) << 2;
-            MIi_CpuCopy16(p + r, func_ov000_020b02bc(b, c), 4);
-            MIi_CpuCopy16(p + (u16) (r + 2), func_ov000_020b02bc(b, c + 8), 4);
+            MIi_CpuCopy16(p + r, GetBg2ScreenEntryPtr(b, c), 4);
+            MIi_CpuCopy16(p + (u16) (r + 2), GetBg2ScreenEntryPtr(b, c + 8), 4);
         }
         b += 0x10;
         b &= m;
@@ -4998,7 +4998,7 @@ u32 UnkStruct_020b2408::func_ov000_020afb68(u32 b, u32 c) {
     u8 f;
     u16 e;
     e = c + 0x100;
-    f = data_0208af3c >> 13 & 7;
+    f = gFlags >> 13 & 7;
     k = 0;
     e = c + 0x100;
     if (e < 0x1a0) {
@@ -5049,7 +5049,7 @@ void UnkStruct_020b2408::func_ov000_020afa30(u32 b) {
             v = func_ov000_020afc9c(v, b);
         }
         if (b == data_ov000_020c7eac[14]) {
-            if (((data_0208af3c >> 61) & 1) == 0) {
+            if (((gFlags >> 61) & 1) == 0) {
                 v = 0;
             }
         }
@@ -5275,8 +5275,8 @@ void UnkStruct_020b2408::WriteTileValueFromTable(u16 b, u16 c, u16 d, s32 e) {
         Unk020af0ccA *v6 = p->mUnk_8bc;
         Unk020af0ccA *e2 = &v6[r];
 
-        v6[r].mUnk_00 = p->func_ov000_020b02bc(b, (c & 0xfff0));
-        e2->mUnk_04 = p->func_ov000_020b02bc(b, (u16) (c & 0xfff0) + 8);
+        v6[r].mUnk_00 = p->GetBg2ScreenEntryPtr(b, (c & 0xfff0));
+        e2->mUnk_04 = p->GetBg2ScreenEntryPtr(b, (u16) (c & 0xfff0) + 8);
         e2->mUnk_08 = f << 2;
         r++;
     }
@@ -5411,7 +5411,7 @@ void UnkStruct_020b2408::func_ov000_020aef4c(s32 b) {
     FlushAndDrawQuadGrid(&mUnk_bbc, &v, &w, k, mUnk_a8ea);
 }
 
-void UnkStruct_020b2408::func_ov000_020aeef4() {
+void UnkStruct_020b2408::FillBg3AndBg2Screens() {
     u16 i = data_ov000_020c7eac[0] << 2;
     u16 v;
 
@@ -5734,7 +5734,7 @@ void UnkStruct_020b2408::func_ov000_020ae454(s32 b) {
     mUnk_71f0[b].mUnk_11 = 1;
 }
 
-void UnkStruct_020b2408::func_ov000_020ae384() {
+void UnkStruct_020b2408::SetGraphicsModeAndBgControl() {
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x08000000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x07000000;
@@ -5747,7 +5747,7 @@ void UnkStruct_020b2408::func_ov000_020ae384() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
 }
 
-void UnkStruct_020b2408::func_ov000_020adff0() {
+void UnkStruct_020b2408::LoadFilesAndUploadBgPalettes() {
     u8 *r;
     u16 i;
     void *p;

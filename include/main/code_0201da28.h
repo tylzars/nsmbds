@@ -82,9 +82,9 @@ public:
     /* 1f */ u8 mUnk_1f;
 };
 
-extern u64 data_0208af3c;
-extern u8 data_0208af44[64];
-extern s32 data_0208af84[64];
+extern u64 gFlags;
+extern u8 gFlagTimerBits[64];
+extern s32 gFlagTimers[64];
 extern s32 data_02085a84;
 extern s32 data_02085a94;
 extern u8 data_0208b08c[4];
@@ -104,7 +104,7 @@ UnkStruct_02039208 func_0201e64c(u32 a, s32 b);
 void func_0201dc04(void);
 void func_0201dd5c(void);
 void func_0201de54(s32 a);
-void func_0201df50(void);
+void ClearFlagsAndTimers(void);
 void func_0201df90(s32 a, s32 b, s32 c);
 void func_0201dfe8(void);
 void func_0201e00c(void);

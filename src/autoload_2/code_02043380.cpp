@@ -531,17 +531,17 @@ BOOL func_020434d8(s32 *a, s32 b, s32 c) {
     return FALSE;
 }
 
-BOOL func_02043464(s32 *a, s32 b, s32 c) {
-    if (c != 0) {
-        if (*a > b) {
-            c = -c;
+BOOL ApproachTargetValue(s32 *value, s32 target, s32 amount) {
+    if (amount != 0) {
+        if (*value > target) {
+            amount = -amount;
         }
-        *a = *a + c;
-        if ((s64) c * (*a - b) >= 0) {
-            *a = b;
+        *value = *value + amount;
+        if ((s64) amount * (*value - target) >= 0) {
+            *value = target;
             return TRUE;
         }
-    } else if (*a == b) {
+    } else if (*value == target) {
         return TRUE;
     }
     return FALSE;

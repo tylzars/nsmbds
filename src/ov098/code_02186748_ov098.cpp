@@ -322,7 +322,7 @@ void UnkStruct_02189604::UpdateStripScaleState() {
                 mUnk_2cc = 0xf0;
             }
         } else if (*(u16 *) &mUnk_33c != 0) {
-            if ((mUnk_334 & data_0208af3c) == 0) {
+            if ((mUnk_334 & gFlags) == 0) {
                 mUnk_a78 = 0x1000;
                 mUnk_a88 = 1;
                 mUnk_2cc = gStripTimerValues[(func_ov000_0209a0e8() >> 16) & 3];
@@ -335,7 +335,7 @@ void UnkStruct_02189604::UpdateStripScaleState() {
     s32 shouldStretch = 0;
     if (mUnk_a70 == 0) {
         if (*(u16 *) &mUnk_33c != 0) {
-            if ((mUnk_334 & data_0208af3c) != 0) {
+            if ((mUnk_334 & gFlags) != 0) {
                 shouldStretch = 1;
             }
         }
@@ -412,7 +412,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     u16 stretchedCount = 0;
     mUnk_a8a = 0;
     mUnk_a70 = 0;
-    if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+    if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         stretchedCount++;
     }
     if (mUnk_a70 != 0) {

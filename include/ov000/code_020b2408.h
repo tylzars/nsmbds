@@ -195,7 +195,7 @@ public:
     void func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL d);
     void func_ov000_020bc67c(s32 b);
     void func_ov000_020bc870();
-    void func_ov000_020bc884();
+    void LoadBg1AndBg3ScreenData();
     s32 func_ov000_020b5ac8(s32 a);
     void func_ov000_020b5ad8(Unk020bbbdcG *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 d);
     void func_ov000_020b5cc4(UnkStruct_02039208 *a, s32 b);
@@ -206,26 +206,26 @@ public:
     void func_ov000_020b63d8(s32 a);
     void func_ov000_020b6494(s32 a);
     void func_ov000_020b5e8c(UnkStruct_02039208 *a, s32 b);
-    void func_ov000_020b659c(void);
-    void func_ov000_020b668c(void);
+    void CycleFourBgPalettes(void);
+    void CycleTwoBgPalettes(void);
     void func_ov000_020b67a8(void);
-    void func_ov000_020b6924(void);
+    void CycleBg3FourTileImages(void);
     void func_ov000_020b69d4(void);
     void func_ov000_020b6a88(void);
     void func_ov000_020b6b5c(void);
-    void func_ov000_020b6e34(void);
+    void CycleBg1FourTileImages(void);
     void func_ov000_020b7194(void);
     void func_ov000_020b7264(void);
     void func_ov000_020b72a4(void);
     void func_ov000_020b73d4(void);
     void func_ov000_020b74a4(void);
     void func_ov000_020b75b4(void);
-    void func_ov000_020b76c4(void);
+    void CycleBg2SixTileImages(void);
     void func_ov000_020b7764(void);
     void func_ov000_020b784c(void);
     void func_ov000_020b9304(Unk020bbbdcG *a, UnkStruct_02039208 *b, s32 c);
     void func_ov000_020b9aa8(Unk020bbbdcG *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 d);
-    void func_ov000_020b7f28();
+    void CycleBg2TenTileImages();
     void func_ov000_020b7fe4();
     void func_ov000_020b807c();
     void func_ov000_020b8184();
@@ -237,9 +237,9 @@ public:
     void func_ov000_020ba7ec(s32 b);
     void func_ov000_020ba89c(s32 b);
     void func_ov000_020bc800(u32 b);
-    void func_ov000_020bcbe8();
+    void FreeBuffersAndLoadBgPalettes();
     void func_ov000_020bce40(u16 b);
-    void func_ov000_020bcfc4();
+    void LoadBgCharFiles();
     void func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d);
     void func_ov000_020b2074(Unk020b2074A *b, s32 c, u32 d, u32 e);
     u8 func_ov000_020b2300(Unk020b2074A *b, u32 c, u32 d);
@@ -277,11 +277,11 @@ public:
     u32 func_ov000_020afc9c(u32 b, u32 c);
     void func_ov000_020afe68(u16 b, u16 c, u16 d);
     u16 func_ov000_020aff70(u16 b, u16 c, u16 d);
-    u16 *func_ov000_020b02bc(u16 b, u16 c);
+    u16 *GetBg2ScreenEntryPtr(u16 b, u16 c);
     void func_ov000_020b035c();
     void func_ov000_020b04c4();
     void func_ov000_020af96c();
-    void func_ov000_020aeef4();
+    void FillBg3AndBg2Screens();
 
     void func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c);
     void func_ov000_020b54f4(Unk020b4d94A *a);
@@ -300,8 +300,8 @@ public:
     void func_ov000_020b5930(Unk020b4d94A *a);
 
     BOOL func_ov000_020ace0c();
-    void func_ov000_020adff0();
-    void func_ov000_020ae384();
+    void LoadFilesAndUploadBgPalettes();
+    void SetGraphicsModeAndBgControl();
     void func_ov000_020ae638(u32 b, u16 c, u16 d);
     void func_ov000_020ae7c0();
     s32 func_ov000_020af8f0(u16 b, u16 c, s32 d);

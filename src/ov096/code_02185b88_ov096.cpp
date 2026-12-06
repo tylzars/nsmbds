@@ -289,7 +289,7 @@ BOOL Kuruma4::func_ov096_021861d4(s32 a) {
         mUnk_6e8 = &Kuruma4::func_ov096_02186614;
         func_ov096_02186654();
     } else if (v1 != -1) {
-        if ((data_0208af3c & mUnk_334) != 0) {
+        if ((gFlags & mUnk_334) != 0) {
             SetCurrentFunc(&Kuruma4::func_ov096_02185f3c, 0);
         }
     }
@@ -315,7 +315,7 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
         func_ov096_02186618();
         mUnk_6e8 = &Kuruma4::FlushBufferAndDrawWithModel;
     } else if (v1 != -1) {
-        if (mUnk_77c != 0 && (data_0208af3c & mUnk_334) == 0) {
+        if (mUnk_77c != 0 && (gFlags & mUnk_334) == 0) {
             SetCurrentFunc(&Kuruma4::func_ov096_021861d4, 0);
         } else {
             UnkStruct_02039208 v3 = mUnk_5c;

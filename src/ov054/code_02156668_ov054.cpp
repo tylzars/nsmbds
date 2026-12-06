@@ -117,7 +117,7 @@ BOOL UnkStruct_0216d3c8::func_ov054_02156890() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        u64 v2 = mUnk_334 & data_0208af3c;
+        u64 v2 = mUnk_334 & gFlags;
         if (mUnk_408 == 0) {
             if (v2 != mUnk_3f8) {
                 if (v2 != 0) {
@@ -167,7 +167,7 @@ s32 UnkStruct_0216d3c8::TryInitOnCreate() {
         mUnk_404 = mUnk_404 + 1;
     }
     mUnk_408 = (v1 >> 8) & 0xf;
-    mUnk_3f8 = data_ov000_020ca2cc.mUnk_00 & data_0208af3c;
+    mUnk_3f8 = data_ov000_020ca2cc.mUnk_00 & gFlags;
     if (mUnk_3f8 != 0) {
         if (mUnk_408 == 0) {
             func_ov054_021569cc(0, 1);

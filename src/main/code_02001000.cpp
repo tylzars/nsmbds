@@ -31,7 +31,7 @@ void func_02001698(void) {
             func_020013c8();
             if (a == 5) {
                 data_0208880c = data_02088804;
-                func_02001270();
+                TryCreateMessageThread();
             } else if (a == 0) {
                 data_0208883c = 0x1000;
             }
@@ -126,7 +126,7 @@ void func_020013c8(void) {
     data_02088804 = a;
 }
 
-BOOL func_02001270(void) {
+BOOL TryCreateMessageThread(void) {
     if (!func_02001000_inline()) {
         return 0;
     }

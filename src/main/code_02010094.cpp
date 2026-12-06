@@ -166,7 +166,7 @@ void func_02010a84(void) {
 
 BOOL func_02010a60(void) {
     data_02088858 = func_02010af0();
-    return func_02001270();
+    return TryCreateMessageThread();
 }
 
 BOOL func_02010a3c(void) {
@@ -197,7 +197,7 @@ void func_0201097c(u32 a, u32 b) {
 
 void func_02010964(void) {
     SuspendUntilNextIrq();
-    func_020123d8();
+    UpdateSoundRequest();
 }
 
 UnkStruct_02088898::~UnkStruct_02088898() {}

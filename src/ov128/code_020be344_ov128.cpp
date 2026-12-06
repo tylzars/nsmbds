@@ -124,7 +124,7 @@ void StartAddSlotsLimitedByAmount(s32 count) {
 
 void StartAddSlotsPaced(s32 addCount) {
     gSlotCountLimit = 5;
-    func_02043464(&gUsedSlotCount, 5, addCount);
+    ApproachTargetValue(&gUsedSlotCount, 5, addCount);
     gSlotIndex = 0;
     gPacedCount = addCount;
     gAddInProgress = 1;
@@ -146,7 +146,7 @@ void AddSlotOnTouch(void) {
         return;
     }
     gAddInProgress = 1;
-    func_02043464(&gUsedSlotCount, gSlotCountLimit, 1);
+    ApproachTargetValue(&gUsedSlotCount, gSlotCountLimit, 1);
     gSlotIndex = gUsedSlotCount - 1;
     func_ov130_021232a8(274);
     gHandlerFunc = AdvanceMoveSlotsToRowByPacedCount;
@@ -156,7 +156,7 @@ void AdvanceMoveSlotsToRow(void) {
     if (gUsedSlotCount <= gSlotIndex) {
         return;
     }
-    if (func_02043464(&gTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
     UnkStruct_020391e8 a((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
@@ -177,7 +177,7 @@ void AdvanceMoveSlotsToRowByPacedCount(void) {
         return;
     }
     if (a < gPacedCount) {
-        if (func_02043464(&gTimer, 0, 1) == 0) {
+        if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
             return;
         }
         UnkStruct_020391e8 b((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
@@ -245,7 +245,7 @@ void StartAddAllToAmount(void) {
 
 void AdvanceRemoveFromBack(void) {
     if (gSlotsRemaining > 0) {
-        if (func_02043464(&gTimer, 0, 1) == 0) {
+        if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
             return;
         }
         gSlots[gSlotIndex].StartRemoval();
@@ -258,8 +258,8 @@ void AdvanceRemoveFromBack(void) {
             gSoundPending = 0;
         }
         gLastRemoveBackIndex = gSlotIndex;
-        func_02043464(&gSlotIndex, 0, 1);
-        if (func_02043464(&gSlotsRemaining, 0, 1) == 0) {
+        ApproachTargetValue(&gSlotIndex, 0, 1);
+        if (ApproachTargetValue(&gSlotsRemaining, 0, 1) == 0) {
             gTimer = 16;
         }
         return;
@@ -273,7 +273,7 @@ void AdvanceRemoveFromBack(void) {
 
 void AdvanceRemoveOneMoreFromBack(void) {
     if (gSlotsRemaining > 0) {
-        if (func_02043464(&gTimer, 0, 1) == 0) {
+        if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
             return;
         }
         gSlots[gSlotIndex].StartRemoval();
@@ -286,8 +286,8 @@ void AdvanceRemoveOneMoreFromBack(void) {
             gSoundPending = 0;
         }
         gLastRemoveOneMoreIndex = gSlotIndex;
-        func_02043464(&gSlotIndex, 0, 1);
-        if (func_02043464(&gSlotsRemaining, 0, 1) == 0) {
+        ApproachTargetValue(&gSlotIndex, 0, 1);
+        if (ApproachTargetValue(&gSlotsRemaining, 0, 1) == 0) {
             gTimer = 16;
         }
         return;
@@ -300,7 +300,7 @@ void AdvanceRemoveOneMoreFromBack(void) {
 }
 
 void func_ov128_020bf1d8(void) {
-    if (func_02043464(&gTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
     gStatus = 1;
@@ -309,7 +309,7 @@ void func_ov128_020bf1d8(void) {
 
 void AdvanceRemoveFromFront(void) {
     if (gSlotsRemaining > 0 && (gLiveObject != NULL ? gLiveObject->mTargetAmount : 0) != 0) {
-        if (func_02043464(&gTimer, 0, 1) == 0) {
+        if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
             return;
         }
         if (gSoundPending != 0) {
@@ -322,10 +322,10 @@ void AdvanceRemoveFromFront(void) {
         }
         gSlots[gSlotIndex].StartRemovalFromCorner();
         gLastRemoveFrontIndex = gSlotIndex;
-        if (func_02043464(&gSlotIndex, 20, 1) != 0) {
+        if (ApproachTargetValue(&gSlotIndex, 20, 1) != 0) {
             gSlotIndex = 0;
         }
-        if (func_02043464(&gSlotsRemaining, 0, 1) == 0) {
+        if (ApproachTargetValue(&gSlotsRemaining, 0, 1) == 0) {
             gTimer = 16;
         }
         return;
@@ -338,7 +338,7 @@ void AdvanceRemoveFromFront(void) {
 }
 
 void func_ov128_020bf008(void) {
-    if (func_02043464(&gTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
     gStatus = 1;
@@ -347,13 +347,13 @@ void func_ov128_020bf008(void) {
 
 void AdvanceAddAllToAmount(void) {
     if (gSlotsRemaining > 0) {
-        if (func_02043464(&gTimer, 0, 1) == 0) {
+        if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
             return;
         }
         gSlots[gSlotIndex].StartAddToAmount();
         gLastAddAllIndex = gSlotIndex;
-        func_02043464(&gSlotIndex, 0, 1);
-        if (func_02043464(&gSlotsRemaining, 0, 1) == 0) {
+        ApproachTargetValue(&gSlotIndex, 0, 1);
+        if (ApproachTargetValue(&gSlotsRemaining, 0, 1) == 0) {
             gTimer = 12;
         }
         return;
@@ -381,7 +381,7 @@ void StartAddGridToAmount(s32 amount) {
 }
 
 void AdvanceMoveGridToCorner(void) {
-    if (func_02043464(&gTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
     s32 b = *((s32 *) (&gAmountRemaining));
@@ -457,7 +457,7 @@ void AdvanceMoveNextGridToCorner(void) {
 }
 
 void AdvanceSetLatestValueAndFinish(void) {
-    if (func_02043464(&gTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
     if (GetKindIfLive() == 2) {
@@ -486,13 +486,13 @@ void UnkStruct_020bfee8::DrawIfPresent() {
 }
 
 void UnkStruct_020bfee8::AdvancePositionToTarget() {
-    func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
 }
 
 void UnkStruct_020bfee8::AdvanceToTargetAddAmount() {
-    func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
     UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         AddToTargetAmountIfLive(1);
@@ -539,8 +539,8 @@ void UnkStruct_020bfee8::StartRemoval() {
 }
 
 void UnkStruct_020bfee8::AdvanceToTargetThenVerticalMove() {
-    func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
     UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         mHandlerFunc = &UnkStruct_020bfee8::AdvanceVerticalMoveThenRemove;
@@ -552,7 +552,7 @@ void UnkStruct_020bfee8::AdvanceVerticalMoveThenRemove() {
     s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
     mPos.mUnk_08 += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
     if (func_0204354c(&mTimer, 0, 1) != 0) {
-        func_02043464(&gUsedSlotCount, 0, 1);
+        ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();
     }
 }
@@ -576,8 +576,8 @@ void UnkStruct_020bfee8::StartRemovalFromCorner() {
 }
 
 void UnkStruct_020bfee8::func_ov128_020be5b4() {
-    func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
     UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         mHandlerFunc = &UnkStruct_020bfee8::func_ov128_020be520;
@@ -589,7 +589,7 @@ void UnkStruct_020bfee8::func_ov128_020be520() {
     s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
     mPos.mUnk_08 += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
     if (func_0204354c(&mTimer, 0, 1) != 0) {
-        func_02043464(&gUsedSlotCount, 0, 1);
+        ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();
     }
 }
@@ -607,11 +607,11 @@ void UnkStruct_020bfee8::StartAddToAmount() {
 }
 
 void UnkStruct_020bfee8::AdvanceToTargetAddAmountAndRemove() {
-    func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
     UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
-        func_02043464(&gUsedSlotCount, 0, 1);
+        ApproachTargetValue(&gUsedSlotCount, 0, 1);
         AddToTargetAmountIfLive(1);
         ResetSlot();
     }

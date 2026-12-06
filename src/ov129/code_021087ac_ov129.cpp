@@ -690,8 +690,8 @@ void Thrower::ResetPosAndAmmo() {
 
 void Thrower::AdvanceHandlerFuncAndTimers() {
     (this->*mHandlerFunc)();
-    func_02043464(&mBlinkRemaining, 0, 1);
-    func_02043464(&mEmptyWarningRemaining, 0, 1);
+    ApproachTargetValue(&mBlinkRemaining, 0, 1);
+    ApproachTargetValue(&mEmptyWarningRemaining, 0, 1);
     mBodyModel.func_ov130_02124e34();
 }
 
@@ -834,7 +834,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         func_ov130_021232a8(176);
         func_ov130_02123270(soundId, screenPoint.mPosX << 12);
         mPos.AddMissile(&mAimPos, mPlayerIndex);
-        func_02043464(&mAmmoCount, 0, 1);
+        ApproachTargetValue(&mAmmoCount, 0, 1);
     }
     if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
         mAimMarkerSequence.mUnk_32 = 0;
@@ -1220,11 +1220,11 @@ BOOL Missile::TryContactTargets() {
 }
 
 void Missile::UpdateFlightAndContacts() {
-    if (func_02043464(&mFramesRemaining, 0, 1) != 0 || TryContactTargets() != 0) {
+    if (ApproachTargetValue(&mFramesRemaining, 0, 1) != 0 || TryContactTargets() != 0) {
         mIsActive = 0;
     }
     mPos.func_ov000_020a0aac_inline(mVelocity);
-    func_02043464(&mTrailLength, 0xc000, 0xc00);
+    ApproachTargetValue(&mTrailLength, 0xc000, 0xc00);
 }
 
 void Missile::DrawModelAndTail() {
@@ -1457,13 +1457,13 @@ void Supply::EnterScaleUpState() {
 }
 
 void Supply::AdvanceScaleUpThenEnterScaleDown() {
-    func_02043464(&mScale.mUnk_04, 0x10000, 0x200);
+    ApproachTargetValue(&mScale.mUnk_04, 0x10000, 0x200);
     mScale.mUnk_08 = mScale.mUnk_04;
     s32 v1 = mScale.mUnk_08;
     s32 v2 = mScale.mUnk_04;
     mSequence.mUnk_0c.mUnk_04 = v2;
     mSequence.mUnk_0c.mUnk_08 = v1;
-    if (func_02043464(&mCounter, 0, 1) != 0) {
+    if (ApproachTargetValue(&mCounter, 0, 1) != 0) {
         EnterScaleDownState();
     }
 }
@@ -1491,7 +1491,7 @@ void Supply::EnterScaleDownState() {
 }
 
 void Supply::AdvanceScaleDownThenEnterReady() {
-    BOOL isScaleDone = func_02043464(&mScale.mUnk_04, 0x1000, 0x200);
+    BOOL isScaleDone = ApproachTargetValue(&mScale.mUnk_04, 0x1000, 0x200);
     mScale.mUnk_08 = mScale.mUnk_04;
     s32 v2 = mScale.mUnk_08;
     s32 v3 = mScale.mUnk_04;
@@ -1507,7 +1507,7 @@ void Supply::AdvanceScaleDownThenEnterReady() {
         mCounter = 0;
         EnterReadyState();
     } else {
-        if (func_02043464(&mCounter, 16, 1) != 0) {
+        if (ApproachTargetValue(&mCounter, 16, 1) != 0) {
             mPos.StartBurstAtPos();
             mCounter = 0;
         }
@@ -1846,8 +1846,8 @@ void TeamRoulette::StartWithTeamTableIndex(s32 teamTableIndex) {
 }
 
 BOOL TeamRoulette::TryFinishTicks() {
-    if (func_02043464(&mTickFramesRemaining, 0, 1)) {
-        if (func_02043464(&mTicksRemaining, 0, 1)) {
+    if (ApproachTargetValue(&mTickFramesRemaining, 0, 1)) {
+        if (ApproachTargetValue(&mTicksRemaining, 0, 1)) {
             func_ov130_021232bc(131);
             return 1;
         }
@@ -1871,7 +1871,7 @@ void TeamRoulette::EnterSlideState() {
 }
 
 void TeamRoulette::AdvanceSlideAndTick() {
-    if (func_02043464(&mPos.mUnk_08, 0x60000, 0x4000)) {
+    if (ApproachTargetValue(&mPos.mUnk_08, 0x60000, 0x4000)) {
         EnterTickState();
     }
     TryFinishTicks();
@@ -1893,7 +1893,7 @@ void TeamRoulette::EnterHoldState() {
 }
 
 void TeamRoulette::AdvanceHoldThenStartPlayers() {
-    if (func_02043464(&mTickFramesRemaining, 0, 1)) {
+    if (ApproachTargetValue(&mTickFramesRemaining, 0, 1)) {
         EnterRunToTargetStateForPlayers();
         mHandlerFunc = 0;
     }

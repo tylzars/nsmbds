@@ -24,7 +24,7 @@ void func_0202176c(void) {
     }
 }
 
-void func_02021654(void) {
+void UpdateTouchRecords(void) {
     s32 i;
     if (data_020887e0 != 0) {
         for (i = 0; i < 4; i++) {

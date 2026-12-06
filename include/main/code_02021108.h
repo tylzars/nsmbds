@@ -170,7 +170,7 @@ s32 func_02021514(u32 *a);
 s32 func_02021580(u32 *a);
 void func_020215bc(s32 a, u8 b, u8 c, u8 d);
 void func_020215fc(s32 a, Unk0200e7d0 b);
-void func_02021654(void);
+void UpdateTouchRecords(void);
 void func_0202176c(void);
 s32 func_020217a0(Unk020217a0 *a, u32 b, u32 c);
 void RefreshTouchState(void);

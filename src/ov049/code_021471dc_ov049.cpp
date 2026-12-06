@@ -225,7 +225,7 @@ void UnkStruct_02148004::func_ov049_02147aec() {
 
 BOOL UnkStruct_02148004::func_ov049_02147a7c() {
     if (mUnk_59b != 0) {
-        if ((data_0208af3c & mUnk_334) == 0) {
+        if ((gFlags & mUnk_334) == 0) {
             func_ov049_02147aec();
             SetCurrentFunc(func_ov049_021471dc_inline1(), 0);
             return 1;
@@ -242,7 +242,7 @@ BOOL UnkStruct_02148004::func_ov049_02147998() {
         func_ov049_02147ce4();
         mUnk_578 = func_ov049_021471dc_inline2();
     } else if (v1 != -1) {
-        if ((data_0208af3c & mUnk_334) != 0) {
+        if ((gFlags & mUnk_334) != 0) {
             if (mUnk_59c != 0) {
                 mUnk_588 = mUnk_58c;
                 mUnk_598 = 0;

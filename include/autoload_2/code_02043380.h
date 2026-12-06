@@ -32,7 +32,7 @@ s16 func_020433b0(s16 *a);
 u8 func_020433c8(u8 *a);
 s8 func_020433e0(s8 *a);
 BOOL func_020433f8(s16 *a, s16 b, s16 c);
-BOOL func_02043464(s32 *a, s32 b, s32 c);
+BOOL ApproachTargetValue(s32 *value, s32 target, s32 amount);
 BOOL func_020434d8(s32 *a, s32 b, s32 c);
 BOOL func_0204354c(s16 *a, s32 b, s32 c);
 BOOL func_020435a8(u8 *a, s32 b, s32 c);

@@ -65,7 +65,7 @@ void func_0200163c(void);
 void func_020014f0(void);
 void func_020014ec(void);
 BOOL func_02001198(Unk02010aa8 *a);
-BOOL func_02001270(void);
+BOOL TryCreateMessageThread(void);
 BOOL IsTimeLimitExceeded(Unk020106d4 *a);
 void func_0201081c(Unk02010740 *a, s32 b);
 void func_02010930(Unk02010740 *a);
@@ -80,7 +80,7 @@ Unk02010aa8 *func_02010aa8(void);
 u32 func_02010af0(void);
 void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32));
 
-void func_020123d8(void);
+void UpdateSoundRequest(void);
 void func_02010094(void);
 void func_0201031c(void);
 void func_02010444(u32 a);

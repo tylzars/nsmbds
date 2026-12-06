@@ -261,7 +261,7 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     UnkStruct_02039208 v4(b[0] << 12, b[1] << 12, 0);
     mUnk_08 = (ComputeVectorSum(&v3, &v4)).ComputeMultiplied(0x800);
     mUnk_28 = ComputeVectorDifference(&v4, &v3);
-    mUnk_28.func_02045908();
+    mUnk_28.Normalize();
     UnkStruct_02039208 v5(0, 0, 0x1000);
     mUnk_18 = mUnk_28.ComputeCrossProduct(&v5);
     if ((mUnk_18.y < 0 && c == 0) || (mUnk_18.y > 0 && c != 0)) {
@@ -512,9 +512,9 @@ void UnkStruct_020c3ab0::func_ov129_020c4764() {
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c453c() {
-    func_02043464(&mUnk_38.x, 4096, 256);
-    func_02043464(&mUnk_38.y, 4096, 256);
-    func_02043464(&mUnk_38.z, 4096, 256);
+    ApproachTargetValue(&mUnk_38.x, 4096, 256);
+    ApproachTargetValue(&mUnk_38.y, 4096, 256);
+    ApproachTargetValue(&mUnk_38.z, 4096, 256);
     func_ov129_020c4780();
     mUnk_33c = mUnk_33c + mUnk_33e;
     s32 v1 = -data_02080304[(mUnk_33c >> 4) * 2];
@@ -528,7 +528,7 @@ void UnkStruct_020c3ab0::func_ov129_020c453c() {
             *v5 = *v4;
             v5->x += (s32) (((s64) *v6 * v2 + 0x800) >> 12);
             v5->y += (s32) (((s64) *v6 * v3 + 0x800) >> 12);
-            func_02043464(v6, 0, 256);
+            ApproachTargetValue(v6, 0, 256);
             v4++;
             v5++;
             v6++;
@@ -545,9 +545,9 @@ void UnkStruct_020c3ab0::func_ov129_020c4520() {
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c42c8() {
-    func_02043464(&mUnk_38.x, 4096, 256);
-    func_02043464(&mUnk_38.y, 4096, 256);
-    func_02043464(&mUnk_38.z, 4096, 256);
+    ApproachTargetValue(&mUnk_38.x, 4096, 256);
+    ApproachTargetValue(&mUnk_38.y, 4096, 256);
+    ApproachTargetValue(&mUnk_38.z, 4096, 256);
     if (func_020435a8(&mUnk_345, 1, 1)) {
         if (mUnk_334 != 0) {
             data_ov129_02121bd8--;
@@ -568,7 +568,7 @@ void UnkStruct_020c3ab0::func_ov129_020c42c8() {
             *v5 = *v4;
             v5->x += (s32) (((s64) *v6 * v2 + 0x800) >> 12);
             v5->y += (s32) (((s64) *v6 * v3 + 0x800) >> 12);
-            func_02043464(v6, 0, 256);
+            ApproachTargetValue(v6, 0, 256);
             v4++;
             v5++;
             v6++;

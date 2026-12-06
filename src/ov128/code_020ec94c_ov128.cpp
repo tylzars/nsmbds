@@ -212,7 +212,7 @@ void UnkStruct_020ee494::AdvanceScrollTargetAndJitter() {
             func_ov130_021232a8(321);
         }
     }
-    if (func_02043464(&mJitterRemaining, 0, 1)) {
+    if (ApproachTargetValue(&mJitterRemaining, 0, 1)) {
         if (mScrollY == mTargetScrollY) {
             mTargetScrollY = valueTens * 8 + 32;
             s32 cappedTarget = mTargetScrollY;
@@ -221,7 +221,7 @@ void UnkStruct_020ee494::AdvanceScrollTargetAndJitter() {
             }
             mTargetScrollY = cappedTarget;
         }
-        func_02043464(&mScrollY, mTargetScrollY, 2);
+        ApproachTargetValue(&mScrollY, mTargetScrollY, 2);
         mJitterY = 0;
         return;
     }
@@ -242,7 +242,7 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
     if (data_ov128_020fe614 == 0) {
         mTouchEnabled = 0;
         EnterEndTimer();
-    } else if (func_02043464(&mTimer, 0, 1)) {
+    } else if (ApproachTargetValue(&mTimer, 0, 1)) {
         if (gOffscreenCount >= 5 || data_ov128_02104c9c < 3) {
             for (i = 0; i < 4; i++) {
                 if (mSlots[i].func_ov128_020c1d4c()) {
@@ -280,12 +280,12 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
         }
     }
     if (mSide != 0) {
-        func_02043464(&mFirstImageOffsetX, 0, 1);
-        func_02043464(&mSecondImageOffsetX, 32, 1);
+        ApproachTargetValue(&mFirstImageOffsetX, 0, 1);
+        ApproachTargetValue(&mSecondImageOffsetX, 32, 1);
         return;
     }
-    func_02043464(&mFirstImageOffsetX, 32, 1);
-    func_02043464(&mSecondImageOffsetX, 0, 1);
+    ApproachTargetValue(&mFirstImageOffsetX, 32, 1);
+    ApproachTargetValue(&mSecondImageOffsetX, 0, 1);
 }
 
 void UnkStruct_020ee494::EnterEndTimer() {
@@ -296,7 +296,7 @@ void UnkStruct_020ee494::EnterEndTimer() {
 
 void UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch() {
     AdvanceArray();
-    if (func_02043464(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&mTimer, 0, 1) == 0) {
         return;
     }
     if (func_ov128_020c21d4() == 0) {
@@ -309,7 +309,7 @@ void UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch() {
 }
 
 void UnkStruct_020ee494::AdvanceUntilTimerOrTouch() {
-    func_02043464(&mTimer, 0, 1);
+    ApproachTargetValue(&mTimer, 0, 1);
     if (mTimer >= 120) {
         return;
     }
@@ -669,7 +669,7 @@ void StackedNumberPopup::Advance() {
         mIsActive = 0;
     }
     mPos.mUnk_04 += mSpeedPerCall.mUnk_04;
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, 6144);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, 6144);
     mSpeedPerCall.MultiplyInPlace(3840);
 }
 

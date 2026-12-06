@@ -77,7 +77,7 @@ BOOL Seesaw::func_ov089_0217e5cc(s32 a) {
         mUnk_4fc = &Seesaw::func_ov089_0217e42c;
         mUnk_484.RemoveFromList();
     } else if (mCurrentFuncStep != -1) {
-        if ((data_0208af3c & mUnk_334) != 0) {
+        if ((gFlags & mUnk_334) != 0) {
             SetCurrentFunc(&Seesaw::func_ov089_0217e430, 0);
         }
     }
@@ -125,7 +125,7 @@ BOOL Seesaw::func_ov089_0217e430(s32 a) {
         mUnk_50a = v1;
         mUnk_9c.mUnk_08 = v2;
         if (mUnk_504 != 0) {
-            if ((data_0208af3c & mUnk_334) == 0) {
+            if ((gFlags & mUnk_334) == 0) {
                 SetCurrentFunc(&Seesaw::func_ov089_0217e5cc, 0);
             }
         }

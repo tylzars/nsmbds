@@ -213,7 +213,7 @@ s32 UnkStruct_020ce6c4::TryInitOnCreate() {
         GX_SetBankForSubBG(128);
         GX_SetBankForSubOBJ(256);
         func_ov009_020d34a0();
-        func_ov000_020bd63c();
+        LoadSubBg2Graphics();
         func_ov000_020bd604();
         a = 0;
         GXS_LoadBGPltt(&a, 0, 2);

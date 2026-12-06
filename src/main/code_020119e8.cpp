@@ -82,11 +82,11 @@ void InitSoundArchiveOnMemory(void) {
     func_0204f20c(data_02037450);
 }
 
-void func_020125c4(void) {
+void SetCurrentSoundArchiveToZero(void) {
     SetCurrentSoundArchive(0);
 }
 
-void func_020123d8(void) {
+void UpdateSoundRequest(void) {
     if (data_02088b54 & 1) {
         return;
     }
@@ -346,7 +346,7 @@ void ResetHeapAndLoadSeqAndGroupLists(const u32 *a, const u32 *b) {
     func_02012714();
 }
 
-void func_02011c64(void) {
+void LoadGroupSixAndSetPlayableCountTwo(void) {
     func_0204eda8(6);
     SetThreePlayersPlayableSeqCount(2);
 }
@@ -375,24 +375,24 @@ void ResetHeapLoadSeqListAndGroupZero(u32 *a) {
     func_02012714();
 }
 
-void func_02011b84(void) {
-    s32 a;
+void LoadGroupWhenIdDiffers(void) {
+    s32 groupId;
 
     if (data_02088b5c == 0) {
         func_02011acc();
     }
-    a = data_0208b168[0]->mUnk_1a;
-    if (a == 0) {
-        a = 7;
+    groupId = data_0208b168[0]->mUnk_1a;
+    if (groupId == 0) {
+        groupId = 7;
     }
-    if (a >= 57) {
-        a = 0;
+    if (groupId >= 57) {
+        groupId = 0;
     }
-    if (data_02088b60 != a) {
+    if (data_02088b60 != groupId) {
         func_0204ee14();
-        func_0204eda8(a);
+        func_0204eda8(groupId);
         SetThreePlayersPlayableSeqCount(GetSlotCount());
-        data_02088b60 = a;
+        data_02088b60 = groupId;
     }
     func_02012624();
 }
@@ -423,7 +423,7 @@ static inline BOOL func_020119e8_inline(void) {
     return data_02085a84 != 0;
 }
 
-void func_020119e8(void) {
+void CreatePlayerHeapOrLoadSequences(void) {
     func_0204ef04();
     data_02088b5c = 0;
     if (data_02085a90 != -2) {

@@ -41,7 +41,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     u32 v1 = mUnk_08;
     s32 v2 = ((u16 *) &v1)[1];
     func_ov000_0209da00();
-    data_ov000_020cad40->func_ov000_020ae384();
+    data_ov000_020cad40->SetGraphicsModeAndBgControl();
     if (data_02085a5c != 0) {
         v2 = func_0201fbfc(v2);
     }
@@ -130,11 +130,11 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_0208ae60 = 0;
     ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
-    func_ov000_020a1730();
+    RestoreFramePaletteVramState();
     func_ov000_020a16f0();
     LoadCompressedFileInto(0xc01b, (void *) 0x05000200);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
-    func_ov000_020a16a8(data_0208b0a0[v6]->mUnk_12);
+    UploadExtendedPalettes(data_0208b0a0[v6]->mUnk_12);
     InitKindModelsInPool();
     mUnk_160.InitEmitterManagers(0);
     func_ov010_020e3e6c();
@@ -201,7 +201,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
         }
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
-    func_ov000_0209c350();
+    InitFogAndClearTables();
     func_ov000_020a76e8();
     data_02088f48.mUnk_00.SetupTransition(2, 0, 0);
     data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(func_02020260(0));

@@ -321,7 +321,7 @@ void UpdateRiseMarker(s32 *a) {
                     gRiseMarker[i].mCounter = 0;
                     gRiseMarker[i].mBonusSecondsRemaining--;
                     if (a != NULL) {
-                        func_02043464(a, 50, 1);
+                        ApproachTargetValue(a, 50, 1);
                     }
                 }
             } else {

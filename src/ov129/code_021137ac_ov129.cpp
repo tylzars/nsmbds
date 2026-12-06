@@ -222,7 +222,7 @@ void UnkStruct_0211baac::EnterLaunchObjects() {
 void UnkStruct_0211baac::AdvanceObjectsUntilFallOutsUsedUp() {
     func_ov129_020c58e4();
     AdvanceEachObject();
-    if (func_02043464(&mTimer, 0, 1) != 0 && gObjectCount < 3) {
+    if (ApproachTargetValue(&mTimer, 0, 1) != 0 && gObjectCount < 3) {
         AddObjectAndStartTimer();
         mTimer = 600;
     }
@@ -242,7 +242,7 @@ void UnkStruct_0211baac::EnterEndLaunchUp() {
 
 void UnkStruct_0211baac::AdvanceEndTimerThenShowResult() {
     AdvanceEachObject();
-    if (func_02043464(&mTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&mTimer, 0, 1) == 0) {
         return;
     }
     if (DoesEveryObjectHaveClearPosYHandler() == 0) {
@@ -597,7 +597,7 @@ void FallOutMarker::UpdateLiveItem() {
     } else {
         mVelocity.mUnk_08 += 0x40;
     }
-    func_02043464(&mSwayAmplitudeFactor, 0x800, 16);
+    ApproachTargetValue(&mSwayAmplitudeFactor, 0x800, 16);
     mPos.mUnk_04 += mVelocity.mUnk_04;
     mPos.mUnk_08 += mVelocity.mUnk_08;
 }

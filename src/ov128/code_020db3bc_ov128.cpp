@@ -528,9 +528,9 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             return;
         case 1:
         case 4:
-            func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-            func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-            func_02043464(&mImageIndexFixed, 0x4000, 0x300);
+            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+            ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x300);
             if (mPos.ComputeDistanceTo(&mTargetPos.mUnk_04) != 0) {
                 return;
             }
@@ -538,7 +538,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
                 return;
             }
             mState = 2;
-            func_02043464(&gMovingPieceCount, 0, 1);
+            ApproachTargetValue(&gMovingPieceCount, 0, 1);
             mSpeedPerCall.mUnk_04 = 0;
             mSpeedPerCall.mUnk_08 = 0;
             return;
@@ -546,7 +546,7 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             if (func_0204354c(&mTimer, 0, 1) == 0) {
                 return;
             }
-            func_02043464(&mPos.mUnk_04, -0x30000, 0x10000);
+            ApproachTargetValue(&mPos.mUnk_04, -0x30000, 0x10000);
             return;
     }
 }
@@ -737,7 +737,7 @@ void func_ov128_020db4c8(void) {
             RemovePieceFromList(gSecondTouchedPiece);
             gSecondTouchedPiece = NULL;
             gFirstTouchedPiece = NULL;
-            func_02043464(&gPiecesRemaining, 0, 2);
+            ApproachTargetValue(&gPiecesRemaining, 0, 2);
         }
         v2 = 0;
         if (gActivePieceCountFixed >> 12 <= 0) {
@@ -758,7 +758,7 @@ void func_ov128_020db4c8(void) {
         if (v3 > 20) {
             v3 = 20;
         }
-        func_02043464(&gActivePieceCountFixed, v3 << 12, 2048);
+        ApproachTargetValue(&gActivePieceCountFixed, v3 << 12, 2048);
         v2 = 0;
         if (gActivePieceCountFixed >> 12 <= 0) {
             return;

@@ -130,7 +130,7 @@ void AdvanceSound(void) {
     }
     func_ov130_02123534();
     if (data_ov130_021385a4 >= 0) {
-        func_02043464(&data_ov130_02139654, data_ov130_02139634 << 12, data_ov130_0213964c);
+        ApproachTargetValue(&data_ov130_02139654, data_ov130_02139634 << 12, data_ov130_0213964c);
         MoveVolumeUnlessMuted(&data_ov130_02139668, data_ov130_02139654 >> 12, 0);
         if (data_ov130_02139654 == 0) {
             data_ov130_021385a4 = -1;
@@ -196,7 +196,7 @@ void func_ov130_02123588(s32 a) {
 }
 
 void func_ov130_02123534(void) {
-    func_02043464(&data_ov130_02139648, data_ov130_0213859c << 12, data_ov130_0213964c);
+    ApproachTargetValue(&data_ov130_02139648, data_ov130_0213859c << 12, data_ov130_0213964c);
     MoveVolumeUnlessMuted(&data_ov130_02139658, data_ov130_02139648 >> 12, 0);
 }
 

@@ -297,9 +297,9 @@ data_0208ae98 kind:bss addr:0x0208ae98
 gHandler kind:bss addr:0x0208ae9c
 gHandlers kind:bss addr:0x0208aea4
 data_0208aebc kind:bss addr:0x0208aebc
-data_0208af3c kind:bss addr:0x0208af3c
-data_0208af44 kind:bss addr:0x0208af44
-data_0208af84 kind:bss(size=0x100) addr:0x0208af84
+gFlags kind:bss addr:0x0208af3c
+gFlagTimerBits kind:bss addr:0x0208af44
+gFlagTimers kind:bss(size=0x100) addr:0x0208af84
 gEntryId kind:bss(size=0x1) addr:0x0208b084
 data_0208b088 kind:bss addr:0x0208b088
 data_0208b08c kind:bss addr:0x0208b08c

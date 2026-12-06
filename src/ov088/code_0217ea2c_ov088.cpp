@@ -165,7 +165,7 @@ BOOL AJiku::func_ov088_0217ede8(s32 a) {
         mUnk_4b8 = &AJiku::func_ov088_0217f300;
         func_ov088_0217eeb4();
     } else if (v1 != -1) {
-        if ((data_0208af3c & mUnk_334) != 0) {
+        if ((gFlags & mUnk_334) != 0) {
             SetCurrentFunc(&AJiku::func_ov088_0217ed20, 0);
         }
     }
@@ -180,7 +180,7 @@ BOOL AJiku::func_ov088_0217ed20(s32 a) {
         func_ov088_0217ee80();
         mUnk_4b8 = &AJiku::FlushBufferAndDrawWithModel;
     } else if (v1 != -1) {
-        if (mUnk_688 != 0 && (data_0208af3c & mUnk_334) == 0) {
+        if (mUnk_688 != 0 && (gFlags & mUnk_334) == 0) {
             SetCurrentFunc(&AJiku::func_ov088_0217ede8, 0);
         } else {
             mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_68c;

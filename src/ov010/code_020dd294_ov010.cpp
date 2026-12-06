@@ -148,7 +148,7 @@ BOOL HorizontalMover::AdvanceHiddenState(s32 funcArgument) {
         mUnk_2bd = mStartLimitIndex;
         mBounds.func_ov000_020ab350();
     } else if (step != -1) {
-        if ((data_0208af3c & mUnk_334) != 0) {
+        if ((gFlags & mUnk_334) != 0) {
             SetCurrentFunc(func_ov010_02125f10_inline(), 0);
         }
     }
@@ -205,7 +205,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
         mVelocityX = velocity;
         mOffsetX = offset;
         if (mFlagGated != 0) {
-            if ((data_0208af3c & mUnk_334) == 0) {
+            if ((gFlags & mUnk_334) == 0) {
                 SetCurrentFunc(func_ov010_02125f08_inline(), 0);
             }
         }

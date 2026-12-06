@@ -335,7 +335,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mBounds.func_ov000_020ab3b4();
     u8 flagNumber = data_ov000_020ca2a4.mUnk_00b[0];
     if (flagNumber != 0) {
-        if ((data_0208af3c & ((u64) 1 << (flagNumber - 1))) == 0) {
+        if ((gFlags & ((u64) 1 << (flagNumber - 1))) == 0) {
             mUnk_11d = 0;
             mBounds.func_ov000_020ab350();
         } else {
@@ -378,7 +378,7 @@ BOOL RotatingPlatform::AdvanceNormalState() {
     }
     enabled = 1;
     if (mUnk_33c != 0) {
-        if ((data_0208af3c & ((u64) enabled << (mUnk_33c - 1))) == 0) {
+        if ((gFlags & ((u64) enabled << (mUnk_33c - 1))) == 0) {
             mUnk_11d = 0;
             enabled = 0;
             mBounds.func_ov000_020ab350();

@@ -1525,7 +1525,7 @@ void MultiCharacter::AdvanceTimerThenRestart() {
     mTimer--;
     if (mTimer == 0) {
         if (gIsEnding == 0) {
-            func_02043464(&gFallsRemaining, 0, 1);
+            ApproachTargetValue(&gFallsRemaining, 0, 1);
             func_ov130_021232a8(245);
             if (gFallOutCallback != 0) {
                 gFallOutCallback(this);
@@ -1555,7 +1555,7 @@ void MultiCharacter::StartFallOutLaunched() {
 void MultiCharacter::AdvanceFallOutThenRestart() {
     if (mScreenPosY > 224) {
         if (gIsEnding == 0) {
-            func_02043464(&gFallsRemaining, 0, 1);
+            ApproachTargetValue(&gFallsRemaining, 0, 1);
             func_ov130_021232a8(245);
             if (gFallOutCallback != 0) {
                 gFallOutCallback(this);
@@ -1563,12 +1563,12 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
         }
         StartHiddenTimer();
     }
-    func_02043464(&mVelocity.y, -16384, 512);
+    ApproachTargetValue(&mVelocity.y, -16384, 512);
 }
 
 void MultiCharacter::AdvanceHandlerAndMove() {
     if (mHandlerFunc != data_ov129_021187b8 && mHandlerFunc != data_ov129_021187c0) {
-        func_02043464(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
+        ApproachTargetValue(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
     }
     mPos.func_ov000_020a0aac_inline(mVelocity);
     (this->*mHandlerFunc)();

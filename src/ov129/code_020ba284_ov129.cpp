@@ -87,7 +87,7 @@ void UnkStruct_020ba4b8::AdvanceTimerAndHandlerFunc() {
     if (mState == -1) {
         return;
     }
-    func_02043464(&mTimer, 0, 1);
+    ApproachTargetValue(&mTimer, 0, 1);
     if (mHandlerFunc == 0) {
         return;
     }

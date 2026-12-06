@@ -119,7 +119,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             velocityDirection.x = mVelocity.x;
             velocityDirection.y = mVelocity.y;
             velocityDirection.z = mVelocity.z;
-            UnkStruct_02039208 unitVelocity = velocityDirection.func_02045908();
+            UnkStruct_02039208 unitVelocity = velocityDirection.Normalize();
             reverseDirection[0] = -unitVelocity.x;
             reverseDirection[1] = -unitVelocity.y;
             reverseDirection[2] = -unitVelocity.z;

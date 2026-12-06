@@ -740,7 +740,7 @@ BOOL KoopaJr::func_ov028_0213f328() {
         AdvancePositionByAngle();
         func_ov000_020991f8();
         if (mUnk_560 != 0 && *(u16 *) &mUnk_33c != 0) {
-            if ((mUnk_334 & data_0208af3c) != 0) {
+            if ((mUnk_334 & gFlags) != 0) {
                 SetCurrentFunc(&data_ov028_021415b0);
             }
             mUnk_3f4.mUnk_90.func_0201feb8();
@@ -2029,7 +2029,7 @@ BOOL KoopaJr::AdvanceNormalState() {
     }
     if (mUnk_574 != 0 && mUnk_33c != 0) {
         u32 v1 = mUnk_33c - 1;
-        u64 v2 = data_0208af3c;
+        u64 v2 = gFlags;
         if ((v2 & (1ULL << v1)) != 0) {
             mUnk_56c = 1;
             SetCurrentFunc(&data_ov028_02141538);

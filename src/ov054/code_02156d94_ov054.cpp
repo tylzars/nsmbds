@@ -62,7 +62,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
             }
         } else {
             if (*(u16 *) &mUnk_33c != 0) {
-                if ((mUnk_334 & data_0208af3c) != 0) {
+                if ((mUnk_334 & gFlags) != 0) {
                     mUnk_408 = 1;
                 }
             }
@@ -85,7 +85,7 @@ s32 UnkStruct_0216d4f0::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mUnk_3f8 = (v1 >> 28) & 0xf;
     if (mUnk_3f8 == 0 && data_ov000_020ca2a4.mUnk_00 != 0) {
-        if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             return 0;
         }
     }

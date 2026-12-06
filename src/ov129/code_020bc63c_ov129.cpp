@@ -29,11 +29,11 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     if (mIsTouchEnabled == 0) {
         return;
     }
-    if (func_02043464(&mOffsetY, 0, 0x8000) == 0) {
+    if (ApproachTargetValue(&mOffsetY, 0, 0x8000) == 0) {
         return;
     }
     if (mHasGivenUp != 0) {
-        if (func_02043464(&mGiveUpTimer, 0, 1) == 0) {
+        if (ApproachTargetValue(&mGiveUpTimer, 0, 1) == 0) {
             return;
         }
         data_ov129_021219b4++;

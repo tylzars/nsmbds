@@ -219,7 +219,7 @@ BOOL WCannon::func_ov089_0217f14c() {
                     StartSoundId(0x140, &mUnk_5c);
                 }
                 UnkStruct_02039208 v2 = ComputeVectorDifference(&mUnk_544, &mUnk_534);
-                v2.func_02045908();
+                v2.Normalize();
                 s16 v4[3];
                 v4[0] = v2.x;
                 v4[1] = v2.y;

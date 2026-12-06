@@ -445,7 +445,7 @@ void Character::StartFallOut() {
 void Character::AdvanceFallOut() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
-        func_02043464(&gCharacterFallsRemaining, 0, 1);
+        ApproachTargetValue(&gCharacterFallsRemaining, 0, 1);
         func_ov130_021232a8(245);
         AddFallMarker(mScreenPosX, 192);
         StartHiddenTimer();
@@ -460,7 +460,7 @@ void Character::AdvanceFallOut() {
 }
 
 void Character::AdvanceHandlerAndMove() {
-    func_02043464(&mVelocity.y, gMaxFallVelocityY, gFallGravity);
+    ApproachTargetValue(&mVelocity.y, gMaxFallVelocityY, gFallGravity);
     AddVector(&mPos, &mVelocity);
     (this->*mHandlerFunc)();
     data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);

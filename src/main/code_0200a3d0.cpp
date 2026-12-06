@@ -248,12 +248,12 @@ u32 func_0200a6e4(s32 a) {
     return r;
 }
 
-void func_0200a594(void) {
+void UpdateInputAndRepeatBits(void) {
     s32 i;
     unsigned long k;
     s32 j;
-    u32 v;
-    u32 b;
+    u32 pressedBits;
+    u32 bitMask;
 
     data_02087630 = 0;
     if (data_020887e0 != 0) {
@@ -267,19 +267,19 @@ void func_0200a594(void) {
         func_0200a508(i, func_0200e854(i));
     }
     for (k = 0; k < 4; k++) {
-        v = data_02087650[k].mPressedBits;
+        pressedBits = data_02087650[k].mPressedBits;
         j = 0;
         gRepeatBits[k] = j;
         for (; j < 16; j++) {
-            b = 1 << j;
-            if (b & v) {
-                gRepeatBits[k] |= b;
+            bitMask = 1 << j;
+            if (bitMask & pressedBits) {
+                gRepeatBits[k] |= bitMask;
                 gRepeatTimers[k] = 16;
-            } else if (b & data_02087650[k].mDownBits) {
+            } else if (bitMask & data_02087650[k].mDownBits) {
                 if (gRepeatTimers[k] != 0) {
                     gRepeatTimers[k]--;
                 } else {
-                    gRepeatBits[k] |= b;
+                    gRepeatBits[k] |= bitMask;
                     gRepeatTimers[k] = 8;
                 }
             }

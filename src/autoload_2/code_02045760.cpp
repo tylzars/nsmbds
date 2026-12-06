@@ -176,7 +176,7 @@ UnkStruct_02039208 UnkStruct_02039208::SetToCrossProduct(Vec3 *b, Vec3 *c) {
     return *this;
 }
 
-UnkStruct_02039208 UnkStruct_02039208::func_02045908() {
+UnkStruct_02039208 UnkStruct_02039208::Normalize() {
     VEC_Normalize(this, this);
     return *this;
 }
@@ -185,7 +185,7 @@ BOOL UnkStruct_02039208::TryNormalize() {
     if (x == 0 && y == 0 && z == 0) {
         return 0;
     }
-    func_02045908();
+    Normalize();
     return 1;
 }
 

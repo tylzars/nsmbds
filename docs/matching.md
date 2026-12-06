@@ -128,7 +128,7 @@
   `u32` local, scaled after the stores (UnkStruct_020f7968::SetupRandomObstacles).
 - An element's address made again for one read after a use through a kept address, or the same element address computed
   twice (`mla` again, an index not stepped with the loop) -> one of the reads indexes with `(u32) i`
-  (UnkStruct_020ccd94::SetupRandomObstacles, UnkStruct_020b2408::func_ov000_020bc884).
+  (UnkStruct_020ccd94::SetupRandomObstacles, UnkStruct_020b2408::LoadBg1AndBg3ScreenData).
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
   `table[w]` and `table[(u32) w]` (UnkStruct_020f9824::RefreshCellsAndScramble).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
@@ -193,7 +193,7 @@
 - A table pointer kept in a register -> the table indexed directly, not a local copy of its address
   (SegmentChain::UpdateSegmentsAndOffsets).
 - A masked value on the stack above a shared address -> written twice, not in a local
-  (UnkStruct_020b2408::func_ov000_020bc884).
+  (UnkStruct_020b2408::LoadBg1AndBg3ScreenData).
 - Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mUnk_5be[i]`, no pointer
   local, and a vector's fields passed as `&e.x` (UpdateTransition).
 - `add rX, rY, #0x7800` for a store made before the stored value, or the strides of nested arrays multiplied in another
@@ -575,7 +575,7 @@
   the register of j (func_0201f624).
 - A loop counter in another register -> declared in the `for` (UnkStruct_020b2408::func_ov000_020b1194).
 - A counter kept on the stack -> the pointer stepped before the counter in the loop header (`g++, i++`), the counter
-  variable shared with an earlier loop (UnkStruct_020b2408::func_ov000_020bc884).
+  variable shared with an earlier loop (UnkStruct_020b2408::LoadBg1AndBg3ScreenData).
 - One stepped pointer's `add` between the counter's step and its compare, the other's after the compare -> the pointer
   steps are in the `for` increment, after the counter's (func_ov000_020b16a0).
 - The counter of an inner loop set before the values worked out ahead of the loop -> set it as a statement before them,
@@ -726,7 +726,7 @@
   subscript; `u32` and `s32` indexes are converted at each use and the converted value gets its own register
   (BuildAndUploadOam).
 - A counter compared unsigned that is made before the loop as two values (an address of the loop kept in it while a
-  constant address is moved out) -> the counter is `unsigned long`, not `u32` (func_0200a594).
+  constant address is moved out) -> the counter is `unsigned long`, not `u32` (UpdateInputAndRepeatBits).
 - A small unsigned index used for several tables, taking its register before the loads beside it -> a `long` local set
   from the cast value, `long i = (u8) (a + b * 2);`; a `u8`, `s32` or `u32` index changes the registers
   (BalloonTeresa::func_ov071_02176a20).
@@ -740,7 +740,7 @@
   (UnkStruct_020d2264::func_v0, UnkStruct_020e67ec::func_ov008_020d0a58).
 - Two tables four bytes apart, both indexed with the stride of one class -> two members of one array of that class; use
   its setter, `data_ov000_020cc14c[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
-  (func_ov000_020bffdc, func_ov000_020c090c, func_0201df90).
+  (func_ov000_020bffdc, LoadSubScreenGraphics, func_0201df90).
 - Two byte tables one byte apart, indexed with `x * 2` -> an array of a two-byte struct indexed with `x`; the plain
   element type differs in registers from the `x * 2` form (func_ov054_02164a84).
 - An index that needs `i + 1` in one place and `i` in another, or `[1].field` beside `.field` -> the array starts at

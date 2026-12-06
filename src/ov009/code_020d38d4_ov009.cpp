@@ -32,7 +32,7 @@ static inline Vec3 *func_ov009_020d3a94_inline(UnkStruct_02039208 *p) {
 }
 
 static inline void func_ov009_020daaec_inline1(UnkStruct_02039208 &v) {
-    v.func_02045908();
+    v.Normalize();
 }
 
 static inline void func_ov009_020daaec_inline2(s32 a, const UnkStruct_02039208 &v) {

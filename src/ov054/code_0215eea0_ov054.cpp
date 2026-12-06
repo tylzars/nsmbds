@@ -39,10 +39,10 @@ void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
     if ((data_02085acc & 0x20) == 0) {
         LoadFileTableToObjVramOnce(16);
     }
-    func_ov000_020a1758();
+    RunCallbacksAndSavePaletteState();
     *(u32 *) &data_02087710 = data_02087700;
-    data_ov000_020cad40->func_ov000_020adff0();
-    data_ov000_020cad40->func_ov000_020ae384();
+    data_ov000_020cad40->LoadFilesAndUploadBgPalettes();
+    data_ov000_020cad40->SetGraphicsModeAndBgControl();
     data_ov000_020ca8d4 = func_02009c64(0x788, 0);
     data_ov000_020ca8cc = func_02009c64(func_02017190(3), 0);
     func_ov000_020bd5ac();
@@ -62,7 +62,7 @@ void func_ov054_0215eea0(u32 a) {
     func_0201ec88(v1);
     func_0204dad8(func_02020260(gCurrentSlot));
     if ((data_02085acc & 0x20) == 0) {
-        func_020119e8();
+        CreatePlayerHeapOrLoadSequences();
     } else {
         func_02011988();
     }
@@ -98,5 +98,5 @@ void func_ov054_0215eea0(u32 a) {
     SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[1], 1);
     func_0201df90(0, 0, 0);
     func_0201df90(1, 0, 0);
-    func_02011b84();
+    LoadGroupWhenIdDiffers();
 }

@@ -16,7 +16,7 @@ extern "C" const Unk020c2544 data_ov000_020c2544[6] = {
 };
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b) {
-    b->func_02045908();
+    b->Normalize();
     data_ov000_020caa84[a].x = b->x;
     data_ov000_020caa84[a].y = b->y;
     data_ov000_020caa84[a].z = b->z;
@@ -28,7 +28,7 @@ void SetLightAndMaterialFromTable(u32 tableIndex) {
     }
     const Unk020c2544 *row = &data_ov000_020c2544[tableIndex];
     UnkStruct_02039208 lightVector(row->mUnk_00, row->mUnk_02, row->mUnk_04);
-    lightVector.func_02045908();
+    lightVector.Normalize();
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, row->mUnk_06);
     func_ov000_020a3c40(0, &UnkStruct_02039208(lightVector.x, lightVector.y, lightVector.z));

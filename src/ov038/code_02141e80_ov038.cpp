@@ -65,7 +65,7 @@ BOOL Crow::func_ov038_021429cc() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4d8 = mUnk_4d8 + 0x100000;
-        func_02043464(&mUnk_b4, data_ov038_021432e0[mUnk_2bd], 0x20);
+        ApproachTargetValue(&mUnk_b4, data_ov038_021432e0[mUnk_2bd], 0x20);
         mUnk_cc.x = MUL_FIXED12_ROUNDED(mUnk_b4, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2 + 1]);
         mUnk_cc.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) (mUnk_4d8 >> 12) >> 4) * 2]);
         func_ov000_020a0a70();

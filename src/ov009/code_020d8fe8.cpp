@@ -137,14 +137,14 @@ void UnkStruct_020d8fe8::func_ov009_020d90c8() {
         mAngleY = 0x4000;
         return;
     }
-    func_02043464(&mAmplitudeX, 0x333, 4);
+    ApproachTargetValue(&mAmplitudeX, 0x333, 4);
     mAngleY = mAngleY + (((AdvanceRandomAndSetCaller() >> 16) & 0x7ff) + 0x100);
 }
 
 void UnkStruct_020d8fe8::func_ov009_020d9060() {
     const Unk020d9930 *v1 = &data_ov009_020d9930[mTableIndex];
     func_020433f8(&mAngleX, v1->mTargetAngleX, 0x550);
-    func_02043464(&mScale, 0, 10);
+    ApproachTargetValue(&mScale, 0, 10);
     if (mPos.x > 0x120000 || mPos.x < -0x20000) {
         mState = 0;
         mAmplitudeX = 0;

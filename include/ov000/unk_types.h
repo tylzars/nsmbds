@@ -102,7 +102,7 @@ public:
     void func_ov000_020bd6b4();
     void func_ov000_020bd870(s32 b);
     void func_ov000_020bd8b0();
-    void func_ov000_020bdaec(s32 b);
+    void LoadSubScreenGraphics(s32 b);
     void InitSubScreen();
 };
 

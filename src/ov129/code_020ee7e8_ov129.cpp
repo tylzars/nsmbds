@@ -153,11 +153,11 @@ void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
     if (mPlayerPieces[1].IsAnyPieceBusy() != 0) {
         return;
     }
-    if (func_02043464(&mSecondTimer, 0, 1) == 0) {
+    if (ApproachTargetValue(&mSecondTimer, 0, 1) == 0) {
         return;
     }
     mSecondTimer = 60;
-    if (func_02043464(&mCountdownSecondsRemaining, 0, 1) != 0) {
+    if (ApproachTargetValue(&mCountdownSecondsRemaining, 0, 1) != 0) {
         func_ov130_021232bc(21);
         mPlayerPieces[0].mActivePieceCountPerCall = 4096;
         mPlayerPieces[1].mActivePieceCountPerCall = 4096;
@@ -191,9 +191,9 @@ void UnkStruct_020f07e4::EnterRoundState() {
 }
 
 void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
-    if (func_02043464(&mSecondTimer, 0, 1) != 0) {
+    if (ApproachTargetValue(&mSecondTimer, 0, 1) != 0) {
         mSecondTimer = 60;
-        if (func_02043464(&mSecondsRemaining, 0, 1) != 0) {
+        if (ApproachTargetValue(&mSecondsRemaining, 0, 1) != 0) {
             func_ov130_021232a8(70);
             EndRound();
             return;
@@ -208,7 +208,7 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
         } else if (secondsRemaining <= 10) {
             func_ov130_021232a8(69);
         }
-        if (func_02043464(&mSecondsUntilRefill, 0, 1) != 0) {
+        if (ApproachTargetValue(&mSecondsUntilRefill, 0, 1) != 0) {
             mSecondsUntilRefill = 8;
             mPlayerPieces[0].mIsRefillDone = 0;
             mPlayerPieces[1].mIsRefillDone = 0;
@@ -678,9 +678,9 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             break;
         case 1:
         case 4:
-            func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-            func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-            func_02043464(&mImageIndexFixed, 0x4000, 0x300);
+            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+            ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x300);
             if (mPos.ComputeDistanceTo(&mTargetPos.mUnk_04) != 0) {
                 return;
             }
@@ -699,13 +699,13 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             break;
         case 5:
             if (func_0204354c(&mTimer, 0, 1) != 0) {
-                func_02043464(&mPos.mUnk_04, -196608, 65536);
+                ApproachTargetValue(&mPos.mUnk_04, -196608, 65536);
             }
             break;
         case 6:
-            func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-            func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-            func_02043464(&mImageIndexFixed, 0, 0x300);
+            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+            ApproachTargetValue(&mImageIndexFixed, 0, 0x300);
             if (func_0204354c(&mTimer, 0, 1) == 0) {
                 return;
             }
@@ -994,7 +994,7 @@ void PlayerPieces::AdvancePieces() {
             mSecondTouchedPiece->StartFlyToReserve(mOtherPlayerPieces, 24);
             mSecondTouchedPiece = 0;
             mFirstTouchedPiece = mSecondTouchedPiece;
-            func_02043464(&mPiecesRemaining, 0, 2);
+            ApproachTargetValue(&mPiecesRemaining, 0, 2);
         }
         for (s16 i = 0; i < (mActivePieceCountFixed >> 12); i++, piece = piece->mNextPiece) {
             if (piece == 0) {
@@ -1009,7 +1009,7 @@ void PlayerPieces::AdvancePieces() {
         if (pieceLimit > 20) {
             pieceLimit = 20;
         }
-        func_02043464(&mActivePieceCountFixed, pieceLimit << 12, mActivePieceCountPerCall);
+        ApproachTargetValue(&mActivePieceCountFixed, pieceLimit << 12, mActivePieceCountPerCall);
         for (s16 i = 0; i < (mActivePieceCountFixed >> 12); i++, piece = piece->mNextPiece) {
             if (piece == 0) {
                 break;
@@ -1059,7 +1059,7 @@ BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
         return 1;
     }
     lastPiece->RemovePieceFromList();
-    func_02043464(&mPiecesRemaining, 0, 1);
+    ApproachTargetValue(&mPiecesRemaining, 0, 1);
     lastPiece->StartFlyToReserve(this, 16);
     func_ov130_021232bc(262);
     return 0;

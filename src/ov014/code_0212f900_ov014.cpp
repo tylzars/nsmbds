@@ -838,7 +838,7 @@ BOOL Kuribo::func_ov014_02131544() {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if ((data_0208af3c & ((u64) 1 << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline16(), 0);
             mUnk_760 |= 0x80000001;
             data_ov000_020cac80 = 3;

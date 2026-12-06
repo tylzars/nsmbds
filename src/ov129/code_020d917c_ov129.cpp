@@ -416,7 +416,7 @@ void UnkStruct_020d917c::StartOwnOffsetMove() {
 }
 
 void UnkStruct_020d917c::AdvanceOwnOffsetMove() {
-    if (func_02043464(&mOwnOffsetPos.mUnk_08, -0x70000, 0x6000) == 0) {
+    if (ApproachTargetValue(&mOwnOffsetPos.mUnk_08, -0x70000, 0x6000) == 0) {
         return;
     }
     CountRoundAndStartReveal();
@@ -817,8 +817,8 @@ void UnkStruct_020d9314::AdvanceByState() {
             func_0204354c(&mTimer, 0, 1);
             return;
         }
-        BOOL isTopReached = func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 && isTopReached != 0) {
+        BOOL isTopReached = ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 && isTopReached != 0) {
             if (mPlayerIndex != data_020887f0) {
                 func_ov130_021232a8(264);
             }
@@ -827,17 +827,17 @@ void UnkStruct_020d9314::AdvanceByState() {
         }
     }
     if (mIsFaceUp != 0) {
-        func_02043464(&mImageIndexFixed, 16384, 512);
+        ApproachTargetValue(&mImageIndexFixed, 16384, 512);
     } else {
-        func_02043464(&mImageIndexFixed, 0, 512);
+        ApproachTargetValue(&mImageIndexFixed, 0, 512);
     }
     if (mState == 3) {
-        func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08 - 65536, 8192);
+        ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08 - 65536, 8192);
         return;
     }
     if (mState == 4) {
-        BOOL isTopReachedAgain = func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04) == 0) {
+        BOOL isTopReachedAgain = ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04) == 0) {
             return;
         }
         if (isTopReachedAgain == 0) {
@@ -849,11 +849,11 @@ void UnkStruct_020d9314::AdvanceByState() {
         return;
     }
     if (mState == 2) {
-        func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, 16384);
+        ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, 16384);
         return;
     }
     if (mState == 6) {
-        func_02043464(&mPos.mUnk_08, 524288, 24576);
+        ApproachTargetValue(&mPos.mUnk_08, 524288, 24576);
         return;
     }
     if (mState != 7) {
@@ -862,7 +862,7 @@ void UnkStruct_020d9314::AdvanceByState() {
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         return;
     }
-    func_02043464(&mPos.mUnk_04, mOffLeftPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_04, mOffLeftPos.mUnk_04, mSpeedPerCall.mUnk_04);
 }
 
 void UnkStruct_020d9314::DrawAtOffset(UnkStruct_020391e8 *offsetPos) {

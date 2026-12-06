@@ -100,7 +100,7 @@ BOOL UnkStruct_02132378::func_ov012_0213158c(s32 a) {
         mUnk_5c.z = mUnk_51c.z;
         mUnk_430.AddToList();
         StartScaleWave();
-    } else if ((data_0208af3c & mUnk_334) != 0) {
+    } else if ((gFlags & mUnk_334) != 0) {
         if (((mUnk_08 & 0x100000) >> 20) != 0) {
             SetCurrentFunc(&UnkStruct_02132378::func_ov012_021314d0, 0);
         } else {
@@ -115,7 +115,7 @@ BOOL UnkStruct_02132378::func_ov012_021314d0(s32 a) {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
     } else if (s != -1) {
-        if (mUnk_52c != 0 && (data_0208af3c & mUnk_334) == 0) {
+        if (mUnk_52c != 0 && (gFlags & mUnk_334) == 0) {
             SetCurrentFunc(&UnkStruct_02132378::func_ov012_0213158c, 0);
         } else {
             if (func_ov012_02131734() != 0) {
@@ -133,7 +133,7 @@ BOOL UnkStruct_02132378::func_ov012_021313fc(s32 a) {
         mCurrentFuncStep = s + 1;
         func_ov012_02131660();
     } else if (s != -1) {
-        if (mUnk_52c != 0 && (data_0208af3c & mUnk_334) == 0) {
+        if (mUnk_52c != 0 && (gFlags & mUnk_334) == 0) {
             SetCurrentFunc(&UnkStruct_02132378::func_ov012_0213158c, 0);
         } else {
             mUnk_4a0.AdvanceUnlessStopped();
@@ -164,7 +164,7 @@ s32 UnkStruct_02132378::TryInitOnCreate() {
         mUnk_51c.x = mUnk_5c.x;
         mUnk_51c.y = mUnk_5c.y;
         mUnk_51c.z = mUnk_5c.z;
-        if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             mUnk_430.AddToList();
             SetScaleFull();
             if (((f & 0x100000) >> 20) != 0) {

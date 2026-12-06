@@ -220,7 +220,7 @@ s32 UnkStruct_020a1d3c::TryInitOnCreate() {
 
 void InitMainScreenVram(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
-    func_0201df50();
+    ClearFlagsAndTimers();
     func_02012768();
     func_02044308(&data_02085a70, data_02085ac0);
     BOOL e = data_02085a84 != 0;
@@ -935,7 +935,7 @@ void func_ov000_020a183c(s32 a, u32 b) {
     data_02085a20 = 2;
 }
 
-void func_ov000_020a1758(void) {
+void RunCallbacksAndSavePaletteState(void) {
     u16 *p;
     s32 i;
 
@@ -966,7 +966,7 @@ void func_ov000_020a1758(void) {
     NNS_GfdGetFrmPlttVramState(data_ov000_020ca8d8);
 }
 
-void func_ov000_020a1730(void) {
+void RestoreFramePaletteVramState(void) {
     func_02056c9c(data_ov000_020ca988);
     NNS_GfdSetFrmPlttVramState(data_ov000_020ca8d8);
 }
@@ -978,7 +978,7 @@ void func_ov000_020a16f0(void) {
     func_02044f34(data_0208b730);
 }
 
-void func_ov000_020a16a8(u8 a) {
+void UploadExtendedPalettes(u8 a) {
     s32 i = func_ov000_020baa2c(a);
     UploadMainBgExtendedPalette(data_ov000_020c6d54[0][i], 0x4000);
     UploadMainObjExtendedPalette(data_ov000_020c6d54[0][i], 0);

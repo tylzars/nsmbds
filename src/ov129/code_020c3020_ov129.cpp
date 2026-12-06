@@ -109,7 +109,7 @@ void StartSpreadLaunchTimers() {
 }
 
 void AddObjectAndStartTimer() {
-    func_02043464(&gObjectCount, gObjectCountLimit, 1);
+    ApproachTargetValue(&gObjectCount, gObjectCountLimit, 1);
     for (s32 i = 0; i < gObjectCount; i++) {
         if (gObjectArray[i].mHandlerFunc == data_ov129_0211893c) {
             gObjectArray[i].StartTimerBeforeShowAndLaunch(i * 20);

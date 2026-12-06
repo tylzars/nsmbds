@@ -648,7 +648,7 @@ BOOL ThunderJugem::func_ov017_021319b0() {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
     } else if (s != -1) {
-        if ((data_0208af3c & ((u64) 1 << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) != 0) {
             mUnk_120.func_ov000_020a46bc();
             mUnk_581 = 0;
             mUnk_11d = 1;

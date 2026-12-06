@@ -12,4 +12,4 @@ void func_020014ec(void);
 void func_0200163c(void);
 void func_02001698(void);
 void func_020013c8(void);
-BOOL func_02001270(void);
+BOOL TryCreateMessageThread(void);

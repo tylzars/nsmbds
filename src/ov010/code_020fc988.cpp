@@ -5912,7 +5912,7 @@ BOOL UnkStruct_021284e8::AdvancePlaceAtEntrance(s32 flag) {
                     }
                     mUnk_2be = data_0208b0a0[slot]->mUnk_12;
                     if (isCurrentSlot != 0) {
-                        func_ov000_020a16a8(mUnk_2be);
+                        UploadExtendedPalettes(mUnk_2be);
                         func_ov010_020ce624(slot);
                     }
                     ResetSlotZoom(func_0201e460(data_0208b094[slot]), (u8) slot);
@@ -5930,7 +5930,7 @@ BOOL UnkStruct_021284e8::AdvancePlaceAtEntrance(s32 flag) {
                     data_ov000_020cad40->func_ov000_020bbbdc(&data_ov000_020caeb8[slot], (u16) slot, 0);
                     mActionFuncStep++;
                     if (!func_ov010_0211870c_inline2(data_02085a84)) {
-                        func_02011b84();
+                        LoadGroupWhenIdDiffers();
                     }
                     if ((u8) (data_0208b098[slot] & 8) == 0) {
                         func_ov011_0212c170();

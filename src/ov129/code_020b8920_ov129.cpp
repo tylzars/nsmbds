@@ -284,7 +284,7 @@ s32 UnkStruct_020b9698::TryPassExecuteGate() {
     }
     for (i = 0; i < 4; i++) {
         if (data_02088854[i] & 2) {
-            if (func_02043464(&gPlayerOrder[i], data_02088804, 1)) {
+            if (ApproachTargetValue(&gPlayerOrder[i], data_02088804, 1)) {
                 gPlayerOrder[i] = 0;
             }
         }

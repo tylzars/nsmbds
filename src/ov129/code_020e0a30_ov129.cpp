@@ -204,7 +204,7 @@ void UnkStruct_020e0a30::InitChainsAndTarget() {
 }
 
 void UnkStruct_020e0a30::AdvanceStartTimerThenEnterTouch() {
-    if (func_02043464(&mStartTimer, 0, 1)) {
+    if (ApproachTargetValue(&mStartTimer, 0, 1)) {
         EnterTouch();
     }
 }
@@ -215,7 +215,7 @@ void UnkStruct_020e0a30::EnterTouch() {
 }
 
 BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
-    if (!func_02043464(&mPlayerMissTimers[playerIndex], 0, 1)) {
+    if (!ApproachTargetValue(&mPlayerMissTimers[playerIndex], 0, 1)) {
         return 0;
     }
     if (func_ov129_020e37f8_inline(playerIndex)) {
@@ -269,11 +269,11 @@ void UnkStruct_020e0a30::AdvanceTouchOrCountdown() {
             break;
         }
     }
-    if (!func_02043464(&mSecondTimer, 0, 1)) {
+    if (!ApproachTargetValue(&mSecondTimer, 0, 1)) {
         return;
     }
     mSecondTimer = 60;
-    if (func_02043464(&mSecondsRemaining, 0, 1)) {
+    if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
         func_ov130_021232a8(142);
         func_ov130_02122d50();
         EnterReveal();
@@ -913,7 +913,7 @@ void UnkStruct_020e0b50::UpdateSpeedAndHandlerFunc() {
         if (mSpeed < 2560) {
             speedPerCall >>= 2;
         }
-        func_02043464(&mSpeed, mTargetSpeed, speedPerCall);
+        ApproachTargetValue(&mSpeed, mTargetSpeed, speedPerCall);
         UnkStruct_020391e8 pushVector(0, -mSpeed);
         pushVector.Rotate(mSegmentAngle[1]);
         mSegmentPos[1].mUnk_04 += pushVector.mUnk_04;
@@ -977,7 +977,7 @@ void UnkStruct_020e0b50::AdvanceReactionStartTimerThenReact() {
 }
 
 void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
-    func_02043464(&mUnk_5c, 0, 512);
+    ApproachTargetValue(&mUnk_5c, 0, 512);
     if (func_0204354c(&mTimer, 0, 1)) {
         if (mResumeHandlerFunc == data_ov129_02119d74) {
             mIsStiff = 1;

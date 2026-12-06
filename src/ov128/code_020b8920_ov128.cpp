@@ -511,7 +511,7 @@ s32 UnkStruct_020bb3b4::TryPassExecuteGate() {
             return 0;
         }
     }
-    func_02043464(&mShownAmount, mTargetAmount, data_0203996c);
+    ApproachTargetValue(&mShownAmount, mTargetAmount, data_0203996c);
     mUnk_7c++;
     if (mUnk_7c >= 40) {
         mUnk_7c = 0;
@@ -662,7 +662,7 @@ void UnkStruct_020bb3b4::AdvanceButtons() {
     if (mButtonChoice < 0) {
         return;
     }
-    if (!func_02043464(&mButtonChoiceProgress, 0x10000, 0x1000)) {
+    if (!ApproachTargetValue(&mButtonChoiceProgress, 0x10000, 0x1000)) {
         return;
     }
     if (!func_0204354c(&mButtonChoiceRemaining, 0, 1)) {

@@ -331,7 +331,7 @@ void UnkStruct_020c970c::AdvanceCardsAndTotalPosX() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (data_02088854[i] & 2) {
-            func_02043464(&mTotalPosX[i], mTotalTargetPosX[i], 0x4000);
+            ApproachTargetValue(&mTotalPosX[i], mTotalTargetPosX[i], 0x4000);
         }
     }
 }
@@ -607,7 +607,7 @@ void UnkStruct_020c970c::AdvanceInitialHandOut() {
         data_0208b594 |= 8;
         mIsOtherPlayersShown = 1;
     }
-    if (!func_02043464(&mHandOutIntroTimer, 0, 1)) {
+    if (!ApproachTargetValue(&mHandOutIntroTimer, 0, 1)) {
         if (mHandOutIntroTimer == 1) {
             RemoveButtonsOfKind(47);
         } else if (mHandOutIntroTimer == 119) {

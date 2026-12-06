@@ -22,13 +22,13 @@ BOOL StartSoundId(u32 a, UnkStruct_02039208 *b);
 
 s32 func_0201e020(s32 a);
 
-void func_020119e8(void);
+void CreatePlayerHeapOrLoadSequences(void);
 void func_02011acc(void);
 void ResetHeapAndLoadGroupOne(void);
-void func_02011b84(void);
+void LoadGroupWhenIdDiffers(void);
 void ResetHeapLoadSeqListAndGroupZero(u32 *a);
 void ResetHeapAndLoadSeqAndGroupZero(s32 a);
-void func_02011c64(void);
+void LoadGroupSixAndSetPlayableCountTwo(void);
 void ResetHeapAndLoadSeqAndGroupLists(const u32 *a, const u32 *b);
 void ResetHeapAndLoadSeqAndGroup(s32 a, s32 b);
 void ResetHeapAndLoadGroup(s32 a);
@@ -50,8 +50,8 @@ void StartSoundIdStacked(u32 a, UnkStruct_02039208 *b);
 void StartSoundIdUnlessRunningWithVolume(u32 a, UnkStruct_02039208 *b, s32 c);
 void StartSoundIdUnlessRunning(u32 a, UnkStruct_02039208 *b);
 void StartSoundIdWithVolume(u32 a, UnkStruct_02039208 *b, s32 c);
-void func_020123d8(void);
-void func_020125c4(void);
+void UpdateSoundRequest(void);
+void SetCurrentSoundArchiveToZero(void);
 void InitSoundArchiveOnMemory(void);
 void InitSoundHeapAndCapture(void);
 void func_02012624(void);

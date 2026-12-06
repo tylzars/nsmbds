@@ -184,7 +184,7 @@ s32 BigIronBall::TryInitOnCreate() {
         return 0;
     }
     if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-        if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             return 0;
         }
     }

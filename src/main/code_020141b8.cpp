@@ -118,17 +118,17 @@ void func_0201739c(void) {
 }
 
 void func_02017314(void) {
-    func_0200a594();
+    UpdateInputAndRepeatBits();
     func_02006fac();
     data_0208adbc->func_02018060();
     data_0208b668++;
     SuspendUntilIrqCountReached();
     func_02010094();
-    func_020123d8();
+    UpdateSoundRequest();
     func_02014a30();
     func_02006f6c();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
-    func_0200a594();
+    UpdateInputAndRepeatBits();
     func_02006fac();
     data_0208adbc->func_02018060();
     data_0208b668++;
@@ -136,10 +136,10 @@ void func_02017314(void) {
 
 s32 func_02017274(void) {
     func_02010094();
-    func_020123d8();
+    UpdateSoundRequest();
     func_02014a30();
     func_02006f6c();
-    func_0200a594();
+    UpdateInputAndRepeatBits();
     func_02006fac();
     data_0208adbc->func_02018060();
     if (!func_02017274_inline()) {

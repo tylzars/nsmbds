@@ -378,7 +378,7 @@ BOOL Bosspuku::func_ov018_02131690(s32 a) {
         mUnk_4c8.z = mUnk_5c.z;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        if ((mUnk_334 & data_0208af3c) != 0) {
+        if ((mUnk_334 & gFlags) != 0) {
             func_ov010_0211f2ec(GetObjectBySlot(0));
             mUnk_4e8 = data_ov000_020cae1c[0];
             mUnk_4ec = mUnk_4e8 + 0x100000;

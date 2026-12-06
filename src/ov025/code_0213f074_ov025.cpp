@@ -99,7 +99,7 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
         mUnk_1048 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if ((mUnk_334 & data_0208af3c) != 0) {
+        if ((mUnk_334 & gFlags) != 0) {
             if (mUnk_11d == 0) {
                 mUnk_11d = 1;
                 UnkStruct_02039208 v1(mUnk_5c.x + mUnk_8c.x, mUnk_5c.y + mUnk_8c.y, 0x200000);
@@ -321,7 +321,7 @@ s32 Gesso::TryInitOnCreate() {
         mUnk_104e = 3;
     }
     if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
-        if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) == 0) {
+        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) == 0) {
             mUnk_11d = 0;
         }
     }

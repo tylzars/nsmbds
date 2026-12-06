@@ -128,7 +128,7 @@ void UnkStruct_020d0eac::InitChainsAndTarget() {
 }
 
 void UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch() {
-    if (!func_02043464(&mStartTimer, 0, 1)) {
+    if (!ApproachTargetValue(&mStartTimer, 0, 1)) {
         return;
     }
     RemoveButtonsOfKind(47);
@@ -208,11 +208,11 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
             mSecondsRemaining = e;
         }
     }
-    if (!func_02043464(&mSecondTimer, 0, 1)) {
+    if (!ApproachTargetValue(&mSecondTimer, 0, 1)) {
         return;
     }
     mSecondTimer = 60;
-    if (func_02043464(&mSecondsRemaining, 0, 1)) {
+    if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
         func_ov130_021232bc(9);
         EnterReveal();
     }
@@ -268,7 +268,7 @@ void UnkStruct_020d0eac::EnterUntilTimerOrTouch() {
 }
 
 void UnkStruct_020d0eac::AdvanceUntilTimerOrTouch() {
-    func_02043464(&mTimer, 0, 1);
+    ApproachTargetValue(&mTimer, 0, 1);
     if (mTimer >= 120) {
         return;
     }
@@ -878,7 +878,7 @@ void UnkStruct_020d0f3c::UpdateSpeedAndHandlerFunc() {
         if (mSpeed < 2560) {
             a >>= 2;
         }
-        func_02043464(&mSpeed, mTargetSpeed, a);
+        ApproachTargetValue(&mSpeed, mTargetSpeed, a);
         UnkStruct_020391e8 b(0, -mSpeed);
         b.Rotate(mSegmentAngle[1]);
         mSegmentPos[1].mUnk_04 += b.mUnk_04;
@@ -920,7 +920,7 @@ void UnkStruct_020d0f3c::AdvanceWaveAngle() {
 }
 
 void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume() {
-    func_02043464(&mUnk_5c, 0, 512);
+    ApproachTargetValue(&mUnk_5c, 0, 512);
     mTimer--;
     if (mTimer == 0) {
         if (mResumeHandlerFunc == data_ov128_020ff1ac) {
@@ -978,7 +978,7 @@ void UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact() {
 }
 
 void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink() {
-    func_02043464(&mUnk_5c, 0, 512);
+    ApproachTargetValue(&mUnk_5c, 0, 512);
     if (func_0204354c(&mTimer, 0, 1)) {
         if (mResumeHandlerFunc == data_ov128_020ff1dc) {
             mUnk_a8 = 1;

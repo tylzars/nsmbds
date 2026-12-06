@@ -49,7 +49,7 @@ BOOL VerticalQuadMover::AdvanceHiddenState(s32 funcArgument) {
         mUnk_5c.z = mHomePos.z;
         mLimitIndex = mStartLimitIndex;
         ((UnkStruct_02132378 *) this)->StartScaleWave();
-    } else if ((data_0208af3c & mUnk_334) != 0) {
+    } else if ((gFlags & mUnk_334) != 0) {
         SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
     }
     return 1;
@@ -101,7 +101,7 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
         }
         mUnk_5c.y = stepThenVerticalPosition;
         if (mFlagGated != 0) {
-            if ((data_0208af3c & mUnk_334) == 0) {
+            if ((gFlags & mUnk_334) == 0) {
                 SetCurrentFunc(&VerticalQuadMover::AdvanceHiddenState, 0);
             }
         }
@@ -160,7 +160,7 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     u32 flagGated = params & 0x10000000;
     mFlagGated = flagGated;
     if (flagGated != 0) {
-        if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
+        if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             ((UnkStruct_02132378 *) this)->SetScaleFull();
             SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
         } else {

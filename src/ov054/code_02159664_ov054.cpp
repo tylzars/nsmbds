@@ -67,7 +67,7 @@ BOOL UnkStruct_0216dd70::func_ov054_02159c94() {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         func_ov054_02159d0c();
-        if ((mUnk_48c & data_0208af3c) != 0) {
+        if ((mUnk_48c & gFlags) != 0) {
             mUnk_4a6 = 1;
         } else {
             mUnk_4a6 = 0;
@@ -79,7 +79,7 @@ BOOL UnkStruct_0216dd70::func_ov054_02159c94() {
 void UnkStruct_0216dd70::func_ov054_02159bc4() {
     mUnk_4aa = 0;
     mUnk_4a8 = 1;
-    if ((mUnk_48c & data_0208af3c) != 0) {
+    if ((mUnk_48c & gFlags) != 0) {
         mUnk_4a6 = 1;
     } else {
         mUnk_4a6 = 0;
@@ -189,7 +189,7 @@ s32 UnkStruct_0216dd70::TryInitOnCreate() {
     if (v1 != 0) {
         mUnk_4a4 = v1 - 1;
         mUnk_48c = (u64) 1 << mUnk_4a4;
-        if ((mUnk_48c & data_0208af3c) != 0) {
+        if ((mUnk_48c & gFlags) != 0) {
             mUnk_4a6 = 1;
         } else {
             mUnk_4a6 = 0;

@@ -986,8 +986,8 @@ void Die::AdvanceState() {
             func_0204354c(&mTimer, 0, 1);
             return;
         }
-        BOOL a = func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        BOOL b = func_02043464(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+        BOOL a = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
+        BOOL b = ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
         if (b != 0 && a != 0) {
             func_ov130_021232a8(264);
             mState = 2;
@@ -995,38 +995,38 @@ void Die::AdvanceState() {
         }
     }
     if (mIsRevealed != 0) {
-        func_02043464(&mImageIndexFixed, 0x4000, 0x200);
+        ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x200);
     } else {
-        func_02043464(&mImageIndexFixed, 0, 0x200);
+        ApproachTargetValue(&mImageIndexFixed, 0, 0x200);
     }
     u8 c = mState;
     if (c == 3) {
-        func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08 - 0x10000, 0x2000);
+        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08 - 0x10000, 0x2000);
     } else if (c == 5) {
-        BOOL a = func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        BOOL b = func_02043464(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+        BOOL a = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
+        BOOL b = ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
         if (b != 0 && a != 0) {
             func_ov130_021232a8(264);
             mState = 2;
             mIsRevealed = 1;
         }
     } else if (c == 2) {
-        func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, 0x4000);
+        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, 0x4000);
     } else if (c == 4 && mImageIndexFixed == 0) {
-        if (func_02043464(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) != 0) {
+        if (ApproachTargetValue(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) != 0) {
             mPos.mUnk_04 = 0x80000;
             mState = 6;
             mValue = ComputeWeightedPickAndLowerWeight();
         }
     } else if (c == 7) {
-        if (func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, 0x6000) != 0) {
+        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, 0x6000) != 0) {
             mState = 8;
         }
     } else if (c == 9) {
-        func_02043464(&mPos.mUnk_08, 0x80000, 0x6000);
+        ApproachTargetValue(&mPos.mUnk_08, 0x80000, 0x6000);
     } else if (c == 10) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
-            func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
         }
     }
     if (gConfirmEvent != 0) {
@@ -1142,14 +1142,14 @@ void NoTouchDie::AdvanceState() {
         return;
     }
     if (mIsRevealed != 0) {
-        func_02043464(&mImageIndexFixed, 0x4000, 0x200);
+        ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x200);
     } else {
-        func_02043464(&mImageIndexFixed, 0, 0x200);
+        ApproachTargetValue(&mImageIndexFixed, 0, 0x200);
     }
     u8 a = mState;
     if (a == 5) {
-        BOOL b = func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        BOOL c = func_02043464(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+        BOOL b = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
+        BOOL c = ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
         if (b == 0) {
             return;
         }
@@ -1157,28 +1157,28 @@ void NoTouchDie::AdvanceState() {
             mState = 1;
         }
     } else if (a == 4 && mImageIndexFixed == 0) {
-        if (func_02043464(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) == 0) {
+        if (ApproachTargetValue(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) == 0) {
             return;
         }
         mPos.mUnk_04 = 0x80000;
         mState = 6;
         mValue = ComputeWeightedPickAndLowerWeight();
     } else if (a == 7) {
-        if (func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, 0x6000) != 0) {
+        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, 0x6000) != 0) {
             mState = 8;
         }
     } else if (a == 9) {
-        func_02043464(&mPos.mUnk_08, 0x10000, 0x6000);
+        ApproachTargetValue(&mPos.mUnk_08, 0x10000, 0x6000);
     } else if (a == 1) {
         if (mTimer != 0) {
             func_0204354c(&mTimer, 0, 1);
         } else {
-            func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-            func_02043464(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
+            ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
         }
     } else if (a == 10) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
-            func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
         }
     }
 }

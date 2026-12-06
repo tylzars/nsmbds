@@ -246,7 +246,7 @@ void UpdateZoom(void) {
                     factorTarget = data_ov000_020cae24[i];
                 }
                 if (factorTarget != gZoomFactor[i]) {
-                    func_02043464(&gZoomFactor[i], factorTarget, 0x40);
+                    ApproachTargetValue(&gZoomFactor[i], factorTarget, 0x40);
                     changed = 1;
                     if (gZoomFactor[i] == 0x1000) {
                         gZoomFactorCounts[i][j] = 0;
@@ -254,7 +254,7 @@ void UpdateZoom(void) {
                 }
             } else {
                 if (gZoomFactor[i] != 0x1000) {
-                    func_02043464(&gZoomFactor[i], 0x1000, 0x20);
+                    ApproachTargetValue(&gZoomFactor[i], 0x1000, 0x20);
                     changed = 1;
                 }
             }
@@ -405,7 +405,7 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
             UnkStruct_02039208 *positionPointer = &object->mUnk_5c;
             UnkStruct_02039208 position(*positionPointer);
             if (v3 != 0) {
-                func_02043464(&gFollowX[i], b == 0 ? newX : position.x, 0x3000);
+                ApproachTargetValue(&gFollowX[i], b == 0 ? newX : position.x, 0x3000);
                 position.x = gFollowX[i];
             } else {
                 gFollowX[i] = newX;

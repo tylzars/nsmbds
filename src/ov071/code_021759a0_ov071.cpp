@@ -577,7 +577,7 @@ BOOL BalloonTeresa::func_ov071_021763ac() {
             func_ov071_02176528();
         }
         if (mUnk_560 == 2) {
-            if ((mUnk_334 & data_0208af3c) != 0) {
+            if ((mUnk_334 & gFlags) != 0) {
                 SetCurrentFunc(&data_ov071_021799b0);
             }
         }

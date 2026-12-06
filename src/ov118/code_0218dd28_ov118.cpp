@@ -313,8 +313,8 @@ void WTurntable::AdvanceState() {
     (this->*mStateFunc)();
     s32 v1 = mUnk_33d - 1;
     u64 v2 = (u64) 1 << v1;
-    if ((data_0208af3c & v2) != 0) {
-        data_0208af3c = data_0208af3c & ~v2;
+    if ((gFlags & v2) != 0) {
+        gFlags = gFlags & ~v2;
     }
 }
 

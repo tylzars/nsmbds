@@ -103,7 +103,7 @@ s32 func_020050d8(void) {
 }
 
 s32 func_020050c0(void) {
-    func_020123d8();
+    UpdateSoundRequest();
     return 0;
 }
 
@@ -178,8 +178,8 @@ void MainLoop(void) {
     GX_DispOn();
     while (1) {
         UpdateSleep();
-        func_02021654();
-        func_0200a594();
+        UpdateTouchRecords();
+        UpdateInputAndRepeatBits();
         func_02006fac();
         if (func_02006fb8() != 0) {
             func_020132a0();
@@ -194,7 +194,7 @@ void MainLoop(void) {
         func_02010094();
         func_02014a30();
         func_02006f6c();
-        func_020123d8();
+        UpdateSoundRequest();
     }
 }
 

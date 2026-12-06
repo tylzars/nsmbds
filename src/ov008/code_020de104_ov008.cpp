@@ -371,7 +371,7 @@ s32 UnkStruct_020e9c00::TryInitOnCreate() {
     mUnk_fc.mUnk_06 = 0;
     mUnk_fc.mUnk_08 = 0;
     UnkStruct_02039208 v(0, -0x1000, -0x1000);
-    { UnkStruct_02039208 t = v.func_02045908(); }
+    { UnkStruct_02039208 t = v.Normalize(); }
     for (s32 i = 0; i < 4; i++) {
         {
             UnkStruct_02039208 w(v.x, v.y, v.z);

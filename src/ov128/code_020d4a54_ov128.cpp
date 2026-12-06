@@ -394,8 +394,8 @@ void UnkStruct_020d4b9c::UpdatePopup() {
         RemoveFromActiveList();
         mIsActive = 0;
     }
-    func_02043464(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    func_02043464(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
     mSpeedPerCall.MultiplyInPlace(3840);
 }
 

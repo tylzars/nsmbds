@@ -315,7 +315,7 @@ void UnkStruct_0213746c::func_ov019_021363dc() {
     } else if (mCurrentFuncStep == -1) {
         mUnk_11d = 1;
     } else {
-        if ((data_0208af3c & ((u64) 1 << (mUnk_33c - 1))) == 0) {
+        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) == 0) {
             return;
         }
         if (mUnk_8ae != 0) {

@@ -556,7 +556,7 @@ void UnkStruct_020e58d4::UpdateLiveItem() {
     mSwayAngle += 512;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mUnk_08 -= 64;
-    func_02043464(&mSwayAmplitudeFactor, 2048, 16);
+    ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;

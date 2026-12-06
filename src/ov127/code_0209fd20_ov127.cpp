@@ -597,8 +597,9 @@ static inline s32 func_ov127_020a1878_inline(UnkStruct_02039208 *a) {
 void Floater::AdvanceVShapeShuttle() {
     BOOL hasReachedTargetHorizontal;
     BOOL hasReachedTargetVertical;
-    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
-    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
+    hasReachedTargetHorizontal =
+        ApproachTargetValue(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
+    hasReachedTargetVertical = ApproachTargetValue(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
     if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
         if (mVelocity.x > 0) {
             mTargetPos.x = mBoundsMaxX;
@@ -613,7 +614,7 @@ void Floater::AdvanceVShapeShuttle() {
             mVelocity.y = towardCorner.y;
             mVelocity.z = towardCorner.z;
         }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        { UnkStruct_02039208 u = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
@@ -625,7 +626,7 @@ void Floater::AdvanceVShapeShuttle() {
             mVelocity.y = towardMiddle.y;
             mVelocity.z = towardMiddle.z;
         }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        { UnkStruct_02039208 u = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     }
@@ -720,8 +721,9 @@ void Floater::StartDiagonalShuttleFalling() {
 void Floater::AdvanceDiagonalShuttleFalling() {
     BOOL hasReachedTargetHorizontal;
     BOOL hasReachedTargetVertical;
-    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
-    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
+    hasReachedTargetHorizontal =
+        ApproachTargetValue(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
+    hasReachedTargetVertical = ApproachTargetValue(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
     if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
         mTargetPos.x = mBoundsMinX;
         mTargetPos.y = mBoundsMaxY;
@@ -731,7 +733,7 @@ void Floater::AdvanceDiagonalShuttleFalling() {
             mVelocity.y = towardFirstTarget.y;
             mVelocity.z = towardFirstTarget.z;
         }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        { UnkStruct_02039208 u = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
@@ -743,7 +745,7 @@ void Floater::AdvanceDiagonalShuttleFalling() {
             mVelocity.y = towardSecondTarget.y;
             mVelocity.z = towardSecondTarget.z;
         }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        { UnkStruct_02039208 u = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     }
@@ -801,8 +803,9 @@ void Floater::StartDiagonalShuttleRising() {
 void Floater::AdvanceDiagonalShuttleRising() {
     BOOL hasReachedTargetHorizontal;
     BOOL hasReachedTargetVertical;
-    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
-    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
+    hasReachedTargetHorizontal =
+        ApproachTargetValue(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
+    hasReachedTargetVertical = ApproachTargetValue(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
     if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
         mTargetPos.x = mBoundsMaxX;
         mTargetPos.y = mBoundsMaxY;
@@ -812,7 +815,7 @@ void Floater::AdvanceDiagonalShuttleRising() {
             mVelocity.y = towardMinCorner.y;
             mVelocity.z = towardMinCorner.z;
         }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        { UnkStruct_02039208 u = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
@@ -824,7 +827,7 @@ void Floater::AdvanceDiagonalShuttleRising() {
             mVelocity.y = towardMaxCorner.y;
             mVelocity.z = towardMaxCorner.z;
         }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        { UnkStruct_02039208 u = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
     }
@@ -930,11 +933,12 @@ void Floater::AdvanceDodge() {
     s32 targetIndex;
     UnkStruct_02039208 *vectorPtr;
     if (mIsBumped) {
-        func_02043464(&mTargetPos.x, mPos.x, 0x1000);
-        func_02043464(&mTargetPos.y, mPos.y, 0x1000);
+        ApproachTargetValue(&mTargetPos.x, mPos.x, 0x1000);
+        ApproachTargetValue(&mTargetPos.y, mPos.y, 0x1000);
     }
-    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
-    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
+    hasReachedTargetHorizontal =
+        ApproachTargetValue(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
+    hasReachedTargetVertical = ApproachTargetValue(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
     if (hasReachedTargetHorizontal) {
         mVelocity.x = 0;
     }
@@ -1077,8 +1081,8 @@ void Floater::AddScoreAndPark() {
     if (secondCreated) {
         firstCreated->mUnk_70 = c;
     }
-    func_02043464(&gActiveFloaterCount, 0, 1);
-    func_02043464((s32 *) &gScore, 0x270f, 1);
+    ApproachTargetValue(&gActiveFloaterCount, 0, 1);
+    ApproachTargetValue((s32 *) &gScore, 0x270f, 1);
     if (gIsScorePopupEnabled) {
         d = data_0208b61c->mUnk_0c;
         if (mPos.y > 0) {
@@ -1371,7 +1375,7 @@ void StartParkedFloaterFromLateRecords() {
             row = (AdvanceRandomAndSetCallerShifted() * 9) >> 12;
             column = (AdvanceRandomAndSetCallerShifted() * 5) >> 12;
             gFloaters[i].StartFromSideDuringPlay(&gLateAppearRecords[row][column]);
-            func_02043464(&gActiveFloaterCount, gFloaterCount, 1);
+            ApproachTargetValue(&gActiveFloaterCount, gFloaterCount, 1);
             return;
         }
     }
@@ -1386,7 +1390,7 @@ void StartParkedFloaterFromEarlyRecords() {
             row = (AdvanceRandomAndSetCallerShifted() * 9) >> 12;
             column = (AdvanceRandomAndSetCallerShifted() << 1) >> 12;
             gFloaters[i].StartFromSideDuringPlay(&gEarlyAppearRecords[row][column]);
-            func_02043464(&gActiveFloaterCount, gFloaterCount, 1);
+            ApproachTargetValue(&gActiveFloaterCount, gFloaterCount, 1);
             return;
         }
     }

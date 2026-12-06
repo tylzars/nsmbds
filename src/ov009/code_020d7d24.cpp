@@ -148,7 +148,7 @@ void UnkStruct_020d7d24::func_ov009_020d8360() {
         StartMotion(0, 0x11f);
         mWaitLimit = AdvanceRandomAndSetCaller() >> 16 & 0xff;
     }
-    func_02043464(&mScale, 0x11f, 0x29);
+    ApproachTargetValue(&mScale, 0x11f, 0x29);
     mMotionFrames = mMotionFrames + 1;
 }
 

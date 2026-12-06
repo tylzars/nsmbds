@@ -50,7 +50,7 @@ void FallMarker::AdvanceSwayAndRise() {
     mSwayAngle = mSwayAngle + 0x200;
     mSwayAmplitude = MUL_FIXED12_ROUNDED(mSwayAmplitude, mSwayAmplitudeFactor);
     mVelocity.mUnk_08 = mVelocity.mUnk_08 - 64;
-    func_02043464(&mSwayAmplitudeFactor, 0x800, 16);
+    ApproachTargetValue(&mSwayAmplitudeFactor, 0x800, 16);
     if (func_0204354c(&mTimer, 0, 1)) {
         if (mImageIndex != 2) {
             mIsActive = 0;

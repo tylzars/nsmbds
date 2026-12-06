@@ -332,7 +332,7 @@ s32 UnkStruct_0215ae64::TryInitOnCreate() {
     reg_G2S_DB_BG2OFS = (x & 0x1ff) | (y << 16 & 0x1ff0000);
     reg_G2S_DB_BG3OFS = 0;
     func_02020628();
-    func_0201df50();
+    ClearFlagsAndTimers();
     func_ov052_02155c9c();
     mUnk_74.func_020180c0(4);
     s32 v2 = func_02046c78() != 0 ? 10 : 11;
@@ -1227,9 +1227,9 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     LoadFileTableToObjVramOnce(9);
     LoadFileTableToObjVramOnce(0x10);
     LoadFileTableToObjVramOnce(0xb);
-    func_ov000_020a1758();
+    RunCallbacksAndSavePaletteState();
     data_02087710 = (Unk02087710 *) data_02087700;
-    data_ov000_020cad40->func_ov000_020adff0();
+    data_ov000_020cad40->LoadFilesAndUploadBgPalettes();
     func_020232f8((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6cd));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
     data_ov000_020ca8cc = func_02009c64(func_02017190(4), 0);

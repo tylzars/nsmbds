@@ -147,7 +147,7 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     mNextPageTimer = 0;
     func_02006674(1);
     ResetHeapAndLoadGroup(0x24);
-    func_02011c64();
+    LoadGroupSixAndSetPlayableCountTwo();
     StartSeqUnlessCurrent(0x1f, 0);
     SetFileLoadLevelToTemporaryBuffer();
     return 1;
