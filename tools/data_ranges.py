@@ -268,10 +268,27 @@ def main():
             continue
         if m := re.match(r"\s+(\.\w+)\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)", line):
             bounds[m.group(1)] = (int(m.group(2), 16), int(m.group(3), 16))
+    # A unit's .bss may lie in an autoload's .bss: delinks.txt records it as `.autobss_<n>` under the unit's own
+    # entry (dsd links it as <unit>.o(.autobss_<n>), lcf_force_active.py maps that to the object's .bss).
+    autobss = {}
+    for apath in sorted(CFG.glob("autoload_*/delinks.txt")):
+        for line in apath.read_text().splitlines():
+            if not line.startswith((" ", "\t")):
+                if line.strip() and not line.startswith("//"):
+                    break
+                continue
+            if (m := re.match(r"\s+\.bss\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)", line)):
+                autobss[apath.parent.name] = (int(m.group(1), 16), int(m.group(2), 16))
+    kind_of = {}  # section index -> range name, when it is not the section's own name
     for idx, sec in data_secs.items():
         if idx in base and sec.name in bounds:
             lo, hi = bounds[sec.name]
             if not (lo <= base[idx] and base[idx] + sec["sh_size"] <= hi):
+                home = next((m for m, (alo, ahi) in autobss.items() if sec.name == ".bss" and m != module
+                             and alo <= base[idx] and base[idx] + sec["sh_size"] <= ahi), None)
+                if home:
+                    kind_of[idx] = f".autobss_{home.split('_')[1]}"
+                    continue
                 conflicts.append(f"{sec.name}#{idx} ({', '.join(names_in.get(idx, [])[:2])}) placed at "
                                  f"{base[idx]:#x}, outside the original {sec.name} {lo:#x}-{hi:#x}")
     ok = not conflicts
@@ -279,7 +296,7 @@ def main():
         print("conflict:", c)
     by_kind: dict[str, list] = {}
     for idx, sec in data_secs.items():
-        by_kind.setdefault(sec.name, []).append(idx)
+        by_kind.setdefault(kind_of.get(idx, sec.name), []).append(idx)
     ranges = {}
     sec_ok = {}
     for name, idxs in by_kind.items():
@@ -340,13 +357,20 @@ def main():
             raise SystemExit("not writing: unresolved sections or conflicts")
         # A range ends where the unit's compiled sections end (data_check holds it to that); the last object in it
         # gets a size, else the delinker sizes it up to the next symbol, past the range (alignment tail).
-        size_last_objects(module, ranges, bounds)
+        # An `.autobss_<n>` range is sized and bounded in its autoload's symbols.txt, against that .bss.
+        own = {n: r for n, r in ranges.items() if not n.startswith(".autobss_")}
+        auto = {f"autoload_{n.split('_')[1]}": {".bss": r} for n, r in ranges.items() if n.startswith(".autobss_")}
+        size_last_objects(module, own, bounds)
+        for m, r in auto.items():
+            size_last_objects(m, r, {".bss": autobss[m]})
         # Several of these can run at once (tools/try_link.py): one writer at a time, and each file is replaced
         # whole so a reader never sees half of it.
         with open(BUILD / ".data_ranges.lock", "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             write_ranges(delinks_path, args.source, ranges)
-            add_boundaries(module, ranges, bounds)
+            add_boundaries(module, own, bounds)
+            for m, r in auto.items():
+                add_boundaries(m, r, {".bss": autobss[m]})
 
 
 def write_whole(path: Path, text: str):
@@ -384,7 +408,7 @@ def size_last_objects(module: str, ranges: dict[str, tuple[int, int]], bounds: d
 
 
 def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
-    order = [".text", ".init", ".rodata", ".ctor", ".data", ".bss", ".sbss"]
+    order = [".text", ".init", ".rodata", ".ctor", ".data", ".bss", ".sbss", ".autobss_1", ".autobss_2", ".autobss_3"]
     lines = path.read_text().splitlines()
     out, i = [], 0
     while i < len(lines):

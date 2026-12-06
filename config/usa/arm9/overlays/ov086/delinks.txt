@@ -6,6 +6,7 @@
 
 // provisional: file name and boundaries
 src/ov086/code_0217db60_ov086.cpp:
+    complete
     .text       start:0x0217db60 end:0x0217e3c4
     .rodata     start:0x0217eb14 end:0x0217eb40
     .data       start:0x0217eb60 end:0x0217ec80
@@ -13,6 +14,7 @@ src/ov086/code_0217db60_ov086.cpp:
 
 // provisional: file name and boundaries
 src/ov086/code_0217e3c4_ov086.cpp:
+    complete
     .text       start:0x0217e3c4 end:0x0217eb14
     .rodata     start:0x0217eb40 end:0x0217eb5c
     .data       start:0x0217ec80 end:0x0217eda8

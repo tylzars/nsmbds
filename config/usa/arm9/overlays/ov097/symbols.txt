@@ -29,8 +29,8 @@ _ZN18UnkStruct_021863d819func_ov097_021863d8EP18UnkStruct_02039208Psiii kind:fun
 _ZN18UnkStruct_021863d819func_ov097_02186b70Ev kind:function(arm,size=0x4c) addr:0x02186b70
 _ZN18UnkStruct_021863d819func_ov097_02186bbcEv kind:function(arm,size=0x50) addr:0x02186bbc
 _ZN18UnkStruct_021863d819func_ov097_02186c0cEv kind:function(arm,size=0x34) addr:0x02186c0c
-_ZN18UnkStruct_02188984D1Ev kind:function(arm,size=0x80) addr:0x02186c40
-_ZN18UnkStruct_02188984D0Ev kind:function(arm,size=0x88) addr:0x02186cc0
+_ZN18UnkStruct_02188984D1Ev kind:function(arm,size=0x80) addr:0x02186c40 weak
+_ZN18UnkStruct_02188984D0Ev kind:function(arm,size=0x88) addr:0x02186cc0 weak
 _ZN18UnkStruct_021889847func_v3Ev kind:function(arm,size=0x1c) addr:0x02186d48
 _ZN18UnkStruct_021889847func_v9Ev kind:function(arm,size=0x168) addr:0x02186d64
 _ZN18UnkStruct_0218898419func_ov097_02186eccEv kind:function(arm,size=0x210) addr:0x02186ecc
@@ -46,8 +46,8 @@ _ZN18UnkStruct_0218762019func_ov097_02187774Ev kind:function(arm,size=0x40) addr
 _ZN18UnkStruct_0218762019func_ov097_021877b4Ei kind:function(arm,size=0x2c) addr:0x021877b4
 _ZN18UnkStruct_0218762019func_ov097_021877e0Ev kind:function(arm,size=0x30) addr:0x021877e0
 _Z19func_ov097_02187810v kind:function(arm,size=0x18) addr:0x02187810
-_ZN18UnkStruct_02188aacD1Ev kind:function(arm,size=0xe8) addr:0x02187828
-_ZN18UnkStruct_02188aacD0Ev kind:function(arm,size=0xf0) addr:0x02187910
+_ZN18UnkStruct_02188aacD1Ev kind:function(arm,size=0xe8) addr:0x02187828 weak
+_ZN18UnkStruct_02188aacD0Ev kind:function(arm,size=0xf0) addr:0x02187910 weak
 _ZN18UnkStruct_02188aac7func_v3Ev kind:function(arm,size=0x24) addr:0x02187a00
 _ZN18UnkStruct_02188aac7func_v9Ev kind:function(arm,size=0x114) addr:0x02187a24
 _ZN18UnkStruct_02188aac8func_v20Ev kind:function(arm,size=0x13c) addr:0x02187b38
@@ -95,5 +95,5 @@ gStateEnterFuncsOv097 kind:bss(size=0x20) addr:0x02188bc0
 gStateAdvanceFuncsOv097 kind:bss(size=0x20) addr:0x02188be0
 data_ov097_02188c00 kind:bss(size=0x70) addr:0x02188c00
 data_ov097_02188c70 kind:bss(size=0x70) addr:0x02188c70
-_ZTV18UnkStruct_02188984 kind:data(any) addr:0x0218897c
+_ZTV18UnkStruct_02188984 kind:data(word[69]) addr:0x0218897c
 _ZTV18UnkStruct_02188aac kind:data(word[69]) addr:0x02188aa4

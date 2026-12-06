@@ -12,5 +12,6 @@ src/ov058/code_021726c0_ov058.cpp:
 
 // provisional: file name and boundaries
 src/ov058/code_021731bc_ov058.cpp:
+    complete
     .text       start:0x021731bc end:0x02173630
     .data       start:0x021737a0 end:0x021738c8

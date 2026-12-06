@@ -543,7 +543,7 @@ data_ov052_0215cb4c kind:bss addr:0x0215cb4c
 data_ov052_0215cb50 kind:bss addr:0x0215cb50
 data_ov052_0215cba0 kind:bss addr:0x0215cba0
 data_ov052_0215cc00 kind:bss addr:0x0215cc00
-_ZTV18UnkStruct_0215b5d0 kind:data(any) addr:0x0215b5c8
+_ZTV18UnkStruct_0215b5d0 kind:data(word[20]) addr:0x0215b5c8
 _ZTV18UnkStruct_02157190 kind:data(any) addr:0x0215be7c
 _ZTV18UnkStruct_02159464 kind:data(any) addr:0x0215be8c
 _ZTV18UnkStruct_021570b0 kind:data(any) addr:0x0215be9c

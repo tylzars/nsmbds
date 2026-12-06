@@ -21,9 +21,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
+from elf32 import SHN_ABS, SHN_COMMON, SHN_UNDEF, Elf
 
 SHF_EXECINSTR = 4
+STT_OBJECT, STT_FUNC = 1, 2
 OBJCOPY = shutil.which("arm-none-eabi-objcopy") or shutil.which("llvm-objcopy") or "objcopy"
 
 
@@ -59,61 +60,53 @@ def add_marks(path, marks):
     path.write_bytes(d)
 
 
-paths = []
-for arg in sys.argv[1:]:
-    paths.extend(shlex.split(Path(arg[1:]).read_text()) if arg.startswith("@") else [arg])
+def gap_objects(paths):
+    """A gap object that `dsd json delinks` or `dsd objdiff` lists and `dsd delink` did not write is written as an
+    empty object (no sections, no symbols): the link script does not name it and objdiff counts 0 bytes for it."""
+    have = next((Path(p) for p in paths if Path(p).exists() and not Path(p).name.startswith("_dsd_gap@")), None)
+    for path in map(Path, paths):
+        if path.name.startswith("_dsd_gap@") and not path.exists() and have is not None:
+            secs = [s.name for s in Elf(have.read_bytes()).sections if s.name and s.name != ".shstrtab"]
+            subprocess.run([OBJCOPY, "--strip-all"] + [a for n in secs for a in ("-R", n)] + [str(have), str(path)],
+                           check=True)
+        elif path.name.startswith("_dsd_gap@") and path.exists() and have is not None \
+                and path.stat().st_mtime < have.stat().st_mtime:
+            # an empty gap object dsd did not write this run: its bytes stay, its time follows the run, else ninja
+            # sees the delink step as never finished after any config change (a stale report in verify --rom)
+            os.utime(path)
 
-# `dsd json delinks` and `dsd objdiff` count gaps without the migrated sections (.autobss_N), so they can list gap
-# objects that `dsd delink` does not write. Write those as empty objects (no sections, no symbols): the link script
-# does not name them and objdiff counts 0 bytes for them.
-have = next((Path(p) for p in paths if Path(p).exists() and not Path(p).name.startswith("_dsd_gap@")), None)
-for path in map(Path, paths):
-    if path.name.startswith("_dsd_gap@") and not path.exists() and have is not None:
-        with open(have, "rb") as fh:
-            secs = [s.name for s in ELFFile(fh).iter_sections() if s.name and s.name != ".shstrtab"]
-        subprocess.run([OBJCOPY, "--strip-all"] + [a for n in secs for a in ("-R", n)] + [str(have), str(path)],
-                       check=True)
-    elif path.name.startswith("_dsd_gap@") and path.exists() and have is not None \
-            and path.stat().st_mtime < have.stat().st_mtime:
-        # an empty gap object dsd did not write this run: its bytes stay, its time follows the run, else ninja
-        # sees the delink step as never finished after any config change (a stale report in verify --rom)
-        os.utime(path)
 
-for path in map(Path, paths):
-    with open(path, "rb") as fh:
-        elf = ELFFile(fh)
-        symtab = elf.get_section_by_name(".symtab")
-        if symtab is None:
+def mark(path):
+    elf = Elf(path.read_bytes())
+    symtab = elf.section(".symtab")
+    if symtab is None:
+        return
+    syms = {}  # section index -> [(offset, name, symbol type)]
+    for _, name, value, info, idx in elf.symbols(symtab):
+        if idx in (SHN_UNDEF, SHN_ABS, SHN_COMMON):
             continue
-        syms = {}  # section index -> [(offset, name, symbol type)]
-        marks = set()
-        for sym in symtab.iter_symbols():
-            idx = sym["st_shndx"]
-            if not isinstance(idx, int):
+        if not elf.sections[idx].flags & SHF_EXECINSTR:
+            continue
+        syms.setdefault(idx, []).append((value, name, info & 0xF))
+    adds = []
+    for sec, lst in syms.items():
+        lst.sort(key=lambda s: (s[0], s[1] != "$d"))
+        have = {off for off, name, _ in lst if name == "$d"}
+        prev_data = False
+        for off, name, typ in lst:
+            if name == "$d":
+                prev_data = True
                 continue
-            sec = elf.get_section(idx)
-            if not sec["sh_flags"] & SHF_EXECINSTR:
+            if name.startswith("$"):
+                prev_data = False
                 continue
-            syms.setdefault(idx, []).append((sym["st_value"], sym.name, sym["st_info"]["type"]))
-        adds = []
-        for sec, lst in syms.items():
-            lst.sort(key=lambda s: (s[0], s[1] != "$d"))
-            have = {off for off, name, _ in lst if name == "$d"}
-            prev_data = False
-            for off, name, typ in lst:
-                if name == "$d":
-                    prev_data = True
-                    continue
-                if name.startswith("$"):
-                    prev_data = False
-                    continue
-                if typ == "STT_OBJECT":
-                    if not prev_data and off not in have:
-                        adds.append((sec, off))
-                    prev_data = True
-                elif typ == "STT_FUNC":
-                    prev_data = False
-        names = [s.name for s in elf.iter_sections()]
+            if typ == STT_OBJECT:
+                if not prev_data and off not in have:
+                    adds.append((sec, off))
+                prev_data = True
+            elif typ == STT_FUNC:
+                prev_data = False
+    names = [s.name for s in elf.sections]
     # a unit's .bss / .data placed in an autoload: dsd delinks it as .autobss_<n> / .autodata_<n>; the compiled
     # object holds it in .bss / .data, and lcf_force_active.py links that line as .bss / .data
     main_sec = {".maininit": ".init", ".mainctor": ".ctor"}
@@ -129,3 +122,12 @@ for path in map(Path, paths):
         subprocess.run(cmd, check=True)
     elif adds:
         add_marks(path, adds)
+
+
+if __name__ == "__main__":
+    paths = []
+    for arg in sys.argv[1:]:
+        paths.extend(shlex.split(Path(arg[1:]).read_text()) if arg.startswith("@") else [arg])
+    gap_objects(paths)
+    for path in map(Path, paths):
+        mark(path)

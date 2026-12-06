@@ -253,6 +253,7 @@ src/ov129/code_020fe950_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_020ff104_ov129.cpp:
+    complete
     .text       start:0x020ff104 end:0x020ffc98
     .rodata     start:0x02115d68 end:0x02115fb0
 
@@ -292,6 +293,7 @@ src/ov129/code_02104f60_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_02105964_ov129.cpp:
+    complete
     .text       start:0x02105964 end:0x02106234
     .data       start:0x0211b524 end:0x0211b5ac
 

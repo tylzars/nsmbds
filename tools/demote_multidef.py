@@ -14,21 +14,25 @@ Usage: demote_multidef.py <object.o>...
 import sys
 from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
+from elf32 import SHN_UNDEF, Elf
 
 STB_MW_MULTIDEF = 13
 STB_MW_WEAK = 14
 
-for path in map(Path, sys.argv[1:]):
+
+def demote(path):
     data = bytearray(path.read_bytes())
-    with open(path, "rb") as fh:
-        elf = ELFFile(fh)
-        symtab = elf.get_section_by_name(".symtab")
-        if symtab is None:
-            continue
-        base, size = symtab["sh_offset"], symtab["sh_entsize"]
-        for i, sym in enumerate(symtab.iter_symbols()):
-            p = base + i * size + 12  # st_info
-            if data[p] >> 4 == STB_MW_MULTIDEF and sym["st_shndx"] != "SHN_UNDEF":
-                data[p] = (STB_MW_WEAK << 4) | (data[p] & 0xF)
+    elf = Elf(data)
+    symtab = elf.section(".symtab")
+    if symtab is None:
+        return
+    for i, _, _, _, shndx in elf.symbols(symtab):
+        p = symtab.offset + i * symtab.entsize + 12  # st_info
+        if data[p] >> 4 == STB_MW_MULTIDEF and shndx != SHN_UNDEF:
+            data[p] = (STB_MW_WEAK << 4) | (data[p] & 0xF)
     path.write_bytes(data)
+
+
+if __name__ == "__main__":
+    for path in map(Path, sys.argv[1:]):
+        demote(path)

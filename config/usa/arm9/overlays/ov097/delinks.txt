@@ -15,25 +15,30 @@ src/ov097/code_02185600_ov097.cpp:
 
 // provisional: file name and boundaries
 src/ov097/code_0218629c_ov097.cpp:
+    complete
     .text       start:0x0218629c end:0x021863d8
 
 // provisional: file name and boundaries
 src/ov097/code_021863d8_ov097.cpp:
+    complete
     .text       start:0x021863d8 end:0x02186c40
     .rodata     start:0x021886d0 end:0x021886d8
 
 // provisional: file name and boundaries
 src/ov097/code_02186c40_ov097.cpp:
+    complete
     .text       start:0x02186c40 end:0x02187620
     .rodata     start:0x021886d8 end:0x021886e4
     .data       start:0x02188970 end:0x02188a90
 
 // provisional: file name and boundaries
 src/ov097/code_02187620_ov097.cpp:
+    complete
     .text       start:0x02187620 end:0x02187828
 
 // provisional: file name and boundaries
 src/ov097/code_02187828_ov097.cpp:
+    complete
     .text       start:0x02187828 end:0x021885b0
     .rodata     start:0x021886e4 end:0x021886f0
     .data       start:0x02188a90 end:0x02188bb8

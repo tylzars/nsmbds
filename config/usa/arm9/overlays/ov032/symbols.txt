@@ -1,5 +1,5 @@
-_ZN18UnkStruct_02143a00D1Ev kind:function(arm,size=0x90) addr:0x02141e80
-_ZN18UnkStruct_02143a00D0Ev kind:function(arm,size=0x98) addr:0x02141f10
+_ZN18UnkStruct_02143a00D1Ev kind:function(arm,size=0x90) addr:0x02141e80 weak
+_ZN18UnkStruct_02143a00D0Ev kind:function(arm,size=0x98) addr:0x02141f10 weak
 _ZN18UnkStruct_02143a008func_v41Ev kind:function(arm,size=0x4) addr:0x02141fa8
 _ZN18UnkStruct_02143a008func_v21Ev kind:function(arm,size=0x28) addr:0x02141fac
 _ZN18UnkStruct_02143a0019func_ov032_02141fd4Ev kind:function(arm,size=0x98) addr:0x02141fd4

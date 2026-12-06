@@ -122,7 +122,9 @@ def check(module: str, unit: dict, syms: dict[str, int]):
     if bad:
         kind = "ORDER"
         problems.append("out of order: " + ", ".join(bad[:8]) + (" ..." if len(bad) > 8 else ""))
-    missing = {k: v for k, v in extra.items() if k not in unit["ranges"]}
+    # a .bss placed in an autoload has its range as `.autobss_<n>` (data_ranges.py)
+    auto = any(re.match(r"\.autobss_\d+$", k) for k in unit["ranges"])
+    missing = {k: v for k, v in extra.items() if k not in unit["ranges"] and not (k == ".bss" and auto)}
     if missing:
         kind = kind or "DATA"
         problems.append("no range for " + ", ".join(f"{k} ({v:#x} bytes)" for k, v in sorted(missing.items())))

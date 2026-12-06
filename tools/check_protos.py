@@ -10,8 +10,10 @@ build/<ver>/protos/<path>.txt. `ninja protos` builds those files; ninja reruns a
 includes changes. This runs that target and prints the results.
 
   check_protos.py                          run `ninja protos` and list every call without a declaration
-  check_protos.py --build OUT -- CMD...    (used by the build) run the build's compile CMD (-w off) and write the
-                                           findings of its -requireprotos check to OUT
+  check_protos.py --build OUT DEP OBJ -- CMD...
+                                           (used by the build) run the build's compile CMD (-w off), write the
+                                           findings of its -requireprotos check to OUT, then in this process
+                                           transform_dep.py DEP, demote_multidef.py OBJ and mark_data.py OBJ
   check_protos.py --one OUT DEP -- CMD...  run one -requireprotos compile, write its findings to OUT and its ninja
                                            depfile to DEP
 """
@@ -20,6 +22,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+from transform_dep import transform
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -41,7 +45,7 @@ def one(out, dep, cmd):
         plain = [a for a in cmd if a != "-requireprotos"]
         plain[plain.index("-w") + 1] = "off"
         subprocess.run(plain, cwd=ROOT, capture_output=True, check=True)
-    subprocess.run([sys.executable, str(ROOT / "tools/transform_dep.py"), dep, dep], cwd=ROOT, check=True)
+    transform(dep, dep)
     Path(out).write_text("".join(lines))
 
 
@@ -74,7 +78,14 @@ def build_one(out, cmd):
 
 def main():
     if sys.argv[1:2] == ["--build"]:
-        return build_one(sys.argv[2], sys.argv[4:])
+        from demote_multidef import demote
+        from mark_data import mark
+        out, dep, obj = sys.argv[2:5]
+        build_one(out, sys.argv[6:])
+        transform(dep, dep)
+        demote(Path(obj))
+        mark(Path(obj))
+        return
     if sys.argv[1:2] == ["--one"]:
         return one(sys.argv[2], sys.argv[3], sys.argv[5:])
     build = subprocess.run(["ninja", "protos"], cwd=ROOT, capture_output=True, text=True)

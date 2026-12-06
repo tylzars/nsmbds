@@ -575,7 +575,7 @@ data_02092bbc kind:bss(size=0x1) addr:0x02092bbc
 data_02092bc0 kind:bss addr:0x02092bc0
 data_02092bc4 kind:bss addr:0x02092bc4
 data_02092bc8 kind:bss addr:0x02092bc8
-data_02092bd4 kind:bss addr:0x02092bd4
+data_02092bd4 kind:bss(size=0xc) addr:0x02092bd4
 sCaptureLock kind:bss addr:0x02092be0
 sAlarmLock kind:bss addr:0x02092be4
 sChannelLock kind:bss addr:0x02092be8
@@ -584,12 +584,12 @@ data_02092bf8 kind:bss addr:0x02092bf8
 sSeqPlayer kind:bss addr:0x02092c04
 sPlayer kind:bss addr:0x02093044
 sStrmList kind:bss addr:0x020934c4
-sStrmChannel kind:bss addr:0x020934d0
+sStrmChannel kind:bss(size=0x80) addr:0x020934d0
 sMesgQ kind:bss addr:0x02093550
 data_02093570 kind:bss addr:0x02093570
 sCapParam kind:bss addr:0x02093590
 data_020935e4 kind:bss addr:0x020935e4
-data_02093684 kind:bss addr:0x02093684
+data_02093684 kind:bss(size=0xc0) addr:0x02093684
 sCurrent kind:bss addr:0x02093744
 data_02093748 kind:bss addr:0x02093748
 data_02093784 kind:bss addr:0x02093784
@@ -645,7 +645,7 @@ OSi_IsResetOccurred kind:bss(size=0x2) addr:0x020945d8
 OSi_vramExclusive kind:bss addr:0x020945dc
 OSi_vramLockId kind:bss(size=0x12) addr:0x020945e0
 data_020945f4 kind:bss addr:0x020945f4
-sSndMutex kind:bss addr:0x020945f8
+sSndMutex kind:bss(size=0x18) addr:0x020945f8
 sFreeList kind:bss addr:0x02094610
 data_02094614 kind:bss addr:0x02094614
 sReserveList kind:bss addr:0x02094618
@@ -668,7 +668,7 @@ fsi_default_dma_no kind:bss addr:0x02096100
 fsi_ovt9 kind:bss addr:0x02096104
 fsi_ovt7 kind:bss addr:0x0209610c
 fsi_arc_rom kind:bss addr:0x02096114
-data_02096170 kind:bss addr:0x02096170
+data_02096170 kind:bss(size=0x4) addr:0x02096170
 data_02096174 kind:bss(size=0x2) addr:0x02096174
 data_02096178 kind:bss addr:0x02096178
 micInitialized kind:bss(size=0x2) addr:0x020961b0
@@ -691,7 +691,7 @@ data_02096500 kind:bss addr:0x02096500
 cardi_rom_base kind:bss(size=0x4) addr:0x02096900
 rom_stat kind:bss addr:0x02096920
 CARDi_IsPulledOutFlag kind:bss addr:0x02096b40
-CARD_UserCallback kind:bss addr:0x02096b44
+CARD_UserCallback kind:bss(size=0x4) addr:0x02096b44
 wmInitialized kind:bss(size=0x2) addr:0x02096b48
 wm9buf kind:bss(size=0x4) addr:0x02096b4c
 bufMsgQ kind:bss(size=0x20) addr:0x02096b50
@@ -699,7 +699,7 @@ data_02096b70 kind:bss(size=0x28) addr:0x02096b70
 data_02096b98 kind:bss addr:0x02096b98
 data_02096bdc kind:bss addr:0x02096bdc
 data_02096be0 kind:bss addr:0x02096be0
-data_020975e0 kind:bss addr:0x020975e0
+data_020975e0 kind:bss(size=0x80) addr:0x020975e0
 data_02097660 kind:bss addr:0x02097660
 data_02097664 kind:bss(size=0x1) addr:0x02097664
 data_02097668 kind:bss(size=0x2) addr:0x02097668
@@ -722,13 +722,13 @@ wmBuf kind:bss addr:0x02098044
 p_mbi_param kind:bss addr:0x02098048
 data_0209804c kind:bss(size=0x4) addr:0x0209804c
 data_02098060 kind:bss addr:0x02098060
-mbi_task_work kind:bss addr:0x02098080
+mbi_task_work kind:bss(size=0x4) addr:0x02098080
 mbf_initialize kind:bss(size=0x2) addr:0x02098084
 mbf_work kind:bss addr:0x02098088
-wmWork kind:bss addr:0x0209808c
+wmWork kind:bss(size=0x4) addr:0x0209808c
 data_02098090 kind:bss(size=0x1) addr:0x02098090
 req_buf kind:bss addr:0x02098094
-data_02098098 kind:bss addr:0x02098098
+data_02098098 kind:bss(size=0xc) addr:0x02098098
 CTRDGi_Work kind:bss(size=0x4) addr:0x020980a4
 data_020980a8 kind:bss(size=0x4) addr:0x020980a8
 ctrdg_already_pullout kind:bss(size=0x4) addr:0x020980ac
@@ -738,7 +738,7 @@ data_02098180 kind:bss addr:0x02098180
 data_02098184 kind:bss addr:0x02098184
 data_02098188 kind:bss addr:0x02098188
 data_0209818c kind:bss addr:0x0209818c
-data_02098190 kind:bss addr:0x02098190
+data_02098190 kind:bss(size=0x100) addr:0x02098190
 data_02098290 kind:bss addr:0x02098290
 data_020982b0 kind:bss addr:0x020982b0
 data_020982b4 kind:bss addr:0x020982b4

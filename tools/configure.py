@@ -147,9 +147,9 @@ w(f"rule delink\n  command = {DSD} delink -c $config && {PY} tools/mark_data.py 
 w(f"rule lcf\n  command = {DSD} lcf -c $config && {PY} tools/lcf_force_active.py $lcf_raw $lcf_final --config-dir {config_dir}\n  description = LCF\n")
 # The compile also writes $protos, the calls that have no declaration in scope (tools/check_protos.py --build): one
 # compile with -requireprotos when it passes, else the compile and the -requireprotos check apart.
-w(f"rule mwcc\n  command = {PY} tools/check_protos.py --build $protos -- {WINE} $cc $base_flags $cc_flags "
+w(f"rule mwcc\n  command = {PY} tools/check_protos.py --build $protos $basefile.d $out -- {WINE} $cc $base_flags $cc_flags "
   f"{' '.join('-i ' + d for d in include_dirs)} "
-  f"-d version_{ver.upper()} -MD -c $in -o $outdir && {PY} tools/transform_dep.py $basefile.d $basefile.d && {PY} tools/demote_multidef.py $out && {PY} tools/mark_data.py $out\n"
+  f"-d version_{ver.upper()} -MD -c $in -o $outdir\n"
   f"  depfile = $basefile.d\n  deps = gcc\n  description = MWCC $in\n")
 w(f"rule expand_incbin\n  command = {PY} tools/expand_incbin.py $in $out --version {ver}\n  description = EXPAND $in\n")
 w(f"rule mwasm\n  command = {WINE} {ASM} -proc arm5TE $in -o $out\n  description = MWASM $in\n")
@@ -184,7 +184,7 @@ build([str(extract_cfg), str(extract_dir / "arm9" / "arm9.bin")], "extract", [st
       variables={"outdir": str(extract_dir)})
 
 delink_files = [f["delink_file"] for f in delinks["files"]]
-build(delink_files, "delink", dsd_config_files + [str(extract_cfg)], implicit=[DSD, "tools/delink_multidef.py", "tools/mark_data.py"],
+build(delink_files, "delink", dsd_config_files + [str(extract_cfg)], implicit=[DSD, "tools/delink_multidef.py", "tools/mark_data.py", "tools/elf32.py"],
       variables={"config": str(dsd_config)})
 build("delink", "phony", delink_files)
 
@@ -220,7 +220,8 @@ for src in sources:
     # sources are src/ and libs/ files only: each one's object edge also writes its protos file
     protos.append(str((build_dir / "protos" / src).with_suffix(".txt")))
     build(f"{obj} | {protos[-1]}", "mwcc", [str(src)],
-          implicit=[cc, "tools/demote_multidef.py", "tools/mark_data.py", "tools/check_protos.py",
+          implicit=[cc, "tools/demote_multidef.py", "tools/mark_data.py", "tools/check_protos.py", "tools/transform_dep.py",
+                    "tools/elf32.py",
                     "tools/protos_prefix.h"] + tool_outputs, variables={
         "cc": cc,
         "base_flags": " ".join(flags[:-1]),

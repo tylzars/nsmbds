@@ -4535,6 +4535,7 @@ alias func_ov121_0218ddd8 _ZN18UnkStruct_0218e2047func_v3Ev 0
 alias func_ov121_0218dde0 _ZN18UnkStruct_0218e2048func_v12Ev 0
 alias func_ov121_0218dde4 _ZN18UnkStruct_0218e2048func_v20Ev 0
 alias data_02039208 _ZTV18UnkStruct_02039208 8
+alias data_0203968c _ZTV18UnkStruct_020031f0 8
 
 alias func_ov002_020cc2e0 _ZN18UnkStruct_020cd2b8D1Ev 0
 alias func_ov002_020cc300 _ZN18UnkStruct_020cd2b8D0Ev 0

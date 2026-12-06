@@ -2869,7 +2869,7 @@ data_ov129_0211b4ec kind:data(any) addr:0x0211b4ec
 data_ov129_0211b4f4 kind:data(any) addr:0x0211b4f4
 data_ov129_0211b508 kind:data(any) addr:0x0211b508
 data_ov129_0211b510 kind:data(any) addr:0x0211b510
-_ZTV18UnkStruct_02105e3c kind:data(any) addr:0x0211b524
+_ZTV18UnkStruct_02105e3c kind:data(word[34]) addr:0x0211b524
 data_ov129_0211b5ac kind:data(any) addr:0x0211b5ac
 gAdvanceRouletteFunc kind:data(any) addr:0x0211b5b0
 gAdvanceTouchNearInMissileFunc kind:data(any) addr:0x0211b5b8

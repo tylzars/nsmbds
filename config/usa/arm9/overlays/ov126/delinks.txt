@@ -16,6 +16,7 @@ src/ov126/code_020986e0_ov126.cpp:
 
 // provisional: file name and boundaries
 src/ov126/code_02099bd0_ov126.cpp:
+    complete
     .text       start:0x02099bd0 end:0x02099d8c
     .rodata     start:0x0209a768 end:0x0209a7f8
 

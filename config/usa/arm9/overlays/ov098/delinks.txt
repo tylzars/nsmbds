@@ -21,11 +21,13 @@ src/ov098/code_02186748_ov098.cpp:
 
 // provisional: file name and boundaries
 src/ov098/code_02187aa0_ov098.cpp:
+    complete
     .text       start:0x02187aa0 end:0x02188920
     .data       start:0x02189718 end:0x02189838
 
 // provisional: file name and boundaries
 src/ov098/code_02188920_ov098.cpp:
+    complete
     .text       start:0x02188920 end:0x02189344
     .rodata     start:0x02189358 end:0x02189374
     .data       start:0x02189870 end:0x02189990
