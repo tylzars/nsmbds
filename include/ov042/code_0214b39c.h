@@ -67,8 +67,3 @@ void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *
 void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
 void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
 
-extern Unk0214bcecFn data_ov042_02152358;
-extern Unk0214bcecFn data_ov042_021523a0;
-extern Unk0214bcecFn data_ov042_021523d0;
-extern Unk0214bcecFn data_ov042_021523f8;
-extern Unk0214bcecFn data_ov042_02152458;

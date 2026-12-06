@@ -96,12 +96,12 @@ gAnglePerFrameBySide kind:data(any) addr:0x0218fafc
 gJointOffset kind:data(any) addr:0x0218fb00
 __sinit_ov118_0218fb0c kind:function(arm,size=0xe0) addr:0x0218fb0c
 .p__sinit_ov118_0218fb0c kind:data(word) addr:0x0218fbec
-gInitialFunc kind:data(any) addr:0x0218fc00
-data_ov118_0218fc08 kind:data(any) addr:0x0218fc08
-data_ov118_0218fc10 kind:data(any) addr:0x0218fc10
-data_ov118_0218fc18 kind:data(any) addr:0x0218fc18
-data_ov118_0218fc20 kind:data(any) addr:0x0218fc20
-gDefaultFunc kind:data(any) addr:0x0218fc28
+@3297 kind:data(any) addr:0x0218fc00 local
+@3292 kind:data(any) addr:0x0218fc08 local
+@3317 kind:data(any) addr:0x0218fc10 local
+@3312 kind:data(any) addr:0x0218fc18 local
+@3307 kind:data(any) addr:0x0218fc20 local
+@3302 kind:data(any) addr:0x0218fc28 local
 data_ov118_0218fc30 kind:data(any) addr:0x0218fc30
 @4569 kind:data(any) addr:0x0218fd50 local
 @4571 kind:data(any) addr:0x0218fd58 local
@@ -122,11 +122,11 @@ data_ov118_0218fedc kind:data(any) addr:0x0218fedc
 data_ov118_0218fee4 kind:data(any) addr:0x0218fee4
 data_ov118_0218feec kind:data(any) addr:0x0218feec
 data_ov118_0218ff00 kind:data(any) addr:0x0218ff00
-data_ov118_0219000c kind:data(any) addr:0x0219000c
-data_ov118_02190014 kind:data(any) addr:0x02190014
-data_ov118_0219001c kind:data(any) addr:0x0219001c
-data_ov118_02190024 kind:data(any) addr:0x02190024
-data_ov118_0219002c kind:data(any) addr:0x0219002c
+@3226 kind:data(any) addr:0x0219000c local
+@3278 kind:data(any) addr:0x02190014 local
+@3264 kind:data(any) addr:0x0219001c local
+@3245 kind:data(any) addr:0x02190024 local
+@3237 kind:data(any) addr:0x0219002c local
 data_ov118_02190034 kind:data(any) addr:0x02190034
 _ZGVv1$4621 kind:bss addr:0x02190160 local
 v1$4621 kind:bss(size=0x38) addr:0x02190164 local

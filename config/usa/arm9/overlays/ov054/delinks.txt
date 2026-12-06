@@ -126,7 +126,7 @@ src/ov054/code_0215b778_ov054.cpp:
     complete
     .text       start:0x0215b778 end:0x0215d25c
     .rodata     start:0x0216c16c end:0x0216c1c4
-    .data       start:0x0216e044 end:0x0216e164
+    .data       start:0x0216dfe4 end:0x0216e164
     .bss        start:0x021717d0 end:0x02171898
 
 // provisional: file name and boundaries
@@ -185,7 +185,7 @@ src/ov054/code_021629d4_ov054.cpp:
     complete
     .text       start:0x021629d4 end:0x021645f8
     .rodata     start:0x0216c23c end:0x0216c390
-    .data       start:0x02170130 end:0x02170250
+    .data       start:0x021700e8 end:0x02170250
 
 // provisional: file name and boundaries
 src/ov054/code_021645f8_ov054.cpp:

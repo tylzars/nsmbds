@@ -47,11 +47,11 @@ src/ov042/code_0214bcec_ov042.cpp:
     complete
     .text       start:0x0214bcec end:0x0214e308
     .rodata     start:0x021519dc end:0x02151a70
-    .data       start:0x02152460 end:0x02152580
+    .data       start:0x02152358 end:0x02152580
 
 // provisional: file name and boundaries
 src/ov042/code_0214e308.cpp:
     complete
     .text       start:0x0214e308 end:0x021517ec
     .rodata     start:0x02151a70 end:0x02151b18
-    .data       start:0x021526c0 end:0x021527ec
+    .data       start:0x02152580 end:0x021527ec

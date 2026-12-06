@@ -20,9 +20,3 @@ struct Unk0214e308B {
 UnkStruct_0201325c *CreateWithMaskedParam(UnkStruct_02039208 *pos, u32 param);
 BOOL LoadTogezoPaipoAndShellFiles(void);
 
-extern Unk021526e0Fn data_ov042_021525c0;
-extern Unk021526e0Fn data_ov042_02152610;
-extern Unk021526e0Fn data_ov042_02152628;
-extern Unk021526e0Fn data_ov042_02152630;
-extern Unk021526e0Fn data_ov042_021526b0;
-extern Unk021526e0Fn data_ov042_021526b8;

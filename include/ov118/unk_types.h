@@ -219,11 +219,6 @@ public:
     /* 12ed */ u8 pad_12ed[3];
 };
 
-extern Unk0218f0acFn data_ov118_0219000c;
-extern Unk0218f0acFn data_ov118_02190014;
-extern Unk0218f0acFn data_ov118_0219001c;
-extern Unk0218f0acFn data_ov118_02190024;
-extern Unk0218f0acFn data_ov118_0219002c;
 extern const Vec3 gJointOffset;
 extern const s16 gAnglePerFrameBySide[2];
 extern s16 gAngleBySide[2];
@@ -236,9 +231,3 @@ struct Unk0218fa8c {
     /* 04 */ s32 mFuncArgument;
 };
 extern const Unk0218fa8c gSequenceTable[14];
-extern Unk0218fc44Fn gInitialFunc;
-extern Unk0218fc44Fn data_ov118_0218fc08;
-extern Unk0218fc44Fn data_ov118_0218fc10;
-extern Unk0218fc44Fn data_ov118_0218fc18;
-extern Unk0218fc44Fn data_ov118_0218fc20;
-extern Unk0218fc44Fn gDefaultFunc;

@@ -262,13 +262,6 @@ public:
     /* 50b */ u8 pad_50b[1];
 };
 
-extern Unk02189884Fn gAdvanceDecayFromPositiveOffsetFunc;
-extern Unk02189884Fn gAdvanceDecayFromNegativeOffsetFunc;
-extern Unk02189884Fn gAdvanceWaveOnContactFunc;
-extern Unk02189884Fn data_ov098_02189850;
-extern Unk02189884Fn data_ov098_02189858;
-extern Unk02189884Fn data_ov098_02189860;
-extern Unk02189884Fn data_ov098_02189868;
 extern const Unk020a47a0 gMHoleColliderParams;
 
 extern Unk021894a8Fn gCurveBrokenFuncEntry;

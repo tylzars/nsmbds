@@ -16,6 +16,30 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
+static inline Unk0218fc44Fn func_ov118_0218c7c0_inline2() {
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cbd0;
+}
+
+static inline Unk0218fc44Fn func_ov118_0218c7c0_inline1() {
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+}
+
+static inline Unk0218fc44Fn func_ov118_0218c7c0_inline6() {
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+}
+
+static inline Unk0218fc44Fn func_ov118_0218c7c0_inline5() {
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+}
+
+static inline Unk0218fc44Fn func_ov118_0218c7c0_inline4() {
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+}
+
+static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
+    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cb3c;
+}
+
 static inline BOOL func_ov118_0218cdb4_inline(UnkStruct_021284e8 *a) {
     return a->mPower == 3;
 }
@@ -79,7 +103,7 @@ BOOL UnkStruct_0218fc44::SetCurrentFunc(Unk0218fc44Fn newFunc, s32 argument) {
 
 void UnkStruct_0218fc44::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(gDefaultFunc, 0);
+        SetCurrentFunc(func_ov118_0218c7c0_inline6(), 0);
     }
     (this->*mCurrentFunc)(a);
 }
@@ -102,7 +126,7 @@ BOOL UnkStruct_0218fc44::func_ov118_0218cbd0(s32 a) {
         v2.y = mUnk_5c.y + 0x18000;
         v2.z = mUnk_5c.z;
         func_02022244(v2);
-        SetCurrentFunc(data_ov118_0218fc20, 0);
+        SetCurrentFunc(func_ov118_0218c7c0_inline5(), 0);
         mEnabled = 1;
     }
     return TRUE;
@@ -118,7 +142,7 @@ BOOL UnkStruct_0218fc44::func_ov118_0218cb3c(s32 a) {
         v2.y = mUnk_5c.y + 0x18000;
         v2.z = mUnk_5c.z;
         func_02022244(v2);
-        SetCurrentFunc(data_ov118_0218fc18, 0);
+        SetCurrentFunc(func_ov118_0218c7c0_inline4(), 0);
         mEnabled = 0;
     }
     return TRUE;
@@ -147,7 +171,7 @@ s32 UnkStruct_0218fc44::func_v0() {
         mPrevBitSet = 0;
         mEnabled = 0;
     }
-    SetCurrentFunc(gInitialFunc, 0);
+    SetCurrentFunc(func_ov118_0218c7c0_inline1(), 0);
     return TRUE;
 }
 
@@ -167,9 +191,9 @@ BOOL UnkStruct_0218fc44::UpdateMaskBit() {
     s8 v1 = mBitSet;
     if (v1 != mPrevBitSet) {
         if (v1 == 1 && mEnabled == 0) {
-            SetCurrentFunc(data_ov118_0218fc08, 0);
+            SetCurrentFunc(func_ov118_0218c7c0_inline2(), 0);
         } else if (v1 == 0 && mEnabled == 1) {
-            SetCurrentFunc(data_ov118_0218fc10, 0);
+            SetCurrentFunc(func_ov118_0218c7c0_inline3(), 0);
         }
     }
     mPrevBitSet = v1;

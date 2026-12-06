@@ -30,7 +30,7 @@ void Unk0218f0ac::AdvanceEaseToLowestY() {
     s32 v3 = v2 - v1;
     if (v3 >= 0) {
         mUnk_1d = 0;
-        mAdvanceFunc = data_ov118_0219000c;
+        mAdvanceFunc = (Unk0218f0acFn) &Unk0218f0ac::NopAdvance;
         return;
     }
     s32 v4 = (v3 >> 3) - 0x200;
@@ -45,7 +45,7 @@ void Unk0218f0ac::AdvanceEaseToLowestY() {
 }
 
 void Unk0218f0ac::Reset(s32 a) {
-    mAdvanceFunc = data_ov118_0219002c;
+    mAdvanceFunc = (Unk0218f0acFn) &Unk0218f0ac::NopAdvance;
     mPos.mUnk_04 = 0;
     mPos.mUnk_08 = 0;
     mLowestY = 0;
@@ -55,7 +55,7 @@ void Unk0218f0ac::Reset(s32 a) {
 }
 
 void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
-    if (mAdvanceFunc == data_ov118_02190024) {
+    if (mAdvanceFunc == (Unk0218f0acFn) &Unk0218f0ac::AdvanceEaseToLowestY) {
         return;
     }
     if (b >= 2) {
@@ -79,7 +79,7 @@ void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
         v3 = c;
     }
     mLowestY = v3;
-    mAdvanceFunc = data_ov118_0219001c;
+    mAdvanceFunc = (Unk0218f0acFn) &Unk0218f0ac::AdvanceEaseToLowestY;
 }
 
 static inline s32 func_ov118_0218f188_inline(s32 v3) {
@@ -87,7 +87,7 @@ static inline s32 func_ov118_0218f188_inline(s32 v3) {
 }
 
 BOOL Unk0218f0ac::TryGetPos(UnkStruct_020391e8 *a) {
-    if (mAdvanceFunc == data_ov118_02190014) {
+    if (mAdvanceFunc == (Unk0218f0acFn) &Unk0218f0ac::NopAdvance) {
         return FALSE;
     }
     a->mUnk_04 = mPos.mUnk_04;
