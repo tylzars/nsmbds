@@ -571,7 +571,7 @@ void UnkStruct_020ce2dc::AdvanceDropRiseThenAddToAmount(s32 dropIndex) {
     mReleasedDropCount++;
     UnkStruct_020391e8 f(mDrops[dropIndex].mPosX, mDrops[dropIndex].mPosY);
     UnkStruct_020391e8 g(442368, -540672);
-    func_ov127_0209cd2c(1, 32, &f, &f, &g, AddOneToTargetAmountIfLive);
+    AddToParticlePool(1, 32, &f, &f, &g, AddOneToTargetAmountIfLive);
 }
 
 void UnkStruct_020ce2dc::DrawDrops() {

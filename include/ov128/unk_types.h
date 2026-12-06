@@ -141,8 +141,8 @@ public:
 
 void DrawTouchButtons(void);
 void AdvanceTouchButtons(void);
-void func_ov127_0209c96c(void);
-void func_ov127_0209c9ac(void);
+void DrawParticlePool(void);
+void AdvanceParticlePool(void);
 void StopMusicIfKindZeroElseStart(void);
 void RemoveButtonsOfKind(s32 a);
 void DisableAllVramBanks(void);
@@ -363,7 +363,7 @@ public:
     virtual void func_v36();
     void LoadSubBg3();
 
-    /* 2520 */ UnkStruct_0209ce28 mUnk_2520;
+    /* 2520 */ Camera mUnk_2520;
     /* 25e8 */ UnkStruct_02023180 mUnk_25e8;
 };
 
@@ -388,7 +388,7 @@ public:
     void func_ov128_020bb91c();
 
     /* 2520 */ u8 pad_2520[0x4];
-    /* 2524 */ UnkStruct_0209ce28 mUnk_2524[2];
+    /* 2524 */ Camera mUnk_2524[2];
     /* 26b4 */ UnkStruct_02023180 mUnk_26b4;
     /* 2ea8 */ s32 mUnk_2ea8;
 };

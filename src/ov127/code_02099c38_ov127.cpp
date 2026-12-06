@@ -243,7 +243,7 @@ void TouchButton::Draw() {
     if (mDrawFunc != 0) {
         (this->*mDrawFunc)();
     } else {
-        func_ov127_0209bf70();
+        DrawEntries();
     }
 }
 

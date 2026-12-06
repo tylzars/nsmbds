@@ -344,7 +344,7 @@ s32 UnkStruct_020dbc74::func_v0() {
     mUnk_68 = 1;
     mCounterGroup.ResetAll();
     mCounterGroup.mIsSigned = 1;
-    data_ov127_020b1760 = 8;
+    gSlideSpeedPerCall = 8;
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
     return TRUE;
 }
@@ -821,7 +821,7 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
                                   gPlayerColumnStartSpacingXByCount[tableOffset])
                                      << 12,
                                  -786432);
-    func_ov127_0209cd2c(1, 32, &startPos, &startPos, &targetPos, 0);
+    AddToParticlePool(1, 32, &startPos, &startPos, &targetPos, 0);
 }
 
 Unk020dbc74FnB gMultiGameStateAdvanceFuncs[6] = {&UnkStruct_020dbc74::NopHandler,

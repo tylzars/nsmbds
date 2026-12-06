@@ -359,9 +359,9 @@ extern u8 gProgressMarkerPresent;
 
 extern s32 gProgressMarkerValue;
 
-extern s16 data_ov127_020b1760;
+extern s16 gSlideSpeedPerCall;
 
-extern s32 data_ov127_020b1764;
+extern s32 gIsPressEnabled;
 
 extern void *data_ov127_020b2e34;
 
@@ -393,9 +393,9 @@ extern void *data_ov127_020b53c8;
 
 extern void *data_ov127_020b6e9c;
 
-extern s32 data_ov127_020b6f64;
+extern s32 gShownPlayerMask;
 
-extern s32 data_ov127_020b6f70;
+extern s32 gWasKindOneOrTwoPressed;
 
 extern s32 data_ov127_020b8634;
 
@@ -441,9 +441,9 @@ extern Unk020b865c *data_ov127_020b865c;
 
 extern s32 data_ov127_020b8660;
 
-class UnkStruct_0209ce28;
-extern UnkStruct_0209ce28 *data_ov128_0210438c;
-extern UnkStruct_0209ce28 *data_ov128_02104390;
+class Camera;
+extern Camera *data_ov128_0210438c;
+extern Camera *data_ov128_02104390;
 
 extern s32 data_ov130_021395f4;
 

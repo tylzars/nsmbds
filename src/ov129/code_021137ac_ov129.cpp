@@ -95,8 +95,8 @@ s32 UnkStruct_0211baac::func_v0() {
     s32 v14 = 0x86000;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            UnkStruct_0209ce28 *firstCamera;
-            UnkStruct_0209ce28 *secondCamera;
+            Camera *firstCamera;
+            Camera *secondCamera;
             if ((u8) i == 255) {
                 firstCamera = gFirstCamera;
             } else {
@@ -108,45 +108,45 @@ s32 UnkStruct_0211baac::func_v0() {
                 secondCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2 + 1];
             }
             if (GetPlayerSide(i) == 0) {
-                firstCamera->mUnk_a0.x = v7;
-                firstCamera->mUnk_a0.y = -v14;
-                firstCamera->mUnk_a0.z = v7;
-                firstCamera->mUnk_ac.x = v7;
-                firstCamera->mUnk_ac.y = v7;
-                firstCamera->mUnk_ac.z = cameraDepth;
-                firstCamera->mUnk_c4 = v10;
-                firstCamera->func_ov127_0209d094();
-                secondCamera->mUnk_a0.x = v11;
-                secondCamera->mUnk_a0.y = v14;
-                secondCamera->mUnk_a0.z = v11;
-                secondCamera->mUnk_ac.x = v11;
-                secondCamera->mUnk_ac.y = v11;
-                secondCamera->mUnk_ac.z = cameraDepth;
-                secondCamera->mUnk_c4 = v10;
-                secondCamera->func_ov127_0209d094();
+                firstCamera->mCamTarget.x = v7;
+                firstCamera->mCamTarget.y = -v14;
+                firstCamera->mCamTarget.z = v7;
+                firstCamera->mCamPos.x = v7;
+                firstCamera->mCamPos.y = v7;
+                firstCamera->mCamPos.z = cameraDepth;
+                firstCamera->mFovAngle = v10;
+                firstCamera->RefreshMatrices();
+                secondCamera->mCamTarget.x = v11;
+                secondCamera->mCamTarget.y = v14;
+                secondCamera->mCamTarget.z = v11;
+                secondCamera->mCamPos.x = v11;
+                secondCamera->mCamPos.y = v11;
+                secondCamera->mCamPos.z = cameraDepth;
+                secondCamera->mFovAngle = v10;
+                secondCamera->RefreshMatrices();
             } else {
-                firstCamera->mUnk_a0.x = v5;
-                firstCamera->mUnk_a0.y = v14;
-                firstCamera->mUnk_a0.z = v5;
-                firstCamera->mUnk_ac.x = v5;
-                firstCamera->mUnk_ac.y = v5;
-                firstCamera->mUnk_ac.z = cameraDepth;
-                firstCamera->mUnk_c4 = v10;
-                firstCamera->mUnk_b8.x = v5;
-                firstCamera->mUnk_b8.y = v9;
-                firstCamera->mUnk_b8.z = v5;
-                firstCamera->func_ov127_0209d094();
-                secondCamera->mUnk_a0.x = v6;
-                secondCamera->mUnk_a0.y = -v14;
-                secondCamera->mUnk_a0.z = v6;
-                secondCamera->mUnk_ac.x = v6;
-                secondCamera->mUnk_ac.y = v6;
-                secondCamera->mUnk_ac.z = cameraDepth;
-                secondCamera->mUnk_c4 = v10;
-                secondCamera->mUnk_b8.x = v6;
-                secondCamera->mUnk_b8.y = v9;
-                secondCamera->mUnk_b8.z = v6;
-                secondCamera->func_ov127_0209d094();
+                firstCamera->mCamTarget.x = v5;
+                firstCamera->mCamTarget.y = v14;
+                firstCamera->mCamTarget.z = v5;
+                firstCamera->mCamPos.x = v5;
+                firstCamera->mCamPos.y = v5;
+                firstCamera->mCamPos.z = cameraDepth;
+                firstCamera->mFovAngle = v10;
+                firstCamera->mCamUp.x = v5;
+                firstCamera->mCamUp.y = v9;
+                firstCamera->mCamUp.z = v5;
+                firstCamera->RefreshMatrices();
+                secondCamera->mCamTarget.x = v6;
+                secondCamera->mCamTarget.y = -v14;
+                secondCamera->mCamTarget.z = v6;
+                secondCamera->mCamPos.x = v6;
+                secondCamera->mCamPos.y = v6;
+                secondCamera->mCamPos.z = cameraDepth;
+                secondCamera->mFovAngle = v10;
+                secondCamera->mCamUp.x = v6;
+                secondCamera->mCamUp.y = v9;
+                secondCamera->mCamUp.z = v6;
+                secondCamera->RefreshMatrices();
             }
         }
     }

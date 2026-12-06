@@ -59,7 +59,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
         StartImpulseMoveWithEmitters();
         return;
     }
-    gFirstCamera->func_ov127_0209ce28(&mPos, &mScreenPosX);
+    gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     s32 v1 = mPos.x;
     if ((v1 < -425984 && mVelocity.x < 0) || (v1 > 425984 && mVelocity.x > 0)) {
         if (v1 < -589824) {
@@ -267,7 +267,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
         StartFallingMove();
         return;
     }
-    gFirstCamera->func_ov127_0209ce28(&mPos, &mScreenPosX);
+    gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     s32 v2 = mPos.x;
     if ((v2 < -425984 && mVelocity.x < 0) || (v2 > 425984 && mVelocity.x > 0)) {
         if (v2 < -589824) {
@@ -395,7 +395,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
             StartSoundForLocalPlayer(324, mPos.x);
         }
     }
-    gFirstCamera->func_ov127_0209ce28(&mPos, &mScreenPosX);
+    gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     s32 v2 = mPos.x;
     if ((v2 < -425984 && mVelocity.x < 0) || (v2 > 425984 && mVelocity.x > 0)) {
         if (v2 < -589824) {

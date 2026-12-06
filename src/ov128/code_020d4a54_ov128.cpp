@@ -74,22 +74,22 @@ s32 UnkStruct_020d4a54::func_v0() {
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 a = FX_Div(786432, data_02080304[0x200]);
-    mUnk_2524[0].mUnk_a0.x = 0;
-    mUnk_2524[0].mUnk_a0.y = -409600;
-    mUnk_2524[0].mUnk_a0.z = 0;
-    mUnk_2524[0].mUnk_ac.x = 0;
-    mUnk_2524[0].mUnk_ac.y = 0;
-    mUnk_2524[0].mUnk_ac.z = a;
-    mUnk_2524[0].mUnk_c4 = 2048;
-    mUnk_2524[0].func_ov127_0209d094();
-    mUnk_2524[1].mUnk_a0.x = 0;
-    mUnk_2524[1].mUnk_a0.y = 532480;
-    mUnk_2524[1].mUnk_a0.z = 0;
-    mUnk_2524[1].mUnk_ac.x = 0;
-    mUnk_2524[1].mUnk_ac.y = 0;
-    mUnk_2524[1].mUnk_ac.z = a;
-    mUnk_2524[1].mUnk_c4 = 2048;
-    mUnk_2524[1].func_ov127_0209d094();
+    mUnk_2524[0].mCamTarget.x = 0;
+    mUnk_2524[0].mCamTarget.y = -409600;
+    mUnk_2524[0].mCamTarget.z = 0;
+    mUnk_2524[0].mCamPos.x = 0;
+    mUnk_2524[0].mCamPos.y = 0;
+    mUnk_2524[0].mCamPos.z = a;
+    mUnk_2524[0].mFovAngle = 2048;
+    mUnk_2524[0].RefreshMatrices();
+    mUnk_2524[1].mCamTarget.x = 0;
+    mUnk_2524[1].mCamTarget.y = 532480;
+    mUnk_2524[1].mCamTarget.z = 0;
+    mUnk_2524[1].mCamPos.x = 0;
+    mUnk_2524[1].mCamPos.y = 0;
+    mUnk_2524[1].mCamPos.z = a;
+    mUnk_2524[1].mFovAngle = 2048;
+    mUnk_2524[1].RefreshMatrices();
     if (mUnk_31e4->func_ov127_020a0414(6) == 0) {
         return 0;
     }

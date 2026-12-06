@@ -181,8 +181,8 @@ s32 UnkStruct_02100d04::func_v0() {
         recordPtr++;
     } while (endMarker != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.func_ov127_0209dc5c();
-    if (mUnk_97c.func_ov127_0209ec2c() == 0) {
+    mUnk_c0.ResetView();
+    if (mUnk_97c.LoadModelsAndStart() == 0) {
         return 0;
     }
     mRankRows.ResetAll();
@@ -193,7 +193,7 @@ s32 UnkStruct_02100d04::func_v0() {
 
 void UnkStruct_02100d04::func_v19(s32 a) {
     mDealSequenceCount = 0;
-    mUnk_97c.func_ov127_0209e6a8(4, data_02088804, &mDealSequenceCount);
+    mUnk_97c.StartShuffleThenDeal(4, data_02088804, &mDealSequenceCount);
     mUnk_97c.mUnk_2ea = 1;
     mUnk_97c.mUnk_24 = 2;
     mHandlerFunc = &UnkStruct_02100d04::StartIntroDecks;
@@ -256,7 +256,7 @@ void UnkStruct_02100d04::func_v21() {}
 
 s32 UnkStruct_02100d04::func_v6() {
     mRankRows.AdvanceHandlerFunc();
-    mUnk_97c.func_ov127_0209eb84();
+    mUnk_97c.AdvanceHandlerLightsAndPathModel();
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
@@ -287,8 +287,8 @@ void UnkStruct_02100d04::AdvanceCards() {
 }
 
 s32 UnkStruct_02100d04::func_v9() {
-    mUnk_c0.func_ov127_0209dc5c();
-    mUnk_97c.func_ov127_0209e8bc();
+    mUnk_c0.ResetView();
+    mUnk_97c.DrawModelsWithLights();
     mRankRows.DrawRows();
     DrawPlayableCardHints();
     DrawRevealCountdown();
@@ -418,7 +418,7 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
         mIntroDeckIndex++;
         return;
     }
-    if (mUnk_97c.func_ov127_0209e7d0() == 0) {
+    if (mUnk_97c.IsReady() == 0) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {

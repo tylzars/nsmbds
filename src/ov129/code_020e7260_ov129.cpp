@@ -131,7 +131,7 @@ s32 UnkStruct_020e7260::func_v0() {
     mSecondFrames = 0;
     OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->InitSlots(mCounterAddTokens, 48, 4);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->InitSlots(mCounterRemoveTokens, 48, 4);
-    data_ov127_020b1760 = 8;
+    gSlideSpeedPerCall = 8;
     return 1;
 }
 

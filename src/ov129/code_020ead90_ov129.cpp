@@ -78,13 +78,13 @@ s32 UnkStruct_020ead90::func_v0() {
     ResetCardsAndCounters();
     mEntriesAndCounters.ResetAll();
     mPenMarkers.ResetMarkers();
-    mUnk_c0.func_ov127_0209dc5c();
-    if (!mUnk_097c.func_ov127_0209ec2c()) {
+    mUnk_c0.ResetView();
+    if (!mUnk_097c.LoadModelsAndStart()) {
         return 0;
     }
     gThirdKindX = 128;
     gThirdKindY = 160;
-    data_ov127_020b1760 = 8;
+    gSlideSpeedPerCall = 8;
     return 1;
 }
 
@@ -93,17 +93,17 @@ s32 UnkStruct_020ead90::func_v6() {
     (this->*gMultiPairStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
-    mUnk_097c.func_ov127_0209eb84();
+    mUnk_097c.AdvanceHandlerLightsAndPathModel();
     return 1;
 }
 
 s32 UnkStruct_020ead90::func_v9() {
     mPlayerCycle.DrawCurrentPlayer();
-    mUnk_c0.func_ov127_0209dc5c();
+    mUnk_c0.ResetView();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     DrawCards();
-    mUnk_097c.func_ov127_0209e8bc();
+    mUnk_097c.DrawModelsWithLights();
     return 1;
 }
 
@@ -122,7 +122,7 @@ void UnkStruct_020ead90::SetupCardsAndEnterDealState() {
     SetTierAndPairCount();
     AssignCardKinds();
     RemoveButtonsOfKind(47);
-    mUnk_097c.func_ov127_0209e81c();
+    mUnk_097c.EnterReadyState();
     mState = 1;
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
 }
@@ -269,9 +269,9 @@ void UnkStruct_020ead90::StartDealSequenceAfterCycle() {
     mDealSequenceCount = 0;
     mDealtCount = 0;
     if (mTier == 1) {
-        mUnk_097c.func_ov127_0209e6a8(4, 3, &mDealSequenceCount);
+        mUnk_097c.StartShuffleThenDeal(4, 3, &mDealSequenceCount);
     } else {
-        mUnk_097c.func_ov127_0209e6a8(4, 4, &mDealSequenceCount);
+        mUnk_097c.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
     }
     mUnk_097c.mUnk_2ea = 1;
     mStep = 1;
@@ -358,15 +358,15 @@ void UnkStruct_020ead90::AdvanceResultTimerThenShowRank() {
         u8 localPlayer = data_020887f0;
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
-            mUnk_097c.func_ov127_0209de3c();
+            mUnk_097c.StartWin();
             return;
         }
         func_ov129_020b91cc(ComputeCounterRankIfLive(localPlayer) + 13);
         if (ComputeCounterRankIfLive(localPlayer) != 0) {
-            mUnk_097c.func_ov127_0209df2c();
+            mUnk_097c.StartFail();
             return;
         }
-        mUnk_097c.func_ov127_0209de3c();
+        mUnk_097c.StartWin();
     } else {
         mStep++;
     }

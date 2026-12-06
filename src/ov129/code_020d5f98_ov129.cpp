@@ -82,8 +82,8 @@ s32 UnkStruct_020d9000::func_v0() {
     func_020087c0(objCharsFile);
     func_020087c0(objPaletteFile);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.func_ov127_0209dc5c();
-    if (mUnk_129c.func_ov127_0209ec2c() == 0) {
+    mUnk_c0.ResetView();
+    if (mUnk_129c.LoadModelsAndStart() == 0) {
         return FALSE;
     }
     mTokenPool.InitSlots(mTokenSlots, 64, 32);
@@ -97,7 +97,7 @@ s32 UnkStruct_020d9000::func_v0() {
     }
     mTimer = 0;
     mUnk_1f36 = 0;
-    data_ov127_020b1760 = 8;
+    gSlideSpeedPerCall = 8;
     gThirdKindX = 128;
     gThirdKindY = 160;
     SetKindLayer(0);
@@ -205,7 +205,7 @@ void UnkStruct_020d9000::func_v21() {}
 s32 UnkStruct_020d9000::func_v6() {
     mAdvanceFrames++;
     mPlayerCycle.AdvanceCycleToTargetPlayer();
-    mUnk_129c.func_ov127_0209eb84();
+    mUnk_129c.AdvanceHandlerLightsAndPathModel();
     mTokenPool.AdvanceLiveListAndTimer();
     (this->*mHandlerFunc)();
     for (s32 i = 0; i < 4; i++) {
@@ -281,7 +281,7 @@ void UnkStruct_020d9000::StartDiceArrival() {
         data_0208b594 |= 1;
     }
     mDiceStartCount = 0;
-    mUnk_129c.func_ov127_0209e6a8(4, 5, &mDiceStartCount);
+    mUnk_129c.StartShuffleThenDeal(4, 5, &mDiceStartCount);
     mUnk_129c.mUnk_2ea = 1;
     mUnk_129c.mUnk_24 = 2;
     mTimer = 120;
@@ -298,7 +298,7 @@ void UnkStruct_020d9000::AdvanceDiceArrival() {
             OpenButton(mRoundIndex + 32, 128, 96, 0, -1, 4);
         }
     }
-    if (mUnk_129c.func_ov127_0209e7d0() != 0) {
+    if (mUnk_129c.IsReady() != 0) {
         mTimer = 16;
         StartPlayerBanner();
         return;
@@ -581,10 +581,10 @@ void UnkStruct_020d9000::AdvanceTimerThenStartPayout() {
         func_ov130_021232a8(253);
     } else if (winnerFlags.mUnk_00[data_020887f0] != 0) {
         func_ov130_021232a8(251);
-        mUnk_129c.func_ov127_0209de3c();
+        mUnk_129c.StartWin();
     } else {
         func_ov130_021232a8(252);
-        mUnk_129c.func_ov127_0209df2c();
+        mUnk_129c.StartFail();
     }
     func_ov129_020b91cc(0);
     s32 amountPerOpponent = gMultiAmountByRepeatKind[bestRepeatKind];
@@ -755,9 +755,9 @@ void UnkStruct_020d9000::AdvanceTimerThenStartRankMessage() {
             }
         }
         if (rankMessage == 13) {
-            mUnk_129c.func_ov127_0209de3c();
+            mUnk_129c.StartWin();
         } else {
-            mUnk_129c.func_ov127_0209df2c();
+            mUnk_129c.StartFail();
         }
         func_ov129_020b91cc(rankMessage);
     }
@@ -769,7 +769,7 @@ s32 UnkStruct_020d9000::func_v9() {
     if (mIsRoundNumberShown != 0) {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 17, -1, -1);
     }
-    mUnk_c0.func_ov127_0209dc5c();
+    mUnk_c0.ResetView();
     Unk02115534 startPosYTable = gPayoutStartPosYByPlayerCount;
     Unk02115534 spacingYTable = gPayoutSpacingYByPlayerCount;
     s32 spacingY = spacingYTable.mUnk_00[data_02088804 - 2];
@@ -839,7 +839,7 @@ s32 UnkStruct_020d9000::func_v9() {
         }
     }
 
-    mUnk_129c.func_ov127_0209e8bc();
+    mUnk_129c.DrawModelsWithLights();
     return 1;
 }
 
@@ -1571,12 +1571,12 @@ BOOL PlayerDice::AdvanceDiceRerollsAndIsDone(UnkStruct_0209dcac *rerollSource) {
             }
         }
     }
-    if (rerollSource->func_ov127_0209e7d0() != 0) {
+    if (rerollSource->IsReady() != 0) {
         s32 rerolledCount = mDice->CountWithState(6);
         if (rerolledCount != 0) {
             mDiceRerollsRemaining = 0;
             rerollSource->mUnk_2ea = 0;
-            rerollSource->func_ov127_0209e4cc(rerolledCount, &mDiceRerollsRemaining);
+            rerollSource->StartDeal(rerolledCount, &mDiceRerollsRemaining);
         }
     } else {
         s32 rerolledIndex = mDice->GetFirstIndexByState(6);

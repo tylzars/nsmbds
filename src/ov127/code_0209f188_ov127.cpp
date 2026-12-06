@@ -74,15 +74,15 @@ void UnkStruct_0209f540::func_ov127_0209f828() {
     func_ov127_0209f77c();
 }
 
-void UnkStruct_0209ce28::func_ov127_0209f7d4() {
-    mUnk_a0.x = 0x1b000;
-    mUnk_a0.y = 0x17600;
-    mUnk_a0.z = -0x22f00;
-    mUnk_ac.x = 0x38000;
-    mUnk_ac.y = 0x22500;
-    mUnk_ac.z = -0x51200;
-    mUnk_c4 = 0xb30;
-    func_ov127_0209d094();
+void Camera::func_ov127_0209f7d4() {
+    mCamTarget.x = 0x1b000;
+    mCamTarget.y = 0x17600;
+    mCamTarget.z = -0x22f00;
+    mCamPos.x = 0x38000;
+    mCamPos.y = 0x22500;
+    mCamPos.z = -0x51200;
+    mFovAngle = 0xb30;
+    RefreshMatrices();
 }
 
 void UnkStruct_0209f540::func_ov127_0209f77c() {

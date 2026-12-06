@@ -248,7 +248,7 @@
   (Thrower::ResolveSupplyContacts).
 - An array's zeros stored through a kept address, then single elements through sp (`add r4, sp, #8` with `str` through
   r4, then `str [sp, #8]`) -> `s32 m[4] = {0};` declared at that point and plain stores, not four stores or a clearing
-  inline; the other locals declared where first used too (func_ov127_0209b5e0, func_ov127_0209bfc4, func_ov127_0209c210,
+  inline; the other locals declared where first used too (DrawEntriesPulse, DrawEntriesGrowThenPulse, DrawEntriesBigGrowThenPulse,
   func_ov127_0209c464).
 
 ## Constants And Literal Pools
@@ -336,7 +336,7 @@
   (UnkStruct_0213473c::func_ov015_02131dbc).
 - All components loaded and stored before the sums -> assign the vector, then add each component (func_ov000_020ac7bc).
 - The second sum's square and difference made among the first sum's products -> both in locals before the first store
-  (UnkStruct_020b7a10::func_ov127_0209cb3c).
+  (Particle::AdvanceBetweenPoints).
 - A member loaded before a product and again after a store, the second difference made after the store -> both
   differences first, in the parameters themselves, then each product through an inline with s64 parameters and its sum
   in steps (func_ov000_020b8ca8).
@@ -654,7 +654,7 @@
   the block ends with a `return` of its own (UnkStruct_020a1d3c::func_ov000_020a1d3c).
 - A last constant in r0 and the base of its store in r1 (`mov r0, #1; strb r0, [r1]`) -> the function returns that
   constant; check whether callers test the result, and a table of member functions that casts the entry names the return
-  type (func_ov127_0209ec2c, UnkStruct_020e0590::func_ov008_020e05ec).
+  type (LoadModelsAndStart, UnkStruct_020e0590::func_ov008_020e05ec).
 - A compare whose flags nothing reads, at the end of an `if` block -> the block assigned the value the variable already
   has; write the assignment, only the last compare survives.
 - A compare whose flags nothing reads, then `b` to the end -> an if that only sets a local not read again, with an else

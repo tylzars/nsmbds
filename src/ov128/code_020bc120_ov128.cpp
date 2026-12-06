@@ -64,7 +64,7 @@ void ResetCoordsAndOverrideKind(void) {
     gFirstButtonY = 108;
     gSecondButtonY = 156;
     gOverrideKind = 47;
-    data_ov127_020b1764 = 1;
+    gIsPressEnabled = 1;
     gFinishKindX = 128;
     gOffsetKindX = 128;
     gOffsetKindY = 96;

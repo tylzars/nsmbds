@@ -1249,23 +1249,23 @@ void UnkStruct_020ee5b0::WriteVisibleTileRows() {
 void UnkStruct_020ee5b0::RefreshCameraAndModelMatrix() {
     s32 v1 = FX_Div(0xc0000, data_02080304[0x80]);
     if (mMainOnBottom == 0) {
-        mUnk_2520.mUnk_a0.x = 0;
-        mUnk_2520.mUnk_a0.y = 0xd0000;
-        mUnk_2520.mUnk_a0.z = 0;
-        mUnk_2520.mUnk_ac.x = 0;
-        mUnk_2520.mUnk_ac.y = 0;
-        mUnk_2520.mUnk_ac.z = v1;
-        mUnk_2520.mUnk_c4 = 512;
-        mUnk_2520.func_ov127_0209d094();
+        mUnk_2520.mCamTarget.x = 0;
+        mUnk_2520.mCamTarget.y = 0xd0000;
+        mUnk_2520.mCamTarget.z = 0;
+        mUnk_2520.mCamPos.x = 0;
+        mUnk_2520.mCamPos.y = 0;
+        mUnk_2520.mCamPos.z = v1;
+        mUnk_2520.mFovAngle = 512;
+        mUnk_2520.RefreshMatrices();
     } else {
-        mUnk_2520.mUnk_a0.x = 0;
-        mUnk_2520.mUnk_a0.y = -0x60000;
-        mUnk_2520.mUnk_a0.z = 0;
-        mUnk_2520.mUnk_ac.x = 0;
-        mUnk_2520.mUnk_ac.y = 0;
-        mUnk_2520.mUnk_ac.z = v1;
-        mUnk_2520.mUnk_c4 = 512;
-        mUnk_2520.func_ov127_0209d094();
+        mUnk_2520.mCamTarget.x = 0;
+        mUnk_2520.mCamTarget.y = -0x60000;
+        mUnk_2520.mCamTarget.z = 0;
+        mUnk_2520.mCamPos.x = 0;
+        mUnk_2520.mCamPos.y = 0;
+        mUnk_2520.mCamPos.z = v1;
+        mUnk_2520.mFovAngle = 512;
+        mUnk_2520.RefreshMatrices();
     }
     {
         UnkStruct_02039208 v2(mPos.mUnk_04 - 0x80000, mScrollPos.mUnk_08 - mPos.mUnk_08 + 0x110000, 0);

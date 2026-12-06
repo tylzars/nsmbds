@@ -747,7 +747,7 @@ public:
     void func_ov130_0212bc28();
 
     /* 64 */ u8 pad_64[0x78];
-    /* dc */ UnkStruct_0209ce28 mUnk_dc;
+    /* dc */ Camera mUnk_dc;
     /* 1a4 */ UnkStruct_0212aec4 mUnk_1a4[4];
     /* 394 */ UnkStruct_0212a3c8 mUnk_394;
     /* 3dc */ UnkStruct_0212a2a0 mUnk_3dc;

@@ -83,8 +83,8 @@ s32 UnkStruct_020cbb68::func_v0() {
         a++;
     } while (b != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_2520.func_ov127_0209dc5c();
-    if (mUnk_2ddc.func_ov127_0209ec2c() == 0) {
+    mUnk_2520.ResetView();
+    if (mUnk_2ddc.LoadModelsAndStart() == 0) {
         return 0;
     }
     s32 d = 44;
@@ -116,7 +116,7 @@ void UnkStruct_020cbb68::func_v19(s32 a) {
     mUnk_33d0[2] = 6;
     mUnk_33d0[3] = 6;
     mUnk_33d0[4] = 6;
-    mUnk_2ddc.func_ov127_0209e6a8(4, 5, mUnk_33d0);
+    mUnk_2ddc.StartShuffleThenDeal(4, 5, mUnk_33d0);
     mUnk_2ddc.mUnk_2ea = 1;
     mUnk_2ddc.mUnk_24 = 2;
     SetAllValueWeights(5);
@@ -149,7 +149,7 @@ BOOL UnkStruct_020cbb68::func_v20(s32 a) {
             break;
         }
         case 1:
-            if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
+            if (mUnk_2ddc.IsReady() != 0) {
                 s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
                 if (b == -1) {
                     StartRemoveAllFromBack();
@@ -223,13 +223,13 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 mUnk_b3 = 1;
                 mUnk_b0 = 0;
             }
-            if (mUnk_2ddc.func_ov127_0209dfc4() != 0) {
+            if (mUnk_2ddc.IsDealing() != 0) {
                 mState++;
             }
             break;
 
         case 2:
-            if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
+            if (mUnk_2ddc.IsReady() != 0) {
                 mTimer = 16;
                 mState++;
                 break;
@@ -338,20 +338,20 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
         case 5:
             if (gConfirmLatch != 0) {
                 if (mTouchDice->DoesEveryDieHaveState(2) != 0) {
-                    if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
+                    if (mUnk_2ddc.IsReady() != 0) {
                         mState++;
                         break;
                     }
                 }
             }
-            if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
+            if (mUnk_2ddc.IsReady() != 0) {
                 s32 a = mTouchDice->CountWithState(6);
                 if (a == 0) {
                     break;
                 }
                 mUnk_33d0[0] = 0;
                 mUnk_2ddc.mUnk_2ea = 0;
-                mUnk_2ddc.func_ov127_0209e4cc(a, mUnk_33d0);
+                mUnk_2ddc.StartDeal(a, mUnk_33d0);
             } else {
                 s32 a = mTouchDice->GetFirstIndexByState(6);
                 if (a > -1) {
@@ -369,7 +369,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             break;
 
         case 7:
-            if (mNoTouchDice->DoesEveryDieHaveState(1) != 0 && mUnk_2ddc.func_ov127_0209e7d0() != 0) {
+            if (mNoTouchDice->DoesEveryDieHaveState(1) != 0 && mUnk_2ddc.IsReady() != 0) {
                 if (--gRerollsRemaining == 0) {
                     mState++;
                     break;
@@ -380,14 +380,14 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                 data_ov128_02105c18 = 0;
                 break;
             }
-            if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
+            if (mUnk_2ddc.IsReady() != 0) {
                 s32 a = mNoTouchDice->CountWithState(6);
                 if (a == 0) {
                     break;
                 }
                 mUnk_33d0[0] = 0;
                 mUnk_2ddc.mUnk_2ea = 0;
-                mUnk_2ddc.func_ov127_0209e4cc(a, mUnk_33d0);
+                mUnk_2ddc.StartDeal(a, mUnk_33d0);
             } else {
                 s32 a = mNoTouchDice->GetFirstIndexByState(6);
                 if (a > -1) {
@@ -494,7 +494,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             {
                 s32 a = mTouchDice->CompareByRepeats(mNoTouchDice);
                 if (a == -1) {
-                    mUnk_2ddc.func_ov127_0209df2c();
+                    mUnk_2ddc.StartFail();
                     if (gLiveObject != 0) {
                         if (gLiveObject->mTallyCount > 0) {
                             gLiveObject->mTallyCount--;
@@ -502,7 +502,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                     }
                     func_ov128_020ba26c(5);
                 } else if (a == 1) {
-                    mUnk_2ddc.func_ov127_0209de3c();
+                    mUnk_2ddc.StartWin();
                     UnkStruct_020bb3b4 *b = gLiveObject;
                     if (b != 0) {
                         if (b->mTallyCount < 9999) {
@@ -536,14 +536,14 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
 
 s32 UnkStruct_020cbb68::func_v6() {
     mAlternatingFrames++;
-    mUnk_2ddc.func_ov127_0209eb84();
+    mUnk_2ddc.AdvanceHandlerLightsAndPathModel();
     AdvanceStateAndDice();
     AdvanceSlotsAndHandlerFunc();
     return 1;
 }
 
 s32 UnkStruct_020cbb68::func_v9() {
-    mUnk_2520.func_ov127_0209dc5c();
+    mUnk_2520.ResetView();
     if (mState > 3 && mState < 17) {
         s32 a = -1;
         if (mState > 14 && (mAlternatingFrames & 8) != 0) {
@@ -581,7 +581,7 @@ s32 UnkStruct_020cbb68::func_v9() {
             mNoTouchDice[e].func_v0();
         }
     }
-    mUnk_2ddc.func_ov127_0209e8bc();
+    mUnk_2ddc.DrawModelsWithLights();
     return 1;
 }
 

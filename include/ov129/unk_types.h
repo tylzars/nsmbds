@@ -192,7 +192,7 @@ public:
     virtual s32 func_v27();
     virtual void func_v30();
 
-    /* c0 */ UnkStruct_0209ce28 mUnk_c0;
+    /* c0 */ Camera mUnk_c0;
     /* 188 */ UnkStruct_02023180 mEmitterManagers;
 };
 
@@ -213,7 +213,7 @@ public:
     void ClearMainOamOnly();
 
     /* c0 */ u8 pad_c0[0x8];
-    /* c8 */ UnkStruct_0209ce28 mCameras[8];
+    /* c8 */ Camera mCameras[8];
     /* 708 */ UnkStruct_02023180 mEmitterManagers;
     /* efc */ s32 mUnk_efc;
     /* f00 */ s32 mIsSubDispBitCleared;
@@ -1317,9 +1317,9 @@ extern s32 gCurrentBannerId;
 
 extern s32 data_ov129_0211b5ac;
 
-extern UnkStruct_0209ce28 *gCurrentCamera;
-extern UnkStruct_0209ce28 *gFirstCamera;
-extern UnkStruct_0209ce28 *gSecondCamera;
+extern Camera *gCurrentCamera;
+extern Camera *gFirstCamera;
+extern Camera *gSecondCamera;
 
 extern s32 gSeqStartedLatch;
 
@@ -1552,8 +1552,8 @@ extern u16 gCurrentCameraIndex;
 void ResetVramAllocators(void);
 void DrawTouchButtons(void);
 void AdvanceTouchButtons(void);
-void func_ov127_0209c96c(void);
-void func_ov127_0209c9ac(void);
+void DrawParticlePool(void);
+void AdvanceParticlePool(void);
 void StopMusicIfKindZeroElseStart(void);
 void RemoveButtonsOfKind(s32 a);
 void DisableAllVramBanks(void);
@@ -1614,7 +1614,7 @@ typedef struct Unk021214d8 {
 extern Unk021214d8 gSubOamCopy[128];
 
 extern s32 data_ov129_02118550;
-extern s32 data_ov127_020b1764;
+extern s32 gIsPressEnabled;
 extern void *data_ov127_020b3488[];
 extern void *data_ov129_02121260[];
 s32 GetScreenGap(void);

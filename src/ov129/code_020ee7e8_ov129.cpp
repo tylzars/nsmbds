@@ -53,8 +53,8 @@ s32 UnkStruct_020f07e4::func_v0() {
     data_0208b590 = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT &= ~3;
-    mUnk_c0.func_ov127_0209dc5c();
-    if (!mUnk_984.func_ov127_0209ec2c()) {
+    mUnk_c0.ResetView();
+    if (!mUnk_984.LoadModelsAndStart()) {
         return 0;
     }
     func_v19(-1);
@@ -77,7 +77,7 @@ void UnkStruct_020f07e4::func_v19(s32 a) {
     mPlayerPieces[1].mActivePieceCountPerCall = 0;
     mDealProgress = 0;
     mUnk_984.mUnk_2ea = 1;
-    mUnk_984.func_ov127_0209e6a8(4, 5, &mDealProgress);
+    mUnk_984.StartShuffleThenDeal(4, 5, &mDealProgress);
     mUnk_984.mUnk_24 = 1;
     mTimer = 0;
     ResetTimersAndEnterDealState();
@@ -319,10 +319,10 @@ void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
     if (winnerIndex == -1) {
         func_ov129_020b91cc(12);
     } else if (winnerIndex == data_020887f0) {
-        mUnk_984.func_ov127_0209de3c();
+        mUnk_984.StartWin();
         func_ov129_020b91cc(9);
     } else {
-        mUnk_984.func_ov127_0209df2c();
+        mUnk_984.StartFail();
         func_ov129_020b91cc(11);
     }
     EnterNopState();
@@ -336,7 +336,7 @@ void UnkStruct_020f07e4::NopHandler() {}
 
 s32 UnkStruct_020f07e4::func_v6() {
     (this->*mHandlerFunc)();
-    mUnk_984.func_ov127_0209eb84();
+    mUnk_984.AdvanceHandlerLightsAndPathModel();
     for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
         mPlayerPieces[playerIndex].AdvancePieces();
     }
@@ -344,7 +344,7 @@ s32 UnkStruct_020f07e4::func_v6() {
 }
 
 s32 UnkStruct_020f07e4::func_v9() {
-    mUnk_c0.func_ov127_0209dc5c();
+    mUnk_c0.ResetView();
     if (func_02043750(mCountdownSecondsRemaining, 1, 3) != 0) {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);
     }
@@ -358,7 +358,7 @@ s32 UnkStruct_020f07e4::func_v9() {
         mPlayerPieces[visiblePlayerIndex].DrawVisiblePieces();
     }
     DrawCountPanels();
-    mUnk_984.func_ov127_0209e8bc();
+    mUnk_984.DrawModelsWithLights();
     return 1;
 }
 

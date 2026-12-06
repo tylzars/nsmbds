@@ -20,11 +20,11 @@ static inline s32 func_ov129_020b9018_inline(s32 k) {
     return r;
 }
 
-UnkStruct_0209ce28 *gCurrentCamera;
+Camera *gCurrentCamera;
 void *gObjCharsFile;
-UnkStruct_0209ce28 *gFirstCamera;
+Camera *gFirstCamera;
 UnkStruct_020b9698 *gLiveScene;
-UnkStruct_0209ce28 *gSecondCamera;
+Camera *gSecondCamera;
 Unk021214d8 gSubOamCopy[128];
 void *gObjPlttFile;
 
@@ -255,7 +255,7 @@ s32 UnkStruct_020b9698::func_v7() {
         AdvanceTouchButtons();
         mUnk_80.AdvanceTimerAndHandlerFunc();
     }
-    func_ov127_0209c9ac();
+    AdvanceParticlePool();
     if (mUnk_68 == 0) {
         if (data_0208b614->func_v5() == 0) {
             return 0;
@@ -288,7 +288,7 @@ s32 UnkStruct_020b9698::func_v10() {
         mUnk_80.DrawByDrawFunc();
         DrawTouchButtons();
     }
-    func_ov127_0209c96c();
+    DrawParticlePool();
     return 1;
 }
 

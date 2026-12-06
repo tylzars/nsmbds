@@ -1127,7 +1127,7 @@ BOOL UnkStruct_020bf710::TryInitModelAndAnimation(s32 playerIndex) {
     mModelAndAnimation.func_ov130_021252a4(func_ov130_02124a00(mModelFile), gCharacterRollJumpAnm, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != 0) {
-        gFirstCamera->func_ov127_0209ce28(&mPos, &mScreenPosX);
+        gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     BOOL v1 = data_0208b61c->mUnk_0c == 360;
     if (v1) {
@@ -1564,7 +1564,7 @@ void UnkStruct_020bf710::AdvanceHandlerAndMove() {
     }
     mPos.func_ov000_020a0aac_inline(mVelocity);
     (this->*mHandlerFunc)();
-    gFirstCamera->func_ov127_0209ce28(&mPos, &mScreenPosX);
+    gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     RefreshModelMatrix();
     mModelAndAnimation.mUnk_90.func_0201feb8();
 }
@@ -1582,7 +1582,7 @@ void UnkStruct_020bf710::DrawModelAndIndicator() {
     }
     if (gIsCharacterIndicatorShown != 0 && mPlayerIndex == data_020887f0) {
         s16 indicatorScreenPos[2];
-        gCurrentCamera->func_ov127_0209ce28(&mPos, indicatorScreenPos);
+        gCurrentCamera->ProjectToScreen(&mPos, indicatorScreenPos);
         indicatorScreenPos[1] =
             indicatorScreenPos[1] - (((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] << 2) + 0x30000) >> 12);
         if (gCurrentCameraIndex == 1) {

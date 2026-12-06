@@ -88,8 +88,8 @@ s32 UnkStruct_020db350::func_v0() {
     func_020087c0(v2);
     data_0208b590 = 24;
     ResetCardsAndCounters();
-    mUnk_2520.func_ov127_0209dc5c();
-    if (mUnk_2ddc.func_ov127_0209ec2c() == 0) {
+    mUnk_2520.ResetView();
+    if (mUnk_2ddc.LoadModelsAndStart() == 0) {
         return 0;
     }
     mTargetAmount = GetTableFirstOrDefaultIfLive();
@@ -106,18 +106,18 @@ s32 UnkStruct_020db350::func_v0() {
 s32 UnkStruct_020db350::func_v6() {
     (this->*gPairStateAdvanceFuncs[mState])();
     AdvanceSlotsAndHandlerFunc();
-    mUnk_2ddc.func_ov127_0209eb84();
+    mUnk_2ddc.AdvanceHandlerLightsAndPathModel();
     return 1;
 }
 
 s32 UnkStruct_020db350::func_v9() {
-    mUnk_2520.func_ov127_0209dc5c();
+    mUnk_2520.ResetView();
     DrawShownAmount(12, 12, 0);
     DrawSlotsAndSignedNumber();
     DrawTallyIfShown();
     DrawTouchPrompt();
     DrawCards();
-    mUnk_2ddc.func_ov127_0209e8bc();
+    mUnk_2ddc.DrawModelsWithLights();
     return 1;
 }
 
@@ -138,7 +138,7 @@ void UnkStruct_020db350::func_v19(s32 a) {
 
 BOOL UnkStruct_020db350::func_v20(s32 a) {
     if (mState == 3 && mStep == 0) {
-        if (mUnk_2ddc.func_ov127_0209e7d0() == 0) {
+        if (mUnk_2ddc.IsReady() == 0) {
             return 0;
         }
         mStep = 1;
@@ -178,7 +178,7 @@ void UnkStruct_020db350::SetupCardsAndEnterDealState() {
     RefreshTierAndPairCount();
     AssignCardKinds();
     RemoveButtonsOfKind(47);
-    mUnk_2ddc.func_ov127_0209e81c();
+    mUnk_2ddc.EnterReadyState();
     mState = 1;
 }
 
@@ -410,11 +410,11 @@ void UnkStruct_020db350::StartDealSequence() {
     mDealSequenceCount = 0;
     mDealtCount = 0;
     if (mTier == 0) {
-        mUnk_2ddc.func_ov127_0209e6a8(4, 2, &mDealSequenceCount);
+        mUnk_2ddc.StartShuffleThenDeal(4, 2, &mDealSequenceCount);
     } else if (mTier == 1) {
-        mUnk_2ddc.func_ov127_0209e6a8(4, 3, &mDealSequenceCount);
+        mUnk_2ddc.StartShuffleThenDeal(4, 3, &mDealSequenceCount);
     } else {
-        mUnk_2ddc.func_ov127_0209e6a8(4, 4, &mDealSequenceCount);
+        mUnk_2ddc.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
     }
     mUnk_2ddc.mUnk_2ea = 1;
     mStep = 1;
@@ -637,7 +637,7 @@ void UnkStruct_020db350::AdvanceResultTimerThenChangeTally() {
                 }
             }
             SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
-            mUnk_2ddc.func_ov127_0209de3c();
+            mUnk_2ddc.StartWin();
         } else {
             func_ov128_020ba26c(5);
             UnkStruct_020bb3b4 *v2 = gLiveObject;
@@ -646,7 +646,7 @@ void UnkStruct_020db350::AdvanceResultTimerThenChangeTally() {
                     v2->mTallyCount = v2->mTallyCount - 1;
                 }
             }
-            mUnk_2ddc.func_ov127_0209df2c();
+            mUnk_2ddc.StartFail();
         }
     } else {
         mUnk_b2 = 0;

@@ -40,7 +40,7 @@ void UnkStruct_020b9ce0::func_v30() {
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
-    UnkStruct_0209ce28 *firstCamera;
+    Camera *firstCamera;
     u8 localPlayerForFirst = data_020887f0;
     if (localPlayerForFirst == 255) {
         firstCamera = gFirstCamera;
@@ -48,7 +48,7 @@ void UnkStruct_020b9ce0::func_v30() {
         firstCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[localPlayerForFirst * 2];
     }
     gFirstCamera = firstCamera;
-    UnkStruct_0209ce28 *secondCamera;
+    Camera *secondCamera;
     u8 localPlayerForSecond = data_020887f0;
     if (localPlayerForSecond == 255) {
         secondCamera = gSecondCamera;
@@ -136,7 +136,7 @@ s32 UnkStruct_020b9ce0::func_v24() {
             gCurrentCameraIndex = 0;
             gCurrentCamera = gFirstCamera;
         }
-        gCurrentCamera->func_ov127_0209d094();
+        gCurrentCamera->RefreshMatrices();
         if (gCurrentCameraIndex == 1) {
             SetupCaptureForSubObjBanks();
         } else {

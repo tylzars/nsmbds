@@ -125,8 +125,8 @@ s32 UnkStruct_020c970c::func_v0() {
     func_020087c0(subObjChars);
     func_020087c0(subObjPalette);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.func_ov127_0209dc5c();
-    if (mUnk_97c.func_ov127_0209ec2c() == 0) {
+    mUnk_c0.ResetView();
+    if (mUnk_97c.LoadModelsAndStart() == 0) {
         return 0;
     }
     for (s32 i = 0; i < 4; i++) {

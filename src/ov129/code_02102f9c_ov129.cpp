@@ -15,16 +15,16 @@ const u16 gMultiTileEntries[33][4] = {
     0xf38e, 0xf3df, 0xf3ae, 0xf3ff, 0xf240, 0xf241, 0xf260, 0xf261, 0xf243, 0xf244, 0xf263, 0xf264, 0xf2a0, 0xf2a1,
     0xf2c0, 0xf2c1, 0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4};
 
-static inline void func_ov129_0210302c_inline(UnkStruct_0209ce28 *p, s32 a, s32 b, s32 c) {
-    p->mUnk_a0.x = a;
-    p->mUnk_a0.y = b;
-    p->mUnk_a0.z = c;
+static inline void func_ov129_0210302c_inline(Camera *p, s32 a, s32 b, s32 c) {
+    p->mCamTarget.x = a;
+    p->mCamTarget.y = b;
+    p->mCamTarget.z = c;
 }
 
-static inline void func_ov129_0210302c_inline2(UnkStruct_0209ce28 *p, s32 a, s32 b, s32 c) {
-    p->mUnk_ac.x = a;
-    p->mUnk_ac.y = b;
-    p->mUnk_ac.z = c;
+static inline void func_ov129_0210302c_inline2(Camera *p, s32 a, s32 b, s32 c) {
+    p->mCamPos.x = a;
+    p->mCamPos.y = b;
+    p->mCamPos.z = c;
 }
 
 static inline void func_ov129_021030ec_inline(UnkStruct_020391e8 &a, const UnkStruct_020391e8 &b) {
@@ -192,10 +192,10 @@ void UnkStruct_02105e3c::RefreshCamerasAndModelMatrices() {
     s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x80]);
     func_ov129_0210302c_inline(gFirstCamera, 0, -0x60000, 0);
     func_ov129_0210302c_inline2(gFirstCamera, 0, 0, cameraDepth);
-    gFirstCamera->mUnk_c4 = 0x200;
+    gFirstCamera->mFovAngle = 0x200;
     func_ov129_0210302c_inline(gSecondCamera, 0, 0xb0000, 0);
     func_ov129_0210302c_inline2(gSecondCamera, 0, 0, cameraDepth);
-    gSecondCamera->mUnk_c4 = 0x200;
+    gSecondCamera->mFovAngle = 0x200;
     for (s32 i = 0; i < 4; i++) {
         if (mPlayers[i] != 0) {
             mPlayers[i]->RefreshModelMatrix();

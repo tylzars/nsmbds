@@ -11,12 +11,12 @@
 #include "code_0205a390.h"
 #include "code_02059220.h"
 
-void func_ov127_0209eed8(NNSG3dRS *a);
+void HideNodesNotInMaskCallback(NNSG3dRS *renderState);
 
-extern const s16 data_ov127_020a6d18[];
-extern const char data_ov127_020a6d28[];
-extern const char data_ov127_020a6d3c[];
-extern const char data_ov127_020a6d50[];
+extern const s16 gLightPatternFrameCounts[];
+extern const char gBoardMaterialName[];
+extern const char gLightMaterialName[];
+extern const char gSlotMaterialName[];
 extern const char data_ov127_020a6d64[];
 extern const char data_ov127_020a6d78[];
 extern const char data_ov127_020a6d8c[];

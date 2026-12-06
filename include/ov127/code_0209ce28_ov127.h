@@ -23,22 +23,22 @@
 
 extern "C" void MTX_RotX33_(MtxFx33 *a, s32 b, s32 c);
 
-class UnkStruct_0209ce28 {
+class Camera {
 public:
-    UnkStruct_0209ce28();
-    void func_ov127_0209ce28(Vec3 *a, s16 *b);
-    void func_ov127_0209cf5c(Vec3 *a, s32 *b, s32 *c);
-    void func_ov127_0209d094();
-    void func_ov127_0209dc5c();
+    Camera();
+    void ProjectToScreen(Vec3 *a, s16 *b);
+    void ProjectToScreenInts(Vec3 *a, s32 *b, s32 *c);
+    void RefreshMatrices();
+    void ResetView();
     void func_ov127_0209f7d4();
 
-    /* 00 */ MtxFx43 mUnk_00;
+    /* 00 */ MtxFx43 mViewMatrix;
     /* 30 */ u8 pad_30[0x30];
-    /* 60 */ MtxFx44 mUnk_60;
-    /* a0 */ Vec3 mUnk_a0;
-    /* ac */ Vec3 mUnk_ac;
-    /* b8 */ Vec3 mUnk_b8;
-    /* c4 */ s16 mUnk_c4;
+    /* 60 */ MtxFx44 mProjectionMatrix;
+    /* a0 */ Vec3 mCamTarget;
+    /* ac */ Vec3 mCamPos;
+    /* b8 */ Vec3 mCamUp;
+    /* c4 */ s16 mFovAngle;
 };
 
 class UnkStruct_0209dc3c : public UnkStruct_02124c48 {
@@ -59,47 +59,47 @@ class UnkStruct_0209dba8 {
 public:
     UnkStruct_0209dba8();
     ~UnkStruct_0209dba8();
-    void func_ov127_0209d2d0();
-    void func_ov127_0209d360();
-    void func_ov127_0209d3c4();
-    void func_ov127_0209d5ec();
-    void func_ov127_0209d760();
-    void func_ov127_0209d7c4();
-    void func_ov127_0209d7f8();
-    void func_ov127_0209d81c();
-    void func_ov127_0209d978();
-    void func_ov127_0209da94(NNSG3dRS *a);
+    void AdvanceTimerThenStartPath();
+    void StartPause();
+    void AdvanceAlongPath();
+    void StartNextPath();
+    void RefreshModelMatrix();
+    void DrawShadow();
+    void RefreshMatrixAndDrawModel();
+    void AdvanceHandlerAndFacing();
+    void LoadModelsAndStart();
+    void ApplyJointTilt(NNSG3dRS *a);
 
-    /* 00 */ UnkStruct_02124a5c mUnk_00;
-    /* 08 */ UnkStruct_02124a5c mUnk_08;
-    /* 10 */ UnkStruct_021249ec mUnk_10;
-    /* 18 */ UnkStruct_021249ec mUnk_18;
-    /* 20 */ UnkStruct_0212509cB mUnk_20;
-    /* ec */ UnkStruct_0209dc3c mUnk_ec;
-    /* f8 */ Unk020b1a3cA *mUnk_f8;
-    /* fc */ Unk0209dba8Fn mUnk_fc;
+    /* 00 */ UnkStruct_02124a5c mKinoDModelFile;
+    /* 08 */ UnkStruct_02124a5c mShadowCylinderModelFile;
+    /* 10 */ UnkStruct_021249ec mKinoWaitFile;
+    /* 18 */ UnkStruct_021249ec mKinoWalkFile;
+    /* 20 */ UnkStruct_0212509cB mModel;
+    /* ec */ UnkStruct_0209dc3c mShadow;
+    /* f8 */ Unk020b1a3cA *mPath;
+    /* fc */ Unk0209dba8Fn mHandlerFunc;
     /* 104 */ UnkStruct_02039208 mUnk_104;
-    /* 114 */ UnkStruct_02039208 mUnk_114;
-    /* 124 */ UnkStruct_02039208 mUnk_124;
-    /* 134 */ s32 mUnk_134;
-    /* 138 */ s32 mUnk_138;
-    /* 13c */ UnkStruct_020391f8 mUnk_13c;
-    /* 148 */ s16 mUnk_148;
-    /* 14a */ u16 mUnk_14a;
-    /* 14c */ s16 mUnk_14c;
+    /* 114 */ UnkStruct_02039208 mPos;
+    /* 124 */ UnkStruct_02039208 mDirection;
+    /* 134 */ s32 mPointIndex;
+    /* 138 */ s32 mPathIndex;
+    /* 13c */ UnkStruct_020391f8 mRotation;
+    /* 148 */ s16 mTargetAngle;
+    /* 14a */ u16 mTiltAngle;
+    /* 14c */ s16 mTimer;
     /* 14e */ u8 pad_14e[0x2];
-    /* 150 */ s32 mUnk_150;
+    /* 150 */ s32 mIsFacingPoint;
 };
 
-extern Unk0209dba8Fn data_ov127_020b19f4;
-extern Unk0209dba8Fn data_ov127_020b19fc;
+extern Unk0209dba8Fn gAdvanceTimerThenStartPathFunc;
+extern Unk0209dba8Fn gAdvanceAlongPathFunc;
 extern Unk0209dba8Fn data_ov127_020b1a0c;
 extern Unk0209dba8Fn data_ov127_020b1a1c;
-extern Unk020b1a3cA data_ov127_020b1a3c[4];
+extern Unk020b1a3cA gPaths[4];
 extern Vec3 data_ov127_020b1a5c[];
 extern Vec3 data_ov127_020b1a80[];
 extern Vec3 data_ov127_020b1aa4[];
 extern Vec3 data_ov127_020b1ad4[];
-extern const Vec3 data_ov127_020a6d0c;
+extern const Vec3 gFacingPoint;
 
-void func_ov127_0209db08(NNSG3dRS *a);
+void ApplyJointTiltCallback(NNSG3dRS *renderState);

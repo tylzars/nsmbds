@@ -189,7 +189,7 @@ BOOL UnkStruct_020c2008::TryInitModelAndAnimation() {
     BOOL b = mModelAndAnimation.func_ov130_021252a4(a, data_ov128_02104c58, 0, 0, 0);
     mAnimationIndex = 0;
     if (data_ov128_0210438c != 0) {
-        data_ov128_0210438c->func_ov127_0209ce28(&mPos, &mUnk_64);
+        data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
     }
     mGravity = 0;
     NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x6bff);
@@ -382,7 +382,7 @@ void UnkStruct_020c2008::AdvanceFallingMove() {
         func_ov128_020c0abc();
         return;
     }
-    data_ov128_0210438c->func_ov127_0209ce28(&mPos, &mUnk_64);
+    data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
     s32 a = mPos.x;
     if ((a < -376832 && mVelocity.x < 0) || (a > 376832 && mVelocity.x > 0)) {
         s32 b = mPos.y;
@@ -521,7 +521,7 @@ void UnkStruct_020c2008::AdvanceRisingMove() {
         StartFallingMove();
         return;
     }
-    data_ov128_0210438c->func_ov127_0209ce28(&mPos, &mUnk_64);
+    data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
     s32 a = mPos.x;
     if ((a < -376832 && mVelocity.x < 0) || (a > 376832 && mVelocity.x > 0)) {
         s32 b = mPos.y;
@@ -646,7 +646,7 @@ void UnkStruct_020c2008::func_ov128_020c0824() {
             func_ov130_02123270(324, mPos.x + 524288);
         }
     }
-    data_ov128_0210438c->func_ov127_0209ce28(&mPos, &mUnk_64);
+    data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
     s32 a = mPos.x;
     if ((a < -376832 && mVelocity.x < 0) || (a > 376832 && mVelocity.x > 0)) {
         s32 b = mPos.y;
@@ -814,10 +814,10 @@ void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
     data_ov128_02104c9c = data_ov128_02104c9c - 1;
     data_ov128_02104c90 = data_ov128_02104c90 - 1;
     if (mPos.y > 0) {
-        data_ov128_0210439c->func_ov127_0209cf5c(&mPos, &a, &b);
+        data_ov128_0210439c->ProjectToScreenInts(&mPos, &a, &b);
         b = b - (GetScreenGap() + 192);
     } else {
-        data_ov128_0210438c->func_ov127_0209cf5c(&mPos, &a, &b);
+        data_ov128_0210438c->ProjectToScreenInts(&mPos, &a, &b);
     }
     b = b - 32;
     AddStackedPopup(b << 12, (s16) gOffscreenCount);

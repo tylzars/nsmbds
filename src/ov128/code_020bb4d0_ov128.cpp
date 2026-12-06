@@ -10,11 +10,11 @@
 
 void *data_ov128_02104398;
 const u8 data_ov128_020fb2c4[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
-UnkStruct_0209ce28 *data_ov128_0210438c;
-UnkStruct_0209ce28 *data_ov128_0210439c;
+Camera *data_ov128_0210438c;
+Camera *data_ov128_0210439c;
 Unk021043a0 data_ov128_021043a0[128];
 void *data_ov128_02104394;
-UnkStruct_0209ce28 *data_ov128_02104390;
+Camera *data_ov128_02104390;
 
 static inline void *func_v32_inline() {
     return (void *) HW_OBJ_VRAM;
@@ -305,7 +305,7 @@ s32 UnkStruct_020bb4d0::func_v24() {
             gCurrentCameraIndex = 0;
         }
         data_ov128_02104390 = &mUnk_2524[gCurrentCameraIndex];
-        data_ov128_02104390->func_ov127_0209d094();
+        data_ov128_02104390->RefreshMatrices();
         if (gCurrentCameraIndex == 1) {
             SetupSubObjBanksAndCapture();
         } else {

@@ -165,7 +165,7 @@ BOOL UnkStruct_020c3294::TryInitModelAndAnimation() {
     BOOL result = mModelAndAnimation.func_ov130_021252a4(modelFile, data_ov129_02121af8, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != 0) {
-        gFirstCamera->func_ov127_0209ce28(&mPos, &mScreenPosX);
+        gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     mGravity = 0;
     NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 32767);

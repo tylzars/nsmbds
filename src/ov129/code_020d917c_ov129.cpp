@@ -63,8 +63,8 @@ s32 UnkStruct_020d917c::func_v0() {
     func_020087c0(objCharFile);
     func_020087c0(objPaletteFile);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.func_ov127_0209dc5c();
-    if (mUnk_12b0.func_ov127_0209ec2c() == 0) {
+    mUnk_c0.ResetView();
+    if (mUnk_12b0.LoadModelsAndStart() == 0) {
         return FALSE;
     }
     mTokenPool.InitSlots(mTokenSlots, 64, 32);
@@ -73,7 +73,7 @@ s32 UnkStruct_020d917c::func_v0() {
     }
     mTimer = 0;
     mUnk_1a2e = 0;
-    data_ov127_020b1760 = 8;
+    gSlideSpeedPerCall = 8;
     gThirdKindX = 128;
     gThirdKindY = 160;
     SetKindLayer(0);
@@ -188,7 +188,7 @@ void UnkStruct_020d917c::func_v21() {}
 s32 UnkStruct_020d917c::func_v6() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mAdvanceFrames++;
-    mUnk_12b0.func_ov127_0209eb84();
+    mUnk_12b0.AdvanceHandlerLightsAndPathModel();
     mTokenPool.AdvanceLiveListAndTimer();
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
@@ -226,7 +226,7 @@ void UnkStruct_020d917c::AdvanceFirstPlayerCycle() {
 
 void UnkStruct_020d917c::StartArrival() {
     mCardStartsRemaining = 0;
-    mUnk_12b0.func_ov127_0209e6a8(4, 1, &mCardStartsRemaining);
+    mUnk_12b0.StartShuffleThenDeal(4, 1, &mCardStartsRemaining);
     mUnk_12b0.mUnk_2ea = 1;
     mUnk_12b0.mUnk_24 = 2;
     mTimer = 120;
@@ -245,7 +245,7 @@ void UnkStruct_020d917c::AdvanceArrivalAndStartTokens() {
             OpenButton(mRoundIndex + 32, 128, 96, 0, -1, 4);
         }
     }
-    if (mUnk_12b0.func_ov127_0209e7d0() != 0) {
+    if (mUnk_12b0.IsReady() != 0) {
         for (s32 i = 0; i < 4; i++) {
             if ((data_02088854[i] & 2) != 0) {
                 mPlayerCounters[i].StartTokensFromAmountToTally(1);
@@ -434,11 +434,11 @@ void UnkStruct_020d917c::AdvanceTimerThenFlagWinners() {
     if (winnerFlags.mUnk_00[data_020887f0] != 0) {
         s32 potAmount = gTallyTotal;
         payoutAmount = potAmount - mPlayerCounters[data_020887f0].GetTally();
-        mUnk_12b0.func_ov127_0209de3c();
+        mUnk_12b0.StartWin();
         func_ov130_021232a8(251);
     } else {
         payoutAmount = -mPlayerCounters[data_020887f0].GetTally();
-        mUnk_12b0.func_ov127_0209df2c();
+        mUnk_12b0.StartFail();
         func_ov130_021232a8(252);
     }
     mIsPayoutShown = 1;
@@ -589,9 +589,9 @@ void UnkStruct_020d917c::AdvanceTimerThenStartRankMessage() {
             }
         }
         if (rankMessage == 13) {
-            mUnk_12b0.func_ov127_0209de3c();
+            mUnk_12b0.StartWin();
         } else {
-            mUnk_12b0.func_ov127_0209df2c();
+            mUnk_12b0.StartFail();
         }
         func_ov129_020b91cc(rankMessage);
     }
@@ -623,7 +623,7 @@ s32 UnkStruct_020d917c::func_v9() {
     if (mIsRoundNumberShown != 0) {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 39, -1, -1);
     }
-    mUnk_c0.func_ov127_0209dc5c();
+    mUnk_c0.ResetView();
     if ((data_0208b594 & 4) != 0) {
         DrawNumberByDivision(192, 184, gHighestTally, 1, -1, 2, 0);
         func_ov129_020b9194(176, 184, 1, -1);
@@ -660,7 +660,7 @@ s32 UnkStruct_020d917c::func_v9() {
         }
         currentCard++;
     }
-    mUnk_12b0.func_ov127_0209e8bc();
+    mUnk_12b0.DrawModelsWithLights();
     return 1;
 }
 

@@ -470,7 +470,7 @@ s32 UnkStruct_020bb3b4::func_v7() {
                 if (mButtonChoice < 0) {
                     func_v31();
                 }
-            } else if (func_02021580(0) == 0 && data_ov127_020b6f70 == 0) {
+            } else if (func_02021580(0) == 0 && gWasKindOneOrTwoPressed == 0) {
                 func_v30();
             }
         }
@@ -486,7 +486,7 @@ s32 UnkStruct_020bb3b4::func_v7() {
         mUnk_b4.AdvanceTimerAndHandlerFunc();
         AdvanceTouchButtons();
     }
-    func_ov127_0209c9ac();
+    AdvanceParticlePool();
     if (mUnk_68 == 0) {
         if (data_0208b614->func_v5() == 0) {
             return 0;
@@ -516,7 +516,7 @@ s32 UnkStruct_020bb3b4::func_v10() {
         DrawTouchButtons();
         mUnk_b4.DrawByDrawFunc();
     }
-    func_ov127_0209c96c();
+    DrawParticlePool();
     func_ov128_020ba2b0();
     return 1;
 }

@@ -113,8 +113,8 @@ s32 UnkStruct_021087ac::func_v0() {
     s32 v11 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            UnkStruct_0209ce28 *firstCameraPtr;
-            UnkStruct_0209ce28 *secondCameraPtr;
+            Camera *firstCameraPtr;
+            Camera *secondCameraPtr;
             if ((u8) i == 255) {
                 firstCameraPtr = gFirstCamera;
             } else {
@@ -127,48 +127,48 @@ s32 UnkStruct_021087ac::func_v0() {
             }
             if (GetTeamOfPlayer(i) == 0) {
                 s32 firstCameraOffset = (data_ov129_0211b5ac >> 1) + 97 << 12;
-                firstCameraPtr->mUnk_a0.x = v7;
-                firstCameraPtr->mUnk_a0.y = -firstCameraOffset;
-                firstCameraPtr->mUnk_a0.z = v7;
-                firstCameraPtr->mUnk_ac.x = v7;
-                firstCameraPtr->mUnk_ac.y = v7;
-                firstCameraPtr->mUnk_ac.z = cameraDepth;
-                firstCameraPtr->mUnk_c4 = v10;
-                firstCameraPtr->func_ov127_0209d094();
+                firstCameraPtr->mCamTarget.x = v7;
+                firstCameraPtr->mCamTarget.y = -firstCameraOffset;
+                firstCameraPtr->mCamTarget.z = v7;
+                firstCameraPtr->mCamPos.x = v7;
+                firstCameraPtr->mCamPos.y = v7;
+                firstCameraPtr->mCamPos.z = cameraDepth;
+                firstCameraPtr->mFovAngle = v10;
+                firstCameraPtr->RefreshMatrices();
                 s32 secondCameraOffset = (data_ov129_0211b5ac >> 1) + 97 << 12;
-                secondCameraPtr->mUnk_a0.x = v11;
-                secondCameraPtr->mUnk_a0.y = secondCameraOffset;
-                secondCameraPtr->mUnk_a0.z = v11;
-                secondCameraPtr->mUnk_ac.x = v11;
-                secondCameraPtr->mUnk_ac.y = v11;
-                secondCameraPtr->mUnk_ac.z = cameraDepth;
-                secondCameraPtr->mUnk_c4 = v10;
-                secondCameraPtr->func_ov127_0209d094();
+                secondCameraPtr->mCamTarget.x = v11;
+                secondCameraPtr->mCamTarget.y = secondCameraOffset;
+                secondCameraPtr->mCamTarget.z = v11;
+                secondCameraPtr->mCamPos.x = v11;
+                secondCameraPtr->mCamPos.y = v11;
+                secondCameraPtr->mCamPos.z = cameraDepth;
+                secondCameraPtr->mFovAngle = v10;
+                secondCameraPtr->RefreshMatrices();
             } else {
                 s32 firstCameraOffsetMirrored = (data_ov129_0211b5ac >> 1) + 97 << 12;
-                firstCameraPtr->mUnk_a0.x = v5;
-                firstCameraPtr->mUnk_a0.y = firstCameraOffsetMirrored;
-                firstCameraPtr->mUnk_a0.z = v5;
-                firstCameraPtr->mUnk_ac.x = v5;
-                firstCameraPtr->mUnk_ac.y = v5;
-                firstCameraPtr->mUnk_ac.z = cameraDepth;
-                firstCameraPtr->mUnk_c4 = v10;
-                firstCameraPtr->mUnk_b8.x = v5;
-                firstCameraPtr->mUnk_b8.y = v9;
-                firstCameraPtr->mUnk_b8.z = v5;
-                firstCameraPtr->func_ov127_0209d094();
+                firstCameraPtr->mCamTarget.x = v5;
+                firstCameraPtr->mCamTarget.y = firstCameraOffsetMirrored;
+                firstCameraPtr->mCamTarget.z = v5;
+                firstCameraPtr->mCamPos.x = v5;
+                firstCameraPtr->mCamPos.y = v5;
+                firstCameraPtr->mCamPos.z = cameraDepth;
+                firstCameraPtr->mFovAngle = v10;
+                firstCameraPtr->mCamUp.x = v5;
+                firstCameraPtr->mCamUp.y = v9;
+                firstCameraPtr->mCamUp.z = v5;
+                firstCameraPtr->RefreshMatrices();
                 s32 secondCameraOffsetMirrored = (data_ov129_0211b5ac >> 1) + 97 << 12;
-                secondCameraPtr->mUnk_a0.x = v6;
-                secondCameraPtr->mUnk_a0.y = -secondCameraOffsetMirrored;
-                secondCameraPtr->mUnk_a0.z = v6;
-                secondCameraPtr->mUnk_ac.x = v6;
-                secondCameraPtr->mUnk_ac.y = v6;
-                secondCameraPtr->mUnk_ac.z = cameraDepth;
-                secondCameraPtr->mUnk_c4 = v10;
-                secondCameraPtr->mUnk_b8.x = v6;
-                secondCameraPtr->mUnk_b8.y = v9;
-                secondCameraPtr->mUnk_b8.z = v6;
-                secondCameraPtr->func_ov127_0209d094();
+                secondCameraPtr->mCamTarget.x = v6;
+                secondCameraPtr->mCamTarget.y = -secondCameraOffsetMirrored;
+                secondCameraPtr->mCamTarget.z = v6;
+                secondCameraPtr->mCamPos.x = v6;
+                secondCameraPtr->mCamPos.y = v6;
+                secondCameraPtr->mCamPos.z = cameraDepth;
+                secondCameraPtr->mFovAngle = v10;
+                secondCameraPtr->mCamUp.x = v6;
+                secondCameraPtr->mCamUp.y = v9;
+                secondCameraPtr->mCamUp.z = v6;
+                secondCameraPtr->RefreshMatrices();
             }
         }
     }

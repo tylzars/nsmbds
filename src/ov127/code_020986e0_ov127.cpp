@@ -635,10 +635,10 @@ BOOL TryActivateButtonOfKind(s32 kind) {
                 buttonRow = *((volatile s16 *) (&buttonPos.mUnk_02));
                 deltaRow = buttonRow - touchRow;
                 if (deltaColumn <= 0x40 && deltaColumn >= -0x40 && deltaRow <= 0x13 && deltaRow >= -0x13 &&
-                    data_ov127_020b1764 != 0) {
-                    gButtons[pressIndex].func_ov127_0209bee0();
+                    gIsPressEnabled != 0) {
+                    gButtons[pressIndex].StartPressed();
                     if ((u32) (kind - 1) <= 1) {
-                        data_ov127_020b6f70 = 1;
+                        gWasKindOneOrTwoPressed = 1;
                     }
                 }
             }
@@ -646,9 +646,9 @@ BOOL TryActivateButtonOfKind(s32 kind) {
 
     } else {
         for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
-            if (kind == gButtons[buttonIndex].mKind && gButtons[buttonIndex].func_ov127_0209bdec()) {
+            if (kind == gButtons[buttonIndex].mKind && gButtons[buttonIndex].IsPressFinished()) {
                 if (kind != 1 && kind != 2) {
-                    data_ov127_020b1764 = 1;
+                    gIsPressEnabled = 1;
                 }
                 return 1;
             }
@@ -661,7 +661,7 @@ void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 f) 
     s32 buttonIndex;
     for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
         if (gButtons[buttonIndex].mKind == 0x2f) {
-            gButtons[buttonIndex].func_ov127_0209a798(kind, column, row, screen, priority, f);
+            gButtons[buttonIndex].Open(kind, column, row, screen, priority, f);
             return;
         }
     }
@@ -672,7 +672,7 @@ void ResetButtonsParticlesAndTileSlots(void) {
     s32 flagColumn;
     RemoveButtonsOfKind(0x2f);
     for (recordIndex = 0; recordIndex < 64; recordIndex++) {
-        data_ov127_020b7a10[recordIndex].mUnk_2a = 0;
+        gParticles[recordIndex].mTimer = 0;
     }
 
     u8 *flagRowPtr = gTileSlotInUse[0];
@@ -682,9 +682,9 @@ void ResetButtonsParticlesAndTileSlots(void) {
         flagRowPtr++;
     }
 
-    data_ov127_020b1760 = 16;
-    data_ov127_020b1764 = 1;
-    data_ov127_020b6f70 = 0;
+    gSlideSpeedPerCall = 16;
+    gIsPressEnabled = 1;
+    gWasKindOneOrTwoPressed = 0;
 }
 
 void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix) {

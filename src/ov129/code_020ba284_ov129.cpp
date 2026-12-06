@@ -29,7 +29,7 @@ void ResetKindCoordsAndLayer(void) {
     gThirdKindY = 96;
     data_ov129_02118550 = 47;
     gKindLayer = -1;
-    data_ov127_020b1764 = 1;
+    gIsPressEnabled = 1;
 }
 
 UnkStruct_020ba4b8::UnkStruct_020ba4b8() {
@@ -331,7 +331,7 @@ void UnkStruct_020ba4b8::func_ov129_020babf4() {
         }
     }
     mTimer = 6;
-    data_ov127_020b6f64 = playerMask;
+    gShownPlayerMask = playerMask;
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
@@ -360,7 +360,7 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte() {
         }
     }
     mTimer = 6;
-    data_ov127_020b6f64 = playerMask;
+    gShownPlayerMask = playerMask;
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
@@ -389,7 +389,7 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind() {
         }
     }
     mTimer = 6;
-    data_ov127_020b6f64 = playerMask;
+    gShownPlayerMask = playerMask;
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
@@ -424,7 +424,7 @@ void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
         }
     }
     mTimer = 6;
-    data_ov127_020b6f64 = playerMask;
+    gShownPlayerMask = playerMask;
     OpenButton(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         func_ov130_021232a8(251);
