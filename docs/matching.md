@@ -184,7 +184,7 @@
 - An index read from a global in several parts, in a register above a later address -> the global has the sign of its
   compare, and a part that calls between its stores reads the global itself, not a local (func_ov008_020dfe5c).
 - An argument read from the data first, before the members of the call's other arguments change -> a local for it made
-  before that change (UnkStruct_021388a8::func_v51).
+  before that change (KoopaNew::func_v51).
 - A value stored to a table and used again without a load -> a local; so is a product operand whose register is still
   used after the multiply (`k = (x - y) << 12`) (UnkStruct_020b2408::func_ov000_020ad690).
 - Two values loaded before a `+=` that follows in the source -> both in locals declared before it
@@ -495,7 +495,7 @@
   `for` header, `x++, v2 += 32`; the product local is `s32` (func_02014ec8).
 - A loop that runs once and is still a loop with a counter and a test -> the limit is an unsigned array count and the
   counter signed, `for (s32 i = 0; i < sizeof(a) / sizeof(a[0]); i++)`; a literal limit folds the loop away
-  (UnkStruct_021388a8::func_ov013_02134054).
+  (KoopaNew::AdvanceBreakIntoPieces).
 - A search loop whose "wrapped around" test sits right after the index reset and before the found case -> an endless
   loop with `if (i == start) break;` inside the not-found branch (WBTi_FindBitmapIndex).
 - A test before the end of a loop that jumps to the step, the body ending in `return` -> the body inside the `if`, no
@@ -935,7 +935,7 @@
   the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,
   Unk02105e3cB::UpdateTouchDragAndMove).
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
-  copy from `*q` (UnkStruct_0212fae0::func_ov013_0212fb14, UnkStruct_021413e4::func_ov028_0213faac).
+  copy from `*q` (UnkStruct_0212fae0::Draw, UnkStruct_021413e4::func_ov028_0213faac).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the
   byte offset (`*(void **) ((u8 *) this + OFFSET) = 0;`) (UnkStruct_020b2408::func_ov000_020baa5c).
 - A vector from a call used as an argument once, its vtable stored again at once -> the call in the argument itself

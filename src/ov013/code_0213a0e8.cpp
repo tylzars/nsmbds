@@ -207,7 +207,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
                 }
                 break;
             case 1:
-                if (func_ov013_0213884c() == 2) {
+                if (GetDefeatProgress() == 2) {
                     if (mUnk_488 == 8) {
                         UnkStruct_02039208 *p = &func_02020608(0)->mUnk_5c;
                         UnkStruct_02039208 v;

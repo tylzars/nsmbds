@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov013/code_02130e58.h"
 
-class UnkStruct_021388a8;
+class KoopaNew;
 
 struct Unk0213b3f4 {
     /* 00 */ s32 mUnk_00[2];
@@ -17,7 +17,7 @@ struct Unk0213b484 {
     /* 00 */ s32 mUnk_00[2];
 };
 
-typedef BOOL (UnkStruct_021388a8::*Unk021388a8FnB)(s32);
+typedef BOOL (KoopaNew::*Unk021388a8FnB)(s32);
 
 class UnkStruct_021284e8;
 
@@ -50,6 +50,6 @@ extern Unk021388a8Fn data_ov013_0213ba38;
 extern Unk021388a8Fn data_ov013_0213ba40;
 extern Unk021388a8Fn data_ov013_0213ba68;
 extern Unk021388a8Fn data_ov013_0213ba70;
-extern const s16 *data_ov013_0213ba9c[];
-extern const s16 *data_ov013_0213baa8[];
+extern const s16 *gAttackTimersByKind[];
+extern const s16 *gJumpTimersByKind[];
 extern u32 data_ov000_020ca8c0;

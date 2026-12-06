@@ -556,7 +556,7 @@ BOOL func_ov043_021487d0(void) {
     func_02009c64(0x573, 0);
     func_02009c64(0x574, 0);
     func_02009c64(0x580, 0);
-    func_ov013_02138724();
+    LoadThirdKindFiles();
     func_02009c14(0x4d3, 0);
     func_02009c14(0x4d4, 0);
     func_02009c14(0x4d5, 0);

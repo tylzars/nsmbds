@@ -161,9 +161,9 @@ extern u8 data_ov071_02179880[];
 extern u8 data_ov016_02133a88[];
 extern u8 data_ov017_02133bd0[];
 extern u8 data_ov101_021876d8[];
-extern u8 data_ov013_0213ba78[];
-extern u8 data_ov013_0213ba84[];
-extern u8 data_ov013_0213ba90[];
+extern u8 gFirstKindRecord[];
+extern u8 gSecondKindRecord[];
+extern u8 gThirdKindRecord[];
 extern u8 data_ov123_0218f3e8[];
 extern u8 data_ov018_021324f8[];
 extern u8 data_ov050_021483b0[];
@@ -447,7 +447,7 @@ void *data_0203997c[385] = {
     data_ov040_02146870, data_ov043_02148b08, data_ov080_0217d6e0, data_ov080_0217d968, data_ov015_02134728,
     data_ov108_0218aef0, data_ov054_02170130, data_ov035_02143c18, data_ov042_021526cc, data_ov110_0218a800,
     data_ov117_0218dee0, data_ov077_0217c684, data_ov071_02179880, data_ov016_02133a88, data_ov017_02133bd0,
-    data_ov101_021876d8, data_ov013_0213ba78, data_ov013_0213ba84, data_ov013_0213ba90, data_ov123_0218f3e8,
+    data_ov101_021876d8, gFirstKindRecord,    gSecondKindRecord,   gThirdKindRecord,    data_ov123_0218f3e8,
     data_ov018_021324f8, data_ov050_021483b0, data_ov054_0217082c, data_ov054_021707f0, data_ov054_021707fc,
     data_ov054_02170814, data_ov054_02170838, data_ov054_02170808, data_ov025_02141bb8, data_ov025_02141ba0,
     data_ov025_02141bac, data_ov025_02141ce4, data_ov068_021792c0, data_ov038_02143368, data_ov026_0213d878,

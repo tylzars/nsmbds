@@ -67,13 +67,13 @@ public:
     /* 4f3 */ u8 pad_4f3;
 };
 
-BOOL func_ov013_02138724();
-BOOL func_ov013_0213875c();
-BOOL func_ov013_021387f4();
-s32 func_ov013_0213884c();
+BOOL LoadThirdKindFiles();
+BOOL LoadSecondKindFiles();
+BOOL LoadFirstKindFiles();
+s32 GetDefeatProgress();
 UnkStruct_0201325c *func_ov013_021388a8();
 UnkStruct_0201325c *func_ov013_021389a4();
-UnkStruct_0201325c *func_ov013_02138a84();
+UnkStruct_0201325c *CreateKoopaNew();
 
 BOOL func_ov013_0213a008();
 BOOL func_ov013_0213a05c();
@@ -86,4 +86,4 @@ extern Unk021388a8Fn data_ov013_0213b830;
 extern Unk021388a8Fn data_ov013_0213b8a0;
 extern Unk021388a8Fn data_ov013_0213b950;
 extern s8 data_ov013_0213be60;
-extern s8 data_ov013_0213be64;
+extern s8 gDefeatProgress;
