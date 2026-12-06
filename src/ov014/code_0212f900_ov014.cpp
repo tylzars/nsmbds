@@ -1132,7 +1132,7 @@ BOOL UnkStruct_021330fc::func_ov014_02130858() {
     if (s == 0) {
         UnkStruct_021284e8 *p = func_02020608(mUnk_7b2);
         mUnk_7b1 = mUnk_7b2;
-        (p)->func_v46();
+        p->func_v46();
         UnkStruct_02039208 v;
         UnkStruct_02039208 *w = &p->mUnk_5c;
         v.x = w->x;
@@ -1293,7 +1293,7 @@ BOOL UnkStruct_021330fc::func_ov014_0213028c() {
         mUnk_2cd = 0x80;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mUnk_7a4 == 0) {
-            (func_02020608(mUnk_7b2))->func_v46();
+            func_02020608(mUnk_7b2)->func_v46();
         }
         mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
         mUnk_4bc.func_02018c74(3, 0x40000000, 0x800, 0);

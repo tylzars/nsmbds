@@ -263,7 +263,7 @@ void UnkStruct_02133a9c::func_v49() {
         UnkStruct_02039208 v((const Vec3 *) &t->x);
         v = v;
         if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &data_ov016_02133c40) && mUnk_960 != 0) {
-            (p)->func_v46();
+            p->func_v46();
             p->TryJumpWithSpeed(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
             s32 x = p->mUnk_b4 >> 2;
             s32 y = x < 0 ? -x : x;
@@ -384,7 +384,7 @@ void UnkStruct_02133a9c::func_v50() {
         UnkStruct_021284e8 *r = func_02020608(mUnk_981);
         mUnk_928 = r->mUnk_cc.y;
         mUnk_92c = v.y;
-        (r)->func_v45(1);
+        r->func_v45(1);
         SetCurrentFunc(&data_ov016_02133c10);
         mUnk_4b8 = 1;
         mUnk_95a = 0;
@@ -1144,7 +1144,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
         mCurrentFuncStep = s + 1;
         UnkStruct_021284e8 *p = func_02020608(mUnk_981);
         mUnk_983 = mUnk_981;
-        (p)->func_v46();
+        p->func_v46();
         UnkStruct_02039208 v;
         {
             UnkStruct_02039208 *a = &p->mUnk_5c;

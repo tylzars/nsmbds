@@ -129,7 +129,7 @@ void UnkStruct_02173e1c::func_ov056_02174de4(s32 a) {
     if ((v1->mUnk_1d0.mUnk_7c & 0x1f40) != 0 && v1->mUnk_2be == mUnk_2be) {
         mUnk_696[a] = a;
         v1->mUnk_b4 = 0;
-        (v1)->func_v65();
+        v1->func_v65();
         return;
     }
     mUnk_696[a] = -1;

@@ -190,7 +190,7 @@ BOOL UnkStruct_021413e4::func_ov028_02140970(s32 a) {
         UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
         mUnk_5bf = mUnk_11e;
         mUnk_540 = v1->mUnk_b4;
-        (v1)->func_v45(1);
+        v1->func_v45(1);
         SetCurrentFunc(&data_ov028_02141570);
         mUnk_5b6 = 1;
         mUnk_cc.x = 0;
@@ -1497,7 +1497,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213d4a8() {
             mUnk_596 = mUnk_596 - 1;
             if (mUnk_596 == 1) {
                 UnkStruct_021284e8 *v1 = func_02020608(mUnk_5bf);
-                (v1)->func_v46();
+                v1->func_v46();
                 v1->TryJumpWithSpeed(v1->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
                 UnkStruct_02039208 *q = &v1->mUnk_5c;
                 UnkStruct_02039208 v8(*q);

@@ -14158,7 +14158,7 @@ void UnkStruct_021284e8::AdvanceMovement() {
         }
         if (!func_ov010_02102108_inline(mPower, 3) && !func_ov010_02102534_inline1(this) && (mUnk_77c & 0x40) != 0) {
             if (((UnkStruct_0201a544 *) ((u8 *) this + 0x8c4))->func_0201aed8() != 0) {
-                ((UnkStruct_020986e0 *) this)->func_v38();
+                this->func_v38();
             }
         }
     }

@@ -1225,7 +1225,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
         func_02022134(26, v);
         func_02022134(27, v);
     } else if (s == -1) {
-        (func_02020608(mUnk_581))->func_v46();
+        func_02020608(mUnk_581)->func_v46();
     } else {
         func_ov000_0209c85c();
         UnkStruct_021284e8 *p = func_02020608(mUnk_581);
