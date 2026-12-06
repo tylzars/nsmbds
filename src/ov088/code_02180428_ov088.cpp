@@ -105,7 +105,7 @@ BOOL UnkStruct_02182454::func_ov088_021808f8(s32 a) {
         } else if (func_ov088_02180ab4() != 0) {
             SetCurrentFunc(&UnkStruct_02182454::func_ov088_021807d0, 0);
         }
-        mUnk_430.func_v2();
+        mUnk_430.RefreshPointsFromOwner();
     }
     return TRUE;
 }
@@ -148,7 +148,7 @@ BOOL UnkStruct_02182454::func_ov088_021807d0(s32 a) {
             mUnk_430.func_0201c01c();
             SetCurrentFunc(&UnkStruct_02182454::func_ov088_021809f8, 0);
         }
-        mUnk_430.func_v2();
+        mUnk_430.RefreshPointsFromOwner();
     }
     return TRUE;
 }

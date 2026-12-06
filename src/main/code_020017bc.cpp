@@ -15,7 +15,7 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
         }
         func_02018ac0();
     }
-    if (mUnk_70.func_ov001_020cd060() != 0) {
+    if (mUnk_70.IsFadeClear() != 0) {
         switch (mUnk_6c) {
             case 0:
                 switch (func_020128c4(&data_02088bdc.mUnk_248)) {

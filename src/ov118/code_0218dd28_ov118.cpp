@@ -90,7 +90,7 @@ BOOL UnkStruct_0218ff00::AdvanceNormalState() {
     if (mState != 3) {
         mUnk_484.func_0201bd60(this, v1, v2, -0x1000, 0x10000, -0x10000, 0, 0, 0);
         mUnk_484.func_0201c080();
-        mUnk_484.func_v2();
+        mUnk_484.RefreshPointsFromOwner();
     } else {
         mUnk_484.func_0201c01c();
     }

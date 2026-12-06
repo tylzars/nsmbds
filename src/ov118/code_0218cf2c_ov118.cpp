@@ -255,7 +255,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d3b0(s32 a) {
 BOOL UnkStruct_0218fd9c::AdvanceNormalState() {
     AdvanceCurrentFuncWithArgument();
     func_ov000_0209c85c();
-    mUnk_484.func_v2();
+    mUnk_484.RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return TRUE;
 }

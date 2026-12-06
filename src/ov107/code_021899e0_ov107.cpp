@@ -14,20 +14,20 @@ UnkStruct_0201325c *func_ov107_0218a710() {
     return new UnkStruct_0218a710();
 }
 
-void UnkStruct_0218a710::func_v67() {
+void UnkStruct_0218a710::ResetPointsAndLengths() {
     mUnk_3f4.func_ov054_0216160c(4, 0x8000);
 }
 
-void UnkStruct_0218a710::func_v68(UnkStruct_020030d8 *a, s32 b) {
+void UnkStruct_0218a710::SetPointOffset(UnkStruct_020030d8 *a, s32 b) {
     mUnk_3f4.mUnk_238[b].mUnk_04 = a->mUnk_04;
     mUnk_3f4.mUnk_238[b].mUnk_08 = a->mUnk_08;
 }
 
-void UnkStruct_0218a710::func_v69(s32 a, s32 b) {
+void UnkStruct_0218a710::SetSegmentLength(s32 a, s32 b) {
     mUnk_3f4.mUnk_2a4[b] = a;
 }
 
-void UnkStruct_0218a710::func_v70(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_0218a710::DrawThroughPoints(UnkStruct_02039208 *a, s32 b) {
     mUnk_3f4.func_ov054_0216159c(a, b);
 }
 
@@ -83,12 +83,12 @@ s32 UnkStruct_0218a710::TryInitOnCreate() {
     mUnk_6b4.func_0201a448();
     mUnk_730 = 0;
     UnkStruct_020030d8 v7;
-    func_v67();
+    ResetPointsAndLengths();
     s32 v8;
     for (v8 = 0; v8 < 3; v8++) {
         v7 = func_02045fb8(&mUnk_6b4.mUnk_28[v8 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
-        func_v68(&v7, v8 + 1);
-        func_v69(mUnk_6b4.mUnk_58[v8], v8);
+        SetPointOffset(&v7, v8 + 1);
+        SetSegmentLength(mUnk_6b4.mUnk_58[v8], v8);
     }
     mUnk_3b4 = 1;
     return TRUE;
@@ -109,7 +109,7 @@ s32 UnkStruct_0218a710::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_ov000_020a04c0(&v1, &v2, 1);
-    func_v70(&v1, 4);
+    DrawThroughPoints(&v1, 4);
     return TRUE;
 }
 
@@ -145,8 +145,8 @@ BOOL UnkStruct_0218a710::AdvanceNormalState() {
     s32 v4;
     for (v4 = 0; v4 < 3; v4++) {
         v3 = func_02045fb8(&mUnk_6b4.mUnk_28[v4 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
-        func_v68(&v3, v4 + 1);
-        func_v69(mUnk_6b4.mUnk_58[v4], v4);
+        SetPointOffset(&v3, v4 + 1);
+        SetSegmentLength(mUnk_6b4.mUnk_58[v4], v4);
     }
     if (v1) {
         s32 v6 = mUnk_736;

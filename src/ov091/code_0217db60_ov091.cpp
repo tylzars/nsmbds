@@ -40,7 +40,7 @@ void UnkStruct_0217e228::func_ov091_0217de34() {
     UnkStruct_020030a4 *v1 = mSegments;
     UnkStruct_020030a4 *v2 = v1 + 32;
     do {
-        v1->func_v2();
+        v1->RefreshPointsFromOwner();
         v1++;
     } while (v1 < v2);
 }

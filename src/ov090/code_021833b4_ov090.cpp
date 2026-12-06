@@ -136,7 +136,7 @@ s32 UnkStruct_02185364::TryInitOnCreate() {
     mUnk_5fc = 0;
     func_ov090_021839a4();
     func_ov090_021838b8();
-    mUnk_3f4.func_v2();
+    mUnk_3f4.RefreshPointsFromOwner();
     return TRUE;
 }
 
@@ -151,7 +151,7 @@ BOOL UnkStruct_02185364::AdvanceNormalState() {
     }
     func_ov090_021839a4();
     func_ov090_021838b8();
-    mUnk_3f4.func_v2();
+    mUnk_3f4.RefreshPointsFromOwner();
     s32 v1;
     UnkStruct_021284e8 *v2;
     u8 *v3 = mUnk_5e0[0];

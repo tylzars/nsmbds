@@ -69,7 +69,7 @@ BOOL UnkStruct_02188fe8::AdvanceNormalState() {
             if (v4 >= -0x3f00 && v4 <= 0x3f00) {
                 v1->func_0201c080();
                 v1->mAngle = v4;
-                v1->func_v2();
+                v1->RefreshPointsFromOwner();
             } else {
                 v1->func_0201c01c();
             }

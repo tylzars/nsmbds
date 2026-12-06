@@ -190,7 +190,7 @@ s32 UnkStruct_02188844::DrawObject() {
 BOOL UnkStruct_02188844::AdvanceNormalState() {
     AdvanceState();
     for (s32 i = 0; i < 11; i++) {
-        mSegments[i].func_v2();
+        mSegments[i].RefreshPointsFromOwner();
     }
     func_ov000_0209adb0(0);
     return TRUE;

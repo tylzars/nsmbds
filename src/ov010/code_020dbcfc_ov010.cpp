@@ -185,7 +185,7 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
     mLine.mUnk_58.mUnk_04 = mHalfLength + mOffsetX;
     mLine.mUnk_58.mUnk_08 = 0;
     mUnk_8c = UnkStruct_02039208(mHalfLength + mOffsetX, 0, 0);
-    mLine.func_v2();
+    mLine.RefreshPointsFromOwner();
     return 1;
 }
 

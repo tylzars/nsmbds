@@ -344,7 +344,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
             break;
         }
         if (v1->mSpeedPerCall.mUnk_08 > 0) {
-            v1->func_v0();
+            v1->DrawIfShown();
         }
         v3++;
         v1 = v1->mPrevPiece;
@@ -356,7 +356,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
             break;
         }
         if (v2->mSpeedPerCall.mUnk_08 == 0) {
-            v2->func_v0();
+            v2->DrawIfShown();
         }
         v4++;
         v2 = v2->mPrevPiece;
@@ -474,7 +474,7 @@ BOOL Piece::IsTouchedWhenReady() {
     return 0;
 }
 
-void Piece::func_v1(s32 a) {
+void Piece::AdvanceStateAtSlot(s32 a) {
     switch (mState) {
         case 0:
             mTimer--;
@@ -551,7 +551,7 @@ void Piece::func_v1(s32 a) {
     }
 }
 
-void Piece::func_v0() {
+void Piece::DrawIfShown() {
     if (mIsShown == 0) {
         return;
     }
@@ -748,7 +748,7 @@ void func_ov128_020db4c8(void) {
                 return;
             }
             if (v1->mState == 1) {
-                v1->func_v1(v2);
+                v1->AdvanceStateAtSlot(v2);
             }
             v2++;
             v1 = v1->mNextPiece;
@@ -767,7 +767,7 @@ void func_ov128_020db4c8(void) {
             if (v1 == NULL) {
                 return;
             }
-            v1->func_v1(v2);
+            v1->AdvanceStateAtSlot(v2);
             v2++;
             v1 = v1->mNextPiece;
         } while (v2 < gActivePieceCountFixed >> 12);

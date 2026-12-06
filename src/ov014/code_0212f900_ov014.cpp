@@ -1488,9 +1488,9 @@ BOOL UnkStruct_021330fc::AdvanceNormalState() {
         func_0202002c(1);
     }
     if (mUnk_79c != 0) {
-        mUnk_5b8.func_v2();
-        mUnk_698.func_v2();
-        mUnk_628.func_v2();
+        mUnk_5b8.RefreshPointsFromOwner();
+        mUnk_698.RefreshPointsFromOwner();
+        mUnk_628.RefreshPointsFromOwner();
     }
     if (mUnk_7ae != 0) {
         RequestEdgeZoom(mUnk_5c.x);

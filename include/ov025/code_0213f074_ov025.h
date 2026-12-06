@@ -32,7 +32,7 @@ public:
     virtual void func_v47();
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
-    virtual void func_v67();
+    virtual void UpdateVerticalVelocityToTarget();
     void func_ov025_0213fc84();
     void func_ov025_0213fcd0();
     void func_ov025_0213fe40();

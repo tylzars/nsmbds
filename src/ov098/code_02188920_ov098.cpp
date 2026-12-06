@@ -162,7 +162,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                     break;
             }
         }
-        mBounds.func_v2();
+        mBounds.RefreshPointsFromOwner();
     }
     return TRUE;
 }

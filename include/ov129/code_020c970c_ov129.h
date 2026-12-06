@@ -11,9 +11,9 @@ class UnkStruct_020c984c : public Card {
 public:
     UnkStruct_020c984c();
     ~UnkStruct_020c984c();
-    virtual UnkStruct_020391e8 func_v0();
-    virtual void func_v2();
-    virtual void func_v1();
+    virtual UnkStruct_020391e8 GetDrawPos();
+    virtual void AdvanceAfterMove();
+    virtual void ResetAfterSetup();
     void StartDrawMoveToPosInFrames(UnkStruct_020391e8 *a, s32 b);
 
     /* 54 */ UnkStruct_020391e8 mDrawPos;

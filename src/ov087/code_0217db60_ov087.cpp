@@ -94,7 +94,7 @@ BOOL UnkStruct_0217f62c::AdvanceNormalState() {
     }
     mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 + (s16) mUnk_b4;
     mUnk_484.func_0201bc30(MUL_FIXED12_ROUNDED(data_02080304[(mUnk_4f4 >> 4) * 2 + 1], 0x20000), mScale.y);
-    mUnk_484.func_v2();
+    mUnk_484.RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return TRUE;
 }

@@ -497,15 +497,15 @@ void Character::RefreshModelMatrix() {
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
 }
 
-UnkStruct_02039208 *Character::func_v0() {
+UnkStruct_02039208 *Character::GetPosition() {
     return &mPos;
 }
 
-UnkStruct_02039208 *Character::func_v1() {
+UnkStruct_02039208 *Character::GetVelocity() {
     return &mVelocity;
 }
 
-BOOL Character::func_v2() {
+BOOL Character::IsContactable() {
     return mHandlerFunc != gHiddenFuncForActive && mHandlerFunc != gLaunchAfterTimerFuncForActive;
 }
 

@@ -17,10 +17,10 @@ class UnkStruct_020c3294 : public RibbonTarget {
 public:
     UnkStruct_020c3294();
     ~UnkStruct_020c3294();
-    virtual UnkStruct_02039208 *func_v0();
-    virtual UnkStruct_02039208 *func_v1();
-    virtual UnkStruct_02039208 *func_v2();
-    virtual BOOL func_v3();
+    virtual UnkStruct_02039208 *GetPosition();
+    virtual UnkStruct_02039208 *GetPrevPosition();
+    virtual UnkStruct_02039208 *GetVelocity();
+    virtual BOOL IsCrossable();
     void ClearPosY();
     BOOL TryInitModelAndAnimation();
     void DrawModelIfVisible();

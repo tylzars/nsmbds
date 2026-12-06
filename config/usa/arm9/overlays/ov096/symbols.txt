@@ -1,10 +1,10 @@
 _ZN18UnkStruct_02187ef4D1Ev kind:function(arm,size=0x198) addr:0x02185600 weak
 _ZN18UnkStruct_02187ef4D0Ev kind:function(arm,size=0x1a0) addr:0x02185798 weak
 _ZN18UnkStruct_02185938D1Ev kind:function(arm,size=0x10) addr:0x02185938
-_ZN18UnkStruct_02187ef48func_v70EP18UnkStruct_02039208i kind:function(arm,size=0x28) addr:0x02185948
-_ZN18UnkStruct_02187ef48func_v69Eii kind:function(arm,size=0xc) addr:0x02185970
-_ZN18UnkStruct_02187ef48func_v68EP18UnkStruct_020391e8i kind:function(arm,size=0x1c) addr:0x0218597c
-_ZN18UnkStruct_02187ef48func_v67Ev kind:function(arm,size=0x18) addr:0x02185998
+_ZN18UnkStruct_02187ef417DrawThroughPointsEP18UnkStruct_02039208i kind:function(arm,size=0x28) addr:0x02185948
+_ZN18UnkStruct_02187ef416SetSegmentLengthEii kind:function(arm,size=0xc) addr:0x02185970
+_ZN18UnkStruct_02187ef414SetPointOffsetEP18UnkStruct_020391e8i kind:function(arm,size=0x1c) addr:0x0218597c
+_ZN18UnkStruct_02187ef421ResetPointsAndLengthsEv kind:function(arm,size=0x18) addr:0x02185998
 _ZN18UnkStruct_02187ef426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x021859b0
 _Z19func_ov096_021859c8v kind:function(arm,size=0x18) addr:0x021859c8
 _Z19func_ov096_021859e0v kind:function(arm,size=0x198) addr:0x021859e0

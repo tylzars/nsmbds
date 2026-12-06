@@ -352,9 +352,9 @@ s32 UnkStruct_0217fd20::TryInitOnCreate() {
 BOOL UnkStruct_0217fd20::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     mUnk_420.func_ov000_020ab2cc();
-    mUnk_564.func_v2();
-    mUnk_5d4.func_v2();
-    mUnk_644.func_v2();
+    mUnk_564.RefreshPointsFromOwner();
+    mUnk_5d4.RefreshPointsFromOwner();
+    mUnk_644.RefreshPointsFromOwner();
     if (mUnk_6d8 != 0) {
         UnkStruct_021284e8 *v1 = func_02020608(mUnk_6f3);
         v1->TryEnterCarriedStateAtPoint(this, &mUnk_534, (s16) -mUnk_6e4, (s16) (mUnk_6e0 + 0x4400));

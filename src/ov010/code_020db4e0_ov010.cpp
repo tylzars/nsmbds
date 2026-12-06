@@ -179,7 +179,7 @@ BOOL VerticalQuadMover::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     ((UnkStruct_02132378 *) this)->AdvanceScale();
-    mLine.func_v2();
+    mLine.RefreshPointsFromOwner();
     return 1;
 }
 

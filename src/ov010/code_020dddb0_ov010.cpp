@@ -901,11 +901,11 @@ BOOL UnkStruct_021261d4::func_ov010_020de770(UnkStruct_020986e0 *other) {
     if (other->func_v25(this, 0, 0x4000, 0) == 0) {
         return 0;
     }
-    func_v67(other);
+    TryReflectOffObject(other);
     return 1;
 }
 
-BOOL UnkStruct_021261d4::func_v67(UnkStruct_020986e0 *other) {
+BOOL UnkStruct_021261d4::TryReflectOffObject(UnkStruct_020986e0 *other) {
     u8 side = func_ov000_020a0444(other);
     if (mUnk_2bd == side) {
         return 0;

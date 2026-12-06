@@ -260,9 +260,9 @@ BOOL UnkStruct_02184eec::AdvanceNormalState() {
     }
     func_ov090_02180bf4(mUnk_6e6);
     UnkStruct_020030e8 *v3 = mUnk_3f4;
-    v3[0].func_v2();
-    v3[1].func_v2();
-    v3[2].func_v2();
+    v3[0].RefreshPointsFromOwner();
+    v3[1].RefreshPointsFromOwner();
+    v3[2].RefreshPointsFromOwner();
     if ((mUnk_6e6 < -256 && mUnk_6e4 < 0) || (mUnk_6e6 > 256 && mUnk_6e4 > 0)) {
         func_02012314(0x12f, &mUnk_5c);
     }

@@ -416,7 +416,7 @@ BOOL UnkStruct_0218821c::AdvanceNormalState() {
             }
         }
     }
-    mUnk_4ac.func_v2();
+    mUnk_4ac.RefreshPointsFromOwner();
     func_ov000_0209c85c();
     if (mUnk_4a8 == 0) {
         func_ov000_0209adb0(0);

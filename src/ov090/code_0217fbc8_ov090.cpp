@@ -192,9 +192,9 @@ s32 UnkStruct_02184dcc::TryInitOnCreate() {
 BOOL UnkStruct_02184dcc::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].func_v2();
-    v1[1].func_v2();
-    v1[2].func_v2();
+    v1[0].RefreshPointsFromOwner();
+    v1[1].RefreshPointsFromOwner();
+    v1[2].RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return TRUE;
 }

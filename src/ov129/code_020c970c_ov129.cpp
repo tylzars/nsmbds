@@ -60,14 +60,14 @@ void MovingImage::StartMoveBetween(UnkStruct_020391e8 *startPos, UnkStruct_02039
     mIsActive = 1;
 }
 
-UnkStruct_020391e8 UnkStruct_020c984c::func_v0() {
+UnkStruct_020391e8 UnkStruct_020c984c::GetDrawPos() {
     if (mOwnerPlayer == data_020887f0) {
         return mPos;
     }
     return mDrawPos;
 }
 
-void UnkStruct_020c984c::func_v1() {
+void UnkStruct_020c984c::ResetAfterSetup() {
     mOpenSpeedPerCall = 0x400;
     mDrawPos.mUnk_04 = mPos.mUnk_04;
     mDrawPos.mUnk_08 = mPos.mUnk_08;
@@ -79,7 +79,7 @@ void UnkStruct_020c984c::func_v1() {
     mUnk_50 = 1;
 }
 
-void UnkStruct_020c984c::func_v2() {
+void UnkStruct_020c984c::AdvanceAfterMove() {
     if (mDrawFramesRemaining <= 0) {
         return;
     }

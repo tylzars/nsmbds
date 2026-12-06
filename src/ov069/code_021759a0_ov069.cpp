@@ -1026,7 +1026,7 @@ BOOL UnkStruct_02178464::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault();
     if (mUnk_6f8 == 0) {
-        mUnk_5a4.func_v2();
+        mUnk_5a4.RefreshPointsFromOwner();
     } else {
         mUnk_61c.func_ov000_020ab2cc();
     }

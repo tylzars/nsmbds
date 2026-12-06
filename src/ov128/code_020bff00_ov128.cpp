@@ -532,7 +532,7 @@ void UnkStruct_020c2008::AdvanceFallingMove() {
         func_ov130_02123270(322, mPos.x + 524288);
         mVelocity.x *= -1;
     } else if (mRibbonContactKind == 3) {
-        func_v4();
+        ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
     s32 c = mVelocity.x;
@@ -584,7 +584,7 @@ void UnkStruct_020c2008::StartRisingMove() {
         mVelocity.x = -mVelocity.x;
     }
     mVelocity.y = mVelocity.y + (s32) (((s64) data_ov128_02104c74 * 2048 + 0x800) >> 12);
-    func_v4();
+    ClearRibbonContactKind();
     mAnimationIndex = 0;
     mModelAndAnimation.func_ov130_021251b0(*data_ov128_020fe6c8[mAnimationIndex], 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
@@ -624,7 +624,7 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
         k = mVelocity.y;
     }
     mVelocity.y = k;
-    func_v4();
+    ClearRibbonContactKind();
     if (mAnimationIndex != 0) {
         mAnimationIndex = 0;
     } else {
@@ -677,7 +677,7 @@ void UnkStruct_020c2008::AdvanceRisingMove() {
         func_ov130_02123270(322, mPos.x + 524288);
         mVelocity.x *= -1;
     } else if (mRibbonContactKind == 3) {
-        func_v4();
+        ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
     s32 c = mVelocity.x;
@@ -741,7 +741,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     }
     mVelocity.y = k;
     mLaunchVelocityY = mVelocity.y;
-    func_v4();
+    ClearRibbonContactKind();
     if (mAnimationIndex != 0) {
         mAnimationIndex = 0;
     } else {
@@ -802,7 +802,7 @@ void UnkStruct_020c2008::func_ov128_020c0824() {
         func_ov130_02123270(322, mPos.x + 524288);
         mVelocity.x *= -1;
     } else if (mRibbonContactKind == 3) {
-        func_v4();
+        ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
     s32 c = mVelocity.x;
@@ -1014,19 +1014,19 @@ void UnkStruct_020c2008::func_ov128_020bffb8() {
     a->DrawWithScale((Vec3 *) &data_ov128_020fb2ec);
 }
 
-UnkStruct_02039208 *UnkStruct_020c2008::func_v0() {
+UnkStruct_02039208 *UnkStruct_020c2008::GetPosition() {
     return &mPos;
 }
 
-UnkStruct_02039208 *UnkStruct_020c2008::func_v1() {
+UnkStruct_02039208 *UnkStruct_020c2008::GetPrevPosition() {
     return &mPrevPos;
 }
 
-BOOL UnkStruct_020c2008::func_v3() {
+BOOL UnkStruct_020c2008::IsCrossable() {
     return func_ov128_020bff08_inline1(this);
 }
 
-UnkStruct_02039208 *UnkStruct_020c2008::func_v2() {
+UnkStruct_02039208 *UnkStruct_020c2008::GetVelocity() {
     return &mVelocity;
 }
 

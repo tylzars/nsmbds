@@ -216,15 +216,15 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
     mCurve.mUnk_88.mUnk_08 = mCurvePoints[1].mUnk_08;
     mCurve.mUnk_94.mUnk_04 = mCurvePoints[2].mUnk_04;
     mCurve.mUnk_94.mUnk_08 = mCurvePoints[2].mUnk_08;
-    mCurve.func_v2();
+    mCurve.RefreshPointsFromOwner();
     UnkStruct_020391e8 pointOffset = ComputeInnerPointOffset(0);
     mRopeNsbtx.mUnk_10[1].mUnk_04 = pointOffset.mUnk_04;
     mRopeNsbtx.mUnk_10[1].mUnk_08 = pointOffset.mUnk_08;
     pointOffset = ComputeInnerPointOffset(1);
     mRopeNsbtx.mUnk_10[2].mUnk_04 = pointOffset.mUnk_04;
     mRopeNsbtx.mUnk_10[2].mUnk_08 = pointOffset.mUnk_08;
-    mEndBounds[0].func_v2();
-    mEndBounds[1].func_v2();
+    mEndBounds[0].RefreshPointsFromOwner();
+    mEndBounds[1].RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return TRUE;
 }

@@ -146,7 +146,7 @@ BOOL PathFollower::TryStartOnPath(u8 pathId, UnkStruct_02039208 *position, UnkSt
     mPointBits = mPoints[startIndex].mBits;
     AdvanceTargetIndex();
     RefreshTarget();
-    func_ov010_020fa118(NULL);
+    UpdateSpeedAndVelocity(NULL);
     return 1;
 }
 
@@ -184,7 +184,7 @@ void PathFollower::RefreshTarget() {
     mAngleTimer = 8;
 }
 
-void PathFollower::func_ov010_020fa118(s32 *argument) {
+void PathFollower::UpdateSpeedAndVelocity(s32 *argument) {
     if (mPoints == 0) {
         return;
     }
@@ -244,7 +244,7 @@ BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
                     }
                     reached = 1;
                 }
-                func_ov010_020fa118(argument);
+                UpdateSpeedAndVelocity(argument);
             }
         }
     }

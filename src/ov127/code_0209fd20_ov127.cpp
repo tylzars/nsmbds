@@ -947,14 +947,14 @@ void Floater::AdvanceDodge() {
         nearestTarget = 0;
         nearestDistance = 0x20000;
         for (targetIndex = 0; targetIndex < gContactTargetCount; targetIndex++) {
-            if (gContactTargets[targetIndex]->func_v2()) {
-                vectorPtr = gContactTargets[targetIndex]->func_v0();
+            if (gContactTargets[targetIndex]->IsContactable()) {
+                vectorPtr = gContactTargets[targetIndex]->GetPosition();
                 UnkStruct_02039208 targetPos;
                 targetPos.x = vectorPtr->x;
                 targetPos.y = vectorPtr->y;
                 targetPos.z = vectorPtr->z;
                 UnkStruct_02039208 offsetFromTarget = func_02045b90(&mPos, &targetPos);
-                vectorPtr = gContactTargets[targetIndex]->func_v1();
+                vectorPtr = gContactTargets[targetIndex]->GetVelocity();
                 UnkStruct_02039208 targetVelocity;
                 targetVelocity.x = vectorPtr->x;
                 targetVelocity.y = vectorPtr->y;
@@ -1144,10 +1144,10 @@ void Floater::StartSquashOrPushOnContact() {
         } else {
             targetIndex = gContactTargetCount - i - 1;
         }
-        if (!gContactTargets[targetIndex]->func_v2()) {
+        if (!gContactTargets[targetIndex]->IsContactable()) {
             continue;
         }
-        UnkStruct_02039208 offset = func_02045b90(gContactTargets[targetIndex]->func_v0(), &mPos);
+        UnkStruct_02039208 offset = func_02045b90(gContactTargets[targetIndex]->GetPosition(), &mPos);
         offset.y = offset.y - (contactRadius >> 1);
         if (offset.y < 0) {
             if (offset.y > -0x18000) {
@@ -1162,7 +1162,7 @@ void Floater::StartSquashOrPushOnContact() {
         } else {
             offset.x = 0;
         }
-        UnkStruct_02039208 relativeVelocity = func_02045b90(gContactTargets[targetIndex]->func_v1(), &mVelocity);
+        UnkStruct_02039208 relativeVelocity = func_02045b90(gContactTargets[targetIndex]->GetVelocity(), &mVelocity);
         offsetAndVelocityLength = VEC_Mag(&func_02045bdc(&offset, &relativeVelocity));
         if (offsetAndVelocityLength <= contactRadius) {
             if (!offset.func_020458b0()) {
@@ -1171,7 +1171,7 @@ void Floater::StartSquashOrPushOnContact() {
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;
                 contactTarget->mContactPos.z = mPos.z;
-                mContactPlayerIndex = gContactTargets[targetIndex]->func_v3();
+                mContactPlayerIndex = gContactTargets[targetIndex]->GetPlayerIndex();
                 StartSquash();
                 return;
             }
@@ -1182,7 +1182,7 @@ void Floater::StartSquashOrPushOnContact() {
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;
                 contactTarget->mContactPos.z = mPos.z;
-                mContactPlayerIndex = gContactTargets[targetIndex]->func_v3();
+                mContactPlayerIndex = gContactTargets[targetIndex]->GetPlayerIndex();
                 StartSquash();
                 return;
             }
@@ -1202,10 +1202,10 @@ void Floater::StartSquashOnLandingFromAbove() {
     s32 offsetAndVelocityLength;
     contactRadius = (((s64) mScale * 0x12000 + 0x800) >> 12);
     for (i = 0; i < gContactTargetCount; i++) {
-        if (!gContactTargets[i]->func_v2()) {
+        if (!gContactTargets[i]->IsContactable()) {
             continue;
         }
-        UnkStruct_02039208 offset = func_02045b90(gContactTargets[i]->func_v0(), &mPos);
+        UnkStruct_02039208 offset = func_02045b90(gContactTargets[i]->GetPosition(), &mPos);
         offset.y = offset.y - (contactRadius >> 1);
         if (offset.y < 0) {
             if (offset.y > -0x18000) {
@@ -1220,7 +1220,7 @@ void Floater::StartSquashOnLandingFromAbove() {
         } else {
             offset.x = 0;
         }
-        UnkStruct_02039208 relativeVelocity = func_02045b90(gContactTargets[i]->func_v1(), &mVelocity);
+        UnkStruct_02039208 relativeVelocity = func_02045b90(gContactTargets[i]->GetVelocity(), &mVelocity);
         offsetAndVelocityLength = VEC_Mag(&func_02045bdc(&offset, &relativeVelocity));
         if (offsetAndVelocityLength <= contactRadius) {
             if (!offset.func_020458b0()) {
@@ -1229,7 +1229,7 @@ void Floater::StartSquashOnLandingFromAbove() {
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;
                 contactTarget->mContactPos.z = mPos.z;
-                mContactPlayerIndex = gContactTargets[i]->func_v3();
+                mContactPlayerIndex = gContactTargets[i]->GetPlayerIndex();
                 StartSquash();
             }
             UnkStruct_02039208 upDirection(0, 0x1000, 0);
@@ -1239,7 +1239,7 @@ void Floater::StartSquashOnLandingFromAbove() {
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;
                 contactTarget->mContactPos.z = mPos.z;
-                mContactPlayerIndex = gContactTargets[i]->func_v3();
+                mContactPlayerIndex = gContactTargets[i]->GetPlayerIndex();
                 StartSquash();
                 return;
             }
@@ -1412,6 +1412,6 @@ ContactTarget::ContactTarget() {
     mRequestCode = 0;
 }
 
-s32 ContactTarget::func_v3() {
+s32 ContactTarget::GetPlayerIndex() {
     return 0;
 }

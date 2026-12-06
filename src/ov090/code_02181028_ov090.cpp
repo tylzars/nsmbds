@@ -475,9 +475,9 @@ BOOL UnkStruct_0218509c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_544.func_ov090_0217ee44(mUnk_588);
     UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].func_v2();
-    v1[1].func_v2();
-    v1[2].func_v2();
+    v1[0].RefreshPointsFromOwner();
+    v1[1].RefreshPointsFromOwner();
+    v1[2].RefreshPointsFromOwner();
     return TRUE;
 }
 

@@ -97,7 +97,7 @@ s32 UnkStruct_0217fa64::TryInitOnCreate() {
 
 BOOL UnkStruct_0217fa64::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_430.func_v2();
+    mUnk_430.RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return TRUE;
 }

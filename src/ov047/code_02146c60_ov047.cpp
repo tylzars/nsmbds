@@ -173,12 +173,12 @@ BOOL UnkStruct_021482f4::AdvanceNormalState() {
     func_ov047_021472f8();
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_4b8[i].func_v2();
+        mUnk_4b8[i].RefreshPointsFromOwner();
     }
     func_ov047_02146f74();
     s32 j;
     for (j = 0; j < 2; j++) {
-        mUnk_598[j].func_v2();
+        mUnk_598[j].RefreshPointsFromOwner();
     }
     func_ov000_0209adb0(2);
     return 1;
@@ -381,7 +381,7 @@ Unk021482f4Fn data_ov047_02148400[4] = {
     &UnkStruct_021482f4::func_ov047_02147840,
 };
 
-void UnkStruct_02148298::func_ov010_020fa118(s32 *a) {
+void UnkStruct_02148298::UpdateSpeedAndVelocity(s32 *a) {
     s32 v1 = 0x1000;
     if (a != 0) {
         v1 = *a;

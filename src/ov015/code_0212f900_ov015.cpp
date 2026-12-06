@@ -1609,11 +1609,11 @@ BOOL BossPackun::AdvanceNormalState() {
         mUnk_120.mUnk_14.mUnk_08 = mColliderHalfWidth;
         mUnk_120.mUnk_14.mUnk_0c = mColliderHalfHeight;
         UnkStruct_0201c0f4 *boundsPtr = &mFirstBounds;
-        boundsPtr->func_v2();
+        boundsPtr->RefreshPointsFromOwner();
         boundsPtr = &mSecondBounds;
-        boundsPtr->func_v2();
+        boundsPtr->RefreshPointsFromOwner();
         boundsPtr = &mMiddleBounds;
-        boundsPtr->func_v2();
+        boundsPtr->RefreshPointsFromOwner();
     } else if (mDamageableKind == 1) {
         if (mUnk_2bd == 0) {
             s32 firstBoundsOffset = mBoundsAnchorPos.x - mUnk_5c.x - 0x14000;
@@ -1641,11 +1641,11 @@ BOOL BossPackun::AdvanceNormalState() {
         mUnk_120.mUnk_14.mUnk_08 = mColliderHalfWidth;
         mUnk_120.mUnk_14.mUnk_0c = mColliderHalfHeight;
         UnkStruct_0201c0f4 *boundsPtrAgain = &mFirstBounds;
-        boundsPtrAgain->func_v2();
+        boundsPtrAgain->RefreshPointsFromOwner();
         boundsPtrAgain = &mSecondBounds;
-        boundsPtrAgain->func_v2();
+        boundsPtrAgain->RefreshPointsFromOwner();
         boundsPtrAgain = &mMiddleBounds;
-        boundsPtrAgain->func_v2();
+        boundsPtrAgain->RefreshPointsFromOwner();
     } else {
         mColliderOffsetX = mColliderAnchorPos.x - mUnk_5c.x;
         mColliderOffsetY = mColliderAnchorPos.y - mUnk_5c.y + 0x4000;

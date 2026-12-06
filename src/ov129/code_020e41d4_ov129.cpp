@@ -36,7 +36,7 @@ void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character) {
     UnkStruct_020391e8 startPos;
     startPos.mUnk_04 = characterPos.mUnk_04;
     startPos.mUnk_08 = 786432;
-    startPos.RemoveLifeAndStartMarkerAtPos(character->func_v3());
+    startPos.RemoveLifeAndStartMarkerAtPos(character->GetPlayerIndex());
 }
 
 void UnkStruct_020e41d4::ResetForStartCode(s32 restartArg) {
@@ -144,7 +144,7 @@ void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
     }
     for (s32 i = 0; i < 4; i++) {
         MultiCharacter *character = &mCharacters[i];
-        if (data_02088854[character->func_v3()] & 2) {
+        if (data_02088854[character->GetPlayerIndex()] & 2) {
             BOOL isBeforeRestart = TRUE;
             BOOL isNotTimerRestartHandler = character->mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart;
             if (isNotTimerRestartHandler) {
@@ -154,7 +154,7 @@ void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
                 }
             }
             if (!isBeforeRestart) {
-                character->func_v0()->y += gravity;
+                character->GetPosition()->y += gravity;
             }
         }
     }

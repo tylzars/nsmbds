@@ -10,9 +10,9 @@ class DraggableCard : public Card {
 public:
     DraggableCard();
     ~DraggableCard();
-    virtual UnkStruct_020391e8 func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
+    virtual UnkStruct_020391e8 GetDrawPos();
+    virtual void ResetAfterSetup();
+    virtual void AdvanceAfterMove();
     void StartDrawMoveToPosInFrames(UnkStruct_020391e8 *b, s32 c);
     void StartMoveToHome();
     void AdvanceDrag();

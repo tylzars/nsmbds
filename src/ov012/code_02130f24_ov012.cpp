@@ -121,7 +121,7 @@ BOOL UnkStruct_02132378::func_ov012_021314d0(s32 a) {
             if (func_ov012_02131734() != 0) {
                 SetCurrentFunc(&UnkStruct_02132378::func_ov012_021313fc, 0);
             }
-            mUnk_430.func_v2();
+            mUnk_430.RefreshPointsFromOwner();
         }
     }
     return 1;
@@ -142,7 +142,7 @@ BOOL UnkStruct_02132378::func_ov012_021313fc(s32 a) {
                 mUnk_5c.x = t.mUnk_04;
                 mUnk_5c.y = t.mUnk_08;
             }
-            mUnk_430.func_v2();
+            mUnk_430.RefreshPointsFromOwner();
         }
     }
     return 1;

@@ -1022,8 +1022,8 @@ class MultiPiece {
 public:
     MultiPiece();
     ~MultiPiece();
-    virtual void func_v0();
-    virtual void func_v1(s32 a);
+    virtual void DrawIfShown();
+    virtual void AdvanceStateAtSlot(s32 a);
     void LinkNextPiece(MultiPiece *a);
     void RemovePieceFromList();
     BOOL IsTouchedWhenReady();

@@ -458,10 +458,10 @@ class UnkStruct_020c2008 : public RibbonTarget {
 public:
     UnkStruct_020c2008();
     ~UnkStruct_020c2008();
-    virtual UnkStruct_02039208 *func_v0();
-    virtual UnkStruct_02039208 *func_v1();
-    virtual UnkStruct_02039208 *func_v2();
-    virtual BOOL func_v3();
+    virtual UnkStruct_02039208 *GetPosition();
+    virtual UnkStruct_02039208 *GetPrevPosition();
+    virtual UnkStruct_02039208 *GetVelocity();
+    virtual BOOL IsCrossable();
     void func_ov128_020bffb8();
     void RefreshModelMatrix();
     void AdvanceHandlerAndMove();
@@ -587,8 +587,8 @@ class Piece {
 public:
     Piece();
     ~Piece();
-    virtual void func_v0();
-    virtual void func_v1(s32 a);
+    virtual void DrawIfShown();
+    virtual void AdvanceStateAtSlot(s32 a);
     BOOL IsTouchedWhenReady();
     BOOL IsAdjacentWithSameKind(Piece *a);
     void StartMoveOffLeft(s32 a);

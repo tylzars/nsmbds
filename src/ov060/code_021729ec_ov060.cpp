@@ -215,7 +215,7 @@ void UnkStruct_021734f4::func_ov060_02172e5c() {
     UnkStruct_020030a4 *v2 = mUnk_41c;
     UnkStruct_020030a4 *v1 = mUnk_1e68;
     do {
-        v2->func_v2();
+        v2->RefreshPointsFromOwner();
         v2++;
     } while (v2 < v1);
 }

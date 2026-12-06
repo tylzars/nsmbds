@@ -111,8 +111,8 @@ BOOL UnkStruct_02189664::AdvanceNormalState() {
     u16 v1 = mUnk_9c.mUnk_08;
     mUnk_484[0].mAngle = v1;
     mUnk_484[1].mAngle = v1 + 0x8000;
-    mUnk_484[0].func_v2();
-    mUnk_484[1].func_v2();
+    mUnk_484[0].RefreshPointsFromOwner();
+    mUnk_484[1].RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return TRUE;
 }

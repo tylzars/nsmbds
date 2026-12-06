@@ -277,7 +277,7 @@ void UnkStruct_0218ac40::func_ov109_0218bb64() {
     v7->mUnk_6c.x = v4.x;
     v7->mUnk_6c.y = v4.y;
     v7->mUnk_6c.z = v4.z;
-    mUnk_098.func_v2();
+    mUnk_098.RefreshPointsFromOwner();
     v7 = mOwner;
     v7->mUnk_5c.x = v1.x;
     v7->mUnk_5c.y = v1.y;

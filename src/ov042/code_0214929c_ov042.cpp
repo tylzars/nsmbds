@@ -582,7 +582,7 @@ BOOL UnkStruct_0214929c::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mHasSlopeLineAndCollider != 0) {
         UnkStruct_0201c0f4 *lineObject = &mSlopeLine;
-        lineObject->func_v2();
+        lineObject->RefreshPointsFromOwner();
         mSecondCollider.func_ov000_020a4714();
     }
     func_ov000_0209adb0(0);

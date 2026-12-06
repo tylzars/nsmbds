@@ -20,7 +20,7 @@ struct Unk021482f4A {
 
 class UnkStruct_02148298 : public PathFollower {
 public:
-    virtual void func_ov010_020fa118(s32 *a);
+    virtual void UpdateSpeedAndVelocity(s32 *a);
 };
 
 class UnkStruct_021482f4 : public UnkStruct_020986e0 {

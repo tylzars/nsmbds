@@ -193,6 +193,6 @@ RibbonTarget::RibbonTarget() {
     mRibbonContactKind = 0;
 }
 
-void RibbonTarget::func_v4() {
+void RibbonTarget::ClearRibbonContactKind() {
     mRibbonContactKind = 0;
 }

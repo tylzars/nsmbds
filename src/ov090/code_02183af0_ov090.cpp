@@ -173,7 +173,7 @@ void UnkStruct_02184390::func_ov090_02184520(UnkStruct_021854d4 *a) {
         a->mUnk_5c.x = v6;
         a->mUnk_5c.y = v8;
         a->mUnk_5c.z = v7;
-        mUnk_14[v3].func_v2();
+        mUnk_14[v3].RefreshPointsFromOwner();
     }
     a->mUnk_5c.x = v1.x;
     a->mUnk_5c.y = v1.y;

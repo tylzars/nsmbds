@@ -60,7 +60,7 @@ BOOL UnkStruct_02133428::AdvanceNormalState() {
     }
     func_ov000_020a08a4();
     func_ov000_020a0a70();
-    mUnk_430.func_v2();
+    mUnk_430.RefreshPointsFromOwner();
     if (mUnk_cc.y > 0) {
         s32 a = 0x7fffffff;
         u32 b = func_02020280();

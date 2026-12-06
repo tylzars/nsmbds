@@ -3,29 +3,29 @@
 #include "ov001/unk_types.h"
 
 UnkStruct_020ccf0c::UnkStruct_020ccf0c() {
-    func_ov001_020cd084(0, 0);
+    StartFadeIn(0, 0);
 }
 
 void UnkStruct_020ccf0c::func_ov001_020cd094() {}
 
-s32 UnkStruct_020ccf0c::func_ov001_020cd084(s32 a, s32 b) {
+s32 UnkStruct_020ccf0c::StartFadeIn(s32 a, s32 b) {
     mState = 1;
     return 1;
 }
 
-s32 UnkStruct_020ccf0c::func_ov001_020cd074() {
+s32 UnkStruct_020ccf0c::StartFadeOut() {
     mState = 2;
     return 1;
 }
 
-s32 UnkStruct_020ccf0c::func_ov001_020cd060() {
+s32 UnkStruct_020ccf0c::IsFadeClear() {
     if (mState == 1) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_020ccf0c::func_ov001_020cd04c() {
+s32 UnkStruct_020ccf0c::IsFaded() {
     if (mState == 2) {
         return 1;
     }

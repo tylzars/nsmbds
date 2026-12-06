@@ -112,8 +112,8 @@ s32 UnkStruct_02181f44::DrawObject() {
 
 BOOL UnkStruct_02181f44::AdvanceNormalState() {
     AdvanceState();
-    mUnk_3f4[0].func_v2();
-    mUnk_3f4[1].func_v2();
+    mUnk_3f4[0].RefreshPointsFromOwner();
+    mUnk_3f4[1].RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return TRUE;
 }

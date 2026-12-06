@@ -328,11 +328,11 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
         if (data_ov129_02121bdc[i] == NULL) {
             continue;
         }
-        if (data_ov129_02121bdc[i]->func_v3() == 0) {
+        if (data_ov129_02121bdc[i]->IsCrossable() == 0) {
             continue;
         }
-        UnkStruct_02039208 v26(*data_ov129_02121bdc[i]->func_v0());
-        UnkStruct_02039208 v27(*data_ov129_02121bdc[i]->func_v2());
+        UnkStruct_02039208 v26(*data_ov129_02121bdc[i]->GetPosition());
+        UnkStruct_02039208 v27(*data_ov129_02121bdc[i]->GetVelocity());
         func_ov129_020c4ea8_inline(&v26, mUnk_08);
         s32 v28 = func_ov129_020c4ea8_inlineB(&mUnk_28, v26);
         s32 v29 = func_ov129_020c4ea8_inlineB(&mUnk_18, v26);
@@ -387,9 +387,9 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
     s32 v16;
     s32 v21;
     for (s32 i = 0; i < 5; i++) {
-        if (data_ov129_02121bdc[i] != 0 && data_ov129_02121bdc[i]->func_v3()) {
-            UnkStruct_02039208 v1 = *data_ov129_02121bdc[i]->func_v0();
-            UnkStruct_02039208 v2 = *data_ov129_02121bdc[i]->func_v1();
+        if (data_ov129_02121bdc[i] != 0 && data_ov129_02121bdc[i]->IsCrossable()) {
+            UnkStruct_02039208 v1 = *data_ov129_02121bdc[i]->GetPosition();
+            UnkStruct_02039208 v2 = *data_ov129_02121bdc[i]->GetPrevPosition();
             UnkStruct_02039208 v3 = func_02045b90(&v1, &v2);
             func_ov129_020c4ea8_inline(&v1, mUnk_08);
             func_ov129_020c4ea8_inline(&v2, mUnk_08);

@@ -77,7 +77,7 @@ s32 RiderPlatform::AdvanceLineAndRiders() {
     } else if (mCurrentFuncStep != -1) {
         UpdateRiders();
         mLine.mAngle = mUnk_9c.mUnk_08;
-        ((UnkStruct_0201c0f4 *) &mLine)->func_v2();
+        ((UnkStruct_0201c0f4 *) &mLine)->RefreshPointsFromOwner();
     }
     return 1;
 }

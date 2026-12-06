@@ -15,10 +15,10 @@ typedef void (MultiCharacter::*Unk020bf710Fn)();
 
 class MultiCharacter : public ContactTarget {
 public:
-    virtual UnkStruct_02039208 *func_v0();
-    virtual UnkStruct_02039208 *func_v1();
-    virtual BOOL func_v2();
-    virtual s32 func_v3();
+    virtual UnkStruct_02039208 *GetPosition();
+    virtual UnkStruct_02039208 *GetVelocity();
+    virtual BOOL IsContactable();
+    virtual s32 GetPlayerIndex();
     MultiCharacter();
     ~MultiCharacter();
     UnkStruct_020391e8 ComputeScreenPos();

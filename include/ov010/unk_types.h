@@ -400,7 +400,7 @@ class PathFollower {
 public:
     PathFollower();
     ~PathFollower();
-    virtual void func_ov010_020fa118(s32 *a);
+    virtual void UpdateSpeedAndVelocity(s32 *a);
     BOOL AdvanceAlongPath(s32 *a);
     void RefreshTarget();
     void AdvanceTargetIndex();

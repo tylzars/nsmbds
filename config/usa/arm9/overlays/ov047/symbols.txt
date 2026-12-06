@@ -1,6 +1,6 @@
 _ZN18UnkStruct_021482f4D1Ev kind:function(arm,size=0xdc) addr:0x02146c60
 _ZN18UnkStruct_021482f4D0Ev kind:function(arm,size=0xe4) addr:0x02146d3c
-_ZN18UnkStruct_0214829819func_ov010_020fa118EPi kind:function(arm,size=0x154) addr:0x02146e20
+_ZN18UnkStruct_0214829822UpdateSpeedAndVelocityEPi kind:function(arm,size=0x154) addr:0x02146e20
 _ZN18UnkStruct_021482f419func_ov047_02146f74Ev kind:function(arm,size=0x384) addr:0x02146f74
 _ZN18UnkStruct_021482f419func_ov047_021472f8Ev kind:function(arm,size=0x15c) addr:0x021472f8
 _Z19func_ov047_02147454v kind:function(arm,size=0x34) addr:0x02147454

@@ -353,7 +353,7 @@ BOOL UnkStruct_021822f4::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     mUnk_44c.mAngle = mUnk_9c.mUnk_08;
-    mUnk_44c.func_v2();
+    mUnk_44c.RefreshPointsFromOwner();
     return TRUE;
 }
 

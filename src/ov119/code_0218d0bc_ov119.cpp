@@ -151,8 +151,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                     }
                 }
             }
-            mUnk_bdc[i].func_v2();
-            mUnk_bdc[i].func_v3();
+            mUnk_bdc[i].RefreshPointsFromOwner();
+            mUnk_bdc[i].CarryRidersAlongLine();
             if (i == 0) {
                 s32 v17 = mUnk_3034[i].y - 0x2000;
                 s32 v18 = mUnk_3034[i].x + 0x2e000;
@@ -196,8 +196,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                         }
                     }
                 }
-                mUnk_bdc[29].func_v2();
-                mUnk_bdc[29].func_v3();
+                mUnk_bdc[29].RefreshPointsFromOwner();
+                mUnk_bdc[29].CarryRidersAlongLine();
             }
             s32 v13 = mUnk_3034[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
             s32 v14 = mUnk_3034[i].x;

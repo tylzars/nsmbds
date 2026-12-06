@@ -109,7 +109,7 @@ public:
     virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    virtual BOOL func_v67(UnkStruct_020986e0 *a);
+    virtual BOOL TryReflectOffObject(UnkStruct_020986e0 *a);
     void SetColliderFlag();
     void SetupDirectionAndKind(s32 a, u32 b);
     void AdvanceEndTimerAndToggle();

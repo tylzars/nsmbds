@@ -618,7 +618,7 @@ void MultiPiece::LinkNextPiece(MultiPiece *nextPiece) {
     lastPiece->mNextPiece = NULL;
 }
 
-void MultiPiece::func_v1(s32 slotIndex) {
+void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
     switch (mState) {
         case 0:
             mTimer--;
@@ -721,7 +721,7 @@ void MultiPiece::func_v1(s32 slotIndex) {
     }
 }
 
-void MultiPiece::func_v0() {
+void MultiPiece::DrawIfShown() {
     if (mIsShown == 0) {
         return;
     }
@@ -1001,7 +1001,7 @@ void PlayerPieces::AdvancePieces() {
                 break;
             }
             if (piece->mState == 1) {
-                piece->func_v1(i);
+                piece->AdvanceStateAtSlot(i);
             }
         }
     } else {
@@ -1014,13 +1014,13 @@ void PlayerPieces::AdvancePieces() {
             if (piece == 0) {
                 break;
             }
-            piece->func_v1(i);
+            piece->AdvanceStateAtSlot(i);
         }
     }
     piece = mFirstFlyingPiece;
     s16 flyingSlotIndex = 21;
     for (; piece != 0; piece = piece->mNextPiece) {
-        piece->func_v1(flyingSlotIndex);
+        piece->AdvanceStateAtSlot(flyingSlotIndex);
     }
 }
 
@@ -1031,7 +1031,7 @@ void PlayerPieces::DrawVisiblePieces() {
             break;
         }
         if (piece->mSpeedPerCall.mUnk_08 > 0) {
-            piece->func_v0();
+            piece->DrawIfShown();
         }
     }
     piece = mLastVisiblePiece;
@@ -1040,7 +1040,7 @@ void PlayerPieces::DrawVisiblePieces() {
             break;
         }
         if (piece->mSpeedPerCall.mUnk_08 == 0) {
-            piece->func_v0();
+            piece->DrawIfShown();
         }
     }
 }
@@ -1048,7 +1048,7 @@ void PlayerPieces::DrawVisiblePieces() {
 void PlayerPieces::DrawFlyingPieces() {
     MultiPiece *piece = mLastFlyingPiece;
     while (piece != 0) {
-        piece->func_v0();
+        piece->DrawIfShown();
         piece = piece->mPrevPiece;
     }
 }

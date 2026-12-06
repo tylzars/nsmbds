@@ -239,9 +239,9 @@ BOOL UnkStruct_02184c9c::AdvanceNormalState() {
         func_ov090_0217f82c(&v4, v7);
     }
     UnkStruct_020030e8 *v6 = mUnk_3f4;
-    v6[0].func_v2();
-    v6[1].func_v2();
-    v6[2].func_v2();
+    v6[0].RefreshPointsFromOwner();
+    v6[1].RefreshPointsFromOwner();
+    v6[2].RefreshPointsFromOwner();
     return TRUE;
 }
 

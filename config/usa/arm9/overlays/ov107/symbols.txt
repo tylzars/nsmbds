@@ -13,10 +13,10 @@ _ZN18UnkStruct_0218a71018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0
 _ZN18UnkStruct_0218a7107ReleaseEv kind:function(arm,size=0x24) addr:0x0218a374
 _ZN18UnkStruct_0218a71026TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x0218a398
 _ZN18UnkStruct_0218a71015TryInitOnCreateEv kind:function(arm,size=0x310) addr:0x0218a3b0
-_ZN18UnkStruct_0218a7108func_v70EP18UnkStruct_02039208i kind:function(arm,size=0x10) addr:0x0218a6c0
-_ZN18UnkStruct_0218a7108func_v69Eii kind:function(arm,size=0xc) addr:0x0218a6d0
-_ZN18UnkStruct_0218a7108func_v68EP18UnkStruct_020391e8i kind:function(arm,size=0x1c) addr:0x0218a6dc
-_ZN18UnkStruct_0218a7108func_v67Ev kind:function(arm,size=0x18) addr:0x0218a6f8
+_ZN18UnkStruct_0218a71017DrawThroughPointsEP18UnkStruct_02039208i kind:function(arm,size=0x10) addr:0x0218a6c0
+_ZN18UnkStruct_0218a71016SetSegmentLengthEii kind:function(arm,size=0xc) addr:0x0218a6d0
+_ZN18UnkStruct_0218a71014SetPointOffsetEP18UnkStruct_020391e8i kind:function(arm,size=0x1c) addr:0x0218a6dc
+_ZN18UnkStruct_0218a71021ResetPointsAndLengthsEv kind:function(arm,size=0x18) addr:0x0218a6f8
 _Z19func_ov107_0218a710v kind:function(arm,size=0x100) addr:0x0218a710
 __sinit_code_021899e0_ov107.cpp kind:function(arm,size=0x3c) addr:0x0218a810 local
 .p__sinit_code_021899e0_ov107.cpp kind:data(word) addr:0x0218a84c local

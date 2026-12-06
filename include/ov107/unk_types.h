@@ -37,10 +37,10 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v67();
-    virtual void func_v68(UnkStruct_020030d8 *a, s32 b);
-    virtual void func_v69(s32 a, s32 b);
-    virtual void func_v70(UnkStruct_02039208 *a, s32 b);
+    virtual void ResetPointsAndLengths();
+    virtual void SetPointOffset(UnkStruct_020030d8 *a, s32 b);
+    virtual void SetSegmentLength(s32 a, s32 b);
+    virtual void DrawThroughPoints(UnkStruct_02039208 *a, s32 b);
     void func_ov107_02189c28(s32 a);
     void func_ov107_02189cc8(s32 a);
     void func_ov107_02189d54();

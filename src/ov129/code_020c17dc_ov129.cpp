@@ -61,15 +61,15 @@ void UnkStruct_020c3294::DrawModelIfVisible() {
     mModelAndAnimation.DrawWithScale(&gObjectDrawScale);
 }
 
-UnkStruct_02039208 *UnkStruct_020c3294::func_v0() {
+UnkStruct_02039208 *UnkStruct_020c3294::GetPosition() {
     return &mPos;
 }
 
-UnkStruct_02039208 *UnkStruct_020c3294::func_v1() {
+UnkStruct_02039208 *UnkStruct_020c3294::GetPrevPosition() {
     return &mPrevPos;
 }
 
-BOOL UnkStruct_020c3294::func_v3() {
+BOOL UnkStruct_020c3294::IsCrossable() {
     BOOL v1 = 0;
     BOOL v2 = mHandlerFunc != data_ov129_02118914;
     if (v2) {
@@ -81,6 +81,6 @@ BOOL UnkStruct_020c3294::func_v3() {
     return v1;
 }
 
-UnkStruct_02039208 *UnkStruct_020c3294::func_v2() {
+UnkStruct_02039208 *UnkStruct_020c3294::GetVelocity() {
     return &mVelocity;
 }

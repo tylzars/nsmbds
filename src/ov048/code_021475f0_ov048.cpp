@@ -128,7 +128,7 @@ s32 UnkStruct_02148934::TryInitOnCreate() {
 BOOL UnkStruct_02148934::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_48c.mAngle = mUnk_500;
-    mUnk_48c.func_v2();
+    mUnk_48c.RefreshPointsFromOwner();
     func_ov000_0209adb0(0);
     return 1;
 }

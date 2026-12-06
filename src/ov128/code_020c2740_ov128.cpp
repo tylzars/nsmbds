@@ -111,11 +111,11 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
         if (gRibbonTargets[targetIndex] == NULL) {
             continue;
         }
-        if (gRibbonTargets[targetIndex]->func_v3() == 0) {
+        if (gRibbonTargets[targetIndex]->IsCrossable() == 0) {
             continue;
         }
-        UnkStruct_02039208 e2(*gRibbonTargets[targetIndex]->func_v0());
-        UnkStruct_02039208 f2(*gRibbonTargets[targetIndex]->func_v2());
+        UnkStruct_02039208 e2(*gRibbonTargets[targetIndex]->GetPosition());
+        UnkStruct_02039208 f2(*gRibbonTargets[targetIndex]->GetVelocity());
         func_ov128_020c39d8_inline(&e2, mCenter);
         s32 g2 = func_ov128_020c39d8_inlineB(&mDirection, e2);
         s32 h2 = func_ov128_020c39d8_inlineB(&mCrossDirection, e2);
@@ -185,11 +185,11 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
         if (gRibbonTargets[j] == NULL) {
             continue;
         }
-        if (gRibbonTargets[j]->func_v3() == 0) {
+        if (gRibbonTargets[j]->IsCrossable() == 0) {
             continue;
         }
-        UnkStruct_02039208 k(*gRibbonTargets[j]->func_v0());
-        UnkStruct_02039208 l(*gRibbonTargets[j]->func_v1());
+        UnkStruct_02039208 k(*gRibbonTargets[j]->GetPosition());
+        UnkStruct_02039208 l(*gRibbonTargets[j]->GetPrevPosition());
         UnkStruct_02039208 m = func_02045b90(&k, &l);
         func_ov128_020c3350_inline(&k, mCenter);
         func_ov128_020c3350_inline(&l, mCenter);

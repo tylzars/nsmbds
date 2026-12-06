@@ -30,7 +30,7 @@ UnkStruct_02100d04 *func_ov129_02102ec4() {
     return new UnkStruct_02100d04();
 }
 
-UnkStruct_020391e8 DraggableCard::func_v0() {
+UnkStruct_020391e8 DraggableCard::GetDrawPos() {
     if (mOwnerPlayer == data_020887f0) {
         return mPos;
     }
@@ -93,7 +93,7 @@ void DraggableCard::StartMoveToHome() {
     StartDrawMoveToPosInFrames(&mHomeDrawPos, 16);
 }
 
-void DraggableCard::func_v1() {
+void DraggableCard::ResetAfterSetup() {
     mState = 0;
     ClearVisibleForAllPlayers();
     mOpenSpeedPerCall = 0x400;
@@ -111,7 +111,7 @@ void DraggableCard::func_v1() {
     mCardBelow = 0;
 }
 
-void DraggableCard::func_v2() {
+void DraggableCard::AdvanceAfterMove() {
     if (mDrawFramesRemaining > 0) {
         mDrawFramesRemaining--;
         if (mDrawFramesRemaining == 0) {
@@ -371,8 +371,8 @@ void UnkStruct_02100d04::DrawPlayableCardHints() {
         for (s32 j = 0; j < data_02088804; j++) {
             if (mHandCards[ownIndex][i] != 0 && mCenterPiles[j] != 0 &&
                 IsRankAdjacent(mHandCards[ownIndex][i], mCenterPiles[j]) != 0) {
-                UnkStruct_020391e8 cardHorizontalPos = mHandCards[ownIndex][i]->func_v0();
-                UnkStruct_020391e8 cardVerticalPos = mHandCards[ownIndex][i]->func_v0();
+                UnkStruct_020391e8 cardHorizontalPos = mHandCards[ownIndex][i]->GetDrawPos();
+                UnkStruct_020391e8 cardVerticalPos = mHandCards[ownIndex][i]->GetDrawPos();
                 DrawEntriesOnBoth(gPlayableCardHintEntry, cardHorizontalPos.mUnk_04 >> 12,
                                   (cardVerticalPos.mUnk_08 >> 12) + 32, -1, -1);
             }

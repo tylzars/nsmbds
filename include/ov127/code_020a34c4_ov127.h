@@ -15,9 +15,9 @@ class Character : public ContactTarget {
 public:
     Character();
     ~Character();
-    virtual UnkStruct_02039208 *func_v0();
-    virtual UnkStruct_02039208 *func_v1();
-    virtual BOOL func_v2();
+    virtual UnkStruct_02039208 *GetPosition();
+    virtual UnkStruct_02039208 *GetVelocity();
+    virtual BOOL IsContactable();
     void RefreshModelMatrix();
     void AdvanceFallOut();
     void StartFallOut();

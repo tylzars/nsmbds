@@ -26,7 +26,7 @@ void Card::SetupSuitRankAtPos(UnkStruct_020391e8 *pos, u8 suit, u8 rank, u8 face
         }
         mVisibleByPlayer[i] = 1;
     }
-    func_v1();
+    ResetAfterSetup();
 }
 
 void Card::StartMoveToPosInFrames(UnkStruct_020391e8 *targetPos, s32 frameCount) {
@@ -61,13 +61,13 @@ void Card::AdvanceOpenProgressAndMove() {
             mPos.mUnk_08 = mPos.mUnk_08 + mSpeedPerCall.mUnk_08;
         }
     }
-    func_v2();
+    AdvanceAfterMove();
 }
 
 void Card::DrawIfVisible() {
-    func_v3();
+    NopBeforeDraw();
     if (mVisibleByPlayer[data_020887f0] != 0) {
-        UnkStruct_020391e8 pos = func_v0();
+        UnkStruct_020391e8 pos = GetDrawPos();
         s32 drawX = pos.mUnk_04 >> 12;
         s32 drawY = pos.mUnk_08 >> 12;
         s32 openProgress = mOpenProgressByPlayer[data_020887f0];
@@ -81,7 +81,7 @@ void Card::DrawIfVisible() {
         }
         DrawEntriesOnBoth(data_ov129_0211d12c[entryIndex], drawX, drawY, -1, mUnk_50);
     }
-    func_v4();
+    NopAfterDraw();
 }
 
 BOOL Card::IsOwnerTouchOverCard() {
@@ -130,15 +130,15 @@ void Card::SetVisibleForAllPlayers() {
     }
 }
 
-void Card::func_v1() {}
+void Card::ResetAfterSetup() {}
 
-void Card::func_v2() {}
+void Card::AdvanceAfterMove() {}
 
-void Card::func_v3() {}
+void Card::NopBeforeDraw() {}
 
-void Card::func_v4() {}
+void Card::NopAfterDraw() {}
 
-UnkStruct_020391e8 Card::func_v0() {
+UnkStruct_020391e8 Card::GetDrawPos() {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mPos.mUnk_04;
     v1.mUnk_08 = mPos.mUnk_08;

@@ -95,7 +95,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
             }
         }
     } else if (mRibbonContactKind == 3) {
-        func_v4();
+        ClearRibbonContactKind();
         mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
     }
     s32 v3 = mVelocity.x;
@@ -136,7 +136,7 @@ void UnkStruct_020c3294::AdvanceFallOut() {
             markerIndex = 2 - gFallOutsRemainingBySide[0];
         }
         func_ov130_021232a8(245);
-        func_v4();
+        ClearRibbonContactKind();
         mEdgeContactCount = 0;
         UnkStruct_020391e8 screenPos = ComputeScreenPos();
         if (screenPos.mUnk_08 >= 0) {
@@ -206,7 +206,7 @@ void UnkStruct_020c3294::StartLaunchAlternatingSide() {
         mVelocity.y = (s32) (((s64) mLaunchSpeedY * 3072 + 0x800) >> 12);
         gNextLaunchSide = 0;
     }
-    func_v4();
+    ClearRibbonContactKind();
     mEdgeContactCount = 0;
     mAnimationIndex = 0;
     mModelAndAnimation.func_ov130_021251b0(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
@@ -255,7 +255,7 @@ void UnkStruct_020c3294::StartImpulseMove() {
         }
         mVelocity.y = v9;
     }
-    func_v4();
+    ClearRibbonContactKind();
     mEdgeContactCount = 0;
     if (mAnimationIndex != 0) {
         mAnimationIndex = 0;
@@ -314,7 +314,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
             StartSoundBySideForLocalPlayer();
         }
     } else if (mRibbonContactKind == 3) {
-        func_v4();
+        ClearRibbonContactKind();
         mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
     }
     s32 v6 = mVelocity.x;
@@ -381,7 +381,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
         }
         mObjectId = func_ov129_020c1ed0_inline1(mObjectId, mPos.x, mPos.y, mPos.z);
     }
-    func_v4();
+    ClearRibbonContactKind();
     mEdgeContactCount = 0;
     mModelAndAnimation.func_ov130_021251b0(data_ov129_02121af0, 0, 1073741824, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
@@ -442,7 +442,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
             StartSoundBySideForLocalPlayer();
         }
     } else if (mRibbonContactKind == 3) {
-        func_v4();
+        ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
     s32 v6 = mVelocity.x;

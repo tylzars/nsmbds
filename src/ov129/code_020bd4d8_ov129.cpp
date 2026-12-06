@@ -1275,7 +1275,7 @@ void MultiCharacter::StartRisingMoveWithSound() {
 }
 
 void MultiCharacter::StartRiseOffscreen() {
-    if (func_v2() == 0) {
+    if (IsContactable() == 0) {
         return;
     }
     mVelocity.x = 0;
@@ -1306,7 +1306,7 @@ void MultiCharacter::StartLowerOffscreen() {
         StartHidden();
         return;
     }
-    if (func_v2() == 0) {
+    if (IsContactable() == 0) {
         return;
     }
     mVelocity.x = 0;
@@ -1616,19 +1616,19 @@ UnkStruct_020391e8 MultiCharacter::ComputeScreenPos() {
     return UnkStruct_020391e8(mScreenPosX << 12, mScreenPosY << 12);
 }
 
-s32 MultiCharacter::func_v3() {
+s32 MultiCharacter::GetPlayerIndex() {
     return mPlayerIndex;
 }
 
-UnkStruct_02039208 *MultiCharacter::func_v0() {
+UnkStruct_02039208 *MultiCharacter::GetPosition() {
     return &mPos;
 }
 
-UnkStruct_02039208 *MultiCharacter::func_v1() {
+UnkStruct_02039208 *MultiCharacter::GetVelocity() {
     return &mVelocity;
 }
 
-BOOL MultiCharacter::func_v2() {
+BOOL MultiCharacter::IsContactable() {
     return mHandlerFunc != data_ov129_021187c8 && mHandlerFunc != data_ov129_021187e0 &&
            mHandlerFunc != data_ov129_021187f8 && mHandlerFunc != data_ov129_02118810 &&
            mHandlerFunc != data_ov129_02118778 && mHandlerFunc != data_ov129_02118790 &&
@@ -1685,7 +1685,7 @@ void StartRiseOrLowerCharactersOffscreen(u8 *riseFlags) {
     gCharacterMaxFallVelocityY = -18432;
     gIsEnding = 1;
     for (s32 i = 0; i < gCharacterCount; i++) {
-        if (riseFlags[gCharacters[i].func_v3()] != 0) {
+        if (riseFlags[gCharacters[i].GetPlayerIndex()] != 0) {
             gCharacters[i].StartRiseOffscreen();
         } else {
             gCharacters[i].StartLowerOffscreen();
@@ -1730,10 +1730,10 @@ void AdvanceCharactersAndContacts(void) {
         gCharacters[i].AdvanceHandlerAndMove();
     }
     for (s32 i = 0; i < gCharacterCount - 1; i++) {
-        if (gCharacters[i].func_v2() != 0) {
+        if (gCharacters[i].IsContactable() != 0) {
             for (s32 j = i + 1; j < gCharacterCount; j++) {
-                if (gCharacters[i].func_v3() != gCharacters[j].func_v3()) {
-                    if (gCharacters[j].func_v2() != 0) {
+                if (gCharacters[i].GetPlayerIndex() != gCharacters[j].GetPlayerIndex()) {
+                    if (gCharacters[j].IsContactable() != 0) {
                         UnkStruct_02039208 separation = func_02045b90(&gCharacters[i].mPos, &gCharacters[j].mPos);
                         s32 distance = VEC_Mag((Vec3 *) ((u8 *) &separation + 4));
                         if (distance < 98304) {

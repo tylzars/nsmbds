@@ -39,10 +39,10 @@ class UnkStruct_02187ef4 : public UnkStruct_0218a710 {
 public:
     virtual ~UnkStruct_02187ef4() {}
     virtual s32 TryCreateModelsOrLocateTex();
-    virtual void func_v67();
-    virtual void func_v68(UnkStruct_020391e8 *a, s32 b);
-    virtual void func_v69(s32 a, s32 b);
-    virtual void func_v70(UnkStruct_02039208 *a, s32 b);
+    virtual void ResetPointsAndLengths();
+    virtual void SetPointOffset(UnkStruct_020391e8 *a, s32 b);
+    virtual void SetSegmentLength(s32 a, s32 b);
+    virtual void DrawThroughPoints(UnkStruct_02039208 *a, s32 b);
 
     /* 784 */ UnkStruct_02161f04 mUnk_784;
 };

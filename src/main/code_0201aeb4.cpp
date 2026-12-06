@@ -782,9 +782,9 @@ void UnkStruct_0201c0f4::func_0201c01c() {
     func_0201c0d8();
 }
 
-void UnkStruct_0201c0f4::func_v2() {}
+void UnkStruct_0201c0f4::RefreshPointsFromOwner() {}
 
-void UnkStruct_0201c0f4::func_v3() {
+void UnkStruct_0201c0f4::CarryRidersAlongLine() {
     s32 i;
     s32 s;
     s32 c;
@@ -853,7 +853,7 @@ void UnkStruct_020030e8::func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
     mAngle = g;
     mUnk_53 = h;
     mUnk_44 = mUnk_68 - mUnk_6c;
-    func_v2();
+    RefreshPointsFromOwner();
 }
 
 void UnkStruct_020030e8::func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c) {
@@ -874,7 +874,7 @@ void UnkStruct_020030e8::func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, c
     mAngle = b->mAngle;
     mUnk_53 = b->mUnk_16;
     mUnk_44 = mUnk_68 - mUnk_6c;
-    func_v2();
+    RefreshPointsFromOwner();
 }
 
 void UnkStruct_020030e8::func_0201bc30(s32 a, s32 b) {
@@ -897,7 +897,7 @@ void UnkStruct_020030e8::func_0201bbe4(s32 a, s32 b) {
     mUnk_44 = mUnk_68 - mUnk_6c;
 }
 
-void UnkStruct_020030e8::func_v2() {
+void UnkStruct_020030e8::RefreshPointsFromOwner() {
     s32 i;
     s32 s;
     s32 c;
@@ -921,7 +921,7 @@ void UnkStruct_020030e8::func_v2() {
                               ((s32) (((s64) mUnk_6c * s + 0x800) >> 12) + (s32) (((s64) mUnk_64 * c + 0x800) >> 12)));
     mUnk_2c.mUnk_04 = mUnk_14.mUnk_04 - mUnk_20.mUnk_04;
     mUnk_2c.mUnk_08 = mUnk_14.mUnk_08 - mUnk_20.mUnk_08;
-    func_v3();
+    CarryRidersAlongLine();
     mUnk_10 = 0;
     mUnk_54 = 0;
     mUnk_48 = mUnk_20.mUnk_08 - mUnk_38.mUnk_08;
@@ -934,14 +934,14 @@ UnkStruct_020030a4::UnkStruct_020030a4() {
 void UnkStruct_020030a4::func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c) {
     mUnk_04 = a;
     func_0201b8c0(*b, *c);
-    func_v2();
+    RefreshPointsFromOwner();
     mUnk_44 = mUnk_2c.func_02045e10();
 }
 
 void UnkStruct_020030a4::func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e) {
     mUnk_04 = a;
     func_0201b88c(b, c, d, e);
-    func_v2();
+    RefreshPointsFromOwner();
     mUnk_44 = mUnk_2c.func_02045e10();
 }
 
@@ -969,7 +969,7 @@ void UnkStruct_020030a4::func_0201b88c(s32 a, s32 b, s32 c, s32 d) {
     }
 }
 
-void UnkStruct_020030a4::func_v2() {
+void UnkStruct_020030a4::RefreshPointsFromOwner() {
     s32 m;
     UnkStruct_02039208 *p;
 
@@ -984,7 +984,7 @@ void UnkStruct_020030a4::func_v2() {
     mUnk_2c.mUnk_04 = mUnk_14.mUnk_04 - mUnk_20.mUnk_04;
     mUnk_2c.mUnk_08 = mUnk_14.mUnk_08 - mUnk_20.mUnk_08;
     mAngle = FX_Atan2Idx(mUnk_2c.mUnk_08, mUnk_2c.mUnk_04);
-    func_v3();
+    CarryRidersAlongLine();
     mUnk_10 = 0;
     mUnk_54 = 0;
     mUnk_48 = mUnk_20.mUnk_08 - mUnk_38.mUnk_08;
@@ -1002,7 +1002,7 @@ void UnkStruct_0201afec::func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8
     mUnk_88.mUnk_08 = d->mUnk_08;
     mUnk_94.mUnk_04 = e->mUnk_04;
     mUnk_94.mUnk_08 = e->mUnk_08;
-    func_v2();
+    RefreshPointsFromOwner();
     mUnk_44 = mUnk_2c.func_02045e10();
 }
 
@@ -1016,7 +1016,7 @@ void UnkStruct_0201afec::func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 
     }
 }
 
-void UnkStruct_0201afec::func_v2() {
+void UnkStruct_0201afec::RefreshPointsFromOwner() {
     UnkStruct_02039208 *p;
     s32 d;
 
@@ -1071,10 +1071,10 @@ void UnkStruct_0201b074::func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
         mUnk_8b = 1;
     }
     mUnk_88 = g;
-    func_v2();
+    RefreshPointsFromOwner();
 }
 
-void UnkStruct_0201b074::func_v2() {
+void UnkStruct_0201b074::RefreshPointsFromOwner() {
     UnkStruct_020a0edc *p;
     UnkStruct_02039208 *r;
     const s16 *t;
@@ -1104,13 +1104,13 @@ void UnkStruct_0201b074::func_v2() {
     k = (u16) (mUnk_84 + w) >> 4;
     mUnk_20.mUnk_04 = mUnk_64.mUnk_04 + (s32) (((s64) mUnk_7c * t[k * 2 + 1] + 0x800) >> 12);
     mUnk_20.mUnk_08 = mUnk_64.mUnk_08 + (s32) (((s64) mUnk_7c * t[k * 2] + 0x800) >> 12);
-    func_v3();
+    CarryRidersAlongLine();
     mUnk_10 = NULL;
     mUnk_54 = 0;
     mUnk_88 = mAngle;
 }
 
-void UnkStruct_0201b074::func_v3() {
+void UnkStruct_0201b074::CarryRidersAlongLine() {
     UnkStruct_020030d8 l;
     Unk0201b0e8B *n;
     Unk0200b2ac *q;

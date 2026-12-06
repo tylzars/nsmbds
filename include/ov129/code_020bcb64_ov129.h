@@ -6,11 +6,11 @@
 class Card {
 public:
     Card() {}
-    virtual UnkStruct_020391e8 func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
+    virtual UnkStruct_020391e8 GetDrawPos();
+    virtual void ResetAfterSetup();
+    virtual void AdvanceAfterMove();
+    virtual void NopBeforeDraw();
+    virtual void NopAfterDraw();
     void SetVisibleForAllPlayers();
     void ClearVisibleForAllPlayers();
     void SetFaceUpForAllPlayers();
