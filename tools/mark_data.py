@@ -10,6 +10,12 @@ pool too, which makes the compiled functions score lower.)
 A section dsd names .autobss_<n> / .autodata_<n> (a unit's .bss / .data placed in an autoload) is renamed to
 .bss / .data, the name the compiled object gives it.
 
+With `--edits lcf_edits.txt` (the delinked objects only): a name that an `alias <name> <base> <offset>` or an
+`inner <base> <size>` edit places inside <base>, and that sits inside <base> in the same delinked object (the address
+point of a vtable inside its _ZTV row), gets size 0. The compiled object has no symbol of that name, so objdiff
+would score that row 0% and the unit's data below 100% whenever the byte diff also falls short (weak copies of main's
+vtables in the compiled .data); at size 0 objdiff skips the row and <base> still compares every byte.
+
 Run on the delinked objects after `dsd delink` and on each compiled object. Arguments may also come from a shell-quoted response file (`@path`).
 """
 import re
@@ -124,10 +130,55 @@ def mark(path):
         add_marks(path, adds)
 
 
+def read_inner(edits):
+    """(name, base, offset or None) of each alias / inner edit: the names the link defines inside another symbol.
+    An inner edit gives (None, base, size): every name inside base's size bytes."""
+    out = []
+    for line in edits.read_text().splitlines():
+        words = line.split("#", 1)[0].split()
+        if len(words) == 4 and words[0] == "alias" and int(words[3], 0):
+            out.append((words[1], words[2], int(words[3], 0)))
+        elif len(words) == 3 and words[0] == "inner":
+            out.append((None, words[1].split(":", 1)[-1], int(words[2], 0)))   # MODULE:NAME names the module for the lcf only
+    return out
+
+
+def zero_inner(path, inner):
+    """Size 0 for each symbol an alias / inner edit names inside its base, where both sit in this object."""
+    d = bytearray(path.read_bytes())
+    elf = Elf(bytes(d))
+    symtab = elf.section(".symtab")
+    if symtab is None:
+        return
+    syms = [s for s in elf.symbol_list(symtab) if s.shndx not in (SHN_UNDEF, SHN_ABS, SHN_COMMON) and s.name]
+    by_name = {s.name: s for s in syms}
+    hits = []
+    for name, base, off in inner:
+        b = by_name.get(base)
+        if b is None:
+            continue
+        if name is None:  # inner edit: every name strictly inside base's size bytes and inside base's symbol
+            hits += [s for s in syms if s.shndx == b.shndx and b.value < s.value < b.value + off
+                     and s.value + s.size <= b.value + b.size]
+        elif (s := by_name.get(name)) and s.shndx == b.shndx and s.value == b.value + off \
+                and s.value + s.size <= b.value + b.size:
+            hits.append(s)
+    for s in hits:
+        if s.size:
+            struct.pack_into("<I", d, symtab.offset + s.index * symtab.entsize + 8, 0)
+    if any(s.size for s in hits):
+        path.write_bytes(d)
+
+
 if __name__ == "__main__":
-    paths = []
-    for arg in sys.argv[1:]:
+    paths, inner, args = [], [], iter(sys.argv[1:])
+    for arg in args:
+        if arg == "--edits":
+            inner = read_inner(Path(next(args)))
+            continue
         paths.extend(shlex.split(Path(arg[1:]).read_text()) if arg.startswith("@") else [arg])
     gap_objects(paths)
     for path in map(Path, paths):
         mark(path)
+        if inner and path.exists():
+            zero_inner(path, inner)

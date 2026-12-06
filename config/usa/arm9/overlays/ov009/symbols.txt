@@ -188,15 +188,15 @@ _ZN18UnkStruct_020ce6c4D0Ev kind:function(arm,size=0x44) addr:0x020d37f0
 _ZN18UnkStruct_020ce6c4D1Ev kind:function(arm,size=0x3c) addr:0x020d3834
 _ZN18UnkStruct_020ce6c4C1Ev kind:function(arm,size=0x38) addr:0x020d3870
 _Z19func_ov009_020d38a8v kind:function(arm,size=0x2c) addr:0x020d38a8
-_ZN18UnkStruct_020daaecD1Ev kind:function(arm,size=0x64) addr:0x020d38d4
-_ZN18UnkStruct_020daaecD0Ev kind:function(arm,size=0x6c) addr:0x020d3938
+_ZN18UnkStruct_020daaecD1Ev kind:function(arm,size=0x64) addr:0x020d38d4 weak
+_ZN18UnkStruct_020daaecD0Ev kind:function(arm,size=0x6c) addr:0x020d3938 weak
 _ZN18UnkStruct_020daaec18SetOrthoProjectionEiiii kind:function(arm,size=0xac) addr:0x020d39a4
 _ZN18UnkStruct_020daaec7func_v6Ev kind:function(arm,size=0x44) addr:0x020d3a50
 _ZN18UnkStruct_020daaec7func_v9Ev kind:function(arm,size=0xd4) addr:0x020d3a94
 _ZN18UnkStruct_020daaec7func_v0Ev kind:function(arm,size=0x20c) addr:0x020d3b68
 _Z19func_ov009_020d3d74v kind:function(arm,size=0x80) addr:0x020d3d74
-_ZN18UnkStruct_020dab3cD1Ev kind:function(arm,size=0x58) addr:0x020d3df4
-_ZN18UnkStruct_020dab3cD0Ev kind:function(arm,size=0x60) addr:0x020d3e4c
+_ZN18UnkStruct_020dab3cD1Ev kind:function(arm,size=0x58) addr:0x020d3df4 weak
+_ZN18UnkStruct_020dab3cD0Ev kind:function(arm,size=0x60) addr:0x020d3e4c weak
 _Z16LoadMatTexParamsv kind:function(arm,size=0x7dc) addr:0x020d3eac
 _ZN18UnkStruct_020d496819func_ov009_020d4688Ei kind:function(arm,size=0x48) addr:0x020d4688
 _ZN18UnkStruct_020d496819func_ov009_020d46d0Ei kind:function(arm,size=0x48) addr:0x020d46d0
@@ -583,8 +583,10 @@ data_ov009_020daa54 kind:data(any) addr:0x020daa54
 data_ov009_020daa6c kind:data(any) addr:0x020daa6c
 _ZTV18UnkStruct_020ce6c4 kind:data(any) addr:0x020daa8c
 data_ov009_020daadc kind:data(any) addr:0x020daadc
+_ZTV18UnkStruct_020daaec kind:data(word[20]) addr:0x020daae4
 data_ov009_020daaec kind:data(any) addr:0x020daaec
-data_ov009_020dab3c kind:data(word[18]) addr:0x020dab3c
+_ZTV18UnkStruct_020dab3c kind:data(word[20]) addr:0x020dab34 weak
+data_ov009_020dab3c kind:data(any) addr:0x020dab3c
 _ZTV18UnkStruct_020d4968 kind:data(word[4]) addr:0x020dab84
 @5263 kind:data(any) addr:0x020dab94 local
 @5257 kind:data(any) addr:0x020dab9c local

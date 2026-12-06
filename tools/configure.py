@@ -143,7 +143,7 @@ w("")
 # ---- rules ----
 w(f"rule download_tool\n  command = {PY} tools/download_tool.py $tool $tag --path $path --outputs $out\n  description = DOWNLOAD $tool\n")
 w(f"rule extract\n  command = {DSD} rom extract --rom $in --output-path $outdir {bios_flag}\n  description = EXTRACT $in\n")
-w(f"rule delink\n  command = {DSD} delink -c $config && {PY} tools/mark_data.py @{build_dir}/delink_multidef.rsp && {PY} tools/delink_multidef.py @{build_dir}/delink_multidef.rsp\n"
+w(f"rule delink\n  command = {DSD} delink -c $config && {PY} tools/mark_data.py --edits $edits @{build_dir}/delink_multidef.rsp && {PY} tools/delink_multidef.py @{build_dir}/delink_multidef.rsp\n"
   f"  rspfile = {build_dir}/delink_multidef.rsp\n  rspfile_content = $out\n  description = DELINK\n")
 w(f"rule lcf\n  command = {DSD} lcf -c $config && {PY} tools/lcf_force_active.py $lcf_raw $lcf_final --config-dir {config_dir}\n  description = LCF\n")
 # The compile also writes $protos, the calls that have no declaration in scope (tools/check_protos.py --build): one
@@ -184,12 +184,14 @@ build(OBJDIFF, "download_tool", variables={"tool": "objdiff", "tag": OBJDIFF_TAG
 build([str(extract_cfg), str(extract_dir / "arm9" / "arm9.bin")], "extract", [str(baserom)], implicit=[DSD],
       variables={"outdir": str(extract_dir)})
 
+lcf_edits = str(Path(config_dir) / "lcf_edits.txt")
 delink_files = [f["delink_file"] for f in delinks["files"]]
-build(delink_files, "delink", dsd_config_files + [str(extract_cfg)], implicit=[DSD, "tools/delink_multidef.py", "tools/mark_data.py", "tools/elf32.py"],
-      variables={"config": str(dsd_config)})
+# lcf_edits: mark_data.py gives the names alias / inner edits place inside another symbol size 0 in the delinked objects
+build(delink_files, "delink", dsd_config_files + [str(extract_cfg)], implicit=[DSD, "tools/delink_multidef.py", "tools/mark_data.py", "tools/elf32.py",
+                                                                         lcf_edits],
+      variables={"config": str(dsd_config), "edits": lcf_edits})
 build("delink", "phony", delink_files)
 
-lcf_edits = str(Path(config_dir) / "lcf_edits.txt")
 lcf_raw = delinks["arm9_lcf_file"]
 lcf_final = str(Path(lcf_raw).with_name("arm9_final.lcf"))
 build([lcf_raw, delinks["arm9_objects_file"], lcf_final], "lcf", dsd_config_files + [str(extract_cfg)],

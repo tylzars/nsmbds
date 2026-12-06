@@ -83,6 +83,9 @@ def load_module(module, linked):
 MODS = []  # load_module() of every module with units; set before the worker processes are forked
 
 
+NUMBERED = re.compile(r"\$\d+$")
+
+
 def check_unit(job):
     """(True if the unit has problems, its line) for job (module index in MODS, unit index)."""
     module, linked, funcs, addrs, labels, data_starts, placed, sources, units, base, code = MODS[job[0]]
@@ -139,6 +142,13 @@ def check_unit(job):
             if len(dsd) == 1 and len(own) == 1:
                 inits = inits - dsd | own
             names |= inits
+        # numbered compiler names (`__arraydtor$N`, `x$N`) renumber after any source edit; dsd's symbol check and
+        # sync_linked_symbols.py let `x$N` stand for any `x$M`, so pair them by name without the number here too
+        for key in {NUMBERED.sub("$", n) for n in names | defined if NUMBERED.search(n)}:
+            a = sorted(n for n in names - defined if NUMBERED.sub("$", n) == key)
+            b = sorted(n for n in defined - names if NUMBERED.sub("$", n) == key)
+            k = min(len(a), len(b))
+            names, defined = names - set(a[:k]), defined - set(b[:k])
         if missing := sorted(names - defined - labels):
             probs.append("in the range but not in the source: " + ", ".join(missing))
         variants = {XTOR.sub(r"\1?\2", n) for n in names}

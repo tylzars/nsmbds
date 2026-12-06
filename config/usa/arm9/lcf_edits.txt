@@ -4506,6 +4506,8 @@ alias data_0203bce0 _ZTV18UnkStruct_0203bce0 8
 alias data_ov129_021191fc _ZTV18UnkStruct_020ccd94 8
 alias data_ov129_02119630 _ZTV18UnkStruct_020d3018 8
 alias data_ov129_02119428 _ZTV18UnkStruct_020d0b14 8
+alias data_ov009_020daaec _ZTV18UnkStruct_020daaec 8
+alias data_ov009_020dab3c _ZTV18UnkStruct_020dab3c 8
 
 alias func_ov002_020cc2e0 _ZN18UnkStruct_020cd2b8D1Ev 0
 alias func_ov002_020cc300 _ZN18UnkStruct_020cd2b8D0Ev 0
