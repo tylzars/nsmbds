@@ -306,7 +306,7 @@ void UnkStruct_0218a710::func_ov107_02189c28(s32 a) {
     if (v1 < 0x20000) {
         v1 = 0x20000;
     }
-    func_020437f4(&mUnk_724, v1, 0x100, 0x8000, 16);
+    ApproachTargetValueByFraction(&mUnk_724, v1, 0x100, 0x8000, 16);
     mUnk_728 = (mUnk_720 - mUnk_724) / 2;
     mUnk_72c = mUnk_720 - mUnk_724 - mUnk_728;
     mUnk_6b4.WriteLengths(mUnk_724, mUnk_728, mUnk_72c, NULL);

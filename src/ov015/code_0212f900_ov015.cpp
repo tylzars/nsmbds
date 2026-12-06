@@ -435,9 +435,9 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
                 } else {
                     emitterPos.x -= 0x10000;
                 }
-                func_02022134(0xe, emitterPos);
-                func_02022134(0xf, emitterPos);
-                func_02022134(0x10, emitterPos);
+                CreateSecondEmitterAt(0xe, emitterPos);
+                CreateSecondEmitterAt(0xf, emitterPos);
+                CreateSecondEmitterAt(0x10, emitterPos);
                 StartSoundId(0x151, &mUnk_5c);
                 SetCurrentFunc(func_ov015_02134620_inline(), 0);
             }
@@ -1079,7 +1079,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     }
                     if (isLanded) {
                         func_020220d8(0x12, mUnk_5c, &mUnk_5c.y);
-                        func_02022134(0x13, mUnk_5c);
+                        CreateSecondEmitterAt(0x13, mUnk_5c);
                         if (mHasPlayerContact != 0) {
                             mAnimationIndex = 5;
                             mModelAndAnimation.func_02018fb8(5, 10, 0x40000000, 0x800, 0);
@@ -1203,11 +1203,11 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters() {
         if ((u16) frameNumber == 22 && mHasCreatedEmitters == 0) {
             mHasCreatedEmitters = 1;
             if (mUnk_2bd != 0) {
-                func_02022134(20, mUnk_5c);
-                func_02022134(21, mUnk_5c);
+                CreateSecondEmitterAt(20, mUnk_5c);
+                CreateSecondEmitterAt(21, mUnk_5c);
             } else {
-                func_02022134(22, mUnk_5c);
-                func_02022134(23, mUnk_5c);
+                CreateSecondEmitterAt(22, mUnk_5c);
+                CreateSecondEmitterAt(23, mUnk_5c);
             }
         } else if (mDamageableKind != 1 && (u16) frameNumber == 31) {
             mDamageableKind = 1;
@@ -1292,7 +1292,7 @@ BOOL BossPackun::AdvanceDamageableWithEmitter() {
         if (isEmitting != 0) {
             UnkStruct_02039208 emitterPos(mBoundsAnchorPos);
             emitterPos.y = emitterPos.y - 0x8000;
-            mEmitterHandle = func_02022824(mEmitterHandle, 0x18, emitterPos, 0, 0, 0, 0);
+            mEmitterHandle = KeepOrCreateSecondEmitterEntry(mEmitterHandle, 0x18, emitterPos, 0, 0, 0, 0);
             StartSoundIdUnlessRunning(0xbf, &mUnk_5c);
         }
     }
@@ -1393,7 +1393,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     mUnk_cc.y = 0x4800;
                     mUnk_bc = -0x200;
                     mStep = 2;
-                    func_02022134(0x11, mUnk_5c);
+                    CreateSecondEmitterAt(0x11, mUnk_5c);
                 }
                 break;
             case 2: {
@@ -1414,7 +1414,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     }
                 }
                 if (isLanded) {
-                    func_02022134(0x11, mUnk_5c);
+                    CreateSecondEmitterAt(0x11, mUnk_5c);
                     if (mUnk_2bd == 0) {
                         mUnk_cc.x = 0x1800;
                     } else {
@@ -1444,7 +1444,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     }
                 }
                 if (isLandedAgain) {
-                    func_02022134(0x11, mUnk_5c);
+                    CreateSecondEmitterAt(0x11, mUnk_5c);
                     if (mHasPlayerContact != 0 || mCounter == 0) {
                         mStep = 4;
                         mDamageableKind = 0;
@@ -1563,7 +1563,7 @@ BOOL BossPackun::AdvanceFallThenSlam() {
                 AdvancePositionByAngle();
                 if (mUnk_cc.y < 0 && mUnk_5c.y <= mHomePos.y) {
                     mUnk_5c.y = mHomePos.y;
-                    func_02022134(0x11, mUnk_5c);
+                    CreateSecondEmitterAt(0x11, mUnk_5c);
                     SetCurrentFunc(func_ov015_021345c0_inline(), 0);
                 }
                 break;
@@ -1579,11 +1579,11 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown() {
         data_ov000_020ca898 |= 0x10;
         StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
-        func_02022134(0x19, mUnk_5c);
-        func_02022134(0x1a, mUnk_5c);
-        func_02022134(0x1b, mUnk_5c);
-        func_02022134(0x1c, mUnk_5c);
-        func_02022134(0x1d, mUnk_5c);
+        CreateSecondEmitterAt(0x19, mUnk_5c);
+        CreateSecondEmitterAt(0x1a, mUnk_5c);
+        CreateSecondEmitterAt(0x1b, mUnk_5c);
+        CreateSecondEmitterAt(0x1c, mUnk_5c);
+        CreateSecondEmitterAt(0x1d, mUnk_5c);
         mIsDefeated = 1;
         mDefeatFrames = 0;
         mCurrentFuncStep++;
@@ -1715,12 +1715,12 @@ BOOL BossPackun::AdvanceDefeatFog() {
                         w.x = w.x + 0x10000;
                     }
                     func_ov000_020a0b64(0x5d, 0, &w, 0, 0, 0);
-                    func_02022134(0, w);
-                    func_02022134(1, w);
-                    func_02022134(2, w);
-                    func_02022134(3, w);
-                    func_02022134(4, w);
-                    func_02022134(5, w);
+                    CreateSecondEmitterAt(0, w);
+                    CreateSecondEmitterAt(1, w);
+                    CreateSecondEmitterAt(2, w);
+                    CreateSecondEmitterAt(3, w);
+                    CreateSecondEmitterAt(4, w);
+                    CreateSecondEmitterAt(5, w);
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
@@ -1737,8 +1737,10 @@ BOOL BossPackun::AdvanceDefeatFog() {
             if (mFirstDefeatEmitterHandle == 0) {
                 StartSoundId(0x1b3, &mUnk_5c);
             }
-            mFirstDefeatEmitterHandle = func_02022824(mFirstDefeatEmitterHandle, 6, w, 0, 0, 0, func_02021cfc());
-            mSecondDefeatEmitterHandle = func_02022824(mSecondDefeatEmitterHandle, 7, w, 0, 0, 0, func_02021cfc());
+            mFirstDefeatEmitterHandle =
+                KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterHandle, 6, w, 0, 0, 0, GetEmitterKeeper());
+            mSecondDefeatEmitterHandle =
+                KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterHandle, 7, w, 0, 0, 0, GetEmitterKeeper());
         }
     }
     return 1;

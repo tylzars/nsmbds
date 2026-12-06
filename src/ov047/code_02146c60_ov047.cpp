@@ -217,7 +217,7 @@ void Dossy::func_ov047_0214793c() {
 }
 
 void Dossy::func_ov047_021478a0() {
-    if (func_02043674(&mUnk_9c.mUnk_06, data_ov047_02148260[mUnk_2bd], 8, 0x100, 0x10) != 0) {
+    if (ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_06, data_ov047_02148260[mUnk_2bd], 8, 0x100, 0x10) != 0) {
         return;
     }
     s32 i;

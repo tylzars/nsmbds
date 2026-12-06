@@ -1062,7 +1062,7 @@ void KoopaNew::func_ov013_021378a4(UnkStruct_021284e8 *slotObject) {
 
 void KoopaNew::SetupDefeat() {
     if (mKind == 2) {
-        if (func_0204d66c(113, 0) != 0) {
+        if (FindNextObjectOfKind(113, 0) != 0) {
             return;
         }
     }
@@ -1483,7 +1483,7 @@ BOOL KoopaNew::func_ov013_02136690() {
                 mUnk_cc.y = 0;
                 mUnk_cc.z = 0;
                 if (mIsImpactDone == 0) {
-                    func_02022134(15, mUnk_5c);
+                    CreateSecondEmitterAt(15, mUnk_5c);
                     func_0202000c(1);
                     StartShakeAndSoundId(0, 216);
                     mIsImpactDone = 1;
@@ -1565,7 +1565,7 @@ BOOL KoopaNew::func_ov013_021363f4() {
                 func_ov013_0213694c();
                 data_ov000_020cac80 = 1;
                 mIsEdgeZoomRequested = 1;
-                ((UnkStruct_02148b1c *) func_0204d66c(0x74, 0))->mUnk_acd = 1;
+                ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, 0))->mUnk_acd = 1;
             }
             if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
                 StartMoveToEdge();
@@ -1622,8 +1622,10 @@ BOOL KoopaNew::AdvanceBarrage() {
             emitterAngles[0] = emitterDir.x;
             emitterAngles[1] = emitterDir.y;
             emitterAngles[2] = emitterDir.z;
-            mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, 0x15, mHeadPos, emitterAngles, 0, 0, 0);
-            mSecondEmitterHandle = func_02022824(mSecondEmitterHandle, 0x16, mHeadPos, emitterAngles, 0, 0, 0);
+            mFirstEmitterHandle =
+                KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0x15, mHeadPos, emitterAngles, 0, 0, 0);
+            mSecondEmitterHandle =
+                KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 0x16, mHeadPos, emitterAngles, 0, 0, 0);
         }
         if (framePos >= endFramePos && framePos <= 0x52000) {
             if (mBarrageIndex == 0) {
@@ -2387,8 +2389,10 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
     } else if (funcStep == 1) {
         UnkStruct_02039208 startPos;
         func_ov013_02134054_inline(&startPos, mUnk_5c.x, mUnk_5c.y + 0x18000, mUnk_5c.z);
-        mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, 0, startPos, 0, 0, 0, (s32 *) func_02021cfc());
-        mSecondEmitterHandle = func_02022824(mSecondEmitterHandle, 1, startPos, 0, 0, 0, (s32 *) func_02021cfc());
+        mFirstEmitterHandle =
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, startPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mSecondEmitterHandle =
+            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, startPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
         if (mTimer != 0) {
             mTimer--;
         }
@@ -2404,8 +2408,10 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
         AdvanceVisualsAfterMove();
         UnkStruct_02039208 updatePos;
         func_ov013_02134054_inline(&updatePos, mUnk_5c.x, mUnk_5c.y + 0x18000, mUnk_5c.z);
-        mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, 0, updatePos, 0, 0, 0, (s32 *) func_02021cfc());
-        mSecondEmitterHandle = func_02022824(mSecondEmitterHandle, 1, updatePos, 0, 0, 0, (s32 *) func_02021cfc());
+        mFirstEmitterHandle =
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, updatePos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mSecondEmitterHandle =
+            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, updatePos, 0, 0, 0, (s32 *) GetEmitterKeeper());
         UnkStruct_02039208 firstPositions[1];
         UnkStruct_02039208 secondPositions[7];
         GetEmitterParticlePositions(firstPositions, mFirstEmitterHandle, 1);
@@ -2901,8 +2907,8 @@ void KoopaNew::StartEmittersAtSlotHeight() {
     emitterPos.x = mUnk_5c.x;
     emitterPos.y = data_ov000_020cae0c[gCurrentSlot];
     emitterPos.z = 0x200000;
-    func_02022134(16, emitterPos);
-    func_02022134(17, emitterPos);
+    CreateSecondEmitterAt(16, emitterPos);
+    CreateSecondEmitterAt(17, emitterPos);
 }
 
 void KoopaNew::UpdateEmittersAtSlotHeight() {
@@ -2910,14 +2916,14 @@ void KoopaNew::UpdateEmittersAtSlotHeight() {
     emitterPos.x = mUnk_5c.x;
     emitterPos.y = data_ov000_020cae0c[gCurrentSlot];
     emitterPos.z = 0x200000;
-    mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, 12, emitterPos, 0, 0, 0, 0);
-    mSecondEmitterHandle = func_02022824(mSecondEmitterHandle, 13, emitterPos, 0, 0, 0, 0);
+    mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 12, emitterPos, 0, 0, 0, 0);
+    mSecondEmitterHandle = KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 13, emitterPos, 0, 0, 0, 0);
 }
 
 void KoopaNew::StartFiveParticlesAt(UnkStruct_02039208 *pos) {
     const u32 *particleIds = gKindParticleIds[mKind];
     for (s32 i = 0; i < 5; i++, particleIds++) {
-        func_02022134(*particleIds, *pos);
+        CreateSecondEmitterAt(*particleIds, *pos);
     }
 }
 
@@ -2926,14 +2932,14 @@ void KoopaNew::AdvanceMoveEventsWithShake() {
     if (mEventFlags & 2) {
         func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x, mFirstParticlePos.y - 0x8000,
                                    mFirstParticlePos.z + 0xa000);
-        func_02022134(gEventParticleIdsByKind[mKind], mFirstParticlePos);
+        CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mFirstParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfd;
         return;
     } else if (mEventFlags & 4) {
         func_ov013_02132934_inline(&emitPos, mSecondParticlePos.x, mSecondParticlePos.y - 0x8000,
                                    mSecondParticlePos.z + 0xa000);
-        func_02022134(gEventParticleIdsByKind[mKind], mSecondParticlePos);
+        CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mSecondParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfb;
         return;
@@ -2983,14 +2989,14 @@ void KoopaNew::AdvanceStartEventsWithShake() {
     if (mEventFlags & 2) {
         func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
                                    mFirstParticlePos.z + 0xa000);
-        func_02022134(gEventParticleIdsByKind[mKind], mFirstParticlePos);
+        CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mFirstParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfd;
         return;
     } else if (mEventFlags & 4) {
         func_ov013_02132934_inline(&emitPos, mSecondParticlePos.x + 0x3000, mSecondParticlePos.y - 0x8000,
                                    mSecondParticlePos.z + 0xa000);
-        func_02022134(gEventParticleIdsByKind[mKind], mSecondParticlePos);
+        CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mSecondParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfb;
         return;
@@ -3010,14 +3016,14 @@ void KoopaNew::AdvanceStartEventsWithSound() {
     if (mEventFlags & 2) {
         func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
                                    mFirstParticlePos.z + 0xa000);
-        func_02022134(gEventParticleIdsByKind[mKind], mFirstParticlePos);
+        CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mFirstParticlePos);
         StartSoundId(209, &mUnk_5c);
         mEventFlags &= 0xfd;
         return;
     } else if (mEventFlags & 4) {
         func_ov013_02132934_inline(&emitPos, mSecondParticlePos.x + 0x3000, mSecondParticlePos.y - 0x8000,
                                    mSecondParticlePos.z + 0xa000);
-        func_02022134(gEventParticleIdsByKind[mKind], mSecondParticlePos);
+        CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mSecondParticlePos);
         StartSoundId(209, &mUnk_5c);
         mEventFlags &= 0xfb;
         return;
@@ -3033,38 +3039,38 @@ void KoopaNew::AdvanceStartEventsWithSound() {
 }
 
 void KoopaNew::func_ov013_0213290c() {
-    func_02022134(14, mUnk_5c);
+    CreateSecondEmitterAt(14, mUnk_5c);
     StartShakeAndSoundId(3, 215);
 }
 
 void KoopaNew::func_ov013_021328e4() {
-    func_02022134(15, mUnk_5c);
+    CreateSecondEmitterAt(15, mUnk_5c);
     StartShakeAndSoundId(0, 217);
 }
 
 void KoopaNew::func_ov013_021328bc() {
-    func_02022134(34, mUnk_5c);
+    CreateSecondEmitterAt(34, mUnk_5c);
     StartShakeAndSoundId(3, 215);
 }
 
 void KoopaNew::StartHeadParticles() {
     switch (mParticleKind) {
         case 0:
-            func_02022134(gHeadParticleIdsByKind[mKind].mUnk_00, mHeadPos);
-            func_02022134(gHeadParticleIdsByKind[mKind].mUnk_04, mHeadPos);
+            CreateSecondEmitterAt(gHeadParticleIdsByKind[mKind].mUnk_00, mHeadPos);
+            CreateSecondEmitterAt(gHeadParticleIdsByKind[mKind].mUnk_04, mHeadPos);
             break;
         case 1:
         case 2:
-            func_02022134(19, mHeadPos);
-            func_02022134(20, mHeadPos);
+            CreateSecondEmitterAt(19, mHeadPos);
+            CreateSecondEmitterAt(20, mHeadPos);
             break;
     }
 }
 
 void KoopaNew::StartThreeParticlesAt(UnkStruct_02039208 *pos) {
-    func_02022134(gTripleParticleFirstIdByKind[mKind], *pos);
-    func_02022134(gTripleParticleSecondIdByKind[mKind], *pos);
-    func_02022134(gTripleParticleThirdIdByKind[mKind], *pos);
+    CreateSecondEmitterAt(gTripleParticleFirstIdByKind[mKind], *pos);
+    CreateSecondEmitterAt(gTripleParticleSecondIdByKind[mKind], *pos);
+    CreateSecondEmitterAt(gTripleParticleThirdIdByKind[mKind], *pos);
 }
 
 BOOL KoopaNew::AdvanceDefeatSecondKind() {
@@ -3153,7 +3159,8 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
         emitterPos.x = mUnk_5c.x;
         emitterPos.y = -0x90000 - data_ov000_020cad94[gCurrentSlot];
         emitterPos.z = 0x200000;
-        mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, 2, emitterPos, 0, 0, 0, (s32 *) func_02021cfc());
+        mFirstEmitterHandle =
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 2, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
         UnkStruct_02039208 piecePositions[7];
         GetEmitterParticlePositions(piecePositions, mFirstEmitterHandle, 7);
         mPieces[0].AdvanceAtPos(&piecePositions[0]);
@@ -3201,7 +3208,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind() {
         mEndProgress = 1;
         mCurrentFuncStep = 1;
     } else if (funcStep == -1) {
-        if (func_0204d66c(113, 0) == 0) {
+        if (FindNextObjectOfKind(113, 0) == 0) {
             RequestEndAndAdjustEntry(1);
         }
     } else if (funcStep == 1) {
@@ -3246,11 +3253,11 @@ BOOL KoopaNew::AdvanceDefeatThirdKind() {
             emitterPos.x = data_ov000_020cae1c[gCurrentSlot] + 0x80000;
             emitterPos.y = -0x1a0000;
             emitterPos.z = 0x101000;
-            func_02022134(7, emitterPos);
-            func_02022134(8, emitterPos);
-            func_02022134(9, emitterPos);
-            func_02022134(10, emitterPos);
-            func_02022134(11, emitterPos);
+            CreateSecondEmitterAt(7, emitterPos);
+            CreateSecondEmitterAt(8, emitterPos);
+            CreateSecondEmitterAt(9, emitterPos);
+            CreateSecondEmitterAt(10, emitterPos);
+            CreateSecondEmitterAt(11, emitterPos);
             mEndProgress = 2;
             mTimer = 60;
             mCurrentFuncStep = 3;

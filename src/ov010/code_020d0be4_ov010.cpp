@@ -1285,7 +1285,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2aec() {
         mUnk_cc.y = 0x2000;
         mUnk_5be = 0;
     } else if (mUnk_5be == 0) {
-        Unk020d0be4A *parent = (Unk020d0be4A *) func_0204d66c(0x86, 0);
+        Unk020d0be4A *parent = (Unk020d0be4A *) FindNextObjectOfKind(0x86, 0);
         if (parent != 0) {
             mParent = parent;
             mUnk_5be = 1;
@@ -1402,7 +1402,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d25b8() {
         mUnk_5be = 0;
         mUnk_5c9 = 0;
     } else if (mUnk_5be == 0) {
-        Unk020d0be4A *parent = (Unk020d0be4A *) func_0204d66c(0x86, 0);
+        Unk020d0be4A *parent = (Unk020d0be4A *) FindNextObjectOfKind(0x86, 0);
         if (parent != 0) {
             mParent = parent;
             mUnk_5be = 1;
@@ -1466,7 +1466,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2314() {
         mUnk_cc.y = 0x5000;
         mUnk_5be = 0;
     } else if (mUnk_5be == 0) {
-        Unk020d0be4A *parent = (Unk020d0be4A *) func_0204d66c(0x86, 0);
+        Unk020d0be4A *parent = (Unk020d0be4A *) FindNextObjectOfKind(0x86, 0);
         if (parent != 0) {
             mParent = parent;
             mUnk_5be = 1;

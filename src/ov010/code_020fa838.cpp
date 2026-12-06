@@ -389,7 +389,8 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
                     if (frameCount == 0) {
                         frameCount = 1;
                     }
-                    func_020437f4(&zoom, (clampedDistance - 0x80000) / 256 + 0x1000, 0x800, 0x1000, 0x100);
+                    ApproachTargetValueByFraction(&zoom, (clampedDistance - 0x80000) / 256 + 0x1000, 0x800, 0x1000,
+                                                  0x100);
                     StartZoomChange(zoom, frameCount, i, 1);
                 }
             }

@@ -148,11 +148,11 @@ void UnkStruct_020a0edc::ProcessDrawResult(s32 a) {
 
 s32 func_ov000_020a0bf8(void *a, s32 b) {
     s32 n = 0;
-    UnkStruct_0201325c *p = func_0204d66c(b, 0);
+    UnkStruct_0201325c *p = FindNextObjectOfKind(b, 0);
 
     while (p != 0) {
         n++;
-        p = func_0204d66c(b, p);
+        p = FindNextObjectOfKind(b, p);
     }
     return n;
 }
@@ -166,7 +166,7 @@ void func_ov000_020a0bb8(UnkStruct_02039208 *a, UnkStruct_020391f8 *b, s32 *c, s
 
 UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f) {
     func_ov000_020a0bb8(c, d, e, f);
-    return func_02013188(a, func_0204d66c(data_0203bd34, 0), b, 2);
+    return func_02013188(a, FindNextObjectOfKind(data_0203bd34, 0), b, 2);
 }
 
 void UnkStruct_020a0edc::func_ov000_020a0b5c(s32 a) {
@@ -316,9 +316,9 @@ void UnkStruct_020a0edc::func_ov000_020a07dc(s32 a) {
 }
 
 void UnkStruct_020a0edc::func_ov000_020a0774() {
-    func_020437f4(&mUnk_fc.x, 0, 0x200, 0x4000, 0x100);
-    func_020437f4(&mUnk_fc.y, 0, 0x200, 0x4000, 0x100);
-    func_020437f4(&mUnk_fc.z, 0, 0x200, 0x4000, 0x100);
+    ApproachTargetValueByFraction(&mUnk_fc.x, 0, 0x200, 0x4000, 0x100);
+    ApproachTargetValueByFraction(&mUnk_fc.y, 0, 0x200, 0x4000, 0x100);
+    ApproachTargetValueByFraction(&mUnk_fc.z, 0, 0x200, 0x4000, 0x100);
 }
 
 UnkStruct_02039208 UnkStruct_020a0edc::func_ov000_020a0728() {

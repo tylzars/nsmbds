@@ -3020,7 +3020,7 @@ BOOL UnkStruct_021284e8::AdvanceDefaultAction() {
             mUnk_780 &= ~0x100000;
             break;
         default:
-            func_020433c8(&mUnk_bc7);
+            DecrementByteUnlessZero(&mUnk_bc7);
             if ((mUnk_788 & 1) != 0) {
                 if (((UnkStruct_020986e0 *) this)->func_ov011_0212c5a4() != 0) {
                     mUnk_bc6++;
@@ -4643,8 +4643,8 @@ BOOL UnkStruct_021284e8::func_ov010_0211b5c8() {
                     break;
                 case 15:
                     if (func_ov010_02117ee4() != 0) {
-                        func_020437f4(&mUnk_b0c, func_ov010_0211b5c8_inline(mPower, 0) ? 0x3000 : 0x2000, 0x100, 0x1000,
-                                      0x100);
+                        ApproachTargetValueByFraction(
+                            &mUnk_b0c, func_ov010_0211b5c8_inline(mPower, 0) ? 0x3000 : 0x2000, 0x100, 0x1000, 0x100);
                     }
                     if (func_020433b0(&mUnk_b6e) == 0) {
                         mUnk_b62 = 0;
@@ -6137,7 +6137,7 @@ void UnkStruct_021284e8::func_ov010_021182e8() {
 
 BOOL UnkStruct_021284e8::AdvanceAngleToTarget() {
     BOOL isArrived = 0;
-    if (func_02043674(&mUnk_9c.mUnk_06, mUnk_b60, 0x100, 0x1000, 0x800) == 0) {
+    if (ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_06, mUnk_b60, 0x100, 0x1000, 0x800) == 0) {
         isArrived = 1;
     }
     return isArrived;
@@ -13512,10 +13512,10 @@ void UnkStruct_021284e8::RefreshCollidersByAnm(s32 approachKind) {
         mUnk_7f4 |= 0x800;
     }
     if (func_ov010_02107e44_inline1(mPower, 3) && mPrevPower != 3) {
-        func_020437f4(&mUnk_95c.mUnk_04, c, 0x100, 0x4000, 0x100);
-        func_020437f4(&mUnk_95c.mUnk_08, d, 0x100, 0x4000, 0x100);
-        func_020437f4(&mUnk_120.mUnk_14.mUnk_08, e, 0x100, 0x4000, 0x100);
-        func_020437f4(&mUnk_120.mUnk_14.mUnk_0c, f, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mUnk_95c.mUnk_04, c, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mUnk_95c.mUnk_08, d, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mUnk_120.mUnk_14.mUnk_08, e, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mUnk_120.mUnk_14.mUnk_0c, f, 0x100, 0x4000, 0x100);
     } else {
         mUnk_95c.mUnk_04 = c;
         mUnk_95c.mUnk_08 = d;
@@ -13552,18 +13552,18 @@ void UnkStruct_021284e8::RefreshCollidersByAnm(s32 approachKind) {
             break;
     }
     if (approachKind != 2 && (func_ov010_02107e44_inline1(mPower, 3) || (u8) (s8) (mPrevPower - 3) <= 1)) {
-        func_020437f4(&mUnk_7e8, g1, h, i, j);
-        func_020437f4(&mUnk_7ec, g2, h, i, j);
-        func_020437f4(&mUnk_7f0, g3, h, i, j);
-        func_020437f4(&mUnk_7d8, g4, h, i, j);
-        func_020437f4(&mUnk_7dc, g5, h, i, j);
-        func_020437f4(&mUnk_7e0, g6, h, i, j);
-        func_020437f4(&mUnk_7f8, g7, h, i, j);
-        func_020437f4(&mUnk_7fc, g8, h, i, j);
-        func_020437f4(&mUnk_800, g9, h, i, j);
-        func_020437f4(&mUnk_808, g10, h, i, j);
-        func_020437f4(&mUnk_80c, g11, h, i, j);
-        func_020437f4(&mUnk_810, g12, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7e8, g1, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7ec, g2, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7f0, g3, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7d8, g4, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7dc, g5, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7e0, g6, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7f8, g7, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_7fc, g8, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_800, g9, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_808, g10, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_80c, g11, h, i, j);
+        ApproachTargetValueByFraction(&mUnk_810, g12, h, i, j);
     } else {
         mUnk_7e8 = g1;
         mUnk_7ec = g2;
@@ -13580,8 +13580,8 @@ void UnkStruct_021284e8::RefreshCollidersByAnm(s32 approachKind) {
     }
     mUnk_1d0.func_ov000_020ab010((UnkStruct_020986e0 *) this, (Unk0216c014 *) &mUnk_7e4, (Unk0216c014 *) &mUnk_7d4,
                                  (Unk0216c014 *) &mUnk_7f4, (Unk0216c014 *) &mUnk_804);
-    func_020437f4(&mUnk_af8, mUnk_6bc->mUnk_38, 0x100, 0x1000, 0x10);
-    func_020437f4(&mUnk_afc, mUnk_6bc->mUnk_3c, 0x100, 0x1000, 0x10);
+    ApproachTargetValueByFraction(&mUnk_af8, mUnk_6bc->mUnk_38, 0x100, 0x1000, 0x10);
+    ApproachTargetValueByFraction(&mUnk_afc, mUnk_6bc->mUnk_3c, 0x100, 0x1000, 0x10);
     if (func_ov010_02107e44_inline1(mAnmIndex, 0x11)) {
         v2.x = 0;
         v2.y = 0;
@@ -13591,9 +13591,9 @@ void UnkStruct_021284e8::RefreshCollidersByAnm(s32 approachKind) {
         v2.y = 0x6000;
         v2.z = 0x5000;
     }
-    func_020437f4(&mUnk_744.x, v2.x, 0x100, 0x4000, 0x1000);
-    func_020437f4(&mUnk_744.y, v2.y, 0x100, 0x4000, 0x1000);
-    func_020437f4(&mUnk_744.z, v2.z, 0x100, 0x4000, 0x1000);
+    ApproachTargetValueByFraction(&mUnk_744.x, v2.x, 0x100, 0x4000, 0x1000);
+    ApproachTargetValueByFraction(&mUnk_744.y, v2.y, 0x100, 0x4000, 0x1000);
+    ApproachTargetValueByFraction(&mUnk_744.z, v2.z, 0x100, 0x4000, 0x1000);
     if (mUnk_bc2 == 0) {
         mUnk_120.mUnk_14.mUnk_14 |= 2;
     }
@@ -14692,7 +14692,7 @@ void UnkStruct_021284e8::UpdateGravity() {
 }
 
 s32 UnkStruct_021284e8::AdvanceFacingAngleToward(s32 targetAngle, s32 rate) {
-    return func_02043674(&mUnk_9c.mUnk_06, targetAngle, rate, 0x2000, 0x400);
+    return ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_06, targetAngle, rate, 0x2000, 0x400);
 }
 
 BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_020986e0 *b) {
@@ -15240,8 +15240,8 @@ void UnkStruct_021284e8::func_ov010_021042fc() {
     if (mUnk_1d0.mUnk_af != 0) {
         inputAngle = mUnk_1d0.mUnk_8c;
     }
-    func_02043674(&mUnk_9c.mUnk_08, 0, 10, 0x2000, 0x400);
-    func_02043674(&mUnk_b7a, inputAngle, 100, 0x2000, 0x800);
+    ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_08, 0, 10, 0x2000, 0x400);
+    ApproachTargetAngleByDivisor(&mUnk_b7a, inputAngle, 100, 0x2000, 0x800);
 }
 
 void UnkStruct_021284e8::func_ov010_02104284() {
@@ -15858,8 +15858,8 @@ void UnkStruct_021284e8::EaseTowardPointAndFace(UnkStruct_02039208 *b, s16 c, u8
     s32 v3 = mUnk_5c.y - mUnk_2c4.mUnk_1cc[0].mRows[3].y;
     v1 = b->x - mUnk_5c.x;
     v2 = b->y + v3 - mUnk_5c.y;
-    func_020437f4(&v1, 0, 0x800, 0x8000, 0x8000);
-    func_020437f4(&v2, 0, 0x800, 0x8000, 0x8000);
+    ApproachTargetValueByFraction(&v1, 0, 0x800, 0x8000, 0x8000);
+    ApproachTargetValueByFraction(&v2, 0, 0x800, 0x8000, 0x8000);
     mUnk_5c.x = b->x + v1;
     mUnk_5c.y = v2 + (b->y + v3);
     mUnk_5c.z = b->z;
@@ -17586,10 +17586,10 @@ void UnkStruct_021284e8::func_ov010_020fe908() {
 void UnkStruct_021284e8::func_ov010_020fe790() {
     UnkStruct_02039208 emitterPos = func_ov000_020a0728();
     if (mPower == 0 || mPower == 4) {
-        mUnk_9e0[0] = func_02022890(mUnk_9e0[0], 0x62, emitterPos, 0, 0, 0, (s32 *) func_02021cfc());
-        mUnk_9e0[1] = func_02022890(mUnk_9e0[1], 0x63, emitterPos, 0, 0, 0, (s32 *) func_02021cfc());
-        mUnk_9e0[2] = func_02022890(mUnk_9e0[2], 0x64, emitterPos, 0, 0, 0, (s32 *) func_02021cfc());
-        mUnk_9e0[3] = func_02022890(mUnk_9e0[3], 0x65, emitterPos, 0, 0, 0, (s32 *) func_02021cfc());
+        mUnk_9e0[0] = func_02022890(mUnk_9e0[0], 0x62, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mUnk_9e0[1] = func_02022890(mUnk_9e0[1], 0x63, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mUnk_9e0[2] = func_02022890(mUnk_9e0[2], 0x64, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mUnk_9e0[3] = func_02022890(mUnk_9e0[3], 0x65, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
     } else {
         mUnk_9e0[4] = func_02022890(mUnk_9e0[4], 0x66, emitterPos, 0, 0, 0, 0);
         mUnk_9e0[5] = func_02022890(mUnk_9e0[5], 0x67, emitterPos, 0, 0, 0, 0);
@@ -17893,14 +17893,14 @@ void UnkStruct_021284e8::AdvanceScaleYState() {
     func_020433b0(&mScaleYTimer);
     switch (mScaleYState) {
         case 0:
-            if (func_020437f4(&mScaleYFactor, 0x1000, 0x800, 0x1000, 0x100) == 0) {
+            if (ApproachTargetValueByFraction(&mScaleYFactor, 0x1000, 0x800, 0x1000, 0x100) == 0) {
                 mScaleYState = mScaleYState + 1;
             }
             break;
         case 1:
             break;
         case 2:
-            if (func_020437f4(&mScaleYFactor, 0x400, 0x800, 0x1000, 0x100) == 0) {
+            if (ApproachTargetValueByFraction(&mScaleYFactor, 0x400, 0x800, 0x1000, 0x100) == 0) {
                 mScaleYState = mScaleYState + 1;
                 mScaleYTimer = 0xb4;
             }
@@ -17919,7 +17919,7 @@ void UnkStruct_021284e8::func_ov010_020fd8b0() {
     } else if (mUnk_bb7 != 0) {
         mUnk_bb7 = mUnk_bb7 - 1;
     }
-    func_020433c8(&mUnk_bba);
+    DecrementByteUnlessZero(&mUnk_bba);
     if (func_ov011_0212c6e4() != 0) {
         mUnk_bba = 8;
     }
@@ -17976,7 +17976,7 @@ void UnkStruct_021284e8::func_ov010_020fd6b8() {
                 break;
         }
         if ((mUnk_784 & 8) == 0 || aimAngle != 0) {
-            if (func_02043674(&mUnk_b98, aimAngle, 4, 0x2000, 0x800) == 0) {
+            if (ApproachTargetAngleByDivisor(&mUnk_b98, aimAngle, 4, 0x2000, 0x800) == 0) {
                 if (mUnk_b98 == 0) {
                     mUnk_bcb = 0;
                 }
@@ -17991,7 +17991,7 @@ void UnkStruct_021284e8::func_ov010_020fd6b8() {
     if ((mUnk_784 & 8) != 0) {
         return;
     }
-    if (func_02043674(&mUnk_b98, 0, 4, 0x2000, 0x800) != 0) {
+    if (ApproachTargetAngleByDivisor(&mUnk_b98, 0, 4, 0x2000, 0x800) != 0) {
         return;
     }
     if (mUnk_b98 == 0) {
@@ -18068,27 +18068,27 @@ BOOL UnkStruct_021284e8::AdvanceOnExecute() {
             if (!func_ov010_020fd1d4_inline1(this)) {
                 data_0208b344[mUnk_11e] = 0;
                 func_020433b0(&mUnk_b78);
-                func_020433c8(&mUnk_7c1);
+                DecrementByteUnlessZero(&mUnk_7c1);
                 if (func_020433b0(&mUnk_79c) == 0) {
                     mUnk_784 &= ~2;
                 }
-                func_020433c8(&mUnk_7c2);
-                func_020433c8(&mUnk_ba3);
-                func_020433c8(&mUnk_bab);
+                DecrementByteUnlessZero(&mUnk_7c2);
+                DecrementByteUnlessZero(&mUnk_ba3);
+                DecrementByteUnlessZero(&mUnk_bab);
                 func_020433b0(&mUnk_b80);
-                func_020433c8(&mUnk_bb9);
+                DecrementByteUnlessZero(&mUnk_bb9);
                 func_020433b0(&mUnk_b82);
-                func_020433c8(&mUnk_bbb);
-                func_020433c8(&mUnk_bbc);
-                func_020433c8(&mUnk_bbd);
-                func_020433c8(&mUnk_bbe);
-                func_020433c8(&mUnk_bbf);
-                func_020433c8(&mUnk_bc0);
+                DecrementByteUnlessZero(&mUnk_bbb);
+                DecrementByteUnlessZero(&mUnk_bbc);
+                DecrementByteUnlessZero(&mUnk_bbd);
+                DecrementByteUnlessZero(&mUnk_bbe);
+                DecrementByteUnlessZero(&mUnk_bbf);
+                DecrementByteUnlessZero(&mUnk_bc0);
                 func_020433b0(&mUnk_b88);
-                func_020433c8(&mUnk_bc2);
+                DecrementByteUnlessZero(&mUnk_bc2);
                 func_020433e0(&mUnk_bc4);
                 func_020433b0(&mUnk_b8c);
-                func_020433c8(&mUnk_bca);
+                DecrementByteUnlessZero(&mUnk_bca);
             }
             AdvanceSlotTimersAndBlink();
             AdvanceEmitterTimers();

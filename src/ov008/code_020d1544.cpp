@@ -294,7 +294,7 @@ void UnkStruct_020e8c44::func_ov008_020d16cc() {
     v1.z = func_ov008_020ce1ec(a, mUnk_148);
     v1.x = func_ov008_020ce1d8(a, mUnk_148);
     s32 b = mUnk_118.ApproachTarget(&v1, 0x200, 0x100000, 0x200);
-    s32 c = func_020437f4(&mUnk_14c, func_ov008_020ce1c4(a, mUnk_148), 0x200, 0x1000, 0x1000);
+    s32 c = ApproachTargetValueByFraction(&mUnk_14c, func_ov008_020ce1c4(a, mUnk_148), 0x200, 0x1000, 0x1000);
     if (mUnk_148 != 0) {
         v1.x = 0;
         v1.y = 0;

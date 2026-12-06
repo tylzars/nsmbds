@@ -215,7 +215,7 @@ void UnkStruct_020bbea0::StartFromFields(UnkStruct_020391e8 *startPos, s16 playe
         toTarget = amountToTarget;
     }
     {
-        UnkStruct_020391e8 direction = toTarget.func_02045e88(0x20000);
+        UnkStruct_020391e8 direction = toTarget.ComputeDivided(0x20000);
         mUnk_2c = direction;
     }
     mSpeedPerCall = FX_Div(toTarget.ComputeLength(), 0x20000);

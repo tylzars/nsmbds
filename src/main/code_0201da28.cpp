@@ -150,7 +150,7 @@ s32 UnkStruct_0201da28::func_0201da28(s32 a, s32 b, s32 c, s32 d) {
         mUnk_04 = a;
         mUnk_1f = 0;
     }
-    if (func_020437f4((s32 *) this, a, b, c, d) == 0) {
+    if (ApproachTargetValueByFraction((s32 *) this, a, b, c, d) == 0) {
         mUnk_1f = 1;
     }
     return mUnk_00;

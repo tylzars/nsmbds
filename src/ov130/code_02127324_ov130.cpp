@@ -110,7 +110,7 @@ s32 UnkStruct_02138904::TryInitOnCreate() {
         s32 v2 = func_020128c4(&data_02088bdc.mUnk_248);
         s32 v3 = func_02013050(&data_02088bdc.mUnk_33c);
         if (v2 != 0 || v3 != 0) {
-            func_02023f80(0xa3, 0, 1);
+            ShowTextScreenAndRestoreLcd(0xa3, 0, 1);
         } else {
             data_ov130_0213ac64 = 1;
             if ((data_02088bdc.mUnk_248.mUnk_04 & 0x40000000) == 0) {
@@ -195,7 +195,7 @@ s32 UnkStruct_02138904::DrawObject() {
 
 s32 UnkStruct_02138904::Release() {
     func_020097ec();
-    data_0208b5e4 = 0;
+    gSceneHooks = 0;
     return 1;
 }
 

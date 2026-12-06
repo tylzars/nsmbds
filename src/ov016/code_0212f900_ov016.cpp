@@ -235,11 +235,11 @@ void UnkStruct_02133a9c::ReactToStomp() {
         StartSoundId(0x1af, &mUnk_5c);
         UnkStruct_02039208 w(mUnk_5c);
         w.func_ov010_02105640_inline(mUnk_5c.x, mUnk_5c.y + 0x4c000, mUnk_5c.z);
-        func_02022134(0x16, w);
-        func_02022134(0x17, w);
-        func_02022134(0x18, w);
-        func_02022134(0x19, w);
-        func_02022134(0x1a, w);
+        CreateSecondEmitterAt(0x16, w);
+        CreateSecondEmitterAt(0x17, w);
+        CreateSecondEmitterAt(0x18, w);
+        CreateSecondEmitterAt(0x19, w);
+        CreateSecondEmitterAt(0x1a, w);
     } else if (mUnk_977 == 2) {
         mUnk_977 = 0;
         SetCurrentFunc(&data_ov016_02133bd8);
@@ -249,9 +249,9 @@ void UnkStruct_02133a9c::ReactToStomp() {
         v.x = mUnk_8ec.x + data_ov016_02133734[i];
         v.y = e;
         v.z = 0x200000;
-        func_02022134(0xe, v);
-        func_02022134(0xf, v);
-        func_02022134(0x10, v);
+        CreateSecondEmitterAt(0xe, v);
+        CreateSecondEmitterAt(0xf, v);
+        CreateSecondEmitterAt(0x10, v);
         UnkStruct_020391e8 w;
         w.mUnk_04 = data_ov016_02133724[i];
         w.mUnk_08 = 0x2000;
@@ -328,11 +328,11 @@ void UnkStruct_02133a9c::ReactToGroundPoundDive() {
         w.x = x;
         w.y = a;
         w.z = z;
-        func_02022134(0x16, w);
-        func_02022134(0x17, w);
-        func_02022134(0x18, w);
-        func_02022134(0x19, w);
-        func_02022134(0x1a, w);
+        CreateSecondEmitterAt(0x16, w);
+        CreateSecondEmitterAt(0x17, w);
+        CreateSecondEmitterAt(0x18, w);
+        CreateSecondEmitterAt(0x19, w);
+        CreateSecondEmitterAt(0x1a, w);
         mUnk_981 = mUnk_11e;
         func_020200d4(mUnk_11e, 10);
         s32 d = mUnk_8ec.y - mUnk_5c.y;
@@ -542,8 +542,8 @@ BOOL UnkStruct_02133a9c::func_ov016_02132454() {
 void UnkStruct_02133a9c::func_ov016_021323d0() {
     UnkStruct_02039208 v(mUnk_5c);
     v.y = mUnk_88c.y - 0x8000;
-    func_02022134(0x11, v);
-    func_02022134(0x12, v);
+    CreateSecondEmitterAt(0x11, v);
+    CreateSecondEmitterAt(0x12, v);
     s32 t = mUnk_88c.y - 0x8000;
     v.y = t;
     s32 w = t;
@@ -553,8 +553,8 @@ void UnkStruct_02133a9c::func_ov016_021323d0() {
 void UnkStruct_02133a9c::func_ov016_0213233c() {
     UnkStruct_02039208 v(mUnk_5c);
     v.y = mUnk_88c.y - 0x8000;
-    mUnk_940 = func_02022824(mUnk_940, 0x20, v, 0, 0, 0, 0);
-    mUnk_944 = func_02022824(mUnk_944, 0x21, v, 0, 0, 0, 0);
+    mUnk_940 = KeepOrCreateSecondEmitterEntry(mUnk_940, 0x20, v, 0, 0, 0, 0);
+    mUnk_944 = KeepOrCreateSecondEmitterEntry(mUnk_944, 0x21, v, 0, 0, 0, 0);
 }
 
 void UnkStruct_02133a9c::func_ov016_021322a0() {
@@ -566,7 +566,7 @@ void UnkStruct_02133a9c::func_ov016_021322a0() {
     }
     UnkStruct_02039208 v(mUnk_5c);
     v.y = mUnk_88c.y - 0x8000;
-    mUnk_948 = func_02022824(mUnk_948, 0x1f, v, 0, 0, 0, 0);
+    mUnk_948 = KeepOrCreateSecondEmitterEntry(mUnk_948, 0x1f, v, 0, 0, 0, 0);
 }
 
 BOOL UnkStruct_02133a9c::func_ov016_021321b4() {
@@ -925,7 +925,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02131560() {
             }
             UnkStruct_02039208 v(mUnk_5c);
             v.y = mUnk_88c.y - 0x8000;
-            mUnk_948 = func_02022824(mUnk_948, 0x1f, v, 0, 0, 0, 0);
+            mUnk_948 = KeepOrCreateSecondEmitterEntry(mUnk_948, 0x1f, v, 0, 0, 0, 0);
             mUnk_3f4.mUnk_90.func_0201feb8();
         } else {
             func_ov016_0213233c();
@@ -1382,8 +1382,8 @@ void UnkStruct_02133a9c::func_ov016_02130510() {
     }
     if (n != 0) {
         StartSoundId(0x1b3, &v);
-        func_02022134(0xc, v);
-        func_02022134(0xd, v);
+        CreateSecondEmitterAt(0xc, v);
+        CreateSecondEmitterAt(0xd, v);
     }
     if (mUnk_958 != 0) {
         return;
@@ -1419,19 +1419,19 @@ void UnkStruct_02133a9c::func_ov016_02130510() {
             mUnk_950++;
             StartSoundId(0xc6, &v);
             if (mUnk_950 == 5) {
-                func_02022134(6, v);
-                func_02022134(7, v);
-                func_02022134(8, v);
-                func_02022134(9, v);
-                func_02022134(10, v);
-                func_02022134(11, v);
+                CreateSecondEmitterAt(6, v);
+                CreateSecondEmitterAt(7, v);
+                CreateSecondEmitterAt(8, v);
+                CreateSecondEmitterAt(9, v);
+                CreateSecondEmitterAt(10, v);
+                CreateSecondEmitterAt(11, v);
             } else {
-                func_02022134(0, v);
-                func_02022134(1, v);
-                func_02022134(2, v);
-                func_02022134(3, v);
-                func_02022134(4, v);
-                func_02022134(5, v);
+                CreateSecondEmitterAt(0, v);
+                CreateSecondEmitterAt(1, v);
+                CreateSecondEmitterAt(2, v);
+                CreateSecondEmitterAt(3, v);
+                CreateSecondEmitterAt(4, v);
+                CreateSecondEmitterAt(5, v);
             }
         }
     }

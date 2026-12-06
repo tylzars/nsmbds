@@ -9,8 +9,8 @@ extern MtxFx43 data_0208022c;
 extern "C" {}
 
 void func_020236bc(void);
-void func_020236c0(void);
-void func_020236c4(void);
-void func_02023700(void);
+void NopAfterG3xInit(void);
+void ResetG3xAndSetIdentity(void);
+void InitG3xTextureBanksAndMatrix(void);
 void InitG3xAndG3d(u32 a);
 void SetCaptureOutputEffect(u32 a);

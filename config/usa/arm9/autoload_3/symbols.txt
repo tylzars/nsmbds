@@ -370,15 +370,15 @@ data_0208b50c kind:bss addr:0x0208b50c
 data_0208b510 kind:bss addr:0x0208b510
 data_0208b514 kind:bss addr:0x0208b514
 data_0208b518 kind:bss addr:0x0208b518
-data_0208b51c kind:bss addr:0x0208b51c
-data_0208b520 kind:bss addr:0x0208b520
+gActiveEmitterManager kind:bss addr:0x0208b51c
+gEmitterManagers kind:bss addr:0x0208b520
 data_0208b524 kind:bss addr:0x0208b524
 data_0208b528 kind:bss(size=0x1) addr:0x0208b528
-data_0208b52c kind:bss(size=0x1) addr:0x0208b52c
-data_0208b530 kind:bss addr:0x0208b530
-data_0208b534 kind:bss addr:0x0208b534
-data_0208b538 kind:bss(size=0x40) addr:0x0208b538
-data_0208b578 kind:bss(size=0x1) addr:0x0208b578
+gKeyHistoryWriteIndex kind:bss(size=0x1) addr:0x0208b52c
+gLatestDownBits kind:bss addr:0x0208b530
+gMainLoopStage kind:bss addr:0x0208b534
+gKeyHistory kind:bss(size=0x40) addr:0x0208b538
+gIsSoundEngineReady kind:bss(size=0x1) addr:0x0208b578
 data_0208b57c kind:bss addr:0x0208b57c
 data_0208b580 kind:bss(size=0x2) addr:0x0208b580
 data_0208b584 kind:bss(size=0x1) addr:0x0208b584
@@ -399,20 +399,20 @@ data_0208b5bc kind:bss(size=0x2) addr:0x0208b5bc
 data_0208b5c0 kind:bss(size=0x2) addr:0x0208b5c0
 data_0208b5c4 kind:bss(size=0x2) addr:0x0208b5c4
 data_0208b5c8 kind:bss(size=0x2) addr:0x0208b5c8
-data_0208b5cc kind:bss(size=0x2) addr:0x0208b5cc
+gMainBg1ScrollX kind:bss(size=0x2) addr:0x0208b5cc
 data_0208b5d0 kind:bss(size=0x2) addr:0x0208b5d0
 data_0208b5d4 kind:bss(size=0x2) addr:0x0208b5d4
-data_0208b5d8 kind:bss addr:0x0208b5d8
+gActiveObjectFade kind:bss addr:0x0208b5d8
 data_0208b5dc kind:bss addr:0x0208b5dc
-data_0208b5e0 kind:bss addr:0x0208b5e0
-data_0208b5e4 kind:bss addr:0x0208b5e4
+gActiveEndFade kind:bss addr:0x0208b5e0
+gSceneHooks kind:bss addr:0x0208b5e4
 data_0208b5e8 kind:bss addr:0x0208b5e8
 @2664 kind:bss(size=0xc) addr:0x0208b5ec local
 data_0208b5f8 kind:bss(size=0x1) addr:0x0208b5f8
 data_0208b5fc kind:bss addr:0x0208b5fc
 data_0208b600 kind:bss addr:0x0208b600
-data_0208b604 kind:bss addr:0x0208b604
-data_0208b608 kind:bss addr:0x0208b608
+gOamBufferSecondScreen kind:bss addr:0x0208b604
+gOamBufferFirstScreen kind:bss addr:0x0208b608
 data_0208b60c kind:bss addr:0x0208b60c
 data_0208b610 kind:bss(size=0x4) addr:0x0208b610
 data_0208b614 kind:bss addr:0x0208b614
@@ -421,9 +421,9 @@ data_0208b61c kind:bss addr:0x0208b61c
 data_0208b620 kind:bss addr:0x0208b620
 @3351 kind:bss addr:0x0208b628 local
 @3352 kind:bss addr:0x0208b634 local
-data_0208b640 kind:bss addr:0x0208b640
+gEndFade kind:bss addr:0x0208b640
 @3353 kind:bss addr:0x0208b64c local
-data_0208b658 kind:bss addr:0x0208b658
+gObjectFade kind:bss addr:0x0208b658
 data_0208b668 kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c
 data_0208b670 kind:bss addr:0x0208b670
@@ -512,15 +512,15 @@ data_0208d0c0 kind:bss addr:0x0208d0c0
 data_0208d8e0 kind:bss addr:0x0208d8e0
 data_0208e7e0 kind:bss addr:0x0208e7e0
 gBackupBlockString kind:bss addr:0x0208fae0
-data_0208fae8 kind:bss(size=0x1) addr:0x0208fae8
+gCreatingObjectStep kind:bss(size=0x1) addr:0x0208fae8
 data_0208faec kind:bss(size=0x1) addr:0x0208faec
-data_0208faf0 kind:bss(size=0x2) addr:0x0208faf0
+gCreatingObjectId kind:bss(size=0x2) addr:0x0208faf0
 data_0208faf4 kind:bss(size=0x2) addr:0x0208faf4
 data_0208faf8 kind:bss addr:0x0208faf8
 data_0208fafc kind:bss addr:0x0208fafc
 data_0208fb00 kind:bss addr:0x0208fb00
 data_0208fb04 kind:bss addr:0x0208fb04
-data_0208fb08 kind:bss addr:0x0208fb08
+gCurrentObject kind:bss addr:0x0208fb08
 data_0208fb0c kind:bss addr:0x0208fb0c
 data_0208fb18 kind:bss addr:0x0208fb18
 data_0208fb28 kind:bss addr:0x0208fb28
@@ -533,13 +533,13 @@ data_0208fba0 kind:bss addr:0x0208fba0
 data_0208fba4 kind:bss addr:0x0208fba4
 data_0208fba8 kind:bss addr:0x0208fba8
 data_0208fbac kind:bss addr:0x0208fbac
-data_0208fbb0 kind:bss addr:0x0208fbb0
+gCurrentSoundArchive kind:bss addr:0x0208fbb0
 data_0208fbb4 kind:bss addr:0x0208fbb4
 data_0208fbb8 kind:bss addr:0x0208fbb8
 data_0208fbbc kind:bss addr:0x0208fbbc
 data_0208fbc0 kind:bss addr:0x0208fbc0
 data_0208fbc4 kind:bss addr:0x0208fbc4
-data_0208fbc8 kind:bss addr:0x0208fbc8
+gCaptureOutputEffect kind:bss addr:0x0208fbc8
 data_0208fbcc kind:bss addr:0x0208fbcc
 data_0208fbd0 kind:bss addr:0x0208fbd0
 data_0208fbd4 kind:bss addr:0x0208fbd4
@@ -550,7 +550,7 @@ data_0208fbe4 kind:bss addr:0x0208fbe4
 data_0208fbe8 kind:bss addr:0x0208fbe8
 data_0208fbec kind:bss addr:0x0208fbec
 data_0208fbf0 kind:bss addr:0x0208fbf0
-data_0208fbf4 kind:bss addr:0x0208fbf4
+gPlayerVolume kind:bss addr:0x0208fbf4
 data_0208fbf8 kind:bss addr:0x0208fbf8
 data_0208fbfc kind:bss addr:0x0208fbfc
 data_0208fc00 kind:bss addr:0x0208fc00

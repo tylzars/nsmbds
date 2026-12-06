@@ -28,8 +28,8 @@ u32 OS_GetProcMode(void);
 #endif
 
 void HaltWithRegisters(void);
-void func_02023c54(void);
-void func_02023c78(void);
+void UpdateSceneHooksOnVBlank(void);
+void WriteVBlankRegisters(void);
 void FillWordsFast(u32 a, void *b, u32 c);
 
 void UpdateSleep(void);

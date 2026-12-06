@@ -25,7 +25,7 @@ extern s32 data_0208ae58;
 extern u8 data_020391e8[];
 
 extern "C" {
-void func_0202337c(u32 a);
+void LoadOverlayAndSetHandlers(u32 a);
 void InitMainScreenLoadOverlaysAndFiles(void);
 }
 

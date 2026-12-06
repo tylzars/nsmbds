@@ -95,9 +95,9 @@ BOOL ModelProjectile::AdvanceFourthKind() {
         emitterPos.func_ov010_02105640_inline(mPos.x, mPos.y, 0x101000);
         if (ClassifyContact() != 0) {
             mUnk_7c = 0;
-            func_02022134(0x1b, emitterPos);
-            func_02022134(0x1c, emitterPos);
-            func_02022134(0x1d, emitterPos);
+            CreateSecondEmitterAt(0x1b, emitterPos);
+            CreateSecondEmitterAt(0x1c, emitterPos);
+            CreateSecondEmitterAt(0x1d, emitterPos);
             s32 emitterArgument = -0xa0000 - data_ov000_020cad94[gCurrentSlot];
             func_020220d8(0x1e, emitterPos, &emitterArgument);
             StartSoundId(0x177, &mPos);
@@ -124,9 +124,10 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             reverseDirection[1] = -unitVelocity.y;
             reverseDirection[2] = -unitVelocity.z;
             emitterPos.func_ov010_02105640_inline(mPos.x, mPos.y, mPos.z);
-            mUnk_8c = func_02022824(mUnk_8c, 0x14, emitterPos, reverseDirection, 0, 0, (s32 *) func_02021cfc());
+            mUnk_8c = KeepOrCreateSecondEmitterEntry(mUnk_8c, 0x14, emitterPos, reverseDirection, 0, 0,
+                                                     (s32 *) GetEmitterKeeper());
             emitterPos.func_ov010_02105640_inline(mPos.x, mPos.y, mPos.z);
-            mUnk_90 = func_02022824(mUnk_90, 0x15, emitterPos, reverseDirection, 0, 0, 0);
+            mUnk_90 = KeepOrCreateSecondEmitterEntry(mUnk_90, 0x15, emitterPos, reverseDirection, 0, 0, 0);
         }
     }
     return 1;
@@ -162,9 +163,9 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                     return 1;
                 }
                 s32 emitterArgument = -0xa0000 - data_ov000_020cad94[gCurrentSlot];
-                func_02022134(0x1b, emitterPos);
-                func_02022134(0x1c, emitterPos);
-                func_02022134(0x1d, emitterPos);
+                CreateSecondEmitterAt(0x1b, emitterPos);
+                CreateSecondEmitterAt(0x1c, emitterPos);
+                CreateSecondEmitterAt(0x1d, emitterPos);
                 func_020220d8(0x1e, emitterPos, &emitterArgument);
                 object->TryTakeDamage(0, 0, 0x4000, 0);
             }

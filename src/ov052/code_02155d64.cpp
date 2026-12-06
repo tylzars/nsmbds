@@ -298,7 +298,7 @@ void UnkStruct_02155d64::func_ov052_02156768() {
 
 void UnkStruct_02155d64::func_ov052_021566ec() {
     if (mUnk_98 == 0 && mUnk_6c != 0) {
-        BOOL a = func_020437f4(&mUnk_80[0].mUnk_04, 0, 0x400, 0x30000, 0x800) == 0;
+        BOOL a = ApproachTargetValueByFraction(&mUnk_80[0].mUnk_04, 0, 0x400, 0x30000, 0x800) == 0;
         mUnk_80[1].mUnk_04 = -mUnk_80[0].mUnk_04;
         if (a) {
             mUnk_70 = 2;

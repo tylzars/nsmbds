@@ -1,7 +1,7 @@
 #include "code_0204de10.h"
 #include "code_0205f7fc.h"
 
-extern s32 func_0204dc48(s32 a);
+extern s32 ComputeAbsoluteValue(s32 a);
 extern s32 func_0204dc54(s32 a, s32 b, s32 c);
 extern s32 func_0204dc6c(s32 a, s32 b, s32 c);
 extern s32 func_0204dc2c(s32 a, s32 b, s32 c);
@@ -26,7 +26,7 @@ s32 func_0204e87c(s32 a, s32 b) {
         NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, 0);
         i = data_0208fbf8;
         data_0208fc08[i].mUnk_04 = 0;
-        NNS_SndPlayerMoveVolume(&data_0208fc08[i].mUnk_00, data_0208fbf4, a);
+        NNS_SndPlayerMoveVolume(&data_0208fc08[i].mUnk_00, gPlayerVolume, a);
     }
     NNS_SndPlayerStopSeq(&data_0208fc18.mUnk_00, b);
     data_0208fc18.mUnk_08 = 0;
@@ -205,9 +205,9 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         }
     } else if (e != 0) {
         if ((b == 8 && a == 1) || (b == 14 && a == 7) || (b == 15 && a == 10) || (b == 15 && a == 11) || (b == 23 && a == 15)) {
-            g = func_0204dc48(p[0] - 128);
-            h = func_0204dc48(data_0208fbac);
-            if (func_0204dc48(g - h) <= 256) {
+            g = ComputeAbsoluteValue(p[0] - 128);
+            h = ComputeAbsoluteValue(data_0208fbac);
+            if (ComputeAbsoluteValue(g - h) <= 256) {
                 f = 1;
             } else {
                 e = func_0204e358(1);
@@ -274,7 +274,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         }
         g = p[0] - 128;
         NNS_SndPlayerSetTrackPan(&e->mUnk_00, 0xffff, func_0204dc54(g * f / 128, -f, f));
-        w = func_0204dc54(v * 2 - func_0204dc48(g), 0, 127);
+        w = func_0204dc54(v * 2 - ComputeAbsoluteValue(g), 0, 127);
         if ((b == 0 && a == 3) || (b == 1 && a == 22) || (b == 6 && a == 2) || (b == 38 && a == 2)
             || (b == 31 && a == 14) || (b == 31 && a == 15) || (b == 31 && a == 16) || (b == 31 && a == 27)
             || (b == 29 && a == 6)) {

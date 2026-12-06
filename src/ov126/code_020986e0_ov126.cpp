@@ -434,7 +434,7 @@ BOOL UnkStruct_0209a8c0::func_ov126_02098da8() {
         if (v1 != 0) {
             mUnk_36c = 60;
         } else {
-            func_02023f80(164, 4, 0);
+            ShowTextScreenAndRestoreLcd(164, 4, 0);
         }
         return v1;
     }

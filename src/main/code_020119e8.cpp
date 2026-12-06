@@ -166,7 +166,7 @@ void func_0201220c(u32 a, UnkStruct_02039208 *b) {
 }
 
 void StopSoundId(u32 soundId) {
-    func_0204dd74(gSoundSeqArcTable[soundId][1], gSoundSeqArcTable[soundId][0]);
+    StopMatchingSeqArcSlots(gSoundSeqArcTable[soundId][1], gSoundSeqArcTable[soundId][0]);
 }
 
 BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, UnkStruct_02039208 *position, s32 volume, s32 level) {

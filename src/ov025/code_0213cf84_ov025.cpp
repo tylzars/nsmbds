@@ -441,7 +441,7 @@ BOOL Pukupuku::func_ov025_0213ddf0() {
             if (mUnk_1d0.func_ov000_020a8d20() == 0) {
                 mUnk_d3a = 1;
             }
-            func_02043674(&mUnk_9c.mUnk_04, (s16) v1, 8, 0x2000, 0x100);
+            ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_04, (s16) v1, 8, 0x2000, 0x100);
             mUnk_120.func_ov000_020a4758(mUnk_9c.mUnk_04, 0, 0x8000);
         } else {
             if (mUnk_1d0.func_ov000_020a8d20() != 0) {

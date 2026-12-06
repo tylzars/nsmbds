@@ -50,8 +50,8 @@ public:
 extern UnkStruct_02023a8c *data_0208b614;
 extern s32 data_0208b600;
 extern s32 data_0208b60c;
-extern Unk020247c8 *data_0208b608;
-extern Unk020247c8 *data_0208b604;
+extern Unk020247c8 *gOamBufferFirstScreen;
+extern Unk020247c8 *gOamBufferSecondScreen;
 extern s32 data_0208b610;
 extern s32 data_0208b5fc;
 extern u32 gRequestedObjectArgument;

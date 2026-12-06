@@ -12,11 +12,11 @@ const u8 data_02026cc8[12] = {0x8, 0x10, 0x20, 0x40, 0x10, 0x20, 0x20, 0x40, 0x8
 const u8 data_02026cd4[12] = {0x8, 0x10, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20, 0x10, 0x20, 0x20, 0x40};
 
 void func_0202499c(void) {
-    if (data_0208b608 == 0) {
-        data_0208b608 = (Unk020247c8 *) func_02044a8c(0x400, 32);
+    if (gOamBufferFirstScreen == 0) {
+        gOamBufferFirstScreen = (Unk020247c8 *) func_02044a8c(0x400, 32);
     }
-    if (data_0208b604 == 0) {
-        data_0208b604 = (Unk020247c8 *) func_02044a8c(0x400, 32);
+    if (gOamBufferSecondScreen == 0) {
+        gOamBufferSecondScreen = (Unk020247c8 *) func_02044a8c(0x400, 32);
     }
     func_0202486c();
 }
@@ -24,33 +24,33 @@ void func_0202499c(void) {
 void UploadOam(void) {
     if (data_0208b5f8 != 0) {
         if (((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
-            GX_LoadOAM(data_0208b608, 0, 0x400);
+            GX_LoadOAM(gOamBufferFirstScreen, 0, 0x400);
             return;
         }
-        GX_LoadOAM(data_0208b604, 0, 0x400);
+        GX_LoadOAM(gOamBufferSecondScreen, 0, 0x400);
         return;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
-        GX_LoadOAM(data_0208b608, 0, 0x400);
-        GXS_LoadOAM(data_0208b604, 0, 0x400);
+        GX_LoadOAM(gOamBufferFirstScreen, 0, 0x400);
+        GXS_LoadOAM(gOamBufferSecondScreen, 0, 0x400);
         return;
     }
-    GX_LoadOAM(data_0208b604, 0, 0x400);
-    GXS_LoadOAM(data_0208b608, 0, 0x400);
+    GX_LoadOAM(gOamBufferSecondScreen, 0, 0x400);
+    GXS_LoadOAM(gOamBufferFirstScreen, 0, 0x400);
 }
 
 void func_020248dc(void) {
-    FlushCacheRangeOrAll(data_0208b608, 0x400);
-    FlushCacheRangeOrAll(data_0208b604, 0x400);
+    FlushCacheRangeOrAll(gOamBufferFirstScreen, 0x400);
+    FlushCacheRangeOrAll(gOamBufferSecondScreen, 0x400);
 }
 
 void func_0202486c(void) {
-    Unk020247c8 *p = data_0208b608;
+    Unk020247c8 *p = gOamBufferFirstScreen;
     p->mUnk_00 = 0xc0;
     p->mUnk_04 = 0;
-    MIi_CpuCopy32(data_0208b608, data_0208b608 + 1, 24);
-    MIi_CpuCopyFast(data_0208b608, data_0208b608 + 4, 0x3e0);
-    MIi_CpuCopyFast(data_0208b608, data_0208b604, 0x400);
+    MIi_CpuCopy32(gOamBufferFirstScreen, gOamBufferFirstScreen + 1, 24);
+    MIi_CpuCopyFast(gOamBufferFirstScreen, gOamBufferFirstScreen + 4, 0x3e0);
+    MIi_CpuCopyFast(gOamBufferFirstScreen, gOamBufferSecondScreen, 0x400);
     data_0208b600 = 0;
     data_0208b610 = 0;
     data_0208b60c = 0;
@@ -72,14 +72,14 @@ void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g) {
         if (j >= 128) {
             return;
         }
-        i = data_0208b608 + j;
+        i = gOamBufferFirstScreen + j;
     } else {
         h = &data_0208b600;
         j = *h;
         if (j >= 128) {
             return;
         }
-        i = data_0208b604 + j;
+        i = gOamBufferSecondScreen + j;
     }
     j = (f & 0xc000) >> 14;
     c = (u32) (c - (func_020247a8(j, (s32) (((u32) f & 0xc0000000) >> 30)) >> 1));
@@ -100,8 +100,8 @@ u8 func_020247a8(u32 a, u32 b) {
 #pragma thumb off
 
 u8 data_0208b5f8;
-Unk020247c8 *data_0208b608;
-Unk020247c8 *data_0208b604;
+Unk020247c8 *gOamBufferFirstScreen;
+Unk020247c8 *gOamBufferSecondScreen;
 s32 data_0208b610;
 s32 data_0208b5fc;
 s32 data_0208b60c;

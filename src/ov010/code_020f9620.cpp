@@ -46,8 +46,8 @@ void UpdateShakes(void) {
             magnitudeTarget = gShakes[i].mMagnitudeTarget;
             magnitude = gShakes[i].mMagnitude;
             bits = gShakes[i].mBits;
-            if (func_020437f4(&magnitude, magnitudeTarget, gShakes[i].mEaseFactor, gShakes[i].mMaxEaseStep,
-                              gShakes[i].mMinEaseStep) == 0 &&
+            if (ApproachTargetValueByFraction(&magnitude, magnitudeTarget, gShakes[i].mEaseFactor,
+                                              gShakes[i].mMaxEaseStep, gShakes[i].mMinEaseStep) == 0 &&
                 magnitudeTarget == 0) {
                 gSlotShakeOffsetsX[i] = 0;
                 gSlotShakeOffsetsY[i] = 0;

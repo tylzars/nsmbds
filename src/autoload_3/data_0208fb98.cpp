@@ -4,7 +4,7 @@
 
 s32 data_0208fbfc;
 s32 data_0208fbf8;
-s32 data_0208fbf4;
+s32 gPlayerVolume;
 s32 data_0208fbf0;
 s32 data_0208fbec;
 s32 data_0208fbe8;
@@ -15,13 +15,13 @@ s32 data_0208fbd8;
 s32 data_0208fbd4;
 s32 data_0208fbd0;
 s32 data_0208fbcc;
-s32 data_0208fbc8;
+s32 gCaptureOutputEffect;
 s32 data_0208fbc4;
 s32 data_0208fbc0;
 s32 data_0208fbbc;
 NNSSndHeap *data_0208fbb8;
 s32 data_0208fbb4;
-NNSSndArc *data_0208fbb0;
+NNSSndArc *gCurrentSoundArchive;
 s32 data_0208fbac;
 s32 data_0208fba8;
 s32 data_0208fba4;

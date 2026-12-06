@@ -32,7 +32,7 @@ void UnkStruct_020391e8::MultiplyInPlace(s32 b) {
     mUnk_08 = FX12_MUL(mUnk_08, b);
 }
 
-UnkStruct_020391e8 UnkStruct_020391e8::func_02045e88(s32 b) {
+UnkStruct_020391e8 UnkStruct_020391e8::ComputeDivided(s32 b) {
     s32 d;
     s32 e;
 

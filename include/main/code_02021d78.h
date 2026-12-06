@@ -15,7 +15,7 @@ BOOL func_02022020(u32 a);
 BOOL func_02022074(u32 a);
 Unk02021bf0 *func_020220a4(u32 a);
 void *func_020220d8(u32 a, UnkStruct_02039208 &b, void *c);
-void *func_02022134(u32 a, UnkStruct_02039208 &b);
+void *CreateSecondEmitterAt(u32 a, UnkStruct_02039208 &b);
 void func_020221b4(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
 void func_020221fc(UnkStruct_02039208 &a);
@@ -32,7 +32,8 @@ void func_02022674(s32 a, s32 b, s32 c);
 void func_020226e4(s32 a, s32 b, s32 c);
 u32 func_02022754(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f);
 u32 func_020227bc(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f);
-u32 func_02022824(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f, s32 *g);
+u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f,
+                                   s32 *g);
 u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f, s32 *g);
 Unk02021bf0 *func_02022a04(u32 a);
 void *func_02022a30(u32 a, UnkStruct_02039208 &b, void *c);

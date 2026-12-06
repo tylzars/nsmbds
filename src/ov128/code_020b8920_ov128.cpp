@@ -101,7 +101,7 @@ void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
     LoadCompressedFileInto(0xd405, (void *) HW_DB_OBJ_VRAM);
-    UploadObjPltt(222, mUnk_60, 0);
+    UploadObjPltt(222, mObjPaletteIndex, 0);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
 }
 
@@ -455,7 +455,7 @@ s32 UnkStruct_020bb3b4::TryPassCreateGate() {
     data_0208b58c = 0;
     func_v34();
     mUnk_5c = 512;
-    mUnk_60 = 14;
+    mObjPaletteIndex = 14;
     return 1;
 }
 
@@ -644,9 +644,9 @@ void UnkStruct_020bb3b4::AdvanceButtons() {
     if (func_02021514(&touchIndex) && mButtonChoice < 0) {
         touchPos.mUnk_00 = data_0208b4c8[touchIndex].mX;
         touchPos.mUnk_02 = data_0208b4c8[touchIndex].mY;
-        Unk02044280 firstOffset = touchPos.func_02044280(&mFirstButtonPos);
-        Unk02044280 secondOffset = touchPos.func_02044280(&mSecondButtonPos);
-        Unk02044280 thirdOffset = touchPos.func_02044280(&mThirdButtonPos);
+        Unk02044280 firstOffset = touchPos.ComputeDifference(&mFirstButtonPos);
+        Unk02044280 secondOffset = touchPos.ComputeDifference(&mSecondButtonPos);
+        Unk02044280 thirdOffset = touchPos.ComputeDifference(&mThirdButtonPos);
         if (func_ov128_020b9850_inline(firstOffset.mUnk_00) < 96 &&
             func_ov128_020b9850_inline(firstOffset.mUnk_02) < 24) {
             func_ov130_021232bc(30);

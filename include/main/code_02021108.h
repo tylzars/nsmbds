@@ -96,14 +96,14 @@ struct Unk02021bf0 {
 };
 
 struct Unk020218e0 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
+    /* 00 */ u32 mHandle;
+    /* 04 */ s32 mEmitterIndex;
+    /* 08 */ u8 mIsKept;
     /* 09 */ u8 pad_09[3];
-    /* 0c */ Unk02021bf0 *mUnk_0c;
-    /* 10 */ UnkStruct_02021ae8 *mUnk_10;
-    /* 14 */ Unk020218e0 *mUnk_14;
-    /* 18 */ Unk020218e0 *mUnk_18;
+    /* 0c */ Unk02021bf0 *mEmitter;
+    /* 10 */ UnkStruct_02021ae8 *mKeeper;
+    /* 14 */ Unk020218e0 *mPrev;
+    /* 18 */ Unk020218e0 *mNext;
 };
 
 struct Unk02021bac;
@@ -177,11 +177,11 @@ void RefreshTouchState(void);
 void ClearTouchState(void);
 void func_020218e0(Unk02021bac *a, Unk020218e0 *b);
 void func_02021920(Unk02021bac *a, Unk020218e0 *b);
-s32 func_0202194c(Unk02021bac *a, u32 b, s32 *c, const s16 *d, const s32 *e, const s16 *f, UnkStruct_02021ae8 *g);
+s32 AddEmitterEntry(Unk02021bac *a, u32 b, s32 *c, const s16 *d, const s32 *e, const s16 *f, UnkStruct_02021ae8 *g);
 Unk020218e0 *func_02021a48(Unk02021bac *a, u32 b);
 void func_02021a88(Unk02021bac *a);
 void func_02021ae8(Unk02021bac *a);
 void func_02021bf0(Unk020218e0 *a);
 s32 CreateEmitterEntry(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
                        UnkStruct_02021ae8 *h);
-s32 *func_02021cfc(void);
+s32 *GetEmitterKeeper(void);

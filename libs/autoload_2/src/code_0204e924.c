@@ -153,7 +153,7 @@ void func_0204ef5c(void) {
     data_0208fbfc = 0;
     data_0208fbf8 = 0;
     data_0208fbd8 = -1;
-    data_0208fbf4 = 0x7f;
+    gPlayerVolume = 0x7f;
     data_0208fbb4 = -1;
     data_0208fbf0 = 0;
     data_0208530c = 0x100;
@@ -170,7 +170,7 @@ void func_0204ef5c(void) {
     func_0205f0c0(&data_0208fc28, data_02085304, data_0208fbb8, 1);
     NNS_SndArcPlayerSetup(data_0208fbb8);
     if (data_0208fba8 != 0) {
-        data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
+        gCurrentSoundArchive = NNS_SndArcSetCurrent(&data_0208fcb8);
     }
     if (data_0208fbb8 != 0) {
         NNS_SndArcLoadGroup(4, data_0208fbb8);

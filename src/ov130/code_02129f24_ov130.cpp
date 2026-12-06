@@ -212,7 +212,7 @@ s32 UnkStruct_02138bc8::TryInitOnCreate() {
         mUnk_394.func_ov130_0212a388();
         mUnk_3dc.func_ov130_0212a260();
     }
-    data_0208b5e4 = &data_ov130_0213ac78;
+    gSceneHooks = &data_ov130_0213ac78;
     mUnk_c78 = 0;
     mUnk_c70 = 0;
     mUnk_c71 = 0;
@@ -601,7 +601,7 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
                 if (mUnk_394.func_ov130_0212a354(mChoiceIndex) != 0) {
                     func_02024ad0(&data_ov130_0213ad08);
                     data_ov130_0213ad08.func_ov130_02135230(0);
-                    RequestObjectIfChangedWithValue(data_0203d318, 0, 0);
+                    RequestObjectIfChangedWithValue(gNextObjectId, 0, 0);
                     func_ov130_021232bc(15);
                     mUnk_394.mUnk_11 = 0;
                     mUnk_3dc.mUnk_11 = 0;
@@ -672,7 +672,7 @@ s32 UnkStruct_02138bc8::DrawObject() {
 }
 
 s32 UnkStruct_02138bc8::Release() {
-    data_0208b5e4 = 0;
+    gSceneHooks = 0;
     func_0200e798();
     return 1;
 }

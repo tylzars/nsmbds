@@ -184,9 +184,9 @@ void ThunderJugem::ReactToStomp() {
         v.x = n + data_ov017_021338a4[i];
         v.y = o;
         v.z = 0x200000;
-        func_02022134(8, v);
-        func_02022134(9, v);
-        func_02022134(10, v);
+        CreateSecondEmitterAt(8, v);
+        CreateSecondEmitterAt(9, v);
+        CreateSecondEmitterAt(10, v);
         UnkStruct_020391e8 u;
         u.mUnk_04 = data_ov017_021338f4[i];
         u.mUnk_08 = 0x2000;
@@ -464,12 +464,12 @@ BOOL ThunderJugem::func_ov017_02132118(s32 a) {
 }
 
 void ThunderJugem::func_ov017_021320e0() {
-    mUnk_514 = func_02022824(mUnk_514, 15, mUnk_5c, 0, 0, 0, 0);
+    mUnk_514 = KeepOrCreateSecondEmitterEntry(mUnk_514, 15, mUnk_5c, 0, 0, 0, 0);
 }
 
 void ThunderJugem::func_ov017_02132084() {
-    mUnk_518 = func_02022824(mUnk_518, 11, mUnk_5c, 0, 0, 0, 0);
-    mUnk_51c = func_02022824(mUnk_51c, 12, mUnk_5c, 0, 0, 0, 0);
+    mUnk_518 = KeepOrCreateSecondEmitterEntry(mUnk_518, 11, mUnk_5c, 0, 0, 0, 0);
+    mUnk_51c = KeepOrCreateSecondEmitterEntry(mUnk_51c, 12, mUnk_5c, 0, 0, 0, 0);
 }
 
 void ThunderJugem::func_ov017_02132068() {
@@ -478,8 +478,8 @@ void ThunderJugem::func_ov017_02132068() {
 }
 
 void ThunderJugem::func_ov017_0213200c() {
-    mUnk_520 = func_02022824(mUnk_520, 13, mUnk_5c, 0, 0, 0, 0);
-    mUnk_524 = func_02022824(mUnk_524, 14, mUnk_5c, 0, 0, 0, 0);
+    mUnk_520 = KeepOrCreateSecondEmitterEntry(mUnk_520, 13, mUnk_5c, 0, 0, 0, 0);
+    mUnk_524 = KeepOrCreateSecondEmitterEntry(mUnk_524, 14, mUnk_5c, 0, 0, 0, 0);
 }
 
 void ThunderJugem::func_ov017_02131ff0() {
@@ -998,7 +998,7 @@ void ThunderJugem::func_ov017_02130d4c() {
     v.x = y;
     v.y = -x;
     v.z = z;
-    func_02022134(16, v);
+    CreateSecondEmitterAt(16, v);
 }
 
 void ThunderJugem::func_ov017_02130cd8() {
@@ -1219,11 +1219,11 @@ BOOL ThunderJugem::func_ov017_0213040c() {
         mUnk_cc.y = -0x4000;
         UnkStruct_02039208 v(mUnk_5c);
         v.func_ov010_02105640_inline(mUnk_5c.x, mUnk_5c.y + 0x18000, mUnk_5c.z);
-        func_02022134(23, v);
-        func_02022134(24, v);
-        func_02022134(25, v);
-        func_02022134(26, v);
-        func_02022134(27, v);
+        CreateSecondEmitterAt(23, v);
+        CreateSecondEmitterAt(24, v);
+        CreateSecondEmitterAt(25, v);
+        CreateSecondEmitterAt(26, v);
+        CreateSecondEmitterAt(27, v);
     } else if (s == -1) {
         GetObjectBySlot(mUnk_581)->EnterDefaultAction();
     } else {
@@ -1423,12 +1423,12 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
                 func_ov017_021301f8();
                 data_ov000_020cac80 = 0;
                 func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
-                func_02022134(0, v);
-                func_02022134(1, v);
-                func_02022134(2, v);
-                func_02022134(3, v);
-                func_02022134(4, v);
-                func_02022134(5, v);
+                CreateSecondEmitterAt(0, v);
+                CreateSecondEmitterAt(1, v);
+                CreateSecondEmitterAt(2, v);
+                CreateSecondEmitterAt(3, v);
+                CreateSecondEmitterAt(4, v);
+                CreateSecondEmitterAt(5, v);
                 RequestEndAndAdjustEntry(1);
             } else if (mUnk_562 == 0x51) {
                 AdvanceFogTable();
@@ -1436,8 +1436,8 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
                 if (mUnk_528 == 0) {
                     StartSoundId(0x1b3, &v);
                 }
-                mUnk_528 = func_02022824(mUnk_528, 6, v, 0, 0, 0, func_02021cfc());
-                mUnk_52c = func_02022824(mUnk_52c, 7, v, 0, 0, 0, func_02021cfc());
+                mUnk_528 = KeepOrCreateSecondEmitterEntry(mUnk_528, 6, v, 0, 0, 0, GetEmitterKeeper());
+                mUnk_52c = KeepOrCreateSecondEmitterEntry(mUnk_52c, 7, v, 0, 0, 0, GetEmitterKeeper());
                 AdvanceFogTable();
             }
         }

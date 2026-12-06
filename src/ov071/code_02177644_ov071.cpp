@@ -131,7 +131,7 @@ BOOL Finger::func_ov071_02177644(s32 a) {
                 v2.mUnk_04 = v1.x - mUnk_5c.x;
                 v2.mUnk_08 = v1.y - mUnk_5c.y;
                 s16 r = func_02043b6c(-v2.mUnk_08, -v2.mUnk_04) - 0x4000;
-                func_02043674(&mUnk_9c.mUnk_06, r, 16, 0x2000, 0x100);
+                ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_06, r, 16, 0x2000, 0x100);
                 if (data_ov000_020ca874 != 0 && (v2.mUnk_04 < 0 ? -v2.mUnk_04 : v2.mUnk_04) < 0x20000) {
                     if (mFingerNsbmdAndNsbca.mUnk_b0 != 0) {
                         mFingerNsbmdAndNsbca.func_02018fb8(0, 10, 0, 0x1000, 0);

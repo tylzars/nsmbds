@@ -21,7 +21,7 @@ u32 AdvanceRandomState(u32 *state) {
     return multiplier;
 }
 
-Unk02044280 Unk02044280::func_02044280(Unk02044280 *c) {
+Unk02044280 Unk02044280::ComputeDifference(Unk02044280 *c) {
     return Unk02044280(mUnk_00 - c->mUnk_00, mUnk_02 - c->mUnk_02);
 }
 

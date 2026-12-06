@@ -90,7 +90,7 @@ UnkStruct_020c2740::UnkStruct_020c2740() {
 UnkStruct_020c2740::~UnkStruct_020c2740() {}
 
 UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk02044280 *secondPoint) {
-    Unk02044280 c = firstPoint->func_02044280(secondPoint);
+    Unk02044280 c = firstPoint->ComputeDifference(secondPoint);
     if (func_ov128_020c44c8_inline(&c) < 8) {
         return 0;
     }
@@ -123,18 +123,18 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk0204428
         if (gRibbons[slot].mStatus == 0) {
             for (s32 otherSlot = 0; otherSlot < 4; otherSlot++) {
                 if (slot != otherSlot && gRibbons[otherSlot].mStatus == 1) {
-                    Unk02044280 n = secondPoint->func_02044280(firstPoint);
-                    Unk02044280 o = gRibbons[otherSlot].mFirstPoint.func_02044280(firstPoint);
-                    Unk02044280 p = gRibbons[otherSlot].mSecondPoint.func_02044280(firstPoint);
+                    Unk02044280 n = secondPoint->ComputeDifference(firstPoint);
+                    Unk02044280 o = gRibbons[otherSlot].mFirstPoint.ComputeDifference(firstPoint);
+                    Unk02044280 p = gRibbons[otherSlot].mSecondPoint.ComputeDifference(firstPoint);
                     if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
                             (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
                         0) {
                         Unk02044280 q =
-                            gRibbons[otherSlot].mSecondPoint.func_02044280(&gRibbons[otherSlot].mFirstPoint);
+                            gRibbons[otherSlot].mSecondPoint.ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
                         n = q;
-                        Unk02044280 r = firstPoint->func_02044280(&gRibbons[otherSlot].mFirstPoint);
+                        Unk02044280 r = firstPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
                         o = r;
-                        Unk02044280 s = secondPoint->func_02044280(&gRibbons[otherSlot].mFirstPoint);
+                        Unk02044280 s = secondPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
                         p = s;
                         if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
                                 (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=

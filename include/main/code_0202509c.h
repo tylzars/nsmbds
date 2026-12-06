@@ -10,6 +10,6 @@ extern u8 data_0208b590;
 
 void InitTextRendering(void);
 
-void func_020257e0(s32 a);
-void func_02025808(s32 a);
+void LoadOverlaysAndSetMenuLevel(s32 a);
+void LoadTwoOverlaysIfFlagSet(s32 a);
 UnkStruct_0203d330 *func_0202584c(void);

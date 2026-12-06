@@ -14,12 +14,12 @@ void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 void AdvanceSound(void);
 
-void func_02023f80(u32 a, u32 b, BOOL c);
-void func_0202411c(void);
-s32 func_02024190(void);
-void func_02024244(u32 a, u32 b);
-void func_02024564(void);
-void func_02024620(void);
+void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c);
+void SetupTextScreenByMultiBootRole(void);
+s32 AdvanceSoundAndHideScreensOnPressed(void);
+void SetupScreensAndRenderText(u32 a, u32 b);
+void LoadTextScreenBackgrounds(void);
+void SuspendAndAdvanceSound(void);
 void func_02024650(u32 a, u32 b);
 BOOL func_02024684(void);
 BOOL func_020246a8(void);

@@ -12,7 +12,7 @@
 #include "code_01ff9010.h"
 
 void SetCaptureOutputEffect(u32 a) {
-    if (data_0208b578 == 0) {
+    if (gIsSoundEngineReady == 0) {
         return;
     }
     NNS_SndCaptureChangeOutputEffect(a);
@@ -37,7 +37,7 @@ void InitG3xAndG3d(u32 a) {
     NNS_G3dInit();
 }
 
-void func_02023700(void) {
+void InitG3xTextureBanksAndMatrix(void) {
     InitG3xAndG3d(0);
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x30);
@@ -45,13 +45,13 @@ void func_02023700(void) {
     MTX_Inverse43(&data_02085b20, &data_02085b50);
 }
 
-void func_020236c4(void) {
+void ResetG3xAndSetIdentity(void) {
     G3X_Reset();
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;
 }
 
-void func_020236c0(void) {}
+void NopAfterG3xInit(void) {}
 
 void func_020236bc(void) {}

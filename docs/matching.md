@@ -440,7 +440,7 @@
 - A negated table value subtracted by `rsb; sub`, not folded into an add -> loaded into a local, `x = -x;` in its own
   statement, then `x = w - x;` (UnkStruct_020b2408::func_ov000_020b0714).
 - A negated limit added later as `add` -> name it in a block, `s32 n = -e; if (g > n) { *a = f + n; }`, with the product
-  through an inline (func_020437f4).
+  through an inline (ApproachTargetValueByFraction).
 - `add rD, product, rX, asr #1` although `rX >> 1` is also kept -> the second shift goes through an inline that shifts a
   member in place and returns a reference (DrawSegmentChain).
 - A value shifted once for a local and once inside an `add` with a shifted operand -> shift it where it is loaded (`s32

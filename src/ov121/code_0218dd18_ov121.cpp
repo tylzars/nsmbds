@@ -18,14 +18,14 @@ s32 UnkStruct_0218e204::TryInitOnCreate() {
 
 BOOL UnkStruct_0218e204::AdvanceNormalState() {
     if (GetTileValueAtFixedPos(mUnk_5c.x, mUnk_5c.y) & 0x10000) {
-        IronBall *p = (IronBall *) func_0204d66c(0x67, 0);
+        IronBall *p = (IronBall *) FindNextObjectOfKind(0x67, 0);
         while (p != 0) {
             if (mUnk_3f3 == p->mGroupId) {
                 p->mStartRequested = 1;
                 RequestEndAndAdjustEntry(0);
                 return TRUE;
             }
-            p = (IronBall *) func_0204d66c(0x67, p);
+            p = (IronBall *) FindNextObjectOfKind(0x67, p);
         }
     }
     RequestEndIfOutOfBounds(0);

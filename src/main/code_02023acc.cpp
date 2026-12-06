@@ -19,7 +19,7 @@
 #include "code_0204430c.h"
 #include "code_02060f04.h"
 
-extern "C" u8 data_0203d07c = 1;
+extern "C" u8 gIsG3xEnabled = 1;
 
 #pragma thumb on
 void InitDisplayAndG3x(void) {
@@ -31,31 +31,31 @@ void InitDisplayAndG3x(void) {
     GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (u32 *) 0x07000000, 0x400);
     MIi_CpuClearFast(0, (u32 *) HW_BG_PLTT, 0x400);
-    data_0208b5e4 = 0;
-    data_0208b5d8 = 0;
+    gSceneHooks = 0;
+    gActiveObjectFade = 0;
     data_0208b5dc = 0;
-    data_0208b5e0 = 0;
-    func_02023700();
-    func_020236c0();
+    gActiveEndFade = 0;
+    InitG3xTextureBanksAndMatrix();
+    NopAfterG3xInit();
 }
 
-void func_02023e50(void) {
-    if (data_0208b5e4 != 0) {
-        data_0208b5e4->UpdateBeforeGeometryFlush();
+void UpdateSceneHooksBeforeFlush(void) {
+    if (gSceneHooks != 0) {
+        gSceneHooks->UpdateBeforeGeometryFlush();
     }
 }
 
-void func_02023e00(void) {
-    if (data_0208b5e4 != 0) {
-        if (data_0208b5e4->TryContinueFrameStart() == 0) {
+void ResetFrameAndUpdateFades(void) {
+    if (gSceneHooks != 0) {
+        if (gSceneHooks->TryContinueFrameStart() == 0) {
             func_02023adc();
             func_02023b14();
             return;
         }
     }
     func_0202486c();
-    if (data_0203d07c != 0) {
-        func_020236c4();
+    if (gIsG3xEnabled != 0) {
+        ResetG3xAndSetIdentity();
     }
     func_020236bc();
     func_02023adc();
@@ -63,9 +63,9 @@ void func_02023e00(void) {
     func_02023af8();
 }
 
-void func_02023c78(void) {
-    if (data_0208b5e4 != 0) {
-        if (data_0208b5e4->TryContinueVBlankWrite() == 0) {
+void WriteVBlankRegisters(void) {
+    if (gSceneHooks != 0) {
+        if (gSceneHooks->TryContinueVBlankWrite() == 0) {
             return;
         }
     }
@@ -78,7 +78,7 @@ void func_02023c78(void) {
     } else {
         G2Bg0OfsWrite(data_0208b5d4);
     }
-    reg_G2_BG1OFS = (data_0208b5cc & 0x1ff) | ((data_0208b5a8 << 16) & 0x01ff0000);
+    reg_G2_BG1OFS = (gMainBg1ScrollX & 0x1ff) | ((data_0208b5a8 << 16) & 0x01ff0000);
     reg_G2_BG2OFS = (data_0208b5c4 & 0x1ff) | ((data_0208b5c0 << 16) & 0x01ff0000);
     reg_G2_BG3OFS = (data_0208b5b8 & 0x1ff) | ((data_0208b5bc << 16) & 0x01ff0000);
     reg_GXS_DB_DISPCNT;
@@ -88,15 +88,15 @@ void func_02023c78(void) {
     reg_G2S_DB_BG3OFS = (data_0208b5b0 & 0x1ff) | ((data_0208b5c8 << 16) & 0x01ff0000);
 }
 
-void func_02023c54(void) {
-    if (data_0208b5e4 != 0) {
-        data_0208b5e4->UpdateOnVBlank();
+void UpdateSceneHooksOnVBlank(void) {
+    if (gSceneHooks != 0) {
+        gSceneHooks->UpdateOnVBlank();
     }
     data_0208b584 = 0;
 }
 
 void FlushAndSwapBuffersIfEnabled(void) {
-    if (data_0203d07c != 0) {
+    if (gIsG3xEnabled != 0) {
         NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = 3;
         data_0208b584 = 1;
@@ -107,14 +107,14 @@ void func_02023bfc(void) {
     FlushAndSwapBuffersIfEnabled();
     reg_GX_POWCNT |= 8;
     reg_GX_POWCNT |= 4;
-    data_0203d07c = 1;
+    gIsG3xEnabled = 1;
 }
 
 void func_02023bd0(void) {
     FlushAndSwapBuffersIfEnabled();
     reg_GX_POWCNT &= ~8;
     reg_GX_POWCNT &= ~4;
-    data_0203d07c = 0;
+    gIsG3xEnabled = 0;
 }
 
 void func_02023bbc(u32 a, u32 b) {
@@ -123,7 +123,7 @@ void func_02023bbc(u32 a, u32 b) {
 }
 
 void func_02023ba8(u32 a, u32 b) {
-    data_0208b5cc = a;
+    gMainBg1ScrollX = a;
     data_0208b5a8 = b;
 }
 
@@ -142,9 +142,9 @@ void func_02023b6c(u32 a, u32 b) {
     data_0208b598 = b;
 }
 
-void func_02023b58(u32 a, u32 b) {
-    data_0208b59c = a;
-    data_0208b5a0 = b;
+void SetSubBg1Scroll(u32 horizontal, u32 vertical) {
+    data_0208b59c = horizontal;
+    data_0208b5a0 = vertical;
 }
 
 void func_02023b44(u32 a, u32 b) {
@@ -158,8 +158,8 @@ void func_02023b30(u32 a, u32 b) {
 }
 
 void func_02023b14(void) {
-    if (data_0208b5d8 != 0) {
-        data_0208b5d8->UpdateFade();
+    if (gActiveObjectFade != 0) {
+        gActiveObjectFade->UpdateFade();
     }
 }
 
@@ -170,8 +170,8 @@ void func_02023af8(void) {
 }
 
 void func_02023adc(void) {
-    if (data_0208b5e0 != 0) {
-        data_0208b5e0->UpdateFade();
+    if (gActiveEndFade != 0) {
+        gActiveEndFade->UpdateFade();
     }
 }
 

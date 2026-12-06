@@ -709,7 +709,7 @@ data_ov130_02139600 kind:bss(size=0x4) addr:0x02139600
 data_ov130_02139604 kind:bss addr:0x02139604
 data_ov130_02139630 kind:bss(size=0x1) addr:0x02139630
 data_ov130_02139634 kind:bss(size=0x1) addr:0x02139634
-data_ov130_02139638 kind:bss(size=0x1) addr:0x02139638
+gIsVolumeMuted kind:bss(size=0x1) addr:0x02139638
 data_ov130_0213963c kind:bss(size=0x1) addr:0x0213963c
 data_ov130_02139640 kind:bss addr:0x02139640
 data_ov130_02139644 kind:bss addr:0x02139644

@@ -206,8 +206,8 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
         if (mPrevContactSlots != 0) {
             mPrevContactSlots = 0;
         }
-        func_020437f4(&mCurvePoints[1].mUnk_04, mHalfLength, 0x200, 0x1000, 16);
-        func_020437f4(&mCurvePoints[2].mUnk_04, mHalfLength, 0x200, 0x1000, 16);
+        ApproachTargetValueByFraction(&mCurvePoints[1].mUnk_04, mHalfLength, 0x200, 0x1000, 16);
+        ApproachTargetValueByFraction(&mCurvePoints[2].mUnk_04, mHalfLength, 0x200, 0x1000, 16);
         mCurvePoints[1].mUnk_08 = mFirstSlotSag.func_0201da70(-0x8000, 0);
         mCurvePoints[2].mUnk_08 = mSecondSlotSag.func_0201da70(-0x8000, 0);
         mRopeNsbtx.mUnk_134 = 1;

@@ -814,7 +814,7 @@ void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b) {
             w.y = u.y;
             w.z = u.z;
             x.mUnk_04 = a->mUnk_6d0.mUnk_04.x;
-            func_020437f4(&w.x, x.mUnk_04, 0x200, 0x6000, 0x1000);
+            ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x200, 0x6000, 0x1000);
             break;
         case 2:
             t = &data_ov000_020caeb8[b];
@@ -824,8 +824,8 @@ void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b) {
             w.z = u.z;
             x.mUnk_04 = a->mUnk_6d0.mUnk_04.x;
             x.mUnk_08 = a->mUnk_6d0.mUnk_04.y;
-            func_020437f4(&w.x, x.mUnk_04, 0x200, 0x6000, 0x1000);
-            func_020437f4(&w.y, x.mUnk_08, 0x200, 0x6000, 0x1000);
+            ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x200, 0x6000, 0x1000);
+            ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x200, 0x6000, 0x1000);
             break;
         case 3:
             t = &data_ov000_020caeb8[b];
@@ -841,7 +841,7 @@ void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b) {
             x.mUnk_08 = u.y;
             w.x = u.x;
             w.z = u.z;
-            if (func_020437f4(&w.y, x.mUnk_08, 0x200, 0x8000, 0x1000) == 0) {
+            if (ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x200, 0x8000, 0x1000) == 0) {
                 a->mUnk_7b2 = 0;
             }
             break;
@@ -854,8 +854,8 @@ void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b) {
             w.z = u.z;
             x.mUnk_04 = u.x;
             x.mUnk_08 = u.y;
-            r = func_020437f4(&w.x, x.mUnk_04, 0x800, 0x8000, 0x2000);
-            s32 r2 = func_020437f4(&w.y, x.mUnk_08, 0x800, 0x8000, 0x2000);
+            r = ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x800, 0x8000, 0x2000);
+            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x800, 0x8000, 0x2000);
             if (r == 0 && r2 == 0) {
                 a->mUnk_7b2 = 0;
             }
@@ -870,8 +870,8 @@ void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b) {
             w.z = u.z;
             x.mUnk_04 = u.x;
             x.mUnk_08 = u.y;
-            r = func_020437f4(&w.x, x.mUnk_04, 0x200, 0x8000, 0x1000);
-            s32 r2 = func_020437f4(&w.y, x.mUnk_08, 0x200, 0x8000, 0x1000);
+            r = ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x200, 0x8000, 0x1000);
+            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x200, 0x8000, 0x1000);
             if (r == 0 && r2 == 0) {
                 a->mUnk_7b2 = 0;
             }

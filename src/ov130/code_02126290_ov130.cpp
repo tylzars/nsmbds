@@ -69,7 +69,7 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
             return;
         }
         v3 = &data_0208b5fc;
-        v4 = data_0208b608 + i;
+        v4 = gOamBufferFirstScreen + i;
     } else {
         v2 = &data_0208b600;
         i = *v2;
@@ -77,7 +77,7 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
             return;
         }
         v3 = &data_0208b60c;
-        v4 = data_0208b604 + i;
+        v4 = gOamBufferSecondScreen + i;
     }
     v5 = o->mX;
     if (v5 >= 256) {
@@ -154,7 +154,7 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
             return 0;
         }
         v3 = &data_0208b5fc;
-        v4 = data_0208b608 + i;
+        v4 = gOamBufferFirstScreen + i;
     } else {
         v2 = &data_0208b600;
         i = *v2;
@@ -162,7 +162,7 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
             return 0;
         }
         v3 = &data_0208b60c;
-        v4 = data_0208b604 + i;
+        v4 = gOamBufferSecondScreen + i;
     }
     v5 = o->mX;
     if (v5 >= 256) {

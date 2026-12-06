@@ -237,7 +237,7 @@ void WYougan::SetupSlotAtOffset(s32 a) {
     b = data_ov000_020cae1c[mUnk_d5b];
     mSlotPositions[a].mUnk_04 = b + (v1->mUnk_cc.x << 5) + (v8 << 12);
     mSlotPositions[a].mUnk_08 = v2 - data_ov000_020cad94[mUnk_d5b];
-    UnkStruct_020986e0 *v3 = (UnkStruct_020986e0 *) func_0204d66c(0x24, 0);
+    UnkStruct_020986e0 *v3 = (UnkStruct_020986e0 *) FindNextObjectOfKind(0x24, 0);
     if (v3 != 0 && mUnk_2be == v3->mUnk_2be && mSlotPositions[a].mUnk_04 > v3->mUnk_5c.x - 0x20000) {
         mUnk_d54 |= (u16) (1 << a);
         return;

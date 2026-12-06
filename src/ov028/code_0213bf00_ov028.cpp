@@ -779,11 +779,11 @@ BOOL KoopaJr::func_ov028_0213f328() {
                 mUnk_590 = 0;
                 data_ov000_020ca28c = 0;
                 mUnk_5b6 = 1;
-                UnkStruct_0201325c *v4 = func_0204d66c(0xa8, 0);
+                UnkStruct_0201325c *v4 = FindNextObjectOfKind(0xa8, 0);
                 if (v4 != 0) {
                     mUnk_514 = v4->mUnk_04;
                 }
-                UnkStruct_0201325c *v5 = func_0204d66c(0xa9, 0);
+                UnkStruct_0201325c *v5 = FindNextObjectOfKind(0xa9, 0);
                 if (v5 != 0) {
                     mUnk_518 = v5->mUnk_04;
                 }
@@ -934,7 +934,7 @@ BOOL KoopaJr::func_ov028_0213ea90() {
         mUnk_544 = 0;
         mUnk_5a8 = 0;
         mUnk_5aa = 0;
-        if (func_0204d66c(0xa9, 0) != 0) {
+        if (FindNextObjectOfKind(0xa9, 0) != 0) {
             mUnk_5aa = 1;
         }
     } else if (mCurrentFuncStep != -1) {

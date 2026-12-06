@@ -183,7 +183,7 @@ void MainLoop(void) {
         func_02006fac();
         if (func_02006fb8() != 0) {
             func_020132a0();
-            func_0204d598();
+            UpdateObjectLists();
             func_02014a44();
         }
         data_0208b668++;

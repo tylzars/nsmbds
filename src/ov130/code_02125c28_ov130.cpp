@@ -62,11 +62,11 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
     s32 v8;
     s32 m[4];
     if (a == 0) {
-        v4 = data_0208b608 + data_0208b610;
+        v4 = gOamBufferFirstScreen + data_0208b610;
         v2 = &data_0208b610;
         v3 = &data_0208b5fc;
     } else {
-        v4 = data_0208b604 + data_0208b600;
+        v4 = gOamBufferSecondScreen + data_0208b600;
         v2 = &data_0208b600;
         v3 = &data_0208b60c;
     }

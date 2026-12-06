@@ -26,7 +26,7 @@ public:
     s32 ComputeLength();
     BOOL IsNotEqualTo(s32 *b);
     BOOL IsEqualTo(s32 *b);
-    UnkStruct_020391e8 func_02045e88(s32 b);
+    UnkStruct_020391e8 ComputeDivided(s32 b);
     void MultiplyInPlace(s32 b);
     UnkStruct_020391e8 ComputeMultiplied(s32 b);
     UnkStruct_020391e8 ComputeSum(s32 *b);

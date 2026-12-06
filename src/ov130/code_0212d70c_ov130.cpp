@@ -122,7 +122,7 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
     func_02023b94(0, 0);
     func_02023b80(0, 0);
     func_02023b6c(0, 0);
-    func_02023b58(0, 0);
+    SetSubBg1Scroll(0, 0);
     func_02023b44(0, 0);
     func_02023b30(0, 0);
     data_0208b594 = 0x1e;

@@ -582,9 +582,9 @@ void Kuribo::ReactToPowerThreeContact() {
     v.x = x + data_ov014_02132f50[k];
     v.y = z;
     v.z = 0x200000;
-    func_02022134(8, v);
-    func_02022134(9, v);
-    func_02022134(10, v);
+    CreateSecondEmitterAt(8, v);
+    CreateSecondEmitterAt(9, v);
+    CreateSecondEmitterAt(10, v);
     UnkStruct_020391e8 w;
     w.mUnk_04 = data_ov014_02132f60[k];
     w.mUnk_08 = 0x2000;
@@ -803,15 +803,15 @@ void Kuribo::func_ov014_02131684() {
     }
     if (mUnk_9c.mUnk_06 >= 0) {
         if (r == 1) {
-            func_02022134(18, mUnk_728);
+            CreateSecondEmitterAt(18, mUnk_728);
         } else {
-            func_02022134(19, mUnk_738);
+            CreateSecondEmitterAt(19, mUnk_738);
         }
     } else {
         if (r == 1) {
-            func_02022134(20, mUnk_728);
+            CreateSecondEmitterAt(20, mUnk_728);
         } else {
-            func_02022134(21, mUnk_738);
+            CreateSecondEmitterAt(21, mUnk_738);
         }
     }
 }
@@ -1096,11 +1096,11 @@ BOOL Kuribo::func_ov014_02130a44() {
         mUnk_2cc = 0x20;
         UnkStruct_02039208 v = mUnk_5c;
         v.func_ov010_02105640_inline(mUnk_5c.x, mUnk_5c.y + 0x4c000, mUnk_5c.z);
-        func_02022134(11, v);
-        func_02022134(12, v);
-        func_02022134(13, v);
-        func_02022134(14, v);
-        func_02022134(15, v);
+        CreateSecondEmitterAt(11, v);
+        CreateSecondEmitterAt(12, v);
+        CreateSecondEmitterAt(13, v);
+        CreateSecondEmitterAt(14, v);
+        CreateSecondEmitterAt(15, v);
     } else if (s != -1) {
         func_ov000_020a08a4();
         AdvancePositionByAngle();
@@ -1248,11 +1248,11 @@ BOOL Kuribo::func_ov014_0213040c() {
         mKuriboNsbtp.func_02018c74(1, 0x40000000, 0x800, 0);
         UnkStruct_02039208 v = mUnk_5c;
         v = UnkStruct_02039208(mUnk_5c.x, mUnk_5c.y + 0x4c000, mUnk_5c.z);
-        func_02022134(11, v);
-        func_02022134(12, v);
-        func_02022134(13, v);
-        func_02022134(14, v);
-        func_02022134(15, v);
+        CreateSecondEmitterAt(11, v);
+        CreateSecondEmitterAt(12, v);
+        CreateSecondEmitterAt(13, v);
+        CreateSecondEmitterAt(14, v);
+        CreateSecondEmitterAt(15, v);
         mUnk_7ae = 0;
         data_ov000_020cad08 |= 1;
         mUnk_cc.x = 0;
@@ -1339,8 +1339,8 @@ BOOL Kuribo::func_ov014_021300b8() {
     } else if (s != -1) {
         UnkStruct_02039208 v = mUnk_5c;
         v.y += 0x10000;
-        mUnk_76c = func_02022824(mUnk_76c, 6, v, 0, 0, 0, (s32 *) func_02021cfc());
-        mUnk_770 = func_02022824(mUnk_770, 7, v, 0, 0, 0, (s32 *) func_02021cfc());
+        mUnk_76c = KeepOrCreateSecondEmitterEntry(mUnk_76c, 6, v, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mUnk_770 = KeepOrCreateSecondEmitterEntry(mUnk_770, 7, v, 0, 0, 0, (s32 *) GetEmitterKeeper());
         AdvanceFogTable();
         if (mUnk_2cd == 1) {
             StartSoundId(0x62, &mUnk_5c);
@@ -1373,12 +1373,12 @@ BOOL Kuribo::func_ov014_0212ffbc() {
         mUnk_760 |= 8;
         v.y = mUnk_5c.y;
         v.y += 0x10000;
-        func_02022134(0, v);
-        func_02022134(1, v);
-        func_02022134(2, v);
-        func_02022134(3, v);
-        func_02022134(4, v);
-        func_02022134(5, v);
+        CreateSecondEmitterAt(0, v);
+        CreateSecondEmitterAt(1, v);
+        CreateSecondEmitterAt(2, v);
+        CreateSecondEmitterAt(3, v);
+        CreateSecondEmitterAt(4, v);
+        CreateSecondEmitterAt(5, v);
         RequestEndAndAdjustEntry(1);
     }
     return 1;

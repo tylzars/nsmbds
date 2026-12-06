@@ -437,8 +437,9 @@ BOOL Koopafire::AdvanceNormalState() {
     AdvanceCurrentFunc(1);
     UnkStruct_02039208 emitterPos;
     func_ov013_02138dec_inline(&emitterPos, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z + 0x1000);
-    mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, mFirstEmitterId, emitterPos, 0, 0, 0, 0);
-    mSecondEmitterHandle = func_02022824(mSecondEmitterHandle, mSecondEmitterId, emitterPos, 0, 0, 0, 0);
+    mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, mFirstEmitterId, emitterPos, 0, 0, 0, 0);
+    mSecondEmitterHandle =
+        KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, mSecondEmitterId, emitterPos, 0, 0, 0, 0);
     StartSoundIdUnlessRunning(223, &mUnk_5c);
     s32 contactResult = ResolvePlayerContact();
     if (contactResult != 0) {

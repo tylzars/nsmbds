@@ -106,7 +106,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             v2 = 0;
         }
         mUnk_b4 = 0;
-        UnkStruct_02146aec *v3 = (UnkStruct_02146aec *) func_0204d66c(0x10a, 0);
+        UnkStruct_02146aec *v3 = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
         mUnk_4c8.x = data_ov040_021464e4[v2][0];
         mUnk_4c8.y = data_ov040_021464e4[v2][1];
         mUnk_4c8.z = data_ov040_021464e4[v2][2];
@@ -348,7 +348,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 if (mUnk_504 == 0) {
                     UnkStruct_02039208 a(GetObjectBySlot(0)->mUnk_5c);
                     StartSoundId(0x197, &a);
-                    ((UnkStruct_02146884 *) func_0204d66c(0x73, 0))->mUnk_568 = 1;
+                    ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
                     mUnk_504 = 60;
                     mUnk_530 = 11;
                 }
@@ -435,7 +435,7 @@ s32 KoopaKey::TryInitOnCreate() {
         s32 v1 = data_ov000_020cae1c[0] << 4 >> 16;
         data_ov000_020cad40->func_ov000_020acf50(v1, 1);
         data_ov000_020cad40->func_ov000_020acf50((s16) (v1 + 0x100), 0);
-        UnkStruct_02146aec *v2 = (UnkStruct_02146aec *) func_0204d66c(0x10a, 0);
+        UnkStruct_02146aec *v2 = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
         UnkStruct_02039208 *w = &v2->mUnk_5c;
         UnkStruct_02039208 a = *w;
         a.x = (data_ov000_020cae1c[0] & 0x0ffff000) + 0xf0000;
@@ -447,13 +447,13 @@ s32 KoopaKey::TryInitOnCreate() {
         u16 v4 = ((u32) (data_ov000_020cad94[0] << 4) >> 16) + 15 & 0xfff0;
         data_ov000_020cad40->func_ov000_020b37e0(v3 + 0x180, v4, 0, v4 + 0x100);
     }
-    mUnk_4a4 = func_0204d66c(0x72, 0)->mUnk_04;
+    mUnk_4a4 = FindNextObjectOfKind(0x72, 0)->mUnk_04;
     mUnk_510 = func_0204d6a8(mUnk_4a4)->mUnk_08;
     mUnk_518 = mUnk_510 & 0xf;
     mUnk_514 = mUnk_510 >> 20 & 0xff;
     if (mUnk_518 == 3) {
         UnkStruct_02039208 b;
-        UnkStruct_020986e0 *v5 = (UnkStruct_020986e0 *) func_0204d66c(0xf2, 0);
+        UnkStruct_020986e0 *v5 = (UnkStruct_020986e0 *) FindNextObjectOfKind(0xf2, 0);
         UnkStruct_02039208 *w2 = &v5->mUnk_5c;
         b.x = w2->x;
         b.y = w2->y;
@@ -461,7 +461,7 @@ s32 KoopaKey::TryInitOnCreate() {
         b.y = b.y + 0x10000;
         func_02022220(b);
         v5->RequestEnd();
-        UnkStruct_02148004 *v6 = (UnkStruct_02148004 *) func_0204d66c(0xc0, 0);
+        UnkStruct_02148004 *v6 = (UnkStruct_02148004 *) FindNextObjectOfKind(0xc0, 0);
         while (1) {
             if (v6 == 0) {
                 break;
@@ -476,7 +476,7 @@ s32 KoopaKey::TryInitOnCreate() {
                 func_02022244(b);
                 v6->RequestEnd();
             }
-            v6 = (UnkStruct_02148004 *) func_0204d66c(0xc0, v6);
+            v6 = (UnkStruct_02148004 *) FindNextObjectOfKind(0xc0, v6);
         }
     }
     SetCurrentFunc(&data_ov040_02146c40);

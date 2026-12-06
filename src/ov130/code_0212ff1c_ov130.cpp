@@ -135,7 +135,7 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x210;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
-    func_02023b58(0, 0);
+    SetSubBg1Scroll(0, 0);
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4408;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
@@ -315,14 +315,14 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
                 } else {
                     func_02023b44(0x100, 0);
                 }
-                data_0208b5e4 = &data_ov130_0213acb8;
+                gSceneHooks = &data_ov130_0213acb8;
             } else {
                 func_02023b6c(mUnk_f8.mUnk_04 / 0x1000, 0);
                 func_02023b44(mUnk_f8.mUnk_04 / 0x1000, 0);
             }
             return 1;
         case 2:
-            data_0208b5e4 = 0;
+            gSceneHooks = 0;
             mState = 3;
             return 1;
         case 3:
@@ -632,7 +632,7 @@ void UnkStruct_02138de4::func_ov130_02130680() {
         return;
     }
     data_ov130_02137df0 = v1;
-    data_0203d318 = data_ov130_02137df8[v1].mUnk_00;
+    gNextObjectId = data_ov130_02137df8[v1].mUnk_00;
     func_ov130_02122780();
     data_ov130_021395ec = data_ov130_02137df8[data_ov130_02137df0].mUnk_00;
     data_ov130_02137dec = data_ov130_02137df8[data_ov130_02137df0].mUnk_02;

@@ -893,7 +893,7 @@ void Transient::AdvanceFramesThenRemove() {
         mUnk_a0 = 0;
         mCounter = 2;
     } else if (mCurrentFuncStep != -1) {
-        if (func_020433c8(&mCounter) == 0) {
+        if (DecrementByteUnlessZero(&mCounter) == 0) {
             mUnk_a0 = mUnk_a0 + 1;
             if (mUnk_a0 <= mUnk_a2) {
                 mCounter = 2;

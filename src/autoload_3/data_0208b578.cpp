@@ -1,4 +1,4 @@
 #include "autoload_3/data_0208b578.h"
 
-u8 data_0208b578;
+u8 gIsSoundEngineReady;
 u32 data_0208b57c;

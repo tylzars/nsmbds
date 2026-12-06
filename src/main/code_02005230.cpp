@@ -34,7 +34,7 @@ void (*data_02039814)(void) = (void (*)(void)) func_02005624;
 s32 (*data_0203981c)(void) = func_02005624;
 s32 (*data_02039820)(void) = func_02005624;
 void (*data_02039828[2])(void) = {func_02004e20, func_02004e20};
-void (*gMainFunctions[2])(void) = {func_02004e5c, func_02023434};
+void (*gMainFunctions[2])(void) = {func_02004e5c, InitAndRunMainLoop};
 u16 data_02039838[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                          0x0, 0x0, 0x3c0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                          0x0, 0x0, 0x1f,   0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
@@ -206,12 +206,12 @@ void func_020059a8(void) {
     if (gIrqCount >= data_0203996c && gSuspendedUntilIrqCount != 0) {
         OS_WakeupThread(&data_020859a8);
         gIrqCount = 0;
-        func_02023c78();
+        WriteVBlankRegisters();
     }
     OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000;
     p[0xffe] |= 1;
-    func_02023c54();
+    UpdateSceneHooksOnVBlank();
 }
 
 void func_02005948(void) {

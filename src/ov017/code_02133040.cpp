@@ -95,13 +95,13 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
             UnkStruct_02039208 v(mUnk_5c);
             q = -0xe0000;
             v.y = -0xe0000;
-            mUnk_444 = func_02022824(mUnk_444, 0x14, v, 0, &q, 0, 0);
-            mUnk_448 = func_02022824(mUnk_448, 0x15, v, 0, &q, 0, 0);
-            mUnk_44c = func_02022824(mUnk_44c, 0x16, v, 0, &q, 0, 0);
+            mUnk_444 = KeepOrCreateSecondEmitterEntry(mUnk_444, 0x14, v, 0, &q, 0, 0);
+            mUnk_448 = KeepOrCreateSecondEmitterEntry(mUnk_448, 0x15, v, 0, &q, 0, 0);
+            mUnk_44c = KeepOrCreateSecondEmitterEntry(mUnk_44c, 0x16, v, 0, &q, 0, 0);
         }
-        mUnk_438 = func_02022824(mUnk_438, 0x11, mUnk_5c, 0, 0, 0, 0);
-        mUnk_43c = func_02022824(mUnk_43c, 0x12, mUnk_5c, 0, 0, 0, 0);
-        mUnk_440 = func_02022824(mUnk_440, 0x13, mUnk_5c, 0, 0, 0, 0);
+        mUnk_438 = KeepOrCreateSecondEmitterEntry(mUnk_438, 0x11, mUnk_5c, 0, 0, 0, 0);
+        mUnk_43c = KeepOrCreateSecondEmitterEntry(mUnk_43c, 0x12, mUnk_5c, 0, 0, 0, 0);
+        mUnk_440 = KeepOrCreateSecondEmitterEntry(mUnk_440, 0x13, mUnk_5c, 0, 0, 0, 0);
         if (b != mUnk_45a && mUnk_45a != 0) {
             StartShakeOnMatchingSlots(6, mUnk_2be);
         }

@@ -248,8 +248,8 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
                 }
                 break;
             case 4:
-                mUnk_548 = func_02022824(mUnk_548, 32, mUnk_5c, 0, 0, 0, 0);
-                mUnk_54c = func_02022824(mUnk_54c, 33, mUnk_5c, 0, 0, 0, 0);
+                mUnk_548 = KeepOrCreateSecondEmitterEntry(mUnk_548, 32, mUnk_5c, 0, 0, 0, 0);
+                mUnk_54c = KeepOrCreateSecondEmitterEntry(mUnk_54c, 33, mUnk_5c, 0, 0, 0, 0);
                 AdvancePositionByAngle();
                 if (mUnk_1d0.func_ov000_020a917c() != 0) {
                     mUnk_3f4.func_02019440(8, 0x40000000, 0x1000, 0);

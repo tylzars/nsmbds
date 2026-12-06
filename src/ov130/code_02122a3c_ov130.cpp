@@ -71,7 +71,7 @@ Unk02139700 data_ov130_02139700;
 u8 data_ov130_0213963c;
 s8 data_ov130_02139634;
 u8 data_ov130_02139630;
-u8 data_ov130_02139638;
+u8 gIsVolumeMuted;
 NNSSndHeap *data_ov130_02139650;
 s32 data_ov130_0213964c;
 s32 data_ov130_02139644;
@@ -88,7 +88,7 @@ NNSSndArc data_ov130_02139670;
 u8 data_ov130_02139c60[0x1000];
 
 void MoveVolumeUnlessMuted(NNSSndHandle *a, s32 b, s32 c) {
-    if (data_ov130_02139638 != 0) {
+    if (gIsVolumeMuted != 0) {
         b = 0;
         c = b;
     }
@@ -121,11 +121,11 @@ void InitSoundEngine(s32 a) {
     NNS_SndCaptureCreateThread(2);
     NNS_SndCaptureStartOutputEffect(data_ov130_02139c60, (void *) 0x1000, 0);
     data_0208b57c = 0;
-    data_0208b578 = 1;
+    gIsSoundEngineReady = 1;
 }
 
 void AdvanceSound(void) {
-    if (data_0208b578 == 0) {
+    if (gIsSoundEngineReady == 0) {
         return;
     }
     func_ov130_02123534();
@@ -364,7 +364,7 @@ void func_ov130_02122f60(void) {
 }
 
 s32 StartSeqArcGated(void *a, u32 b, s32 c) {
-    if (data_0208b578 == 0) {
+    if (gIsSoundEngineReady == 0) {
         return 1;
     }
     return NNS_SndArcPlayerStartSeqArc(a, b, c);

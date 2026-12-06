@@ -4298,7 +4298,7 @@ void UnkStruct_020b2408::func_ov000_020b1510(s32 a) {
     mUnk_468 = h;
     mUnk_46a = h + 0x1d0;
     d = d - e;
-    q = (Unk020b063cA *) func_0204d66c(0x41, 0);
+    q = (Unk020b063cA *) FindNextObjectOfKind(0x41, 0);
     if (q != 0) {
         if (q->mUnk_60 == 0x878000) {
             q->mUnk_60 = q->mUnk_60 - (d & -0x10000);
@@ -4544,15 +4544,15 @@ u16 UnkStruct_020b2408::func_ov000_020b0c48(u16 a, u16 b, u16 c, s32 d) {
 void UnkStruct_020b2408::func_ov000_020b0be4(s32 a) {
     UnkStruct_0201325c *p;
 
-    p = func_0204d66c(a, 0);
+    p = FindNextObjectOfKind(a, 0);
     if (p == 0) {
         return;
     }
     p->RequestEnd();
-    p = func_0204d66c(a, p);
+    p = FindNextObjectOfKind(a, p);
     while (p != 0) {
         p->RequestEnd();
-        p = func_0204d66c(a, p);
+        p = FindNextObjectOfKind(a, p);
     }
 }
 
@@ -6099,7 +6099,7 @@ void UnkStruct_020b2408::func_ov000_020ad594(UnkStruct_020391e8 *b) {
     }
     p = &mUnk_a93c;
     d = ((AdvanceRandomAndSetCaller() & 0x7fff) << 3) >> 15;
-    if (func_020437f4(&p->mUnk_04, mUnk_a93c.mUnk_00, p->mUnk_08, p->mUnk_0c, p->mUnk_10) == 0) {
+    if (ApproachTargetValueByFraction(&p->mUnk_04, mUnk_a93c.mUnk_00, p->mUnk_08, p->mUnk_0c, p->mUnk_10) == 0) {
         return;
     }
     if (p->mUnk_00 != 0) {

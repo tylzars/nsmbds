@@ -142,11 +142,11 @@ public:
     /* 12 */ s16 mUnk_12;
 };
 
-void func_0204d598(void);
+void UpdateObjectLists(void);
 UnkStruct_0201325c *func_0204d630(s32 a, UnkStruct_0201325c *b);
-UnkStruct_0201325c *func_0204d66c(s32 a, UnkStruct_0201325c *b);
+UnkStruct_0201325c *FindNextObjectOfKind(s32 kind, UnkStruct_0201325c *previous);
 UnkStruct_0201325c *func_0204d6a8(s32 a);
-s32 func_0204d6ec(s32 a);
+s32 LookupLoopProcName(s32 loopNumber);
 void SetTrackMuteByFlag(s32 a);
 s32 CreatePlayerHeapAndSaveState(void);
 void SetCurrentSoundArchive(s32 a);
@@ -155,15 +155,15 @@ void SetThreePlayersPlayableSeqCount(s32 a);
 void func_0204db48(s32 *a);
 extern "C" {
 BOOL func_0204dc2c(s32 a, s32 b, s32 c);
-s32 func_0204dc48(s32 a);
+s32 ComputeAbsoluteValue(s32 a);
 s32 func_0204dc54(s32 a, s32 b, s32 c);
 s32 func_0204dc6c(s32 a, s32 b, s32 c);
 void SetAndMovePlayerVolume(s32 a, s32 b);
 }
 void SetCaptureOutputEffectUnguarded(u32 a);
 void func_0204dd00(s32 a);
-void func_0204dd74(s32 a, s32 b);
+void StopMatchingSeqArcSlots(s32 a, s32 b);
 
 extern Unk0204d2acN *data_0208faf8;
 extern u32 data_0208fb04;
-extern Unk0204d2acD *data_0208fb08;
+extern Unk0204d2acD *gCurrentObject;

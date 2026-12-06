@@ -60,7 +60,7 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     if ((c != 0 && data_ov129_02121bd8 > 2) || (c == 0 && data_ov129_02121bcc > 2)) {
         return NULL;
     }
-    Unk02044280 d = a->func_02044280(b);
+    Unk02044280 d = a->ComputeDifference(b);
     if (func_ov129_020c5a38_inline((s16 *) &d) < 8) {
         return NULL;
     }
@@ -93,17 +93,18 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
             for (s32 m = 0; m < data_ov129_02121bc8; m++) {
                 if (l != m && data_ov129_02121bf0[m]->mUnk_344 != 0 && c == data_ov129_02121bf0[m]->mUnk_334 &&
                     data_ov129_02121bf0[m]->mUnk_344 == 1) {
-                    Unk02044280 n = b->func_02044280(a);
-                    Unk02044280 o = data_ov129_02121bf0[m]->mUnk_68.func_02044280(a);
-                    Unk02044280 p = data_ov129_02121bf0[m]->mUnk_6c.func_02044280(a);
+                    Unk02044280 n = b->ComputeDifference(a);
+                    Unk02044280 o = data_ov129_02121bf0[m]->mUnk_68.ComputeDifference(a);
+                    Unk02044280 p = data_ov129_02121bf0[m]->mUnk_6c.ComputeDifference(a);
                     if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
                             (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
                         0) {
-                        Unk02044280 q = data_ov129_02121bf0[m]->mUnk_6c.func_02044280(&data_ov129_02121bf0[m]->mUnk_68);
+                        Unk02044280 q =
+                            data_ov129_02121bf0[m]->mUnk_6c.ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
                         n = q;
-                        Unk02044280 r = a->func_02044280(&data_ov129_02121bf0[m]->mUnk_68);
+                        Unk02044280 r = a->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
                         o = r;
-                        Unk02044280 s = b->func_02044280(&data_ov129_02121bf0[m]->mUnk_68);
+                        Unk02044280 s = b->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
                         p = s;
                         if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
                                 (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=

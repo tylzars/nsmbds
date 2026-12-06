@@ -239,7 +239,7 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
     }
     func_v30();
     mUnk_5c = 600;
-    mUnk_60 = 15;
+    mObjPaletteIndex = 15;
     return 1;
 }
 

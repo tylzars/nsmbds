@@ -207,7 +207,7 @@ BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
             mUnk_120.func_ov000_020a4658();
             mUnk_4dc = 0xf0;
         } else if (v1 == 1) {
-            s32 v2 = func_020437f4(&mScale.x, mUnk_4e5 != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);
+            s32 v2 = ApproachTargetValueByFraction(&mScale.x, mUnk_4e5 != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);
             mScale.z = mScale.x;
             mScale.y = mScale.z;
             if (v2 == 0) {
@@ -234,7 +234,7 @@ BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
                 break;
             default:
                 func_ov087_0217ee2c();
-                s32 v2 = func_020437f4(&mScale.x, 0x1200, 0x200, 0x1000, 0x10);
+                s32 v2 = ApproachTargetValueByFraction(&mScale.x, 0x1200, 0x200, 0x1000, 0x10);
                 mScale.z = mScale.x;
                 mScale.y = mScale.z;
                 if (v2 == 0) {

@@ -569,14 +569,14 @@ void UnkStruct_02099be0::NotifyDealCycleReached() {}
 void UnkStruct_02099be0::ProcessCreateResult(s32 a) {
     if (a == 2) {
         gSceneForwarder.mScene = this;
-        data_0208b5e4 = &gSceneForwarder;
+        gSceneHooks = &gSceneForwarder;
     }
     UnkStruct_0203d2d0::ProcessCreateResult(a);
 }
 
 void UnkStruct_02099be0::ProcessDeleteResult(s32 a) {
     if (a == 2) {
-        data_0208b5e4 = 0;
+        gSceneHooks = 0;
         gSceneForwarder.mScene = 0;
     }
     UnkStruct_0203d2d0::ProcessDeleteResult(a);

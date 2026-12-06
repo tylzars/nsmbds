@@ -86,8 +86,8 @@ s32 UnkStruct_020ceb64::TryInitOnCreate() {
     mUnk_6c = 0;
     mUnk_66 = 0;
     func_02006674(1);
-    data_0208b658.mUnk_0c = 0;
+    gObjectFade.mUnk_0c = 0;
     func_02024ad0(&mUnk_70);
-    gSecondStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
+    gSecondStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) LoadOverlayAndSetHandlers, 0, 15, NULL, 0x1000);
     return TRUE;
 }

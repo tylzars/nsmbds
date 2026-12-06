@@ -169,7 +169,7 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
 
 s32 UnkStruct_02138af8::AdvanceOnExecute() {
     mUnk_338 += 0x800;
-    data_0208b5cc = (mUnk_338 >> 12) & 0x1ff;
+    gMainBg1ScrollX = (mUnk_338 >> 12) & 0x1ff;
     mUnk_2f4.UpdateItem();
     mUnk_64.UpdateItem();
     for (s32 v1 = 0; v1 < 4; v1++) {

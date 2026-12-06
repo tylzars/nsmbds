@@ -124,7 +124,7 @@ void UnkStruct_02186384::func_ov099_021858d8() {
         mUnk_49c = mUnk_49c - 1;
         return;
     }
-    if (func_020437f4(&mScale.y, a, b, 0x800, 0x10) == 0) {
+    if (ApproachTargetValueByFraction(&mScale.y, a, b, 0x800, 0x10) == 0) {
         mUnk_49c = 4;
     }
 }
@@ -160,7 +160,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
         mUnk_49c = mUnk_49c - 1;
         return;
     }
-    if (func_020437f4(&mScale.y, a, b, 0x800, 0x10) != 0) {
+    if (ApproachTargetValueByFraction(&mScale.y, a, b, 0x800, 0x10) != 0) {
         return;
     }
     if (mUnk_2bd != 0) {

@@ -48,7 +48,7 @@ s32 UnkStruct_02126a38::TryPassCreateGate() {
     data_0208b594 = 2;
     data_0208b590 = 2;
     func_02023ba8(0, 0);
-    func_02023b58(0, 0);
+    SetSubBg1Scroll(0, 0);
     return 1;
 }
 

@@ -134,8 +134,8 @@ BOOL func_02043d5c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
     return FALSE;
 }
 
-s16 func_02043d30(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
-    return func_02043b6c(b->x - a->x, b->z - a->z);
+s16 ComputeAngleToPointXZ(UnkStruct_02039208 *startPoint, UnkStruct_02039208 *endPoint) {
+    return func_02043b6c(endPoint->x - startPoint->x, endPoint->z - startPoint->z);
 }
 
 void func_02043d10(void) {
@@ -360,7 +360,7 @@ static inline s32 func_020437f4_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-s32 func_020437f4(s32 *a, s32 b, s32 c, s32 d, s32 e) {
+s32 ApproachTargetValueByFraction(s32 *a, s32 b, s32 c, s32 d, s32 e) {
     s32 f;
     s32 g;
 
@@ -440,7 +440,7 @@ BOOL func_02043750(s32 a, s32 b, s32 c) {
     }
 }
 
-s32 func_02043674(s16 *a, s32 b, s32 c, s32 d, s32 e) {
+s32 ApproachTargetAngleByDivisor(s16 *a, s32 b, s32 c, s32 d, s32 e) {
     s16 f;
     s32 g;
     f = b - *a;
@@ -570,11 +570,11 @@ s8 func_020433e0(s8 *a) {
     return *a;
 }
 
-u8 func_020433c8(u8 *a) {
-    if (*a != 0) {
-        *a = *a - 1;
+u8 DecrementByteUnlessZero(u8 *counter) {
+    if (*counter != 0) {
+        *counter = *counter - 1;
     }
-    return *a;
+    return *counter;
 }
 
 s16 func_020433b0(s16 *a) {

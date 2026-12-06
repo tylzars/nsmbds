@@ -73,7 +73,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
             if (mUnk_524 != 5 && mUnk_524 != 8) {
                 UnkStruct_02039208 a;
                 if ((u32) (mUnk_524 - 6) <= 1) {
-                    UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_0204d66c(0x109, 0);
+                    UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) FindNextObjectOfKind(0x109, 0);
                     UnkStruct_02039208 *w = &p->mUnk_5c;
                     mUnk_4f8.x = w->x;
                     mUnk_4f8.y = w->y;
@@ -85,7 +85,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
                     a.x = a.x + 0xd0000;
                     a.y = a.y - 0x30000;
                 } else {
-                    UnkStruct_02146aec *p = (UnkStruct_02146aec *) func_0204d66c(0x10a, 0);
+                    UnkStruct_02146aec *p = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
                     UnkStruct_02039208 *w = &p->mUnk_5c;
                     mUnk_4f8.x = w->x;
                     mUnk_4f8.y = w->y;
@@ -144,7 +144,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
                 StopSeqAndClearRequest(30);
                 data_ov000_020ca898 |= 0x10;
                 if (mUnk_524 == 5) {
-                    UnkStruct_020986e0 *t = (UnkStruct_020986e0 *) func_0204d66c(43, 0);
+                    UnkStruct_020986e0 *t = (UnkStruct_020986e0 *) FindNextObjectOfKind(43, 0);
                     UnkStruct_02039208 *w = &t->mUnk_5c;
                     s32 x = w->x;
                     s32 y = w->y;

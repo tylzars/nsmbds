@@ -369,20 +369,20 @@ void PrintHaltScreenInfo(void) {
         func_020063ac(&a, b + 0x144, "GAME CARD is pulled out");
         return;
     }
-    c = data_020852a8;
+    c = gLoopProcNumber;
     if (c != 0 && c < 6) {
-        func_02006370(&a, b + 0xc0, "LoopProc %1u:%s", c, func_0204d6ec(c));
+        func_02006370(&a, b + 0xc0, "LoopProc %1u:%s", c, LookupLoopProcName(c));
     }
     d = 0xffff;
-    if (data_0208fb08 != NULL) {
-        if (data_0208fb08->mUnk_08 != NULL) {
-            d = data_0208fb08->mUnk_08->mUnk_0c;
+    if (gCurrentObject != NULL) {
+        if (gCurrentObject->mUnk_08 != NULL) {
+            d = gCurrentObject->mUnk_08->mUnk_0c;
         }
     } else {
-        d = data_0208faf0;
+        d = gCreatingObjectId;
     }
     if (d != 0xffff) {
-        func_02006370(&a, b + 0xe0, "ProfName[%d]Step[%u]", d, data_0208fae8);
+        func_02006370(&a, b + 0xe0, "ProfName[%d]Step[%u]", d, gCreatingObjectStep);
     }
     u32 *const e = gRegisterSnapshot;
     if (e != NULL) {

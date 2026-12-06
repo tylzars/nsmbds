@@ -85,7 +85,7 @@ BOOL Crow::func_ov038_021429cc() {
         }
         mUnk_9c.mUnk_06 = data_ov038_021432cc[mUnk_2bd] + (mUnk_4d8 >> 12);
         if (mUnk_9c.mUnk_08 != -0x4000) {
-            if (func_02043674(&mUnk_9c.mUnk_08, -0x4000, 0x40, 0x200, 0x40) == 0) {
+            if (ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_08, -0x4000, 0x40, 0x200, 0x40) == 0) {
                 mUnk_9c.mUnk_08 = -0x4000;
             }
         }

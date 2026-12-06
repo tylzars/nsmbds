@@ -25,7 +25,7 @@ extern u64 _ll_udiv(u64 a, u64 b);
 #include "autoload_3/data_0208fb98.h"
 extern s32 (*data_0208fafc)(u16 a);
 extern void (*data_0208fb00)(u16 a);
-extern s32 data_020852a8;
+extern s32 gLoopProcNumber;
 extern Unk01ffd524FnB data_02085228;
 extern Unk01ffd524FnA data_02085230;
 extern Unk01ffd524FnA data_02085238;
@@ -35,7 +35,7 @@ extern Unk01ffd524FnB data_02085250;
 
 extern s32 data_0208027c[];
 
-void func_0204dd74(s32 a, s32 b) {
+void StopMatchingSeqArcSlots(s32 a, s32 b) {
     s32 i;
     Unk0204de10 *p;
 
@@ -70,16 +70,16 @@ void func_0204dd00(s32 a) {
 }
 
 void SetAndMovePlayerVolume(s32 a, s32 b) {
-    data_0208fbf4 = a;
+    gPlayerVolume = a;
     if (func_0204e3f8() == 0) {
         return;
     }
-    NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, data_0208fbf4, b);
+    NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, gPlayerVolume, b);
 }
 
 void SetCaptureOutputEffectUnguarded(u32 a) {
     NNS_SndCaptureChangeOutputEffect(a);
-    data_0208fbc8 = a;
+    gCaptureOutputEffect = a;
 }
 
 s32 func_0204dc6c(s32 a, s32 b, s32 c) {
@@ -110,7 +110,7 @@ s32 func_0204dc54(s32 a, s32 b, s32 c) {
     return a;
 }
 
-s32 func_0204dc48(s32 a) {
+s32 ComputeAbsoluteValue(s32 a) {
     if (a < 0) {
         a = -a;
     }
@@ -182,11 +182,11 @@ void func_0204dad8(s32 a) {
 void SetCurrentSoundArchive(s32 a) {
     switch (a) {
         case 0:
-            data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fc28);
+            gCurrentSoundArchive = NNS_SndArcSetCurrent(&data_0208fc28);
             data_0208fba8 = 1;
             break;
         case 1:
-            data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
+            gCurrentSoundArchive = NNS_SndArcSetCurrent(&data_0208fcb8);
             break;
     }
 }
@@ -324,8 +324,8 @@ Unk0204d2acA *Unk0204d7b4::func_0204d6fc(s32 b, Unk0204d2acA *c) {
     return 0;
 }
 
-s32 func_0204d6ec(s32 a) {
-    return data_0208027c[a];
+s32 LookupLoopProcName(s32 loopNumber) {
+    return data_0208027c[loopNumber];
 }
 
 s32 Unk0204d2acN::func_0204d6dc() {
@@ -338,8 +338,8 @@ UnkStruct_0201325c *func_0204d6a8(s32 a) {
     return r != 0 ? r->mUnk_08 : 0;
 }
 
-UnkStruct_0201325c *func_0204d66c(s32 a, UnkStruct_0201325c *b) {
-    Unk0204d2acA *r = data_0208fb0c.func_0204d758(a, b != 0 ? &b->mUnk_14 : 0);
+UnkStruct_0201325c *FindNextObjectOfKind(s32 kind, UnkStruct_0201325c *previous) {
+    Unk0204d2acA *r = data_0208fb0c.func_0204d758(kind, previous != 0 ? &previous->mUnk_14 : 0);
 
     return r != 0 ? r->mUnk_10 : 0;
 }
@@ -350,34 +350,34 @@ UnkStruct_0201325c *func_0204d630(s32 a, UnkStruct_0201325c *b) {
     return r != 0 ? r->mUnk_10 : 0;
 }
 
-void func_0204d598(void) {
-    data_020852a8 = 4;
+void UpdateObjectLists(void) {
+    gLoopProcNumber = 4;
     data_0208fb28.func_0204d46c();
-    data_020852a8 = 2;
+    gLoopProcNumber = 2;
     data_0208fb48.func_0204d46c();
-    data_020852a8 = 3;
+    gLoopProcNumber = 3;
     data_0208fb18.func_0204d46c();
-    data_020852a8 = 5;
+    gLoopProcNumber = 5;
     data_0208fb38.func_0204d46c();
-    data_020852a8 = 1;
+    gLoopProcNumber = 1;
     data_0208fb0c.func_0204d7b4();
-    data_020852a8 = 0;
+    gLoopProcNumber = 0;
 }
 
 Unk0204d2acC::~Unk0204d2acC() {
-    if (data_0208fb08 == this) {
-        data_0208fb08 = 0;
+    if (gCurrentObject == this) {
+        gCurrentObject = 0;
     }
 }
 
 Unk0204d2acB::~Unk0204d2acB() {
-    if (data_0208fb08 == this) {
-        data_0208fb08 = 0;
+    if (gCurrentObject == this) {
+        gCurrentObject = 0;
     }
 }
 
 extern s32 data_02085224;
-extern s32 data_020852a8;
+extern s32 gLoopProcNumber;
 
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 
@@ -420,7 +420,7 @@ BOOL Unk0204d46c::func_0204d46c() {
         m = &mUnk_08;
         while (p != 0) {
             Unk0204d2acD *v1;
-            data_0208fb08 = p;
+            gCurrentObject = p;
             t = (u8 *) p->mUnk_08 + (m->mUnk_04 >> 1);
             v1 = p->mUnk_04;
             if (m->mUnk_04 & 1) {
@@ -432,7 +432,7 @@ BOOL Unk0204d46c::func_0204d46c() {
             p = v1;
         }
     }
-    data_0208fb08 = p;
+    gCurrentObject = p;
     return 1;
 }
 
@@ -492,7 +492,7 @@ void UnkStruct_0201325c::ProcessCreateResult(s32 a) {
         return;
     }
     func_02043920(&data_0208fb48, &mUnk_14.mUnk_14);
-    b = data_020852a8 == 3;
+    b = gLoopProcNumber == 3;
     if (b) {
         mUnk_10 = 1;
         return;
@@ -703,7 +703,7 @@ void UnkStruct_0201325c::func_0204cc04() {
         return;
     }
     if (mUnk_10 == 0 && (s64) ((s32) (mUnk_0e == 0))) {
-        a = data_020852a8 == 2;
+        a = gLoopProcNumber == 2;
         if (a) {
             mUnk_11 = 1;
             return;
@@ -751,24 +751,24 @@ void func_0204ca80(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
 UnkStruct_0201325c *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
     UnkStruct_0201325c *r;
 
-    data_0208faf0 = a;
-    data_0208fae8 = 1;
+    gCreatingObjectId = a;
+    gCreatingObjectStep = 1;
     if (func_0204c974(a) == 3) {
         return 0;
     }
-    data_0208fae8 = 2;
+    gCreatingObjectStep = 2;
     func_0204ca80(a, b, c, d);
-    data_0208fae8 = 3;
+    gCreatingObjectStep = 3;
     r = data_0208fb98[a]->mUnk_00.mUnk_00();
     if (r == 0) {
-        data_0208fae8 = 0;
-        data_0208faf0 = 0xffff;
+        gCreatingObjectStep = 0;
+        gCreatingObjectId = 0xffff;
         return 0;
     }
-    data_0208fae8 = 4;
+    gCreatingObjectStep = 4;
     r->func_0204cc04();
-    data_0208fae8 = 0;
-    data_0208faf0 = 0xffff;
+    gCreatingObjectStep = 0;
+    gCreatingObjectId = 0xffff;
     return r;
 }
 
@@ -921,13 +921,13 @@ Unk0204d46c data_0208fb48(data_020852dc);
 Unk0204d46c data_0208fb18(data_020852fc);
 u8 data_0208faec;
 s32 (*data_0208fafc)(u16 a);
-u8 data_0208fae8;
-u16 data_0208faf0;
+u8 gCreatingObjectStep;
+u16 gCreatingObjectId;
 u32 data_0208fb04;
 void (*data_0208fb00)(u16 a);
 u16 data_0208faf4;
 Unk0204d2acN *data_0208faf8;
 Unk0204d46c data_0208fb38(data_020852cc);
-Unk0204d2acD *data_0208fb08;
+Unk0204d2acD *gCurrentObject;
 Unk0204d46c data_0208fb28(data_020852e4);
 UnkStruct_02003128 data_0208fb58[8];

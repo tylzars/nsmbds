@@ -31,7 +31,7 @@ UnkStruct_0203d330 *func_0202584c(void) {
     return new UnkStruct_0203d330();
 }
 
-void func_02025808(s32 a) {
+void LoadTwoOverlaysIfFlagSet(s32 a) {
     if (func_02009800() == 0) {
         return;
     }
@@ -40,10 +40,10 @@ void func_02025808(s32 a) {
     func_ov130_02122f84(4, 0);
 }
 
-void func_020257e0(s32 a) {
-    func_0202337c(0);
+void LoadOverlaysAndSetMenuLevel(s32 a) {
+    LoadOverlayAndSetHandlers(0);
     SetMenuLevel(2);
-    func_02025808(0);
+    LoadTwoOverlaysIfFlagSet(0);
 }
 
 s32 UnkStruct_0203d330::TryInitOnCreate() {
@@ -108,64 +108,64 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     func_020246f4();
     func_020246d0();
-    mUnk_6c = 0;
-    data_0208b658.mUnk_0c = 0x7fff;
+    mState = 0;
+    gObjectFade.mUnk_0c = 0x7fff;
     InitTextRendering();
     SetupTextTargetsAndClearMap((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 0x264, 24, 4);
     RenderTextToScreenMap(0x97, 0, 0, 1, 0);
-    mUnk_74 = 180;
-    mUnk_70 = 0;
-    mUnk_64 = NULL;
-    mUnk_68 = 0;
-    mUnk_76 = 0;
-    mUnk_78 = 0;
-    mUnk_79 = 0;
+    mTimer = 180;
+    mStateCounter = 0;
+    mElements = NULL;
+    mScrollPosX = 0;
+    mElementSetupFrames = 0;
+    mSetupElementCount = 0;
+    mHasElements = 0;
     func_02006674(1);
     return 1;
 }
 
 s32 UnkStruct_0203d330::AdvanceOnExecute() {
 
-    mUnk_68 += 0x800;
-    data_0208b5cc = (mUnk_68 >> 12) & 0x1ff;
-    if (mUnk_64 != NULL) {
+    mScrollPosX += 0x800;
+    gMainBg1ScrollX = (mScrollPosX >> 12) & 0x1ff;
+    if (mElements != NULL) {
         s32 i;
         for (i = 0; i < 4; i++) {
-            mUnk_64[i].UpdateItem();
+            mElements[i].UpdateItem();
         }
-        if (mUnk_79 != 0) {
-            mUnk_76++;
-            if (mUnk_78 < data_02088804) {
-                if (mUnk_76 == 1) {
+        if (mHasElements != 0) {
+            mElementSetupFrames++;
+            if (mSetupElementCount < data_02088804) {
+                if (mElementSetupFrames == 1) {
                     UnkStruct_020391e8 a(0x80000, 0x60000);
                     UnkStruct_020391e8 b(0x80000, 0x60000);
-                    mUnk_64[data_020887f0].func_ov130_021244e8(&b, 0x20000);
-                } else if (mUnk_76 == 180) {
+                    mElements[data_020887f0].func_ov130_021244e8(&b, 0x20000);
+                } else if (mElementSetupFrames == 180) {
                     s32 j;
-                    mUnk_78 = data_02088804;
-                    for (j = 0; j < mUnk_78; j++) {
-                        mUnk_64[j].func_ov130_02123c98();
-                        mUnk_64[j].func_ov130_02123e18();
+                    mSetupElementCount = data_02088804;
+                    for (j = 0; j < mSetupElementCount; j++) {
+                        mElements[j].func_ov130_02123c98();
+                        mElements[j].func_ov130_02123e18();
                     }
                 }
             }
         }
     } else if (func_02023370()) {
         s32 k;
-        mUnk_64 = new UnkStruct_02123db0[4];
+        mElements = new UnkStruct_02123db0[4];
         for (k = 0; k < 4; k++) {
-            mUnk_64[k].func_ov130_02123d8c(k);
+            mElements[k].func_ov130_02123d8c(k);
         }
-        mUnk_79 = 1;
+        mHasElements = 1;
     }
-    switch (mUnk_6c) {
+    switch (mState) {
         case 0:
             if (func_0202509c_inline()) {
-                func_0200ee9c(func_020257e0, 0, 90, 2);
-                mUnk_6c = 1;
+                func_0200ee9c(LoadOverlaysAndSetMenuLevel, 0, 90, 2);
+                mState = 1;
             } else {
-                mUnk_70++;
-                if (mUnk_70 >= 900) {
+                mStateCounter++;
+                if (mStateCounter >= 900) {
                     data_0208883c |= 0x8000;
                 }
             }
@@ -173,11 +173,11 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
         case 1:
             if (func_0200ee40(-1)) {
                 func_0200e7c4(0);
-                mUnk_6c = 2;
-                mUnk_70 = 60;
+                mState = 2;
+                mStateCounter = 60;
             } else {
-                mUnk_70++;
-                if (mUnk_70 >= 0x1518) {
+                mStateCounter++;
+                if (mStateCounter >= 0x1518) {
                     data_0208883c |= 0x8000;
                 }
             }
@@ -188,17 +188,17 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
                 func_0200e748();
                 func_0200ee9c(func_ov130_02122770, 0, 90, 1);
                 data_ov130_02137de4 = 0x14a;
-                mUnk_6c = 4;
+                mState = 4;
             } else {
-                mUnk_70--;
-                if (mUnk_70 == 0) {
+                mStateCounter--;
+                if (mStateCounter == 0) {
                     data_0208883c |= 0x8000;
                 }
             }
             break;
         case 4:
             RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0x7fff);
-            mUnk_6c = 5;
+            mState = 5;
             break;
     }
     return 1;

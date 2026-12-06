@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
-extern u8 data_ov130_02139638;
+extern u8 gIsVolumeMuted;
 
 void SetPlayableSeqCounts(void);
 void ClearPlayableSeqCounts(void);
@@ -13,15 +13,15 @@ void AdvanceSound(void);
 void func_ov130_02123904(void);
 
 BOOL func_02023370(void);
-void func_0202337c(u32 a);
-void func_02023434(void);
+void LoadOverlayAndSetHandlers(u32 a);
+void InitAndRunMainLoop(void);
 void KeyHistoryMainLoop(void);
-void func_02023544(void);
-s32 func_02023630(void);
-s32 func_0202364c(void);
+void InitSystemBeforeMainLoop(void);
+s32 AdvanceSoundIfReady(void);
+s32 UnmuteAndSetSeqCounts(void);
 s32 func_02023664(void);
 s32 func_02023670(void);
 s32 func_0202367c(s32 a, s32 b);
-s32 func_020236a4(void);
+s32 MuteAndClearSeqCounts(void);
 
-extern u8 data_0203cfe4[8];
+extern u8 gBackupString[8];

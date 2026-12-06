@@ -322,7 +322,7 @@ s32 UnkStruct_0216ded8::TryInitOnCreate() {
         mUnk_5bc = 0;
         func_ov054_0215a29c();
         if (mKind >= 4) {
-            UnkStruct_0201325c *v3 = func_0204d66c(0xf2, 0);
+            UnkStruct_0201325c *v3 = FindNextObjectOfKind(0xf2, 0);
             if (v3 != 0) {
                 v3->RequestEnd();
             }

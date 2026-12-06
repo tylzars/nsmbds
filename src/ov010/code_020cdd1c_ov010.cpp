@@ -143,7 +143,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
         s16 t = data_ov010_02123c88[i].mUnk_08;
         v.y = v.y + (data_ov010_02123c88[i].mUnk_04 - 0x1000);
         mUnk_110.ApproachTarget(&v, 0x110, 0x1000000, 0x100);
-        func_020437f4(&mUnk_128, mUnk_12c, 0x110, 0x1000000, 0x100);
+        ApproachTargetValueByFraction(&mUnk_128, mUnk_12c, 0x110, 0x1000000, 0x100);
         if ((data_ov000_020ca8c0 & 0x200) != 0) {
             func_020433f8((s16 *) &mUnk_130, t, 0x100);
         }

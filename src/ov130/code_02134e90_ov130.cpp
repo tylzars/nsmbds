@@ -77,7 +77,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 a) {
         func_02024ad0(&data_ov130_0213ad08);
         data_ov130_0213ad08.func_ov130_02135230(0);
         data_ov130_0213ace4 = 1;
-        data_0203d318 = data_ov130_02139100[a];
+        gNextObjectId = data_ov130_02139100[a];
         data_ov130_02137de0 = 28;
         data_ov130_02137dec = 0;
         data_ov130_02137df0 = 0;

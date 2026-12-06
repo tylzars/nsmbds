@@ -203,7 +203,7 @@ void func_ov130_0212284c(s32 a) {
 
 void func_ov130_021227a0(s32 a) {
     u16 v1 = data_0203d31c;
-    u16 v2 = data_0203d318;
+    u16 v2 = gNextObjectId;
     Unk0201f3a4B *v3 = 0;
     if (v1 != v2) {
         v3 = data_0208fb98[v2];

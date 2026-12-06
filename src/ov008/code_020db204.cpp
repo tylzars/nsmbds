@@ -221,7 +221,7 @@ s32 UnkStruct_020db204::DrawObject() {
             }
         } else {
             UnkStruct_02039208 v3(data_ov008_020ee48c.x, data_ov008_020ee48c.y, data_ov008_020ee48c.z);
-            mRemainingDistance = func_020437f4(&mNodePos.x, v3.x, 0x200, 0x10000, 0x4400);
+            mRemainingDistance = ApproachTargetValueByFraction(&mNodePos.x, v3.x, 0x200, 0x10000, 0x4400);
         }
         data_ov008_020ee48c.x = mNodePos.x;
         data_ov008_020ee48c.y = 0;

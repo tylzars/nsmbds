@@ -391,7 +391,7 @@ void UnkStruct_0215ae64::func_ov052_021554dc() {
     if (mUnk_144 != 0) {
         return;
     }
-    func_020437f4(&mUnk_12c.mUnk_08, 0, 0x400, 0x28000, 0x5000);
+    ApproachTargetValueByFraction(&mUnk_12c.mUnk_08, 0, 0x400, 0x28000, 0x5000);
 }
 
 s32 UnkStruct_0215ae64::AdvanceOnExecute() {
@@ -678,7 +678,7 @@ void UnkStruct_0215ae64::func_ov052_02154bb4() {
 }
 
 void UnkStruct_0215ae64::func_ov052_02154b64() {
-    if (func_020437f4(&mUnk_12c.mUnk_08, -0xa000, 0x300, 0x28000, 0x3000) == 0) {
+    if (ApproachTargetValueByFraction(&mUnk_12c.mUnk_08, -0xa000, 0x300, 0x28000, 0x3000) == 0) {
         mState = 13;
     }
     mUnk_138.mUnk_04 = mUnk_12c.mUnk_04;
@@ -686,7 +686,7 @@ void UnkStruct_0215ae64::func_ov052_02154b64() {
 }
 
 void UnkStruct_0215ae64::func_ov052_02154af4() {
-    if (func_020437f4(&mUnk_12c.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
+    if (ApproachTargetValueByFraction(&mUnk_12c.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
         MI_CpuCopy8((void *) 0x050004ba, (void *) 0x050004b4, 6);
         mState = 5;
         func_ov052_02155b00();
@@ -860,7 +860,7 @@ void UnkStruct_0215ae64::func_ov052_0215459c() {
 }
 
 void UnkStruct_0215ae64::func_ov052_0215454c() {
-    if (func_020437f4(&mUnk_12c.mUnk_08, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
+    if (ApproachTargetValueByFraction(&mUnk_12c.mUnk_08, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
         mState = 0x10;
     }
     mUnk_138.mUnk_04 = mUnk_12c.mUnk_04;
@@ -868,7 +868,7 @@ void UnkStruct_0215ae64::func_ov052_0215454c() {
 }
 
 void UnkStruct_0215ae64::AdvanceEaseOffsetAndRestoreSubBg1() {
-    if (func_020437f4(&mUnk_12c.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
+    if (ApproachTargetValueByFraction(&mUnk_12c.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
         func_ov052_02155b00();
         mUnk_12c.mUnk_04 = 0;
         MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
@@ -1230,7 +1230,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     RunCallbacksAndSavePaletteState();
     data_02087710 = (Unk02087710 *) data_02087700;
     data_ov000_020cad40->LoadFilesAndUploadBgPalettes();
-    func_020232f8((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6cd));
+    SetEmitterResourceFile((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6cd));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
     data_ov000_020ca8cc = func_02009c64(func_02017190(4), 0);
 }

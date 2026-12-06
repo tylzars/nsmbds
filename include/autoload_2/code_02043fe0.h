@@ -6,7 +6,7 @@ class UnkStruct_020391e8;
 class UnkStruct_02039208;
 
 struct Unk02044280 {
-    Unk02044280 func_02044280(Unk02044280 *c);
+    Unk02044280 ComputeDifference(Unk02044280 *c);
     Unk02044280() {}
     Unk02044280(s16 a, s16 b) {
         mUnk_00 = a;

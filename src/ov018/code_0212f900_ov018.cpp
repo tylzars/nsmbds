@@ -252,9 +252,9 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
                         u.x = u.x - 0x10000;
                     }
                 }
-                func_02022134(8, u);
-                func_02022134(9, u);
-                func_02022134(10, u);
+                CreateSecondEmitterAt(8, u);
+                CreateSecondEmitterAt(9, u);
+                CreateSecondEmitterAt(10, u);
                 StartSoundId(0x151, &mUnk_5c);
             }
         } else {
@@ -544,9 +544,9 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
             StartShakeOnMatchingSlots(4, mUnk_2be);
             UnkStruct_02039208 w(mNodeOffsetPosition);
             w.y = w.y - 0x18000;
-            func_02022134(11, w);
-            func_02022134(12, w);
-            func_02022134(13, w);
+            CreateSecondEmitterAt(11, w);
+            CreateSecondEmitterAt(12, w);
+            CreateSecondEmitterAt(13, w);
             mUnk_cc.y = 0x3000;
         }
         if (mUnk_cc.y < 0) {
@@ -592,11 +592,11 @@ BOOL Bosspuku::func_ov018_02130b64(s32 a) {
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
         mUnk_3e6 = 1;
-        func_02022134(14, mUnk_5c);
-        func_02022134(15, mUnk_5c);
-        func_02022134(16, mUnk_5c);
-        func_02022134(17, mUnk_5c);
-        func_02022134(18, mUnk_5c);
+        CreateSecondEmitterAt(14, mUnk_5c);
+        CreateSecondEmitterAt(15, mUnk_5c);
+        CreateSecondEmitterAt(16, mUnk_5c);
+        CreateSecondEmitterAt(17, mUnk_5c);
+        CreateSecondEmitterAt(18, mUnk_5c);
         mUnk_57e = 1;
         mUnk_57f = 0;
         mCurrentFuncStep++;
@@ -708,12 +708,12 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                     func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
                     mUnk_53a = 3;
                     mUnk_590 = 0;
-                    func_02022134(0, v);
-                    func_02022134(1, v);
-                    func_02022134(2, v);
-                    func_02022134(3, v);
-                    func_02022134(4, v);
-                    func_02022134(5, v);
+                    CreateSecondEmitterAt(0, v);
+                    CreateSecondEmitterAt(1, v);
+                    CreateSecondEmitterAt(2, v);
+                    CreateSecondEmitterAt(3, v);
+                    CreateSecondEmitterAt(4, v);
+                    CreateSecondEmitterAt(5, v);
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
@@ -732,12 +732,12 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                     func_ov000_020a0b64(0x5d, 0, &y, 0, 0, 0);
                     mUnk_53a = 3;
                     mUnk_590 = 0;
-                    func_02022134(0, y);
-                    func_02022134(1, y);
-                    func_02022134(2, y);
-                    func_02022134(3, y);
-                    func_02022134(4, y);
-                    func_02022134(5, y);
+                    CreateSecondEmitterAt(0, y);
+                    CreateSecondEmitterAt(1, y);
+                    CreateSecondEmitterAt(2, y);
+                    CreateSecondEmitterAt(3, y);
+                    CreateSecondEmitterAt(4, y);
+                    CreateSecondEmitterAt(5, y);
                     func_02021f30();
                     RequestEndAndAdjustEntry(1);
                 }
@@ -792,8 +792,8 @@ BOOL Bosspuku::func_ov018_021303c4(s32 a) {
                 if (mUnk_508 == 0) {
                     StartSoundId(0x1b3, &mUnk_5c);
                 }
-                mUnk_508 = func_02022824(mUnk_508, 6, mUnk_5c, 0, 0, 0, func_02021cfc());
-                mUnk_50c = func_02022824(mUnk_50c, 7, mUnk_5c, 0, 0, 0, func_02021cfc());
+                mUnk_508 = KeepOrCreateSecondEmitterEntry(mUnk_508, 6, mUnk_5c, 0, 0, 0, GetEmitterKeeper());
+                mUnk_50c = KeepOrCreateSecondEmitterEntry(mUnk_50c, 7, mUnk_5c, 0, 0, 0, GetEmitterKeeper());
             }
         }
     }

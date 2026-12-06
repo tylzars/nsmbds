@@ -9,8 +9,8 @@ class UnkStruct_02024a90;
 
 struct Unk02139700;
 
-extern UnkStruct_02023920 data_0208b658;
-extern UnkStruct_02023a8c data_0208b640;
+extern UnkStruct_02023920 gObjectFade;
+extern UnkStruct_02023a8c gEndFade;
 extern UnkStruct_02024a90 data_0208b620;
 extern u8 data_ov130_021395e0;
 extern Unk02139700 data_ov130_02139700;
@@ -23,11 +23,11 @@ void func_ov130_021352d4(void);
 
 void func_02024ee8(void);
 void func_02024ee0(void);
-void func_02024e94(void);
+void ResetDisplayAndSetupG3xLight(void);
 BOOL RequestObjectIfChanged(u32 a, u32 b);
 void RequestObjectIfChangedWithValue(u32 a, u32 b, u32 c);
-void func_02024b7c(void);
-BOOL func_02024b18(void);
+void StartDisplayAndRequestObject(void);
+BOOL CreateRequestedObjectIfPending(void);
 
 class UnkStruct_0203d2d0 : public UnkStruct_0203bce0 {
 public:
@@ -44,7 +44,7 @@ public:
     virtual void ProcessDrawResult(s32 a);
 
     /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 60 */ s32 mObjPaletteIndex;
 };
 
 extern "C" {

@@ -13,14 +13,14 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
 
-    /* 64 */ UnkStruct_02123db0 *mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u16 mUnk_76;
-    /* 78 */ u8 mUnk_78;
-    /* 79 */ u8 mUnk_79;
+    /* 64 */ UnkStruct_02123db0 *mElements;
+    /* 68 */ s32 mScrollPosX;
+    /* 6c */ s32 mState;
+    /* 70 */ s32 mStateCounter;
+    /* 74 */ u16 mTimer;
+    /* 76 */ u16 mElementSetupFrames;
+    /* 78 */ u8 mSetupElementCount;
+    /* 79 */ u8 mHasElements;
     /* 7a */ u8 pad_7a[0x2];
 };
 
@@ -29,7 +29,7 @@ struct Unk0203d320 {
     u32 mUnk_04;
 };
 
-extern u16 data_0203d318;
+extern u16 gNextObjectId;
 extern u16 data_0203d31c;
 extern Unk0203d320 data_0203d320;
 

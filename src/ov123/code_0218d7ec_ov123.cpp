@@ -137,7 +137,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e8f4() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mStep == 0) {
-            UnkStruct_0201325c *v1 = func_0204d66c(0x86, 0);
+            UnkStruct_0201325c *v1 = FindNextObjectOfKind(0x86, 0);
             if (v1 != 0) {
                 mParent = (UnkStruct_ov123_0218c7c0 *) v1;
                 mParent->mChildHomeX[mChildIndex] = mHomePos.x;
@@ -267,7 +267,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e690() {
             }
             mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
         } else if (mStep == 3) {
-            UnkStruct_0201325c *v1 = func_0204d66c(0x86, 0);
+            UnkStruct_0201325c *v1 = FindNextObjectOfKind(0x86, 0);
             if (v1 != 0) {
                 mParent = (UnkStruct_ov123_0218c7c0 *) v1;
                 mStep = 4;
@@ -320,7 +320,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e414() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mStep == 0) {
-            UnkStruct_0201325c *v1 = func_0204d66c(0x86, 0);
+            UnkStruct_0201325c *v1 = FindNextObjectOfKind(0x86, 0);
             if (v1 != 0) {
                 mParent = (UnkStruct_ov123_0218c7c0 *) v1;
                 mStep = 1;

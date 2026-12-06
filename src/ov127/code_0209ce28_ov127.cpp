@@ -610,7 +610,7 @@ void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
     if (mIsFacingPoint != 0) {
         {
             UnkStruct_02039208 facingPoint(gFacingPoint.x, gFacingPoint.y, gFacingPoint.z);
-            facingAngle = func_02043d30((&mPos), (&facingPoint));
+            facingAngle = ComputeAngleToPointXZ((&mPos), (&facingPoint));
         }
         angleDifference = (facingAngle - mRotation.mUnk_06);
         if (angleDifference < -0x3000) {
@@ -672,7 +672,7 @@ void UnkStruct_0209dba8::StartNextPath() {
         target.x = nextPoint->x;
         target.y = nextPoint->y;
         target.z = nextPoint->z;
-        mTargetAngle = func_02043d30(&mPos, &target);
+        mTargetAngle = ComputeAngleToPointXZ(&mPos, &target);
     }
     mHandlerFunc = func_ov127_020b1a0c_inline();
 }
@@ -714,7 +714,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
             target.x = nextPoint->x;
             target.y = nextPoint->y;
             target.z = nextPoint->z;
-            mTargetAngle = func_02043d30(&mPos, &target);
+            mTargetAngle = ComputeAngleToPointXZ(&mPos, &target);
         } else {
             StartNextPath();
         }

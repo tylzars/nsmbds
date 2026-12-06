@@ -1072,7 +1072,7 @@ extern s32 data_ov130_021385ac;
 
 extern s8 data_ov130_02139634;
 
-extern u8 data_ov130_02139638;
+extern u8 gIsVolumeMuted;
 
 extern u8 data_ov130_0213963c;
 

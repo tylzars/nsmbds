@@ -23,8 +23,8 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 
-char data_0203d098[] = "/ipl/d_2d_new_mario_ncg.bin";
-char data_0203d0b4[] = "/ipl/d_2d_new_mario_ncl.bin";
+char gIplNcgPath[] = "/ipl/d_2d_new_mario_ncg.bin";
+char gIplNclPath[] = "/ipl/d_2d_new_mario_ncl.bin";
 u16 data_0203d0d0[17] = {0x4e,   0x65, 0x77,   0x30b9, 0x30fc, 0x30d1, 0x30fc, 0x30de, 0x30ea,
                          0x30aa, 0x20, 0x30df, 0x30cb, 0x30b2, 0x30fc, 0x30e0, 0x0};
 u16 data_0203d1a8[32] = {0x4e, 0x65, 0x77, 0x20, 0x53, 0x75, 0x70, 0x65, 0x72, 0x20, 0x4d, 0x61, 0x72, 0x69, 0x6f, 0x20,
@@ -36,9 +36,9 @@ u16 data_0203d230[61] = {0x50, 0x6c, 0x61, 0x79, 0x20, 0x74, 0x6f, 0x6e, 0x73, 0
                          0x63, 0x68, 0x20, 0x53, 0x63, 0x72, 0x65, 0x65, 0x6e, 0x20, 0x6d, 0x69, 0x6e, 0x69, 0x67, 0x61,
                          0x6d, 0x65, 0x73, 0xa,  0x77, 0x69, 0x74, 0x68, 0x20, 0x75, 0x70, 0x20, 0x74, 0x6f, 0x20, 0x66,
                          0x6f, 0x75, 0x72, 0x20, 0x70, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x73, 0x21, 0x0};
-Unk02010aa8 data_0203d0f4 = {0, data_0203d1a8, data_0203d230, data_0203d098, data_0203d0b4, 0x00800056, 4};
-Unk02010aa8 data_0203d16c = {0, data_0203d1a8, data_0203d230, data_0203d098, data_0203d0b4, 0x00400151, 4};
-Unk02010aa8 data_0203d130 = {0, data_0203d0d0, data_0203d1e8, data_0203d098, data_0203d0b4, 0x103, 4};
+Unk02010aa8 data_0203d0f4 = {0, data_0203d1a8, data_0203d230, gIplNcgPath, gIplNclPath, 0x00800056, 4};
+Unk02010aa8 data_0203d16c = {0, data_0203d1a8, data_0203d230, gIplNcgPath, gIplNclPath, 0x00400151, 4};
+Unk02010aa8 data_0203d130 = {0, data_0203d0d0, data_0203d1e8, gIplNcgPath, gIplNclPath, 0x103, 4};
 
 u32 func_02024760(void) {
     switch (data_0203bcd4) {
@@ -65,7 +65,7 @@ Unk02010aa8 *func_02024718(void) {
 }
 
 void func_020246f4(void) {
-    func_020103bc(func_02024620, func_0202411c, func_02024650);
+    func_020103bc(SuspendAndAdvanceSound, SetupTextScreenByMultiBootRole, func_02024650);
 }
 
 void func_020246d0(void) {
@@ -87,14 +87,14 @@ void func_02024650(u32 a, u32 b) {
     func_020247c8(0, 8, 184, a, b, 0x40000000, 0);
 }
 
-void func_02024620(void) {
+void SuspendAndAdvanceSound(void) {
     SuspendUntilNextIrq();
-    if (data_0208b578 != 0) {
+    if (gIsSoundEngineReady != 0) {
         AdvanceSound();
     }
 }
 
-void func_02024564(void) {
+void LoadTextScreenBackgrounds(void) {
     void *p;
     LoadCompressedFileInto(0xc80d, G2_GetBG3CharPtr());
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
@@ -109,7 +109,7 @@ void func_02024564(void) {
     LoadCompressedFileInto(0xc805, G2S_GetBG2ScrPtr());
 }
 
-void func_02024244(u32 a, u32 b) {
+void SetupScreensAndRenderText(u32 a, u32 b) {
     MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
     MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
     data_0208b594 = 0;
@@ -133,7 +133,7 @@ void func_02024244(u32 a, u32 b) {
     reg_G2S_DB_BLDCNT = 0;
     reg_GX_DISPCNT &= ~0xe000;
     reg_GXS_DB_DISPCNT &= ~0xe000;
-    data_0208b5e4 = 0;
+    gSceneHooks = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x810;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x8;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x610;
@@ -151,10 +151,10 @@ void func_02024244(u32 a, u32 b) {
     reg_G2S_DB_BG1OFS = 0x01ff0000 & (b << 16);
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
-    func_02023b58(0, b);
+    SetSubBg1Scroll(0, b);
     func_02023b44(0, 0);
     func_02023b30(0, 0);
-    func_02024564();
+    LoadTextScreenBackgrounds();
     data_0208b594 = 8;
     data_0208b590 = 14;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
@@ -167,9 +167,9 @@ void func_02024244(u32 a, u32 b) {
     RenderTextToScreenMap(a, 0, 0, 1, 0);
 }
 
-s32 func_02024190(void) {
+s32 AdvanceSoundAndHideScreensOnPressed(void) {
     BOOL x;
-    if (data_0208b578 != 0) {
+    if (gIsSoundEngineReady != 0) {
         AdvanceSound();
     }
     x = data_020887fc == 9;
@@ -185,7 +185,7 @@ s32 func_02024190(void) {
     return 0;
 }
 
-void func_0202411c(void) {
+void SetupTextScreenByMultiBootRole(void) {
     u32 a;
     u32 b;
     if (ConnectionMB_IsMultiBootChild() != 0) {
@@ -195,19 +195,19 @@ void func_0202411c(void) {
         a = 0xa6;
         b = 0;
     }
-    func_02024244(a, b);
+    SetupScreensAndRenderText(a, b);
     EnableLcdPowerAndRestoreBacklight();
-    if (data_0208b578 != 0) {
+    if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
         func_ov130_021232bc(50);
         func_ov130_02122e94();
         func_ov130_02123688(0);
-        data_02039824 = func_02024190;
+        data_02039824 = AdvanceSoundAndHideScreensOnPressed;
     }
     func_02005198();
 }
 
-void func_02023f80(u32 a, u32 b, BOOL c) {
+void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
     BOOL y = 0;
     BOOL x = 0;
     u8 d = data_020887fc;
@@ -221,20 +221,20 @@ void func_02023f80(u32 a, u32 b, BOOL c) {
         func_0200f3d8();
     }
     if (c) {
-        func_02024244(a, b);
+        SetupScreensAndRenderText(a, b);
     } else {
         data_0208b594 = 8;
         data_0208b590 = 8;
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
-        func_02024564();
+        LoadTextScreenBackgrounds();
         {
             u8 *p = (u8 *) G2S_GetBG1CharPtr();
             u16 *q = (u16 *) G2S_GetBG1ScrPtr();
             SetupTextTargetsAndClearMap(p, 0, 15, q, 228, 24, 12);
         }
         RenderTextToScreenMap(a, 0, 0, 1, 0);
-        func_02023b58(0, b);
+        SetSubBg1Scroll(0, b);
         func_02023b44(0, 0);
         reg_G2S_DB_BG1OFS = 0x01ff0000 & (b << 16);
         reg_G2S_DB_BG2OFS = 0;
@@ -242,7 +242,7 @@ void func_02023f80(u32 a, u32 b, BOOL c) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;
     }
     EnableLcdPowerAndRestoreBacklight();
-    if (data_0208b578 != 0) {
+    if (gIsSoundEngineReady != 0) {
         func_ov130_02122e94();
         func_ov130_02123688(0);
         AdvanceSound();

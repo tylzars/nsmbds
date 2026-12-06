@@ -391,7 +391,7 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
         return;
     }
     if (mStep == 2) {
-        if (func_020437f4(&mScale.y, 0x800, 0x400, 0x800, 0x40) != 0) {
+        if (ApproachTargetValueByFraction(&mScale.y, 0x800, 0x400, 0x800, 0x40) != 0) {
             return;
         }
         mUnk_148.func_0201dbcc(0x400, 0x180, 0x8000, 0x7fffffff);

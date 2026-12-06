@@ -317,7 +317,7 @@ void Unk020c090cA::func_ov000_020c031c(s32 b) {
             *q = *q - 1;
         }
         if (*q == 0) {
-            if (func_020437f4(&mUnk_7c[b].mUnk_04, -0x100000, 0x200, 0x14000, 0x3000) == 0) {
+            if (ApproachTargetValueByFraction(&mUnk_7c[b].mUnk_04, -0x100000, 0x200, 0x14000, 0x3000) == 0) {
                 mUnk_ac[b] = 2;
             }
         }
@@ -326,7 +326,7 @@ void Unk020c090cA::func_ov000_020c031c(s32 b) {
 }
 
 void Unk020c090cA::func_ov000_020c02d0(s32 b) {
-    if (func_020437f4(&mUnk_94[b].mUnk_00, 0, 0x400, 0x28000, 0x5000) == 0) {
+    if (ApproachTargetValueByFraction(&mUnk_94[b].mUnk_00, 0, 0x400, 0x28000, 0x5000) == 0) {
         mUnk_ac[b] = 3;
     }
 }
