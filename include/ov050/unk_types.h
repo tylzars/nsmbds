@@ -32,8 +32,8 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToGroundPoundDive();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void AdvanceCurrentFunc(s32 a);
     BOOL func_ov050_0214702c(s32 a);

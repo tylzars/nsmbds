@@ -103,8 +103,8 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v48();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToGroundPoundDive();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void RefreshNodePositionsAfterDraw();
     void func_ov056_02174d98();

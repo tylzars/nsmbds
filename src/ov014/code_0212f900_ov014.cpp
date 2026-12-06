@@ -608,9 +608,9 @@ void Kuribo::ReactToEnemyContact() {}
 
 void Kuribo::ReactToMovingPlayer() {}
 
-void Kuribo::ReactToPlayerPlunge() {}
+void Kuribo::ReactToGroundPoundDive() {}
 
-void Kuribo::ReactToPlayerSlide() {
+void Kuribo::ReactToBlueShellSlide() {
     func_ov014_02132080();
     mUnk_786 += 90;
     func_02012398(0x1ae, &mUnk_5c);

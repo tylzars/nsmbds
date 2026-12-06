@@ -28,7 +28,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();

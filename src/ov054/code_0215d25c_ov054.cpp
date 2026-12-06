@@ -139,8 +139,8 @@ void UnkStruct_0215d25c::ReactToPowerThreeContact() {
     func_ov054_0215de14();
 }
 
-void UnkStruct_0215d25c::ReactToPlayerPlunge() {
-    UnkStruct_020986e0::ReactToPlayerPlunge();
+void UnkStruct_0215d25c::ReactToGroundPoundDive() {
+    UnkStruct_020986e0::ReactToGroundPoundDive();
     func_ov054_0215de14();
 }
 
@@ -173,8 +173,8 @@ void UnkStruct_0215d25c::ReactToEnemyContact() {
     func_ov054_0215de14();
 }
 
-void UnkStruct_0215d25c::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void UnkStruct_0215d25c::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     func_ov054_0215de14();
 }
 

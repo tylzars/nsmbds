@@ -440,7 +440,7 @@ void BombMenbo::ReactToPowerThreeContact() {
     func_0204d08c();
 }
 
-void BombMenbo::ReactToPlayerSlide() {
+void BombMenbo::ReactToBlueShellSlide() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;

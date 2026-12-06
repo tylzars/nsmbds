@@ -101,11 +101,11 @@ void Hojiro::ReactToMovingPlayer() {
     func_ov078_0217a888();
 }
 
-void Hojiro::ReactToPlayerPlunge() {
+void Hojiro::ReactToGroundPoundDive() {
     func_ov078_0217a888();
 }
 
-void Hojiro::ReactToPlayerSlide() {
+void Hojiro::ReactToBlueShellSlide() {
     func_ov078_0217a888();
 }
 

@@ -37,7 +37,7 @@ public:
     BOOL SetCurrentFunc(Unk021330fcFn a, s32 b);
     void func_ov014_02131a18();
     BOOL func_ov014_02131650();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
@@ -46,7 +46,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
+    virtual void ReactToGroundPoundDive();
     BOOL func_ov014_02130d60();
     BOOL func_ov014_02130f30();
     void func_ov014_021311e0();

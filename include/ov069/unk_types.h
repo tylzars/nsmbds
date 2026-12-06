@@ -27,8 +27,8 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToGroundPoundDive();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);

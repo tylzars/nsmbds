@@ -33,9 +33,9 @@ _Z19func_ov069_02177adcP18UnkStruct_02178464P18UnkStruct_021284e8 kind:function(
 _ZN18UnkStruct_0217846419func_ov069_02177b84Ev kind:function(arm,size=0x84) addr:0x02177b84
 _ZN18UnkStruct_0217846419func_ov069_02177c08Ev kind:function(arm,size=0x10c) addr:0x02177c08
 _ZN18UnkStruct_0217846419StartDefeatedFlightEiiih kind:function(arm,size=0x5c) addr:0x02177d14
-_ZN18UnkStruct_0217846418ReactToPlayerSlideEv kind:function(arm,size=0x48) addr:0x02177d70
+_ZN18UnkStruct_0217846421ReactToBlueShellSlideEv kind:function(arm,size=0x48) addr:0x02177d70
 _ZN18UnkStruct_0217846417ReactToProjectileEv kind:function(arm,size=0x4) addr:0x02177db8
-_ZN18UnkStruct_0217846419ReactToPlayerPlungeEv kind:function(arm,size=0x4) addr:0x02177dbc
+_ZN18UnkStruct_0217846422ReactToGroundPoundDiveEv kind:function(arm,size=0x4) addr:0x02177dbc
 _ZN18UnkStruct_0217846424ReactToPowerThreeContactEv kind:function(arm,size=0x5c) addr:0x02177dc0
 _ZN18UnkStruct_0217846412ReactToStompEv kind:function(arm,size=0x7c) addr:0x02177e1c
 _ZN18UnkStruct_0217846419ResolveEnemyContactEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x70) addr:0x02177e98

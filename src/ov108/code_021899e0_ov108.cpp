@@ -132,13 +132,13 @@ void Crasher::ReactToMovingPlayer() {
     func_ov108_0218ab00();
 }
 
-void Crasher::ReactToPlayerPlunge() {
-    UnkStruct_020986e0::ReactToPlayerPlunge();
+void Crasher::ReactToGroundPoundDive() {
+    UnkStruct_020986e0::ReactToGroundPoundDive();
     func_ov108_0218ab00();
 }
 
-void Crasher::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void Crasher::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     func_ov108_0218ab00();
 }
 

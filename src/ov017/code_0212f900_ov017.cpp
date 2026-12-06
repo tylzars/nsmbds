@@ -251,7 +251,7 @@ void ThunderJugem::func_v47() {}
 
 void ThunderJugem::ReactToPowerThreeContact() {}
 
-void ThunderJugem::ReactToPlayerPlunge() {
+void ThunderJugem::ReactToGroundPoundDive() {
     if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e88)) {
         return;
     }
@@ -341,7 +341,7 @@ void ThunderJugem::ReactToPlayerAttack() {}
 
 void ThunderJugem::ReactToEnemyContact() {}
 
-void ThunderJugem::ReactToPlayerSlide() {
+void ThunderJugem::ReactToBlueShellSlide() {
     mSavedFuncEntry = mCurrentFuncEntry;
     SetCurrentFunc(&data_ov017_02133e58);
     UnkStruct_020391e8 v;

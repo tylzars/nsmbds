@@ -410,7 +410,7 @@ void UnkStruct_021413e4::ReactToEnemyContact() {
 
 void UnkStruct_021413e4::ReactToMovingPlayer() {}
 
-void UnkStruct_021413e4::ReactToPlayerPlunge() {
+void UnkStruct_021413e4::ReactToGroundPoundDive() {
     BOOL v1 = func_02020608(data_02085a7c)->mPower == 3;
     if (v1 != 0) {
         func_020200d4(mUnk_11e, 10);
@@ -453,7 +453,7 @@ void UnkStruct_021413e4::ReactToPlayerPlunge() {
     mUnk_5b9 = mUnk_5b9 + 1;
 }
 
-void UnkStruct_021413e4::ReactToPlayerSlide() {
+void UnkStruct_021413e4::ReactToBlueShellSlide() {
     Unk021413e4Fn *v1 = mCurrentFuncEntry;
     if (func_ov028_0213c0f0_inline(v1, &data_ov028_02141588) != 0) {
         return;

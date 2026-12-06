@@ -735,8 +735,8 @@ void Wanwan::ReactToPlayerAttack() {
     SetCurrentFunc(func_ov057_02175728_inline(), 0);
 }
 
-void Wanwan::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void Wanwan::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     mUnk_340 = 0;
     SetCurrentFunc(func_ov057_021756b0_inline(), 0);
 }

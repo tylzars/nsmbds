@@ -74,7 +74,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov066_02176198();
     UnkStruct_021284e8 *func_ov066_02176930(s32 a, s32 *b, s32 *c);

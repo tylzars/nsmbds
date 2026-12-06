@@ -29,7 +29,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
+    virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void RefreshNodePositionsAfterDraw();

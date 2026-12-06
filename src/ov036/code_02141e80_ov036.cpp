@@ -185,7 +185,7 @@ void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0
 
 void Donketu::func_v47() {}
 
-void Donketu::ReactToPlayerPlunge() {}
+void Donketu::ReactToGroundPoundDive() {}
 
 void Donketu::ReactToMovingPlayer() {}
 

@@ -473,7 +473,7 @@ void Sanbo::ReactToPowerThreeContact() {
     func_ov023_0213d0b8();
 }
 
-void Sanbo::ReactToPlayerSlide() {
+void Sanbo::ReactToBlueShellSlide() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_02012398(0x70, &mUnk_5c);
     func_ov023_0213c8f8();

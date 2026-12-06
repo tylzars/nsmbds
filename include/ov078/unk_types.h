@@ -38,8 +38,8 @@ public:
     virtual void ReactToMovingPlayer();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void ReactToPlayerPlunge();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToGroundPoundDive();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov078_0217a888();
     void func_ov078_0217a8d4();

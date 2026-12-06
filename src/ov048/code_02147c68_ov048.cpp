@@ -60,7 +60,7 @@ void UnkStruct_02148a5c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
     }
 }
 
-void UnkStruct_02148a5c::ReactToPlayerSlide() {
+void UnkStruct_02148a5c::ReactToBlueShellSlide() {
     func_02020608(mUnk_11e)->TryTakeDamage(this, 0, 0x4000, 0);
 }
 

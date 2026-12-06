@@ -57,8 +57,8 @@ public:
     BOOL AdvanceUntilBitSet();
     s32 ApplyBoundsContactDamage();
     virtual void ReactToProjectile();
-    virtual void ReactToPlayerPlunge();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToGroundPoundDive();
+    virtual void ReactToBlueShellSlide();
     void AddDamageAndStartBlink(s32 a);
     static BOOL LoadBossPackunFiles();
 

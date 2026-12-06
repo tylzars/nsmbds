@@ -29,7 +29,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void func_v48();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     void func_ov032_02141fd4();
     void func_ov032_02142dec();
     void func_ov032_02142e88();

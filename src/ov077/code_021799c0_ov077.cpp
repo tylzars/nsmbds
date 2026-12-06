@@ -110,8 +110,8 @@ void UnkStruct_0217c6b8::ReactToEnemyContact() {
     SetCurrentFunc(&data_ov077_0217c800);
 }
 
-void UnkStruct_0217c6b8::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void UnkStruct_0217c6b8::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     mUnk_340 = 0;
     SetCurrentFunc(&data_ov077_0217c800);
 }

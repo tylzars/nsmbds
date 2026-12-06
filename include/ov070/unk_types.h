@@ -44,7 +44,7 @@ public:
     virtual void ReactToMovingPlayer();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov070_02176770(s32 a);
     BOOL func_ov070_02176808(s32 a);
@@ -83,7 +83,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov070_02177314();
     void func_ov070_02177108(s32 a);

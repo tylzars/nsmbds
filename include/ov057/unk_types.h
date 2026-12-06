@@ -127,7 +127,7 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov057_0217416c(s32 a);
     BOOL func_ov057_02174224(s32 a);

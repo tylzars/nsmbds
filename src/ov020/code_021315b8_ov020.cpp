@@ -99,7 +99,7 @@ void UnkStruct_021331e8::func_v47() {
     UnkStruct_021331e8::ReactToPlayerAttack();
 }
 
-void UnkStruct_021331e8::ReactToPlayerPlunge() {
+void UnkStruct_021331e8::ReactToGroundPoundDive() {
     UnkStruct_021331e8::ReactToPlayerAttack();
 }
 
@@ -107,7 +107,7 @@ void UnkStruct_021331e8::ReactToMovingPlayer() {
     UnkStruct_021331e8::ReactToPlayerAttack();
 }
 
-void UnkStruct_021331e8::ReactToPlayerSlide() {
+void UnkStruct_021331e8::ReactToBlueShellSlide() {
     UnkStruct_021331e8::ReactToPlayerAttack();
 }
 

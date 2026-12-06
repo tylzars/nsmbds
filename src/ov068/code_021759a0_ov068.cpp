@@ -677,7 +677,7 @@ void UnkStruct_02179194::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_581 = 2;
 }
 
-void UnkStruct_02179194::ReactToPlayerPlunge() {
+void UnkStruct_02179194::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v3;
     u8 v2 = func_ov000_020a047c((UnkStruct_020986e0 *) v1);

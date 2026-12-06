@@ -1086,7 +1086,7 @@ void UnkStruct_021261d4::SetColliderFlag() {
     mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 | 0x10;
 }
 
-void UnkStruct_021261d4::ReactToPlayerPlunge() {
+void UnkStruct_021261d4::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *object = func_02020608(mUnk_11e);
     UnkStruct_02039208 position;
     u8 side = func_ov000_020a047c((UnkStruct_020986e0 *) object);

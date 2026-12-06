@@ -146,8 +146,8 @@ void Gasagoso::ReactToPowerThreeContact() {
     func_ov080_0217b38c();
 }
 
-void Gasagoso::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void Gasagoso::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     func_ov080_0217b38c();
 }
 

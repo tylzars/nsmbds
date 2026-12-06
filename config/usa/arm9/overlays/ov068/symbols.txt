@@ -1,6 +1,6 @@
 _ZN18UnkStruct_02179194D1Ev kind:function(arm,size=0x78) addr:0x021759a0 weak
 _ZN18UnkStruct_02179194D0Ev kind:function(arm,size=0x80) addr:0x02175a18 weak
-_ZN18UnkStruct_0217919419ReactToPlayerPlungeEv kind:function(arm,size=0xf8) addr:0x02175a98
+_ZN18UnkStruct_0217919422ReactToGroundPoundDiveEv kind:function(arm,size=0xf8) addr:0x02175a98
 _ZN18UnkStruct_0217919419StartDefeatedFlightEiiih kind:function(arm,size=0x28) addr:0x02175b90
 _ZN18UnkStruct_0217919423AdvanceVisualsAfterMoveEv kind:function(arm,size=0x38) addr:0x02175bb8
 _ZN18UnkStruct_0217919413ReactToHazardEv kind:function(arm,size=0xcc) addr:0x02175bf0

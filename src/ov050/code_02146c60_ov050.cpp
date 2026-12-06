@@ -144,13 +144,13 @@ void UnkStruct_021483c4::ReactToProjectile() {
     SetCurrentFunc(func_ov050_02146c60_inline3(), 1);
 }
 
-void UnkStruct_021483c4::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void UnkStruct_021483c4::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     mUnk_340 = 0;
     SetCurrentFunc(func_ov050_02146c60_inline4(), 1);
 }
 
-void UnkStruct_021483c4::ReactToPlayerPlunge() {
+void UnkStruct_021483c4::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v2 = func_02045bdc(&mUnk_5c, &mUnk_8c);
     mUnk_120.func_ov000_020a4658();

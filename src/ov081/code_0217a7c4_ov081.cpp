@@ -365,7 +365,7 @@ void Pakkun::ReactToPowerThreeContact() {
     SetCurrentFunc(func_ov081_0217afcc_inline(), 0);
 }
 
-void Pakkun::ReactToPlayerSlide() {
+void Pakkun::ReactToBlueShellSlide() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_02012398(0x7b, &mUnk_5c);
     SetCurrentFunc(func_ov081_0217afcc_inline6(), 0);

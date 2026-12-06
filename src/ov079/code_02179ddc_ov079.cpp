@@ -166,7 +166,7 @@ void UnkStruct_0217bac8::ReactToPlayerAttack() {
     func_ov079_0217b910();
 }
 
-void UnkStruct_0217bac8::ReactToPlayerSlide() {
+void UnkStruct_0217bac8::ReactToBlueShellSlide() {
     if (mUnk_e18 != 0) {
         return;
     }

@@ -150,8 +150,8 @@ public:
     virtual void func_v47();
     virtual void func_v48();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToGroundPoundDive();
+    virtual void ReactToBlueShellSlide();
     virtual void func_v52();
     virtual void StartKnockedUpward();
     virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);

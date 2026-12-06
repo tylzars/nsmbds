@@ -67,12 +67,12 @@ public:
     BOOL func_ov016_02132454();
     void func_ov016_02132578();
     s32 func_ov016_021327a0();
-    void ReactToPlayerSlide();
+    void ReactToBlueShellSlide();
     void ReactToEnemyContact();
     void ReactToPlayerAttack();
     void ReactToMovingPlayer();
     void ReactToProjectile();
-    void ReactToPlayerPlunge();
+    void ReactToGroundPoundDive();
     void ReactToPowerThreeContact();
     void func_v47();
     void ReactToStomp();

@@ -280,7 +280,7 @@ void Bosspuku::ReactToProjectile() {
     SetCurrentFunc(func_ov018_0212f900_inline4(), 0);
 }
 
-void Bosspuku::ReactToPlayerSlide() {
+void Bosspuku::ReactToBlueShellSlide() {
     if (mUnk_53c != 0) {
         return;
     }
@@ -307,7 +307,7 @@ void Bosspuku::ReactToPlayerSlide() {
     }
 }
 
-void Bosspuku::ReactToPlayerPlunge() {
+void Bosspuku::ReactToGroundPoundDive() {
     if (mUnk_53c != 0) {
         return;
     }

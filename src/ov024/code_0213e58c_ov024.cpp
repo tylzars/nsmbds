@@ -50,7 +50,7 @@ void Firebar1::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-void Firebar1::ReactToPlayerSlide() {}
+void Firebar1::ReactToBlueShellSlide() {}
 
 BOOL Firebar1::func_ov024_0213ecc0() {
     s8 v1 = mCurrentFuncStep;

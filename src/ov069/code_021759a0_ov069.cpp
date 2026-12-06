@@ -137,20 +137,20 @@ void UnkStruct_02178464::ReactToPowerThreeContact() {
         mUnk_61c.func_ov000_020ab350();
     }
     func_020200d4(mUnk_11e, 10);
-    UnkStruct_020986e0::ReactToPlayerSlide();
+    UnkStruct_020986e0::ReactToBlueShellSlide();
 }
 
-void UnkStruct_02178464::ReactToPlayerPlunge() {}
+void UnkStruct_02178464::ReactToGroundPoundDive() {}
 
 void UnkStruct_02178464::ReactToProjectile() {}
 
-void UnkStruct_02178464::ReactToPlayerSlide() {
+void UnkStruct_02178464::ReactToBlueShellSlide() {
     if (mUnk_6f8 == 0) {
         mUnk_5a4.func_0201c01c();
     } else {
         mUnk_61c.func_ov000_020ab350();
     }
-    UnkStruct_020986e0::ReactToPlayerSlide();
+    UnkStruct_020986e0::ReactToBlueShellSlide();
 }
 
 void UnkStruct_02178464::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {

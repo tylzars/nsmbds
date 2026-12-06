@@ -29,7 +29,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void func_v48();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     BOOL func_ov081_0217a1f8(s32 a);
     BOOL func_ov081_0217a34c(s32 a);
     void func_ov081_0217a494();
@@ -67,7 +67,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void func_v48();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     BOOL func_ov081_0217afcc(s32 a);
     BOOL func_ov081_0217b11c(s32 a);
     BOOL func_ov081_0217b24c(s32 a);

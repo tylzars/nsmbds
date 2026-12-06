@@ -273,9 +273,9 @@ void Crow::ReactToStomp() {
 
 const s32 data_ov038_021432d8[2] = {0x2000, -0x2000};
 
-void Crow::ReactToPlayerPlunge() {
+void Crow::ReactToGroundPoundDive() {
     UnkStruct_02039208 a;
-    UnkStruct_020986e0::ReactToPlayerPlunge();
+    UnkStruct_020986e0::ReactToGroundPoundDive();
     a = func_02045bdc(&mUnk_5c, &mUnk_8c);
     func_02022b64(0x9d, &a);
     func_02022b64(0x9e, &a);

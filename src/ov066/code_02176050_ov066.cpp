@@ -958,7 +958,7 @@ void UnkStruct_02178b04::ReactToPlayerAttack() {
     SetCurrentFunc(data_ov066_02178ac8_inline(), 0);
 }
 
-void UnkStruct_02178b04::ReactToPlayerSlide() {
+void UnkStruct_02178b04::ReactToBlueShellSlide() {
     func_02020608(mUnk_11e);
     func_ov000_0209ab90(4, 0, 0x18000, mUnk_11e);
     func_02012398(0x70, &mUnk_5c);

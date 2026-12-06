@@ -1333,7 +1333,7 @@ void UnkStruct_021526e0::func_v47() {
     UnkStruct_020986e0::func_v47();
 }
 
-void UnkStruct_021526e0::ReactToPlayerPlunge() {
+void UnkStruct_021526e0::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *slotObject = func_02020608(mUnk_11e);
     UnkStruct_02039208 emitterPos;
     u8 side = func_ov000_020a047c((UnkStruct_020986e0 *) slotObject);

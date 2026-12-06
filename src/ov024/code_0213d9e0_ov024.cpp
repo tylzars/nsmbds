@@ -58,8 +58,8 @@ void Dossun::ReactToPlayerAttack() {
     mUnk_9c.mUnk_06 = 0;
 }
 
-void Dossun::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void Dossun::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     mUnk_9c.mUnk_06 = 0;
 }
 

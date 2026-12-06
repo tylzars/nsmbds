@@ -1508,10 +1508,10 @@ s32 UnkStruct_020986e0::TryPassExecuteGate() {
         ReactToStomp();
     } else if (d & 0x4000) {
         mUnk_3b4 &= ~0x4000;
-        ReactToPlayerPlunge();
+        ReactToGroundPoundDive();
     } else if (d & 0x8000) {
         mUnk_3b4 &= ~0x8000;
-        ReactToPlayerSlide();
+        ReactToBlueShellSlide();
     } else if (d & 0x800) {
         mUnk_3b4 &= ~0x800;
         func_v48();
@@ -1801,7 +1801,7 @@ void UnkStruct_020986e0::func_ov000_0209cfc4(UnkStruct_020986e0 *a) {
 
 void UnkStruct_020986e0::ReactToStomp() {}
 
-void UnkStruct_020986e0::ReactToPlayerPlunge() {
+void UnkStruct_020986e0::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_02039208 w = func_02045bdc(&mUnk_5c, &mUnk_8c);
     u32 a;
@@ -1876,7 +1876,7 @@ BOOL UnkStruct_020986e0::func_ov000_0209ccd0(UnkStruct_020986e0 *a) {
     return TRUE;
 }
 
-void UnkStruct_020986e0::ReactToPlayerSlide() {
+void UnkStruct_020986e0::ReactToBlueShellSlide() {
     func_02020608(mUnk_11e);
     mUnk_120.func_ov000_020a4658();
     mUnk_2bd = mUnk_3ee;

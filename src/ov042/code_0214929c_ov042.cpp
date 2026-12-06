@@ -190,10 +190,10 @@ void UnkStruct_0214929c::ReactToEnemyContact() {
     UnkStruct_0214929c::ReactToStomp();
 }
 
-void UnkStruct_0214929c::ReactToPlayerPlunge() {
+void UnkStruct_0214929c::ReactToGroundPoundDive() {
     u32 verticalPosition;
     if (mIsSmall != 0) {
-        UnkStruct_020986e0::ReactToPlayerPlunge();
+        UnkStruct_020986e0::ReactToGroundPoundDive();
         return;
     }
     UnkStruct_021284e8 *slotObject = func_02020608(mUnk_11e);
@@ -262,7 +262,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
                     UnkStruct_0214929c::ReactToStomp();
                 } else {
                     mUnk_11e = kindOneObject->mUnk_11e;
-                    UnkStruct_0214929c::ReactToPlayerPlunge();
+                    UnkStruct_0214929c::ReactToGroundPoundDive();
                 }
                 return 1;
             }

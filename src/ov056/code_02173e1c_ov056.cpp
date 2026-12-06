@@ -95,14 +95,14 @@ void UnkStruct_02173e1c::func_v48() {
     UnkStruct_020986e0::func_v48();
 }
 
-void UnkStruct_02173e1c::ReactToPlayerPlunge() {
+void UnkStruct_02173e1c::ReactToGroundPoundDive() {
     mUnk_4bc.func_ov000_020a4658();
-    UnkStruct_020986e0::ReactToPlayerPlunge();
+    UnkStruct_020986e0::ReactToGroundPoundDive();
 }
 
-void UnkStruct_02173e1c::ReactToPlayerSlide() {
+void UnkStruct_02173e1c::ReactToBlueShellSlide() {
     mUnk_4bc.func_ov000_020a4658();
-    UnkStruct_020986e0::ReactToPlayerSlide();
+    UnkStruct_020986e0::ReactToBlueShellSlide();
 }
 
 void UnkStruct_02173e1c::func_ov056_02174e90() {

@@ -123,7 +123,7 @@ void Karon::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *
     mUnk_cc.x = data_ov024_0213f0ec[mUnk_2bd];
 }
 
-void Karon::ReactToPlayerPlunge() {
+void Karon::ReactToGroundPoundDive() {
     if (!func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa88) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa70) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa80)) {

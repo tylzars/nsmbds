@@ -52,7 +52,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
     void func_ov080_02179fe0(NNSG3dSbcCallBackFunc a);
@@ -156,7 +156,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
+    virtual void ReactToGroundPoundDive();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov080_0217c2bc();
     BOOL func_ov080_0217c32c();

@@ -114,7 +114,7 @@ void Gamaguchi::ReactToStomp() {
     func_ov080_0217d0dc();
 }
 
-void Gamaguchi::ReactToPlayerPlunge() {
+void Gamaguchi::ReactToGroundPoundDive() {
     func_ov080_0217c32c_inline(this, 0x6c);
     func_ov080_0217c32c_inline(this, 0x6d);
     mUnk_3e4 = 1;

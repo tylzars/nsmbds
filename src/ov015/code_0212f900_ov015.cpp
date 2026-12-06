@@ -481,7 +481,7 @@ void BossPackun::ReactToProjectile() {
     SetCurrentFunc(func_ov015_021346e8_inline(), 0);
 }
 
-void BossPackun::ReactToPlayerSlide() {
+void BossPackun::ReactToBlueShellSlide() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -517,7 +517,7 @@ void BossPackun::ReactToPlayerSlide() {
     }
 }
 
-void BossPackun::ReactToPlayerPlunge() {
+void BossPackun::ReactToGroundPoundDive() {
     if (mBlinkTimer != 0) {
         return;
     }

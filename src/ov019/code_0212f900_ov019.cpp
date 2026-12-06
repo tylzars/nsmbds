@@ -2037,7 +2037,7 @@ void UnkStruct_0213746c::ReactToPlayerAttack() {
     }
 }
 
-void UnkStruct_0213746c::ReactToPlayerPlunge() {
+void UnkStruct_0213746c::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_020391e8 e;
     if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
@@ -2117,7 +2117,7 @@ void UnkStruct_0213746c::ReactToEnemyContact() {
     func_02012398(0x70, &mUnk_5c);
 }
 
-void UnkStruct_0213746c::ReactToPlayerSlide() {
+void UnkStruct_0213746c::ReactToBlueShellSlide() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_020391e8 e;
     p->mUnk_b4 = data_ov019_0213704c[mUnk_3ee ^ 1];

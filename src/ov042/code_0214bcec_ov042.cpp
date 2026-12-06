@@ -842,7 +842,7 @@ void Bombhei::ReactToProjectile() {
     SetCurrentFunc(func_ov042_0214bcec_inline33(), 0);
 }
 
-void Bombhei::ReactToPlayerPlunge() {
+void Bombhei::ReactToGroundPoundDive() {
     mUnk_2bd = mUnk_3ee;
     mLastPlayerSlot = mUnk_11e;
     mCurrentFuncStep = 0;

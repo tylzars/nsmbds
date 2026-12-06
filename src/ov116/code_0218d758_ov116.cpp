@@ -98,7 +98,7 @@ void UnkStruct_0218f17c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
     }
 }
 
-void UnkStruct_0218f17c::ReactToPlayerSlide() {
+void UnkStruct_0218f17c::ReactToBlueShellSlide() {
     UnkStruct_02039208 v1(mUnk_648.x, mUnk_648.y, 0x200000);
     func_02022b64(150, &v1);
     func_02022b64(151, &v1);

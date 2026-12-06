@@ -32,7 +32,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     UnkStruct_020986e0 *func_ov035_021424fc(s32 *a, s32 *b);
     BOOL func_ov035_02142568();

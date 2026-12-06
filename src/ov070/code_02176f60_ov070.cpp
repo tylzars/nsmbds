@@ -133,7 +133,7 @@ void KeronpaBody::ReactToPlayerAttack() {
     func_ov070_02177314();
 }
 
-void KeronpaBody::ReactToPlayerSlide() {
+void KeronpaBody::ReactToBlueShellSlide() {
     func_ov070_02177314();
 }
 

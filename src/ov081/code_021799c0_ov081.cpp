@@ -298,7 +298,7 @@ void UnkStruct_0217b728::ReactToPowerThreeContact() {
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 
-void UnkStruct_0217b728::ReactToPlayerSlide() {
+void UnkStruct_0217b728::ReactToBlueShellSlide() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_02012398(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);

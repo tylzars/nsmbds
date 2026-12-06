@@ -32,7 +32,7 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
-    virtual void ReactToPlayerPlunge();
+    virtual void ReactToGroundPoundDive();
     virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b);

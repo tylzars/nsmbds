@@ -32,7 +32,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void func_v48();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     BOOL func_ov023_0213c0b8(s32 a);
     BOOL func_ov023_0213c188(UnkStruct_020a4820 *a);
     s8 func_ov023_0213c4a4(UnkStruct_020a4820 *a);

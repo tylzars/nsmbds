@@ -609,7 +609,7 @@ void VPakkun::ReactToPowerThreeContact() {
     SetCurrentFunc(func_ov032_02141e80_inline12(), 0);
 }
 
-void VPakkun::ReactToPlayerSlide() {
+void VPakkun::ReactToBlueShellSlide() {
     func_02020608(mUnk_11e);
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 *v3 = &mUnk_8c;

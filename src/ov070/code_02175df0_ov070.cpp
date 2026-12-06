@@ -379,8 +379,8 @@ void UnkStruct_02177634::ReactToMovingPlayer() {
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-void UnkStruct_02177634::ReactToPlayerSlide() {
-    UnkStruct_020986e0::ReactToPlayerSlide();
+void UnkStruct_02177634::ReactToBlueShellSlide() {
+    UnkStruct_020986e0::ReactToBlueShellSlide();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }

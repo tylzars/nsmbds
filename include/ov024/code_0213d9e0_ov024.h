@@ -24,7 +24,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void ReactToPlayerSlide();
+    virtual void ReactToBlueShellSlide();
     BOOL func_ov024_0213dd74();
     BOOL func_ov024_0213ddec();
     BOOL func_ov024_0213de60();

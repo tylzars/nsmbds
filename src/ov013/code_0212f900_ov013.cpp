@@ -978,7 +978,7 @@ void KoopaNew::ReactToProjectile() {
     }
 }
 
-void KoopaNew::ReactToPlayerSlide() {
+void KoopaNew::ReactToBlueShellSlide() {
     Unk021388a8Fn blockedFunc = func_ov013_0213b7f8_inline();
     if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) &mCurrentFunc, &blockedFunc)) {
         return;

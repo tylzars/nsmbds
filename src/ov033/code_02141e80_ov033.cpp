@@ -870,7 +870,7 @@ void UnkStruct_021446e4::ReactToPowerThreeContact() {
     StartDefeatedFlightWithSound(v2, 0x3000, -0x300);
 }
 
-void UnkStruct_021446e4::ReactToPlayerPlunge() {
+void UnkStruct_021446e4::ReactToGroundPoundDive() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     s32 v2 = v1->mUnk_6bc->mUnk_20 + 0x480;
     if (mUnk_402 < 1) {

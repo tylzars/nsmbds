@@ -305,7 +305,7 @@ void UnkStruct_02133a9c::func_v47() {}
 
 void UnkStruct_02133a9c::ReactToPowerThreeContact() {}
 
-void UnkStruct_02133a9c::ReactToPlayerPlunge() {
+void UnkStruct_02133a9c::ReactToGroundPoundDive() {
     u32 a;
     if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) (&data_ov016_02133c10))) {
         return;
@@ -421,7 +421,7 @@ void UnkStruct_02133a9c::ReactToPlayerAttack() {}
 
 void UnkStruct_02133a9c::ReactToEnemyContact() {}
 
-void UnkStruct_02133a9c::ReactToPlayerSlide() {
+void UnkStruct_02133a9c::ReactToBlueShellSlide() {
     SetCurrentFunc(&data_ov016_02133bd8);
     u8 i = func_ov000_0209acd4(this, &mUnk_5c);
     UnkStruct_020391e8 v;
