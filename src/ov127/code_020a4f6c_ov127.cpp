@@ -10,30 +10,60 @@ MicState gMicState;
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void RibbonTarget::func_v4() {
-    mRibbonContactKind = 0;
+void InitMicSampleAnalysisFromState() {
+    (GetMicStateIfSetup())->InitMicSampleAnalysis();
 }
 
-RibbonTarget::RibbonTarget() {
-    mRibbonContactKind = 0;
+u8 ComputeMicLevel() {
+    return ComputeMicLevelFromSamples();
 }
 
-MicState *GetMicStateIfSetup() {
-    if (gMicState.mIsSetup == 0) {
-        return 0;
-    }
+void InitMicHardware() {
+    MIC_Init();
+    PM_Init();
+    PM_SetAmp(1);
+    PM_SetAmpGain(2);
+    gMicState.mAmpGain = 2;
+    gMicState.mIsSetup = 0;
+}
+
+MicState *MicSetup::InitMicStateFromSetup() {
+    gMicState.mIsSetup = 1;
+    gMicState.mPeakAmplitude = 0;
+    gMicState.mPeakIndex = 0;
+    gMicState.mCopiedCount = 0;
+    gMicState.mIsSampling = 0;
+    gMicState.mCopyBuffer = mCopyBuffer;
+    gMicState.mPeakFlags = mPeakFlags;
+    gMicState.mCopyCapacity = mCopyCapacity;
+    gMicState.mAutoParam.mType = mSampleType;
+    gMicState.mAutoParam.mBuffer = mRingBuffer;
+    gMicState.mAutoParam.mSize = mRingBufferSize;
+    gMicState.mAutoParam.mRate = _u32_div_f(0x01ff61fe, mSampleRate);
+    gMicState.mAutoParam.mLoopEnable = 1;
+    gMicState.mAutoParam.mFullCallback = 0;
     return &gMicState;
 }
 
-void WriteMicAmpGain(u32 gain) {
-    if (gMicState.mAmpGain == gain) {
+u32 StartMicSampling() {
+    u32 result;
+    void *buffer;
+    if (gMicState.mIsSampling != 0) {
+        return 1;
+    }
+    result = MIC_StartAutoSampling(&gMicState.mAutoParam);
+    buffer = gMicState.mAutoParam.mBuffer;
+    gMicState.mIsSampling = 1;
+    gMicState.mReadPtr = buffer;
+    return result;
+}
+
+void StopMicSampling() {
+    if (gMicState.mIsSampling == 0) {
         return;
     }
-    if ((u8) gain > 3) {
-        gain = 3;
-    }
-    PM_SetAmpGain(gain);
-    gMicState.mAmpGain = gain;
+    MIC_StopAutoSampling();
+    gMicState.mIsSampling = 0;
 }
 
 u16 CopyMicSamples() {
@@ -141,58 +171,28 @@ u16 CopyMicSamples() {
     return gMicState.mCopiedCount;
 }
 
-void StopMicSampling() {
-    if (gMicState.mIsSampling == 0) {
+void WriteMicAmpGain(u32 gain) {
+    if (gMicState.mAmpGain == gain) {
         return;
     }
-    MIC_StopAutoSampling();
-    gMicState.mIsSampling = 0;
-}
-
-u32 StartMicSampling() {
-    u32 result;
-    void *buffer;
-    if (gMicState.mIsSampling != 0) {
-        return 1;
+    if ((u8) gain > 3) {
+        gain = 3;
     }
-    result = MIC_StartAutoSampling(&gMicState.mAutoParam);
-    buffer = gMicState.mAutoParam.mBuffer;
-    gMicState.mIsSampling = 1;
-    gMicState.mReadPtr = buffer;
-    return result;
+    PM_SetAmpGain(gain);
+    gMicState.mAmpGain = gain;
 }
 
-MicState *MicSetup::InitMicStateFromSetup() {
-    gMicState.mIsSetup = 1;
-    gMicState.mPeakAmplitude = 0;
-    gMicState.mPeakIndex = 0;
-    gMicState.mCopiedCount = 0;
-    gMicState.mIsSampling = 0;
-    gMicState.mCopyBuffer = mCopyBuffer;
-    gMicState.mPeakFlags = mPeakFlags;
-    gMicState.mCopyCapacity = mCopyCapacity;
-    gMicState.mAutoParam.mType = mSampleType;
-    gMicState.mAutoParam.mBuffer = mRingBuffer;
-    gMicState.mAutoParam.mSize = mRingBufferSize;
-    gMicState.mAutoParam.mRate = _u32_div_f(0x01ff61fe, mSampleRate);
-    gMicState.mAutoParam.mLoopEnable = 1;
-    gMicState.mAutoParam.mFullCallback = 0;
+MicState *GetMicStateIfSetup() {
+    if (gMicState.mIsSetup == 0) {
+        return 0;
+    }
     return &gMicState;
 }
 
-void InitMicHardware() {
-    MIC_Init();
-    PM_Init();
-    PM_SetAmp(1);
-    PM_SetAmpGain(2);
-    gMicState.mAmpGain = 2;
-    gMicState.mIsSetup = 0;
+RibbonTarget::RibbonTarget() {
+    mRibbonContactKind = 0;
 }
 
-u8 ComputeMicLevel() {
-    return ComputeMicLevelFromSamples();
-}
-
-void InitMicSampleAnalysisFromState() {
-    (GetMicStateIfSetup())->InitMicSampleAnalysis();
+void RibbonTarget::func_v4() {
+    mRibbonContactKind = 0;
 }

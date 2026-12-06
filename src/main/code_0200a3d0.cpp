@@ -79,9 +79,9 @@ s32 func_0200aca0(s32 a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
-
 UnkStruct_0200abc4::UnkStruct_0200abc4() {}
+
+UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
 
 void UnkStruct_0200abc4::func_0200abc4(UnkStruct_02039208 *a, s32 b, s32 c, s32 d) {
     UnkStruct_02039208 t = func_02045b90(a, (Vec3 *) (b + 4));

@@ -405,8 +405,8 @@ _ZN18UnkStruct_020cbb687func_v0Ev kind:function(arm,size=0x288) addr:0x020cdf2c
 _Z19func_ov128_020ce1b4v kind:function(arm,size=0xcc) addr:0x020ce1b4
 _ZN10NoTouchDieC1Ev kind:function(arm,size=0x34) addr:0x020ce280
 _ZN3DieC1Ev kind:function(arm,size=0x28) addr:0x020ce2b4
-_ZN18UnkStruct_020ce2dcD1Ev kind:function(arm,size=0x20) addr:0x020ce2dc
-_ZN18UnkStruct_020ce2dcD0Ev kind:function(arm,size=0x28) addr:0x020ce2fc
+_ZN18UnkStruct_020ce2dcD1Ev kind:function(arm,size=0x20) addr:0x020ce2dc weak
+_ZN18UnkStruct_020ce2dcD0Ev kind:function(arm,size=0x28) addr:0x020ce2fc weak
 _ZN18UnkStruct_020ce2dc32AdvanceTimerAndAlternatingOffsetEv kind:function(arm,size=0x74) addr:0x020ce324
 _ZN18UnkStruct_020ce2dc19WriteBinMarkerTilesEi kind:function(arm,size=0xac) addr:0x020ce398
 _ZN18UnkStruct_020ce2dc13WriteBinTilesEi kind:function(arm,size=0xe0) addr:0x020ce444
@@ -1270,26 +1270,26 @@ gEntranceActorX kind:data(any) addr:0x020fb5d0
 gCycleActorY kind:data(any) addr:0x020fb5d8
 gPieceAddDelays kind:data(word[8]) addr:0x020fb5e0
 @4742 kind:data(word[5]) addr:0x020fb600 local
-gActorCycleFrameCounts kind:data(any) addr:0x020fb614
-gActorCycleImages kind:data(any) addr:0x020fb618
-gFragmentAngles kind:data(any) addr:0x020fb61c
-gSpinnerVelocityChoicesX kind:data(any) addr:0x020fb624
-gBinRowY kind:data(any) addr:0x020fb62c
-gActorSecondSequenceFrameCounts kind:data(any) addr:0x020fb638
-gActorSecondSequenceImages kind:data(any) addr:0x020fb644
-gFallVelocityChoicesX kind:data(any) addr:0x020fb650
-gActorSequenceImages kind:data(any) addr:0x020fb65c
-gDropImageFrameCounts kind:data(any) addr:0x020fb66c
-gSeekRowExtent kind:data(any) addr:0x020fb67c
-gIntoBinRowY kind:data(any) addr:0x020fb694
-gRiseExitRowY kind:data(any) addr:0x020fb6ac
-gSpinnerRowY kind:data(any) addr:0x020fb6c4
-gFallRowY kind:data(any) addr:0x020fb6dc
-gFallRowExtent kind:data(any) addr:0x020fb6f4
-gSeekRowY kind:data(any) addr:0x020fb70c
-gSpinnerRowExtent kind:data(any) addr:0x020fb724
-gActorSequenceFrameCounts kind:data(any) addr:0x020fb73c
-gFragmentOffsets kind:data(word[8]) addr:0x020fb758
+gActorCycleFrameCounts kind:data(any) addr:0x020fb614 local
+gActorCycleImages kind:data(any) addr:0x020fb618 local
+gFragmentAngles kind:data(any) addr:0x020fb61c local
+gSpinnerVelocityChoicesX kind:data(any) addr:0x020fb624 local
+gBinRowY kind:data(any) addr:0x020fb62c local
+gActorSecondSequenceFrameCounts kind:data(any) addr:0x020fb638 local
+gActorSecondSequenceImages kind:data(any) addr:0x020fb644 local
+gFallVelocityChoicesX kind:data(any) addr:0x020fb650 local
+gActorSequenceImages kind:data(any) addr:0x020fb65c local
+gDropImageFrameCounts kind:data(any) addr:0x020fb66c local
+gSeekRowExtent kind:data(any) addr:0x020fb67c local
+gIntoBinRowY kind:data(any) addr:0x020fb694 local
+gRiseExitRowY kind:data(any) addr:0x020fb6ac local
+gSpinnerRowY kind:data(any) addr:0x020fb6c4 local
+gFallRowY kind:data(any) addr:0x020fb6dc local
+gFallRowExtent kind:data(any) addr:0x020fb6f4 local
+gSeekRowY kind:data(any) addr:0x020fb70c local
+gSpinnerRowExtent kind:data(any) addr:0x020fb724 local
+gActorSequenceFrameCounts kind:data(any) addr:0x020fb73c local
+gFragmentOffsets kind:data(word[8]) addr:0x020fb758 local
 gMoveKindByLatestValue kind:data(any) addr:0x020fb778 local
 gChainCountByLatestValue kind:data(word[10]) addr:0x020fb78c local
 gCorrectSoundIdsByTier kind:data(any) addr:0x020fb7b4
@@ -1395,7 +1395,7 @@ __sinit_ov128_020fbdf4 kind:function(arm,size=0x2dc) addr:0x020fbdf4
 __sinit_ov128_020fc0d0 kind:function(arm,size=0x50) addr:0x020fc0d0
 __sinit_ov128_020fc120 kind:function(arm,size=0x364) addr:0x020fc120
 __sinit_ov128_020fc484 kind:function(arm,size=0x98) addr:0x020fc484
-__sinit_ov128_020fc51c kind:function(arm,size=0x280) addr:0x020fc51c
+__sinit_code_020ce2dc_ov128.cpp kind:function(arm,size=0x280) addr:0x020fc51c local
 __sinit_ov128_020fc79c kind:function(arm,size=0xa0) addr:0x020fc79c
 __sinit_code_020d5a10_ov128.cpp kind:function(arm,size=0x260) addr:0x020fc83c local
 __sinit_code_020d93ac_ov128.cpp kind:function(arm,size=0x3b8) addr:0x020fca9c local
@@ -1412,7 +1412,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_ov128_020fc0d0 kind:data(word) addr:0x020fdda4
 .p__sinit_ov128_020fc120 kind:data(word) addr:0x020fdda8
 .p__sinit_ov128_020fc484 kind:data(word) addr:0x020fddac
-.p__sinit_ov128_020fc51c kind:data(word) addr:0x020fddb0
+.p__sinit_code_020ce2dc_ov128.cpp kind:data(word) addr:0x020fddb0 local
 .p__sinit_ov128_020fc79c kind:data(word) addr:0x020fddb4
 .p__sinit_code_020d5a10_ov128.cpp kind:data(word) addr:0x020fddb8 local
 .p__sinit_code_020d93ac_ov128.cpp kind:data(word) addr:0x020fddbc local
@@ -1644,7 +1644,7 @@ data_ov128_020ff0c0 kind:data(any) addr:0x020ff0c0
 @5335 kind:data(any) addr:0x020ff0d0 local
 @5329 kind:data(any) addr:0x020ff0d8 local
 data_ov128_020ff0e0 kind:data(any) addr:0x020ff0e0
-_ZTV18UnkStruct_020ce2dc kind:data(any) addr:0x020ff0f4
+_ZTV18UnkStruct_020ce2dc kind:data(word[40]) addr:0x020ff0f4
 gChainCount kind:data(any) addr:0x020ff194
 gInitialTargetAmount kind:data(any) addr:0x020ff198
 data_ov128_020ff19c kind:data(any) addr:0x020ff19c
@@ -2339,7 +2339,7 @@ gBinStateAdvanceFuncs kind:bss addr:0x02105c5c
 gSpinnerStateAdvanceFuncs kind:bss addr:0x02105c74
 gActorStateAdvanceFuncs kind:bss addr:0x02105c94
 gGameStateAdvanceFuncs kind:bss addr:0x02105cbc
-gDropStateAdvanceFuncs kind:bss addr:0x02105cec
+gDropStateAdvanceFuncs kind:bss(size=0x30) addr:0x02105cec
 gMoveKind kind:bss(size=0x2) addr:0x02105d1c
 data_ov128_02105d20 kind:bss(size=0x2) addr:0x02105d20
 gSharedAppearanceBits kind:bss(size=0x2) addr:0x02105d24

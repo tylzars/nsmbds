@@ -11,69 +11,114 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-s32 UnkStruct_02151c4c::func_v6() {
-    AdvanceCurrentFuncOrDefault();
-    RequestEndUnlessMatchesSlotObject();
+UnkStruct_0201325c *func_ov042_021474e8(void) {
+    return new UnkStruct_02151c4c();
+}
+
+BOOL func_ov042_021474d0(void) {
+    LoadKillerNsbmd();
     return 1;
 }
 
-void UnkStruct_02151c4c::RequestEndUnlessMatchesSlotObject() {
-    if (func_020202a0() == 1) {
-        u8 inputSlotValue = func_02020608(data_020887f0)->mUnk_2be;
-        if (inputSlotValue != mUnk_2be) {
-            func_ov000_02099884(1);
+BOOL UnkStruct_02151c4c::SetCurrentFunc(Unk02151c4cFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != 0) {
+            mCurrentFuncStep = -1;
+            (this->**mCurrentFuncEntry)();
         }
-        return;
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->**mCurrentFuncEntry)();
     }
-    u8 firstSlotValue = func_02020608(0)->mUnk_2be;
-    u8 secondSlotValue = func_02020608(1)->mUnk_2be;
-    if (firstSlotValue == mUnk_2be) {
-        return;
-    }
-    if (secondSlotValue == mUnk_2be) {
-        return;
-    }
-    func_ov000_02099884(1);
+    return TRUE;
 }
 
-s32 UnkStruct_02151c4c::func_v0() {
-    mHomeY = mUnk_5c.y;
-    u32 param = mUnk_08;
-    mHeightKind = param & 0xf;
-    mSpreadTiles = (param >> 4) & 0xf;
-    if (mSpreadTiles == 0) {
-        mSpreadTiles = 1;
+void UnkStruct_02151c4c::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == 0) {
+        SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
     }
-    mRectId = param >> 8;
-    mUnk_40a = (param >> 16) & 0xf;
-    mUnk_11d = 0;
-    mUnk_3b4 = 1;
-    SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
-    return 1;
+    (this->**mCurrentFuncEntry)();
 }
 
-BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
+BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
+    if (func_020202a0() == 1) {
+        UnkStruct_021284e8 *currentPlayer = func_020205ec();
+        s32 currentHorizontal = currentPlayer->mUnk_5c.x;
+        if (mRangeMinX <= currentHorizontal && mRangeMaxX >= currentHorizontal) {
+            return 1;
+        }
+        return 0;
+    }
+    UnkStruct_021284e8 *secondPlayer = func_02020608(1);
+    UnkStruct_021284e8 *firstPlayer = func_02020608(0);
+    s32 firstHorizontal = firstPlayer->mUnk_5c.x;
+    if (mRangeMinX <= firstHorizontal && mRangeMaxX >= firstHorizontal) {
+        mSlotIndex = firstPlayer->mUnk_11e;
+        return 1;
+    }
+    s32 secondHorizontal = secondPlayer->mUnk_5c.x;
+    if (mRangeMinX <= secondHorizontal && mRangeMaxX >= secondHorizontal) {
+        mSlotIndex = secondPlayer->mUnk_11e;
+        return 1;
+    }
+    return 0;
+}
+
+BOOL UnkStruct_02151c4c::IsPlayerInsideRect(UnkStruct_021284e8 *player) {
+    s32 rectValues[4];
+    func_0201eef8(mRectId, rectValues);
+    s32 rectLeft = rectValues[0];
+    s32 rectRight = rectLeft + rectValues[2];
+    s32 rectTop = rectValues[1];
+    s32 rectBottom = rectTop - rectValues[3];
+    UnkStruct_02039208 *playerPosPtr = &player->mUnk_5c;
+    if (rectLeft <= playerPosPtr->x && playerPosPtr->x <= rectRight && rectTop >= playerPosPtr->y &&
+        playerPosPtr->y >= rectBottom) {
+        return 1;
+    }
+    return 0;
+}
+
+void UnkStruct_02151c4c::CreateObjectAtHeightKind(UnkStruct_021284e8 *player) {
+    UnkStruct_02039208 createPos;
+    createPos.x = 0;
+    createPos.y = 0;
+    createPos.z = 0x80000;
+    s8 slotIndex = player->mUnk_11e;
+    createPos.x = data_ov000_020cae1c[slotIndex] + data_ov000_020cada4[slotIndex] + 0x8000;
+    if (mHeightKind == 0) {
+        createPos.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 32) << 12) - data_ov000_020cad94[slotIndex];
+    } else if (mHeightKind == 1) {
+        createPos.y = player->mUnk_5c.y + player->mUnk_8c.y;
+    } else {
+        u8 spreadTiles = mSpreadTiles;
+        createPos.y = mHomeY + (((spreadTiles * (func_0200e6f4() & 0x7fff)) >> 15) << 12) - 0x8000;
+    }
+    func_ov000_020a0b64(27, 3, &createPos, 0, 0, 0);
+}
+
+BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mTimer = 8;
+        mTimer = 31;
     } else if (step != -1) {
-        if (TryFindPlayerInXRange() != 0) {
+        UnkStruct_021284e8 *player = func_020205ec();
+        if (IsPlayerInsideRect(player) != 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
-            } else {
-                mTimer = 160;
-                UnkStruct_02039208 createPos;
-                createPos.x = 0;
-                createPos.y = 0;
-                createPos.z = 0;
-                for (u8 i = 4; i < 8; i++) {
-                    createPos.x = data_ov042_021517ec[i] + data_ov000_020cae1c[mSlotIndex];
-                    createPos.y = -(data_ov000_020cad94[mSlotIndex] + data_ov042_0215180c[i]);
-                    createPos.z = 0x80000;
-                    func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
-                    func_02012398(104, &createPos);
-                }
+            }
+            if (mTimer == 30) {
+                s8 slotIndex = player->mUnk_11e;
+                UnkStruct_02039208 soundPos;
+                soundPos.x = data_ov000_020cae1c[slotIndex] + data_ov000_020cada4[slotIndex] + 0x40000;
+                soundPos.y = player->mUnk_5c.y;
+                soundPos.z = 0;
+                func_02012398(104, &soundPos);
+            }
+            if (mTimer == 0) {
+                mTimer = ((func_ov000_0209a0e8() >> 16) & 0x3f) + 240;
+                CreateObjectAtHeightKind(player);
             }
         }
     }
@@ -108,118 +153,73 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
     return 1;
 }
 
-BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
+BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mTimer = 31;
+        mTimer = 8;
     } else if (step != -1) {
-        UnkStruct_021284e8 *player = func_020205ec();
-        if (IsPlayerInsideRect(player) != 0) {
+        if (TryFindPlayerInXRange() != 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
-            }
-            if (mTimer == 30) {
-                s8 slotIndex = player->mUnk_11e;
-                UnkStruct_02039208 soundPos;
-                soundPos.x = data_ov000_020cae1c[slotIndex] + data_ov000_020cada4[slotIndex] + 0x40000;
-                soundPos.y = player->mUnk_5c.y;
-                soundPos.z = 0;
-                func_02012398(104, &soundPos);
-            }
-            if (mTimer == 0) {
-                mTimer = ((func_ov000_0209a0e8() >> 16) & 0x3f) + 240;
-                CreateObjectAtHeightKind(player);
+            } else {
+                mTimer = 160;
+                UnkStruct_02039208 createPos;
+                createPos.x = 0;
+                createPos.y = 0;
+                createPos.z = 0;
+                for (u8 i = 4; i < 8; i++) {
+                    createPos.x = data_ov042_021517ec[i] + data_ov000_020cae1c[mSlotIndex];
+                    createPos.y = -(data_ov000_020cad94[mSlotIndex] + data_ov042_0215180c[i]);
+                    createPos.z = 0x80000;
+                    func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
+                    func_02012398(104, &createPos);
+                }
             }
         }
     }
     return 1;
 }
 
-void UnkStruct_02151c4c::CreateObjectAtHeightKind(UnkStruct_021284e8 *player) {
-    UnkStruct_02039208 createPos;
-    createPos.x = 0;
-    createPos.y = 0;
-    createPos.z = 0x80000;
-    s8 slotIndex = player->mUnk_11e;
-    createPos.x = data_ov000_020cae1c[slotIndex] + data_ov000_020cada4[slotIndex] + 0x8000;
-    if (mHeightKind == 0) {
-        createPos.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 32) << 12) - data_ov000_020cad94[slotIndex];
-    } else if (mHeightKind == 1) {
-        createPos.y = player->mUnk_5c.y + player->mUnk_8c.y;
-    } else {
-        u8 spreadTiles = mSpreadTiles;
-        createPos.y = mHomeY + (((spreadTiles * (func_0200e6f4() & 0x7fff)) >> 15) << 12) - 0x8000;
+s32 UnkStruct_02151c4c::func_v0() {
+    mHomeY = mUnk_5c.y;
+    u32 param = mUnk_08;
+    mHeightKind = param & 0xf;
+    mSpreadTiles = (param >> 4) & 0xf;
+    if (mSpreadTiles == 0) {
+        mSpreadTiles = 1;
     }
-    func_ov000_020a0b64(27, 3, &createPos, 0, 0, 0);
+    mRectId = param >> 8;
+    mUnk_40a = (param >> 16) & 0xf;
+    mUnk_11d = 0;
+    mUnk_3b4 = 1;
+    SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
+    return 1;
 }
 
-BOOL UnkStruct_02151c4c::IsPlayerInsideRect(UnkStruct_021284e8 *player) {
-    s32 rectValues[4];
-    func_0201eef8(mRectId, rectValues);
-    s32 rectLeft = rectValues[0];
-    s32 rectRight = rectLeft + rectValues[2];
-    s32 rectTop = rectValues[1];
-    s32 rectBottom = rectTop - rectValues[3];
-    UnkStruct_02039208 *playerPosPtr = &player->mUnk_5c;
-    if (rectLeft <= playerPosPtr->x && playerPosPtr->x <= rectRight && rectTop >= playerPosPtr->y &&
-        playerPosPtr->y >= rectBottom) {
-        return 1;
-    }
-    return 0;
-}
-
-BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
+void UnkStruct_02151c4c::RequestEndUnlessMatchesSlotObject() {
     if (func_020202a0() == 1) {
-        UnkStruct_021284e8 *currentPlayer = func_020205ec();
-        s32 currentHorizontal = currentPlayer->mUnk_5c.x;
-        if (mRangeMinX <= currentHorizontal && mRangeMaxX >= currentHorizontal) {
-            return 1;
+        u8 inputSlotValue = func_02020608(data_020887f0)->mUnk_2be;
+        if (inputSlotValue != mUnk_2be) {
+            func_ov000_02099884(1);
         }
-        return 0;
+        return;
     }
-    UnkStruct_021284e8 *secondPlayer = func_02020608(1);
-    UnkStruct_021284e8 *firstPlayer = func_02020608(0);
-    s32 firstHorizontal = firstPlayer->mUnk_5c.x;
-    if (mRangeMinX <= firstHorizontal && mRangeMaxX >= firstHorizontal) {
-        mSlotIndex = firstPlayer->mUnk_11e;
-        return 1;
+    u8 firstSlotValue = func_02020608(0)->mUnk_2be;
+    u8 secondSlotValue = func_02020608(1)->mUnk_2be;
+    if (firstSlotValue == mUnk_2be) {
+        return;
     }
-    s32 secondHorizontal = secondPlayer->mUnk_5c.x;
-    if (mRangeMinX <= secondHorizontal && mRangeMaxX >= secondHorizontal) {
-        mSlotIndex = secondPlayer->mUnk_11e;
-        return 1;
+    if (secondSlotValue == mUnk_2be) {
+        return;
     }
-    return 0;
+    func_ov000_02099884(1);
 }
 
-void UnkStruct_02151c4c::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
-    }
-    (this->**mCurrentFuncEntry)();
-}
-
-BOOL UnkStruct_02151c4c::SetCurrentFunc(Unk02151c4cFn *newFuncEntry) {
-    if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
-            mCurrentFuncStep = -1;
-            (this->**mCurrentFuncEntry)();
-        }
-        mCurrentFuncEntry = newFuncEntry;
-        mCurrentFuncStep = 0;
-        (this->**mCurrentFuncEntry)();
-    }
-    return TRUE;
-}
-
-BOOL func_ov042_021474d0(void) {
-    LoadKillerNsbmd();
+s32 UnkStruct_02151c4c::func_v6() {
+    AdvanceCurrentFuncOrDefault();
+    RequestEndUnlessMatchesSlotObject();
     return 1;
-}
-
-UnkStruct_0201325c *func_ov042_021474e8(void) {
-    return new UnkStruct_02151c4c();
 }
 
 Unk0204c9a4W data_ov042_02151c38 = {{func_ov042_021474e8, 0x3a, 0x48}, func_ov042_021474d0};

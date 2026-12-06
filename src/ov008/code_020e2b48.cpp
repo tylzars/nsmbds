@@ -18,19 +18,35 @@ u32 data_ov008_020ee32c[5] = {0x4000, 0, 0, 0, 0};
 s32 data_ov008_020f1648;
 Unk020f164c data_ov008_020f164c[10];
 
-BOOL func_ov008_020e2b48(u8 *a, s32 b, s32 c, u8 d) {
+void func_ov008_020e2d20(void) {
+    data_ov008_020f1648 = 0;
+}
+
+void func_ov008_020e2d0c(void) {
+    data_ov008_020f1648 = 0;
+}
+
+void func_ov008_020e2c8c(void) {
     s32 v1 = data_ov008_020f1648;
     Unk020f164c *v2;
-    if (v1 >= 10) {
-        return 0;
+    if (v1 <= 0) {
+        return;
     }
+    v1 = v1 - 1;
+    data_ov008_020f1648 = v1;
     v2 = &data_ov008_020f164c[v1];
-    v2->mUnk_0c = d;
-    v2->mUnk_04 = a;
-    data_ov008_020f164c[v1].mUnk_00 = b;
-    v2->mUnk_08 = c;
-    data_ov008_020f1648 = data_ov008_020f1648 + 1;
-    return 1;
+    switch (v2->mUnk_0c) {
+        case 0:
+            func_ov008_020e2b14(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
+            break;
+        case 1:
+            func_ov008_020e2ae0(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
+            break;
+    }
+}
+
+BOOL func_ov008_020e2c70(void) {
+    return data_ov008_020f1648 > 0;
 }
 
 BOOL func_ov008_020e2ba0(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f, u32 g, u32 h) {
@@ -57,33 +73,17 @@ BOOL func_ov008_020e2ba0(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s3
     return v6 & func_ov008_020e2b48(e, v5, f, 1);
 }
 
-BOOL func_ov008_020e2c70(void) {
-    return data_ov008_020f1648 > 0;
-}
-
-void func_ov008_020e2c8c(void) {
+BOOL func_ov008_020e2b48(u8 *a, s32 b, s32 c, u8 d) {
     s32 v1 = data_ov008_020f1648;
     Unk020f164c *v2;
-    if (v1 <= 0) {
-        return;
+    if (v1 >= 10) {
+        return 0;
     }
-    v1 = v1 - 1;
-    data_ov008_020f1648 = v1;
     v2 = &data_ov008_020f164c[v1];
-    switch (v2->mUnk_0c) {
-        case 0:
-            func_ov008_020e2b14(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
-            break;
-        case 1:
-            func_ov008_020e2ae0(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
-            break;
-    }
-}
-
-void func_ov008_020e2d0c(void) {
-    data_ov008_020f1648 = 0;
-}
-
-void func_ov008_020e2d20(void) {
-    data_ov008_020f1648 = 0;
+    v2->mUnk_0c = d;
+    v2->mUnk_04 = a;
+    data_ov008_020f164c[v1].mUnk_00 = b;
+    v2->mUnk_08 = c;
+    data_ov008_020f1648 = data_ov008_020f1648 + 1;
+    return 1;
 }

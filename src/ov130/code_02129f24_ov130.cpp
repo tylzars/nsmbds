@@ -1348,7 +1348,7 @@ void UnkStruct_02138bb0::func_ov130_0212a014() {
     mUnk_04.mUnk_00[3] = mUnk_04.mUnk_00[0];
 }
 
-UnkStruct_02138bc8::~UnkStruct_02138bc8() {}
+inline UnkStruct_02138bc8::~UnkStruct_02138bc8() {}
 
 const s32 data_ov130_02137c30[4] = {0x8a, 0x8b, 0x8c, 0x8d};
 

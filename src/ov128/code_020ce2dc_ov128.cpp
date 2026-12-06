@@ -46,89 +46,8 @@ static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkSt
     a->mUnk_08 += b.mUnk_08;
 }
 
-void UnkStruct_020ce2dc::AdvanceDropsBinsUntilAllTouched() {
-    for (s32 i = 0; i < 40; i++) {
-        if (mDrops[i].mIsActive != 0) {
-            (this->*gDropStateAdvanceFuncs[mDrops[i].mState])(i);
-            AdvanceDropImageIndex(i);
-        }
-    }
-    AdvanceBins();
-    AdvanceFragments();
-    if (mState == 3) {
-        return;
-    }
-    s32 a = 0;
-    for (s32 j = 0; j < 24; j++) {
-        if (mBins[j].mDropCount != 0 && mBins[j].mIsTouched == 0) {
-            a++;
-            break;
-        }
-    }
-    if (a != 0) {
-        return;
-    }
-    mState = 3;
-    mTimer = 64;
-    mAreAllFilledBinsTouched = 1;
-    s32 b = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
-    if (b > mTopValueAtStart) {
-        mDoesAmountBeatTopValue = 1;
-    } else {
-        mDoesAmountBeatTopValue = 0;
-    }
-}
-
-void UnkStruct_020ce2dc::AdvanceDropsAndBinsBeforeTouch() {
-    if (mBlinkCycles == 0) {
-        mIsEntryEnabled = 1;
-        mBlinkCycles = 1;
-        mUnk_b0 = 0;
-    }
-    AdvanceDropsThenAllowTouch();
-    AdvanceBins();
-}
-
-void UnkStruct_020ce2dc::func_ov128_020d0aac() {}
-
-void UnkStruct_020ce2dc::func_v19(s32 a) {
-    if (mDoesAmountBeatTopValue != 0) {
-        mUnk_315b++;
-    } else {
-        mUnk_315b = 0;
-    }
-    mTargetAmount = 0;
-    mShownAmount = mTargetAmount;
-    ResetAllRecords();
-    RemoveButtonsOfKind(47);
-    InitBins();
-    InitActor();
-    InitSpinner();
-    mTopValueAtStart = GetTopValueIfLive();
-    mState = 0;
-}
-
-s32 UnkStruct_020ce2dc::func_v9() {
-    DrawTopValueRow();
-    DrawShownAmountRow();
-    DrawAlternatingEntryNearEnd();
-    DrawDrops();
-    DrawActor();
-    DrawSpinner();
-    DrawFragments();
-    DrawCountNumbers();
-    DrawBinsAndCounts();
-    return 1;
-}
-
-s32 UnkStruct_020ce2dc::func_v6() {
-    (this->*gGameStateAdvanceFuncs[mState])();
-    AdvanceActor();
-    AdvanceSpinner();
-    AdvanceCountNumbers();
-    AdvanceCatchUpCount();
-    AdvanceTimerAndAlternatingOffset();
-    return 1;
+UnkStruct_020ce2dc *func_ov128_020d0e7c(void) {
+    return new UnkStruct_020ce2dc();
 }
 
 s32 UnkStruct_020ce2dc::func_v0() {
@@ -183,8 +102,89 @@ s32 UnkStruct_020ce2dc::func_v0() {
     return 1;
 }
 
-UnkStruct_020ce2dc *func_ov128_020d0e7c(void) {
-    return new UnkStruct_020ce2dc();
+s32 UnkStruct_020ce2dc::func_v6() {
+    (this->*gGameStateAdvanceFuncs[mState])();
+    AdvanceActor();
+    AdvanceSpinner();
+    AdvanceCountNumbers();
+    AdvanceCatchUpCount();
+    AdvanceTimerAndAlternatingOffset();
+    return 1;
+}
+
+s32 UnkStruct_020ce2dc::func_v9() {
+    DrawTopValueRow();
+    DrawShownAmountRow();
+    DrawAlternatingEntryNearEnd();
+    DrawDrops();
+    DrawActor();
+    DrawSpinner();
+    DrawFragments();
+    DrawCountNumbers();
+    DrawBinsAndCounts();
+    return 1;
+}
+
+void UnkStruct_020ce2dc::func_v19(s32 a) {
+    if (mDoesAmountBeatTopValue != 0) {
+        mUnk_315b++;
+    } else {
+        mUnk_315b = 0;
+    }
+    mTargetAmount = 0;
+    mShownAmount = mTargetAmount;
+    ResetAllRecords();
+    RemoveButtonsOfKind(47);
+    InitBins();
+    InitActor();
+    InitSpinner();
+    mTopValueAtStart = GetTopValueIfLive();
+    mState = 0;
+}
+
+void UnkStruct_020ce2dc::func_ov128_020d0aac() {}
+
+void UnkStruct_020ce2dc::AdvanceDropsAndBinsBeforeTouch() {
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
+        mUnk_b0 = 0;
+    }
+    AdvanceDropsThenAllowTouch();
+    AdvanceBins();
+}
+
+void UnkStruct_020ce2dc::AdvanceDropsBinsUntilAllTouched() {
+    for (s32 i = 0; i < 40; i++) {
+        if (mDrops[i].mIsActive != 0) {
+            (this->*gDropStateAdvanceFuncs[mDrops[i].mState])(i);
+            AdvanceDropImageIndex(i);
+        }
+    }
+    AdvanceBins();
+    AdvanceFragments();
+    if (mState == 3) {
+        return;
+    }
+    s32 a = 0;
+    for (s32 j = 0; j < 24; j++) {
+        if (mBins[j].mDropCount != 0 && mBins[j].mIsTouched == 0) {
+            a++;
+            break;
+        }
+    }
+    if (a != 0) {
+        return;
+    }
+    mState = 3;
+    mTimer = 64;
+    mAreAllFilledBinsTouched = 1;
+    s32 b = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
+    if (b > mTopValueAtStart) {
+        mDoesAmountBeatTopValue = 1;
+    } else {
+        mDoesAmountBeatTopValue = 0;
+    }
 }
 
 typedef struct Unk020ff0e0 {
@@ -1220,7 +1220,7 @@ void UnkStruct_020ce2dc::AdvanceTimerAndAlternatingOffset() {
     func_02023b80(0, b);
 }
 
-UnkStruct_020ce2dc::~UnkStruct_020ce2dc() {}
+inline UnkStruct_020ce2dc::~UnkStruct_020ce2dc() {}
 
 static inline Unk020ce2dcFn func_ov128_020ce7b8_inline() {
     return &UnkStruct_020ce2dc::AdvanceSpinnerTimerThenFall;
