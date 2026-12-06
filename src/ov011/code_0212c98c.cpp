@@ -1,6 +1,20 @@
 #include "ov011/code_0212d6a0.h"
 #include "ov011/code_0212d154.h"
 #include "ov011/code_0212c98c.h"
+#include "main/code_02009560.h"
+#include "main/code_0201fb30.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021108.h"
+#include "ov011/unk_types.h"
+#include "code_0205a050.h"
+#include "code_0204baf0.h"
+#include "code_02057ba8.h"
+#include "code_02059220.h"
+#include "code_0205a094.h"
+#include "code_0205a70c.h"
+#include "code_01ff8f20.h"
+#include "code_01ffbbe0.h"
+#include "code_01ffc968.h"
 
 const u32 data_ov011_0212e53c[2] = {0xc52c06dc, 0xc52606d6};
 const u16 data_ov011_0212e534[4] = {0x0, 0x20, 0x0, 0x20};

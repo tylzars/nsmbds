@@ -1,4 +1,5 @@
 #include "code_01ff81a8.h"
+#include "registers.h"
 
 // Writes the interrupt request flags with interrupts off and returns the previous flags.
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr) {

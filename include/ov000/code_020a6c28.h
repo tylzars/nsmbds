@@ -5,6 +5,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
 #include "code_0204baf0.h"
+#include "itcm/code_01ffef50.h"
 
 struct Unk020abcfc;
 class UnkStruct_020986e0;

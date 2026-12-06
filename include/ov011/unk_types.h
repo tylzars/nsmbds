@@ -2,8 +2,10 @@
 
 #include "types.h"
 #include "main/code_02018fb8.h"
-#include "main/code_02018b1c.h"
 #include "main/code_0200a234.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
 
 typedef struct Unk0212f714 {
     /* 00 */ u32 mUnk_00;
@@ -14,8 +16,6 @@ typedef struct Unk0212f714 {
 } Unk0212f714;
 
 extern const Unk0212f714 *data_ov011_0212f714[];
-
-#include "autoload_3/data_020876b0.h"
 
 class UnkStruct_0212b160 {
 public:

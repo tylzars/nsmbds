@@ -16,6 +16,7 @@
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02025f50.h"
+#include "main/unk_types.h"
 
 u8 data_0203d2ac = 1;
 u16 data_0203d2b0 = 0x181;

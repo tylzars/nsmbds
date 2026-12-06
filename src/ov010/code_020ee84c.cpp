@@ -1,5 +1,7 @@
 #include "ov010/code_020ee84c.h"
 #include "ov010/code_020eab14.h"
+#include "main/code_0200c7d4.h"
+#include "ov010/unk_types.h"
 
 void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
     UnkStruct_020391e8 prevPos;

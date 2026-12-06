@@ -1,4 +1,6 @@
 #include "ov059/code_021726c0_ov059.h"
+#include "ov059/unk_types.h"
+#include "registers.h"
 
 static inline void func_ov059_021726c0_inline(s32 a, s32 b, s32 c) {
     reg_G3_MTX_TRANS = a;

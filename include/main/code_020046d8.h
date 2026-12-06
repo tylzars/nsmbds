@@ -1,39 +1,11 @@
 #pragma once
 
-#include "code_01ff80e0.h"
-#include "code_01ffa438.h"
-#include "code_0204430c.h"
 #include "code_02064dd8.h"
-#include "code_020663e4.h"
-#include "code_0206f3bc.h"
-#include "code_01ff8378.h"
-#include "code_02060d30.h"
-#include "code_02063fd4.h"
-#include "code_02060e38.h"
-#include "code_02061d7c.h"
-#include "code_02066e64.h"
-#include "registers.h"
 #include "types.h"
-#include "code_01ffef50.h"
-#include "main/code_02005230.h"
-#include "itcm/code_01ffd0b0.h"
-#include "code_02060f04.h"
-#include "code_01ff9010.h"
-#include "code_02065d40.h"
-#include "code_02060d78.h"
-#include "code_020664bc.h"
-#include "autoload_2/code_02043380.h"
-#include "code_0206d1cc.h"
-#include "autoload_2/code_0204d23c.h"
-#include "code_02044cc8.h"
-#include "autoload_2/code_0204c568.h"
-#include "code_02060e68.h"
-#include "code_02046644.h"
+#include "main/code_0200a234.h"
 struct OSThread;
 
-#include "autoload_3/data_0208589c.h"
 extern u16 data_020850e8;
-#include "main/code_0201f2e0.h"
 extern u8 data_02094384[];
 extern const u32 data_02026248[4];
 extern u8 data_02039808[8];

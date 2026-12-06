@@ -1,15 +1,9 @@
 #pragma once
 
 #include "ov010/code_020f7b4c.h"
-#include "ov010/code_020f51f0.h"
-#include "ov010/code_020db4c0.h"
-#include "ov010/code_020dc99c.h"
-#include "ov000/code_020a25ac.h"
-#include "ov000/code_020bbbdc.h"
-#include "ov000/code_020986e0.h"
-#include "main/code_02009560.h"
-#include "main/code_02013c00.h"
-#include "main/code_02003bf8.h"
+#include "main/code_02018b1c.h"
+#include "ov010/unk_types.h"
+#include "types.h"
 
 struct NinePartQuad {
     void DrawLeftMargin();

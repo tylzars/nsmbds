@@ -24,6 +24,8 @@
 #include "main/code_0201fb30.h"
 #include "code_02066e98.h"
 #include "main/code_02021108.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov090/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

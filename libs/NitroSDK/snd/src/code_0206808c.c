@@ -1,6 +1,7 @@
 #include "code_0206808c.h"
 #include "code_02067e84.h"
 #include "code_02068128.h"
+#include "code_02067510.h"
 
 s32 SND_CountWaitingCommand(void);
 SNDCommand *AllocCommand(void);

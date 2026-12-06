@@ -1,6 +1,7 @@
 #include "code_0206c170.h"
 #include "code_020689fc.h"
 #include "code_02068ad8.h"
+#include "code_0206b7b8.h"
 
 extern void PXI_Init(void);
 extern void func_020045ec(void);

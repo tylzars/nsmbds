@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "code_02070734.h"
-#include "code_020711a0.h"
+
+typedef struct WMDataSharingInfo WMDataSharingInfo;
 
 #ifdef __cplusplus
 extern "C" {

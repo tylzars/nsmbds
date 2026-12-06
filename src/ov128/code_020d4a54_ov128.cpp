@@ -6,6 +6,23 @@
 #include "ov128/code_020d7220_ov128.h"
 #include "ov128/code_020d5da8_ov128.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02007f70.h"
+#include "main/code_02010094.h"
+#include "main/code_02021d78.h"
+#include "main/unk_types.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov127/code_020a4bf4_ov127.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "ov128/code_020b9e2c_ov128.h"
+#include "ov128/code_020ba9ac_ov128.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_020625d8.h"
+#include "code_02063894.h"
+#include "code_02066e64.h"
+#include "code_020580c4.h"
+#include "code_02067258.h"
+#include "code_01ffc968.h"
 
 static inline BOOL func_ov128_020d5e14_inline() {
     return data_020887fc != 8 || data_02088814 == 0;

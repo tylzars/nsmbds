@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+typedef struct Unk02076170B Unk02076170B;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

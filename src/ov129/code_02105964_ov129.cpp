@@ -1,6 +1,14 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_020625d8.h"
+#include "code_02063894.h"
+#include "code_02067258.h"
 
 s32 UnkStruct_02105e3c::func_v24() {
     if (func_v28() == 0) {

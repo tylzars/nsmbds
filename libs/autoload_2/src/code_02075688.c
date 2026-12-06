@@ -12,6 +12,7 @@
 #include "code_01ffa438.h"
 #include "code_02077340.h"
 #include "code_0207a13c.h"
+#include "code_02097ed8.h"
 
 extern Unk0209804c *data_0209804c;
 extern Unk02097edc *mbrsp;

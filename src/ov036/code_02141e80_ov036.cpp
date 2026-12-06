@@ -4,6 +4,10 @@
 #include "ov036/code_02143380.h"
 #include "main/code_02009560.h"
 #include "autoload_2/code_0204c568.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 static inline BOOL func_ov036_02142724_inline(Unk02143784Fn *a, Unk02143784Fn *b) {
     return a == b;

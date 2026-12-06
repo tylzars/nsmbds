@@ -1,5 +1,6 @@
 #include "code_020685a8.h"
 #include "code_02065cb0.h"
+#include "code_02055adc.h"
 
 void SNDi_LockMutex(void);
 void SNDi_UnlockMutex(void);

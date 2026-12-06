@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02064dd8.h"
-#include "code_02060e68.h"
+
+typedef struct OSThread OSThread;
+typedef struct Unk020942b4 Unk020942b4;
 
 extern u32 sSubBGExtPltt;
 extern u32 data_020942b0;

@@ -10,6 +10,10 @@
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020a3e04.h"
 #include "autoload_3/data_0208b320.h"
+#include "main/code_0200aed8.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a6d3c.h"
 
 static inline Vec3 *func_ov010_020e2a3c_inline3(UnkStruct_02039208 *p) {
     return p;

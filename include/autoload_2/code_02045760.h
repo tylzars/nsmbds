@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "code_01ffc9dc.h"
-#include "code_01ffc968.h"
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 

@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206b208.h"
+
+typedef struct DGTHash2Context DGTHash2Context;
 
 #ifdef __cplusplus
 extern "C" {

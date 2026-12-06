@@ -10,6 +10,11 @@
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020ac7bc.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

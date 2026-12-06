@@ -1,8 +1,8 @@
 #pragma once
 
-#include "ov054/code_0215d25c_ov054.h"
-#include "ov054/code_02152840_ov054.h"
-#include "main/code_020204d0.h"
+#include "types.h"
+
+class UnkStruct_0215d25c;
 
 void func_ov000_020a2eec(void);
 

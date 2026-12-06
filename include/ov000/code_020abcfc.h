@@ -1,10 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020a6c28.h"
-#include "main/code_0200a234.h"
-#include "main/code_0201cd7c.h"
-#include "main/code_0202509c.h"
+#include "main/code_020030d8.h"
+
+class UnkStruct_020a6c28;
 
 class UnkStruct_020986e0;
 

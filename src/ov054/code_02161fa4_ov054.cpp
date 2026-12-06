@@ -10,6 +10,15 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020bd6b4.h"
+#include "ov000/code_020c090c.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 Unk0204c9a4W data_ov054_0216ff64 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021626cc, 0x9e, 0xba},
                                     func_ov054_0216236c};

@@ -1,4 +1,6 @@
 #include "ov059/code_021727e0_ov059.h"
+#include "ov059/unk_types.h"
+#include "registers.h"
 
 static inline void func_ov059_021727e0_inline(Unk021727e0A *b) {
     Unk021727e0A *a = b;

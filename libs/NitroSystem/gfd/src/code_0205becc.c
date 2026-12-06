@@ -1,4 +1,5 @@
 #include "code_0205becc.h"
+#include "code_02057b94.h"
 
 void NNSi_G3dGetJointScaleBasic(NNSG3dJntAnmResult *pResult, const s32 *scale, const u8 *cmd, u32 srtflag) {
     if (srtflag & 4) {

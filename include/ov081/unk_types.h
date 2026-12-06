@@ -2,11 +2,9 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020abcfc.h"
 #include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
-#include "main/code_020018ec.h"
+#include "main/code_0200a234.h"
 
 class UnkStruct_0217b728;
 class UnkStruct_0217b8a4;

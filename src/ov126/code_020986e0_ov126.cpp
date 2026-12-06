@@ -21,6 +21,15 @@
 #include "autoload_3/data_0208596c.h"
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02025f50.h"
+#include "autoload_2/code_02043fe0.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02018220.h"
+#include "main/code_02023f80.h"
+#include "main/code_02025f18.h"
+#include "main/unk_types.h"
+#include "ov126/unk_types.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 

@@ -5,6 +5,7 @@
 #include "code_0206f53c.h"
 #include "code_0206a778.h"
 #include "code_02066e98.h"
+#include "code_0206b1a8.h"
 
 extern void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
 #include "autoload_3/data_020960f8.h"

@@ -1,5 +1,9 @@
 #include "ov129/code_020bc9b0_ov129.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02043380.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_020986e0_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
 
 PlayerCycle::PlayerCycle() {
     mTimer = -1;

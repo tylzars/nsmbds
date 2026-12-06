@@ -3,6 +3,19 @@
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
 #include "main/unk_types.h"
+#include "main/code_02007f70.h"
+#include "main/code_0201b518.h"
+#include "main/code_02023f04.h"
+#include "main/code_02025f18.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "ov128/code_020b9e2c_ov128.h"
+#include "ov128/code_020bb930_ov128.h"
+#include "ov128/code_020be344_ov128.h"
+#include "ov128/code_020bf87c_ov128.h"
+#include "registers.h"
+#include "code_02063894.h"
+#include "code_02067258.h"
 
 extern Unk020db350Fn0 data_ov128_020ff65c;
 extern Unk020db350Fn0 data_ov128_020ff664;

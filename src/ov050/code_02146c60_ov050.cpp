@@ -7,6 +7,15 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02009560.h"
+#include "main/code_0200da60.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov018/code_0212f900_ov018.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 UnkStruct_0201325c *func_ov050_02148260() {
     return new UnkStruct_021483c4();

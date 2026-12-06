@@ -13,6 +13,7 @@
 #include "autoload_3/data_02096b48.h"
 #include "autoload_3/data_02096bac.h"
 #include "autoload_3/data_02096bdc.h"
+#include "code_0206f53c.h"
 
 extern Unk0206f9e4 *wm9buf;
 

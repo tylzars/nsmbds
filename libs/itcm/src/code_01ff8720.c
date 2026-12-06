@@ -1,6 +1,7 @@
 #include "code_01ff8720.h"
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
+#include "code_0205803c.h"
 
 void texmtxCalc_flag_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     s32 d;

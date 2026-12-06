@@ -1,5 +1,15 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_0208b320.h"
+#include "main/code_0200c7d4.h"
+#include "main/code_020119e8.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020bbbdc.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov010/code_020dc99c.h"
+#include "ov010/code_020f51f0.h"
+#include "ov010/code_020f8464.h"
+#include "ov010/code_02108bec.h"
+#include "registers.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

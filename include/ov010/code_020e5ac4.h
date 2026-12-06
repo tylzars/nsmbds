@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov010/code_020e4ef8.h"
+#include "ov010/unk_types.h"
 
 typedef struct TransientKindFuncs {
     /* 00 */ Unk020e6334Fn mSetupFunc;

@@ -11,6 +11,8 @@
 #include "ov010/code_020d0da4.h"
 #include "ov010/code_020d5358.h"
 #include "main/code_02025a44.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020b2408.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

@@ -1,5 +1,13 @@
 #include "ov011/code_0212e180.h"
 #include "ov011/code_0212d6a0.h"
+#include "main/code_02009560.h"
+#include "main/code_02018b1c.h"
+#include "main/code_020204d0.h"
+#include "ov011/unk_types.h"
+#include "code_0205a050.h"
+#include "code_0205a340.h"
+#include "code_02059220.h"
+#include "code_0205a094.h"
 
 const u32 data_ov011_0212e5a4[2] = {0xc51c06cf, 0xc52106d0};
 const Unk0212e5b4 data_ov011_0212e5b4[9] = {

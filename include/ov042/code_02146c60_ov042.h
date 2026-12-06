@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov042/code_02147af0_ov042.h"
 
 class UnkStruct_02151c4c;
 typedef BOOL (UnkStruct_02151c4c::*Unk02151c4cFn)();

@@ -1,4 +1,6 @@
 #include "code_02068e38.h"
+#include "code_020696d0.h"
+#include "code_02069ca0.h"
 
 void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len);
 s32 FSi_TranslateCommand(FSFile *file, u32 command);

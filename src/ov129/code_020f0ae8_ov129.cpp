@@ -25,6 +25,7 @@
 #include "ov129/code_020ee0fc_ov129.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "ov127/code_02099c38_ov127.h"
 
 static inline s32 func_ov129_020f4128_inline1(s32 k) {
     return data_0208b4c8[k].mX;

@@ -1,6 +1,14 @@
 #include "ov054/code_0215f208_ov054.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02003bf8.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020adc74.h"
+#include "ov054/unk_types.h"
+#include "code_0207ff4c.h"
+#include "code_02080050.h"
 
 Unk0204c9a4V data_ov054_0216e2b0 = {(UnkStruct_0201325c * (*) (void) ) func_ov054_0215fea8, 0xa0, 0x6};
 

@@ -5,6 +5,9 @@
 #include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "main/code_02009560.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

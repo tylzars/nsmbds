@@ -2,24 +2,11 @@
 
 #include "types.h"
 #include "ov127/unk_types.h"
-#include "ov127/code_0209b898_ov127.h"
 #include "main/code_020a0edc.h"
 #include "main/code_0200a234.h"
-#include "main/code_0200da60.h"
-#include "main/code_02006b64.h"
-#include "main/code_02013c00.h"
-#include "code_01ffbcac.h"
-#include "code_01ffc9dc.h"
-#include "code_01ffb79c.h"
-#include "autoload_2/code_02043380.h"
-#include "code_02044cc8.h"
-#include "autoload_2/code_02045760.h"
-#include "code_02059220.h"
-#include "code_02062ac8.h"
-#include "code_02062f5c.h"
 #include "code_0205803c.h"
-#include "code_0204430c.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "code_0205339c.h"
 
 extern "C" void MTX_RotX33_(MtxFx33 *a, s32 b, s32 c);
 

@@ -4,6 +4,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov017/code_02133304.h"
 #include "autoload_2/code_0204c568.h"
+#include "main/code_02021d78.h"
+#include "ov015/code_021316b4.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

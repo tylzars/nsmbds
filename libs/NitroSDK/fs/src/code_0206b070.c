@@ -2,6 +2,7 @@
 #include "code_0206a300.h"
 #include "code_0206a778.h"
 #include "code_0206a2f0.h"
+#include "code_0206b1a8.h"
 
 void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
 

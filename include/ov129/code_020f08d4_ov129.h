@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_02099c38_ov127.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
-#include "ov129/code_020ee0fc_ov129.h"
+
+class UnkStruct_020f07e4;
 
 extern const s32 gBonusSparkVelocityXs[];
 extern const s32 gBonusSparkVelocityYs[];

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
-#include "ov128/code_020f717c_ov128.h"
+
+class UnkStruct_020f7968;
 
 extern u8 *gPlayerSequenceImages[];
 extern const u16 gLayerMapOffsets[];

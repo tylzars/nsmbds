@@ -3,6 +3,11 @@
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_0200ce10.h"
+#include "ov000/code_020b2408.h"
+#include "ov010/code_020ced44.h"
+#include "ov010/code_020d0da4.h"
 
 Unk0216d774Fn data_ov054_02171790 = &UnkStruct_0216d774::func_ov054_02158150;
 Unk0216d774Fn data_ov054_02171788 = &UnkStruct_0216d774::func_ov054_02157fc4;

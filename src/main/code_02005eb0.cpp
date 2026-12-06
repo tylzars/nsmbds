@@ -7,6 +7,15 @@
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
 #include "main/code_0201f2e0.h"
+#include "autoload_2/code_02043fe0.h"
+#include "main/code_02005230.h"
+#include "main/code_020076ac.h"
+#include "main/code_0200a234.h"
+#include "main/code_020204d0.h"
+#include "code_02063894.h"
+#include "code_020643d4.h"
+#include "code_02063b4c.h"
+#include "code_0206f3bc.h"
 
 static inline BOOL func_02006968_inline(void) {
     return data_02085a84 != 0;

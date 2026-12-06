@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
-#include "autoload_2/code_0204d23c.h"
 
 extern Unk0204d46cM data_020852cc;
 extern Unk0204d46cM data_020852d4;

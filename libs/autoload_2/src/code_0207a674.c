@@ -12,6 +12,7 @@
 #include "autoload_3/data_02098080.h"
 #include "autoload_3/data_02098084.h"
 #include "code_02070ccc.h"
+#include "code_02077340.h"
 
 extern void _Z13func_020045ecv(void);
 extern void OS_ExitThread(void);

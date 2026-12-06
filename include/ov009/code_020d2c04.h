@@ -1,27 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "ov009/code_020d16b0.h"
-#include "ov009/unk_types.h"
-#include "ov000/code_020bd0cc.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02009560.h"
-#include "main/code_020119e8.h"
-#include "main/code_020132a0.h"
-#include "main/code_020076ac.h"
-#include "code_01ff9010.h"
-#include "code_01ffbbe0.h"
-#include "code_02044cc8.h"
-#include "autoload_2/code_0204d23c.h"
-#include "code_0205803c.h"
-#include "code_020580c4.h"
-#include "code_02060d30.h"
-#include "code_02060f04.h"
-#include "code_02062ac8.h"
-#include "code_02063894.h"
-#include "code_02066e98.h"
-#include "code_0206f53c.h"
+
+struct MtxFx44;
+class UnkStruct_0201325c;
+class UnkStruct_02039208;
 
 extern const u32 data_ov009_020d9628[];
 extern const u32 data_ov009_020d9630[];

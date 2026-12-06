@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020711a0.h"
+
+typedef struct WMDataSharingInfo WMDataSharingInfo;
 
 #ifdef __cplusplus
 extern "C" {

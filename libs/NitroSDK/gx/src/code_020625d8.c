@@ -1,6 +1,7 @@
 #include "code_020625d8.h"
 #include "code_02066e98.h"
 #include "code_02066e64.h"
+#include "registers.h"
 
 void G3X_InitTable(void);
 void GXi_NopClearFifo128_(void *dest);

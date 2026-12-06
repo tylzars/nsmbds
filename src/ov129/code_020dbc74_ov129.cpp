@@ -10,6 +10,16 @@
 #include "autoload_2/code_02045760.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov127/code_0209c96c_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02066e64.h"
+#include "code_02067258.h"
 
 static inline BOOL func_ov129_020dd614_inline1(s32 playerIndex) {
     BOOL result = FALSE;

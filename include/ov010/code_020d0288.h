@@ -1,10 +1,13 @@
 #pragma once
 
-#include "ov010/code_020ced44.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020bec0c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_02006b64.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+#include "ov000/code_020a6c28.h"
+#include "types.h"
+
+class UnkStruct_020cf544;
 
 struct Unk020d0be4A {
     /* 000 */ u8 pad_000[0x4d0];

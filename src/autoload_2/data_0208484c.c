@@ -2,6 +2,7 @@
 #include "code_02069660.h"
 #include "code_020695c8.h"
 #include "code_02068e30.h"
+#include "code_02060510.h"
 
 extern s32 FSi_ReadDirCommand(FSFile *dir);
 extern s32 FSi_FindPathCommand(FSFile *dir);

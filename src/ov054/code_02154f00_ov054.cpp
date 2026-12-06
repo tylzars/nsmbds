@@ -3,6 +3,12 @@
 #include "ov054/code_02153db4_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "ov054/code_021550b8_ov054.h"
+#include "code_02044cc8.h"
+#include "code_01ffc968.h"
 
 extern "C" const s32 data_ov054_0216c00c[2] = {0x4000, 0x8000};
 extern "C" const s32 data_ov054_0216c004[2] = {0x4400, 0x6800};

@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
-#include "main/code_0200a234.h"
-#include "main/code_02006b64.h"
 
 struct Unk020cd118 {
     /* 00 */ char *mUnk_00;

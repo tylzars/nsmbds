@@ -1,5 +1,9 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_0208b320.h"
+#include "main/code_0200c7d4.h"
+#include "main/code_0201e64c.h"
+#include "ov010/code_020f9900.h"
+#include "ov010/unk_types.h"
 
 PathFollower::PathFollower() {}
 

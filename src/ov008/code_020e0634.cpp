@@ -5,6 +5,13 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "main/code_02007f70.h"
+#include "main/code_02009560.h"
+#include "main/code_02012638.h"
+#include "main/code_02013c00.h"
+#include "ov008/code_020ddd50.h"
+#include "ov008/code_020df110.h"
+#include "code_0205a340.h"
 
 const u32 data_ov008_020e417c[2] = {0, 0x10000};
 const u32 data_ov008_020e4184[2] = {0, 0x200};

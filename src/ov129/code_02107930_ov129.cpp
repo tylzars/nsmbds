@@ -1,5 +1,8 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02043fe0.h"
+#include "main/code_02023f04.h"
+#include "main/code_02025f18.h"
 
 void UnkStruct_02105e3c::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;

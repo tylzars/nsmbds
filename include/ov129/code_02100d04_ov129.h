@@ -3,7 +3,8 @@
 #include "types.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020bcb64_ov129.h"
-#include "ov129/code_020c970c_ov129.h"
+#include "main/code_020030d8.h"
+#include "ov127/code_0209dcac_ov127.h"
 
 class DraggableCard : public Card {
 public:

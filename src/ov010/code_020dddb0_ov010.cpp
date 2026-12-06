@@ -9,6 +9,11 @@
 #include "ov010/code_020ddeec.h"
 #include "autoload_3/data_02088b4c.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
+#include "main/code_0200aed8.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020bec0c.h"
 
 static inline BOOL func_ov010_020ddeec_inline(s32 a, s32 b) {
     return a == b;

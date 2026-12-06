@@ -1,18 +1,9 @@
 #pragma once
 
-#include "code_01ffbcac.h"
 #include "types.h"
-#include "main/code_02005eb0.h"
-#include "main/code_020076ac.h"
-#include "code_02060d78.h"
-#include "code_0204430c.h"
-#include "code_02061ac4.h"
-#include "code_02060f04.h"
-#include "code_01ff9010.h"
-#include "code_02066e98.h"
-#include "code_02062530.h"
-#include "code_02065cb0.h"
-#include "code_020442dc.h"
+#include "main/code_02012638.h"
+
+struct MtxFx43;
 
 extern s32 data_02085a94;
 extern u8 data_02085a60;

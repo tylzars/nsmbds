@@ -6,9 +6,7 @@
 #include "ov000/code_020b793c.h"
 #include "ov000/code_020b73d4.h"
 #include "ov000/code_020b5e8c.h"
-#include "ov000/code_020b54f4.h"
 #include "ov010/code_020f9900.h"
-#include "ov000/code_020b4d94.h"
 #include "ov000/code_020b3924.h"
 #include "ov000/code_020b2408.h"
 #include "ov000/code_020b16a0.h"
@@ -20,8 +18,31 @@
 #include "ov000/code_020b063c.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020af0cc.h"
-#include "ov000/code_020b29ac.h"
 #include "ov000/code_020ac7bc.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02009560.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0200da60.h"
+#include "main/code_02010c18.h"
+#include "main/code_0201e64c.h"
+#include "main/code_0201f2e0.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/code_020a9c8c.h"
+#include "ov000/code_020abcfc.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_01ff8378.h"
+#include "code_02065cb0.h"
+#include "code_02044cc8.h"
+#include "code_02060d78.h"
+#include "code_0206320c.h"
+#include "code_02066e98.h"
+#include "code_01ff83fc.h"
+#include "code_01ffc968.h"
+#include "code_01ffcedc.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -6467,11 +6488,9 @@ u32 UnkStruct_020a6c28::func_ov000_020ac7bc(u32 a, s32 b) {
     return r;
 }
 
-#include "ov000/code_020c356c.h"
 #include "autoload_3/data_02085bc0.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085a04.h"
-#include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 extern Unk020b16a0C data_ov000_020c7564[];
 extern Unk020b16a0C data_ov000_020c7588[];

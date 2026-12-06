@@ -1,4 +1,5 @@
 #include "code_02060d30.h"
+#include "registers.h"
 
 // Sets the background mode of the sub screen (DISPCNT bits 0-2).
 void GXS_SetGraphicsMode(u32 bgMode) {

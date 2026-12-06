@@ -23,6 +23,8 @@
 #include "ov129/code_020b9e04_ov129.h"
 #include "code_0206320c.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_02099c38_ov127.h"
 
 static inline void func_020f53e4_v0_inline(void *d, u16 v, u32 n) {
     MIi_CpuClear16(v, d, n);

@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/code_020d4cdc.h"
-#include "ov011/unk_types.h"
 
 extern u32 data_ov008_020e93ec[];
 extern u32 data_ov008_020e943c[];

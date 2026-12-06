@@ -1,4 +1,5 @@
 #include "ov010/code_020ef6d8.h"
+#include "ov010/unk_types.h"
 
 void TileFollower::func_ov010_020ef6d8() {
     UnkStruct_020391e8 lookupPos;

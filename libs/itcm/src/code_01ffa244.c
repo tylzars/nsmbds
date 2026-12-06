@@ -2,6 +2,7 @@
 #include "code_01ff80e0.h"
 #include "code_01ffa358.h"
 #include "code_01ffa438.h"
+#include "registers.h"
 
 void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, void (*callback)(u32), u32 arg) {
     u32 f;

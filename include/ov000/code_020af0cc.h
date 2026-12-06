@@ -3,18 +3,6 @@
 #include "types.h"
 
 class UnkStruct_020b2408;
-#include "itcm/code_01ffd0b0.h"
-#include "code_0204baf0.h"
-#include "code_02061d7c.h"
-#include "code_02066e64.h"
-#include "code_02066e98.h"
-#include "main/code_0200a234.h"
-#include "main/code_0200da60.h"
-#include "main/code_02007f70.h"
-#include "main/code_02013c00.h"
-#include "main/code_0201da28.h"
-#include "ov000/code_020b16a0.h"
-#include "ov000/unk_types.h"
 
 struct Unk020af0ccA {
     /* 00 */ u16 *mUnk_00;

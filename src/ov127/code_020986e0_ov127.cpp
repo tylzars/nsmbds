@@ -1,6 +1,20 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "autoload_3/data_0208fb98.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02005230.h"
+#include "main/code_0201f2e0.h"
+#include "main/code_02022a50.h"
+#include "main/code_02023f80.h"
+#include "main/unk_types.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov127/unk_types.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02066e64.h"
+#include "code_02056c7c.h"
+#include "code_02060e68.h"
+#include "code_02060f04.h"
+#include "code_02066e98.h"
 
 const u8 gDrawingBgPalette[32] = {0, 0, 0, 0, 0xff, 0x7f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                   0, 0, 0, 0, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

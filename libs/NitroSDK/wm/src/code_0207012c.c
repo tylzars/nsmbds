@@ -1,4 +1,5 @@
 #include "code_0207012c.h"
+#include "code_0206f53c.h"
 
 s32 WMi_CheckInitialized(void);
 

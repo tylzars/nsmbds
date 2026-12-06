@@ -3,18 +3,9 @@
 #include "types.h"
 #include "ov010/code_020cd7e0.h"
 #include "main/code_02018fb8.h"
-#include "main/code_020018ec.h"
-#include "main/code_0200ce10.h"
-#include "main/code_02005230.h"
-#include "main/code_02013c00.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
 #include "ov000/unk_types.h"
 #include "ov000/code_020abcfc.h"
-#include "autoload_2/code_0204c568.h"
-#include "code_01ffef50.h"
-#include "main/code_020a0edc.h"
-#include "main/code_02006b64.h"
+#include "main/code_0200a234.h"
 
 class UnkStruct_021320d0;
 class UnkStruct_02132200;
@@ -115,6 +106,3 @@ void func_ov012_0213085c(void);
 void func_ov012_02130860(void);
 BOOL func_ov012_02130864(void);
 UnkStruct_0201325c *func_ov012_021308cc(void);
-
-#include "ov012/code_02130e10.h"
-#include "main/code_020119e8.h"

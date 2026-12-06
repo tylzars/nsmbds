@@ -1,6 +1,13 @@
 #include "ov010/code_02120eb8.h"
 #include "main/code_020119e8.h"
 #include "autoload_3/data_02085b10.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov010/code_020f5134.h"
+#include "ov010/code_020f51f0.h"
+#include "ov010/code_020f671c.h"
+#include "code_02061d7c.h"
+#include "code_02044cc8.h"
+#include "code_01ff9010.h"
 
 Unk0204c9a4W data_ov010_021291bc = {{(UnkStruct_0201325c * (*) (void) ) func_ov010_021213e0, 0x10b, 0x110},
                                     LoadPartQuadBarFilesWrapper};

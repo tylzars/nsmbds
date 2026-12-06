@@ -1,5 +1,12 @@
 #include "ov054/code_0215fed0_ov054.h"
 #include "ov054/code_0216016c_ov054.h"
+#include "main/code_02009560.h"
+#include "ov000/code_020b16a0.h"
+#include "ov010/code_020cc2e0_ov010.h"
+#include "ov054/unk_types.h"
+#include "registers.h"
+#include "code_01ffc8a8.h"
+#include "code_01ffc968.h"
 
 void UnkStruct_0215fed0::func_ov054_0215fed0(UnkStruct_02039208 *a) {
     s32 v2;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ov016/code_0212f900.h"
-#include "ov015/code_02134200.h"
+#include "types.h"
 
 extern Unk02133a9cFn data_ov016_02133bc0;
 extern Unk02133a9cFn data_ov016_02133bd8;

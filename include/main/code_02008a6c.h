@@ -1,22 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02005230.h"
 #include "code_02060510.h"
-#include "code_0206f53c.h"
-#include "code_0206a300.h"
-#include "code_0206a778.h"
-#include "code_020674bc.h"
-#include "code_02066e98.h"
-#include "code_0204430c.h"
-#include "code_02046644.h"
-#include "code_02069af8.h"
-#include "code_0206a7a8.h"
-#include "code_0207d1b8.h"
-#include "code_0206a230.h"
-#include "code_02064dd8.h"
 #include "code_02056940.h"
-#include "code_02044cc8.h"
+
+struct MIUncompContextLZ;
+class Unk02044cc8;
+
 struct NNSFndArchive;
 
 struct Unk0203a6c0 {

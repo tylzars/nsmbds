@@ -2,6 +2,10 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020cc2e0_ov010.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "itcm/code_01ffdbb8.h"
+#include "code_0204430c.h"
+#include "code_02059220.h"
+#include "code_01ff9010.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

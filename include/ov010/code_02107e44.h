@@ -1,14 +1,9 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020fc2b4.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020abcfc.h"
-#include "main/code_0200a234.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0202509c.h"
 #include "main/code_02013c00.h"
-#include "autoload_2/code_02043380.h"
+#include "types.h"
+
+struct Unk02107e44B;
 
 extern s32 data_ov010_0212282c[];
 extern const s32 data_ov010_0212299c[12];

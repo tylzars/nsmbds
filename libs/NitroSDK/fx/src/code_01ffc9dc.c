@@ -1,4 +1,6 @@
 #include "code_01ffc9dc.h"
+#include "registers.h"
+#include "code_01ffbcac.h"
 
 // Adds two vectors component by component: sum = a + b.
 void VEC_Add(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *sum) {

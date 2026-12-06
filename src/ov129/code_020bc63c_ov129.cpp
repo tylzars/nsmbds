@@ -1,5 +1,7 @@
 #include "ov129/code_020bba38_ov129.h"
 #include "main/code_02010094.h"
+#include "ov127/code_020986e0_ov127.h"
+#include "ov129/unk_types.h"
 
 void UnkStruct_020bc97c::func_v0(s32 a, s32 b) {
     gPlayerCounters[b] = this;

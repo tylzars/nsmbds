@@ -2,6 +2,8 @@
 #include "ov129/code_020f9824_ov129.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020b9e04_ov129.h"
 
 void UnkStruct_020fc7e8::StartNonHighestPieceImages() {
     s32 isAnyNonHighestPiece = 0;

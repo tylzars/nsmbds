@@ -1,4 +1,5 @@
 #include "code_02064088.h"
+#include "registers.h"
 
 void OSi_AllocateCardBus(void) {
     reg_MI_EXMEMCNT &= ~0x800;

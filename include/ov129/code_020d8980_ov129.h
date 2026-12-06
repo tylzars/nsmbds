@@ -2,9 +2,11 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020b9e04_ov129.h"
-#include "ov129/code_020d5f98_ov129.h"
-#include "ov129/code_020d74a4_ov129.h"
+#include "main/code_020030d8.h"
+#include "ov127/code_0209dcac_ov127.h"
+#include "ov129/code_020bba38_ov129.h"
+#include "ov129/code_020bc9b0_ov129.h"
+#include "ov129/code_020d4a68_ov129.h"
 
 typedef struct Unk0211554c {
     /* 00 */ s32 mUnk_00[3];

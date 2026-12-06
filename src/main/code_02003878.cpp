@@ -8,6 +8,13 @@
 #include "autoload_3/data_02085880.h"
 #include "main/code_02010094.h"
 #include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/code_0200bed4.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020119e8.h"
+#include "main/code_02019c88.h"
+#include "code_02046644.h"
+#include "code_0205582c.h"
 
 Unk0200bed4A data_0203970c = {{0x41f800f0}, {0xffff002a}};
 Unk0200bed4A data_02039714 = {{0x41f800f0}, {0xffff002e}};

@@ -1,20 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "ov128/unk_types.h"
-#include "ov128/code_020b8920_ov128.h"
-#include "ov128/code_020b9e2c_ov128.h"
-#include "ov128/code_020bb930_ov128.h"
-#include "ov128/code_020be344_ov128.h"
-#include "ov128/code_020bf87c_ov128.h"
-#include "ov128/code_020db3bc_ov128.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02007f70.h"
-#include "main/code_02013c00.h"
-#include "main/code_0202509c.h"
-#include "main/code_020018ec.h"
-#include "code_02063894.h"
+
+class UnkStruct_020db3bc;
 
 struct Unk020e1544A {
     /* 00 */ s32 mPosX;

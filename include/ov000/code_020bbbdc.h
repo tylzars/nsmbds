@@ -1,13 +1,6 @@
 #pragma once
 
-#include "ov000/unk_types.h"
-#include "ov000/code_020c4608.h"
 #include "types.h"
-#include "main/code_0200a234.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0201da28.h"
-#include "main/code_0201e64c.h"
-#include "main/code_0201f2e0.h"
 
 class UnkStruct_020b2408;
 
@@ -93,5 +86,3 @@ extern s32 data_ov000_020cad0c;
 extern s32 data_ov000_020cae0c[];
 extern s32 data_ov000_020c7b48[];
 extern s32 data_ov000_020ca8b4;
-
-#include "ov000/code_020b2408.h"

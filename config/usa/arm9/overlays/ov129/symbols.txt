@@ -2144,7 +2144,7 @@ gThirdKindY kind:data(word) addr:0x0211856c
 @4948 kind:data(any) addr:0x02118598 local
 @4981 kind:data(any) addr:0x021185a0 local
 @4598 kind:data(any) addr:0x021185a8 local
-@4719 kind:data(any) addr:0x021185b0 local
+@2131 kind:data(any) addr:0x021185b0 local
 @4843 kind:data(any) addr:0x021185b8 local
 @4837 kind:data(any) addr:0x021185c0 local
 @4649 kind:data(any) addr:0x021185c8 local
@@ -2159,7 +2159,7 @@ gThirdKindY kind:data(word) addr:0x0211856c
 @4849 kind:data(any) addr:0x02118610 local
 @4918 kind:data(any) addr:0x02118618 local
 @4621 kind:data(any) addr:0x02118620 local
-@4623 kind:data(any) addr:0x02118628 local
+@2035 kind:data(any) addr:0x02118628 local
 @4750 kind:data(any) addr:0x02118630 local
 @4625 kind:data(any) addr:0x02118638 local
 @4619 kind:data(any) addr:0x02118640 local
@@ -2171,8 +2171,8 @@ gThirdKindY kind:data(word) addr:0x0211856c
 @4627 kind:data(any) addr:0x02118670 local
 @4596 kind:data(any) addr:0x02118678 local
 @4594 kind:data(any) addr:0x02118680 local
-@4592 kind:data(any) addr:0x02118688 local
-@4769 kind:data(any) addr:0x02118690 local
+@2004 kind:data(any) addr:0x02118688 local
+@2181 kind:data(any) addr:0x02118690 local
 @4855 kind:data(any) addr:0x02118698 local
 @4629 kind:data(any) addr:0x021186a0 local
 @4631 kind:data(any) addr:0x021186a8 local
@@ -2837,7 +2837,7 @@ data_ov129_0211b2b0 kind:data(any) addr:0x0211b2b0
 @5097 kind:data(any) addr:0x0211b350 local
 @5089 kind:data(any) addr:0x0211b358 local
 @5063 kind:data(any) addr:0x0211b360 local
-@5048 kind:data(any) addr:0x0211b368 local
+@2497 kind:data(any) addr:0x0211b368 local
 @5109 kind:data(any) addr:0x0211b370 local
 @4946 kind:data(any) addr:0x0211b378 local
 @4940 kind:data(any) addr:0x0211b380 local

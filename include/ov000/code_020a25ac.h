@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/code_020b2408.h"
+
+class UnkStruct_02003090;
 
 class UnkStruct_020b2408;
-#include "ov000/code_020a1d3c.h"
 
 void UpdateProjectilePool(void);
 void UpdateModelProjectilePool(void);

@@ -7,6 +7,12 @@
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_02088a48.h"
+#include "autoload_2/code_02043fe0.h"
+#include "main/code_0200e73c.h"
+#include "main/code_02012638.h"
+#include "main/code_02025f18.h"
+#include "code_0204baf0.h"
+#include "code_0204e924.h"
 
 extern "C" u16 data_0203ae6c = 1;
 

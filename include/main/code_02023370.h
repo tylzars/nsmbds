@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020046d8.h"
-#include "main/code_0200a234.h"
-#include "main/code_020236bc.h"
-#include "main/unk_types.h"
+#include "main/code_020018ec.h"
 
 extern u8 data_ov130_02139638;
 

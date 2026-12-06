@@ -6,6 +6,7 @@
 
 #include "autoload_3/data_020961d0.h"
 #include "autoload_3/data_02096210.h"
+#include "code_02064dd8.h"
 
 extern void PMi_WaitBusy(void);
 extern s32 PMi_Lock(void);

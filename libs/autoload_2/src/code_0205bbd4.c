@@ -3,6 +3,8 @@
 #include "code_02066e64.h"
 #include "code_0205a390.h"
 #include "code_0205a670.h"
+#include "code_0205a654.h"
+#include "code_0205a6ec.h"
 
 extern NNSG3dFuncAnm data_020853e0;
 extern NNSG3dFuncAnm data_020853ec;

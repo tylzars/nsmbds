@@ -2,6 +2,7 @@
 
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
+#include "code_02064dd8.h"
 
 u32 OSi_GetUnusedThreadId(void) {
     OSi_ThreadIdCount = OSi_ThreadIdCount + 1;

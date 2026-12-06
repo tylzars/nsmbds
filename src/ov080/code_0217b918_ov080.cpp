@@ -15,6 +15,8 @@
 #include "ov080/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_02010094.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

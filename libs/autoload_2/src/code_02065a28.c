@@ -3,6 +3,7 @@
 #include "code_020654f8.h"
 #include "code_01ffa438.h"
 #include "autoload_3/data_02094264.h"
+#include "code_02064dd8.h"
 
 void OS_LockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();

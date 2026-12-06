@@ -1,15 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "main/code_0200a234.h"
-#include "main/code_02005230.h"
-#include "main/code_02018b1c.h"
-#include "ov000/code_020986e0.h"
-#include "main/code_0201e64c.h"
-#include "ov000/code_020bd6b4.h"
-#include "ov000/code_020c090c.h"
-#include "ov000/unk_types.h"
+#include "main/code_0201fb30.h"
+
+struct Unk020c090cA;
 
 typedef void (Unk020c090cA::*Unk020bf958Fn)(s32);
 

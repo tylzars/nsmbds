@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0205ea1c.h"
-#include "code_0205e9f8.h"
+
+typedef struct NNSSndArc NNSSndArc;
+typedef struct NNSSndHeap NNSSndHeap;
 
 extern s32 data_0208fbfc;
 extern s32 data_0208fbf8;

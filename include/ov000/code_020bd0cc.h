@@ -1,15 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_02066e98.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02009560.h"
-#include "ov000/code_020b063c.h"
-#include "ov000/code_020ba98c.h"
-#include "ov000/unk_types.h"
+
+class UnkStruct_020ba98c;
 
 extern u32 data_ov000_020cbfec;
 

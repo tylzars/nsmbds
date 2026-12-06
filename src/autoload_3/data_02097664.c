@@ -1,4 +1,6 @@
 #include "autoload_3/data_02097664.h"
+#include "code_02072498.h"
+#include "code_02072fc4.h"
 
 u8 data_02097664;
 s16 data_02097668;

@@ -2,11 +2,6 @@
 
 #include "types.h"
 #include "ov000/code_020a94c8.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020a6c28.h"
-#include "ov000/code_020a521c.h"
-#include "ov000/code_020a25ac.h"
-#include "ov000/code_020a6d3c.h"
 
 
 extern u32 data_ov000_020c6f68[];

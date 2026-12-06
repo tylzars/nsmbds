@@ -1,15 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "main/code_0200a234.h"
-#include "main/code_0202509c.h"
-#include "main/code_02006b64.h"
-#include "code_01ffcedc.h"
-#include "main/code_0200c7d4.h"
-#include "code_01ffc918.h"
-#include "code_02066e98.h"
-#include "autoload_2/code_02045760.h"
+#include "main/code_020030d8.h"
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 

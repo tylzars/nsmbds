@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a0500.h"
 #include "main/code_02018fb8.h"
+#include "ov000/unk_types.h"
 
 class UnkStruct_0218df24;
 typedef s32 (UnkStruct_0218df24::*Unk0218df24Fn)(s32);

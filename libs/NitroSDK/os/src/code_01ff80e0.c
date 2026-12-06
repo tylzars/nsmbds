@@ -1,4 +1,5 @@
 #include "code_01ff80e0.h"
+#include "registers.h"
 
 // Sets the bits of intr in the interrupt enable mask and returns the previous mask.
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr) {

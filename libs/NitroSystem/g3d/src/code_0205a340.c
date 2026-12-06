@@ -1,4 +1,5 @@
 #include "code_0205a340.h"
+#include "code_02055adc.h"
 
 NNSG3dResMdlSet *NNS_G3dGetMdlSet(const NNSG3dResFileHeader *header) {
     u32 *blockOffsets;

@@ -1,4 +1,5 @@
 #include "ov097/code_0218629c_ov097.h"
+#include "ov097/unk_types.h"
 
 BOOL UnkStruct_0218629c::func_ov097_0218629c(s32 a, s32 b) {
     BOOL v1 = mUnk_00 == data_ov097_02188958;

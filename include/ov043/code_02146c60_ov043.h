@@ -1,23 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov043/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020abcfc.h"
-#include "ov000/code_020ac7bc.h"
-#include "main/code_02005230.h"
-#include "main/code_0201e64c.h"
-#include "main/code_02021d78.h"
-#include "main/code_020119e8.h"
-#include "main/code_0200bed4.h"
-#include "main/code_0200da60.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_02045760.h"
-#include "code_0204430c.h"
-#include "autoload_2/code_0204d23c.h"
-#include "autoload_2/code_0204c568.h"
-#include "code_01ffef50.h"
-#include "code_01ffbcac.h"
+
+struct Unk0216c014;
 
 struct Unk02146c60A {
     /* 000 */ u8 pad_000[0x568];

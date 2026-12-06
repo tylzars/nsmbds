@@ -3,6 +3,8 @@
 #include "code_0206a618.h"
 #include "code_02064dd8.h"
 #include "code_01ffa438.h"
+#include "code_02068dcc.h"
+#include "code_02069ca0.h"
 
 u32 FSi_SendCommand(FSFile *file, u32 command);
 u32 FSi_ExecuteSyncCommand(FSFile *file);

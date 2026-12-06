@@ -12,6 +12,8 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "main/code_02022a50.h"
+#include "code_02044cc8.h"
 
 const Unk020a47a0 data_ov120_0218db50 = {0x0, 0x8000, 0x18000, 0x8000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 u8 data_ov120_0218e040;

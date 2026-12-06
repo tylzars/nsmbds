@@ -1,4 +1,5 @@
 #include "ov129/code_0210378c_ov129.h"
+#include "main/code_0200da60.h"
 
 void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
     for (s32 i = 0; i < 128; i++) {

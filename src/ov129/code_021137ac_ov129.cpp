@@ -16,6 +16,16 @@
 #include "autoload_2/data_02080304.h"
 #include "ov129/code_02113bb4_ov129.h"
 #include "main/code_02025f50.h"
+#include "main/code_02007f70.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020c3020_ov129.h"
+#include "ov129/code_020c5748_ov129.h"
+#include "registers.h"
+#include "code_020625d8.h"
+#include "code_02055adc.h"
+#include "code_01ffc968.h"
 
 u32 gMultiPixelRowScratch;
 

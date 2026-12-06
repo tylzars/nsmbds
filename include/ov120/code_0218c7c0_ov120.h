@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov120/unk_types.h"
+
+class UnkStruct_0201325c;
 
 BOOL func_ov120_0218d0a8(void);
 s32 GetTotalMemberCount(void);

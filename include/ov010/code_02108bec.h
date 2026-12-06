@@ -1,15 +1,15 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020fc2b4.h"
 #include "ov010/code_020f9900.h"
 #include "ov000/unk_types.h"
-#include "ov000/code_020a3e04.h"
 #include "ov011/code_0212b160.h"
-#include "main/code_0201fb30.h"
-#include "main/code_0201a834.h"
 #include "main/code_0200a234.h"
 #include "main/code_02013c00.h"
+#include "main/code_020030d8.h"
+#include "main/code_02019c88.h"
+#include "main/code_020a0edc.h"
+#include "ov011/unk_types.h"
+#include "types.h"
 
 extern Unk0200ace4 data_ov011_0212e268;
 extern const s32 data_ov011_0212e2b8[];

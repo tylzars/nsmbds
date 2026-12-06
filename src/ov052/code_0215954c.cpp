@@ -1,4 +1,5 @@
 #include "ov052/code_02158fe8.h"
+#include "ov052/unk_types.h"
 
 UnkStruct_0215954c::UnkStruct_0215954c() {}
 

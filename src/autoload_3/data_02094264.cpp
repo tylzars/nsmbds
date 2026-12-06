@@ -1,4 +1,5 @@
 #include "autoload_3/data_02094264.h"
+#include "code_02064dd8.h"
 
 u32 sSubBGExtPltt;
 u32 data_020942b0;

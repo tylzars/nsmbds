@@ -1,12 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02003bf8.h"
-#include "main/code_0200da60.h"
-#include "main/code_02009560.h"
-#include "main/code_02012638.h"
-#include "code_02061d7c.h"
-#include "code_02063894.h"
 
 struct Unk020c090cB {
     /* 0 */ s32 mUnk_00;

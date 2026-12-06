@@ -1,5 +1,7 @@
 #include "ov129/code_020bcb64_ov129.h"
 #include "main/code_02010094.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/unk_types.h"
 
 void Card::SetupSuitRankAtPos(UnkStruct_020391e8 *pos, u8 suit, u8 rank, u8 faceUp) {
     mOwnerPlayer = -1;

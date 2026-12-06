@@ -1,15 +1,11 @@
 #pragma once
 
-#include "ov010/unk_types.h"
 #include "ov010/code_020d775c.h"
-#include "ov010/code_020d84ec.h"
 #include "ov000/code_020abcfc.h"
-#include "ov000/code_020af0cc.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020a9c8c.h"
-#include "ov000/code_020ac7bc.h"
-#include "main/code_02018fb8.h"
-#include "main/code_0201cd7c.h"
+#include "main/code_0200a234.h"
+#include "ov010/code_020cd7e0.h"
+#include "types.h"
+#include "code_02057b94.h"
 
 class RotatingPlatform;
 typedef BOOL (RotatingPlatform::*Unk02125368Fn)();

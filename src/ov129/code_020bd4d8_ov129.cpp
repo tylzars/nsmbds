@@ -12,6 +12,14 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02010094.h"
 #include "main/code_02025f50.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_0201b518.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "code_01ffc918.h"
+#include "code_02059220.h"
+#include "code_0205a70c.h"
+#include "code_01ffc968.h"
 
 static inline BOOL IsTouchPressed(s32 playerIndex) {
     if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0) {

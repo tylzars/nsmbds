@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "ov042/code_0214b39c.h"
-#include "ov000/code_020abcfc.h"
-#include "ov000/unk_types.h"
 
 struct Unk0214c758B {
     /* 00 */ u8 pad_00[4];

@@ -1,5 +1,15 @@
 #include "ov127/code_0209f188_ov127.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_0200da60.h"
+#include "main/code_02019c88.h"
+#include "ov127/code_0209ce28_ov127.h"
+#include "code_01ffb79c.h"
+#include "code_01ffbcac.h"
+#include "code_0205a340.h"
+#include "code_020580c4.h"
+#include "code_02059220.h"
+#include "code_0205a70c.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

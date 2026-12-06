@@ -2,9 +2,7 @@
 
 #include "ov054/unk_types.h"
 #include "ov054/code_02153db4_ov054.h"
-#include "ov000/code_020986e0.h"
-#include "ov011/code_0212b160.h"
-#include "ov010/code_02101cbc.h"
+#include "main/code_02013c00.h"
 
 extern const Unk020a47a0 data_ov054_0216c06c;
 extern Unk0216d168Fn data_ov054_02171750;

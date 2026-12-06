@@ -4,6 +4,13 @@
 #include "ov010/code_020ced44.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_0200ce10.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020b2408.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
     return data_02085a84 != 0;

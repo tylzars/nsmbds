@@ -10,6 +10,8 @@
 #include "ov010/code_020d1378_ov010.h"
 #include "ov010/code_020d0da4.h"
 #include "ov010/code_020d5358.h"
+#include "main/code_020204d0.h"
+#include "ov010/code_020e6320.h"
 
 extern "C" const Unk0216c014 data_ov010_02121628 = {0x10080000, 0, 0x11000};
 

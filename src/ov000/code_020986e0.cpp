@@ -12,6 +12,21 @@
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_020076ac.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0200da60.h"
+#include "main/code_0201e64c.h"
+#include "main/code_0201f624.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a6d3c.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020b2408.h"
+#include "ov010/code_020e6320.h"
+#include "code_0204430c.h"
+#include "code_02066e98.h"
 
 extern "C" const s16 data_ov000_020c1f3c[2] = {0x4000, -16384};
 extern "C" const u16 data_ov000_020c1f4c[2] = {0x10, 0x20};

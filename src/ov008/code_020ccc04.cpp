@@ -4,6 +4,16 @@
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
+#include "main/code_02013c00.h"
+#include "ov008/unk_types.h"
+#include "code_01ffbcac.h"
+#include "code_02062ac8.h"
+#include "code_02055adc.h"
+#include "code_0204430c.h"
+#include "code_020580c4.h"
+#include "code_02062f5c.h"
+#include "code_01ff9010.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}

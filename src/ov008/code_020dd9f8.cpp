@@ -1,4 +1,7 @@
 #include "ov008/code_020dd9f8.h"
+#include "main/code_02009560.h"
+#include "ov008/code_020d2264.h"
+#include "ov011/code_0212d6a0.h"
 
 const s32 data_ov008_020e3fec[2] = {0, 6};
 const s32 data_ov008_020e3ff4[2] = {2, 8};

@@ -14,6 +14,10 @@
 #include "code_020624c8.h"
 #include "registers.h"
 #include "autoload_3/data_0208b580.h"
+#include "main/code_02025f50.h"
+#include "code_02060e38.h"
+#include "code_0204430c.h"
+#include "code_02060f04.h"
 
 extern "C" u8 data_0203d07c = 1;
 

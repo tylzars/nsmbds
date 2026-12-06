@@ -1,13 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_0204baf0.h"
-#include "code_02066e64.h"
-#include "main/code_02007f70.h"
-#include "main/code_0201da28.h"
-#include "ov000/code_020b7f28_types.h"
-#include "ov000/code_020b5e8c.h"
-#include "ov000/code_020b2408.h"
+
+struct Unk020bbbdcG;
+class UnkStruct_02039208;
+class UnkStruct_020b2408;
 
 extern u16 data_ov000_020c7668[];
 extern u32 data_ov000_020c8354[];

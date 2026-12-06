@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02009560.h"
 #include "main/code_02021108.h"
+
+struct Unk02022cb4;
 
 extern u16 data_0208b500;
 extern u16 data_0208b504;

@@ -4,6 +4,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_0201cd7c.h"
 #include "ov100/unk_types.h"
+#include "main/code_0201a834.h"
 
 s32 UnkStruct_02188fe8::func_v3() {
     if (mUnk_478 != 0) {

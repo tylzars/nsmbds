@@ -1,26 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "main/code_020018ec.h"
 #include "main/code_02013c00.h"
-#include "main/code_020148b4.h"
-#include "main/code_02009560.h"
-#include "main/code_0200a234.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02005eb0.h"
-#include "main/code_020076ac.h"
-#include "main/code_020045cc.h"
-#include "main/code_02012638.h"
-#include "main/code_02015590.h"
-#include "main/code_020119e8.h"
-#include "main/code_02007f70.h"
-#include "main/code_02016e98.h"
-#include "code_02060f04.h"
-#include "code_02061ac4.h"
-#include "code_02060d78.h"
-#include "code_02056c7c.h"
-#include "code_01ffef50.h"
 
 class UnkStruct_020cccc8 : public UnkStruct_020137b8 {
 public:

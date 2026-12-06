@@ -1,7 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov118/unk_types.h"
+
+struct NNSG3dRS;
+class UnkStruct_0201325c;
+class UnkStruct_020391e8;
+class UnkStruct_02039208;
 
 #pragma once
 

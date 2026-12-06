@@ -3,6 +3,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_02025a44.h"
 #include "main/code_0201b518.h"
+#include "main/code_0200aed8.h"
 
 static inline Unk0201a544Fn func_0201a630_inline() {
     return &UnkStruct_0201a544::func_0201a630;

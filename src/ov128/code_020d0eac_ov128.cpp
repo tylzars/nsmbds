@@ -7,6 +7,8 @@
 #include "ov128/code_020d3a94_ov128.h"
 #include "ov128/code_020d4838_ov128.h"
 #include "main/unk_types.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "code_01ffc968.h"
 
 u16 data_ov128_02105d20;
 u16 gSharedAppearanceBits;

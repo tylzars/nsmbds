@@ -4,11 +4,8 @@
 #include "ov010/unk_types.h"
 #include "main/code_0200a234.h"
 #include "main/code_020018ec.h"
-#include "main/code_020030d8.h"
-#include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
-#include "autoload_2/code_0204c568.h"
 
 class UnkStruct_02131d04;
 class UnkStruct_02132378;

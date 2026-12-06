@@ -1,4 +1,5 @@
 #include "autoload_3/data_02085b10.h"
+#include "main/code_020076ac.h"
 
 UnkStruct_020cc5e8 *data_02085b10;
 UnkStruct_020076ac *data_02085b14;

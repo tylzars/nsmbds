@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02068dcc.h"
-#include "code_0206f53c.h"
+
+typedef struct FSFile FSFile;
 
 #ifdef __cplusplus
 extern "C" {

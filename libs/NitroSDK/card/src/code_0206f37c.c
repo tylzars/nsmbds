@@ -1,5 +1,6 @@
 #include "code_0206f37c.h"
 #include "code_0206f010.h"
+#include "registers.h"
 
 u32 PM_ForceToPowerOff(void);
 void func_020045ec(void);

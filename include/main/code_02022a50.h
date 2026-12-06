@@ -1,17 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200a234.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02009560.h"
-#include "main/code_02005230.h"
-#include "main/code_02010094.h"
-#include "main/code_02006b64.h"
 #include "main/code_02021108.h"
-#include "code_02044cc8.h"
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
-#include "code_0204430c.h"
+
+struct Unk02022cb4;
+
 struct Unk0204f334;
 struct ParticleFileHeader;
 

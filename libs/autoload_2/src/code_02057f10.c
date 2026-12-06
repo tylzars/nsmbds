@@ -1,5 +1,6 @@
 #include "code_02057f10.h"
 #include "code_01ffbcac.h"
+#include "code_0205803c.h"
 
 MtxFx43 *NNS_G3dGlbGetInvV(void) {
     if ((NNS_G3dGlb.mFlag & 8) == 0) {

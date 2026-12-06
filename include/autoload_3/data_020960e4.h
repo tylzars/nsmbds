@@ -1,8 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_02060510.h"
-#include "code_02068474.h"
+
+typedef struct FSArchive FSArchive;
+typedef union FileCommandData FileCommandData;
+
 extern u16 FifoCtrlInit;
 extern FSArchive *arc_list;
 extern FileCommandData current_dir_pos;

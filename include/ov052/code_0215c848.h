@@ -1,5 +1,5 @@
 #pragma once
 
-#include "main/code_0200bed4.h"
+struct Unk0200bed4A;
 
 extern Unk0200bed4A *data_ov052_0215c848[1];

@@ -5,6 +5,12 @@
 #include "main/code_0201c1e4.h"
 #include "main/code_02025a44.h"
 #include "main/unk_types.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_0200aed8.h"
+#include "main/code_02019c88.h"
+#include "main/code_0201a834.h"
+#include "code_01ffc968.h"
+#include "code_01ffcedc.h"
 
 typedef BOOL (UnkStruct_0201d9b8::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
 

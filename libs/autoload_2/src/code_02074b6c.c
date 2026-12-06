@@ -8,6 +8,7 @@
 #include "code_02075178.h"
 #include "code_0207a674.h"
 #include "code_0207a13c.h"
+#include "code_02075688.h"
 
 extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02097ec8.h"

@@ -6,6 +6,22 @@
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_020076ac.h"
+#include "main/code_02009560.h"
+#include "main/code_0200aed8.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a0500.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov010/code_020dc99c.h"
+#include "ov010/code_0211ebe4.h"
+#include "ov020/unk_types.h"
+#include "ov048/unk_types.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 static inline BOOL func_ov028_0213c0f0_inline(Unk021413e4Fn *a, Unk021413e4Fn *b) {
     if (a == b) {

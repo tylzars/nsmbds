@@ -1,5 +1,6 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02010094.h"
+#include "registers.h"
 
 void UnkStruct_02105e3c::ResetGame() {
     mStartY = 0x2fc0;

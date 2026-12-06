@@ -1,10 +1,7 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov011/code_0212b160.h"
 #include "main/code_02013c00.h"
-#include "autoload_2/code_0204d23c.h"
+#include "types.h"
 
 extern const s16 data_ov010_02122970[22];
 extern Unk02020608Fn0 data_ov010_02128180;

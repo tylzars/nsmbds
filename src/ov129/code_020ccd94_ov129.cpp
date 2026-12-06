@@ -4,6 +4,17 @@
 #include "ov129/code_020d0ae8_ov129.h"
 #include "ov129/code_020cf1ec_ov129.h"
 #include "main/code_02010094.h"
+#include "main/code_020046d8.h"
+#include "main/code_0200da60.h"
+#include "main/code_0201b518.h"
+#include "main/code_02023f80.h"
+#include "main/unk_types.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020b9e04_ov129.h"
+#include "ov129/unk_types.h"
+#include "code_02061d7c.h"
+#include "code_02066e64.h"
 
 const s32 gMultiFollowerTargetYPair[2] = {-0x1c, -0x1c};
 const s32 gMultiStartXAndSpacingByCount[10] = {0, 0, 0, 0, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};

@@ -6,8 +6,7 @@
 #include "ov010/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_02018b1c.h"
-#include "main/code_0202509c.h"
-#include "main/code_02003bf8.h"
+#include "main/code_020030d8.h"
 
 class UnkStruct_02148004;
 typedef BOOL (UnkStruct_02148004::*Unk02148004Fn)(s32);

@@ -1,11 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ffe660.h"
-#include "code_01ffe8e0.h"
-#include "code_01ffef50.h"
-#include "code_01ff83fc.h"
-#include "code_01ff8378.h"
 #include "main/code_020030d8.h"
 
 struct Unk01fffe10B {

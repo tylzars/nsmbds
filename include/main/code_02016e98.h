@@ -1,17 +1,10 @@
 #pragma once
 
 #include "main/code_020148b4.h"
-#include "main/code_02013c00.h"
-#include "code_02060d30.h"
-#include "code_02066e64.h"
-#include "code_0206f53c.h"
-#include "registers.h"
 #include "types.h"
-#include "code_01ffef50.h"
 #include "code_02056c7c.h"
-#include "code_02060f04.h"
-#include "code_0204baf0.h"
-#include "code_02060d78.h"
+#include "main/code_0200a234.h"
+#include "main/code_0200bed4.h"
 struct Unk02057268;
 
 class UnkStruct_020148b4;

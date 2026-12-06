@@ -1,4 +1,5 @@
 #include "code_0205a6ec.h"
+#include "code_0205a654.h"
 
 const u32 *NNSi_G3dGetTexPatAnmTexNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 texIdx) {
     return (const u32 *) ((const u8 *) pPatAnm + pPatAnm->mOfsTexName + (texIdx << 4));

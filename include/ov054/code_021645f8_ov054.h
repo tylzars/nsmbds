@@ -1,9 +1,8 @@
 #pragma once
 
-#include "autoload_2/code_0204c568.h"
-#include "ov054/code_02163c0c_ov054.h"
-#include "ov054/code_02165f6c_ov054.h"
-#include "main/code_02021d78.h"
+#include "types.h"
+
+struct Unk0204c9a4W;
 
 struct Unk0216c390 {
     /* 0 */ s8 mUnk_00;

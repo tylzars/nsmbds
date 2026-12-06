@@ -2,6 +2,18 @@
 #include "registers.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_02088a48.h"
+#include "autoload_2/code_02043fe0.h"
+#include "main/code_02010c18.h"
+#include "main/code_02025f18.h"
+#include "code_02063894.h"
+#include "code_020659f8.h"
+#include "code_02066804.h"
+#include "code_0206f53c.h"
+#include "code_0204430c.h"
+#include "code_02044cc8.h"
+#include "code_020472a8.h"
+#include "code_02065a28.h"
+#include "code_02066e98.h"
 
 extern u8 data_0203bd9c[];
 extern u8 data_0203bddc[];

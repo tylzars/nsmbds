@@ -1,4 +1,6 @@
 #include "code_02061d7c.h"
+#include "registers.h"
+#include "code_02060eb0.h"
 
 void GX_SendFifo48B(const void *pSrc, void *pDest);
 void MI_Copy36B(const void *pSrc, void *pDest);

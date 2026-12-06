@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02070944.h"
-#include "code_020711a0.h"
+
+struct WMDataSharingInfo;
+struct WirelessMessage;
 
 #ifdef __cplusplus
 extern "C" {

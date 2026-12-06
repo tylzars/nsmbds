@@ -12,6 +12,22 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "main/code_02009560.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0200da60.h"
+#include "main/code_0201a834.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a25ac.h"
+#include "ov010/code_0211ebe4.h"
+#include "registers.h"
+#include "code_01ffbcac.h"
+#include "code_020625d8.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_02059220.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

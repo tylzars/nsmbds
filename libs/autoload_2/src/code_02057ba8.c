@@ -7,6 +7,7 @@
 #include "code_020580c4.h"
 #include "code_020583cc.h"
 #include "code_01ffaa50.h"
+#include "code_02057ec0.h"
 
 typedef void (*Unk02057e20Fn)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
 NNSG3dFuncAnmBlendMat data_020853fc = (NNSG3dFuncAnmBlendMat) NNSi_G3dAnmBlendMat;

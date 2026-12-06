@@ -1,25 +1,10 @@
 #pragma once
 
-#include "ov010/code_020cc2e0_ov010.h"
 #include "ov010/unk_types.h"
 #include "ov000/code_020986e0.h"
-#include "main/unk_types.h"
-#include "ov000/unk_types.h"
-#include "ov000/code_020adc74.h"
-#include "main/code_02006b64.h"
-#include "ov011/code_0212b160.h"
 #include "main/code_02018fb8.h"
-#include "main/code_02018b1c.h"
-#include "main/code_020046d8.h"
-#include "main/code_02013c00.h"
-#include "code_0204430c.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_02043fe0.h"
-#include "code_02059220.h"
-#include "code_02062ac8.h"
-#include "code_01ffbcac.h"
-#include "code_01ff9010.h"
-#include "itcm/code_01ffdbb8.h"
+#include "main/code_020030d8.h"
+#include "types.h"
 
 struct PointValue {
     /* 00 */ u16 mUnk_00;

@@ -4,6 +4,7 @@
 
 #include "autoload_3/data_020960e0.h"
 #include "autoload_3/data_020960e4.h"
+#include "code_02060510.h"
 
 u32 FS_ChangeDir(const u8 *path) {
     FSFile b;

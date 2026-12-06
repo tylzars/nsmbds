@@ -15,6 +15,10 @@
 #include "ov082/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02006b64.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 static inline Unk0217babcFn func_ov082_0217b38c_inline2() {
     return &UnkStruct_0217babc::func_ov082_0217b38c;

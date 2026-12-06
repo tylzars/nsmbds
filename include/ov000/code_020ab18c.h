@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020abcfc.h"
+
+struct Unk020abcfc;
+class UnkStruct_020a6c28;
 
 
 BOOL func_ov000_020ab918(s32 a, s32 b, u32 c);

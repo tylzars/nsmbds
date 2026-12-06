@@ -1,6 +1,10 @@
 #include "ov000/code_020a3a5c.h"
 #include "main/code_020018ec.h"
 #include "main/code_02013c00.h"
+#include "main/code_02006b64.h"
+#include "main/code_020a0edc.h"
+#include "ov000/unk_types.h"
+#include "code_020580c4.h"
 
 extern "C" const Unk020c2544 data_ov000_020c2544[6] = {
     {0, -0x1000, -0x1000, 0x7fff, 0x7fff, 0x18c6, 0x212a},

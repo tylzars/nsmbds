@@ -1,19 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020076ac.h"
-#include "code_0206a300.h"
-#include "code_0206ab48.h"
-#include "code_0206b1a8.h"
-#include "code_02061d7c.h"
-#include "code_02066e98.h"
-#include "code_0204430c.h"
-#include "code_0206a2f0.h"
-#include "code_02060e68.h"
-#include "code_02067258.h"
-#include "code_02064dd8.h"
-#include "code_0206af5c.h"
-#include "main/code_02008a6c.h"
+#include "code_02060510.h"
+
+struct FSOverlayInfo;
 
 extern char data_0203a280[];
 extern char data_0203a290[];

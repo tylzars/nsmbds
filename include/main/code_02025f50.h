@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "main/code_0200da60.h"
-#include "main/code_020247a8.h"
+
+struct Unk020247c8;
 
 class UnkStruct_0203d054 {
 public:

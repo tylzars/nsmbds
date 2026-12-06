@@ -2,6 +2,12 @@
 #include "registers.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
+#include "main/code_0200aed8.h"
+#include "code_01ffbcac.h"
+#include "code_02061d7c.h"
+#include "code_0204430c.h"
+#include "code_01ff9010.h"
+#include "code_01ffb720.h"
 
 void func_02021338(Unk02021338 *a) {
     u16 *p = data_0208b494;

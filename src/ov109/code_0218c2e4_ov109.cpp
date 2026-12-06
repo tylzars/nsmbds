@@ -3,6 +3,7 @@
 #include "ov109/code_021899e0_ov109.h"
 #include "code_01ffef50.h"
 #include "main/code_020018ec.h"
+#include "ov109/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

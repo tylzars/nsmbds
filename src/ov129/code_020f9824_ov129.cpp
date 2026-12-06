@@ -12,6 +12,14 @@
 #include "main/code_02023f80.h"
 #include "main/unk_types.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02007f70.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02066e64.h"
+#include "code_0206320c.h"
+#include "code_02067258.h"
 
 static inline void func_ov129_020f9c68_inline(UnkStruct_020bba38 *a, UnkStruct_020391e8 *b, s16 c) {
     UnkStruct_020391e8 v1 = *b;

@@ -1,17 +1,9 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020f9900.h"
-#include "ov000/code_020adc74.h"
-#include "ov000/code_020a25ac.h"
-#include "ov000/code_020c0140.h"
-#include "main/code_0200ce10.h"
-#include "main/code_02009560.h"
-#include "main/code_020119e8.h"
-#include "main/code_020204d0.h"
-#include "main/code_0201da28.h"
-#include "autoload_2/code_0204c568.h"
-#include "code_0204de10.h"
+#include "types.h"
+
+struct Unk0200bed4A;
+class UnkStruct_02127840;
 
 extern Unk0200bed4A *data_ov052_0215c4c0[3];
 extern Unk0200bed4A data_ov052_0215c4ec;

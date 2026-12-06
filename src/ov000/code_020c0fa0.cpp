@@ -6,6 +6,16 @@
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 #include "ov054/code_0216e3ac_ov054.h"
+#include "main/code_02003bf8.h"
+#include "main/code_02005230.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02006b64.h"
+#include "main/code_020119e8.h"
+#include "main/unk_types.h"
+#include "ov000/code_020ba98c.h"
+#include "ov000/code_020bd0cc.h"
+#include "registers.h"
+#include "code_0205582c.h"
 
 s8 data_ov000_020cc2bc;
 u8 data_ov000_020cc2c0;

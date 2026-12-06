@@ -5,6 +5,22 @@
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02003bf8.h"
+#include "main/code_020076ac.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_0200da60.h"
+#include "main/code_020119e8.h"
+#include "main/code_02019c88.h"
+#include "main/code_0201da28.h"
+#include "main/code_02022a50.h"
+#include "overlay_ids.h"
+#include "registers.h"
+#include "code_02060d30.h"
+#include "code_02063894.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
 
 Unk0204c9a4V data_ov052_0215b5c0 = {func_ov052_02152bc8, 0xf, 0x16};
 u16 data_ov052_0215c880[2];

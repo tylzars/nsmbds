@@ -1,32 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020a0500.h"
-#include "ov000/code_020a25ac.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020ac7bc.h"
-#include "ov000/code_020af0cc.h"
-#include "ov000/code_020c0140.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02005230.h"
-#include "main/code_02009560.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0200e73c.h"
-#include "main/code_02003bf8.h"
-#include "main/code_0201f624.h"
-#include "main/code_0201cd7c.h"
-#include "main/code_02018fb8.h"
-#include "main/code_02012638.h"
-#include "main/code_02013c00.h"
 #include "main/code_020132a0.h"
-#include "main/code_0201e64c.h"
-#include "main/code_020204d0.h"
-#include "code_020442dc.h"
-#include "autoload_2/code_0204d23c.h"
-#include "code_02060f04.h"
-#include "code_02061ac4.h"
-#include "code_02056c7c.h"
+#include "main/code_0201fb30.h"
+
+class UnkStruct_020a1d3c;
 
 struct Unk020c6d44 {
     /* 00 */ s32 mUnk_00;

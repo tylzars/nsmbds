@@ -16,6 +16,7 @@
 #include "code_0207a13c.h"
 #include "code_0207a674.h"
 #include "code_02075688.h"
+#include "code_02097ed8.h"
 
 extern Unk02077340G *mbrsp;
 #include "autoload_3/data_02097ec8.h"

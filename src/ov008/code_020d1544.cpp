@@ -2,6 +2,19 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_0200da60.h"
+#include "main/code_020119e8.h"
+#include "main/code_02013c00.h"
+#include "ov008/code_020cc2e0_ov008.h"
+#include "ov008/code_020cd6e8.h"
+#include "ov008/code_020d2264.h"
+#include "code_01ffbcac.h"
+#include "code_02062ac8.h"
+#include "code_02055adc.h"
+#include "code_020580c4.h"
+#include "code_02062f5c.h"
+#include "code_01ff9010.h"
 
 Unk0204c9a4V data_ov008_020e8bec = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020d1f98, 0x142, 2};
 s32 data_ov008_020e8c8c[450] = {

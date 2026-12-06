@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_0209c96c_ov127.h"
 #include "ov129/unk_types.h"
 #include "ov127/code_0209f188_ov127.h"
-#include "ov129/code_020dbc74_ov129.h"
 #include "main/code_020030d8.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "ov129/code_020bc9b0_ov129.h"
+#include "ov129/code_020bfab8_ov129.h"
 
 struct RingPiece {
     RingPiece();

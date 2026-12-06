@@ -3,6 +3,9 @@
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
+#include "ov012/unk_types.h"
+#include "code_02061d7c.h"
+#include "code_01ff9010.h"
 
 static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
     return a == b;

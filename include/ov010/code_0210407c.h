@@ -1,15 +1,12 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020fec28.h"
-#include "ov010/code_020ffe90.h"
-#include "ov010/code_020fd6b8.h"
 #include "ov000/code_020986e0.h"
-#include "ov011/code_0212b160.h"
-#include "main/code_0201fb30.h"
-#include "main/code_02021d78.h"
-#include "main/code_0202509c.h"
-#include "autoload_2/code_02043380.h"
+#include "main/code_020030d8.h"
+#include "main/code_02013c00.h"
+#include "types.h"
+
+class UnkStruct_020fc988;
+class UnkStruct_020fc9f8;
 
 extern Unk02020608Fn1 data_ov010_021282f0;
 extern Unk02020608Fn1 data_ov010_02127dd8;

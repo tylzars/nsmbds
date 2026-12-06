@@ -1,4 +1,9 @@
 #include "main/code_0200aed8.h"
+#include "main/code_020018ec.h"
+#include "main/code_02007f70.h"
+#include "main/code_02009560.h"
+#include "main/code_0200bed4.h"
+#include "main/code_0200ce10.h"
 
 void func_0200b8a4(Unk0200ace4 *a, Unk0200ace4 *b) {
     b->mUnk_00 = a->mUnk_00;

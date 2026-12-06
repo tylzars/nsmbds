@@ -1,5 +1,6 @@
 #include "autoload_2/code_02043fe0.h"
 #include "autoload_2/code_02045760.h"
+#include "code_01ffc968.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

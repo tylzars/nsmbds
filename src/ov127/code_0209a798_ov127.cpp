@@ -10,6 +10,15 @@
 #include "ov127/unk_types.h"
 #include "ov127/code_020a9140_ov127.h"
 #include "main/code_02025f50.h"
+#include "autoload_2/code_02043fe0.h"
+#include "main/code_02022a50.h"
+#include "main/code_02023f04.h"
+#include "main/code_02023f80.h"
+#include "main/code_02025f18.h"
+#include "main/unk_types.h"
+#include "ov127/code_020986e0_ov127.h"
+#include "code_02067258.h"
+#include "code_01ffc968.h"
 
 extern u8 data_ov130_021391cc[];
 

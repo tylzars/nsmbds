@@ -1,6 +1,14 @@
 #include "ov054/code_02165f6c_ov054.h"
 #include "ov054/code_021665f0_ov054.h"
 #include "main/code_02025a44.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "ov000/code_020b16a0.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov010/code_020f3860.h"
+#include "ov054/unk_types.h"
+#include "registers.h"
+#include "code_02066e98.h"
 
 extern "C" const u16 data_ov054_0216c39c[4] = {0x1000, 0x800, 0xaaa, 0};
 

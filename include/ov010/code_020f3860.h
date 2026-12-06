@@ -1,16 +1,11 @@
 #pragma once
 
-#include "registers.h"
-#include "ov010/unk_types.h"
-#include "ov010/code_020f25c4.h"
-#include "ov010/code_020cc2e0_ov010.h"
-#include "ov010/code_020d9fe4.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020af0cc.h"
-#include "ov000/code_020adc74.h"
-#include "main/code_02018b1c.h"
-#include "main/code_02009560.h"
+#include "main/code_0200a234.h"
+#include "types.h"
+
+struct TexParams;
 
 struct Unk02121ec0 {
     /* 00 */ u32 mFileId;

@@ -5,6 +5,14 @@
 #include "autoload_3/data_0208b320.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
+#include "autoload_3/data_020876b0.h"
+#include "main/code_02006b64.h"
+#include "main/code_020076ac.h"
+#include "main/code_020119e8.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/code_020ac7bc.h"
 
 extern const Unk0212f714 data_ov011_0212e404[];
 extern const Unk0212f714 data_ov011_0212e494[];

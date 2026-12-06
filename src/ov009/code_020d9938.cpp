@@ -1,4 +1,5 @@
 #include "ov009/code_020d9938.h"
+#include "ov009/code_020cc2e0_ov009.h"
 
 Unk020dbbb0Fn gStateHandlers[30] = {
     data_ov009_020da72c, data_ov009_020da724, data_ov009_020da71c, data_ov009_020da714, data_ov009_020da70c,

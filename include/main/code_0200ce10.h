@@ -1,7 +1,10 @@
 #pragma once
 
-#include "main/code_0200bed4.h"
 #include "main/code_020030d8.h"
+#include "types.h"
+
+struct Unk0200bed4A;
+struct Unk0200c600;
 
 extern s32 data_02085a7c;
 extern s32 data_ov000_020cad94[];

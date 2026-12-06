@@ -1,4 +1,6 @@
 #include "code_0205a050.h"
+#include "code_02055adc.h"
+#include "code_02057b94.h"
 
 // Turns fog on or off for one material.
 void NNS_G3dMdlSetMdlFogEnableFlag(NNSG3dResMdl *mdl, u32 matId, s32 flag) {

@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02060510.h"
+
+typedef struct PMSleepCallbackInfo PMSleepCallbackInfo;
 
 extern s32 data_02092bc0;
 extern s32 data_02092bc4;

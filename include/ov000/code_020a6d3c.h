@@ -2,14 +2,11 @@
 
 #include "types.h"
 
+class UnkStruct_020a0edc;
+class UnkStruct_020a6c28;
+
 class UnkStruct_020b2408;
-#include "code_01ffef50.h"
 #include "code_01ffe8e0.h"
-#include "ov000/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020a6c28.h"
-#include "ov000/code_020a6568.h"
-#include "ov000/code_020abcfc.h"
 
 struct Unk020c70a0 {
     /* 00 */ s32 mUnk_00;

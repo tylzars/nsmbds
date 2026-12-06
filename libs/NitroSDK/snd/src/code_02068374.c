@@ -1,5 +1,6 @@
 #include "code_02068374.h"
 #include "code_02065cb0.h"
+#include "code_01ffa910.h"
 
 extern AlarmCallbackInfo sCallbackTable[8];
 

@@ -4,9 +4,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/unk_types.h"
 #include "main/code_020018ec.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0201a834.h"
 #include "main/code_02018fb8.h"
+#include "main/code_0200a234.h"
 
 class UnkStruct_021482f4;
 typedef void (UnkStruct_021482f4::*Unk021482f4Fn)();

@@ -1,4 +1,6 @@
 #include "code_0206a778.h"
+#include "code_02069ca0.h"
+#include "code_02060510.h"
 
 // Clears a file record so it is idle and not linked to an archive.
 void FS_InitFile(FSFile *file) {

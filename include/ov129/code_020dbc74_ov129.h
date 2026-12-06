@@ -1,14 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020b8920_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020bc9b0_ov129.h"
-#include "main/code_02010094.h"
-#include "main/code_02021108.h"
-#include "code_02066e64.h"
 
 struct MultiBin {
     /* 00 */ s32 mPosX;

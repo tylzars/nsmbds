@@ -8,6 +8,7 @@
 #include "code_01ffef50.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "ov100/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

@@ -3,6 +3,10 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02087650.h"
+#include "main/code_02009560.h"
+#include "main/code_020119e8.h"
+#include "main/code_02012638.h"
+#include "ov008/unk_types.h"
 
 u32 data_ov008_020e59b4[8] = {0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689};
 

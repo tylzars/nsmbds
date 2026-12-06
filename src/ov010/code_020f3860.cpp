@@ -2,6 +2,16 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
 #include "ov010/code_020f51f0.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02009560.h"
+#include "ov000/code_020adc74.h"
+#include "ov000/code_020af0cc.h"
+#include "ov010/code_020d9fe4.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_0205a340.h"
+#include "code_01ff9010.h"
+#include "code_01ffc968.h"
 
 const Unk02121ec0 gTexSourceTable[142] = {
     {0xc70406f9, 4, 0},

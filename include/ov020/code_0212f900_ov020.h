@@ -1,22 +1,14 @@
 #pragma once
 
 #include "types.h"
-#include "ov020/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020abcfc.h"
-#include "main/code_0200a234.h"
-#include "main/code_0201e64c.h"
-#include "main/code_02006b64.h"
-#include "main/code_0200ce10.h"
-#include "code_02061d7c.h"
-#include "main/code_02005230.h"
-#include "main/code_02003bf8.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020a25ac.h"
 #include "main/code_02013c00.h"
-#include "code_01ffc3d8.h"
-#include "autoload_2/code_02045760.h"
-#include "main/code_02012638.h"
+
+struct Unk020a47a0;
+class UnkStruct_0201325c;
+class UnkStruct_02018b68;
+class UnkStruct_02039208;
+class UnkStruct_020a4820;
+class UnkStruct_021330a4;
 
 void DrawNinePartQuad(UnkStruct_02018b68 *a, UnkStruct_02039208 *b);
 

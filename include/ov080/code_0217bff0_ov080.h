@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov080/code_021799c0_ov080.h"
-#include "ov080/unk_types.h"
+
+class UnkStruct_0201325c;
 
 #pragma once
 

@@ -5,6 +5,9 @@
 #include "code_0204430c.h"
 #include "main/code_02010094.h"
 #include "registers.h"
+#include "main/code_0200e73c.h"
+#include "main/unk_types.h"
+#include "code_02055adc.h"
 
 s16 data_0203c30c = -1;
 u8 data_0203c310[388] = {

@@ -1,4 +1,5 @@
 #include "code_01ffcedc.h"
+#include "code_01ffc968.h"
 
 u16 FX_Atan2Idx(s32 y, s32 x) {
     s32 c;

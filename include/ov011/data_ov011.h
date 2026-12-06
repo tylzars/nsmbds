@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200a234.h"
 #include "ov011/unk_types.h"
 
 extern const s16 data_ov011_0212e214[];

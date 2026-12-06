@@ -3,6 +3,7 @@
 #include "code_01ff8548.h"
 #include "code_01ffa244.h"
 #include "code_0205803c.h"
+#include "code_01ff8f20.h"
 
 typedef struct Unk027e00c8 {
     u8 mUnk_00[0x94];

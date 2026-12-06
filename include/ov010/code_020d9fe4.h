@@ -1,14 +1,9 @@
 #pragma once
 
-#include "ov010/unk_types.h"
 #include "ov010/code_020d8b40.h"
-#include "ov012/code_02130e10.h"
-#include "ov000/code_020abcfc.h"
-#include "ov000/code_020986e0.h"
-#include "main/code_02009560.h"
-#include "main/code_02005230.h"
-#include "main/code_02018b1c.h"
-#include "main/code_02018fb8.h"
+#include "types.h"
+
+struct Unk02022cb4;
 
 class UnkStruct_021255a0 : public RotatingPlatform {
 public:

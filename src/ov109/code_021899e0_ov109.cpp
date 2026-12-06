@@ -12,9 +12,11 @@
 #include "main/code_0202509c.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020af0cc.h"
-#include "ov000/code_020b54f4.h"
 #include "ov109/unk_types.h"
 #include "autoload_3/data_0208b0f4.h"
+#include "main/code_0201a834.h"
+#include "ov000/code_020b2408.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

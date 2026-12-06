@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02025f18.h"
+
+class UnkStruct_02006ee4;
+struct UnkStruct_02085af0;
 
 extern UnkStruct_02006ee4 data_02085a70;
 extern u32 data_02085ad0;

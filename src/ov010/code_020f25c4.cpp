@@ -1,4 +1,6 @@
 #include "ov010/code_020f25c4.h"
+#include "ov010/unk_types.h"
+#include "code_01ffcedc.h"
 
 BOOL TileFollower::TryStartLargeOrbitTopLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
                                              UnkStruct_020391e8 *pos) {

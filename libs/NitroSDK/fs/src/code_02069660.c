@@ -1,4 +1,5 @@
 #include "code_02069660.h"
+#include "code_02060510.h"
 
 // File read command: advances FSFile position and calls FSArchive.mRead.
 s32 FSi_ReadFileCommand(FSFile *file) {

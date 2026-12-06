@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02023acc.h"
-#include "main/code_02011938.h"
+
+class UnkStruct_02023a8c;
+class UnkStruct_02023e00;
 
 extern u8 data_0208b584;
 extern u8 data_0208b58c;

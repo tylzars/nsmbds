@@ -1,6 +1,12 @@
 #include "ov008/code_020dd21c_ov008.h"
 #include "ov011/code_0212d6a0.h"
 #include "ov011/code_0212e180.h"
+#include "main/code_02009560.h"
+#include "main/code_0201fb30.h"
+#include "main/code_020204d0.h"
+#include "code_02057b94.h"
+#include "code_0205a050.h"
+#include "code_0205a340.h"
 
 s32 func_ov008_020dd21c(void) {
     Unk020207f4A *t = 0;

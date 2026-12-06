@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/unk_types.h"
 
 s32 data_ov129_0211e990[2] = {0x1fc00fc, -0xff5e};
 extern s32 data_ov129_0211e998[];

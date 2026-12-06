@@ -1,14 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov023/code_0213bf00_ov023.h"
-#include "ov000/code_020abcfc.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02018b1c.h"
-#include "code_01ffe660.h"
-#include "itcm/code_01fff93c.h"
-#include "main/code_02021d78.h"
-#include "main/code_02009560.h"
+#include "main/code_020030d8.h"
+#include "main/code_02018fb8.h"
+#include "ov000/code_020986e0.h"
+#include "ov000/unk_types.h"
 
 class UnkStruct_0213ed58;
 

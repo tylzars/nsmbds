@@ -4,9 +4,11 @@
 #include "main/code_02022a50.h"
 #include "ov000/unk_types.h"
 #include "main/code_020a0edc.h"
-#include "main/code_0200da60.h"
 #include "main/code_02018fb8.h"
 #include "ov011/unk_types.h"
+#include "main/code_0200a234.h"
+#include "main/code_0201fe74.h"
+#include "code_0204baf0.h"
 
 class UnkStruct_020cc85c;
 typedef void (UnkStruct_020cc85c::*Unk020cc85cFn)(s32);

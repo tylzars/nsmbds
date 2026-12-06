@@ -1,20 +1,9 @@
 #pragma once
 
-#include "ov010/unk_types.h"
 #include "ov010/code_020f3860.h"
-#include "ov010/code_020f5134.h"
-#include "ov010/code_020f51f0.h"
-#include "ov010/code_020f671c.h"
-#include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
-#include "main/code_02005230.h"
-#include "main/code_02006b64.h"
-#include "main/code_0201fb30.h"
 #include "main/code_020a0edc.h"
-#include "code_01ffef50.h"
-#include "autoload_2/code_0204c568.h"
-#include "autoload_2/code_02043380.h"
-#include "code_02061d7c.h"
+#include "types.h"
 
 class UnkStruct_021291d0;
 typedef BOOL (UnkStruct_021291d0::*Unk021291d0Fn)(s32);

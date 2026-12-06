@@ -17,6 +17,15 @@
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02025f50.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02007f70.h"
+#include "main/code_02018220.h"
+#include "code_02060d30.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
 
 static inline BOOL func_ov130_021282ec_inline(void) {
     BOOL v1 = 0;

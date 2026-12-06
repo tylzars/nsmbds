@@ -11,6 +11,8 @@
 #include "ov078/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 s32 UnkStruct_021799c0::func_v3() {
     func_ov078_0217a8d4();

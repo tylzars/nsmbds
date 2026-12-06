@@ -1,18 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020045cc.h"
 #include "main/code_02012638.h"
-#include "main/code_020076ac.h"
-#include "code_02063894.h"
-#include "code_020643d4.h"
-#include "code_01ff8548.h"
-#include "code_0206f3bc.h"
-#include "autoload_2/code_0204d23c.h"
 #include "code_02064dd8.h"
-#include "code_02063b4c.h"
-#include "autoload_2/code_02043fe0.h"
-#include "main/code_020204d0.h"
+
+class UnkStruct_02003090;
+
 struct OSThread;
 
 typedef struct UnkStruct_02005eb0 {

@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020bba38_ov129.h"
 #include "ov129/code_020bf864_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
-#include "ov129/code_020e4d6c_ov129.h"
+#include "main/code_020030d8.h"
+
+class UnkStruct_020e561c;
 
 struct Unk020e7260A {
     /* 00 */ s32 mTimer;

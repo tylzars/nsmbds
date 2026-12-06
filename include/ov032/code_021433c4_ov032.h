@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov032/code_02141e80_ov032.h"
+
+class UnkStruct_0201325c;
 
 BOOL func_ov032_02143678(void);
 UnkStruct_0201325c *func_ov032_021436ac(void);

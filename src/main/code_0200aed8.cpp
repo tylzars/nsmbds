@@ -2,6 +2,7 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "main/code_02025a44.h"
 #include "ov000/code_020ac7bc.h"
+#include "main/code_0201fb30.h"
 
 UnkStruct_020391e8 func_0200b2ac(s32 b, s32 c, s16 d) {
     UnkStruct_020391e8 a;

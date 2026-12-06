@@ -2,6 +2,17 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
+#include "main/code_02006b64.h"
+#include "main/code_020076ac.h"
+#include "main/code_0200aed8.h"
+#include "main/code_020119e8.h"
+#include "ov000/code_020986e0.h"
+#include "ov004/unk_types.h"
+#include "registers.h"
+#include "code_02056c7c.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
 
 UnkStruct_0201325c *func_ov004_020cc5bc(void) {
     return new UnkStruct_020cc59c();

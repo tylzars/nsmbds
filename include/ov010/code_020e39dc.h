@@ -1,7 +1,9 @@
 #pragma once
 
-#include "ov010/code_020e24a8.h"
-#include "autoload_2/code_02043380.h"
+#include "types.h"
+
+struct Unk0200bed4A;
+class UnkStruct_02039208;
 
 BOOL AddSlotProjectile(s8 kind, UnkStruct_02039208 *pos, u8 direction);
 BOOL AddProjectileToPool(s8 kind, UnkStruct_02039208 *pos, u8 direction, UnkStruct_02039208 *unusedPos);

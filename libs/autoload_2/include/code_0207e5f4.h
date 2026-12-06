@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207e614.h"
+
+typedef struct Unk0207e614F Unk0207e614F;
 
 #ifdef __cplusplus
 extern "C" {

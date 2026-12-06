@@ -2,13 +2,10 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov010/code_020cc2e0_ov010.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
-#include "main/code_0201a834.h"
 #include "main/code_02018b1c.h"
 #include "main/code_020030d8.h"
-#include "ov011/code_0212b160.h"
 
 extern const s32 data_ov060_0217348c[2];
 extern const s32 data_ov060_02173494[2];

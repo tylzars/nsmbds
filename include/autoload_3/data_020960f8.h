@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206a7a8.h"
-#include "code_02060510.h"
+
+typedef struct FSArchive FSArchive;
+typedef struct Unk0206a7a8 Unk0206a7a8;
 
 extern u32 is_init;
 extern u32 fsi_card_lock_id;

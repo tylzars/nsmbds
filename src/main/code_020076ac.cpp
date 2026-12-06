@@ -4,6 +4,10 @@
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
+#include "code_01ff80e0.h"
+#include "code_02060e68.h"
+#include "code_01ffa438.h"
+#include "code_01ffc968.h"
 
 static inline BOOL func_02007e34_inline(u8 v) {
     return (v & 1) == 0;

@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "main/code_020018ec.h"
-#include "main/code_02012638.h"
-#include "code_02061d7c.h"
 
 class UnkStruct_020cd0f0 : public UnkStruct_020137b8 {
 public:

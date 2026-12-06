@@ -1,5 +1,7 @@
 #include "ov010/code_020f0fd4.h"
 #include "ov010/code_020efa74_ov010.h"
+#include "main/code_0200c7d4.h"
+#include "ov010/unk_types.h"
 
 void TileFollower::SetNopHandlerFunc() {
     mHandlerKind = 0;

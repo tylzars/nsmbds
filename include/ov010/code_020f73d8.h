@@ -1,6 +1,9 @@
 #pragma once
 
-#include "ov010/code_020f7b4c.h"
+#include "types.h"
+
+struct ChainSegment;
+struct Unk0212a86c;
 
 struct Unk020f73d8A {
     s16 mUnk_00;

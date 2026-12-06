@@ -1,5 +1,15 @@
 #include "ov129/code_020c3020_ov129.h"
 #include "main/code_02010094.h"
+#include "main/unk_types.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020bf08c_ov129.h"
+#include "ov129/code_020c17dc_ov129.h"
+#include "ov129/unk_types.h"
+#include "registers.h"
+#include "code_01ffc918.h"
+#include "code_0205a340.h"
+#include "code_02059220.h"
+#include "code_0205a70c.h"
 Unk0205a70c *data_ov129_02121adc;
 Unk0205a70c *data_ov129_02121ae8;
 Unk0205a70c *data_ov129_02121aec;

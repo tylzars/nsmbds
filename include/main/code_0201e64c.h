@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207ff4c.h"
-#include "main/code_0201da28.h"
-#include "main/code_02012638.h"
-#include "main/code_0201f2e0.h"
-#include "main/code_02007f70.h"
+
+struct Unk0201e1d4C;
+struct Unk0201ed98A;
+struct Unk0201f184;
+class UnkStruct_02039208;
 
 struct Unk0201e744A {
     /* 00 */ u8 mUnk_00;

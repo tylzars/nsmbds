@@ -1,12 +1,9 @@
 #pragma once
 
-#include "ov010/code_0210ebcc.h"
-#include "ov010/code_02111710.h"
-#include "ov010/code_02105558.h"
-#include "ov010/code_02108bec.h"
 #include "main/code_02013c00.h"
-#include "main/code_02022a50.h"
-#include "main/code_0200da60.h"
+#include "types.h"
+
+class UnkStruct_020fc9f8;
 
 extern Unk02020608Fn1 data_ov010_02128040;
 extern Unk02020608Fn1 data_ov010_02128050;

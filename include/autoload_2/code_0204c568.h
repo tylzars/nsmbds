@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_0204d23c.h"
+
+struct Unk0204d2acN;
+class UnkStruct_0201325c;
 
 typedef struct Unk0204c9a4V {
     /* 00 */ UnkStruct_0201325c *(*mUnk_00)(void);

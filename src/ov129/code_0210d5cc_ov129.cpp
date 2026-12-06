@@ -30,6 +30,13 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "autoload_3/data_0208b4c4.h"
+#include "main/code_02008a6c.h"
+#include "main/code_0200da60.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020e7774_ov129.h"
+#include "code_01ffc968.h"
 
 static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];

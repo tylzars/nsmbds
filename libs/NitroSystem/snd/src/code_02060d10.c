@@ -1,4 +1,5 @@
 #include "code_02060d10.h"
+#include "code_02060510.h"
 
 void NNSi_SndFaderInit(NNSSndFader *fader) {
     NNSSndFader *unusedFader = fader;

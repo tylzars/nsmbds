@@ -1,15 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/code_0204c568.h"
-#include "main/code_020119e8.h"
-#include "main/code_020018ec.h"
-#include "main/code_020076ac.h"
-#include "code_02060f04.h"
-#include "autoload_2/code_0204d23c.h"
-#include "code_02066e98.h"
-#include "code_0204baf0.h"
-#include "main/code_020204d0.h"
+
+class UnkStruct_02003090;
+
 class UnkStruct_0201325c;
 
 struct Unk02088c20 {

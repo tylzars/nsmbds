@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "code_02055e74.h"
-#include "code_020565e0.h"
+
+typedef struct NNSiMemRegion NNSiMemRegion;
 
 #ifdef __cplusplus
 extern "C" {

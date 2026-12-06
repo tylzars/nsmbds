@@ -1,4 +1,5 @@
 #include "code_020565e0.h"
+#include "code_02055e74.h"
 
 void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block) {
     region->mStart = (u8 *) block - (u16) ((block->mAttribute >> 8) & 0x7f);

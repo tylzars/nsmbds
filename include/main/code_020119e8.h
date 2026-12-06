@@ -1,12 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ffef50.h"
-#include "main/code_0200a234.h"
-#include "code_0204e924.h"
-#include "code_0204de10.h"
-#include "autoload_2/code_0204d23c.h"
-#include "code_0204430c.h"
+
+class UnkStruct_02039208;
 
 extern s32 data_02085a90;
 extern s32 data_02085a84;

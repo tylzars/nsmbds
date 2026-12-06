@@ -1,5 +1,6 @@
 #include "code_02056694.h"
 #include "code_02066e98.h"
+#include "code_02056714.h"
 
 
 u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {

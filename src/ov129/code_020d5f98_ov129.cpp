@@ -12,6 +12,17 @@
 #include "autoload_2/data_02080304.h"
 #include "ov129/code_020d3638_ov129.h"
 #include "ov129/unk_types.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02007f70.h"
+#include "main/code_0200da60.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020b9e04_ov129.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_0206320c.h"
+#include "code_02067258.h"
 
 static inline u8 *func_ov129_020d87a0_inline() {
     return (u8 *) HW_DB_OBJ_VRAM;

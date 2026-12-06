@@ -1,15 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207ff4c.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02022a50.h"
 #include "main/code_0200bed4.h"
-#include "code_0204baf0.h"
-#include "code_02066e98.h"
-#include "autoload_2/code_02043fe0.h"
-#include "code_01ffc968.h"
-#include "code_02046644.h"
+#include "main/code_02006b64.h"
 
 struct Unk0200dee0 {
     /* 00 */ s32 mUnk_00;

@@ -1,29 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020b8920_ov129.h"
-#include "ov129/code_020bc9b0_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
-#include "ov129/code_020e7774_ov129.h"
-#include "ov129/code_020ead90_ov129.h"
 #include "main/code_020030d8.h"
-#include "main/code_0202509c.h"
-#include "main/code_020018ec.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02006b64.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0200da60.h"
-#include "main/code_0200e73c.h"
-#include "main/code_0200f3d8.h"
-#include "main/unk_types.h"
-#include "autoload_2/code_02043380.h"
-#include "code_02046644.h"
-#include "autoload_2/code_02045760.h"
-#include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_02067258.h"
+
+class UnkStruct_020ead90;
 
 extern void *data_ov127_020b4a60[];
 extern void *data_ov127_020b4aa4[];

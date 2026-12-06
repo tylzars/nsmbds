@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02064dd8.h"
-#include "autoload_3/data_02094264.h"
+
+typedef struct OSThread OSThread;
+typedef struct OSThreadQueue OSThreadQueue;
 
 #ifdef __cplusplus
 extern "C" {

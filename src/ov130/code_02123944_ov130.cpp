@@ -45,6 +45,8 @@
 #include "main/code_0200a234.h"
 #include "code_0207d1b8.h"
 #include "main/code_02025f50.h"
+#include "ov130/unk_types.h"
+#include "code_0205a340.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 

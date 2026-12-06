@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02055adc.h"
+
+typedef struct NNSFndList NNSFndList;
 
 extern u32 sRootListInitialized;
 extern s32 data_0208fe88;

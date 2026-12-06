@@ -1,4 +1,5 @@
 #include "code_01ff8000.h"
+#include "registers.h"
 
 // Reads the divider and square root registers into the context.
 void CP_SaveContext(CPContext *context) {

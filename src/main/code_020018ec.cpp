@@ -6,6 +6,13 @@
 #include "main/code_02025f50.h"
 #include "registers.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02005230.h"
+#include "main/code_02005eb0.h"
+#include "main/code_020076ac.h"
+#include "main/code_02010094.h"
+#include "code_02063894.h"
+#include "code_0206f53c.h"
+#include "code_02046644.h"
 
 s32 UnkStruct_020ceb64::func_v0() {
     u16 s;

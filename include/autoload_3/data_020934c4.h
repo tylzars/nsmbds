@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02055adc.h"
+
+typedef struct NNSFndList NNSFndList;
 
 typedef struct Unk020934d0 {
     /* 00 */ s32 mUnk_00;

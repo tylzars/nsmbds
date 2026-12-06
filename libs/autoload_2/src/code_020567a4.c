@@ -1,5 +1,7 @@
 #include "code_020567a4.h"
 #include "code_020568f8.h"
+#include "code_02056714.h"
+#include "code_02056940.h"
 
 extern void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
 extern s32 Abs(s32 a);

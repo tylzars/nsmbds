@@ -1,29 +1,12 @@
 #pragma once
 
-#include "ov009/data_ov009.h"
 #include "types.h"
-#include "registers.h"
-#include "ov009/code_020cc2e0_ov009.h"
-#include "ov009/code_020d48d8.h"
-#include "ov009/code_020d734c.h"
-#include "main/unk_types.h"
 #include "main/code_0200bed4.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02005230.h"
 #include "main/code_02012638.h"
-#include "main/code_020119e8.h"
-#include "ov000/code_020a0500.h"
 #include "main/code_02016e98.h"
-#include "code_01ff8378.h"
-#include "code_01ff83fc.h"
-#include "code_02044cc8.h"
-#include "code_0204430c.h"
-#include "code_0204baf0.h"
-#include "code_02056c7c.h"
-#include "code_02060f04.h"
-#include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_02066e64.h"
+#include "main/code_020018ec.h"
+#include "main/code_02021108.h"
+#include "ov009/unk_types.h"
 
 struct Unk020d963c {
     /* 00 */ Unk020217a0 mUnk_00[2];

@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206b1a8.h"
+
+typedef struct FSOverlayInfo FSOverlayInfo;
 
 #ifdef __cplusplus
 extern "C" {

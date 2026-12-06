@@ -2,6 +2,16 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02009560.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020119e8.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020b2408.h"
+#include "ov012/code_02130e10.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 static inline BOOL func_ov012_0212fcac_inline(s32 a, s32 b) {
     return a == b;

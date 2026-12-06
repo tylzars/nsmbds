@@ -1,16 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "main/code_02005230.h"
-#include "main/code_02006b64.h"
-#include "main/code_02012638.h"
-#include "main/code_02021108.h"
-#include "main/code_0200a234.h"
-#include "main/unk_types.h"
-#include "ov000/code_020bd0cc.h"
-#include "ov000/code_020c0fa0.h"
-#include "ov000/unk_types.h"
 
 extern s8 data_ov000_020cc2bc;
 

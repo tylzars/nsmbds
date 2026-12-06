@@ -1,15 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "main/code_02021108.h"
-#include "main/code_0200a234.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02005eb0.h"
-#include "main/unk_types.h"
 #include "ov000/code_020bec0c.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/unk_types.h"
 
 extern const u16 data_ov000_020c2d70[6];
 extern const u32 data_ov000_020c2da8[5];

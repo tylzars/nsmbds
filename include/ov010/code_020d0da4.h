@@ -1,7 +1,8 @@
 #pragma once
 
-#include "ov010/code_020d0288.h"
-#include "ov010/unk_types.h"
+#include "types.h"
+
+struct Unk0200bed4A;
 
 extern u16 gTexPlttBases[];
 extern u16 data_ov010_021214d4[];

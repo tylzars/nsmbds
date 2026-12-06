@@ -1,5 +1,8 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02010094.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "code_020580c4.h"
 
 s32 UnkStruct_02105e3c::func_v9() {
     s32 localPlayerIndex;

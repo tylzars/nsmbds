@@ -3,15 +3,8 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 #include "main/code_020249dc.h"
-#include "main/code_020018ec.h"
-#include "main/code_02023f80.h"
-#include "main/code_0202509c.h"
-#include "main/code_02012638.h"
-#include "main/code_02021108.h"
-#include "main/unk_types.h"
-#include "autoload_2/code_02043fe0.h"
-#include "code_0204baf0.h"
 #include "ov130/unk_types.h"
+#include "main/code_02023acc.h"
 
 class UnkStruct_0209a8c0;
 

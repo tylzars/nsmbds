@@ -2,6 +2,8 @@
 #include "code_02064dd8.h"
 #include "code_01ff8548.h"
 #include "code_01ffa438.h"
+#include "code_02068dcc.h"
+#include "code_02069ca0.h"
 
 s32 FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 s32 FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);

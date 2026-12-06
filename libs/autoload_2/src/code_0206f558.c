@@ -3,6 +3,7 @@
 #include "code_02066e64.h"
 #include "code_0206f9e4.h"
 #include "code_02065cb0.h"
+#include "code_0206f3bc.h"
 
 extern Unk0206f480 *wm9buf;
 

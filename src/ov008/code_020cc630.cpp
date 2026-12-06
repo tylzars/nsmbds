@@ -7,6 +7,19 @@
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
+#include "main/code_02006b64.h"
+#include "main/code_020076ac.h"
+#include "main/code_0200f3d8.h"
+#include "main/code_020119e8.h"
+#include "ov008/unk_types.h"
+#include "registers.h"
+#include "code_02060d30.h"
+#include "code_02061d7c.h"
+#include "code_02056c7c.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
+#include "code_02066e98.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}

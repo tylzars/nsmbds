@@ -5,6 +5,9 @@
 #include "code_0206caec.h"
 #include "code_02068ad8.h"
 #include "code_01ffa438.h"
+#include "code_0206f53c.h"
+#include "code_02060510.h"
+#include "code_0206c170.h"
 
 extern void PXI_Init(void);
 #include "autoload_3/data_020961b0.h"

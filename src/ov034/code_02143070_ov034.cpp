@@ -8,6 +8,10 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_0208b320.h"
+#include "main/code_02009560.h"
+#include "main/code_02022a50.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 static inline BOOL func_ov034_02144a6c_inline(Unk0214539cFn *a, Unk0214539cFn *b) {
     if (a == b) {

@@ -1,21 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02016268.h"
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
-#include "main/code_020076ac.h"
-#include "main/code_0200e73c.h"
-#include "code_0206f53c.h"
-#include "code_02063894.h"
-#include "main/code_0200bed4.h"
-#include "main/code_02013c00.h"
-#include "autoload_2/code_02043380.h"
 #include "autoload_2/code_0204d23c.h"
-#include "code_02060f04.h"
-#include "code_0204baf0.h"
-#include "code_02046644.h"
-#include "code_02060d78.h"
+
+struct Unk0200bed4A;
+class UnkStruct_02003090;
 
 class UnkStruct_020031f0;
 class UnkStruct_02003878;

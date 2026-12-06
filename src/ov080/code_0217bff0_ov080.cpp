@@ -16,6 +16,10 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_02045760.h"
 #include "code_01ffe660.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

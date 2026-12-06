@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov010/code_02108bec.h"
+
+class UnkStruct_021284e8;
 
 extern u8 data_0208b320;
 extern s32 data_0208b348;

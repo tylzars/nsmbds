@@ -5,6 +5,14 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "ov013/code_02137bec.h"
+#include "ov013/code_02139138.h"
+#include "code_02044cc8.h"
+#include "code_02059220.h"
 
 s8 data_ov013_0213bbc8 = -1;
 const s32 data_ov013_0213b678[4] = {-0xd0000, 0xd0000, 0x1400, -0x1400};

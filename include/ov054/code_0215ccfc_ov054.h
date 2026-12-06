@@ -1,6 +1,7 @@
 #pragma once
 
-#include "ov054/code_0215b778_ov054.h"
+#include "ov054/unk_types.h"
+#include "types.h"
 
 extern Unk0216e058Fn data_ov054_0216e024;
 

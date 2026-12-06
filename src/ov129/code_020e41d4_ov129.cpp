@@ -19,6 +19,11 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02007f70.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020bd4d8_ov129.h"
+#include "code_01ffc968.h"
 
 RiseSwayMarker::RiseSwayMarker() {}
 

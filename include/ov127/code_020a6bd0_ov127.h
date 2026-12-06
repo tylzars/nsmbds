@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
 
 void SetMicLimitLevel(u8 limitLevel);
 void StopMicSampleAnalysis();

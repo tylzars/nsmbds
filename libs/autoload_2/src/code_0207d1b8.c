@@ -7,6 +7,8 @@
 #include "autoload_3/data_020986b0.h"
 #include "autoload_3/data_02094264.h"
 #include "autoload_3/data_020982b0.h"
+#include "code_02064dd8.h"
+#include "code_0207d184.h"
 
 s32 strlen(const u8 *string) {
     s32 n;

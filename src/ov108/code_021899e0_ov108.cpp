@@ -5,6 +5,10 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 inline BOOL UnkStruct_ov108_021899e0::func_ov108_0218a5ec_inline(Unk021899e0Fn *a) {
     return mCurrentFuncEntry == a;

@@ -1,5 +1,6 @@
 #include "code_02055f6c.h"
 #include "code_02066e98.h"
+#include "code_020565e0.h"
 
 extern void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
 extern void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);

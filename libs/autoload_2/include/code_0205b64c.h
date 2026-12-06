@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_0205b34c.h"
-#include "code_0205b9cc.h"
 #include "code_02057b94.h"
+
+typedef struct NNSG3dResTexSRTAnm NNSG3dResTexSRTAnm;
+typedef struct Unk0205b4acB Unk0205b4acB;
+typedef struct Unk0205b4acC Unk0205b4acC;
 
 #ifdef __cplusplus
 extern "C" {

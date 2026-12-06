@@ -1,4 +1,5 @@
 #include "ov127/code_020a6bd0_ov127.h"
+#include "ov127/unk_types.h"
 
 void SetMicLimitLevel(u8 limitLevel) {
     data_ov127_020b6f04[0] = limitLevel;

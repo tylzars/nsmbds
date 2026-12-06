@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "ov042/unk_types.h"
-#include "ov000/code_020abcfc.h"
 
 struct Unk02151a74 {
     s16 mUnk_00[2];

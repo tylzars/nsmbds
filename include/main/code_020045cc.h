@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_01ff8378.h"
 
-#include "autoload_3/data_0208589c.h"
 extern u8 data_02094384[];
 
 extern "C" {

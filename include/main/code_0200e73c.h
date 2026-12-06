@@ -2,21 +2,12 @@
 
 #include "types.h"
 #include "code_02064dd8.h"
-#include "main/code_02005230.h"
-#include "main/code_02025f18.h"
 #include "code_020657f0.h"
-#include "code_020659f8.h"
-#include "code_02063894.h"
-#include "code_02066804.h"
-#include "code_0206f53c.h"
 #include "code_02046080.h"
-#include "code_02065a28.h"
 #include "code_02046644.h"
-#include "code_020472a8.h"
-#include "code_0204430c.h"
-#include "code_02066e98.h"
-#include "code_02044cc8.h"
-#include "autoload_2/code_02043fe0.h"
+
+class UnkStruct_02006ee4;
+
 struct OSThread;
 struct OSMutex;
 struct Unk0208ba40;

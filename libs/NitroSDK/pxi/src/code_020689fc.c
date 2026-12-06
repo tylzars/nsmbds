@@ -1,5 +1,7 @@
 #include "code_020689fc.h"
 #include "code_01ffa438.h"
+#include "registers.h"
+#include "code_0206f53c.h"
 
 
 // Returns whether the handle checker word of processor proc has the bit of fifotag set.

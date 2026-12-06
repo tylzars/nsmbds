@@ -1,6 +1,14 @@
 #include "ov129/code_020c1ab4_ov129.h"
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
+#include "main/code_0200da60.h"
+#include "main/code_02021d78.h"
+#include "ov127/code_020986e0_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020c17dc_ov129.h"
+#include "ov129/unk_types.h"
+#include "code_0205a70c.h"
+#include "code_01ffc968.h"
 
 s32 gFallOutsRemainingBySide[2] = {3, 3};
 Unk0205a70c **gObjectAnimationRefs[3] = {(Unk0205a70c **) &data_ov129_02121af8, (Unk0205a70c **) &data_ov129_02121ae8,

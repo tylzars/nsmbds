@@ -1,6 +1,9 @@
 #include "code_02054a64.h"
 #include "code_01ffb74c.h"
 #include "autoload_3/data_0208fe88.h"
+#include "code_01ffb79c.h"
+#include "code_0205339c.h"
+#include "code_02055710.h"
 
 extern const s16 data_02080304[];
 extern Vec3s16 data_02080294;

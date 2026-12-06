@@ -2,6 +2,23 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018b1c.h"
 #include "ov052/code_021535a0.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02019c88.h"
+#include "ov052/code_02152840_ov052.h"
+#include "code_01ffbcac.h"
+#include "code_0205803c.h"
+#include "code_0205a050.h"
+#include "code_0205a340.h"
+#include "code_0204baf0.h"
+#include "code_02057ba8.h"
+#include "code_02057f10.h"
+#include "code_020580c4.h"
+#include "code_02059220.h"
+#include "code_0205a094.h"
+#include "code_02066e98.h"
+#include "code_01ff8be0.h"
+#include "code_01ff8f20.h"
+#include "code_01ffc968.h"
 
 UnkStruct_02019c18::~UnkStruct_02019c18() {}
 

@@ -1,12 +1,7 @@
 #pragma once
 
-#include "ov010/unk_types.h"
 #include "ov010/code_020dc99c.h"
-#include "ov011/code_0212b160.h"
-#include "ov000/code_020bec0c.h"
-#include "ov000/code_020986e0.h"
-#include "main/code_02022a50.h"
-#include "main/code_0200aed8.h"
+#include "types.h"
 
 static inline BOOL func_ov010_020de3a8_inline(Unk021261d4Fn *a, Unk021261d4Fn b) {
     return *a == b;

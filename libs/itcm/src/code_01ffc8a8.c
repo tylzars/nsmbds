@@ -1,6 +1,7 @@
 #include "code_01ffc8a8.h"
 #include "code_01ffc7b8.h"
 #include "code_01ffc808.h"
+#include "registers.h"
 
 s32 func_01ffc8a8(s32 a) {
     s64 b;

@@ -1,5 +1,6 @@
 #include "code_02067b80.h"
 #include "code_01ffa438.h"
+#include "registers.h"
 
 u32 OS_IsRunOnEmulator(void);
 

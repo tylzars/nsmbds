@@ -11,6 +11,19 @@
 #include "ov128/code_020f4f64_ov128.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_0200da60.h"
+#include "main/code_02019c88.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "ov128/code_020b9e2c_ov128.h"
+#include "ov128/code_020ba9ac_ov128.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02066e64.h"
+#include "code_02067258.h"
 
 static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
     MIi_CpuClear16(v, p, n);

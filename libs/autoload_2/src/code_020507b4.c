@@ -5,6 +5,8 @@
 #include "code_02054a64.h"
 #include "code_020533dc.h"
 #include "code_0205339c.h"
+#include "code_01ffbcac.h"
+#include "code_0204f4e0.h"
 
 extern void MTX_Identity43_(MtxFx43 *dst);
 extern void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);

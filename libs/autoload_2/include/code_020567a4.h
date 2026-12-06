@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "code_02055e74.h"
-#include "code_02056714.h"
-#include "code_02056940.h"
 
 #ifdef __cplusplus
 extern "C" {

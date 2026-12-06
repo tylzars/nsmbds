@@ -1,6 +1,12 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0201e64c.h"
+#include "ov000/code_020bd6b4.h"
+#include "ov010/code_020f9900.h"
+#include "ov010/unk_types.h"
+#include "code_01ffc968.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

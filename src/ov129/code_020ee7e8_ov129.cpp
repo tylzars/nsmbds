@@ -30,6 +30,8 @@
 #include "ov129/code_020f6328_ov129.h"
 #include "main/code_0200c7d4.h"
 #include "main/code_02013c00.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_02099c38_ov127.h"
 
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 

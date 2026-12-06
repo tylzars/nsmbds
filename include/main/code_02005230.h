@@ -1,29 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ffa438.h"
-#include "code_0206f53c.h"
-#include "code_02060510.h"
-#include "code_01ff80e0.h"
-#include "code_02063894.h"
-#include "code_0206caec.h"
-#include "code_0206cf30.h"
-#include "code_02061d7c.h"
-#include "code_01ff8378.h"
-#include "code_01ff8548.h"
-#include "code_02064dd8.h"
-#include "code_02061ac4.h"
-#include "code_0206d05c.h"
-#include "code_02066e98.h"
-#include "itcm/code_01ffd0b0.h"
-#include "code_02060d78.h"
-#include "code_0206ccf0.h"
-#include "code_02067258.h"
-#include "code_02046080.h"
-#include "code_02060f04.h"
-#include "code_02044cc8.h"
 
-#include "autoload_3/data_02085998.h"
+struct UnkStruct_020859b8;
 
 extern u8 data_02085974;
 extern u8 data_02039810;

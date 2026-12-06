@@ -4,6 +4,9 @@
 #include "ov010/code_020ced44.h"
 #include "ov000/code_020986e0.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "ov010/code_020cd7e0.h"
+#include "code_0204430c.h"
+#include "code_02059220.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
     return data_02085a84 != 0;

@@ -1,6 +1,7 @@
 #include "code_02065670.h"
 #include "code_01ffa438.h"
 #include "code_02063ff8.h"
+#include "code_0206f53c.h"
 
 s32 OS_TryLockCartridge(u16 lockID);
 s32 OS_UnlockCartridge(u16 lockID);

@@ -4,6 +4,17 @@
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_02016e98.h"
+#include "main/code_02005eb0.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0200da60.h"
+#include "main/code_02010c18.h"
+#include "main/code_020119e8.h"
+#include "main/code_0201e64c.h"
+#include "main/code_0201f2e0.h"
+#include "ov000/code_020a0500.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/code_020bd0cc.h"
+#include "ov054/code_02152840_ov054.h"
 
 void func_ov054_0215eea0(u32 a) {
     data_02085e0c = 1;

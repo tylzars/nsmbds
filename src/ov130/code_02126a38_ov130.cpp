@@ -1,6 +1,16 @@
 #include "ov130/code_021226e0_ov130.h"
 #include "ov130/code_021251b0_ov130.h"
 #include "registers.h"
+#include "main/code_02005230.h"
+#include "main/code_0202509c.h"
+#include "ov130/unk_types.h"
+#include "code_02060d30.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
+#include "code_02067258.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 

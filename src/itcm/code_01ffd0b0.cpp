@@ -6,6 +6,8 @@
 #include "ov000/code_020b2408.h"
 #include "ov009/unk_types.h"
 #include "autoload_3/data_02085998.h"
+#include "main/unk_types.h"
+#include "code_01ff8548.h"
 
 void func_01ffd158(void) {
     u32 *p;

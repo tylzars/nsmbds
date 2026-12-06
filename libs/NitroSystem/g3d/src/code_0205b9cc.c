@@ -1,4 +1,5 @@
 #include "code_0205b9cc.h"
+#include "code_02055adc.h"
 
 // Blends the two stored values when the frame falls between them.
 s32 GetTexSRTAnmVectorVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, s32 data, u32 frame) {

@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov130/unk_types.h"
-#include "ov130/code_021251b0_ov130.h"
-#include "main/code_0200e73c.h"
-#include "code_0204430c.h"
+
+struct NNSG3dResFileHeader;
+struct Unk0204430c;
+struct Unk0205a70c;
 
 struct Unk02124000A {
     /* 00 */ s16 x;

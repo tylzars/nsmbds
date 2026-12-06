@@ -1,10 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02003bf8.h"
-#include "main/code_0200a234.h"
-#include "main/code_02021108.h"
-#include "code_0205582c.h"
 
 extern void *data_ov000_020ca210[];
 extern void *data_ov000_020ca218[];

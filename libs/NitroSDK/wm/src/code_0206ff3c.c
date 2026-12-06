@@ -1,4 +1,5 @@
 #include "code_0206ff3c.h"
+#include "code_0206f53c.h"
 
 void OS_GetMacAddress(void *macAddress);
 

@@ -13,6 +13,23 @@
 #include "main/code_02025a44.h"
 #include "main/code_02024f1c.h"
 #include "main/code_0200e73c.h"
+#include "main/code_020046d8.h"
+#include "main/code_02005230.h"
+#include "main/code_02005eb0.h"
+#include "main/code_020076ac.h"
+#include "main/code_02008a6c.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020b2408.h"
+#include "code_01ffbcac.h"
+#include "code_02065cb0.h"
+#include "code_0204430c.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
+#include "code_02062530.h"
+#include "code_02066e98.h"
+#include "code_01ff9010.h"
 
 extern u8 data_ov001_020cd0e0[];
 extern u8 data_ov002_020cd298[];

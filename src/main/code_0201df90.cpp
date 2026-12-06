@@ -5,6 +5,10 @@
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "main/code_020119e8.h"
+#include "main/code_020076ac.h"
+#include "main/code_02007f70.h"
+#include "main/code_0201f2e0.h"
+#include "main/code_0201fb30.h"
 
 extern "C" u8 data_0203c6bc[4] = {4, 2, 0, 0};
 extern "C" s32 data_0203c6c0 = 0x1e;

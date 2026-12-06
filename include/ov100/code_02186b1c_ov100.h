@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov100/unk_types.h"
+
+class UnkStruct_0201325c;
 
 BOOL func_ov100_02186d38(void);
 UnkStruct_0201325c *func_ov100_02186d5c(void);

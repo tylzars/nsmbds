@@ -23,6 +23,7 @@
 #include "ov000/code_020adc74.h"
 #include "main/code_0200aed8.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 

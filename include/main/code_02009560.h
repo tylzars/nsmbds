@@ -1,19 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02007f70.h"
-#include "main/code_02008a6c.h"
-#include "code_0205a340.h"
-#include "code_02063894.h"
-#include "code_0206a778.h"
-#include "code_0206a300.h"
-#include "code_02044cc8.h"
 #include "code_0204430c.h"
-#include "code_0206320c.h"
-#include "code_02059220.h"
-#include "code_0206b180.h"
-#include "code_02046644.h"
-#include "main/code_0200a234.h"
+
+struct FSOverlayInfo;
+struct NNSG3dResFileHeader;
+class UnkStruct_0203ab60;
+
 struct Unk0204430c;
 
 struct Unk02022cb4 {

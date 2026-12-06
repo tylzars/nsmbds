@@ -3,6 +3,8 @@
 #include "code_02070158.h"
 #include "code_020708c4.h"
 #include "code_02070ccc.h"
+#include "code_02074b6c.h"
+#include "code_02078f50.h"
 
 extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;

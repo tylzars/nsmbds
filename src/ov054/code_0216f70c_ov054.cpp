@@ -1,4 +1,10 @@
 #include "ov054/code_0216f70c_ov054.h"
+#include "ov054/code_0216e72c_ov054.h"
+#include "ov054/code_0216eb30_ov054.h"
+#include "ov054/code_0216ee54_ov054.h"
+#include "ov054/code_0216f614_ov054.h"
+#include "ov054/code_0216f6c4_ov054.h"
+#include "ov054/code_0216f6e8_ov054.h"
 
 extern "C" Unk0200bed4A *data_ov054_0216f714 = &data_ov054_0216f770;
 extern "C" Unk0200bed4A *data_ov054_0216f718 = &data_ov054_0216f838;

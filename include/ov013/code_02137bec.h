@@ -1,10 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov013/code_02136690.h"
-#include "ov000/code_020a0500.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_02018b1c.h"
+#include "main/code_020030d8.h"
+#include "main/code_02018fb8.h"
+#include "ov013/code_02130e58.h"
 
 struct Unk0213b59c {
     /* 00 */ u32 mUnk_00[6];

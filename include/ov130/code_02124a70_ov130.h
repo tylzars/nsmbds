@@ -1,10 +1,14 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02018b1c.h"
-#include "main/code_02023acc.h"
-#include "code_0205a340.h"
 #include "main/code_020030d8.h"
+#include "main/code_0201fe74.h"
+#include "code_02057b94.h"
+#include "code_0205339c.h"
+
+struct NNSG3dResFileHeader;
+struct NNSG3dResMatData;
+struct Unk0205a70c;
 
 class UnkStruct_02124c48 {
 public:

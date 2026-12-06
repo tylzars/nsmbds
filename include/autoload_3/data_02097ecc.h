@@ -1,8 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_02077340.h"
-#include "code_02097ed8.h"
+
+typedef struct Unk02097ed8 Unk02097ed8;
+typedef struct Unk02097ee8 Unk02097ee8;
+
 extern u8 data_02097ecc;
 extern Unk02097ed8 *brecvBuffp;
 extern u32 data_02097ee0;

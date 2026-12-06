@@ -1,5 +1,6 @@
 #include "autoload_3/data_020961d0.h"
 #include "autoload_3/data_02096210.h"
+#include "code_02060510.h"
 
 Unk0206d1cc PMi_Work;
 volatile s32 PMi_SleepEndFlag;

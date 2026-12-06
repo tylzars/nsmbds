@@ -1,4 +1,6 @@
 #include "code_02060c40.h"
+#include "code_02055adc.h"
+#include "code_02060510.h"
 
 // Advances NNSSndFader.mCounter by one step until it reaches NNSSndFader.mFrame.
 void NNSi_SndFaderUpdate(NNSSndFader *fade) {

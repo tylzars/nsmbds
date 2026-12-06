@@ -32,6 +32,13 @@
 #include "code_02046644.h"
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02025f50.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02018220.h"
+#include "main/code_02025f18.h"
+#include "ov130/unk_types.h"
 
 static inline BOOL func_ov130_02131120_inline(s32 a) {
     BOOL v1;

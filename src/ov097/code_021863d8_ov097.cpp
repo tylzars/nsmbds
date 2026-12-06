@@ -1,6 +1,8 @@
 #include "ov097/code_021863d8_ov097.h"
 #include "registers.h"
 #include "main/code_02009560.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov097/unk_types.h"
 
 static inline void func_ov097_021863d8_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);

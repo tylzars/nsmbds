@@ -1,6 +1,8 @@
 #include "ov054/code_021668ec_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov000/code_020b2408.h"
 
 Unk0204c9a4W data_ov054_02170400 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02166b00, 0x11d, 0x121}, 0};
 Unk0204c9a4W data_ov054_021703f4 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02166ad4, 0x11e, 0x122}, 0};

@@ -19,6 +19,8 @@
 #include "code_0205a050.h"
 #include "autoload_3/data_020912b0.h"
 #include "autoload_3/data_02092bb0.h"
+#include "code_0205803c.h"
+#include "code_0205a094.h"
 
 extern void NNS_G3dGeFlushBuffer(void);
 extern s32 G3X_GetClipMtx(void *a);

@@ -1,6 +1,7 @@
 #include "code_0205768c.h"
 #include "code_0205a390.h"
 #include "code_02063b4c.h"
+#include "code_02057b94.h"
 
 extern s32 FX_Div(s32 a, s32 b);
 extern void GX_BeginLoadTexPltt(void);

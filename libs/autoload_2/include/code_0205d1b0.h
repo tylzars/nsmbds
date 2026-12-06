@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0205d4b0.h"
+
+typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
+typedef struct Unk0205d6e4B Unk0205d6e4B;
 
 #ifdef __cplusplus
 extern "C" {

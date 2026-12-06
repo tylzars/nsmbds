@@ -1,6 +1,19 @@
 #include "ov089/code_0217e894_ov089.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_02045760.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02006b64.h"
+#include "main/code_02009560.h"
+#include "main/code_0200aed8.h"
+#include "main/code_020119e8.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a25ac.h"
+#include "ov089/unk_types.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 

@@ -6,8 +6,6 @@
 #include "ov129/code_020bcb64_ov129.h"
 #include "ov129/code_020bc9b0_ov129.h"
 #include "main/code_020030d8.h"
-#include "main/code_02022a50.h"
-#include "main/code_0202509c.h"
 
 class UnkStruct_020c984c : public Card {
 public:

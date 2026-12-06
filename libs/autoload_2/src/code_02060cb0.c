@@ -1,4 +1,5 @@
 #include "code_02060cb0.h"
+#include "code_02060510.h"
 
 void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps) {
     fade->mOrigin = NNSi_SndFaderGet(fade);

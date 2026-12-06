@@ -6,6 +6,11 @@
 #include "ov010/code_020d84ec.h"
 #include "ov010/code_020d775c.h"
 #include "main/code_02025a44.h"
+#include "main/code_0200ce10.h"
+#include "main/code_0200da60.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020b2408.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

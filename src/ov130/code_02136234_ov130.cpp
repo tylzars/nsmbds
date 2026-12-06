@@ -31,6 +31,7 @@
 #include "code_0206cf30.h"
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02010094.h"
+#include "ov130/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

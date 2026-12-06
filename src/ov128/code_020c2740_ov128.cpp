@@ -5,6 +5,13 @@
 #include "ov128/code_020bff00_ov128.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02019c88.h"
+#include "ov128/unk_types.h"
+#include "registers.h"
+#include "code_01ffbcac.h"
+#include "code_02061d7c.h"
+#include "code_01ffc968.h"
 
 s32 data_ov128_020fe70c = 280;
 s32 data_ov128_020fe6f0 = 280;

@@ -15,6 +15,13 @@
 #include "registers.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02009560.h"
+#include "main/code_02018220.h"
+#include "main/unk_types.h"
+#include "ov126/unk_types.h"
 
 s32 UnkStruct_0209a8c0::func_v0() {
     void *v1;

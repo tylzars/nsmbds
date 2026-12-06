@@ -1,15 +1,10 @@
 #pragma once
 
-#include "ov010/code_020cd7e0.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020af0cc.h"
-#include "main/code_0200ce10.h"
-#include "main/code_0201e64c.h"
-#include "itcm/code_01fff93c.h"
-#include "code_01ffef50.h"
-#include "autoload_2/code_0204c568.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+#include "types.h"
 
 class UnkStruct_020cee6c : public UnkStruct_020986e0 {
 public:

@@ -26,6 +26,20 @@
 #include "main/code_0200da60.h"
 #include "ov129/code_020e9bf0_ov129.h"
 #include "ov129/code_020ea0f4_ov129.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02005230.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020dbc74_ov129.h"
+#include "ov130/unk_types.h"
+#include "code_01ff80e0.h"
+#include "code_02060e68.h"
+#include "code_0206320c.h"
+#include "code_02066e98.h"
+#include "code_01ffa438.h"
 
 static inline BOOL func_ov129_020e933c_inline(s32 a) {
     if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {

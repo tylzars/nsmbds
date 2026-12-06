@@ -1,5 +1,6 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_02101a74_ov129.h"
+#include "ov129/unk_types.h"
 
 void *gPlayableCardHintEntry = data_ov129_02121408;
 s32 data_ov129_02121408[2] = {0x41f800f8, -0xdf63};

@@ -1,17 +1,12 @@
 #pragma once
 
-#include "main/code_020148b4.h"
-#include "main/code_02019c88.h"
-#include "main/code_0200a234.h"
 #include "main/code_0200bed4.h"
-#include "main/code_0200ce10.h"
-#include "main/code_02007f70.h"
-#include "code_02080050.h"
-#include "main/code_02009560.h"
-#include "main/code_020076ac.h"
-#include "code_01ffbcac.h"
-#include "code_01ffc9dc.h"
 #include "types.h"
+
+struct MtxFx43;
+class Unk02015258;
+class UnkStruct_020391e8;
+class UnkStruct_02039208;
 
 class UnkStruct_020a0edc;
 
@@ -90,10 +85,6 @@ public:
     /* 76 */ u8 mUnk_76;
 };
 
-#include "main/code_02015590.h"
-#include "code_0204baf0.h"
-#include "code_02059220.h"
-#include "code_0204430c.h"
 extern const u32 data_02026634[10];
 extern UnkStruct_020a0edc *data_ov000_020caa38;
 extern s32 data_ov000_020caa3c;

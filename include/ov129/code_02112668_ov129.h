@@ -2,21 +2,13 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_0210fc14_ov129.h"
-#include "ov129/code_020bba38_ov129.h"
 #include "ov129/code_020bf864_ov129.h"
 #include "ov129/code_020c17dc_ov129.h"
-#include "ov129/code_020c1ab4_ov129.h"
 #include "ov129/code_020c3ab0_ov129.h"
-#include "main/code_02010094.h"
-#include "main/code_02010c18.h"
-#include "main/code_0200da60.h"
-#include "main/code_0200e73c.h"
-#include "main/code_02021108.h"
-#include "main/code_02003bf8.h"
-#include "main/code_0202509c.h"
-#include "registers.h"
 #include "autoload_2/code_02043fe0.h"
+#include "main/code_020030d8.h"
+
+class UnkStruct_02110428;
 
 class FallOutMarker : public UnkStruct_020bf8a4 {
 public:

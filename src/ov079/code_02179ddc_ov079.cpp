@@ -19,6 +19,8 @@
 #include "main/code_0202509c.h"
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02025a44.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 static inline Unk0217bac8Fn func_ov079_0217a8b4_inline() {
     return &UnkStruct_0217bac8::func_ov079_0217a8b4;

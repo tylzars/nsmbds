@@ -4,6 +4,7 @@
 #include "ov000/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_02018fb8.h"
+#include "ov000/code_020a6c28.h"
 
 typedef struct Unk02151aa4 {
     /* 00 */ s32 mUnk_00;

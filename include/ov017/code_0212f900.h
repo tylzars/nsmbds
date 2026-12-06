@@ -1,13 +1,5 @@
 #pragma once
 
-#include "ov000/unk_types.h"
 #include "types.h"
-#include "ov017/unk_types.h"
-#include "main/code_02021d78.h"
-#include "main/code_02021108.h"
-#include "main/code_020119e8.h"
-#include "main/code_02009560.h"
-#include "main/code_02005230.h"
-#include "code_01ffe660.h"
 
 void RequestEdgeZoom(s32 a);

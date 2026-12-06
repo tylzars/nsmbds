@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02070734.h"
+
+struct WirelessMessage;
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,23 +1,17 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_02099c38_ov127.h"
 #include "ov127/code_020a4f6c_ov127.h"
-#include "ov127/code_0209fd4c_ov127.h"
 #include "ov127/unk_types.h"
 #include "ov127/code_0209ce28_ov127.h"
-#include "ov130/unk_types.h"
-#include "main/code_020249dc.h"
 #include "main/code_02010c18.h"
 #include "main/code_02022a50.h"
-#include "main/code_0202509c.h"
-#include "code_0205a70c.h"
 #include "code_0204430c.h"
 #include "main/code_0200a234.h"
-#include "main/code_02018b1c.h"
 #include "main/code_020a0edc.h"
 #include "code_0204baf0.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "main/code_020030d8.h"
 
 extern void *data_ov127_020b6ef0[];
 

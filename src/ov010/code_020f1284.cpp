@@ -1,5 +1,6 @@
 #include "ov010/code_020f1284.h"
 #include "ov010/code_020f3860.h"
+#include "ov010/unk_types.h"
 
 void TileFollower::StartOnCrossedTile() {
     UnkStruct_020391e8 prevPosRounded;

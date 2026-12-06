@@ -8,6 +8,8 @@
 #include "autoload_3/data_020876b0.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
+#include "main/code_02007f70.h"
+#include "code_02044cc8.h"
 
 UnkStruct_0203ab60::~UnkStruct_0203ab60() {
     mUnk_08 = 0xffff;

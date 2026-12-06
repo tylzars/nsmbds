@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02057a78.h"
-#include "code_02057ec0.h"
-#include "code_0205a654.h"
+
+typedef struct NNSG3dResTexPatAnm NNSG3dResTexPatAnm;
 
 #ifdef __cplusplus
 extern "C" {

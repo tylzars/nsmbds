@@ -16,6 +16,13 @@
 #include "main/code_02009560.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020b2408.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_02059220.h"
 
 const s16 data_ov042_021519e0[2] = {0x800, -0x800};
 const s16 data_ov042_021519e8[2] = {0x400, -0x400};

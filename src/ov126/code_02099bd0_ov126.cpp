@@ -3,6 +3,9 @@
 #include "main/code_0200da60.h"
 #include "main/code_02023f80.h"
 #include "code_02063894.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "ov126/unk_types.h"
 
 void UnkStruct_0209a8c0::func_ov126_02099bd0(s32 a) {
     void *v1;

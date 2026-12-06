@@ -3,17 +3,15 @@
 #include "types.h"
 #include "ov127/code_0209ce28_ov127.h"
 #include "code_0205d4b0.h"
-#include "code_0205ea1c.h"
-#include "code_0205339c.h"
-#include "code_0205a340.h"
-#include "main/code_02018b1c.h"
 #include "main/code_020249dc.h"
 #include "main/code_02022a50.h"
 #include "main/code_02023acc.h"
-#include "main/code_020247a8.h"
-#include "main/code_0202509c.h"
 #include "main/code_02025f50.h"
-#include "main/unk_types.h"
+#include "main/code_020030d8.h"
+
+struct NNSSndArc;
+struct NNSSndHeap;
+struct Unk021395d0;
 
 typedef struct Unk02139708 {
     void func_ov130_02122cc8();

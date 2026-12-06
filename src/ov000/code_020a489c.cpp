@@ -17,6 +17,15 @@
 #include "main/code_020a0edc.h"
 #include "ov000/code_020c3194.h"
 #include "main/code_02025a44.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020ab18c.h"
+#include "ov000/code_020abcfc.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020b2408.h"
+#include "code_01ffef50.h"
 
 extern "C" const s32 data_ov000_020c25e8[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
 extern "C" const u8 data_ov000_020c25c0[20] = {0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0,

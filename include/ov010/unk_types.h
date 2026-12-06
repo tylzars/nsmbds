@@ -8,12 +8,13 @@
 #include "main/code_020a0edc.h"
 #include "main/code_02018fb8.h"
 #include "main/code_0201fb30.h"
-#include "main/code_0201cd7c.h"
-#include "ov000/code_020a94c8.h"
-#include "ov000/code_020abcfc.h"
-#include "code_01ffc378.h"
-#include "code_01ffbbe0.h"
-#include "code_02044cc8.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200bed4.h"
+#include "main/code_02018b1c.h"
+#include "main/code_0201da28.h"
+#include "code_0204baf0.h"
+
+class Unk02044cc8;
 
 typedef struct Unk02125ef8 {
     /* 00 */ s32 mUnk_00;

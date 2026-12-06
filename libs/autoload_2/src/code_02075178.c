@@ -2,6 +2,7 @@
 #include "code_02072fc4.h"
 #include "code_02066e98.h"
 #include "code_0207a674.h"
+#include "code_02075688.h"
 
 extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02097ec8.h"

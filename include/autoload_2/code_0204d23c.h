@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "autoload_2/code_02043380.h"
-#include "code_02044cc8.h"
+
+class Unk02044cc8;
 
 class UnkStruct_0201325c;
 class Unk0204d82c;

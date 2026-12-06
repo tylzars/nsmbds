@@ -6,6 +6,7 @@
 #include "code_02070158.h"
 #include "code_01ffa438.h"
 #include "code_0206f3bc.h"
+#include "code_020711a0.h"
 
 extern u32 CountSetBits(u32 a);
 extern s32 WMi_CheckStateEx(s32 a, ...);

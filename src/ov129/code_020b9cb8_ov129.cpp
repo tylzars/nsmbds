@@ -6,6 +6,16 @@
 #include "main/code_02025f50.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/unk_types.h"
+#include "registers.h"
+#include "code_02060d30.h"
+#include "code_02063894.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
+#include "code_02067258.h"
 
 UnkStruct_020b9ce0::UnkStruct_020b9ce0() {}
 

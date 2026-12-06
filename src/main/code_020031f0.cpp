@@ -8,6 +8,16 @@
 #include "main/code_02012638.h"
 #include "overlay_ids.h"
 #include "main/code_02017768.h"
+#include "main/code_02005eb0.h"
+#include "main/code_020076ac.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_0200e73c.h"
+#include "main/code_020119e8.h"
+#include "main/code_02019c88.h"
+#include "code_02063894.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
 
 s32 data_02039678 = 1;
 Unk0203967c data_0203967c = {func_02003844, 0x80001};

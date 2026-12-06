@@ -1,5 +1,12 @@
 #include "ov129/code_020bba38_ov129.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_020986e0_ov127.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/unk_types.h"
+#include "code_01ffc968.h"
 
 s32 gHighestTally;
 UnkStruct_020bba38 *gLivePool;

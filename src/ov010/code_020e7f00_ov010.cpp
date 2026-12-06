@@ -3,6 +3,9 @@
 #include "ov010/code_020e8168.h"
 #include "main/code_020119e8.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "main/code_02009560.h"
+#include "main/code_0200aed8.h"
+#include "code_0205a340.h"
 
 static inline Vec3 *func_ov010_020e8168_inline(UnkStruct_02039208 *p) {
     return p;

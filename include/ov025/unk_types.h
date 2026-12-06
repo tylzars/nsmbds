@@ -3,23 +3,8 @@
 #include "types.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020abcfc.h"
-#include "ov000/code_020a94c8.h"
-#include "ov000/code_020a0500.h"
 #include "ov000/unk_types.h"
-#include "main/code_02005230.h"
 #include "main/code_0200a234.h"
-#include "main/code_02009560.h"
-#include "main/code_02018fb8.h"
-#include "main/code_020119e8.h"
-#include "main/code_020a0edc.h"
-#include "main/code_0201fb30.h"
-#include "main/code_0201e64c.h"
-#include "code_0204430c.h"
-#include "autoload_2/code_0204d23c.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_02045760.h"
 
 class UnkStruct_021416c4;
 

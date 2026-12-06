@@ -4,6 +4,7 @@
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 #include "code_02062530.h"
+#include "code_0205803c.h"
 
 extern s32 FX_Div(s32 a, s32 b);
 extern s32 FX_GetDivResult(void);

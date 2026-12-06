@@ -1,21 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "ov008/unk_types.h"
-#include "ov008/code_020ddd50.h"
 #include "main/code_020076ac.h"
-#include "main/code_020119e8.h"
-#include "main/code_02007f70.h"
-#include "main/code_02009560.h"
-#include "main/code_0200bed4.h"
-#include "main/code_02003bf8.h"
-#include "main/code_0201b518.h"
-#include "main/code_02013c00.h"
-#include "code_01ffef50.h"
-#include "code_0206320c.h"
-#include "code_02061d7c.h"
-#include "code_02063894.h"
+#include "main/code_0200a234.h"
+#include "main/code_02018b1c.h"
+#include "main/code_02018fb8.h"
+#include "main/code_020a0edc.h"
+
+struct Unk0200bed4A;
 
 typedef struct Unk020ea678 {
     /* 00 */ u8 *mUnk_00;

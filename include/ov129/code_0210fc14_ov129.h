@@ -1,16 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020b8920_ov129.h"
 #include "ov129/code_020bcfc4_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
-#include "ov129/code_0210cde8_ov129.h"
-#include "main/code_02010094.h"
 #include "main/unk_types.h"
-#include "main/code_0200da60.h"
-#include "main/code_0202509c.h"
+#include "main/code_02010c18.h"
+
+class UnkStruct_0210d5cc;
 
 struct MultiIntroActor {
     /* 00 */ s32 mPosX;

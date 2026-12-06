@@ -5,6 +5,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02025a44.h"
+#include "ov079/unk_types.h"
 
 BOOL UnkStruct_0217bac8::func_v21() {
     if (mUnk_e1c == 2) {

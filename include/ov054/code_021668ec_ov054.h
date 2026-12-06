@@ -1,9 +1,7 @@
 #pragma once
 
-#include "autoload_2/code_0204c568.h"
-#include "ov054/code_021665f0_ov054.h"
-#include "ov000/code_020b063c.h"
-#include "ov000/code_020986e0.h"
+struct Unk0204c9a4W;
+class UnkStruct_02170414;
 
 UnkStruct_02170414 *func_ov054_02166ad4(void);
 UnkStruct_02170414 *func_ov054_02166b00(void);

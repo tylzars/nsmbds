@@ -2,11 +2,10 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
-#include "ov128/code_020f31d8_ov128.h"
 #include "main/code_020030d8.h"
-#include "main/code_0202509c.h"
-#include "main/code_020018ec.h"
 #include "ov130/code_02124a70_ov130.h"
+
+class UnkStruct_020f31d8;
 
 UnkStruct_020f31d8 *func_ov128_020f5434();
 

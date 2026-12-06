@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov130/unk_types.h"
+
+struct NNSSndHandle;
+struct Unk02139700;
 
 u8 func_ov130_02122740(s32 a);
 s32 func_ov130_02122758(s32 a);

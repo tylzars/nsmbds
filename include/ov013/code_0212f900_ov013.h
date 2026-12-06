@@ -1,15 +1,19 @@
 #pragma once
 
 #include "types.h"
-#include "ov013/code_0212f900.h"
-#include "ov013/code_02130e58.h"
-#include "ov013/code_0213170c.h"
-#include "ov013/code_02131d0c.h"
-#include "ov013/code_02132934.h"
-#include "ov013/code_02133c9c.h"
-#include "ov013/code_02135210.h"
-#include "ov013/code_02136690.h"
-#include "ov013/code_02137bec.h"
+
+struct Unk0213b3f4;
+struct Unk0213b40c;
+struct Unk0213b414;
+struct Unk0213b41c;
+struct Unk0213b42c;
+struct Unk0213b484;
+struct Unk0213b498;
+struct Unk0213b4c8;
+struct Unk0213b540;
+struct Unk0213b54c;
+struct Unk0213b59c;
+struct Unk0216c014;
 
 extern const s16 data_ov013_0213b354[2];
 extern const s16 data_ov013_0213b358[2];

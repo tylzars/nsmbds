@@ -1,5 +1,6 @@
 #include "code_02056c7c.h"
 #include "code_02057678.h"
+#include "code_02056c38.h"
 
 extern void func_020045ec(void);
 

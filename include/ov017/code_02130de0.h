@@ -1,16 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov017/code_0212f900.h"
-#include "ov000/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov015/code_021327a0.h"
-#include "main/code_0200a234.h"
-#include "main/code_02021d78.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_0204d23c.h"
-#include "ov042/code_0214e308.h"
-#include "ov042/unk_types.h"
+#include "ov017/unk_types.h"
 
 extern const s32 data_ov017_0213389c[2];
 extern const s32 data_ov017_021338bc[2];

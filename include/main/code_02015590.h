@@ -1,11 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207ff4c.h"
-#include "main/code_020148b4.h"
-#include "code_0204430c.h"
-#include "code_0204baf0.h"
-#include "code_02080050.h"
+
+struct Unk020148b4C;
+class Unk02015258;
+class UnkStruct_020148b4;
+class UnkStruct_02016614;
+class UnkStruct_020170ac;
 
 u32 func_020161e4(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d);
 void func_020161d8(Unk02015258 *a, const Unk020148b4C *b, s32 c);

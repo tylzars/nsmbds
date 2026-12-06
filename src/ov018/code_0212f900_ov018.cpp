@@ -10,6 +10,19 @@
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_0200da60.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a25ac.h"
+#include "ov010/code_0211ebe4.h"
+#include "registers.h"
+#include "code_01ffbcac.h"
+#include "code_020625d8.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_02059220.h"
 
 static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *a, Unk0213250cFn *b) {
     return *a == *b;

@@ -3,22 +3,11 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/unk_types.h"
-#include "ov000/code_020ac7bc.h"
-#include "ov000/code_020bbbdc.h"
 #include "ov000/unk_types.h"
 #include "main/code_0200a234.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0200da60.h"
-#include "main/code_02005230.h"
-#include "main/code_02009560.h"
 #include "main/code_020018ec.h"
-#include "main/code_020030d8.h"
-#include "main/code_0201a834.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_020a0edc.h"
-#include "autoload_2/code_02045760.h"
-#include "code_0204430c.h"
 
 extern const u32 gSegmentModelFileIds[5];
 extern const s32 gSegmentSpacing[5];

@@ -1,12 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov043/code_02146c60_ov043.h"
-#include "main/code_02009560.h"
-#include "main/code_02018b1c.h"
-#include "main/code_02018fb8.h"
-#include "ov000/code_020a25ac.h"
-#include "ov000/code_020986e0.h"
+
+class UnkStruct_0201325c;
 
 extern const u8 data_ov043_021489b0[4];
 extern const u8 data_ov043_021489b4[4];

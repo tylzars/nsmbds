@@ -1,13 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
 #include "main/code_0200a234.h"
-#include "main/code_02009560.h"
-#include "main/code_0201fb30.h"
-#include "code_0206c648.h"
-#include "code_0206d1cc.h"
-#include "code_0206cf30.h"
+
+struct MicState;
 
 class RibbonTarget {
 public:

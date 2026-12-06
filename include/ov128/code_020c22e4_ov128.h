@@ -1,25 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_020a4bf4_ov127.h"
-#include "ov128/unk_types.h"
 #include "main/code_0200a234.h"
-#include "main/code_0200bed4.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02006b64.h"
-#include "main/code_02022a50.h"
-#include "main/code_02013c00.h"
-#include "main/code_0200aed8.h"
-#include "autoload_2/code_02043380.h"
-#include "code_02044cc8.h"
-#include "code_0204430c.h"
-#include "code_0205803c.h"
-#include "code_020580c4.h"
-#include "code_02063b4c.h"
-#include "code_01ffc918.h"
-#include "code_01ffbcac.h"
-#include "code_01ffc9dc.h"
-#include "code_02061d7c.h"
+#include "autoload_2/code_02043fe0.h"
+
+class UnkStruct_020c2008;
 
 class UnkStruct_020c2740;
 typedef void (UnkStruct_020c2740::*Unk020c2740Fn)();

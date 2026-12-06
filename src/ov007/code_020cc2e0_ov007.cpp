@@ -5,6 +5,13 @@
 #include "autoload_3/data_020876b0.h"
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
+#include "main/code_020076ac.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
+#include "code_02066e98.h"
 
 UnkStruct_0201325c *func_ov007_020cc5d8(void) {
     return new UnkStruct_020cc5d8();

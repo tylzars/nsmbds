@@ -3,9 +3,10 @@
 #include "types.h"
 #include "ov000/unk_types.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020abcfc.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
+#include "main/code_0200a234.h"
+#include "main/code_020a0edc.h"
 
 extern const Unk020a47a0 data_ov066_021788b0;
 

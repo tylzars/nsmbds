@@ -14,6 +14,9 @@
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
+#include "main/code_020076ac.h"
+#include "main/code_020119e8.h"
+#include "main/code_020204d0.h"
 
 extern char data_ov002_020cd224[];
 extern char data_ov002_020cd228[];

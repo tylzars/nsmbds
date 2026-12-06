@@ -3,22 +3,14 @@
 #include "types.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020a9c8c.h"
 #include "ov000/unk_types.h"
 #include "main/code_0200a234.h"
 #include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
-#include "main/code_0202509c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_02005230.h"
-#include "main/code_02009560.h"
-#include "main/code_02013c00.h"
-#include "autoload_2/code_0204c568.h"
-#include "code_0204430c.h"
-#include "autoload_2/code_02043380.h"
-#include "code_0205a094.h"
-#include "code_01ffef50.h"
+#include "ov000/code_020a6c28.h"
+
+struct Unk0204c9a4W;
 
 class UnkStruct_0217c6b8;
 typedef BOOL (UnkStruct_0217c6b8::*Unk0217c6b8Fn)();

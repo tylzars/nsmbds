@@ -1,9 +1,9 @@
 #pragma once
 
-#include "registers.h"
 #include "types.h"
-#include "code_0205803c.h"
-#include "code_0205339c.h"
+
+typedef struct MtxFx43 MtxFx43;
+typedef struct MtxFx44 MtxFx44;
 
 #ifdef __cplusplus
 extern "C" {

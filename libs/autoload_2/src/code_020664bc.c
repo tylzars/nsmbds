@@ -10,6 +10,7 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_020945a0.h"
+#include "code_01ff8378.h"
 extern volatile u64 OSi_TickCounter;
 #include "autoload_3/data_020945b4.h"
 #include "autoload_3/data_020945c0.h"

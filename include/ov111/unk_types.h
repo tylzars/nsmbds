@@ -1,14 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0200bed4.h"
 #include "main/code_0200a234.h"
-#include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
-#include "ov010/code_020ced44.h"
 
 class UnkStruct_0218a640 : public UnkStruct_020986e0 {
 public:

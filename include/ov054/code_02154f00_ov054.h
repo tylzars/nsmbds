@@ -1,10 +1,9 @@
 #pragma once
 
-#include "autoload_2/code_0204c568.h"
-#include "ov054/code_021550b8_ov054.h"
-#include "ov054/code_02153db4_ov054.h"
-#include "ov000/code_020a6c28.h"
-#include "ov054/unk_types.h"
+#include "types.h"
+
+struct Unk0204c9a4W;
+struct Unk0216c014;
 
 extern const Unk0216c014 data_ov054_0216c03c;
 extern const u8 data_ov054_0216c000[4];

@@ -2,18 +2,6 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02006b64.h"
-#include "main/code_0200e73c.h"
-#include "main/code_02013c00.h"
-#include "main/code_02021108.h"
-#include "code_01ff8f20.h"
-#include "code_01ff9010.h"
-#include "code_01ffc9dc.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_02045760.h"
-#include "code_020580c4.h"
-#include "code_0207fcd4.h"
 #include "ov130/code_02124a70_ov130.h"
 
 extern Unk02108954Fn gAdvanceTouchNearInMissileFunc;

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov090/unk_types.h"
 
 void func_ov090_0217e3b8(void);
 BOOL func_ov090_0217e3e4(void);

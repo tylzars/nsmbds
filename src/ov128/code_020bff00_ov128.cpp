@@ -6,6 +6,17 @@
 #include "ov128/code_020bff00_ov128.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
+#include "main/code_0200da60.h"
+#include "main/code_02021d78.h"
+#include "main/unk_types.h"
+#include "ov127/code_020a4bf4_ov127.h"
+#include "ov128/code_020fbdf4_ov128.h"
+#include "code_01ffc918.h"
+#include "code_0205a340.h"
+#include "code_020580c4.h"
+#include "code_02059220.h"
+#include "code_0205a70c.h"
+#include "code_01ffc968.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

@@ -1,4 +1,5 @@
 #include "code_02065c28.h"
+#include "code_02064dd8.h"
 
 // Clears OSMutex.mQueue, OSMutex.mHolder and OSMutex.mLockCount.
 void OS_InitMutex(OSMutex *mutex) {

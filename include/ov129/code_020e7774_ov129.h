@@ -1,23 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/shared_ov129.h"
-#include "registers.h"
-#include "ov129/unk_types.h"
-#include "ov129/code_020b8920_ov129.h"
-#include "ov129/code_020e6230_ov129.h"
-#include "main/code_02006b64.h"
-#include "main/code_0200da60.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02005230.h"
-#include "main/code_0202509c.h"
-#include "main/code_02023f80.h"
-#include "main/unk_types.h"
-#include "autoload_2/code_02045760.h"
-#include "code_02060e68.h"
-#include "code_02066e98.h"
-#include "code_01ff80e0.h"
-#include "code_01ffa438.h"
+
+struct Unk020247c8;
+class UnkStruct_020e7260;
 
 struct Unk02099f14A {
     /* 00 */ u32 mUnk_00;

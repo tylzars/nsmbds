@@ -2,9 +2,7 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
-#include "main/code_02003bf8.h"
-#include "main/code_0200da60.h"
-#include "autoload_2/code_02043380.h"
+#include "ov127/code_0209dcac_ov127.h"
 
 extern s32 gKindCountsRemaining[];
 

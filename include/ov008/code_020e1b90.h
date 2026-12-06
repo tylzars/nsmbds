@@ -1,28 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/unk_types.h"
-#include "ov008/code_020cc2e0_ov008.h"
-#include "ov008/code_020cd6e8.h"
-#include "ov008/code_020d113c.h"
-#include "ov008/code_020ddd50.h"
-#include "ov008/code_020e0634.h"
-#include "ov000/code_020c0fa0.h"
-#include "main/code_02005230.h"
-#include "main/code_02006b64.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02012638.h"
-#include "main/code_02013c00.h"
-#include "main/code_0201fb30.h"
-#include "main/code_020204d0.h"
-#include "main/code_02016e98.h"
-#include "main/code_02023f80.h"
-#include "code_01ffbcac.h"
-#include "code_0204430c.h"
-#include "code_02061d7c.h"
-#include "code_02063b4c.h"
-#include "code_0205a390.h"
-#include "code_0207d1b8.h"
+
+struct NNSG3dResMdl;
+struct Unk0205a390;
+class UnkStruct_020141b8;
+class UnkStruct_020ee2dc;
 
 typedef struct Unk020f164c {
     /* 00 */ s32 mUnk_00;

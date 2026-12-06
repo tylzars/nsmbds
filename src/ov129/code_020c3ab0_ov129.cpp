@@ -6,6 +6,16 @@
 #include "ov129/code_020c4780_ov129.h"
 #include "ov129/code_020c4ea8_ov129.h"
 #include "ov129/code_020c5748_ov129.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_0201b518.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020c17dc_ov129.h"
+#include "registers.h"
+#include "code_01ffbcac.h"
+#include "code_02061d7c.h"
+#include "code_02063b4c.h"
+#include "code_01ff9010.h"
+#include "code_01ffc968.h"
 
 static inline s32 func_ov129_020c5a38_inline(s16 *p) {
     s16 a = *p;

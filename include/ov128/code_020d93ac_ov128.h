@@ -2,14 +2,7 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
-#include "ov128/code_020b8920_ov128.h"
-#include "ov128/code_020b9e2c_ov128.h"
-#include "ov128/code_020bb930_ov128.h"
-#include "ov128/code_020be344_ov128.h"
-#include "main/code_02021108.h"
-#include "main/code_0201c1e4.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02023f80.h"
+#include "ov127/code_0209dcac_ov127.h"
 
 struct Unk020db350A {
     /* 00 */ s32 mPosX;

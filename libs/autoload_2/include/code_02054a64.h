@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "code_01ffc9dc.h"
-#include "code_02055710.h"
-#include "code_0205339c.h"
+
+typedef struct ParticleInstance ParticleInstance;
 
 #ifdef __cplusplus
 extern "C" {

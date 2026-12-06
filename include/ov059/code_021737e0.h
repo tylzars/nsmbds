@@ -1,16 +1,9 @@
 #pragma once
 
-#include "ov059/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020a9c8c.h"
-#include "main/code_02005230.h"
-#include "main/code_02006b64.h"
-#include "main/code_02009560.h"
-#include "code_01ffef50.h"
-#include "main/code_02021d78.h"
-#include "main/code_02013c00.h"
-#include "code_01ffc968.h"
-#include "code_0204430c.h"
+#include "types.h"
+
+struct NNSG3dRS;
+class UnkStruct_0201325c;
 
 void func_ov059_02173900(NNSG3dRS *a);
 BOOL func_ov059_021740f8(void);

@@ -3,6 +3,7 @@
 #include "code_02066e64.h"
 #include "code_01ffa438.h"
 #include "code_02072230.h"
+#include "code_02072498.h"
 
 extern s32 WBT_CallPacketRecvHook(Unk02072498 *a, s32 b, u8 *c, s32 d);
 extern s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c);

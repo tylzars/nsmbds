@@ -4,6 +4,11 @@
 #include "ov129/code_020cae10_ov129.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_0200da60.h"
+#include "main/code_02023f80.h"
+#include "main/unk_types.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
 
 void UnkStruct_020c970c::func_v19(s32 a) {
     mHandedOutCardCount = 0;

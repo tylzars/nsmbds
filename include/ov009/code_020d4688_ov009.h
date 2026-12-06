@@ -1,12 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov011/unk_types.h"
-#include "ov009/unk_types.h"
-#include "ov011/code_0212d6a0.h"
-#include "main/code_02009560.h"
-#include "main/code_02013c00.h"
-#include "code_0205a70c.h"
 
 typedef struct Unk020d9718 {
     /* 00 */ u32 mUnk_00;

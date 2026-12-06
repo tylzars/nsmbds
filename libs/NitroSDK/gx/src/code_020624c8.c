@@ -1,4 +1,5 @@
 #include "code_020624c8.h"
+#include "registers.h"
 
 // Reads the position/vector matrix stack level (GXSTAT bits 8-12) into *level. Returns -1 while the stack is busy
 // (GXSTAT bit 14 set).

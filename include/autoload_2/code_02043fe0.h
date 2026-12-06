@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ffc9dc.h"
-#include "code_01ffc968.h"
 
 class UnkStruct_020391e8;
 class UnkStruct_02039208;

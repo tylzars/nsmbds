@@ -3,6 +3,7 @@
 #include "code_0206b410.h"
 #include "code_02066e98.h"
 #include "code_02065cb0.h"
+#include "code_0206b208.h"
 
 s32 IsScanGameInfoMatch(Unk0207ce20 *a) {
     u16 t[4];

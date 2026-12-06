@@ -5,6 +5,7 @@
 
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
+#include "code_0206f53c.h"
 
 extern void OSi_AllocateCartridgeBus(void);
 extern void OSi_FreeCartridgeBus(void);

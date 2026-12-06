@@ -1,15 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "ov000/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02018fb8.h"
 #include "main/code_02018b1c.h"
-#include "code_01ffc378.h"
-#include "code_01ffbbe0.h"
 
 extern UnkStruct_02039208 data_ov008_020ee48c;
 

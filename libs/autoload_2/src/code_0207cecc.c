@@ -1,6 +1,8 @@
 #include "code_0207cecc.h"
 #include "code_02065a28.h"
 #include "code_0207e74c.h"
+#include "code_02064dd8.h"
+#include "code_0207d184.h"
 
 extern s32 fflush(FILE *stream);
 extern void ConvertNewlinesNop(u8 *a, u32 *b);

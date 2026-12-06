@@ -4,6 +4,12 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_0200da60.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020a0500.h"
+#include "ov054/code_021565ac_ov054.h"
 
 Unk0216d620Fn data_ov054_02171780 = &UnkStruct_0216d620::func_ov054_02157580;
 Unk0216d620Fn data_ov054_02171778 = &UnkStruct_0216d620::func_ov054_021573f0;

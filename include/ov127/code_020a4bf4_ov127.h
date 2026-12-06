@@ -1,14 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
-#include "main/code_0200a234.h"
-#include "main/code_0202509c.h"
-#include "main/code_0200aed8.h"
-#include "main/code_02003bf8.h"
-#include "autoload_2/code_02043380.h"
-#include "ov127/code_02099c38_ov127.h"
-#include "ov127/code_0209b898_ov127.h"
+#include "main/code_020030d8.h"
 
 class FallMarker {
 public:

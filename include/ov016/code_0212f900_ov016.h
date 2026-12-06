@@ -1,8 +1,5 @@
 #pragma once
 
-#include "ov016/code_0212f900.h"
-#include "ov016/code_021321b4.h"
-#include "ov016/code_021337a8.h"
 #include "types.h"
 
 extern const s16 data_ov016_021336ec[2];

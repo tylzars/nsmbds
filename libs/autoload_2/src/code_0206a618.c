@@ -1,5 +1,6 @@
 #include "code_0206a618.h"
 #include "code_02069af8.h"
+#include "code_02060510.h"
 
 extern u32 FSi_SendCommand(FSFile *file, u32 command);
 #include "autoload_3/data_020960e0.h"

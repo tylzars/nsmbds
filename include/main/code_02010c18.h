@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200e73c.h"
 
 class UnkStruct_02010dc4 {
 public:

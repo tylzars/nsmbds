@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02060510.h"
 #include "main/code_02008a6c.h"
 
 extern u16 data_02085d00;

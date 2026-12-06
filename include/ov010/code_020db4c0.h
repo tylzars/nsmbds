@@ -1,11 +1,12 @@
 #pragma once
 
 #include "ov010/unk_types.h"
-#include "ov010/code_020d9fe4.h"
-#include "ov012/code_02130e10.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_0200a234.h"
 #include "main/code_02018b1c.h"
+#include "main/code_020018ec.h"
+#include "ov000/code_020986e0.h"
+#include "types.h"
 
 class VerticalQuadMover;
 typedef BOOL (VerticalQuadMover::*Unk02125918Fn)(s32);

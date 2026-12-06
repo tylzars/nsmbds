@@ -1,5 +1,6 @@
 #include "code_020580c4.h"
 #include "code_01ff8f20.h"
+#include "code_0205803c.h"
 
 extern void MTX_Identity43_(MtxFx43 *dst);
 extern void MTX_Identity44_(MtxFx44 *dst);

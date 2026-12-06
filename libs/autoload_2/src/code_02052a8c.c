@@ -3,6 +3,8 @@
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"
 #include "registers.h"
+#include "code_0205339c.h"
+#include "code_02055710.h"
 
 extern void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY);
 extern const s16 data_02080304[];

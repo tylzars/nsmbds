@@ -1,4 +1,11 @@
 #include "autoload_3/data_0208b320.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020b2408.h"
+#include "ov010/code_020d775c.h"
+#include "ov010/code_020fad9c.h"
+#include "ov010/code_02108bec.h"
+#include "code_01ffc968.h"
 
 s16 gZoomFactorLimits[4] = {0x1400, 0x1400, 0x1400, 0x1400};
 u8 gUseZoomClamp[2];

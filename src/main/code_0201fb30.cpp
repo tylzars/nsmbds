@@ -3,6 +3,11 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02009560.h"
+#include "main/code_0201f2e0.h"
+#include "main/code_020204d0.h"
+#include "ov011/code_0212b160.h"
 
 u32 func_020204c0(s32 a) {
     return data_0208b394[a];

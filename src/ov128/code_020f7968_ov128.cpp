@@ -27,6 +27,9 @@
 #include "registers.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02007f70.h"
+#include "main/code_02025f18.h"
+#include "ov127/code_02099c38_ov127.h"
 
 extern Unk020f8fb8Fn data_ov128_02100b20;
 extern Unk020f8fb8Fn data_ov128_02100b28;

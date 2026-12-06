@@ -1,29 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200f3d8.h"
-#include "main/code_02001000.h"
-#include "main/code_020045cc.h"
-#include "main/code_020046d8.h"
-#include "main/code_02005230.h"
-#include "main/code_02007f70.h"
-#include "main/code_0200a234.h"
-#include "main/code_02010094.h"
-#include "main/code_020018ec.h"
-#include "main/code_020236bc.h"
-#include "main/code_02023acc.h"
-#include "registers.h"
-#include "code_02060d30.h"
-#include "code_02061d7c.h"
-#include "code_02063894.h"
-#include "code_02066e64.h"
 
 struct Unk02010aa8;
-
-#include "autoload_3/data_02087650.h"
-#include "main/code_02018220.h"
-#include "main/code_020247a8.h"
-#include "main/code_020249dc.h"
 
 extern Unk02010aa8 data_0203d0f4;
 extern Unk02010aa8 data_0203d130;

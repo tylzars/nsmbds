@@ -1,11 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/code_020d4cdc.h"
-#include "ov008/code_020d113c.h"
-#include "ov008/code_020cd6e8.h"
-#include "main/code_02012638.h"
-#include "main/code_0202509c.h"
+
+struct Unk020ee424A;
 
 extern const u8 data_ov008_020e2e3c[8];
 

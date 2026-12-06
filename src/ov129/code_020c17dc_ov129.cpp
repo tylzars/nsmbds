@@ -1,6 +1,8 @@
 #include "ov129/code_020c17dc_ov129.h"
 #include "ov129/data_ov129.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "ov129/unk_types.h"
+#include "code_02059220.h"
 
 const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
 

@@ -1,35 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "ov052/code_0215b85c.h"
-#include "ov052/unk_types.h"
-#include "ov052/code_02152840_ov052.h"
 #include "main/code_020018ec.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02010c18.h"
-#include "ov000/code_020a0500.h"
-#include "ov000/code_020adc74.h"
-#include "main/code_02009560.h"
-#include "main/code_0200a234.h"
-#include "main/code_02022a50.h"
-#include "main/code_020076ac.h"
-#include "main/code_020119e8.h"
-#include "main/code_02012638.h"
-#include "main/code_02005230.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02007f70.h"
-#include "main/code_02008a6c.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0201fb30.h"
-#include "main/code_020204d0.h"
-#include "main/code_02016e98.h"
-#include "main/code_020046d8.h"
-#include "autoload_2/code_02043380.h"
-#include "code_02046644.h"
-#include "code_0205582c.h"
-#include "code_02061d7c.h"
-#include "code_02066e98.h"
+
+struct Unk02022cb4;
+class Unk02044cc8;
 
 void func_ov052_021535a0(void);
 u8 func_ov052_02153a64(void);

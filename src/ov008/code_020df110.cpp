@@ -1,6 +1,20 @@
 #include "ov008/code_020df110.h"
 #include "main/code_020119e8.h"
 #include "main/code_02025a44.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02006b64.h"
+#include "main/code_02007f70.h"
+#include "main/code_02009560.h"
+#include "main/code_0200bed4.h"
+#include "main/code_0201b518.h"
+#include "ov008/code_020ddd50.h"
+#include "ov008/unk_types.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02055adc.h"
+#include "code_0206320c.h"
+#include "code_01ffcedc.h"
 
 u8 data_ov008_020e9c4c[4] = {0x12, 0x11, 3, 0x69};
 u16 data_ov008_020e9c48[2] = {0xffff, 0};

@@ -1,4 +1,6 @@
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02023acc.h"
+#include "main/code_02025f50.h"
 
 u8 data_0208b584;
 u8 data_0208b58c;

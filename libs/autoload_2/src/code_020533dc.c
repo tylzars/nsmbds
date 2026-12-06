@@ -4,6 +4,7 @@
 
 #include "registers.h"
 #include "autoload_3/data_0208fe88.h"
+#include "code_01ffbcac.h"
 
 extern void MTX_RotAxis43(MtxFx43 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
 

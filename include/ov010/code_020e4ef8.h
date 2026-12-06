@@ -1,6 +1,7 @@
 #pragma once
 
-#include "ov010/code_020e39dc.h"
+#include "ov010/unk_types.h"
+#include "types.h"
 
 extern const s32 data_ov010_021219bc[2];
 extern const s32 data_ov010_021219ec[8];

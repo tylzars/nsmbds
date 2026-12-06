@@ -7,6 +7,15 @@
 #include "ov010/code_020f73d8.h"
 #include "ov010/unk_types.h"
 #include "ov010/code_020f7b4c.h"
+#include "main/code_02009560.h"
+#include "ov000/code_020a9c8c.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov010/code_020d9fe4.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_01ff9010.h"
 
 static inline BOOL func_ov010_020f6640_inline() {
     return data_02085a84 != 0;

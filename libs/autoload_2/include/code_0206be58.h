@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206b7b8.h"
-#include "code_0206c0c4.h"
+
+typedef struct TPCalibrateParam TPCalibrateParam;
+typedef struct TPData TPData;
 
 #ifdef __cplusplus
 extern "C" {

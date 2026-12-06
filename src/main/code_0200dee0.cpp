@@ -7,6 +7,13 @@
 #include "autoload_3/data_02088a48.h"
 #include "overlay_ids.h"
 #include "ov055/code_021726c0_ov055.h"
+#include "autoload_2/code_02043fe0.h"
+#include "main/code_02005230.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02009560.h"
+#include "main/code_02010c18.h"
+#include "main/code_02022a50.h"
+#include "main/code_02025f18.h"
 
 const u8 data_0202632c[16] = {15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 

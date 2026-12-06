@@ -4,6 +4,16 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_0208b0f4.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
+#include "main/code_0201e64c.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020adc74.h"
+#include "code_01ffbcac.h"
+#include "code_02062ac8.h"
+#include "code_0204430c.h"
+#include "code_01ff9010.h"
+#include "code_01ffc968.h"
 
 static inline Vec3 *func_ov010_020ce46c_inline(UnkStruct_02039208 *p) {
     return p;

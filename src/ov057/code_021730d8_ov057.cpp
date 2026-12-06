@@ -5,6 +5,14 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0200da60.h"
+#include "ov010/code_020cd7e0.h"
+#include "ov057/code_021726c0_ov057.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_01ffcedc.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

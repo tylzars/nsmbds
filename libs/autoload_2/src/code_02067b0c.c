@@ -3,6 +3,7 @@
 #include "code_02065a28.h"
 
 #include "autoload_3/data_020945f4.h"
+#include "code_02064dd8.h"
 extern void SND_CommandInit(void);
 extern void SND_AlarmInit(void);
 

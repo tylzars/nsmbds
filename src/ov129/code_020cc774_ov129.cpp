@@ -3,6 +3,13 @@
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02007f70.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_0206320c.h"
+#include "code_02067258.h"
 
 Unk02118e0c data_ov129_02118fd0 = {(void *) func_ov129_020ccc6c, 0x1760176, 2, 6, data_ov129_02118fbc};
 s32 data_ov129_02118fbc[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};

@@ -1,4 +1,5 @@
 #include "code_01ffc808.h"
+#include "registers.h"
 
 // Waits for the divider and returns the raw 64-bit quotient.
 s64 FX_GetDivResultFx64c(void) {

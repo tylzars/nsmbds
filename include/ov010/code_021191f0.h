@@ -1,25 +1,7 @@
 #pragma once
 
-#include "ov010/code_02117684.h"
-#include "ov010/code_0210a808.h"
-#include "ov010/code_0210407c.h"
-#include "ov010/code_0210f62c.h"
-#include "ov010/code_0211688c.h"
-#include "ov010/code_0210b5ec.h"
-#include "ov010/code_02115948.h"
-#include "ov010/code_020fc2b4.h"
-#include "ov010/code_020fec28.h"
-#include "ov011/code_0212b160.h"
 #include "main/code_02013c00.h"
-#include "main/code_0201da28.h"
-#include "main/code_02012638.h"
-#include "main/code_0201fb30.h"
-#include "main/code_0201e64c.h"
-#include "main/code_0201c1e4.h"
-#include "main/code_02021d78.h"
-#include "main/code_02022a50.h"
-#include "main/code_020119e8.h"
-#include "autoload_2/code_02043380.h"
+#include "types.h"
 
 typedef struct Unk02119ed4 {
     /* 00 */ s32 mUnk_00;

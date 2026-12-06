@@ -3,10 +3,9 @@
 #include "types.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
 #include "ov000/unk_types.h"
-#include "main/code_02018fb8.h"
-#include "main/code_020018ec.h"
+#include "autoload_2/code_0204d23c.h"
+#include "main/code_0200a234.h"
 
 class UnkStruct_021799c0;
 class UnkStruct_0217b4d4;

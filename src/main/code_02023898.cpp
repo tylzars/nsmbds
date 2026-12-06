@@ -14,6 +14,7 @@
 #include "registers.h"
 #include "autoload_3/data_0208b580.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02008a6c.h"
 
 #pragma thumb on
 UnkStruct_02023a8c::~UnkStruct_02023a8c() {}

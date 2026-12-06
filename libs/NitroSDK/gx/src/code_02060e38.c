@@ -1,4 +1,5 @@
 #include "code_02060e38.h"
+#include "registers.h"
 
 u32 GX_VBlankIntr(s32 enable) {
     u32 previous;

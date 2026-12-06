@@ -1,6 +1,10 @@
 #include "ov129/code_02107dfc_ov129.h"
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02043fe0.h"
+#include "main/code_02023f04.h"
+#include "main/code_02025f18.h"
+#include "ov129/code_0210378c_ov129.h"
 
 const u8 gMultiDrifterFastNextStep[4] = {1, 2, 0, 0};
 const u8 gMultiDrifterSlowNextStep[4] = {1, 2, 0, 0};

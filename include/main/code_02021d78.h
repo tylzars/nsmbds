@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200a234.h"
-#include "main/code_02022a50.h"
+
+struct Unk02021bf0;
+class UnkStruct_02039208;
 
 void func_02021f0c(void);
 void func_02021f30(void);

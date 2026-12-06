@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
-#include "main/code_0200bed4.h"
+
+struct Unk0200bed4A;
+struct Unk020247c8;
 
 void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *entries, s32 column, s32 row, void *matrix);
 s32 CopyEntriesWithTileOffset(Unk0200bed4A *sourceEntries, Unk0200bed4A *destEntries, s32 tileOffset);

@@ -2,6 +2,8 @@
 #include "autoload_3/data_02097f00.h"
 #include "autoload_3/data_02097f80.h"
 #include "code_02075688.h"
+#include "code_02077340.h"
+#include "code_02097ed8.h"
 
 u8 data_02097ecc;
 Unk02097ed8 *brecvBuffp;

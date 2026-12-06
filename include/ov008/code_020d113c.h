@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/code_020cd6e8.h"
-#include "ov008/code_020d2264.h"
-#include "ov000/code_020c0fa0.h"
-#include "main/code_0200da60.h"
+
+class UnkStruct_020d2264;
+class UnkStruct_020e67ec;
+class UnkStruct_020e8c44;
 
 extern s8 data_ov008_020e5a2c;
 extern s32 data_ov008_020e8bfc[8][2];

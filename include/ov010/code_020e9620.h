@@ -1,10 +1,7 @@
 #pragma once
 
-#include "ov010/code_020e8168.h"
-#include "ov010/code_020ebc94.h"
-#include "ov010/code_020ecb34.h"
-#include "ov010/code_020ed9dc.h"
-#include "ov010/code_020ee84c.h"
+#include "ov010/unk_types.h"
+#include "types.h"
 
 class WavePlatform : public RiderPlatform {
 public:

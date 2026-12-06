@@ -1,4 +1,5 @@
 #include "code_0206a284.h"
+#include "code_02060510.h"
 
 // Moves the file position, clamped to the file range; origin 0 is the start, 1 the current position, 2 the end; any
 // other origin returns 0 and moves nothing.

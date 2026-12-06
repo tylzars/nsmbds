@@ -1,22 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/code_020cd6e8.h"
 #include "ov011/unk_types.h"
 #include "main/code_020a0edc.h"
-#include "main/code_02013c00.h"
-#include "main/code_02012638.h"
-#include "main/code_02021d78.h"
-#include "main/code_02022a50.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02023f80.h"
-#include "main/code_0202509c.h"
-#include "code_0205a094.h"
-#include "code_02059220.h"
-#include "autoload_2/code_02043fe0.h"
-#include "code_0204430c.h"
-#include "code_01ffbcac.h"
-#include "code_01ffc9dc.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+#include "main/code_02018b1c.h"
+#include "main/code_02018fb8.h"
+#include "ov008/unk_types.h"
 
 class UnkStruct_020d2264;
 

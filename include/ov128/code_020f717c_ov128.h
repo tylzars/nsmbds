@@ -3,7 +3,8 @@
 #include "types.h"
 #include "ov128/unk_types.h"
 #include "ov127/code_020a4f6c_ov127.h"
-#include "ov128/code_020f4f64_ov128.h"
+
+class UnkStruct_020f55ac;
 
 struct Decor {
     /* 00 */ s32 mPosX;

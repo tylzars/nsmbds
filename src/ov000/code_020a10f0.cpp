@@ -3,6 +3,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "main/code_020076ac.h"
+#include "ov000/code_020ab18c.h"
 
 class UnkStruct_020c2fd8 {
 public:

@@ -1,4 +1,9 @@
 #include "ov008/code_020e1b90.h"
+#include "main/code_020204d0.h"
+#include "ov008/code_020ddd50.h"
+#include "ov008/code_020e0634.h"
+#include "ov008/unk_types.h"
+#include "code_0205a050.h"
 
 class UnkStruct_020e57e0 {
 public:

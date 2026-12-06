@@ -3,6 +3,18 @@
 #include "autoload_3/data_0208b690.h"
 #include "autoload_3/data_02085cfc.h"
 #include "main/code_02010094.h"
+#include "main/code_02007f70.h"
+#include "code_0206a300.h"
+#include "code_0206a778.h"
+#include "code_0206b1a8.h"
+#include "code_02063894.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_02046644.h"
+#include "code_02059220.h"
+#include "code_0206320c.h"
+#include "code_02066e98.h"
+#include "code_0206b180.h"
 
 const s32 data_020262d0[3] = {0x8, 0xa, 0x2f};
 const s32 data_020262dc[4] = {0x1b, 0x18, 0xb, 0x2f};

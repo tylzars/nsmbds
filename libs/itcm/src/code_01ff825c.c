@@ -1,4 +1,5 @@
 #include "code_01ff825c.h"
+#include "code_01ff80e0.h"
 
 void OSi_IrqDma1(void) {
     OSi_IrqCallback(1);

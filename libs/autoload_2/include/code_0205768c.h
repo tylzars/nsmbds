@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "code_02057a78.h"
-#include "code_02057b94.h"
+
+typedef struct NNSG3dResMat NNSG3dResMat;
+typedef struct NNSG3dResMdl NNSG3dResMdl;
 
 #ifdef __cplusplus
 extern "C" {

@@ -16,6 +16,30 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 #include "ov052/code_0215c0b8.h"
+#include "autoload_3/data_02087650.h"
+#include "autoload_3/data_02088b4c.h"
+#include "main/code_02003bf8.h"
+#include "main/code_02005230.h"
+#include "main/code_02005eb0.h"
+#include "main/code_020076ac.h"
+#include "main/code_02009560.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0200da60.h"
+#include "main/code_02010094.h"
+#include "main/code_020119e8.h"
+#include "main/code_020148b4.h"
+#include "main/code_0201e64c.h"
+#include "main/code_0201f2e0.h"
+#include "main/code_0201f624.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020b8e44.h"
+#include "ov000/code_020ba98c.h"
+#include "code_02044cc8.h"
+#include "code_02056c7c.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
 
 extern Unk0200bed4A *data_ov054_0216ed80[53];
 
@@ -1058,12 +1082,8 @@ UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {}
 #include "ov000/code_020bec0c.h"
 #include "main/code_020018ec.h"
 #include "autoload_3/data_02087660.h"
-#include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_0208596c.h"
-#include "autoload_3/data_02087650.h"
-#include "main/code_02009560.h"
-#include "main/code_02010094.h"
 
 struct Unk020a3a0c {
     UnkStruct_020a1d3c *(*mUnk_00)(void);

@@ -3,6 +3,13 @@
 #include "code_020625d8.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_0208b578.h"
+#include "code_01ffbcac.h"
+#include "code_02059220.h"
+#include "code_0206054c.h"
+#include "code_02060f04.h"
+#include "code_02062530.h"
+#include "code_02062f5c.h"
+#include "code_01ff9010.h"
 
 void func_02023868(u32 a) {
     if (data_0208b578 == 0) {

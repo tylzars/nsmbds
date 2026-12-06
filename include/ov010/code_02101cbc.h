@@ -1,15 +1,7 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_021007b4.h"
-#include "ov010/code_020fd6b8.h"
-#include "ov000/code_020a94c8.h"
-#include "ov000/unk_types.h"
-#include "ov011/code_0212b160.h"
-#include "main/code_0201fb30.h"
-#include "main/code_0201a834.h"
 #include "main/code_02013c00.h"
-#include "autoload_2/code_02043380.h"
+#include "types.h"
 
 class UnkStruct_021284e8;
 

@@ -1,12 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "overlay_ids.h"
-#include "main/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02016e98.h"
-#include "main/code_0202509c.h"
 #include "main/code_020030d8.h"
 
 struct Unk02159fd4A {

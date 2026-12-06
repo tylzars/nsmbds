@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020ec1c4_ov129.h"
-#include "ov129/code_020c970c_ov129.h"
-#include "main/code_02023f80.h"
+#include "main/code_020030d8.h"
+#include "ov127/code_0209dcac_ov127.h"
+
+class UnkStruct_020ec240;
 
 class PlayerPieces {
 public:

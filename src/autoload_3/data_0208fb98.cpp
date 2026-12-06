@@ -1,4 +1,6 @@
 #include "autoload_3/data_0208fb98.h"
+#include "code_0205e9f8.h"
+#include "code_0205ea1c.h"
 
 s32 data_0208fbfc;
 s32 data_0208fbf8;

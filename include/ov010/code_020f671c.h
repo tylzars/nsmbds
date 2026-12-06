@@ -1,6 +1,10 @@
 #pragma once
 
-#include "ov010/code_020f51f0.h"
+#include "types.h"
+
+struct Unk0212a86c;
+class UnkStruct_020391e8;
+class UnkStruct_02039208;
 
 struct ChainSegment {
     /* 00 */ s32 mLength;

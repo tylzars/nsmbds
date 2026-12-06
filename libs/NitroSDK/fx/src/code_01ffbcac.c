@@ -1,5 +1,7 @@
 #include "code_01ffbcac.h"
 #include "code_02066e98.h"
+#include "code_01ffb79c.h"
+#include "code_0205339c.h"
 
 void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 void MTX_RotAxis33(MtxFx33 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);

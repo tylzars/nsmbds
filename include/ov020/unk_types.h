@@ -10,6 +10,7 @@
 #include "main/code_0200a234.h"
 #include "ov010/unk_types.h"
 #include "ov010/code_020f9900.h"
+#include "ov000/code_020a6c28.h"
 
 class UnkStruct_021330a4;
 class UnkStruct_021331e8;

@@ -4,6 +4,10 @@
 #include "ov024/code_0213d9e0_ov024.h"
 #include "ov024/code_0213e58c_ov024.h"
 #include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_02022a50.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 UnkStruct_0201325c *func_ov024_0213e400(void) {
     return new UnkStruct_0213f6f0;

@@ -7,6 +7,9 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02025a44.h"
 #include "ov054/code_0216f70c_ov054.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020ac7bc.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

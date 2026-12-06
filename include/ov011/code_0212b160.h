@@ -3,14 +3,11 @@
 #include "types.h"
 #include "ov011/unk_types.h"
 #include "ov010/unk_types.h"
-#include "ov000/unk_types.h"
-#include "main/code_02013c00.h"
-#include "main/code_02012638.h"
-#include "main/code_020a0edc.h"
-#include "main/code_020204d0.h"
 #include "ov000/code_020986e0.h"
-#include "code_01ffe660.h"
-#include "autoload_2/code_02043380.h"
+#include "main/code_0200a234.h"
+#include "code_0205339c.h"
+
+struct Unk0209a6d4;
 
 class UnkStruct_02039208;
 class UnkStruct_021284e8;

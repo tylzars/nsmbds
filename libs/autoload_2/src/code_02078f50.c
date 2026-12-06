@@ -7,6 +7,8 @@
 #include "code_020797ec.h"
 #include "code_0207a13c.h"
 #include "code_02065cb0.h"
+#include "code_02074b6c.h"
+#include "code_02077340.h"
 
 extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;

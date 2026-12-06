@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02055adc.h"
+
+typedef struct NNSFndList NNSFndList;
 
 #ifdef __cplusplus
 extern "C" {

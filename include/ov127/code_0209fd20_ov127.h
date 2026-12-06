@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
 #include "main/code_0200a234.h"
 
 class ContactTarget {

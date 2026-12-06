@@ -3,9 +3,12 @@
 #include "types.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020abcfc.h"
-#include "ov000/code_020a3e04.h"
 #include "main/code_02018fb8.h"
+#include "main/code_0200a234.h"
+#include "main/code_020a0edc.h"
+#include "ov000/code_020a6c28.h"
+#include "ov000/unk_types.h"
+#include "code_02057b94.h"
 
 class UnkStruct_021284e8;
 class UnkStruct_ov056_021726c0;

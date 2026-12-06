@@ -17,6 +17,13 @@
 #include "code_02067258.h"
 #include "ov129/data_ov129.h"
 #include "autoload_3/data_0208b584.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_0200da60.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "code_02061d7c.h"
+#include "code_02055adc.h"
+#include "code_0206320c.h"
+#include "code_01ffc968.h"
 
 const s16 gMultiMoveKindByLatestValue[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 const s32 gMultiChainCountByLatestValue[8] = {3, 4, 3, 4, 3, 4, 0xf, 0xf};

@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206e074.h"
+
+typedef struct CARDRomStat CARDRomStat;
+typedef struct CARDiCommon CARDiCommon;
 
 #ifdef __cplusplus
 extern "C" {

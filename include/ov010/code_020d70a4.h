@@ -1,10 +1,6 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020b063c.h"
-#include "ov000/code_020bbbdc.h"
-#include "main/code_02005230.h"
+#include "types.h"
 
 extern s16 gQuadWidthByKind[];
 extern s16 gQuadHeightByKind[];

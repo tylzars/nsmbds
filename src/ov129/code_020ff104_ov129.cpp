@@ -1,5 +1,8 @@
 #include "ov129/code_020ff104_ov129.h"
 #include "main/code_02010094.h"
+#include "ov129/code_020fe950_ov129.h"
+#include "code_02061d7c.h"
+#include "code_02066e64.h"
 
 s32 UnkStruct_020fc7e8::func_v24() {
     if (!UnkStruct_020b9698::func_v24()) {

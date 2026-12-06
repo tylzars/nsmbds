@@ -6,6 +6,8 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_02096260.h"
+#include "code_0206dfdc.h"
+#include "code_0206e074.h"
 
 extern void OS_SpinWait(u32 a);
 extern void DC_WaitWriteBufferEmpty(void);

@@ -1,4 +1,7 @@
 #include "main/code_02023f04.h"
+#include "main/code_02012638.h"
+#include "main/code_02025f18.h"
+#include "code_01ffa9a0.h"
 
 void func_02023f5c(void) {
     u32 a = OS_GetTick() << 16;

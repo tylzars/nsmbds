@@ -2,10 +2,8 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020abcfc.h"
 #include "main/code_02018fb8.h"
-#include "ov018/code_0212f900_ov018.h"
+#include "ov000/unk_types.h"
 
 class UnkStruct_021483c4;
 typedef BOOL (UnkStruct_021483c4::*Unk021483c4Fn)(s32);

@@ -83,13 +83,6 @@ public:
     /* 33 */ u8 mUnk_33;
 };
 
-#include "main/code_020018ec.h"
-#include "main/code_0201b518.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0200a234.h"
-#include "autoload_2/code_02045760.h"
-#include "code_0204baf0.h"
-
 void func_0201d708(s32 a);
 
 extern u8 data_ov000_020ca850;

@@ -1,9 +1,12 @@
 #pragma once
 
-#include "ov010/code_020f5134.h"
-#include "ov010/code_020d9fe4.h"
-#include "ov000/code_020af0cc.h"
-#include "code_02062a8c.h"
+#include "main/code_02018b1c.h"
+#include "ov000/code_020986e0.h"
+#include "ov010/unk_types.h"
+#include "types.h"
+
+struct Unk0212a86c;
+class UnkStruct_021270c8;
 
 class UnkStruct_021271f0;
 typedef BOOL (UnkStruct_021271f0::*Unk021271f0Fn)();

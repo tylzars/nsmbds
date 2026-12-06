@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206c170.h"
-#include "code_02060510.h"
+
+typedef struct PMSleepCallbackInfo PMSleepCallbackInfo;
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,4 +1,5 @@
 #include "code_0205a094.h"
+#include "code_02057b94.h"
 
 void NNS_G3dMdlSetMdlAlpha(NNSG3dResMdl *a, s32 b, u32 c) {
     Unk0205a094B *p = (Unk0205a094B *) ((u8 *) a + a->mOfsMat);

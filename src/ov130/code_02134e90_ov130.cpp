@@ -25,6 +25,9 @@
 #include "code_02066e98.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02005eb0.h"
+#include "ov130/unk_types.h"
 
 Unk0204c9a4V data_ov130_02139098 = {(UnkStruct_0201325c * (*) (void) ) func_ov130_021351f8, 0x152, 0x152};
 

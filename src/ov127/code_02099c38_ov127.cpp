@@ -1,6 +1,8 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov130/code_021251b0_ov130.h"
 #include "ov127/code_020986e0_ov127.h"
+#include "main/unk_types.h"
+#include "ov127/unk_types.h"
 
 void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *entries, s32 column, s32 row, void *matrix) {
     do {

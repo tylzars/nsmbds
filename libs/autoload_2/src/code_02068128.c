@@ -5,6 +5,7 @@
 
 #include "autoload_3/data_02094610.h"
 #include "autoload_3/data_020960e0.h"
+#include "code_02068474.h"
 extern void OS_SpinWait(u32 a);
 extern u32 SNDi_GetFinishedCommandTag(void);
 extern void InitPXI(void);

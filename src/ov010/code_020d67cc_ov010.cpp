@@ -19,6 +19,15 @@
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_0208b0f4.h"
 #include "main/code_02025a44.h"
+#include "main/code_02006b64.h"
+#include "main/code_02009560.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020adc74.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

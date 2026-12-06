@@ -1,5 +1,6 @@
 #include "ov129/code_020fe03c_ov129.h"
 #include "main/code_02010094.h"
+#include "ov129/code_020fe950_ov129.h"
 
 void UnkStruct_020fc7e8::SetCellKindAndStartSwitch(s32 column, s32 row, s32 kind, s32 timer) {
     mBoardKinds[column][row] = kind;

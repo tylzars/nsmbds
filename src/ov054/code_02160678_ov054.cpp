@@ -5,6 +5,17 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_02085b10.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02009560.h"
+#include "ov010/code_020cc2e0_ov010.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov054/unk_types.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02066e98.h"
+#include "code_01ff9010.h"
+#include "code_01ffc968.h"
+#include "code_01ffcedc.h"
 
 extern "C" const s32 data_ov054_0216c230[3] = {0, -65536, -65536};
 

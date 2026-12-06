@@ -1,12 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200ce10.h"
-#include "code_0205582c.h"
-#include "code_02046644.h"
-#include "autoload_2/code_02043380.h"
-#include "main/code_020119e8.h"
-#include "main/code_020018ec.h"
+#include "main/code_0200a234.h"
+
+struct Unk0200bed4A;
+
 struct Unk02055978;
 class UnkStruct_020391e8;
 

@@ -24,6 +24,7 @@
 #include "main/code_0201fb30.h"
 #include "code_02066e98.h"
 #include "main/code_02021108.h"
+#include "ov090/unk_types.h"
 
 const u32 gFileIdsOv090[] = {0x536, 0x532};
 

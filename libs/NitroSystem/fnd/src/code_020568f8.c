@@ -1,4 +1,5 @@
 #include "code_020568f8.h"
+#include "code_02056714.h"
 
 // Frees everything taken from the front of the heap and drops the recorded states.
 void FreeHead(NNSiFndHeapHead *heap) {

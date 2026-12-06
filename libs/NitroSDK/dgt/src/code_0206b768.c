@@ -1,4 +1,5 @@
 #include "code_0206b768.h"
+#include "code_0206b208.h"
 
 // Starts a SHA-1 computation.
 void DGT_Hash2Reset(DGTHash2Context *ctx) {

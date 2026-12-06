@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0205339c.h"
-#include "main/code_020076ac.h"
+
+struct MtxFx43;
+class UnkStruct_020076ac;
 
 class UnkStruct_020cc5e8;
 

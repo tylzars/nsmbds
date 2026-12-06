@@ -1,16 +1,7 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020ffe90.h"
-#include "ov010/code_02101cbc.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020ac7bc.h"
-#include "ov011/code_0212b160.h"
-#include "ov011/code_0212c6b0.h"
-#include "main/code_0201fb30.h"
 #include "main/code_02013c00.h"
-#include "main/code_0200a234.h"
-#include "autoload_2/code_02043380.h"
+#include "types.h"
 
 struct Unk02105558A {
     /* 00 */ s32 mUnk_00;

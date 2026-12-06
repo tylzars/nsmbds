@@ -1,13 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_0205a050.h"
-#include "code_0205a340.h"
-#include "main/code_02009560.h"
-#include "main/code_020076ac.h"
-#include "main/code_020119e8.h"
-#include "main/code_02008a6c.h"
 #include "main/code_02013c00.h"
+#include "code_02057a78.h"
+#include "code_0204de10.h"
+
+class UnkStruct_02039208;
 
 class UnkStruct_020391f8;
 

@@ -2,6 +2,8 @@
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
 #include "main/code_02025f50.h"
+#include "autoload_2/code_02045760.h"
+#include "ov129/unk_types.h"
 
 const s32 gPaletteByPlayer[4] = {0xa, 0xb, 8, 0xc};
 

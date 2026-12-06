@@ -1,14 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020986e0.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
 #include "ov010/code_020e9620.h"
-#include "ov010/code_020f51f0.h"
-#include "ov010/code_020f3860.h"
-#include "ov010/code_020d9fe4.h"
+#include "main/code_0200a234.h"
 
 class WavePlatform;
 

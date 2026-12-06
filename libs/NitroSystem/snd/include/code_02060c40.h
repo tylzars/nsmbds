@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02055adc.h"
-#include "code_02060510.h"
+
+typedef struct NNSSndFader NNSSndFader;
 
 #ifdef __cplusplus
 extern "C" {

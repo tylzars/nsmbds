@@ -1,6 +1,8 @@
 #include "code_02068edc.h"
 #include "code_0206a778.h"
 #include "code_02066e98.h"
+#include "code_02068dcc.h"
+#include "code_02060510.h"
 
 extern s32 FSi_SeekDirDirect(FSFile *a, u32 b);
 extern s32 FSi_TranslateCommand(FSFile *file, u32 command);

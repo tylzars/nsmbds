@@ -1,4 +1,5 @@
 #include "autoload_3/data_0208589c.h"
+#include "code_02044cc8.h"
 
 u8 data_0208589c;
 u8 data_020858a0;

@@ -1,6 +1,7 @@
 #include "code_02068dcc.h"
 #include "code_01ff8548.h"
 #include "code_01ffa438.h"
+#include "code_02060510.h"
 
 
 // Unlinks a finished command from its archive list, stores the result and wakes the waiting threads.

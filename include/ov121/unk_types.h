@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
-#include "ov000/code_020abcfc.h"
 #include "main/code_02018fb8.h"
 
 class UnkStruct_0218dfbc;

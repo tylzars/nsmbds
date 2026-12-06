@@ -9,6 +9,15 @@
 #include "main/unk_types.h"
 #include "ov129/code_020f08d4_ov129.h"
 #include "ov129/code_020ef39c_ov129.h"
+#include "main/code_02007f70.h"
+#include "main/code_0200da60.h"
+#include "main/code_0201b518.h"
+#include "main/code_02023f80.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "registers.h"
+#include "code_02063894.h"
+#include "code_02067258.h"
 
 static inline BOOL func_ov129_020eba2c_inline(PlayerCycle *a) {
     if (a->mTimer < 0) {

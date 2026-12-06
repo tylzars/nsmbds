@@ -12,6 +12,7 @@
 #include "registers.h"
 #include "ov129/unk_types.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02007f70.h"
 
 s32 UnkStruct_020ccd94::func_v0() {
     data_0208b594 |= 8;

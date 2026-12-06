@@ -1,5 +1,6 @@
 #include "ov010/code_020dc99c.h"
 #include "autoload_3/data_0208af3c.h"
+#include "ov000/code_020adc74.h"
 
 static inline BOOL func_ov010_020dcb2c_inline(s32 a, s32 b) {
     return a == b;

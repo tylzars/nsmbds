@@ -1,7 +1,8 @@
 #pragma once
 
-#include "ov010/code_020e4ef8.h"
-#include "ov010/code_020cd7e0.h"
+#include "types.h"
+
+class UnkStruct_02039208;
 
 void UpdateTransientPool(void);
 void AddTransientToPool(u32 kind, UnkStruct_02039208 *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);

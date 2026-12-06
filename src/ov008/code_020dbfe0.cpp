@@ -2,6 +2,13 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02085a04.h"
+#include "main/code_02003bf8.h"
+#include "main/code_02009560.h"
+#include "main/unk_types.h"
+#include "ov000/code_020ba98c.h"
+#include "ov008/unk_types.h"
+#include "code_02061d7c.h"
+#include "code_02066e98.h"
 
 u32 data_ov008_020e9940[2][2] = {{0x514, 0x513}, {0x5b4, 0x628}};
 const Unk020dc408 data_ov008_020e2ea0 = {data_ov008_020e9a30, 7};

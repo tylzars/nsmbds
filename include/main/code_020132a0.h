@@ -1,12 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/code_0204c568.h"
-#include "main/code_02012638.h"
-#include "main/code_020076ac.h"
-#include "main/code_020018ec.h"
-#include "code_02046644.h"
-#include "itcm/code_01ffd0b0.h"
+
+class UnkStruct_020076ac;
 
 extern u8 data_0203bd28;
 extern u16 data_0203bd2c;

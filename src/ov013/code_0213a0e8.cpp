@@ -4,6 +4,17 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0216f70c_ov054.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_020076ac.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020a1a1c.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020adc74.h"
+#include "ov000/code_020b2408.h"
+#include "ov013/code_02137bec.h"
+#include "ov013/code_02139138.h"
+#include "ov040/code_02143b94_ov040.h"
 
 Unk0204c9a4W data_ov013_0213bd2c = {{func_ov013_0213b30c, 0x109, 0x9b}, 0};
 

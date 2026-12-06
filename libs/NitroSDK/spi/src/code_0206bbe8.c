@@ -1,5 +1,8 @@
 #include "code_0206bbe8.h"
 #include "code_01ffa438.h"
+#include "registers.h"
+#include "code_01ff8378.h"
+#include "code_0206c0c4.h"
 
 
 // Computes the calibration from two raw points and their screen positions; 1 when a value is refused, otherwise 0.

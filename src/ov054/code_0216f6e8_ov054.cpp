@@ -1,4 +1,5 @@
 #include "ov054/code_0216f6e8_ov054.h"
+#include "main/code_0200bed4.h"
 
 extern "C" Unk0200bed4A data_ov054_0216f6ec[4];
 extern "C" Unk0200bed4A *data_ov054_0216f6e8 = data_ov054_0216f6ec;

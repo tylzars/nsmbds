@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov025/unk_types.h"
+#include "main/code_02018fb8.h"
+#include "ov000/code_020986e0.h"
 
 class UnkStruct_02140d3c;
 

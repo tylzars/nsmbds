@@ -1,11 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200a234.h"
-#include "main/code_0200aed8.h"
 #include "main/code_0201cd7c.h"
-#include "autoload_2/code_02045760.h"
-#include "autoload_2/code_02043380.h"
 
 struct Unk0201c1e4A {
     /* 00 */ s32 mUnk_00;

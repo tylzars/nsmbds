@@ -1,19 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "ov013/unk_types.h"
 #include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
-#include "main/code_02021108.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a0500.h"
-#include "code_01ffbcac.h"
-#include "code_01ffbc3c.h"
-#include "code_01ffb720.h"
-#include "autoload_2/code_02043380.h"
-#include "code_0204430c.h"
-#include "code_02059220.h"
+#include "main/code_0200a234.h"
+#include "ov000/code_020a6c28.h"
 
 struct Unk02021bf0;
 class UnkStruct_020a4820;

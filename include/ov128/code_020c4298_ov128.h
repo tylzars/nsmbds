@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
-#include "ov128/code_020c22e4_ov128.h"
-#include "main/code_02006b64.h"
 
 void DrawRibbons(void);
 void AdvanceRibbons(void);

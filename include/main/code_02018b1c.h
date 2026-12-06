@@ -1,14 +1,12 @@
 #pragma once
 
-#include "code_02057ec0.h"
-#include "code_0205a340.h"
 #include "types.h"
 #include "main/code_02018fb8.h"
-#include "code_02044cc8.h"
-#include "code_0204baf0.h"
-#include "code_02057ba8.h"
 #include "code_0205a70c.h"
-#include "main/code_02008a6c.h"
+#include "main/code_0201fe74.h"
+
+struct NNSG3dResFileHeader;
+
 struct Unk0205a70c;
 
 struct TexParams;

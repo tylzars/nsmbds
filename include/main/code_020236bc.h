@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02006b64.h"
-#include "code_0206054c.h"
-#include "code_02062f5c.h"
-#include "code_02059220.h"
+#include "code_0205803c.h"
 struct MtxFx44;
 
 extern MtxFx43 data_0208022c;

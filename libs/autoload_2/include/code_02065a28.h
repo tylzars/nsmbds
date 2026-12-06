@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02064dd8.h"
+
+typedef struct OSMutex OSMutex;
+typedef struct OSThread OSThread;
 
 #ifdef __cplusplus
 extern "C" {

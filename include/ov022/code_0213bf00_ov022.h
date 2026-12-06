@@ -2,10 +2,6 @@
 
 #include "types.h"
 #include "ov022/unk_types.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020a0500.h"
-#include "ov000/code_020bbbdc.h"
-#include "main/code_02009560.h"
 
 extern const u16 data_ov022_0213c4c0[4];
 extern const s32 data_ov022_0213c4c8[4];

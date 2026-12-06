@@ -1,20 +1,21 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/unk_types.h"
-#include "ov008/code_020cc2e0_ov008.h"
-#include "main/code_02013c00.h"
-#include "main/code_0201f2e0.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02021108.h"
 #include "main/code_02022a50.h"
-#include "main/code_0202509c.h"
-#include "main/code_02023f80.h"
-#include "main/code_020132a0.h"
-#include "main/code_02005230.h"
 #include "main/code_02003bf8.h"
-#include "main/code_0200aed8.h"
-#include "code_0204de10.h"
+#include "main/code_020018ec.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+
+class Unk02015258;
+struct Unk020ee3b4;
+struct Unk020ee3fc;
+struct Unk020ee404;
+struct Unk020ee408;
+struct Unk020ee424;
+struct Unk020ee424A;
+class UnkStruct_020141b8;
+class UnkStruct_020e59dc;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 

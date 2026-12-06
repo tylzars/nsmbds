@@ -2,6 +2,16 @@
 #include "main/code_020018ec.h"
 #include "code_02065c28.h"
 #include "main/code_02016e98.h"
+#include "main/code_02005230.h"
+#include "main/code_0200f3d8.h"
+#include "main/code_02010c18.h"
+#include "code_02066804.h"
+#include "code_0204430c.h"
+#include "code_02044cc8.h"
+#include "code_020472a8.h"
+#include "code_0204baf0.h"
+#include "code_02066e98.h"
+#include "code_01ffa9a0.h"
 
 extern "C" char data_0203abb8[28] = "/ipl/d_2d_new_mario_ncl.bin";
 extern "C" char data_0203abd4[28] = "/ipl/d_2d_new_mario_ncg.bin";

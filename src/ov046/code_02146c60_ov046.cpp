@@ -15,6 +15,10 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
+#include "main/code_020204d0.h"
+#include "ov046/unk_types.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

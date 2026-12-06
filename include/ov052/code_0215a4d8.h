@@ -1,13 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov052/unk_types.h"
-#include "ov052/code_02158fe8.h"
-#include "main/code_02013c00.h"
-#include "main/code_0200da60.h"
-#include "main/code_0201fb30.h"
-#include "ov000/code_020b5e8c.h"
-#include "ov000/code_020b063c.h"
-#include "code_02066e98.h"
+
+class UnkStruct_0201325c;
 
 UnkStruct_0201325c *func_ov052_0215aebc(void);

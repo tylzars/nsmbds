@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_0200ce10.h"
+#include "main/code_0200a234.h"
 
 class UnkStruct_02177be4;
 

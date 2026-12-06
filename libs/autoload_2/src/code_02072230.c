@@ -2,6 +2,7 @@
 #include "code_02072fc4.h"
 #include "code_02066e98.h"
 #include "code_02072fc4.h"
+#include "code_02072498.h"
 
 extern void AdvanceRequestId(void);
 extern u32 GetRequestId(void);

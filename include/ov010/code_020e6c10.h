@@ -1,6 +1,7 @@
 #pragma once
 
-#include "ov010/code_020e6320.h"
+#include "ov010/unk_types.h"
+#include "types.h"
 
 void func_ov010_020e7ac4(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other);
 

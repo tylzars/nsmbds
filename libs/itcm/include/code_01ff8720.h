@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "code_02057b94.h"
-#include "code_0205803c.h"
+
+typedef struct MtxFx44 MtxFx44;
 
 #ifdef __cplusplus
 extern "C" {

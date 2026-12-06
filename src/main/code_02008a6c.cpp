@@ -2,6 +2,18 @@
 #include "main/code_02007f70.h"
 #include "autoload_3/data_02085cfc.h"
 #include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "code_0206a300.h"
+#include "code_0206a778.h"
+#include "code_020674bc.h"
+#include "code_0206f53c.h"
+#include "code_02044cc8.h"
+#include "code_02046644.h"
+#include "code_02066e98.h"
+#include "code_02069af8.h"
+#include "code_0206a230.h"
+#include "code_0206a7a8.h"
+#include "code_0207d1b8.h"
 
 s8 data_0203a2cc = -1;
 char data_0203a384[] = "m20";

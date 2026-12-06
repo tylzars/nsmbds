@@ -2,6 +2,7 @@
 #include "ov127/code_020a6bd0_ov127.h"
 #include "main/code_02009560.h"
 #include "main/code_0201fb30.h"
+#include "ov127/unk_types.h"
 
 u8 gMicLevel;
 MicState *gAnalysisMicState;

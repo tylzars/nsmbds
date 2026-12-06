@@ -1,4 +1,5 @@
 #include "code_01ffb79c.h"
+#include "code_0205339c.h"
 
 void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ) {
     dst->mRows[0].x = MUL_FIXED12_NO_ROUND(scaleX, src->mRows[0].x);

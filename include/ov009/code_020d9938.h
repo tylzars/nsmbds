@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "ov009/unk_types.h"
-#include "ov009/code_020cc2e0_ov009.h"
 
 extern Unk020dbbb0Fn data_ov009_020da72c;
 extern Unk020dbbb0Fn data_ov009_020da724;

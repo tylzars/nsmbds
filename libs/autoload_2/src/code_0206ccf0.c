@@ -10,6 +10,7 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_020961d0.h"
+#include "code_0206d1cc.h"
 
 extern void OS_SpinWait(u32 a);
 extern s32 CTRDG_IsExisting(void);

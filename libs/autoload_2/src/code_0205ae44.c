@@ -1,5 +1,8 @@
 #include "code_0205ae44.h"
 #include "code_020671ac.h"
+#include "code_02055adc.h"
+#include "code_0205b2e4.h"
+#include "code_01ffaa50.h"
 
 extern NNSG3dRS *data_0208feac;
 

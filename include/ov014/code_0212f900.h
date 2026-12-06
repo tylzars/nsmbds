@@ -1,17 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "ov010/code_0211ebe4.h"
-#include "ov012/code_0212f900.h"
 #include "ov000/unk_types.h"
-#include "ov000/code_020abcfc.h"
 #include "main/code_020018ec.h"
 #include "main/code_02018b1c.h"
-#include "main/code_02021d78.h"
-#include "main/code_02021108.h"
-#include "main/code_020119e8.h"
-#include "code_020625d8.h"
 #include "ov000/code_020986e0.h"
+#include "main/code_0200a234.h"
+#include "ov010/code_020cd7e0.h"
 
 class UnkStruct_021330fc;
 typedef void (UnkStruct_021330fc::*Unk021330fcFn)(s32);

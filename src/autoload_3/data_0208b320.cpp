@@ -1,4 +1,5 @@
 #include "autoload_3/data_0208b320.h"
+#include "ov010/code_02108bec.h"
 
 u8 data_0208b320;
 s32 data_0208b348;

@@ -1,16 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207ff4c.h"
-#include "main/code_02005230.h"
-#include "main/code_02007f70.h"
-#include "autoload_2/code_02045760.h"
-#include "autoload_2/code_02043380.h"
-#include "code_02044cc8.h"
 
-#include "autoload_3/data_02087650.h"
+#include "autoload_2/code_0204d23c.h"
+#include "main/code_020030d8.h"
+#include "code_01ffc9dc.h"
 
-#include "autoload_3/data_020876b0.h"
+class Unk02044cc8;
 
 struct Unk0200ace4 {
     /* 00 */ s32 mUnk_00;

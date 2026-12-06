@@ -15,6 +15,11 @@
 #include "code_02063894.h"
 #include "code_02066e98.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02008a6c.h"
+#include "ov130/unk_types.h"
+#include "registers.h"
+#include "code_02060e68.h"
 
 inline UnkStruct_02023a8c::UnkStruct_02023a8c() {
     mUnk_04 = 0;

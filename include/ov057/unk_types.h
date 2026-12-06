@@ -3,11 +3,12 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
-#include "ov010/code_020d9fe4.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020030d8.h"
-#include "ov011/code_0212b160.h"
+#include "main/code_0200a234.h"
+#include "ov000/unk_types.h"
+#include "ov010/unk_types.h"
 
 class UnkStruct_ov057_021726c0 {
 public:

@@ -4,14 +4,15 @@
 #include "main/code_020249dc.h"
 #include "main/code_0200bed4.h"
 #include "main/code_020030d8.h"
-#include "main/code_0200a234.h"
-#include "main/unk_types.h"
-#include "main/code_02018b1c.h"
 #include "code_0204430c.h"
-#include "code_0205a70c.h"
-#include "code_02057b94.h"
 #include "main/code_02023acc.h"
 #include "code_0206c648.h"
+#include "main/code_020247a8.h"
+
+struct MtxFx43;
+struct MtxFx44;
+struct NNSG3dResFileHeader;
+struct Unk021395d0;
 
 class UnkStruct_02099be0;
 class TouchButton;

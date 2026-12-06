@@ -2,13 +2,10 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
-#include "main/code_02023acc.h"
-#include "main/code_02025f50.h"
-#include "main/code_02005230.h"
-#include "autoload_2/code_0204c568.h"
-#include "itcm/code_01ffd0b0.h"
-#include "main/unk_types.h"
-#include "main/code_0200a234.h"
+
+class UnkStruct_02023920;
+class UnkStruct_02023a8c;
+class UnkStruct_02024a90;
 
 struct Unk02139700;
 

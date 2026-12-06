@@ -1,12 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/code_020cd6e8.h"
-#include "ov008/code_020ced20.h"
-#include "ov008/code_020d113c.h"
-#include "ov008/code_020d2264.h"
-#include "main/code_0201e64c.h"
-#include "main/code_02003bf8.h"
+
+class UnkStruct_020d2264;
 
 extern UnkStruct_020d2264 *data_ov008_020ee3c0;
 extern void *data_ov008_020e6d70[];

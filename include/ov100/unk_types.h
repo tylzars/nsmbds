@@ -3,12 +3,10 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_020018ec.h"
-#include "main/code_020030d8.h"
-#include "main/code_0201a834.h"
-#include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
 #include "ov010/code_020f51f0.h"
+#include "main/code_0200a234.h"
 
 struct Unk02188e4cB {
     /* 00 */ s32 mUnk_00;

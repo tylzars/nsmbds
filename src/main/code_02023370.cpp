@@ -17,6 +17,20 @@
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
 #include "overlay_ids.h"
+#include "itcm/code_01ffd0b0.h"
+#include "main/code_020046d8.h"
+#include "main/code_02005230.h"
+#include "main/code_02007f70.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02009560.h"
+#include "main/code_0200da60.h"
+#include "main/code_0201f2e0.h"
+#include "code_02060e38.h"
+#include "code_02061d7c.h"
+#include "code_01ff80e0.h"
+#include "code_02063fd4.h"
+#include "code_02044cc8.h"
+#include "code_01ffa438.h"
 
 #pragma thumb on
 extern "C" u8 data_0203cfe4[8] = "Mario2d";

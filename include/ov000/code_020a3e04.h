@@ -1,15 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_02045760.h"
-#include "code_0204baf0.h"
-#include "code_01ffe8e0.h"
-#include "main/unk_types.h"
-#include "main/code_0202509c.h"
-#include "ov000/code_020a521c.h"
-#include "ov000/code_020a6568.h"
-#include "ov000/unk_types.h"
+
+class UnkStruct_020a4820;
 
 extern UnkStruct_020a4820 *data_ov000_020caac4;
 extern UnkStruct_020a4820 *data_ov000_020caac8;

@@ -1,8 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_020685a8.h"
-#include "code_0205e9f8.h"
+#include "code_02055adc.h"
+
+typedef struct NNSSndArc NNSSndArc;
+typedef struct SNDBankData SNDBankData;
+typedef struct SNDWaveArc SNDWaveArc;
 
 #ifdef __cplusplus
 extern "C" {

@@ -2,6 +2,7 @@
 #include "main/code_02021108.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02045760.h"
 
 Unk02105e3cFn gMultiDrifterStateAdvanceFuncs[3] = {&UnkStruct_02105e3c::AdvanceToRandomState,
                                                    &UnkStruct_02105e3c::AdvanceFastSteps,

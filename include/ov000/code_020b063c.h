@@ -1,16 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_0204baf0.h"
-#include "autoload_2/code_0204c568.h"
-#include "autoload_2/code_0204d23c.h"
-#include "main/code_020018ec.h"
-#include "main/code_0200a234.h"
-#include "main/code_02013c00.h"
-#include "ov000/code_020b16a0.h"
-#include "ov000/code_020c356c.h"
-#include "ov000/unk_types.h"
-#include "main/code_020119e8.h"
 
 struct Unk020b063cB {
     /* 00 */ s32 mUnk_00;
@@ -65,5 +55,3 @@ extern s32 data_02085a7c;
 extern s32 data_02085a84;
 extern u16 data_ov000_020c7d7c[];
 extern u16 data_ov000_020c7e14[];
-
-#include "ov000/code_020b2408.h"

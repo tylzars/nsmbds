@@ -4,12 +4,12 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 #include "ov010/unk_types.h"
-#include "ov054/unk_types.h"
-#include "ov010/code_020cc2e0_ov010.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_02018b1c.h"
-#include "main/code_02018fb8.h"
+#include "main/code_020030d8.h"
+#include "main/code_0201a834.h"
+#include "code_0204baf0.h"
 
 typedef struct Unk02184c00 {
     /* 00 */ s16 mUnk_00[4];

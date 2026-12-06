@@ -1,5 +1,6 @@
 #include "code_0205582c.h"
 #include "autoload_3/data_0208fe88.h"
+#include "code_01ffc9dc.h"
 
 u16 RectTableGetCount(Unk02055a0c *a) {
     return a->mUnk_06;

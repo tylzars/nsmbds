@@ -3,6 +3,21 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/code_020af0cc.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov010/code_020e6320.h"
+#include "ov010/code_020f3860.h"
+#include "ov010/code_020f5134.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02055adc.h"
+#include "code_0205a340.h"
+#include "code_02062a8c.h"
+#include "code_01ff9010.h"
+#include "code_01ffc968.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

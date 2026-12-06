@@ -18,6 +18,12 @@
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02006b64.h"
+#include "main/code_020204d0.h"
+#include "main/code_02022a50.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 const Unk02151a7c data_ov042_02151a7c = {{-0x6000, 0x6000}};
 const Unk02151a74 data_ov042_02151a74 = {{-0x6000, 0x6000}};

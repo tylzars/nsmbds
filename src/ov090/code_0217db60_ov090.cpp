@@ -24,6 +24,8 @@
 #include "code_02066e98.h"
 #include "main/code_02021108.h"
 #include "main/code_02025a44.h"
+#include "ov054/unk_types.h"
+#include "ov090/unk_types.h"
 
 const u32 data_ov090_02184bb4[] = {0x538, 0x539, 0x534};
 

@@ -1,24 +1,14 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/code_02099c38_ov127.h"
 #include "ov127/code_0209fd20_ov127.h"
-#include "ov129/unk_types.h"
-#include "ov129/code_020b8920_ov129.h"
 #include "main/code_0200a234.h"
-#include "main/code_0202509c.h"
 #include "main/code_020a0edc.h"
-#include "main/code_02018b1c.h"
-#include "main/code_02021108.h"
-#include "main/code_02013c00.h"
-#include "code_01ffc968.h"
-#include "autoload_2/code_02043380.h"
-#include "code_02059220.h"
-#include "code_0204430c.h"
-#include "autoload_2/code_02045760.h"
-#include "code_02044cc8.h"
-#include "code_0205a70c.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "main/code_020030d8.h"
+
+struct Unk0204430c;
+struct Unk0205a70c;
 
 class MultiCharacter;
 typedef void (MultiCharacter::*Unk020bf710Fn)();

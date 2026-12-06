@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02010094.h"
 
 void func_02001000(void);
 u8 *func_0200102c(u32 a);

@@ -2,6 +2,10 @@
 #include "ov128/code_020be344_ov128.h"
 #include "ov128/unk_types.h"
 #include "autoload_3/data_0208b4c4.h"
+#include "autoload_2/code_02045760.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "ov128/code_020ba9ac_ov128.h"
 
 s16 gStatus;
 s32 gSlotCountLimit = 5;

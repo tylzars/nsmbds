@@ -3,7 +3,8 @@
 #include "types.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
-#include "ov129/code_020f08d4_ov129.h"
+
+class UnkStruct_020f0ae8;
 
 extern const s32 gValuePopupGlyphBases[];
 extern const s32 gMultiRunnerStartX[];

@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "code_0205d4b0.h"
-#include "code_02055adc.h"
 
 extern u32 sCaptureLock;
 extern u32 sAlarmLock;

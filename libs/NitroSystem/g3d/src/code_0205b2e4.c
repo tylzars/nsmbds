@@ -1,4 +1,6 @@
 #include "code_0205b2e4.h"
+#include "code_02055adc.h"
+#include "code_02057b94.h"
 
 extern NNSG3dRS *data_0208feac;
 

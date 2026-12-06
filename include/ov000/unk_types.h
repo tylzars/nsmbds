@@ -3,15 +3,15 @@
 #include "code_0204baf0.h"
 
 #include "types.h"
-#include "ov000/code_020a6c28.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "code_01ffc378.h"
 #include "code_01ffbbe0.h"
-#include "autoload_2/code_02043380.h"
-#include "main/code_02010c18.h"
-#include "autoload_2/code_0204c568.h"
-#include "main/code_0202509c.h"
+#include "main/code_020030d8.h"
+#include "code_0205803c.h"
+#include "code_0205339c.h"
+
+class UnkStruct_02010dc4;
 
 extern u16 data_ov000_020c7eac[];
 

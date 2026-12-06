@@ -1,6 +1,8 @@
 #include "main/code_02021108.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_020887e0.h"
+#include "main/code_02010094.h"
+#include "code_0204430c.h"
 
 s32 func_020217a0(Unk020217a0 *a, u32 b, u32 c) {
     for (;;) {

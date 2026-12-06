@@ -1,12 +1,7 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020fec28.h"
-#include "ov000/code_020a6c28.h"
-#include "ov000/code_020a6d3c.h"
-#include "ov011/code_0212b160.h"
-#include "ov011/code_0212c6b0.h"
 #include "main/code_02013c00.h"
+#include "types.h"
 
 extern Unk02020608Fn1 data_ov010_02127cd8;
 extern Unk02020608Fn1 data_ov010_02128178;

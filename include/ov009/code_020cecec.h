@@ -1,14 +1,6 @@
 #pragma once
 
-#include "ov009/data_ov009.h"
 #include "types.h"
-#include "registers.h"
-#include "ov009/code_020cd84c.h"
-#include "ov000/code_020c0fa0.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02012638.h"
-#include "main/code_02021108.h"
-#include "code_0205582c.h"
 
 extern s32 data_ov009_020da9fc[];
 extern void *data_ov009_020daa08[];

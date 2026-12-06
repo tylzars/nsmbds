@@ -1,6 +1,8 @@
 #include "main/code_02024f1c.h"
 #include "ov130/unk_types.h"
 #include "main/code_0202509c.h"
+#include "main/code_02018220.h"
+#include "main/code_02023f04.h"
 
 u16 data_0203d318 = 0x181;
 u16 data_0203d31c = 0x181;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020643d4.h"
+typedef struct dst_string dst_string;
 
 #ifdef __cplusplus
 extern "C" {

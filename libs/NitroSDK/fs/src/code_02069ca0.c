@@ -4,6 +4,8 @@
 #include "code_02064dd8.h"
 #include "code_01ff8548.h"
 #include "code_01ffa438.h"
+#include "code_02068dcc.h"
+#include "code_02060510.h"
 
 void FSi_ReleaseCommand(FSFile *file, s32 result);
 s32 FSi_TranslateCommand(FSFile *file, u32 command);

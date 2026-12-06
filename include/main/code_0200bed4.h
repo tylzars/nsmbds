@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ffaa50.h"
-#include "code_01ffc968.h"
 
 struct Unk0200bed4A {
     void DrawOnLowerWithMatrix(s32 b, s32 c, void *d);

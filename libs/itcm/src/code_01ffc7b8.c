@@ -1,4 +1,5 @@
 #include "code_01ffc7b8.h"
+#include "registers.h"
 
 void FX_SqrtAsync(s32 a) {
     if (a > 0) {

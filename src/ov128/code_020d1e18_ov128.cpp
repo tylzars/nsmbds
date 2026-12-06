@@ -5,6 +5,15 @@
 #include "ov128/code_020d330c_ov128.h"
 #include "ov128/code_020d3a94_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02007f70.h"
+#include "main/code_0200da60.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "ov128/code_020b9e2c_ov128.h"
+#include "registers.h"
+#include "code_02063894.h"
+#include "code_02067258.h"
+#include "code_01ffc968.h"
 
 const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 0x3, 0x3};
 const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5, 0xf, 0xf};

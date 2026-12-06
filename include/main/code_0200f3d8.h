@@ -2,12 +2,8 @@
 
 #include "types.h"
 #include "main/code_0200e73c.h"
-#include "code_02066804.h"
-#include "code_0206f53c.h"
-#include "code_02046080.h"
-#include "code_02065a28.h"
 #include "code_02046644.h"
-#include "code_02066e98.h"
+#include "code_02064dd8.h"
 struct OSMutex;
 struct Unk0208ba40;
 

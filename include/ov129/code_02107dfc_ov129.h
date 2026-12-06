@@ -2,12 +2,8 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_0210378c_ov129.h"
 #include "ov129/code_020bba38_ov129.h"
-#include "ov129/code_020b8920_ov129.h"
-#include "ov129/code_02100d04_ov129.h"
-#include "main/code_0200da60.h"
-#include "autoload_2/code_02043380.h"
+#include "main/code_020030d8.h"
 
 class UnkStruct_0210921c : public UnkStruct_02119958 {
 public:

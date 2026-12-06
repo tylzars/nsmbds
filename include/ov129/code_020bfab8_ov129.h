@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov129/unk_types.h"
-#include "main/code_0200e73c.h"
-#include "main/code_0200f3d8.h"
-#include "main/code_0202509c.h"
+#include "main/code_020030d8.h"
 
 struct Unk020bfab8A {
     /* 00 */ s32 mPosX;

@@ -1,4 +1,7 @@
 #include "autoload_2/code_02045760.h"
+#include "main/code_02019c88.h"
+#include "registers.h"
+#include "code_01ffc968.h"
 
 extern const s16 data_02080304[];
 

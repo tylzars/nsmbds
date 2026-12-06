@@ -1,14 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov128/unk_types.h"
-#include "ov128/code_020e4e88_ov128.h"
-#include "main/code_02021108.h"
-#include "main/code_02023f04.h"
-#include "main/code_02023f80.h"
-#include "main/code_0202509c.h"
-#include "main/code_02010094.h"
-#include "autoload_2/code_02043fe0.h"
+
+struct Unk0200bed4A;
+class UnkStruct_020e6094;
 
 typedef void (UnkStruct_020e6094::*Unk020e6094FnA)(s32);
 typedef void (UnkStruct_020e6094::*Unk020e6094FnB)();

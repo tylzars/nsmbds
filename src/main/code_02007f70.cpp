@@ -9,6 +9,18 @@
 #include "main/code_02006b64.h"
 #include "main/code_0200da60.h"
 #include "main/code_020132a0.h"
+#include "main/code_020076ac.h"
+#include "code_0206a300.h"
+#include "code_0206ab48.h"
+#include "code_0206b1a8.h"
+#include "code_02061d7c.h"
+#include "code_01ff80e0.h"
+#include "code_0204430c.h"
+#include "code_02060e68.h"
+#include "code_02066e98.h"
+#include "code_02067258.h"
+#include "code_0206a2f0.h"
+#include "code_0206af5c.h"
 
 char data_0203a280[] = "dFS_OpenFile";
 char data_0203a290[] = "dFS_ReadFile";

@@ -1,4 +1,5 @@
 #include "code_0206ab48.h"
+#include "code_0206b1a8.h"
 
 void FS_EndOverlay(FSOverlayInfo *info);
 void FS_StartOverlay(FSOverlayInfo *info);

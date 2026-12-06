@@ -1,4 +1,5 @@
 #include "code_01ffc918.h"
+#include "registers.h"
 
 s32 FX_GetSqrtResult(void);
 

@@ -1,5 +1,7 @@
 #include "code_02062ac8.h"
 #include "code_01ffc9dc.h"
+#include "registers.h"
+#include "code_0205803c.h"
 
 s64 FX_GetDivResultFx64c(void);
 void FX_InvAsync(s32 denom);

@@ -1,11 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
-#include "ov129/unk_types.h"
-#include "ov129/code_020b8920_ov129.h"
-#include "ov129/code_020d8980_ov129.h"
-#include "ov129/code_020d9e04_ov129.h"
+
+struct Unk0211554c;
+class UnkStruct_020d917c;
 
 extern const Unk0211554c gOtherStartPosYByPlayerCount;
 extern const Unk0211554c gOtherSpacingYByPlayerCount;

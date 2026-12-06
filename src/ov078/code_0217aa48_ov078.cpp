@@ -10,6 +10,7 @@
 #include "main/code_0200da60.h"
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02010094.h"
+#include "main/code_0201e64c.h"
 
 s32 UnkStruct_0217b4d4::func_v6() {
     AdvanceCurrentFuncOrDefault();

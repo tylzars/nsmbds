@@ -1,4 +1,5 @@
 #include "ov010/code_020eab14.h"
+#include "ov010/unk_types.h"
 
 void TileFollower::AdvanceShallowLowerBottom() {
     s32 b;

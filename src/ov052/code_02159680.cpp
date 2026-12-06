@@ -3,6 +3,16 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_02025a44.h"
+#include "main/code_0200ce10.h"
+#include "main/code_0200da60.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov000/code_020adc74.h"
+#include "ov000/code_020bd6b4.h"
+#include "ov052/code_021535a0.h"
+#include "ov052/code_0215c0b8.h"
+#include "ov052/unk_types.h"
+#include "code_02066e98.h"
 
 extern Unk02159fd4FnB data_ov052_0215c63c;
 extern Unk02159fd4Fn data_ov052_0215c644;

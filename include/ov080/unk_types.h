@@ -5,7 +5,10 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 #include "main/code_020030d8.h"
-#include "main/code_02018fb8.h"
+#include "autoload_2/code_0204d23c.h"
+#include "main/code_0200a234.h"
+#include "ov010/code_020cc2e0_ov010.h"
+#include "code_02057b94.h"
 
 class UnkStruct_ov080_021799c0;
 class UnkStruct_0217b918;

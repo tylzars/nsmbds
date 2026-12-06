@@ -5,6 +5,13 @@
 #include "ov129/code_020b9e04_ov129.h"
 #include "ov129/unk_types.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02008a6c.h"
+#include "main/code_02023f80.h"
+#include "main/unk_types.h"
+#include "registers.h"
+#include "code_02060d30.h"
+#include "code_02063894.h"
+#include "code_02060f04.h"
 
 s32 gFirstKindX = 0x80;
 s32 gFirstKindY = 0x60;

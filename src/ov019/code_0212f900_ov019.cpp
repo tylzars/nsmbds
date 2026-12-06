@@ -15,6 +15,22 @@
 #include "ov000/code_020ac7bc.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_0200da60.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020bd6b4.h"
+#include "ov010/code_0210407c.h"
+#include "ov010/code_0211ebe4.h"
+#include "ov019/unk_types.h"
+#include "ov042/code_02148c00.h"
+#include "ov042/code_0214b39c.h"
+#include "registers.h"
+#include "code_01ffb79c.h"
+#include "code_01ffbcac.h"
+#include "code_020625d8.h"
+#include "code_02044cc8.h"
 
 const Vec3 data_ov019_02137144 = {0, 0, -0x3000};
 const s32 data_ov019_0213709c[3] = {0x28, 0x22, 0x1f};

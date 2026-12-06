@@ -4,6 +4,12 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "ov054/code_02158e8c_ov054.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020b2408.h"
+#include "ov010/code_020ced44.h"
+#include "ov054/code_02157a40_ov054.h"
 
 extern "C" const u32 data_ov054_0216c10c[2] = {0x8000, 0x10000};
 

@@ -1,14 +1,10 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020f8464.h"
-#include "ov000/code_020ac7bc.h"
-#include "ov000/code_020b2408.h"
-#include "ov000/code_020986e0.h"
-#include "ov000/code_020af0cc.h"
-#include "main/code_0201e64c.h"
-#include "main/code_02005eb0.h"
-#include "autoload_2/code_02043380.h"
+#include "main/unk_types.h"
+#include "types.h"
+
+class UnkStruct_02039208;
+class UnkStruct_020986e0;
 
 struct Path {
     s32 GetNearestPointIndex(UnkStruct_02039208 *b);

@@ -1,6 +1,8 @@
 #include "code_02065d40.h"
 #include "code_02065e18.h"
 #include "code_0206e074.h"
+#include "code_0206605c.h"
+#include "code_02064dd8.h"
 
 extern void OS_InitArena(void);
 extern void PXI_Init(void);

@@ -1,15 +1,13 @@
 #pragma once
 
-#include "ov010/unk_types.h"
-#include "ov010/code_020d0288.h"
-#include "ov010/code_020d68cc.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020986e0.h"
-#include "main/unk_types.h"
-#include "main/code_02009560.h"
-#include "main/code_02018fb8.h"
-#include "main/code_0200ce10.h"
-#include "code_0205a340.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+#include "types.h"
+
+class CrossWatcher;
+class ScrollingQuadGrid;
 
 class UnkStruct_ov010_02125228;
 typedef BOOL (UnkStruct_ov010_02125228::*Unk02125228Fn)();

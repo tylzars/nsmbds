@@ -1,18 +1,10 @@
 #pragma once
 
-#include "code_02066804.h"
-#include "main/code_0200bed4.h"
-#include "main/code_0200e73c.h"
-#include "main/code_0200f3d8.h"
 #include "types.h"
-#include "code_0204baf0.h"
-#include "code_0204430c.h"
-#include "code_020472a8.h"
-#include "code_02046644.h"
-#include "code_02066e98.h"
-#include "code_02046080.h"
-#include "code_01ffa9a0.h"
-#include "main/code_02010c18.h"
+
+struct Unk0200bed4A;
+class Unk02044cc8;
+struct Unk02088850;
 
 struct Unk020106d4 {
     /* 00 */ u64 mUnk_00;

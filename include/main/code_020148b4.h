@@ -2,9 +2,6 @@
 
 #include "main/code_02016268.h"
 #include "types.h"
-#include "code_02066e98.h"
-#include "code_02056c7c.h"
-#include "code_02065cb0.h"
 struct Unk02057268;
 
 struct Unk020148b4C {

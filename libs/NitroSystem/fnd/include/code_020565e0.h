@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02055e74.h"
+
+typedef struct NNSiFndExpHeapMBlockHead NNSiFndExpHeapMBlockHead;
+typedef struct NNSiFndExpMBlockList NNSiFndExpMBlockList;
 
 #ifdef __cplusplus
 extern "C" {

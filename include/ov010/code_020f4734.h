@@ -1,6 +1,8 @@
 #pragma once
 
-#include "ov010/code_020f3860.h"
+#include "types.h"
+
+class UnkStruct_021270c8;
 
 struct Unk020f4734A {
     u32 mUnk_00 : 8;

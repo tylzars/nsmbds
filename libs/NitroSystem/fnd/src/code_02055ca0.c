@@ -1,4 +1,5 @@
 #include "code_02055ca0.h"
+#include "code_02055adc.h"
 
 // Empties list and sets the offset of the links in its elements.
 void NNS_FndInitList(NNSFndList *list, u16 offset) {

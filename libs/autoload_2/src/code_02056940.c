@@ -6,6 +6,7 @@
 #include "code_02066e98.h"
 #include "code_02069af8.h"
 #include "code_0207d1b8.h"
+#include "code_02056714.h"
 
 extern void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 extern void FS_ReleaseArchiveName(FSArchive *archive);

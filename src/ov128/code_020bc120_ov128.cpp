@@ -1,6 +1,14 @@
 #include "ov128/code_020bce54_ov128.h"
 #include "main/code_02025f50.h"
 #include "ov128/code_020bb930_ov128.h"
+#include "autoload_2/code_02045760.h"
+#include "main/unk_types.h"
+#include "ov127/code_020986e0_ov127.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "ov128/code_020ba9ac_ov128.h"
+#include "ov128/unk_types.h"
+#include "ov130/unk_types.h"
 
 s32 gOverridableKindY = 96;
 s32 data_ov128_020fe3bc = 128;

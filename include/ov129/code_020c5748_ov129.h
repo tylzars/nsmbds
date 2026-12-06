@@ -2,21 +2,11 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020c3ab0_ov129.h"
 #include "ov129/code_020bcfc4_ov129.h"
 #include "main/code_020030d8.h"
-#include "main/code_0202509c.h"
-#include "main/code_0200da60.h"
-#include "main/code_02022a50.h"
-#include "main/code_02007f70.h"
-#include "main/code_0201b518.h"
-#include "main/code_0200e73c.h"
-#include "main/code_02021108.h"
-#include "code_01ff9010.h"
-#include "code_02044cc8.h"
-#include "code_02063b4c.h"
-#include "autoload_2/code_02045760.h"
-#include "code_02066e64.h"
+
+struct Unk02044280;
+class UnkStruct_020c3ab0;
 
 extern u16 data_ov129_021189fc[512];
 extern u16 data_ov129_021189dc[16];

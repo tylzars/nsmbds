@@ -2,6 +2,10 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_02045760.h"
+#include "code_02061d7c.h"
+#include "code_02066e64.h"
+#include "code_01ffc968.h"
 
 const u16 gMultiTileEntries[33][4] = {
     0xf200, 0xf200, 0xf200, 0xf200, 0xf3c0, 0xf3c1, 0xf3e0, 0xf3e1, 0xf3c3, 0xf3c4, 0xf3e3, 0xf3e4, 0xf363, 0xf364,

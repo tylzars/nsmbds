@@ -1,6 +1,14 @@
 #pragma once
 
 #include "ov010/code_020f671c.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+#include "ov000/code_020986e0.h"
+#include "ov000/code_020abcfc.h"
+#include "ov010/code_020f3860.h"
+#include "types.h"
+
+struct TexParams;
 
 struct Unk020f7b4cA {
     /* 00 */ u16 mUnk_00;

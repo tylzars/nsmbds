@@ -4,6 +4,14 @@
 #include "autoload_3/data_02087630.h"
 #include "main/code_02016e98.h"
 #include "ov054/code_0216f614_ov054.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02003bf8.h"
+#include "main/code_02007f70.h"
+#include "main/code_02009560.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020119e8.h"
+#include "main/code_02012638.h"
+#include "ov004/unk_types.h"
 
 void (UnkStruct_020ccaf4::*data_ov004_020ccdc0[3])() = {&UnkStruct_020ccaf4::func_ov004_020cc6a8,
                                                         &UnkStruct_020ccaf4::func_ov004_020cc5e8,

@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206d1cc.h"
-#include "code_02060510.h"
+
+typedef struct PMSleepCallbackInfo PMSleepCallbackInfo;
+typedef struct Unk0206d1cc Unk0206d1cc;
 
 extern Unk0206d1cc PMi_Work;
 extern PMSleepCallbackInfo *PMi_PostSleepCallbackList;

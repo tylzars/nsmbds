@@ -2,6 +2,14 @@
 #include "ov057/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085b10.h"
+#include "main/code_02005230.h"
+#include "main/code_02009560.h"
+#include "ov010/code_020d9fe4.h"
+#include "ov011/code_0212b160.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02044cc8.h"
+#include "code_01ff9010.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

@@ -1,10 +1,9 @@
 #pragma once
 
-#include "registers.h"
 #include "types.h"
-#include "code_0205339c.h"
-#include "code_02055e74.h"
-#include "code_02044cc8.h"
+
+struct MtxFx43;
+class Unk02044cc8;
 
 #ifdef __cplusplus
 extern "C" {

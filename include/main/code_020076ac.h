@@ -1,12 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ffa438.h"
-#include "code_01ff80e0.h"
-#include "code_01ffbcac.h"
 #include "main/code_02018fb8.h"
-#include "code_02060e68.h"
-#include "code_01ffc968.h"
 
 extern u8 data_027e0000[];
 extern u32 data_02039f80[192];

@@ -4,6 +4,14 @@
 #include "ov042/code_02149f0c.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_02045760.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov042/code_02148544.h"
+#include "code_02044cc8.h"
 
 Unk0214929cFn data_ov042_02152828 = &UnkStruct_0214929c::func_ov042_02149af0;
 

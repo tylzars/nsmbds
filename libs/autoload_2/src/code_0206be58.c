@@ -5,6 +5,9 @@
 
 #include "autoload_3/data_02096170.h"
 #include "autoload_3/data_02096174.h"
+#include "registers.h"
+#include "code_0206c0c4.h"
+#include "code_0206b7b8.h"
 
 void TP_SetCalibrateParam(TPCalibrateParam *param) {
     OSIntrMode b;

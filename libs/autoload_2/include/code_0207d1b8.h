@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207d184.h"
+
+typedef struct FILE FILE;
 
 #ifdef __cplusplus
 extern "C" {

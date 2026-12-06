@@ -5,6 +5,7 @@
 #include "ov001/unk_types.h"
 #include "main/code_0200da60.h"
 #include "main/code_020046d8.h"
+#include "code_02060d78.h"
 
 s32 UnkStruct_020ceb64::func_v6() {
     if (data_ov001_020cebc4 == 0) {

@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206dfdc.h"
+
+typedef struct CARDiCommon CARDiCommon;
 
 #ifdef __cplusplus
 extern "C" {

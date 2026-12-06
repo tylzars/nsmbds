@@ -5,6 +5,20 @@
 #include "ov128/unk_types.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/code_02005eb0.h"
+#include "main/code_02007f70.h"
+#include "main/code_02023f04.h"
+#include "main/code_02025f18.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov127/code_0209c96c_ov127.h"
+#include "ov128/code_020b8920_ov128.h"
+#include "ov128/code_020b9e2c_ov128.h"
+#include "ov128/code_020ba9ac_ov128.h"
+#include "registers.h"
+#include "code_02061d7c.h"
+#include "code_02063894.h"
+#include "code_02066e64.h"
+#include "code_02067258.h"
 
 extern Unk020ce2dcFn data_ov128_020ff018;
 extern Unk020ce2dcFn data_ov128_020ff020;

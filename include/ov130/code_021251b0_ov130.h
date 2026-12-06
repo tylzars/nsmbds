@@ -1,10 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov130/unk_types.h"
-#include "main/code_02005230.h"
-#include "main/code_0202509c.h"
-#include "main/code_0200bed4.h"
+#include "main/code_020247a8.h"
+
+struct NNSG3dResFileHeader;
+struct NNSG3dResMdl;
+struct NNSG3dResTex;
 
 extern u8 data_02039210[];
 

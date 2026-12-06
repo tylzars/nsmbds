@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/unk_types.h"
 
 s32 data_ov129_021207ec[4] = {-0x5e10ff10, 0x3000, -0x5e0fbf20, -0xdfa6};
 void *data_ov129_021207fc[4] = {data_ov129_021207ec, data_ov129_0212080c, data_ov129_02120824, data_ov129_0212083c};

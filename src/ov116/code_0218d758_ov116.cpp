@@ -24,6 +24,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_0208b320.h"
+#include "code_02044cc8.h"
 s32 UnkStruct_0218f17c::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;

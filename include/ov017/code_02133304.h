@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov017/code_02133040.h"
-#include "ov017/code_02132188.h"
-#include "ov015/code_021316b4.h"
-#include "main/code_02021d78.h"
+
+class UnkStruct_0201325c;
 
 UnkStruct_0201325c *func_ov017_0213383c(void);

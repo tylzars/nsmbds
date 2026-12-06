@@ -1,5 +1,7 @@
 #include "code_020729fc.h"
 #include "code_02066e98.h"
+#include "code_02072498.h"
+#include "code_02072fc4.h"
 
 s32 WBT_CallPacketRecvHook(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     s32 n;

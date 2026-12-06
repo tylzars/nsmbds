@@ -15,6 +15,8 @@
 #include "autoload_3/data_02096900.h"
 #include "autoload_3/data_02094264.h"
 #include "code_01ff8548.h"
+#include "code_01ff8378.h"
+#include "code_0206dfdc.h"
 
 extern void func_02000b44(u32 a);
 extern void func_020045ec(void);

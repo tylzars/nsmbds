@@ -1,5 +1,6 @@
 #include "ov096/code_02185600_ov096.h"
 #include "ov096/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 
 Unk0204c9a4W data_ov096_02187ee0 = {{func_ov096_021859e0, 0xc5, 0xf3}, func_ov096_021859c8};
 

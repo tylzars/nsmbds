@@ -3,8 +3,11 @@
 #include "types.h"
 #include "ov127/unk_types.h"
 #include "ov127/code_0209ce28_ov127.h"
-#include "code_0205a70c.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "main/code_0200a234.h"
+#include "main/code_020a0edc.h"
+
+struct NNSG3dResFileHeader;
 
 class UnkStruct_0209dcac;
 typedef void (UnkStruct_0209dcac::*Unk0209dcacFn)();

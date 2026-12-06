@@ -1,6 +1,18 @@
 #include "ov008/code_020daaac.h"
 #include "ov008/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02009560.h"
+#include "main/code_0200da60.h"
+#include "main/code_020119e8.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "ov008/code_020cd6e8.h"
+#include "ov008/code_020d2264.h"
+#include "code_01ffbcac.h"
+#include "code_0205a050.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 typedef void (UnkStruct_020db204::*Unk020db204Fn)();
 

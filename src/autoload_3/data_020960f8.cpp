@@ -1,4 +1,6 @@
 #include "autoload_3/data_020960f8.h"
+#include "code_02060510.h"
+#include "code_0206a7a8.h"
 
 u32 is_init;
 u32 fsi_card_lock_id;

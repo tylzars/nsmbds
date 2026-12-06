@@ -2,17 +2,12 @@
 
 #include "types.h"
 #include "ov127/unk_types.h"
-#include "ov127/code_0209ce28_ov127.h"
-#include "main/code_0200da60.h"
-#include "main/code_020018ec.h"
-#include "main/code_02013c00.h"
-#include "code_01ffb79c.h"
-#include "code_01ffbcac.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_02045760.h"
-#include "code_02044cc8.h"
-#include "code_02059220.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "main/code_0200a234.h"
+#include "main/code_020a0edc.h"
+#include "main/unk_types.h"
+
+struct NNSG3dResFileHeader;
 
 class FallingPart {
 public:

@@ -2,14 +2,10 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
-#include "ov129/code_020bba38_ov129.h"
 #include "ov129/code_020bcfc4_ov129.h"
-#include "ov129/code_020bd4d8_ov129.h"
 #include "ov129/code_020bdbb0_ov129.h"
 #include "ov129/code_020bf864_ov129.h"
-#include "ov129/code_020c970c_ov129.h"
-#include "main/code_0200a234.h"
-#include "autoload_2/code_02043380.h"
+#include "main/code_020030d8.h"
 
 class RiseSwayMarker : public UnkStruct_020bf8a4 {
 public:

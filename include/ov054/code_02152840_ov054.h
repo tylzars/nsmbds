@@ -1,44 +1,16 @@
 #pragma once
 
-#include "autoload_2/code_0204c568.h"
 #include "types.h"
-#include "registers.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
-#include "ov000/code_020af0cc.h"
 #include "ov010/code_020cd7e0.h"
-#include "ov010/code_020e4ef8.h"
 #include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02005230.h"
-#include "main/code_02005eb0.h"
-#include "main/code_020046d8.h"
-#include "main/code_020076ac.h"
-#include "main/code_02007f70.h"
-#include "main/code_02009560.h"
-#include "main/code_020119e8.h"
-#include "main/code_02012638.h"
-#include "main/code_02013c00.h"
-#include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0200ce10.h"
-#include "main/code_0201da28.h"
-#include "main/code_0201fb30.h"
-#include "main/code_02008a6c.h"
-#include "code_01ffa9a0.h"
-#include "code_01ffef50.h"
-#include "code_02044cc8.h"
-#include "code_0204430c.h"
-#include "code_0204baf0.h"
-#include "code_02056c7c.h"
-#include "code_02060d78.h"
-#include "code_02060f04.h"
-#include "code_02061ac4.h"
-#include "code_02063894.h"
-#include "code_02066e98.h"
+
+struct Unk0204c9a4V;
+struct Unk0204c9a4W;
 
 class UnkStruct_0216ccd8 : public UnkStruct_020137b8 {
 public:

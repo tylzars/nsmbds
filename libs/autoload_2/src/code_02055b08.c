@@ -1,5 +1,6 @@
 #include "code_02055b08.h"
 #include "code_02055ca0.h"
+#include "code_02055adc.h"
 
 void NNS_FndAppendListObject(NNSFndList *list, void *object) {
     NNSFndLink *c;

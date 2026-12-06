@@ -1,9 +1,9 @@
 #pragma once
 
 #include "main/code_02016e98.h"
-#include "main/code_02003bf8.h"
 #include "types.h"
 #include "main/code_02016268.h"
+#include "main/code_020148b4.h"
 
 class UnkStruct_02018160 : public UnkStruct_02016614 {
 public:

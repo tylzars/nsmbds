@@ -1,4 +1,5 @@
 #include "code_02064ce4.h"
+#include "code_020643d4.h"
 
 // Stores c at dst_string.mCur while dst_string.mLen is nonzero, and always advances dst_string.mCur.
 void string_put_char(dst_string *str, char character) {

@@ -3,22 +3,6 @@
 #include "types.h"
 
 class UnkStruct_020b2408;
-#include "registers.h"
-#include "code_01ff8378.h"
-#include "code_01ff83fc.h"
-#include "code_01ffef50.h"
-#include "code_02060d78.h"
-#include "code_02061d7c.h"
-#include "code_02066e64.h"
-#include "main/code_02007f70.h"
-#include "main/code_02009560.h"
-#include "main/code_02010c18.h"
-#include "main/code_0201e64c.h"
-#include "main/code_0201f2e0.h"
-#include "main/unk_types.h"
-#include "ov000/unk_types.h"
-#include "ov000/code_020bbbdc.h"
-#include "ov000/code_020af0cc.h"
 
 class UnkStruct_020b2408;
 typedef void (UnkStruct_020b2408::*Unk020c356cFn)();

@@ -1,6 +1,7 @@
 #include "code_0206b410.h"
 #include "code_0206b7b8.h"
 #include "code_02066e98.h"
+#include "code_0206b208.h"
 
 extern void (*data_0208572c)(DGTHash2Context *, u8 *, int);
 

@@ -1,6 +1,7 @@
 #include "code_01ffd798.h"
 #include "registers.h"
 #include "autoload_3/data_020945d4.h"
+#include "code_01ffa438.h"
 
 void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control) {
     u32 e;

@@ -2,33 +2,16 @@
 
 #include "types.h"
 #include "ov000/code_020a6c28.h"
-#include "code_01ffef50.h"
-#include "main/code_02013c00.h"
-#include "main/code_0201da28.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0200da60.h"
-#include "code_0205339c.h"
-#include "code_0204430c.h"
 #include "ov000/unk_types.h"
-#include "main/code_020018ec.h"
 #include "main/code_020a0edc.h"
 #include "main/code_0200a234.h"
-#include "main/code_0202509c.h"
-#include "code_01ffc9dc.h"
-#include "code_02044cc8.h"
 #include "main/code_0201cd7c.h"
-#include "autoload_2/code_0204c568.h"
-#include "autoload_2/code_02045760.h"
-#include "main/code_02021d78.h"
-#include "autoload_2/code_0204d23c.h"
-#include "main/code_0201f624.h"
-#include "main/code_0201e64c.h"
-#include "main/code_020076ac.h"
-#include "code_02066e98.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02022a50.h"
-#include "code_01ffe660.h"
-#include "ov000/code_020abcfc.h"
+#include "main/code_020030d8.h"
+#include "main/code_02021108.h"
+
+struct Unk0209b040A;
+struct Unk0209b040B;
+class UnkStruct_02003090;
 
 class UnkStruct_020391e8;
 class UnkStruct_02039208;

@@ -10,6 +10,10 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02010094.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_0201e64c.h"
+#include "main/code_0201f624.h"
+#include "main/code_020204d0.h"
 
 Unk0217084cFn data_ov054_02172644 = &UnkStruct_0217084c::func_ov054_02169290;
 Unk0217084cFn data_ov054_02172634 = &UnkStruct_0217084c::func_ov054_0216914c;

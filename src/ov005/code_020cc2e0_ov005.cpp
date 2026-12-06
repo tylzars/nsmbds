@@ -5,6 +5,19 @@
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_02006b64.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_020045cc.h"
+#include "main/code_02005eb0.h"
+#include "main/code_020076ac.h"
+#include "main/code_02007f70.h"
+#include "main/code_0200aed8.h"
+#include "main/code_020119e8.h"
+#include "main/code_02015590.h"
+#include "main/code_02016e98.h"
+#include "registers.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
 
 const s32 gCheckBitValues[4] = {1, 2, 3, 4};
 const u32 gCheckMaskBits[4] = {0x100, 0x200, 0x400, 0x800};

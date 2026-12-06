@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+typedef struct MtxFx33 MtxFx33;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

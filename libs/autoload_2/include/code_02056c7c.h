@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02056c38.h"
+
+typedef struct NNSiFndArchiveHeader NNSiFndArchiveHeader;
 
 #ifdef __cplusplus
 extern "C" {

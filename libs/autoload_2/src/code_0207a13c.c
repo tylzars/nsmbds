@@ -4,6 +4,7 @@
 #include "code_02072008.h"
 #include "code_0207012c.h"
 #include "code_02066e98.h"
+#include "code_02077340.h"
 
 extern Unk02098048 *p_mbi_param;
 #include "autoload_3/data_02098080.h"

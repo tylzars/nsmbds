@@ -4,6 +4,7 @@
 #include "code_02066e98.h"
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
+#include "code_0206b1a8.h"
 
 extern s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 extern void func_020045ec(void);

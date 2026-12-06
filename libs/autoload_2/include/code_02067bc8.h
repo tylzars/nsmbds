@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02067510.h"
+
+typedef struct SNDCommand SNDCommand;
 
 #ifdef __cplusplus
 extern "C" {

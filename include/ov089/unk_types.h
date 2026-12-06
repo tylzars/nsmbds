@@ -8,6 +8,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
+#include "code_02057b94.h"
 
 struct Unk0217fd20B {
     u32 mUnk_00 : 4;

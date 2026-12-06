@@ -3,6 +3,16 @@
 #include "ov009/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_02021d78.h"
+#include "ov000/code_020b16a0.h"
+#include "ov009/code_020cc2e0_ov009.h"
+#include "ov009/code_020d48d8.h"
+#include "registers.h"
+#include "code_01ffbcac.h"
+#include "code_02061d7c.h"
+#include "code_0204430c.h"
+#include "code_01ff9010.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

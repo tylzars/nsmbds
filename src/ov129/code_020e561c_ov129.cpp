@@ -21,6 +21,11 @@
 #include "code_02044cc8.h"
 #include "code_020580c4.h"
 #include "code_0205803c.h"
+#include "main/code_02007f70.h"
+#include "ov127/code_02099c38_ov127.h"
+#include "ov129/code_020b8920_ov129.h"
+#include "ov129/code_020bd4d8_ov129.h"
+#include "code_01ffc968.h"
 
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
 Unk02118e0c data_ov129_0211a01c = {(void *) func_ov129_020e701c, 0x1680168, 1, 0xc, data_ov129_0211a00c};

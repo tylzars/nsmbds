@@ -4,6 +4,7 @@
 #include "code_01ffe8e0.h"
 #include "itcm/code_01ffef50.h"
 #include "ov000/code_020a6d3c.h"
+#include "main/code_0200aed8.h"
 
 u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
     u32 z2;

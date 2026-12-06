@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_01ffaa50.h"
-#include "code_0205b2e4.h"
+
+typedef struct NNSG3dJntAnmResult NNSG3dJntAnmResult;
+typedef struct Unk01ffad7c Unk01ffad7c;
 
 #ifdef __cplusplus
 extern "C" {

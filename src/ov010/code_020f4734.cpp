@@ -1,5 +1,8 @@
 #include "ov010/code_020f4734.h"
 #include "ov010/code_020f51f0.h"
+#include "ov010/code_020cc2e0_ov010.h"
+#include "ov010/code_020f3860.h"
+#include "code_02044cc8.h"
 
 u16 data_ov010_0212708c[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0};
 

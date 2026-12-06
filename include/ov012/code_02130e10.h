@@ -1,9 +1,8 @@
 #pragma once
 
-#include "ov000/code_020986e0.h"
 #include "types.h"
-#include "ov012/code_0212f900.h"
-#include "ov012/unk_types.h"
+
+class UnkStruct_0201325c;
 
 extern const s16 data_ov012_02131f98[2][4];
 extern s32 data_ov012_02132548;

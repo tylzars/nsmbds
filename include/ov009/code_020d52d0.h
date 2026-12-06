@@ -1,7 +1,6 @@
 #pragma once
 
-#include "autoload_2/code_0204c568.h"
-#include "ov009/code_020d48d8.h"
+#include "ov009/unk_types.h"
 
 extern Unk020d52d0Fn data_ov009_020dac18;
 extern Unk020d52d0Fn data_ov009_020dac50;

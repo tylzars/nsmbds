@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_0204baf0.h"
-#include "code_02044cc8.h"
-#include "autoload_2/unk_types.h"
-#include "code_0208b7c4.h"
+
+class Unk02044cc8;
+struct Unk0204baf0;
+struct Unk0208b7c4;
 
 extern u16 data_0208b7a8;
 extern u16 data_0208b7ac;

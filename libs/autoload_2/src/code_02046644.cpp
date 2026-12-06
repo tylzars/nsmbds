@@ -48,6 +48,11 @@
 #include "autoload_3/data_0208b920.h"
 #include "autoload_3/data_0208e7e0.h"
 #include "autoload_3/data_0208b880.h"
+#include "code_020696d0.h"
+#include "code_02070944.h"
+#include "code_020711a0.h"
+#include "code_02044cc8.h"
+#include "code_0204baf0.h"
 u8 data_020851f4 = 3;
 u16 data_02085200 = 1;
 u16 data_020851fc = 2;

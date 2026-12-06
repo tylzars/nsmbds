@@ -1,4 +1,6 @@
 #include "ov001/code_020ccb1c.h"
+#include "autoload_2/code_0204c568.h"
+#include "ov001/unk_types.h"
 
 UnkStruct_020ccf0c::UnkStruct_020ccf0c() {
     func_ov001_020cd084(0, 0);

@@ -1,4 +1,14 @@
 #include "autoload_3/data_0208b320.h"
+#include "itcm/code_01ffd0b0.h"
+#include "main/code_020076ac.h"
+#include "main/code_02009560.h"
+#include "main/code_0200ce10.h"
+#include "main/code_020119e8.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020a25ac.h"
+#include "ov010/code_020fad9c.h"
+#include "ov010/code_020fc2b4.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov010_020fc2b4_inline(void) {
     return data_02085a84 != 0;

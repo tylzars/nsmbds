@@ -7,6 +7,16 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208af3c.h"
 #include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_020204d0.h"
+#include "main/code_02021d78.h"
+#include "main/code_02022a50.h"
+#include "ov000/code_020a25ac.h"
+#include "ov000/code_020ac7bc.h"
+#include "ov010/code_0211ebe4.h"
+#include "code_020625d8.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

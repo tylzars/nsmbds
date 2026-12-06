@@ -5,6 +5,16 @@
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "ov000/code_020ac7bc.h"
+#include "main/code_02005230.h"
+#include "main/code_02006b64.h"
+#include "main/code_020132a0.h"
+#include "ov008/code_020cd6e8.h"
+#include "ov008/code_020d2264.h"
+#include "registers.h"
+#include "code_02056c7c.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
+#include "code_02061ac4.h"
 
 static inline Vec3 *func_ov008_020de424_inline(UnkStruct_02039208 *p) {
     return p;

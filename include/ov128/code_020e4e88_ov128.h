@@ -1,24 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "registers.h"
 #include "ov128/unk_types.h"
-#include "ov128/code_020db970_ov128.h"
-#include "ov128/code_020e1108_ov128.h"
-#include "ov128/code_020b8920_ov128.h"
-#include "ov128/code_020b9e2c_ov128.h"
-#include "main/code_02003bf8.h"
-#include "main/code_02007f70.h"
-#include "main/code_02021108.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0201c1e4.h"
-#include "main/code_02023f04.h"
-#include "main/code_020018ec.h"
-#include "autoload_2/code_02043fe0.h"
-#include "code_02061d7c.h"
-#include "code_02066e64.h"
-#include "code_0206320c.h"
-#include "code_02063894.h"
+
+class UnkStruct_020e6064;
 
 extern const u8 gShotGroundImages[];
 extern void *gParticleEntries[];

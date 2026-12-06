@@ -4,7 +4,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "ov010/code_020cd7e0.h"
-#include "main/code_0200bed4.h"
+#include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
 
 class UnkStruct_ov123_0218c7c0;
 typedef BOOL (UnkStruct_ov123_0218c7c0::*Unk0218c7c0Fn)();

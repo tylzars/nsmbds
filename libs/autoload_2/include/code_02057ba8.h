@@ -3,7 +3,8 @@
 #include "types.h"
 #include "code_02057a78.h"
 #include "code_02057b94.h"
-#include "code_02057ec0.h"
+
+typedef struct NNSG3dResAnmHeader NNSG3dResAnmHeader;
 
 #ifdef __cplusplus
 extern "C" {

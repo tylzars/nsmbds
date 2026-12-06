@@ -1,5 +1,7 @@
 #include "code_02069af8.h"
 #include "code_01ffa438.h"
+#include "code_01ff8378.h"
+#include "code_02060510.h"
 
 extern u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
 

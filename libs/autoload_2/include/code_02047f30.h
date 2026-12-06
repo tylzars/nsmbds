@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0208b7c4.h"
+
+struct FSFile;
+struct Unk02048120;
 
 #ifdef __cplusplus
 extern "C" {

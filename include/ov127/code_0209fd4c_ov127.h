@@ -1,20 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
-#include "ov127/code_0209f188_ov127.h"
-#include "ov127/code_0209fd20_ov127.h"
-#include "main/code_0200da60.h"
-#include "main/code_0200e73c.h"
-#include "main/code_02013c00.h"
-#include "main/code_02018b1c.h"
 #include "main/code_020a0edc.h"
-#include "code_01ffc9dc.h"
-#include "autoload_2/code_02043380.h"
-#include "autoload_2/code_02045760.h"
-#include "code_02044cc8.h"
-#include "code_0204430c.h"
 #include "ov130/code_02124a70_ov130.h"
+#include "main/code_0200a234.h"
+
+struct FloaterParams;
 
 class Floater;
 typedef void (Floater::*Unk020a04a4Fn)();

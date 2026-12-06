@@ -1,6 +1,7 @@
 #include "code_01ffc968.h"
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
+#include "registers.h"
 
 s32 FX_Div(s32 numer, s32 denom) {
     FX_DivAsync(numer, denom);
