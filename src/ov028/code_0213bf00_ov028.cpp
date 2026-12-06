@@ -82,13 +82,13 @@ const s32 data_ov028_02140f48[4] = {0x5000, 0x5800, 0x5800, 0x5000};
 const s32 data_ov028_02140f58[4] = {-0x800, -0x1000, -0x1000, -0x800};
 const Unk020a47a0 data_ov028_02140f68 = {0, 0x10000, 0x10000, 0xe000, 4, 0xa, 0x93, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov028_021413d0 = {{func_ov028_02140d84, 0x71, 0x83}, func_ov028_02140d38};
+Unk0204c9a4W data_ov028_021413d0 = {{func_ov028_02140d84, 0x71, 0x83}, LoadKoopaJrFilesAndObjVramFiles};
 
 UnkStruct_0201325c *func_ov028_02140d84(void) {
     return new KoopaJr;
 }
 
-BOOL func_ov028_02140d38(void) {
+BOOL LoadKoopaJrFilesAndObjVramFiles(void) {
     func_02009c64(0x573, 0);
     func_02009c64(0x574, 0);
     func_02009c64(0x57c, 0);

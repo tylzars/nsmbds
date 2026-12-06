@@ -198,7 +198,7 @@ extern const s32 data_ov028_02140ec0[];
 extern const s32 data_ov028_02140ecc[];
 extern const s32 data_ov028_02140ed8[];
 extern const s32 data_ov028_02140f20[];
-BOOL func_ov028_02140d38(void);
+BOOL LoadKoopaJrFilesAndObjVramFiles(void);
 UnkStruct_0201325c *func_ov028_02140d84(void);
 
 extern const s16 data_ov028_02140e00[];

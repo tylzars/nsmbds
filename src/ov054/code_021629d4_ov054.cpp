@@ -57,7 +57,7 @@ static inline Unk02170144Fn func_ov054_021629d4_inline1() {
 }
 
 Unk0204c9a4W data_ov054_02170130 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021644ec, 0x79, 0x8c},
-                                    func_ov054_021634c8};
+                                    LoadWYouganNsbmdAndObjVramFiles};
 
 extern "C" const Unk0216c014 data_ov054_0216c23c = {0x86002000, 0, -32768};
 extern "C" const s32 data_ov054_0216c248[3] = {-3328, -4864, -6400};
@@ -428,7 +428,7 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return 1;
 }
 
-BOOL func_ov054_021634c8(void) {
+BOOL LoadWYouganNsbmdAndObjVramFiles(void) {
     func_02009c64(0x60a, 0);
     LoadFileTableToObjVramOnce(0x14);
     return 1;

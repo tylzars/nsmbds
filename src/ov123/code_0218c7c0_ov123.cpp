@@ -21,7 +21,7 @@ UnkStruct_0201325c *func_ov123_0218d7b0(void) {
     return new UnkStruct_ov123_0218c7c0();
 }
 
-BOOL func_ov123_0218d768(void) {
+BOOL LoadKinojiFilesAndObjVramFiles(void) {
     func_02009c64(0x571, 0);
     func_02009c64(0x570, 0);
     LoadFileTableToObjVramOnce(23);
@@ -463,5 +463,5 @@ Unk0218c7c0Fn data_ov123_0218f7b8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cc
 Unk0218c7c0Fn data_ov123_0218f7b0 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cbbc;
 Unk0218c7c0Fn data_ov123_0218f7a8 = &UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c;
 
-Unk0204c9a4W data_ov123_0218f3e8 = {{func_ov123_0218d7b0, 0x86, 0x98}, func_ov123_0218d768};
+Unk0204c9a4W data_ov123_0218f3e8 = {{func_ov123_0218d7b0, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
 const u32 data_ov123_0218f110[6] = {1, 1, 1, 2, 3, 4};

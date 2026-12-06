@@ -69,7 +69,7 @@ _ZN7KoopaJr19func_ov028_02140becEv kind:function(arm,size=0x54) addr:0x02140bec
 _ZN7KoopaJr19func_ov028_02140c40Ev kind:function(arm,size=0x24) addr:0x02140c40
 _ZN7KoopaJr27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02140c64
 _ZN7KoopaJr14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02140cac
-_Z19func_ov028_02140d38v kind:function(arm,size=0x4c) addr:0x02140d38
+_Z31LoadKoopaJrFilesAndObjVramFilesv kind:function(arm,size=0x4c) addr:0x02140d38
 _Z19func_ov028_02140d84v kind:function(arm,size=0x50) addr:0x02140d84
 data_ov028_02140dd4 kind:data(any) addr:0x02140dd4
 data_ov028_02140dd8 kind:data(any) addr:0x02140dd8

@@ -393,7 +393,7 @@ void UnkStruct_020b2408::func_ov000_020bc870() {
 void UnkStruct_020b2408::func_ov000_020bc800(u32 b) {
     LoadFileTableToObjVramOnce(19);
     if (func_0201f220(b)->mUnk_02 == 15 || func_0201f220(b)->mUnk_02 == 16) {
-        func_ov054_021634c8();
+        LoadWYouganNsbmdAndObjVramFiles();
     }
     data_ov000_020cad0c = 31;
     mUnk_4e2 = 0x110;

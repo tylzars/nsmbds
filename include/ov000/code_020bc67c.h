@@ -36,7 +36,7 @@ extern u16 data_ov000_020c9110[];
 extern u16 data_ov000_020c9108[];
 extern u32 data_ov000_020c9394[];
 
-BOOL func_ov054_021634c8(void);
+BOOL LoadWYouganNsbmdAndObjVramFiles(void);
 
 void func_ov000_020bcdbc(void *a, u16 b);
 void func_ov000_020bcf40(void *a, u16 b);

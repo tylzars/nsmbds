@@ -562,7 +562,7 @@ BOOL func_ov043_021487d0(void) {
     func_02009c14(0x4d5, 0);
     func_02009c14(0x4d6, 0);
     func_02009c14(0x4d7, 0);
-    func_ov028_02140d38();
+    LoadKoopaJrFilesAndObjVramFiles();
     return 1;
 }
 
