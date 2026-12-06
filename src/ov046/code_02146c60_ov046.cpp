@@ -136,9 +136,9 @@ BOOL UnkStruct_ov046_02146c60::func_v0() {
 }
 
 s32 UnkStruct_ov046_02146c60::func_v15() {
-    void *a = func_02009cb4(0x4ae);
+    NNSG3dResFileHeader *a = func_02009cb4(0x4ae);
     void *b = func_02009cb4(0x4ad);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0)) {
+    if (mUnk_3f4.func_02019530(a, b, 0, 0, 0)) {
         return 1;
     }
     return 0;

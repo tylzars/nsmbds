@@ -32,7 +32,7 @@ BOOL func_ov071_02178334(void) {
 }
 
 UnkStruct_02178264::UnkStruct_02178264() {
-    UnkStruct_02039208 v1 = ((UnkStruct_020986e0 *) func_ov000_020a069c(0, 0))->func_ov000_020a0728();
+    UnkStruct_02039208 v1 = func_ov000_020a069c(0, 0)->func_ov000_020a0728();
     mUnk_2bd = mUnk_5c.x < v1.x ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     Unk02178264Fn v2 = 0;
     mCurrentFunc = v2;

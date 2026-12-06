@@ -24,9 +24,9 @@ BOOL func_ov040_02143b04(void) {
 }
 
 s32 UnkStruct_02146734::func_v15() {
-    void *a = func_02009cb4(0x57e);
+    NNSG3dResFileHeader *a = func_02009cb4(0x57e);
     void *b = func_02009cb4(0x57d);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(a, b, 0, 0, 0) == 0) {
         return 0;
     }
     void *c = func_02009cb4(0x57f);

@@ -171,7 +171,7 @@ s32 UnkStruct_0218509c::func_ov090_02181ad8() {
     do {
         Unk0201b0e8B *v3 = v1->mUnk_10;
         while (v3 != 0) {
-            UnkStruct_021284e8 *v4 = (UnkStruct_021284e8 *) v3->mUnk_04;
+            UnkStruct_020986e0 *v4 = v3->mUnk_04;
             if (v4->mUnk_11c == 1) {
                 if ((v4)->mUnk_1d0.mUnk_7c & 8000) {
                     return 1;

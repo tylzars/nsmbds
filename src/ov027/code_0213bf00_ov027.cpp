@@ -177,14 +177,14 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c4fc() {
 }
 
 s32 UnkStruct_0213cd2c::func_v15() {
-    void *v1 = func_02009cb4(0x4ba);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x4ba);
     void *v2 = func_02009cb4(0x4b9);
-    if (mUnk_3f4[0].func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4[0].func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x4b8);
+    NNSG3dResFileHeader *v3 = func_02009cb4(0x4b8);
     void *v4 = func_02009cb4(0x4b7);
-    if (mUnk_3f4[1].func_02019530((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) != 0) {
+    if (mUnk_3f4[1].func_02019530(v3, v4, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;

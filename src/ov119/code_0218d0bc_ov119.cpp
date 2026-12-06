@@ -98,7 +98,7 @@ BOOL UnkStruct_0218e194::func_v20() {
             mSegmentColliders[i].func_ov000_020a46bc();
         }
         {
-            UnkStruct_02039208 v3 = func_02045b90((UnkStruct_02039208 *) &mSegmentPos[i], &mUnk_5c);
+            UnkStruct_02039208 v3 = func_02045b90(&mSegmentPos[i], &mUnk_5c);
             mUnk_3034[i].x = v3.x;
             mUnk_3034[i].y = v3.y;
             mUnk_3034[i].z = v3.z;

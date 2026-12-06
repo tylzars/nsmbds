@@ -17,7 +17,8 @@ inline void UnkStruct_02177634::func_v46() {
 }
 
 static inline BOOL func_ov070_0217606c_inline(UnkStruct_020986e0 *a) {
-    return ((UnkStruct_021284e8 *) a)->mUnk_79c != 0 || ((UnkStruct_021284e8 *) a)->mUnk_7c1 != 0;
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) a;
+    return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
 UnkStruct_0201325c *func_ov070_02176ed4(void) {

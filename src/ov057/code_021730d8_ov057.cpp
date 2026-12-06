@@ -978,7 +978,7 @@ BOOL UnkStruct_02175764::SetCurrentFunc(Unk02175764Fn newFunc, s32 b) {
 
 s32 UnkStruct_02175764::func_v15() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x60e);
-    void *v2 = (void *) func_02009cb4(0x60d);
+    void *v2 = func_02009cb4(0x60d);
     if (mUnk_7cc.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

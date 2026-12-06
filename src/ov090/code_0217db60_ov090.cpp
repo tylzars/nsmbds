@@ -110,9 +110,7 @@ void UnkStruct_0217de10::func_ov090_0217de58(s32 a, u8 b, s32 c, u16 d) {
 
 void UnkStruct_0217de10::func_ov090_0217de10(UnkStruct_02039208 *a, s32 b) {
     func_ov090_0217dea4(b);
-    ((UnkStruct_02160bd4 *) this)
-        ->func_ov054_02160cc4(a, (UnkStruct_020391e8 *) mUnk_138, (UnkStruct_020391e8 *) &mUnk_15c, &mUnk_15c, mUnk_0a8,
-                              0);
+    ((UnkStruct_02160bd4 *) this)->func_ov054_02160cc4(a, mUnk_138, mUnk_138 + 3, &mUnk_15c, mUnk_0a8, 0);
 }
 
 void func_ov090_0217ddf4(u32 a) {

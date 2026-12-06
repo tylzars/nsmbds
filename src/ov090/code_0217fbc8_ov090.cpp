@@ -172,7 +172,7 @@ s32 UnkStruct_02184dcc::func_v0() {
         mUnk_778[0] = v3;
         mUnk_778[1] = -v3;
         if (mUnk_784 != 0) {
-            mUnk_704.func_ov010_020ea18c((UnkStruct_020030d8 *) &UnkStruct_020391e8(mUnk_5c.x, mUnk_5c.y), v3, 0);
+            mUnk_704.func_ov010_020ea18c(&UnkStruct_020391e8(mUnk_5c.x, mUnk_5c.y), v3, 0);
             mUnk_704.func_ov010_020ea010();
         } else {
             mUnk_dc.x = mUnk_778[mUnk_2bd];

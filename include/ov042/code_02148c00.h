@@ -62,7 +62,7 @@ public:
     void func_ov042_02149e8c();
     BOOL func_ov042_02149f0c();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(void *a);
+    BOOL SetCurrentFunc(Unk0214929cFn *a);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020030a4 mUnk_484;

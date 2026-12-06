@@ -127,9 +127,9 @@ s32 UnkStruct_ov056_021726c0::func_v0() {
 }
 
 s32 UnkStruct_ov056_021726c0::func_v15() {
-    void *v1 = func_02009cb4(0x514);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x514);
     void *v2 = func_02009cb4(0x513);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mUnk_58e == 2) {

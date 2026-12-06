@@ -24,13 +24,13 @@ BOOL func_ov048_02148680(void) {
     return 1;
 }
 
-BOOL UnkStruct_02148a5c::SetCurrentFunc(void *newFuncEntry) {
+BOOL UnkStruct_02148a5c::SetCurrentFunc(Unk02148a5cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = (Unk02148a5cFn *) newFuncEntry;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -57,7 +57,7 @@ void UnkStruct_02148a5c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
 }
 
 void UnkStruct_02148a5c::func_v51() {
-    ((UnkStruct_020986e0 *) func_02020608(mUnk_11e))->func_v25(this, 0, 0x4000, 0);
+    func_02020608(mUnk_11e)->func_v25(this, 0, 0x4000, 0);
 }
 
 void UnkStruct_02148a5c::func_ov048_02148450() {

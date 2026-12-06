@@ -167,8 +167,8 @@ void UnkStruct_0217eb74::func_ov086_0217e214(s32 a) {
 }
 
 s32 UnkStruct_0217eb74::func_v15() {
-    void *v1 = func_02009cb4(data_ov086_0217eb20[mUnk_621 & 1]);
-    if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
+    NNSG3dResFileHeader *v1 = func_02009cb4(data_ov086_0217eb20[mUnk_621 & 1]);
+    if (mUnk_3f4.func_02019948(v1, 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.func_ov010_020db1b4(0x588);

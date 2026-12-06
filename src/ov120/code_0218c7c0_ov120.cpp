@@ -413,7 +413,7 @@ BOOL UnkStruct_0218df24::func_ov120_0218d5e0() {
         {0xfff20000, 0, 0x1c0000, 0x20000},
     };
     UnkStruct_021284e8 *v2 = func_ov000_020a069c(0, 0);
-    return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1[mUnk_3f3], *((s8 *) v2 + 0x11e)) == 0;
+    return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1[mUnk_3f3], v2->mUnk_11e) == 0;
 }
 
 BOOL AdvanceGroups(s32 a) {

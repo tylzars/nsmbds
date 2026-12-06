@@ -31,9 +31,9 @@ BOOL func_ov040_02144dac(void) {
 }
 
 s32 UnkStruct_02146884::func_v15() {
-    void *a = func_02009cb4(0x5b7);
+    NNSG3dResFileHeader *a = func_02009cb4(0x5b7);
     void *b = func_02009cb4(0x5b6);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(a, b, 0, 0, 0) == 0) {
         return 0;
     }
     if (data_02088bdc.mUnk_20 == 1) {

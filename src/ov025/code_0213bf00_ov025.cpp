@@ -85,7 +85,7 @@ void UnkStruct_021416c4::func_ov025_0213cc8c(UnkStruct_021284e8 *a, s32 b) {
     v1.y = -0x20000 - (data_ov000_020cad94[v3] + (v5 << 16));
     UnkStruct_0201325c *v6 = func_ov000_020a0b64(0x1c, mUnk_43b | 0x80000000 | v4 << 12, &v1, 0, 0, 0);
     if (v6 != 0) {
-        mUnk_3f4[b] = ((UnkStruct_0201325c *) v6)->mUnk_04;
+        mUnk_3f4[b] = v6->mUnk_04;
         c = data_ov000_020cad94[v3];
         v1.x = data_ov000_020cae1c[v3] + 0x80000;
         v1.y = -0x10000 - c;

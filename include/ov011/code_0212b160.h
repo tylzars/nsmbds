@@ -192,7 +192,7 @@ public:
     /* 7b8 */ s8 mUnk_7b8;
     /* 7b9 */ s8 mUnk_7b9;
     /* 7ba */ s8 mUnk_7ba;
-    /* 7bb */ u8 mUnk_7bb;
+    /* 7bb */ s8 mUnk_7bb;
     /* 7bc */ s8 mUnk_7bc;
     /* 7bd */ u8 mUnk_7bd;
     /* 7be */ u8 mUnk_7be;

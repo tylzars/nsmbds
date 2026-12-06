@@ -88,7 +88,8 @@ BOOL UnkStruct_021759a0::func_ov067_021764e8() {
 }
 
 void UnkStruct_021759a0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    BOOL v1 = ((UnkStruct_021284e8 *) b)->mUnk_79c != 0 || ((UnkStruct_021284e8 *) b)->mUnk_7c1 != 0;
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) b;
+    BOOL v1 = p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
     if (v1 != 0) {
         return;
     }

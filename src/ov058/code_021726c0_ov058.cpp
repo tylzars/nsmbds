@@ -2,6 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov058/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
@@ -82,9 +83,9 @@ s32 UnkStruct_02173694::func_v0() {
 
 Unk0204c9a4W data_ov058_02173680 = {{func_ov058_02173184, 0x96, 0xae}, func_ov058_02172b18};
 s32 UnkStruct_02173694::func_v15() {
-    void *v1 = func_02009cb4(0x5e9);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x5e9);
     void *v2 = func_02009cb4(0x5e8);
-    return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL func_ov058_02172b18(void) {
@@ -123,7 +124,7 @@ BOOL UnkStruct_02173694::func_ov058_02172b4c() {
 }
 
 BOOL UnkStruct_02173694::func_ov058_02172c9c() {
-    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {
         mUnk_bc = -0x400;
@@ -160,7 +161,7 @@ BOOL UnkStruct_02173694::func_ov058_02172dd8() {
         mUnk_3f4.func_02019440(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        s8 v2 = ((UnkStruct_020986e0 *) func_ov000_020a069c(0, 0))->mUnk_11e;
+        s8 v2 = func_ov000_020a069c(0, 0)->mUnk_11e;
         func_ov000_020a0a70();
         func_ov000_020a08c4();
         UnkStruct_02039208 *v6 = &data_ov000_020caed8[v2];

@@ -133,8 +133,7 @@ void UnkStruct_0213f470::func_v50() {
         v1->mUnk_7b7 = 8;
     }
     func_ov000_0209ab90(v1->mUnk_7b7, 0, 0x18000, v1->mUnk_11e);
-    Vec3 *v3 = (Vec3 *) ((u8 *) &a + 4);
-    VEC_Add(v3, (Vec3 *) &v2.x, v3);
+    a.func_ov000_020a0aac_inline(v2);
     func_02012398(0x70, &a);
     mSavedFuncEntry = mCurrentFuncEntry;
     if (mUnk_6ba == 0) {
@@ -506,14 +505,14 @@ BOOL UnkStruct_0213f470::func_ov024_0213c664() {
 }
 
 s32 UnkStruct_0213f470::func_v15() {
-    void *v1 = func_02009cb4(0x568);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x568);
     void *v2 = func_02009cb4(0x567);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x56a);
+    NNSG3dResFileHeader *v3 = func_02009cb4(0x56a);
     void *v4 = func_02009cb4(0x569);
-    if (mUnk_4bc.func_02019530((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) != 0) {
+    if (mUnk_4bc.func_02019530(v3, v4, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;

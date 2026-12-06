@@ -446,8 +446,8 @@ BOOL UnkStruct_0213250c::func_ov018_021303c4(s32 a) {
                 if (mUnk_508 == 0) {
                     func_02012398(0x1b3, &mUnk_5c);
                 }
-                mUnk_508 = func_02022824(mUnk_508, 6, mUnk_5c, 0, 0, 0, (s32 *) func_02021cfc());
-                mUnk_50c = func_02022824(mUnk_50c, 7, mUnk_5c, 0, 0, 0, (s32 *) func_02021cfc());
+                mUnk_508 = func_02022824(mUnk_508, 6, mUnk_5c, 0, 0, 0, func_02021cfc());
+                mUnk_50c = func_02022824(mUnk_50c, 7, mUnk_5c, 0, 0, 0, func_02021cfc());
             }
         }
     }
@@ -958,9 +958,9 @@ void UnkStruct_0213250c::func_ov018_02132164(s32 a) {
 }
 
 s32 UnkStruct_0213250c::func_v15() {
-    void *a = func_02009cb4(0x4df);
+    NNSG3dResFileHeader *a = func_02009cb4(0x4df);
     void *b = func_02009cb4(0x4de);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(a, b, 0, 0, 0) == 0) {
         return 0;
     }
     void *c = func_02009cb4(0x4e0);

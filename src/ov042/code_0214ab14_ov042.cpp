@@ -166,7 +166,7 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b39c(s32 a) {
         if (mUnk_4e8[a].y < -0x6000) {
             mUnk_4e8[a].y = -0x6000;
         }
-        UnkStruct_02039208 *v = (UnkStruct_02039208 *) &mUnk_468[a];
+        UnkStruct_02039208 *v = &mUnk_468[a];
         VEC_Add(v, &mUnk_4e8[a], v);
         mUnk_6e4[a] += data_ov042_0215199c[a];
         mUnk_6f4[a] += data_ov042_0215197c[a];

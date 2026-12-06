@@ -102,7 +102,7 @@ BOOL UnkStruct_02184c9c::func_ov090_0217f7e4() {
     do {
         Unk0201b0e8B *v1 = v3->mUnk_10;
         while (v1 != 0) {
-            UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) v1->mUnk_04;
+            UnkStruct_020986e0 *v2 = v1->mUnk_04;
             if (v2->mUnk_11c == 1) {
                 return TRUE;
             }

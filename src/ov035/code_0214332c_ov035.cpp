@@ -199,9 +199,9 @@ void UnkStruct_02143c2c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
 void UnkStruct_02143c2c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
 s32 UnkStruct_02143c2c::func_v15() {
-    void *v1 = func_02009cb4(0x4b0);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x4b0);
     void *v2 = func_02009cb4(0x4af);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x4b1);

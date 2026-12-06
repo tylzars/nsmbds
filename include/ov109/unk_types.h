@@ -14,19 +14,6 @@ typedef void (UnkStruct_0218ba40::*Unk0218ba40Fn)();
 typedef BOOL (UnkStruct_0218ba40::*Unk0218ba40FnA)();
 typedef BOOL (UnkStruct_0218ba40::*Unk0218ba40FnB)(s32);
 
-struct Unk0218b6ecA {
-    /* 000 */ u8 pad_000[0xc];
-    /* 00c */ u16 mUnk_0c;
-    /* 00e */ u8 pad_00e[0x60 - 0xe];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 pad_064[0x78c - 0x64];
-    /* 78c */ u32 mUnk_78c;
-    /* 790 */ u8 pad_790[0x7ac - 0x790];
-    /* 7ac */ s8 mUnk_7ac;
-    /* 7ad */ u8 pad_7ad[0x9c4 - 0x7ad];
-    /* 9c4 */ u32 mUnk_9c4;
-};
-
 extern s8 gInstanceCount;
 extern const Unk0218ba40Fn data_ov109_0218c5c0;
 extern const Unk0218ba40Fn data_ov109_0218c5c8;
@@ -134,8 +121,8 @@ public:
     BOOL func_ov109_0218b550();
     BOOL AdvanceCurrentFunc(s32 a);
     void SetCurrentFunc(Unk0218ba40Fn a, s32 b);
-    static void func_ov109_0218b6ec(UnkStruct_0218ba40 *a, Unk0218b6ecA *b);
-    static void func_ov109_0218b764(UnkStruct_0218ba40 *a, Unk0218b6ecA *b);
+    static void func_ov109_0218b6ec(UnkStruct_0218ba40 *a, UnkStruct_021284e8 *b);
+    static void func_ov109_0218b764(UnkStruct_0218ba40 *a, UnkStruct_021284e8 *b);
 
     /* 3f4 */ u8 mInnerCount;
     /* 3f5 */ u8 mUnk_3f5;

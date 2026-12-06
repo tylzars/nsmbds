@@ -2,6 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov042/code_02149f0c.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 #include "ov042/code_0214c758.h"
 #include "ov000/code_020a3e04.h"
 #include "ov010/code_020f8464.h"
@@ -46,9 +47,9 @@ BOOL func_ov042_0214e29c() {
 }
 
 s32 UnkStruct_0214bcec::func_v15() {
-    void *r1 = func_02009cb4(0xc70904d1);
+    NNSG3dResFileHeader *r1 = func_02009cb4(0xc70904d1);
     void *r2 = func_02009cb4(0xc70804d0);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) r1, r2, 0, 0, 0) != 0) {
+    if (mUnk_3f4.func_02019530(r1, r2, 0, 0, 0) != 0) {
         return 1;
     }
     return 0;
@@ -242,7 +243,7 @@ void UnkStruct_0214bcec::func_v33() {
 
 BOOL UnkStruct_0214bcec::func_v26() {
     if (func_ov042_0214ded8() != 0) {
-        mUnk_2bd = ((UnkStruct_020986e0 *) func_02020608(mUnk_11e))->mUnk_2bd;
+        mUnk_2bd = func_02020608(mUnk_11e)->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             mUnk_120.func_ov000_020a4658();
             func_02012398(0x70, &mUnk_5c);

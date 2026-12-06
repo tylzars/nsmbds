@@ -46,14 +46,13 @@ BOOL func_ov042_0214a8b0(void) {
     return 1;
 }
 
-BOOL UnkStruct_0214929c::SetCurrentFunc(void *newFuncEntry) {
-    Unk0214929cFn *p = (Unk0214929cFn *) newFuncEntry;
-    if (mCurrentFuncEntry != p) {
+BOOL UnkStruct_0214929c::SetCurrentFunc(Unk0214929cFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
-        mCurrentFuncEntry = p;
+        mCurrentFuncEntry = newFuncEntry;
         mCurrentFuncStep = 0;
         (this->*(*mCurrentFuncEntry))();
     }
@@ -105,8 +104,7 @@ void UnkStruct_0214929c::func_v54(UnkStruct_020986e0 *a) {
             p->mUnk_7b7 = 8;
         }
         func_ov000_0209a938(p->mUnk_7b7, 0, 0x18000, p->mUnk_11e);
-        Vec3 *g = (Vec3 *) ((u8 *) &v + 4);
-        VEC_Add(g, (Vec3 *) &e.x, g);
+        v.func_ov000_020a0aac_inline(e);
         v.y = v.y + 0x4000;
         if (mUnk_5c8 != 0) {
             func_02022220(v);
@@ -592,7 +590,7 @@ s32 UnkStruct_0214929c::func_v9() {
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     UnkStruct_02019948 *p = &mUnk_3f4;
-    p->func_v3((Vec3 *) &mUnk_35c.x);
+    p->func_v3(&mUnk_35c);
     return 1;
 }
 

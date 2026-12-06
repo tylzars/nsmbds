@@ -82,9 +82,9 @@ s32 UnkStruct_02143784::func_v0() {
 }
 
 s32 UnkStruct_02143784::func_v15() {
-    void *v1 = func_02009cb4(0x4f1);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x4f1);
     void *v2 = func_02009cb4(0x4f0);
-    return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL UnkStruct_02143784::func_ov036_02142204() {

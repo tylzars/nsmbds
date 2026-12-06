@@ -42,13 +42,13 @@ BOOL func_ov081_0217a6c0(void) {
 }
 
 s32 UnkStruct_0217b728::func_v15() {
-    void *v1 = func_02009cb4(0x5b2);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x5b2);
     void *v2 = func_02009cb4(0x5b1);
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *v3 = func_02009cb4(0x4e1);
-    return mUnk_49c.func_02019948((NNSG3dResFileHeader *) v3, 0, 0) != 0;
+    NNSG3dResFileHeader *v3 = func_02009cb4(0x4e1);
+    return mUnk_49c.func_02019948(v3, 0, 0) != 0;
 }
 
 BOOL UnkStruct_0217b728::SetCurrentFunc(Unk0217b728Fn newFunc, s32 b) {

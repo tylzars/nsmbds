@@ -322,9 +322,9 @@ BOOL UnkStruct_0217b8a4::SetCurrentFunc(Unk0217b8a4Fn newFunc, s32 b) {
 }
 
 s32 UnkStruct_0217b8a4::func_v15() {
-    void *v1 = func_02009cb4(0x5b2);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x5b2);
     void *v2 = func_02009cb4(0x5b1);
-    return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL func_ov081_0217b554(void) {

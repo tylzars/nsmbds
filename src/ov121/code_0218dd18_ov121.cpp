@@ -25,7 +25,7 @@ BOOL UnkStruct_0218e204::func_v20() {
                 func_ov000_02099884(0);
                 return TRUE;
             }
-            p = (UnkStruct_0218dfbc *) func_0204d66c(0x67, (UnkStruct_0201325c *) p);
+            p = (UnkStruct_0218dfbc *) func_0204d66c(0x67, p);
         }
     }
     func_ov000_0209adb0(0);

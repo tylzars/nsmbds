@@ -297,7 +297,7 @@ void UnkStruct_0218a814::func_v46() {
 }
 
 void UnkStruct_0218a814::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) a->mUnk_04;
+    UnkStruct_020a0edc *v1 = a->mUnk_04;
     UnkStruct_02039208 *v10 = &v1->mUnk_5c;
     UnkStruct_02039208 v2 = *v10;
     UnkStruct_02039208 *v11 = &b->mUnk_5c;
