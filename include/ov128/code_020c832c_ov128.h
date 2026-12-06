@@ -129,7 +129,7 @@ public:
     void ResetAll();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
 
     /* 2520 */ Unk020cbb38B mPieces[112];
     /* 4120 */ Unk020cbb38A mEntranceActors[2];

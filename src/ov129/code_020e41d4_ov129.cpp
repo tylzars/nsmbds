@@ -39,7 +39,7 @@ void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character) {
     startPos.RemoveLifeAndStartMarkerAtPos(character->func_v3());
 }
 
-void UnkStruct_020e41d4::func_v19(s32 restartArg) {
+void UnkStruct_020e41d4::ResetForStartCode(s32 restartArg) {
     ShowLocalCharacterIndicator();
     ResetCharacters();
     gCharacterGravityPerScale = 192;
@@ -63,7 +63,7 @@ void UnkStruct_020e41d4::func_v19(s32 restartArg) {
     ResetScrollAndTimers();
 }
 
-s32 UnkStruct_020e41d4::func_v20(s32 a) {
+s32 UnkStruct_020e41d4::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
@@ -132,7 +132,7 @@ s32 UnkStruct_020e41d4::TryInitOnCreate() {
     SetScreenGap(16);
     mPenMarkers.ResetMarkers();
     mPenMarkers.SetFollowPen(-1);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return TRUE;
 }
 
@@ -425,8 +425,8 @@ void RiseSwayMarker::DrawLiveItem() {
     DrawEntriesOnLower(data_ov129_0211bd24[3], (mPos.mUnk_04 + swayOffset) >> 12, mPos.mUnk_08 >> 12, noValue, noValue);
 }
 
-s32 UnkStruct_020e41d4::func_v24() {
-    if (!UnkStruct_020b9ce0::func_v24()) {
+s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
+    if (!UnkStruct_020b9ce0::TryContinueVBlankWrite()) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {

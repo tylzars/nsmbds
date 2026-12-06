@@ -117,7 +117,7 @@ void BossPackun::AddDamageAndStartBlink(s32 amount) {
     mBlinkTimer = 0x50;
 }
 
-void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *other) {
+void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *other) {
     UnkStruct_021284e8 *player = (UnkStruct_021284e8 *) other;
     UnkStruct_02039208 otherPos;
     UnkStruct_02039208 *otherPosPtr = &(other)->mUnk_5c;
@@ -244,12 +244,12 @@ void BossPackun::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *o
             }
         } else {
             mHasPlayerContact = 1;
-            UnkStruct_020986e0::func_v61(ownCollider, other);
+            UnkStruct_020986e0::ResolveContactWithPlayer(ownCollider, other);
         }
     }
 }
 
-void BossPackun::func_v51() {
+void BossPackun::ReactToPlayerSlide() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -282,7 +282,7 @@ void BossPackun::func_v51() {
     SetCurrentFunc(data_ov015_021346e8, 0);
 }
 
-void BossPackun::func_v50() {
+void BossPackun::ReactToPlayerPlunge() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -318,7 +318,7 @@ void BossPackun::func_v50() {
     }
 }
 
-void BossPackun::func_v43() {
+void BossPackun::ReactToProjectile() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -392,7 +392,7 @@ void BossPackun::func_v43() {
     }
 }
 
-void BossPackun::func_v44() {
+void BossPackun::ReactToPlayerAttack() {
     AddDamageAndStartBlink(0x5a);
     SetCurrentFunc(data_ov015_021346a0, 0);
 }

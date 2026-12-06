@@ -118,14 +118,14 @@ void UnkStruct_02179894::AdvanceCurrentFuncOrDefault(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02179894::func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL UnkStruct_02179894::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (b->mUnk_04->mUnk_11c != 1) {
         return FALSE;
     }
-    return UnkStruct_020986e0::func_v59(a, b);
+    return UnkStruct_020986e0::TryClaimContactFromPlayer(a, b);
 }
 
-void UnkStruct_02179894::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02179894::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v2 = mUnk_120.mUnk_3c[4];
     u8 v1 = mUnk_2bd;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
@@ -138,7 +138,7 @@ void UnkStruct_02179894::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_02179894::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02179894::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (((UnkStruct_021284e8 *) b)->mPower == 4 && v1 != 1) {
@@ -211,7 +211,7 @@ void UnkStruct_02179894::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_02179894::func_v49() {
+void UnkStruct_02179894::ReactToStomp() {
     UnkStruct_02039208 v1;
     s32 v2 = mUnk_5c.y + 0x8000;
     v1.x = mUnk_5c.x;

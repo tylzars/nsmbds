@@ -60,7 +60,7 @@ void UnkStruct_0213f470::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0213f470::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0213f470::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v2 = mUnk_120.mUnk_3c[4];
     u8 v1 = mUnk_2bd;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
@@ -70,7 +70,7 @@ void UnkStruct_0213f470::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_0213f470::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0213f470::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (!func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa88) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa70) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa80)) {
@@ -123,7 +123,7 @@ void UnkStruct_0213f470::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     mUnk_cc.x = data_ov024_0213f0ec[mUnk_2bd];
 }
 
-void UnkStruct_0213f470::func_v50() {
+void UnkStruct_0213f470::ReactToPlayerPlunge() {
     if (!func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa88) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa70) &&
         !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &data_ov024_0213fa80)) {
@@ -151,11 +151,11 @@ void UnkStruct_0213f470::func_v50() {
     func_02012398(0x88, &a);
 }
 
-void UnkStruct_0213f470::func_v44() {
-    UnkStruct_020986e0::func_v44();
+void UnkStruct_0213f470::ReactToPlayerAttack() {
+    UnkStruct_020986e0::ReactToPlayerAttack();
 }
 
-void UnkStruct_0213f470::func_v49() {}
+void UnkStruct_0213f470::ReactToStomp() {}
 
 u32 UnkStruct_0213f470::func_ov024_0213d1e8() {
     u32 v1 = 0;

@@ -126,7 +126,7 @@ s32 UnkStruct_02105e3c::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_02105e3c::func_v19(s32 a) {
+void UnkStruct_02105e3c::ResetForStartCode(s32 a) {
     ResetGame();
 }
 
@@ -140,19 +140,19 @@ s32 UnkStruct_02105e3c::Release() {
     return 1;
 }
 
-s32 UnkStruct_02105e3c::func_v23() {
-    return UnkStruct_020b9698::func_v23() != 0;
+s32 UnkStruct_02105e3c::TryContinueFrameStart() {
+    return UnkStruct_020b9698::TryContinueFrameStart() != 0;
 }
 
-s32 UnkStruct_02105e3c::func_v25() {
-    if (UnkStruct_020b9ce0::func_v25() == 0) {
+s32 UnkStruct_02105e3c::UpdateOnVBlank() {
+    if (UnkStruct_020b9ce0::UpdateOnVBlank() == 0) {
         return 0;
     }
     WriteScreenEntryBuffer();
     return 1;
 }
 
-s32 UnkStruct_02105e3c::func_v24() {
+s32 UnkStruct_02105e3c::TryContinueVBlankWrite() {
     if (func_v28() == 0) {
         if (gCurrentCameraIndex == 0) {
             func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
@@ -166,5 +166,5 @@ s32 UnkStruct_02105e3c::func_v24() {
             reg_G2_BG3OFS = (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
         }
     }
-    return UnkStruct_020b9ce0::func_v24() != 0;
+    return UnkStruct_020b9ce0::TryContinueVBlankWrite() != 0;
 }

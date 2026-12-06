@@ -46,7 +46,7 @@ UnkStruct_020d4a54 *func_ov128_020d58fc(void) {
 s32 data_ov128_020ff398[4] = {17, 19, 28, 47};
 Unk020ff3a8 data_ov128_020ff3a8 = {func_ov128_020d58fc, 346, 346, 1, 12, data_ov128_020ff398};
 
-void UnkStruct_020d4a54::func_v19(s32 a) {
+void UnkStruct_020d4a54::ResetForStartCode(s32 a) {
     HideIndicator();
     ResetCharactersAndSpeeds(0, 0);
     gFloaterCount = 3;
@@ -55,7 +55,7 @@ void UnkStruct_020d4a54::func_v19(s32 a) {
     EnterStartTimer();
 }
 
-BOOL UnkStruct_020d4a54::func_v20(s32 a) {
+BOOL UnkStruct_020d4a54::TryAllowSceneFinish(s32 a) {
     ResetFallMarkers(0, 0);
     return 1;
 }
@@ -116,7 +116,7 @@ s32 UnkStruct_020d4a54::TryInitOnCreate() {
         return 0;
     }
     SetScreenGap(16);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
@@ -283,8 +283,8 @@ s32 UnkStruct_020d4a54::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020d4a54::func_v24() {
-    if (UnkStruct_020bb4d0::func_v24() == 0) {
+s32 UnkStruct_020d4a54::TryContinueVBlankWrite() {
+    if (UnkStruct_020bb4d0::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {

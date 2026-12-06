@@ -557,7 +557,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
             UnkStruct_021284e8 *firstNearestObject =
                 func_ov000_020a069c(&firstNearestOffset.mUnk_04, &firstNearestOffset.mUnk_08);
             if (mUnk_1d0.func_ov000_020aa990(0) == 0) {
-                func_v37((UnkStruct_020986e0 *) firstNearestObject);
+                StartSlideFromStriker((UnkStruct_020986e0 *) firstNearestObject);
                 return 1;
             }
         }
@@ -577,7 +577,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         u32 eventBits = data_ov000_020ca2c0;
         if (((eventBits & 10) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[0]) != 0) ||
             ((eventBits & 20) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[1]) != 0)) {
-            func_v53();
+            StartKnockedUpward();
             return 1;
         }
         func_ov000_020a08a4();
@@ -608,7 +608,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         UnkStruct_021284e8 *secondNearestObject =
             func_ov000_020a069c(&secondNearestOffset.mUnk_04, &secondNearestOffset.mUnk_08);
         if (secondNearestOffset.mUnk_04 > -0x40 && secondNearestOffset.mUnk_04 < 0x40) {
-            func_v37((UnkStruct_020986e0 *) secondNearestObject);
+            StartSlideFromStriker((UnkStruct_020986e0 *) secondNearestObject);
             return 1;
         }
         mTogezoNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -616,11 +616,11 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
     return 1;
 }
 
-void UnkStruct_021526e0::func_v37(UnkStruct_020986e0 *striker) {
+void UnkStruct_021526e0::StartSlideFromStriker(UnkStruct_020986e0 *striker) {
     Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline20();
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0) {
-        UnkStruct_020986e0::func_v37(striker);
+        UnkStruct_020986e0::StartSlideFromStriker(striker);
         return;
     }
     mUnk_3df = 1;
@@ -671,7 +671,7 @@ BOOL UnkStruct_021526e0::AdvanceThrownReverseKeepSpeedState() {
 BOOL UnkStruct_021526e0::AdvanceSlideState() {
     UnkStruct_020986e0::AdvanceSlideState();
     if (func_ov000_020a6e70(mUnk_5c.x, mUnk_5c.y + 0x6000, 0, -1) != 0) {
-        func_v39();
+        StopSlide();
         mUnk_340 = 0;
         SetCurrentFunc(func_ov042_0214e308_inline1());
         return 1;
@@ -685,8 +685,8 @@ BOOL UnkStruct_021526e0::AdvanceSlideState() {
     return 1;
 }
 
-void UnkStruct_021526e0::func_v38() {
-    UnkStruct_020986e0::func_v38();
+void UnkStruct_021526e0::StartSlide() {
+    UnkStruct_020986e0::StartSlide();
     mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2700000;
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 | 0x300000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2700000;
@@ -700,8 +700,8 @@ void UnkStruct_021526e0::func_v38() {
     }
 }
 
-void UnkStruct_021526e0::func_v39() {
-    UnkStruct_020986e0::func_v39();
+void UnkStruct_021526e0::StopSlide() {
+    UnkStruct_020986e0::StopSlide();
     mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 & ~0x2700000;
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 & ~0x300000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 & ~0x2700000;
@@ -712,8 +712,8 @@ void UnkStruct_021526e0::func_v39() {
     SetCurrentFunc(func_ov042_0214e308_inline18());
 }
 
-void UnkStruct_021526e0::func_v35() {
-    UnkStruct_020986e0::func_v35();
+void UnkStruct_021526e0::StartBeingCarried() {
+    UnkStruct_020986e0::StartBeingCarried();
     if ((u32) mCounter > 0x60) {
         mRecoveryHoldRemaining = mCounter;
     }
@@ -723,8 +723,8 @@ void UnkStruct_021526e0::func_v35() {
     mModelKind = 2;
 }
 
-void UnkStruct_021526e0::func_v36() {
-    UnkStruct_020986e0::func_v36();
+void UnkStruct_021526e0::StopBeingCarried() {
+    UnkStruct_020986e0::StopBeingCarried();
     mRecoveryHoldRemaining = 0;
 }
 
@@ -736,10 +736,10 @@ BOOL UnkStruct_021526e0::AdvanceBeingCarriedState() {
             mUnk_120.func_ov000_020a4658();
             func_02012398(0x70, &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-            func_v62(0, 0x3000, -0x300, 0);
+            StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
         }
-        func_v36();
+        StopBeingCarried();
         mUnk_340 = 0;
         mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
         mIsUpsideDown = 0;
@@ -787,7 +787,7 @@ BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
             u32 eventBits = data_ov000_020ca2c0;
             if (((eventBits & 10) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[0]) != 0) ||
                 ((eventBits & 20) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[1]) != 0)) {
-                func_v53();
+                StartKnockedUpward();
                 return 1;
             }
             mUnk_cc.y = 0;
@@ -1116,7 +1116,7 @@ void UnkStruct_021526e0::ResetToKindZero() {
     mScale.z = 0x1b00;
 }
 
-void UnkStruct_021526e0::func_v60(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *otherObject) {
+void UnkStruct_021526e0::ResolveEnemyContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *otherObject) {
     s32 contactValue = mUnk_120.mUnk_3c[4];
     Unk021526e0Fn moveFunc = func_ov042_0214e308_inline12();
     BOOL isMoveFunc = mCurrentFunc == moveFunc;
@@ -1129,7 +1129,7 @@ void UnkStruct_021526e0::func_v60(UnkStruct_020a4820 *ownCollider, UnkStruct_020
     }
 }
 
-void UnkStruct_021526e0::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *otherObject) {
+void UnkStruct_021526e0::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkStruct_020986e0 *otherObject) {
     if (mIsCarried != 0) {
         return;
     }
@@ -1161,7 +1161,7 @@ void UnkStruct_021526e0::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020
             if (func_ov000_020a0048((UnkStruct_020a0048 *) otherObject) != 0) {
                 return;
             }
-            func_v37(otherObject);
+            StartSlideFromStriker(otherObject);
             return;
         }
         if (mTimer != 0 && offsetValue < 0 && -(offsetValue << 1) < 0x6000) {
@@ -1270,22 +1270,22 @@ void UnkStruct_021526e0::AdvanceVisualsAfterMove() {
     }
 }
 
-s32 UnkStruct_021526e0::func_v41() {
+s32 UnkStruct_021526e0::ReactToHazard() {
     func_02012398(0x70, &mUnk_5c);
     s32 state = mUnk_340;
     if (state != 0) {
         if (state == 9) {
-            func_v39();
+            StopSlide();
         } else if (state == 7) {
             StopBeingThrown();
         } else if (state == 5) {
-            func_v36();
+            StopBeingCarried();
         }
         mUnk_340 = 0;
     }
     mUnk_2bd = mUnk_3e2;
     if (mModelKind == 1 && (mUnk_08 & 0x10) != 0) {
-        func_v62(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
+        StartDefeatedFlight(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
         return;
     }
     mIsUpsideDown = 1;
@@ -1296,7 +1296,7 @@ s32 UnkStruct_021526e0::func_v41() {
     SetCurrentFunc(func_ov042_0214e308_inline39());
 }
 
-void UnkStruct_021526e0::func_v62(s32 horizontalVelocity, s32 verticalVelocity, s32 c, u8 d) {
+void UnkStruct_021526e0::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 c, u8 d) {
     mUnk_120.func_ov000_020a4658();
     if (mModelKind != 1 || (mUnk_08 & 0x10) == 0) {
         mModelKind = 2;
@@ -1305,27 +1305,27 @@ void UnkStruct_021526e0::func_v62(s32 horizontalVelocity, s32 verticalVelocity, 
         mScale.z = 0x1c59;
     }
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    UnkStruct_020986e0::func_v62(horizontalVelocity, verticalVelocity, c, d);
+    UnkStruct_020986e0::StartDefeatedFlight(horizontalVelocity, verticalVelocity, c, d);
 }
 
-void UnkStruct_021526e0::func_v42() {
+void UnkStruct_021526e0::ReactToEnemyContact() {
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    UnkStruct_020986e0::func_v42();
+    UnkStruct_020986e0::ReactToEnemyContact();
 }
 
-void UnkStruct_021526e0::func_v44() {
+void UnkStruct_021526e0::ReactToPlayerAttack() {
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    UnkStruct_020986e0::func_v44();
+    UnkStruct_020986e0::ReactToPlayerAttack();
 }
 
-void UnkStruct_021526e0::func_v43() {
+void UnkStruct_021526e0::ReactToProjectile() {
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    UnkStruct_020986e0::func_v43();
+    UnkStruct_020986e0::ReactToProjectile();
 }
 
-void UnkStruct_021526e0::func_v46() {
+void UnkStruct_021526e0::ReactToPowerThreeContact() {
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    UnkStruct_020986e0::func_v46();
+    UnkStruct_020986e0::ReactToPowerThreeContact();
 }
 
 void UnkStruct_021526e0::func_v47() {
@@ -1333,7 +1333,7 @@ void UnkStruct_021526e0::func_v47() {
     UnkStruct_020986e0::func_v47();
 }
 
-void UnkStruct_021526e0::func_v50() {
+void UnkStruct_021526e0::ReactToPlayerPlunge() {
     UnkStruct_021284e8 *slotObject = func_02020608(mUnk_11e);
     UnkStruct_02039208 emitterPos;
     u8 side = func_ov000_020a047c((UnkStruct_020986e0 *) slotObject);
@@ -1342,7 +1342,7 @@ void UnkStruct_021526e0::func_v50() {
     if (isUpsideDownFunc != 0 || func_ov011_0212bba4(slotObject) == 1 || mUnk_0c == 0x7b) {
         if (func_ov011_0212bba4(slotObject) == 1 && mModelKind == 1) {
             mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-            func_v43();
+            ReactToProjectile();
             return;
         }
         s32 verticalTotal = mUnk_390.mUnk_08 + mUnk_39c.mUnk_08;
@@ -1358,7 +1358,7 @@ void UnkStruct_021526e0::func_v50() {
         func_02022b64(0xb9, &emitterPos);
         SetCurrentFunc(func_ov042_0214e308_inline40());
         mUnk_3df = 1;
-        func_v37((UnkStruct_020986e0 *) slotObject);
+        StartSlideFromStriker((UnkStruct_020986e0 *) slotObject);
         mUnk_dc.x = data_ov000_020c1f3c[side];
         mUnk_cc.x = mUnk_dc.x;
     } else {

@@ -16,7 +16,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual s32 func_v41();
+    virtual s32 ReactToHazard();
     BOOL func_ov121_0218cd6c();
     void func_ov121_0218d088();
     void AdvanceCurrentFunc();
@@ -50,7 +50,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual s32 func_v41();
+    virtual s32 ReactToHazard();
     BOOL func_ov121_0218d850();
     void func_ov121_0218daf4();
     void AdvanceCurrentFunc();

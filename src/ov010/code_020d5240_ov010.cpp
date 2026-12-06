@@ -43,7 +43,7 @@ void UnkStruct_020d5240::AdvanceCurrentFuncOrDefault(u8 slot) {
     (this->*mCurrentFuncs[slot])(slot);
 }
 
-s32 UnkStruct_020d5240::func_v41() {}
+s32 UnkStruct_020d5240::ReactToHazard() {}
 
 void UnkStruct_020d5240::func_ov010_020d56b0() {
     if (mUnk_3d3 == 2) {

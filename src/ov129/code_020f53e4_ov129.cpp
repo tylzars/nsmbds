@@ -191,7 +191,7 @@ s32 UnkStruct_020f53e4::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020f53e4::func_v19(s32 a) {
+void UnkStruct_020f53e4::ResetForStartCode(s32 a) {
     mState = 0;
     mUnk_64 = 0;
     if ((u32) mUnk_64 > 0x270e) {

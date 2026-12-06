@@ -59,7 +59,7 @@ void UnkStruct_0218a814::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0218a814::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0218a814::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     UnkStruct_020a0edc *v1 = a->mUnk_04;
     UnkStruct_02039208 *v10 = &v1->mUnk_5c;
     UnkStruct_02039208 v2 = *v10;
@@ -86,19 +86,19 @@ void UnkStruct_0218a814::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     mUnk_4c4 = 0x100;
 }
 
-void UnkStruct_0218a814::func_v46() {
+void UnkStruct_0218a814::ReactToPowerThreeContact() {
     UnkStruct_02039208 v1(mUnk_5c);
     func_02022244(v1);
-    UnkStruct_020986e0::func_v46();
+    UnkStruct_020986e0::ReactToPowerThreeContact();
 }
 
-void UnkStruct_0218a814::func_v49() {}
+void UnkStruct_0218a814::ReactToStomp() {}
 
-s32 UnkStruct_0218a814::func_v41() {}
+s32 UnkStruct_0218a814::ReactToHazard() {}
 
-void UnkStruct_0218a814::func_v43() {}
+void UnkStruct_0218a814::ReactToProjectile() {}
 
-void UnkStruct_0218a814::func_v44() {}
+void UnkStruct_0218a814::ReactToPlayerAttack() {}
 
 void UnkStruct_0218a814::func_ov110_0218a2ec(s32 a) {
     if (mUnk_4ca[a] != 0) {

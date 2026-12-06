@@ -56,8 +56,8 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual s32 func_v20(s32 a);
+    virtual void ResetForStartCode(s32 a);
+    virtual s32 TryAllowSceneFinish(s32 a);
     void DrawEntriesAndPiecesToStart();
     void DrawCountPanels();
     void NopHandler();

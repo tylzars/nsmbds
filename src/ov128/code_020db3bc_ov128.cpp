@@ -138,12 +138,12 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     if (gLiveObject != NULL) {
         gLiveObject->mTallyCount = (s32) v1;
     }
-    func_v19(-1);
+    ResetForStartCode(-1);
     mTimer = 0;
     return 1;
 }
 
-void UnkStruct_020db3bc::func_v19(s32 a) {
+void UnkStruct_020db3bc::ResetForStartCode(s32 a) {
     InitPiecesUntilPairExists(mPieces);
     data_ov128_020ff970 = 0;
     mUnk_4412 = 0;
@@ -156,7 +156,7 @@ void UnkStruct_020db3bc::func_v19(s32 a) {
     gSignedNumberEnabled = 1;
 }
 
-BOOL UnkStruct_020db3bc::func_v20(s32 a) {
+BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
     Piece *v1;
     s32 v2;
     s32 v3;

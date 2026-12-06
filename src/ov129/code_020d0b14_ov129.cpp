@@ -196,7 +196,7 @@ s32 UnkStruct_020d0b14::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020d0b14::func_v19(s32 a) {
+void UnkStruct_020d0b14::ResetForStartCode(s32 a) {
     ResetAll();
     mState = 0;
 }

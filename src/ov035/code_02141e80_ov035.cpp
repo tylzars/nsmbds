@@ -354,7 +354,7 @@ BOOL func_ov035_021424c4(void) {
     return TRUE;
 }
 
-void UnkStruct_02143b04::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02143b04::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (func_ov011_0212bba4(b) == 1) {
         return;
     }
@@ -369,7 +369,7 @@ void UnkStruct_02143b04::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_02143b04::func_v49() {
+void UnkStruct_02143b04::ReactToStomp() {
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
@@ -379,7 +379,7 @@ void UnkStruct_02143b04::func_v49() {
     func_0204d08c();
 }
 
-void UnkStruct_02143b04::func_v43() {
+void UnkStruct_02143b04::ReactToProjectile() {
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
@@ -392,7 +392,7 @@ void UnkStruct_02143b04::func_v43() {
     func_0204d08c();
 }
 
-void UnkStruct_02143b04::func_v42() {
+void UnkStruct_02143b04::ReactToEnemyContact() {
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     mUnk_120.func_ov000_020a4658();
@@ -402,7 +402,7 @@ void UnkStruct_02143b04::func_v42() {
     func_0204d08c();
 }
 
-void UnkStruct_02143b04::func_v44() {
+void UnkStruct_02143b04::ReactToPlayerAttack() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
@@ -423,10 +423,10 @@ void UnkStruct_02143b04::func_v44() {
 }
 
 void UnkStruct_02143b04::func_v47() {
-    func_v46();
+    ReactToPowerThreeContact();
 }
 
-void UnkStruct_02143b04::func_v46() {
+void UnkStruct_02143b04::ReactToPowerThreeContact() {
     func_02020608(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
@@ -440,7 +440,7 @@ void UnkStruct_02143b04::func_v46() {
     func_0204d08c();
 }
 
-void UnkStruct_02143b04::func_v51() {
+void UnkStruct_02143b04::ReactToPlayerSlide() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
@@ -473,4 +473,4 @@ BOOL UnkStruct_02143b04::IsOutsideView() {
     return FALSE;
 }
 
-s32 UnkStruct_02143b04::func_v41() {}
+s32 UnkStruct_02143b04::ReactToHazard() {}

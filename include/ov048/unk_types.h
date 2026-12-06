@@ -91,8 +91,8 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov048_02147fd0();
     void func_ov048_02148238();
     BOOL func_ov048_021482ec(s32 a);

@@ -29,12 +29,12 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v43();
-    virtual void func_v46();
-    virtual void func_v49();
-    virtual void func_v50();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToProjectile();
+    virtual void ReactToPowerThreeContact();
+    virtual void ReactToStomp();
+    virtual void ReactToPlayerPlunge();
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void AdvanceCurrentFunc(s32 a);
     BOOL func_ov050_0214702c(s32 a);
     BOOL func_ov050_02147078(s32 a);

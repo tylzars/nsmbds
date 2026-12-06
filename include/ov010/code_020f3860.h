@@ -58,7 +58,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v54(UnkStruct_020986e0 *a);
+    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
     BOOL AdvanceMoveAndShorten(s32 a);
     BOOL AdvanceEndTimerAlternateOffset(s32 a);
     BOOL AdvanceRotateAndAccelerate(s32 a);

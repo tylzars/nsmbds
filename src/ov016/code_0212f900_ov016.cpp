@@ -133,7 +133,7 @@ BOOL UnkStruct_02133a9c::func_ov016_021333d4(s32 a) {
     return 0;
 }
 
-void UnkStruct_02133a9c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
+void UnkStruct_02133a9c::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
 void UnkStruct_02133a9c::func_ov016_021332a4(UnkStruct_021284e8 *b) {
     if (func_ov011_0212bba4(b) == 1) {
@@ -161,7 +161,7 @@ void UnkStruct_02133a9c::func_ov016_021332a4(UnkStruct_021284e8 *b) {
     }
 }
 
-void UnkStruct_02133a9c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02133a9c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (a == &mUnk_120) {
         mUnk_34c = 0x6e;
         if (mUnk_960 != 0) {
@@ -221,7 +221,7 @@ void UnkStruct_02133a9c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_02133a9c::func_v49() {
+void UnkStruct_02133a9c::ReactToStomp() {
     if (mUnk_977 == 1) {
         mUnk_977 = 0;
         mUnk_981 = mUnk_11e;
@@ -303,9 +303,9 @@ void UnkStruct_02133a9c::func_v49() {
 
 void UnkStruct_02133a9c::func_v47() {}
 
-void UnkStruct_02133a9c::func_v46() {}
+void UnkStruct_02133a9c::ReactToPowerThreeContact() {}
 
-void UnkStruct_02133a9c::func_v50() {
+void UnkStruct_02133a9c::ReactToPlayerPlunge() {
     u32 a;
     if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) (&data_ov016_02133c10))) {
         return;
@@ -400,7 +400,7 @@ void UnkStruct_02133a9c::func_v50() {
     mUnk_978++;
 }
 
-void UnkStruct_02133a9c::func_v43() {
+void UnkStruct_02133a9c::ReactToProjectile() {
     if (mUnk_95e != 0) {
         return;
     }
@@ -415,13 +415,13 @@ void UnkStruct_02133a9c::func_v43() {
     }
 }
 
-void UnkStruct_02133a9c::func_v45() {}
+void UnkStruct_02133a9c::ReactToMovingPlayer() {}
 
-void UnkStruct_02133a9c::func_v44() {}
+void UnkStruct_02133a9c::ReactToPlayerAttack() {}
 
-void UnkStruct_02133a9c::func_v42() {}
+void UnkStruct_02133a9c::ReactToEnemyContact() {}
 
-void UnkStruct_02133a9c::func_v51() {
+void UnkStruct_02133a9c::ReactToPlayerSlide() {
     SetCurrentFunc(&data_ov016_02133bd8);
     u8 i = func_ov000_0209acd4(this, &mUnk_5c);
     UnkStruct_020391e8 v;
@@ -1651,7 +1651,7 @@ BOOL UnkStruct_02133a9c::AdvanceNormalState() {
     return 1;
 }
 
-void UnkStruct_02133a9c::func_v40() {
+void UnkStruct_02133a9c::UpdateScalePulse() {
     u16 r = 0;
     if ((u16) (mUnk_120.mUnk_a0 & 0x80) != 0) {
         r++;

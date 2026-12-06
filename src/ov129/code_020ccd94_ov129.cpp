@@ -53,7 +53,7 @@ s32 UnkStruct_020ccd94::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020ccd94::func_v19(s32 a) {
+void UnkStruct_020ccd94::ResetForStartCode(s32 a) {
     ResetAll();
     SetupPlayersOnGround();
     SetupRandomObstacles();

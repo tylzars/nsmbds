@@ -174,11 +174,11 @@ BOOL UnkStruct_02179194::func_ov068_0217731c(s32 a) {
     return TRUE;
 }
 
-void UnkStruct_02179194::func_v37(UnkStruct_020986e0 *a) {
+void UnkStruct_02179194::StartSlideFromStriker(UnkStruct_020986e0 *a) {
     Unk02179194Fn f = func_ov068_021759a0_inline2();
     BOOL e = mCurrentFunc == f;
     if (e != 0) {
-        UnkStruct_020986e0::func_v37(a);
+        UnkStruct_020986e0::StartSlideFromStriker(a);
         return;
     }
     mUnk_3df = 1;
@@ -187,7 +187,7 @@ void UnkStruct_02179194::func_v37(UnkStruct_020986e0 *a) {
     mUnk_11e = a->mUnk_11e;
     mUnk_581 = 2;
     mUnk_2bd = ((a->mUnk_5c.x - mUnk_5c.x) & 0x80000000) >> 31;
-    func_v38();
+    StartSlide();
     mUnk_3c6[mUnk_11e] = 0;
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;
@@ -222,7 +222,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
         u32 v3 = data_ov000_020ca2c0;
         if (((v3 & 0xa) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[0]) != 0) ||
             ((v3 & 0x14) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[1]) != 0)) {
-            func_v53();
+            StartKnockedUpward();
             return TRUE;
         }
         func_ov000_020a085c();
@@ -242,7 +242,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
                 SetCurrentFunc(func_ov068_021759a0_inline3(), 0);
                 return TRUE;
             }
-            func_v37((UnkStruct_020986e0 *) v4);
+            StartSlideFromStriker((UnkStruct_020986e0 *) v4);
             return TRUE;
         }
         if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
@@ -250,7 +250,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
             return TRUE;
         }
         if (v2.mUnk_04 > -0x40 && v2.mUnk_04 < 0x40) {
-            func_v37((UnkStruct_020986e0 *) v4);
+            StartSlideFromStriker((UnkStruct_020986e0 *) v4);
             return TRUE;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -258,8 +258,8 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
     return TRUE;
 }
 
-void UnkStruct_02179194::func_v38() {
-    UnkStruct_020986e0::func_v38();
+void UnkStruct_02179194::StartSlide() {
+    UnkStruct_020986e0::StartSlide();
     Unk02179194Fn f = func_ov068_021759a0_inline5();
     BOOL e = mCurrentFunc == f;
     if (e != 0) {
@@ -281,8 +281,8 @@ void UnkStruct_02179194::func_v38() {
     }
 }
 
-void UnkStruct_02179194::func_v39() {
-    UnkStruct_020986e0::func_v39();
+void UnkStruct_02179194::StopSlide() {
+    UnkStruct_020986e0::StopSlide();
     mUnk_558.mUnk_00 = mUnk_558.mUnk_00 & ~0x2700000;
     mUnk_564.mUnk_00 = mUnk_564.mUnk_00 & ~0x300000;
     mUnk_570.mUnk_00 = mUnk_570.mUnk_00 & ~0x2700000;
@@ -292,16 +292,16 @@ void UnkStruct_02179194::func_v39() {
     SetCurrentFunc(func_ov068_021759a0_inline6(), 1);
 }
 
-void UnkStruct_02179194::func_v35() {
-    UnkStruct_020986e0::func_v35();
+void UnkStruct_02179194::StartBeingCarried() {
+    UnkStruct_020986e0::StartBeingCarried();
     if (mUnk_57e > 0x60) {
         mUnk_57c = mUnk_57e;
     }
     mUnk_581 = 2;
 }
 
-void UnkStruct_02179194::func_v36() {
-    UnkStruct_020986e0::func_v36();
+void UnkStruct_02179194::StopBeingCarried() {
+    UnkStruct_020986e0::StopBeingCarried();
     mUnk_57c = 0;
 }
 
@@ -312,10 +312,10 @@ BOOL UnkStruct_02179194::AdvanceBeingCarriedState() {
             mUnk_120.func_ov000_020a4658();
             func_02012398(0x70, &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-            func_v62(0, 0x3000, -0x300, 0);
+            StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return TRUE;
         }
-        func_v36();
+        StopBeingCarried();
         mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
         mUnk_580 = 0;
         mUnk_9c.mUnk_04 = 0;
@@ -513,7 +513,7 @@ BOOL UnkStruct_02179194::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_02179194::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02179194::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     u8 v1 = ((mUnk_120.mUnk_3c[0] & 0x80000000) >> 31) ^ 1;
     Unk02179194Fn f1 = func_ov068_021759a0_inline13();
     BOOL e1 = mCurrentFunc == f1;
@@ -571,7 +571,7 @@ miss: {
     if (func_ov000_020a0048((UnkStruct_020a0048 *) b) != 0) {
         return;
     }
-    UnkStruct_020986e0::func_v37(b);
+    UnkStruct_020986e0::StartSlideFromStriker(b);
 }
 }
 
@@ -594,7 +594,7 @@ BOOL UnkStruct_02179194::func_ov068_02175fc0(UnkStruct_020986e0 *a) {
     return FALSE;
 }
 
-void UnkStruct_02179194::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02179194::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = mUnk_120.mUnk_3c[4];
     Unk02179194Fn f1 = func_ov068_021759a0_inline20();
     BOOL e1 = mCurrentFunc == f1;
@@ -644,16 +644,16 @@ s32 UnkStruct_02179194::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_02179194::func_v41() {
+s32 UnkStruct_02179194::ReactToHazard() {
     func_02012398(0x70, &mUnk_5c);
     s32 v1 = mUnk_340;
     if (v1 != 0) {
         if (v1 == 9) {
-            func_v39();
+            StopSlide();
         } else if (v1 == 7) {
             StopBeingThrown();
         } else if (v1 == 5) {
-            func_v36();
+            StopBeingCarried();
         }
         mUnk_340 = 0;
     }
@@ -672,12 +672,12 @@ void UnkStruct_02179194::AdvanceVisualsAfterMove() {
     }
 }
 
-void UnkStruct_02179194::func_v62(s32 a, s32 b, s32 c, u8 d) {
-    UnkStruct_020986e0::func_v62(a, b, c, d);
+void UnkStruct_02179194::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+    UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
     mUnk_581 = 2;
 }
 
-void UnkStruct_02179194::func_v50() {
+void UnkStruct_02179194::ReactToPlayerPlunge() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v3;
     u8 v2 = func_ov000_020a047c((UnkStruct_020986e0 *) v1);
@@ -692,7 +692,7 @@ void UnkStruct_02179194::func_v50() {
     func_02022b64(0xb9, &v3);
     SetCurrentFunc(func_ov068_021759a0_inline24(), 0);
     mUnk_3df = 1;
-    func_v37((UnkStruct_020986e0 *) v1);
+    StartSlideFromStriker((UnkStruct_020986e0 *) v1);
     mUnk_dc.x = data_ov000_020c1f3c[v2];
     mUnk_cc.x = mUnk_dc.x;
 }

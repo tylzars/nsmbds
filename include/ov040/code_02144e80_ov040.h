@@ -19,7 +19,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void StartBeingThrown();
     virtual void StopBeingThrown();
-    virtual s32 func_v41();
+    virtual s32 ReactToHazard();
     void func_ov040_021450e0();
     BOOL func_ov040_021455f0();
     BOOL func_ov040_0214560c();

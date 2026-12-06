@@ -19,8 +19,8 @@ public:
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
-    virtual void func_v19(s32 a);
+    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
+    virtual void ResetForStartCode(s32 a);
     virtual void func_v32();
     virtual s32 func_v33();
     void SetupLayout();

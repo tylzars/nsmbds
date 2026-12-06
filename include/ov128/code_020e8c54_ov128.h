@@ -188,8 +188,8 @@ public:
     void AdvanceStartThenEnterIntro();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
-    virtual void func_v19(s32 a);
+    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
+    virtual void ResetForStartCode(s32 a);
     virtual void func_v29();
 
     /* 2520 */ Roamer mRoamers[16];

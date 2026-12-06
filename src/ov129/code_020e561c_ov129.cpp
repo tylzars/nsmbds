@@ -60,7 +60,7 @@ void RemoveFromCounterAndStartToken(MultiCharacter *character) {
     startPos.StartFallOutCounterRemoveToken(character->func_v3());
 }
 
-void UnkStruct_020e561c::func_v19(s32 a) {
+void UnkStruct_020e561c::ResetForStartCode(s32 a) {
     ShowLocalCharacterIndicator();
     ResetCharacters();
     gFloaterCount = 3;
@@ -95,7 +95,7 @@ void UnkStruct_020e561c::func_v19(s32 a) {
     StartCountdown();
 }
 
-s32 UnkStruct_020e561c::func_v20(s32 a) {
+s32 UnkStruct_020e561c::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
@@ -164,7 +164,7 @@ s32 UnkStruct_020e561c::TryInitOnCreate() {
     SetScreenGap(16);
     mUnk_2950.ResetMarkers();
     mUnk_2950.SetFollowPen(-1);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return TRUE;
 }
 
@@ -581,8 +581,8 @@ void UnkStruct_020e58d4::DrawLiveItem() {
     DrawNumberByDivision(swayedHorizontal + 16, positionVertical, 5, -1, -1, 0, glyphBase);
 }
 
-s32 UnkStruct_020e561c::func_v24() {
-    if (!UnkStruct_020b9ce0::func_v24()) {
+s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
+    if (!UnkStruct_020b9ce0::TryContinueVBlankWrite()) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {

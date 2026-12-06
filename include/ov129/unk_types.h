@@ -154,11 +154,11 @@ public:
     virtual s32 TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 TryPassDrawGate();
-    virtual s32 func_v22();
-    virtual s32 func_v23();
-    virtual s32 func_v24();
-    virtual s32 func_v25();
-    virtual void func_v26();
+    virtual s32 UpdateBeforeGeometryFlush();
+    virtual s32 TryContinueFrameStart();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
+    virtual void StartNextSceneRequest();
     virtual s32 func_v27();
     virtual s32 func_v28();
     virtual void func_v29();
@@ -198,8 +198,8 @@ public:
     virtual s32 TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
-    virtual s32 func_v24();
-    virtual s32 func_v25();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
     virtual s32 func_v27();
     virtual void func_v30();
     void ClearMainOamOnly();
@@ -433,7 +433,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
 
     /* c0 */ MultiPlayer mPlayers[4];
     union {
@@ -556,7 +556,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void WriteZoneTileBlock(s32 a);
     void StopZoneTileBlockAndWrite(s32 a);
     void AdvanceZoneTileBlockImage(s32 a);
@@ -722,7 +722,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void UploadTileCycleImage(s32 a, s32 b);
     void AdvanceTileCycles();
     void ResetTileCycles();

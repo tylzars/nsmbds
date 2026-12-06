@@ -154,11 +154,11 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
             break;
     }
     mRoundCount = roundLimit;
-    func_v19(-1);
+    ResetForStartCode(-1);
     return TRUE;
 }
 
-void UnkStruct_020d917c::func_v19(s32 startCode) {
+void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
     if (startCode == 0) {
         mShownRoundIndex++;
     }
@@ -227,7 +227,7 @@ BOOL UnkStruct_020d917c::DoesAnotherRoundRemain() {
     return mRoundIndex < mRoundCount ? TRUE : FALSE;
 }
 
-s32 UnkStruct_020d917c::func_v20(s32 requestCode) {
+s32 UnkStruct_020d917c::TryAllowSceneFinish(s32 requestCode) {
     if (func_02043750(requestCode, 13, 16) != 0 || requestCode == 12) {
         return 1;
     }
@@ -240,7 +240,7 @@ s32 UnkStruct_020d917c::func_v20(s32 requestCode) {
     return 0;
 }
 
-void UnkStruct_020d917c::func_v21() {}
+void UnkStruct_020d917c::NotifyDealCycleReached() {}
 
 s32 UnkStruct_020d917c::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();

@@ -94,14 +94,14 @@ BOOL UnkStruct_0216d030::func_ov054_02154c14() {
     return TRUE;
 }
 
-void UnkStruct_0216d030::func_v42() {
+void UnkStruct_0216d030::ReactToEnemyContact() {
     if (mUnk_120.mUnk_a7 == -1) {
         return;
     }
     func_ov054_02154c4c();
 }
 
-s32 UnkStruct_0216d030::func_v41() {}
+s32 UnkStruct_0216d030::ReactToHazard() {}
 
 BOOL UnkStruct_0216d030::func_ov054_02154b8c(UnkStruct_02039208 *a, Unk0216d030A *b, s32 c) {
     UnkStruct_020391e8 q;

@@ -47,7 +47,7 @@ void UnkStruct_02173e1c::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02173e1c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02173e1c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (mUnk_340 == 2) {
         return;
     }
@@ -56,7 +56,7 @@ void UnkStruct_02173e1c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         if (v1 == 2) {
             return;
         }
-        func_v62(0, 0, -0x300, 1);
+        StartDefeatedFlight(0, 0, -0x300, 1);
         func_ov000_0209cfc4(b);
         return;
     }
@@ -70,24 +70,24 @@ void UnkStruct_02173e1c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
 }
 
-void UnkStruct_02173e1c::func_v49() {
+void UnkStruct_02173e1c::ReactToStomp() {
     mUnk_120.func_ov000_020a4658();
     mUnk_4bc.func_ov000_020a4658();
 }
 
-void UnkStruct_02173e1c::func_v42() {
+void UnkStruct_02173e1c::ReactToEnemyContact() {
     mUnk_4bc.func_ov000_020a4658();
-    UnkStruct_020986e0::func_v42();
+    UnkStruct_020986e0::ReactToEnemyContact();
 }
 
-void UnkStruct_02173e1c::func_v43() {
+void UnkStruct_02173e1c::ReactToProjectile() {
     mUnk_4bc.func_ov000_020a4658();
-    UnkStruct_020986e0::func_v43();
+    UnkStruct_020986e0::ReactToProjectile();
 }
 
-void UnkStruct_02173e1c::func_v46() {
+void UnkStruct_02173e1c::ReactToPowerThreeContact() {
     mUnk_4bc.func_ov000_020a4658();
-    UnkStruct_020986e0::func_v46();
+    UnkStruct_020986e0::ReactToPowerThreeContact();
 }
 
 void UnkStruct_02173e1c::func_v48() {
@@ -95,14 +95,14 @@ void UnkStruct_02173e1c::func_v48() {
     UnkStruct_020986e0::func_v48();
 }
 
-void UnkStruct_02173e1c::func_v50() {
+void UnkStruct_02173e1c::ReactToPlayerPlunge() {
     mUnk_4bc.func_ov000_020a4658();
-    UnkStruct_020986e0::func_v50();
+    UnkStruct_020986e0::ReactToPlayerPlunge();
 }
 
-void UnkStruct_02173e1c::func_v51() {
+void UnkStruct_02173e1c::ReactToPlayerSlide() {
     mUnk_4bc.func_ov000_020a4658();
-    UnkStruct_020986e0::func_v51();
+    UnkStruct_020986e0::ReactToPlayerSlide();
 }
 
 void UnkStruct_02173e1c::func_ov056_02174e90() {

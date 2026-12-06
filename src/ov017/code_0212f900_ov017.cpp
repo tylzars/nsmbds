@@ -100,9 +100,9 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_02132e04() {
     return r;
 }
 
-void UnkStruct_ov017_0212f900::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
+void UnkStruct_ov017_0212f900::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
-void UnkStruct_ov017_0212f900::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_ov017_0212f900::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s8 s = ((UnkStruct_021284e8 *) b)->mPower;
     if (func_ov017_021325a4_inline(s, 3)) {
         mUnk_582 = b->mUnk_11e;
@@ -158,7 +158,7 @@ void UnkStruct_ov017_0212f900::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e
     mUnk_49e = data_ov017_02133898[k];
 }
 
-void UnkStruct_ov017_0212f900::func_v49() {
+void UnkStruct_ov017_0212f900::ReactToStomp() {
     if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) (&data_ov017_02133e88))) {
         return;
     }
@@ -249,9 +249,9 @@ void UnkStruct_ov017_0212f900::func_v49() {
 
 void UnkStruct_ov017_0212f900::func_v47() {}
 
-void UnkStruct_ov017_0212f900::func_v46() {}
+void UnkStruct_ov017_0212f900::ReactToPowerThreeContact() {}
 
-void UnkStruct_ov017_0212f900::func_v50() {
+void UnkStruct_ov017_0212f900::ReactToPlayerPlunge() {
     if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e88)) {
         return;
     }
@@ -319,7 +319,7 @@ void UnkStruct_ov017_0212f900::func_v50() {
     mUnk_57e++;
 }
 
-void UnkStruct_ov017_0212f900::func_v43() {
+void UnkStruct_ov017_0212f900::ReactToProjectile() {
     if (mUnk_55e != 0) {
         return;
     }
@@ -335,13 +335,13 @@ void UnkStruct_ov017_0212f900::func_v43() {
     mUnk_55a = 1;
 }
 
-void UnkStruct_ov017_0212f900::func_v45() {}
+void UnkStruct_ov017_0212f900::ReactToMovingPlayer() {}
 
-void UnkStruct_ov017_0212f900::func_v44() {}
+void UnkStruct_ov017_0212f900::ReactToPlayerAttack() {}
 
-void UnkStruct_ov017_0212f900::func_v42() {}
+void UnkStruct_ov017_0212f900::ReactToEnemyContact() {}
 
-void UnkStruct_ov017_0212f900::func_v51() {
+void UnkStruct_ov017_0212f900::ReactToPlayerSlide() {
     mSavedFuncEntry = mCurrentFuncEntry;
     SetCurrentFunc(&data_ov017_02133e58);
     UnkStruct_020391e8 v;

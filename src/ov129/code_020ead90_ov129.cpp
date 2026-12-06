@@ -207,7 +207,7 @@ s32 UnkStruct_020ead90::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020ead90::func_v19(s32 a) {
+void UnkStruct_020ead90::ResetForStartCode(s32 a) {
     ResetCardsAndCounters();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mState = 0;

@@ -457,7 +457,7 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020ee5b0::func_v19(s32 a) {
+void UnkStruct_020ee5b0::ResetForStartCode(s32 a) {
     SetLatestValueAndBeatBestIfLive(0);
     ResetGame();
     if (a != 19) {
@@ -474,15 +474,15 @@ s32 UnkStruct_020ee5b0::Release() {
     return 1;
 }
 
-s32 UnkStruct_020ee5b0::func_v23() {
-    return UnkStruct_020bb3b4::func_v23() != 0;
+s32 UnkStruct_020ee5b0::TryContinueFrameStart() {
+    return UnkStruct_020bb3b4::TryContinueFrameStart() != 0;
 }
 
-s32 UnkStruct_020ee5b0::func_v25() {
-    return UnkStruct_020bb3b4::func_v25() != 0;
+s32 UnkStruct_020ee5b0::UpdateOnVBlank() {
+    return UnkStruct_020bb3b4::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_020ee5b0::func_v24() {
+s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
     if (func_v28() == 0) {
         if (mMainOnBottom == 0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -506,7 +506,7 @@ s32 UnkStruct_020ee5b0::func_v24() {
             reg_G2S_DB_BG3OFS = (mScrollPos.mUnk_08 >> 12) << 16 & 0x1ff0000;
         }
     }
-    return UnkStruct_020bb3b4::func_v24() != 0;
+    return UnkStruct_020bb3b4::TryContinueVBlankWrite() != 0;
 }
 
 s32 UnkStruct_020ee5b0::AdvanceOnExecute() {

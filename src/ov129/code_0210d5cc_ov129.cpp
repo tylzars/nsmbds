@@ -587,7 +587,7 @@ s32 UnkStruct_0210d5cc::TryInitOnCreate() {
     func_020087c0(fileData);
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
@@ -669,7 +669,7 @@ void UnkStruct_0210d5cc::DrawCountdown() {
     DrawFourDigitNumberWithMatrix(128, 96, seconds, -1, -1, 0x800, 0, 0);
 }
 
-void UnkStruct_0210d5cc::func_v19(s32 a) {
+void UnkStruct_0210d5cc::ResetForStartCode(s32 a) {
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mEntriesAndCounters.SetSixDigitDrawAndGlyphBases();
     HideCounterIfLive(-1);

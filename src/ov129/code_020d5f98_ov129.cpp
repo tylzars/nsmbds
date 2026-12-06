@@ -125,11 +125,11 @@ s32 UnkStruct_020d9000::TryInitOnCreate() {
             break;
     }
     mRoundCount = roundCount;
-    func_v19(-1);
+    ResetForStartCode(-1);
     return TRUE;
 }
 
-void UnkStruct_020d9000::func_v19(s32 startCode) {
+void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
     if (startCode == 0) {
         mShownRoundIndex++;
     }
@@ -197,7 +197,7 @@ BOOL UnkStruct_020d9000::DoesAnotherRoundRemain() {
     return mRoundIndex < mRoundCount ? TRUE : FALSE;
 }
 
-s32 UnkStruct_020d9000::func_v20(s32 requestCode) {
+s32 UnkStruct_020d9000::TryAllowSceneFinish(s32 requestCode) {
     if (func_02043750(requestCode, 13, 16) != 0 || requestCode == 12) {
         return 1;
     }
@@ -211,7 +211,7 @@ s32 UnkStruct_020d9000::func_v20(s32 requestCode) {
     return 0;
 }
 
-void UnkStruct_020d9000::func_v21() {}
+void UnkStruct_020d9000::NotifyDealCycleReached() {}
 
 s32 UnkStruct_020d9000::AdvanceOnExecute() {
     mAdvanceFrames++;

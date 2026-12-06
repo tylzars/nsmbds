@@ -36,7 +36,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual BOOL func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     void InitCycleFrames();
     void InitColliders();
     void InitCurves();

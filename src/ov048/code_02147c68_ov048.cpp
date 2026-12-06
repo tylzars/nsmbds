@@ -48,7 +48,7 @@ void UnkStruct_02148a5c::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02148a5c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02148a5c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (func_ov048_02148524_inline((UnkStruct_021284e8 *) b)) {
         return;
     }
@@ -60,7 +60,7 @@ void UnkStruct_02148a5c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_02148a5c::func_v51() {
+void UnkStruct_02148a5c::ReactToPlayerSlide() {
     func_02020608(mUnk_11e)->TryTakeDamage(this, 0, 0x4000, 0);
 }
 

@@ -36,7 +36,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
-    virtual s32 func_v41();
+    virtual s32 ReactToHazard();
     BOOL TryInitOnCreate();
     BOOL func_ov010_020d1fd8();
     void func_ov010_020d2090();

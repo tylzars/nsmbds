@@ -89,7 +89,7 @@ void UnkStruct_020d0be4::AdvanceHandlerFuncOrDefault() {
     (this->*mHandlerFunc)();
 }
 
-s32 UnkStruct_020d0be4::func_v41() {
+s32 UnkStruct_020d0be4::ReactToHazard() {
     if (mHolding != 0) {
         return;
     }

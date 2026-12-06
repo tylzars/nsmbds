@@ -284,7 +284,7 @@ s32 UnkStruct_020e6064::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020e6064::func_v19(s32 a) {
+void UnkStruct_020e6064::ResetForStartCode(s32 a) {
     UnkStruct_020e1544 *v1 = (UnkStruct_020e1544 *) this;
     v1->mStep = 0;
     if (a == 16) {

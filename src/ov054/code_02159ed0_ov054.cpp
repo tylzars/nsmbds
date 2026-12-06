@@ -627,8 +627,8 @@ s32 UnkStruct_0216ded8::Release() {
     return 1;
 }
 
-void UnkStruct_0216ded8::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
+void UnkStruct_0216ded8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
-BOOL UnkStruct_0216ded8::func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL UnkStruct_0216ded8::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return 1;
 }

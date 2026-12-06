@@ -288,7 +288,7 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
     if (gActiveScene == 0) {
         return;
     }
-    gActiveScene->func_v21();
+    gActiveScene->NotifyDealCycleReached();
 }
 
 void UnkStruct_0209dcac::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {

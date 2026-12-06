@@ -93,7 +93,7 @@ public:
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void func_ov129_020e770c();
     void AdvanceTouchLockouts();
     void StartTouchLockout(s32 a, s32 b, s32 c);

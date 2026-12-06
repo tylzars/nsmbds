@@ -241,7 +241,7 @@ s32 UnkStruct_0217b728::Release() {
     return TRUE;
 }
 
-void UnkStruct_0217b728::func_v43() {
+void UnkStruct_0217b728::ReactToProjectile() {
     mUnk_5fb = 1;
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     if (mUnk_0c == 99) {
@@ -267,12 +267,12 @@ void UnkStruct_0217b728::func_v48() {
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 
-void UnkStruct_0217b728::func_v42() {
+void UnkStruct_0217b728::ReactToEnemyContact() {
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
     func_02012398(0x7b, &mUnk_5c);
 }
 
-void UnkStruct_0217b728::func_v44() {
+void UnkStruct_0217b728::ReactToPlayerAttack() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     if (v1->mUnk_7b9 < 10) {
         v1->mUnk_7b9 = v1->mUnk_7b9 + 1;
@@ -286,10 +286,10 @@ void UnkStruct_0217b728::func_v44() {
 }
 
 void UnkStruct_0217b728::func_v47() {
-    func_v46();
+    ReactToPowerThreeContact();
 }
 
-void UnkStruct_0217b728::func_v46() {
+void UnkStruct_0217b728::ReactToPowerThreeContact() {
     func_02020608(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
@@ -298,7 +298,7 @@ void UnkStruct_0217b728::func_v46() {
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
 
-void UnkStruct_0217b728::func_v51() {
+void UnkStruct_0217b728::ReactToPlayerSlide() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_02012398(0x7b, &mUnk_5c);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
@@ -330,4 +330,4 @@ BOOL UnkStruct_0217b728::IsOutsideView() {
     return FALSE;
 }
 
-s32 UnkStruct_0217b728::func_v41() {}
+s32 UnkStruct_0217b728::ReactToHazard() {}

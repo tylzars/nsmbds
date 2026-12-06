@@ -38,14 +38,14 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v42();
-    virtual void func_v43();
-    virtual void func_v44();
-    virtual void func_v45();
-    virtual void func_v46();
-    virtual void func_v49();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToEnemyContact();
+    virtual void ReactToProjectile();
+    virtual void ReactToPlayerAttack();
+    virtual void ReactToMovingPlayer();
+    virtual void ReactToPowerThreeContact();
+    virtual void ReactToStomp();
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov070_02176770(s32 a);
     BOOL func_ov070_02176808(s32 a);
     BOOL func_ov070_02176904(s32 a);
@@ -81,10 +81,10 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v44();
-    virtual void func_v46();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToPlayerAttack();
+    virtual void ReactToPowerThreeContact();
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov070_02177314();
     void func_ov070_02177108(s32 a);
 

@@ -1112,7 +1112,7 @@ s32 UnkStruct_0218ba40::Release() {
     return TRUE;
 }
 
-void UnkStruct_0218ba40::func_v49() {
+void UnkStruct_0218ba40::ReactToStomp() {
     func_ov000_02099884(1);
 }
 

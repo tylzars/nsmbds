@@ -152,11 +152,11 @@ s32 UnkStruct_020c970c::TryInitOnCreate() {
     gThirdKindX = 128;
     gThirdKindY = 160;
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
-void UnkStruct_020c970c::func_v19(s32 a) {
+void UnkStruct_020c970c::ResetForStartCode(s32 a) {
     mHandedOutCardCount = 0;
     mHandlerFunc = &UnkStruct_020c970c::StartAdvanceUntilPlayerCycleEnds;
     mPlacedCardCount = 0;
@@ -209,7 +209,7 @@ BOOL UnkStruct_020c970c::IsAnotherRoundAllowed() {
     return (u32) mScoredRoundCount < roundLimit;
 }
 
-s32 UnkStruct_020c970c::func_v20(s32 a) {
+s32 UnkStruct_020c970c::TryAllowSceneFinish(s32 a) {
     if (func_02043750(a, 13, 16) || a == 12) {
         return 1;
     }
@@ -312,7 +312,7 @@ UnkStruct_020c984c *UnkStruct_020c970c::PopDeckCard() {
     return topCard;
 }
 
-void UnkStruct_020c970c::func_v21() {}
+void UnkStruct_020c970c::NotifyDealCycleReached() {}
 
 s32 UnkStruct_020c970c::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
@@ -1017,11 +1017,11 @@ void UnkStruct_020c970c::AdvanceTimersThenNextRoundOrEnd() {
     }
     if (IsAnotherRoundAllowed()) {
         if (mIsTie == 1) {
-            func_v19(3);
+            ResetForStartCode(3);
         } else if (mIsWinnerByPlayer[data_020887f0] == 1) {
-            func_v19(1);
+            ResetForStartCode(1);
         } else {
-            func_v19(2);
+            ResetForStartCode(2);
         }
         mRoundIndex++;
     } else {

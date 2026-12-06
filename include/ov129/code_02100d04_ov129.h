@@ -40,9 +40,9 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual s32 func_v20(s32 a);
-    virtual void func_v21();
+    virtual void ResetForStartCode(s32 a);
+    virtual s32 TryAllowSceneFinish(s32 a);
+    virtual void NotifyDealCycleReached();
     BOOL IsOutOfCards(s32 a);
     BOOL IsRankAdjacent(DraggableCard *a, DraggableCard *b);
     BOOL IsAnyHandCardPlayable();

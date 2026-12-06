@@ -273,7 +273,7 @@ s32 UnkStruct_020e6094::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_020e6094::func_v19(s32 isReset) {
+void UnkStruct_020e6094::ResetForStartCode(s32 isReset) {
     if (isReset == 0) {
         mUnk_64 = mUnk_64 + 1;
         if ((u32) mUnk_64 > 9998) {

@@ -48,9 +48,9 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual s32 func_v20(s32 a);
-    virtual void func_v21();
+    virtual void ResetForStartCode(s32 a);
+    virtual s32 TryAllowSceneFinish(s32 a);
+    virtual void NotifyDealCycleReached();
     void ShowPlayerBanner(s32 a);
     void AddDeckCardToHand(s32 a);
     BOOL IsPressedOnDoneButton(s32 a);

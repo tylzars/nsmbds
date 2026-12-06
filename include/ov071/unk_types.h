@@ -46,7 +46,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02177cb0(s32 a);
     BOOL func_ov071_02177d48(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
@@ -81,10 +81,10 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v49();
-    virtual BOOL func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToStomp();
+    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02178824(s32 a);
     BOOL func_ov071_0217892c(s32 a);
     void func_ov071_02178534();
@@ -120,7 +120,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02175cc4();
     BOOL func_ov071_02176184();
     BOOL func_ov071_02176298();

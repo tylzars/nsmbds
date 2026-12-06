@@ -32,10 +32,10 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v43();
-    virtual void func_v50();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToProjectile();
+    virtual void ReactToPlayerPlunge();
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov018_0212fb84();
     void func_ov018_0212fbd4();
     void func_ov018_0212ff8c();

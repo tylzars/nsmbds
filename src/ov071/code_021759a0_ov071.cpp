@@ -88,7 +88,7 @@ void UnkStruct_02179398::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02179398::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02179398::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     UnkStruct_02179398 *v1 = (UnkStruct_02179398 *) a->mUnk_04;
     if (func_ov071_021772e4_inline(b)) {
         return;

@@ -153,7 +153,7 @@ BOOL UnkStruct_02179434::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_02179434::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02179434::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     Unk02179434Fn f = &UnkStruct_02179434::func_ov068_02178c78;
     BOOL e = mCurrentFunc == f;
     if (e != 0) {

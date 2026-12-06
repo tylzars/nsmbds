@@ -24,11 +24,11 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual BOOL AdvanceDefeatedFlightState();
-    virtual void func_v43();
-    virtual void func_v49();
-    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
+    virtual void ReactToProjectile();
+    virtual void ReactToStomp();
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov026_0213c5e4(UnkStruct_020986e0 *a);
     BOOL func_ov026_0213ca74();
     BOOL func_ov026_0213cb64();

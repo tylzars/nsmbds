@@ -58,9 +58,9 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual BOOL func_v20(s32 a);
-    virtual void func_v21();
+    virtual void ResetForStartCode(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void NotifyDealCycleReached();
     void AdvanceCloseRevealCards();
     void AdvanceOpenRevealCards();
     void func_ov128_020da6bc();

@@ -64,7 +64,7 @@ void UnkStruct_021469c4::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-s32 UnkStruct_021469c4::func_v41() {
+s32 UnkStruct_021469c4::ReactToHazard() {
     mUnk_cc.y = 0x2000;
 }
 

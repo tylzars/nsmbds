@@ -276,7 +276,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void DrawRockers();
     void AdvanceRockers();
     void AddRockers();

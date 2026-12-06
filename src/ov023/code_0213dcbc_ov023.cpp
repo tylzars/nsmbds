@@ -305,16 +305,16 @@ s32 UnkStruct_0213ed58::Release() {
     return TRUE;
 }
 
-void UnkStruct_0213ed58::func_v56() {}
+void UnkStruct_0213ed58::NudgeUpLight() {}
 
-void UnkStruct_0213ed58::func_v62(s32 a, s32 b, s32 c, u8 d) {
-    UnkStruct_020986e0::func_v62(a, b, c, d);
+void UnkStruct_0213ed58::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+    UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e0fc, 0);
 }
 
-void UnkStruct_0213ed58::func_v63(s32 a, s32 b, s32 c) {
-    UnkStruct_020986e0::func_v63(a, b, c);
+void UnkStruct_0213ed58::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
+    UnkStruct_020986e0::StartDefeatedFlightWithSound(a, b, c);
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e0fc, 0);
 }

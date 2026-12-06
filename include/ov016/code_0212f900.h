@@ -32,7 +32,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v40();
+    virtual void UpdateScalePulse();
     void RefreshNodePositionsAfterDraw();
     void func_ov016_021302b8(NNSG3dSbcCallBackFunc a);
     void func_ov016_02130368(void *a);
@@ -67,18 +67,18 @@ public:
     BOOL func_ov016_02132454();
     void func_ov016_02132578();
     s32 func_ov016_021327a0();
-    void func_v51();
-    void func_v42();
-    void func_v44();
-    void func_v45();
-    void func_v43();
-    void func_v50();
-    void func_v46();
+    void ReactToPlayerSlide();
+    void ReactToEnemyContact();
+    void ReactToPlayerAttack();
+    void ReactToMovingPlayer();
+    void ReactToProjectile();
+    void ReactToPlayerPlunge();
+    void ReactToPowerThreeContact();
     void func_v47();
-    void func_v49();
-    void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    void ReactToStomp();
+    void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov016_021332a4(UnkStruct_021284e8 *b);
-    void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov016_021333d4(s32 a);
 
     /* 4bc */ UnkStruct_02019948 mUnk_4bc;

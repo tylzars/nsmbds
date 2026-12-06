@@ -27,11 +27,11 @@ public:
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v44();
-    virtual void func_v49();
-    virtual void func_v50();
-    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToPlayerAttack();
+    virtual void ReactToStomp();
+    virtual void ReactToPlayerPlunge();
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void RefreshNodePositionsAfterDraw();
     void func_ov024_0213c520(NNSG3dSbcCallBackFunc a);
     void func_ov024_0213c5b4(void *a);

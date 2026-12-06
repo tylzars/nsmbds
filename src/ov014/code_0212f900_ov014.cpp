@@ -211,7 +211,7 @@ void UnkStruct_021330fc::AdvanceCurrentFuncOrDefault(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void UnkStruct_021330fc::func_v40() {
+void UnkStruct_021330fc::UpdateScalePulse() {
     UnkStruct_020986e0 *p = this;
     if ((u16) (mUnk_120.mUnk_a0 & 0x80) != 0 || (u16) (mUnk_4e8.mUnk_a0 & 0x80) != 0) {
         p->mUnk_3bc = 0x18;
@@ -443,7 +443,7 @@ void UnkStruct_021330fc::func_ov014_02132264() {
         UnkStruct_020986e0 *p = this;
         p->mUnk_3bc = 0x18;
         p->mUnk_3a8 = 0x1000;
-        UnkStruct_021330fc::func_v43();
+        UnkStruct_021330fc::ReactToProjectile();
     }
 }
 
@@ -526,7 +526,7 @@ void UnkStruct_021330fc::func_ov014_02132080() {
     mUnk_7a2 = 0x40;
 }
 
-void UnkStruct_021330fc::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_021330fc::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (func_ov011_0212bba4(b) == 1) {
         u8 k = func_ov000_0209acd4(this, &mUnk_5c);
         UnkStruct_020391e8 w;
@@ -548,9 +548,9 @@ void UnkStruct_021330fc::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_021330fc::func_v49() {}
+void UnkStruct_021330fc::ReactToStomp() {}
 
-void UnkStruct_021330fc::func_v43() {
+void UnkStruct_021330fc::ReactToProjectile() {
     if (mUnk_7a2 != 0) {
         return;
     }
@@ -563,13 +563,13 @@ void UnkStruct_021330fc::func_v43() {
     }
 }
 
-void UnkStruct_021330fc::func_v44() {
+void UnkStruct_021330fc::ReactToPlayerAttack() {
     func_ov014_021321a4();
     SetCurrentFunc(func_ov014_0212f900_inline13(), 0);
     func_02012398(0x134, &mUnk_5c);
 }
 
-void UnkStruct_021330fc::func_v46() {
+void UnkStruct_021330fc::ReactToPowerThreeContact() {
     UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_02020608(mUnk_11e);
     if (mUnk_77e != 0) {
         return;
@@ -604,13 +604,13 @@ void UnkStruct_021330fc::func_v46() {
 
 void UnkStruct_021330fc::func_v47() {}
 
-void UnkStruct_021330fc::func_v42() {}
+void UnkStruct_021330fc::ReactToEnemyContact() {}
 
-void UnkStruct_021330fc::func_v45() {}
+void UnkStruct_021330fc::ReactToMovingPlayer() {}
 
-void UnkStruct_021330fc::func_v50() {}
+void UnkStruct_021330fc::ReactToPlayerPlunge() {}
 
-void UnkStruct_021330fc::func_v51() {
+void UnkStruct_021330fc::ReactToPlayerSlide() {
     func_ov014_02132080();
     mUnk_786 += 90;
     func_02012398(0x1ae, &mUnk_5c);
@@ -620,7 +620,7 @@ void UnkStruct_021330fc::func_v51() {
     } else {
         func_02012398(0x70, &mUnk_5c);
     }
-    UnkStruct_021330fc::func_v46();
+    UnkStruct_021330fc::ReactToPowerThreeContact();
 }
 
 void UnkStruct_021330fc::func_ov014_02131a18() {

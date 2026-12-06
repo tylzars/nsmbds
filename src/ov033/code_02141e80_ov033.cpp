@@ -652,18 +652,18 @@ BOOL UnkStruct_021446e4::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_021446e4::func_v63(s32 a, s32 b, s32 c) {
+void UnkStruct_021446e4::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
     for (s32 i = 0; i < 5; i++) {
         mUnk_13d0[i].func_ov000_020a4658();
     }
-    UnkStruct_020986e0::func_v63(a, b, c);
+    UnkStruct_020986e0::StartDefeatedFlightWithSound(a, b, c);
 }
 
-void UnkStruct_021446e4::func_v62(s32 a, s32 b, s32 c, u8 d) {
+void UnkStruct_021446e4::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     for (s32 i = 0; i < 5; i++) {
         mUnk_13d0[i].func_ov000_020a4658();
     }
-    UnkStruct_020986e0::func_v62(a, b, c, d);
+    UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
 }
 
 BOOL UnkStruct_021446e4::AdvanceDefeatedFlightState() {
@@ -683,7 +683,7 @@ BOOL UnkStruct_021446e4::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void UnkStruct_021446e4::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_021446e4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b;
     s32 v2 = v1->mUnk_6bc->mUnk_20 + 0x480;
     if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline12()) ||
@@ -731,7 +731,7 @@ void UnkStruct_021446e4::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_021446e4::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_021446e4::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = a->mUnk_3c[4];
     if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline19()) &&
         !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline20())) {
@@ -754,7 +754,7 @@ void UnkStruct_021446e4::AdvanceVisualsAfterMove() {
     func_ov033_02142e20();
 }
 
-void UnkStruct_021446e4::func_v40() {
+void UnkStruct_021446e4::UpdateScalePulse() {
     s32 i;
     for (i = 0; i < 5; i++) {
         if ((u16) (mUnk_13d0[i].mUnk_a0 & 0x80) != 0) {
@@ -825,21 +825,21 @@ s32 UnkStruct_021446e4::Release() {
     return TRUE;
 }
 
-void UnkStruct_021446e4::func_v42() {
+void UnkStruct_021446e4::ReactToEnemyContact() {
     mUnk_2bd = mUnk_3ee;
     mUnk_dc.y = -0x4000;
-    func_v62(0, 0x5000, -0x300, 0);
+    StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 
-void UnkStruct_021446e4::func_v43() {
+void UnkStruct_021446e4::ReactToProjectile() {
     mUnk_2bd = mUnk_3ee;
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_02012398(0x70, &mUnk_5c);
     mUnk_dc.y = -0x4000;
-    func_v62(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
+    StartDefeatedFlight(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
 }
 
-void UnkStruct_021446e4::func_v44() {
+void UnkStruct_021446e4::ReactToPlayerAttack() {
     UnkStruct_021284e8 *v2 = func_02020608(mUnk_11e);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     UnkStruct_02039208 v1(mUnk_5c);
@@ -853,10 +853,10 @@ void UnkStruct_021446e4::func_v44() {
     }
     func_ov000_0209ab90(v2->mUnk_7b9, v3->x, v3->y, mUnk_11e);
     func_02012398(0x70, &v1);
-    func_v62(0, 0x5000, -0x300, 0);
+    StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 
-void UnkStruct_021446e4::func_v46() {
+void UnkStruct_021446e4::ReactToPowerThreeContact() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
@@ -867,10 +867,10 @@ void UnkStruct_021446e4::func_v46() {
     } else if (v2 < -0x6000) {
         v2 = -0x6000;
     }
-    func_v63(v2, 0x3000, -0x300);
+    StartDefeatedFlightWithSound(v2, 0x3000, -0x300);
 }
 
-void UnkStruct_021446e4::func_v50() {
+void UnkStruct_021446e4::ReactToPlayerPlunge() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     s32 v2 = v1->mUnk_6bc->mUnk_20 + 0x480;
     if (mUnk_402 < 1) {
@@ -894,7 +894,7 @@ BOOL UnkStruct_021446e4::IsOutsideView() {
     return mUnk_403 == 0x1f;
 }
 
-s32 UnkStruct_021446e4::func_v41() {
+s32 UnkStruct_021446e4::ReactToHazard() {
     if (mUnk_402 < 1) {
         mUnk_402 = mUnk_402 + 1;
         for (s32 i = 0; i < 5; i++) {

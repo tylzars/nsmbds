@@ -19,7 +19,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v43();
+    virtual void ReactToProjectile();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov040_021421cc();
     BOOL func_ov040_02142620();

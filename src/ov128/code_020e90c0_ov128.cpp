@@ -154,7 +154,7 @@ s32 UnkStruct_020e90c0::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020e90c0::func_v19(s32 isReset) {
+void UnkStruct_020e90c0::ResetForStartCode(s32 isReset) {
     if (isReset == 0) {
         mUnk_64++;
         if ((u32) mUnk_64 > 0x270e) {
@@ -185,7 +185,7 @@ void UnkStruct_020e90c0::func_v29() {
     RemoveButtonsOfKind(8);
 }
 
-void UnkStruct_020e90c0::func_v18(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
+void UnkStruct_020e90c0::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
     s32 pixelColumn;
     s32 pixelRow;
     u32 rowBits;

@@ -162,7 +162,7 @@ BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
             return TRUE;
         }
-        if (v2->func_v59(a, b) != 0) {
+        if (v2->TryClaimContactFromPlayer(a, b) != 0) {
             a->mUnk_a6 = a->mUnk_a6 | 2;
             return TRUE;
         }
@@ -280,7 +280,7 @@ s32 UnkStruct_0218dfbc::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_0218dfbc::func_v41() {}
+s32 UnkStruct_0218dfbc::ReactToHazard() {}
 
 const Unk0216c014 data_ov121_0218decc = {1, -0x8000, 0x7000, {0}};
 const s16 gVelocityXByIndexAndSide[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};

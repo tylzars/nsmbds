@@ -43,14 +43,14 @@ void UnkStruct_0213f93c::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0213f93c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0213f93c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (func_ov011_0212bba4(b) == 1) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-void UnkStruct_0213f93c::func_v51() {}
+void UnkStruct_0213f93c::ReactToPlayerSlide() {}
 
 BOOL UnkStruct_0213f93c::func_ov024_0213ecc0() {
     s8 v1 = mCurrentFuncStep;

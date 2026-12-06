@@ -149,7 +149,7 @@ s32 UnkStruct_020c8224::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020c8224::func_v19(s32 a) {
+void UnkStruct_020c8224::ResetForStartCode(s32 a) {
     if (a == 0) {
         if ((u32) mUnk_64 < 0x7cf) {
             mUnk_64++;
@@ -1199,7 +1199,7 @@ void UnkStruct_020c8224::RefreshSpeedUpFromTouch() {
     }
 }
 
-void UnkStruct_020c8224::func_v18(s32 a, s32 b, s32 c, s32 d) {
+void UnkStruct_020c8224::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     s32 j;
     if (mIsProbingLine == 1) {
         if (mInkMap[a][b + 192] >= 3) {
@@ -1243,7 +1243,7 @@ void UnkStruct_020c8224::func_v18(s32 a, s32 b, s32 c, s32 d) {
         return;
     }
     if (mIsWritingInk == 1) {
-        UnkStruct_02099be0::func_v18(a, b, c, 4);
+        UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
         if (a < 0 || a >= 256 || b < -192 || b >= 152) {
             return;
         }
@@ -1251,18 +1251,18 @@ void UnkStruct_020c8224::func_v18(s32 a, s32 b, s32 c, s32 d) {
         return;
     }
     if (mHasBridgeSecond == 1) {
-        UnkStruct_02099be0::func_v18(a, b, c, 2);
+        UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
         return;
     }
     s32 g = b + 192;
     if (mIsDrawingLayout != 0) {
-        UnkStruct_02099be0::func_v18(a, b, c, 4);
+        UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
         if (a >= 0 && a < 256 && g >= 0 && g < 344) {
             mInkMap[a][g] = mInkId;
         }
     } else {
         if (a < 0 || a >= 256 || g < 0 || g >= 344) {
-            UnkStruct_02099be0::func_v18(a, b, c, 4);
+            UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
             return;
         }
         if (a == 32 || a == 96 || a == 160 || a == 224) {
@@ -1287,7 +1287,7 @@ void UnkStruct_020c8224::func_v18(s32 a, s32 b, s32 c, s32 d) {
             return;
         }
         if (mHasBridgeFirst == 0) {
-            UnkStruct_02099be0::func_v18(a, b, c, 2);
+            UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
             return;
         }
         u8 h = mStrokeMap[a][g];
@@ -1298,7 +1298,7 @@ void UnkStruct_020c8224::func_v18(s32 a, s32 b, s32 c, s32 d) {
             return;
         }
     }
-    UnkStruct_02099be0::func_v18(a, b, c, 2);
+    UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
     mStrokeMap[a][g] = mInkId;
 }
 

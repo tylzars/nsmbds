@@ -101,17 +101,17 @@ public:
     void AdvanceCurrentFuncOrDefault();
     void SetCurrentFuncOnly(Unk0212f900Fn *a);
     BOOL SetCurrentFunc(Unk0212f900Fn *a);
-    virtual void func_v42();
-    virtual void func_v43();
-    virtual void func_v44();
-    virtual void func_v45();
-    virtual void func_v46();
+    virtual void ReactToEnemyContact();
+    virtual void ReactToProjectile();
+    virtual void ReactToPlayerAttack();
+    virtual void ReactToMovingPlayer();
+    virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void func_v49();
-    virtual void func_v50();
-    virtual void func_v51();
-    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToStomp();
+    virtual void ReactToPlayerPlunge();
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov017_02132e04();
 
     /* 4bc */ Unk0212f900Fn *mCurrentFuncEntry;

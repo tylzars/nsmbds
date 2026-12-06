@@ -70,7 +70,7 @@ static inline void func_ov080_0217c32c_inline(UnkStruct_0217bff0 *a, u32 b) {
     func_02022b64(b, &v1);
 }
 
-void UnkStruct_0217bff0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0217bff0::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     BOOL v3 = FALSE;
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
         v3 = TRUE;
@@ -94,7 +94,7 @@ void UnkStruct_0217bff0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     mUnk_49e = data_ov000_020c4ec8[v2];
 }
 
-void UnkStruct_0217bff0::func_v49() {
+void UnkStruct_0217bff0::ReactToStomp() {
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
         return;
     }
@@ -114,7 +114,7 @@ void UnkStruct_0217bff0::func_v49() {
     func_ov080_0217d0dc();
 }
 
-void UnkStruct_0217bff0::func_v50() {
+void UnkStruct_0217bff0::ReactToPlayerPlunge() {
     func_ov080_0217c32c_inline(this, 0x6c);
     func_ov080_0217c32c_inline(this, 0x6d);
     mUnk_3e4 = 1;
@@ -139,7 +139,7 @@ void UnkStruct_0217bff0::func_v50() {
     SetCurrentFunc(&data_ov080_0217db30);
 }
 
-void UnkStruct_0217bff0::func_v43() {
+void UnkStruct_0217bff0::ReactToProjectile() {
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db28)) {
         SetCurrentFunc(&data_ov080_0217db20);
         func_02012398(0x125, &mUnk_5c);

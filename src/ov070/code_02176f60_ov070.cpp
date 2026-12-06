@@ -118,7 +118,7 @@ void UnkStruct_02177754::func_ov070_02177108(s32 a) {
     mUnk_4aa = data_02080304[v1 * 2];
 }
 
-void UnkStruct_02177754::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02177754::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (func_ov070_0217707c_inline(b)) {
         return;
     }
@@ -129,15 +129,15 @@ void UnkStruct_02177754::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-void UnkStruct_02177754::func_v44() {
+void UnkStruct_02177754::ReactToPlayerAttack() {
     func_ov070_02177314();
 }
 
-void UnkStruct_02177754::func_v51() {
+void UnkStruct_02177754::ReactToPlayerSlide() {
     func_ov070_02177314();
 }
 
-void UnkStruct_02177754::func_v46() {
+void UnkStruct_02177754::ReactToPowerThreeContact() {
     func_ov070_02177314();
 }
 

@@ -18,11 +18,11 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v45();
+    virtual void ReactToMovingPlayer();
     virtual void func_v47();
-    virtual void func_v50();
-    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToPlayerPlunge();
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov036_02142204();
     BOOL func_ov036_021422c0();
     BOOL func_ov036_02142420();

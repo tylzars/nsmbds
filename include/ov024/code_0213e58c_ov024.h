@@ -23,8 +23,8 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov024_0213ecc0();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f93cFn *a);

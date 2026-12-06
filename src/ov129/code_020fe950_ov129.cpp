@@ -1,7 +1,7 @@
 #include "ov129/code_020fe950_ov129.h"
 #include "main/code_02010094.h"
 
-void UnkStruct_020fc7e8::func_v19(s32 a) {
+void UnkStruct_020fc7e8::ResetForStartCode(s32 a) {
     mHandlerFunc = &UnkStruct_020fc7e8::EnterUntilPlayerCycleEndsState;
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     switch (data_02088804) {

@@ -155,7 +155,7 @@ BOOL UnkStruct_0214539c::func_ov034_02144980() {
     return FALSE;
 }
 
-void UnkStruct_0214539c::func_v56() {}
+void UnkStruct_0214539c::NudgeUpLight() {}
 
 BOOL UnkStruct_0214539c::func_ov034_02144800(s32 a) {
     u32 v1 = func_ov000_0209a23c(0, 4, a);

@@ -22,7 +22,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 func_v41();
+    virtual s32 ReactToHazard();
     BOOL func_ov010_020d561c(u8 a);
     void func_ov010_020d56b0();
     void AdvanceCurrentFuncOrDefault(u8 a);

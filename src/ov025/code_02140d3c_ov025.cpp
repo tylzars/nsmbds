@@ -141,11 +141,11 @@ s32 UnkStruct_02140d3c::Release() {
     return TRUE;
 }
 
-void UnkStruct_02140d3c::func_v62(s32 a, s32 b, s32 c, u8 d) {
+void UnkStruct_02140d3c::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_3e4 = 1;
     func_ov000_02099884(mUnk_3e4);
 }
 
-s32 UnkStruct_02140d3c::func_v41() {}
+s32 UnkStruct_02140d3c::ReactToHazard() {}
 
 inline UnkStruct_02140d3c::~UnkStruct_02140d3c() {}

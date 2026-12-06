@@ -187,23 +187,23 @@ UnkStruct_020b9698::~UnkStruct_020b9698() {
     gLiveScene = 0;
 }
 
-s32 UnkStruct_020b9698::func_v23() {
+s32 UnkStruct_020b9698::TryContinueFrameStart() {
     return 1;
 }
 
-s32 UnkStruct_020b9698::func_v22() {
+s32 UnkStruct_020b9698::UpdateBeforeGeometryFlush() {
     return 1;
 }
 
-s32 UnkStruct_020b9698::func_v24() {
+s32 UnkStruct_020b9698::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_020b9698::func_v25() {
+s32 UnkStruct_020b9698::UpdateOnVBlank() {
     return 1;
 }
 
-void UnkStruct_020b9698::func_v26() {
+void UnkStruct_020b9698::StartNextSceneRequest() {
     func_02024bec(data_ov130_02137de4, 0, 0);
 }
 

@@ -326,7 +326,7 @@ s32 UnkStruct_02177634::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_02177634::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02177634::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (mCurrentFunc == &UnkStruct_02177634::func_ov070_02176808) {
         if (func_ov070_0217606c_inline(b)) {
             return;
@@ -351,42 +351,42 @@ void UnkStruct_02177634::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_02177634::func_v49() {
+void UnkStruct_02177634::ReactToStomp() {
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-void UnkStruct_02177634::func_v42() {
-    UnkStruct_020986e0::func_v42();
+void UnkStruct_02177634::ReactToEnemyContact() {
+    UnkStruct_020986e0::ReactToEnemyContact();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-void UnkStruct_02177634::func_v43() {
-    UnkStruct_020986e0::func_v43();
+void UnkStruct_02177634::ReactToProjectile() {
+    UnkStruct_020986e0::ReactToProjectile();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-void UnkStruct_02177634::func_v44() {
-    UnkStruct_020986e0::func_v44();
+void UnkStruct_02177634::ReactToPlayerAttack() {
+    UnkStruct_020986e0::ReactToPlayerAttack();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-void UnkStruct_02177634::func_v45() {
-    UnkStruct_020986e0::func_v45();
+void UnkStruct_02177634::ReactToMovingPlayer() {
+    UnkStruct_020986e0::ReactToMovingPlayer();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-void UnkStruct_02177634::func_v51() {
-    UnkStruct_020986e0::func_v51();
+void UnkStruct_02177634::ReactToPlayerSlide() {
+    UnkStruct_020986e0::ReactToPlayerSlide();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-void UnkStruct_02177634::func_v46() {
-    UnkStruct_020986e0::func_v46();
+void UnkStruct_02177634::ReactToPowerThreeContact() {
+    UnkStruct_020986e0::ReactToPowerThreeContact();
     mUnk_340 = 0;
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }

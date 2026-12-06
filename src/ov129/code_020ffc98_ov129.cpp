@@ -172,7 +172,7 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 4, 4, 10);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, 4, 10);
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
-    func_v19(-1);
+    ResetForStartCode(-1);
     mEntriesAndCounters.StartOffsetMove(0x28000);
     return 1;
 }

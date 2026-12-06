@@ -84,7 +84,7 @@ s32 UnkStruct_02178264::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02178264::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02178264::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (b->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }

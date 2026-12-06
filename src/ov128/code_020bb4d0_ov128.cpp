@@ -308,8 +308,8 @@ void UnkStruct_020bb4d0::ProcessDeleteResult(s32 a) {
     UnkStruct_020bb3b4::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020bb4d0::func_v24() {
-    if (UnkStruct_020bb3b4::func_v24() == 0) {
+s32 UnkStruct_020bb4d0::TryContinueVBlankWrite() {
+    if (UnkStruct_020bb3b4::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (func_v28() == 0) {
@@ -336,8 +336,8 @@ s32 UnkStruct_020bb4d0::func_v24() {
     return 1;
 }
 
-s32 UnkStruct_020bb4d0::func_v25() {
-    return UnkStruct_020bb3b4::func_v25() != 0;
+s32 UnkStruct_020bb4d0::UpdateOnVBlank() {
+    return UnkStruct_020bb3b4::UpdateOnVBlank() != 0;
 }
 
 BOOL UnkStruct_020bb4d0::func_v27() {

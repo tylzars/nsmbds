@@ -25,8 +25,8 @@ public:
     virtual s32 Release();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual s32 func_v41();
-    virtual void func_v42();
+    virtual s32 ReactToHazard();
+    virtual void ReactToEnemyContact();
     BOOL func_ov054_02154918();
     BOOL func_ov054_02154b44();
     BOOL func_ov054_02154b8c(UnkStruct_02039208 *a, Unk0216d030A *b, s32 c);
@@ -69,11 +69,11 @@ public:
     virtual BOOL AdvanceThrownReverseKeepSpeedState();
     virtual void StartBeingThrown();
     virtual void StopBeingThrown();
-    virtual void func_v35();
-    virtual void func_v36();
-    virtual s32 func_v41();
-    virtual void func_v56();
-    virtual void func_v57();
+    virtual void StartBeingCarried();
+    virtual void StopBeingCarried();
+    virtual s32 ReactToHazard();
+    virtual void NudgeUpLight();
+    virtual void NudgeUpHeavy();
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     void func_ov054_02155390(NNSG3dSbcCallBackFunc a);

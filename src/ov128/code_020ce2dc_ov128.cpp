@@ -125,7 +125,7 @@ s32 UnkStruct_020ce2dc::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020ce2dc::func_v19(s32 a) {
+void UnkStruct_020ce2dc::ResetForStartCode(s32 a) {
     if (mDoesAmountBeatTopValue != 0) {
         mUnk_315b++;
     } else {

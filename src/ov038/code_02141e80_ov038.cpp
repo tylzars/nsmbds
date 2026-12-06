@@ -232,7 +232,7 @@ BOOL UnkStruct_0214337c::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_0214337c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0214337c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     u8 v1 = (mUnk_120.mUnk_3c[0] & 0x80000000) >> 31;
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
@@ -253,9 +253,9 @@ const s16 data_ov038_021432cc[2] = {0x3000, -0x3000};
 const s32 data_ov038_021432e0[2] = {0x3000, -0x3000};
 const s16 data_ov038_021432e8[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x2921, 0x2c8e, 0x2ffb};
 
-void UnkStruct_0214337c::func_v62(s32 a, s32 b, s32 c, u8 d) {
+void UnkStruct_0214337c::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     UnkStruct_02039208 v;
-    UnkStruct_020986e0::func_v62(a, b, c, d);
+    UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
     v = func_02045bdc(&mUnk_5c, &mUnk_8c);
     func_02022b64(0x9d, &v);
     func_02022b64(0x9e, &v);
@@ -266,16 +266,16 @@ const s16 data_ov038_02143308[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x
 const Unk020a47a0 data_ov038_02143318 = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov038_02143368 = {{func_ov038_02142e10, 0x94, 0xac}, func_ov038_021423e0};
 
-void UnkStruct_0214337c::func_v49() {
+void UnkStruct_0214337c::ReactToStomp() {
     mUnk_2bd = mUnk_3ee;
-    func_v62(data_ov000_020c4ec4[mUnk_2bd] << 11, 0, -0x300, 0);
+    StartDefeatedFlight(data_ov000_020c4ec4[mUnk_2bd] << 11, 0, -0x300, 0);
 }
 
 const s32 data_ov038_021432d8[2] = {0x2000, -0x2000};
 
-void UnkStruct_0214337c::func_v50() {
+void UnkStruct_0214337c::ReactToPlayerPlunge() {
     UnkStruct_02039208 a;
-    UnkStruct_020986e0::func_v50();
+    UnkStruct_020986e0::ReactToPlayerPlunge();
     a = func_02045bdc(&mUnk_5c, &mUnk_8c);
     func_02022b64(0x9d, &a);
     func_02022b64(0x9e, &a);

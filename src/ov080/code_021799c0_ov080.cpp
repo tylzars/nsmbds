@@ -68,7 +68,7 @@ void UnkStruct_ov080_021799c0::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_ov080_021799c0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_ov080_021799c0::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (mUnk_340 == 2) {
         return;
     }
@@ -115,44 +115,44 @@ void UnkStruct_ov080_021799c0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-void UnkStruct_ov080_021799c0::func_v49() {
+void UnkStruct_ov080_021799c0::ReactToStomp() {
     mUnk_120.func_ov000_020a4658();
     if (mUnk_5ec == 1 && mUnk_5ee != 0 && mUnk_606 != 0) {
         SetCurrentFunc(&data_ov080_0217daa8);
         return;
     }
     mUnk_dc.y = -0x4000;
-    func_v62(0, -0x800, -0x300, 0);
+    StartDefeatedFlight(0, -0x800, -0x300, 0);
     func_ov080_0217b38c();
 }
 
-void UnkStruct_ov080_021799c0::func_v42() {
-    UnkStruct_020986e0::func_v42();
+void UnkStruct_ov080_021799c0::ReactToEnemyContact() {
+    UnkStruct_020986e0::ReactToEnemyContact();
     func_ov080_0217b38c();
 }
 
-void UnkStruct_ov080_021799c0::func_v43() {
-    UnkStruct_020986e0::func_v43();
+void UnkStruct_ov080_021799c0::ReactToProjectile() {
+    UnkStruct_020986e0::ReactToProjectile();
     func_ov080_0217b38c();
 }
 
-void UnkStruct_ov080_021799c0::func_v44() {
-    UnkStruct_020986e0::func_v44();
+void UnkStruct_ov080_021799c0::ReactToPlayerAttack() {
+    UnkStruct_020986e0::ReactToPlayerAttack();
     func_ov080_0217b38c();
 }
 
-void UnkStruct_ov080_021799c0::func_v46() {
-    UnkStruct_020986e0::func_v46();
+void UnkStruct_ov080_021799c0::ReactToPowerThreeContact() {
+    UnkStruct_020986e0::ReactToPowerThreeContact();
     func_ov080_0217b38c();
 }
 
-void UnkStruct_ov080_021799c0::func_v51() {
-    UnkStruct_020986e0::func_v51();
+void UnkStruct_ov080_021799c0::ReactToPlayerSlide() {
+    UnkStruct_020986e0::ReactToPlayerSlide();
     func_ov080_0217b38c();
 }
 
-s32 UnkStruct_ov080_021799c0::func_v41() {
-    UnkStruct_020986e0::func_v41();
+s32 UnkStruct_ov080_021799c0::ReactToHazard() {
+    UnkStruct_020986e0::ReactToHazard();
     return func_ov080_0217b38c();
 }
 

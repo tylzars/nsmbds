@@ -87,7 +87,7 @@ public:
     void SetTierAndPairCount();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
 
     /* 097c */ UnkStruct_0209dcac mUnk_097c;
     /* 0cec */ UnkStruct_020bfab8 mEntriesAndCounters;

@@ -78,7 +78,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    virtual void func_v49();
+    virtual void ReactToStomp();
     void DrawElements();
     void func_ov109_02189b84();
     void DrawEnds();

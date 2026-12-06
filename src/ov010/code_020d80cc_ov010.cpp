@@ -109,7 +109,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9c78() {
     return 0;
 }
 
-s32 UnkStruct_ov010_02125228::func_v41() {
+s32 UnkStruct_ov010_02125228::ReactToHazard() {
     s32 v1 = mUnk_11e;
     if (v1 >= 2) {
         v1 = func_020205ec()->mUnk_11e;
@@ -775,7 +775,7 @@ s32 UnkStruct_ov010_02125228::Release() {
     return 1;
 }
 
-void UnkStruct_ov010_02125228::func_v54(UnkStruct_020986e0 *a) {
+void UnkStruct_ov010_02125228::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     UnkStruct_02039208 *v2 = &mUnk_8c;
     UnkStruct_02039208 v1(mUnk_5c);
     func_ov000_0209ab90(0, 0, 0x18000, a->mUnk_11e);

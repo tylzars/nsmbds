@@ -60,7 +60,7 @@ s32 UnkStruct_0218f17c::TryCreateModelsOrLocateTex() {
     return mUnk_3f4[3].func_02019948(func_02009cb4(0x54c), 0, 0) != 0;
 }
 
-void UnkStruct_0218f17c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0218f17c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     mUnk_634 = (UnkStruct_021284e8 *) b;
     if (!func_ov116_0218ec28_inline(mUnk_634) && !func_ov116_0218ec28_inlineB(mUnk_634)) {
         mUnk_634->TryEnterStruggleState();
@@ -77,7 +77,7 @@ void UnkStruct_0218f17c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-void UnkStruct_0218f17c::func_v51() {
+void UnkStruct_0218f17c::ReactToPlayerSlide() {
     UnkStruct_02039208 v1(mUnk_648.x, mUnk_648.y, 0x200000);
     func_02022b64(150, &v1);
     func_02022b64(151, &v1);

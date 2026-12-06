@@ -52,11 +52,11 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual void AdvanceVisualsAfterMove();
-    virtual void func_v43();
-    virtual void func_v51();
-    virtual BOOL func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToProjectile();
+    virtual void ReactToPlayerSlide();
+    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void GetEmitterParticlePositions(UnkStruct_02039208 *a, u32 b, u32 c);
     s32 GetMaxBoundEdgePosX();
     s32 GetMinBoundEdgePosX();

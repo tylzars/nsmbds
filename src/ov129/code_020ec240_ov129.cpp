@@ -651,7 +651,7 @@ s32 UnkStruct_020ec240::TryInitOnCreate() {
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
     mEntriesAndCounters.mIsSigned = 1;
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
@@ -702,7 +702,7 @@ void UnkStruct_020ec240::DrawSecondsRemaining() {
     }
 }
 
-void UnkStruct_020ec240::func_v19(s32 a) {
+void UnkStruct_020ec240::ResetForStartCode(s32 a) {
     gMultiPenaltyTouchCount = 0;
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     for (s32 i = 0; i < 20; i++) {

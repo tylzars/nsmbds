@@ -80,10 +80,10 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual s32 func_v23();
-    virtual s32 func_v24();
-    virtual s32 func_v25();
+    virtual void ResetForStartCode(s32 a);
+    virtual s32 TryContinueFrameStart();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
     void ResetGame();
     void ResetMapPiecesAndDecor();
     void AdvanceFastPauseThenRandomStep(s32 a);

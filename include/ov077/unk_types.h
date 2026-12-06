@@ -27,14 +27,14 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual s32 func_v41();
-    virtual void func_v42();
-    virtual void func_v43();
-    virtual void func_v44();
-    virtual void func_v46();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
+    virtual s32 ReactToHazard();
+    virtual void ReactToEnemyContact();
+    virtual void ReactToProjectile();
+    virtual void ReactToPlayerAttack();
+    virtual void ReactToPowerThreeContact();
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
 
     BOOL func_ov077_0217a26c();
     BOOL func_ov077_0217a3d8();

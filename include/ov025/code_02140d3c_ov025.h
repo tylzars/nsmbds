@@ -18,8 +18,8 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual s32 func_v41();
-    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
+    virtual s32 ReactToHazard();
+    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov025_021410a4();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk02140d3cFn a);

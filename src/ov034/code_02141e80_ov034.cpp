@@ -314,9 +314,9 @@ BOOL UnkStruct_02145214::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_02145214::func_v62(s32 a, s32 b, s32 c, u8 d) {
+void UnkStruct_02145214::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_dc.y = -0x4000;
-    UnkStruct_020986e0::func_v62(a, b, c, d);
+    UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
     mUnk_9c.mUnk_06 = 0;
     if (mUnk_3f0 != 0) {
         mUnk_5c.z = -0x100000;
@@ -325,13 +325,13 @@ void UnkStruct_02145214::func_v62(s32 a, s32 b, s32 c, u8 d) {
     }
 }
 
-void UnkStruct_02145214::func_v49() {
+void UnkStruct_02145214::ReactToStomp() {
     mUnk_120.func_ov000_020a4658();
     mUnk_2bd = mUnk_3ee;
-    func_v62(0, 0, -0x300, 0);
+    StartDefeatedFlight(0, 0, -0x300, 0);
 }
 
-void UnkStruct_02145214::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02145214::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s32 v1 = a->mUnk_3c[0];
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
@@ -369,12 +369,12 @@ s32 UnkStruct_02145214::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_02145214::func_v41() {
+s32 UnkStruct_02145214::ReactToHazard() {
     func_02012398(0x70, &mUnk_5c);
     mUnk_120.func_ov000_020a4658();
     mUnk_2bd = mUnk_3e2;
     mUnk_dc.y = -0x4000;
-    func_v62(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
+    StartDefeatedFlight(data_ov000_020c4ed4[mUnk_2bd], 0x3000, -0x300, 0);
 }
 
 s32 UnkStruct_02145214::func_ov034_02142138(const Unk0216c014 *a) {
@@ -417,7 +417,7 @@ void func_ov034_02141f58(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
             a->mUnk_a6 |= 2;
             return;
         }
-        p->func_v60(a, q);
+        p->ResolveEnemyContact(a, q);
         return;
     }
     if (q->mUnk_11c != 1) {
@@ -447,14 +447,14 @@ void func_ov034_02141f58(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         }
     }
 L1:
-    if (p->func_v59(a, b)) {
+    if (p->TryClaimContactFromPlayer(a, b)) {
         a->mUnk_a6 |= 2;
         return;
     }
     if ((u16) (b->mUnk_a0 & 2)) {
         return;
     }
-    p->func_v61(a, q);
+    p->ResolveContactWithPlayer(a, q);
 }
 
 const s16 data_ov034_02144f54[2] = {0xc00, -0xc00};

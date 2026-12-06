@@ -529,7 +529,7 @@ s32 UnkStruct_02039208::func_ov054_02162f00(u8 b) {
     return (s32) func_ov000_020a0b64(0x79, 0, this, NULL, NULL, NULL);
 }
 
-void UnkStruct_02170144::func_v54(UnkStruct_020986e0 *a) {
+void UnkStruct_02170144::RequestEndOnEvent(UnkStruct_020986e0 *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
         if ((u16) (mUnk_d4e & (u16) (1 << i)) != 0 && (u16) (mUnk_d50 & (u16) (1 << i)) == 0) {
@@ -575,6 +575,6 @@ s32 UnkStruct_02170144::func_ov054_02162be0(UnkStruct_020a4820 *a) {
     return -1;
 }
 
-s32 UnkStruct_02170144::func_v41() {}
+s32 UnkStruct_02170144::ReactToHazard() {}
 
 inline UnkStruct_02170144::~UnkStruct_02170144() {}

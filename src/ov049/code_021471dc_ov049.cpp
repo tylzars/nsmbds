@@ -117,11 +117,11 @@ void func_ov049_02147d38(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) a->mUnk_04;
     if (v1->mUnk_11c == 1) {
-        v2->func_v61(a, v1);
+        v2->ResolveContactWithPlayer(a, v1);
     }
 }
 
-void UnkStruct_02148004::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02148004::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     mUnk_59d = 1;
 }
 

@@ -73,12 +73,12 @@ void func_ov020_021312c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (c->mUnk_11c != 1) {
         return;
     }
-    if (d->func_v59(a, b) != 0) {
+    if (d->TryClaimContactFromPlayer(a, b) != 0) {
         return;
     }
     s32 e = a->mUnk_3c[0];
     if (e > 0x4000 || e < -0x4000) {
-        d->func_v61(a, c);
+        d->ResolveContactWithPlayer(a, c);
         return;
     }
     func_ov011_0212bdb8((UnkStruct_021284e8 *) c, -e << 1);

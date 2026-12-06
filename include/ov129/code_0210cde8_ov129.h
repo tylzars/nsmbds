@@ -101,7 +101,7 @@ public:
     void DrawCountdown();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
 
     /* c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 1bc */ MultiDraggedActor mActors[4];

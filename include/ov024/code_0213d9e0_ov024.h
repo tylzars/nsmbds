@@ -19,11 +19,11 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
-    virtual s32 func_v41();
-    virtual void func_v44();
-    virtual void func_v46();
+    virtual s32 ReactToHazard();
+    virtual void ReactToPlayerAttack();
+    virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void func_v51();
+    virtual void ReactToPlayerSlide();
     BOOL func_ov024_0213dd74();
     BOOL func_ov024_0213ddec();
     BOOL func_ov024_0213de60();

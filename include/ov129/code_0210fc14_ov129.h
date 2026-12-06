@@ -109,8 +109,8 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
-    virtual void func_v19(s32 a);
+    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
+    virtual void ResetForStartCode(s32 a);
     virtual void func_v32();
     virtual ~UnkStruct_02110428();
     void AdvanceMoveUntilIntroEnds(s32 a);

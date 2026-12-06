@@ -41,7 +41,7 @@ s32 UnkStruct_020d0eac::TryInitOnCreate() {
     mTargetAmount = gInitialTargetAmount;
     mShownAmount = mTargetAmount;
     SetScreenGap(32);
-    func_v19(-1);
+    ResetForStartCode(-1);
     *data_ov127_020b3eb4[0] = (*data_ov127_020b3eb4[0] & 0xc1fffcff) | 0x100;
     *data_ov127_020b3eb4[1] = (*data_ov127_020b3eb4[1] & 0xc1fffcff) | 0x100;
     *data_ov127_020b3eb4[2] = (*data_ov127_020b3eb4[2] & 0xc1fffcff) | 0x100;
@@ -57,7 +57,7 @@ s32 UnkStruct_020d0eac::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020d0eac::func_v19(s32 a) {
+void UnkStruct_020d0eac::ResetForStartCode(s32 a) {
     if (a == 1) {
         mUnk_64++;
         if ((u32) mUnk_64 > 9998) {

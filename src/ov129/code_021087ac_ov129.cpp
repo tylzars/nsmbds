@@ -214,7 +214,7 @@ s32 UnkStruct_021087ac::TryInitOnCreate() {
         mTeamScores[1].InitPosAndPlayerMask(&firstCameraOffset, secondTeamMask);
     }
     OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->InitSlots(mScoreTokens, 0x34, 8);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
@@ -414,8 +414,8 @@ s32 UnkStruct_021087ac::Release() {
     return 1;
 }
 
-s32 UnkStruct_021087ac::func_v24() {
-    if (UnkStruct_020b9ce0::func_v24() == 0) {
+s32 UnkStruct_021087ac::TryContinueVBlankWrite() {
+    if (UnkStruct_020b9ce0::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {
@@ -432,7 +432,7 @@ s32 UnkStruct_021087ac::func_v24() {
     return 1;
 }
 
-void UnkStruct_021087ac::func_v19(s32 a) {
+void UnkStruct_021087ac::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x2e, 16, 16);
     ResetSupplies();
     ClearMissiles();
@@ -447,7 +447,7 @@ void UnkStruct_021087ac::func_v19(s32 a) {
     EnterRouletteOrCountdownState();
 }
 
-s32 UnkStruct_021087ac::func_v20(s32 a) {
+s32 UnkStruct_021087ac::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 

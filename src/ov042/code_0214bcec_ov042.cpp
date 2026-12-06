@@ -356,15 +356,15 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
     return 1;
 }
 
-void Bombhei::func_v35() {
+void Bombhei::StartBeingCarried() {
     mBombheiNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
     mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 | 0x100;
     mUnk_120.mUnk_14.mUnk_11 = 10;
     mUnk_120.mUnk_14.mUnk_18 = func_ov000_0209997c;
 }
 
-void Bombhei::func_v36() {
-    UnkStruct_020986e0::func_v36();
+void Bombhei::StopBeingCarried() {
+    UnkStruct_020986e0::StopBeingCarried();
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     mBombheiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
 }
@@ -387,11 +387,11 @@ BOOL Bombhei::AdvanceBeingCarriedState() {
             mUnk_120.func_ov000_020a4658();
             func_02012398(0x70, &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-            func_v62(0, 0x3000, -0x300, 0);
+            StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
         }
         mLastPlayerSlot = mUnk_11e;
-        func_v36();
+        StopBeingCarried();
         mUnk_340 = 0;
         SetCurrentFunc(func_ov042_0214bcec_inline28(), 0);
         return 1;
@@ -586,9 +586,9 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity() {
     return 1;
 }
 
-void Bombhei::func_v62(s32 a, s32 b, s32 c, u8 d) {
+void Bombhei::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_120.func_ov000_020a4658();
-    UnkStruct_020986e0::func_v62(a, b, c, d);
+    UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
 }
 
 s32 Bombhei::TryInitOnCreate() {
@@ -641,7 +641,7 @@ s32 Bombhei::TryInitOnCreate() {
     return 1;
 }
 
-void Bombhei::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
+void Bombhei::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
     if (mIsCarried != 0) {
         return;
     }
@@ -714,7 +714,7 @@ miss:
     }
 }
 
-void Bombhei::func_v60(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
+void Bombhei::ResolveEnemyContact(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
     if (mHasCreatorBit != 0 && other->mUnk_0c == 0x2b) {
         if (mUnk_340 == 0) {
             Unk0214bcecFn reverseFunc = func_ov042_0214bcec_inline2();
@@ -798,7 +798,7 @@ s32 Bombhei::DrawObject() {
     return 1;
 }
 
-s32 Bombhei::func_v41() {
+s32 Bombhei::ReactToHazard() {
     Unk0214bcecFn explodeFunc = func_ov042_0214bcec_inline21();
     BOOL isExploding = mCurrentFunc == explodeFunc;
     if (isExploding) {
@@ -809,7 +809,7 @@ s32 Bombhei::func_v41() {
         if (stateValue == 7) {
             StopBeingThrown();
         } else if (stateValue == 5) {
-            func_v36();
+            StopBeingCarried();
         }
         mUnk_340 = 0;
     }
@@ -832,7 +832,7 @@ void Bombhei::AdvanceVisualsAfterMove() {
     mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
 }
 
-void Bombhei::func_v43() {
+void Bombhei::ReactToProjectile() {
     mLastPlayerSlot = mUnk_11e;
     mUnk_2bd = mUnk_3ee;
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
@@ -842,7 +842,7 @@ void Bombhei::func_v43() {
     SetCurrentFunc(func_ov042_0214bcec_inline33(), 0);
 }
 
-void Bombhei::func_v50() {
+void Bombhei::ReactToPlayerPlunge() {
     mUnk_2bd = mUnk_3ee;
     mLastPlayerSlot = mUnk_11e;
     mCurrentFuncStep = 0;
@@ -957,7 +957,7 @@ void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *o
             return;
         }
         bomb->mUnk_3c6[other->mUnk_11e] = 5;
-        if (bomb->func_v59(ownCollider, otherCollider) != 0) {
+        if (bomb->TryClaimContactFromPlayer(ownCollider, otherCollider) != 0) {
             ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
             return;
         }
@@ -973,7 +973,7 @@ void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *o
                 bomb->mUnk_2bd = side;
             }
         }
-        bomb->func_v61(ownCollider, other);
+        bomb->ResolveContactWithPlayer(ownCollider, other);
     }
 }
 
@@ -1048,7 +1048,7 @@ void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *
             return;
         }
         bomb->mUnk_3c6[other->mUnk_11e] = 5;
-        if (bomb->func_v59(ownCollider, otherCollider) != 0) {
+        if (bomb->TryClaimContactFromPlayer(ownCollider, otherCollider) != 0) {
             ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
             return;
         }
@@ -1056,7 +1056,7 @@ void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *
         if (otherWordBit != 0) {
             return;
         }
-        bomb->func_v61(ownCollider, other);
+        bomb->ResolveContactWithPlayer(ownCollider, other);
     }
 }
 
@@ -1066,7 +1066,7 @@ BOOL Bombhei::ResetStateValueAndStartExplode() {
         if (stateValue == 7) {
             StopBeingThrown();
         } else if (stateValue == 5) {
-            func_v36();
+            StopBeingCarried();
         }
         mUnk_340 = 0;
     }

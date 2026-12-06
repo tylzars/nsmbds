@@ -47,7 +47,7 @@ Unk0204c9a4W data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, func_ov1
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0218df24::func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL UnkStruct_0218df24::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return FALSE;
 }
 

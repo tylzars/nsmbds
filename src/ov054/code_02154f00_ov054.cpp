@@ -103,13 +103,13 @@ void UnkStruct_0216d168::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-s32 UnkStruct_0216d168::func_v41() {
+s32 UnkStruct_0216d168::ReactToHazard() {
     mUnk_cc.y = 0x2000;
 }
 
-void UnkStruct_0216d168::func_v56() {}
+void UnkStruct_0216d168::NudgeUpLight() {}
 
-void UnkStruct_0216d168::func_v57() {}
+void UnkStruct_0216d168::NudgeUpHeavy() {}
 
 BOOL UnkStruct_0216d168::func_ov054_02155be0() {
     if (mUnk_500 != 0) {
@@ -322,9 +322,9 @@ BOOL UnkStruct_0216d168::func_ov054_02155520() {
     return 1;
 }
 
-void UnkStruct_0216d168::func_v35() {}
+void UnkStruct_0216d168::StartBeingCarried() {}
 
-void UnkStruct_0216d168::func_v36() {
+void UnkStruct_0216d168::StopBeingCarried() {
     if (mUnk_11e == -1) {
         return;
     }

@@ -25,9 +25,9 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
-    virtual s32 func_v41();
-    virtual void func_v42();
-    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
+    virtual s32 ReactToHazard();
+    virtual void ReactToEnemyContact();
+    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov082_0217a0ac(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217b93cFn a, s32 b);
@@ -63,8 +63,8 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual void AdvanceVisualsAfterMove();
-    virtual void func_v49();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToStomp();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov082_0217a6ac();
     BOOL func_ov082_0217ada8(UnkStruct_020986e0 *a);
     BOOL func_ov082_0217b100();

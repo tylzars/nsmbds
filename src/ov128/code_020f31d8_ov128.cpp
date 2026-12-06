@@ -556,7 +556,7 @@ s32 UnkStruct_020f31d8::TryInitOnCreate() {
     GX_LoadOBJPltt(fileData, 0, 256);
     GXS_LoadOBJPltt(fileData, 0, 256);
     func_020087c0(fileData);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
@@ -607,7 +607,7 @@ void UnkStruct_020f31d8::DrawSecondsRemaining() {
     }
 }
 
-void UnkStruct_020f31d8::func_v19(s32 a) {
+void UnkStruct_020f31d8::ResetForStartCode(s32 a) {
     gGainStartsAvailable = 1;
     gPenaltyTouchCount = 0;
     mScore = 0;

@@ -139,7 +139,7 @@ s32 UnkStruct_020ccd94::TryInitOnCreate() {
     StartMicSampleAnalysis();
     SetMicLimitLevel(1);
     SetScreenGap(32);
-    func_v19(-1);
+    ResetForStartCode(-1);
     mRankRows.ResetAll();
     mRankRows.EnableTimeMode();
     return TRUE;

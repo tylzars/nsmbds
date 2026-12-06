@@ -280,7 +280,7 @@ void UnkStruct_02169a28::func_ov054_0216b350() {
     }
 }
 
-s32 UnkStruct_02169a28::func_v41() {
+s32 UnkStruct_02169a28::ReactToHazard() {
     if (mUnk_59c != 0) {
         mUnk_cc.y = 0x2000;
     }

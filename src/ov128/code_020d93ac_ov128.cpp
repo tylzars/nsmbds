@@ -104,7 +104,7 @@ s32 UnkStruct_020db350::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020db350::func_v19(s32 a) {
+void UnkStruct_020db350::ResetForStartCode(s32 a) {
     ResetCardsAndCounters();
     s32 v1 = 0;
     mState = v1;
@@ -119,7 +119,7 @@ void UnkStruct_020db350::func_v19(s32 a) {
     mMistakeLimit = v1;
 }
 
-BOOL UnkStruct_020db350::func_v20(s32 a) {
+BOOL UnkStruct_020db350::TryAllowSceneFinish(s32 a) {
     if (mState == 3 && mStep == 0) {
         if (mUnk_2ddc.IsReady() == 0) {
             return 0;
@@ -130,7 +130,7 @@ BOOL UnkStruct_020db350::func_v20(s32 a) {
     return mState == 4;
 }
 
-void UnkStruct_020db350::func_v21() {
+void UnkStruct_020db350::NotifyDealCycleReached() {
     StartAddSlotsLimitedByAmount(mMistakeLimit);
 }
 

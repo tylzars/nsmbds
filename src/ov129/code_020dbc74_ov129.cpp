@@ -389,7 +389,7 @@ s32 UnkStruct_020dbc74::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020dbc74::func_v19(s32 a) {
+void UnkStruct_020dbc74::ResetForStartCode(s32 a) {
     ResetAllRecords();
     mCounterGroup.ClearBlinkValuesAndOffset();
     RemoveButtonsOfKind(47);

@@ -29,9 +29,9 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v56();
-    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
-    virtual void func_v63(s32 a, s32 b, s32 c);
+    virtual void NudgeUpLight();
+    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
     BOOL func_ov023_0213e0fc(s32 a);
     BOOL func_ov023_0213e180(s32 a);
     BOOL func_ov023_0213e1ec(s32 a);

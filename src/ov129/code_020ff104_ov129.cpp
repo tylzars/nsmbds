@@ -131,16 +131,16 @@ s32 UnkStruct_020fc7e8::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020fc7e8::func_v23() {
-    return UnkStruct_020b9698::func_v23() != 0;
+s32 UnkStruct_020fc7e8::TryContinueFrameStart() {
+    return UnkStruct_020b9698::TryContinueFrameStart() != 0;
 }
 
-s32 UnkStruct_020fc7e8::func_v25() {
-    return UnkStruct_020b9698::func_v25() != 0;
+s32 UnkStruct_020fc7e8::UpdateOnVBlank() {
+    return UnkStruct_020b9698::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_020fc7e8::func_v24() {
-    if (!UnkStruct_020b9698::func_v24()) {
+s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
+    if (!UnkStruct_020b9698::TryContinueVBlankWrite()) {
         return 0;
     }
     s32 firstTileTable[3][12] = {

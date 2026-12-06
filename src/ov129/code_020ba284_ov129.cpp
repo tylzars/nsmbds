@@ -538,7 +538,7 @@ void UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte() {
 BOOL UnkStruct_020ba4b8::TryLatchSceneAllowsFinish() {
     if (mSceneAllowsFinishLatch == 0) {
         if (gLiveScene != 0) {
-            if (gLiveScene->func_v20(mState) != 0) {
+            if (gLiveScene->TryAllowSceneFinish(mState) != 0) {
                 mSceneAllowsFinishLatch = 1;
                 return 1;
             }

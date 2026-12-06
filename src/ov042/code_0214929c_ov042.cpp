@@ -74,7 +74,7 @@ void UnkStruct_0214929c::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0214929c::func_v66(UnkStruct_021284e8 *player, s32 inputAmount) {
+void UnkStruct_0214929c::StartPlayerStompJump(UnkStruct_021284e8 *player, s32 inputAmount) {
     s32 scaledAmount = inputAmount + player->mUnk_6bc->mUnk_20;
     if (player->mPower == 4) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
@@ -95,7 +95,7 @@ void UnkStruct_0214929c::func_v66(UnkStruct_021284e8 *player, s32 inputAmount) {
     data_ov000_020ca290 = 4;
 }
 
-void UnkStruct_0214929c::func_v54(UnkStruct_020986e0 *touchingObject) {
+void UnkStruct_0214929c::RequestEndOnEvent(UnkStruct_020986e0 *touchingObject) {
     UnkStruct_02039208 burstPosition;
     burstPosition.x = mUnk_5c.x;
     burstPosition.y = mUnk_5c.y;
@@ -124,7 +124,7 @@ void UnkStruct_0214929c::func_v54(UnkStruct_020986e0 *touchingObject) {
     }
 }
 
-void UnkStruct_0214929c::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
+void UnkStruct_0214929c::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
     BOOL isDefaultFunc = mCurrentFuncEntry == &gAdvanceFlyAndCreateEmitterFunc;
     if (isDefaultFunc == 0) {
         return;
@@ -158,9 +158,9 @@ void UnkStruct_0214929c::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986
     mSlopeLine.func_0201c01c();
 }
 
-void UnkStruct_0214929c::func_v49() {
+void UnkStruct_0214929c::ReactToStomp() {
     mUnk_dc.y = -0x4000;
-    func_v62(0, 0, -0x300, 0);
+    StartDefeatedFlight(0, 0, -0x300, 0);
     mUnk_120.func_ov000_020a4658();
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.func_0201c01c();
@@ -173,8 +173,8 @@ void UnkStruct_0214929c::func_v49() {
     }
 }
 
-void UnkStruct_0214929c::func_v46() {
-    UnkStruct_020986e0::func_v46();
+void UnkStruct_0214929c::ReactToPowerThreeContact() {
+    UnkStruct_020986e0::ReactToPowerThreeContact();
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.func_0201c01c();
         mSecondCollider.func_ov000_020a4658();
@@ -186,14 +186,14 @@ void UnkStruct_0214929c::func_v46() {
     }
 }
 
-void UnkStruct_0214929c::func_v42() {
-    UnkStruct_0214929c::func_v49();
+void UnkStruct_0214929c::ReactToEnemyContact() {
+    UnkStruct_0214929c::ReactToStomp();
 }
 
-void UnkStruct_0214929c::func_v50() {
+void UnkStruct_0214929c::ReactToPlayerPlunge() {
     u32 verticalPosition;
     if (mIsSmall != 0) {
-        UnkStruct_020986e0::func_v50();
+        UnkStruct_020986e0::ReactToPlayerPlunge();
         return;
     }
     UnkStruct_021284e8 *slotObject = func_02020608(mUnk_11e);
@@ -259,10 +259,10 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
             if (kindOneObject->mUnk_778 & 0x800000) {
                 if (kindOneObject->mPower == 4) {
                     func_ov000_0209a5bc(kindOneObject, 0x480, 0);
-                    UnkStruct_0214929c::func_v49();
+                    UnkStruct_0214929c::ReactToStomp();
                 } else {
                     mUnk_11e = kindOneObject->mUnk_11e;
-                    UnkStruct_0214929c::func_v50();
+                    UnkStruct_0214929c::ReactToPlayerPlunge();
                 }
                 return 1;
             }
@@ -289,7 +289,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
         if (kindTwoObject->mUnk_0c == 0x1f) {
             return 0;
         }
-        UnkStruct_0214929c::func_v49();
+        UnkStruct_0214929c::ReactToStomp();
         return 1;
     }
     if (seen == 3) {

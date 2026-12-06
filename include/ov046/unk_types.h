@@ -22,12 +22,12 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    virtual void func_v40();
-    virtual s32 func_v41();
-    virtual void func_v43();
-    virtual void func_v49();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
+    virtual void UpdateScalePulse();
+    virtual s32 ReactToHazard();
+    virtual void ReactToProjectile();
+    virtual void ReactToStomp();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov046_021470c8();

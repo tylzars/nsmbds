@@ -57,7 +57,7 @@ void UnkStruct_02146734::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02146734::func_v43() {}
+void UnkStruct_02146734::ReactToProjectile() {}
 
 BOOL UnkStruct_02146734::func_ov040_02143634() {
     s32 s = mCurrentFuncStep;

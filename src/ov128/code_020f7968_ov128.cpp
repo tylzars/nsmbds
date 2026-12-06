@@ -213,7 +213,7 @@ s32 UnkStruct_020f7968::TryInitOnCreate() {
     StartMicSampleAnalysis();
     SetMicLimitLevel(1);
     SetScreenGap(32);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return TRUE;
 }
 
@@ -233,7 +233,7 @@ s32 UnkStruct_020f7968::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_020f7968::func_v19(s32 a) {
+void UnkStruct_020f7968::ResetForStartCode(s32 a) {
     ResetAll();
     LoadScreenMaps();
     SetupPlayerOnGround();

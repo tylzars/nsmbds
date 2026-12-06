@@ -166,11 +166,11 @@ s32 UnkStruct_0211baac::TryInitOnCreate() {
     func_ov129_020c598c(mRibbons, 6);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
     SetScreenGap(16);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
-void UnkStruct_0211baac::func_v19(s32 a) {
+void UnkStruct_0211baac::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
     for (s32 i = 0; i < 4; i++) {
         mSwipeStartPos[i].mUnk_00 = 0;
@@ -194,7 +194,7 @@ void UnkStruct_0211baac::func_v19(s32 a) {
     EnterIntroTimer();
 }
 
-s32 UnkStruct_0211baac::func_v20(s32 a) {
+s32 UnkStruct_0211baac::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
@@ -408,8 +408,8 @@ BOOL UnkStruct_0211baac::TryAllocRibbonForPlayer(Unk02044280 *startPoint, Unk020
     return func_ov129_020c5a38(&mirroredStart, &mirroredEnd, isMirrored) != 0;
 }
 
-s32 UnkStruct_0211baac::func_v24() {
-    if (UnkStruct_020b9ce0::func_v24() == 0) {
+s32 UnkStruct_0211baac::TryContinueVBlankWrite() {
+    if (UnkStruct_020b9ce0::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {
@@ -426,12 +426,12 @@ s32 UnkStruct_0211baac::func_v24() {
     return 1;
 }
 
-s32 UnkStruct_0211baac::func_v25() {
-    return UnkStruct_020b9ce0::func_v25() != 0;
+s32 UnkStruct_0211baac::UpdateOnVBlank() {
+    return UnkStruct_020b9ce0::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_0211baac::func_v23() {
-    if (UnkStruct_020b9698::func_v23() == 0) {
+s32 UnkStruct_0211baac::TryContinueFrameStart() {
+    if (UnkStruct_020b9698::TryContinueFrameStart() == 0) {
         return 0;
     }
     if (data_0208b614->IsFadeClear() != 0) {
@@ -501,7 +501,7 @@ void UnkStruct_0211baac::InitDrawingBgs() {
     GX_LoadBGPltt(gMultiDrawingBgColors, 32, 32);
 }
 
-void UnkStruct_0211baac::func_v18(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+void UnkStruct_0211baac::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     u8 *charBase;
     s32 halfSize = size / 2;
     u8 *rowPtr;

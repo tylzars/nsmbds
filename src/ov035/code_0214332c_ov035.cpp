@@ -43,9 +43,9 @@ s32 UnkStruct_02143c2c::TryCreateModelsOrLocateTex() {
     return TRUE;
 }
 
-void UnkStruct_02143c2c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
+void UnkStruct_02143c2c::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
-void UnkStruct_02143c2c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02143c2c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (func_ov000_02098a10_inline((UnkStruct_021284e8 *) b)) {
         return;
     }
@@ -56,18 +56,18 @@ void UnkStruct_02143c2c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
 const Unk0216c014 data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
 Unk0204c9a4W data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, func_ov035_0214397c};
 
-void UnkStruct_02143c2c::func_v49() {
+void UnkStruct_02143c2c::ReactToStomp() {
     func_02012398(0x70, &mUnk_5c);
     func_ov035_02143428();
 }
 
-s32 UnkStruct_02143c2c::func_v41() {
+s32 UnkStruct_02143c2c::ReactToHazard() {
     mUnk_2bd = mUnk_3e2;
     func_02012398(0x70, &mUnk_5c);
     func_ov035_02143428();
 }
 
-void UnkStruct_02143c2c::func_v62(s32 a, s32 b, s32 c, u8 d) {
+void UnkStruct_02143c2c::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     func_ov035_02143428();
 }
 
@@ -147,7 +147,7 @@ BOOL UnkStruct_02143c2c::func_ov035_021434ac(s32 a) {
         }
         u32 r = mUnk_1d0.func_ov000_020a917c();
         if (r != 0 && (r & 0x10000000) == 0) {
-            func_v49();
+            ReactToStomp();
             return TRUE;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();

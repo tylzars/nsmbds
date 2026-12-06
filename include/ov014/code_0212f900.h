@@ -36,16 +36,16 @@ public:
     BOOL SetCurrentFunc(Unk021330fcFn a, s32 b);
     void func_ov014_02131a18();
     BOOL func_ov014_02131650();
-    virtual void func_v51();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v42();
-    virtual void func_v43();
-    virtual void func_v44();
-    virtual void func_v45();
-    virtual void func_v46();
+    virtual void ReactToPlayerSlide();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToEnemyContact();
+    virtual void ReactToProjectile();
+    virtual void ReactToPlayerAttack();
+    virtual void ReactToMovingPlayer();
+    virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void func_v49();
-    virtual void func_v50();
+    virtual void ReactToStomp();
+    virtual void ReactToPlayerPlunge();
     BOOL func_ov014_02130d60();
     BOOL func_ov014_02130f30();
     void func_ov014_021311e0();
@@ -63,7 +63,7 @@ public:
     void func_ov014_02132b80();
     void func_ov014_02132c04();
     void func_ov014_021329ec(UnkStruct_021284e8 *a, s32 b);
-    void func_v40();
+    void UpdateScalePulse();
     static BOOL func_ov014_02132e4c();
 
     /* 4bc */ UnkStruct_02018c3c mUnk_4bc;

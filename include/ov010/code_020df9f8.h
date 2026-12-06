@@ -34,12 +34,12 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02126428Fn a, s32 b);
     virtual BOOL AdvanceDefeatedFlightState();
-    virtual void func_v49();
-    virtual void func_v56();
-    virtual BOOL func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v66(UnkStruct_021284e8 *a, s32 b);
+    virtual void ReactToStomp();
+    virtual void NudgeUpLight();
+    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b);
 
     /* 3f4 */ Unk02126428Fn mCurrentFunc;
     /* 3fc */ s32 mColliderX;

@@ -21,8 +21,8 @@ public:
     virtual void AdvanceVisualsAfterMove();
     virtual s32 Release();
     virtual BOOL AdvanceNormalState();
-    virtual s32 func_v41();
-    virtual void func_v54(UnkStruct_020986e0 *a);
+    virtual s32 ReactToHazard();
+    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
     void func_ov010_020d81dc(s32 a, u8 b);
     void DrawExtraEntry();
     BOOL SetCurrentFunc(Unk02125228Fn *a);

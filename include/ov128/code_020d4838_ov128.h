@@ -60,9 +60,9 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual BOOL func_v20(s32 a);
-    virtual s32 func_v24();
+    virtual void ResetForStartCode(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual s32 TryContinueVBlankWrite();
     void NopHandler();
     void AdvanceSetLatestValueWhenDone();
     void AdvanceScrollThenEnterFinish();
@@ -183,7 +183,7 @@ public:
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void RefreshCircleWindowEdges(s32 a);
     void DisableCircleWindow(s32 a);
     void GrowCircleWindow(s32 a);

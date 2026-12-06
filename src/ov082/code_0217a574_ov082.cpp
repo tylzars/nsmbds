@@ -296,7 +296,7 @@ BOOL UnkStruct_0217babc::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_0217babc::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0217babc::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     u8 v1 = (a->mUnk_3c[0] & 0x80000000) >> 31;
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     switch (v2) {
@@ -327,11 +327,11 @@ BOOL UnkStruct_0217babc::func_ov082_0217ada8(UnkStruct_020986e0 *a) {
     return FALSE;
 }
 
-void UnkStruct_0217babc::func_v49() {
+void UnkStruct_0217babc::ReactToStomp() {
     mUnk_120.func_ov000_020a4658();
     mUnk_2bd = mUnk_3ee;
     mUnk_dc.y = -0x4000;
-    func_v62(0, 0xc00, -0x300, 0);
+    StartDefeatedFlight(0, 0xc00, -0x300, 0);
 }
 
 s32 UnkStruct_0217babc::DrawObject() {

@@ -262,7 +262,7 @@ s32 UnkStruct_020e7260::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020e7260::func_v19(s32 a) {
+void UnkStruct_020e7260::ResetForStartCode(s32 a) {
     if (mIsCorrect != 0) {
         mUnk_64++;
         if ((u32) mUnk_64 > 9998) {
@@ -352,7 +352,7 @@ void UnkStruct_020e7260::AdvanceResultState() {
             roundRemainder -= 5;
         }
         if (roundRemainder != 4) {
-            func_v19(-1);
+            ResetForStartCode(-1);
             return;
         }
         if (mResultFrames != 0) {

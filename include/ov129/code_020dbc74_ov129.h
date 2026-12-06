@@ -139,7 +139,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     virtual ~UnkStruct_020dbc74();
     void AdvanceTimerAndAlternatingOffset();
     void WriteBinMarkerTiles(s32 a);

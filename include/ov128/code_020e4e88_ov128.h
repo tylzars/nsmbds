@@ -102,7 +102,7 @@ public:
     void StartTouchCounterAndEnterNextState();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
 
     /* 2520 */ s32 mTouchCounterPosX;
     /* 2524 */ s32 mTouchCounterPosY;

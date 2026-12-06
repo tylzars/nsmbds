@@ -769,7 +769,7 @@ s32 KoopaNew::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-BOOL KoopaNew::func_v59(UnkStruct_020a4820 *collider, UnkStruct_020a4820 *otherCollider) {
+BOOL KoopaNew::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider, UnkStruct_020a4820 *otherCollider) {
     UnkStruct_020986e0 *otherObject = (UnkStruct_020986e0 *) otherCollider->mUnk_04;
     func_ov000_020a047c(otherObject);
     if (otherObject->mUnk_11c != 1) {
@@ -784,7 +784,7 @@ BOOL KoopaNew::func_v59(UnkStruct_020a4820 *collider, UnkStruct_020a4820 *otherC
     return 0;
 }
 
-void KoopaNew::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *otherObject) {
+void KoopaNew::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *otherObject) {
     if (mEndProgress != 0) {
         return;
     }
@@ -933,7 +933,7 @@ void KoopaNew::func_ov013_02137d88(UnkStruct_021284e8 *slotObject) {
     slotObject->TryKnockBackHeavy(&pushVelocity, 0);
 }
 
-void KoopaNew::func_v60(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *otherObject) {
+void KoopaNew::ResolveEnemyContact(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *otherObject) {
     if (mEndProgress != 0) {
         return;
     }
@@ -949,7 +949,7 @@ void KoopaNew::func_v60(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *otherO
     otherObject->mUnk_3b4 = otherObject->mUnk_3b4 | 0x40;
 }
 
-void KoopaNew::func_v43() {
+void KoopaNew::ReactToProjectile() {
     if (mKind == 1) {
         func_02012398(293, &mUnk_5c);
         return;
@@ -978,7 +978,7 @@ void KoopaNew::func_v43() {
     }
 }
 
-void KoopaNew::func_v51() {
+void KoopaNew::ReactToPlayerSlide() {
     Unk021388a8Fn blockedFunc = func_ov013_0213b7f8_inline();
     if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) &mCurrentFunc, &blockedFunc)) {
         return;

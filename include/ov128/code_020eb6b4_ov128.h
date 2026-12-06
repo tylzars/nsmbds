@@ -42,12 +42,12 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
-    virtual void func_v19(s32 a);
-    virtual BOOL func_v20(s32 a);
-    virtual s32 func_v23();
-    virtual s32 func_v24();
-    virtual s32 func_v25();
+    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
+    virtual void ResetForStartCode(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual s32 TryContinueFrameStart();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
     void LoadBgAndObjGraphics();
     void InitDrawingBg(s32 a);
     void AdvanceSwipe();

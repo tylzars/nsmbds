@@ -24,10 +24,10 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v49();
-    virtual void func_v50();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
+    virtual void ReactToStomp();
+    virtual void ReactToPlayerPlunge();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov038_02142414();
     BOOL func_ov038_021425b4();
     BOOL func_ov038_0214270c();

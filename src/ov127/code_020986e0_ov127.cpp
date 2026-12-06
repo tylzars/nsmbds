@@ -203,14 +203,14 @@ SceneForwarder::SceneForwarder() {
 
 s32 SceneForwarder::func_v0() {
     if (mScene != 0) {
-        mScene->func_v23();
+        mScene->TryContinueFrameStart();
     }
     return 1;
 }
 
 s32 SceneForwarder::func_v1() {
     if (mScene != 0) {
-        mScene->func_v22();
+        mScene->UpdateBeforeGeometryFlush();
     }
     return 1;
 }
@@ -219,12 +219,12 @@ s32 SceneForwarder::func_v2() {
     if (mScene == 0) {
         return 1;
     }
-    return mScene->func_v24();
+    return mScene->TryContinueVBlankWrite();
 }
 
 s32 SceneForwarder::func_v3() {
     if (mScene != 0) {
-        mScene->func_v25();
+        mScene->UpdateOnVBlank();
     }
     return 1;
 }
@@ -233,7 +233,7 @@ void RequestNextScene(void) {
     if (gActiveScene == 0) {
         return;
     }
-    gActiveScene->func_v26();
+    gActiveScene->StartNextSceneRequest();
 }
 
 void UnkStruct_02099be0::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank) {
@@ -311,11 +311,11 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
     s32 errorAccum;
     s32 lastRow;
     if (startColumn == endColumn && startRow == endRow) {
-        func_v18(startColumn, startRow, color, size);
+        StampLinePoint(startColumn, startRow, color, size);
         return;
     }
     lastRow = endRow;
-    func_v18(startColumn, startRow, color, size);
+    StampLinePoint(startColumn, startRow, color, size);
     deltaColumn = endColumn - startColumn;
     deltaRow = endRow - startRow;
     absDeltaColumn = deltaColumn;
@@ -330,7 +330,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
         errorAccum = absDeltaColumn / 2;
         while (1) {
             if (deltaColumn == 0) {
-                func_v18(startColumn, startRow, color, size);
+                StampLinePoint(startColumn, startRow, color, size);
                 return;
             }
             if (deltaColumn > 0) {
@@ -344,7 +344,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
                     }
                     errorAccum -= absDeltaColumn;
                 }
-                func_v18(startColumn, startRow, color, size);
+                StampLinePoint(startColumn, startRow, color, size);
                 if (startColumn == endColumn) {
                     return;
                 }
@@ -359,7 +359,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
                     }
                     errorAccum -= absDeltaColumn;
                 }
-                func_v18(startColumn, startRow, color, size);
+                StampLinePoint(startColumn, startRow, color, size);
                 if (startColumn == endColumn) {
                     return;
                 }
@@ -370,7 +370,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
         errorAccum = absDeltaRow / 2;
         while (1) {
             if (deltaRow == 0) {
-                func_v18(startColumn, startRow, color, size);
+                StampLinePoint(startColumn, startRow, color, size);
                 return;
             }
             if (deltaRow > 0) {
@@ -384,7 +384,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
                     }
                     errorAccum -= absDeltaRow;
                 }
-                func_v18(startColumn, startRow, color, size);
+                StampLinePoint(startColumn, startRow, color, size);
                 if (startRow == lastRow) {
                     return;
                 }
@@ -399,7 +399,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
                     }
                     errorAccum -= absDeltaRow;
                 }
-                func_v18(startColumn, startRow, color, size);
+                StampLinePoint(startColumn, startRow, color, size);
                 if (startRow == lastRow) {
                     return;
                 }
@@ -408,7 +408,7 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
     }
 }
 
-void UnkStruct_02099be0::func_v18(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+void UnkStruct_02099be0::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     s32 i;
     s32 pixelColumn;
     s32 pixelRow;
@@ -555,16 +555,16 @@ s32 GetMusicKind(void) {
 }
 
 void UnkStruct_02099be0::ResetWithStartCode(s32 a) {
-    func_v19(a);
+    ResetForStartCode(a);
 }
 
-void UnkStruct_02099be0::func_v19(s32 a) {}
+void UnkStruct_02099be0::ResetForStartCode(s32 a) {}
 
-s32 UnkStruct_02099be0::func_v20(s32 a) {
+s32 UnkStruct_02099be0::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_02099be0::func_v21() {}
+void UnkStruct_02099be0::NotifyDealCycleReached() {}
 
 void UnkStruct_02099be0::ProcessCreateResult(s32 a) {
     if (a == 2) {

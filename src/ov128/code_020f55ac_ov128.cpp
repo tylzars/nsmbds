@@ -447,7 +447,7 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
     GX_LoadOBJPltt(fileData, 0, 256);
     GXS_LoadOBJPltt(fileData, 0, 256);
     func_020087c0(fileData);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
@@ -501,7 +501,7 @@ void UnkStruct_020f55ac::DrawCountdown() {
     DrawNumberWithMatrix(128, 96, seconds, -1, -1, 2048, 0);
 }
 
-void UnkStruct_020f55ac::func_v19(s32 a) {
+void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     SetLatestValueAndBeatBestIfLive(0);
     for (s32 i = 0; i < data_02088804; i++) {
         UnkStruct_020391e8 startPos(0x80000, 0x80000);

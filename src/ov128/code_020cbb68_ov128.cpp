@@ -121,11 +121,11 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
     }
     mShownHighestTallyCount = 0;
     func_ov128_020bc140();
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
-void UnkStruct_020cbb68::func_v19(s32 a) {
+void UnkStruct_020cbb68::ResetForStartCode(s32 a) {
     mUnk_33d0[0] = 0;
     mUnk_33d0[1] = 6;
     mUnk_33d0[2] = 6;
@@ -150,7 +150,7 @@ void UnkStruct_020cbb68::func_v19(s32 a) {
     mState = 1;
 }
 
-BOOL UnkStruct_020cbb68::func_v20(s32 a) {
+BOOL UnkStruct_020cbb68::TryAllowSceneFinish(s32 a) {
     switch (mState - 14) {
         case 0: {
             s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
@@ -216,7 +216,7 @@ BOOL UnkStruct_020cbb68::func_v20(s32 a) {
     return 0;
 }
 
-void UnkStruct_020cbb68::func_v21() {
+void UnkStruct_020cbb68::NotifyDealCycleReached() {
     s32 a = mTallyCount;
     if (a < 5) {
         a = 1;

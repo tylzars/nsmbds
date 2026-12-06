@@ -31,8 +31,8 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void func_v44();
-    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ReactToPlayerAttack();
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void RefreshNodePositions();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetCallbackUser(void *a);
@@ -56,9 +56,9 @@ public:
     BOOL AdvanceIntro();
     BOOL AdvanceUntilBitSet();
     s32 ApplyBoundsContactDamage();
-    virtual void func_v43();
-    virtual void func_v50();
-    virtual void func_v51();
+    virtual void ReactToProjectile();
+    virtual void ReactToPlayerPlunge();
+    virtual void ReactToPlayerSlide();
     void AddDamageAndStartBlink(s32 a);
     static BOOL LoadBossPackunFiles();
 

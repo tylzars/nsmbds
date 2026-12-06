@@ -53,15 +53,15 @@ public:
     virtual ~UnkStruct_02099be0();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
-    virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
-    virtual void func_v19(s32 a);
-    virtual s32 func_v20(s32 a);
-    virtual void func_v21();
-    virtual s32 func_v22() = 0;
-    virtual s32 func_v23() = 0;
-    virtual s32 func_v24() = 0;
-    virtual s32 func_v25() = 0;
-    virtual void func_v26() = 0;
+    virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
+    virtual void ResetForStartCode(s32 a);
+    virtual s32 TryAllowSceneFinish(s32 a);
+    virtual void NotifyDealCycleReached();
+    virtual s32 UpdateBeforeGeometryFlush() = 0;
+    virtual s32 TryContinueFrameStart() = 0;
+    virtual s32 TryContinueVBlankWrite() = 0;
+    virtual s32 UpdateOnVBlank() = 0;
+    virtual void StartNextSceneRequest() = 0;
     virtual s32 func_v27() = 0;
     virtual s32 func_v28() = 0;
 

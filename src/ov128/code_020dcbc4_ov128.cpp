@@ -343,7 +343,7 @@ s32 UnkStruct_020e1544::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020e1544::func_v19(s32 a) {
+void UnkStruct_020e1544::ResetForStartCode(s32 a) {
     mState = 0;
     if (a == 9) {
         mUnk_64++;

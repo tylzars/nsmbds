@@ -105,7 +105,7 @@ s32 UnkStruct_020ee494::TryInitOnCreate() {
     mStackedPopups->SetupPool(5);
     UploadRibbonTex();
     SetScreenGap(16);
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
@@ -113,7 +113,7 @@ inline UnkStruct_020ee494::UnkStruct_020ee494() {
     mSideBlink.func_ov128_020ecba0();
 }
 
-void UnkStruct_020ee494::func_v19(s32 a) {
+void UnkStruct_020ee494::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 16, 16);
     mSwipeStartPos.mUnk_00 = data_0208b674.mUnk_00;
     mSwipeStartPos.mUnk_02 = data_0208b674.mUnk_02;
@@ -146,7 +146,7 @@ void UnkStruct_020ee494::func_v19(s32 a) {
     EnterScriptedSwipe();
 }
 
-BOOL UnkStruct_020ee494::func_v20(s32 a) {
+BOOL UnkStruct_020ee494::TryAllowSceneFinish(s32 a) {
     ResetFallMarkers(0, &data_ov127_020b387c);
     return 1;
 }
@@ -442,8 +442,8 @@ s32 UnkStruct_020ee494::Release() {
     return 1;
 }
 
-s32 UnkStruct_020ee494::func_v24() {
-    if (UnkStruct_020bb4d0::func_v24() == 0) {
+s32 UnkStruct_020ee494::TryContinueVBlankWrite() {
+    if (UnkStruct_020bb4d0::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (func_v28() == 0) {
@@ -460,12 +460,12 @@ s32 UnkStruct_020ee494::func_v24() {
     return 1;
 }
 
-s32 UnkStruct_020ee494::func_v25() {
-    return UnkStruct_020bb4d0::func_v25() != 0;
+s32 UnkStruct_020ee494::UpdateOnVBlank() {
+    return UnkStruct_020bb4d0::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_020ee494::func_v23() {
-    if (UnkStruct_020bb3b4::func_v23() == 0) {
+s32 UnkStruct_020ee494::TryContinueFrameStart() {
+    if (UnkStruct_020bb3b4::TryContinueFrameStart() == 0) {
         return 0;
     }
     if (data_0208b614->IsFadeClear() != 0) {
@@ -535,7 +535,7 @@ void UnkStruct_020ee494::InitDrawingBg(s32 bgIndex) {
     GX_LoadBGPltt(gDrawingBgColors, 224, 32);
 }
 
-void UnkStruct_020ee494::func_v18(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+void UnkStruct_020ee494::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     s32 halfSize;
     s32 i;
     s32 x;

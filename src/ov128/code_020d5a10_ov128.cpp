@@ -171,7 +171,7 @@ s32 UnkStruct_020d5a10::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_020d5a10::func_v19(s32 a) {
+void UnkStruct_020d5a10::ResetForStartCode(s32 a) {
     if (mUnk_26ac_e.mIsCorrect != 0) {
         mUnk_26ac_e.mUnk_c64++;
         mUnk_64++;
@@ -267,7 +267,7 @@ void UnkStruct_020d5a10::AdvanceResultState() {
             v4 -= 5;
         }
         if (v4 != 4) {
-            func_v19(-1);
+            ResetForStartCode(-1);
         } else {
             StartStateAndClearRevealIfLive(1);
         }

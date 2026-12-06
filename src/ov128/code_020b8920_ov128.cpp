@@ -734,15 +734,15 @@ s32 GetKindIfLive(void) {
     return -1;
 }
 
-s32 UnkStruct_020bb3b4::func_v23() {
+s32 UnkStruct_020bb3b4::TryContinueFrameStart() {
     return 1;
 }
 
-BOOL UnkStruct_020bb3b4::func_v22() {
+BOOL UnkStruct_020bb3b4::UpdateBeforeGeometryFlush() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::func_v24() {
+s32 UnkStruct_020bb3b4::TryContinueVBlankWrite() {
     if (mPrevOpenCount != func_v28()) {
         if (func_v28() == 0) {
             func_v33();
@@ -754,11 +754,11 @@ s32 UnkStruct_020bb3b4::func_v24() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::func_v25() {
+s32 UnkStruct_020bb3b4::UpdateOnVBlank() {
     return func_v28() == 0;
 }
 
-void UnkStruct_020bb3b4::func_v26() {
+void UnkStruct_020bb3b4::StartNextSceneRequest() {
     func_02024bec(0x153, 0, 0);
 }
 

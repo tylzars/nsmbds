@@ -112,7 +112,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void func_ov129_020e358c();
     void func_ov129_020e3590();
     void NopHandler();

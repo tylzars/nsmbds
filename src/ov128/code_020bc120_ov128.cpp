@@ -182,7 +182,7 @@ void UnkStruct_020be0d4::AdvanceFadeOutThenFinish() {
     if (liveObject == NULL) {
         return;
     }
-    if (liveObject->func_v20(mState) == 0) {
+    if (liveObject->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     data_0208b614->StartFadeOut(30, 0);
@@ -200,7 +200,7 @@ void UnkStruct_020be0d4::func_ov128_020bdad4() {
         if (a == NULL) {
             return;
         }
-        if (a->func_v20(mState) == 0) {
+        if (a->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
@@ -235,7 +235,7 @@ void UnkStruct_020be0d4::func_ov128_020bd958() {
         if (a == NULL) {
             return;
         }
-        if (a->func_v20(mState) == 0) {
+        if (a->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
@@ -344,7 +344,7 @@ void UnkStruct_020be0d4::func_ov128_020bd5b8() {
     if (a == NULL) {
         return;
     }
-    if (a->func_v20(mState) == 0) {
+    if (a->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     RemoveButtonsOfKind(47);
@@ -378,7 +378,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmount() {
         if (liveObjectAtZero == NULL) {
             return;
         }
-        if (liveObjectAtZero->func_v20(mState) == 0) {
+        if (liveObjectAtZero->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         gSignedNumberEnabled = 0;
@@ -395,7 +395,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmount() {
         if (liveObjectAtNonZero == NULL) {
             return;
         }
-        if (liveObjectAtNonZero->func_v20(mState) == 0) {
+        if (liveObjectAtNonZero->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         RemoveButtonsOfKind(47);
@@ -456,7 +456,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
         if (liveObjectAtZero == NULL) {
             return;
         }
-        if (liveObjectAtZero->func_v20(mState) == 0) {
+        if (liveObjectAtZero->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         EndJingleAndStartSceneMusic();
@@ -467,7 +467,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
         if (liveObjectAtNonZero == NULL) {
             return;
         }
-        if (liveObjectAtNonZero->func_v20(mState) == 0) {
+        if (liveObjectAtNonZero->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         EndJingleAndStartSceneMusic();
@@ -499,7 +499,7 @@ void UnkStruct_020be0d4::AdvanceFinishAfterTimer() {
     if (liveObject == NULL) {
         return;
     }
-    if (liveObject->func_v20(mState) == 0) {
+    if (liveObject->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     RemoveButtonsOfKind(47);
@@ -533,7 +533,7 @@ void UnkStruct_020be0d4::func_ov128_020bcf5c() {
     if (a == NULL) {
         return;
     }
-    if (a->func_v20(mState) == 0) {
+    if (a->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     RemoveButtonsOfKind(47);
@@ -594,7 +594,7 @@ void UnkStruct_020be0d4::func_ov128_020bcc40() {
         if (a == NULL) {
             return;
         }
-        if (a->func_v20(mState) == 0) {
+        if (a->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
@@ -665,7 +665,7 @@ void UnkStruct_020be0d4::func_ov128_020bc934() {
         if (a == NULL) {
             return;
         }
-        if (a->func_v20(mState) == 0) {
+        if (a->TryAllowSceneFinish(mState) == 0) {
             return;
         }
         data_0208b614->StartFadeIn(30, 0);
@@ -776,7 +776,7 @@ void UnkStruct_020be0d4::func_ov128_020bc55c() {
             return;
         }
     }
-    if (liveObject->func_v20(mState) == 0) {
+    if (liveObject->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     mDrawFunc = 0;
@@ -812,7 +812,7 @@ void UnkStruct_020be0d4::AdvanceTouchThenValueTable() {
             return;
         }
     }
-    if (liveObject->func_v20(mState) == 0) {
+    if (liveObject->TryAllowSceneFinish(mState) == 0) {
         return;
     }
     mDrawFunc = 0;

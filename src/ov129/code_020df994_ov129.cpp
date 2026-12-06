@@ -81,7 +81,7 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
     mUnk_0d6c.SetCounterPosYAndDrawMode(720896, 1, -1);
     mUnk_0d6c.mIsSigned = 1;
     mUnk_0d6c.ClearBlinkValuesAndOffset();
-    func_v19(-1);
+    ResetForStartCode(-1);
     data_0208b594 |= 1;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mUnk_0ed8.InitModelAndFallingParts();
@@ -210,7 +210,7 @@ s32 UnkStruct_020def04::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020def04::func_v19(s32 restartArg) {
+void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
     if (restartArg == -1) {
         mUnk_242e = 0;
         mRoundIndex = 0;

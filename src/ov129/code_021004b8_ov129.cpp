@@ -198,11 +198,11 @@ s32 UnkStruct_02100d04::TryInitOnCreate() {
     }
     mRankRows.ResetAll();
     mRankRows.EnableTimeMode();
-    func_v19(-1);
+    ResetForStartCode(-1);
     return 1;
 }
 
-void UnkStruct_02100d04::func_v19(s32 a) {
+void UnkStruct_02100d04::ResetForStartCode(s32 a) {
     mDealSequenceCount = 0;
     mUnk_97c.StartShuffleThenDeal(4, data_02088804, &mDealSequenceCount);
     mUnk_97c.mUnk_2ea = 1;
@@ -259,11 +259,11 @@ void UnkStruct_02100d04::SetupShuffledDecks() {
     }
 }
 
-s32 UnkStruct_02100d04::func_v20(s32 a) {
+s32 UnkStruct_02100d04::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_02100d04::func_v21() {}
+void UnkStruct_02100d04::NotifyDealCycleReached() {}
 
 s32 UnkStruct_02100d04::AdvanceOnExecute() {
     mRankRows.AdvanceHandlerFunc();

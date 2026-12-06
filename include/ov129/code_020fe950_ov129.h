@@ -55,10 +55,10 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual s32 func_v23();
-    virtual s32 func_v24();
-    virtual s32 func_v25();
+    virtual void ResetForStartCode(s32 a);
+    virtual s32 TryContinueFrameStart();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
     void SetCellKindAndStartSwitch(s32 a, s32 b, s32 c, s32 d);
     s32 ComputeNthPlayerAfterCurrent(s32 a);
     s32 ComputeConvertStepCountDownRight(s32 a, s32 b, s32 c);

@@ -226,7 +226,7 @@ s32 UnkStruct_020cbb38::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020cbb38::func_v19(s32 a) {
+void UnkStruct_020cbb38::ResetForStartCode(s32 a) {
     ResetAll();
     mGainedAmount = 0;
     mState = 0;

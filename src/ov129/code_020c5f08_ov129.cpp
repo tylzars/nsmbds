@@ -150,7 +150,7 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_020c5f08::func_v19(s32 a) {
+void UnkStruct_020c5f08::ResetForStartCode(s32 a) {
     mUnk_358 = 0;
     mUnk_64 = 0;
     if ((u32) mUnk_64 > 9998) {
@@ -1182,7 +1182,7 @@ void UnkStruct_020c5f08::RefreshSpeedUpFromTouch() {
     }
 }
 
-void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
+void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
     if (mIsProbingLine == 1) {
         s32 columnStart = a * 336;
         if ((mInkMap + columnStart)[b + 184] >= 3) {
@@ -1221,9 +1221,9 @@ void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
     }
     if (mIsWritingInk == 1) {
         if (mIsMirroredByPlayer[data_020887f0] == 1) {
-            UnkStruct_02099be0::func_v18(255 - a, -32 - b, c, 4);
+            UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
         } else {
-            UnkStruct_02099be0::func_v18(a, b, c, 4);
+            UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
         }
         if (a < 0 || a >= 256 || b < -184 || b >= 152) {
             return;
@@ -1233,18 +1233,18 @@ void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
     }
     if (mHasBridgeSecondByPlayer[mCurrentPlayer] == 1) {
         if (mIsMirroredByPlayer[data_020887f0] == 1) {
-            UnkStruct_02099be0::func_v18(255 - a, -32 - b, c, 2);
+            UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
         } else {
-            UnkStruct_02099be0::func_v18(a, b, c, 2);
+            UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
         }
         return;
     }
     s32 mapRow = b + 184;
     if (mIsDrawingLayout != 0) {
         if (mIsMirroredByPlayer[data_020887f0] == 1) {
-            UnkStruct_02099be0::func_v18(255 - a, -32 - b, c, 4);
+            UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
         } else {
-            UnkStruct_02099be0::func_v18(a, b, c, 4);
+            UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
         }
         if (a >= 0 && a < 256 && mapRow >= 0 && mapRow < 336) {
             (mInkMap + a * 336)[mapRow] = mInkId;
@@ -1252,9 +1252,9 @@ void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
     } else {
         if (a < 0 || a >= 256 || mapRow < 0 || mapRow >= 336) {
             if (mIsMirroredByPlayer[data_020887f0] == 1) {
-                UnkStruct_02099be0::func_v18(255 - a, -32 - b, c, 4);
+                UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 4);
             } else {
-                UnkStruct_02099be0::func_v18(a, b, c, 4);
+                UnkStruct_02099be0::StampLinePoint(a, b, c, 4);
             }
             return;
         }
@@ -1281,9 +1281,9 @@ void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
         }
         if (mHasBridgeFirstByPlayer[mCurrentPlayer] == 0) {
             if (mIsMirroredByPlayer[data_020887f0] == 1) {
-                UnkStruct_02099be0::func_v18(255 - a, -32 - b, c, 2);
+                UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
             } else {
-                UnkStruct_02099be0::func_v18(a, b, c, 2);
+                UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
             }
             return;
         }
@@ -1296,9 +1296,9 @@ void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
         }
     }
     if (mIsMirroredByPlayer[data_020887f0] == 1) {
-        UnkStruct_02099be0::func_v18(255 - a, -32 - b, c, 2);
+        UnkStruct_02099be0::StampLinePoint(255 - a, -32 - b, c, 2);
     } else {
-        UnkStruct_02099be0::func_v18(a, b, c, 2);
+        UnkStruct_02099be0::StampLinePoint(a, b, c, 2);
     }
     (mStrokeMap + a * 336)[mapRow] = mInkId;
 }

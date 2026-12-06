@@ -261,11 +261,11 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryPassDrawGate();
     virtual void NotifyEndRequested();
-    virtual BOOL func_v22();
-    virtual s32 func_v23();
-    virtual s32 func_v24();
-    virtual s32 func_v25();
-    virtual void func_v26();
+    virtual BOOL UpdateBeforeGeometryFlush();
+    virtual s32 TryContinueFrameStart();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
+    virtual void StartNextSceneRequest();
     virtual BOOL func_v27();
     virtual s32 func_v28();
     virtual void func_v29();
@@ -359,8 +359,8 @@ public:
     virtual s32 TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
-    virtual s32 func_v24();
-    virtual s32 func_v25();
+    virtual s32 TryContinueVBlankWrite();
+    virtual s32 UpdateOnVBlank();
     virtual BOOL func_v27();
     virtual void func_v30();
     virtual void func_v31();
@@ -565,9 +565,9 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
-    virtual BOOL func_v20(s32 a);
-    virtual void func_v21();
+    virtual void ResetForStartCode(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void NotifyDealCycleReached();
     void DrawValueColumnAndConfirmButton();
     void AdvanceStateAndDice();
 
@@ -936,7 +936,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void AdvanceDropsBinsUntilAllTouched();
     void AdvanceDropsAndBinsBeforeTouch();
     void func_ov128_020d0aac();
@@ -1158,7 +1158,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void func_v19(s32 a);
+    virtual void ResetForStartCode(s32 a);
     void LoadMainAndSubBg3();
     void NopHandler();
     void AdvanceUntilTimerOrTouch();

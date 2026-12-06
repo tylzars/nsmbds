@@ -146,7 +146,7 @@ s32 UnkStruct_020f9824::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020f9824::func_v19(s32 a) {
+void UnkStruct_020f9824::ResetForStartCode(s32 a) {
     func_0200e748();
     ResetRoundState();
     RefreshLevelAndPattern();

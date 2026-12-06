@@ -233,7 +233,7 @@ BOOL UnkStruct_02126428::TrySetVelocityY(s32 velocityVertical) {
     return 0;
 }
 
-void UnkStruct_02126428::func_v66(UnkStruct_021284e8 *a, s32 b) {
+void UnkStruct_02126428::StartPlayerStompJump(UnkStruct_021284e8 *a, s32 b) {
     s32 c;
 
     c = b + a->mUnk_6bc->mUnk_20;
@@ -259,7 +259,7 @@ void UnkStruct_02126428::func_v66(UnkStruct_021284e8 *a, s32 b) {
     data_ov000_020ca290 = 4;
 }
 
-BOOL UnkStruct_02126428::func_v59(UnkStruct_020a4820 *collider, UnkStruct_020a4820 *otherCollider) {
+BOOL UnkStruct_02126428::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider, UnkStruct_020a4820 *otherCollider) {
     UnkStruct_020986e0 *other = (UnkStruct_020986e0 *) otherCollider->mUnk_04;
     if (other->mUnk_11c != 1) {
         return 0;
@@ -273,10 +273,10 @@ BOOL UnkStruct_02126428::func_v59(UnkStruct_020a4820 *collider, UnkStruct_020a48
             return 1;
         }
     }
-    return UnkStruct_020986e0::func_v59(collider, otherCollider);
+    return UnkStruct_020986e0::TryClaimContactFromPlayer(collider, otherCollider);
 }
 
-void UnkStruct_02126428::func_v60(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
+void UnkStruct_02126428::ResolveEnemyContact(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
     s32 v2 = mUnk_120.mUnk_3c[4];
     u8 v1 = mUnk_2bd;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
@@ -292,7 +292,7 @@ void UnkStruct_02126428::func_v60(UnkStruct_020a4820 *collider, UnkStruct_020986
     }
 }
 
-void UnkStruct_02126428::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
+void UnkStruct_02126428::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_021263ac_inline()) != 0) {
         return;
     }
@@ -372,13 +372,13 @@ void UnkStruct_02126428::func_v61(UnkStruct_020a4820 *collider, UnkStruct_020986
     }
 }
 
-void UnkStruct_02126428::func_v49() {
+void UnkStruct_02126428::ReactToStomp() {
     mUnk_2c6 = mUnk_2c6 | 0xff0;
     mUnk_120.mUnk_14.mUnk_14 = mUnk_120.mUnk_14.mUnk_14 & 0xfffffbfd;
     mUnk_120.mUnk_14.mUnk_16 = mUnk_120.mUnk_14.mUnk_16 | 0x8000;
 }
 
-void UnkStruct_02126428::func_v56() {
+void UnkStruct_02126428::NudgeUpLight() {
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_0212630c_inline()) == 0) {
         mUnk_cc.y = 0x2000;
     }

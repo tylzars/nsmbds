@@ -131,7 +131,7 @@ s32 UnkStruct_02110428::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02110428::func_v19(s32 a) {
+void UnkStruct_02110428::ResetForStartCode(s32 a) {
     ResetRoundState();
     StartIntroActor();
     ShowIntroImage();
@@ -145,7 +145,7 @@ void UnkStruct_02110428::func_v32() {
     RemoveButtonsOfKind(8);
 }
 
-void UnkStruct_02110428::func_v18(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
+void UnkStruct_02110428::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
     s32 pixelColumn;
     u8 *charBase;
     s32 pixelRow;
