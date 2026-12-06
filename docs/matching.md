@@ -328,7 +328,7 @@
 - Members loaded in another order than their uses, the sums after them -> each sum in the declaration of its own local,
   in the order of the loads, and a product's sum in two steps (`v = a * 5; v += b;`) (UnkStruct_020ee918::func_v0).
 - Two shifted members joined with a constant, the two loads in each other's registers -> the last `orr` operand first:
-  `(b << 16) | ((a << 24) | K)` (UnkStruct_02124f7c::func_v9, UnkStruct_020c2740::func_ov128_020c2a14,
+  `(b << 16) | ((a << 24) | K)` (ScrollingQuadGrid::func_v9, UnkStruct_020c2740::func_ov128_020c2a14,
   UnkStruct_020c3ab0::func_ov129_020c3d84).
 - A sum of a global and a shifted difference compared with a member, its three loads in rotated registers -> the shifted
   difference first (`((m - k) << 12) + g`; UnkStruct_0213473c::func_ov015_02131dbc).

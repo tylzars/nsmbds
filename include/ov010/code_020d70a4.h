@@ -6,9 +6,9 @@
 #include "ov000/code_020bbbdc.h"
 #include "main/code_02005230.h"
 
-extern s16 data_ov010_02124ee8[];
-extern s16 data_ov010_02124f20[];
-extern s16 data_ov010_02124f3c[];
-extern s16 data_ov010_02124f04[];
+extern s16 gQuadWidthByKind[];
+extern s16 gQuadHeightByKind[];
+extern s16 gColumnCountByKind[];
+extern s16 gRowCountByKind[];
 extern u32 data_ov010_02124e4c[];
 extern u16 data_ov010_02124f58[];

@@ -566,72 +566,72 @@ public:
     virtual BOOL func_v20();
 };
 
-class UnkStruct_02124f7c;
-typedef void (UnkStruct_02124f7c::*Unk02124f7cFn)();
+class ScrollingQuadGrid;
+typedef void (ScrollingQuadGrid::*Unk02124f7cFn)();
 
-class UnkStruct_02124f7c : public UnkStruct_020986e0 {
+class ScrollingQuadGrid : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02124f7c();
-    virtual ~UnkStruct_02124f7c() {}
+    ScrollingQuadGrid();
+    virtual ~ScrollingQuadGrid() {}
     virtual s32 func_v0();
     virtual s32 func_v7();
     virtual s32 func_v9();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    void func_ov010_020d6d04();
-    void func_ov010_020d6eb4();
-    void func_ov010_020d6f10();
-    void func_ov010_020d6f14();
-    void func_ov010_020d6ff8();
-    void func_ov010_020d775c(u32 a);
-    void func_ov010_020d7774(u32 a);
-    void func_ov010_020d778c(u32 a);
+    void AdvanceScroll();
+    void AdvanceWaveOffset();
+    void NopScrollingQuadGrid();
+    void ComputePosY();
+    void ComputePosX();
+    void SetTexOffsetCoarse(u32 a);
+    void SetTexOffsetFine(u32 a);
+    void SetWaveParams(u32 a);
 
     /* 3f4 */ u8 pad_3f4[0x3f8 - 0x3f4];
-    /* 3f8 */ s32 mUnk_3f8;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ UnkStruct_02039208 mUnk_400;
-    /* 410 */ UnkStruct_020391e8 mUnk_410;
-    /* 41c */ UnkStruct_020391e8 mUnk_41c;
-    /* 428 */ UnkStruct_020391e8 mUnk_428;
-    /* 434 */ UnkStruct_020391e8 mUnk_434;
-    /* 440 */ UnkStruct_020391e8 mUnk_440;
-    /* 44c */ UnkStruct_020391e8 mUnk_44c;
-    /* 458 */ UnkStruct_020391e8 mUnk_458;
-    /* 464 */ s16 mUnk_464;
-    /* 466 */ s16 mUnk_466;
-    /* 468 */ s16 mUnk_468;
-    /* 46a */ s16 mUnk_46a;
-    /* 46c */ u16 mUnk_46c;
-    /* 46e */ u16 mUnk_46e;
-    /* 470 */ u16 mUnk_470;
+    /* 3f8 */ s32 mTexImageParam;
+    /* 3fc */ s32 mTexPlttBase;
+    /* 400 */ UnkStruct_02039208 mDrawPos;
+    /* 410 */ UnkStruct_020391e8 mQuadOffset;
+    /* 41c */ UnkStruct_020391e8 mScrollPos;
+    /* 428 */ UnkStruct_020391e8 mTexCoordEnd;
+    /* 434 */ UnkStruct_020391e8 mScrollPerCall;
+    /* 440 */ UnkStruct_020391e8 mSlotPosScale;
+    /* 44c */ UnkStruct_020391e8 mTexOffset;
+    /* 458 */ UnkStruct_020391e8 mDrawOffset;
+    /* 464 */ s16 mQuadWidth;
+    /* 466 */ s16 mQuadHeight;
+    /* 468 */ s16 mGridWidth;
+    /* 46a */ s16 mGridHeight;
+    /* 46c */ u16 mKind;
+    /* 46e */ u16 mWaveAngle;
+    /* 470 */ u16 mWaveAnglePerCall;
     /* 472 */ u8 pad_472[0x2];
-    /* 474 */ s32 mUnk_474;
-    /* 478 */ s32 mUnk_478;
+    /* 474 */ s32 mWaveAmplitude;
+    /* 478 */ s32 mWaveOffset;
     /* 47c */ s32 mUnk_47c;
     /* 480 */ s32 mUnk_480;
 };
 
-extern Unk02124f7cFn data_ov010_0212936c[];
+extern Unk02124f7cFn gWaveAdvanceFuncs[];
 
-class UnkStruct_0212509c : public UnkStruct_020986e0 {
+class CrossWatcher : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0212509c() {}
-    virtual ~UnkStruct_0212509c() {}
+    CrossWatcher() {}
+    virtual ~CrossWatcher() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v12();
 
-    /* 3f4 */ s32 mUnk_3f4;
-    /* 3f8 */ s32 mUnk_3f8;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ s32 mUnk_408;
-    /* 40c */ s32 mUnk_40c;
-    /* 410 */ s32 mUnk_410[2];
+    /* 3f4 */ s32 mCrossLeftValue;
+    /* 3f8 */ s32 mCrossRightValue;
+    /* 3fc */ s32 mLeftX;
+    /* 400 */ s32 mRightX;
+    /* 404 */ s32 mBandHeight;
+    /* 408 */ s32 mDistanceLimitX;
+    /* 40c */ s32 mCrossDivisor;
+    /* 410 */ s32 mOnLeft[2];
 };
 
 class UnkStruct_021256bc : public UnkStruct_020986e0 {
