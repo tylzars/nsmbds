@@ -10,39 +10,39 @@
 #include "main/code_02005eb0.h"
 #include "autoload_2/code_02043380.h"
 
-struct Unk020fa730A {
-    s32 func_ov010_020fa444(UnkStruct_02039208 *b);
-    s32 func_ov010_020fa524(s32 b);
-    s32 func_ov010_020fa5c4(s32 b);
-    s32 func_ov010_020fa67c();
-    /* 00 */ u8 mUnk_00;
+struct Path {
+    s32 GetNearestPointIndex(UnkStruct_02039208 *b);
+    s32 ComputeSegmentLength(s32 b);
+    s32 ComputeLengthToPoint(s32 b);
+    s32 ComputeLength();
+    /* 00 */ u8 mId;
     /* 01 */ u8 pad_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 02 */ u16 mFirstPointIndex;
+    /* 04 */ u16 mPointCount;
+    /* 06 */ u16 mBits;
 };
 
-class UnkStruct_ov010_020f9a44 {
+class PathProgressTracker {
 public:
-    void func_ov010_020f9a44();
-    s32 func_ov010_020f9acc(u8 a);
-    void func_ov010_020f9d2c();
-    void func_ov010_020f9d64();
-    void func_ov010_020f9d84(s32 a);
-    void func_ov010_020f9dd4(s32 a);
-    void func_ov010_020f9e2c();
-    void func_ov010_020f9e64(UnkStruct_020986e0 *a);
+    void RefreshSegment();
+    s32 ComputeProgress(u8 a);
+    void RefreshProgressFromPosition();
+    void ClearProgressMarker();
+    void RefreshProgressMarker(s32 a);
+    void AddProgressMarker(s32 a);
+    void RefreshSlotProgress();
+    void InitForOwner(UnkStruct_020986e0 *a);
 
-    /* 00 */ UnkStruct_020986e0 *mUnk_00;
-    /* 04 */ Unk020fa730A *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
+    /* 00 */ UnkStruct_020986e0 *mOwner;
+    /* 04 */ Path *mPath;
+    /* 08 */ s32 mPathStartOffset;
+    /* 0c */ s32 mSegmentStartOffset;
+    /* 10 */ s32 mSegmentLength;
+    /* 14 */ s32 mProgress;
+    /* 18 */ s16 mSegmentAngle;
+    /* 1a */ u8 mRectId;
+    /* 1b */ u8 mSegmentIndex;
+    /* 1c */ u8 mPointCount;
 };
 
 struct DirectionFactors {
@@ -51,23 +51,23 @@ struct DirectionFactors {
 };
 
 extern DirectionFactors gShakeDirections[];
-extern Unk0212ad68 data_ov010_0212adbc[];
-extern u8 data_ov010_0212ae3c[];
+extern PathEntry gPathEntries[];
+extern u8 gUseZoomClamp[];
 extern u8 data_ov010_0212ae40[];
-extern u8 data_ov010_0212ae44[];
-extern s32 data_ov010_0212ae5c[];
-extern s32 data_ov010_0212ae64[];
-extern u8 data_ov010_0212ae74[][4];
-extern s32 data_ov010_0212ae7c[];
-extern s32 data_ov010_0212ae84[];
-extern s32 data_ov010_0212ae8c[];
-extern s32 data_ov010_0212ae94[];
-extern s32 data_ov010_0212ae9c[];
+extern u8 gFollowLatch[];
+extern s32 gZoomFrameCount[];
+extern s32 gFollowX[];
+extern u8 gZoomFactorCounts[][4];
+extern s32 gZoomBeforeFactor[];
+extern s32 gZoomPerCall[];
+extern s32 gTargetZoom[];
+extern s32 gZoomFactor[];
+extern s32 gEdgeZoomRequestXs[];
 
 void func_ov010_020f9a38(void);
-Unk020fa730A *func_ov010_020fa730(u32 a);
-void func_ov010_020fa838(s32 a);
-void func_ov010_020fab64(void);
-void func_ov010_020fabb0(s32 a);
-void func_ov010_020fabd8(s32 a, s32 b);
-void func_ov010_020fac88(s32 a, s32 b);
+Path *FindProgressPathById(u32 pathId);
+void RequestEdgeZoom(s32 requestedX);
+void ResetFollowXAndHoldTimer(void);
+void ClearZoomFactorCounts(s32 slot);
+void ResetSlotZoom(s32 zoom, s32 slot);
+void SetSlotZoom(s32 zoom, s32 slot);

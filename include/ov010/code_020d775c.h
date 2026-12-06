@@ -125,7 +125,7 @@ struct Unk02125088 {
     /* 08 */ u32 mUnk_08;
 };
 
-void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);
+void StartZoomChange(s32 target, s32 frameCount, u8 slot, u8 useClamp);
 
 extern Unk02125228Fn data_ov010_021293f4;
 

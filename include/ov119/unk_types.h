@@ -46,7 +46,7 @@ public:
     s32 GetHomeY(s32 a);
     BOOL IsSegmentOutOfBounds(s32 a);
 
-    /* 3f4 */ UnkStruct_020fa7c8 mUnk_3f4;
+    /* 3f4 */ PathFollower mUnk_3f4;
     /* 424 */ UnkStruct_02039208 mUnk_424;
     /* 434 */ s16 mWaveAngle;
     /* 436 */ s16 mWaveAnglePerFrame;

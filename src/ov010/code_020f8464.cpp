@@ -292,14 +292,14 @@ BOOL SegmentChain::func_ov010_020f8854(s32 a) {
         mCurrentFuncStep++;
         mTimer = 0x80;
         data_ov000_020caccc[mCarriedSlot] = 1;
-        data_ov010_0212ae74[mCarriedSlot][3]++;
+        gZoomFactorCounts[mCarriedSlot][3]++;
     } else if (mCurrentFuncStep != -1) {
         UpdateSegmentsAndOffsets();
         UnkStruct_02039208 v1(mCarryOffset);
         u8 v3 = mCarriedSlot;
         UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) mCarried;
         mTimer--;
-        if ((data_ov000_020cadb4[v3] == data_ov010_0212ae6c[v3] || mTimer == 0) && mTimer <= 0x62) {
+        if ((data_ov000_020cadb4[v3] == gPrevZoom[v3] || mTimer == 0) && mTimer <= 0x62) {
             v1.x += mUnk_5c.x;
             v1.y += mUnk_5c.y;
             v2->func_v36(this, &v1, mTiltAngle, mParams->mUnk_04);

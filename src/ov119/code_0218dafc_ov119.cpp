@@ -10,7 +10,7 @@ s32 UnkStruct_0218e194::func_v0() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3f4.func_ov010_020fa33c(mUnk_08 & 0xf, &mUnk_424, &mUnk_cc, &mUnk_b4, 0, 0);
+    mUnk_3f4.TryStartOnPath(mUnk_08 & 0xf, &mUnk_424, &mUnk_cc, &mUnk_b4, 0, 0);
     mUnk_5c.x = mUnk_424.x;
     mUnk_5c.y = mUnk_424.y;
     mUnk_5c.z = mUnk_424.z;
@@ -24,9 +24,9 @@ s32 UnkStruct_0218e194::func_v0() {
     mUnk_2cd = 0;
     mHistoryIndex = 0;
     data_ov000_020cad40->func_ov000_020acf50(((data_ov000_020cae1c[0] + data_ov000_020cada4[0]) << 4) >> 16, 0);
-    if ((u16) (mUnk_3f4.mUnk_2c & 0x100)) {
+    if ((u16) (mUnk_3f4.mPointBits & 0x100)) {
         mUnk_43e = 1;
-    } else if ((u16) (mUnk_3f4.mUnk_2c & 0x200)) {
+    } else if ((u16) (mUnk_3f4.mPointBits & 0x200)) {
         mUnk_43e = 2;
     } else {
         mUnk_43e = 0;
@@ -72,7 +72,7 @@ s32 UnkStruct_0218e194::func_v0() {
 }
 
 s32 UnkStruct_0218e194::GetHomeY(s32 x) {
-    return -mUnk_3f4.mUnk_04->mUnk_02 << 12;
+    return -mUnk_3f4.mPoints->mY << 12;
 }
 
 s32 UnkStruct_0218e194::func_v15() {

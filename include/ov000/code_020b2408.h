@@ -338,6 +338,6 @@ public:
 };
 
 extern u8 data_ov000_020ca850;
-extern s32 data_ov010_0212ae58;
+extern s32 gZoomState;
 extern s32 data_02085a84;
 extern u8 data_020391e8[];

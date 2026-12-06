@@ -149,7 +149,7 @@ s32 UnkStruct_02148b1c::func_v0() {
 
 BOOL UnkStruct_02148b1c::func_v20() {
     AdvanceCurrentFunc(0);
-    mUnk_5c.func_ov010_020fa888(1, mUnk_2be);
+    mUnk_5c.UpdateSlotPositionsAndZoom(1, mUnk_2be);
     return 1;
 }
 
@@ -186,7 +186,7 @@ BOOL UnkStruct_02148b1c::func_ov043_02147684(s32 a) {
         s32 v3 = v2[0] + v2[2];
         data_ov000_020cad40->func_ov000_020acf50((v2[0] << 4) >> 16, 1);
         data_ov000_020cad40->func_ov000_020acf50((v3 << 4) >> 16, 0);
-        func_ov010_020fab64();
+        ResetFollowXAndHoldTimer();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         mUnk_49c.mUnk_90.func_0201feb8();

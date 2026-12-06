@@ -392,39 +392,39 @@ public:
     /* 004 */ u8 mUnk_004[0xe1c - 0x4];
 };
 
-struct Unk020fa118A {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+struct PathPoint {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ s32 mTargetSpeed;
+    /* 08 */ s32 mSpeedPerCall;
+    /* 0c */ u16 mDelay;
+    /* 0e */ u16 mBits;
 };
 
-class UnkStruct_020fa7c8 {
+class PathFollower {
 public:
-    UnkStruct_020fa7c8();
-    ~UnkStruct_020fa7c8();
+    PathFollower();
+    ~PathFollower();
     virtual void func_ov010_020fa118(s32 *a);
-    BOOL func_ov010_020f9fdc(s32 *a);
-    void func_ov010_020fa24c();
-    void func_ov010_020fa2c0();
-    BOOL func_ov010_020fa33c(u8 a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 *d, u32 e, u8 f);
+    BOOL AdvanceAlongPath(s32 *a);
+    void RefreshTarget();
+    void AdvanceTargetIndex();
+    BOOL TryStartOnPath(u8 a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 *d, u32 e, u8 f);
 
-    /* 04 */ Unk020fa118A *mUnk_04;
-    /* 08 */ UnkStruct_020391e8 mUnk_08;
-    /* 14 */ UnkStruct_02039208 *mUnk_14;
-    /* 18 */ UnkStruct_02039208 *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 mUnk_2e;
-    /* 2f */ u8 mUnk_2f;
+    /* 04 */ PathPoint *mPoints;
+    /* 08 */ UnkStruct_020391e8 mTargetPos;
+    /* 14 */ UnkStruct_02039208 *mPos;
+    /* 18 */ UnkStruct_02039208 *mVelocity;
+    /* 1c */ s32 *mSpeed;
+    /* 20 */ u16 mPointCount;
+    /* 22 */ s16 mReachedIndex;
+    /* 24 */ s16 mTargetIndex;
+    /* 26 */ u16 mDelayTimer;
+    /* 28 */ u16 mTargetAngle;
+    /* 2a */ u16 mFlags;
+    /* 2c */ u16 mPointBits;
+    /* 2e */ u8 mReversed;
+    /* 2f */ u8 mAngleTimer;
 };
 
 class UnkStruct_020fc988 {
@@ -862,41 +862,41 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v12();
-    BOOL func_ov010_020fb900(s32 *a, u8 *b);
-    void func_ov010_020fb948();
-    void func_ov010_020fb998();
-    void func_ov010_020fb9e0();
-    void func_ov010_020fba00();
-    void func_ov010_020fba20();
-    void func_ov010_020fbbe0();
-    void func_ov010_020fbc2c();
-    void func_ov010_020fbc5c();
-    void func_ov010_020fbcb4();
-    void func_ov010_020fbcf8();
-    void func_ov010_020fbd30();
-    void func_ov010_020fbf60();
-    void func_ov010_020fbfdc();
-    void func_ov010_020fc050();
-    void func_ov010_020fc1c0();
-    void func_ov010_020fc214();
-    void func_ov010_020fb5f4();
+    BOOL AdvanceScaleTable(s32 *a, u8 *b);
+    void AdvanceHoldThenDrop();
+    void AdvanceHoldThenSlide();
+    void InitDropInWithHold();
+    void InitSlideInWithHold();
+    void AdvanceScaleInThenCompare();
+    void DrawAtCenterX();
+    void InitRecordAndY();
+    void AdvanceScaleOrRequestEnd();
+    void DrawAtScreenCenter();
+    void InitScaleIn();
+    void AdvanceDropInAndOut();
+    void DrawWithStretch();
+    void InitDropIn();
+    void AdvanceSlideInAndOut();
+    void DrawAtPosition();
+    void InitSlideIn();
+    void DrawSlotValues();
     void func_ov010_020fc2b4();
-    void func_ov010_020fc548();
+    void NopDraw();
     void func_ov010_020fc54c();
 
     /* 121 */ u8 pad_121[3];
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ s32 mUnk_134;
+    /* 124 */ s32 mState;
+    /* 128 */ s32 mInitialState;
+    /* 12c */ s32 mStep;
+    /* 130 */ s32 mScaleTableIndex;
+    /* 134 */ s32 mTimer;
     /* 138 */ s32 mUnk_138;
-    /* 13c */ s32 mUnk_13c;
+    /* 13c */ s32 mVariant;
     /* 140 */ s32 mUnk_140;
-    /* 144 */ Unk0200bed4A *mUnk_144;
+    /* 144 */ Unk0200bed4A *mOamSourceEntry;
     /* 148 */ UnkStruct_0201da28 mUnk_148;
     /* 168 */ u8 mUnk_168;
-    /* 169 */ u8 mUnk_169;
+    /* 169 */ u8 mValuesVisible;
 };
 
 class UnkStruct_020e7a3c : public KindModel {
@@ -961,7 +961,7 @@ extern u8 gQuarterTimer;
 
 extern s16 gThrottledPartsLive;
 
-extern u16 data_ov010_0212ae48;
+extern u16 gZoomHoldTimer;
 
 extern s32 data_ov010_0212af60;
 
@@ -971,12 +971,12 @@ extern ProjectilePool *gProjectilePool;
 
 extern ModelProjectilePool *gModelProjectilePool;
 
-extern s32 data_ov010_0212ad5c;
+extern s32 gPathTotalLength;
 
-extern s32 data_ov010_0212ae4c;
+extern s32 gZoomDecreasePerCall;
 
-extern s32 data_ov010_0212ae50;
+extern s32 gZoomIncreasePerCall;
 
-extern s32 data_ov010_0212ae54;
+extern s32 gZoomYOffset;
 
 extern s32 data_ov010_0212af64;

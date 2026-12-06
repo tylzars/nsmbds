@@ -41,7 +41,7 @@
   declared first in the block and set in the order of the loads (UnkStruct_020e90c0::func_ov128_020eaa20,
   UnkStruct_02110428::func_ov129_02111a90, where the byte offset `n * 4` is also a local, used for the second table).
 - Two spilled values with each other's stack slots, one loaded from a byte -> the byte's local is a `u32`, declared
-  after the others (func_ov010_020fad9c).
+  after the others (UpdateZoom).
 - `this` in a later saved register than the locals, constants in r0 to r3 one register off -> a local taken from a flag
   word is set before the members made from that word, not next to the member it is stored to; then the declarations
   (UnkStruct_020d0be4::func_v0).

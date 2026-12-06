@@ -43,8 +43,8 @@ extern u8 data_ov000_020cbfc4[];
 extern "C" {}
 
 u8 func_02013b98(s32 a);
-struct Unk020fa730A;
-Unk020fa730A *func_ov010_020fa77c(u8 a);
+struct Path;
+Path *FindPathById(u8 a);
 void func_ov000_020a183c(s32 a, u32 b);
 
 u32 func_0201e744(void);

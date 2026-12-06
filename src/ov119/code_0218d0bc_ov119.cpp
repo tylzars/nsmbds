@@ -15,7 +15,7 @@ BOOL UnkStruct_0218e194::func_v20() {
     } else {
         data_ov000_020cad40->func_ov000_020acf50(0, 0);
     }
-    if ((u16) (mUnk_3f4.mUnk_2a & 8) == 0 && mUnk_2cd == 0) {
+    if ((u16) (mUnk_3f4.mFlags & 8) == 0 && mUnk_2cd == 0) {
         mWaveCount++;
         if (mWaveCount > 2) {
             mWaveCount = 0;
@@ -30,8 +30,8 @@ BOOL UnkStruct_0218e194::func_v20() {
         mUnk_2cd = gWaveTimerStart[mWaveKind];
         mWaveAnglePerFrame = gWaveAnglePerFrame[mWaveKind];
     }
-    if (mUnk_3f4.func_ov010_020f9fdc(0)) {
-        if ((u16) (mUnk_3f4.mUnk_2c & 0x400)) {
+    if (mUnk_3f4.AdvanceAlongPath(0)) {
+        if ((u16) (mUnk_3f4.mPointBits & 0x400)) {
             mUnk_43e = 3;
         } else {
             mUnk_43e = 0;

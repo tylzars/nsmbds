@@ -831,7 +831,7 @@ public:
     BOOL func_ov054_021622ac();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_ov010_020f9a44 mUnk_49c;
+    /* 49c */ PathProgressTracker mUnk_49c;
     /* 4bc */ UnkStruct_02162628 mUnk_4bc;
     /* 518 */ u8 mUnk_518;
     /* 519 */ u8 mUnk_519;

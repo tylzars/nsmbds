@@ -31,6 +31,6 @@ extern const s32 data_ov043_02148a0c[8];
 extern const s16 data_ov043_02148a2c[7][3];
 extern const s32 data_ov043_02148a58[7][3];
 
-void func_ov010_020fab64(void);
+void ResetFollowXAndHoldTimer(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void ClearShakesWrapper(void);

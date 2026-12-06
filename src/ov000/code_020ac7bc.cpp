@@ -2144,15 +2144,15 @@ void UnkStruct_020b2408::func_ov000_020b5e8c(UnkStruct_02039208 *a, s32 b) {
 }
 
 void UnkStruct_020b2408::func_ov000_020b5d7c(u32 a, u16 b) {
-    Unk020fa730A *entry;
+    Path *entry;
     Unk020b5e8cA *element;
     u32 shifted;
     u32 nibble;
 
-    entry = func_ov010_020fa77c(a);
-    mUnk_5c0[0].mUnk_34 = entry->mUnk_04;
-    mUnk_5c0[1].mUnk_34 = entry->mUnk_04;
-    element = (Unk020b5e8cA *) data_0208b168[11] + entry->mUnk_02;
+    entry = FindPathById(a);
+    mUnk_5c0[0].mUnk_34 = entry->mPointCount;
+    mUnk_5c0[1].mUnk_34 = entry->mPointCount;
+    element = (Unk020b5e8cA *) data_0208b168[11] + entry->mFirstPointIndex;
     mUnk_5c0[0].mUnk_00 = element;
     mUnk_5c0[0].mUnk_04 = element;
     mUnk_5c0[1].mUnk_04 = element;
@@ -2174,7 +2174,7 @@ void UnkStruct_020b2408::func_ov000_020b5d7c(u32 a, u16 b) {
     mUnk_5c0[1].mUnk_3b = (u8) (a >> 20) & 0xf;
     a >>= 24;
     if (a != 0) {
-        u16 reduced = entry->mUnk_04 - a;
+        u16 reduced = entry->mPointCount - a;
         mUnk_5c0[0].mUnk_34 = reduced;
         mUnk_5c0[1].mUnk_34 = reduced;
         for (; a != 0; a--) {
@@ -3835,7 +3835,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
             data_ov000_020cadc4[c] = j + 0x1000;
         }
     }
-    if (data_ov010_0212ae58 == 0) {
+    if (gZoomState == 0) {
         data_ov000_020cae24[c] = 0x1000;
         if ((u8) (data_ov000_020ca850 & 4) == 0) {
             if (k - data_ov000_020cadc4[c] >= data_ov000_020cada4[c]) {

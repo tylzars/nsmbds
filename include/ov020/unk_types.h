@@ -119,7 +119,7 @@ public:
     /* 3f4 */ u8 pad_3f4[0x474 - 0x3f4];
     /* 474 */ s32 mUnk_474[1];
     /* 478 */ const Unk021331e8Fn *mCurrentFuncEntry;
-    /* 47c */ UnkStruct_ov010_020f9a44 mUnk_47c;
+    /* 47c */ PathProgressTracker mUnk_47c;
     /* 49c */ Unk0216c014 mUnk_49c;
     /* 4a8 */ Unk0216c014 mUnk_4a8;
     /* 4b4 */ Unk0216c014 mUnk_4b4;

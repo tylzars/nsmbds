@@ -455,7 +455,7 @@ void func_ov000_0209b320(s32 a);
 void func_ov000_0209b040(s32 a);
 void func_ov000_0209aff8(s32 a, BOOL b);
 
-extern s32 data_ov010_0212ae6c[2];
+extern s32 gPrevZoom[2];
 extern u8 data_ov000_020ca3cc[];
 extern u16 data_ov000_020ca64c[];
 extern UnkStruct_02003090 data_02088f48;

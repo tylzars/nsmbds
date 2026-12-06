@@ -209,7 +209,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
                     a.y = a.y + 0x28000;
                     data_ov000_020cacf8 = -a.y;
                     data_ov000_020cac80 = 2;
-                    func_ov010_020facfc(0x800, 0xa0, 0, 0);
+                    StartZoomChange(0x800, 0xa0, 0, 0);
                     mUnk_cc.y = -0xc00;
                     mUnk_568 = 0;
                     mUnk_548 = 0;

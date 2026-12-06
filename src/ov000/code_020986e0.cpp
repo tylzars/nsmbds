@@ -2447,7 +2447,7 @@ void func_ov000_0209b7e8(s32 a) {
             p6 &= m >> 16;
         }
     }
-    if (data_ov000_020cadb4[a] != data_ov010_0212ae6c[a]) {
+    if (data_ov000_020cadb4[a] != gPrevZoom[a]) {
         q.mUnk_00 = p6;
         q.mUnk_04 = p1;
         q.mUnk_08 = p6;

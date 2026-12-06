@@ -53,9 +53,9 @@ void ResetPointValues(void);
 void func_ov052_02152c7c(void);
 void func_ov052_02152bf0(void);
 void func_ov054_0215e3a4(void);
-void func_ov010_020f9f50(void);
-void func_ov010_020f9ee0(void);
-void func_ov010_020f9ea4(void);
+void ResetPathProgress(void);
+void RefreshPathLengths(void);
+void RefreshPathOffsetsAndTotal(void);
 void func_02018b1c(void);
 
 void func_ov000_020a2eec(void);

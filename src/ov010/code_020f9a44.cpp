@@ -4,176 +4,176 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void func_ov010_020f9f50(void) {
+void ResetPathProgress(void) {
     s32 i;
-    data_ov010_0212ad5c = 0;
-    data_ov010_0212ad68[0] = -1;
-    data_ov010_0212ad68[1] = -1;
+    gPathTotalLength = 0;
+    gSlotProgress[0] = -1;
+    gSlotProgress[1] = -1;
     for (i = 0; i < 16; i++) {
-        data_ov010_0212adbc[i].mUnk_00 = 0;
-        data_ov010_0212adbc[i].mUnk_04 = 0;
+        gPathEntries[i].mLength = 0;
+        gPathEntries[i].mStartOffset = 0;
     }
     for (i = 0; i < 19; i++) {
-        data_ov010_0212ad70[i] = 0;
+        gProgressMarkerValues[i] = 0;
     }
-    data_ov010_0212ad64 = 0;
-    data_ov010_0212ad60 = 0;
-    data_ov010_0212ad58 = 0;
+    gProgressMarkerCount = 0;
+    gProgressMarkerValue = 0;
+    gProgressMarkerPresent = 0;
 }
 
-void func_ov010_020f9ee0(void) {
-    u8 v2;
-    Unk020fa730A *v1 = (Unk020fa730A *) data_0208b168[9];
+void RefreshPathLengths(void) {
+    u8 pathId;
+    Path *path = (Path *) data_0208b168[9];
     u32 i;
-    for (i = 0; i < data_0208b130[9]; i++, v1++) {
-        v2 = v1->mUnk_00;
-        if (v2 != 0 && v2 <= 16) {
-            data_ov010_0212adbc[(u8) (v2 - 1)].mUnk_00 = v1->func_ov010_020fa67c();
+    for (i = 0; i < data_0208b130[9]; i++, path++) {
+        pathId = path->mId;
+        if (pathId != 0 && pathId <= 16) {
+            gPathEntries[(u8) (pathId - 1)].mLength = path->ComputeLength();
         }
     }
 }
 
-void func_ov010_020f9ea4(void) {
-    s32 v1 = 0;
+void RefreshPathOffsetsAndTotal(void) {
+    s32 runningOffset = 0;
     s32 i;
     for (i = 0; i < 16; i++) {
-        data_ov010_0212adbc[i].mUnk_04 = v1;
-        v1 += data_ov010_0212adbc[i].mUnk_00;
+        gPathEntries[i].mStartOffset = runningOffset;
+        runningOffset += gPathEntries[i].mLength;
     }
-    data_ov010_0212ad5c = v1;
+    gPathTotalLength = runningOffset;
 }
 
-void UnkStruct_ov010_020f9a44::func_ov010_020f9e64(UnkStruct_020986e0 *a) {
-    mUnk_00 = a;
-    mUnk_1a = 0xff;
-    mUnk_14 = 0;
-    if (mUnk_00->mUnk_11e < 0) {
+void PathProgressTracker::InitForOwner(UnkStruct_020986e0 *owner) {
+    mOwner = owner;
+    mRectId = 0xff;
+    mProgress = 0;
+    if (mOwner->mUnk_11e < 0) {
         return;
     }
-    func_ov010_020f9e2c();
+    RefreshSlotProgress();
 }
 
-void UnkStruct_ov010_020f9a44::func_ov010_020f9e2c() {
-    mUnk_14 = func_ov010_020f9acc(mUnk_00->mUnk_2be);
-    data_ov010_0212ad68[mUnk_00->mUnk_11e] = mUnk_14;
+void PathProgressTracker::RefreshSlotProgress() {
+    mProgress = ComputeProgress(mOwner->mUnk_2be);
+    gSlotProgress[mOwner->mUnk_11e] = mProgress;
 }
 
-void UnkStruct_ov010_020f9a44::func_ov010_020f9dd4(s32 a) {
-    if (a != 0) {
-        mUnk_14 = func_ov010_020f9acc(func_0201f000(&mUnk_00->mUnk_5c));
+void PathProgressTracker::AddProgressMarker(s32 recompute) {
+    if (recompute != 0) {
+        mProgress = ComputeProgress(func_0201f000(&mOwner->mUnk_5c));
     }
-    s32 v1 = data_ov010_0212ad64;
-    if (v1 < 19) {
-        data_ov010_0212ad70[v1] = mUnk_14;
-        data_ov010_0212ad64 = v1 + 1;
+    s32 count = gProgressMarkerCount;
+    if (count < 19) {
+        gProgressMarkerValues[count] = mProgress;
+        gProgressMarkerCount = count + 1;
     }
 }
 
-void UnkStruct_ov010_020f9a44::func_ov010_020f9d84(s32 a) {
-    if (a != 0) {
-        mUnk_14 = func_ov010_020f9acc(func_0201f000(&mUnk_00->mUnk_5c));
+void PathProgressTracker::RefreshProgressMarker(s32 recompute) {
+    if (recompute != 0) {
+        mProgress = ComputeProgress(func_0201f000(&mOwner->mUnk_5c));
     }
-    data_ov010_0212ad60 = mUnk_14;
-    data_ov010_0212ad58 = 1;
+    gProgressMarkerValue = mProgress;
+    gProgressMarkerPresent = 1;
 }
 
-void UnkStruct_ov010_020f9a44::func_ov010_020f9d64() {
-    data_ov010_0212ad60 = 0;
-    data_ov010_0212ad58 = 0;
+void PathProgressTracker::ClearProgressMarker() {
+    gProgressMarkerValue = 0;
+    gProgressMarkerPresent = 0;
 }
 
-void UnkStruct_ov010_020f9a44::func_ov010_020f9d2c() {
-    mUnk_14 = func_ov010_020f9acc(func_0201f000(&mUnk_00->mUnk_5c));
-    data_02085ab8 = mUnk_14;
+void PathProgressTracker::RefreshProgressFromPosition() {
+    mProgress = ComputeProgress(func_0201f000(&mOwner->mUnk_5c));
+    data_02085ab8 = mProgress;
 }
 
-static inline s16 func_ov010_020f9acc_inline(Unk020fa118A *v7) {
-    return *((volatile s16 *) (&v7->mUnk_02));
+static inline s16 ReadPointY(PathPoint *v7) {
+    return *((volatile s16 *) (&v7->mY));
 }
 
-s32 UnkStruct_ov010_020f9a44::func_ov010_020f9acc(u8 a) {
-    s32 b;
-    s16 c;
-    if (data_ov010_0212ad5c == 0) {
+s32 PathProgressTracker::ComputeProgress(u8 rectId) {
+    s32 maskedX;
+    s16 pointX;
+    if (gPathTotalLength == 0) {
         return 0;
     }
-    UnkStruct_020391e8 v1;
-    s32 v3 = -1;
-    Unk020fa118A *v6;
-    Unk020fa118A *v7;
-    if (mUnk_1a != a && a != 255) {
-        mUnk_1a = a;
-        u32 v4 = func_0201f0b4(a);
-        if (v4 == 0) {
-            mUnk_04 = 0;
+    UnkStruct_020391e8 localOffset;
+    s32 progress = -1;
+    PathPoint *points;
+    PathPoint *point;
+    if (mRectId != rectId && rectId != 255) {
+        mRectId = rectId;
+        u32 pathId = func_0201f0b4(rectId);
+        if (pathId == 0) {
+            mPath = 0;
         } else {
-            mUnk_04 = func_ov010_020fa730(v4);
+            mPath = FindProgressPathById(pathId);
         }
-        if (mUnk_04 != 0) {
-            mUnk_08 = data_ov010_0212adbc[v4 - 1].mUnk_04;
-            mUnk_1b = mUnk_04->func_ov010_020fa444(&mUnk_00->mUnk_5c);
-            mUnk_1c = mUnk_04->mUnk_04;
-            if (mUnk_1c != 0) {
-                v3 = FX_Div(mUnk_08 + mUnk_04->func_ov010_020fa5c4(mUnk_1b), data_ov010_0212ad5c);
+        if (mPath != 0) {
+            mPathStartOffset = gPathEntries[pathId - 1].mStartOffset;
+            mSegmentIndex = mPath->GetNearestPointIndex(&mOwner->mUnk_5c);
+            mPointCount = mPath->mPointCount;
+            if (mPointCount != 0) {
+                progress = FX_Div(mPathStartOffset + mPath->ComputeLengthToPoint(mSegmentIndex), gPathTotalLength);
             }
-            if (mUnk_1c < 2) {
-                mUnk_04 = 0;
+            if (mPointCount < 2) {
+                mPath = 0;
             } else {
-                if (mUnk_1b >= mUnk_1c - 1) {
-                    mUnk_1b--;
+                if (mSegmentIndex >= mPointCount - 1) {
+                    mSegmentIndex--;
                 }
-                func_ov010_020f9a44();
+                RefreshSegment();
             }
         }
     }
-    if (mUnk_04 != 0) {
-        s32 v5 = 1;
+    if (mPath != 0) {
+        s32 stepAllowed = 1;
         while (1) {
-            v6 = (Unk020fa118A *) data_0208b168[11] + mUnk_04->mUnk_02;
-            v7 = v6 + mUnk_1b;
-            b = mUnk_00->mUnk_5c.x & data_02085aa4;
-            b = (u32) b;
-            c = *((volatile s16 *) (&v6[mUnk_1b].mUnk_00));
-            v1.mUnk_04 = b - (c << 12);
-            v1.mUnk_08 = mUnk_00->mUnk_5c.y + (func_ov010_020f9acc_inline(v7) << 12);
-            v1 = func_0200b2ac(v1.mUnk_04, v1.mUnk_08, mUnk_18);
-            if (v1.mUnk_04 < 0) {
-                v1.mUnk_04 = 0;
-                if (mUnk_1b != 0 && v5 != 0) {
-                    mUnk_1b--;
-                    func_ov010_020f9a44();
-                    v5 = 0;
+            points = (PathPoint *) data_0208b168[11] + mPath->mFirstPointIndex;
+            point = points + mSegmentIndex;
+            maskedX = mOwner->mUnk_5c.x & data_02085aa4;
+            maskedX = (u32) maskedX;
+            pointX = *((volatile s16 *) (&points[mSegmentIndex].mX));
+            localOffset.mUnk_04 = maskedX - (pointX << 12);
+            localOffset.mUnk_08 = mOwner->mUnk_5c.y + (ReadPointY(point) << 12);
+            localOffset = func_0200b2ac(localOffset.mUnk_04, localOffset.mUnk_08, mSegmentAngle);
+            if (localOffset.mUnk_04 < 0) {
+                localOffset.mUnk_04 = 0;
+                if (mSegmentIndex != 0 && stepAllowed != 0) {
+                    mSegmentIndex--;
+                    RefreshSegment();
+                    stepAllowed = 0;
                     continue;
                 }
-            } else if (v1.mUnk_04 > mUnk_10) {
-                v1.mUnk_04 = mUnk_10;
-                if (mUnk_1b < mUnk_1c - 2 && v5 != 0) {
-                    mUnk_1b++;
-                    func_ov010_020f9a44();
-                    v5 = 0;
+            } else if (localOffset.mUnk_04 > mSegmentLength) {
+                localOffset.mUnk_04 = mSegmentLength;
+                if (mSegmentIndex < mPointCount - 2 && stepAllowed != 0) {
+                    mSegmentIndex++;
+                    RefreshSegment();
+                    stepAllowed = 0;
                     continue;
                 }
             }
             break;
         }
 
-        v3 = FX_Div(mUnk_0c + v1.mUnk_04, data_ov010_0212ad5c);
+        progress = FX_Div(mSegmentStartOffset + localOffset.mUnk_04, gPathTotalLength);
     }
-    return v3;
+    return progress;
 }
 
-void UnkStruct_ov010_020f9a44::func_ov010_020f9a44() {
-    mUnk_0c = mUnk_08 + mUnk_04->func_ov010_020fa5c4(mUnk_1b);
-    mUnk_10 = mUnk_04->func_ov010_020fa524(mUnk_1b);
-    Unk020fa118A *v1 = (Unk020fa118A *) data_0208b168[11] + mUnk_04->mUnk_02;
-    Unk020fa118A *v2 = v1 + mUnk_1b;
-    mUnk_18 = -func_02043b6c((-(v2[1].mUnk_02 - v2->mUnk_02)) << 12, (v2[1].mUnk_00 - v1[mUnk_1b].mUnk_00) << 12);
+void PathProgressTracker::RefreshSegment() {
+    mSegmentStartOffset = mPathStartOffset + mPath->ComputeLengthToPoint(mSegmentIndex);
+    mSegmentLength = mPath->ComputeSegmentLength(mSegmentIndex);
+    PathPoint *points = (PathPoint *) data_0208b168[11] + mPath->mFirstPointIndex;
+    PathPoint *point = points + mSegmentIndex;
+    mSegmentAngle = -func_02043b6c((-(point[1].mY - point->mY)) << 12, (point[1].mX - points[mSegmentIndex].mX) << 12);
 }
 
-u8 data_ov010_0212ad58;
-s32 data_ov010_0212ad5c;
-s32 data_ov010_0212ad64;
-s32 data_ov010_0212ad60;
-s32 data_ov010_0212ad68[2];
-s32 data_ov010_0212ad70[19];
-Unk0212ad68 data_ov010_0212adbc[16];
+u8 gProgressMarkerPresent;
+s32 gPathTotalLength;
+s32 gProgressMarkerCount;
+s32 gProgressMarkerValue;
+s32 gSlotProgress[2];
+s32 gProgressMarkerValues[19];
+PathEntry gPathEntries[16];

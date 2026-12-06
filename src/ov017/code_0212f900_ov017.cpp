@@ -1534,7 +1534,7 @@ BOOL UnkStruct_ov017_0212f900::func_v20() {
         func_0202002c(1);
     }
     if (mUnk_580 != 0) {
-        func_ov010_020fa838(mUnk_5c.x);
+        RequestEdgeZoom(mUnk_5c.x);
         mUnk_534 &= ~4;
     }
     if (mUnk_3d2 != 0) {

@@ -10,4 +10,4 @@
 #include "main/code_02005230.h"
 #include "code_01ffe660.h"
 
-void func_ov010_020fa838(s32 a);
+void RequestEdgeZoom(s32 a);

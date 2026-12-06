@@ -19,7 +19,7 @@ struct Unk021482f4A {
     u32 mUnk_1c : 4;
 };
 
-class UnkStruct_02148298 : public UnkStruct_020fa7c8 {
+class UnkStruct_02148298 : public PathFollower {
 public:
     virtual void func_ov010_020fa118(s32 *a);
 };

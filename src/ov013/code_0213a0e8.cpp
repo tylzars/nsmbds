@@ -192,7 +192,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
                         mUnk_4a2 = 1;
                     }
                 } else if (mUnk_4a8 == 0 && mUnk_4aa == 9) {
-                    func_ov010_020facfc(0x1000, 20, 0, 0);
+                    StartZoomChange(0x1000, 20, 0, 0);
                 }
                 break;
             case 1:
@@ -208,9 +208,9 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
                         data_ov000_020cad14 = v.x;
                         data_ov000_020cacf8 = -v.y;
                         data_ov000_020cac80 = 2;
-                        func_ov010_020facfc(0xc00, 240, 0, 0);
+                        StartZoomChange(0xc00, 240, 0, 0);
                     } else {
-                        func_ov010_020facfc(0xc00, 30, 0, 0);
+                        StartZoomChange(0xc00, 30, 0, 0);
                     }
                     func_02020608(0)->mUnk_780 |= 0x800000;
                     mUnk_4aa = 80;
@@ -254,7 +254,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
                         data_ov000_020cad14 = v.x;
                         data_ov000_020cacf8 = -v.y;
                         data_ov000_020cac80 = 2;
-                        func_ov010_020facfc(0x1000, 40, 0, 0);
+                        StartZoomChange(0x1000, 40, 0, 0);
                         data_ov000_020ca8d0 = data_ov000_020ca8d0 | 0x8000;
                         mUnk_490 = 60;
                         mUnk_4ac = 0;
@@ -301,7 +301,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
             case 40:
                 mUnk_490 = mUnk_490 - 1;
                 if (mUnk_490 == 0) {
-                    func_ov010_020facfc(0x1000, 20, 0, 0);
+                    StartZoomChange(0x1000, 20, 0, 0);
                     data_ov000_020cacf4 = mUnk_48c;
                     data_ov000_020cac70 = 1;
                     mUnk_490 = 30;
@@ -332,7 +332,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
                     data_ov000_020cad40->func_ov000_020acf50((s16) (mUnk_48c >> 12), 1);
                     data_ov000_020cad40->func_ov000_020acf50((s16) ((mUnk_48c >> 12) + 0x100), 0);
                     data_ov000_020cac80 = 1;
-                    func_ov010_020facfc(0xc00, 20, 0, 0);
+                    StartZoomChange(0xc00, 20, 0, 0);
                     mUnk_4a2 = 10;
                     mUnk_490 = 300;
                 }

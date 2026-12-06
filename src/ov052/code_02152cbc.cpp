@@ -185,11 +185,11 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_02088f48.mUnk_00.func_020083cc(2, 0, 0);
     data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(func_02020260(0));
     data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(func_02020260(1));
-    func_ov010_020fb464(v7);
+    ResetZoom(v7);
     if (v7 != v8) {
         u8 v26 = 0;
         do {
-            func_ov010_020facfc(v8, 0x40, v26, 1);
+            StartZoomChange(v8, 0x40, v26, 1);
             v26++;
         } while (v26 < 2);
     }
@@ -203,7 +203,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
             v28->func_ov010_020ff838();
         }
     }
-    u32 v29 = func_ov010_020fb5dc(0, func_02020260(v6), data_02085a5c);
+    u32 v29 = ComputeCreateArgument(0, func_02020260(v6), data_02085a5c);
     func_ov000_020a0b64(0x12, v29, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         func_02011d60(0x166);

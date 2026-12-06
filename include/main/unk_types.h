@@ -124,11 +124,11 @@ extern Unk020b4a14 data_ov127_020b4a14;
 class UnkStruct_020a0edc;
 extern UnkStruct_020a0edc *data_ov000_020ca8b8;
 
-typedef struct Unk0212ad68 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk0212ad68;
-extern s32 data_ov010_0212ad68[2];
+typedef struct PathEntry {
+    /* 00 */ s32 mLength;
+    /* 04 */ s32 mStartOffset;
+} PathEntry;
+extern s32 gSlotProgress[2];
 
 struct Unk0200bed4A;
 extern Unk0200bed4A *data_ov011_0212f180[];
@@ -355,9 +355,9 @@ extern u8 gHoldFrameIndex;
 
 extern u8 gQuarterFrameIndex;
 
-extern u8 data_ov010_0212ad58;
+extern u8 gProgressMarkerPresent;
 
-extern s32 data_ov010_0212ad60;
+extern s32 gProgressMarkerValue;
 
 extern s16 data_ov127_020b1760;
 
@@ -429,7 +429,7 @@ extern s32 data_ov000_020cc2c4;
 typedef struct Unk020dbbb0 Unk020dbbb0;
 extern Unk020dbbb0 *data_ov009_020dbbac;
 
-extern s32 data_ov010_0212ad64;
+extern s32 gProgressMarkerCount;
 
 typedef struct Unk020b3870 Unk020b3870;
 extern Unk020b3870 *data_ov127_020b3870;

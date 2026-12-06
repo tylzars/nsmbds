@@ -19,5 +19,5 @@ struct Unk020c6ddc {
 extern Unk020c6ddc data_ov000_020c6ddc[];
 
 void UpdateSlotKindsOrRemoveInPool(void);
-void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);
-u32 func_ov010_020fb5dc(u32 a, u32 b, u32 c);
+void StartZoomChange(s32 a, s32 b, u8 c, u8 d);
+u32 ComputeCreateArgument(u32 a, u32 b, u32 c);

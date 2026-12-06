@@ -167,7 +167,7 @@ BOOL UnkStruct_021413e4::func_v20() {
         mUnk_5b2 = -0x3000;
     }
     if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &data_ov028_02141518) == 0 && mUnk_56c == 0) {
-        func_ov010_020fa838(mUnk_5c.x);
+        RequestEdgeZoom(mUnk_5c.x);
         mUnk_568 = mUnk_568 & ~4;
     }
     return TRUE;
@@ -1439,7 +1439,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213f328() {
                     mUnk_518 = v5->mUnk_04;
                 }
                 if (mUnk_56c == 0) {
-                    func_ov010_020fab64();
+                    ResetFollowXAndHoldTimer();
                 }
             }
         }

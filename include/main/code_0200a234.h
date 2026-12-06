@@ -92,7 +92,7 @@ public:
     void SetTranslateScaleAndAttr(UnkStruct_02039208 *b);
     void SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *b, u16 c);
     void func_ov010_020f5e48(UnkStruct_02039208 *b, u16 c);
-    void func_ov010_020fa888(u32 b, u8 c);
+    void UpdateSlotPositionsAndZoom(u32 b, u8 c);
     void func_ov010_0210b06c();
     s32 func_ov054_02162f00(u8 b);
     void func_ov109_02189a38();

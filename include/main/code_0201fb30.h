@@ -29,9 +29,9 @@ extern u32 data_0203c8c8[];
 extern s32 data_ov000_020ca8b4;
 
 extern "C" {
-void func_ov010_020f9f50(void);
-void func_ov010_020f9ee0(void);
-void func_ov010_020f9ea4(void);
+void ResetPathProgress(void);
+void RefreshPathLengths(void);
+void RefreshPathOffsetsAndTotal(void);
 void func_ov000_020bf150(s32 a);
 s32 func_020200d4(s32 a, s32 b);
 s32 _u32_div_f(s32 a, s32 b);

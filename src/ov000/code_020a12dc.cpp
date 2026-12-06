@@ -237,9 +237,9 @@ void func_ov000_020a3114(void) {
     func_0201f624(data_02085a94, 1);
     BOOL e = data_02085a84 != 0;
     if (e) {
-        func_ov010_020f9f50();
-        func_ov010_020f9ee0();
-        func_ov010_020f9ea4();
+        ResetPathProgress();
+        RefreshPathLengths();
+        RefreshPathOffsetsAndTotal();
     }
 }
 
@@ -404,7 +404,7 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
         UpdateFrameCycles();
     }
     mUnk_160.func_02022c3c();
-    func_ov010_020fad9c();
+    UpdateZoom();
     UpdateShakes();
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         goto end;
@@ -799,7 +799,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     UpdateSlotKindsOrRemoveInPool();
     UpdateTransientPool();
     UpdateModelProjectilePool();
-    func_ov010_020fad9c();
+    UpdateZoom();
     UpdateShakes();
     func_ov000_0209b764();
     s32 v1 = (func_020205ec())->func_ov011_0212b1d4();
@@ -809,7 +809,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
         data_ov000_020ca8c0 &= ~0x20;
         data_ov000_020ca8c0 |= 0x8000;
         mUnk_6400 = 0x25;
-        func_ov010_020facfc(a, 0x25, data_ov000_020ca298, 0);
+        StartZoomChange(a, 0x25, data_ov000_020ca298, 0);
     }
     if (data_ov000_020ca8c0 & 0x8000) {
         b = MUL_FIXED12_ROUNDED(b, 0x800);
@@ -844,14 +844,14 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
         data_ov000_020ca8c0 &= ~0x400;
         UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[func_020205ec()->func_ov011_0212b1d4()].mUnk_08, 0);
         if (data_ov000_020ca8c0 & (1 << data_02085a7c)) {
-            func_ov000_020a0b64(0x12, func_ov010_020fb5dc(1, func_02020260(data_02085a7c), 0), &v2, 0, 0, 0);
+            func_ov000_020a0b64(0x12, ComputeCreateArgument(1, func_02020260(data_02085a7c), 0), &v2, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
         UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[func_020205ec()->func_ov011_0212b1d4()].mUnk_09, 0);
         if (!(data_ov000_020ca8c0 & (1 << data_02085a7c))) {
-            func_ov000_020a0b64(0x12, func_ov010_020fb5dc(2, func_02020260(data_02085a7c), 0), &v3, 0, 0, 0);
+            func_ov000_020a0b64(0x12, ComputeCreateArgument(2, func_02020260(data_02085a7c), 0), &v3, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10) {

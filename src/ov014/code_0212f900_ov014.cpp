@@ -80,7 +80,7 @@ BOOL UnkStruct_021330fc::func_v20() {
         mUnk_628.func_v2();
     }
     if (mUnk_7ae != 0) {
-        func_ov010_020fa838(mUnk_5c.x);
+        RequestEdgeZoom(mUnk_5c.x);
         mUnk_760 &= ~4;
     }
     mUnk_4e8.func_ov000_020a4714();

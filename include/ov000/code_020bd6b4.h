@@ -68,7 +68,7 @@ extern void *data_ov000_020ca150[12];
 extern u32 data_ov000_020ca180[12];
 extern void *data_ov000_020c9fe4[];
 extern u32 data_ov000_020ca01c[];
-extern s32 data_ov010_0212ad70[];
+extern s32 gProgressMarkerValues[];
 extern u8 data_ov000_020ca86c;
 extern u32 data_ov000_020ca8c0;
 extern u8 data_02085a60;

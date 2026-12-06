@@ -1,247 +1,248 @@
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_0208b320.h"
 
-UnkStruct_020fa7c8::UnkStruct_020fa7c8() {}
+PathFollower::PathFollower() {}
 
-UnkStruct_020fa7c8::~UnkStruct_020fa7c8() {}
+PathFollower::~PathFollower() {}
 
-Unk020fa730A *func_ov010_020fa77c(u8 a) {
-    Unk020fa730A *v2 = (Unk020fa730A *) data_0208b168[10];
-    u32 v1 = data_0208b130[10];
+Path *FindPathById(u8 pathId) {
+    Path *path = (Path *) data_0208b168[10];
+    u32 count = data_0208b130[10];
     u32 i;
-    for (i = 0; i < v1; i++, v2++) {
-        if (v2->mUnk_00 == a) {
-            return v2;
+    for (i = 0; i < count; i++, path++) {
+        if (path->mId == pathId) {
+            return path;
         }
     }
     return 0;
 }
 
-Unk020fa730A *func_ov010_020fa730(u32 a) {
-    Unk020fa730A *v2 = (Unk020fa730A *) data_0208b168[9];
-    u32 v1 = data_0208b130[9];
+Path *FindProgressPathById(u32 pathId) {
+    Path *path = (Path *) data_0208b168[9];
+    u32 count = data_0208b130[9];
     u32 i;
-    for (i = 0; i < v1; i++, v2++) {
-        if (v2->mUnk_00 == a) {
-            return v2;
+    for (i = 0; i < count; i++, path++) {
+        if (path->mId == pathId) {
+            return path;
         }
     }
     return 0;
 }
 
-s32 Unk020fa730A::func_ov010_020fa67c() {
-    UnkStruct_020391e8 v1;
-    UnkStruct_020391e8 v2;
-    s32 v3 = 0;
-    if (this != 0 && mUnk_04 > 1) {
+s32 Path::ComputeLength() {
+    UnkStruct_020391e8 segmentVector;
+    UnkStruct_020391e8 startPoint;
+    s32 totalLength = 0;
+    if (this != 0 && mPointCount > 1) {
         s32 i;
-        s32 v5 = mUnk_04;
-        Unk020fa118A *v4 = (Unk020fa118A *) data_0208b168[11] + mUnk_02;
-        for (i = 1; i < v5; i++) {
-            v2.mUnk_04 = v4->mUnk_00;
-            v2.mUnk_08 = v4->mUnk_02;
-            v4++;
-            v1.mUnk_04 = (v4->mUnk_00 - v2.mUnk_04) << 12;
-            v1.mUnk_08 = (v4->mUnk_02 - v2.mUnk_08) << 12;
-            v3 += ((UnkStruct_020391e8 *) &v1)->func_02045e10();
+        s32 pointCount = mPointCount;
+        PathPoint *point = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
+        for (i = 1; i < pointCount; i++) {
+            startPoint.mUnk_04 = point->mX;
+            startPoint.mUnk_08 = point->mY;
+            point++;
+            segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
+            segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
+            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->func_02045e10();
         }
     }
-    return v3;
+    return totalLength;
 }
 
-s32 Unk020fa730A::func_ov010_020fa5c4(s32 b) {
-    UnkStruct_020391e8 v1;
-    UnkStruct_020391e8 v2;
-    s32 v3 = 0;
-    if (this != 0 && mUnk_04 > 1) {
+s32 Path::ComputeLengthToPoint(s32 pointIndex) {
+    UnkStruct_020391e8 segmentVector;
+    UnkStruct_020391e8 startPoint;
+    s32 totalLength = 0;
+    if (this != 0 && mPointCount > 1) {
         s32 i;
-        Unk020fa118A *v4 = (Unk020fa118A *) data_0208b168[11] + mUnk_02;
-        for (i = 1; i <= b; i++) {
-            v2.mUnk_04 = v4->mUnk_00;
-            v2.mUnk_08 = v4->mUnk_02;
-            v4++;
-            v1.mUnk_04 = (v4->mUnk_00 - v2.mUnk_04) << 12;
-            v1.mUnk_08 = (v4->mUnk_02 - v2.mUnk_08) << 12;
-            v3 += ((UnkStruct_020391e8 *) &v1)->func_02045e10();
+        PathPoint *point = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
+        for (i = 1; i <= pointIndex; i++) {
+            startPoint.mUnk_04 = point->mX;
+            startPoint.mUnk_08 = point->mY;
+            point++;
+            segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
+            segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
+            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->func_02045e10();
         }
     }
-    return v3;
+    return totalLength;
 }
 
-s32 Unk020fa730A::func_ov010_020fa524(s32 b) {
-    UnkStruct_020391e8 v1;
-    UnkStruct_020391e8 v2;
-    s32 v3 = 0;
-    if (this != 0 && mUnk_04 > 1) {
-        Unk020fa118A *v4 = (Unk020fa118A *) data_0208b168[11] + mUnk_02;
-        Unk020fa118A *v5 = v4 + b;
-        v2.mUnk_04 = v4[b].mUnk_00;
-        v2.mUnk_08 = v5->mUnk_02;
-        v1.mUnk_04 = (v5[1].mUnk_00 - v2.mUnk_04) << 12;
-        v1.mUnk_08 = (v5[1].mUnk_02 - v2.mUnk_08) << 12;
-        v3 += v1.func_02045e10();
+s32 Path::ComputeSegmentLength(s32 pointIndex) {
+    UnkStruct_020391e8 segmentVector;
+    UnkStruct_020391e8 startPoint;
+    s32 length = 0;
+    if (this != 0 && mPointCount > 1) {
+        PathPoint *points = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
+        PathPoint *point = points + pointIndex;
+        startPoint.mUnk_04 = points[pointIndex].mX;
+        startPoint.mUnk_08 = point->mY;
+        segmentVector.mUnk_04 = (point[1].mX - startPoint.mUnk_04) << 12;
+        segmentVector.mUnk_08 = (point[1].mY - startPoint.mUnk_08) << 12;
+        length += segmentVector.func_02045e10();
     }
-    return v3;
+    return length;
 }
 
-s32 Unk020fa730A::func_ov010_020fa444(UnkStruct_02039208 *b) {
-    UnkStruct_020391e8 v1;
-    UnkStruct_020391e8 v2;
-    s32 v4 = 0x7fffffff;
+s32 Path::GetNearestPointIndex(UnkStruct_02039208 *position) {
+    UnkStruct_020391e8 offset;
+    UnkStruct_020391e8 localPosition;
+    s32 nearestLength = 0x7fffffff;
     s32 i;
-    s32 v3 = -1;
-    s32 v5;
-    u16 v6;
-    Unk020fa118A *v7;
+    s32 nearestIndex = -1;
+    s32 pointCount;
+    u16 firstIndex;
+    PathPoint *point;
     if (this != 0) {
-        v5 = mUnk_04;
-        if (v5 != 0) {
-            v6 = mUnk_02;
-            v7 = (Unk020fa118A *) data_0208b168[11] + v6;
-            v2.mUnk_04 = b->x & data_02085aa4;
-            v2.mUnk_08 = -b->y;
-            for (i = 0; i < v5; i++, v7++) {
-                v1.mUnk_04 = (v7->mUnk_00 << 12) - v2.mUnk_04;
-                v1.mUnk_08 = (v7->mUnk_02 << 12) - v2.mUnk_08;
-                s32 v8 = v1.func_02045e10();
-                if (v8 < v4) {
-                    v3 = i;
-                    v4 = v8;
+        pointCount = mPointCount;
+        if (pointCount != 0) {
+            firstIndex = mFirstPointIndex;
+            point = (PathPoint *) data_0208b168[11] + firstIndex;
+            localPosition.mUnk_04 = position->x & data_02085aa4;
+            localPosition.mUnk_08 = -position->y;
+            for (i = 0; i < pointCount; i++, point++) {
+                offset.mUnk_04 = (point->mX << 12) - localPosition.mUnk_04;
+                offset.mUnk_08 = (point->mY << 12) - localPosition.mUnk_08;
+                s32 length = offset.func_02045e10();
+                if (length < nearestLength) {
+                    nearestIndex = i;
+                    nearestLength = length;
                 }
             }
         }
     }
-    return v3;
+    return nearestIndex;
 }
 
-BOOL UnkStruct_020fa7c8::func_ov010_020fa33c(u8 a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 *d, u32 e, u8 f) {
-    mUnk_20 = 0;
-    mUnk_04 = 0;
-    Unk020fa730A *v1 = func_ov010_020fa77c(a);
-    if (v1 == 0) {
+BOOL PathFollower::TryStartOnPath(u8 pathId, UnkStruct_02039208 *position, UnkStruct_02039208 *velocity, s32 *speed,
+                                  u32 startIndex, u8 reversed) {
+    mPointCount = 0;
+    mPoints = 0;
+    Path *path = FindPathById(pathId);
+    if (path == 0) {
         return 0;
     }
-    u16 v3 = v1->mUnk_04;
-    Unk020fa118A *v2 = (Unk020fa118A *) data_0208b168[11] + v1->mUnk_02;
-    mUnk_20 = v3;
-    mUnk_14 = b;
-    if (v3 <= e) {
-        e = 0;
+    u16 pointCount = path->mPointCount;
+    PathPoint *points = (PathPoint *) data_0208b168[11] + path->mFirstPointIndex;
+    mPointCount = pointCount;
+    mPos = position;
+    if (pointCount <= startIndex) {
+        startIndex = 0;
     }
-    mUnk_14->x = v2[e].mUnk_00 << 12;
-    mUnk_14->y = -(v2[e].mUnk_02 << 12);
-    mUnk_18 = c;
-    mUnk_1c = d;
-    mUnk_04 = v2;
-    mUnk_22 = (s16) e;
-    mUnk_24 = (s16) e;
-    mUnk_26 = v2->mUnk_0c;
-    mUnk_2e = f;
-    mUnk_2a = v1->mUnk_06;
-    mUnk_2c = mUnk_04[e].mUnk_0e;
-    func_ov010_020fa2c0();
-    func_ov010_020fa24c();
+    mPos->x = points[startIndex].mX << 12;
+    mPos->y = -(points[startIndex].mY << 12);
+    mVelocity = velocity;
+    mSpeed = speed;
+    mPoints = points;
+    mReachedIndex = (s16) startIndex;
+    mTargetIndex = (s16) startIndex;
+    mDelayTimer = points->mDelay;
+    mReversed = reversed;
+    mFlags = path->mBits;
+    mPointBits = mPoints[startIndex].mBits;
+    AdvanceTargetIndex();
+    RefreshTarget();
     func_ov010_020fa118(NULL);
     return 1;
 }
 
-void UnkStruct_020fa7c8::func_ov010_020fa2c0() {
-    if (mUnk_2e != 0) {
-        mUnk_24--;
-        if (mUnk_24 >= 0) {
+void PathFollower::AdvanceTargetIndex() {
+    if (mReversed != 0) {
+        mTargetIndex--;
+        if (mTargetIndex >= 0) {
             return;
         }
-        if (mUnk_2a & 2) {
-            mUnk_24 = mUnk_20 - 1;
+        if (mFlags & 2) {
+            mTargetIndex = mPointCount - 1;
         } else {
-            mUnk_24 = 1;
+            mTargetIndex = 1;
         }
     } else {
-        mUnk_24++;
-        if (mUnk_24 < mUnk_20) {
+        mTargetIndex++;
+        if (mTargetIndex < mPointCount) {
             return;
         }
-        if (mUnk_2a & 2) {
-            mUnk_24 = 0;
+        if (mFlags & 2) {
+            mTargetIndex = 0;
         } else {
-            mUnk_24 = mUnk_20 - 2;
+            mTargetIndex = mPointCount - 2;
         }
     }
 }
 
-void UnkStruct_020fa7c8::func_ov010_020fa24c() {
-    if (mUnk_04 == 0) {
+void PathFollower::RefreshTarget() {
+    if (mPoints == 0) {
         return;
     }
-    mUnk_08.mUnk_04 = mUnk_04[mUnk_24].mUnk_00 << 12;
-    mUnk_08.mUnk_08 = -(mUnk_04[mUnk_24].mUnk_02 << 12);
-    mUnk_28 = func_02043b6c(mUnk_08.mUnk_08 - mUnk_14->y, mUnk_08.mUnk_04 - mUnk_14->x);
-    mUnk_2f = 8;
+    mTargetPos.mUnk_04 = mPoints[mTargetIndex].mX << 12;
+    mTargetPos.mUnk_08 = -(mPoints[mTargetIndex].mY << 12);
+    mTargetAngle = func_02043b6c(mTargetPos.mUnk_08 - mPos->y, mTargetPos.mUnk_04 - mPos->x);
+    mAngleTimer = 8;
 }
 
-void UnkStruct_020fa7c8::func_ov010_020fa118(s32 *a) {
-    if (mUnk_04 == 0) {
+void PathFollower::func_ov010_020fa118(s32 *argument) {
+    if (mPoints == 0) {
         return;
     }
-    Unk020fa118A *v1 = &mUnk_04[mUnk_22];
-    s32 v2 = v1->mUnk_08;
-    s32 v3 = v1->mUnk_04;
-    if (v2 == 0) {
-        *mUnk_1c = v3;
-    } else if (*mUnk_1c < v3) {
-        s32 v4 = *mUnk_1c + v2;
-        if (v4 <= v3) {
-            v3 = v4;
+    PathPoint *point = &mPoints[mReachedIndex];
+    s32 speedPerCall = point->mSpeedPerCall;
+    s32 newSpeed = point->mTargetSpeed;
+    if (speedPerCall == 0) {
+        *mSpeed = newSpeed;
+    } else if (*mSpeed < newSpeed) {
+        s32 candidate = *mSpeed + speedPerCall;
+        if (candidate <= newSpeed) {
+            newSpeed = candidate;
         }
-        *mUnk_1c = v3;
+        *mSpeed = newSpeed;
     } else {
-        s32 v4 = *mUnk_1c - v2;
-        if (v4 >= v3) {
-            v3 = v4;
+        s32 candidate = *mSpeed - speedPerCall;
+        if (candidate >= newSpeed) {
+            newSpeed = candidate;
         }
-        *mUnk_1c = v3;
+        *mSpeed = newSpeed;
     }
-    if (mUnk_2f != 0) {
-        mUnk_2f--;
+    if (mAngleTimer != 0) {
+        mAngleTimer--;
     } else {
-        mUnk_2f = 8;
-        mUnk_28 = func_02043b6c(mUnk_08.mUnk_08 - mUnk_14->y, mUnk_08.mUnk_04 - mUnk_14->x);
+        mAngleTimer = 8;
+        mTargetAngle = func_02043b6c(mTargetPos.mUnk_08 - mPos->y, mTargetPos.mUnk_04 - mPos->x);
     }
-    mUnk_18->x = (s32) (((s64) *mUnk_1c * data_02080304[(mUnk_28 >> 4) * 2 + 1] + 0x800) >> 12);
-    mUnk_18->y = (s32) (((s64) *mUnk_1c * data_02080304[(mUnk_28 >> 4) * 2] + 0x800) >> 12);
-    mUnk_18->z = 0;
+    mVelocity->x = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2 + 1] + 0x800) >> 12);
+    mVelocity->y = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2] + 0x800) >> 12);
+    mVelocity->z = 0;
 }
 
-BOOL UnkStruct_020fa7c8::func_ov010_020f9fdc(s32 *a) {
-    BOOL v1 = 0;
-    mUnk_2c = 0;
-    if (mUnk_04 != 0) {
-        if (!(mUnk_2a & 8)) {
-            mUnk_2a &= ~4;
-            if (mUnk_26 != 0) {
-                mUnk_26--;
-                mUnk_2a |= 4;
+BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
+    BOOL reached = 0;
+    mPointBits = 0;
+    if (mPoints != 0) {
+        if (!(mFlags & 8)) {
+            mFlags &= ~4;
+            if (mDelayTimer != 0) {
+                mDelayTimer--;
+                mFlags |= 4;
             } else {
-                mUnk_14->func_ov000_020a0aac_inline(*mUnk_18);
-                s32 v3 = mUnk_08.mUnk_04 - mUnk_14->x;
-                s32 v2 = mUnk_08.mUnk_08 - mUnk_14->y;
-                s64 l = (s64) v3 * v3;
-                l += (s64) v2 * v2;
-                if (l < (s64) *mUnk_1c * *mUnk_1c) {
-                    mUnk_2c = mUnk_04[mUnk_24].mUnk_0e;
-                    if (mUnk_2c & 1) {
-                        mUnk_2a |= 0xc;
+                mPos->func_ov000_020a0aac_inline(*mVelocity);
+                s32 horizontalDifference = mTargetPos.mUnk_04 - mPos->x;
+                s32 differenceY = mTargetPos.mUnk_08 - mPos->y;
+                s64 distanceSquared = (s64) horizontalDifference * horizontalDifference;
+                distanceSquared += (s64) differenceY * differenceY;
+                if (distanceSquared < (s64) *mSpeed * *mSpeed) {
+                    mPointBits = mPoints[mTargetIndex].mBits;
+                    if (mPointBits & 1) {
+                        mFlags |= 0xc;
                     } else {
-                        mUnk_26 = mUnk_04[mUnk_24].mUnk_0c;
-                        mUnk_22 = mUnk_24;
-                        func_ov010_020fa2c0();
-                        func_ov010_020fa24c();
+                        mDelayTimer = mPoints[mTargetIndex].mDelay;
+                        mReachedIndex = mTargetIndex;
+                        AdvanceTargetIndex();
+                        RefreshTarget();
                     }
-                    v1 = 1;
+                    reached = 1;
                 }
-                func_ov010_020fa118(a);
+                func_ov010_020fa118(argument);
             }
         }
     }
-    return v1;
+    return reached;
 }

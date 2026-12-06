@@ -39,7 +39,7 @@ BOOL UnkStruct_0216ff78::func_v20() {
         if (func_ov054_021622ac() != 0) {
             UnkStruct_021284e8 *v1 = func_02020608(0);
             func_02006740();
-            mUnk_49c.func_ov010_020f9d2c();
+            mUnk_49c.RefreshProgressFromPosition();
             mUnk_4bc.mUnk_56 = 1;
             func_02012398(0x13a, &v1->mUnk_5c);
             mUnk_519 = 1;
@@ -59,12 +59,12 @@ s32 UnkStruct_0216ff78::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_49c.func_ov010_020f9e64(this);
+    mUnk_49c.InitForOwner(this);
     if (data_02085a1c != 0 || func_02006790() != 0) {
         if (data_ov000_020ca2ac != 0) {
             *data_ov000_020ca2ac |= 1;
         }
-        mUnk_49c.func_ov010_020f9d2c();
+        mUnk_49c.RefreshProgressFromPosition();
         return 0;
     }
     if (mUnk_0c == 0x9e) {

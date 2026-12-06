@@ -375,7 +375,7 @@ s32 func_0201fbfc(s32 a) {
     for (i = 0; i < 4; i++) {
         data_0208b0f4[i] = 0x70;
     }
-    func_ov010_020f9f50();
+    ResetPathProgress();
     if (func_0201fbfc_inline()) {
         return a;
     }
@@ -389,7 +389,7 @@ s32 func_0201fbfc(s32 a) {
         for (i = 0; i < n; i++) {
             if (func_0201fb30(a)) {
                 data_0208b0f4[i] = ((u8 *) data_0208b168[7])[10];
-                func_ov010_020f9ee0();
+                RefreshPathLengths();
                 if (func_02006790()) {
                     if (data_0208b168[0]->mUnk_01 != 0) {
                         r = a;
@@ -399,7 +399,7 @@ s32 func_0201fbfc(s32 a) {
             }
             a++;
         }
-        func_ov010_020f9ea4();
+        RefreshPathOffsetsAndTotal();
     }
     return r;
 }

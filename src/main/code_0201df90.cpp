@@ -343,7 +343,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
             continue;
         }
         if (f & 8) {
-            if (!func_ov010_020fa77c(p->mUnk_0a)) {
+            if (!FindPathById(p->mUnk_0a)) {
                 return 0;
             }
             data_0208b090[c] = p->mUnk_0a;

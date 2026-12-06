@@ -33,7 +33,7 @@ s32 UnkStruct_021897a0::func_v9() {
         v1.x = mUnk_5c.x;
         v1.y = mUnk_5c.y;
         v1.z = mUnk_5c.z;
-        if (data_ov000_020cadb4[v2] != data_ov010_0212ae6c[v2]) {
+        if (data_ov000_020cadb4[v2] != gPrevZoom[v2]) {
             v1.x += 0x1000;
             v1.y -= 0x1000;
         }
@@ -46,7 +46,7 @@ s32 UnkStruct_021897a0::func_v9() {
     v1.x = mUnk_5d0.x;
     v1.y = mUnk_5d0.y;
     v1.z = mUnk_5d0.z;
-    if (data_ov000_020cadb4[v2] != data_ov010_0212ae6c[v2]) {
+    if (data_ov000_020cadb4[v2] != gPrevZoom[v2]) {
         v1.x += 0x1000;
         v1.y -= 0x1000;
     }

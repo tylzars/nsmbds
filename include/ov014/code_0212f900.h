@@ -187,7 +187,7 @@ extern const Unk0216c014 data_ov014_02132f74;
 s32 func_ov040_021462c8(void);
 UnkStruct_0201325c *func_ov014_02132e94(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
-void func_ov010_020fa838(s32 a);
+void RequestEdgeZoom(s32 a);
 
 class UnkStruct_021284e8;
 void ClearShakesWrapper(void);

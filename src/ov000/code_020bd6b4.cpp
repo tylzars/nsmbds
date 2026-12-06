@@ -220,8 +220,8 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
             return;
         }
     }
-    if (data_ov010_0212ad68[b] >= 0) {
-        (&data_ov000_020cc0f0)[b] = data_ov010_0212ad68[b];
+    if (gSlotProgress[b] >= 0) {
+        (&data_ov000_020cc0f0)[b] = gSlotProgress[b];
     }
     func_ov000_020bdcec();
     func_ov000_020bf958(b);
@@ -798,11 +798,11 @@ void Unk020c090cA::func_ov000_020becc4() {
     s32 v4;
 
     v2 = -1;
-    if (data_ov010_0212ad68[0] < 0) {
+    if (gSlotProgress[0] < 0) {
         v1 = data_ov000_020cc0f0 * 212 / 4096;
         v2 = 24;
     } else {
-        v1 = data_ov010_0212ad68[0] * 212 / 4096;
+        v1 = gSlotProgress[0] * 212 / 4096;
     }
     if (func_02020220(0) == 1) {
         v2 = 4;
@@ -960,8 +960,8 @@ void Unk020c090cA::func_ov000_020be674(s32 b, s32 c) {
             }
         }
     }
-    for (j = 0; j < (s32) data_ov010_0212ad64; j++) {
-        func_0200419c(2, data_ov052_0215c2ac, 0, 0, 0, 0, 0, 0, 0, b + data_ov010_0212ad70[j] * 209 / 4096, c);
+    for (j = 0; j < (s32) gProgressMarkerCount; j++) {
+        func_0200419c(2, data_ov052_0215c2ac, 0, 0, 0, 0, 0, 0, 0, b + gProgressMarkerValues[j] * 209 / 4096, c);
     }
     func_ov000_020be52c(b, c);
 }
@@ -974,7 +974,7 @@ void Unk020c090cA::func_ov000_020be5ac(s32 b, s32 c, s32 d) {
     if (func_02020608(b) == 0) {
         return;
     }
-    v1 = data_ov010_0212ad68[b];
+    v1 = gSlotProgress[b];
     if (v1 < 0) {
         return;
     }
@@ -991,10 +991,10 @@ void Unk020c090cA::func_ov000_020be5ac(s32 b, s32 c, s32 d) {
 }
 
 void Unk020c090cA::func_ov000_020be52c(s32 b, s32 c) {
-    if (data_ov010_0212ad58 == 0) {
+    if (gProgressMarkerPresent == 0) {
         return;
     }
-    func_0200419c(2, data_ov052_0215c2ac, 0, 0, 0, (s32) &mUnk_b4, 0, 0, 0, b + data_ov010_0212ad60 * 209 / 4096, c);
+    func_0200419c(2, data_ov052_0215c2ac, 0, 0, 0, (s32) &mUnk_b4, 0, 0, 0, b + gProgressMarkerValue * 209 / 4096, c);
 }
 
 void Unk020c090cA::func_ov000_020be4cc(s32 b) {
@@ -1188,7 +1188,7 @@ void Unk020c090cA::func_ov000_020bdcec() {
         return;
     }
     p = &mUnk_b4;
-    v = data_ov010_0212ad58;
+    v = gProgressMarkerPresent;
     if (v != 0) {
         if (p->mUnk_0e == 0) {
             func_ov000_020bde28();

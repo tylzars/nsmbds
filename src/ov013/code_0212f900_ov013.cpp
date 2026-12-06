@@ -3217,7 +3217,7 @@ BOOL UnkStruct_021388a8::func_v20() {
         mUnk_b9c.func_ov000_020a46bc();
     }
     if (mUnk_ac4 != 0) {
-        func_ov010_020fa838(mUnk_5c.x);
+        RequestEdgeZoom(mUnk_5c.x);
     }
     Unk0212f900A t = data_ov013_0213b760;
     if (!func_021388a8_v20_inline(&mUnk_9e0, &t) && mUnk_ab5 != 2) {

@@ -60,13 +60,13 @@ s32 CrossWatcher::func_v6() {
                         if (slotObjectX > mRightX) {
                             if (mDistanceLimitX == 0 || slotObjectX < mUnk_5c.x + mDistanceLimitX) {
                                 mOnLeft[slotIndex] = 0;
-                                func_ov010_020facfc(mCrossRightValue, mCrossDivisor, v3, 1);
+                                StartZoomChange(mCrossRightValue, mCrossDivisor, v3, 1);
                             }
                         }
                     } else if (slotObjectX < mLeftX) {
                         if (mDistanceLimitX == 0 || slotObjectX > mUnk_5c.x - mDistanceLimitX) {
                             mOnLeft[slotIndex] = 1;
-                            func_ov010_020facfc(mCrossLeftValue, mCrossDivisor, v3, 1);
+                            StartZoomChange(mCrossLeftValue, mCrossDivisor, v3, 1);
                         }
                     }
                 }

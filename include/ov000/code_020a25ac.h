@@ -9,7 +9,7 @@ void UpdateProjectilePool(void);
 void UpdateModelProjectilePool(void);
 void UpdateTransientPool(void);
 BOOL UpdateFrameCycles(void);
-void func_ov010_020fad9c(void);
+void UpdateZoom(void);
 void UpdateShakes(void);
 u8 func_ov052_02153a9c(void);
 class UnkStruct_020b2408;

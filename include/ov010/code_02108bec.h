@@ -565,7 +565,7 @@ public:
     /* 814 */ UnkStruct_020a4820 mUnk_814;
     /* 8c4 */ UnkStruct_0201a544 mUnk_8c4;
     /* 8e0 */ UnkStruct_0212b160 mUnk_8e0;
-    /* 8f4 */ UnkStruct_ov010_020f9a44 mUnk_8f4;
+    /* 8f4 */ PathProgressTracker mUnk_8f4;
     /* 914 */ UnkStruct_020391f8 mUnk_914;
     /* 920 */ UnkStruct_020391f8 mUnk_920;
     /* 92c */ UnkStruct_02039208 mUnk_92c;

@@ -197,11 +197,11 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
         data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(func_02020260(0));
         data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(func_02020260(1));
     }
-    func_ov010_020fb464(data_ov000_020ca8f4.mUnk_00);
+    ResetZoom(data_ov000_020ca8f4.mUnk_00);
     if (data_ov000_020ca8f4.mUnk_00 != data_ov000_020ca8f4.mUnk_04) {
         u8 v25 = 0;
         do {
-            func_ov010_020facfc(data_ov000_020ca8f4.mUnk_04, 0x40, v25, 1);
+            StartZoomChange(data_ov000_020ca8f4.mUnk_04, 0x40, v25, 1);
             v25++;
         } while (v25 < 2);
     }
@@ -215,7 +215,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
             v27->func_ov010_020ff838();
         }
     }
-    u32 v28 = func_ov010_020fb5dc(0, func_02020260(data_02085a7c), data_02085a5c);
+    u32 v28 = ComputeCreateArgument(0, func_02020260(data_02085a7c), data_02085a5c);
     func_ov000_020a0b64(0x12, v28, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         func_02011d60(0x166);

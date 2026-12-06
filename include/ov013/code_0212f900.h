@@ -286,7 +286,7 @@ public:
 
 void func_ov013_0213885c(s32 a);
 void func_ov013_021305ec(Unk02021108A *a);
-void func_ov010_020fa838(s32 a);
+void RequestEdgeZoom(s32 a);
 void ClearShakesWrapper();
 Unk02021bf0 *func_02022a04(u32 a);
 
