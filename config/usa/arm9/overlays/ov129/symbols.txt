@@ -1423,8 +1423,8 @@ _ZN18UnkStruct_020f982415TryInitOnCreateEv kind:function(arm,size=0x458) addr:0x
 _Z19func_ov129_020fc6d8v kind:function(arm,size=0xa0) addr:0x020fc6d8
 _ZN12SinkingTokenC1Ev kind:function(arm,size=0x38) addr:0x020fc778
 _ZN11RisingTokenC1Ev kind:function(arm,size=0x38) addr:0x020fc7b0
-_ZN18UnkStruct_020fc7e8D1Ev kind:function(arm,size=0x128) addr:0x020fc7e8
-_ZN18UnkStruct_020fc7e8D0Ev kind:function(arm,size=0x130) addr:0x020fc910
+_ZN18UnkStruct_020fc7e8D1Ev kind:function(arm,size=0x128) addr:0x020fc7e8 weak
+_ZN18UnkStruct_020fc7e8D0Ev kind:function(arm,size=0x130) addr:0x020fc910 weak
 _ZN9BoardCellD1Ev kind:function(arm,size=0x28) addr:0x020fca40
 _ZN18UnkStruct_020fc7e810NopHandlerEv kind:function(arm,size=0x4) addr:0x020fca68
 _ZN18UnkStruct_020fc7e821StartFinalRankMessageEv kind:function(arm,size=0xc4) addr:0x020fca6c
@@ -2810,36 +2810,37 @@ gMultiPatternCells kind:data(any) addr:0x0211b05c
 gMultiCellPosXGridSix kind:data(any) addr:0x0211b09c
 gMultiCellPosYGridSix kind:data(any) addr:0x0211b0e4
 _ZTV18UnkStruct_020f9824 kind:data(word[34]) addr:0x0211b12c
-gStartSortPiecesFunc kind:data(any) addr:0x0211b1b4
-gNopHandlerFunc kind:data(any) addr:0x0211b1bc
-gStartNonHighestPieceImagesFunc kind:data(any) addr:0x0211b1c4
-gAdvanceSortThenBlinkHighestFunc kind:data(any) addr:0x0211b1cc
-gStartEndWhenAllPassedFunc kind:data(any) addr:0x0211b1d4
+@2404 kind:data(any) addr:0x0211b1b4 local
+@2410 kind:data(any) addr:0x0211b1bc local
+@2452 kind:data(any) addr:0x0211b1c4 local
+@2464 kind:data(any) addr:0x0211b1cc local
+@2458 kind:data(any) addr:0x0211b1d4 local
 data_ov129_0211b1dc kind:data(any) addr:0x0211b1dc
-gStartEndWhenBoardFullFunc kind:data(any) addr:0x0211b1e4
-gAdvanceEliminationFunc kind:data(any) addr:0x0211b1ec
-gStartQueueAdvanceAfterPlaceFunc kind:data(any) addr:0x0211b1f4
-gStartEliminationFunc kind:data(any) addr:0x0211b1fc
-gAdvancePlacementFunc kind:data(any) addr:0x0211b204
+@2470 kind:data(any) addr:0x0211b1e4 local
+@2446 kind:data(any) addr:0x0211b1ec local
+@2440 kind:data(any) addr:0x0211b1f4 local
+@2434 kind:data(any) addr:0x0211b1fc local
+@2428 kind:data(any) addr:0x0211b204 local
 @4527 kind:data(word[2]) addr:0x0211b20c local
-gStartFinalRankMessageFunc kind:data(any) addr:0x0211b214
-gStartEndWhenOnePlayerLeftFunc kind:data(any) addr:0x0211b21c
-gAdvanceEndTimerThenRankFunc kind:data(any) addr:0x0211b224
-gStartQueueAdvanceAfterSequenceFunc kind:data(any) addr:0x0211b22c
-gAdvanceNextPlayerTimerFunc kind:data(any) addr:0x0211b234
-gStartNextPlayerAfterQueueFunc kind:data(any) addr:0x0211b23c
-gAdvanceQueueThenNextPlayerFunc kind:data(any) addr:0x0211b244
-gStartNextPlayerFirstFunc kind:data(any) addr:0x0211b24c
-gEnterNextPlayerStateFunc kind:data(any) addr:0x0211b254
-gEnterNextPlayerRelayStateFunc kind:data(any) addr:0x0211b25c
-gAdvanceQueueSlideInFunc kind:data(any) addr:0x0211b264
-gEnterQueueSlideInStateFunc kind:data(any) addr:0x0211b26c
-gAdvanceUntilPlayerCycleEndsFunc kind:data(any) addr:0x0211b274
-gAdvanceUntilCellTimersEndFunc kind:data(any) addr:0x0211b27c
-gStartPlacementFunc kind:data(any) addr:0x0211b284
-gStartQueueAdvanceAfterPassFunc kind:data(any) addr:0x0211b28c
+@2398 kind:data(any) addr:0x0211b214 local
+@2476 kind:data(any) addr:0x0211b21c local
+@2482 kind:data(any) addr:0x0211b224 local
+@2022 kind:data(any) addr:0x0211b22c local
+@2392 kind:data(any) addr:0x0211b234 local
+@2386 kind:data(any) addr:0x0211b23c local
+@2380 kind:data(any) addr:0x0211b244 local
+@2374 kind:data(any) addr:0x0211b24c local
+@2368 kind:data(any) addr:0x0211b254 local
+@2362 kind:data(any) addr:0x0211b25c local
+@2356 kind:data(any) addr:0x0211b264 local
+@2350 kind:data(any) addr:0x0211b26c local
+@2344 kind:data(any) addr:0x0211b274 local
+@2338 kind:data(any) addr:0x0211b27c local
+@2332 kind:data(any) addr:0x0211b284 local
+@2416 kind:data(any) addr:0x0211b28c local
 data_ov129_0211b294 kind:data(any) addr:0x0211b294
-data_ov129_0211b2b0 kind:data(any) addr:0x0211b2b0
+_ZTV18UnkStruct_020fc7e8 kind:data(word[34]) addr:0x0211b2a8
+data_ov129_0211b2b0 kind:data(word[32]) addr:0x0211b2b0
 @4528 kind:data(any) addr:0x0211b330 local
 @5123 kind:data(any) addr:0x0211b338 local
 @5117 kind:data(any) addr:0x0211b340 local

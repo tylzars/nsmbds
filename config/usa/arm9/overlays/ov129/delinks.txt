@@ -256,32 +256,10 @@ src/ov129/code_020f9824_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_020fc7e8_ov129.cpp:
-    .text       start:0x020fc7e8 end:0x020fcc9c
-
-// provisional: file name and boundaries
-src/ov129/code_020fcc9c_ov129.cpp:
-    .text       start:0x020fcc9c end:0x020fe03c
-
-// provisional: file name and boundaries
-src/ov129/code_020fe03c_ov129.cpp:
     complete
-    .text       start:0x020fe03c end:0x020fe950
-
-// provisional: file name and boundaries
-src/ov129/code_020fe950_ov129.cpp:
-    complete
-    .text       start:0x020fe950 end:0x020ff104
-    .data       start:0x0211b20c end:0x0211b214
-
-// provisional: file name and boundaries
-src/ov129/code_020ff104_ov129.cpp:
-    complete
-    .text       start:0x020ff104 end:0x020ffc98
+    .text       start:0x020fc7e8 end:0x021004b8
     .rodata     start:0x02115d68 end:0x02115fb0
-
-// provisional: file name and boundaries
-src/ov129/code_020ffc98_ov129.cpp:
-    .text       start:0x020ffc98 end:0x021004b8
+    .data       start:0x0211b1b4 end:0x0211b330
 
 // provisional: file name and boundaries
 src/ov129/code_021004b8_ov129.cpp:
