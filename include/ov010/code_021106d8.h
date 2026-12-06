@@ -10,5 +10,5 @@ struct Unk02110b60A {
     /* 0c */ s16 mUnk_0c;
 };
 
-extern s32 data_ov010_0212278c[];
+extern const s32 data_ov010_0212278c[];
 

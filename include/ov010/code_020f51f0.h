@@ -49,11 +49,11 @@ public:
 };
 
 extern Unk021271f0Fn gDefaultCurrentFunc;
-extern Unk020a47a0 data_ov010_02122568;
-extern Unk020a47a0 data_ov010_02122584;
-extern u32 gIDokanTexIndices[6];
-extern u8 gPartQuadBarTexSourceIndices[];
-extern u8 data_ov010_02122630[];
+extern const Unk020a47a0 data_ov010_02122568;
+extern const Unk020a47a0 data_ov010_02122584;
+extern const u32 gIDokanTexIndices[6];
+extern const u8 gPartQuadBarTexSourceIndices[56];
+extern const u8 data_ov010_02122630[];
 
 void func_ov010_020f5830(void);
 void func_ov010_020f5834(void);

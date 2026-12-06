@@ -2142,7 +2142,7 @@ void UnkStruct_021284e8::func_ov010_02120a98() {
 }
 
 void UnkStruct_021284e8::StartSecondAnm(s32 tableIndex) {
-    Unk02122844 *row = &gSecondAnmTable[tableIndex];
+    const Unk02122844 *row = &gSecondAnmTable[tableIndex];
     void *file = func_02009cb4(row->mUnk_00);
     if (file == NULL) {
         return;
@@ -12665,8 +12665,8 @@ static inline BOOL func_ov010_02109614_inline3(UnkStruct_021284e8 *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
-void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherCollider) {
-    UnkStruct_021284e8 *firstObject = (UnkStruct_021284e8 *) mUnk_04;
+void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
+    UnkStruct_021284e8 *firstObject = (UnkStruct_021284e8 *) self->mUnk_04;
     UnkStruct_021284e8 *secondObject = (UnkStruct_021284e8 *) otherCollider->mUnk_04;
     if (!func_ov010_02109614_inline1(secondObject->mUnk_11c, 1)) {
         otherCollider->mUnk_a7 = firstObject->mUnk_11e;
@@ -12680,9 +12680,9 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherColli
     if (otherCollider->mUnk_14.mUnk_10 != 0) {
         return;
     }
-    s32 e = mUnk_3c[0];
+    s32 e = self->mUnk_3c[0];
     s32 i = otherCollider->mUnk_3c[0];
-    s32 j = mUnk_64[0];
+    s32 j = self->mUnk_64[0];
     s32 k = otherCollider->mUnk_64[0];
     UnkStruct_02039208 *x;
     s32 r;
@@ -12690,7 +12690,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherColli
     s32 a;
     UnkStruct_02039208 *y;
     UnkStruct_020391e8 g;
-    UnkStruct_020391e8 *w = &mUnk_30;
+    UnkStruct_020391e8 *w = &self->mUnk_30;
     UnkStruct_020391e8 h(*w);
     UnkStruct_02039208 *l = &firstObject->mUnk_5c;
     UnkStruct_02039208 *m = &secondObject->mUnk_5c;
@@ -12719,7 +12719,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *otherColli
         data_ov010_0212af68 = MUL_FIXED12_ROUNDED(secondObject->mUnk_6bc->mUnk_00, 0x4000);
     }
     gContactSide = firstObject->ComputeContactSide(secondObject);
-    if ((u16) (mUnk_ac & 1) == 0) {
+    if ((u16) (self->mUnk_ac & 1) == 0) {
         if (firstObject->ResolveContactByPower(secondObject, &e) != 0) {
             return;
         }

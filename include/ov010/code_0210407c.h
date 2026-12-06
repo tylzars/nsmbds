@@ -8,7 +8,7 @@
 class UnkStruct_020fc988;
 class UnkStruct_020fc9f8;
 
-extern u32 data_ov010_02122698[];
+extern const u32 data_ov010_02122698[];
 
 struct Unk02104d28 {
     Unk02104d28(s32 a, s32 b) : mUnk_00(a, b) {}

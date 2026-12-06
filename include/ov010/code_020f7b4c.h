@@ -63,7 +63,7 @@ public:
     /* 4e0 */ s16 mAngle;
     /* 4e2 */ u8 mCarriedSlot;
     /* 4e3 */ u8 pad_4e3;
-    /* 4e4 */ ChainParams *mParams;
+    /* 4e4 */ const ChainParams *mParams;
     /* 4e8 */ Unk02127324Fn mCurrentFunc;
     /* 4f0 */ s8 mCurrentFuncStep;
     /* 4f1 */ u8 mTimer;

@@ -5,7 +5,7 @@
 
 struct Unk02107e44B;
 
-extern s32 data_ov010_0212282c[];
+extern const s32 data_ov010_0212282c[];
 extern const s32 data_ov010_0212299c[12];
 extern const Unk02107e44B data_ov010_02123014;
 extern const Unk02107e44B data_ov010_02123114;

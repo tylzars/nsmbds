@@ -115,8 +115,8 @@ _Z19func_ov010_020d0984P18UnkStruct_020a4820S0_ kind:function(arm,size=0x128) ad
 _Z19func_ov010_020d0aacv kind:function(arm,size=0x70) addr:0x020d0aac
 _ZN18UnkStruct_020cee6cD1Ev kind:function(arm,size=0x60) addr:0x020d0b1c weak
 _ZN18UnkStruct_020cee6cD0Ev kind:function(arm,size=0x68) addr:0x020d0b7c weak
-_ZN18UnkStruct_020d0be4D1Ev kind:function(arm,size=0x80) addr:0x020d0be4
-_ZN18UnkStruct_020d0be4D0Ev kind:function(arm,size=0x88) addr:0x020d0c64
+_ZN18UnkStruct_020d0be4D1Ev kind:function(arm,size=0x80) addr:0x020d0be4 weak
+_ZN18UnkStruct_020d0be4D0Ev kind:function(arm,size=0x88) addr:0x020d0c64 weak
 _Z31CreateWithStartValuesAtPositionP18UnkStruct_02039208 kind:function(arm,size=0x2c) addr:0x020d0cec
 _ZN18UnkStruct_0203920824CreateWithVelocityAtThisEPS_ kind:function(arm,size=0x68) addr:0x020d0d18
 _ZN18UnkStruct_020d0be47ReleaseEv kind:function(arm,size=0x20) addr:0x020d0d80
@@ -170,8 +170,8 @@ _Z28RecordSlotOrReverseVelocityXP18UnkStruct_020a4820S0_ kind:function(arm,size=
 _Z19func_ov010_020d4fd8v kind:function(arm,size=0x94) addr:0x020d4fd8
 _Z19func_ov010_020d506cv kind:function(arm,size=0x60) addr:0x020d506c
 _Z19func_ov010_020d50ccv kind:function(arm,size=0x54) addr:0x020d50cc
-_ZN18UnkStruct_020d5120D1Ev kind:function(arm,size=0x8c) addr:0x020d5120
-_ZN18UnkStruct_020d5120D0Ev kind:function(arm,size=0x94) addr:0x020d51ac
+_ZN18UnkStruct_020d5120D1Ev kind:function(arm,size=0x8c) addr:0x020d5120 weak
+_ZN18UnkStruct_020d5120D0Ev kind:function(arm,size=0x94) addr:0x020d51ac weak
 _ZN18UnkStruct_020d5240D1Ev kind:function(arm,size=0x88) addr:0x020d5240
 _ZN18UnkStruct_020d5240D0Ev kind:function(arm,size=0x90) addr:0x020d52c8
 _ZN18UnkStruct_020d52407ReleaseEv kind:function(arm,size=0x34) addr:0x020d5358
@@ -870,7 +870,7 @@ _ZN18UnkStruct_021271f028AdvanceCreateOnUpwardContactEv kind:function(arm,size=0
 _ZN18UnkStruct_021271f021IsOffsetTileValueZeroEv kind:function(arm,size=0xbc) addr:0x020f5af8
 _ZN18UnkStruct_021271f027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x020f5bb4
 _ZN18UnkStruct_021271f014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x020f5bfc
-_ZN18UnkStruct_020a482031ShiftPlayerAndFlagUpwardContactEPS_ kind:function(arm,size=0x94) addr:0x020f5c88
+_ZN18UnkStruct_020a482031ShiftPlayerAndFlagUpwardContactEPS_S0_ kind:function(arm,size=0x94) addr:0x020f5c88
 _Z19func_ov010_020f5d1cv kind:function(arm,size=0x30) addr:0x020f5d1c
 _Z27SetTexImageParamAndPlttBaseP9TexParams kind:function(arm,size=0x24) addr:0x020f5d4c
 _ZN18UnkStruct_0203920824SetTranslateScaleAndAttrEPS_ kind:function(arm,size=0x6c) addr:0x020f5d70
@@ -1238,7 +1238,7 @@ _ZN18UnkStruct_021284e8C1Ev kind:function(arm,size=0xa4) addr:0x021090dc
 _ZN18UnkStruct_021284e815AdvanceVelocityEv kind:function(arm,size=0x480) addr:0x02109180
 _ZN18UnkStruct_021284e821SetNopContactCallbackEv kind:function(arm,size=0x10) addr:0x02109600
 _Z18NopContactCallbackP18UnkStruct_020a4820S0_ kind:function(arm,size=0x4) addr:0x02109610
-_ZN18UnkStruct_020a482024ResolveSlotObjectContactEPS_ kind:function(arm,size=0xbf8) addr:0x02109614
+_ZN18UnkStruct_020a482024ResolveSlotObjectContactEPS_S0_ kind:function(arm,size=0xbf8) addr:0x02109614
 _ZN18UnkStruct_021284e821ResolveContactByPowerEPS_Pi kind:function(arm,size=0xd4) addr:0x0210a20c
 _ZN18UnkStruct_021284e819func_ov010_0210a2e0EPS_Pi kind:function(arm,size=0x528) addr:0x0210a2e0
 _ZN18UnkStruct_021284e819func_ov010_0210a808EPS_Pi kind:function(arm,size=0x204) addr:0x0210a808
@@ -1629,7 +1629,7 @@ data_ov010_021214c4 kind:data(any) addr:0x021214c4
 data_ov010_021214cc kind:data(any) addr:0x021214cc
 data_ov010_021214d4 kind:data(any) addr:0x021214d4
 data_ov010_021214dc kind:data(any) addr:0x021214dc
-gMotionDirectionOffsetY kind:data(any) addr:0x021214e4
+gMotionDirectionOffsetY kind:data(word[4]) addr:0x021214e4
 gTexPlttBases kind:data(any) addr:0x021214f4
 data_ov010_021214fc kind:data(any) addr:0x021214fc
 data_ov010_02121508 kind:data(any) addr:0x02121508
@@ -1641,7 +1641,7 @@ data_ov010_0212154c kind:data(any) addr:0x0212154c
 data_ov010_02121564 kind:data(any) addr:0x02121564
 data_ov010_02121580 kind:data(any) addr:0x02121580
 gShakeOffsetX kind:data(any) addr:0x021215b0
-gShakeOffsetY kind:data(any) addr:0x021215ec
+gShakeOffsetY kind:data(word[15]) addr:0x021215ec
 data_ov010_02121628 kind:data(any) addr:0x02121628
 data_ov010_02121634 kind:data(any) addr:0x02121634
 data_ov010_0212163c kind:data(any) addr:0x0212163c
@@ -1908,42 +1908,42 @@ data_ov010_02124014 kind:data(any) addr:0x02124014
 data_ov010_02124020 kind:data(any) addr:0x02124020
 _ZTV18UnkStruct_020cf544 kind:data(any) addr:0x02124040
 _ZTV18UnkStruct_020cee6c kind:data(word[69]) addr:0x02124154 weak
-data_ov010_02124268 kind:data(any) addr:0x02124268
-data_ov010_02124270 kind:data(any) addr:0x02124270
-data_ov010_02124278 kind:data(any) addr:0x02124278
-data_ov010_02124280 kind:data(any) addr:0x02124280
-data_ov010_02124288 kind:data(any) addr:0x02124288
-data_ov010_02124290 kind:data(any) addr:0x02124290
-data_ov010_02124298 kind:data(any) addr:0x02124298
-data_ov010_021242a0 kind:data(any) addr:0x021242a0
-data_ov010_021242a8 kind:data(any) addr:0x021242a8
-data_ov010_021242b0 kind:data(any) addr:0x021242b0
-data_ov010_021242b8 kind:data(any) addr:0x021242b8
-data_ov010_021242c0 kind:data(any) addr:0x021242c0
-data_ov010_021242c8 kind:data(any) addr:0x021242c8
-data_ov010_021242d0 kind:data(any) addr:0x021242d0
-data_ov010_021242d8 kind:data(any) addr:0x021242d8
-data_ov010_021242e0 kind:data(any) addr:0x021242e0
-data_ov010_021242e8 kind:data(any) addr:0x021242e8
-data_ov010_021242f0 kind:data(any) addr:0x021242f0
-data_ov010_021242f8 kind:data(any) addr:0x021242f8
-data_ov010_02124300 kind:data(any) addr:0x02124300
-data_ov010_02124308 kind:data(any) addr:0x02124308
-data_ov010_02124310 kind:data(any) addr:0x02124310
-data_ov010_02124318 kind:data(any) addr:0x02124318
-data_ov010_02124320 kind:data(any) addr:0x02124320
-data_ov010_02124328 kind:data(any) addr:0x02124328
-data_ov010_02124330 kind:data(any) addr:0x02124330
-data_ov010_02124338 kind:data(any) addr:0x02124338
-data_ov010_02124340 kind:data(any) addr:0x02124340
-data_ov010_02124348 kind:data(any) addr:0x02124348
+@3818 kind:data(any) addr:0x02124268 local
+@3798 kind:data(any) addr:0x02124270 local
+@3743 kind:data(any) addr:0x02124278 local
+@3788 kind:data(any) addr:0x02124280 local
+@3833 kind:data(any) addr:0x02124288 local
+@3748 kind:data(any) addr:0x02124290 local
+@3758 kind:data(any) addr:0x02124298 local
+@3738 kind:data(any) addr:0x021242a0 local
+@3838 kind:data(any) addr:0x021242a8 local
+@3728 kind:data(any) addr:0x021242b0 local
+@3783 kind:data(any) addr:0x021242b8 local
+@3778 kind:data(any) addr:0x021242c0 local
+@3813 kind:data(any) addr:0x021242c8 local
+@3808 kind:data(any) addr:0x021242d0 local
+@3828 kind:data(any) addr:0x021242d8 local
+@3753 kind:data(any) addr:0x021242e0 local
+@3803 kind:data(any) addr:0x021242e8 local
+@3823 kind:data(any) addr:0x021242f0 local
+@3793 kind:data(any) addr:0x021242f8 local
+@3733 kind:data(any) addr:0x02124300 local
+@3763 kind:data(any) addr:0x02124308 local
+@3723 kind:data(any) addr:0x02124310 local
+@3718 kind:data(any) addr:0x02124318 local
+@3713 kind:data(any) addr:0x02124320 local
+@3708 kind:data(any) addr:0x02124328 local
+@3703 kind:data(any) addr:0x02124330 local
+@3698 kind:data(any) addr:0x02124338 local
+@3773 kind:data(any) addr:0x02124340 local
+@3768 kind:data(any) addr:0x02124348 local
 data_ov010_02124350 kind:data(any) addr:0x02124350
 data_ov010_0212435c kind:data(any) addr:0x0212435c
 _ZTV18UnkStruct_020d0be4 kind:data(word[69]) addr:0x02124368
 data_ov010_02124370 kind:data(word[67]) addr:0x02124370
-_ZTV18UnkStruct_020d5120 kind:data(word[69]) addr:0x0212447c
+_ZTV18UnkStruct_020d5120 kind:data(word[69]) addr:0x0212447c weak
 data_ov010_02124484 kind:data(word[67]) addr:0x02124484
-data_ov010_02124590 kind:data(word[2]) addr:0x02124590
+@3678 kind:data(word[2]) addr:0x02124590 local
 @6136 kind:data(any) addr:0x02124598 local
 @6079 kind:data(any) addr:0x021245a0 local
 data_ov010_021245a8 kind:data(any) addr:0x021245a8

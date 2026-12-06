@@ -67,7 +67,7 @@ void LoadIDokanNsbtx(void) {
 }
 
 BOOL TryFillIDokanTexParams(Unk0212a86c *records) {
-    u32 *texIndexPtr = gIDokanTexIndices;
+    const u32 *texIndexPtr = gIDokanTexIndices;
     NNSG3dResTex *tex = NNS_G3dGetTex(func_02009cb4(0xc70406f9));
     s32 recordIndex;
     u32 texImageParam;
@@ -307,13 +307,15 @@ UnkStruct_021271f0 *func_ov010_020f5d1c(void) {
     return new UnkStruct_021271f0;
 }
 
-void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *otherCollider) {
+const u32 gIDokanTexIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
+
+void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
     UnkStruct_020986e0 *other = (UnkStruct_020986e0 *) otherCollider->mUnk_04;
-    UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) mUnk_04;
+    UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) self->mUnk_04;
     if (other->mUnk_11c != 1) {
         return;
     }
-    s32 halfOverlap = *OFFSET_PTR(s32, this, 0x64);
+    s32 halfOverlap = *OFFSET_PTR(s32, self, 0x64);
     if (other->mUnk_cc.y <= 0) {
         return;
     }

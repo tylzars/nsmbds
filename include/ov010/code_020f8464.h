@@ -57,10 +57,10 @@ struct Unk02127478 {
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-extern ChainParams gChainParams[];
-extern ChainParams gDefaultChainParams;
-extern u32 gNinePartQuadFileIds[5];
-extern u32 data_ov010_0212267c[];
+extern const ChainParams gChainParams[4];
+extern const ChainParams gDefaultChainParams[2];
+extern const u32 gNinePartQuadFileIds[5];
+extern const u32 data_ov010_0212267c[];
 extern u32 gShakePresets[10][6];
 extern Shake gShakes[2];
 

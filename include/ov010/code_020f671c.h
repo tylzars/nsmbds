@@ -13,14 +13,14 @@ struct ChainSegment {
 };
 
 extern UnkStruct_020391e8 gZeroTexOffset;
-extern u8 data_ov010_021225b8[];
-extern u8 data_ov010_021225bc[];
-extern u8 data_ov010_021225c0[];
-extern u8 data_ov010_021225c4[][2];
-extern u8 data_ov010_021225cc[][2];
-extern u8 data_ov010_021225d4[][2][2];
-extern u8 data_ov010_021225e0[][2][2];
-extern u8 data_ov010_021225ec[][2][2];
+extern const u8 data_ov010_021225b8[2];
+extern const u8 data_ov010_021225bc[2];
+extern const u8 data_ov010_021225c0[2];
+extern const u8 data_ov010_021225c4[3][2];
+extern const u8 data_ov010_021225cc[3][2];
+extern const u8 data_ov010_021225d4[3][2][2];
+extern const u8 data_ov010_021225e0[3][2][2];
+extern const u8 data_ov010_021225ec[3][2][2];
 
 void LoadPartQuadBarFiles(void);
 void DrawSegmentChainAtPos(Unk0212a86c *texParams, UnkStruct_02039208 *pos, ChainSegment *segments,

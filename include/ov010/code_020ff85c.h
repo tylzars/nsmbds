@@ -4,4 +4,4 @@
 
 struct Unk020a47a0;
 
-extern Unk020a47a0 data_ov010_021228a8;
+extern const Unk020a47a0 data_ov010_021228a8;

@@ -17,6 +17,16 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
+const u8 data_ov010_021225c0[2] = {0x15, 0x17};
+const u8 data_ov010_021225bc[2] = {0x10, 0x14};
+const u8 data_ov010_021225b8[2] = {0x16, 0x13};
+const u8 data_ov010_021225cc[3][2] = {{0xd, 0xf}, {0x25, 0x27}, {0x35, 0x37}};
+const u8 data_ov010_021225c4[3][2] = {{0xc, 0xe}, {0x24, 0x26}, {0x34, 0x36}};
+const u8 data_ov010_021225d4[3][2][2] = {{{0, 1}, {0xa, 9}}, {{0x18, 0x19}, {0x22, 0x21}}, {{0x28, 0x29}, {0x32, 0x31}}};
+const u8 data_ov010_021225e0[3][2][2] = {{{3, 5}, {8, 7}}, {{0x1b, 0x1d}, {0x20, 0x1f}}, {{0x2b, 0x2d}, {0x30, 0x2f}}};
+const u8 data_ov010_021225ec[3][2][2] = {{{2, 4}, {0xb, 6}}, {{0x1a, 0x1c}, {0x23, 0x1e}}, {{0x2a, 0x2c}, {0x33, 0x2e}}};
+const u8 gPartQuadBarTexSourceIndices[56] = {0, 1, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x18, 0x19, 0x1a, 0x1b, 0x6c, 0x6d, 0x6e, 0x6f, 0x70, 0x72, 0x73, 0x75, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x40, 0x41, 0x42, 0x43};
+
 static inline BOOL func_ov010_020f6640_inline() {
     return data_02085a84 != 0;
 }
@@ -738,8 +748,8 @@ void PartQuadBar::DrawDoubleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
 
 void LoadPartQuadBarFiles(void) {
     BOOL hasSmallLimit = data_02085a84 != 0;
-    u8 *indexCursor = gPartQuadBarTexSourceIndices;
-    u8 *indexEnd = data_ov010_02122630;
+    const u8 *indexCursor = gPartQuadBarTexSourceIndices;
+    const u8 *indexEnd = data_ov010_02122630;
     u32 rowLimit = hasSmallLimit != 0 ? 0x44 : 0x8e;
     do {
         if (*indexCursor < rowLimit) {
@@ -750,7 +760,7 @@ void LoadPartQuadBarFiles(void) {
 }
 
 BOOL TryFillPartQuadBarTexParams(Unk0212a86c *texParams) {
-    u8 *indexCursor = gPartQuadBarTexSourceIndices;
+    const u8 *indexCursor = gPartQuadBarTexSourceIndices;
     NNSG3dResTex *tex;
     const Unk02121ec0 *row;
     u32 rowLimit = func_ov010_020f6640_inline() ? 0x44 : 0x8e;

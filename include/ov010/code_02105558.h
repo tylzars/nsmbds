@@ -11,6 +11,6 @@ struct Unk02105558A {
     /* 0c */ s16 mUnk_0c;
 };
 
-extern s32 data_ov010_021226b0[];
+extern const s32 data_ov010_021226b0[];
 
 void func_ov010_0211f184(UnkStruct_021284e8 *object, Unk02105558A *actionArgument);

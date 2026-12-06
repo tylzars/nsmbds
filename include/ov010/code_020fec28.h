@@ -9,5 +9,5 @@ extern u16 data_ov000_020caa2c;
 extern u16 data_ov000_020caa30;
 extern s32 data_ov011_0212e230[];
 extern u8 data_ov011_0212e224[];
-extern Unk020a47a0 data_ov010_0212288c;
-extern u32 data_ov010_02122690[];
+extern const Unk020a47a0 data_ov010_0212288c;
+extern const u32 data_ov010_02122690[];

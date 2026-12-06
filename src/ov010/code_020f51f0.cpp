@@ -4,6 +4,9 @@
 #include "ov010/code_020e6320.h"
 #include "ov010/code_020f3860.h"
 
+const Unk020a47a0 data_ov010_02122568 = {0, 0, 0x10000, 0x10000, 4, 7, 2, 0x18, 0, func_ov000_02098c78};
+const Unk020a47a0 data_ov010_02122584 = {0, 0, 0x8000, 0x8000, 4, 0, 3, 0, 0, UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact};
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_021270c8 *func_ov010_020f584c(void) {

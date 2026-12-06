@@ -10,6 +10,6 @@ typedef struct Unk02119ed4 {
     /* 0a */ s16 mUnk_0a;
 } Unk02119ed4;
 
-extern u32 data_ov010_021226a0[];
-extern u32 data_ov010_02122700[];
+extern const u32 data_ov010_021226a0[];
+extern const u32 data_ov010_02122700[];
 

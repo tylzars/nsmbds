@@ -8,6 +8,9 @@
 #include "ov010/code_020f8464.h"
 #include "ov010/code_02108bec.h"
 
+const ChainParams gDefaultChainParams[2] = {{0x8000, 0x4000, 0x4000, 0x30, 0}, {0xa000, 0x2000, 0x4000, 0x12, 0}};
+const u32 gNinePartQuadFileIds[5] = {0xc7130618, 0xc7020557, 0xc7030558, 0xc7000555, 0xc7010556};
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 DirectionFactors gShakeDirections[8] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
@@ -123,8 +126,8 @@ void StartShake(s32 presetIndex, u32 bitIndex, u32 slotIndex, BOOL applyBits) {
 }
 
 void LoadNinePartQuadFiles(void) {
-    u32 *idCursor = gNinePartQuadFileIds;
-    u32 *idEnd = data_ov010_0212267c;
+    const u32 *idCursor = gNinePartQuadFileIds;
+    const u32 *idEnd = data_ov010_0212267c;
     u8 v3 = 0;
     do {
         func_02009c64(*idCursor, v3);
@@ -134,7 +137,7 @@ void LoadNinePartQuadFiles(void) {
 
 BOOL UnkStruct_02018b68::TryLocateAllNinePartQuadTex() {
     UnkStruct_02018b68 *holdersEnd = this + 5;
-    u32 *idCursor = gNinePartQuadFileIds;
+    const u32 *idCursor = gNinePartQuadFileIds;
     UnkStruct_02018b68 *holder = this;
     do {
         if (holder->func_02018bc8(func_02009cb4(*idCursor)) == 0) {
@@ -147,5 +150,5 @@ BOOL UnkStruct_02018b68::TryLocateAllNinePartQuadTex() {
 }
 
 Shake gShakes[2];
-s32 gSlotShakeOffsetsY[2];
 s32 gSlotShakeOffsetsX[2];
+s32 gSlotShakeOffsetsY[2];
