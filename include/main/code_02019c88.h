@@ -6,6 +6,7 @@
 class UnkStruct_0201a544;
 class UnkStruct_020a0edc;
 class UnkStruct_02019c88;
+class UnkStruct_02039208;
 
 class UnkStruct_0201a524 {
 public:
@@ -42,7 +43,7 @@ public:
     void func_0201a034(UnkStruct_0201a544 *a);
     void func_0201a0e4();
     void func_0201a1fc();
-    void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_020030d8 *h, u8 i,
+    void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_02039208 *h, u8 i,
                        u8 j);
 
     /* 28 */ UnkStruct_020391e8 mUnk_28;

@@ -18,6 +18,7 @@
 #include "code_0206320c.h"
 #include "code_02063894.h"
 #include "code_02066e64.h"
+#include "ov130/code_02124a70_ov130.h"
 
 extern Unk020fc7e8Fn data_ov129_0211b1bc;
 extern Unk020fc7e8Fn data_ov129_0211b214;

@@ -928,7 +928,7 @@ void UnkStruct_0213250c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
                 func_02012398(0x151, &mUnk_5c);
             }
         } else {
-            p->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
+            p->func_v25(this, 0, 0x4000, 0);
         }
     }
 }

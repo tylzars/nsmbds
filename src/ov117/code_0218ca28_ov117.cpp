@@ -433,7 +433,7 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d970(s32 a) {
         if (mUnk_59d != 0) {
             UnkStruct_020391e8 v2;
             func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
-            UnkStruct_020391e8 *v3 = 0;
+            UnkStruct_02039208 *v3 = 0;
             s32 v4 = (s32) v3;
             switch (mUnk_2bd) {
                 case 0:

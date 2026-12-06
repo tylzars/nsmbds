@@ -16,6 +16,7 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "ov130/code_02124a70_ov130.h"
 
 class UnkStruct_0210d70c {
 public:

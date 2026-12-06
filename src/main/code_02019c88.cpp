@@ -397,7 +397,8 @@ void UnkStruct_0201a524::func_0201a3e4() {
     func_0201a4a0();
 }
 
-void UnkStruct_02019c18::func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_020030d8 *h, u8 i, u8 j) {
+void UnkStruct_02019c18::func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g,
+                                       UnkStruct_02039208 *h, u8 i, u8 j) {
     mUnk_20 = 0;
     if (h == NULL) {
         mUnk_40.mUnk_04 = b;
@@ -405,10 +406,10 @@ void UnkStruct_02019c18::func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
         mUnk_4c = d;
         mUnk_50 = e;
     } else {
-        mUnk_40.mUnk_04 = (s32) (((s64) b * h->mUnk_04 + 0x800) >> 12);
-        mUnk_40.mUnk_08 = (s32) (((s64) c * h->mUnk_08 + 0x800) >> 12);
-        mUnk_4c = (s32) (((s64) d * h->mUnk_08 + 0x800) >> 12);
-        mUnk_50 = (s32) (((s64) e * h->mUnk_08 + 0x800) >> 12);
+        mUnk_40.mUnk_04 = (s32) (((s64) b * h->x + 0x800) >> 12);
+        mUnk_40.mUnk_08 = (s32) (((s64) c * h->y + 0x800) >> 12);
+        mUnk_4c = (s32) (((s64) d * h->y + 0x800) >> 12);
+        mUnk_50 = (s32) (((s64) e * h->y + 0x800) >> 12);
     }
     mUnk_04 = a;
     mUnk_14 = mUnk_4c - mUnk_50;

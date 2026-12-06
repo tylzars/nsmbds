@@ -14,6 +14,7 @@
 #include "autoload_2/code_02045760.h"
 #include "code_020580c4.h"
 #include "code_0207fcd4.h"
+#include "ov130/code_02124a70_ov130.h"
 
 extern Unk02108954Fn data_ov129_0211b5b8;
 extern Unk02108954Fn data_ov129_0211b5c0;

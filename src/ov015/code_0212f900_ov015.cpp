@@ -359,7 +359,7 @@ void UnkStruct_0213473c::func_ov015_02133594(s32 a) {
         }
     } else {
         mUnk_6e5 = 1;
-        p->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
+        p->func_v25(this, 0, 0x4000, 0);
         s32 r;
         if (mUnk_2bd == 0) {
             r = 0x3000;

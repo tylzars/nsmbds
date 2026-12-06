@@ -1660,9 +1660,9 @@ void UnkStruct_021413e4::func_ov028_0213fd2c() {
         }
     }
     if (mUnk_518 != 0) {
-        UnkStruct_0201325c *v4 = func_0204d6a8(mUnk_518);
+        UnkStruct_021487fc *v4 = (UnkStruct_021487fc *) func_0204d6a8(mUnk_518);
         if (v4 != 0) {
-            ((UnkStruct_021487fc *) v4)->func_ov048_02146da0(&v1[0], &v1[1]);
+            v4->func_ov048_02146da0(&v1[0], &v1[1]);
             v2++;
         }
     }

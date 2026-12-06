@@ -27,6 +27,7 @@
 #include "code_02059220.h"
 
 #include "ov128/code_020fbdf4_ov128.h"
+#include "ov130/code_02124a70_ov130.h"
 
 extern void *data_ov128_02100dec[];
 

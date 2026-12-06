@@ -6,6 +6,7 @@
 #include "main/code_020030d8.h"
 #include "main/code_0202509c.h"
 #include "main/code_020018ec.h"
+#include "ov130/code_02124a70_ov130.h"
 
 UnkStruct_020f31d8 *func_ov128_020f5434();
 

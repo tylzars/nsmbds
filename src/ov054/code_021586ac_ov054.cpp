@@ -343,7 +343,7 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158e8c() {
 }
 
 void UnkStruct_0216d9f4::func_ov054_02159118(UnkStruct_021284e8 *a) {
-    a->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
+    a->func_v25(this, 0, 0x4000, 0);
 }
 
 void UnkStruct_0216d9f4::func_ov054_0215914c() {

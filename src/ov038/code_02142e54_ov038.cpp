@@ -48,9 +48,9 @@ BOOL UnkStruct_021434a4::func_ov038_02142f6c() {
                 mUnk_3fc = 0;
             }
         } else if (mUnk_3fc != 0) {
-            UnkStruct_0201325c *q = func_0204d6a8(mUnk_3fc);
+            UnkStruct_020986e0 *q = (UnkStruct_020986e0 *) func_0204d6a8(mUnk_3fc);
             if (q != 0) {
-                ((UnkStruct_020986e0 *) q)->mUnk_2ca = 1;
+                q->mUnk_2ca = 1;
             } else {
                 mUnk_3fc = 0;
                 mUnk_400 = 0;

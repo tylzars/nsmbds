@@ -7,6 +7,7 @@
 #include "ov129/code_020bf864_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020e41d4_ov129.h"
+#include "ov130/code_02124a70_ov130.h"
 
 extern Unk020b3870 *data_ov129_0211bcc0;
 

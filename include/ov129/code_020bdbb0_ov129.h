@@ -18,6 +18,7 @@
 #include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 #include "code_0205a70c.h"
+#include "ov130/code_02124a70_ov130.h"
 
 class UnkStruct_020bf710;
 typedef void (UnkStruct_020bf710::*Unk020bf710Fn)();

@@ -7,6 +7,7 @@
 #include "code_02044cc8.h"
 #include "code_02055adc.h"
 #include "code_02061d7c.h"
+#include "ov130/code_02124a70_ov130.h"
 
 struct Unk0211610c {
     /* 00 */ s32 mUnk_00;

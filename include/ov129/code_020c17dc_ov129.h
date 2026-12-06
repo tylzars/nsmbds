@@ -7,6 +7,7 @@
 #include "main/code_02003bf8.h"
 #include "ov000/code_020986e0.h"
 #include "ov127/code_020a4f6c_ov127.h"
+#include "ov130/code_02124a70_ov130.h"
 
 class UnkStruct_020c3294;
 

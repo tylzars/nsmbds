@@ -105,7 +105,7 @@ s32 UnkStruct_02039208::func_ov054_02162f00(u8 b) {
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0x8000;
     v1.mUnk_0c = 0x8000;
-    if (func_0200aed8((Unk0200ace4 *) this, &v1, b) != 0) {
+    if (func_0200aed8(this, &v1, b) != 0) {
         return 0;
     }
     func_02012398(0x43, this);

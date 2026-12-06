@@ -17,6 +17,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_020a0edc.h"
 #include "code_0204baf0.h"
+#include "ov130/code_02124a70_ov130.h"
 
 extern void *data_ov127_020b6ef0[];
 

@@ -118,7 +118,7 @@ BOOL UnkStruct_02133a9c::func_ov016_021333d4(s32 a) {
 void UnkStruct_02133a9c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
 void UnkStruct_02133a9c::func_ov016_021332a4(UnkStruct_021284e8 *b) {
-    if (func_ov011_0212bba4((UnkStruct_020986e0 *) b) == 1) {
+    if (func_ov011_0212bba4(b) == 1) {
         if (mUnk_970 != 0) {
             return;
         }
@@ -139,7 +139,7 @@ void UnkStruct_02133a9c::func_ov016_021332a4(UnkStruct_021284e8 *b) {
         func_02022b64(0x56, &w);
         func_02022b64(0x57, &w);
     } else {
-        b->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
+        b->func_v25(this, 0, 0x4000, 0);
     }
 }
 

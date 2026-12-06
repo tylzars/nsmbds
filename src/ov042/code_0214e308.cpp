@@ -1171,8 +1171,8 @@ void UnkStruct_021526e0::func_v50() {
     u8 r4 = func_ov000_020a047c((UnkStruct_020986e0 *) r5);
     Unk021526e0Fn f = data_ov042_02152628;
     BOOL e = mCurrentFunc == f;
-    if (e != 0 || func_ov011_0212bba4((UnkStruct_020986e0 *) r5) == 1 || mUnk_0c == 0x7b) {
-        if (func_ov011_0212bba4((UnkStruct_020986e0 *) r5) == 1 && mUnk_628 == 1) {
+    if (e != 0 || func_ov011_0212bba4(r5) == 1 || mUnk_0c == 0x7b) {
+        if (func_ov011_0212bba4(r5) == 1 && mUnk_628 == 1) {
             mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
             func_v43();
             return;

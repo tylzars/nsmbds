@@ -19,6 +19,7 @@
 #include "code_02062f5c.h"
 #include "code_0205803c.h"
 #include "code_0204430c.h"
+#include "ov130/code_02124a70_ov130.h"
 
 extern "C" void MTX_RotX33_(MtxFx33 *a, s32 b, s32 c);
 

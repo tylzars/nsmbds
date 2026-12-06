@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
+#include "ov130/code_02124a70_ov130.h"
 
 // code_0211bcc0_ov129
 extern s32 data_ov129_0211bcc4[];

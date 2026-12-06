@@ -214,7 +214,7 @@ void func_ov054_0215bfd0(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
     }
     switch (b->mUnk_0c) {
         case 0x15: {
-            if (func_ov011_0212bba4((UnkStruct_020986e0 *) b) == 2) {
+            if (func_ov011_0212bba4(b) == 2) {
                 a->func_ov054_0215cb1c(0x80000);
                 return;
             }

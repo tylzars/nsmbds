@@ -20,6 +20,7 @@
 #include "code_020580c4.h"
 #include "code_02066e64.h"
 #include "autoload_2/code_02045760.h"
+#include "ov130/code_02124a70_ov130.h"
 
 class UnkStruct_02105e3c;
 

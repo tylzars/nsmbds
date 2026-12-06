@@ -12,6 +12,7 @@
 #include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 #include "code_02059220.h"
+#include "ov130/code_02124a70_ov130.h"
 
 class UnkStruct_0209f188 {
 public:

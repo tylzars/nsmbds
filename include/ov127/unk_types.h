@@ -9,7 +9,6 @@
 #include "main/code_02018b1c.h"
 #include "code_0204430c.h"
 #include "code_0205a70c.h"
-#include "ov130/code_02124a70_ov130.h"
 #include "code_02057b94.h"
 #include "main/code_02023acc.h"
 #include "code_0206c648.h"

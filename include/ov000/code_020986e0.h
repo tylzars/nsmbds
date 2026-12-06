@@ -338,7 +338,7 @@ BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c);
 u16 func_ov000_02099590(u32 a);
 u16 *func_ov000_02098788(u32 a);
 s32 func_ov000_020a6d18(s32 a, s32 b);
-s32 func_ov011_0212bba4(UnkStruct_020986e0 *a);
+s32 func_ov011_0212bba4(UnkStruct_020a11a8 *a);
 BOOL func_ov011_0212bde0(UnkStruct_021284e8 *a, UnkStruct_020986e0 *b);
 UnkStruct_021284e8 *func_020205ec(void);
 UnkStruct_021284e8 *func_02020608(u32 a);

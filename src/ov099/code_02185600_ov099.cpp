@@ -92,8 +92,7 @@ void UnkStruct_02186384::func_ov099_021858d8() {
 BOOL UnkStruct_02186384::func_v20() {
     if (func_ov000_0209adb0(0) == 0) {
         AdvanceState();
-        mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0,
-                                     (UnkStruct_020391e8 *) &mUnk_ec);
+        mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mUnk_ec);
         mUnk_4a2 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0x40000) >> 8;
         mUnk_4a2 = FX_Div(mUnk_4a2, 0x8000);
     }
@@ -175,7 +174,7 @@ s32 UnkStruct_02186384::func_v0() {
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
-    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, (UnkStruct_020391e8 *) &mUnk_ec);
+    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mUnk_ec);
     mUnk_3f4.func_ov000_020ab3b4();
     mUnk_49c = 4;
     mUnk_3b4 = 1;

@@ -14,6 +14,7 @@
 #include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 #include "code_0204430c.h"
+#include "ov130/code_02124a70_ov130.h"
 
 class UnkStruct_020a04a4;
 typedef void (UnkStruct_020a04a4::*Unk020a04a4Fn)();

@@ -156,7 +156,7 @@ public:
     virtual BOOL func_v28(UnkStruct_020391e8 *a);
     virtual BOOL func_v27(UnkStruct_020391e8 *a);
     virtual BOOL func_v26();
-    virtual BOOL func_v25(UnkStruct_021284e8 *a, s32 b, u32 c, s32 d);
+    virtual BOOL func_v25(UnkStruct_020a11a8 *a, s32 b, u32 c, s32 d);
     BOOL func_ov010_02104a74(s32 b, s32 c, s32 d, s32 e);
     void func_ov010_02104c9c();
     void func_ov010_02104ccc();

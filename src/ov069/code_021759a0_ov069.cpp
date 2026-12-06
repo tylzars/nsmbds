@@ -873,7 +873,7 @@ void func_ov069_02177a7c(UnkStruct_02178464 *a, UnkStruct_021284e8 *b) {
     if (v2 == 3) {
         a->mUnk_6ea = 1;
     } else if (v2 == 5) {
-        if (func_ov011_0212bba4((UnkStruct_020986e0 *) b) != 0) {
+        if (func_ov011_0212bba4(b) != 0) {
             a->mUnk_6ea = 2;
         }
     }

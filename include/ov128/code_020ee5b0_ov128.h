@@ -12,6 +12,7 @@
 #include "code_01ffc9dc.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
+#include "ov130/code_02124a70_ov130.h"
 
 typedef struct Unk020fbc28 {
     /* 00 */ u16 mUnk_00;
