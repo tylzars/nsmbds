@@ -25,13 +25,13 @@ static inline BOOL func_ov010_020e7490_inline(UnkStruct_021284e8 *a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-extern "C" const s32 data_ov010_02121d24[2] = {0x2000, -0x2000};
-extern "C" const s32 data_ov010_02121d1c[2] = {-0x1200, 0x1200};
-extern "C" const s32 data_ov010_02121d2c[2] = {0x100, -0x100};
-extern "C" const s32 data_ov010_02121d34[2] = {1, 0};
+extern "C" const s32 gFirstKindVelocityXs[2] = {0x2000, -0x2000};
+extern "C" const s32 gFirstKindVelocityYLimits[2] = {-0x1200, 0x1200};
+extern "C" const s32 gFirstKindVelocityXPerCall[2] = {0x100, -0x100};
+extern "C" const s32 gFirstKindVelocityXStages[2] = {1, 0};
 UnkStruct_020a6c28 gModelProjectileContact;
-extern "C" const s32 data_ov010_02121d14[2] = {-0x100, 0x100};
-extern "C" const Unk0200ace4 data_ov010_02121d3c = {0, 0x8000, 0x40000, 0x8000};
+extern "C" const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
+extern "C" const Unk0200ace4 gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
 extern "C" const Unk020a47a0 data_ov010_02121da0 = {0x4000, 0x7000, 0x4000, 0xd000, 4,
                                                     0,      0x11,   0,      0,      func_ov010_020e7ac4};
 UnkStruct_0201d9b8 gModelProjectilePlacement;
@@ -41,21 +41,21 @@ extern "C" const Unk020a47a0 data_ov010_02121d68 = {0, 0x1000, 0x8000, 0x3000, 4
 extern "C" const Unk020a47a0 data_ov010_02121d84 = {-0x4000, 0x7000, 0x4000, 0xd000, 4,
                                                     0,       0x11,   0,      0,      func_ov010_020e7ac4};
 UnkStruct_020a4820 gModelProjectileCollider;
-Unk020e73e0Fn gKindSetupTable[5] = {&ModelProjectile::func_ov010_020e787c, &ModelProjectile::func_ov010_020e7ce4,
-                                    &ModelProjectile::func_ov010_020e812c, &ModelProjectile::func_ov010_020e8930,
-                                    &ModelProjectile::func_ov010_020e8df4};
+Unk020e73e0Fn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProjectile::SetupSecondKind,
+                                    &ModelProjectile::SetupThirdKind, &ModelProjectile::SetupFourthKind,
+                                    &ModelProjectile::SetupFifthKind};
 
 BOOL ModelProjectile::DrawKindModel() {
     ((Transient *) this)->DrawWithKindModelInPool();
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e7630() {
+BOOL ModelProjectile::AdvanceFirstKind() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_98 = data_ov010_02121d34[mDirection];
-        mUnk_94 = 0;
-        mVelocity.x = data_ov010_02121d24[mDirection];
+        mVelocityXStage = gFirstKindVelocityXStages[mDirection];
+        mVelocityYStage = 0;
+        mVelocity.x = gFirstKindVelocityXs[mDirection];
         mVelocity.y = 0x1600;
         mVelocity.z = 0;
         mUnk_90 = 0;
@@ -77,22 +77,22 @@ BOOL ModelProjectile::func_ov010_020e7630() {
             mPos.z = 0x180000;
         }
         mUnk_90 = mUnk_90 + 1;
-        if ((mUnk_98 & 0x80) == 0 && mVelocityXTimer == 0) {
-            u8 velocitySideX = mUnk_98 & 1;
-            mVelocity.x = mVelocity.x + data_ov010_02121d2c[velocitySideX];
-            if (mVelocity.x == data_ov010_02121d24[velocitySideX]) {
+        if ((mVelocityXStage & 0x80) == 0 && mVelocityXTimer == 0) {
+            u8 velocitySideX = mVelocityXStage & 1;
+            mVelocity.x = mVelocity.x + gFirstKindVelocityXPerCall[velocitySideX];
+            if (mVelocity.x == gFirstKindVelocityXs[velocitySideX]) {
                 mVelocityXTimer = 0x30;
-                mUnk_98 = mUnk_98 + 1;
-                if (mUnk_94 != 0) {
-                    mUnk_98 = 0xff;
+                mVelocityXStage = mVelocityXStage + 1;
+                if (mVelocityYStage != 0) {
+                    mVelocityXStage = 0xff;
                 }
             }
         }
-        if ((mUnk_90 & 1) == 0 && (mUnk_94 < 1 || mVelocity.y != 0)) {
-            u8 velocitySideY = mUnk_94 & 1;
-            mVelocity.y = mVelocity.y + data_ov010_02121d14[velocitySideY];
-            if (mVelocity.y == data_ov010_02121d1c[velocitySideY]) {
-                mUnk_94 = mUnk_94 + 1;
+        if ((mUnk_90 & 1) == 0 && (mVelocityYStage < 1 || mVelocity.y != 0)) {
+            u8 velocitySideY = mVelocityYStage & 1;
+            mVelocity.y = mVelocity.y + gFirstKindVelocityYPerCall[velocitySideY];
+            if (mVelocity.y == gFirstKindVelocityYLimits[velocitySideY]) {
+                mVelocityYStage = mVelocityYStage + 1;
             }
         }
         if (mDirection != 0) {
@@ -102,9 +102,9 @@ BOOL ModelProjectile::func_ov010_020e7630() {
         }
         func_02012314(0x136, &mPos);
         UpdatePos();
-        if (func_ov010_020e7490() == 0) {
-            if (func_0200aed8(&mPos, &data_ov010_02121d3c, mPosRectId) != 0 ||
-                func_ov000_0209ae88(&mPos, &data_ov010_02121d3c, mPosRectId) != 0) {
+        if (ApplyFirstKindContact() == 0) {
+            if (func_0200aed8(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0 ||
+                func_ov000_0209ae88(&mPos, &gFirstKindBoundsRect, mPosRectId) != 0) {
                 RemoveFromPool();
             }
         }
@@ -112,7 +112,7 @@ BOOL ModelProjectile::func_ov010_020e7630() {
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e7490() {
+BOOL ModelProjectile::ApplyFirstKindContact() {
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
     collider->mUnk_9c = 0;
     collider->func_ov000_020a4714();
@@ -164,7 +164,7 @@ BOOL ModelProjectile::SetupWithDirection(s32 kind, UnkStruct_02039208 *startPos,
     mPos.x = startPos->x;
     mPos.y = startPos->y;
     mPos.z = startPos->z;
-    mUnk_a4 = startValue;
+    mTimer = startValue;
     mDirection = direction;
     mPosRectId = func_0201f000(&mPos);
     if (scale == 0) {
@@ -194,7 +194,7 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, UnkStruct_02039208 *startPos, 
     mPos.x = startPos->x;
     mPos.y = startPos->y;
     mPos.z = startPos->z;
-    mUnk_a4 = startValue;
+    mTimer = startValue;
     mInitValue = initValue;
     mPosRectId = func_0201f000(&mPos);
     if (scale == 0) {
@@ -256,7 +256,7 @@ BOOL ModelProjectile::SetDrawFunc(Unk020e73e0Fn newFunc) {
 
 void ModelProjectile::Update() {
     if (mCurrentFunc != 0) {
-        func_02043398(&mUnk_a4);
+        func_02043398(&mTimer);
         func_02043398(&mVelocityXTimer);
         (this->*mCurrentFunc)();
     }

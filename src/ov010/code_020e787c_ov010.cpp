@@ -46,9 +46,9 @@ void UnkStruct_020e7a3c::func_v3(s32 projectileAddress) {
     mModelRender.func_v3(func_ov010_020e6f0c_inline(&projectile->mScale));
 }
 
-BOOL ModelProjectile::func_ov010_020e787c() {
+BOOL ModelProjectile::SetupFirstKind() {
     mKindModelIndex = 0;
     SetDrawFunc(&ModelProjectile::DrawKindModel);
-    SetCurrentFunc(&ModelProjectile::func_ov010_020e7630);
+    SetCurrentFunc(&ModelProjectile::AdvanceFirstKind);
     return 1;
 }

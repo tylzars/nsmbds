@@ -959,7 +959,7 @@
   UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A 16-byte frame slot below the other vectors that nothing writes -> a vector local built from the values and then
   copied into the member, in a branch without calls; 16 bytes too many per set -> an inline setter instead of `v =
-  T(...)` (func_ov010_020e85f0).
+  T(...)` (AdvanceFourthKind).
 - Several 16-byte frame slots that nothing writes -> each pair of sums is a vector built in its own inner scope and
   passed by const reference to an inline, which reads both values (func_ov057_02173248, func_ov057_021735a0).
 - A vector member set from three values with no frame slot -> an inline setter (x, y, z), not `m = T(a, b, c)`, which

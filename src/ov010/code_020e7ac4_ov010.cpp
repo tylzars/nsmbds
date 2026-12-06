@@ -49,31 +49,31 @@ void UnkStruct_020e7e78::func_v3(s32 projectileAddress) {
     mModelRender.func_v3(func_ov010_020e6f0c_inline(&projectile->mScale));
 }
 
-BOOL ModelProjectile::func_ov010_020e7ce4() {
+BOOL ModelProjectile::SetupSecondKind() {
     mKindModelIndex = 1;
     SetDrawFunc(&ModelProjectile::func_ov010_020e7ccc);
-    SetCurrentFunc(&ModelProjectile::func_ov010_020e7bb4);
+    SetCurrentFunc(&ModelProjectile::AdvanceSecondKind);
     return 1;
 }
 
-extern "C" const s16 data_ov010_02121dbc[2] = {0, -0x8000};
-extern "C" const s32 data_ov010_02121dc0[2] = {0xf00, -0xf00};
-extern "C" const Unk0200ace4 data_ov010_02121dc8 = {0, 0x8000, 0x8000, 0x8000};
-extern "C" const Unk020a47a0 data_ov010_02121dd8 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
+extern "C" const s16 gSecondKindDirectionAngles[2] = {0, -0x8000};
+extern "C" const s32 gSecondKindVelocityXs[2] = {0xf00, -0xf00};
+extern "C" const Unk0200ace4 gSecondKindBoundsRect = {0, 0x8000, 0x8000, 0x8000};
+extern "C" const Unk020a47a0 gSecondKindColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
 
 BOOL ModelProjectile::func_ov010_020e7ccc() {
     ((Transient *) this)->DrawWithKindModelInPool();
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e7bb4() {
+BOOL ModelProjectile::AdvanceSecondKind() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mVelocity.x = data_ov010_02121dc0[mInitValue & 1];
+        mVelocity.x = gSecondKindVelocityXs[mInitValue & 1];
         mVelocity.y = 0x2600;
         mVelocityYLimit = -0x4000;
         mVelocityYPerCall = -0x1e0;
-        mRotation.mUnk_06 = data_ov010_02121dbc[mInitValue & 1];
+        mRotation.mUnk_06 = gSecondKindDirectionAngles[mInitValue & 1];
         mUnk_8c = 9;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_8c != 0) {
@@ -85,9 +85,9 @@ BOOL ModelProjectile::func_ov010_020e7bb4() {
         mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
         UpdateVelocityY();
         UpdatePos();
-        if (func_ov010_020e7ae8() == 0) {
-            if (func_0200aed8(&mPos, &data_ov010_02121dc8, mPosRectId) != 0 ||
-                func_ov000_0209ae88(&mPos, &data_ov010_02121dc8, mPosRectId) != 0) {
+        if (ApplySecondKindContact() == 0) {
+            if (func_0200aed8(&mPos, &gSecondKindBoundsRect, mPosRectId) != 0 ||
+                func_ov000_0209ae88(&mPos, &gSecondKindBoundsRect, mPosRectId) != 0) {
                 RemoveFromPool();
             }
         }
@@ -95,10 +95,10 @@ BOOL ModelProjectile::func_ov010_020e7bb4() {
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e7ae8() {
+BOOL ModelProjectile::ApplySecondKindContact() {
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
     collider->func_ov000_020a4714();
-    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121dd8, 0, 0) & 1) != 0) {
+    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gSecondKindColliderParams, 0, 0) & 1) != 0) {
         UnkStruct_021284e8 *object = func_ov000_020a3d68(collider);
         if (func_ov000_02098dd8(mPos.y, collider, collider->mUnk_a7) != 0) {
             return 0;

@@ -14,16 +14,16 @@ UnkStruct_02126b90 *func_ov010_020e9310(void) {
 
 s32 UnkStruct_02126b90::func_v0() {
     if ((mUnk_08 & 0xf) == 0) {
-        mUnk_128 = 200;
+        mTimer = 200;
     } else {
-        mUnk_128 = 0x200;
+        mTimer = 0x200;
     }
     return 1;
 }
 
 s32 UnkStruct_02126b90::func_v6() {
-    if (mUnk_128 != 0) {
-        mUnk_128 = mUnk_128 - 1;
+    if (mTimer != 0) {
+        mTimer = mTimer - 1;
     }
     return 1;
 }

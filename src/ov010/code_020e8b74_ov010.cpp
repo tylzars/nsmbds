@@ -52,15 +52,15 @@ void UnkStruct_020e8f90::func_v3(s32 projectileAddress) {
     mModelRender.func_v3(func_ov010_020e8168_inline(&projectile->mScale));
 }
 
-BOOL ModelProjectile::func_ov010_020e8df4() {
+BOOL ModelProjectile::SetupFifthKind() {
     mKindModelIndex = 4;
     SetDrawFunc(&ModelProjectile::func_ov010_020e8dc8);
-    SetCurrentFunc(&ModelProjectile::func_ov010_020e8c80);
+    SetCurrentFunc(&ModelProjectile::AdvanceFifthKind);
     return 1;
 }
 
-extern "C" const Unk0200ace4 data_ov010_02121e94 = {0, 0x8000, 0x10000, 0x10000};
-extern "C" const Unk020a47a0 data_ov010_02121ea4 = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
+extern "C" const Unk0200ace4 gFifthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
+extern "C" const Unk020a47a0 gFifthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
 
 BOOL ModelProjectile::func_ov010_020e8dc8() {
     if (mDrawFuncStep == 0) {
@@ -71,7 +71,7 @@ BOOL ModelProjectile::func_ov010_020e8dc8() {
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e8c80() {
+BOOL ModelProjectile::AdvanceFifthKind() {
     if (mCurrentFuncStep == 0) {
         mRotationPerCall = 0x800;
         mColliderEnabled = 1;
@@ -85,7 +85,7 @@ BOOL ModelProjectile::func_ov010_020e8c80() {
         func_02012314(0x137, &mPos);
         mRotation.mUnk_08 = mRotation.mUnk_08 + mRotationPerCall;
         if (mColliderEnabled != 0) {
-            if (func_ov010_020e8b74() == 2) {
+            if (ApplyFifthKindContact() == 2) {
                 mVelocity.x = -mVelocity.x;
                 mVelocity.y = 0;
                 mRotationPerCall = -0xc00;
@@ -94,18 +94,18 @@ BOOL ModelProjectile::func_ov010_020e8c80() {
                 mColliderEnabled = 0;
             }
         }
-        if (func_0200aed8(&mPos, &data_ov010_02121e94, mPosRectId) != 0 ||
-            func_ov000_0209ae88(&mPos, &data_ov010_02121e94, mPosRectId) != 0) {
+        if (func_0200aed8(&mPos, &gFifthKindBoundsRect, mPosRectId) != 0 ||
+            func_ov000_0209ae88(&mPos, &gFifthKindBoundsRect, mPosRectId) != 0) {
             RemoveFromPool();
         }
     }
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e8b74() {
+BOOL ModelProjectile::ApplyFifthKindContact() {
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
     collider->func_ov000_020a4714();
-    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121ea4, 0, 0) & 1) != 0) {
+    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gFifthKindColliderParams, 0, 0) & 1) != 0) {
         UnkStruct_021284e8 *object = func_ov000_020a3d68(collider);
         if (object != 0) {
             if (!func_ov010_020e8410_inline(object)) {

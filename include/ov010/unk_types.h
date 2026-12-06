@@ -274,27 +274,27 @@ public:
     void RemoveFromPool();
     BOOL SetupWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
     BOOL SetupWithDirection(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
-    BOOL func_ov010_020e7490();
-    BOOL func_ov010_020e7630();
+    BOOL ApplyFirstKindContact();
+    BOOL AdvanceFirstKind();
     BOOL DrawKindModel();
-    BOOL func_ov010_020e787c();
-    BOOL func_ov010_020e7ae8();
-    BOOL func_ov010_020e7bb4();
+    BOOL SetupFirstKind();
+    BOOL ApplySecondKindContact();
+    BOOL AdvanceSecondKind();
     BOOL func_ov010_020e7ccc();
-    BOOL func_ov010_020e7ce4();
-    BOOL func_ov010_020e7f00();
-    BOOL func_ov010_020e800c();
+    BOOL SetupSecondKind();
+    BOOL ApplyThirdKindContact();
+    BOOL AdvanceThirdKind();
     BOOL DrawKindModelAfterFirstCall();
-    BOOL func_ov010_020e812c();
-    s32 func_ov010_020e8354();
-    BOOL func_ov010_020e8410();
-    BOOL func_ov010_020e85f0();
+    BOOL SetupThirdKind();
+    s32 ClassifyContact();
+    BOOL ApplyFourthKindContact();
+    BOOL AdvanceFourthKind();
     BOOL func_ov010_020e8904();
-    BOOL func_ov010_020e8930();
-    BOOL func_ov010_020e8b74();
-    BOOL func_ov010_020e8c80();
+    BOOL SetupFourthKind();
+    BOOL ApplyFifthKindContact();
+    BOOL AdvanceFifthKind();
     BOOL func_ov010_020e8dc8();
-    BOOL func_ov010_020e8df4();
+    BOOL SetupFifthKind();
 
     /* 04 */ Unk020e73e0Fn mDrawFunc;
     /* 0c */ Unk020e73e0Fn mCurrentFunc;
@@ -312,12 +312,12 @@ public:
     /* 88 */ s32 mUnk_88;
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
-    /* 94 */ u32 mUnk_94;
-    /* 98 */ u32 mUnk_98;
+    /* 94 */ u32 mVelocityYStage;
+    /* 98 */ u32 mVelocityXStage;
     /* 9c */ s16 mRotationPerCall;
     /* 9e */ s16 mColliderEnabled;
     /* a0 */ u8 pad_a0[4];
-    /* a4 */ u16 mUnk_a4;
+    /* a4 */ u16 mTimer;
     /* a6 */ u16 mVelocityXTimer;
     /* a8 */ s8 mPresent;
     /* a9 */ s8 mKind;
@@ -808,7 +808,7 @@ public:
     virtual void func_v12();
 
     /* 121 */ u8 pad_121[7];
-    /* 128 */ u16 mUnk_128;
+    /* 128 */ u16 mTimer;
     /* 12a */ u8 pad_12a[0x2];
 };
 

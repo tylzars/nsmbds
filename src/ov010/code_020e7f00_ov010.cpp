@@ -19,8 +19,8 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 extern "C" const Unk020a47a0 data_ov010_02121e0c = {0, 0x10000, 0x4000, 0x8000, 4, 0, 1, 0, 0, NULL};
 extern "C" const Unk020a47a0 data_ov010_02121e28 = {0, 0x10000, 0x8000, 0x4000, 4, 0, 1, 0, 0, NULL};
-extern "C" const Unk0200ace4 data_ov010_02121dfc = {0, 0x10000, 0x10000, 0x10000};
-extern "C" const s32 data_ov010_02121df4[2] = {0x1400, -0x1400};
+extern "C" const Unk0200ace4 gThirdKindBoundsRect = {0, 0x10000, 0x10000, 0x10000};
+extern "C" const s32 gThirdKindVelocityXs[2] = {0x1400, -0x1400};
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -57,10 +57,10 @@ void ThirdKindModel::func_v3(s32 projectileAddress) {
     mModelRender.func_v3(func_ov010_020e8168_inline(&projectile->mScale));
 }
 
-BOOL ModelProjectile::func_ov010_020e812c() {
+BOOL ModelProjectile::SetupThirdKind() {
     mKindModelIndex = 2;
     SetDrawFunc(&ModelProjectile::DrawKindModelAfterFirstCall);
-    SetCurrentFunc(&ModelProjectile::func_ov010_020e800c);
+    SetCurrentFunc(&ModelProjectile::AdvanceThirdKind);
     return 1;
 }
 
@@ -73,10 +73,10 @@ BOOL ModelProjectile::DrawKindModelAfterFirstCall() {
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e800c() {
+BOOL ModelProjectile::AdvanceThirdKind() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mVelocity.x = data_ov010_02121df4[mDirection];
+        mVelocity.x = gThirdKindVelocityXs[mDirection];
         mVelocity.y = 0x2800;
         mVelocityYPerCall = -0x200;
         mVelocityYLimit = -0x8000;
@@ -91,9 +91,9 @@ BOOL ModelProjectile::func_ov010_020e800c() {
         }
         UpdateVelocityY();
         UpdatePos();
-        if (func_ov010_020e7f00() == 0) {
-            if (func_0200aed8(&mPos, &data_ov010_02121dfc, mPosRectId) != 0 ||
-                func_ov000_0209ae88(&mPos, &data_ov010_02121dfc, mPosRectId) != 0) {
+        if (ApplyThirdKindContact() == 0) {
+            if (func_0200aed8(&mPos, &gThirdKindBoundsRect, mPosRectId) != 0 ||
+                func_ov000_0209ae88(&mPos, &gThirdKindBoundsRect, mPosRectId) != 0) {
                 RemoveFromPool();
             }
         }
@@ -101,7 +101,7 @@ BOOL ModelProjectile::func_ov010_020e800c() {
     return 1;
 }
 
-BOOL ModelProjectile::func_ov010_020e7f00() {
+BOOL ModelProjectile::ApplyThirdKindContact() {
     s16 angle;
     u16 colliderBits;
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
