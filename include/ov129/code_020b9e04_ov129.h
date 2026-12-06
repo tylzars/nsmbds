@@ -5,5 +5,5 @@
 #include "ov129/code_020b8920_ov129.h"
 #include "registers.h"
 
-void func_ov129_020ba284(void);
-void func_ov129_020ba4a8(s32 a);
+void InitSubOamGrid(void);
+void SetKindLayer(s32 a);

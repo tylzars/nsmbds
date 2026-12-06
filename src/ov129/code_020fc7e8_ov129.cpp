@@ -39,16 +39,16 @@ void UnkStruct_020fc7e8::func_ov129_020fcb30() {
 void UnkStruct_020fc7e8::func_ov129_020fca6c() {
     mUnk_c0 = data_ov129_0211b1bc;
     u16 v1 = func_02046c28();
-    func_ov129_020ba4a8(1);
+    SetKindLayer(1);
     if (mUnk_380.func_ov129_020bfab8() == 1) {
-        data_ov129_02118548 = 128;
-        data_ov129_0211854c = 96;
+        gTimerKindX = 128;
+        gTimerKindY = 96;
         func_ov129_020b91cc(12);
     } else {
-        data_ov129_02118568 = 128;
-        data_ov129_02118554 = 96;
-        data_ov129_0211855c = 128;
-        data_ov129_02118564 = 96;
+        gFirstKindX = 128;
+        gFirstKindY = 96;
+        gSecondKindX = 128;
+        gSecondKindY = 96;
         func_ov129_020b91cc(func_ov129_020c033c(v1) + 13);
     }
 }

@@ -27,39 +27,39 @@ void UnkStruct_020b9ce0::func_v30() {
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
     gObjCharsFile = func_020087f0(0xdb01);
-    u8 *q = (u8 *) HW_OBJ_VRAM;
-    q += 0x4000;
-    func_02067258((const u8 *) gObjCharsFile, (u16 *) q);
+    u8 *objVram = (u8 *) HW_OBJ_VRAM;
+    objVram += 0x4000;
+    func_02067258((const u8 *) gObjCharsFile, (u16 *) objVram);
     gObjPlttFile = func_020087f0(0xdb00);
     GX_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     GXS_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     func_ov127_020986e4();
     func_ov127_020998f8();
-    func_ov129_020ba284();
+    InitSubOamGrid();
     func_02006674(1);
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
-    UnkStruct_0209ce28 *a;
-    u8 v1 = data_020887f0;
-    if (v1 == 255) {
-        a = gFirstCamera;
+    UnkStruct_0209ce28 *firstCamera;
+    u8 localPlayerForFirst = data_020887f0;
+    if (localPlayerForFirst == 255) {
+        firstCamera = gFirstCamera;
     } else {
-        a = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[v1 * 2];
+        firstCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[localPlayerForFirst * 2];
     }
-    gFirstCamera = a;
-    UnkStruct_0209ce28 *b;
-    u8 v2 = data_020887f0;
-    if (v2 == 255) {
-        b = gSecondCamera;
+    gFirstCamera = firstCamera;
+    UnkStruct_0209ce28 *secondCamera;
+    u8 localPlayerForSecond = data_020887f0;
+    if (localPlayerForSecond == 255) {
+        secondCamera = gSecondCamera;
     } else {
-        b = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[v2 * 2 + 1];
+        secondCamera = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[localPlayerForSecond * 2 + 1];
     }
-    gSecondCamera = b;
-    gCurrentCamera = a;
+    gSecondCamera = secondCamera;
+    gCurrentCamera = firstCamera;
 }
 
-void UnkStruct_020b9ce0::func_ov129_020b9fb4() {
+void UnkStruct_020b9ce0::ClearMainOamOnly() {
     data_0208b5f8 = 0;
 }
 
@@ -73,9 +73,9 @@ s32 UnkStruct_020b9ce0::func_v1() {
 
 void UnkStruct_020b9ce0::func_v2(s32 a) {
     if (a == 2) {
-        mUnk_708.func_02022dd0(0);
+        mEmitterManagers.func_02022dd0(0);
     }
-    mUnk_f00 = 0;
+    mIsSubDispBitCleared = 0;
     UnkStruct_020b9698::func_v2(a);
 }
 
@@ -84,7 +84,7 @@ s32 UnkStruct_020b9ce0::func_v7() {
         return 0;
     }
     if (data_0208b668 & 1) {
-        mUnk_708.func_02022c3c();
+        mEmitterManagers.func_02022c3c();
     }
     return 1;
 }
@@ -98,11 +98,11 @@ s32 UnkStruct_020b9ce0::func_v10() {
 }
 
 void UnkStruct_020b9ce0::func_v11(s32 a) {
-    s32 b = reg_GX_VCOUNT;
-    if (b > 185 && b <= 192) {
+    s32 scanline = reg_GX_VCOUNT;
+    if (scanline > 185 && scanline <= 192) {
         do {
-            b = reg_GX_VCOUNT;
-        } while (b < 192);
+            scanline = reg_GX_VCOUNT;
+        } while (scanline < 192);
     }
     UnkStruct_0203d2d0::func_v11(a);
 }
@@ -113,7 +113,7 @@ void UnkStruct_020b9ce0::func_v5(s32 a) {
         reg_G3_LIGHT_COLOR = 0x7fff;
         reg_G3_LIGHT_VECTOR = 0x696a5800;
         reg_G3_LIGHT_COLOR = 0x40007fff;
-        func_ov129_020b9fb4();
+        ClearMainOamOnly();
         func_020087c0(gObjCharsFile);
         func_020087c0(gObjPlttFile);
     }
@@ -138,11 +138,11 @@ s32 UnkStruct_020b9ce0::func_v24() {
         }
         gCurrentCamera->func_ov127_0209d094();
         if (data_ov127_020b6f48 == 1) {
-            func_ov129_020ba358();
+            SetupCaptureForSubObjBanks();
         } else {
-            func_ov129_020ba3e8();
-            if (mUnk_f00 == 0) {
-                mUnk_f00 = 1;
+            SetupCaptureForSubBgBanks();
+            if (mIsSubDispBitCleared == 0) {
+                mIsSubDispBitCleared = 1;
                 data_0208b590 = data_0208b590 & ~4;
             }
             if (data_ov130_0213ace0 == 0) {

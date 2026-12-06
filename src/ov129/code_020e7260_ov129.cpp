@@ -258,8 +258,8 @@ void UnkStruct_020e7260::func_ov129_020ea49c() {
     mUnk_138a++;
     if (mUnk_138a == 32) {
         u8 v3 = data_020887f0;
-        data_ov129_02118560 = 128;
-        data_ov129_0211856c = 160;
+        gThirdKindX = 128;
+        gThirdKindY = 160;
         if (mUnk_c0.func_ov129_020bfab8()) {
             func_ov129_020b91cc(12);
         } else {

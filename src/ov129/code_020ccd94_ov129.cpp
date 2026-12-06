@@ -146,7 +146,7 @@ void UnkStruct_020ccd94::func_ov129_020cff64() {
         return;
     }
     func_ov129_020cd404();
-    func_ov129_020ba4a8(1);
+    SetKindLayer(1);
     if (mUnk_995 != 0) {
         func_ov129_020b91cc(12);
     } else {

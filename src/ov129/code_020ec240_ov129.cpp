@@ -699,8 +699,8 @@ void UnkStruct_020ec240::func_v19(s32 a) {
     mUnk_3d94 = 0;
     mUnk_3d9c = &UnkStruct_020ec240::func_ov129_020ec9a0;
     mUnk_3d98 = 0;
-    data_ov129_02118560 = 128;
-    data_ov129_0211856c = 160;
+    gThirdKindX = 128;
+    gThirdKindY = 160;
 }
 
 void UnkStruct_020ec240::func_ov129_020ec9a0() {

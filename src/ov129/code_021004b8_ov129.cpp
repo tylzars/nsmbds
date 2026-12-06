@@ -796,7 +796,7 @@ void UnkStruct_02100d04::func_ov129_02100b54() {
             break;
         }
     }
-    func_ov129_020ba4a8(1);
+    SetKindLayer(1);
     if (v1 == 1) {
         func_ov129_020b91cc(12);
     } else {

@@ -883,7 +883,7 @@
   words; constants such as `{0x20, 1}` beside it are `&Class::func_v8` (offset of the virtual function, low bit set)
   (func_01ffd524).
 - `this` and a pointer local swapped (r4 / r5) in a function with calls through a vtable -> a real virtual call, not a
-  call through a cast member of the table (UnkStruct_020ba4b8::func_ov129_020bb3ac).
+  call through a cast member of the table (UnkStruct_020ba4b8::AdvanceFadeInThenFinish).
 - A small function that keeps its argument in `r0` to the end and loads a zero into another register returns `this`: a
   destructor. Give the argument's type a class with that destructor; the calls in the owner's destructor go away
   (members and bases are destroyed automatically).

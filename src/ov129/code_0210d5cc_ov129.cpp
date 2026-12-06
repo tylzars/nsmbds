@@ -690,8 +690,8 @@ void UnkStruct_0210d5cc::func_v19(s32 a) {
         mUnk_1518 = ((func_0200e6f4() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
     } while (mUnk_1518 > mUnk_1514 - 0x10000 && mUnk_1518 < mUnk_1514 + 0x10000);
     mUnk_151c = 0;
-    data_ov129_02118560 = 128;
-    data_ov129_0211856c = 160;
+    gThirdKindX = 128;
+    gThirdKindY = 160;
     mUnk_149c.func_ov130_02125a7c(data_ov127_020b4ca0, 0, 1, 1, 1);
     mUnk_149c.mUnk_31 = 1;
     mUnk_149c.mUnk_28 = func_ov127_02099ae0();

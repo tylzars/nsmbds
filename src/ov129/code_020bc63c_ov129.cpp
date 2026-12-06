@@ -2,23 +2,23 @@
 #include "main/code_02010094.h"
 
 void UnkStruct_020bc97c::func_v0(s32 a, s32 b) {
-    data_ov129_021219c8[b] = this;
-    mUnk_70 = b;
-    mUnk_58 = a;
-    mUnk_5c = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
+    gPlayerCounters[b] = this;
+    mPlayerIndex = b;
+    mAmount = a;
+    mTally = 0;
+    mIsMarkerHidden = 0;
+    mIsAmountHidden = 0;
     mUnk_38 = 0;
-    mUnk_50 = 1;
+    mIsTallyShown = 1;
 }
 
 void UnkStruct_020bc97c::func_ov129_020bc950() {
-    mUnk_5c = 0;
+    mTally = 0;
     mUnk_64 = 5;
     mUnk_40 = 0;
-    mUnk_68 = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
+    mLayer = 0;
+    mIsMarkerHidden = 0;
+    mIsAmountHidden = 0;
     mUnk_38 = 0;
     mUnk_44 = 0;
 }
@@ -27,7 +27,7 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
     if (mUnk_38 == 0) {
         return;
     }
-    if (func_02043464(&mUnk_34, 0, 0x8000) == 0) {
+    if (func_02043464(&mOffsetY, 0, 0x8000) == 0) {
         return;
     }
     if (mUnk_40 != 0) {
@@ -38,7 +38,7 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
         mUnk_3c = 1;
         return;
     }
-    u8 v1 = mUnk_70;
+    u8 v1 = mPlayerIndex;
     s32 v2 = 0;
     if (data_0208b4c8[v1].mDown != 0) {
         if (data_0208b4c8[v1].mUnk_01 != 0) {
@@ -48,9 +48,9 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
     if (v2 == 0) {
         return;
     }
-    s32 v3 = data_0208b4c8[v1].mX - (mUnk_04.mUnk_04 >> 12);
-    s32 v4 = data_0208b4c8[v1].mY - (mUnk_04.mUnk_08 >> 12);
-    if (data_ov129_021219b4 < data_02088804 && data_ov129_021219a8 < mUnk_5c + mUnk_58 && mUnk_60 < mUnk_64) {
+    s32 v3 = data_0208b4c8[v1].mX - (mTouchPos.mUnk_04 >> 12);
+    s32 v4 = data_0208b4c8[v1].mY - (mTouchPos.mUnk_08 >> 12);
+    if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mUnk_60 < mUnk_64) {
         if (v3 < 0) {
             v3 = -v3;
         }
@@ -59,17 +59,17 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
                 v4 = -v4;
             }
             if (v4 < 18) {
-                data_ov129_021219a8++;
+                gHighestTally++;
                 func_ov130_021232a8(0x112);
                 mUnk_60++;
                 mUnk_44 = 0;
-                if (func_ov129_020bc25c() != 0) {
+                if (GetAmount() != 0) {
                     if (mUnk_60 != mUnk_64) {
                         return;
                     }
                 }
                 data_ov129_021219b4++;
-                func_ov129_020bc114(data_ov129_021219a8 - mUnk_5c);
+                StartTokensFromAmountToTallyOrSound(gHighestTally - mTally);
                 mUnk_3c = 1;
                 return;
             }
@@ -87,10 +87,10 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
             v8 = -v8;
         }
         if (v8 < 16) {
-            if (data_ov129_021219a8 > mUnk_5c) {
-                s32 v12 = data_ov129_021219ac->mUnk_10c == 0;
+            if (gHighestTally > mTally) {
+                s32 v12 = gLivePool->mTimer == 0;
                 if (v12 != 0) {
-                    func_ov129_020bc114(data_ov129_021219a8 - mUnk_5c);
+                    StartTokensFromAmountToTallyOrSound(gHighestTally - mTally);
                 }
             }
             data_ov129_021219b4++;
@@ -118,7 +118,7 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
     func_v1(1);
     {
         UnkStruct_020391e8 v11 = func_v2();
-        func_ov127_0209987c(22, 128, v11.mUnk_08 >> 12, mUnk_68, -1, 14);
+        func_ov127_0209987c(22, 128, v11.mUnk_08 >> 12, mLayer, -1, 14);
     }
     mUnk_6c = 90;
 }

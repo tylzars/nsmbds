@@ -55,7 +55,7 @@ class UnkStruct_020b9698;
 extern UnkStruct_020b9698 *gLiveScene;
 
 class UnkStruct_020bba38;
-extern UnkStruct_020bba38 *data_ov129_021219ac;
+extern UnkStruct_020bba38 *gLivePool;
 
 class UnkStruct_021249ecD : public Unk0204430c {
 public:
@@ -102,53 +102,53 @@ typedef void (UnkStruct_020ba4b8::*Unk020ba4b8Fn)();
 class UnkStruct_020ba4b8 {
 public:
     UnkStruct_020ba4b8();
-    void func_ov129_020bb59c();
-    void func_ov129_020bb5f4();
-    void func_ov129_020bb650(s32 a);
-    void func_ov129_020ba4b8();
-    BOOL func_ov129_020ba500();
-    void func_ov129_020ba558();
-    void func_ov129_020ba634();
-    void func_ov129_020ba804();
-    void func_ov129_020ba834();
-    void func_ov129_020ba934();
-    void func_ov129_020ba964();
-    void func_ov129_020baa78();
+    void DrawByDrawFunc();
+    void AdvanceTimerAndHandlerFunc();
+    void StartState(s32 a);
+    void DrawAlternatingEntryIfSyncBitNotSet();
+    BOOL TryLatchSceneAllowsFinish();
+    void AdvanceFinishAfterTimerClearByte();
+    void AdvanceStoreBytesThenFinish();
+    void AdvanceTimerToFinishAndClearByte();
+    void AdvanceMaskKindThenSoundByOwnByte();
+    void AdvanceTimerToStoreBytes();
+    void AdvanceMaskSoundByOwnByteThenKind();
+    void AdvanceMaskSoundAndKindsByOwnByte();
     void func_ov129_020babf4();
     void func_ov129_020bad70();
-    void func_ov129_020bad9c();
+    void EnterSetStateByteThenMaskSoundKind();
     void func_ov129_020badd4();
-    void func_ov129_020bae0c();
-    void func_ov129_020bae44();
-    void func_ov129_020baed8();
-    void func_ov129_020baf04();
-    void func_ov129_020baf30();
-    void func_ov129_020baf68();
-    void func_ov129_020baffc();
-    void func_ov129_020bb084();
-    void func_ov129_020bb1f4();
-    void func_ov129_020bb218();
-    void func_ov129_020bb2e4();
-    void func_ov129_020bb354();
-    void func_ov129_020bb380();
-    void func_ov129_020bb3ac();
-    void func_ov129_020bb4b4();
-    void func_ov129_020bb4d8();
-    void func_ov129_020bb4ec(s8 a);
-    BOOL func_ov129_020bb500();
-    void func_ov129_020bb550();
-    s32 func_ov129_020bb568();
-    s32 func_ov129_020bb58c();
+    void EnterSetStateByteThenMaskKinds();
+    void EnterKindWithSoundThenStoreBytes();
+    void EnterSetAllBitsByteThenMaskKinds();
+    void EnterSetFlagByteThenMaskKinds();
+    void AdvanceStartTimerOnAllFlags();
+    void EnterSetStateByteWithSoundAndKind();
+    void EnterSetFlagByteWithSoundAndKind();
+    void AdvanceFadeOutThenFinish();
+    void EnterTimerThenFadeOut();
+    void AdvanceFinishAfterTimer();
+    void EnterKindThenFinishAfterTimer();
+    void EnterSetAllBitsByteThenMaskKind();
+    void EnterSetFlagByteThenMaskKind();
+    void AdvanceFadeInThenFinish();
+    void EnterFadeInThenFinish();
+    void ClearReservedByte();
+    void SetReservedByte(s8 a);
+    BOOL DoAllPlayersHaveFlag();
+    void ClearSyncBit();
+    s32 SetSyncBitAndDoAllPlayersHaveIt();
+    s32 DoAllPlayersHaveSyncBit();
 
-    /* 00 */ Unk020ba4b8Fn mUnk_00;
-    /* 08 */ Unk020ba4b8Fn mUnk_08;
-    /* 10 */ Unk020ba4b8Fn mUnk_10;
-    /* 18 */ UnkStruct_02010dc4 mUnk_18;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 00 */ Unk020ba4b8Fn mEnterFunc;
+    /* 08 */ Unk020ba4b8Fn mHandlerFunc;
+    /* 10 */ Unk020ba4b8Fn mDrawFunc;
+    /* 18 */ UnkStruct_02010dc4 mReservedByte;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mTimer;
+    /* 28 */ s32 mStopped;
+    /* 2c */ s32 mIsSyncBitSet;
+    /* 30 */ s32 mSceneAllowsFinishLatch;
 };
 
 class UnkStruct_020b9698 : public UnkStruct_02099be0 {
@@ -210,13 +210,13 @@ public:
     virtual s32 func_v25();
     virtual s32 func_v27();
     virtual void func_v30();
-    void func_ov129_020b9fb4();
+    void ClearMainOamOnly();
 
     /* c0 */ u8 pad_c0[0x8];
-    /* c8 */ UnkStruct_0209ce28 mUnk_c8[8];
-    /* 708 */ UnkStruct_02023180 mUnk_708;
+    /* c8 */ UnkStruct_0209ce28 mCameras[8];
+    /* 708 */ UnkStruct_02023180 mEmitterManagers;
     /* efc */ s32 mUnk_efc;
-    /* f00 */ s32 mUnk_f00;
+    /* f00 */ s32 mIsSubDispBitCleared;
 };
 
 class UnkStruct_020bf710;
@@ -1289,23 +1289,23 @@ public:
 
 class UnkStruct_020dbc74;
 
-extern s32 data_ov129_02118548;
+extern s32 gTimerKindX;
 
-extern s32 data_ov129_0211854c;
+extern s32 gTimerKindY;
 
-extern s32 data_ov129_02118554;
+extern s32 gFirstKindY;
 
-extern s32 data_ov129_02118558;
+extern s32 gKindLayer;
 
-extern s32 data_ov129_0211855c;
+extern s32 gSecondKindX;
 
-extern s32 data_ov129_02118560;
+extern s32 gThirdKindX;
 
-extern s32 data_ov129_02118564;
+extern s32 gSecondKindY;
 
-extern s32 data_ov129_02118568;
+extern s32 gFirstKindX;
 
-extern s32 data_ov129_0211856c;
+extern s32 gThirdKindY;
 
 extern s32 data_ov129_0211874c;
 
@@ -1321,9 +1321,9 @@ extern UnkStruct_0209ce28 *gCurrentCamera;
 extern UnkStruct_0209ce28 *gFirstCamera;
 extern UnkStruct_0209ce28 *gSecondCamera;
 
-extern s32 data_ov129_021218d8;
+extern s32 gSeqStartedLatch;
 
-extern s32 data_ov129_021219b0;
+extern s32 gTallyTotal;
 
 extern s32 data_ov129_021219b8[];
 
@@ -1477,7 +1477,7 @@ extern void *gObjPlttFile;
 
 extern void *gObjCharsFile;
 
-extern s32 data_ov129_021219a8;
+extern s32 gHighestTally;
 
 extern s32 data_ov129_021219b4;
 
@@ -1577,9 +1577,9 @@ s32 func_ov130_02123200(s32 a);
 void func_ov130_02123270(s32 a, s32 b);
 void func_ov130_021231c8(s32 a, s32 b, s32 c, s32 d, s32 e);
 void func_ov130_02123314(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-void func_ov129_020bb98c(void);
-void func_ov129_020ba358(void);
-void func_ov129_020ba3e8(void);
+void ResetKindCoordsAndLayer(void);
+void SetupCaptureForSubObjBanks(void);
+void SetupCaptureForSubBgBanks(void);
 void func_ov127_02098d3c(s32 a);
 u32 func_ov127_020988f0(u32 a, u32 b);
 void func_ov127_0209987c(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);

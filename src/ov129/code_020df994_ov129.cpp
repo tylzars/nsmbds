@@ -79,8 +79,8 @@ s32 UnkStruct_020def04::func_v0() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mUnk_0ed8.func_ov127_0209f9f0();
     mUnk_c0.func_ov127_0209f7d4();
-    data_ov129_02118560 = 128;
-    data_ov129_0211856c = 160;
+    gThirdKindX = 128;
+    gThirdKindY = 160;
     return TRUE;
 }
 

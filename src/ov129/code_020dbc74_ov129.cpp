@@ -250,10 +250,10 @@ void UnkStruct_020def04::func_ov129_020df0b0() {
     mUnk_23ff = 0;
     mUnk_0d6c.func_ov129_020c0160(163840);
     func_ov129_020dfbe4(-1);
-    data_ov129_02118568 = 128;
-    data_ov129_02118554 = 128;
-    data_ov129_0211855c = 128;
-    data_ov129_02118564 = 128;
+    gFirstKindX = 128;
+    gFirstKindY = 128;
+    gSecondKindX = 128;
+    gSecondKindY = 128;
     if (mUnk_0d6c.func_ov129_020bfab8() == 1) {
         func_ov129_020b91cc(12);
     } else {

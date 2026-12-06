@@ -82,8 +82,8 @@ s32 UnkStruct_020ead90::func_v0() {
     if (!mUnk_097c.func_ov127_0209ec2c()) {
         return 0;
     }
-    data_ov129_02118560 = 128;
-    data_ov129_0211856c = 160;
+    gThirdKindX = 128;
+    gThirdKindY = 160;
     data_ov127_020b1760 = 8;
     return 1;
 }

@@ -135,8 +135,8 @@ s32 UnkStruct_020c970c::func_v0() {
     mUnk_8300 = 0;
     mUnk_8220 = 0;
     mUnk_8342 = 1;
-    data_ov129_02118560 = 128;
-    data_ov129_0211856c = 160;
+    gThirdKindX = 128;
+    gThirdKindY = 160;
     mUnk_820c.func_ov129_020bcaf0(mFirstPlayer);
     func_v19(-1);
     return 1;

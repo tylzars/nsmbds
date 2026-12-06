@@ -118,12 +118,12 @@ s32 UnkStruct_021087ac::func_v0() {
             if ((u8) i == 255) {
                 v12 = gFirstCamera;
             } else {
-                v12 = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[(u8) i * 2];
+                v12 = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2];
             }
             if ((u8) i == 255) {
                 v13 = gSecondCamera;
             } else {
-                v13 = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[(u8) i * 2 + 1];
+                v13 = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2 + 1];
             }
             if (func_ov129_0210d2e4(i) == 0) {
                 s32 v14 = (data_ov129_0211b5ac >> 1) + 97 << 12;
@@ -417,12 +417,12 @@ void UnkStruct_021087ac::func_v19(s32 a) {
     func_ov129_02109708();
     func_ov129_0210a09c();
     func_ov129_0210ac5c();
-    data_ov129_02118568 = 128;
-    data_ov129_02118554 = 96;
-    data_ov129_0211855c = 128;
-    data_ov129_02118564 = 96;
-    data_ov129_02118548 = 128;
-    data_ov129_0211854c = 96;
+    gFirstKindX = 128;
+    gFirstKindY = 96;
+    gSecondKindX = 128;
+    gSecondKindY = 96;
+    gTimerKindX = 128;
+    gTimerKindY = 96;
     OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf950();
     func_ov129_0210cd60();
 }

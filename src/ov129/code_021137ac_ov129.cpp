@@ -100,12 +100,12 @@ s32 UnkStruct_0211baac::func_v0() {
             if ((u8) i == 255) {
                 v12 = gFirstCamera;
             } else {
-                v12 = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[(u8) i * 2];
+                v12 = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2];
             }
             if ((u8) i == 255) {
                 v13 = gSecondCamera;
             } else {
-                v13 = &((UnkStruct_020b9ce0 *) gLiveScene)->mUnk_c8[(u8) i * 2 + 1];
+                v13 = &((UnkStruct_020b9ce0 *) gLiveScene)->mCameras[(u8) i * 2 + 1];
             }
             if (func_ov129_02113be8(i) == 0) {
                 v12->mUnk_a0.x = v7;

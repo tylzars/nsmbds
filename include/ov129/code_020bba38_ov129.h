@@ -42,17 +42,17 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 20 */ UnkStruct_020391e8 mUnk_20;
+    /* 20 */ UnkStruct_020391e8 mStartPos;
     /* 2c */ UnkStruct_020391e8 mUnk_2c;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
+    /* 38 */ s32 mSpeedPerCall;
+    /* 3c */ s16 mPlayerIndex;
+    /* 3e */ s16 mRemainingSigned;
 };
 
 class UnkStruct_020bba38 {
 public:
-    void func_ov129_020bba38();
-    void func_ov129_020bbb7c(UnkStruct_020391e8 *a, s16 b, s16 c);
+    void AdvanceLiveListAndTimer();
+    void StartToken(UnkStruct_020391e8 *a, s16 b, s16 c);
     void func_ov129_021091d8(UnkStruct_020391e8 *a, s16 b, s16 c);
     UnkStruct_020bba38();
     ~UnkStruct_020bba38();
@@ -70,7 +70,7 @@ public:
     /* 04 */ UnkStruct_02119958 *mUnk_04[64];
     /* 104 */ u8 pad_104[0x4];
     /* 108 */ UnkStruct_02119958 *mUnk_108;
-    /* 10c */ s32 mUnk_10c;
+    /* 10c */ s32 mTimer;
 };
 
 class UnkStruct_020bc97c {
@@ -82,41 +82,41 @@ public:
     virtual UnkStruct_020391e8 func_v3();
     virtual UnkStruct_020391e8 func_v4();
     virtual UnkStruct_020391e8 func_v5();
-    void func_ov129_020bc0ac(s32 a);
-    void func_ov129_020bc114(s32 a);
-    void func_ov129_020bc194(s32 a);
-    void func_ov129_020bc1c4(s32 a);
-    void func_ov129_020bc21c(s32 a);
-    void func_ov129_020bc238(s32 a);
-    s32 func_ov129_020bc254();
-    s32 func_ov129_020bc25c();
-    void func_ov129_020bc264();
+    void StartTokensFromAmountToTally(s32 a);
+    void StartTokensFromAmountToTallyOrSound(s32 a);
+    void RemoveFromTally(s32 a);
+    void AddToTally(s32 a);
+    void RemoveFromAmount(s32 a);
+    void AddToAmount(s32 a);
+    s32 GetTally();
+    s32 GetAmount();
+    void DrawMarkerAmountAndTally();
     void func_ov129_020bc63c();
     void func_ov129_020bc950();
 
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
-    /* 1c */ UnkStruct_020391e8 mUnk_1c;
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
-    /* 34 */ s32 mUnk_34;
+    /* 04 */ UnkStruct_020391e8 mTouchPos;
+    /* 10 */ UnkStruct_020391e8 mTallyPos;
+    /* 1c */ UnkStruct_020391e8 mAmountPos;
+    /* 28 */ UnkStruct_020391e8 mMarkerPos;
+    /* 34 */ s32 mOffsetY;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
+    /* 48 */ s32 mIsMarkerHidden;
+    /* 4c */ s32 mIsAmountHidden;
+    /* 50 */ s32 mIsTallyShown;
     /* 54 */ u8 pad_54[0x4];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
+    /* 58 */ s32 mAmount;
+    /* 5c */ s32 mTally;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+    /* 68 */ s32 mLayer;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 mUnk_70;
+    /* 70 */ u8 mPlayerIndex;
 };
 
-extern UnkStruct_020bc97c *data_ov129_021219c8[];
+extern UnkStruct_020bc97c *gPlayerCounters[];
 
-UnkStruct_020391e8 func_ov129_020bbef0(s32 a);
-UnkStruct_020391e8 func_ov129_020bbf50(s32 a);
+UnkStruct_020391e8 ComputeTallyPosOfPlayer(s32 playerIndex);
+UnkStruct_020391e8 ComputeAmountPosOfPlayer(s32 playerIndex);

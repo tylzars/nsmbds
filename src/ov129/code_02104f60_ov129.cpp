@@ -243,7 +243,7 @@ s32 UnkStruct_02105e3c::func_v6() {
 
         case 5:
             if (mUnk_f70.mUnk_8f != 0) {
-                func_ov129_020ba4a8(1);
+                SetKindLayer(1);
                 if (func_ov129_02104f14()) {
                     func_ov129_020b91cc(12);
                 } else {

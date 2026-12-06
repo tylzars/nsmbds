@@ -155,13 +155,13 @@ s32 UnkStruct_020f53e4::func_v6() {
             if (mStateTimer != 0) {
                 mStateTimer--;
                 if ((s16) mStateTimer <= 0) {
-                    func_ov129_020ba4a8(1);
-                    data_ov129_02118568 = 128;
-                    data_ov129_02118554 = 160;
-                    data_ov129_0211855c = 128;
-                    data_ov129_02118564 = 160;
-                    data_ov129_02118548 = 128;
-                    data_ov129_0211854c = 160;
+                    SetKindLayer(1);
+                    gFirstKindX = 128;
+                    gFirstKindY = 160;
+                    gSecondKindX = 128;
+                    gSecondKindY = 160;
+                    gTimerKindX = 128;
+                    gTimerKindY = 160;
                     if (mUnk_14e1 == 2) {
                         func_ov129_020b91cc(12);
                     } else {

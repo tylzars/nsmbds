@@ -216,7 +216,7 @@ s32 UnkStruct_020b9698::func_v1() {
     } else {
         func_02023bfc();
     }
-    func_ov129_020bb98c();
+    ResetKindCoordsAndLayer();
     for (s32 i = 0; i < 4; i++) {
         gPlayerOrder[i] = i;
     }
@@ -245,15 +245,15 @@ s32 UnkStruct_020b9698::func_v7() {
     if (!UnkStruct_0203d2d0::func_v7()) {
         return 0;
     }
-    if (data_ov129_021218d8 != 0) {
+    if (gSeqStartedLatch != 0) {
         if (func_ov130_02122d78() == 0) {
             func_ov130_02122d28();
-            data_ov129_021218d8 = 0;
+            gSeqStartedLatch = 0;
         }
     }
-    if (mUnk_80.mUnk_28 == 0) {
+    if (mUnk_80.mStopped == 0) {
         func_ov127_0209a468();
-        mUnk_80.func_ov129_020bb5f4();
+        mUnk_80.AdvanceTimerAndHandlerFunc();
     }
     func_ov127_0209c9ac();
     if (mUnk_68 == 0) {
@@ -284,8 +284,8 @@ s32 UnkStruct_020b9698::func_v10() {
         return 0;
     }
     func_ov127_0209a3e4();
-    if (mUnk_80.mUnk_28 == 0) {
-        mUnk_80.func_ov129_020bb59c();
+    if (mUnk_80.mStopped == 0) {
+        mUnk_80.DrawByDrawFunc();
         func_ov127_0209a3e4();
     }
     func_ov127_0209c96c();
@@ -339,7 +339,7 @@ void func_ov129_020b91cc(s32 a) {
     if (gLiveScene == 0) {
         return;
     }
-    gLiveScene->mUnk_80.func_ov129_020bb650(a);
+    gLiveScene->mUnk_80.StartState(a);
 }
 
 void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {

@@ -6,105 +6,117 @@
 #include "ov129/unk_types.h"
 #include "autoload_3/data_0208b584.h"
 
-s32 data_ov129_02118568 = 0x80;
-s32 data_ov129_02118554 = 0x60;
-s32 data_ov129_0211855c = 0x80;
-s32 data_ov129_02118564 = 0x60;
-s32 data_ov129_02118548 = 0x80;
-s32 data_ov129_0211854c = 0x58;
-s32 data_ov129_02118560 = 0x80;
-s32 data_ov129_0211856c = 0x60;
+s32 gFirstKindX = 0x80;
+s32 gFirstKindY = 0x60;
+s32 gSecondKindX = 0x80;
+s32 gSecondKindY = 0x60;
+s32 gTimerKindX = 0x80;
+s32 gTimerKindY = 0x58;
+s32 gThirdKindX = 0x80;
+s32 gThirdKindY = 0x60;
 s32 data_ov129_02118550 = 0x2f;
-s32 data_ov129_02118558 = -1;
-s32 data_ov129_021218d8;
+s32 gKindLayer = -1;
+s32 gSeqStartedLatch;
 
-void func_ov129_020bb98c(void) {
-    data_ov129_02118568 = 128;
-    data_ov129_02118554 = 96;
-    data_ov129_0211855c = 128;
-    data_ov129_02118564 = 96;
-    data_ov129_02118548 = data_ov129_0211855c;
-    data_ov129_0211854c = 88;
-    data_ov129_02118560 = 128;
-    data_ov129_0211856c = 96;
+void ResetKindCoordsAndLayer(void) {
+    gFirstKindX = 128;
+    gFirstKindY = 96;
+    gSecondKindX = 128;
+    gSecondKindY = 96;
+    gTimerKindX = gSecondKindX;
+    gTimerKindY = 88;
+    gThirdKindX = 128;
+    gThirdKindY = 96;
     data_ov129_02118550 = 47;
-    data_ov129_02118558 = -1;
+    gKindLayer = -1;
     data_ov127_020b1764 = 1;
 }
 
 UnkStruct_020ba4b8::UnkStruct_020ba4b8() {
-    mUnk_20 = -1;
-    mUnk_24 = 0;
-    mUnk_28 = 0;
-    mUnk_2c = 0;
+    mState = -1;
+    mTimer = 0;
+    mStopped = 0;
+    mIsSyncBitSet = 0;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb650(s32 a) {
-    static Unk020ba4b8Fn v1[25] = {&UnkStruct_020ba4b8::func_ov129_020bb4b4, &UnkStruct_020ba4b8::func_ov129_020bb380,
-                                   &UnkStruct_020ba4b8::func_ov129_020bb354, &UnkStruct_020ba4b8::func_ov129_020bb2e4,
-                                   &UnkStruct_020ba4b8::func_ov129_020bb1f4, &UnkStruct_020ba4b8::func_ov129_020baffc,
-                                   &UnkStruct_020ba4b8::func_ov129_020baf68, &UnkStruct_020ba4b8::func_ov129_020baf68,
-                                   &UnkStruct_020ba4b8::func_ov129_020baf68, &UnkStruct_020ba4b8::func_ov129_020baf04,
-                                   &UnkStruct_020ba4b8::func_ov129_020baed8, &UnkStruct_020ba4b8::func_ov129_020bad70,
-                                   &UnkStruct_020ba4b8::func_ov129_020bae44, &UnkStruct_020ba4b8::func_ov129_020bae0c,
-                                   &UnkStruct_020ba4b8::func_ov129_020bae0c, &UnkStruct_020ba4b8::func_ov129_020bae0c,
-                                   &UnkStruct_020ba4b8::func_ov129_020bae0c, &UnkStruct_020ba4b8::func_ov129_020badd4,
-                                   &UnkStruct_020ba4b8::func_ov129_020badd4, &UnkStruct_020ba4b8::func_ov129_020badd4,
-                                   &UnkStruct_020ba4b8::func_ov129_020badd4, &UnkStruct_020ba4b8::func_ov129_020bad9c,
-                                   &UnkStruct_020ba4b8::func_ov129_020bad9c, &UnkStruct_020ba4b8::func_ov129_020bad9c,
-                                   &UnkStruct_020ba4b8::func_ov129_020bad9c};
-    mUnk_20 = a;
-    mUnk_00 = v1[mUnk_20];
-    mUnk_2c = 0;
-    mUnk_30 = 0;
-    mUnk_10 = 0;
-    if (mUnk_00 == 0) {
+void UnkStruct_020ba4b8::StartState(s32 state) {
+    static Unk020ba4b8Fn enterFuncs[25] = {&UnkStruct_020ba4b8::EnterFadeInThenFinish,
+                                           &UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKind,
+                                           &UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKind,
+                                           &UnkStruct_020ba4b8::EnterKindThenFinishAfterTimer,
+                                           &UnkStruct_020ba4b8::EnterTimerThenFadeOut,
+                                           &UnkStruct_020ba4b8::EnterSetFlagByteWithSoundAndKind,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind,
+                                           &UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKinds,
+                                           &UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKinds,
+                                           &UnkStruct_020ba4b8::func_ov129_020bad70,
+                                           &UnkStruct_020ba4b8::EnterKindWithSoundThenStoreBytes,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds,
+                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
+                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
+                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
+                                           &UnkStruct_020ba4b8::func_ov129_020badd4,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind,
+                                           &UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind};
+    mState = state;
+    mEnterFunc = enterFuncs[mState];
+    mIsSyncBitSet = 0;
+    mSceneAllowsFinishLatch = 0;
+    mDrawFunc = 0;
+    if (mEnterFunc == 0) {
         return;
     }
-    (this->*mUnk_00)();
+    (this->*mEnterFunc)();
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb5f4() {
-    if (mUnk_20 == -1) {
+void UnkStruct_020ba4b8::AdvanceTimerAndHandlerFunc() {
+    if (mState == -1) {
         return;
     }
-    func_02043464(&mUnk_24, 0, 1);
-    if (mUnk_08 == 0) {
+    func_02043464(&mTimer, 0, 1);
+    if (mHandlerFunc == 0) {
         return;
     }
-    (this->*mUnk_08)();
+    (this->*mHandlerFunc)();
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb59c() {
-    if (mUnk_20 == -1) {
+void UnkStruct_020ba4b8::DrawByDrawFunc() {
+    if (mState == -1) {
         return;
     }
-    if (mUnk_10 == 0) {
+    if (mDrawFunc == 0) {
         return;
     }
-    (this->*mUnk_10)();
+    (this->*mDrawFunc)();
 }
 
-s32 UnkStruct_020ba4b8::func_ov129_020bb58c() {
+s32 UnkStruct_020ba4b8::DoAllPlayersHaveSyncBit() {
     return func_0200e7ac(0);
 }
 
-s32 UnkStruct_020ba4b8::func_ov129_020bb568() {
-    mUnk_2c = 1;
+s32 UnkStruct_020ba4b8::SetSyncBitAndDoAllPlayersHaveIt() {
+    mIsSyncBitSet = 1;
     func_0200e7c4(0);
-    return func_ov129_020bb58c();
+    return DoAllPlayersHaveSyncBit();
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb550() {
-    mUnk_2c = 0;
+void UnkStruct_020ba4b8::ClearSyncBit() {
+    mIsSyncBitSet = 0;
     func_0200e7b8(0);
 }
 
-BOOL UnkStruct_020ba4b8::func_ov129_020bb500() {
+BOOL UnkStruct_020ba4b8::DoAllPlayersHaveFlag() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (data_02088854[i] & 2) {
-            if ((func_02010f68(i, mUnk_18.mUnk_04) & 64) == 0) {
+            if ((func_02010f68(i, mReservedByte.mUnk_04) & 64) == 0) {
                 return 0;
             }
         }
@@ -112,127 +124,127 @@ BOOL UnkStruct_020ba4b8::func_ov129_020bb500() {
     return 1;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb4ec(s8 a) {
-    func_02010fd4(mUnk_18.mUnk_04, (u8) a);
+void UnkStruct_020ba4b8::SetReservedByte(s8 value) {
+    func_02010fd4(mReservedByte.mUnk_04, (u8) value);
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb4d8() {
-    func_02010fd4(mUnk_18.mUnk_04, 0);
+void UnkStruct_020ba4b8::ClearReservedByte() {
+    func_02010fd4(mReservedByte.mUnk_04, 0);
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb4b4() {
-    mUnk_24 = 15;
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020bb3ac;
+void UnkStruct_020ba4b8::EnterFadeInThenFinish() {
+    mTimer = 15;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFadeInThenFinish;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
-    UnkStruct_020b9698 *a = gLiveScene;
-    if (func_ov129_020bb58c() != 0) {
+void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
+    UnkStruct_020b9698 *liveScene = gLiveScene;
+    if (DoAllPlayersHaveSyncBit() != 0) {
         data_0208b614->func_v3(30, 0);
         func_ov127_020996ac(47);
-        a->func_ov127_02098c8c(mUnk_20);
-        mUnk_24 = 0;
-        mUnk_20 = -1;
-        mUnk_28 = 0;
-        func_ov129_020bb550();
+        liveScene->func_ov127_02098c8c(mState);
+        mTimer = 0;
+        mState = -1;
+        mStopped = 0;
+        ClearSyncBit();
         return;
     }
-    if (mUnk_24 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    if (func_ov129_020ba500() == 0) {
+    if (TryLatchSceneAllowsFinish() == 0) {
         return;
     }
-    if (func_ov129_020bb568() == 0) {
+    if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
     data_0208b614->func_v3(30, 0);
     func_ov127_020996ac(47);
-    a->func_ov127_02098c8c(mUnk_20);
-    mUnk_24 = 0;
-    mUnk_20 = -1;
-    mUnk_28 = 0;
-    func_ov129_020bb550();
+    liveScene->func_ov127_02098c8c(mState);
+    mTimer = 0;
+    mState = -1;
+    mStopped = 0;
+    ClearSyncBit();
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb380() {
-    func_ov129_020bb4ec(64);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba834;
+void UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKind() {
+    SetReservedByte(64);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb354() {
-    func_ov129_020bb4ec(67);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba834;
+void UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKind() {
+    SetReservedByte(67);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb2e4() {
-    mUnk_24 = 120;
-    func_ov127_0209987c(12, data_ov129_02118548, data_ov129_0211854c, data_ov129_02118558, -1, 0);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020bb218;
+void UnkStruct_020ba4b8::EnterKindThenFinishAfterTimer() {
+    mTimer = 120;
+    func_ov127_0209987c(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFinishAfterTimer;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb218() {
-    UnkStruct_020b9698 *a = gLiveScene;
-    if (func_ov129_020bb58c() != 0) {
+void UnkStruct_020ba4b8::AdvanceFinishAfterTimer() {
+    UnkStruct_020b9698 *liveScene = gLiveScene;
+    if (DoAllPlayersHaveSyncBit() != 0) {
         func_ov127_020996ac(47);
-        a->func_ov127_02098c8c(mUnk_20);
-        mUnk_24 = 0;
-        mUnk_20 = -1;
-        mUnk_28 = 0;
-        func_ov129_020bb550();
+        liveScene->func_ov127_02098c8c(mState);
+        mTimer = 0;
+        mState = -1;
+        mStopped = 0;
+        ClearSyncBit();
         return;
     }
-    if (mUnk_24 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    if (func_ov129_020ba500() == 0) {
+    if (TryLatchSceneAllowsFinish() == 0) {
         return;
     }
-    if (func_ov129_020bb568() == 0) {
+    if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
     func_ov127_020996ac(47);
-    a->func_ov127_02098c8c(mUnk_20);
-    mUnk_24 = 0;
-    mUnk_20 = -1;
-    mUnk_28 = 0;
-    func_ov129_020bb550();
+    liveScene->func_ov127_02098c8c(mState);
+    mTimer = 0;
+    mState = -1;
+    mStopped = 0;
+    ClearSyncBit();
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb1f4() {
-    mUnk_24 = 15;
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020bb084;
+void UnkStruct_020ba4b8::EnterTimerThenFadeOut() {
+    mTimer = 15;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFadeOutThenFinish;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bb084() {
-    UnkStruct_020b9698 *a = gLiveScene;
+void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
+    UnkStruct_020b9698 *liveScene = gLiveScene;
     if (data_0208b614->func_v6() != 0) {
-        if (func_ov129_020ba500() == 0) {
+        if (TryLatchSceneAllowsFinish() == 0) {
             return;
         }
         data_0208b614->func_v3(30, 0);
         func_ov127_020996ac(47);
-        a->func_ov127_02098c8c(mUnk_20);
-        mUnk_24 = 0;
-        mUnk_20 = -1;
-        mUnk_28 = 0;
-        func_ov129_020bb550();
+        liveScene->func_ov127_02098c8c(mState);
+        mTimer = 0;
+        mState = -1;
+        mStopped = 0;
+        ClearSyncBit();
         return;
     }
-    if (func_ov129_020bb58c() != 0) {
+    if (DoAllPlayersHaveSyncBit() != 0) {
         if (data_0208b614->func_v7() != 0) {
             return;
         }
         data_0208b614->func_v4(30, 0);
         return;
     }
-    if (mUnk_24 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    if (func_ov129_020ba500() == 0) {
+    if (TryLatchSceneAllowsFinish() == 0) {
         return;
     }
-    if (func_ov129_020bb568() == 0) {
+    if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
     if (data_0208b614->func_v7() != 0) {
@@ -241,286 +253,286 @@ void UnkStruct_020ba4b8::func_ov129_020bb084() {
     data_0208b614->func_v4(30, 0);
 }
 
-void UnkStruct_020ba4b8::func_ov129_020baffc() {
-    func_ov129_020bb4ec(64);
-    data_ov129_021218d8 = 1;
+void UnkStruct_020ba4b8::EnterSetFlagByteWithSoundAndKind() {
+    SetReservedByte(64);
+    gSeqStartedLatch = 1;
     func_ov127_02098d3c(23);
-    func_ov127_0209987c(9, data_ov129_02118568, data_ov129_02118554, data_ov129_02118558, -1, 15);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020baf30;
+    func_ov127_0209987c(9, gFirstKindX, gFirstKindY, gKindLayer, -1, 15);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020baf68() {
-    func_ov129_020bb4ec(mUnk_20 + 59);
-    data_ov129_021218d8 = 1;
+void UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind() {
+    SetReservedByte(mState + 59);
+    gSeqStartedLatch = 1;
     func_ov127_02098d3c(25);
-    func_ov127_0209987c(10, data_ov129_0211855c, data_ov129_02118564, data_ov129_02118558, -1, 15);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020baf30;
+    func_ov127_0209987c(10, gSecondKindX, gSecondKindY, gKindLayer, -1, 15);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020baf30() {
-    if (func_ov129_020bb500() == 0) {
+void UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags() {
+    if (DoAllPlayersHaveFlag() == 0) {
         return;
     }
-    mUnk_24 = 6;
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba934;
+    mTimer = 6;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020baf04() {
-    func_ov129_020bb4ec(64);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020baa78;
+void UnkStruct_020ba4b8::EnterSetFlagByteThenMaskKinds() {
+    SetReservedByte(64);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020baed8() {
-    func_ov129_020bb4ec(67);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020baa78;
+void UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKinds() {
+    SetReservedByte(67);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bae44() {
-    mUnk_24 = 120;
-    func_ov127_0209987c(12, data_ov129_02118548, data_ov129_0211854c, data_ov129_02118558, -1, 0);
-    data_ov129_021218d8 = 1;
+void UnkStruct_020ba4b8::EnterKindWithSoundThenStoreBytes() {
+    mTimer = 120;
+    func_ov127_0209987c(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
+    gSeqStartedLatch = 1;
     func_ov127_02098d3c(24);
-    func_02010fd4(mUnk_18.mUnk_04, 67);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba634;
+    func_02010fd4(mReservedByte.mUnk_04, 67);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bae0c() {
-    func_ov129_020bb4ec(mUnk_20 + 51);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020baa78;
+void UnkStruct_020ba4b8::EnterSetStateByteThenMaskKinds() {
+    SetReservedByte(mState + 51);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte;
 }
 
 void UnkStruct_020ba4b8::func_ov129_020badd4() {
-    func_ov129_020bb4ec(mUnk_20 + 47);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020babf4;
+    SetReservedByte(mState + 47);
+    mHandlerFunc = &UnkStruct_020ba4b8::func_ov129_020babf4;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020bad9c() {
-    func_ov129_020bb4ec(mUnk_20 + 43);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba964;
+void UnkStruct_020ba4b8::EnterSetStateByteThenMaskSoundKind() {
+    SetReservedByte(mState + 43);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind;
 }
 
 void UnkStruct_020ba4b8::func_ov129_020bad70() {
-    func_ov129_020bb4ec(67);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020babf4;
+    SetReservedByte(67);
+    mHandlerFunc = &UnkStruct_020ba4b8::func_ov129_020babf4;
 }
 
 void UnkStruct_020ba4b8::func_ov129_020babf4() {
-    s32 a;
-    s32 b;
-    if (func_ov129_020bb500() == 0) {
+    s32 playerMask;
+    s32 playerIndex;
+    if (DoAllPlayersHaveFlag() == 0) {
         return;
     }
-    a = 0;
-    for (b = 0; b < 4; b++) {
-        if (data_02088854[b] & 2) {
-            if (func_02010f68(b, mUnk_18.mUnk_04) == 64) {
-                a |= 1 << b;
+    playerMask = 0;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (data_02088854[playerIndex] & 2) {
+            if (func_02010f68(playerIndex, mReservedByte.mUnk_04) == 64) {
+                playerMask |= 1 << playerIndex;
             }
         }
     }
-    mUnk_24 = 6;
-    data_ov127_020b6f64 = a;
-    if (func_02010f68(data_020887f0, mUnk_18.mUnk_04) == 64) {
-        data_ov129_021218d8 = 1;
+    mTimer = 6;
+    data_ov127_020b6f64 = playerMask;
+    if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
+        gSeqStartedLatch = 1;
         func_ov127_02098d3c(23);
-        func_ov127_0209987c(9, data_ov129_02118568, data_ov129_02118554, 0, -1, 15);
+        func_ov127_0209987c(9, gFirstKindX, gFirstKindY, 0, -1, 15);
     } else {
-        data_ov129_021218d8 = 1;
+        gSeqStartedLatch = 1;
         func_ov127_02098d3c(25);
-        func_ov127_0209987c(46, data_ov129_02118560, data_ov129_0211856c, 1, -1, 0);
-        func_ov127_0209987c(10, data_ov129_0211855c, data_ov129_02118564, 0, -1, 15);
+        func_ov127_0209987c(46, gThirdKindX, gThirdKindY, 1, -1, 0);
+        func_ov127_0209987c(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba934;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020baa78() {
-    s32 a;
-    s32 b;
-    if (func_ov129_020bb500() == 0) {
+void UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte() {
+    s32 playerMask;
+    s32 playerIndex;
+    if (DoAllPlayersHaveFlag() == 0) {
         return;
     }
-    a = 0;
-    for (b = 0; b < 4; b++) {
-        if (data_02088854[b] & 2) {
-            if (func_02010f68(b, mUnk_18.mUnk_04) == 64) {
-                a |= 1 << b;
+    playerMask = 0;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (data_02088854[playerIndex] & 2) {
+            if (func_02010f68(playerIndex, mReservedByte.mUnk_04) == 64) {
+                playerMask |= 1 << playerIndex;
             }
         }
     }
-    mUnk_24 = 6;
-    data_ov127_020b6f64 = a;
-    if (func_02010f68(data_020887f0, mUnk_18.mUnk_04) == 64) {
-        data_ov129_021218d8 = 1;
+    mTimer = 6;
+    data_ov127_020b6f64 = playerMask;
+    if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
+        gSeqStartedLatch = 1;
         func_ov127_02098d3c(23);
-        func_ov127_0209987c(9, data_ov129_02118568, data_ov129_02118554, 0, -1, 15);
+        func_ov127_0209987c(9, gFirstKindX, gFirstKindY, 0, -1, 15);
     } else {
-        data_ov129_021218d8 = 1;
+        gSeqStartedLatch = 1;
         func_ov127_02098d3c(25);
-        func_ov127_0209987c(46, data_ov129_02118560, data_ov129_0211856c, 1, -1, 0);
-        func_ov127_0209987c(10, data_ov129_0211855c, data_ov129_02118564, 0, -1, 15);
+        func_ov127_0209987c(46, gThirdKindX, gThirdKindY, 1, -1, 0);
+        func_ov127_0209987c(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba934;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020ba964() {
-    s32 a;
-    s32 b;
-    if (func_ov129_020bb500() == 0) {
+void UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind() {
+    s32 playerMask;
+    s32 playerIndex;
+    if (DoAllPlayersHaveFlag() == 0) {
         return;
     }
-    a = 0;
-    for (b = 0; b < 4; b++) {
-        if (data_02088854[b] & 2) {
-            if (func_02010f68(b, mUnk_18.mUnk_04) == 64) {
-                a |= 1 << b;
+    playerMask = 0;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (data_02088854[playerIndex] & 2) {
+            if (func_02010f68(playerIndex, mReservedByte.mUnk_04) == 64) {
+                playerMask |= 1 << playerIndex;
             }
         }
     }
-    mUnk_24 = 6;
-    data_ov127_020b6f64 = a;
-    if (func_02010f68(data_020887f0, mUnk_18.mUnk_04) == 64) {
-        data_ov129_021218d8 = 1;
+    mTimer = 6;
+    data_ov127_020b6f64 = playerMask;
+    if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
+        gSeqStartedLatch = 1;
         func_ov127_02098d3c(23);
     } else {
-        data_ov129_021218d8 = 1;
+        gSeqStartedLatch = 1;
         func_ov127_02098d3c(25);
     }
-    func_ov127_0209987c(46, data_ov129_02118568, data_ov129_02118554, 1, -1, 0);
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba934;
+    func_ov127_0209987c(46, gFirstKindX, gFirstKindY, 1, -1, 0);
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020ba934() {
-    if (mUnk_24 != 0) {
+void UnkStruct_020ba4b8::AdvanceTimerToStoreBytes() {
+    if (mTimer != 0) {
         return;
     }
-    mUnk_24 = 120;
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba634;
+    mTimer = 120;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020ba834() {
-    s32 a;
-    s32 b;
-    if (func_ov129_020bb500() == 0) {
+void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
+    s32 playerMask;
+    s32 playerIndex;
+    if (DoAllPlayersHaveFlag() == 0) {
         return;
     }
-    a = 0;
-    for (b = 0; b < 4; b++) {
-        if (data_02088854[b] & 2) {
-            if (func_02010f68(b, mUnk_18.mUnk_04) == 64) {
-                a |= 1 << b;
+    playerMask = 0;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (data_02088854[playerIndex] & 2) {
+            if (func_02010f68(playerIndex, mReservedByte.mUnk_04) == 64) {
+                playerMask |= 1 << playerIndex;
             }
         }
     }
-    mUnk_24 = 6;
-    data_ov127_020b6f64 = a;
-    func_ov127_0209987c(46, data_ov129_02118560, data_ov129_0211856c, data_ov129_02118558, -1, 0);
-    if (func_02010f68(data_020887f0, mUnk_18.mUnk_04) == 64) {
+    mTimer = 6;
+    data_ov127_020b6f64 = playerMask;
+    func_ov127_0209987c(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
+    if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         func_ov130_021232a8(251);
     } else {
         func_ov130_021232a8(252);
     }
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba804;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToFinishAndClearByte;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020ba804() {
-    if (mUnk_24 != 0) {
+void UnkStruct_020ba4b8::AdvanceTimerToFinishAndClearByte() {
+    if (mTimer != 0) {
         return;
     }
-    mUnk_24 = 120;
-    mUnk_08 = &UnkStruct_020ba4b8::func_ov129_020ba558;
+    mTimer = 120;
+    mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020ba634() {
-    UnkStruct_020b9698 *a = gLiveScene;
+void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
+    UnkStruct_020b9698 *liveScene = gLiveScene;
     s32 i;
-    if (func_ov129_020bb58c() != 0) {
+    if (DoAllPlayersHaveSyncBit() != 0) {
         for (i = 0; i < 4; i++) {
             if (data_02088854[i] & 2) {
-                func_ov130_021346cc(i, func_02010f68(i, mUnk_18.mUnk_04) & ~64);
+                func_ov130_021346cc(i, func_02010f68(i, mReservedByte.mUnk_04) & ~64);
             }
         }
-        a->func_v29();
+        liveScene->func_v29();
         func_ov130_02123588(60);
-        mUnk_24 = 0;
-        mUnk_20 = -1;
-        mUnk_28 = 0;
-        func_ov129_020bb4d8();
-        func_ov129_020bb550();
+        mTimer = 0;
+        mState = -1;
+        mStopped = 0;
+        ClearReservedByte();
+        ClearSyncBit();
         return;
     }
-    if (mUnk_24 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    if (a == 0) {
+    if (liveScene == 0) {
         return;
     }
-    if (func_ov129_020ba500() == 0) {
+    if (TryLatchSceneAllowsFinish() == 0) {
         return;
     }
-    if (mUnk_10 == 0) {
-        mUnk_10 = &UnkStruct_020ba4b8::func_ov129_020ba4b8;
+    if (mDrawFunc == 0) {
+        mDrawFunc = &UnkStruct_020ba4b8::DrawAlternatingEntryIfSyncBitNotSet;
     }
     if (func_02021514(0) == 0) {
         return;
     }
-    if (func_ov129_020ba500() == 0) {
+    if (TryLatchSceneAllowsFinish() == 0) {
         return;
     }
-    if (mUnk_2c == 0) {
+    if (mIsSyncBitSet == 0) {
         func_ov130_021232bc(30);
     }
-    if (func_ov129_020bb568() == 0) {
+    if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
         if (data_02088854[i] & 2) {
-            func_ov130_021346cc(i, func_02010f68(i, mUnk_18.mUnk_04) & ~64);
+            func_ov130_021346cc(i, func_02010f68(i, mReservedByte.mUnk_04) & ~64);
         }
     }
-    a->func_v29();
+    liveScene->func_v29();
     func_ov130_02123588(60);
-    mUnk_24 = 0;
-    mUnk_20 = -1;
-    mUnk_28 = 0;
-    func_ov129_020bb4d8();
-    func_ov129_020bb550();
+    mTimer = 0;
+    mState = -1;
+    mStopped = 0;
+    ClearReservedByte();
+    ClearSyncBit();
 }
 
-void UnkStruct_020ba4b8::func_ov129_020ba558() {
-    UnkStruct_020b9698 *a = gLiveScene;
-    if (func_ov129_020bb58c() != 0) {
+void UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte() {
+    UnkStruct_020b9698 *liveScene = gLiveScene;
+    if (DoAllPlayersHaveSyncBit() != 0) {
         func_ov127_020996ac(47);
-        a->func_ov127_02098c8c(mUnk_20);
-        mUnk_24 = 0;
-        mUnk_20 = -1;
-        mUnk_28 = 0;
-        func_ov129_020bb4d8();
-        func_ov129_020bb550();
+        liveScene->func_ov127_02098c8c(mState);
+        mTimer = 0;
+        mState = -1;
+        mStopped = 0;
+        ClearReservedByte();
+        ClearSyncBit();
         return;
     }
-    if (mUnk_24 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    if (func_ov129_020ba500() == 0) {
+    if (TryLatchSceneAllowsFinish() == 0) {
         return;
     }
-    if (func_ov129_020bb568() == 0) {
+    if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
     func_ov127_020996ac(47);
-    a->func_ov127_02098c8c(mUnk_20);
-    mUnk_24 = 0;
-    mUnk_20 = -1;
-    mUnk_28 = 0;
-    func_ov129_020bb4d8();
-    func_ov129_020bb550();
+    liveScene->func_ov127_02098c8c(mState);
+    mTimer = 0;
+    mState = -1;
+    mStopped = 0;
+    ClearReservedByte();
+    ClearSyncBit();
 }
 
-BOOL UnkStruct_020ba4b8::func_ov129_020ba500() {
-    if (mUnk_30 == 0) {
+BOOL UnkStruct_020ba4b8::TryLatchSceneAllowsFinish() {
+    if (mSceneAllowsFinishLatch == 0) {
         if (gLiveScene != 0) {
-            if (gLiveScene->func_v20(mUnk_20) != 0) {
-                mUnk_30 = 1;
+            if (gLiveScene->func_v20(mState) != 0) {
+                mSceneAllowsFinishLatch = 1;
                 return 1;
             }
         }
@@ -529,21 +541,21 @@ BOOL UnkStruct_020ba4b8::func_ov129_020ba500() {
     return 1;
 }
 
-void UnkStruct_020ba4b8::func_ov129_020ba4b8() {
+void UnkStruct_020ba4b8::DrawAlternatingEntryIfSyncBitNotSet() {
     if (gLiveScene == 0) {
         return;
     }
-    if (mUnk_2c != 0) {
+    if (mIsSyncBitSet != 0) {
         return;
     }
     gLiveScene->DrawAlternatingEntry(224, 160);
 }
 
-void func_ov129_020ba4a8(s32 a) {
-    data_ov129_02118558 = a;
+void SetKindLayer(s32 a) {
+    gKindLayer = a;
 }
 
-void func_ov129_020ba3e8(void) {
+void SetupCaptureForSubBgBanks(void) {
     reg_GX_POWCNT |= 0x8000;
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
@@ -557,7 +569,7 @@ void func_ov129_020ba3e8(void) {
     reg_G2S_DB_BG2CNT &= ~0x40;
 }
 
-void func_ov129_020ba358(void) {
+void SetupCaptureForSubObjBanks(void) {
     reg_GX_POWCNT &= ~0x8000;
     GX_ResetBankForSubBG();
     GX_SetBankForSubOBJ(8);
@@ -569,33 +581,33 @@ void func_ov129_020ba358(void) {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
 }
 
-void func_ov129_020ba284(void) {
-    s32 j;
-    s32 a;
-    s32 y;
-    s32 k = 0;
-    s32 r;
+void InitSubOamGrid(void) {
+    s32 colLeft;
+    s32 clearIndex;
+    s32 rowTop;
+    s32 entryIndex = 0;
+    s32 tileRow;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
-    for (a = 0; a < 128; a++) {
-        gSubOamCopy[a].mUnk_00 = 0;
-        gSubOamCopy[a].mUnk_04 = 0;
+    for (clearIndex = 0; clearIndex < 128; clearIndex++) {
+        gSubOamCopy[clearIndex].mUnk_00 = 0;
+        gSubOamCopy[clearIndex].mUnk_04 = 0;
     }
 
-    y = 0, r = 0;
-    if (y < 192) {
+    rowTop = 0, tileRow = 0;
+    if (rowTop < 192) {
         do {
-            s32 t;
-            j = 0, t = 0;
-            if (j < 256) {
+            s32 tileColumn;
+            colLeft = 0, tileColumn = 0;
+            if (colLeft < 256) {
                 do {
-                    gSubOamCopy[k].mUnk_00 = y & 255 | 0xc0000c00 | (j & 0x1ff) << 16;
-                    gSubOamCopy[k].mUnk_04h = t + ((u32) r << 5) | 0xf000;
-                    j += 64, t = t + 8;
-                    k++;
-                } while (j < 256);
+                    gSubOamCopy[entryIndex].mUnk_00 = rowTop & 255 | 0xc0000c00 | (colLeft & 0x1ff) << 16;
+                    gSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
+                    colLeft += 64, tileColumn = tileColumn + 8;
+                    entryIndex++;
+                } while (colLeft < 256);
             }
-            y += 64, r += 8;
-        } while (y < 192);
+            rowTop += 64, tileRow += 8;
+        } while (rowTop < 192);
     }
     func_02007684(gSubOamCopy, 1024);
     GXS_LoadOAM(gSubOamCopy, 0, 1024);
