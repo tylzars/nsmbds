@@ -551,7 +551,7 @@ void UnkStruct_ov056_021726c0::RefreshNodePositionsAfterDraw() {
         func_020448b4(&data_0208b6e8, v1.mUnk_04);
         func_0204485c(&data_0208b6e8, v1.mUnk_08);
         mUnk_4bc.mUnk_60 = data_0208b6e8;
-        mUnk_4bc.func_v3(&mScale);
+        mUnk_4bc.DrawWithScale(&mScale);
     } else if (mUnk_58e == 2) {
         if (func_ov056_0217377c() == -1) {
             return;
@@ -564,7 +564,7 @@ void UnkStruct_ov056_021726c0::RefreshNodePositionsAfterDraw() {
         func_0204485c(&data_0208b6e8, v2.mUnk_08);
         func_02044a24(&data_0208b6e8, 0, -0x8000, 0);
         mUnk_4bc.mUnk_60 = data_0208b6e8;
-        mUnk_4bc.func_v3(&mScale);
+        mUnk_4bc.DrawWithScale(&mScale);
     }
 }
 

@@ -510,12 +510,12 @@ s32 UnkStruct_02189604::func_v9() {
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             mUnk_3f4.mUnk_60 = data_0208b6e8;
-            mUnk_3f4.func_v3(&mScale);
+            mUnk_3f4.DrawWithScale(&mScale);
         } else {
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             mIHatenaBlockNsbmd.mUnk_60 = data_0208b6e8;
-            mIHatenaBlockNsbmd.func_v3(&mScale);
+            mIHatenaBlockNsbmd.DrawWithScale(&mScale);
         }
     }
     return TRUE;

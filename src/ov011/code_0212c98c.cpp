@@ -274,7 +274,7 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c,
         if (b != 0) {
             b = (Unk02018e74A *) ((u8 *) b + 4);
         }
-        p->func_v3((Vec3 *) b);
+        p->DrawWithScale((Vec3 *) b);
         func_ov011_0212d118(p);
         v0 = 8;
         NNS_G3dGeBufferOP_N(20, &v0, 1);
@@ -287,13 +287,13 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c,
         func_ov011_0212c98c();
         p->func_0201967c(15);
         func_ov011_0212d12c(t);
-        t->func_v5();
+        t->DrawWithoutTransformSetup();
         func_ov011_0212d104(t);
     } else {
         if (b != 0) {
             b = (Unk02018e74A *) ((u8 *) b + 4);
         }
-        p->func_v3((Vec3 *) b);
+        p->DrawWithScale((Vec3 *) b);
         v4 = 8;
         NNS_G3dGeBufferOP_N(20, &v4, 1);
         v5 = 30;
@@ -307,10 +307,10 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c,
         if (mUnk_3c2 < 2) {
             mUnk_24->mFrame = mUnk_68.mUnk_04;
             NNS_G3dRenderObjAddAnmObj(&t->mUnk_04, mUnk_24);
-            t->func_v5();
+            t->DrawWithoutTransformSetup();
             NNS_G3dRenderObjRemoveAnmObj(&t->mUnk_04, mUnk_24);
         } else {
-            t->func_v5();
+            t->DrawWithoutTransformSetup();
         }
     }
     if ((u8) (mUnk_3c3 & 2) != 0) {

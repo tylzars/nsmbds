@@ -32,9 +32,9 @@ public:
     UnkStruct_02019948();
     virtual ~UnkStruct_02019948();
     virtual void func_v2();
-    virtual void func_v3(Vec3 *a);
-    virtual void func_v4(MtxFx43 *a, Vec3 *b);
-    virtual void func_v5();
+    virtual void DrawWithScale(Vec3 *a);
+    virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
+    virtual void DrawWithoutTransformSetup();
     BOOL func_02019948(NNSG3dResFileHeader *a, u32 b, s32 c);
     void func_02019934();
     void func_02019928();
@@ -70,9 +70,9 @@ class UnkStruct_020194e0 : public UnkStruct_02019948 {
 public:
     UnkStruct_020194e0();
     virtual ~UnkStruct_020194e0();
-    virtual void func_v3(Vec3 *a);
-    virtual void func_v4(MtxFx43 *a, Vec3 *b);
-    virtual void func_v5();
+    virtual void DrawWithScale(Vec3 *a);
+    virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
+    virtual void DrawWithoutTransformSetup();
     BOOL func_02019530(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
     void func_02019440(s32 a, s32 b, s32 c, u16 d);
     void func_ov034_02142104(u32 b, u32 c);
@@ -88,9 +88,9 @@ class UnkStruct_02018fb8 : public UnkStruct_02019948 {
 public:
     UnkStruct_02018fb8();
     virtual ~UnkStruct_02018fb8();
-    virtual void func_v3(Vec3 *a);
-    virtual void func_v4(MtxFx43 *a, Vec3 *b);
-    virtual void func_v5();
+    virtual void DrawWithScale(Vec3 *a);
+    virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
+    virtual void DrawWithoutTransformSetup();
     BOOL func_020192a8(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
     void func_02019288(Unk02018fb8B *a);
     void func_0201925c(Unk02018fb8B *a);

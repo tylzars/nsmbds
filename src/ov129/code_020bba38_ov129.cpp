@@ -16,13 +16,13 @@ s32 data_ov129_021219b8[4];
 UnkStruct_020bc97c *gPlayerCounters[4];
 
 void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
-    UnkStruct_020391e8 amountPos = func_v2();
+    UnkStruct_020391e8 amountPos = GetAmountPos();
     s32 amountDrawX = amountPos.mUnk_04 >> 12;
     s32 amountDrawY = amountPos.mUnk_08 >> 12;
-    UnkStruct_020391e8 tallyPos = func_v4();
+    UnkStruct_020391e8 tallyPos = GetTallyPos();
     s32 tallyDrawX = tallyPos.mUnk_04 >> 12;
     s32 tallyDrawY = tallyPos.mUnk_08 >> 12;
-    UnkStruct_020391e8 markerPos = func_v5();
+    UnkStruct_020391e8 markerPos = GetMarkerPos();
     s32 markerDrawX = markerPos.mUnk_04 >> 12;
     s32 markerDrawY = markerPos.mUnk_08 >> 12;
     if (mIsMarkerHidden == 0 || (data_0208b668 & 16)) {
@@ -30,7 +30,7 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
     }
     if (mIsTouchEnabled != 0 && mHasGivenUp == 0 && mPlayerIndex == data_020887f0) {
         if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
-            UnkStruct_020391e8 touchPos = func_v3();
+            UnkStruct_020391e8 touchPos = GetTouchPos();
             s32 touchDrawY;
             s32 touchDrawX;
             touchDrawX = touchPos.mUnk_04 >> 12;
@@ -114,7 +114,7 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
         amountToMove = mAmount;
     }
     {
-        UnkStruct_020391e8 amountPos = func_v2();
+        UnkStruct_020391e8 amountPos = GetAmountPos();
         amountPos.StartTokensToTallyWithSound(mPlayerIndex, amountToMove, mLayer);
     }
     mAmount = mAmount - amountToMove;
@@ -125,13 +125,13 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTally(s32 amountToMove) {
         amountToMove = mAmount;
     }
     {
-        UnkStruct_020391e8 amountPos = func_v2();
+        UnkStruct_020391e8 amountPos = GetAmountPos();
         amountPos.StartTokensToTallyWithSound(mPlayerIndex, amountToMove, mLayer);
     }
     mAmount = mAmount - amountToMove;
 }
 
-void UnkStruct_020bc97c::func_v1(s32 a) {
+void UnkStruct_020bc97c::GiveUpWithTally(s32 a) {
     if (mTally < a) {
         s32 b = a - mTally;
         mTally = mTally + b;
@@ -145,14 +145,14 @@ void UnkStruct_020bc97c::func_v1(s32 a) {
     func_ov130_021232a8(0x10f);
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::func_v2() {
+UnkStruct_020391e8 UnkStruct_020bc97c::GetAmountPos() {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mAmountPos.mUnk_04;
     v1.mUnk_08 = mAmountPos.mUnk_08;
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::func_v3() {
+UnkStruct_020391e8 UnkStruct_020bc97c::GetTouchPos() {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mTouchPos.mUnk_04;
     v1.mUnk_08 = mTouchPos.mUnk_08;
@@ -160,14 +160,14 @@ UnkStruct_020391e8 UnkStruct_020bc97c::func_v3() {
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::func_v4() {
+UnkStruct_020391e8 UnkStruct_020bc97c::GetTallyPos() {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mTallyPos.mUnk_04;
     v1.mUnk_08 = mTallyPos.mUnk_08;
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::func_v5() {
+UnkStruct_020391e8 UnkStruct_020bc97c::GetMarkerPos() {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mMarkerPos.mUnk_04;
     v1.mUnk_08 = mMarkerPos.mUnk_08;
@@ -175,7 +175,7 @@ UnkStruct_020391e8 UnkStruct_020bc97c::func_v5() {
 }
 
 UnkStruct_020391e8 ComputeAmountPosOfPlayer(s32 playerIndex) {
-    UnkStruct_020391e8 amountPos = gPlayerCounters[playerIndex]->func_v2();
+    UnkStruct_020391e8 amountPos = gPlayerCounters[playerIndex]->GetAmountPos();
     if (gPlayerCounters[playerIndex]->mLayer == 1) {
         amountPos.mUnk_08 -= (GetScreenGap() << 12) + 0xc0000;
     }
@@ -183,14 +183,14 @@ UnkStruct_020391e8 ComputeAmountPosOfPlayer(s32 playerIndex) {
 }
 
 UnkStruct_020391e8 ComputeTallyPosOfPlayer(s32 playerIndex) {
-    UnkStruct_020391e8 tallyPos = gPlayerCounters[playerIndex]->func_v4();
+    UnkStruct_020391e8 tallyPos = gPlayerCounters[playerIndex]->GetTallyPos();
     if (gPlayerCounters[playerIndex]->mLayer == 1) {
         tallyPos.mUnk_08 -= (GetScreenGap() << 12) + 0xc0000;
     }
     return tallyPos;
 }
 
-void UnkStruct_020bbea0::func_v0(Unk020bbb7cA *record) {
+void UnkStruct_020bbea0::StartFromRecord(Unk020bbb7cA *record) {
     UnkStruct_020391e8 pos = record->mUnk_00;
     func_v3(&pos, record->mUnk_0c, record->mUnk_0e);
 }
@@ -221,7 +221,7 @@ void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, 
     mSpeedPerCall = FX_Div(toTarget.func_02045e10(), 0x20000);
 }
 
-void UnkStruct_020bbea0::func_v1() {
+void UnkStruct_020bbea0::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1) != 0) {
         if (mRemainingSigned > 0) {
             gPlayerCounters[mPlayerIndex]->AddToTally(1);
@@ -250,7 +250,7 @@ void UnkStruct_020bbea0::func_v1() {
     }
 }
 
-void UnkStruct_020bbea0::func_v2() {
+void UnkStruct_020bbea0::DrawLiveItem() {
     UnkStruct_020391e8 pos = mPos;
     func_ov129_020b9194(pos.mUnk_04 >> 12, pos.mUnk_08 >> 12, -1, -1);
 }

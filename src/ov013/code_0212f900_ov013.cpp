@@ -1824,7 +1824,7 @@ BOOL KoopaNew::func_ov013_021346c8() {
         mScaleFactor = 0x1000;
         mSlotObject = func_020205ec();
         mSavedSlotObjectVelocityX = mSlotObject->mUnk_cc.x;
-        mSlotObject->func_v45(1);
+        mSlotObject->TryEnterInertAction(1);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
@@ -1853,7 +1853,7 @@ BOOL KoopaNew::func_ov013_021346c8() {
         if (mScaleFactor > 0x3200) {
             mScaleFactor = 0x3200;
             mSlotObject->mUnk_b4 = mSavedSlotObjectVelocityX;
-            mSlotObject->func_v46();
+            mSlotObject->EnterDefaultAction();
             mSlotObject->TryJumpWithSpeed(0x5000, 0, 1, 1, 0);
             func_ov013_021372c0();
             SetKoopaNewCurrentFunc(this, data_ov013_0213b758, 1);
@@ -1902,7 +1902,7 @@ BOOL KoopaNew::func_ov013_021343c8() {
         mScaleFactor = 0x1000;
         mSlotObject = func_020205ec();
         mSavedSlotObjectVelocityX = mSlotObject->mUnk_cc.x;
-        mSlotObject->func_v45(1);
+        mSlotObject->TryEnterInertAction(1);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
@@ -1918,7 +1918,7 @@ BOOL KoopaNew::func_ov013_021343c8() {
         if (mScaleFactor >= 0x7180) {
             mScaleFactor = 0x7800;
             func_ov013_021372c0();
-            mSlotObject->func_v46();
+            mSlotObject->EnterDefaultAction();
             SetKoopaNewCurrentFunc(this, data_ov013_0213b8d0, 1);
         }
     }
@@ -3287,11 +3287,11 @@ void KoopaNew::DrawFirstKind() {
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
-        modelPtr->func_v3(&mScale);
+        modelPtr->DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
-        modelPtr->func_v3(&mScale);
+        modelPtr->DrawWithScale(&mScale);
     }
     UpdateHeadPos();
     if (mEventFlags & 2) {
@@ -3309,7 +3309,7 @@ void KoopaNew::DrawSecondModel() {
     func_020448e0(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
     mSecondModel.mUnk_60 = data_0208b6e8;
     UnkStruct_020194e0 *secondModelPtr = &mSecondModel;
-    secondModelPtr->func_v3(&mScale);
+    secondModelPtr->DrawWithScale(&mScale);
 }
 
 void KoopaNew::DrawSecondKind() {
@@ -3321,11 +3321,11 @@ void KoopaNew::DrawSecondKind() {
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
-        modelPtr->func_v3(&mScale);
+        modelPtr->DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
-        modelPtr->func_v3(&mScale);
+        modelPtr->DrawWithScale(&mScale);
     }
     UpdateHeadPos();
     if (mEventFlags & 1) {
@@ -3348,11 +3348,11 @@ void KoopaNew::DrawThirdKind() {
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
-        modelPtr->func_v3(&mScale);
+        modelPtr->DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
-        modelPtr->func_v3(&mScale);
+        modelPtr->DrawWithScale(&mScale);
     }
     UpdateHeadPos();
     if (mEventFlags & 2) {
@@ -3613,7 +3613,7 @@ void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
     func_020448e0(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
     modelList[pieceIndex].mUnk_60 = data_0208b6e8;
-    modelList[pieceIndex].func_v3(&unitScale);
+    modelList[pieceIndex].DrawWithScale(&unitScale);
 }
 
 void KoopaNew::func_v31() {

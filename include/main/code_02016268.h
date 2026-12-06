@@ -73,10 +73,10 @@ class UnkStruct_020167f4 {
 public:
     UnkStruct_020167f4();
     virtual ~UnkStruct_020167f4();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4(Unk02016c7c *a);
-    virtual void func_v5(Unk02016b34 *a);
+    virtual void ResetForNewText();
+    virtual void FinishText();
+    virtual void ProcessCharacter(Unk02016c7c *a);
+    virtual void ProcessCommand(Unk02016b34 *a);
     void func_020167f4();
     void func_02016818(u8 *a);
     void func_02016848(UnkStruct_020167f4 *a);
@@ -92,9 +92,9 @@ class UnkStruct_02016614 : public UnkStruct_020167f4 {
 public:
     UnkStruct_02016614();
     virtual ~UnkStruct_02016614();
-    virtual void func_v3();
-    virtual u32 func_v6() = 0;
-    virtual u8 *func_v7() = 0;
+    virtual void FinishText();
+    virtual u32 GetTextBufferSize() = 0;
+    virtual u8 *GetTextBuffer() = 0;
     void func_020166bc(u32 a, u8 *b);
     u8 func_02016714(UnkStruct_02016614 *a);
     u8 func_02016744(u8 *a);
@@ -109,8 +109,8 @@ class UnkStruct_0201659c : public UnkStruct_02016614 {
 public:
     UnkStruct_0201659c();
     virtual ~UnkStruct_0201659c();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
 
     /* 24 */ u8 mUnk_24[0x100];
 };
@@ -119,8 +119,8 @@ class UnkStruct_02016428 : public UnkStruct_02016614 {
 public:
     UnkStruct_02016428();
     virtual ~UnkStruct_02016428();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
 
     /* 24 */ u8 mUnk_24[0x16];
 };
@@ -129,8 +129,8 @@ class UnkStruct_020163b0 : public UnkStruct_02016614 {
 public:
     UnkStruct_020163b0();
     virtual ~UnkStruct_020163b0();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
 
     /* 24 */ u8 mUnk_24[0x40];
 };
@@ -139,8 +139,8 @@ class UnkStruct_02016258 : public UnkStruct_02016614 {
 public:
     UnkStruct_02016258();
     virtual ~UnkStruct_02016258();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
     void func_02016268(u32 a);
 
     /* 24 */ u16 mUnk_24[11];

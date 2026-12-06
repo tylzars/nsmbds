@@ -225,10 +225,10 @@ s32 UnkStruct_0217b728::func_v9() {
     }
     if (mUnk_2cc != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
-        mUnk_3f4.func_v3(&mUnk_35c);
+        mUnk_3f4.DrawWithScale(&mUnk_35c);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
-        mUnk_3f4.func_v3(&mUnk_35c);
+        mUnk_3f4.DrawWithScale(&mUnk_35c);
     }
     func_ov081_0217a494();
     return TRUE;

@@ -126,7 +126,7 @@ s32 UnkStruct_020d917c::func_v0() {
     }
     mTokenPool.InitSlots(mTokenSlots, 64, 32);
     for (s32 i = 0; i < 4; i++) {
-        mPlayerCounters[i].func_v0(30, (u8) i);
+        mPlayerCounters[i].InitForPlayerWithAmount(30, (u8) i);
     }
     mTimer = 0;
     mUnk_1a2e = 0;
@@ -188,8 +188,8 @@ void UnkStruct_020d917c::func_v19(s32 startCode) {
             mPlayerCards[i].mOffsetPos.mUnk_08 = otherPos.mUnk_08;
             otherPos.mUnk_08 += playerSpacing;
         }
-        UnkStruct_020391e8 tallyScreenPos = mPlayerCounters[i].func_v4();
-        UnkStruct_020391e8 amountScreenPos = mPlayerCounters[i].func_v2();
+        UnkStruct_020391e8 tallyScreenPos = mPlayerCounters[i].GetTallyPos();
+        UnkStruct_020391e8 amountScreenPos = mPlayerCounters[i].GetAmountPos();
         if (i != data_020887f0) {
             tallyScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
             amountScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
@@ -930,8 +930,8 @@ void UnkStruct_020d9314::StartMoveOffLeft() {
 
 UnkStruct_020d977c::UnkStruct_020d977c() {}
 
-void UnkStruct_020d977c::func_v0(s32 a, s32 playerIndex) {
-    UnkStruct_020bc97c::func_v0(a, playerIndex);
+void UnkStruct_020d977c::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
+    UnkStruct_020bc97c::InitForPlayerWithAmount(a, playerIndex);
     mAmountPos.mUnk_04 = 32768;
     mAmountPos.mUnk_08 = 655360;
     mTouchPos.mUnk_04 = 524288;
@@ -955,11 +955,11 @@ void UnkStruct_020d977c::func_v0(s32 a, s32 playerIndex) {
     mTouchPos.mUnk_08 = 73728;
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::func_v2() {
+UnkStruct_020391e8 UnkStruct_020d977c::GetAmountPos() {
     return mAmountPos.func_02045ff4(&mOffsetPos.mUnk_04);
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::func_v3() {
+UnkStruct_020391e8 UnkStruct_020d977c::GetTouchPos() {
     UnkStruct_020391e8 touchScreenPos;
     touchScreenPos.mUnk_04 = mTouchPos.mUnk_04;
     touchScreenPos.mUnk_08 = mTouchPos.mUnk_08;
@@ -967,16 +967,16 @@ UnkStruct_020391e8 UnkStruct_020d977c::func_v3() {
     return touchScreenPos;
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::func_v4() {
+UnkStruct_020391e8 UnkStruct_020d977c::GetTallyPos() {
     return mTallyPos.func_02045ff4(&mOffsetPos.mUnk_04);
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::func_v5() {
+UnkStruct_020391e8 UnkStruct_020d977c::GetMarkerPos() {
     return mMarkerPos.func_02045ff4(&mOffsetPos.mUnk_04);
 }
 
-void UnkStruct_020d977c::func_v1(s32 a) {
-    UnkStruct_020bc97c::func_v1(a);
+void UnkStruct_020d977c::GiveUpWithTally(s32 a) {
+    UnkStruct_020bc97c::GiveUpWithTally(a);
 }
 
 BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer, s16 *c) {
@@ -1007,7 +1007,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
             }
             if ((data_02088854[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {
                 tallyCounter->RemoveFromTally(1);
-                UnkStruct_020391e8 tallyPos = tallyCounter->func_v4();
+                UnkStruct_020391e8 tallyPos = tallyCounter->GetTallyPos();
                 tallyPos.StartTokenToAmount(j, 1, tallyCounter->mLayer);
                 hasMoved = 1;
             }

@@ -488,7 +488,7 @@ void Character::DrawModelAndIndicator() {
         matrix[3] = verticalScale;
         DrawMatrixEntryOnBoth(data_ov127_020b3870, screenPos[0], screenPos[1], -1, -1, matrix);
     }
-    mModelAndAnimation.func_v3(&gModelDrawScale);
+    mModelAndAnimation.DrawWithScale(&gModelDrawScale);
 }
 
 void Character::RefreshModelMatrix() {

@@ -40,12 +40,12 @@ class UnkStruct_0209a868 : public UnkStruct_021371a0 {
 public:
     UnkStruct_0209a868();
     virtual ~UnkStruct_0209a868();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a);
-    virtual void func_v4(s32 a);
-    virtual void func_v5(s32 a);
-    virtual void func_v6();
-    virtual void func_v7();
+    virtual void SaveScreenState();
+    virtual s32 TryRestoreScreenState(s32 a);
+    virtual void PrintMainScreenMessage(s32 a);
+    virtual void PrintSubScreenMessage(s32 a);
+    virtual void HideMainScreenMessage();
+    virtual void HideSubScreenMessage();
 
     /* 210 */ s32 mUnk_210;
     /* 214 */ s32 mUnk_214;
@@ -65,8 +65,8 @@ class UnkStruct_0209a894 : public UnkStruct_0209a868 {
 public:
     UnkStruct_0209a894() {}
     virtual ~UnkStruct_0209a894() {}
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a);
+    virtual void SaveScreenState();
+    virtual s32 TryRestoreScreenState(s32 a);
 };
 
 class UnkStruct_0209a850 : public UnkStruct_02023e00 {

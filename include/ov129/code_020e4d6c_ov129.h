@@ -17,19 +17,19 @@ extern Unk020b3870 *data_ov129_0211bcc0;
 
 class UnkStruct_020e5954 : public UnkStruct_02119958 {
 public:
-    virtual void func_v0(Unk020bbb7cA *a);
-    virtual void func_v1() = 0;
-    virtual void func_v2() = 0;
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) = 0;
+    virtual void StartFromRecord(Unk020bbb7cA *a);
+    virtual void UpdateLiveItem() = 0;
+    virtual void DrawLiveItem() = 0;
+    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c) = 0;
 };
 
 class UnkStruct_020e582c : public UnkStruct_020e5954 {
 public:
     UnkStruct_020e582c();
     ~UnkStruct_020e582c();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -42,9 +42,9 @@ class UnkStruct_020e5864 : public UnkStruct_020e5954 {
 public:
     UnkStruct_020e5864();
     ~UnkStruct_020e5864();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -57,9 +57,9 @@ class UnkStruct_020e589c : public UnkStruct_020e5954 {
 public:
     UnkStruct_020e589c();
     ~UnkStruct_020e589c();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -72,9 +72,9 @@ class UnkStruct_020e58d4 : public UnkStruct_020bf8a4 {
 public:
     UnkStruct_020e58d4();
     ~UnkStruct_020e58d4();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];

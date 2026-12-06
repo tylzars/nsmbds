@@ -809,7 +809,7 @@ s32 UnkStruct_021446e4::func_v9() {
                 mUnk_35c.x = v4;
                 mUnk_35c.z = v4;
             }
-            mUnk_f84[i].func_v3(&mUnk_35c);
+            mUnk_f84[i].DrawWithScale(&mUnk_35c);
         }
         v7 += 0x20000;
     }

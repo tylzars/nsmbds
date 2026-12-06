@@ -1204,7 +1204,7 @@ s32 UnkStruct_021526e0::func_v9() {
         func_0204485c(&data_0208b6e8, drawAngles.mUnk_08);
         func_020448b4(&data_0208b6e8, drawAngles.mUnk_04);
         mPaipoNsbmd.mUnk_60 = data_0208b6e8;
-        mPaipoNsbmd.func_v3(&mUnk_35c);
+        mPaipoNsbmd.DrawWithScale(&mUnk_35c);
     } else {
         drawPos.y = drawPos.y - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
@@ -1215,10 +1215,10 @@ s32 UnkStruct_021526e0::func_v9() {
         func_02044a24(&data_0208b6e8, 0, -0x6000, 0);
         if (mModelKind == 0 || mModelKind == 4) {
             mTogezoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
-            mTogezoNsbmdAndNsbca.func_v3(&mUnk_35c);
+            mTogezoNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
         } else {
             mTogezoShellNsbmd.mUnk_60 = data_0208b6e8;
-            mTogezoShellNsbmd.func_v3(&mUnk_35c);
+            mTogezoShellNsbmd.DrawWithScale(&mUnk_35c);
         }
         if (data_02085a98 == 1) {
             s32 horizontalPos = drawPos.x;
@@ -1239,10 +1239,10 @@ s32 UnkStruct_021526e0::func_v9() {
                 func_02044a24(&data_0208b6e8, 0, -0x6000, 0);
                 if (mModelKind == 0 || mModelKind == 4) {
                     mTogezoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
-                    mTogezoNsbmdAndNsbca.func_v3(&mUnk_35c);
+                    mTogezoNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
                 } else {
                     mTogezoShellNsbmd.mUnk_60 = data_0208b6e8;
-                    mTogezoShellNsbmd.func_v3(&mUnk_35c);
+                    mTogezoShellNsbmd.DrawWithScale(&mUnk_35c);
                 }
             }
         }

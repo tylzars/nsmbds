@@ -102,7 +102,7 @@ s32 UnkStruct_020d9000::func_v0() {
     MultiDie *diceOfPlayer = mDice;
     for (; i < 4; i++) {
         mPlayerDice[i].InitDiceAtColumns(diceOfPlayer, i);
-        mPlayerCounters[i].func_v0(30, (u8) i);
+        mPlayerCounters[i].InitForPlayerWithAmount(30, (u8) i);
         mPlayerCounters[i].mIsTallyShown = 0;
         diceOfPlayer += 5;
     }
@@ -163,8 +163,8 @@ void UnkStruct_020d9000::func_v19(s32 startCode) {
             groupPos.mUnk_08 += spacingY;
         }
         mPlayerCounters[i].mAnchorPos = &playerDice->mPos;
-        UnkStruct_020391e8 tallyScreenPos(counter->func_v4());
-        UnkStruct_020391e8 amountScreenPos(counter->func_v2());
+        UnkStruct_020391e8 tallyScreenPos(counter->GetTallyPos());
+        UnkStruct_020391e8 amountScreenPos(counter->GetAmountPos());
         if (i != data_020887f0) {
             tallyScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
             amountScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
@@ -861,7 +861,7 @@ s32 UnkStruct_020d9000::func_v9() {
                 drawY = localDrawY;
                 drawMode = localDrawMode;
             } else {
-                UnkStruct_020391e8 counterScreenPos = mPlayerCounters[i].func_v2();
+                UnkStruct_020391e8 counterScreenPos = mPlayerCounters[i].GetAmountPos();
                 drawY = nextDrawY + 160;
                 drawX = otherDrawX;
                 drawMode = otherDrawMode;
@@ -1281,7 +1281,7 @@ void MultiDie::InitWithHomePosAndOwner(UnkStruct_020391e8 *homePos, PlayerDice *
     mPos.mUnk_08 = homePos->mUnk_08;
     mHomePos.mUnk_04 = posPtr->mUnk_04;
     mHomePos.mUnk_08 = posPtr->mUnk_08;
-    mPos.mUnk_08 = func_v2();
+    mPos.mUnk_08 = GetOffscreenPosY();
     mPos.mUnk_04 = 524288;
     mSpeedPerCall = (func_02045fb8(&mHomePos, &mPos.mUnk_04)).func_02045f60(256);
     if (mSpeedPerCall.mUnk_04 < 0) {
@@ -1295,7 +1295,7 @@ void MultiDie::InitWithHomePosAndOwner(UnkStruct_020391e8 *homePos, PlayerDice *
 void MultiDie::ResetKeepingHomePos() {
     mPos.mUnk_04 = mHomePos.mUnk_04;
     mPos.mUnk_08 = mHomePos.mUnk_08;
-    mPos.mUnk_08 = func_v2();
+    mPos.mUnk_08 = GetOffscreenPosY();
     mPos.mUnk_04 = 524288;
     mSpeedPerCall = (func_02045fb8(&mHomePos, &mPos.mUnk_04)).func_02045f60(256);
     if (mSpeedPerCall.mUnk_04 < 0) {
@@ -1310,7 +1310,7 @@ void MultiDie::ResetKeepingHomePos() {
     mIsBlinking = 0;
 }
 
-void MultiDie::func_v1() {
+void MultiDie::AdvanceState() {
     if (mState == 0) {
         return;
     }
@@ -1345,7 +1345,7 @@ void MultiDie::func_v1() {
     } else if (mState == 2) {
         func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, 16384);
     } else if (mState == 4 && mImageIndexFixed == 0) {
-        if (func_02043464(&mPos.mUnk_08, func_v2(), 32768) != 0) {
+        if (func_02043464(&mPos.mUnk_08, GetOffscreenPosY(), 32768) != 0) {
             mPos.mUnk_04 = 524288;
             mState = 6;
             gMultiReplacedValueCounts[mValue]++;
@@ -1405,7 +1405,7 @@ void MultiDie::func_v1() {
     }
 }
 
-void MultiDie::func_v0(UnkStruct_020391e8 groupPos) {
+void MultiDie::DrawDieImage(UnkStruct_020391e8 groupPos) {
     if (mState == 0) {
         return;
     }
@@ -1436,7 +1436,7 @@ void MultiDie::func_v0(UnkStruct_020391e8 groupPos) {
     }
 }
 
-s32 MultiDie::func_v2() {
+s32 MultiDie::GetOffscreenPosY() {
     return -393216;
 }
 
@@ -1522,14 +1522,14 @@ void PlayerDice::ResetFlagsAndDice() {
 
 BOOL PlayerDice::AdvanceDiceAndPos() {
     for (s32 i = 0; i < 5; i++) {
-        mDice[i].func_v1();
+        mDice[i].AdvanceState();
     }
     return func_02043d5c(&mPos, &mTargetPos, 32768);
 }
 
 void PlayerDice::DrawDice() {
     for (s32 i = 4; i >= 0; i--) {
-        mDice[i].func_v0(mPos);
+        mDice[i].DrawDieImage(mPos);
     }
 }
 
@@ -1692,8 +1692,8 @@ s32 PlayerDice::ComputeBlinkingValueMask() {
 
 UnkStruct_020d53f8::UnkStruct_020d53f8() : mOffsetPos(0, 0) {}
 
-void UnkStruct_020d53f8::func_v0(s32 a, s32 playerIndex) {
-    UnkStruct_020bc97c::func_v0(a, playerIndex);
+void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
+    UnkStruct_020bc97c::InitForPlayerWithAmount(a, playerIndex);
     mAmountPos.mUnk_04 = 32768;
     mAmountPos.mUnk_08 = 655360;
     mTouchPos.mUnk_04 = 524288;
@@ -1717,21 +1717,21 @@ void UnkStruct_020d53f8::func_v0(s32 a, s32 playerIndex) {
     mTouchPos.mUnk_08 = 81920;
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::func_v2() {
+UnkStruct_020391e8 UnkStruct_020d53f8::GetAmountPos() {
     UnkStruct_020391e8 v2 = mAmountPos.func_02045ff4(&mAnchorPos->mUnk_04);
     UnkStruct_020391e8 v1 = v2.func_02045ff4(&mOffsetPos.mUnk_04);
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::func_v3() {
-    return UnkStruct_020bc97c::func_v3();
+UnkStruct_020391e8 UnkStruct_020d53f8::GetTouchPos() {
+    return UnkStruct_020bc97c::GetTouchPos();
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::func_v4() {
+UnkStruct_020391e8 UnkStruct_020d53f8::GetTallyPos() {
     return mTallyPos.func_02045ff4(&mAnchorPos->mUnk_04);
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::func_v5() {
+UnkStruct_020391e8 UnkStruct_020d53f8::GetMarkerPos() {
     UnkStruct_020391e8 v2 = mMarkerPos.func_02045ff4(&mAnchorPos->mUnk_04);
     UnkStruct_020391e8 v1 = v2.func_02045ff4(&mOffsetPos.mUnk_04);
     return v1;
@@ -1787,7 +1787,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
                     if ((data_02088854[k] & 2) != 0 && loserCounter->GetTally() != 0 && data_ov129_021219b8[k] == 0) {
                         loserCounter->RemoveFromTally(1);
                         loserCounter->RemoveFromAmount(1);
-                        UnkStruct_020391e8 tokenPos = loserCounter->func_v2();
+                        UnkStruct_020391e8 tokenPos = loserCounter->GetAmountPos();
                         tokenPos.StartTokenToAmount(j, 1, loserCounter->mLayer);
                         hasMoved = 1;
                     }

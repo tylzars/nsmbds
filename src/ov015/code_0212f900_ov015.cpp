@@ -1731,11 +1731,11 @@ s32 BossPackun::func_v9() {
     if (mIsFogEnabled != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mUnk_58, 1);
         UnkStruct_02018fb8 *modelPtr = &mModelAndAnimation;
-        modelPtr->func_v3(&mUnk_35c);
+        modelPtr->DrawWithScale(&mUnk_35c);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *modelPtrAgain = &mModelAndAnimation;
-        modelPtrAgain->func_v3(&mUnk_35c);
+        modelPtrAgain->DrawWithScale(&mUnk_35c);
     }
     RefreshNodePositions();
     return 1;

@@ -159,19 +159,19 @@ void func_02023b30(u32 a, u32 b) {
 
 void func_02023b14(void) {
     if (data_0208b5d8 != 0) {
-        data_0208b5d8->func_v2();
+        data_0208b5d8->UpdateFade();
     }
 }
 
 void func_02023af8(void) {
     if (data_0208b5dc != 0) {
-        data_0208b5dc->func_v2();
+        data_0208b5dc->UpdateFade();
     }
 }
 
 void func_02023adc(void) {
     if (data_0208b5e0 != 0) {
-        data_0208b5e0->func_v2();
+        data_0208b5e0->UpdateFade();
     }
 }
 

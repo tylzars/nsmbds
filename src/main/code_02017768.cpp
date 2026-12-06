@@ -31,17 +31,17 @@ UnkStruct_02018160::UnkStruct_02018160() {}
 UnkStruct_02018160::~UnkStruct_02018160() {}
 
 void UnkStruct_02018160::func_02018170(u32 a) {
-    u32 n = func_v6();
-    MI_CpuFill8(func_v7(), 0, n);
+    u32 n = GetTextBufferSize();
+    MI_CpuFill8(GetTextBuffer(), 0, n);
     mUnk_24[0] = a;
     mUnk_24[1] = 0;
 }
 
-u32 UnkStruct_02018160::func_v6() {
+u32 UnkStruct_02018160::GetTextBufferSize() {
     return 4;
 }
 
-u8 *UnkStruct_02018160::func_v7() {
+u8 *UnkStruct_02018160::GetTextBuffer() {
     return (u8 *) mUnk_24;
 }
 

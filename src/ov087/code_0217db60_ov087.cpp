@@ -60,7 +60,7 @@ s32 UnkStruct_0217f62c::func_v9() {
     func_020448b4(&data_0208b6e8, v2.mUnk_04);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3(&mScale);
+    mUnk_3f4.DrawWithScale(&mScale);
     return TRUE;
 }
 

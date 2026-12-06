@@ -31,7 +31,7 @@ FourthKindModel::FourthKindModel() {}
 
 FourthKindModel::~FourthKindModel() {}
 
-s32 FourthKindModel::func_v2() {
+s32 FourthKindModel::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x54f);
     if (modelFile != 0) {
         if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
@@ -43,7 +43,7 @@ s32 FourthKindModel::func_v2() {
     return 0;
 }
 
-void FourthKindModel::func_v3(s32 projectileAddress) {
+void FourthKindModel::DrawProjectileModel(s32 projectileAddress) {
     ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
     UnkStruct_02039208 drawPos;
     UnkStruct_02039208 *posAddress = &projectile->mPos;
@@ -59,7 +59,7 @@ void FourthKindModel::func_v3(s32 projectileAddress) {
     func_0204485c(&data_0208b6e8, drawRotation.mUnk_08);
     func_02044a24(&data_0208b6e8, 0, 0, 0);
     mModelRender.mUnk_60 = data_0208b6e8;
-    mModelRender.func_v3(func_ov010_020e8168_inline(&projectile->mScale));
+    mModelRender.DrawWithScale(func_ov010_020e8168_inline(&projectile->mScale));
 }
 
 BOOL ModelProjectile::SetupFourthKind() {

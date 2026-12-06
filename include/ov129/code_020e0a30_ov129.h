@@ -82,9 +82,9 @@ class CounterAddToken : public UnkStruct_020bf8a4 {
 public:
     CounterAddToken();
     ~CounterAddToken();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
@@ -95,9 +95,9 @@ class CounterRemoveToken : public UnkStruct_020bf8a4 {
 public:
     CounterRemoveToken();
     ~CounterRemoveToken();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
+    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];

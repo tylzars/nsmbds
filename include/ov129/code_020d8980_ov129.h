@@ -54,12 +54,12 @@ class UnkStruct_020d977c : public UnkStruct_020bc97c {
 public:
     UnkStruct_020d977c();
     ~UnkStruct_020d977c();
-    virtual void func_v0(s32 a, s32 b);
-    virtual void func_v1(s32 a);
-    virtual UnkStruct_020391e8 func_v2();
-    virtual UnkStruct_020391e8 func_v3();
-    virtual UnkStruct_020391e8 func_v4();
-    virtual UnkStruct_020391e8 func_v5();
+    virtual void InitForPlayerWithAmount(s32 a, s32 b);
+    virtual void GiveUpWithTally(s32 a);
+    virtual UnkStruct_020391e8 GetAmountPos();
+    virtual UnkStruct_020391e8 GetTouchPos();
+    virtual UnkStruct_020391e8 GetTallyPos();
+    virtual UnkStruct_020391e8 GetMarkerPos();
     void StartOffsetMoveToPos(UnkStruct_020391e8 *a);
 
     /* 74 */ UnkStruct_020391e8 mOffsetPos;

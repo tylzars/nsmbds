@@ -859,7 +859,8 @@ void UnkStruct_0218ba40::func_ov109_0218a3ec() {
 }
 
 void UnkStruct_0218ba40::func_ov109_0218a340() {
-    Unk0218ba40Fn v1[5] = {func_ov109_021899e0_inline11(), func_ov109_021899e0_inline12(), func_ov109_021899e0_inline13(), func_ov109_021899e0_inline14(),
+    Unk0218ba40Fn v1[5] = {func_ov109_021899e0_inline11(), func_ov109_021899e0_inline12(),
+                           func_ov109_021899e0_inline13(), func_ov109_021899e0_inline14(),
                            func_ov109_021899e0_inline15()};
     mUnk_40c = v1[(mUnk_08 >> 28) & 7];
 }

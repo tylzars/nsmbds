@@ -468,9 +468,9 @@ s32 UnkStruct_020ee494::func_v23() {
     if (UnkStruct_020bb3b4::func_v23() == 0) {
         return 0;
     }
-    if (data_0208b614->func_v5() != 0) {
+    if (data_0208b614->IsFadeClear() != 0) {
         data_ov128_021006c4 = 0;
-    } else if (data_0208b614->func_v7() != 0) {
+    } else if (data_0208b614->IsFading() != 0) {
         data_ov128_021006c4 = 1;
     }
     if (data_ov128_021006c4 != 0) {

@@ -16,7 +16,6 @@
 
 class Unk02044cc8;
 
-
 extern UnkStruct_020391f8 gSpinRotation;
 extern UnkStruct_020391f8 gQuarterRotation;
 
@@ -329,8 +328,8 @@ class KindModel {
 public:
     KindModel();
     virtual ~KindModel();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a);
+    virtual s32 TryCreateModel();
+    virtual void DrawProjectileModel(s32 a);
 };
 
 class ModelProjectilePool {
@@ -899,8 +898,8 @@ class UnkStruct_020e7a3c : public KindModel {
 public:
     UnkStruct_020e7a3c();
     virtual ~UnkStruct_020e7a3c();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a);
+    virtual s32 TryCreateModel();
+    virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ UnkStruct_02019948 mModelRender;
 };
@@ -909,8 +908,8 @@ class UnkStruct_020e7e78 : public KindModel {
 public:
     UnkStruct_020e7e78();
     virtual ~UnkStruct_020e7e78();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a);
+    virtual s32 TryCreateModel();
+    virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ UnkStruct_02019948 mModelRender;
 };
@@ -919,8 +918,8 @@ class ThirdKindModel : public KindModel {
 public:
     ThirdKindModel();
     virtual ~ThirdKindModel();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a);
+    virtual s32 TryCreateModel();
+    virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ UnkStruct_02019948 mModelRender;
 };
@@ -929,8 +928,8 @@ class FourthKindModel : public KindModel {
 public:
     FourthKindModel();
     virtual ~FourthKindModel();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a);
+    virtual s32 TryCreateModel();
+    virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ UnkStruct_02019948 mModelRender;
 };
@@ -939,8 +938,8 @@ class UnkStruct_020e8f90 : public KindModel {
 public:
     UnkStruct_020e8f90();
     virtual ~UnkStruct_020e8f90();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a);
+    virtual s32 TryCreateModel();
+    virtual void DrawProjectileModel(s32 a);
 
     /* 04 */ UnkStruct_02019948 mModelRender;
 };

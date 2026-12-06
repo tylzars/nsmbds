@@ -3227,7 +3227,7 @@ void UnkStruct_020986e0::func_ov000_0209a144(s32 a, s32 b, s32 c) {
         return;
     }
     p = func_02020608(mUnk_11e);
-    UnkStruct_02039208 v = p->func_v52();
+    UnkStruct_02039208 v = p->GetAttachPosition();
     v.x &= data_02085aa4;
     data_0208b6e8 = p->mUnk_68c;
     func_02044a24(&data_0208b6e8, c, b, a);

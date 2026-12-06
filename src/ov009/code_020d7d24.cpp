@@ -86,7 +86,7 @@ s32 UnkStruct_020d875c::func_v9() {
             func_02044814(&data_0208b6e8, mEntries[v1].mPos.x, mEntries[v1].mPos.y, mEntries[v1].mPos.z);
             func_0204485c(&data_0208b6e8, mEntries[v1].mUnk_06);
             func_02044888(&data_0208b6e8, mEntries[v1].mAngle);
-            mUnk_120.func_v4(&data_0208b6e8, &v2);
+            mUnk_120.DrawWithMatrixAndScale(&data_0208b6e8, &v2);
         }
     }
     return TRUE;

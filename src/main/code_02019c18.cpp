@@ -43,7 +43,7 @@ BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
 
     f = 1;
     if (mUnk_19 == a->mUnk_22) {
-        w = a->func_v2();
+        w = a->GetAngle();
         s = data_02080304[(w >> 4) * 2];
         c = data_02080304[(w >> 4) * 2 + 1];
         e = mUnk_00->mUnk_5c.y;
@@ -334,7 +334,7 @@ s32 UnkStruct_0201a544::func_0201a544() {
     if (o != NULL) {
         switch (o->mUnk_20) {
             case 0:
-                return o->func_v2();
+                return o->GetAngle();
             case 1:
                 i = mUnk_1a;
                 if (((UnkStruct_02019c88 *) o)->mUnk_58[i] == 0) {
@@ -572,14 +572,14 @@ void UnkStruct_02019c88::func_02019d20() {
     } while (p != 0);
 }
 
-s32 UnkStruct_0201a524::func_v2() {
+s32 UnkStruct_0201a524::GetAngle() {
     return 0;
 }
 
-s32 UnkStruct_02019c18::func_v2() {
+s32 UnkStruct_02019c18::GetAngle() {
     return mUnk_58;
 }
 
-s32 UnkStruct_02019c88::func_v2() {
+s32 UnkStruct_02019c88::GetAngle() {
     return mUnk_64[0];
 }

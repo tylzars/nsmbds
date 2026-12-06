@@ -15,7 +15,8 @@
 #include "code_02046644.h"
 
 #pragma explicit_zero_data on
-#pragma define_section ZERO_TEXT ".text" ".bss" abs32 RWX
+#pragma define_section ZERO_TEXT ".text"                                                                               \
+                                 ".bss" abs32 RWX
 #pragma section ZERO_TEXT begin
 
 u8 data_020019c0[0x1640] = {0};

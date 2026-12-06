@@ -270,7 +270,7 @@ s32 UnkStruct_0218dfbc::func_v9() {
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     UnkStruct_02019948 *p = &mUnk_3f4;
-    p->func_v3(&mScale);
+    p->DrawWithScale(&mScale);
     return TRUE;
 }
 

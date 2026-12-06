@@ -68,7 +68,7 @@ void PartDropper::DrawModelAndFallingParts() {
     NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x2bff);
     NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, 0x1211);
     mModel.mUnk_60 = gFigureIdentityMatrix;
-    mModel.func_v3(0);
+    mModel.DrawWithScale(0);
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
             mFallingParts[i].RefreshAndDrawModel();
@@ -218,7 +218,7 @@ void FallingPart::RefreshAndDrawModel() {
     scale.z = 0x1000;
     scale.y = 0x1000;
     scale.x = 0x1000;
-    mModel.func_v3(&scale);
+    mModel.DrawWithScale(&scale);
 }
 
 void FallingPart::RefreshModelMatrix() {

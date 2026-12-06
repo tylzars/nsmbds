@@ -170,13 +170,13 @@ s32 UnkStruct_02138af8::func_v0() {
 s32 UnkStruct_02138af8::func_v6() {
     mUnk_338 += 0x800;
     data_0208b5cc = (mUnk_338 >> 12) & 0x1ff;
-    mUnk_2f4.func_v2();
-    mUnk_64.func_v2();
+    mUnk_2f4.UpdateItem();
+    mUnk_64.UpdateItem();
     for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_1e4[v1].func_v2();
+        mUnk_1e4[v1].UpdateItem();
     }
     for (s32 v2 = 0; v2 < 4; v2++) {
-        mUnk_c4[v2].func_v2();
+        mUnk_c4[v2].UpdateItem();
     }
     switch (mUnk_340) {
         case 1: {
@@ -401,7 +401,7 @@ s32 UnkStruct_02138af8::func_v6() {
             break;
         }
         case 14:
-            if (data_0208b614->func_v5() != 0) {
+            if (data_0208b614->IsFadeClear() != 0) {
                 data_0208883c |= 0x8000;
             }
             break;
@@ -446,14 +446,14 @@ s32 UnkStruct_02138af8::func_v6() {
 }
 
 s32 UnkStruct_02138af8::func_v9() {
-    mUnk_2f4.func_v3();
-    mUnk_64.func_v3();
+    mUnk_2f4.DrawItem();
+    mUnk_64.DrawItem();
     for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_1e4[v1].func_v3();
+        mUnk_1e4[v1].DrawItem();
     }
     if (mUnk_358 != 0) {
         for (s32 v2 = 0; v2 < 4; v2++) {
-            mUnk_c4[v2].func_v3();
+            mUnk_c4[v2].DrawItem();
         }
     }
     return 1;
@@ -520,8 +520,8 @@ void UnkStruct_02128cac::func_ov130_02128c68() {
     mUnk_40 = 1;
 }
 
-void UnkStruct_02128cac::func_v2() {
-    UnkStruct_021246cc::func_v2();
+void UnkStruct_02128cac::UpdateItem() {
+    UnkStruct_021246cc::UpdateItem();
     BOOL v1 = func_ov130_02128b88_inline(mUnk_3c);
     if (mUnk_40 != 0 && data_02088804 > 1) {
         func_ov130_02128ab4(1);
@@ -548,7 +548,7 @@ void UnkStruct_02128cac::func_v2() {
     }
 }
 
-void UnkStruct_02128cac::func_v3() {
+void UnkStruct_02128cac::DrawItem() {
     if (func_02046c78() == 0) {
         return;
     }
@@ -583,7 +583,7 @@ void UnkStruct_02128a4c::func_ov130_02128a04(s32 a) {
     mUnk_42 = a * 2 + 142;
 }
 
-void UnkStruct_02128a4c::func_v3() {
+void UnkStruct_02128a4c::DrawItem() {
     func_ov130_02126290(data_02042590[mUnk_42 + mUnk_10], mUnk_04, mUnk_06);
 }
 

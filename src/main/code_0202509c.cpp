@@ -131,7 +131,7 @@ s32 UnkStruct_0203d330::func_v6() {
     if (mUnk_64 != NULL) {
         s32 i;
         for (i = 0; i < 4; i++) {
-            mUnk_64[i].func_v2();
+            mUnk_64[i].UpdateItem();
         }
         if (mUnk_79 != 0) {
             mUnk_76++;

@@ -274,7 +274,7 @@ s32 UnkStruct_020b9698::func_v7() {
     }
     AdvanceParticlePool();
     if (mUnk_68 == 0) {
-        if (data_0208b614->func_v5() == 0) {
+        if (data_0208b614->IsFadeClear() == 0) {
             return 0;
         }
     }

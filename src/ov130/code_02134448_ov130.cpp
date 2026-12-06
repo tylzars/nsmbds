@@ -105,11 +105,11 @@ s32 UnkStruct_02138fb8::func_v0() {
 s32 UnkStruct_02138fb8::func_v6() {
     func_0200e6f4();
     for (s32 v1 = 0; v1 < 2; v1++) {
-        mUnk_1a4[v1].func_v2();
+        mUnk_1a4[v1].UpdateItem();
     }
     switch (mUnk_22e) {
         case 0:
-            if (data_0208b614->func_v5() != 0) {
+            if (data_0208b614->IsFadeClear() != 0) {
                 mUnk_22c = 18;
                 mUnk_22e = 1;
             }
@@ -161,7 +161,7 @@ s32 UnkStruct_02138fb8::func_v6() {
 
 s32 UnkStruct_02138fb8::func_v9() {
     for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
-        mUnk_64[v1].func_v3();
+        mUnk_64[v1].DrawItem();
     }
     UnkStruct_02134608 *v3 = mUnk_1a4;
     for (s32 v2 = 0; v2 < 2; v2++, v3++) {

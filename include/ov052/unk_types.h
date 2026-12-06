@@ -25,8 +25,8 @@ class UnkStruct_02157190 {
 public:
     UnkStruct_02157190() : mUnk_26(0) {}
     ~UnkStruct_02157190() {}
-    virtual void func_v0();
-    virtual void func_v1();
+    virtual void AdvancePosition();
+    virtual void DrawAtPosition();
 
     void func_ov052_0215727c();
     void func_ov052_02157298(s32 a, s32 b);
@@ -47,8 +47,8 @@ class UnkStruct_02159464 : public UnkStruct_02157190 {
 public:
     UnkStruct_02159464();
     ~UnkStruct_02159464();
-    virtual void func_v0();
-    virtual void func_v1();
+    virtual void AdvancePosition();
+    virtual void DrawAtPosition();
 
     void func_ov052_021571dc(s32 a, s32 b, UnkStruct_021570b0 *c);
 

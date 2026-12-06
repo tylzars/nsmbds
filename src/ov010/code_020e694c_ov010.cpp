@@ -303,11 +303,11 @@ KindModel::KindModel() {}
 
 KindModel::~KindModel() {}
 
-s32 KindModel::func_v2() {
+s32 KindModel::TryCreateModel() {
     return 1;
 }
 
-void KindModel::func_v3(s32 a) {}
+void KindModel::DrawProjectileModel(s32 a) {}
 
 ModelProjectilePool::ModelProjectilePool() {
     gModelProjectilePool = this;
@@ -352,7 +352,7 @@ BOOL ModelProjectilePool::InitKindModels() {
                 continue;
         }
         Unk02044cc8 *previousHeap = func_02044b48(mHeap);
-        s32 isModelReady = (*modelSlot)->func_v2();
+        s32 isModelReady = (*modelSlot)->TryCreateModel();
         func_02044b48(previousHeap);
         if (isModelReady == 0) {
             delete *modelSlot;
@@ -401,7 +401,7 @@ void ModelProjectilePool::DrawModelProjectiles() {
 }
 
 void ModelProjectilePool::DrawWithKindModel(Transient *projectile) {
-    mKindModels[projectile->mPoolIndex]->func_v3((s32) projectile);
+    mKindModels[projectile->mPoolIndex]->DrawProjectileModel((s32) projectile);
 }
 
 void ModelProjectilePool::UpdateModelProjectiles() {

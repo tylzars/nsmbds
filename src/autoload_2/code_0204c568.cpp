@@ -379,7 +379,6 @@ Unk0204d2acB::~Unk0204d2acB() {
 extern s32 data_02085224;
 extern s32 data_020852a8;
 
-
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 
 BOOL Unk0204d46c::func_0204d4e4(Unk0204d2acB *b) {

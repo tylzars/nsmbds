@@ -124,5 +124,5 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
     mUnk_04[a].mUnk_60 = data_0208b6e8;
     NNS_G3dMdlSetMdlDiffAll(mUnk_04[a].mUnk_58, c);
     NNS_G3dMdlSetMdlAlphaAll(mUnk_04[a].mUnk_58, d);
-    mUnk_04[a].func_v3(&v2);
+    mUnk_04[a].DrawWithScale(&v2);
 }

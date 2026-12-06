@@ -784,16 +784,16 @@ s32 Bombhei::func_v9() {
         if (fuseRemaining < 60) {
             if ((data_02088bd8 & 2) != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mUnk_58, 1);
-                mBombheiNsbmdAndNsbca.func_v3(&mUnk_35c);
+                mBombheiNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mUnk_58, 0);
             } else {
-                mBombheiNsbmdAndNsbca.func_v3(&mUnk_35c);
+                mBombheiNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
             }
         } else {
-            mBombheiNsbmdAndNsbca.func_v3(&mUnk_35c);
+            mBombheiNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
         }
     } else {
-        mBombheiNsbmdAndNsbca.func_v3(&mUnk_35c);
+        mBombheiNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
     }
     return 1;
 }

@@ -129,7 +129,7 @@ void UnkStruct_02173e1c::func_ov056_02174de4(s32 a) {
     if ((v1->mUnk_1d0.mUnk_7c & 0x1f40) != 0 && v1->mUnk_2be == mUnk_2be) {
         mUnk_696[a] = a;
         v1->mUnk_b4 = 0;
-        v1->func_v65();
+        v1->TryEnterCapturedState();
         return;
     }
     mUnk_696[a] = -1;
@@ -574,7 +574,7 @@ void UnkStruct_02173e1c::RefreshNodePositionsAfterDraw() {
     func_020448b4(&data_0208b6e8, v1.mUnk_04);
     func_0204485c(&data_0208b6e8, v1.mUnk_08);
     mUnk_57c.mUnk_60 = data_0208b6e8;
-    mUnk_57c.func_v3(&mUnk_650);
+    mUnk_57c.DrawWithScale(&mUnk_650);
 }
 
 s32 UnkStruct_02173e1c::func_v3() {

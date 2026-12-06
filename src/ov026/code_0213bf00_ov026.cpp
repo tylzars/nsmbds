@@ -566,7 +566,7 @@ s32 UnkStruct_0213d88c::func_v9() {
     } else {
         mUnk_3f4.mUnk_04.mFlag &= ~4;
     }
-    mUnk_3f4.func_v3(&mUnk_35c);
+    mUnk_3f4.DrawWithScale(&mUnk_35c);
     if (mUnk_4f0 != 0) {
         mUnk_3f4.func_020196dc(2, &mUnk_4cc);
     }

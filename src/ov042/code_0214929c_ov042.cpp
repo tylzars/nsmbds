@@ -598,7 +598,7 @@ s32 UnkStruct_0214929c::func_v9() {
     func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
     mModel.mUnk_60 = data_0208b6e8;
     UnkStruct_02019948 *modelPtr = &mModel;
-    modelPtr->func_v3(&mUnk_35c);
+    modelPtr->DrawWithScale(&mUnk_35c);
     return 1;
 }
 

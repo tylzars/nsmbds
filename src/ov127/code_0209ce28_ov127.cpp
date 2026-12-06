@@ -208,9 +208,9 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
                         (u16) (emissionLevels[0] | (emissionLevels[1] << 5) | (emissionLevels[2] << 10)));
     NNS_G3dMdlSetMdlEmi(mBoardModel.mUnk_58, slotMaterial,
                         (u16) (emissionLevels[1] | (emissionLevels[2] << 5) | (emissionLevels[0] << 10)));
-    mCharacterModel.func_v3(0);
+    mCharacterModel.DrawWithScale(0);
     mPathModel.RefreshMatrixAndDrawModel();
-    mBoardModel.func_v3(0);
+    mBoardModel.DrawWithScale(0);
     mPathModel.DrawShadow();
 }
 
@@ -569,7 +569,7 @@ void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
 
 void UnkStruct_0209dba8::RefreshMatrixAndDrawModel() {
     RefreshModelMatrix();
-    mModel.func_v3(0);
+    mModel.DrawWithScale(0);
 }
 
 void UnkStruct_0209dba8::DrawShadow() {

@@ -83,8 +83,8 @@ class UnkStruct_02015ec0 : public UnkStruct_020167f4 {
 public:
     UnkStruct_02015ec0(UnkStruct_020148b4 *b);
     virtual ~UnkStruct_02015ec0();
-    virtual void func_v4(Unk02016c7c *a);
-    virtual void func_v5(Unk02016b34 *a);
+    virtual void ProcessCharacter(Unk02016c7c *a);
+    virtual void ProcessCommand(Unk02016b34 *a);
 
     /* 18 */ UnkStruct_020148b4 *mUnk_18;
     /* 1c */ u32 mUnk_1c;
@@ -135,10 +135,10 @@ class UnkStruct_020148b4 : public UnkStruct_020167f4 {
 public:
     UnkStruct_020148b4();
     virtual ~UnkStruct_020148b4();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4(Unk02016c7c *a);
-    virtual void func_v5(Unk02016b34 *a);
+    virtual void ResetForNewText();
+    virtual void FinishText();
+    virtual void ProcessCharacter(Unk02016c7c *a);
+    virtual void ProcessCommand(Unk02016b34 *a);
     /* 0018 */ Unk02015258 mUnk_0018[16];
     /* 15d8 */ Unk02015258 *mUnk_15d8;
     /* 15dc */ u32 mUnk_15dc;

@@ -221,13 +221,13 @@ s32 UnkStruct_021487fc::func_v9() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
         mUnk_3fc[1].mUnk_60 = data_0208b6e8;
-        mUnk_3fc[1].func_v3(&mScale);
+        mUnk_3fc[1].DrawWithScale(&mScale);
     }
     UnkStruct_02039208 v2(mUnk_5c);
     v2.y = v2.y - 0x4000;
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     mUnk_3fc[0].mUnk_60 = data_0208b6e8;
-    mUnk_3fc[0].func_v3(&mScale);
+    mUnk_3fc[0].DrawWithScale(&mScale);
     return 1;
 }
 

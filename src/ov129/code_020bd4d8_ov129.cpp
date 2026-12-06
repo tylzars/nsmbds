@@ -1027,7 +1027,7 @@ void UnkStruct_020bba38::InitSlots(void *storage, s32 stride, s32 count) {
 void UnkStruct_020bba38::StartFirstFreeSlot(Unk020bbb7cA *startRecord) {
     for (s32 i = 0; i < mSlotCount; i++) {
         if (mSlots[i]->mIsActive == 0) {
-            mSlots[i]->func_v0(startRecord);
+            mSlots[i]->StartFromRecord(startRecord);
             mSlots[i]->AddToOwnerList(this);
             return;
         }
@@ -1066,21 +1066,21 @@ void UnkStruct_020bba38::ClearSlots() {
 
 void UnkStruct_020bba38::func_ov129_020bf920() {
     for (UnkStruct_02119958 *v1 = mActiveList; v1 != 0; v1 = v1->mNext) {
-        v1->func_v1();
+        v1->UpdateLiveItem();
     }
 }
 
 void UnkStruct_020bba38::func_ov129_020bf8f0() {
     for (UnkStruct_02119958 *v1 = mActiveList; v1 != 0; v1 = v1->mNext) {
-        v1->func_v2();
+        v1->DrawLiveItem();
     }
 }
 
-void UnkStruct_020bf8a4::func_v0(Unk020bbb7cA *a) {
+void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *a) {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = a->mUnk_00.mUnk_04;
     v1.mUnk_08 = a->mUnk_00.mUnk_08;
-    func_v3(&v1, a->mUnk_0c);
+    StartAtPosWithIndex(&v1, a->mUnk_0c);
 }
 
 void UnkStruct_020bba38::StartFirstFreeSlotAtPos(UnkStruct_020391e8 *position, s16 b) {
@@ -1603,7 +1603,7 @@ void MultiCharacter::DrawModelAndIndicator() {
         indicatorMatrix[0] = v2;
         DrawMatrixEntryOnBoth(gIndicator, indicatorScreenPos[0], indicatorScreenPos[1], -1, -1, indicatorMatrix);
     }
-    mModelAndAnimation.func_v3(&gCharacterDrawScale);
+    mModelAndAnimation.DrawWithScale(&gCharacterDrawScale);
 }
 
 void MultiCharacter::RefreshModelMatrix() {

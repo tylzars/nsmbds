@@ -206,7 +206,6 @@ static inline Unk0215ae64Fn func_ov052_0215b640_inline() {
     return &UnkStruct_0215ae64::func_ov052_02153ab8;
 }
 
-
 void *data_ov052_0215b7c4[5] = {data_ov052_0215b884, data_ov052_0215b894, data_ov052_0215b944, data_ov052_0215b8a4,
                                 data_ov052_0215b8e4};
 void *data_ov052_0215b7d8[5] = {data_ov052_0215ba34, data_ov052_0215ba14, data_ov052_0215b9f4, data_ov052_0215b994,
@@ -397,10 +396,13 @@ void UnkStruct_0215ae64::func_ov052_021554dc() {
 
 s32 UnkStruct_0215ae64::func_v6() {
     static Unk0215ae64Fn data_ov052_0215c8c0[20] = {
-        func_ov052_0215b758_inline(), func_ov052_0215b648_inline(), func_ov052_0215b780_inline(), func_ov052_0215b778_inline(), func_ov052_0215b770_inline(),
-        func_ov052_0215b768_inline(), func_ov052_0215b760_inline(), func_ov052_0215b680_inline(), func_ov052_0215b750_inline(), func_ov052_0215b748_inline(),
-        func_ov052_0215b740_inline(), func_ov052_0215b670_inline(), func_ov052_0215b738_inline(), func_ov052_0215b730_inline(), func_ov052_0215b660_inline(),
-        func_ov052_0215b638_inline(), func_ov052_0215b718_inline(), func_ov052_0215b710_inline(), func_ov052_0215b708_inline(), func_ov052_0215b700_inline(),
+        func_ov052_0215b758_inline(), func_ov052_0215b648_inline(), func_ov052_0215b780_inline(),
+        func_ov052_0215b778_inline(), func_ov052_0215b770_inline(), func_ov052_0215b768_inline(),
+        func_ov052_0215b760_inline(), func_ov052_0215b680_inline(), func_ov052_0215b750_inline(),
+        func_ov052_0215b748_inline(), func_ov052_0215b740_inline(), func_ov052_0215b670_inline(),
+        func_ov052_0215b738_inline(), func_ov052_0215b730_inline(), func_ov052_0215b660_inline(),
+        func_ov052_0215b638_inline(), func_ov052_0215b718_inline(), func_ov052_0215b710_inline(),
+        func_ov052_0215b708_inline(), func_ov052_0215b700_inline(),
     };
     func_02021808();
     if (mUnk_144 > 0) {
@@ -891,10 +893,13 @@ UnkStruct_02010dc4 data_ov052_0215c8ac;
 
 s32 UnkStruct_0215ae64::func_v9() {
     static Unk0215ae64Fn data_ov052_0215c960[20] = {
-        func_ov052_0215b6b8_inline(), func_ov052_0215b6c8_inline(), func_ov052_0215b6d0_inline(), func_ov052_0215b6d8_inline(), func_ov052_0215b6e0_inline(),
-        func_ov052_0215b6e8_inline(), func_ov052_0215b6f0_inline(), func_ov052_0215b6f8_inline(), func_ov052_0215b720_inline(), func_ov052_0215b698_inline(),
-        func_ov052_0215b690_inline(), func_ov052_0215b688_inline(), func_ov052_0215b620_inline(), func_ov052_0215b678_inline(), func_ov052_0215b630_inline(),
-        func_ov052_0215b668_inline(), func_ov052_0215b640_inline(), func_ov052_0215b650_inline(), func_ov052_0215b658_inline(), func_ov052_0215b6a8_inline(),
+        func_ov052_0215b6b8_inline(), func_ov052_0215b6c8_inline(), func_ov052_0215b6d0_inline(),
+        func_ov052_0215b6d8_inline(), func_ov052_0215b6e0_inline(), func_ov052_0215b6e8_inline(),
+        func_ov052_0215b6f0_inline(), func_ov052_0215b6f8_inline(), func_ov052_0215b720_inline(),
+        func_ov052_0215b698_inline(), func_ov052_0215b690_inline(), func_ov052_0215b688_inline(),
+        func_ov052_0215b620_inline(), func_ov052_0215b678_inline(), func_ov052_0215b630_inline(),
+        func_ov052_0215b668_inline(), func_ov052_0215b640_inline(), func_ov052_0215b650_inline(),
+        func_ov052_0215b658_inline(), func_ov052_0215b6a8_inline(),
     };
     (this->*data_ov052_0215c960[mUnk_64])();
     return 1;

@@ -974,11 +974,11 @@ s32 UnkStruct_0213250c::func_v9() {
     if (mUnk_576 != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         UnkStruct_020194e0 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_35c);
+        p->DrawWithScale(&mUnk_35c);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         UnkStruct_020194e0 *p = &mUnk_3f4;
-        p->func_v3(&mUnk_35c);
+        p->DrawWithScale(&mUnk_35c);
     }
     func_ov018_0212fb84();
     return 1;

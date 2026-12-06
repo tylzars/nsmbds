@@ -854,9 +854,9 @@ class MultiDie {
 public:
     MultiDie();
     ~MultiDie();
-    virtual void func_v0(UnkStruct_020391e8 a);
-    virtual void func_v1();
-    virtual s32 func_v2();
+    virtual void DrawDieImage(UnkStruct_020391e8 a);
+    virtual void AdvanceState();
+    virtual s32 GetOffscreenPosY();
     void StartMoveOffLeft();
     void StartMoveToColumn(s32 a);
     s32 CompareByRepeats(MultiDie *a);
@@ -1140,14 +1140,14 @@ struct ScreenPoint {
 
 class UnkStruct_0211b7ec {
 public:
-    virtual BOOL func_v0(Missile *a) = 0;
+    virtual BOOL TryContactMissile(Missile *a) = 0;
 };
 
 class Supply : public UnkStruct_0211b7ec {
 public:
     Supply();
     ~Supply();
-    virtual BOOL func_v0(Missile *a);
+    virtual BOOL TryContactMissile(Missile *a);
     void DrawSequences();
     void AdvanceHandlerFuncAndSequences();
     void Init(ScreenPoint *a);
@@ -1229,7 +1229,7 @@ typedef void (Thrower::*Unk0210beb4Fn)();
 class Thrower : public UnkStruct_0211b7ec {
 public:
     Thrower();
-    virtual BOOL func_v0(Missile *a);
+    virtual BOOL TryContactMissile(Missile *a);
     virtual ~Thrower();
     void ResolveSupplyContacts();
     void RefreshModelMatrix();

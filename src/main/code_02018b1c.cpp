@@ -106,7 +106,7 @@ void UnkStruct_02019948::func_02019928() {
     ((void (*)(UnkStruct_02019948 *)) NNS_G3dGlbFlushP)(this);
 }
 
-void UnkStruct_02019948::func_v3(Vec3 *a) {
+void UnkStruct_02019948::DrawWithScale(Vec3 *a) {
     MI_Copy36B(&mUnk_60, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
@@ -117,7 +117,7 @@ void UnkStruct_02019948::func_v3(Vec3 *a) {
     func_02019934();
 }
 
-void UnkStruct_02019948::func_v4(MtxFx43 *a, Vec3 *b) {
+void UnkStruct_02019948::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
     MI_Copy36B(a, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&a->mRows[3]);
@@ -128,7 +128,7 @@ void UnkStruct_02019948::func_v4(MtxFx43 *a, Vec3 *b) {
     func_02019934();
 }
 
-void UnkStruct_02019948::func_v5() {
+void UnkStruct_02019948::DrawWithoutTransformSetup() {
     func_02019934();
 }
 
@@ -236,19 +236,19 @@ BOOL UnkStruct_020194e0::func_02019530(NNSG3dResFileHeader *a, void *b, u32 c, s
     return 1;
 }
 
-void UnkStruct_020194e0::func_v3(Vec3 *a) {
+void UnkStruct_020194e0::DrawWithScale(Vec3 *a) {
     mUnk_a0->mFrame = mUnk_90.mUnk_04;
-    UnkStruct_02019948::func_v3(a);
+    UnkStruct_02019948::DrawWithScale(a);
 }
 
-void UnkStruct_020194e0::func_v4(MtxFx43 *a, Vec3 *b) {
+void UnkStruct_020194e0::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
     mUnk_a0->mFrame = mUnk_90.mUnk_04;
-    UnkStruct_02019948::func_v4(a, b);
+    UnkStruct_02019948::DrawWithMatrixAndScale(a, b);
 }
 
-void UnkStruct_020194e0::func_v5() {
+void UnkStruct_020194e0::DrawWithoutTransformSetup() {
     mUnk_a0->mFrame = mUnk_90.mUnk_04;
-    UnkStruct_02019948::func_v5();
+    UnkStruct_02019948::DrawWithoutTransformSetup();
 }
 
 void UnkStruct_020194e0::func_02019440(s32 a, s32 b, s32 c, u16 d) {
@@ -325,31 +325,31 @@ void UnkStruct_02018fb8::func_0201925c(Unk02018fb8B *a) {
     a->mUnk_04 = 0;
 }
 
-void UnkStruct_02018fb8::func_v3(Vec3 *a) {
+void UnkStruct_02018fb8::DrawWithScale(Vec3 *a) {
     NNSG3dAnmObj *p = mUnk_a0[mUnk_c0].mUnk_00;
     NNSG3dAnmObj *q = mUnk_a0[mUnk_c1].mUnk_00;
     p->mFrame = mUnk_90.mUnk_04;
     p->mRatio = mUnk_b8;
     q->mRatio = 0x1000 - mUnk_b8;
-    UnkStruct_02019948::func_v3(a);
+    UnkStruct_02019948::DrawWithScale(a);
 }
 
-void UnkStruct_02018fb8::func_v4(MtxFx43 *a, Vec3 *b) {
+void UnkStruct_02018fb8::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
     NNSG3dAnmObj *p = mUnk_a0[mUnk_c0].mUnk_00;
     NNSG3dAnmObj *q = mUnk_a0[mUnk_c1].mUnk_00;
     p->mFrame = mUnk_90.mUnk_04;
     p->mRatio = mUnk_b8;
     q->mRatio = 0x1000 - mUnk_b8;
-    UnkStruct_02019948::func_v4(a, b);
+    UnkStruct_02019948::DrawWithMatrixAndScale(a, b);
 }
 
-void UnkStruct_02018fb8::func_v5() {
+void UnkStruct_02018fb8::DrawWithoutTransformSetup() {
     NNSG3dAnmObj *p = mUnk_a0[mUnk_c0].mUnk_00;
     NNSG3dAnmObj *q = mUnk_a0[mUnk_c1].mUnk_00;
     p->mFrame = mUnk_90.mUnk_04;
     p->mRatio = mUnk_b8;
     q->mRatio = 0x1000 - mUnk_b8;
-    UnkStruct_02019948::func_v5();
+    UnkStruct_02019948::DrawWithoutTransformSetup();
 }
 
 void UnkStruct_02018fb8::func_02019138() {

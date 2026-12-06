@@ -434,9 +434,9 @@ s32 UnkStruct_0211baac::func_v23() {
     if (UnkStruct_020b9698::func_v23() == 0) {
         return 0;
     }
-    if (data_0208b614->func_v5() != 0) {
+    if (data_0208b614->IsFadeClear() != 0) {
         data_ov129_0211ba48 = 0;
-    } else if (data_0208b614->func_v7() != 0) {
+    } else if (data_0208b614->IsFading() != 0) {
         data_ov129_0211ba48 = 1;
     }
     if (data_ov129_0211ba48 != 0) {
@@ -556,7 +556,7 @@ s32 IsPlayerOnOtherSide(s32 player) {
     return (player & 1) != 0;
 }
 
-void FallOutMarker::func_v3(UnkStruct_020391e8 *startPos, s16 imageIndex) {
+void FallOutMarker::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 imageIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     s32 clampedColumn = mPos.mUnk_04;
@@ -581,7 +581,7 @@ void FallOutMarker::func_v3(UnkStruct_020391e8 *startPos, s16 imageIndex) {
     mTimer = 0x5a;
 }
 
-void FallOutMarker::func_v1() {
+void FallOutMarker::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         if (mImageIndex == 2) {
             return;
@@ -602,7 +602,7 @@ void FallOutMarker::func_v1() {
     mPos.mUnk_08 += mVelocity.mUnk_08;
 }
 
-void FallOutMarker::func_v2() {
+void FallOutMarker::DrawLiveItem() {
     s32 swayedColumn =
         mPos.mUnk_04 + (s32) (((s64) mSwayAmplitude * data_02080304[((u16) mSwayAngle >> 4) * 2] + 0x800) >> 12);
     DrawEntriesOnBoth(data_ov127_020b387c[mImageIndex], (swayedColumn >> 12) + 23, mPos.mUnk_08 >> 12, -1, -1);

@@ -250,7 +250,7 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
         UnkStruct_02039208 carriedPos(mUnk_5c);
         carriedPos.y += 0x40000;
         carriedPos.z = -0x80000;
-        carried->func_v60(&carriedPos);
+        carried->StartApproachTargetPosAndFlag(&carriedPos);
     } else if (mCurrentFuncStep != -1) {
         if ((((UnkStruct_021284e8 *) mCarried)->mUnk_77c & 0x80000) != 0) {
             SetCurrentFunc(&SegmentChain::AdvanceCarryUntilTimer, 0);
@@ -269,7 +269,7 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
         UnkStruct_02039208 carryPos(mCarryOffset);
         carryPos.x += mUnk_5c.x;
         carryPos.y += mUnk_5c.y;
-        ((UnkStruct_021284e8 *) mCarried)->func_v36(this, &carryPos, 0, mParams->mUnk_04);
+        ((UnkStruct_021284e8 *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mUnk_04);
         mTimer--;
         if (mTimer == 0) {
             SetCurrentFunc(&SegmentChain::AdvanceCarryToTargetAngle, 0);
@@ -293,7 +293,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
         } else {
             carryPos.x += mUnk_5c.x;
             carryPos.y += mUnk_5c.y;
-            carried->func_v36(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
             func_02012314(0x116, &mUnk_5c);
         }
     }
@@ -315,12 +315,12 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
         if ((data_ov000_020cadb4[carriedSlot] == gPrevZoom[carriedSlot] || mTimer == 0) && mTimer <= 0x62) {
             carryPos.x += mUnk_5c.x;
             carryPos.y += mUnk_5c.y;
-            carried->func_v36(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
             SetCurrentFunc(&SegmentChain::AdvanceSquashGrowth, 0);
         } else {
             carryPos.x += mUnk_5c.x;
             carryPos.y += mUnk_5c.y;
-            carried->func_v36(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
         }
     }
     return 1;
@@ -337,7 +337,8 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
         mSquashAmount += 0x1000;
         mTimer--;
         if (mTimer == 0) {
-            carried->func_v37(this, mParams->mUnk_00, mTiltAngle, mParams->mUnk_04, 0, 1, mParams->mUnk_06);
+            carried->TryLaunchFromCarriedState(this, mParams->mUnk_00, mTiltAngle, mParams->mUnk_04, 0, 1,
+                                               mParams->mUnk_06);
             func_02012290(((u32 *) data_ov010_02122630)[func_02020260(mCarriedSlot)], &mUnk_5c);
             {
                 UnkStruct_02039208 tipPos(mUnk_5c.x + mTipOffset.mUnk_04, mUnk_5c.y + mTipOffset.mUnk_08,
@@ -356,7 +357,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
             if (mTiltAngle == 0) {
                 carryPos.x -= 0x8000;
             }
-            carried->func_v36(this, &carryPos, mTiltAngle, mParams->mUnk_04);
+            carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
         }
     }
     return 1;

@@ -359,7 +359,7 @@ s32 UnkStruct_020e561c::func_v3() {
     return 1;
 }
 
-void UnkStruct_020e582c::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
+void UnkStruct_020e582c::StartAtPosWithAmount(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -372,7 +372,7 @@ void UnkStruct_020e582c::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, 
     mTimer = 80;
 }
 
-void UnkStruct_020e582c::func_v1() {
+void UnkStruct_020e582c::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -382,7 +382,7 @@ void UnkStruct_020e582c::func_v1() {
     }
 }
 
-void UnkStruct_020e582c::func_v2() {
+void UnkStruct_020e582c::DrawLiveItem() {
     if (mTimer >= 64) {
         return;
     }
@@ -414,7 +414,7 @@ void UnkStruct_020e582c::func_v2() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e5864::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
+void UnkStruct_020e5864::StartAtPosWithAmount(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -427,7 +427,7 @@ void UnkStruct_020e5864::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, 
     mTimer = 64;
 }
 
-void UnkStruct_020e5864::func_v1() {
+void UnkStruct_020e5864::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -435,7 +435,7 @@ void UnkStruct_020e5864::func_v1() {
     func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e5864::func_v2() {
+void UnkStruct_020e5864::DrawLiveItem() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
@@ -463,7 +463,7 @@ void UnkStruct_020e5864::func_v2() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e589c::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
+void UnkStruct_020e589c::StartAtPosWithAmount(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -476,7 +476,7 @@ void UnkStruct_020e589c::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, 
     mTimer = 64;
 }
 
-void UnkStruct_020e589c::func_v1() {
+void UnkStruct_020e589c::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -484,7 +484,7 @@ void UnkStruct_020e589c::func_v1() {
     func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e589c::func_v2() {
+void UnkStruct_020e589c::DrawLiveItem() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
@@ -512,7 +512,7 @@ void UnkStruct_020e589c::func_v2() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e58d4::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void UnkStruct_020e58d4::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     s32 clampedHorizontal = mPos.mUnk_04;
@@ -532,7 +532,7 @@ void UnkStruct_020e58d4::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) 
     mTimer = 90;
 }
 
-void UnkStruct_020e58d4::func_v1() {
+void UnkStruct_020e58d4::UpdateLiveItem() {
     mSwayAngle += 512;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mUnk_08 -= 64;
@@ -546,7 +546,7 @@ void UnkStruct_020e58d4::func_v1() {
     mPos.mUnk_08 += mVelocity.mUnk_08;
 }
 
-void UnkStruct_020e58d4::func_v2() {
+void UnkStruct_020e58d4::DrawLiveItem() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
@@ -617,9 +617,9 @@ void UnkStruct_020391e8::StartFallOutCounterRemoveToken(s16 playerIndex) {
     OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2748)->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
-void UnkStruct_020e5954::func_v0(Unk020bbb7cA *request) {
+void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {
     UnkStruct_020391e8 startPos = request->mUnk_00;
-    func_v3(&startPos, request->mUnk_0c, request->mUnk_0e);
+    StartAtPosWithAmount(&startPos, request->mUnk_0c, request->mUnk_0e);
 }
 
 void UnkStruct_020bba38::func_ov129_020e5910(UnkStruct_020391e8 *b, s16 c, s16 d) {

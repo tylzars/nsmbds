@@ -20,25 +20,25 @@ struct Unk02022d98 {
 class UnkStruct_02021eb8 : public UnkStruct_02021ae8 {
 public:
     UnkStruct_02021eb8();
-    virtual void func_v0(Unk02021bf0 *b);
-    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+    virtual void InitStartedRecord(Unk02021bf0 *b);
+    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
 
     /* 04 */ s16 mUnk_04;
 };
 
 class UnkStruct_02021d20 : public UnkStruct_02021ae8 {
 public:
-    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
 };
 
 class UnkStruct_02021e00 : public UnkStruct_02021eb8 {
 public:
-    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
 };
 
 class UnkStruct_02021d78 : public UnkStruct_02021ae8 {
 public:
-    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
 };
 
 struct Unk02021eb8 {

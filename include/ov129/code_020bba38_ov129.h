@@ -17,9 +17,9 @@ class UnkStruct_020bba38;
 class UnkStruct_02119958 {
 public:
     UnkStruct_02119958() {}
-    virtual void func_v0(Unk020bbb7cA *a) = 0;
-    virtual void func_v1() = 0;
-    virtual void func_v2() = 0;
+    virtual void StartFromRecord(Unk020bbb7cA *a) = 0;
+    virtual void UpdateLiveItem() = 0;
+    virtual void DrawLiveItem() = 0;
     void RemoveFromOwnerList();
     void AddToOwnerList(UnkStruct_020bba38 *a);
 
@@ -35,9 +35,9 @@ class UnkStruct_020bbea0 : public UnkStruct_02119958 {
 public:
     UnkStruct_020bbea0();
     ~UnkStruct_020bbea0();
-    virtual void func_v0(Unk020bbb7cA *a);
-    virtual void func_v1();
-    virtual void func_v2();
+    virtual void StartFromRecord(Unk020bbb7cA *a);
+    virtual void UpdateLiveItem();
+    virtual void DrawLiveItem();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
     /* 20 */ UnkStruct_020391e8 mStartPos;
@@ -74,12 +74,12 @@ public:
 class UnkStruct_020bc97c {
 public:
     UnkStruct_020bc97c() {}
-    virtual void func_v0(s32 a, s32 b);
-    virtual void func_v1(s32 a);
-    virtual UnkStruct_020391e8 func_v2();
-    virtual UnkStruct_020391e8 func_v3();
-    virtual UnkStruct_020391e8 func_v4();
-    virtual UnkStruct_020391e8 func_v5();
+    virtual void InitForPlayerWithAmount(s32 a, s32 b);
+    virtual void GiveUpWithTally(s32 a);
+    virtual UnkStruct_020391e8 GetAmountPos();
+    virtual UnkStruct_020391e8 GetTouchPos();
+    virtual UnkStruct_020391e8 GetTallyPos();
+    virtual UnkStruct_020391e8 GetMarkerPos();
     void StartTokensFromAmountToTally(s32 a);
     void StartTokensFromAmountToTallyOrSound(s32 a);
     void RemoveFromTally(s32 a);

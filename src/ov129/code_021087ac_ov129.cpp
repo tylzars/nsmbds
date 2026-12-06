@@ -942,7 +942,7 @@ BOOL Thrower::IsAmmoCountShown() {
     return 1;
 }
 
-BOOL Thrower::func_v0(Missile *missilePtr) {
+BOOL Thrower::TryContactMissile(Missile *missilePtr) {
     if (mHandlerFunc == gNopHandlerInContactFunc) {
         return 0;
     }
@@ -986,10 +986,10 @@ void Thrower::DrawModelsAndMarkers() {
     RefreshModelMatrix();
     Vec3 modelScale = gPlayerModelScale;
     if ((mBlinkRemaining & 15) < 8) {
-        mBodyModel.func_v3(&modelScale);
+        mBodyModel.DrawWithScale(&modelScale);
         s32 v3 = 30;
         NNS_G3dGeBufferOP_N(20, &v3, 1);
-        mHeadModel.func_v4();
+        mHeadModel.DrawWithoutTransformSetup();
     }
     NNS_G3dGeFlushBuffer();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
@@ -1211,7 +1211,7 @@ void Missile::Start(UnkStruct_02039208 *startPosPtr, UnkStruct_02039208 *targetP
 BOOL Missile::TryContactTargets() {
     Supply *supplyPtr = gTargetListHead;
     while (supplyPtr != NULL) {
-        if (supplyPtr->func_v0(this) != 0) {
+        if (supplyPtr->TryContactMissile(this) != 0) {
             return 1;
         }
         supplyPtr = supplyPtr->mNext;
@@ -1363,7 +1363,7 @@ void Supply::AddToTargetList() {
 
 Supply::Supply() : mHandlerFunc(0) {}
 
-BOOL Supply::func_v0(Missile *missilePtr) {
+BOOL Supply::TryContactMissile(Missile *missilePtr) {
     if (mHandlerFunc != gAdvanceTouchNearInMissileFunc) {
         return 0;
     }
@@ -1711,9 +1711,9 @@ void Thrower::ResolveSupplyContacts() {
     }
 }
 
-void UnkStruct_0210921c::func_v0(Unk020bbb7cA *tokenRequestPtr) {
+void UnkStruct_0210921c::StartFromRecord(Unk020bbb7cA *tokenRequestPtr) {
     UnkStruct_020391e8 tokenPos = tokenRequestPtr->mUnk_00;
-    func_v3(&tokenPos, tokenRequestPtr->mUnk_0c, tokenRequestPtr->mUnk_0e);
+    StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mUnk_0c, tokenRequestPtr->mUnk_0e);
 }
 
 void UnkStruct_020bba38::func_ov129_021091d8(UnkStruct_020391e8 *posPtr, s16 playerIndex, s16 amount) {
@@ -1725,7 +1725,7 @@ void UnkStruct_020bba38::func_ov129_021091d8(UnkStruct_020391e8 *posPtr, s16 pla
     StartFirstFreeSlot(&tokenRequest);
 }
 
-void ScoreToken::func_v3(UnkStruct_020391e8 *posPtr, s16 playerIndex, s16 amount) {
+void ScoreToken::StartAtPosWithAmount(UnkStruct_020391e8 *posPtr, s16 playerIndex, s16 amount) {
     mPos.mUnk_04 = posPtr->mUnk_04;
     mPos.mUnk_08 = posPtr->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -1738,7 +1738,7 @@ void ScoreToken::func_v3(UnkStruct_020391e8 *posPtr, s16 playerIndex, s16 amount
     mTimer = 64;
 }
 
-void ScoreToken::func_v1() {
+void ScoreToken::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -1746,7 +1746,7 @@ void ScoreToken::func_v1() {
     func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void ScoreToken::func_v2() {
+void ScoreToken::DrawLiveItem() {
     s32 screenColumn = mPos.mUnk_04 - 8 >> 12;
     s32 screenRow = mPos.mUnk_08 >> 12;
     if (mAmount > 9) {

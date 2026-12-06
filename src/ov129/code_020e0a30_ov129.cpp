@@ -1145,7 +1145,7 @@ void UnkStruct_020e0b50::DrawSegmentsInRow() {
     }
 }
 
-void CounterAddToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void CounterAddToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -1156,7 +1156,7 @@ void CounterAddToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mTimer = 64;
 }
 
-void CounterAddToken::func_v1() {
+void CounterAddToken::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         AddToCounterIfLive(mPlayerIndex, 1);
         StartBlinkingIfLive(mPlayerIndex, 4);
@@ -1166,7 +1166,7 @@ void CounterAddToken::func_v1() {
     func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void CounterAddToken::func_v2() {
+void CounterAddToken::DrawLiveItem() {
     s32 screenHorizontal = mPos.mUnk_04 >> 12;
     s32 screenVertical = mPos.mUnk_08 >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
@@ -1197,7 +1197,7 @@ void CounterAddToken::func_v2() {
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mUnk_04 >> 12, (mTargetPos.mUnk_08 - 32768) >> 12, 0);
 }
 
-void CounterRemoveToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void CounterRemoveToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -1209,7 +1209,7 @@ void CounterRemoveToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) 
     RemoveFromCounterIfLive(mPlayerIndex, 1);
 }
 
-void CounterRemoveToken::func_v1() {
+void CounterRemoveToken::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -1217,7 +1217,7 @@ void CounterRemoveToken::func_v1() {
     func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void CounterRemoveToken::func_v2() {
+void CounterRemoveToken::DrawLiveItem() {
     s32 screenHorizontal = mPos.mUnk_04 >> 12;
     s32 screenVertical = mPos.mUnk_08 >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);

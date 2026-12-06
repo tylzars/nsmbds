@@ -263,7 +263,7 @@ void UnkStruct_02133a9c::func_v49() {
         UnkStruct_02039208 v((const Vec3 *) &t->x);
         v = v;
         if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &data_ov016_02133c40) && mUnk_960 != 0) {
-            p->func_v46();
+            p->EnterDefaultAction();
             p->TryJumpWithSpeed(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
             s32 x = p->mUnk_b4 >> 2;
             s32 y = x < 0 ? -x : x;
@@ -384,7 +384,7 @@ void UnkStruct_02133a9c::func_v50() {
         UnkStruct_021284e8 *r = func_02020608(mUnk_981);
         mUnk_928 = r->mUnk_cc.y;
         mUnk_92c = v.y;
-        r->func_v45(1);
+        r->TryEnterInertAction(1);
         SetCurrentFunc(&data_ov016_02133c10);
         mUnk_4b8 = 1;
         mUnk_95a = 0;
@@ -1144,7 +1144,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
         mCurrentFuncStep = s + 1;
         UnkStruct_021284e8 *p = func_02020608(mUnk_981);
         mUnk_983 = mUnk_981;
-        p->func_v46();
+        p->EnterDefaultAction();
         UnkStruct_02039208 v;
         {
             UnkStruct_02039208 *a = &p->mUnk_5c;
@@ -1695,7 +1695,7 @@ void UnkStruct_02133a9c::RefreshNodePositionsAfterDraw() {
     func_020448b4(&data_0208b6e8, b.mUnk_04);
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mUnk_4bc.mUnk_60 = data_0208b6e8;
-    mUnk_4bc.func_v3(&c);
+    mUnk_4bc.DrawWithScale(&c);
     mUnk_3f4.func_0201972c(1, &m);
     {
         Vec3 t = data_ov016_02133744;

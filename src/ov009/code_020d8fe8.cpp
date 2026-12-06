@@ -70,7 +70,7 @@ s32 UnkStruct_020d950c::func_v9() {
             UnkStruct_02039208 v2(mEntries[v1].mScale, mEntries[v1].mScale, mEntries[v1].mScale);
             func_02044814(&data_0208b6e8, mEntries[v1].mPos.x, mEntries[v1].mPos.y, mEntries[v1].mPos.z);
             func_02044888(&data_0208b6e8, mEntries[v1].mAngleX);
-            mUnk_120.func_v4(&data_0208b6e8, &v2);
+            mUnk_120.DrawWithMatrixAndScale(&data_0208b6e8, &v2);
         }
     }
     return TRUE;

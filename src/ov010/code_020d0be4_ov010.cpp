@@ -265,7 +265,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
                 func_02012398(0x163, &mUnk_5c);
                 v7 = 1;
             } else if (mMode == 7) {
-                collisionObject->func_v70();
+                collisionObject->StartEmitterTimer();
                 v7 = 2;
             } else if (mMode == 5) {
                 if (v3 == 3) {
@@ -1856,7 +1856,7 @@ s32 UnkStruct_020d0be4::func_v9() {
         func_020448b4(&data_0208b6e8, v2.mUnk_04);
         func_0204485c(&data_0208b6e8, v2.mUnk_08);
         mModelRender.mUnk_60 = data_0208b6e8;
-        mModelRender.func_v3(&mModelScale);
+        mModelRender.DrawWithScale(&mModelScale);
     }
     if (mKind == 4) {
         v1.x = mUnk_5c.x;
@@ -1871,7 +1871,7 @@ s32 UnkStruct_020d0be4::func_v9() {
         func_020448b4(&data_0208b6e8, v2.mUnk_04);
         func_0204485c(&data_0208b6e8, v2.mUnk_08);
         mModelAndAnimation.mUnk_60 = data_0208b6e8;
-        mModelAndAnimation.func_v3(&mScale);
+        mModelAndAnimation.DrawWithScale(&mScale);
         return 1;
     }
     u8 d = mUnk_5c9;

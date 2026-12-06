@@ -482,7 +482,7 @@ s32 UnkStruct_020bb3b4::func_v7() {
     if (UnkStruct_0203d2d0::func_v7() == 0) {
         return 0;
     }
-    if (data_0208b614->func_v5() != 0) {
+    if (data_0208b614->IsFadeClear() != 0) {
         if (func_0200a4c8(0, 8) != 0 || func_0200a4c8(0, 4) != 0 || func_0200a4c8(0, 1) != 0 ||
             func_0200a4c8(0, 2) != 0) {
             if (func_v28() != 0) {
@@ -507,7 +507,7 @@ s32 UnkStruct_020bb3b4::func_v7() {
     }
     AdvanceParticlePool();
     if (mUnk_68 == 0) {
-        if (data_0208b614->func_v5() == 0) {
+        if (data_0208b614->IsFadeClear() == 0) {
             return 0;
         }
     }

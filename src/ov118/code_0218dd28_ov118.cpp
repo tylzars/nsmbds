@@ -164,7 +164,7 @@ void UnkStruct_0218ff00::AdvanceState1And3() {
     if (v2 == 0) {
         UnkStruct_021284e8 *v3 = mUnk_528;
         if (FindKind1Object(0) == v3) {
-            if (v3->func_v49() != 1) {
+            if (v3->RequestStop() != 1) {
                 return;
             }
             mStep = 1;
@@ -225,7 +225,7 @@ void UnkStruct_0218ff00::AdvanceState1And3() {
         mUnk_9c.mUnk_06 = gAngleBySide[mUnk_2bd];
         if (mUnk_5da >= 0) {
             mUnk_528->mUnk_2bd = mUnk_528->mUnk_2bd ^ 1;
-            mUnk_528->func_v46();
+            mUnk_528->EnterDefaultAction();
         }
         if (mUnk_5da == 0) {
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 4;
@@ -246,7 +246,7 @@ void UnkStruct_0218ff00::AdvanceState1And3() {
     mTargetPos.x = mJointPos.x;
     mTargetPos.z =
         (s32) ((s64) mUnk_5cc * data_02080304[((u16) mUnk_9c.mUnk_06 >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
-    mUnk_528->func_v47(ComputeSineFactor(0x20000, mUnk_9c.mUnk_06), &mTargetAngle, &mTargetPos);
+    mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mUnk_9c.mUnk_06), &mTargetAngle, &mTargetPos);
 }
 
 void UnkStruct_0218ff00::EnterState2() {
@@ -400,7 +400,7 @@ s32 UnkStruct_0218ff00::func_v9() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3(&mScale);
+    mUnk_3f4.DrawWithScale(&mScale);
     ComputeJointPos();
     return TRUE;
 }

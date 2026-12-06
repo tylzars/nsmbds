@@ -62,7 +62,7 @@ void UnkStruct_021821b4::func_ov088_0217f258() {
     }
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3(&mScale);
+    mUnk_3f4.DrawWithScale(&mScale);
 }
 
 BOOL UnkStruct_021821b4::SetCurrentFunc(Unk021821b4FnA newFunc, s32 b) {

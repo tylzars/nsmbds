@@ -98,7 +98,7 @@ BOOL UnkStruct_02170528::func_ov054_02166cb8() {
     func_02044814(&data_0208b6e8, mUnk_b0.x, mUnk_b0.y, mUnk_b0.z);
     mUnk_04.mUnk_60 = data_0208b6e8;
     UnkStruct_020194e0 *v1 = &mUnk_04;
-    v1->func_v3(&mUnk_c0);
+    v1->DrawWithScale(&mUnk_c0);
     return 1;
 }
 

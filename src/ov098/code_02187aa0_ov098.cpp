@@ -105,12 +105,12 @@ s32 UnkStruct_0218972c::func_v9() {
     drawPos.z = mUnk_5c.z + 0x10000;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     mRopeEndNsbmd.mUnk_60 = data_0208b6e8;
-    mRopeEndNsbmd.func_v3(&mScale);
+    mRopeEndNsbmd.DrawWithScale(&mScale);
     drawPos.x = mCurve.mUnk_14.mUnk_04;
     drawPos.y = mCurve.mUnk_14.mUnk_08 - 0x5000;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     mRopeEndNsbmd.mUnk_60 = data_0208b6e8;
-    mRopeEndNsbmd.func_v3(&mScale);
+    mRopeEndNsbmd.DrawWithScale(&mScale);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     drawPos.x = mUnk_5c.x;

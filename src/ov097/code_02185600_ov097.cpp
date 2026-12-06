@@ -280,4 +280,3 @@ BOOL func_ov097_02185790(void) {
     func_02009c64(0x551, 0);
     return TRUE;
 }
-

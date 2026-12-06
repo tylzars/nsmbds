@@ -3,7 +3,7 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "ov129/unk_types.h"
 
-void UnkStruct_020bc97c::func_v0(s32 a, s32 b) {
+void UnkStruct_020bc97c::InitForPlayerWithAmount(s32 a, s32 b) {
     gPlayerCounters[b] = this;
     mPlayerIndex = b;
     mAmount = a;
@@ -117,9 +117,9 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     if (v10 >= 16) {
         return;
     }
-    func_v1(1);
+    GiveUpWithTally(1);
     {
-        UnkStruct_020391e8 v11 = func_v2();
+        UnkStruct_020391e8 v11 = GetAmountPos();
         OpenButton(22, 128, v11.mUnk_08 >> 12, mLayer, -1, 14);
     }
     mGiveUpTimer = 90;

@@ -152,7 +152,7 @@ s32 UnkStruct_02143b04::func_v9() {
     } else {
         mUnk_3f4.mUnk_04.mFlag = mUnk_3f4.mUnk_04.mFlag & ~4;
     }
-    mUnk_3f4.func_v3(&mScale);
+    mUnk_3f4.DrawWithScale(&mScale);
     mUnk_3f4.func_020196dc(1, &mUnk_4a4);
     mUnk_4a4.func_ov128_020c0abc_inline(mUnk_5c);
     return TRUE;

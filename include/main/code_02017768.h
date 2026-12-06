@@ -9,8 +9,8 @@ class UnkStruct_02018160 : public UnkStruct_02016614 {
 public:
     UnkStruct_02018160();
     virtual ~UnkStruct_02018160();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
     void func_02018170(u32 a);
 
     /* 24 */ u16 mUnk_24[2];

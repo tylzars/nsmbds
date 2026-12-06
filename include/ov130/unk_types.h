@@ -71,8 +71,8 @@ class UnkStruct_0212497c {
 public:
     UnkStruct_0212497c();
     virtual ~UnkStruct_0212497c();
-    virtual void func_v2();
-    virtual void func_v3();
+    virtual void UpdateItem();
+    virtual void DrawItem();
     void func_ov130_02124794();
     void func_ov130_021247b8();
     BOOL func_ov130_021247e4(s32 a);
@@ -122,14 +122,14 @@ class UnkStruct_02136170 : public UnkStruct_02023920 {
 public:
     UnkStruct_02136170();
     virtual ~UnkStruct_02136170();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a, s32 b);
-    virtual s32 func_v4(s32 a, s32 b);
-    virtual s32 func_v5();
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
+    virtual void UpdateFade();
+    virtual s32 StartFadeIn(s32 a, s32 b);
+    virtual s32 StartFadeOut(s32 a, s32 b);
+    virtual s32 IsFadeClear();
+    virtual s32 IsFaded();
+    virtual s32 IsFading();
+    virtual void SetFaded();
+    virtual void SetFadeClear();
     void func_ov130_02135230(s32 a);
     void func_ov130_021352a0();
     void func_ov130_021353f8();
@@ -182,7 +182,7 @@ class UnkStruct_021246cc : public UnkStruct_0212497c {
 public:
     UnkStruct_021246cc();
     virtual ~UnkStruct_021246cc();
-    virtual void func_v2();
+    virtual void UpdateItem();
     void func_ov130_021244e8(UnkStruct_020391e8 *a, s32 b);
     void func_ov130_0212456c(UnkStruct_020391e8 *a, s32 b);
     BOOL func_ov130_021245d0(s32 a);
@@ -202,7 +202,7 @@ class UnkStruct_021366b0 : public UnkStruct_021246cc {
 public:
     UnkStruct_021366b0();
     virtual ~UnkStruct_021366b0();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02136560(s32 a);
     BOOL func_ov130_021365c8(s32 a);
     void func_ov130_02136630(s32 a, s32 b, s32 c, s32 d);
@@ -215,7 +215,7 @@ class UnkStruct_021364f8 : public UnkStruct_0212497c {
 public:
     UnkStruct_021364f8();
     virtual ~UnkStruct_021364f8();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_0213640c(s32 a);
     BOOL func_ov130_02136424();
     void func_ov130_021364a0(s32 a, s32 b, s32 c);
@@ -227,7 +227,7 @@ class UnkStruct_02124000 : public UnkStruct_021246cc {
 public:
     UnkStruct_02124000();
     virtual ~UnkStruct_02124000();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02123e18();
     void func_ov130_02123f80(s32 a, s32 b, s32 c, s32 d);
 
@@ -242,8 +242,8 @@ class UnkStruct_02124450 : public UnkStruct_021246cc {
 public:
     UnkStruct_02124450();
     virtual ~UnkStruct_02124450();
-    virtual void func_v2();
-    virtual void func_v3();
+    virtual void UpdateItem();
+    virtual void DrawItem();
     void func_ov130_02124248(s32 a);
     BOOL func_ov130_021242c4(s32 a);
     void func_ov130_021243c4(s16 a, s16 b, s32 c, u8 d);
@@ -262,8 +262,8 @@ class UnkStruct_021241bc : public UnkStruct_021246cc {
 public:
     UnkStruct_021241bc();
     virtual ~UnkStruct_021241bc();
-    virtual void func_v2();
-    virtual void func_v3();
+    virtual void UpdateItem();
+    virtual void DrawItem();
     void func_ov130_02124088();
     void func_ov130_02124154(s16 a, s16 b, u8 c, u8 d);
 
@@ -279,7 +279,7 @@ class UnkStruct_021276b4 : public UnkStruct_021246cc {
 public:
     UnkStruct_021276b4();
     virtual ~UnkStruct_021276b4();
-    virtual void func_v3();
+    virtual void DrawItem();
     BOOL func_ov130_021275d8();
     void func_ov130_0212764c(s32 a);
 
@@ -290,7 +290,7 @@ class UnkStruct_02127570 : public UnkStruct_021246cc {
 public:
     UnkStruct_02127570();
     virtual ~UnkStruct_02127570();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_0212752c();
 
     /* 40 */ s32 mUnk_40;
@@ -303,7 +303,7 @@ class UnkStruct_02128218 : public UnkStruct_021246cc {
 public:
     UnkStruct_02128218();
     virtual ~UnkStruct_02128218();
-    virtual void func_v3();
+    virtual void DrawItem();
     BOOL func_ov130_02128134();
     void func_ov130_021281a8(s32 a);
 
@@ -355,8 +355,8 @@ class UnkStruct_02128cac : public UnkStruct_021246cc {
 public:
     UnkStruct_02128cac();
     virtual ~UnkStruct_02128cac();
-    virtual void func_v2();
-    virtual void func_v3();
+    virtual void UpdateItem();
+    virtual void DrawItem();
     void func_ov130_02128ab4(s32 a);
     BOOL func_ov130_02128b14(s32 a);
     void func_ov130_02128c68();
@@ -368,7 +368,7 @@ class UnkStruct_02128a4c : public UnkStruct_021246cc {
 public:
     UnkStruct_02128a4c();
     virtual ~UnkStruct_02128a4c();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_0212893c();
     void func_ov130_02128968(s32 a, s32 b);
     void func_ov130_02128a04(s32 a);
@@ -381,7 +381,7 @@ class UnkStruct_0212aec4 : public UnkStruct_021246cc {
 public:
     UnkStruct_0212aec4();
     virtual ~UnkStruct_0212aec4();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_0212a430(s32 a, s32 b, s32 c);
     void func_ov130_0212a478(u8 *a);
     BOOL func_ov130_0212a4cc();
@@ -412,7 +412,7 @@ class UnkStruct_0212a3c8 : public UnkStruct_021246cc {
 public:
     UnkStruct_0212a3c8();
     virtual ~UnkStruct_0212a3c8();
-    virtual void func_v3();
+    virtual void DrawItem();
     BOOL func_ov130_0212a354(s32 a);
     void func_ov130_0212a388();
 
@@ -424,7 +424,7 @@ class UnkStruct_0212a2a0 : public UnkStruct_021246cc {
 public:
     UnkStruct_0212a2a0();
     virtual ~UnkStruct_0212a2a0();
-    virtual void func_v3();
+    virtual void DrawItem();
     BOOL func_ov130_0212a22c(s32 a);
     void func_ov130_0212a260();
 
@@ -436,7 +436,7 @@ class UnkStruct_0212de1c : public UnkStruct_021246cc {
 public:
     UnkStruct_0212de1c();
     virtual ~UnkStruct_0212de1c();
-    virtual void func_v3();
+    virtual void DrawItem();
     BOOL func_ov130_0212dc3c();
     BOOL func_ov130_0212dd28();
     void func_ov130_0212dd54();
@@ -450,7 +450,7 @@ class UnkStruct_0213288c : public UnkStruct_021246cc {
 public:
     UnkStruct_0213288c();
     virtual ~UnkStruct_0213288c();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02132844(s32 a);
 
     /* 40 */ s32 mUnk_40;
@@ -460,7 +460,7 @@ class UnkStruct_02132d44 : public UnkStruct_021246cc {
 public:
     UnkStruct_02132d44();
     virtual ~UnkStruct_02132d44();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02132cd0(s32 a, s32 b, s32 c);
 
     /* 40 */ s32 mUnk_40;
@@ -474,7 +474,7 @@ class UnkStruct_0213294c : public UnkStruct_021246cc {
 public:
     UnkStruct_0213294c();
     virtual ~UnkStruct_0213294c();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02132914(s32 a);
 };
 
@@ -482,7 +482,7 @@ class UnkStruct_02132210 : public UnkStruct_021246cc {
 public:
     UnkStruct_02132210();
     virtual ~UnkStruct_02132210();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_021321bc(s32 a);
 
     /* 40 */ s32 mUnk_40;
@@ -494,7 +494,7 @@ class UnkStruct_02132710 : public UnkStruct_021246cc {
 public:
     UnkStruct_02132710();
     virtual ~UnkStruct_02132710();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_0213266c();
     void func_ov130_021326ac(s32 a);
 
@@ -522,7 +522,7 @@ class UnkStruct_021323a8 : public UnkStruct_021246cc {
 public:
     UnkStruct_021323a8();
     virtual ~UnkStruct_021323a8();
-    virtual void func_v3();
+    virtual void DrawItem();
     BOOL func_ov130_021322e0(s32 a);
     void func_ov130_02132314();
     void func_ov130_02132354();
@@ -537,7 +537,7 @@ class UnkStruct_02132a54 : public UnkStruct_021246cc {
 public:
     UnkStruct_02132a54();
     virtual ~UnkStruct_02132a54();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02132a00(s32 a, s32 b);
 
     /* 40 */ s32 mUnk_40;
@@ -557,7 +557,7 @@ class UnkStruct_021363a4 : public UnkStruct_021246cc {
 public:
     UnkStruct_021363a4();
     virtual ~UnkStruct_021363a4();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02136234();
     void func_ov130_0213626c(s32 a);
     BOOL func_ov130_021362d4(s32 a);
@@ -570,13 +570,13 @@ class UnkStruct_021371a0 {
 public:
     UnkStruct_021371a0();
     virtual ~UnkStruct_021371a0();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a);
-    virtual void func_v4(s32 a);
-    virtual void func_v5(s32 a);
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8(s32 a);
+    virtual void SaveScreenState();
+    virtual s32 TryRestoreScreenState(s32 a);
+    virtual void PrintMainScreenMessage(s32 a);
+    virtual void PrintSubScreenMessage(s32 a);
+    virtual void HideMainScreenMessage();
+    virtual void HideSubScreenMessage();
+    virtual void StartSoundForPressedButton(s32 a);
     u8 func_ov130_02136ab8();
     u8 func_ov130_02136ec4();
     void func_ov130_02136a5c(s32 a);
@@ -610,12 +610,12 @@ class UnkStruct_0212da50 : public UnkStruct_021371a0 {
 public:
     UnkStruct_0212da50();
     virtual ~UnkStruct_0212da50();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a);
-    virtual void func_v4(s32 a);
-    virtual void func_v5(s32 a);
-    virtual void func_v6();
-    virtual void func_v7();
+    virtual void SaveScreenState();
+    virtual s32 TryRestoreScreenState(s32 a);
+    virtual void PrintMainScreenMessage(s32 a);
+    virtual void PrintSubScreenMessage(s32 a);
+    virtual void HideMainScreenMessage();
+    virtual void HideSubScreenMessage();
 
     /* 20f */ u8 pad_20f[0x1];
     /* 210 */ s16 mUnk_210;
@@ -638,7 +638,7 @@ class UnkStruct_0212dbb0 : public UnkStruct_021246cc {
 public:
     UnkStruct_0212dbb0();
     virtual ~UnkStruct_0212dbb0();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_0212daf8();
     void func_ov130_0212db58(s32 a);
 
@@ -650,13 +650,13 @@ class UnkStruct_021305c4 : public UnkStruct_021371a0 {
 public:
     UnkStruct_021305c4();
     virtual ~UnkStruct_021305c4();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a);
-    virtual void func_v4(s32 a);
-    virtual void func_v5(s32 a);
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8(s32 a);
+    virtual void SaveScreenState();
+    virtual s32 TryRestoreScreenState(s32 a);
+    virtual void PrintMainScreenMessage(s32 a);
+    virtual void PrintSubScreenMessage(s32 a);
+    virtual void HideMainScreenMessage();
+    virtual void HideSubScreenMessage();
+    virtual void StartSoundForPressedButton(s32 a);
     void func_ov130_021302f8();
 
     /* 20f */ u8 pad_20f[0x1];
@@ -671,7 +671,7 @@ class UnkStruct_02123c30 : public UnkStruct_02124000 {
 public:
     UnkStruct_02123c30();
     virtual ~UnkStruct_02123c30();
-    virtual void func_v3();
+    virtual void DrawItem();
     void func_ov130_02123b20(s32 a, s32 b, s32 c);
 
     /* 46 */ u8 pad_46[0x2];

@@ -58,7 +58,7 @@ void UnkStruct_020c3294::DrawModelIfVisible() {
     }
     NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 32767);
     NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, 17407);
-    mModelAndAnimation.func_v3(&gObjectDrawScale);
+    mModelAndAnimation.DrawWithScale(&gObjectDrawScale);
 }
 
 UnkStruct_02039208 *UnkStruct_020c3294::func_v0() {

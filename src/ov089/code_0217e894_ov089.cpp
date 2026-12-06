@@ -83,14 +83,14 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f5a4() {
         if (mUnk_6e8 == 0) {
             if (mUnk_6f2 != 0) {
                 UnkStruct_021284e8 *v1 = func_02020608(mUnk_6f4);
-                if (v1->func_v59() != 0) {
+                if (v1->TryClaimForApproach() != 0) {
                     mUnk_6e8 = 1;
                     UnkStruct_02039208 *v5 = &v1->mUnk_5c;
                     UnkStruct_02039208 v2 = *v5;
                     UnkStruct_02039208 v3 = v2;
                     v3.x = mUnk_5c.x;
                     v3.y = mUnk_5c.y + 0x18000;
-                    v1->func_v60(&v3);
+                    v1->StartApproachTargetPosAndFlag(&v3);
                     data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
                     data_ov000_020ca880 = data_ov000_020ca880 | 0x10;
                 }
@@ -210,7 +210,7 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f14c() {
         }
         if (mTimer == 0) {
             UnkStruct_021284e8 *v1 = func_02020608(mUnk_6f3);
-            if (v1->func_v37(this, 0x4000, (s16) -mUnk_6e4, 0x6000, 1, 1, 0x3c) != 0) {
+            if (v1->TryLaunchFromCarriedState(this, 0x4000, (s16) -mUnk_6e4, 0x6000, 1, 1, 0x3c) != 0) {
                 SetCurrentFunc(&data_ov089_0217fe60);
                 func_0201ec30(1);
                 if (func_02020260(mUnk_6f3) == 0) {
@@ -357,7 +357,7 @@ BOOL UnkStruct_0217fd20::func_v20() {
     mUnk_644.func_v2();
     if (mUnk_6d8 != 0) {
         UnkStruct_021284e8 *v1 = func_02020608(mUnk_6f3);
-        v1->func_v36(this, &mUnk_534, (s16) -mUnk_6e4, (s16) (mUnk_6e0 + 0x4400));
+        v1->TryEnterCarriedStateAtPoint(this, &mUnk_534, (s16) -mUnk_6e4, (s16) (mUnk_6e0 + 0x4400));
         Unk0217fd20B v2 = *(Unk0217fd20B *) &mUnk_08;
         u32 v3 = v2.mUnk_28;
         s32 v4;
@@ -378,7 +378,7 @@ s32 UnkStruct_0217fd20::func_v9() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mUnk_48c.mUnk_60 = data_0208b6e8;
-    mUnk_48c.func_v3(&mScale);
+    mUnk_48c.DrawWithScale(&mScale);
     mUnk_48c.func_020196dc(4, &mUnk_534);
     mUnk_48c.func_020196dc(8, &mUnk_544);
     return TRUE;

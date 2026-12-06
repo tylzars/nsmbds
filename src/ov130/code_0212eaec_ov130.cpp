@@ -146,7 +146,7 @@ s32 UnkStruct_02138d48::func_v6() {
             }
             break;
         case 1:
-            if (data_0208b614->func_v5() != 0) {
+            if (data_0208b614->IsFadeClear() != 0) {
                 if (mUnk_1cd != 4) {
                     mUnk_1ac = (func_0200e6f4() >> 16) % 120 + 120;
                     mUnk_1a8 = 0;
@@ -368,7 +368,7 @@ s32 UnkStruct_02138d48::func_v6() {
 
 s32 UnkStruct_02138d48::func_v9() {
     for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
-        mUnk_64[data_ov130_0213accc[v1 & 0xff]].func_v3();
+        mUnk_64[data_ov130_0213accc[v1 & 0xff]].DrawItem();
     }
     func_ov130_0212ef1c();
     func_ov130_0212ee64();

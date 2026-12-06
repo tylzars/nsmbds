@@ -21,7 +21,7 @@ UnkStruct_02023a8c::~UnkStruct_02023a8c() {}
 
 UnkStruct_02023a8c::UnkStruct_02023a8c() {}
 
-void UnkStruct_02023a8c::func_v2() {
+void UnkStruct_02023a8c::UpdateFade() {
     s32 a = mUnk_04;
     func_02023934();
     if (mUnk_04 != a) {
@@ -36,50 +36,50 @@ void UnkStruct_02023a8c::func_v2() {
     }
 }
 
-s32 UnkStruct_02023a8c::func_v3(s32 a, s32 b) {
+s32 UnkStruct_02023a8c::StartFadeIn(s32 a, s32 b) {
     if (a == 0) {
         mUnk_08 = -0x1000;
     } else {
         mUnk_08 = FX_Div(-0x1000, a << 12);
     }
-    return func_v5();
+    return IsFadeClear();
 }
 
-s32 UnkStruct_02023a8c::func_v4(s32 a, s32 b) {
+s32 UnkStruct_02023a8c::StartFadeOut(s32 a, s32 b) {
     if (a == 0) {
         mUnk_08 = 0x1000;
     } else {
         mUnk_08 = FX_Div(0x1000, a << 12);
     }
-    return func_v6();
+    return IsFaded();
 }
 
-s32 UnkStruct_02023a8c::func_v5() {
+s32 UnkStruct_02023a8c::IsFadeClear() {
     if (mUnk_04 == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_02023a8c::func_v6() {
+s32 UnkStruct_02023a8c::IsFaded() {
     if (mUnk_04 == 0x1000) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_02023a8c::func_v7() {
-    if (func_v5() == 0 && func_v6() == 0) {
+s32 UnkStruct_02023a8c::IsFading() {
+    if (IsFadeClear() == 0 && IsFaded() == 0) {
         return 1;
     }
     return 0;
 }
 
-void UnkStruct_02023a8c::func_v8() {
+void UnkStruct_02023a8c::SetFaded() {
     mUnk_04 = 0x1000;
 }
 
-void UnkStruct_02023a8c::func_v9() {
+void UnkStruct_02023a8c::SetFadeClear() {
     mUnk_04 = 0;
 }
 
@@ -96,7 +96,7 @@ UnkStruct_02023920::~UnkStruct_02023920() {}
 
 UnkStruct_02023920::UnkStruct_02023920() {}
 
-void UnkStruct_02023920::func_v2() {
+void UnkStruct_02023920::UpdateFade() {
     s32 a = mUnk_04;
     func_02023934();
     if (mUnk_04 != a) {

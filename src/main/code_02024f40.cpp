@@ -14,7 +14,7 @@ s32 UnkStruct_0203d330::func_v9() {
     s32 i;
     if (mUnk_64 != 0 && mUnk_79 != 0) {
         for (i = 0; i < 4; i++) {
-            mUnk_64[i].func_v3();
+            mUnk_64[i].DrawItem();
         }
     }
     if (mUnk_74 != 0 && mUnk_6c > 0) {

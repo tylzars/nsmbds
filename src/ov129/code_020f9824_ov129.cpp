@@ -1418,7 +1418,7 @@ void UnkStruct_020f9824::StartSinkingTokensByPenaltyByte() {
     }
 }
 
-void RisingToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void RisingToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -1429,7 +1429,7 @@ void RisingToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mTimer = 64;
 }
 
-void RisingToken::func_v1() {
+void RisingToken::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         StartBlinkingIfLive(mPlayerIndex, 3);
         RemoveFromOwnerList();
@@ -1439,7 +1439,7 @@ void RisingToken::func_v1() {
     }
 }
 
-void RisingToken::func_v2() {
+void RisingToken::DrawLiveItem() {
     s32 screenHorizontal = mPos.mUnk_04 >> 12;
     s32 screenVertical = mPos.mUnk_08 >> 12;
     if (screenVertical <= 8) {
@@ -1479,7 +1479,7 @@ void RisingToken::func_v2() {
                                0);
 }
 
-void SinkingToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void SinkingToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -1490,7 +1490,7 @@ void SinkingToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mTimer = 64;
 }
 
-void SinkingToken::func_v1() {
+void SinkingToken::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
@@ -1499,7 +1499,7 @@ void SinkingToken::func_v1() {
     }
 }
 
-void SinkingToken::func_v2() {
+void SinkingToken::DrawLiveItem() {
     s32 screenHorizontal = mPos.mUnk_04 >> 12;
     s32 screenVertical = mPos.mUnk_08 >> 12;
     if (screenVertical <= 8) {

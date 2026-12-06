@@ -118,7 +118,7 @@ BOOL SegmentChain::TryFindCarried() {
                     func_ov000_020aaf30(&owner->mUnk_1d0, &ownerRange);
                     if (ownerX + ownerRange.x > mUnk_5c.x - 0x10000) {
                         if (ownerX + ownerRange.y < mUnk_5c.x + 0x10000) {
-                            if (((UnkStruct_0212c2e4 *) owner)->func_v59() == 0) {
+                            if (((UnkStruct_0212c2e4 *) owner)->TryClaimForApproach() == 0) {
                                 continue;
                             }
                             mCarried = owner;

@@ -464,8 +464,6 @@ void Floater::StartWaveAcross() {
     mHandlerFunc = gAdvanceWaveAcrossFunc;
 }
 
-
-
 void Floater::AdvanceWaveAcross() {
     mSineAngle = mSineAngle + 0x200;
     mVelocity.y = data_02080304[((u16) mSineAngle >> 4) * 2] >> 3;
@@ -1116,7 +1114,7 @@ void Floater::DrawModelUnlessParked() {
         return;
     }
     UnkStruct_02039208 scale = mScaleFactors.func_02045b24(mScale);
-    mModel.func_v3(&scale);
+    mModel.DrawWithScale(&scale);
 }
 
 void Floater::RefreshModelMatrix() {

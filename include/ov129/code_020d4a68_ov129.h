@@ -11,11 +11,11 @@ class UnkStruct_020d53f8 : public UnkStruct_020bc97c {
 public:
     UnkStruct_020d53f8();
     ~UnkStruct_020d53f8();
-    virtual void func_v0(s32 a, s32 b);
-    virtual UnkStruct_020391e8 func_v2();
-    virtual UnkStruct_020391e8 func_v3();
-    virtual UnkStruct_020391e8 func_v4();
-    virtual UnkStruct_020391e8 func_v5();
+    virtual void InitForPlayerWithAmount(s32 a, s32 b);
+    virtual UnkStruct_020391e8 GetAmountPos();
+    virtual UnkStruct_020391e8 GetTouchPos();
+    virtual UnkStruct_020391e8 GetTallyPos();
+    virtual UnkStruct_020391e8 GetMarkerPos();
     void StartOffsetMoveToPos(UnkStruct_020391e8 *a);
     BOOL AdvanceTokenPayoutAndIsDone(s16 *b, s16 *c);
 

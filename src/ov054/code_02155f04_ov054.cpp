@@ -45,7 +45,7 @@ void UnkStruct_0216d298::func_ov054_021564c0(UnkStruct_021284e8 *a) {
         return;
     }
     func_0201e35c(data_0208b084, a->mUnk_11e);
-    a->func_v53();
+    a->StartStopInPlaceAction();
 }
 
 BOOL UnkStruct_0216d298::func_ov054_02156274() {

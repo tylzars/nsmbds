@@ -147,7 +147,7 @@ void UnkStruct_020ba4b8::EnterFadeInThenFinish() {
 void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
     UnkStruct_020b9698 *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
-        data_0208b614->func_v3(30, 0);
+        data_0208b614->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         liveScene->ResetWithStartCode(mState);
         mTimer = 0;
@@ -165,7 +165,7 @@ void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
-    data_0208b614->func_v3(30, 0);
+    data_0208b614->StartFadeIn(30, 0);
     RemoveButtonsOfKind(47);
     liveScene->ResetWithStartCode(mState);
     mTimer = 0;
@@ -225,11 +225,11 @@ void UnkStruct_020ba4b8::EnterTimerThenFadeOut() {
 
 void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
     UnkStruct_020b9698 *liveScene = gLiveScene;
-    if (data_0208b614->func_v6() != 0) {
+    if (data_0208b614->IsFaded() != 0) {
         if (TryLatchSceneAllowsFinish() == 0) {
             return;
         }
-        data_0208b614->func_v3(30, 0);
+        data_0208b614->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
         liveScene->ResetWithStartCode(mState);
         mTimer = 0;
@@ -239,10 +239,10 @@ void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
         return;
     }
     if (DoAllPlayersHaveSyncBit() != 0) {
-        if (data_0208b614->func_v7() != 0) {
+        if (data_0208b614->IsFading() != 0) {
             return;
         }
-        data_0208b614->func_v4(30, 0);
+        data_0208b614->StartFadeOut(30, 0);
         return;
     }
     if (mTimer != 0) {
@@ -254,10 +254,10 @@ void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
-    if (data_0208b614->func_v7() != 0) {
+    if (data_0208b614->IsFading() != 0) {
         return;
     }
-    data_0208b614->func_v4(30, 0);
+    data_0208b614->StartFadeOut(30, 0);
 }
 
 void UnkStruct_020ba4b8::EnterSetFlagByteWithSoundAndKind() {

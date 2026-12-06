@@ -235,7 +235,7 @@ void UnkStruct_02173200::func_ov057_021733f0() {
         Vec3 *v3 = &v1->mUnk_18;
         func_02044814(&data_0208b6e8, v3->x, v3->y, v3->z);
         mUnk_320.mUnk_60 = data_0208b6e8;
-        mUnk_320.func_v3(&mUnk_3b4);
+        mUnk_320.DrawWithScale(&mUnk_3b4);
     }
 }
 

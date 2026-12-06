@@ -542,8 +542,8 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
     }
 
     for (s32 a = 0; a < 5; a++) {
-        mTouchDice[a].func_v1();
-        mNoTouchDice[a].func_v1();
+        mTouchDice[a].AdvanceState();
+        mNoTouchDice[a].AdvanceState();
     }
 
     gConfirmEvent = 0;
@@ -586,14 +586,14 @@ s32 UnkStruct_020cbb68::func_v9() {
     for (c = 4; c >= 0; c--) {
         s32 d = mTouchDice[c].mValue;
         if (!((mUnk_33d0[1] == d || mUnk_33d0[2] == d) && (mAlternatingFrames & 8) == 0)) {
-            mTouchDice[c].func_v0();
+            mTouchDice[c].DrawDieImage();
         }
     }
     s32 e;
     for (e = 4; e >= 0; e--) {
         s32 f = mNoTouchDice[e].mValue;
         if (!((mUnk_33d0[3] == f || mUnk_33d0[4] == f) && (mAlternatingFrames & 8) == 0)) {
-            mNoTouchDice[e].func_v0();
+            mNoTouchDice[e].DrawDieImage();
         }
     }
     mUnk_2ddc.DrawModelsWithLights();
@@ -943,7 +943,7 @@ void Die::InitWithHomePos(UnkStruct_020391e8 *homePos) {
     UnkStruct_020391e8 *d = &mPos;
     mHomePos.mUnk_04 = d->mUnk_04;
     mHomePos.mUnk_08 = d->mUnk_08;
-    mPos.mUnk_08 = func_v2();
+    mPos.mUnk_08 = GetOffscreenPosY();
     mPos.mUnk_04 = 0x80000;
     {
         UnkStruct_020391e8 b = func_02045fb8(&mHomePos, &mPos.mUnk_04);
@@ -960,7 +960,7 @@ void Die::InitWithHomePos(UnkStruct_020391e8 *homePos) {
 void Die::ResetKeepingHomePos() {
     mPos.mUnk_04 = mHomePos.mUnk_04;
     mPos.mUnk_08 = mHomePos.mUnk_08;
-    mPos.mUnk_08 = func_v2();
+    mPos.mUnk_08 = GetOffscreenPosY();
     mPos.mUnk_04 = 0x80000;
     {
         UnkStruct_020391e8 a = func_02045fb8(&mHomePos, &mPos.mUnk_04);
@@ -977,7 +977,7 @@ void Die::ResetKeepingHomePos() {
     mValue = ComputeWeightedPickAndLowerWeight();
 }
 
-void Die::func_v1() {
+void Die::AdvanceState() {
     if (mState == 0) {
         return;
     }
@@ -1013,7 +1013,7 @@ void Die::func_v1() {
     } else if (c == 2) {
         func_02043464(&mPos.mUnk_08, mHomePos.mUnk_08, 0x4000);
     } else if (c == 4 && mImageIndexFixed == 0) {
-        if (func_02043464(&mPos.mUnk_08, func_v2(), 0x8000) != 0) {
+        if (func_02043464(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) != 0) {
             mPos.mUnk_04 = 0x80000;
             mState = 6;
             mValue = ComputeWeightedPickAndLowerWeight();
@@ -1068,7 +1068,7 @@ void Die::func_v1() {
     }
 }
 
-void Die::func_v0() {
+void Die::DrawDieImage() {
     if (mState == 0) {
         return;
     }
@@ -1076,7 +1076,7 @@ void Die::func_v0() {
                        (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
 }
 
-s32 Die::func_v2() {
+s32 Die::GetOffscreenPosY() {
     return -0x60000;
 }
 
@@ -1133,11 +1133,11 @@ void NoTouchDie::StartMoveOffLeft() {
     mState = 10;
 }
 
-s32 NoTouchDie::func_v2() {
+s32 NoTouchDie::GetOffscreenPosY() {
     return -0x60000;
 }
 
-void NoTouchDie::func_v1() {
+void NoTouchDie::AdvanceState() {
     if (mState == 0) {
         return;
     }
@@ -1157,7 +1157,7 @@ void NoTouchDie::func_v1() {
             mState = 1;
         }
     } else if (a == 4 && mImageIndexFixed == 0) {
-        if (func_02043464(&mPos.mUnk_08, func_v2(), 0x8000) == 0) {
+        if (func_02043464(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) == 0) {
             return;
         }
         mPos.mUnk_04 = 0x80000;
@@ -1183,7 +1183,7 @@ void NoTouchDie::func_v1() {
     }
 }
 
-void NoTouchDie::func_v0() {
+void NoTouchDie::DrawDieImage() {
     if (mState == 0) {
         return;
     }

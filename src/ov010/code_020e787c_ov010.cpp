@@ -15,7 +15,7 @@ UnkStruct_020e7a3c::UnkStruct_020e7a3c() {}
 
 UnkStruct_020e7a3c::~UnkStruct_020e7a3c() {}
 
-s32 UnkStruct_020e7a3c::func_v2() {
+s32 UnkStruct_020e7a3c::TryCreateModel() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x4db);
     if (modelFile != 0) {
         if (mModelRender.func_02019948(modelFile, 0, 0) != 0) {
@@ -27,7 +27,7 @@ s32 UnkStruct_020e7a3c::func_v2() {
     return 0;
 }
 
-void UnkStruct_020e7a3c::func_v3(s32 projectileAddress) {
+void UnkStruct_020e7a3c::DrawProjectileModel(s32 projectileAddress) {
     ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
     UnkStruct_02039208 drawPos;
     UnkStruct_02039208 *posAddress = &projectile->mPos;
@@ -43,7 +43,7 @@ void UnkStruct_020e7a3c::func_v3(s32 projectileAddress) {
     func_02044a24(&data_0208b6e8, 0, -0x8000, 0);
     func_0204485c(&data_0208b6e8, drawRotation.mUnk_08);
     mModelRender.mUnk_60 = data_0208b6e8;
-    mModelRender.func_v3(func_ov010_020e6f0c_inline(&projectile->mScale));
+    mModelRender.DrawWithScale(func_ov010_020e6f0c_inline(&projectile->mScale));
 }
 
 BOOL ModelProjectile::SetupFirstKind() {

@@ -375,15 +375,15 @@ BOOL UnkStruct_0212c2e4::func_v35() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v36(UnkStruct_020986e0 *a, UnkStruct_02039208 *b, s32 c, s16 d) {
+BOOL UnkStruct_0212c2e4::TryEnterCarriedStateAtPoint(UnkStruct_020986e0 *a, UnkStruct_02039208 *b, s32 c, s16 d) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v37(UnkStruct_020986e0 *a, s32 b, s32 c, s16 d, s32 e, s32 f, s16 g) {
+BOOL UnkStruct_0212c2e4::TryLaunchFromCarriedState(UnkStruct_020986e0 *a, s32 b, s32 c, s16 d, s32 e, s32 f, s16 g) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v38() {
+BOOL UnkStruct_0212c2e4::TryEnterAttachedState() {
     return 0;
 }
 
@@ -391,45 +391,45 @@ BOOL UnkStruct_0212c2e4::func_v39() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v40() {
+BOOL UnkStruct_0212c2e4::IsFreeOfPinnedStates() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v41() {
+BOOL UnkStruct_0212c2e4::TryEnterGroundedState() {
     return 0;
 }
 
-void UnkStruct_0212c2e4::func_v42(BOOL a) {}
+void UnkStruct_0212c2e4::RefreshContactFlags(BOOL a) {}
 
-void UnkStruct_0212c2e4::func_v43(UnkStruct_02039208 *a, s16 b, u8 c) {}
+void UnkStruct_0212c2e4::EaseTowardPointAndFace(UnkStruct_02039208 *a, s16 b, u8 c) {}
 
-BOOL UnkStruct_0212c2e4::func_v44() {
+BOOL UnkStruct_0212c2e4::TryShrinkScaleY() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v45(s32 a) {
+BOOL UnkStruct_0212c2e4::TryEnterInertAction(s32 a) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v46() {
+BOOL UnkStruct_0212c2e4::EnterDefaultAction() {
     return 1;
 }
 
-void UnkStruct_0212c2e4::func_v47(s32 a, UnkStruct_020391f8 *b, UnkStruct_02039208 *c) {}
+void UnkStruct_0212c2e4::SetFactorAnglesAndPosition(s32 a, UnkStruct_020391f8 *b, UnkStruct_02039208 *c) {}
 
-s32 UnkStruct_0212c2e4::func_v48(s32 a) {
+s32 UnkStruct_0212c2e4::RequestStopAndFaceToward(s32 a) {
     return -1;
 }
 
-s32 UnkStruct_0212c2e4::func_v49() {
+s32 UnkStruct_0212c2e4::RequestStop() {
     return -1;
 }
 
-void UnkStruct_0212c2e4::func_v50(s32 a) {}
+void UnkStruct_0212c2e4::StartApproachPoint(s32 a) {}
 
-void UnkStruct_0212c2e4::func_v51(s32 a, s32 b, s32 c) {}
+void UnkStruct_0212c2e4::SetApproachPoint(s32 a, s32 b, s32 c) {}
 
-UnkStruct_02039208 UnkStruct_0212c2e4::func_v52() {
+UnkStruct_02039208 UnkStruct_0212c2e4::GetAttachPosition() {
     UnkStruct_02039208 r;
     Vec3 *p = &mUnk_2c4.mUnk_1cc[0].mRows[3];
     r.x = p->x;
@@ -438,11 +438,11 @@ UnkStruct_02039208 UnkStruct_0212c2e4::func_v52() {
     return r;
 }
 
-void UnkStruct_0212c2e4::func_v53() {}
+void UnkStruct_0212c2e4::StartStopInPlaceAction() {}
 
-void UnkStruct_0212c2e4::func_v54(UnkStruct_02039208 *a) {}
+void UnkStruct_0212c2e4::StartApproachTargetPosAndColor(UnkStruct_02039208 *a) {}
 
-void UnkStruct_0212c2e4::func_v55(s32 a, s16 b) {}
+void UnkStruct_0212c2e4::SetDrivenPosXAndAnglePerCall(s32 a, s16 b) {}
 
 BOOL UnkStruct_0212c2e4::func_v56() {
     return 0;
@@ -456,15 +456,15 @@ BOOL UnkStruct_0212c2e4::func_v58() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v59() {
+BOOL UnkStruct_0212c2e4::TryClaimForApproach() {
     return 0;
 }
 
-void UnkStruct_0212c2e4::func_v60(UnkStruct_02039208 *a) {}
+void UnkStruct_0212c2e4::StartApproachTargetPosAndFlag(UnkStruct_02039208 *a) {}
 
-void UnkStruct_0212c2e4::func_v61(UnkStruct_02039208 *a) {}
+void UnkStruct_0212c2e4::StartApproachTargetPosVerticalOnly(UnkStruct_02039208 *a) {}
 
-void UnkStruct_0212c2e4::func_v62(UnkStruct_02039208 *a) {}
+void UnkStruct_0212c2e4::StartApproachTargetPosBelow(UnkStruct_02039208 *a) {}
 
 BOOL UnkStruct_0212c2e4::func_v63() {
     return 0;
@@ -488,26 +488,26 @@ BOOL UnkStruct_0212c2e4::func_v64() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v65() {
+BOOL UnkStruct_0212c2e4::TryEnterCapturedState() {
     return 0;
 }
 
-void UnkStruct_0212c2e4::func_v66(u8 a) {}
+void UnkStruct_0212c2e4::RefreshSpeedTables(u8 a) {}
 
-BOOL UnkStruct_0212c2e4::func_v67() {
+BOOL UnkStruct_0212c2e4::TryEnterStruggleState() {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::func_v68(s32 a) {
+BOOL UnkStruct_0212c2e4::TrySwitchPowerAtOnce(s32 a) {
     return 0;
 }
 
-UnkStruct_02039208 UnkStruct_0212c2e4::func_v69() {
+UnkStruct_02039208 UnkStruct_0212c2e4::GetPositionWithHeightOffset() {
     UnkStruct_02039208 r(mUnk_5c);
     return r;
 }
 
-void UnkStruct_0212c2e4::func_v70() {}
+void UnkStruct_0212c2e4::StartEmitterTimer() {}
 
 void UnkStruct_0212c2e4::func_ov011_0212bf00() {
     func_02022b64(0xaa, &mUnk_5c);

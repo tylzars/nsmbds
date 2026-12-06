@@ -66,7 +66,7 @@ void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (v2->func_v56() == 0) {
             return;
         }
-        v2->func_v45(1);
+        v2->TryEnterInertAction(1);
         v1->func_ov118_0218cae4();
         return;
     }
@@ -74,7 +74,7 @@ void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_021284e8 *v4 = func_02020608(1);
     if (!func_ov118_0218cdb4_inline(v3)) {
         if (v3->func_v56() != 0) {
-            v3->func_v45(1);
+            v3->TryEnterInertAction(1);
             v1->func_ov118_0218cae4();
         }
     }
@@ -84,7 +84,7 @@ void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (v4->func_v56() == 0) {
         return;
     }
-    v4->func_v45(1);
+    v4->TryEnterInertAction(1);
     v1->func_ov118_0218cae4();
 }
 
@@ -153,7 +153,7 @@ void UnkStruct_0218fc44::func_ov118_0218cae4() {
     UnkStruct_021284e8 *v2 = func_ov000_020a3d68(&mUnk_120);
     func_0201e864(v1 & 0xff, (v1 >> 8) & 0xff);
     func_0201e35c(data_0208b084, v2->mUnk_11e);
-    v2->func_v54(&mUnk_5c);
+    v2->StartApproachTargetPosAndColor(&mUnk_5c);
 }
 
 s32 UnkStruct_0218fc44::func_v0() {

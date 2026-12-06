@@ -1530,7 +1530,7 @@ void UnkStruct_020e7260::AdvanceTouchLockouts() {
 
 void UnkStruct_020e7260::func_ov129_020e770c() {}
 
-void UnkStruct_020e7330::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void UnkStruct_020e7330::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -1541,7 +1541,7 @@ void UnkStruct_020e7330::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) 
     mTimer = 64;
 }
 
-void UnkStruct_020e7330::func_v1() {
+void UnkStruct_020e7330::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         AddToCounterIfLive(mPlayerIndex, 1);
         StartBlinkingIfLive(mPlayerIndex, 3);
@@ -1551,7 +1551,7 @@ void UnkStruct_020e7330::func_v1() {
     func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e7330::func_v2() {
+void UnkStruct_020e7330::DrawLiveItem() {
     s32 positionHorizontal = mPos.mUnk_04 >> 12;
     s32 markerVertical = (mTargetPos.mUnk_08 + 65536) >> 12;
     if (mPlayerIndex != data_020887f0) {
@@ -1594,7 +1594,7 @@ void UnkStruct_020e7330::func_v2() {
     DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16, 0);
 }
 
-void UnkStruct_020e7368::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void UnkStruct_020e7368::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     mTargetPos.mUnk_04 = mPos.mUnk_04;
@@ -1605,7 +1605,7 @@ void UnkStruct_020e7368::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) 
     mTimer = 64;
 }
 
-void UnkStruct_020e7368::func_v1() {
+void UnkStruct_020e7368::UpdateLiveItem() {
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromCounterIfLive(mPlayerIndex, 1);
         RemoveFromOwnerList();
@@ -1614,7 +1614,7 @@ void UnkStruct_020e7368::func_v1() {
     func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
-void UnkStruct_020e7368::func_v2() {
+void UnkStruct_020e7368::DrawLiveItem() {
     s32 positionHorizontal = mPos.mUnk_04 >> 12;
     s32 markerVertical = (mTargetPos.mUnk_08 - 196608) >> 12;
     if (mPlayerIndex != data_020887f0) {

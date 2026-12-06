@@ -77,9 +77,9 @@ public:
     UnkStruct_021255fc();
     virtual ~UnkStruct_021255fc();
     virtual void func_v2();
-    virtual void func_v3(const Vec3 *a);
-    virtual void func_v4();
-    virtual void func_v5(s32 a);
+    virtual void DrawWithScale(const Vec3 *a);
+    virtual void DrawWithoutTransformSetup();
+    virtual void DrawWithScaleAddress(s32 a);
     NNSG3dResMatData *func_ov130_02125434(s32 a);
     void func_ov130_02125460(NNSG3dSbcCallBackFunc a);
     void func_ov130_02125470(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
@@ -97,9 +97,9 @@ class UnkStruct_02125378 : public UnkStruct_021255fc {
 public:
     UnkStruct_02125378();
     virtual ~UnkStruct_02125378();
-    virtual void func_v3(const Vec3 *a);
-    virtual void func_v4();
-    virtual void func_v5(s32 a);
+    virtual void DrawWithScale(const Vec3 *a);
+    virtual void DrawWithoutTransformSetup();
+    virtual void DrawWithScaleAddress(s32 a);
     void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
     BOOL func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
 
@@ -114,9 +114,9 @@ class UnkStruct_0212509cB : public UnkStruct_021255fc {
 public:
     UnkStruct_0212509cB();
     virtual ~UnkStruct_0212509cB();
-    virtual void func_v3(const Vec3 *a);
-    virtual void func_v4();
-    virtual void func_v5(s32 a);
+    virtual void DrawWithScale(const Vec3 *a);
+    virtual void DrawWithoutTransformSetup();
+    virtual void DrawWithScaleAddress(s32 a);
     void func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 d, s32 e, u16 f);
     void func_ov130_02124e34();
     void func_ov130_02124f6c(Unk0212509cB *a);

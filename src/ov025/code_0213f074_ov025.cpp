@@ -472,10 +472,10 @@ s32 UnkStruct_0213f074::func_v9() {
             }
             if (mUnk_1056 != 0) {
                 NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 2);
-                mUnk_3f4[i].func_v3(&v2);
+                mUnk_3f4[i].DrawWithScale(&v2);
                 NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 0);
             } else {
-                mUnk_3f4[i].func_v3(&v2);
+                mUnk_3f4[i].DrawWithScale(&v2);
             }
         }
     }

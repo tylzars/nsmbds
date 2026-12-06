@@ -441,7 +441,7 @@ BOOL UnkStruct_ov046_02146c60::func_ov046_02147278() {
         if (mUnk_5db != 0) {
             if ((u16) (mUnk_120.mUnk_a0 & 1) != 0 && mUnk_5d9 == 0) {
                 v1 = func_02020608(mUnk_5dd);
-                if (!func_ov046_02147278_inline(data_0208b350[v1->mUnk_11e]) && v1->func_v45(1)) {
+                if (!func_ov046_02147278_inline(data_0208b350[v1->mUnk_11e]) && v1->TryEnterInertAction(1)) {
                     mUnk_5d9 = 1;
                 }
             }

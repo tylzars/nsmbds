@@ -33,7 +33,6 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 
-
 static inline Unk02155d64Fn func_ov052_0215bb8c_inline() {
     return &UnkStruct_02155d64::func_ov052_02155db4;
 }
@@ -100,7 +99,6 @@ Unk0200bed4A data_ov052_0215bba4[1] = {{0x81f000f0, 0xffff1342}};
 static inline Unk02155d64Fn func_ov052_0215bb44_inline() {
     return &UnkStruct_02155d64::func_ov052_02156350;
 }
-
 
 Unk0200bed4A data_ov052_0215bcf4[12] = {{0x81b040f8, 0},    {0x81d040f8, 8},    {0x81f040f8, 0x10},
                                         {0x801040f8, 0x18}, {0x803040f8, 0x20}, {0x406080f0, 0x28},

@@ -385,7 +385,7 @@ s32 UnkStruct_020e41d4::func_v3() {
     return 1;
 }
 
-void RiseSwayMarker::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
+void RiseSwayMarker::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mPos.mUnk_04 = startPos->mUnk_04;
     mPos.mUnk_08 = startPos->mUnk_08;
     s32 clampedHorizontal = mPos.mUnk_04;
@@ -405,7 +405,7 @@ void RiseSwayMarker::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
     mTimer = 150;
 }
 
-void RiseSwayMarker::func_v1() {
+void RiseSwayMarker::UpdateLiveItem() {
     mSwayAngle += 512;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mUnk_08 -= 48;
@@ -419,7 +419,7 @@ void RiseSwayMarker::func_v1() {
     mPos.mUnk_08 += mVelocity.mUnk_08;
 }
 
-void RiseSwayMarker::func_v2() {
+void RiseSwayMarker::DrawLiveItem() {
     s32 noValue = -1;
     s32 swayOffset = (s32) (((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800) >> 12);
     DrawEntriesOnLower(data_ov129_0211bd24[3], (mPos.mUnk_04 + swayOffset) >> 12, mPos.mUnk_08 >> 12, noValue, noValue);

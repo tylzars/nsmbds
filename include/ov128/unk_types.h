@@ -543,9 +543,9 @@ class Die {
 public:
     Die() {}
     ~Die() {}
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual s32 func_v2();
+    virtual void DrawDieImage();
+    virtual void AdvanceState();
+    virtual s32 GetOffscreenPosY();
     void ResetKeepingHomePos();
     void InitWithHomePos(UnkStruct_020391e8 *a);
     void StartMoveAllToRowY();
@@ -574,9 +574,9 @@ class NoTouchDie : public Die {
 public:
     NoTouchDie() {}
     ~NoTouchDie() {}
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual s32 func_v2();
+    virtual void DrawDieImage();
+    virtual void AdvanceState();
+    virtual s32 GetOffscreenPosY();
     void StartMoveOffLeft();
     void StartMoveToColumn(s32 a);
 };

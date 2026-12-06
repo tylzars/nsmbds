@@ -63,7 +63,7 @@ s32 UnkStruct_02131d04::func_v9() {
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     mUnk_120.mUnk_60 = data_0208b6e8;
-    mUnk_120.func_v3(&mScale);
+    mUnk_120.DrawWithScale(&mScale);
     return 1;
 }
 

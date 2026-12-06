@@ -63,8 +63,8 @@ struct Unk02021bf0;
 
 class UnkStruct_02021ae8 {
 public:
-    virtual void func_v0(Unk02021bf0 *a);
-    virtual BOOL func_v1(Unk02021bf0 *a, s32 b);
+    virtual void InitStartedRecord(Unk02021bf0 *a);
+    virtual BOOL TryKeepRecord(Unk02021bf0 *a, s32 b);
 };
 
 struct Unk02021bf0 {

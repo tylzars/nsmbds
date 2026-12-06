@@ -116,7 +116,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
             }
             data_ov000_020ca8c0 |= 1 << mUnk_756;
             if (func_020202a0() == 2) {
-                func_02020608(mUnk_756 ^ 1)->func_v45(1);
+                func_02020608(mUnk_756 ^ 1)->TryEnterInertAction(1);
             }
             data_ov000_020ca298 = mUnk_756;
             mUnk_3e6 = 1;
@@ -344,7 +344,7 @@ s32 UnkStruct_021320d0::func_v9() {
         func_02044888(&data_0208b6e8, b.mUnk_06);
         func_0204485c(&data_0208b6e8, b.mUnk_08);
         mUnk_4c0.mUnk_60 = data_0208b6e8;
-        mUnk_4c0.func_v3(&mUnk_35c);
+        mUnk_4c0.DrawWithScale(&mUnk_35c);
         UnkStruct_02039208 c;
         c.x = mUnk_740 + 0xc000;
         c.y = mUnk_73c;
@@ -360,7 +360,7 @@ s32 UnkStruct_021320d0::func_v9() {
         func_02044888(&data_0208b6e8, b.mUnk_06);
         func_0204485c(&data_0208b6e8, b.mUnk_08);
         mUnk_3f4.mUnk_60 = data_0208b6e8;
-        mUnk_3f4.func_v3(&mUnk_35c);
+        mUnk_3f4.DrawWithScale(&mUnk_35c);
         if (mUnk_754 != 0) {
             UnkStruct_02039208 d(mUnk_5c);
             d.x = d.x - 0x10000;

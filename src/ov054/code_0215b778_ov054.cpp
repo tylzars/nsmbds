@@ -696,7 +696,7 @@ s32 UnkStruct_0216e058::func_v9() {
     func_0205a2d8(v3->mUnk_58, 1, 0x80);
     func_0205a2d8(v3->mUnk_58, 1, 0x400);
     v3->mUnk_60 = data_0208b6e8;
-    v3->func_v3(&mScale);
+    v3->DrawWithScale(&mScale);
     return 1;
 }
 

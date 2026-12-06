@@ -332,7 +332,7 @@ s32 ObjRotCannon::func_v9() {
                 func_0204485c(&data_0208b6e8, drawAngles.mUnk_08);
                 u8 modelIndex = (mFollowerMask & segmentBit) >> segmentIndex;
                 mModels[modelIndex].mUnk_60 = data_0208b6e8;
-                mModels[modelIndex].func_v3(&mScale);
+                mModels[modelIndex].DrawWithScale(&mScale);
             }
         }
     } else {
@@ -348,7 +348,7 @@ s32 ObjRotCannon::func_v9() {
             func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             u8 modelIndexIntact = (mFollowerMask & (1 << segmentIndex)) >> segmentIndex;
             mModels[modelIndexIntact].mUnk_60 = data_0208b6e8;
-            mModels[modelIndexIntact].func_v3(&mScale);
+            mModels[modelIndexIntact].DrawWithScale(&mScale);
         }
     }
     return 1;

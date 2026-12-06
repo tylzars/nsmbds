@@ -12,7 +12,7 @@ class UnkStruct_0201a524 {
 public:
     UnkStruct_0201a524();
     virtual ~UnkStruct_0201a524();
-    virtual s32 func_v2();
+    virtual s32 GetAngle();
     void func_0201a3e4();
     void func_0201a448();
     void func_0201a4a0();
@@ -37,7 +37,7 @@ public:
 class UnkStruct_02019c18 : public UnkStruct_0201a524 {
 public:
     UnkStruct_02019c18();
-    virtual s32 func_v2();
+    virtual s32 GetAngle();
     virtual ~UnkStruct_02019c18();
     void func_0201a020(s16 a);
     void func_0201a034(UnkStruct_0201a544 *a);
@@ -58,7 +58,7 @@ public:
 class UnkStruct_02019c88 : public UnkStruct_0201a524 {
 public:
     virtual ~UnkStruct_02019c88() {}
-    virtual s32 func_v2();
+    virtual s32 GetAngle();
     void func_02019d20();
     void func_02019e18();
     s16 func_02019ee8(u32 a);

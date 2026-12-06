@@ -231,8 +231,8 @@ class UnkStruct_02015e78 : public UnkStruct_020167f4 {
 public:
     UnkStruct_02015e78();
     virtual ~UnkStruct_02015e78();
-    virtual void func_v4(Unk02016c7c *a);
-    virtual void func_v5(Unk02016b34 *a);
+    virtual void ProcessCharacter(Unk02016c7c *a);
+    virtual void ProcessCommand(Unk02016b34 *a);
 
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -296,32 +296,32 @@ class UnkStruct_02016348 : public UnkStruct_02016614 {
 public:
     UnkStruct_02016348();
     virtual ~UnkStruct_02016348();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
 };
 
 class UnkStruct_020163c0 : public UnkStruct_02016614 {
 public:
     UnkStruct_020163c0();
     virtual ~UnkStruct_020163c0();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
 };
 
 class UnkStruct_02016534 : public UnkStruct_02016614 {
 public:
     UnkStruct_02016534();
     virtual ~UnkStruct_02016534();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
 };
 
 class UnkStruct_020165ac : public UnkStruct_02016614 {
 public:
     UnkStruct_020165ac();
     virtual ~UnkStruct_020165ac();
-    virtual u32 func_v6();
-    virtual u8 *func_v7();
+    virtual u32 GetTextBufferSize();
+    virtual u8 *GetTextBuffer();
 };
 
 extern s16 data_0203c30c;

@@ -66,4 +66,3 @@ UnkStruct_0201325c *CreateBombheiByKind(UnkStruct_02039208 *position, s32 kind);
 void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
 void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
 void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
-

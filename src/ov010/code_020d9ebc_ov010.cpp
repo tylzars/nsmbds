@@ -130,7 +130,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
             if (firstHorizontalOffset < 0) {
                 firstHorizontalOffset = -firstHorizontalOffset;
             }
-            firstSlotObject->func_v55(
+            firstSlotObject->SetDrivenPosXAndAnglePerCall(
                 firstPlatformHorizontal +
                     MUL_FIXED12_ROUNDED(firstHorizontalOffset, data_02080304[(((u16) firstSineAngle >> 4) << 1) + 1]),
                 firstAnglePerCall + 0x600);
@@ -163,7 +163,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
             if (secondHorizontalOffset < 0) {
                 secondHorizontalOffset = -secondHorizontalOffset;
             }
-            secondSlotObject->func_v55(
+            secondSlotObject->SetDrivenPosXAndAnglePerCall(
                 secondPlatformHorizontal +
                     MUL_FIXED12_ROUNDED(secondHorizontalOffset, data_02080304[(((u16) secondSineAngle >> 4) << 1) + 1]),
                 secondAnglePerCall + 0x600);

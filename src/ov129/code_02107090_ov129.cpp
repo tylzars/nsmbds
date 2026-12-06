@@ -86,7 +86,7 @@ void Unk02105e3cB::DrawModel() {
     modelScale.y = scaledRadius;
     modelScale.z = scaledRadius;
     if (mRadius > 0) {
-        mModel.func_v3(&modelScale);
+        mModel.DrawWithScale(&modelScale);
     }
 }
 

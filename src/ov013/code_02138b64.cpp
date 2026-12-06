@@ -478,7 +478,7 @@ BOOL Koopafire::DrawModel() {
     func_0204485c(&data_0208b6e8, drawAngles.mUnk_08);
     mModel.mUnk_60 = data_0208b6e8;
     NNS_G3dMdlSetMdlPolygonIDAll(mModel.mUnk_58, mPolygonIdOffset + 5);
-    mModel.func_v3(&mScale);
+    mModel.DrawWithScale(&mScale);
     return 1;
 }
 

@@ -118,7 +118,7 @@ s32 UnkStruct_02186a00::func_v9() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
     mUnk_484.mUnk_60 = data_0208b6e8;
-    mUnk_484.func_v3(&mUnk_540);
+    mUnk_484.DrawWithScale(&mUnk_540);
     Unk02186a00Fn v4 = &UnkStruct_02186a00::func_ov101_0218604c;
     BOOL v5 = mCurrentFunc == v4;
     if (v5 != 0) {
@@ -136,7 +136,7 @@ s32 UnkStruct_02186a00::func_v9() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         func_0204485c(&data_0208b6e8, v2.mUnk_08);
         mUnk_3f4.mUnk_60 = data_0208b6e8;
-        mUnk_3f4.func_v3(&mScale);
+        mUnk_3f4.DrawWithScale(&mScale);
     }
     return TRUE;
 }

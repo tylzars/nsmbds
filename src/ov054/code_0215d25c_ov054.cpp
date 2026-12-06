@@ -522,5 +522,5 @@ void UnkStruct_0215d25c::RefreshNodePositionsAfterDraw() {
     func_020448b4(&data_0208b6e8, v1.mUnk_04);
     func_0204485c(&data_0208b6e8, v1.mUnk_08);
     mUnk_4bc.mUnk_60 = data_0208b6e8;
-    mUnk_4bc.func_v3(&mScale);
+    mUnk_4bc.DrawWithScale(&mScale);
 }

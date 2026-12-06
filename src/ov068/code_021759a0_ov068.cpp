@@ -624,10 +624,10 @@ s32 UnkStruct_02179194::func_v9() {
     func_ov000_02099440();
     if (mUnk_581 == 2) {
         mUnk_49c.mUnk_60 = data_0208b6e8;
-        mUnk_49c.func_v3(&mUnk_35c);
+        mUnk_49c.DrawWithScale(&mUnk_35c);
     } else {
         mUnk_3f4.mUnk_60 = data_0208b6e8;
-        mUnk_3f4.func_v3(&mUnk_35c);
+        mUnk_3f4.DrawWithScale(&mUnk_35c);
     }
     return TRUE;
 }

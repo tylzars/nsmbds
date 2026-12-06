@@ -101,7 +101,7 @@ void UnkStruct_02162628::func_ov054_021623a0() {
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
             mUnk_00->mUnk_60 = data_0208b6e8;
-            mUnk_00->func_v3(&mUnk_40);
+            mUnk_00->DrawWithScale(&mUnk_40);
         }
     }
 }

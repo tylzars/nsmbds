@@ -60,11 +60,11 @@ BOOL UnkStruct_0212e130::func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e
     if (e != 0) {
         NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 2);
         m->mTexImageParam = 0;
-        mUnk_04.func_v5();
+        mUnk_04.DrawWithoutTransformSetup();
         NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 0);
         m->mTexImageParam = gMatTexImageParam;
     } else {
-        mUnk_04.func_v5();
+        mUnk_04.DrawWithoutTransformSetup();
     }
     return 1;
 }
@@ -135,11 +135,11 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e,
     if (f != 0) {
         NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 2);
         m->mTexImageParam = 0;
-        mUnk_04.func_v5();
+        mUnk_04.DrawWithoutTransformSetup();
         NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 0);
         m->mTexImageParam = gMatTexImageParams[mTableIndex];
     } else {
-        mUnk_04.func_v5();
+        mUnk_04.DrawWithoutTransformSetup();
     }
     return 1;
 }

@@ -794,7 +794,7 @@ s32 UnkStruct_020ee5b0::func_v9() {
     v3 = v5 / 2 + v5 * 4;
     Vec3 v4 = {v3, v3, v3};
     if (mRadius > 0) {
-        mModel.func_v3(&v4);
+        mModel.DrawWithScale(&v4);
     }
     WriteVisibleTileRows();
     for (s32 i = 0; i < 128; i++) {
