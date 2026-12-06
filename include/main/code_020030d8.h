@@ -10,10 +10,10 @@ public:
     void StartTokenToAmount(s16 b, s32 c, s32 d);
     void StartTokensToTallyWithSound(s16 b, s16 c, s32 d);
     void RemoveLifeAndStartMarkerAtPos(s16 b);
-    void func_ov129_020e59a4(s16 b);
-    void func_ov129_020e59fc(s16 b);
-    void func_ov129_020e5a58(s16 b);
-    void func_ov129_020e5ab4(s16 b, s16 c);
+    void StartFallOutCounterRemoveToken(s16 b);
+    void StartContactCounterRemoveToken(s16 b);
+    void StartContactCounterAddToken(s16 b);
+    void StartCounterAddToken(s16 b, s16 c);
     void func_ov129_02113994(s16 b);
     s32 func_02043fe0(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e);
     void func_02045c28(s16 b);

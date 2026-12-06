@@ -27,10 +27,10 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 20 */ s16 mUnk_20;
+    /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ s16 mUnk_30;
+    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
 
@@ -42,10 +42,10 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 20 */ s16 mUnk_20;
+    /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ s16 mUnk_30;
+    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
 
@@ -57,10 +57,10 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 20 */ s16 mUnk_20;
+    /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ s16 mUnk_30;
+    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
 
@@ -72,13 +72,13 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
 
-    /* 20 */ s16 mUnk_20;
+    /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ UnkStruct_020391e8 mUnk_30;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s16 mUnk_44;
+    /* 30 */ UnkStruct_020391e8 mVelocity;
+    /* 3c */ s32 mSwayAmplitudeFactor;
+    /* 40 */ s32 mSwayAmplitude;
+    /* 44 */ s16 mSwayAngle;
     /* 46 */ u8 pad_46[0x2];
 };
 
@@ -101,33 +101,33 @@ public:
     virtual void func_v19(s32 a);
     virtual s32 func_v20(s32 a);
     virtual s32 func_v24();
-    void func_ov129_020e6c88();
-    void func_ov129_020e6510();
-    void func_ov129_020e6514();
-    void func_ov129_020e65b0();
-    void func_ov129_020e66bc();
-    void func_ov129_020e6704();
-    void func_ov129_020e6908();
-    void func_ov129_020e694c();
-    void func_ov129_020e6984();
+    void LoadMainBg2();
+    void NopHandler();
+    void AdvanceUntilAllHiddenThenShowResult();
+    void AdvanceFinishTimerThenStartResult();
+    void StartFinishTimer();
+    void AdvanceRun();
+    void StartRun();
+    void AdvanceCountdownThenStartRun();
+    void StartCountdown();
 
-    /* f04 */ Unk020e561cFn mUnk_f04;
-    /* f0c */ UnkStruct_020bf710 mUnk_0f0c[4];
+    /* f04 */ Unk020e561cFn mHandlerFunc;
+    /* f0c */ UnkStruct_020bf710 mCharacters[4];
     /* 136c */ UnkStruct_020a04a4 mUnk_136c[6];
-    /* 1b64 */ UnkStruct_020e582c mUnk_1b64[16];
-    /* 1ea4 */ UnkStruct_020e5864 mUnk_1ea4[8];
-    /* 2044 */ UnkStruct_020e589c mUnk_2044[8];
-    /* 21e4 */ UnkStruct_020e58d4 mUnk_21e4[8];
+    /* 1b64 */ UnkStruct_020e582c mCounterAddTokens[16];
+    /* 1ea4 */ UnkStruct_020e5864 mContactAddTokens[8];
+    /* 2044 */ UnkStruct_020e589c mContactRemoveTokens[8];
+    /* 21e4 */ UnkStruct_020e58d4 mFallOutRemoveTokens[8];
     /* 2424 */ u8 pad_2424[0x430];
-    /* 2854 */ UnkStruct_020bfab8 mUnk_2854;
+    /* 2854 */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 2950 */ PenMarkers mUnk_2950;
     /* 2990 */ UnkStruct_021255fc mUnk_2990;
-    /* 2a20 */ s32 mUnk_2a20;
-    /* 2a24 */ s32 mUnk_2a24;
+    /* 2a20 */ s32 mScrollY;
+    /* 2a24 */ s32 mScrollYPerCall;
     /* 2a28 */ u32 mUnk_2a28;
-    /* 2a2c */ s16 mUnk_2a2c;
-    /* 2a2e */ s16 mUnk_2a2e;
-    /* 2a30 */ s16 mUnk_2a30;
+    /* 2a2c */ s16 mTimer;
+    /* 2a2e */ s16 mSecondsRemaining;
+    /* 2a30 */ s16 mSecondFrames;
     /* 2a32 */ u8 pad_2a32[0x2];
 };
 

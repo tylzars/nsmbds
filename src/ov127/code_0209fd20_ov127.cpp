@@ -650,7 +650,7 @@ void UnkStruct_020a04a4::func_ov127_020a0ec4() {
     if ((u16) (data_0208b61c->mUnk_0c + 0xfe99) <= 1) {
         gFirstCamera->func_ov127_0209cf5c(&mUnk_e4, &x, &y);
         UnkStruct_020391e8 t(x << 12, y << 12);
-        t.func_ov129_020e5ab4(mUnk_150, 1);
+        t.StartCounterAddToken(mUnk_150, 1);
     }
     mUnk_30 = data_ov127_020b1b5c;
 }

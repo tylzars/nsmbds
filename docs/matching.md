@@ -278,7 +278,7 @@
   -> one running local, set to the first constant, used in the first call, then `x += n`; each case of that switch
   declares its locals at the top of the case (UnkStruct_02138f3c::func_ov130_02132dfc).
 - Two sums of a constant and a call's result, the constant in registers before the first call -> `x = y = -2;`, then `x
-  += f(); y += f();` (UnkStruct_020d5a10::PlaceNextPiece, UnkStruct_020e7260::func_ov129_020e9bf0, where the limit
+  += f(); y += f();` (UnkStruct_020d5a10::PlaceNextPiece, UnkStruct_020e7260::PlaceNextPiece, where the limit
   is also read again inside the loop).
 - A constant set again in an arm where the local already holds it (`movlt r2, #2048` after `mov r2, #2048`) -> the local
   is declared with that value before an earlier if that joins again (`if (v2 < 0) v2 = -v2;`), not between that if and
