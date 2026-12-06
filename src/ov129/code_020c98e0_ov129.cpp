@@ -97,7 +97,7 @@ void UnkStruct_020c970c::SetupShuffledDeck() {
 
 void UnkStruct_020c970c::func_ov129_020cc39c() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_81ec.func_ov129_020ccc60();
+        mUnk_81ec.StopMove();
     }
 }
 
@@ -187,7 +187,7 @@ void UnkStruct_020c970c::AdvanceCardsAndTotalPosX() {
 
 void UnkStruct_020c970c::func_ov129_020cc0c0() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_81ec.func_ov129_020ccc14();
+        mUnk_81ec.AdvanceMove();
     }
 }
 
@@ -280,7 +280,7 @@ void UnkStruct_020c970c::DrawCardAndDoneButtons() {
 
 void UnkStruct_020c970c::func_ov129_020cbca4() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_81ec.func_ov129_020ccbc8();
+        mUnk_81ec.DrawIfActive();
     }
 }
 
@@ -797,7 +797,7 @@ void UnkStruct_020c970c::AdvanceAmountTransfers() {
         mTimer--;
         return;
     }
-    if (mUnk_81ec.mUnk_1c != 0) {
+    if (mUnk_81ec.mIsActive != 0) {
         return;
     }
     if (mPendingLoser >= 0) {
@@ -810,7 +810,7 @@ void UnkStruct_020c970c::AdvanceAmountTransfers() {
                 {
                     UnkStruct_020391e8 t1(0x8000, mPlayerEntryPositions[j].mUnk_08 + 0x18000);
                     UnkStruct_020391e8 t2(0x70000, mPlayerEntryPositions[i].mUnk_08 + 0x18000);
-                    mUnk_81ec.func_ov129_020ccb58(&t1, &t2, 64);
+                    mUnk_81ec.StartMoveBetween(&t1, &t2, 64);
                 }
                 mAmountByWinnerAndLoser[i][j]--;
                 mPendingWinner = i;
@@ -1035,7 +1035,7 @@ void UnkStruct_020c970c::AddDeckCardToHand(s32 playerIndex) {
         }
         {
             UnkStruct_020391e8 t2((((mHandCounts[playerIndex] << 4) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->func_ov129_020cca04(&t2, 16);
+            card->StartDrawMoveToPosInFrames(&t2, 16);
         }
     } else if (mHandCounts[playerIndex] == 5) {
         for (s32 i = 0; i < 5; i++) {
@@ -1046,7 +1046,7 @@ void UnkStruct_020c970c::AddDeckCardToHand(s32 playerIndex) {
             }
             {
                 UnkStruct_020391e8 t4(((64 + i * 16) << 12), ComputePlayerEntryPosY(playerIndex));
-                handCard->func_ov129_020cca04(&t4, 16);
+                handCard->StartDrawMoveToPosInFrames(&t4, 16);
             }
         }
         {
@@ -1055,7 +1055,7 @@ void UnkStruct_020c970c::AddDeckCardToHand(s32 playerIndex) {
         }
         {
             UnkStruct_020391e8 t2((((mHandCounts[playerIndex] << 4) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->func_ov129_020cca04(&t2, 16);
+            card->StartDrawMoveToPosInFrames(&t2, 16);
         }
     } else {
         {
@@ -1064,7 +1064,7 @@ void UnkStruct_020c970c::AddDeckCardToHand(s32 playerIndex) {
         }
         {
             UnkStruct_020391e8 t2((((mHandCounts[playerIndex] << 5) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->func_ov129_020cca04(&t2, 16);
+            card->StartDrawMoveToPosInFrames(&t2, 16);
         }
     }
     card->SetVisibleForAllPlayers();

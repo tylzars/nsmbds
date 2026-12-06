@@ -121,17 +121,17 @@ s32 UnkStruct_020ccd94::func_v0() {
     GXS_LoadBGExtPltt(v1, 0x6000, 512);
     GXS_EndLoadBGExtPltt();
     func_020087c0(v1);
-    mUnk_98c = func_02044a8c(1024, 32);
-    mUnk_990 = func_02044a8c(1024, 32);
-    mUnk_95c.mUnk_00 = mUnk_98c;
-    mUnk_95c.mUnk_04 = 1024;
-    mUnk_95c.mUnk_08 = mUnk_990;
-    mUnk_95c.mUnk_0c = 1000;
-    mUnk_95c.mUnk_10 = 2;
-    mUnk_95c.mUnk_14 = 8000;
-    mUnk_95c.mUnk_18 = 2;
+    mMicRingBuffer = func_02044a8c(1024, 32);
+    mMicCopyBuffer = func_02044a8c(1024, 32);
+    mMicSetup.mUnk_00 = mMicRingBuffer;
+    mMicSetup.mUnk_04 = 1024;
+    mMicSetup.mUnk_08 = mMicCopyBuffer;
+    mMicSetup.mUnk_0c = 1000;
+    mMicSetup.mUnk_10 = 2;
+    mMicSetup.mUnk_14 = 8000;
+    mMicSetup.mUnk_18 = 2;
     func_ov127_020a532c();
-    mUnk_95c.func_ov127_020a5298();
+    mMicSetup.func_ov127_020a5298();
     func_ov127_020a4fb4(3);
     func_ov127_020a5378();
     func_ov127_020a5254();
@@ -139,7 +139,7 @@ s32 UnkStruct_020ccd94::func_v0() {
     func_ov127_020a6bd0(1);
     func_ov127_02099af0(32);
     func_v19(-1);
-    mUnk_8c8.ResetAll();
-    mUnk_8c8.EnableTimeMode();
+    mRankRows.ResetAll();
+    mRankRows.EnableTimeMode();
     return TRUE;
 }

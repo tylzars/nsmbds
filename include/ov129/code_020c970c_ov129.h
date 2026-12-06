@@ -16,26 +16,26 @@ public:
     virtual UnkStruct_020391e8 func_v0();
     virtual void func_v3();
     virtual void func_v4();
-    void func_ov129_020cca04(UnkStruct_020391e8 *a, s32 b);
+    void StartDrawMoveToPosInFrames(UnkStruct_020391e8 *a, s32 b);
 
-    /* 54 */ UnkStruct_020391e8 mUnk_54;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ UnkStruct_020391e8 mUnk_64;
-    /* 70 */ UnkStruct_020391e8 mUnk_70;
+    /* 54 */ UnkStruct_020391e8 mDrawPos;
+    /* 60 */ s32 mDrawFramesRemaining;
+    /* 64 */ UnkStruct_020391e8 mDrawSpeedPerCall;
+    /* 70 */ UnkStruct_020391e8 mDrawTargetPos;
 };
 
-class UnkStruct_020ccb58 {
+class MovingImage {
 public:
-    UnkStruct_020ccb58() {}
-    void func_ov129_020ccb58(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c);
-    void func_ov129_020ccbc8();
-    void func_ov129_020ccc14();
-    void func_ov129_020ccc60();
+    MovingImage() {}
+    void StartMoveBetween(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c);
+    void DrawIfActive();
+    void AdvanceMove();
+    void StopMove();
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
+    /* 00 */ UnkStruct_020391e8 mPos;
+    /* 0c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 18 */ s32 mCallsRemaining;
+    /* 1c */ u8 mIsActive;
     /* 1d */ u8 pad_1d[0x3];
 };
 
@@ -109,7 +109,7 @@ public:
     /* cec */ UnkStruct_020c984c mCards[208];
     /* 71ac */ UnkStruct_020c984c *mDeck[208];
     /* 74ec */ UnkStruct_020c984c *mHandCards[208][4];
-    /* 81ec */ UnkStruct_020ccb58 mUnk_81ec;
+    /* 81ec */ MovingImage mUnk_81ec;
     /* 820c */ PlayerCycle mPlayerCycle;
     /* 8220 */ s32 mRoundIndex;
     /* 8224 */ s32 mHandCounts[4];

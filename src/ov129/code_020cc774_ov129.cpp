@@ -13,97 +13,97 @@ UnkStruct_020c970c *func_ov129_020ccc6c(void) {
     return new UnkStruct_020c970c();
 }
 
-void UnkStruct_020ccb58::func_ov129_020ccc60() {
-    mUnk_1c = 0;
+void MovingImage::StopMove() {
+    mIsActive = 0;
 }
 
-void UnkStruct_020ccb58::func_ov129_020ccc14() {
-    if (mUnk_1c == 0) {
+void MovingImage::AdvanceMove() {
+    if (mIsActive == 0) {
         return;
     }
-    mUnk_00.mUnk_04 = mUnk_00.mUnk_04 + mUnk_0c.mUnk_04;
-    mUnk_00.mUnk_08 = mUnk_00.mUnk_08 + mUnk_0c.mUnk_08;
-    mUnk_18--;
-    if (mUnk_18 <= 0) {
-        mUnk_1c = 0;
+    mPos.mUnk_04 = mPos.mUnk_04 + mSpeedPerCall.mUnk_04;
+    mPos.mUnk_08 = mPos.mUnk_08 + mSpeedPerCall.mUnk_08;
+    mCallsRemaining--;
+    if (mCallsRemaining <= 0) {
+        mIsActive = 0;
     }
 }
 
-void UnkStruct_020ccb58::func_ov129_020ccbc8() {
-    if (mUnk_1c == 0) {
+void MovingImage::DrawIfActive() {
+    if (mIsActive == 0) {
         return;
     }
-    func_ov129_020b9194(mUnk_00.mUnk_04 / 0x1000, mUnk_00.mUnk_08 / 0x1000, -1, -1);
+    func_ov129_020b9194(mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, -1);
 }
 
-void UnkStruct_020ccb58::func_ov129_020ccb58(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
-    mUnk_00.mUnk_04 = a->mUnk_04;
-    mUnk_00.mUnk_08 = a->mUnk_08;
-    s32 v1 = (b->mUnk_08 - a->mUnk_08) / c;
-    mUnk_0c.mUnk_04 = (b->mUnk_04 - a->mUnk_04) / c;
-    mUnk_0c.mUnk_08 = v1;
-    mUnk_18 = c;
-    mUnk_1c = 1;
+void MovingImage::StartMoveBetween(UnkStruct_020391e8 *startPos, UnkStruct_020391e8 *targetPos, s32 callCount) {
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    s32 speedPerCallY = (targetPos->mUnk_08 - startPos->mUnk_08) / callCount;
+    mSpeedPerCall.mUnk_04 = (targetPos->mUnk_04 - startPos->mUnk_04) / callCount;
+    mSpeedPerCall.mUnk_08 = speedPerCallY;
+    mCallsRemaining = callCount;
+    mIsActive = 1;
 }
 
 UnkStruct_020391e8 UnkStruct_020c984c::func_v0() {
     if (mOwnerPlayer == data_020887f0) {
         return mPos;
     }
-    return mUnk_54;
+    return mDrawPos;
 }
 
 void UnkStruct_020c984c::func_v4() {
     mOpenSpeedPerCall = 0x400;
-    mUnk_54.mUnk_04 = mPos.mUnk_04;
-    mUnk_54.mUnk_08 = mPos.mUnk_08;
-    mUnk_60 = 0;
-    mUnk_64.mUnk_04 = 0;
-    mUnk_64.mUnk_08 = 0;
-    mUnk_70.mUnk_04 = mPos.mUnk_04;
-    mUnk_70.mUnk_08 = mPos.mUnk_08;
+    mDrawPos.mUnk_04 = mPos.mUnk_04;
+    mDrawPos.mUnk_08 = mPos.mUnk_08;
+    mDrawFramesRemaining = 0;
+    mDrawSpeedPerCall.mUnk_04 = 0;
+    mDrawSpeedPerCall.mUnk_08 = 0;
+    mDrawTargetPos.mUnk_04 = mPos.mUnk_04;
+    mDrawTargetPos.mUnk_08 = mPos.mUnk_08;
     mUnk_50 = 1;
 }
 
 void UnkStruct_020c984c::func_v3() {
-    if (mUnk_60 <= 0) {
+    if (mDrawFramesRemaining <= 0) {
         return;
     }
-    mUnk_60--;
-    if (mUnk_60 == 0) {
-        mUnk_54.mUnk_04 = mUnk_70.mUnk_04;
-        mUnk_54.mUnk_08 = mUnk_70.mUnk_08;
-        mUnk_64.mUnk_04 = 0;
-        mUnk_64.mUnk_08 = 0;
+    mDrawFramesRemaining--;
+    if (mDrawFramesRemaining == 0) {
+        mDrawPos.mUnk_04 = mDrawTargetPos.mUnk_04;
+        mDrawPos.mUnk_08 = mDrawTargetPos.mUnk_08;
+        mDrawSpeedPerCall.mUnk_04 = 0;
+        mDrawSpeedPerCall.mUnk_08 = 0;
         return;
     }
-    mUnk_54.mUnk_04 = mUnk_54.mUnk_04 + mUnk_64.mUnk_04;
-    mUnk_54.mUnk_08 = mUnk_54.mUnk_08 + mUnk_64.mUnk_08;
+    mDrawPos.mUnk_04 = mDrawPos.mUnk_04 + mDrawSpeedPerCall.mUnk_04;
+    mDrawPos.mUnk_08 = mDrawPos.mUnk_08 + mDrawSpeedPerCall.mUnk_08;
 }
 
-void UnkStruct_020c984c::func_ov129_020cca04(UnkStruct_020391e8 *a, s32 b) {
-    mUnk_70.mUnk_04 = a->mUnk_04;
-    mUnk_70.mUnk_08 = a->mUnk_08;
-    mUnk_60 = b;
-    s32 v1 = mUnk_60;
-    s32 v2 = (mUnk_70.mUnk_08 - mUnk_54.mUnk_08) / v1;
-    mUnk_64.mUnk_04 = (mUnk_70.mUnk_04 - mUnk_54.mUnk_04) / v1;
-    mUnk_64.mUnk_08 = v2;
+void UnkStruct_020c984c::StartDrawMoveToPosInFrames(UnkStruct_020391e8 *targetPos, s32 callCount) {
+    mDrawTargetPos.mUnk_04 = targetPos->mUnk_04;
+    mDrawTargetPos.mUnk_08 = targetPos->mUnk_08;
+    mDrawFramesRemaining = callCount;
+    s32 callDivisor = mDrawFramesRemaining;
+    s32 speedPerCallY = (mDrawTargetPos.mUnk_08 - mDrawPos.mUnk_08) / callDivisor;
+    mDrawSpeedPerCall.mUnk_04 = (mDrawTargetPos.mUnk_04 - mDrawPos.mUnk_04) / callDivisor;
+    mDrawSpeedPerCall.mUnk_08 = speedPerCallY;
 }
 
 s32 UnkStruct_020c970c::func_v0() {
     LoadMainBg3();
     LoadSubBg3();
-    void *v1 = func_020087f0(0xcd13);
-    void *v2 = func_020087f0(0xcd05);
-    void *v3 = func_020087f0(0xcd04);
+    void *backgroundChars = func_020087f0(0xcd13);
+    void *backgroundPalette = func_020087f0(0xcd05);
+    void *bgScreenMap = func_020087f0(0xcd04);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x410;
-    func_02067258(v1, (u16 *) G2S_GetBG2CharPtr());
-    GXS_LoadBGPltt(v2, 0x1c0, 0x40);
-    GXS_LoadBG2Scr(v3, 0, 0x800);
-    func_020087c0(v1);
-    func_020087c0(v2);
-    func_020087c0(v3);
+    func_02067258(backgroundChars, (u16 *) G2S_GetBG2CharPtr());
+    GXS_LoadBGPltt(backgroundPalette, 0x1c0, 0x40);
+    GXS_LoadBG2Scr(bgScreenMap, 0, 0x800);
+    func_020087c0(backgroundChars);
+    func_020087c0(backgroundPalette);
+    func_020087c0(bgScreenMap);
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = 0x1d80000;
     func_02023b44(0, -0x28);
@@ -112,18 +112,18 @@ s32 UnkStruct_020c970c::func_v0() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     data_0208b594 = 17;
     data_0208b590 = 24;
-    void *v4 = func_020087f0(0xe101);
-    void *v5 = func_020087f0(0xe100);
-    void *v6 = func_020087f0(0xe101);
-    void *v7 = func_020087f0(0xe100);
-    func_02067258(v4, (u16 *) 0x6400000);
-    GX_LoadOBJPltt(v5, 0, 0x100);
-    func_02067258(v6, (u16 *) 0x6600000);
-    GXS_LoadOBJPltt(v7, 0, 0x100);
-    func_020087c0(v4);
-    func_020087c0(v5);
-    func_020087c0(v6);
-    func_020087c0(v7);
+    void *objChars = func_020087f0(0xe101);
+    void *objPalette = func_020087f0(0xe100);
+    void *subObjChars = func_020087f0(0xe101);
+    void *subObjPalette = func_020087f0(0xe100);
+    func_02067258(objChars, (u16 *) 0x6400000);
+    GX_LoadOBJPltt(objPalette, 0, 0x100);
+    func_02067258(subObjChars, (u16 *) 0x6600000);
+    GXS_LoadOBJPltt(subObjPalette, 0, 0x100);
+    func_020087c0(objChars);
+    func_020087c0(objPalette);
+    func_020087c0(subObjChars);
+    func_020087c0(subObjPalette);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mUnk_c0.func_ov127_0209dc5c();
     if (mUnk_97c.func_ov127_0209ec2c() == 0) {

@@ -80,7 +80,7 @@
 - A zeroed counter in ip and the next one in fp, both stored to each other's homes -> the order of their zero
   assignments (func_ov000_020b16a0).
 - The same two values made twice from the members, only the scratch registers rotated -> the second pair goes into the
-  locals of the first, the members read without pointers (UnkStruct_020d0b14::func_ov129_020d1918).
+  locals of the first, the members read without pointers (UnkStruct_020d0b14::ReflectAtWallsAndCorners).
 - A local picked from two others, it and the local declared next in each other's registers -> if/else instead of `?:`
   (UnkStruct_020e41d4::func_ov129_020e46ec).
 - A value replaced on a condition by a conditional load and used once more,
@@ -106,7 +106,7 @@
 
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
-  -> the compare or read goes through a pointer to const or a static inline taking `const T *` (func_ov129_020cf044,
+  -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
   func_ov127_020a2b74, func_ov127_020a2f54, func_ov000_020ac7bc, UnkStruct_02100d04::func_ov129_02100d04, func_0201f624,
   UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
@@ -128,7 +128,7 @@
   `u32` local, scaled after the stores (UnkStruct_020f7968::SetupRandomObstacles).
 - An element's address made again for one read after a use through a kept address, or the same element address computed
   twice (`mla` again, an index not stepped with the loop) -> one of the reads indexes with `(u32) i`
-  (UnkStruct_020ccd94::func_ov129_020cd8f8, UnkStruct_020b2408::func_ov000_020bc884).
+  (UnkStruct_020ccd94::SetupRandomObstacles, UnkStruct_020b2408::func_ov000_020bc884).
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
   `table[w]` and `table[(u32) w]` (UnkStruct_020f9824::func_ov129_020fb330).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
@@ -605,7 +605,7 @@
   the stepped value itself is still updated -> a plain `for`, the product written after the step at the body's end and
   once before the loop.
 - A mask made before the loop and one of its bits tested again inside it -> the masked value is a local declared inside
-  the innermost `if`, tested with `v & 1` (func_ov129_020d0d8c).
+  the innermost `if`, tested with `v & 1` (StartLaunchOfZoneHalf).
 - `mov sl, r1` for a parameter that is then replaced in the loop -> copy it first and assign it (`s32 v1 = a; ... a = v1
   - 1 + j;`) (UnkStruct_020f53e4::func_ov129_020f7c50).
 - `add r0, r0, #1` of an index inside the loop where it comes out before the loop -> the index is a local of the inner
@@ -747,7 +747,7 @@
   another offset: move the array in the struct until every use is a plain `a[i].field`
   (UnkStruct_020b2408::func_ov000_020b6ecc).
 - A load of a table entry moved out of the loop although the loop calls or stores -> the table is `const` in its
-  declaration; the sine table is (UnkStruct_020d3018::func_ov129_020d3430).
+  declaration; the sine table is (UnkStruct_020d3018::DrawShadows).
 - A difference of two table words kept over a call in a register that is not the one of a local -> the tables are
   declared `const` and the expression is written at every use; its register follows where it is first used again
   (UnkStruct_020ce2dc::AdvanceDropSeekBin).
@@ -929,7 +929,7 @@
   AdvanceShotDragThenLaunch, where the later `>> 12` values also go into the local that held the first value;
   UnkStruct_020f0ae8::func_ov129_020f4128, where `c` and `b` first take the bytes and then have the members subtracted;
   UnkStruct_020f53e4::func_ov129_020f8484, where the reused local is `u32` and the compares cast it;
-  UnkStruct_020d3018::func_ov129_020d3638, one pair of locals for all values, the bytes in the last part read by inlines
+  UnkStruct_020d3018::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by inlines
   that take a `u32` index).
 - Two members set from the fields of one table entry, both loaded first, the second field's load in front -> a local for
   the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,
