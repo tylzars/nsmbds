@@ -81,8 +81,13 @@ s32 FSi_EmptyArchiveProc(FSFile *file, u32 command) {
     return 4;
 }
 
-extern CARDRomRegion data_027ffe40 : 0x027ffe40;
-extern CARDRomRegion data_027ffe48 : 0x027ffe48;
+static inline const CARDRomRegion *func_0206a820_inline1(void) {
+    return (const CARDRomRegion *) 0x027ffe40;
+}
+
+static inline const CARDRomRegion *func_0206a820_inline2(void) {
+    return (const CARDRomRegion *) 0x027ffe48;
+}
 
 void FSi_InitRom(u32 dmaNo) {
     fsi_default_dma_no = dmaNo;
@@ -102,8 +107,8 @@ void FSi_InitRom(u32 dmaNo) {
         FS_SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
         FS_LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, FSi_ReadDummyCallback, FSi_WriteDummyCallback);
     } else {
-        CARDRomRegion *v1 = (CARDRomRegion *) (u32) &data_027ffe40;
-        CARDRomRegion *v2 = (CARDRomRegion *) (u32) &data_027ffe48;
+        const CARDRomRegion *const v1 = func_0206a820_inline1();
+        const CARDRomRegion *const v2 = func_0206a820_inline2();
         FS_SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, 0x602);
         if (v1->mOffset == (void *) -1 || v1->mOffset == 0 || v2->mOffset == (void *) -1 || v2->mOffset == 0) {
             return;
