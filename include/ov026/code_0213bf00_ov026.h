@@ -6,16 +6,16 @@
 #include "main/code_02018fb8.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_0213d88c;
+class Hanabi;
 
-typedef BOOL (UnkStruct_0213d88c::*Unk0213d88cFn)();
+typedef BOOL (Hanabi::*Unk0213d88cFn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0213d88c : public UnkStruct_020986e0 {
+class Hanabi : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213d88c() {}
-    virtual ~UnkStruct_0213d88c() {}
+    Hanabi() {}
+    virtual ~Hanabi() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

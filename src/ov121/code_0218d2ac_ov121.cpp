@@ -17,7 +17,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0201325c *func_ov121_0218dce0(void) {
-    return new UnkStruct_0218e0e4;
+    return new BigIronBall;
 }
 
 BOOL LoadBigIronBallNsbmd(void) {
@@ -25,14 +25,14 @@ BOOL LoadBigIronBallNsbmd(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0218e0e4::TryCreateModelsOrLocateTex() {
+s32 BigIronBall::TryCreateModelsOrLocateTex() {
     if (!mBigIronBallNsbmd.func_02019948(func_02009cb4(0x4bd), 0, 0)) {
         return 0;
     }
     return 1;
 }
 
-BOOL UnkStruct_0218e0e4::SetCurrentFunc(Unk0218e0e4Fn newFunc) {
+BOOL BigIronBall::SetCurrentFunc(Unk0218e0e4Fn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -45,7 +45,7 @@ BOOL UnkStruct_0218e0e4::SetCurrentFunc(Unk0218e0e4Fn newFunc) {
     return TRUE;
 }
 
-void UnkStruct_0218e0e4::AdvanceCurrentFunc() {
+void BigIronBall::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
@@ -53,7 +53,7 @@ Unk0204c9a4W data_ov121_0218e0d0 = {{func_ov121_0218dce0, 0xb9, 0xe2}, LoadBigIr
 const Unk0216c014 data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}};
 const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
-void UnkStruct_0218e0e4::func_ov121_0218daf4() {
+void BigIronBall::func_ov121_0218daf4() {
     s32 v1 = mUnk_1d0.func_ov000_020a805c();
     u8 v2 = mUnk_1d0.func_ov000_020a7fd4();
     mUnk_c4 = data_ov121_0218df6c[v1];
@@ -67,7 +67,7 @@ void UnkStruct_0218e0e4::func_ov121_0218daf4() {
     }
 }
 
-BOOL UnkStruct_0218e0e4::func_ov121_0218d850() {
+BOOL BigIronBall::func_ov121_0218d850() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -143,9 +143,9 @@ BOOL UnkStruct_0218e0e4::func_ov121_0218d850() {
 }
 
 BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_0218e0e4 *v2;
+    BigIronBall *v2;
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    v2 = (UnkStruct_0218e0e4 *) a->mUnk_04;
+    v2 = (BigIronBall *) a->mUnk_04;
     if (v1->mUnk_11c == 1) {
         if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
             return TRUE;
@@ -179,7 +179,7 @@ BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return TRUE;
 }
 
-s32 UnkStruct_0218e0e4::TryInitOnCreate() {
+s32 BigIronBall::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -238,18 +238,18 @@ s32 UnkStruct_0218e0e4::TryInitOnCreate() {
     } else {
         mUnk_4a4 = 1;
     }
-    SetCurrentFunc(&UnkStruct_0218e0e4::func_ov121_0218d850);
+    SetCurrentFunc(&BigIronBall::func_ov121_0218d850);
     mUnk_3b4 = 1;
     return TRUE;
 }
 
-BOOL UnkStruct_0218e0e4::AdvanceNormalState() {
+BOOL BigIronBall::AdvanceNormalState() {
     AdvanceCurrentFunc();
     func_ov000_0209adb0(0);
     return TRUE;
 }
 
-s32 UnkStruct_0218e0e4::DrawObject() {
+s32 BigIronBall::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     v1.y = v1.y + 0x1a000;
@@ -262,13 +262,13 @@ s32 UnkStruct_0218e0e4::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_0218e0e4::NotifyEndRequested() {}
+void BigIronBall::NotifyEndRequested() {}
 
-s32 UnkStruct_0218e0e4::Release() {
+s32 BigIronBall::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_0218e0e4::ReactToHazard() {}
+s32 BigIronBall::ReactToHazard() {}
 
 const Unk0216c014 data_ov121_0218df3c = {0x6002001, -0x14000, 0x13000, {0}};
 const s16 data_ov121_0218df5c[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};

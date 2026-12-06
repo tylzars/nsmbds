@@ -1474,7 +1474,7 @@ void UnkStruct_02133a9c::func_ov016_02130368(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-void func_ov016_021302e0(NNSG3dRS *a) {
+void WriteNodeRotationYOrX(NNSG3dRS *a) {
     UnkStruct_02133a9c *p;
     if (a->mC[1] != 6) {
         return;
@@ -1495,7 +1495,7 @@ void func_ov016_021302e0(NNSG3dRS *a) {
     func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void UnkStruct_02133a9c::func_ov016_021302b8(NNSG3dSbcCallBackFunc a) {
+void UnkStruct_02133a9c::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
@@ -1503,7 +1503,7 @@ s32 UnkStruct_02133a9c::TryInitOnCreate() {
     if (func_v13(0xc0, data_0208b720) == 0) {
         return 0;
     }
-    func_ov016_021302b8(func_ov016_021302e0);
+    SetRenderObjectCallback(WriteNodeRotationYOrX);
     func_ov016_02130368(this);
     func_0205a2d8(mUnk_4bc.mUnk_58, 1, 0x80);
     func_0205a2d8(mUnk_4bc.mUnk_58, 1, 0x400);

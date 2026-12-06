@@ -10,16 +10,16 @@
 #include "ov000/code_020a6c28.h"
 #include "code_02057b94.h"
 
-class UnkStruct_021413e4;
+class KoopaJr;
 
-typedef BOOL (UnkStruct_021413e4::*Unk021413e4Fn)();
+typedef BOOL (KoopaJr::*Unk021413e4Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021413e4 : public UnkStruct_020cee34 {
+class KoopaJr : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021413e4() {}
-    virtual ~UnkStruct_021413e4() {}
+    KoopaJr() {}
+    virtual ~KoopaJr() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void NotifyEndRequested();

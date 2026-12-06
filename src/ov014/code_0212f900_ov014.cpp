@@ -623,82 +623,82 @@ void Kuribo::ReactToBlueShellSlide() {
     Kuribo::ReactToPowerThreeContact();
 }
 
-void Kuribo::func_ov014_02131a18() {
-    switch (mUnk_7de) {
+void Kuribo::AdvanceFogTable() {
+    switch (mFogState) {
         case 0: {
             mUnk_7d8 = 1;
             mUnk_7db = 0;
             G3X_SetFog(1, 0, 2, 0x1800);
-            mUnk_7dd = 0x80;
-            u32 c = mUnk_7dd;
+            mFogTableByte = 0x80;
+            u32 c = mFogTableByte;
             u32 v = (c << 24) | (c << 16) | (c << 8) | c;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_7b8[i] = v;
+                mFogTable[i] = v;
             }
-            G3X_SetFogTable(mUnk_7b8);
+            G3X_SetFogTable(mFogTable);
             reg_G3X_FOG_COLOR = 0x1f7fff;
-            mUnk_7de = 1;
-            mUnk_7dc = 0;
+            mFogState = 1;
+            mFogPulseCount = 0;
             mUnk_4b8 = 1;
             break;
         }
         case 1:
             mUnk_7db = 1;
-            mUnk_7da = 6;
-            mUnk_7de = 2;
+            mFogPulseTimer = 6;
+            mFogState = 2;
             mUnk_7d9 = 0;
             func_02021f58(0x8000);
             break;
         case 2: {
             if (mUnk_7d8 == 1) {
-                mUnk_7dd += 12;
-                mUnk_7da--;
-                if (mUnk_7da == 0) {
-                    mUnk_7da = 4;
+                mFogTableByte += 12;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 4;
                     mUnk_7d8 = 2;
                 }
             } else if (mUnk_7d8 == 2) {
-                mUnk_7dd -= 12;
-                mUnk_7da--;
-                if (mUnk_7da == 0) {
-                    mUnk_7da = 6;
+                mFogTableByte -= 12;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 6;
                     mUnk_7d8 = 1;
-                    mUnk_7dc++;
-                    if (mUnk_7dc == 2) {
-                        mUnk_7de = 3;
+                    mFogPulseCount++;
+                    if (mFogPulseCount == 2) {
+                        mFogState = 3;
                     }
                 }
             }
-            u32 c = mUnk_7dd;
+            u32 c = mFogTableByte;
             u32 v = (c << 24) | (c << 16) | (c << 8) | c;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_7b8[i] = v;
+                mFogTable[i] = v;
             }
-            G3X_SetFogTable(mUnk_7b8);
+            G3X_SetFogTable(mFogTable);
             break;
         }
         case 3: {
-            if (mUnk_7dd < 255) {
-                if (mUnk_7dd >= 248) {
-                    mUnk_7dd = 255;
+            if (mFogTableByte < 255) {
+                if (mFogTableByte >= 248) {
+                    mFogTableByte = 255;
                 } else {
-                    mUnk_7dd += 8;
+                    mFogTableByte += 8;
                 }
             } else {
-                mUnk_7da = 20;
-                mUnk_7de = 4;
+                mFogPulseTimer = 20;
+                mFogState = 4;
             }
-            u32 c = mUnk_7dd;
+            u32 c = mFogTableByte;
             u32 v = (c << 24) | (c << 16) | (c << 8) | c;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_7b8[i] = v;
+                mFogTable[i] = v;
             }
-            G3X_SetFogTable(mUnk_7b8);
+            G3X_SetFogTable(mFogTable);
             break;
         }
         case 4:
             if (mUnk_7d9 >= 0x50) {
-                mUnk_7de = 5;
+                mFogState = 5;
             }
             break;
     }
@@ -1331,8 +1331,8 @@ BOOL Kuribo::func_ov014_021300b8() {
         data_ov000_020ca8c0 |= 1;
         func_02011e3c(0x3c);
         mUnk_3e6 = 1;
-        mUnk_7de = 0;
-        func_ov014_02131a18();
+        mFogState = 0;
+        AdvanceFogTable();
         if (mUnk_7a4 == 0) {
             func_02020608(data_ov000_020ca298)->mUnk_7b7 = 0;
         }
@@ -1341,7 +1341,7 @@ BOOL Kuribo::func_ov014_021300b8() {
         v.y += 0x10000;
         mUnk_76c = func_02022824(mUnk_76c, 6, v, 0, 0, 0, (s32 *) func_02021cfc());
         mUnk_770 = func_02022824(mUnk_770, 7, v, 0, 0, 0, (s32 *) func_02021cfc());
-        func_ov014_02131a18();
+        AdvanceFogTable();
         if (mUnk_2cd == 1) {
             func_02012398(0x62, &mUnk_5c);
             func_02012398(0x1b3, &mUnk_5c);

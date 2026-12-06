@@ -97,7 +97,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
             }
             v1[v15] = 1;
             if (mUnk_1cd0[v15] == 0) {
-                v5->func_ov011_0212bf00();
+                v5->CreateEmitterPair();
             }
             s32 v8 = v5->mPower;
             s32 v9 = v3;

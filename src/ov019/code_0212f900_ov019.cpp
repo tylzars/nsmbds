@@ -621,7 +621,7 @@ void UnkStruct_0213746c::func_ov019_021353fc() {
         mUnk_8bf = 0;
         mUnk_3f4.func_ov019_02136f18();
         func_02021f30();
-        mUnk_8c3 = 0;
+        mFogState = 0;
     } else {
         mUnk_764.func_ov000_020ab2cc();
         for (s32 i = 0; i <= mUnk_8b2; i++) {
@@ -631,61 +631,61 @@ void UnkStruct_0213746c::func_ov019_021353fc() {
         if (mUnk_8bd != 0) {
             return;
         }
-        if (mUnk_8c3 == 0) {
-            func_ov019_0212f918();
+        if (mFogState == 0) {
+            ResetFogTable();
         }
         if (mUnk_8c4 != 0) {
             mUnk_8c4--;
             if (mUnk_8c4 == 0) {
                 mUnk_8c6 = 1;
-                mUnk_8c5 = 6;
+                mFogPulseTimer = 6;
                 func_02021f58(0x8000);
                 func_02012398(0x1b3, &mUnk_5c);
             }
-        } else if (mUnk_8c3 == 1) {
-            mUnk_8c8 += 12;
-            mUnk_8c5--;
-            if (mUnk_8c5 == 0) {
-                mUnk_8c5 = 4;
-                mUnk_8c3 = 2;
+        } else if (mFogState == 1) {
+            mFogTableByte += 12;
+            mFogPulseTimer--;
+            if (mFogPulseTimer == 0) {
+                mFogPulseTimer = 4;
+                mFogState = 2;
             }
-            u32 a = mUnk_8c8;
+            u32 a = mFogTableByte;
             u32 b = a << 24 | a << 16 | a << 8 | a;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_8cc[i] = b;
+                mFogTable[i] = b;
             }
-            G3X_SetFogTable(&mUnk_8cc);
-        } else if (mUnk_8c3 == 2) {
-            mUnk_8c8 -= 12;
-            mUnk_8c5--;
-            if (mUnk_8c5 == 0) {
-                mUnk_8c5 = 6;
-                mUnk_8c3 = 1;
-                mUnk_8c7++;
-                if (mUnk_8c7 == 2) {
-                    mUnk_8c3 = 3;
+            G3X_SetFogTable(&mFogTable);
+        } else if (mFogState == 2) {
+            mFogTableByte -= 12;
+            mFogPulseTimer--;
+            if (mFogPulseTimer == 0) {
+                mFogPulseTimer = 6;
+                mFogState = 1;
+                mFogPulseCount++;
+                if (mFogPulseCount == 2) {
+                    mFogState = 3;
                 }
             }
-            u32 a = mUnk_8c8;
+            u32 a = mFogTableByte;
             u32 b = a << 24 | a << 16 | a << 8 | a;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_8cc[i] = b;
+                mFogTable[i] = b;
             }
-            G3X_SetFogTable(&mUnk_8cc);
-        } else if (mUnk_8c3 == 3) {
-            if (mUnk_8c8 < 0xff) {
-                if (mUnk_8c8 >= 0xf8) {
-                    mUnk_8c8 = 0xff;
-                    mUnk_8c3 = 4;
+            G3X_SetFogTable(&mFogTable);
+        } else if (mFogState == 3) {
+            if (mFogTableByte < 0xff) {
+                if (mFogTableByte >= 0xf8) {
+                    mFogTableByte = 0xff;
+                    mFogState = 4;
                 } else {
-                    mUnk_8c8 += 8;
+                    mFogTableByte += 8;
                 }
-                u32 a = mUnk_8c8;
+                u32 a = mFogTableByte;
                 u32 b = a << 24 | a << 16 | a << 8 | a;
                 for (s32 i = 0; i < 8; i++) {
-                    mUnk_8cc[i] = b;
+                    mFogTable[i] = b;
                 }
-                G3X_SetFogTable(&mUnk_8cc);
+                G3X_SetFogTable(&mFogTable);
             }
         } else {
             if (mUnk_8c2 != 0) {
@@ -875,7 +875,7 @@ s32 UnkStruct_0213746c::TryInitOnCreate() {
     }
     mUnk_8b6 = 0;
     mUnk_8c1 = 0;
-    mUnk_8c3 = 0;
+    mFogState = 0;
     mUnk_3de = 2;
     SetCurrentFunc(func_ov019_021363dc_inline());
     mUnk_3b4 = 1;
@@ -1732,7 +1732,7 @@ BOOL UnkStruct_0213746c::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_0213746c::func_ov019_02131b3c(s32 a) {
+void UnkStruct_0213746c::RefreshNodeOffset(s32 a) {
     MtxFx43 m;
     mUnk_4a4[a].func_0201972c(0, &m);
     Vec3 v;
@@ -1743,7 +1743,7 @@ void UnkStruct_0213746c::func_ov019_02131b3c(s32 a) {
     mUnk_d14[a].func_ov128_020c0abc_inline(mUnk_5c);
 }
 
-void UnkStruct_0213746c::func_ov019_02131aec() {
+void UnkStruct_0213746c::RefreshNodeOffsetPosition() {
     MtxFx43 a;
     mUnk_69c.func_0201972c(5, &a);
     Vec3 b = data_ov019_02137144;
@@ -1766,7 +1766,7 @@ s32 UnkStruct_0213746c::DrawObject() {
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
         mUnk_414.mUnk_60 = data_0208b6e8;
-        if (mUnk_8c3 != 0) {
+        if (mFogState != 0) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_414.mUnk_58, 1);
             mUnk_414.DrawWithScale(&mScale);
             NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_414.mUnk_58, 0);
@@ -1785,7 +1785,7 @@ s32 UnkStruct_0213746c::DrawObject() {
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
             mUnk_4a4[i].mUnk_60 = data_0208b6e8;
-            if (mUnk_8c3 != 0) {
+            if (mFogState != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_4a4[i].mUnk_58, 1);
                 mUnk_4a4[i].DrawWithScale(&mScale);
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_4a4[i].mUnk_58, 0);
@@ -1803,14 +1803,14 @@ s32 UnkStruct_0213746c::DrawObject() {
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
         mUnk_69c.mUnk_60 = data_0208b6e8;
-        if (mUnk_8c3 != 0) {
+        if (mFogState != 0) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_69c.mUnk_58, 1);
             mUnk_69c.DrawWithScale(&mUnk_35c);
             NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_69c.mUnk_58, 0);
         } else {
             mUnk_69c.DrawWithScale(&mUnk_35c);
         }
-        func_ov019_02131aec();
+        RefreshNodeOffsetPosition();
         return 1;
     }
     a.x = mUnk_5c.x;
@@ -1823,7 +1823,7 @@ s32 UnkStruct_0213746c::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
     mUnk_414.mUnk_60 = data_0208b6e8;
-    if (mUnk_8c3 != 0) {
+    if (mFogState != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_414.mUnk_58, 1);
         mUnk_414.DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_414.mUnk_58, 0);
@@ -1850,7 +1850,7 @@ s32 UnkStruct_0213746c::DrawObject() {
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
             mUnk_4a4[i].mUnk_60 = data_0208b6e8;
-            if (mUnk_8c3 != 0) {
+            if (mFogState != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_4a4[i].mUnk_58, 1);
                 mUnk_4a4[i].DrawWithScale(&mScale);
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_4a4[i].mUnk_58, 0);
@@ -1865,7 +1865,7 @@ s32 UnkStruct_0213746c::DrawObject() {
             mUnk_c24[i].mUnk_0c = mUnk_d44[i].y - mUnk_954[i].mUnk_08;
             mUnk_99c[i].func_ov000_020ab40c(&mUnk_c24[i], &mScale);
             if (mUnk_93d[i] != 6) {
-                func_ov019_02131b3c(i);
+                RefreshNodeOffset(i);
                 s32 t = (i != 0) ? mUnk_d14[i].y : mUnk_d14[i].y - 0x6000;
                 mUnk_c78[i].mUnk_00 = mUnk_d14[i].x - mUnk_978[i].mUnk_04;
                 mUnk_c78[i].mUnk_04 = t + mUnk_978[i].mUnk_08;
@@ -1886,14 +1886,14 @@ s32 UnkStruct_0213746c::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
     mUnk_69c.mUnk_60 = data_0208b6e8;
-    if (mUnk_8c3 != 0 || (mUnk_8bd & 4) != 0) {
+    if (mFogState != 0 || (mUnk_8bd & 4) != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_69c.mUnk_58, 1);
         mUnk_69c.DrawWithScale(&mUnk_35c);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_69c.mUnk_58, 0);
     } else {
         mUnk_69c.DrawWithScale(&mUnk_35c);
     }
-    func_ov019_02131aec();
+    RefreshNodeOffsetPosition();
     return 1;
 }
 
@@ -2482,18 +2482,18 @@ void func_ov019_0212f99c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     }
 }
 
-void UnkStruct_0213746c::func_ov019_0212f918() {
+void UnkStruct_0213746c::ResetFogTable() {
     G3X_SetFog(1, 0, 2, 0x1800);
-    mUnk_8c8 = 0x80;
+    mFogTableByte = 0x80;
     mUnk_8c6 = 0;
-    u32 a = mUnk_8c8;
+    u32 a = mFogTableByte;
     u32 b = a << 24 | a << 16 | a << 8 | a;
     for (s32 i = 0; i < 8; i++) {
-        mUnk_8cc[i] = b;
+        mFogTable[i] = b;
     }
-    G3X_SetFogTable(&mUnk_8cc);
+    G3X_SetFogTable(&mFogTable);
     reg_G3X_FOG_COLOR = 0x1f7fff;
-    mUnk_8c3 = 1;
+    mFogState = 1;
 }
 
 void UnkStruct_0213746c::NudgeUpLight() {

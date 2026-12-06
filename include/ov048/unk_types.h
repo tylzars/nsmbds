@@ -7,10 +7,10 @@
 #include "ov000/unk_types.h"
 
 class UnkStruct_021487fc;
-class UnkStruct_02148934;
+class BalanceA;
 class UnkStruct_02148a5c;
 typedef BOOL (UnkStruct_021487fc::*Unk021487fcFn)(s32);
-typedef BOOL (UnkStruct_02148934::*Unk02148934Fn)(s32);
+typedef BOOL (BalanceA::*Unk02148934Fn)(s32);
 typedef BOOL (UnkStruct_02148a5c::*Unk02148a5cFn)();
 
 extern const u16 data_ov048_021486f8[4];
@@ -54,10 +54,10 @@ public:
     /* 5a3 */ u8 pad_5a3;
 };
 
-class UnkStruct_02148934 : public UnkStruct_020986e0 {
+class BalanceA : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02148934() {}
-    virtual ~UnkStruct_02148934() {}
+    BalanceA() {}
+    virtual ~BalanceA() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

@@ -324,7 +324,7 @@
 - A sum of two squares compared against a limit -> built in steps, `v = a * a; v += b * b; v -= limit;`
   (DoesMotionCrossCircle).
 - A sum started in both arms of an `if` and finished differently -> two statements in each arm (`v = a + b; v += c;`);
-  one statement per arm changes which locals take the low registers (UnkStruct_02179398::func_ov071_02176a20).
+  one statement per arm changes which locals take the low registers (BalloonTeresa::func_ov071_02176a20).
 - Members loaded in another order than their uses, the sums after them -> each sum in the declaration of its own local,
   in the order of the loads, and a product's sum in two steps (`v = a * 5; v += b;`) (MultiPiece::func_v0).
 - Two shifted members joined with a constant, the two loads in each other's registers -> the last `orr` operand first:
@@ -729,7 +729,7 @@
   constant address is moved out) -> the counter is `unsigned long`, not `u32` (func_0200a594).
 - A small unsigned index used for several tables, taking its register before the loads beside it -> a `long` local set
   from the cast value, `long i = (u8) (a + b * 2);`; a `u8`, `s32` or `u32` index changes the registers
-  (UnkStruct_02179398::func_ov071_02176a20).
+  (BalloonTeresa::func_ov071_02176a20).
 - One element's address multiplied again at each use (`mla`) and one saved register more than needed, the index masked
   with `and #255` once -> the `u8` index goes into an `s32` local that all the member accesses use
   (UnkStruct_020d917c::AdvanceConfirmByPlayerOrder).
@@ -935,11 +935,11 @@
   the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,
   Unk02105e3cB::UpdateTouchDragAndMove).
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
-  copy from `*q` (UnkStruct_0212fae0::Draw, UnkStruct_021413e4::func_ov028_0213faac).
+  copy from `*q` (UnkStruct_0212fae0::Draw, KoopaJr::func_ov028_0213faac).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the
   byte offset (`*(void **) ((u8 *) this + OFFSET) = 0;`) (UnkStruct_020b2408::func_ov000_020baa5c).
 - A vector from a call used as an argument once, its vtable stored again at once -> the call in the argument itself
-  (UnkStruct_021413e4::func_ov028_0213faac).
+  (KoopaJr::func_ov028_0213faac).
 - A copied vector's last store after the `adds`/`addne` of the next call's argument -> the absolute value of the other
   local before the copy, the copy through a pointer, the argument through a free inline that takes the pointer
   (UnkStruct_020c3294::StartImpulseMove, UnkStruct_020c3294::StartImpulseMoveWithEmitters,

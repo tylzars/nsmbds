@@ -108,15 +108,15 @@ public:
     /* 4d4 */ s32 mUnk_4d4;
 };
 
-class UnkStruct_02179398;
+class BalloonTeresa;
 
-typedef BOOL (UnkStruct_02179398::*Unk02179398Fn)();
+typedef BOOL (BalloonTeresa::*Unk02179398Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02179398 : public UnkStruct_020cee34 {
+class BalloonTeresa : public UnkStruct_020cee34 {
 public:
-    virtual ~UnkStruct_02179398() {}
+    virtual ~BalloonTeresa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -190,7 +190,7 @@ public:
     /* 5ae */ u8 pad_5ae[2];
 };
 
-class UnkStruct_021794b4 : public UnkStruct_02179398 {
+class UnkStruct_021794b4 : public BalloonTeresa {
 public:
     virtual ~UnkStruct_021794b4() {}
 };

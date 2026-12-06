@@ -47,20 +47,20 @@ Unk0204c9a4W data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, LoadITes
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0218df24::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL ITestKui::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return FALSE;
 }
 
-s32 UnkStruct_0218df24::Release() {
+s32 ITestKui::Release() {
     gGroups[mGroupIndex].RemoveMember(this);
     mUnk_488.func_ov000_020a4658();
     mUnk_538.func_ov000_020a4658();
     return TRUE;
 }
 
-void UnkStruct_0218df24::NotifyEndRequested() {}
+void ITestKui::NotifyEndRequested() {}
 
-s32 UnkStruct_0218df24::DrawObject() {
+s32 ITestKui::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     if (mUnk_3f3 == 0) {
@@ -93,7 +93,7 @@ s32 GetTotalMemberCount(void) {
     return v1;
 }
 
-void UnkStruct_0218df24::InitCycleFrames() {
+void ITestKui::InitCycleFrames() {
     u32 v1 = mUnk_08;
     if (((v1 >> 24) & 3) == 2) {
         mCycleFrameIndex = mDelayFrameCount + mUnk_618;
@@ -108,7 +108,7 @@ void UnkStruct_0218df24::InitCycleFrames() {
     }
 }
 
-void UnkStruct_0218df24::InitColliders() {
+void ITestKui::InitColliders() {
     switch (mUnk_3f3) {
         case 0:
             mUnk_488.func_ov000_020a47a0(this, &data_ov120_0218dbdc, 0);
@@ -153,7 +153,7 @@ void UnkStruct_0218df24::InitColliders() {
     mUnk_538.func_ov000_020a46bc();
 }
 
-void UnkStruct_0218df24::InitCurves() {
+void ITestKui::InitCurves() {
     static Unk0218ded4 v1[3] = {
         {0x30, gLookupMediumEaseFunc},
         {0x1b, gLookupShortEaseFunc},
@@ -170,7 +170,7 @@ void UnkStruct_0218df24::InitCurves() {
     mUnk_600 = v2[mGroupIndex].mCurveFunc;
 }
 
-s32 UnkStruct_0218df24::TryInitOnCreate() {
+s32 ITestKui::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -241,7 +241,7 @@ s32 UnkStruct_0218df24::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_0218df24::TryCreateModelsOrLocateTex() {
+s32 ITestKui::TryCreateModelsOrLocateTex() {
     if (!mITestKuiNsbmd.func_02019948(func_02009cb4(0x554), 0, 0)) {
         return 0;
     }
@@ -253,7 +253,7 @@ BOOL LoadITestKuiNsbmd(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218df24::AdvanceNormalState() {
+BOOL ITestKui::AdvanceNormalState() {
     s32 v1 = data_02088bd8;
     if (v1 != gLastUpdateStamp) {
         AdvanceGroups(0);
@@ -263,7 +263,7 @@ BOOL UnkStruct_0218df24::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_0218df24::func_ov120_0218d120(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame) {
+s32 ITestKui::func_ov120_0218d120(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame) {
     s32 v1[5];
     v1[0] = 0;
     v1[1] = mDelayFrameCount;
@@ -285,7 +285,7 @@ s32 UnkStruct_0218df24::func_ov120_0218d120(s32 *outFrame, u8 *outHoldStart, u32
     return -1;
 }
 
-void UnkStruct_0218df24::func_ov120_0218d1b8() {
+void ITestKui::func_ov120_0218d1b8() {
     StartShakeOnMatchingSlots(4, mUnk_2be);
     if (func_ov120_0218d818() == 0) {
         return;
@@ -300,31 +300,31 @@ void UnkStruct_0218df24::func_ov120_0218d1b8() {
     func_ov120_0218d834();
 }
 
-s32 UnkStruct_0218df24::func_ov120_0218d230(s32 frame) {
+s32 ITestKui::func_ov120_0218d230(s32 frame) {
     return 0x100000 - (0x100000 / mUnk_610) * frame;
 }
 
-s32 UnkStruct_0218df24::LookupShortEaseReversed(s32 frame) {
+s32 ITestKui::LookupShortEaseReversed(s32 frame) {
     return 0x100000 - (gShortEaseTable[frame] << 12);
 }
 
-s32 UnkStruct_0218df24::ComputeLinearRetract2(s32 a) {
+s32 ITestKui::ComputeLinearRetract2(s32 a) {
     return 0x100000 - (0x100000 / mUnk_610) * a;
 }
 
-s32 UnkStruct_0218df24::LookupLongEase(s32 frame) {
+s32 ITestKui::LookupLongEase(s32 frame) {
     return gLongEaseTable[frame] << 12;
 }
 
-s32 UnkStruct_0218df24::LookupShortEase(s32 frame) {
+s32 ITestKui::LookupShortEase(s32 frame) {
     return gShortEaseTable[frame] << 12;
 }
 
-s32 UnkStruct_0218df24::LookupMediumEase(s32 frame) {
+s32 ITestKui::LookupMediumEase(s32 frame) {
     return gMediumEaseTable[frame] << 12;
 }
 
-void UnkStruct_0218df24::AdvanceMotion() {
+void ITestKui::AdvanceMotion() {
     u32 cycleFrame;
     if (((mUnk_08 >> 24) & 3) == 0) {
         UnkStruct_0218e058 *v2 = &gGroups[mGroupIndex];
@@ -407,7 +407,7 @@ void UnkStruct_0218df24::AdvanceMotion() {
     mAtOrBelowLimit = atOrBelowLimit;
 }
 
-BOOL UnkStruct_0218df24::func_ov120_0218d5e0() {
+BOOL ITestKui::func_ov120_0218d5e0() {
     Unk0200ace4 v1[4] = {
         {0, 0xe0000, 0x20000, 0x1c0000},
         {0, 0xfff20000, 0x20000, 0x1c0000},
@@ -434,7 +434,7 @@ BOOL AdvanceGroups(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218e058::RemoveMember(UnkStruct_0218df24 *member) {
+BOOL UnkStruct_0218e058::RemoveMember(ITestKui *member) {
     for (s32 slot = 0; slot < 12; slot++) {
         if (mMembers[slot] == member) {
             mMembers[slot] = 0;
@@ -448,7 +448,7 @@ BOOL UnkStruct_0218e058::RemoveMember(UnkStruct_0218df24 *member) {
     return FALSE;
 }
 
-BOOL UnkStruct_0218e058::AddMember(UnkStruct_0218df24 *member) {
+BOOL UnkStruct_0218e058::AddMember(ITestKui *member) {
     if (mMemberCount >= 12) {
         return FALSE;
     }
@@ -509,35 +509,35 @@ UnkStruct_0218e058::UnkStruct_0218e058() {
 }
 
 UnkStruct_0201325c *func_ov120_0218d88c(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 UnkStruct_0201325c *func_ov120_0218d8e0(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 UnkStruct_0201325c *func_ov120_0218d934(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 UnkStruct_0201325c *func_ov120_0218d988(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 UnkStruct_0201325c *func_ov120_0218d9dc(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 UnkStruct_0201325c *func_ov120_0218da30(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 UnkStruct_0201325c *func_ov120_0218da84(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 UnkStruct_0201325c *func_ov120_0218dad8(void) {
-    return new UnkStruct_0218df24;
+    return new ITestKui;
 }
 
 Unk0204c9a4W data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, LoadITestKuiNsbmd};

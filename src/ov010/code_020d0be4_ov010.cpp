@@ -2,10 +2,13 @@
 
 const u16 gTexPlttBases[4] = {0, 0x20, 0x40, 0x60};
 const s32 data_ov010_0212154c[6] = {0x1600, -5632, 0x1000, -4096, 0x1400, -5120};
-const Unk020a47a0 data_ov010_02121564 = {0, 0x8000, 0x7000, 0x8000, 6, 0, 0x13, 0, 0x8000, RecordSlotOrReverseVelocityX};
+const Unk020a47a0 data_ov010_02121564 = {0, 0x8000, 0x7000, 0x8000, 6,
+                                         0, 0x13,   0,      0x8000, RecordSlotOrReverseVelocityX};
 const u16 data_ov010_02121580[24] = {0, 2, 1, 0, 3, 4, 0xe, 0, 4, 6, 7, 0x13, 3, 0x14, 0, 1, 2, 3, 0, 1, 2, 3, 4, 0};
-const s32 gShakeOffsetX[15] = {0, 0, 0, 0, 0, 0x4000, 0x4000, 0x4000, 0x4000, 0x4000, -16384, -16384, -16384, -16384, -16384};
-const s32 gShakeOffsetY[15] = {0, 0x8000, -32768, 0x4000, -16384, 0, 0x8000, -32768, 0x4000, -16384, 0, 0x8000, -32768, 0x4000, -16384};
+const s32 gShakeOffsetX[15] = {0,      0,      0,      0,      0,      0x4000, 0x4000, 0x4000,
+                               0x4000, 0x4000, -16384, -16384, -16384, -16384, -16384};
+const s32 gShakeOffsetY[15] = {0,      0x8000, -32768, 0x4000, -16384, 0,      0x8000, -32768,
+                               0x4000, -16384, 0,      0x8000, -32768, 0x4000, -16384};
 
 static inline BOOL func_ov010_020cf040_inline() {
     return data_02085a84 != 0;
@@ -146,7 +149,6 @@ static inline Unk020d0be4Fn func_ov010_02124288_inline() {
 static inline Unk020d0be4Fn func_ov010_021242a8_inline() {
     return (Unk020d0be4Fn) &UnkStruct_020d0be4::func_ov010_020d3574;
 }
-
 
 UnkStruct_020d0be4 *func_ov010_020d50cc(void) {
     return new UnkStruct_020d0be4();

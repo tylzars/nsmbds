@@ -5,15 +5,15 @@
 #include "main/code_02018fb8.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_0218df24;
-typedef s32 (UnkStruct_0218df24::*Unk0218df24Fn)(s32);
+class ITestKui;
+typedef s32 (ITestKui::*Unk0218df24Fn)(s32);
 
 class UnkStruct_0218e058 {
 public:
     UnkStruct_0218e058();
     ~UnkStruct_0218e058();
-    BOOL RemoveMember(UnkStruct_0218df24 *a);
-    BOOL AddMember(UnkStruct_0218df24 *a);
+    BOOL RemoveMember(ITestKui *a);
+    BOOL AddMember(ITestKui *a);
     void func_ov120_0218d780();
     void AdvanceMembers();
 
@@ -21,15 +21,15 @@ public:
     /* 01 */ u8 mMemberCount;
     /* 02 */ u8 pad_02[2];
     /* 04 */ s32 mStartStamp;
-    /* 08 */ UnkStruct_0218df24 *mMembers[12];
+    /* 08 */ ITestKui *mMembers[12];
 };
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0218df24 : public UnkStruct_020986e0 {
+class ITestKui : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218df24() {}
-    virtual ~UnkStruct_0218df24() {}
+    ITestKui() {}
+    virtual ~ITestKui() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

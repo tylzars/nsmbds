@@ -99,7 +99,7 @@ public:
     void func_ov011_0212bac8();
     void func_ov011_0212bbcc();
     s32 func_ov011_0212bc50(s32 b);
-    void func_ov011_0212bf00();
+    void CreateEmitterPair();
     void func_ov011_0212c110();
     void func_ov011_0212c130();
     void func_ov011_0212c170();

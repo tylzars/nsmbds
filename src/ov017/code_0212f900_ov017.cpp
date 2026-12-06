@@ -371,81 +371,81 @@ BOOL ThunderJugem::func_ov017_021323c4() {
     return r;
 }
 
-void ThunderJugem::func_ov017_02132188() {
+void ThunderJugem::AdvanceFogTable() {
     u32 v;
     u32 w;
-    switch (mUnk_5ae) {
+    switch (mFogState) {
         case 0:
             mUnk_5a8 = 1;
             mUnk_5ab = 0;
             G3X_SetFog(1, 0, 2, 0x1800);
-            mUnk_5ad = 0x80;
-            v = mUnk_5ad;
+            mFogTableByte = 0x80;
+            v = mFogTableByte;
             w = (v << 24) | (v << 16) | (v << 8) | v;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_588[i] = w;
+                mFogTable[i] = w;
             }
-            G3X_SetFogTable(mUnk_588);
+            G3X_SetFogTable(mFogTable);
             reg_G3X_FOG_COLOR = 0x1f7fff;
-            mUnk_5ae = 1;
-            mUnk_5ac = 0;
+            mFogState = 1;
+            mFogPulseCount = 0;
             mUnk_4b8 = 1;
             break;
         case 1:
             mUnk_5ab = 1;
-            mUnk_5aa = 12;
-            mUnk_5ae = 2;
+            mFogPulseTimer = 12;
+            mFogState = 2;
             mUnk_5a9 = 0;
             func_02021f58(0x8000);
             break;
         case 2:
             if (mUnk_5a8 == 1) {
-                mUnk_5ad += 0x20;
-                mUnk_5aa--;
-                if (mUnk_5aa == 0) {
-                    mUnk_5aa = 12;
+                mFogTableByte += 0x20;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 12;
                     mUnk_5a8 = 2;
                 }
             } else if (mUnk_5a8 == 2) {
-                mUnk_5ad -= 0x20;
-                mUnk_5aa--;
-                if (mUnk_5aa == 0) {
-                    mUnk_5aa = 12;
+                mFogTableByte -= 0x20;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 12;
                     mUnk_5a8 = 1;
-                    mUnk_5ac++;
-                    if (mUnk_5ac == 2) {
-                        mUnk_5ae = 3;
+                    mFogPulseCount++;
+                    if (mFogPulseCount == 2) {
+                        mFogState = 3;
                     }
                 }
             }
-            v = mUnk_5ad;
+            v = mFogTableByte;
             w = (v << 24) | (v << 16) | (v << 8) | v;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_588[i] = w;
+                mFogTable[i] = w;
             }
-            G3X_SetFogTable(mUnk_588);
+            G3X_SetFogTable(mFogTable);
             break;
         case 3:
-            if (mUnk_5ad < 0xff) {
-                if (mUnk_5ad >= 0xf8) {
-                    mUnk_5ad = 0xff;
+            if (mFogTableByte < 0xff) {
+                if (mFogTableByte >= 0xf8) {
+                    mFogTableByte = 0xff;
                 } else {
-                    mUnk_5ad += 8;
+                    mFogTableByte += 8;
                 }
             } else {
-                mUnk_5aa = 20;
-                mUnk_5ae = 4;
+                mFogPulseTimer = 20;
+                mFogState = 4;
             }
-            v = mUnk_5ad;
+            v = mFogTableByte;
             w = (v << 24) | (v << 16) | (v << 8) | v;
             for (s32 i = 0; i < 8; i++) {
-                mUnk_588[i] = w;
+                mFogTable[i] = w;
             }
-            G3X_SetFogTable(mUnk_588);
+            G3X_SetFogTable(mFogTable);
             break;
         case 4:
             if (mUnk_5a9 >= 0x50) {
-                mUnk_5ae = 5;
+                mFogState = 5;
             }
             break;
     }
@@ -1346,7 +1346,7 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
         mUnk_bc = 0;
         mUnk_cc.y = -0x3000;
         mUnk_cc.x = 0;
-        mUnk_5ae = 0;
+        mFogState = 0;
         mUnk_4f8 = 0;
         mUnk_580 = 0;
         mUnk_534 |= 8;
@@ -1431,14 +1431,14 @@ BOOL ThunderJugem::func_ov017_0212fd14() {
                 func_02022134(5, v);
                 func_ov000_02099884(1);
             } else if (mUnk_562 == 0x51) {
-                func_ov017_02132188();
+                AdvanceFogTable();
             } else if (mUnk_562 <= 0x50) {
                 if (mUnk_528 == 0) {
                     func_02012398(0x1b3, &v);
                 }
                 mUnk_528 = func_02022824(mUnk_528, 6, v, 0, 0, 0, func_02021cfc());
                 mUnk_52c = func_02022824(mUnk_52c, 7, v, 0, 0, 0, func_02021cfc());
-                func_ov017_02132188();
+                AdvanceFogTable();
             }
         }
         mUnk_3f4.mUnk_90.func_0201feb8();

@@ -35,7 +35,7 @@ public:
     void func_ov014_02132264();
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk021330fcFn a, s32 b);
-    void func_ov014_02131a18();
+    void AdvanceFogTable();
     BOOL func_ov014_02131650();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
@@ -129,14 +129,14 @@ public:
     /* 7b3 */ u8 mUnk_7b3;
     /* 7b4 */ s8 mCurrentFuncStep;
     /* 7b5 */ u8 pad_7b5[3];
-    /* 7b8 */ u32 mUnk_7b8[8];
+    /* 7b8 */ u32 mFogTable[8];
     /* 7d8 */ u8 mUnk_7d8;
     /* 7d9 */ u8 mUnk_7d9;
-    /* 7da */ u8 mUnk_7da;
+    /* 7da */ u8 mFogPulseTimer;
     /* 7db */ u8 mUnk_7db;
-    /* 7dc */ u8 mUnk_7dc;
-    /* 7dd */ u8 mUnk_7dd;
-    /* 7de */ u8 mUnk_7de;
+    /* 7dc */ u8 mFogPulseCount;
+    /* 7dd */ u8 mFogTableByte;
+    /* 7de */ u8 mFogState;
 };
 
 extern const s16 data_ov014_02132f28[];

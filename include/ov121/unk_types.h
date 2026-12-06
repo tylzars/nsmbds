@@ -38,12 +38,12 @@ public:
     /* 4aa */ u8 pad_4aa[2];
 };
 
-class UnkStruct_0218e0e4;
-typedef BOOL (UnkStruct_0218e0e4::*Unk0218e0e4Fn)();
+class BigIronBall;
+typedef BOOL (BigIronBall::*Unk0218e0e4Fn)();
 
-class UnkStruct_0218e0e4 : public UnkStruct_020986e0 {
+class BigIronBall : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218e0e4() {}
+    virtual ~BigIronBall() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

@@ -95,7 +95,7 @@ public:
     void func_ov017_02132084();
     void func_ov017_021320e0();
     BOOL func_ov017_02132118(s32 a);
-    void func_ov017_02132188();
+    void AdvanceFogTable();
     BOOL func_ov017_021323c4();
     void func_ov017_02132e94();
     void AdvanceCurrentFuncOrDefault();
@@ -178,14 +178,14 @@ public:
     /* 583 */ u8 mUnk_583;
     /* 584 */ s8 mCurrentFuncStep;
     /* 585 */ u8 pad_585[0x588 - 0x585];
-    /* 588 */ s32 mUnk_588[8];
+    /* 588 */ s32 mFogTable[8];
     /* 5a8 */ u8 mUnk_5a8;
     /* 5a9 */ u8 mUnk_5a9;
-    /* 5aa */ u8 mUnk_5aa;
+    /* 5aa */ u8 mFogPulseTimer;
     /* 5ab */ u8 mUnk_5ab;
-    /* 5ac */ u8 mUnk_5ac;
-    /* 5ad */ u8 mUnk_5ad;
-    /* 5ae */ u8 mUnk_5ae;
+    /* 5ac */ u8 mFogPulseCount;
+    /* 5ad */ u8 mFogTableByte;
+    /* 5ae */ u8 mFogState;
 };
 
 UnkStruct_02133d1c *func_ov017_02133208(UnkStruct_02039208 *a);

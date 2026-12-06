@@ -34,7 +34,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void UpdateScalePulse();
     void RefreshNodePositionsAfterDraw();
-    void func_ov016_021302b8(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov016_02130368(void *a);
     BOOL func_ov016_02130434();
     void func_ov016_02130510();
@@ -153,7 +153,7 @@ public:
     /* 985 */ s8 mCurrentFuncStep;
 };
 
-void func_ov016_021302e0(NNSG3dRS *a);
+void WriteNodeRotationYOrX(NNSG3dRS *a);
 void ClearShakesWrapper();
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void AddModelProjectileWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);

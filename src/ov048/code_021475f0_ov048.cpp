@@ -12,7 +12,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_0201325c *func_ov048_02147c20(void) {
-    return new UnkStruct_02148934();
+    return new BalanceA();
 }
 
 BOOL LoadBalanceANsbmd(void) {
@@ -20,11 +20,11 @@ BOOL LoadBalanceANsbmd(void) {
     return 1;
 }
 
-s32 UnkStruct_02148934::TryCreateModelsOrLocateTex() {
+s32 BalanceA::TryCreateModelsOrLocateTex() {
     return mBalanceANsbmd.func_02019948(func_02009cb4(0x4b2), 0, 0) != 0;
 }
 
-BOOL UnkStruct_02148934::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {
+BOOL BalanceA::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -37,11 +37,11 @@ BOOL UnkStruct_02148934::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02148934::AdvanceCurrentFunc(s32 a) {
+void BalanceA::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void UnkStruct_02148934::func_ov048_02147a34() {
+void BalanceA::func_ov048_02147a34() {
     s32 v2 = 0;
     Unk0201b0e8B *v1 = mUnk_48c.mUnk_10;
     while (v1 != 0) {
@@ -66,7 +66,7 @@ void UnkStruct_02148934::func_ov048_02147a34() {
     mUnk_505 = v5;
 }
 
-BOOL UnkStruct_02148934::func_ov048_02147948(s32 a) {
+BOOL BalanceA::func_ov048_02147948(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -74,10 +74,10 @@ BOOL UnkStruct_02148934::func_ov048_02147948(s32 a) {
         mUnk_500 = mUnk_500 + mUnk_505;
         if (mUnk_500 <= -0x2a00) {
             mUnk_500 = -0x2a00;
-            SetCurrentFunc(&UnkStruct_02148934::func_ov048_021478e0, 0);
+            SetCurrentFunc(&BalanceA::func_ov048_021478e0, 0);
         } else if (mUnk_500 >= 0x2a00) {
             mUnk_500 = 0x2a00;
-            SetCurrentFunc(&UnkStruct_02148934::func_ov048_021478e0, 0);
+            SetCurrentFunc(&BalanceA::func_ov048_021478e0, 0);
         }
         mUnk_9c.mUnk_08 = mUnk_500;
         func_ov048_02147a34();
@@ -91,7 +91,7 @@ BOOL UnkStruct_02148934::func_ov048_02147948(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02148934::func_ov048_021478e0(s32 a) {
+BOOL BalanceA::func_ov048_021478e0(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -106,7 +106,7 @@ BOOL UnkStruct_02148934::func_ov048_021478e0(s32 a) {
     return 1;
 }
 
-s32 UnkStruct_02148934::TryInitOnCreate() {
+s32 BalanceA::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -119,13 +119,13 @@ s32 UnkStruct_02148934::TryInitOnCreate() {
     mUnk_500 = 0;
     mUnk_502 = mUnk_500;
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_02148934::func_ov048_02147948, 0);
+    SetCurrentFunc(&BalanceA::func_ov048_02147948, 0);
     mUnk_48c.func_0201bd60(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_48c.func_0201c080();
     return 1;
 }
 
-BOOL UnkStruct_02148934::AdvanceNormalState() {
+BOOL BalanceA::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_48c.mAngle = mUnk_500;
     mUnk_48c.RefreshPointsFromOwner();
@@ -133,7 +133,7 @@ BOOL UnkStruct_02148934::AdvanceNormalState() {
     return 1;
 }
 
-s32 UnkStruct_02148934::DrawObject() {
+s32 BalanceA::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
     mBalanceANsbmd.mUnk_60 = data_0208b6e8;
@@ -141,7 +141,7 @@ s32 UnkStruct_02148934::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_02148934::Release() {
+s32 BalanceA::Release() {
     mUnk_48c.func_0201c01c();
     return 1;
 }
