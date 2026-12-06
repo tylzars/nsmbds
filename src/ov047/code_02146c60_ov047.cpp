@@ -1,6 +1,7 @@
 #include "ov047/code_02146c60_ov047.h"
 #include "ov047/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 #include "ov047/code_02148114_ov047.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208af3c.h"
@@ -195,9 +196,9 @@ void UnkStruct_021482f4::func_ov047_021478a0() {
     }
     s32 i;
     for (i = 0; i < 2; i++) {
-        UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) func_02020608(i);
+        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_02020608(i);
         if (v1 != 0) {
-            v1->func_v46();
+            v1->EnterDefaultAction();
         }
     }
     mUnk_708 = 3;

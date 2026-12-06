@@ -13,6 +13,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -71,7 +72,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173568() {
                 func_ov000_020aaf30(&v3->mUnk_1d0, &v2);
                 s32 v6 = mUnk_5c.x;
                 if (v5 + v2.x > v6 - 0x10000 && v5 + v2.y < v6 + 0x10000) {
-                    if (((Unk0217472cB *) v3)->func_v59() != 0) {
+                    if (((UnkStruct_021284e8 *) v3)->TryClaimForApproach() != 0) {
                         mUnk_4a8 = v3;
                         mUnk_4b6 = v4;
                         return TRUE;
@@ -160,7 +161,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173238(s32 a) {
             UnkStruct_02039208 v3 = mUnk_5c;
             v3.y += 0x30000;
             v3.z = -0x80000;
-            ((Unk0217472cB *) v2)->func_v62(&v3);
+            ((UnkStruct_021284e8 *) v2)->StartApproachTargetPosBelow(&v3);
             func_0201e864(mUnk_4b7, mUnk_4b8);
             func_0201e35c(data_0208b084, v2->mUnk_11e);
         }
