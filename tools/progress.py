@@ -35,7 +35,9 @@ LABELS = {"usa": "USA"}   # a version shows as its upper-case name unless listed
 LABEL = LABELS.get(VERSION, VERSION.upper())
 START, END = f"<!-- progress:{VERSION}:start -->", f"<!-- progress:{VERSION}:end -->"
 FIELDS = ["date", "matched_code", "complete_code", "total_code", "matched_functions", "total_functions",
-          "fuzzy_match_percent"]
+          "fuzzy_match_percent", "matched_data", "complete_data"]
+# matched_data / complete_data: data bytes (.data, .rodata, .bss) written in C and byte-identical / linked from
+# complete units; points recorded before 12-06 have no data columns (read as 0).
 
 # (key, label, light-theme colour, dark-theme colour)
 # matched_code: compiled C byte-identical to the original assembly.
@@ -48,8 +50,8 @@ SERIES = [
 ]
 
 
-def image_code() -> int:
-    """Bytes of every module's code sections (the section lines at the top of its delinks.txt with kind:code)."""
+def image_code(kinds=("code",)) -> int:
+    """Bytes of every module's sections of the given kinds (the section lines at the top of its delinks.txt)."""
     total = 0
     sections, ends = [], []
     for module in modules():
@@ -60,7 +62,7 @@ def image_code() -> int:
             if line.strip() and not line[0].isspace():
                 break  # the first unit: the section list is over
             f = dict(w.split(":", 1) for w in line.split()[1:] if ":" in w)
-            if f.get("kind") == "code":
+            if f.get("kind") in kinds:
                 total += int(f["end"], 16) - int(f["start"], 16)
     return total
 
@@ -71,7 +73,7 @@ def read_report() -> dict:
         sys.exit(f"{path} missing; run `ninja report` first")
     report = json.loads(path.read_text())
     m = report["measures"]
-    row = {k: int(m.get(k, 0)) for k in FIELDS[1:-1]}
+    row = {k: int(m.get(k, 0)) for k in FIELDS[1:]}
     row["fuzzy_match_percent"] = round(float(m.get("fuzzy_match_percent", 0)), 3)
     # objdiff counts every symbol in a code section as a function, so data placed inside .text is not one.
     # Alignment padding after a function (the 2 bytes after a Thumb function whose size is not a multiple of 4) has no
@@ -109,8 +111,8 @@ def read_history() -> list[dict]:
     if not HISTORY.is_file():
         return []
     with HISTORY.open() as f:
-        return [{k: v if k == "date" else float(v) if k == "fuzzy_match_percent" else int(v)
-                 for k, v in row.items()} for row in csv.DictReader(f)]
+        return [{k: (row.get(k) or "") if k == "date" else float(row.get(k) or 0) if k == "fuzzy_match_percent"
+                 else int(row.get(k) or 0) for k in FIELDS} for row in csv.DictReader(f)]
 
 
 def same(a: dict, b: dict) -> bool:
@@ -118,6 +120,7 @@ def same(a: dict, b: dict) -> bool:
 
 
 IMAGE_CODE = image_code()
+IMAGE_DATA = image_code(("data", "rodata", "bss"))   # the fixed data size, as IMAGE_CODE is for code
 
 
 def pct(row: dict, key: str) -> float:
@@ -125,6 +128,8 @@ def pct(row: dict, key: str) -> float:
     credited bytes first (bytes without a symbol carry no credit either way)."""
     if key == "fuzzy_match_percent":
         return row[key] * row["total_code"] / IMAGE_CODE if IMAGE_CODE else 0.0
+    if key.endswith("_data"):
+        return 100 * row[key] / IMAGE_DATA if IMAGE_DATA else 0.0
     return 100 * row[key] / IMAGE_CODE if IMAGE_CODE else 0.0
 
 
@@ -371,6 +376,8 @@ def readme_section(rows: list[dict]) -> str:
         f"| Linked code (complete units) | {pct(r, 'complete_code'):.2f}% ({r['complete_code']:,} bytes) |",
         f"| Overall accuracy (fuzzy) | {pct(r, 'fuzzy_match_percent'):.2f}% |",
         f"| Matched functions | {fn} |",
+        f"| Matched data | {pct(r, 'matched_data'):.2f}% ({r['matched_data']:,} / {IMAGE_DATA:,} bytes) |",
+        f"| Linked data (complete units) | {pct(r, 'complete_data'):.2f}% ({r['complete_data']:,} bytes) |",
         "",
         *([("All code is linked from this repository's source and the ROM matches byte for byte. See "
             "[docs/decompiling.md](docs/decompiling.md) for functions objdiff scores below 100% with identical "
@@ -395,8 +402,9 @@ def main() -> None:
 
     if a.cmd == "check":
         if not rows or not same(rows[-1], cur):
-            sys.exit(f"{LABEL} progress is out of date: run `ninja report && python3 tools/progress.py update` "
-                     "and commit.")
+            sys.exit(f"{LABEL} progress is out of date (code, linking or data moved since the last point): every "
+                     "push carries a progress update; run `ninja report && python3 tools/progress.py update` and "
+                     "commit it as `Update progress`.")
         return
 
     if not rows or not same(rows[-1], cur):
@@ -416,7 +424,7 @@ def main() -> None:
     else:
         text = text.rstrip() + f"\n\n## Progress: {LABEL}\n" + readme_section(rows) + "\n"
     README.write_text(text)
-    print(f"{LABEL}: matched {pct(rows[-1], 'matched_code'):.2f}%, "
+    print(f"{LABEL}: matched {pct(rows[-1], 'matched_code'):.2f}%, data {pct(rows[-1], 'matched_data'):.2f}%, "
           f"overall {pct(rows[-1], 'fuzzy_match_percent'):.2f}%, "
           f"linked {pct(rows[-1], 'complete_code'):.2f}% ({len(rows)} points)")
 
