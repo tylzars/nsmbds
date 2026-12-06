@@ -133,7 +133,7 @@ s32 UnkStruct_021734f4::func_v0() {
     }
     mUnk_3b4 = 1;
     mUnk_5c.z = 0x180000;
-    u8 *p = (u8 *) &mUnk_1e58;
+    u8 *p = mUnk_1e58.mUnk_00;
     p[0] = 0;
     p[1] = 0;
     u32 v1 = mUnk_08 & 0xf;
@@ -241,10 +241,6 @@ void UnkStruct_021734f4::func_ov060_02172f90() {
 void UnkStruct_021734f4::func_ov060_02173028() {
     s32 v2 = 0;
     Unk021734f4B v1 = {0};
-    s32 v3 = 0;
-    s32 v4 = 0xa8;
-    s32 v5 = 0;
-    s32 v6 = 0;
     do {
         Unk0201b0e8B *v7 = mUnk_41c[v2].mUnk_10;
         while (v7 != 0) {
@@ -253,14 +249,14 @@ void UnkStruct_021734f4::func_ov060_02173028() {
             if (v8->mUnk_11c == 1) {
                 s8 v21 = v8->mUnk_7ac;
                 u32 v22 = v8->mUnk_778;
-                s32 v9 = v21 == 4 ? 1 : v3;
+                s32 v9 = v21 == 4;
                 u32 v10 = v22 & 0x800000;
                 if (v9 == 0 || v10 != 0) {
                     u32 v11 = v8->mUnk_11e;
                     if (v11 < 2) {
                         v1.mUnk_00[v11] = 1;
                         if (mUnk_1e58.mUnk_00[v11] == 0) {
-                            func_02022b64(v4, &v24->mUnk_5c);
+                            func_02022b64(0xa8, &v24->mUnk_5c);
                         }
                         s32 v12 = v2;
                         s32 v14;
@@ -269,7 +265,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
                         s8 v23 = v8->mUnk_7ac;
                         s32 v15;
                         const s32 *v17;
-                        s32 v18 = v23 == 3 ? 1 : v5;
+                        s32 v18 = v23 == 3;
                         if (v18 != 0) {
                             v12--;
                             v13--;
@@ -278,7 +274,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
                             v17 = data_ov060_021734c8;
                             v15 = v13 + 5;
                         } else {
-                            s32 v19 = v23 == 4 ? 1 : v6;
+                            s32 v19 = v23 == 4;
                             if (v19 != 0) {
                                 v16 = data_ov060_0217348c;
                                 v17 = data_ov060_02173494;

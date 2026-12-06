@@ -89,10 +89,10 @@ void UnkStruct_0215fe4c::func_ov054_0215f400() {
                 UnkStruct_02039208 v9(v5, v7, 0x100000);
                 e = mUnk_64[v8].mUnk_00 << 12;
                 a = ((mUnk_7a + mUnk_64[v8].mUnk_02) << 12) + 0x8000;
-                v4 = MUL_FIXED12_ROUNDED(a, v6);
-                v3 = MUL_FIXED12_ROUNDED(e, v6);
-                v9.x += v3;
-                v9.y -= v4;
+                s32 v11 = MUL_FIXED12_ROUNDED(a, v6);
+                s32 v12 = MUL_FIXED12_ROUNDED(e, v6);
+                v9.x += v12;
+                v9.y -= v11;
                 (this->*mUnk_9c)(&v9, v8);
                 mUnk_88 = v8;
                 return;
@@ -173,8 +173,7 @@ void UnkStruct_0215fe4c::func_ov054_0215f7e4() {
     if (!func_ov054_0215f7e4_inline(func_020205ec())) {
         s32 v1 = func_02020114((s8) data_02085a7c);
         s32 v2 = 0;
-        if ((data_ov000_020ca8c0 & 3) == 0 || func_020205ec()->mUnk_7ac == 3) {
-        } else {
+        if (!((data_ov000_020ca8c0 & 3) == 0 || func_020205ec()->mUnk_7ac == 3)) {
             v2 = 1;
         }
         BOOL v3 = func_0202013c((s8) data_02085a7c) == 0;

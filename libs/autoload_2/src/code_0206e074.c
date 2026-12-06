@@ -134,7 +134,6 @@ u32 CARDi_TryReadCardDma(CARDRomStat *romStat) {
 }
 
 void CARDi_ReadCard(CARDRomStat *romStat) {
-    u32 p3;
     u32 f;
     u32 g;
     u32 c;
@@ -169,13 +168,10 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
             }
         }
         if (e == (u32 *) d->mDst) {
-            u8 *v2 = *(u8 *volatile *) &cardi_common.mSrc + 0x200;
-            u8 *v3 = *(u8 *volatile *) &cardi_common.mDst + 0x200;
-            p3 = cardi_common.mLen - 0x200;
-            cardi_common.mSrc = v2;
-            cardi_common.mDst = v3;
-            cardi_common.mLen = p3;
-            if (p3 == 0) {
+            cardi_common.mSrc += 0x200;
+            cardi_common.mDst += 0x200;
+            cardi_common.mLen -= 0x200;
+            if (cardi_common.mLen == 0) {
                 return;
             }
         } else if (CARDi_ReadFromCache(romStat) == 0) {
@@ -494,16 +490,10 @@ void CARDi_SetTask(void (*task)(void *task)) {
     OS_WakeupThreadDirect(&p->mThread);
 }
 
-static inline s32 CARDi_LockResource_inline(CARDiCommon *p) {
-    return *((volatile s32 *) (&p->mLockOwner));
-}
-
 void CARDi_LockResource(u32 owner, u32 target) {
     CARDiCommon *const p = &cardi_common;
     u32 c = OS_DisableInterrupts();
-    s32 d;
-    d = CARDi_LockResource_inline(p);
-    if (d == owner) {
+    if (p->mLockOwner == owner) {
         if (p->mLockTarget != target) {
             func_020045ec();
         }
@@ -543,8 +533,8 @@ void CARDi_UnlockResource(u32 owner, u32 target) {
 
 void CARDi_InitCommon(void) {
     CARDiCommon *p = &cardi_common;
-    *(volatile s32 *) &p->mLockOwner = -3;
-    *(volatile s32 *) &p->mLockRef = 0;
+    p->mLockOwner = -3;
+    p->mLockRef = 0;
     p->mLockTarget = 0;
     p->mCmd = (Unk0206e084B *) data_02096280;
     MIi_CpuClearFast(0, data_02096280, 0x60);

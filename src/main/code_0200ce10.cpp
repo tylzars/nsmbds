@@ -86,7 +86,7 @@ void func_0200da60(void) {
         n = data_02087760[i].mUnk_04;
         d = k + n - 1;
         s = data_02087760[i].mUnk_00;
-        for (j = 0; j < (u32) n; j++) {
+        for (j = 0; j < n; j++) {
             data_020877e0[d].mUnk_00 = data_02087be0[s].mUnk_00;
             data_020877e0[d].mUnk_04h = data_02087be0[s].mUnk_04h;
             s = data_02087be0[s].mUnk_06;
@@ -96,7 +96,7 @@ void func_0200da60(void) {
         d = k;
         s = data_02087760[i].mUnk_02;
         n = data_02087760[i].mUnk_06;
-        for (j = 0; j < (u32) n; j++) {
+        for (j = 0; j < n; j++) {
             data_020877e0[d].mUnk_00 = data_02087be0[s].mUnk_00;
             data_020877e0[d].mUnk_04h = data_02087be0[s].mUnk_04h;
             s = data_02087be0[s].mUnk_06;
@@ -109,7 +109,7 @@ void func_0200da60(void) {
         n2 = data_020877a0[i].mUnk_04;
         d = k + n2 - 1;
         s = data_020877a0[i].mUnk_00;
-        for (j = 0; j < (u32) n2; j++) {
+        for (j = 0; j < n2; j++) {
             data_02087fe0[d].mUnk_00 = data_020883e0[s].mUnk_00;
             data_02087fe0[d].mUnk_04h = data_020883e0[s].mUnk_04h;
             s = data_020883e0[s].mUnk_06;
@@ -119,7 +119,7 @@ void func_0200da60(void) {
         d = k;
         s = data_020877a0[i].mUnk_02;
         n2 = data_020877a0[i].mUnk_06;
-        for (j = 0; j < (u32) n2; j++) {
+        for (j = 0; j < n2; j++) {
             data_02087fe0[d].mUnk_00 = data_020883e0[s].mUnk_00;
             data_02087fe0[d].mUnk_04h = data_020883e0[s].mUnk_04h;
             s = data_020883e0[s].mUnk_06;

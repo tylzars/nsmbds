@@ -351,12 +351,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
         }
         v3++;
     } while (v3 < mUnk_1ce4 + 1);
-    u8 *v19 = mUnk_1cd0;
-    volatile u8 *v16 = (u8 *) (void *) v1;
-    u8 v17 = v16[0];
-    u8 v18 = v16[1];
-    v19[0] = v17;
-    v19[1] = v18;
+    __memcpy(mUnk_1cd0, v1, sizeof(mUnk_1cd0));
 }
 
 void UnkStruct_0218efd4::func_ov116_0218d528() {

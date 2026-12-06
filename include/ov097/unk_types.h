@@ -29,18 +29,6 @@ struct Unk021885b0 {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk02188c00 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
-
-struct Unk02188c70 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-};
-
 struct Unk021872d0A {
     /* 00 */ u8 pad_00[4];
     /* 04 */ UnkStruct_020986e0 *mUnk_04;
@@ -155,8 +143,8 @@ extern const Unk021885b0 gPointsNegativeY[12];
 extern const Unk021885b0 *gPointTables[2];
 extern const u16 gFileIdsOv097[3];
 extern const s32 data_ov097_021886d8[3];
-extern Unk02188c00 data_ov097_02188c00[14];
-extern Unk02188c70 data_ov097_02188c70[14];
+extern u32 data_ov097_02188c00[28];
+extern s16 data_ov097_02188c70[56];
 extern const s16 data_ov097_021886e4[2];
 extern const s32 data_ov097_021886e8[2];
 extern Unk02188aacFn data_ov097_02188a90;

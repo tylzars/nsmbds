@@ -124,12 +124,6 @@ extern Unk020b4a14 data_ov127_020b4a14;
 class UnkStruct_020a0edc;
 extern UnkStruct_020a0edc *data_ov000_020ca8b8;
 
-typedef struct Unk020cabec {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk020cabec;
-extern Unk020cabec data_ov000_020cabec;
-
 typedef struct Unk0212ad68 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -414,8 +408,6 @@ extern void *data_ov127_020b53bc;
 extern void *data_ov127_020b53c8;
 
 extern void *data_ov127_020b6e9c;
-
-extern u16 data_ov127_020b6f48;
 
 extern s32 data_ov127_020b6f64;
 

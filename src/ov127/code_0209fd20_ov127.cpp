@@ -1279,7 +1279,7 @@ void UnkStruct_020a04a4::func_ov127_020a0560() {
         if (m <= a) {
             if (!d1.func_020458b0()) {
                 data_ov127_020b8714[i]->mUnk_14 = 1;
-                p = ((data_ov127_020b8714)[i]);
+                p = data_ov127_020b8714[i];
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
@@ -1289,7 +1289,7 @@ void UnkStruct_020a04a4::func_ov127_020a0560() {
             UnkStruct_02039208 d4(0, 0x1000, 0);
             if (VEC_DotProduct((Vec3 *) ((u8 *) &d4 + 4), &d1) > 0 && d2.y < 0) {
                 data_ov127_020b8714[i]->mUnk_14 = 1;
-                p = (data_ov127_020b8714[i]);
+                p = data_ov127_020b8714[i];
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
@@ -1337,7 +1337,7 @@ void UnkStruct_020a04a4::func_ov127_020a07ec() {
         if (m <= a) {
             if (!d1.func_020458b0()) {
                 data_ov127_020b8714[j]->mUnk_14 = 1;
-                p = ((data_ov127_020b8714)[j]);
+                p = data_ov127_020b8714[j];
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
@@ -1348,16 +1348,16 @@ void UnkStruct_020a04a4::func_ov127_020a07ec() {
             UnkStruct_02039208 d4(0, 0x1000, 0);
             if (VEC_DotProduct((Vec3 *) ((u8 *) &d4 + 4), &d1) > 0) {
                 data_ov127_020b8714[j]->mUnk_14 = 1;
-                p = ((data_ov127_020b8714)[j]);
+                p = data_ov127_020b8714[j];
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
-                mUnk_150 = ((data_ov127_020b8714)[j])->func_v3();
+                mUnk_150 = data_ov127_020b8714[j]->func_v3();
                 func_ov127_020a0ec4();
                 return;
             }
             data_ov127_020b8714[j]->mUnk_14 = 2;
-            p = ((data_ov127_020b8714)[j]);
+            p = data_ov127_020b8714[j];
             p->mUnk_04.x = mUnk_e4.x;
             p->mUnk_04.y = mUnk_e4.y;
             p->mUnk_04.z = mUnk_e4.z;

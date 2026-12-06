@@ -19,7 +19,6 @@ typedef struct Unk020cac04 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 } Unk020cac04;
-extern Unk020cac04 data_ov000_020cac04;
 class UnkStruct_020a0edc;
 extern UnkStruct_020a0edc *data_ov000_020caa38;
 

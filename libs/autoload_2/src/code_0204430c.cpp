@@ -334,13 +334,13 @@ void func_02044444(Unk02044444 *a) {
         if (((Unk02044444A *) data_0208b6a0)[f].mUnk_00[2] != 0) {
             e = 1;
         }
-        if (((const Unk02044444A *) data_0208b6a0)[f].mUnk_00[3] != 0) {
+        if (((const Unk02044444 *) data_0208b6a0)[f].mUnk_06 != 0) {
             b[d].mUnk_04 = 0;
         } else {
-            ((Unk02044444A *) b)[d].mUnk_00[0] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[0];
-            ((Unk02044444A *) b)[d].mUnk_00[1] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[1];
-            ((Unk02044444A *) b)[d].mUnk_00[2] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[2];
-            ((Unk02044444A *) b)[d].mUnk_00[3] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[3];
+            b[d].mUnk_00 = data_0208b6a0[f].mUnk_00;
+            b[d].mUnk_02 = data_0208b6a0[f].mUnk_02;
+            b[d].mUnk_04 = data_0208b6a0[f].mUnk_04;
+            b[d].mUnk_06 = data_0208b6a0[f].mUnk_06;
         }
     }
     if (b[3].mUnk_04 != 0 && b[2].mUnk_04 != 0 && b[1].mUnk_04 != 0) {

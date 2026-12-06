@@ -511,29 +511,24 @@ void UnkStruct_020f6528::func_ov010_020f7158(u32 a, u32 b, u32 c, u32 d, u32 e) 
 
 void UnkStruct_020f6528::func_ov010_020f6fb4(UnkStruct_020391e8 *a, Unk0212a86c *b, s32 c, s32 d,
                                              UnkStruct_020391e8 *e) {
-    s32 f;
-    s32 h;
     func_ov010_020f5d4c((Unk020daf10A *) b);
     s32 v1 = a->mUnk_04;
     s32 v2 = a->mUnk_08;
-    s32 v4 = v1 << 10 >> 16;
+    s32 v4 = (s16) (v1 >> 6);
     s32 v3 = (s16) (v2 >> 6);
     reg_G3_BEGIN_VTXS = 1;
-    s32 v6 = e->mUnk_08 << 8 >> 16;
+    s32 v6 = (s16) (e->mUnk_08 >> 8);
     s32 v5 = (s16) (e->mUnk_04 >> 8);
-    s32 v7 = v2 - d << 10 >> 16;
-    s32 v8 = v1 + c << 10 >> 16;
+    s32 v7 = (s16) (v2 - d >> 6);
+    s32 v8 = (s16) (v1 + c >> 6);
     reg_G3_TEXCOORD = (u16) v5 | (u16) v6 << 16;
     reg_G3_VTX_16 = (u16) v4 | (u16) v3 << 16;
     reg_G3_VTX_16 = 0;
-    h = (s16) (e->mUnk_04 >> 8);
-    reg_G3_TEXCOORD = (u16) h | (u16) (e->mUnk_08 + d << 8 >> 16) << 16;
+    reg_G3_TEXCOORD = (u16) ((s16) (e->mUnk_04 >> 8)) | (u16) ((s16) (e->mUnk_08 + d >> 8)) << 16;
     reg_G3_VTX_XY = (u16) v4 | (u16) v7 << 16;
-    reg_G3_TEXCOORD = (u16) ((s16) (e->mUnk_04 + c >> 8)) | (u16) (e->mUnk_08 + d << 8 >> 16) << 16;
+    reg_G3_TEXCOORD = (u16) ((s16) (e->mUnk_04 + c >> 8)) | (u16) ((s16) (e->mUnk_08 + d >> 8)) << 16;
     reg_G3_VTX_XY = (u16) v8 | (u16) v7 << 16;
-    f = e->mUnk_04;
-    f = (s32) f;
-    reg_G3_TEXCOORD = (u16) (e->mUnk_08 << 8 >> 16) << 16 | (u16) (f + c << 8 >> 16);
+    reg_G3_TEXCOORD = (u16) ((s16) (e->mUnk_04 + c >> 8)) | (u16) ((s16) (e->mUnk_08 >> 8)) << 16;
     reg_G3_VTX_XY = (u16) v8 | (u16) v3 << 16;
     reg_G3_END_VTXS = 0;
 }

@@ -416,14 +416,9 @@ s32 UnkStruct_021469c4::func_v0() {
         data_ov000_020cad40->func_ov000_020acf50((s16) (v1 + 0x100), 0);
         Unk02143634A *v2 = (Unk02143634A *) func_0204d66c(0x10a, 0);
         UnkStruct_02039208 *w = &v2->mUnk_5c;
-        UnkStruct_02039208 a;
-        a.x = w->x;
-        a.y = w->y;
-        a.z = w->z;
+        UnkStruct_02039208 a = *w;
         a.x = (data_ov000_020cae1c[0] & 0x0ffff000) + 0xf0000;
-        v2->mUnk_5c.x = a.x;
-        v2->mUnk_5c.y = a.y;
-        v2->mUnk_5c.z = a.z;
+        v2->mUnk_5c = a;
         a.y = a.y - 0x10000;
         a.x = (data_ov000_020cae1c[0] & 0x0ffff000) + 0x230000;
         func_ov000_020a0b64(0x72, 0x15, &a, 0, 0, 0);

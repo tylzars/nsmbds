@@ -295,9 +295,9 @@ void func_0200a508(u32 a, u32 b) {
     if ((b & 0x30c) == 0x30c && a == data_02087634) {
         data_02087630 = 1;
     }
-    o = *(volatile u16 *) &data_02087650[a].mDownBits;
-    t = b ^ o;
     d = &data_02087650[a];
+    o = d->mDownBits;
+    t = b ^ o;
     d->mDownBits = b;
     b &= t;
     d->mPressedBits = b;

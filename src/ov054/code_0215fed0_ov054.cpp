@@ -70,7 +70,7 @@ void UnkStruct_0215fed0::func_ov054_02160118() {
 void UnkStruct_0215fed0::func_ov054_0216016c() {
     static UnkStruct_020030d8 v1[5];
     s32 v2;
-    u32 v3;
+    s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;

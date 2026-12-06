@@ -1529,7 +1529,7 @@ void func_02048890(Unk02048890M *p) {
         argsA = &p->mUnk_14;
         state = &data_0208b7c4->mUnk_440;
         entryOffset = index * sizeof(Unk02048890E);
-        slot = (Unk02048890E *) ((u32) state + entryOffset);
+        slot = &state->mUnk_0000[index];
         slot->mUnk_00 = argsA->mUnk_00;
         slot->mUnk_04 = argsA->mUnk_04;
         slot->mUnk_08 = argsA->mUnk_08.b[0];

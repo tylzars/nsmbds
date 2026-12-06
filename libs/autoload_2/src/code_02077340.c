@@ -288,7 +288,7 @@ void MB_DisconnectChild(u32 a) {
     }
     data_0209804c->mUnk_148a[(s32) (a - 1)] = 0;
     MI_CpuFill8(&data_0209804c->mUnk_14a8[(s32) (a - 1)], 0, 4);
-    MI_CpuFill8(data_0209804c->mUnk_1340[(s32) (a - 1)], 0, 22);
+    MI_CpuFill8(&data_0209804c->mUnk_1340[(s32) (a - 1)], 0, 22);
     MBi_ClearParentPieceBuffer(a);
     data_0209804c->mUnk_1754[(s32) (a - 1)] = 0;
     d = data_0209804c->mUnk_1526[(s32) (a - 1)];

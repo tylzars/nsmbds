@@ -26,7 +26,7 @@ public:
 
 void func_ov010_020da360(NNSG3dRS *a);
 BOOL func_ov010_020da9a8(void);
-void func_ov010_020da9cc(void *a);
+void func_ov010_020da9cc(void *a, void *b);
 void func_ov010_020da9d0(UnkStruct_02125368 *a, UnkStruct_020986e0 *b);
 UnkStruct_02125484 *func_ov010_020daa04(void);
 UnkStruct_021255a0 *func_ov010_020daa78(void);

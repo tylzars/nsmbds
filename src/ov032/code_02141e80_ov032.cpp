@@ -491,7 +491,7 @@ void UnkStruct_02143a00::func_ov032_021432a8() {
 void UnkStruct_02143a00::func_ov032_02143324() {
     UnkStruct_02039208 v1(mUnk_4a4);
     u8 v2;
-    if (mUnk_598 & 2) {
+    if ((mUnk_598 & 2) != 0) {
         v2 = mUnk_598 & 1;
         v2 |= (u8) (mUnk_2bd << 1);
     } else {

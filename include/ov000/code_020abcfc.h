@@ -8,7 +8,7 @@
 
 class UnkStruct_020986e0;
 
-typedef void (*Unk020abcfcFn)(void *);
+typedef void (*Unk020abcfcFn)(void *, void *);
 
 struct Unk020ab18cA {
     /* 00 */ s32 mUnk_00;

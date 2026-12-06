@@ -71,7 +71,7 @@ void func_ov010_020da9d0(UnkStruct_02125368 *a, UnkStruct_020986e0 *b) {
     }
 }
 
-void func_ov010_020da9cc(void *a) {}
+void func_ov010_020da9cc(void *a, void *b) {}
 
 BOOL func_ov010_020da9a8(void) {
     func_02009c64(0xc70d05d6, 0);

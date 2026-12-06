@@ -21,17 +21,6 @@ typedef struct Unk0204c9a4W {
     /* 08 */ BOOL (*mUnk_08)(void);
 } Unk0204c9a4W;
 
-typedef struct Unk0204cb20 {
-    s32 func_0204cb20();
-    /* 00 */ u8 mUnk_00[0xc];
-    /* 0c */ u16 mUnk_0c;
-} Unk0204cb20;
-
-typedef struct Unk0204cba0 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-} Unk0204cba0;
-
 s32 func_0204c568(u8 *a, u32 b, u32 c);
 s32 func_0204c7f4(void *a, u8 *b);
 u64 func_0204c8c0(void);

@@ -154,9 +154,8 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
     w.y = w.y + x.y;
     w.z = w.z + x.z;
     mUnk_dc.func_ov010_02105640_inline(w.x, w.y, w.z);
-    s32 h;
+    s32 h = (mUnk_128 * 3) / 4;
     s32 q = mUnk_128;
-    h = (q * 3) / 4;
     func_ov010_020cddf4(h, -h, -q, q, FX_Div(q, 0x80000));
 }
 

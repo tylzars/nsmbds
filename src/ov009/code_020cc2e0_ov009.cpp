@@ -1783,7 +1783,7 @@ void UnkStruct_020ce6c4::func_ov009_020cf9e0() {
         mState4Selected = 2;
         mStep = 3;
         mStepTimer = 3;
-        if ((*(vu16 *) &data_02087650[0].mPressedBits & 2) != 0) {
+        if ((data_02087650[0].mPressedBits & 2) != 0) {
             func_02012398(234, 0);
         } else {
             func_02012398(233, 0);

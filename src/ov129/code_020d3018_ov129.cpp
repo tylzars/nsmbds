@@ -1063,16 +1063,12 @@ void UnkStruct_020d3018::func_ov129_020d30f0() {
 
 void UnkStruct_020d3018::func_ov129_020d3060(s32 a, s32 b) {
     u32 v1 = data_ov129_02115420[a] & ~1;
-    u32 v2 = (u32) G2_GetBG2CharPtr();
-    v2 += v1;
-    u32 v4 = (u32) G2_GetBG2CharPtr();
-    v4 += data_ov129_02119564[a][b] & ~1;
-    MIi_CpuCopy16((void *) v4, (void *) v2, 32);
-    u32 v3 = (u32) G2S_GetBG2CharPtr();
-    v3 += v1;
-    u32 v5 = (u32) G2S_GetBG2CharPtr();
-    v5 += data_ov129_02119564[a][b] & ~1;
-    MIi_CpuCopy16((void *) v5, (void *) v3, 32);
+    u8 *v2 = (u8 *) G2_GetBG2CharPtr() + v1;
+    u8 *v4 = (u8 *) G2_GetBG2CharPtr() + (data_ov129_02119564[a][b] & ~1);
+    MIi_CpuCopy16(v4, v2, 32);
+    u8 *v3 = (u8 *) G2S_GetBG2CharPtr() + v1;
+    u8 *v5 = (u8 *) G2S_GetBG2CharPtr() + (data_ov129_02119564[a][b] & ~1);
+    MIi_CpuCopy16(v5, v3, 32);
 }
 
 UnkStruct_020d3018::~UnkStruct_020d3018() {}

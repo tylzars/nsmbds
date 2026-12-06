@@ -112,7 +112,7 @@ s32 UnkStruct_02186384::func_v9() {
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_PUSH = 0;
     G3_LoadMtx43(&data_02085b20);
-    s32 i = 0;
+    s32 i;
     s32 v1 = mUnk_5c.x;
     s32 v3 = mUnk_5c.z;
     s32 v2 = mUnk_5c.y;
@@ -129,20 +129,19 @@ s32 UnkStruct_02186384::func_v9() {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_BEGIN_VTXS = 3;
     s64 c = MUL_FIXED12_ROUNDED(0x1000 - mUnk_ec.y, 0x20000);
-    s32 d = 0;
     s32 a;
     s32 b;
     for (i = 0, a = 0, b = 0; i < 9; i++) {
         func_ov099_tex_inline(0, b << 8 >> 16);
         s32 e = data_02080304[(u16) a >> 4 << 1];
         s32 g = MUL_FIXED12_ROUNDED(c, e);
-        func_ov099_vtx_inline(-g << 8 >> 16, mUnk_4a2 * i, d);
+        func_ov099_vtx_inline(-g << 8 >> 16, mUnk_4a2 * i, 0);
         func_ov099_tex_inline(0x600, b << 8 >> 16);
-        func_ov099_vtx_inline(g + 0x60000 << 8 >> 16, mUnk_4a2 * i, d);
+        func_ov099_vtx_inline(g + 0x60000 << 8 >> 16, mUnk_4a2 * i, 0);
         a += 0x1000;
         b = (s32) (b - 0x8000);
     }
-    reg_G3_END_VTXS = d;
+    reg_G3_END_VTXS = 0;
     reg_G3_MTX_POP = 1;
     return 1;
 }

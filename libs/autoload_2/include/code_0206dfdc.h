@@ -31,8 +31,8 @@ typedef struct Unk0206e084B {
 typedef struct CARDiCommon {
     /* 000 */ Unk0206e084B *mCmd;
     /* 004 */ s32 mCommand;
-    /* 008 */ s32 mLockOwner;
-    /* 00c */ s32 mLockRef;
+    /* 008 */ volatile s32 mLockOwner;
+    /* 00c */ volatile s32 mLockRef;
     /* 010 */ OSThreadQueue mLockQueue;
     /* 018 */ u32 mLockTarget;
     /* 01c */ u8 *mSrc;

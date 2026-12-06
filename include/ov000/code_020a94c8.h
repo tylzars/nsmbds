@@ -7,6 +7,7 @@
 
 
 typedef u32 (UnkStruct_020a6c28::*Unk020a94c8Fn)(u32, s32, u32);
+typedef u32 (UnkStruct_020a6c28::*Unk020cac04Fn)(u32, s32);
 
 struct Unk020a94c8D {
     /* 000 */ u8 pad_000[0x60];
@@ -30,4 +31,6 @@ typedef u32 (UnkStruct_020a6c28::*Unk020a8d20Fn)();
 u32 func_ov000_020a75cc(s32 a, s32 b);
 
 extern s32 data_ov000_020cab18;
+extern Unk020cac04Fn data_ov000_020cabec;
 extern Unk020a94c8Fn data_ov000_020cabfc;
+extern Unk020cac04Fn data_ov000_020cac04;

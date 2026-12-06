@@ -89,7 +89,7 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
                     break;
             }
             if (!(e & 0x200)) {
-                g = (this->**(u32 (UnkStruct_020a6c28::**)(u32, u32)) &data_ov000_020cabec)(e, 0);
+                g = (this->*data_ov000_020cabec)(e, 0);
                 if (g != 0) {
                     c = (c & ~0x1f40) | g;
                 }

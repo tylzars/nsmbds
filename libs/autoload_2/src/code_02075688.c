@@ -698,7 +698,7 @@ u8 *MB_CommGetChildUser(s32 a) {
     intr = OS_DisableInterrupts();
     if (data_0209804c != 0) {
         if (IsChildAidValid(a) != 0) {
-            MI_CpuCopy8(data_0209804c->mUnk_1340[a - 1], data_0209804c->mUnk_1772, 22);
+            MI_CpuCopy8(&data_0209804c->mUnk_1340[a - 1], data_0209804c->mUnk_1772, 22);
             OS_RestoreInterrupts(intr);
             return data_0209804c->mUnk_1772;
         }
@@ -792,7 +792,7 @@ void MBi_CommParentCallback(s32 a, Unk02075688M *b) {
         if (b->mUnk_10 != 0 && b->mUnk_10 < 16) {
             data_0209804c->mUnk_148a[b->mUnk_10 - 1] = 0;
             MI_CpuFill8(&data_0209804c->mUnk_14a8[b->mUnk_10 - 1], 0, 4);
-            MI_CpuFill8(data_0209804c->mUnk_1340[b->mUnk_10 - 1], 0, 22);
+            MI_CpuFill8(&data_0209804c->mUnk_1340[b->mUnk_10 - 1], 0, 22);
             MBi_ClearParentPieceBuffer(b->mUnk_10);
             data_0209804c->mUnk_1754[b->mUnk_10 - 1] = 0;
             id = b->mUnk_10;
@@ -826,7 +826,7 @@ void MBi_CommParentCallback(s32 a, Unk02075688M *b) {
         for (k = 0; k < 16; k++) {
             if (data_0209804c->mUnk_1788[k].mUnk_5ca != 0 && data_0209804c->mUnk_1788[k].mUnk_5c8 != 0) {
                 MB_UpdateGameInfoMember((struct Unk02077340 *) data_0209804c->mUnk_1788[k].mUnk_0e4,
-                                        data_0209804c->mUnk_1340[0], data_0209804c->mUnk_1788[k].mUnk_5c6,
+                                        data_0209804c->mUnk_1340, data_0209804c->mUnk_1788[k].mUnk_5c6,
                                         data_0209804c->mUnk_1788[k].mUnk_5c8);
                 data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;
             }

@@ -268,7 +268,8 @@ void func_0205c884(s32 *a, NNSG3dMatAnmResult *b) {
     t = b->mTransST[1];
     h = b->mOrigHeight;
     y = t * h + -h * 2048;
-    a[12] = (s32) ((s64) b->mScaleST[0] * (-(w = b->mOrigWidth) * 2048 - b->mTransST[0] * w) >> 8) + (w << 15);
+    w = b->mOrigWidth;
+    a[12] = (s32) ((s64) b->mScaleST[0] * (-w * 2048 - b->mTransST[0] * w) >> 8) + (w << 15);
     a[13] = (s32) ((s64) b->mScaleST[1] * y >> 8) + (b->mOrigHeight << 15);
     a[4] = 0;
 }

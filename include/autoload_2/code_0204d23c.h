@@ -81,6 +81,7 @@ public:
     UnkStruct_0201325c *func_0201311c();
     UnkStruct_0201325c *func_0201313c();
     s32 func_0204cac0();
+    s32 func_0204cb20();
     void func_0204cc04();
     UnkStruct_0201325c *func_0204d078();
     void func_0204d08c();

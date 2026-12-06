@@ -228,7 +228,7 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
         d = func_02044b3c(data_0208b720, f, -4);
         data_020858a8 = d;
     }
-    OS_CreateThread(&data_020858ac, (void (*)(u32)) a, b, (u8 *) d + f, f, c);
+    OS_CreateThread(&data_020858ac, a, b, (u8 *) d + f, f, c);
     OS_SetThreadStackWarningOffset(&data_020858ac, 0x400);
     func_020456c0(&data_020858ac, data_0208b72c);
     OS_WakeupThreadDirect(&data_020858ac);

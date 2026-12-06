@@ -299,9 +299,9 @@ s32 func_0204cba0(UnkStruct_0201325c *p) {
     return func_01ffd524(p, data_02085240, data_02085238, data_02085228);
 }
 
-s32 Unk0204cb20::func_0204cb20() {
+s32 UnkStruct_0201325c::func_0204cb20() {
     u16 a = mUnk_0c;
-    s32 r = func_01ffd524((UnkStruct_0201325c *) this, data_02085230, data_02085248, data_02085250);
+    s32 r = func_01ffd524(this, data_02085230, data_02085248, data_02085250);
     if (r == 1) {
         func_0204c948(a);
     }

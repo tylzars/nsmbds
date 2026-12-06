@@ -115,8 +115,8 @@ BOOL UnkStruct_02188844::func_v20() {
 s32 UnkStruct_02188844::func_v9() {
     s32 i;
     s16 v5;
-    u32 *v3 = (u32 *) data_ov097_02188c00;
-    s16 *v4 = (s16 *) data_ov097_02188c70;
+    u32 *v3 = data_ov097_02188c00;
+    s16 *v4 = data_ov097_02188c70;
     s32 v6;
     UnkStruct_020030d8 *v2 = mPoints;
     UnkStruct_02039208 v1 = mUnk_5c;
@@ -151,7 +151,7 @@ s32 UnkStruct_02188844::func_v9() {
     *v4++ = v5;
     *v4++ = (v6 - 0x10000) >> 8;
     data_0208b494 = (u16 *) data_ov097_02188c70;
-    data_0208b498 = (u32 *) data_ov097_02188c00;
+    data_0208b498 = data_ov097_02188c00;
     data_0208b4b4.x = mUnk_ec.x;
     data_0208b4b4.y = mUnk_ec.y;
     data_0208b4b4.z = mUnk_ec.z;
@@ -159,8 +159,8 @@ s32 UnkStruct_02188844::func_v9() {
     data_0208b49c = mUnk_a0c[1];
     data_0208b4a4 = mUnk_a14;
     func_02021338((Unk02021338 *) &v1);
-    u32 *w3 = (u32 *) data_ov097_02188c00;
-    s16 *w4 = (s16 *) data_ov097_02188c70;
+    u32 *w3 = data_ov097_02188c00;
+    s16 *w4 = data_ov097_02188c70;
     UnkStruct_020030d8 *w2 = mPoints;
     s32 v9;
     s16 v10;
@@ -173,11 +173,11 @@ s32 UnkStruct_02188844::func_v9() {
         v9 = mUnk_a28;
         v10 = (w6 - 0x10000) >> 8;
         v11 = v9 >> 8;
-        data_ov097_02188c00[0].mUnk_00 = (u16) w5;
-        data_ov097_02188c00[0].mUnk_04 =
+        data_ov097_02188c00[0] = (u16) w5;
+        data_ov097_02188c00[1] =
             (u16) (s16) ((w2->mUnk_04 - 0x2000) >> 8) | ((u16) (s16) (-(mUnk_a28 + 0x10000) >> 8) << 16);
-        data_ov097_02188c70[0].mUnk_02 = v10;
-        data_ov097_02188c70[0].mUnk_06 = v11;
+        data_ov097_02188c70[1] = v10;
+        data_ov097_02188c70[3] = v11;
         w3 += 2;
         w4 += 4;
     }
@@ -279,5 +279,5 @@ const Unk021885b0 gPointsNegativeY[12] = {{0x0, 0x0, 0x0},          {0x20000, 0x
 s32 data_ov097_021887f0[2] = {-0x80000, -0x100000};
 const Unk021885b0 *gPointTables[2] = {gPointsPositiveY, gPointsNegativeY};
 Unk0204c9a4W data_ov097_02188830 = {{func_ov097_021861e4, 0xe7, 0xc2}, func_ov097_02185790};
-Unk02188c00 data_ov097_02188c00[14];
-Unk02188c70 data_ov097_02188c70[14];
+u32 data_ov097_02188c00[28];
+s16 data_ov097_02188c70[56];

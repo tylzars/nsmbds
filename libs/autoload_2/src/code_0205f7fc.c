@@ -231,43 +231,37 @@ s32 NNSi_SndArcLoadGroup(u32 groupNo, void *heap) {
     if (t == 0) {
         return 1;
     }
-    i = 0;
-    e = t->mUnk_04;
-    if (i < t->mUnk_00) {
-        e = t->mUnk_04;
-        do {
-            switch (e->mUnk_00) {
-                case 0:
-                    rc = NNSi_SndArcLoadSeq(e->mUnk_04, e->mUnk_01, heap, 1, 0);
-                    if (rc != 0) {
-                        return rc;
-                    }
-                    break;
+    for (i = 0; i < t->mUnk_00; i++) {
+        e = &t->mUnk_04[i];
+        switch (e->mUnk_00) {
+            case 0:
+                rc = NNSi_SndArcLoadSeq(e->mUnk_04, e->mUnk_01, heap, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
 
-                case 3:
-                    rc = NNSi_SndArcLoadSeqArc(e->mUnk_04, e->mUnk_01, heap, 1, 0);
-                    if (rc != 0) {
-                        return rc;
-                    }
-                    break;
+            case 3:
+                rc = NNSi_SndArcLoadSeqArc(e->mUnk_04, e->mUnk_01, heap, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
 
-                case 1:
-                    rc = NNSi_SndArcLoadBank(e->mUnk_04, e->mUnk_01, heap, 1, 0);
-                    if (rc != 0) {
-                        return rc;
-                    }
-                    break;
+            case 1:
+                rc = NNSi_SndArcLoadBank(e->mUnk_04, e->mUnk_01, heap, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
 
-                case 2:
-                    rc = NNSi_SndArcLoadWaveArc(e->mUnk_04, e->mUnk_01, heap, 1, 0);
-                    if (rc != 0) {
-                        return rc;
-                    }
-                    break;
-            }
-
-            i++, e++;
-        } while (i < t->mUnk_00);
+            case 2:
+                rc = NNSi_SndArcLoadWaveArc(e->mUnk_04, e->mUnk_01, heap, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
+        }
     }
     return 0;
 }

@@ -99,8 +99,6 @@ extern "C" const s32 data_ov000_020c2ba0[19][6] = {
     {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},    {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},
     {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00}};
 
-typedef u32 (UnkStruct_020a6c28::*Unk020cac04Fn)(u32, s32);
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov000_020aa11c_inline(u32 v, u32 c) {
@@ -437,7 +435,7 @@ u32 UnkStruct_020a6c28::func_ov000_020aa990(u32 a) {
                     break;
             }
             if (!(f & 0x200)) {
-                u32 g = (t->*(*(Unk020cac04Fn *) &data_ov000_020cac04))(f, 0);
+                u32 g = (t->*data_ov000_020cac04)(f, 0);
                 if (g != 0) {
                     r = (r & ~0xe000) | g;
                 }

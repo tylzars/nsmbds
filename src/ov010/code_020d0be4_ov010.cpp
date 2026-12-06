@@ -14,8 +14,8 @@
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 
-static inline BOOL func_ov010_020d475c_inline1(UnkStruct_021284e8 *v1, BOOL (UnkStruct_021284e8::*a)(s32)) {
-    return *(BOOL(UnkStruct_021284e8::**)(s32))((u8 *) v1 + 0x980) == a;
+static inline BOOL func_ov010_020d475c_inline1(UnkStruct_021284e8 *v1, Unk02020608Fn1 a) {
+    return v1->mUnk_980 == a;
 }
 
 static inline BOOL func_ov010_020cf040_inline() {
@@ -261,10 +261,10 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
             s32 v7 = 0;
             s8 v3 = v1->mUnk_7ac;
             s32 v5 = 0;
-            if (func_ov010_020d475c_inline1(v1, &UnkStruct_021284e8::func_ov010_0210d3bc)) {
+            if (func_ov010_020d475c_inline1(v1, (Unk02020608Fn1) &UnkStruct_021284e8::func_ov010_0210d3bc)) {
                 v5 = 1;
             }
-            if (*((u8 *) v1 + 0x7c2) != 0) {
+            if (v1->mUnk_7c2 != 0) {
                 v5 = 1;
             }
             if (v3 != v1->mUnk_7ab) {
