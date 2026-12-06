@@ -20,8 +20,6 @@ const u16 data_ov011_0212e5ac[4] = {0x0, 0x2, 0x0, 0x2};
 u16 gMatTexPlttBase;
 u32 gMatTexImageParam;
 
-UnkStruct_0212e130::UnkStruct_0212e130() {}
-
 BOOL LoadOneMatTexParams() {
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
@@ -37,6 +35,8 @@ BOOL LoadOneMatTexParams() {
     gMatTexImageParam = materialEntry->mUnk_14;
     return 1;
 }
+
+UnkStruct_0212e130::UnkStruct_0212e130() {}
 
 UnkStruct_0212e130::~UnkStruct_0212e130() {}
 

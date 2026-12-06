@@ -10,6 +10,44 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+UnkStruct_0201325c *func_ov119_0218df84(void) {
+    return new UnkStruct_0218e194;
+}
+
+BOOL func_ov119_0218df34(void) {
+    s32 i;
+    for (i = 0; i < 5; i++) {
+        func_02009c64(gSegmentModelFileIds[i], 0);
+    }
+    func_02009c64(0x5e2, 0);
+    func_02009c64(0x5e0, 0);
+    return TRUE;
+}
+
+s32 UnkStruct_0218e194::func_v15() {
+    s32 i;
+    void *v1 = func_02009cb4(0x5e3);
+    if (mUnk_440.func_02019530((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0, 0) == 0) {
+        return FALSE;
+    }
+    mUnk_440.func_02019440(0, 0, 0x800, 0);
+    if (mUnk_728.func_02018cf4(&mUnk_440.mUnk_04, func_02009cb4(0x5e0), 0, mUnk_440.mUnk_5c) == 0) {
+        return FALSE;
+    }
+    mUnk_728.func_02018c74(0, 0x40000000, 0x800, 0);
+    mWaitTimer = 0;
+    for (i = 0; i < 4; i++) {
+        if (mUnk_4e8[i].func_02019948(func_02009cb4(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+s32 UnkStruct_0218e194::GetHomeY(s32 x) {
+    return -mUnk_3f4.mPoints->mY << 12;
+}
+
 s32 UnkStruct_0218e194::func_v0() {
     UnkStruct_02039208 v1;
     s32 i;
@@ -75,42 +113,4 @@ s32 UnkStruct_0218e194::func_v0() {
     }
     mUnk_3b4 = 1;
     return TRUE;
-}
-
-s32 UnkStruct_0218e194::GetHomeY(s32 x) {
-    return -mUnk_3f4.mPoints->mY << 12;
-}
-
-s32 UnkStruct_0218e194::func_v15() {
-    s32 i;
-    void *v1 = func_02009cb4(0x5e3);
-    if (mUnk_440.func_02019530((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0, 0) == 0) {
-        return FALSE;
-    }
-    mUnk_440.func_02019440(0, 0, 0x800, 0);
-    if (mUnk_728.func_02018cf4(&mUnk_440.mUnk_04, func_02009cb4(0x5e0), 0, mUnk_440.mUnk_5c) == 0) {
-        return FALSE;
-    }
-    mUnk_728.func_02018c74(0, 0x40000000, 0x800, 0);
-    mWaitTimer = 0;
-    for (i = 0; i < 4; i++) {
-        if (mUnk_4e8[i].func_02019948(func_02009cb4(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {
-            return FALSE;
-        }
-    }
-    return TRUE;
-}
-
-BOOL func_ov119_0218df34(void) {
-    s32 i;
-    for (i = 0; i < 5; i++) {
-        func_02009c64(gSegmentModelFileIds[i], 0);
-    }
-    func_02009c64(0x5e2, 0);
-    func_02009c64(0x5e0, 0);
-    return TRUE;
-}
-
-UnkStruct_0201325c *func_ov119_0218df84(void) {
-    return new UnkStruct_0218e194;
 }

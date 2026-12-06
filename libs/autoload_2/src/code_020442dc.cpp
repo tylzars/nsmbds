@@ -2,6 +2,10 @@
 #include "code_02066960.h"
 #include "code_0207cddc.h"
 
+void func_02044308(void *a, u32 b) {
+    *(u32 *) a = b;
+}
+
 u32 func_020442dc(void) {
     LowEntropyData a;
     u32 b[5];
@@ -15,8 +19,4 @@ u32 func_020442dc(void) {
         c ^= b[i];
     }
     return c;
-}
-
-void func_02044308(void *a, u32 b) {
-    *(u32 *) a = b;
 }

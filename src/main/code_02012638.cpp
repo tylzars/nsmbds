@@ -242,14 +242,6 @@ void func_02012abc(Unk02012abc *a) {
     data_02088bdc.mUnk_228 = s.mUnk_228;
 }
 
-s32 func_02012a20(void) {
-    s32 r = data_02088bdc.mUnk_18 - data_02088bdc.mUnk_1c;
-    if (r < 0) {
-        r = 0;
-    }
-    return r;
-}
-
 void func_02012a98(u32 a, u32 b, u32 c) {
     data_02088bdc.mUnk_70.mUnk_00[a][b] |= c & 7;
 }
@@ -264,6 +256,14 @@ u8 func_02012a58(void) {
 
 u8 func_02012a3c(u32 a) {
     return func_02012a58() & (1 << a);
+}
+
+s32 func_02012a20(void) {
+    s32 r = data_02088bdc.mUnk_18 - data_02088bdc.mUnk_1c;
+    if (r < 0) {
+        r = 0;
+    }
+    return r;
 }
 
 u32 func_020129b0(void) {

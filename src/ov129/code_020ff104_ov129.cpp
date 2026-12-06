@@ -4,6 +4,141 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 
+s32 UnkStruct_020fc7e8::func_v6() {
+    mPlayerCycle.AdvanceCycleToTargetPlayer();
+    gIsSwitchSoundStarted = 0;
+    mUnk_47c.func_ov130_021259e8();
+    mUnk_4b4.func_ov130_021259e8();
+    mUnk_524.func_ov130_021259e8();
+    mUnk_4ec.func_ov130_021259e8();
+    if (mUnk_4ec.mUnk_31 == 0) {
+        mUnk_4ec.func_ov130_02125750();
+    }
+    mPlacedCellMarker.func_ov130_021259e8();
+    if (mPlacedCellMarker.mUnk_31 == 0) {
+        mPlacedCellMarker.func_ov130_02125750();
+    }
+    for (s32 i = 0; i < 5; i++) {
+        mQueuePieces[i].func_ov130_021259e8();
+    }
+    for (s32 i = 0; i < 5; i++) {
+        mPiecesByKind[i].func_ov130_021259e8();
+    }
+    mHintMarker.func_ov130_021259e8();
+    if (mDropTimer > 0) {
+        mDropTimer--;
+        if (mDropTimer == 0) {
+            func_ov130_021232a8(144);
+        }
+        s32 scale = 4096 - (mDropTimer << 6);
+        if (scale < 2048) {
+            scale = 2048;
+        }
+        mDroppingPiece.mUnk_0c.mUnk_04 = scale;
+        mDroppingPiece.mUnk_0c.mUnk_08 = scale;
+    }
+    mScrollPosX += 0x400;
+    if (mScrollPosX >= 0x100000) {
+        mScrollPosX -= 0x100000;
+    }
+    func_02023b80(mScrollPosX / 4096, 0);
+    func_02023b30(mScrollPosX / 4096, 0);
+    mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
+    if (mHandlerFunc) {
+        (this->*mHandlerFunc)();
+    }
+    for (s32 i = 0; i < 11; i++) {
+        for (s32 j = 0; j < 11; j++) {
+            mCells[i][j].AdvanceMoveAndKindSwitch();
+        }
+    }
+    switch (mBannerState) {
+        case 2:
+            mBannerPosX -= 8;
+            if (mBannerPosX <= 128) {
+                mBannerState = 3;
+                mBannerTimer = 90;
+            }
+            break;
+        case 3:
+            mBannerTimer--;
+            if (mBannerTimer <= 0) {
+                mBannerState = 4;
+            }
+            break;
+        case 4:
+            mBannerPosX -= 8;
+            if (mBannerPosX <= -128) {
+                mBannerState = 5;
+            }
+            break;
+    }
+    return 1;
+}
+
+s32 UnkStruct_020fc7e8::func_v9() {
+    if (mBannerState >= 2 && mBannerState <= 4) {
+        func_ov130_021262dc(gBannerImage, mBannerPosX, 96, -1, 0);
+    }
+    if (mEliminationTimer > 0) {
+        s32 shownCount = 0;
+        for (s32 i = 0; i < data_02088804; i++) {
+            if (mIsEliminatedByPlayer[i] == 1) {
+                shownCount++;
+            }
+        }
+        s32 shownIndex = 0;
+        for (s32 i = 0; i < data_02088804; i++) {
+            if (mIsEliminatedByPlayer[i] == 1) {
+                mPiecesByKind[i].func_ov130_021257a8(96 - shownCount * 12 + shownIndex * 24, mEliminatedRowPosY);
+                shownIndex++;
+            }
+        }
+        func_ov130_021262dc(gEliminatedRowImage, shownCount * 12 + 128, mEliminatedRowPosY, -1, 0);
+    }
+    mPlayerCycle.DrawCurrentPlayer();
+    mEntriesAndCounters.DrawEntriesAndCounters();
+    mUnk_4b4.func_ov130_021257a8(192, 43);
+    if (mDropTimer > 0) {
+        mDroppingPiece.func_ov130_021257a8(mDropPos.mUnk_04, mDropPos.mUnk_08 - mDropTimer * 4);
+    }
+    for (s32 i = 0; i < 5; i++) {
+        mQueuePieces[i].func_ov130_021257a8(mQueueOffsetX / 4096 + (mQueuePositions[i].mUnk_04 >> 12),
+                                            mQueuePositions[i].mUnk_08 >> 12);
+        if (mIsShadowShownBySlot[i] == 1 && (mQueuePositions[i].mUnk_04 >> 12) >= 96) {
+            func_ov130_02125c28(0, gQueueShadowImage, (mQueuePositions[i].mUnk_04 >> 12) + mQueueOffsetX / 4096, 176,
+                                -1, *((s8 *) ((UnkStruct_02125ae8 *) this + i) + 0x74b), 4096, 4096, 0, 1);
+        }
+    }
+    for (s32 i = 0; i < 11; i++) {
+        for (s32 j = 0; j < 11; j++) {
+            mCells[i][j].DrawSwitchImageIfShown();
+            s32 kind = mCells[i][j].mKind;
+            if (IsPlacementAllowed(i, j, mPieceKindByPlayer[mCurrentPlayer]) == 1) {
+                if (mPlacementFrames >= 180 && mCurrentPlayer == data_020887f0) {
+                    mHintMarker.func_ov130_021257a8(mCells[i][j].mPos.mUnk_04 >> 12, mCells[i][j].mPos.mUnk_08 >> 12);
+                }
+            } else if (kind >= 0) {
+                mPiecesByKind[kind].func_ov130_021257a8(mCells[i][j].mPos.mUnk_04 >> 12,
+                                                        mCells[i][j].mPos.mUnk_08 >> 12);
+            }
+        }
+    }
+    if (mDropTimer < 32 && mDropTimer > 0) {
+        func_ov130_02125c28(1, gDropShadowImage, mDropPos.mUnk_04, mDropPos.mUnk_08, -1, 2, (mDropTimer << 9) + 4096,
+                            (mDropTimer << 9) + 4096, 0, 1);
+    }
+    return 1;
+}
+
+s32 UnkStruct_020fc7e8::func_v23() {
+    return UnkStruct_020b9698::func_v23() != 0;
+}
+
+s32 UnkStruct_020fc7e8::func_v25() {
+    return UnkStruct_020b9698::func_v25() != 0;
+}
+
 s32 UnkStruct_020fc7e8::func_v24() {
     if (!UnkStruct_020b9698::func_v24()) {
         return 0;
@@ -83,141 +218,6 @@ s32 UnkStruct_020fc7e8::func_v24() {
                 MIi_CpuClear16(markerTileEntries[j + i * 2], v8, 2);
             }
         }
-    }
-    return 1;
-}
-
-s32 UnkStruct_020fc7e8::func_v25() {
-    return UnkStruct_020b9698::func_v25() != 0;
-}
-
-s32 UnkStruct_020fc7e8::func_v23() {
-    return UnkStruct_020b9698::func_v23() != 0;
-}
-
-s32 UnkStruct_020fc7e8::func_v9() {
-    if (mBannerState >= 2 && mBannerState <= 4) {
-        func_ov130_021262dc(gBannerImage, mBannerPosX, 96, -1, 0);
-    }
-    if (mEliminationTimer > 0) {
-        s32 shownCount = 0;
-        for (s32 i = 0; i < data_02088804; i++) {
-            if (mIsEliminatedByPlayer[i] == 1) {
-                shownCount++;
-            }
-        }
-        s32 shownIndex = 0;
-        for (s32 i = 0; i < data_02088804; i++) {
-            if (mIsEliminatedByPlayer[i] == 1) {
-                mPiecesByKind[i].func_ov130_021257a8(96 - shownCount * 12 + shownIndex * 24, mEliminatedRowPosY);
-                shownIndex++;
-            }
-        }
-        func_ov130_021262dc(gEliminatedRowImage, shownCount * 12 + 128, mEliminatedRowPosY, -1, 0);
-    }
-    mPlayerCycle.DrawCurrentPlayer();
-    mEntriesAndCounters.DrawEntriesAndCounters();
-    mUnk_4b4.func_ov130_021257a8(192, 43);
-    if (mDropTimer > 0) {
-        mDroppingPiece.func_ov130_021257a8(mDropPos.mUnk_04, mDropPos.mUnk_08 - mDropTimer * 4);
-    }
-    for (s32 i = 0; i < 5; i++) {
-        mQueuePieces[i].func_ov130_021257a8(mQueueOffsetX / 4096 + (mQueuePositions[i].mUnk_04 >> 12),
-                                            mQueuePositions[i].mUnk_08 >> 12);
-        if (mIsShadowShownBySlot[i] == 1 && (mQueuePositions[i].mUnk_04 >> 12) >= 96) {
-            func_ov130_02125c28(0, gQueueShadowImage, (mQueuePositions[i].mUnk_04 >> 12) + mQueueOffsetX / 4096, 176,
-                                -1, *((s8 *) ((UnkStruct_02125ae8 *) this + i) + 0x74b), 4096, 4096, 0, 1);
-        }
-    }
-    for (s32 i = 0; i < 11; i++) {
-        for (s32 j = 0; j < 11; j++) {
-            mCells[i][j].DrawSwitchImageIfShown();
-            s32 kind = mCells[i][j].mKind;
-            if (IsPlacementAllowed(i, j, mPieceKindByPlayer[mCurrentPlayer]) == 1) {
-                if (mPlacementFrames >= 180 && mCurrentPlayer == data_020887f0) {
-                    mHintMarker.func_ov130_021257a8(mCells[i][j].mPos.mUnk_04 >> 12, mCells[i][j].mPos.mUnk_08 >> 12);
-                }
-            } else if (kind >= 0) {
-                mPiecesByKind[kind].func_ov130_021257a8(mCells[i][j].mPos.mUnk_04 >> 12,
-                                                        mCells[i][j].mPos.mUnk_08 >> 12);
-            }
-        }
-    }
-    if (mDropTimer < 32 && mDropTimer > 0) {
-        func_ov130_02125c28(1, gDropShadowImage, mDropPos.mUnk_04, mDropPos.mUnk_08, -1, 2, (mDropTimer << 9) + 4096,
-                            (mDropTimer << 9) + 4096, 0, 1);
-    }
-    return 1;
-}
-
-s32 UnkStruct_020fc7e8::func_v6() {
-    mPlayerCycle.AdvanceCycleToTargetPlayer();
-    gIsSwitchSoundStarted = 0;
-    mUnk_47c.func_ov130_021259e8();
-    mUnk_4b4.func_ov130_021259e8();
-    mUnk_524.func_ov130_021259e8();
-    mUnk_4ec.func_ov130_021259e8();
-    if (mUnk_4ec.mUnk_31 == 0) {
-        mUnk_4ec.func_ov130_02125750();
-    }
-    mPlacedCellMarker.func_ov130_021259e8();
-    if (mPlacedCellMarker.mUnk_31 == 0) {
-        mPlacedCellMarker.func_ov130_02125750();
-    }
-    for (s32 i = 0; i < 5; i++) {
-        mQueuePieces[i].func_ov130_021259e8();
-    }
-    for (s32 i = 0; i < 5; i++) {
-        mPiecesByKind[i].func_ov130_021259e8();
-    }
-    mHintMarker.func_ov130_021259e8();
-    if (mDropTimer > 0) {
-        mDropTimer--;
-        if (mDropTimer == 0) {
-            func_ov130_021232a8(144);
-        }
-        s32 scale = 4096 - (mDropTimer << 6);
-        if (scale < 2048) {
-            scale = 2048;
-        }
-        mDroppingPiece.mUnk_0c.mUnk_04 = scale;
-        mDroppingPiece.mUnk_0c.mUnk_08 = scale;
-    }
-    mScrollPosX += 0x400;
-    if (mScrollPosX >= 0x100000) {
-        mScrollPosX -= 0x100000;
-    }
-    func_02023b80(mScrollPosX / 4096, 0);
-    func_02023b30(mScrollPosX / 4096, 0);
-    mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    if (mHandlerFunc) {
-        (this->*mHandlerFunc)();
-    }
-    for (s32 i = 0; i < 11; i++) {
-        for (s32 j = 0; j < 11; j++) {
-            mCells[i][j].AdvanceMoveAndKindSwitch();
-        }
-    }
-    switch (mBannerState) {
-        case 2:
-            mBannerPosX -= 8;
-            if (mBannerPosX <= 128) {
-                mBannerState = 3;
-                mBannerTimer = 90;
-            }
-            break;
-        case 3:
-            mBannerTimer--;
-            if (mBannerTimer <= 0) {
-                mBannerState = 4;
-            }
-            break;
-        case 4:
-            mBannerPosX -= 8;
-            if (mBannerPosX <= -128) {
-                mBannerState = 5;
-            }
-            break;
     }
     return 1;
 }

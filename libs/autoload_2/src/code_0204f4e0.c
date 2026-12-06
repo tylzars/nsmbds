@@ -22,93 +22,163 @@ extern void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern u32 (*data_02085340)(s32 a, s32 b, s32 c);
 extern u32 (*data_02085338)(s32 a, s32 b, s32 c);
 
-void SPLManager_Update(Unk0204f4e0M *mgr) {
+void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
     Unk0204f4e0N *n;
-    Unk0204f4e0N *m;
+    Unk0204f4e0R *r;
+    Unk0204f4e0P *p;
+    void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
+    void (*g)(ParticleTexture *);
+
+    n = mgr->mUnk_40;
+    r = n->mUnk_20->mUnk_00;
+    f = 0;
+    SPLUtil_SetTexture(&mgr->mUnk_2c[r->mUnk_4b]);
+    switch (r->mUnk_00.mUnk_t) {
+        case 0:
+            f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Billboard;
+            break;
+        case 1:
+            f = SPLDraw_DirectionalBillboard;
+            break;
+        case 2:
+            f = SPLDraw_Polygon;
+            break;
+        case 3:
+            f = SPLDraw_DirectionalPolygon;
+            break;
+        case 4:
+            f = SPLDraw_DirectionalPolygon;
+            break;
+    }
+    if (r->mUnk_00.mUnk_b11 != 0) {
+        g = SPLUtil_SetTexture;
+    } else {
+        g = (void (*)(ParticleTexture *)) SPLUtil_SetTextureNop;
+    }
+    p = n->mUnk_08;
+    if (p == 0) {
+        return;
+    }
+    do {
+        g(&mgr->mUnk_2c[p->mUnk_2c]);
+        f(mgr, p);
+        p = p->mUnk_00;
+    } while (p != 0);
+}
+
+void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
+    Unk0204f4e0N *n;
+    Unk0204f4e0F *e;
+    Unk0204f4e0P *p;
+    void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
+
+    n = mgr->mUnk_40;
+    f = 0;
+    e = n->mUnk_20;
+    if (e->mUnk_00->mUnk_00.mUnk_b16 == 0) {
+        return;
+    }
+    SPLUtil_SetTexture(&mgr->mUnk_2c[e->mUnk_14->mUnk_0f]);
+    switch (e->mUnk_14->mUnk_0b) {
+        case 0:
+            f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
+            break;
+        case 1:
+            f = SPLDraw_Child_DirectionalBillboard;
+            break;
+        case 2:
+            f = SPLDraw_Child_Polygon;
+            break;
+        case 3:
+            f = SPLDraw_Child_DirectionalPolygon;
+            break;
+        case 4:
+            f = SPLDraw_Child_DirectionalPolygon;
+            break;
+    }
+    p = n->mUnk_14;
+    if (p == 0) {
+        return;
+    }
+    do {
+        f(mgr, p);
+        p = p->mUnk_00;
+    } while (p != 0);
+}
+
+void SPLManager_DoDraw(Unk0204f4e0M *a) {
     Unk0204f4e0R *r;
 
-    n = mgr->mUnk_04.mUnk_00;
-    if (n != 0) {
-        do {
-            r = n->mUnk_20->mUnk_00;
-            m = n->mUnk_00;
-            if (n->mUnk_24_e == 0) {
-                if (n->mUnk_4c >= r->mUnk_36) {
-                    n->mUnk_24_e = 1;
-                    n->mUnk_4c = 0;
-                }
-            }
-            if (n->mUnk_24_c == 0) {
-                if (n->mUnk_84_b == 0 || mgr->mUnk_48 == n->mUnk_84_b - 1) {
-                    SPLEmitter_Update((Unk0204ff64M *) mgr, (Unk0204ff64N *) n);
-                }
-            }
-            if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) ||
-                n->mUnk_24_a != 0) {
-                if (n->mUnk_0c == 0 && n->mUnk_18 == 0) {
-                    SPLList_PushFront((ParticleList *) &mgr->mUnk_10,
-                                      (ParticleInstance *) ((Unk0204f4e0N *) SPLList_Erase(
-                                          (ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n)));
-                }
-            }
-            n = m;
-        } while (m != 0);
-    }
-    mgr->mUnk_48 += 1;
-    if (mgr->mUnk_48 > 1) {
-        mgr->mUnk_48 = 0;
-    }
-}
-
-s32 SPLManager_UploadPalettes(Unk0204f4e0M *a) {
-    return SPLManager_UploadPalettesEx(a, SPLUtil_AllocPaletteVRAM);
-}
-
-s32 SPLManager_UploadTextures(Unk0204f4e0M *a) {
-    return SPLManager_UploadTexturesEx(a, SPLUtil_AllocTextureVRAM);
-}
-
-s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
-    s32 i;
-    ParticleTexture *e;
-    ParticleTextureHeader *p;
-    s32 r;
-
-    GX_BeginLoadTexPltt();
-    for (i = 0; i < mgr->mUnk_32; i++) {
-        e = &mgr->mUnk_2c[i];
-        p = e->mHeader;
-        r = 0;
-        if (p->mPaletteSize != 0) {
-            r = vramAlloc(p->mPaletteSize, p->mImageParam.mFormat == 2);
-            GX_LoadTexPltt((u8 *) e->mHeader + p->mPaletteOffset, r, p->mPaletteSize);
+    r = a->mUnk_40->mUnk_20->mUnk_00;
+    if (r->mUnk_00.mUnk_b21 != 0) {
+        SPLManager_DrawChildParticles(a);
+        if (r->mUnk_00.mUnk_b22 == 0) {
+            SPLManager_DrawParticles(a);
         }
-        e->mPaletteVramAddr = r;
+    } else {
+        if (r->mUnk_00.mUnk_b22 == 0) {
+            SPLManager_DrawParticles(a);
+        }
+        SPLManager_DrawChildParticles(a);
     }
-    GX_EndLoadTexPltt();
-    return 1;
 }
 
-s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
-    s32 i;
-    ParticleTexture *e;
-    ParticleTextureHeader *p;
-    s32 r;
+void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c) {
+    SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
+}
 
-    GX_BeginLoadTex();
-    for (i = 0; i < mgr->mUnk_32; i++) {
-        e = &mgr->mUnk_2c[i];
-        p = e->mHeader;
-        if (p->mImageParam.mSharesTexture != 0) {
-            e->mTextureVramAddr = mgr->mUnk_2c[p->mImageParam.mSharedTextureIndex].mTextureVramAddr;
-        } else {
-            r = vramAlloc(p->mTextureSize, p->mImageParam.mFormat == 5);
-            GX_LoadTex((u8 *) e->mHeader + 32, r, p->mTextureSize);
-            e->mTextureVramAddr = r;
-        }
+s32 SPLUtil_AllocTextureVRAM(s32 a, s32 b) {
+    return (data_02085338(a, b, 0) & 0xffff) << 3;
+}
+
+s32 SPLUtil_AllocPaletteVRAM(s32 a, s32 b) {
+    return (data_02085340(a, b, 0) & 0xffff) << 3;
+}
+
+Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
+                                u16 maxPolyId) {
+    Unk0204f4e0M *m;
+    s32 i;
+    void *p;
+    void *q;
+    s32 j;
+
+    m = alloc(76);
+    MI_CpuFill8(m, 0, 76);
+    m->mUnk_34 = maxEmitters;
+    m->mUnk_36 = maxParticles;
+    m->mUnk_0a = minPolyId;
+    m->mUnk_0b = maxPolyId;
+    m->mUnk_0c = m->mUnk_0a;
+    m->mUnk_0d = fixPolyId;
+    m->mUnk_0e = 0;
+    m->mUnk_0f = 0;
+    m->mUnk_00 = alloc;
+    m->mUnk_04.mUnk_04 = 0;
+    m->mUnk_10.mUnk_04 = 0;
+    m->mUnk_1c.mUnk_04 = 0;
+    m->mUnk_04.mUnk_00 = 0;
+    m->mUnk_10.mUnk_00 = 0;
+    m->mUnk_1c.mUnk_00 = 0;
+    m->mUnk_3c = 0;
+    m->mUnk_48 = 0;
+    p = alloc(maxEmitters * 164);
+    MI_CpuFill8(p, 0, maxEmitters * 164);
+    for (i = 0; i < maxEmitters; i++) {
+        SPLList_PushFront((ParticleList *) &m->mUnk_10, p);
+        p = (u8 *) p + 164;
     }
-    GX_EndLoadTex();
-    return 1;
+    q = alloc(maxParticles * 68);
+    MI_CpuFill8(q, 0, maxParticles * 68);
+    for (j = 0; j < maxParticles; j++) {
+        SPLList_PushFront((ParticleList *) &m->mUnk_1c, q);
+        q = (u8 *) q + 68;
+    }
+    m->mUnk_28 = 0;
+    m->mUnk_2c = 0;
+    m->mUnk_32 = 0;
+    m->mUnk_30 = m->mUnk_32;
+    return m;
 }
 
 void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data) {
@@ -216,161 +286,91 @@ void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data) {
     }
 }
 
-Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
-                                u16 maxPolyId) {
-    Unk0204f4e0M *m;
+s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
     s32 i;
-    void *p;
-    void *q;
-    s32 j;
+    ParticleTexture *e;
+    ParticleTextureHeader *p;
+    s32 r;
 
-    m = alloc(76);
-    MI_CpuFill8(m, 0, 76);
-    m->mUnk_34 = maxEmitters;
-    m->mUnk_36 = maxParticles;
-    m->mUnk_0a = minPolyId;
-    m->mUnk_0b = maxPolyId;
-    m->mUnk_0c = m->mUnk_0a;
-    m->mUnk_0d = fixPolyId;
-    m->mUnk_0e = 0;
-    m->mUnk_0f = 0;
-    m->mUnk_00 = alloc;
-    m->mUnk_04.mUnk_04 = 0;
-    m->mUnk_10.mUnk_04 = 0;
-    m->mUnk_1c.mUnk_04 = 0;
-    m->mUnk_04.mUnk_00 = 0;
-    m->mUnk_10.mUnk_00 = 0;
-    m->mUnk_1c.mUnk_00 = 0;
-    m->mUnk_3c = 0;
-    m->mUnk_48 = 0;
-    p = alloc(maxEmitters * 164);
-    MI_CpuFill8(p, 0, maxEmitters * 164);
-    for (i = 0; i < maxEmitters; i++) {
-        SPLList_PushFront((ParticleList *) &m->mUnk_10, p);
-        p = (u8 *) p + 164;
+    GX_BeginLoadTex();
+    for (i = 0; i < mgr->mUnk_32; i++) {
+        e = &mgr->mUnk_2c[i];
+        p = e->mHeader;
+        if (p->mImageParam.mSharesTexture != 0) {
+            e->mTextureVramAddr = mgr->mUnk_2c[p->mImageParam.mSharedTextureIndex].mTextureVramAddr;
+        } else {
+            r = vramAlloc(p->mTextureSize, p->mImageParam.mFormat == 5);
+            GX_LoadTex((u8 *) e->mHeader + 32, r, p->mTextureSize);
+            e->mTextureVramAddr = r;
+        }
     }
-    q = alloc(maxParticles * 68);
-    MI_CpuFill8(q, 0, maxParticles * 68);
-    for (j = 0; j < maxParticles; j++) {
-        SPLList_PushFront((ParticleList *) &m->mUnk_1c, q);
-        q = (u8 *) q + 68;
+    GX_EndLoadTex();
+    return 1;
+}
+
+s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
+    s32 i;
+    ParticleTexture *e;
+    ParticleTextureHeader *p;
+    s32 r;
+
+    GX_BeginLoadTexPltt();
+    for (i = 0; i < mgr->mUnk_32; i++) {
+        e = &mgr->mUnk_2c[i];
+        p = e->mHeader;
+        r = 0;
+        if (p->mPaletteSize != 0) {
+            r = vramAlloc(p->mPaletteSize, p->mImageParam.mFormat == 2);
+            GX_LoadTexPltt((u8 *) e->mHeader + p->mPaletteOffset, r, p->mPaletteSize);
+        }
+        e->mPaletteVramAddr = r;
     }
-    m->mUnk_28 = 0;
-    m->mUnk_2c = 0;
-    m->mUnk_32 = 0;
-    m->mUnk_30 = m->mUnk_32;
-    return m;
+    GX_EndLoadTexPltt();
+    return 1;
 }
 
-s32 SPLUtil_AllocPaletteVRAM(s32 a, s32 b) {
-    return (data_02085340(a, b, 0) & 0xffff) << 3;
+s32 SPLManager_UploadTextures(Unk0204f4e0M *a) {
+    return SPLManager_UploadTexturesEx(a, SPLUtil_AllocTextureVRAM);
 }
 
-s32 SPLUtil_AllocTextureVRAM(s32 a, s32 b) {
-    return (data_02085338(a, b, 0) & 0xffff) << 3;
+s32 SPLManager_UploadPalettes(Unk0204f4e0M *a) {
+    return SPLManager_UploadPalettesEx(a, SPLUtil_AllocPaletteVRAM);
 }
 
-void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c) {
-    SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
-}
-
-void SPLManager_DoDraw(Unk0204f4e0M *a) {
+void SPLManager_Update(Unk0204f4e0M *mgr) {
+    Unk0204f4e0N *n;
+    Unk0204f4e0N *m;
     Unk0204f4e0R *r;
 
-    r = a->mUnk_40->mUnk_20->mUnk_00;
-    if (r->mUnk_00.mUnk_b21 != 0) {
-        SPLManager_DrawChildParticles(a);
-        if (r->mUnk_00.mUnk_b22 == 0) {
-            SPLManager_DrawParticles(a);
-        }
-    } else {
-        if (r->mUnk_00.mUnk_b22 == 0) {
-            SPLManager_DrawParticles(a);
-        }
-        SPLManager_DrawChildParticles(a);
+    n = mgr->mUnk_04.mUnk_00;
+    if (n != 0) {
+        do {
+            r = n->mUnk_20->mUnk_00;
+            m = n->mUnk_00;
+            if (n->mUnk_24_e == 0) {
+                if (n->mUnk_4c >= r->mUnk_36) {
+                    n->mUnk_24_e = 1;
+                    n->mUnk_4c = 0;
+                }
+            }
+            if (n->mUnk_24_c == 0) {
+                if (n->mUnk_84_b == 0 || mgr->mUnk_48 == n->mUnk_84_b - 1) {
+                    SPLEmitter_Update((Unk0204ff64M *) mgr, (Unk0204ff64N *) n);
+                }
+            }
+            if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) ||
+                n->mUnk_24_a != 0) {
+                if (n->mUnk_0c == 0 && n->mUnk_18 == 0) {
+                    SPLList_PushFront((ParticleList *) &mgr->mUnk_10,
+                                      (ParticleInstance *) ((Unk0204f4e0N *) SPLList_Erase(
+                                          (ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n)));
+                }
+            }
+            n = m;
+        } while (m != 0);
     }
-}
-
-void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
-    Unk0204f4e0N *n;
-    Unk0204f4e0F *e;
-    Unk0204f4e0P *p;
-    void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
-
-    n = mgr->mUnk_40;
-    f = 0;
-    e = n->mUnk_20;
-    if (e->mUnk_00->mUnk_00.mUnk_b16 == 0) {
-        return;
+    mgr->mUnk_48 += 1;
+    if (mgr->mUnk_48 > 1) {
+        mgr->mUnk_48 = 0;
     }
-    SPLUtil_SetTexture(&mgr->mUnk_2c[e->mUnk_14->mUnk_0f]);
-    switch (e->mUnk_14->mUnk_0b) {
-        case 0:
-            f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
-            break;
-        case 1:
-            f = SPLDraw_Child_DirectionalBillboard;
-            break;
-        case 2:
-            f = SPLDraw_Child_Polygon;
-            break;
-        case 3:
-            f = SPLDraw_Child_DirectionalPolygon;
-            break;
-        case 4:
-            f = SPLDraw_Child_DirectionalPolygon;
-            break;
-    }
-    p = n->mUnk_14;
-    if (p == 0) {
-        return;
-    }
-    do {
-        f(mgr, p);
-        p = p->mUnk_00;
-    } while (p != 0);
-}
-
-void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
-    Unk0204f4e0N *n;
-    Unk0204f4e0R *r;
-    Unk0204f4e0P *p;
-    void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
-    void (*g)(ParticleTexture *);
-
-    n = mgr->mUnk_40;
-    r = n->mUnk_20->mUnk_00;
-    f = 0;
-    SPLUtil_SetTexture(&mgr->mUnk_2c[r->mUnk_4b]);
-    switch (r->mUnk_00.mUnk_t) {
-        case 0:
-            f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Billboard;
-            break;
-        case 1:
-            f = SPLDraw_DirectionalBillboard;
-            break;
-        case 2:
-            f = SPLDraw_Polygon;
-            break;
-        case 3:
-            f = SPLDraw_DirectionalPolygon;
-            break;
-        case 4:
-            f = SPLDraw_DirectionalPolygon;
-            break;
-    }
-    if (r->mUnk_00.mUnk_b11 != 0) {
-        g = SPLUtil_SetTexture;
-    } else {
-        g = (void (*)(ParticleTexture *)) SPLUtil_SetTextureNop;
-    }
-    p = n->mUnk_08;
-    if (p == 0) {
-        return;
-    }
-    do {
-        g(&mgr->mUnk_2c[p->mUnk_2c]);
-        f(mgr, p);
-        p = p->mUnk_00;
-    } while (p != 0);
 }

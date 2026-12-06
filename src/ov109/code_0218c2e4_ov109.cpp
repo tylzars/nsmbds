@@ -7,6 +7,45 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+UnkStruct_0201325c *func_ov109_0218c558(void) {
+    return new UnkStruct_0218ba40;
+}
+
+UnkStruct_0218c4d0::UnkStruct_0218c4d0() {
+    if (mOwner == NULL) {
+        mOwner = NULL;
+    }
+}
+
+UnkStruct_0218c4d0::~UnkStruct_0218c4d0() {
+    if (mOwner == NULL) {
+        mOwner = NULL;
+    }
+}
+
+void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u16 c, s32 *d, s32 *e) {
+    mPos.x = b->x;
+    mPos.y = b->y;
+    mPos.z = b->z;
+    mPrevPos.x = b->x;
+    mPrevPos.y = b->y;
+    mPrevPos.z = b->z;
+    s32 v1 = b->y;
+    s32 v2 = b->x;
+    mUnk_020.mUnk_04 = v2;
+    mUnk_020.mUnk_08 = v1;
+    if (mOwner == NULL) {
+        mOwner = a;
+    }
+    mPathIndex = c;
+    mUnk_02c = *d;
+    mUnk_030 = *e;
+}
+
+void UnkStruct_0218c4d0::DrawEnd() {
+    mPos.func_ov109_02189a38();
+}
+
 BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
     s8 *v1 = mOwner->mDirectionCodes;
     if (v1 == NULL) {
@@ -52,43 +91,4 @@ BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
         return TRUE;
     }
     return FALSE;
-}
-
-void UnkStruct_0218c4d0::DrawEnd() {
-    mPos.func_ov109_02189a38();
-}
-
-void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u16 c, s32 *d, s32 *e) {
-    mPos.x = b->x;
-    mPos.y = b->y;
-    mPos.z = b->z;
-    mPrevPos.x = b->x;
-    mPrevPos.y = b->y;
-    mPrevPos.z = b->z;
-    s32 v1 = b->y;
-    s32 v2 = b->x;
-    mUnk_020.mUnk_04 = v2;
-    mUnk_020.mUnk_08 = v1;
-    if (mOwner == NULL) {
-        mOwner = a;
-    }
-    mPathIndex = c;
-    mUnk_02c = *d;
-    mUnk_030 = *e;
-}
-
-UnkStruct_0218c4d0::~UnkStruct_0218c4d0() {
-    if (mOwner == NULL) {
-        mOwner = NULL;
-    }
-}
-
-UnkStruct_0218c4d0::UnkStruct_0218c4d0() {
-    if (mOwner == NULL) {
-        mOwner = NULL;
-    }
-}
-
-UnkStruct_0201325c *func_ov109_0218c558(void) {
-    return new UnkStruct_0218ba40;
 }

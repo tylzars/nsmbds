@@ -40,10 +40,6 @@ BOOL func_ov101_02186b14(void) {
     return TRUE;
 }
 
-s8 func_ov101_02186ab4(u32 a) {
-    return a & 3;
-}
-
 void func_ov101_02186ac4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) a->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) b->mUnk_04;
@@ -51,6 +47,10 @@ void func_ov101_02186ac4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (v3 != 0) {
         v2->func_v25(v1, 0, 0x4000, 0);
     }
+}
+
+s8 func_ov101_02186ab4(u32 a) {
+    return a & 3;
 }
 
 UnkStruct_02186a00::UnkStruct_02186a00() {

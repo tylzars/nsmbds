@@ -26,12 +26,6 @@ UnkStruct_02019bc8::UnkStruct_02019bc8() {}
 
 UnkStruct_02019bc8::~UnkStruct_02019bc8() {}
 
-void func_02019b78(void) {}
-
-void func_02019b6c(void) {
-    NNS_G3dInit();
-}
-
 NNSG3dResMdl *func_02019b7c(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c) {
     NNSG3dResMdlSet *s;
     NNSG3dResDictEntryHeader *e;
@@ -44,6 +38,12 @@ NNSG3dResMdl *func_02019b7c(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c) {
     m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
     *c = NNS_G3dGetTex(a);
     return m;
+}
+
+void func_02019b78(void) {}
+
+void func_02019b6c(void) {
+    NNS_G3dInit();
 }
 
 BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c) {

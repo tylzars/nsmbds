@@ -12,96 +12,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0218e194::~UnkStruct_0218e194() {}
-
-BOOL func_ov119_0218ca48(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider) {
-    UnkStruct_020986e0 *object = (UnkStruct_020986e0 *) otherCollider->mUnk_04;
-    s32 shift = segmentCollider->mUnk_3c[0];
-    if (object->mUnk_11c == 1) {
-        shift = shift * 2;
-        s32 allowance = otherCollider->mUnk_14.mUnk_08;
-        s32 absShift = shift < 0 ? -shift : shift;
-        if (absShift > allowance) {
-            if (shift > 0) {
-                shift -= allowance;
-            } else {
-                shift += allowance;
-            }
-            object->mUnk_5c.x -= shift;
-            if (((shift & 0x80000000) >> 31) == object->mUnk_2bd) {
-                object->mUnk_b4 = 0;
-            }
-        }
-    }
-    return TRUE;
-}
-
-BOOL UnkStruct_0218e194::func_v21() {
-    Unk0200ace4 v2;
-    UnkStruct_02039208 v1;
-    s32 i;
-    mSegmentHidden[0] = 0;
-    v1 = func_02045bdc(&mSegmentPos[0], &mUnk_3034[0]);
-    v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
-    v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
-    v2.mUnk_00 = mUnk_3034[0].x + 0x10000;
-    v2.mUnk_04 = mUnk_3034[0].y + 0x18000;
-    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v2, data_02085a7c) != 0) {
-        mSegmentHidden[0] = 1;
-    }
-    for (i = 1; i < 29; i++) {
-        mSegmentHidden[i] = 0;
-        v1 = func_02045bdc(&mSegmentPos[i], &mUnk_3034[i]);
-        v2.mUnk_08 = gSegmentExtent[mSegmentKind[i]] + 0x6000;
-        v2.mUnk_0c = gSegmentExtent[mSegmentKind[i]] + 0x6000;
-        v2.mUnk_00 = mUnk_3034[i].x;
-        v2.mUnk_04 = mUnk_3034[i].y;
-        if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v2, data_02085a7c) != 0) {
-            mSegmentHidden[i] = 1;
-        }
-    }
-    return FALSE;
-}
-
-BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
-    if (data_02085abc & 2) {
-        return FALSE;
-    }
-    Unk0200ace4 v2;
-    UnkStruct_02039208 v1;
-    if (segmentIndex != 0) {
-        v1 = func_02045bdc(&mSegmentPos[segmentIndex], &mUnk_3034[segmentIndex]);
-        v2.mUnk_08 = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
-        v2.mUnk_0c = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
-        v2.mUnk_00 = mUnk_3034[segmentIndex].x;
-        v2.mUnk_04 = mUnk_3034[segmentIndex].y;
-        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 || func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
-            return TRUE;
-        }
-    } else {
-        v1 = func_02045bdc(&mSegmentPos[0], &mUnk_3034[0]);
-        v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
-        v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
-        v2.mUnk_00 = mUnk_3034[0].x + 0x10000;
-        v2.mUnk_04 = mUnk_3034[0].y + 0x18000;
-        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 || func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
-s32 UnkStruct_0218e194::func_v3() {
-    s32 i;
-    for (i = 0; i < 30; i++) {
-        mUnk_bdc[i].func_0201c01c();
-    }
-    data_ov000_020cace8[0] = 1;
-    return TRUE;
-}
-
-void UnkStruct_0218e194::func_v12() {}
-
 s32 UnkStruct_0218e194::func_v9() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
@@ -149,5 +59,95 @@ s32 UnkStruct_0218e194::func_v9() {
     }
     return TRUE;
 }
+
+void UnkStruct_0218e194::func_v12() {}
+
+s32 UnkStruct_0218e194::func_v3() {
+    s32 i;
+    for (i = 0; i < 30; i++) {
+        mUnk_bdc[i].func_0201c01c();
+    }
+    data_ov000_020cace8[0] = 1;
+    return TRUE;
+}
+
+BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
+    if (data_02085abc & 2) {
+        return FALSE;
+    }
+    Unk0200ace4 v2;
+    UnkStruct_02039208 v1;
+    if (segmentIndex != 0) {
+        v1 = func_02045bdc(&mSegmentPos[segmentIndex], &mUnk_3034[segmentIndex]);
+        v2.mUnk_08 = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
+        v2.mUnk_0c = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
+        v2.mUnk_00 = mUnk_3034[segmentIndex].x;
+        v2.mUnk_04 = mUnk_3034[segmentIndex].y;
+        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 || func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
+            return TRUE;
+        }
+    } else {
+        v1 = func_02045bdc(&mSegmentPos[0], &mUnk_3034[0]);
+        v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
+        v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
+        v2.mUnk_00 = mUnk_3034[0].x + 0x10000;
+        v2.mUnk_04 = mUnk_3034[0].y + 0x18000;
+        if (func_0200aed8(&mUnk_5c, &v2, mUnk_2be) != 0 || func_ov000_0209ae88(&mUnk_5c, &v2, mUnk_2be) != 0) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+BOOL UnkStruct_0218e194::func_v21() {
+    Unk0200ace4 v2;
+    UnkStruct_02039208 v1;
+    s32 i;
+    mSegmentHidden[0] = 0;
+    v1 = func_02045bdc(&mSegmentPos[0], &mUnk_3034[0]);
+    v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
+    v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
+    v2.mUnk_00 = mUnk_3034[0].x + 0x10000;
+    v2.mUnk_04 = mUnk_3034[0].y + 0x18000;
+    if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v2, data_02085a7c) != 0) {
+        mSegmentHidden[0] = 1;
+    }
+    for (i = 1; i < 29; i++) {
+        mSegmentHidden[i] = 0;
+        v1 = func_02045bdc(&mSegmentPos[i], &mUnk_3034[i]);
+        v2.mUnk_08 = gSegmentExtent[mSegmentKind[i]] + 0x6000;
+        v2.mUnk_0c = gSegmentExtent[mSegmentKind[i]] + 0x6000;
+        v2.mUnk_00 = mUnk_3034[i].x;
+        v2.mUnk_04 = mUnk_3034[i].y;
+        if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v2, data_02085a7c) != 0) {
+            mSegmentHidden[i] = 1;
+        }
+    }
+    return FALSE;
+}
+
+BOOL func_ov119_0218ca48(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider) {
+    UnkStruct_020986e0 *object = (UnkStruct_020986e0 *) otherCollider->mUnk_04;
+    s32 shift = segmentCollider->mUnk_3c[0];
+    if (object->mUnk_11c == 1) {
+        shift = shift * 2;
+        s32 allowance = otherCollider->mUnk_14.mUnk_08;
+        s32 absShift = shift < 0 ? -shift : shift;
+        if (absShift > allowance) {
+            if (shift > 0) {
+                shift -= allowance;
+            } else {
+                shift += allowance;
+            }
+            object->mUnk_5c.x -= shift;
+            if (((shift & 0x80000000) >> 31) == object->mUnk_2bd) {
+                object->mUnk_b4 = 0;
+            }
+        }
+    }
+    return TRUE;
+}
+
+UnkStruct_0218e194::~UnkStruct_0218e194() {}
 
 Unk0204c9a4W data_ov119_0218e180 = {{func_ov119_0218df84, 0xe0, 0xb2}, func_ov119_0218df34};

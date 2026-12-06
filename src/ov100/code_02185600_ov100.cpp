@@ -6,41 +6,33 @@
 #include "ov100/unk_types.h"
 #include "main/code_0201a834.h"
 
-s32 UnkStruct_02188fe8::func_v3() {
-    if (mUnk_478 != 0) {
-        UnkStruct_020030e8 *v1 = mUnk_46c;
-        if (v1 != 0) {
-            UnkStruct_020030e8 *v2 = v1 + mUnk_468->mUnk_04;
-            for (; v1 < v2; v1++) {
-                v1->func_0201c01c();
-            }
-        }
-        mUnk_478 = 0;
-        return FALSE;
+UnkStruct_02188fe8::~UnkStruct_02188fe8() {}
+
+void UnkStruct_02188fe8::func_ov100_02185828(const Unk02188e4cA *a, UnkStruct_020030e8 *b) {
+    mUnk_468 = a;
+    mUnk_46c = b;
+    const Unk02188e4cB *v1 = a->mUnk_00;
+    UnkStruct_020030e8 *v2 = b + a->mUnk_04;
+    for (; b < v2; b++) {
+        b->func_0201bd60(this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
+        b->mUnk_55 = 11;
+        b->mUnk_4e |= 0xc00;
+        v1++;
     }
-    return TRUE;
 }
 
-BOOL UnkStruct_02188fe8::func_v20() {
-    const Unk02188e4cB *v2 = mUnk_468->mUnk_00;
-    UnkStruct_020030e8 *v1 = mUnk_46c;
-    UnkStruct_020030e8 *v3 = v1 + mUnk_468->mUnk_04;
-    for (; v1 < v3; v1++) {
-        if (mUnk_479 != 0) {
-            s16 v4 = v2->mUnk_0c + mUnk_9c.mUnk_08;
-            if (v4 >= -0x3f00 && v4 <= 0x3f00) {
-                v1->func_0201c080();
-                v1->mAngle = v4;
-                v1->func_v2();
-            } else {
-                v1->func_0201c01c();
-            }
-        } else {
-            v1->func_0201c01c();
-        }
-        v2++;
-    }
-    func_ov000_0209adb0(0);
+void UnkStruct_02188fe8::func_ov100_0218581c() {
+    mUnk_46c = 0;
+}
+
+s32 UnkStruct_02188fe8::func_v0() {
+    mUnk_3b4 = 1;
+    mUnk_478 = 1;
+    mUnk_468 = &data_ov100_02188e4c;
+    mUnk_46c = 0;
+    mUnk_479 = 0;
+    UnkStruct_020030d8 v1(mUnk_5c.x, mUnk_5c.y);
+    mUnk_3f4.InitAtPosWithSpeed(&v1, 0, 0);
     return TRUE;
 }
 
@@ -67,34 +59,42 @@ UnkStruct_020986e0 **UnkStruct_02188fe8::func_ov100_02185720() {
     return mUnk_470;
 }
 
-s32 UnkStruct_02188fe8::func_v0() {
-    mUnk_3b4 = 1;
-    mUnk_478 = 1;
-    mUnk_468 = &data_ov100_02188e4c;
-    mUnk_46c = 0;
-    mUnk_479 = 0;
-    UnkStruct_020030d8 v1(mUnk_5c.x, mUnk_5c.y);
-    mUnk_3f4.InitAtPosWithSpeed(&v1, 0, 0);
+BOOL UnkStruct_02188fe8::func_v20() {
+    const Unk02188e4cB *v2 = mUnk_468->mUnk_00;
+    UnkStruct_020030e8 *v1 = mUnk_46c;
+    UnkStruct_020030e8 *v3 = v1 + mUnk_468->mUnk_04;
+    for (; v1 < v3; v1++) {
+        if (mUnk_479 != 0) {
+            s16 v4 = v2->mUnk_0c + mUnk_9c.mUnk_08;
+            if (v4 >= -0x3f00 && v4 <= 0x3f00) {
+                v1->func_0201c080();
+                v1->mAngle = v4;
+                v1->func_v2();
+            } else {
+                v1->func_0201c01c();
+            }
+        } else {
+            v1->func_0201c01c();
+        }
+        v2++;
+    }
+    func_ov000_0209adb0(0);
     return TRUE;
 }
 
-void UnkStruct_02188fe8::func_ov100_0218581c() {
-    mUnk_46c = 0;
-}
-
-void UnkStruct_02188fe8::func_ov100_02185828(const Unk02188e4cA *a, UnkStruct_020030e8 *b) {
-    mUnk_468 = a;
-    mUnk_46c = b;
-    const Unk02188e4cB *v1 = a->mUnk_00;
-    UnkStruct_020030e8 *v2 = b + a->mUnk_04;
-    for (; b < v2; b++) {
-        b->func_0201bd60(this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
-        b->mUnk_55 = 11;
-        b->mUnk_4e |= 0xc00;
-        v1++;
+s32 UnkStruct_02188fe8::func_v3() {
+    if (mUnk_478 != 0) {
+        UnkStruct_020030e8 *v1 = mUnk_46c;
+        if (v1 != 0) {
+            UnkStruct_020030e8 *v2 = v1 + mUnk_468->mUnk_04;
+            for (; v1 < v2; v1++) {
+                v1->func_0201c01c();
+            }
+        }
+        mUnk_478 = 0;
+        return FALSE;
     }
+    return TRUE;
 }
-
-UnkStruct_02188fe8::~UnkStruct_02188fe8() {}
 
 const Unk02188e4cA data_ov100_02188e4c = {0, 0};

@@ -2,13 +2,15 @@
 #include "ov010/unk_types.h"
 #include "code_01ffcedc.h"
 
-BOOL TileFollower::TryStartLargeOrbitTopLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+BOOL TileFollower::TryStartShallowRiseBottom(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
                                              UnkStruct_020391e8 *pos) {
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
+    tilePos->mUnk_08 -= 0x10000;
     prevPos->mUnk_04 -= tilePos->mUnk_04;
     prevPos->mUnk_08 -= tilePos->mUnk_08;
-    BOOL crossed;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
         UnkStruct_020391e8 relPrevPos;
         relPrevPos.mUnk_04 = prevPos->mUnk_04;
@@ -16,31 +18,86 @@ BOOL TileFollower::TryStartLargeOrbitTopLeft(UnkStruct_020391e8 *tilePos, UnkStr
         UnkStruct_020391e8 relPos;
         relPos.mUnk_04 = pos->mUnk_04;
         relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+        hit = TryGetCrossingOnSlopeLine(0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
-    if (!crossed) {
-        return crossed;
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        StartShallowRiseBottom();
     }
-    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-    if ((u16) (angle - 0xc000) >= 0x4000) {
-        return 0;
-    }
-    mAngle = angle;
-    tilePos->mUnk_08 -= 0x20000;
-    mPos.mUnk_04 = tilePos->mUnk_04;
-    mPos.mUnk_08 = tilePos->mUnk_08;
-    StartLargeOrbitTopLeft();
-    return crossed;
+    return hit;
 }
 
-BOOL TileFollower::TryStartLargeOrbitTopRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+BOOL TileFollower::TryStartShallowRiseTop(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                          UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_08 -= 0x8000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        StartShallowRiseTop();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartShallowLowerTop(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                           UnkStruct_020391e8 *pos) {
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(-0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        hitPos.mUnk_08 -= 0x10000;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        StartShallowLowerTop();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartShallowLowerBottom(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
                                               UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x20000;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
+    tilePos->mUnk_08 -= 0x8000;
     prevPos->mUnk_04 -= tilePos->mUnk_04;
     prevPos->mUnk_08 -= tilePos->mUnk_08;
-    BOOL crossed;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
     {
         UnkStruct_020391e8 relPrevPos;
         relPrevPos.mUnk_04 = prevPos->mUnk_04;
@@ -48,122 +105,143 @@ BOOL TileFollower::TryStartLargeOrbitTopRight(UnkStruct_020391e8 *tilePos, UnkSt
         UnkStruct_020391e8 relPos;
         relPos.mUnk_04 = pos->mUnk_04;
         relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+        hit = TryGetCrossingOnSlopeLine(-0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
-    if (!crossed) {
-        return crossed;
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        tilePos->mUnk_08 += 0x8000;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        hitPos.mUnk_08 -= 0x10000;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        StartShallowLowerBottom();
     }
-    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-    if ((u16) (angle - 0x8000) >= 0x4000) {
-        return 0;
-    }
-    mAngle = angle;
-    tilePos->mUnk_04 -= 0x20000;
-    tilePos->mUnk_08 -= 0x20000;
-    mPos.mUnk_04 = tilePos->mUnk_04;
-    mPos.mUnk_08 = tilePos->mUnk_08;
-    StartLargeOrbitTopRight();
-    return crossed;
+    return hit;
 }
 
-BOOL TileFollower::TryStartLargeOrbitBottomRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                                 UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x20000;
-    tilePos->mUnk_08 -= 0x20000;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    BOOL crossed;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
-    }
-    if (!crossed) {
-        return crossed;
-    }
-    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-    if ((u16) (angle - 0x4000) >= 0x4000) {
-        return 0;
-    }
-    mAngle = angle;
-    tilePos->mUnk_04 -= 0x20000;
-    mPos.mUnk_04 = tilePos->mUnk_04;
-    mPos.mUnk_08 = tilePos->mUnk_08;
-    StartLargeOrbitBottomRight();
-    return crossed;
-}
-
-BOOL TileFollower::TryStartLargeOrbitBottomLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                                UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x20000;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    BOOL crossed;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
-    }
-    if (!crossed) {
-        return crossed;
-    }
-    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-    if (angle >= 0x4000) {
-        return 0;
-    }
-    mAngle = angle;
-    mPos.mUnk_04 = tilePos->mUnk_04;
-    mPos.mUnk_08 = tilePos->mUnk_08;
-    StartLargeOrbitBottomLeft();
-    return crossed;
-}
-
-BOOL TileFollower::TryStartSmallOrbitTopLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                             UnkStruct_020391e8 *pos) {
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    BOOL crossed;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
-    }
-    if (!crossed) {
-        return crossed;
-    }
-    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-    if ((u16) (angle - 0xc000) >= 0x4000) {
-        return 0;
-    }
-    mAngle = angle;
+BOOL TileFollower::func_ov010_020f32d4(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_04 += 0x8000;
     tilePos->mUnk_08 -= 0x10000;
-    mPos.mUnk_04 = tilePos->mUnk_04;
-    mPos.mUnk_08 = tilePos->mUnk_08;
-    StartSmallOrbitTopLeft();
-    return crossed;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        func_ov010_020f0f24();
+    }
+    return hit;
 }
 
-BOOL TileFollower::TryStartSmallOrbitTopRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                              UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x10000;
+BOOL TileFollower::func_ov010_020f31c0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_08 -= 0x10000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        func_ov010_020f0ed8();
+    }
+    return hit;
+}
+
+BOOL TileFollower::func_ov010_020f30a0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_04 += 0x8000;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(-0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        hitPos.mUnk_08 -= 0x10000;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        func_ov010_020f0e74();
+    }
+    return hit;
+}
+
+BOOL TileFollower::func_ov010_020f2f8c(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                       UnkStruct_020391e8 *pos) {
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    UnkStruct_020391e8 hitPos;
+    BOOL hit;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        hit = TryGetCrossingOnSlopeLine(-0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
+    }
+    if (hit) {
+        hitPos.mUnk_04 += tilePos->mUnk_04;
+        hitPos.mUnk_08 += tilePos->mUnk_08;
+        hitPos.mUnk_08 = tilePos->mUnk_08;
+        hitPos.mUnk_08 -= 0x10000;
+        mPos.mUnk_04 = hitPos.mUnk_04;
+        mPos.mUnk_08 = hitPos.mUnk_08;
+        func_ov010_020f0e10();
+    }
+    return hit;
+}
+
+BOOL TileFollower::TryStartTileCenterOrbit(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                           UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_04 += 0x8000;
+    tilePos->mUnk_08 -= 0x8000;
     pos->mUnk_04 -= tilePos->mUnk_04;
     pos->mUnk_08 -= tilePos->mUnk_08;
     prevPos->mUnk_04 -= tilePos->mUnk_04;
@@ -176,52 +254,15 @@ BOOL TileFollower::TryStartSmallOrbitTopRight(UnkStruct_020391e8 *tilePos, UnkSt
         UnkStruct_020391e8 relPos;
         relPos.mUnk_04 = pos->mUnk_04;
         relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
+        crossed = DoesMotionCrossCircle(0x40000, &relPrevPos, &relPos);
     }
-    if (!crossed) {
-        return crossed;
+    if (crossed) {
+        mAngle = FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+        tilePos->mUnk_04 -= 0x8000;
+        mPos.mUnk_04 = tilePos->mUnk_04;
+        mPos.mUnk_08 = tilePos->mUnk_08;
+        StartTileCenterOrbit();
     }
-    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-    if ((u16) (angle - 0x8000) >= 0x4000) {
-        return 0;
-    }
-    mAngle = angle;
-    tilePos->mUnk_04 -= 0x10000;
-    tilePos->mUnk_08 -= 0x10000;
-    mPos.mUnk_04 = tilePos->mUnk_04;
-    mPos.mUnk_08 = tilePos->mUnk_08;
-    StartSmallOrbitTopRight();
-    return crossed;
-}
-
-BOOL TileFollower::TryStartSmallOrbitBottomLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                                UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x10000;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    BOOL crossed;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
-    }
-    if (!crossed) {
-        return crossed;
-    }
-    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-    if (angle >= 0x4000) {
-        return 0;
-    }
-    mAngle = angle;
-    mPos.mUnk_04 = tilePos->mUnk_04;
-    mPos.mUnk_08 = tilePos->mUnk_08;
-    StartSmallOrbitBottomLeft();
     return crossed;
 }
 
@@ -258,10 +299,9 @@ BOOL TileFollower::TryStartSmallOrbitBottomRight(UnkStruct_020391e8 *tilePos, Un
     return crossed;
 }
 
-BOOL TileFollower::TryStartTileCenterOrbit(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                           UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x8000;
-    tilePos->mUnk_08 -= 0x8000;
+BOOL TileFollower::TryStartSmallOrbitBottomLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                                UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_08 -= 0x10000;
     pos->mUnk_04 -= tilePos->mUnk_04;
     pos->mUnk_08 -= tilePos->mUnk_08;
     prevPos->mUnk_04 -= tilePos->mUnk_04;
@@ -274,145 +314,30 @@ BOOL TileFollower::TryStartTileCenterOrbit(UnkStruct_020391e8 *tilePos, UnkStruc
         UnkStruct_020391e8 relPos;
         relPos.mUnk_04 = pos->mUnk_04;
         relPos.mUnk_08 = pos->mUnk_08;
-        crossed = DoesMotionCrossCircle(0x40000, &relPrevPos, &relPos);
+        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
     }
-    if (crossed) {
-        mAngle = FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
-        tilePos->mUnk_04 -= 0x8000;
-        mPos.mUnk_04 = tilePos->mUnk_04;
-        mPos.mUnk_08 = tilePos->mUnk_08;
-        StartTileCenterOrbit();
+    if (!crossed) {
+        return crossed;
     }
+    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+    if (angle >= 0x4000) {
+        return 0;
+    }
+    mAngle = angle;
+    mPos.mUnk_04 = tilePos->mUnk_04;
+    mPos.mUnk_08 = tilePos->mUnk_08;
+    StartSmallOrbitBottomLeft();
     return crossed;
 }
 
-BOOL TileFollower::func_ov010_020f2f8c(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(-0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
-    }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        hitPos.mUnk_08 -= 0x10000;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0e10();
-    }
-    return hit;
-}
-
-BOOL TileFollower::func_ov010_020f30a0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x8000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(-0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
-    }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        hitPos.mUnk_08 -= 0x10000;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0e74();
-    }
-    return hit;
-}
-
-BOOL TileFollower::func_ov010_020f31c0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
-    }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0ed8();
-    }
-    return hit;
-}
-
-BOOL TileFollower::func_ov010_020f32d4(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x8000;
-    tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(0x2000, 0x8000, &relPrevPos, &relPos, &hitPos);
-    }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        func_ov010_020f0f24();
-    }
-    return hit;
-}
-
-BOOL TileFollower::TryStartShallowLowerBottom(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+BOOL TileFollower::TryStartSmallOrbitTopRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
                                               UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x8000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    tilePos->mUnk_04 += 0x10000;
     pos->mUnk_04 -= tilePos->mUnk_04;
     pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    BOOL crossed;
     {
         UnkStruct_020391e8 relPrevPos;
         relPrevPos.mUnk_04 = prevPos->mUnk_04;
@@ -420,88 +345,31 @@ BOOL TileFollower::TryStartShallowLowerBottom(UnkStruct_020391e8 *tilePos, UnkSt
         UnkStruct_020391e8 relPos;
         relPos.mUnk_04 = pos->mUnk_04;
         relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(-0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
     }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        tilePos->mUnk_08 += 0x8000;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        hitPos.mUnk_08 -= 0x10000;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        StartShallowLowerBottom();
+    if (!crossed) {
+        return crossed;
     }
-    return hit;
-}
-
-BOOL TileFollower::TryStartShallowLowerTop(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                           UnkStruct_020391e8 *pos) {
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(-0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+    if ((u16) (angle - 0x8000) >= 0x4000) {
+        return 0;
     }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        hitPos.mUnk_08 -= 0x10000;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        StartShallowLowerTop();
-    }
-    return hit;
-}
-
-BOOL TileFollower::TryStartShallowRiseTop(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                          UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x8000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
-    {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
-    }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        StartShallowRiseTop();
-    }
-    return hit;
-}
-
-BOOL TileFollower::TryStartShallowRiseBottom(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                             UnkStruct_020391e8 *pos) {
+    mAngle = angle;
+    tilePos->mUnk_04 -= 0x10000;
     tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    mPos.mUnk_04 = tilePos->mUnk_04;
+    mPos.mUnk_08 = tilePos->mUnk_08;
+    StartSmallOrbitTopRight();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartSmallOrbitTopLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                             UnkStruct_020391e8 *pos) {
     pos->mUnk_04 -= tilePos->mUnk_04;
     pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
-    BOOL hit;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    BOOL crossed;
     {
         UnkStruct_020391e8 relPrevPos;
         relPrevPos.mUnk_04 = prevPos->mUnk_04;
@@ -509,15 +377,147 @@ BOOL TileFollower::TryStartShallowRiseBottom(UnkStruct_020391e8 *tilePos, UnkStr
         UnkStruct_020391e8 relPos;
         relPos.mUnk_04 = pos->mUnk_04;
         relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingOnSlopeLine(0x800, 0x10000, &relPrevPos, &relPos, &hitPos);
+        crossed = DoesMotionCrossCircle(0x100000, &relPrevPos, &relPos);
     }
-    if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        StartShallowRiseBottom();
+    if (!crossed) {
+        return crossed;
     }
-    return hit;
+    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+    if ((u16) (angle - 0xc000) >= 0x4000) {
+        return 0;
+    }
+    mAngle = angle;
+    tilePos->mUnk_08 -= 0x10000;
+    mPos.mUnk_04 = tilePos->mUnk_04;
+    mPos.mUnk_08 = tilePos->mUnk_08;
+    StartSmallOrbitTopLeft();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitBottomLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                                UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_08 -= 0x20000;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    BOOL crossed;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+    if (angle >= 0x4000) {
+        return 0;
+    }
+    mAngle = angle;
+    mPos.mUnk_04 = tilePos->mUnk_04;
+    mPos.mUnk_08 = tilePos->mUnk_08;
+    StartLargeOrbitBottomLeft();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitBottomRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                                 UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_04 += 0x20000;
+    tilePos->mUnk_08 -= 0x20000;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    BOOL crossed;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+    if ((u16) (angle - 0x4000) >= 0x4000) {
+        return 0;
+    }
+    mAngle = angle;
+    tilePos->mUnk_04 -= 0x20000;
+    mPos.mUnk_04 = tilePos->mUnk_04;
+    mPos.mUnk_08 = tilePos->mUnk_08;
+    StartLargeOrbitBottomRight();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitTopRight(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                              UnkStruct_020391e8 *pos) {
+    tilePos->mUnk_04 += 0x20000;
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    BOOL crossed;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+    if ((u16) (angle - 0x8000) >= 0x4000) {
+        return 0;
+    }
+    mAngle = angle;
+    tilePos->mUnk_04 -= 0x20000;
+    tilePos->mUnk_08 -= 0x20000;
+    mPos.mUnk_04 = tilePos->mUnk_04;
+    mPos.mUnk_08 = tilePos->mUnk_08;
+    StartLargeOrbitTopRight();
+    return crossed;
+}
+
+BOOL TileFollower::TryStartLargeOrbitTopLeft(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
+                                             UnkStruct_020391e8 *pos) {
+    pos->mUnk_04 -= tilePos->mUnk_04;
+    pos->mUnk_08 -= tilePos->mUnk_08;
+    prevPos->mUnk_04 -= tilePos->mUnk_04;
+    prevPos->mUnk_08 -= tilePos->mUnk_08;
+    BOOL crossed;
+    {
+        UnkStruct_020391e8 relPrevPos;
+        relPrevPos.mUnk_04 = prevPos->mUnk_04;
+        relPrevPos.mUnk_08 = prevPos->mUnk_08;
+        UnkStruct_020391e8 relPos;
+        relPos.mUnk_04 = pos->mUnk_04;
+        relPos.mUnk_08 = pos->mUnk_08;
+        crossed = DoesMotionCrossCircle(0x400000, &relPrevPos, &relPos);
+    }
+    if (!crossed) {
+        return crossed;
+    }
+    u16 angle = (s32) FX_Atan2Idx(pos->mUnk_08, pos->mUnk_04);
+    if ((u16) (angle - 0xc000) >= 0x4000) {
+        return 0;
+    }
+    mAngle = angle;
+    tilePos->mUnk_08 -= 0x20000;
+    mPos.mUnk_04 = tilePos->mUnk_04;
+    mPos.mUnk_08 = tilePos->mUnk_08;
+    StartLargeOrbitTopLeft();
+    return crossed;
 }

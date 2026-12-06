@@ -4,18 +4,222 @@
 #include "main/unk_types.h"
 #include "ov127/unk_types.h"
 
-void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *entries, s32 column, s32 row, void *matrix) {
-    do {
-        entries->DrawOnLowerWithMatrix(column, row, matrix);
-    } while ((entries++)->mUnk_06 != 0xffff);
+void TouchButton::AdvanceHandler() {
+    if (mKind == 0x2f) {
+        return;
+    }
+    if (mHandlerFunc != 0) {
+        (this->*mHandlerFunc)();
+    }
 }
 
-void Unk0200bed4A::DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix) {
-    Unk0200bed4A entryCopy = *this;
-    if (gActiveScene != 0 && gActiveScene->func_v27() == 2) {
-        entryCopy.mT = mT - 0x200 & 0x3ff;
+void TouchButton::Draw() {
+    if (mKind == 0x2f) {
+        return;
     }
-    DrawMatrixEntryOnScreen(&entryCopy, column, row, 0, -1, matrix);
+    if (mIsShown == 0) {
+        return;
+    }
+    if (mDrawFunc != 0) {
+        (this->*mDrawFunc)();
+    } else {
+        DrawEntries();
+    }
+}
+
+void TouchButton::Remove() {
+    if (mKind != 1 && mKind != 2) {
+        if (mUsesTwoTileSlots == 0 || mFirstTileSlot == 0) {
+            ClearTileSlotInUse(mScreen, mFirstTileSlot);
+        } else {
+            ClearTileSlotInUse(mScreen, mFirstTileSlot);
+            ClearTileSlotInUse(mScreen, mFirstTileSlot + 1);
+        }
+    }
+    mKind = 0x2f;
+}
+
+BOOL IsTileSlotInUse(s32 screen, s32 slot) {
+    if (gActiveScene->func_v27() == 2) {
+        return gTileSlotInUse[0][slot];
+    }
+    if (screen == -1) {
+        return gTileSlotInUse[0][slot] != 0 || gTileSlotInUse[1][slot] != 0;
+    }
+    if (screen == 0) {
+        return gTileSlotInUse[1][slot];
+    }
+    return gTileSlotInUse[0][slot];
+}
+
+void SetTileSlotInUse(s32 screen, s32 slot) {
+    if (gActiveScene->func_v27() == 2) {
+        gTileSlotInUse[0][slot] = 1;
+        return;
+    }
+    if (screen == -1) {
+        gTileSlotInUse[0][slot] = 1;
+        gTileSlotInUse[1][slot] = 1;
+        return;
+    }
+    if (screen == 0) {
+        gTileSlotInUse[1][slot] = 1;
+    } else {
+        gTileSlotInUse[0][slot] = 1;
+    }
+}
+
+void ClearTileSlotInUse(s32 screen, s16 slot) {
+    if (gActiveScene->func_v27() == 2) {
+        gTileSlotInUse[0][slot] = 0;
+        return;
+    }
+    if (screen == -1) {
+        gTileSlotInUse[0][slot] = 0;
+        gTileSlotInUse[1][slot] = 0;
+        return;
+    }
+    if (screen == 0) {
+        gTileSlotInUse[1][slot] = 0;
+    } else {
+        gTileSlotInUse[0][slot] = 0;
+    }
+}
+
+void AdvanceTouchButtons(void) {
+    s32 i;
+    for (i = 0; i < 6; i++) {
+        if (gButtons[i].mKind != 0x2f) {
+            gButtons[i].AdvanceHandler();
+        }
+    }
+}
+
+void DrawTouchButtons(void) {
+    s32 i;
+    s32 j;
+    for (i = 0; i < 6; i++) {
+        if (gButtons[i].mKind != 0x2f && gButtons[i].mFirstTileSlot == 0) {
+            gButtons[i].Draw();
+        }
+    }
+    for (j = 0; j < 6; j++) {
+        if (gButtons[j].mKind != 0x2f && gButtons[j].mFirstTileSlot != 0) {
+            gButtons[j].Draw();
+        }
+    }
+}
+
+void DisableAllVramBanks(void) {
+    func_02024ee0();
+}
+
+void ClearBgScrolls(void) {
+    func_02023bbc(0, 0);
+    func_02023ba8(0, 0);
+    func_02023b94(0, 0);
+    func_02023b80(0, 0);
+    func_02023b6c(0, 0);
+    func_02023b58(0, 0);
+    func_02023b44(0, 0);
+    func_02023b30(0, 0);
+}
+
+void DrawMatrixEntryOnBothAsIs(void *entry, s32 column, s32 row, void *matrix) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, -1, -1, matrix);
+    func_ov130_02126780(1, entry, column, row, -1, -1, matrix);
+}
+
+void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, -1, matrix);
+    func_ov130_02126780(1, entry, column, row, paletteBank, -1, matrix);
+}
+
+void DrawMatrixEntryOnBoth(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, matrix);
+    func_ov130_02126780(1, entry, column, row, paletteBank, priority, matrix);
+}
+
+Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
+                                  u16 angle) {
+    if (gActiveScene == 0) {
+        return 0;
+    }
+    if (row >= -0x100 - gScreenGap && row < -gScreenGap) {
+        return func_ov130_0212632c(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, (s32) scale,
+                                   angle);
+    }
+    if (row >= -0x40 && row < 0xc0) {
+        return func_ov130_0212632c(1, entry, column, row, paletteBank, priority, (s32) scale, angle);
+    }
+    return 0;
+}
+
+void DrawEntriesOnBoth(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02125c28(0, entries, column, row + 0xc0 + gScreenGap, paletteBank, priority, 0x1000, 0x1000, 0, -1);
+    func_ov130_021262dc(entries, column, row, paletteBank, priority);
+}
+
+void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02126780(0, entry, column, row, -1, -1, matrix);
+}
+
+void DrawMatrixEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02126780(0, entry, column, row, paletteBank, priority, matrix);
+}
+
+Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
+                                    u16 angle) {
+    if (!gActiveScene) {
+        return 0;
+    }
+    return func_ov130_0212632c(0, entry, column, row, paletteBank, priority, (s32) scale, angle);
+}
+
+void DrawEntriesOnUpper(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02125c28(0, entries, column, row, paletteBank, priority, 0x1000, 0x1000, 0, -1);
+}
+
+void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02126780(1, entry, column, row, -1, -1, matrix);
+}
+
+void DrawMatrixEntryOnLower(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_02126780(1, entry, column, row, paletteBank, priority, matrix);
+}
+
+void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    func_ov130_021262dc(entries, column, row, paletteBank, priority);
 }
 
 s32 CopyEntriesWithTileOffset(Unk0200bed4A *sourceEntries, Unk0200bed4A *destEntries, s32 tileOffset) {
@@ -40,220 +244,16 @@ s32 CopyEntriesWithTileOffset(Unk0200bed4A *sourceEntries, Unk0200bed4A *destEnt
     return copiedCount;
 }
 
-void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
-    if (gActiveScene == 0) {
-        return;
+void Unk0200bed4A::DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix) {
+    Unk0200bed4A entryCopy = *this;
+    if (gActiveScene != 0 && gActiveScene->func_v27() == 2) {
+        entryCopy.mT = mT - 0x200 & 0x3ff;
     }
-    func_ov130_021262dc(entries, column, row, paletteBank, priority);
+    DrawMatrixEntryOnScreen(&entryCopy, column, row, 0, -1, matrix);
 }
 
-void DrawMatrixEntryOnLower(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02126780(1, entry, column, row, paletteBank, priority, matrix);
-}
-
-void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02126780(1, entry, column, row, -1, -1, matrix);
-}
-
-void DrawEntriesOnUpper(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02125c28(0, entries, column, row, paletteBank, priority, 0x1000, 0x1000, 0, -1);
-}
-
-Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
-                                    u16 angle) {
-    if (!gActiveScene) {
-        return 0;
-    }
-    return func_ov130_0212632c(0, entry, column, row, paletteBank, priority, (s32) scale, angle);
-}
-
-void DrawMatrixEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02126780(0, entry, column, row, paletteBank, priority, matrix);
-}
-
-void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02126780(0, entry, column, row, -1, -1, matrix);
-}
-
-void DrawEntriesOnBoth(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02125c28(0, entries, column, row + 0xc0 + gScreenGap, paletteBank, priority, 0x1000, 0x1000, 0, -1);
-    func_ov130_021262dc(entries, column, row, paletteBank, priority);
-}
-
-Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
-                                  u16 angle) {
-    if (gActiveScene == 0) {
-        return 0;
-    }
-    if (row >= -0x100 - gScreenGap && row < -gScreenGap) {
-        return func_ov130_0212632c(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, (s32) scale,
-                                   angle);
-    }
-    if (row >= -0x40 && row < 0xc0) {
-        return func_ov130_0212632c(1, entry, column, row, paletteBank, priority, (s32) scale, angle);
-    }
-    return 0;
-}
-
-void DrawMatrixEntryOnBoth(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, matrix);
-    func_ov130_02126780(1, entry, column, row, paletteBank, priority, matrix);
-}
-
-void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, -1, matrix);
-    func_ov130_02126780(1, entry, column, row, paletteBank, -1, matrix);
-}
-
-void DrawMatrixEntryOnBothAsIs(void *entry, s32 column, s32 row, void *matrix) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, -1, -1, matrix);
-    func_ov130_02126780(1, entry, column, row, -1, -1, matrix);
-}
-
-void ClearBgScrolls(void) {
-    func_02023bbc(0, 0);
-    func_02023ba8(0, 0);
-    func_02023b94(0, 0);
-    func_02023b80(0, 0);
-    func_02023b6c(0, 0);
-    func_02023b58(0, 0);
-    func_02023b44(0, 0);
-    func_02023b30(0, 0);
-}
-
-void DisableAllVramBanks(void) {
-    func_02024ee0();
-}
-
-void DrawTouchButtons(void) {
-    s32 i;
-    s32 j;
-    for (i = 0; i < 6; i++) {
-        if (gButtons[i].mKind != 0x2f && gButtons[i].mFirstTileSlot == 0) {
-            gButtons[i].Draw();
-        }
-    }
-    for (j = 0; j < 6; j++) {
-        if (gButtons[j].mKind != 0x2f && gButtons[j].mFirstTileSlot != 0) {
-            gButtons[j].Draw();
-        }
-    }
-}
-
-void AdvanceTouchButtons(void) {
-    s32 i;
-    for (i = 0; i < 6; i++) {
-        if (gButtons[i].mKind != 0x2f) {
-            gButtons[i].AdvanceHandler();
-        }
-    }
-}
-
-void ClearTileSlotInUse(s32 screen, s16 slot) {
-    if (gActiveScene->func_v27() == 2) {
-        gTileSlotInUse[0][slot] = 0;
-        return;
-    }
-    if (screen == -1) {
-        gTileSlotInUse[0][slot] = 0;
-        gTileSlotInUse[1][slot] = 0;
-        return;
-    }
-    if (screen == 0) {
-        gTileSlotInUse[1][slot] = 0;
-    } else {
-        gTileSlotInUse[0][slot] = 0;
-    }
-}
-
-void SetTileSlotInUse(s32 screen, s32 slot) {
-    if (gActiveScene->func_v27() == 2) {
-        gTileSlotInUse[0][slot] = 1;
-        return;
-    }
-    if (screen == -1) {
-        gTileSlotInUse[0][slot] = 1;
-        gTileSlotInUse[1][slot] = 1;
-        return;
-    }
-    if (screen == 0) {
-        gTileSlotInUse[1][slot] = 1;
-    } else {
-        gTileSlotInUse[0][slot] = 1;
-    }
-}
-
-BOOL IsTileSlotInUse(s32 screen, s32 slot) {
-    if (gActiveScene->func_v27() == 2) {
-        return gTileSlotInUse[0][slot];
-    }
-    if (screen == -1) {
-        return gTileSlotInUse[0][slot] != 0 || gTileSlotInUse[1][slot] != 0;
-    }
-    if (screen == 0) {
-        return gTileSlotInUse[1][slot];
-    }
-    return gTileSlotInUse[0][slot];
-}
-
-void TouchButton::Remove() {
-    if (mKind != 1 && mKind != 2) {
-        if (mUsesTwoTileSlots == 0 || mFirstTileSlot == 0) {
-            ClearTileSlotInUse(mScreen, mFirstTileSlot);
-        } else {
-            ClearTileSlotInUse(mScreen, mFirstTileSlot);
-            ClearTileSlotInUse(mScreen, mFirstTileSlot + 1);
-        }
-    }
-    mKind = 0x2f;
-}
-
-void TouchButton::Draw() {
-    if (mKind == 0x2f) {
-        return;
-    }
-    if (mIsShown == 0) {
-        return;
-    }
-    if (mDrawFunc != 0) {
-        (this->*mDrawFunc)();
-    } else {
-        DrawEntries();
-    }
-}
-
-void TouchButton::AdvanceHandler() {
-    if (mKind == 0x2f) {
-        return;
-    }
-    if (mHandlerFunc != 0) {
-        (this->*mHandlerFunc)();
-    }
+void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *entries, s32 column, s32 row, void *matrix) {
+    do {
+        entries->DrawOnLowerWithMatrix(column, row, matrix);
+    } while ((entries++)->mUnk_06 != 0xffff);
 }

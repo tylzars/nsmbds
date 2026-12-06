@@ -23,10 +23,40 @@ extern void SND_WaitForCommandProc(u32 a);
 extern u16 SND_CalcChannelVolume(s32 dB);
 extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
 
-void ShutdownStrm(NNSSndStrm *a) {
-    NNS_SndFreeAlarm(a->mAlarmNo);
-    NNS_FndRemoveListObject(&sStrmList, a);
-    a->mActiveFlag = 0;
+void NNS_SndStrmFreeChannel(NNSSndStrm *a) {
+    if (a->mChBitMask != 0) {
+        NNS_SndUnlockChannel(a->mChBitMask);
+        a->mChBitMask = 0;
+        a->mNumChannels = 0;
+    }
+}
+
+void NNS_SndStrmStart(NNSSndStrm *stream) {
+    SND_StartTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
+    if (stream->mStartFlag == 0) {
+        PM_PrependPreSleepCallback(&stream->mPreSleepInfo);
+        PM_AppendPostSleepCallback(&stream->mPostSleepInfo);
+        stream->mStartFlag = 1;
+    }
+}
+
+void NNS_SndStrmStop(NNSSndStrm *a) {
+    if (a->mActiveFlag != 0) {
+        ForceStopStrm(a);
+    }
+}
+
+void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
+    s32 c;
+    s32 i;
+    s32 v;
+
+    stream->mVolume = volume;
+    for (i = 0; i < stream->mNumChannels; i++) {
+        c = stream->mChannelNo[i];
+        v = SND_CalcChannelVolume(stream->mVolume + sStrmChannel[c].mUnk_04);
+        SND_SetChannelVolume(1 << c, v & 255, v >> 8);
+    }
 }
 
 void ForceStopStrm(NNSSndStrm *stream) {
@@ -44,40 +74,10 @@ void ForceStopStrm(NNSSndStrm *stream) {
     ShutdownStrm(stream);
 }
 
-void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
-    s32 c;
-    s32 i;
-    s32 v;
-
-    stream->mVolume = volume;
-    for (i = 0; i < stream->mNumChannels; i++) {
-        c = stream->mChannelNo[i];
-        v = SND_CalcChannelVolume(stream->mVolume + sStrmChannel[c].mUnk_04);
-        SND_SetChannelVolume(1 << c, v & 255, v >> 8);
-    }
-}
-
-void NNS_SndStrmStop(NNSSndStrm *a) {
-    if (a->mActiveFlag != 0) {
-        ForceStopStrm(a);
-    }
-}
-
-void NNS_SndStrmStart(NNSSndStrm *stream) {
-    SND_StartTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
-    if (stream->mStartFlag == 0) {
-        PM_PrependPreSleepCallback(&stream->mPreSleepInfo);
-        PM_AppendPostSleepCallback(&stream->mPostSleepInfo);
-        stream->mStartFlag = 1;
-    }
-}
-
-void NNS_SndStrmFreeChannel(NNSSndStrm *a) {
-    if (a->mChBitMask != 0) {
-        NNS_SndUnlockChannel(a->mChBitMask);
-        a->mChBitMask = 0;
-        a->mNumChannels = 0;
-    }
+void ShutdownStrm(NNSSndStrm *a) {
+    NNS_SndFreeAlarm(a->mAlarmNo);
+    NNS_FndRemoveListObject(&sStrmList, a);
+    a->mActiveFlag = 0;
 }
 
 NNSFndList sStrmList;

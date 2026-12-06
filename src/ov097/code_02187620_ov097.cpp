@@ -17,6 +17,32 @@ inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
+void func_ov097_02187810(void) {
+    func_02009c64(0x5f7, 0);
+}
+
+BOOL UnkStruct_02187620::func_ov097_021877e0() {
+    return mUnk_00.func_02018bc8(func_02009cb4(0x5f7)) != 0;
+}
+
+void UnkStruct_02187620::func_ov097_021877b4(s32 a) {
+    s32 v1 = (a << 9) >> 16;
+    mUnk_20 = a >> 6;
+    u32 v2 = (u16) v1 << 16;
+    mUnk_18 = v2;
+    mUnk_1c = v2 | 0x100;
+}
+
+void UnkStruct_02187620::func_ov097_02187774() {
+    WriteTexParams(&mUnk_00, &mUnk_08[0], 0x20000, 0, 0);
+    WriteTexParams(&mUnk_00, &mUnk_08[1], 0, 1, 1);
+}
+
+void UnkStruct_02187620::func_ov097_0218775c(s32 a) {
+    func_ov097_021877b4(a);
+    func_ov097_02187774();
+}
+
 void UnkStruct_02187620::func_ov097_02187620(UnkStruct_02039208 *a, u16 b) {
     a->SetTranslateScaleRotZAndAttr(&gDrawScale, b);
     s16 v1 = -mUnk_20;
@@ -46,30 +72,4 @@ void UnkStruct_02187620::func_ov097_02187620(UnkStruct_02039208 *a, u16 b) {
     reg_G3_TEXCOORD = 0x100;
     reg_G3_VTX_XY = v4;
     reg_G3_END_VTXS = 0;
-}
-
-void UnkStruct_02187620::func_ov097_0218775c(s32 a) {
-    func_ov097_021877b4(a);
-    func_ov097_02187774();
-}
-
-void UnkStruct_02187620::func_ov097_02187774() {
-    WriteTexParams(&mUnk_00, &mUnk_08[0], 0x20000, 0, 0);
-    WriteTexParams(&mUnk_00, &mUnk_08[1], 0, 1, 1);
-}
-
-void UnkStruct_02187620::func_ov097_021877b4(s32 a) {
-    s32 v1 = (a << 9) >> 16;
-    mUnk_20 = a >> 6;
-    u32 v2 = (u16) v1 << 16;
-    mUnk_18 = v2;
-    mUnk_1c = v2 | 0x100;
-}
-
-BOOL UnkStruct_02187620::func_ov097_021877e0() {
-    return mUnk_00.func_02018bc8(func_02009cb4(0x5f7)) != 0;
-}
-
-void func_ov097_02187810(void) {
-    func_02009c64(0x5f7, 0);
 }

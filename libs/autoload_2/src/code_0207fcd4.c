@@ -4,6 +4,17 @@
 void (*data_02085864)(void) = func_0207ff00;
 Unk0207fec0 *data_020986cc;
 
+void CTRDG_EraseAgbFlashChip(void) {
+    data_02085864();
+}
+
+void __register_global_object(u32 a, u32 b, Unk0207fec0 *c) {
+    c->mUnk_00 = data_020986cc;
+    c->mUnk_04 = b;
+    c->mUnk_08 = a;
+    data_020986cc = c;
+}
+
 BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c) {
     const u8 *p;
     u32 n;
@@ -89,15 +100,4 @@ BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c) {
         }
     }
     return FALSE;
-}
-
-void __register_global_object(u32 a, u32 b, Unk0207fec0 *c) {
-    c->mUnk_00 = data_020986cc;
-    c->mUnk_04 = b;
-    c->mUnk_08 = a;
-    data_020986cc = c;
-}
-
-void CTRDG_EraseAgbFlashChip(void) {
-    data_02085864();
 }

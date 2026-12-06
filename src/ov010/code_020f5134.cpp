@@ -6,6 +6,11 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+BOOL UnkStruct_021270c8::func_v20() {
+    (this->*mCurrentFunc)(0);
+    return 1;
+}
+
 s32 UnkStruct_021270c8::func_v9() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
@@ -13,10 +18,5 @@ s32 UnkStruct_021270c8::func_v9() {
     drawPos.x += mDrawOffsetX;
     drawPos.z += 0x1000;
     DrawAtSnappedPos(&mUnk_3f4, &drawPos, mUnk_9c.mUnk_08);
-    return 1;
-}
-
-BOOL UnkStruct_021270c8::func_v20() {
-    (this->*mCurrentFunc)(0);
     return 1;
 }

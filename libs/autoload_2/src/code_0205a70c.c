@@ -2,15 +2,173 @@
 #include "code_01ffc9dc.h"
 #include "code_01ffaa50.h"
 
-void *func_0205a70c(Unk0205a70c *a, u32 b) {
-    Unk0205a70cB *p = (Unk0205a70cB *) ((u8 *) a + *(s32 *) ((u8 *) a + a->mUnk_0c));
-    u8 *d = (u8 *) p + 8 + p->mUnk_0e;
-    s32 *e = (s32 *) (d + 4 + *(u16 *) d * b);
+void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
+    u32 i = frame >> 12;
+    u8 *p = jntAnm + desc->mUnk_04;
+    u32 fl = desc->mUnk_00;
+    Unk0205aa80W *q = (Unk0205aa80W *) p;
+    Unk0205aa80H *h = (Unk0205aa80H *) p;
+    u32 lim;
+    u32 j;
+    u32 k;
 
-    if (e != 0) {
-        return (u8 *) p + *e;
+    if (fl & 0xc0000000) {
+        lim = (fl & 0x1fff0000) >> 16;
+        if (fl & 0x40000000) {
+            if (i & 1) {
+                if (i > lim) {
+                    i = (lim >> 1) + 1;
+                    goto L1;
+                }
+                j = i >> 1;
+                goto L2;
+            }
+            i >>= 1;
+            goto L1;
+        }
+        k = i & 3;
+        if (k == 0) {
+            goto L3;
+        }
+        if (i > lim) {
+            i = k + (lim >> 2);
+            goto L1;
+        }
+        if (!(i & 1)) {
+            goto L4;
+        }
+        if (i & 2) {
+            k = i >> 2;
+            j = k + 1;
+        } else {
+            j = i >> 2;
+            k = j + 1;
+        }
+        if (fl & 0x20000000) {
+            out[0] = (h[j].mUnk_00 + h[j].mUnk_00 * 2 + h[k].mUnk_00) >> 2;
+            out[1] = (h[j].mUnk_02 + h[j].mUnk_02 * 2 + h[k].mUnk_02) >> 2;
+        } else {
+            {
+                s32 v1 = q[j].mUnk_00;
+                out[0] = (((s64) v1 << 1) + v1 + (fl ? q[k].mUnk_00 : q[k].mUnk_00)) >> 2;
+            }
+            {
+                s32 v1 = q[j].mUnk_04;
+                s64 v2 = ((s64) v1 << 1) + v1;
+                out[1] = (v2 + q[k].mUnk_04) >> 2;
+            }
+        }
+        return;
+    L4:
+        j = i >> 2;
+        goto L2;
+    L3:
+        i >>= 2;
     }
-    return 0;
+L1:
+    if (fl & 0x20000000) {
+        out[0] = h[i].mUnk_00;
+        out[1] = h[i].mUnk_02;
+    } else {
+        out[0] = q[i].mUnk_00;
+        out[1] = q[i].mUnk_04;
+    }
+    return;
+L2:
+    if (fl & 0x20000000) {
+        out[0] = (h[j].mUnk_00 + (h + j)[1].mUnk_00) >> 1;
+        out[1] = (h[j].mUnk_02 + (h + j)[1].mUnk_02) >> 1;
+    } else {
+        out[0] = (q[j].mUnk_00 + (q + j)[1].mUnk_00) >> 1;
+        out[1] = (q[j].mUnk_04 + (q + j)[1].mUnk_04) >> 1;
+    }
+}
+
+void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm) {
+    u32 n = jntAnm->mNumFrame - 1;
+    u8 *p = (u8 *) jntAnm + desc->mUnk_04;
+    Unk0205aa80W *q = (Unk0205aa80W *) p;
+    u32 i = frame >> 12;
+    Unk0205aa80H *h = (Unk0205aa80H *) p;
+    u32 fl = desc->mUnk_00;
+    u32 j;
+    u32 lim;
+    s32 f;
+    s32 w;
+    s32 sh;
+    s32 x0;
+    s32 x1;
+    s32 y0;
+    s32 y1;
+    if (i == n) {
+        if (fl & 0xc0000000) {
+            if (fl & 0x40000000) {
+                i = (i & 1) + (i >> 1);
+            } else {
+                i = (i & 3) + (i >> 2);
+            }
+        }
+        if (jntAnm->mFlag & 2) {
+            j = 0;
+            goto L2;
+        }
+        if (fl & 0x20000000) {
+            out[0] = h[i].mUnk_00;
+            out[1] = h[i].mUnk_02;
+        } else {
+            out[0] = q[i].mUnk_00;
+            out[1] = q[i].mUnk_04;
+        }
+        return;
+    }
+    if (fl & 0xc0000000) {
+        lim = (fl & 0x1fff0000) >> 16;
+        if (fl & 0x40000000) {
+            if (i >= lim) {
+                i = lim >> 1;
+                j = i + 1;
+                goto L2;
+            }
+            i >>= 1;
+            j = i + 1;
+            f = frame & 0x1fff;
+            w = 2;
+            sh = 1;
+        } else {
+            if (i >= lim) {
+                i = (i & 3) + (i >> 2);
+                j = i + 1;
+                goto L2;
+            }
+            i >>= 2;
+            j = i + 1;
+            f = frame & 0x3fff;
+            w = 4;
+            sh = 2;
+        }
+        goto L3;
+    }
+    j = i + 1;
+L2:
+    f = frame & 0xfff;
+
+    w = 1;
+    sh = 0;
+L3:
+    if (fl & 0x20000000) {
+        x0 = h[i].mUnk_00;
+        x1 = h[i].mUnk_02;
+        y0 = h[j].mUnk_00;
+        y1 = h[j].mUnk_02;
+    } else {
+        x0 = q[i].mUnk_00;
+        x1 = q[i].mUnk_04;
+        y0 = q[j].mUnk_00;
+        y1 = q[j].mUnk_04;
+    }
+
+    out[0] = x0 * w + (f * (y0 - x0) >> 12) >> sh;
+    out[1] = x1 * w + (f * (y1 - x1) >> 12) >> sh;
 }
 
 void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm) {
@@ -128,171 +286,13 @@ L3:
     }
 }
 
-void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm) {
-    u32 n = jntAnm->mNumFrame - 1;
-    u8 *p = (u8 *) jntAnm + desc->mUnk_04;
-    Unk0205aa80W *q = (Unk0205aa80W *) p;
-    u32 i = frame >> 12;
-    Unk0205aa80H *h = (Unk0205aa80H *) p;
-    u32 fl = desc->mUnk_00;
-    u32 j;
-    u32 lim;
-    s32 f;
-    s32 w;
-    s32 sh;
-    s32 x0;
-    s32 x1;
-    s32 y0;
-    s32 y1;
-    if (i == n) {
-        if (fl & 0xc0000000) {
-            if (fl & 0x40000000) {
-                i = (i & 1) + (i >> 1);
-            } else {
-                i = (i & 3) + (i >> 2);
-            }
-        }
-        if (jntAnm->mFlag & 2) {
-            j = 0;
-            goto L2;
-        }
-        if (fl & 0x20000000) {
-            out[0] = h[i].mUnk_00;
-            out[1] = h[i].mUnk_02;
-        } else {
-            out[0] = q[i].mUnk_00;
-            out[1] = q[i].mUnk_04;
-        }
-        return;
-    }
-    if (fl & 0xc0000000) {
-        lim = (fl & 0x1fff0000) >> 16;
-        if (fl & 0x40000000) {
-            if (i >= lim) {
-                i = lim >> 1;
-                j = i + 1;
-                goto L2;
-            }
-            i >>= 1;
-            j = i + 1;
-            f = frame & 0x1fff;
-            w = 2;
-            sh = 1;
-        } else {
-            if (i >= lim) {
-                i = (i & 3) + (i >> 2);
-                j = i + 1;
-                goto L2;
-            }
-            i >>= 2;
-            j = i + 1;
-            f = frame & 0x3fff;
-            w = 4;
-            sh = 2;
-        }
-        goto L3;
-    }
-    j = i + 1;
-L2:
-    f = frame & 0xfff;
+void *func_0205a70c(Unk0205a70c *a, u32 b) {
+    Unk0205a70cB *p = (Unk0205a70cB *) ((u8 *) a + *(s32 *) ((u8 *) a + a->mUnk_0c));
+    u8 *d = (u8 *) p + 8 + p->mUnk_0e;
+    s32 *e = (s32 *) (d + 4 + *(u16 *) d * b);
 
-    w = 1;
-    sh = 0;
-L3:
-    if (fl & 0x20000000) {
-        x0 = h[i].mUnk_00;
-        x1 = h[i].mUnk_02;
-        y0 = h[j].mUnk_00;
-        y1 = h[j].mUnk_02;
-    } else {
-        x0 = q[i].mUnk_00;
-        x1 = q[i].mUnk_04;
-        y0 = q[j].mUnk_00;
-        y1 = q[j].mUnk_04;
+    if (e != 0) {
+        return (u8 *) p + *e;
     }
-
-    out[0] = x0 * w + (f * (y0 - x0) >> 12) >> sh;
-    out[1] = x1 * w + (f * (y1 - x1) >> 12) >> sh;
-}
-
-void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
-    u32 i = frame >> 12;
-    u8 *p = jntAnm + desc->mUnk_04;
-    u32 fl = desc->mUnk_00;
-    Unk0205aa80W *q = (Unk0205aa80W *) p;
-    Unk0205aa80H *h = (Unk0205aa80H *) p;
-    u32 lim;
-    u32 j;
-    u32 k;
-
-    if (fl & 0xc0000000) {
-        lim = (fl & 0x1fff0000) >> 16;
-        if (fl & 0x40000000) {
-            if (i & 1) {
-                if (i > lim) {
-                    i = (lim >> 1) + 1;
-                    goto L1;
-                }
-                j = i >> 1;
-                goto L2;
-            }
-            i >>= 1;
-            goto L1;
-        }
-        k = i & 3;
-        if (k == 0) {
-            goto L3;
-        }
-        if (i > lim) {
-            i = k + (lim >> 2);
-            goto L1;
-        }
-        if (!(i & 1)) {
-            goto L4;
-        }
-        if (i & 2) {
-            k = i >> 2;
-            j = k + 1;
-        } else {
-            j = i >> 2;
-            k = j + 1;
-        }
-        if (fl & 0x20000000) {
-            out[0] = (h[j].mUnk_00 + h[j].mUnk_00 * 2 + h[k].mUnk_00) >> 2;
-            out[1] = (h[j].mUnk_02 + h[j].mUnk_02 * 2 + h[k].mUnk_02) >> 2;
-        } else {
-            {
-                s32 v1 = q[j].mUnk_00;
-                out[0] = (((s64) v1 << 1) + v1 + (fl ? q[k].mUnk_00 : q[k].mUnk_00)) >> 2;
-            }
-            {
-                s32 v1 = q[j].mUnk_04;
-                s64 v2 = ((s64) v1 << 1) + v1;
-                out[1] = (v2 + q[k].mUnk_04) >> 2;
-            }
-        }
-        return;
-    L4:
-        j = i >> 2;
-        goto L2;
-    L3:
-        i >>= 2;
-    }
-L1:
-    if (fl & 0x20000000) {
-        out[0] = h[i].mUnk_00;
-        out[1] = h[i].mUnk_02;
-    } else {
-        out[0] = q[i].mUnk_00;
-        out[1] = q[i].mUnk_04;
-    }
-    return;
-L2:
-    if (fl & 0x20000000) {
-        out[0] = (h[j].mUnk_00 + (h + j)[1].mUnk_00) >> 1;
-        out[1] = (h[j].mUnk_02 + (h + j)[1].mUnk_02) >> 1;
-    } else {
-        out[0] = (q[j].mUnk_00 + (q + j)[1].mUnk_00) >> 1;
-        out[1] = (q[j].mUnk_04 + (q + j)[1].mUnk_04) >> 1;
-    }
+    return 0;
 }

@@ -38,6 +38,23 @@ u16 data_ov130_02139100[27] = {
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
+UnkStruct_02139140 *func_ov130_021351f8(void) {
+    return new UnkStruct_02139140();
+}
+
+void UnkStruct_02139140::func_v18() {
+    mUnk_68 = 27;
+}
+
+char *UnkStruct_02139140::func_v19(s32 a) {
+    char *v1[27] = {
+        "HANACHAN",    "SNOWBALL", "LUIGI",    "COIN",       "MEMORY",  "BOMROOM", "PACHINKO", "TAMAIRE",   "JUMP",
+        "JUMP2",       "AMIDA",    "FLOWER",   "BOMTHROW",   "SPEED",   "CARD",    "TERESA",   "BLACKJACK", "PANEL",
+        "TRAMPOLINE2", "MOGURA",   "TAMAYOKE", "INDIPORKER", "RIVERSI", "BALLOON", "SNOWWAR",  "MCARLO",    "TITLE",
+    };
+    return v1[a];
+}
+
 void UnkStruct_02139140::func_v20(s32 a) {
     BOOL v2 = 0;
     BOOL v1 = 0;
@@ -80,32 +97,7 @@ void UnkStruct_02139140::func_v20(s32 a) {
     mUnk_64 = 0;
 }
 
-char *UnkStruct_02139140::func_v19(s32 a) {
-    char *v1[27] = {
-        "HANACHAN",    "SNOWBALL", "LUIGI",    "COIN",       "MEMORY",  "BOMROOM", "PACHINKO", "TAMAIRE",   "JUMP",
-        "JUMP2",       "AMIDA",    "FLOWER",   "BOMTHROW",   "SPEED",   "CARD",    "TERESA",   "BLACKJACK", "PANEL",
-        "TRAMPOLINE2", "MOGURA",   "TAMAYOKE", "INDIPORKER", "RIVERSI", "BALLOON", "SNOWWAR",  "MCARLO",    "TITLE",
-    };
-    return v1[a];
-}
-
-void UnkStruct_02139140::func_v18() {
-    mUnk_68 = 27;
-}
-
-UnkStruct_02139140 *func_ov130_021351f8(void) {
-    return new UnkStruct_02139140();
-}
-
 inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
-
-s32 UnkStruct_02139140::func_v3() {
-    if (func_02023328(data_0203d2b0) == 0 && data_0203d2b0 != 0x151) {
-        func_ov130_02122f60();
-        func_020097ec();
-    }
-    return 1;
-}
 
 s32 UnkStruct_02139140::func_v0() {
     data_0208b594 |= 16;
@@ -116,5 +108,13 @@ s32 UnkStruct_02139140::func_v0() {
     }
     data_ov130_0213ace4 = 0;
     func_02006674(1);
+    return 1;
+}
+
+s32 UnkStruct_02139140::func_v3() {
+    if (func_02023328(data_0203d2b0) == 0 && data_0203d2b0 != 0x151) {
+        func_ov130_02122f60();
+        func_020097ec();
+    }
     return 1;
 }

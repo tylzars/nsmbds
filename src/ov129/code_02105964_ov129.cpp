@@ -10,105 +10,6 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-s32 UnkStruct_02105e3c::func_v24() {
-    if (func_v28() == 0) {
-        if (gCurrentCameraIndex == 0) {
-            func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
-            func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
-            reg_G2_BG2OFS = (((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 0x100;
-            reg_G2_BG3OFS = ((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
-        } else {
-            func_02023b94(0, mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12);
-            func_02023b80(0, mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12);
-            reg_G2_BG2OFS = (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
-            reg_G2_BG3OFS = (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
-        }
-    }
-    return UnkStruct_020b9ce0::func_v24() != 0;
-}
-
-s32 UnkStruct_02105e3c::func_v25() {
-    if (UnkStruct_020b9ce0::func_v25() == 0) {
-        return 0;
-    }
-    WriteScreenEntryBuffer();
-    return 1;
-}
-
-s32 UnkStruct_02105e3c::func_v23() {
-    return UnkStruct_020b9698::func_v23() != 0;
-}
-
-s32 UnkStruct_02105e3c::func_v3() {
-    for (s32 i = 0; i < 4; i++) {
-        if (mPlayers[i] != 0) {
-            delete mPlayers[i];
-            mPlayers[i] = 0;
-        }
-    }
-    return 1;
-}
-
-void UnkStruct_02105e3c::func_v19(s32 a) {
-    ResetGame();
-}
-
-s32 UnkStruct_02105e3c::func_v0() {
-    func_02006674(1);
-    reg_GX_POWCNT &= ~0x8000;
-    mMainOnBottom = 1;
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x5214;
-    reg_G2_BG2CNT &= ~0x40;
-    reg_G2_BG2OFS = 0;
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1614;
-    reg_G2_BG3CNT &= ~0x40;
-    reg_G2_BG3OFS = 0;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    func_02008784(0xdf01, (u8 *) G2_GetBG2CharPtr() + 0x4000);
-    func_02008784(0xdf00, G2_GetBG3ScrPtr());
-    void *paletteData = func_020087f0(0xdf02);
-    func_02007684(paletteData, 256);
-    GX_LoadBGPltt(paletteData, 256, 256);
-    func_020087c0(paletteData);
-    paletteData = func_020087f0(0xe904);
-    func_02067258(paletteData, (u16 *) 0x6400000);
-    func_020087c0(paletteData);
-    paletteData = func_020087f0(0xe905);
-    func_02007684(paletteData, 256);
-    GX_LoadOBJPltt(paletteData, 0, 256);
-    func_020087c0(paletteData);
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    G3X_SetFog(0, 0, 2, 0x1000);
-    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    for (s32 i = 0; i < 4; i++) {
-        mPlayers[i] = 0;
-    }
-    for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
-            mPlayers[i] = new Unk02105e3cB(this, i);
-        }
-    }
-    for (s32 i = 0; i < 4; i++) {
-        if (mPlayers[i] != 0) {
-            mPlayers[i]->InitModel();
-        }
-    }
-    mRankRows.ResetAll();
-    mRankRows.EnableTimeMode();
-    ResetGame();
-    ResetMapPiecesAndDecor();
-    WriteVisibleTileRows();
-    WriteScreenEntryBuffer();
-    data_0208b594 |= 13;
-    return 1;
-}
-
-UnkStruct_02105e3c::~UnkStruct_02105e3c() {}
-
-UnkStruct_02105e3c::UnkStruct_02105e3c() {}
-
 BOOL Unk02105e3cB::IsPointBlocked(UnkStruct_020391e8 *pointPtr) {
     s32 fixedColumn = pointPtr->mUnk_04;
     if (fixedColumn < 0) {
@@ -167,4 +68,103 @@ BOOL Unk02105e3cB::IsPointBlocked(UnkStruct_020391e8 *pointPtr) {
         default:
             return 0;
     }
+}
+
+UnkStruct_02105e3c::UnkStruct_02105e3c() {}
+
+UnkStruct_02105e3c::~UnkStruct_02105e3c() {}
+
+s32 UnkStruct_02105e3c::func_v0() {
+    func_02006674(1);
+    reg_GX_POWCNT &= ~0x8000;
+    mMainOnBottom = 1;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x5214;
+    reg_G2_BG2CNT &= ~0x40;
+    reg_G2_BG2OFS = 0;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1614;
+    reg_G2_BG3CNT &= ~0x40;
+    reg_G2_BG3OFS = 0;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
+    func_02008784(0xdf01, (u8 *) G2_GetBG2CharPtr() + 0x4000);
+    func_02008784(0xdf00, G2_GetBG3ScrPtr());
+    void *paletteData = func_020087f0(0xdf02);
+    func_02007684(paletteData, 256);
+    GX_LoadBGPltt(paletteData, 256, 256);
+    func_020087c0(paletteData);
+    paletteData = func_020087f0(0xe904);
+    func_02067258(paletteData, (u16 *) 0x6400000);
+    func_020087c0(paletteData);
+    paletteData = func_020087f0(0xe905);
+    func_02007684(paletteData, 256);
+    GX_LoadOBJPltt(paletteData, 0, 256);
+    func_020087c0(paletteData);
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
+    G3X_SetFog(0, 0, 2, 0x1000);
+    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
+    for (s32 i = 0; i < 4; i++) {
+        mPlayers[i] = 0;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        if ((data_02088854[i] & 2) != 0) {
+            mPlayers[i] = new Unk02105e3cB(this, i);
+        }
+    }
+    for (s32 i = 0; i < 4; i++) {
+        if (mPlayers[i] != 0) {
+            mPlayers[i]->InitModel();
+        }
+    }
+    mRankRows.ResetAll();
+    mRankRows.EnableTimeMode();
+    ResetGame();
+    ResetMapPiecesAndDecor();
+    WriteVisibleTileRows();
+    WriteScreenEntryBuffer();
+    data_0208b594 |= 13;
+    return 1;
+}
+
+void UnkStruct_02105e3c::func_v19(s32 a) {
+    ResetGame();
+}
+
+s32 UnkStruct_02105e3c::func_v3() {
+    for (s32 i = 0; i < 4; i++) {
+        if (mPlayers[i] != 0) {
+            delete mPlayers[i];
+            mPlayers[i] = 0;
+        }
+    }
+    return 1;
+}
+
+s32 UnkStruct_02105e3c::func_v23() {
+    return UnkStruct_020b9698::func_v23() != 0;
+}
+
+s32 UnkStruct_02105e3c::func_v25() {
+    if (UnkStruct_020b9ce0::func_v25() == 0) {
+        return 0;
+    }
+    WriteScreenEntryBuffer();
+    return 1;
+}
+
+s32 UnkStruct_02105e3c::func_v24() {
+    if (func_v28() == 0) {
+        if (gCurrentCameraIndex == 0) {
+            func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
+            func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
+            reg_G2_BG2OFS = (((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 0x100;
+            reg_G2_BG3OFS = ((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
+        } else {
+            func_02023b94(0, mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12);
+            func_02023b80(0, mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12);
+            reg_G2_BG2OFS = (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
+            reg_G2_BG3OFS = (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) << 16 & 0x1ff0000;
+        }
+    }
+    return UnkStruct_020b9ce0::func_v24() != 0;
 }
