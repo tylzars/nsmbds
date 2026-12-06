@@ -186,7 +186,7 @@ _ZN18UnkStruct_020a0edc7func_v1Ev kind:function(arm,size=0x20) addr:0x020a0d7c
 _ZN18UnkStruct_020a0edcD2Ev kind:function(arm,size=0x68) addr:0x020a0d9c
 _ZN18UnkStruct_020a0edcD0Ev kind:function(arm,size=0x70) addr:0x020a0e04
 _ZN18UnkStruct_020a0edcD1Ev kind:function(arm,size=0x68) addr:0x020a0e74
-_ZN18UnkStruct_020a0edcC1Ev kind:function(arm,size=0x1c4) addr:0x020a0edc
+_ZN18UnkStruct_020a0edcC2Ev kind:function(arm,size=0x1c4) addr:0x020a0edc
 _ZN18UnkStruct_020986e019func_ov000_020a10a0Ev kind:function(arm,size=0x50) addr:0x020a10a0
 _ZN18UnkStruct_020a11a87func_v8Ei kind:function(arm,size=0x64) addr:0x020a10f0
 _ZN18UnkStruct_020a11a87func_v7Ev kind:function(arm,size=0x54) addr:0x020a1154
@@ -1502,5 +1502,5 @@ data_ov000_020cc2d0 kind:bss addr:0x020cc2d0
 data_ov000_020cc2d4 kind:bss addr:0x020cc2d4
 data_ov000_020cc2d8 kind:bss addr:0x020cc2d8
 data_ov000_020cc2dc kind:bss addr:0x020cc2dc
-_ZTV18UnkStruct_020a0edc kind:data(any) addr:0x020c6c2c
+_ZTV18UnkStruct_020a0edc kind:data(word[22]) addr:0x020c6c2c
 _ZTV18UnkStruct_020a4820 kind:data(word[4]) addr:0x020c6f08

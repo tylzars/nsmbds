@@ -99,10 +99,13 @@ def check(module: str, unit: dict, syms: dict[str, int]):
                 extra[sec.name] = extra.get(sec.name, 0) + sec["sh_size"]
     # An out-of-line structor also emits its base-object copy (C2/D2); when nothing uses it the linker drops it.
     # Accept an unknown C2/D2 only when its complete-object sibling (C1/D1) is known and in this unit.
+    # The mirror case: a body only ever built as a base object keeps its C2/D2 copy, and the C1/D1 is dropped.
     def stripped_copy(n):
-        m = re.match(r"^(_ZN.*)([CD])2(E.*)$", n)
-        return bool(m) and m.group(1) + m.group(2) + "1" + m.group(3) in syms and \
-            m.group(1) + m.group(2) + "1" + m.group(3) in order
+        m = re.match(r"^(_ZN.*)([CD])([12])(E.*)$", n)
+        if not m:
+            return False
+        sibling = m.group(1) + m.group(2) + ("1" if m.group(3) == "2" else "2") + m.group(4)
+        return sibling in syms and sibling in order
     order = [n for n in order if n in syms or not stripped_copy(n)]
     addrs = [(syms.get(n), n) for n in order]
     unknown = [n for a, n in addrs if a is None]

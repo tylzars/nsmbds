@@ -41,8 +41,8 @@ _ZN18UnkStruct_020cd5c819func_ov010_020cdb64Ev kind:function(arm,size=0x1c) addr
 _Z13SetPointValuejjt kind:function(arm,size=0xcc) addr:0x020cdb80
 _Z13GetPointValuejj kind:function(arm,size=0x84) addr:0x020cdc4c
 _Z16ResetPointValuesv kind:function(arm,size=0x4c) addr:0x020cdcd0
-_ZN18UnkStruct_02123cc0D1Ev kind:function(arm,size=0x68) addr:0x020cdd1c
-_ZN18UnkStruct_02123cc0D0Ev kind:function(arm,size=0x70) addr:0x020cdd84
+_ZN18UnkStruct_02123cc0D1Ev kind:function(arm,size=0x68) addr:0x020cdd1c weak
+_ZN18UnkStruct_02123cc0D0Ev kind:function(arm,size=0x70) addr:0x020cdd84 weak
 _ZN18UnkStruct_02123cc019func_ov010_020cddf4Eiiiii kind:function(arm,size=0xbc) addr:0x020cddf4
 _ZN18UnkStruct_02123cc019func_ov010_020cdeb0Eiii kind:function(arm,size=0xc8) addr:0x020cdeb0
 _ZN18UnkStruct_02123cc012AdvanceStateEv kind:function(arm,size=0x74) addr:0x020cdf78
@@ -57,8 +57,8 @@ _ZN18UnkStruct_02123cc07func_v0Ev kind:function(arm,size=0xcc) addr:0x020ce540
 _Z19func_ov010_020ce60cj kind:function(arm,size=0x18) addr:0x020ce60c
 _Z19func_ov010_020ce624j kind:function(arm,size=0x34) addr:0x020ce624
 _Z19func_ov010_020ce658v kind:function(arm,size=0x84) addr:0x020ce658
-_ZN18UnkStruct_02123d10D1Ev kind:function(arm,size=0x58) addr:0x020ce6dc
-_ZN18UnkStruct_02123d10D0Ev kind:function(arm,size=0x60) addr:0x020ce734
+_ZN18UnkStruct_02123d10D1Ev kind:function(arm,size=0x58) addr:0x020ce6dc weak
+_ZN18UnkStruct_02123d10D0Ev kind:function(arm,size=0x60) addr:0x020ce734 weak
 _ZN18UnkStruct_020ce794D1Ev kind:function(arm,size=0x20) addr:0x020ce794
 _ZN18UnkStruct_020ce794D0Ev kind:function(arm,size=0x28) addr:0x020ce7b4
 _ZN18UnkStruct_020ce7947func_v6Ev kind:function(arm,size=0x18) addr:0x020ce7dc
@@ -76,7 +76,7 @@ _ZN18UnkStruct_020cee348func_v67Ev kind:function(arm,size=0x4) addr:0x020ceccc
 _ZN18UnkStruct_020cee34D2Ev kind:function(arm,size=0x74) addr:0x020cecd0
 _ZN18UnkStruct_020cee34D0Ev kind:function(arm,size=0x7c) addr:0x020ced44
 _ZN18UnkStruct_020cee34D1Ev kind:function(arm,size=0x74) addr:0x020cedc0
-_ZN18UnkStruct_020cee34C1Ev kind:function(arm,size=0x38) addr:0x020cee34
+_ZN18UnkStruct_020cee34C2Ev kind:function(arm,size=0x38) addr:0x020cee34
 _ZN18UnkStruct_020cee6c19func_ov010_020cee6cEv kind:function(arm,size=0x5c) addr:0x020cee6c
 _ZN18UnkStruct_020cee6c19func_ov010_020ceec8Ev kind:function(arm,size=0x70) addr:0x020ceec8
 _ZN18UnkStruct_020cee6c19func_ov010_020cef38Ej kind:function(arm,size=0x98) addr:0x020cef38
@@ -1848,7 +1848,7 @@ data_ov010_02123114 kind:data(any) addr:0x02123114
 data_ov010_02123214 kind:data(any) addr:0x02123214
 data_ov010_02123314 kind:data(any) addr:0x02123314
 __sinit_code_020cd5c8_ov010.cpp kind:function(arm,size=0x4) addr:0x02123414 local
-__sinit_ov010_02123418 kind:function(arm,size=0x80) addr:0x02123418
+__sinit_code_020cdd1c_ov010.cpp kind:function(arm,size=0x80) addr:0x02123418 local
 __sinit_ov010_02123498 kind:function(arm,size=0x90) addr:0x02123498
 __sinit_ov010_02123528 kind:function(arm,size=0x170) addr:0x02123528
 __sinit_code_020d80cc_ov010.cpp kind:function(arm,size=0x150) addr:0x02123698 local
@@ -1864,7 +1864,7 @@ __sinit_ov010_02123ac8 kind:function(arm,size=0x4) addr:0x02123ac8
 __sinit_code_020f9a44.cpp kind:function(arm,size=0x4) addr:0x02123acc local
 __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 .p__sinit_code_020cd5c8_ov010.cpp kind:data(word) addr:0x02123bbc local
-.p__sinit_ov010_02123418 kind:data(word) addr:0x02123bc0
+.p__sinit_code_020cdd1c_ov010.cpp kind:data(word) addr:0x02123bc0 local
 .p__sinit_ov010_02123498 kind:data(word) addr:0x02123bc4
 .p__sinit_ov010_02123528 kind:data(word) addr:0x02123bc8
 .p__sinit_code_020d80cc_ov010.cpp kind:data(word) addr:0x02123bcc local
@@ -1897,9 +1897,9 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 @6142 kind:data(any) addr:0x02123c78 local
 data_ov010_02123c80 kind:data(any) addr:0x02123c80
 data_ov010_02123c88 kind:data(any) addr:0x02123c88
-_ZTV18UnkStruct_02123d10 kind:data(any) addr:0x02123d08
+_ZTV18UnkStruct_02123d10 kind:data(word[20]) addr:0x02123d08 weak
 data_ov010_02123d58 kind:data(any) addr:0x02123d58
-_ZTV18UnkStruct_020cee34 kind:data(any) addr:0x02123ed8
+_ZTV18UnkStruct_020cee34 kind:data(word[71]) addr:0x02123ed8
 @6153 kind:data(any) addr:0x02123ff4 local
 @6147 kind:data(any) addr:0x02123ffc local
 @6151 kind:data(any) addr:0x02124004 local

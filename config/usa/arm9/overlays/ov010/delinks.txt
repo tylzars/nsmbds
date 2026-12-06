@@ -28,6 +28,7 @@ src/ov010/code_020cd5c8_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020cdd1c_ov010.cpp:
+    complete
     .text       start:0x020cdd1c end:0x020ce794
     .init       start:0x02123418 end:0x02123498
     .ctor       start:0x02123bc0 end:0x02123bc4
@@ -41,6 +42,7 @@ src/ov010/code_020ce794_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020ceac8_ov010.cpp:
+    complete
     .text       start:0x020ceac8 end:0x020cee6c
     .data       start:0x02123ed8 end:0x02123ff4
 
