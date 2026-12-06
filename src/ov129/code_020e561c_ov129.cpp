@@ -58,8 +58,8 @@ void RemoveFromCounterAndStartToken(MultiCharacter *character) {
 void UnkStruct_020e561c::func_v19(s32 a) {
     ShowLocalCharacterIndicator();
     ResetCharacters();
-    data_ov127_020b8660 = 3;
-    func_ov127_020a027c(0, 0);
+    gFloaterCount = 3;
+    ClearScoreAndStartFloaters(0, 0);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->ClearSlots();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->ClearSlots();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->ClearSlots();
@@ -142,7 +142,7 @@ s32 UnkStruct_020e561c::func_v0() {
     secondCamera->mCamPos.z = cameraDepth;
     secondCamera->mFovAngle = 2048;
     secondCamera->RefreshMatrices();
-    if (!mUnk_136c->func_ov127_020a0414(6)) {
+    if (!mUnk_136c->TryInitFloaters(6)) {
         return FALSE;
     }
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->InitSlots(&mCounterAddTokens, 52, 16);
@@ -150,7 +150,7 @@ s32 UnkStruct_020e561c::func_v0() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->InitSlots(&mContactRemoveTokens, 52, 8);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->InitSlots(&mFallOutRemoveTokens, 72, 8);
     mEntriesAndCounters.ResetAll();
-    data_ov127_020b8634 = 1;
+    gIsScorePopupEnabled = 1;
     if (!mCharacters[0].TryInitCharacters(data_02088804)) {
         return FALSE;
     }
@@ -178,7 +178,7 @@ void UnkStruct_020e561c::AdvanceCountdownThenStartRun() {
         PlaceCharactersAndStartLaunch();
         StartRun();
     }
-    func_ov127_020a0050();
+    AdvanceFloatersAndPushApart();
 }
 
 void UnkStruct_020e561c::StartRun() {
@@ -188,10 +188,10 @@ void UnkStruct_020e561c::StartRun() {
 }
 
 void UnkStruct_020e561c::AdvanceRun() {
-    s32 countBefore = (s32) data_ov127_020b865c;
+    s32 countBefore = (s32) gScore;
     mScrollY += mScrollYPerCall;
     s32 isLaunchDue = 0;
-    switch (data_ov127_020b8640) {
+    switch (gActiveFloaterCount) {
         case 0:
             isLaunchDue = 1;
             break;
@@ -206,32 +206,32 @@ void UnkStruct_020e561c::AdvanceRun() {
             }
             break;
     }
-    if (isLaunchDue != 0 && data_ov127_020b8640 < data_ov127_020b8660) {
-        func_ov127_0209ff10();
-        mTimer = 240 - (s32) data_ov127_020b865c * 6;
+    if (isLaunchDue != 0 && gActiveFloaterCount < gFloaterCount) {
+        StartParkedFloaterFromLateRecords();
+        mTimer = 240 - (s32) gScore * 6;
         s32 launchTimer = mTimer;
         if (launchTimer < 60) {
             launchTimer = 60;
         }
         mTimer = launchTimer;
     }
-    func_ov127_020a0050();
+    AdvanceFloatersAndPushApart();
     s32 launchGravityScale = ((60 - mSecondsRemaining) << 6) + 5632;
     if (launchGravityScale > 12288) {
         launchGravityScale = 12288;
     }
     RefreshLaunchAndGravity(launchGravityScale);
     AdvanceCharactersAndContacts();
-    if (countBefore != (s32) data_ov127_020b865c) {
-        switch ((s32) data_ov127_020b865c) {
+    if (countBefore != (s32) gScore) {
+        switch ((s32) gScore) {
             case 3:
-                data_ov127_020b8660 = 4;
+                gFloaterCount = 4;
                 break;
             case 6:
-                data_ov127_020b8660 = 5;
+                gFloaterCount = 5;
                 break;
             case 15:
-                data_ov127_020b8660 = 6;
+                gFloaterCount = 6;
                 break;
         }
     }
@@ -263,7 +263,7 @@ void UnkStruct_020e561c::StartFinishTimer() {
 
 void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
     mScrollY += mScrollYPerCall;
-    func_ov127_020a0050();
+    AdvanceFloatersAndPushApart();
     AdvanceCharactersAndContacts();
     if (!func_0204354c(&mTimer, 0, 1)) {
         return;
@@ -279,13 +279,13 @@ void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
         }
     }
     StartRiseOrLowerCharactersOffscreen(highestFlags);
-    func_ov127_0209fdd4();
+    StartAllFloatersFlyAway();
     mEntriesAndCounters.StartOffsetMove(786432);
     mHandlerFunc = data_ov129_0211a004;
 }
 
 void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
-    if (DoAllCharactersHidden() && func_ov127_0209fd4c()) {
+    if (DoAllCharactersHidden() && IsEveryFloaterParked()) {
         if (mEntriesAndCounters.DoCounterValuesMatch()) {
             func_ov129_020b91cc(12);
         } else if (mEntriesAndCounters.IsCounterHighest(data_020887f0)) {
@@ -295,7 +295,7 @@ void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
         }
         mHandlerFunc = data_ov129_02119ffc;
     }
-    func_ov127_020a0050();
+    AdvanceFloatersAndPushApart();
     AdvanceCharactersAndContacts();
 }
 
@@ -346,7 +346,7 @@ s32 UnkStruct_020e561c::func_v9() {
     mUnk_2950.DrawMarkers();
     SetBothGlobalLights();
     DrawCharacters();
-    func_ov127_0209fff8();
+    DrawFloaters();
     return 1;
 }
 

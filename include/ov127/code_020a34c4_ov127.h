@@ -29,7 +29,7 @@
 class Character;
 typedef void (Character::*Unk020a4bb0Fn)();
 
-class Character : public UnkStruct_0209fd28 {
+class Character : public ContactTarget {
 public:
     Character();
     ~Character();

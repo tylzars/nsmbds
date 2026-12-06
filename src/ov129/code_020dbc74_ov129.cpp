@@ -116,7 +116,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                 if (mPieces[mDraggedPieceIndex].mIsTaken == 0) {
                     isNewlyTaken = 1;
                     mPieces[mDraggedPieceIndex].mIsTaken = 1;
-                    mUnk_0ed8.func_ov127_0209f620();
+                    mUnk_0ed8.StartDropPart();
                 }
             }
             mPieces[mDraggedPieceIndex].mIsDragged = 0;
@@ -260,10 +260,10 @@ void UnkStruct_020def04::StartRankMessage() {
     } else {
         func_ov129_020b91cc(ComputeCounterRankIfLive(func_02046c28()) + 13);
         if (ComputeCounterRankIfLive(func_02046c28()) == 0) {
-            mUnk_0ed8.func_ov127_0209f59c();
+            mUnk_0ed8.StartLikeFileAnm();
             mCenterImageIndex = 0;
         } else {
-            mUnk_0ed8.func_ov127_0209f540();
+            mUnk_0ed8.StartHateFileAnm();
             mCenterImageIndex = 4;
         }
     }

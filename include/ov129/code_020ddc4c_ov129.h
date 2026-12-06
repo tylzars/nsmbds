@@ -51,7 +51,7 @@ public:
     /* 0d6c */ UnkStruct_020bfab8 mUnk_0d6c;
     /* 0e68 */ UnkStruct_02125ae8 mUnk_0e68;
     /* 0ea0 */ UnkStruct_02125ae8 mUnk_0ea0;
-    /* 0ed8 */ UnkStruct_0209f540 mUnk_0ed8;
+    /* 0ed8 */ PartDropper mUnk_0ed8;
     /* 23c8 */ u8 pad_23c8[0x4];
     /* 23cc */ PlayerCycle mPlayerCycle;
     /* 23e0 */ UnkStruct_020391e8 mUnk_23e0;

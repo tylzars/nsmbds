@@ -14,58 +14,58 @@
 #include "code_02059220.h"
 #include "ov130/code_02124a70_ov130.h"
 
-class UnkStruct_0209f188 {
+class FallingPart {
 public:
-    UnkStruct_0209f188();
-    ~UnkStruct_0209f188();
-    void func_ov127_0209f188();
-    void func_ov127_0209f204();
-    void func_ov127_0209f240();
-    void func_ov127_0209f3e8(UnkStruct_02039208 a, UnkStruct_02039208 b);
-    void func_ov127_0209f518(NNSG3dResFileHeader *a);
+    FallingPart();
+    ~FallingPart();
+    void RefreshModelMatrix();
+    void RefreshAndDrawModel();
+    void AdvanceFallAndTumble();
+    void StartFall(UnkStruct_02039208 a, UnkStruct_02039208 b);
+    void InitModelAndDeactivate(NNSG3dResFileHeader *a);
 
-    /* 00 */ UnkStruct_02039208 mUnk_00;
-    /* 10 */ UnkStruct_02039208 mUnk_10;
-    /* 20 */ UnkStruct_02039208 mUnk_20;
-    /* 30 */ UnkStruct_02039208 mUnk_30;
-    /* 40 */ Unk021395d0 mUnk_40;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ UnkStruct_021255fc mUnk_54;
-    /* e4 */ s16 mUnk_e4;
+    /* 00 */ UnkStruct_02039208 mPos;
+    /* 10 */ UnkStruct_02039208 mVelocity;
+    /* 20 */ UnkStruct_02039208 mGravity;
+    /* 30 */ UnkStruct_02039208 mUpAxis;
+    /* 40 */ Unk021395d0 mRotation;
+    /* 50 */ s32 mIsActive;
+    /* 54 */ UnkStruct_021255fc mModel;
+    /* e4 */ s16 mTimer;
     /* e6 */ u8 pad_e6[0x2];
 };
 
-class UnkStruct_0209f540;
-typedef void (UnkStruct_0209f540::*Unk0209f540Fn)();
+class PartDropper;
+typedef void (PartDropper::*Unk0209f540Fn)();
 
-class UnkStruct_0209f540 {
+class PartDropper {
 public:
-    UnkStruct_0209f540();
-    ~UnkStruct_0209f540();
+    PartDropper();
+    ~PartDropper();
     void func_ov127_0209f53c();
-    void func_ov127_0209f540();
+    void StartHateFileAnm();
     void func_ov127_0209f598();
-    void func_ov127_0209f59c();
-    void func_ov127_0209f5f4();
-    void func_ov127_0209f620();
-    void func_ov127_0209f778();
-    void func_ov127_0209f77c();
-    void func_ov127_0209f828();
-    void func_ov127_0209f854();
-    void func_ov127_0209f984();
-    BOOL func_ov127_0209f9f0();
+    void StartLikeFileAnm();
+    void AdvanceDropThenEnterReady();
+    void StartDropPart();
+    void NopHandler();
+    void EnterReadyState();
+    void ClearFallingPartsAndEnterReady();
+    void DrawModelAndFallingParts();
+    void AdvanceHandlerAndFallingParts();
+    BOOL InitModelAndFallingParts();
 
-    /* 00 */ Unk0209f540Fn mUnk_00;
-    /* 08 */ UnkStruct_0209f188 mUnk_08[22];
-    /* 13f8 */ UnkStruct_02125378 mUnk_13f8;
-    /* 14a4 */ UnkStruct_02124a5c mUnk_14a4;
-    /* 14ac */ UnkStruct_02124a5c mUnk_14ac;
-    /* 14b4 */ UnkStruct_021249ec mUnk_14b4;
-    /* 14bc */ UnkStruct_021249ec mUnk_14bc;
-    /* 14c4 */ UnkStruct_021249ec mUnk_14c4;
-    /* 14cc */ UnkStruct_021249ec mUnk_14cc;
+    /* 00 */ Unk0209f540Fn mHandlerFunc;
+    /* 08 */ FallingPart mFallingParts[22];
+    /* 13f8 */ UnkStruct_02125378 mModel;
+    /* 14a4 */ UnkStruct_02124a5c mModelFile;
+    /* 14ac */ UnkStruct_02124a5c mFallingPartModelFile;
+    /* 14b4 */ UnkStruct_021249ec mWaitAnmFile;
+    /* 14bc */ UnkStruct_021249ec mPickAnmFile;
+    /* 14c4 */ UnkStruct_021249ec mLikeAnmFile;
+    /* 14cc */ UnkStruct_021249ec mHateAnmFile;
     /* 14d4 */ UnkStruct_02039208 mUnk_14d4;
     /* 14e4 */ UnkStruct_020391f8 mUnk_14e4;
 };
 
-extern const Vec3 data_ov127_020a6dd0;
+extern const Vec3 gUpVector;

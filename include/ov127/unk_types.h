@@ -224,7 +224,7 @@ extern u32 gDotRowScratch;
 
 extern u8 gTileSlotInUse[2][3];
 
-extern s32 data_ov127_020b8630;
+extern s32 gContactTargetCount;
 
 extern u8 gIsIndicatorShown;
 
@@ -262,28 +262,28 @@ extern s32 gMaxFallVelocityY;
 
 extern s32 gFallGravity;
 
-class UnkStruct_020a04a4;
-extern UnkStruct_020a04a4 *data_ov127_020b8664;
+class Floater;
+extern Floater *gFloaters;
 
-class UnkStruct_0209fd28;
-extern UnkStruct_0209fd28 *data_ov127_020b8714[];
+class ContactTarget;
+extern ContactTarget *gContactTargets[];
 
-extern s32 data_ov127_020b8650;
+extern s32 gStartLayoutIndex;
 extern void *data_ov127_020b8654;
-extern s32 data_ov127_020b86d8[];
+extern s32 gUsedStartRowIndices[];
 
-typedef struct Unk020a710c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ s32 mUnk_10[4];
-    /* 20 */ Vec3 mUnk_20;
-    /* 2c */ s32 mUnk_2c;
-} Unk020a710c;
-extern const Unk020a710c data_ov127_020a710c[][2];
-extern const Unk020a710c data_ov127_020a7cdc[][5];
-extern const Unk020a710c data_ov127_020a746c[][3];
-extern const Unk020a710c data_ov127_020a6e0c[][4];
-extern const MtxFx43 data_ov127_020a6ddc;
+typedef struct FloaterParams {
+    /* 00 */ s32 mStartScale;
+    /* 04 */ Vec3 mStartVelocity;
+    /* 10 */ s32 mBounds[4];
+    /* 20 */ Vec3 mHomePos;
+    /* 2c */ s32 mPatternKind;
+} FloaterParams;
+extern const FloaterParams gEarlyAppearRecords[][2];
+extern const FloaterParams gLateAppearRecords[][5];
+extern const FloaterParams gStartLayouts[][3];
+extern const FloaterParams gRandomStartRecords[][4];
+extern const MtxFx43 gFigureIdentityMatrix;
 
 extern s32 gFallOutCount;
 extern void **gFallMarkerImages;
@@ -460,8 +460,8 @@ public:
     ~UnkStruct_021249ecB();
 };
 
-extern UnkStruct_02124a5cB data_ov127_020b8670;
-extern UnkStruct_021249ecB data_ov127_020b8668;
+extern UnkStruct_02124a5cB gFloaterModelFile;
+extern UnkStruct_021249ecB gFloaterAnmFile;
 extern UnkStruct_02124a5cB gModelFile;
 extern UnkStruct_021249ecB gJumpAnmFile;
 extern UnkStruct_021249ecB gAlternateJumpAnmFile;

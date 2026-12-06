@@ -30,7 +30,7 @@ public:
     void ProjectToScreenInts(Vec3 *a, s32 *b, s32 *c);
     void RefreshMatrices();
     void ResetView();
-    void func_ov127_0209f7d4();
+    void ResetFallingPartsView();
 
     /* 00 */ MtxFx43 mViewMatrix;
     /* 30 */ u8 pad_30[0x30];

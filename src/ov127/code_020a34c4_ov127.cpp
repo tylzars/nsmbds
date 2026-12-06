@@ -169,7 +169,7 @@ void Character::AdvanceLaunchAfterTimer() {
     mPos.y = 0;
     mVelocity.x = mVelocity.x << 1;
     mVelocity.y = gLaunchVelocityY;
-    mUnk_14 = 0;
+    mRequestCode = 0;
     StartRisingMoveWithSound();
 }
 
@@ -204,13 +204,13 @@ void Character::AdvanceRisingMove() {
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
-    } else if (mUnk_14 == 1) {
-        mUnk_14 = 0;
+    } else if (mRequestCode == 1) {
+        mRequestCode = 0;
         mVelocity.y = gRequestLaunchVelocityY;
         StartRisingMoveWithSound();
         return;
-    } else if (mUnk_14 == 2) {
-        mUnk_14 = 0;
+    } else if (mRequestCode == 2) {
+        mRequestCode = 0;
         StartHurtWithPush();
         return;
     }
@@ -261,7 +261,7 @@ void Character::StartFallingMove() {
 void Character::AdvanceFallingMove() {
     s32 hasNewPress;
     s32 horizontalOffset;
-    u16 requestCode = mUnk_14;
+    u16 requestCode = mRequestCode;
     u8 b;
     u8 c;
     u8 touchIndex;
@@ -269,7 +269,7 @@ void Character::AdvanceFallingMove() {
     s32 adjustedRow;
     s32 screenRow;
     if (requestCode == 1) {
-        mUnk_14 = 0;
+        mRequestCode = 0;
         mVelocity.y = gRequestLaunchVelocityY;
         if (mAnimationIndex != 0) {
             mAnimationIndex = 0;
@@ -280,7 +280,7 @@ void Character::AdvanceFallingMove() {
         return;
     }
     if (requestCode == 2) {
-        mUnk_14 = 0;
+        mRequestCode = 0;
         StartHurtWithPush();
         return;
     }
@@ -359,7 +359,7 @@ void Character::AdvanceFallingMove() {
 }
 
 void Character::StartHurtWithPush() {
-    UnkStruct_02039208 offsetFromContact = func_02045b90(&mPos, &mUnk_04);
+    UnkStruct_02039208 offsetFromContact = func_02045b90(&mPos, &mContactPos);
     if (offsetFromContact.func_020458b0() != 0) {
         mVelocity.x = offsetFromContact.x;
         mVelocity.y = offsetFromContact.y;
@@ -400,12 +400,12 @@ void Character::AdvanceHurtTimer() {
         }
         mPos.x = clampedHorizontal;
     }
-    if (mUnk_14 == 1) {
-        mUnk_14 = 0;
+    if (mRequestCode == 1) {
+        mRequestCode = 0;
         mVelocity.y = gRequestLaunchVelocityY;
         StartRisingMoveWithSound();
     } else if (func_0204354c(&mTimer, 0, 1)) {
-        mUnk_14 = 0;
+        mRequestCode = 0;
         if (mVelocity.y > 0) {
             StartRisingMove();
             AdvanceRisingMove();
@@ -510,9 +510,9 @@ BOOL Character::TryInitCharacters(s32 count) {
         gCharacterArray[i].RefreshModelMatrix();
         character = &gCharacterArray[i];
         if (i < 4) {
-            data_ov127_020b8714[i] = character;
+            gContactTargets[i] = character;
         }
-        data_ov127_020b8630++;
+        gContactTargetCount++;
     }
     gMaxFallVelocityY = -0x1e00;
     return 1;
@@ -561,8 +561,8 @@ void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex) {
     s32 i;
     gStartCount = startCount;
     gStartTableIndex = startTableIndex;
-    func_ov127_020a32c0((u32) startCount < 5 ? startCount * 320 + 0x1000
-                                             : (startCount % 5 + startCount / 5) * 640 + 0x1000);
+    RefreshCharacterSpeedsFromSquared((u32) startCount < 5 ? startCount * 320 + 0x1000
+                                                           : (startCount % 5 + startCount / 5) * 640 + 0x1000);
     if (gStartCount % 5 == 0) {
         gCharacterFallsRemaining = gCharacterTotal;
     }

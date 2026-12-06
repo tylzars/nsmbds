@@ -77,8 +77,8 @@ s32 UnkStruct_020def04::func_v0() {
     func_v19(-1);
     data_0208b594 |= 1;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_0ed8.func_ov127_0209f9f0();
-    mUnk_c0.func_ov127_0209f7d4();
+    mUnk_0ed8.InitModelAndFallingParts();
+    mUnk_c0.ResetFallingPartsView();
     gThirdKindX = 128;
     gThirdKindY = 160;
     return TRUE;
@@ -106,7 +106,7 @@ s32 UnkStruct_020def04::func_v6() {
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
-    mUnk_0ed8.func_ov127_0209f984();
+    mUnk_0ed8.AdvanceHandlerAndFallingParts();
     return 1;
 }
 
@@ -198,8 +198,8 @@ s32 UnkStruct_020def04::func_v9() {
             }
         }
     }
-    mUnk_c0.func_ov127_0209f7d4();
-    mUnk_0ed8.func_ov127_0209f854();
+    mUnk_c0.ResetFallingPartsView();
+    mUnk_0ed8.DrawModelAndFallingParts();
     return 1;
 }
 
@@ -210,7 +210,7 @@ void UnkStruct_020def04::func_v19(s32 restartArg) {
         mIsRoundShown = 1;
     } else {
         ReplaceShownKind(-1);
-        mUnk_0ed8.func_ov127_0209f828();
+        mUnk_0ed8.ClearFallingPartsAndEnterReady();
         mRoundIndex += 1;
     }
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);

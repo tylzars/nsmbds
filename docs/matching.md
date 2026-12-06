@@ -107,7 +107,7 @@
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
-  func_ov127_020a2b74, func_ov127_020a2f54, func_ov000_020ac7bc, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
+  StartFromSideDuringPlay, StartFromSideAtGameStart, func_ov000_020ac7bc, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
   UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (func_ov090_021830a4).
@@ -134,7 +134,7 @@
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
   (UnkStruct_020d5a10::PlaceNextPiece).
 - An element of a pointer array loaded again after stores through it, all other code the same -> those reads through the
-  array cast to `u32 *` (UnkStruct_020a04a4::func_ov127_020a0560, UnkStruct_020a04a4::func_ov127_020a07ec;
+  array cast to `u32 *` (Floater::StartSquashOnLandingFromAbove, Floater::StartSquashOrPushOnContact;
   UnkStruct_020e6094::RefreshCellsAndScramble, where one of the two reads is cast and the index is a local).
 - An array element's pointer loaded again for each of several stores -> read through a volatile pointer, the last read
   plain (func_ov129_020c5a38).

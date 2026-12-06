@@ -23,7 +23,7 @@
 class MultiCharacter;
 typedef void (MultiCharacter::*Unk020bf710Fn)();
 
-class MultiCharacter : public UnkStruct_0209fd28 {
+class MultiCharacter : public ContactTarget {
 public:
     virtual UnkStruct_02039208 *func_v0();
     virtual UnkStruct_02039208 *func_v1();
@@ -113,7 +113,7 @@ extern u16 gAmbientColorSecondCamera;
 extern u16 gAmbientColorFirstCamera;
 extern const s32 *gCurrentCharacterPlayerIndices;
 extern s32 gFallsRemaining;
-extern s32 data_ov127_020b8630;
+extern s32 gContactTargetCount;
 
 void StartRiseOrLowerCharactersOffscreen(u8 *riseFlags);
 void PlaceCharactersAndStartLaunch(void);

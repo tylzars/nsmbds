@@ -113,7 +113,7 @@ public:
 
     /* f04 */ Unk020e561cFn mHandlerFunc;
     /* f0c */ MultiCharacter mCharacters[4];
-    /* 136c */ UnkStruct_020a04a4 mUnk_136c[6];
+    /* 136c */ Floater mUnk_136c[6];
     /* 1b64 */ UnkStruct_020e582c mCounterAddTokens[16];
     /* 1ea4 */ UnkStruct_020e5864 mContactAddTokens[8];
     /* 2044 */ UnkStruct_020e589c mContactRemoveTokens[8];

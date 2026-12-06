@@ -15,17 +15,17 @@
 #include "code_02044cc8.h"
 #include "code_0204430c.h"
 
-extern Unk020a04a4Fn data_ov127_020b1b4c;
-extern Unk020a04a4Fn data_ov127_020b1b64;
-extern Unk020a04a4Fn data_ov127_020b1b94;
-extern Unk020a04a4Fn data_ov127_020b1bb4;
-extern Unk020a04a4Fn data_ov127_020b1bbc;
-extern Unk020a04a4Fn data_ov127_020b1bcc;
-extern Unk020a04a4Fn data_ov127_020b1bd4;
-extern Unk020a04a4Fn data_ov127_020b1bdc;
-extern Unk020a04a4Fn data_ov127_020b1be4;
-extern Unk020a04a4Fn data_ov127_020b1bec;
+extern Unk020a04a4Fn gAdvanceApproachAtGameStartFunc;
+extern Unk020a04a4Fn gAdvanceApproachDuringPlayFunc;
+extern Unk020a04a4Fn gNopHandlerFuncForStartFlyAway;
+extern Unk020a04a4Fn gAdvanceVShapeShuttleFunc;
+extern Unk020a04a4Fn gAdvanceFlyAwayThenParkFunc;
+extern Unk020a04a4Fn gAdvanceWaveInPlaceFunc;
+extern Unk020a04a4Fn gAdvanceWaveAcrossFunc;
+extern Unk020a04a4Fn gAdvanceReflectVerticallyFunc;
+extern Unk020a04a4Fn gAdvanceReflectInFixedBoxFunc;
+extern Unk020a04a4Fn gAdvanceSquashFuncForFlyAway;
 
-void func_ov127_020a32c0(s32 a);
-void func_ov127_020a3400();
-void func_ov127_020a3458();
+void RefreshCharacterSpeedsFromSquared(s32 squared);
+void DrawCharactersAndFallMarkers();
+void AdvanceCharactersAndFallMarkers();

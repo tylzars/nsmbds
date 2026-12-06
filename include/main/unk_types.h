@@ -397,9 +397,9 @@ extern s32 gShownPlayerMask;
 
 extern s32 gWasKindOneOrTwoPressed;
 
-extern s32 data_ov127_020b8634;
+extern s32 gIsScorePopupEnabled;
 
-extern s32 data_ov127_020b8640;
+extern s32 gActiveFloaterCount;
 
 extern s16 data_ov130_02137de0;
 
@@ -437,9 +437,9 @@ extern Unk020b3870 *data_ov127_020b3870;
 extern s32 gScreenGap;
 
 typedef struct Unk020b865c Unk020b865c;
-extern Unk020b865c *data_ov127_020b865c;
+extern Unk020b865c *gScore;
 
-extern s32 data_ov127_020b8660;
+extern s32 gFloaterCount;
 
 class Camera;
 extern Camera *data_ov128_0210438c;

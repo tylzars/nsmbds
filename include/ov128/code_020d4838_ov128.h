@@ -101,7 +101,7 @@ public:
 
     /* 2eac */ Unk020d4a54Fn mHandlerFunc;
     /* 2eb4 */ Character mUnk_2eb4[3];
-    /* 31e4 */ UnkStruct_020a04a4 mUnk_31e4[6];
+    /* 31e4 */ Floater mUnk_31e4[6];
     /* 39dc */ UnkStruct_020d4b9c mNumberPopups[16];
     /* 3cdc */ s32 mScrollY;
     /* 3ce0 */ s32 mScrollYPerCall;

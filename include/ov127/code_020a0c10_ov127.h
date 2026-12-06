@@ -12,10 +12,10 @@
 #include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 
-extern Unk020a04a4Fn data_ov127_020b1b34;
-extern Unk020a04a4Fn data_ov127_020b1b3c;
-extern Unk020a04a4Fn data_ov127_020b1b54;
-extern Unk020a04a4Fn data_ov127_020b1b5c;
-extern Unk020a04a4Fn data_ov127_020b1b7c;
-extern Unk020a04a4Fn data_ov127_020b1b84;
-extern Unk020a04a4Fn data_ov127_020b1b8c;
+extern Unk020a04a4Fn gAdvanceReflectInBoundsFunc;
+extern Unk020a04a4Fn gAdvanceDiagonalShuttleFallingFunc;
+extern Unk020a04a4Fn gAdvanceDiagonalShuttleRisingFunc;
+extern Unk020a04a4Fn gAdvanceSquashFunc;
+extern Unk020a04a4Fn gAdvanceDodgeFunc;
+extern Unk020a04a4Fn gAdvanceEdgesCounterclockwiseFunc;
+extern Unk020a04a4Fn gAdvanceEdgesClockwiseFunc;

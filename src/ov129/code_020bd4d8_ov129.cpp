@@ -1198,7 +1198,7 @@ void MultiCharacter::AdvanceLaunchAfterTimer() {
     mPos.y = 0;
     mVelocity.x = mVelocity.x << 1;
     mVelocity.y = gCharacterLaunchVelocityY;
-    mUnk_14 = 0;
+    mRequestCode = 0;
     StartRisingMoveWithSound();
 }
 
@@ -1231,19 +1231,19 @@ void MultiCharacter::AdvanceRisingMove() {
             mModelAndAnimation.func_ov130_021251b0(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
         }
-    } else if (mUnk_14 == 1) {
-        mUnk_14 = 0;
+    } else if (mRequestCode == 1) {
+        mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         StartRisingMoveWithSound();
         return;
-    } else if (mUnk_14 == 2) {
-        mUnk_14 = 0;
+    } else if (mRequestCode == 2) {
+        mRequestCode = 0;
         StartHurtWithPush();
         return;
-    } else if (mUnk_14 == 3) {
+    } else if (mRequestCode == 3) {
         StartRequestedLaunch();
         return;
-    } else if (mUnk_14 == 4) {
+    } else if (mRequestCode == 4) {
         StartHurtInPlace();
         return;
     }
@@ -1321,8 +1321,8 @@ void MultiCharacter::StartFallingMove() {
 }
 
 void MultiCharacter::AdvanceFallingMove() {
-    if (mUnk_14 == 1) {
-        mUnk_14 = 0;
+    if (mRequestCode == 1) {
+        mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         if (mAnimationIndex != 0) {
             mAnimationIndex = 0;
@@ -1332,16 +1332,16 @@ void MultiCharacter::AdvanceFallingMove() {
         StartRisingMoveWithSound();
         return;
     }
-    if (mUnk_14 == 2) {
-        mUnk_14 = 0;
+    if (mRequestCode == 2) {
+        mRequestCode = 0;
         StartHurtWithPush();
         return;
     }
-    if (mUnk_14 == 3) {
+    if (mRequestCode == 3) {
         StartRequestedLaunch();
         return;
     }
-    if (mUnk_14 == 4) {
+    if (mRequestCode == 4) {
         StartHurtInPlace();
         return;
     }
@@ -1423,7 +1423,7 @@ void MultiCharacter::AdvanceFallingMove() {
 }
 
 void MultiCharacter::StartHurtWithPush() {
-    UnkStruct_02039208 direction = func_02045b90(&mPos, &mUnk_04);
+    UnkStruct_02039208 direction = func_02045b90(&mPos, &mContactPos);
     if (direction.func_020458b0() != 0) {
         mVelocity.x = direction.x;
         mVelocity.y = direction.y;
@@ -1464,14 +1464,14 @@ void MultiCharacter::AdvanceHurtTimer() {
         clamped = 442368;
     }
     mPos.x = clamped;
-    if (mUnk_14 == 1) {
-        mUnk_14 = 0;
+    if (mRequestCode == 1) {
+        mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         StartRisingMoveWithSound();
         return;
     }
     if (func_0204354c(&mTimer, 0, 1)) {
-        mUnk_14 = 0;
+        mRequestCode = 0;
         if (mVelocity.y > 0) {
             StartRisingMove();
             AdvanceRisingMove();
@@ -1492,13 +1492,13 @@ void MultiCharacter::AdvanceHurtTimer() {
 }
 
 void MultiCharacter::StartRequestedLaunch() {
-    mUnk_14 = 0;
+    mRequestCode = 0;
     mVelocity.y = gCharacterRequestLaunchVelocityY;
     StartRisingMoveWithSound();
 }
 
 void MultiCharacter::StartHurtInPlace() {
-    mUnk_14 = 0;
+    mRequestCode = 0;
     mModelAndAnimation.func_ov130_021251b0(gCharacterSdownAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
@@ -1644,11 +1644,11 @@ BOOL MultiCharacter::TryInitCharacters(s32 playerCount) {
         gCharacters[i].StartHidden();
         gCharacters[i].RefreshModelMatrix();
         MultiCharacter *character = &gCharacters[i];
-        s32 registeredCount = data_ov127_020b8630;
+        s32 registeredCount = gContactTargetCount;
         if (i < 4) {
-            data_ov127_020b8714[i] = character;
+            gContactTargets[i] = character;
         }
-        data_ov127_020b8630 = registeredCount + 1;
+        gContactTargetCount = registeredCount + 1;
     }
     gCharacterMaxFallVelocityY = -7680;
     gAppearPosY = 0x100000;
@@ -1739,11 +1739,11 @@ void AdvanceCharactersAndContacts(void) {
                                 if (direction.y > 2048) {
                                     UnkStruct_02039208 *v9 = &gCharacters[j].mPos;
                                     MultiCharacter *v10 = &gCharacters[i];
-                                    v10->mUnk_04.x = v9->x;
-                                    v10->mUnk_04.y = v9->y;
-                                    v10->mUnk_04.z = v9->z;
-                                    gCharacters[i].mUnk_14 = 3;
-                                    gCharacters[j].mUnk_14 = 4;
+                                    v10->mContactPos.x = v9->x;
+                                    v10->mContactPos.y = v9->y;
+                                    v10->mContactPos.z = v9->z;
+                                    gCharacters[i].mRequestCode = 3;
+                                    gCharacters[j].mRequestCode = 4;
                                     if (gContactCallback != 0) {
                                         gContactCallback(&gCharacters[i], &gCharacters[j]);
                                     }
@@ -1760,11 +1760,11 @@ void AdvanceCharactersAndContacts(void) {
                                 } else if (direction.y < -2048) {
                                     UnkStruct_02039208 *v11 = &gCharacters[i].mPos;
                                     MultiCharacter *v12 = &gCharacters[j];
-                                    v12->mUnk_04.x = v11->x;
-                                    v12->mUnk_04.y = v11->y;
-                                    v12->mUnk_04.z = v11->z;
-                                    gCharacters[j].mUnk_14 = 3;
-                                    gCharacters[i].mUnk_14 = 4;
+                                    v12->mContactPos.x = v11->x;
+                                    v12->mContactPos.y = v11->y;
+                                    v12->mContactPos.z = v11->z;
+                                    gCharacters[j].mRequestCode = 3;
+                                    gCharacters[i].mRequestCode = 4;
                                     if (gContactCallback != 0) {
                                         gContactCallback(&gCharacters[j], &gCharacters[i]);
                                     }

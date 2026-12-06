@@ -32,8 +32,8 @@ Unk020ff3a8 data_ov128_020ff3a8 = {func_ov128_020d58fc, 346, 346, 1, 12, data_ov
 void UnkStruct_020d4a54::func_v19(s32 a) {
     HideIndicator();
     ResetCharactersAndSpeeds(0, 0);
-    data_ov127_020b8660 = 3;
-    func_ov127_020a027c(0, 0);
+    gFloaterCount = 3;
+    ClearScoreAndStartFloaters(0, 0);
     ClearNumberPopups();
     EnterStartTimer();
 }
@@ -90,11 +90,11 @@ s32 UnkStruct_020d4a54::func_v0() {
     mUnk_2524[1].mCamPos.z = a;
     mUnk_2524[1].mFovAngle = 2048;
     mUnk_2524[1].RefreshMatrices();
-    if (mUnk_31e4->func_ov127_020a0414(6) == 0) {
+    if (mUnk_31e4->TryInitFloaters(6) == 0) {
         return 0;
     }
     mNumberPopups->SetupPool(16);
-    data_ov127_020b8634 = 1;
+    gIsScorePopupEnabled = 1;
     if (mUnk_2eb4->TryInitCharacters(3) == 0) {
         return 0;
     }
@@ -122,7 +122,7 @@ void UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll() {
         PlaceCharactersFromStartTable();
         EnterScroll();
     }
-    func_ov127_020a0050();
+    AdvanceFloatersAndPushApart();
 }
 
 void UnkStruct_020d4a54::EnterScroll() {
@@ -131,10 +131,10 @@ void UnkStruct_020d4a54::EnterScroll() {
 }
 
 void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
-    s32 a = (s32) data_ov127_020b865c;
+    s32 a = (s32) gScore;
     s32 b = 0;
     mScrollY += mScrollYPerCall;
-    switch (data_ov127_020b8640) {
+    switch (gActiveFloaterCount) {
         case 0:
             b = 1;
             break;
@@ -149,40 +149,40 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
             }
             break;
     }
-    if (b != 0 && data_ov127_020b8640 < data_ov127_020b8660) {
-        if ((s32) data_ov127_020b865c > 9) {
-            func_ov127_0209ff10();
+    if (b != 0 && gActiveFloaterCount < gFloaterCount) {
+        if ((s32) gScore > 9) {
+            StartParkedFloaterFromLateRecords();
         } else {
-            func_ov127_0209fe2c();
+            StartParkedFloaterFromEarlyRecords();
         }
-        mTimer = 240 - (s32) data_ov127_020b865c * 6;
+        mTimer = 240 - (s32) gScore * 6;
         s32 e = mTimer;
         if (e < 60) {
             e = 60;
         }
         mTimer = e;
-        s32 c = ((s32) data_ov127_020b865c << 4) + 5632;
+        s32 c = ((s32) gScore << 4) + 5632;
         if (c > 8704) {
             c = 8704;
         }
-        func_ov127_020a32c0(c);
+        RefreshCharacterSpeedsFromSquared(c);
     }
-    func_ov127_020a0050();
-    func_ov127_020a3458();
-    if (a != (s32) data_ov127_020b865c) {
-        switch ((s32) data_ov127_020b865c) {
+    AdvanceFloatersAndPushApart();
+    AdvanceCharactersAndFallMarkers();
+    if (a != (s32) gScore) {
+        switch ((s32) gScore) {
             case 3:
-                data_ov127_020b8660 = 4;
+                gFloaterCount = 4;
                 mUnk_b2 = 0;
                 break;
             case 17:
-                data_ov127_020b8660 = 5;
+                gFloaterCount = 5;
                 break;
             case 27:
-                data_ov127_020b8660 = 6;
+                gFloaterCount = 6;
                 break;
         }
-        SetLatestValueAndBeatBestIfLive((u32) data_ov127_020b865c);
+        SetLatestValueAndBeatBestIfLive((u32) gScore);
     }
     if (gCharacterFallsRemaining != 0) {
         return;
@@ -197,25 +197,25 @@ void UnkStruct_020d4a54::EnterScrollThenFinish() {
 
 void UnkStruct_020d4a54::AdvanceScrollThenEnterFinish() {
     mScrollY += mScrollYPerCall;
-    func_ov127_020a0050();
-    func_ov127_020a3458();
+    AdvanceFloatersAndPushApart();
+    AdvanceCharactersAndFallMarkers();
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         return;
     }
     StartLowerCharactersOffscreen();
-    func_ov127_0209fdd4();
+    StartAllFloatersFlyAway();
     mHandlerFunc = &UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone;
 }
 
 void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
-    if (IsEveryCharacterHidden() != 0 && func_ov127_0209fd4c() != 0) {
-        SetLatestValueAndBeatBestIfLive((u32) data_ov127_020b865c);
+    if (IsEveryCharacterHidden() != 0 && IsEveryFloaterParked() != 0) {
+        SetLatestValueAndBeatBestIfLive((u32) gScore);
         func_ov128_020ba26c(18);
         mUnk_b2 = 0;
         mHandlerFunc = &UnkStruct_020d4a54::NopHandler;
     }
-    func_ov127_020a0050();
-    func_ov127_020a3458();
+    AdvanceFloatersAndPushApart();
+    AdvanceCharactersAndFallMarkers();
 }
 
 void UnkStruct_020d4a54::NopHandler() {}
@@ -246,11 +246,11 @@ void SetupGlobalLights(void) {
 }
 
 s32 UnkStruct_020d4a54::func_v9() {
-    DrawNumberAndEntry((s32) data_ov127_020b865c, 4);
+    DrawNumberAndEntry((s32) gScore, 4);
     DrawNumberPopups();
     SetupGlobalLights();
-    func_ov127_020a3400();
-    func_ov127_0209fff8();
+    DrawCharactersAndFallMarkers();
+    DrawFloaters();
     if (gCurrentCameraIndex == 1) {
         s32 a = gCharacterFallsRemaining;
         s32 y;

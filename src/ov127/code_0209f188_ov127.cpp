@@ -3,78 +3,78 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0209f188::UnkStruct_0209f188() {}
+FallingPart::FallingPart() {}
 
-UnkStruct_0209f540::UnkStruct_0209f540()
-    : mUnk_14a4(0xcf03), mUnk_14ac(0xcf00), mUnk_14b4(0xcf05), mUnk_14bc(0xcf04), mUnk_14c4(0xcf02), mUnk_14cc(0xcf01) {
+PartDropper::PartDropper()
+    : mModelFile(0xcf03), mFallingPartModelFile(0xcf00), mWaitAnmFile(0xcf05), mPickAnmFile(0xcf04),
+      mLikeAnmFile(0xcf02), mHateAnmFile(0xcf01) {}
+
+PartDropper::~PartDropper() {
+    func_0204430c(&mModelFile);
+    func_0204430c(&mFallingPartModelFile);
+    func_0204430c(&mWaitAnmFile);
+    func_0204430c(&mPickAnmFile);
+    func_0204430c(&mLikeAnmFile);
+    func_0204430c(&mHateAnmFile);
 }
 
-UnkStruct_0209f540::~UnkStruct_0209f540() {
-    func_0204430c(&mUnk_14a4);
-    func_0204430c(&mUnk_14ac);
-    func_0204430c(&mUnk_14b4);
-    func_0204430c(&mUnk_14bc);
-    func_0204430c(&mUnk_14c4);
-    func_0204430c(&mUnk_14cc);
-}
+FallingPart::~FallingPart() {}
 
-UnkStruct_0209f188::~UnkStruct_0209f188() {}
-
-BOOL UnkStruct_0209f540::func_ov127_0209f9f0() {
-    NNSG3dResFileHeader *a = func_ov130_02124a00(&mUnk_14a4);
-    Unk0205a70c *b = func_ov130_021249cc(&mUnk_14b4);
-    func_ov130_021249cc(&mUnk_14bc);
-    func_ov130_021249cc(&mUnk_14c4);
-    func_ov130_021249cc(&mUnk_14cc);
-    mUnk_13f8.func_ov130_021252a4(a, b, 0, 0, 0);
-    func_ov127_0209f77c();
-    NNSG3dResFileHeader *c = func_ov130_02124a00(&mUnk_14ac);
+BOOL PartDropper::InitModelAndFallingParts() {
+    NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&mModelFile);
+    Unk0205a70c *waitFileAnm = func_ov130_021249cc(&mWaitAnmFile);
+    func_ov130_021249cc(&mPickAnmFile);
+    func_ov130_021249cc(&mLikeAnmFile);
+    func_ov130_021249cc(&mHateAnmFile);
+    mModel.func_ov130_021252a4(modelResource, waitFileAnm, 0, 0, 0);
+    EnterReadyState();
+    NNSG3dResFileHeader *partModelResource = func_ov130_02124a00(&mFallingPartModelFile);
     s32 i;
     for (i = 0; i < 22; i++) {
-        mUnk_08[i].func_ov127_0209f518(c);
-        mUnk_08[i].mUnk_50 = 0;
+        mFallingParts[i].InitModelAndDeactivate(partModelResource);
+        mFallingParts[i].mIsActive = 0;
     }
     return 1;
 }
 
-void UnkStruct_0209f540::func_ov127_0209f984() {
+void PartDropper::AdvanceHandlerAndFallingParts() {
     s32 i;
-    (this->*mUnk_00)();
-    mUnk_13f8.mUnk_90.func_0201feb8();
+    (this->*mHandlerFunc)();
+    mModel.mUnk_90.func_0201feb8();
     for (i = 0; i < 22; i++) {
-        if (mUnk_08[i].mUnk_50 != 0) {
-            mUnk_08[i].func_ov127_0209f240();
+        if (mFallingParts[i].mIsActive != 0) {
+            mFallingParts[i].AdvanceFallAndTumble();
         }
     }
 }
 
-void UnkStruct_0209f540::func_ov127_0209f854() {
+void PartDropper::DrawModelAndFallingParts() {
     s32 i;
-    UnkStruct_02039208 v(0, 0, -0xff8);
-    v.func_02045808(0);
-    v.func_02045760(0x600);
-    NNS_G3dGlbLightVector(0, v.x, v.y, v.z);
+    UnkStruct_02039208 lightDirection(0, 0, -0xff8);
+    lightDirection.func_02045808(0);
+    lightDirection.func_02045760(0x600);
+    NNS_G3dGlbLightVector(0, lightDirection.x, lightDirection.y, lightDirection.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    NNS_G3dMdlSetMdlDiffAll(mUnk_13f8.mUnk_58, 0x2bff);
-    NNS_G3dMdlSetMdlAmbAll(mUnk_13f8.mUnk_58, 0x1211);
-    mUnk_13f8.mUnk_60 = data_ov127_020a6ddc;
-    mUnk_13f8.func_v3(0);
+    NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x2bff);
+    NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, 0x1211);
+    mModel.mUnk_60 = gFigureIdentityMatrix;
+    mModel.func_v3(0);
     for (i = 0; i < 22; i++) {
-        if (mUnk_08[i].mUnk_50 != 0) {
-            mUnk_08[i].func_ov127_0209f204();
+        if (mFallingParts[i].mIsActive != 0) {
+            mFallingParts[i].RefreshAndDrawModel();
         }
     }
 }
 
-void UnkStruct_0209f540::func_ov127_0209f828() {
+void PartDropper::ClearFallingPartsAndEnterReady() {
     s32 i;
     for (i = 0; i < 22; i++) {
-        mUnk_08[i].mUnk_50 = 0;
+        mFallingParts[i].mIsActive = 0;
     }
-    func_ov127_0209f77c();
+    EnterReadyState();
 }
 
-void Camera::func_ov127_0209f7d4() {
+void Camera::ResetFallingPartsView() {
     mCamTarget.x = 0x1b000;
     mCamTarget.y = 0x17600;
     mCamTarget.z = -0x22f00;
@@ -85,80 +85,80 @@ void Camera::func_ov127_0209f7d4() {
     RefreshMatrices();
 }
 
-void UnkStruct_0209f540::func_ov127_0209f77c() {
-    mUnk_13f8.func_ov130_021251b0(mUnk_14b4.mUnk_04, 0, 0, 0x800, 0);
-    mUnk_00 = &UnkStruct_0209f540::func_ov127_0209f778;
+void PartDropper::EnterReadyState() {
+    mModel.func_ov130_021251b0(mWaitAnmFile.mUnk_04, 0, 0, 0x800, 0);
+    mHandlerFunc = &PartDropper::NopHandler;
 }
 
-void UnkStruct_0209f540::func_ov127_0209f778() {}
+void PartDropper::NopHandler() {}
 
-void UnkStruct_0209f540::func_ov127_0209f620() {
+void PartDropper::StartDropPart() {
     s32 i;
-    mUnk_13f8.func_ov130_021251b0(mUnk_14bc.mUnk_04, 0, 0x40000000, 0x800, 0);
-    mUnk_13f8.mUnk_90.mUnk_04 = 0;
+    mModel.func_ov130_021251b0(mPickAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.mUnk_90.mUnk_04 = 0;
     for (i = 0; i < 22; i++) {
-        if (mUnk_08[i].mUnk_50 != 0) {
+        if (mFallingParts[i].mIsActive != 0) {
             continue;
         }
-        UnkStruct_02039208 v1(0x2000, 0xa000, 0x1000);
-        UnkStruct_02039208 v2(0x600, 0xa00, 0xa00);
-        v2.x = v2.x + (func_0200e6a4() >> 2);
-        v2.y = v2.y + (func_0200e6a4() >> 2);
-        v2.z = v2.z + (func_0200e6a4() >> 2);
-        mUnk_08[i].func_ov127_0209f3e8(v1, v2);
+        UnkStruct_02039208 startPos(0x2000, 0xa000, 0x1000);
+        UnkStruct_02039208 startVelocity(0x600, 0xa00, 0xa00);
+        startVelocity.x = startVelocity.x + (func_0200e6a4() >> 2);
+        startVelocity.y = startVelocity.y + (func_0200e6a4() >> 2);
+        startVelocity.z = startVelocity.z + (func_0200e6a4() >> 2);
+        mFallingParts[i].StartFall(startPos, startVelocity);
         break;
     }
-    mUnk_00 = &UnkStruct_0209f540::func_ov127_0209f5f4;
+    mHandlerFunc = &PartDropper::AdvanceDropThenEnterReady;
 }
 
-void UnkStruct_0209f540::func_ov127_0209f5f4() {
-    if (mUnk_13f8.mUnk_90.func_0201fe34()) {
-        func_ov127_0209f77c();
+void PartDropper::AdvanceDropThenEnterReady() {
+    if (mModel.mUnk_90.func_0201fe34()) {
+        EnterReadyState();
     }
 }
 
-const MtxFx43 data_ov127_020a6ddc = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
+const MtxFx43 gFigureIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
 
-void UnkStruct_0209f540::func_ov127_0209f59c() {
-    mUnk_13f8.func_ov130_021251b0(mUnk_14c4.mUnk_04, 0, 0x40000000, 0x800, 0);
-    mUnk_00 = &UnkStruct_0209f540::func_ov127_0209f598;
+void PartDropper::StartLikeFileAnm() {
+    mModel.func_ov130_021251b0(mLikeAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mHandlerFunc = &PartDropper::func_ov127_0209f598;
 }
 
-void UnkStruct_0209f540::func_ov127_0209f598() {}
+void PartDropper::func_ov127_0209f598() {}
 
-void UnkStruct_0209f540::func_ov127_0209f540() {
-    mUnk_13f8.func_ov130_021251b0(mUnk_14cc.mUnk_04, 0, 0x40000000, 0x800, 0);
-    mUnk_00 = &UnkStruct_0209f540::func_ov127_0209f53c;
+void PartDropper::StartHateFileAnm() {
+    mModel.func_ov130_021251b0(mHateAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mHandlerFunc = &PartDropper::func_ov127_0209f53c;
 }
 
-void UnkStruct_0209f540::func_ov127_0209f53c() {}
+void PartDropper::func_ov127_0209f53c() {}
 
-const Vec3 data_ov127_020a6dd0 = {0, 0x1000, 0};
+const Vec3 gUpVector = {0, 0x1000, 0};
 
-void UnkStruct_0209f188::func_ov127_0209f518(NNSG3dResFileHeader *a) {
-    mUnk_54.func_ov130_021255a4(a, 0, 0);
-    mUnk_50 = 0;
+void FallingPart::InitModelAndDeactivate(NNSG3dResFileHeader *modelResource) {
+    mModel.func_ov130_021255a4(modelResource, 0, 0);
+    mIsActive = 0;
 }
 
-void UnkStruct_0209f188::func_ov127_0209f3e8(UnkStruct_02039208 a, UnkStruct_02039208 b) {
-    static UnkStruct_02039208 v(0, 0x1000, 0);
-    mUnk_00.x = a.x;
-    mUnk_00.y = a.y;
-    mUnk_00.z = a.z;
-    mUnk_10.x = b.x;
-    mUnk_10.y = b.y;
-    mUnk_10.z = b.z;
-    mUnk_20.x = 0;
-    mUnk_20.y = -0x40;
-    mUnk_20.z = 0;
-    mUnk_e4 = 0xb4;
-    mUnk_30.x = v.x;
-    mUnk_30.y = v.y;
-    mUnk_30.z = v.z;
-    mUnk_30.func_02045808((s16) func_0200e6f4());
-    mUnk_40 = data_ov130_021395d0;
-    func_ov130_02137528(&mUnk_40, &v, &mUnk_30);
-    mUnk_50 = 1;
+void FallingPart::StartFall(UnkStruct_02039208 startPos, UnkStruct_02039208 startVelocity) {
+    static UnkStruct_02039208 upDirection(0, 0x1000, 0);
+    mPos.x = startPos.x;
+    mPos.y = startPos.y;
+    mPos.z = startPos.z;
+    mVelocity.x = startVelocity.x;
+    mVelocity.y = startVelocity.y;
+    mVelocity.z = startVelocity.z;
+    mGravity.x = 0;
+    mGravity.y = -0x40;
+    mGravity.z = 0;
+    mTimer = 0xb4;
+    mUpAxis.x = upDirection.x;
+    mUpAxis.y = upDirection.y;
+    mUpAxis.z = upDirection.z;
+    mUpAxis.func_02045808((s16) func_0200e6f4());
+    mRotation = data_ov130_021395d0;
+    func_ov130_02137528(&mRotation, &upDirection, &mUpAxis);
+    mIsActive = 1;
 }
 
 static inline void func_ov127_0209f240_inline(UnkStruct_02039208 *a, Vec3 *b) {
@@ -173,49 +173,49 @@ static inline s32 func_ov127_0209f240_inlineC(UnkStruct_02039208 *a, Vec3 *b) {
     return VEC_DotProduct(a, b);
 }
 
-void UnkStruct_0209f188::func_ov127_0209f240() {
-    s32 a;
-    s32 d;
-    if (func_0204354c(&mUnk_e4, 0, 1)) {
-        mUnk_50 = 0;
+void FallingPart::AdvanceFallAndTumble() {
+    s32 windStrength;
+    s32 facingDot;
+    if (func_0204354c(&mTimer, 0, 1)) {
+        mIsActive = 0;
         return;
     }
-    func_ov127_0209f240_inline(&mUnk_00, &mUnk_10);
-    mUnk_20.y = -0x40;
-    func_ov127_0209f240_inline(&mUnk_10, &mUnk_20);
-    a = data_02080304[(((u16) (mUnk_00.y >> 1)) >> 4) * 2];
-    UnkStruct_02039208 t1(a, 0, a);
-    t1.func_02045abc(0x400);
-    UnkStruct_02039208 t2 = func_02045bdc(&mUnk_10, &t1);
-    d = func_ov127_0209f240_inlineC(&mUnk_30, &t2);
-    UnkStruct_02039208 t3 = mUnk_30.func_02045b24(d);
-    t3.func_02045abc(0x300);
-    func_ov127_0209f240_inlineB(&mUnk_10, &t3);
-    UnkStruct_02039208 t4(t2.x, t2.y, t2.z);
-    if (t4.func_020458b0()) {
-        Unk021395d0 q2;
-        Unk021395d0 q = data_ov130_021395d0;
-        func_ov130_02137528(&q2, &mUnk_30, &t4);
-        q.func_ov130_021376f8(&q2, 0x200, &q);
-        q.func_ov130_02137b44();
-        mUnk_40.func_ov130_021377e8(&q, &mUnk_40);
+    func_ov127_0209f240_inline(&mPos, &mVelocity);
+    mGravity.y = -0x40;
+    func_ov127_0209f240_inline(&mVelocity, &mGravity);
+    windStrength = data_02080304[(((u16) (mPos.y >> 1)) >> 4) * 2];
+    UnkStruct_02039208 windVector(windStrength, 0, windStrength);
+    windVector.func_02045abc(0x400);
+    UnkStruct_02039208 velocityWithWind = func_02045bdc(&mVelocity, &windVector);
+    facingDot = func_ov127_0209f240_inlineC(&mUpAxis, &velocityWithWind);
+    UnkStruct_02039208 dragVector = mUpAxis.func_02045b24(facingDot);
+    dragVector.func_02045abc(0x300);
+    func_ov127_0209f240_inlineB(&mVelocity, &dragVector);
+    UnkStruct_02039208 airflowVector(velocityWithWind.x, velocityWithWind.y, velocityWithWind.z);
+    if (airflowVector.func_020458b0()) {
+        Unk021395d0 airflowRotation;
+        Unk021395d0 stepRotation = data_ov130_021395d0;
+        func_ov130_02137528(&airflowRotation, &mUpAxis, &airflowVector);
+        stepRotation.func_ov130_021376f8(&airflowRotation, 0x200, &stepRotation);
+        stepRotation.func_ov130_02137b44();
+        mRotation.func_ov130_021377e8(&stepRotation, &mRotation);
     }
 }
 
-void UnkStruct_0209f188::func_ov127_0209f204() {
-    Vec3 v;
-    func_ov127_0209f188();
-    v.z = 0x1000;
-    v.y = 0x1000;
-    v.x = 0x1000;
-    mUnk_54.func_v3(&v);
+void FallingPart::RefreshAndDrawModel() {
+    Vec3 scale;
+    RefreshModelMatrix();
+    scale.z = 0x1000;
+    scale.y = 0x1000;
+    scale.x = 0x1000;
+    mModel.func_v3(&scale);
 }
 
-void UnkStruct_0209f188::func_ov127_0209f188() {
-    MtxFx43 m;
-    func_ov130_021379bc(&mUnk_40, &m);
-    MTX_MultVec33(&data_ov127_020a6dd0, (MtxFx33 *) &m, &mUnk_30);
-    func_02044814(&data_0208b6e8, mUnk_00.x, mUnk_00.y, mUnk_00.z);
-    MTX_Concat43(&m, &data_0208b6e8, &data_0208b6e8);
-    mUnk_54.mUnk_60 = data_0208b6e8;
+void FallingPart::RefreshModelMatrix() {
+    MtxFx43 rotationMatrix;
+    func_ov130_021379bc(&mRotation, &rotationMatrix);
+    MTX_MultVec33(&gUpVector, (MtxFx33 *) &rotationMatrix, &mUpAxis);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    MTX_Concat43(&rotationMatrix, &data_0208b6e8, &data_0208b6e8);
+    mModel.mUnk_60 = data_0208b6e8;
 }
