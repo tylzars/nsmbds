@@ -24,7 +24,7 @@ s32 UnkStruct_02189604::func_v3() {
 }
 
 s32 UnkStruct_02189604::func_v9() {
-    mUnk_4a0.func_ov010_020cc2f8();
+    mUnk_4a0.Draw();
     if (mUnk_a8c == 0) {
         UnkStruct_02039208 v1 = mUnk_5c;
         UnkStruct_020391f8 v2 = mUnk_9c;
@@ -48,10 +48,10 @@ BOOL UnkStruct_02189604::func_v20() {
     if (mUnk_a7c != 0) {
         mUnk_a7c = mUnk_a7c - 1;
     }
-    mUnk_4a0.func_ov010_020cc400();
+    mUnk_4a0.Update();
     UnkStruct_020391e8 v1;
     u16 v2;
-    mUnk_4a0.func_ov010_020cc32c(&v1.mUnk_04, &v1.mUnk_08, &v2, 0x1000);
+    mUnk_4a0.GetPointPastEndAndAngle(&v1.mUnk_04, &v1.mUnk_08, &v2, 0x1000);
     mUnk_5c.x = v1.mUnk_04;
     mUnk_5c.y = v1.mUnk_08;
     AdvanceCurrentFuncOrDefault();
@@ -98,7 +98,7 @@ s32 UnkStruct_02189604::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     u32 v1 = mUnk_08;
-    if (func_ov010_020cdc4c(mUnk_a50.mUnk_04, mUnk_a50.mUnk_08) != 0) {
+    if (GetPointValue(mUnk_a50.mUnk_04, mUnk_a50.mUnk_08) != 0) {
         mUnk_a6c = 0;
     } else {
         mUnk_a6c = v1 & 0x1f;
@@ -114,7 +114,7 @@ s32 UnkStruct_02189604::func_v0() {
     }
     mUnk_5c.y += 0x80000;
     UnkStruct_02039208 v3(mUnk_5c.x, mUnk_5c.y + 0x8000, mUnk_5c.z);
-    mUnk_4a0.func_ov010_020cc420(&v3, 1);
+    mUnk_4a0.InitAtPosition(&v3, 1);
     if (v2 != 0) {
         mUnk_a74 = 0x4800;
     } else {
@@ -125,7 +125,7 @@ s32 UnkStruct_02189604::func_v0() {
     mUnk_4a0.mUnk_480 = mUnk_a74;
     UnkStruct_020391e8 v4;
     u16 v5;
-    mUnk_4a0.func_ov010_020cc32c(&v4.mUnk_04, &v4.mUnk_08, &v5, 0x1000);
+    mUnk_4a0.GetPointPastEndAndAngle(&v4.mUnk_04, &v4.mUnk_08, &v5, 0x1000);
     mUnk_5c.x = v4.mUnk_04;
     mUnk_5c.y = v4.mUnk_08;
     mUnk_a34.x = mUnk_ec.x;
@@ -406,7 +406,7 @@ void UnkStruct_02189604::func_ov098_021875e4() {
         v3 = 0;
     }
     mUnk_9c0 = func_ov000_0209e49c(&v1, mUnk_a6c, mUnk_a99, v3 | (v2 << 18), 0, 0)->mUnk_004;
-    func_ov010_020cdb80(mUnk_a50.mUnk_04, mUnk_a50.mUnk_08, 1);
+    SetPointValue(mUnk_a50.mUnk_04, mUnk_a50.mUnk_08, 1);
     if (mUnk_a6c == 3) {
         data_ov000_020cad40->func_ov000_020af844(mUnk_a44.mUnk_04, mUnk_a44.mUnk_08);
     }

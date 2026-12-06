@@ -69,7 +69,7 @@ BOOL UnkStruct_02175574::func_v20() {
 
 s32 UnkStruct_02175574::func_v0() {
     mUnk_48a = 0;
-    u32 v1 = func_ov010_020cdc4c(mUnk_5c.x, mUnk_5c.y) & 0xf;
+    u32 v1 = GetPointValue(mUnk_5c.x, mUnk_5c.y) & 0xf;
     if (v1 >= 3) {
         return FALSE;
     }
@@ -126,10 +126,10 @@ BOOL UnkStruct_02175574::func_ov057_02172b30(s32 a) {
             }
             u32 v5 = v4 & 0xf;
             mUnk_489 = v5;
-            u32 v6 = func_ov010_020cdc4c(mUnk_5c.x, mUnk_5c.y);
+            u32 v6 = GetPointValue(mUnk_5c.x, mUnk_5c.y);
             v6 = v6 & ~0xf;
             v6 = v6 | v5;
-            func_ov010_020cdb80(mUnk_5c.x, mUnk_5c.y, v6);
+            SetPointValue(mUnk_5c.x, mUnk_5c.y, v6);
             if (v5 < 3) {
                 SetCurrentFunc(data_ov057_02175558, 0);
             } else {

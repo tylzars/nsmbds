@@ -15,8 +15,8 @@ void UnkStruct_020cd5c8::func_ov010_020cd420() {
     s32 k;
     s64 s = data_02080304[(s32) (i * 2)];
     k = (s64) data_02080304[i * 2 + 1];
-    mUnk_90.mUnk_04 = (s32) ((s64) ((s64) r) * k + 0x800 >> 12);
-    mUnk_90.mUnk_08 = (s32) ((s64) r * s + 0x800 >> 12);
+    mEndOffset.mUnk_04 = (s32) ((s64) ((s64) r) * k + 0x800 >> 12);
+    mEndOffset.mUnk_08 = (s32) ((s64) r * s + 0x800 >> 12);
     s32 w = mUnk_9c >> 1;
     s32 q = (s32) ((s64) w * (s64) w + 0x800 >> 12) - (s32) ((r >> 1) * (s64) (r >> 1) + 0x800 >> 12);
     if (q < 0) {
@@ -26,21 +26,21 @@ void UnkStruct_020cd5c8::func_ov010_020cd420() {
     if (mUnk_a6 & 1) {
         v = -v;
     }
-    mUnk_00[1].mUnk_04 = (s32) ((s64) v * s + 0x800 >> 12);
-    mUnk_00[1].mUnk_08 = (s32) ((s64) v * -k + 0x800 >> 12);
-    mUnk_00[1].mUnk_04 = mUnk_00[1].mUnk_04 + (mUnk_90.mUnk_04 >> 1);
-    mUnk_00[1].mUnk_08 = mUnk_00[1].mUnk_08 + (mUnk_90.mUnk_08 >> 1);
-    mUnk_00[0].mUnk_04 = -mUnk_00[1].mUnk_04;
-    mUnk_00[0].mUnk_08 = -mUnk_00[1].mUnk_08;
+    mControlPoints[1].mUnk_04 = (s32) ((s64) v * s + 0x800 >> 12);
+    mControlPoints[1].mUnk_08 = (s32) ((s64) v * -k + 0x800 >> 12);
+    mControlPoints[1].mUnk_04 = mControlPoints[1].mUnk_04 + (mEndOffset.mUnk_04 >> 1);
+    mControlPoints[1].mUnk_08 = mControlPoints[1].mUnk_08 + (mEndOffset.mUnk_08 >> 1);
+    mControlPoints[0].mUnk_04 = -mControlPoints[1].mUnk_04;
+    mControlPoints[0].mUnk_08 = -mControlPoints[1].mUnk_08;
     {
-        UnkStruct_020391e8 g = func_02045fb8(&mUnk_90, &mUnk_00[1].mUnk_04);
-        mUnk_00[2].mUnk_04 = g.mUnk_04;
-        mUnk_00[2].mUnk_08 = g.mUnk_08;
+        UnkStruct_020391e8 g = func_02045fb8(&mEndOffset, &mControlPoints[1].mUnk_04);
+        mControlPoints[2].mUnk_04 = g.mUnk_04;
+        mControlPoints[2].mUnk_08 = g.mUnk_08;
     }
-    mUnk_00[2].mUnk_04 = mUnk_00[2].mUnk_04 << 1;
-    mUnk_00[2].mUnk_08 = mUnk_00[2].mUnk_08 << 1;
-    mUnk_00[2].mUnk_04 = mUnk_00[2].mUnk_04 + mUnk_00[1].mUnk_04;
-    mUnk_00[2].mUnk_08 = mUnk_00[2].mUnk_08 + mUnk_00[1].mUnk_08;
+    mControlPoints[2].mUnk_04 = mControlPoints[2].mUnk_04 << 1;
+    mControlPoints[2].mUnk_08 = mControlPoints[2].mUnk_08 << 1;
+    mControlPoints[2].mUnk_04 = mControlPoints[2].mUnk_04 + mControlPoints[1].mUnk_04;
+    mControlPoints[2].mUnk_08 = mControlPoints[2].mUnk_08 + mControlPoints[1].mUnk_08;
 }
 
 void UnkStruct_020cd5c8::func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d) {
@@ -51,11 +51,12 @@ void UnkStruct_020cd5c8::func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d) {
     func_ov010_020cd420();
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
-    UnkStruct_020391e8 *e = func_ov010_020f4800((UnkStruct_020391e8 *) this, &mUnk_00[3], &mUnk_00[3], 8, 0x200);
-    s32 z = a->z;
-    s32 y = a->y;
-    s32 x = a->x;
+void UnkStruct_020cd5c8::DrawCurveStripAt(UnkStruct_02039208 *position) {
+    UnkStruct_020391e8 *e =
+        func_ov010_020f4800((UnkStruct_020391e8 *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
+    s32 z = position->z;
+    s32 y = position->y;
+    s32 x = position->x;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
@@ -67,7 +68,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
-    UnkStruct_020391e8 *p = &mUnk_00[3];
+    UnkStruct_020391e8 *p = &mControlPoints[3];
     s32 x0 = p->mUnk_04;
     s32 f = x0 + 0x1000;
     s32 g = p->mUnk_08 + 0x80000;
@@ -85,10 +86,10 @@ void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020ccb50::func_ov010_020cd14c() {
-    UnkStruct_020391e8 *e = func_ov010_020f4800(mUnk_00, &mUnk_00[4], &mUnk_00[4], 4, 0x400);
+void UnkStruct_020ccb50::DrawCurveStrip() {
+    UnkStruct_020391e8 *e = func_ov010_020f4800(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
     reg_G3_BEGIN_VTXS = 3;
-    UnkStruct_020391e8 *p = &mUnk_00[4];
+    UnkStruct_020391e8 *p = &mControlPoints[4];
     s32 a = p->mUnk_04 + 0x1000;
     s32 y = p->mUnk_08 + 0x80000;
     u16 h = (u16) ((s16) (y >> 5));
@@ -110,13 +111,13 @@ void UnkStruct_020ccb50::func_ov010_020cd09c() {
     reg_G3_VTX_16 = 0x40000080;
     reg_G3_VTX_16 = 0;
     reg_G3_VTX_XY = 0x4000ff80;
-    u16 h = (s16) (mUnk_ac.y >> 5);
-    reg_G3_VTX_XY = (u16) ((s16) ((mUnk_ac.x - 0x1000) >> 5)) | (h << 16);
-    reg_G3_VTX_XY = (u16) ((s16) ((mUnk_ac.x + 0x1000) >> 5)) | (h << 16);
+    u16 h = (s16) (mOffset.y >> 5);
+    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x - 0x1000) >> 5)) | (h << 16);
+    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x + 0x1000) >> 5)) | (h << 16);
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020ccb50::func_ov010_020cd098() {}
+void UnkStruct_020ccb50::NopUpdate() {}
 
 void UnkStruct_020ccb50::func_ov010_020ccfc0() {
     s32 a = mUnk_cc + 0x400;
@@ -132,8 +133,8 @@ void UnkStruct_020ccb50::func_ov010_020ccfc0() {
     mUnk_d0 = b;
     mUnk_cc = a;
     s32 i = (u16) (mUnk_dc - 0x4000) >> 4;
-    mUnk_ac.x = MUL_FIXED12_ROUNDED(b, data_02080304[i * 2 + 1]);
-    mUnk_ac.y = MUL_FIXED12_ROUNDED(b, data_02080304[i * 2]);
+    mOffset.x = MUL_FIXED12_ROUNDED(b, data_02080304[i * 2 + 1]);
+    mOffset.y = MUL_FIXED12_ROUNDED(b, data_02080304[i * 2]);
 }
 
 void UnkStruct_020ccb50::func_ov010_020ccf1c() {
@@ -145,8 +146,8 @@ void UnkStruct_020ccb50::func_ov010_020ccf1c() {
     mUnk_dc = m;
     mUnk_d0 = mUnk_d4;
     s32 d = mUnk_d0;
-    mUnk_ac.x = MUL_FIXED12_ROUNDED(d, data_02080304[j * 2 + 1]);
-    mUnk_ac.y = MUL_FIXED12_ROUNDED(d, data_02080304[j * 2]);
+    mOffset.x = MUL_FIXED12_ROUNDED(d, data_02080304[j * 2 + 1]);
+    mOffset.y = MUL_FIXED12_ROUNDED(d, data_02080304[j * 2]);
 }
 
 void UnkStruct_020ccb50::func_ov010_020cccf8() {
@@ -158,18 +159,18 @@ void UnkStruct_020ccb50::func_ov010_020cccf8() {
     d += 0x40;
     u16 n = e + d;
     if (n >= 0x4000) {
-        mUnk_e2 = 1;
-        mUnk_bc = &UnkStruct_020ccb50::func_ov010_020cd098;
+        mFinished = 1;
+        mUpdateFunc = &UnkStruct_020ccb50::NopUpdate;
         n = q;
     }
     s32 i = (u16) (n - 0x4000) >> 4;
     mUnk_e0 = n;
     UnkStruct_020391e8 r(MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2 + 1]),
                          MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2]));
-    mUnk_00[0].mUnk_04 = -r.mUnk_04 >> 1;
-    mUnk_00[0].mUnk_08 = -r.mUnk_08 >> 1;
-    UnkStruct_020391e8 *p = mUnk_00;
-    UnkStruct_020391e8 *e1 = &mUnk_00[3];
+    mControlPoints[0].mUnk_04 = -r.mUnk_04 >> 1;
+    mControlPoints[0].mUnk_08 = -r.mUnk_08 >> 1;
+    UnkStruct_020391e8 *p = mControlPoints;
+    UnkStruct_020391e8 *e1 = &mControlPoints[3];
     do {
         p[1].mUnk_04 = p[0].mUnk_04;
         p[1].mUnk_08 = p[0].mUnk_08;
@@ -181,45 +182,45 @@ void UnkStruct_020ccb50::func_ov010_020cccf8() {
     s32 j = mUnk_dc >> 4;
     s32 v2 = data_02080304[j * 2 + 1];
     s32 v1 = data_02080304[j * 2];
-    UnkStruct_020391e8 *p2 = mUnk_00;
-    UnkStruct_020391e8 *e2 = &mUnk_00[4];
+    UnkStruct_020391e8 *p2 = mControlPoints;
+    UnkStruct_020391e8 *e2 = &mControlPoints[4];
     do {
         UnkStruct_020391e8 w(MUL_FIXED12_ROUNDED(p2->mUnk_04, v2) - MUL_FIXED12_ROUNDED(p2->mUnk_08, v1),
                              MUL_FIXED12_ROUNDED(p2->mUnk_04, v1) + MUL_FIXED12_ROUNDED(p2->mUnk_08, v2));
         *p2 = w;
         p2++;
     } while (p2 < e2);
-    mUnk_c4 = &UnkStruct_020ccb50::func_ov010_020cd14c;
+    mDrawFunc = &UnkStruct_020ccb50::DrawCurveStrip;
 }
 
-void UnkStruct_020ccb50::func_ov010_020ccc80(UnkStruct_02039208 *a) {
-    mUnk_a0.x = a->x;
-    mUnk_a0.y = a->y;
-    mUnk_a0.z = a->z;
-    mUnk_ac.x = 0;
-    mUnk_ac.y = 0;
-    mUnk_ac.z = 0;
-    mUnk_bc = &UnkStruct_020ccb50::func_ov010_020cd098;
-    mUnk_c4 = &UnkStruct_020ccb50::func_ov010_020cd09c;
+void UnkStruct_020ccb50::InitAtPosition(UnkStruct_02039208 *position) {
+    mPosition.x = position->x;
+    mPosition.y = position->y;
+    mPosition.z = position->z;
+    mOffset.x = 0;
+    mOffset.y = 0;
+    mOffset.z = 0;
+    mUpdateFunc = &UnkStruct_020ccb50::NopUpdate;
+    mDrawFunc = &UnkStruct_020ccb50::func_ov010_020cd09c;
     mUnk_cc = 0;
     mUnk_d0 = 0;
     mUnk_d4 = 0;
     mUnk_dc = 0;
     mUnk_de = 0;
     mUnk_e0 = 0;
-    mUnk_e2 = 0;
+    mFinished = 0;
 }
 
-void UnkStruct_020ccb50::func_ov010_020ccc4c() {
-    (this->*mUnk_bc)();
+void UnkStruct_020ccb50::Update() {
+    (this->*mUpdateFunc)();
 }
 
-void UnkStruct_020ccb50::func_ov010_020ccb90() {
+void UnkStruct_020ccb50::FlushAndDraw() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    s32 z = mUnk_a0.z;
-    s32 y = mUnk_a0.y;
-    s32 x = mUnk_a0.x;
+    s32 z = mPosition.z;
+    s32 y = mPosition.y;
+    s32 x = mPosition.x;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
@@ -230,14 +231,14 @@ void UnkStruct_020ccb50::func_ov010_020ccb90() {
     reg_G3_SPE_EMI = 0;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_TEXIMAGE_PARAM = 0;
-    (this->*mUnk_c4)();
+    (this->*mDrawFunc)();
 }
 
-UnkStruct_02039208 UnkStruct_020ccb50::func_ov010_020ccb78() {
-    return func_02045bdc(&mUnk_ac, &mUnk_a0);
+UnkStruct_02039208 UnkStruct_020ccb50::GetOffsetPosition() {
+    return func_02045bdc(&mOffset, &mPosition);
 }
 
 void UnkStruct_020ccb50::func_ov010_020ccb50() {
     mUnk_d8 = mUnk_d0 >> 1;
-    mUnk_bc = &UnkStruct_020ccb50::func_ov010_020cccf8;
+    mUpdateFunc = &UnkStruct_020ccb50::func_ov010_020cccf8;
 }

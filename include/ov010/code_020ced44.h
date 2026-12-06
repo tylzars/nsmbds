@@ -67,7 +67,7 @@ public:
     void func_ov010_020d0530();
     BOOL func_ov010_020d06a8();
     BOOL func_ov010_020d07e8();
-    void func_ov010_020d08b0();
+    void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk020cf544Fn *a);
     BOOL func_ov010_020d060c(u16 b);
 

@@ -50,7 +50,7 @@ void func_ov010_020e3e54(void);
 void func_ov010_020e6a10(void);
 void func_ov010_020e694c(void);
 BOOL func_ov010_020e65b4(void);
-void func_ov010_020cdcd0(void);
+void ResetPointValues(void);
 void func_ov052_02152c7c(void);
 void func_ov052_02152bf0(void);
 void func_ov054_0215e3a4(void);

@@ -228,7 +228,7 @@ void func_ov000_020a3168(void) {
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
     data_ov000_020ca88c = 0;
-    func_ov010_020cdcd0();
+    ResetPointValues();
     data_ov000_020ca894 = 0;
     data_02085e0c = 0;
 }

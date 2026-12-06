@@ -497,9 +497,9 @@ class UnkStruct_02123d10 : public UnkStruct_020a3a5c {
 public:
     virtual ~UnkStruct_02123d10();
 
-    /* cc */ UnkStruct_02039208 mUnk_cc;
-    /* dc */ UnkStruct_02039208 mUnk_dc;
-    /* ec */ UnkStruct_02039208 mUnk_ec;
+    /* cc */ UnkStruct_02039208 mCamTarget;
+    /* dc */ UnkStruct_02039208 mCamPos;
+    /* ec */ UnkStruct_02039208 mCamUp;
     /* fc */ UnkStruct_020391f8 mUnk_fc;
 };
 
@@ -511,17 +511,17 @@ public:
     virtual s32 func_v9();
     void func_ov010_020cddf4(s32 a, s32 b, s32 c, s32 d, s32 e);
     UnkStruct_02039208 func_ov010_020cdeb0(s32 a, s32 b, s32 c);
-    void func_ov010_020cdf78();
-    void func_ov010_020cdfec(s32 a);
+    void AdvanceState();
+    void SetState(s32 a);
     void func_ov010_020ce018();
     void func_ov010_020ce238();
     void func_ov010_020ce304();
     void func_ov010_020ce428();
 
-    /* 108 */ void (UnkStruct_02123cc0::*mUnk_108)();
+    /* 108 */ void (UnkStruct_02123cc0::*mStateFunc)();
     /* 110 */ UnkStruct_02039208 mUnk_110;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
+    /* 120 */ s32 mState;
+    /* 124 */ s32 mEnterPending;
     /* 128 */ s32 mUnk_128;
     /* 12c */ s32 mUnk_12c;
     /* 130 */ s32 mUnk_130;

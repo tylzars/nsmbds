@@ -21,11 +21,11 @@
 #include "code_01ff9010.h"
 #include "itcm/code_01ffdbb8.h"
 
-struct Unk02129220 {
+struct PointValue {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 02 */ u16 mX;
+    /* 04 */ u16 mY;
+    /* 06 */ u16 mValue;
 };
 
 struct Unk02123c88 {
@@ -48,8 +48,7 @@ struct Unk02123d58 {
 
 class UnkStruct_020ce83c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_020ce83c() {
-    }
+    UnkStruct_020ce83c() {}
     virtual ~UnkStruct_020ce83c() {}
     virtual s32 func_v9();
     virtual void func_v67();
@@ -86,18 +85,18 @@ UnkStruct_02123cc0 *func_ov010_020ce658(void);
 UnkStruct_020ce794 *func_ov010_020ce810(void);
 void func_ov010_020ce60c(u32 a);
 void func_ov010_020ce624(u32 a);
-void func_ov010_020cdb80(u32 a, u32 b, u16 c);
-u16 func_ov010_020cdc4c(u32 a, u32 b);
-void func_ov010_020cdcd0(void);
+void SetPointValue(u32 positionX, u32 positionY, u16 value);
+u16 GetPointValue(u32 positionX, u32 positionY);
+void ResetPointValues(void);
 
 void func_ov000_020a3b24(u32 a);
 void func_ov010_020e6524(void);
 
-extern Unk02129220 data_ov010_02129220[32];
+extern PointValue gPointValues[32];
 extern s32 data_ov010_02129320;
 extern s32 data_ov010_02129324;
-extern void (UnkStruct_02123cc0::*data_ov010_02129328[])();
-extern void (UnkStruct_02123cc0::*data_ov010_02129338[])();
+extern void (UnkStruct_02123cc0::*gCamStateEnterFuncs[])();
+extern void (UnkStruct_02123cc0::*gCamStateUpdateFuncs[])();
 extern Unk02123c80 data_ov010_02123c80;
 extern Unk02123c88 data_ov010_02123c88[4];
 extern Unk02123d58 data_ov010_02123d58;

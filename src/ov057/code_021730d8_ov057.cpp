@@ -408,7 +408,7 @@ s32 UnkStruct_02175764::func_v0() {
     mUnk_874.x = mUnk_5c.x;
     mUnk_874.y = mUnk_5c.y;
     mUnk_874.z = mUnk_5c.z;
-    if ((func_ov010_020cdc4c(mUnk_874.x, mUnk_874.y) & 0x10) != 0) {
+    if ((GetPointValue(mUnk_874.x, mUnk_874.y) & 0x10) != 0) {
         return FALSE;
     }
     if (func_v13(0x80, data_0208b720) == 0) {
@@ -929,8 +929,8 @@ void UnkStruct_0201325c::func_ov057_021750b4() {
 }
 
 void UnkStruct_02175764::func_ov057_02175128() {
-    u32 v1 = func_ov010_020cdc4c(mUnk_874.x, mUnk_874.y) | 0x10;
-    func_ov010_020cdb80(mUnk_874.x, mUnk_874.y, v1);
+    u32 v1 = GetPointValue(mUnk_874.x, mUnk_874.y) | 0x10;
+    SetPointValue(mUnk_874.x, mUnk_874.y, v1);
 }
 
 BOOL UnkStruct_02175764::func_ov057_02175158() {

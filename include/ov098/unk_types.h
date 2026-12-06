@@ -61,10 +61,10 @@ struct Unk021894a8B {
 class UnkStruct_020cc2e0D {
 public:
     void func_ov010_020cc2e0();
-    void func_ov010_020cc2f8();
-    void func_ov010_020cc32c(s32 *a, s32 *b, u16 *c, s32 d);
-    void func_ov010_020cc400();
-    void func_ov010_020cc420(UnkStruct_02039208 *a, u8 b);
+    void Draw();
+    void GetPointPastEndAndAngle(s32 *a, s32 *b, u16 *c, s32 d);
+    void Update();
+    void InitAtPosition(UnkStruct_02039208 *a, u8 b);
 
     /* 000 */ UnkStruct_02039208 mUnk_000;
     /* 010 */ UnkStruct_020030d8 mUnk_010[62];
@@ -76,8 +76,8 @@ public:
 };
 
 BOOL func_ov054_02160654(void);
-void func_ov010_020cdb80(u32 a, u32 b, u16 c);
-u16 func_ov010_020cdc4c(u32 a, u32 b);
+void SetPointValue(u32 a, u32 b, u16 c);
+u16 GetPointValue(u32 a, u32 b);
 
 class UnkStruct_021894a8 : public UnkStruct_020ce83c {
 public:

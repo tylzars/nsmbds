@@ -105,7 +105,7 @@ BOOL UnkStruct_020cf544::SetCurrentFunc(Unk020cf544Fn *a) {
     return 1;
 }
 
-void UnkStruct_020cf544::func_ov010_020d08b0() {
+void UnkStruct_020cf544::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&data_ov010_02129350);
     }
@@ -560,7 +560,7 @@ s32 UnkStruct_020cf544::func_v6() {
         this->func_0204d08c();
         return 1;
     }
-    func_ov010_020d08b0();
+    AdvanceCurrentFuncOrDefault();
     mUnk_41c.func_ov000_020ab2cc();
     mUnk_413 = 0;
     mUnk_405[0] = -1;

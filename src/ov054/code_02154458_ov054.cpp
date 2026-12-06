@@ -37,7 +37,7 @@ s32 UnkStruct_0216d030::func_v0() {
     mUnk_4f0.x = mUnk_5c.x;
     mUnk_4f0.y = mUnk_5c.y;
     mUnk_4f0.z = mUnk_5c.z;
-    if (func_ov010_020cdc4c(mUnk_5c.x, mUnk_5c.y) != 0) {
+    if (GetPointValue(mUnk_5c.x, mUnk_5c.y) != 0) {
         *data_ov000_020ca2ac |= 1;
         return FALSE;
     }
@@ -233,7 +233,7 @@ void UnkStruct_0216d030::func_ov054_02154c4c() {
     }
     func_02006868(mUnk_50c);
     func_ov000_0209ab90(4, 0, 0x18000, 0);
-    func_ov010_020cdb80(mUnk_4f0.x, mUnk_4f0.y, 1);
+    SetPointValue(mUnk_4f0.x, mUnk_4f0.y, 1);
     func_02012398(0x123, &mUnk_5c);
     if (mUnk_516 != 0) {
         BOOL v2 = 0;

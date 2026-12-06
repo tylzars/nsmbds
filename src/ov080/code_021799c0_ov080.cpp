@@ -31,20 +31,20 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_ov080_021799c0::func_v67() {
     if (mUnk_4bc.mUnk_e2 == 0) {
-        ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccb90();
+        ((UnkStruct_020ccb50 *) &mUnk_4bc)->FlushAndDraw();
     }
 }
 
 BOOL UnkStruct_ov080_021799c0::func_v20() {
     if (mUnk_5fe == 0) {
-        ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccc4c();
+        ((UnkStruct_020ccb50 *) &mUnk_4bc)->Update();
     }
     if (mUnk_5ee != 2) {
         if (mUnk_5ee == 1) {
             func_ov080_0217b26c();
         }
         UnkStruct_02039208 v1;
-        v1 = ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccb78();
+        v1 = ((UnkStruct_020ccb50 *) &mUnk_4bc)->GetOffsetPosition();
         if (mUnk_5ee == 0) {
             mUnk_5c.x = v1.x;
             mUnk_5c.y = v1.y;
@@ -144,11 +144,11 @@ s32 UnkStruct_ov080_021799c0::func_v0() {
     mUnk_5b0.x = v2.x;
     mUnk_5b0.y = v2.y;
     mUnk_5b0.z = v2.z;
-    ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccc80(&v2);
+    ((UnkStruct_020ccb50 *) &mUnk_4bc)->InitAtPosition(&v2);
     mUnk_4bc.mUnk_bc = data_ov080_0217d6c0;
     mUnk_4bc.mUnk_d4 = 0x40000;
-    ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccc4c();
-    v3 = ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccb78();
+    ((UnkStruct_020ccb50 *) &mUnk_4bc)->Update();
+    v3 = ((UnkStruct_020ccb50 *) &mUnk_4bc)->GetOffsetPosition();
     mUnk_5c.x = v3.x;
     mUnk_5c.y = v3.y;
     mUnk_9c.mUnk_04 = 0x3c00;
@@ -196,7 +196,7 @@ BOOL UnkStruct_ov080_021799c0::func_v24() {
     if (mUnk_5ee != 2 && mUnk_5ee == 1) {
         func_ov080_0217b26c();
     }
-    ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccc4c();
+    ((UnkStruct_020ccb50 *) &mUnk_4bc)->Update();
     mUnk_9c.mUnk_04 += 0xc00;
     func_ov000_020a0a70();
     func_ov000_020a08a4();
@@ -214,7 +214,7 @@ BOOL UnkStruct_ov080_021799c0::func_v23() {
     if (mUnk_5ee != 2 && mUnk_5ee == 1) {
         func_ov080_0217b26c();
     }
-    ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccc4c();
+    ((UnkStruct_020ccb50 *) &mUnk_4bc)->Update();
     mUnk_9c.mUnk_04 += 0x300;
     func_ov000_020a08a4();
     func_ov000_020a0a70();

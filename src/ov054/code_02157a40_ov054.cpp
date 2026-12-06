@@ -58,7 +58,7 @@ s32 UnkStruct_0216d774::func_v0() {
     mUnk_49c.x = mUnk_5c.x;
     mUnk_49c.y = mUnk_5c.y;
     mUnk_49c.z = mUnk_5c.z;
-    if (func_ov010_020cdc4c(mUnk_5c.x, mUnk_5c.y) != 0) {
+    if (GetPointValue(mUnk_5c.x, mUnk_5c.y) != 0) {
         mUnk_4c1 = 1;
         *data_ov000_020ca2ac |= 1;
         data_ov000_020cad40->func_ov000_020af30c((mUnk_5c.x - 0x8000) >> 12, -((mUnk_5c.y + 0x10000) >> 12), 1, 0);
@@ -116,7 +116,7 @@ BOOL UnkStruct_0216d774::func_ov054_02157e38() {
             mUnk_3f4.mUnk_04 = 0x1000;
             mUnk_3f4.mUnk_08 = 0x1000;
             data_ov000_020cad40->func_ov000_020af30c((mUnk_5c.x - 0x8000) >> 12, -((mUnk_5c.y + 0x10000) >> 12), 1, 0);
-            func_ov010_020cdb80(mUnk_49c.x, mUnk_49c.y, 1);
+            SetPointValue(mUnk_49c.x, mUnk_49c.y, 1);
             mUnk_4c1 = 1;
             if (data_ov054_0216c0e8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)] != 2) {
                 func_ov054_021581fc();
@@ -158,7 +158,7 @@ BOOL UnkStruct_0216d774::func_ov054_02157fc4() {
             mUnk_3f4.mUnk_04 = 0x1000;
             mUnk_3f4.mUnk_08 = 0x1000;
             data_ov000_020cad40->func_ov000_020af30c((mUnk_5c.x - 0x8000) >> 12, -((mUnk_5c.y + 0x10000) >> 12), 1, 0);
-            func_ov010_020cdb80(mUnk_49c.x, mUnk_49c.y, 1);
+            SetPointValue(mUnk_49c.x, mUnk_49c.y, 1);
             mUnk_4c1 = 1;
             if (data_ov054_0216c0e8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)] != 2) {
                 func_ov054_021581fc();

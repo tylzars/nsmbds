@@ -51,7 +51,7 @@ s32 UnkStruct_0216cda4::func_v0() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
-    if (func_ov010_020cdc4c(mUnk_5c.x, mUnk_5c.y) != 0) {
+    if (GetPointValue(mUnk_5c.x, mUnk_5c.y) != 0) {
         return FALSE;
     }
     if (mUnk_08 & 0x10) {
@@ -196,7 +196,7 @@ BOOL UnkStruct_0216cda4::func_ov054_02153604(s32 a) {
             if (func_ov054_02153370(i) == 0) {
                 continue;
             }
-            func_ov010_020cdb80(mUnk_5c.x, mUnk_5c.y, 1);
+            SetPointValue(mUnk_5c.x, mUnk_5c.y, 1);
             func_02012398(0x17f, &mUnk_5c);
             func_ov000_0209ab90(4, 0, mUnk_8c.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;

@@ -17,48 +17,46 @@ static UnkStruct_02123414 sUnk02123414;
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
-void func_ov010_020cdcd0(void) {
+void ResetPointValues(void) {
     for (s32 i = 0; i < 32; i++) {
-        data_ov010_02129220[i].mUnk_00 = 0xffff;
-        data_ov010_02129220[i].mUnk_02 = 0;
-        data_ov010_02129220[i].mUnk_04 = 0;
-        data_ov010_02129220[i].mUnk_06 = 0;
+        gPointValues[i].mUnk_00 = 0xffff;
+        gPointValues[i].mX = 0;
+        gPointValues[i].mY = 0;
+        gPointValues[i].mValue = 0;
     }
 }
 
-u16 func_ov010_020cdc4c(u32 a, u32 b) {
-    u16 x = a >> 12;
-    u16 y = b >> 12;
+u16 GetPointValue(u32 positionX, u32 positionY) {
+    u16 x = positionX >> 12;
+    u16 y = positionY >> 12;
     u16 k = data_02085a3c;
     for (s32 i = 0; i < 32; i++) {
-        if (k == data_ov010_02129220[i].mUnk_00 && x == data_ov010_02129220[i].mUnk_02 &&
-            y == data_ov010_02129220[i].mUnk_04) {
-            return data_ov010_02129220[i].mUnk_06;
+        if (k == gPointValues[i].mUnk_00 && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+            return gPointValues[i].mValue;
         }
     }
     return 0;
 }
 
-void func_ov010_020cdb80(u32 a, u32 b, u16 c) {
-    u16 x = a >> 12;
-    u16 y = b >> 12;
+void SetPointValue(u32 positionX, u32 positionY, u16 value) {
+    u16 x = positionX >> 12;
+    u16 y = positionY >> 12;
     u16 k = data_02085a3c;
-    s32 j = 32;
+    s32 freeIndex = 32;
     for (s32 i = 0; i < 32; i++) {
-        if (k == data_ov010_02129220[i].mUnk_00 && x == data_ov010_02129220[i].mUnk_02 &&
-            y == data_ov010_02129220[i].mUnk_04) {
-            data_ov010_02129220[i].mUnk_06 = c;
+        if (k == gPointValues[i].mUnk_00 && x == gPointValues[i].mX && y == gPointValues[i].mY) {
+            gPointValues[i].mValue = value;
             return;
         }
-        if (data_ov010_02129220[i].mUnk_00 == 0xffff) {
-            j = i;
+        if (gPointValues[i].mUnk_00 == 0xffff) {
+            freeIndex = i;
         }
     }
-    if (j < 32) {
-        data_ov010_02129220[j].mUnk_00 = k;
-        data_ov010_02129220[j].mUnk_02 = x;
-        data_ov010_02129220[j].mUnk_04 = y;
-        data_ov010_02129220[j].mUnk_06 = c;
+    if (freeIndex < 32) {
+        gPointValues[freeIndex].mUnk_00 = k;
+        gPointValues[freeIndex].mX = x;
+        gPointValues[freeIndex].mY = y;
+        gPointValues[freeIndex].mValue = value;
         return;
     }
 }
@@ -132,11 +130,11 @@ void UnkStruct_020cd5c8::func_ov010_020cd95c() {
         mUnk_a6 = mUnk_a6 + 1;
         mUnk_dc = 0;
         if (mUnk_e9 != 0) {
-            mUnk_b8 = &UnkStruct_020cd5c8::func_ov010_020cd86c;
+            mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd86c;
             mUnk_cc = -0x400;
         } else {
             mUnk_e6 = 0x1000;
-            mUnk_b8 = &UnkStruct_020cd5c8::func_ov010_020cd8e0;
+            mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd8e0;
         }
     } else {
         s16 v = (s16) mUnk_e6;
@@ -180,13 +178,13 @@ void UnkStruct_020cd5c8::func_ov010_020cd7e0() {
         v = 0;
     }
     mUnk_c0 = v;
-    s32 a = mUnk_a8.y;
+    s32 a = mPosition.y;
     s32 b = mUnk_d8;
     s32 c = a + (((b - a) >> 3) + 0x200);
     if (c > b) {
         c = b;
     }
-    mUnk_a8.y = c;
+    mPosition.y = c;
     func_ov010_020cda1c(3, 2);
     func_ov010_020cdad0();
     if (mUnk_c0 > 0) {
@@ -195,18 +193,18 @@ void UnkStruct_020cd5c8::func_ov010_020cd7e0() {
     if (mUnk_e6 != 0) {
         return;
     }
-    if (mUnk_a8.y >= mUnk_d8) {
-        mUnk_ea = 1;
+    if (mPosition.y >= mUnk_d8) {
+        mFinished = 1;
     }
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd724(UnkStruct_02039208 *a, s32 b, s32 c) {
-    mUnk_a8.x = a->x;
+void UnkStruct_020cd5c8::InitAtPosition(UnkStruct_02039208 *position, s32 b, s32 c) {
+    mPosition.x = position->x;
     if (b == 0) {
         b = 0x40000;
     }
-    mUnk_a8.y = a->y;
-    mUnk_a8.z = a->z;
+    mPosition.y = position->y;
+    mPosition.z = position->z;
     if (c == 0) {
         c = 0x80000;
     }
@@ -218,45 +216,45 @@ void UnkStruct_020cd5c8::func_ov010_020cd724(UnkStruct_02039208 *a, s32 b, s32 c
     mUnk_e9 = 0;
     mUnk_d0 = 0;
     mUnk_d4 = 0;
-    mUnk_b8 = &UnkStruct_020cd5c8::func_ov010_020cda10;
+    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cda10;
     mUnk_dc = 0;
     mUnk_de = 0x100;
     mUnk_e0 = 0;
     mUnk_e2 = 0;
     mUnk_e4 = 0xc000;
     mUnk_e6 = 0;
-    mUnk_d8 = mUnk_a8.y + 0x10000;
-    mUnk_ea = 0;
+    mUnk_d8 = mPosition.y + 0x10000;
+    mFinished = 0;
     func_ov010_020cd400(c - 0x1000, mUnk_c0, mUnk_e4, 0);
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd6c4() {
+void UnkStruct_020cd5c8::Update() {
     mUnk_dc = mUnk_dc + mUnk_de;
-    (this->*mUnk_b8)();
+    (this->*mUpdateFunc)();
     mUnk_a0 = mUnk_c0;
     mUnk_a4 = mUnk_e4;
     func_ov010_020cd420();
     func_ov010_020cdaa0();
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd690() {
-    if (mUnk_ea != 0) {
+void UnkStruct_020cd5c8::FlushAndDraw() {
+    if (mFinished != 0) {
         return;
     }
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    func_ov010_020cd264(&mUnk_a8);
+    DrawCurveStripAt(&mPosition);
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd668(UnkStruct_020391e8 *a) {
-    UnkStruct_020391e8 *p = &mUnk_90;
-    a->mUnk_04 = p->mUnk_04;
-    a->mUnk_08 = p->mUnk_08;
-    a->mUnk_08 = a->mUnk_08 + mUnk_d4;
+void UnkStruct_020cd5c8::GetEndOffset(UnkStruct_020391e8 *endOffset) {
+    UnkStruct_020391e8 *p = &mEndOffset;
+    endOffset->mUnk_04 = p->mUnk_04;
+    endOffset->mUnk_08 = p->mUnk_08;
+    endOffset->mUnk_08 = endOffset->mUnk_08 + mUnk_d4;
 }
 
 void UnkStruct_020cd5c8::func_ov010_020cd644(u8 a, u8 b) {
-    mUnk_b8 = &UnkStruct_020cd5c8::func_ov010_020cd95c;
+    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd95c;
     mUnk_e8 = a;
     mUnk_e9 = b;
 }
@@ -265,7 +263,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd5e4() {
     if (mUnk_d4 != 0) {
         return;
     }
-    mUnk_b8 = &UnkStruct_020cd5c8::func_ov010_020cd86c;
+    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd86c;
     mUnk_cc = -0x400;
     mUnk_c8 = mUnk_c4 - mUnk_c0;
     mUnk_de = 0x100;
@@ -275,7 +273,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd5e4() {
 }
 
 void UnkStruct_020cd5c8::func_ov010_020cd5c8() {
-    mUnk_b8 = &UnkStruct_020cd5c8::func_ov010_020cd7e0;
+    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd7e0;
 }
 
-Unk02129220 data_ov010_02129220[32];
+PointValue gPointValues[32];
