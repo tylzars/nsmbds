@@ -379,59 +379,59 @@ data_ov127_020b0f08 kind:data(any) addr:0x020b0f08
 _ZTV14SceneForwarder kind:data(any) addr:0x020b16cc
 gSlideSpeedPerCall kind:data(byte[2]) addr:0x020b1760
 gIsPressEnabled kind:data(any) addr:0x020b1764
-gAdvanceGrowThenPulseFunc kind:data(any) addr:0x020b1768
-gStartSlideFromRightAndProgressFunc kind:data(any) addr:0x020b1770
-gDrawEntriesGrowAndSpreadFunc kind:data(any) addr:0x020b1778
-gDrawEntriesPulseFunc kind:data(any) addr:0x020b1780
-data_ov127_020b1788 kind:data(any) addr:0x020b1788
-gDrawEntriesAndPlayerMarkerFunc kind:data(any) addr:0x020b1790
-gAdvanceSlideHorizontalFunc kind:data(any) addr:0x020b1798
-data_ov127_020b17a0 kind:data(any) addr:0x020b17a0
-gAdvanceSlideDownThenBobFunc kind:data(any) addr:0x020b17a8
-gDrawEntryByTimerFunc kind:data(any) addr:0x020b17b0
-gAdvanceSlideThenEnableFunc kind:data(any) addr:0x020b17b8
-gDrawEntriesBobbingFunc kind:data(any) addr:0x020b17c0
-gDrawEntriesAndNumberFunc kind:data(any) addr:0x020b17c8
-gTouchButtonNopHandlerFunc kind:data(any) addr:0x020b17d0
-gDrawEntriesShrinkInThenRockFunc kind:data(any) addr:0x020b17d8
-gDrawEntriesGrowThenPulseFunc kind:data(any) addr:0x020b17e0
-data_ov127_020b17e8 kind:data(any) addr:0x020b17e8
-data_ov127_020b17f0 kind:data(any) addr:0x020b17f0
-gDrawEntriesBigGrowThenPulseFunc kind:data(any) addr:0x020b17f8
-data_ov127_020b1800 kind:data(any) addr:0x020b1800
-gAdvancePressedProgressFunc kind:data(any) addr:0x020b1808
-gAdvanceShrinkInThenRockFunc kind:data(any) addr:0x020b1810
-gAdvanceGrowAndSlideThenBurstFunc kind:data(any) addr:0x020b1818
-gDrawEntriesRockingFunc kind:data(any) addr:0x020b1820
-gAdvanceBetweenPointsFunc kind:data(any) addr:0x020b1828
-gDrawUnpressedEntryFunc kind:data(any) addr:0x020b1830
-gAdvanceProgressCycleFunc kind:data(any) addr:0x020b1838
-gDrawEntriesAndPlayerEntriesFunc kind:data(any) addr:0x020b1840
-gAdvanceFramesThenSlideAndRockFunc kind:data(any) addr:0x020b1848
-data_ov127_020b1850 kind:data(any) addr:0x020b1850
-data_ov127_020b1858 kind:data(any) addr:0x020b1858
-data_ov127_020b1860 kind:data(any) addr:0x020b1860
-gAdvanceSlideVerticalFunc kind:data(any) addr:0x020b1868
-data_ov127_020b1870 kind:data(any) addr:0x020b1870
-data_ov127_020b1878 kind:data(any) addr:0x020b1878
-gStartSlideDownAndBobFunc kind:data(any) addr:0x020b1880
-gDrawPressedEntryFunc kind:data(any) addr:0x020b1888
-data_ov127_020b1890 kind:data(any) addr:0x020b1890
-gStartSlideFromAboveScreenFunc kind:data(any) addr:0x020b1898
-gStartGrowAndSlideFunc kind:data(any) addr:0x020b18a0
-gStartShrinkInThenRockFunc kind:data(any) addr:0x020b18a8
-gStartGrowThenPulseWithBurstFunc kind:data(any) addr:0x020b18b0
-gStartGrowThenPulseFunc kind:data(any) addr:0x020b18b8
-data_ov127_020b18c0 kind:data(any) addr:0x020b18c0
-data_ov127_020b18c8 kind:data(any) addr:0x020b18c8
-data_ov127_020b18d0 kind:data(any) addr:0x020b18d0
-gStartSlideFromRightFunc kind:data(any) addr:0x020b18d8
-gStartSlideFromLeftFunc kind:data(any) addr:0x020b18e0
-gStartSlideFromBottomFunc kind:data(any) addr:0x020b18e8
-gStartSlideFromTopFunc kind:data(any) addr:0x020b18f0
-gAdvanceWithDragAndGravityFunc kind:data(any) addr:0x020b18f8
-data_ov127_020b1900 kind:data(any) addr:0x020b1900
-gDrawFixedEntryFunc kind:data(any) addr:0x020b1908
+@2048 kind:data(any) addr:0x020b1768 local
+@2084 kind:data(any) addr:0x020b1770 local
+@2270 kind:data(any) addr:0x020b1778 local
+@2054 kind:data(any) addr:0x020b1780 local
+@1685 kind:data(any) addr:0x020b1788 local
+@1507 kind:data(any) addr:0x020b1790 local
+@1495 kind:data(any) addr:0x020b1798 local
+@2196 kind:data(any) addr:0x020b17a0 local
+@1619 kind:data(any) addr:0x020b17a8 local
+@2202 kind:data(any) addr:0x020b17b0 local
+@2276 kind:data(any) addr:0x020b17b8 local
+@1727 kind:data(any) addr:0x020b17c0 local
+@1597 kind:data(any) addr:0x020b17c8 local
+@1715 kind:data(any) addr:0x020b17d0 local
+@1709 kind:data(any) addr:0x020b17d8 local
+@1703 kind:data(any) addr:0x020b17e0 local
+@1697 kind:data(any) addr:0x020b17e8 local
+@1691 kind:data(any) addr:0x020b17f0 local
+@1531 kind:data(any) addr:0x020b17f8 local
+@1679 kind:data(any) addr:0x020b1800 local
+@2419 kind:data(any) addr:0x020b1808 local
+@1673 kind:data(any) addr:0x020b1810 local
+@1631 kind:data(any) addr:0x020b1818 local
+@1643 kind:data(any) addr:0x020b1820 local
+@1661 kind:data(any) addr:0x020b1828 local
+@1649 kind:data(any) addr:0x020b1830 local
+@2437 kind:data(any) addr:0x020b1838 local
+@1637 kind:data(any) addr:0x020b1840 local
+@1655 kind:data(any) addr:0x020b1848 local
+@1625 kind:data(any) addr:0x020b1850 local
+@1484 kind:data(any) addr:0x020b1858 local
+@1613 kind:data(any) addr:0x020b1860 local
+@1607 kind:data(any) addr:0x020b1868 local
+@1602 kind:data(any) addr:0x020b1870 local
+@1490 kind:data(any) addr:0x020b1878 local
+@1721 kind:data(any) addr:0x020b1880 local
+@1591 kind:data(any) addr:0x020b1888 local
+@1585 kind:data(any) addr:0x020b1890 local
+@1579 kind:data(any) addr:0x020b1898 local
+@1573 kind:data(any) addr:0x020b18a0 local
+@1567 kind:data(any) addr:0x020b18a8 local
+@1561 kind:data(any) addr:0x020b18b0 local
+@1555 kind:data(any) addr:0x020b18b8 local
+@1549 kind:data(any) addr:0x020b18c0 local
+@1543 kind:data(any) addr:0x020b18c8 local
+@1537 kind:data(any) addr:0x020b18d0 local
+@1667 kind:data(any) addr:0x020b18d8 local
+@1525 kind:data(any) addr:0x020b18e0 local
+@1519 kind:data(any) addr:0x020b18e8 local
+@1513 kind:data(any) addr:0x020b18f0 local
+@2443 kind:data(any) addr:0x020b18f8 local
+@2389 kind:data(any) addr:0x020b1900 local
+@1501 kind:data(any) addr:0x020b1908 local
 gKindChars kind:data(any) addr:0x020b1910
 @1425 kind:data(any) addr:0x020b19cc local
 @1395 kind:data(any) addr:0x020b19d4 local

@@ -29,50 +29,16 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 
-extern Unk020cbb38Fn data_ov128_020fec44;
-extern Unk020cbb38Fn data_ov128_020fec4c;
-extern Unk020cbb38Fn data_ov128_020fec54;
-extern Unk020cbb38FnB data_ov128_020fec5c;
-extern Unk020cbb38Fn data_ov128_020fec64;
-extern Unk020cbb38Fn data_ov128_020fec6c;
-extern Unk020cbb38Fn data_ov128_020fec74;
-extern Unk020cbb38Fn data_ov128_020fec84;
-extern Unk020cbb38Fn data_ov128_020fec8c;
-extern Unk020cbb38Fn data_ov128_020fec94;
-extern Unk020cbb38Fn data_ov128_020fec9c;
-extern Unk020cbb38Fn data_ov128_020feca4;
-extern Unk020cbb38Fn data_ov128_020fecac;
-extern Unk020cbb38Fn data_ov128_020fecb4;
-extern Unk020cbb38FnB data_ov128_020fecbc;
-extern Unk020cbb38Fn data_ov128_020fecc4;
-extern Unk020cbb38FnB data_ov128_020feccc;
-extern Unk020cbb38Fn data_ov128_020fecd4;
-extern Unk020cbb38Fn data_ov128_020fecdc;
-extern Unk020cbb38Fn data_ov128_020fece4;
-extern Unk020cbb38Fn data_ov128_020fecec;
-extern Unk020cbb38FnB data_ov128_020fecf4;
-extern Unk020cbb38FnB data_ov128_020fecfc;
-extern Unk020cbb38FnB data_ov128_020fed04;
-extern Unk020cbb38FnB data_ov128_020fed0c;
-extern Unk020cbb38FnB data_ov128_020fed14;
-extern Unk020cbb38FnB data_ov128_020fed1c;
-extern Unk020cbb38Fn data_ov128_020fed24;
-extern Unk020cbb38Fn data_ov128_020fed2c;
-extern Unk020cbb38Fn data_ov128_020fed34;
-extern Unk020cbb38Fn data_ov128_020fed3c;
-extern Unk020cbb38Fn data_ov128_020fed44;
-extern Unk020cbb38Fn data_ov128_020fed4c;
-
 static inline s32 func_ov128_020ca088_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-const s32 gZoneActorY[2] = {0x50, 0x50};
 const s32 gCycleActorY[2] = {0x10, 0xb4};
+const s32 gEntranceActorY[2] = {8, 0xb8};
 const u16 gPieceAddDelays[16] = {0x60, 0x60, 0x60, 0x48, 0x30, 0x60, 0x48, 0x48,
                                  0x60, 0x20, 0x60, 0x48, 0x60, 0x60, 0x60, 0x60};
-const s32 gEntranceActorY[2] = {8, 0xb8};
 const s32 gZoneActorX[2] = {0, 0x100};
+const s32 gZoneActorY[2] = {0x50, 0x50};
 const s32 gEntranceActorX[2] = {0x80, 0x80};
 
 extern u8 data_ov127_020b3118[];
@@ -127,6 +93,10 @@ u8 *gPieceFrameIndicesSideZero[4] = {data_ov128_020fec04, data_ov128_020fec20, d
                                      data_ov128_020fec3c};
 u8 *gPieceFrameIndicesSideOne[4] = {data_ov128_020fec0c, data_ov128_020fec14, data_ov128_020fec24, data_ov128_020fec2c};
 u8 *gPieceFrameLengths[4] = {data_ov128_020fec08, data_ov128_020fec10, data_ov128_020fec1c, data_ov128_020fec34};
+static inline Unk020cbb38Fn AdvanceByStep_inline() {
+    return &UnkStruct_020cbb38::AdvanceByStep;
+}
+
 Unk020fed84 data_ov128_020fed84 = {func_ov128_020cbb38, 344, 344, 1, 8, data_ov128_020fec7c};
 void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_020b3108, data_ov127_020b3100,
                            data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
@@ -1675,24 +1645,190 @@ void UnkStruct_020cbb38::DrawFixedEntry() {
     }
 }
 
-Unk020cbb38FnB gMainStateAdvanceFuncs[] = {data_ov128_020fec5c, data_ov128_020fed1c, data_ov128_020fed14,
-                                           data_ov128_020fed0c, data_ov128_020fed04};
+Unk020cbb38Fn gPieceStepAdvanceFuncs[5];
 
-Unk020cbb38FnB gMainStepAdvanceFuncs[] = {data_ov128_020fecfc, data_ov128_020fecf4, data_ov128_020fecbc,
-                                          data_ov128_020feccc};
+Unk020cbb38Fn gEntranceActorStateAdvanceFuncs[4];
 
-Unk020cbb38Fn gPieceStateAdvanceFuncs[] = {data_ov128_020fece4, data_ov128_020fed24, data_ov128_020fed2c,
-                                           data_ov128_020feca4, data_ov128_020fed4c, data_ov128_020fecac,
-                                           data_ov128_020fec4c};
+Unk020cbb38Fn gPieceStateAdvanceFuncs[7];
 
-Unk020cbb38Fn gPieceStepAdvanceFuncs[] = {data_ov128_020fec54, data_ov128_020fec94, data_ov128_020fec8c,
-                                          data_ov128_020fed3c, data_ov128_020fec64};
+Unk020cbb38FnB gMainStateAdvanceFuncs[5];
 
-Unk020cbb38Fn gEntranceActorStateAdvanceFuncs[] = {data_ov128_020fecd4, data_ov128_020fecdc, data_ov128_020fed34,
-                                                   data_ov128_020fec44};
+Unk020cbb38Fn gTopActorStateAdvanceFuncs[4];
 
-Unk020cbb38Fn gZoneActorStateAdvanceFuncs[] = {data_ov128_020fec84, data_ov128_020fec74, data_ov128_020fecb4,
-                                               data_ov128_020fecec};
+Unk020cbb38FnB gMainStepAdvanceFuncs[4];
 
-Unk020cbb38Fn gTopActorStateAdvanceFuncs[] = {data_ov128_020fec9c, data_ov128_020fec6c, data_ov128_020fecc4,
-                                              data_ov128_020fed44};
+Unk020cbb38Fn gZoneActorStateAdvanceFuncs[4];
+
+static inline Unk020cbb38Fn AdvanceLifeTimerAndMove_inline() {
+    return &UnkStruct_020cbb38::AdvanceLifeTimerAndMove;
+}
+
+static inline Unk020cbb38FnB SetFlagsOnceAndEnterState_inline() {
+    return &UnkStruct_020cbb38::SetFlagsOnceAndEnterState;
+}
+
+static inline Unk020cbb38FnB AdvanceEntranceActorsAndPieces_inline() {
+    return &UnkStruct_020cbb38::AdvanceEntranceActorsAndPieces;
+}
+
+static inline Unk020cbb38FnB AdvanceStepAndActors_inline() {
+    return &UnkStruct_020cbb38::AdvanceStepAndActors;
+}
+
+static inline Unk020cbb38Fn ClearTopActorCounter_inline() {
+    return &UnkStruct_020cbb38::ClearTopActorCounter;
+}
+
+static inline Unk020cbb38FnB AdvanceTimerThenFinish_inline() {
+    return &UnkStruct_020cbb38::AdvanceTimerThenFinish;
+}
+
+static inline Unk020cbb38FnB AdvanceTimerThenMovePiecesToEdge_inline() {
+    return &UnkStruct_020cbb38::AdvanceTimerThenMovePiecesToEdge;
+}
+
+static inline Unk020cbb38FnB AdvancePiecesThenAssignSlots_inline() {
+    return &UnkStruct_020cbb38::AdvancePiecesThenAssignSlots;
+}
+
+static inline Unk020cbb38Fn AdvanceZoneFrameDown_inline() {
+    return &UnkStruct_020cbb38::AdvanceZoneFrameDown;
+}
+
+static inline Unk020cbb38Fn AdvanceTimerThenShow_inline() {
+    return &UnkStruct_020cbb38::AdvanceTimerThenShow;
+}
+
+static inline Unk020cbb38Fn AdvanceTopFrameUp_inline() {
+    return &UnkStruct_020cbb38::AdvanceTopFrameUp;
+}
+
+static inline Unk020cbb38Fn ClearEntranceActorCounter_inline() {
+    return &UnkStruct_020cbb38::ClearEntranceActorCounter;
+}
+
+s32 data_ov128_020fec7c[2] = {12, 47};
+static inline Unk020cbb38Fn AdvanceMoveToSideEdge_inline() {
+    return &UnkStruct_020cbb38::AdvanceMoveToSideEdge;
+}
+
+static inline Unk020cbb38FnB AdvanceGainPerPiece_inline() {
+    return &UnkStruct_020cbb38::AdvanceGainPerPiece;
+}
+
+static inline Unk020cbb38Fn AdvanceEntranceFrameDown_inline() {
+    return &UnkStruct_020cbb38::AdvanceEntranceFrameDown;
+}
+
+static inline Unk020cbb38Fn AdvanceHoldStateOnRemoval_inline() {
+    return &UnkStruct_020cbb38::AdvanceHoldStateOnRemoval;
+}
+
+static inline Unk020cbb38Fn func_ov128_020c8cec_inline() {
+    return &UnkStruct_020cbb38::func_ov128_020c8cec;
+}
+
+static inline Unk020cbb38Fn AdvanceDragUntilRelease_inline() {
+    return &UnkStruct_020cbb38::AdvanceDragUntilRelease;
+}
+
+static inline Unk020cbb38Fn func_ov128_020c9ec4_inline() {
+    return &UnkStruct_020cbb38::func_ov128_020c9ec4;
+}
+
+static inline Unk020cbb38Fn AdvanceTimerThenStartRemoval_inline() {
+    return &UnkStruct_020cbb38::AdvanceTimerThenStartRemoval;
+}
+
+static inline Unk020cbb38Fn AdvanceMoveOffScreen_inline() {
+    return &UnkStruct_020cbb38::AdvanceMoveOffScreen;
+}
+
+static inline Unk020cbb38Fn func_ov128_020ca084_inline() {
+    return &UnkStruct_020cbb38::func_ov128_020ca084;
+}
+
+static inline Unk020cbb38Fn AdvanceEntranceFrameUp_inline() {
+    return &UnkStruct_020cbb38::AdvanceEntranceFrameUp;
+}
+
+static inline Unk020cbb38Fn func_ov128_020c878c_inline() {
+    return &UnkStruct_020cbb38::func_ov128_020c878c;
+}
+
+static inline Unk020cbb38Fn AdvanceTopFrameDown_inline() {
+    return &UnkStruct_020cbb38::AdvanceTopFrameDown;
+}
+
+static inline Unk020cbb38Fn AdvanceZoneHoldCounterDown_inline() {
+    return &UnkStruct_020cbb38::AdvanceZoneHoldCounterDown;
+}
+
+static inline Unk020cbb38Fn AdvanceMoveInZone_inline() {
+    return &UnkStruct_020cbb38::AdvanceMoveInZone;
+}
+
+static inline Unk020cbb38FnB AdvanceTimerThenAddGainedToValue_inline() {
+    return &UnkStruct_020cbb38::AdvanceTimerThenAddGainedToValue;
+}
+
+static inline Unk020cbb38FnB SetupActorsThenEnterState_inline() {
+    return &UnkStruct_020cbb38::SetupActorsThenEnterState;
+}
+
+static inline Unk020cbb38Fn ClearZoneActorCounter_inline() {
+    return &UnkStruct_020cbb38::ClearZoneActorCounter;
+}
+
+static inline Unk020cbb38Fn AdvanceZoneFrameUpThenHold_inline() {
+    return &UnkStruct_020cbb38::AdvanceZoneFrameUpThenHold;
+}
+
+static inline Unk020cbb38Fn AdvanceMoveToGridSlot_inline() {
+    return &UnkStruct_020cbb38::AdvanceMoveToGridSlot;
+}
+
+struct Init {
+    Init() {
+        gMainStateAdvanceFuncs[0] = SetupActorsThenEnterState_inline();
+        gMainStateAdvanceFuncs[1] = SetFlagsOnceAndEnterState_inline();
+        gMainStateAdvanceFuncs[2] = AdvanceEntranceActorsAndPieces_inline();
+        gMainStateAdvanceFuncs[3] = AdvanceStepAndActors_inline();
+        gMainStateAdvanceFuncs[4] = AdvanceTimerThenFinish_inline();
+        gMainStepAdvanceFuncs[0] = AdvanceTimerThenMovePiecesToEdge_inline();
+        gMainStepAdvanceFuncs[1] = AdvancePiecesThenAssignSlots_inline();
+        gMainStepAdvanceFuncs[2] = AdvanceGainPerPiece_inline();
+        gMainStepAdvanceFuncs[3] = AdvanceTimerThenAddGainedToValue_inline();
+        gPieceStateAdvanceFuncs[0] = AdvanceTimerThenShow_inline();
+        gPieceStateAdvanceFuncs[1] = AdvanceLifeTimerAndMove_inline();
+        gPieceStateAdvanceFuncs[2] = AdvanceDragUntilRelease_inline();
+        gPieceStateAdvanceFuncs[3] = AdvanceTimerThenStartRemoval_inline();
+        gPieceStateAdvanceFuncs[4] = AdvanceHoldStateOnRemoval_inline();
+        gPieceStateAdvanceFuncs[5] = AdvanceMoveInZone_inline();
+        gPieceStateAdvanceFuncs[6] = AdvanceByStep_inline();
+    }
+};
+static Init sInit;
+
+struct Init2 {
+    Init2() {
+        gPieceStepAdvanceFuncs[0] = AdvanceMoveToSideEdge_inline();
+        gPieceStepAdvanceFuncs[1] = AdvanceMoveOffScreen_inline();
+        gPieceStepAdvanceFuncs[2] = func_ov128_020ca084_inline();
+        gPieceStepAdvanceFuncs[3] = AdvanceMoveToGridSlot_inline();
+        gPieceStepAdvanceFuncs[4] = func_ov128_020c9ec4_inline();
+        gEntranceActorStateAdvanceFuncs[0] = ClearEntranceActorCounter_inline();
+        gEntranceActorStateAdvanceFuncs[1] = AdvanceEntranceFrameUp_inline();
+        gEntranceActorStateAdvanceFuncs[2] = func_ov128_020c8cec_inline();
+        gEntranceActorStateAdvanceFuncs[3] = AdvanceEntranceFrameDown_inline();
+        gZoneActorStateAdvanceFuncs[0] = ClearZoneActorCounter_inline();
+        gZoneActorStateAdvanceFuncs[1] = AdvanceZoneFrameUpThenHold_inline();
+        gZoneActorStateAdvanceFuncs[2] = AdvanceZoneHoldCounterDown_inline();
+        gZoneActorStateAdvanceFuncs[3] = AdvanceZoneFrameDown_inline();
+        gTopActorStateAdvanceFuncs[0] = ClearTopActorCounter_inline();
+        gTopActorStateAdvanceFuncs[1] = AdvanceTopFrameUp_inline();
+        gTopActorStateAdvanceFuncs[2] = func_ov128_020c878c_inline();
+        gTopActorStateAdvanceFuncs[3] = AdvanceTopFrameDown_inline();
+    }
+};
+static Init2 sInit2;

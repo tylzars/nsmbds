@@ -17,7 +17,6 @@ extern const s32 gMultiRunnerLeftLimitsX[];
 extern const u8 gMultiRunnerEndPoseImageShownFrames[];
 extern const u8 gMultiRunnerEndPoseImages[];
 extern const u16 gMultiRunnerStandImageShownFrames[];
-extern u16 *data_ov129_0211a9f4[];
 extern void *data_ov127_020b3bf0[];
 
 struct Unk020f53e4A {
@@ -129,35 +128,6 @@ struct Unk020f53e4E {
 class UnkStruct_020f53e4;
 typedef void (UnkStruct_020f53e4::*Unk020f53e4Fn)(s32);
 
-extern Unk020f53e4Fn data_ov129_0211a9e4;
-extern Unk020f53e4Fn data_ov129_0211a9ec;
-extern Unk020f53e4Fn data_ov129_0211a9fc;
-extern Unk020f53e4Fn data_ov129_0211aa04;
-extern Unk020f53e4Fn data_ov129_0211aa0c;
-extern Unk020f53e4Fn data_ov129_0211aa14;
-extern Unk020f53e4Fn data_ov129_0211aa1c;
-extern Unk020f53e4Fn data_ov129_0211aa24;
-extern Unk020f53e4Fn data_ov129_0211aa2c;
-extern Unk020f53e4Fn data_ov129_0211aa34;
-extern Unk020f53e4Fn data_ov129_0211aa3c;
-extern Unk020f53e4Fn data_ov129_0211aa44;
-extern Unk020f53e4Fn data_ov129_0211aa4c;
-extern Unk020f53e4Fn data_ov129_0211aa54;
-extern Unk020f53e4Fn data_ov129_0211aa5c;
-extern Unk020f53e4Fn data_ov129_0211aa64;
-extern Unk020f53e4Fn data_ov129_0211aa6c;
-extern Unk020f53e4Fn data_ov129_0211aa74;
-extern Unk020f53e4Fn data_ov129_0211aa7c;
-extern Unk020f53e4Fn data_ov129_0211aa84;
-extern Unk020f53e4Fn data_ov129_0211aa8c;
-extern Unk020f53e4Fn data_ov129_0211aa94;
-extern Unk020f53e4Fn data_ov129_0211aa9c;
-extern Unk020f53e4Fn data_ov129_0211aaa4;
-extern Unk020f53e4Fn data_ov129_0211aaac;
-extern Unk020f53e4Fn data_ov129_0211aab4;
-extern Unk020f53e4Fn data_ov129_0211aabc;
-extern Unk020f53e4Fn data_ov129_0211aac4;
-extern Unk020f53e4Fn data_ov129_0211aacc;
 extern Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[];
 extern Unk020f53e4Fn gMultiCatcherStateAdvanceFuncs[];
 extern Unk020f53e4Fn gMultiThrownShotStateAdvanceFuncs[];

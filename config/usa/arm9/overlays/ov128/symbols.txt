@@ -287,8 +287,8 @@ _ZN18UnkStruct_020c822415TryInitOnCreateEv kind:function(arm,size=0x2fc) addr:0x
 _ZN18UnkStruct_020c822419ProcessDeleteResultEi kind:function(arm,size=0x48) addr:0x020c81dc
 _Z19func_ov128_020c8224v kind:function(arm,size=0xf4) addr:0x020c8224
 _ZN18UnkStruct_020c4ad8C1Ev kind:function(arm,size=0x14) addr:0x020c8318
-_ZN18UnkStruct_020cbb38D1Ev kind:function(arm,size=0x20) addr:0x020c832c
-_ZN18UnkStruct_020cbb38D0Ev kind:function(arm,size=0x28) addr:0x020c834c
+_ZN18UnkStruct_020cbb38D1Ev kind:function(arm,size=0x20) addr:0x020c832c weak
+_ZN18UnkStruct_020cbb38D0Ev kind:function(arm,size=0x28) addr:0x020c834c weak
 _ZN18UnkStruct_020cbb3814DrawFixedEntryEv kind:function(arm,size=0x48) addr:0x020c8374
 _ZN18UnkStruct_020cbb3818SetFixedEntryShownEv kind:function(arm,size=0x10) addr:0x020c83bc
 _ZN18UnkStruct_020cbb3818AdvanceOffsetStateEv kind:function(arm,size=0x114) addr:0x020c83cc
@@ -1393,7 +1393,7 @@ __sinit_ov128_020fbda0 kind:function(arm,size=0x4) addr:0x020fbda0
 __sinit_ov128_020fbda4 kind:function(arm,size=0x50) addr:0x020fbda4
 __sinit_ov128_020fbdf4 kind:function(arm,size=0x2dc) addr:0x020fbdf4
 __sinit_ov128_020fc0d0 kind:function(arm,size=0x50) addr:0x020fc0d0
-__sinit_ov128_020fc120 kind:function(arm,size=0x364) addr:0x020fc120
+__sinit_code_020c832c_ov128.cpp kind:function(arm,size=0x364) addr:0x020fc120 local
 __sinit_code_020cbb68_ov128.cpp kind:function(arm,size=0x98) addr:0x020fc484 local
 __sinit_code_020ce2dc_ov128.cpp kind:function(arm,size=0x280) addr:0x020fc51c local
 __sinit_ov128_020fc79c kind:function(arm,size=0xa0) addr:0x020fc79c
@@ -1410,7 +1410,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_ov128_020fbda4 kind:data(word) addr:0x020fdd9c
 .p__sinit_ov128_020fbdf4 kind:data(word) addr:0x020fdda0
 .p__sinit_ov128_020fc0d0 kind:data(word) addr:0x020fdda4
-.p__sinit_ov128_020fc120 kind:data(word) addr:0x020fdda8
+.p__sinit_code_020c832c_ov128.cpp kind:data(word) addr:0x020fdda8 local
 .p__sinit_code_020cbb68_ov128.cpp kind:data(word) addr:0x020fddac local
 .p__sinit_code_020ce2dc_ov128.cpp kind:data(word) addr:0x020fddb0 local
 .p__sinit_ov128_020fc79c kind:data(word) addr:0x020fddb4
@@ -1571,46 +1571,46 @@ data_ov128_020fec28 kind:data(any) addr:0x020fec28
 data_ov128_020fec2c kind:data(any) addr:0x020fec2c
 data_ov128_020fec34 kind:data(any) addr:0x020fec34
 data_ov128_020fec3c kind:data(any) addr:0x020fec3c
-data_ov128_020fec44 kind:data(any) addr:0x020fec44
-data_ov128_020fec4c kind:data(any) addr:0x020fec4c
-data_ov128_020fec54 kind:data(any) addr:0x020fec54
-data_ov128_020fec5c kind:data(any) addr:0x020fec5c
-data_ov128_020fec64 kind:data(any) addr:0x020fec64
-data_ov128_020fec6c kind:data(any) addr:0x020fec6c
-data_ov128_020fec74 kind:data(any) addr:0x020fec74
+@3173 kind:data(any) addr:0x020fec44 local
+@1867 kind:data(any) addr:0x020fec4c local
+@3161 kind:data(any) addr:0x020fec54 local
+@3257 kind:data(any) addr:0x020fec5c local
+@3197 kind:data(any) addr:0x020fec64 local
+@3149 kind:data(any) addr:0x020fec6c local
+@3269 kind:data(any) addr:0x020fec74 local
 data_ov128_020fec7c kind:data(any) addr:0x020fec7c
-data_ov128_020fec84 kind:data(any) addr:0x020fec84
-data_ov128_020fec8c kind:data(any) addr:0x020fec8c
-data_ov128_020fec94 kind:data(any) addr:0x020fec94
-data_ov128_020fec9c kind:data(any) addr:0x020fec9c
-data_ov128_020feca4 kind:data(any) addr:0x020feca4
-data_ov128_020fecac kind:data(any) addr:0x020fecac
-data_ov128_020fecb4 kind:data(any) addr:0x020fecb4
-data_ov128_020fecbc kind:data(any) addr:0x020fecbc
-data_ov128_020fecc4 kind:data(any) addr:0x020fecc4
-data_ov128_020feccc kind:data(any) addr:0x020feccc
-data_ov128_020fecd4 kind:data(any) addr:0x020fecd4
-data_ov128_020fecdc kind:data(any) addr:0x020fecdc
-data_ov128_020fece4 kind:data(any) addr:0x020fece4
-data_ov128_020fecec kind:data(any) addr:0x020fecec
-data_ov128_020fecf4 kind:data(any) addr:0x020fecf4
-data_ov128_020fecfc kind:data(any) addr:0x020fecfc
-data_ov128_020fed04 kind:data(any) addr:0x020fed04
-data_ov128_020fed0c kind:data(any) addr:0x020fed0c
-data_ov128_020fed14 kind:data(any) addr:0x020fed14
-data_ov128_020fed1c kind:data(any) addr:0x020fed1c
-data_ov128_020fed24 kind:data(any) addr:0x020fed24
-data_ov128_020fed2c kind:data(any) addr:0x020fed2c
-data_ov128_020fed34 kind:data(any) addr:0x020fed34
-data_ov128_020fed3c kind:data(any) addr:0x020fed3c
-data_ov128_020fed44 kind:data(any) addr:0x020fed44
-data_ov128_020fed4c kind:data(any) addr:0x020fed4c
+@3263 kind:data(any) addr:0x020fec84 local
+@3215 kind:data(any) addr:0x020fec8c local
+@3209 kind:data(any) addr:0x020fec94 local
+@3113 kind:data(any) addr:0x020fec9c local
+@3203 kind:data(any) addr:0x020feca4 local
+@3245 kind:data(any) addr:0x020fecac local
+@3239 kind:data(any) addr:0x020fecb4 local
+@3167 kind:data(any) addr:0x020fecbc local
+@3227 kind:data(any) addr:0x020fecc4 local
+@3251 kind:data(any) addr:0x020feccc local
+@3155 kind:data(any) addr:0x020fecd4 local
+@3221 kind:data(any) addr:0x020fecdc local
+@3143 kind:data(any) addr:0x020fece4 local
+@3137 kind:data(any) addr:0x020fecec local
+@3131 kind:data(any) addr:0x020fecf4 local
+@3125 kind:data(any) addr:0x020fecfc local
+@3119 kind:data(any) addr:0x020fed04 local
+@3107 kind:data(any) addr:0x020fed0c local
+@3101 kind:data(any) addr:0x020fed14 local
+@3095 kind:data(any) addr:0x020fed1c local
+@3089 kind:data(any) addr:0x020fed24 local
+@3191 kind:data(any) addr:0x020fed2c local
+@3185 kind:data(any) addr:0x020fed34 local
+@3275 kind:data(any) addr:0x020fed3c local
+@3233 kind:data(any) addr:0x020fed44 local
+@3179 kind:data(any) addr:0x020fed4c local
 gPieceFrameIndicesSideZero kind:data(any) addr:0x020fed54
 gPieceFrameIndicesSideOne kind:data(any) addr:0x020fed64
 gPieceFrameLengths kind:data(any) addr:0x020fed74
 data_ov128_020fed84 kind:data(any) addr:0x020fed84
 gPieceEntries kind:data(any) addr:0x020fed98
-_ZTV18UnkStruct_020cbb38 kind:data(any) addr:0x020fedf8
+_ZTV18UnkStruct_020cbb38 kind:data(word[40]) addr:0x020fedf8
 gRerollsRemaining kind:data(any) addr:0x020fee98
 data_ov128_020fee9c kind:data(any) addr:0x020fee9c
 data_ov128_020feea8 kind:data(any) addr:0x020feea8
@@ -2330,7 +2330,7 @@ gMainStepAdvanceFuncs kind:bss addr:0x02105b4c
 gZoneActorStateAdvanceFuncs kind:bss addr:0x02105b6c
 gPieceStepAdvanceFuncs kind:bss addr:0x02105b8c
 gMainStateAdvanceFuncs kind:bss addr:0x02105bb4
-gPieceStateAdvanceFuncs kind:bss addr:0x02105bdc
+gPieceStateAdvanceFuncs kind:bss(size=0x38) addr:0x02105bdc
 gConfirmEvent kind:bss addr:0x02105c14
 data_ov128_02105c18 kind:bss addr:0x02105c18
 gConfirmLatch kind:bss addr:0x02105c1c

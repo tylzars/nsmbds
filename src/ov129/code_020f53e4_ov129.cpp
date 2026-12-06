@@ -323,22 +323,22 @@ void UnkStruct_020f53e4::RemoveShot(s32 shotIndex) {
     mShots[shotIndex].mIsShown = 0;
 }
 
-const u8 gMultiShotGroundImages[4] = {1, 2, 3, 4};
+const u8 gMultiRunnerReverseImagesFromRight[4] = {6, 5, 4, 0};
 
-const u8 gMultiRunnerRunRightImages[8] = {7, 8, 9, 0xa, 9, 8, 0, 0};
 const s32 gTwoAngleStartRowsYTwoPlayers[2] = {-0x140, -0x140};
-const u8 gMultiRunnerEndPoseImageShownFrames[8] = {4, 2, 3, 2, 4, 2, 3, 2};
-const s32 gTwoAngleStartRowsYThreePlayers[3] = {-0x140, -0x140, -0x140};
+const s32 gEllipseStartRowsYTwoPlayers[2] = {-0x140, -0x140};
+const u8 gMultiRunnerRunRightImages[8] = {7, 8, 9, 0xa, 9, 8, 0, 0};
 const s32 gRectangleStartRowsYThreePlayers[3] = {-0x140, -0x188, -0x140};
 const s32 gEllipseStartRowsYThreePlayers[3] = {-0x164, -0xfe, -0x164};
-const s32 gValuePopupGlyphBases[4] = {0x14, 0x50, 0, 0x28};
+const s32 gTwoAngleStartRowsYThreePlayers[3] = {-0x140, -0x140, -0x140};
 const s32 gEllipseStartRowsYFourPlayers[4] = {-0x140, -0xfe, -0x140, -0x182};
 const s32 gRectangleStartRowsYFourPlayers[4] = {-0x140, -0x188, -0x140, -0xf8};
+const s32 gValuePopupGlyphBases[4] = {0x14, 0x50, 0, 0x28};
 const s32 gEllipseFallSlotStart[5] = {0, 0, 0, 2, 5};
-const s32 gRectangleFallSlotStart[5] = {0, 0, 0, 2, 5};
 const s32 gTwoAngleFallSlotStart[5] = {0, 0, 0, 2, 5};
 const s32 gCatcherTargetSlotStart[5] = {0, 0, 0, 2, 5};
 const s32 gCatcherExitSlotStart[5] = {0, 0, 0, 2, 5};
+const s32 gRectangleFallSlotStart[5] = {0, 0, 0, 2, 5};
 const s32 gMultiRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
 const s32 gTwoAngleStartTwoPlayers[8] = {-0x18, 0x118, 0x400, -0x400, 0x8000, 0, 0x8000, 0x8000};
 const s32 gEllipseStartTwoPlayers[8] = {-0x18, 0x118, 0x400, -0x400, 0x8000, 0, 0x8000, 0x8000};
@@ -351,10 +351,10 @@ const s32 gCatcherTargetsX[9] = {0x50, 0xb0, 0x30, 0x80, 0xd0, 0x20, 0x60, 0xa0,
 const s32 gMultiCatcherExitVelocityX[9] = {-0x400, 0x400, -0x400, 0, 0x400, -0x400, -0x400, 0x400, 0x400};
 const s32 gRectangleFallTargetsX[9] = {0x28, 0xd8, 0x28, 0x80, 0xd8, 0x28, 0x80, 0xd8, 0x80};
 const s32 gRectangleFallTargetsY[9] = {-0x80, -0x80, -0x80, -0xc8, -0x80, -0x80, -0xc8, -0x80, -0x38};
-const s32 gRectangleStartFourPlayers[12] = {-0x18, 0xc0, 0x118, 0x40, 0x400, -0x400, -0x400, 0x400, 1, 0, 3, 2};
 const s32 gTwoAngleStartThreePlayers[12] = {-0x18, 0x118, 0x80, 0x400, -0x400, 0, 0x8000, 0, 0x4000, 0x8000, 0x8000, 0};
 const s32 gEllipseStartThreePlayers[12] = {6,      0xb0,   0xfa,   0x400,  -0x400, -0x400,
                                            0x9555, 0x4000, 0xeaaa, 0x9555, 0x4000, 0xeaaa};
+const s32 gRectangleStartFourPlayers[12] = {-0x18, 0xc0, 0x118, 0x40, 0x400, -0x400, -0x400, 0x400, 1, 0, 3, 2};
 const s32 gTwoAngleStartFourPlayers[16] = {-8,     0x88,   0x108,  0x78,   0x400,  -0x400, -0x400, 0x400,
                                            0xa000, 0x6000, 0x2000, 0xe000, 0xc000, 0x4000, 0xc000, 0x4000};
 const s32 gEllipseStartFourPlayers[16] = {-0x18,  0xb0,   0x118, 0x50,   0x400,  -0x400, -0x400, 0x400,
@@ -375,15 +375,16 @@ const s32 *gRectangleStartRowsYByPlayerCount[5] = {gRectangleStartRowsYTwoPlayer
                                                    gRectangleStartRowsYFourPlayers};
 Unk02118e0c data_ov129_0211ab44 = {(void *) func_ov129_020f97ec, 0x1720172, 1, 7, data_ov129_0211aad4};
 
-const u8 gMultiRunnerReverseImagesFromRight[4] = {6, 5, 4, 0};
+const u8 gMultiShotGroundImages[4] = {1, 2, 3, 4};
 const u8 gMultiRunnerReverseImagesFromLeft[4] = {4, 5, 6, 0};
-const s32 gEllipseStartRowsYTwoPlayers[2] = {-0x140, -0x140};
 const u8 gMultiRunnerEndPoseImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
 const s32 gRectangleStartRowsYTwoPlayers[2] = {-0x140, -0x140};
-const s32 gMultiRunnerStartX[2] = {0x40, 0xc0};
 const u8 gMultiRunnerRunLeftImages[8] = {0, 1, 2, 3, 2, 1, 0, 0};
+const u8 gMultiRunnerEndPoseImageShownFrames[8] = {4, 2, 3, 2, 4, 2, 3, 2};
+const s32 gMultiRunnerStartX[2] = {0x40, 0xc0};
 const s32 data_ov129_02115990[4] = {0x130010, 0x130014, 0x130014, 0x10};
 const s32 data_ov129_021159a0[4] = {0x110010, 0x110012, 0x110012, 0x10};
+u16 *data_ov129_0211a9f4[2] = {(u16 *) data_ov129_02115990, (u16 *) data_ov129_021159a0};
 const u16 gMultiRunnerStandImageShownFrames[8] = {5, 5, 0x50, 8, 0x50, 5, 0x4b, 0};
 const s32 gTwoAngleStartRowsYFourPlayers[4] = {-0x188, -0xf8, -0x188, -0xf8};
 const s32 gMultiRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
@@ -393,22 +394,174 @@ const s32 *gTwoAngleStartByPlayerCount[5] = {gTwoAngleStartTwoPlayers, gTwoAngle
                                              gTwoAngleStartTwoPlayers, gTwoAngleStartThreePlayers,
                                              gTwoAngleStartFourPlayers};
 
-Unk020f53e4Fn gMultiThrownShotStateAdvanceFuncs[8] = {data_ov129_0211aa54, data_ov129_0211aa6c, data_ov129_0211a9fc,
-                                                      data_ov129_0211aacc, data_ov129_0211aa5c, data_ov129_0211aac4,
-                                                      data_ov129_0211a9ec, data_ov129_0211aaac};
+Unk020f53e4Fn gMultiThrownShotStateAdvanceFuncs[8];
 
-Unk020f53e4Fn gMultiCatcherStateAdvanceFuncs[7] = {data_ov129_0211aaa4, data_ov129_0211aa7c, data_ov129_0211aa74,
-                                                   data_ov129_0211aa14, data_ov129_0211aa0c, data_ov129_0211aa64,
-                                                   data_ov129_0211aa84};
+Unk020f53e4Fn gMultiCatcherStateAdvanceFuncs[7];
 
-Unk020f53e4Fn gEllipseStepAdvanceFuncs[3] = {data_ov129_0211aa9c, data_ov129_0211aa8c, data_ov129_0211a9e4};
+Unk020f53e4Fn gRectangleStepAdvanceFuncs[3];
 
-Unk020f53e4Fn gRectangleStepAdvanceFuncs[3] = {data_ov129_0211aa1c, data_ov129_0211aa04, data_ov129_0211aa24};
+Unk020f53e4Fn gTwoAngleStepAdvanceFuncs[3];
 
-Unk020f53e4Fn gTwoAngleStepAdvanceFuncs[3] = {data_ov129_0211aa3c, data_ov129_0211aa4c, data_ov129_0211aab4};
+Unk020f53e4Fn gEllipseStepAdvanceFuncs[3];
 
-Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[5] = {data_ov129_0211aabc, data_ov129_0211aa2c, data_ov129_0211aa94,
-                                                  data_ov129_0211aa34, data_ov129_0211aa44};
+Unk020f53e4Fn gMultiRunnerStateAdvanceFuncs[5];
+
+static inline Unk020f53e4Fn AdvanceRunLeft_inline() {
+    return &UnkStruct_020f53e4::AdvanceRunLeft;
+}
+
+static inline Unk020f53e4Fn AdvanceRectangleMoveAndSound_inline() {
+    return &UnkStruct_020f53e4::AdvanceRectangleMoveAndSound;
+}
+
+static inline Unk020f53e4Fn AdvanceTwoAngleMoveAndSound_inline() {
+    return &UnkStruct_020f53e4::AdvanceTwoAngleMoveAndSound;
+}
+
+static inline Unk020f53e4Fn StartFallIntoRectangle_inline() {
+    return &UnkStruct_020f53e4::StartFallIntoRectangle;
+}
+
+static inline Unk020f53e4Fn RemoveShot_inline() {
+    return &UnkStruct_020f53e4::RemoveShot;
+}
+
+static inline Unk020f53e4Fn EnterRandomEndMove_inline() {
+    return &UnkStruct_020f53e4::EnterRandomEndMove;
+}
+
+static inline Unk020f53e4Fn AdvanceLandedThenEnterGroundMove_inline() {
+    return &UnkStruct_020f53e4::AdvanceLandedThenEnterGroundMove;
+}
+
+static inline Unk020f53e4Fn AdvanceUntilGrabbedThenEnterDrag_inline() {
+    return &UnkStruct_020f53e4::AdvanceUntilGrabbedThenEnterDrag;
+}
+
+static inline Unk020f53e4Fn AdvanceFallIntoTwoAngleOrbit_inline() {
+    return &UnkStruct_020f53e4::AdvanceFallIntoTwoAngleOrbit;
+}
+
+static inline Unk020f53e4Fn ShowAndEnterStand_inline() {
+    return &UnkStruct_020f53e4::ShowAndEnterStand;
+}
+
+static inline Unk020f53e4Fn AdvanceFallIntoEllipse_inline() {
+    return &UnkStruct_020f53e4::AdvanceFallIntoEllipse;
+}
+
+static inline Unk020f53e4Fn AdvanceRunRight_inline() {
+    return &UnkStruct_020f53e4::AdvanceRunRight;
+}
+
+static inline Unk020f53e4Fn AdvanceTimerThenFlyUpAndOut_inline() {
+    return &UnkStruct_020f53e4::AdvanceTimerThenFlyUpAndOut;
+}
+
+static inline Unk020f53e4Fn StartFallIntoEllipse_inline() {
+    return &UnkStruct_020f53e4::StartFallIntoEllipse;
+}
+
+static inline Unk020f53e4Fn AdvanceEllipseMoveAndSound_inline() {
+    return &UnkStruct_020f53e4::AdvanceEllipseMoveAndSound;
+}
+
+static inline Unk020f53e4Fn StartFallIntoTwoAngleOrbit_inline() {
+    return &UnkStruct_020f53e4::StartFallIntoTwoAngleOrbit;
+}
+
+static inline Unk020f53e4Fn AdvanceRectangleCycle_inline() {
+    return &UnkStruct_020f53e4::AdvanceRectangleCycle;
+}
+
+static inline Unk020f53e4Fn AdvanceDragThenLaunchOnRelease_inline() {
+    return &UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease;
+}
+
+static inline Unk020f53e4Fn AdvanceEllipseOrbit_inline() {
+    return &UnkStruct_020f53e4::AdvanceEllipseOrbit;
+}
+
+static inline Unk020f53e4Fn AdvanceDropCaughtShots_inline() {
+    return &UnkStruct_020f53e4::AdvanceDropCaughtShots;
+}
+
+static inline Unk020f53e4Fn AdvanceFallIntoRectangle_inline() {
+    return &UnkStruct_020f53e4::AdvanceFallIntoRectangle;
+}
+
+static inline Unk020f53e4Fn AdvanceFallUntilGround_inline() {
+    return &UnkStruct_020f53e4::AdvanceFallUntilGround;
+}
+
+static inline Unk020f53e4Fn AdvanceFlightThenEnterFall_inline() {
+    return &UnkStruct_020f53e4::AdvanceFlightThenEnterFall;
+}
+
+static inline Unk020f53e4Fn AdvanceFallAndAddValue_inline() {
+    return &UnkStruct_020f53e4::AdvanceFallAndAddValue;
+}
+
+static inline Unk020f53e4Fn AdvanceTimerThenEnterLayoutMove_inline() {
+    return &UnkStruct_020f53e4::AdvanceTimerThenEnterLayoutMove;
+}
+
+static inline Unk020f53e4Fn AdvanceGroundMoveThenEnterRemove_inline() {
+    return &UnkStruct_020f53e4::AdvanceGroundMoveThenEnterRemove;
+}
+
+static inline Unk020f53e4Fn AdvanceTimerThenFlyToTarget_inline() {
+    return &UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget;
+}
+
+static inline Unk020f53e4Fn AdvanceStandOrEndPoseImages_inline() {
+    return &UnkStruct_020f53e4::AdvanceStandOrEndPoseImages;
+}
+
+static inline Unk020f53e4Fn AdvanceTwoAngleOrbit_inline() {
+    return &UnkStruct_020f53e4::AdvanceTwoAngleOrbit;
+}
+
+struct Init {
+    Init() {
+        gMultiThrownShotStateAdvanceFuncs[0] = AdvanceUntilGrabbedThenEnterDrag_inline();
+        gMultiThrownShotStateAdvanceFuncs[1] = AdvanceDragThenLaunchOnRelease_inline();
+        gMultiThrownShotStateAdvanceFuncs[2] = AdvanceFlightThenEnterFall_inline();
+        gMultiThrownShotStateAdvanceFuncs[3] = AdvanceFallUntilGround_inline();
+        gMultiThrownShotStateAdvanceFuncs[4] = AdvanceLandedThenEnterGroundMove_inline();
+        gMultiThrownShotStateAdvanceFuncs[5] = AdvanceGroundMoveThenEnterRemove_inline();
+        gMultiThrownShotStateAdvanceFuncs[6] = RemoveShot_inline();
+        gMultiThrownShotStateAdvanceFuncs[7] = AdvanceFallAndAddValue_inline();
+        gMultiCatcherStateAdvanceFuncs[0] = AdvanceTimerThenEnterLayoutMove_inline();
+        gMultiCatcherStateAdvanceFuncs[1] = AdvanceEllipseMoveAndSound_inline();
+        gMultiCatcherStateAdvanceFuncs[2] = AdvanceRectangleMoveAndSound_inline();
+        gMultiCatcherStateAdvanceFuncs[3] = AdvanceTwoAngleMoveAndSound_inline();
+        gMultiCatcherStateAdvanceFuncs[4] = AdvanceTimerThenFlyToTarget_inline();
+        gMultiCatcherStateAdvanceFuncs[5] = AdvanceDropCaughtShots_inline();
+        gMultiCatcherStateAdvanceFuncs[6] = AdvanceTimerThenFlyUpAndOut_inline();
+    }
+};
+static Init sInit;
+
+struct Init2 {
+    Init2() {
+        gEllipseStepAdvanceFuncs[0] = StartFallIntoEllipse_inline();
+        gEllipseStepAdvanceFuncs[1] = AdvanceFallIntoEllipse_inline();
+        gEllipseStepAdvanceFuncs[2] = AdvanceEllipseOrbit_inline();
+        gRectangleStepAdvanceFuncs[0] = StartFallIntoRectangle_inline();
+        gRectangleStepAdvanceFuncs[1] = AdvanceFallIntoRectangle_inline();
+        gRectangleStepAdvanceFuncs[2] = AdvanceRectangleCycle_inline();
+        gTwoAngleStepAdvanceFuncs[0] = StartFallIntoTwoAngleOrbit_inline();
+        gTwoAngleStepAdvanceFuncs[1] = AdvanceFallIntoTwoAngleOrbit_inline();
+        gTwoAngleStepAdvanceFuncs[2] = AdvanceTwoAngleOrbit_inline();
+        gMultiRunnerStateAdvanceFuncs[0] = ShowAndEnterStand_inline();
+        gMultiRunnerStateAdvanceFuncs[1] = AdvanceStandOrEndPoseImages_inline();
+        gMultiRunnerStateAdvanceFuncs[2] = AdvanceRunLeft_inline();
+        gMultiRunnerStateAdvanceFuncs[3] = AdvanceRunRight_inline();
+        gMultiRunnerStateAdvanceFuncs[4] = EnterRandomEndMove_inline();
+    }
+};
+static Init2 sInit2;
 
 void UnkStruct_020f53e4::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     mShots[shotIndex].mCounter++;
