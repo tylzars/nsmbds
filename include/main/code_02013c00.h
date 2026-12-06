@@ -85,7 +85,7 @@ public:
     /* 76 */ u8 mUnk_76;
 };
 
-extern const u32 data_02026634[10];
+extern const u32 gModelIndices[10];
 extern UnkStruct_020a0edc *data_ov000_020caa38;
 extern s32 data_ov000_020caa3c;
 extern MtxFx43 data_ov000_020caa54;

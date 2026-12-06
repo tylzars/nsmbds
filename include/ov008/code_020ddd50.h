@@ -101,5 +101,5 @@ void func_ov008_020e2640(void);
 void func_ov008_020e29b4(void);
 void func_ov008_020e29cc(void);
 void func_ov008_020e2d20(void);
-void func_ov008_020e2c8c(void);
+void UploadLastQueued(void);
 void func_ov008_020e00a0(void);

@@ -4,9 +4,9 @@
 
 // Builds a register snapshot on the stack (cpsr, r0-r14 with sp as it was before the call, -1 in the pc slot) and calls
 // HaltWithSnapshot with it; when that returns, returns to the caller with the stack restored.
-    .global func_02004598
-    .type func_02004598, @function
-func_02004598:
+    .global HaltWithStackSnapshot
+    .type HaltWithStackSnapshot, @function
+HaltWithStackSnapshot:
     // push pc (the pc slot), then r0-r14
     stmfd sp!, {pc}
     stmfd sp!, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, sp, lr}
@@ -26,4 +26,4 @@ func_02004598:
     ldr r3, [sp, #60]
     add sp, sp, #68
     bx r3
-    .size func_02004598, . - func_02004598
+    .size HaltWithStackSnapshot, . - HaltWithStackSnapshot

@@ -178,7 +178,7 @@ public:
     s32 func_ov097_021881fc(s32 *a, s32 *b, s32 *c);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02188aacFn a, s32 b);
-    void func_ov097_021883b4(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov097_02188460(void *a);
     BOOL func_ov097_02187ef4(s32 a);
 

@@ -112,7 +112,7 @@ _Z13func_0200421ciPvihhitS_hii kind:function(arm,size=0x80) addr:0x0200421c
 _Z13func_0200429cP12Unk02003bf8Di kind:function(arm,size=0x3c) addr:0x0200429c
 _Z13func_020042d8P12Unk02003bf8BS0_iP18UnkStruct_020391e8tiihi kind:function(arm,size=0x28c) addr:0x020042d8
 _Z13func_02004564P11Unk02055978P12Unk02003bf8EPv kind:function(arm,size=0x34) addr:0x02004564
-func_02004598 kind:function(arm,size=0x34) addr:0x02004598
+HaltWithStackSnapshot kind:function(arm,size=0x34) addr:0x02004598
 _Z13func_020045ccv kind:function(arm,size=0x20) addr:0x020045cc
 _Z17HaltWithRegistersv kind:function(arm,size=0xc) addr:0x020045ec
 _Z16HaltWithSnapshotPv kind:function(arm,size=0x6c) addr:0x020045f8
@@ -612,7 +612,7 @@ _Z13func_02013ba8P18UnkStruct_020076achPiiii kind:function(arm,size=0x28) addr:0
 _Z13func_02013bd0P18UnkStruct_020076ac kind:function(arm,size=0xc) addr:0x02013bd0
 _Z13func_02013bdcv kind:function(arm,size=0x24) addr:0x02013bdc
 _ZN18UnkStruct_020076ac13func_02013c00EiPiiii kind:function(arm,size=0x4a0) addr:0x02013c00
-_ZN18UnkStruct_020076ac13func_020140a0Ev kind:function(arm,size=0x60) addr:0x020140a0
+_ZN18UnkStruct_020076ac29TryInitModelRenderObjectSlotsEv kind:function(arm,size=0x60) addr:0x020140a0
 _ZN18UnkStruct_020076acD0Ev kind:function(arm,size=0x3c) addr:0x02014100
 _ZN18UnkStruct_020076acD1Ev kind:function(arm,size=0x34) addr:0x0201413c
 _ZN18UnkStruct_020076acC1Ev kind:function(arm,size=0x48) addr:0x02014170
@@ -1431,7 +1431,7 @@ data_02026314 kind:data(any) addr:0x02026314
 data_0202632c kind:data(any) addr:0x0202632c
 data_0202633c kind:data(any) addr:0x0202633c
 data_020263b4 kind:data(any) addr:0x020263b4
-data_02026634 kind:data(word[10]) addr:0x02026634
+gModelIndices kind:data(word[10]) addr:0x02026634
 data_0202665c kind:data(any) addr:0x0202665c
 data_02026670 kind:data(word[5]) addr:0x02026670
 data_02026684 kind:data(word[2]) addr:0x02026684

@@ -36,7 +36,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    void func_ov018_0212fb84();
+    void RefreshNodeOffsetPosition();
     void func_ov018_0212fbd4();
     void func_ov018_0212ff8c();
     void func_ov018_021300dc(s32 a);
@@ -57,7 +57,7 @@ public:
     /* 3f4 */ UnkStruct_020194e0 mBosspukuNsbmdAndNsbca;
     /* 49c */ UnkStruct_02018c3c mBosspukuNsbtp;
     /* 4c8 */ UnkStruct_02039208 mUnk_4c8;
-    /* 4d8 */ UnkStruct_02039208 mUnk_4d8;
+    /* 4d8 */ UnkStruct_02039208 mNodeOffsetPosition;
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ s32 mUnk_4ec;
     /* 4f0 */ UnkStruct_0201325c *mUnk_4f0;
@@ -115,7 +115,7 @@ extern const s32 data_ov018_021323a0[2];
 extern const u16 data_ov018_021323a8[4];
 extern const s32 data_ov018_021323b0[3];
 extern const Unk0216c014 data_ov018_021323bc;
-extern const Vec3 data_ov018_021323c8;
+extern const Vec3 gNodeOffset;
 extern const s32 data_ov018_021323d4[4];
 extern const s32 data_ov018_02132438[11];
 extern const s32 data_ov018_021323e4[3][2];

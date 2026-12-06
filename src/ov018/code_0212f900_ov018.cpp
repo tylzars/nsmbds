@@ -102,7 +102,7 @@ const u16 data_ov018_021323a8[4] = {0x6000, 0x6200, 0x6400, 0x6800};
 const s32 data_ov018_021323a0[2] = {0x2000, -0x2000};
 const s32 data_ov018_021323b0[3] = {0x78, 0x3c, 0x1e};
 const Unk0216c014 data_ov018_021323bc = {0, 0, -0x10000};
-const Vec3 data_ov018_021323c8 = {0, -0x4000, 0};
+const Vec3 gNodeOffset = {0, -0x4000, 0};
 const s32 data_ov018_021323d4[4] = {4, 5, 6, 6};
 const s32 data_ov018_021323e4[3][2] = {{0x2800, -0x2800}, {0x3800, -0x3800}, {0x4800, -0x4800}};
 const Unk020a47a0 data_ov018_021323fc = {-0x4000, 0, 0x10000, 0xa000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
@@ -542,7 +542,7 @@ BOOL Bosspuku::func_ov018_02130d98(s32 a) {
         if (v != 0) {
             func_02012398(0x1b1, &mUnk_5c);
             StartShakeOnMatchingSlots(4, mUnk_2be);
-            UnkStruct_02039208 w(mUnk_4d8);
+            UnkStruct_02039208 w(mNodeOffsetPosition);
             w.y = w.y - 0x18000;
             func_02022134(11, w);
             func_02022134(12, w);
@@ -925,8 +925,8 @@ void Bosspuku::func_ov018_0212ff8c() {
 
 BOOL Bosspuku::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_514 = mUnk_4d8.x - mUnk_5c.x + ((mUnk_2bd != 0 ? -4 : 4) << 12);
-    mUnk_518 = mUnk_4d8.y - mUnk_5c.y;
+    mUnk_514 = mNodeOffsetPosition.x - mUnk_5c.x + ((mUnk_2bd != 0 ? -4 : 4) << 12);
+    mUnk_518 = mNodeOffsetPosition.y - mUnk_5c.y;
     mUnk_120.mUnk_14.mUnk_00 = mUnk_514;
     mUnk_120.mUnk_14.mUnk_04 = mUnk_518;
     mUnk_120.mUnk_14.mUnk_08 = mUnk_51c;
@@ -936,7 +936,7 @@ BOOL Bosspuku::AdvanceNormalState() {
     Unk0213250cFn t = func_ov018_0212f900_inline13();
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         {
-            UnkStruct_02039208 v(mUnk_4d8);
+            UnkStruct_02039208 v(mNodeOffsetPosition);
             func_0202004c(&v);
         }
         func_0202002c(1);
@@ -1014,11 +1014,11 @@ void Bosspuku::func_ov018_0212fbd4() {
     mUnk_576 = 0;
 }
 
-void Bosspuku::func_ov018_0212fb84() {
+void Bosspuku::RefreshNodeOffsetPosition() {
     MtxFx43 m;
     mBosspukuNsbmdAndNsbca.TryGetNodeMatrix(1, &m);
-    Vec3 t = data_ov018_021323c8;
-    MTX_MultVec43(&t, &m, &mUnk_4d8);
+    Vec3 t = gNodeOffset;
+    MTX_MultVec43(&t, &m, &mNodeOffsetPosition);
 }
 
 s32 Bosspuku::DrawObject() {
@@ -1040,7 +1040,7 @@ s32 Bosspuku::DrawObject() {
         UnkStruct_020194e0 *p = &mBosspukuNsbmdAndNsbca;
         p->DrawWithScale(&mUnk_35c);
     }
-    func_ov018_0212fb84();
+    RefreshNodeOffsetPosition();
     return 1;
 }
 

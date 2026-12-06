@@ -36,7 +36,7 @@ void HaltWithSnapshot(void *a) {
 }
 
 void HaltWithRegisters(void) {
-    func_02004598();
+    HaltWithStackSnapshot();
 }
 
 void func_020045cc(void) {

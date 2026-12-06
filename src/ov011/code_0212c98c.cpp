@@ -61,10 +61,10 @@ BOOL UnkStruct_0212db78::func_ov011_0212db00(u8 a, u32 b) {
     if (func_ov011_0212d710() == 0) {
         return 0;
     }
-    if (mUnk_74.func_ov011_0212de44(mUnk_3c0) == 0) {
+    if (mUnk_74.TryInitModelAndAnm(mUnk_3c0) == 0) {
         return 0;
     }
-    if (mUnk_138.func_ov011_0212e0f8() == 0) {
+    if (mUnk_138.TryInitModelRenderObject() == 0) {
         return 0;
     }
     func_ov011_0212d6c0((NNSG3dSbcCallBackFunc) func_02021108);

@@ -15,75 +15,76 @@ inline UnkStruct_020e57e0::UnkStruct_020e57e0() {}
 static UnkStruct_020e57e0 sUnk020e57e0;
 
 u32 data_ov008_020ee32c[5] = {0x4000, 0, 0, 0, 0};
-s32 data_ov008_020f1648;
-Unk020f164c data_ov008_020f164c[10];
+s32 gQueuedUploadCount;
+QueuedUpload gQueuedUploads[10];
 
 void func_ov008_020e2d20(void) {
-    data_ov008_020f1648 = 0;
+    gQueuedUploadCount = 0;
 }
 
 void func_ov008_020e2d0c(void) {
-    data_ov008_020f1648 = 0;
+    gQueuedUploadCount = 0;
 }
 
-void func_ov008_020e2c8c(void) {
-    s32 v1 = data_ov008_020f1648;
-    Unk020f164c *v2;
-    if (v1 <= 0) {
+void UploadLastQueued(void) {
+    s32 index = gQueuedUploadCount;
+    QueuedUpload *record;
+    if (index <= 0) {
         return;
     }
-    v1 = v1 - 1;
-    data_ov008_020f1648 = v1;
-    v2 = &data_ov008_020f164c[v1];
-    switch (v2->mUnk_0c) {
+    index = index - 1;
+    gQueuedUploadCount = index;
+    record = &gQueuedUploads[index];
+    switch (record->mKind) {
         case 0:
-            UploadTex(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
+            UploadTex(record->mData, record->mVramOffset, record->mSize);
             break;
         case 1:
-            UploadTexPalette(v2->mUnk_04, v2->mUnk_00, v2->mUnk_08);
+            UploadTexPalette(record->mData, record->mVramOffset, record->mSize);
             break;
     }
 }
 
-BOOL func_ov008_020e2c70(void) {
-    return data_ov008_020f1648 > 0;
+BOOL IsAnyUploadQueued(void) {
+    return gQueuedUploadCount > 0;
 }
 
-BOOL func_ov008_020e2ba0(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f, u32 g, u32 h) {
-    Unk020207f4A *v1 = OFFSET_PTR(Unk020207f4A, a, a->mOfsMat);
+BOOL QueueModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
+                             u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset) {
+    Unk020207f4A *materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     NNSG3dResDictEntryHeader *v2;
-    Unk020207f4B *v3;
-    s32 v4;
-    s32 v5;
-    BOOL v6;
-    s32 v7;
-    v7 = func_ov008_020e2a50(a, b);
-    v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
-    v3 = OFFSET_PTR(Unk020207f4B, v1, *(u32 *) (v2->mData + v2->mSizeUnit * v7));
-    v4 = g + v3->func_ov008_020e2a8c();
-    v5 = h + v3->func_ov008_020e2a68();
-    v6 = 1;
-    while (d > data_ov008_020ee32c[0]) {
-        v6 = v6 & func_ov008_020e2b48(c, v4, data_ov008_020ee32c[0], 0);
-        d = d - data_ov008_020ee32c[0];
-        c = c + data_ov008_020ee32c[0];
-        v4 = v4 + data_ov008_020ee32c[0];
+    Unk020207f4B *materialEntry;
+    s32 textureOffset;
+    s32 paletteOffset;
+    BOOL allQueued;
+    s32 materialIndex;
+    materialIndex = func_ov008_020e2a50(model, materialName);
+    v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *(u32 *) (v2->mData + v2->mSizeUnit * materialIndex));
+    textureOffset = extraTextureOffset + materialEntry->func_ov008_020e2a8c();
+    paletteOffset = extraPaletteOffset + materialEntry->func_ov008_020e2a68();
+    allQueued = 1;
+    while (textureSize > data_ov008_020ee32c[0]) {
+        allQueued = allQueued & QueueUpload(textureData, textureOffset, data_ov008_020ee32c[0], 0);
+        textureSize = textureSize - data_ov008_020ee32c[0];
+        textureData = textureData + data_ov008_020ee32c[0];
+        textureOffset = textureOffset + data_ov008_020ee32c[0];
     }
-    v6 = v6 & func_ov008_020e2b48(c, v4, d, 0);
-    return v6 & func_ov008_020e2b48(e, v5, f, 1);
+    allQueued = allQueued & QueueUpload(textureData, textureOffset, textureSize, 0);
+    return allQueued & QueueUpload(palette, paletteOffset, paletteSize, 1);
 }
 
-BOOL func_ov008_020e2b48(u8 *a, s32 b, s32 c, u8 d) {
-    s32 v1 = data_ov008_020f1648;
-    Unk020f164c *v2;
-    if (v1 >= 10) {
+BOOL QueueUpload(u8 *data, s32 vramOffset, s32 size, u8 kind) {
+    s32 index = gQueuedUploadCount;
+    QueuedUpload *record;
+    if (index >= 10) {
         return 0;
     }
-    v2 = &data_ov008_020f164c[v1];
-    v2->mUnk_0c = d;
-    v2->mUnk_04 = a;
-    data_ov008_020f164c[v1].mUnk_00 = b;
-    v2->mUnk_08 = c;
-    data_ov008_020f1648 = data_ov008_020f1648 + 1;
+    record = &gQueuedUploads[index];
+    record->mKind = kind;
+    record->mData = data;
+    gQueuedUploads[index].mVramOffset = vramOffset;
+    record->mSize = size;
+    gQueuedUploadCount = gQueuedUploadCount + 1;
     return 1;
 }

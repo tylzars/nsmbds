@@ -8,24 +8,24 @@ struct NNSG3dResMdl;
 class UnkStruct_020141b8;
 class UnkStruct_020ee2dc;
 
-typedef struct Unk020f164c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
+typedef struct QueuedUpload {
+    /* 00 */ s32 mVramOffset;
+    /* 04 */ u8 *mData;
+    /* 08 */ s32 mSize;
+    /* 0c */ u8 mKind;
     /* 0d */ u8 pad_0d[3];
-} Unk020f164c;
+} QueuedUpload;
 
 extern u32 data_ov008_020ee32c[5];
 extern s32 data_ov008_020f15bc;
-extern Unk020f164c data_ov008_020f164c[10];
+extern QueuedUpload gQueuedUploads[10];
 extern UnkStruct_020141b8 data_ov008_020f15d0;
 
 s32 func_ov008_020e2a50(NNSG3dResMdl *a, const char *b);
 s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name);
 void UploadTexPalette(const void *src, u32 offset, u32 size);
 void UploadTex(const void *src, u32 offset, u32 size);
-BOOL func_ov008_020e2b48(u8 *a, s32 b, s32 c, u8 d);
+BOOL QueueUpload(u8 *data, s32 vramOffset, s32 size, u8 kind);
 BOOL func_ov008_020e22c8(s32 a);
 void func_ov008_020e21d0(s32 a, s32 b);
 void func_ov008_020e21c0(s32 a);

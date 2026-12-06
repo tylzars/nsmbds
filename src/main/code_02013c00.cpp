@@ -12,7 +12,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-const u32 data_02026634[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
+const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
 u8 data_0203bd88[4] = {3, 4, 0, 0};
 
 static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
@@ -23,11 +23,11 @@ UnkStruct_020076ac::UnkStruct_020076ac() {}
 
 UnkStruct_020076ac::~UnkStruct_020076ac() {}
 
-BOOL UnkStruct_020076ac::func_020140a0() {
+BOOL UnkStruct_020076ac::TryInitModelRenderObjectSlots() {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (mUnk_04[i].InitModelRenderObject(func_02009cb4(0xc5300614), data_02026634[i], 14) == 0) {
+        if (mUnk_04[i].InitModelRenderObject(func_02009cb4(0xc5300614), gModelIndices[i], 14) == 0) {
             return FALSE;
         }
     }

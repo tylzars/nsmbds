@@ -463,10 +463,10 @@ _ZN12Unk020207f4B19func_ov008_020e2a8cEv kind:function(arm,size=0x18) addr:0x020
 _Z24GetDictionaryIndexByNameP13NNSG3dResDictPKh kind:function(arm,size=0x3c) addr:0x020e2aa4
 _Z16UploadTexPalettePKvjj kind:function(arm,size=0x34) addr:0x020e2ae0
 _Z9UploadTexPKvjj kind:function(arm,size=0x34) addr:0x020e2b14
-_Z19func_ov008_020e2b48Phiih kind:function(arm,size=0x58) addr:0x020e2b48
-_Z19func_ov008_020e2ba0P12NNSG3dResMdlPKcPhjS3_ijj kind:function(arm,size=0xd0) addr:0x020e2ba0
-_Z19func_ov008_020e2c70v kind:function(arm,size=0x1c) addr:0x020e2c70
-_Z19func_ov008_020e2c8cv kind:function(arm,size=0x80) addr:0x020e2c8c
+_Z11QueueUploadPhiih kind:function(arm,size=0x58) addr:0x020e2b48
+_Z23QueueModelTexAndPaletteP12NNSG3dResMdlPKcPhjS3_ijj kind:function(arm,size=0xd0) addr:0x020e2ba0
+_Z17IsAnyUploadQueuedv kind:function(arm,size=0x1c) addr:0x020e2c70
+_Z16UploadLastQueuedv kind:function(arm,size=0x80) addr:0x020e2c8c
 _Z19func_ov008_020e2d0cv kind:function(arm,size=0x14) addr:0x020e2d0c
 _Z19func_ov008_020e2d20v kind:function(arm,size=0x14) addr:0x020e2d20
 data_ov008_020e2d34 kind:data(any) addr:0x020e2d34
@@ -1402,8 +1402,8 @@ data_ov008_020f15bc kind:bss addr:0x020f15bc
 data_ov008_020f15c0 kind:bss addr:0x020f15c0
 @4544 kind:bss addr:0x020f15c4 local
 data_ov008_020f15d0 kind:bss(size=0x78) addr:0x020f15d0
-data_ov008_020f1648 kind:bss addr:0x020f1648
-data_ov008_020f164c kind:bss(size=0xa0) addr:0x020f164c
+gQueuedUploadCount kind:bss addr:0x020f1648
+gQueuedUploads kind:bss(size=0xa0) addr:0x020f164c
 _ZTV18UnkStruct_020e5830 kind:data(word[20]) addr:0x020e5828
 _ZTV18UnkStruct_020e5888 kind:data(any) addr:0x020e5880
 _ZTV18UnkStruct_020e8c44 kind:data(any) addr:0x020e8c3c

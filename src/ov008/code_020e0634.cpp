@@ -287,8 +287,8 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
                 ((data_02088bdc.mUnk_44.mUnk_00[v2 >> 5] >> (v2 & 31)) & 1) == 0) {
                 func_ov008_020e16d4();
             }
-            if (func_ov008_020e2ba0(mUnk_58, data_ov008_020e418c, v5, 0x10000, v6, 0x200, data_ov008_020e417c[v4],
-                                    data_ov008_020e4184[v4]) != 0) {
+            if (QueueModelTexAndPalette(mUnk_58, data_ov008_020e418c, v5, 0x10000, v6, 0x200, data_ov008_020e417c[v4],
+                                        data_ov008_020e4184[v4]) != 0) {
                 mUnk_183 = 1;
             }
         }
@@ -317,7 +317,7 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
             }
         }
     }
-    if (func_ov008_020e2c70() == 0 && mUnk_180 >= 5) {
+    if (IsAnyUploadQueued() == 0 && mUnk_180 >= 5) {
         if (mUnk_184 != 0) {
             data_ov008_020f146c = 1;
         }

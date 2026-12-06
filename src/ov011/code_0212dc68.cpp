@@ -40,7 +40,7 @@ UnkStruct_0212e130::UnkStruct_0212e130() {}
 
 UnkStruct_0212e130::~UnkStruct_0212e130() {}
 
-BOOL UnkStruct_0212e130::func_ov011_0212e0f8() {
+BOOL UnkStruct_0212e130::TryInitModelRenderObject() {
     return mUnk_04.InitModelRenderObject(func_02009cb4(0xc52d06dd), 0, 1) != 0;
 }
 
@@ -97,7 +97,7 @@ UnkStruct_0212dec0::UnkStruct_0212dec0() {}
 
 UnkStruct_0212dec0::~UnkStruct_0212dec0() {}
 
-BOOL UnkStruct_0212dec0::func_ov011_0212de44(u8 a) {
+BOOL UnkStruct_0212dec0::TryInitModelAndAnm(u8 a) {
     mTableIndex = a;
     if (mUnk_04.InitModelRenderObject(func_02009cb4(data_ov011_0212e5a4[a]), 0, 1) == 0) {
         return 0;

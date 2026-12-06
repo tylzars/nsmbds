@@ -9,7 +9,7 @@ extern "C" {
 void WaitByLoop(s32 a);
 extern "C" OSIntrMode OS_DisableInterrupts(void);
 void OS_Halt(void);
-void func_02004598(void);
+void HaltWithStackSnapshot(void);
 }
 
 void func_02005b10(u32 a);

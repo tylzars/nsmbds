@@ -71,7 +71,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     data_ov000_020cada4[0] = 0x100000;
     data_ov000_020cad8c[0] = 0xc0000;
     func_ov008_020e2d20();
-    func_020058b0(func_ov008_020e2c8c);
+    func_020058b0(UploadLastQueued);
     func_02013bdc();
     func_ov008_020e1ef0();
     func_ov008_020df378();

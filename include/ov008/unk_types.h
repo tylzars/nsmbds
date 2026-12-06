@@ -394,4 +394,4 @@ extern s32 data_ov008_020f15b8;
 
 extern void *data_ov008_020f15c0;
 
-extern s32 data_ov008_020f1648;
+extern s32 gQueuedUploadCount;

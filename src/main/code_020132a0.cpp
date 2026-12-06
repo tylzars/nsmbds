@@ -25,7 +25,7 @@ s32 func_02013bdc(void) {
 }
 
 s32 func_02013bd0(UnkStruct_020076ac *a) {
-    return a->func_020140a0();
+    return a->TryInitModelRenderObjectSlots();
 }
 
 s32 func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f) {

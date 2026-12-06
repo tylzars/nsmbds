@@ -35,7 +35,7 @@ public:
     void UpdateTransition();
     void SetupTransition(u8 a, s32 b, s32 c);
     void func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e);
-    BOOL func_020140a0();
+    BOOL TryInitModelRenderObjectSlots();
 
     /* 0x004 */ UnkStruct_02019948 mUnk_04[10];
     /* 0x5a4 */ s32 mUnk_5a4;

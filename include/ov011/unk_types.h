@@ -34,7 +34,7 @@ class UnkStruct_0212dec0 {
 public:
     UnkStruct_0212dec0();
     virtual ~UnkStruct_0212dec0();
-    BOOL func_ov011_0212de44(u8 a);
+    BOOL TryInitModelAndAnm(u8 a);
     void func_ov011_0212dc68(s32 a, BOOL b, s32 c);
     BOOL func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f);
 
@@ -51,7 +51,7 @@ class UnkStruct_0212e130 {
 public:
     UnkStruct_0212e130();
     virtual ~UnkStruct_0212e130();
-    BOOL func_ov011_0212e0f8();
+    BOOL TryInitModelRenderObject();
     BOOL func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e);
 
     /* 04 */ UnkStruct_02019948 mUnk_04;
