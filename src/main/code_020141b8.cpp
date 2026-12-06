@@ -813,17 +813,49 @@ void UnkStruct_02015ec0::ProcessCharacter(Unk02016c7c *a) {
     }
 }
 
-extern Unk02015ec0Fn data_0203bfcc;
-extern Unk02015ec0Fn data_0203bfe4;
-extern Unk02015ec0Fn data_0203bfec;
-extern Unk02015ec0Fn data_0203bff4;
-extern Unk02015ec0Fn data_0203c00c;
-extern Unk02015ec0Fn data_0203c014;
+static inline Unk020148b4A data_0203bfbc_inline();
+static inline Unk020148b4A data_0203bfc4_inline();
+static inline Unk02015ec0Fn data_0203bfcc_inline();
+static inline Unk020148b4A data_0203bfd4_inline();
+static inline Unk020148b4A data_0203bfdc_inline();
+static inline Unk02015ec0Fn data_0203bfe4_inline();
+static inline Unk02015ec0Fn data_0203bfec_inline();
+static inline Unk02015ec0Fn data_0203bff4_inline();
+static inline Unk020148b4A data_0203bffc_inline();
+static inline Unk020148b4A data_0203c004_inline();
+static inline Unk02015ec0Fn data_0203c00c_inline();
+static inline Unk02015ec0Fn data_0203c014_inline();
+static inline Unk020148b4A data_0203c01c_inline();
+
+static inline Unk020148b4A data_0203bfdc_inline() {
+    return (Unk020148b4A) &UnkStruct_020148b4::func_02014bd8;
+}
+
+static inline Unk020148b4A data_0203bfbc_inline() {
+    return (Unk020148b4A) &UnkStruct_020148b4::func_02014b18;
+}
+
+static inline Unk020148b4A data_0203bffc_inline() {
+    return (Unk020148b4A) &UnkStruct_020148b4::func_02014ba8;
+}
+
+static inline Unk02015ec0Fn data_0203bfec_inline() {
+    return (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015b04;
+}
+
+static inline Unk02015ec0Fn data_0203bfe4_inline() {
+    return (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a00;
+}
+
+static inline Unk020148b4A data_0203bfd4_inline() {
+    return (Unk020148b4A) &UnkStruct_020148b4::func_02014ae8;
+}
+
 
 void UnkStruct_02015ec0::ProcessCommand(Unk02016b34 *a) {
     static Unk0203c184 v2[6] = {
-        {1, 0, data_0203bfec}, {1, 1, data_0203c014}, {1, 2, data_0203bfcc},
-        {1, 3, data_0203c00c}, {1, 4, data_0203bff4}, {1, 5, data_0203bfe4},
+        {1, 0, data_0203bfec_inline()}, {1, 1, data_0203c014_inline()}, {1, 2, data_0203bfcc_inline()},
+        {1, 3, data_0203c00c_inline()}, {1, 4, data_0203bff4_inline()}, {1, 5, data_0203bfe4_inline()},
     };
     u32 k0 = a->mUnk_00;
     u32 k1 = a->mUnk_04;
@@ -988,18 +1020,11 @@ void UnkStruct_020148b4::ProcessCharacter(Unk02016c7c *a) {
     func_0201518c(a);
 }
 
-extern Unk020148b4A data_0203bfbc;
-extern Unk020148b4A data_0203bfc4;
-extern Unk020148b4A data_0203bfd4;
-extern Unk020148b4A data_0203bfdc;
-extern Unk020148b4A data_0203bffc;
-extern Unk020148b4A data_0203c004;
-extern Unk020148b4A data_0203c01c;
 
 void UnkStruct_020148b4::ProcessCommand(Unk02016b34 *a) {
     static Unk0203c244 v2[7] = {
-        {1, 0, data_0203bfdc}, {1, 1, data_0203bffc}, {1, 2, data_0203bfc4},    {1, 3, data_0203c01c},
-        {1, 4, data_0203bfbc}, {1, 5, data_0203bfd4}, {0xff, 0, data_0203c004},
+        {1, 0, data_0203bfdc_inline()}, {1, 1, data_0203bffc_inline()}, {1, 2, data_0203bfc4_inline()},    {1, 3, data_0203c01c_inline()},
+        {1, 4, data_0203bfbc_inline()}, {1, 5, data_0203bfd4_inline()}, {0xff, 0, data_0203c004_inline()},
     };
     u32 k0 = a->mUnk_00;
     u32 k1 = a->mUnk_04;
@@ -1528,11 +1553,39 @@ u32 UnkStruct_020141b8::func_020141b8() {
     return mUnk_60;
 }
 
+static inline Unk020148b4A data_0203bfc4_inline() {
+    return (Unk020148b4A) &UnkStruct_020148b4::func_02014b78;
+}
+
+static inline Unk02015ec0Fn data_0203bff4_inline() {
+    return (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a34;
+}
+
+static inline Unk02015ec0Fn data_0203c00c_inline() {
+    return (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a68;
+}
+
+static inline Unk020148b4A data_0203c004_inline() {
+    return &UnkStruct_020148b4::func_02014acc;
+}
+
+static inline Unk02015ec0Fn data_0203c014_inline() {
+    return (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015ad0;
+}
+
+static inline Unk02015ec0Fn data_0203bfcc_inline() {
+    return (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a9c;
+}
+
 Unk020148b4C data_0203c1e4[8] = {
     {0, 0, 0, 0, 0xc0000000},        {8, 0, 0x40, 0, 0xc0000000},     {0x10, 0, 0x80, 0, 0xc0000000},
     {0x18, 0, 0xc0, 0, 0xc0008000},  {0, 8, 0xe0, 0, 0xc0004000},     {8, 8, 0x100, 0, 0xc0004000},
     {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
 };
+
+static inline Unk020148b4A data_0203c01c_inline() {
+    return (Unk020148b4A) &UnkStruct_020148b4::func_02014b48;
+}
 
 Unk020148b4C data_0203c044[2] = {
     {0, 0, 0, 0, 0x80004000},
