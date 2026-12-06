@@ -20,7 +20,7 @@ static inline void func_ov010_020dcee8_inline(VerticalMover *a) {
     a->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::FlushAndDraw;
 }
 
-Unk02125dd8 data_ov010_02125dd8 = {CreateVerticalMover, 0xcc00a5, func_ov010_020dc7c4};
+Unk02125dd8 data_ov010_02125dd8 = {CreateVerticalMover, 0xcc00a5, LoadNinePartQuadFilesWrapper};
 
 VerticalMover *CreateVerticalMover(void) {
     return new VerticalMover();

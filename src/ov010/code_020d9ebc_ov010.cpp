@@ -13,32 +13,32 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *a, s32 b) {
-    UnkStruct_02039208 *v2 = &a->mUnk_5c;
-    UnkStruct_02039208 v1 = *v2;
-    v1.y = b;
-    a->mUnk_5c = v1;
+static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *object, s32 newHeight) {
+    UnkStruct_02039208 *positionPtr = &object->mUnk_5c;
+    UnkStruct_02039208 positionCopy = *positionPtr;
+    positionCopy.y = newHeight;
+    object->mUnk_5c = positionCopy;
 }
 
-static inline BOOL func_ov010_020da6ec_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_688 != 0;
+static inline BOOL func_ov010_020da6ec_inline(UnkStruct_021284e8 *object) {
+    return object->mUnk_688 != 0;
 }
 
-static inline BOOL func_ov010_020da9d0_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
-static inline void func_ov010_020daf10_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = s | (t << 16);
+static inline void func_ov010_020daf10_inline1(s16 horizontalTexCoord, s16 verticalTexCoord) {
+    reg_G3_TEXCOORD = horizontalTexCoord | (verticalTexCoord << 16);
 }
 
-static inline void func_ov010_020daf10_inline2(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = x | (y << 16);
-    reg_G3_VTX_16 = (u16) z;
+static inline void func_ov010_020daf10_inline2(s16 horizontal, s16 vertical, s16 depth) {
+    reg_G3_VTX_16 = horizontal | (vertical << 16);
+    reg_G3_VTX_16 = (u16) depth;
 }
 
-static inline void func_ov010_020daf10_inline3(s16 x, s16 y) {
-    reg_G3_VTX_XY = x | (y << 16);
+static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
+    reg_G3_VTX_XY = horizontal | (vertical << 16);
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -76,7 +76,7 @@ void RecordSlotAndStartTimer(RotatingPlatform *platform, UnkStruct_020986e0 *oth
     }
 }
 
-void NopRotatingPlatformBoundsCallback(void *a, void *b) {}
+void NopRotatingPlatformBoundsCallback(void *platform, void *otherObject) {}
 
 BOOL LoadRotatingPlatformModel(void) {
     func_02009c64(0xc70d05d6, 0);
@@ -104,65 +104,71 @@ void RotatingPlatform::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL RotatingPlatform::PlaceEachSlotObject() {
-    UnkStruct_02039208 v1;
+    UnkStruct_02039208 slotPositionCopy;
     if (mRecordedSlots[0] >= 0) {
-        UnkStruct_021284e8 *v2 = func_02020608(mRecordedSlots[0]);
-        UnkStruct_02039208 *v8 = &v2->mUnk_5c;
-        s32 v5 = v8->x;
-        v1.x = v5;
-        v1.y = v8->y;
-        v1.z = v8->z;
-        s32 v4;
-        s32 v3 = mUnk_5c.x;
-        v4 = mAnglePerCall;
-        v5 = v5 - v3;
-        s32 v6;
-        if (v4 != 0) {
-            v6 = 0x1000;
-            if (v5 < 0) {
-                v6 = -0x7000;
+        UnkStruct_021284e8 *firstSlotObject = func_02020608(mRecordedSlots[0]);
+        UnkStruct_02039208 *firstSlotPosition = &firstSlotObject->mUnk_5c;
+        s32 firstHorizontalOffset = firstSlotPosition->x;
+        slotPositionCopy.x = firstHorizontalOffset;
+        slotPositionCopy.y = firstSlotPosition->y;
+        slotPositionCopy.z = firstSlotPosition->z;
+        s32 firstAnglePerCall;
+        s32 firstPlatformHorizontal = mUnk_5c.x;
+        firstAnglePerCall = mAnglePerCall;
+        firstHorizontalOffset = firstHorizontalOffset - firstPlatformHorizontal;
+        s32 firstSineAngle;
+        if (firstAnglePerCall != 0) {
+            firstSineAngle = 0x1000;
+            if (firstHorizontalOffset < 0) {
+                firstSineAngle = -0x7000;
             }
         } else {
-            v6 = 0;
-            if (v5 < 0) {
-                v6 = -0x8000;
+            firstSineAngle = 0;
+            if (firstHorizontalOffset < 0) {
+                firstSineAngle = -0x8000;
             }
         }
-        if (func_ov010_020da6ec_inline(v2) == 0) {
-            if (v5 < 0) {
-                v5 = -v5;
+        if (func_ov010_020da6ec_inline(firstSlotObject) == 0) {
+            if (firstHorizontalOffset < 0) {
+                firstHorizontalOffset = -firstHorizontalOffset;
             }
-            v2->func_v55(v3 + MUL_FIXED12_ROUNDED(v5, data_02080304[(((u16) v6 >> 4) << 1) + 1]), v4 + 0x600);
+            firstSlotObject->func_v55(
+                firstPlatformHorizontal +
+                    MUL_FIXED12_ROUNDED(firstHorizontalOffset, data_02080304[(((u16) firstSineAngle >> 4) << 1) + 1]),
+                firstAnglePerCall + 0x600);
         }
     }
     if (mRecordedSlots[1] >= 0) {
-        UnkStruct_021284e8 *v2 = func_02020608(mRecordedSlots[1]);
-        UnkStruct_02039208 *v8 = &v2->mUnk_5c;
-        s32 v5 = v8->x;
-        v1.x = v5;
-        v1.y = v8->y;
-        v1.z = v8->z;
-        s32 v4;
-        s32 v3 = mUnk_5c.x;
-        v4 = mAnglePerCall;
-        v5 = v5 - v3;
-        s32 v6;
-        if (v4 != 0) {
-            v6 = 0x1000;
-            if (v5 < 0) {
-                v6 = -0x7000;
+        UnkStruct_021284e8 *secondSlotObject = func_02020608(mRecordedSlots[1]);
+        UnkStruct_02039208 *secondSlotPosition = &secondSlotObject->mUnk_5c;
+        s32 secondHorizontalOffset = secondSlotPosition->x;
+        slotPositionCopy.x = secondHorizontalOffset;
+        slotPositionCopy.y = secondSlotPosition->y;
+        slotPositionCopy.z = secondSlotPosition->z;
+        s32 secondAnglePerCall;
+        s32 secondPlatformHorizontal = mUnk_5c.x;
+        secondAnglePerCall = mAnglePerCall;
+        secondHorizontalOffset = secondHorizontalOffset - secondPlatformHorizontal;
+        s32 secondSineAngle;
+        if (secondAnglePerCall != 0) {
+            secondSineAngle = 0x1000;
+            if (secondHorizontalOffset < 0) {
+                secondSineAngle = -0x7000;
             }
         } else {
-            v6 = 0;
-            if (v5 < 0) {
-                v6 = -0x8000;
+            secondSineAngle = 0;
+            if (secondHorizontalOffset < 0) {
+                secondSineAngle = -0x8000;
             }
         }
-        if (func_ov010_020da6ec_inline(v2) == 0) {
-            if (v5 < 0) {
-                v5 = -v5;
+        if (func_ov010_020da6ec_inline(secondSlotObject) == 0) {
+            if (secondHorizontalOffset < 0) {
+                secondHorizontalOffset = -secondHorizontalOffset;
             }
-            v2->func_v55(v3 + MUL_FIXED12_ROUNDED(v5, data_02080304[(((u16) v6 >> 4) << 1) + 1]), v4 + 0x600);
+            secondSlotObject->func_v55(
+                secondPlatformHorizontal +
+                    MUL_FIXED12_ROUNDED(secondHorizontalOffset, data_02080304[(((u16) secondSineAngle >> 4) << 1) + 1]),
+                secondAnglePerCall + 0x600);
         }
     }
     return 0;

@@ -6,8 +6,8 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -37,13 +37,13 @@ void VerticalQuadMover::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL VerticalQuadMover::AdvanceHiddenState(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL VerticalQuadMover::AdvanceHiddenState(s32 funcArgument) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         ((UnkStruct_02132378 *) this)->StartScaleShrink();
-        mUnk_430.func_0201c01c();
-    } else if (v1 == -1) {
+        mLine.func_0201c01c();
+    } else if (step == -1) {
         mUnk_5c.x = mHomePos.x;
         mUnk_5c.y = mHomePos.y;
         mUnk_5c.z = mHomePos.z;
@@ -55,7 +55,7 @@ BOOL VerticalQuadMover::AdvanceHiddenState(s32 a) {
     return 1;
 }
 
-BOOL VerticalQuadMover::AdvanceMovingState(s32 a) {
+BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
     s32 approachCap;
     s32 fromLimit;
     s32 fromIndex;
@@ -63,27 +63,27 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 a) {
     s32 toIndex;
     s32 verticalStep;
     s32 maxSpeed;
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_430.func_0201c080();
+    s32 stepThenVerticalPosition = mCurrentFuncStep;
+    if (stepThenVerticalPosition == 0) {
+        mCurrentFuncStep = stepThenVerticalPosition + 1;
+        mLine.func_0201c080();
         mUnk_cc.x = 0;
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
-    } else if (v1 != -1) {
+    } else if (stepThenVerticalPosition != -1) {
         fromIndex = mLimitIndex & 1;
-        v1 = mUnk_5c.y;
+        stepThenVerticalPosition = mUnk_5c.y;
         maxSpeed = mMaxSpeed;
         toIndex = (fromIndex + 1) & 1;
         fromLimit = mLimitYs[fromIndex];
         toLimit = mLimitYs[toIndex];
         if (fromIndex != 0) {
-            v1 = -v1;
+            stepThenVerticalPosition = -stepThenVerticalPosition;
             fromLimit = -fromLimit;
             toLimit = -toLimit;
         }
-        verticalStep = v1 - fromLimit;
-        approachCap = ((toLimit - v1) >> 4) + 0x200;
+        verticalStep = stepThenVerticalPosition - fromLimit;
+        approachCap = ((toLimit - stepThenVerticalPosition) >> 4) + 0x200;
         verticalStep = (verticalStep >> 4) + 0x200;
         if (verticalStep >= approachCap) {
             verticalStep = approachCap;
@@ -91,15 +91,15 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 a) {
         if (verticalStep > maxSpeed) {
             verticalStep = maxSpeed;
         }
-        v1 = v1 + verticalStep;
-        if (v1 >= toLimit) {
-            v1 = toLimit;
+        stepThenVerticalPosition = stepThenVerticalPosition + verticalStep;
+        if (stepThenVerticalPosition >= toLimit) {
+            stepThenVerticalPosition = toLimit;
             mLimitIndex = toIndex;
         }
         if (fromIndex != 0) {
-            v1 = -v1;
+            stepThenVerticalPosition = -stepThenVerticalPosition;
         }
-        mUnk_5c.y = v1;
+        mUnk_5c.y = stepThenVerticalPosition;
         if (mFlagGated != 0) {
             if ((data_0208af3c & mUnk_334) == 0) {
                 SetCurrentFunc(&VerticalQuadMover::AdvanceHiddenState, 0);
@@ -130,8 +130,8 @@ s32 VerticalQuadMover::func_v0() {
     mUnk_8c.y = 0;
     mUnk_8c.z = 0;
     s32 edgeOffset = halfLength + 0x4000;
-    mUnk_430.func_0201bd60(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
-    mUnk_430.func_0201c080();
+    mLine.func_0201bd60(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
+    mLine.func_0201c080();
     mHomePos.x = mUnk_5c.x;
     mHomePos.y = mUnk_5c.y;
     mHomePos.z = mUnk_5c.z;
@@ -179,7 +179,7 @@ BOOL VerticalQuadMover::func_v20() {
     }
     AdvanceCurrentFunc(0);
     ((UnkStruct_02132378 *) this)->AdvanceScale();
-    mUnk_430.func_v2();
+    mLine.func_v2();
     return 1;
 }
 
@@ -198,6 +198,6 @@ s32 VerticalQuadMover::func_v9() {
 }
 
 s32 VerticalQuadMover::func_v3() {
-    mUnk_430.func_0201c01c();
+    mLine.func_0201c01c();
     return 1;
 }

@@ -7,8 +7,8 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -43,15 +43,15 @@ void HorizontalQuadMover::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL HorizontalQuadMover::AdvanceHiddenState(s32 a) {
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         ((UnkStruct_02132378 *) this)->StartScaleShrink();
-        mUnk_438.func_0201c01c();
-    } else if (v1 == -1) {
+        mLine.func_0201c01c();
+    } else if (step == -1) {
         mOffsetX = 0;
-        mUnk_4e2 = 0;
+        mVelocityX = 0;
         mUnk_2bd = mStartLimitIndex;
         ((UnkStruct_02132378 *) this)->StartScaleWave();
     } else if ((data_0208af3c & mUnk_334) != 0) {
@@ -60,8 +60,8 @@ BOOL HorizontalQuadMover::AdvanceHiddenState(s32 a) {
     return 1;
 }
 
-BOOL HorizontalQuadMover::AdvanceMovingState(s32 a) {
-    s32 v1;
+BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
+    s32 step;
     s32 fromIndex;
     s32 maxSpeed;
     s32 fromLimit;
@@ -71,11 +71,11 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 a) {
     s32 horizontalStep;
     s32 currentOffset;
 
-    v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_438.func_0201c080();
-    } else if (v1 != -1) {
+    step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mLine.func_0201c080();
+    } else if (step != -1) {
         fromIndex = mUnk_2bd & 1;
         currentOffset = mOffsetX;
         maxSpeed = mMaxSpeed;
@@ -106,7 +106,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 a) {
             horizontalStep = -horizontalStep;
             currentOffset = -currentOffset;
         }
-        mUnk_4e2 = horizontalStep;
+        mVelocityX = horizontalStep;
         mOffsetX = currentOffset;
         if (mFlagGated != 0) {
             if ((data_0208af3c & mUnk_334) == 0) {
@@ -136,16 +136,16 @@ s32 HorizontalQuadMover::func_v0() {
     ((UnkStruct_02132378 *) this)->ResetScale();
     s32 halfLength = lengthUnits << 15;
     mHalfLength = halfLength;
-    mUnk_4a8.mUnk_00 = halfLength;
-    mUnk_4a8.mUnk_04 = 0;
-    mUnk_4a8.mUnk_08 = halfLength;
-    mUnk_4a8.mUnk_0c = 0x8000;
+    mOverlapBox.mUnk_00 = halfLength;
+    mOverlapBox.mUnk_04 = 0;
+    mOverlapBox.mUnk_08 = halfLength;
+    mOverlapBox.mUnk_0c = 0x8000;
     mOffsetX = 0;
     mUnk_8c.x = halfLength;
     mUnk_8c.y = 0;
     mUnk_8c.z = 0;
-    mUnk_438.func_0201bd60(this, halfLength, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
-    mUnk_438.func_0201c080();
+    mLine.func_0201bd60(this, halfLength, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
+    mLine.func_0201c080();
     s32 limitUnits = (params & 0xf00) >> 8;
     u32 startLimitIndex = (params & 0x10000) >> 16;
     mStartLimitIndex = startLimitIndex;
@@ -158,7 +158,7 @@ s32 HorizontalQuadMover::func_v0() {
         mLimitOffsetXs[1] = limitUnits << 16;
     }
     mMaxSpeed = gHorizontalQuadMoverMaxSpeeds[(params & 0x1000000) >> 24];
-    mUnk_4e2 = 0;
+    mVelocityX = 0;
     mCurrentFunc = 0;
     u32 flagGated = params & 0x10000000;
     mFlagGated = flagGated;
@@ -182,10 +182,10 @@ BOOL HorizontalQuadMover::func_v20() {
     }
     AdvanceCurrentFunc(0);
     ((UnkStruct_02132378 *) this)->AdvanceScale();
-    mUnk_438.mUnk_58.mUnk_04 = mHalfLength + mOffsetX;
-    mUnk_438.mUnk_58.mUnk_08 = 0;
+    mLine.mUnk_58.mUnk_04 = mHalfLength + mOffsetX;
+    mLine.mUnk_58.mUnk_08 = 0;
     mUnk_8c = UnkStruct_02039208(mHalfLength + mOffsetX, 0, 0);
-    mUnk_438.func_v2();
+    mLine.func_v2();
     return 1;
 }
 
@@ -205,7 +205,7 @@ s32 HorizontalQuadMover::func_v9() {
 }
 
 s32 HorizontalQuadMover::func_v3() {
-    mUnk_438.func_0201c01c();
+    mLine.func_0201c01c();
     return 1;
 }
 
@@ -218,7 +218,7 @@ BOOL HorizontalQuadMover::func_v21() {
     }
     UnkStruct_02039208 overlapPos(mUnk_5c);
     overlapPos.x = overlapPos.x + mOffsetX;
-    if (func_0200ae9c((Unk0200ace4 *) &overlapPos, &mUnk_4a8, (s8) data_02085a7c) != 0) {
+    if (func_0200ae9c((Unk0200ace4 *) &overlapPos, &mOverlapBox, (s8) data_02085a7c) != 0) {
         return 1;
     }
     return 0;

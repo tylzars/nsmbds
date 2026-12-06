@@ -19,7 +19,7 @@ public:
 
 void WriteNodeTranslation(NNSG3dRS *renderState);
 BOOL LoadRotatingPlatformModel(void);
-void NopRotatingPlatformBoundsCallback(void *a, void *b);
+void NopRotatingPlatformBoundsCallback(void *platform, void *otherObject);
 void RecordSlotAndStartTimer(RotatingPlatform *platform, UnkStruct_020986e0 *otherObject);
 UnkStruct_02125484 *func_ov010_020daa04(void);
 UnkStruct_021255a0 *func_ov010_020daa78(void);
@@ -43,7 +43,7 @@ struct Unk02125354 {
     /* 08 */ u32 mUnk_08;
 };
 BOOL ResetNextZIndex(void);
-Unk02022cb4 *LoadFileById(u32 a);
+Unk02022cb4 *LoadFileById(u32 fileId);
 
 void SetTexImageParamAndPlttBase(TexParams *a);
 void WriteTexParams(UnkStruct_02018b68 *holder, TexParams *record, u32 flags, u32 texIndex, u32 plttIndex);

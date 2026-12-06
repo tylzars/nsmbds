@@ -24,7 +24,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02125918Fn a, s32 b);
 
-    /* 430 */ UnkStruct_020030e8 mUnk_430;
+    /* 430 */ UnkStruct_020030e8 mLine;
     /* 4a0 */ s32 mLimitYs[2];
     /* 4a8 */ UnkStruct_02039208 mHomePos;
     /* 4b8 */ UnkStruct_02039208 mDrawOffset;
@@ -56,8 +56,8 @@ public:
     BOOL SetCurrentFunc(Unk02125a6cFn a, s32 b);
 
     /* 430 */ Unk02125a6cFn mCurrentFunc;
-    /* 438 */ UnkStruct_020030e8 mUnk_438;
-    /* 4a8 */ Unk0200ace4 mUnk_4a8;
+    /* 438 */ UnkStruct_020030e8 mLine;
+    /* 4a8 */ Unk0200ace4 mOverlapBox;
     /* 4b8 */ UnkStruct_02039208 mDrawOffset;
     /* 4c8 */ s32 mOffsetX;
     /* 4cc */ s32 mLimitOffsetXs[2];
@@ -65,7 +65,7 @@ public:
     /* 4d8 */ s32 mHalfLength;
     /* 4dc */ s32 mFlagGated;
     /* 4e0 */ s16 mMaxSpeed;
-    /* 4e2 */ s16 mUnk_4e2;
+    /* 4e2 */ s16 mVelocityX;
     /* 4e4 */ s8 mCurrentFuncStep;
     /* 4e5 */ u8 mStartLimitIndex;
     /* 4e6 */ u8 pad_4e6[2];
@@ -76,9 +76,9 @@ public:
     virtual ~UnkStruct_02125b80();
     virtual s32 func_v0();
     virtual s32 func_v15();
-    void func_ov010_020dc758(s32 a, s32 b);
+    void SetupSizeFromUnits(s32 a, s32 b);
 
-    /* 3f4 */ UnkStruct_02018b68 mUnk_3f4[5];
+    /* 3f4 */ UnkStruct_02018b68 mNinePartTexParts[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
 };
 
@@ -117,7 +117,7 @@ struct Unk02125a4c {
 VerticalQuadMover *CreateVerticalQuadMover(void);
 HorizontalQuadMover *CreateHorizontalQuadMover(void);
 HorizontalQuadMover *func_ov010_020dc5e0(void);
-BOOL func_ov010_020dc7c4(void);
+BOOL LoadNinePartQuadFilesWrapper(void);
 
 void LoadNinePartQuadFiles(void);
 

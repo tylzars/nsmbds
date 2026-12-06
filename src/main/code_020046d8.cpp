@@ -107,8 +107,7 @@ s32 func_020050c0(void) {
     return 0;
 }
 
-void func_020050bc(void) {
-}
+void func_020050bc(void) {}
 
 BOOL func_02005098(void) {
     u32 i;
@@ -215,7 +214,7 @@ void func_02004e5c(void) {
 void func_02004e20(void) {
     OS_Init();
     func_020050bc();
-    CARD_SetPulledOutCallback((s32 (*)(s32)) func_02005098);
+    CARD_SetPulledOutCallback((s32(*)(s32)) func_02005098);
     data_020850e8 = 1;
     func_020455d8();
     func_02012764();

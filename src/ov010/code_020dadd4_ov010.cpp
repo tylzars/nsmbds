@@ -11,32 +11,32 @@
 
 u8 gNextZIndex;
 
-static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *a, s32 b) {
-    UnkStruct_02039208 *v2 = &a->mUnk_5c;
-    UnkStruct_02039208 v1 = *v2;
-    v1.y = b;
-    a->mUnk_5c = v1;
+static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *object, s32 newHeight) {
+    UnkStruct_02039208 *positionPtr = &object->mUnk_5c;
+    UnkStruct_02039208 positionCopy = *positionPtr;
+    positionCopy.y = newHeight;
+    object->mUnk_5c = positionCopy;
 }
 
-static inline BOOL func_ov010_020da6ec_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_688 != 0;
+static inline BOOL func_ov010_020da6ec_inline(UnkStruct_021284e8 *object) {
+    return object->mUnk_688 != 0;
 }
 
-static inline BOOL func_ov010_020da9d0_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
-static inline void func_ov010_020daf10_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | (t << 16);
+static inline void func_ov010_020daf10_inline1(s16 horizontalTexCoord, s16 verticalTexCoord) {
+    reg_G3_TEXCOORD = (u16) horizontalTexCoord | (verticalTexCoord << 16);
 }
 
-static inline void func_ov010_020daf10_inline2(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
+static inline void func_ov010_020daf10_inline2(s16 horizontal, s16 vertical, s16 depth) {
+    reg_G3_VTX_16 = (u16) horizontal | ((u16) vertical << 16);
+    reg_G3_VTX_16 = (u16) depth;
 }
 
-static inline void func_ov010_020daf10_inline3(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
+    reg_G3_VTX_XY = (u16) horizontal | ((u16) vertical << 16);
 }
 
 inline RotatingPlatform::~RotatingPlatform() {}
@@ -65,8 +65,9 @@ void ThreePartQuad::SetupWithFlipBits(s32 flipBits) {
     mScale.z = 0x40000;
 }
 
-void ThreePartQuad::DrawQuadsOfLength(UnkStruct_02039208 *drawPos, UnkStruct_02039208 *origin, s32 length, u16 d) {
-    drawPos->func_ov010_020f5e48(&mScale, d);
+void ThreePartQuad::DrawQuadsOfLength(UnkStruct_02039208 *drawPos, UnkStruct_02039208 *origin, s32 length,
+                                      u16 rotationAngle) {
+    drawPos->func_ov010_020f5e48(&mScale, rotationAngle);
     s32 originY = origin->y;
     s32 currentX = origin->x;
     s16 topVertexY = originY >> 6;

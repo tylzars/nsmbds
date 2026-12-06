@@ -20,8 +20,8 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
 extern "C" const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-Unk02125f28 data_ov010_02125f28 = {CreateHorizontalMover, 0xce00a7, func_ov010_020dc7c4};
-Unk02125f28 data_ov010_02125f34 = {func_ov010_020ddd38, 0xcd00a6, func_ov010_020dc7c4};
+Unk02125f28 data_ov010_02125f28 = {CreateHorizontalMover, 0xce00a7, LoadNinePartQuadFilesWrapper};
+Unk02125f28 data_ov010_02125f34 = {func_ov010_020ddd38, 0xcd00a6, LoadNinePartQuadFilesWrapper};
 
 HorizontalMover *func_ov010_020ddd38(void) {
     return new HorizontalMover();
@@ -111,7 +111,7 @@ void HorizontalMover::FlushAndDraw() {
     position.y = position.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    DrawNinePartQuad(mUnk_3f4, &position);
+    DrawNinePartQuad(mNinePartTexParts, &position);
 }
 
 BOOL HorizontalMover::AdvanceHiddenState(s32 a) {
@@ -199,7 +199,7 @@ s32 HorizontalMover::func_v0() {
         v2 = 2;
     }
     s32 v3 = 1 << ((initWord & 0x3000) >> 12);
-    func_ov010_020dc758(v2, v3);
+    SetupSizeFromUnits(v2, v3);
     s32 length = v2 << 16;
     s32 halfLength = length >> 1;
     mHalfLength = halfLength;

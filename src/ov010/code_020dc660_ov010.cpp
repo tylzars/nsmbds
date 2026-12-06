@@ -2,21 +2,21 @@
 #include "ov000/code_020986e0.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-BOOL func_ov010_020dc7c4(void) {
+BOOL LoadNinePartQuadFilesWrapper(void) {
     LoadNinePartQuadFiles();
     return 1;
 }
 
 s32 UnkStruct_02125b80::func_v15() {
-    return mUnk_3f4->TryLocateAllNinePartQuadTex();
+    return mNinePartTexParts->TryLocateAllNinePartQuadTex();
 }
 
 s32 UnkStruct_02125b80::func_v0() {
@@ -28,8 +28,8 @@ s32 UnkStruct_02125b80::func_v0() {
     return 1;
 }
 
-void UnkStruct_02125b80::func_ov010_020dc758(s32 a, s32 b) {
-    mUnk_3f4->SetupNinePartQuadSize(a - 2, b - 1, 0);
+void UnkStruct_02125b80::SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits) {
+    mNinePartTexParts->SetupNinePartQuadSize(lengthUnits - 2, heightUnits - 1, 0);
 }
 
 UnkStruct_02125b80::~UnkStruct_02125b80() {}

@@ -5,12 +5,12 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-static inline BOOL func_ov010_020dcb2c_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
-static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
-    return a == b;
+static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
+    return value == expected;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -24,7 +24,7 @@ void UnkStruct_02125c9c::FlushAndDraw() {
     drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    DrawNinePartQuad(mUnk_3f4, &drawPos);
+    DrawNinePartQuad(mNinePartTexParts, &drawPos);
 }
 
 s32 UnkStruct_02125c9c::func_v0() {
@@ -38,7 +38,7 @@ s32 UnkStruct_02125c9c::func_v0() {
         lengthUnits = 2;
     }
     s32 heightUnits = 1 << ((params & 0x3000) >> 12);
-    func_ov010_020dc758(lengthUnits, heightUnits);
+    SetupSizeFromUnits(lengthUnits, heightUnits);
     s32 length = lengthUnits << 16;
     s32 halfLength = length >> 1;
     mHalfLength = halfLength;

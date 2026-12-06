@@ -96,6 +96,6 @@ void UnkStruct_02132378::SetScaleFull() {
     mScaleState = 2;
 }
 
-Unk02022cb4 *LoadFileById(u32 a) {
-    return func_02009c64(a, 0);
+Unk02022cb4 *LoadFileById(u32 fileId) {
+    return func_02009c64(fileId, 0);
 }
