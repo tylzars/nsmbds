@@ -946,8 +946,8 @@ _ZN18UnkStruct_020e41d417ResetForStartCodeEi kind:function(arm,size=0x100) addr:
 _Z35RemoveLifeAndStartMarkerOfCharacterP14MultiCharacter kind:function(arm,size=0x68) addr:0x020e54e8
 _Z19func_ov129_020e5550v kind:function(arm,size=0x90) addr:0x020e5550
 _ZN14RiseSwayMarkerC1Ev kind:function(arm,size=0x3c) addr:0x020e55e0
-_ZN18UnkStruct_020e561cD1Ev kind:function(arm,size=0x104) addr:0x020e561c
-_ZN18UnkStruct_020e561cD0Ev kind:function(arm,size=0x10c) addr:0x020e5720
+_ZN18UnkStruct_020e561cD1Ev kind:function(arm,size=0x104) addr:0x020e561c weak
+_ZN18UnkStruct_020e561cD0Ev kind:function(arm,size=0x10c) addr:0x020e5720 weak
 _ZN18UnkStruct_020e582cD1Ev kind:function(arm,size=0x38) addr:0x020e582c
 _ZN18UnkStruct_020e5864D1Ev kind:function(arm,size=0x38) addr:0x020e5864
 _ZN18UnkStruct_020e589cD1Ev kind:function(arm,size=0x38) addr:0x020e589c
@@ -2566,19 +2566,25 @@ data_ov129_02119f20 kind:data(any) addr:0x02119f20
 data_ov129_02119f30 kind:data(any) addr:0x02119f30
 _ZTV14RiseSwayMarker kind:data(any) addr:0x02119f44
 _ZTV18UnkStruct_020e41d4 kind:data(word[34]) addr:0x02119f5c
-data_ov129_02119fe4 kind:data(any) addr:0x02119fe4
-data_ov129_02119fec kind:data(any) addr:0x02119fec
-data_ov129_02119ff4 kind:data(any) addr:0x02119ff4
-data_ov129_02119ffc kind:data(any) addr:0x02119ffc
-data_ov129_0211a004 kind:data(any) addr:0x0211a004
+@2380 kind:data(any) addr:0x02119fe4 local
+@2356 kind:data(any) addr:0x02119fec local
+@2368 kind:data(any) addr:0x02119ff4 local
+@2362 kind:data(any) addr:0x02119ffc local
+@2374 kind:data(any) addr:0x0211a004 local
 data_ov129_0211a00c kind:data(any) addr:0x0211a00c
 data_ov129_0211a01c kind:data(any) addr:0x0211a01c
-data_ov129_0211a038 kind:data(any) addr:0x0211a038
-data_ov129_0211a050 kind:data(any) addr:0x0211a050
-data_ov129_0211a068 kind:data(any) addr:0x0211a068
-data_ov129_0211a080 kind:data(any) addr:0x0211a080
-data_ov129_0211a098 kind:data(any) addr:0x0211a098
-data_ov129_0211a0b0 kind:data(any) addr:0x0211a0b0
+_ZTV18UnkStruct_020e5864 kind:data(word[6]) addr:0x0211a030
+data_ov129_0211a038 kind:data(word[4]) addr:0x0211a038
+_ZTV18UnkStruct_020e5954 kind:data(word[6]) addr:0x0211a048
+data_ov129_0211a050 kind:data(word[4]) addr:0x0211a050
+_ZTV18UnkStruct_020e58d4 kind:data(word[6]) addr:0x0211a060
+data_ov129_0211a068 kind:data(word[4]) addr:0x0211a068
+_ZTV18UnkStruct_020e589c kind:data(word[6]) addr:0x0211a078
+data_ov129_0211a080 kind:data(word[4]) addr:0x0211a080
+_ZTV18UnkStruct_020e582c kind:data(word[6]) addr:0x0211a090
+data_ov129_0211a098 kind:data(word[4]) addr:0x0211a098
+_ZTV18UnkStruct_020e561c kind:data(word[34]) addr:0x0211a0a8
+data_ov129_0211a0b0 kind:data(word[32]) addr:0x0211a0b0
 gMultiTargetFirstFlagsLevelZero kind:data(any) addr:0x0211a130
 gMultiLayoutStylesLevelZero kind:data(any) addr:0x0211a138
 gMultiPatternPieceStatesLevelZero kind:data(any) addr:0x0211a140

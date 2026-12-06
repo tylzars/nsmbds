@@ -27,6 +27,26 @@
 #include "ov129/code_020bd4d8_ov129.h"
 #include "code_01ffc968.h"
 
+static inline Unk020e561cFn data_ov129_02119fec_inline() {
+    return &UnkStruct_020e561c::AdvanceRun;
+}
+
+static inline Unk020e561cFn data_ov129_02119ffc_inline() {
+    return &UnkStruct_020e561c::NopHandler;
+}
+
+static inline Unk020e561cFn data_ov129_02119ff4_inline() {
+    return &UnkStruct_020e561c::AdvanceCountdownThenStartRun;
+}
+
+static inline Unk020e561cFn data_ov129_0211a004_inline() {
+    return &UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult;
+}
+
+static inline Unk020e561cFn data_ov129_02119fe4_inline() {
+    return &UnkStruct_020e561c::AdvanceFinishTimerThenStartResult;
+}
+
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
 Unk02118e0c data_ov129_0211a01c = {(void *) func_ov129_020e701c, 0x1680168, 1, 0xc, data_ov129_0211a00c};
 
@@ -174,7 +194,7 @@ void UnkStruct_020e561c::StartCountdown() {
     mSecondFrames = 0;
     mScrollY = 0;
     mScrollYPerCall = -2048;
-    mHandlerFunc = data_ov129_02119ff4;
+    mHandlerFunc = data_ov129_02119ff4_inline();
 }
 
 void UnkStruct_020e561c::AdvanceCountdownThenStartRun() {
@@ -189,7 +209,7 @@ void UnkStruct_020e561c::AdvanceCountdownThenStartRun() {
 void UnkStruct_020e561c::StartRun() {
     mTimer = 240;
     mUnk_2950.ShowMarkers(-1);
-    mHandlerFunc = data_ov129_02119fec;
+    mHandlerFunc = data_ov129_02119fec_inline();
 }
 
 void UnkStruct_020e561c::AdvanceRun() {
@@ -263,7 +283,7 @@ void UnkStruct_020e561c::StartFinishTimer() {
     mTimer = 32;
     func_ov130_02122d50();
     mUnk_2950.HideMarkers(-1);
-    mHandlerFunc = data_ov129_02119fe4;
+    mHandlerFunc = data_ov129_02119fe4_inline();
 }
 
 void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
@@ -286,7 +306,7 @@ void UnkStruct_020e561c::AdvanceFinishTimerThenStartResult() {
     StartRiseOrLowerCharactersOffscreen(highestFlags);
     StartAllFloatersFlyAway();
     mEntriesAndCounters.StartOffsetMove(786432);
-    mHandlerFunc = data_ov129_0211a004;
+    mHandlerFunc = data_ov129_0211a004_inline();
 }
 
 void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
@@ -298,7 +318,7 @@ void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
         } else {
             func_ov129_020b91cc(10);
         }
-        mHandlerFunc = data_ov129_02119ffc;
+        mHandlerFunc = data_ov129_02119ffc_inline();
     }
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndContacts();
