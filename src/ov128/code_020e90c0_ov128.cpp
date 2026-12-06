@@ -127,8 +127,8 @@ s32 UnkStruct_020e90c0::func_v0() {
     mUnk_2aa8 = 1;
     mUnk_2ad6 = 32;
     func_ov127_0209987c(14, 128, 168, 1, -1, 16);
-    data_ov128_020fe3e8 = 128;
-    data_ov128_020fe3ec = -128;
+    gOverridableKindX = 128;
+    gOverridableKindY = -128;
     mTallyCount = 0;
     return 1;
 }

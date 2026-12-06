@@ -48,62 +48,62 @@ typedef void (UnkStruct_020be0d4::*Unk020be0d4Fn)();
 class UnkStruct_020be0d4 {
 public:
     UnkStruct_020be0d4();
-    void func_ov128_020bdd98();
-    void func_ov128_020bddf0();
-    void func_ov128_020bde4c(s32 a);
-    void func_ov128_020bc1f8();
-    void func_ov128_020bc24c();
-    void func_ov128_020bc3c4();
-    void func_ov128_020bc424();
-    void func_ov128_020bc4d4();
+    void DrawByDrawFunc();
+    void AdvanceTimerAndHandlerFunc();
+    void StartState(s32 a);
+    void DrawValueTableAndEntry();
+    void DrawLatestValueDigitsAndEntries();
+    void DrawLatestValueCentered();
+    void AdvanceTouchThenValueTable();
+    void EnterOverridableKindThenTouch();
     void func_ov128_020bc55c();
-    void func_ov128_020bc60c();
-    void func_ov128_020bc678();
-    void func_ov128_020bc774();
-    void func_ov128_020bc7e4();
-    void func_ov128_020bc83c();
+    void EnterKindThenTouch();
+    void AdvanceValueTableShowKindThenTouch();
+    void EnterValueTable();
+    void AdvanceValueTableUntilTouch();
+    void EnterValueTableByTopValueBeaten();
     void func_ov128_020bc8c8();
     void func_ov128_020bc934();
-    void func_ov128_020bca44();
-    void func_ov128_020bcac8();
-    void func_ov128_020bcc10();
-    void func_ov128_020bcc34();
+    void EnterKindThenLatestValueDigits();
+    void AdvanceShowButtonsThenChoice();
+    void EnterButtons();
+    void EnterButtonsWrapper();
     void func_ov128_020bcc40();
-    void func_ov128_020bcd50();
+    void EnterLatestValueCentered();
     void func_ov128_020bcd9c();
     void func_ov128_020bce54();
-    void func_ov128_020bcef0();
+    void EnterKindThenShowButtons();
     void func_ov128_020bcf5c();
-    void func_ov128_020bcfec();
-    void func_ov128_020bd088();
-    void func_ov128_020bd110();
-    void func_ov128_020bd134();
-    void func_ov128_020bd198();
-    void func_ov128_020bd288();
-    void func_ov128_020bd2ec();
-    void func_ov128_020bd358();
-    void func_ov128_020bd408();
-    void func_ov128_020bd54c();
+    void EnterOverridableKindAtOffsetY();
+    void AdvanceFinishAfterTimer();
+    void EnterFinish();
+    void EnterKindThenFinishAfterTimer();
+    void AdvanceByTargetAmountWithoutTimer();
+    void AdvanceStopAfterTimer();
+    void EnterKindWithSoundThenStop();
+    void AdvanceShowKindThenSwitchFade();
+    void AdvanceByTargetAmount();
+    void EnterKindWithSoundByAmount();
     void func_ov128_020bd5b8();
-    void func_ov128_020bd654();
-    void func_ov128_020bd6dc();
-    void func_ov128_020bd77c();
-    void func_ov128_020bd818();
-    void func_ov128_020bd8d0();
+    void EnterOverridableKindWithSound();
+    void AdvanceFinishWhenFadedOut();
+    void AdvanceShowButtons();
+    void AdvanceButtonChoice();
+    void EnterOverridableKindThenShowButtons();
     void func_ov128_020bd958();
-    void func_ov128_020bda68();
+    void EnterKindThenFadeOut();
     void func_ov128_020bdad4();
-    void func_ov128_020bdbdc();
-    void func_ov128_020bdc00();
-    void func_ov128_020bdd10();
+    void EnterTimerThenFadeOut();
+    void AdvanceFadeOutThenFinish();
+    void EnterOverridableKindThenFadeOut();
 
-    /* 00 */ Unk020be0d4Fn mUnk_00;
-    /* 08 */ Unk020be0d4Fn mUnk_08;
-    /* 10 */ Unk020be0d4Fn mUnk_10;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ Unk020be0d4Fn mEnterFunc;
+    /* 08 */ Unk020be0d4Fn mHandlerFunc;
+    /* 10 */ Unk020be0d4Fn mDrawFunc;
+    /* 18 */ s32 mState;
+    /* 1c */ s32 mTimer;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mStopped;
 };
 
 class UnkStruct_020bfee8;
@@ -113,30 +113,30 @@ class UnkStruct_020bfee8 {
 public:
     UnkStruct_020bfee8();
     ~UnkStruct_020bfee8();
-    void func_ov128_020be278();
-    void func_ov128_020beae0();
-    void func_ov128_020be344(UnkStruct_020391e8 *a);
-    void func_ov128_020be3fc();
-    void func_ov128_020be488();
+    void AdvanceAfterTimerToTargetAddAmount();
+    void ResetSlot();
+    void StartMoveToCorner(UnkStruct_020391e8 *a);
+    void AdvanceToTargetAddAmountAndRemove();
+    void StartAddToAmount();
     void func_ov128_020be520();
     void func_ov128_020be5b4();
-    void func_ov128_020be630();
-    void func_ov128_020be708();
-    void func_ov128_020be79c();
-    void func_ov128_020be818();
-    void func_ov128_020be8c0(UnkStruct_020391e8 *a);
-    void func_ov128_020be9a8();
-    void func_ov128_020be9b4();
-    void func_ov128_020bea44();
-    void func_ov128_020bea70();
-    void func_ov128_020beaac();
+    void StartRemovalFromCorner();
+    void AdvanceVerticalMoveThenRemove();
+    void AdvanceToTargetThenVerticalMove();
+    void StartRemoval();
+    void StartMoveFromCornerRemoveAmount(UnkStruct_020391e8 *a);
+    void ClearPresent();
+    void AdvanceToTargetAddAmount();
+    void AdvancePositionToTarget();
+    void DrawIfPresent();
+    void AdvanceHandlerFunc();
 
-    /* 00 */ Unk020bfee8Fn mUnk_00;
-    /* 08 */ UnkStruct_020391e8 mUnk_08;
-    /* 14 */ UnkStruct_020391e8 mUnk_14;
-    /* 20 */ UnkStruct_020391e8 mUnk_20;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ u8 mUnk_2e;
+    /* 00 */ Unk020bfee8Fn mHandlerFunc;
+    /* 08 */ UnkStruct_020391e8 mPos;
+    /* 14 */ UnkStruct_020391e8 mTargetPos;
+    /* 20 */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 2c */ s16 mTimer;
+    /* 2e */ u8 mPresent;
 };
 
 void func_ov127_0209a3e4(void);
@@ -361,7 +361,7 @@ public:
     virtual s32 func_v10();
     virtual BOOL func_v27();
     virtual void func_v36();
-    void func_ov128_020bbdc0();
+    void LoadSubBg3();
 
     /* 2520 */ UnkStruct_0209ce28 mUnk_2520;
     /* 25e8 */ UnkStruct_02023180 mUnk_25e8;
@@ -426,9 +426,9 @@ extern UnkStruct_021249ecD data_ov128_02104d14;
 extern UnkStruct_021249ecD data_ov128_02104d24;
 extern UnkStruct_021249ecD data_ov128_02104d0c;
 
-extern s32 data_ov128_02104cb4[];
+extern s32 gHeightByRow[];
 
-extern s32 data_ov128_02104ca4;
+extern s32 gStartPositionIndex;
 
 class UnkStruct_020c2008;
 typedef void (UnkStruct_020c2008::*Unk020c2008Fn)();
@@ -465,7 +465,7 @@ typedef struct Unk020fb2f8 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk020fb2f8;
-extern const Unk020fb2f8 data_ov128_020fb2f8[];
+extern const Unk020fb2f8 gStartPositions[];
 
 extern void *data_ov127_020b2e08[];
 
@@ -503,29 +503,29 @@ public:
     virtual UnkStruct_02039208 *func_v2();
     virtual BOOL func_v3();
     void func_ov128_020bffb8();
-    void func_ov128_020bffdc();
-    void func_ov128_020c002c();
-    void func_ov128_020c014c();
-    void func_ov128_020c0188();
+    void RefreshModelMatrix();
+    void AdvanceHandlerAndMove();
+    void AdvanceVelocityAndPosition();
+    void ResetIfBelowBottom();
     void func_ov128_020c01bc();
-    void func_ov128_020c02b4();
-    void func_ov128_020c0524();
-    void func_ov128_020c05c0();
-    void func_ov128_020c0680();
-    void func_ov128_020c0718();
-    void func_ov128_020c0800();
+    void AdvanceMoveOffscreenThenReset();
+    void StartMoveOffscreen();
+    void AdvanceApproachRowHeight();
+    void StartApproachRowHeight();
+    void AdvanceLandOnRow();
+    void StartLandOnRow();
     void func_ov128_020c0824();
     void func_ov128_020c0abc();
-    void func_ov128_020c1628();
+    void StartFallingMove();
     void func_ov128_020c18f4();
     void func_ov128_020c1cd4();
-    void func_ov128_020c1dac();
-    void func_ov128_020c0db8();
+    void ResetToStart();
+    void AdvanceRisingMove();
     void func_ov128_020c0ff0();
-    void func_ov128_020c11e4();
-    void func_ov128_020c12e8();
-    void func_ov128_020c13a8();
-    void func_ov128_020c143c();
+    void StartRisingMove();
+    void AdvanceFallOut();
+    void StartFallOut();
+    void AdvanceFallingMove();
     void func_ov128_020c164c();
     void func_ov128_020c16a0();
     void func_ov128_020c1730();
@@ -533,27 +533,27 @@ public:
     void func_ov128_020c1a24();
     void func_ov128_020c1b08();
     BOOL func_ov128_020c1d4c();
-    void func_ov128_020c1d98();
-    BOOL func_ov128_020c1e44();
-    BOOL func_ov128_020c26c8(s32 b);
+    void SetYToFirstRowHeight();
+    BOOL TryInitModelAndAnimation();
+    BOOL TryInitArray(s32 b);
 
-    /* 20 */ UnkStruct_02039208 mUnk_20;
-    /* 30 */ UnkStruct_02039208 mUnk_30;
-    /* 40 */ UnkStruct_02039208 mUnk_40;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ UnkStruct_020391f8 mUnk_58;
+    /* 20 */ UnkStruct_02039208 mPos;
+    /* 30 */ UnkStruct_02039208 mPrevPos;
+    /* 40 */ UnkStruct_02039208 mVelocity;
+    /* 50 */ s32 mGravity;
+    /* 54 */ s32 mLaunchVelocityY;
+    /* 58 */ UnkStruct_020391f8 mRotation;
     /* 64 */ s16 mUnk_64;
     /* 66 */ u8 pad_66[0x2];
-    /* 68 */ s16 mUnk_68;
+    /* 68 */ s16 mRow;
     /* 6a */ u8 pad_6a[0x2];
-    /* 6c */ u32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
+    /* 6c */ u32 mObjectId;
+    /* 70 */ s32 mAnimationIndex;
     /* 74 */ s32 mUnk_74;
-    /* 78 */ s16 mUnk_78;
+    /* 78 */ s16 mTimer;
     /* 7a */ u8 pad_7a[0x2];
-    /* 7c */ Unk020c2008Fn mUnk_7c;
-    /* 84 */ UnkStruct_02125378 mUnk_84;
+    /* 7c */ Unk020c2008Fn mHandlerFunc;
+    /* 84 */ UnkStruct_02125378 mModelAndAnimation;
 };
 
 class UnkStruct_020cbc90 {
@@ -657,71 +657,71 @@ extern const s16 data_ov128_020fb348[2];
 
 extern s32 data_ov128_020fe3bc;
 
-extern s32 data_ov128_020fe3c0;
+extern s32 gFinishKindY;
 
-extern s32 data_ov128_020fe3c8;
+extern s32 gOverridableSoundKindY;
 
-extern s32 data_ov128_020fe3cc;
+extern s32 gValueTableKindY;
 
-extern s32 data_ov128_020fe3d0;
+extern s32 gFinishKindX;
 
-extern s32 data_ov128_020fe3d4;
+extern s32 gSecondButtonX;
 
-extern s32 data_ov128_020fe3dc;
+extern s32 gButtonsKindY;
 
-extern s32 data_ov128_020fe3e0;
+extern s32 gSoundKindX;
 
 extern s32 data_ov128_020fe3e4;
 
-extern s32 data_ov128_020fe3e8;
+extern s32 gOverridableKindX;
 
-extern s32 data_ov128_020fe3ec;
+extern s32 gOverridableKindY;
 
-extern s32 data_ov128_020fe3f0;
+extern s32 gValueTableKindX;
 
-extern s32 data_ov128_020fe3f4;
+extern s32 gOverridableSoundKindX;
 
-extern s32 data_ov128_020fe3f8;
+extern s32 gSoundKindY;
 
-extern s32 data_ov128_020fe3fc;
+extern s32 gButtonsKindX;
 
-extern s32 data_ov128_020fe400;
+extern s32 gFirstButtonY;
 
-extern s32 data_ov128_020fe408;
+extern s32 gOverrideKind;
 
-extern s32 data_ov128_020fe40c;
+extern s32 gSecondButtonY;
 
-extern s32 data_ov128_020fe410;
+extern s32 gFirstButtonX;
 
-extern s32 data_ov128_020fe414;
+extern s32 gOffsetKindY;
 
-extern s32 data_ov128_020fe418;
+extern s32 gOffsetKindX;
 
 extern s32 data_ov128_020fe41c;
 
 extern s32 data_ov128_020fe420;
 
-extern s32 data_ov128_020fe5bc;
+extern s32 gSlotCountLimit;
 
-extern s32 data_ov128_020fe5c0;
+extern s32 gSignedNumberEnabled;
 
 extern s32 data_ov128_020fe614;
 
 extern s32 data_ov128_020ff978;
 
-extern s32 data_ov128_02104848;
+extern s32 gSoundPending;
 
-extern void (*data_ov128_0210484c)(void);
+extern void (*gHandlerFunc)(void);
 
-extern s32 data_ov128_02104854;
+extern s32 gTimer;
 
-extern s32 data_ov128_02104858;
+extern s32 gAddInProgress;
 
-extern s32 data_ov128_02104874;
+extern s32 gAddDisabled;
 
-extern s32 data_ov128_02104878;
+extern s32 gPacedCount;
 
-extern s32 data_ov128_0210487c;
+extern s32 gSignedNumberVisible;
 
 extern s16 data_ov128_02104c54;
 
@@ -749,11 +749,11 @@ extern Unk0205a70c *data_ov128_02104c88;
 
 extern Unk0205a70c *data_ov128_02104c8c;
 
-extern s32 data_ov128_02104c94;
+extern s32 gArrayCount;
 
-extern s32 data_ov128_02104c98;
+extern s32 gLaunchSpeedX;
 
-extern UnkStruct_020c2008 *data_ov128_02104ca8;
+extern UnkStruct_020c2008 *gArray;
 
 extern Unk0205a70c *data_ov128_02104cac;
 
@@ -800,13 +800,13 @@ extern void *data_ov127_020b387c;
 
 extern const s32 data_ov128_020fb2cc;
 
-extern s32 data_ov128_020fe3b8;
+extern s32 gLatestValueCenteredX;
 
-extern s32 data_ov128_020fe3c4;
+extern s32 gLatestDigitsX;
 
-extern s32 data_ov128_020fe3d8;
+extern s32 gLatestDigitsY;
 
-extern s32 data_ov128_020fe404;
+extern s32 gLatestValueCenteredY;
 
 extern s32 data_ov128_020fee98;
 
@@ -832,37 +832,37 @@ extern void *data_ov128_02104394;
 
 extern void *data_ov128_02104398;
 
-extern s32 data_ov128_02104850;
+extern s32 gAmountRemaining;
 
-extern s32 data_ov128_02104860;
+extern s32 gUsedSlotCount;
 
-extern s32 data_ov128_02104864;
+extern s32 gSlotsRemaining;
 
-extern s32 data_ov128_02104880;
+extern s32 gSignedNumber;
 
-extern s32 data_ov128_02104884;
+extern s32 gSlotIndex;
 
-extern s32 data_ov128_0210485c;
+extern s32 gLastRemoveBackIndex;
 
-extern s32 data_ov128_02104868;
+extern s32 gLastAddAllIndex;
 
-extern s32 data_ov128_0210486c;
+extern s32 gLastRemoveFrontIndex;
 
-extern s32 data_ov128_02104870;
+extern s32 gLastRemoveOneMoreIndex;
 
-extern s16 data_ov128_02104844;
+extern s16 gStatus;
 
-extern UnkStruct_020bfee8 data_ov128_02104894[20];
+extern UnkStruct_020bfee8 gSlots[20];
 
-extern s32 data_ov128_02104c5c;
+extern s32 gGravity;
 
-extern s32 data_ov128_02104c70;
+extern s32 gVelocityYLimit;
 
 extern s32 data_ov128_02104c90;
 
 extern s32 data_ov128_02104c9c;
 
-extern s32 data_ov128_02104ca0;
+extern s32 gOffscreenCount;
 
 typedef struct Unk02104dd4 Unk02104dd4;
 extern Unk02104dd4 *data_ov128_02104dd4;

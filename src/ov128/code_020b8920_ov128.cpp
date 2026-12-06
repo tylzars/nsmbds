@@ -409,7 +409,7 @@ void func_ov128_020ba26c(s32 a) {
     if (gLiveObject == 0) {
         return;
     }
-    gLiveObject->mUnk_b4.func_ov128_020bde4c(a);
+    gLiveObject->mUnk_b4.StartState(a);
     gLiveObject->mRevealFrames = 0;
 }
 
@@ -428,7 +428,7 @@ s32 UnkStruct_020bb3b4::func_v1() {
     mTallyCount = 0;
     mHighestTallyCount = 0;
     mTopValueBeaten = 0;
-    func_ov128_020be0f0();
+    ResetCoordsAndOverrideKind();
     func_v36();
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
@@ -482,8 +482,8 @@ s32 UnkStruct_020bb3b4::func_v7() {
     if (mPrevOpenCount != 0) {
         return 0;
     }
-    if (mUnk_b4.mUnk_24 == 0) {
-        mUnk_b4.func_ov128_020bddf0();
+    if (mUnk_b4.mStopped == 0) {
+        mUnk_b4.AdvanceTimerAndHandlerFunc();
         func_ov127_0209a468();
     }
     func_ov127_0209c9ac();
@@ -512,9 +512,9 @@ s32 UnkStruct_020bb3b4::func_v10() {
         DrawButtonsAndScaledEntries();
         return 0;
     }
-    if (mUnk_b4.mUnk_24 == 0) {
+    if (mUnk_b4.mStopped == 0) {
         func_ov127_0209a3e4();
-        mUnk_b4.func_ov128_020bdd98();
+        mUnk_b4.DrawByDrawFunc();
     }
     func_ov127_0209c96c();
     func_ov128_020ba2b0();

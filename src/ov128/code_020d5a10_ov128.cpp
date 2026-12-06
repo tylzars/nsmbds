@@ -134,8 +134,8 @@ s32 UnkStruct_020d5a10::func_v0() {
     func_ov127_02099af0(48);
     mUnk_26ac_e.mUnk_980 = 10;
     func_ov127_0209987c(14, 128, 168, 1, -1, 16);
-    data_ov128_020fe3f0 = 128;
-    data_ov128_020fe3cc = -28;
+    gValueTableKindX = 128;
+    gValueTableKindY = -28;
     mTallyCount = 0;
     return TRUE;
 }

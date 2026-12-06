@@ -8,4 +8,4 @@
 #include "main/unk_types.h"
 #include "autoload_2/code_02043380.h"
 
-void func_ov128_020be0f0(void);
+void ResetCoordsAndOverrideKind(void);

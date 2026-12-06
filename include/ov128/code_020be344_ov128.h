@@ -8,18 +8,18 @@
 #include "main/code_02003bf8.h"
 #include "autoload_2/code_02043380.h"
 
-void func_ov128_020beb10(void);
-void func_ov128_020beb90(void);
-void func_ov128_020bed14(void);
-void func_ov128_020bee78(s32 a);
-void func_ov128_020bef14(void);
+void AdvanceSetLatestValueAndFinish(void);
+void AdvanceMoveNextGridToCorner(void);
+void AdvanceMoveGridToCorner(void);
+void StartAddGridToAmount(s32 amount);
+void AdvanceAddAllToAmount(void);
 void func_ov128_020bf008(void);
-void func_ov128_020bf058(void);
+void AdvanceRemoveFromFront(void);
 void func_ov128_020bf1d8(void);
-void func_ov128_020bf228(void);
-void func_ov128_020bf384(void);
-void func_ov128_020bf4d0(void);
-void func_ov128_020bf52c(void);
-void func_ov128_020bf594(s32 a);
-void func_ov128_020bf620(void);
-void func_ov128_020bf6b8(void);
+void AdvanceRemoveOneMoreFromBack(void);
+void AdvanceRemoveFromBack(void);
+void StartAddAllToAmount(void);
+void StartRemoveOneMoreFromBack(void);
+void StartRemoveFromFront(s32 removeCount);
+void StartRemoveAllFromBack(void);
+void AdvanceMoveSlotsToRowByPacedCount(void);

@@ -105,7 +105,7 @@ BOOL UnkStruct_020bbd50::func_v27() {
     return 1;
 }
 
-void UnkStruct_020bbd50::func_ov128_020bbdc0() {
+void UnkStruct_020bbd50::LoadSubBg3() {
     void *v1 = func_020087f0(52480);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
@@ -122,7 +122,7 @@ void UnkStruct_020bbd50::func_ov128_020bbdc0() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
-void func_ov128_020bbc90(void) {
+void SetupSubBgBanksAndCapture(void) {
     reg_GX_POWCNT |= 0x8000;
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
@@ -136,7 +136,7 @@ void func_ov128_020bbc90(void) {
     reg_G2S_DB_BG2CNT &= ~0x40;
 }
 
-void func_ov128_020bbc00(void) {
+void SetupSubObjBanksAndCapture(void) {
     reg_GX_POWCNT &= ~0x8000;
     GX_ResetBankForSubBG();
     GX_SetBankForSubOBJ(8);
@@ -148,29 +148,29 @@ void func_ov128_020bbc00(void) {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
 }
 
-void func_ov128_020bbb2c(void) {
-    s32 a;
+void InitSubOamEntries(void) {
+    s32 clearIndex;
     s32 d;
     s32 b;
-    s32 g;
+    s32 entryIndex;
     u32 c;
     s32 e;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
-    g = 0;
-    for (a = 0; a < 128; a++) {
-        data_ov128_021043a0[a].mUnk_00 = 0;
-        data_ov128_021043a0[a].mUnk_04 = 0;
+    entryIndex = 0;
+    for (clearIndex = 0; clearIndex < 128; clearIndex++) {
+        data_ov128_021043a0[clearIndex].mUnk_00 = 0;
+        data_ov128_021043a0[clearIndex].mUnk_04 = 0;
     }
 
     for (b = 0, c = 0; b < 192; b += 64, c = (s32) (c + 8)) {
         d = 0, e = 0;
         if (d < 256) {
             do {
-                data_ov128_021043a0[g].mUnk_00 = b & 0xff | 0xc0000c00 | (d & 0x1ff) << 16;
-                *(u16 *) &data_ov128_021043a0[g].mUnk_04 = e + (c << 5) | 0xf000;
+                data_ov128_021043a0[entryIndex].mUnk_00 = b & 0xff | 0xc0000c00 | (d & 0x1ff) << 16;
+                *(u16 *) &data_ov128_021043a0[entryIndex].mUnk_04 = e + (c << 5) | 0xf000;
                 d += 64;
                 e += 8;
-                g = g + 1u;
+                entryIndex = entryIndex + 1u;
             } while (d < 256);
         }
     }
@@ -179,11 +179,11 @@ void func_ov128_020bbb2c(void) {
     GXS_LoadOAM(data_ov128_021043a0, 0, 1024);
 }
 
-void func_ov128_020bbb10(void) {
+void UploadSubOamEntries(void) {
     GXS_LoadOAM(data_ov128_021043a0, 0, 1024);
 }
 
-void func_ov128_020bbacc(void) {
+void SetupSubObjAndBgBanks(void) {
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(8);
@@ -220,7 +220,7 @@ void UnkStruct_020bb4d0::func_v36() {
     GXS_LoadOBJPltt(data_ov128_02104394, 256, 256);
     func_ov127_020986e4();
     func_ov127_020998f8();
-    func_ov128_020bbb2c();
+    InitSubOamEntries();
     func_02006674(1);
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(5);
@@ -307,9 +307,9 @@ s32 UnkStruct_020bb4d0::func_v24() {
         data_ov128_02104390 = &mUnk_2524[data_ov127_020b6f48];
         data_ov128_02104390->func_ov127_0209d094();
         if (data_ov127_020b6f48 == 1) {
-            func_ov128_020bbc00();
+            SetupSubObjBanksAndCapture();
         } else {
-            func_ov128_020bbc90();
+            SetupSubBgBanksAndCapture();
             if (data_ov130_0213ace0 == 0) {
                 reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
                 data_ov130_0213ace0 = 1;
@@ -345,7 +345,7 @@ void UnkStruct_020bb4d0::func_v31() {
 }
 
 void UnkStruct_020bb4d0::func_v32() {
-    func_ov128_020bbacc();
+    SetupSubObjAndBgBanks();
     data_0208b5f8 = 0;
     mUnk_94 = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
@@ -356,12 +356,12 @@ void UnkStruct_020bb4d0::func_v33() {
     GX_SetBankForSubBG(mUnk_94);
     data_0208b5f8 = 1;
     UnkStruct_020bb3b4::func_v33();
-    func_ov128_020bbb10();
+    UploadSubOamEntries();
     if (data_ov127_020b6f48 == 1) {
-        func_ov128_020bbc00();
+        SetupSubObjBanksAndCapture();
         return;
     }
-    func_ov128_020bbc90();
+    SetupSubBgBanksAndCapture();
     if (data_ov130_0213ace0 == 0) {
         data_ov130_0213ace0 = 1;
     }

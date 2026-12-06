@@ -15,11 +15,11 @@
 #include "code_0205803c.h"
 #include "code_020580c4.h"
 
-void func_ov128_020bbacc(void);
-void func_ov128_020bbb10(void);
-void func_ov128_020bbb2c(void);
-void func_ov128_020bbc00(void);
-void func_ov128_020bbc90(void);
-void func_ov128_020bc120(s32 a);
+void SetupSubObjAndBgBanks(void);
+void UploadSubOamEntries(void);
+void InitSubOamEntries(void);
+void SetupSubObjBanksAndCapture(void);
+void SetupSubBgBanksAndCapture(void);
+void SetOverrideKind(s32 a);
 void func_ov128_020bc130(void);
 void func_ov128_020bc140(void);

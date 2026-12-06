@@ -77,7 +77,7 @@ const s32 data_ov128_020fb894[4] = {0x0, 0x0, 0x10, 0x14};
 
 s32 UnkStruct_020db350::func_v0() {
     data_0208b594 = 17;
-    func_ov128_020bbdc0();
+    LoadSubBg3();
     u8 *v1 = (u8 *) func_020087f0(0xcd14);
     void *v2 = func_020087f0(0xcd07);
     func_02067258(v1, (u16 *) HW_OBJ_VRAM);
@@ -95,8 +95,8 @@ s32 UnkStruct_020db350::func_v0() {
     mTargetAmount = GetTableFirstOrDefaultIfLive();
     mShownAmount = mTargetAmount;
     mTallyCount = GetTableSecondIfLive();
-    func_ov128_020bfdc8();
-    data_ov128_020fe5c0 = 1;
+    ResetSlots();
+    gSignedNumberEnabled = 1;
     mUnk_33b1 = 3;
     func_ov127_02099af0(32);
     func_ov128_020bc140();
@@ -105,7 +105,7 @@ s32 UnkStruct_020db350::func_v0() {
 
 s32 UnkStruct_020db350::func_v6() {
     (this->*data_ov128_02105fd4[mUnk_3378])();
-    func_ov128_020bfce0();
+    AdvanceSlotsAndHandlerFunc();
     mUnk_2ddc.func_ov127_0209eb84();
     return 1;
 }
@@ -113,7 +113,7 @@ s32 UnkStruct_020db350::func_v6() {
 s32 UnkStruct_020db350::func_v9() {
     mUnk_2520.func_ov127_0209dc5c();
     DrawShownAmount(12, 12, 0);
-    func_ov128_020bfb64();
+    DrawSlotsAndSignedNumber();
     func_ov128_020d9454();
     func_ov128_020d9488();
     func_ov128_020d995c();
@@ -131,8 +131,8 @@ void UnkStruct_020db350::func_v19(s32 a) {
     if (v1 >= 3) {
         v1 = 3;
     }
-    func_ov128_020bfdc8();
-    data_ov128_020fe5c0 = 1;
+    ResetSlots();
+    gSignedNumberEnabled = 1;
     mUnk_33b1 = v1;
 }
 
@@ -148,7 +148,7 @@ BOOL UnkStruct_020db350::func_v20(s32 a) {
 }
 
 void UnkStruct_020db350::func_v21() {
-    func_ov128_020bfadc(mUnk_33b1);
+    StartAddSlotsLimitedByAmount(mUnk_33b1);
 }
 
 void UnkStruct_020db350::func_ov128_020db024() {
@@ -663,10 +663,10 @@ void UnkStruct_020db350::func_ov128_020da198() {
         if (mUnk_33ad < mUnk_338e) {
             return;
         }
-        func_ov128_020bee78(9);
+        StartAddGridToAmount(9);
         return;
     }
-    if (data_ov128_02104844 == 1) {
+    if (gStatus == 1) {
         mUnk_3386 = 0;
         mUnk_337c = 2;
     }
@@ -906,7 +906,7 @@ void UnkStruct_020db350::func_ov128_020d9850() {
         func_ov130_021232bc(9);
         func_ov130_021232a8(0x103);
         mUnk_33b0++;
-        func_ov128_020bf52c();
+        StartRemoveOneMoreFromBack();
         if (mUnk_33b0 < mUnk_33b1) {
             *v1 = 5;
             *v2 = 5;

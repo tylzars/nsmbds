@@ -104,7 +104,7 @@ s32 UnkStruct_020db3bc::func_v0() {
     void *v1;
     void *v2;
     func_ov127_02099af0(32);
-    func_ov128_020bbdc0();
+    LoadSubBg3();
     v1 = func_020087f0(0xcd14);
     v2 = func_020087f0(0xcd07);
     func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
@@ -140,8 +140,8 @@ void UnkStruct_020db3bc::func_v19(s32 a) {
     mUnk_2ddc.mUnk_24 = 1;
     mUnk_440e = 0;
     mUnk_440c = 1;
-    func_ov128_020bfdc8();
-    data_ov128_020fe5c0 = 1;
+    ResetSlots();
+    gSignedNumberEnabled = 1;
 }
 
 BOOL UnkStruct_020db3bc::func_v20(s32 a) {
@@ -156,10 +156,10 @@ BOOL UnkStruct_020db3bc::func_v20(s32 a) {
         case 5:
             if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
                 if (data_ov128_020ff980 != 0) {
-                    func_ov128_020bf594(data_ov128_020ff980);
+                    StartRemoveFromFront(data_ov128_020ff980);
                     mUnk_440e = -1;
                 } else {
-                    func_ov128_020bee78(data_ov128_020ff974);
+                    StartAddGridToAmount(data_ov128_020ff974);
                 }
                 mUnk_4412 = 0;
                 mUnk_440c++;
@@ -186,7 +186,7 @@ BOOL UnkStruct_020db3bc::func_v20(s32 a) {
                     }
                     mUnk_4412++;
                 }
-            } else if ((u16) data_ov128_02104844 <= 1) {
+            } else if ((u16) gStatus <= 1) {
                 mUnk_440c++;
             }
             break;
@@ -310,7 +310,7 @@ s32 UnkStruct_020db3bc::func_v6() {
             break;
     }
 
-    func_ov128_020bfce0();
+    AdvanceSlotsAndHandlerFunc();
     mUnk_2ddc.func_ov127_0209eb84();
     func_ov128_020db4c8();
     return 1;
@@ -323,7 +323,7 @@ s32 UnkStruct_020db3bc::func_v9() {
     UnkStruct_020db4a4 *v2;
     mUnk_2520.func_ov127_0209dc5c();
     DrawShownAmount(12, 12, 0);
-    func_ov128_020bfb64();
+    DrawSlotsAndSignedNumber();
     DrawTally(224, 20, 1);
     v1 = data_ov128_021060e4;
     v3 = 0;
@@ -491,8 +491,8 @@ void UnkStruct_020db4a4::func_v1(s32 a) {
                 data_ov128_021060e0 = 32;
                 mUnk_39 = 3;
                 func_ov130_021232a8(0x118);
-                if (data_ov128_02104874 == 0) {
-                    data_ov128_02104874 = 1;
+                if (gAddDisabled == 0) {
+                    gAddDisabled = 1;
                 }
                 return;
             }

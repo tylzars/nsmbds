@@ -81,7 +81,7 @@ void func_ov127_020a4c24(void);
 u32 func_ov127_020988f0(u32 a, u32 b);
 
 void func_ov128_020c22e4(void);
-void func_ov128_020c2424(void);
-void func_ov128_020c249c(u32 a, s32 b);
-void func_ov128_020c2584(s32 a);
-void func_ov128_020c269c(s32 a);
+void AdvanceArray(void);
+void ResetArrayAndSpeeds(u32 a, s32 heightOffset);
+void RefreshSpeedsFromSquared(s32 squared);
+void RefreshHeightByRow(s32 heightOffset);

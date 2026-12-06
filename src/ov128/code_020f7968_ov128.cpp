@@ -345,7 +345,7 @@ void UnkStruct_020f7968::func_ov128_020fa800() {
     func_ov128_020f7ff0();
     if (mUnk_2b36 != 0) {
         func_ov127_020996ac(27);
-        func_ov128_020bc120(4);
+        SetOverrideKind(4);
         func_ov128_020ba26c(19);
     } else {
         func_ov127_020996ac(27);

@@ -627,7 +627,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
         case 2:
             mUnk_6f28++;
             if (mUnk_6f28 >= 60) {
-                func_ov128_020bc120(4);
+                SetOverrideKind(4);
                 func_ov128_020ba26c(19);
                 mUnk_6f2c = 180;
                 mUnk_6f10 = 3;
@@ -725,7 +725,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
             } else {
                 mUnk_6f28++;
                 if (mUnk_6f28 >= 90) {
-                    func_ov128_020bc120(15);
+                    SetOverrideKind(15);
                     func_ov128_020ba26c(3);
                     mUnk_6f10 = 5;
                 }

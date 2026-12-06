@@ -47,7 +47,7 @@ static inline void func_020cbb68_v0_inline(u16 a, void *b, u32 c, u32 d) {
 }
 
 static inline s32 func_ov128_020cd144_inline(void) {
-    return data_ov128_02104860;
+    return gUsedSlotCount;
 }
 
 UnkStruct_020cbb68 *func_ov128_020ce1b4(void) {
@@ -56,7 +56,7 @@ UnkStruct_020cbb68 *func_ov128_020ce1b4(void) {
 
 s32 UnkStruct_020cbb68::func_v0() {
     func_ov127_02099af0(32);
-    func_ov128_020bbdc0();
+    LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
     void *v1 = func_020087f0(0xcd08);
@@ -125,8 +125,8 @@ void UnkStruct_020cbb68::func_v19(s32 a) {
         mUnk_314c[b].func_ov128_020cc568();
         mUnk_328c[b].func_ov128_020cc568();
     }
-    func_ov128_020bfdc8();
-    data_ov128_020fe5c0 = 1;
+    ResetSlots();
+    gSignedNumberEnabled = 1;
     data_ov128_02105c14 = 0;
     data_ov128_02105c1c = 0;
     data_ov128_02105c18 = 0;
@@ -152,21 +152,21 @@ BOOL UnkStruct_020cbb68::func_v20(s32 a) {
             if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
                 s32 b = mUnk_314c->func_ov128_020ccb3c(mUnk_328c);
                 if (b == -1) {
-                    func_ov128_020bf620();
+                    StartRemoveAllFromBack();
                     mUnk_33ce = 0;
                 } else if (b == 1) {
                     s32 e = data_ov128_020fef14[mUnk_314c->func_ov128_020cca04(0)];
-                    func_ov128_020bee78(e * data_ov128_02104860);
+                    StartAddGridToAmount(e * gUsedSlotCount);
                     mUnk_33ce = 0;
                 } else {
-                    func_ov128_020bf4d0();
+                    StartAddAllToAmount();
                     mUnk_33ce = 30;
                 }
                 mUnk_33cc++;
             }
             break;
         case 2:
-            if (data_ov128_02104844 == 1) {
+            if (gStatus == 1) {
                 s32 b = mUnk_314c->func_ov128_020ccb3c(mUnk_328c);
                 mUnk_314c->func_ov128_020cca04(0);
                 if (b == -1) {
@@ -212,7 +212,7 @@ void UnkStruct_020cbb68::func_v21() {
     } else {
         a = 4;
     }
-    func_ov128_020bfa64(a);
+    StartAddSlotsPaced(a);
 }
 
 void UnkStruct_020cbb68::func_ov128_020cd144() {
@@ -291,7 +291,7 @@ void UnkStruct_020cbb68::func_ov128_020cd144() {
                 data_ov128_02105c14 = 1;
                 data_ov128_02105c1c = 1;
                 mUnk_33cc++;
-                data_ov128_02104874 = 1;
+                gAddDisabled = 1;
                 func_ov130_021232a8(0x115);
                 s32 g = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
                 s32 h = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
@@ -314,7 +314,7 @@ void UnkStruct_020cbb68::func_ov128_020cd144() {
                 data_ov128_02105c14 = 1;
                 data_ov128_02105c1c = 1;
                 mUnk_33cc++;
-                data_ov128_02104874 = 1;
+                gAddDisabled = 1;
                 func_ov130_021232a8(0x115);
                 s32 g = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
                 s32 h = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
@@ -477,7 +477,7 @@ void UnkStruct_020cbb68::func_ov128_020cd144() {
                 mUnk_33ce = 30;
             } else {
                 s32 e = (gLiveObject != 0) ? (gLiveObject->mTargetAmount) : (0);
-                s32 g = e + data_ov128_02104860;
+                s32 g = e + gUsedSlotCount;
                 s32 f = (gLiveObject != 0) ? (gLiveObject->mTallyCount) : (0);
                 SetTableFirstTwoIfLive(g, f + 1);
                 mUnk_33ce = 90;
@@ -538,7 +538,7 @@ s32 UnkStruct_020cbb68::func_v6() {
     mUnk_33da++;
     mUnk_2ddc.func_ov127_0209eb84();
     func_ov128_020cd144();
-    func_ov128_020bfce0();
+    AdvanceSlotsAndHandlerFunc();
     return 1;
 }
 
@@ -565,7 +565,7 @@ s32 UnkStruct_020cbb68::func_v9() {
         mUnk_33dc = mTallyCount;
     }
     SetLatestValueAndBeatBestIfLive(mUnk_33dc);
-    func_ov128_020bfb64();
+    DrawSlotsAndSignedNumber();
     func_ov128_020cbfbc();
     s32 c;
     for (c = 4; c >= 0; c--) {
