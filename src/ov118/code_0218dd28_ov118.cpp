@@ -435,11 +435,54 @@ s32 WTurntable::TryInitOnCreate() {
     return TRUE;
 }
 
-Unk0218ff00Fn gStateEnterFuncs[4] = {&WTurntable::EnterState0, &WTurntable::EnterState1And3, &WTurntable::EnterState2,
-                                     &WTurntable::EnterState1And3};
+Unk0218ff00Fn gStateEnterFuncs[4];
+Unk0218ff00Fn gStateAdvanceFuncs[4];
 
-Unk0218ff00Fn gStateAdvanceFuncs[4] = {&WTurntable::AdvanceState0, &WTurntable::AdvanceState1And3,
-                                       &WTurntable::AdvanceState2, &WTurntable::AdvanceState1And3};
+static inline Unk0218ff00Fn data_ov118_0218febc_inline() {
+    return &WTurntable::AdvanceState1And3;
+}
+
+static inline Unk0218ff00Fn data_ov118_0218fee4_inline() {
+    return &WTurntable::EnterState1And3;
+}
+
+static inline Unk0218ff00Fn data_ov118_0218feb4_inline() {
+    return &WTurntable::AdvanceState2;
+}
+
+static inline Unk0218ff00Fn data_ov118_0218fedc_inline() {
+    return &WTurntable::EnterState2;
+}
+
+static inline Unk0218ff00Fn data_ov118_0218fec4_inline() {
+    return &WTurntable::AdvanceState1And3;
+}
+
+static inline Unk0218ff00Fn data_ov118_0218fecc_inline() {
+    return &WTurntable::AdvanceState0;
+}
+
+static inline Unk0218ff00Fn data_ov118_0218fed4_inline() {
+    return &WTurntable::EnterState1And3;
+}
+
+static inline Unk0218ff00Fn data_ov118_0218feac_inline() {
+    return &WTurntable::EnterState0;
+}
+
+struct Init {
+    Init() {
+        gStateEnterFuncs[0] = data_ov118_0218feac_inline();
+        gStateEnterFuncs[1] = data_ov118_0218fee4_inline();
+        gStateEnterFuncs[2] = data_ov118_0218fedc_inline();
+        gStateEnterFuncs[3] = data_ov118_0218fed4_inline();
+        gStateAdvanceFuncs[0] = data_ov118_0218fecc_inline();
+        gStateAdvanceFuncs[1] = data_ov118_0218febc_inline();
+        gStateAdvanceFuncs[2] = data_ov118_0218feb4_inline();
+        gStateAdvanceFuncs[3] = data_ov118_0218fec4_inline();
+    }
+};
+static Init sInit;
 
 const s16 gAnglePerFrameBySide[2] = {0x200, -0x200};
 const Vec3 gJointOffset = {-0x10000, 0xa000, 0};

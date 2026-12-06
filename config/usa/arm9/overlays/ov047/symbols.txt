@@ -1,5 +1,5 @@
-_ZN5DossyD1Ev kind:function(arm,size=0xdc) addr:0x02146c60
-_ZN5DossyD0Ev kind:function(arm,size=0xe4) addr:0x02146d3c
+_ZN5DossyD1Ev kind:function(arm,size=0xdc) addr:0x02146c60 weak
+_ZN5DossyD0Ev kind:function(arm,size=0xe4) addr:0x02146d3c weak
 _ZN18UnkStruct_0214829822UpdateSpeedAndVelocityEPi kind:function(arm,size=0x154) addr:0x02146e20
 _ZN5Dossy19func_ov047_02146f74Ev kind:function(arm,size=0x384) addr:0x02146f74
 _ZN5Dossy19func_ov047_021472f8Ev kind:function(arm,size=0x15c) addr:0x021472f8
@@ -15,18 +15,20 @@ _ZN5Dossy7ReleaseEv kind:function(arm,size=0x3c) addr:0x02147cb0
 _ZN5Dossy26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02147cec
 _ZN5Dossy15TryInitOnCreateEv kind:function(arm,size=0x3d0) addr:0x02147d44
 _Z19func_ov047_02148114v kind:function(arm,size=0xd0) addr:0x02148114
-__sinit_ov047_021481e4 kind:function(arm,size=0x70) addr:0x021481e4
-.p__sinit_ov047_021481e4 kind:data(word) addr:0x02148254
+__sinit_code_02146c60_ov047.cpp kind:function(arm,size=0x70) addr:0x021481e4 local
+.p__sinit_code_02146c60_ov047.cpp kind:data(word) addr:0x02148254 local
 data_ov047_02148260 kind:data(any) addr:0x02148260
-data_ov047_02148264 kind:data(any) addr:0x02148264
-data_ov047_0214826c kind:data(any) addr:0x0214826c
-data_ov047_02148274 kind:data(any) addr:0x02148274
-data_ov047_0214827c kind:data(any) addr:0x0214827c
+@3251 kind:data(any) addr:0x02148264 local
+@3245 kind:data(any) addr:0x0214826c local
+@3263 kind:data(any) addr:0x02148274 local
+@3257 kind:data(any) addr:0x0214827c local
 data_ov047_02148284 kind:data(any) addr:0x02148284
-data_ov047_02148298 kind:data(any) addr:0x02148298
+_ZTV18UnkStruct_02148298 kind:data(word[3]) addr:0x02148290
+data_ov047_02148298 kind:data(word[1]) addr:0x02148298
 data_ov047_0214829c kind:data(any) addr:0x0214829c
 data_ov047_021482ac kind:data(any) addr:0x021482ac
 data_ov047_021482bc kind:data(any) addr:0x021482bc
-data_ov047_021482f4 kind:data(any) addr:0x021482f4
-data_ov047_021483b0 kind:data(any) addr:0x021483b0 ambiguous
+_ZTV5Dossy kind:data(word[69]) addr:0x021482ec
+data_ov047_021482f4 kind:data(word[67]) addr:0x021482f4
+data_ov047_021483b0 kind:data(word[20]) addr:0x021483b0 ambiguous
 data_ov047_02148400 kind:bss addr:0x02148400

@@ -21,12 +21,38 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s16 data_ov047_02148260[2] = {0x4000, -0x4000};
+Unk0204c9a4W data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, LoadDossyFiles};
+
+static inline Unk021482f4Fn data_ov047_0214826c_inline() {
+    return &Dossy::func_ov047_0214793c;
+}
+
+static inline Unk021482f4Fn data_ov047_02148264_inline() {
+    return &Dossy::func_ov047_021478a0;
+}
+
+static inline Unk021482f4Fn data_ov047_0214827c_inline() {
+    return &Dossy::func_ov047_02147840;
+}
+
+static inline Unk021482f4Fn data_ov047_02148274_inline() {
+    return &Dossy::func_ov047_02147488;
+}
+
+struct Init {
+    Init() {
+        data_ov047_02148400[0] = data_ov047_0214826c_inline();
+        data_ov047_02148400[1] = data_ov047_02148264_inline();
+        data_ov047_02148400[2] = data_ov047_0214827c_inline();
+        data_ov047_02148400[3] = data_ov047_02148274_inline();
+    }
+};
+static Init sInit;
 s32 data_ov047_0214829c[4] = {0x1b, 0x1a, 0x1a, 0x1a};
+Unk021482f4Fn data_ov047_02148400[4];
 s32 data_ov047_021482ac[4] = {0xa00, 0x1000, 0x1200, 0x1800};
 Unk0201bc50A data_ov047_021482bc[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
                                        {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
-
-Unk0204c9a4W data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, LoadDossyFiles};
 
 UnkStruct_0201325c *func_ov047_02148114(void) {
     return new Dossy();
@@ -376,12 +402,6 @@ void Dossy::func_ov047_02146f74() {
     mUnk_598[1].func_0201b8c0(v1, v2);
 }
 
-Unk021482f4Fn data_ov047_02148400[4] = {
-    &Dossy::func_ov047_021478a0,
-    &Dossy::func_ov047_0214793c,
-    &Dossy::func_ov047_02147488,
-    &Dossy::func_ov047_02147840,
-};
 
 void UnkStruct_02148298::UpdateSpeedAndVelocity(s32 *a) {
     s32 v1 = 0x1000;
