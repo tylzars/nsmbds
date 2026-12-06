@@ -249,7 +249,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
     }
 }
 
-void BossPackun::ReactToPlayerSlide() {
+void BossPackun::ReactToProjectile() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -282,7 +282,7 @@ void BossPackun::ReactToPlayerSlide() {
     SetCurrentFunc(data_ov015_021346e8, 0);
 }
 
-void BossPackun::ReactToPlayerPlunge() {
+void BossPackun::ReactToPlayerSlide() {
     if (mBlinkTimer != 0) {
         return;
     }
@@ -318,7 +318,7 @@ void BossPackun::ReactToPlayerPlunge() {
     }
 }
 
-void BossPackun::ReactToProjectile() {
+void BossPackun::ReactToPlayerPlunge() {
     if (mBlinkTimer != 0) {
         return;
     }
