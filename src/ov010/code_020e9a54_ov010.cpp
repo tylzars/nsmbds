@@ -100,6 +100,6 @@ void UnkStruct_02126d18::func_ov010_020e9bcc() {
 }
 
 BOOL func_ov010_020e9a54(void) {
-    func_ov010_020db1e0(0xc70b0596);
+    LoadFileById(0xc70b0596);
     return 1;
 }

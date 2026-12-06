@@ -31,7 +31,7 @@ BOOL func_ov106_0218ac38(void) {
     func_02009c64(0x5ca, 0);
     func_ov106_02189b10();
     func_ov010_020e9a54();
-    return func_ov010_020daecc();
+    return ResetNextZIndex();
 }
 
 s32 UnkStruct_0218ad74::func_v15() {

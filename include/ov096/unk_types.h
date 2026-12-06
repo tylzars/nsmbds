@@ -90,7 +90,7 @@ public:
     BOOL func_ov096_02186b50(UnkStruct_020391e8 *a);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_020daf10 mUnk_484;
+    /* 484 */ ThreePartQuad mUnk_484;
     /* 4b8 */ UnkStruct_02185d68 mUnk_4b8[4];
     /* 6e8 */ Unk02188054Fn mUnk_6e8;
     /* 6f0 */ Unk02188054FnA mCurrentFunc;
@@ -148,5 +148,5 @@ public:
     /* 4ac */ UnkStruct_020030e8 mUnk_4ac;
 };
 
-BOOL func_ov010_020daecc(void);
-Unk02022cb4 *func_ov010_020db1e0(u32 a);
+BOOL ResetNextZIndex(void);
+Unk02022cb4 *LoadFileById(u32 a);

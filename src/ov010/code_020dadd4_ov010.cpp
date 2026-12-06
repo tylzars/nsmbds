@@ -6,7 +6,7 @@
 #include "ov010/code_020d84ec.h"
 #include "ov010/code_020d775c.h"
 
-u8 data_ov010_02129434;
+u8 gNextZIndex;
 
 static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *a, s32 b) {
     UnkStruct_02039208 *v2 = &a->mUnk_5c;
@@ -36,105 +36,105 @@ static inline void func_ov010_020daf10_inline3(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-inline UnkStruct_02125368::~UnkStruct_02125368() {}
+inline RotatingPlatform::~RotatingPlatform() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_020daf10::func_ov010_020db1b4(u32 a) {
-    return mUnk_00.func_02018bc8(func_02009cb4(a)) != 0;
+BOOL ThreePartQuad::TryLocateTexById(u32 fileId) {
+    return mTexParts.func_02018bc8(func_02009cb4(fileId)) != 0;
 }
 
-void UnkStruct_020daf10::func_ov010_020db15c() {
-    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0, 0, 0);
-    func_ov010_020f5f90(&mUnk_00, &mUnk_10, 0x10000, 1, 1);
-    func_ov010_020f5f90(&mUnk_00, &mUnk_18, 0, 2, 2);
+void ThreePartQuad::SetupTexParams() {
+    func_ov010_020f5f90(&mTexParts, &mFirstTexParams, 0, 0, 0);
+    func_ov010_020f5f90(&mTexParts, &mMiddleTexParams, 0x10000, 1, 1);
+    func_ov010_020f5f90(&mTexParts, &mLastTexParams, 0, 2, 2);
 }
 
-void UnkStruct_020daf10::func_ov010_020db118(s32 a) {
-    mUnk_30 = a;
-    func_ov010_020db15c();
-    if ((a & 1) != 0) {
-        mUnk_20.x = -0x40000;
+void ThreePartQuad::SetupWithFlipBits(s32 flipBits) {
+    mFlipBits = flipBits;
+    SetupTexParams();
+    if ((flipBits & 1) != 0) {
+        mScale.x = -0x40000;
     } else {
-        mUnk_20.x = 0x40000;
+        mScale.x = 0x40000;
     }
-    mUnk_20.y = 0x40000;
-    mUnk_20.z = 0x40000;
+    mScale.y = 0x40000;
+    mScale.z = 0x40000;
 }
 
-void UnkStruct_020daf10::func_ov010_020daf10(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, u16 d) {
-    a->func_ov010_020f5e48(&mUnk_20, d);
-    s32 v1 = b->y;
-    s32 v2 = b->x;
-    s16 v3 = v1 >> 6;
-    s16 v4 = (v1 - 0x10000) >> 6;
-    func_ov010_020f5d4c(&mUnk_08);
-    s16 v5 = v2 >> 6;
+void ThreePartQuad::DrawQuadsOfLength(UnkStruct_02039208 *drawPos, UnkStruct_02039208 *origin, s32 length, u16 d) {
+    drawPos->func_ov010_020f5e48(&mScale, d);
+    s32 originY = origin->y;
+    s32 currentX = origin->x;
+    s16 topVertexY = originY >> 6;
+    s16 bottomVertexY = (originY - 0x10000) >> 6;
+    func_ov010_020f5d4c(&mFirstTexParams);
+    s16 leftVertexX = currentX >> 6;
     reg_G3_BEGIN_VTXS = 1;
     func_ov010_020daf10_inline1(0, 0);
-    func_ov010_020daf10_inline2(v5, v3, 0);
+    func_ov010_020daf10_inline2(leftVertexX, topVertexY, 0);
     func_ov010_020daf10_inline1(0, 0x100);
-    func_ov010_020daf10_inline3(v5, v4);
-    v2 += 0x10000;
-    s16 v7 = v2 >> 6;
+    func_ov010_020daf10_inline3(leftVertexX, bottomVertexY);
+    currentX += 0x10000;
+    s16 edgeVertexX = currentX >> 6;
     func_ov010_020daf10_inline1(0x100, 0x100);
-    func_ov010_020daf10_inline3(v7, v4);
+    func_ov010_020daf10_inline3(edgeVertexX, bottomVertexY);
     func_ov010_020daf10_inline1(0x100, 0);
-    func_ov010_020daf10_inline3(v7, v3);
+    func_ov010_020daf10_inline3(edgeVertexX, topVertexY);
     reg_G3_END_VTXS = 0;
-    if (c - 0x20000 > 0) {
-        func_ov010_020f5d4c(&mUnk_10);
-        s32 v8 = c - 0x20000;
-        s16 v9 = v8 >> 8;
-        v2 += v8;
-        s16 v6 = v2 >> 6;
+    if (length - 0x20000 > 0) {
+        func_ov010_020f5d4c(&mMiddleTexParams);
+        s32 middleLength = length - 0x20000;
+        s16 middleTexCoordEnd = middleLength >> 8;
+        currentX += middleLength;
+        s16 middleEndVertexX = currentX >> 6;
         reg_G3_BEGIN_VTXS = 1;
         func_ov010_020daf10_inline1(0, 0);
-        func_ov010_020daf10_inline3(v7, v3);
+        func_ov010_020daf10_inline3(edgeVertexX, topVertexY);
         func_ov010_020daf10_inline1(0, 0x100);
-        func_ov010_020daf10_inline3(v7, v4);
-        func_ov010_020daf10_inline1(v9, 0x100);
-        func_ov010_020daf10_inline3(v6, v4);
-        func_ov010_020daf10_inline1(v9, 0);
-        func_ov010_020daf10_inline3(v6, v3);
+        func_ov010_020daf10_inline3(edgeVertexX, bottomVertexY);
+        func_ov010_020daf10_inline1(middleTexCoordEnd, 0x100);
+        func_ov010_020daf10_inline3(middleEndVertexX, bottomVertexY);
+        func_ov010_020daf10_inline1(middleTexCoordEnd, 0);
+        func_ov010_020daf10_inline3(middleEndVertexX, topVertexY);
         reg_G3_END_VTXS = 0;
-        v7 = v6;
+        edgeVertexX = middleEndVertexX;
     }
-    func_ov010_020f5d4c(&mUnk_18);
-    s16 v10 = (v2 + 0x10000) >> 6;
+    func_ov010_020f5d4c(&mLastTexParams);
+    s16 rightEndVertexX = (currentX + 0x10000) >> 6;
     reg_G3_BEGIN_VTXS = 1;
     func_ov010_020daf10_inline1(0, 0);
-    func_ov010_020daf10_inline3(v7, v3);
+    func_ov010_020daf10_inline3(edgeVertexX, topVertexY);
     func_ov010_020daf10_inline1(0, 0x100);
-    func_ov010_020daf10_inline3(v7, v4);
+    func_ov010_020daf10_inline3(edgeVertexX, bottomVertexY);
     func_ov010_020daf10_inline1(0x100, 0x100);
-    func_ov010_020daf10_inline3(v10, v4);
+    func_ov010_020daf10_inline3(rightEndVertexX, bottomVertexY);
     func_ov010_020daf10_inline1(0x100, 0);
-    func_ov010_020daf10_inline3(v10, v3);
+    func_ov010_020daf10_inline3(rightEndVertexX, topVertexY);
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020daf10::func_ov010_020daee4(s32 a) {
-    if ((mUnk_30 & 1) != 0) {
-        mUnk_20.x = -(a << 6);
+void ThreePartQuad::SetScale(s32 scaleValue) {
+    if ((mFlipBits & 1) != 0) {
+        mScale.x = -(scaleValue << 6);
     } else {
-        mUnk_20.x = a << 6;
+        mScale.x = scaleValue << 6;
     }
-    a = a << 6;
-    mUnk_20.y = a;
-    mUnk_20.z = a;
+    scaleValue = scaleValue << 6;
+    mScale.y = scaleValue;
+    mScale.z = scaleValue;
 }
 
-BOOL func_ov010_020daecc(void) {
-    data_ov010_02129434 = 0;
+BOOL ResetNextZIndex(void) {
+    gNextZIndex = 0;
     return 1;
 }
 
 s32 UnkStruct_021256bc::func_v0() {
     mUnk_3b4 = 1;
-    s32 v2 = 0x40000;
-    v2 -= (data_ov010_02129434 & 0x1f) << 12;
-    mUnk_5c.z = v2;
-    data_ov010_02129434 = ((data_ov010_02129434 & 0x1f) + 1) & 0x1f;
+    s32 zOffset = 0x40000;
+    zOffset -= (gNextZIndex & 0x1f) << 12;
+    mUnk_5c.z = zOffset;
+    gNextZIndex = ((gNextZIndex & 0x1f) + 1) & 0x1f;
     return 1;
 }

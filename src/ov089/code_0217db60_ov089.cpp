@@ -26,7 +26,7 @@ s32 UnkStruct_0217fa64::func_v9() {
     v1.y = v1.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.func_ov010_020daf10(&v1, &mUnk_4a0, mUnk_4b8, 0);
+    mThreePartQuad.DrawQuadsOfLength(&v1, &mUnk_4a0, mUnk_4b8, 0);
     return TRUE;
 }
 
@@ -46,7 +46,7 @@ s32 UnkStruct_0217fa64::func_v0() {
     mUnk_4a0.x = -v1 << 15;
     mUnk_4a0.y = 0x8000;
     mUnk_4a0.z = 0;
-    mUnk_3f4.func_ov010_020db118(0);
+    mThreePartQuad.SetupWithFlipBits(0);
     s32 v2 = v1 << 15;
     mUnk_430.func_0201bd60(this, 0, 0, 0x8000, v2 + 0x4000, -(v2 + 0x4000), 0, 0, 0);
     mUnk_430.func_0201c080();
@@ -116,4 +116,4 @@ UnkStruct_0201325c *func_ov089_0217e07c(void) {
     return new UnkStruct_0217fa64;
 }
 
-Unk0204c9a4W data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, func_ov010_020db4c0};
+Unk0204c9a4W data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, LoadFileAndResetNextZIndex};

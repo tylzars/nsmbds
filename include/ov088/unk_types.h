@@ -65,7 +65,7 @@ public:
     void func_ov088_0217e0e8();
 
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[2];
-    /* 4d4 */ UnkStruct_020daf10 mUnk_4d4[2];
+    /* 4d4 */ ThreePartQuad mUnk_4d4[2];
     /* 53c */ Unk02181f44Fn mStateFunc;
     /* 544 */ s32 mState;
     /* 548 */ s32 mEnterPending;
@@ -122,7 +122,7 @@ public:
     void func_ov088_0217f300();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_020daf10 mUnk_484;
+    /* 484 */ ThreePartQuad mUnk_484;
     /* 4b8 */ Unk021821b4Fn mUnk_4b8;
     /* 4c0 */ Unk021821b4FnA mCurrentFunc;
     /* 4c8 */ UnkStruct_020030e8 mUnk_4c8[4];

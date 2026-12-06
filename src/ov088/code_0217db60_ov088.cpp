@@ -53,8 +53,8 @@ s32 UnkStruct_02181f44::func_v0() {
     }
     mUnk_568 = v1.mUnk_00;
     SetState(3);
-    mUnk_4d4[0].func_ov010_020db118(0);
-    mUnk_4d4[1].func_ov010_020db118(1);
+    mUnk_4d4[0].SetupWithFlipBits(0);
+    mUnk_4d4[1].SetupWithFlipBits(1);
     UnkStruct_02039208 v2(v1.mUnk_1c << 12, 0x1000, 0x1000);
     if (v2.x == 0) {
         v2.x = 0x1000;
@@ -78,7 +78,7 @@ s32 UnkStruct_02181f44::func_v0() {
 
 s32 UnkStruct_02181f44::func_v15() {
     for (s32 i = 0; i < 2; i++) {
-        if (mUnk_4d4[i].func_ov010_020db1b4(0x4ee) == 0) {
+        if (mUnk_4d4[i].TryLocateTexById(0x4ee) == 0) {
             return FALSE;
         }
     }
@@ -103,7 +103,7 @@ s32 UnkStruct_02181f44::func_v9() {
         v3 = v1;
         v3.x = v3.x + mUnk_550[i];
         reg_G3_MTX_PUSH = 0;
-        mUnk_4d4[i].func_ov010_020daf10(&v3, &v4, mUnk_558, v2.mUnk_08);
+        mUnk_4d4[i].DrawQuadsOfLength(&v3, &v4, mUnk_558, v2.mUnk_08);
         reg_G3_MTX_POP = 1;
     }
     return TRUE;
@@ -255,7 +255,7 @@ BOOL UnkStruct_02181f44::func_ov088_0217dcd8(s32 a) {
 }
 
 BOOL func_ov088_0217dcb8(void) {
-    func_ov010_020db1e0(0x4ee);
+    LoadFileById(0x4ee);
     return TRUE;
 }
 

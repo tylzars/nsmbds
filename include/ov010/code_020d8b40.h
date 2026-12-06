@@ -11,38 +11,38 @@
 #include "main/code_02018fb8.h"
 #include "main/code_0201cd7c.h"
 
-class UnkStruct_02125368;
-typedef BOOL (UnkStruct_02125368::*Unk02125368Fn)();
+class RotatingPlatform;
+typedef BOOL (RotatingPlatform::*Unk02125368Fn)();
 
-class UnkStruct_02125368 : public UnkStruct_020ce83c {
+class RotatingPlatform : public UnkStruct_020ce83c {
 public:
-    UnkStruct_02125368() {}
-    virtual ~UnkStruct_02125368();
+    RotatingPlatform() {}
+    virtual ~RotatingPlatform();
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    void func_ov010_020da338(NNSG3dSbcCallBackFunc a);
-    void func_ov010_020da3c0(void *a);
-    BOOL func_ov010_020da3c8();
-    void func_ov010_020da410();
-    void func_ov010_020da554();
-    BOOL func_ov010_020da6a0(s16 *a, s16 b, s16 c);
-    BOOL func_ov010_020da6ec();
-    void func_ov010_020da8d4();
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
+    void SetCallbackUser(void *a);
+    BOOL AdvanceMotion();
+    void AdvanceNodeOffsetAndBounds();
+    void AdvanceAngle();
+    BOOL AdvanceAngleToTarget(s16 *a, s16 b, s16 c);
+    BOOL PlaceEachSlotObject();
+    void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02125368Fn *a);
 
-    /* 4a0 */ Unk020abcfc mUnk_4a0;
-    /* 50c */ Unk020ab18cA mUnk_50c;
+    /* 4a0 */ Unk020abcfc mBounds;
+    /* 50c */ Unk020ab18cA mBoundsRecord;
     /* 528 */ Unk02125368Fn *mCurrentFuncEntry;
-    /* 52c */ UnkStruct_02039208 mUnk_52c;
-    /* 53c */ Vec3 mUnk_53c;
-    /* 548 */ s32 mUnk_548;
-    /* 54c */ s32 mUnk_54c;
-    /* 550 */ s32 mUnk_550;
-    /* 554 */ u8 mUnk_554;
-    /* 555 */ s8 mUnk_555[2];
-    /* 557 */ s8 mUnk_557[2];
+    /* 52c */ UnkStruct_02039208 mBoundsScale;
+    /* 53c */ Vec3 mNodeTranslation;
+    /* 548 */ s32 mAnglePerCallRamp;
+    /* 54c */ s32 mNodeOffsetY;
+    /* 550 */ s32 mAnglePerCall;
+    /* 554 */ u8 mAngleToTargetPending;
+    /* 555 */ s8 mRecordedSlots[2];
+    /* 557 */ s8 mSlotTimers[2];
     /* 559 */ s8 mCurrentFuncStep;
     /* 55a */ u8 pad_55a[2];
 };

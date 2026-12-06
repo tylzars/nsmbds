@@ -92,8 +92,7 @@ extern Unk020e561cFn data_ov129_0211a004;
 
 class UnkStruct_020e561c : public UnkStruct_020b9ce0 {
 public:
-    UnkStruct_020e561c() {
-    }
+    UnkStruct_020e561c() {}
     virtual ~UnkStruct_020e561c();
     virtual s32 func_v0();
     virtual s32 func_v3();

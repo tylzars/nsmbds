@@ -766,20 +766,20 @@ struct Unk020daf10A {
     /* 04 */ u32 mUnk_04;
 };
 
-class UnkStruct_020daf10 {
+class ThreePartQuad {
 public:
-    void func_ov010_020daf10(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, u16 d);
-    void func_ov010_020db118(s32 a);
-    void func_ov010_020daee4(s32 a);
-    void func_ov010_020db15c();
-    BOOL func_ov010_020db1b4(u32 a);
+    void DrawQuadsOfLength(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, u16 d);
+    void SetupWithFlipBits(s32 a);
+    void SetScale(s32 a);
+    void SetupTexParams();
+    BOOL TryLocateTexById(u32 a);
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
-    /* 10 */ Unk020daf10A mUnk_10;
-    /* 18 */ Unk020daf10A mUnk_18;
-    /* 20 */ UnkStruct_02039208 mUnk_20;
-    /* 30 */ u8 mUnk_30;
+    /* 00 */ UnkStruct_02018b68 mTexParts;
+    /* 08 */ Unk020daf10A mFirstTexParams;
+    /* 10 */ Unk020daf10A mMiddleTexParams;
+    /* 18 */ Unk020daf10A mLastTexParams;
+    /* 20 */ UnkStruct_02039208 mScale;
+    /* 30 */ u8 mFlipBits;
     /* 31 */ u8 pad_31[3];
 };
 
@@ -789,11 +789,11 @@ public:
     virtual s32 func_v0();
     virtual s32 func_v15();
 
-    /* 3f4 */ UnkStruct_020daf10 mUnk_3f4;
-    /* 428 */ s16 mUnk_428;
-    /* 42a */ s16 mUnk_42a;
-    /* 42c */ u16 mUnk_42c;
-    /* 42e */ u8 mUnk_42e;
+    /* 3f4 */ ThreePartQuad mThreePartQuad;
+    /* 428 */ s16 mScaleValue;
+    /* 42a */ s16 mAmplitude;
+    /* 42c */ u16 mWaveAngle;
+    /* 42e */ u8 mScaleState;
     /* 42f */ u8 pad_42f;
 };
 
@@ -836,7 +836,7 @@ public:
     void func_ov010_020e9d90(s32 a);
     s32 func_ov010_020e9dcc(Unk02126d18FnA a, s32 b);
 
-    /* 3f4 */ UnkStruct_020daf10 mUnk_3f4;
+    /* 3f4 */ ThreePartQuad mUnk_3f4;
     /* 428 */ UnkStruct_020030e8 mUnk_428;
     /* 498 */ UnkStruct_02039208 mUnk_498;
     /* 4a8 */ Unk02126d18FnA mUnk_4a8;
@@ -951,7 +951,7 @@ public:
 
 extern u16 gMatTexPlttBaseAddend;
 
-extern u8 data_ov010_02129434;
+extern u8 gNextZIndex;
 
 extern u8 data_ov010_02129440;
 

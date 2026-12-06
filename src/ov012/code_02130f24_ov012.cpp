@@ -86,14 +86,14 @@ BOOL UnkStruct_02132378::func_ov012_0213158c(s32 a) {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        func_ov010_020db318();
+        StartScaleShrink();
         mUnk_430.func_0201c01c();
     } else if (s == -1) {
         mUnk_5c.x = mUnk_51c.x;
         mUnk_5c.y = mUnk_51c.y;
         mUnk_5c.z = mUnk_51c.z;
         mUnk_430.func_0201c080();
-        func_ov010_020db338();
+        StartScaleWave();
     } else if ((data_0208af3c & mUnk_334) != 0) {
         if (((mUnk_08 & 0x100000) >> 20) != 0) {
             SetCurrentFunc(data_ov012_0213233c, 0);
@@ -146,8 +146,8 @@ s32 UnkStruct_02132378::func_v0() {
     if (UnkStruct_021257d0::func_v0() == 0) {
         return 0;
     }
-    mUnk_3f4.func_ov010_020db118(0);
-    func_ov010_020db43c();
+    mThreePartQuad.SetupWithFlipBits(0);
+    ResetScale();
     mUnk_430.func_0201bd60(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_430.mUnk_4e = 4;
     u32 f = mUnk_08;
@@ -160,7 +160,7 @@ s32 UnkStruct_02132378::func_v0() {
         mUnk_51c.z = mUnk_5c.z;
         if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
             mUnk_430.func_0201c080();
-            func_ov010_020db2f0();
+            SetScaleFull();
             if (((f & 0x100000) >> 20) != 0) {
                 SetCurrentFunc(data_ov012_02132344, 0);
             } else {
@@ -171,7 +171,7 @@ s32 UnkStruct_02132378::func_v0() {
         }
     } else {
         mUnk_430.func_0201c080();
-        func_ov010_020db2f0();
+        SetScaleFull();
         if (((f & 0x100000) >> 20) != 0) {
             SetCurrentFunc(data_ov012_0213232c, 0);
         } else {
@@ -186,12 +186,12 @@ BOOL UnkStruct_02132378::func_v20() {
         return 1;
     }
     AdvanceCurrentFunc(0);
-    func_ov010_020db360();
+    AdvanceScale();
     return 1;
 }
 
 s32 UnkStruct_02132378::func_v9() {
-    if (func_ov012_02131100_inline(mUnk_42e, 0)) {
+    if (func_ov012_02131100_inline(mScaleState, 0)) {
         return 1;
     }
     UnkStruct_02039208 a(mUnk_5c);
@@ -200,7 +200,7 @@ s32 UnkStruct_02132378::func_v9() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     static UnkStruct_02039208 b(-0x20000, 0x8000, 0);
-    mUnk_3f4.func_ov010_020daf10(&a, &b, 0x40000, 0);
+    mThreePartQuad.DrawQuadsOfLength(&a, &b, 0x40000, 0);
     return 1;
 }
 
@@ -210,4 +210,4 @@ s32 UnkStruct_02132378::func_v3() {
 }
 
 const s16 data_ov012_02131f98[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
-Unk0204c9a4W data_ov012_02132364 = {{func_ov012_02131888, 0xb6, 0xdd}, func_ov010_020db4c0};
+Unk0204c9a4W data_ov012_02132364 = {{func_ov012_02131888, 0xb6, 0xdd}, LoadFileAndResetNextZIndex};

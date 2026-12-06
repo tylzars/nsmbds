@@ -9,57 +9,57 @@ static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk02125904 data_ov010_02125904 = {func_ov010_020dbc84, 0xc800a1, func_ov010_020db4c0};
+Unk02125904 data_ov010_02125904 = {CreateVerticalQuadMover, 0xc800a1, LoadFileAndResetNextZIndex};
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_02125918 *func_ov010_020dbc84(void) {
-    return new UnkStruct_02125918();
+VerticalQuadMover *CreateVerticalQuadMover(void) {
+    return new VerticalQuadMover();
 }
 
-BOOL UnkStruct_02125918::SetCurrentFunc(Unk02125918Fn a, s32 b) {
-    if (mCurrentFunc != a) {
+BOOL VerticalQuadMover::SetCurrentFunc(Unk02125918Fn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
-        mCurrentFunc = a;
+        mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return 1;
 }
 
-void UnkStruct_02125918::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void VerticalQuadMover::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL UnkStruct_02125918::func_ov010_020dbab8(s32 a) {
+BOOL VerticalQuadMover::AdvanceHiddenState(s32 a) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        ((UnkStruct_02132378 *) this)->func_ov010_020db318();
+        ((UnkStruct_02132378 *) this)->StartScaleShrink();
         mUnk_430.func_0201c01c();
     } else if (v1 == -1) {
-        mUnk_5c.x = mUnk_4a8.x;
-        mUnk_5c.y = mUnk_4a8.y;
-        mUnk_5c.z = mUnk_4a8.z;
-        mUnk_4db = mUnk_4dc;
-        ((UnkStruct_02132378 *) this)->func_ov010_020db338();
+        mUnk_5c.x = mHomePos.x;
+        mUnk_5c.y = mHomePos.y;
+        mUnk_5c.z = mHomePos.z;
+        mLimitIndex = mStartLimitIndex;
+        ((UnkStruct_02132378 *) this)->StartScaleWave();
     } else if ((data_0208af3c & mUnk_334) != 0) {
-        SetCurrentFunc(&UnkStruct_02125918::func_ov010_020db9a0, 0);
+        SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
     }
     return 1;
 }
 
-BOOL UnkStruct_02125918::func_ov010_020db9a0(s32 a) {
-    s32 v8;
-    s32 v6;
-    s32 v2;
-    s32 v7;
-    s32 v5;
-    s32 v9;
-    s32 v4;
+BOOL VerticalQuadMover::AdvanceMovingState(s32 a) {
+    s32 approachCap;
+    s32 fromLimit;
+    s32 fromIndex;
+    s32 toLimit;
+    s32 toIndex;
+    s32 verticalStep;
+    s32 maxSpeed;
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -68,133 +68,133 @@ BOOL UnkStruct_02125918::func_ov010_020db9a0(s32 a) {
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
     } else if (v1 != -1) {
-        v2 = mUnk_4db & 1;
+        fromIndex = mLimitIndex & 1;
         v1 = mUnk_5c.y;
-        v4 = mUnk_4d8;
-        v5 = (v2 + 1) & 1;
-        v6 = mUnk_4a0[v2];
-        v7 = mUnk_4a0[v5];
-        if (v2 != 0) {
+        maxSpeed = mMaxSpeed;
+        toIndex = (fromIndex + 1) & 1;
+        fromLimit = mLimitYs[fromIndex];
+        toLimit = mLimitYs[toIndex];
+        if (fromIndex != 0) {
             v1 = -v1;
-            v6 = -v6;
-            v7 = -v7;
+            fromLimit = -fromLimit;
+            toLimit = -toLimit;
         }
-        v9 = v1 - v6;
-        v8 = ((v7 - v1) >> 4) + 0x200;
-        v9 = (v9 >> 4) + 0x200;
-        if (v9 >= v8) {
-            v9 = v8;
+        verticalStep = v1 - fromLimit;
+        approachCap = ((toLimit - v1) >> 4) + 0x200;
+        verticalStep = (verticalStep >> 4) + 0x200;
+        if (verticalStep >= approachCap) {
+            verticalStep = approachCap;
         }
-        if (v9 > v4) {
-            v9 = v4;
+        if (verticalStep > maxSpeed) {
+            verticalStep = maxSpeed;
         }
-        v1 = v1 + v9;
-        if (v1 >= v7) {
-            v1 = v7;
-            mUnk_4db = v5;
+        v1 = v1 + verticalStep;
+        if (v1 >= toLimit) {
+            v1 = toLimit;
+            mLimitIndex = toIndex;
         }
-        if (v2 != 0) {
+        if (fromIndex != 0) {
             v1 = -v1;
         }
         mUnk_5c.y = v1;
-        if (mUnk_4d4 != 0) {
+        if (mFlagGated != 0) {
             if ((data_0208af3c & mUnk_334) == 0) {
-                SetCurrentFunc(&UnkStruct_02125918::func_ov010_020dbab8, 0);
+                SetCurrentFunc(&VerticalQuadMover::AdvanceHiddenState, 0);
             }
         }
     }
     return 1;
 }
 
-extern "C" const s16 data_ov010_02121720[2] = {0x1000, 0x800};
+extern "C" const s16 gVerticalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-s32 UnkStruct_02125918::func_v0() {
+s32 VerticalQuadMover::func_v0() {
     if (UnkStruct_021257d0::func_v0() == 0) {
         return 0;
     }
-    s32 v1 = (mUnk_08 & 7) + 1;
-    if (v1 < 2) {
-        v1 = 2;
+    s32 lengthUnits = (mUnk_08 & 7) + 1;
+    if (lengthUnits < 2) {
+        lengthUnits = 2;
     }
-    mUnk_4d0 = v1 << 16;
-    mUnk_4b8.x = -v1 << 15;
-    mUnk_4b8.y = 0x8000;
-    mUnk_4b8.z = 0;
-    mUnk_3f4.func_ov010_020db118(0);
-    ((UnkStruct_02132378 *) this)->func_ov010_020db43c();
-    s32 v2 = v1 << 15;
-    mUnk_8c.x = v2;
+    mLength = lengthUnits << 16;
+    mDrawOffset.x = -lengthUnits << 15;
+    mDrawOffset.y = 0x8000;
+    mDrawOffset.z = 0;
+    mThreePartQuad.SetupWithFlipBits(0);
+    ((UnkStruct_02132378 *) this)->ResetScale();
+    s32 halfLength = lengthUnits << 15;
+    mUnk_8c.x = halfLength;
     mUnk_8c.y = 0;
     mUnk_8c.z = 0;
-    s32 v7 = v2 + 0x4000;
-    mUnk_430.func_0201bd60(this, v2, 0, 0x8000, v7, -v7, 0, 0, 0);
+    s32 edgeOffset = halfLength + 0x4000;
+    mUnk_430.func_0201bd60(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
     mUnk_430.func_0201c080();
-    mUnk_4a8.x = mUnk_5c.x;
-    mUnk_4a8.y = mUnk_5c.y;
-    mUnk_4a8.z = mUnk_5c.z;
-    u32 v6 = mUnk_08;
-    s32 v3 = (v6 & 0xf00) >> 8;
+    mHomePos.x = mUnk_5c.x;
+    mHomePos.y = mUnk_5c.y;
+    mHomePos.z = mUnk_5c.z;
+    u32 params = mUnk_08;
+    s32 limitUnits = (params & 0xf00) >> 8;
     mUnk_384.mUnk_04 = 0x40;
     mUnk_384.mUnk_08 = 0;
     mUnk_36c.mUnk_04 = 0x80;
-    mUnk_36c.mUnk_08 = (v3 << 5) + 0x10;
+    mUnk_36c.mUnk_08 = (limitUnits << 5) + 0x10;
     mUnk_378.mUnk_04 = 0x80;
-    mUnk_378.mUnk_08 = (v3 << 5) + 0x10;
-    u32 v4 = (v6 & 0x10000) >> 16;
-    mUnk_4dc = v4;
-    mUnk_4db = v4;
-    if (v4 != 0) {
-        mUnk_4a0[0] = -v3 << 16;
-        mUnk_4a0[1] = 0;
+    mUnk_378.mUnk_08 = (limitUnits << 5) + 0x10;
+    u32 startLimitIndex = (params & 0x10000) >> 16;
+    mStartLimitIndex = startLimitIndex;
+    mLimitIndex = startLimitIndex;
+    if (startLimitIndex != 0) {
+        mLimitYs[0] = -limitUnits << 16;
+        mLimitYs[1] = 0;
     } else {
-        mUnk_4a0[0] = 0;
-        mUnk_4a0[1] = v3 << 16;
+        mLimitYs[0] = 0;
+        mLimitYs[1] = limitUnits << 16;
     }
-    mUnk_4a0[0] = mUnk_4a0[0] + mUnk_5c.y;
-    mUnk_4a0[1] = mUnk_4a0[1] + mUnk_5c.y;
-    mUnk_4d8 = data_ov010_02121720[(v6 & 0x1000000) >> 24];
+    mLimitYs[0] = mLimitYs[0] + mUnk_5c.y;
+    mLimitYs[1] = mLimitYs[1] + mUnk_5c.y;
+    mMaxSpeed = gVerticalQuadMoverMaxSpeeds[(params & 0x1000000) >> 24];
     mCurrentFunc = 0;
-    u32 v5 = v6 & 0x10000000;
-    mUnk_4d4 = v5;
-    if (v5 != 0) {
+    u32 flagGated = params & 0x10000000;
+    mFlagGated = flagGated;
+    if (flagGated != 0) {
         if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
-            ((UnkStruct_02132378 *) this)->func_ov010_020db2f0();
-            SetCurrentFunc(&UnkStruct_02125918::func_ov010_020db9a0, 0);
+            ((UnkStruct_02132378 *) this)->SetScaleFull();
+            SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
         } else {
-            SetCurrentFunc(&UnkStruct_02125918::func_ov010_020dbab8, 0);
+            SetCurrentFunc(&VerticalQuadMover::AdvanceHiddenState, 0);
         }
     } else {
-        ((UnkStruct_02132378 *) this)->func_ov010_020db2f0();
-        SetCurrentFunc(&UnkStruct_02125918::func_ov010_020db9a0, 0);
+        ((UnkStruct_02132378 *) this)->SetScaleFull();
+        SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
     }
     return 1;
 }
 
-BOOL UnkStruct_02125918::func_v20() {
+BOOL VerticalQuadMover::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
     }
     AdvanceCurrentFunc(0);
-    ((UnkStruct_02132378 *) this)->func_ov010_020db360();
+    ((UnkStruct_02132378 *) this)->AdvanceScale();
     mUnk_430.func_v2();
     return 1;
 }
 
-s32 UnkStruct_02125918::func_v9() {
-    if (func_ov010_020db664_inline(mUnk_42e, 0)) {
+s32 VerticalQuadMover::func_v9() {
+    if (func_ov010_020db664_inline(mScaleState, 0)) {
         return 1;
     }
-    UnkStruct_02039208 a(mUnk_5c);
-    a.x = a.x - mUnk_4b8.x;
-    a.x = a.x & -0x1000;
-    a.y = a.y & -0x1000;
+    UnkStruct_02039208 drawPos(mUnk_5c);
+    drawPos.x = drawPos.x - mDrawOffset.x;
+    drawPos.x = drawPos.x & -0x1000;
+    drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.func_ov010_020daf10(&a, &mUnk_4b8, mUnk_4d0, 0);
+    mThreePartQuad.DrawQuadsOfLength(&drawPos, &mDrawOffset, mLength, 0);
     return 1;
 }
 
-s32 UnkStruct_02125918::func_v3() {
+s32 VerticalQuadMover::func_v3() {
     mUnk_430.func_0201c01c();
     return 1;
 }

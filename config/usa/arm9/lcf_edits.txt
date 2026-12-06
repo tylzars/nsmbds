@@ -3110,7 +3110,7 @@ alias func_ov086_0217eae8 _Z19func_ov086_0217eae8v 0
 
 alias func_ov088_0217db60 _ZN18UnkStruct_02181f44D1Ev 0
 alias func_ov088_0217dbf8 _ZN18UnkStruct_02181f44D0Ev 0
-alias func_ov088_0217dc98 _ZN18UnkStruct_020daf10D1Ev 0
+alias func_ov088_0217dc98 _ZN13ThreePartQuadD1Ev 0
 alias func_ov088_0217dcb8 _Z19func_ov088_0217dcb8v 0
 alias func_ov088_0217dcd8 _ZN18UnkStruct_02181f4419func_ov088_0217dcd8Ei 0
 alias func_ov088_0217dd7c _ZN18UnkStruct_02181f4419func_ov088_0217dd7cEv 0
@@ -3133,7 +3133,7 @@ alias func_ov088_0217e298 _ZN18UnkStruct_02181f447func_v3Ev 0
 alias func_ov088_0217e2a0 _ZN18UnkStruct_02181f448func_v15Ev 0
 alias func_ov088_0217e2ec _ZN18UnkStruct_02181f447func_v0Ev 0
 alias func_ov088_0217e4c8 _Z19func_ov088_0217e4c8v 0
-alias func_ov088_0217e550 _ZN18UnkStruct_020daf10C1Ev 0
+alias func_ov088_0217e550 _ZN13ThreePartQuadC1Ev 0
 alias func_ov088_0217e570 _ZN18UnkStruct_02182064D1Ev 0
 alias func_ov088_0217e5fc _ZN18UnkStruct_02182064D0Ev 0
 alias func_ov088_0217e690 _Z19func_ov088_0217e690v 0

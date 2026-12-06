@@ -52,11 +52,11 @@ public:
     BOOL func_ov012_02131734();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02132378Fn a, s32 b);
-    void func_ov010_020db2f0();
-    void func_ov010_020db318();
-    void func_ov010_020db338();
-    void func_ov010_020db360();
-    void func_ov010_020db43c();
+    void SetScaleFull();
+    void StartScaleShrink();
+    void StartScaleWave();
+    void AdvanceScale();
+    void ResetScale();
 
     /* 430 */ UnkStruct_020030e8 mUnk_430;
     /* 4a0 */ UnkStruct_020ea010 mUnk_4a0;

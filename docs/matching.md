@@ -854,7 +854,7 @@
   locals, the last position in a local of its own (UnkStruct_0217db60::func_ov090_0217db60,
   UnkStruct_0217e9fc::func_ov090_0217e9fc, UnkStruct_ov049_02146c60::func_ov049_02146c60,
   UnkStruct_0217e190::func_ov090_0217e190, UnkStruct_0217f418::func_ov088_0217f418,
-  UnkStruct_ov060_021726c0::func_ov060_021726c0, UnkStruct_020daf10::func_ov010_020daf10,
+  UnkStruct_ov060_021726c0::func_ov060_021726c0, ThreePartQuad::DrawQuadsOfLength,
   Unk020f8e78::func_ov010_020f9434). Where the first use must not go through an inline, its store is written out and the
   local is `s32` (UnkStruct_0217e190::func_ov090_0217e190).
 - A vertex member loaded before the texcoord member whose store comes first -> one inline that takes the texcoord and

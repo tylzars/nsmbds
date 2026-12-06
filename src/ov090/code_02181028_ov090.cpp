@@ -41,7 +41,7 @@ UnkStruct_0201325c *func_ov090_02181ee0(void) {
 
 BOOL func_ov090_02181ec8(void) {
     func_ov090_0217ef74();
-    return func_ov010_020daecc();
+    return ResetNextZIndex();
 }
 
 s32 UnkStruct_0218509c::func_v15() {

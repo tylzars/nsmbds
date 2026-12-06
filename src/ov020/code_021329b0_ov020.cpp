@@ -11,7 +11,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Unk0204c9a4W data_ov020_02133414 = {{func_ov020_02132e38, 0xb2, 0xd9}, func_ov010_020db4c0};
+Unk0204c9a4W data_ov020_02133414 = {{func_ov020_02132e38, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};
 
 UnkStruct_0201325c *func_ov020_02132e38() {
     return new UnkStruct_02133428;
@@ -26,7 +26,7 @@ s32 UnkStruct_02133428::func_v0() {
     const Unk02132f54 *b = &data_ov020_02132f54[a & 3];
     mUnk_5c.x = mUnk_5c.x + b->mUnk_00;
     mUnk_5c.y = mUnk_5c.y + b->mUnk_04;
-    mUnk_3f4.func_ov010_020db118(0);
+    mThreePartQuad.SetupWithFlipBits(0);
     mUnk_36c.mUnk_04 = 0x40;
     mUnk_36c.mUnk_08 = 0x180;
     mUnk_384.mUnk_04 = 0x20;
@@ -95,7 +95,7 @@ s32 UnkStruct_02133428::func_v9() {
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.func_ov010_020daf10(&v2, &v1, 0x40000, 0);
+    mThreePartQuad.DrawQuadsOfLength(&v2, &v1, 0x40000, 0);
     return TRUE;
 }
 

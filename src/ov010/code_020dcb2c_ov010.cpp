@@ -12,11 +12,11 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 inline UnkStruct_02125c9c::~UnkStruct_02125c9c() {}
 
 static inline void func_ov010_020dd03c_inline(UnkStruct_02125dec *a) {
-    a->mUnk_528 = (Unk02125c9cFn) &UnkStruct_02125c9c::func_ov010_020dcb28;
+    a->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::NopDraw;
 }
 
 static inline void func_ov010_020dcee8_inline(UnkStruct_02125dec *a) {
-    a->mUnk_528 = (Unk02125c9cFn) &UnkStruct_02125c9c::func_ov010_020dcaa8;
+    a->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::FlushAndDraw;
 }
 
 Unk02125dd8 data_ov010_02125dd8 = {func_ov010_020dd210, 0xcc00a5, func_ov010_020dc7c4};
@@ -49,7 +49,7 @@ BOOL UnkStruct_02125dec::func_ov010_020dd03c(s32 a) {
         func_ov010_020dd03c_inline(this);
         mUnk_5c.y = mUnk_544;
         mUnk_54f = mUnk_550;
-        mUnk_4bc.func_ov000_020ab350();
+        mBounds.func_ov000_020ab350();
     } else if (v1 != -1) {
         if ((data_0208af3c & mUnk_334) != 0) {
             SetCurrentFunc(&UnkStruct_02125dec::func_ov010_020dcee8, 0);
@@ -70,7 +70,7 @@ BOOL UnkStruct_02125dec::func_ov010_020dcee8(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         func_ov010_020dcee8_inline(this);
-        mUnk_4bc.func_ov000_020ab3b4();
+        mBounds.func_ov000_020ab3b4();
         mUnk_cc.x = 0;
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
@@ -209,7 +209,7 @@ void func_ov010_020dcb2c(UnkStruct_02125dec *a, Unk020dcb2c *b) {
         return;
     }
     if (func_ov010_020dcb2c_inline(b->mUnk_11c, 2) != 0) {
-        c = a->mUnk_530 + a->mUnk_5c.x;
+        c = a->mHalfLength + a->mUnk_5c.x;
         c = (u32) c;
         if (b->mUnk_60 < c) {
             b->mUnk_2bf = b->mUnk_2bf | 2;

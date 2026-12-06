@@ -36,7 +36,7 @@ const Unk02181cd0A data_ov088_02181cd0[3][4] = {
     {{0, 0x400}, {0, -0x400}, {0x400, 0}, {-0x400, 0}},
 };
 
-Unk0204c9a4W data_ov088_02182440 = {{func_ov088_02180bfc, 0xae, 0xd5}, func_ov010_020db4c0};
+Unk0204c9a4W data_ov088_02182440 = {{func_ov088_02180bfc, 0xae, 0xd5}, LoadFileAndResetNextZIndex};
 
 UnkStruct_0201325c *func_ov088_02180bfc(void) {
     return new UnkStruct_02182454();
@@ -163,7 +163,7 @@ void UnkStruct_02182454::func_ov088_02180748() {
     v1.y = v1.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.func_ov010_020daf10(&v1, &mUnk_4a0, mUnk_4d0, 0);
+    mThreePartQuad.DrawQuadsOfLength(&v1, &mUnk_4a0, mUnk_4d0, 0);
 }
 
 s32 UnkStruct_02182454::func_v0() {
@@ -180,7 +180,7 @@ s32 UnkStruct_02182454::func_v0() {
     mUnk_4a0.x = -v2 << 15;
     mUnk_4a0.y = 0x8000;
     mUnk_4a0.z = 0;
-    mUnk_3f4.func_ov010_020db118(0);
+    mThreePartQuad.SetupWithFlipBits(0);
     s32 v3 = (v2 << 15) + 0x4000;
     mUnk_430.func_0201bd60(this, 0, 0, 0x8000, v3, -v3, 0, 0, 0);
     mUnk_4d9 = (v1 & 0x100000) >> 20;

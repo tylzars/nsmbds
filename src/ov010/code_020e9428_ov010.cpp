@@ -9,7 +9,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 s32 UnkStruct_02126d18::func_v15() {
-    return mUnk_3f4.func_ov010_020db1b4(0xc70b0596);
+    return mUnk_3f4.TryLocateTexById(0xc70b0596);
 }
 
 void UnkStruct_02126d18::func_ov010_020e99b0() {
@@ -18,7 +18,7 @@ void UnkStruct_02126d18::func_ov010_020e99b0() {
     v1.y &= -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.func_ov010_020daf10(&v1, &mUnk_498, mUnk_4b8, mUnk_9c.mUnk_08);
+    mUnk_3f4.DrawQuadsOfLength(&v1, &mUnk_498, mUnk_4b8, mUnk_9c.mUnk_08);
 }
 
 s32 UnkStruct_02126d18::func_ov010_020e98cc(Unk02126d18FnA a, s32 b) {
@@ -94,7 +94,7 @@ s32 UnkStruct_02126d18::func_v0() {
     mUnk_498.x = -v1 << 15;
     mUnk_498.y = 0x8000;
     mUnk_498.z = 0;
-    mUnk_3f4.func_ov010_020db118(0);
+    mUnk_3f4.SetupWithFlipBits(0);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

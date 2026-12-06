@@ -524,7 +524,7 @@ s32 UnkStruct_02148004::func_v15() {
 
 BOOL func_ov049_02147ec4(void) {
     func_ov049_021471c4();
-    return func_ov010_020daecc();
+    return ResetNextZIndex();
 }
 
 UnkStruct_0201325c *func_ov049_02147edc(void) {

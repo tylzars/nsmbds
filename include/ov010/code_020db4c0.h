@@ -7,66 +7,66 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018b1c.h"
 
-class UnkStruct_02125918;
-typedef BOOL (UnkStruct_02125918::*Unk02125918Fn)(s32);
+class VerticalQuadMover;
+typedef BOOL (VerticalQuadMover::*Unk02125918Fn)(s32);
 
-class UnkStruct_02125918 : public UnkStruct_021257d0 {
+class VerticalQuadMover : public UnkStruct_021257d0 {
 public:
-    UnkStruct_02125918() {}
-    virtual ~UnkStruct_02125918() {}
+    VerticalQuadMover() {}
+    virtual ~VerticalQuadMover() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
     virtual BOOL func_v20();
-    BOOL func_ov010_020db9a0(s32 a);
-    BOOL func_ov010_020dbab8(s32 a);
+    BOOL AdvanceMovingState(s32 a);
+    BOOL AdvanceHiddenState(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02125918Fn a, s32 b);
 
     /* 430 */ UnkStruct_020030e8 mUnk_430;
-    /* 4a0 */ s32 mUnk_4a0[2];
-    /* 4a8 */ UnkStruct_02039208 mUnk_4a8;
-    /* 4b8 */ UnkStruct_02039208 mUnk_4b8;
+    /* 4a0 */ s32 mLimitYs[2];
+    /* 4a8 */ UnkStruct_02039208 mHomePos;
+    /* 4b8 */ UnkStruct_02039208 mDrawOffset;
     /* 4c8 */ Unk02125918Fn mCurrentFunc;
-    /* 4d0 */ s32 mUnk_4d0;
-    /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ s16 mUnk_4d8;
+    /* 4d0 */ s32 mLength;
+    /* 4d4 */ s32 mFlagGated;
+    /* 4d8 */ s16 mMaxSpeed;
     /* 4da */ s8 mCurrentFuncStep;
-    /* 4db */ u8 mUnk_4db;
-    /* 4dc */ u8 mUnk_4dc;
+    /* 4db */ u8 mLimitIndex;
+    /* 4dc */ u8 mStartLimitIndex;
     /* 4dd */ u8 pad_4dd[3];
 };
 
-class UnkStruct_02125a6c;
-typedef BOOL (UnkStruct_02125a6c::*Unk02125a6cFn)(s32);
+class HorizontalQuadMover;
+typedef BOOL (HorizontalQuadMover::*Unk02125a6cFn)(s32);
 
-class UnkStruct_02125a6c : public UnkStruct_021257d0 {
+class HorizontalQuadMover : public UnkStruct_021257d0 {
 public:
-    UnkStruct_02125a6c() {}
-    virtual ~UnkStruct_02125a6c() {}
+    HorizontalQuadMover() {}
+    virtual ~HorizontalQuadMover() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
     virtual BOOL func_v20();
     virtual BOOL func_v21();
-    BOOL func_ov010_020dc298(s32 a);
-    BOOL func_ov010_020dc3b0(s32 a);
+    BOOL AdvanceMovingState(s32 a);
+    BOOL AdvanceHiddenState(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02125a6cFn a, s32 b);
 
     /* 430 */ Unk02125a6cFn mCurrentFunc;
     /* 438 */ UnkStruct_020030e8 mUnk_438;
     /* 4a8 */ Unk0200ace4 mUnk_4a8;
-    /* 4b8 */ UnkStruct_02039208 mUnk_4b8;
-    /* 4c8 */ s32 mUnk_4c8;
-    /* 4cc */ s32 mUnk_4cc[2];
-    /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ s32 mUnk_4d8;
-    /* 4dc */ s32 mUnk_4dc;
-    /* 4e0 */ s16 mUnk_4e0;
+    /* 4b8 */ UnkStruct_02039208 mDrawOffset;
+    /* 4c8 */ s32 mOffsetX;
+    /* 4cc */ s32 mLimitOffsetXs[2];
+    /* 4d4 */ s32 mLength;
+    /* 4d8 */ s32 mHalfLength;
+    /* 4dc */ s32 mFlagGated;
+    /* 4e0 */ s16 mMaxSpeed;
     /* 4e2 */ s16 mUnk_4e2;
     /* 4e4 */ s8 mCurrentFuncStep;
-    /* 4e5 */ u8 mUnk_4e5;
+    /* 4e5 */ u8 mStartLimitIndex;
     /* 4e6 */ u8 pad_4e6[2];
 };
 
@@ -91,34 +91,34 @@ public:
     virtual s32 func_v0();
     virtual s32 func_v9();
     virtual BOOL func_v20();
-    void func_ov010_020dcaa8();
-    void func_ov010_020dcb28();
+    void FlushAndDraw();
+    void NopDraw();
 
-    /* 4bc */ Unk020abcfc mUnk_4bc;
-    /* 528 */ Unk02125c9cFn mUnk_528;
-    /* 530 */ s32 mUnk_530;
+    /* 4bc */ Unk020abcfc mBounds;
+    /* 528 */ Unk02125c9cFn mDrawFunc;
+    /* 530 */ s32 mHalfLength;
 };
 
-BOOL func_ov010_020db4c0(void);
+BOOL LoadFileAndResetNextZIndex(void);
 
 struct Unk02125904 {
-    /* 00 */ UnkStruct_02125918 *(*mUnk_00)(void);
+    /* 00 */ VerticalQuadMover *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
 struct Unk02125a4c {
-    /* 00 */ UnkStruct_02125a6c *(*mUnk_00)(void);
+    /* 00 */ HorizontalQuadMover *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-UnkStruct_02125918 *func_ov010_020dbc84(void);
-UnkStruct_02125a6c *func_ov010_020dc560(void);
-UnkStruct_02125a6c *func_ov010_020dc5e0(void);
+VerticalQuadMover *CreateVerticalQuadMover(void);
+HorizontalQuadMover *CreateHorizontalQuadMover(void);
+HorizontalQuadMover *func_ov010_020dc5e0(void);
 BOOL func_ov010_020dc7c4(void);
 
 void func_ov010_020f966c(void);
 
-extern const s16 data_ov010_02121720[2];
-extern const s16 data_ov010_02121724[2];
+extern const s16 gVerticalQuadMoverMaxSpeeds[2];
+extern const s16 gHorizontalQuadMoverMaxSpeeds[2];

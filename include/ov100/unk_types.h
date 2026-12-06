@@ -240,7 +240,7 @@ public:
     virtual ~UnkStruct_021898b4();
 };
 
-BOOL func_ov010_020daecc(void);
+BOOL ResetNextZIndex(void);
 void func_ov010_020f6304(void);
 
 extern const Unk02188e4cA data_ov100_02188e68;
