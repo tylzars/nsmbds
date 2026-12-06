@@ -627,9 +627,9 @@ void UnkStruct_020f31d8::func_v19(s32 a) {
 }
 
 void UnkStruct_020f31d8::StartCountdown() {
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     mHandlerFunc = &UnkStruct_020f31d8::AdvanceCountdown;
@@ -741,7 +741,7 @@ void UnkStruct_020f31d8::AdvanceRound() {
 }
 
 void UnkStruct_020f31d8::StartEndTimer() {
-    mUnk_b2 = 0;
+    mIsEntryEnabled = 0;
     mHandlerFunc = &UnkStruct_020f31d8::AdvanceEndTimer;
     mEndTimer = 60;
 }
@@ -779,7 +779,7 @@ void UnkStruct_020f31d8::ReportScoreAndEnterAdvanceTargets() {
     if (mScore >= mShownTopValue) {
         mShownTopValue = mScore;
     }
-    func_ov128_020ba26c(16);
+    StartStateAndClearRevealIfLive(16);
 }
 
 void UnkStruct_020f31d8::AdvanceTargets() {

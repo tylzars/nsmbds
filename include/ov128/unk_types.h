@@ -284,7 +284,7 @@ public:
     u32 GetTableSlot();
     void DrawButtonsAndScaledEntries();
     void AdvanceButtons();
-    void func_ov128_020ba2b0();
+    void DrawBlinkingEntries();
     void DrawTallyForCount(s32 a);
     void DrawValueTable();
     void DrawValueByKind(s32 a, s32 b, s32 c);
@@ -306,9 +306,9 @@ public:
     /* a8 */ s32 mTallyCount;
     /* ac */ s32 mHighestTallyCount;
     /* b0 */ u16 mUnk_b0;
-    /* b2 */ u8 mUnk_b2;
-    /* b3 */ u8 mUnk_b3;
-    /* b4 */ UnkStruct_020be0d4 mUnk_b4;
+    /* b2 */ u8 mIsEntryEnabled;
+    /* b3 */ u8 mBlinkCycles;
+    /* b4 */ UnkStruct_020be0d4 mStateMachine;
     /* dc */ s32 mSavedMainDispcntBits;
     /* e0 */ s32 mSavedSubDispcntBits;
     /* e4 */ s32 mSavedPowcntFlag;
@@ -320,7 +320,7 @@ public:
     /* 24f0 */ s32 mUnk_24f0;
     /* 24f4 */ Unk02044280 mFirstButtonPos;
     /* 24f8 */ Unk02044280 mSecondButtonPos;
-    /* 24fc */ Unk02044280 mUnk_24fc;
+    /* 24fc */ Unk02044280 mThirdButtonPos;
     /* 2500 */ s32 mButtonChoiceProgress;
     /* 2504 */ s16 mButtonChoiceRemaining;
     /* 2506 */ s16 mButtonChoice;

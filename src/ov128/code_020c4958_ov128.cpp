@@ -221,9 +221,9 @@ s32 UnkStruct_020c8224::func_v6() {
                 mStartTimer--;
                 if (mStartTimer <= 0) {
                     RemoveButtonsOfKind(14);
-                    if (mUnk_b3 == 0) {
-                        mUnk_b2 = 1;
-                        mUnk_b3 = 1;
+                    if (mBlinkCycles == 0) {
+                        mIsEntryEnabled = 1;
+                        mBlinkCycles = 1;
                         mUnk_b0 = 0;
                     }
                 }
@@ -239,13 +239,13 @@ s32 UnkStruct_020c8224::func_v6() {
                 mEndTimer--;
             }
             if (mEndTimer == 0) {
-                mUnk_b2 = 0;
+                mIsEntryEnabled = 0;
                 if (mAllSolved == 1) {
                     mState = 3;
-                    func_ov128_020ba26c(0);
+                    StartStateAndClearRevealIfLive(0);
                 } else {
                     mState = 3;
-                    func_ov128_020ba26c(18);
+                    StartStateAndClearRevealIfLive(18);
                     mResultTimer = 180;
                     mUnk_2668 = 0;
                 }

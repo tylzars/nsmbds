@@ -132,9 +132,9 @@ void UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch() {
         return;
     }
     RemoveButtonsOfKind(47);
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     EnterTouch();
@@ -239,14 +239,14 @@ void UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch() {
     mTimer--;
     if (mTimer == 0) {
         if (mIsTargetTouched != 0) {
-            func_ov128_020ba26c(1);
+            StartStateAndClearRevealIfLive(1);
             EnterNopHandler();
         } else {
             mTargetChain->mIsSilent = 1;
-            func_ov128_020ba26c(18);
+            StartStateAndClearRevealIfLive(18);
             EnterUntilTimerOrTouch();
         }
-        mUnk_b2 = 0;
+        mIsEntryEnabled = 0;
     } else if (mIsTargetTouched != 0) {
         if (mTimer == 90) {
             mTargetChain->StartShrinkOrHeadBlink();

@@ -167,9 +167,9 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
     AdvanceRibbons();
     mTimer--;
     if (mTimer == 0) {
-        if (mUnk_b3 == 0) {
-            mUnk_b2 = 1;
-            mUnk_b3 = 1;
+        if (mBlinkCycles == 0) {
+            mIsEntryEnabled = 1;
+            mBlinkCycles = 1;
             mUnk_b0 = 0;
         }
         MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
@@ -235,7 +235,7 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
     AdvanceArray();
     if (gOffscreenCount > prevValue) {
         if (gOffscreenCount == 3) {
-            mUnk_b2 = 0;
+            mIsEntryEnabled = 0;
         }
     }
     AdvanceScrollTargetAndJitter();
@@ -302,8 +302,8 @@ void UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch() {
     if (func_ov128_020c21d4() == 0) {
         return;
     }
-    func_ov128_020ba26c(18);
-    mUnk_b2 = 0;
+    StartStateAndClearRevealIfLive(18);
+    mIsEntryEnabled = 0;
     mTimer = 180;
     mHandlerFunc = &UnkStruct_020ee494::AdvanceUntilTimerOrTouch;
 }

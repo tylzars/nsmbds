@@ -230,9 +230,9 @@ s32 UnkStruct_020db3bc::func_v6() {
     switch (mState) {
         case 1:
             mState++;
-            if (mUnk_b3 == 0) {
-                mUnk_b2 = 1;
-                mUnk_b3 = 1;
+            if (mBlinkCycles == 0) {
+                mIsEntryEnabled = 1;
+                mBlinkCycles = 1;
                 mUnk_b0 = 0;
             }
 
@@ -288,12 +288,12 @@ s32 UnkStruct_020db3bc::func_v6() {
                                 }
                             }
                             mUnk_2ddc.StartFail();
-                            func_ov128_020ba26c(5);
+                            StartStateAndClearRevealIfLive(5);
                             v5 = gPiecesRemaining;
                             v3 = gLiveObject;
                             v6 = ((v3 != 0) ? (v3->mTargetAmount) : (0)) - v5;
                             SetTableFirstTwoIfLive(v6, (v3 != 0) ? (v3->mTallyCount) : (0));
-                            mUnk_b2 = 0;
+                            mIsEntryEnabled = 0;
                             mState++;
                         }
                     } else {
@@ -308,12 +308,12 @@ s32 UnkStruct_020db3bc::func_v6() {
                         }
                         SetLatestValueAndBeatBestIfLive(mTallyCount);
                         mUnk_2ddc.StartWin();
-                        func_ov128_020ba26c(4);
+                        StartStateAndClearRevealIfLive(4);
                         v3 = gLiveObject;
                         v6 = (v3 != 0) ? (v3->mTargetAmount) : (0);
                         v7 = (v3 != 0) ? (v3->mTallyCount) : (0);
                         SetTableFirstTwoIfLive(data_ov128_020ff974 + v6, v7);
-                        mUnk_b2 = 0;
+                        mIsEntryEnabled = 0;
                         mState++;
                     }
                     data_ov128_020ff970 = 0;

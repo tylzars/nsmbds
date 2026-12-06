@@ -510,9 +510,9 @@ s32 UnkStruct_020ee5b0::func_v24() {
 }
 
 s32 UnkStruct_020ee5b0::func_v6() {
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     mPrevRotation.mUnk_04 = mRotation.mUnk_04;
@@ -659,12 +659,12 @@ s32 UnkStruct_020ee5b0::func_v6() {
             mEndFrames++;
             if (mEndFrames >= 60) {
                 SetOverrideKind(4);
-                func_ov128_020ba26c(19);
+                StartStateAndClearRevealIfLive(19);
                 mResultRemaining = 180;
                 mState = 3;
             }
         case 3: {
-            mUnk_b2 = 0;
+            mIsEntryEnabled = 0;
             if (mResultRemaining > 0) {
                 mResultRemaining--;
             }
@@ -757,7 +757,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
                 mEndFrames++;
                 if (mEndFrames >= 90) {
                     SetOverrideKind(15);
-                    func_ov128_020ba26c(3);
+                    StartStateAndClearRevealIfLive(3);
                     mState = 5;
                 }
             }
@@ -767,7 +767,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
             }
             break;
         case 5:
-            mUnk_b2 = 0;
+            mIsEntryEnabled = 0;
             break;
     }
     AdvanceDrifters();

@@ -131,9 +131,9 @@ void UnkStruct_020d4a54::EnterStartTimer() {
 void UnkStruct_020d4a54::AdvanceStartTimerThenEnterScroll() {
     mTimer--;
     if (mTimer == 0) {
-        if (mUnk_b3 == 0) {
-            mUnk_b2 = 1;
-            mUnk_b3 = 1;
+        if (mBlinkCycles == 0) {
+            mIsEntryEnabled = 1;
+            mBlinkCycles = 1;
             mUnk_b0 = 0;
         }
         PlaceCharactersFromStartTable();
@@ -190,7 +190,7 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
         switch ((s32) gScore) {
             case 3:
                 gFloaterCount = 4;
-                mUnk_b2 = 0;
+                mIsEntryEnabled = 0;
                 break;
             case 17:
                 gFloaterCount = 5;
@@ -227,8 +227,8 @@ void UnkStruct_020d4a54::AdvanceScrollThenEnterFinish() {
 void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
     if (IsEveryCharacterHidden() != 0 && IsEveryFloaterParked() != 0) {
         SetLatestValueAndBeatBestIfLive((u32) gScore);
-        func_ov128_020ba26c(18);
-        mUnk_b2 = 0;
+        StartStateAndClearRevealIfLive(18);
+        mIsEntryEnabled = 0;
         mHandlerFunc = &UnkStruct_020d4a54::NopHandler;
     }
     AdvanceFloatersAndPushApart();

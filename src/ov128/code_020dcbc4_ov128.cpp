@@ -288,9 +288,9 @@ s32 UnkStruct_020e1544::func_v6() {
             mFallerTimer = 96;
             break;
         case 1:
-            if (mUnk_b3 == 0) {
-                mUnk_b2 = 1;
-                mUnk_b3 = 1;
+            if (mBlinkCycles == 0) {
+                mIsEntryEnabled = 1;
+                mBlinkCycles = 1;
                 mUnk_b0 = 0;
             }
             if (mFreezeTimer != 0) {
@@ -314,8 +314,8 @@ s32 UnkStruct_020e1544::func_v6() {
             if (mStateTimer != 0) {
                 mStateTimer--;
                 if ((s16) mStateTimer <= 0) {
-                    func_ov128_020ba26c(16);
-                    mUnk_b2 = 0;
+                    StartStateAndClearRevealIfLive(16);
+                    mIsEntryEnabled = 0;
                 }
             }
             AdvanceBursts();
@@ -1545,8 +1545,8 @@ void UnkStruct_020e1544::AddScorePopupAndAddToScore(s32 burstIndex, u16 score) {
             if ((u32) GetLatestValueIfLive() < 0xbb8) {
                 return;
             }
-            if (mUnk_b2 != 0) {
-                mUnk_b2 = 0;
+            if (mIsEntryEnabled != 0) {
+                mIsEntryEnabled = 0;
             }
             return;
         }

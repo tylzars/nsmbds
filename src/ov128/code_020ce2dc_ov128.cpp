@@ -80,9 +80,9 @@ void UnkStruct_020ce2dc::AdvanceDropsBinsUntilAllTouched() {
 }
 
 void UnkStruct_020ce2dc::AdvanceDropsAndBinsBeforeTouch() {
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     AdvanceDropsThenAllowTouch();
@@ -309,8 +309,8 @@ void UnkStruct_020ce2dc::AdvanceFinishAfterTimerOrTouch() {
         RemoveButtonsOfKind(6);
         EndJingleAndStartSceneMusic();
     }
-    func_ov128_020ba26c(16);
-    mUnk_b2 = 0;
+    StartStateAndClearRevealIfLive(16);
+    mIsEntryEnabled = 0;
 }
 
 void UnkStruct_020ce2dc::ResetAllRecords() {
@@ -782,7 +782,7 @@ void UnkStruct_020ce2dc::DrawShownAmountRow() {
         return;
     }
     DrawEntriesOnUpper(data_ov128_02100dec[4], 128, 76, -1, -1);
-    func_ov128_020b907c(108, 92, 1, -1);
+    DrawFixedEntryOnScreen(108, 92, 1, -1);
     DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], 126, 92, 0);
     s32 a = gLiveObject != 0 ? gLiveObject->mShownAmount : 0;
     DrawNumberUncapped(144, 92, a, 1, -1, 2, 0);
@@ -793,7 +793,7 @@ void UnkStruct_020ce2dc::DrawTopValueRow() {
         return;
     }
     DrawEntriesOnUpper(data_ov128_02100dec[8], 128, 12, -1, -1);
-    func_ov128_020b907c(104, 28, 1, -1);
+    DrawFixedEntryOnScreen(104, 28, 1, -1);
     DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], 122, 28, 0);
     DrawNumberUncapped(140, 28, mTopValueAtStart, 1, -1, 2, 0);
 }

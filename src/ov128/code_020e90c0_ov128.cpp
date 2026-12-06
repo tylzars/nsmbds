@@ -227,9 +227,9 @@ void UnkStruct_020e90c0::AdvanceDrawingAndCountdown() {
         mEntryTimer--;
         if (mEntryTimer == 0) {
             RemoveButtonsOfKind(14);
-            if (mUnk_b3 == 0) {
-                mUnk_b2 = 1;
-                mUnk_b3 = 1;
+            if (mBlinkCycles == 0) {
+                mIsEntryEnabled = 1;
+                mBlinkCycles = 1;
                 mUnk_b0 = 0;
             }
         }
@@ -300,7 +300,7 @@ void UnkStruct_020e90c0::AdvanceResultTimerThenChangeTally() {
     }
     mTimer = 0;
     if (mIsSuccess != 0) {
-        func_ov128_020ba26c(0);
+        StartStateAndClearRevealIfLive(0);
         UnkStruct_020bb3b4 *liveObject = gLiveObject;
         if (liveObject != NULL) {
             if (liveObject->mTallyCount < 9999) {
@@ -317,9 +317,9 @@ void UnkStruct_020e90c0::AdvanceResultTimerThenChangeTally() {
         }
         data_ov128_020fe420 = 128;
         data_ov128_020fe41c = -128;
-        func_ov128_020ba26c(18);
+        StartStateAndClearRevealIfLive(18);
     }
-    mUnk_b2 = 0;
+    mIsEntryEnabled = 0;
 }
 
 void UnkStruct_020e90c0::ResetRoundState() {

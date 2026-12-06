@@ -1596,7 +1596,7 @@ _ZN18UnkStruct_021284e88StartAnmEiiiit kind:function(arm,size=0x25c) addr:0x0212
 _Z19func_ov010_02120e14v kind:function(arm,size=0x2c) addr:0x02120e14
 _ZN18UnkStruct_021291d030AdvanceTimerBlinkAndRequestEndEi kind:function(arm,size=0x78) addr:0x02120e40
 _ZN18UnkStruct_021291d028AdvanceGrowPartQuadBarLengthEi kind:function(arm,size=0xac) addr:0x02120eb8
-_ZN18UnkStruct_021291d019func_ov010_02120f64Ei kind:function(arm,size=0x60) addr:0x02120f64
+_ZN18UnkStruct_021291d026AdvanceToBlinkOnSlotSignalEi kind:function(arm,size=0x60) addr:0x02120f64
 _ZN18UnkStruct_021291d027AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x02120fc4
 _ZN18UnkStruct_021291d014SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02121024
 _ZN18UnkStruct_021291d07func_v6Ev kind:function(arm,size=0x28) addr:0x02121108
@@ -1607,7 +1607,7 @@ _ZN18UnkStruct_021291d0D0Ev kind:function(arm,size=0x34) addr:0x021212c8
 _ZN18UnkStruct_021291d0D1Ev kind:function(arm,size=0x2c) addr:0x021212fc
 _ZN18UnkStruct_021291d0C1Ev kind:function(arm,size=0x60) addr:0x02121328
 _Z27LoadPartQuadBarFilesWrapperv kind:function(arm,size=0x18) addr:0x02121388
-_Z19func_ov010_021213a0P18UnkStruct_021291d0P18UnkStruct_020986e0 kind:function(arm,size=0x40) addr:0x021213a0
+_Z19FlagSameSlotContactP18UnkStruct_021291d0P18UnkStruct_020986e0 kind:function(arm,size=0x40) addr:0x021213a0
 _Z19func_ov010_021213e0v kind:function(arm,size=0x28) addr:0x021213e0
 data_ov010_02121408 kind:data(any) addr:0x02121408
 data_ov010_02121410 kind:data(any) addr:0x02121410

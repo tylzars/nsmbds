@@ -277,9 +277,9 @@ void UnkStruct_020f7968::ResetAll() {
 }
 
 void UnkStruct_020f7968::StartCountdownAndMarker() {
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     StartCountdown();
@@ -333,12 +333,12 @@ void UnkStruct_020f7968::AdvanceCounterThenFinishRun() {
     if (mHasEndedAtTop != 0) {
         RemoveButtonsOfKind(27);
         SetOverrideKind(4);
-        func_ov128_020ba26c(19);
+        StartStateAndClearRevealIfLive(19);
     } else {
         RemoveButtonsOfKind(27);
-        func_ov128_020ba26c(3);
+        StartStateAndClearRevealIfLive(3);
     }
-    mUnk_b2 = 0;
+    mIsEntryEnabled = 0;
 }
 
 BOOL UnkStruct_020f7968::TryEndRunAndStartFallOnTimeUp() {

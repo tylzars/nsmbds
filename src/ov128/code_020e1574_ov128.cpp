@@ -232,9 +232,9 @@ s32 UnkStruct_020e6064::func_v6() {
             v1->mStep = 1;
             break;
         case 1:
-            if (mUnk_b3 == 0) {
-                mUnk_b2 = 1;
-                mUnk_b3 = 1;
+            if (mBlinkCycles == 0) {
+                mIsEntryEnabled = 1;
+                mBlinkCycles = 1;
                 mUnk_b0 = 0;
             }
             v1->AdvanceSecondsRemaining();
@@ -262,8 +262,8 @@ s32 UnkStruct_020e6064::func_v6() {
             if (v1->mEndTimer != 0) {
                 v1->mEndTimer--;
                 if ((s16) v1->mEndTimer <= 0) {
-                    func_ov128_020ba26c(16);
-                    mUnk_b2 = 0;
+                    StartStateAndClearRevealIfLive(16);
+                    mIsEntryEnabled = 0;
                 }
             }
             break;

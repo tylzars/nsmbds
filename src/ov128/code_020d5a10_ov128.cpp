@@ -269,12 +269,12 @@ void UnkStruct_020d5a10::AdvanceResultState() {
         if (v4 != 4) {
             func_v19(-1);
         } else {
-            func_ov128_020ba26c(1);
+            StartStateAndClearRevealIfLive(1);
         }
     } else {
-        func_ov128_020ba26c(18);
+        StartStateAndClearRevealIfLive(18);
     }
-    mUnk_b2 = 0;
+    mIsEntryEnabled = 0;
 }
 
 void UnkStruct_020d5a10::ResetRoundState() {
@@ -1109,9 +1109,9 @@ void UnkStruct_020d5a10::AdvanceCurtainBackToCenter(s32 a) {
         mUnk_2660[a].mIsActive = 0;
         mUnk_2660[a].mMoveStep = 0;
         RemoveButtonsOfKind(47);
-        if (mUnk_b3 == 0) {
-            mUnk_b2 = 1;
-            mUnk_b3 = 1;
+        if (mBlinkCycles == 0) {
+            mIsEntryEnabled = 1;
+            mBlinkCycles = 1;
             mUnk_b0 = 0;
         }
     } else {
@@ -1123,9 +1123,9 @@ void UnkStruct_020d5a10::AdvanceCurtainBackToCenter(s32 a) {
         mUnk_2660[a].mIsActive = 0;
         mUnk_2660[a].mMoveStep = 0;
         RemoveButtonsOfKind(47);
-        if (mUnk_b3 == 0) {
-            mUnk_b2 = 1;
-            mUnk_b3 = 1;
+        if (mBlinkCycles == 0) {
+            mIsEntryEnabled = 1;
+            mBlinkCycles = 1;
             mUnk_b0 = 0;
         }
     }

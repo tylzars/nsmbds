@@ -85,7 +85,7 @@ void DrawSignedNumber(s32 value) {
         signEntry = data_ov128_02100dec[11];
         d = 40;
     }
-    func_ov128_020b907c(110, 96, 0, -1);
+    DrawFixedEntryOnScreen(110, 96, 0, -1);
     DrawMatrixEntryOnLowerAsIs(signEntry, 128, 96, NULL);
     DrawNumberUncapped(146, 96, magnitude, 0, -1, 2, d);
 }
@@ -482,7 +482,7 @@ void UnkStruct_020bfee8::DrawIfPresent() {
     if (mPresent == 0) {
         return;
     }
-    func_ov128_020b907c(mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
+    DrawFixedEntryOnScreen(mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
 }
 
 void UnkStruct_020bfee8::AdvancePositionToTarget() {

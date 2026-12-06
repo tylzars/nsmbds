@@ -541,9 +541,9 @@ void UnkStruct_020f55ac::func_v19(s32 a) {
 }
 
 void UnkStruct_020f55ac::StartCountdown() {
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     mHandlerFunc = &UnkStruct_020f55ac::AdvanceCountdown;
@@ -653,7 +653,7 @@ void UnkStruct_020f55ac::AdvanceRound() {
 }
 
 void UnkStruct_020f55ac::StartEndTimer() {
-    mUnk_b2 = 0;
+    mIsEntryEnabled = 0;
     mHandlerFunc = &UnkStruct_020f55ac::AdvanceEndTimer;
     mEndTimer = 60;
 }
@@ -670,7 +670,7 @@ void UnkStruct_020f55ac::AdvanceEndTimer() {
 
 void UnkStruct_020f55ac::EnterAdvanceActorState() {
     mHandlerFunc = &UnkStruct_020f55ac::AdvanceActorState;
-    func_ov128_020ba26c(18);
+    StartStateAndClearRevealIfLive(18);
 }
 
 void UnkStruct_020f55ac::AdvanceActorState() {

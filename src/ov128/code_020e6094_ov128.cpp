@@ -412,10 +412,10 @@ void UnkStruct_020e6094::AdvanceResultState() {
         mStateTimer = 0;
         if (mIsSolved != 0) {
             StartScroll();
-            func_ov128_020ba26c(0);
+            StartStateAndClearRevealIfLive(0);
             ClearTouchCounterShown();
             mIsAttemptsShown = 0;
-            mUnk_b2 = 0;
+            mIsEntryEnabled = 0;
             tallyOwner = gLiveObject;
             if (tallyOwner != 0) {
                 if (tallyOwner->mTallyCount < 9999) {
@@ -450,8 +450,8 @@ void UnkStruct_020e6094::AdvanceSlideOutState() {
         return;
     }
     mStateTimer = 0;
-    func_ov128_020ba26c(18);
-    mUnk_b2 = 0;
+    StartStateAndClearRevealIfLive(18);
+    mIsEntryEnabled = 0;
     mIsAttemptsShown = 0;
     ClearTouchCounterShown();
 }
@@ -1321,9 +1321,9 @@ void UnkStruct_020e6094::AdvanceTouchCounterSlideOut() {
     mTouchCounterPosX = 0x10000;
     mTouchCounterPosY = 0x24000;
     RemoveButtonsOfKind(47);
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     mIsAttemptsShown = 1;

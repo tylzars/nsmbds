@@ -18,7 +18,7 @@ public:
     virtual ~UnkStruct_021291d0();
     BOOL AdvanceTimerBlinkAndRequestEnd(s32 a);
     BOOL AdvanceGrowPartQuadBarLength(s32 a);
-    BOOL func_ov010_02120f64(s32 a);
+    BOOL AdvanceToBlinkOnSlotSignal(s32 a);
     BOOL AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk021291d0Fn a, s32 b);
 
@@ -26,7 +26,7 @@ public:
     /* 18c */ PartQuadBar mPartQuadBar;
     /* 378 */ Unk021291d0Fn mCurrentFunc;
     /* 380 */ Unk021291d0Fn mPrevFunc;
-    /* 388 */ s32 mUnk_388;
+    /* 388 */ s32 mHasSlotContact;
     /* 38c */ s32 mTimer;
     /* 390 */ s32 mPartQuadBarLength;
     /* 394 */ s8 mCurrentFuncStep;
@@ -35,4 +35,4 @@ public:
 
 UnkStruct_021291d0 *func_ov010_021213e0(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
-void func_ov010_021213a0(UnkStruct_021291d0 *owner, UnkStruct_020986e0 *other);
+void FlagSameSlotContact(UnkStruct_021291d0 *owner, UnkStruct_020986e0 *other);

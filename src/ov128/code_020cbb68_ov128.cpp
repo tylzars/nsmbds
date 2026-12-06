@@ -233,9 +233,9 @@ void UnkStruct_020cbb68::func_v21() {
 void UnkStruct_020cbb68::AdvanceStateAndDice() {
     switch (mState) {
         case 1:
-            if (mUnk_b3 == 0) {
-                mUnk_b2 = 1;
-                mUnk_b3 = 1;
+            if (mBlinkCycles == 0) {
+                mIsEntryEnabled = 1;
+                mBlinkCycles = 1;
                 mUnk_b0 = 0;
             }
             if (mUnk_2ddc.IsDealing() != 0) {
@@ -415,7 +415,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             break;
 
         case 8: {
-            mUnk_b2 = 0;
+            mIsEntryEnabled = 0;
             for (s32 a = 0; a < 5; a++) {
                 mNoTouchDice[a].mState = 2;
             }
@@ -515,7 +515,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                             gLiveObject->mTallyCount--;
                         }
                     }
-                    func_ov128_020ba26c(5);
+                    StartStateAndClearRevealIfLive(5);
                 } else if (a == 1) {
                     mUnk_2ddc.StartWin();
                     UnkStruct_020bb3b4 *b = gLiveObject;
@@ -528,14 +528,14 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                         }
                     }
                     SetLatestValueAndBeatBestIfLive(mTallyCount);
-                    func_ov128_020ba26c(4);
+                    StartStateAndClearRevealIfLive(4);
                 } else {
-                    func_ov128_020ba26c(7);
+                    StartStateAndClearRevealIfLive(7);
                     func_ov130_021232a8(0x104);
                     func_ov130_021232a8(0xfd);
                 }
             }
-            mUnk_b2 = 0;
+            mIsEntryEnabled = 0;
             mTimer = 0;
             mState++;
             break;

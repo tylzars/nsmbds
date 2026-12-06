@@ -262,9 +262,9 @@ void UnkStruct_020cbb38::SetupActorsThenEnterState() {
 }
 
 void UnkStruct_020cbb38::SetFlagsOnceAndEnterState() {
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
     mState = 2;
@@ -293,8 +293,8 @@ void UnkStruct_020cbb38::AdvanceTimerThenFinish() {
         return;
     }
     mStepTimer = 0;
-    func_ov128_020ba26c(16);
-    mUnk_b2 = 0;
+    StartStateAndClearRevealIfLive(16);
+    mIsEntryEnabled = 0;
 }
 
 void UnkStruct_020cbb38::AdvanceTimerThenMovePiecesToEdge() {

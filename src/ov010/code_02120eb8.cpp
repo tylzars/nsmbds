@@ -20,7 +20,7 @@ UnkStruct_021291d0 *func_ov010_021213e0(void) {
     return new UnkStruct_021291d0();
 }
 
-void func_ov010_021213a0(UnkStruct_021291d0 *owner, UnkStruct_020986e0 *other) {
+void FlagSameSlotContact(UnkStruct_021291d0 *owner, UnkStruct_020986e0 *other) {
     if (other == 0) {
         return;
     }
@@ -28,7 +28,7 @@ void func_ov010_021213a0(UnkStruct_021291d0 *owner, UnkStruct_020986e0 *other) {
         return;
     }
     if (other->mUnk_11e == owner->mUnk_11e) {
-        owner->mUnk_388 = 1;
+        owner->mHasSlotContact = 1;
     }
 }
 
@@ -54,9 +54,9 @@ s32 UnkStruct_021291d0::func_v0() {
         return 0;
     }
     mPartQuadBarLength = 0;
-    mUnk_388 = 0;
+    mHasSlotContact = 0;
     mBounds.func_ov000_020ab81c((UnkStruct_020986e0 *) this, -0x10000, mPartQuadBarLength, 0xf000, 0,
-                                func_ov010_021213a0, 0, 0, 0, 0, 0);
+                                FlagSameSlotContact, 0, 0, 0, 0, 0);
     mBounds.func_ov000_020ab3b4();
     mPartQuadBar.SetupLengthAndParts(mPartQuadBarLength, 0, 0, 0, 1, 0);
     SetCurrentFunc(&UnkStruct_021291d0::AdvanceGrowPartQuadBarLength, 0);
@@ -78,7 +78,7 @@ s32 UnkStruct_021291d0::func_v9() {
 s32 UnkStruct_021291d0::func_v6() {
     AdvanceCurrentFuncOrDefault(0);
     mBounds.func_ov000_020ab2cc();
-    mUnk_388 = 0;
+    mHasSlotContact = 0;
     return 1;
 }
 
@@ -98,12 +98,12 @@ BOOL UnkStruct_021291d0::SetCurrentFunc(Unk021291d0Fn newFunc, s32 argument) {
 
 BOOL UnkStruct_021291d0::AdvanceCurrentFuncOrDefault(s32 argument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&UnkStruct_021291d0::func_ov010_02120f64, 0);
+        SetCurrentFunc(&UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal, 0);
     }
     return (this->*mCurrentFunc)(argument);
 }
 
-BOOL UnkStruct_021291d0::func_ov010_02120f64(s32 argument) {
+BOOL UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal(s32 argument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -131,7 +131,7 @@ BOOL UnkStruct_021291d0::AdvanceGrowPartQuadBarLength(s32 argument) {
             mPartQuadBarLength = mPartQuadBarLength + 0x1000;
             if (mPartQuadBarLength > 0x30000) {
                 mPartQuadBarLength = 0x30000;
-                SetCurrentFunc(&UnkStruct_021291d0::func_ov010_02120f64, 0);
+                SetCurrentFunc(&UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal, 0);
                 func_020200c4(mUnk_11e, 2);
             }
             mBounds.mUnk_3c.mUnk_08 = mPartQuadBarLength;

@@ -85,7 +85,7 @@ void UnkStruct_020bb3b4::func_v29() {}
 
 void UnkStruct_020bb3b4::func_v34() {}
 
-void UnkStruct_020bb3b4::func_v35(s32 param_1) {
+void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4f00;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
@@ -93,9 +93,9 @@ void UnkStruct_020bb3b4::func_v35(s32 param_1) {
     data_0208b594 = data_0208b594 & ~2;
     MIi_CpuClearFast(0, (u32 *) G2_GetBG1CharPtr(), 32);
     MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 2048);
-    u8 *a = (u8 *) G2_GetBG1CharPtr();
-    u8 *b = (u8 *) G2_GetBG1ScrPtr();
-    func_02018a3c((u8 *) a, 128, 0, (u16 *) (b + 2048), 100, 24, 12);
+    u8 *backgroundChars = (u8 *) G2_GetBG1CharPtr();
+    u8 *backgroundScreen = (u8 *) G2_GetBG1ScrPtr();
+    func_02018a3c((u8 *) backgroundChars, 128, 0, (u16 *) (backgroundScreen + 2048), 100, 24, 12);
     func_0201846c(161, 0, 0, 1, 0);
     MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
     mSavedSubObjBank = GX_GetBankForSubOBJ();
@@ -121,17 +121,17 @@ void UnkStruct_020bb3b4::func_v36() {
     data_0208b594 = 16;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    void *a = func_020087f0(0xd404);
-    u16 *b = (u16 *) HW_OBJ_VRAM;
-    u16 *c = (u16 *) HW_DB_OBJ_VRAM;
-    func_02067258((const u8 *) a, b + 0x2000);
-    func_02067258((const u8 *) a, c + 0x2000);
-    func_020087c0(a);
-    a = func_020087f0(0xd403);
-    func_02007684(a, 256);
-    GX_LoadOBJPltt(a, 256, 256);
-    GXS_LoadOBJPltt(a, 256, 256);
-    func_020087c0(a);
+    void *loadedFile = func_020087f0(0xd404);
+    u16 *mainObjVram = (u16 *) HW_OBJ_VRAM;
+    u16 *subObjVram = (u16 *) HW_DB_OBJ_VRAM;
+    func_02067258((const u8 *) loadedFile, mainObjVram + 0x2000);
+    func_02067258((const u8 *) loadedFile, subObjVram + 0x2000);
+    func_020087c0(loadedFile);
+    loadedFile = func_020087f0(0xd403);
+    func_02007684(loadedFile, 256);
+    GX_LoadOBJPltt(loadedFile, 256, 256);
+    GXS_LoadOBJPltt(loadedFile, 256, 256);
+    func_020087c0(loadedFile);
     data_0208b590 = 16;
     ResetButtonsParticlesAndTileSlots();
     RemoveButtonsOfKind(47);
@@ -143,7 +143,7 @@ void UnkStruct_020bb3b4::DrawTally(s32 unusedA, s32 unusedB, s32 unusedC) {
 }
 
 void UnkStruct_020bb3b4::DrawShownAmount(s32 drawX, s32 drawY, s32 drawMode) {
-    func_ov128_020b907c(drawX, drawY, drawMode, -1);
+    DrawFixedEntryOnScreen(drawX, drawY, drawMode, -1);
     if (mShownAmount < 100) {
         DrawNumberUncapped(drawX + 18, drawY, mShownAmount, drawMode, -1, 2, 0);
     } else {
@@ -186,12 +186,12 @@ void RemoveFromTargetAmountIfLive(s32 amount) {
 }
 
 void DrawNumberAndEntry(s32 value, s32 digitCount) {
-    s32 x = 244;
+    s32 column = 244;
     if (value >= gMaxByDigitCount[digitCount]) {
         value = gMaxByDigitCount[digitCount];
     }
-    DrawNumber(x, 12, value, 1, -1, 1, 10);
-    DrawEntriesOnUpper(data_ov128_02100dec[4], x -= (68 - ((6 - digitCount) << 3)), 12, -1, -1);
+    DrawNumber(column, 12, value, 1, -1, 1, 10);
+    DrawEntriesOnUpper(data_ov128_02100dec[4], column -= (68 - ((6 - digitCount) << 3)), 12, -1, -1);
 }
 
 void DrawEntryAndNumber(s32 value) {
@@ -407,15 +407,15 @@ void UnkStruct_020bb3b4::DrawTallyForCount(s32 count) {
     }
 }
 
-void UnkStruct_020bb3b4::func_ov128_020ba2b0() {
-    if (mUnk_b2 == 0) {
+void UnkStruct_020bb3b4::DrawBlinkingEntries() {
+    if (mIsEntryEnabled == 0) {
         return;
     }
-    if (mUnk_b3 < 4) {
+    if (mBlinkCycles < 4) {
         mUnk_b0++;
         if (mUnk_b0 >= 48) {
             mUnk_b0 = 0;
-            mUnk_b3++;
+            mBlinkCycles++;
         }
         if (mUnk_b0 >= 24) {
             return;
@@ -424,11 +424,11 @@ void UnkStruct_020bb3b4::func_ov128_020ba2b0() {
     DrawEntriesOnUpper(data_ov128_02100dec[16], 192, 176, -1, -1);
 }
 
-void func_ov128_020ba26c(s32 a) {
+void StartStateAndClearRevealIfLive(s32 state) {
     if (gLiveObject == 0) {
         return;
     }
-    gLiveObject->mUnk_b4.StartState(a);
+    gLiveObject->mStateMachine.StartState(state);
     gLiveObject->mRevealFrames = 0;
 }
 
@@ -501,8 +501,8 @@ s32 UnkStruct_020bb3b4::func_v7() {
     if (mPrevOpenCount != 0) {
         return 0;
     }
-    if (mUnk_b4.mStopped == 0) {
-        mUnk_b4.AdvanceTimerAndHandlerFunc();
+    if (mStateMachine.mStopped == 0) {
+        mStateMachine.AdvanceTimerAndHandlerFunc();
         AdvanceTouchButtons();
     }
     AdvanceParticlePool();
@@ -531,12 +531,12 @@ s32 UnkStruct_020bb3b4::func_v10() {
         DrawButtonsAndScaledEntries();
         return 0;
     }
-    if (mUnk_b4.mStopped == 0) {
+    if (mStateMachine.mStopped == 0) {
         DrawTouchButtons();
-        mUnk_b4.DrawByDrawFunc();
+        mStateMachine.DrawByDrawFunc();
     }
     DrawParticlePool();
-    func_ov128_020ba2b0();
+    DrawBlinkingEntries();
     return 1;
 }
 
@@ -564,9 +564,9 @@ void UnkStruct_020bb3b4::func_v30() {
     mFirstButtonPos.mUnk_02 = 64;
     mSecondButtonPos.mUnk_00 = 384;
     mSecondButtonPos.mUnk_02 = 128;
-    mUnk_24fc.mUnk_00 = 128;
-    mUnk_24fc.mUnk_02 = 240;
-    mUnk_b2 = 0;
+    mThirdButtonPos.mUnk_00 = 128;
+    mThirdButtonPos.mUnk_02 = 240;
+    mIsEntryEnabled = 0;
     mButtonChoice = -1;
     mButtonChoiceProgress = 0;
 }
@@ -631,7 +631,7 @@ void UnkStruct_020bb3b4::func_v33() {
 }
 
 void UnkStruct_020bb3b4::AdvanceButtons() {
-    u32 a;
+    u32 touchIndex;
     Unk02044280 touchPos;
     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
     if ((pressedBits & 0x40) || (pressedBits & 0x80) || (pressedBits & 0x20) || (pressedBits & 0x10)) {
@@ -639,14 +639,14 @@ void UnkStruct_020bb3b4::AdvanceButtons() {
     }
     func_0204354c(&mFirstButtonPos.mUnk_00, 128, 16);
     func_0204354c(&mSecondButtonPos.mUnk_00, 128, 16);
-    func_0204354c(&mUnk_24fc.mUnk_02, 144, 5);
-    a = data_020887f0;
-    if (func_02021514(&a) && mButtonChoice < 0) {
-        touchPos.mUnk_00 = data_0208b4c8[a].mX;
-        touchPos.mUnk_02 = data_0208b4c8[a].mY;
+    func_0204354c(&mThirdButtonPos.mUnk_02, 144, 5);
+    touchIndex = data_020887f0;
+    if (func_02021514(&touchIndex) && mButtonChoice < 0) {
+        touchPos.mUnk_00 = data_0208b4c8[touchIndex].mX;
+        touchPos.mUnk_02 = data_0208b4c8[touchIndex].mY;
         Unk02044280 firstOffset = touchPos.func_02044280(&mFirstButtonPos);
         Unk02044280 secondOffset = touchPos.func_02044280(&mSecondButtonPos);
-        Unk02044280 thirdOffset = touchPos.func_02044280(&mUnk_24fc);
+        Unk02044280 thirdOffset = touchPos.func_02044280(&mThirdButtonPos);
         if (func_ov128_020b9850_inline(firstOffset.mUnk_00) < 96 &&
             func_ov128_020b9850_inline(firstOffset.mUnk_02) < 24) {
             func_ov130_021232bc(30);
@@ -691,11 +691,11 @@ void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
     Unk02044280 *buttonPos[3];
     s32 i;
     Unk0200bed4A *entry;
-    s32 phase;
+    s32 wavePosition;
     s32 scale;
     buttonPos[0] = &mFirstButtonPos;
     buttonPos[1] = &mSecondButtonPos;
-    buttonPos[2] = &mUnk_24fc;
+    buttonPos[2] = &mThirdButtonPos;
     for (i = 0; i < 2; i++) {
         if (i == mButtonChoice) {
             DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2 + 1], buttonPos[i]->mUnk_00, buttonPos[i]->mUnk_02,
@@ -705,12 +705,12 @@ void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
         }
     }
     entry = data_ov128_02101214;
-    phase = gScaleCycleRemaining >> 1;
+    wavePosition = gScaleCycleRemaining >> 1;
     for (;;) {
-        if (phase >= 0 && phase < 4) {
-            scale = 4096 - (phase << 8);
-        } else if (phase >= 4 && phase < 8) {
-            scale = 4096 - ((8 - phase) << 8);
+        if (wavePosition >= 0 && wavePosition < 4) {
+            scale = 4096 - (wavePosition << 8);
+        } else if (wavePosition >= 4 && wavePosition < 8) {
+            scale = 4096 - ((8 - wavePosition) << 8);
         } else {
             scale = 4096;
         }
@@ -719,7 +719,7 @@ void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
             break;
         }
         entry++;
-        phase -= 4;
+        wavePosition -= 4;
     }
     gScaleCycleRemaining--;
     if (gScaleCycleRemaining < 0) {
@@ -955,8 +955,8 @@ s32 UnkStruct_020bb3b4::GetInsertIndex(s32 unused) {
     return mInsertIndex;
 }
 
-void func_ov128_020b907c(s32 a, s32 b, s32 c, s32 d) {
-    DrawEntryOnScreenWithNullMatrix(data_ov128_02100dec[2], a, b, c, d);
+void DrawFixedEntryOnScreen(s32 column, s32 row, s32 screen, s32 priority) {
+    DrawEntryOnScreenWithNullMatrix(data_ov128_02100dec[2], column, row, screen, priority);
 }
 
 void DrawCenteredNumberAndEntry(s32 value) {

@@ -401,9 +401,9 @@ void UnkStruct_020db350::StartDealSequence() {
     }
     mUnk_2ddc.mUnk_2ea = 1;
     mStep = 1;
-    if (mUnk_b3 == 0) {
-        mUnk_b2 = 1;
-        mUnk_b3 = 1;
+    if (mBlinkCycles == 0) {
+        mIsEntryEnabled = 1;
+        mBlinkCycles = 1;
         mUnk_b0 = 0;
     }
 }
@@ -609,7 +609,7 @@ void UnkStruct_020db350::AdvanceResultTimerThenChangeTally() {
             if (mMistakeCount == 0) {
                 func_ov128_020bc130();
             }
-            func_ov128_020ba26c(4);
+            StartStateAndClearRevealIfLive(4);
             UnkStruct_020bb3b4 *v1 = gLiveObject;
             if (v1 != NULL) {
                 if (v1->mTallyCount < 9999) {
@@ -622,7 +622,7 @@ void UnkStruct_020db350::AdvanceResultTimerThenChangeTally() {
             SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
             mUnk_2ddc.StartWin();
         } else {
-            func_ov128_020ba26c(5);
+            StartStateAndClearRevealIfLive(5);
             UnkStruct_020bb3b4 *v2 = gLiveObject;
             if (v2 != NULL) {
                 if (v2->mTallyCount > 0) {
@@ -632,7 +632,7 @@ void UnkStruct_020db350::AdvanceResultTimerThenChangeTally() {
             mUnk_2ddc.StartFail();
         }
     } else {
-        mUnk_b2 = 0;
+        mIsEntryEnabled = 0;
         mTimer = 16;
     }
 }
