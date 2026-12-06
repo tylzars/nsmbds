@@ -34,348 +34,273 @@ u32 gSecondRegionFreeEnd;
 u32 gSecondRegionFreeStart;
 SceneForwarder gSceneForwarder;
 
-void NopVramHook(void) {}
-
-void ResetVramAllocators(void) {
-    u32 textureBanks = GX_GetBankForTex();
-    s32 slotCount;
-    gPaletteFreeStart = 0;
-    gPaletteFreeEnd = GX_GetSizeOfTexPltt();
-    gFourthRegionFreeStart = 0;
-    gThirdRegionFreeStart = 0;
-    gSecondRegionFreeStart = 0;
-    gFirstRegionFreeStart = 0;
-    gFourthRegionFreeEnd = 0;
-    gThirdRegionFreeEnd = 0;
-    gSecondRegionFreeEnd = 0;
-    gFirstRegionFreeEnd = 0;
-    switch (textureBanks) {
-        case 15:
-            gFirstRegionFreeStart = 0;
-            gSecondRegionFreeStart = 0x20000;
-            gThirdRegionFreeStart = 0x30000;
-            gFourthRegionFreeStart = 0x40000;
-            gFirstRegionFreeEnd = 0x20000;
-            gSecondRegionFreeEnd = 0x30000;
-            gThirdRegionFreeEnd = 0x40000;
-            gFourthRegionFreeEnd = 0x80000;
-            slotCount = 4;
-            break;
-        case 1:
-            gFirstRegionFreeStart = 0;
-            gSecondRegionFreeStart = 0;
-            gThirdRegionFreeStart = 0;
-            gFourthRegionFreeStart = 0;
-            gFirstRegionFreeEnd = 0x20000;
-            gSecondRegionFreeEnd = 0;
-            gThirdRegionFreeEnd = 0;
-            gFourthRegionFreeEnd = 0;
-            slotCount = 1;
-            break;
-        case 3:
-            gFirstRegionFreeStart = 0;
-            gSecondRegionFreeStart = 0x20000;
-            gThirdRegionFreeStart = 0x30000;
-            gFourthRegionFreeStart = 0;
-            gFirstRegionFreeEnd = 0x20000;
-            gSecondRegionFreeEnd = 0x30000;
-            gThirdRegionFreeEnd = 0x40000;
-            gFourthRegionFreeEnd = 0;
-            slotCount = 2;
-            break;
-        default:
-            func_020045ec();
-            break;
-    }
-    NNS_GfdInitFrmTexVramManager(slotCount, 1);
-    NNS_GfdInitFrmPlttVramManager(gPaletteFreeEnd, 1);
-    data_02085338 = (s32) AllocTextureVramKey;
-    data_02085340 = (s32) AllocPaletteVramKey;
-    NopVramHook();
+static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
+    MIi_CpuClear16(v, d, n);
 }
 
-u32 AllocPaletteVramKey(u32 size, u32 fromStart) {
-    u32 offset = AllocPaletteVramOffset(size, fromStart);
-    return ((offset >> 3) & 0xffff) | ((size >> 3) << 16);
+UnkStruct_02099be0::UnkStruct_02099be0() {
+    gActiveScene = this;
+    mUnk_7c = 0;
+    Unk0201f3a4B *p = data_0208fb98[mUnk_0c];
+    mMusicId = p->mUnk_0c;
+    mMusicKind = (s32) p->mUnk_08;
 }
 
-u32 AllocTextureVramKey(u32 size, u32 isCompressed) {
-    s32 texelOffset;
-    u32 indexOffset;
-    if (isCompressed != 0) {
-        AllocCompressedTextureOffsets(&texelOffset, &indexOffset, size);
+UnkStruct_02099be0::~UnkStruct_02099be0() {
+    gActiveScene = 0;
+}
+
+void SetScreenGap(s32 gap) {
+    gScreenGap = gap;
+}
+
+s32 GetScreenGap(void) {
+    return gScreenGap;
+}
+
+void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority) {
+    if (screen == -1) {
+        DrawMatrixEntryOnBoth(entry, column, row, -1, priority, 0);
+    } else if (screen == 0) {
+        DrawMatrixEntryOnLower(entry, column, row, -1, priority, 0);
     } else {
-        AllocTextureOffsetFromEnd(&texelOffset, size);
+        DrawMatrixEntryOnUpper(entry, column, row, -1, priority, 0);
     }
-    return (((size >> 4) << 16) | (((u32) texelOffset >> 3) & 0xffff)) | (isCompressed << 31);
 }
 
-u32 AllocPaletteVramOffset(u32 size, u32 fromStart) {
-    u32 oldEdge;
-    u32 newEdge;
-    if (fromStart != 0) {
-        oldEdge = gPaletteFreeStart;
-        newEdge = oldEdge + ((size + 15) & 0xfff0);
-        gPaletteFreeStart = newEdge;
-        if (newEdge < gPaletteFreeEnd) {
-            return oldEdge;
+void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority) {
+    if (screen == -1) {
+        DrawEntriesOnBoth(entries, column, row, -1, priority);
+    } else if (screen == 0) {
+        DrawEntriesOnLower(entries, column, row, -1, priority);
+    } else {
+        DrawEntriesOnUpper(entries, column, row, -1, priority);
+    }
+}
+
+void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix) {
+    if (screen == -1) {
+        DrawMatrixEntryOnBoth(entry, column, row, -1, priority, matrix);
+    } else if (screen == 0) {
+        DrawMatrixEntryOnLower(entry, column, row, -1, priority, matrix);
+    } else {
+        DrawMatrixEntryOnUpper(entry, column, row, -1, priority, matrix);
+    }
+}
+
+void ResetButtonsParticlesAndTileSlots(void) {
+    s32 recordIndex;
+    s32 flagColumn;
+    RemoveButtonsOfKind(0x2f);
+    for (recordIndex = 0; recordIndex < 64; recordIndex++) {
+        gParticles[recordIndex].mTimer = 0;
+    }
+
+    u8 *flagRowPtr = gTileSlotInUse[0];
+    for (flagColumn = 0; flagColumn < 3; flagColumn++) {
+        flagRowPtr[0] = 0;
+        flagRowPtr[3] = 0;
+        flagRowPtr++;
+    }
+
+    gSlideSpeedPerCall = 16;
+    gIsPressEnabled = 1;
+    gWasKindOneOrTwoPressed = 0;
+}
+
+void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 f) {
+    s32 buttonIndex;
+    for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
+        if (gButtons[buttonIndex].mKind == 0x2f) {
+            gButtons[buttonIndex].Open(kind, column, row, screen, priority, f);
+            return;
         }
-        gPaletteFreeStart = oldEdge;
-        func_020045ec();
-        return 0;
     }
-    oldEdge = gPaletteFreeEnd;
-    newEdge = oldEdge - ((size + 15) & 0xfff0);
-    gPaletteFreeEnd = newEdge;
-    if (gPaletteFreeStart < newEdge) {
-        return newEdge;
+}
+
+BOOL TryActivateButtonOfKind(s32 kind) {
+    u32 touchIndex;
+    Unk020b7260A buttonPos;
+    s32 buttonIndex;
+    s32 deltaColumn;
+    s32 deltaRow;
+    s32 pressIndex;
+    s16 buttonRow;
+    if (func_02021514(&touchIndex)) {
+        u8 touchColumn = data_0208b4c8[touchIndex].mX;
+        u8 touchRow = data_0208b4c8[touchIndex].mY;
+        for (pressIndex = 0; pressIndex < 6; pressIndex++) {
+            if (kind == gButtons[pressIndex].mKind && gButtons[pressIndex].mIsEnabled != 0 &&
+                gButtons[pressIndex].mScreen != 1) {
+                buttonPos.mUnk_00 = gButtons[pressIndex].mPos.mUnk_00;
+                buttonPos.mUnk_02 = gButtons[pressIndex].mPos.mUnk_02;
+                deltaColumn = buttonPos.mUnk_00 - touchColumn;
+                buttonRow = *((volatile s16 *) (&buttonPos.mUnk_02));
+                deltaRow = buttonRow - touchRow;
+                if (deltaColumn <= 0x40 && deltaColumn >= -0x40 && deltaRow <= 0x13 && deltaRow >= -0x13 &&
+                    gIsPressEnabled != 0) {
+                    gButtons[pressIndex].StartPressed();
+                    if ((u32) (kind - 1) <= 1) {
+                        gWasKindOneOrTwoPressed = 1;
+                    }
+                }
+            }
+        }
+
+    } else {
+        for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
+            if (kind == gButtons[buttonIndex].mKind && gButtons[buttonIndex].IsPressFinished()) {
+                if (kind != 1 && kind != 2) {
+                    gIsPressEnabled = 1;
+                }
+                return 1;
+            }
+        }
     }
-    gPaletteFreeEnd = oldEdge;
-    func_020045ec();
     return 0;
 }
 
-void AllocTextureOffsetFromEnd(s32 *offsetOut, s32 size) {
-    u32 fourthFree = gFourthRegionFreeEnd - gFourthRegionFreeStart;
-    u32 thirdFree = gThirdRegionFreeEnd - gThirdRegionFreeStart;
-    if (fourthFree >= size) {
-        if (thirdFree >= size) {
-            if ((thirdFree - size) * 2 > fourthFree - size) {
-                *offsetOut = gThirdRegionFreeEnd - size;
-                gThirdRegionFreeEnd = *offsetOut;
-                return;
+void RemoveButtonsOfKind(s32 kind) {
+    TouchButton *button;
+    s32 kindIndex;
+    s32 anyIndex;
+    if (kind == 0x2f) {
+        for (anyIndex = 0; anyIndex < 6; anyIndex++) {
+            button = &gButtons[anyIndex];
+            if (button->mKind != 0x2f) {
+                button->Remove();
             }
         }
-        *offsetOut = gFourthRegionFreeEnd - size;
-        gFourthRegionFreeEnd = *offsetOut;
-        return;
-    }
-    if (thirdFree >= size) {
-        *offsetOut = gThirdRegionFreeEnd - size;
-        gThirdRegionFreeEnd = *offsetOut;
-        return;
-    }
-    u32 firstFree = gFirstRegionFreeEnd - gFirstRegionFreeStart;
-    u32 secondFree = gSecondRegionFreeEnd - gSecondRegionFreeStart;
-    if (firstFree >= size) {
-        if (secondFree >= size) {
-            if ((secondFree - size) * 2 > firstFree - size) {
-                *offsetOut = gSecondRegionFreeEnd - size;
-                gSecondRegionFreeEnd = *offsetOut;
-                return;
+
+    } else {
+        for (kindIndex = 0; kindIndex < 6; kindIndex++) {
+            if (button = &gButtons[kindIndex], kind == button->mKind) {
+                button->Remove();
             }
         }
-        *offsetOut = gFirstRegionFreeEnd - size;
-        gFirstRegionFreeEnd = *offsetOut;
-        return;
     }
-    if (secondFree >= size) {
-        *offsetOut = gSecondRegionFreeEnd - size;
-        gSecondRegionFreeEnd = *offsetOut;
-        return;
-    }
-    NopVramHook();
-    func_020045ec();
-    *offsetOut = 0;
 }
 
-void AllocCompressedTextureOffsets(s32 *texelOffsetOut, u32 *indexOffsetOut, u32 size) {
-    u32 firstStart = gFirstRegionFreeStart;
-    if (firstStart + size <= gFirstRegionFreeEnd && gSecondRegionFreeStart + (size >> 1) <= gSecondRegionFreeEnd) {
-        *texelOffsetOut = firstStart;
-        *indexOffsetOut = gSecondRegionFreeStart;
-        gFirstRegionFreeStart = gFirstRegionFreeStart + size;
-        gSecondRegionFreeStart = gSecondRegionFreeStart + (size >> 1);
-        return;
+void SetButtonShownByKind(s32 kind, u8 shownValue) {
+    s32 buttonIndex;
+    for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
+        if (kind == gButtons[buttonIndex].mKind) {
+            gButtons[buttonIndex].mIsShown = shownValue;
+        }
     }
-    u32 fourthStart = gFourthRegionFreeStart;
-    u32 fourthNewStart = fourthStart + size;
-    if (fourthNewStart <= gFourthRegionFreeEnd && fourthNewStart <= 0x60000 &&
-        gThirdRegionFreeStart + (size >> 1) <= gThirdRegionFreeEnd) {
-        *texelOffsetOut = fourthStart;
-        *indexOffsetOut = gThirdRegionFreeStart;
-        gFourthRegionFreeStart = gFourthRegionFreeStart + size;
-        gThirdRegionFreeStart = gThirdRegionFreeStart + (size >> 1);
-        return;
-    }
-    NopVramHook();
-    func_020045ec();
-    *texelOffsetOut = 0;
-    *indexOffsetOut = 0x20000;
 }
 
-void UnkStruct_02099be0::func_v5(s32 a) {
-    if (a == 2) {
-        data_0208b5e4 = 0;
-        gSceneForwarder.mScene = 0;
+s32 func_ov127_02099664(void) {
+    if (gActiveScene != 0) {
+        return gActiveScene->mUnk_64;
     }
-    UnkStruct_0203d2d0::func_v5(a);
+    return 0;
 }
 
-void UnkStruct_02099be0::func_v2(s32 a) {
-    if (a == 2) {
-        gSceneForwarder.mScene = this;
-        data_0208b5e4 = &gSceneForwarder;
-    }
-    UnkStruct_0203d2d0::func_v2(a);
+SceneForwarder::SceneForwarder() {
+    mScene = 0;
 }
 
-void UnkStruct_02099be0::func_v21() {}
-
-s32 UnkStruct_02099be0::func_v20(s32 a) {
+s32 SceneForwarder::func_v0() {
+    if (mScene != 0) {
+        mScene->func_v23();
+    }
     return 1;
 }
 
-void UnkStruct_02099be0::func_v19(s32 a) {}
-
-void UnkStruct_02099be0::ResetWithStartCode(s32 a) {
-    func_v19(a);
-}
-
-s32 GetMusicKind(void) {
-    if (gActiveScene != 0) {
-        return gActiveScene->mMusicKind;
+s32 SceneForwarder::func_v1() {
+    if (mScene != 0) {
+        mScene->func_v22();
     }
-    return 0;
+    return 1;
 }
 
-s32 GetMusicId(void) {
-    if (gActiveScene != 0) {
-        return gActiveScene->mMusicId;
+s32 SceneForwarder::func_v2() {
+    if (mScene == 0) {
+        return 1;
     }
-    return 18;
+    return mScene->func_v24();
 }
 
-void EndJingleAndStartSceneMusic(void) {
-    func_ov130_021233e0(0, 0x7f, 0, 0x7f000, 1);
+s32 SceneForwarder::func_v3() {
+    if (mScene != 0) {
+        mScene->func_v25();
+    }
+    return 1;
+}
+
+void RequestNextScene(void) {
     if (gActiveScene == 0) {
         return;
     }
-    if (GetMusicKind() != 1) {
-        return;
-    }
-    func_ov130_021236b0(GetMusicId());
+    gActiveScene->func_v26();
 }
 
-void StartJingle(s32 jingleId) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    GetMusicKind();
-    s32 mainVolume;
-    if (func_02023328(gActiveScene->mUnk_0c)) {
-        mainVolume = 0;
-    } else {
-        mainVolume = 0x40;
-    }
-    func_ov130_021233e0(jingleId, mainVolume, 0x7f, 0x7f000, 1);
-}
-
-void StopMusicOrStartSceneMusic(void) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    s32 musicKind = GetMusicKind();
-    if (musicKind == 0) {
-        func_ov130_02123688(1);
-        return;
-    }
-    if (musicKind != 1) {
-        return;
-    }
-    func_ov130_021236b0(GetMusicId());
-}
-
-void StopMusicIfKindZeroElseStart(void) {
-    if (gActiveScene == 0) {
-        return;
-    }
-    if (GetMusicKind() == 0) {
-        func_ov130_02123688(1);
-        return;
-    }
-    func_ov130_021236b0(GetMusicId());
-}
-
-void UnkStruct_02099be0::func_v18(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+void UnkStruct_02099be0::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank) {
+    s32 screenEntry;
     s32 i;
-    s32 pixelColumn;
-    s32 pixelRow;
-    u8 *charPtr;
-    s32 halfSize = size / 2;
-    s32 k;
-    s32 nibbleMask = 15;
-    i = 0;
-    k = i;
-    for (; i < size; i++) {
-        s32 j;
-        for (j = k; j < size; j++) {
-            pixelColumn = centerColumn - halfSize + j;
-            pixelRow = centerRow - halfSize + i;
-            if (pixelColumn < 0 || pixelColumn >= 256) {
-                continue;
-            }
-            if (pixelRow < -0xc0 - gScreenGap) {
-                continue;
-            }
-            if (pixelRow < -gScreenGap) {
-                if (mIsMainDrawn == 0) {
-                    continue;
+    mIsMainDrawn = isMainDrawn;
+    mDrawingBgIndex = bgIndex;
+    for (i = 0, screenEntry = i, screenEntry += paletteBank << 12; i < 0x300; screenEntry++, i++) {
+        switch (mDrawingBgIndex) {
+            case 0:
+                if (mIsMainDrawn != 0) {
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG0ScrPtr() + i, screenEntry, 2);
                 }
-                switch (mDrawingBgIndex) {
-                    case 0:
-                        charPtr = (u8 *) G2_GetBG0CharPtr();
-                        break;
-
-                    case 1:
-                        charPtr = (u8 *) G2_GetBG1CharPtr();
-                        break;
-
-                    case 2:
-                        charPtr = (u8 *) G2_GetBG2CharPtr();
-                        break;
-
-                    case 3:
-                        charPtr = (u8 *) G2_GetBG3CharPtr();
-                        break;
-
-                    default:
-                        return;
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG0ScrPtr() + i, screenEntry, 2);
+                break;
+            case 1:
+                if (mIsMainDrawn != 0) {
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG1ScrPtr() + i, screenEntry, 2);
                 }
-
-                pixelRow += gScreenGap + 0xc0;
-            } else {
-                if (pixelRow < 0 || pixelRow >= 0xc0) {
-                    continue;
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG1ScrPtr() + i, screenEntry, 2);
+                break;
+            case 2:
+                if (mIsMainDrawn != 0) {
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG2ScrPtr() + i, screenEntry, 2);
                 }
-                switch (mDrawingBgIndex) {
-                    case 0:
-                        charPtr = (u8 *) G2S_GetBG0CharPtr();
-                        break;
-
-                    case 1:
-                        charPtr = (u8 *) G2S_GetBG1CharPtr();
-                        break;
-
-                    case 2:
-                        charPtr = (u8 *) G2S_GetBG2CharPtr();
-                        break;
-
-                    case 3:
-                        charPtr = (u8 *) G2S_GetBG3CharPtr();
-                        break;
-
-                    default:
-                        return;
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG2ScrPtr() + i, screenEntry, 2);
+                break;
+            case 3:
+                if (mIsMainDrawn != 0) {
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG3ScrPtr() + i, screenEntry, 2);
                 }
-            }
-            charPtr = charPtr + (pixelColumn / 8 + pixelRow / 8 * 32 << 5) + (pixelRow & 7) * 4;
-            MIi_CpuCopy32((const u32 *) charPtr, &gDotRowScratch, 4);
-            gDotRowScratch = gDotRowScratch & (-1 ^ nibbleMask << (pixelColumn & 7) * 4) | color
-                                                                                               << (pixelColumn & 7) * 4;
-            MIi_CpuCopy32(&gDotRowScratch, (u32 *) charPtr, 4);
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG3ScrPtr() + i, screenEntry, 2);
+                break;
+            default:
+                return;
         }
     }
+    switch (mDrawingBgIndex) {
+        case 0:
+            if (mIsMainDrawn != 0) {
+                MIi_CpuClear16(0, G2_GetBG0CharPtr(), 0x6000);
+            }
+            MIi_CpuClear16(0, G2S_GetBG0CharPtr(), 0x6000);
+            break;
+        case 1:
+            if (mIsMainDrawn != 0) {
+                MIi_CpuClear16(0, G2_GetBG1CharPtr(), 0x6000);
+            }
+            MIi_CpuClear16(0, G2S_GetBG1CharPtr(), 0x6000);
+            break;
+        case 2:
+            if (mIsMainDrawn != 0) {
+                MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x6000);
+            }
+            MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
+            break;
+        case 3:
+            if (mIsMainDrawn != 0) {
+                MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
+            }
+            MIi_CpuClear16(0, G2S_GetBG3CharPtr(), 0x6000);
+            break;
+        default:
+            return;
+    }
+    GX_LoadBGPltt(gDrawingBgPalette, paletteBank << 5, 0x20);
+    GXS_LoadBGPltt(gDrawingBgPalette, paletteBank << 5, 0x20);
 }
 
 void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, s32 endRow, s32 color, s32 size) {
@@ -483,272 +408,349 @@ void UnkStruct_02099be0::DrawLine(s32 startColumn, s32 startRow, s32 endColumn, 
     }
 }
 
-static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
-    MIi_CpuClear16(v, d, n);
-}
-void UnkStruct_02099be0::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank) {
-    s32 screenEntry;
+
+void UnkStruct_02099be0::func_v18(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     s32 i;
-    mIsMainDrawn = isMainDrawn;
-    mDrawingBgIndex = bgIndex;
-    for (i = 0, screenEntry = i, screenEntry += paletteBank << 12; i < 0x300; screenEntry++, i++) {
-        switch (mDrawingBgIndex) {
-            case 0:
-                if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG0ScrPtr() + i, screenEntry, 2);
+    s32 pixelColumn;
+    s32 pixelRow;
+    u8 *charPtr;
+    s32 halfSize = size / 2;
+    s32 k;
+    s32 nibbleMask = 15;
+    i = 0;
+    k = i;
+    for (; i < size; i++) {
+        s32 j;
+        for (j = k; j < size; j++) {
+            pixelColumn = centerColumn - halfSize + j;
+            pixelRow = centerRow - halfSize + i;
+            if (pixelColumn < 0 || pixelColumn >= 256) {
+                continue;
+            }
+            if (pixelRow < -0xc0 - gScreenGap) {
+                continue;
+            }
+            if (pixelRow < -gScreenGap) {
+                if (mIsMainDrawn == 0) {
+                    continue;
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG0ScrPtr() + i, screenEntry, 2);
-                break;
-            case 1:
-                if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG1ScrPtr() + i, screenEntry, 2);
+                switch (mDrawingBgIndex) {
+                    case 0:
+                        charPtr = (u8 *) G2_GetBG0CharPtr();
+                        break;
+
+                    case 1:
+                        charPtr = (u8 *) G2_GetBG1CharPtr();
+                        break;
+
+                    case 2:
+                        charPtr = (u8 *) G2_GetBG2CharPtr();
+                        break;
+
+                    case 3:
+                        charPtr = (u8 *) G2_GetBG3CharPtr();
+                        break;
+
+                    default:
+                        return;
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG1ScrPtr() + i, screenEntry, 2);
-                break;
-            case 2:
-                if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG2ScrPtr() + i, screenEntry, 2);
+
+                pixelRow += gScreenGap + 0xc0;
+            } else {
+                if (pixelRow < 0 || pixelRow >= 0xc0) {
+                    continue;
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG2ScrPtr() + i, screenEntry, 2);
-                break;
-            case 3:
-                if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG3ScrPtr() + i, screenEntry, 2);
+                switch (mDrawingBgIndex) {
+                    case 0:
+                        charPtr = (u8 *) G2S_GetBG0CharPtr();
+                        break;
+
+                    case 1:
+                        charPtr = (u8 *) G2S_GetBG1CharPtr();
+                        break;
+
+                    case 2:
+                        charPtr = (u8 *) G2S_GetBG2CharPtr();
+                        break;
+
+                    case 3:
+                        charPtr = (u8 *) G2S_GetBG3CharPtr();
+                        break;
+
+                    default:
+                        return;
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG3ScrPtr() + i, screenEntry, 2);
-                break;
-            default:
-                return;
+            }
+            charPtr = charPtr + (pixelColumn / 8 + pixelRow / 8 * 32 << 5) + (pixelRow & 7) * 4;
+            MIi_CpuCopy32((const u32 *) charPtr, &gDotRowScratch, 4);
+            gDotRowScratch = gDotRowScratch & (-1 ^ nibbleMask << (pixelColumn & 7) * 4) | color
+                                                                                               << (pixelColumn & 7) * 4;
+            MIi_CpuCopy32(&gDotRowScratch, (u32 *) charPtr, 4);
         }
     }
-    switch (mDrawingBgIndex) {
-        case 0:
-            if (mIsMainDrawn != 0) {
-                MIi_CpuClear16(0, G2_GetBG0CharPtr(), 0x6000);
-            }
-            MIi_CpuClear16(0, G2S_GetBG0CharPtr(), 0x6000);
-            break;
-        case 1:
-            if (mIsMainDrawn != 0) {
-                MIi_CpuClear16(0, G2_GetBG1CharPtr(), 0x6000);
-            }
-            MIi_CpuClear16(0, G2S_GetBG1CharPtr(), 0x6000);
-            break;
-        case 2:
-            if (mIsMainDrawn != 0) {
-                MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x6000);
-            }
-            MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
-            break;
-        case 3:
-            if (mIsMainDrawn != 0) {
-                MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
-            }
-            MIi_CpuClear16(0, G2S_GetBG3CharPtr(), 0x6000);
-            break;
-        default:
-            return;
-    }
-    GX_LoadBGPltt(gDrawingBgPalette, paletteBank << 5, 0x20);
-    GXS_LoadBGPltt(gDrawingBgPalette, paletteBank << 5, 0x20);
 }
 
-void RequestNextScene(void) {
+void StopMusicIfKindZeroElseStart(void) {
     if (gActiveScene == 0) {
         return;
     }
-    gActiveScene->func_v26();
-}
-
-s32 SceneForwarder::func_v3() {
-    if (mScene != 0) {
-        mScene->func_v25();
+    if (GetMusicKind() == 0) {
+        func_ov130_02123688(1);
+        return;
     }
-    return 1;
+    func_ov130_021236b0(GetMusicId());
 }
 
-s32 SceneForwarder::func_v2() {
-    if (mScene == 0) {
-        return 1;
+void StopMusicOrStartSceneMusic(void) {
+    if (gActiveScene == 0) {
+        return;
     }
-    return mScene->func_v24();
-}
-
-s32 SceneForwarder::func_v1() {
-    if (mScene != 0) {
-        mScene->func_v22();
+    s32 musicKind = GetMusicKind();
+    if (musicKind == 0) {
+        func_ov130_02123688(1);
+        return;
     }
-    return 1;
-}
-
-s32 SceneForwarder::func_v0() {
-    if (mScene != 0) {
-        mScene->func_v23();
+    if (musicKind != 1) {
+        return;
     }
-    return 1;
+    func_ov130_021236b0(GetMusicId());
 }
 
-SceneForwarder::SceneForwarder() {
-    mScene = 0;
+void StartJingle(s32 jingleId) {
+    if (gActiveScene == 0) {
+        return;
+    }
+    GetMusicKind();
+    s32 mainVolume;
+    if (func_02023328(gActiveScene->mUnk_0c)) {
+        mainVolume = 0;
+    } else {
+        mainVolume = 0x40;
+    }
+    func_ov130_021233e0(jingleId, mainVolume, 0x7f, 0x7f000, 1);
 }
 
-s32 func_ov127_02099664(void) {
+void EndJingleAndStartSceneMusic(void) {
+    func_ov130_021233e0(0, 0x7f, 0, 0x7f000, 1);
+    if (gActiveScene == 0) {
+        return;
+    }
+    if (GetMusicKind() != 1) {
+        return;
+    }
+    func_ov130_021236b0(GetMusicId());
+}
+
+s32 GetMusicId(void) {
     if (gActiveScene != 0) {
-        return gActiveScene->mUnk_64;
+        return gActiveScene->mMusicId;
+    }
+    return 18;
+}
+
+s32 GetMusicKind(void) {
+    if (gActiveScene != 0) {
+        return gActiveScene->mMusicKind;
     }
     return 0;
 }
 
-void SetButtonShownByKind(s32 kind, u8 shownValue) {
-    s32 buttonIndex;
-    for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
-        if (kind == gButtons[buttonIndex].mKind) {
-            gButtons[buttonIndex].mIsShown = shownValue;
-        }
-    }
+void UnkStruct_02099be0::ResetWithStartCode(s32 a) {
+    func_v19(a);
 }
 
-void RemoveButtonsOfKind(s32 kind) {
-    TouchButton *button;
-    s32 kindIndex;
-    s32 anyIndex;
-    if (kind == 0x2f) {
-        for (anyIndex = 0; anyIndex < 6; anyIndex++) {
-            button = &gButtons[anyIndex];
-            if (button->mKind != 0x2f) {
-                button->Remove();
-            }
-        }
+void UnkStruct_02099be0::func_v19(s32 a) {}
 
-    } else {
-        for (kindIndex = 0; kindIndex < 6; kindIndex++) {
-            if (button = &gButtons[kindIndex], kind == button->mKind) {
-                button->Remove();
-            }
-        }
-    }
+s32 UnkStruct_02099be0::func_v20(s32 a) {
+    return 1;
 }
 
-BOOL TryActivateButtonOfKind(s32 kind) {
-    u32 touchIndex;
-    Unk020b7260A buttonPos;
-    s32 buttonIndex;
-    s32 deltaColumn;
-    s32 deltaRow;
-    s32 pressIndex;
-    s16 buttonRow;
-    if (func_02021514(&touchIndex)) {
-        u8 touchColumn = data_0208b4c8[touchIndex].mX;
-        u8 touchRow = data_0208b4c8[touchIndex].mY;
-        for (pressIndex = 0; pressIndex < 6; pressIndex++) {
-            if (kind == gButtons[pressIndex].mKind && gButtons[pressIndex].mIsEnabled != 0 &&
-                gButtons[pressIndex].mScreen != 1) {
-                buttonPos.mUnk_00 = gButtons[pressIndex].mPos.mUnk_00;
-                buttonPos.mUnk_02 = gButtons[pressIndex].mPos.mUnk_02;
-                deltaColumn = buttonPos.mUnk_00 - touchColumn;
-                buttonRow = *((volatile s16 *) (&buttonPos.mUnk_02));
-                deltaRow = buttonRow - touchRow;
-                if (deltaColumn <= 0x40 && deltaColumn >= -0x40 && deltaRow <= 0x13 && deltaRow >= -0x13 &&
-                    gIsPressEnabled != 0) {
-                    gButtons[pressIndex].StartPressed();
-                    if ((u32) (kind - 1) <= 1) {
-                        gWasKindOneOrTwoPressed = 1;
-                    }
-                }
-            }
-        }
+void UnkStruct_02099be0::func_v21() {}
 
-    } else {
-        for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
-            if (kind == gButtons[buttonIndex].mKind && gButtons[buttonIndex].IsPressFinished()) {
-                if (kind != 1 && kind != 2) {
-                    gIsPressEnabled = 1;
-                }
-                return 1;
+void UnkStruct_02099be0::func_v2(s32 a) {
+    if (a == 2) {
+        gSceneForwarder.mScene = this;
+        data_0208b5e4 = &gSceneForwarder;
+    }
+    UnkStruct_0203d2d0::func_v2(a);
+}
+
+void UnkStruct_02099be0::func_v5(s32 a) {
+    if (a == 2) {
+        data_0208b5e4 = 0;
+        gSceneForwarder.mScene = 0;
+    }
+    UnkStruct_0203d2d0::func_v5(a);
+}
+
+void AllocCompressedTextureOffsets(s32 *texelOffsetOut, u32 *indexOffsetOut, u32 size) {
+    u32 firstStart = gFirstRegionFreeStart;
+    if (firstStart + size <= gFirstRegionFreeEnd && gSecondRegionFreeStart + (size >> 1) <= gSecondRegionFreeEnd) {
+        *texelOffsetOut = firstStart;
+        *indexOffsetOut = gSecondRegionFreeStart;
+        gFirstRegionFreeStart = gFirstRegionFreeStart + size;
+        gSecondRegionFreeStart = gSecondRegionFreeStart + (size >> 1);
+        return;
+    }
+    u32 fourthStart = gFourthRegionFreeStart;
+    u32 fourthNewStart = fourthStart + size;
+    if (fourthNewStart <= gFourthRegionFreeEnd && fourthNewStart <= 0x60000 &&
+        gThirdRegionFreeStart + (size >> 1) <= gThirdRegionFreeEnd) {
+        *texelOffsetOut = fourthStart;
+        *indexOffsetOut = gThirdRegionFreeStart;
+        gFourthRegionFreeStart = gFourthRegionFreeStart + size;
+        gThirdRegionFreeStart = gThirdRegionFreeStart + (size >> 1);
+        return;
+    }
+    NopVramHook();
+    func_020045ec();
+    *texelOffsetOut = 0;
+    *indexOffsetOut = 0x20000;
+}
+
+void AllocTextureOffsetFromEnd(s32 *offsetOut, s32 size) {
+    u32 fourthFree = gFourthRegionFreeEnd - gFourthRegionFreeStart;
+    u32 thirdFree = gThirdRegionFreeEnd - gThirdRegionFreeStart;
+    if (fourthFree >= size) {
+        if (thirdFree >= size) {
+            if ((thirdFree - size) * 2 > fourthFree - size) {
+                *offsetOut = gThirdRegionFreeEnd - size;
+                gThirdRegionFreeEnd = *offsetOut;
+                return;
             }
         }
+        *offsetOut = gFourthRegionFreeEnd - size;
+        gFourthRegionFreeEnd = *offsetOut;
+        return;
     }
+    if (thirdFree >= size) {
+        *offsetOut = gThirdRegionFreeEnd - size;
+        gThirdRegionFreeEnd = *offsetOut;
+        return;
+    }
+    u32 firstFree = gFirstRegionFreeEnd - gFirstRegionFreeStart;
+    u32 secondFree = gSecondRegionFreeEnd - gSecondRegionFreeStart;
+    if (firstFree >= size) {
+        if (secondFree >= size) {
+            if ((secondFree - size) * 2 > firstFree - size) {
+                *offsetOut = gSecondRegionFreeEnd - size;
+                gSecondRegionFreeEnd = *offsetOut;
+                return;
+            }
+        }
+        *offsetOut = gFirstRegionFreeEnd - size;
+        gFirstRegionFreeEnd = *offsetOut;
+        return;
+    }
+    if (secondFree >= size) {
+        *offsetOut = gSecondRegionFreeEnd - size;
+        gSecondRegionFreeEnd = *offsetOut;
+        return;
+    }
+    NopVramHook();
+    func_020045ec();
+    *offsetOut = 0;
+}
+
+u32 AllocPaletteVramOffset(u32 size, u32 fromStart) {
+    u32 oldEdge;
+    u32 newEdge;
+    if (fromStart != 0) {
+        oldEdge = gPaletteFreeStart;
+        newEdge = oldEdge + ((size + 15) & 0xfff0);
+        gPaletteFreeStart = newEdge;
+        if (newEdge < gPaletteFreeEnd) {
+            return oldEdge;
+        }
+        gPaletteFreeStart = oldEdge;
+        func_020045ec();
+        return 0;
+    }
+    oldEdge = gPaletteFreeEnd;
+    newEdge = oldEdge - ((size + 15) & 0xfff0);
+    gPaletteFreeEnd = newEdge;
+    if (gPaletteFreeStart < newEdge) {
+        return newEdge;
+    }
+    gPaletteFreeEnd = oldEdge;
+    func_020045ec();
     return 0;
 }
 
-void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 f) {
-    s32 buttonIndex;
-    for (buttonIndex = 0; buttonIndex < 6; buttonIndex++) {
-        if (gButtons[buttonIndex].mKind == 0x2f) {
-            gButtons[buttonIndex].Open(kind, column, row, screen, priority, f);
-            return;
-        }
-    }
-}
-
-void ResetButtonsParticlesAndTileSlots(void) {
-    s32 recordIndex;
-    s32 flagColumn;
-    RemoveButtonsOfKind(0x2f);
-    for (recordIndex = 0; recordIndex < 64; recordIndex++) {
-        gParticles[recordIndex].mTimer = 0;
-    }
-
-    u8 *flagRowPtr = gTileSlotInUse[0];
-    for (flagColumn = 0; flagColumn < 3; flagColumn++) {
-        flagRowPtr[0] = 0;
-        flagRowPtr[3] = 0;
-        flagRowPtr++;
-    }
-
-    gSlideSpeedPerCall = 16;
-    gIsPressEnabled = 1;
-    gWasKindOneOrTwoPressed = 0;
-}
-
-void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix) {
-    if (screen == -1) {
-        DrawMatrixEntryOnBoth(entry, column, row, -1, priority, matrix);
-    } else if (screen == 0) {
-        DrawMatrixEntryOnLower(entry, column, row, -1, priority, matrix);
+u32 AllocTextureVramKey(u32 size, u32 isCompressed) {
+    s32 texelOffset;
+    u32 indexOffset;
+    if (isCompressed != 0) {
+        AllocCompressedTextureOffsets(&texelOffset, &indexOffset, size);
     } else {
-        DrawMatrixEntryOnUpper(entry, column, row, -1, priority, matrix);
+        AllocTextureOffsetFromEnd(&texelOffset, size);
     }
+    return (((size >> 4) << 16) | (((u32) texelOffset >> 3) & 0xffff)) | (isCompressed << 31);
 }
 
-void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority) {
-    if (screen == -1) {
-        DrawEntriesOnBoth(entries, column, row, -1, priority);
-    } else if (screen == 0) {
-        DrawEntriesOnLower(entries, column, row, -1, priority);
-    } else {
-        DrawEntriesOnUpper(entries, column, row, -1, priority);
-    }
-}
-
-void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority) {
-    if (screen == -1) {
-        DrawMatrixEntryOnBoth(entry, column, row, -1, priority, 0);
-    } else if (screen == 0) {
-        DrawMatrixEntryOnLower(entry, column, row, -1, priority, 0);
-    } else {
-        DrawMatrixEntryOnUpper(entry, column, row, -1, priority, 0);
-    }
-}
-
-s32 GetScreenGap(void) {
-    return gScreenGap;
-}
-
-void SetScreenGap(s32 gap) {
-    gScreenGap = gap;
+u32 AllocPaletteVramKey(u32 size, u32 fromStart) {
+    u32 offset = AllocPaletteVramOffset(size, fromStart);
+    return ((offset >> 3) & 0xffff) | ((size >> 3) << 16);
 }
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-UnkStruct_02099be0::~UnkStruct_02099be0() {
-    gActiveScene = 0;
+void ResetVramAllocators(void) {
+    u32 textureBanks = GX_GetBankForTex();
+    s32 slotCount;
+    gPaletteFreeStart = 0;
+    gPaletteFreeEnd = GX_GetSizeOfTexPltt();
+    gFourthRegionFreeStart = 0;
+    gThirdRegionFreeStart = 0;
+    gSecondRegionFreeStart = 0;
+    gFirstRegionFreeStart = 0;
+    gFourthRegionFreeEnd = 0;
+    gThirdRegionFreeEnd = 0;
+    gSecondRegionFreeEnd = 0;
+    gFirstRegionFreeEnd = 0;
+    switch (textureBanks) {
+        case 15:
+            gFirstRegionFreeStart = 0;
+            gSecondRegionFreeStart = 0x20000;
+            gThirdRegionFreeStart = 0x30000;
+            gFourthRegionFreeStart = 0x40000;
+            gFirstRegionFreeEnd = 0x20000;
+            gSecondRegionFreeEnd = 0x30000;
+            gThirdRegionFreeEnd = 0x40000;
+            gFourthRegionFreeEnd = 0x80000;
+            slotCount = 4;
+            break;
+        case 1:
+            gFirstRegionFreeStart = 0;
+            gSecondRegionFreeStart = 0;
+            gThirdRegionFreeStart = 0;
+            gFourthRegionFreeStart = 0;
+            gFirstRegionFreeEnd = 0x20000;
+            gSecondRegionFreeEnd = 0;
+            gThirdRegionFreeEnd = 0;
+            gFourthRegionFreeEnd = 0;
+            slotCount = 1;
+            break;
+        case 3:
+            gFirstRegionFreeStart = 0;
+            gSecondRegionFreeStart = 0x20000;
+            gThirdRegionFreeStart = 0x30000;
+            gFourthRegionFreeStart = 0;
+            gFirstRegionFreeEnd = 0x20000;
+            gSecondRegionFreeEnd = 0x30000;
+            gThirdRegionFreeEnd = 0x40000;
+            gFourthRegionFreeEnd = 0;
+            slotCount = 2;
+            break;
+        default:
+            func_020045ec();
+            break;
+    }
+    NNS_GfdInitFrmTexVramManager(slotCount, 1);
+    NNS_GfdInitFrmPlttVramManager(gPaletteFreeEnd, 1);
+    data_02085338 = (s32) AllocTextureVramKey;
+    data_02085340 = (s32) AllocPaletteVramKey;
+    NopVramHook();
 }
 
-UnkStruct_02099be0::UnkStruct_02099be0() {
-    gActiveScene = this;
-    mUnk_7c = 0;
-    Unk0201f3a4B *p = data_0208fb98[mUnk_0c];
-    mMusicId = p->mUnk_0c;
-    mMusicKind = (s32) p->mUnk_08;
-}
+void NopVramHook(void) {}

@@ -15,19 +15,122 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-BOOL func_ov099_021856e8() {
-    func_02009c64(0x5bd, 0);
+static inline void func_ov099_vtx_inline(s32 a, s16 b, s16 c) {
+    reg_G3_VTX_16 = (u16) a | (u16) b << 16;
+    reg_G3_VTX_16 = c;
+}
+
+static inline void func_ov099_tex_inline(s32 a, s32 b) {
+    reg_G3_TEXCOORD = (u16) a | (u16) b << 16;
+}
+
+UnkStruct_0201325c *func_ov099_02185db4() {
+    return new UnkStruct_02186384();
+}
+
+s32 UnkStruct_02186384::func_v0() {
+    if (func_v13(0x40, data_0208b720) == 0) {
+        return 0;
+    }
+    if (mUnk_480.func_02018b98(&mUnk_488, 0) == 0) {
+        return 0;
+    }
+    mUnk_488 = mUnk_488 | 0x30000;
+    if (mUnk_480.func_02018b68(&mUnk_48c, 0) == 0) {
+        return 0;
+    }
+    Unk02186384A a = *(Unk02186384A *) &mUnk_08;
+    SetState(a.mUnk_00 >> 28);
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
+    mUnk_3f4.func_ov000_020ab3b4();
+    mUnk_49c = 4;
+    mUnk_3b4 = 1;
+    return 1;
+}
+
+s32 UnkStruct_02186384::func_v15() {
+    return mUnk_480.func_02018bc8(func_02009cb4(0x5bd)) != 0;
+}
+
+s32 UnkStruct_02186384::func_v3() {
+    mUnk_3f4.func_ov000_020ab350();
+    return 1;
+}
+
+void UnkStruct_02186384::func_v12() {}
+
+s32 UnkStruct_02186384::func_v9() {
+    NNS_G3dGeFlushBuffer();
+    reg_G3_MTX_PUSH = 0;
+    G3_LoadMtx43(&data_02085b20);
+    s32 i;
+    s32 v1 = mUnk_5c.x;
+    s32 v3 = mUnk_5c.z;
+    s32 v2 = mUnk_5c.y;
+    reg_G3_MTX_TRANS = v1 - 0x30000;
+    reg_G3_MTX_TRANS = v2;
+    reg_G3_MTX_TRANS = v3;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_DIF_AMB = 0xc318;
+    reg_G3_SPE_EMI = 0;
+    reg_G3_TEXIMAGE_PARAM = mUnk_488;
+    reg_G3_TEXPLTT_BASE = mUnk_48c;
+    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    reg_G3_BEGIN_VTXS = 3;
+    s64 c = MUL_FIXED12_ROUNDED(0x1000 - mScale.y, 0x20000);
+    s32 a;
+    s32 b;
+    for (i = 0, a = 0, b = 0; i < 9; i++) {
+        func_ov099_tex_inline(0, b << 8 >> 16);
+        s32 e = data_02080304[(u16) a >> 4 << 1];
+        s32 g = MUL_FIXED12_ROUNDED(c, e);
+        func_ov099_vtx_inline(-g << 8 >> 16, mUnk_4a2 * i, 0);
+        func_ov099_tex_inline(0x600, b << 8 >> 16);
+        func_ov099_vtx_inline(g + 0x60000 << 8 >> 16, mUnk_4a2 * i, 0);
+        a += 0x1000;
+        b = (s32) (b - 0x8000);
+    }
+    reg_G3_END_VTXS = 0;
+    reg_G3_MTX_POP = 1;
+    return 1;
+}
+
+
+
+
+
+BOOL UnkStruct_02186384::func_v20() {
+    if (func_ov000_0209adb0(0) == 0) {
+        AdvanceState();
+        mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
+        mUnk_4a2 = MUL_FIXED12_ROUNDED(mScale.y, 0x40000) >> 8;
+        mUnk_4a2 = FX_Div(mUnk_4a2, 0x8000);
+    }
     return TRUE;
 }
 
-void UnkStruct_02186384::AdvanceState() {
-    (this->*mStateFunc)();
-}
-
-void UnkStruct_02186384::SetState(s32 a) {
-    static Unk02186384Fn v[2] = {&UnkStruct_02186384::func_ov099_021857c0, &UnkStruct_02186384::func_ov099_021858d8};
-    mStateNumber = a;
-    mStateFunc = v[a];
+void UnkStruct_02186384::func_ov099_021858d8() {
+    s32 a;
+    s32 b;
+    if (mUnk_3f4.mUnk_0c[0] != 0) {
+        a = 0x800;
+        b = 0x100;
+    } else {
+        a = 0x1000;
+        b = 0x400;
+    }
+    if (mUnk_49c != 0) {
+        mUnk_49c = mUnk_49c - 1;
+        return;
+    }
+    if (func_020437f4(&mScale.y, a, b, 0x800, 0x10) == 0) {
+        mUnk_49c = 4;
+    }
 }
 
 void UnkStruct_02186384::func_ov099_021857c0() {
@@ -72,118 +175,19 @@ void UnkStruct_02186384::func_ov099_021857c0() {
     mUnk_2bd = mUnk_2bd ^ 1;
 }
 
-void UnkStruct_02186384::func_ov099_021858d8() {
-    s32 a;
-    s32 b;
-    if (mUnk_3f4.mUnk_0c[0] != 0) {
-        a = 0x800;
-        b = 0x100;
-    } else {
-        a = 0x1000;
-        b = 0x400;
-    }
-    if (mUnk_49c != 0) {
-        mUnk_49c = mUnk_49c - 1;
-        return;
-    }
-    if (func_020437f4(&mScale.y, a, b, 0x800, 0x10) == 0) {
-        mUnk_49c = 4;
-    }
+void UnkStruct_02186384::SetState(s32 a) {
+    static Unk02186384Fn v[2] = {&UnkStruct_02186384::func_ov099_021857c0, &UnkStruct_02186384::func_ov099_021858d8};
+    mStateNumber = a;
+    mStateFunc = v[a];
 }
 
-BOOL UnkStruct_02186384::func_v20() {
-    if (func_ov000_0209adb0(0) == 0) {
-        AdvanceState();
-        mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
-        mUnk_4a2 = MUL_FIXED12_ROUNDED(mScale.y, 0x40000) >> 8;
-        mUnk_4a2 = FX_Div(mUnk_4a2, 0x8000);
-    }
+void UnkStruct_02186384::AdvanceState() {
+    (this->*mStateFunc)();
+}
+
+BOOL func_ov099_021856e8() {
+    func_02009c64(0x5bd, 0);
     return TRUE;
-}
-
-static inline void func_ov099_tex_inline(s32 a, s32 b) {
-    reg_G3_TEXCOORD = (u16) a | (u16) b << 16;
-}
-
-static inline void func_ov099_vtx_inline(s32 a, s16 b, s16 c) {
-    reg_G3_VTX_16 = (u16) a | (u16) b << 16;
-    reg_G3_VTX_16 = c;
-}
-
-s32 UnkStruct_02186384::func_v9() {
-    NNS_G3dGeFlushBuffer();
-    reg_G3_MTX_PUSH = 0;
-    G3_LoadMtx43(&data_02085b20);
-    s32 i;
-    s32 v1 = mUnk_5c.x;
-    s32 v3 = mUnk_5c.z;
-    s32 v2 = mUnk_5c.y;
-    reg_G3_MTX_TRANS = v1 - 0x30000;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_SCALE = 0x100000;
-    reg_G3_MTX_SCALE = 0x100000;
-    reg_G3_MTX_SCALE = 0x100000;
-    reg_G3_DIF_AMB = 0xc318;
-    reg_G3_SPE_EMI = 0;
-    reg_G3_TEXIMAGE_PARAM = mUnk_488;
-    reg_G3_TEXPLTT_BASE = mUnk_48c;
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
-    reg_G3_BEGIN_VTXS = 3;
-    s64 c = MUL_FIXED12_ROUNDED(0x1000 - mScale.y, 0x20000);
-    s32 a;
-    s32 b;
-    for (i = 0, a = 0, b = 0; i < 9; i++) {
-        func_ov099_tex_inline(0, b << 8 >> 16);
-        s32 e = data_02080304[(u16) a >> 4 << 1];
-        s32 g = MUL_FIXED12_ROUNDED(c, e);
-        func_ov099_vtx_inline(-g << 8 >> 16, mUnk_4a2 * i, 0);
-        func_ov099_tex_inline(0x600, b << 8 >> 16);
-        func_ov099_vtx_inline(g + 0x60000 << 8 >> 16, mUnk_4a2 * i, 0);
-        a += 0x1000;
-        b = (s32) (b - 0x8000);
-    }
-    reg_G3_END_VTXS = 0;
-    reg_G3_MTX_POP = 1;
-    return 1;
-}
-
-void UnkStruct_02186384::func_v12() {}
-
-s32 UnkStruct_02186384::func_v3() {
-    mUnk_3f4.func_ov000_020ab350();
-    return 1;
-}
-
-s32 UnkStruct_02186384::func_v15() {
-    return mUnk_480.func_02018bc8(func_02009cb4(0x5bd)) != 0;
-}
-
-s32 UnkStruct_02186384::func_v0() {
-    if (func_v13(0x40, data_0208b720) == 0) {
-        return 0;
-    }
-    if (mUnk_480.func_02018b98(&mUnk_488, 0) == 0) {
-        return 0;
-    }
-    mUnk_488 = mUnk_488 | 0x30000;
-    if (mUnk_480.func_02018b68(&mUnk_48c, 0) == 0) {
-        return 0;
-    }
-    Unk02186384A a = *(Unk02186384A *) &mUnk_08;
-    SetState(a.mUnk_00 >> 28);
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
-    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
-    mUnk_3f4.func_ov000_020ab3b4();
-    mUnk_49c = 4;
-    mUnk_3b4 = 1;
-    return 1;
-}
-
-UnkStruct_0201325c *func_ov099_02185db4() {
-    return new UnkStruct_02186384();
 }
 
 Unk0204c9a4W data_ov099_02186370 = {{func_ov099_02185db4, 0xe9, 0xc4}, func_ov099_021856e8};

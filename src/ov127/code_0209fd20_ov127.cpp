@@ -163,6 +163,10 @@ ContactTarget *gContactTargets[4];
 UnkStruct_02124a5cB gFloaterModelFile(0xdc00);
 UnkStruct_021249ecB gFloaterAnmFile(0xdc01);
 
+static inline BOOL func_ov127_020a3128_inline(u16 a, s32 b) {
+    return a == b;
+}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline s32 func_ov127_020a2064_inline(UnkStruct_02039208 *a) {
@@ -173,190 +177,166 @@ static inline void func_ov127_020a2278_inline(UnkStruct_02039208 *a, Vec3 *b) {
     VEC_Add(a, b, a);
 }
 
-void Floater::StartVShapeShuttle() {
-    s32 distanceToLeft;
-    s32 distanceToRight;
-    s32 distanceToMiddle;
-    mRotation.mUnk_06 = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mSpeed = func_ov127_020a2064_inline(&mVelocity);
-    UnkStruct_02039208 leftCorner(mBoundsMinX, mBoundsMaxY, 0);
-    UnkStruct_02039208 rightCorner(mBoundsMaxX, mBoundsMaxY, 0);
-    UnkStruct_02039208 bottomMiddle((mBoundsMinX + mBoundsMaxX) >> 1, mBoundsMinY, 0);
-    {
-        UnkStruct_02039208 toLeftCorner = func_02045b90(&leftCorner, &mPos);
-        distanceToLeft = VEC_Mag((Vec3 *) ((u8 *) &toLeftCorner + 4));
+void AdvanceCharactersAndFallMarkers() {
+    s32 i;
+    gIndicatorAngle = gIndicatorAngle + 0x800;
+    for (i = 0; i < gCharacterTotal; i++) {
+        gCharacterArray[i].AdvanceHandlerAndMove();
     }
-    {
-        UnkStruct_02039208 toRightCorner = func_02045b90(&rightCorner, &mPos);
-        distanceToRight = VEC_Mag((Vec3 *) ((u8 *) &toRightCorner + 4));
-    }
-    {
-        UnkStruct_02039208 toBottomMiddle = func_02045b90(&bottomMiddle, &mPos);
-        distanceToMiddle = VEC_Mag((Vec3 *) ((u8 *) &toBottomMiddle + 4));
-    }
-    if (distanceToMiddle < distanceToRight && distanceToMiddle < distanceToLeft) {
-        mTargetPos.x = bottomMiddle.x;
-        mTargetPos.y = bottomMiddle.y;
-        mTargetPos.z = bottomMiddle.z;
-    } else if (distanceToRight < distanceToLeft) {
-        mTargetPos.x = rightCorner.x;
-        mTargetPos.y = rightCorner.y;
-        mTargetPos.z = rightCorner.z;
-    } else {
-        mTargetPos.x = leftCorner.x;
-        mTargetPos.y = leftCorner.y;
-        mTargetPos.z = leftCorner.z;
-    }
-    {
-        UnkStruct_02039208 toTarget = func_02045b90(&mTargetPos, &mPos);
-        mVelocity.x = toTarget.x;
-        mVelocity.y = toTarget.y;
-        mVelocity.z = toTarget.z;
-    }
-    if (mVelocity.func_020458b0() == 0) {
-        mVelocity.x = mStartVelocityX;
-        mVelocity.y = mStartVelocityY;
-        mVelocity.z = mStartVelocityZ;
-    } else {
-        mVelocity.func_02045abc(mSpeed);
-    }
-    mHandlerFunc = gAdvanceVShapeShuttleFunc;
+    AdvanceFallMarkers();
 }
 
-void Floater::AdvanceReflectInFixedBox() {
-    if (mPos.y < mHomePosY && mVelocity.y < 0) {
-        mVelocity.y = -mVelocity.y;
-        mSineAngle = 0;
-    } else if (mPos.y > mHomePosY + 0x60000 && mVelocity.y > 0) {
-        mVelocity.y = -mVelocity.y;
-        mSineAngle = 0;
+void DrawCharactersAndFallMarkers() {
+    s32 i;
+    for (i = 0; i < gCharacterTotal; i++) {
+        gCharacterArray[i].DrawModelAndIndicator();
     }
-    if (mPos.x < mHomePosX - 0x60000 && mVelocity.x < 0) {
-        mVelocity.x = -mVelocity.x;
-        mSineAngle = 0;
-    } else if (mPos.x > mHomePosX + 0x60000 && mVelocity.x > 0) {
-        mVelocity.x = -mVelocity.x;
-        mSineAngle = 0;
-    }
-    func_ov127_020a2278_inline(&mPos, &mVelocity);
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    StartSquashOrPushOnContact();
+    DrawFallMarkers();
 }
 
-void Floater::StartReflectInFixedBox() {
-    mRotation.mUnk_06 = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = gAdvanceReflectInFixedBoxFunc;
+void RefreshCharacterSpeedsFromSquared(s32 squared) {
+    s32 root;
+    if (squared > 0x3000) {
+        squared = 0x3000;
+    }
+    root = FX_Sqrt(squared);
+    gMaxFallVelocityY = MUL_FIXED12_ROUNDED(root, -0x2400);
+    gFallGravity = MUL_FIXED12_ROUNDED(squared, 0xe0);
+    gLaunchVelocityY = MUL_FIXED12_ROUNDED(root, 0x4c00);
+    gLaunchVelocityXPerPixel = MUL_FIXED12_ROUNDED(root, 0x200);
+    gStartVelocityXFactor = MUL_FIXED12_ROUNDED(root, 0x180);
+    gRequestLaunchVelocityY = MUL_FIXED12_ROUNDED(root, 0x5000);
 }
 
-void Floater::AdvanceReflectVertically() {
-    if (mPos.y < mHomePosY + mBoundsMinY && mVelocity.y < 0) {
-        mVelocity.y = -mVelocity.y;
-        mSineAngle = 0;
-    } else if (mPos.y > mHomePosY + mBoundsMaxY && mVelocity.y > 0) {
-        mVelocity.y = -mVelocity.y;
-        mSineAngle = 0;
-    }
-    func_ov127_020a2278_inline(&mPos, &mVelocity);
-    StartSquashOrPushOnContact();
+Floater::Floater() {}
+
+Floater::~Floater() {
+    func_0204430c(&gFloaterModelFile);
+    func_0204430c(&gFloaterAnmFile);
 }
 
-void Floater::StartReflectVertically() {
-    mVelocity.x = 0;
-    mVelocity.y = 0x800;
-    mVelocity.z = 0;
-    mHandlerFunc = gAdvanceReflectVerticallyFunc;
-    mRotation.mUnk_06 = 0;
+BOOL Floater::TryInitModelAndAnimation() {
+    u16 c;
+    NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&gFloaterModelFile);
+    Unk0205a70c *anm = func_ov130_021249cc(&gFloaterAnmFile);
+    if (!mModel.func_ov130_021252a4(modelResource, anm, 0, 0, 0)) {
+        return 0;
+    }
+    mModel.func_ov130_021251b0(anm, 0, 0, 0x800, 0);
+    NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mUnk_58, 2);
+    c = data_0208b61c->mUnk_0c;
+    if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {
+        NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x63ff);
+        NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, 0x6214);
+    }
+    RefreshModelMatrix();
+    EnterParkedState();
+    return 1;
 }
 
-void Floater::AdvanceWaveAcross() {
-    mSineAngle = mSineAngle + 0x200;
-    mVelocity.y = data_02080304[((u16) mSineAngle >> 4) * 2] >> 3;
-    func_ov127_020a2278_inline(&mPos, &mVelocity);
-    if (mVelocity.x < 0 && mPos.x < -0x68000) {
-        mVelocity.x = -mVelocity.x;
-    } else if (mVelocity.x > 0 && mPos.x > 0x68000) {
-        mVelocity.x = -mVelocity.x;
-    }
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    StartSquashOrPushOnContact();
-}
-
-void Floater::StartWaveAcross() {
-    mVelocity.x = 0x800;
-    mVelocity.y = 0;
-    mVelocity.z = 0;
-    mHandlerFunc = gAdvanceWaveAcrossFunc;
-}
-
-void Floater::AdvanceWaveInPlace() {
-    mSineAngle = mSineAngle + 0x200;
-    mVelocity.x = 0;
-    mVelocity.y = data_02080304[((u16) mSineAngle >> 4) * 2] >> 3;
-    mPos.y = mPos.y + mVelocity.y;
-    StartSquashOrPushOnContact();
-}
-
-void Floater::StartWaveInPlace() {
-    mRotation.mUnk_06 = 0;
-    mHandlerFunc = gAdvanceWaveInPlaceFunc;
-}
-
-void Floater::AdvanceFlyAwayThenPark() {
-    mSineAngle = mSineAngle + 0x200;
-    {
-        UnkStruct_02039208 t1 = func_02045b90(&mTargetPos, &mPos);
-        mVelocity = t1.func_02045b24(0x100);
-    }
-    func_ov127_020a2278_inline(&mPos, &mVelocity);
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    if ((mVelocity.x < 0 ? -mVelocity.x : mVelocity.x) < 32 && (mVelocity.y < 0 ? -mVelocity.y : mVelocity.y) < 32) {
-        EnterParkedState();
-    }
-}
-
-void Floater::StartFlyAway() {
-    if (mHandlerFunc == gNopHandlerFuncForStartFlyAway) {
-        return;
-    }
-    if (mHandlerFunc == gAdvanceSquashFuncForFlyAway) {
-        return;
-    }
+void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
     static UnkStruct_02039208 leftOffset(-0x100000, 0, 0);
     static UnkStruct_02039208 rightOffset(0x100000, 0, 0);
-    UnkStruct_02039208 t1;
-    if (mPos.x > 0) {
-        UnkStruct_02039208 rightTarget = func_02045bdc(&mPos, &rightOffset);
-        mTargetPos.x = rightTarget.x;
-        mTargetPos.y = rightTarget.y;
-        mTargetPos.z = rightTarget.z;
+    *(FloaterParams *) this = *params;
+    if (((const Floater *) this)->mHomePosX > 0) {
+        mPos.x = mHomePosX;
+        mPos.y = mHomePosY;
+        mPos.z = mHomePosZ;
+        func_ov127_020a2278_inline(&mPos, &rightOffset);
     } else {
-        UnkStruct_02039208 leftTarget = func_02045bdc(&mPos, &leftOffset);
-        mTargetPos.x = leftTarget.x;
-        mTargetPos.y = leftTarget.y;
-        mTargetPos.z = leftTarget.z;
+        mPos.x = mHomePosX;
+        mPos.y = mHomePosY;
+        mPos.z = mHomePosZ;
+        func_ov127_020a2278_inline(&mPos, &leftOffset);
     }
     mScaleFactors.x = 0x1400;
     mScaleFactors.y = 0x1400;
     mScaleFactors.z = 0x1400;
-    mHandlerFunc = gAdvanceFlyAwayThenParkFunc;
+    mScale = mStartScale;
+    mRotation.mUnk_06 = 0;
+    mTimer = 8;
+    mIsBumped = 0;
+    mHandlerFunc = gAdvanceApproachAtGameStartFunc;
+}
+
+void Floater::AdvanceApproachAtGameStart() {
+    mSineAngle = mSineAngle + 0x200;
+    mVelocity.x = MUL_FIXED12_ROUNDED(mHomePosX - mPos.x, 0x100);
+    mVelocity.y = MUL_FIXED12_ROUNDED(mHomePosY - mPos.y, 0x100);
+    mVelocity.z = MUL_FIXED12_ROUNDED(mHomePosZ - mPos.z, 0x100);
+    func_ov127_020a2278_inline(&mPos, &mVelocity);
+    if ((mVelocity.x < 0 ? -mVelocity.x : mVelocity.x) < 16 && (mVelocity.y < 0 ? -mVelocity.y : mVelocity.y) < 16) {
+        mPos.x = mHomePosX;
+        mPos.y = mHomePosY;
+        mPos.z = mHomePosZ;
+        switch (mPatternKind) {
+            case 0:
+                StartWaveInPlace();
+                break;
+            case 1:
+                StartWaveAcross();
+                break;
+            case 2:
+                StartReflectVertically();
+                break;
+            case 3:
+                StartReflectInFixedBox();
+                break;
+            case 4:
+                StartVShapeShuttle();
+                break;
+            case 5:
+                StartReflectInBounds();
+                break;
+            case 6:
+                StartDiagonalShuttleFalling();
+                break;
+            case 7:
+                StartDiagonalShuttleRising();
+                break;
+            case 8:
+                StartEdgesClockwise();
+                break;
+            case 9:
+                StartEdgesCounterclockwise();
+                break;
+            case 10:
+                StartDodge();
+                break;
+            default:
+                StartWaveInPlace();
+                break;
+        }
+    }
+    func_0204354c(&mTimer, 0, 1);
+    if (mTimer == 1) {
+        func_ov130_02123270(0x151, mPos.x + 0x80000);
+    }
+}
+
+void Floater::StartFromSideDuringPlay(const FloaterParams *params) {
+    static UnkStruct_02039208 leftOffset(-0x100000, 0, 0);
+    static UnkStruct_02039208 rightOffset(0x100000, 0, 0);
+    *(FloaterParams *) this = *params;
+    if (((const Floater *) this)->mHomePosX > 0) {
+        mPos.x = mHomePosX;
+        mPos.y = mHomePosY;
+        mPos.z = mHomePosZ;
+        func_ov127_020a2278_inline(&mPos, &rightOffset);
+    } else {
+        mPos.x = mHomePosX;
+        mPos.y = mHomePosY;
+        mPos.z = mHomePosZ;
+        func_ov127_020a2278_inline(&mPos, &leftOffset);
+    }
+    mTimer = 8;
+    mScaleFactors.x = 0x1400;
+    mScaleFactors.y = 0x1400;
+    mScaleFactors.z = 0x1400;
+    mScale = mStartScale;
+    mRotation.mUnk_06 = 0;
+    mIsBumped = 0;
+    mHandlerFunc = gAdvanceApproachDuringPlayFunc;
 }
 
 void Floater::AdvanceApproachDuringPlay() {
@@ -420,170 +400,192 @@ void Floater::AdvanceApproachDuringPlay() {
     }
 }
 
-void Floater::StartFromSideDuringPlay(const FloaterParams *params) {
+void Floater::StartFlyAway() {
+    if (mHandlerFunc == gNopHandlerFuncForStartFlyAway) {
+        return;
+    }
+    if (mHandlerFunc == gAdvanceSquashFuncForFlyAway) {
+        return;
+    }
     static UnkStruct_02039208 leftOffset(-0x100000, 0, 0);
     static UnkStruct_02039208 rightOffset(0x100000, 0, 0);
-    *(FloaterParams *) this = *params;
-    if (((const Floater *) this)->mHomePosX > 0) {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
-        func_ov127_020a2278_inline(&mPos, &rightOffset);
+    UnkStruct_02039208 t1;
+    if (mPos.x > 0) {
+        UnkStruct_02039208 rightTarget = func_02045bdc(&mPos, &rightOffset);
+        mTargetPos.x = rightTarget.x;
+        mTargetPos.y = rightTarget.y;
+        mTargetPos.z = rightTarget.z;
     } else {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
-        func_ov127_020a2278_inline(&mPos, &leftOffset);
+        UnkStruct_02039208 leftTarget = func_02045bdc(&mPos, &leftOffset);
+        mTargetPos.x = leftTarget.x;
+        mTargetPos.y = leftTarget.y;
+        mTargetPos.z = leftTarget.z;
     }
-    mTimer = 8;
     mScaleFactors.x = 0x1400;
     mScaleFactors.y = 0x1400;
     mScaleFactors.z = 0x1400;
-    mScale = mStartScale;
-    mRotation.mUnk_06 = 0;
-    mIsBumped = 0;
-    mHandlerFunc = gAdvanceApproachDuringPlayFunc;
+    mHandlerFunc = gAdvanceFlyAwayThenParkFunc;
 }
 
-void Floater::AdvanceApproachAtGameStart() {
+void Floater::AdvanceFlyAwayThenPark() {
     mSineAngle = mSineAngle + 0x200;
-    mVelocity.x = MUL_FIXED12_ROUNDED(mHomePosX - mPos.x, 0x100);
-    mVelocity.y = MUL_FIXED12_ROUNDED(mHomePosY - mPos.y, 0x100);
-    mVelocity.z = MUL_FIXED12_ROUNDED(mHomePosZ - mPos.z, 0x100);
+    {
+        UnkStruct_02039208 t1 = func_02045b90(&mTargetPos, &mPos);
+        mVelocity = t1.func_02045b24(0x100);
+    }
     func_ov127_020a2278_inline(&mPos, &mVelocity);
-    if ((mVelocity.x < 0 ? -mVelocity.x : mVelocity.x) < 16 && (mVelocity.y < 0 ? -mVelocity.y : mVelocity.y) < 16) {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
-        switch (mPatternKind) {
-            case 0:
-                StartWaveInPlace();
-                break;
-            case 1:
-                StartWaveAcross();
-                break;
-            case 2:
-                StartReflectVertically();
-                break;
-            case 3:
-                StartReflectInFixedBox();
-                break;
-            case 4:
-                StartVShapeShuttle();
-                break;
-            case 5:
-                StartReflectInBounds();
-                break;
-            case 6:
-                StartDiagonalShuttleFalling();
-                break;
-            case 7:
-                StartDiagonalShuttleRising();
-                break;
-            case 8:
-                StartEdgesClockwise();
-                break;
-            case 9:
-                StartEdgesCounterclockwise();
-                break;
-            case 10:
-                StartDodge();
-                break;
-            default:
-                StartWaveInPlace();
-                break;
-        }
-    }
-    func_0204354c(&mTimer, 0, 1);
-    if (mTimer == 1) {
-        func_ov130_02123270(0x151, mPos.x + 0x80000);
-    }
-}
-
-void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
-    static UnkStruct_02039208 leftOffset(-0x100000, 0, 0);
-    static UnkStruct_02039208 rightOffset(0x100000, 0, 0);
-    *(FloaterParams *) this = *params;
-    if (((const Floater *) this)->mHomePosX > 0) {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
-        func_ov127_020a2278_inline(&mPos, &rightOffset);
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
     } else {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
-        func_ov127_020a2278_inline(&mPos, &leftOffset);
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
     }
-    mScaleFactors.x = 0x1400;
-    mScaleFactors.y = 0x1400;
-    mScaleFactors.z = 0x1400;
-    mScale = mStartScale;
+    if ((mVelocity.x < 0 ? -mVelocity.x : mVelocity.x) < 32 && (mVelocity.y < 0 ? -mVelocity.y : mVelocity.y) < 32) {
+        EnterParkedState();
+    }
+}
+
+void Floater::StartWaveInPlace() {
     mRotation.mUnk_06 = 0;
-    mTimer = 8;
-    mIsBumped = 0;
-    mHandlerFunc = gAdvanceApproachAtGameStartFunc;
+    mHandlerFunc = gAdvanceWaveInPlaceFunc;
 }
 
-static inline BOOL func_ov127_020a3128_inline(u16 a, s32 b) {
-    return a == b;
+void Floater::AdvanceWaveInPlace() {
+    mSineAngle = mSineAngle + 0x200;
+    mVelocity.x = 0;
+    mVelocity.y = data_02080304[((u16) mSineAngle >> 4) * 2] >> 3;
+    mPos.y = mPos.y + mVelocity.y;
+    StartSquashOrPushOnContact();
 }
 
-BOOL Floater::TryInitModelAndAnimation() {
-    u16 c;
-    NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&gFloaterModelFile);
-    Unk0205a70c *anm = func_ov130_021249cc(&gFloaterAnmFile);
-    if (!mModel.func_ov130_021252a4(modelResource, anm, 0, 0, 0)) {
-        return 0;
+void Floater::StartWaveAcross() {
+    mVelocity.x = 0x800;
+    mVelocity.y = 0;
+    mVelocity.z = 0;
+    mHandlerFunc = gAdvanceWaveAcrossFunc;
+}
+
+
+
+void Floater::AdvanceWaveAcross() {
+    mSineAngle = mSineAngle + 0x200;
+    mVelocity.y = data_02080304[((u16) mSineAngle >> 4) * 2] >> 3;
+    func_ov127_020a2278_inline(&mPos, &mVelocity);
+    if (mVelocity.x < 0 && mPos.x < -0x68000) {
+        mVelocity.x = -mVelocity.x;
+    } else if (mVelocity.x > 0 && mPos.x > 0x68000) {
+        mVelocity.x = -mVelocity.x;
     }
-    mModel.func_ov130_021251b0(anm, 0, 0, 0x800, 0);
-    NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mUnk_58, 2);
-    c = data_0208b61c->mUnk_0c;
-    if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {
-        NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x63ff);
-        NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, 0x6214);
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+    } else {
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
     }
-    RefreshModelMatrix();
-    EnterParkedState();
-    return 1;
+    StartSquashOrPushOnContact();
 }
 
-Floater::~Floater() {
-    func_0204430c(&gFloaterModelFile);
-    func_0204430c(&gFloaterAnmFile);
+void Floater::StartReflectVertically() {
+    mVelocity.x = 0;
+    mVelocity.y = 0x800;
+    mVelocity.z = 0;
+    mHandlerFunc = gAdvanceReflectVerticallyFunc;
+    mRotation.mUnk_06 = 0;
 }
 
-Floater::Floater() {}
-
-void RefreshCharacterSpeedsFromSquared(s32 squared) {
-    s32 root;
-    if (squared > 0x3000) {
-        squared = 0x3000;
+void Floater::AdvanceReflectVertically() {
+    if (mPos.y < mHomePosY + mBoundsMinY && mVelocity.y < 0) {
+        mVelocity.y = -mVelocity.y;
+        mSineAngle = 0;
+    } else if (mPos.y > mHomePosY + mBoundsMaxY && mVelocity.y > 0) {
+        mVelocity.y = -mVelocity.y;
+        mSineAngle = 0;
     }
-    root = FX_Sqrt(squared);
-    gMaxFallVelocityY = MUL_FIXED12_ROUNDED(root, -0x2400);
-    gFallGravity = MUL_FIXED12_ROUNDED(squared, 0xe0);
-    gLaunchVelocityY = MUL_FIXED12_ROUNDED(root, 0x4c00);
-    gLaunchVelocityXPerPixel = MUL_FIXED12_ROUNDED(root, 0x200);
-    gStartVelocityXFactor = MUL_FIXED12_ROUNDED(root, 0x180);
-    gRequestLaunchVelocityY = MUL_FIXED12_ROUNDED(root, 0x5000);
+    func_ov127_020a2278_inline(&mPos, &mVelocity);
+    StartSquashOrPushOnContact();
 }
 
-void DrawCharactersAndFallMarkers() {
-    s32 i;
-    for (i = 0; i < gCharacterTotal; i++) {
-        gCharacterArray[i].DrawModelAndIndicator();
-    }
-    DrawFallMarkers();
+void Floater::StartReflectInFixedBox() {
+    mRotation.mUnk_06 = 0;
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mHandlerFunc = gAdvanceReflectInFixedBoxFunc;
 }
 
-void AdvanceCharactersAndFallMarkers() {
-    s32 i;
-    gIndicatorAngle = gIndicatorAngle + 0x800;
-    for (i = 0; i < gCharacterTotal; i++) {
-        gCharacterArray[i].AdvanceHandlerAndMove();
+void Floater::AdvanceReflectInFixedBox() {
+    if (mPos.y < mHomePosY && mVelocity.y < 0) {
+        mVelocity.y = -mVelocity.y;
+        mSineAngle = 0;
+    } else if (mPos.y > mHomePosY + 0x60000 && mVelocity.y > 0) {
+        mVelocity.y = -mVelocity.y;
+        mSineAngle = 0;
     }
-    AdvanceFallMarkers();
+    if (mPos.x < mHomePosX - 0x60000 && mVelocity.x < 0) {
+        mVelocity.x = -mVelocity.x;
+        mSineAngle = 0;
+    } else if (mPos.x > mHomePosX + 0x60000 && mVelocity.x > 0) {
+        mVelocity.x = -mVelocity.x;
+        mSineAngle = 0;
+    }
+    func_ov127_020a2278_inline(&mPos, &mVelocity);
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+    } else {
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
+    }
+    StartSquashOrPushOnContact();
+}
+
+void Floater::StartVShapeShuttle() {
+    s32 distanceToLeft;
+    s32 distanceToRight;
+    s32 distanceToMiddle;
+    mRotation.mUnk_06 = 0;
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mSpeed = func_ov127_020a2064_inline(&mVelocity);
+    UnkStruct_02039208 leftCorner(mBoundsMinX, mBoundsMaxY, 0);
+    UnkStruct_02039208 rightCorner(mBoundsMaxX, mBoundsMaxY, 0);
+    UnkStruct_02039208 bottomMiddle((mBoundsMinX + mBoundsMaxX) >> 1, mBoundsMinY, 0);
+    {
+        UnkStruct_02039208 toLeftCorner = func_02045b90(&leftCorner, &mPos);
+        distanceToLeft = VEC_Mag((Vec3 *) ((u8 *) &toLeftCorner + 4));
+    }
+    {
+        UnkStruct_02039208 toRightCorner = func_02045b90(&rightCorner, &mPos);
+        distanceToRight = VEC_Mag((Vec3 *) ((u8 *) &toRightCorner + 4));
+    }
+    {
+        UnkStruct_02039208 toBottomMiddle = func_02045b90(&bottomMiddle, &mPos);
+        distanceToMiddle = VEC_Mag((Vec3 *) ((u8 *) &toBottomMiddle + 4));
+    }
+    if (distanceToMiddle < distanceToRight && distanceToMiddle < distanceToLeft) {
+        mTargetPos.x = bottomMiddle.x;
+        mTargetPos.y = bottomMiddle.y;
+        mTargetPos.z = bottomMiddle.z;
+    } else if (distanceToRight < distanceToLeft) {
+        mTargetPos.x = rightCorner.x;
+        mTargetPos.y = rightCorner.y;
+        mTargetPos.z = rightCorner.z;
+    } else {
+        mTargetPos.x = leftCorner.x;
+        mTargetPos.y = leftCorner.y;
+        mTargetPos.z = leftCorner.z;
+    }
+    {
+        UnkStruct_02039208 toTarget = func_02045b90(&mTargetPos, &mPos);
+        mVelocity.x = toTarget.x;
+        mVelocity.y = toTarget.y;
+        mVelocity.z = toTarget.z;
+    }
+    if (mVelocity.func_020458b0() == 0) {
+        mVelocity.x = mStartVelocityX;
+        mVelocity.y = mStartVelocityY;
+        mVelocity.z = mStartVelocityZ;
+    } else {
+        mVelocity.func_02045abc(mSpeed);
+    }
+    mHandlerFunc = gAdvanceVShapeShuttleFunc;
 }
 
 static inline void func_ov127_020a1440_inline(UnkStruct_02039208 *a, Vec3 *b) {
@@ -594,84 +596,330 @@ static inline s32 func_ov127_020a1878_inline(UnkStruct_02039208 *a) {
     return VEC_Mag(a);
 }
 
-void Floater::AddScoreAndPark() {
-    s32 screenColumn;
-    s32 screenRow;
-    Unk02021bf0 *firstCreated;
-    Unk02021bf0 *secondCreated;
-    s32 c;
-    Camera *camera;
-    u16 d;
-    {
-        UnkStruct_02039208 firstCreatePos(mPos.x, mPos.y, mPos.z);
-        firstCreated = func_02022b64(9, &firstCreatePos);
-    }
-    {
-        UnkStruct_02039208 secondCreatePos(mPos.x, mPos.y, mPos.z);
-        secondCreated = func_02022b64(10, &secondCreatePos);
-    }
-    c = (mScale << 28) >> 16;
-    if (firstCreated) {
-        firstCreated->mUnk_70 = c;
-    }
-    if (secondCreated) {
-        firstCreated->mUnk_70 = c;
-    }
-    func_02043464(&gActiveFloaterCount, 0, 1);
-    func_02043464((s32 *) &gScore, 0x270f, 1);
-    if (gIsScorePopupEnabled) {
-        d = data_0208b61c->mUnk_0c;
-        if (mPos.y > 0) {
-            camera = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : data_ov128_0210439c;
-            camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
-            screenRow = screenRow - (GetScreenGap() + 192);
+void Floater::AdvanceVShapeShuttle() {
+    BOOL hasReachedTargetHorizontal;
+    BOOL hasReachedTargetVertical;
+    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
+    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
+    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
+        if (mVelocity.x > 0) {
+            mTargetPos.x = mBoundsMaxX;
+            mTargetPos.y = mBoundsMaxY;
         } else {
-            camera = (u16) (d + 0xfe99) <= 1 ? gFirstCamera : data_ov128_0210438c;
-            camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
+            mTargetPos.x = mBoundsMinX;
+            mTargetPos.y = mBoundsMaxY;
         }
-        screenRow = screenRow - 32;
-        if (func_0202334c(d)) {
-            AddNumberPopup(screenColumn << 12, screenRow << 12, (s16) gScore);
+        {
+            UnkStruct_02039208 towardCorner = func_02045b90(&mTargetPos, &mPos);
+            mVelocity.x = towardCorner.x;
+            mVelocity.y = towardCorner.y;
+            mVelocity.z = towardCorner.z;
         }
+        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        mVelocity.func_02045abc(mSpeed);
+        mSineAngle = 0;
+    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
+        mTargetPos.x = (mBoundsMinX + mBoundsMaxX) >> 1;
+        mTargetPos.y = mBoundsMinY;
+        {
+            UnkStruct_02039208 towardMiddle = func_02045b90(&mTargetPos, &mPos);
+            mVelocity.x = towardMiddle.x;
+            mVelocity.y = towardMiddle.y;
+            mVelocity.z = towardMiddle.z;
+        }
+        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        mVelocity.func_02045abc(mSpeed);
+        mSineAngle = 0;
     }
-    EnterParkedState();
-}
-
-void Floater::AdvanceSquash() {
-    s32 tableIndex;
-    s32 squashWidth;
-    s32 squashHeight;
-    if (mSineAngle < 0x4000) {
-        mSineAngle = mSineAngle + 0x400;
-        tableIndex = (u16) mSineAngle >> 4;
-        squashWidth = MUL_FIXED12_ROUNDED((data_02080304[tableIndex * 2] >> 1) + 0x1000, 0x1400);
-        mScaleFactors.x = squashWidth;
-        squashHeight = MUL_FIXED12_ROUNDED((data_02080304[tableIndex * 2 + 1] >> 1) + 0x800, 0x1400);
-        mScaleFactors.y = squashHeight;
-        mScaleFactors.z = squashWidth;
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
     } else {
-        func_ov130_02123270(0x153, mPos.x + 0x80000);
-        AddScoreAndPark();
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
     }
+    StartSquashOrPushOnContact();
 }
 
-void Floater::StartSquash() {
-    s32 screenColumn;
-    s32 screenRow;
-    mSineAngle = 0;
-    func_ov130_02123270(0x154, mPos.x + 0x80000);
-    if ((u16) (data_0208b61c->mUnk_0c + 0xfe99) <= 1) {
-        gFirstCamera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
-        UnkStruct_020391e8 screenPos(screenColumn << 12, screenRow << 12);
-        screenPos.StartCounterAddToken(mContactPlayerIndex, 1);
+void Floater::StartReflectInBounds() {
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mHandlerFunc = gAdvanceReflectInBoundsFunc;
+}
+
+void Floater::AdvanceReflectInBounds() {
+    s32 horizontalVelocity;
+    s32 verticalVelocity;
+    horizontalVelocity = mVelocity.x;
+    if (horizontalVelocity < 0 && mPos.x < mHomePosX + mBoundsMinX) {
+        mVelocity.x = -horizontalVelocity;
+    } else if (horizontalVelocity > 0 && mPos.x > mHomePosX + mBoundsMaxX) {
+        mVelocity.x = -horizontalVelocity;
     }
-    mHandlerFunc = gAdvanceSquashFunc;
+    verticalVelocity = mVelocity.y;
+    if (verticalVelocity < 0 && mPos.y < mHomePosY + mBoundsMinY) {
+        mVelocity.y = -verticalVelocity;
+    } else if (verticalVelocity > 0 && mPos.y > mHomePosY + mBoundsMaxY) {
+        mVelocity.y = -verticalVelocity;
+    }
+    func_ov127_020a1440_inline(&mPos, &mVelocity);
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+    } else {
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
+    }
+    StartSquashOrPushOnContact();
 }
 
 static inline void func_ov127_020a0f94_inline(UnkStruct_02039208 *a, Vec3 *b) {
     a->x = b->x;
     a->y = b->y;
     a->z = b->z;
+}
+
+void Floater::StartDiagonalShuttleFalling() {
+    s32 distanceToFirstCorner;
+    s32 distanceToSecondCorner;
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mSpeed = func_ov127_020a1878_inline(&mVelocity);
+    mRotation.mUnk_06 = 0;
+    UnkStruct_02039208 firstCorner(mBoundsMinX, mBoundsMaxY, 0);
+    UnkStruct_02039208 secondCorner(mBoundsMaxX, mBoundsMinY, 0);
+    {
+        UnkStruct_02039208 toFirstCorner = func_02045b90(&firstCorner, &mPos);
+        distanceToFirstCorner = VEC_Mag((Vec3 *) ((u8 *) &toFirstCorner + 4));
+    }
+    {
+        UnkStruct_02039208 toSecondCorner = func_02045b90(&secondCorner, &mPos);
+        distanceToSecondCorner = VEC_Mag((Vec3 *) ((u8 *) &toSecondCorner + 4));
+    }
+    if (distanceToSecondCorner < distanceToFirstCorner) {
+        mTargetPos.x = firstCorner.x;
+        mTargetPos.y = firstCorner.y;
+        mTargetPos.z = firstCorner.z;
+    } else {
+        mTargetPos.x = secondCorner.x;
+        mTargetPos.y = secondCorner.y;
+        mTargetPos.z = secondCorner.z;
+    }
+    {
+        UnkStruct_02039208 toTarget = func_02045b90(&mTargetPos, &mPos);
+        mVelocity.x = toTarget.x;
+        mVelocity.y = toTarget.y;
+        mVelocity.z = toTarget.z;
+    }
+    if (!mVelocity.func_020458b0()) {
+        mVelocity.x = mStartVelocityX;
+        mVelocity.y = mStartVelocityY;
+        mVelocity.z = mStartVelocityZ;
+    } else {
+        mVelocity.func_02045abc(mSpeed);
+    }
+    mHandlerFunc = gAdvanceDiagonalShuttleFallingFunc;
+}
+
+void Floater::AdvanceDiagonalShuttleFalling() {
+    BOOL hasReachedTargetHorizontal;
+    BOOL hasReachedTargetVertical;
+    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
+    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
+    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
+        mTargetPos.x = mBoundsMinX;
+        mTargetPos.y = mBoundsMaxY;
+        {
+            UnkStruct_02039208 towardFirstTarget = func_02045b90(&mTargetPos, &mPos);
+            mVelocity.x = towardFirstTarget.x;
+            mVelocity.y = towardFirstTarget.y;
+            mVelocity.z = towardFirstTarget.z;
+        }
+        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        mVelocity.func_02045abc(mSpeed);
+        mSineAngle = 0;
+    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
+        mTargetPos.x = mBoundsMaxX;
+        mTargetPos.y = mBoundsMinY;
+        {
+            UnkStruct_02039208 towardSecondTarget = func_02045b90(&mTargetPos, &mPos);
+            mVelocity.x = towardSecondTarget.x;
+            mVelocity.y = towardSecondTarget.y;
+            mVelocity.z = towardSecondTarget.z;
+        }
+        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        mVelocity.func_02045abc(mSpeed);
+        mSineAngle = 0;
+    }
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+    } else {
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
+    }
+    StartSquashOrPushOnContact();
+}
+
+void Floater::StartDiagonalShuttleRising() {
+    s32 distanceToMaxCorner;
+    s32 distanceToMinCorner;
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mSpeed = func_ov127_020a1878_inline(&mVelocity);
+    mRotation.mUnk_06 = 0;
+    UnkStruct_02039208 maxCorner(mBoundsMaxX, mBoundsMaxY, 0);
+    UnkStruct_02039208 minCorner(mBoundsMinX, mBoundsMinY, 0);
+    {
+        UnkStruct_02039208 toMaxCorner = func_02045b90(&maxCorner, &mPos);
+        distanceToMaxCorner = VEC_Mag((Vec3 *) ((u8 *) &toMaxCorner + 4));
+    }
+    {
+        UnkStruct_02039208 toMinCorner = func_02045b90(&minCorner, &mPos);
+        distanceToMinCorner = VEC_Mag((Vec3 *) ((u8 *) &toMinCorner + 4));
+    }
+    if (distanceToMinCorner < distanceToMaxCorner) {
+        mTargetPos.x = maxCorner.x;
+        mTargetPos.y = maxCorner.y;
+        mTargetPos.z = maxCorner.z;
+    } else {
+        mTargetPos.x = minCorner.x;
+        mTargetPos.y = minCorner.y;
+        mTargetPos.z = minCorner.z;
+    }
+    {
+        UnkStruct_02039208 toTarget = func_02045b90(&mTargetPos, &mPos);
+        mVelocity.x = toTarget.x;
+        mVelocity.y = toTarget.y;
+        mVelocity.z = toTarget.z;
+    }
+    if (!mVelocity.func_020458b0()) {
+        mVelocity.x = mStartVelocityX;
+        mVelocity.y = mStartVelocityY;
+        mVelocity.z = mStartVelocityZ;
+    } else {
+        mVelocity.func_02045abc(mSpeed);
+    }
+    mHandlerFunc = gAdvanceDiagonalShuttleRisingFunc;
+}
+
+void Floater::AdvanceDiagonalShuttleRising() {
+    BOOL hasReachedTargetHorizontal;
+    BOOL hasReachedTargetVertical;
+    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
+    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
+    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
+        mTargetPos.x = mBoundsMaxX;
+        mTargetPos.y = mBoundsMaxY;
+        {
+            UnkStruct_02039208 towardMinCorner = func_02045b90(&mTargetPos, &mPos);
+            mVelocity.x = towardMinCorner.x;
+            mVelocity.y = towardMinCorner.y;
+            mVelocity.z = towardMinCorner.z;
+        }
+        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        mVelocity.func_02045abc(mSpeed);
+        mSineAngle = 0;
+    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
+        mTargetPos.x = mBoundsMinX;
+        mTargetPos.y = mBoundsMinY;
+        {
+            UnkStruct_02039208 towardMaxCorner = func_02045b90(&mTargetPos, &mPos);
+            mVelocity.x = towardMaxCorner.x;
+            mVelocity.y = towardMaxCorner.y;
+            mVelocity.z = towardMaxCorner.z;
+        }
+        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
+        mVelocity.func_02045abc(mSpeed);
+        mSineAngle = 0;
+    }
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+    } else {
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
+    }
+    StartSquashOrPushOnContact();
+}
+
+void Floater::StartEdgesClockwise() {
+    mRotation.mUnk_06 = 0;
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mHandlerFunc = gAdvanceEdgesClockwiseFunc;
+}
+
+void Floater::AdvanceEdgesClockwise() {
+    s32 horizontalVelocity;
+    s32 verticalVelocity;
+    horizontalVelocity = mVelocity.x;
+    if (horizontalVelocity < 0 && mPos.x < -0x68000) {
+        mVelocity.y = -horizontalVelocity;
+        mVelocity.x = 0;
+    } else if (horizontalVelocity > 0 && mPos.x > 0x68000) {
+        mVelocity.y = -horizontalVelocity;
+        mVelocity.x = 0;
+    }
+    verticalVelocity = mVelocity.y;
+    if (verticalVelocity < 0 && mPos.y < 0x20000) {
+        mVelocity.x = verticalVelocity;
+        mVelocity.y = 0;
+    } else if (verticalVelocity > 0 && mPos.y > 0xc0000) {
+        mVelocity.x = verticalVelocity;
+        mVelocity.y = 0;
+    }
+    func_ov127_020a1440_inline(&mPos, &mVelocity);
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+    } else {
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
+    }
+    StartSquashOrPushOnContact();
+}
+
+void Floater::StartEdgesCounterclockwise() {
+    mRotation.mUnk_06 = 0;
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mHandlerFunc = gAdvanceEdgesCounterclockwiseFunc;
+}
+
+void Floater::AdvanceEdgesCounterclockwise() {
+    s32 horizontalVelocity;
+    s32 verticalVelocity;
+    horizontalVelocity = mVelocity.x;
+    if (horizontalVelocity < 0 && mPos.x < -0x68000) {
+        mVelocity.y = horizontalVelocity;
+        mVelocity.x = 0;
+    } else if (horizontalVelocity > 0 && mPos.x > 0x68000) {
+        mVelocity.y = horizontalVelocity;
+        mVelocity.x = 0;
+    }
+    verticalVelocity = mVelocity.y;
+    if (verticalVelocity < 0 && mPos.y < -0xc8000) {
+        mVelocity.x = -verticalVelocity;
+        mVelocity.y = 0;
+    } else if (verticalVelocity > 0 && mPos.y > -0x20000) {
+        mVelocity.x = -verticalVelocity;
+        mVelocity.y = 0;
+    }
+    func_ov127_020a1440_inline(&mPos, &mVelocity);
+    if (mVelocity.x > 0) {
+        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+    } else {
+        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
+    }
+    StartSquashOrPushOnContact();
+}
+
+void Floater::StartDodge() {
+    mRotation.mUnk_06 = 0;
+    mTimer = ((func_0200e6a4() * 45) >> 12) + 15;
+    mTargetPos.x = mPos.x;
+    mTargetPos.y = mPos.y;
+    mTargetPos.z = mPos.z;
+    mVelocity.x = mStartVelocityX;
+    mVelocity.y = mStartVelocityY;
+    mVelocity.z = mStartVelocityZ;
+    mHandlerFunc = gAdvanceDodgeFunc;
 }
 
 void Floater::AdvanceDodge() {
@@ -777,378 +1025,104 @@ void Floater::AdvanceDodge() {
     StartSquashOrPushOnContact();
 }
 
-void Floater::StartDodge() {
-    mRotation.mUnk_06 = 0;
-    mTimer = ((func_0200e6a4() * 45) >> 12) + 15;
-    mTargetPos.x = mPos.x;
-    mTargetPos.y = mPos.y;
-    mTargetPos.z = mPos.z;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = gAdvanceDodgeFunc;
+void Floater::StartSquash() {
+    s32 screenColumn;
+    s32 screenRow;
+    mSineAngle = 0;
+    func_ov130_02123270(0x154, mPos.x + 0x80000);
+    if ((u16) (data_0208b61c->mUnk_0c + 0xfe99) <= 1) {
+        gFirstCamera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
+        UnkStruct_020391e8 screenPos(screenColumn << 12, screenRow << 12);
+        screenPos.StartCounterAddToken(mContactPlayerIndex, 1);
+    }
+    mHandlerFunc = gAdvanceSquashFunc;
 }
 
-void Floater::AdvanceEdgesCounterclockwise() {
-    s32 horizontalVelocity;
-    s32 verticalVelocity;
-    horizontalVelocity = mVelocity.x;
-    if (horizontalVelocity < 0 && mPos.x < -0x68000) {
-        mVelocity.y = horizontalVelocity;
-        mVelocity.x = 0;
-    } else if (horizontalVelocity > 0 && mPos.x > 0x68000) {
-        mVelocity.y = horizontalVelocity;
-        mVelocity.x = 0;
-    }
-    verticalVelocity = mVelocity.y;
-    if (verticalVelocity < 0 && mPos.y < -0xc8000) {
-        mVelocity.x = -verticalVelocity;
-        mVelocity.y = 0;
-    } else if (verticalVelocity > 0 && mPos.y > -0x20000) {
-        mVelocity.x = -verticalVelocity;
-        mVelocity.y = 0;
-    }
-    func_ov127_020a1440_inline(&mPos, &mVelocity);
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
+void Floater::AdvanceSquash() {
+    s32 tableIndex;
+    s32 squashWidth;
+    s32 squashHeight;
+    if (mSineAngle < 0x4000) {
+        mSineAngle = mSineAngle + 0x400;
+        tableIndex = (u16) mSineAngle >> 4;
+        squashWidth = MUL_FIXED12_ROUNDED((data_02080304[tableIndex * 2] >> 1) + 0x1000, 0x1400);
+        mScaleFactors.x = squashWidth;
+        squashHeight = MUL_FIXED12_ROUNDED((data_02080304[tableIndex * 2 + 1] >> 1) + 0x800, 0x1400);
+        mScaleFactors.y = squashHeight;
+        mScaleFactors.z = squashWidth;
     } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
+        func_ov130_02123270(0x153, mPos.x + 0x80000);
+        AddScoreAndPark();
     }
-    StartSquashOrPushOnContact();
 }
 
-void Floater::StartEdgesCounterclockwise() {
-    mRotation.mUnk_06 = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = gAdvanceEdgesCounterclockwiseFunc;
-}
-
-void Floater::AdvanceEdgesClockwise() {
-    s32 horizontalVelocity;
-    s32 verticalVelocity;
-    horizontalVelocity = mVelocity.x;
-    if (horizontalVelocity < 0 && mPos.x < -0x68000) {
-        mVelocity.y = -horizontalVelocity;
-        mVelocity.x = 0;
-    } else if (horizontalVelocity > 0 && mPos.x > 0x68000) {
-        mVelocity.y = -horizontalVelocity;
-        mVelocity.x = 0;
-    }
-    verticalVelocity = mVelocity.y;
-    if (verticalVelocity < 0 && mPos.y < 0x20000) {
-        mVelocity.x = verticalVelocity;
-        mVelocity.y = 0;
-    } else if (verticalVelocity > 0 && mPos.y > 0xc0000) {
-        mVelocity.x = verticalVelocity;
-        mVelocity.y = 0;
-    }
-    func_ov127_020a1440_inline(&mPos, &mVelocity);
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    StartSquashOrPushOnContact();
-}
-
-void Floater::StartEdgesClockwise() {
-    mRotation.mUnk_06 = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = gAdvanceEdgesClockwiseFunc;
-}
-
-void Floater::AdvanceDiagonalShuttleRising() {
-    BOOL hasReachedTargetHorizontal;
-    BOOL hasReachedTargetVertical;
-    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
-    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
-    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
-        mTargetPos.x = mBoundsMaxX;
-        mTargetPos.y = mBoundsMaxY;
-        {
-            UnkStruct_02039208 towardMinCorner = func_02045b90(&mTargetPos, &mPos);
-            mVelocity.x = towardMinCorner.x;
-            mVelocity.y = towardMinCorner.y;
-            mVelocity.z = towardMinCorner.z;
-        }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
-        mVelocity.func_02045abc(mSpeed);
-        mSineAngle = 0;
-    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
-        mTargetPos.x = mBoundsMinX;
-        mTargetPos.y = mBoundsMinY;
-        {
-            UnkStruct_02039208 towardMaxCorner = func_02045b90(&mTargetPos, &mPos);
-            mVelocity.x = towardMaxCorner.x;
-            mVelocity.y = towardMaxCorner.y;
-            mVelocity.z = towardMaxCorner.z;
-        }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
-        mVelocity.func_02045abc(mSpeed);
-        mSineAngle = 0;
-    }
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    StartSquashOrPushOnContact();
-}
-
-void Floater::StartDiagonalShuttleRising() {
-    s32 distanceToMaxCorner;
-    s32 distanceToMinCorner;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mSpeed = func_ov127_020a1878_inline(&mVelocity);
-    mRotation.mUnk_06 = 0;
-    UnkStruct_02039208 maxCorner(mBoundsMaxX, mBoundsMaxY, 0);
-    UnkStruct_02039208 minCorner(mBoundsMinX, mBoundsMinY, 0);
+void Floater::AddScoreAndPark() {
+    s32 screenColumn;
+    s32 screenRow;
+    Unk02021bf0 *firstCreated;
+    Unk02021bf0 *secondCreated;
+    s32 c;
+    Camera *camera;
+    u16 d;
     {
-        UnkStruct_02039208 toMaxCorner = func_02045b90(&maxCorner, &mPos);
-        distanceToMaxCorner = VEC_Mag((Vec3 *) ((u8 *) &toMaxCorner + 4));
+        UnkStruct_02039208 firstCreatePos(mPos.x, mPos.y, mPos.z);
+        firstCreated = func_02022b64(9, &firstCreatePos);
     }
     {
-        UnkStruct_02039208 toMinCorner = func_02045b90(&minCorner, &mPos);
-        distanceToMinCorner = VEC_Mag((Vec3 *) ((u8 *) &toMinCorner + 4));
+        UnkStruct_02039208 secondCreatePos(mPos.x, mPos.y, mPos.z);
+        secondCreated = func_02022b64(10, &secondCreatePos);
     }
-    if (distanceToMinCorner < distanceToMaxCorner) {
-        mTargetPos.x = maxCorner.x;
-        mTargetPos.y = maxCorner.y;
-        mTargetPos.z = maxCorner.z;
-    } else {
-        mTargetPos.x = minCorner.x;
-        mTargetPos.y = minCorner.y;
-        mTargetPos.z = minCorner.z;
+    c = (mScale << 28) >> 16;
+    if (firstCreated) {
+        firstCreated->mUnk_70 = c;
     }
-    {
-        UnkStruct_02039208 toTarget = func_02045b90(&mTargetPos, &mPos);
-        mVelocity.x = toTarget.x;
-        mVelocity.y = toTarget.y;
-        mVelocity.z = toTarget.z;
+    if (secondCreated) {
+        firstCreated->mUnk_70 = c;
     }
-    if (!mVelocity.func_020458b0()) {
-        mVelocity.x = mStartVelocityX;
-        mVelocity.y = mStartVelocityY;
-        mVelocity.z = mStartVelocityZ;
-    } else {
-        mVelocity.func_02045abc(mSpeed);
-    }
-    mHandlerFunc = gAdvanceDiagonalShuttleRisingFunc;
-}
-
-void Floater::AdvanceDiagonalShuttleFalling() {
-    BOOL hasReachedTargetHorizontal;
-    BOOL hasReachedTargetVertical;
-    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
-    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
-    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
-        mTargetPos.x = mBoundsMinX;
-        mTargetPos.y = mBoundsMaxY;
-        {
-            UnkStruct_02039208 towardFirstTarget = func_02045b90(&mTargetPos, &mPos);
-            mVelocity.x = towardFirstTarget.x;
-            mVelocity.y = towardFirstTarget.y;
-            mVelocity.z = towardFirstTarget.z;
-        }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
-        mVelocity.func_02045abc(mSpeed);
-        mSineAngle = 0;
-    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
-        mTargetPos.x = mBoundsMaxX;
-        mTargetPos.y = mBoundsMinY;
-        {
-            UnkStruct_02039208 towardSecondTarget = func_02045b90(&mTargetPos, &mPos);
-            mVelocity.x = towardSecondTarget.x;
-            mVelocity.y = towardSecondTarget.y;
-            mVelocity.z = towardSecondTarget.z;
-        }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
-        mVelocity.func_02045abc(mSpeed);
-        mSineAngle = 0;
-    }
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    StartSquashOrPushOnContact();
-}
-
-void Floater::StartDiagonalShuttleFalling() {
-    s32 distanceToFirstCorner;
-    s32 distanceToSecondCorner;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mSpeed = func_ov127_020a1878_inline(&mVelocity);
-    mRotation.mUnk_06 = 0;
-    UnkStruct_02039208 firstCorner(mBoundsMinX, mBoundsMaxY, 0);
-    UnkStruct_02039208 secondCorner(mBoundsMaxX, mBoundsMinY, 0);
-    {
-        UnkStruct_02039208 toFirstCorner = func_02045b90(&firstCorner, &mPos);
-        distanceToFirstCorner = VEC_Mag((Vec3 *) ((u8 *) &toFirstCorner + 4));
-    }
-    {
-        UnkStruct_02039208 toSecondCorner = func_02045b90(&secondCorner, &mPos);
-        distanceToSecondCorner = VEC_Mag((Vec3 *) ((u8 *) &toSecondCorner + 4));
-    }
-    if (distanceToSecondCorner < distanceToFirstCorner) {
-        mTargetPos.x = firstCorner.x;
-        mTargetPos.y = firstCorner.y;
-        mTargetPos.z = firstCorner.z;
-    } else {
-        mTargetPos.x = secondCorner.x;
-        mTargetPos.y = secondCorner.y;
-        mTargetPos.z = secondCorner.z;
-    }
-    {
-        UnkStruct_02039208 toTarget = func_02045b90(&mTargetPos, &mPos);
-        mVelocity.x = toTarget.x;
-        mVelocity.y = toTarget.y;
-        mVelocity.z = toTarget.z;
-    }
-    if (!mVelocity.func_020458b0()) {
-        mVelocity.x = mStartVelocityX;
-        mVelocity.y = mStartVelocityY;
-        mVelocity.z = mStartVelocityZ;
-    } else {
-        mVelocity.func_02045abc(mSpeed);
-    }
-    mHandlerFunc = gAdvanceDiagonalShuttleFallingFunc;
-}
-
-void Floater::AdvanceReflectInBounds() {
-    s32 horizontalVelocity;
-    s32 verticalVelocity;
-    horizontalVelocity = mVelocity.x;
-    if (horizontalVelocity < 0 && mPos.x < mHomePosX + mBoundsMinX) {
-        mVelocity.x = -horizontalVelocity;
-    } else if (horizontalVelocity > 0 && mPos.x > mHomePosX + mBoundsMaxX) {
-        mVelocity.x = -horizontalVelocity;
-    }
-    verticalVelocity = mVelocity.y;
-    if (verticalVelocity < 0 && mPos.y < mHomePosY + mBoundsMinY) {
-        mVelocity.y = -verticalVelocity;
-    } else if (verticalVelocity > 0 && mPos.y > mHomePosY + mBoundsMaxY) {
-        mVelocity.y = -verticalVelocity;
-    }
-    func_ov127_020a1440_inline(&mPos, &mVelocity);
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    StartSquashOrPushOnContact();
-}
-
-void Floater::StartReflectInBounds() {
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
-    mHandlerFunc = gAdvanceReflectInBoundsFunc;
-}
-
-void Floater::AdvanceVShapeShuttle() {
-    BOOL hasReachedTargetHorizontal;
-    BOOL hasReachedTargetVertical;
-    hasReachedTargetHorizontal = func_02043464(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
-    hasReachedTargetVertical = func_02043464(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
-    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
-        if (mVelocity.x > 0) {
-            mTargetPos.x = mBoundsMaxX;
-            mTargetPos.y = mBoundsMaxY;
+    func_02043464(&gActiveFloaterCount, 0, 1);
+    func_02043464((s32 *) &gScore, 0x270f, 1);
+    if (gIsScorePopupEnabled) {
+        d = data_0208b61c->mUnk_0c;
+        if (mPos.y > 0) {
+            camera = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : data_ov128_0210439c;
+            camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
+            screenRow = screenRow - (GetScreenGap() + 192);
         } else {
-            mTargetPos.x = mBoundsMinX;
-            mTargetPos.y = mBoundsMaxY;
+            camera = (u16) (d + 0xfe99) <= 1 ? gFirstCamera : data_ov128_0210438c;
+            camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         }
-        {
-            UnkStruct_02039208 towardCorner = func_02045b90(&mTargetPos, &mPos);
-            mVelocity.x = towardCorner.x;
-            mVelocity.y = towardCorner.y;
-            mVelocity.z = towardCorner.z;
+        screenRow = screenRow - 32;
+        if (func_0202334c(d)) {
+            AddNumberPopup(screenColumn << 12, screenRow << 12, (s16) gScore);
         }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
-        mVelocity.func_02045abc(mSpeed);
-        mSineAngle = 0;
-    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
-        mTargetPos.x = (mBoundsMinX + mBoundsMaxX) >> 1;
-        mTargetPos.y = mBoundsMinY;
-        {
-            UnkStruct_02039208 towardMiddle = func_02045b90(&mTargetPos, &mPos);
-            mVelocity.x = towardMiddle.x;
-            mVelocity.y = towardMiddle.y;
-            mVelocity.z = towardMiddle.z;
-        }
-        { UnkStruct_02039208 u = mVelocity.func_02045908(); }
-        mVelocity.func_02045abc(mSpeed);
-        mSineAngle = 0;
     }
-    if (mVelocity.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 0x3000, 0x200);
-    } else {
-        func_020433f8(&mRotation.mUnk_06, -0x3000, 0x200);
-    }
-    StartSquashOrPushOnContact();
+    EnterParkedState();
 }
 
-BOOL IsEveryFloaterParked() {
-    s32 i;
-    for (i = 0; i < gFloaterCount; i++) {
-        if (!(gFloaters[i].mHandlerFunc == gNopHandlerFuncForAllParked)) {
-            return 0;
-        }
-    }
-    return 1;
+void Floater::EnterParkedState() {
+    mHandlerFunc = gNopHandlerFuncForEnterParked;
 }
 
-void StartAllFloatersFlyAway() {
-    s32 i;
-    for (i = 0; i < gFloaterCount; i++) {
-        gFloaters[i].StartFlyAway();
-    }
+void Floater::NopHandler() {}
+
+void Floater::AdvanceHandlerAnmAndMatrix() {
+    (this->*mHandlerFunc)();
+    mModel.mUnk_90.func_0201feb8();
+    RefreshModelMatrix();
 }
 
-void StartParkedFloaterFromEarlyRecords() {
-    s32 i;
-    s32 row;
-    s32 column;
-    for (i = 0; i < gFloaterCount; i++) {
-        if (gFloaters[i].mHandlerFunc == gNopHandlerFuncForEarlyAppear) {
-            row = (func_0200e6a4() * 9) >> 12;
-            column = (func_0200e6a4() << 1) >> 12;
-            gFloaters[i].StartFromSideDuringPlay(&gEarlyAppearRecords[row][column]);
-            func_02043464(&gActiveFloaterCount, gFloaterCount, 1);
-            return;
-        }
+void Floater::DrawModelUnlessParked() {
+    if (mHandlerFunc == gNopHandlerFuncForDraw) {
+        return;
     }
+    UnkStruct_02039208 scale = mScaleFactors.func_02045b24(mScale);
+    mModel.func_v3(&scale);
 }
 
-void StartParkedFloaterFromLateRecords() {
-    s32 i;
-    s32 row;
-    s32 column;
-    for (i = 0; i < gFloaterCount; i++) {
-        if (gFloaters[i].mHandlerFunc == gNopHandlerFuncForLateAppear) {
-            row = (func_0200e6a4() * 9) >> 12;
-            column = (func_0200e6a4() * 5) >> 12;
-            gFloaters[i].StartFromSideDuringPlay(&gLateAppearRecords[row][column]);
-            func_02043464(&gActiveFloaterCount, gFloaterCount, 1);
-            return;
-        }
-    }
-}
-
-void DrawFloaters() {
-    s32 i;
-    for (i = 0; i < gFloaterCount; i++) {
-        gFloaters[i].DrawModelUnlessParked();
-    }
+void Floater::RefreshModelMatrix() {
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    mModel.mUnk_60 = data_0208b6e8;
 }
 
 static inline void func_ov127_020a0050_inline(UnkStruct_02039208 *a, Vec3 *b) {
@@ -1157,165 +1131,6 @@ static inline void func_ov127_020a0050_inline(UnkStruct_02039208 *a, Vec3 *b) {
 
 static inline void func_ov127_020a0050_inlineB(UnkStruct_02039208 *a, Vec3 *b) {
     VEC_Subtract(a, b, a);
-}
-
-void AdvanceFloatersAndPushApart() {
-    s32 i;
-    s32 j;
-    s32 k;
-    UnkStruct_02039208 *firstPos;
-    UnkStruct_02039208 *firstVelocity;
-    s32 l;
-    UnkStruct_02039208 *secondPos;
-    Floater *secondFloater;
-    for (i = 0; i < gFloaterCount; i++) {
-        gFloaters[i].AdvanceHandlerAnmAndMatrix();
-    }
-
-    for (j = 0; j < gFloaterCount; j++) {
-        gFloaters[j].mIsBumped = 0;
-    }
-
-    for (k = 0; k < gFloaterCount; k++) {
-        if (!gFloaters[k].IsBumpable()) {
-            continue;
-        }
-        firstPos = &gFloaters[k].mPos;
-        firstVelocity = &gFloaters[k].mVelocity;
-        for (l = k + 1; l < gFloaterCount; l++) {
-            if (gFloaters[l].IsBumpable()) {
-                secondFloater = &gFloaters[l];
-                secondPos = &gFloaters[l].mPos;
-                UnkStruct_02039208 offset = func_02045b90(firstPos, (Vec3 *) (&secondPos->x));
-                UnkStruct_02039208 velocityDifference =
-                    func_02045b90(firstVelocity, (Vec3 *) (&secondFloater->mVelocity.x));
-                if (VEC_Mag((Vec3 *) ((u8 *) (&offset) + 4)) < 0x12000 &&
-                    VEC_Mag((Vec3 *) ((u8 *) (&velocityDifference) + 4)) < 0x100 && ((&offset))->func_020458b0()) {
-                    func_ov127_020a0050_inline(firstPos, (Vec3 *) (&offset.x));
-                    func_ov127_020a0050_inlineB(secondPos, (Vec3 *) (&offset.x));
-                    gFloaters[k].mIsBumped = 1;
-                    gFloaters[l].mIsBumped = 1;
-                }
-            }
-        }
-    }
-}
-
-void ClearScoreAndStartFloaters(void *a, s32 layoutIndex) {
-    s32 i;
-    s32 j;
-    s32 startRow;
-    s32 startColumn;
-    s32 floaterCount = gFloaterCount;
-    gStartLayoutIndex = layoutIndex;
-    data_ov127_020b8654 = a;
-    gActiveFloaterCount = floaterCount;
-    gScore = 0;
-    for (i = 0; i < gFloaterCount; i++) {
-        if (i < 3) {
-            gFloaters[i].mSineAngle = 0;
-            gFloaters[i].StartFromSideAtGameStart(&gStartLayouts[gStartLayoutIndex][i]);
-            gFloaters[i].RefreshModelMatrix();
-        } else {
-            startRow = (func_0200e6a4() << 2) >> 12;
-            startColumn = (func_0200e6a4() << 2) >> 12;
-            for (j = 0; j < i - 3; j++) {
-                if (startRow == gUsedStartRowIndices[j]) {
-                    startRow = (func_0200e6a4() << 2) >> 12;
-                    j = 0;
-                }
-            }
-            gUsedStartRowIndices[i - 3] = startRow;
-            gFloaters[i].mSineAngle = 0;
-            gFloaters[i].StartFromSideAtGameStart(&gRandomStartRecords[startRow][startColumn]);
-            gFloaters[i].RefreshModelMatrix();
-        }
-    }
-}
-
-BOOL Floater::TryInitFloaters(s32 floaterCount) {
-    s32 i;
-    gIsScorePopupEnabled = 0;
-    gFloaterCount = floaterCount;
-    gActiveFloaterCount = floaterCount;
-    gFloaters = this;
-    gContactTargetCount = 0;
-    for (i = 0; i < gFloaterCount; i++) {
-        if (!gFloaters[i].TryInitModelAndAnimation()) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-BOOL Floater::IsBumpable() {
-    BOOL isBumpable = 0;
-    BOOL isNotFlyingAway = mHandlerFunc != gAdvanceFlyAwayThenParkFuncForBump;
-    if (isNotFlyingAway) {
-        BOOL isNotDodgeTilted = 1;
-        BOOL isNotDodging = mHandlerFunc != gAdvanceDodgeFuncForBump;
-        if (!isNotDodging) {
-            if (mRotation.mUnk_06 != 0) {
-                isNotDodgeTilted = 0;
-            }
-        }
-        if (isNotDodgeTilted) {
-            isBumpable = 1;
-        }
-    }
-    return isBumpable;
-}
-
-void Floater::StartSquashOnLandingFromAbove() {
-    ContactTarget *contactTarget;
-    s32 contactRadius;
-    s32 i;
-    s32 offsetAndVelocityLength;
-    contactRadius = (((s64) mScale * 0x12000 + 0x800) >> 12);
-    for (i = 0; i < gContactTargetCount; i++) {
-        if (!gContactTargets[i]->func_v2()) {
-            continue;
-        }
-        UnkStruct_02039208 offset = func_02045b90(gContactTargets[i]->func_v0(), &mPos);
-        offset.y = offset.y - (contactRadius >> 1);
-        if (offset.y < 0) {
-            if (offset.y > -0x18000) {
-                offset.y = 0;
-            } else {
-                offset.y = offset.y + 0x18000;
-            }
-        } else if (offset.x > 0x2000) {
-            offset.x = offset.x - 0x2000;
-        } else if (offset.x < -0x2000) {
-            offset.x = offset.x + 0x2000;
-        } else {
-            offset.x = 0;
-        }
-        UnkStruct_02039208 relativeVelocity = func_02045b90(gContactTargets[i]->func_v1(), &mVelocity);
-        offsetAndVelocityLength = VEC_Mag(&func_02045bdc(&offset, &relativeVelocity));
-        if (offsetAndVelocityLength <= contactRadius) {
-            if (!offset.func_020458b0()) {
-                gContactTargets[i]->mRequestCode = 1;
-                contactTarget = gContactTargets[i];
-                contactTarget->mContactPos.x = mPos.x;
-                contactTarget->mContactPos.y = mPos.y;
-                contactTarget->mContactPos.z = mPos.z;
-                mContactPlayerIndex = gContactTargets[i]->func_v3();
-                StartSquash();
-            }
-            UnkStruct_02039208 upDirection(0, 0x1000, 0);
-            if (VEC_DotProduct((Vec3 *) ((u8 *) &upDirection + 4), &offset) > 0 && relativeVelocity.y < 0) {
-                gContactTargets[i]->mRequestCode = 1;
-                contactTarget = gContactTargets[i];
-                contactTarget->mContactPos.x = mPos.x;
-                contactTarget->mContactPos.y = mPos.y;
-                contactTarget->mContactPos.z = mPos.z;
-                mContactPlayerIndex = gContactTargets[i]->func_v3();
-                StartSquash();
-                return;
-            }
-        }
-    }
 }
 
 void Floater::StartSquashOrPushOnContact() {
@@ -1382,36 +1197,223 @@ void Floater::StartSquashOrPushOnContact() {
     }
 }
 
-void Floater::RefreshModelMatrix() {
-    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
-    mModel.mUnk_60 = data_0208b6e8;
-}
-
-void Floater::DrawModelUnlessParked() {
-    if (mHandlerFunc == gNopHandlerFuncForDraw) {
-        return;
+void Floater::StartSquashOnLandingFromAbove() {
+    ContactTarget *contactTarget;
+    s32 contactRadius;
+    s32 i;
+    s32 offsetAndVelocityLength;
+    contactRadius = (((s64) mScale * 0x12000 + 0x800) >> 12);
+    for (i = 0; i < gContactTargetCount; i++) {
+        if (!gContactTargets[i]->func_v2()) {
+            continue;
+        }
+        UnkStruct_02039208 offset = func_02045b90(gContactTargets[i]->func_v0(), &mPos);
+        offset.y = offset.y - (contactRadius >> 1);
+        if (offset.y < 0) {
+            if (offset.y > -0x18000) {
+                offset.y = 0;
+            } else {
+                offset.y = offset.y + 0x18000;
+            }
+        } else if (offset.x > 0x2000) {
+            offset.x = offset.x - 0x2000;
+        } else if (offset.x < -0x2000) {
+            offset.x = offset.x + 0x2000;
+        } else {
+            offset.x = 0;
+        }
+        UnkStruct_02039208 relativeVelocity = func_02045b90(gContactTargets[i]->func_v1(), &mVelocity);
+        offsetAndVelocityLength = VEC_Mag(&func_02045bdc(&offset, &relativeVelocity));
+        if (offsetAndVelocityLength <= contactRadius) {
+            if (!offset.func_020458b0()) {
+                gContactTargets[i]->mRequestCode = 1;
+                contactTarget = gContactTargets[i];
+                contactTarget->mContactPos.x = mPos.x;
+                contactTarget->mContactPos.y = mPos.y;
+                contactTarget->mContactPos.z = mPos.z;
+                mContactPlayerIndex = gContactTargets[i]->func_v3();
+                StartSquash();
+            }
+            UnkStruct_02039208 upDirection(0, 0x1000, 0);
+            if (VEC_DotProduct((Vec3 *) ((u8 *) &upDirection + 4), &offset) > 0 && relativeVelocity.y < 0) {
+                gContactTargets[i]->mRequestCode = 1;
+                contactTarget = gContactTargets[i];
+                contactTarget->mContactPos.x = mPos.x;
+                contactTarget->mContactPos.y = mPos.y;
+                contactTarget->mContactPos.z = mPos.z;
+                mContactPlayerIndex = gContactTargets[i]->func_v3();
+                StartSquash();
+                return;
+            }
+        }
     }
-    UnkStruct_02039208 scale = mScaleFactors.func_02045b24(mScale);
-    mModel.func_v3(&scale);
 }
 
-void Floater::AdvanceHandlerAnmAndMatrix() {
-    (this->*mHandlerFunc)();
-    mModel.mUnk_90.func_0201feb8();
-    RefreshModelMatrix();
+BOOL Floater::IsBumpable() {
+    BOOL isBumpable = 0;
+    BOOL isNotFlyingAway = mHandlerFunc != gAdvanceFlyAwayThenParkFuncForBump;
+    if (isNotFlyingAway) {
+        BOOL isNotDodgeTilted = 1;
+        BOOL isNotDodging = mHandlerFunc != gAdvanceDodgeFuncForBump;
+        if (!isNotDodging) {
+            if (mRotation.mUnk_06 != 0) {
+                isNotDodgeTilted = 0;
+            }
+        }
+        if (isNotDodgeTilted) {
+            isBumpable = 1;
+        }
+    }
+    return isBumpable;
 }
 
-void Floater::NopHandler() {}
-
-void Floater::EnterParkedState() {
-    mHandlerFunc = gNopHandlerFuncForEnterParked;
+BOOL Floater::TryInitFloaters(s32 floaterCount) {
+    s32 i;
+    gIsScorePopupEnabled = 0;
+    gFloaterCount = floaterCount;
+    gActiveFloaterCount = floaterCount;
+    gFloaters = this;
+    gContactTargetCount = 0;
+    for (i = 0; i < gFloaterCount; i++) {
+        if (!gFloaters[i].TryInitModelAndAnimation()) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
-s32 ContactTarget::func_v3() {
-    return 0;
+void ClearScoreAndStartFloaters(void *a, s32 layoutIndex) {
+    s32 i;
+    s32 j;
+    s32 startRow;
+    s32 startColumn;
+    s32 floaterCount = gFloaterCount;
+    gStartLayoutIndex = layoutIndex;
+    data_ov127_020b8654 = a;
+    gActiveFloaterCount = floaterCount;
+    gScore = 0;
+    for (i = 0; i < gFloaterCount; i++) {
+        if (i < 3) {
+            gFloaters[i].mSineAngle = 0;
+            gFloaters[i].StartFromSideAtGameStart(&gStartLayouts[gStartLayoutIndex][i]);
+            gFloaters[i].RefreshModelMatrix();
+        } else {
+            startRow = (func_0200e6a4() << 2) >> 12;
+            startColumn = (func_0200e6a4() << 2) >> 12;
+            for (j = 0; j < i - 3; j++) {
+                if (startRow == gUsedStartRowIndices[j]) {
+                    startRow = (func_0200e6a4() << 2) >> 12;
+                    j = 0;
+                }
+            }
+            gUsedStartRowIndices[i - 3] = startRow;
+            gFloaters[i].mSineAngle = 0;
+            gFloaters[i].StartFromSideAtGameStart(&gRandomStartRecords[startRow][startColumn]);
+            gFloaters[i].RefreshModelMatrix();
+        }
+    }
+}
+
+void AdvanceFloatersAndPushApart() {
+    s32 i;
+    s32 j;
+    s32 k;
+    UnkStruct_02039208 *firstPos;
+    UnkStruct_02039208 *firstVelocity;
+    s32 l;
+    UnkStruct_02039208 *secondPos;
+    Floater *secondFloater;
+    for (i = 0; i < gFloaterCount; i++) {
+        gFloaters[i].AdvanceHandlerAnmAndMatrix();
+    }
+
+    for (j = 0; j < gFloaterCount; j++) {
+        gFloaters[j].mIsBumped = 0;
+    }
+
+    for (k = 0; k < gFloaterCount; k++) {
+        if (!gFloaters[k].IsBumpable()) {
+            continue;
+        }
+        firstPos = &gFloaters[k].mPos;
+        firstVelocity = &gFloaters[k].mVelocity;
+        for (l = k + 1; l < gFloaterCount; l++) {
+            if (gFloaters[l].IsBumpable()) {
+                secondFloater = &gFloaters[l];
+                secondPos = &gFloaters[l].mPos;
+                UnkStruct_02039208 offset = func_02045b90(firstPos, (Vec3 *) (&secondPos->x));
+                UnkStruct_02039208 velocityDifference =
+                    func_02045b90(firstVelocity, (Vec3 *) (&secondFloater->mVelocity.x));
+                if (VEC_Mag((Vec3 *) ((u8 *) (&offset) + 4)) < 0x12000 &&
+                    VEC_Mag((Vec3 *) ((u8 *) (&velocityDifference) + 4)) < 0x100 && ((&offset))->func_020458b0()) {
+                    func_ov127_020a0050_inline(firstPos, (Vec3 *) (&offset.x));
+                    func_ov127_020a0050_inlineB(secondPos, (Vec3 *) (&offset.x));
+                    gFloaters[k].mIsBumped = 1;
+                    gFloaters[l].mIsBumped = 1;
+                }
+            }
+        }
+    }
+}
+
+void DrawFloaters() {
+    s32 i;
+    for (i = 0; i < gFloaterCount; i++) {
+        gFloaters[i].DrawModelUnlessParked();
+    }
+}
+
+void StartParkedFloaterFromLateRecords() {
+    s32 i;
+    s32 row;
+    s32 column;
+    for (i = 0; i < gFloaterCount; i++) {
+        if (gFloaters[i].mHandlerFunc == gNopHandlerFuncForLateAppear) {
+            row = (func_0200e6a4() * 9) >> 12;
+            column = (func_0200e6a4() * 5) >> 12;
+            gFloaters[i].StartFromSideDuringPlay(&gLateAppearRecords[row][column]);
+            func_02043464(&gActiveFloaterCount, gFloaterCount, 1);
+            return;
+        }
+    }
+}
+
+void StartParkedFloaterFromEarlyRecords() {
+    s32 i;
+    s32 row;
+    s32 column;
+    for (i = 0; i < gFloaterCount; i++) {
+        if (gFloaters[i].mHandlerFunc == gNopHandlerFuncForEarlyAppear) {
+            row = (func_0200e6a4() * 9) >> 12;
+            column = (func_0200e6a4() << 1) >> 12;
+            gFloaters[i].StartFromSideDuringPlay(&gEarlyAppearRecords[row][column]);
+            func_02043464(&gActiveFloaterCount, gFloaterCount, 1);
+            return;
+        }
+    }
+}
+
+void StartAllFloatersFlyAway() {
+    s32 i;
+    for (i = 0; i < gFloaterCount; i++) {
+        gFloaters[i].StartFlyAway();
+    }
+}
+
+BOOL IsEveryFloaterParked() {
+    s32 i;
+    for (i = 0; i < gFloaterCount; i++) {
+        if (!(gFloaters[i].mHandlerFunc == gNopHandlerFuncForAllParked)) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 ContactTarget::ContactTarget() {
     mRequestCode = 0;
+}
+
+s32 ContactTarget::func_v3() {
+    return 0;
 }

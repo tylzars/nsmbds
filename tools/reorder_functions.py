@@ -231,7 +231,48 @@ def main():
 
 
 
-def fix_declarations(src: str, max_rounds: int = 60):
+def error_identifier(out: str, text: str):
+    """The identifier behind the first compile error the fixer can handle (later messages are tried when an
+    earlier one is of another kind), or None. mwcc (-msgstyle gcc) splits one
+    message over several `file:line:` lines; they are joined first. Handled: `undefined identifier 'X'`;
+    `identifier 'X(...)' redeclared` (C: X was used before its definition and got an implicit `int X()`);
+    `illegal implicit conversion from 'int'` (C: the same implicit declaration), resolved to the first function
+    called on that line that the file defines further down."""
+    msgs = []
+    for ln in out.splitlines():
+        m = re.match(r"^(\S+\.c(?:pp)?):(\d+): ?(.*)$", ln)
+        if not m:
+            continue
+        if msgs and msgs[-1][0] == int(m.group(2)) and not re.match(r"(undefined identifier|identifier|illegal)\b", m.group(3)):
+            msgs[-1][1] += " " + m.group(3).strip()
+        else:
+            msgs.append([int(m.group(2)), m.group(3).strip()])
+    for line, msg in msgs:
+        m = re.search(r"undefined identifier\s+'([^'(]+)'", msg) or re.search(r"identifier\s+'([^'(]+)\(\.\.\.\)'\s+redeclared", msg)
+        if m:
+            return m.group(1)
+        if msg.startswith("illegal implicit conversion from 'int'"):
+            src_line = text.split("\n")[line - 1]
+            pos = sum(len(x) + 1 for x in text.split("\n")[: line - 1])
+            for call in re.findall(r"([A-Za-z_]\w*)\s*\(", src_line):
+                if re.search(r"^[^\n;]*\b" + re.escape(call) + r"\s*\([^;{]*\)\s*\{", text[pos:], re.M):
+                    return call
+    return None
+
+
+def include_declaring(text: str, parts, first_func: int, ident: str):
+    """(start, end) of an `#include` line below the first function whose header (under include/ or a lib's
+    include/) mentions ident, or None."""
+    fs = parts[first_func][0]
+    for m in re.finditer(r'^#include\s+"([^"]+)"[^\n]*\n', text[fs:], re.M):
+        for d in [ROOT / "include"] + list(ROOT.glob("libs/**/include")):
+            h = d / m.group(1)
+            if h.is_file() and re.search(r"\b" + re.escape(ident) + r"\b", h.read_text(errors="replace")):
+                return fs + m.start(), fs + m.end()
+    return None
+
+
+def fix_declarations(src: str, max_rounds: int = 300):
     """Compiles `src` and, for each `undefined identifier 'X'`, moves the top-level chunk that declares X above
     the first function definition (or, when X is a function defined later in the file, adds a prototype there).
     Data definitions moved this way are reported, since their order can matter for the data sections."""
@@ -242,12 +283,11 @@ def fix_declarations(src: str, max_rounds: int = 60):
         if r.returncode == 0:
             return moved
         out = r.stdout + r.stderr
-        m = re.search(r"undefined identifier '([^']+)'", out)
-        if not m:
+        text = (ROOT / src).read_text()
+        ident = error_identifier(out, text)
+        if ident is None:
             print(out[-2000:], file=sys.stderr)
             raise SystemExit(f"{src}: compile error the fixer doesn't handle")
-        ident = m.group(1)
-        text = (ROOT / src).read_text()
         parts = chunks(text)
         first_func = next(i for i, (s, e, b) in enumerate(parts) if b is not None and function_name(text[s:b]))
         word = re.compile(r"(?<![\w:])" + re.escape(ident) + r"\s*(\(|\[|;|=|,|\)|\{|:|$)")
@@ -261,6 +301,23 @@ def fix_declarations(src: str, max_rounds: int = 60):
             if word.search(re.sub(r"//[^\n]*", "", head)):
                 target = i
                 break
+        if target is None and (inc := include_declaring(text, parts, first_func, ident)) is not None:
+            # declared by a header that is included below the first function: move that #include up
+            line_s, line_e = inc
+            insert = text[line_s:line_e]
+            text = text[:line_s] + text[line_e:]
+            parts = chunks(text)
+            fs, fe, _ = parts[first_func]
+            flines = text[fs:fe].split("\n")
+            fh = next(j for j, ln in enumerate(flines)
+                      if ln.strip() and not ln.strip().startswith(("//", "/*", "*", "#")))
+            while fh > 0 and flines[fh - 1].strip().startswith("//"):
+                fh -= 1
+            at = fs + sum(len(ln) + 1 for ln in flines[:fh])
+            text = text[:at] + insert + text[at:]
+            (ROOT / src).write_text(text)
+            moved.append(("moved include", insert.strip()))
+            continue
         if target is None:
             # A type defined after a declaration that uses it (one moved up earlier): move the type definition
             # above the chunk with the error.
@@ -292,7 +349,14 @@ def fix_declarations(src: str, max_rounds: int = 60):
         head_i = next(j for j, ln in enumerate(lines)
                       if ln.strip() and not ln.strip().startswith(("//", "/*", "*", "#")))
         is_func = b is not None and function_name(text[s:b]) is not None
-        if is_func:  # a function defined later: prototype it
+        if is_func and re.search(r"\binline\b", text[s:b]):
+            # an inline function defined later: move the definition (a prototype would make the calls
+            # before the body out-of-line calls); it is not emitted, so its place in the file changes no order
+            insert = "\n".join(lines[head_i:]).strip() + "\n"
+            text = text[:s] + "\n".join(lines[:head_i]) + ("\n" if head_i else "") + text[e:]
+            kind = "moved inline"
+            parts = chunks(text)
+        elif is_func:  # a function defined later: prototype it
             proto = re.sub(r"\s*$", "", text[s:b].split("\n", head_i)[-1] if head_i else text[s:b]).strip()
             proto = re.sub(r"//[^\n]*\n", "", proto).strip()
             insert = proto + ";\n"
