@@ -408,7 +408,7 @@
   product (`f(v < 0 ? -v : v, t)`), not a local changed by an `if` (func_ov010_0210efdc).
 - `cmp rX, #0; rsblt rX, rX, #0` of one abs value and `subs; rsbmi; movpl` of others, the differences in the wrong
   registers -> one inline `return a < 0 ? -a : a` for all of them, not `if (a < 0) a = -a`
-  (UnkStruct_020c5f08::func_ov129_020c6b74, UnkStruct_020c8224::AdvanceBridgeDrawing).
+  (UnkStruct_020c5f08::AdvanceBridgeDrawing, UnkStruct_020c8224::AdvanceBridgeDrawing).
 - `rsblt rA, rB, #0` then `movge rA, rB` is `v = x < 0 ? -x : x`; `mov rA, rB` ahead of the compare is a copy followed
   by an `if`.
 - Absolute value of a member of a local pair (`rsbmi`/`lslmi`/`asrmi` in place) -> `if (d.x < 0) d.x = -d.x;` on the

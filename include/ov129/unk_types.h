@@ -1592,7 +1592,7 @@ extern void *data_ov129_02120794[];
 typedef struct Unk02115078 {
     /* 00 */ s32 mUnk_00[13];
 } Unk02115078;
-extern const Unk02115078 data_ov129_02115078;
+extern const Unk02115078 gMultiWrongFigureFrameOrder;
 void func_ov130_02123588(s32 a);
 void func_ov130_021232a8(s32 a);
 s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h);

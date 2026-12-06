@@ -130,14 +130,14 @@ s32 UnkStruct_020c970c::func_v0() {
         return 0;
     }
     for (s32 i = 0; i < 4; i++) {
-        mUnk_8250[i] = 30;
+        mScores[i] = 30;
     }
-    mUnk_8300 = 0;
-    mUnk_8220 = 0;
-    mUnk_8342 = 1;
+    mScoredRoundCount = 0;
+    mRoundIndex = 0;
+    mIsRoundNumberVisible = 1;
     gThirdKindX = 128;
     gThirdKindY = 160;
-    mUnk_820c.StartCycleToTargetPlayer(mFirstPlayer);
+    mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
     func_v19(-1);
     return 1;
 }

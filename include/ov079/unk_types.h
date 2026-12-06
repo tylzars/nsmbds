@@ -158,4 +158,3 @@ extern const s32 data_ov079_0217c114[2];
 extern const s32 data_ov079_0217c11c[2];
 extern const s32 data_ov079_0217c124[2];
 extern const s32 data_ov079_0217c134[2];
-
