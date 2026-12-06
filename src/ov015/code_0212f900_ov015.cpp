@@ -41,18 +41,217 @@ template <class T> static inline BOOL func_ov015_02132f80_inline_b(T *a, T *b) {
     return *a == *b;
 }
 
-const s16 gBossPackunYawTargetByFacing[2] = {-0x3000, 0x3000};
-const s16 data_ov015_021344ec[2] = {-0x3000, 0x3000};
 const s16 data_ov015_021344f4[2] = {-0x400, 0x400};
+const s16 gBossPackunYawTargetByFacing[2] = {-0x3000, 0x3000};
 const s16 gBossPackunYawPerCallByFacing[2] = {-0x400, 0x400};
+const s16 data_ov015_021344ec[2] = {-0x3000, 0x3000};
 const s32 gPushVelocityXBySide[2] = {0x2000, -0x2000};
+const s16 gLeapVelocityXByTierAndFacing[3][2] = {{0x3000, -0x3000}, {0x3800, -0x3800}, {0x4000, -0x4000}};
 const Vec3 gBoundsAnchorOffset = {0x18000, 0, 0};
 const s16 gTargetVelocityXByTierAndFacing[3][2] = {{0x3000, -0x3000}, {0x3400, -0x3400}, {0x3800, -0x3800}};
-const s16 gLeapVelocityXByTierAndFacing[3][2] = {{0x3000, -0x3000}, {0x3800, -0x3800}, {0x4000, -0x4000}};
 const s32 gTransientIndexByDamageStage[4] = {4, 5, 6, 6};
 const Unk020a47a0 gBossPackunColliderParams = {0x18000, 0x10000, 0x14000, 0x10000, 4,
                                                0,       0xd3,    0xfffe,  0,       func_ov000_02098c78};
 Unk0204c9a4W gBossPackunRecord = {{CreateBossPackun, 0x77, 0x8a}, BossPackun::LoadBossPackunFiles};
+
+static inline Unk0213473cFn func_ov015_02134570_inline();
+static inline Unk0213473cFn func_ov015_021345b0_inline();
+static inline Unk0213473cFn func_ov015_021346e8_inline();
+static inline Unk0213473cFn func_ov015_021345a0_inline();
+static inline Unk0213473cFn func_ov015_02134568_inline();
+static inline Unk0213473cFn func_ov015_02134578_inline();
+static inline Unk0213473cFn func_ov015_02134708_inline();
+static inline Unk0213473cFn func_ov015_02134720_inline();
+static inline Unk0213473cFn func_ov015_02134718_inline();
+
+static inline Unk0213473cFn func_ov015_021346f8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_021346f0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceJumpAndLand;
+}
+
+static inline Unk0213473cFn func_ov015_02134608_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenJumpOrChase;
+}
+
+static inline Unk0213473cFn func_ov015_021346e0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_021346d8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_021346d0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_021346c8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_021346c0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_021346b8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenResume;
+}
+
+static inline Unk0213473cFn func_ov015_021346b0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatScaleUpThenDown;
+}
+
+static inline Unk0213473cFn func_ov015_021345e8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_021346a0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_02134698_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceUntilBitSet;
+}
+
+static inline Unk0213473cFn func_ov015_02134690_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenResume;
+}
+
+static inline Unk0213473cFn func_ov015_02134688_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatScaleUpThenDown;
+}
+
+static inline Unk0213473cFn func_ov015_02134680_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_02134678_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceUntilBitSet;
+}
+
+static inline Unk0213473cFn func_ov015_02134670_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceIntro;
+}
+
+static inline Unk0213473cFn func_ov015_02134668_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceIntroWithPrelude;
+}
+
+static inline Unk0213473cFn func_ov015_02134660_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_02134658_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceIntroWithPrelude;
+}
+
+static inline Unk0213473cFn func_ov015_02134650_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceIntro;
+}
+
+static inline void func_ov015_02130100_inline(BossPackun *p) {
+    if (p->mCurrentFunc == (Unk0213473cFn) &BossPackun::AdvanceSlamAndCreateEmitters) {
+        p->mColliderOffsetX = p->mColliderAnchorPos.x - p->mUnk_5c.x;
+        p->mColliderHalfWidth = 0x10000;
+    } else {
+        p->mColliderHalfWidth = 0x2c000;
+    }
+}
+
+static inline Unk0213473cFn func_ov015_02134640_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceUntilBitSet;
+}
+
+static inline Unk0213473cFn func_ov015_021345b8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_02134630_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceChaseThenLeap;
+}
+
+static inline Unk0213473cFn func_ov015_02134638_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceChaseThenLeap;
+}
+
+static inline Unk0213473cFn func_ov015_02134620_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_02134618_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceIntroWithPrelude;
+}
+
+static inline Unk0213473cFn func_ov015_02134700_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceChaseThenLeap;
+}
+
+static inline Unk0213473cFn func_ov015_02134598_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceChaseThenLeap;
+}
+
+static inline Unk0213473cFn func_ov015_02134600_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_021345f8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenJumpOrChase;
+}
+
+static inline Unk0213473cFn func_ov015_021345f0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenJumpOrChase;
+}
+
+static inline Unk0213473cFn func_ov015_02134588_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceSlamAndCreateEmitters;
+}
+
+static inline Unk0213473cFn func_ov015_021345e0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenJumpOrChase;
+}
+
+static inline Unk0213473cFn func_ov015_021345d8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_021345d0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_021345c8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceJumpAndLand;
+}
+
+static inline Unk0213473cFn func_ov015_021345c0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceSlamAndCreateEmitters;
+}
+
+static inline Unk0213473cFn func_ov015_021345a8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceUntilBitSet;
+}
+
+static inline Unk0213473cFn func_ov015_02134628_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceSlamAndCreateEmitters;
+}
+
+static inline Unk0213473cFn func_ov015_021346a8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_02134710_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatScaleUpThenDown;
+}
+
+static inline Unk0213473cFn func_ov015_02134610_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_02134590_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceChaseThenLeap;
+}
 
 UnkStruct_0201325c *CreateBossPackun() {
     return new BossPackun();
@@ -149,7 +348,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
                 func_02012398(0x1af, &mUnk_5c);
                 AddDamageAndStartBlink(0x5a);
                 func_020200d4(0, 10);
-                SetCurrentFunc(data_ov015_02134710, 0);
+                SetCurrentFunc(func_ov015_02134710_inline(), 0);
             } else {
                 if (func_ov015_02132f80_inline(player->mPower, 4)) {
                     func_02022b64(0xe2, &otherPos);
@@ -170,7 +369,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
                         }
                     }
                     player->mUnk_b4 = stompPushSpeed;
-                    SetCurrentFunc(data_ov015_02134718, 0);
+                    SetCurrentFunc(func_ov015_02134718_inline(), 0);
                 } else {
                     player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
                     s32 finalPushSpeed;
@@ -180,7 +379,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
                         finalPushSpeed = -0x1800;
                     }
                     player->mUnk_b4 = finalPushSpeed;
-                    SetCurrentFunc(data_ov015_02134570, 0);
+                    SetCurrentFunc(func_ov015_02134570_inline(), 0);
                 }
             }
         } else if (contactResult == 2) {
@@ -220,7 +419,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
         }
         player->mUnk_b4 = sidePushSpeed;
         if (func_ov015_02132f80_inline(player->mPower, 3)) {
-            Unk0213473cFn fallFunc = data_ov015_02134720;
+            Unk0213473cFn fallFunc = func_ov015_02134720_inline();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) && mDamageableKind == 0 && mUnk_3bc == 0) {
                 mUnk_3bc = 0x18;
                 UnkStruct_02039208 emitterPos(mColliderAnchorPos);
@@ -240,7 +439,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
                 func_02022134(0xf, emitterPos);
                 func_02022134(0x10, emitterPos);
                 func_02012398(0x151, &mUnk_5c);
-                SetCurrentFunc(data_ov015_02134620, 0);
+                SetCurrentFunc(func_ov015_02134620_inline(), 0);
             }
         } else {
             mHasPlayerContact = 1;
@@ -253,15 +452,15 @@ void BossPackun::ReactToProjectile() {
     if (mBlinkTimer != 0) {
         return;
     }
-    Unk0213473cFn untilBitSetFunc = data_ov015_021345a8;
+    Unk0213473cFn untilBitSetFunc = func_ov015_021345a8_inline();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
         return;
     }
-    Unk0213473cFn introFunc = data_ov015_02134708;
+    Unk0213473cFn introFunc = func_ov015_02134708_inline();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
         return;
     }
-    Unk0213473cFn preludeFunc = gAdvanceIntroWithPreludeFunc;
+    Unk0213473cFn preludeFunc = func_ov015_02134618_inline();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
         return;
     }
@@ -272,14 +471,14 @@ void BossPackun::ReactToProjectile() {
     }
     func_02012398(0x70, &mUnk_5c);
     if (mDamageableKind == 1) {
-        SetCurrentFunc(data_ov015_021346f8, 0);
+        SetCurrentFunc(func_ov015_021346f8_inline(), 0);
         return;
     }
-    Unk0213473cFn fallFunc = gAdvanceFallThenSlamFunc;
+    Unk0213473cFn fallFunc = func_ov015_02134610_inline();
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
         return;
     }
-    SetCurrentFunc(data_ov015_021346e8, 0);
+    SetCurrentFunc(func_ov015_021346e8_inline(), 0);
 }
 
 void BossPackun::ReactToPlayerSlide() {
@@ -303,17 +502,17 @@ void BossPackun::ReactToPlayerSlide() {
     if (mDamageTaken >= 0x5a) {
         func_02012398(0x70, &mUnk_5c);
         if (mDamageableKind == 1) {
-            SetCurrentFunc(data_ov015_021346e0, 0);
+            SetCurrentFunc(func_ov015_021346e0_inline(), 0);
         } else {
-            Unk0213473cFn fallFunc = data_ov015_021346d8;
+            Unk0213473cFn fallFunc = func_ov015_021346d8_inline();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
-                SetCurrentFunc(data_ov015_021346d0, 0);
+                SetCurrentFunc(func_ov015_021346d0_inline(), 0);
             }
         }
     } else {
-        Unk0213473cFn otherFallFunc = data_ov015_021346c8;
+        Unk0213473cFn otherFallFunc = func_ov015_021346c8_inline();
         if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherFallFunc)) {
-            SetCurrentFunc(data_ov015_021346c0, 0);
+            SetCurrentFunc(func_ov015_021346c0_inline(), 0);
         }
     }
 }
@@ -359,9 +558,9 @@ void BossPackun::ReactToPlayerPlunge() {
                 }
             }
             player->mUnk_b4 = pushSpeed;
-            SetCurrentFunc(data_ov015_021346b8, 0);
+            SetCurrentFunc(func_ov015_021346b8_inline(), 0);
         } else if (func_ov015_02132f80_inline(player->mPower, 3)) {
-            SetCurrentFunc(data_ov015_021346b0, 0);
+            SetCurrentFunc(func_ov015_021346b0_inline(), 0);
         } else {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             s32 finalPushSpeed;
@@ -371,7 +570,7 @@ void BossPackun::ReactToPlayerPlunge() {
                 finalPushSpeed = -0x1800;
             }
             player->mUnk_b4 = finalPushSpeed;
-            SetCurrentFunc(data_ov015_021346a8, 0);
+            SetCurrentFunc(func_ov015_021346a8_inline(), 0);
         }
     } else {
         mHasPlayerContact = 1;
@@ -394,7 +593,7 @@ void BossPackun::ReactToPlayerPlunge() {
 
 void BossPackun::ReactToPlayerAttack() {
     AddDamageAndStartBlink(0x5a);
-    SetCurrentFunc(data_ov015_021346a0, 0);
+    SetCurrentFunc(func_ov015_021346a0_inline(), 0);
 }
 
 s32 BossPackun::ApplyBoundsContactDamage() {
@@ -478,7 +677,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         }
         AddDamageAndStartBlink(damageAmount);
         if (mDamageTaken < 0x5a) {
-            Unk0213473cFn untilBitSetFunc = data_ov015_02134698;
+            Unk0213473cFn untilBitSetFunc = func_ov015_02134698_inline();
             s32 speedAway;
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
                 player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
@@ -493,13 +692,13 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                         speedAway = -speedAway;
                     }
                 }
-                SetCurrentFunc(data_ov015_02134690, 0);
+                SetCurrentFunc(func_ov015_02134690_inline(), 0);
             }
             player->mUnk_b4 = speedAway;
             return 1;
         }
         if (func_ov015_02132f80_inline(player->mPower, 3)) {
-            SetCurrentFunc(gAdvanceDefeatScaleUpThenDownFunc, 0);
+            SetCurrentFunc(func_ov015_02134688_inline(), 0);
         } else {
             player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
             s32 speedBack;
@@ -509,21 +708,21 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                 speedBack = -0x1800;
             }
             player->mUnk_b4 = speedBack;
-            SetCurrentFunc(data_ov015_02134680, 0);
+            SetCurrentFunc(func_ov015_02134680_inline(), 0);
         }
         return -1;
     }
-    Unk0213473cFn otherUntilBitSetFunc = data_ov015_02134678;
+    Unk0213473cFn otherUntilBitSetFunc = func_ov015_02134678_inline();
     if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherUntilBitSetFunc)) {
-        Unk0213473cFn introFunc = data_ov015_02134670;
+        Unk0213473cFn introFunc = func_ov015_02134670_inline();
         if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
-            Unk0213473cFn preludeFunc = data_ov015_02134668;
+            Unk0213473cFn preludeFunc = func_ov015_02134668_inline();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
                 func_02012398(0x1ae, &mUnk_5c);
                 AddDamageAndStartBlink(10);
                 if (mDamageTaken >= 0x5a) {
                     func_02012398(0x70, &mUnk_5c);
-                    SetCurrentFunc(data_ov015_02134660, 0);
+                    SetCurrentFunc(func_ov015_02134660_inline(), 0);
                 }
             }
         }
@@ -566,7 +765,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
             }
             if ((mUnk_334 & data_0208af3c) != 0) {
                 mUnk_120.func_ov000_020a46bc();
-                SetCurrentFunc(data_ov015_02134658, 0);
+                SetCurrentFunc(func_ov015_02134658_inline(), 0);
             }
         } else {
             s32 frameNumberAgain = mModelAndAnimation.mUnk_90.mUnk_04 >> 12;
@@ -581,7 +780,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
                 AddDamageAndStartBlink(0);
                 mBlinkTimer = 0x5a;
                 mUnk_120.func_ov000_020a46bc();
-                SetCurrentFunc(gAdvanceBossPackunIntroFunc, 0);
+                SetCurrentFunc(func_ov015_02134650_inline(), 0);
             }
         }
     }
@@ -604,7 +803,7 @@ BOOL BossPackun::AdvanceIntro() {
         mModelAndAnimation.func_02019138();
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
             mCounter = 0;
-            SetCurrentFunc(data_ov015_02134638, 0);
+            SetCurrentFunc(func_ov015_02134638_inline(), 0);
             func_ov010_0211f2ec(func_02020608(0));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
@@ -645,7 +844,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude() {
             case 10:
                 mModelAndAnimation.func_02019138();
                 if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
-                    SetCurrentFunc(data_ov015_02134630, 0);
+                    SetCurrentFunc(func_ov015_02134630_inline(), 0);
                     func_ov010_0211f2ec(func_02020608(0));
                     data_ov000_020ca880 &= ~1;
                     data_ov000_020ca898 &= ~0x10;
@@ -887,7 +1086,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                             StartShakeOnMatchingSlots(6, mUnk_2be);
                             mStep = 5;
                         } else {
-                            SetCurrentFunc(data_ov015_02134628, 0);
+                            SetCurrentFunc(func_ov015_02134628_inline(), 0);
                         }
                         mUnk_6e6 = 0;
                     }
@@ -1023,7 +1222,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters() {
                 func_020220d8(12, mUnk_5c, &mUnk_5c.y);
                 func_020220d8(13, mUnk_5c, &mUnk_5c.y);
             }
-            SetCurrentFunc(gAdvanceDamageableWithEmitterFunc, 0);
+            SetCurrentFunc(func_ov015_021345a0_inline(), 0);
         }
     }
     return 1;
@@ -1058,10 +1257,10 @@ BOOL BossPackun::AdvanceDamageableWithEmitter() {
                             mCounter = (3 - mDamageTaken / 30) * 180;
                             mStep = 1;
                         } else {
-                            SetCurrentFunc(data_ov015_02134608, 0);
+                            SetCurrentFunc(func_ov015_02134608_inline(), 0);
                         }
                     } else {
-                        SetCurrentFunc(data_ov015_02134600, 0);
+                        SetCurrentFunc(func_ov015_02134600_inline(), 0);
                     }
                 }
                 break;
@@ -1075,15 +1274,15 @@ BOOL BossPackun::AdvanceDamageableWithEmitter() {
                         mStep = 2;
                     }
                 } else {
-                    SetCurrentFunc(data_ov015_021345f8, 0);
+                    SetCurrentFunc(func_ov015_021345f8_inline(), 0);
                 }
                 break;
             case 2:
                 if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
                     if (mDamageTaken < 0x5a) {
-                        SetCurrentFunc(data_ov015_021345f0, 0);
+                        SetCurrentFunc(func_ov015_021345f0_inline(), 0);
                     } else {
-                        SetCurrentFunc(data_ov015_021345e8, 0);
+                        SetCurrentFunc(func_ov015_021345e8_inline(), 0);
                     }
                 } else if ((((u32) mModelAndAnimation.mUnk_90.mUnk_04 << 4) >> 16) >= 10) {
                     isEmitting = 0;
@@ -1110,12 +1309,12 @@ BOOL BossPackun::AdvanceAnimationThenResume() {
         mModelAndAnimation.func_02019138();
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
             if (mDamageTaken < 0x5a) {
-                SetCurrentFunc(gAdvanceAnimationJumpOrChaseFunc, 0);
+                SetCurrentFunc(func_ov015_021345e0_inline(), 0);
             } else {
-                SetCurrentFunc(data_ov015_021345d8, 0);
+                SetCurrentFunc(func_ov015_021345d8_inline(), 0);
             }
         } else if (mDamageTaken >= 0x5a) {
-            SetCurrentFunc(data_ov015_021345d0, 0);
+            SetCurrentFunc(func_ov015_021345d0_inline(), 0);
         }
     }
     return 1;
@@ -1132,14 +1331,14 @@ BOOL BossPackun::AdvanceAnimationThenJumpOrChase() {
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
             if (mUnk_2bd != func_ov000_0209acd4(this, &mUnk_5c)) {
                 if (mDamageTaken >= 0x3c) {
-                    SetCurrentFunc(gAdvanceJumpAndLandFunc, 2);
+                    SetCurrentFunc(func_ov015_021345c8_inline(), 2);
                 } else {
-                    SetCurrentFunc(data_ov015_021345b0, 2);
+                    SetCurrentFunc(func_ov015_021345b0_inline(), 2);
                 }
             } else if (mDamageTaken >= 0x3c) {
-                SetCurrentFunc(data_ov015_021346f0, 0);
+                SetCurrentFunc(func_ov015_021346f0_inline(), 0);
             } else {
-                SetCurrentFunc(data_ov015_02134700, 1);
+                SetCurrentFunc(func_ov015_02134700_inline(), 1);
             }
         }
     }
@@ -1281,7 +1480,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     if (mUnk_2bd != func_ov000_0209acd4(this, &mUnk_5c)) {
                         mStep = 5;
                     } else {
-                        SetCurrentFunc(data_ov015_02134598, 0);
+                        SetCurrentFunc(func_ov015_02134598_inline(), 0);
                     }
                 }
                 break;
@@ -1296,7 +1495,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 break;
             case 6:
                 if (mCounter == 0 && ((((u32) mModelAndAnimation.mUnk_90.mUnk_04) << 4) >> 16) == 25) {
-                    SetCurrentFunc(gAdvanceChaseThenLeapFunc, 0);
+                    SetCurrentFunc(func_ov015_02134590_inline(), 0);
                 } else {
                     mModelAndAnimation.func_02019138();
                     if (mCounter != 0) {
@@ -1342,11 +1541,11 @@ BOOL BossPackun::AdvanceFallThenSlam() {
             mUnk_bc = -0xc00;
             mStep = 0;
         } else if (mAnimationIndex == 11) {
-            SetCurrentFunc(gAdvanceSlamAndCreateEmittersFunc, 0);
+            SetCurrentFunc(func_ov015_02134588_inline(), 0);
         } else if (mDamageTaken < 0x5a) {
-            SetCurrentFunc(gAdvanceAnimationThenResumeFunc, 0);
+            SetCurrentFunc(func_ov015_02134578_inline(), 0);
         } else {
-            SetCurrentFunc(data_ov015_021345b8, 0);
+            SetCurrentFunc(func_ov015_021345b8_inline(), 0);
         }
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -1365,7 +1564,7 @@ BOOL BossPackun::AdvanceFallThenSlam() {
                 if (mUnk_cc.y < 0 && mUnk_5c.y <= mHomePos.y) {
                     mUnk_5c.y = mHomePos.y;
                     func_02022134(0x11, mUnk_5c);
-                    SetCurrentFunc(data_ov015_021345c0, 0);
+                    SetCurrentFunc(func_ov015_021345c0_inline(), 0);
                 }
                 break;
         }
@@ -1407,7 +1606,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown() {
             mUnk_35c.x = mScale.x;
             mUnk_35c.y = mScale.y;
             mUnk_35c.z = mScale.z;
-            SetCurrentFunc(data_ov015_02134568, 0);
+            SetCurrentFunc(func_ov015_02134568_inline(), 0);
         }
     }
     return 1;
@@ -1592,12 +1791,12 @@ void BossPackun::PlaceAndAddMiddleBounds(s32 horizontalOffset, s32 verticalOffse
 BOOL BossPackun::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     UpdateBlink();
-    if (mBlinkTimer != 0 || mCurrentFunc == gAdvanceDefeatFogFunc || mDamageTaken >= 0x5a) {
+    if (mBlinkTimer != 0 || mCurrentFunc == (Unk0213473cFn) &BossPackun::AdvanceDefeatFog || mDamageTaken >= 0x5a) {
         mUnk_120.func_ov000_020a4658();
         mFirstBounds.func_0201c01c();
         mSecondBounds.func_0201c01c();
         mMiddleBounds.func_0201c01c();
-    } else if (mCurrentFunc == gAdvanceUntilBitSetFunc) {
+    } else if (mCurrentFunc == (Unk0213473cFn) &BossPackun::AdvanceUntilBitSet) {
         PlaceAndAddFirstBounds(mBoundsAnchorPos.x - mUnk_5c.x + 0x14000, 0xe000, -0x2000);
         PlaceAndAddSecondBounds(mBoundsAnchorPos.x - mUnk_5c.x - 0x1c000, 0xe000, 0x2000);
         mColliderOffsetX = mColliderAnchorPos.x - mUnk_5c.x + 0x20000;
@@ -1629,12 +1828,7 @@ BOOL BossPackun::AdvanceNormalState() {
             mColliderOffsetX = mColliderAnchorPos.x - mUnk_5c.x + 0x20000;
         }
         mColliderOffsetY = mColliderAnchorPos.y - mUnk_5c.y;
-        if (mCurrentFunc == data_ov015_02134648) {
-            mColliderOffsetX = mColliderAnchorPos.x - mUnk_5c.x;
-            mColliderHalfWidth = 0x10000;
-        } else {
-            mColliderHalfWidth = 0x2c000;
-        }
+        func_ov015_02130100_inline(this);
         mColliderHalfHeight = 0x10000;
         mUnk_120.mUnk_14.mUnk_00 = mColliderOffsetX;
         mUnk_120.mUnk_14.mUnk_04 = mColliderOffsetY;
@@ -1670,6 +1864,42 @@ BOOL BossPackun::AdvanceNormalState() {
         mContactTimer--;
     }
     return 1;
+}
+
+static inline Unk0213473cFn func_ov015_02134570_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_021345b0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceChaseThenLeap;
+}
+
+static inline Unk0213473cFn func_ov015_021346e8_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_021345a0_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDamageableWithEmitter;
+}
+
+static inline Unk0213473cFn func_ov015_02134568_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceDefeatFog;
+}
+
+static inline Unk0213473cFn func_ov015_02134578_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenResume;
+}
+
+static inline Unk0213473cFn func_ov015_02134708_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceIntro;
+}
+
+static inline Unk0213473cFn func_ov015_02134720_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceFallThenSlam;
+}
+
+static inline Unk0213473cFn func_ov015_02134718_inline() {
+    return (Unk0213473cFn) &BossPackun::AdvanceAnimationThenResume;
 }
 
 void BossPackun::SetCallbackUser(void *user) {
@@ -1794,7 +2024,7 @@ s32 BossPackun::TryInitOnCreate() {
     mScaleFactor.x = 0x1000;
     mScaleFactor.y = 0x1000;
     mScaleFactor.z = 0x1000;
-    SetCurrentFunc(data_ov015_02134640, 0);
+    SetCurrentFunc(func_ov015_02134640_inline(), 0);
     mUnk_36c.mUnk_04 = 0x200;
     mUnk_36c.mUnk_08 = 0x200;
     mUnk_378.mUnk_04 = 0x100;

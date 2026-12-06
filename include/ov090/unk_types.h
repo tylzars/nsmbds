@@ -328,23 +328,6 @@ class UnkStruct_02185244;
 typedef BOOL (UnkStruct_02185244::*Unk02185244Fn)();
 
 extern const s32 data_ov090_02184bf8[];
-extern Unk02185244Fn data_ov090_021851a8;
-extern Unk02185244Fn data_ov090_021851b0;
-extern Unk02185244Fn data_ov090_021851b8;
-extern Unk02185244Fn data_ov090_021851c0;
-extern Unk02185244Fn data_ov090_021851c8;
-extern Unk02185244Fn data_ov090_021851d0;
-extern Unk02185244Fn data_ov090_021851d8;
-extern Unk02185244Fn data_ov090_021851e0;
-extern Unk02185244Fn data_ov090_021851e8;
-extern Unk02185244Fn data_ov090_021851f0;
-extern Unk02185244Fn data_ov090_021851f8;
-extern Unk02185244Fn data_ov090_02185200;
-extern Unk02185244Fn data_ov090_02185208;
-extern Unk02185244Fn data_ov090_02185210;
-extern Unk02185244Fn data_ov090_02185218;
-extern Unk02185244Fn data_ov090_02185220;
-extern Unk02185244Fn data_ov090_02185228;
 
 class UnkStruct_02185244 : public UnkStruct_021256bc {
 public:

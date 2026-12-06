@@ -85,10 +85,10 @@ gPointTables kind:data(any) addr:0x02188808
 data_ov097_02188830 kind:data(any) addr:0x02188830 ambiguous
 _ZTV18UnkStruct_02188844 kind:data(word[69]) addr:0x0218883c
 data_ov097_02188844 kind:data(word[67]) addr:0x02188844
-data_ov097_02188950 kind:data(any) addr:0x02188950
-data_ov097_02188958 kind:data(any) addr:0x02188958
-data_ov097_02188960 kind:data(any) addr:0x02188960
-data_ov097_02188968 kind:data(any) addr:0x02188968
+@2179 kind:data(any) addr:0x02188950 local
+@2165 kind:data(any) addr:0x02188958 local
+@2185 kind:data(any) addr:0x02188960 local
+@3060 kind:data(any) addr:0x02188968 local
 data_ov097_02188970 kind:data(any) addr:0x02188970 ambiguous
 @6150 kind:data(any) addr:0x02188a90 local
 data_ov097_02188a98 kind:data(any) addr:0x02188a98 ambiguous

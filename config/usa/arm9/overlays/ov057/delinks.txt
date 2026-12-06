@@ -27,4 +27,4 @@ src/ov057/code_02173a98_ov057.cpp:
     complete
     .text       start:0x02173a98 end:0x021754cc
     .rodata     start:0x021754d4 end:0x02175528
-    .data       start:0x02175750 end:0x02175870
+    .data       start:0x021756b0 end:0x02175870

@@ -75,14 +75,4 @@ public:
     /* 36c */ s32 mVisibleNodeMask;
 };
 
-extern Unk0209dcacFn gAdvanceDealSequenceFunc;
-extern Unk0209dcacFn gAdvanceDealCyclesFunc;
-extern Unk0209dcacFn gAdvanceWinFunc;
-extern Unk0209dcacFn gAdvanceShuffleThenDealFunc;
-extern Unk0209dcacFn gDealNopHandlerFunc;
-extern Unk0209dcacFn gAdvanceFailFunc;
-extern Unk0209dcacFn data_ov127_020b1a14;
-extern Unk0209dcacFn data_ov127_020b1a24;
-extern Unk0209dcacFn data_ov127_020b1a2c;
-extern Unk0209dcacFn data_ov127_020b1a34;
 extern const MtxFx43 gIdentityMatrix;

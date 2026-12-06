@@ -433,20 +433,20 @@ gAdvanceWithDragAndGravityFunc kind:data(any) addr:0x020b18f8
 data_ov127_020b1900 kind:data(any) addr:0x020b1900
 gDrawFixedEntryFunc kind:data(any) addr:0x020b1908
 gKindChars kind:data(any) addr:0x020b1910
-gAdvanceDealSequenceFunc kind:data(any) addr:0x020b19cc
-gAdvanceDealCyclesFunc kind:data(any) addr:0x020b19d4
-gAdvanceWinFunc kind:data(any) addr:0x020b19dc
-gAdvanceShuffleThenDealFunc kind:data(any) addr:0x020b19e4
-gDealNopHandlerFunc kind:data(any) addr:0x020b19ec
-gAdvanceTimerThenStartPathFunc kind:data(any) addr:0x020b19f4
-gAdvanceAlongPathFunc kind:data(any) addr:0x020b19fc
-gAdvanceFailFunc kind:data(any) addr:0x020b1a04
-data_ov127_020b1a0c kind:data(any) addr:0x020b1a0c
-data_ov127_020b1a14 kind:data(any) addr:0x020b1a14
-data_ov127_020b1a1c kind:data(any) addr:0x020b1a1c
-data_ov127_020b1a24 kind:data(any) addr:0x020b1a24
-data_ov127_020b1a2c kind:data(any) addr:0x020b1a2c
-data_ov127_020b1a34 kind:data(any) addr:0x020b1a34
+@1425 kind:data(any) addr:0x020b19cc local
+@1395 kind:data(any) addr:0x020b19d4 local
+@1419 kind:data(any) addr:0x020b19dc local
+@1373 kind:data(any) addr:0x020b19e4 local
+@1461 kind:data(any) addr:0x020b19ec local
+@1390 kind:data(any) addr:0x020b19f4 local
+@1444 kind:data(any) addr:0x020b19fc local
+@1361 kind:data(any) addr:0x020b1a04 local
+@1355 kind:data(any) addr:0x020b1a0c local
+@1413 kind:data(any) addr:0x020b1a14 local
+@1367 kind:data(any) addr:0x020b1a1c local
+@1378 kind:data(any) addr:0x020b1a24 local
+@1430 kind:data(any) addr:0x020b1a2c local
+@1407 kind:data(any) addr:0x020b1a34 local
 gPaths kind:data(any) addr:0x020b1a3c
 data_ov127_020b1a5c kind:data(any) addr:0x020b1a5c
 data_ov127_020b1a80 kind:data(any) addr:0x020b1a80

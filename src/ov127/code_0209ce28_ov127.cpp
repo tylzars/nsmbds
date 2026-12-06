@@ -25,11 +25,11 @@
 const Vec3 gFacingPoint = {0, 0x8000, 0x100000};
 const s16 gLightPatternFrameCounts[8] = {0x78, 0x1e, 0x1e, 0x78, 0x1e, 0x1e, 0xb4, 0x78};
 const char gBoardMaterialName[20] = "mat_board";
-const char data_ov127_020a6d78[20] = "mat_light";
 const char gLightMaterialName[20] = "mat_light";
-const char data_ov127_020a6d8c[20] = "mat_slot";
 const char gSlotMaterialName[20] = "mat_slot";
 const char data_ov127_020a6d64[20] = "mat_board";
+const char data_ov127_020a6d78[20] = "mat_light";
+const char data_ov127_020a6d8c[20] = "mat_slot";
 const MtxFx43 gIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
 Vec3 data_ov127_020b1a5c[3] = {{-0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {0x27000, 0, -0x11000}};
 Vec3 data_ov127_020b1a80[3] = {{0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
@@ -45,6 +45,75 @@ static inline void func_ov127_0209d81c_inline(s32 d, s32 c, s32 b, s16 *a) {
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+static inline BOOL func_ov127_0209dfc4_inline2(UnkStruct_0209dcac *p);
+
+static inline Unk0209dba8Fn func_ov127_020b1a0c_inline() {
+    return &UnkStruct_0209dba8::AdvanceAlongPath;
+}
+
+static inline Unk0209dcacFn func_ov127_020b1a04_inline() {
+    return &UnkStruct_0209dcac::AdvanceFail;
+}
+
+static inline Unk0209dba8Fn func_ov127_020b1a1c_inline() {
+    return &UnkStruct_0209dba8::AdvanceAlongPath;
+}
+
+static inline Unk0209dcacFn func_ov127_020b19e4_inline() {
+    return &UnkStruct_0209dcac::AdvanceShuffleThenDeal;
+}
+
+static inline BOOL func_ov127_0209e7d0_inline(UnkStruct_0209dcac *p) {
+    return p->mHandlerFunc == &UnkStruct_0209dcac::NopHandler;
+}
+
+static inline Unk0209dba8Fn func_ov127_020b19f4_inline() {
+    return &UnkStruct_0209dba8::AdvanceTimerThenStartPath;
+}
+
+static inline BOOL func_ov127_0209dfc4_inline2(UnkStruct_0209dcac *p) {
+    return p->mHandlerFunc != &UnkStruct_0209dcac::AdvanceDealCycles;
+}
+
+static inline Unk0209dcacFn func_ov127_020b1a34_inline() {
+    return &UnkStruct_0209dcac::AdvanceDealCycles;
+}
+
+static inline Unk0209dcacFn func_ov127_020b1a14_inline() {
+    return &UnkStruct_0209dcac::NopHandler;
+}
+
+static inline Unk0209dcacFn func_ov127_020b19dc_inline() {
+    return &UnkStruct_0209dcac::AdvanceWin;
+}
+
+static inline Unk0209dcacFn func_ov127_020b19cc_inline() {
+    return &UnkStruct_0209dcac::AdvanceDealSequence;
+}
+
+static inline BOOL func_ov127_0209dfc4_inline1(UnkStruct_0209dcac *p) {
+    return p->mHandlerFunc == &UnkStruct_0209dcac::AdvanceDealSequence || !func_ov127_0209dfc4_inline2(p);
+}
+
+static inline void func_ov127_0209d81c_inline2(UnkStruct_0209dba8 *p, s16 facingAngle, s16 angleDifference) {
+    s32 bodyTargetAngle;
+    if (p->mHandlerFunc != &UnkStruct_0209dba8::AdvanceAlongPath) {
+        bodyTargetAngle = (s16) ((vu32) (facingAngle - angleDifference));
+        func_ov127_0209d81c_inline(0x200, 8, bodyTargetAngle, &p->mRotation.mUnk_06);
+    }
+}
+
+static inline BOOL func_ov127_0209e75c_inline(UnkStruct_0209dcac *p) {
+    BOOL isReadyInPose = 0;
+    BOOL hasHandler = p->mHandlerFunc != &UnkStruct_0209dcac::NopHandler;
+    if (hasHandler == 0) {
+        if (p->mCharacterModel.mUnk_a0 == func_0205a70c(p->mLuigiDWaitFile.mUnk_04, 0)) {
+            isReadyInPose = 1;
+        }
+    }
+    return isReadyInPose;
+}
 
 UnkStruct_0209dcac::UnkStruct_0209dcac()
     : mUnk_24(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(0xd203), mCasinoBackModelFile(0xce00),
@@ -224,24 +293,17 @@ void UnkStruct_0209dcac::EnterReadyState() {
     } else {
         mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mUnk_04, 0, 0, 0, 0x800, 0);
     }
-    mHandlerFunc = data_ov127_020b1a14;
+    mHandlerFunc = func_ov127_020b1a14_inline();
 }
 
 void UnkStruct_0209dcac::NopHandler() {}
 
 BOOL UnkStruct_0209dcac::IsReady() {
-    return mHandlerFunc == data_ov127_020b1a24;
+    return func_ov127_0209e7d0_inline(this);
 }
 
 BOOL UnkStruct_0209dcac::IsReadyInWaitFilePose() {
-    BOOL isReadyInPose = 0;
-    BOOL hasHandler = mHandlerFunc != gDealNopHandlerFunc;
-    if (hasHandler == 0) {
-        if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDWaitFile.mUnk_04, 0)) {
-            isReadyInPose = 1;
-        }
-    }
-    return isReadyInPose;
+    return func_ov127_0209e75c_inline(this);
 }
 
 void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
@@ -259,7 +321,7 @@ void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtC
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
-    mHandlerFunc = gAdvanceShuffleThenDealFunc;
+    mHandlerFunc = func_ov127_020b19e4_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
@@ -299,7 +361,7 @@ void UnkStruct_0209dcac::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     } else {
         mCharacterModel.func_ov130_02124ca8(mLuigiDDealStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
     }
-    mHandlerFunc = gAdvanceDealSequenceFunc;
+    mHandlerFunc = func_ov127_020b19cc_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceDealSequence() {
@@ -362,7 +424,7 @@ void UnkStruct_0209dcac::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     mCharacterModel.func_ov130_02124ca8(mLuigiDDealFile.mUnk_04, 0, 8, 0, 0x800, 0);
-    mHandlerFunc = data_ov127_020b1a34;
+    mHandlerFunc = func_ov127_020b1a34_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceDealCycles() {
@@ -410,7 +472,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
 }
 
 BOOL UnkStruct_0209dcac::IsDealing() {
-    return mHandlerFunc == data_ov127_020b1a2c || mHandlerFunc == gAdvanceDealCyclesFunc;
+    return func_ov127_0209dfc4_inline1(this);
 }
 
 void UnkStruct_0209dcac::StartFail() {
@@ -420,7 +482,7 @@ void UnkStruct_0209dcac::StartFail() {
         func_ov130_021232a8(0x101);
         mCharacterModel.func_ov130_02124ca8(mLuigiDLoseFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
     }
-    mHandlerFunc = gAdvanceFailFunc;
+    mHandlerFunc = func_ov127_020b1a04_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceFail() {
@@ -440,7 +502,7 @@ void UnkStruct_0209dcac::StartWin() {
     func_ov130_021232a8(0x100);
     mCharacterModel.func_ov130_02124ca8(mLuigiDWinStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
-    mHandlerFunc = gAdvanceWinFunc;
+    mHandlerFunc = func_ov127_020b19dc_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceWin() {
@@ -543,7 +605,6 @@ void UnkStruct_0209dba8::LoadModelsAndStart() {
 void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
     s16 facingAngle;
     s16 angleDifference;
-    s32 bodyTargetAngle;
     (this->*mHandlerFunc)();
     mModel.func_ov130_02124e34();
     if (mIsFacingPoint != 0) {
@@ -558,10 +619,7 @@ void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
             angleDifference = 0x3000;
         }
         func_02043604((s16 *) (&mTiltAngle), angleDifference, 8, 0x200);
-        if (mHandlerFunc != gAdvanceAlongPathFunc) {
-            bodyTargetAngle = (s16) ((vu32) (facingAngle - angleDifference));
-            func_ov127_0209d81c_inline(0x200, 8, bodyTargetAngle, &mRotation.mUnk_06);
-        }
+        func_ov127_0209d81c_inline2(this, facingAngle, angleDifference);
     } else {
         func_02043604((s16 *) (&mTiltAngle), 0, 8, 0x200);
     }
@@ -616,7 +674,7 @@ void UnkStruct_0209dba8::StartNextPath() {
         target.z = nextPoint->z;
         mTargetAngle = func_02043d30(&mPos, &target);
     }
-    mHandlerFunc = data_ov127_020b1a0c;
+    mHandlerFunc = func_ov127_020b1a0c_inline();
 }
 
 void UnkStruct_0209dba8::AdvanceAlongPath() {
@@ -670,7 +728,7 @@ void UnkStruct_0209dba8::StartPause() {
     mModel.func_ov130_02124ca8(mKinoWaitFile.mUnk_04, 0, 8, 0, 0x800, 0);
     mTimer = 120;
     mIsFacingPoint = 1;
-    mHandlerFunc = gAdvanceTimerThenStartPathFunc;
+    mHandlerFunc = func_ov127_020b19f4_inline();
 }
 
 void UnkStruct_0209dba8::AdvanceTimerThenStartPath() {
@@ -680,7 +738,7 @@ void UnkStruct_0209dba8::AdvanceTimerThenStartPath() {
     mModel.func_ov130_02124ca8(mKinoWalkFile.mUnk_04, 0, 0, 0, 0x800, 0);
     mTimer = (func_0200e6a4() * 600 >> 12) + 600;
     mIsFacingPoint = 0;
-    mHandlerFunc = data_ov127_020b1a1c;
+    mHandlerFunc = func_ov127_020b1a1c_inline();
 }
 
 Camera::Camera() {

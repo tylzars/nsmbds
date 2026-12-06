@@ -78,10 +78,6 @@ public:
     /* 150 */ s32 mIsFacingPoint;
 };
 
-extern Unk0209dba8Fn gAdvanceTimerThenStartPathFunc;
-extern Unk0209dba8Fn gAdvanceAlongPathFunc;
-extern Unk0209dba8Fn data_ov127_020b1a0c;
-extern Unk0209dba8Fn data_ov127_020b1a1c;
 extern Unk020b1a3cA gPaths[4];
 extern Vec3 data_ov127_020b1a5c[];
 extern Vec3 data_ov127_020b1a80[];

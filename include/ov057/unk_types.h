@@ -162,26 +162,6 @@ public:
     /* 8a6 */ u8 mUnk_8a6;
 };
 
-extern Unk02175764Fn data_ov057_021756b0;
-extern Unk02175764Fn data_ov057_021756b8;
-extern Unk02175764Fn data_ov057_021756c0;
-extern Unk02175764Fn data_ov057_021756c8;
-extern Unk02173200Fn data_ov057_021756d0;
-extern Unk02175764Fn data_ov057_021756d8;
-extern Unk02175764Fn data_ov057_021756e0;
-extern Unk02175764Fn data_ov057_021756e8;
-extern Unk02175764Fn data_ov057_021756f0;
-extern Unk02175764Fn data_ov057_021756f8;
-extern Unk02175764Fn data_ov057_02175700;
-extern Unk02175764Fn data_ov057_02175708;
-extern Unk02175764Fn data_ov057_02175710;
-extern Unk02175764Fn data_ov057_02175718;
-extern Unk02175764Fn data_ov057_02175720;
-extern Unk02175764Fn data_ov057_02175728;
-extern Unk02175764Fn data_ov057_02175730;
-extern Unk02173200Fn data_ov057_02175738;
-extern Unk02175764Fn data_ov057_02175740;
-extern Unk02175764Fn data_ov057_02175748;
 extern const s16 data_ov057_021754d4[2];
 extern const s32 data_ov057_021754d8;
 extern const s32 data_ov057_021754dc;

@@ -1,5 +1,5 @@
-_ZN10BossPackunD1Ev kind:function(arm,size=0xfc) addr:0x0212f900
-_ZN10BossPackunD0Ev kind:function(arm,size=0x104) addr:0x0212f9fc
+_ZN10BossPackunD1Ev kind:function(arm,size=0xfc) addr:0x0212f900 weak
+_ZN10BossPackunD0Ev kind:function(arm,size=0x104) addr:0x0212f9fc weak
 _ZN10BossPackun15TryInitOnCreateEv kind:function(arm,size=0x2b0) addr:0x0212fb00
 _ZN10BossPackun10DrawObjectEv kind:function(arm,size=0xf8) addr:0x0212fdb0
 _ZN10BossPackun20RefreshNodePositionsEv kind:function(arm,size=0xc0) addr:0x0212fea8
@@ -48,62 +48,62 @@ gTargetVelocityXByTierAndFacing kind:data(any) addr:0x0213450c
 gLeapVelocityXByTierAndFacing kind:data(any) addr:0x02134518
 gTransientIndexByDamageStage kind:data(any) addr:0x02134524
 gBossPackunColliderParams kind:data(any) addr:0x02134534
-gAdvanceDefeatFogFunc kind:data(any) addr:0x02134560
-data_ov015_02134568 kind:data(any) addr:0x02134568
-data_ov015_02134570 kind:data(any) addr:0x02134570
-gAdvanceAnimationThenResumeFunc kind:data(any) addr:0x02134578
-gAdvanceUntilBitSetFunc kind:data(any) addr:0x02134580
-gAdvanceSlamAndCreateEmittersFunc kind:data(any) addr:0x02134588
-gAdvanceChaseThenLeapFunc kind:data(any) addr:0x02134590
-data_ov015_02134598 kind:data(any) addr:0x02134598
-gAdvanceDamageableWithEmitterFunc kind:data(any) addr:0x021345a0
-data_ov015_021345a8 kind:data(any) addr:0x021345a8
-data_ov015_021345b0 kind:data(any) addr:0x021345b0
-data_ov015_021345b8 kind:data(any) addr:0x021345b8
-data_ov015_021345c0 kind:data(any) addr:0x021345c0
-gAdvanceJumpAndLandFunc kind:data(any) addr:0x021345c8
-data_ov015_021345d0 kind:data(any) addr:0x021345d0
-data_ov015_021345d8 kind:data(any) addr:0x021345d8
-gAdvanceAnimationJumpOrChaseFunc kind:data(any) addr:0x021345e0
-data_ov015_021345e8 kind:data(any) addr:0x021345e8
-data_ov015_021345f0 kind:data(any) addr:0x021345f0
-data_ov015_021345f8 kind:data(any) addr:0x021345f8
-data_ov015_02134600 kind:data(any) addr:0x02134600
-data_ov015_02134608 kind:data(any) addr:0x02134608
-gAdvanceFallThenSlamFunc kind:data(any) addr:0x02134610
-gAdvanceIntroWithPreludeFunc kind:data(any) addr:0x02134618
-data_ov015_02134620 kind:data(any) addr:0x02134620
-data_ov015_02134628 kind:data(any) addr:0x02134628
-data_ov015_02134630 kind:data(any) addr:0x02134630
-data_ov015_02134638 kind:data(any) addr:0x02134638
-data_ov015_02134640 kind:data(any) addr:0x02134640
-data_ov015_02134648 kind:data(any) addr:0x02134648
-gAdvanceBossPackunIntroFunc kind:data(any) addr:0x02134650
-data_ov015_02134658 kind:data(any) addr:0x02134658
-data_ov015_02134660 kind:data(any) addr:0x02134660
-data_ov015_02134668 kind:data(any) addr:0x02134668
-data_ov015_02134670 kind:data(any) addr:0x02134670
-data_ov015_02134678 kind:data(any) addr:0x02134678
-data_ov015_02134680 kind:data(any) addr:0x02134680
-gAdvanceDefeatScaleUpThenDownFunc kind:data(any) addr:0x02134688
-data_ov015_02134690 kind:data(any) addr:0x02134690
-data_ov015_02134698 kind:data(any) addr:0x02134698
-data_ov015_021346a0 kind:data(any) addr:0x021346a0
-data_ov015_021346a8 kind:data(any) addr:0x021346a8
-data_ov015_021346b0 kind:data(any) addr:0x021346b0
-data_ov015_021346b8 kind:data(any) addr:0x021346b8
-data_ov015_021346c0 kind:data(any) addr:0x021346c0
-data_ov015_021346c8 kind:data(any) addr:0x021346c8
-data_ov015_021346d0 kind:data(any) addr:0x021346d0
-data_ov015_021346d8 kind:data(any) addr:0x021346d8
-data_ov015_021346e0 kind:data(any) addr:0x021346e0
-data_ov015_021346e8 kind:data(any) addr:0x021346e8
-data_ov015_021346f0 kind:data(any) addr:0x021346f0
-data_ov015_021346f8 kind:data(any) addr:0x021346f8
-data_ov015_02134700 kind:data(any) addr:0x02134700
-data_ov015_02134708 kind:data(any) addr:0x02134708
-data_ov015_02134710 kind:data(any) addr:0x02134710
-data_ov015_02134718 kind:data(any) addr:0x02134718
-data_ov015_02134720 kind:data(any) addr:0x02134720
+@5040 kind:data(any) addr:0x02134560 local
+@5103 kind:data(any) addr:0x02134568 local
+@5083 kind:data(any) addr:0x02134570 local
+@5108 kind:data(any) addr:0x02134578 local
+@5050 kind:data(any) addr:0x02134580 local
+@3889 kind:data(any) addr:0x02134588 local
+@3944 kind:data(any) addr:0x02134590 local
+@3869 kind:data(any) addr:0x02134598 local
+@5098 kind:data(any) addr:0x021345a0 local
+@3919 kind:data(any) addr:0x021345a8 local
+@5088 kind:data(any) addr:0x021345b0 local
+@3839 kind:data(any) addr:0x021345b8 local
+@3914 kind:data(any) addr:0x021345c0 local
+@3909 kind:data(any) addr:0x021345c8 local
+@3904 kind:data(any) addr:0x021345d0 local
+@3899 kind:data(any) addr:0x021345d8 local
+@3894 kind:data(any) addr:0x021345e0 local
+@3758 kind:data(any) addr:0x021345e8 local
+@3884 kind:data(any) addr:0x021345f0 local
+@3879 kind:data(any) addr:0x021345f8 local
+@3874 kind:data(any) addr:0x02134600 local
+@3718 kind:data(any) addr:0x02134608 local
+@3939 kind:data(any) addr:0x02134610 local
+@3859 kind:data(any) addr:0x02134618 local
+@3854 kind:data(any) addr:0x02134620 local
+@3924 kind:data(any) addr:0x02134628 local
+@3844 kind:data(any) addr:0x02134630 local
+@3849 kind:data(any) addr:0x02134638 local
+@3834 kind:data(any) addr:0x02134640 local
+@3818 kind:data(any) addr:0x02134648 local
+@3813 kind:data(any) addr:0x02134650 local
+@3808 kind:data(any) addr:0x02134658 local
+@3803 kind:data(any) addr:0x02134660 local
+@3798 kind:data(any) addr:0x02134668 local
+@3793 kind:data(any) addr:0x02134670 local
+@3788 kind:data(any) addr:0x02134678 local
+@3783 kind:data(any) addr:0x02134680 local
+@3778 kind:data(any) addr:0x02134688 local
+@3773 kind:data(any) addr:0x02134690 local
+@3768 kind:data(any) addr:0x02134698 local
+@3763 kind:data(any) addr:0x021346a0 local
+@3929 kind:data(any) addr:0x021346a8 local
+@3753 kind:data(any) addr:0x021346b0 local
+@3748 kind:data(any) addr:0x021346b8 local
+@3743 kind:data(any) addr:0x021346c0 local
+@3738 kind:data(any) addr:0x021346c8 local
+@3733 kind:data(any) addr:0x021346d0 local
+@3728 kind:data(any) addr:0x021346d8 local
+@3723 kind:data(any) addr:0x021346e0 local
+@5093 kind:data(any) addr:0x021346e8 local
+@3713 kind:data(any) addr:0x021346f0 local
+@3708 kind:data(any) addr:0x021346f8 local
+@3864 kind:data(any) addr:0x02134700 local
+@5113 kind:data(any) addr:0x02134708 local
+@3934 kind:data(any) addr:0x02134710 local
+@5123 kind:data(any) addr:0x02134718 local
+@5118 kind:data(any) addr:0x02134720 local
 gBossPackunRecord kind:data(any) addr:0x02134728
 _ZTV10BossPackun kind:data(word[69]) addr:0x02134734

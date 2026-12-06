@@ -19,6 +19,10 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+static inline BOOL func_ov097_02186c40_inline(UnkStruct_0218629c *p) {
+    return p->mUnk_00 == &UnkStruct_0218629c::func_ov097_021863d4;
+}
+
 inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
@@ -69,7 +73,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
             UnkStruct_0218629c *v8 = mUnk_49c;
             UnkStruct_0218629c *v9 = (UnkStruct_0218629c *) mUnk_4b4;
             do {
-                BOOL v16 = v8->mUnk_00 == data_ov097_02188968;
+                BOOL v16 = func_ov097_02186c40_inline(v8);
                 if (!v16) {
                     s32 v10 = v8->mUnk_08 + mUnk_5c.x;
                     BOOL v11 = v7->mUnk_11c == 1;
@@ -144,7 +148,7 @@ BOOL UnkStruct_02188984::AdvanceNormalState() {
     UnkStruct_0218629c *v1 = mUnk_49c;
     UnkStruct_0218629c *v2 = v1 + 1;
     for (; v1 < v2; v1++) {
-        BOOL v3 = v1->mUnk_00 == data_ov097_02188968;
+        BOOL v3 = func_ov097_02186c40_inline(v1);
         if (!v3) {
             mUnk_1d0.func_ov000_020aa990(0);
         }
@@ -206,7 +210,7 @@ s32 UnkStruct_02188984::DrawObject() {
     UnkStruct_0218629c *v2 = v1 + 1;
     BOOL v3 = FALSE;
     do {
-        BOOL v5 = v1->mUnk_00 == data_ov097_02188968;
+        BOOL v5 = func_ov097_02186c40_inline(v1);
         if (!v5) {
             v3 = TRUE;
             break;

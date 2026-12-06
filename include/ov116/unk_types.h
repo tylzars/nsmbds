@@ -27,23 +27,6 @@ extern const s32 data_ov116_0218ef54[7];
 extern const s32 data_ov116_0218ef70[7];
 extern const Unk0216c014 data_ov116_0218ef8c;
 extern const Unk020a47a0 data_ov116_0218ef98;
-extern Unk0218f17cFn data_ov116_0218f0e0;
-extern Unk0218f17cFn data_ov116_0218f0e8;
-extern Unk0218f17cFn data_ov116_0218f0f0;
-extern Unk0218f17cFn data_ov116_0218f0f8;
-extern Unk0218f17cFn data_ov116_0218f100;
-extern Unk0218f17cFn data_ov116_0218f108;
-extern Unk0218f17cFn data_ov116_0218f110;
-extern Unk0218f17cFn data_ov116_0218f118;
-extern Unk0218f17cFn data_ov116_0218f120;
-extern Unk0218f17cFn data_ov116_0218f128;
-extern Unk0218f17cFn data_ov116_0218f130;
-extern Unk0218f17cFn data_ov116_0218f138;
-extern Unk0218f17cFn data_ov116_0218f140;
-extern Unk0218f17cFn data_ov116_0218f148;
-extern Unk0218f17cFn data_ov116_0218f150;
-extern Unk0218f17cFn data_ov116_0218f158;
-extern Unk0218f17cFn data_ov116_0218f160;
 
 class UnkStruct_ov116_0218c7c0 : public UnkStruct_02018b68 {
 public:

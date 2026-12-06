@@ -138,10 +138,6 @@ public:
 
 extern Unk02188844Fn gStateEnterFuncsOv097[];
 extern Unk02188844Fn gStateAdvanceFuncsOv097[];
-extern Unk0218629cFn data_ov097_02188950;
-extern Unk0218629cFn data_ov097_02188958;
-extern Unk0218629cFn data_ov097_02188960;
-extern Unk0218629cFn data_ov097_02188968;
 extern s32 data_ov097_021887f0[2];
 extern const Unk021885b0 gPointsPositiveY[12];
 extern const Unk021885b0 gPointsNegativeY[12];
