@@ -4,16 +4,16 @@
 #include "main/code_02018fb8.h"
 #include "ov000/code_020986e0.h"
 
-UnkStruct_0201325c *func_ov042_0214bc30();
+UnkStruct_0201325c *CreateObjRotCannon();
 
-class UnkStruct_0214bcec;
-typedef BOOL (UnkStruct_0214bcec::*Unk0214bcecFn)(s32);
+class Bombhei;
+typedef BOOL (Bombhei::*Unk0214bcecFn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0214bcec : public UnkStruct_020986e0 {
+class Bombhei : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0214bcec();
+    virtual ~Bombhei();
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -33,39 +33,39 @@ public:
     virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov042_0214db38(s32 a);
-    BOOL func_ov042_0214dd64(s32 a);
-    BOOL func_ov042_0214defc(s32 a);
-    BOOL func_ov042_0214e018(s32 a);
-    BOOL func_ov042_0214bdf8();
+    BOOL AdvanceSlideAndHalveAtWalls(s32 a);
+    BOOL AdvanceMoveAndCountFuse(s32 a);
+    BOOL AdvanceFlipFacingAndRotate(s32 a);
+    BOOL AdvanceMoveUntilWall(s32 a);
+    BOOL ResetStateValueAndStartExplode();
     BOOL SetCurrentFunc(Unk0214bcecFn a, s32 b);
-    BOOL func_ov042_0214d1e0();
-    BOOL func_ov042_0214d344();
-    BOOL func_ov042_0214d420();
-    BOOL func_ov042_0214d744();
-    void func_ov042_0214d8c8();
-    BOOL func_ov042_0214ded8();
+    BOOL AdvanceMoveFromParamVelocity();
+    BOOL AdvanceWhileCarried();
+    BOOL AdvanceExplodeAndBreakTiles();
+    BOOL AdvanceMoveAndReverseAtWalls();
+    void SetFacingAndPushVelocity();
+    BOOL TryExpireFuse();
     void AdvanceCurrentFunc(s32 a);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mBombheiNsbmdAndNsbca;
     /* 49c */ Unk0214bcecFn mCurrentFunc;
     /* 4a4 */ Unk0214bcecFn mPrevFunc;
-    /* 4ac */ s32 mUnk_4ac;
-    /* 4b0 */ u16 mUnk_4b0;
-    /* 4b2 */ u16 mUnk_4b2;
-    /* 4b4 */ s8 mUnk_4b4;
-    /* 4b5 */ u8 mUnk_4b5;
+    /* 4ac */ s32 mCarrierObjectId;
+    /* 4b0 */ u16 mExplosionFrames;
+    /* 4b2 */ u16 mFuseTimer;
+    /* 4b4 */ s8 mLastPlayerSlot;
+    /* 4b5 */ u8 mColliderStartTimer;
     /* 4b6 */ s8 mCurrentFuncStep;
-    /* 4b7 */ u8 mUnk_4b7;
-    /* 4b8 */ u8 mUnk_4b8;
-    /* 4b9 */ u8 mUnk_4b9;
-    /* 4ba */ u8 mUnk_4ba;
+    /* 4b7 */ u8 mIsCarried;
+    /* 4b8 */ u8 mHasLanded;
+    /* 4b9 */ u8 mHasCreatorBit;
+    /* 4ba */ u8 mStartTimer;
 };
 
-UnkStruct_0201325c *func_ov042_0214bdc4(UnkStruct_02039208 *a, s32 b);
-void func_ov042_0214be5c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov042_0214c118(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov042_0214c3c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+UnkStruct_0201325c *CreateBombheiByKind(UnkStruct_02039208 *position, s32 kind);
+void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
+void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
+void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
 
 extern Unk0214bcecFn data_ov042_02152358;
 extern Unk0214bcecFn data_ov042_021523a0;

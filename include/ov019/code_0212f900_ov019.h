@@ -9,7 +9,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 
-class UnkStruct_0214bcec;
+class Bombhei;
 
 class UnkStruct_0213746c;
 
@@ -84,7 +84,7 @@ public:
     void func_ov019_02132530();
     void func_ov019_02132660();
     void func_ov019_021327a4();
-    void func_ov019_021329c0(UnkStruct_0214bcec *a);
+    void func_ov019_021329c0(Bombhei *a);
     void func_ov019_02132a74();
     void func_ov019_02132c34();
     void func_ov019_02132da0();
@@ -294,8 +294,8 @@ extern Unk0213746cFn data_ov019_02137350;
 extern Unk0213746cFn data_ov019_02137430;
 
 BOOL func_ov040_021462c8();
-BOOL func_ov042_0214a8d4();
-BOOL func_ov042_0214e29c();
+BOOL LoadKillerNsbmd();
+BOOL LoadBombheiFiles();
 
 extern const s32 data_ov019_02137064[];
 extern Unk0213746cFn data_ov019_02137340;

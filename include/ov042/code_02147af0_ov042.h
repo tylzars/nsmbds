@@ -74,4 +74,4 @@ extern const s32 gVelocityXPerCallBySide[2];
 extern const s32 gPartVelocityYTable[4];
 extern const s32 gPartVelocityXPairs[8];
 
-BOOL func_ov042_0214a8d4();
+BOOL LoadKillerNsbmd();

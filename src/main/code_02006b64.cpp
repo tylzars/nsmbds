@@ -65,7 +65,7 @@ extern u8 data_ov010_02124350[];
 extern u8 data_ov010_0212435c[];
 extern u8 data_ov020_021331c8[];
 extern u8 data_ov020_021331d4[];
-extern u8 data_ov042_02152460[];
+extern u8 gBombheiRecord[];
 extern u8 data_ov012_021320a0[];
 extern u8 data_ov024_0213f6d0[];
 extern u8 data_ov024_0213f6dc[];
@@ -292,7 +292,7 @@ extern u8 data_ov098_021895d4[];
 extern u8 data_ov069_02178438[];
 extern u8 data_ov054_0216dec4[];
 extern u8 data_ov054_0216e044[];
-extern u8 data_ov042_02152238[];
+extern u8 gObjRotCannonRecord[];
 extern u8 data_ov118_0218fc30[];
 extern u8 data_ov123_0218f550[];
 extern u8 data_ov013_0213bd2c[];
@@ -428,7 +428,7 @@ void *data_0203997c[385] = {
     data_ov054_02170820, data_ov010_02128458, data_ov010_02126be0, data_ov032_021439c8, data_ov032_021439d4,
     data_ov032_021439e0, data_ov032_021439ec, data_ov042_02151fb0, data_ov025_02141800, data_ov067_02176770,
     data_ov025_0214180c, data_ov010_02124350, data_ov010_0212435c, data_ov020_021331c8, data_ov020_021331d4,
-    data_ov042_02152460, data_ov012_021320a0, data_ov024_0213f6d0, data_ov024_0213f6dc, data_ov066_02178af0,
+    gBombheiRecord,      data_ov012_021320a0, data_ov024_0213f6d0, data_ov024_0213f6dc, data_ov066_02178af0,
     data_ov042_021526c0, data_ov071_02179378, data_ov071_02179384, data_ov019_02137458, data_ov057_02175560,
     data_ov057_02175750, data_ov023_0213ed38, data_ov100_0218978c, data_ov100_02189780, data_ov010_02125088,
     data_ov087_0217f75c, data_ov087_0217f738, data_ov087_0217f750, data_ov087_0217f744, data_ov068_02179180,
@@ -473,7 +473,7 @@ void *data_0203997c[385] = {
     data_ov054_02171044, data_ov054_02171050, data_ov054_0217105c, data_ov042_02151d74, data_ov042_02151d68,
     data_ov098_02189478, data_ov054_0216d9ac, data_ov054_0216d9b8, data_ov054_0216d9c4, data_ov010_02125348,
     data_ov010_0212533c, data_ov010_02125354, data_ov054_0216d744, data_ov098_021895d4, data_ov069_02178438,
-    data_ov054_0216dec4, data_ov054_0216e044, data_ov042_02152238, data_ov118_0218fc30, data_ov123_0218f550,
+    data_ov054_0216dec4, data_ov054_0216e044, gObjRotCannonRecord, data_ov118_0218fc30, data_ov123_0218f550,
     data_ov013_0213bd2c, data_ov040_02146ad8, data_ov010_021291bc, data_ov010_021271dc, data_ov089_0217fcf0,
     data_ov010_021246c8, data_ov010_021246d4, data_ov010_02124800, data_ov010_021247f4, data_ov010_02124944,
     data_ov010_02124938, data_ov010_02124b84, data_ov010_02124ca4, data_ov054_021702a8, data_ov054_021702b4,

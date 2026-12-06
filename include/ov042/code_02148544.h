@@ -8,7 +8,7 @@ extern Unk02151d88Fn data_ov042_02152818;
 extern Unk02151d88Fn gAdvanceCreateOrBreakApartFunc;
 extern const s32 gCreateVerticalOffsetByKind[2];
 
-BOOL func_ov042_0214a8b0(void);
+BOOL LoadMagKillerNsbmd(void);
 
 BOOL func_ov042_02148a20(void);
 BOOL func_ov042_02148a68(void);

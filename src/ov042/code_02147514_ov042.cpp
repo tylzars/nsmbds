@@ -92,7 +92,7 @@ BOOL func_ov042_02148a68(void) {
     func_02009c64(0xc705052f, 0);
     func_02009c64(0xc7060530, 0);
     func_02009c64(0xc7070531, 0);
-    func_ov042_0214a8d4();
+    LoadKillerNsbmd();
     return 1;
 }
 
@@ -100,7 +100,7 @@ BOOL func_ov042_02148a20(void) {
     func_02009c64(0x58d, 0);
     func_02009c64(0x58e, 0);
     func_02009c64(0x58c, 0);
-    func_ov042_0214a8b0();
+    LoadMagKillerNsbmd();
     return 1;
 }
 
@@ -206,9 +206,9 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
             isLeftward = 0;
         }
         if (mKind == 0) {
-            func_ov042_021493e4(&createPos, createParam);
+            CreateBigShot(&createPos, createParam);
         } else {
-            if (func_ov042_02149424(&createPos, createParam, maxCount) == 0) {
+            if (TryCreateSmallShotBelowCount(&createPos, createParam, maxCount) == 0) {
                 return 0;
             }
         }

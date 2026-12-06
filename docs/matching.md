@@ -173,7 +173,7 @@
   written out at each use, no locals for them (func_0200ace4).
 - A halfword loaded once, in r3, and used for a table index and then for its own update -> read the member twice (`t[m
   >> 4]`, `m += k`), no local for it (func_ov090_02182840, func_ov090_02182a90, func_ov088_02181628,
-  func_ov068_02176914, func_ov042_0214db38).
+  func_ov068_02176914, AdvanceSlideAndHalveAtWalls).
 - Loaded members shifted far from their loads, between conditional loads of other globals -> no locals for the loaded
   values, the conditional set first, then each shift written with its load (func_ov000_020b16a0).
 - A loaded value held across a member's address sum, shifted after it -> a local for the loaded value, the shift in the
@@ -311,7 +311,7 @@
 - `add r1, r1, ip` against `add r1, ip, r1` after a product, or the terms of product + base + member in the other order
   -> add in steps, `v = product; v += base; v += member;` (UnkStruct_02184c9c::func_v20, UnkStruct_02184c9c::func_v0).
 - All rows equal but the registers of one sum -> build the sum in steps on one local, `v = a; v += b;`, or keep the
-  first half in its own local (func_ov020_02130a54, func_ov088_02181864, func_ov042_0214d420).
+  first half in its own local (func_ov020_02130a54, func_ov088_02181864, AdvanceExplodeAndBreakTiles).
 - A field read, updated and masked, registers off -> mask both coordinates into locals first (`s32 v3 = f.y & m; s32 v2
   = f.x & m;`), then update the fields, the difference in its own local (AdvanceShallowLowerTop).
 - A sum whose last operand comes first -> a local for the first part (`s32 v = a->x + b->y;` then `v + b->z`)
@@ -874,7 +874,7 @@
 - Two words compared, the second only when the first is not zero -> `==` on a pointer to member, through an inline that
   takes the member pointer by value (func_ov010_020fcacc, func_ov000_020ac288). The member by pointer and the constant
   by value where the second words are read through pointers (UnkStruct_02170144::func_ov054_02162c44,
-  UnkStruct_02170144::func_v9, UnkStruct_0214bcec::func_v9).
+  UnkStruct_02170144::func_v9, Bombhei::func_v9).
 - A member function pointer compared with a copied constant, registers rotated -> the compare in an inline that takes
   the constant by value, the member first, and the later flag declared before the `s8` value
   (UnkStruct_020d0be4::func_ov010_020d475c).
@@ -917,7 +917,7 @@
   str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (UnkStruct_02160bd4::func_ov054_02161664,
   UnkStruct_02161f04::func_ov054_021617fc).
 - A vector built from values, a later load between its stores and a value made after the first store -> the empty inline
-  constructor and three member stores, the second from a local (UnkStruct_0214ab14::func_ov042_0214b6d8).
+  constructor and three member stores, the second from a local (ObjRotCannon::AdvanceCreateShotThenRotate).
 - The copy of an array element made through the element's own pointer in a register -> the copy constructor
   `b(mUnk_18[i])`, not a constructor with both members (UnkStruct_020d0f3c::DrawSegments,
   UnkStruct_020e0b50::DrawSegments).

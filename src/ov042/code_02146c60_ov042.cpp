@@ -214,7 +214,7 @@ BOOL UnkStruct_02151c4c::SetCurrentFunc(Unk02151c4cFn *newFuncEntry) {
 }
 
 BOOL func_ov042_021474d0(void) {
-    func_ov042_0214a8d4();
+    LoadKillerNsbmd();
     return 1;
 }
 
