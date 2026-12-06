@@ -1,5 +1,5 @@
-_ZN18UnkStruct_020cd0f0D1Ev kind:function(arm,size=0x20) addr:0x020cc2e0
-_ZN18UnkStruct_020cd0f0D0Ev kind:function(arm,size=0x28) addr:0x020cc300
+_ZN18UnkStruct_020cd0f0D1Ev kind:function(arm,size=0x20) addr:0x020cc2e0 weak
+_ZN18UnkStruct_020cd0f0D0Ev kind:function(arm,size=0x28) addr:0x020cc300 weak
 _ZN18UnkStruct_020cd0f018RefreshResultMasksEv kind:function(arm,size=0x18c) addr:0x020cc328
 _ZN18UnkStruct_020cd0f021RefreshSelectionTilesEv kind:function(arm,size=0xcc) addr:0x020cc4b4
 _ZN18UnkStruct_020cd0f07func_v6Ev kind:function(arm,size=0x59c) addr:0x020cc580

@@ -2581,30 +2581,30 @@ data_ov129_0211a0b0 kind:data(any) addr:0x0211a0b0
 gMultiTargetFirstFlagsLevelZero kind:data(any) addr:0x0211a130
 gMultiLayoutStylesLevelZero kind:data(any) addr:0x0211a138
 gMultiPatternPieceStatesLevelZero kind:data(any) addr:0x0211a140
-data_ov129_0211a148 kind:data(any) addr:0x0211a148
-data_ov129_0211a150 kind:data(any) addr:0x0211a150
-data_ov129_0211a158 kind:data(any) addr:0x0211a158
-data_ov129_0211a160 kind:data(any) addr:0x0211a160
-data_ov129_0211a168 kind:data(any) addr:0x0211a168
-data_ov129_0211a170 kind:data(any) addr:0x0211a170
+@3133 kind:data(any) addr:0x0211a148 local
+@3538 kind:data(any) addr:0x0211a150 local
+@3067 kind:data(any) addr:0x0211a158 local
+@3091 kind:data(any) addr:0x0211a160 local
+@3103 kind:data(any) addr:0x0211a168 local
+@3115 kind:data(any) addr:0x0211a170 local
 gMultiTargetKindTileIndices kind:data(any) addr:0x0211a178
-data_ov129_0211a180 kind:data(any) addr:0x0211a180
-data_ov129_0211a188 kind:data(any) addr:0x0211a188
-data_ov129_0211a190 kind:data(any) addr:0x0211a190
-data_ov129_0211a198 kind:data(any) addr:0x0211a198
-data_ov129_0211a1a0 kind:data(any) addr:0x0211a1a0
-data_ov129_0211a1a8 kind:data(any) addr:0x0211a1a8
-data_ov129_0211a1b0 kind:data(any) addr:0x0211a1b0
-data_ov129_0211a1b8 kind:data(any) addr:0x0211a1b8
-data_ov129_0211a1c0 kind:data(any) addr:0x0211a1c0
-data_ov129_0211a1c8 kind:data(any) addr:0x0211a1c8
+@3127 kind:data(any) addr:0x0211a180 local
+@3139 kind:data(any) addr:0x0211a188 local
+@3151 kind:data(any) addr:0x0211a190 local
+@3055 kind:data(any) addr:0x0211a198 local
+@3532 kind:data(any) addr:0x0211a1a0 local
+@3043 kind:data(any) addr:0x0211a1a8 local
+@3085 kind:data(any) addr:0x0211a1b0 local
+@3061 kind:data(any) addr:0x0211a1b8 local
+@3097 kind:data(any) addr:0x0211a1c0 local
+@3109 kind:data(any) addr:0x0211a1c8 local
 data_ov129_0211a1d0 kind:data(any) addr:0x0211a1d0
-data_ov129_0211a1d8 kind:data(any) addr:0x0211a1d8
-data_ov129_0211a1e0 kind:data(any) addr:0x0211a1e0
-data_ov129_0211a1e8 kind:data(any) addr:0x0211a1e8
-data_ov129_0211a1f0 kind:data(any) addr:0x0211a1f0
-data_ov129_0211a1f8 kind:data(any) addr:0x0211a1f8
-data_ov129_0211a200 kind:data(any) addr:0x0211a200
+@3049 kind:data(any) addr:0x0211a1d8 local
+@3073 kind:data(any) addr:0x0211a1e0 local
+@3079 kind:data(any) addr:0x0211a1e8 local
+@3121 kind:data(any) addr:0x0211a1f0 local
+@3526 kind:data(any) addr:0x0211a1f8 local
+@3145 kind:data(any) addr:0x0211a200 local
 gMultiTargetFirstFlagsLevelOne kind:data(any) addr:0x0211a208
 gMultiTargetFirstFlagsLevelTwo kind:data(any) addr:0x0211a214
 gMultiLayoutStylesLevelOne kind:data(any) addr:0x0211a220
@@ -2913,37 +2913,37 @@ data_ov129_0211b764 kind:data(any) addr:0x0211b764
 data_ov129_0211b7e4 kind:data(any) addr:0x0211b7e4
 data_ov129_0211b7ec kind:data(word) addr:0x0211b7ec
 data_ov129_0211b7f0 kind:data(any) addr:0x0211b7f0
-gStartRankMessageFunc kind:data(any) addr:0x0211b7f8
-gAdvanceEndTimerFunc kind:data(any) addr:0x0211b800
-gAdvanceActorStateFunc kind:data(any) addr:0x0211b808
-gAdvanceRoundFunc kind:data(any) addr:0x0211b810
-gEnterRoundFunc kind:data(any) addr:0x0211b818
-gAdvanceCountdownFunc kind:data(any) addr:0x0211b820
-gStartCountdownFunc kind:data(word[2]) addr:0x0211b828
-gStartEndTimerFunc kind:data(word[2]) addr:0x0211b830
+@3125 kind:data(any) addr:0x0211b7f8 local
+@3117 kind:data(any) addr:0x0211b800 local
+@3137 kind:data(any) addr:0x0211b808 local
+@2964 kind:data(any) addr:0x0211b810 local
+@2952 kind:data(any) addr:0x0211b818 local
+@2936 kind:data(any) addr:0x0211b820 local
+@2925 kind:data(word[2]) addr:0x0211b828 local
+@3064 kind:data(word[2]) addr:0x0211b830 local
 data_ov129_0211b838 kind:data(any) addr:0x0211b838
 _ZTV18UnkStruct_0210d5cc kind:data(word[34]) addr:0x0211b84c
-gAdvanceSetupThenEnterMoveFunc kind:data(any) addr:0x0211b8d4
-gAdvanceStandThenEnterLowerFunc kind:data(any) addr:0x0211b8dc
-gAdvanceTimerThenReverseAndFadeFunc kind:data(any) addr:0x0211b8e4
-gAdvanceMoveInThenEnterPoseFunc kind:data(any) addr:0x0211b8ec
-gAdvanceStartThenEnterMoveFunc kind:data(any) addr:0x0211b8f4
-gAdvanceStartThenEnterIntroFunc kind:data(any) addr:0x0211b8fc
-gAdvanceNumberingThenResultFunc kind:data(any) addr:0x0211b904
-gAdvanceMoveAndReflectFunc kind:data(any) addr:0x0211b90c
-gAdvanceTimerThenEndIntroFunc kind:data(any) addr:0x0211b914
-gAdvanceLowerThenRiseFunc kind:data(any) addr:0x0211b91c
-gAdvanceResultThenMessageOrRankFunc kind:data(any) addr:0x0211b924
-gAdvanceIntroFunc kind:data(any) addr:0x0211b92c
-gAdvanceStartThenEnterMoveInFunc kind:data(any) addr:0x0211b934
-gAdvanceStopReflectingImageFunc kind:data(any) addr:0x0211b93c
-gAdvanceDrawingAndCountdownFunc kind:data(any) addr:0x0211b944
-gAdvanceFadeThenEnterReverseFunc kind:data(any) addr:0x0211b94c
-gAdvanceTimerThenAddBurstFunc kind:data(any) addr:0x0211b954
-gAdvanceMoveAndTrapUntilTimerFunc kind:data(any) addr:0x0211b95c
-gAdvanceMoveStopAndTrapFunc kind:data(any) addr:0x0211b964
-gAdvanceFadeThenEnterMoveFunc kind:data(any) addr:0x0211b96c
-gAdvanceMoveUntilIntroEndsFunc kind:data(any) addr:0x0211b974
+@3038 kind:data(any) addr:0x0211b8d4 local
+@3032 kind:data(any) addr:0x0211b8dc local
+@3056 kind:data(any) addr:0x0211b8e4 local
+@3014 kind:data(any) addr:0x0211b8ec local
+@3086 kind:data(any) addr:0x0211b8f4 local
+@3026 kind:data(any) addr:0x0211b8fc local
+@3050 kind:data(any) addr:0x0211b904 local
+@3080 kind:data(any) addr:0x0211b90c local
+@3092 kind:data(any) addr:0x0211b914 local
+@3008 kind:data(any) addr:0x0211b91c local
+@3062 kind:data(any) addr:0x0211b924 local
+@3068 kind:data(any) addr:0x0211b92c local
+@3098 kind:data(any) addr:0x0211b934 local
+@3002 kind:data(any) addr:0x0211b93c local
+@3020 kind:data(any) addr:0x0211b944 local
+@2996 kind:data(any) addr:0x0211b94c local
+@2990 kind:data(any) addr:0x0211b954 local
+@2984 kind:data(any) addr:0x0211b95c local
+@2978 kind:data(any) addr:0x0211b964 local
+@3044 kind:data(any) addr:0x0211b96c local
+@3074 kind:data(any) addr:0x0211b974 local
 data_ov129_0211b97c kind:data(any) addr:0x0211b97c
 data_ov129_0211b988 kind:data(any) addr:0x0211b988
 gMultiStampMask kind:data(any) addr:0x0211b99c

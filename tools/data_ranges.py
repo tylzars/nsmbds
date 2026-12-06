@@ -170,13 +170,23 @@ def analyse(src: str):
             idx = queue.pop()
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
                 scan(idx, base[idx], contents[idx])
-        # Data sections addressed by a named symbol that symbols.txt already knows.
+        # Data sections addressed by a named symbol that symbols.txt already knows. A .bss of main or an autoload
+        # may lie in another autoload's .bss (`.autobss_<n>`): its name is looked up in that autoload's symbols.txt.
+        auto_syms = {}
+        if module == "main" or module.startswith("autoload_"):
+            for apath in sorted(CFG.glob("autoload_*/symbols.txt")):
+                if apath.parent.name != module:
+                    for n, a in load_symbols(apath.parent.name).items():
+                        auto_syms.setdefault(n, a)
         for idx in data_secs:
             if idx not in base:
                 for n in names_in.get(idx, []):
-                    if n in syms:
+                    at = syms.get(n)
+                    if at is None and data_secs[idx]["sh_type"] == "SHT_NOBITS":
+                        at = auto_syms.get(n)
+                    if at is not None:
                         s = next(s for s in symbols if s.name == n and s["st_shndx"] == idx)
-                        place(idx, syms[n] - s["st_value"], f"symbols.txt {n}")
+                        place(idx, at - s["st_value"], f"symbols.txt {n}")
                         break
         while queue:
             idx = queue.pop()

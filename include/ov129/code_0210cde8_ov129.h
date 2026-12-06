@@ -132,14 +132,6 @@ public:
 extern Unk02125a7c data_ov127_020b5494[];
 extern Unk02125a7c data_ov127_020b4ca0[];
 extern const s32 gTeamRowTwoPlayers[];
-extern Unk0210d5ccFn gStartRankMessageFunc;
-extern Unk0210d5ccFn gAdvanceEndTimerFunc;
-extern Unk0210d5ccFn gAdvanceActorStateFunc;
-extern Unk0210d5ccFn gStartCountdownFunc;
-extern Unk0210d5ccFn gStartEndTimerFunc;
-extern Unk0210d5ccFn gAdvanceRoundFunc;
-extern Unk0210d5ccFn gEnterRoundFunc;
-extern Unk0210d5ccFn gAdvanceCountdownFunc;
 extern void *data_ov127_020b4c68[];
 extern void *data_ov127_020b4b24[];
 extern void *data_ov129_0212149c[];

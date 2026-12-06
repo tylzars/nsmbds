@@ -1377,7 +1377,7 @@ _Z13func_0202584cv kind:function(arm,size=0x2c) addr:0x0202584c
 @EX@02080104 kind:data(word[3]) addr:0x02025a2c
 @EX@020801c4 kind:data(word[3]) addr:0x02025a38
 __sinit_code_02006b64.cpp kind:function(arm,size=0x38) addr:0x02025a44
-__sinit_02025a7c kind:function(arm,size=0x4) addr:0x02025a7c
+__sinit_code_02025a7c.cpp kind:function(arm,size=0x4) addr:0x02025a7c local
 __sinit_02025a80 kind:function(arm,size=0x88) addr:0x02025a80
 __sinit_02025b08 kind:function(arm,size=0x4) addr:0x02025b08
 __sinit_02025b0c kind:function(arm,size=0x50) addr:0x02025b0c
@@ -1436,7 +1436,7 @@ data_02026ce0 kind:data(any) addr:0x02026ce0
 data_0203267c kind:data(any) addr:0x0203267c
 data_02037450 kind:data(any) addr:0x02037450
 .p__sinit_02025a44 kind:data(word) addr:0x02039170
-.p__sinit_02025a7c kind:data(word) addr:0x02039174
+.p__sinit_code_02025a7c.cpp kind:data(word) addr:0x02039174 local
 .p__sinit_02025a80 kind:data(word) addr:0x02039178
 .p__sinit_02025b08 kind:data(word) addr:0x0203917c
 .p__sinit_02025b0c kind:data(word) addr:0x02039180
@@ -1649,7 +1649,7 @@ _ZTV18UnkStruct_02011968 kind:data(any) addr:0x0203ae70
 _ZTV18UnkStruct_02010b34 kind:data(any) addr:0x0203ae80
 _ZTV18UnkStruct_02010ce0 kind:data(any) addr:0x0203ae90
 _ZTV18UnkStruct_02010dc4 kind:data(word[4]) addr:0x0203aea0
-data_0203aeb0 kind:data(any) addr:0x0203aeb0
+data_0203aeb0 kind:data(word[902]) addr:0x0203aeb0
 data_0203bcc8 kind:data(any) addr:0x0203bcc8
 data_0203bcd4 kind:data(any) addr:0x0203bcd4
 data_0203bce0 kind:data(any) addr:0x0203bce0
@@ -1771,7 +1771,7 @@ _ZTV18UnkStruct_02021d78 kind:data(any) addr:0x0203cfa4
 _ZTV18UnkStruct_02021eb8 kind:data(any) addr:0x0203cfb4
 _ZTV18UnkStruct_02021e00 kind:data(any) addr:0x0203cfc4
 _ZTV18UnkStruct_02021ae8 kind:data(any) addr:0x0203cfd4
-data_0203cfe4 kind:data(any) addr:0x0203cfe4
+data_0203cfe4 kind:data(word[2]) addr:0x0203cfe4
 _ZTV18UnkStruct_02023920 kind:data(any) addr:0x0203cfec
 _ZTV18UnkStruct_02023a8c kind:data(word[12]) addr:0x0203d01c
 _ZTV18UnkStruct_0203d054 kind:data(any) addr:0x0203d04c

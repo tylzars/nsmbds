@@ -13,6 +13,7 @@ libs/NitroSDK/os/src/code_01ff80e0.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff8160.c:
+    complete
     .text       start:0x01ff8160 end:0x01ff8164
 
 // provisional: file name and boundaries
@@ -25,6 +26,7 @@ libs/itcm/src/asm_01ff81dc.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff825c.c:
+    complete
     .text       start:0x01ff825c end:0x01ff8318
 
 // provisional: file name and boundaries
@@ -34,6 +36,7 @@ libs/NitroSDK/os/src/code_01ff8318.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff8348.c:
+    complete
     .text       start:0x01ff8348 end:0x01ff8368
 
 // provisional: file name and boundaries
@@ -48,6 +51,7 @@ libs/NitroSDK/mi/src/code_01ff8378.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff83fc.c:
+    complete
     .text       start:0x01ff83fc end:0x01ff8494
 
 // provisional: file name and boundaries
@@ -57,10 +61,12 @@ libs/NitroSDK/mi/src/code_01ff8494.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff8548.c:
+    complete
     .text       start:0x01ff8548 end:0x01ff8720
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff8720.c:
+    complete
     .text       start:0x01ff8720 end:0x01ff8be0
 
 // provisional: file name and boundaries
@@ -69,22 +75,27 @@ libs/itcm/src/code_01ff8be0.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff8f20.c:
+    complete
     .text       start:0x01ff8f20 end:0x01ff9010
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff9010.c:
+    complete
     .text       start:0x01ff9010 end:0x01ff9cd8
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff9cd8.c:
+    complete
     .text       start:0x01ff9cd8 end:0x01ffa244
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa244.c:
+    complete
     .text       start:0x01ffa244 end:0x01ffa358
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa438.c:
+    complete
     .text       start:0x01ffa438 end:0x01ffa5c4
 
 // provisional: file name and boundaries
@@ -93,6 +104,7 @@ libs/itcm/src/asm_01ffa5c4.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa614.c:
+    complete
     .text       start:0x01ffa614 end:0x01ffa6a0
 
 // provisional: file name and boundaries
@@ -101,6 +113,7 @@ libs/itcm/src/asm_01ffa6a0.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa6b8.c:
+    complete
     .text       start:0x01ffa6b8 end:0x01ffa6c0
 
 // provisional: file name and boundaries
@@ -109,6 +122,7 @@ libs/itcm/src/asm_01ffa6c0.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa6f0.c:
+    complete
     .text       start:0x01ffa6f0 end:0x01ffa780
 
 // provisional: file name and boundaries
@@ -117,6 +131,7 @@ libs/itcm/src/asm_01ffa780.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa78c.c:
+    complete
     .text       start:0x01ffa78c end:0x01ffa910
 
 // provisional: file name and boundaries
@@ -126,10 +141,12 @@ libs/NitroSDK/snd/src/code_01ffa910.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa9a0.c:
+    complete
     .text       start:0x01ffa9a0 end:0x01ffaa50
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffaa50.c:
+    complete
     .text       start:0x01ffaa50 end:0x01ffb6e4
 
 // provisional: file name and boundaries
@@ -154,6 +171,7 @@ libs/itcm/src/asm_01ffc378.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffc7b8.c:
+    complete
     .text       start:0x01ffc7b8 end:0x01ffc808
 
 // provisional: file name and boundaries
@@ -163,6 +181,7 @@ libs/NitroSDK/fx/src/code_01ffc808.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffc8a8.c:
+    complete
     .text       start:0x01ffc8a8 end:0x01ffc918
 
 // provisional: file name and boundaries
@@ -182,6 +201,7 @@ libs/NitroSDK/fx/src/code_01ffbcac.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffc968.c:
+    complete
     .text       start:0x01ffc968 end:0x01ffc9dc
 
 // provisional: file name and boundaries
@@ -211,10 +231,12 @@ libs/NitroSDK/os/src/code_01ff8228.c:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffcedc.c:
+    complete
     .text       start:0x01ffcedc end:0x01ffd0b0
 
 // provisional: file name and boundaries
 src/itcm/code_01ffd0b0.cpp:
+    complete
     .text       start:0x01ffd0b0 end:0x01ffd198
 
 // provisional: file name and boundaries
@@ -235,26 +257,32 @@ libs/itcm/src/asm_01ffd848.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffd85c.cpp:
+    complete
     .text       start:0x01ffd85c end:0x01ffdbb8
 
 // provisional: file name and boundaries
 src/itcm/code_01ffdbb8.cpp:
+    complete
     .text       start:0x01ffdbb8 end:0x01ffe0e4
 
 // provisional: file name and boundaries
 src/itcm/code_01ffe0e4.cpp:
+    complete
     .text       start:0x01ffe0e4 end:0x01ffe660
 
 // provisional: file name and boundaries
 src/itcm/code_01ffe660.cpp:
+    complete
     .text       start:0x01ffe660 end:0x01ffe8e0
 
 // provisional: file name and boundaries
 src/itcm/code_01ffe8e0.cpp:
+    complete
     .text       start:0x01ffe8e0 end:0x01ffef50
 
 // provisional: file name and boundaries
 src/itcm/code_01ffef50.cpp:
+    complete
     .text       start:0x01ffef50 end:0x01fff93c
 
 // provisional: file name and boundaries

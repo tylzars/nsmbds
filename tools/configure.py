@@ -29,8 +29,9 @@ from expand_incbin import select_version  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 
-# tools/build_wibo.sh builds this upstream commit (53-bit x87 precision for the guest, as on Windows).
-WIBO_VERSION = "g420a75b"
+# tools/build_wibo.sh builds this upstream commit (53-bit x87 precision for the guest, as on Windows) with the
+# local patch in tools/patches.
+WIBO_VERSION = "g420a75b-nsmb.1"
 OBJDIFF_TAG = "v3.8.2"
 
 parser = argparse.ArgumentParser()

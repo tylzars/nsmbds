@@ -100,28 +100,7 @@ struct ReflectingImage {
 
 class UnkStruct_02110428;
 typedef void (UnkStruct_02110428::*Unk02110428Fn)(s32);
-extern Unk02110428Fn gAdvanceSetupThenEnterMoveFunc;
-extern Unk02110428Fn gAdvanceStandThenEnterLowerFunc;
-extern Unk02110428Fn gAdvanceTimerThenReverseAndFadeFunc;
-extern Unk02110428Fn gAdvanceMoveInThenEnterPoseFunc;
-extern Unk02110428Fn gAdvanceStartThenEnterMoveFunc;
-extern Unk02110428Fn gAdvanceMoveAndReflectFunc;
-extern Unk02110428Fn gAdvanceTimerThenEndIntroFunc;
-extern Unk02110428Fn gAdvanceLowerThenRiseFunc;
-extern Unk02110428Fn gAdvanceStartThenEnterMoveInFunc;
-extern Unk02110428Fn gAdvanceStopReflectingImageFunc;
-extern Unk02110428Fn gAdvanceFadeThenEnterReverseFunc;
-extern Unk02110428Fn gAdvanceTimerThenAddBurstFunc;
-extern Unk02110428Fn gAdvanceMoveAndTrapUntilTimerFunc;
-extern Unk02110428Fn gAdvanceMoveStopAndTrapFunc;
-extern Unk02110428Fn gAdvanceFadeThenEnterMoveFunc;
-extern Unk02110428Fn gAdvanceMoveUntilIntroEndsFunc;
 typedef void (UnkStruct_02110428::*Unk02110428FnB)();
-extern Unk02110428FnB gAdvanceStartThenEnterIntroFunc;
-extern Unk02110428FnB gAdvanceNumberingThenResultFunc;
-extern Unk02110428FnB gAdvanceResultThenMessageOrRankFunc;
-extern Unk02110428FnB gAdvanceIntroFunc;
-extern Unk02110428FnB gAdvanceDrawingAndCountdownFunc;
 
 class UnkStruct_02110428 : public UnkStruct_020b9698 {
 public:

@@ -59,7 +59,7 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
 }
 
 inline UnkStruct_02110428::UnkStruct_02110428() {}
-extern s32 data_ov129_0211b7f0[2];
+s32 data_ov129_0211b7f0[2] = {0x24, 0x2f};
 Unk02118e0c data_ov129_0211b838 = {(void *) func_ov129_02110304, 0x17a017a, 1, 0x1e, data_ov129_0211b7f0};
 
 MultiDraggedActor::MultiDraggedActor() {}
@@ -685,7 +685,7 @@ void UnkStruct_0210d5cc::func_v19(s32 a) {
     }
     mCountdownRemaining = 0;
     mEndTimer = 0;
-    mHandlerFunc = gStartCountdownFunc;
+    mHandlerFunc = &UnkStruct_0210d5cc::StartCountdown;
     mRoundFrames = 0;
     mShotProgressPerCall = 10;
     mShotProgress = 0;
@@ -714,7 +714,7 @@ void UnkStruct_0210d5cc::func_v19(s32 a) {
 }
 
 void UnkStruct_0210d5cc::StartCountdown() {
-    mHandlerFunc = gAdvanceCountdownFunc;
+    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceCountdown;
     mCountdownRemaining = 241;
 }
 
@@ -727,7 +727,7 @@ void UnkStruct_0210d5cc::AdvanceCountdown() {
         func_ov130_021232bc(22);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
-        mHandlerFunc = gEnterRoundFunc;
+        mHandlerFunc = &UnkStruct_0210d5cc::EnterRound;
     }
     for (s32 i = 0; i < data_02088804; i++) {
         mActors[i].RefreshTouchAndAdvanceState();
@@ -735,7 +735,7 @@ void UnkStruct_0210d5cc::AdvanceCountdown() {
 }
 
 void UnkStruct_0210d5cc::EnterRound() {
-    mHandlerFunc = gAdvanceRoundFunc;
+    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceRound;
 }
 
 void UnkStruct_0210d5cc::AdvanceRound() {
@@ -840,7 +840,7 @@ void UnkStruct_0210d5cc::AdvanceRound() {
             outOfLivesCount++;
         }
         if (outOfLivesCount >= data_02088804 - 1) {
-            mHandlerFunc = gStartEndTimerFunc;
+            mHandlerFunc = &UnkStruct_0210d5cc::StartEndTimer;
         }
     }
     s32 isAnyPairTouching = 0;
@@ -878,7 +878,7 @@ void UnkStruct_0210d5cc::AdvanceRound() {
 
 void UnkStruct_0210d5cc::StartEndTimer() {
     func_ov130_02122d50();
-    mHandlerFunc = gAdvanceEndTimerFunc;
+    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceEndTimer;
     mEntriesAndCounters.StartOffsetMove(0x28000);
     mEndTimer = 60;
     mIsOwnEntryShown = 0;
@@ -887,7 +887,7 @@ void UnkStruct_0210d5cc::StartEndTimer() {
 void UnkStruct_0210d5cc::AdvanceEndTimer() {
     mEndTimer--;
     if (mEndTimer <= 0) {
-        mHandlerFunc = gStartRankMessageFunc;
+        mHandlerFunc = &UnkStruct_0210d5cc::StartRankMessage;
     }
     for (s32 i = 0; i < data_02088804; i++) {
         mActors[i].AdvanceBlinkAndState();
@@ -895,7 +895,7 @@ void UnkStruct_0210d5cc::AdvanceEndTimer() {
 }
 
 void UnkStruct_0210d5cc::StartRankMessage() {
-    mHandlerFunc = gAdvanceActorStateFunc;
+    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceActorState;
     s16 highestValue = GetCounterValueIfLive(0);
     s32 isAllEqual = 1;
     s32 v3 = 0;
