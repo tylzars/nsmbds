@@ -553,7 +553,7 @@ BOOL UnkStruct_020986e0::func_v25(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d) {
 
 void UnkStruct_020986e0::func_v35() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
-    BOOL f = p->mUnk_9b0 == 0x8000;
+    BOOL f = p->mRotationAngle == 0x8000;
     if (f) {
         mUnk_3f0 = 0;
     } else {

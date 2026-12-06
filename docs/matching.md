@@ -345,7 +345,7 @@
 - A product of a product finished late -> no local for the inner product; write it in the outer expression
   (func_ov010_0210efdc).
 - Rounded products nested in one another whose loads are spread through the block -> an inline `s32 f(s32 a, s32 b)`
-  around the product, not the macro directly (func_ov010_020fcacc, func_ov010_0210db78, func_ov010_0210efdc).
+  around the product, not the macro directly (func_ov010_020fcacc, PlaceRotatedAroundCenter, func_ov010_0210efdc).
 - A product's two loads in the wrong order or in each other's registers (a table base in r2 and the second factor in r3)
   although the operands are right -> the product through an inline `s32 f(s32 a, s32 b)`; the first argument is loaded
   first, the table member first (func_ov000_020b16a0, UnkStruct_0218972c::func_v20).
