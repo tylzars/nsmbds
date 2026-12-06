@@ -17,6 +17,19 @@ class UnkStruct_020b2408;
 
 class UnkStruct_020391e8;
 
+union Unk020ba33c {
+    u16 mRaw;
+    struct {
+        u16 mUnk_00 : 2;
+        u16 mUnk_02 : 4;
+        u16 mUnk_06 : 1;
+        u16 mUnk_07 : 1;
+        u16 mUnk_08 : 5;
+        u16 mUnk_0d : 1;
+        u16 mUnk_0e : 2;
+    };
+};
+
 class UnkStruct_020b2408;
 s32 func_ov000_020ad01c(UnkStruct_020b2408 *a, s32 b);
 void func_ov000_020acce4(s32 a);

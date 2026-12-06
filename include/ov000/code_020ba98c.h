@@ -6,22 +6,6 @@
 #include "ov000/code_020b7f28.h"
 #include "main/code_020018ec.h"
 
-union Unk020ba33c {
-    u16 mRaw;
-    struct {
-        u16 mUnk_00 : 2;
-        u16 mUnk_02 : 4;
-        u16 mUnk_06 : 1;
-        u16 mUnk_07 : 1;
-        u16 mUnk_08 : 5;
-        u16 mUnk_0d : 1;
-        u16 mUnk_0e : 2;
-    };
-};
-
-void func_ov000_020ba944(void);
-void func_ov000_020ba968(void);
-void func_02003080(void *a);
 void func_020201a0(u32 a);
 
 class UnkStruct_020ba98c : public UnkStruct_020b2408 {

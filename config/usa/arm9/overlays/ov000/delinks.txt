@@ -27,15 +27,15 @@ src/ov000/code_020a10f0.cpp:
 
 // provisional: file name and boundaries
 src/ov000/code_020a12dc.cpp:
-    .text       start:0x020a12dc end:0x020a3a38
+    .text       start:0x020a12dc end:0x020a3a5c
     .init       start:0x020c2fdc end:0x020c3144
     .ctor       start:0x020c4e88 end:0x020c4e8c
     .data       start:0x020c6cdc end:0x020c6eac
     .bss        start:0x020ca86c end:0x020caa28
 
 // provisional: file name and boundaries
-src/ov000/code_020a3a38.cpp:
-    .text       start:0x020a3a38 end:0x020a3cc0
+src/ov000/code_020a3a5c.cpp:
+    .text       start:0x020a3a5c end:0x020a3cc0
     .init       start:0x020c3144 end:0x020c3194
     .rodata     start:0x020c2544 end:0x020c2598
     .ctor       start:0x020c4e8c end:0x020c4e90
@@ -67,15 +67,15 @@ src/ov000/code_020ab18c.cpp:
 
 // provisional: file name and boundaries
 src/ov000/code_020ac7bc.cpp:
-    .text       start:0x020ac7bc end:0x020ba33c
+    .text       start:0x020ac7bc end:0x020ba98c
     .init       start:0x020c356c end:0x020c4608
     .ctor       start:0x020c4e98 end:0x020c4e9c
     .data       start:0x020c754c end:0x020c9104
     .bss        start:0x020cac6c end:0x020cbd60
 
 // provisional: file name and boundaries
-src/ov000/code_020ba33c.cpp:
-    .text       start:0x020ba33c end:0x020bd6b4
+src/ov000/code_020ba98c.cpp:
+    .text       start:0x020ba98c end:0x020bd6b4
     .init       start:0x020c4608 end:0x020c4d64
     .ctor       start:0x020c4e9c end:0x020c4ea0
     .data       start:0x020c9388 end:0x020c9f04

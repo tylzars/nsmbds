@@ -1,4 +1,4 @@
-#include "ov000/code_020a3a38.h"
+#include "ov000/code_020a3a5c.h"
 #include "main/code_020018ec.h"
 #include "main/code_02013c00.h"
 
@@ -46,10 +46,6 @@ s32 UnkStruct_020a3a5c::func_v9() {
 }
 
 UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
-
-void func_ov000_020a3a38(void) {
-    func_0207ff4c(data_ov000_020ca928, 2, 16, (void (*)(void *)) func_02003080);
-}
 
 UnkStruct_02003080 data_ov000_020caa84[4];
 u16 data_ov000_020caa34;

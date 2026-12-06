@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov000/unk_types.h"
-#include "ov000/code_020ba33c.h"
+#include "ov000/code_020ba98c.h"
 #include "ov000/code_020bb6f0.h"
 #include "main/code_020a0edc.h"
 #include "main/code_020018ec.h"
@@ -28,7 +28,6 @@ extern u16 data_ov000_020caa2c;
 extern u16 data_ov000_020caa30;
 extern u16 data_ov000_020caa34;
 
-void func_ov000_020a3a38(void);
 void func_ov000_020a3ad8(void);
 void func_ov000_020a3b24(u32 a);
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);
