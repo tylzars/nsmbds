@@ -329,7 +329,7 @@ s32 UnkStruct_02138af8::AdvanceOnExecute() {
             func_ov130_02128d14();
             if (func_ov130_02128fb8_inline_c() != 0) {
                 if (func_02046c78() != 0) {
-                    func_02046b80();
+                    TryClearEntryFlag();
                 }
                 data_0208b590 &= ~5;
                 func_0200edd4(2);

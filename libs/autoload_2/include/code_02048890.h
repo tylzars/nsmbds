@@ -40,8 +40,8 @@ typedef struct Unk02048c50 {
     /* 12 */ u16 mUnk_12;
 } Unk02048c50;
 
-void func_02048890(Unk02048890M *p);
-void func_02048c50(Unk02048c50 *a);
+void ProcessBlockRequestMessage(Unk02048890M *p);
+void ProcessPortMessage(Unk02048c50 *a);
 void func_02048db4(void);
 void func_02048ed4(Unk02048ed4 *a);
 void func_02048f3c(Unk02048890 *h, Unk02048890N *n);
@@ -52,7 +52,7 @@ void func_02049044(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c);
 Unk02048890N *func_020490bc(Unk02048890 *h, s32 a);
 Unk02048890N *func_020490f4(Unk02048890 *h, s32 a, s32 b);
 Unk02048890N *func_0204916c(Unk02048890 *h, s32 a, s32 b);
-void func_020491b4(Unk02048890 *h, Unk02048890N *n, u32 k);
+void RegisterBlockForNode(Unk02048890 *h, Unk02048890N *n, u32 k);
 
 extern u8 data_0208025c[0x20];
 

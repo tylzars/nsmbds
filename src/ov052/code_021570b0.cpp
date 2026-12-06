@@ -771,7 +771,7 @@ void UnkStruct_021570b0::func_ov052_021577ec() {
                     break;
                 }
                 if (func_02046c78() != 0) {
-                    func_02046b80();
+                    TryClearEntryFlag();
                 }
                 if (func_0200ec2c() == 0) {
                     data_02085a84 = 1;

@@ -498,7 +498,7 @@ s32 WYougan::DrawObject() {
                                                   mSlotScales[i].mUnk_04);
                 func_ov000_020a04c0(&v2, &v3, 1);
                 func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
-                func_020448e0(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);
+                ConcatRotationsYXZ(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);
                 mWYouganNsbmd.mUnk_60 = data_0208b6e8;
                 mWYouganNsbmd.DrawWithScale(&mScale);
             }

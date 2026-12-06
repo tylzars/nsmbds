@@ -132,8 +132,8 @@ VEC_Add kind:function(arm,size=0x34) addr:0x01ffcea8
 FX_Atan2Idx kind:function(arm,size=0x1d4) addr:0x01ffcedc
 _Z13func_01ffd0b0v kind:function(arm,size=0x4) addr:0x01ffd0b0
 _Z13func_01ffd0b4v kind:function(arm,size=0x54) addr:0x01ffd0b4
-_Z13func_01ffd108v kind:function(arm,size=0x50) addr:0x01ffd108
-_Z13func_01ffd158v kind:function(arm,size=0x40) addr:0x01ffd158
+_Z31IrqWakeThreadsAndStopOrResetDmav kind:function(arm,size=0x50) addr:0x01ffd108
+_Z14IrqWakeThreadsv kind:function(arm,size=0x40) addr:0x01ffd158
 data_01ffd198 kind:data(any) addr:0x01ffd198
 data_01ffd1a0 kind:data(any) addr:0x01ffd1a0
 data_01ffd1a8 kind:data(any) addr:0x01ffd1a8

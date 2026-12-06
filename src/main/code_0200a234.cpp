@@ -40,7 +40,7 @@ void *FileSlot::func_0200a234(u32 a, u32 b) {
         mId = a;
         mUnk_0a = b;
         mHeap = data_0208b72c;
-        mSize = func_02044cc8(data_0208b72c, (s32) mData);
+        mSize = GetHeapBlockSize(data_0208b72c, (s32) mData);
         DC_StoreRange(mData, mSize);
     }
     return mData;

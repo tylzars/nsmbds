@@ -38,7 +38,7 @@ s32 func_02044cb0(void) {
 s32 func_02044c70(Unk02044cc8 *a, s32 b) {
     s32 c;
 
-    func_020451f8(a);
+    LockHeap(a);
     c = a->func_v17(b);
     func_020451dc(a);
     return c;
@@ -60,16 +60,16 @@ s32 func_02044c40(void) {
     return 0;
 }
 
-s32 func_02044bf4(Unk02044cc8 *a) {
-    s32 b;
+s32 AdjustHeap(Unk02044cc8 *heap) {
+    s32 result;
 
-    func_020451f8(a);
-    b = a->func_v19();
-    if (b == 0 && (a->mUnk_10 & 0x4000)) {
+    LockHeap(heap);
+    result = heap->func_v19();
+    if (result == 0 && (heap->mUnk_10 & 0x4000)) {
         HaltWithRegisters();
     }
-    func_020451dc(a);
-    return b;
+    func_020451dc(heap);
+    return result;
 }
 
 s32 func_02044bec(void) {
@@ -129,7 +129,7 @@ void func_02044b20(Unk02044cc8 *a, void *b) {
 }
 
 void func_02044b14(Unk02044cc8 *a) {
-    ((void (*)(void)) func_02044cc8)();
+    ((void (*)(void)) GetHeapBlockSize)();
 }
 
 void *func_02044af8(Unk02044cc8 *a, void *b, u32 c) {
@@ -162,11 +162,11 @@ void func_02044a50(void *a) {
     func_02044d94(data_0208b72c, a);
 }
 
-void func_02044a24(MtxFx43 *a, s32 b, s32 c, s32 d) {
-    MtxFx43 e;
+void ConcatTranslationMatrix(MtxFx43 *matrix, s32 horizontal, s32 vertical, s32 depth) {
+    MtxFx43 translation;
 
-    func_02044814(&e, b, c, d);
-    MTX_Concat43(&e, a, a);
+    func_02044814(&translation, horizontal, vertical, depth);
+    MTX_Concat43(&translation, matrix, matrix);
 }
 
 void func_020449f8(MtxFx43 *a, s32 b, s32 c, s32 d) {
@@ -176,58 +176,58 @@ void func_020449f8(MtxFx43 *a, s32 b, s32 c, s32 d) {
     MTX_Concat43(&e, a, a);
 }
 
-void func_0204496c(MtxFx43 *a, s16 b, s16 c, s16 d) {
-    MtxFx43 e;
+void ConcatRotationsZYX(MtxFx43 *matrix, s16 angleHorizontal, s16 angleVertical, s16 angleDepth) {
+    MtxFx43 rotation;
 
-    if (d != 0) {
-        func_020446b4(&e, d);
-        MTX_Concat43(&e, a, a);
+    if (angleDepth != 0) {
+        WriteRotationMatrixZ(&rotation, angleDepth);
+        MTX_Concat43(&rotation, matrix, matrix);
     }
-    if (c != 0) {
-        func_020446f4(&e, c);
-        MTX_Concat43(&e, a, a);
+    if (angleVertical != 0) {
+        WriteRotationMatrixY(&rotation, angleVertical);
+        MTX_Concat43(&rotation, matrix, matrix);
     }
-    if (b != 0) {
-        func_02044734(&e, b);
-        MTX_Concat43(&e, a, a);
+    if (angleHorizontal != 0) {
+        WriteRotationMatrixX(&rotation, angleHorizontal);
+        MTX_Concat43(&rotation, matrix, matrix);
     }
 }
 
-void func_020448e0(MtxFx43 *a, s16 b, s16 c, s16 d) {
-    MtxFx43 e;
+void ConcatRotationsYXZ(MtxFx43 *matrix, s16 angleHorizontal, s16 angleVertical, s16 angleDepth) {
+    MtxFx43 rotation;
 
-    if (c != 0) {
-        func_020446f4(&e, c);
-        MTX_Concat43(&e, a, a);
+    if (angleVertical != 0) {
+        WriteRotationMatrixY(&rotation, angleVertical);
+        MTX_Concat43(&rotation, matrix, matrix);
     }
-    if (b != 0) {
-        func_02044734(&e, b);
-        MTX_Concat43(&e, a, a);
+    if (angleHorizontal != 0) {
+        WriteRotationMatrixX(&rotation, angleHorizontal);
+        MTX_Concat43(&rotation, matrix, matrix);
     }
-    if (d != 0) {
-        func_020446b4(&e, d);
-        MTX_Concat43(&e, a, a);
+    if (angleDepth != 0) {
+        WriteRotationMatrixZ(&rotation, angleDepth);
+        MTX_Concat43(&rotation, matrix, matrix);
     }
 }
 
 void func_020448b4(MtxFx43 *a, s16 b) {
     MtxFx43 c;
 
-    func_02044734(&c, b);
+    WriteRotationMatrixX(&c, b);
     MTX_Concat43(&c, a, a);
 }
 
 void func_02044888(MtxFx43 *a, s16 b) {
     MtxFx43 c;
 
-    func_020446f4(&c, b);
+    WriteRotationMatrixY(&c, b);
     MTX_Concat43(&c, a, a);
 }
 
 void func_0204485c(MtxFx43 *a, s16 b) {
     MtxFx43 c;
 
-    func_020446b4(&c, b);
+    WriteRotationMatrixZ(&c, b);
     MTX_Concat43(&c, a, a);
 }
 
@@ -250,40 +250,39 @@ void func_02044774(MtxFx43 *a, s16 b, s16 c, s16 d) {
     MtxFx43 e;
 
     if (c != 0) {
-        func_020446f4(a, c);
+        WriteRotationMatrixY(a, c);
     } else {
         *a = data_0208022c;
     }
     if (b != 0) {
-        func_02044734(&e, b);
+        WriteRotationMatrixX(&e, b);
         MTX_Concat43(&e, a, a);
     }
     if (d != 0) {
-        func_020446b4(&e, d);
+        WriteRotationMatrixZ(&e, d);
         MTX_Concat43(&e, a, a);
     }
 }
 
-void func_02044734(MtxFx43 *a, s16 b) {
-    s32 c = (u16) b >> 4;
+void WriteRotationMatrixX(MtxFx43 *matrix, s16 angle) {
+    s32 tableIndex = (u16) angle >> 4;
 
-    MTX_RotX43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
+    MTX_RotX43_(matrix, data_02080304[tableIndex * 2], data_02080304[tableIndex * 2 + 1]);
 }
 
-void func_020446f4(MtxFx43 *a, s16 b) {
+void WriteRotationMatrixY(MtxFx43 *a, s16 b) {
     s32 c = (u16) b >> 4;
 
     MTX_RotY43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
 }
 
-void func_020446b4(MtxFx43 *a, s16 b) {
+void WriteRotationMatrixZ(MtxFx43 *a, s16 b) {
     s32 c = (u16) b >> 4;
 
     MTX_RotZ43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
 }
 
-void func_020446b0(void) {
-}
+void NopInitDisplay(void) {}
 
 u16 func_02044644(void) {
     s32 a;

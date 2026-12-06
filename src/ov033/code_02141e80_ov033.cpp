@@ -801,9 +801,9 @@ s32 UnkStruct_021446e4::DrawObject() {
             func_02044888(&data_0208b6e8, v2.mUnk_06);
             func_020448b4(&data_0208b6e8, v2.mUnk_04);
             s32 v8 = data_ov033_02144508[v3];
-            func_02044a24(&data_0208b6e8, v5, v8, v5);
+            ConcatTranslationMatrix(&data_0208b6e8, v5, v8, v5);
             func_0204485c(&data_0208b6e8, v2.mUnk_08);
-            func_02044a24(&data_0208b6e8, v6, -v8, v6);
+            ConcatTranslationMatrix(&data_0208b6e8, v6, -v8, v6);
             mUnk_f84[i].mUnk_60 = data_0208b6e8;
             if (mUnk_404 != 0) {
                 mUnk_35c.x = v4;

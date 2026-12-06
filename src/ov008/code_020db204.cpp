@@ -76,7 +76,7 @@ void UnkStruct_020dc13c::DrawModelsWithTexPlttBase(MtxFx43 *a, UnkStruct_0203920
         data_0208b6e8 = nodeMatrix;
         func_020448b4(&data_0208b6e8, -0x4000);
         func_02044888(&data_0208b6e8, -0x8000);
-        func_02044a24(&data_0208b6e8, 0, 0x5000, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, 0x5000, 0);
         mUnk_0d8.mUnk_60 = data_0208b6e8;
         mUnk_0d8.DrawWithScale(b);
     } else if (mUnk_194 == 1) {

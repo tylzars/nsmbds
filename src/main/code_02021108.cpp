@@ -123,7 +123,7 @@ void func_02021108(Unk02021108A *a) {
     }
     *r2 &= ~2;
     MTX_Copy33To43_(&r4->mUnk_28.mAxes, &m);
-    func_020446b4(&data_0208b6e8, *(s16 *) (r5 + 0xb98));
+    WriteRotationMatrixZ(&data_0208b6e8, *(s16 *) (r5 + 0xb98));
     MTX_Concat43(&m, &data_0208b6e8, &data_0208b6e8);
     CopyMatrix(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
 }

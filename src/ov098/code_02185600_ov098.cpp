@@ -401,12 +401,12 @@ s32 UnkStruct_021894a8::DrawObject() {
         if (mIsUsed == 0) {
             drawPos.y += 0x8000 - (data_02080304[(((u16) mUnk_9c.mUnk_04 >> 4) << 1) + 1] << 3);
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             mUnk_3f4.mUnk_60 = data_0208b6e8;
             mUnk_3f4.DrawWithScale(&mScale);
         } else {
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             mIHatenaBlockNsbmd.mUnk_60 = data_0208b6e8;
             mIHatenaBlockNsbmd.DrawWithScale(&mScale);
         }

@@ -41,8 +41,8 @@ UnkStruct_020137b8::UnkStruct_020137b8() {
     UnkStruct_020137b8 *p;
 
     p = this;
-    p->mUnk_13 |= 1;
-    p->mUnk_13 |= 4;
+    p->mGateBlockFlags |= 1;
+    p->mGateBlockFlags |= 4;
     data_ov000_020ca850 = 0;
     data_ov000_020ca84c = 0;
     data_02088f34 = 0;
@@ -131,10 +131,10 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
         }
         return 0;
     }
-    if (mUnk_13 & 1) {
+    if (mGateBlockFlags & 1) {
         if (this->func_0204cac0() == 0) {
-            mUnk_13 &= ~1;
-            mUnk_13 &= ~4;
+            mGateBlockFlags &= ~1;
+            mGateBlockFlags &= ~4;
         }
         return 0;
     }

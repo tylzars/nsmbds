@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-u32 func_020442dc(void);
-void func_02044308(void *a, u32 b);
+u32 ComputeLowEntropySeed(void);
+void SetRandomSeed(void *state, u32 seed);
 
 #ifdef __cplusplus
 }

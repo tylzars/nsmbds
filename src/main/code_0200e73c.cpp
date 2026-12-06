@@ -54,7 +54,7 @@ void *func_0200f2c8(u8 a) {
         return NULL;
     }
     if (func_02046210()) {
-        p = func_020463f8();
+        p = RefreshFakeParentTables();
     } else {
         p = func_02047194();
     }
@@ -70,7 +70,7 @@ u32 func_0200f1b4(u32 a) {
     u8 i;
 
     if (func_02046210()) {
-        p = func_020463f8();
+        p = RefreshFakeParentTables();
     } else {
         p = func_02047194();
     }
@@ -86,7 +86,7 @@ u32 func_0200f1b4(u32 a) {
         }
     }
     if (func_02046210()) {
-        if (!func_02046240((void *) a)) {
+        if (!TryEntryToFakeParent((void *) a)) {
             return 0;
         }
         MI_CpuCopy8(p[a].mUnk_04, data_0203ab88, 6);
@@ -142,7 +142,7 @@ void CreateMessageThread(void) {
     data_02088870 = (u8 *) func_02044b3c(data_0208b72c, 0x1000, -4);
     OS_CreateThread(&data_02088988, (void (*)(u32)) RunMessageThread, 0, data_02088870 + 0x1000, 0x1000, 15);
     OS_SetThreadStackWarningOffset(&data_02088988, 1024);
-    func_020456c0(&data_02088988, data_0208b72c);
+    SetThreadHeap(&data_02088988, data_0208b72c);
     OS_WakeupThreadDirect(&data_02088988);
     data_020887ec = 1;
 }
@@ -397,7 +397,7 @@ void UploadObjPltt(u32 a, u32 b, u32 c) {
         f = 1;
     }
 
-    if (!f && !func_02046080()) {
+    if (!f && !IsWirelessEnabled()) {
         return;
     }
     if (c != 0) {
@@ -421,10 +421,10 @@ void func_0200e874(u32 a, u32 b, u8 c) {
     if (t && data_020887fc != 8) {
         f = 1;
     }
-    if (!f && !func_02046080()) {
+    if (!f && !IsWirelessEnabled()) {
         return;
     }
-    i = func_02046bf8();
+    i = GetLinkLevel();
     func_0200e9e4(c ? HW_DB_OBJ_VRAM : (void *) HW_OBJ_VRAM, (void *) data_0203ab90[i][0], (void *) data_0203ab90[i][1],
                   a, c);
     data_02088868(a, b);
@@ -473,7 +473,7 @@ void func_0200e798(void) {
 }
 
 void func_0200e748(void) {
-    func_02044308(&gByteExchangeRandomState, data_02088840);
+    SetRandomSeed(&gByteExchangeRandomState, data_02088840);
     gRandomAdvanceCount++;
     AdvanceRandomState(&gByteExchangeRandomState.mUnk_00);
     gRandomAdvanceCount = 0;

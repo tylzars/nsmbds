@@ -326,9 +326,9 @@ s32 ObjRotCannon::DrawObject() {
                 func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
                 func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
                 func_02044888(&data_0208b6e8, drawAngles.mUnk_06);
-                func_02044a24(&data_0208b6e8, 0, 0x8000, 0);
+                ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
                 func_020448b4(&data_0208b6e8, drawAngles.mUnk_04);
-                func_02044a24(&data_0208b6e8, 0, -0x8000, 0);
+                ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
                 func_0204485c(&data_0208b6e8, drawAngles.mUnk_08);
                 u8 modelIndex = (mFollowerMask & segmentBit) >> segmentIndex;
                 mModels[modelIndex].mUnk_60 = data_0208b6e8;
@@ -345,7 +345,7 @@ s32 ObjRotCannon::DrawObject() {
             drawAngles.mUnk_08 = 0;
             func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
             func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
-            func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             u8 modelIndexIntact = (mFollowerMask & (1 << segmentIndex)) >> segmentIndex;
             mModels[modelIndexIntact].mUnk_60 = data_0208b6e8;
             mModels[modelIndexIntact].DrawWithScale(&mScale);

@@ -6,7 +6,7 @@
 void InitRandomFromTicks(void) {
     u32 a = OS_GetTick() << 16;
     a |= OS_GetTick();
-    func_02044308(&data_0208b5e8, a);
+    SetRandomSeed(&data_0208b5e8, a);
 }
 
 void SetCaptureOutputFromLevel(u32 level) {
@@ -25,7 +25,7 @@ void SetCaptureOutputFromLevel(u32 level) {
 }
 
 inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
-    func_02044308(this, 1);
+    SetRandomSeed(this, 1);
 }
 
 UnkStruct_02006ee4 data_0208b5e8;

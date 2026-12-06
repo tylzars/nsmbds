@@ -367,7 +367,7 @@ BOOL Kabochan::AdvanceNormalState() {
 s32 Kabochan::DrawObject() {
     mKabochanNsbmdAndNsbca.func_ov071_02178678(0, 2 - mUnk_4c9);
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mKabochanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mKabochanNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;

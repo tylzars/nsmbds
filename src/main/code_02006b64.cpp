@@ -618,7 +618,7 @@ void InitDisplay(void) {
     s32 a;
     u32 v;
 
-    func_020446b0();
+    NopInitDisplay();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     reg_GX_DISPSTAT = 8;
     GX_SetBankForLCDC(0x1ff);
@@ -699,7 +699,7 @@ void func_02006ee8(void) {
 UnkStruct_02006ee4::~UnkStruct_02006ee4() {}
 
 void func_02006cf4(void) {
-    func_02044308(&data_02085a70, 1);
+    SetRandomSeed(&data_02085a70, 1);
     data_0203996c = 1;
     data_02085ad4[0] = 1;
     data_02085ad4[1] = 1;
@@ -780,7 +780,7 @@ void func_02006b64(void) {
         data_0208b08c[i] = g;
     }
     data_02085a94 = -1;
-    func_02044308(&data_02085a70, 1);
+    SetRandomSeed(&data_02085a70, 1);
     data_02085a54 = 0;
     data_02085a08 = 0;
 }
@@ -815,5 +815,5 @@ u8 data_02085adc[8];
 UnkStruct_02085af0 data_02085af0;
 
 inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
-    func_02044308(this, 1);
+    SetRandomSeed(this, 1);
 }

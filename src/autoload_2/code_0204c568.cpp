@@ -467,11 +467,11 @@ UnkStruct_0201325c::UnkStruct_0201325c() : mUnk_14(this) {
     func_0204d2ac_inline(&mUnk_14.mUnk_24, e->mUnk_00.mUnk_06);
     p = func_0204d078();
     if (p != 0) {
-        if ((p->mUnk_13 & 1) || (p->mUnk_13 & 2)) {
-            mUnk_13 |= 2;
+        if ((p->mGateBlockFlags & 1) || (p->mGateBlockFlags & 2)) {
+            mGateBlockFlags |= 2;
         }
-        if ((p->mUnk_13 & 4) || (p->mUnk_13 & 8)) {
-            mUnk_13 |= 8;
+        if ((p->mGateBlockFlags & 4) || (p->mGateBlockFlags & 8)) {
+            mGateBlockFlags |= 8;
         }
     }
 }
@@ -581,13 +581,13 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
                 }
             }
             if (r5 == 0) {
-                func_02045134(r7);
+                DeleteHeap(r7);
                 r7 = 0;
             } else {
                 t = r7->mUnk_08;
                 r6 = t - func_02044f34(r7) + 31 & ~31;
                 if (a == r6) {
-                    func_02044bf4(r7);
+                    AdjustHeap(r7);
                     mUnk_58 = r7;
                     return 1;
                 }
@@ -610,7 +610,7 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
             }
         }
         if (r5 == 0) {
-            func_02045134(r7);
+            DeleteHeap(r7);
             RequestEnd();
             return 0;
         }
@@ -626,27 +626,27 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
         }
         if (r4 != 0) {
             if (r4 < r7) {
-                func_02045134(r7);
+                DeleteHeap(r7);
                 r7 = 0;
                 f = func_02044b48(r4);
                 r5 = TryCreateModelsOrLocateTex();
                 func_02044b48(f);
                 if (r5 == 0) {
-                    func_02045134(r4);
+                    DeleteHeap(r4);
                     r4 = r7;
                 }
             } else {
-                func_02045134(r4);
+                DeleteHeap(r4);
                 r4 = 0;
             }
         }
         if (r4 != 0) {
-            func_02044bf4(r4);
+            AdjustHeap(r4);
             mUnk_58 = r4;
             return 1;
         }
         if (r7 != 0) {
-            func_02044bf4(r7);
+            AdjustHeap(r7);
             mUnk_58 = r7;
             return 1;
         }
@@ -668,7 +668,7 @@ s32 UnkStruct_0201325c::func_v14(u32 a, Unk02044cc8 *b) {
             r7 = func_0204ccec_inline(this, r8);
             func_02044f34(r8);
             if (r7 == 0) {
-                func_02045134(r8);
+                DeleteHeap(r8);
             } else {
                 mUnk_58 = r8;
                 return 1;
@@ -827,8 +827,8 @@ s32 InitBackupAndStoreString(void *a, u8 *b) {
     }
     CARD_UnlockBackup(r5);
     OS_ReleaseLockID(r5);
-    MI_CpuFill8(data_0208fae0, 0, 8);
-    p = data_0208fae0;
+    MI_CpuFill8(gBackupBlockString, 0, 8);
+    p = gBackupBlockString;
     for (i = 0; i < 8; i++) {
         v = b[i];
         if (v == 0) {
@@ -864,7 +864,7 @@ s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
     }
     s = 0;
     for (d = 0; d < 8; d++) {
-        s += data_0208fae0[d];
+        s += gBackupBlockString[d];
     }
 
     i = 0;
@@ -878,7 +878,7 @@ s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
 
     v1[0] = s;
     v1[1] = s >> 8;
-    MI_CpuCopy8(data_0208fae0, &v1[2], 8);
+    MI_CpuCopy8(gBackupBlockString, &v1[2], 8);
     v2 = OS_GetLockID();
     if (v2 == -3) {
         return 1;

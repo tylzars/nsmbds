@@ -2,11 +2,11 @@
 
 u8 data_020859dc;
 u32 *gRegisterSnapshot;
-u32 data_020859e4;
+u32 gHaltScreenPcValue;
 u32 data_020859f0;
 u16 *data_020859ec;
 u16 *data_020859e8;
 u32 data_020859f4;
 u32 data_020859e0;
-char *data_020859fc;
-u32 data_02085a00;
+char *gHaltScreenMessage;
+u32 gHaltScreenNumber;

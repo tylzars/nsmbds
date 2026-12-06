@@ -9,7 +9,7 @@
 #include "main/unk_types.h"
 #include "code_01ff8548.h"
 
-void func_01ffd158(void) {
+void IrqWakeThreads(void) {
     u32 *p;
 
     OS_WakeupThread(&data_020859a8);
@@ -18,7 +18,7 @@ void func_01ffd158(void) {
     p[0x3fe] |= 1;
 }
 
-void func_01ffd108(void) {
+void IrqWakeThreadsAndStopOrResetDma(void) {
     u32 *p;
 
     OS_WakeupThread(&data_020859a8);

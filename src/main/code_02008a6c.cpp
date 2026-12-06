@@ -540,7 +540,7 @@ void *LoadOpenFileStreamed(FSFile *a, s32 b) {
                         MI_UncompressLZ8(m, r);
                     }
                 } else {
-                    z = func_02044ea4(g, -4);
+                    z = GetHeapAllocatableSize(g, -4);
                     m = func_02044b3c(g, z, -4);
                     if (m != 0) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);

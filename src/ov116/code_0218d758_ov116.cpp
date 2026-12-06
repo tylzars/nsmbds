@@ -510,7 +510,7 @@ s32 UnkStruct_0218f17c::DrawObject() {
     UnkStruct_02039208 v1(mUnk_648);
     if (mCurrentFunc != &UnkStruct_0218f17c::func_ov116_0218dd6c) {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
         if (mUnk_6c2 == 4) {
             if (mUnk_678.y > 0) {
                 mUnk_3f4[3].mUnk_60 = data_0208b6e8;
@@ -525,7 +525,7 @@ s32 UnkStruct_0218f17c::DrawObject() {
     v1.z = -0x1000;
     UnkStruct_02039208 v2(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_020448e0(&data_0208b6e8, mUnk_688.mUnk_04, mUnk_688.mUnk_06, mUnk_688.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mUnk_688.mUnk_04, mUnk_688.mUnk_06, mUnk_688.mUnk_08);
     mUnk_3f4[mUnk_6c4 + 1].mUnk_60 = data_0208b6e8;
     mUnk_3f4[mUnk_6c4 + 1].DrawWithScale(&v2);
     return TRUE;

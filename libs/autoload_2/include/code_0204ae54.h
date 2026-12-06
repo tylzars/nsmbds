@@ -34,32 +34,32 @@ typedef struct Unk0204ae54C {
     /* 0c */ u16 mUnk_0c;
 } Unk0204ae54C;
 
-u16 func_0204ae54(u16 a);
-BOOL func_0204aef8(void);
+u16 MeasureNextAllowedChannel(u16 channel);
+BOOL TryStartMeasureWithMacSeed(void);
 s32 func_0204afcc(void);
 void func_0204afec(u32 a, u16 b);
 void func_0204b000(u32 a);
 void func_0204b010(Unk0204ae54 *m);
 void func_0204b044(Unk0204ae54 *m);
 void func_0204b0b4(Unk0204ae54 *m);
-BOOL func_0204b0e4(void);
+BOOL TryDisconnectFromParent(void);
 void func_0204b128(Unk0204ae54 *m);
-BOOL func_0204b210(void);
-void func_0204b27c(Unk0204ae54 *m);
+BOOL TryStartChildKeySharing(void);
+void ProcessChildSharingMessage(Unk0204ae54 *m);
 BOOL func_0204b39c(void);
 void func_0204b414(Unk0204ae54 *m);
 void func_0204b594(WirelessMessage *m);
 void func_0204b648(Unk0204ae54 *m);
-BOOL func_0204b6dc(void);
+BOOL TryEndScan(void);
 BOOL func_0204b710(void);
-void func_0204b748(Unk0204ae54 *m);
-BOOL func_0204b898(void);
+void ProcessStartScanMessage(Unk0204ae54 *m);
+BOOL TryStartScanOnNextChannel(void);
 BOOL func_0204b978(void (*a)(void *), u16 *b, u16 c);
 void func_0204b9fc(void);
 void func_0204ba10(Unk0204ae54 *m);
-BOOL func_0204ba40(void);
+BOOL TryEndParent(void);
 void func_0204ba74(Unk0204ae54 *m);
-BOOL func_0204bab4(void);
+BOOL TryEndParentMp(void);
 
 extern WMDataSharingInfo data_0208d0c0;
 

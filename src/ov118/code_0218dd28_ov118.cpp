@@ -368,14 +368,14 @@ void ApplyNodeAngles(NNSG3dRS *a) {
     WTurntable *v1 = (WTurntable *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        func_020446b4(&data_0208b6e8, v1->mNode2Angle.mUnk_08);
+        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode2Angle.mUnk_08);
         func_02044888(&data_0208b6e8, v1->mNode2Angle.mUnk_06);
         func_020448b4(&data_0208b6e8, v1->mNode2Angle.mUnk_04);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (a->mC[1] == 3) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        func_020446b4(&data_0208b6e8, v1->mNode3Angle.mUnk_08);
+        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode3Angle.mUnk_08);
         func_02044888(&data_0208b6e8, v1->mNode3Angle.mUnk_06);
         func_020448b4(&data_0208b6e8, v1->mNode3Angle.mUnk_04);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
@@ -398,7 +398,7 @@ s32 WTurntable::DrawObject() {
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     mWTurntableNsbmd.mUnk_60 = data_0208b6e8;
     mWTurntableNsbmd.DrawWithScale(&mScale);
     ComputeJointPos();

@@ -1488,9 +1488,9 @@ void WriteNodeRotationYOrX(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag &= ~2;
     if (p->mUnk_97c == 0) {
-        func_020446f4(&data_0208b6e8, p->mUnk_93c);
+        WriteRotationMatrixY(&data_0208b6e8, p->mUnk_93c);
     } else {
-        func_02044734(&data_0208b6e8, p->mUnk_93e);
+        WriteRotationMatrixX(&data_0208b6e8, p->mUnk_93e);
     }
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }

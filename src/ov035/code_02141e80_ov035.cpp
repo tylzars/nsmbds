@@ -145,7 +145,7 @@ s32 BombMenbo::DrawObject() {
     UnkStruct_020391f8 b = mUnk_9c;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
     mBombMenboNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_4b8 != 0) {
         mBombMenboNsbmdAndNsbca.mUnk_04.mFlag = mBombMenboNsbmdAndNsbca.mUnk_04.mFlag | 4;

@@ -231,7 +231,7 @@
   (PartQuadBar::SetupPartTexParams).
 - The offset of an array element (`mul r, i, #size`) made once and shared by two element accesses, in a late register ->
   a `u32` byte offset local declared before the later locals and added to the base as an integer, `v = i * 12; e = (T *)
-  ((u32) h + v);`; a plain index shares it in an early register (func_02048890).
+  ((u32) h + v);`; a plain index shares it in an early register (ProcessBlockRequestMessage).
 - A byte address made from products and a small masked offset, the mask made before the products instead of after -> the
   masked part indexes a typed pointer, `(u32 *) (p + big) + (y & 7)` (UnkStruct_020ee494::func_v18).
 - `add r1, base, index, lsl #1` then `ldrh [r1, #2]` -> `(&m[h])[1]`, not `m[h + 1]` (getRotData_).
@@ -536,7 +536,7 @@
   (UnkStruct_020b2408::func_ov000_020b4d94).
 - A loop storing `i * n` to a word array and passing `&block[i * n]`, with two registers each stepped by n (`add r8, #n`
   and `add r7, #n`) -> the block indexed as rows (`((u8 (*)[0x400]) p)[i]`) and the word `i * 0x400`; no running offset
-  variable (func_02047d48).
+  variable (WorkerBlockReadLoop).
 - `asr #4; add lsr #27; lsl #11` of a value stepped by 0x10000 -> `(s16) ((i << 16) / 32)`, no second variable stepped
   in the loop (ResolveContacts).
 - A register stepped by 64 beside one stepped by 0x4000, the second used only after the loop -> one variable stepped by
@@ -557,7 +557,7 @@
   in the for (UnkStruct_021446e4::func_v0).
 - A loop over an array inside a struct whose start, limit and zero come in the order zero, start, limit -> index the
   array itself: `l - j->arr` and `l->next >= &j->arr[6]`, no locals for the start and no address of the member after the
-  array (func_02048204).
+  array (StartParentBlockSession).
 - A loop limit whose register is taken before that of a byte read ahead of the loop -> the limit in the loop condition
   (`e < b->n`), not in a local, and the body writes `f[e].x`, not a stepped pointer (MBi_ChildCallback).
 - A load that takes the register after the address of its store -> the store names the element (`f[e].x = y;`), not a
@@ -597,7 +597,7 @@
 - A halfword read in a loop kept on the stack and also copied to the next turn's register, both used after the loop ->
   the next turn's variable is an s32, the halfword a u16 declared before the loop (DrawSegmentChain).
 - A local that takes its register before the sum of a loop run twice in the function -> the loop written out with a
-  declared local for the sum, not an inline (func_0204c114).
+  declared local for the sum, not an inline (ReadBackupBlockWithFallback).
 - Two products of a loop summed at the end -> the value whose sum is finished first is written first, each product in a
   local of its own (`s32 p2 = ..; y = p2 + a; s32 p1 = ..; x = g - (b - p1);`); sums used before the loop even when it
   does not run are locals set before it (UnkStruct_0201a544::func_0201ab20).
@@ -672,8 +672,8 @@
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
   first: `a <= b ? E_0 : E_1` (UnkStruct_021284e8::func_v0, UnkStruct_02178264::UnkStruct_02178264,
   NNSi_SndCaptureStart).
-- `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (func_020496c0).
-- `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (func_020496c0).
+- `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (ReadHeaderRangesIntoBlock).
+- `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (ReadHeaderRangesIntoBlock).
 - `ldrne rN, [sp, #n]` / `ldreq rN, [pc]` with a shift several instructions later -> a `?:` in one variable and the
   shift in a second after the next assignment (UnkStruct_020e67ec::func_ov008_020d0a58).
 - A first difference taken as its own value before a later limit is loaded (`sub` before the table load, its `add` after
@@ -983,7 +983,7 @@
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
   to another table; storing the two words through the members lets that other store move in between (func_0200d2a4,
   AddSubOamEntriesUnscaled, AddSubOamEntriesWithMatrix).
-- Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) ADDRESS;` (func_020496c0).
+- Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) ADDRESS;` (ReadHeaderRangesIntoBlock).
 - `v += w` and `u -= w` on pairs where each component of `w` is loaded once and stays in a register -> an inline for
   each with `const T &` for the second pair (ResolvePlayerContacts).
 - Members just compared are loaded again into two vectors for a call, and `moveq #1; movne #0; cmp #0` of its result

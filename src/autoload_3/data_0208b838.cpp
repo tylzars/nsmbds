@@ -1,6 +1,6 @@
 #include "autoload_3/data_0208b838.h"
 #include "code_020494f8.h"
 
-Unk0208b838 data_0208b838;
+Unk0208b838 gMultiBootParentState;
 u32 data_0208b848[4];
 u8 data_0208b860[32] __attribute__((aligned(32)));

@@ -10596,7 +10596,7 @@ void UnkStruct_021284e8::PlaceAtSlotObject() {
     otherPosition.z = otherPositionPtr->z;
     data_0208b6e8 = otherObject->mUnk_68c;
     UnkStruct_02039208 *offsetPtr = &otherObject->mUnk_744;
-    func_02044a24(&data_0208b6e8, offsetPtr->x, offsetPtr->y, offsetPtr->z);
+    ConcatTranslationMatrix(&data_0208b6e8, offsetPtr->x, offsetPtr->y, offsetPtr->z);
     s32 placedDepth = otherPosition.z + data_0208b6e8.mRows[3].z;
     s32 placedVertical = otherPosition.y + data_0208b6e8.mRows[3].y;
     s32 placedHorizontal = otherPosition.x + data_0208b6e8.mRows[3].x;
@@ -18278,11 +18278,11 @@ BOOL UnkStruct_021284e8::DrawObject() {
                 break;
         }
     }
-    func_020446b4(&data_0208b6e8, mUnk_b7a);
+    WriteRotationMatrixZ(&data_0208b6e8, mUnk_b7a);
     func_02044888(&data_0208b6e8, v1.mUnk_06);
-    func_02044a24(&data_0208b6e8, 0, v4, v5);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, v4, v5);
     func_020448b4(&data_0208b6e8, -v1.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, -v4, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -v4, 0);
     func_0204485c(&data_0208b6e8, v1.mUnk_08);
     v3 = data_0208b6e8;
     func_020449f8(&data_0208b6e8, data_ov010_0212afd0.x, data_ov010_0212afd0.y, data_ov010_0212afd0.z);

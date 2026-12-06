@@ -848,9 +848,9 @@ s32 Battan::DrawObject() {
     } else {
         s32 v3 = mUnk_4a0.mUnk_08;
         func_02044888(&data_0208b6e8, b.mUnk_06);
-        func_02044a24(&data_0208b6e8, 0, v3, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, v3, 0);
         func_020448b4(&data_0208b6e8, b.mUnk_04);
-        func_02044a24(&data_0208b6e8, 0, -v3, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, -v3, 0);
         func_02044888(&data_0208b6e8, mUnk_504);
         func_0204485c(&data_0208b6e8, b.mUnk_08);
     }

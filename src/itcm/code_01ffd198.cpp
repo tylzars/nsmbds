@@ -41,7 +41,7 @@ s32 UnkStruct_0201325c::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_0201325c::TryPassExecuteGate() {
-    if (mEndRequested != 0 || (mUnk_13 & 2)) {
+    if (mEndRequested != 0 || (mGateBlockFlags & 2)) {
         return 0;
     }
     return 1;
@@ -54,7 +54,7 @@ s32 UnkStruct_0201325c::DrawObject() {
 }
 
 s32 UnkStruct_0201325c::TryPassDrawGate() {
-    if (mEndRequested != 0 || (mUnk_13 & 8)) {
+    if (mEndRequested != 0 || (mGateBlockFlags & 8)) {
         return 0;
     }
     return 1;
@@ -120,18 +120,18 @@ s32 UnkStruct_0201325c::func_01ffd290() {
         case 0:
             peer = func_0204d078();
             if (peer != 0) {
-                flags = peer->mUnk_13;
+                flags = peer->mGateBlockFlags;
                 if (flags & 1 || flags & 2) {
-                    mUnk_13 |= 2;
-                } else if (*((vu8 *) &mUnk_13) & 2) {
-                    mUnk_13 &= ~2;
+                    mGateBlockFlags |= 2;
+                } else if (*((vu8 *) &mGateBlockFlags) & 2) {
+                    mGateBlockFlags &= ~2;
                 }
-                flags = peer->mUnk_13;
+                flags = peer->mGateBlockFlags;
                 if (flags & 4 || flags & 8) {
-                    mUnk_13 |= 8;
-                } else if (mUnk_13 & 8) {
-                    i = *((volatile u8 *) (&mUnk_13));
-                    mUnk_13 = i & ~8;
+                    mGateBlockFlags |= 8;
+                } else if (mGateBlockFlags & 8) {
+                    i = *((volatile u8 *) (&mGateBlockFlags));
+                    mGateBlockFlags = i & ~8;
                 }
             }
             if (mUnk_0e == 1 ? TRUE : FALSE) {

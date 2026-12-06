@@ -541,7 +541,7 @@ void WriteKaronNodeRotationZ(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    func_020446b4(&data_0208b6e8, v1->mUnk_6ac);
+    WriteRotationMatrixZ(&data_0208b6e8, v1->mUnk_6ac);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
@@ -645,9 +645,9 @@ void Karon::RefreshNodePositionsAfterDraw() {
     a.y = a.y - 0x2000;
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mUnk_06);
-    func_02044a24(&data_0208b6e8, 0, mUnk_6a4, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_6a4, 0);
     func_020448b4(&data_0208b6e8, b.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, -mUnk_6a4, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_6a4, 0);
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mKaronHeadNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mKaronHeadNsbmdAndNsbca.DrawWithScale(&mScale);

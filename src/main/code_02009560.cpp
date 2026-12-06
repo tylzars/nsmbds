@@ -44,7 +44,7 @@ void *func_0200a138(FileSlot *a, u32 b) {
         a->mId = 0x7a5;
         a->mUnk_0a = 0;
         a->mHeap = data_0208b72c;
-        a->mSize = func_02044cc8(data_0208b72c, (s32) a->mData);
+        a->mSize = GetHeapBlockSize(data_0208b72c, (s32) a->mData);
     }
     return a->mData;
 }
@@ -314,7 +314,7 @@ void LoadMainObjPalette(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadOBJPltt(p, b, func_02044cc8(data_0208b72c, (s32) p));
+    GX_LoadOBJPltt(p, b, GetHeapBlockSize(data_0208b72c, (s32) p));
     FreeBlockIfNotNull(p);
 }
 
@@ -330,7 +330,7 @@ void LoadMainObjExtendedPalette(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    s = func_02044cc8(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(data_0208b72c, (s32) p);
     GX_BeginLoadOBJExtPltt();
     GX_LoadOBJExtPltt(p, b, s);
     GX_EndLoadOBJExtPltt();
@@ -345,7 +345,7 @@ void UploadMainObjExtendedPalette(u32 a, u32 b) {
     if (p == 0) {
         return;
     }
-    s = func_02044cc8(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(data_0208b72c, (s32) p);
     GX_BeginLoadOBJExtPltt();
     GX_LoadOBJExtPltt(p, b, s);
     GX_EndLoadOBJExtPltt();
@@ -362,7 +362,7 @@ void LoadMainBgPalette(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadBGPltt(p, b, func_02044cc8(data_0208b72c, (s32) p));
+    GX_LoadBGPltt(p, b, GetHeapBlockSize(data_0208b72c, (s32) p));
     FreeBlockIfNotNull(p);
 }
 
@@ -371,7 +371,7 @@ void UploadMainBgExtendedPalette(u32 a, u32 b) {
     u32 s;
 
     p = func_02009cb4(a);
-    s = func_02044cc8(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(data_0208b72c, (s32) p);
     if (p == 0) {
         return;
     }
@@ -385,7 +385,7 @@ void LoadSubBgPalette(u32 a, u32 b) {
     u32 s;
 
     p = LoadFileToHeapAndStoreCache(a);
-    s = func_02044cc8(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(data_0208b72c, (s32) p);
     if (p == 0) {
         return;
     }

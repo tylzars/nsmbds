@@ -188,7 +188,7 @@ s32 Firebar1::DrawObject() {
     b.z = mUnk_5c.z;
     b.y = b.y + 0x8000;
     func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
     mFirebar1Nsbmd.DrawWithScale(&a);
     for (u8 i = 0; i < mUnk_1cba; i++) {
@@ -198,7 +198,7 @@ s32 Firebar1::DrawObject() {
         b.x = b.x + mUnk_1ab4[i].x;
         b.y = b.y + 0x8000 + mUnk_1ab4[i].y;
         func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-        func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
         mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
         mFirebar1Nsbmd.DrawWithScale(&mScale);
         if (mUnk_1cbc == 1) {
@@ -208,7 +208,7 @@ s32 Firebar1::DrawObject() {
             b.x = b.x + mUnk_1ab4[i + mUnk_1cba].x;
             b.y = b.y + 0x8000 + mUnk_1ab4[i + mUnk_1cba].y;
             func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-            func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
             mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
             mFirebar1Nsbmd.DrawWithScale(&mScale);
         }

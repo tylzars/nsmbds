@@ -33,9 +33,10 @@ typedef struct Unk020484b0 {
 } Unk020484b0;
 
 void func_020487c0(Unk02048120 *a, s32 b);
-void func_020484b0(Unk020484b0 *a);
-void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
-void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d, s32 e, FSFile *f, s32 g);
+void ProcessBlockReceiveMessage(Unk020484b0 *a);
+void InitBlockSession(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
+void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d, s32 e, FSFile *f,
+                             s32 g);
 void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
 
 #ifdef __cplusplus

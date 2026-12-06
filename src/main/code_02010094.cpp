@@ -459,11 +459,11 @@ void func_02010094(void) {
         return;
     }
     if (data_020887fc == 1) {
-        func_020468c4(6);
+        AdvanceMultiBootParentSession(6);
     } else if (func_02046210() != 0) {
-        func_020462e8();
+        TryEndFakeScanAndFreeBuffer();
     } else {
-        func_02046ca4();
+        TryShutDownWireless();
     }
     DeleteMessageThread();
     data_020887fc = 9;

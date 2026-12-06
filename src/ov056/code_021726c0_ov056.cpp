@@ -426,7 +426,7 @@ void AllKindsWriteNodeRotationY(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    func_020446f4(&data_0208b6e8, v1->mUnk_580);
+    WriteRotationMatrixY(&data_0208b6e8, v1->mUnk_580);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
@@ -564,9 +564,9 @@ void UnkStruct_ov056_021726c0::RefreshNodePositionsAfterDraw() {
         func_02044814(&data_0208b6e8, mUnk_560.x, mUnk_560.y, mUnk_560.z);
         func_02044888(&data_0208b6e8, v2.mUnk_06);
         func_020448b4(&data_0208b6e8, v2.mUnk_04);
-        func_02044a24(&data_0208b6e8, 0, 0x8000, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
         func_0204485c(&data_0208b6e8, v2.mUnk_08);
-        func_02044a24(&data_0208b6e8, 0, -0x8000, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
         mUnk_4bc.mUnk_60 = data_0208b6e8;
         mUnk_4bc.DrawWithScale(&mScale);
     }

@@ -143,7 +143,7 @@ void InitByteExchange(void) {
     }
     data_02088a50 = 0;
     data_02088a4c = 0;
-    func_02044308(&gByteExchangeRandomState, func_020442dc());
+    SetRandomSeed(&gByteExchangeRandomState, ComputeLowEntropySeed());
 }
 
 void ResetByteExchange(void) {
@@ -336,7 +336,7 @@ BOOL func_02011058(void) {
                 n = func_0200eacc(0, 39);
                 m = func_0200eacc(0, 38);
                 b = d | ((n << 24) | (m << 16) | (e << 8));
-                func_02044308(&gByteExchangeRandomState, b);
+                SetRandomSeed(&gByteExchangeRandomState, b);
                 gRandomAdvanceCount = 0;
                 func_0200eb00(40, 0);
                 data_02088a50 = 0;
@@ -462,7 +462,7 @@ UnkStruct_02010b34::~UnkStruct_02010b34() {
 }
 
 inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
-    func_02044308(this, 1);
+    SetRandomSeed(this, 1);
 }
 
 u32 gParticipantMasks[4];

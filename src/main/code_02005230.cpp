@@ -177,19 +177,19 @@ void func_02005ab0(void) {
     data_020859b0.mHead = NULL;
     data_020859a8.mTail = NULL;
     data_020859a8.mHead = NULL;
-    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd158);
+    OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreads);
     data_02085998 = 1;
 }
 
 void func_02005a88(void) {
     OS_DisableInterrupts_IrqAndFiq();
-    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd158);
+    OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreads);
     func_01ffa600();
 }
 
 void func_02005a60(void) {
     OS_DisableInterrupts_IrqAndFiq();
-    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd108);
+    OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreadsAndStopOrResetDma);
     func_01ffa600();
 }
 
@@ -405,7 +405,7 @@ void UpdateSleep(void) {
         j = a != 9;
     }
     if (!j) {
-        if (func_02046080() == 0) {
+        if (IsWirelessEnabled() == 0) {
             d = 0;
         }
     }

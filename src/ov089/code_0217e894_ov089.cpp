@@ -264,12 +264,12 @@ void WriteNodeTransform(NNSG3dRS *a) {
         v1->mFlag = v1->mFlag & ~2;
         Vec3 *v4 = &v3->mUnk_6b8;
         v1->mTrans = *v4;
-        func_02044734(&data_0208b6e8, v3->mUnk_6e0);
+        WriteRotationMatrixX(&data_0208b6e8, v3->mUnk_6e0);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (v2 == 4) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        func_020446b4(&data_0208b6e8, v3->mUnk_6e4);
+        WriteRotationMatrixZ(&data_0208b6e8, v3->mUnk_6e4);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
@@ -376,7 +376,7 @@ BOOL WCannon::AdvanceNormalState() {
 s32 WCannon::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mWCannonNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_534);

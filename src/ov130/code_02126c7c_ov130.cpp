@@ -172,7 +172,7 @@ void UnkStruct_02126a38::RefreshBg1Scr() {
     for (v4 = 0; v4 < 24; v4++) {
         if (v4 < 4) {
             if (v4 == 0) {
-                v6 = (s8 *) data_02088bb4;
+                v6 = (s8 *) gBuildtimeText;
                 v5 = v2;
                 do {
                     if (*v6 != 0) {

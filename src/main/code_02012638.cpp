@@ -108,7 +108,7 @@ void func_02013064(Unk02088f18 *a) {
 }
 
 s32 func_02013050(void *a) {
-    return func_0204c114((u8 *) a, 20, 17);
+    return ReadBackupBlockWithFallback((u8 *) a, 20, 17);
 }
 
 u32 func_0201301c(Unk02088f18 *a) {
@@ -135,7 +135,7 @@ void func_02012f9c(Unk02088bdc *a) {
 
 s32 func_02012f64(u32 a, Unk02088bdc *b) {
     data_02088bdc.mUnk_33c.mUnk_10 = a;
-    return func_0204c114((u8 *) b, 584, a * 5 + 2);
+    return ReadBackupBlockWithFallback((u8 *) b, 584, a * 5 + 2);
 }
 
 u32 func_02012f24(u32 a, Unk02088bdc *b) {
@@ -310,7 +310,7 @@ void func_020128d8(Unk02088e24 *a) {
 }
 
 s32 func_020128c4(void *a) {
-    return func_0204c114((u8 *) a, 244, 0);
+    return ReadBackupBlockWithFallback((u8 *) a, 244, 0);
 }
 
 u32 func_0201289c(Unk02088e24 *a) {
@@ -355,7 +355,7 @@ void func_02012768(void) {
 void func_02012764(void) {}
 
 void func_02012744(void) {
-    func_02008cd8(&data_0203bcc8, &data_02088bb4, 32);
+    func_02008cd8(&data_0203bcc8, &gBuildtimeText, 32);
 }
 
 void func_02012714(void) {

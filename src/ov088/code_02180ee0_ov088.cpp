@@ -353,7 +353,7 @@ void WriteWNegiNodeRotationZ(NNSG3dRS *a) {
     WNegi *user = (WNegi *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        func_020446b4(&data_0208b6e8, user->mUnk_686);
+        WriteRotationMatrixZ(&data_0208b6e8, user->mUnk_686);
         func_02044888(&data_0208b6e8, 0);
         func_020448b4(&data_0208b6e8, 0);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);

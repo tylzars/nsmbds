@@ -364,7 +364,7 @@ void PrintHaltScreenInfo(void) {
 
     a.mUnk_00 = 0xd000;
     a.mUnk_02 = 0xd000;
-    func_020063ac(&a, b, (char *) data_02088bb4);
+    func_020063ac(&a, b, (char *) gBuildtimeText);
     if (CARD_IsPulledOut() != 0) {
         func_020063ac(&a, b + 0x144, "GAME CARD is pulled out");
         return;
@@ -394,11 +394,11 @@ void PrintHaltScreenInfo(void) {
         func_02006370(&a, b + 0x2b4, "CP15%08X", p[1]);
     } else {
         func_02006370(&a, b + 0x214, "SP  %08X", data_020859f0);
-        func_02006370(&a, b + 0x254, "PC4 %08X", data_020859e4);
+        func_02006370(&a, b + 0x254, "PC4 %08X", gHaltScreenPcValue);
     }
     if (data_020859f4 != 0) {
-        func_02006370(&a, b + 0x240, "%s:%u", data_020859f4, data_02085a00);
-        func_020063ac(&a, b + 0x260, data_020859fc);
+        func_02006370(&a, b + 0x240, "%s:%u", data_020859f4, gHaltScreenNumber);
+        func_020063ac(&a, b + 0x260, gHaltScreenMessage);
     }
     g = OS_GetProcMode();
     f = data_020942b4.mUnk_04;

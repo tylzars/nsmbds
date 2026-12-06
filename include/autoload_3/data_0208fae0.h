@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u8 data_0208fae0[8];
+extern u8 gBackupBlockString[8];

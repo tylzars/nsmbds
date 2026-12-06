@@ -359,7 +359,7 @@ BOOL ModelProjectilePool::InitKindModels() {
             *modelSlot = 0;
         }
     }
-    func_02044bf4(mHeap);
+    AdjustHeap(mHeap);
     return 1;
 }
 
@@ -425,7 +425,7 @@ void ModelProjectilePool::ReleaseKindModels() {
         }
         modelSlot++;
     }
-    func_02045134(mHeap);
+    DeleteHeap(mHeap);
     mHeap = 0;
 }
 

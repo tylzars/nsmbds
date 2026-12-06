@@ -415,7 +415,7 @@ void func_ov054_0215d77c(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    func_020446f4(&data_0208b6e8, v1->mUnk_590);
+    WriteRotationMatrixY(&data_0208b6e8, v1->mUnk_590);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 

@@ -520,7 +520,7 @@ void WriteVPakkunNodeRotationX(NNSG3dRS *a) {
         return;
     }
     v1->mFlag = v1->mFlag & ~2;
-    func_02044734(&data_0208b6e8, v3->mUnk_594);
+    WriteRotationMatrixX(&data_0208b6e8, v3->mUnk_594);
     CopyMatrix(data_0208b6e8.mAxes.mElements, v1->mRot.mElements);
 }
 

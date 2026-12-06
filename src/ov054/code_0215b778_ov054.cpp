@@ -692,7 +692,7 @@ s32 UnkStruct_0216e058::DrawObject() {
         }
     }
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     func_0205a2d8(v3->mUnk_58, 1, 0x80);
     func_0205a2d8(v3->mUnk_58, 1, 0x400);
     v3->mUnk_60 = data_0208b6e8;

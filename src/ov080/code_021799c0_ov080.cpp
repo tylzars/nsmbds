@@ -788,7 +788,7 @@ void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    func_02044734(&data_0208b6e8, v1->mNodeRotationX);
+    WriteRotationMatrixX(&data_0208b6e8, v1->mNodeRotationX);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 

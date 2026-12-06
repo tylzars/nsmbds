@@ -45,9 +45,9 @@ void Bone0KindModel::DrawProjectileModel(s32 projectileAddress) {
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawRotation.mUnk_06);
     func_020448b4(&data_0208b6e8, drawRotation.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, 0, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, 0, 0);
     func_0204485c(&data_0208b6e8, drawRotation.mUnk_08);
-    func_02044a24(&data_0208b6e8, 0, 0, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, 0, 0);
     mModelRender.mUnk_60 = data_0208b6e8;
     mModelRender.DrawWithScale(func_ov010_020e8168_inline(&projectile->mScale));
 }

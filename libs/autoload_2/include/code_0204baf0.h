@@ -19,24 +19,24 @@ typedef struct Unk0204baf0 {
     /* 12 */ u16 mUnk_12;
 } Unk0204baf0;
 
-u32 func_0204baf0(void);
-u32 func_0204bb40(void);
-void func_0204bb80(Unk0204baf0 *a);
+u32 TryEndParentKeySharingAndMp(void);
+u32 TryStartParentKeySharing(void);
+void ProcessParentSharingMessage(Unk0204baf0 *a);
 u32 func_0204bc8c(void);
-void func_0204bd2c(Unk0204baf0 *a);
-u32 func_0204be88(void);
+void ProcessStartParentMessage(Unk0204baf0 *a);
+u32 TryStartParent(void);
 void func_0204befc(WirelessMessage *a);
-u32 func_0204bf44(void);
+u32 TrySetParentWepKey(void);
 void func_0204bfb0(Unk0204baf0 *a);
-u32 func_0204c02c(void);
+u32 TrySetParentParameter(void);
 void func_0204c078(s32 a);
 void func_0204c09c(s32 a);
 void func_0204c0ac(void *a);
 void *func_0204c0c4(u32 a);
 void *func_0204c0d0(u32 a);
-void func_0204c0dc(void *a);
+void FreeToCurrentHeapViaWrapper(void *a);
 void *func_0204c0f8(u32 a);
-u32 func_0204c114(u8 *a, u32 b, u32 c);
+u32 ReadBackupBlockWithFallback(u8 *buffer, u32 size, u32 blockNumber);
 
 #ifdef __cplusplus
 }

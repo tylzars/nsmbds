@@ -254,12 +254,12 @@ s32 Basabasa::DrawObject() {
     c.x = 0;
     c.y = 0x8000 << v4;
     c.z = -0x4000 << v4;
-    func_02044a24(&data_0208b6e8, 0, 0, c.z);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, 0, c.z);
     func_02044888(&data_0208b6e8, b.mUnk_06);
-    func_02044a24(&data_0208b6e8, 0, 0, -c.z);
-    func_02044a24(&data_0208b6e8, 0, c.y, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, 0, -c.z);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, c.y, 0);
     func_020448b4(&data_0208b6e8, b.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, -c.y, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -c.y, 0);
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mUnk_3f4[mUnk_54e].mUnk_60 = data_0208b6e8;
     mUnk_3f4[mUnk_54e].DrawWithScale(&mUnk_35c);

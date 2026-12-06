@@ -343,9 +343,9 @@ s32 UnkStruct_0217babc::DrawObject() {
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
-    func_02044a24(&data_0208b6e8, 0, 0x10000, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x10000, 0);
     func_020448b4(&data_0208b6e8, v2.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, -0x10000, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x10000, 0);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
     func_ov000_02099440();
     mUnk_3f4.mUnk_60 = data_0208b6e8;
@@ -369,7 +369,7 @@ s32 UnkStruct_0217babc::DrawObject() {
         v2.mUnk_08 = 0;
         func_ov000_020a04c0(&v1, &v2, 1);
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
         mUnk_49c.mUnk_60 = data_0208b6e8;
         mUnk_49c.DrawWithScale(&mUnk_57c);
     }

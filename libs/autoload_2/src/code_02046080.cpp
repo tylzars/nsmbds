@@ -25,7 +25,7 @@ static inline BOOL func_02046090_inline(u64 a) {
     return b;
 }
 
-Unk0208c0c0 *func_020463f8(void) {
+Unk0208c0c0 *RefreshFakeParentTables(void) {
     Unk0208c0c0 a;
     Unk0208e7e0 b;
     u16 i;
@@ -54,7 +54,7 @@ Unk0208e7e0 *func_020463ec(void) {
     return data_0208e7e0;
 }
 
-BOOL func_020462e8(void) {
+BOOL TryEndFakeScanAndFreeBuffer(void) {
     u64 a;
 
     MB_FakeEndScan();
@@ -71,7 +71,7 @@ BOOL func_020462e8(void) {
             return 0;
         }
     }
-    if (func_02046ca4() == 0) {
+    if (TryShutDownWireless() == 0) {
         return 0;
     }
     func_02044a50(data_0208b7d8);
@@ -79,21 +79,21 @@ BOOL func_020462e8(void) {
     return 1;
 }
 
-BOOL func_02046240(void *a) {
+BOOL TryEntryToFakeParent(void *a) {
     u64 b;
 
     MB_FakeEndScan();
     b = OS_GetTick();
     while (func_02046808() != 3) {
         if (func_02046090_inline(b)) {
-            func_020462e8();
+            TryEndFakeScanAndFreeBuffer();
             return 0;
         }
     }
     if (MB_FakeEntryToParent((u32) a)) {
         return 1;
     }
-    func_020462e8();
+    TryEndFakeScanAndFreeBuffer();
     return 0;
 }
 
@@ -116,12 +116,12 @@ void func_020461ac(void) {
     data_0208b7c8 = 1;
 }
 
-BOOL func_02046160(void) {
+BOOL TryInitAndEnableWireless(void) {
     if (WM_Init(data_0208d8e0, 1) == 0) {
         if (WM_Enable((WirelessMessageCallback)func_020461ac) == 2) {
             return 1;
         }
-        func_02046090();
+        TryDisableAndFinishWireless();
     }
     return 0;
 }
@@ -130,7 +130,7 @@ void func_0204614c(void) {
     data_0208b7c8 = 0;
 }
 
-BOOL func_02046090(void) {
+BOOL TryDisableAndFinishWireless(void) {
     u64 a;
 
     if (data_0208b7c8 != 0) {
@@ -147,7 +147,7 @@ BOOL func_02046090(void) {
     return WM_Finish() == 0;
 }
 
-s32 func_02046080(void) {
+s32 IsWirelessEnabled(void) {
     return data_0208b7c8;
 }
 

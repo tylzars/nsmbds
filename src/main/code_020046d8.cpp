@@ -216,7 +216,7 @@ void func_02004e20(void) {
     func_020050bc();
     CARD_SetPulledOutCallback((s32(*)(s32)) StopAllDma);
     data_020850e8 = 1;
-    func_020455d8();
+    CreateMainHeapAndHookThreadSwitch();
     func_02012764();
 }
 
@@ -257,7 +257,7 @@ BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u
     OS_CreateThread(&gThread, threadFunction, threadArgument, (u8 *) stackBlock + signedStackSize, signedStackSize,
                     priority);
     OS_SetThreadStackWarningOffset(&gThread, 0x400);
-    func_020456c0(&gThread, data_0208b72c);
+    SetThreadHeap(&gThread, data_0208b72c);
     OS_WakeupThreadDirect(&gThread);
     return 0;
 }

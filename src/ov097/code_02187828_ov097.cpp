@@ -52,7 +52,7 @@ void WriteWNegiNodeRotation(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    func_020446b4(&data_0208b6e8, v1->mUnk_578.mUnk_08);
+    WriteRotationMatrixZ(&data_0208b6e8, v1->mUnk_578.mUnk_08);
     func_02044888(&data_0208b6e8, v1->mUnk_578.mUnk_06);
     func_020448b4(&data_0208b6e8, v1->mUnk_578.mUnk_04);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);

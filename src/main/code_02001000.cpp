@@ -20,14 +20,14 @@ void func_02001698(void) {
 
     switch (data_02088814) {
         case 0:
-            a = func_020468c4(2);
+            a = AdvanceMultiBootParentSession(2);
             func_020013c8();
             if (a == 0) {
                 data_0208883c = 0x1000;
             }
             break;
         case 1:
-            a = func_020468c4(3);
+            a = AdvanceMultiBootParentSession(3);
             func_020013c8();
             if (a == 5) {
                 data_0208880c = data_02088804;
@@ -37,7 +37,7 @@ void func_02001698(void) {
             }
             break;
         case 2:
-            if (func_020468c4(6) == 0) {
+            if (AdvanceMultiBootParentSession(6) == 0) {
                 func_0200f310();
             }
             break;
@@ -54,7 +54,7 @@ void func_0200163c(void) {
         return;
     }
     if (func_02046220() != 0) {
-        func_020462e8();
+        TryEndFakeScanAndFreeBuffer();
         func_0200f6b0();
     } else if (func_020461c0() != 0) {
         data_0208883c = 4;
@@ -161,7 +161,7 @@ BOOL func_02001198(Unk02010aa8 *a) {
     }
     func_0200f608();
     a->mUnk_1c = data_020887e8;
-    if (func_02046adc(data_02088858, (u32) a) == 0) {
+    if (TryStartMultiBootParentSession(data_02088858, (u32) a) == 0) {
         return 0;
     }
     func_0200f4e0(1);
@@ -180,7 +180,7 @@ BOOL func_020010e8(void) {
         return 0;
     }
     func_0200f608();
-    if (func_02046644(data_02088858) == 0) {
+    if (TryStartFakeScan(data_02088858) == 0) {
         return 0;
     }
     func_0200f4e0(0);
@@ -229,7 +229,7 @@ void func_02001000(void) {
     if (func_02046c78() == 0) {
         return;
     }
-    func_02046b80();
+    TryClearEntryFlag();
     func_0200ec78();
     func_0200f170();
 }

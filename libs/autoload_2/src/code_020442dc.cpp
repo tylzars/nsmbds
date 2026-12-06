@@ -2,21 +2,21 @@
 #include "code_02066960.h"
 #include "code_0207cddc.h"
 
-void func_02044308(void *a, u32 b) {
-    *(u32 *) a = b;
+void SetRandomSeed(void *state, u32 seed) {
+    *(u32 *) state = seed;
 }
 
-u32 func_020442dc(void) {
-    LowEntropyData a;
-    u32 b[5];
-    u32 c;
+u32 ComputeLowEntropySeed(void) {
+    LowEntropyData entropy;
+    u32 hashWords[5];
+    u32 seed;
     u32 i;
 
-    OS_GetLowEntropyData(&a);
-    func_0207cddc(b, &a, 32);
-    c = 0;
+    OS_GetLowEntropyData(&entropy);
+    func_0207cddc(hashWords, &entropy, 32);
+    seed = 0;
     for (i = 0; i < 5; i++) {
-        c ^= b[i];
+        seed ^= hashWords[i];
     }
-    return c;
+    return seed;
 }

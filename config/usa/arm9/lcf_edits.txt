@@ -10,12 +10,12 @@ alias UpdateTransition _ZN18UnkStruct_020076ac16UpdateTransitionEv 0
 alias SetupTransition _ZN18UnkStruct_020076ac15SetupTransitionEhii 0
 
 
-alias _Z13func_02044308Pvj func_02044308 0
+alias _Z13SetRandomSeedPvj SetRandomSeed 0
 
 
 
 
-alias _Z13func_020442dcv func_020442dc 0
+alias _Z21ComputeLowEntropySeedv ComputeLowEntropySeed 0
 alias _Z13func_0204ef04v func_0204ef04 0
 
 

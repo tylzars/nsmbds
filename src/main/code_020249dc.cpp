@@ -25,8 +25,8 @@ UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 #pragma thumb on
 UnkStruct_0203d2d0::UnkStruct_0203d2d0() {
-    mUnk_13 |= 1;
-    mUnk_13 |= 4;
+    mGateBlockFlags |= 1;
+    mGateBlockFlags |= 4;
 }
 
 void func_02024ee8(void) {
@@ -141,10 +141,10 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
         }
         return 1;
     }
-    if ((mUnk_13 & 1) != 0) {
+    if ((mGateBlockFlags & 1) != 0) {
         if (this->func_0204cac0() == 0) {
-            mUnk_13 &= ~1;
-            mUnk_13 &= ~4;
+            mGateBlockFlags &= ~1;
+            mGateBlockFlags &= ~4;
         } else {
             return 0;
         }

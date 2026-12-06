@@ -524,14 +524,14 @@ s32 UnkStruct_02151d88::DrawObject() {
     if (mKind == 0) {
         drawPos.z = drawPos.z - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
         mUnk_514.mUnk_60 = data_0208b6e8;
         mUnk_514.DrawWithScale((Vec3 *) &drawScale.x);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
         drawScale.z = mPulseScale.z;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
         mMagnumBatteryNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
         mMagnumBatteryNsbmdAndNsbca.DrawWithScale((Vec3 *) &drawScale.x);
         return 1;
@@ -545,7 +545,7 @@ s32 UnkStruct_02151d88::DrawObject() {
                 angles.mUnk_08 = mSegmentAngle[i].mAngleZ;
                 func_ov000_020a04c0(&drawPos, &angles, 1);
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-                func_020448e0(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
+                ConcatRotationsYXZ(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
                 mUnk_514.mUnk_60 = data_0208b6e8;
                 mUnk_514.DrawWithScale(&drawScale);
             }
@@ -557,7 +557,7 @@ s32 UnkStruct_02151d88::DrawObject() {
         angles.mUnk_08 = mMiddlePartAngle.mUnk_08;
         func_ov000_020a04c0(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448e0(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
         mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerAshibaNsbmd.DrawWithScale(&drawScale);
         drawPos.x = mTopPartPos.x;
@@ -567,7 +567,7 @@ s32 UnkStruct_02151d88::DrawObject() {
         angles.mUnk_08 = mTopPartAngle.mUnk_08;
         func_ov000_020a04c0(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448e0(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
         mIKillerHoudaiNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerHoudaiNsbmd.DrawWithScale(&drawScale);
     } else {
@@ -575,14 +575,14 @@ s32 UnkStruct_02151d88::DrawObject() {
         if (mSegmentCount != 0) {
             for (u8 i = 0; i < mSegmentCount; i++) {
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-                func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+                ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
                 mUnk_514.mUnk_60 = data_0208b6e8;
                 mUnk_514.DrawWithScale((Vec3 *) &drawScale.x);
                 drawPos.y = drawPos.y + (drawScale.y << 4);
             }
         }
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
         mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerAshibaNsbmd.DrawWithScale((Vec3 *) &mScale.x);
         drawScale.x = mPulseScale.x;
@@ -591,7 +591,7 @@ s32 UnkStruct_02151d88::DrawObject() {
         drawPos.z = drawPos.z - 0x1000;
         drawPos.y = drawPos.y + (mScale.y << 4);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
         mIKillerHoudaiNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerHoudaiNsbmd.DrawWithScale(&drawScale);
     }

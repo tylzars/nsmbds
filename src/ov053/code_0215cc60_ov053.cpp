@@ -9,7 +9,7 @@ void func_ov053_0215cc9c(void) {
 }
 
 void func_ov053_0215cc70(void) {
-    func_02045134(data_ov000_020caa28);
+    DeleteHeap(data_ov000_020caa28);
     data_ov000_020caa28 = 0;
 }
 

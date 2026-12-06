@@ -450,7 +450,7 @@ s32 Barrel::TryInitOnCreate() {
 
 s32 Barrel::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mBarrelNsbmd.mUnk_60 = data_0208b6e8;
     mBarrelNsbmd.DrawWithScale(&mScale);
     return TRUE;

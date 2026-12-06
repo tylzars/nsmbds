@@ -3230,7 +3230,7 @@ void UnkStruct_020986e0::func_ov000_0209a144(s32 a, s32 b, s32 c) {
     UnkStruct_02039208 v = p->GetAttachPosition();
     v.x &= data_02085aa4;
     data_0208b6e8 = p->mUnk_68c;
-    func_02044a24(&data_0208b6e8, c, b, a);
+    ConcatTranslationMatrix(&data_0208b6e8, c, b, a);
     mUnk_5c.x = v.x + data_0208b6e8.mRows[3].x;
     mUnk_5c.y = v.y + data_0208b6e8.mRows[3].y;
     mUnk_5c.z = v.z + data_0208b6e8.mRows[3].z;

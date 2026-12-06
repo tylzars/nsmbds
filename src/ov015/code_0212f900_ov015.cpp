@@ -1911,13 +1911,13 @@ void ApplyJointRotations(NNSG3dRS *renderState) {
     if (boss->mJointOverrideKind == 1) {
         if (renderState->mC[1] == 1) {
             renderState->mJntAnmResult->mFlag &= ~2;
-            func_020446b4(&data_0208b6e8, boss->mFirstJointRotation.mUnk_08);
+            WriteRotationMatrixZ(&data_0208b6e8, boss->mFirstJointRotation.mUnk_08);
             func_02044888(&data_0208b6e8, boss->mFirstJointRotation.mUnk_06);
             func_020448b4(&data_0208b6e8, boss->mFirstJointRotation.mUnk_04);
             CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         } else if (renderState->mC[1] == 2) {
             renderState->mJntAnmResult->mFlag &= ~2;
-            func_020446b4(&data_0208b6e8, boss->mSecondJointRotation.mUnk_08);
+            WriteRotationMatrixZ(&data_0208b6e8, boss->mSecondJointRotation.mUnk_08);
             func_02044888(&data_0208b6e8, boss->mSecondJointRotation.mUnk_06);
             func_020448b4(&data_0208b6e8, boss->mSecondJointRotation.mUnk_04);
             CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
@@ -1925,7 +1925,7 @@ void ApplyJointRotations(NNSG3dRS *renderState) {
     } else if (boss->mJointOverrideKind == 2) {
         if (renderState->mC[1] == 4) {
             renderState->mJntAnmResult->mFlag &= ~2;
-            func_020446b4(&data_0208b6e8, boss->mThirdJointRotation.mUnk_08);
+            WriteRotationMatrixZ(&data_0208b6e8, boss->mThirdJointRotation.mUnk_08);
             func_02044888(&data_0208b6e8, boss->mThirdJointRotation.mUnk_06);
             func_020448b4(&data_0208b6e8, boss->mThirdJointRotation.mUnk_04);
             CopyMatrix(data_0208b6e8.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
@@ -1953,7 +1953,7 @@ void BossPackun::RefreshNodePositions() {
 s32 BossPackun::DrawObject() {
     UnkStruct_02039208 drawPos(mUnk_5c);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
     if (mIsDefeated == 0) {
         func_ov000_02099440();

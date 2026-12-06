@@ -33,9 +33,9 @@ s32 UnkStruct_020ce83c::DrawObject() {
     if (mUnk_484.mUnk_08 == 0) {
         func_020448b4(&data_0208b6e8, b.mUnk_04);
     } else {
-        func_02044a24(&data_0208b6e8, 0, mUnk_484.mUnk_08, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mUnk_08, 0);
         func_020448b4(&data_0208b6e8, b.mUnk_04);
-        func_02044a24(&data_0208b6e8, 0, -mUnk_484.mUnk_08, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mUnk_08, 0);
     }
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;

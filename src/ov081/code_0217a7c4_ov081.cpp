@@ -283,7 +283,7 @@ void Pakkun::func_ov081_0217ad34() {
 
 s32 Pakkun::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mPakkunNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_593 != 0) {
         mPakkunNsbmdAndNsbca.mUnk_04.mFlag = mPakkunNsbmdAndNsbca.mUnk_04.mFlag | 4;

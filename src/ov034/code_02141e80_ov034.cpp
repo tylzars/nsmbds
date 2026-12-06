@@ -354,9 +354,9 @@ s32 NetNokonoko::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_ov000_02099440();
     func_02044888(&data_0208b6e8, b.mUnk_06);
-    func_02044a24(&data_0208b6e8, 0, 0x8000, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
     func_020448b4(&data_0208b6e8, b.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, -0x8000, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mNetNokonokoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mNetNokonokoNsbmdAndNsbca.DrawWithScale(&mUnk_35c);

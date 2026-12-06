@@ -220,7 +220,7 @@ s32 UnkStruct_020e8c44::AdvanceOnExecute() {
     b.x = d;
     b.y = mUnk_138.y;
     b.z = mUnk_138.z + g;
-    func_02044734(&data_0208b6e8, mUnk_fc.mUnk_04);
+    WriteRotationMatrixX(&data_0208b6e8, mUnk_fc.mUnk_04);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     if ((data_ov008_020ee428 & 4) == 0) {
         if (b.z < 0) {
@@ -239,7 +239,7 @@ s32 UnkStruct_020e8c44::AdvanceOnExecute() {
     b.x = 0;
     b.y = 0;
     b.z = g;
-    func_020446f4(&data_0208b6e8, mUnk_fc.mUnk_06);
+    WriteRotationMatrixY(&data_0208b6e8, mUnk_fc.mUnk_06);
     func_020448b4(&data_0208b6e8, mUnk_fc.mUnk_04);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     data_ov000_020caa54 = data_0208b6e8;

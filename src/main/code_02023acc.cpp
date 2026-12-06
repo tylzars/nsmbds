@@ -23,7 +23,7 @@ extern "C" u8 data_0203d07c = 1;
 
 #pragma thumb on
 void InitDisplayAndG3x(void) {
-    func_020446b0();
+    NopInitDisplay();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_VBlankIntr(1);
     GX_SetBankForLCDC(0x1ff);

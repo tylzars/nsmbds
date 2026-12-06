@@ -3733,7 +3733,7 @@ void KoopaNew::DrawFirstKind() {
     UnkStruct_02039208 ownPos = mUnk_5c;
     UnkStruct_020391f8 ownRotation = mUnk_9c;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    func_020448e0(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
     mBodyModel.mUnk_60 = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
@@ -3757,7 +3757,7 @@ void KoopaNew::DrawSecondModel() {
     UnkStruct_02039208 ownPos = mUnk_5c;
     UnkStruct_020391f8 ownRotation = mUnk_9c;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    func_020448e0(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
     mSecondModel.mUnk_60 = data_0208b6e8;
     UnkStruct_020194e0 *secondModelPtr = &mSecondModel;
     secondModelPtr->DrawWithScale(&mScale);
@@ -3767,7 +3767,7 @@ void KoopaNew::DrawSecondKind() {
     UnkStruct_02039208 ownPos = mUnk_5c;
     UnkStruct_020391f8 ownRotation = mUnk_9c;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    func_020448e0(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
     mBodyModel.mUnk_60 = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
@@ -3794,7 +3794,7 @@ void KoopaNew::DrawThirdKind() {
     UnkStruct_02039208 ownPos = mUnk_5c;
     UnkStruct_020391f8 ownRotation = mUnk_9c;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    func_020448e0(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
     mBodyModel.mUnk_60 = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
@@ -4062,7 +4062,7 @@ void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
     unitScale.y = 0x1000;
     unitScale.z = 0x1000;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    func_020448e0(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
     modelList[pieceIndex].mUnk_60 = data_0208b6e8;
     modelList[pieceIndex].DrawWithScale(&unitScale);
 }

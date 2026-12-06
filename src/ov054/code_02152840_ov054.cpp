@@ -96,7 +96,7 @@ s32 UnkStruct_0216ccd8::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     GX_LoadBGPltt(data_ov054_02171724, 0, 2);
     void *v1 = LoadFileToHeapAndStoreCache(0x77a);
-    u32 v2 = func_02044cc8(data_0208b730, (s32) v1);
+    u32 v2 = GetHeapBlockSize(data_0208b730, (s32) v1);
     mUnk_6c = func_02045040(data_0208b730, v2, -4);
     MI_CpuCopy8(v1, mUnk_6c, v2);
     FreeBlockIfNotNull(v1);

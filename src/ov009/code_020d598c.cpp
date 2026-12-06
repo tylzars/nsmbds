@@ -57,7 +57,7 @@ s32 ShellGreenB::DrawObject() {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_0204496c(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    ConcatRotationsZYX(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mShellGreenBNsbmd.mUnk_60 = data_0208b6e8;
     mShellGreenBNsbmd.DrawWithScale(&mScale);
     return TRUE;

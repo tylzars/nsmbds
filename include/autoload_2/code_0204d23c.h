@@ -99,7 +99,7 @@ public:
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
+    /* 13 */ u8 mGateBlockFlags;
     /* 14 */ Unk0204d2acN mUnk_14;
     /* 54 */ Unk0204d82c *mUnk_54;
     /* 58 */ Unk02044cc8 *mUnk_58;

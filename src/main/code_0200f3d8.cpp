@@ -325,8 +325,8 @@ s32 func_0200f65c(void) {
         t = 1;
     }
     if (!t) {
-        if (func_02046080() == 0) {
-            return func_02046160();
+        if (IsWirelessEnabled() == 0) {
+            return TryInitAndEnableWireless();
         }
     }
     return 1;
@@ -339,8 +339,8 @@ s32 func_0200f608(void) {
         t = 1;
     }
     if (!t) {
-        if (func_02046080() != 0) {
-            return func_02046090();
+        if (IsWirelessEnabled() != 0) {
+            return TryDisableAndFinishWireless();
         }
     }
     return 1;
@@ -391,13 +391,13 @@ void func_0200f3d8(void) {
         return;
     }
     if (a == 2) {
-        func_020462e8();
+        TryEndFakeScanAndFreeBuffer();
     } else if (a == 8) {
         data_02088814 = 3;
         data_02088844 = 300;
         return;
     } else {
-        func_02046ca4();
+        TryShutDownWireless();
     }
     DeleteMessageThread();
     func_0200f310();

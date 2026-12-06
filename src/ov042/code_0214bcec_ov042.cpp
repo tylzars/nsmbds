@@ -775,9 +775,9 @@ s32 Bombhei::DrawObject() {
     func_ov000_02099440();
     func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
     func_02044888(&data_0208b6e8, drawAngles.mUnk_06);
-    func_02044a24(&data_0208b6e8, 0, 0x6000, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
     func_020448b4(&data_0208b6e8, drawAngles.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, -0x6000, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
     mBombheiNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     u16 fuseRemaining = mFuseTimer;
     if (fuseRemaining != 0) {

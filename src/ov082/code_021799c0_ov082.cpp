@@ -220,7 +220,7 @@ s32 IYukidama::DrawObject() {
     v1.y = v1.y + mUnk_8c.y;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     mIYukidamaNsbmd.mUnk_60 = data_0208b6e8;
     mIYukidamaNsbmd.DrawWithScale(&mScale);
     return TRUE;

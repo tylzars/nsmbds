@@ -1,3 +1,3 @@
 #include "autoload_3/data_0208fae0.h"
 
-u8 data_0208fae0[8];
+u8 gBackupBlockString[8];

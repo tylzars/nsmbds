@@ -118,9 +118,9 @@ s32 Yajirusi::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mUnk_06);
     func_020448b4(&data_0208b6e8, b.mUnk_04);
-    func_02044a24(&data_0208b6e8, 0, mUnk_484.mUnk_08, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mUnk_08, 0);
     func_0204485c(&data_0208b6e8, b.mUnk_08);
-    func_02044a24(&data_0208b6e8, 0, -mUnk_484.mUnk_08, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mUnk_08, 0);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mUnk_35c);
     return 1;

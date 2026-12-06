@@ -1764,7 +1764,7 @@ s32 UnkStruct_0213746c::DrawObject() {
         b.mUnk_08 = mUnk_9c.mUnk_08;
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
         mUnk_414.mUnk_60 = data_0208b6e8;
         if (mFogState != 0) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_414.mUnk_58, 1);
@@ -1783,7 +1783,7 @@ s32 UnkStruct_0213746c::DrawObject() {
             b.mUnk_08 = mUnk_d74[i].mAngleZ;
             func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-            func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
             mUnk_4a4[i].mUnk_60 = data_0208b6e8;
             if (mFogState != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_4a4[i].mUnk_58, 1);
@@ -1801,7 +1801,7 @@ s32 UnkStruct_0213746c::DrawObject() {
         b.mUnk_08 = mUnk_84c.mUnk_08;
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
         mUnk_69c.mUnk_60 = data_0208b6e8;
         if (mFogState != 0) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_69c.mUnk_58, 1);
@@ -1821,7 +1821,7 @@ s32 UnkStruct_0213746c::DrawObject() {
     b.mUnk_08 = mUnk_9c.mUnk_08;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
     mUnk_414.mUnk_60 = data_0208b6e8;
     if (mFogState != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_414.mUnk_58, 1);
@@ -1848,7 +1848,7 @@ s32 UnkStruct_0213746c::DrawObject() {
             b.mUnk_08 = mUnk_d74[i].mAngleZ;
             func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-            func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
             mUnk_4a4[i].mUnk_60 = data_0208b6e8;
             if (mFogState != 0) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_4a4[i].mUnk_58, 1);
@@ -1884,7 +1884,7 @@ s32 UnkStruct_0213746c::DrawObject() {
     b.mUnk_08 = mUnk_84c.mUnk_08;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
     mUnk_69c.mUnk_60 = data_0208b6e8;
     if (mFogState != 0 || (mUnk_8bd & 4) != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_69c.mUnk_58, 1);
