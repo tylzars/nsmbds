@@ -23,11 +23,11 @@ extern Unk021526e0Fn data_ov042_02152690;
 extern Unk021526e0Fn data_ov042_02152698;
 extern Unk021526e0Fn data_ov042_021526a8;
 extern const Unk0216c014 data_ov042_02151aec;
-extern const Unk02151a74 data_ov042_02151a74;
-extern const u16 data_ov042_02151a70[2];
-extern const s16 data_ov042_02151a80[2];
-extern const s32 data_ov042_02151a8c[2];
-extern const s32 data_ov042_02151a94[2];
+extern const Unk02151a74 gStartYawByFacing;
+extern const u16 gRecoveryPitchOffsets[2];
+extern const s16 gLandedVelocityXByFacing[2];
+extern const s32 gMinReflectSpeedByParamBit[2];
+extern const s32 gReflectFactorByParamBit[2];
 
 UnkStruct_0201325c *func_ov042_02151744(void);
 UnkStruct_0201325c *func_ov042_02151798(void);

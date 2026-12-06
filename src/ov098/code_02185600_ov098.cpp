@@ -21,26 +21,26 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 UnkStruct_021894a8::func_v3() {
-    mUnk_61c.func_ov000_020ab350();
+    mBounds.func_ov000_020ab350();
     return TRUE;
 }
 
 s32 UnkStruct_021894a8::func_v9() {
-    mUnk_4a0.FlushAndDraw();
-    if (mUnk_6ec == 0) {
-        UnkStruct_02039208 v1 = mUnk_5c;
-        UnkStruct_020391f8 v2 = mUnk_9c;
-        if (mUnk_6e8 == 0) {
-            v1.y += 0x8000 - (data_02080304[(((u16) mUnk_9c.mUnk_04 >> 4) << 1) + 1] << 3);
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    mCurve.FlushAndDraw();
+    if (mIsHidden == 0) {
+        UnkStruct_02039208 drawPos = mUnk_5c;
+        UnkStruct_020391f8 drawAngles = mUnk_9c;
+        if (mIsUsed == 0) {
+            drawPos.y += 0x8000 - (data_02080304[(((u16) mUnk_9c.mUnk_04 >> 4) << 1) + 1] << 3);
+            func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+            func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             mUnk_3f4.mUnk_60 = data_0208b6e8;
             mUnk_3f4.func_v3(&mScale);
         } else {
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            func_020448e0(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
-            mUnk_58c.mUnk_60 = data_0208b6e8;
-            mUnk_58c.func_v3(&mScale);
+            func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+            func_020448e0(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            mIHatenaBlockNsbmd.mUnk_60 = data_0208b6e8;
+            mIHatenaBlockNsbmd.func_v3(&mScale);
         }
     }
     return TRUE;
@@ -50,32 +50,32 @@ BOOL UnkStruct_021894a8::func_v20() {
     if (mUnk_6e0 != 0) {
         mUnk_6e0 = mUnk_6e0 - 1;
     }
-    mUnk_4a0.Update();
-    UnkStruct_020391e8 v1;
-    mUnk_4a0.GetEndOffset(&v1);
-    mUnk_5c.x = v1.mUnk_04 + mUnk_698.x;
-    mUnk_5c.y = v1.mUnk_08 + mUnk_698.y - 0x7000;
+    mCurve.Update();
+    UnkStruct_020391e8 endOffset;
+    mCurve.GetEndOffset(&endOffset);
+    mUnk_5c.x = endOffset.mUnk_04 + mCurveStartPos.x;
+    mUnk_5c.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
     AdvanceCurrentFuncOrDefault();
-    func_ov098_021861a0();
-    mUnk_61c.func_ov000_020ab2cc();
-    mUnk_6fa = 0;
-    mUnk_6fc = 0;
-    mUnk_6fb = 0;
-    mUnk_6f0[0] = -1;
-    mUnk_6f0[1] = -1;
-    mUnk_6f2[0] = -1;
-    mUnk_6f2[1] = -1;
-    mUnk_6f5[0] = -1;
-    mUnk_6f5[1] = -1;
-    mUnk_6f9 = 0;
+    UpdateContentOffsetAndPos();
+    mBounds.func_ov000_020ab2cc();
+    mIsVerticalContact = 0;
+    mSideContactCode = 0;
+    mStrikeKind = 0;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mVerticalContactSlots[0] = -1;
+    mVerticalContactSlots[1] = -1;
+    mBreakSlots[0] = -1;
+    mBreakSlots[1] = -1;
+    mIsBreakPending = 0;
     func_ov000_0209adb0(0);
     return TRUE;
 }
 
 s32 UnkStruct_021894a8::func_v0() {
-    mUnk_6a8.mUnk_04 = mUnk_5c.x >> 12;
-    mUnk_6a8.mUnk_08 = -(mUnk_5c.y >> 12);
-    if (data_ov000_020cad40->func_ov000_020af790(mUnk_6a8.mUnk_04, mUnk_6a8.mUnk_08) != 0) {
+    mTilePos.mUnk_04 = mUnk_5c.x >> 12;
+    mTilePos.mUnk_08 = -(mUnk_5c.y >> 12);
+    if (data_ov000_020cad40->func_ov000_020af790(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
         return FALSE;
     }
     if (func_v13(0x40, data_0208b720) == 0) {
@@ -83,50 +83,50 @@ s32 UnkStruct_021894a8::func_v0() {
     }
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
-    func_0205a2d8(mUnk_58c.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_58c.mUnk_58, 1, 0x400);
-    u32 v1 = mUnk_08;
-    mUnk_6dc = v1 & 0xf;
-    mUnk_6cc = (v1 >> 4) & 1;
-    mUnk_6d0 = (v1 >> 8) & 1;
-    mUnk_6c4 = ((v1 >> 12) & 0xff) << 16;
-    mUnk_6c8 = ((v1 >> 20) & 0xff) << 16;
+    func_0205a2d8(mIHatenaBlockNsbmd.mUnk_58, 1, 0x80);
+    func_0205a2d8(mIHatenaBlockNsbmd.mUnk_58, 1, 0x400);
+    u32 param = mUnk_08;
+    mContentKind = param & 0xf;
+    mUnk_6cc = (param >> 4) & 1;
+    mUnk_6d0 = (param >> 8) & 1;
+    mFirstCurveExtent = ((param >> 12) & 0xff) << 16;
+    mSecondCurveExtent = ((param >> 20) & 0xff) << 16;
     mUnk_5c.y += 0x50000;
-    mUnk_698.x = mUnk_5c.x;
-    mUnk_698.y = mUnk_5c.y + 0x8000;
-    mUnk_698.z = mUnk_5c.z - 0x20000;
-    mUnk_4a0.InitAtPosition(&mUnk_698, mUnk_6c4, mUnk_6c8);
-    u16 v2 = 0;
+    mCurveStartPos.x = mUnk_5c.x;
+    mCurveStartPos.y = mUnk_5c.y + 0x8000;
+    mCurveStartPos.z = mUnk_5c.z - 0x20000;
+    mCurve.InitAtPosition(&mCurveStartPos, mFirstCurveExtent, mSecondCurveExtent);
+    u16 startedCount = 0;
     if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
-        mUnk_4a0.func_ov010_020cd644(0, 0);
-        v2++;
+        mCurve.func_ov010_020cd644(0, 0);
+        startedCount++;
     }
-    UnkStruct_020391e8 v3;
-    mUnk_4a0.GetEndOffset(&v3);
-    mUnk_5c.x = v3.mUnk_04 + mUnk_698.x;
-    mUnk_5c.y = v3.mUnk_08 + mUnk_698.y - 0x7000;
-    mUnk_6b8 = 0;
-    mUnk_6bc = 0;
+    UnkStruct_020391e8 endOffset;
+    mCurve.GetEndOffset(&endOffset);
+    mUnk_5c.x = endOffset.mUnk_04 + mCurveStartPos.x;
+    mUnk_5c.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
+    mContentObject = 0;
+    mContentObjectId = 0;
     mUnk_6e4 = 0;
     mUnk_6d8 = 0;
     mUnk_6e6 = 0;
-    mUnk_6e8 = 0;
+    mIsUsed = 0;
     mUnk_6e2 = 0;
-    mUnk_6c0 = 0;
-    mUnk_6ec = 0;
-    mUnk_6ea = 0;
-    mUnk_6fa = 0;
-    mUnk_6fb = 0;
-    mUnk_6f0[0] = -1;
-    mUnk_6f0[1] = -1;
-    mUnk_6f2[0] = -1;
-    mUnk_6f2[1] = -1;
-    mUnk_6f5[0] = -1;
-    mUnk_6f5[1] = -1;
-    mUnk_6f9 = 0;
+    mContentOffsetY = 0;
+    mIsHidden = 0;
+    mContentDirection = 0;
+    mIsVerticalContact = 0;
+    mStrikeKind = 0;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mVerticalContactSlots[0] = -1;
+    mVerticalContactSlots[1] = -1;
+    mBreakSlots[0] = -1;
+    mBreakSlots[1] = -1;
+    mIsBreakPending = 0;
     if ((*data_ov000_020ca2ac & 2) != 0) {
-        mUnk_4a0.func_ov010_020cd5e4();
-        mUnk_6e8 = 1;
+        mCurve.func_ov010_020cd5e4();
+        mIsUsed = 1;
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -137,17 +137,17 @@ s32 UnkStruct_021894a8::func_v0() {
     mUnk_384.mUnk_08 = 0;
     mUnk_378.mUnk_04 = 0;
     mUnk_378.mUnk_08 = 0;
-    mUnk_688.x = mScale.x;
-    mUnk_688.y = mScale.y;
-    mUnk_688.z = mScale.z;
-    mUnk_61c.func_ov000_020ab7b8(this, &data_ov098_02189484, 0, 0, &mUnk_688);
-    mUnk_61c.mUnk_60 = 0x80000;
-    mUnk_61c.mUnk_6b = 0x10;
-    mUnk_61c.func_ov000_020ab3b4();
-    if (v2 == 0) {
-        SetCurrentFunc(&data_ov098_021899b0);
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBounds.func_ov000_020ab7b8(this, &gCurveBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.mUnk_60 = 0x80000;
+    mBounds.mUnk_6b = 0x10;
+    mBounds.func_ov000_020ab3b4();
+    if (startedCount == 0) {
+        SetCurrentFunc(&gCurveInitialFuncEntry);
     } else {
-        SetCurrentFunc(&data_ov098_021899a8);
+        SetCurrentFunc(&gCurveDefaultFuncEntry);
     }
     return TRUE;
 }
@@ -156,88 +156,88 @@ s32 UnkStruct_021894a8::func_v15() {
     if (mUnk_3f4.func_02019948(func_02009cb4(0x529), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_58c.func_02019948(func_02009cb4(0xc50b0528), 0, 0) != 0;
+    return mIHatenaBlockNsbmd.func_02019948(func_02009cb4(0xc50b0528), 0, 0) != 0;
 }
 
-BOOL UnkStruct_021894a8::func_ov098_02185e38() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        if (mUnk_4a0.mFinished != 0) {
+BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if (mCurve.mFinished != 0) {
             func_0204d08c();
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::func_ov098_02185e80() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
+BOOL UnkStruct_021894a8::AdvanceStartCurveWhenFlagged() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         if ((mUnk_334 & data_0208af3c) != 0) {
-            SetCurrentFunc(&data_ov098_021899a8);
-            mUnk_4a0.func_ov010_020cd644(0, 0);
+            SetCurrentFunc(&gCurveDefaultFuncEntry);
+            mCurve.func_ov010_020cd644(0, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::func_ov098_02185f00() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        func_ov098_02185f3c();
+BOOL UnkStruct_021894a8::AdvanceResolveStrikeAndBreak() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        ResolveStrikeAndBreak();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::func_ov098_02185f3c() {
-    s8 v4;
-    if (mUnk_6f9 != 0) {
-        s8 v1 = mUnk_6f5[0];
-        if (v1 != -1) {
-            mUnk_6f4 = v1;
-            v4 = mUnk_6f7[0];
+BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
+    s8 breakCode;
+    if (mIsBreakPending != 0) {
+        s8 firstBreakSlot = mBreakSlots[0];
+        if (firstBreakSlot != -1) {
+            mStrikerSlot = firstBreakSlot;
+            breakCode = mBreakCodes[0];
         }
-        s8 v2 = mUnk_6f5[1];
-        if (v2 != -1) {
-            mUnk_6f4 = v2;
-            v4 = mUnk_6f7[1];
+        s8 secondBreakSlot = mBreakSlots[1];
+        if (secondBreakSlot != -1) {
+            mStrikerSlot = secondBreakSlot;
+            breakCode = mBreakCodes[1];
         }
-        mUnk_4a0.func_ov010_020cd5c8();
-        mUnk_6ec = 1;
-        mUnk_61c.func_ov000_020ab350();
-        SetCurrentFunc(&data_ov098_021899a0);
-        func_ov000_0209eefc(mUnk_5c.x, mUnk_5c.y, v4, 0, 1, mUnk_6f4, data_ov098_02189344[mUnk_6e8]);
-        func_020200d4(mUnk_6f4, 10);
+        mCurve.func_ov010_020cd5c8();
+        mIsHidden = 1;
+        mBounds.func_ov000_020ab350();
+        SetCurrentFunc(&gCurveBrokenFuncEntry);
+        func_ov000_0209eefc(mUnk_5c.x, mUnk_5c.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
+        func_020200d4(mStrikerSlot, 10);
         return FALSE;
     }
-    if (mUnk_6fb != 0) {
-        if (mUnk_6e8 == 0) {
-            mUnk_6f4 = 0;
-            s8 v5 = mUnk_6f2[0];
-            if (v5 != -1) {
-                mUnk_6f4 = v5;
+    if (mStrikeKind != 0) {
+        if (mIsUsed == 0) {
+            mStrikerSlot = 0;
+            s8 firstStrikeSlot = mVerticalContactSlots[0];
+            if (firstStrikeSlot != -1) {
+                mStrikerSlot = firstStrikeSlot;
             }
-            s8 v6 = mUnk_6f2[1];
-            if (v6 != -1) {
-                mUnk_6f4 = v6;
+            s8 secondStrikeSlot = mVerticalContactSlots[1];
+            if (secondStrikeSlot != -1) {
+                mStrikerSlot = secondStrikeSlot;
             }
-            mUnk_6ea = mUnk_6fb;
-            mUnk_6c0 = 0;
-            func_ov098_0218627c();
-            mUnk_6e8 = 1;
+            mContentDirection = mStrikeKind;
+            mContentOffsetY = 0;
+            CreateContent();
+            mIsUsed = 1;
             *mUnk_3d8 |= 2;
-            if (mUnk_6dc == 0) {
-                mUnk_6ea = 0;
+            if (mContentKind == 0) {
+                mContentDirection = 0;
             }
         }
-        mUnk_4a0.func_ov010_020cd5e4();
-        if (mUnk_6fb == 1) {
-            func_ov098_021860e4();
+        mCurve.func_ov010_020cd5e4();
+        if (mStrikeKind == 1) {
+            KnockBackContactSlots();
             mUnk_6e2 = 0;
             return TRUE;
         }
@@ -245,12 +245,12 @@ BOOL UnkStruct_021894a8::func_ov098_02185f3c() {
     return FALSE;
 }
 
-void UnkStruct_021894a8::func_ov098_021860e4() {
-    if (mUnk_6f0[0] != -1) {
-        func_ov098_02186124(mUnk_6f0[0]);
+void UnkStruct_021894a8::KnockBackContactSlots() {
+    if (mContactSlots[0] != -1) {
+        KnockBackSlot(mContactSlots[0]);
     }
-    if (mUnk_6f0[1] != -1) {
-        func_ov098_02186124(mUnk_6f0[1]);
+    if (mContactSlots[1] != -1) {
+        KnockBackSlot(mContactSlots[1]);
     }
 }
 
@@ -258,61 +258,62 @@ static inline s8 *func_ov098_02186124_inline(u8 i) {
     return &data_ov000_020c4ec4[i];
 }
 
-void UnkStruct_021894a8::func_ov098_02186124(s32 a) {
-    UnkStruct_021284e8 *v1 = func_02020608(a);
-    UnkStruct_020391e8 v2(*func_ov098_02186124_inline((v1->mUnk_5c.x - mUnk_5c.x & (vu32) 0x80000000) >> 31) * 0xc00,
-                          0x3000);
-    (v1)->func_v29(&v2, 0);
+void UnkStruct_021894a8::KnockBackSlot(s32 slot) {
+    UnkStruct_021284e8 *slotObject = func_02020608(slot);
+    UnkStruct_020391e8 knockVector(
+        *func_ov098_02186124_inline((slotObject->mUnk_5c.x - mUnk_5c.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
+    (slotObject)->func_v29(&knockVector, 0);
 }
 
-void UnkStruct_021894a8::func_ov098_021861a0() {
-    if (mUnk_6ea == 0) {
+void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
+    if (mContentDirection == 0) {
         return;
     }
-    mUnk_6b8 = (Unk021894a8B *) func_0204d6a8(mUnk_6bc);
-    Unk021894a8B *v1 = mUnk_6b8;
-    if (v1 == 0) {
-        mUnk_6ea = 0;
+    mContentObject = (Unk021894a8B *) func_0204d6a8(mContentObjectId);
+    Unk021894a8B *contentObject = mContentObject;
+    if (contentObject == 0) {
+        mContentDirection = 0;
         return;
     }
-    if (mUnk_6ea == 1) {
-        mUnk_6c0 = mUnk_6c0 + 0x500;
-        if (mUnk_6c0 >= 0x10000) {
-            mUnk_6c0 = 0x10000;
-            mUnk_6ea = 0;
-            v1->mUnk_5ca = 1;
+    if (mContentDirection == 1) {
+        mContentOffsetY = mContentOffsetY + 0x500;
+        if (mContentOffsetY >= 0x10000) {
+            mContentOffsetY = 0x10000;
+            mContentDirection = 0;
+            contentObject->mUnk_5ca = 1;
         }
     } else {
-        mUnk_6c0 = mUnk_6c0 - 0x500;
-        if (mUnk_6c0 <= -0x10000) {
-            mUnk_6c0 = -0x10000;
-            mUnk_6ea = 0;
-            v1->mUnk_5ca = 1;
+        mContentOffsetY = mContentOffsetY - 0x500;
+        if (mContentOffsetY <= -0x10000) {
+            mContentOffsetY = -0x10000;
+            mContentDirection = 0;
+            contentObject->mUnk_5ca = 1;
         }
     }
-    s32 v2 = mUnk_5c.y - 0x8000 + mUnk_6c0;
-    Unk021894a8B *v3 = mUnk_6b8;
-    v3->mUnk_60 = mUnk_5c.x;
-    v3->mUnk_64 = v2;
-    v3->mUnk_68 = 0;
+    s32 contentVertical = mUnk_5c.y - 0x8000 + mContentOffsetY;
+    Unk021894a8B *targetObject = mContentObject;
+    targetObject->mUnk_60 = mUnk_5c.x;
+    targetObject->mUnk_64 = contentVertical;
+    targetObject->mUnk_68 = 0;
 }
 
-void UnkStruct_021894a8::func_ov098_0218627c() {
-    UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y, 0);
-    s32 v2 = mUnk_6fb == 1 ? 2 : 3;
-    u32 v3 = 0x20000000;
-    if (mUnk_6dc == 0) {
-        v3 = 0;
+void UnkStruct_021894a8::CreateContent() {
+    UnkStruct_02039208 createPos(mUnk_5c.x, mUnk_5c.y, 0);
+    s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
+    u32 contentFlags = 0x20000000;
+    if (mContentKind == 0) {
+        contentFlags = 0;
     }
-    mUnk_6bc = func_ov000_0209e49c(&v1, mUnk_6dc, mUnk_6f4, v3 | (v2 << 18), 0, 0)->mUnk_004;
-    if (mUnk_6dc == 3) {
-        data_ov000_020cad40->func_ov000_020af844(mUnk_6a8.mUnk_04, mUnk_6a8.mUnk_08);
+    mContentObjectId =
+        func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mUnk_004;
+    if (mContentKind == 3) {
+        data_ov000_020cad40->func_ov000_020af844(mTilePos.mUnk_04, mTilePos.mUnk_08);
     }
 }
 
 void UnkStruct_021894a8::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov098_021899a8);
+        SetCurrentFunc(&gCurveDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -336,98 +337,98 @@ BOOL func_ov098_02186414(void) {
     return TRUE;
 }
 
-void UnkStruct_021894a8::func_ov098_02186448(Unk021894a8A *a) {
-    BOOL v1 = a->mUnk_11c == 1;
-    if (!v1) {
+void UnkStruct_021894a8::RecordSideAndBreakOnStateThree(Unk021894a8A *contactObject) {
+    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    if (!isPlayer) {
         return;
     }
-    s8 v2 = a->mUnk_11e;
-    u32 v3 = ((a->mUnk_60 - mUnk_5c.x) & 0x80000000) >> 31;
-    mUnk_6fc = v3 + 1;
-    if (a->mUnk_7ac == 3) {
-        mUnk_6f5[v2] = v2;
-        mUnk_6f7[v2] = v3 ^ 1;
-        mUnk_6f9 = 1;
+    s8 contactSlot = contactObject->mUnk_11e;
+    u32 sideBit = ((contactObject->mUnk_60 - mUnk_5c.x) & 0x80000000) >> 31;
+    mSideContactCode = sideBit + 1;
+    if (contactObject->mUnk_7ac == 3) {
+        mBreakSlots[contactSlot] = contactSlot;
+        mBreakCodes[contactSlot] = sideBit ^ 1;
+        mIsBreakPending = 1;
     }
 }
 
-void UnkStruct_021894a8::func_ov098_021864b0(Unk021894a8A *a) {
-    BOOL v1 = a->mUnk_11c == 1;
-    if (!v1) {
+void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(Unk021894a8A *contactObject) {
+    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    if (!isPlayer) {
         return;
     }
-    s8 v2 = a->mUnk_11e;
-    if (a->mUnk_7ac == 3) {
-        mUnk_6f5[v2] = v2;
-        mUnk_6f7[v2] = 2;
-        mUnk_6f9 = 1;
+    s8 contactSlot = contactObject->mUnk_11e;
+    if (contactObject->mUnk_7ac == 3) {
+        mBreakSlots[contactSlot] = contactSlot;
+        mBreakCodes[contactSlot] = 2;
+        mIsBreakPending = 1;
     }
-    mUnk_6f2[v2] = v2;
-    mUnk_6fa = 1;
-    mUnk_6fb = 1;
+    mVerticalContactSlots[contactSlot] = contactSlot;
+    mIsVerticalContact = 1;
+    mStrikeKind = 1;
 }
 
-void UnkStruct_021894a8::func_ov098_02186510(Unk021894a8A *a) {
-    BOOL v1 = a->mUnk_11c == 1;
-    if (v1) {
-        s8 v2 = a->mUnk_11e;
-        mUnk_6f0[v2] = v2;
-        if (a->mUnk_7ac == 3) {
-            mUnk_6f5[v2] = v2;
-            mUnk_6f7[v2] = 3;
-            mUnk_6f9 = 1;
+void UnkStruct_021894a8::RecordContactAndScoreChain(Unk021894a8A *contactObject) {
+    BOOL isPlayer = contactObject->mUnk_11c == 1;
+    if (isPlayer) {
+        s8 contactSlot = contactObject->mUnk_11e;
+        mContactSlots[contactSlot] = contactSlot;
+        if (contactObject->mUnk_7ac == 3) {
+            mBreakSlots[contactSlot] = contactSlot;
+            mBreakCodes[contactSlot] = 3;
+            mIsBreakPending = 1;
         }
-        if ((a->mUnk_778 & 0x800000) != 0) {
-            mUnk_6fb = 2;
+        if ((contactObject->mUnk_778 & 0x800000) != 0) {
+            mStrikeKind = 2;
         }
     }
-    BOOL v3 = a->mUnk_11c == 2;
-    if (!v3) {
+    BOOL isKindTwo = contactObject->mUnk_11c == 2;
+    if (!isKindTwo) {
         return;
     }
-    if (a->mUnk_340 == 5) {
+    if (contactObject->mUnk_340 == 5) {
         return;
     }
-    if (a->mUnk_0c == 250) {
+    if (contactObject->mUnk_0c == 250) {
         return;
     }
-    if (mUnk_6fa == 0) {
+    if (mIsVerticalContact == 0) {
         return;
     }
-    if ((a->mUnk_2c6 & 1) != 0) {
-        a->mUnk_2c6 = a->mUnk_2c6 & ~1;
-        u8 v4 = a->mUnk_3de;
-        u8 v5 = mUnk_3dd;
-        if (v4 != 2) {
-            if (v4 == 0) {
-                func_ov000_0209ab90(v5, 0, 0x18000, 0);
+    if ((contactObject->mUnk_2c6 & 1) != 0) {
+        contactObject->mUnk_2c6 = contactObject->mUnk_2c6 & ~1;
+        u8 scoreKind = contactObject->mUnk_3de;
+        u8 chainCount = mUnk_3dd;
+        if (scoreKind != 2) {
+            if (scoreKind == 0) {
+                func_ov000_0209ab90(chainCount, 0, 0x18000, 0);
             } else {
-                func_ov000_0209aa04(v5, 0, 0x18000, 0);
+                func_ov000_0209aa04(chainCount, 0, 0x18000, 0);
             }
         }
-        if (v5 < 8) {
-            v5 = v5 + 1;
+        if (chainCount < 8) {
+            chainCount = chainCount + 1;
         }
-        mUnk_3dd = v5;
+        mUnk_3dd = chainCount;
     }
-    a->mUnk_3b4 |= 0x80;
-    a->mUnk_3e2 = ((a->mUnk_60 - mUnk_5c.x) & 0x80000000) >> 31;
+    contactObject->mUnk_3b4 |= 0x80;
+    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - mUnk_5c.x) & 0x80000000) >> 31;
 }
 
 UnkStruct_0201325c *func_ov098_02186664(void) {
     return new UnkStruct_021894a8();
 }
 
-Unk021894a8Fn data_ov098_021899a8 = data_ov098_02189460;
-Unk021894a8Fn data_ov098_021899b0 = data_ov098_02189470;
-Unk021894a8Fn data_ov098_021899a0 = data_ov098_02189468;
+Unk021894a8Fn gCurveDefaultFuncEntry = data_ov098_02189460;
+Unk021894a8Fn gCurveInitialFuncEntry = data_ov098_02189470;
+Unk021894a8Fn gCurveBrokenFuncEntry = data_ov098_02189468;
 
-const u16 data_ov098_02189344[2] = {3, 6};
-Unk0204c9a4W data_ov098_02189478 = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
-Unk020ab18cA data_ov098_02189484 = {-0x8000,
-                                    0x8000,
-                                    0x8000,
-                                    -0x8000,
-                                    (void *) func_ov098_02186510,
-                                    (Unk020abcfcFn) func_ov098_021864b0,
-                                    (Unk020abcfcFn) func_ov098_02186448};
+const u16 gCurveBreakValues[2] = {3, 6};
+Unk0204c9a4W gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
+Unk020ab18cA gCurveBoundsRecord = {-0x8000,
+                                   0x8000,
+                                   0x8000,
+                                   -0x8000,
+                                   (void *) func_ov098_02186510,
+                                   (Unk020abcfcFn) func_ov098_021864b0,
+                                   (Unk020abcfcFn) func_ov098_02186448};

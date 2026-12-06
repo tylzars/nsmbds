@@ -38,7 +38,7 @@ UnkStruct_0201325c *func_ov017_02133000(void) {
 BOOL func_ov017_02132fc4(void) {
     func_02009c64(0x5e5, 0);
     func_02009c64(0x5e4, 0);
-    func_ov042_021516f0();
+    LoadTogezoPaipoAndShellFiles();
     func_ov040_021462c8();
     return 1;
 }
@@ -950,10 +950,10 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_02130de0() {
     s8 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        UnkStruct_021526e0 *q = (UnkStruct_021526e0 *) func_ov042_0214e420(&mUnk_5c, 0x1001);
+        UnkStruct_021526e0 *q = (UnkStruct_021526e0 *) CreateWithMaskedParam(&mUnk_5c, 0x1001);
         if (q != 0) {
-            q->mUnk_5ec = mUnk_04;
-            q->mUnk_627 = 1;
+            q->mSecondCarrierObjectId = mUnk_04;
+            q->mIsCarried = 1;
             mUnk_4c4 = q->mUnk_04;
         }
         mUnk_3f4.func_02019440(3, 0x40000000, 0x1000, 0);
@@ -964,7 +964,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_02130de0() {
         if ((((u32) mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) == 0x37 && mUnk_4c4 != 0) {
             UnkStruct_021526e0 *r = (UnkStruct_021526e0 *) func_0204d6a8(mUnk_4c4);
             if (r != 0) {
-                r->mUnk_627 = 0;
+                r->mIsCarried = 0;
                 func_ov017_02130fa4(r);
                 s32 y = mUnk_4c8.y;
                 r->mUnk_5c.x = mUnk_4c8.x;

@@ -739,10 +739,10 @@ BOOL UnkStruct_02178b04::func_ov066_02177ac8(s32 a) {
     }
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {
-        UnkStruct_021526e0 *v3 = (UnkStruct_021526e0 *) func_ov042_0214e420(&mUnk_5c, ((mUnk_08 & 1) << 4) | 1);
+        UnkStruct_021526e0 *v3 = (UnkStruct_021526e0 *) CreateWithMaskedParam(&mUnk_5c, ((mUnk_08 & 1) << 4) | 1);
         if (v3 != 0) {
-            v3->mUnk_5e8 = mUnk_04;
-            v3->mUnk_627 = 1;
+            v3->mFirstCarrierObjectId = mUnk_04;
+            v3->mIsCarried = 1;
             mUnk_5ac = v3->mUnk_04;
         }
         mUnk_3f4[1].func_02019440(1, 0x40000000, 0x800, 0);
@@ -766,7 +766,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177ac8(s32 a) {
         if ((((u32) mUnk_3f4[1].mUnk_90.mUnk_04 << 4) >> 16) == 0x3b && mUnk_5ac != 0) {
             UnkStruct_021526e0 *v6 = (UnkStruct_021526e0 *) func_0204d6a8(mUnk_5ac);
             if (v6 != 0) {
-                v6->mUnk_627 = 0;
+                v6->mIsCarried = 0;
                 func_ov066_02177cfc(v6);
             }
             mUnk_5ac = 0;
@@ -1037,7 +1037,7 @@ BOOL func_ov066_021787ac(void) {
     func_02009c64(0x55e, 0);
     func_02009c64(0x560, 0);
     func_02009c64(0x562, 0);
-    func_ov042_021516f0();
+    LoadTogezoPaipoAndShellFiles();
     return TRUE;
 }
 

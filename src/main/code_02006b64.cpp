@@ -280,7 +280,7 @@ extern u8 data_ov054_02171050[];
 extern u8 data_ov054_0217105c[];
 extern u8 data_ov042_02151d74[];
 extern u8 data_ov042_02151d68[];
-extern u8 data_ov098_02189478[];
+extern u8 gCurveRecord[];
 extern u8 data_ov054_0216d9ac[];
 extern u8 data_ov054_0216d9b8[];
 extern u8 data_ov054_0216d9c4[];
@@ -288,7 +288,7 @@ extern u8 data_ov010_02125348[];
 extern u8 data_ov010_0212533c[];
 extern u8 data_ov010_02125354[];
 extern u8 data_ov054_0216d744[];
-extern u8 data_ov098_021895d4[];
+extern u8 gStripRecord[];
 extern u8 data_ov069_02178438[];
 extern u8 data_ov054_0216dec4[];
 extern u8 data_ov054_0216e044[];
@@ -471,8 +471,8 @@ void *data_0203997c[385] = {
     data_ov101_021875b0, data_ov012_02132494, data_ov054_0216d154, data_ov042_02151fbc, data_ov014_021330e8,
     data_ov010_02124014, data_ov010_021245a8, data_ov054_02171020, data_ov054_0217102c, data_ov054_02171038,
     data_ov054_02171044, data_ov054_02171050, data_ov054_0217105c, data_ov042_02151d74, data_ov042_02151d68,
-    data_ov098_02189478, data_ov054_0216d9ac, data_ov054_0216d9b8, data_ov054_0216d9c4, data_ov010_02125348,
-    data_ov010_0212533c, data_ov010_02125354, data_ov054_0216d744, data_ov098_021895d4, data_ov069_02178438,
+    gCurveRecord,        data_ov054_0216d9ac, data_ov054_0216d9b8, data_ov054_0216d9c4, data_ov010_02125348,
+    data_ov010_0212533c, data_ov010_02125354, data_ov054_0216d744, gStripRecord,        data_ov069_02178438,
     data_ov054_0216dec4, data_ov054_0216e044, gObjRotCannonRecord, data_ov118_0218fc30, data_ov123_0218f550,
     data_ov013_0213bd2c, data_ov040_02146ad8, data_ov010_021291bc, data_ov010_021271dc, data_ov089_0217fcf0,
     data_ov010_021246c8, data_ov010_021246d4, data_ov010_02124800, data_ov010_021247f4, data_ov010_02124944,
