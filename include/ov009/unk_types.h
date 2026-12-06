@@ -120,7 +120,7 @@ class UnkStruct_020ce048 {
 public:
     void func_ov009_020ce048();
     void func_ov009_020ce0f0();
-    void func_ov009_020ce1e0();
+    void StopDmaAndFreeBuffers();
     void func_ov009_020ce264();
     void func_ov009_020ce294();
     void func_ov009_020ce2f8();
@@ -152,15 +152,15 @@ typedef struct Unk020dbbb0 {
     virtual ~Unk020dbbb0();
     void func_ov009_020cd224(UnkStruct_020a0edc *a);
     void func_ov009_020cd84c();
-    void func_ov009_020cd884();
+    void Update();
     void func_ov009_020cd994();
     void func_ov009_020cd9ac();
     void func_ov009_020cd9bc();
     void func_ov009_020cdb24();
-    void func_ov009_020cdd0c();
+    void LoadFilesAndInitEmitterManagers();
     void func_ov009_020cdd50();
-    void func_ov009_020cddb0();
-    void func_ov009_020ce35c(UnkStruct_020ce6c4 *a);
+    void LoadBgGraphics();
+    void InitVramLoadFilesAndEnterState(UnkStruct_020ce6c4 *a);
     void func_ov009_020cd2d0();
     void func_ov009_020cd334();
     void UpdateState();

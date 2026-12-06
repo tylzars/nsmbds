@@ -165,7 +165,7 @@ Unk020d5d8cFn data_ov009_020dbfbc[44] = {
     data_ov009_020dad50_inline(), data_ov009_020dad48_inline(),
 };
 
-Unk0204c9a4W data_ov009_020daea0 = {{func_ov009_020d76a8, 0x134, 0x12b}, func_ov009_020d7340};
+Unk0204c9a4W data_ov009_020daea0 = {{func_ov009_020d76a8, 0x134, 0x12b}, LoadMatTexParamsCallback};
 
 UnkStruct_0201325c *func_ov009_020d76a8(void) {
     return new UnkStruct_020d5d8c();
@@ -272,7 +272,7 @@ void UnkStruct_020d5d8c::func_ov009_020d734c(u32 a) {
     }
 }
 
-BOOL func_ov009_020d7340(void) {
+BOOL LoadMatTexParamsCallback(void) {
     return LoadMatTexParams();
 }
 

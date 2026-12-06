@@ -731,37 +731,37 @@ void UnkStruct_020dc238::WriteSubBg0ScrTileIndices(const u16 (*pair)[2], s32 pai
     }
 }
 
-BOOL UnkStruct_020dc238::func_ov008_020dc284(u32 a) {
-    const Unk020dc408 *v1 = func_ov008_020dc408(data_02088bdc.mUnk_20);
-    BOOL v6 = 0;
-    if (v1 != NULL) {
-        u32 v4 = mUnk_00;
-        const Unk020dc284 **v2 = v1->mUnk_00;
-        const Unk020dc284 **v3 = v2 + v1->mUnk_04;
-        for (; v2 != v3; v2++) {
-            const Unk020dc284 *v5 = *v2;
-            u32 v7 = v5->mUnk_00;
-            if ((v7 & a) == v7 && (v7 & v4) != v7) {
-                WriteSubBg0ScrTileIndices(v5->mUnk_04, v5->mUnk_08);
-                v4 = v4 | (*v2)->mUnk_00;
-                v6 = 1;
+BOOL UnkStruct_020dc238::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
+    const Unk020dc408 *entrySet = func_ov008_020dc408(data_02088bdc.mUnk_20);
+    BOOL anyWritten = 0;
+    if (entrySet != NULL) {
+        u32 appliedMask = mUnk_00;
+        const Unk020dc284 **entryCursor = entrySet->mUnk_00;
+        const Unk020dc284 **entryEnd = entryCursor + entrySet->mUnk_04;
+        for (; entryCursor != entryEnd; entryCursor++) {
+            const Unk020dc284 *entry = *entryCursor;
+            u32 entryMask = entry->mUnk_00;
+            if ((entryMask & wantedMask) == entryMask && (entryMask & appliedMask) != entryMask) {
+                WriteSubBg0ScrTileIndices(entry->mUnk_04, entry->mUnk_08);
+                appliedMask = appliedMask | (*entryCursor)->mUnk_00;
+                anyWritten = 1;
             }
         }
-        mUnk_00 = a;
+        mUnk_00 = wantedMask;
     }
-    return v6;
+    return anyWritten;
 }
 
 void UnkStruct_020dc238::func_ov008_020dc260() {
     u32 v1 = func_ov008_020dc3a8();
     mUnk_00 = 0;
-    func_ov008_020dc284(v1);
+    WriteSubBg0ScrTileIndicesForNewBits(v1);
 }
 
 void UnkStruct_020dc238::func_ov008_020dc238() {
     u32 v1 = func_ov008_020dc3a8();
     if (v1 != mUnk_00) {
-        func_ov008_020dc284(v1);
+        WriteSubBg0ScrTileIndicesForNewBits(v1);
     }
 }
 

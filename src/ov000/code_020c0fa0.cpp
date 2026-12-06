@@ -87,12 +87,12 @@ void func_ov000_020c1cd4(void) {
     data_ov000_020cc2d8 = (data_ov000_020cc2c8 + data_ov000_020cc2dc) >> 2;
 }
 
-void func_ov000_020c18f0(void) {
-    s32 v1 = data_ov000_020cc2d0;
-    s32 v2 = data_ov000_020cc2d4;
-    u16 v3;
-    u16 v4;
-    u32 v5;
+void AdvanceSelectionInput(void) {
+    s32 valueBefore = data_ov000_020cc2d0;
+    s32 flagBefore = data_ov000_020cc2d4;
+    u16 firstPressedBits;
+    u16 pressedBits;
+    u32 selectedRow;
 
     RefreshTouchState();
     if (func_020c18f0_inline1() && ((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
@@ -134,12 +134,12 @@ void func_ov000_020c18f0(void) {
                 break;
         }
     } else {
-        v3 = data_02087650[0].mPressedBits;
-        if (((v3 & 1) != 0 && data_ov000_020cc2b8 == 2) || (v3 & 2) != 0) {
+        firstPressedBits = data_02087650[0].mPressedBits;
+        if (((firstPressedBits & 1) != 0 && data_ov000_020cc2b8 == 2) || (firstPressedBits & 2) != 0) {
             data_ov000_020cc2b8 = 2;
             data_ov000_020cc2c0 = 5;
             data_ov000_020cc2bc = 3;
-            if ((v3 & 2) != 0) {
+            if ((firstPressedBits & 2) != 0) {
                 StartSoundId(234, 0);
             } else {
                 StartSoundId(233, 0);
@@ -148,52 +148,52 @@ void func_ov000_020c18f0(void) {
                 }
             }
         } else {
-            v4 = data_02087650[data_02087634].mPressedBits;
-            if ((v4 & 0x80) != 0 || (v4 & 1) != 0) {
+            pressedBits = data_02087650[data_02087634].mPressedBits;
+            if ((pressedBits & 0x80) != 0 || (pressedBits & 1) != 0) {
                 if (data_ov000_020cc2b8 < 2) {
                     data_ov000_020cc2b8++;
                     StartSoundId(229, 0);
                 }
-            } else if ((v4 & 0x40) != 0) {
+            } else if ((pressedBits & 0x40) != 0) {
                 if (data_ov000_020cc2b8 != 0) {
                     data_ov000_020cc2b8--;
                     StartSoundId(229, 0);
                 }
-            } else if ((v4 & 0x20) != 0) {
-                v5 = data_ov000_020cc2b8;
-                if (v5 == 0) {
+            } else if ((pressedBits & 0x20) != 0) {
+                selectedRow = data_ov000_020cc2b8;
+                if (selectedRow == 0) {
                     if (data_ov000_020cc2d0 == 0) {
                         data_ov000_020cc2d0 = 2;
                     } else {
                         data_ov000_020cc2d0--;
                     }
-                } else if (v5 == 1) {
+                } else if (selectedRow == 1) {
                     data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
                 }
-                if (v5 != 2) {
+                if (selectedRow != 2) {
                     StartSoundId(229, 0);
                 }
-            } else if ((v4 & 0x10) != 0) {
-                v5 = data_ov000_020cc2b8;
-                if (v5 == 0) {
+            } else if ((pressedBits & 0x10) != 0) {
+                selectedRow = data_ov000_020cc2b8;
+                if (selectedRow == 0) {
                     if (data_ov000_020cc2d0 == 2) {
                         data_ov000_020cc2d0 = 0;
                     } else {
                         data_ov000_020cc2d0++;
                     }
-                } else if (v5 == 1) {
+                } else if (selectedRow == 1) {
                     data_ov000_020cc2d4 = data_ov000_020cc2d4 ^ 1;
                 }
-                if (v5 != 2) {
+                if (selectedRow != 2) {
                     StartSoundId(229, 0);
                 }
             }
         }
     }
-    if (data_ov000_020cc2d0 != v1) {
+    if (data_ov000_020cc2d0 != valueBefore) {
         func_02006444(data_ov000_020cc2d0);
     }
-    if (data_ov000_020cc2d4 != v2) {
+    if (data_ov000_020cc2d4 != flagBefore) {
         data_02085ad4[0] = data_ov000_020cc2d4;
         data_02088bdc.mUnk_33c.mUnk_0c = data_ov000_020cc2d4;
         func_0200a784(data_ov000_020cc2d4, 0);
@@ -291,8 +291,8 @@ void func_ov000_020c14e0(void) {
     data_ov000_020cc2c0 = 10;
 }
 
-void func_ov000_020c0fa0(void) {
-    s32 a;
+void DrawSelectionRows(void) {
+    s32 touchedRect;
     s32 b;
     s32 c;
     s32 d;
@@ -304,9 +304,9 @@ void func_ov000_020c0fa0(void) {
         return;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
-        a = -1;
+        touchedRect = -1;
     } else {
-        a = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        touchedRect = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
     }
     f = data_ov000_020cc2b8 != 0;
     c = data_ov000_020cc2c8;
@@ -315,7 +315,7 @@ void func_ov000_020c0fa0(void) {
                   0, c, 0);
     func_0200419c(0, data_ov054_0216e5c4, 0, f, 0, 0, 0, 0, 0, c, 0);
     for (i = 0; i < 2; i++) {
-        if ((i == 0 && a == 2) || (i == 1 && a == 3) ||
+        if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
             (data_ov000_020cc2b8 == 0 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
                                           (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
             e = 1;
@@ -350,7 +350,7 @@ void func_ov000_020c0fa0(void) {
                   0, b, 0);
     func_0200419c(1, data_ov054_0216e674, 0, f, 0, 0, 0, 0, 0, b, 0);
     for (i = 0; i < 2; i++) {
-        if ((i == 0 && a == 4) || (i == 1 && a == 5) ||
+        if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
             (data_ov000_020cc2b8 == 1 && ((i == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
                                           (i == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
             e = 1;

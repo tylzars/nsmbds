@@ -16,7 +16,7 @@ UnkStruct_020dc13c::UnkStruct_020dc13c() {}
 
 UnkStruct_020dc13c::~UnkStruct_020dc13c() {}
 
-BOOL UnkStruct_020dc13c::func_ov008_020dbfe0(s32 a) {
+BOOL UnkStruct_020dc13c::TryInitModelsAndAnms(s32 a) {
     if (mUnk_004.TryInitModelAndAnm(func_02009cb4(data_ov008_020e9940[a][0]), func_02009cb4(data_ov008_020e9940[a][1]),
                                     0, 0, 0) == 0) {
         return 0;

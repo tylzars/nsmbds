@@ -12,7 +12,7 @@ void func_ov000_020c1708(void);
 void func_ov000_020c17e4(void);
 void func_ov000_020c1850(void);
 void func_ov000_020c189c(void);
-void func_ov000_020c18f0(void);
+void AdvanceSelectionInput(void);
 void func_ov000_020c1cd4(void);
 void func_ov000_020c1dac(void);
 void func_ov000_020c1f14(void);

@@ -107,7 +107,7 @@ public:
     void func_ov008_020d06c8();
     void func_ov008_020d06fc();
     void func_ov008_020d0708();
-    void func_ov008_020d0788();
+    void RecordTouchedEntry();
     void func_ov008_020d0a4c();
     void func_ov008_020d0a58();
     BOOL func_ov008_020d04fc();

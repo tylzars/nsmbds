@@ -432,7 +432,7 @@ void UnkStruct_020e9c00::func_ov008_020de348() {
     mUnk_dc.x = a;
     mUnk_dc.y = b;
     mUnk_dc.z = c;
-    func_ov008_020de1dc(0xc0000, 0, 0, 0x100000);
+    SetOrthoProjection(0xc0000, 0, 0, 0x100000);
 }
 
 void UnkStruct_020e9c00::func_ov008_020de31c(s32 a) {
@@ -453,7 +453,7 @@ UnkStruct_02039208 UnkStruct_020e9c00::func_ov008_020de288(s32 a, s32 b, s32 c) 
     return UnkStruct_02039208(a, b, c);
 }
 
-void UnkStruct_020e9c00::func_ov008_020de1dc(s32 a, s32 b, s32 c, s32 d) {
+void UnkStruct_020e9c00::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 1, 0);
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;

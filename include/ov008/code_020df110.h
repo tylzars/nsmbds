@@ -77,7 +77,7 @@ public:
     BOOL func_ov008_020e0914();
     BOOL func_ov008_020e09ac();
     BOOL func_ov008_020e09c8();
-    BOOL func_ov008_020e0a24();
+    BOOL TryInitModelAndAnmEntries();
 
     /* c4 */ u8 pad_c4[0x20];
     /* e4 */ UnkStruct_02039208 mUnk_e4;

@@ -1328,7 +1328,7 @@ void UnkStruct_020e67ec::func_ov008_020d0a58() {
 }
 
 void UnkStruct_020e67ec::func_ov008_020d0a4c() {
-    func_ov000_020c0fa0();
+    DrawSelectionRows();
 }
 
 void UnkStruct_020e67ec::func_ov008_020d08dc() {
@@ -1343,7 +1343,7 @@ static inline BOOL func_ov008_020d0788_inline1(void) {
     return gTouchDown[0] != 0 && gTouchChanged[0] != 0;
 }
 
-void UnkStruct_020e67ec::func_ov008_020d0788() {
+void UnkStruct_020e67ec::RecordTouchedEntry() {
     if (data_ov008_020e5a2c != -1) {
         return;
     }
@@ -1411,7 +1411,7 @@ void UnkStruct_020e67ec::func_ov008_020d06c8() {
 }
 
 void UnkStruct_020e67ec::func_ov008_020d06bc() {
-    func_ov000_020c18f0();
+    AdvanceSelectionInput();
 }
 
 void UnkStruct_020e67ec::func_ov008_020d06b0() {
@@ -1696,7 +1696,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     }
     data_02085e0c = 0;
     func_ov008_020dd21c();
-    func_ov008_020dbc88();
+    LoadFilesAndTexPlttBase();
     func_ov008_020d20ac();
     func_ov008_020db28c();
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0x781, 0);

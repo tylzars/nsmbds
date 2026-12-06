@@ -158,7 +158,7 @@ void func_ov000_020bd158(void *a, s32 b) {
 }
 
 void func_ov000_020bd130(void *a, s32 b) {
-    func_ov000_020c18f0();
+    AdvanceSelectionInput();
     data_ov000_020cc004[b] = data_ov000_020cc2c0;
 }
 
@@ -168,7 +168,7 @@ void func_ov000_020bd108(void *a, s32 b) {
 }
 
 void func_ov000_020bd0fc(void) {
-    func_ov000_020c0fa0();
+    DrawSelectionRows();
 }
 
 UnkStruct_020ba98c *func_ov000_020bd0cc(void) {

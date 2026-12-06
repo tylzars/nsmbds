@@ -77,8 +77,8 @@ public:
     UnkStruct_020dc13c();
     virtual ~UnkStruct_020dc13c();
     void func_ov008_020dbdd0();
-    void func_ov008_020dbdf8(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
-    BOOL func_ov008_020dbfe0(s32 a);
+    void DrawModelsWithTexPlttBase(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+    BOOL TryInitModelsAndAnms(s32 a);
     void func_ov008_020dbd60(s32 b);
 
     /* 004 */ UnkStruct_020194e0 mUnk_004;
@@ -154,7 +154,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     UnkStruct_02039208 func_ov008_020de288(s32 a, s32 b, s32 c);
-    void func_ov008_020de1dc(s32 a, s32 b, s32 c, s32 d);
+    void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d);
     void func_ov008_020de2a8();
     void func_ov008_020de31c(s32 a);
     void func_ov008_020de348();

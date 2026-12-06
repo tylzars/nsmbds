@@ -6,10 +6,10 @@ class UnkStruct_020ba98c;
 
 extern u32 data_ov000_020cbfec;
 
-void func_ov000_020c0fa0(void);
+void DrawSelectionRows(void);
 
 void func_ov000_020c153c(void);
-void func_ov000_020c18f0(void);
+void AdvanceSelectionInput(void);
 void func_ov000_020c15e8(void);
 void func_ov000_020c164c(void);
 void func_ov000_020c1cd4(void);

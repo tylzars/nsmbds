@@ -1525,7 +1525,7 @@ void StartSubBlendFade(void) {
     data_ov008_020ee8a8 = 0;
 }
 
-void func_ov008_020df378(void) {
+void LoadScreenGraphics(void) {
     GXS_LoadOBJ(data_ov008_020eaa10, 0, 0x3800);
     GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;

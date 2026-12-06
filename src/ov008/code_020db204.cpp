@@ -59,32 +59,32 @@ Unk020e98d8 data_ov008_020e98d8[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UnkStruct_020dc13c::func_ov008_020dbdf8(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
-    u16 v1 = data_ov008_020e2e54[mUnk_194];
-    if (v1 != 0xffff) {
-        NNSG3dResMatData *v2 = mUnk_004.func_0201980c(0);
+void UnkStruct_020dc13c::DrawModelsWithTexPlttBase(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
+    u16 tableValue = data_ov008_020e2e54[mUnk_194];
+    if (tableValue != 0xffff) {
+        NNSG3dResMatData *material = mUnk_004.func_0201980c(0);
         u16 v6 = data_ov008_020e2e54[mUnk_194];
-        v2->mTexPlttBase = v6 + data_ov008_020ee7dc;
+        material->mTexPlttBase = v6 + data_ov008_020ee7dc;
     }
     mUnk_004.mUnk_60 = *a;
     mUnk_004.DrawWithScale(b);
     if (mUnk_194 == 0) {
-        MtxFx43 v3;
-        if (mUnk_004.TryGetNodeMatrix(3, &v3) == 0) {
+        MtxFx43 nodeMatrix;
+        if (mUnk_004.TryGetNodeMatrix(3, &nodeMatrix) == 0) {
             return;
         }
-        data_0208b6e8 = v3;
+        data_0208b6e8 = nodeMatrix;
         func_020448b4(&data_0208b6e8, -0x4000);
         func_02044888(&data_0208b6e8, -0x8000);
         func_02044a24(&data_0208b6e8, 0, 0x5000, 0);
         mUnk_0d8.mUnk_60 = data_0208b6e8;
         mUnk_0d8.DrawWithScale(b);
     } else if (mUnk_194 == 1) {
-        MtxFx43 v4;
-        MtxFx43 v5;
-        func_02044814(&v4, 0, -c->y, 0);
-        MTX_Concat43(&v4, a, &v5);
-        mUnk_0d8.mUnk_60 = v5;
+        MtxFx43 translation;
+        MtxFx43 combinedMatrix;
+        func_02044814(&translation, 0, -c->y, 0);
+        MTX_Concat43(&translation, a, &combinedMatrix);
+        mUnk_0d8.mUnk_60 = combinedMatrix;
         mUnk_0d8.DrawWithScale(b);
     }
 }
@@ -105,14 +105,16 @@ void UnkStruct_020dc13c::func_ov008_020dbd60(s32 b) {
     mUnk_168.func_02018c74(data_ov008_020ee7e0[b], 0, 0x800, 0);
 }
 
-BOOL func_ov008_020dbc88(void) {
-    Unk02022cb4 *v1 = func_02009c64(0x514, 0);
-    if (v1 != 0) {
-        NNSG3dResMdlSet *v2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
-        NNSG3dResMdl *v3 = OFFSET_PTR(NNSG3dResMdl, v2, *(u32 *) ((u8 *) v2 + v2->mDict.mOfsEntry + 12));
-        Unk020207f4A *v4 = OFFSET_PTR(Unk020207f4A, v3, v3->mOfsMat);
-        Unk020207f4B *v5 = OFFSET_PTR(Unk020207f4B, v4, *(u32 *) ((u8 *) v4 + v4->mUnk_04.mOfsEntry + 8));
-        data_ov008_020ee7dc = v5->mUnk_1c;
+BOOL LoadFilesAndTexPlttBase(void) {
+    Unk02022cb4 *modelFile = func_02009c64(0x514, 0);
+    if (modelFile != 0) {
+        NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
+        NNSG3dResMdl *model =
+            OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12));
+        Unk020207f4A *materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+        Unk020207f4B *materialEntry = OFFSET_PTR(
+            Unk020207f4B, materialBlock, *(u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8));
+        data_ov008_020ee7dc = materialEntry->mUnk_1c;
     }
     func_02009c64(0x513, 0);
     func_02009c64(0x61f, 0);

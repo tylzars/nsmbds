@@ -784,7 +784,7 @@ s32 UnkStruct_020d2264::TryCreateModelsOrLocateTex() {
     for (e = 0; e < 2; e++) {
         s32 f = data_ov008_020ee40c[e][1];
         mUnk_2100[e] = f;
-        if (mUnk_8d0[e].func_ov008_020dbfe0(f) == 0) {
+        if (mUnk_8d0[e].TryInitModelsAndAnms(f) == 0) {
             return 0;
         }
         if (mUnk_1cc8[e].TryInitModelAndAnm(func_02009cb4(0x629), func_02009cb4(b), 0, 0, 0) == 0) {
@@ -959,7 +959,7 @@ s32 UnkStruct_020d2264::DrawObject() {
             p->x = v7.mRows[3].x;
             p->y = v7.mRows[3].y;
             p->z = v7.mRows[3].z;
-            mUnk_8d0[a].func_ov008_020dbdf8(&v7, &v2, &mUnk_1e4c[a]);
+            mUnk_8d0[a].DrawModelsWithTexPlttBase(&v7, &v2, &mUnk_1e4c[a]);
         }
     }
     if (mUnk_227c != 0) {

@@ -231,7 +231,7 @@ public:
     ~UnkStruct_020dc238();
     void func_ov008_020dc238();
     void func_ov008_020dc260();
-    BOOL func_ov008_020dc284(u32 a);
+    BOOL WriteSubBg0ScrTileIndicesForNewBits(u32 a);
     void WriteSubBg0ScrTileIndices(const u16 (*a)[2], s32 b);
 
     /* 0 */ u32 mUnk_00;

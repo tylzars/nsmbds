@@ -21,10 +21,10 @@ public:
     void func_ov008_020e0df4();
     BOOL func_ov008_020e0ec0(s32 a);
     BOOL func_ov008_020e0f98();
-    BOOL func_ov008_020e0fa0();
+    BOOL DrawModelAndUpdateTransition();
     BOOL func_ov008_020e1058();
     BOOL func_ov008_020e1070();
-    BOOL func_ov008_020e10cc();
+    BOOL TryInitModelAndAnmEntries();
 
     /* c4 */ UnkStruct_02039208 mUnk_c4;
     /* d4 */ u8 mUnk_d4;
@@ -51,7 +51,7 @@ public:
     void func_ov008_020e112c();
     BOOL func_ov008_020e1378();
     void func_ov008_020e1488();
-    BOOL func_ov008_020e14ac();
+    BOOL InitModelTex();
     void func_ov008_020e1560();
     BOOL func_ov008_020e1614(s32 a);
     void func_ov008_020e16d4();
@@ -61,10 +61,10 @@ public:
     void func_ov008_020e17c4();
     void func_ov008_020e17e8(u32 a);
     BOOL func_ov008_020e180c();
-    BOOL func_ov008_020e1830();
+    BOOL DrawQuadsOrModels();
     BOOL func_ov008_020e1a4c();
     BOOL func_ov008_020e1a64();
-    BOOL func_ov008_020e1a8c();
+    BOOL TryInitModelsAndAnms();
 
     /* a8 */ UnkStruct_020194e0 mUnk_a8;
     /* 150 */ UnkStruct_02018c3c mUnk_150;

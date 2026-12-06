@@ -19,4 +19,4 @@ extern s32 data_ov000_020cc2d4;
 extern s32 data_ov000_020cc2d8;
 extern s32 data_ov000_020cc2dc;
 
-void func_ov000_020c0fa0(void);
+void DrawSelectionRows(void);

@@ -44,13 +44,13 @@ static inline EndKpBoolFn h_20();
 static inline Unk020e1120BoolFn h_21();
 
 s32 UnkStruct_020ee2dc::TryCreateModelsOrLocateTex() {
-    if (((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1a8c() == 0) {
+    if (((UnkStruct_020e1120 *) &mUnk_8c0)->TryInitModelsAndAnms() == 0) {
         return 0;
     }
-    if (((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e0a24() == 0) {
+    if (((UnkStruct_020e0590 *) &mUnk_7c4)->TryInitModelAndAnmEntries() == 0) {
         return 0;
     }
-    return ((EndKp *) &mUnk_120)->func_ov008_020e10cc() != 0;
+    return ((EndKp *) &mUnk_120)->TryInitModelAndAnmEntries() != 0;
 }
 
 s32 UnkStruct_020ee2dc::TryInitOnCreate() {
@@ -73,9 +73,9 @@ s32 UnkStruct_020ee2dc::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_020ee2dc::DrawObject() {
-    ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1830();
+    ((UnkStruct_020e1120 *) &mUnk_8c0)->DrawQuadsOrModels();
     ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e0914();
-    ((EndKp *) &mUnk_120)->func_ov008_020e0fa0();
+    ((EndKp *) &mUnk_120)->DrawModelAndUpdateTransition();
     return 1;
 }
 
@@ -86,7 +86,7 @@ s32 UnkStruct_020ee2dc::Release() {
     return 1;
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e1a8c() {
+BOOL UnkStruct_020e1120::TryInitModelsAndAnms() {
     void *v1 = func_02009cb4(0x434);
     void *v2 = func_02009cb4(0x433);
     if (TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
@@ -162,7 +162,7 @@ static inline Unk020e1120BoolFn h_13() {
     return &UnkStruct_020e1120::func_ov008_020e1378;
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e1830() {
+BOOL UnkStruct_020e1120::DrawQuadsOrModels() {
     if (mUnk_185 == 0) {
         if (mUnk_186 != 0) {
             DrawQuadWithModelTex(0, mUnk_58, data_ov008_020e417c[mUnk_194], data_ov008_020e4184[mUnk_194]);
@@ -280,7 +280,7 @@ void UnkStruct_020e1120::func_ov008_020e1560() {
     }
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e14ac() {
+BOOL UnkStruct_020e1120::InitModelTex() {
     mUnk_186 = 1;
     mUnk_192 = 0;
     mUnk_190 = 0x3f48 - (data_ov008_020ee214 + 0x41) * data_ov008_020ee210;
@@ -387,7 +387,7 @@ BOOL UnkStruct_020e1120::func_ov008_020e1124() {
 
 void UnkStruct_020e1120::func_ov008_020e1120() {}
 
-BOOL EndKp::func_ov008_020e10cc() {
+BOOL EndKp::TryInitModelAndAnmEntries() {
     void *v1 = func_02009cb4(0x431);
     void *v2 = func_02009cb4(0x430);
     return UnkStruct_02018fb8::TryInitModelAndAnmEntries((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
@@ -407,7 +407,7 @@ BOOL EndKp::func_ov008_020e1058() {
     return 1;
 }
 
-BOOL EndKp::func_ov008_020e0fa0() {
+BOOL EndKp::DrawModelAndUpdateTransition() {
     UnkStruct_02039208 v1(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, mUnk_c4.x, mUnk_c4.y, mUnk_c4.z);
     func_02044888(&data_0208b6e8, -0x4000);
@@ -561,7 +561,7 @@ void EndKp::func_ov008_020e0a7c() {
     mUnk_d6 = 1;
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e0a24() {
+BOOL UnkStruct_020e0590::TryInitModelAndAnmEntries() {
     void *v1 = func_02009cb4(0x57e);
     void *v2 = func_02009cb4(0x432);
     return UnkStruct_02018fb8::TryInitModelAndAnmEntries((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
@@ -624,7 +624,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 UnkStruct_02039208 data_ov008_020f14f0;
 u8 data_ov008_020f146c __attribute__((aligned(4)));
 static inline Unk020e1120BoolFn h_21() {
-    return &UnkStruct_020e1120::func_ov008_020e14ac;
+    return &UnkStruct_020e1120::InitModelTex;
 }
 static inline Unk020e0590BoolFn h_00() {
     return &UnkStruct_020e0590::func_ov008_020e0760;
