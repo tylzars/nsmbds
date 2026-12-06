@@ -1,5 +1,9 @@
     .text
+    .global data_02000000
+    .type data_02000000, @object
+data_02000000:
     .incbin "extract/usa/arm9/arm9.bin", 0x0, 0x74
+    .size data_02000000, . - data_02000000
     .thumb
 
 // BIOS Huffman decompression with the input read through callbacks (r0 source, r1 destination, r2 passed through, r3
@@ -11,7 +15,11 @@ HuffUnCompReadByCallback:
     swi 19
     bx lr
     .size HuffUnCompReadByCallback, . - HuffUnCompReadByCallback
+    .global data_02000078
+    .type data_02000078, @object
+data_02000078:
     .incbin "extract/usa/arm9/arm9.bin", 0x78, 0x6a
+    .size data_02000078, . - data_02000078
 
 // BIOS LZ77 decompression from memory r0 to r1, written 8 bits at a time.
     .global LZ77UnCompReadNormalWrite8bit
@@ -21,7 +29,11 @@ LZ77UnCompReadNormalWrite8bit:
     swi 17
     bx lr
     .size LZ77UnCompReadNormalWrite8bit, . - LZ77UnCompReadNormalWrite8bit
+    .global data_020000e6
+    .type data_020000e6, @object
+data_020000e6:
     .incbin "extract/usa/arm9/arm9.bin", 0xe6, 0x6e
+    .size data_020000e6, . - data_020000e6
 
 // BIOS check for debugger hardware: returns nonzero in r0 when running on it.
     .global IsDebugger
@@ -31,7 +43,11 @@ IsDebugger:
     swi 15
     bx lr
     .size IsDebugger, . - IsDebugger
+    .global data_02000158
+    .type data_02000158, @object
+data_02000158:
     .incbin "extract/usa/arm9/arm9.bin", 0x158, 0x64
+    .size data_02000158, . - data_02000158
 
 // Waits in the BIOS until the next VBlank interrupt (r2 = 0 for the call).
     .global VBlankIntrWait
@@ -43,7 +59,11 @@ VBlankIntrWait:
     swi 5
     bx lr
     .size VBlankIntrWait, . - VBlankIntrWait
+    .global data_020001c2
+    .type data_020001c2, @object
+data_020001c2:
     .incbin "extract/usa/arm9/arm9.bin", 0x1c2, 0x74
+    .size data_020001c2, . - data_020001c2
 
 // BIOS signed divide r0 / r1, returning the remainder.
     .global Mod
@@ -55,7 +75,11 @@ Mod:
     add r0, r1, #0
     bx lr
     .size Mod, . - Mod
+    .global data_0200023c
+    .type data_0200023c, @object
+data_0200023c:
     .incbin "extract/usa/arm9/arm9.bin", 0x23c, 0x6e
+    .size data_0200023c, . - data_0200023c
 
 // BIOS copy or fill in 32-byte blocks: r0 source, r1 destination, r2 word count and mode (bit 24: fill with the word
 //   at r0).
@@ -66,7 +90,11 @@ CpuFastSet:
     swi 12
     bx lr
     .size CpuFastSet, . - CpuFastSet
+    .global data_020002ae
+    .type data_020002ae, @object
+data_020002ae:
     .incbin "extract/usa/arm9/arm9.bin", 0x2ae, 0x50
+    .size data_020002ae, . - data_020002ae
 
 // BIOS CRC-16: r0 initial value, r1 data, r2 length in bytes; returns the CRC in r0.
     .global GetCRC16
@@ -76,7 +104,11 @@ GetCRC16:
     swi 14
     bx lr
     .size GetCRC16, . - GetCRC16
+    .global data_02000302
+    .type data_02000302, @object
+data_02000302:
     .incbin "extract/usa/arm9/arm9.bin", 0x302, 0x7e
+    .size data_02000302, . - data_02000302
 
 // Halts the CPU in the BIOS until an interrupt arrives.
     .global Halt
@@ -86,7 +118,11 @@ Halt:
     swi 6
     bx lr
     .size Halt, . - Halt
+    .global data_02000384
+    .type data_02000384, @object
+data_02000384:
     .incbin "extract/usa/arm9/arm9.bin", 0x384, 0x58
+    .size data_02000384, . - data_02000384
 
 // BIOS signed divide r0 / r1: quotient in r0, remainder in r1.
     .global Div
@@ -96,7 +132,11 @@ Div:
     swi 9
     bx lr
     .size Div, . - Div
+    .global data_020003e0
+    .type data_020003e0, @object
+data_020003e0:
     .incbin "extract/usa/arm9/arm9.bin", 0x3e0, 0x56
+    .size data_020003e0, . - data_020003e0
 
 // BIOS copy or fill: r0 source, r1 destination, r2 count and mode (bit 24: fill, bit 26: 32-bit units, else 16-bit).
     .global CpuSet
@@ -106,7 +146,11 @@ CpuSet:
     swi 11
     bx lr
     .size CpuSet, . - CpuSet
+    .global data_0200043a
+    .type data_0200043a, @object
+data_0200043a:
     .incbin "extract/usa/arm9/arm9.bin", 0x43a, 0x72
+    .size data_0200043a, . - data_0200043a
 
 // BIOS run-length decompression with the input read through callbacks (r0 source, r1 destination, r2 callback
 //   argument, r3 the callback table), written 16 bits at a time.
@@ -117,7 +161,11 @@ RLUnCompReadByCallbackWrite16bit:
     swi 21
     bx lr
     .size RLUnCompReadByCallbackWrite16bit, . - RLUnCompReadByCallbackWrite16bit
+    .global data_020004b0
+    .type data_020004b0, @object
+data_020004b0:
     .incbin "extract/usa/arm9/arm9.bin", 0x4b0, 0x78
+    .size data_020004b0, . - data_020004b0
 
 // Resets through the BIOS (does not return).
     .global SoftReset
@@ -127,7 +175,11 @@ SoftReset:
     swi 0
     bx lr
     .size SoftReset, . - SoftReset
+    .global data_0200052c
+    .type data_0200052c, @object
+data_0200052c:
     .incbin "extract/usa/arm9/arm9.bin", 0x52c, 0x54
+    .size data_0200052c, . - data_0200052c
 
 // BIOS run-length decompression from memory r0 to r1, written 8 bits at a time.
     .global RLUnCompReadNormalWrite8bit
@@ -137,7 +189,11 @@ RLUnCompReadNormalWrite8bit:
     swi 20
     bx lr
     .size RLUnCompReadNormalWrite8bit, . - RLUnCompReadNormalWrite8bit
+    .global data_02000584
+    .type data_02000584, @object
+data_02000584:
     .incbin "extract/usa/arm9/arm9.bin", 0x584, 0x62
+    .size data_02000584, . - data_02000584
 
 // BIOS integer square root of r0, result in r0.
     .global Sqrt
@@ -147,7 +203,11 @@ Sqrt:
     swi 13
     bx lr
     .size Sqrt, . - Sqrt
+    .global data_020005ea
+    .type data_020005ea, @object
+data_020005ea:
     .incbin "extract/usa/arm9/arm9.bin", 0x5ea, 0x62
+    .size data_020005ea, . - data_020005ea
 
 // BIOS bit unpacking: r0 source, r1 destination, r2 the unpack parameters (source length, source and destination bit
 //   widths, offset).
@@ -158,7 +218,11 @@ BitUnPack:
     swi 16
     bx lr
     .size BitUnPack, . - BitUnPack
+    .global data_02000650
+    .type data_02000650, @object
+data_02000650:
     .incbin "extract/usa/arm9/arm9.bin", 0x650, 0x7e
+    .size data_02000650, . - data_02000650
 
 // BIOS LZ77 decompression with the input read through callbacks (r0 source, r1 destination, r2 callback argument, r3
 //   the callback table), written 16 bits at a time.
@@ -169,7 +233,11 @@ LZ77UnCompReadByCallbackWrite16bit:
     swi 18
     bx lr
     .size LZ77UnCompReadByCallbackWrite16bit, . - LZ77UnCompReadByCallbackWrite16bit
+    .global data_020006d2
+    .type data_020006d2, @object
+data_020006d2:
     .incbin "extract/usa/arm9/arm9.bin", 0x6d2, 0x66
+    .size data_020006d2, . - data_020006d2
 
 // Busy-waits in the BIOS for r0 loop iterations.
     .global WaitByLoop
@@ -179,7 +247,11 @@ WaitByLoop:
     swi 3
     bx lr
     .size WaitByLoop, . - WaitByLoop
+    .global data_0200073c
+    .type data_0200073c, @object
+data_0200073c:
     .incbin "extract/usa/arm9/arm9.bin", 0x73c, 0x66
+    .size data_0200073c, . - data_0200073c
 
 // Waits in the BIOS for an interrupt: r0 nonzero discards flags already set, r1 the interrupt flags to wait for.
     .global IntrWait
@@ -189,4 +261,8 @@ IntrWait:
     swi 4
     bx lr
     .size IntrWait, . - IntrWait
+    .global data_020007a6
+    .type data_020007a6, @object
+data_020007a6:
     .incbin "extract/usa/arm9/arm9.bin", 0x7a6, 0x5a
+    .size data_020007a6, . - data_020007a6
