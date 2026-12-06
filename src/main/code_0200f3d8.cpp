@@ -365,7 +365,7 @@ void func_0200f4e0(BOOL a) {
     }
     MI_CpuFill8(data_02088854, 0, data_0208882c);
     MI_CpuFill8(&data_020888e0, 0, 62);
-    func_02011658();
+    ResetByteExchange();
 }
 
 void func_0200f474(Unk02088850 *a) {

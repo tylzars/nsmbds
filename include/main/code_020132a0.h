@@ -13,7 +13,7 @@ extern u8 data_02088f34;
 extern u8 data_ov000_020ca850;
 extern u8 data_0203bd88[];
 
-void func_02018ac0(void);
+void InitTextRendering(void);
 void func_0200f3d8(void);
 void func_0200514c(u32 a);
 

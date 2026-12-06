@@ -43,8 +43,8 @@ struct Unk0200fae0A {
 };
 
 struct Unk02088850 {
-    void func_02018220(s32 b, s32 c, s32 d, u8 e);
-    void func_020183c0(u8 *b, s32 c, u32 d, u32 e);
+    void RenderTextToObjVram(s32 b, s32 c, s32 d, u8 e);
+    void RenderTextToTiles(u8 *b, s32 c, u32 d, u32 e);
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ Unk0200fae0A mUnk_02;

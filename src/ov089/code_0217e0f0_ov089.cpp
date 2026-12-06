@@ -75,7 +75,7 @@ BOOL Seesaw::func_ov089_0217e5cc(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_4fc = &Seesaw::func_ov089_0217e42c;
-        mUnk_484.func_0201c01c();
+        mUnk_484.RemoveFromList();
     } else if (mCurrentFuncStep != -1) {
         if ((data_0208af3c & mUnk_334) != 0) {
             SetCurrentFunc(&Seesaw::func_ov089_0217e430, 0);
@@ -88,7 +88,7 @@ BOOL Seesaw::func_ov089_0217e430(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_4fc = &Seesaw::func_ov089_0217e3c0;
-        mUnk_484.func_0201c080();
+        mUnk_484.AddToList();
         mUnk_50a = 0;
         mUnk_509 = 0;
     } else if (mCurrentFuncStep != -1) {
@@ -152,7 +152,7 @@ s32 Seesaw::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_9c.mUnk_08 = 0;
-    mUnk_484.func_0201bd60(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
+    mUnk_484.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
     mUnk_484.mUnk_50 = 1;
     mCurrentFunc = 0;
     u32 v2 = v1 & 0x10000000;
@@ -179,6 +179,6 @@ s32 Seesaw::DrawObject() {
 }
 
 s32 Seesaw::Release() {
-    mUnk_484.func_0201c01c();
+    mUnk_484.RemoveFromList();
     return TRUE;
 }

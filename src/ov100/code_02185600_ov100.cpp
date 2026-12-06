@@ -14,7 +14,7 @@ void UnkStruct_02188fe8::func_ov100_02185828(const Unk02188e4cA *a, UnkStruct_02
     const Unk02188e4cB *v1 = a->mUnk_00;
     UnkStruct_020030e8 *v2 = b + a->mUnk_04;
     for (; b < v2; b++) {
-        b->func_0201bd60(this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
+        b->SetupFromArgs(this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
         b->mUnk_55 = 11;
         b->mUnk_4e |= 0xc00;
         v1++;
@@ -67,14 +67,14 @@ BOOL UnkStruct_02188fe8::AdvanceNormalState() {
         if (mUnk_479 != 0) {
             s16 v4 = v2->mUnk_0c + mUnk_9c.mUnk_08;
             if (v4 >= -0x3f00 && v4 <= 0x3f00) {
-                v1->func_0201c080();
+                v1->AddToList();
                 v1->mAngle = v4;
                 v1->RefreshPointsFromOwner();
             } else {
-                v1->func_0201c01c();
+                v1->RemoveFromList();
             }
         } else {
-            v1->func_0201c01c();
+            v1->RemoveFromList();
         }
         v2++;
     }
@@ -88,7 +88,7 @@ s32 UnkStruct_02188fe8::Release() {
         if (v1 != 0) {
             UnkStruct_020030e8 *v2 = v1 + mUnk_468->mUnk_04;
             for (; v1 < v2; v1++) {
-                v1->func_0201c01c();
+                v1->RemoveFromList();
             }
         }
         mUnk_478 = 0;

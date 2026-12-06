@@ -37,7 +37,7 @@ UnkStruct_02124958 *func_ov010_020d6114(void) {
 
 s32 UnkStruct_02124958::TryInitOnCreate() {
     u32 v1 = mUnk_08;
-    Unk0201f184 *v2 = func_0201f184(mUnk_2be, 0);
+    Unk0201f184 *v2 = FindRectById(mUnk_2be, 0);
     Unk020b2074A a;
     a.mUnk_0c = v2->mUnk_02;
     a.mUnk_0e = v2->mUnk_02 + v2->mUnk_06;

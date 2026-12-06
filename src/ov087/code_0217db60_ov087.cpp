@@ -33,8 +33,8 @@ s32 WMaruta::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_484.func_0201bc50(this, &data_ov087_0217f60c, &mScale);
-    mUnk_484.func_0201c080();
+    mUnk_484.SetupFromRecord(this, &data_ov087_0217f60c, &mScale);
+    mUnk_484.AddToList();
     mUnk_3b4 = 1;
     mUnk_4f8 = 0;
     return TRUE;
@@ -45,7 +45,7 @@ s32 WMaruta::TryCreateModelsOrLocateTex() {
 }
 
 s32 WMaruta::Release() {
-    mUnk_484.func_0201c01c();
+    mUnk_484.RemoveFromList();
     return TRUE;
 }
 
@@ -74,7 +74,7 @@ BOOL WMaruta::AdvanceNormalState() {
         }
         mUnk_4f4 = mUnk_4f4 + (s16) mUnk_b4;
         if (mUnk_4f4 >= 0x4000) {
-            mUnk_484.func_0201c01c();
+            mUnk_484.RemoveFromList();
         }
         mUnk_4f8 = 1;
     } else {
@@ -88,8 +88,8 @@ BOOL WMaruta::AdvanceNormalState() {
             mUnk_b4 -= 2;
         }
         mUnk_4f4 = 0;
-        if (mUnk_484.mUnk_52 == 0) {
-            mUnk_484.func_0201c080();
+        if (mUnk_484.mLinked == 0) {
+            mUnk_484.AddToList();
         }
     }
     mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 + (s16) mUnk_b4;

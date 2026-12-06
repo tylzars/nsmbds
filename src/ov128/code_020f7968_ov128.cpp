@@ -1216,17 +1216,17 @@ void UnkStruct_020f7968::SetupRandomObstacles() {
         mObstacles[obstacleIndex].mIsShown = 1;
         mObstacles[obstacleIndex].mIsActive = 1;
         mObstacles[obstacleIndex].mIsShown = 1;
-        if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) & 1) {
+        if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) & 1) {
             mObstacles[obstacleIndex].mDirection = 0;
         } else {
             mObstacles[obstacleIndex].mDirection = 1;
         }
-        s32 laneIndex = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        s32 laneIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
         mObstacles[obstacleIndex].mPosX = (laneIndex * 48 + 56) << 12;
         rowTop += 80;
         mObstacles[obstacleIndex].mPosY = rowTop << 12;
         u8 firstVariant = 0;
-        if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) & 1) {
+        if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) & 1) {
             firstVariant = 3;
         }
         mObstacles[obstacleIndex].mVariant = firstVariant;
@@ -1234,9 +1234,9 @@ void UnkStruct_020f7968::SetupRandomObstacles() {
         mObstacles[obstacleIndex].mState = 0;
         mObstacles[obstacleIndex].mTimer = 0;
         mObstacles[obstacleIndex].mUnk_18 = 0;
-        s32 orbitKindRandom = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
+        s32 orbitKindRandom = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
         if ((orbitKindRandom == 1 || orbitKindRandom == 3 || orbitKindRandom == 6) && mIsPrevRowOrbit == 0) {
-            u32 orbitRandom = func_020442b0(&data_0208b5e8.mUnk_00);
+            u32 orbitRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00);
             mObstacles[obstacleIndex].mOrbitCenterX = 524288;
             mObstacles[obstacleIndex].mOrbitCenterY = rowTop << 12;
             mObstacles[obstacleIndex].mState = 3;
@@ -1248,7 +1248,7 @@ void UnkStruct_020f7968::SetupRandomObstacles() {
             mObstacles[obstacleIndex].mOrbitAngle = gObstacleOrbitStartAngles[startQuadrant];
             mObstacles[obstacleIndex].mState = 3;
             mObstacles[obstacleIndex].mDirection = gObstacleOrbitStartDirections[startQuadrant];
-            if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) & 1) {
+            if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) & 1) {
                 mObstacles[obstacleIndex].mVariant = 1;
             } else {
                 mObstacles[obstacleIndex].mVariant = 2;
@@ -1263,10 +1263,10 @@ void UnkStruct_020f7968::SetupRandomObstacles() {
         mObstacles[obstacleIndex + 1].mIsActive = 1;
         mObstacles[obstacleIndex + 1].mIsShown = 1;
         mObstacles[obstacleIndex + 1].mDirection = mObstacles[firstIndex].mDirection ^ 1;
-        s32 laneStep = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15;
+        s32 laneStep = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15;
         mObstacles[obstacleIndex + 1].mPosX = ((laneIndex + laneStep + 1 & 3) * 48 + 56) << 12;
         mObstacles[obstacleIndex + 1].mPosY = rowTop << 12;
-        mObstacles[obstacleIndex + 1].mVariant = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        mObstacles[obstacleIndex + 1].mVariant = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
         mObstacles[obstacleIndex + 1].mImageIndex = 0;
         mObstacles[obstacleIndex + 1].mState = 0;
         mObstacles[obstacleIndex + 1].mTimer = 0;
@@ -1347,7 +1347,7 @@ void UnkStruct_020f7968::AdvanceMoveToSideEdge(s32 obstacleIndex) {
     }
     mObstacles[obstacleIndex].mState = 0;
     mObstacles[obstacleIndex].mDirection ^= 1;
-    mObstacles[obstacleIndex].mTimer = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15) * 16;
+    mObstacles[obstacleIndex].mTimer = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15) * 16;
 }
 
 void UnkStruct_020f7968::AdvanceTimerFlippingDirection(s32 obstacleIndex) {

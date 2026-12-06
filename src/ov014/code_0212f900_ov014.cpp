@@ -231,7 +231,7 @@ void Kuribo::func_ov014_02132c04() {
     mUnk_5b8.func_0201b918(this, mUnk_718.x - 0x10000 - mUnk_5c.x, mUnk_718.y + 0x28000 - mUnk_5c.y,
                            mUnk_718.x + 0x10000 - mUnk_5c.x, mUnk_718.y + 0x28000 - mUnk_5c.y);
     mUnk_5b8.mUnk_4e = 0x200;
-    mUnk_5b8.func_0201c080();
+    mUnk_5b8.AddToList();
     mUnk_79c = 1;
 }
 
@@ -239,7 +239,7 @@ void Kuribo::func_ov014_02132b80() {
     mUnk_628.func_0201b918(this, mUnk_718.x - 0x30000 - mUnk_5c.x, mUnk_718.y - 0x14000 - mUnk_5c.y,
                            mUnk_718.x - 0x10000 - mUnk_5c.x, mUnk_718.y + 0x28000 - mUnk_5c.y);
     mUnk_628.mUnk_4e = 0x200;
-    mUnk_628.func_0201c080();
+    mUnk_628.AddToList();
     mUnk_79c = 1;
 }
 
@@ -247,7 +247,7 @@ void Kuribo::func_ov014_02132afc() {
     mUnk_698.func_0201b918(this, mUnk_718.x + 0x30000 - mUnk_5c.x, mUnk_718.y - 0x14000 - mUnk_5c.y,
                            mUnk_718.x + 0x10000 - mUnk_5c.x, mUnk_718.y + 0x28000 - mUnk_5c.y);
     mUnk_698.mUnk_4e = 0x200;
-    mUnk_698.func_0201c080();
+    mUnk_698.AddToList();
     mUnk_79c = 1;
 }
 
@@ -451,18 +451,18 @@ void Kuribo::func_ov014_02132204() {
     mUnk_79c = 1;
     mUnk_120.func_ov000_020a46bc();
     mUnk_4e8.func_ov000_020a46bc();
-    mUnk_5b8.func_0201c080();
-    mUnk_628.func_0201c080();
-    mUnk_698.func_0201c080();
+    mUnk_5b8.AddToList();
+    mUnk_628.AddToList();
+    mUnk_698.AddToList();
 }
 
 void Kuribo::func_ov014_021321a4() {
     mUnk_79c = 0;
     mUnk_120.func_ov000_020a4658();
     mUnk_4e8.func_ov000_020a4658();
-    mUnk_5b8.func_0201c01c();
-    mUnk_628.func_0201c01c();
-    mUnk_698.func_0201c01c();
+    mUnk_5b8.RemoveFromList();
+    mUnk_628.RemoveFromList();
+    mUnk_698.RemoveFromList();
 }
 
 static inline BOOL func_ov014_02130c10_inline(Unk021330fcFn *a, Unk021330fcFn *b) {
@@ -1510,8 +1510,8 @@ void Kuribo::RefreshNodePositionsAfterDraw() {
 
 s32 Kuribo::Release() {
     mUnk_4e8.func_ov000_020a4658();
-    mUnk_5b8.func_0201c01c();
-    mUnk_628.func_0201c01c();
-    mUnk_698.func_0201c01c();
+    mUnk_5b8.RemoveFromList();
+    mUnk_628.RemoveFromList();
+    mUnk_698.RemoveFromList();
     return 1;
 }

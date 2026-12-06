@@ -128,10 +128,10 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     GXS_LoadOBJPltt(v1, 0, 0x200);
     func_020087c0(v1);
     v3 = (u8 *) G2S_GetBG1CharPtr();
-    func_02018a3c((u8 *) v3, 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 0, 0x20, 0x20);
+    SetupTextTargetsAndClearMap((u8 *) v3, 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 0, 0x20, 0x20);
     v3 = (u8 *) G2_GetBG0CharPtr();
-    func_02018a3c((u8 *) v3, 0, 0, (u16 *) G2_GetBG0ScrPtr(), 0x264, 0x18, 4);
-    func_0201846c(0x88, 0, 0, 1, 0);
+    SetupTextTargetsAndClearMap((u8 *) v3, 0, 0, (u16 *) G2_GetBG0ScrPtr(), 0x264, 0x18, 4);
+    RenderTextToScreenMap(0x88, 0, 0, 1, 0);
     mUnk_368 = 0x1e0;
     for (i = 0; i < 4; i++) {
         mUnk_68[i].func_ov126_02098944(i, 1);

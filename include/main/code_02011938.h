@@ -17,13 +17,13 @@ struct Unk02088ab4A {
     /* 06 */ u8 pad_06[2];
 };
 
-class UnkStruct_02011968 {
+class MessageQueue {
 public:
-    UnkStruct_02011968();
-    virtual ~UnkStruct_02011968();
-    u8 func_020117c0();
-    BOOL func_0201189c(u32 a, u32 b, u8 *c);
-    void func_0201190c();
+    MessageQueue();
+    virtual ~MessageQueue();
+    u8 PopMessageByte();
+    BOOL PushMessage(u32 a, u32 b, u8 *c);
+    void ResetQueue();
 
     /* 0x04 */ Unk02088ab4A mUnk_04[4];
     /* 0x24 */ u8 mUnk_24;
@@ -32,4 +32,4 @@ public:
     /* 0x27 */ u8 pad_27;
 };
 
-extern UnkStruct_02011968 data_02088ab4;
+extern MessageQueue gSendQueue;

@@ -189,8 +189,8 @@ public:
     /* 0c0 */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 1bc */ PenMarkers mPenMarkers;
     /* 1fc */ UnkStruct_020c0c04 mRankRows;
-    /* 290 */ UnkStruct_02010dc4 mUnk_290;
-    /* 298 */ UnkStruct_02010ce0 mTrappedMasks;
+    /* 290 */ ReservedByte mUnk_290;
+    /* 298 */ ReservedFourBytes mTrappedMasks;
     /* 2a0 */ MultiRoamer mRoamers[24];
     /* 600 */ Unk02110428D mMarkers[24];
     /* 720 */ MultiBurst mBursts[16];

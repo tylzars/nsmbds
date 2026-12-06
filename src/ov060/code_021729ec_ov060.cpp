@@ -52,7 +52,7 @@ void UnkStruct_021734f4::func_ov060_02173280() {
     do {
         v1->func_0201b918(this, v3[0].mUnk_04, v3[0].mUnk_08, v3[1].mUnk_04, v3[1].mUnk_08);
         v1->mUnk_55 = 11;
-        v1->func_0201c080();
+        v1->AddToList();
         v1++;
         v3++;
     } while (v1 < v2);

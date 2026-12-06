@@ -127,16 +127,16 @@ void UnkStruct_02148004::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
 
 void UnkStruct_02148004::func_ov049_02147d08() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].func_0201c080();
-    v1[1].func_0201c080();
-    v1[2].func_0201c080();
+    v1[0].AddToList();
+    v1[1].AddToList();
+    v1[2].AddToList();
 }
 
 void UnkStruct_02148004::func_ov049_02147ce4() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].func_0201c01c();
-    v1[1].func_0201c01c();
-    v1[2].func_0201c01c();
+    v1[0].RemoveFromList();
+    v1[1].RemoveFromList();
+    v1[2].RemoveFromList();
 }
 
 void UnkStruct_02148004::func_ov049_02147c94(UnkStruct_020391e8 *a, s32 b) {
@@ -361,17 +361,17 @@ s32 UnkStruct_02148004::TryInitOnCreate() {
     v8 = v7 << 15;
     mUnk_590 = v5;
     mUnk_594 = v8;
-    v12[0].func_0201bd60(this, 0, v6, v6 + 0x21000, v8, -v8, 0, 0, 0);
+    v12[0].SetupFromArgs(this, 0, v6, v6 + 0x21000, v8, -v8, 0, 0, 0);
     v12[0].mUnk_55 = 0xb;
     v12[0].mUnk_4e = 0x180;
     v12[0].mUnk_51 = 1;
     v12[0].mUnk_4e = v12[0].mUnk_4e | 0x4c00;
-    v12[1].func_0201bd60(this, 0, 0, 0, 0x17f47, 0, -0x12e4, 0, 0);
+    v12[1].SetupFromArgs(this, 0, 0, 0, 0x17f47, 0, -0x12e4, 0, 0);
     v12[1].mUnk_55 = 0xb;
     v12[1].mUnk_4e = 0x100;
     v12[1].mUnk_51 = 1;
     v12[1].mUnk_4e = v12[1].mUnk_4e | 0x4800;
-    v12[2].func_0201bd60(this, 0, 0, 0, 0, -0x17f47, 0x12e4, 0, 0);
+    v12[2].SetupFromArgs(this, 0, 0, 0, 0, -0x17f47, 0x12e4, 0, 0);
     v12[2].mUnk_55 = 0xb;
     v12[2].mUnk_4e = 0x80;
     v12[2].mUnk_51 = 1;

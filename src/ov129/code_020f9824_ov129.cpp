@@ -219,15 +219,15 @@ void UnkStruct_020f9824::AdvanceMismatchThenEnterUndoState() {
     mState = 4;
     mUnk_f43 = 1;
     mSequenceTimer = 64;
-    func_02010fd4(mPenaltyByte.mUnk_04, 1);
+    SetByte(mPenaltyByte.mUnk_04, 1);
 }
 
 void UnkStruct_020f9824::AdvanceUndoState() {
     mBusyCellCount = 1;
-    func_02010fd4(mPenaltyByte.mUnk_04, 0);
+    SetByte(mPenaltyByte.mUnk_04, 0);
     UndoNextTouchOrEnterTouchState();
     if (mState == 2) {
-        func_02010fd4(mReleaseByte.mUnk_04, 1);
+        SetByte(mReleaseByte.mUnk_04, 1);
         return;
     }
     for (s32 cell = 0; cell < mCellCount; cell++) {
@@ -575,9 +575,9 @@ void UnkStruct_020f9824::ResetRoundState() {
     DisableOffsetSteps();
     ClearScrollState();
     ClearParticles();
-    func_02010fd4(mSolvedByte.mUnk_04, 0);
-    func_02010fd4(mReleaseByte.mUnk_04, 0);
-    func_02010fd4(mPenaltyByte.mUnk_04, 0);
+    SetByte(mSolvedByte.mUnk_04, 0);
+    SetByte(mReleaseByte.mUnk_04, 0);
+    SetByte(mPenaltyByte.mUnk_04, 0);
     func_0200e7b8(0);
     mIsScrollStarted = 0;
     mPenMarkers.HideMarkers(-1);
@@ -846,7 +846,7 @@ void UnkStruct_020f9824::FlagSolvedWhenBoardMatches() {
     if (hasMismatch != 0) {
         return;
     }
-    func_02010fd4(mSolvedByte.mUnk_04, 1);
+    SetByte(mSolvedByte.mUnk_04, 1);
     mIsSolved = 1;
 }
 
@@ -1344,7 +1344,7 @@ BOOL UnkStruct_020f9824::TryEnterRoundEndAndStartToken() {
     s32 solverIndex = 0;
     for (s32 orderIndex = 0; orderIndex < 4; orderIndex++) {
         s32 playerIndex = GetPlayerInOrder(orderIndex);
-        if (func_02010f68(playerIndex, mSolvedByte.mUnk_04)) {
+        if (GetParticipantByte(playerIndex, mSolvedByte.mUnk_04)) {
             solverIndex = playerIndex;
             hasSolver++;
             AddToCounterIfLive(playerIndex, 1);
@@ -1355,7 +1355,7 @@ BOOL UnkStruct_020f9824::TryEnterRoundEndAndStartToken() {
     if (hasSolver == 0) {
         return 0;
     }
-    if (func_02010f68(data_020887f0, mSolvedByte.mUnk_04)) {
+    if (GetParticipantByte(data_020887f0, mSolvedByte.mUnk_04)) {
         mIsSolvedByLocalPlayer = 1;
         mStateCounter = 16;
     } else {
@@ -1377,7 +1377,7 @@ void UnkStruct_020f9824::StopCountdownWhenAnySolved() {
     }
     s32 solvedCount = 0;
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (func_02010f68(playerIndex, mSolvedByte.mUnk_04)) {
+        if (GetParticipantByte(playerIndex, mSolvedByte.mUnk_04)) {
             solvedCount++;
         }
     }
@@ -1391,10 +1391,11 @@ void UnkStruct_020f9824::ClearCellOwnersByReleaseByte() {
         s32 releasedCount = 0;
         if (mCellOwnerNumbers[cell] != 0) {
             for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-                if (func_02010f68(playerIndex, mReleaseByte.mUnk_04) && playerIndex + 1 == mCellOwnerNumbers[cell]) {
+                if (GetParticipantByte(playerIndex, mReleaseByte.mUnk_04) &&
+                    playerIndex + 1 == mCellOwnerNumbers[cell]) {
                     mPenMarkers.HideMarkers(playerIndex);
                     if (playerIndex == data_020887f0) {
-                        func_02010fd4(mReleaseByte.mUnk_04, 0);
+                        SetByte(mReleaseByte.mUnk_04, 0);
                     }
                     releasedCount++;
                 }
@@ -1408,7 +1409,7 @@ void UnkStruct_020f9824::ClearCellOwnersByReleaseByte() {
 
 void UnkStruct_020f9824::StartSinkingTokensByPenaltyByte() {
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (func_02010f68(playerIndex, mPenaltyByte.mUnk_04)) {
+        if (GetParticipantByte(playerIndex, mPenaltyByte.mUnk_04)) {
             UnkStruct_020391e8 tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
                                           mPenMarkers.mMarkers[playerIndex].mPosY << 12);
             func_ov129_020f9c68_inline(OFFSET_PTR(UnkStruct_020bba38, this, 0x4a0), &tokenStart, playerIndex);

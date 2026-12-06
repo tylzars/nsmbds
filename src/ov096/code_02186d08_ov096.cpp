@@ -441,9 +441,9 @@ s32 Barrel::TryInitOnCreate() {
     mUnk_9c.mUnk_08 = 0x4000;
     mUnk_5c.z = 0x60000;
     mUnk_490 = data_ov000_020cae0c[data_02085a7c];
-    mUnk_4ac.func_0201bd60(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
+    mUnk_4ac.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
     mUnk_4ac.mUnk_4e = 6;
-    mUnk_4ac.func_0201c080();
+    mUnk_4ac.AddToList();
     SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
     return TRUE;
 }
@@ -457,6 +457,6 @@ s32 Barrel::DrawObject() {
 }
 
 s32 Barrel::Release() {
-    mUnk_4ac.func_0201c01c();
+    mUnk_4ac.RemoveFromList();
     return TRUE;
 }

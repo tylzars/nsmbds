@@ -12,7 +12,7 @@ void func_0200b8a4(Unk0200ace4 *a, Unk0200ace4 *b) {
     b->mUnk_0c = a->mUnk_0c;
 }
 
-void func_0200b87c(void) {
+void ClearFileTableLoadedFlags(void) {
     s32 i;
 
     for (i = 0; i < 28; i++) {
@@ -20,147 +20,147 @@ void func_0200b87c(void) {
     }
 }
 
-void func_0200b83c(s32 a) {
-    if (data_ov011_0212f62c[a].mUnk_04 == 0) {
-        func_0200b7d0(data_ov011_0212f62c[a].mUnk_00);
-        data_ov011_0212f62c[a].mUnk_04 = 1;
+void LoadFileTableToObjVramOnce(s32 index) {
+    if (data_ov011_0212f62c[index].mUnk_04 == 0) {
+        LoadFileTableToObjVram(data_ov011_0212f62c[index].mUnk_00);
+        data_ov011_0212f62c[index].mUnk_04 = 1;
     }
 }
 
-void func_0200b7d0(Unk0200b758 *a) {
-    u32 s;
-    u32 t;
+void LoadFileTableToObjVram(Unk0200b758 *table) {
+    u32 offset;
+    u32 loadedSize;
 
-    s = data_02087700;
-    if (a->mUnk_00 != 0x7a5) {
+    offset = data_02087700;
+    if (table->mUnk_00 != 0x7a5) {
         do {
-            if (s < 0x20000) {
-                t = func_02008784(a->mUnk_00, (void *) (s + 0x6400000));
-                func_0200b758(a, s >> 7);
+            if (offset < 0x20000) {
+                loadedSize = func_02008784(table->mUnk_00, (void *) (offset + 0x6400000));
+                RefreshTileIndicesForOffset(table, offset >> 7);
             }
-            a++;
-            s += t;
-        } while (a->mUnk_00 != 0x7a5);
+            table++;
+            offset += loadedSize;
+        } while (table->mUnk_00 != 0x7a5);
     }
-    data_02087700 = s;
+    data_02087700 = offset;
 }
 
-void func_0200b758(Unk0200b758 *a, s32 b) {
-    Unk0200bed4A **p;
-    u32 n;
-    Unk0200bed4A *e;
+void RefreshTileIndicesForOffset(Unk0200b758 *record, s32 newOffset) {
+    Unk0200bed4A **tables;
+    u32 tableCount;
+    Unk0200bed4A *entry;
     u32 i;
-    s32 d;
-    n = a->mUnk_08;
-    p = a->mUnk_04;
-    d = a->mUnk_0c;
-    for (i = 0; i < n; i++, p++) {
-        e = *p;
+    s32 oldOffset;
+    tableCount = record->mUnk_08;
+    tables = record->mUnk_04;
+    oldOffset = record->mUnk_0c;
+    for (i = 0; i < tableCount; i++, tables++) {
+        entry = *tables;
         while (1) {
-            e->mT = e->mT + (b - d);
-            if (e->mUnk_06 & 0x8000) {
+            entry->mT = entry->mT + (newOffset - oldOffset);
+            if (entry->mUnk_06 & 0x8000) {
                 break;
             }
-            e++;
+            entry++;
         }
     }
 
-    a->mUnk_0c = b;
+    record->mUnk_0c = newOffset;
 }
 
-void func_0200b740(s32 a) {
-    func_0200b708(data_ov011_0212f62c[a].mUnk_00);
+void LoadFileTableByIndex(s32 index) {
+    LoadFileTableEntries(data_ov011_0212f62c[index].mUnk_00);
 }
 
-void func_0200b708(Unk0200b758 *a) {
-    if (a->mUnk_00 != 0x7a5) {
+void LoadFileTableEntries(Unk0200b758 *table) {
+    if (table->mUnk_00 != 0x7a5) {
         do {
-            func_02009c64(a->mUnk_00, 1);
-            a++;
-        } while (a->mUnk_00 != 0x7a5);
+            func_02009c64(table->mUnk_00, 1);
+            table++;
+        } while (table->mUnk_00 != 0x7a5);
     }
 }
 
-void func_0200b580(Unk0200bed4A *a, Unk0200bed4A **b, s32 c, s32 d, u32 e) {
+void WriteDecimalDigitTiles(Unk0200bed4A *entries, Unk0200bed4A **digitEntries, s32 value, s32 digitCount, u32 flags) {
     s32 i;
-    s32 m;
-    s32 z;
-    s32 n;
-    s32 q;
-    u16 v;
+    s32 divisor;
+    s32 suppressZero;
+    s32 maxValue;
+    s32 digit;
+    u16 entryWord;
 
-    m = 1;
-    n = 9;
-    z = 0;
-    if (e & 2) {
-        z = 1;
+    divisor = 1;
+    maxValue = 9;
+    suppressZero = 0;
+    if (flags & 2) {
+        suppressZero = 1;
     }
-    for (i = 1; i < d; i++) {
-        m *= 10;
-        n = n * 10 + 9;
+    for (i = 1; i < digitCount; i++) {
+        divisor *= 10;
+        maxValue = maxValue * 10 + 9;
     }
-    if (c > n) {
-        c = n;
+    if (value > maxValue) {
+        value = maxValue;
     }
-    i = d - 1;
+    i = digitCount - 1;
     if (i < 0) {
         return;
     }
     do {
-        q = c / m;
-        if (q != 0) {
-            z = 0;
+        digit = value / divisor;
+        if (digit != 0) {
+            suppressZero = 0;
         }
         if (i == 0) {
-            z = 0;
+            suppressZero = 0;
         }
-        if (z != 0) {
-            a[i].mUnk_06 &= 0xff00;
-            a[i].mUnk_06 |= 1;
-            if (e & 1) {
-                a[i + d].mUnk_06 &= 0xff00;
-                a[i + d].mUnk_06 |= 1;
+        if (suppressZero != 0) {
+            entries[i].mUnk_06 &= 0xff00;
+            entries[i].mUnk_06 |= 1;
+            if (flags & 1) {
+                entries[i + digitCount].mUnk_06 &= 0xff00;
+                entries[i + digitCount].mUnk_06 |= 1;
             }
         } else {
-            v = (u16) (a[i].mUnk_04h & ~0x3ff) | (b[q]->mUnk_04h & 0x3ff);
-            a[i].mUnk_06 &= 0xff00;
-            a[i].mUnk_04h = v;
-            if (e & 1) {
-                a[i + d].mUnk_06 &= 0xff00;
-                a[i + d].mUnk_04h = v;
+            entryWord = (u16) (entries[i].mUnk_04h & ~0x3ff) | (digitEntries[digit]->mUnk_04h & 0x3ff);
+            entries[i].mUnk_06 &= 0xff00;
+            entries[i].mUnk_04h = entryWord;
+            if (flags & 1) {
+                entries[i + digitCount].mUnk_06 &= 0xff00;
+                entries[i + digitCount].mUnk_04h = entryWord;
             }
         }
-        c -= q * m;
-        m /= 10;
+        value -= digit * divisor;
+        divisor /= 10;
         i--;
     } while (i >= 0);
 }
 
-void UnkStruct_0200b39c::func_0200b510(void *a, s32 b, u8 c, s32 d, u16 e) {
+void UnkStruct_0200b39c::SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex) {
     Unk0200b510A *p;
 
-    p = (Unk0200b510A *) a + b;
-    mTable = ((Unk0200b510A *) a)[b].mTable;
-    if (d < 0) {
-        c |= 4;
-        d = -d;
+    p = (Unk0200b510A *) tables + choice;
+    mTable = ((Unk0200b510A *) tables)[choice].mTable;
+    if (rate < 0) {
+        flags |= 4;
+        rate = -rate;
     }
-    mFlags = c;
-    mUnk_0c = d;
-    mTableChoice = b;
+    mFlags = flags;
+    mEntryRemainingPerCall = rate;
+    mTableChoice = choice;
     mTableCount = p->mTableCount;
-    if (e >= mTableCount) {
-        e = mTableCount - 1;
+    if (startIndex >= mTableCount) {
+        startIndex = mTableCount - 1;
     }
-    mTableIndex = e;
+    mTableIndex = startIndex;
     mEntryRemaining = mTable->mFrameCount << 12;
 }
 
-s32 UnkStruct_0200b39c::func_0200b44c() {
+s32 UnkStruct_0200b39c::AdvanceEntryTable() {
     s32 r;
 
     r = 0;
-    mEntryRemaining -= mUnk_0c;
+    mEntryRemaining -= mEntryRemainingPerCall;
     if (mEntryRemaining <= 0) {
         if (mFlags & 4) {
             mTableIndex--;

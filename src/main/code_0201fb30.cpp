@@ -112,8 +112,8 @@ s32 func_0201fbfc(s32 a) {
     if (func_0201fbfc_inline()) {
         return a;
     }
-    if (func_0201f468(a, &v0, &v1, &v2) != 0) {
-        n = func_0201f590(v0, v1);
+    if (SplitFlatItemIndex(a, &v0, &v1, &v2) != 0) {
+        n = GetItemCount(v0, v1);
         a -= v2;
         if (n > 4) {
             n = 4;

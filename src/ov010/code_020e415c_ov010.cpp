@@ -857,7 +857,7 @@ void Transient::AdvanceFallInWorld() {
 }
 
 void Transient::SetupEntryTable() {
-    mEntryTable.func_0200b510(data_ov011_0212ed10, 1, 2, 0x1000, 0);
+    mEntryTable.SetupEntryTable(data_ov011_0212ed10, 1, 2, 0x1000, 0);
 }
 
 void Transient::DrawEntryTable() {
@@ -871,7 +871,7 @@ void Transient::DrawEntryTable() {
 }
 
 void Transient::AdvanceEntryTableThenRemove() {
-    if (mEntryTable.func_0200b44c() != 0) {
+    if (mEntryTable.AdvanceEntryTable() != 0) {
         RemoveTransientFromPool(mPoolIndex);
     }
 }

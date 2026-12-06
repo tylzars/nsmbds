@@ -61,7 +61,7 @@ void UnkStruct_0218efd4::func_ov116_0218d558() {
         v1->func_0201b918(this, v2->mUnk_04, v2->mUnk_08, v2[1].mUnk_04, v2[1].mUnk_08);
         v1->mUnk_4e |= 1;
         v1->mUnk_55 = 12;
-        v1->func_0201c080();
+        v1->AddToList();
         v1++;
         v2++;
     } while (v1 < v3);

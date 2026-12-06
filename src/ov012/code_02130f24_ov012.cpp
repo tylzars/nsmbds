@@ -93,12 +93,12 @@ BOOL UnkStruct_02132378::func_ov012_0213158c(s32 a) {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
         StartScaleShrink();
-        mUnk_430.func_0201c01c();
+        mUnk_430.RemoveFromList();
     } else if (s == -1) {
         mUnk_5c.x = mUnk_51c.x;
         mUnk_5c.y = mUnk_51c.y;
         mUnk_5c.z = mUnk_51c.z;
-        mUnk_430.func_0201c080();
+        mUnk_430.AddToList();
         StartScaleWave();
     } else if ((data_0208af3c & mUnk_334) != 0) {
         if (((mUnk_08 & 0x100000) >> 20) != 0) {
@@ -154,7 +154,7 @@ s32 UnkStruct_02132378::TryInitOnCreate() {
     }
     mThreePartQuad.SetupWithFlipBits(0);
     ResetScale();
-    mUnk_430.func_0201bd60(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
+    mUnk_430.SetupFromArgs(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_430.mUnk_4e = 4;
     u32 f = mUnk_08;
     mCurrentFunc = 0;
@@ -165,7 +165,7 @@ s32 UnkStruct_02132378::TryInitOnCreate() {
         mUnk_51c.y = mUnk_5c.y;
         mUnk_51c.z = mUnk_5c.z;
         if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
-            mUnk_430.func_0201c080();
+            mUnk_430.AddToList();
             SetScaleFull();
             if (((f & 0x100000) >> 20) != 0) {
                 SetCurrentFunc(&UnkStruct_02132378::func_ov012_021314d0, 0);
@@ -176,7 +176,7 @@ s32 UnkStruct_02132378::TryInitOnCreate() {
             SetCurrentFunc(&UnkStruct_02132378::func_ov012_0213158c, 0);
         }
     } else {
-        mUnk_430.func_0201c080();
+        mUnk_430.AddToList();
         SetScaleFull();
         if (((f & 0x100000) >> 20) != 0) {
             SetCurrentFunc(&UnkStruct_02132378::func_ov012_021314d0, 0);
@@ -211,6 +211,6 @@ s32 UnkStruct_02132378::DrawObject() {
 }
 
 s32 UnkStruct_02132378::Release() {
-    mUnk_430.func_0201c01c();
+    mUnk_430.RemoveFromList();
     return 1;
 }

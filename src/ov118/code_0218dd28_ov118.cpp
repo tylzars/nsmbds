@@ -79,7 +79,7 @@ s32 WTurntable::TryCreateModelsOrLocateTex() {
 }
 
 s32 WTurntable::Release() {
-    mUnk_484.func_0201c01c();
+    mUnk_484.RemoveFromList();
     return TRUE;
 }
 
@@ -88,11 +88,11 @@ BOOL WTurntable::AdvanceNormalState() {
     s32 v1 = mJointPos.x - mUnk_5c.x;
     s32 v2 = mJointPos.y - mUnk_5c.y;
     if (mState != 3) {
-        mUnk_484.func_0201bd60(this, v1, v2, -0x1000, 0x10000, -0x10000, 0, 0, 0);
-        mUnk_484.func_0201c080();
+        mUnk_484.SetupFromArgs(this, v1, v2, -0x1000, 0x10000, -0x10000, 0, 0, 0);
+        mUnk_484.AddToList();
         mUnk_484.RefreshPointsFromOwner();
     } else {
-        mUnk_484.func_0201c01c();
+        mUnk_484.RemoveFromList();
     }
     func_ov000_0209adb0(0);
     return TRUE;
@@ -152,7 +152,7 @@ void WTurntable::EnterState1And3() {
     if (mUnk_5da >= 0) {
         mStep = 0;
     } else {
-        mUnk_484.func_0201c01c();
+        mUnk_484.RemoveFromList();
         mStep = 10;
     }
     mFlipTimer = 0x40;
@@ -168,7 +168,7 @@ void WTurntable::AdvanceState1And3() {
                 return;
             }
             mStep = 1;
-            mUnk_484.func_0201c01c();
+            mUnk_484.RemoveFromList();
             return;
         }
         if (mUnk_5da < 0) {
@@ -233,7 +233,7 @@ void WTurntable::AdvanceState1And3() {
             SetState(2);
         } else {
             SetState(0);
-            mUnk_484.func_0201c080();
+            mUnk_484.AddToList();
         }
     }
     if (mStep == 0) {
@@ -260,7 +260,7 @@ void WTurntable::AdvanceState2() {
     if (mStep == 0) {
         UnkStruct_021284e8 *v4 = FindKind1Object(&v1);
         SetState(3);
-        mUnk_484.func_0201c01c();
+        mUnk_484.RemoveFromList();
         if (v4 != 0) {
             if (mUnk_5d4 != 0) {
                 mUnk_528 = v4;
@@ -425,8 +425,8 @@ s32 WTurntable::TryInitOnCreate() {
     mUnk_2bd = (u8) v1.mUnk_14 & 1;
     mUnk_9c.mUnk_06 = gAngleBySide[mUnk_2bd];
     mUnk_9c.mUnk_08 = 0;
-    mUnk_484.func_0201bd60(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
-    mUnk_484.func_0201c080();
+    mUnk_484.SetupFromArgs(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
+    mUnk_484.AddToList();
     mUnk_3b4 = 1;
     mUnk_36c.mUnk_04 = 0x200;
     mUnk_36c.mUnk_08 = 0x200;

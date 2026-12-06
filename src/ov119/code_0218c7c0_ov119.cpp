@@ -65,7 +65,7 @@ void UnkStruct_0218e194::NotifyEndRequested() {}
 s32 UnkStruct_0218e194::Release() {
     s32 i;
     for (i = 0; i < 30; i++) {
-        mUnk_bdc[i].func_0201c01c();
+        mUnk_bdc[i].RemoveFromList();
     }
     data_ov000_020cace8[0] = 1;
     return TRUE;

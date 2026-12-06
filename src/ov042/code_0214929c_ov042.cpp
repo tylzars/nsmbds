@@ -155,7 +155,7 @@ void UnkStruct_0214929c::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
         return;
     }
     mSlopeLineOffTimer = 0x18;
-    mSlopeLine.func_0201c01c();
+    mSlopeLine.RemoveFromList();
 }
 
 void UnkStruct_0214929c::ReactToStomp() {
@@ -163,7 +163,7 @@ void UnkStruct_0214929c::ReactToStomp() {
     StartDefeatedFlight(0, 0, -0x300, 0);
     mUnk_120.func_ov000_020a4658();
     if (mHasSlopeLineAndCollider != 0) {
-        mSlopeLine.func_0201c01c();
+        mSlopeLine.RemoveFromList();
         mSecondCollider.func_ov000_020a4658();
     }
     if (mIsSmall != 0) {
@@ -176,7 +176,7 @@ void UnkStruct_0214929c::ReactToStomp() {
 void UnkStruct_0214929c::ReactToPowerThreeContact() {
     UnkStruct_020986e0::ReactToPowerThreeContact();
     if (mHasSlopeLineAndCollider != 0) {
-        mSlopeLine.func_0201c01c();
+        mSlopeLine.RemoveFromList();
         mSecondCollider.func_ov000_020a4658();
     }
     if (mIsSmall != 0) {
@@ -200,7 +200,7 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     UnkStruct_02039208 centerPosition = func_02045bdc(&mUnk_5c, &mUnk_8c);
     mUnk_3e4 = 1;
     mUnk_120.func_ov000_020a4658();
-    mSlopeLine.func_0201c01c();
+    mSlopeLine.RemoveFromList();
     mSecondCollider.func_ov000_020a4658();
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < func_020202a0(); slotIndex++) {
@@ -304,7 +304,7 @@ void UnkStruct_0214929c::InitSlopeLine() {
     mSlopeLine.func_0201b918(this, gSlopeLineByFacing[tableIndex], gSlopeLineByFacing[tableIndex + 1],
                              gSlopeLineByFacing[tableIndex + 2], gSlopeLineByFacing[tableIndex + 3]);
     mSlopeLine.mUnk_4e = 0x200;
-    mSlopeLine.func_0201c080();
+    mSlopeLine.AddToList();
     mHasSlopeLineAndCollider = 1;
 }
 
@@ -576,7 +576,7 @@ BOOL UnkStruct_0214929c::AdvanceNormalState() {
             mSlopeLineOffTimer = mSlopeLineOffTimer - 1;
         }
         if (mSlopeLineOffTimer == 1) {
-            mSlopeLine.func_0201c080();
+            mSlopeLine.AddToList();
         }
     }
     AdvanceCurrentFuncOrDefault();
@@ -609,7 +609,7 @@ s32 UnkStruct_0214929c::Release() {
         data_ov000_020ca280 = data_ov000_020ca280 - 1;
     }
     if (mHasSlopeLineAndCollider != 0) {
-        mSlopeLine.func_0201c01c();
+        mSlopeLine.RemoveFromList();
         mSecondCollider.func_ov000_020a4658();
     }
     return 1;

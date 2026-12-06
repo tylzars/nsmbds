@@ -117,12 +117,12 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
     s8 stepCopy = mCurrentFuncStep;
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;
-        mBounds.func_0201c080();
+        mBounds.AddToList();
         mPitchOffset = 0;
         mWaveAngle = 0;
         mWasKindOneContact = 0;
     } else if (stepCopy == -1) {
-        mBounds.func_0201c01c();
+        mBounds.RemoveFromList();
     } else {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
@@ -273,7 +273,7 @@ s32 MHole::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_9c.mUnk_04 = -0x4000;
-    mBounds.func_0201bd60(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
+    mBounds.SetupFromArgs(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
     mUnk_120.func_ov000_020a47a0(this, &gMHoleColliderParams, 0);
     mUnk_120.func_ov000_020a46bc();
     mPitchOffset = 0;
@@ -308,7 +308,7 @@ s32 MHole::DrawObject() {
 }
 
 s32 MHole::Release() {
-    mBounds.func_0201c01c();
+    mBounds.RemoveFromList();
     return TRUE;
 }
 

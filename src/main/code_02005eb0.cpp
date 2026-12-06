@@ -51,7 +51,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     data_02085a18 = param_3;
     data_02085a14 = param_4;
     data_02085a4c = param_5;
-    b = func_0201f53c(param_3, param_4, param_5);
+    b = ComputeFlatItemIndex(param_3, param_4, param_5);
     n = 0;
     if (param_7 & 1) {
         n++;
@@ -99,7 +99,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
 u32 func_0200693c(void) {
     u32 r;
 
-    r = func_020442b0((u32 *) &data_02085a70);
+    r = AdvanceRandomState((u32 *) &data_02085a70);
     data_02085a54 += 1;
     return r;
 }

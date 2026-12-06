@@ -556,7 +556,7 @@ void TouchButton::StartGrowThenPulseWithBurst() {
         a.func_02045c28(0x800);
         c.func_02045c28(0x800);
         UnkStruct_020030d8 velocity = b.func_02045ff4(&a.mUnk_04);
-        u32 randomBits = func_020442b0(&data_0208b5e8.mUnk_00) & 0x7fffffff;
+        u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
 }
@@ -923,7 +923,7 @@ void TouchButton::StartPulseWithBurst() {
         a.func_02045c28(0x800);
         c.func_02045c28(0x800);
         UnkStruct_020030d8 velocity = b.func_02045ff4(&a.mUnk_04);
-        u32 randomBits = func_020442b0(&data_0208b5e8.mUnk_00) & 0x7fffffff;
+        u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
 }

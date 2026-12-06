@@ -124,7 +124,7 @@ void UnkStruct_02178464::ReactToStomp() {
     v1.y += 0x10000;
     func_02022244(v1);
     func_ov069_02177b84();
-    mUnk_5a4.func_0201c01c();
+    mUnk_5a4.RemoveFromList();
     mUnk_120.func_ov000_020a4658();
     func_ov000_02099884(1);
 }
@@ -132,7 +132,7 @@ void UnkStruct_02178464::ReactToStomp() {
 void UnkStruct_02178464::ReactToPowerThreeContact() {
     func_ov069_02177c08();
     if (mUnk_6f8 == 0) {
-        mUnk_5a4.func_0201c01c();
+        mUnk_5a4.RemoveFromList();
     } else {
         mUnk_61c.func_ov000_020ab350();
     }
@@ -146,7 +146,7 @@ void UnkStruct_02178464::ReactToProjectile() {}
 
 void UnkStruct_02178464::ReactToBlueShellSlide() {
     if (mUnk_6f8 == 0) {
-        mUnk_5a4.func_0201c01c();
+        mUnk_5a4.RemoveFromList();
     } else {
         mUnk_61c.func_ov000_020ab350();
     }
@@ -154,7 +154,7 @@ void UnkStruct_02178464::ReactToBlueShellSlide() {
 }
 
 void UnkStruct_02178464::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    mUnk_5a4.func_0201c01c();
+    mUnk_5a4.RemoveFromList();
     mUnk_61c.func_ov000_020ab350();
     UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
 }
@@ -172,9 +172,9 @@ void UnkStruct_02178464::func_ov069_02177c08() {
     }
     mUnk_6f8 = 0;
     mUnk_61c.func_ov000_020ab350();
-    mUnk_5a4.func_0201bc50(this, &data_ov069_02178444, &mScale);
+    mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
     mUnk_5a4.mUnk_51 = 1;
-    mUnk_5a4.func_0201c080();
+    mUnk_5a4.AddToList();
     mUnk_61c.func_ov000_020ab350();
 }
 
@@ -273,9 +273,9 @@ void UnkStruct_02178464::func_ov069_02177864() {
     }
     if (mUnk_6f8 == 0) {
         mUnk_61c.func_ov000_020ab350();
-        mUnk_5a4.func_0201bc50(this, &data_ov069_02178444, &mScale);
+        mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
         mUnk_5a4.mUnk_51 = 1;
-        mUnk_5a4.func_0201c080();
+        mUnk_5a4.AddToList();
     }
     Unk02178464Fn *v6 = mCurrentFuncEntry;
     BOOL e4 = v6 == &data_ov069_02178598;
@@ -319,7 +319,7 @@ void UnkStruct_02178464::func_ov069_02177718() {
     v5.y += 0x10000;
     func_02022244(v5);
     func_ov069_02177b84();
-    mUnk_5a4.func_0201c01c();
+    mUnk_5a4.RemoveFromList();
     mUnk_120.func_ov000_020a4658();
     func_ov000_02099884(1);
 }
@@ -1039,7 +1039,7 @@ BOOL UnkStruct_02178464::AdvanceNormalState() {
 
 s32 UnkStruct_02178464::Release() {
     if (mUnk_6f8 == 0) {
-        mUnk_5a4.func_0201c01c();
+        mUnk_5a4.RemoveFromList();
     } else {
         mUnk_61c.func_ov000_020ab350();
     }

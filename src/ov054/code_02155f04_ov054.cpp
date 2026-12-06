@@ -44,7 +44,7 @@ void UnkStruct_0216d298::func_ov054_021564c0(UnkStruct_021284e8 *a) {
         func_0201e744();
         return;
     }
-    func_0201e35c(data_0208b084, a->mUnk_11e);
+    SetSlotEntryById(data_0208b084, a->mUnk_11e);
     a->StartStopInPlaceAction();
 }
 

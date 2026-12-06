@@ -67,10 +67,10 @@ s32 UnkStruct_0201d9b8::func_0201d834(s32 a, s32 b, s32 c) {
     data_0208ae98 = 0x80000000;
     data_0208ae8c = mUnk_10;
     mUnk_10 = NULL;
-    y = (Unk0201cd7c *) data_0208ae94;
+    y = (Unk0201cd7c *) gListTail;
     mUnk_14 = NULL;
     for (; y != NULL; y = y->mUnk_08) {
-        if ((this->*data_0208ae9c)(y, a, b, c) != 0) {
+        if ((this->*gHandler)(y, a, b, c) != 0) {
             t = 0;
             if (f == 0) {
                 t = 1;
@@ -89,7 +89,7 @@ s32 UnkStruct_0201d9b8::func_0201d7a0(s32 a, s32 b, s32 c) {
     if (mUnk_14 != NULL) {
         data_0208ae8c = mUnk_14;
         if (mUnk_14->mUnk_52 != 0) {
-            if ((this->*data_0208ae9c)(mUnk_14, a, b, c) != 0) {
+            if ((this->*gHandler)(mUnk_14, a, b, c) != 0) {
                 return 1;
             }
         }
@@ -128,8 +128,8 @@ s32 UnkStruct_0201d9b8::func_0201d730() {
     return 0;
 }
 
-void func_0201d708(s32 a) {
-    data_0208ae9c = data_0208aea4[a];
+void SetHandler(s32 a) {
+    gHandler = gHandlers[a];
 }
 
 void UnkStruct_0201d9b8::func_0201d6f4(s16 a, u32 b) {
@@ -443,13 +443,13 @@ extern Unk0201c1e4Fn data_0203c5b0;
 extern Unk0201c1e4Fn data_0203c5a8;
 extern Unk0201c1e4Fn data_0203c5e0;
 
-UnkStruct_0201c0f4 *data_0208ae94;
+UnkStruct_0201c0f4 *gListTail;
 s32 data_0208ae98;
 Unk0201cd7c *data_0208ae8c;
-UnkStruct_0201c0f4 *data_0208ae90;
-Unk0201d174Fn data_0208ae9c;
+UnkStruct_0201c0f4 *gListHead;
+Unk0201d174Fn gHandler;
 
-Unk0201d174Fn data_0208aea4[3] = {data_0203c590, data_0203c598, data_0203c618};
+Unk0201d174Fn gHandlers[3] = {data_0203c590, data_0203c598, data_0203c618};
 
 Unk0208aebc data_0208aebc = {
     {
@@ -738,46 +738,46 @@ UnkStruct_0201c0f4::UnkStruct_0201c0f4() {
 }
 
 UnkStruct_0201c0f4::~UnkStruct_0201c0f4() {
-    func_0201c01c();
+    RemoveFromList();
 }
 
 void UnkStruct_0201c0f4::func_0201c0d8() {
-    mUnk_08 = 0;
-    mUnk_0c = 0;
+    mPrev = 0;
+    mNext = 0;
     mUnk_10 = 0;
     mUnk_51 = 0;
-    mUnk_52 = 0;
+    mLinked = 0;
 }
 
-void UnkStruct_0201c0f4::func_0201c080() {
-    if (mUnk_52 != 0) {
+void UnkStruct_0201c0f4::AddToList() {
+    if (mLinked != 0) {
         return;
     }
-    mUnk_08 = data_0208ae94;
-    data_0208ae94 = this;
-    if (mUnk_08 == 0) {
-        mUnk_0c = data_0208ae90;
-        data_0208ae90 = this;
+    mPrev = gListTail;
+    gListTail = this;
+    if (mPrev == 0) {
+        mNext = gListHead;
+        gListHead = this;
     } else {
-        mUnk_0c = mUnk_08->mUnk_0c;
-        mUnk_08->mUnk_0c = this;
+        mNext = mPrev->mNext;
+        mPrev->mNext = this;
     }
-    mUnk_52 = 1;
+    mLinked = 1;
 }
 
-void UnkStruct_0201c0f4::func_0201c01c() {
-    if (mUnk_52 == 0) {
+void UnkStruct_0201c0f4::RemoveFromList() {
+    if (mLinked == 0) {
         return;
     }
-    if (mUnk_08 != 0) {
-        mUnk_08->mUnk_0c = mUnk_0c;
+    if (mPrev != 0) {
+        mPrev->mNext = mNext;
     } else {
-        data_0208ae90 = mUnk_0c;
+        gListHead = mNext;
     }
-    if (mUnk_0c != 0) {
-        mUnk_0c->mUnk_08 = mUnk_08;
+    if (mNext != 0) {
+        mNext->mPrev = mPrev;
     } else {
-        data_0208ae94 = mUnk_08;
+        gListTail = mPrev;
     }
     func_0201c0d8();
 }
@@ -834,7 +834,7 @@ UnkStruct_020030e8::UnkStruct_020030e8() {
     mUnk_50 = 0;
 }
 
-void UnkStruct_020030e8::func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
+void UnkStruct_020030e8::SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
                                        const UnkStruct_02039208 *i) {
     mUnk_04 = a;
     if (i == 0) {
@@ -856,7 +856,7 @@ void UnkStruct_020030e8::func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
     RefreshPointsFromOwner();
 }
 
-void UnkStruct_020030e8::func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c) {
+void UnkStruct_020030e8::SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c) {
     mUnk_04 = a;
     if (c == 0) {
         mUnk_58.mUnk_04 = b->mUnk_00;

@@ -191,7 +191,7 @@ void func_02024b7c(void) {
         data_0203d2b0 = 0x147;
     } else {
         func_0202337c(0);
-        func_02018ac0();
+        InitTextRendering();
         reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
         GX_DispOn();
         reg_GXS_DB_DISPCNT |= 0x10000;

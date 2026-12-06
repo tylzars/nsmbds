@@ -66,9 +66,9 @@ s32 UnkStruct_02181f44::TryInitOnCreate() {
         } else {
             data_ov088_02181f0c[i].mAngle = mUnk_9c.mUnk_08;
         }
-        mUnk_3f4[i].func_0201bc50(this, &data_ov088_02181f0c[i], &v2);
+        mUnk_3f4[i].SetupFromRecord(this, &data_ov088_02181f0c[i], &v2);
         mUnk_3f4[i].mUnk_50 = 1;
-        mUnk_3f4[i].func_0201c080();
+        mUnk_3f4[i].AddToList();
     }
     mUnk_558 = ((((s64) v2.x << 16) + 0x800) >> 12);
     mUnk_550[0] = -mUnk_558;

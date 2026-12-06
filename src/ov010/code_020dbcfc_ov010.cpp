@@ -48,7 +48,7 @@ BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         ((UnkStruct_02132378 *) this)->StartScaleShrink();
-        mLine.func_0201c01c();
+        mLine.RemoveFromList();
     } else if (step == -1) {
         mOffsetX = 0;
         mVelocityX = 0;
@@ -74,7 +74,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
     step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mLine.func_0201c080();
+        mLine.AddToList();
     } else if (step != -1) {
         fromIndex = mUnk_2bd & 1;
         currentOffset = mOffsetX;
@@ -144,8 +144,8 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     mUnk_8c.x = halfLength;
     mUnk_8c.y = 0;
     mUnk_8c.z = 0;
-    mLine.func_0201bd60(this, halfLength, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
-    mLine.func_0201c080();
+    mLine.SetupFromArgs(this, halfLength, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
+    mLine.AddToList();
     s32 limitUnits = (params & 0xf00) >> 8;
     u32 startLimitIndex = (params & 0x10000) >> 16;
     mStartLimitIndex = startLimitIndex;
@@ -205,7 +205,7 @@ s32 HorizontalQuadMover::DrawObject() {
 }
 
 s32 HorizontalQuadMover::Release() {
-    mLine.func_0201c01c();
+    mLine.RemoveFromList();
     return 1;
 }
 

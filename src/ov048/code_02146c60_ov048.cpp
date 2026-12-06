@@ -201,8 +201,8 @@ s32 UnkStruct_021487fc::TryInitOnCreate() {
     mUnk_5a1 = func_ov048_021473b0();
     mCurrentFunc = 0;
     SetCurrentFunc((Unk021487fcFn) &UnkStruct_021487fc::func_ov048_021470b4, 0);
-    mUnk_51c.func_0201bd60(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
-    mUnk_51c.func_0201c080();
+    mUnk_51c.SetupFromArgs(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
+    mUnk_51c.AddToList();
     return 1;
 }
 
@@ -232,7 +232,7 @@ s32 UnkStruct_021487fc::DrawObject() {
 }
 
 s32 UnkStruct_021487fc::Release() {
-    mUnk_51c.func_0201c01c();
+    mUnk_51c.RemoveFromList();
     return 1;
 }
 

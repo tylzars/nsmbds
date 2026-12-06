@@ -192,7 +192,7 @@ void func_020133a4(void) {
         data_0203bd30 = 0;
     } else {
         func_02004d90(0);
-        func_02018ac0();
+        InitTextRendering();
         data_02088f48.mUnk_00.mLevel[0] = 0x1000;
         data_02088f48.mUnk_00.mLevel[1] = 0x1000;
         r = func_02013050(&data_02088bdc.mUnk_33c);

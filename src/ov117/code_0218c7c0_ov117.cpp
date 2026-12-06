@@ -51,7 +51,7 @@ s32 UnkStruct_0218def4::DrawObject() {
 }
 
 BOOL func_ov117_0218c88c(void) {
-    func_0200b83c(0x18);
+    LoadFileTableToObjVramOnce(0x18);
     return TRUE;
 }
 

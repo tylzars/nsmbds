@@ -49,7 +49,7 @@ void Kuruma4::func_ov096_02186ab8() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        v1->mUnk_00.func_0201bd60(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
+        v1->mUnk_00.SetupFromArgs(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
         s32 v3 = mUnk_5c.y;
         s32 v4 = mUnk_5c.x;
         v1->mUnk_70.mUnk_04 = v4;
@@ -65,7 +65,7 @@ void Kuruma4::func_ov096_02186a7c() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        v1->mUnk_00.func_0201c01c();
+        v1->mUnk_00.RemoveFromList();
         v1++;
     } while (v1 < v2);
 }
@@ -178,7 +178,7 @@ void Kuruma4::func_ov096_02186654() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        v1->mUnk_00.func_0201c01c();
+        v1->mUnk_00.RemoveFromList();
         v1++;
     } while (v1 < v2);
 }
@@ -187,7 +187,7 @@ void Kuruma4::func_ov096_02186618() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        v1->mUnk_00.func_0201c080();
+        v1->mUnk_00.AddToList();
         v1++;
     } while (v1 < v2);
 }

@@ -53,13 +53,13 @@ public:
     virtual void RefreshPointsFromOwner();
     virtual void CarryRidersAlongLine();
     virtual void func_v4();
-    void func_0201c01c();
-    void func_0201c080();
+    void RemoveFromList();
+    void AddToList();
     void func_0201c0d8();
 
     /* 0x04 */ UnkStruct_020a0edc *mUnk_04;
-    /* 0x08 */ UnkStruct_0201c0f4 *mUnk_08;
-    /* 0x0c */ UnkStruct_0201c0f4 *mUnk_0c;
+    /* 0x08 */ UnkStruct_0201c0f4 *mPrev;
+    /* 0x0c */ UnkStruct_0201c0f4 *mNext;
     /* 0x10 */ Unk0201b0e8B *mUnk_10;
     /* 0x14 */ UnkStruct_020030d8 mUnk_14;
     /* 0x20 */ UnkStruct_020030d8 mUnk_20;
@@ -71,7 +71,7 @@ public:
     /* 0x4e */ u16 mUnk_4e;
     /* 0x50 */ u8 mUnk_50;
     /* 0x51 */ u8 mUnk_51;
-    /* 0x52 */ u8 mUnk_52;
+    /* 0x52 */ u8 mLinked;
     /* 0x53 */ u8 mUnk_53;
     /* 0x54 */ u8 mUnk_54;
     /* 0x55 */ u8 mUnk_55;
@@ -129,8 +129,8 @@ public:
     void func_0201bc00(s32 a);
     void func_0201bc18(s32 a);
     void func_0201bc30(s32 a, s32 b);
-    void func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c);
-    void func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
+    void SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c);
+    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
                        const UnkStruct_02039208 *i);
 
     /* 0x58 */ UnkStruct_020030d8 mUnk_58;
@@ -194,13 +194,13 @@ class UnkStruct_0200b39c {
 public:
     void func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
     void func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
-    s32 func_0200b44c();
-    void func_0200b510(void *a, s32 b, u8 c, s32 d, u16 e);
+    s32 AdvanceEntryTable();
+    void SetupEntryTable(void *a, s32 b, u8 c, s32 d, u16 e);
 
     /* 0x00 */ Unk0200b44cA *mTable;
     /* 0x04 */ s32 mTableChoice;
     /* 0x08 */ s32 mEntryRemaining;
-    /* 0x0c */ s32 mUnk_0c;
+    /* 0x0c */ s32 mEntryRemainingPerCall;
     /* 0x10 */ u16 mTableIndex;
     /* 0x12 */ u16 mTableCount;
     /* 0x14 */ u8 mFlags;

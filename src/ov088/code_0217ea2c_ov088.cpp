@@ -86,7 +86,7 @@ void AJiku::func_ov088_0217f0e4() {
     UnkStruct_020030e8 *v1 = mUnk_4c8;
     UnkStruct_020030e8 *v2 = v1 + 4;
     do {
-        v1->func_0201bd60(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
+        v1->SetupFromArgs(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
         v1++;
     } while (v1 < v2);
 }
@@ -95,7 +95,7 @@ void AJiku::func_ov088_0217f0b0() {
     UnkStruct_020030e8 *v1 = mUnk_4c8;
     UnkStruct_020030e8 *v2 = v1 + 4;
     do {
-        v1->func_0201c01c();
+        v1->RemoveFromList();
         v1++;
     } while (v1 < v2);
 }
@@ -144,7 +144,7 @@ void AJiku::func_ov088_0217eeb4() {
     UnkStruct_020030e8 *v1 = mUnk_4c8;
     UnkStruct_020030e8 *v2 = v1 + 4;
     do {
-        v1->func_0201c01c();
+        v1->RemoveFromList();
         v1++;
     } while (v1 < v2);
 }
@@ -153,7 +153,7 @@ void AJiku::func_ov088_0217ee80() {
     UnkStruct_020030e8 *v1 = mUnk_4c8;
     UnkStruct_020030e8 *v2 = v1 + 4;
     do {
-        v1->func_0201c080();
+        v1->AddToList();
         v1++;
     } while (v1 < v2);
 }

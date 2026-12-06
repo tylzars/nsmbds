@@ -10,7 +10,7 @@
 #include "code_02055adc.h"
 
 s16 data_0203c30c = -1;
-u8 data_0203c310[388] = {
+u8 gGlyphWidthTable[388] = {
     0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9,
     0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9,
     0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9,
@@ -29,9 +29,9 @@ u8 data_0203c310[388] = {
     0x9, 0x8, 0x8, 0x9, 0x9, 0x8, 0x8, 0x8, 0x8, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x8,
     0x9, 0x9, 0x8, 0x9, 0x8, 0x9, 0x8, 0x8, 0x9, 0x9, 0x8, 0x8, 0x4, 0x8, 0x8, 0x9, 0x9, 0x9, 0x9, 0x9};
 const u8 data_020267c4[8] = {0xf2, 0xf4, 0xf6, 0xf8, 0xfa, 0xfc, 0xfe, 0x0};
-const u32 data_020267cc[2] = {0xffffffff, 0xdddddddd};
+const u32 gGlyphMasks[2] = {0xffffffff, 0xdddddddd};
 const u16 data_020267d4[4] = {0x0, 0x14, 0x25, 0x36};
-const u16 data_020267dc[388] = {
+const u16 gGlyphCodes[388] = {
     0x3042, 0x3044, 0x3046, 0x3048, 0x304a, 0x304b, 0x304c, 0x304d, 0x304e, 0x304f, 0x3050, 0x3051, 0x3052, 0x3053,
     0x3054, 0x3055, 0x3056, 0x3057, 0x3058, 0x3059, 0x305a, 0x305b, 0x305c, 0x305d, 0x305e, 0x305f, 0x3060, 0x3061,
     0x3062, 0x3064, 0x3065, 0x3066, 0x3067, 0x3068, 0x3069, 0x306a, 0x306b, 0x306c, 0x306d, 0x306e, 0x306f, 0x3070,
@@ -63,7 +63,7 @@ const u16 data_020267dc[388] = {
 
 #pragma thumb on
 
-void func_02018ac0(void) {
+void InitTextRendering(void) {
     s32 a;
     void *b;
     if (data_0203bcd4 == 0x4a) {
@@ -72,138 +72,140 @@ void func_02018ac0(void) {
         a = 0x3c;
     }
     b = func_02044a6c(a << 6);
-    data_0208ae50 = (u32 *) b;
-    data_0208ae34 = OFFSET_PTR(u32, b, a * 32);
-    data_0208ae30 = data_0203c310;
-    func_02018a88(func_020087f0(0xca01));
-    func_02018aa4(func_020087f0(0xca05));
+    gTopLineBuffer = (u32 *) b;
+    gBottomLineBuffer = OFFSET_PTR(u32, b, a * 32);
+    gGlyphWidths = gGlyphWidthTable;
+    FreeAndSetFontData(func_020087f0(0xca01));
+    FreeAndSetTextData(func_020087f0(0xca05));
 }
 
-void func_02018aa4(void *a) {
-    if (data_0208ae48 != 0) {
-        func_020087c0(data_0208ae48);
+void FreeAndSetTextData(void *textData) {
+    if (gTextData != 0) {
+        func_020087c0(gTextData);
     }
-    data_0208ae48 = a;
+    gTextData = textData;
 }
 
-void func_02018a88(void *a) {
-    if (data_0208ae4c != 0) {
-        func_020087c0(data_0208ae4c);
+void FreeAndSetFontData(void *fontData) {
+    if (gFontData != 0) {
+        func_020087c0(gFontData);
     }
-    data_0208ae4c = a;
+    gFontData = fontData;
 }
 
-void func_02018a3c(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g) {
-    func_02018a14(a, b, c, d, e, f, g);
-    MIi_CpuClear16(data_0208ae20, d, 0x800);
+void SetupTextTargetsAndClearMap(u8 *tileData, u16 blankIndex, u32 entryNibble, u16 *screenMap, u16 offset,
+                                 u8 widthTiles, u8 lineCount) {
+    SetTextTargets(tileData, blankIndex, entryNibble, screenMap, offset, widthTiles, lineCount);
+    MIi_CpuClear16(gBlankTileIndex, screenMap, 0x800);
     data_0203c30c = -1;
     data_0208ae08 = 0;
     data_0208ae0c = 0;
 }
 
-void func_02018a14(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g) {
-    func_020189d8(a, b);
-    data_0208ae24 = c << 12;
-    func_020189a8(d, e, f, g);
+void SetTextTargets(u8 *tileData, u16 blankIndex, u32 entryNibble, u16 *screenMap, u16 offset, u8 widthTiles,
+                    u8 lineCount) {
+    SetTileTarget(tileData, blankIndex);
+    gMapEntryBits = entryNibble << 12;
+    SetScreenMapTarget(screenMap, offset, widthTiles, lineCount);
 }
 
-void func_020189d8(u8 *a, u16 b) {
-    data_0208ae44 = a;
-    data_0208ae20 = b;
-    data_0208ae1c = b + 1;
-    MIi_CpuClear32(0, a + b * 32, 0x20);
-    data_0208ae28 = 0;
+void SetTileTarget(u8 *tileData, u16 blankIndex) {
+    gTileData = tileData;
+    gBlankTileIndex = blankIndex;
+    gFirstTextTileIndex = blankIndex + 1;
+    MIi_CpuClear32(0, tileData + blankIndex * 32, 0x20);
+    gTileCursor = 0;
 }
 
-void func_020189a8(u16 *a, u32 b, u8 c, u8 d) {
-    data_0208ae38 = a;
-    data_0208ae3c = a + b;
-    data_0208ae10 = c;
-    data_0208ae14 = d;
+void SetScreenMapTarget(u16 *screenMap, u32 offset, u8 widthTiles, u8 lineCount) {
+    gScreenMap = screenMap;
+    gScreenMapAtOffset = screenMap + offset;
+    gLineWidthTiles = widthTiles;
+    gLineCount = lineCount;
 }
 
-void func_02018978(u16 *a, u8 b, s32 c) {
+void ClearScreenMapRows(u16 *screenMap, u8 widthTiles, s32 lineCount) {
     s32 i;
-    for (i = 0; i < c; i++) {
-        u8 d = b * 2;
-        MIi_CpuClear16(data_0208ae20, a, d);
-        a += 0x20;
+    for (i = 0; i < lineCount; i++) {
+        u8 byteCount = widthTiles * 2;
+        MIi_CpuClear16(gBlankTileIndex, screenMap, byteCount);
+        screenMap += 0x20;
     }
 }
 
-u16 func_02018974(void) {
+u16 GetFallbackGlyphIndex(void) {
     return 0xeb;
 }
 
-void func_020188d0(Unk02088850 *a, Unk020188d0 *b) {
-    s32 d;
-    u8 c;
+void ConvertTextToGlyphs(Unk02088850 *text, Unk020188d0 *out) {
+    s32 count;
+    u8 width;
     s32 i;
-    if (a == 0) {
-        b->mUnk_14 = 0;
-        b->mUnk_15 = 0;
+    if (text == 0) {
+        out->mUnk_14 = 0;
+        out->mUnk_15 = 0;
         return;
     }
-    d = a->mUnk_01;
-    c = 0;
-    for (i = 0; i < d; i++) {
+    count = text->mUnk_01;
+    width = 0;
+    for (i = 0; i < count; i++) {
         s32 j = 0;
-        u16 e = a->mUnk_02.mUnk_00[i];
-        const u16 *t;
-        if (e == 0xff01 || e == 0xff1f) {
-            e = (e & 0xff) + 0x20;
+        u16 code = text->mUnk_02.mUnk_00[i];
+        const u16 *codeCursor;
+        if (code == 0xff01 || code == 0xff1f) {
+            code = (code & 0xff) + 0x20;
         }
-        t = data_020267dc;
-        while (j < 0x184 && e != *t) {
-            t++;
+        codeCursor = gGlyphCodes;
+        while (j < 0x184 && code != *codeCursor) {
+            codeCursor++;
             j++;
         }
         if (j >= 0x184) {
-            b->mUnk_00[i] = func_02018974();
+            out->mUnk_00[i] = GetFallbackGlyphIndex();
         } else {
-            b->mUnk_00[i] = j;
+            out->mUnk_00[i] = j;
         }
-        c += data_0208ae30[b->mUnk_00[i]];
+        width += gGlyphWidths[out->mUnk_00[i]];
     }
-    b->mUnk_14 = d;
-    b->mUnk_15 = c;
+    out->mUnk_14 = count;
+    out->mUnk_15 = width;
 }
 
-void func_02018884(u8 a) {
-    s32 b;
-    data_0208ae18 = a;
-    data_0208ae2c = 0;
+void ResetGlyphBuffers(u8 pixelOffset) {
+    s32 wordCount;
+    gPixelOffset = pixelOffset;
+    gBufferIndex = 0;
     if (data_0203bcd4 == 0x4a) {
-        b = 0x1d;
+        wordCount = 0x1d;
     } else {
-        b = 0x3c;
+        wordCount = 0x3c;
     }
-    b <<= 5;
-    MIi_CpuClear32(0, data_0208ae50, b);
-    MIi_CpuClear32(0, data_0208ae34, b);
+    wordCount <<= 5;
+    MIi_CpuClear32(0, gTopLineBuffer, wordCount);
+    MIi_CpuClear32(0, gBottomLineBuffer, wordCount);
 }
 
-u32 func_0201883c(u16 *a) {
-    u32 b = 0;
+u32 GetTextWidth(u16 *text) {
+    u32 width = 0;
     while (1) {
-        u16 c = *a;
-        switch (c) {
+        u16 code = *text;
+        switch (code) {
             case 0xfe:
-                b += func_020187d0(a + 1);
-                a += a[1] & 0xff;
+                width += GetCommandWidth(text + 1);
+                text += text[1] & 0xff;
                 break;
             case 0xfd:
             case 0xff:
-                return b;
+                return width;
             default:
-                b += data_0208ae30[c];
-                a++;
+                width += gGlyphWidths[code];
+                text++;
                 break;
         }
     }
 }
 
-u32 func_020187d0(u16 *a) {
+u32 GetCommandWidth(u16 *a) {
     u16 c = a[1];
     switch (a[0] >> 8) {
         case 1:
@@ -215,14 +217,14 @@ u32 func_020187d0(u16 *a) {
                 if (k == 0) {
                     e = 0;
                 }
-                func_020188d0(e, &d);
+                ConvertTextToGlyphs(e, &d);
                 return d.mUnk_15;
             }
             return 0;
 
         case 2: {
             u8 f = data_020267c4[c];
-            u8 *s = data_0208ae30;
+            u8 *s = gGlyphWidths;
             return s[f] + (s + f)[1];
         }
     }
@@ -230,30 +232,30 @@ u32 func_020187d0(u16 *a) {
     return 0;
 }
 
-u32 func_0201877c(u8 a) {
-    func_02018884(a);
+u32 AppendLineGlyphs(u8 pixelOffset) {
+    ResetGlyphBuffers(pixelOffset);
     while (1) {
-        u16 *b = data_0208ae40;
-        u16 c = *b;
-        switch (c) {
+        u16 *position = gTextPos;
+        u16 code = *position;
+        switch (code) {
             case 0xff:
                 return 1;
             case 0xfe:
-                func_020186f0(b + 1);
-                data_0208ae40 += data_0208ae40[1] & 0xff;
+                AppendCommandGlyphs(position + 1);
+                gTextPos += gTextPos[1] & 0xff;
                 break;
             case 0xfd:
-                data_0208ae40 = b + 1;
+                gTextPos = position + 1;
                 return 0;
             default:
-                func_020185c0(c, data_0208ae08);
-                data_0208ae40++;
+                AppendGlyph(code, data_0208ae08);
+                gTextPos++;
                 break;
         }
     }
 }
 
-void func_020186f0(u16 *a) {
+void AppendCommandGlyphs(u16 *a) {
     u16 c = a[1];
     switch (a[0] >> 8) {
         case 1:
@@ -265,81 +267,81 @@ void func_020186f0(u16 *a) {
                 if ((k = *((volatile u8 *) (&e->mUnk_1d))) == 0) {
                     e = 0;
                 }
-                func_020188d0(e, &d);
+                ConvertTextToGlyphs(e, &d);
                 for (i = 0; i < d.mUnk_14; i++) {
-                    func_020185c0(d.mUnk_00[i], data_0208ae08);
+                    AppendGlyph(d.mUnk_00[i], data_0208ae08);
                 }
             }
             break;
 
         case 2: {
             u8 f = data_020267c4[c];
-            func_020185c0(f, data_0208ae08);
-            func_020185c0((u8) (f + 1), data_0208ae08);
+            AppendGlyph(f, data_0208ae08);
+            AppendGlyph((u8) (f + 1), data_0208ae08);
             break;
         }
     }
 }
 
-void func_020185c0(u32 a, u32 b) {
-    u32 c = data_020267cc[b & 1];
-    u32 *d = OFFSET_PTR(u32, data_0208ae4c, ((a & 0x1f) + (a & 0x1e0) * 2) << 5);
-    u32 *e = OFFSET_PTR(u32, d, 0x400);
+void AppendGlyph(u32 glyph, u32 maskSelect) {
+    u32 mask = gGlyphMasks[maskSelect & 1];
+    u32 *topSource = OFFSET_PTR(u32, gFontData, ((glyph & 0x1f) + (glyph & 0x1e0) * 2) << 5);
+    u32 *bottomSource = OFFSET_PTR(u32, topSource, 0x400);
     s32 i = 0;
-    u32 g;
-    u32 h;
-    u32 f;
-    f = data_0208ae18;
-    g = f * 4;
-    h = (8 - f) * 4;
+    u32 shiftLeft;
+    u32 shiftRight;
+    u32 pixelOffset;
+    pixelOffset = gPixelOffset;
+    shiftLeft = pixelOffset * 4;
+    shiftRight = (8 - pixelOffset) * 4;
     for (; i < 8; i++) {
-        u32 j = *d & c;
-        u32 k = *e & c;
-        if (f == 0) {
-            data_0208ae50[data_0208ae2c] = j;
-            data_0208ae34[data_0208ae2c] = k;
+        u32 topBits = *topSource & mask;
+        u32 bottomBits = *bottomSource & mask;
+        if (pixelOffset == 0) {
+            gTopLineBuffer[gBufferIndex] = topBits;
+            gBottomLineBuffer[gBufferIndex] = bottomBits;
         } else {
-            data_0208ae50[data_0208ae2c] |= j << g;
-            j >>= h;
-            data_0208ae50[data_0208ae2c + 8] = j;
-            data_0208ae34[data_0208ae2c] |= k << g;
-            k >>= h;
-            data_0208ae34[data_0208ae2c + 8] = k;
+            gTopLineBuffer[gBufferIndex] |= topBits << shiftLeft;
+            topBits >>= shiftRight;
+            gTopLineBuffer[gBufferIndex + 8] = topBits;
+            gBottomLineBuffer[gBufferIndex] |= bottomBits << shiftLeft;
+            bottomBits >>= shiftRight;
+            gBottomLineBuffer[gBufferIndex + 8] = bottomBits;
         }
-        d++;
-        e++;
-        data_0208ae2c++;
+        topSource++;
+        bottomSource++;
+        gBufferIndex++;
     }
-    data_0208ae2c -= 8;
+    gBufferIndex -= 8;
     {
-        s32 l = f + data_0208ae30[a];
-        if (l >= 8) {
-            data_0208ae2c += l & ~7;
+        s32 endOffset = pixelOffset + gGlyphWidths[glyph];
+        if (endOffset >= 8) {
+            gBufferIndex += endOffset & ~7;
         }
-        data_0208ae18 = l & 7;
+        gPixelOffset = endOffset & 7;
     }
 }
 
-void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e) {
-    u8 *f = (u8 *) data_0208ae48 + 0x20;
+void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 alignment, u8 maskSelect) {
+    u8 *f = (u8 *) gTextData + 0x20;
     s32 m;
     u16 n2;
-    data_0208ae40 = (u16 *) (*((u32 *) (f + a * 8 + 16)) + (u32) (f + *((u32 *) (f + 4)) + 8));
-    data_0203c30c = a;
-    data_0208ae08 = e;
-    func_02018978(data_0208ae3c, data_0208ae10, data_0208ae14);
+    gTextPos = (u16 *) (*((u32 *) (f + textIndex * 8 + 16)) + (u32) (f + *((u32 *) (f + 4)) + 8));
+    data_0203c30c = textIndex;
+    data_0208ae08 = maskSelect;
+    ClearScreenMapRows(gScreenMapAtOffset, gLineWidthTiles, gLineCount);
     do {
         u32 h;
         s32 l;
         u16 *g;
         s32 j;
         s32 k;
-        MIi_CpuClear32(0, data_0208ae44 + (data_0208ae1c + b << 5), data_0208ae10 << 6);
-        g = data_0208ae3c;
-        g += c;
-        h = data_0208ae24 | data_0208ae1c + b;
+        MIi_CpuClear32(0, gTileData + (gFirstTextTileIndex + tileOffset << 5), gLineWidthTiles << 6);
+        g = gScreenMapAtOffset;
+        g += mapOffset;
+        h = gMapEntryBits | gFirstTextTileIndex + tileOffset;
         j = 0;
-        n2 = data_0208ae10;
+        n2 = gLineWidthTiles;
         for (; j < n2; j++) {
             g[0] = h;
             g[0x20] = h + n2;
@@ -347,103 +349,103 @@ void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e) {
             h++;
         }
 
-        l = func_0201883c(data_0208ae40);
-        if (d == 1) {
-            k = data_0208ae10 * 8 - l >> 1;
+        l = GetTextWidth(gTextPos);
+        if (alignment == 1) {
+            k = gLineWidthTiles * 8 - l >> 1;
         } else {
             k = 0;
         }
-        m = func_0201877c(k & 7);
-        f = data_0208ae44 + ((k >> 3) + (data_0208ae1c + b) << 5);
+        m = AppendLineGlyphs(k & 7);
+        f = gTileData + ((k >> 3) + (gFirstTextTileIndex + tileOffset) << 5);
         j = l + (k & 7) + 7 >> 3 << 5;
-        MIi_CpuCopy32(data_0208ae50, f, j);
-        f += data_0208ae10 * 32;
-        MIi_CpuCopy32(data_0208ae34, f, j);
-        b = b + data_0208ae10 * 2;
-        c = c + 0x40;
+        MIi_CpuCopy32(gTopLineBuffer, f, j);
+        f += gLineWidthTiles * 32;
+        MIi_CpuCopy32(gBottomLineBuffer, f, j);
+        tileOffset = tileOffset + gLineWidthTiles * 2;
+        mapOffset = mapOffset + 0x40;
     } while (m == 0);
-    data_0208ae28 = b;
+    gTileCursor = tileOffset;
 }
 
-void Unk02088850::func_020183c0(u8 *b, s32 c, u32 d, u32 e) {
+void Unk02088850::RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect) {
     Unk020188d0 f;
     s32 g;
     s32 i;
     u8 *h;
     u32 j;
-    MIi_CpuClear32(0, b, c << 6);
-    func_020188d0(this, &f);
+    MIi_CpuClear32(0, tiles, widthTiles << 6);
+    ConvertTextToGlyphs(this, &f);
     if (f.mUnk_14 != 0) {
-        if (d == 1) {
-            g = (c * 8 - f.mUnk_15) >> 1;
+        if (alignment == 1) {
+            g = (widthTiles * 8 - f.mUnk_15) >> 1;
         } else {
             g = 0;
         }
-        func_02018884(g & 7);
+        ResetGlyphBuffers(g & 7);
         for (i = 0; i < f.mUnk_14; i++) {
-            func_020185c0(f.mUnk_00[i], e);
+            AppendGlyph(f.mUnk_00[i], maskSelect);
         }
-        h = b + ((g >> 3) << 5);
+        h = tiles + ((g >> 3) << 5);
         j = ((f.mUnk_15 + (g & 7) + 7) >> 3) << 5;
-        MIi_CpuCopy32(data_0208ae50, h, j);
-        h += c * 32;
-        MIi_CpuCopy32(data_0208ae34, h, j);
+        MIi_CpuCopy32(gTopLineBuffer, h, j);
+        h += widthTiles * 32;
+        MIi_CpuCopy32(gBottomLineBuffer, h, j);
     }
 }
 
-void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e) {
+void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u32 alignment, u8 maskSelect) {
     u16 *f;
     u32 g;
     s32 i;
-    Unk02088850 *j = OFFSET_PTR(Unk02088850, data_02088850, a * 30);
+    Unk02088850 *j = OFFSET_PTR(Unk02088850, data_02088850, entryIndex * 30);
     if (j->mUnk_1d == 0) {
-        j = (Unk02088850 *) ((vu32) (a * 30 + data_02088850));
+        j = (Unk02088850 *) ((vu32) (entryIndex * 30 + data_02088850));
         j = 0;
     }
-    j->func_020183c0(data_0208ae44 + (data_0208ae1c + data_0208ae28 << 5), c, d, e);
-    f = data_0208ae38 + b;
-    g = data_0208ae24 | data_0208ae1c + data_0208ae28;
-    for (i = 0; i < c; i++) {
+    j->RenderTextToTiles(gTileData + (gFirstTextTileIndex + gTileCursor << 5), widthTiles, alignment, maskSelect);
+    f = gScreenMap + mapOffset;
+    g = gMapEntryBits | gFirstTextTileIndex + gTileCursor;
+    for (i = 0; i < widthTiles; i++) {
         f[0] = g;
-        f[0x20] = g + c;
+        f[0x20] = g + widthTiles;
         f++;
         g++;
     }
-    data_0208ae28 += c * 2;
+    gTileCursor += widthTiles * 2;
 }
 
-void Unk02088850::func_02018220(s32 b, s32 c, s32 d, u8 e) {
+void Unk02088850::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect) {
     Unk020188d0 f;
-    func_020188d0(this, &f);
+    ConvertTextToGlyphs(this, &f);
     if (f.mUnk_14 != 0) {
         s32 g;
         s32 i;
         s32 j;
         u8 *p;
-        if (d == 1) {
+        if (alignment == 1) {
             g = (0x60 - f.mUnk_15) >> 1;
         } else {
             g = 3;
         }
-        func_02018884(g & 7);
+        ResetGlyphBuffers(g & 7);
         i = g >> 3;
-        data_0208ae2c += (u32) i << 3;
+        gBufferIndex += (u32) i << 3;
         for (i = 0; i < f.mUnk_14; i++) {
-            func_020185c0(f.mUnk_00[i], *(volatile u8 *) &e);
+            AppendGlyph(f.mUnk_00[i], *(volatile u8 *) &maskSelect);
         }
-        if (b != 1) {
-            p = (u8 *) HW_OBJ_VRAM + (data_020267d4[c] << 7);
+        if (destination != 1) {
+            p = (u8 *) HW_OBJ_VRAM + (data_020267d4[slot] << 7);
             for (j = 0; j < 3; j++) {
-                MIi_CpuCopy32(data_0208ae50 + j * 32, p, 0x80);
-                MIi_CpuCopy32(data_0208ae34 + j * 32, p + 0x80, 0x80);
+                MIi_CpuCopy32(gTopLineBuffer + j * 32, p, 0x80);
+                MIi_CpuCopy32(gBottomLineBuffer + j * 32, p + 0x80, 0x80);
                 p += 0x100;
             }
         }
-        if (b != 0) {
-            p = (u8 *) HW_DB_OBJ_VRAM + (data_020267d4[c] << 7);
+        if (destination != 0) {
+            p = (u8 *) HW_DB_OBJ_VRAM + (data_020267d4[slot] << 7);
             for (j = 0; j < 3; j++) {
-                MIi_CpuCopy32(data_0208ae50 + j * 32, p, 0x80);
-                MIi_CpuCopy32(data_0208ae34 + j * 32, p + 0x80, 0x80);
+                MIi_CpuCopy32(gTopLineBuffer + j * 32, p, 0x80);
+                MIi_CpuCopy32(gBottomLineBuffer + j * 32, p + 0x80, 0x80);
                 p += 0x100;
             }
         }
@@ -451,22 +453,22 @@ void Unk02088850::func_02018220(s32 b, s32 c, s32 d, u8 e) {
 }
 #pragma thumb off
 
-void *data_0208ae48;
-u8 data_0208ae14;
+void *gTextData;
+u8 gLineCount;
 u8 data_0208ae08;
-u16 data_0208ae28;
-u16 *data_0208ae38;
-u16 data_0208ae1c;
-u8 *data_0208ae30;
-u8 data_0208ae10;
-u16 *data_0208ae40;
-u8 *data_0208ae44;
-void *data_0208ae4c;
-u32 *data_0208ae50;
-u32 data_0208ae2c;
-u32 *data_0208ae34;
-u16 data_0208ae24;
+u16 gTileCursor;
+u16 *gScreenMap;
+u16 gFirstTextTileIndex;
+u8 *gGlyphWidths;
+u8 gLineWidthTiles;
+u16 *gTextPos;
+u8 *gTileData;
+void *gFontData;
+u32 *gTopLineBuffer;
+u32 gBufferIndex;
+u32 *gBottomLineBuffer;
+u16 gMapEntryBits;
 u8 data_0208ae0c;
-u16 *data_0208ae3c;
-u8 data_0208ae18;
-u16 data_0208ae20;
+u16 *gScreenMapAtOffset;
+u8 gPixelOffset;
+u16 gBlankTileIndex;

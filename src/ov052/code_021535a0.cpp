@@ -404,7 +404,7 @@ s32 UnkStruct_0215ae64::AdvanceOnExecute() {
         func_ov052_0215b638_inline(), func_ov052_0215b718_inline(), func_ov052_0215b710_inline(),
         func_ov052_0215b708_inline(), func_ov052_0215b700_inline(),
     };
-    func_02021808();
+    RefreshTouchState();
     if (mUnk_144 > 0) {
         mUnk_144--;
     }
@@ -466,11 +466,11 @@ void UnkStruct_0215ae64::AdvanceRowLevelsAndSelectedRow() {
     u8 j;
     u16 g;
     d = data_ov052_0215c888;
-    j = data_0208b4f0[0];
+    j = gTouchDown[0];
     e = mState;
     f = mSelectedRow;
-    if ((j != 0 && data_0208b4ec[0] != 0) ? (1) : (0)) {
-        switch (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
+    if ((j != 0 && gTouchChanged[0] != 0) ? (1) : (0)) {
+        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
             case 2:
                 mSelectedRow = 0;
                 if (data_ov052_0215c894 == 0) {
@@ -734,8 +734,8 @@ void UnkStruct_0215ae64::AdvanceSelectedEntryByInput() {
     u16 c;
     b = mState;
     s32 d;
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
-        d = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
+        d = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         switch (d) {
             case 0:
             case 1:
@@ -889,7 +889,7 @@ extern "C" const u8 data_ov052_0215aeec[8] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x0, 0x0,
 extern "C" const u16 data_ov052_0215af00[6] = {0x28, 0x28, 0x28, 0x70, 0x70, 0x0};
 extern "C" const u32 data_ov052_0215af0c[3] = {0x3, 0x5, 0x63};
 extern "C" const u16 data_ov052_0215aef4[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
-UnkStruct_02010dc4 data_ov052_0215c8ac;
+ReservedByte data_ov052_0215c8ac;
 
 s32 UnkStruct_0215ae64::DrawObject() {
     static Unk0215ae64Fn data_ov052_0215c960[20] = {
@@ -960,7 +960,7 @@ void UnkStruct_0215ae64::DrawRowsAndButtons() {
     func_0200419c(data_ov052_0215b6a0[data_ov052_0215c888], data_ov052_0215b6b0[data_ov052_0215c888], 0, a, 0, 0, 0, 0,
                   0, 0, z);
     if (func_02046c78() == 1) {
-        s32 c = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+        s32 c = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         u8 d0 = 0;
         u8 d1 = 0;
         u8 d2 = 0;
@@ -1214,19 +1214,19 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
         }
     }
     if (data_0208ae54[data_020887f0] == 0) {
-        func_0200b740(0xe);
+        LoadFileTableByIndex(0xe);
     } else {
-        func_0200b740(0xf);
+        LoadFileTableByIndex(0xf);
     }
     func_020202b0(2);
     func_02020290(3);
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = 0xe00;
-    func_0200b83c(0);
-    func_0200b83c(8);
-    func_0200b83c(9);
-    func_0200b83c(0x10);
-    func_0200b83c(0xb);
+    LoadFileTableToObjVramOnce(0);
+    LoadFileTableToObjVramOnce(8);
+    LoadFileTableToObjVramOnce(9);
+    LoadFileTableToObjVramOnce(0x10);
+    LoadFileTableToObjVramOnce(0xb);
     func_ov000_020a1758();
     data_02087710 = (Unk02087710 *) data_02087700;
     data_ov000_020cad40->func_ov000_020adff0();

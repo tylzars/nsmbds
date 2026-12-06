@@ -245,11 +245,11 @@ void UnkStruct_0218ac40::func_ov109_0218bc8c() {
     v5->mUnk_5c.y = v2.y;
     v5->mUnk_5c.z = v2.z;
     UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
-    mUnk_098.func_0201bd60(mOwner, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, &v3);
+    mUnk_098.SetupFromArgs(mOwner, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, &v3);
     mUnk_098.mUnk_51 = 1;
     mUnk_098.mUnk_4e = mUnk_098.mUnk_4e & ~0x40;
     mUnk_098.mUnk_4e = mUnk_098.mUnk_4e | 0x2000;
-    mUnk_098.func_0201c080();
+    mUnk_098.AddToList();
     v5 = mOwner;
     v5->mUnk_5c.x = v1.x;
     v5->mUnk_5c.y = v1.y;
@@ -299,7 +299,7 @@ void UnkStruct_0218ac40::func_ov109_0218bac0() {
     v3->mUnk_5c.x = v2.x;
     v3->mUnk_5c.y = v2.y;
     v3->mUnk_5c.z = v2.z;
-    mUnk_098.func_0201c01c();
+    mUnk_098.RemoveFromList();
     UnkStruct_020986e0 *v4 = mOwner;
     v4->mUnk_5c.x = v1.x;
     v4->mUnk_5c.y = v1.y;
@@ -509,7 +509,7 @@ BOOL UnkStruct_0218ba40::func_ov109_0218b118() {
         func_ov109_0218b01c();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mUnk_41c.func_0201c01c();
+        mUnk_41c.RemoveFromList();
     } else if (func_ov109_0218afe8()) {
         SetCurrentFunc(func_ov109_021899e0_inline5(), 0);
     }
@@ -535,8 +535,8 @@ void UnkStruct_0218ba40::func_ov109_0218b01c() {
     mUnk_5c.y = v4.y;
     mUnk_5c.z = v4.z;
     s32 v5 = v3 >> 1;
-    mUnk_41c.func_0201bd60(this, 0, 0, 0, v5, -v5, 0, 0, NULL);
-    mUnk_41c.func_0201c080();
+    mUnk_41c.SetupFromArgs(this, 0, 0, 0, v5, -v5, 0, 0, NULL);
+    mUnk_41c.AddToList();
 }
 
 BOOL UnkStruct_0218ba40::func_ov109_0218afe8() {

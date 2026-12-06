@@ -97,7 +97,7 @@ extern "C" {
 s32 func_ov000_020b05ac(s32 a);
 }
 
-Unk0201f184 *func_0201f184(u32 a, s32 *b);
+Unk0201f184 *FindRectById(u32 a, s32 *b);
 u8 func_0201f000(UnkStruct_02039208 *a);
 UnkStruct_02039208 func_0201e64c(u32 a, s32 b);
 
@@ -114,11 +114,11 @@ u16 func_0201e0ec(s32 a);
 u16 func_0201e134(s32 a);
 u16 func_0201e18c(s32 a);
 void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f);
-void func_0201e35c(s32 a, s32 b);
-s32 func_0201e39c(s32 a);
-s32 func_0201e3f0(void);
+void SetSlotEntryById(s32 a, s32 b);
+s32 GetEntryIndexById(s32 a);
+s32 GetEntryCount(void);
 Unk0201e1d4C *func_0201e400(s32 a);
-Unk0201e1d4C *func_0201e450(void);
+Unk0201e1d4C *GetEntries(void);
 s32 func_0201e460(s32 a);
 u8 func_0201e4a8(s32 a);
 UnkStruct_02039208 func_0201e4d0(s32 a);

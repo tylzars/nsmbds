@@ -11,7 +11,7 @@
 #include "code_0205803c.h"
 #include "code_0205339c.h"
 
-class UnkStruct_02010dc4;
+class ReservedByte;
 
 extern u16 data_ov000_020c7eac[];
 
@@ -186,7 +186,7 @@ extern s32 data_ov000_020cae1c[2];
 extern s32 data_ov000_020cae24[2];
 extern s32 data_ov000_020cc004[];
 extern u16 *data_ov000_020cae50[4];
-extern UnkStruct_02010dc4 data_ov000_020cad84;
+extern ReservedByte data_ov000_020cad84;
 
 struct Unk020b16a0B {
     /* 00 */ s32 mUnk_00;

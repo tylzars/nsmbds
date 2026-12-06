@@ -2136,7 +2136,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7c34(UnkStruct_02039208 *a) {
             r = func_0201e944(a->x, a->y, mUnk_8e);
             if (r != 0) {
                 if (r == 1) {
-                    func_0201e35c(data_0208b084, mUnk_8e);
+                    SetSlotEntryById(data_0208b084, mUnk_8e);
                     if (t == 0x01010010) {
                         a->y -= 0x10000;
                     } else {
@@ -2209,7 +2209,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7a4c(UnkStruct_02039208 *a) {
             r = func_0201e944(a->x, a->y, mUnk_8e);
             if (r != 0) {
                 if (r == 1) {
-                    func_0201e35c(data_0208b084, mUnk_8e);
+                    SetSlotEntryById(data_0208b084, mUnk_8e);
                 }
                 a->y -= 0x10000;
                 if (t == 0x01010012) {
@@ -2293,7 +2293,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a7818(UnkStruct_02039208 *a, s32 b) {
     r = func_0201e944(a->x, a->y + 0x1000, mUnk_8e);
     if (r != 0) {
         if (r == 1) {
-            func_0201e35c(data_0208b084, mUnk_8e);
+            SetSlotEntryById(data_0208b084, mUnk_8e);
         }
         if (t == k6) {
             a->x += 0x8000;
@@ -2330,7 +2330,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a76ec(UnkStruct_02039208 *a) {
         a->z = z;
         a->x += data_ov000_020c25fc[t & 0xff];
         if (func_0201e944(a->x, a->y + 0x1000, mUnk_8e) != 0) {
-            func_0201e35c(data_0208b084, mUnk_8e);
+            SetSlotEntryById(data_0208b084, mUnk_8e);
             return data_ov000_020c7050[t & 0xff];
         }
     }

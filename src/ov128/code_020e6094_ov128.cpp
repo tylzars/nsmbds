@@ -635,9 +635,9 @@ void UnkStruct_020e6094::RefreshLevelAndPattern() {
     u8 *sideEntry;
     level = mUnk_64;
     while (level >= 30) {
-        level = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 30 >> 15;
+        level = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 30 >> 15;
         if (level == mLevelIndex) {
-            level += ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 29 >> 15) + 1;
+            level += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 29 >> 15) + 1;
             if (level >= 30) {
                 level -= 30;
             }
@@ -648,25 +648,25 @@ void UnkStruct_020e6094::RefreshLevelAndPattern() {
         if (mHasPattern == 0) {
             mHasPattern = mHasPattern + 1;
         }
-        patternIndex = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        patternIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
         sideEntry = &gGridSideByLevel[level];
         if (gGridSideByLevel[level] == 5) {
-            patternIndex = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 4;
+            patternIndex = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 4;
         }
         if (*sideEntry == 6) {
-            patternIndex = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 3 >> 15) + 9;
+            patternIndex = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 3 >> 15) + 9;
         }
         if (patternIndex == mPatternIndex) {
             if (*sideEntry == 4) {
                 patternIndex =
-                    patternIndex + (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1) & 3;
+                    patternIndex + (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1) & 3;
             } else if (*sideEntry == 6) {
-                patternIndex += ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) + 1;
+                patternIndex += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) + 1;
                 if (patternIndex >= 17) {
                     patternIndex -= 8;
                 }
             } else {
-                patternIndex += ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 2 >> 15) + 1;
+                patternIndex += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 2 >> 15) + 1;
                 if (patternIndex >= 9) {
                     patternIndex -= 5;
                 }
@@ -704,7 +704,7 @@ void UnkStruct_020e6094::RefreshCellsAndScramble() {
             mTargetValues[cell] = ((u8 *) ((u32 *) gPatternCells)[patternIndex])[cell];
         }
         for (touch = 0, touchCount = mScrambleTouchCount; touch < touchCount; touch++) {
-            scrambleCell = cellCount * (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) >> 15;
+            scrambleCell = cellCount * (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) >> 15;
             ToggleCellAndNeighbourValues(scrambleCell);
             mScrambleCells[mScrambleCellCount] = scrambleCell;
             mScrambleCellCount++;
@@ -1530,11 +1530,11 @@ void UnkStruct_020e6094::AdvanceAlternatingOffsetThenScroll() {
         if (mParticleTimer != 0) {
             mParticleTimer--;
         } else {
-            v3 = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
-            v4 = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 4 >> 15) + 176;
+            v3 = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            v4 = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 4 >> 15) + 176;
             AddParticle(v3 << 12, v4 << 12, 0);
-            firstRandom = func_020442b0(&data_0208b5e8.mUnk_00);
-            secondRandom = func_020442b0(&data_0208b5e8.mUnk_00);
+            firstRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00);
+            secondRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00);
             AddParticle(256 - ((firstRandom >> 16 & 0x7fff) * 7 >> 15) * 5 << 12,
                         ((secondRandom >> 16 & 0x7fff) << 4 >> 15) + 176 << 12, 0);
             mParticleTimer = 3;
@@ -1561,9 +1561,9 @@ void UnkStruct_020e6094::AdvanceAlternatingOffsetThenScroll() {
             } else if (v4 >= 256) {
                 v4 = -32 - (v4 - 256) << 12;
             }
-            v3 = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            v3 = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
             AddParticle(v3 << 12, v4, 1);
-            v3 = 256 - ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            v3 = 256 - ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
             AddParticle(v3 << 12, v4, 1);
             mParticleTimer = 2;
         }
@@ -1603,7 +1603,8 @@ void UnkStruct_020e6094::AddParticle(s32 startHorizontal, s32 startVertical, s32
             if (isFixed != 0) {
                 mParticles[particleIndex].mUnk_16 = 0;
             } else {
-                mParticles[particleIndex].mUnk_16 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+                mParticles[particleIndex].mUnk_16 =
+                    (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
             }
             if (startHorizontal >= 0x80000) {
                 mParticles[particleIndex].mVelocityX = -256;

@@ -17,7 +17,7 @@ void UnkStruct_0217e228::InitSegments() {
     do {
         v1->func_0201b918(this, v3, 0, v3 + 0x8000, 0);
         v1->mUnk_4e |= 1;
-        v1->func_0201c080();
+        v1->AddToList();
         v1++;
         v3 += 0x8000;
     } while (v1 < v2);

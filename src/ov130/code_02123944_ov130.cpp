@@ -193,7 +193,7 @@ void UnkStruct_021246cc::func_ov130_0212469c(s32 a, s32 b, s32 c, s16 d, s16 e) 
 void UnkStruct_021246cc::UpdateItem() {
     if (mUnk_3c != 0) {
         if (mUnk_3c == 2) {
-            ((UnkStruct_020391e8 *) &mUnk_20)->func_02043fe0((UnkStruct_020391e8 *) &mUnk_2c, 0x400, mUnk_38, 0x800);
+            ((UnkStruct_020391e8 *) &mUnk_20)->ApproachTarget((UnkStruct_020391e8 *) &mUnk_2c, 0x400, mUnk_38, 0x800);
         } else {
             func_02043d5c((UnkStruct_020391e8 *) &mUnk_20, (UnkStruct_020391e8 *) &mUnk_2c, mUnk_38);
         }
@@ -368,7 +368,7 @@ void UnkStruct_02124000::func_ov130_02123f80(s32 a, s32 b, s32 c, s32 d) {
     if (v1->mUnk_1d == 0) {
         v1 = 0;
     }
-    v1->func_02018220(2, a, 0, 0);
+    v1->RenderTextToObjVram(2, a, 0, 0);
 }
 
 void UnkStruct_02124000::DrawItem() {
@@ -429,7 +429,7 @@ void UnkStruct_02123db0::func_ov130_02123c98() {
     if (v2->mUnk_1d == 0) {
         v2 = 0;
     }
-    v2->func_02018220(1, mUnk_42, 0, 0);
+    v2->RenderTextToObjVram(1, mUnk_42, 0, 0);
 }
 
 UnkStruct_02123c30::UnkStruct_02123c30() {}

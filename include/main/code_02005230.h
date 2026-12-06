@@ -30,7 +30,7 @@ u32 OS_GetProcMode(void);
 void HaltWithRegisters(void);
 void func_02023c54(void);
 void func_02023c78(void);
-void func_02005ea8(u32 a, void *b, u32 c);
+void FillWordsFast(u32 a, void *b, u32 c);
 
 void UpdateSleep(void);
 void StopDmaByStartTiming(void);

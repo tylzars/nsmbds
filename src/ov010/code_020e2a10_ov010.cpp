@@ -217,7 +217,7 @@ BOOL Projectile::SetupAtPosition(s8 kind, UnkStruct_02039208 *pos, u8 direction,
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mEntryTable.func_0200b510(data_ov011_0212ed10, 0, 1, 0x1000, 0);
+    mEntryTable.SetupEntryTable(data_ov011_0212ed10, 0, 1, 0x1000, 0);
     mPoolIndex = poolIndex;
     UpdateTileDrawBits(&mPos);
     gProjectileCounts[mKind] = gProjectileCounts[mKind] + 1;
@@ -243,7 +243,7 @@ void Projectile::RemoveFromPool() {
 }
 
 void Projectile::Update() {
-    mEntryTable.func_0200b44c();
+    mEntryTable.AdvanceEntryTable();
     if (mCurrentFunc != 0) {
         mPrevPos.x = mPos.x;
         mPrevPos.y = mPos.y;

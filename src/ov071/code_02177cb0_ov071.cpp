@@ -29,7 +29,7 @@ UnkStruct_0201325c *func_ov071_02178350(void) {
 }
 
 BOOL func_ov071_02178334(void) {
-    func_0200b83c(21);
+    LoadFileTableToObjVramOnce(21);
     return TRUE;
 }
 

@@ -70,7 +70,7 @@ s32 RiderPlatform::AdvanceLineAndRiders() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mDrawFunc = &RiderPlatform::FlushAndDraw;
-        mLine.func_0201c080();
+        mLine.AddToList();
         u8 *flags = mRiderFlags;
         flags[0] = 0;
         flags[1] = 0;
@@ -105,7 +105,7 @@ s32 RiderPlatform::TryInitOnCreate() {
     s32 scaledSize = size << 3;
     s32 lineHalfLength = (scaledSize << 12) + 0x4000;
     mLineHalfLength = lineHalfLength;
-    mLine.func_0201bd60(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mUnk_9c.mUnk_08, 0, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mUnk_9c.mUnk_08, 0, 0);
     mUnk_384.mUnk_04 = 0;
     mUnk_384.mUnk_08 = 0;
     mUnk_36c.mUnk_04 = (scaledSize << 1) + 0x10;
@@ -131,7 +131,7 @@ s32 RiderPlatform::Release() {
     if (mRemoveFromListPending == 0) {
         return 1;
     }
-    mLine.func_0201c01c();
+    mLine.RemoveFromList();
     mRemoveFromListPending = 0;
     return 0;
 }

@@ -263,43 +263,43 @@ BOOL func_0201f60c(s32 a) {
     return func_02009b94(data_0203cc44[a]);
 }
 
-s32 func_0201f5fc(s32 a) {
-    return data_0203c894[a];
+s32 GetSubgroupCount(s32 group) {
+    return data_0203c894[group];
 }
 
 s32 func_0201f5e8(s32 a) {
     return *data_0203c8a0[a];
 }
 
-s32 func_0201f5b0(s32 a) {
-    s32 s;
+s32 GetFirstSubgroupFlatIndex(s32 group) {
+    s32 total;
     s32 i;
 
-    s = 0;
-    for (i = 0; i < a; i++) {
-        s += func_0201f5fc(i);
+    total = 0;
+    for (i = 0; i < group; i++) {
+        total += GetSubgroupCount(i);
     }
-    return s;
+    return total;
 }
 
-s32 func_0201f590(s32 a, s32 b) {
-    return data_0203c900[b + func_0201f5b0(a)];
+s32 GetItemCount(s32 group, s32 subgroup) {
+    return data_0203c900[subgroup + GetFirstSubgroupFlatIndex(group)];
 }
 
-u32 func_0201f53c(u32 a, u32 b, u32 c) {
-    u32 s;
-    s32 n;
+u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
+    u32 total;
+    s32 endIndex;
     s32 i;
-    u32 d;
-    d = func_0201f5b0(a);
-    n = d + b;
-    n = (s32) n;
-    s = 0;
-    for (i = 0; i < n; i++) {
-        s += data_0203c900[i];
+    u32 firstSubgroup;
+    firstSubgroup = GetFirstSubgroupFlatIndex(group);
+    endIndex = firstSubgroup + subgroup;
+    endIndex = (s32) endIndex;
+    total = 0;
+    for (i = 0; i < endIndex; i++) {
+        total += data_0203c900[i];
     }
 
-    return s + c;
+    return total + item;
 }
 
 u8 func_0201f518(s32 a) {
@@ -309,32 +309,32 @@ u8 func_0201f518(s32 a) {
     return data_0208b168[0]->mUnk_01;
 }
 
-BOOL func_0201f468(s32 a, s32 *b, s32 *c, s32 *d) {
-    s32 n;
-    s32 s;
-    s32 t;
+BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {
+    s32 subgroupCount;
+    s32 total;
+    s32 previousTotal;
     s32 i;
     s32 j;
 
-    s = 0;
-    t = 0;
+    total = 0;
+    previousTotal = 0;
     for (i = 0; i < 11; i++) {
-        n = func_0201f5fc(i);
-        for (j = 0; j < n; j++) {
-            s += func_0201f590(i, j);
-            if (a < s) {
-                if (b != NULL) {
-                    *b = i;
+        subgroupCount = GetSubgroupCount(i);
+        for (j = 0; j < subgroupCount; j++) {
+            total += GetItemCount(i, j);
+            if (flatIndex < total) {
+                if (group != NULL) {
+                    *group = i;
                 }
-                if (c != NULL) {
-                    *c = j;
+                if (subgroup != NULL) {
+                    *subgroup = j;
                 }
-                if (d != NULL) {
-                    *d = a - t;
+                if (item != NULL) {
+                    *item = flatIndex - previousTotal;
                 }
                 return 1;
             }
-            t = s;
+            previousTotal = total;
         }
     }
     return 0;

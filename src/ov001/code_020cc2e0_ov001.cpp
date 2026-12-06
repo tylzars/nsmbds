@@ -133,7 +133,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
         if (gStartupThreadDone == 0) {
             return 1;
         }
-        func_02018ac0();
+        InitTextRendering();
     }
     if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
         if (mSelectionOffTimer != 0) {

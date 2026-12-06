@@ -95,9 +95,9 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     func_02008784(0x75f, G2_GetBG3CharPtr());
     func_02008784(0x761, G2_GetBG3ScrPtr());
     func_02008784(0x760, (void *) HW_BG_PLTT);
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = 0;
-    func_0200b83c(0);
+    LoadFileTableToObjVramOnce(0);
     func_02008784(0x763, (void *) HW_OBJ_PLTT);
     data_02085a88 = 24;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
@@ -155,7 +155,7 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
 
 s32 UnkStruct_021570b0::AdvanceOnExecute() {
     s32 i;
-    func_02021808();
+    RefreshTouchState();
     for (i = 0; i < 3; i++) {
         if (mUnk_134[i] != 0) {
             mUnk_134[i]->AdvancePosition();
@@ -281,13 +281,13 @@ void UnkStruct_021570b0::AdvanceInitialPage() {
         b = 2;
     } else {
         BOOL d;
-        if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0) {
+        if (gTouchDown[0] != 0 && gTouchChanged[0] != 0) {
             d = 1;
         } else {
             d = 0;
         }
         if (d) {
-            b = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            b = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         }
     }
     switch (b) {
@@ -372,13 +372,13 @@ void UnkStruct_021570b0::AdvanceSecondPage() {
         b = 2;
     } else {
         BOOL d;
-        if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0) {
+        if (gTouchDown[0] != 0 && gTouchChanged[0] != 0) {
             d = 1;
         } else {
             d = 0;
         }
         if (d) {
-            b = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            b = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         }
     }
     switch (b) {
@@ -439,15 +439,15 @@ void UnkStruct_021570b0::EnterThirdPage() {
 
 void UnkStruct_021570b0::AdvanceThirdPage() {
     u8 *a;
-    mUnk_220.func_02017a90();
+    mUnk_220.AdvanceCycle();
     if (mUnk_164 > 0) {
         mUnk_164--;
     } else {
         mUnk_180 = 0;
     }
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
-        ((data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0) ? (1) : (0)) &&
-            RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]) == 2) {
+        ((gTouchDown[0] != 0 && gTouchChanged[0] != 0) ? (1) : (0)) &&
+            RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]) == 2) {
         mUnk_17f = 1;
         mUnk_64[2].func_ov052_0215727c();
         RequestPageAndStartTimer(&gSecondPage, 30, 1);
@@ -455,7 +455,7 @@ void UnkStruct_021570b0::AdvanceThirdPage() {
         mUnk_180 = 0;
         mUnk_164 = 0;
         func_0200f3d8();
-        mUnk_220.func_02017a80();
+        mUnk_220.StopCycle();
         return;
     }
     if (mUnk_16c == 0) {
@@ -474,7 +474,7 @@ void UnkStruct_021570b0::AdvanceThirdPage() {
         if (func_ov052_021575a8() != 0) {
             UploadObjPltt(mUnk_5c, mUnk_60, 0);
             mUnk_16c = 1;
-            mUnk_220.func_02017b94();
+            mUnk_220.StartCycle();
             return;
         }
         RequestPageAndStartTimer(&data_ov052_0215cadc, 1, 1);
@@ -489,7 +489,7 @@ void UnkStruct_021570b0::AdvanceThirdPage() {
     }
     RequestPageAndStartTimer(&gFourthPage, 1, 1);
     func_02016438(&data_0208adcc, a + 2, a[1]);
-    mUnk_220.func_02017a80();
+    mUnk_220.StopCycle();
 }
 
 void UnkStruct_021570b0::func_ov052_02158398() {
@@ -549,13 +549,13 @@ void UnkStruct_021570b0::AdvanceFourthPage() {
                 b = 1;
             } else {
                 BOOL d;
-                if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0) {
+                if (gTouchDown[0] != 0 && gTouchChanged[0] != 0) {
                     d = 1;
                 } else {
                     d = 0;
                 }
                 if (d) {
-                    b = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+                    b = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
                 }
             }
             switch (b) {
@@ -631,7 +631,7 @@ void UnkStruct_021570b0::func_ov052_02157e84() {
     mUnk_16c = 0;
     a = 9;
     mUnk_220.func_02017ff8(&a);
-    mUnk_220.func_02017b94();
+    mUnk_220.StartCycle();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     mUnk_64[2].mUnk_25 = 0;
     mUnk_134[2] = &mUnk_64[2];
@@ -639,7 +639,7 @@ void UnkStruct_021570b0::func_ov052_02157e84() {
 
 void UnkStruct_021570b0::func_ov052_02157cd8() {
     BOOL b;
-    mUnk_220.func_02017a90();
+    mUnk_220.AdvanceCycle();
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
         ((data_0208b4c8[data_0208b4c4].mDown != 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0 ? 1 : 0) &&
          RectTableFindContaining(data_02085884[1], data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY) ==
@@ -649,7 +649,7 @@ void UnkStruct_021570b0::func_ov052_02157cd8() {
         RequestPageAndStartTimer(&gThirdPage, 30, 1);
         func_0200f3d8();
         data_02088f30 = 1;
-        mUnk_220.func_02017a80();
+        mUnk_220.StopCycle();
         return;
     }
     if (mUnk_16c == 0) {
@@ -661,7 +661,7 @@ void UnkStruct_021570b0::func_ov052_02157cd8() {
         b = data_02088800 == 2;
         if (b) {
             RequestPageAndStartTimer(&data_ov052_0215caf8, 30, 1);
-            mUnk_220.func_02017a80();
+            mUnk_220.StopCycle();
             return;
         }
         if ((u16) (data_0208883c & 4) == 0) {
@@ -671,7 +671,7 @@ void UnkStruct_021570b0::func_ov052_02157cd8() {
     func_0200f3d8();
     RequestPageAndStartTimer(&data_ov052_0215ca88, 1, 1);
     data_02088f30 = 1;
-    mUnk_220.func_02017a80();
+    mUnk_220.StopCycle();
 }
 
 void UnkStruct_021570b0::func_ov052_02157c98() {
@@ -968,7 +968,7 @@ void UnkStruct_02157190::AdvancePosition() {
     }
     switch (mUnk_26) {
         case 1:
-            mUnk_04.func_02043fe0(&mUnk_10, 0x400, 0x30000, 0x800);
+            mUnk_04.ApproachTarget(&mUnk_10, 0x400, 0x30000, 0x800);
             if ((mUnk_04.mUnk_04 >> 12) == 0) {
                 mUnk_26 = 0;
             }

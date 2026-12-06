@@ -101,9 +101,9 @@ BOOL WCannon::func_ov089_0217f5a4() {
                 mUnk_6f3 = mUnk_6f4;
                 mUnk_6d8 = 1;
                 mUnk_420.func_ov000_020ab350();
-                mUnk_564.func_0201c01c();
-                mUnk_5d4.func_0201c01c();
-                mUnk_644.func_0201c01c();
+                mUnk_564.RemoveFromList();
+                mUnk_5d4.RemoveFromList();
+                mUnk_644.RemoveFromList();
                 SetCurrentFunc(&data_ov089_0217fe58);
             }
         }
@@ -290,11 +290,11 @@ s32 WCannon::TryCreateModelsOrLocateTex() {
 
 void WCannon::func_ov089_0217eea0() {
     mUnk_564.func_0201b918(this, 0x18000, 0x9000, -0x18000, 0x9000);
-    mUnk_564.func_0201c080();
+    mUnk_564.AddToList();
     mUnk_5d4.func_0201b918(this, -0x18000, 0x9000, -0x20000, -0x4000);
-    mUnk_5d4.func_0201c080();
+    mUnk_5d4.AddToList();
     mUnk_644.func_0201b918(this, 0x20000, -0x4000, 0x18000, 0x9000);
-    mUnk_644.func_0201c080();
+    mUnk_644.AddToList();
 }
 
 s32 WCannon::TryInitOnCreate() {
@@ -391,9 +391,9 @@ void WCannon::NotifyEndRequested() {}
 
 s32 WCannon::Release() {
     mUnk_420.func_ov000_020ab350();
-    mUnk_564.func_0201c01c();
-    mUnk_5d4.func_0201c01c();
-    mUnk_644.func_0201c01c();
+    mUnk_564.RemoveFromList();
+    mUnk_5d4.RemoveFromList();
+    mUnk_644.RemoveFromList();
     return TRUE;
 }
 

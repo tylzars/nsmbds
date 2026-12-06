@@ -87,19 +87,19 @@ Unk0201e1d4C *func_0201f220(u32 a) {
     return p;
 }
 
-Unk0201f184 *func_0201f184(u32 a, s32 *b) {
-    Unk0201f184 *p = (Unk0201f184 *) data_0208b168[7];
+Unk0201f184 *FindRectById(u32 rectId, s32 *out) {
+    Unk0201f184 *rect = (Unk0201f184 *) data_0208b168[7];
     u32 i = 0;
-    u32 n = data_0208b130[7];
-    for (; i < n; i++, p++) {
-        if (p->mUnk_08 == a) {
-            if (b != 0) {
-                b[0] = p->mUnk_00 << 12;
-                b[1] = -p->mUnk_02 << 12;
-                b[2] = p->mUnk_04 << 12;
-                b[3] = p->mUnk_06 << 12;
+    u32 count = data_0208b130[7];
+    for (; i < count; i++, rect++) {
+        if (rect->mUnk_08 == rectId) {
+            if (out != 0) {
+                out[0] = rect->mUnk_00 << 12;
+                out[1] = -rect->mUnk_02 << 12;
+                out[2] = rect->mUnk_04 << 12;
+                out[3] = rect->mUnk_06 << 12;
             }
-            return p;
+            return rect;
         }
     }
 
@@ -107,41 +107,41 @@ Unk0201f184 *func_0201f184(u32 a, s32 *b) {
 }
 
 u32 func_0201f160(u32 a) {
-    Unk0201f184 *p = func_0201f184(a, 0);
+    Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_09 : 0;
 }
 
 u32 func_0201f13c(u32 a) {
-    Unk0201f184 *p = func_0201f184(a, 0);
+    Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_0b : 0;
 }
 
 u32 func_0201f118(u32 a) {
-    Unk0201f184 *p = func_0201f184(a, 0);
+    Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_0c : 0;
 }
 
 u32 func_0201f0f4(u32 a) {
-    Unk0201f184 *p = func_0201f184(a, 0);
+    Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_0d : 0;
 }
 
 u8 func_0201f0d8(u32 a) {
-    return func_0201f184(a, 0)->mUnk_0e;
+    return FindRectById(a, 0)->mUnk_0e;
 }
 
 u32 func_0201f0b4(u32 a) {
-    Unk0201f184 *p = func_0201f184(a, 0);
+    Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_0f : 0;
 }
 
 u32 func_0201f090(u32 a) {
-    Unk0201f184 *p = func_0201f184(a, 0);
+    Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_04 : 0;
 }
 
 u32 func_0201f06c(u32 a) {
-    Unk0201f184 *p = func_0201f184(a, 0);
+    Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_06 : 0;
 }
 
@@ -231,12 +231,12 @@ BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b) {
     return 0;
 }
 
-u32 func_0201ed50(u32 a, void *b) {
-    if (a < 0xb9) {
-        s32 v = data_0203c960[a];
+u32 TryLoadIndexedFile(u32 index, void *destination) {
+    if (index < 0xb9) {
+        s32 fileId = data_0203c960[index];
 
-        if (v != 0x7a5) {
-            func_02008934(v, b);
+        if (fileId != 0x7a5) {
+            func_02008934(fileId, destination);
             return 1;
         }
     }
@@ -270,9 +270,9 @@ u8 func_0201ec88(u32 a) {
 }
 
 u32 func_0201ec30(u32 a) {
-    Unk0201e1d4C *p = func_0201e450();
+    Unk0201e1d4C *p = GetEntries();
 
-    func_0201e8c4(&p[func_0201e39c((u8) a)]);
+    func_0201e8c4(&p[GetEntryIndexById((u8) a)]);
     return 1;
 }
 
@@ -288,8 +288,8 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
     s32 i;
     a &= data_02085aa4;
     b = -b;
-    p = func_0201e450();
-    n = func_0201e3f0();
+    p = GetEntries();
+    n = GetEntryCount();
     for (i = 0; i < n; i++, p++) {
         f = p->mUnk_0f;
         x = p->mUnk_00 << 12;
@@ -414,7 +414,7 @@ void func_0201e8c4(Unk0201e1d4C *a) {
         } else {
             z -= 1;
         }
-        data_0208b09c = func_0201f53c(z, y, c);
+        data_0208b09c = ComputeFlatItemIndex(z, y, c);
     }
     data_0208b084 = a->mUnk_0c;
 }
@@ -423,7 +423,7 @@ void func_0201e864(u8 a, s32 b) {
     if (b == 0) {
         data_0208b09c = data_02085a94;
     } else {
-        data_0208b09c = func_0201f53c(data_02085a18, data_02085a14, b - 1);
+        data_0208b09c = ComputeFlatItemIndex(data_02085a18, data_02085a14, b - 1);
     }
     data_0208b084 = a;
 }
@@ -440,7 +440,7 @@ u32 func_0201e744(void) {
     Unk0201e744A s;
     u32 w;
     if (data_ov000_020ca8b4 + 0xfff >> 12 != 0) {
-        if (func_0201f468(data_0208b09c, 0, 0, &v)) {
+        if (SplitFlatItemIndex(data_0208b09c, 0, 0, &v)) {
             s32 t = data_0208b0f4[v];
             if (t == 0xff || t < 0x70 && t != data_02088b70) {
                 func_02011df4(30);
@@ -489,12 +489,12 @@ UnkStruct_02039208 func_0201e4d0(s32 a) {
         } else {
             r = data_0208b168[0]->mUnk_01;
         }
-        func_0201e35c(r, a);
+        SetSlotEntryById(r, a);
         return func_0201e64c(r, (s8) a);
     }
     if (data_0208b0b4[a].mUnk_04 == 0 && data_0208b0b4[a].mUnk_08 == 0) {
         r = func_0201f518(a);
-        func_0201e35c(r, a);
+        SetSlotEntryById(r, a);
         return func_0201e64c(r, (s8) a);
     }
     v.x = data_0208b0b4[a].mUnk_04;
@@ -532,7 +532,7 @@ s32 func_0201e460(s32 a) {
     return func_ov000_020b05ac(v << 8);
 }
 
-Unk0201e1d4C *func_0201e450(void) {
+Unk0201e1d4C *GetEntries(void) {
     return (Unk0201e1d4C *) data_0208b168[5];
 }
 
@@ -541,30 +541,30 @@ Unk0201e1d4C *func_0201e400(s32 a) {
     if (s < 0) {
         return data_0208b0a0[-1 - s];
     }
-    return func_0201e450() + func_0201e39c(a);
+    return GetEntries() + GetEntryIndexById(a);
 }
 
-s32 func_0201e3f0(void) {
+s32 GetEntryCount(void) {
     return data_0208b130[5];
 }
 
-s32 func_0201e39c(s32 a) {
-    Unk0201e1d4C *p = func_0201e450();
-    s32 n = func_0201e3f0();
+s32 GetEntryIndexById(s32 entryId) {
+    Unk0201e1d4C *entry = GetEntries();
+    s32 count = GetEntryCount();
     s32 i;
-    for (i = 0; i < n; i++, p++) {
-        if (p->mUnk_08 == a) {
+    for (i = 0; i < count; i++, entry++) {
+        if (entry->mUnk_08 == entryId) {
             return i;
         }
     }
     return 0;
 }
 
-void func_0201e35c(s32 a, s32 b) {
-    data_0208b094[b] = a;
-    Unk0201e1d4C *p = func_0201e450();
-    s32 i = func_0201e39c((u8) a);
-    data_0208b0a0[b] = p + i;
+void SetSlotEntryById(s32 entryId, s32 slot) {
+    data_0208b094[slot] = entryId;
+    Unk0201e1d4C *entries = GetEntries();
+    s32 index = GetEntryIndexById((u8) entryId);
+    data_0208b0a0[slot] = entries + index;
 }
 
 void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
@@ -605,7 +605,7 @@ u16 func_0201e18c(s32 a) {
     if (data_0208b0a0[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = func_0201f184(data_0208b0a0[a]->mUnk_12, 0);
+    Unk0201f184 *p = FindRectById(data_0208b0a0[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
@@ -616,7 +616,7 @@ u16 func_0201e134(s32 a) {
     if (data_0208b0a0[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = func_0201f184(data_0208b0a0[a]->mUnk_12, 0);
+    Unk0201f184 *p = FindRectById(data_0208b0a0[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
@@ -627,7 +627,7 @@ u16 func_0201e0ec(s32 a) {
     if (data_0208b0a0[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = func_0201f184(data_0208b0a0[a]->mUnk_12, 0);
+    Unk0201f184 *p = FindRectById(data_0208b0a0[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
@@ -638,7 +638,7 @@ u16 func_0201e094(s32 a) {
     if (data_0208b0a0[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = func_0201f184(data_0208b0a0[a]->mUnk_12, 0);
+    Unk0201f184 *p = FindRectById(data_0208b0a0[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
@@ -653,7 +653,7 @@ s32 func_0201e020(s32 a) {
     if (data_0208b0a0[a]->mUnk_12 == 255) {
         return 0;
     }
-    Unk0201f184 *p = func_0201f184(data_0208b0a0[a]->mUnk_12, 0);
+    Unk0201f184 *p = FindRectById(data_0208b0a0[a]->mUnk_12, 0);
     if (p == 0) {
         return 0;
     }

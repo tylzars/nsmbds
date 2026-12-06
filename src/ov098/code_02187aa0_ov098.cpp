@@ -49,13 +49,13 @@ s32 UnkStruct_0218972c::TryInitOnCreate() {
     mCurvePoints[3].mUnk_08 = endHeightUnits << 16;
     mCurve.func_0201b6d4(this, &UnkStruct_020391e8(mCurvePoints[0]), &UnkStruct_020391e8(mCurvePoints[3]),
                          &UnkStruct_020391e8(mCurvePoints[1]), &UnkStruct_020391e8(mCurvePoints[2]));
-    mCurve.func_0201c080();
-    mEndBounds[0].func_0201bd60(this, mCurvePoints[0].mUnk_04, mCurvePoints[0].mUnk_08, 0x3000, 0x8000, -0x8000, 0, 0,
+    mCurve.AddToList();
+    mEndBounds[0].SetupFromArgs(this, mCurvePoints[0].mUnk_04, mCurvePoints[0].mUnk_08, 0x3000, 0x8000, -0x8000, 0, 0,
                                 0);
-    mEndBounds[0].func_0201c080();
-    mEndBounds[1].func_0201bd60(this, mCurvePoints[3].mUnk_04, mCurvePoints[3].mUnk_08, 0x3000, 0x8000, -0x8000, 0, 0,
+    mEndBounds[0].AddToList();
+    mEndBounds[1].SetupFromArgs(this, mCurvePoints[3].mUnk_04, mCurvePoints[3].mUnk_08, 0x3000, 0x8000, -0x8000, 0, 0,
                                 0);
-    mEndBounds[1].func_0201c080();
+    mEndBounds[1].AddToList();
     UnkStruct_020391e8 pointOffset;
     mRopeNsbtx.func_ov054_02160118();
     mRopeNsbtx.mUnk_134 = 1;
@@ -90,9 +90,9 @@ s32 UnkStruct_0218972c::TryCreateModelsOrLocateTex() {
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 UnkStruct_0218972c::Release() {
-    mCurve.func_0201c01c();
-    mEndBounds[0].func_0201c01c();
-    mEndBounds[1].func_0201c01c();
+    mCurve.RemoveFromList();
+    mEndBounds[0].RemoveFromList();
+    mEndBounds[1].RemoveFromList();
     return TRUE;
 }
 

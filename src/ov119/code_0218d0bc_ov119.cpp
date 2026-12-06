@@ -82,22 +82,22 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         mSegmentOutOfBounds[i] = IsSegmentOutOfBounds(i);
         if (mPrevSegmentOutOfBounds[i] == 0 && mSegmentOutOfBounds[i] != 0) {
             mSegmentColliders[i].func_ov000_020a4658();
-            mUnk_bdc[i].func_0201c01c();
+            mUnk_bdc[i].RemoveFromList();
             if (i == 0) {
-                mUnk_bdc[29].func_0201c01c();
+                mUnk_bdc[29].RemoveFromList();
             }
         } else if (mPrevSegmentOutOfBounds[i] != 0 && mSegmentOutOfBounds[i] == 0) {
             mUnk_bdc[i].func_0201b420(this, gSegmentExtent[mSegmentKind[i]], mUnk_3034[i].x, mUnk_3034[i].y,
                                       mUnk_3034[i].x, mUnk_3034[i].y, -0x4000, 0, 0x10000, 1);
             mUnk_bdc[i].mUnk_55 = 11;
             mUnk_bdc[i].mUnk_4e = 17;
-            mUnk_bdc[i].func_0201c080();
+            mUnk_bdc[i].AddToList();
             if (i == 0) {
                 mUnk_bdc[29].func_0201b420(this, 0x12000, mUnk_3034[i].x + 0x2e000, mUnk_3034[i].y - 0x2000,
                                            mUnk_3034[i].x + 0x2e000, mUnk_3034[i].y - 0x2000, -0x4000, 0, 0x10000, 1);
                 mUnk_bdc[29].mUnk_55 = 11;
                 mUnk_bdc[29].mUnk_4e = 17;
-                mUnk_bdc[29].func_0201c080();
+                mUnk_bdc[29].AddToList();
             }
             mSegmentColliders[i].func_ov000_020a47a0(this, &gSegmentColliderParams, 0);
             mSegmentColliders[i].func_ov000_020a46bc();

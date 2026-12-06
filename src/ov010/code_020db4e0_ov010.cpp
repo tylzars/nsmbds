@@ -42,7 +42,7 @@ BOOL VerticalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         ((UnkStruct_02132378 *) this)->StartScaleShrink();
-        mLine.func_0201c01c();
+        mLine.RemoveFromList();
     } else if (step == -1) {
         mUnk_5c.x = mHomePos.x;
         mUnk_5c.y = mHomePos.y;
@@ -66,7 +66,7 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
     s32 stepThenVerticalPosition = mCurrentFuncStep;
     if (stepThenVerticalPosition == 0) {
         mCurrentFuncStep = stepThenVerticalPosition + 1;
-        mLine.func_0201c080();
+        mLine.AddToList();
         mUnk_cc.x = 0;
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
@@ -130,8 +130,8 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     mUnk_8c.y = 0;
     mUnk_8c.z = 0;
     s32 edgeOffset = halfLength + 0x4000;
-    mLine.func_0201bd60(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
-    mLine.func_0201c080();
+    mLine.SetupFromArgs(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
+    mLine.AddToList();
     mHomePos.x = mUnk_5c.x;
     mHomePos.y = mUnk_5c.y;
     mHomePos.z = mUnk_5c.z;
@@ -198,6 +198,6 @@ s32 VerticalQuadMover::DrawObject() {
 }
 
 s32 VerticalQuadMover::Release() {
-    mLine.func_0201c01c();
+    mLine.RemoveFromList();
     return 1;
 }

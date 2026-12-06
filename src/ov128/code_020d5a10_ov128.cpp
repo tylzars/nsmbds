@@ -337,9 +337,9 @@ void UnkStruct_020d5a10::RefreshPatternIndex() {
     mUnk_26ac_e.mPrevPatternIndex = mUnk_26ac_e.mPatternIndex;
     s32 v1 = mUnk_64;
     if (v1 >= 20) {
-        s32 v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10 >> 15;
+        s32 v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10 >> 15;
         if (v2 + 10 == mUnk_26ac_e.mPrevPatternIndex) {
-            v2 += ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 9 >> 15) + 1;
+            v2 += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 9 >> 15) + 1;
             if (v2 >= 10) {
                 v2 -= 10;
             }
@@ -357,14 +357,14 @@ void UnkStruct_020d5a10::RefreshTargetKindAndTiles() {
         v1 = 10;
     }
     mUnk_26ac_e.mTargetKind =
-        gTargetKindTable[v1 + ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10 >> 15)];
+        gTargetKindTable[v1 + ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10 >> 15)];
     u16 v2 = mUnk_26ac_e.mPatternIndex;
     if (v2 == 9) {
         mUnk_26ac_e.mTargetKind = 1;
     }
     if (v2 == 14 || v2 == 16 || v2 == 17 || v2 == 19) {
         if (mUnk_26ac_e.mTargetKind == 3) {
-            mUnk_26ac_e.mTargetKind = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15;
+            mUnk_26ac_e.mTargetKind = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15;
         }
     }
     for (s32 v5 = 0; v5 < 8; v5++) {
@@ -390,24 +390,24 @@ void UnkStruct_020d5a10::PlaceNextPiece() {
     s32 v3;
     u16 v2 = gPatternPieceCounts[v1];
     v3 = mUnk_26ac_e.mTargetNumberOrPlacedCount;
-    u32 first = func_020442b0(&data_0208b5e8.mUnk_00);
+    u32 first = AdvanceRandomState(&data_0208b5e8.mUnk_00);
     mUnk_26ac_e.mKind[v3] = (first >> 16 & 0x7fff) * 4 >> 15;
     if (mUnk_26ac_e.mTargetKind == mUnk_26ac_e.mKind[v3]) {
-        mUnk_26ac_e.mKind[v3] += ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
+        mUnk_26ac_e.mKind[v3] += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
         mUnk_26ac_e.mKind[v3] &= 3;
     }
     s32 v5;
     s32 v6;
     if (v3 == 0) {
         do {
-            v5 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 13 >> 15;
-            v6 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 9 >> 15;
+            v5 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 13 >> 15;
+            v6 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 9 >> 15;
         } while (v5 >= 6 && v5 <= 10 && v6 >= 4 && v6 <= 8);
         s32 v7;
         s32 v8;
         v7 = v8 = -2;
-        v7 += (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
-        v8 += (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
+        v7 += (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
+        v8 += (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
         if (gTargetFirstFlags[v1] != 0) {
             mUnk_26ac_e.mPosX[0] = (v5 * 20 + (v7 + 8)) << 12;
             mUnk_26ac_e.mPosY[0] = (v6 * 20 + (v8 + 16)) << 12;
@@ -438,15 +438,15 @@ void UnkStruct_020d5a10::PlaceNextPiece() {
                 }
             }
         } else {
-            v5 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 13 >> 15;
-            v6 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 9 >> 15;
+            v5 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 13 >> 15;
+            v6 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 9 >> 15;
         }
         if (mUnk_26ac_e.mIsCellTaken[v5][v6] == 0) {
             s32 v7;
             s32 v8;
             v7 = v8 = -2;
-            v7 += (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
-            v8 += (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
+            v7 += (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
+            v8 += (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
             mUnk_26ac_e.mPosX[v3] = (v5 * 20 + (v7 + 8)) << 12;
             mUnk_26ac_e.mPosY[v3] = (v6 * 20 + (v8 + 16)) << 12;
             mUnk_26ac_e.mIsCellTaken[v5][v6] = 1;
@@ -478,18 +478,18 @@ void UnkStruct_020d5a10::PlaceNextPiece() {
     if (mUnk_26ac_e.mIsLayoutReady == 0) {
         return;
     }
-    mUnk_26ac_e.mKindAngles[0] = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
-    mUnk_26ac_e.mKindAngles[1] = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
-    mUnk_26ac_e.mKindAngles[2] = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
-    mUnk_26ac_e.mKindAngles[3] = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mUnk_26ac_e.mKindAngles[0] = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mUnk_26ac_e.mKindAngles[1] = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mUnk_26ac_e.mKindAngles[2] = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
+    mUnk_26ac_e.mKindAngles[3] = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
 }
 
 void UnkStruct_020d5a10::PlacePiecesInFixedLayout() {
     u8 v1 = gLayoutStyles[mUnk_26ac_e.mPatternIndex];
     if (v1 == 1) {
         s32 v2 = 0;
-        s32 v3 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
-        mUnk_26ac_e.mTargetNumberOrPlacedCount = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        s32 v3 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        mUnk_26ac_e.mTargetNumberOrPlacedCount = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
         for (s32 v4 = 0; v4 < 2; v4++) {
             for (s32 v6 = 0; v6 < 2; v6++) {
                 mUnk_26ac_e.mPosX[v2] = (0x70 + v6 * 32) << 12;
@@ -506,17 +506,17 @@ void UnkStruct_020d5a10::PlacePiecesInFixedLayout() {
     } else if (v1 == 2) {
         s32 v2 = 0;
         mUnk_26ac_e.mTargetNumberOrPlacedCount =
-            ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) + 1;
+            ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) + 1;
         for (s32 v5 = 0; v5 < 4; v5++) {
             for (s32 v6 = 0; v6 < 4; v6++) {
                 mUnk_26ac_e.mPosX[v2] = (0x50 + v6 * 32) << 12;
                 mUnk_26ac_e.mPosY[v2] = (0x30 + v5 * 32) << 12;
                 mUnk_26ac_e.mIsActive[v2] = 1;
                 mUnk_26ac_e.mPieceState[v2] = 0;
-                u32 first = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+                u32 first = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
                 mUnk_26ac_e.mKind[v2] = first;
                 if (mUnk_26ac_e.mTargetKind == mUnk_26ac_e.mKind[v2]) {
-                    u32 second = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff);
+                    u32 second = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff);
                     mUnk_26ac_e.mKind[v2] += (u8) (second * 3 >> 15) + 1;
                     mUnk_26ac_e.mKind[v2] &= 3;
                 }
@@ -529,17 +529,17 @@ void UnkStruct_020d5a10::PlacePiecesInFixedLayout() {
     } else if (v1 == 3) {
         s32 v2 = 0;
         mUnk_26ac_e.mTargetNumberOrPlacedCount =
-            ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 48 >> 15) + 1;
+            ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 48 >> 15) + 1;
         for (s32 v5 = 0; v5 < 6; v5++) {
             for (s32 v6 = 0; v6 < 8; v6++) {
                 mUnk_26ac_e.mPosX[v2] = (0x10 + v6 * 32) << 12;
                 mUnk_26ac_e.mPosY[v2] = (0x10 + v5 * 32) << 12;
                 mUnk_26ac_e.mIsActive[v2] = 1;
                 mUnk_26ac_e.mPieceState[v2] = 0;
-                u32 first = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+                u32 first = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
                 mUnk_26ac_e.mKind[v2] = first;
                 if (mUnk_26ac_e.mTargetKind == mUnk_26ac_e.mKind[v2]) {
-                    u32 second = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff);
+                    u32 second = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff);
                     mUnk_26ac_e.mKind[v2] += (u8) (second * 3 >> 15) + 1;
                     mUnk_26ac_e.mKind[v2] &= 3;
                 }
@@ -551,16 +551,17 @@ void UnkStruct_020d5a10::PlacePiecesInFixedLayout() {
         }
     } else {
         s32 v2 = 0;
-        mUnk_26ac_e.mTargetNumberOrPlacedCount = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) + 1;
+        mUnk_26ac_e.mTargetNumberOrPlacedCount =
+            ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) + 1;
         for (s32 v3 = 0; v3 < 8; v3++) {
             mUnk_26ac_e.mPosX[v2] = (0x10 + v3 * 32) << 12;
             mUnk_26ac_e.mPosY[v2] = -0x5000;
             mUnk_26ac_e.mIsActive[v2] = 1;
             mUnk_26ac_e.mPieceState[v2] = 0;
-            u32 first = func_020442b0(&data_0208b5e8.mUnk_00);
+            u32 first = AdvanceRandomState(&data_0208b5e8.mUnk_00);
             mUnk_26ac_e.mKind[v2] = (first >> 16 & 0x7fff) * 3 >> 15;
             if (mUnk_26ac_e.mTargetKind == mUnk_26ac_e.mKind[v2]) {
-                u32 second = func_020442b0(&data_0208b5e8.mUnk_00);
+                u32 second = AdvanceRandomState(&data_0208b5e8.mUnk_00);
                 mUnk_26ac_e.mKind[v2] += (u8) (((second >> 16 & 0x7fff) * 2 >> 15) + 1);
                 if (mUnk_26ac_e.mKind[v2] >= 3) {
                     mUnk_26ac_e.mKind[v2] = 0;
@@ -573,10 +574,10 @@ void UnkStruct_020d5a10::PlacePiecesInFixedLayout() {
         }
     }
     for (s32 v9 = 0; v9 < 8; v9++) {
-        mUnk_26ac_e.mColumnDirections[v9] = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+        mUnk_26ac_e.mColumnDirections[v9] = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
     }
     for (s32 v9 = 0; v9 < 6; v9++) {
-        mUnk_26ac_e.mRowDirections[v9] = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+        mUnk_26ac_e.mRowDirections[v9] = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
     }
     mUnk_26ac_e.mIsLayoutReady++;
 }
@@ -767,7 +768,7 @@ void UnkStruct_020d5a10::AdvanceMoveHorizontal(s32 a) {
 
 void UnkStruct_020d5a10::AdvanceMoveAtRandomAngle(s32 a) {
     if (mUnk_26ac_e.mIsStarted[a] == 0) {
-        mUnk_26ac_e.mAngleOrStep[a] = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
+        mUnk_26ac_e.mAngleOrStep[a] = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 12;
         mUnk_26ac_e.mIsStarted[a]++;
         return;
     }
@@ -825,7 +826,7 @@ void UnkStruct_020d5a10::AdvanceMoveSideToSide(s32 a) {
 void UnkStruct_020d5a10::AdvanceMoveAndReflect(s32 a) {
     s16 b;
     if (mUnk_26ac_e.mIsStarted[a] == 0) {
-        mUnk_26ac_e.mAngleOrStep[a] = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 << 12;
+        mUnk_26ac_e.mAngleOrStep[a] = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 << 12;
         mUnk_26ac_e.mIsStarted[a]++;
         return;
     }

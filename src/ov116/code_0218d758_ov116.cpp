@@ -319,7 +319,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
         s32 v3[4];
         s32 v4 = mUnk_384.mUnk_08 << 12;
         s32 v5 = mUnk_36c.mUnk_08 << 11;
-        if (func_0201f184(mUnk_2be, v3) == 0) {
+        if (FindRectById(mUnk_2be, v3) == 0) {
             return TRUE;
         }
         UnkStruct_020391e8 v6;

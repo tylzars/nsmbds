@@ -139,8 +139,8 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
         data_0208b590 |= 5;
     }
     mUnk_5c = 0;
-    func_02018a3c((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
-    func_02018a3c((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 0, 32, 32);
+    SetupTextTargetsAndClearMap((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
+    SetupTextTargetsAndClearMap((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 0, 32, 32);
     if (mUnk_33c <= 1) {
         func_ov130_02128dc8(149);
     } else {
@@ -236,7 +236,7 @@ s32 UnkStruct_02138af8::AdvanceOnExecute() {
             for (s32 v6 = 0; v6 < 4; v6++) {
                 u8 *v7 = func_02001050(v6);
                 if (v7 != 0) {
-                    ((Unk02088850 *) v7)->func_02018220(1, v6, 0, 0);
+                    ((Unk02088850 *) v7)->RenderTextToObjVram(1, v6, 0, 0);
                     v5++;
                 }
             }
@@ -432,7 +432,7 @@ s32 UnkStruct_02138af8::AdvanceOnExecute() {
                 if (v17->mUnk_1d == 0) {
                     v17 = 0;
                 }
-                v17->func_02018220(1, data_020887f0, 0, 0);
+                v17->RenderTextToObjVram(1, data_020887f0, 0, 0);
             } else if (mUnk_354 == 180) {
                 mUnk_357 = data_02088804;
                 for (s32 v18 = 0; v18 < mUnk_357; v18++) {
@@ -473,16 +473,16 @@ s32 UnkStruct_02138af8::Release() {
 }
 
 void UnkStruct_02138af8::func_ov130_02128e30() {
-    func_02018a14((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
+    SetTextTargets((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
     u16 v1 = 0;
     for (s32 v2 = 0; v2 < 4; v1++, v2++) {
-        func_0201832c(v2, (v1 + 1) * 96 + 8, 16, 1, 0);
+        RenderEntryTextToScreenMap(v2, (v1 + 1) * 96 + 8, 16, 1, 0);
     }
 }
 
 void UnkStruct_02138af8::func_ov130_02128dc8(s32 a) {
-    func_02018a14((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
-    func_0201846c((s16) a, 0, 0, 1, 0);
+    SetTextTargets((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
+    RenderTextToScreenMap((s16) a, 0, 0, 1, 0);
 }
 
 void UnkStruct_02138af8::func_ov130_02128d50() {

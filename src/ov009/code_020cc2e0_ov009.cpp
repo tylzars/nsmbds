@@ -291,7 +291,7 @@ s32 UnkStruct_020ce6c4::AdvanceOnExecute() {
         h_020da7a4(), h_020da8ec(), h_020da6c4(), h_020da63c(), h_020da6ac(),
     };
     if (mUnk_08 == 0) {
-        func_02021808();
+        RefreshTouchState();
         if (mStateUpdateStopped == 0) {
             (this->*v1[mState])();
         }
@@ -358,8 +358,8 @@ void UnkStruct_020ce6c4::func_ov009_020d305c() {
     u8 selectedBefore = gState0Selected;
     s32 touchResult;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
-        touchResult = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
+        touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         if (touchResult >= 0 && touchResult <= 3) {
             switch (touchResult) {
                 case 0:
@@ -564,13 +564,13 @@ void UnkStruct_020ce6c4::func_ov009_020d28ac() {
     s32 touchResult;
     u16 d;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
         if (IsTouchInRect() == 1) {
             mStep = 3;
             mUnk_70 = 1;
             mUnk_71 = 1;
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 0:
                 case 1:
@@ -942,11 +942,11 @@ void UnkStruct_020ce6c4::func_ov009_020d1f64() {
     s32 neighbour;
     u16 e;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
         if (IsTouchInRect() == 1) {
             func_ov009_020d1f0c();
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 0:
                 case 1:
@@ -1044,11 +1044,11 @@ void UnkStruct_020ce6c4::func_ov009_020d1c50() {
     s32 touchResult;
     u16 d;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
         if (IsTouchInRect() == 1) {
             func_ov009_020d1afc();
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 1:
                 case 2:
@@ -1130,17 +1130,17 @@ void UnkStruct_020ce6c4::func_ov009_020d18bc() {
     u8 choiceBefore = mChoiceIndex;
     u16 c;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
-        switch (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
+        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
             case 3:
-                if (data_0208b4e8[0] >= 40) {
+                if (gTouchX[0] >= 40) {
                     func_ov009_020d1864();
                 }
                 break;
             case 4:
-                if (data_0208b4e8[0] <= 120) {
+                if (gTouchX[0] <= 120) {
                     func_ov009_020d1864();
-                } else if (data_0208b4e8[0] >= 136) {
+                } else if (gTouchX[0] >= 136) {
                     func_ov009_020d1830();
                 }
                 break;
@@ -1254,8 +1254,7 @@ void UnkStruct_020ce6c4::func_ov009_020d1568() {
         mUnk_ab4.mUnk_9c = b;
         return;
     }
-    if ((data_02087650[data_02087634].mPressedBits & 1) != 0 ||
-        (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0)) {
+    if ((data_02087650[data_02087634].mPressedBits & 1) != 0 || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
         mStep = 12;
         mUnk_74 = 0;
         mUnk_77 = 0;
@@ -1558,11 +1557,11 @@ void UnkStruct_020ce6c4::func_ov009_020d0924() {
     s32 neighbour;
     u16 e;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
         if (IsTouchInRect() == 1) {
             func_ov009_020d08e0();
         } else {
-            touchResult = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            touchResult = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
             switch (touchResult) {
                 case 0:
                 case 1:
@@ -1624,17 +1623,17 @@ void UnkStruct_020ce6c4::func_ov009_020d0700() {
     u8 choiceBefore = mChoiceIndex;
     u16 c;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
-        switch (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
+        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
             case 3:
-                if (data_0208b4e8[0] >= 40) {
+                if (gTouchX[0] >= 40) {
                     func_ov009_020d06a4();
                 }
                 break;
             case 4:
-                if (data_0208b4e8[0] <= 120) {
+                if (gTouchX[0] <= 120) {
                     func_ov009_020d06a4();
-                } else if (data_0208b4e8[0] >= 136) {
+                } else if (gTouchX[0] >= 136) {
                     func_ov009_020d0674();
                 }
                 break;
@@ -1771,8 +1770,7 @@ void UnkStruct_020ce6c4::func_ov009_020d0338() {
         mUnk_ab4.mUnk_9c = b;
         return;
     }
-    if ((data_02087650[data_02087634].mPressedBits & 1) != 0 ||
-        (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0)) {
+    if ((data_02087650[data_02087634].mPressedBits & 1) != 0 || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
         mStep = 6;
         mUnk_77 = 0;
         mState1Selected = 0;
@@ -1994,8 +1992,8 @@ void UnkStruct_020ce6c4::func_ov009_020cf9e0() {
 
     b = mUnk_a4;
 
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
-        switch (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) {
+        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
             case 0:
             case 3:
                 mState4Selected = 0;
@@ -2432,7 +2430,7 @@ void UnkStruct_020ce6c4::DrawState4() {
     if (mStep == 0) {
         return;
     }
-    a = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+    a = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
     f = mState4Selected != 0;
     c = mUnk_84;
     func_0200419c(2, data_ov054_0216e3cc, 0, f, 0, 0, 0, 0, 0, c, 0);
@@ -2678,7 +2676,7 @@ void UnkStruct_020ce6c4::ClearRecordArrays() {
 
 BOOL UnkStruct_020ce6c4::IsTouchInRect() {
     Unk020d963c v1 = gTouchRects;
-    return func_020217a0(v1.mUnk_00, data_0208b4e8[0], data_0208b4f4[0]) != -1;
+    return func_020217a0(v1.mUnk_00, gTouchX[0], gTouchY[0]) != -1;
 }
 
 BOOL UnkStruct_020ce6c4::func_ov009_020ce6c4() {
@@ -2910,10 +2908,10 @@ void Unk020dbbb0::func_ov009_020cddb0() {
 
 void Unk020dbbb0::func_ov009_020cdd50() {
     data_02085e0c = 0;
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
-    func_0200b83c(4);
-    func_0200b83c(5);
+    LoadFileTableToObjVramOnce(4);
+    LoadFileTableToObjVramOnce(5);
     LoadMainObjPalette(0x778, 0, 1);
 }
 
@@ -3040,8 +3038,8 @@ void Unk020dbbb0::func_ov009_020cd884() {
         func_ov009_020cd334();
         mUnk_048.func_ov009_020cd170();
         if (data_ov009_020dbba8->mUnk_08 == 0 && mSkipUpdate == 0) {
-            func_02021808();
-            if (func_0200a4c8(0, 0xffff) || (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) ||
+            RefreshTouchState();
+            if (func_0200a4c8(0, 0xffff) || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) ||
                 data_ov009_020dbb80 != 0) {
                 func_ov009_020cd2d0();
             }
@@ -3193,9 +3191,8 @@ void Unk020dbbb0::func_ov009_020cd464() {
         return;
     }
     s32 v = data_ov009_020da620 == 0 ? 600 : 300;
-    func_02021808();
-    if (func_0200a4c8(0, 0xffff) || (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) ||
-        data_ov009_020dbb80 != 0) {
+    RefreshTouchState();
+    if (func_0200a4c8(0, 0xffff) || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0) || data_ov009_020dbb80 != 0) {
         mStateFrames = 0;
     }
     if (mStateFrames < v) {

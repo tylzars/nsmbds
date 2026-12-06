@@ -45,8 +45,8 @@ void func_02005e68(void) {
 
     a = data_020859ec;
     b = data_020859e8;
-    func_02005ea8(0x007f007f, a, 0x800);
-    func_02005ea8(0x007f007f, b, 0x800);
+    FillWordsFast(0x007f007f, a, 0x800);
+    FillWordsFast(0x007f007f, b, 0x800);
 }
 
 void InitHaltScreen(void) {

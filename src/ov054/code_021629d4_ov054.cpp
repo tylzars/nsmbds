@@ -430,7 +430,7 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 
 BOOL func_ov054_021634c8(void) {
     func_02009c64(0x60a, 0);
-    func_0200b83c(0x14);
+    LoadFileTableToObjVramOnce(0x14);
     return 1;
 }
 

@@ -259,16 +259,16 @@ UnkStruct_0201325c *CreateBossPackun() {
 
 void BossPackun::NotifyEndRequested() {
     mUnk_120.func_ov000_020a4658();
-    mFirstBounds.func_0201c01c();
-    mSecondBounds.func_0201c01c();
-    mMiddleBounds.func_0201c01c();
+    mFirstBounds.RemoveFromList();
+    mSecondBounds.RemoveFromList();
+    mMiddleBounds.RemoveFromList();
 }
 
 s32 BossPackun::Release() {
     mUnk_120.func_ov000_020a4658();
-    mFirstBounds.func_0201c01c();
-    mSecondBounds.func_0201c01c();
-    mMiddleBounds.func_0201c01c();
+    mFirstBounds.RemoveFromList();
+    mSecondBounds.RemoveFromList();
+    mMiddleBounds.RemoveFromList();
     return 1;
 }
 
@@ -300,9 +300,9 @@ void BossPackun::AddDamageAndStartBlink(s32 amount) {
     func_02012398(0xc0, &mUnk_5c);
     mUnk_120.func_ov000_020a4658();
     mColliderHalfWidth = 0x10000;
-    mFirstBounds.func_0201c01c();
-    mSecondBounds.func_0201c01c();
-    mMiddleBounds.func_0201c01c();
+    mFirstBounds.RemoveFromList();
+    mSecondBounds.RemoveFromList();
+    mMiddleBounds.RemoveFromList();
     if (mDamageTaken < 0x5a) {
         mIsFogEnabled = 1;
         if (amount == 10) {
@@ -1768,24 +1768,24 @@ void BossPackun::UpdateBlink() {
 }
 
 void BossPackun::PlaceAndAddFirstBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
-    mFirstBounds.func_0201bd60(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mUnk_5c.y), -0x1000,
+    mFirstBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mUnk_5c.y), -0x1000,
                                0x10000, -0x10000, rotation, 0, 0);
     mFirstBounds.mUnk_4e = 0x200;
-    mFirstBounds.func_0201c080();
+    mFirstBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddSecondBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
-    mSecondBounds.func_0201bd60(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mUnk_5c.y), -0x1000,
+    mSecondBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mUnk_5c.y), -0x1000,
                                 0x10000, -0x10000, rotation, 0, 0);
     mSecondBounds.mUnk_4e = 0x200;
-    mSecondBounds.func_0201c080();
+    mSecondBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddMiddleBounds(s32 horizontalOffset, s32 verticalOffset) {
-    mMiddleBounds.func_0201bd60(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mUnk_5c.y), -0x1000,
+    mMiddleBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mUnk_5c.y), -0x1000,
                                 0xe000, -0xe000, 0, 0, 0);
     mMiddleBounds.mUnk_4e = 0x200;
-    mMiddleBounds.func_0201c080();
+    mMiddleBounds.AddToList();
 }
 
 BOOL BossPackun::AdvanceNormalState() {
@@ -1793,9 +1793,9 @@ BOOL BossPackun::AdvanceNormalState() {
     UpdateBlink();
     if (mBlinkTimer != 0 || mCurrentFunc == (Unk0213473cFn) &BossPackun::AdvanceDefeatFog || mDamageTaken >= 0x5a) {
         mUnk_120.func_ov000_020a4658();
-        mFirstBounds.func_0201c01c();
-        mSecondBounds.func_0201c01c();
-        mMiddleBounds.func_0201c01c();
+        mFirstBounds.RemoveFromList();
+        mSecondBounds.RemoveFromList();
+        mMiddleBounds.RemoveFromList();
     } else if (mCurrentFunc == (Unk0213473cFn) &BossPackun::AdvanceUntilBitSet) {
         PlaceAndAddFirstBounds(mBoundsAnchorPos.x - mUnk_5c.x + 0x14000, 0xe000, -0x2000);
         PlaceAndAddSecondBounds(mBoundsAnchorPos.x - mUnk_5c.x - 0x1c000, 0xe000, 0x2000);
@@ -1849,9 +1849,9 @@ BOOL BossPackun::AdvanceNormalState() {
         mUnk_120.mUnk_14.mUnk_04 = mColliderOffsetY;
         mUnk_120.mUnk_14.mUnk_08 = mColliderHalfWidth;
         mUnk_120.mUnk_14.mUnk_0c = mColliderHalfHeight;
-        mFirstBounds.func_0201c01c();
-        mSecondBounds.func_0201c01c();
-        mMiddleBounds.func_0201c01c();
+        mFirstBounds.RemoveFromList();
+        mSecondBounds.RemoveFromList();
+        mMiddleBounds.RemoveFromList();
     }
     mUnk_6a0 = IsOutsideView();
     func_ov000_0209adb0(0);
@@ -1987,16 +1987,16 @@ s32 BossPackun::TryInitOnCreate() {
     mHomePos.z = mUnk_5c.z;
     mUnk_120.func_ov000_020a47a0(this, &gBossPackunColliderParams, 0);
     mUnk_120.func_ov000_020a4658();
-    mFirstBounds.func_0201bd60(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, 0);
+    mFirstBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, 0);
     mFirstBounds.mUnk_4e = 0x200;
-    mSecondBounds.func_0201bd60(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, 0);
+    mSecondBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, 0);
     mSecondBounds.mUnk_4e = 0x200;
-    mMiddleBounds.func_0201bd60(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0, 0);
+    mMiddleBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0, 0);
     mMiddleBounds.mUnk_4e = 0x200;
     mColliderHalfWidth = 0x10000;
-    mFirstBounds.func_0201c01c();
-    mSecondBounds.func_0201c01c();
-    mMiddleBounds.func_0201c01c();
+    mFirstBounds.RemoveFromList();
+    mSecondBounds.RemoveFromList();
+    mMiddleBounds.RemoveFromList();
     mIsFogEnabled = 0;
     mBlinkTimer = 0;
     mFirstJointRotation.mUnk_04 = 0;

@@ -243,7 +243,7 @@ BOOL UnkStruct_021822f4::func_ov088_0217fd2c(s32 a) {
         if ((v4 & 2) == 0) {
             func_ov088_0218010c(-v6 >> 2);
         }
-        Unk0201f184 *v7 = func_0201f184(mUnk_2be, 0);
+        Unk0201f184 *v7 = FindRectById(mUnk_2be, 0);
         s32 v8 = -(v7->mUnk_02 << 12);
         v8 = v8 - 0x80000;
         if (mUnk_5c.y >= v8) {
@@ -281,7 +281,7 @@ Unk0204c9a4W data_ov088_021822e0 = {{func_ov088_021803e0, 0xc6, 0xf5}, func_ov08
 
 s32 UnkStruct_021822f4::TryInitOnCreate() {
     mUnk_4c4 = 0;
-    mUnk_44c.func_0201bd60(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
+    mUnk_44c.SetupFromArgs(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
     u32 v2;
     u32 v1 = mUnk_08;
     if ((v1 & 0x100000) != 0 && data_02085a1c == 0) {
@@ -299,7 +299,7 @@ s32 UnkStruct_021822f4::TryInitOnCreate() {
     mUnk_378.mUnk_08 = 0x10;
     mUnk_9c.mUnk_08 = 0;
     mUnk_3f4.func_ov088_0217f590();
-    mUnk_44c.func_0201c080();
+    mUnk_44c.AddToList();
     mUnk_4cc = v1 & 3;
     mUnk_4d4 = 0;
     v2 = (v1 & 0x30) >> 4;
@@ -388,7 +388,7 @@ s32 UnkStruct_021822f4::Release() {
         mUnk_4d1 = 1;
         return FALSE;
     }
-    mUnk_44c.func_0201c01c();
+    mUnk_44c.RemoveFromList();
     return TRUE;
 }
 

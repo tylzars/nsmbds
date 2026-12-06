@@ -297,12 +297,12 @@ s32 SavageLift::TryInitOnCreate() {
 }
 
 void SavageLift::func_ov118_0218d178() {
-    mUnk_484.func_0201bd60(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mScale);
+    mUnk_484.SetupFromArgs(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mScale);
     mUnk_484.mUnk_51 = 1;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~0x40;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | 4;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | 0x2000;
-    mUnk_484.func_0201c080();
+    mUnk_484.AddToList();
 }
 
 void SavageLift::func_ov118_0218d16c(s32 a) {
@@ -334,6 +334,6 @@ s32 SavageLift::DrawObject() {
 }
 
 s32 SavageLift::Release() {
-    mUnk_484.func_0201c01c();
+    mUnk_484.RemoveFromList();
     return TRUE;
 }

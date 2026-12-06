@@ -440,7 +440,7 @@ void UnkStruct_020e1544::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
             mUnk_2520B[shotIndex].mIsMovingRight = 0;
             mUnk_2520B[shotIndex].mImageIndex = 1;
             mUnk_2520B[shotIndex].mVelocityX = -4096;
-        } else if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
+        } else if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
             mUnk_2520B[shotIndex].mIsMovingRight = 1;
             mUnk_2520B[shotIndex].mImageIndex = 5;
             mUnk_2520B[shotIndex].mVelocityX = 4096;
@@ -1009,7 +1009,7 @@ void UnkStruct_020e1544::AdvanceTimerThenEnterFromSide(s32 catcherIndex) {
         return;
     }
     mCatchers[catcherIndex].mState = 1;
-    startsMovingRight = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+    startsMovingRight = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
     if ((catcherIndex & 1) != 0) {
         startsMovingRight = mCatchers[0].mIsMovingRightOrExitSlot ^ 1;
     }
@@ -1024,7 +1024,7 @@ void UnkStruct_020e1544::AdvanceTimerThenEnterFromSide(s32 catcherIndex) {
                 mCatchers[catcherIndex].mStepOrDirection = mCatchers[0].mStepOrDirection;
             } else {
                 mCatchers[catcherIndex].mStepOrDirection =
-                    (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+                    (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
             }
         }
     } else {
@@ -1037,7 +1037,7 @@ void UnkStruct_020e1544::AdvanceTimerThenEnterFromSide(s32 catcherIndex) {
                 mCatchers[catcherIndex].mStepOrDirection = mCatchers[0].mStepOrDirection;
             } else {
                 mCatchers[catcherIndex].mStepOrDirection =
-                    (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+                    (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
             }
         }
     }
@@ -1124,7 +1124,7 @@ void UnkStruct_020e1544::AdvanceSweepBetweenLimits(s32 catcherIndex) {
             mCatchers[catcherIndex].mVelocityX = 0;
             mCatchers[catcherIndex].mIsMovingRightOrExitSlot ^= 1;
             mCatchers[catcherIndex].mTimer =
-                ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 3 + 64;
+                ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 3 + 64;
             mCatchers[catcherIndex].mState = 7;
         }
     } else {
@@ -1142,7 +1142,7 @@ void UnkStruct_020e1544::AdvanceSweepBetweenLimits(s32 catcherIndex) {
             mCatchers[catcherIndex].mVelocityX = 0;
             mCatchers[catcherIndex].mIsMovingRightOrExitSlot ^= 1;
             mCatchers[catcherIndex].mTimer =
-                ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 3 + 64;
+                ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 3 + 64;
             mCatchers[catcherIndex].mState = 7;
         }
     }
@@ -1498,7 +1498,7 @@ void UnkStruct_020e1544::AdvanceFallThenEnterSideToSide(s32 catcherIndex) {
     mCatchers[catcherIndex].mState = 10;
     mCatchers[catcherIndex].mVelocityY = 0;
     mCatchers[catcherIndex].mTimer = 64;
-    if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
+    if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
         mCatchers[catcherIndex].mVelocityX = 4096;
         mCatchers[catcherIndex].mIsAcceleratingLeft = 0;
     } else {
@@ -1869,16 +1869,16 @@ void UnkStruct_020e1544::DrawValuePopups() {
 void UnkStruct_020e1544::RefreshLayoutIndex() {
     s32 randomLayout;
     if (mUnk_64 != 0) {
-        randomLayout = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
+        randomLayout = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
         if (mLayoutIndex == randomLayout) {
-            randomLayout += ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 1;
+            randomLayout += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 1;
             if (randomLayout >= 6) {
                 randomLayout -= 6;
             }
         }
         mLayoutIndex = randomLayout;
     } else {
-        mLayoutIndex = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
+        mLayoutIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
     }
 }
 
@@ -2079,19 +2079,20 @@ void UnkStruct_020e1544::AdvanceRunRight(s32 runnerIndex) {
 void UnkStruct_020e1544::EnterRandomEndMove(s32 runnerIndex) {
     s32 isRunning;
     isRunning = 0;
-    if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
+    if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
         isRunning = 1;
-        if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15) != 0) {
+        if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15) != 0) {
             mRunners[runnerIndex].mState = 3;
             mRunners[runnerIndex].mVelocityX = 0x1800;
         } else {
             mRunners[runnerIndex].mState = 2;
             mRunners[runnerIndex].mVelocityX = -0x1800;
         }
-        mRunners[runnerIndex].mCyclesRemaining = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15) + 1;
+        mRunners[runnerIndex].mCyclesRemaining =
+            ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15) + 1;
     } else {
         mRunners[runnerIndex].mState = 1;
-        mRunners[runnerIndex].mCyclesRemaining = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+        mRunners[runnerIndex].mCyclesRemaining = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
     }
     if (mRunners[runnerIndex].mLastMoveKind != 255) {
         if (isRunning == mRunners[runnerIndex].mLastMoveKind) {
@@ -2100,10 +2101,10 @@ void UnkStruct_020e1544::EnterRandomEndMove(s32 runnerIndex) {
                 if (isRunning != 0) {
                     mRunners[runnerIndex].mState = 1;
                     mRunners[runnerIndex].mCyclesRemaining =
-                        (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+                        (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
                     isRunning = 0;
                 } else {
-                    if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
+                    if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
                         mRunners[runnerIndex].mState = 3;
                         mRunners[runnerIndex].mVelocityX = 0x1800;
                     } else {
@@ -2111,7 +2112,7 @@ void UnkStruct_020e1544::EnterRandomEndMove(s32 runnerIndex) {
                         mRunners[runnerIndex].mVelocityX = -0x1800;
                     }
                     mRunners[runnerIndex].mCyclesRemaining =
-                        ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15) + 1;
+                        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15) + 1;
                     isRunning = 1;
                 }
             }
@@ -2146,7 +2147,7 @@ void UnkStruct_020e1544::StartRunIfShotBelow(s32 runnerIndex) {
     if (isShotBelow == 0) {
         return;
     }
-    if (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
+    if (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) != 0) {
         mRunners[runnerIndex].mState = 3;
         mRunners[runnerIndex].mStep = 0;
         mRunners[runnerIndex].mVelocityX = 0x1800;

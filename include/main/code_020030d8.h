@@ -16,7 +16,7 @@ public:
     void StartContactCounterAddToken(s16 b);
     void StartCounterAddToken(s16 b, s16 c);
     void StartFallOutMarker(s16 b);
-    s32 func_02043fe0(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e);
+    s32 ApproachTarget(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e);
     void func_02045c28(s16 b);
     BOOL func_02045cd0();
     UnkStruct_020391e8 func_02045d1c();

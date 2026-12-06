@@ -44,7 +44,7 @@ UnkStruct_0201325c *func_ov087_0217ea04(void) {
 }
 
 BOOL func_ov087_0217e9e8(void) {
-    func_0200b83c(0x12);
+    LoadFileTableToObjVramOnce(0x12);
     return TRUE;
 }
 

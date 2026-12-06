@@ -1103,7 +1103,7 @@ void UnkStruct_020b2408::func_ov000_020b8530(Unk020b7f28B *b, u32 c) {
     Unk0201f184 *p;
     u16 n;
 
-    p = func_0201f184(c, 0);
+    p = FindRectById(c, 0);
     n = mUnk_7818;
     if (n >= 16) {
         return;
@@ -3235,7 +3235,7 @@ void UnkStruct_020b2408::func_ov000_020b3924(u32 b) {
         p6 = (u16 *) func_02045040(data_0208b730, 0x800, -4);
         q2 = (u16 *) func_02045040(data_0208b730, 0x2000, -4);
     }
-    func_0201ed50(b, p9);
+    TryLoadIndexedFile(b, p9);
     func_02008934(0xc0010258, p8);
     func_02008934(0xc0000257, q0);
     if (data_ov000_020cacbc != 0xffff && data_ov000_020c7fc4[data_ov000_020cacbc] != 0x7a5) {
@@ -5669,13 +5669,13 @@ void UnkStruct_020b2408::func_ov000_020ae638(u32 b, u16 c, u16 d) {
 }
 
 BOOL UnkStruct_020b2408::func_ov000_020ae5c4() {
-    if (func_02010f68(0, data_ov000_020cad84.mUnk_04) == 0xaa) {
-        if (func_02010f68(1, data_ov000_020cad84.mUnk_04) == 0xaa) {
-            func_02010fd4(data_ov000_020cad84.mUnk_04, 0);
+    if (GetParticipantByte(0, data_ov000_020cad84.mUnk_04) == 0xaa) {
+        if (GetParticipantByte(1, data_ov000_020cad84.mUnk_04) == 0xaa) {
+            SetByte(data_ov000_020cad84.mUnk_04, 0);
             return TRUE;
         }
     }
-    func_02010fd4(data_ov000_020cad84.mUnk_04, 0xaa);
+    SetByte(data_ov000_020cad84.mUnk_04, 0xaa);
     return FALSE;
 }
 
@@ -6428,7 +6428,7 @@ u8 data_ov000_020cacc4[2];
 UnkStruct_02039208 data_ov000_020caed8[2];
 Unk0200ace4 data_ov000_020caef8[2];
 s32 data_ov000_020cadf4[2];
-UnkStruct_02010dc4 data_ov000_020cad84;
+ReservedByte data_ov000_020cad84;
 UnkStruct_020b2408 *data_ov000_020cad40;
 Unk020c356cFn data_ov000_020caf80[6] = {
     data_ov000_020c739c, data_ov000_020c747c, data_ov000_020c73a4,

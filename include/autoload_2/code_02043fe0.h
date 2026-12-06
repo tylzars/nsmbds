@@ -18,4 +18,4 @@ struct Unk02044280 {
     /* 02 */ s16 mUnk_02;
 };
 
-u32 func_020442b0(u32 *a);
+u32 AdvanceRandomState(u32 *state);

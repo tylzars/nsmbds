@@ -38,7 +38,7 @@ static inline void func_020c14e0_inline2(u32 a) {
 }
 
 static inline BOOL func_020c18f0_inline1(void) {
-    return data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0;
+    return gTouchDown[0] != 0 && gTouchChanged[0] != 0;
 }
 
 void func_ov000_020c1f14(void) {
@@ -94,9 +94,9 @@ void func_ov000_020c18f0(void) {
     u16 v4;
     u32 v5;
 
-    func_02021808();
+    RefreshTouchState();
     if (func_020c18f0_inline1() && ((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
-        switch (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
+        switch (RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0])) {
             case 0:
             case 3:
                 data_ov000_020cc2b8 = 0;
@@ -306,7 +306,7 @@ void func_ov000_020c0fa0(void) {
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
         a = -1;
     } else {
-        a = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+        a = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
     }
     f = data_ov000_020cc2b8 != 0;
     c = data_ov000_020cc2c8;

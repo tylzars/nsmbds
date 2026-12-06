@@ -267,9 +267,9 @@ void UnkStruct_02003878::func_02003d74() {
     mUnk_58 = 1;
     mUnk_4c = mUnk_44;
     mUnk_4e = mUnk_46;
-    mUnk_28.func_0200b510(&data_0203974c, 1, 1, 0x1000, 0);
+    mUnk_28.SetupEntryTable(&data_0203974c, 1, 1, 0x1000, 0);
     if (mUnk_6c == 0) {
-        mUnk_10.func_0200b510(&data_0203974c, 0, 2, 0x1000, 0);
+        mUnk_10.SetupEntryTable(&data_0203974c, 0, 2, 0x1000, 0);
     }
     mUnk_00 = func_02003d3c_inline();
     mUnk_08 = func_02003ba0_inline();
@@ -300,7 +300,7 @@ void UnkStruct_02003878::func_02003bf8() {
     u32 r;
 
     if (mUnk_6c == 1) {
-        mUnk_10.func_0200b44c();
+        mUnk_10.AdvanceEntryTable();
     } else if (func_020434d8(&mUnk_60, 5, 1)) {
         mUnk_60 = 0;
         if (!func_020434d8(&mUnk_5c, 8, 1)) {
@@ -344,7 +344,7 @@ void UnkStruct_02003878::func_02003b14() {
     if (func_0204354c(&mUnk_48, (s16) (mUnk_40 + 15), 1) != 0) {
         func_02003a80();
     }
-    mUnk_28.func_0200b44c();
+    mUnk_28.AdvanceEntryTable();
 }
 
 static inline void (UnkStruct_02003878::*func_02003bf8_inline())() {
@@ -354,7 +354,7 @@ static inline void (UnkStruct_02003878::*func_02003bf8_inline())() {
 void UnkStruct_02003878::func_02003a80() {
     mUnk_58 = 1;
     if (func_020434d8(&mUnk_6c, 0, 1) != 0) {
-        mUnk_10.func_0200b510(&data_0203974c, 0, 4, 0x1000, 0);
+        mUnk_10.SetupEntryTable(&data_0203974c, 0, 4, 0x1000, 0);
     } else {
         mUnk_68 = 0x1000;
     }
@@ -367,7 +367,7 @@ void UnkStruct_02003878::func_02003a80() {
 
 void UnkStruct_02003878::func_020039ec() {
     if (mUnk_6c == 0) {
-        mUnk_10.func_0200b44c();
+        mUnk_10.AdvanceEntryTable();
     } else if (func_020434d8(&mUnk_60, 5, 1) != 0) {
         mUnk_60 = 0;
         if (func_020434d8(&mUnk_5c, 8, 1) == 0) {

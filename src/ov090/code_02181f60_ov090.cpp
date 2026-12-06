@@ -515,22 +515,22 @@ s32 UnkStruct_02185244::TryInitOnCreate() {
     mUnk_6f0 = data_ov090_02184bf8[(v1 & 0x100) >> 8];
     UnkStruct_020030e8 *v4 = mUnk_3f4;
     mUnk_704 = v2;
-    v4[0].func_0201bd60(this, 0, 0, v2, 0, 0, 0, 0, 0);
+    v4[0].SetupFromArgs(this, 0, 0, v2, 0, 0, 0, 0, 0);
     v4[0].mUnk_55 = 11;
     v4[0].mUnk_4e = 0x180;
     v4[0].mUnk_4e = v4[0].mUnk_4e | 0xc00;
-    v4[1].func_0201bd60(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
+    v4[1].SetupFromArgs(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
     v4[1].mUnk_55 = 11;
     v4[1].mUnk_4e = 0x100;
     v4[1].mUnk_4e = v4[1].mUnk_4e | 0x800;
-    v4[2].func_0201bd60(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
+    v4[2].SetupFromArgs(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
     v4[2].mUnk_55 = 11;
     v4[2].mUnk_4e = 0x80;
     v4[2].mUnk_4e = v4[2].mUnk_4e | 0x400;
     UnkStruct_020030e8 *v5 = mUnk_3f4;
-    v5[0].func_0201c080();
-    v5[1].func_0201c080();
-    v5[2].func_0201c080();
+    v5[0].AddToList();
+    v5[1].AddToList();
+    v5[2].AddToList();
     mUnk_6f4 = 0;
     mUnk_6f8 = 0;
     mUnk_708 = 0;
@@ -564,8 +564,8 @@ s32 UnkStruct_02185244::DrawObject() {
 
 s32 UnkStruct_02185244::Release() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].func_0201c01c();
-    v1[1].func_0201c01c();
-    v1[2].func_0201c01c();
+    v1[0].RemoveFromList();
+    v1[1].RemoveFromList();
+    v1[2].RemoveFromList();
     return TRUE;
 }

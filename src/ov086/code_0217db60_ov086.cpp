@@ -41,7 +41,7 @@ void UnkStruct_0217eb74::func_ov086_0217e214(s32 a) {
     UnkStruct_020030e8 *v2 = mUnk_4b8;
     UnkStruct_020030e8 *v3 = v2 + 3;
     do {
-        v2->func_0201bd60(this, 0, 0, 0x8000, v1, -v1, 0, 0, 0);
+        v2->SetupFromArgs(this, 0, 0, 0x8000, v1, -v1, 0, 0, 0);
         v2++;
     } while (v2 < v3);
 }
@@ -50,7 +50,7 @@ void UnkStruct_0217eb74::func_ov086_0217e1e0() {
     UnkStruct_020030e8 *v1 = mUnk_4b8;
     UnkStruct_020030e8 *v2 = v1 + 3;
     do {
-        v1->func_0201c01c();
+        v1->RemoveFromList();
         v1++;
     } while (v1 < v2);
 }
@@ -104,7 +104,7 @@ void UnkStruct_0217eb74::func_ov086_0217e020() {
     UnkStruct_020030e8 *v1 = mUnk_4b8;
     UnkStruct_020030e8 *v2 = v1 + 3;
     do {
-        v1->func_0201c080();
+        v1->AddToList();
         v1++;
     } while (v1 < v2);
 }

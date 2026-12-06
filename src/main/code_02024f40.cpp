@@ -20,7 +20,7 @@ s32 UnkStruct_0203d330::DrawObject() {
     if (mUnk_74 != 0 && mUnk_6c > 0) {
         mUnk_74 = mUnk_74 - 1;
         if (mUnk_74 == 0) {
-            func_0201846c(0x98, 0, 0, 1, 0);
+            RenderTextToScreenMap(0x98, 0, 0, 1, 0);
         }
     }
     return 1;

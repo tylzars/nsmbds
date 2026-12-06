@@ -160,10 +160,10 @@ typedef struct Unk02139604 {
 } Unk02139604;
 extern Unk02139604 data_ov130_02139604;
 
-class UnkStruct_02010ce0 {
+class ReservedFourBytes {
 public:
-    UnkStruct_02010ce0();
-    virtual ~UnkStruct_02010ce0();
+    ReservedFourBytes();
+    virtual ~ReservedFourBytes();
 
     /* 04 */ void *mUnk_04;
 };

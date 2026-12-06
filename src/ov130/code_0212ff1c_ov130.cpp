@@ -162,14 +162,14 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     GXS_LoadOBJPltt(v1, 0, 0x200);
     func_020087c0(v1);
     u8 *v2 = (u8 *) G2S_GetBG1CharPtr();
-    func_02018a3c(v2, 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 0, 32, 32);
+    SetupTextTargetsAndClearMap(v2, 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 0, 32, 32);
     u8 *v3 = (u8 *) G2_GetBG0CharPtr();
-    func_02018a3c(v3, 0, 0, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
+    SetupTextTargetsAndClearMap(v3, 0, 0, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
     if (func_ov130_021374a0() != 0) {
-        func_0201846c(133, 0, 0, 1, 0);
+        RenderTextToScreenMap(133, 0, 0, 1, 0);
     } else {
         data_0208ae0c = func_ov130_021374c8();
-        func_0201846c(134, 0, 0, 1, 0);
+        RenderTextToScreenMap(134, 0, 0, 1, 0);
     }
     mUnk_748 = 480;
     func_ov130_02131614();
@@ -305,7 +305,7 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
         case 1:
             mUnk_88c.UpdateItem();
             mUnk_8ec.UpdateItem();
-            mUnk_f8.func_02043fe0(&mUnk_104, 0x400, 0x20000, 0x800);
+            mUnk_f8.ApproachTarget(&mUnk_104, 0x400, 0x20000, 0x800);
             if ((!func_ov130_02131120_inline_b(mUnk_88c.mUnk_3c)) == 1 &&
                 (!func_ov130_02131120_inline_b(mUnk_8ec.mUnk_3c)) == 1 && mUnk_f8.mUnk_04 == mUnk_104.mUnk_04) {
                 mUnk_64 = 2;
@@ -362,7 +362,7 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
                 }
             }
         }
-        func_020442b0(&data_0208b5e8.mUnk_00);
+        AdvanceRandomState(&data_0208b5e8.mUnk_00);
         func_0200e6f4();
         func_ov130_02130ef4();
         func_ov130_02130990();
@@ -440,7 +440,7 @@ void UnkStruct_02138de4::func_ov130_02130ef8(s32 a) {
     if (v1 < 0) {
         return;
     }
-    func_0201846c(v1, 0, 0, 1, 0);
+    RenderTextToScreenMap(v1, 0, 0, 1, 0);
 }
 
 inline UnkStruct_02138de4::~UnkStruct_02138de4() {}
@@ -696,14 +696,14 @@ s32 UnkStruct_021305c4::TryRestoreScreenState(s32 a) {
 }
 
 void UnkStruct_021305c4::PrintMainScreenMessage(s32 a) {
-    func_02018a14((u8 *) G2_GetBG0CharPtr(), 0, 0, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
-    func_0201846c(a, 0, 0, 1, 0);
+    SetTextTargets((u8 *) G2_GetBG0CharPtr(), 0, 0, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
+    RenderTextToScreenMap(a, 0, 0, 1, 0);
     data_0208b594 |= 5;
 }
 
 void UnkStruct_021305c4::PrintSubScreenMessage(s32 a) {
-    func_02018a14((u8 *) G2S_GetBG1CharPtr(), 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 132, 24, 4);
-    func_0201846c(a, 0, 0, 1, 0);
+    SetTextTargets((u8 *) G2S_GetBG1CharPtr(), 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 132, 24, 4);
+    RenderTextToScreenMap(a, 0, 0, 1, 0);
     data_0208b590 |= 6;
 }
 
@@ -750,7 +750,7 @@ void UnkStruct_0213008c::func_ov130_021301c0() {
         mUnk_20--;
         return;
     }
-    ((UnkStruct_020391e8 *) &mUnk_00)->func_02043fe0((UnkStruct_020391e8 *) &mUnk_0c, 0x400, mUnk_18, 0x800);
+    ((UnkStruct_020391e8 *) &mUnk_00)->ApproachTarget((UnkStruct_020391e8 *) &mUnk_0c, 0x400, mUnk_18, 0x800);
 }
 
 void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {

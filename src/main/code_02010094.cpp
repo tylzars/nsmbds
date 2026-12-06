@@ -301,7 +301,7 @@ void func_02010444(u32 a) {
     Unk02044444 u;
     OwnerInfo o;
     func_0204776c(0x1ff621);
-    func_020116fc();
+    InitByteExchange();
     data_0208883c = 0;
     data_02088840 = 0;
     data_0208882c = 4;
@@ -367,7 +367,7 @@ void func_0201031c(void) {
         return;
     }
     data_02088840++;
-    func_0201157c();
+    WriteExchangeBytes();
     data_020888e0.mUnk_00 = data_02088840;
     switch (data_020887fc) {
         case 3:
@@ -435,7 +435,7 @@ void func_02010094(void) {
             func_020014ec();
             break;
     }
-    func_020114b4();
+    ReadExchangeBytes();
     switch (data_020887fc) {
         case 0:
         case 8:

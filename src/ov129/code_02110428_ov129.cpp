@@ -334,8 +334,8 @@ void UnkStruct_02110428::ResetRoundState() {
     mFirstTrappedIndex = 0xff;
     mIsDrawingStopped = 0;
     mIsRankMessageShown = 0;
-    func_02010fd4(mUnk_290.mUnk_04, 0);
-    func_02010fa0((u32) mTrappedMasks.mUnk_04, 0);
+    SetByte(mUnk_290.mUnk_04, 0);
+    SetFourBytes((u32) mTrappedMasks.mUnk_04, 0);
     ClearCountdown();
     mPenMarkers.ClearPositionsAndFlagsWrapper();
     ClearReflectingImage();
@@ -746,7 +746,7 @@ void UnkStruct_02110428::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
     s32 roamerBit = 1 << roamerIndex;
     for (playerRank = 0; playerRank < 4; playerRank++) {
         s32 playerIndex = GetPlayerInOrder(playerRank);
-        u32 trappedMask = func_02010f00(playerIndex, (u32) mTrappedMasks.mUnk_04);
+        u32 trappedMask = GetParticipantFourBytes(playerIndex, (u32) mTrappedMasks.mUnk_04);
         if ((trappedMask & roamerBit) != 0) {
             mRoamers[roamerIndex].mIsTrapped = 1;
             mRoamers[roamerIndex].mUnk_1b = 0;
@@ -786,9 +786,9 @@ void UnkStruct_02110428::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
     if (centerStrokeCount == 0) {
         return;
     }
-    u32 ownMask = func_02010f00(data_020887f0, (u32) mTrappedMasks.mUnk_04);
+    u32 ownMask = GetParticipantFourBytes(data_020887f0, (u32) mTrappedMasks.mUnk_04);
     ownMask = roamerBit | ownMask;
-    func_02010fa0((u32) mTrappedMasks.mUnk_04, ownMask);
+    SetFourBytes((u32) mTrappedMasks.mUnk_04, ownMask);
 }
 
 void UnkStruct_02110428::StartFreeRoamersLeaving() {

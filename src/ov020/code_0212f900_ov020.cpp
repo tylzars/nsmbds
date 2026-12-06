@@ -119,16 +119,16 @@ void UnkStruct_021330a4::func_ov020_02131168(s32 a) {
 
 void UnkStruct_021330a4::func_ov020_021310dc(s32 a) {
     func_ov020_02131168(a);
-    mUnk_748[0].func_0201bd60(this, 0x1000, 0, 0, 0, -0x8000, 0, 0, 0);
-    mUnk_748[1].func_0201bd60(this, mUnk_894, 0, 0, 0x8000, 0, 0, 0, 0);
+    mUnk_748[0].SetupFromArgs(this, 0x1000, 0, 0, 0, -0x8000, 0, 0, 0);
+    mUnk_748[1].SetupFromArgs(this, mUnk_894, 0, 0, 0x8000, 0, 0, 0, 0);
 }
 
 void UnkStruct_021330a4::func_ov020_02131084(s32 a) {
     if (a == 5 || a == 6) {
-        mUnk_748[0].func_0201c080();
+        mUnk_748[0].AddToList();
     }
     if (a == 4 || a == 6) {
-        mUnk_748[1].func_0201c080();
+        mUnk_748[1].AddToList();
     }
 }
 
@@ -158,7 +158,7 @@ void UnkStruct_021330a4::func_ov020_02130fc4() {
     UnkStruct_020030e8 *p = mUnk_748;
     UnkStruct_020030e8 *q = mUnk_748 + 2;
     do {
-        p->func_0201c01c();
+        p->RemoveFromList();
         p++;
     } while (p < q);
 }

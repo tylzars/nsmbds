@@ -135,7 +135,7 @@ public:
     /* 00 */ Unk020ba4b8Fn mEnterFunc;
     /* 08 */ Unk020ba4b8Fn mHandlerFunc;
     /* 10 */ Unk020ba4b8Fn mDrawFunc;
-    /* 18 */ UnkStruct_02010dc4 mReservedByte;
+    /* 18 */ ReservedByte mReservedByte;
     /* 20 */ s32 mState;
     /* 24 */ s32 mTimer;
     /* 28 */ s32 mStopped;
@@ -475,9 +475,9 @@ public:
     /* 8ab */ u8 mPromptImageIndex;
     /* 8ac */ u8 mIsMicInputSeen;
     /* 8ad */ u8 pad_8ad[0x3];
-    /* 8b0 */ UnkStruct_02010dc4 mMicLevelByte;
-    /* 8b8 */ UnkStruct_02010dc4 mTopReachedByte;
-    /* 8c0 */ UnkStruct_02010dc4 mRankTimerDoneByte;
+    /* 8b0 */ ReservedByte mMicLevelByte;
+    /* 8b8 */ ReservedByte mTopReachedByte;
+    /* 8c0 */ ReservedByte mRankTimerDoneByte;
     /* 8c8 */ UnkStruct_020c0c04 mRankRows;
     /* 95c */ MicSetup mMicSetup;
     /* 978 */ s32 mState;

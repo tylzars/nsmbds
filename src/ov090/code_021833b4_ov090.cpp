@@ -127,9 +127,9 @@ s32 UnkStruct_02185364::TryInitOnCreate() {
         v6 = v6 + 0x4000;
         v7 = v7 | 0x100;
     }
-    mUnk_3f4.func_0201bd60(this, 0, v4 >> 1, (v4 >> 1) + 0xc000, v5, v6, 0, 0, 0);
+    mUnk_3f4.SetupFromArgs(this, 0, v4 >> 1, (v4 >> 1) + 0xc000, v5, v6, 0, 0, 0);
     mUnk_3f4.mUnk_4e = v7;
-    mUnk_3f4.func_0201c080();
+    mUnk_3f4.AddToList();
     mUnk_464.func_ov090_0217e478(v4);
     MIi_CpuClear32(0, mUnk_5e0, 4);
     mUnk_5f8 = 0;
@@ -183,6 +183,6 @@ s32 UnkStruct_02185364::DrawObject() {
 }
 
 s32 UnkStruct_02185364::Release() {
-    mUnk_3f4.func_0201c01c();
+    mUnk_3f4.RemoveFromList();
     return TRUE;
 }

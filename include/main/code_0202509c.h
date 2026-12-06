@@ -8,7 +8,7 @@ extern u16 data_ov130_02137de4;
 extern u8 data_0208b594;
 extern u8 data_0208b590;
 
-void func_02018ac0(void);
+void InitTextRendering(void);
 
 void func_020257e0(s32 a);
 void func_02025808(s32 a);

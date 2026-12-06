@@ -435,9 +435,9 @@ class UnkStruct_021854d4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021854d4() {}
     virtual ~UnkStruct_021854d4() {
-        mUnk_480.mUnk_14[0].func_0201c01c();
-        mUnk_480.mUnk_14[1].func_0201c01c();
-        mUnk_480.mUnk_14[2].func_0201c01c();
+        mUnk_480.mUnk_14[0].RemoveFromList();
+        mUnk_480.mUnk_14[1].RemoveFromList();
+        mUnk_480.mUnk_14[2].RemoveFromList();
     }
     virtual s32 TryInitOnCreate();
     virtual s32 Release();

@@ -27,7 +27,7 @@ UnkStruct_02124814 *func_ov010_020d5d8c(void) {
 
 s32 UnkStruct_02124814::TryInitOnCreate() {
     u32 initWord = mUnk_08;
-    Unk0201f184 *rect = func_0201f184(mUnk_2be, 0);
+    Unk0201f184 *rect = FindRectById(mUnk_2be, 0);
     Unk020b2074A record;
     record.mUnk_0c = rect->mUnk_02;
     record.mUnk_0e = rect->mUnk_02 + rect->mUnk_06;

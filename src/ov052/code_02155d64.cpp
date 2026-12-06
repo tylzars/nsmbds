@@ -278,7 +278,7 @@ s32 UnkStruct_02155d64::AdvanceOnExecute() {
         func_ov052_0215bb34_inline(), func_ov052_0215bb84_inline(), func_ov052_0215bb2c_inline(),
         func_ov052_0215bb54_inline(), func_ov052_0215bb6c_inline(), func_ov052_0215bb64_inline(),
     };
-    func_02021808();
+    RefreshTouchState();
     if (data_ov052_0215ca08 == mUnk_9b) {
         CycleBg1BitsAndPalette();
     } else {
@@ -313,13 +313,13 @@ void UnkStruct_02155d64::func_ov052_0215658c() {
     u8 a = mUnk_70;
     u8 b = mUnk_71;
     BOOL c;
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0) {
+    if (gTouchDown[0] != 0 && gTouchChanged[0] != 0) {
         c = 1;
     } else {
         c = 0;
     }
     if (c) {
-        s32 d = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+        s32 d = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         switch (d) {
             case 0:
             case 1:
@@ -406,7 +406,7 @@ s32 UnkStruct_02155d64::DrawObject() {
         func_ov052_0215bb44_inline(), func_ov052_0215bb1c_inline(), func_ov052_0215bb14_inline(),
         func_ov052_0215bbb4_inline(), func_ov052_0215bb7c_inline(), func_ov052_0215bb3c_inline(),
     };
-    func_02021808();
+    RefreshTouchState();
     (this->*data_ov052_0215ca0c[mUnk_70])();
     return 1;
 }

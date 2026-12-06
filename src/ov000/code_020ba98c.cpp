@@ -391,7 +391,7 @@ void UnkStruct_020b2408::func_ov000_020bc870() {
 }
 
 void UnkStruct_020b2408::func_ov000_020bc800(u32 b) {
-    func_0200b83c(19);
+    LoadFileTableToObjVramOnce(19);
     if (func_0201f220(b)->mUnk_02 == 15 || func_0201f220(b)->mUnk_02 == 16) {
         func_ov054_021634c8();
     }
@@ -494,7 +494,7 @@ void UnkStruct_020b2408::func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL 
     }
     data_ov000_020cad00[c] = 0;
     data_ov000_020cac94 = 0;
-    func_02010fd4(data_ov000_020cad84.mUnk_04, 0);
+    SetByte(data_ov000_020cad84.mUnk_04, 0);
     mUnk_5c0[c].mUnk_10 = 0;
     mUnk_5c0[c].mUnk_14 = 0;
     mUnk_5c0[c].mUnk_18 = 0;
@@ -592,7 +592,7 @@ void UnkStruct_020b2408::func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL 
     }
     e = data_0208b0a0[c]->mUnk_12;
     mUnk_478[c] = e;
-    p = func_0201f340(func_0201f184(e, 0)->mUnk_09);
+    p = func_0201f340(FindRectById(e, 0)->mUnk_09);
     if (p->mUnk_12 != 15) {
         mUnk_7244[c].mUnk_00 = -0xc0000 - data_ov000_020cae70[c][1] - (p->mUnk_12 << 16);
     }

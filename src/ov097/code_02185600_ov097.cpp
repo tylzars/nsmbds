@@ -73,7 +73,7 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
         mSegments[i].mUnk_4e |= 0x23;
         mSegments[i].mUnk_51 = 1;
         mSegments[i].mUnk_55 = 14;
-        mSegments[i].func_0201c080();
+        mSegments[i].AddToList();
     }
     mUnk_3b4 = 1;
     return TRUE;

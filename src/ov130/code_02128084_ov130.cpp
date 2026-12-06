@@ -82,8 +82,8 @@ s32 UnkStruct_02138a58::TryInitOnCreate() {
     func_020087c0(v1);
     func_02023b30(0, 0);
     data_0208b590 = 0x18;
-    func_02018a3c((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
-    func_0201846c(146, 0, 0, 1, 0);
+    SetupTextTargetsAndClearMap((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
+    RenderTextToScreenMap(146, 0, 0, 1, 0);
     mUnk_c4.func_ov130_021281a8(0);
     mUnk_108.func_ov130_021281a8(1);
     mUnk_14c = 0;

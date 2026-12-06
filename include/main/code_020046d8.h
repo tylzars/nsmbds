@@ -30,7 +30,7 @@ u32 func_020132a0(void);
 void func_02010094(void);
 void func_02006f6c(void);
 void func_0202176c(void);
-void func_0202187c(void);
+void ClearTouchState(void);
 void func_020133a4(void);
 
 void ResetDisplayRegisters(void);

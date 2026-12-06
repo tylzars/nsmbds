@@ -78,9 +78,9 @@ s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name) {
 void func_ov008_020e29cc(void) {
     data_ov008_020f15b4 = 0;
     data_ov008_020f15b0 = 0;
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = 0;
-    func_0200b83c(0);
+    LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
     data_ov008_020f15d0.func_020144a8();
     data_ov008_020f15d0.func_0201443c();

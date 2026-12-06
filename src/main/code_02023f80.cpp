@@ -162,9 +162,9 @@ void func_02024244(u32 a, u32 b) {
     {
         u8 *p = (u8 *) G2S_GetBG1CharPtr();
         u16 *q = (u16 *) G2S_GetBG1ScrPtr();
-        func_02018a3c(p, 0, 15, q, 228, 24, 12);
+        SetupTextTargetsAndClearMap(p, 0, 15, q, 228, 24, 12);
     }
-    func_0201846c(a, 0, 0, 1, 0);
+    RenderTextToScreenMap(a, 0, 0, 1, 0);
 }
 
 s32 func_02024190(void) {
@@ -231,9 +231,9 @@ void func_02023f80(u32 a, u32 b, BOOL c) {
         {
             u8 *p = (u8 *) G2S_GetBG1CharPtr();
             u16 *q = (u16 *) G2S_GetBG1ScrPtr();
-            func_02018a3c(p, 0, 15, q, 228, 24, 12);
+            SetupTextTargetsAndClearMap(p, 0, 15, q, 228, 24, 12);
         }
-        func_0201846c(a, 0, 0, 1, 0);
+        RenderTextToScreenMap(a, 0, 0, 1, 0);
         func_02023b58(0, b);
         func_02023b44(0, 0);
         reg_G2S_DB_BG1OFS = 0x01ff0000 & (b << 16);

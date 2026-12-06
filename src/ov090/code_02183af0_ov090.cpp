@@ -149,7 +149,7 @@ void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
             v7.mUnk_08 = v2[v3 + 1].mUnk_08;
             mUnk_14[v3].func_0201b964(a, &v6, &v7);
         }
-        mUnk_14[v3].func_0201c080();
+        mUnk_14[v3].AddToList();
     }
     a->mUnk_5c.x = v1.x;
     a->mUnk_5c.y = v1.y;

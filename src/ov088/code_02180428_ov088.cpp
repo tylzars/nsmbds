@@ -93,14 +93,14 @@ BOOL UnkStruct_02182454::func_ov088_021808f8(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_430.func_0201c080();
+        mUnk_430.AddToList();
         mUnk_4b8 = &UnkStruct_02182454::FlushBufferAndDrawAtRoundedPosition;
         mUnk_cc.x = 0;
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
     } else if (v1 != -1) {
         if (mUnk_4d4 != 0 && (data_0208af3c & mUnk_334) == 0) {
-            mUnk_430.func_0201c01c();
+            mUnk_430.RemoveFromList();
             SetCurrentFunc(&UnkStruct_02182454::func_ov088_021809f8, 0);
         } else if (func_ov088_02180ab4() != 0) {
             SetCurrentFunc(&UnkStruct_02182454::func_ov088_021807d0, 0);
@@ -145,7 +145,7 @@ BOOL UnkStruct_02182454::func_ov088_021807d0(s32 a) {
         }
         func_ov088_02180ab4();
         if (mUnk_4d4 != 0 && (data_0208af3c & mUnk_334) == 0) {
-            mUnk_430.func_0201c01c();
+            mUnk_430.RemoveFromList();
             SetCurrentFunc(&UnkStruct_02182454::func_ov088_021809f8, 0);
         }
         mUnk_430.RefreshPointsFromOwner();
@@ -182,7 +182,7 @@ s32 UnkStruct_02182454::TryInitOnCreate() {
     mUnk_4a0.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
     s32 v3 = (v2 << 15) + 0x4000;
-    mUnk_430.func_0201bd60(this, 0, 0, 0x8000, v3, -v3, 0, 0, 0);
+    mUnk_430.SetupFromArgs(this, 0, 0, 0x8000, v3, -v3, 0, 0, 0);
     mUnk_4d9 = (v1 & 0x100000) >> 20;
     mCurrentFunc = 0;
     u32 v4 = v1 & 0x100;
@@ -212,6 +212,6 @@ s32 UnkStruct_02182454::DrawObject() {
 }
 
 s32 UnkStruct_02182454::Release() {
-    mUnk_430.func_0201c01c();
+    mUnk_430.RemoveFromList();
     return TRUE;
 }

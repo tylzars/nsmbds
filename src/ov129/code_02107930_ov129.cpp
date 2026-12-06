@@ -30,7 +30,7 @@ void UnkStruct_02105e3c::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
     }
     mDrifters[drifterIndex].mHorizontalStep = 3;
     mDrifters[drifterIndex].mRunRemaining =
-        (u8) (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_02105e3c::AdvanceSlowBrake(s32 drifterIndex) {
@@ -63,10 +63,10 @@ void UnkStruct_02105e3c::AdvanceSlowBrake(s32 drifterIndex) {
 void UnkStruct_02105e3c::AdvanceVerticalToRandomTarget(s32 drifterIndex) {
     mDrifters[drifterIndex].mVelocityY = 0;
     mDrifters[drifterIndex].mTargetVelocityY =
-        ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 << 4) + 0x300;
+        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 << 4) + 0x300;
     mDrifters[drifterIndex].mVerticalStep = 1;
     mDrifters[drifterIndex].mVerticalRemaining =
-        (u8) (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_02105e3c::AdvanceVerticalToTarget(s32 drifterIndex) {
@@ -85,7 +85,7 @@ void UnkStruct_02105e3c::AdvanceVerticalToTarget(s32 drifterIndex) {
     }
     mDrifters[drifterIndex].mVerticalStep = 2;
     mDrifters[drifterIndex].mVerticalRemaining =
-        (u8) (((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_02105e3c::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {

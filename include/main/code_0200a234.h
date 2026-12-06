@@ -94,7 +94,7 @@ public:
     void func_ov109_02189a38();
     void AddMissile(UnkStruct_02039208 *b, s32 c);
     void StartBurstAtPos();
-    s32 func_02044120(UnkStruct_02039208 *b, s32 c, s32 d, s32 e);
+    s32 ApproachTarget(UnkStruct_02039208 *b, s32 c, s32 d, s32 e);
     void func_02045760(s32 b);
     void func_02045808(s32 b);
     BOOL func_020458b0();

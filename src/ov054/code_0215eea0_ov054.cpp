@@ -26,18 +26,18 @@ void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
         }
     }
     if (func_02020260(data_02085a7c) == 0) {
-        func_0200b740(12);
+        LoadFileTableByIndex(12);
     } else {
-        func_0200b740(13);
+        LoadFileTableByIndex(13);
     }
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = 0xe00;
-    func_0200b83c(0);
-    func_0200b83c(7);
-    func_0200b83c(9);
-    func_0200b83c(10);
+    LoadFileTableToObjVramOnce(0);
+    LoadFileTableToObjVramOnce(7);
+    LoadFileTableToObjVramOnce(9);
+    LoadFileTableToObjVramOnce(10);
     if ((data_02085acc & 0x20) == 0) {
-        func_0200b83c(16);
+        LoadFileTableToObjVramOnce(16);
     }
     func_ov000_020a1758();
     *(u32 *) &data_02087710 = data_02087700;
@@ -54,7 +54,7 @@ void func_ov054_0215eea0(u32 a) {
     s32 v1 = func_0201fbfc(((u16 *) &a)[1]);
     if (v1 != data_02085a94) {
         s32 v2;
-        func_0201f468(v1, 0, 0, &v2);
+        SplitFlatItemIndex(v1, 0, 0, &v2);
         data_02085a94 = v1;
         data_02085a3c = v2;
         func_ov000_020a3114();
@@ -94,8 +94,8 @@ void func_ov054_0215eea0(u32 a) {
         data_ov000_020ca8f4.mUnk_00 = v3;
         data_ov000_020ca8f4.mUnk_04 = v3;
     }
-    func_0201e35c(data_ov000_020ca8f4.mUnk_08[0], 0);
-    func_0201e35c(data_ov000_020ca8f4.mUnk_08[1], 1);
+    SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[0], 0);
+    SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[1], 1);
     func_0201df90(0, 0, 0);
     func_0201df90(1, 0, 0);
     func_02011b84();

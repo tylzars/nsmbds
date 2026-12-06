@@ -92,7 +92,7 @@ BOOL func_ov028_02140d38(void) {
     func_02009c64(0x573, 0);
     func_02009c64(0x574, 0);
     func_02009c64(0x57c, 0);
-    func_0200b83c(0x11);
+    LoadFileTableToObjVramOnce(0x11);
     return TRUE;
 }
 
@@ -1202,7 +1202,7 @@ BOOL KoopaJr::func_ov028_0213e304() {
         } else {
             mUnk_3f4.func_02019440(3, 0, 0x800, 0);
         }
-        mUnk_4bc.func_0200b510(data_ov011_0212f018, 1, 1, 0x1000, 3);
+        mUnk_4bc.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
         mUnk_586 = 0x40;
         mUnk_584 = 1;
         mUnk_5be = 0;

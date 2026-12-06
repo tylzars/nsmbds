@@ -41,13 +41,13 @@ struct Unk0201f3a4B {
 };
 
 BOOL func_0201f60c(s32 a);
-s32 func_0201f5fc(s32 a);
+s32 GetSubgroupCount(s32 a);
 s32 func_0201f5e8(s32 a);
-s32 func_0201f5b0(s32 a);
-s32 func_0201f590(s32 a, s32 b);
-u32 func_0201f53c(u32 a, u32 b, u32 c);
+s32 GetFirstSubgroupFlatIndex(s32 a);
+s32 GetItemCount(s32 a, s32 b);
+u32 ComputeFlatItemIndex(u32 a, u32 b, u32 c);
 u8 func_0201f518(s32 a);
-BOOL func_0201f468(s32 a, s32 *b, s32 *c, s32 *d);
+BOOL SplitFlatItemIndex(s32 a, s32 *b, s32 *c, s32 *d);
 void func_0201f3a4(void);
 Unk0201f340 *func_0201f340(u32 a);
 Unk0201f2e0 *func_0201f2e0(u32 a);

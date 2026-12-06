@@ -44,7 +44,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     if (data_02085a5c == 0) {
         if (v2 != data_02085a94) {
             s32 v3;
-            func_0201f468(v2, 0, 0, &v3);
+            SplitFlatItemIndex(v2, 0, 0, &v3);
             data_02085a94 = v2;
             data_02085a3c = v3;
             func_ov000_020a3114();
@@ -73,8 +73,8 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
             data_ov000_020ca8f4.mUnk_00 = v4;
             data_ov000_020ca8f4.mUnk_04 = v4;
         }
-        func_0201e35c(data_ov000_020ca8f4.mUnk_08[0], 0);
-        func_0201e35c(data_ov000_020ca8f4.mUnk_08[1], 1);
+        SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[0], 0);
+        SetSlotEntryById(data_ov000_020ca8f4.mUnk_08[1], 1);
         func_0201df90(0, 0, 0);
         func_0201df90(1, 0, 0);
         func_02011b84();
@@ -128,11 +128,11 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     GXS_LoadBGPltt(&v7, 0, 2);
     data_ov000_020ca8b8 = (UnkStruct_020a0edc *) func_ov000_020a0b64(0x145, 0, 0, 0, 0, 0);
     func_ov000_020a4434();
-    data_0208ae94 = 0;
-    data_0208ae90 = 0;
+    gListTail = 0;
+    gListHead = 0;
     data_0208ae64 = 0;
     data_0208ae60 = 0;
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
     func_ov000_020a1730();
     mUnk_160.InitEmitterManagers(0);
@@ -188,7 +188,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     data_02085a98 = v13;
     func_ov000_020a03ac(v13);
     func_ov000_020a3d78(v13);
-    func_0201d708(v13);
+    SetHandler(v13);
     func_ov000_020acce4(v13);
     func_ov010_020ce60c(data_0208b0a0[data_02085a7c]->mUnk_12);
     u32 v15 = func_02020280();

@@ -95,8 +95,8 @@ void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 2048);
     u8 *backgroundChars = (u8 *) G2_GetBG1CharPtr();
     u8 *backgroundScreen = (u8 *) G2_GetBG1ScrPtr();
-    func_02018a3c((u8 *) backgroundChars, 128, 0, (u16 *) (backgroundScreen + 2048), 100, 24, 12);
-    func_0201846c(161, 0, 0, 1, 0);
+    SetupTextTargetsAndClearMap((u8 *) backgroundChars, 128, 0, (u16 *) (backgroundScreen + 2048), 100, 24, 12);
+    RenderTextToScreenMap(161, 0, 0, 1, 0);
     MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);

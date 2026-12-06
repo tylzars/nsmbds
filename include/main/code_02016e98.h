@@ -27,9 +27,9 @@ public:
     void func_020178c8();
     void func_0201795c();
     void func_020179a0(s32 *a, u32 b, u32 c);
-    void func_02017a80();
-    void func_02017a90();
-    void func_02017b94();
+    void StopCycle();
+    void AdvanceCycle();
+    void StartCycle();
     void func_02017bb0(s32 *a);
     void func_02017bc4(s32 *a, s32 b, s32 c);
     void func_02017c90(s32 a, s32 b, s32 c, s32 d);
@@ -49,8 +49,8 @@ public:
     /* 9c */ s32 mUnk_9c;
     /* a0 */ s32 mUnk_a0;
     /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
+    /* a8 */ s32 mCycleFrames;
+    /* ac */ s32 mCycleFrameIndex;
 };
 
 extern UnkStruct_02017768 *data_0208adbc;

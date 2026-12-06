@@ -152,7 +152,7 @@ void UnkStruct_0218fc44::func_ov118_0218cae4() {
     u32 v1 = mUnk_08;
     UnkStruct_021284e8 *v2 = func_ov000_020a3d68(&mUnk_120);
     func_0201e864(v1 & 0xff, (v1 >> 8) & 0xff);
-    func_0201e35c(data_0208b084, v2->mUnk_11e);
+    SetSlotEntryById(data_0208b084, v2->mUnk_11e);
     v2->StartApproachTargetPosAndColor(&mUnk_5c);
 }
 
@@ -211,7 +211,7 @@ s32 UnkStruct_0218fc44::DrawObject() {
 }
 
 BOOL UnkStruct_0218fc44::func_ov118_0218c88c() {
-    func_0200b83c(0x19);
+    LoadFileTableToObjVramOnce(0x19);
     return TRUE;
 }
 

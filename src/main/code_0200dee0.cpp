@@ -58,7 +58,7 @@ u32 func_0200e6f4(void) {
     asm { mov a, lr }
     data_0208885c = a;
     data_02088a48++;
-    func_020442b0(&data_02088a68.mUnk_00);
+    AdvanceRandomState(&data_02088a68.mUnk_00);
 }
 
 s32 func_0200e6a4(void) {
@@ -67,7 +67,7 @@ s32 func_0200e6a4(void) {
     asm { mov a, lr }
     data_0208885c = a;
     data_02088a48++;
-    return (func_020442b0(&data_02088a68.mUnk_00) & 0x7fffffff) >> 19;
+    return (AdvanceRandomState(&data_02088a68.mUnk_00) & 0x7fffffff) >> 19;
 }
 
 BOOL func_0200e660(s32 a) {

@@ -109,8 +109,8 @@ s32 Dossy::TryInitOnCreate() {
     mUnk_5c.y = mUnk_6e8.y;
     mUnk_5c.z = mUnk_6e8.z;
     mUnk_718 = mUnk_5c.y - 0x8000;
-    mUnk_4b8[0].func_0201bc50(this, &data_ov047_021482bc[mUnk_2bd], &mScale);
-    mUnk_4b8[1].func_0201bd60(this, 0, 0, 0, 0, 0, 0, 0, 0);
+    mUnk_4b8[0].SetupFromRecord(this, &data_ov047_021482bc[mUnk_2bd], &mScale);
+    mUnk_4b8[1].SetupFromArgs(this, 0, 0, 0, 0, 0, 0, 0, 0);
     for (i = 0; i < 2; i++) {
         mUnk_598[i].func_0201b918(this, 0, 0, 0, 0);
     }
@@ -134,7 +134,7 @@ s32 Dossy::TryInitOnCreate() {
         mUnk_9c.mUnk_06 = data_ov047_02148260[mUnk_2bd];
         mUnk_708 = 2;
         for (i = 0; i < 4; i++) {
-            mUnk_678[i]->func_0201c080();
+            mUnk_678[i]->AddToList();
         }
     } else {
         mUnk_9c.mUnk_06 = 0;
@@ -152,7 +152,7 @@ s32 Dossy::Release() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mUnk_678[i] != 0) {
-            mUnk_678[i]->func_0201c01c();
+            mUnk_678[i]->RemoveFromList();
         }
     }
     return 1;
@@ -229,7 +229,7 @@ void Dossy::func_ov047_021478a0() {
     }
     mUnk_708 = 3;
     for (i = 0; i < 4; i++) {
-        mUnk_678[i]->func_0201c080();
+        mUnk_678[i]->AddToList();
     }
 }
 

@@ -88,9 +88,9 @@ void UnkStruct_020ccd94::ResetAll() {
     ClearTimeLimit();
     ClearDecors();
     ClearMicPrompt();
-    func_02010fd4(mMicLevelByte.mUnk_04, 0);
-    func_02010fd4(mTopReachedByte.mUnk_04, 0);
-    func_02010fd4(mRankTimerDoneByte.mUnk_04, 0);
+    SetByte(mMicLevelByte.mUnk_04, 0);
+    SetByte(mTopReachedByte.mUnk_04, 0);
+    SetByte(mRankTimerDoneByte.mUnk_04, 0);
     for (s32 i = 0; i < 4; i++) {
         mRankByPlayer[i] = 255;
         mFramesToTopByPlayer[i] = 0xffff;
@@ -244,7 +244,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
         return 1;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (func_02010f68(i, mRankTimerDoneByte.mUnk_04) == 0 && (data_02088854[i] & 2) != 0) {
+        if (GetParticipantByte(i, mRankTimerDoneByte.mUnk_04) == 0 && (data_02088854[i] & 2) != 0) {
             pendingCount++;
         }
         if (mPlayers[i].mState == 5) {
@@ -254,7 +254,7 @@ BOOL UnkStruct_020ccd94::TryAssignRanksAndStartRankTimer() {
     s32 rankedCount = 0;
     for (s32 i = 0; i < 4; i++) {
         s32 playerIndex = GetPlayerInOrder(i);
-        if (func_02010f68(playerIndex, mTopReachedByte.mUnk_04) != 0 && mRankByPlayer[playerIndex] == 255 &&
+        if (GetParticipantByte(playerIndex, mTopReachedByte.mUnk_04) != 0 && mRankByPlayer[playerIndex] == 255 &&
             (data_02088854[playerIndex] & 2) != 0) {
             mRankByPlayer[playerIndex] = mNextRank;
             mFramesToTopByPlayer[playerIndex] = (19 - mTimeLimitSecondsRemaining) * 60 + mTimeLimitSecondFrames;
@@ -463,7 +463,7 @@ void UnkStruct_020ccd94::EnterFlyStateAfterCountdown(s32 playerIndex) {
 void UnkStruct_020ccd94::AdvanceMicFlyUntilTop(s32 playerIndex) {
     if (playerIndex == data_020887f0 && func_0200513c() == 0) {
         CopyMicSamples();
-        func_02010fd4(mMicLevelByte.mUnk_04, ComputeMicLevel());
+        SetByte(mMicLevelByte.mUnk_04, ComputeMicLevel());
     }
     AdvanceMoveWithMicLift(playerIndex);
     if ((mPlayers[playerIndex].mPosY >> 12) > 64) {
@@ -479,7 +479,7 @@ void UnkStruct_020ccd94::AdvanceMicFlyUntilTop(s32 playerIndex) {
     }
     RemoveButtonsOfKind(27);
     OpenButton(4, 128, 96, 0, -1, 16);
-    func_02010fd4(mTopReachedByte.mUnk_04, 1);
+    SetByte(mTopReachedByte.mUnk_04, 1);
 }
 
 void UnkStruct_020ccd94::AdvanceRiseThenStandAtTop(s32 playerIndex) {
@@ -586,7 +586,7 @@ void UnkStruct_020ccd94::AdvanceMoveWithMicLift(s32 playerIndex) {
         mPlayers[playerIndex].mPosY = 0x3e0000;
         pixelHeight = 992;
     }
-    s32 micLevel = func_02010f68(playerIndex, mMicLevelByte.mUnk_04);
+    s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mUnk_04);
     if (micLevel > 0) {
         if (mPlayers[playerIndex].mMicLiftLevel > micLevel) {
             mPlayers[playerIndex].mMicLiftLevel--;
@@ -672,7 +672,7 @@ void UnkStruct_020ccd94::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
             mPlayers[playerIndex].mUnk_8c[1] = 192;
             mPlayers[playerIndex].mHurtY = mPlayers[playerIndex].mPosY;
             if (playerIndex == data_020887f0) {
-                func_02010fd4(mMicLevelByte.mUnk_04, 0);
+                SetByte(mMicLevelByte.mUnk_04, 0);
             }
             mPlayers[playerIndex].mVelocityY = 0;
             mPlayers[playerIndex].mMicLiftLevel = 0;
@@ -832,7 +832,7 @@ void UnkStruct_020ccd94::AdvanceFollowers(s32 playerIndex) {
         }
     }
 
-    s32 micLevel = func_02010f68(playerIndex, mMicLevelByte.mUnk_04);
+    s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mUnk_04);
     if (micLevel != 0) {
         if (mPlayers[playerIndex].mMicStartStep == 1) {
             mPlayers[playerIndex].mMicStartStep++;
@@ -913,7 +913,7 @@ void UnkStruct_020ccd94::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerI
 
 void UnkStruct_020ccd94::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 followerIndex) {
     if (mPlayers[playerIndex].mMicStartStep == 1) {
-        s32 micLevel = func_02010f68(playerIndex, mMicLevelByte.mUnk_04);
+        s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mUnk_04);
         mPlayers[playerIndex].mFollowerState[followerIndex] = 2;
         mPlayers[playerIndex].mFollowerMicHoldTimer[followerIndex] = 0;
         mPlayers[playerIndex].mFollowerStep[followerIndex] = 0;
@@ -1187,7 +1187,7 @@ void UnkStruct_020ccd94::AdvanceMarkersThenClearOnMicInput() {
             }
         }
     }
-    if (func_02010f68(data_020887f0, mMicLevelByte.mUnk_04) != 0) {
+    if (GetParticipantByte(data_020887f0, mMicLevelByte.mUnk_04) != 0) {
         ClearMarkers();
     }
 }
@@ -1446,7 +1446,7 @@ void UnkStruct_020ccd94::AdvanceRankTimerThenSetDoneByte() {
     if (mRankTimer != 0) {
         return;
     }
-    func_02010fd4(mRankTimerDoneByte.mUnk_04, 1);
+    SetByte(mRankTimerDoneByte.mUnk_04, 1);
 }
 
 void UnkStruct_020ccd94::ClearTimeLimit() {
@@ -1595,7 +1595,7 @@ void UnkStruct_020ccd94::AdvanceMicPrompt() {
         return;
     }
     if (mIsPromptBlinking == 0) {
-        if (func_02010f68(ownIndex, mMicLevelByte.mUnk_04) != 0) {
+        if (GetParticipantByte(ownIndex, mMicLevelByte.mUnk_04) != 0) {
             mNoInputFrames = 0;
         } else {
             mNoInputFrames++;
@@ -1616,7 +1616,7 @@ void UnkStruct_020ccd94::AdvanceMicPrompt() {
             mPromptImageIndex ^= 1;
             SetButtonShownByKind(27, mPromptImageIndex);
         }
-        if (func_02010f68(ownIndex, mMicLevelByte.mUnk_04) != 0) {
+        if (GetParticipantByte(ownIndex, mMicLevelByte.mUnk_04) != 0) {
             mIsMicInputSeen = 1;
         }
         if (mIsMicInputSeen != 0 && mBlinkToggle == 0) {
@@ -1626,7 +1626,7 @@ void UnkStruct_020ccd94::AdvanceMicPrompt() {
             SetButtonShownByKind(27, mPromptImageIndex);
         }
     }
-    if (func_02010f68(ownIndex, mTopReachedByte.mUnk_04) != 0) {
+    if (GetParticipantByte(ownIndex, mTopReachedByte.mUnk_04) != 0) {
         ClearMicPrompt();
     }
 }

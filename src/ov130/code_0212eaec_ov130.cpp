@@ -51,20 +51,20 @@ s32 UnkStruct_02138d48::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x218;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x110;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x10;
-    func_02018a3c((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 612, 24, 4);
+    SetupTextTargetsAndClearMap((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 612, 24, 4);
     mUnk_1c8 = func_ov130_02137440();
     if (mUnk_1cd == 4) {
         if (mUnk_1c8 != 0) {
-            func_0201846c(132, 0, 0, 1, 0);
+            RenderTextToScreenMap(132, 0, 0, 1, 0);
         } else {
-            func_0201846c(131, 0, 0, 1, 0);
+            RenderTextToScreenMap(131, 0, 0, 1, 0);
         }
     } else {
         if (mUnk_1c8 != 0) {
-            func_0201846c(128, 0, 0, 1, 0);
+            RenderTextToScreenMap(128, 0, 0, 1, 0);
             func_ov130_021236b0(18);
         } else {
-            func_0201846c(127, 0, 0, 1, 0);
+            RenderTextToScreenMap(127, 0, 0, 1, 0);
         }
     }
     func_02008784(0xc80d, G2_GetBG2CharPtr());
@@ -244,10 +244,10 @@ s32 UnkStruct_02138d48::AdvanceOnExecute() {
             }
             func_02023b6c(-256, 0);
             if (mUnk_1c8 - 1 != 0) {
-                func_0201846c(128, 0, 0, 1, 0);
+                RenderTextToScreenMap(128, 0, 0, 1, 0);
                 func_ov130_021236b0(18);
             } else {
-                func_0201846c(127, 0, 0, 1, 0);
+                RenderTextToScreenMap(127, 0, 0, 1, 0);
             }
             func_ov130_021236b0(19);
             mUnk_1c5 = 1;
@@ -304,7 +304,7 @@ s32 UnkStruct_02138d48::AdvanceOnExecute() {
                         }
                         func_ov130_0212ef70(0);
                         data_ov130_0213acb4 = 0;
-                        func_0201846c(129, 0, 0, 1, 0);
+                        RenderTextToScreenMap(129, 0, 0, 1, 0);
                         mUnk_1a4 = 0;
                         mUnk_1b0 = 90;
                         mUnk_1c5 = 6;
@@ -343,7 +343,7 @@ s32 UnkStruct_02138d48::AdvanceOnExecute() {
                     data_ov130_0213acb4 = (func_0200e6f4() >> 16) % 3;
                 }
                 func_ov130_021232bc(133);
-                func_0201846c(130, 0, 0, 1, 0);
+                RenderTextToScreenMap(130, 0, 0, 1, 0);
                 func_ov130_021236b0(20);
                 mUnk_1b0 = 120;
                 mUnk_1c5 = 8;

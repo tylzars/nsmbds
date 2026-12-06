@@ -56,7 +56,7 @@ u32 func_0201ec30(u32 a);
 u8 func_0201ec88(u32 a);
 BOOL func_0201ed0c(u32 a);
 u32 func_0201ed38(u32 a);
-u32 func_0201ed50(u32 a, void *b);
+u32 TryLoadIndexedFile(u32 a, void *b);
 BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b);
 BOOL func_0201ee60(UnkStruct_02039208 *a, Unk0201f184 *b);
 Unk0201eef8A *func_0201eef8(u32 a, s32 *b);

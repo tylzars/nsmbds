@@ -36,8 +36,8 @@ s32 UnkStruct_02133428::TryInitOnCreate() {
     mUnk_384.mUnk_08 = -8;
     mUnk_378.mUnk_04 = 0x40;
     mUnk_378.mUnk_08 = 0x10;
-    mUnk_430.func_0201bd60(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
-    mUnk_430.func_0201c080();
+    mUnk_430.SetupFromArgs(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
+    mUnk_430.AddToList();
     s32 c = b->mUnk_0c;
     s32 d = b->mUnk_08;
     mUnk_cc.x = d;
@@ -103,6 +103,6 @@ s32 UnkStruct_02133428::DrawObject() {
 }
 
 s32 UnkStruct_02133428::Release() {
-    mUnk_430.func_0201c01c();
+    mUnk_430.RemoveFromList();
     return TRUE;
 }

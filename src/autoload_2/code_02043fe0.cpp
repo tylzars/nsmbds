@@ -4,12 +4,12 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-u32 func_020442b0(u32 *a) {
+u32 AdvanceRandomState(u32 *state) {
     u32 seed;
     u32 increment;
     u32 multiplier;
 
-    seed = *a;
+    seed = *state;
     multiplier = 0x19660d;
     increment = 0x3c6ef35f;
     asm {
@@ -17,7 +17,7 @@ u32 func_020442b0(u32 *a) {
         adds increment, increment, seed
         adc multiplier, multiplier, increment
     }
-    *a = multiplier;
+    *state = multiplier;
     return multiplier;
 }
 
@@ -25,37 +25,37 @@ Unk02044280 Unk02044280::func_02044280(Unk02044280 *c) {
     return Unk02044280(mUnk_00 - c->mUnk_00, mUnk_02 - c->mUnk_02);
 }
 
-s32 UnkStruct_02039208::func_02044120(UnkStruct_02039208 *b, s32 c, s32 d, s32 e) {
-    UnkStruct_02039208 f;
+s32 UnkStruct_02039208::ApproachTarget(UnkStruct_02039208 *target, s32 fraction, s32 maxLength, s32 minLength) {
+    UnkStruct_02039208 offset;
 
-    if (func_02045a40((Vec3 *) &b->x)) {
-        f = func_02045b90(this, (Vec3 *) &b->x);
-        s32 h = VEC_Mag((Vec3 *) ((u8 *) &f + 4));
-        if (h < e) {
-            x = b->x;
-            y = b->y;
-            z = b->z;
+    if (func_02045a40((Vec3 *) &target->x)) {
+        offset = func_02045b90(this, (Vec3 *) &target->x);
+        s32 distance = VEC_Mag((Vec3 *) ((u8 *) &offset + 4));
+        if (distance < minLength) {
+            x = target->x;
+            y = target->y;
+            z = target->z;
         } else {
-            s32 i = (s32) (((s64) h * c + 0x800) >> 12);
-            f.func_02045abc(c);
-            if (i != 0) {
-                if (i > d) {
-                    f.func_02045abc(FX_Div(d, i));
-                } else if (i < e) {
-                    f.func_02045abc(FX_Div(e, i));
+            s32 length = (s32) (((s64) distance * fraction + 0x800) >> 12);
+            offset.func_02045abc(fraction);
+            if (length != 0) {
+                if (length > maxLength) {
+                    offset.func_02045abc(FX_Div(maxLength, length));
+                } else if (length < minLength) {
+                    offset.func_02045abc(FX_Div(minLength, length));
                 }
-                VEC_Subtract(this, &f, this);
+                VEC_Subtract(this, &offset, this);
             } else {
-                x = b->x;
-                y = b->y;
-                z = b->z;
+                x = target->x;
+                y = target->y;
+                z = target->z;
             }
         }
     }
-    return func_020459fc((Vec3 *) &b->x);
+    return func_020459fc((Vec3 *) &target->x);
 }
 
-s32 UnkStruct_020391e8::func_02043fe0(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e) {
+s32 UnkStruct_020391e8::ApproachTarget(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e) {
     UnkStruct_020391e8 f;
 
     if (func_02045e2c(&b->mUnk_04)) {

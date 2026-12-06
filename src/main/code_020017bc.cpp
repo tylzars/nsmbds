@@ -13,7 +13,7 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
         if (gSecondStartupThreadDone == 0) {
             return 1;
         }
-        func_02018ac0();
+        InitTextRendering();
     }
     if (mUnk_70.IsFadeClear() != 0) {
         switch (mUnk_6c) {

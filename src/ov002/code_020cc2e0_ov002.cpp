@@ -132,7 +132,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
                 if (mGroupIndex >= 10) {
                     mGroupIndex = 0;
                 }
-                while (func_0201f5fc(mGroupIndex) == 0) {
+                while (GetSubgroupCount(mGroupIndex) == 0) {
                     mGroupIndex++;
                 }
             } else if ((e & 0x20) != 0) {
@@ -140,20 +140,20 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
                 if (mGroupIndex < 0) {
                     mGroupIndex = 9;
                 }
-                while (func_0201f5fc(mGroupIndex) == 0) {
+                while (GetSubgroupCount(mGroupIndex) == 0) {
                     mGroupIndex--;
                     if (mGroupIndex < 0) {
                         mGroupIndex = 9;
                     }
                 }
             }
-            if (mSubgroupIndex >= func_0201f5fc(mGroupIndex)) {
+            if (mSubgroupIndex >= GetSubgroupCount(mGroupIndex)) {
                 mSubgroupIndex = 0;
             }
-            if (mItemIndex >= func_0201f590(mGroupIndex, mSubgroupIndex)) {
+            if (mItemIndex >= GetItemCount(mGroupIndex, mSubgroupIndex)) {
                 mItemIndex = 0;
             }
-            if (mSubitemIndex >= mSubitemLimits[func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
+            if (mSubitemIndex >= mSubitemLimits[ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
                 mSubitemIndex = -1;
             }
             break;
@@ -162,29 +162,29 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 mSubgroupIndex++;
-                if (mSubgroupIndex >= func_0201f5fc(mGroupIndex)) {
+                if (mSubgroupIndex >= GetSubgroupCount(mGroupIndex)) {
                     mSubgroupIndex = 0;
                 }
             } else if ((e & 0x20) != 0) {
                 mSubgroupIndex--;
                 if (mSubgroupIndex < 0) {
-                    mSubgroupIndex = func_0201f5fc(mGroupIndex) - 1;
+                    mSubgroupIndex = GetSubgroupCount(mGroupIndex) - 1;
                 }
             } else if ((e & 0x100) != 0) {
                 mSubgroupIndex += 10;
-                if (mSubgroupIndex >= func_0201f5fc(mGroupIndex)) {
+                if (mSubgroupIndex >= GetSubgroupCount(mGroupIndex)) {
                     mSubgroupIndex = 0;
                 }
             } else if ((e & 0x200) != 0) {
                 mSubgroupIndex -= 10;
                 if (mSubgroupIndex < 0) {
-                    mSubgroupIndex = func_0201f5fc(mGroupIndex) - 1;
+                    mSubgroupIndex = GetSubgroupCount(mGroupIndex) - 1;
                 }
             }
-            if (mItemIndex >= func_0201f590(mGroupIndex, mSubgroupIndex)) {
+            if (mItemIndex >= GetItemCount(mGroupIndex, mSubgroupIndex)) {
                 mItemIndex = 0;
             }
-            if (mSubitemIndex >= mSubitemLimits[func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
+            if (mSubitemIndex >= mSubitemLimits[ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
                 mSubitemIndex = -1;
             }
             break;
@@ -198,7 +198,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
                 } else {
                     mItemIndex++;
                 }
-                if (mItemIndex >= func_0201f590(mGroupIndex, mSubgroupIndex)) {
+                if (mItemIndex >= GetItemCount(mGroupIndex, mSubgroupIndex)) {
                     mItemIndex = 0;
                 }
             } else if ((e & 0x20) != 0) {
@@ -209,16 +209,16 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
                     mItemIndex--;
                 }
                 if (mItemIndex < 0) {
-                    mItemIndex = func_0201f590(mGroupIndex, mSubgroupIndex) - 1;
+                    mItemIndex = GetItemCount(mGroupIndex, mSubgroupIndex) - 1;
                 }
             }
-            if (mSubitemIndex >= mSubitemLimits[func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
+            if (mSubitemIndex >= mSubitemLimits[ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
                 mSubitemIndex = -1;
             }
             break;
         }
         case 3: {
-            u32 g = func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex);
+            u32 g = ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex);
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
                 mSubitemIndex++;
@@ -421,7 +421,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
         if (mUnk_1f0 == 0) {
             return;
         }
-        if (data_0208b4f0[0] == 0) {
+        if (gTouchDown[0] == 0) {
             return;
         }
     }

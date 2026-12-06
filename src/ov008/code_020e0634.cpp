@@ -43,7 +43,6 @@ static inline Unk020e1120VoidFn h_19();
 static inline EndKpBoolFn h_20();
 static inline Unk020e1120BoolFn h_21();
 
-
 s32 UnkStruct_020ee2dc::TryCreateModelsOrLocateTex() {
     if (((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e1a8c() == 0) {
         return 0;
@@ -114,13 +113,23 @@ BOOL UnkStruct_020e1120::func_ov008_020e1a4c() {
 }
 
 s32 data_ov008_020ee210 = 0x69;
-static inline Unk020e0590BoolFn h_08() { return &UnkStruct_020e0590::func_ov008_020e05ec; }
-static inline EndKpVoidFn h_16() { return &EndKp::func_ov008_020e0a7c; }
-static inline Unk020e0590BoolFn h_10() { return &UnkStruct_020e0590::func_ov008_020e0564; }
-static inline Unk020e0590VoidFn h_02() { return &UnkStruct_020e0590::func_ov008_020e0590; }
+static inline Unk020e0590BoolFn h_08() {
+    return &UnkStruct_020e0590::func_ov008_020e05ec;
+}
+static inline EndKpVoidFn h_16() {
+    return &EndKp::func_ov008_020e0a7c;
+}
+static inline Unk020e0590BoolFn h_10() {
+    return &UnkStruct_020e0590::func_ov008_020e0564;
+}
+static inline Unk020e0590VoidFn h_02() {
+    return &UnkStruct_020e0590::func_ov008_020e0590;
+}
 
 UnkStruct_02039208 data_ov008_020f14c0(0x3c000, -0xb0000, -0x64000);
-static inline EndKpVoidFn h_05() { return &EndKp::func_ov008_020e0dbc; }
+static inline EndKpVoidFn h_05() {
+    return &EndKp::func_ov008_020e0dbc;
+}
 const Unk020e4198 data_ov008_020e4198[105] = {
     {0x436, "W1_01", 0, 0, 1},  {0x437, "W1_02", 0, 0, 2},  {0x438, "W1_03", 0, 0, 3},  {0x439, "W1_TW", 0, 0, 4},
     {0x43a, "W1_TW", 1, 0, 4},  {0x43b, "W1_DK", 0, 0, 9},  {0x43c, "W1_04", 0, 0, 5},  {0x43d, "W1_05", 0, 0, 6},
@@ -149,7 +158,9 @@ const Unk020e4198 data_ov008_020e4198[105] = {
     {0x496, "W8_05", 0, 7, 7},  {0x497, "W8_06", 0, 7, 8},  {0x498, "W8_07", 0, 7, 9},  {0x499, "W8_08", 0, 7, 10},
     {0x49a, "W8_T2", 0, 7, 11}, {0x49b, "W8_T2", 1, 7, 11}, {0x49c, "W8_S2", 0, 7, 12}, {0x49d, "W8_S2", 1, 7, 12},
     {0x49e, "W8_S2", 0, 7, 12}};
-static inline Unk020e1120BoolFn h_13() { return &UnkStruct_020e1120::func_ov008_020e1378; }
+static inline Unk020e1120BoolFn h_13() {
+    return &UnkStruct_020e1120::func_ov008_020e1378;
+}
 
 BOOL UnkStruct_020e1120::func_ov008_020e1830() {
     if (mUnk_185 == 0) {
@@ -238,7 +249,9 @@ void UnkStruct_020e1120::func_ov008_020e16d4() {
 
 const char data_ov008_020e418c[11] = "mat_s_roll";
 u8 data_ov008_020f1464 __attribute__((aligned(4)));
-static inline EndKpBoolFn h_20() { return &EndKp::func_ov008_020e0ce8; }
+static inline EndKpBoolFn h_20() {
+    return &EndKp::func_ov008_020e0ce8;
+}
 
 BOOL UnkStruct_020e1120::func_ov008_020e1614(s32 a) {
     static Unk020e1120BoolFn v1[3] = {h_21(), h_13(), h_17()};
@@ -251,10 +264,14 @@ BOOL UnkStruct_020e1120::func_ov008_020e1614(s32 a) {
     return 0;
 }
 
-static inline Unk020e1120BoolFn h_17() { return &UnkStruct_020e1120::func_ov008_020e1124; }
+static inline Unk020e1120BoolFn h_17() {
+    return &UnkStruct_020e1120::func_ov008_020e1124;
+}
 s32 data_ov008_020ee214 = 1;
 u8 data_ov008_020f1468 __attribute__((aligned(4)));
-static inline Unk020e1120VoidFn h_14() { return &UnkStruct_020e1120::func_ov008_020e1120; }
+static inline Unk020e1120VoidFn h_14() {
+    return &UnkStruct_020e1120::func_ov008_020e1120;
+}
 
 void UnkStruct_020e1120::func_ov008_020e1560() {
     static Unk020e1120VoidFn v1[3] = {h_19(), h_15(), h_14()};
@@ -406,7 +423,9 @@ BOOL EndKp::func_ov008_020e0f98() {
     return 1;
 }
 
-static inline EndKpVoidFn h_12() { return &EndKp::func_ov008_020e0cb0; }
+static inline EndKpVoidFn h_12() {
+    return &EndKp::func_ov008_020e0cb0;
+}
 
 BOOL EndKp::func_ov008_020e0ec0(s32 a) {
     static EndKpBoolFn v1[4] = {h_07(), h_09(), h_20(), h_04()};
@@ -419,11 +438,19 @@ BOOL EndKp::func_ov008_020e0ec0(s32 a) {
     return 0;
 }
 
-static inline EndKpBoolFn h_04() { return &EndKp::func_ov008_020e0c74; }
-static inline Unk020e0590VoidFn h_06() { return &UnkStruct_020e0590::func_ov008_020e0730; }
-static inline EndKpBoolFn h_09() { return &EndKp::func_ov008_020e0d80; }
+static inline EndKpBoolFn h_04() {
+    return &EndKp::func_ov008_020e0c74;
+}
+static inline Unk020e0590VoidFn h_06() {
+    return &UnkStruct_020e0590::func_ov008_020e0730;
+}
+static inline EndKpBoolFn h_09() {
+    return &EndKp::func_ov008_020e0d80;
+}
 const u32 data_ov008_020e417c[2] = {0, 0x10000};
-static inline EndKpBoolFn h_07() { return &EndKp::func_ov008_020e0dec; }
+static inline EndKpBoolFn h_07() {
+    return &EndKp::func_ov008_020e0dec;
+}
 
 void EndKp::func_ov008_020e0df4() {
     static EndKpVoidFn v1[4] = {h_05(), h_11(), h_12(), h_16()};
@@ -568,11 +595,19 @@ BOOL UnkStruct_020e0590::func_ov008_020e090c() {
     return 1;
 }
 
-static inline Unk020e1120VoidFn h_15() { return &UnkStruct_020e1120::func_ov008_020e112c; }
-static inline Unk020e0590VoidFn h_18() { return &UnkStruct_020e0590::func_ov008_020e0634; }
-static inline Unk020e1120VoidFn h_19() { return &UnkStruct_020e1120::func_ov008_020e1488; }
+static inline Unk020e1120VoidFn h_15() {
+    return &UnkStruct_020e1120::func_ov008_020e112c;
+}
+static inline Unk020e0590VoidFn h_18() {
+    return &UnkStruct_020e0590::func_ov008_020e0634;
+}
+static inline Unk020e1120VoidFn h_19() {
+    return &UnkStruct_020e1120::func_ov008_020e1488;
+}
 const u32 data_ov008_020e4184[2] = {0, 0x200};
-static inline Unk020e0590BoolFn h_01() { return &UnkStruct_020e0590::func_ov008_020e06f4; }
+static inline Unk020e0590BoolFn h_01() {
+    return &UnkStruct_020e0590::func_ov008_020e06f4;
+}
 
 BOOL UnkStruct_020e0590::func_ov008_020e0834(s32 a) {
     static Unk020e0590BoolFn v1[4] = {h_00(), h_01(), h_08(), h_10()};
@@ -585,13 +620,18 @@ BOOL UnkStruct_020e0590::func_ov008_020e0834(s32 a) {
     return 0;
 }
 
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 UnkStruct_02039208 data_ov008_020f14f0;
 u8 data_ov008_020f146c __attribute__((aligned(4)));
-static inline Unk020e1120BoolFn h_21() { return &UnkStruct_020e1120::func_ov008_020e14ac; }
-static inline Unk020e0590BoolFn h_00() { return &UnkStruct_020e0590::func_ov008_020e0760; }
-static inline EndKpVoidFn h_11() { return &EndKp::func_ov008_020e0d24; }
+static inline Unk020e1120BoolFn h_21() {
+    return &UnkStruct_020e1120::func_ov008_020e14ac;
+}
+static inline Unk020e0590BoolFn h_00() {
+    return &UnkStruct_020e0590::func_ov008_020e0760;
+}
+static inline EndKpVoidFn h_11() {
+    return &EndKp::func_ov008_020e0d24;
+}
 
 void UnkStruct_020e0590::func_ov008_020e0768() {
     static Unk020e0590VoidFn v1[4] = {h_06(), h_18(), h_02(), h_03()};
@@ -668,5 +708,7 @@ UnkStruct_02039208 *func_ov008_020e0528(void) {
     return &data_ov008_020f14f0;
 }
 
-static inline Unk020e0590VoidFn h_03() { return &UnkStruct_020e0590::func_ov008_020e0558; }
+static inline Unk020e0590VoidFn h_03() {
+    return &UnkStruct_020e0590::func_ov008_020e0558;
+}
 Unk0204c9a4W data_ov008_020ee2c8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov008_020e236c, 0x13a, 0x131}, NULL};

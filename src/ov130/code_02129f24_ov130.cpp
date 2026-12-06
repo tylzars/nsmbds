@@ -1079,7 +1079,7 @@ void UnkStruct_0212aec4::func_ov130_0212ada0(s32 a, s32 b, s32 c, s32 d, u8 *e, 
     if (v3->mUnk_1d == 0) {
         v3 = 0;
     }
-    v3->func_02018220(2, a, 0, 0);
+    v3->RenderTextToObjVram(2, a, 0, 0);
 }
 
 void UnkStruct_0212aec4::DrawItem() {

@@ -249,7 +249,7 @@ void UnkStruct_020db350::RefreshRevealCards() {
         return;
     }
     do {
-        s32 v4 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * v2 >> 15;
+        s32 v4 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * v2 >> 15;
         if (v3 != 0) {
             while (1) {
                 s32 v5 = 0;
@@ -263,7 +263,7 @@ void UnkStruct_020db350::RefreshRevealCards() {
                 if (v5 == 0) {
                     break;
                 }
-                v4 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * v2 >> 15;
+                v4 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * v2 >> 15;
             }
         }
         mRevealCards[v3] = v4;
@@ -292,7 +292,7 @@ void UnkStruct_020db350::AssignCardKinds() {
 
     if (mTier == 0) {
         for (h = 0; h < 8; h++) {
-            v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+            v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
             v2++;
             while (1) {
                 if (mKindUseCounts[v2] < 2) {
@@ -300,7 +300,7 @@ void UnkStruct_020db350::AssignCardKinds() {
                     mKindUseCounts[v2]++;
                     break;
                 }
-                v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+                v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
                 v2++;
             }
         }
@@ -315,7 +315,7 @@ void UnkStruct_020db350::AssignCardKinds() {
 
     } else if (mTier == 1) {
         for (d = 0; d < 12; d++) {
-            v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
+            v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
             v2++;
             while (1) {
                 if (mKindUseCounts[v2] < 2) {
@@ -323,7 +323,7 @@ void UnkStruct_020db350::AssignCardKinds() {
                     mKindUseCounts[v2]++;
                     break;
                 }
-                v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
+                v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
                 v2++;
             }
         }
@@ -339,7 +339,7 @@ void UnkStruct_020db350::AssignCardKinds() {
         RefreshRevealCards();
     } else if (mTier == 2) {
         for (e = 0; e < 16; e++) {
-            v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
+            v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
             v2++;
             while (1) {
                 if (mKindUseCounts[v2] < 2) {
@@ -347,7 +347,7 @@ void UnkStruct_020db350::AssignCardKinds() {
                     mKindUseCounts[v2]++;
                     break;
                 }
-                v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
+                v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
                 v2++;
             }
         }
@@ -363,7 +363,7 @@ void UnkStruct_020db350::AssignCardKinds() {
         RefreshRevealCards();
     } else {
         for (b = 0; b < 20; b++) {
-            v2 = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10 >> 15;
+            v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10 >> 15;
             v2++;
             while (1) {
                 if (mKindUseCounts[v2] < 2) {
@@ -371,7 +371,7 @@ void UnkStruct_020db350::AssignCardKinds() {
                     mKindUseCounts[v2]++;
                     break;
                 }
-                c = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10;
+                c = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10;
                 v2 = c >> 15;
                 v2++;
             }

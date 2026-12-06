@@ -163,7 +163,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173238(s32 a) {
             v3.z = -0x80000;
             ((UnkStruct_021284e8 *) v2)->StartApproachTargetPosBelow(&v3);
             func_0201e864(mUnk_4b7, mUnk_4b8);
-            func_0201e35c(data_0208b084, v2->mUnk_11e);
+            SetSlotEntryById(data_0208b084, v2->mUnk_11e);
         }
     }
     return TRUE;

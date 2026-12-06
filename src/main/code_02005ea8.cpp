@@ -2,7 +2,7 @@
 #include "code_02066e98.h"
 
 #pragma thumb on
-void func_02005ea8(u32 a, void *b, u32 c) {
-    MIi_CpuClearFast(a, b, c);
+void FillWordsFast(u32 value, void *destination, u32 size) {
+    MIi_CpuClearFast(value, destination, size);
 }
 #pragma thumb off

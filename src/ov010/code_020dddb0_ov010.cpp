@@ -260,7 +260,7 @@ void UnkStruct_021261d4::AdvanceAngleThenCurrentFunc() {
 BOOL UnkStruct_021261d4::AdvanceVerticalSpeedCycle() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 4;
-        mEntryTable.func_0200b510(data_ov011_0212f018, 4, 1, 0x1000, 0);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
         if ((mUnk_08 & 0x100) != 0) {
             mHoldTimer = 0;
             mUnk_cc.y = 0;
@@ -294,7 +294,7 @@ BOOL UnkStruct_021261d4::AdvanceVerticalSpeedCycle() {
             }
         }
         mDirectionY = (mUnk_cc.y & 0x80000000) >> 31;
-        mEntryTable.func_0200b44c();
+        mEntryTable.AdvanceEntryTable();
     }
     return 1;
 }
@@ -305,14 +305,14 @@ BOOL UnkStruct_021261d4::AdvanceHorizontalSpeedCycle() {
         mStateCounter = 0;
         mDrawDirection = mUnk_2bd;
         if ((mUnk_08 & 0x100) != 0) {
-            mEntryTable.func_0200b510(data_ov011_0212f018, 5, 2, 0x1000, 2);
+            mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 2);
             mDrawDirection = mDrawDirection ^ 1;
             mHoldTimer = 0;
             mUnk_cc.x = 0;
             mUnk_c4 = 0x40;
             mUnk_dc.x = gSpeedCycleVelocityByDirection[mUnk_2bd];
         } else {
-            mEntryTable.func_0200b510(data_ov011_0212f018, 4, 1, 0x1000, 0);
+            mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
             mHoldTimer = 0x18;
             mUnk_c4 = 0;
             mUnk_cc.x = gSpeedCycleVelocityByDirection[mUnk_2bd];
@@ -346,13 +346,13 @@ BOOL UnkStruct_021261d4::AdvanceHorizontalSpeedCycle() {
         } else {
             mUnk_cc.y = -0x200;
         }
-        if (mEntryTable.func_0200b44c() != 0) {
-            mEntryTable.func_0200b510(data_ov011_0212f018, 4, 1, 0x1000, 0);
+        if (mEntryTable.AdvanceEntryTable() != 0) {
+            mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
             mDrawDirection = mUnk_2bd;
         } else if (mEntryTable.mTableChoice == 4) {
             s32 targetVelocity = mUnk_dc.x;
             if ((targetVelocity > 0 && mUnk_cc.x == -0x200) || (targetVelocity < 0 && mUnk_cc.x == 0x200)) {
-                mEntryTable.func_0200b510(data_ov011_0212f018, 5, 2, 0x1000, 0);
+                mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 0);
                 mDrawDirection = mUnk_2bd ^ 1;
             }
         }
@@ -363,7 +363,7 @@ BOOL UnkStruct_021261d4::AdvanceHorizontalSpeedCycle() {
 BOOL UnkStruct_021261d4::AdvanceJumpOnLanding() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 2;
-        mEntryTable.func_0200b510(data_ov011_0212f018, 4, 1, 0x1000, 0);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 4, 1, 0x1000, 0);
         mUnk_bc = -0x240;
         mUnk_cc.x = gJumpVelocityXByDirection[mUnk_2bd];
         mUnk_dc.y = -0x4000;
@@ -389,14 +389,14 @@ BOOL UnkStruct_021261d4::AdvanceJumpOnLanding() {
             SetCurrentFunc(func_ov010_021261a4_inline());
             return 1;
         }
-        mEntryTable.func_0200b44c();
+        mEntryTable.AdvanceEntryTable();
     }
     return 1;
 }
 
 BOOL UnkStruct_021261d4::AdvanceReverseThenPrevFunc() {
     if (mCurrentFuncStep == 0) {
-        mEntryTable.func_0200b510(data_ov011_0212f018, 5, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 0);
         mUnk_2bd = mUnk_2bd ^ 1;
         mUnk_cc.x = -mUnk_cc.x;
         mUnk_120.mUnk_14.mUnk_04 = 0x5000;
@@ -422,7 +422,7 @@ BOOL UnkStruct_021261d4::AdvanceReverseThenPrevFunc() {
             mCurrentFuncStep = 0;
             return 1;
         }
-        if (mEntryTable.func_0200b44c() != 0) {
+        if (mEntryTable.AdvanceEntryTable() != 0) {
             SetCurrentFunc(mPrevFunc);
             return 1;
         }
@@ -433,7 +433,7 @@ BOOL UnkStruct_021261d4::AdvanceReverseThenPrevFunc() {
 BOOL UnkStruct_021261d4::AdvanceGroundMove() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 0;
-        mEntryTable.func_0200b510(data_ov011_0212f018, 0, 1, 0x1000, 0);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 0, 1, 0x1000, 0);
         mUnk_bc = -0x300;
         mUnk_cc.x = gGroundVelocityXByDirection[mUnk_2bd];
         mUnk_dc.x = 0;
@@ -472,7 +472,7 @@ BOOL UnkStruct_021261d4::AdvanceGroundMove() {
             SetCurrentFunc(func_ov010_02126184_inline());
             return 1;
         }
-        mEntryTable.func_0200b44c();
+        mEntryTable.AdvanceEntryTable();
     }
     return 1;
 }
@@ -505,7 +505,7 @@ BOOL UnkStruct_021261d4::DecrementStateCounter() {
 BOOL UnkStruct_021261d4::AdvanceUntilCounterEnds() {
     if (mCurrentFuncStep == 0) {
         mStateNumber = 1;
-        mEntryTable.func_0200b510(data_ov011_0212f018, 1, 1, 0x1000, 3);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
         mUnk_2c6 = mUnk_2c6 & 0xfffe;
         mStateCounter = 0x1ff;
         mUnk_bc = -0x300;
@@ -544,7 +544,7 @@ BOOL UnkStruct_021261d4::AdvanceUntilCounterEnds() {
 BOOL UnkStruct_021261d4::AdvanceFacingEntry() {
     if (mCurrentFuncStep == 0) {
         mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
-        mEntryTable.func_0200b510(data_ov011_0212f018, 3, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 3, 2, 0x1000, 0);
         mStateNumber = 0;
         mIsHalfRotated = 0;
         mUnk_9c.mUnk_04 = 0;
@@ -564,7 +564,7 @@ BOOL UnkStruct_021261d4::AdvanceFacingEntry() {
         if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
             mUnk_cc.y = 0;
         }
-        if (mEntryTable.func_0200b44c() != 0) {
+        if (mEntryTable.AdvanceEntryTable() != 0) {
             if (mUnk_2bd == func_ov000_0209acd4(this, &mUnk_5c)) {
                 SetCurrentFunc(func_ov010_0212616c_inline());
             } else {
@@ -583,7 +583,7 @@ void UnkStruct_021261d4::StartSlide() {
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 | 0x2700000;
     mUnk_1d0.func_ov000_020ab010(this, &data_ov000_020c1fa8, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
     mUnk_1d0.mUnk_8e = mUnk_11e;
-    mEntryTable.func_0200b510(data_ov011_0212f018, 1, 1, 0x2000, 3);
+    mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x2000, 3);
     mUnk_2c6 = mUnk_2c6 | 1;
     if (mIsHalfRotated != 0) {
         mUnk_9c.mUnk_04 = -0x8000;
@@ -605,7 +605,7 @@ void UnkStruct_021261d4::StopSlide() {
 
 BOOL UnkStruct_021261d4::AdvanceFlipDirectionEntry() {
     if (mCurrentFuncStep == 0) {
-        mEntryTable.func_0200b510(data_ov011_0212f018, 2, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 2, 2, 0x1000, 0);
         mUnk_2bd = mUnk_2bd ^ 1;
         mUnk_cc.x = 0;
         mUnk_dc.x = 0;
@@ -624,7 +624,7 @@ BOOL UnkStruct_021261d4::AdvanceFlipDirectionEntry() {
         } else {
             mIsGrounded = 0;
         }
-        if (mEntryTable.func_0200b44c() != 0) {
+        if (mEntryTable.AdvanceEntryTable() != 0) {
             SetCurrentFunc(func_ov010_02126154_inline());
             return 1;
         }
@@ -634,7 +634,7 @@ BOOL UnkStruct_021261d4::AdvanceFlipDirectionEntry() {
 
 BOOL UnkStruct_021261d4::AdvanceResetDirectionYEntry() {
     if (mCurrentFuncStep == 0) {
-        mEntryTable.func_0200b510(data_ov011_0212f018, 6, 2, 0x1000, 0);
+        mEntryTable.SetupEntryTable(data_ov011_0212f018, 6, 2, 0x1000, 0);
         mDirectionY = 0;
         mUnk_cc.x = 0;
         mUnk_dc.x = 0;
@@ -653,7 +653,7 @@ BOOL UnkStruct_021261d4::AdvanceResetDirectionYEntry() {
         } else {
             mIsGrounded = 0;
         }
-        if (mEntryTable.func_0200b44c() != 0) {
+        if (mEntryTable.AdvanceEntryTable() != 0) {
             SetCurrentFunc(func_ov010_0212614c_inline());
         }
     }
@@ -714,7 +714,7 @@ void UnkStruct_021261d4::StopBeingThrown() {
 }
 
 BOOL func_ov010_020df358(void) {
-    func_0200b83c(0x11);
+    LoadFileTableToObjVramOnce(0x11);
     return 1;
 }
 
@@ -1013,13 +1013,13 @@ s32 UnkStruct_021261d4::Release() {
 void UnkStruct_021261d4::AdvanceVisualsAfterMove() {
     s32 v1 = mUnk_340;
     if (v1 == 7 || v1 == 9) {
-        mEntryTable.func_0200b44c();
+        mEntryTable.AdvanceEntryTable();
     }
 }
 
 void UnkStruct_021261d4::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     UnkStruct_020986e0::StartDefeatedFlight(a, b, c, d);
-    mEntryTable.func_0200b510(data_ov011_0212f018, 1, 1, 0x1000, 3);
+    mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
     mStateNumber = 1;
 }
 

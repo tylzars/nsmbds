@@ -120,8 +120,8 @@ s32 BalanceA::TryInitOnCreate() {
     mUnk_502 = mUnk_500;
     mCurrentFunc = 0;
     SetCurrentFunc(&BalanceA::func_ov048_02147948, 0);
-    mUnk_48c.func_0201bd60(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
-    mUnk_48c.func_0201c080();
+    mUnk_48c.SetupFromArgs(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
+    mUnk_48c.AddToList();
     return 1;
 }
 
@@ -142,7 +142,7 @@ s32 BalanceA::DrawObject() {
 }
 
 s32 BalanceA::Release() {
-    mUnk_48c.func_0201c01c();
+    mUnk_48c.RemoveFromList();
     return 1;
 }
 

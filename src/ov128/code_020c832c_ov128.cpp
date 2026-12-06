@@ -570,7 +570,7 @@ void UnkStruct_020cbb38::AddPieces() {
             mPieces[j].mPosX = 0x80000;
             mPieces[j].mTimer = 4;
             mPieces[j].mLifeTimer = 512;
-            u32 word = func_020442b0(&data_0208b5e8.mUnk_00);
+            u32 word = AdvanceRandomState(&data_0208b5e8.mUnk_00);
             mPieces[j].mSide = (word >> 16 & 0x7fff) * 2 >> 15;
             mPieces[j].mSpeed = 0x999;
             mPieces[j].mUnk_28 = 0;
@@ -579,7 +579,8 @@ void UnkStruct_020cbb38::AddPieces() {
                 StartEntranceActor(0);
             }
             if (stage <= 1) {
-                mPieces[j].mAngle = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
+                mPieces[j].mAngle =
+                    ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
                 mPieces[j].mPosY = 0;
             } else if (d != 0) {
                 if (d == 1) {
@@ -597,7 +598,7 @@ void UnkStruct_020cbb38::AddPieces() {
                         mPieces[j].mAngle = slotSpacing * (i >> 1) + 0x2800;
                     } else {
                         mPieces[j].mAngle =
-                            ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
+                            ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
                     }
                     mPieces[j].mPosY = 0;
                     StartEntranceActor(0);
@@ -606,7 +607,7 @@ void UnkStruct_020cbb38::AddPieces() {
                         mPieces[j].mAngle = slotSpacing * (i >> 1) + 0xa800;
                     } else {
                         mPieces[j].mAngle =
-                            ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0xa000;
+                            ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0xa000;
                     }
                     mPieces[j].mPosY = 0xb8000;
                     StartEntranceActor(1);

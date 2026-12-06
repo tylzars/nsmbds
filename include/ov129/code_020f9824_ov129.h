@@ -129,9 +129,9 @@ public:
     void ResetScrambleHistory();
     void ResetRoundState();
 
-    /* c0 */ UnkStruct_02010dc4 mSolvedByte;
-    /* c8 */ UnkStruct_02010dc4 mReleaseByte;
-    /* d0 */ UnkStruct_02010dc4 mPenaltyByte;
+    /* c0 */ ReservedByte mSolvedByte;
+    /* c8 */ ReservedByte mReleaseByte;
+    /* d0 */ ReservedByte mPenaltyByte;
     /* d8 */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 1d4 */ PenMarkers mPenMarkers;
     /* 214 */ RisingToken mRisingTokens[4];

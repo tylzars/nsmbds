@@ -68,9 +68,9 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     data_02085e0c = 0;
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = 0;
-    func_0200b83c(0);
+    LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
     mUnk_dc = func_020087f0(func_02017190(2));
     mUnk_64.func_020144a8();

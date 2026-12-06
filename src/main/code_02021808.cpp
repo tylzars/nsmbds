@@ -1,28 +1,28 @@
 #include "main/code_02021108.h"
 #include "autoload_3/data_0208b4e8.h"
 
-void func_0202187c(void) {
+void ClearTouchState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        data_0208b4f0[i] = 0;
-        data_0208b4ec[i] = 0;
-        data_0208b4e8[i] = 0;
-        data_0208b4f4[i] = 0;
+        gTouchDown[i] = 0;
+        gTouchChanged[i] = 0;
+        gTouchX[i] = 0;
+        gTouchY[i] = 0;
     }
 }
 
-void func_02021808(void) {
+void RefreshTouchState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         u8 v = data_0208b4c8[i].mDown;
-        data_0208b4ec[i] = v ^ data_0208b4f0[i];
-        data_0208b4f0[i] = v;
-        data_0208b4e8[i] = data_0208b4c8[i].mX;
-        data_0208b4f4[i] = data_0208b4c8[i].mY;
+        gTouchChanged[i] = v ^ gTouchDown[i];
+        gTouchDown[i] = v;
+        gTouchX[i] = data_0208b4c8[i].mX;
+        gTouchY[i] = data_0208b4c8[i].mY;
     }
 }
 
-u8 data_0208b4f0[4];
-u8 data_0208b4ec[4];
-u8 data_0208b4e8[4];
-u8 data_0208b4f4[4];
+u8 gTouchDown[4];
+u8 gTouchChanged[4];
+u8 gTouchX[4];
+u8 gTouchY[4];

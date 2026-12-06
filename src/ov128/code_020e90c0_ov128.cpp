@@ -425,9 +425,9 @@ void UnkStruct_020e90c0::AdvanceStrokeDrawing() {
 void UnkStruct_020e90c0::SetupRoamersForRound() {
     s32 patternIndex = mUnk_64;
     if (patternIndex >= 15) {
-        s32 randomPick = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        s32 randomPick = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
         if (randomPick + 10 == mPatternIndex) {
-            randomPick += ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
+            randomPick += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
             if (randomPick >= 4) {
                 randomPick -= 4;
             }
@@ -437,10 +437,10 @@ void UnkStruct_020e90c0::SetupRoamersForRound() {
     mPatternIndex = patternIndex;
     s32 roamerCount = gRoamerCountByPattern[patternIndex];
     mRoamerCount = roamerCount;
-    u16 startAngle = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 << 12;
-    s32 fanCenterColumn = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15 << 3) + 96 << 12;
+    u16 startAngle = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 << 12;
+    s32 fanCenterColumn = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15 << 3) + 96 << 12;
     s32 startKind;
-    s32 fanCenterRow = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15 << 3) + 96 << 12;
+    s32 fanCenterRow = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15 << 3) + 96 << 12;
     s32 roamerIndex = 0;
     if (roamerIndex < roamerCount) {
         startKind = gRoamerStartKindByPattern[patternIndex];
@@ -449,10 +449,11 @@ void UnkStruct_020e90c0::SetupRoamersForRound() {
         do {
             if (startKind == 0) {
                 mRoamers[roamerIndex].mPosX =
-                    ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 15 >> 15 << 4) + 16 << 12;
+                    ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 15 >> 15 << 4) + 16 << 12;
                 mRoamers[roamerIndex].mPosY =
-                    ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 11 >> 15 << 4) + 16 << 12;
-                mRoamers[roamerIndex].mAngle = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15 << 11;
+                    ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 11 >> 15 << 4) + 16 << 12;
+                mRoamers[roamerIndex].mAngle =
+                    (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15 << 11;
             } else {
                 mRoamers[roamerIndex].mPosX = fanCenterColumn;
                 mRoamers[roamerIndex].mPosY = fanCenterRow;
@@ -1363,7 +1364,7 @@ void UnkStruct_020e90c0::AdvanceTimerThenEnterRandomRun(s32 dasherIndex) {
     }
     data_0208b594 &= ~4;
     func_02023b80(0, 256);
-    u32 randomValue = func_020442b0(&data_0208b5e8.mUnk_00);
+    u32 randomValue = AdvanceRandomState(&data_0208b5e8.mUnk_00);
     mDashers[dasherIndex].mState = gDasherFirstRunStates[(randomValue >> 16 & 0x7fff) * 2 >> 15];
     mDashers[dasherIndex].mImageShownFrames = 0;
     mDashers[dasherIndex].mImageIndex = 0;

@@ -101,9 +101,9 @@ s32 UnkStruct_0216ccd8::TryInitOnCreate() {
     MI_CpuCopy8(v1, mUnk_6c, v2);
     func_020087c0(v1);
     data_0208588c[0] = (Unk02003bf8E *) mUnk_6c;
-    func_0200b87c();
+    ClearFileTableLoadedFlags();
     data_02087700 = 0x1c000;
-    func_0200b83c(2);
+    LoadFileTableToObjVramOnce(2);
     void *v3 = func_0204c0c4(0x200);
     func_02008784(0x73a, v3);
     func_02007684(v3, 0x200);

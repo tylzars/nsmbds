@@ -2826,7 +2826,7 @@ BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, const Unk0200ace4 *b, u32 c) {
     UnkStruct_0209ae88 l0;
     UnkStruct_0209ae88 l1;
     UnkStruct_0209ae88 l2;
-    if (func_0201f184(c, m) == 0) {
+    if (FindRectById(c, m) == 0) {
         return 1;
     }
     l2.mUnk_04 = b->mUnk_08 + 0x80000;

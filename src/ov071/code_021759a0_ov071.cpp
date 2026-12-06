@@ -64,7 +64,7 @@ BOOL LoadBalloonTeresaFiles(void) {
 }
 
 BOOL func_ov071_02177468(void) {
-    func_0200b83c(22);
+    LoadFileTableToObjVramOnce(22);
     return TRUE;
 }
 

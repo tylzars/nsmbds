@@ -298,8 +298,8 @@ s32 UnkStruct_020c8224::AdvanceOnExecute() {
                         s32 k;
                         for (k = 0; k < 128; k++) {
                             if (mParticles[k].mIsActive != 1) {
-                                u32 l = func_020442b0(&data_0208b5e8.mUnk_00);
-                                u32 m = func_020442b0(&data_0208b5e8.mUnk_00);
+                                u32 l = AdvanceRandomState(&data_0208b5e8.mUnk_00);
+                                u32 m = AdvanceRandomState(&data_0208b5e8.mUnk_00);
                                 s32 n = data_02080304[((s32) ((m >> 16 & 0x7fff) << 15 >> 16) >> 4) * 2 + 1];
                                 s32 o = ((u16) ((l >> 16 & 0x7fff) * 2) >> 4) * 2;
                                 s32 p = data_02080304[o + 1];
@@ -429,7 +429,7 @@ void UnkStruct_020c8224::SetupLayout() {
     s32 b = mUnk_64;
     if (b >= 10) {
         a = 1;
-        b = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 4;
+        b = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 4;
         if (b == mLayoutIndex) {
             b = 9;
         }
@@ -495,13 +495,13 @@ void UnkStruct_020c8224::SetupLayout() {
             case 0:
                 break;
             case 1:
-                h[(func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15] = 1;
+                h[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15] = 1;
                 break;
             case 2: {
-                s32 j = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
+                s32 j = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
                 s32 k;
                 for (k = 0; k < j; k++) {
-                    h[(func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 11 >> 15] = 1;
+                    h[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 11 >> 15] = 1;
                 }
                 break;
             }
@@ -589,12 +589,12 @@ void UnkStruct_020c8224::ShuffleLanesAndResetTokens() {
     mUnk_36e1 = 0;
     if (mTokenCount == 1) {
         if (mSolvedCount == 0) {
-            s32 a = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+            s32 a = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
             s32 b = mTokenLanes[0];
             mTokenLanes[0] = mTokenLanes[a];
             mTokenLanes[a] = b;
         } else {
-            s32 a = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
+            s32 a = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
             s32 b = mTokenLanes[0];
             mTokenLanes[0] = mTokenLanes[a];
             mTokenLanes[a] = b;
@@ -618,7 +618,7 @@ void UnkStruct_020c8224::ShuffleLanesAndResetTokens() {
                 mTokenLanes[h] = h;
             }
             for (s32 j = 0; j < 4; j++) {
-                s32 k = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+                s32 k = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
                 s32 l = mTokenLanes[j];
                 mTokenLanes[j] = mTokenLanes[k];
                 mTokenLanes[k] = l;
@@ -1326,7 +1326,7 @@ void UnkStruct_020c8224::SetupCorrectLanes(s32 correctCount) {
         mCorrectLanes[correctCount] = 0;
     }
     for (s32 i = 0; i < 4; i++) {
-        s32 swapIndex = (func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        s32 swapIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
         s32 temp = mCorrectLanes[i];
         mCorrectLanes[i] = mCorrectLanes[swapIndex];
         mCorrectLanes[swapIndex] = temp;

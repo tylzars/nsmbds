@@ -51,8 +51,8 @@ s32 Swing::TryInitOnCreate() {
     mUnk_4fa = v1.mUnk_14 << 6;
     mUnk_4f8 = (u16) (v1.mUnk_10 << 12) + mUnk_4fa * data_02088bd8;
     mUnk_9c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.func_0201bd60(this, 0, 0, -0x70000, 0x40000, -0x40000, mUnk_9c.mUnk_08, 0, &mScale);
-    mUnk_484.func_0201c080();
+    mUnk_484.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mUnk_9c.mUnk_08, 0, &mScale);
+    mUnk_484.AddToList();
     mUnk_3b4 = 1;
     return TRUE;
 }
@@ -62,7 +62,7 @@ s32 Swing::TryCreateModelsOrLocateTex() {
 }
 
 s32 Swing::Release() {
-    mUnk_484.func_0201c01c();
+    mUnk_484.RemoveFromList();
     return TRUE;
 }
 

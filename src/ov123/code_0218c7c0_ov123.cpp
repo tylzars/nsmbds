@@ -24,9 +24,9 @@ UnkStruct_0201325c *func_ov123_0218d7b0(void) {
 BOOL func_ov123_0218d768(void) {
     func_02009c64(0x571, 0);
     func_02009c64(0x570, 0);
-    func_0200b83c(23);
-    func_0200b83c(26);
-    func_0200b83c(27);
+    LoadFileTableToObjVramOnce(23);
+    LoadFileTableToObjVramOnce(26);
+    LoadFileTableToObjVramOnce(27);
     return TRUE;
 }
 
