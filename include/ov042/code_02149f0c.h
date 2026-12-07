@@ -11,13 +11,6 @@
 class ObjRotCannon;
 typedef BOOL (ObjRotCannon::*Unk0214ab14Fn)(s32);
 
-struct Unk02149f0cA {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ SlotPlayer *mUnk_04;
-    /* 08 */ u8 pad_08[4];
-    /* 0c */ Unk02149f0cA *mUnk_0c;
-};
-
 class MagKiller : public Killer {
 public:
     MagKiller() {}

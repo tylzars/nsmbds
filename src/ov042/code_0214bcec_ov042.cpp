@@ -756,14 +756,14 @@ s32 Bombhei::DrawObject() {
     if (mIsCarried != 0) {
         Unk0214c758A *carrier = (Unk0214c758A *) func_0204d6a8(mCarrierObjectId);
         if (carrier != 0) {
-            Unk0214c758B *carrierPosition = &carrier->mUnk_83c;
-            mPos.x = carrierPosition->mUnk_04;
-            mPos.y = carrierPosition->mUnk_08;
-            mPos.z = carrierPosition->mUnk_0c;
-            Unk0214c758C *carrierAngles = &carrier->mUnk_84c;
-            mRotation.mAngleX = carrierAngles->mUnk_04;
-            mRotation.mAngleY = carrierAngles->mUnk_06;
-            mRotation.mAngleZ = carrierAngles->mUnk_08;
+            Vector *carrierPosition = &carrier->mUnk_83c;
+            mPos.x = carrierPosition->x;
+            mPos.y = carrierPosition->y;
+            mPos.z = carrierPosition->z;
+            Rotation *carrierAngles = &carrier->mUnk_84c;
+            mRotation.mAngleX = carrierAngles->mAngleX;
+            mRotation.mAngleY = carrierAngles->mAngleY;
+            mRotation.mAngleZ = carrierAngles->mAngleZ;
         }
     }
     Vector drawPosition = mPos;

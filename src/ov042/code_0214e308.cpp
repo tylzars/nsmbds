@@ -1174,17 +1174,17 @@ s32 Togezo::DrawObject() {
     if (mIsCarried != 0) {
         Unk0214e308B *carrier = (Unk0214e308B *) func_0204d6a8(mFirstCarrierObjectId);
         if (carrier != 0) {
-            Unk0214e308A *firstCarrierPos = &carrier->mUnk_59c;
-            mPos.x = firstCarrierPos->mUnk_04;
-            mPos.y = firstCarrierPos->mUnk_08;
-            mPos.z = firstCarrierPos->mUnk_0c;
+            Vector *firstCarrierPos = &carrier->mUnk_59c;
+            mPos.x = firstCarrierPos->x;
+            mPos.y = firstCarrierPos->y;
+            mPos.z = firstCarrierPos->z;
         } else {
             carrier = (Unk0214e308B *) func_0204d6a8(mSecondCarrierObjectId);
             if (carrier != 0) {
-                Unk0214e308A *secondCarrierPos = &carrier->mUnk_4c8;
-                mPos.x = secondCarrierPos->mUnk_04;
-                mPos.y = secondCarrierPos->mUnk_08;
-                mPos.z = secondCarrierPos->mUnk_0c;
+                Vector *secondCarrierPos = &carrier->mUnk_4c8;
+                mPos.x = secondCarrierPos->x;
+                mPos.y = secondCarrierPos->y;
+                mPos.z = secondCarrierPos->z;
             }
         }
     }

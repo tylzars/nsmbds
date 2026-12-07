@@ -8,6 +8,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_02009560.h"
 #include "main/code_020204d0.h"
+#include "main/code_0201a834.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
 #include "ov042/code_02148544.h"
@@ -239,9 +240,9 @@ BOOL Killer::TryResolveSlopeLineContacts() {
     SlotPlayer *kindOneObject;
     SlotPlayer *kindTwoObject;
     s32 seen = 0;
-    Unk02149f0cA *node = (Unk02149f0cA *) mSlopeLine.mUnk_10;
+    Unk0201b0e8B *node = mSlopeLine.mUnk_10;
     while (node != 0) {
-        SlotPlayer *touchingObject = node->mUnk_04;
+        SlotPlayer *touchingObject = (SlotPlayer *) node->mUnk_04;
         u8 kind = touchingObject->mGroup;
         if (kind == 1) {
             seen = 1;
