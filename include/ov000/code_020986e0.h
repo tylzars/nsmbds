@@ -18,15 +18,6 @@ class Vector;
 class Rotation;
 class ReactiveObject;
 
-class UnkStruct_0209ae88 {
-public:
-    UnkStruct_0209ae88() {}
-    virtual ~UnkStruct_0209ae88() {}
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk0209a23c {
     /* 00 */ u32 mUnk_00;
     /* 04 */ s32 mUnk_04;

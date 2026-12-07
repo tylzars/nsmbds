@@ -28,25 +28,25 @@
 #include "code_0204430c.h"
 #include "code_02066e98.h"
 
-extern "C" const s16 data_ov000_020c1f3c[2] = {0x4000, -16384};
-extern "C" const u16 data_ov000_020c1f4c[2] = {0x10, 0x20};
-extern "C" const u8 data_ov000_020c1f38[4] = {0, 1, 0, 0};
 extern "C" const u16 data_ov000_020c1f48[2] = {1, 2};
 extern "C" const s16 data_ov000_020c1f44[2] = {0x3000, -12288};
+extern "C" const u16 data_ov000_020c1f4c[2] = {0x10, 0x20};
+extern "C" const u8 data_ov000_020c1f38[4] = {0, 1, 0, 0};
+extern "C" const s16 data_ov000_020c1f3c[2] = {0x4000, -16384};
 extern "C" const s16 data_ov000_020c1f40[2] = {0x2800, -10240};
-extern "C" const s32 data_ov000_020c1f70[2] = {0x2000, -8192};
-extern "C" const s8 data_ov000_020c1f50[8] = {0xa, 0xb, 0xc, 0xd, 0xe, 0, 0, 0};
 extern "C" const s32 data_ov000_020c1f68[2] = {0x5000, -20480};
-extern "C" const s32 data_ov000_020c1f60[2] = {0x600, -1536};
+extern "C" const s32 data_ov000_020c1f70[2] = {0x2000, -8192};
 extern "C" const s32 data_ov000_020c1f58[2] = {0x80000, -1048576};
+extern "C" const s8 data_ov000_020c1f50[8] = {0xa, 0xb, 0xc, 0xd, 0xe, 0, 0, 0};
+extern "C" const s32 data_ov000_020c1f60[2] = {0x600, -1536};
 extern "C" const s8 data_ov000_020c1f78[12] = {3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 0, 0};
 extern "C" const s32 data_ov000_020c1f9c[3] = {0, 0x100, 0x2000};
 extern "C" const s8 data_ov000_020c1f84[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
 extern "C" const s8 data_ov000_020c1f90[12] = {4, 4, 5, 6, 7, 8, 8, 8, 8, 8, 0, 0};
 extern "C" const TileBoundsRecord data_ov000_020c1fa8 = {0x300001, -12288, 0x2000, {0}};
+extern "C" const u16 data_ov000_020c1fc8[8] = {6, 1, 2, 5, 5, 0, 0, 0};
 extern "C" const u8 data_ov000_020c1fb8[16] = {0,    0x10, 0x20, 0x20, 0x10, 0x20, 0x30, 0x30,
                                                0x20, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30};
-extern "C" const u16 data_ov000_020c1fc8[8] = {6, 1, 2, 5, 5, 0, 0, 0};
 extern "C" const s32 data_ov000_020c1fd8[6] = {0x18000, 0x28000, 0x28000, 0x78000, 0x12000, 0x28000};
 extern "C" const u8 data_ov000_020c1ff0[32] = {0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
                                                0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
@@ -92,12 +92,12 @@ extern "C" const u16 data_ov000_020c22b8[326] = {
     0x145, 0x52,  0x104, 0xf3,  0x107, 0x11b, 0x11c, 0x80,  0xa3,  0xa7,  0xa8,  0xd6,  0xd7,  0x86,  0x108, 0x82,
     0xd8,  0x11d, 0x11e, 0xd9,  0xda,  0xdb,  0x11f, 0x123, 0xc0,  0x124, 0x125, 0x120, 0x121, 0x122, 0x126, 0x127,
     0x128, 0x129, 0x12a, 0xc9,  0x12b, 0x12c};
+extern "C" s8 data_ov000_020c4ec4[4] = {1, -1, 0, 0};
+extern "C" s16 data_ov000_020c4ec8[2] = {0x2000, -8192};
 extern "C" s16 data_ov000_020c4ecc[2] = {0xc00, -3072};
 extern "C" u8 data_ov000_020c4ec0[4] = {0, 1, 0, 0};
 extern "C" s16 data_ov000_020c4ed0[2] = {0x400, -1024};
-extern "C" s8 data_ov000_020c4ec4[4] = {1, -1, 0, 0};
 extern "C" s16 data_ov000_020c4ed4[2] = {0x1000, -4096};
-extern "C" s16 data_ov000_020c4ec8[2] = {0x2000, -8192};
 extern "C" s32 data_ov000_020c4ed8[2] = {0x80000, -1048576};
 extern "C" u16 data_ov000_020c4ee0[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
                                           0x114, 0x118, 0x125, 0x126, 0x131, 0x132, 0xffff};
@@ -2822,26 +2822,26 @@ void func_ov000_0209aff8(s32 a, BOOL b) {
 
 BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c) {
     s32 m[4];
-    UnkStruct_0209ae88 l0;
-    UnkStruct_0209ae88 l1;
-    UnkStruct_0209ae88 l2;
+    PlaneVector l0;
+    PlaneVector l1;
+    PlaneVector l2;
     if (FindRectById(c, m) == 0) {
         return 1;
     }
-    l2.mUnk_04 = b->mUnk_08 + 0x80000;
-    l2.mUnk_08 = b->mUnk_0c + 0x80000;
-    l1.mUnk_04 = a->x + b->mUnk_00 - l2.mUnk_04;
-    l1.mUnk_08 = -(a->y + b->mUnk_04) - l2.mUnk_08;
-    l0.mUnk_04 = l1.mUnk_04 - m[0];
-    l0.mUnk_08 = l1.mUnk_08 + m[1];
-    l2.mUnk_04 = l2.mUnk_04 * 2;
-    l2.mUnk_08 = l2.mUnk_08 * 2;
+    l2.mX = b->mUnk_08 + 0x80000;
+    l2.mY = b->mUnk_0c + 0x80000;
+    l1.mX = a->x + b->mUnk_00 - l2.mX;
+    l1.mY = -(a->y + b->mUnk_04) - l2.mY;
+    l0.mX = l1.mX - m[0];
+    l0.mY = l1.mY + m[1];
+    l2.mX = l2.mX * 2;
+    l2.mY = l2.mY * 2;
     if (!(data_ov000_020ca8d0 & 0x1000) && !((u8) (data_0208b168[0]->mUnk_02 & 0x20))) {
-        if ((u32) (l0.mUnk_04 + l2.mUnk_04) > (u32) (m[2] + l2.mUnk_04)) {
+        if ((u32) (l0.mX + l2.mX) > (u32) (m[2] + l2.mX)) {
             return 1;
         }
     }
-    if ((u32) (l0.mUnk_08 + l2.mUnk_08) > (u32) (m[3] + l2.mUnk_08)) {
+    if ((u32) (l0.mY + l2.mY) > (u32) (m[3] + l2.mY)) {
         return 1;
     }
     return 0;
@@ -3297,8 +3297,8 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
     PlaneVector *p0;
     PlaneVector *p1;
     s16 c;
-    UnkStruct_0209ae88 *d;
-    UnkStruct_0209ae88 *e;
+    PlaneVector *d;
+    PlaneVector *e;
     r = (ReactiveObject *) a->mOwner;
     s = (SlotPlayer *) b->mOwner;
     viewOfS = (ReactiveObject *) s;
@@ -3412,22 +3412,22 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
         return;
     }
     if (r->mUnk_3df == 0 && t == r->mFacing) {
-        e = (UnkStruct_0209ae88 *) (&r->mVelocity);
+        e = (PlaneVector *) (&r->mVelocity);
         x = s->mVelocity.x;
         if (x < 0) {
             x = -x;
         }
-        y = e->mUnk_04;
+        y = e->mX;
         if (y < 0) {
             y = -y;
         }
         if (x > y) {
             r->mUnk_3df = 1;
             p0 = (PlaneVector *) &r->mTargetVelocity;
-            d = (UnkStruct_0209ae88 *) (&r->mVelocity);
+            d = (PlaneVector *) (&r->mVelocity);
             c = *((volatile s16 *) (&data_ov000_020c1f44[t]));
             p0->mX = c + (s->mVelocity.x >> 1);
-            d->mUnk_04 = p0->mX;
+            d->mX = p0->mX;
             r->AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, r->mOwnerSlot);
             StartSoundId(0x70, &r->mPos);
             return;

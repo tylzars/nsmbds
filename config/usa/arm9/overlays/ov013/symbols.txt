@@ -300,7 +300,7 @@ gNsbtaFileIdByKind kind:data(any) addr:0x0213b698
 gEmitterIdPairs kind:data(any) addr:0x0213b6a8
 gKoopafireColliderParams kind:data(word[7]) addr:0x0213b6c0
 gDrawEntryIndices kind:data(byte[6]) addr:0x0213b6dc
-@4153 kind:data(any) addr:0x0213b700 local
+@4142 kind:data(any) addr:0x0213b700 local
 @4410 kind:data(any) addr:0x0213b708 local
 @4404 kind:data(any) addr:0x0213b710 local
 @4176 kind:data(any) addr:0x0213b718 local
@@ -309,18 +309,18 @@ gDrawEntryIndices kind:data(byte[6]) addr:0x0213b6dc
 @4340 kind:data(any) addr:0x0213b730 local
 @4416 kind:data(any) addr:0x0213b738 local
 @4346 kind:data(any) addr:0x0213b740 local
-@4222 kind:data(any) addr:0x0213b748 local
+@4211 kind:data(any) addr:0x0213b748 local
 @4352 kind:data(any) addr:0x0213b750 local
 @4421 kind:data(any) addr:0x0213b758 local
 @4233 kind:data(any) addr:0x0213b760 local
 @4357 kind:data(any) addr:0x0213b768 local
 @4238 kind:data(any) addr:0x0213b770 local
 @4244 kind:data(any) addr:0x0213b778 local
-@4227 kind:data(any) addr:0x0213b780 local
+@4216 kind:data(any) addr:0x0213b780 local
 @3962 kind:data(any) addr:0x0213b788 local
-@4217 kind:data(any) addr:0x0213b790 local
-@4212 kind:data(any) addr:0x0213b798 local
-@4206 kind:data(any) addr:0x0213b7a0 local
+@4206 kind:data(any) addr:0x0213b790 local
+@4201 kind:data(any) addr:0x0213b798 local
+@4195 kind:data(any) addr:0x0213b7a0 local
 @4200 kind:data(any) addr:0x0213b7a8 local
 @4194 kind:data(any) addr:0x0213b7b0 local
 @4188 kind:data(any) addr:0x0213b7b8 local
@@ -339,7 +339,7 @@ gDrawEntryIndices kind:data(byte[6]) addr:0x0213b6dc
 @4369 kind:data(any) addr:0x0213b820 local
 @4261 kind:data(any) addr:0x0213b828 local
 @4048 kind:data(any) addr:0x0213b830 local
-@4266 kind:data(any) addr:0x0213b838 local
+@4255 kind:data(any) addr:0x0213b838 local
 @4375 kind:data(any) addr:0x0213b840 local
 @4432 kind:data(any) addr:0x0213b848 local
 @4058 kind:data(any) addr:0x0213b850 local
@@ -358,11 +358,11 @@ gDrawEntryIndices kind:data(byte[6]) addr:0x0213b6dc
 @4005 kind:data(any) addr:0x0213b8b8 local
 @4000 kind:data(any) addr:0x0213b8c0 local
 @3994 kind:data(any) addr:0x0213b8c8 local
-@3988 kind:data(any) addr:0x0213b8d0 local
+@3977 kind:data(any) addr:0x0213b8d0 local
 @3983 kind:data(any) addr:0x0213b8d8 local
-@3977 kind:data(any) addr:0x0213b8e0 local
-@3972 kind:data(any) addr:0x0213b8e8 local
-@3967 kind:data(any) addr:0x0213b8f0 local
+@3966 kind:data(any) addr:0x0213b8e0 local
+@3961 kind:data(any) addr:0x0213b8e8 local
+@3956 kind:data(any) addr:0x0213b8f0 local
 @4380 kind:data(any) addr:0x0213b8f8 local
 @3957 kind:data(any) addr:0x0213b900 local
 @3952 kind:data(any) addr:0x0213b908 local
@@ -385,32 +385,32 @@ gDrawEntryIndices kind:data(byte[6]) addr:0x0213b6dc
 @3853 kind:data(any) addr:0x0213b990 local
 @3847 kind:data(any) addr:0x0213b998 local
 @3842 kind:data(any) addr:0x0213b9a0 local
-@4158 kind:data(any) addr:0x0213b9a8 local
+@4147 kind:data(any) addr:0x0213b9a8 local
 @4147 kind:data(any) addr:0x0213b9b0 local
-@4084 kind:data(any) addr:0x0213b9b8 local
-@4090 kind:data(any) addr:0x0213b9c0 local
+@4073 kind:data(any) addr:0x0213b9b8 local
+@4079 kind:data(any) addr:0x0213b9c0 local
 @4313 kind:data(any) addr:0x0213b9c8 local
 @4386 kind:data(any) addr:0x0213b9d0 local
-@4095 kind:data(any) addr:0x0213b9d8 local
+@4084 kind:data(any) addr:0x0213b9d8 local
 @4292 kind:data(any) addr:0x0213b9e0 local
-@4101 kind:data(any) addr:0x0213b9e8 local
+@4090 kind:data(any) addr:0x0213b9e8 local
 @4106 kind:data(any) addr:0x0213b9f0 local
 @4297 kind:data(any) addr:0x0213b9f8 local
 @4111 kind:data(any) addr:0x0213ba00 local
-@4392 kind:data(any) addr:0x0213ba08 local
+@4381 kind:data(any) addr:0x0213ba08 local
 @4116 kind:data(any) addr:0x0213ba10 local
-@4302 kind:data(any) addr:0x0213ba18 local
-@4122 kind:data(any) addr:0x0213ba20 local
+@4291 kind:data(any) addr:0x0213ba18 local
+@4111 kind:data(any) addr:0x0213ba20 local
 @4443 kind:data(any) addr:0x0213ba28 local
 @4127 kind:data(any) addr:0x0213ba30 local
-@4307 kind:data(any) addr:0x0213ba38 local
+@4296 kind:data(any) addr:0x0213ba38 local
 @4132 kind:data(any) addr:0x0213ba40 local
 @4398 kind:data(any) addr:0x0213ba48 local
 @4287 kind:data(any) addr:0x0213ba50 local
 @4438 kind:data(any) addr:0x0213ba58 local
 @4079 kind:data(any) addr:0x0213ba60 local
 @4281 kind:data(any) addr:0x0213ba68 local
-@4073 kind:data(any) addr:0x0213ba70 local
+@4062 kind:data(any) addr:0x0213ba70 local
 gFirstKindRecord kind:data(any) addr:0x0213ba78
 gSecondKindRecord kind:data(any) addr:0x0213ba84
 gThirdKindRecord kind:data(any) addr:0x0213ba90
@@ -433,10 +433,10 @@ _ZTV18UnkStruct_0213b30c kind:data(word[69]) addr:0x0213bd38
 gIsAttackRaised kind:bss(size=0x1) addr:0x0213be60
 gDefeatProgress kind:bss(size=0x1) addr:0x0213be64
 _ZGVattackFuncs$4860 kind:bss addr:0x0213be68 local
-_ZGVkindFuncs$4893 kind:bss addr:0x0213be6c local
-_ZGVkindFuncs$4879 kind:bss addr:0x0213be70 local
-kindFuncs$4879 kind:bss addr:0x0213be74 local
-kindFuncs$4893 kind:bss addr:0x0213be8c local
+_ZGVkindFuncs$4907 kind:bss addr:0x0213be6c local
+_ZGVkindFuncs$4893 kind:bss addr:0x0213be70 local
+kindFuncs$4893 kind:bss addr:0x0213be74 local
+kindFuncs$4907 kind:bss addr:0x0213be8c local
 attackFuncs$4860 kind:bss addr:0x0213bea4 local
 _ZGVkindHandlers$3584 kind:bss addr:0x0213bec4 local
 kindHandlers$3584 kind:bss(size=0x20) addr:0x0213bec8 local
