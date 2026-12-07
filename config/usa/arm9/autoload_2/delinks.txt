@@ -88,8 +88,11 @@ src/autoload_2/code_0204c568.cpp:
 
 // provisional: file name and boundaries
 src/autoload_2/code_0204d428.cpp:
+    complete
     .text       start:0x0204d428 end:0x0204de10
+    .data       start:0x020852a8 end:0x02085304
     .maininit   start:0x0202614c end:0x02026244
+    .mainctor   start:0x020391c8 end:0x020391cc
     .autobss_3  start:0x0208fb08 end:0x0208fb98
 
 // provisional: file name and boundaries

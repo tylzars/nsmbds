@@ -427,10 +427,25 @@ inline Unk0204d46c::Unk0204d46c(Unk0204d46cM &a) {
     mUnk_08 = a;
 }
 
+extern "C" s32 _ZN7Process21AdvanceListMembershipEv(void);
+extern "C" s32 _ZN7Process13RunDeletePassEv(void);
+
+char data_020852ac[] = "DRAW";
+char data_020852bc[] = "DELETE";
+char data_020852c4[] = "CREATE";
+char data_020852f4[] = "EXECUTE";
+Unk0204d46cM data_020852fc = {(s32) RunExecutePass, 0};
+Unk0204d46cM data_020852cc = {(s32) RunDrawPass, 0};
+Unk0204d46cM data_020852d4 = {(s32) _ZN7Process21AdvanceListMembershipEv, 0};
+Unk0204d46cM data_020852dc = {(s32) RunCreatePass, 0};
+Unk0204d46cM data_020852e4 = {(s32) _ZN7Process13RunDeletePassEv, 0};
+char data_020852ec[] = "CONNECT";
 Unk0204d7b4 data_0208fb0c(data_020852d4);
 Unk0204d46c data_0208fb48(data_020852dc);
+Unk0204d2acD *gCurrentObject;
 Unk0204d46c data_0208fb18(data_020852fc);
 Unk0204d46c data_0208fb38(data_020852cc);
-Unk0204d2acD *gCurrentObject;
+s32 gLoopProcNumber = 1;
 Unk0204d46c data_0208fb28(data_020852e4);
+char data_020852b4[] = "NULL";
 UnkStruct_02003128 data_0208fb58[8];
