@@ -47,10 +47,10 @@ s32 ObjBellows::func_ov059_02173f28() {
     s32 v1 = 0;
     TileContact *v2 = mUnk_484.mAttachedContacts[0];
     while (v2 != 0) {
-        Unk020abcfcC *v3 = (Unk020abcfcC *) v2->mOwner;
-        if (v3 != 0 && v3->mUnk_11c == 1) {
+        ReactiveObject *v3 = v2->mOwner;
+        if (v3 != 0 && v3->mGroup == 1) {
             if (v3 != 0) {
-                if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                if ((((SlotPlayerState *) v3)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                     mUnk_505 = 2;
                     return 2;
                 }

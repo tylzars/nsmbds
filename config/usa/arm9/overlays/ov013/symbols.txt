@@ -224,7 +224,7 @@ _ZN18UnkStruct_0213b30c27AdvanceReadKindUntilContactEi kind:function(arm,size=0x
 _ZN18UnkStruct_0213b30c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x0213b1dc
 _Z19func_ov013_0213b2d4Pv kind:function(arm,size=0x4) addr:0x0213b2d4
 _Z19func_ov013_0213b2d8Pv kind:function(arm,size=0x4) addr:0x0213b2d8
-_Z13FlagContactedP18UnkStruct_0213b30cP12Unk020abcfcC kind:function(arm,size=0x30) addr:0x0213b2dc
+_Z13FlagContactedP18UnkStruct_0213b30cP14ReactiveObject kind:function(arm,size=0x30) addr:0x0213b2dc
 _Z19func_ov013_0213b30cv kind:function(arm,size=0x48) addr:0x0213b30c
 gRotationPerCallByDirection kind:data(any) addr:0x0213b354
 gFacingAngleByDirection kind:data(any) addr:0x0213b358

@@ -19,15 +19,6 @@ struct BoundsRecord {
     /* 18 */ Unk020abcfcFn mSideContactFunc;
 };
 
-struct Unk020abcfcC {
-    /* 00 */ u8 pad_00[0x64];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 pad_68[0x11c - 0x68];
-    /* 11c */ u8 mUnk_11c;
-    /* 11d */ u8 pad_11d[0x778 - 0x11d];
-    /* 778 */ u32 mUnk_778;
-};
-
 struct Bounds {
     Bounds();
     ~Bounds();

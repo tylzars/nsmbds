@@ -47,7 +47,7 @@ Process *CreateKoopafire();
 
 void func_ov013_0213b2d4(void *callbackArg);
 void func_ov013_0213b2d8(void *callbackArg);
-void FlagContacted(UnkStruct_0213b30c *owner, Unk020abcfcC *other);
+void FlagContacted(UnkStruct_0213b30c *owner, ReactiveObject *other);
 Process *func_ov013_0213b30c();
 
 extern s8 gLastPolygonIdOffset;

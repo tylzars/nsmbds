@@ -6,8 +6,8 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov000_020ac7bc_inline1(Unk020abcfcC *a) {
-    return a->mUnk_11c == 1;
+static inline BOOL func_ov000_020ac7bc_inline1(ReactiveObject *a) {
+    return a->mGroup == 1;
 }
 
 void func_ov000_020acce4(s32 a) {
@@ -141,10 +141,10 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                     }
                 }
                 if ((a & 0xc0000000) == 0) {
-                    if ((f & 0x1000000) && mOwner != 0 && func_ov000_020ac7bc_inline1((Unk020abcfcC *) mOwner)) {
+                    if ((f & 0x1000000) && mOwner != 0 && func_ov000_020ac7bc_inline1(mOwner)) {
                         p = o1.z - j;
-                        ((Unk020abcfcC *) n->mOwner)->mUnk_64 += p;
-                        if (((Unk020abcfcC *) mOwner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                        n->mOwner->mPos.y += p;
+                        if (((SlotPlayerState *) mOwner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                             h = 0;
                         }
                     } else {

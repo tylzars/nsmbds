@@ -33,8 +33,8 @@ Process *func_ov013_0213b30c() {
     return new UnkStruct_0213b30c();
 }
 
-void FlagContacted(UnkStruct_0213b30c *owner, Unk020abcfcC *other) {
-    if (func_ov013_0213b2dc_inline(other->mUnk_11c)) {
+void FlagContacted(UnkStruct_0213b30c *owner, ReactiveObject *other) {
+    if (func_ov013_0213b2dc_inline(other->mGroup)) {
         if (owner->mUnk_4a6 == 0) {
             owner->mIsContacted = 1;
         }
