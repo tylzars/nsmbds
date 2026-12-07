@@ -130,5 +130,3 @@ extern u16 data_ov000_020cc0d0[];
 extern u32 data_ov000_020cc0d8[];
 extern u32 data_ov000_020cc0e0[];
 extern u32 data_ov000_020cc0e8[];
-extern Unk020c090cB data_ov000_020cc150[];
-extern Unk020c090cB data_ov000_020cc154[];

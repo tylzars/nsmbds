@@ -105,6 +105,13 @@ public:
     void func_ov000_020bd8b0();
     void LoadSubScreenGraphics(s32 b);
     void InitSubScreen();
+    void func_ov000_020bd0fc(s32 b);
+    void func_ov000_020bd108(s32 b);
+    void func_ov000_020bd130(s32 b);
+    void func_ov000_020bd158(s32 b);
+    void func_ov000_020bd180(s32 b);
+    void func_ov000_020bd1c0(s32 b);
+    void func_ov000_020bd6a4(s32 b);
 
     /* 04 */ SubScreenPanel mUnk_04;
 };

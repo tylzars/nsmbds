@@ -41,8 +41,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void func_ov000_020bd6a4(UnkStruct_020bdc78 *a, s32 b) {
-    a->mUnk_04.func_ov000_020bfe9c(b);
+void UnkStruct_020bdc78::func_ov000_020bd6a4(s32 b) {
+    mUnk_04.func_ov000_020bfe9c(b);
 }
 
 void LoadSubBg2Graphics(void) {
@@ -122,7 +122,7 @@ void UploadSubObjGraphicsAndPalette(void) {
     MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
 }
 
-void func_ov000_020bd1c0(void *a, s32 b) {
+void UnkStruct_020bdc78::func_ov000_020bd1c0(s32 b) {
     switch (data_ov000_020cc2c0) {
         case 1:
             func_ov000_020c1dac();
@@ -143,7 +143,7 @@ void func_ov000_020bd1c0(void *a, s32 b) {
     data_ov000_020cc004[b] = data_ov000_020cc2c0;
 }
 
-void func_ov000_020bd180(void *a, s32 b) {
+void UnkStruct_020bdc78::func_ov000_020bd180(s32 b) {
     if (data_ov000_020cc2c0 == 3) {
         func_ov000_020c1cd4();
     } else {
@@ -152,22 +152,22 @@ void func_ov000_020bd180(void *a, s32 b) {
     data_ov000_020cc004[b] = data_ov000_020cc2c0;
 }
 
-void func_ov000_020bd158(void *a, s32 b) {
+void UnkStruct_020bdc78::func_ov000_020bd158(s32 b) {
     func_ov000_020c15e8();
     data_ov000_020cc004[b] = data_ov000_020cc2c0;
 }
 
-void func_ov000_020bd130(void *a, s32 b) {
+void UnkStruct_020bdc78::func_ov000_020bd130(s32 b) {
     AdvanceSelectionInput();
     data_ov000_020cc004[b] = data_ov000_020cc2c0;
 }
 
-void func_ov000_020bd108(void *a, s32 b) {
+void UnkStruct_020bdc78::func_ov000_020bd108(s32 b) {
     func_ov000_020c153c();
     data_ov000_020cc004[b] = data_ov000_020cc2c0;
 }
 
-void func_ov000_020bd0fc(void) {
+void UnkStruct_020bdc78::func_ov000_020bd0fc(s32 b) {
     DrawSelectionRows();
 }
 

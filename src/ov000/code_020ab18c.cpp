@@ -17,6 +17,8 @@ static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *a, Unk02020608Fn1 b) 
     return a->mUnk_980 == b;
 }
 
+static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *a);
+
 static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
@@ -55,7 +57,7 @@ u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
     }
     SlotPlayer *p = (SlotPlayer *) mOwner;
     if (p != 0 && func_ov000_020ac288_inline(p)) {
-        if (func_ov000_020ac288_inline2(p, data_ov000_020c722c)) {
+        if (func_ov000_020ac288_inline3(p)) {
             UnkStruct_02039208 o4;
             if (func_ov000_020aadf8(&o4, 0)) {
                 j = o4.x - 0x1000;
@@ -732,8 +734,11 @@ void Unk020abcfc::func_ov000_020ab18c() {
     mUnk_54.mUnk_08 = 0;
 }
 
-Unk020abcfc *data_ov000_020cabe8;
 Unk020abcfc *data_ov000_020cabe4;
+static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *a) {
+    return func_ov000_020ac288_inline2(a, (Unk02020608Fn1) &SlotPlayer::func_ov010_0210c640);
+}
+Unk020abcfc *data_ov000_020cabe8;
 Unk020cac04Fn data_ov000_020cabec;
 Unk020cac04Fn data_ov000_020cac04;
 Unk020a94c8Fn data_ov000_020cabfc;

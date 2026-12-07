@@ -7,34 +7,6 @@ struct SubScreenPanel;
 
 typedef void (SubScreenPanel::*Unk020bf958Fn)(s32);
 
-extern Unk020bf958Fn data_ov000_020c9fc4;
-extern Unk020bf958Fn data_ov000_020c9fcc;
-extern Unk020bf958Fn data_ov000_020c9ffc;
-extern Unk020bf958Fn data_ov000_020ca004;
-extern Unk020bf958Fn data_ov000_020ca014;
-extern Unk020bf958Fn data_ov000_020ca034;
-extern Unk020bf958Fn data_ov000_020ca03c;
-extern Unk020bf958Fn data_ov000_020ca044;
-extern Unk020bf958Fn data_ov000_020ca054;
-extern Unk020bf958Fn data_ov000_020ca064;
-extern Unk020bf958Fn data_ov000_020ca06c;
-extern Unk020bf958Fn data_ov000_020ca074;
-extern Unk020bf958Fn data_ov000_020ca084;
-extern Unk020bf958Fn data_ov000_020ca08c;
-extern Unk020bf958Fn data_ov000_020ca094;
-extern Unk020bf958Fn data_ov000_020ca0ac;
-extern Unk020bf958Fn data_ov000_020ca0b4;
-extern Unk020bf958Fn data_ov000_020ca0bc;
-extern Unk020bf958Fn data_ov000_020ca0c4;
-extern Unk020bf958Fn data_ov000_020ca0cc;
-extern Unk020bf958Fn data_ov000_020ca0d4;
-extern Unk020bf958Fn data_ov000_020ca0dc;
-extern Unk020bf958Fn data_ov000_020ca0e4;
-extern Unk020bf958Fn data_ov000_020ca0ec;
-extern Unk020bf958Fn data_ov000_020ca0f4;
-extern Unk020bf958Fn data_ov000_020ca0fc;
-extern Unk020bf958Fn data_ov000_020ca114;
-extern Unk020bf958Fn data_ov000_020ca11c;
 extern void *data_ov000_020ca00c[];
 extern void *data_ov000_020ca104[];
 extern u32 data_ov000_020ca134[];
@@ -49,7 +21,7 @@ extern const s32 data_ov000_020c2eb0[18];
 extern const s32 data_ov000_020c2ef8[18];
 extern const s32 data_ov000_020c2f40[18];
 extern const u32 data_ov000_020c2f88[20];
-extern s32 data_ov000_020cc0f0;
+extern s32 data_ov000_020cc0f0[2];
 
 u8 func_ov052_02153a9c(void);
 
