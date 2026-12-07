@@ -5430,12 +5430,12 @@ void TileMapView::ResetBg1Layer(s32 b) {
     u32 d;
     d = func_0201f13c(gSlotEntries[b]->mUnk_12);
     e = func_0201f2e0(d)->mUnk_02;
-    f = func_0201f2e0(d)->mUnk_0e_u16;
+    f = func_0201f2e0(d)->mUnk_0e;
     if (f & 0x8000) {
         f |= -0x10000;
     }
     f <<= 15;
-    if (func_0201f2e0(d)->mUnk_0c_u16 & 0x10) {
+    if (func_0201f2e0(d)->mUnk_0c & 0x10) {
         f += 0x20000;
     } else {
         f -= 0x20000;
@@ -5532,12 +5532,12 @@ void TileMapView::ResetBg3Layer(s32 b) {
     u32 d;
     d = func_0201f0f4(gSlotEntries[b]->mUnk_12);
     e = func_0201f220(d)->mUnk_02;
-    f = ((Unk020adc74C *) func_0201f220(d))->mUnk_0e;
+    f = func_0201f220(d)->mUnk_0e;
     if (f & 0x8000) {
         f |= -0x10000;
     }
     f <<= 15;
-    if (((Unk020adc74C *) func_0201f220(d))->mUnk_0c & 0x10) {
+    if (func_0201f220(d)->mUnk_0c & 0x10) {
         f += 0x20000;
     } else {
         f -= 0x20000;

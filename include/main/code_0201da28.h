@@ -4,6 +4,17 @@
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
 
+struct Unk020adc74C {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[4];
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u8 pad_10[4];
+};
+
 struct Unk0201e1d4C {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

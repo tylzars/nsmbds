@@ -19,12 +19,12 @@ extern "C" const u8 data_02026bb4[188] = {
 
 inline Vector::Vector() {}
 
-Unk0201e1d4C *func_0201f280(u32 a) {
-    Unk0201e1d4C *q;
+Unk020adc74C *func_0201f280(u32 a) {
+    Unk020adc74C *q;
     u32 i;
     u32 n;
     s32 b;
-    Unk0201e1d4C *p = (Unk0201e1d4C *) data_0208b168[3];
+    Unk020adc74C *p = (Unk020adc74C *) data_0208b168[3];
     q = p;
     n = gTableRecordCounts[3];
     for (i = 0; i < n; i++, q++) {
@@ -37,12 +37,12 @@ Unk0201e1d4C *func_0201f280(u32 a) {
     return p;
 }
 
-Unk0201e1d4C *func_0201f220(u32 a) {
+Unk020adc74C *func_0201f220(u32 a) {
     u32 b;
-    Unk0201e1d4C *q;
+    Unk020adc74C *q;
     u32 i;
     u32 n;
-    Unk0201e1d4C *p = (Unk0201e1d4C *) data_0208b168[4];
+    Unk020adc74C *p = (Unk020adc74C *) data_0208b168[4];
     q = p;
     n = gTableRecordCounts[4];
     for (i = 0; i < (b = n); i++, q++) {

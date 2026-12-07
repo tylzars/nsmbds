@@ -387,12 +387,12 @@ Unk0201f340 *func_0201f340(u32 a) {
     return b;
 }
 
-Unk0201e1d4C *func_0201f2e0(u32 a) {
-    Unk0201e1d4C *e;
+Unk020adc74C *func_0201f2e0(u32 a) {
+    Unk020adc74C *e;
     u32 i;
     u32 n;
-    Unk0201e1d4C *b;
-    b = (Unk0201e1d4C *) data_0208b168[2];
+    Unk020adc74C *b;
+    b = (Unk020adc74C *) data_0208b168[2];
     n = gTableRecordCounts[2];
     e = b;
     for (i = 0; i < n; i++, e++) {

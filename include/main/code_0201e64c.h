@@ -3,6 +3,7 @@
 #include "types.h"
 
 struct Unk0201e1d4C;
+struct Unk020adc74C;
 struct Rect;
 struct RectRecord;
 class Vector;
@@ -69,8 +70,8 @@ u32 func_0201f0f4(u32 a);
 u32 func_0201f118(u32 a);
 u32 func_0201f13c(u32 a);
 u32 func_0201f160(u32 a);
-Unk0201e1d4C *func_0201f220(u32 a);
-Unk0201e1d4C *func_0201f280(u32 a);
+Unk020adc74C *func_0201f220(u32 a);
+Unk020adc74C *func_0201f280(u32 a);
 
 extern const u8 data_02026bb4[188];
 extern const u8 data_02026af8[188];
