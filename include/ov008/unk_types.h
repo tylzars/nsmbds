@@ -92,10 +92,10 @@ class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
 public:
     virtual ~UnkStruct_020e5940();
 
-    /* cc */ UnkStruct_02039208 mUnk_cc;
-    /* dc */ UnkStruct_02039208 mUnk_dc;
-    /* ec */ UnkStruct_02039208 mUnk_ec;
-    /* fc */ UnkStruct_020391f8 mUnk_fc;
+    /* cc */ UnkStruct_02039208 mCamTarget;
+    /* dc */ UnkStruct_02039208 mCamPos;
+    /* ec */ UnkStruct_02039208 mCamUp;
+    /* fc */ UnkStruct_020391f8 mRotation;
 };
 
 class UnkStruct_020e58f0 : public UnkStruct_020e5940 {
@@ -117,35 +117,35 @@ public:
     /* 11e */ u8 pad_11e[0x2];
 };
 
-class UnkStruct_020e8c44 : public UnkStruct_020e5940 {
+class WorldMapCamera : public UnkStruct_020e5940 {
 public:
-    virtual ~UnkStruct_020e8c44();
+    virtual ~WorldMapCamera();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_ov008_020d162c();
-    void func_ov008_020d16a0(s32 a);
-    void func_ov008_020d16cc();
-    void func_ov008_020d1808();
-    void func_ov008_020d1850();
-    void func_ov008_020d1880();
+    void AdvanceState();
+    void SetState(s32 a);
+    void AdvanceEaseToView();
+    void EnterToggleViewState();
+    void AdvanceFollowScrollTarget();
+    void NopHandler();
 
-    /* 108 */ void (UnkStruct_020e8c44::*mUnk_108)();
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ UnkStruct_02039208 mUnk_118;
-    /* 128 */ UnkStruct_02039208 mUnk_128;
-    /* 138 */ UnkStruct_02039208 mUnk_138;
-    /* 148 */ s32 mUnk_148;
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
-    /* 154 */ s32 mUnk_154;
+    /* 108 */ void (WorldMapCamera::*mStateFunc)();
+    /* 110 */ s32 mState;
+    /* 114 */ s32 mEnterPending;
+    /* 118 */ UnkStruct_02039208 mViewOffset;
+    /* 128 */ UnkStruct_02039208 mLightDirection;
+    /* 138 */ UnkStruct_02039208 mTargetPos;
+    /* 148 */ s32 mViewIndex;
+    /* 14c */ s32 mAngleDegrees;
+    /* 150 */ s32 mTargetMinHorizontal;
+    /* 154 */ s32 mTargetMaxHorizontal;
     /* 158 */ u8 pad_158[0xc];
     /* 164 */ s32 mUnk_164;
 };
 
-extern void (UnkStruct_020e8c44::*data_ov008_020ee604[])();
-extern void (UnkStruct_020e8c44::*data_ov008_020ee614[])();
+extern void (WorldMapCamera::*gWorldMapCameraStateEnterFuncs[])();
+extern void (WorldMapCamera::*gWorldMapCameraStateAdvanceFuncs[])();
 
 class UnkStruct_020e9c00 : public UnkStruct_020e5940 {
 public:

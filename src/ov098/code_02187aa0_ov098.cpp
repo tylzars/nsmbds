@@ -69,8 +69,8 @@ s32 UnkStruct_0218972c::TryInitOnCreate() {
     mRopeNsbtx.mUnk_10[2].mUnk_08 = pointOffset.mUnk_08;
     mRopeNsbtx.mUnk_10[3].mUnk_04 = mCurvePoints[3].mUnk_04;
     mRopeNsbtx.mUnk_10[3].mUnk_08 = mCurvePoints[3].mUnk_08;
-    mFirstSlotSag.func_0201dbcc(0x400, 0x140, mCurvePoints[1].mUnk_08, 0x7fffffff);
-    mSecondSlotSag.func_0201dbcc(0x400, 0x140, mCurvePoints[2].mUnk_08, 0x7fffffff);
+    mFirstSlotSag.Reset(0x400, 0x140, mCurvePoints[1].mUnk_08, 0x7fffffff);
+    mSecondSlotSag.Reset(0x400, 0x140, mCurvePoints[2].mUnk_08, 0x7fffffff);
     mPrevContactSlots = 0;
     mPendingReactions = 1;
     return TRUE;
@@ -156,7 +156,7 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
             mCurvePoints[pointIndex].mUnk_04 = contactObjects[contactIndex]->mPos.x - mPos.x;
             slotMask |= slotBit;
             if ((mPrevContactSlots & slotBit) == 0) {
-                (&mFirstSlotSag)[slot].mUnk_00 =
+                (&mFirstSlotSag)[slot].mValue =
                     contactObjects[contactIndex]->mPos.y -
                     (mPos.y + FX_Div(func_v20_inline(mCurvePoints[pointIndex].mUnk_04, mCurve.mUnk_2c.mUnk_08),
                                      mCurve.mUnk_2c.mUnk_04));
@@ -173,8 +173,9 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
                         ((s64) ((mCurvePoints[pointIndex + 1].mUnk_04 - alongOffset) >> 4) * -0x18000 + 0x800 >> 12);
                 }
             }
-            mCurvePoints[pointIndex].mUnk_08 = (&mFirstSlotSag)[slot].func_0201da28(targetSag, 0x400, 0x1000, 16);
-            s32 sagRatio = FX_Div((&mFirstSlotSag)[slot].mUnk_00, -0x18000);
+            mCurvePoints[pointIndex].mUnk_08 =
+                (&mFirstSlotSag)[slot].AdvanceFractionToTarget(targetSag, 0x400, 0x1000, 16);
+            s32 sagRatio = FX_Div((&mFirstSlotSag)[slot].mValue, -0x18000);
             if (alongOffset > mHalfLength) {
                 alongOffset = (mHalfLength << 1) - alongOffset;
             }
@@ -208,8 +209,8 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
         }
         ApproachTargetValueByFraction(&mCurvePoints[1].mUnk_04, mHalfLength, 0x200, 0x1000, 16);
         ApproachTargetValueByFraction(&mCurvePoints[2].mUnk_04, mHalfLength, 0x200, 0x1000, 16);
-        mCurvePoints[1].mUnk_08 = mFirstSlotSag.func_0201da70(-0x8000, 0);
-        mCurvePoints[2].mUnk_08 = mSecondSlotSag.func_0201da70(-0x8000, 0);
+        mCurvePoints[1].mUnk_08 = mFirstSlotSag.AdvanceSpringToTarget(-0x8000, 0);
+        mCurvePoints[2].mUnk_08 = mSecondSlotSag.AdvanceSpringToTarget(-0x8000, 0);
         mRopeNsbtx.mUnk_134 = 1;
     }
     mCurve.mUnk_88.mUnk_04 = mCurvePoints[1].mUnk_04;

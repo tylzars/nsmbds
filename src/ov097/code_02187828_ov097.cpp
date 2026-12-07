@@ -84,10 +84,10 @@ s32 UnkStruct_02188aac::func_ov097_021881fc(s32 *a, s32 *b, s32 *c) {
     s32 v2 = 0;
     s32 v3 = 0;
     s32 v4 = 0;
-    UnkStruct_0201a544 *v5 = mUnk_4a8.mUnk_10;
+    LineRider *v5 = mUnk_4a8.mUnk_10;
     if (v5 != 0) {
         do {
-            s32 v6 = (v5->mUnk_00)->mOwnerSlot;
+            s32 v6 = (v5->mObject)->mOwnerSlot;
             if ((u32) v6 < 2) {
                 u16 v7 = data_02087660[v6];
                 v1++;
@@ -101,7 +101,7 @@ s32 UnkStruct_02188aac::func_ov097_021881fc(s32 *a, s32 *b, s32 *c) {
                     v4++;
                 }
             }
-            v5 = v5->mUnk_04;
+            v5 = v5->mNext;
         } while (v5 != 0);
     }
     *a = v2;

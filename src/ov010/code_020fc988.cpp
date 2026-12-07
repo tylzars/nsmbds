@@ -11898,7 +11898,7 @@ BOOL SlotPlayer::AdvanceRotationToFacingLimit() {
 }
 
 BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
-    UnkStruct_0201a524 *holderRecord = mUnk_8c4.mUnk_08;
+    UnkStruct_0201a524 *holderRecord = mUnk_8c4.mLine;
     mUnk_b52 = 0;
     mUnk_b54 = 0;
     mUnk_b56 = 0;
@@ -11906,10 +11906,10 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
         mUnk_b52 = holderRecord->mUnk_23;
         mUnk_b54 = holderRecord->mUnk_25;
         if (mFacing == 1) {
-            mRotation.mUnk_04 = -mUnk_8c4.func_0201a544();
+            mRotation.mUnk_04 = -mUnk_8c4.GetLineAngle();
             mUnk_b56 = -holderRecord->mUnk_1e;
         } else {
-            mRotation.mUnk_04 = mUnk_8c4.func_0201a544();
+            mRotation.mUnk_04 = mUnk_8c4.GetLineAngle();
             mUnk_b56 = holderRecord->mUnk_1e;
         }
     }
@@ -11942,7 +11942,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
             mUnk_77c &= ~0x400;
             mUnk_77c &= ~0x20000;
             if (mUnk_b50 != 0) {
-                mUnk_8c4.func_0201a5d4();
+                mUnk_8c4.RemoveFromLine();
                 mUnk_b80 = 0;
             }
             if (mUnk_b54 != 1) {
@@ -12030,7 +12030,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                     }
                     break;
             }
-            mUnk_b48 = mUnk_8c4.func_0201a784(mUnk_b14);
+            mUnk_b48 = mUnk_8c4.AdvanceAlongLine(mUnk_b14);
             AdvanceAnimation();
             break;
     }
@@ -15812,7 +15812,7 @@ void SlotPlayer::AdvanceMovement() {
     if ((mUnk_780 & 0x10) != 0) {
         return;
     }
-    mUnk_8c4.func_0201aeb4();
+    mUnk_8c4.AdvanceLastLineTimer();
     mUnk_1d0.mUnk_a8 &= ~1;
     UpdateGravity();
     UpdateTargetVerticalSpeed();
@@ -15836,7 +15836,7 @@ void SlotPlayer::AdvanceMovement() {
             mPos.func_ov000_020a0aac_inline(mUnk_94c);
         }
         if (!func_ov010_02102108_inline(mPower, 3) && !func_ov010_02102534_inline1(this) && (mUnk_77c & 0x40) != 0) {
-            if (mUnk_8c4.func_0201aed8() != 0) {
+            if (mUnk_8c4.TryAttachToListedLine() != 0) {
                 this->TryEnterAttachedState();
             }
         }
@@ -17200,7 +17200,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     v1->mCollider.func_ov000_020a47a0(this, &data_ov010_0212288c, 0);
     v1->mCollider.func_ov000_020a46bc();
     mUnk_814.func_ov000_020a47a0(this, &data_ov010_021228a8, 0);
-    mUnk_8c4.func_0201af68(this, 0);
+    mUnk_8c4.SetObjectAndLayer(this, 0);
     v1->mLifeRemoved = 0;
     mPathProgressTracker.InitForOwner((ReactiveObject *) this);
     if (data_0208b350[v1->mOwnerSlot] > 0x3c) {

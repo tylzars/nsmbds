@@ -7,7 +7,6 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
-
 class UnkStruct_020c3294;
 
 typedef void (UnkStruct_020c3294::*Unk020c3294Fn)();

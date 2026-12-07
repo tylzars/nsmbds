@@ -16,8 +16,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Process *func_ov060_021733ac(void) {
-    return new UnkStruct_021734f4;
+Process *CreateCloudPlatform(void) {
+    return new CloudPlatform;
 }
 
 BOOL func_ov060_02173394(void) {
@@ -25,267 +25,267 @@ BOOL func_ov060_02173394(void) {
     return TRUE;
 }
 
-s32 UnkStruct_021734f4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.TryLocateIKumoTexture();
+s32 CloudPlatform::TryCreateModelsOrLocateTex() {
+    return mDrawer.TryLocateIKumoTexture();
 }
 
-void UnkStruct_021734f4::func_ov060_021732f8() {
-    MIi_CpuClear32(0, mUnk_136c, 0x1b0);
-    s32 v1 = -0x118000;
-    UnkStruct_020030d8 *v2 = mUnk_136c;
-    UnkStruct_020030d8 *v3 = mUnk_1e60;
+void CloudPlatform::InitPoints() {
+    MIi_CpuClear32(0, mCollisionPoints, 0x1b0);
+    s32 horizontalPosition = -0x118000;
+    UnkStruct_020030d8 *point = mCollisionPoints;
+    UnkStruct_020030d8 *pointsEnd = mCollisionPointsEnd;
     do {
-        v2->mUnk_04 = v1;
-        v2->mUnk_08 = 0x10000;
-        v2++;
-        v1 += 0x10000;
-    } while (v2 < v3);
-    MIi_CpuCopy32(mUnk_136c, mUnk_151c, 0x1b0);
-    mUnk_136c[0].mUnk_04 = -0x114000;
-    v2[-1].mUnk_04 = v1 - 0x14000;
+        point->mUnk_04 = horizontalPosition;
+        point->mUnk_08 = 0x10000;
+        point++;
+        horizontalPosition += 0x10000;
+    } while (point < pointsEnd);
+    MIi_CpuCopy32(mCollisionPoints, mControlPoints, 0x1b0);
+    mCollisionPoints[0].mUnk_04 = -0x114000;
+    point[-1].mUnk_04 = horizontalPosition - 0x14000;
 }
 
-void UnkStruct_021734f4::func_ov060_02173280() {
-    UnkStruct_020030a4 *v1 = mUnk_41c;
-    UnkStruct_020030a4 *v2 = mUnk_1e68;
-    UnkStruct_020030d8 *v3 = mUnk_136c;
+void CloudPlatform::InitSegments() {
+    UnkStruct_020030a4 *segment = mSegments;
+    UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
+    UnkStruct_020030d8 *point = mCollisionPoints;
     do {
-        v1->func_0201b918(this, v3[0].mUnk_04, v3[0].mUnk_08, v3[1].mUnk_04, v3[1].mUnk_08);
-        v1->mUnk_55 = 11;
-        v1->AddToList();
-        v1++;
-        v3++;
-    } while (v1 < v2);
+        segment->func_0201b918(this, point[0].mUnk_04, point[0].mUnk_08, point[1].mUnk_04, point[1].mUnk_08);
+        segment->mUnk_55 = 11;
+        segment->AddToList();
+        segment++;
+        point++;
+    } while (segment < segmentsEnd);
 }
 
-void UnkStruct_021734f4::func_ov060_02173028() {
-    s32 v2 = 0;
-    Unk021734f4B v1 = {0};
+void CloudPlatform::UpdateSinkTargets() {
+    s32 segmentIndex = 0;
+    Unk021734f4B onSurface = {0};
     do {
-        Unk0201b0e8B *v7 = mUnk_41c[v2].mUnk_10;
-        while (v7 != 0) {
-            ReactiveObject *v24 = v7->mUnk_04;
-            SlotPlayerState *v8 = (SlotPlayerState *) v24;
-            if (v8->mGroup == 1) {
-                s8 v21 = v8->mPower;
-                u32 v22 = v8->mUnk_778;
-                s32 v9 = v21 == 4;
-                u32 v10 = v22 & PLAYER_FLAG_GROUND_POUND_DIVE;
-                if (v9 == 0 || v10 != 0) {
-                    u32 v11 = v8->mOwnerSlot;
-                    if (v11 < 2) {
-                        v1.mUnk_00[v11] = 1;
-                        if (mUnk_1e58.mUnk_00[v11] == 0) {
-                            CreateEmitterAt(0xa8, &v24->mPos);
+        Unk0201b0e8B *riderNode = mSegments[segmentIndex].mUnk_10;
+        while (riderNode != 0) {
+            ReactiveObject *riderObject = riderNode->mUnk_04;
+            SlotPlayerState *player = (SlotPlayerState *) riderObject;
+            if (player->mGroup == 1) {
+                s8 power = player->mPower;
+                u32 playerFlags = player->mUnk_778;
+                s32 isTiny = power == 4;
+                u32 diveFlag = playerFlags & PLAYER_FLAG_GROUND_POUND_DIVE;
+                if (isTiny == 0 || diveFlag != 0) {
+                    u32 slot = player->mOwnerSlot;
+                    if (slot < 2) {
+                        onSurface.mUnk_00[slot] = 1;
+                        if (mSlotOnSurface.mUnk_00[slot] == 0) {
+                            CreateEmitterAt(0xa8, &riderObject->mPos);
                         }
-                        s32 v12 = v2;
-                        s32 v14;
-                        const s32 *v16;
-                        s32 v13 = v2;
-                        s8 v23 = v8->mPower;
-                        s32 v15;
-                        const s32 *v17;
-                        s32 v18 = v23 == 3;
-                        if (v18 != 0) {
-                            v12--;
-                            v13--;
-                            v16 = data_ov060_021734b4;
-                            v14 = v12 + 5;
-                            v17 = data_ov060_021734c8;
-                            v15 = v13 + 5;
+                        s32 collisionIndex = segmentIndex;
+                        s32 collisionEnd;
+                        const s32 *collisionTable;
+                        s32 controlIndex = segmentIndex;
+                        s8 powerAtTable = player->mPower;
+                        s32 controlEnd;
+                        const s32 *controlTable;
+                        s32 isGiant = powerAtTable == 3;
+                        if (isGiant != 0) {
+                            collisionIndex--;
+                            controlIndex--;
+                            collisionTable = gGiantCollisionTargets;
+                            collisionEnd = collisionIndex + 5;
+                            controlTable = gGiantControlTargets;
+                            controlEnd = controlIndex + 5;
                         } else {
-                            s32 v19 = v23 == 4;
-                            if (v19 != 0) {
-                                v16 = data_ov060_0217348c;
-                                v17 = data_ov060_02173494;
-                                v14 = v2 + 2;
-                                v15 = v14;
+                            s32 isTinyForTable = powerAtTable == 4;
+                            if (isTinyForTable != 0) {
+                                collisionTable = gTinyCollisionTargets;
+                                controlTable = gTinyControlTargets;
+                                collisionEnd = segmentIndex + 2;
+                                controlEnd = collisionEnd;
                             } else {
-                                v12--;
-                                v16 = data_ov060_021734a4;
-                                v17 = data_ov060_0217349c;
-                                v14 = v12 + 4;
-                                v15 = v2 + 2;
+                                collisionIndex--;
+                                collisionTable = gDefaultCollisionTargets;
+                                controlTable = gDefaultControlTargets;
+                                collisionEnd = collisionIndex + 4;
+                                controlEnd = segmentIndex + 2;
                             }
                         }
-                        for (; v12 < v14; v16++, v12++) {
-                            if (v12 >= 0 && v12 < mUnk_1e6c + 2) {
-                                s32 v20 = *v16;
-                                mUnk_1d38[v12] = v20;
-                                if (v10 != 0) {
-                                    mUnk_136c[v12].mUnk_08 = v20;
+                        for (; collisionIndex < collisionEnd; collisionTable++, collisionIndex++) {
+                            if (collisionIndex >= 0 && collisionIndex < mLastSegmentIndex + 2) {
+                                s32 v20 = *collisionTable;
+                                mCollisionTargets[collisionIndex] = v20;
+                                if (diveFlag != 0) {
+                                    mCollisionPoints[collisionIndex].mUnk_08 = v20;
                                 }
                             }
                         }
-                        for (; v13 < v15; v17++, v13++) {
-                            if (v13 >= 0 && v13 < mUnk_1e6c + 2) {
-                                s32 v20 = *v17;
-                                mUnk_1dc8[v13] = v20;
-                                if (v10 != 0) {
-                                    mUnk_151c[v13].mUnk_08 = v20;
+                        for (; controlIndex < controlEnd; controlTable++, controlIndex++) {
+                            if (controlIndex >= 0 && controlIndex < mLastSegmentIndex + 2) {
+                                s32 v20 = *controlTable;
+                                mControlTargets[controlIndex] = v20;
+                                if (diveFlag != 0) {
+                                    mControlPoints[controlIndex].mUnk_08 = v20;
                                 }
                             }
                         }
                     }
                 }
             }
-            v7 = v7->mUnk_0c;
+            riderNode = riderNode->mUnk_0c;
         }
-        v2++;
-    } while (v2 < mUnk_1e6c + 1);
-    __memcpy(&mUnk_1e58, &v1, sizeof(mUnk_1e58));
+        segmentIndex++;
+    } while (segmentIndex < mLastSegmentIndex + 1);
+    __memcpy(&mSlotOnSurface, &onSurface, sizeof(mSlotOnSurface));
 }
 
-void UnkStruct_021734f4::func_ov060_02172f90() {
-    s32 *v2 = mUnk_1d38;
-    UnkStruct_020030d8 *v3 = mUnk_136c;
-    UnkStruct_020030d8 *v1 = mUnk_1e60;
+void CloudPlatform::UpdateCollisionPointHeights() {
+    s32 *targetPtr = mCollisionTargets;
+    UnkStruct_020030d8 *point = mCollisionPoints;
+    UnkStruct_020030d8 *pointsEnd = mCollisionPointsEnd;
     do {
-        s32 v4 = *v2++;
-        s32 v5 = v3->mUnk_08;
-        s32 v6 = v4 - v5;
-        if (v6 < 0) {
-            v6 = (v6 >> 2) - 0x200;
-            if (v6 < -0x4000) {
-                v6 = -0x4000;
+        s32 target = *targetPtr++;
+        s32 height = point->mUnk_08;
+        s32 delta = target - height;
+        if (delta < 0) {
+            delta = (delta >> 2) - 0x200;
+            if (delta < -0x4000) {
+                delta = -0x4000;
             }
-            v5 += v6;
-            if (v4 - v5 > 0) {
-                v5 = v4;
+            height += delta;
+            if (target - height > 0) {
+                height = target;
             }
         } else {
-            v6 = (v6 >> 3) + 0x200;
-            if (v6 > 0x4000) {
-                v6 = 0x4000;
+            delta = (delta >> 3) + 0x200;
+            if (delta > 0x4000) {
+                delta = 0x4000;
             }
-            v5 += v6;
-            if (v4 - v5 < 0) {
-                v5 = v4;
+            height += delta;
+            if (target - height < 0) {
+                height = target;
             }
         }
-        v3->mUnk_08 = v5;
-        v3++;
-    } while (v3 < v1);
+        point->mUnk_08 = height;
+        point++;
+    } while (point < pointsEnd);
 }
 
-void UnkStruct_021734f4::func_ov060_02172ef8() {
-    s32 *v2 = mUnk_1dc8;
-    UnkStruct_020030d8 *v3 = mUnk_151c;
-    UnkStruct_020030d8 *v1 = mUnk_1e64;
+void CloudPlatform::UpdateControlPointHeights() {
+    s32 *targetPtr = mControlTargets;
+    UnkStruct_020030d8 *point = mControlPoints;
+    UnkStruct_020030d8 *pointsEnd = mControlPointsEnd;
     do {
-        s32 v4 = *v2++;
-        s32 v5 = v3->mUnk_08;
-        s32 v6 = v4 - v5;
-        if (v6 < 0) {
-            v6 = (v6 >> 3) - 0x100;
-            if (v6 < -0x2000) {
-                v6 = -0x2000;
+        s32 target = *targetPtr++;
+        s32 height = point->mUnk_08;
+        s32 delta = target - height;
+        if (delta < 0) {
+            delta = (delta >> 3) - 0x100;
+            if (delta < -0x2000) {
+                delta = -0x2000;
             }
-            v5 += v6;
-            if (v4 - v5 > 0) {
-                v5 = v4;
+            height += delta;
+            if (target - height > 0) {
+                height = target;
             }
         } else {
-            v6 = (v6 >> 4) + 0x100;
-            if (v6 > 0x2000) {
-                v6 = 0x2000;
+            delta = (delta >> 4) + 0x100;
+            if (delta > 0x2000) {
+                delta = 0x2000;
             }
-            v5 += v6;
-            if (v4 - v5 < 0) {
-                v5 = v4;
+            height += delta;
+            if (target - height < 0) {
+                height = target;
             }
         }
-        v3->mUnk_08 = v5;
-        v3++;
-    } while (v3 < v1);
+        point->mUnk_08 = height;
+        point++;
+    } while (point < pointsEnd);
 }
 
-void UnkStruct_021734f4::func_ov060_02172e9c() {
-    UnkStruct_020030a4 *v2 = mUnk_41c;
-    UnkStruct_020030a4 *v1 = mUnk_1e68;
-    UnkStruct_020030d8 *v3 = mUnk_136c;
+void CloudPlatform::UpdateSegmentEndPoints() {
+    UnkStruct_020030a4 *segment = mSegments;
+    UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
+    UnkStruct_020030d8 *point = mCollisionPoints;
     do {
-        v2->func_0201b88c(v3[0].mUnk_04, v3[0].mUnk_08, v3[1].mUnk_04, v3[1].mUnk_08);
-        v2++;
-        v3++;
-    } while (v2 < v1);
+        segment->func_0201b88c(point[0].mUnk_04, point[0].mUnk_08, point[1].mUnk_04, point[1].mUnk_08);
+        segment++;
+        point++;
+    } while (segment < segmentsEnd);
 }
 
-void UnkStruct_021734f4::func_ov060_02172e5c() {
-    UnkStruct_020030a4 *v2 = mUnk_41c;
-    UnkStruct_020030a4 *v1 = mUnk_1e68;
+void CloudPlatform::UpdateSegmentPointsFromOwner() {
+    UnkStruct_020030a4 *segment = mSegments;
+    UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
     do {
-        v2->RefreshPointsFromOwner();
-        v2++;
-    } while (v2 < v1);
+        segment->RefreshPointsFromOwner();
+        segment++;
+    } while (segment < segmentsEnd);
 }
 
-s32 UnkStruct_021734f4::TryInitOnCreate() {
+s32 CloudPlatform::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
     mPos.z = 0x180000;
-    u8 *p = mUnk_1e58.mUnk_00;
+    u8 *p = mSlotOnSurface.mUnk_00;
     p[0] = 0;
     p[1] = 0;
     u32 v1 = mUnk_08 & 0xf;
-    mUnk_3f4.func_ov060_02172958();
+    mDrawer.InitTextureParams();
     s32 v2 = (v1 + 1) * 2 + 2;
-    mUnk_1e6c = v2;
-    mUnk_1e5c = ((v1 + 1) * 2 + 4) << 2;
-    mUnk_1e60 = &mUnk_136c[2] + v2;
-    mUnk_1e64 = &mUnk_151c[2] + v2;
-    mUnk_1e68 = &mUnk_41c[1] + v2;
-    func_ov060_021732f8();
-    func_ov060_02173280();
+    mLastSegmentIndex = v2;
+    mTargetByteCount = ((v1 + 1) * 2 + 4) << 2;
+    mCollisionPointsEnd = &mCollisionPoints[2] + v2;
+    mControlPointsEnd = &mControlPoints[2] + v2;
+    mSegmentsEnd = &mSegments[1] + v2;
+    InitPoints();
+    InitSegments();
     s32 v3 = v2 << 15;
-    mUnk_3f4.mUnk_18.mUnk_00 = v3 - 0x110000;
-    mUnk_3f4.mUnk_18.mUnk_04 = 0;
-    mUnk_3f4.mUnk_18.mUnk_08 = v3;
-    mUnk_3f4.mUnk_18.mUnk_0c = 0x10000;
+    mDrawer.mViewBounds.mUnk_00 = v3 - 0x110000;
+    mDrawer.mViewBounds.mUnk_04 = 0;
+    mDrawer.mViewBounds.mUnk_08 = v3;
+    mDrawer.mViewBounds.mUnk_0c = 0x10000;
     return TRUE;
 }
 
-BOOL UnkStruct_021734f4::AdvanceNormalState() {
+BOOL CloudPlatform::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
-    MIi_CpuClear32(0x10000, mUnk_1d38, mUnk_1e5c);
-    MIi_CpuClear32(0x10000, mUnk_1dc8, mUnk_1e5c);
-    func_ov060_02173028();
-    func_ov060_02172f90();
-    func_ov060_02172ef8();
-    func_ov060_02172e9c();
-    func_ov060_02172e5c();
+    MIi_CpuClear32(0x10000, mCollisionTargets, mTargetByteCount);
+    MIi_CpuClear32(0x10000, mControlTargets, mTargetByteCount);
+    UpdateSinkTargets();
+    UpdateCollisionPointHeights();
+    UpdateControlPointHeights();
+    UpdateSegmentEndPoints();
+    UpdateSegmentPointsFromOwner();
     return TRUE;
 }
 
-s32 UnkStruct_021734f4::DrawObject() {
+s32 CloudPlatform::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mPos);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
-    mUnk_3f4.func_ov060_021726c0(&v1, mUnk_151c, mUnk_1e64, mUnk_16cc);
+    mDrawer.DrawSurface(&v1, mControlPoints, mControlPointsEnd, mCurvePoints);
     return TRUE;
 }
 
-BOOL UnkStruct_021734f4::IsOutsideView() {
+BOOL CloudPlatform::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return FALSE;
     }
     if (mBehaviorState == 5) {
         return FALSE;
     }
-    return func_0200ae9c(&mPos, &mUnk_3f4.mUnk_18, gCurrentSlot) != 0;
+    return func_0200ae9c(&mPos, &mDrawer.mViewBounds, gCurrentSlot) != 0;
 }
 
-const s32 data_ov060_0217348c[2] = {0xb000, 0xb000};
-const s32 data_ov060_02173494[2] = {0xd800, 0xd800};
-const s32 data_ov060_0217349c[2] = {0xb000, 0xb000};
-const s32 data_ov060_021734a4[4] = {0x6000, 0x6000, 0x6000, 0x6000};
-const s32 data_ov060_021734c8[5] = {0xa000, 0xa000, 0xa000, 0xa000, 0xa000};
-const s32 data_ov060_021734b4[5] = {0x4000, 0x4000, 0x4000, 0x4000, 0x4000};
+const s32 gTinyCollisionTargets[2] = {0xb000, 0xb000};
+const s32 gTinyControlTargets[2] = {0xd800, 0xd800};
+const s32 gDefaultControlTargets[2] = {0xb000, 0xb000};
+const s32 gDefaultCollisionTargets[4] = {0x6000, 0x6000, 0x6000, 0x6000};
+const s32 gGiantControlTargets[5] = {0xa000, 0xa000, 0xa000, 0xa000, 0xa000};
+const s32 gGiantCollisionTargets[5] = {0x4000, 0x4000, 0x4000, 0x4000, 0x4000};
 
-Unk0204c9a4W data_ov060_021734e0 = {{func_ov060_021733ac, 0xc9, 0xf8}, func_ov060_02173394};
+Unk0204c9a4W data_ov060_021734e0 = {{CreateCloudPlatform, 0xc9, 0xf8}, func_ov060_02173394};

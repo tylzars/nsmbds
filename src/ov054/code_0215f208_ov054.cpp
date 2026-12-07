@@ -22,10 +22,10 @@ OamSourceEntry *data_ov054_0216e294 = data_ov054_0216ed58;
 OamSourceEntry *data_ov054_0216e298 = data_ov054_0216ed18;
 
 static inline Unk0215fe4cFn func_ov054_0216e300_inline() {
-    return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f400;
+    return (Unk0215fe4cFn) &ValueGauge::AdvanceLaunchIcons;
 }
 
-OamSourceEntry *data_ov054_0216e358[21] = {
+OamSourceEntry *gCellTileEntries[21] = {
     &data_ov054_0216ec38, &data_ov054_0216ec30, &data_ov054_0216ec28, &data_ov054_0216ec20, &data_ov054_0216ec18,
     &data_ov054_0216ec10, &data_ov054_0216ec08, &data_ov054_0216ec00, &data_ov054_0216ebf8, &data_ov054_0216ebf0,
     &data_ov054_0216ebe8, &data_ov054_0216ebe0, &data_ov054_0216ebd8, &data_ov054_0216ebd0, &data_ov054_0216ebc8,
@@ -33,58 +33,58 @@ OamSourceEntry *data_ov054_0216e358[21] = {
     &data_ov054_0216eb98};
 
 static inline Unk0215fe4cFn func_ov054_0216e2f8_inline() {
-    return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f92c;
+    return (Unk0215fe4cFn) &ValueGauge::AdvanceSlideIn;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2e8_inline() {
-    return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f794;
+    return (Unk0215fe4cFn) &ValueGauge::AdvanceSlideOut;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2a8_inline() {
-    return &UnkStruct_0215fe4c::func_ov054_0215f9dc;
+    return &ValueGauge::EnterHiddenState;
 }
 
 static inline Unk0215fe4cFnB func_ov054_0216e2d8_inline() {
-    return &UnkStruct_0215fe4c::func_ov054_0215f5fc;
+    return &ValueGauge::CreateContentAtIcon;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2d0_inline() {
-    return &UnkStruct_0215fe4c::func_ov054_0215f748;
+    return &ValueGauge::EnterBlinkAnchorState;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2c8_inline() {
-    return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f7e4;
+    return (Unk0215fe4cFn) &ValueGauge::AdvanceRiseToSlotValue;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2b8_inline() {
-    return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f974;
+    return (Unk0215fe4cFn) &ValueGauge::AdvanceSlideInOnColorTimer;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2e0_inline() {
-    return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f710;
+    return (Unk0215fe4cFn) &ValueGauge::AdvanceBlinkAnchor;
 }
 
-Unk021718b8 data_ov054_021718b8[5] = {{func_ov054_0216e2a8_inline(), func_ov054_0216e2b8_inline()},
-                                      {func_ov054_0216e2c0_inline(), func_ov054_0216e2f8_inline()},
-                                      {0, func_ov054_0216e2c8_inline()},
-                                      {0, func_ov054_0216e2e8_inline()},
-                                      {func_ov054_0216e2d0_inline(), func_ov054_0216e2e0_inline()}};
-UnkStruct_0215fe4c *data_ov054_021718a4;
+Unk021718b8 gGaugeStateFuncs[5] = {{func_ov054_0216e2a8_inline(), func_ov054_0216e2b8_inline()},
+                                   {func_ov054_0216e2c0_inline(), func_ov054_0216e2f8_inline()},
+                                   {0, func_ov054_0216e2c8_inline()},
+                                   {0, func_ov054_0216e2e8_inline()},
+                                   {func_ov054_0216e2d0_inline(), func_ov054_0216e2e0_inline()}};
+ValueGauge *data_ov054_021718a4;
 
 static inline Unk0215fe4cFnB func_ov054_0216e2a0_inline() {
-    return &UnkStruct_0215fe4c::func_ov054_0215f5a0;
+    return &ValueGauge::CreateContentWithVelocityAtIcon;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2c0_inline() {
-    return &UnkStruct_0215fe4c::func_ov054_0215f964;
+    return &ValueGauge::EnterSlideInState;
 }
 
-Unk0215fe4cFn data_ov054_021718a8[2] = {func_ov054_0216e2f0_inline(), func_ov054_0216e300_inline()};
+Unk0215fe4cFn gGaugeLaunchStateFuncs[2] = {func_ov054_0216e2f0_inline(), func_ov054_0216e300_inline()};
 
 Unk0204c9a4V data_ov054_0216e2b0 = {func_ov054_0215fea8, 0xa0, 0x6};
 
 static inline Unk0215fe4cFn func_ov054_0216e2f0_inline() {
-    return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f6d8;
+    return (Unk0215fe4cFn) &ValueGauge::AdvanceFollowFrameOffset;
 }
 
 static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *a) {
@@ -92,134 +92,134 @@ static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *a) {
 }
 
 Process *func_ov054_0215fea8(void) {
-    return new UnkStruct_0215fe4c;
+    return new ValueGauge;
 }
 
 void func_ov054_0215fea4(void *a) {}
 
-UnkStruct_0215fe4c::UnkStruct_0215fe4c() {
-    __cxa_vec_ctor((u8 *) mUnk_64, 5, 4, func_ov054_0215fea4, func_02003878);
+ValueGauge::ValueGauge() {
+    __cxa_vec_ctor((u8 *) mIconPositions, 5, 4, func_ov054_0215fea4, func_02003878);
 }
 
-UnkStruct_0215fe4c::~UnkStruct_0215fe4c() {
-    __cxa_vec_cleanup(mUnk_64, 5, 4, func_02003878);
+ValueGauge::~ValueGauge() {
+    __cxa_vec_cleanup(mIconPositions, 5, 4, func_02003878);
 }
 
-s32 UnkStruct_0215fe4c::TryInitOnCreate() {
+s32 ValueGauge::TryInitOnCreate() {
     data_ov054_021718a4 = this;
     Unk02003bf8D v1;
     func_0200429c(&v1, 3);
-    mUnk_5c = v1.x;
-    mUnk_5e = v1.y;
+    mAnchorPosX = v1.x;
+    mAnchorPosY = v1.y;
     Unk02003bf8D v2;
     func_0200429c(&v2, 4);
-    mUnk_60 = v2.x;
-    mUnk_62 = v2.y;
+    mFillPosX = v2.x;
+    mFillPosY = v2.y;
     s32 v4;
-    s32 v3 = (s16) (mUnk_5c - 46);
+    s32 v3 = (s16) (mAnchorPosX - 46);
     for (v4 = 0; v4 < 5; v4++) {
-        mUnk_64[v4].mUnk_00 = v3;
-        mUnk_64[v4].mUnk_02 = mUnk_5e;
+        mIconPositions[v4].mUnk_00 = v3;
+        mIconPositions[v4].mUnk_02 = mAnchorPosY;
         v3 += 23;
     }
-    mUnk_78 = -20;
-    mUnk_7a = 0;
-    func_ov054_0215fa4c(0);
-    func_ov054_0215fa0c(2);
-    mUnk_7e = 0;
-    mUnk_80 = 0;
+    mAnchorOffsetY = -20;
+    mIconOffsetY = 0;
+    EnterStateByIndex(0);
+    EnterLaunchStateByIndex(2);
+    mIconMask = 0;
+    mTimer = 0;
     return TRUE;
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215fc74() {
-    Unk0216e294 *v1 = (Unk0216e294 *) data_ov054_0216e294;
-    Unk0216e294 *v2 = (Unk0216e294 *) data_ov054_0216e358[0];
-    s32 v3;
-    for (v3 = 0; v3 < 5; v3++) {
-        v1->t = v2->t;
-        v1->l = v2->l;
-        v1++;
+void ValueGauge::ResetCellTiles() {
+    Unk0216e294 *cellRecord = (Unk0216e294 *) data_ov054_0216e294;
+    Unk0216e294 *emptyRecord = (Unk0216e294 *) gCellTileEntries[0];
+    s32 cellIndex;
+    for (cellIndex = 0; cellIndex < 5; cellIndex++) {
+        cellRecord->t = emptyRecord->t;
+        cellRecord->l = emptyRecord->l;
+        cellRecord++;
     }
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215fb2c() {
-    s32 v0 = mUnk_82;
-    u16 a;
-    if (mUnk_84 == v0) {
+void ValueGauge::RefreshCellTiles() {
+    s32 displayedValue = mDisplayedValue;
+    u16 copiedLowField;
+    if (mDrawnValue == displayedValue) {
         return;
     }
-    Unk0216e294 *v3 = (Unk0216e294 *) data_ov054_0216e294;
-    s32 v1 = v0 / 200;
-    s32 v2 = (v0 - v1 * 200) / 10;
-    s32 v5;
-    if (v1 > 5) {
-        v1 = 5;
+    Unk0216e294 *cellRecord = (Unk0216e294 *) data_ov054_0216e294;
+    s32 fullCellCount = displayedValue / 200;
+    s32 partialIndex = (displayedValue - fullCellCount * 200) / 10;
+    s32 cellIndex;
+    if (fullCellCount > 5) {
+        fullCellCount = 5;
     }
-    Unk0216e294 *v4 = (Unk0216e294 *) data_ov054_0216e358[20];
-    for (v5 = 0; v5 < v1; v5++) {
-        v3->t = v4->t;
-        a = v4->l;
-        v3->l = a;
-        v3++;
+    Unk0216e294 *fullRecord = (Unk0216e294 *) gCellTileEntries[20];
+    for (cellIndex = 0; cellIndex < fullCellCount; cellIndex++) {
+        cellRecord->t = fullRecord->t;
+        copiedLowField = fullRecord->l;
+        cellRecord->l = copiedLowField;
+        cellRecord++;
     }
 
-    if (v1 < 5) {
-        Unk0216e294 *v6 = (Unk0216e294 *) data_ov054_0216e358[v2];
-        v3->t = v6->t;
-        v3->l = v6->l;
+    if (fullCellCount < 5) {
+        Unk0216e294 *partialRecord = (Unk0216e294 *) gCellTileEntries[partialIndex];
+        cellRecord->t = partialRecord->t;
+        cellRecord->l = partialRecord->l;
     }
-    mUnk_84 = mUnk_82;
+    mDrawnValue = mDisplayedValue;
 }
 
-BOOL UnkStruct_0215fe4c::func_ov054_0215fabc() {
-    s32 v1 = mUnk_82 / 200;
-    s32 v2 = 0;
-    if (v1 > 5) {
-        v1 = 5;
+BOOL ValueGauge::TryMarkFullIcons() {
+    s32 fullCellCount = mDisplayedValue / 200;
+    s32 anyFull = 0;
+    if (fullCellCount > 5) {
+        fullCellCount = 5;
     }
-    s32 v3 = 0;
-    if (v1 > 0) {
-        u16 *v4 = &mUnk_7e;
-        v2 = 1;
-        for (; v3 < v1; v3++) {
-            mUnk_7e |= v2 << v3;
+    s32 cellIndex = 0;
+    if (fullCellCount > 0) {
+        u16 *maskPtr = &mIconMask;
+        anyFull = 1;
+        for (; cellIndex < fullCellCount; cellIndex++) {
+            mIconMask |= anyFull << cellIndex;
         }
     }
-    return v2;
+    return anyFull;
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215fa4c(s32 a) {
-    Unk021718b8 *v1 = data_ov054_021718b8 + a;
-    if (v1 == 0) {
+void ValueGauge::EnterStateByIndex(s32 stateIndex) {
+    Unk021718b8 *stateEntry = gGaugeStateFuncs + stateIndex;
+    if (stateEntry == 0) {
         return;
     }
-    if (v1->mUnk_00 != 0) {
-        if ((this->*v1->mUnk_00)() == 0) {
+    if (stateEntry->mUnk_00 != 0) {
+        if ((this->*stateEntry->mUnk_00)() == 0) {
             return;
         }
     }
-    mUnk_8c = v1->mUnk_08;
+    mStateFunc = stateEntry->mUnk_08;
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215fa0c(s32 a) {
-    if (a < 2) {
-        mUnk_94 = data_ov054_021718a8[a];
+void ValueGauge::EnterLaunchStateByIndex(s32 launchStateIndex) {
+    if (launchStateIndex < 2) {
+        mLaunchStateFunc = gGaugeLaunchStateFuncs[launchStateIndex];
     } else {
-        mUnk_94 = 0;
+        mLaunchStateFunc = 0;
     }
 }
 
-BOOL UnkStruct_0215fe4c::func_ov054_0215f9dc() {
-    mUnk_82 = 0;
-    mUnk_84 = 0;
-    mUnk_7c = 0;
+BOOL ValueGauge::EnterHiddenState() {
+    mDisplayedValue = 0;
+    mDrawnValue = 0;
+    mAnchorVisible = 0;
     mUnk_87 = 0;
-    func_ov054_0215fc74();
+    ResetCellTiles();
     mUnk_86 = 0;
     return TRUE;
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f974() {
+void ValueGauge::AdvanceSlideInOnColorTimer() {
     if (func_0202013c((s8) gCurrentSlot) <= 0) {
         return;
     }
@@ -229,213 +229,213 @@ void UnkStruct_0215fe4c::func_ov054_0215f974() {
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
-    func_ov054_0215fa4c(1);
+    EnterStateByIndex(1);
 }
 
-BOOL UnkStruct_0215fe4c::func_ov054_0215f964() {
-    mUnk_7c = 1;
+BOOL ValueGauge::EnterSlideInState() {
+    mAnchorVisible = 1;
     return TRUE;
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f92c() {
-    if (mUnk_78 < 0) {
-        mUnk_78 = mUnk_78 + 2;
+void ValueGauge::AdvanceSlideIn() {
+    if (mAnchorOffsetY < 0) {
+        mAnchorOffsetY = mAnchorOffsetY + 2;
     }
-    if (mUnk_78 != 0) {
+    if (mAnchorOffsetY != 0) {
         return;
     }
-    func_ov054_0215fa4c(2);
+    EnterStateByIndex(2);
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f7e4() {
+void ValueGauge::AdvanceRiseToSlotValue() {
     if (!func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
-        s32 v1 = func_02020114((s8) gCurrentSlot);
-        s32 v2 = 0;
+        s32 slotValue = func_02020114((s8) gCurrentSlot);
+        s32 fastRise = 0;
         if (!((data_ov000_020ca8c0 & 3) == 0 || GetCurrentSlotObject()->mPower == 3)) {
-            v2 = 1;
+            fastRise = 1;
         }
-        BOOL v3 = func_0202013c((s8) gCurrentSlot) == 0;
-        BOOL v4 = TRUE;
-        if (v2 == 0 && v3 == 0) {
-            v4 = FALSE;
+        BOOL timerEnded = func_0202013c((s8) gCurrentSlot) == 0;
+        BOOL fastResult = TRUE;
+        if (fastRise == 0 && timerEnded == 0) {
+            fastResult = FALSE;
         }
-        v2 = v4;
-        if (mUnk_82 < v1) {
-            s32 v5 = 5;
-            if (v2 != 0) {
-                v5 = 15;
+        fastRise = fastResult;
+        if (mDisplayedValue < slotValue) {
+            s32 risePerCall = 5;
+            if (fastRise != 0) {
+                risePerCall = 15;
             }
-            mUnk_82 += v5;
-            if (mUnk_82 > v1) {
-                mUnk_82 = v1;
+            mDisplayedValue += risePerCall;
+            if (mDisplayedValue > slotValue) {
+                mDisplayedValue = slotValue;
             }
         }
-        func_ov054_0215fb2c();
-        if (v2 == 0) {
+        RefreshCellTiles();
+        if (fastRise == 0) {
             return;
         }
-        if (mUnk_80 == 0) {
-            mUnk_80 = 30;
+        if (mTimer == 0) {
+            mTimer = 30;
         }
-        if (mUnk_82 != v1) {
+        if (mDisplayedValue != slotValue) {
             return;
         }
-        if (func_ov054_0215fabc() != 0) {
-            func_ov054_0215fa4c(4);
-            func_ov054_0215fa0c(0);
+        if (TryMarkFullIcons() != 0) {
+            EnterStateByIndex(4);
+            EnterLaunchStateByIndex(0);
         } else {
-            func_ov054_0215fa4c(3);
+            EnterStateByIndex(3);
         }
     } else {
-        func_ov054_0215fa4c(3);
+        EnterStateByIndex(3);
     }
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f794() {
-    if (mUnk_80 != 0) {
+void ValueGauge::AdvanceSlideOut() {
+    if (mTimer != 0) {
         return;
     }
-    if (mUnk_78 > -20) {
-        mUnk_78 = mUnk_78 - 2;
+    if (mAnchorOffsetY > -20) {
+        mAnchorOffsetY = mAnchorOffsetY - 2;
     }
-    if (mUnk_78 != -20) {
+    if (mAnchorOffsetY != -20) {
         return;
     }
-    func_ov054_0215fa4c(0);
+    EnterStateByIndex(0);
 }
 
-BOOL UnkStruct_0215fe4c::func_ov054_0215f748() {
+BOOL ValueGauge::EnterBlinkAnchorState() {
     if ((data_ov000_020ca8c0 & 3) != 0) {
-        mUnk_9c = func_ov054_0216e2a0_inline();
+        mCreateFunc = func_ov054_0216e2a0_inline();
     } else {
-        mUnk_9c = func_ov054_0216e2d8_inline();
+        mCreateFunc = func_ov054_0216e2d8_inline();
     }
     return TRUE;
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f710() {
-    if (mUnk_80 > 0) {
-        mUnk_7c = (mUnk_7c + 1) & 1;
+void ValueGauge::AdvanceBlinkAnchor() {
+    if (mTimer > 0) {
+        mAnchorVisible = (mAnchorVisible + 1) & 1;
         return;
     }
-    func_ov054_0215fa4c(0);
+    EnterStateByIndex(0);
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f6d8() {
-    mUnk_7a = mUnk_78;
-    if (mUnk_80 != 0) {
+void ValueGauge::AdvanceFollowFrameOffset() {
+    mIconOffsetY = mAnchorOffsetY;
+    if (mTimer != 0) {
         return;
     }
-    mUnk_88 = -1;
-    func_ov054_0215fa0c(1);
+    mLaunchedIcon = -1;
+    EnterLaunchStateByIndex(1);
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f62c(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
-    UnkStruct_02039208 v1(0, 0x1000, 0x100000);
-    SlotPlayer *v2 = GetCurrentSlotObject();
-    if (v2 != 0) {
-        s32 v3 = v2->mPos.x - b->x;
-        if (v3 > 0) {
-            v1.x = v1.x + 1;
-        } else if (v3 < 0) {
-            v1.x = v1.x - 1;
+void ValueGauge::FillLaunchVelocity(UnkStruct_02039208 *outVelocity, UnkStruct_02039208 *iconPosition, s32 iconIndex) {
+    UnkStruct_02039208 velocity(0, 0x1000, 0x100000);
+    SlotPlayer *currentSlotObject = GetCurrentSlotObject();
+    if (currentSlotObject != 0) {
+        s32 horizontalGap = currentSlotObject->mPos.x - iconPosition->x;
+        if (horizontalGap > 0) {
+            velocity.x = velocity.x + 1;
+        } else if (horizontalGap < 0) {
+            velocity.x = velocity.x - 1;
         }
-        v1.y = v1.y + ((c - 1) << 10);
+        velocity.y = velocity.y + ((iconIndex - 1) << 10);
     }
-    a->x = v1.x;
-    a->y = v1.y;
-    a->z = v1.z;
+    outVelocity->x = velocity.x;
+    outVelocity->y = velocity.y;
+    outVelocity->z = velocity.z;
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f5fc(UnkStruct_02039208 *a, s32 b) {
-    func_ov000_020a0b64(0x1f, 0x1887, a, 0, 0, 0);
+void ValueGauge::CreateContentAtIcon(UnkStruct_02039208 *iconPosition, s32 iconIndex) {
+    func_ov000_020a0b64(0x1f, 0x1887, iconPosition, 0, 0, 0);
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f5a0(UnkStruct_02039208 *a, s32 b) {
-    UnkStruct_02039208 v1(0, 0x6000, 0x100000);
-    func_ov054_0215f62c(&v1, a, b);
-    a->CreateWithVelocityAtThis(&v1);
+void ValueGauge::CreateContentWithVelocityAtIcon(UnkStruct_02039208 *iconPosition, s32 iconIndex) {
+    UnkStruct_02039208 velocity(0, 0x6000, 0x100000);
+    FillLaunchVelocity(&velocity, iconPosition, iconIndex);
+    iconPosition->CreateWithVelocityAtThis(&velocity);
 }
 
-void UnkStruct_0215fe4c::func_ov054_0215f400() {
-    s32 a;
-    s32 e;
-    s32 v7;
-    s32 v5;
-    u16 v10;
-    s32 v3;
-    s8 v1;
-    s32 v2;
-    s32 v4;
-    s32 v6;
-    v1 = mUnk_88;
-    if ((u8) v1 < 5) {
-        mUnk_7e = mUnk_7e & ~(1 << v1);
+void ValueGauge::AdvanceLaunchIcons() {
+    s32 iconVerticalOffset;
+    s32 iconHorizontalOffset;
+    s32 screenBaseVertical;
+    s32 viewLeft;
+    u16 iconMask;
+    s32 currentSlot;
+    s8 previousIcon;
+    s32 viewScaleVertical;
+    s32 viewTop;
+    s32 zoom;
+    previousIcon = mLaunchedIcon;
+    if ((u8) previousIcon < 5) {
+        mIconMask = mIconMask & ~(1 << previousIcon);
     }
-    mUnk_88 = -1;
-    v10 = mUnk_7e;
-    if (v10 != 0) {
-        v2 = data_020876fc;
-        v3 = gCurrentSlot;
-        v4 = gViewTop[v3];
-        v5 = gViewLeft[v3];
-        v6 = gZoom[v3];
-        v7 = -v4;
-        v7 += 0x8000 - MUL_FIXED12_ROUNDED(v2, 0x8000);
-        for (s32 v8 = 0; v8 < 5; v8++) {
-            if ((v10 & (1 << v8)) != 0) {
-                UnkStruct_02039208 v9(v5, v7, 0x100000);
-                e = mUnk_64[v8].mUnk_00 << 12;
-                a = ((mUnk_7a + mUnk_64[v8].mUnk_02) << 12) + 0x8000;
-                s32 v11 = MUL_FIXED12_ROUNDED(a, v6);
-                s32 v12 = MUL_FIXED12_ROUNDED(e, v6);
-                v9.x += v12;
-                v9.y -= v11;
-                (this->*mUnk_9c)(&v9, v8);
-                mUnk_88 = v8;
+    mLaunchedIcon = -1;
+    iconMask = mIconMask;
+    if (iconMask != 0) {
+        viewScaleVertical = data_020876fc;
+        currentSlot = gCurrentSlot;
+        viewTop = gViewTop[currentSlot];
+        viewLeft = gViewLeft[currentSlot];
+        zoom = gZoom[currentSlot];
+        screenBaseVertical = -viewTop;
+        screenBaseVertical += 0x8000 - MUL_FIXED12_ROUNDED(viewScaleVertical, 0x8000);
+        for (s32 iconIndex = 0; iconIndex < 5; iconIndex++) {
+            if ((iconMask & (1 << iconIndex)) != 0) {
+                UnkStruct_02039208 iconPosition(viewLeft, screenBaseVertical, 0x100000);
+                iconHorizontalOffset = mIconPositions[iconIndex].mUnk_00 << 12;
+                iconVerticalOffset = ((mIconOffsetY + mIconPositions[iconIndex].mUnk_02) << 12) + 0x8000;
+                s32 scaledVertical = MUL_FIXED12_ROUNDED(iconVerticalOffset, zoom);
+                s32 scaledHorizontal = MUL_FIXED12_ROUNDED(iconHorizontalOffset, zoom);
+                iconPosition.x += scaledHorizontal;
+                iconPosition.y -= scaledVertical;
+                (this->*mCreateFunc)(&iconPosition, iconIndex);
+                mLaunchedIcon = iconIndex;
                 return;
             }
         }
     } else {
-        func_ov054_0215fa0c(2);
+        EnterLaunchStateByIndex(2);
     }
 }
 
-s32 UnkStruct_0215fe4c::AdvanceOnExecute() {
+s32 ValueGauge::AdvanceOnExecute() {
     if (data_ov000_020ca870 != 0) {
         return TRUE;
     }
-    if (mUnk_80 > 0) {
-        mUnk_80 = mUnk_80 - 1;
+    if (mTimer > 0) {
+        mTimer = mTimer - 1;
     }
-    if (mUnk_8c != 0) {
-        (this->*mUnk_8c)();
+    if (mStateFunc != 0) {
+        (this->*mStateFunc)();
     }
-    if (mUnk_94 != 0) {
-        (this->*mUnk_94)();
+    if (mLaunchStateFunc != 0) {
+        (this->*mLaunchStateFunc)();
     }
     return TRUE;
 }
 
-s32 UnkStruct_0215fe4c::DrawObject() {
-    if (mUnk_7e != 0) {
+s32 ValueGauge::DrawObject() {
+    if (mIconMask != 0) {
         UnkStruct_020391e8 v1(data_0208770c, data_020876fc);
         s32 v2;
         for (v2 = 0; v2 < 5; v2++) {
-            if ((mUnk_7e & (1 << v2)) != 0) {
-                AddMainOamEntriesWithScale(data_ov054_0216e29c, mUnk_64[v2].mUnk_00, mUnk_7a + mUnk_64[v2].mUnk_02, 0,
-                                           0, 0, &v1, 0, 0, 0);
+            if ((mIconMask & (1 << v2)) != 0) {
+                AddMainOamEntriesWithScale(data_ov054_0216e29c, mIconPositions[v2].mUnk_00,
+                                           mIconOffsetY + mIconPositions[v2].mUnk_02, 0, 0, 0, &v1, 0, 0, 0);
             }
         }
     }
-    if (mUnk_7c != 0) {
-        AddMainOamEntriesWithScale(data_ov054_0216e294, mUnk_60, mUnk_62 + mUnk_78, 0, 0, 0, 0, 0, 0, 0);
-        AddMainOamEntriesWithScale(data_ov054_0216e298, mUnk_5c, mUnk_5e + mUnk_78, 0, 0, 0, 0, 0, 0, 0);
+    if (mAnchorVisible != 0) {
+        AddMainOamEntriesWithScale(data_ov054_0216e294, mFillPosX, mFillPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(data_ov054_0216e298, mAnchorPosX, mAnchorPosY + mAnchorOffsetY, 0, 0, 0, 0, 0, 0, 0);
     }
     return TRUE;
 }
 
-s32 UnkStruct_0215fe4c::Release() {
+s32 ValueGauge::Release() {
     data_ov054_021718a4 = 0;
     return TRUE;
 }

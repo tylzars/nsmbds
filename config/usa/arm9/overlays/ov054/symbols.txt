@@ -276,31 +276,31 @@ _Z19func_ov054_0215e444v kind:function(arm,size=0x28) addr:0x0215e444
 _ZN11CourseScene15InitCourseSetupEv kind:function(arm,size=0xa34) addr:0x0215e46c
 _Z19func_ov054_0215eea0j kind:function(arm,size=0x224) addr:0x0215eea0
 _ZN18UnkStruct_0216ccd819func_ov054_0215f0c4Ev kind:function(arm,size=0x144) addr:0x0215f0c4
-_ZN18UnkStruct_0215fe4c7ReleaseEv kind:function(arm,size=0x18) addr:0x0215f208
-_ZN18UnkStruct_0215fe4c10DrawObjectEv kind:function(arm,size=0x148) addr:0x0215f220
-_ZN18UnkStruct_0215fe4c16AdvanceOnExecuteEv kind:function(arm,size=0x98) addr:0x0215f368
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f400Ev kind:function(arm,size=0x1a0) addr:0x0215f400
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f5a0EP18UnkStruct_02039208i kind:function(arm,size=0x5c) addr:0x0215f5a0
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f5fcEP18UnkStruct_02039208i kind:function(arm,size=0x30) addr:0x0215f5fc
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f62cEP18UnkStruct_02039208S1_i kind:function(arm,size=0xac) addr:0x0215f62c
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f6d8Ev kind:function(arm,size=0x38) addr:0x0215f6d8
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f710Ev kind:function(arm,size=0x38) addr:0x0215f710
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f748Ev kind:function(arm,size=0x4c) addr:0x0215f748
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f794Ev kind:function(arm,size=0x50) addr:0x0215f794
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f7e4Ev kind:function(arm,size=0x148) addr:0x0215f7e4
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f92cEv kind:function(arm,size=0x38) addr:0x0215f92c
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f964Ev kind:function(arm,size=0x10) addr:0x0215f964
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f974Ev kind:function(arm,size=0x68) addr:0x0215f974
-_ZN18UnkStruct_0215fe4c19func_ov054_0215f9dcEv kind:function(arm,size=0x30) addr:0x0215f9dc
-_ZN18UnkStruct_0215fe4c19func_ov054_0215fa0cEi kind:function(arm,size=0x40) addr:0x0215fa0c
-_ZN18UnkStruct_0215fe4c19func_ov054_0215fa4cEi kind:function(arm,size=0x70) addr:0x0215fa4c
-_ZN18UnkStruct_0215fe4c19func_ov054_0215fabcEv kind:function(arm,size=0x70) addr:0x0215fabc
-_ZN18UnkStruct_0215fe4c19func_ov054_0215fb2cEv kind:function(arm,size=0x148) addr:0x0215fb2c
-_ZN18UnkStruct_0215fe4c19func_ov054_0215fc74Ev kind:function(arm,size=0x80) addr:0x0215fc74
-_ZN18UnkStruct_0215fe4c15TryInitOnCreateEv kind:function(arm,size=0xc0) addr:0x0215fcf4
-_ZN18UnkStruct_0215fe4cD0Ev kind:function(arm,size=0x50) addr:0x0215fdb4
-_ZN18UnkStruct_0215fe4cD1Ev kind:function(arm,size=0x48) addr:0x0215fe04
-_ZN18UnkStruct_0215fe4cC1Ev kind:function(arm,size=0x58) addr:0x0215fe4c
+_ZN10ValueGauge7ReleaseEv kind:function(arm,size=0x18) addr:0x0215f208
+_ZN10ValueGauge10DrawObjectEv kind:function(arm,size=0x148) addr:0x0215f220
+_ZN10ValueGauge16AdvanceOnExecuteEv kind:function(arm,size=0x98) addr:0x0215f368
+_ZN10ValueGauge18AdvanceLaunchIconsEv kind:function(arm,size=0x1a0) addr:0x0215f400
+_ZN10ValueGauge31CreateContentWithVelocityAtIconEP18UnkStruct_02039208i kind:function(arm,size=0x5c) addr:0x0215f5a0
+_ZN10ValueGauge19CreateContentAtIconEP18UnkStruct_02039208i kind:function(arm,size=0x30) addr:0x0215f5fc
+_ZN10ValueGauge18FillLaunchVelocityEP18UnkStruct_02039208S1_i kind:function(arm,size=0xac) addr:0x0215f62c
+_ZN10ValueGauge24AdvanceFollowFrameOffsetEv kind:function(arm,size=0x38) addr:0x0215f6d8
+_ZN10ValueGauge18AdvanceBlinkAnchorEv kind:function(arm,size=0x38) addr:0x0215f710
+_ZN10ValueGauge21EnterBlinkAnchorStateEv kind:function(arm,size=0x4c) addr:0x0215f748
+_ZN10ValueGauge15AdvanceSlideOutEv kind:function(arm,size=0x50) addr:0x0215f794
+_ZN10ValueGauge22AdvanceRiseToSlotValueEv kind:function(arm,size=0x148) addr:0x0215f7e4
+_ZN10ValueGauge14AdvanceSlideInEv kind:function(arm,size=0x38) addr:0x0215f92c
+_ZN10ValueGauge17EnterSlideInStateEv kind:function(arm,size=0x10) addr:0x0215f964
+_ZN10ValueGauge26AdvanceSlideInOnColorTimerEv kind:function(arm,size=0x68) addr:0x0215f974
+_ZN10ValueGauge16EnterHiddenStateEv kind:function(arm,size=0x30) addr:0x0215f9dc
+_ZN10ValueGauge23EnterLaunchStateByIndexEi kind:function(arm,size=0x40) addr:0x0215fa0c
+_ZN10ValueGauge17EnterStateByIndexEi kind:function(arm,size=0x70) addr:0x0215fa4c
+_ZN10ValueGauge16TryMarkFullIconsEv kind:function(arm,size=0x70) addr:0x0215fabc
+_ZN10ValueGauge16RefreshCellTilesEv kind:function(arm,size=0x148) addr:0x0215fb2c
+_ZN10ValueGauge14ResetCellTilesEv kind:function(arm,size=0x80) addr:0x0215fc74
+_ZN10ValueGauge15TryInitOnCreateEv kind:function(arm,size=0xc0) addr:0x0215fcf4
+_ZN10ValueGaugeD0Ev kind:function(arm,size=0x50) addr:0x0215fdb4
+_ZN10ValueGaugeD1Ev kind:function(arm,size=0x48) addr:0x0215fe04
+_ZN10ValueGaugeC1Ev kind:function(arm,size=0x58) addr:0x0215fe4c
 _Z19func_ov054_0215fea4Pv kind:function(arm,size=0x4) addr:0x0215fea4
 _Z19func_ov054_0215fea8v kind:function(arm,size=0x28) addr:0x0215fea8
 _ZN18UnkStruct_0215fed019func_ov054_0215fed0EP18UnkStruct_02039208 kind:function(arm,size=0x248) addr:0x0215fed0
@@ -772,9 +772,9 @@ data_ov054_0216e2b0 kind:data(any) addr:0x0216e2b0 ambiguous
 @3382 kind:data(any) addr:0x0216e2f0 local
 @3330 kind:data(any) addr:0x0216e2f8 local
 @3325 kind:data(any) addr:0x0216e300 local
-_ZTV18UnkStruct_0215fe4c kind:data(word[20]) addr:0x0216e308
+_ZTV10ValueGauge kind:data(word[20]) addr:0x0216e308
 data_ov054_0216e310 kind:data(word[18]) addr:0x0216e310
-data_ov054_0216e358 kind:data(word[21]) addr:0x0216e358
+gCellTileEntries kind:data(word[21]) addr:0x0216e358
 data_ov054_0216e3ac kind:data(any) addr:0x0216e3ac ambiguous
 data_ov054_0216e3bc kind:data(any) addr:0x0216e3bc ambiguous
 data_ov054_0216e3cc kind:data(any) addr:0x0216e3cc ambiguous
@@ -1244,8 +1244,8 @@ v1$6913 kind:bss(size=0xb8) addr:0x021717e0 local
 data_ov054_02171898 kind:bss(size=0x2) addr:0x02171898
 data_ov054_0217189c kind:bss(size=0x8) addr:0x0217189c
 data_ov054_021718a4 kind:bss addr:0x021718a4
-data_ov054_021718a8 kind:bss addr:0x021718a8
-data_ov054_021718b8 kind:bss(size=0x50) addr:0x021718b8
+gGaugeLaunchStateFuncs kind:bss addr:0x021718a8
+gGaugeStateFuncs kind:bss(size=0x50) addr:0x021718b8
 _ZGVv1$6363 kind:bss addr:0x02171908 local
 @6365 kind:bss addr:0x0217190c local
 v1$6363 kind:bss(size=0x3c) addr:0x02171918 local

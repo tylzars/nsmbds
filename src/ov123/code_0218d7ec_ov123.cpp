@@ -73,7 +73,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218ee64() {
 
 BOOL UnkStruct_0218f564::func_ov123_0218ee40() {
     if (mUnk_413 == 1) {
-        ((UnkStruct_020cee6c *) this)->func_ov010_020cefd0();
+        ((BumpingBlock *) this)->KnockBackContactSlots();
     }
     return 0;
 }
@@ -553,7 +553,7 @@ s32 UnkStruct_0218f564::TryInitOnCreate() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
+    ((BumpingBlock *) this)->ResetBumpState();
     if (mKind == 0) {
         SetCurrentFunc(&data_ov123_0218f820);
         mUnk_4dc = 1;
@@ -607,8 +607,8 @@ s32 UnkStruct_0218f564::TryInitOnCreate() {
     mUnk_4a8.x = mScale.x;
     mUnk_4a8.y = mScale.y;
     mUnk_4a8.z = mScale.z;
-    mUnk_48c.mUnk_10 = func_ov010_020cf384;
-    mUnk_48c.mUnk_14 = (Unk020abcfcFn) func_ov010_020cf210;
+    mUnk_48c.mUnk_10 = RecordContactSlotAndStrikeObject;
+    mUnk_48c.mUnk_14 = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
     mUnk_48c.mUnk_18 = 0;
     if (mKind == 0) {
         mUnk_48c.mUnk_00 = -0x8000;

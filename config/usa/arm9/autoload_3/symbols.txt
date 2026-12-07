@@ -284,12 +284,12 @@ gFontData kind:bss addr:0x0208ae4c
 gTopLineBuffer kind:bss(size=0x4) addr:0x0208ae50
 data_0208ae54 kind:bss(size=0x2) addr:0x0208ae54
 data_0208ae58 kind:bss addr:0x0208ae58
-_ZGVdata_0208ae7c$2667 kind:bss addr:0x0208ae5c local
+_ZGVattachFuncs$729 kind:bss addr:0x0208ae5c local
 data_0208ae60 kind:bss addr:0x0208ae60
 data_0208ae64 kind:bss addr:0x0208ae64
-_ZGVv1$2818 kind:bss addr:0x0208ae68 local
-v1$2818 kind:bss(size=0x10) addr:0x0208ae6c local
-data_0208ae7c$2667 kind:bss(size=0x10) addr:0x0208ae7c local
+_ZGVadvanceFuncs$880 kind:bss addr:0x0208ae68 local
+advanceFuncs$880 kind:bss(size=0x10) addr:0x0208ae6c local
+attachFuncs$729 kind:bss(size=0x10) addr:0x0208ae7c local
 data_0208ae8c kind:bss addr:0x0208ae8c
 gListHead kind:bss addr:0x0208ae90
 gListTail kind:bss addr:0x0208ae94

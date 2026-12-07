@@ -364,12 +364,12 @@ Process *func_ov008_020de6a8(void) {
 s32 UnkStruct_020e9c00::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
-    mUnk_ec.x = 0;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0;
-    mUnk_fc.mUnk_04 = 0;
-    mUnk_fc.mUnk_06 = 0;
-    mUnk_fc.mUnk_08 = 0;
+    mCamUp.x = 0;
+    mCamUp.y = 0x1000;
+    mCamUp.z = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0;
     UnkStruct_02039208 v(0, -0x1000, -0x1000);
     { UnkStruct_02039208 t = v.Normalize(); }
     for (s32 i = 0; i < 4; i++) {
@@ -393,11 +393,11 @@ s32 UnkStruct_020e9c00::TryInitOnCreate() {
 
 s32 UnkStruct_020e9c00::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3i_LookAt_(func_ov008_020de424_inline(&mUnk_dc), func_ov008_020de424_inline(&mUnk_ec),
-                func_ov008_020de424_inline(&mUnk_cc), 1, &mUnk_9c);
-    Vec3 *c = func_ov008_020de424_inline(&mUnk_cc);
-    Vec3 *b = func_ov008_020de424_inline(&mUnk_ec);
-    Vec3 *a = func_ov008_020de424_inline(&mUnk_dc);
+    G3i_LookAt_(func_ov008_020de424_inline(&mCamPos), func_ov008_020de424_inline(&mCamUp),
+                func_ov008_020de424_inline(&mCamTarget), 1, &mUnk_9c);
+    Vec3 *c = func_ov008_020de424_inline(&mCamTarget);
+    Vec3 *b = func_ov008_020de424_inline(&mCamUp);
+    Vec3 *a = func_ov008_020de424_inline(&mCamPos);
     NNS_G3dGlb.mCamPos = *a;
     NNS_G3dGlb.mCamUp = *b;
     NNS_G3dGlb.mCamTarget = *c;
@@ -419,9 +419,9 @@ void UnkStruct_020e9c00::func_ov008_020de348() {
     s32 d = v.x;
     s32 f = v.z;
     s32 e = v.y;
-    mUnk_cc.x = d;
-    mUnk_cc.y = e;
-    mUnk_cc.z = f;
+    mCamTarget.x = d;
+    mCamTarget.y = e;
+    mCamTarget.z = f;
     UnkStruct_02039208 w(0, 0, 0x400000);
     s32 a = v.x + w.x;
     s32 b = v.y + w.y;
@@ -429,9 +429,9 @@ void UnkStruct_020e9c00::func_ov008_020de348() {
     w.x = a;
     w.y = b;
     w.z = c;
-    mUnk_dc.x = a;
-    mUnk_dc.y = b;
-    mUnk_dc.z = c;
+    mCamPos.x = a;
+    mCamPos.y = b;
+    mCamPos.z = c;
     SetOrthoProjection(0xc0000, 0, 0, 0x100000);
 }
 

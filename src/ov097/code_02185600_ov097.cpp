@@ -57,7 +57,7 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
     mScale.y = 0x100000;
     mScale.z = 0x100000;
     SetState(0);
-    mUnk_9e4.func_0201dbcc(0x400, 0x180, 0, 0x7fffffff);
+    mUnk_9e4.Reset(0x400, 0x180, 0, 0x7fffffff);
     u8 v2 = v1.mUnk_01 & 1;
     const Unk021885b0 *v3 = gPointTables[v2];
     mUnk_a28 = data_ov097_021887f0[v2];
@@ -210,11 +210,11 @@ void UnkStruct_02188844::func_ov097_02185a0c() {
     s32 v1;
     s32 i;
     if (mUnk_a2c != 0) {
-        v1 = mUnk_9e4.func_0201da28(0x1000, 0x80, 0x100, 16);
+        v1 = mUnk_9e4.AdvanceFractionToTarget(0x1000, 0x80, 0x100, 16);
     } else {
-        v1 = mUnk_9e4.func_0201da70(0x1000, 0);
+        v1 = mUnk_9e4.AdvanceSpringToTarget(0x1000, 0);
     }
-    if (mUnk_9e4.mUnk_1f != 0) {
+    if (mUnk_9e4.mReached != 0) {
         SetState(2);
     }
     for (i = 0; i < 12; i++) {
@@ -245,11 +245,11 @@ void UnkStruct_02188844::func_ov097_0218585c() {
     s32 v1;
     s32 i;
     if (mUnk_a2c != 0) {
-        v1 = mUnk_9e4.func_0201da28(0, 0x80, 0x100, 16);
+        v1 = mUnk_9e4.AdvanceFractionToTarget(0, 0x80, 0x100, 16);
     } else {
-        v1 = mUnk_9e4.func_0201da28(0, 0x100, 0x100, 16);
+        v1 = mUnk_9e4.AdvanceFractionToTarget(0, 0x100, 0x100, 16);
     }
-    if (mUnk_9e4.mUnk_1f != 0) {
+    if (mUnk_9e4.mReached != 0) {
         SetState(0);
     }
     for (i = 0; i < 12; i++) {

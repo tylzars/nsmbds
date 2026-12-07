@@ -47,9 +47,9 @@ s32 UnkStruct_020d5240::ReactToHazard() {}
 
 void UnkStruct_020d5240::func_ov010_020d56b0() {
     if (mUnk_3d3 == 2) {
-        func_ov010_020ceec8();
+        JumpContactSlots();
     } else {
-        func_ov010_020cefd0();
+        KnockBackContactSlots();
     }
 }
 
@@ -58,7 +58,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 slot) {
     if (*stepPointer == 0) {
         mEndTimer = 4;
         *stepPointer = *stepPointer + 1;
-        mUnk_412 = 1;
+        mBumpActive = 1;
     } else if (*stepPointer != -1) {
         mUnk_1d0.RefreshContactFlags(0);
         if (mEndTimer != 0) {
@@ -110,8 +110,8 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
             mBoundsScale.x = mScale.x;
             mBoundsScale.y = mScale.y;
             mBoundsScale.z = mScale.z;
-            mBoundsRecord.mUnk_10 = func_ov010_020cf384;
-            mBoundsRecord.mUnk_14 = (Unk020abcfcFn) func_ov010_020cf210;
+            mBoundsRecord.mUnk_10 = RecordContactSlotAndStrikeObject;
+            mBoundsRecord.mUnk_14 = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
             mBoundsRecord.mUnk_18 = 0;
             mBoundsRecord.mUnk_00 = -0x8000;
             mBoundsRecord.mUnk_04 = 0x10000;
@@ -124,7 +124,7 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
             mInList = 1;
         }
     }
-    func_ov010_020cee6c();
+    ResetBumpState();
     SetCurrentFunc(&UnkStruct_020d5240::func_ov010_020d561c, (u8) mCurrentFuncSlot);
     AddTransientToPool(0x16, &mPos, 0, 0, v4, v2 | ((u8) ((initWord >> 20) & 0xf) << 8));
     return 1;
@@ -135,10 +135,10 @@ s32 UnkStruct_020d5240::AdvanceOnExecute() {
     if (mInList != 0) {
         mBounds.func_ov000_020ab2cc();
     }
-    mUnk_405[0] = -1;
-    mUnk_405[1] = -1;
-    mUnk_407[0] = -1;
-    mUnk_407[1] = -1;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mStrikerSlots[0] = -1;
+    mStrikerSlots[1] = -1;
     mUnk_3e0 = 0;
     mUnk_3e1 = 0;
     mSlotContactBlockRemaining[2] = 0;

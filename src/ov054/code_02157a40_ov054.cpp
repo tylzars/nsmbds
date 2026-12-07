@@ -22,9 +22,9 @@ Unk020ab18cA data_ov054_0216d750 = {-0xb000,
                                     0x13000,
                                     0xa000,
                                     0,
-                                    func_ov010_020cf384,
-                                    (Unk020abcfcFn) func_ov010_020cf210,
-                                    (Unk020abcfcFn) func_ov010_020cf0f0};
+                                    RecordContactSlotAndStrikeObject,
+                                    (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
+                                    (Unk020abcfcFn) RecordSideContact};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -265,7 +265,7 @@ s32 UnkStruct_0216d774::TryInitOnCreate() {
     mHomeY = mPos.y;
     mUnk_4ba = 0;
     mUnk_4be = 0;
-    ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
+    ((BumpingBlock *) this)->ResetBumpState();
     SetCurrentFunc(&data_ov054_02171790);
     UnkStruct_0216d774::DrawObject();
     return 1;

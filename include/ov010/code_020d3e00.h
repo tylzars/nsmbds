@@ -14,7 +14,7 @@ public:
 class UnkStruct_020d5240;
 typedef BOOL (UnkStruct_020d5240::*Unk020d5240Fn)(u8);
 
-class UnkStruct_020d5240 : public UnkStruct_020cee6c {
+class UnkStruct_020d5240 : public BumpingBlock {
 public:
     virtual ~UnkStruct_020d5240();
     virtual s32 TryInitOnCreate();

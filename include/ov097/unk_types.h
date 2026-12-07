@@ -73,7 +73,7 @@ public:
     /* 3f4 */ UnkStruct_020030a4 mSegments[11];
     /* 8c4 */ UnkStruct_020030d8 mPoints[12];
     /* 954 */ UnkStruct_020030d8 mPointRanges[12];
-    /* 9e4 */ UnkStruct_0201da28 mUnk_9e4;
+    /* 9e4 */ SmoothedValue mUnk_9e4;
     /* a04 */ UnkStruct_02018b68 mUnk_a04;
     /* a0c */ u32 mUnk_a0c[2];
     /* a14 */ u32 mUnk_a14;

@@ -6,31 +6,31 @@
 #include "main/code_0200a234.h"
 #include "types.h"
 
-class UnkStruct_020cee6c : public ReactiveObject {
+class BumpingBlock : public ReactiveObject {
 public:
-    UnkStruct_020cee6c() {}
-    virtual ~UnkStruct_020cee6c() {}
-    void func_ov010_020cee6c();
-    void func_ov010_020ceec8();
-    void func_ov010_020cef38(u32 a);
-    void func_ov010_020cefd0();
-    void func_ov010_020cf040(u32 a);
+    BumpingBlock() {}
+    virtual ~BumpingBlock() {}
+    void ResetBumpState();
+    void JumpContactSlots();
+    void JumpSlotPlayer(u32 a);
+    void KnockBackContactSlots();
+    void KnockBackSlotPlayer(u32 a);
 
-    /* 3f4 */ UnkStruct_020391e8 mUnk_3f4;
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ u8 mUnk_404;
-    /* 405 */ s8 mUnk_405[2];
-    /* 407 */ s8 mUnk_407[2];
+    /* 3f4 */ UnkStruct_020391e8 mBumpScale;
+    /* 400 */ s32 mHomePosY;
+    /* 404 */ u8 mContentStruck;
+    /* 405 */ s8 mContactSlots[2];
+    /* 407 */ s8 mStrikerSlots[2];
     /* 409 */ s8 mUnk_409[2];
-    /* 40b */ u8 mUnk_40b[2];
+    /* 40b */ u8 mSlotLaunched[2];
     /* 40d */ s8 mUnk_40d[2];
     /* 40f */ u8 mUnk_40f[2];
     /* 411 */ u8 mUnk_411;
-    /* 412 */ u8 mUnk_412;
-    /* 413 */ u8 mUnk_413;
+    /* 412 */ u8 mBumpActive;
+    /* 413 */ u8 mContactKind;
     /* 414 */ u8 mUnk_414[2];
     /* 416 */ u8 mUnk_416[2];
-    /* 418 */ u8 mUnk_418;
+    /* 418 */ u8 mBumpDisabled;
     /* 419 */ u8 pad_419;
     /* 41a */ u16 mUnk_41a;
 };
@@ -38,7 +38,7 @@ public:
 class UnkStruct_020cf544;
 typedef BOOL (UnkStruct_020cf544::*Unk020cf544Fn)();
 
-class UnkStruct_020cf544 : public UnkStruct_020cee6c {
+class UnkStruct_020cf544 : public BumpingBlock {
 public:
     UnkStruct_020cf544() {}
     virtual ~UnkStruct_020cf544() {}
@@ -98,11 +98,11 @@ public:
 };
 
 void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov010_020cf194(UnkStruct_020cee6c *a, ReactiveObject *b);
-void func_ov010_020cf0f0(UnkStruct_020cee6c *a, ReactiveObject *b);
-void func_ov010_020cf210(UnkStruct_020cee6c *a, ReactiveObject *b);
-void func_ov010_020cf290(UnkStruct_020cee6c *a, ReactiveObject *b);
-void func_ov010_020cf384(UnkStruct_020cee6c *a, ReactiveObject *b);
+void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject);
+void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject);
+void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject);
+void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject);
+void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject);
 
 extern const s32 data_ov010_02121438[2];
 extern const Unk0216c014 data_ov010_02121440;

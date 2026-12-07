@@ -17,7 +17,7 @@
 #include "code_01ff9010.h"
 
 Unk0204c9a4V data_ov008_020e8bec = {func_ov008_020d1f98, 0x142, 2};
-s32 data_ov008_020e8c8c[450] = {
+s32 gSineByDegree[450] = {
     0,     71,    143,   214,   286,   357,   428,   499,   570,   641,   711,   782,   852,   921,   991,   1060,
     1129,  1198,  1266,  1334,  1401,  1468,  1534,  1600,  1666,  1731,  1796,  1860,  1923,  1986,  2048,  2110,
     2171,  2231,  2290,  2349,  2408,  2465,  2522,  2578,  2633,  2687,  2741,  2793,  2845,  2896,  2946,  2996,
@@ -47,7 +47,7 @@ s32 data_ov008_020e8c8c[450] = {
     3396,  3435,  3474,  3511,  3547,  3582,  3617,  3650,  3681,  3712,  3742,  3770,  3798,  3824,  3849,  3873,
     3896,  3917,  3937,  3956,  3974,  3991,  4006,  4021,  4034,  4046,  4056,  4065,  4074,  4080,  4086,  4090,
     4094,  4095};
-s32 data_ov008_020e8bfc[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
+s32 gWorldMapCameraOffsetDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
@@ -117,46 +117,46 @@ void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b) {
 }
 
 Process *func_ov008_020d1f98(void) {
-    return new UnkStruct_020e8c44();
+    return new WorldMapCamera();
 }
 
-s32 UnkStruct_020e8c44::TryInitOnCreate() {
+s32 WorldMapCamera::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
-    mUnk_ec.x = 0;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0;
-    mUnk_fc.mUnk_04 = 0;
-    mUnk_fc.mUnk_06 = 0;
-    mUnk_fc.mUnk_08 = 0;
-    mUnk_cc.x = 0;
-    mUnk_cc.y = 0;
-    mUnk_cc.z = 0;
-    mUnk_dc.x = 0;
-    mUnk_dc.y = 0;
-    mUnk_dc.z = 0x200000;
-    mUnk_148 = 0;
+    mCamUp.x = 0;
+    mCamUp.y = 0x1000;
+    mCamUp.z = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0;
+    mCamTarget.x = 0;
+    mCamTarget.y = 0;
+    mCamTarget.z = 0;
+    mCamPos.x = 0;
+    mCamPos.y = 0;
+    mCamPos.z = 0x200000;
+    mViewIndex = 0;
     s32 a = data_02088bdc.mUnk_20;
-    mUnk_118.y = func_ov008_020ce200(a, mUnk_148);
-    mUnk_118.z = func_ov008_020ce1ec(a, mUnk_148);
-    mUnk_118.x = func_ov008_020ce1d8(a, mUnk_148);
-    mUnk_14c = func_ov008_020ce1c4(a, mUnk_148);
-    mUnk_150 = func_ov008_020ce1b4(a);
-    mUnk_154 = func_ov008_020ce184(a);
-    mUnk_128.x = func_ov008_020ce16c(a);
-    mUnk_128.y = func_ov008_020ce154(a);
-    mUnk_128.z = func_ov008_020ce13c(a);
+    mViewOffset.y = func_ov008_020ce200(a, mViewIndex);
+    mViewOffset.z = func_ov008_020ce1ec(a, mViewIndex);
+    mViewOffset.x = func_ov008_020ce1d8(a, mViewIndex);
+    mAngleDegrees = func_ov008_020ce1c4(a, mViewIndex);
+    mTargetMinHorizontal = func_ov008_020ce1b4(a);
+    mTargetMaxHorizontal = func_ov008_020ce184(a);
+    mLightDirection.x = func_ov008_020ce16c(a);
+    mLightDirection.y = func_ov008_020ce154(a);
+    mLightDirection.z = func_ov008_020ce13c(a);
     for (s32 i = 0; i < 4; i++) {
         {
-            UnkStruct_02039208 w(mUnk_128);
+            UnkStruct_02039208 w(mLightDirection);
             func_ov000_020a3c40(i, &w);
         }
         data_ov000_020caa40[i] = 0x7fff;
     }
-    NNS_G3dGlbLightVector(0, mUnk_128.x, mUnk_128.y, mUnk_128.z);
-    NNS_G3dGlbLightVector(1, mUnk_128.x, mUnk_128.y, mUnk_128.z);
-    NNS_G3dGlbLightVector(2, mUnk_128.x, mUnk_128.y, mUnk_128.z);
-    NNS_G3dGlbLightVector(3, mUnk_128.x, mUnk_128.y, mUnk_128.z);
+    NNS_G3dGlbLightVector(0, mLightDirection.x, mLightDirection.y, mLightDirection.z);
+    NNS_G3dGlbLightVector(1, mLightDirection.x, mLightDirection.y, mLightDirection.z);
+    NNS_G3dGlbLightVector(2, mLightDirection.x, mLightDirection.y, mLightDirection.z);
+    NNS_G3dGlbLightVector(3, mLightDirection.x, mLightDirection.y, mLightDirection.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
     NNS_G3dGlbLightColor(2, 0x7fff);
@@ -166,7 +166,7 @@ s32 UnkStruct_020e8c44::TryInitOnCreate() {
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     data_02085a74 = 1;
     data_02085a78 = 1;
-    func_ov008_020d16a0(0);
+    SetState(0);
     AdvanceOnExecute();
     return 1;
 }
@@ -175,13 +175,13 @@ static inline Vec3 *func_ov008_020d1bf8_inline(UnkStruct_02039208 *p) {
     return p;
 }
 
-s32 UnkStruct_020e8c44::DrawObject() {
+s32 WorldMapCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3i_LookAt_(func_ov008_020d1bf8_inline(&mUnk_dc), func_ov008_020d1bf8_inline(&mUnk_ec),
-                func_ov008_020d1bf8_inline(&mUnk_cc), 1, &mUnk_9c);
-    Vec3 *c = func_ov008_020d1bf8_inline(&mUnk_cc);
-    Vec3 *b = func_ov008_020d1bf8_inline(&mUnk_ec);
-    Vec3 *a = func_ov008_020d1bf8_inline(&mUnk_dc);
+    G3i_LookAt_(func_ov008_020d1bf8_inline(&mCamPos), func_ov008_020d1bf8_inline(&mCamUp),
+                func_ov008_020d1bf8_inline(&mCamTarget), 1, &mUnk_9c);
+    Vec3 *c = func_ov008_020d1bf8_inline(&mCamTarget);
+    Vec3 *b = func_ov008_020d1bf8_inline(&mCamUp);
+    Vec3 *a = func_ov008_020d1bf8_inline(&mCamPos);
     NNS_G3dGlb.mCamPos = *a;
     NNS_G3dGlb.mCamUp = *b;
     NNS_G3dGlb.mCamTarget = *c;
@@ -196,51 +196,51 @@ static inline void func_ov008_020d1884_inline(UnkStruct_02039208 *v, s32 a, s32 
     v->z = c;
 }
 
-s32 UnkStruct_020e8c44::AdvanceOnExecute() {
+s32 WorldMapCamera::AdvanceOnExecute() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
     NNS_G3dGeFlushBuffer();
-    func_ov008_020d162c();
-    s32 d = mUnk_138.x;
-    s32 e = mUnk_150;
+    AdvanceState();
+    s32 d = mTargetPos.x;
+    s32 e = mTargetMinHorizontal;
     u8 f = data_ov008_020ee394;
     if (d <= e) {
         d = e;
         f = 0;
-    } else if (d >= mUnk_154) {
-        d = mUnk_154;
+    } else if (d >= mTargetMaxHorizontal) {
+        d = mTargetMaxHorizontal;
         f = 0;
     }
     if (f != 0) {
         StartSoundIdUnlessRunning(0xec, 0);
     }
     data_ov008_020ee3c4 = d;
-    mUnk_fc.mUnk_04 = mUnk_118.x >> 4;
-    s32 g = MUL_FIXED12_ROUNDED(mUnk_118.z, data_ov008_020ee3dc);
+    mRotation.mUnk_04 = mViewOffset.x >> 4;
+    s32 g = MUL_FIXED12_ROUNDED(mViewOffset.z, data_ov008_020ee3dc);
     b.x = d;
-    b.y = mUnk_138.y;
-    b.z = mUnk_138.z + g;
-    WriteRotationMatrixX(&data_0208b6e8, mUnk_fc.mUnk_04);
+    b.y = mTargetPos.y;
+    b.z = mTargetPos.z + g;
+    WriteRotationMatrixX(&data_0208b6e8, mRotation.mUnk_04);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     if ((data_ov008_020ee428 & 4) == 0) {
         if (b.z < 0) {
-            mUnk_ec.x = 0;
-            mUnk_ec.y = -0x1000;
-            mUnk_ec.z = 0;
+            mCamUp.x = 0;
+            mCamUp.y = -0x1000;
+            mCamUp.z = 0;
         } else {
-            mUnk_ec.x = 0;
-            mUnk_ec.y = 0x1000;
-            mUnk_ec.z = 0;
+            mCamUp.x = 0;
+            mCamUp.y = 0x1000;
+            mCamUp.z = 0;
         }
     }
     a.x = d;
-    a.y = mUnk_138.y + mUnk_118.y;
-    a.z = mUnk_138.z;
+    a.y = mTargetPos.y + mViewOffset.y;
+    a.z = mTargetPos.z;
     b.x = 0;
     b.y = 0;
     b.z = g;
-    WriteRotationMatrixY(&data_0208b6e8, mUnk_fc.mUnk_06);
-    func_020448b4(&data_0208b6e8, mUnk_fc.mUnk_04);
+    WriteRotationMatrixY(&data_0208b6e8, mRotation.mUnk_06);
+    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     data_ov000_020caa54 = data_0208b6e8;
     b.func_ov000_020a0aac_inline(a);
@@ -249,37 +249,37 @@ s32 UnkStruct_020e8c44::AdvanceOnExecute() {
     if (h != 0) {
         u32 i = AdvanceRandomAndSetCaller();
         i = ((i & 0x7fff) << 3) >> 15;
-        c.x = h * data_ov008_020e8bfc[i][0];
-        c.y = h * data_ov008_020e8bfc[i][1];
+        c.x = h * gWorldMapCameraOffsetDirections[i][0];
+        c.y = h * gWorldMapCameraOffsetDirections[i][1];
         c.z = 0;
         MTX_MultVec43(&c, &data_0208b6e8, &c);
         a.func_ov000_020a0aac_inline(c);
         b.func_ov000_020a0aac_inline(c);
     }
-    func_ov008_020d1884_inline(&mUnk_cc, a.x, a.y, a.z);
-    func_ov008_020d1884_inline(&mUnk_dc, b.x, b.y, b.z);
-    s32 j = mUnk_14c >> 12;
+    func_ov008_020d1884_inline(&mCamTarget, a.x, a.y, a.z);
+    func_ov008_020d1884_inline(&mCamPos, b.x, b.y, b.z);
+    s32 j = mAngleDegrees >> 12;
     s32 k = (j + 90) % 360;
-    func_02062f5c(data_ov008_020e8c8c[j], data_ov008_020e8c8c[k], 0x1555, 0x1000, 0x800000, 0x1000, 1, 0);
-    func_02062f5c(data_ov008_020e8c8c[j], data_ov008_020e8c8c[k], 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
+    func_02062f5c(gSineByDegree[j], gSineByDegree[k], 0x1555, 0x1000, 0x800000, 0x1000, 1, 0);
+    func_02062f5c(gSineByDegree[j], gSineByDegree[k], 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     return 1;
 }
 
-void UnkStruct_020e8c44::func_ov008_020d1880() {}
+void WorldMapCamera::NopHandler() {}
 
-void UnkStruct_020e8c44::func_ov008_020d1850() {
-    if (mUnk_148 != 0) {
+void WorldMapCamera::AdvanceFollowScrollTarget() {
+    if (mViewIndex != 0) {
         return;
     }
-    mUnk_138.x = data_ov008_020ee48c.x;
-    mUnk_138.y = data_ov008_020ee48c.y;
-    mUnk_138.z = data_ov008_020ee48c.z;
+    mTargetPos.x = data_ov008_020ee48c.x;
+    mTargetPos.y = data_ov008_020ee48c.y;
+    mTargetPos.z = data_ov008_020ee48c.z;
 }
 
-void UnkStruct_020e8c44::func_ov008_020d1808() {
-    mUnk_148 = mUnk_148 ^ 1;
-    if (mUnk_148 != 0) {
+void WorldMapCamera::EnterToggleViewState() {
+    mViewIndex = mViewIndex ^ 1;
+    if (mViewIndex != 0) {
         StartSoundId(0x2e, 0);
     } else {
         StartSoundId(0x2f, 0);
@@ -287,48 +287,49 @@ void UnkStruct_020e8c44::func_ov008_020d1808() {
     mUnk_164 = 0;
 }
 
-void UnkStruct_020e8c44::func_ov008_020d16cc() {
-    UnkStruct_02039208 v1;
-    s32 a = data_02088bdc.mUnk_20;
-    v1.y = func_ov008_020ce200(a, mUnk_148);
-    v1.z = func_ov008_020ce1ec(a, mUnk_148);
-    v1.x = func_ov008_020ce1d8(a, mUnk_148);
-    s32 b = mUnk_118.ApproachTarget(&v1, 0x200, 0x100000, 0x200);
-    s32 c = ApproachTargetValueByFraction(&mUnk_14c, func_ov008_020ce1c4(a, mUnk_148), 0x200, 0x1000, 0x1000);
-    if (mUnk_148 != 0) {
-        v1.x = 0;
-        v1.y = 0;
-        v1.z = 0;
+void WorldMapCamera::AdvanceEaseToView() {
+    UnkStruct_02039208 targetValues;
+    s32 world = data_02088bdc.mUnk_20;
+    targetValues.y = func_ov008_020ce200(world, mViewIndex);
+    targetValues.z = func_ov008_020ce1ec(world, mViewIndex);
+    targetValues.x = func_ov008_020ce1d8(world, mViewIndex);
+    s32 offsetRemaining = mViewOffset.ApproachTarget(&targetValues, 0x200, 0x100000, 0x200);
+    s32 angleRemaining =
+        ApproachTargetValueByFraction(&mAngleDegrees, func_ov008_020ce1c4(world, mViewIndex), 0x200, 0x1000, 0x1000);
+    if (mViewIndex != 0) {
+        targetValues.x = 0;
+        targetValues.y = 0;
+        targetValues.z = 0;
     } else {
-        v1.x = data_ov008_020ee48c.x;
-        v1.y = data_ov008_020ee48c.y;
-        v1.z = data_ov008_020ee48c.z;
+        targetValues.x = data_ov008_020ee48c.x;
+        targetValues.y = data_ov008_020ee48c.y;
+        targetValues.z = data_ov008_020ee48c.z;
     }
-    s32 d = mUnk_138.ApproachTarget(&v1, 0x200, 0x100000, 0x200);
+    s32 targetRemaining = mTargetPos.ApproachTarget(&targetValues, 0x200, 0x100000, 0x200);
     mUnk_164 = mUnk_164 + 1;
-    if (b == 0 && c == 0 && d == 0) {
+    if (offsetRemaining == 0 && angleRemaining == 0 && targetRemaining == 0) {
         data_ov008_020ee3d0 = 1;
-        func_ov008_020d16a0(0);
+        SetState(0);
     }
 }
 
-void UnkStruct_020e8c44::func_ov008_020d16a0(s32 a) {
-    mUnk_110 = a;
-    mUnk_108 = data_ov008_020ee614[a];
-    mUnk_114 = 1;
+void WorldMapCamera::SetState(s32 state) {
+    mState = state;
+    mStateFunc = gWorldMapCameraStateAdvanceFuncs[state];
+    mEnterPending = 1;
 }
 
-void UnkStruct_020e8c44::func_ov008_020d162c() {
-    if (mUnk_114 != 0) {
-        (this->*data_ov008_020ee604[mUnk_110])();
-        mUnk_114 = 0;
+void WorldMapCamera::AdvanceState() {
+    if (mEnterPending != 0) {
+        (this->*gWorldMapCameraStateEnterFuncs[mState])();
+        mEnterPending = 0;
     }
-    (this->*mUnk_108)();
+    (this->*mStateFunc)();
 }
 
-inline UnkStruct_020e8c44::~UnkStruct_020e8c44() {}
+inline WorldMapCamera::~WorldMapCamera() {}
 
-void (UnkStruct_020e8c44::*data_ov008_020ee604[])() = {&UnkStruct_020e8c44::func_ov008_020d1880,
-                                                       &UnkStruct_020e8c44::func_ov008_020d1808};
-void (UnkStruct_020e8c44::*data_ov008_020ee614[])() = {&UnkStruct_020e8c44::func_ov008_020d1850,
-                                                       &UnkStruct_020e8c44::func_ov008_020d16cc};
+void (WorldMapCamera::*gWorldMapCameraStateEnterFuncs[])() = {&WorldMapCamera::NopHandler,
+                                                              &WorldMapCamera::EnterToggleViewState};
+void (WorldMapCamera::*gWorldMapCameraStateAdvanceFuncs[])() = {&WorldMapCamera::AdvanceFollowScrollTarget,
+                                                                &WorldMapCamera::AdvanceEaseToView};

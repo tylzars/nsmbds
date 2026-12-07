@@ -211,8 +211,8 @@ public:
 
     /* 3f4 */ UnkStruct_0201afec mCurve;
     /* 494 */ UnkStruct_0215fed0 mRopeNsbtx;
-    /* 5cc */ UnkStruct_0201da28 mFirstSlotSag;
-    /* 5ec */ UnkStruct_0201da28 mSecondSlotSag;
+    /* 5cc */ SmoothedValue mFirstSlotSag;
+    /* 5ec */ SmoothedValue mSecondSlotSag;
     /* 60c */ UnkStruct_02019948 mRopeEndNsbmd;
     /* 69c */ UnkStruct_020030e8 mEndBounds[2];
     /* 77c */ UnkStruct_020030d8 mCurvePoints[4];

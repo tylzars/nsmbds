@@ -12,31 +12,32 @@ class SandTornado;
 
 typedef BOOL (SandTornado::*Unk0217ec9cFn)(s32);
 
-class UnkStruct_0217eb74 : public UnkStruct_021256bc {
+// WheelLift: kuruma is Japanese for a car or cart, from the names of its model and texture files.
+class WheelLift : public UnkStruct_021256bc {
 public:
-    virtual ~UnkStruct_0217eb74() {}
+    virtual ~WheelLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov086_0217df4c();
-    void func_ov086_0217e020();
-    void func_ov086_0217e054();
-    void func_ov086_0217e0dc();
-    void func_ov086_0217e1a4();
-    void func_ov086_0217e1e0();
-    void func_ov086_0217e214(s32 a);
+    void JumpRidersBelowLimit();
+    void AddLinesToList();
+    void UpdateLineOffsets();
+    void DrawLineQuads();
+    void UpdateLinePointsFromOwner();
+    void RemoveLinesFromList();
+    void InitLines(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ ThreePartQuad mUnk_484;
-    /* 4b8 */ UnkStruct_020030e8 mUnk_4b8[3];
-    /* 608 */ UnkStruct_02039208 mUnk_608;
-    /* 618 */ s32 mUnk_618;
-    /* 61c */ s16 mUnk_61c;
-    /* 61e */ s16 mUnk_61e;
-    /* 620 */ u8 mUnk_620;
-    /* 621 */ u8 mUnk_621;
+    /* 3f4 */ UnkStruct_02019948 mModel;
+    /* 484 */ ThreePartQuad mThreePartQuad;
+    /* 4b8 */ UnkStruct_020030e8 mLines[3];
+    /* 608 */ UnkStruct_02039208 mQuadOffset;
+    /* 618 */ s32 mQuadLength;
+    /* 61c */ s16 mAngle;
+    /* 61e */ s16 mAnglePerCall;
+    /* 620 */ u8 mRadius;
+    /* 621 */ u8 mIsLarge;
     /* 622 */ u8 pad_622[2];
 };
 
@@ -63,12 +64,12 @@ public:
     /* 4e9 */ u8 pad_4e9[3];
 };
 
-extern const u8 data_ov086_0217eb14[4];
-extern const s16 data_ov086_0217eb18[2][2];
-extern const u32 data_ov086_0217eb20[2];
-extern const s32 data_ov086_0217eb28[2];
-extern const s32 data_ov086_0217eb30[2];
-extern const s32 data_ov086_0217eb38[2];
+extern const u8 gWheelRadii[4];
+extern const s16 gAnglesPerCall[2][2];
+extern const u32 gModelFileIds[2];
+extern const s32 gLineHalfLengths[2];
+extern const s32 gQuadOffsetsHorizontal[2];
+extern const s32 gQuadLengths[2];
 extern const Unk020a47a0 data_ov086_0217eb40;
 
 void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

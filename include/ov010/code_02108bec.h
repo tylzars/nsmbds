@@ -575,7 +575,7 @@ public:
     BOOL func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f);
 
     /* 814 */ UnkStruct_020a4820 mUnk_814;
-    /* 8c4 */ UnkStruct_0201a544 mUnk_8c4;
+    /* 8c4 */ LineRider mUnk_8c4;
     /* 8e0 */ UnkStruct_0212b160 mApproachPoint;
     /* 8f4 */ PathProgressTracker mPathProgressTracker;
     /* 914 */ UnkStruct_020391f8 mUnk_914;

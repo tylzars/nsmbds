@@ -1,28 +1,28 @@
-_ZN24UnkStruct_ov060_021726c019func_ov060_021726c0EP18UnkStruct_02039208P18UnkStruct_020391e8S3_S3_ kind:function(arm,size=0x298) addr:0x021726c0
-_ZN24UnkStruct_ov060_021726c019func_ov060_02172958Ev kind:function(arm,size=0x4c) addr:0x02172958
-_ZN24UnkStruct_ov060_021726c021TryLocateIKumoTextureEv kind:function(arm,size=0x30) addr:0x021729a4
+_ZN18CloudSurfaceDrawer11DrawSurfaceEP18UnkStruct_02039208P18UnkStruct_020391e8S3_S3_ kind:function(arm,size=0x298) addr:0x021726c0
+_ZN18CloudSurfaceDrawer17InitTextureParamsEv kind:function(arm,size=0x4c) addr:0x02172958
+_ZN18CloudSurfaceDrawer21TryLocateIKumoTextureEv kind:function(arm,size=0x30) addr:0x021729a4
 _Z14LoadIKumoNsbtxv kind:function(arm,size=0x18) addr:0x021729d4
-_ZN18UnkStruct_021734f4D1Ev kind:function(arm,size=0xe0) addr:0x021729ec weak
-_ZN18UnkStruct_021734f4D0Ev kind:function(arm,size=0xe8) addr:0x02172acc weak
-_ZN18UnkStruct_021734f413IsOutsideViewEv kind:function(arm,size=0x70) addr:0x02172bb4
-_ZN18UnkStruct_021734f410DrawObjectEv kind:function(arm,size=0x9c) addr:0x02172c24
-_ZN18UnkStruct_021734f418AdvanceNormalStateEv kind:function(arm,size=0x84) addr:0x02172cc0
-_ZN18UnkStruct_021734f415TryInitOnCreateEv kind:function(arm,size=0x118) addr:0x02172d44
-_ZN18UnkStruct_021734f419func_ov060_02172e5cEv kind:function(arm,size=0x40) addr:0x02172e5c
-_ZN18UnkStruct_021734f419func_ov060_02172e9cEv kind:function(arm,size=0x5c) addr:0x02172e9c
-_ZN18UnkStruct_021734f419func_ov060_02172ef8Ev kind:function(arm,size=0x98) addr:0x02172ef8
-_ZN18UnkStruct_021734f419func_ov060_02172f90Ev kind:function(arm,size=0x98) addr:0x02172f90
-_ZN18UnkStruct_021734f419func_ov060_02173028Ev kind:function(arm,size=0x258) addr:0x02173028
-_ZN18UnkStruct_021734f419func_ov060_02173280Ev kind:function(arm,size=0x78) addr:0x02173280
-_ZN18UnkStruct_021734f419func_ov060_021732f8Ev kind:function(arm,size=0x8c) addr:0x021732f8
-_ZN18UnkStruct_021734f426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x02173384
+_ZN13CloudPlatformD1Ev kind:function(arm,size=0xe0) addr:0x021729ec weak
+_ZN13CloudPlatformD0Ev kind:function(arm,size=0xe8) addr:0x02172acc weak
+_ZN13CloudPlatform13IsOutsideViewEv kind:function(arm,size=0x70) addr:0x02172bb4
+_ZN13CloudPlatform10DrawObjectEv kind:function(arm,size=0x9c) addr:0x02172c24
+_ZN13CloudPlatform18AdvanceNormalStateEv kind:function(arm,size=0x84) addr:0x02172cc0
+_ZN13CloudPlatform15TryInitOnCreateEv kind:function(arm,size=0x118) addr:0x02172d44
+_ZN13CloudPlatform28UpdateSegmentPointsFromOwnerEv kind:function(arm,size=0x40) addr:0x02172e5c
+_ZN13CloudPlatform22UpdateSegmentEndPointsEv kind:function(arm,size=0x5c) addr:0x02172e9c
+_ZN13CloudPlatform25UpdateControlPointHeightsEv kind:function(arm,size=0x98) addr:0x02172ef8
+_ZN13CloudPlatform27UpdateCollisionPointHeightsEv kind:function(arm,size=0x98) addr:0x02172f90
+_ZN13CloudPlatform17UpdateSinkTargetsEv kind:function(arm,size=0x258) addr:0x02173028
+_ZN13CloudPlatform12InitSegmentsEv kind:function(arm,size=0x78) addr:0x02173280
+_ZN13CloudPlatform10InitPointsEv kind:function(arm,size=0x8c) addr:0x021732f8
+_ZN13CloudPlatform26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x02173384
 _Z19func_ov060_02173394v kind:function(arm,size=0x18) addr:0x02173394
-_Z19func_ov060_021733acv kind:function(arm,size=0xe0) addr:0x021733ac
-data_ov060_0217348c kind:data(any) addr:0x0217348c
-data_ov060_02173494 kind:data(any) addr:0x02173494
-data_ov060_0217349c kind:data(any) addr:0x0217349c
-data_ov060_021734a4 kind:data(any) addr:0x021734a4
-data_ov060_021734b4 kind:data(any) addr:0x021734b4
-data_ov060_021734c8 kind:data(any) addr:0x021734c8
+_Z19CreateCloudPlatformv kind:function(arm,size=0xe0) addr:0x021733ac
+gTinyCollisionTargets kind:data(any) addr:0x0217348c
+gTinyControlTargets kind:data(any) addr:0x02173494
+gDefaultControlTargets kind:data(any) addr:0x0217349c
+gDefaultCollisionTargets kind:data(any) addr:0x021734a4
+gGiantCollisionTargets kind:data(any) addr:0x021734b4
+gGiantControlTargets kind:data(any) addr:0x021734c8
 data_ov060_021734e0 kind:data(any) addr:0x021734e0 ambiguous
-_ZTV18UnkStruct_021734f4 kind:data(any) addr:0x021734ec
+_ZTV13CloudPlatform kind:data(any) addr:0x021734ec

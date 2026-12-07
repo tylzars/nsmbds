@@ -22,72 +22,73 @@ void LoadIKumoNsbtx(void) {
     func_02009c64(0x544, 0);
 }
 
-BOOL UnkStruct_ov060_021726c0::TryLocateIKumoTexture() {
+BOOL CloudSurfaceDrawer::TryLocateIKumoTexture() {
     return mUnk_00.LocateTexture(FindSlotFileData(0x544)) != 0;
 }
 
-void UnkStruct_ov060_021726c0::func_ov060_02172958() {
-    mUnk_08 = mUnk_00.GetTexImageParam(0) | 0x10000;
-    mUnk_0c = mUnk_00.GetTexImageParam(1);
-    mUnk_10 = mUnk_00.GetTexImageParam(2);
+void CloudSurfaceDrawer::InitTextureParams() {
+    mStripParams = mUnk_00.GetTexImageParam(0) | 0x10000;
+    mLeftCapParams = mUnk_00.GetTexImageParam(1);
+    mRightCapParams = mUnk_00.GetTexImageParam(2);
     mTexPlttBase = mUnk_00.GetPlttBase(0);
 }
 
-void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
-                                                   UnkStruct_020391e8 *d) {
-    UnkStruct_020391e8 *v1 = WriteCurveFromControlPoints(b, c, d, 4, 0x400);
-    a->SetTranslateScaleAndAttr(&gDrawScale);
+void CloudSurfaceDrawer::DrawSurface(UnkStruct_02039208 *drawPosition, UnkStruct_020391e8 *controlPoints,
+                                     UnkStruct_020391e8 *controlPointsEnd, UnkStruct_020391e8 *curvePointPtr) {
+    UnkStruct_020391e8 *curveEnd =
+        WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePointPtr, 4, 0x400);
+    drawPosition->SetTranslateScaleAndAttr(&gDrawScale);
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
-    s32 v2 = d->mUnk_04;
-    reg_G3_TEXIMAGE_PARAM = mUnk_0c;
+    s32 pieceStart = curvePointPtr->mUnk_04;
+    reg_G3_TEXIMAGE_PARAM = mLeftCapParams;
     reg_G3_BEGIN_VTXS = 3;
-    s16 v3 = d->mUnk_04 >> 6;
-    s16 v4 = d->mUnk_08 >> 6;
+    s16 firstHorizontal = curvePointPtr->mUnk_04 >> 6;
+    s16 firstVertical = curvePointPtr->mUnk_08 >> 6;
     func_ov060_021726c0_inline1(0, 0);
-    func_ov060_021726c0_inline2(v3, v4, 0);
+    func_ov060_021726c0_inline2(firstHorizontal, firstVertical, 0);
     func_ov060_021726c0_inline1(0, 0x200);
-    func_ov060_021726c0_inline3(v3, -0x400);
-    UnkStruct_020391e8 *v5 = d;
-    d++;
+    func_ov060_021726c0_inline3(firstHorizontal, -0x400);
+    UnkStruct_020391e8 *firstPoint = curvePointPtr;
+    curvePointPtr++;
     do {
-        s16 v7 = (d->mUnk_04 - v2) >> 8;
-        s16 v8 = d->mUnk_04 >> 6;
-        s16 v9 = d->mUnk_08 >> 6;
+        s16 v7 = (curvePointPtr->mUnk_04 - pieceStart) >> 8;
+        s16 v8 = curvePointPtr->mUnk_04 >> 6;
+        s16 v9 = curvePointPtr->mUnk_08 >> 6;
         func_ov060_021726c0_inline1(v7, 0);
         func_ov060_021726c0_inline3(v8, v9);
         func_ov060_021726c0_inline1(v7, 0x200);
         func_ov060_021726c0_inline3(v8, -0x400);
-        d++;
-    } while (d < v5 + 5);
+        curvePointPtr++;
+    } while (curvePointPtr < firstPoint + 5);
     reg_G3_END_VTXS = 0;
-    d--;
-    v2 = d->mUnk_04;
-    reg_G3_TEXIMAGE_PARAM = mUnk_08;
+    curvePointPtr--;
+    pieceStart = curvePointPtr->mUnk_04;
+    reg_G3_TEXIMAGE_PARAM = mStripParams;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        s16 v7 = (d->mUnk_04 - v2) >> 8;
-        s16 v8 = d->mUnk_04 >> 6;
-        s16 v9 = d->mUnk_08 >> 6;
+        s16 v7 = (curvePointPtr->mUnk_04 - pieceStart) >> 8;
+        s16 v8 = curvePointPtr->mUnk_04 >> 6;
+        s16 v9 = curvePointPtr->mUnk_08 >> 6;
         func_ov060_021726c0_inline1(v7, 0);
         func_ov060_021726c0_inline3(v8, v9);
         func_ov060_021726c0_inline1(v7, 0x200);
         func_ov060_021726c0_inline3(v8, -0x400);
-        d++;
-    } while (d < v1 - 4);
+        curvePointPtr++;
+    } while (curvePointPtr < curveEnd - 4);
     reg_G3_END_VTXS = 0;
-    d--;
-    v2 = d->mUnk_04;
-    reg_G3_TEXIMAGE_PARAM = mUnk_10;
+    curvePointPtr--;
+    pieceStart = curvePointPtr->mUnk_04;
+    reg_G3_TEXIMAGE_PARAM = mRightCapParams;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        s16 v7 = (d->mUnk_04 - v2) >> 8;
-        s16 v8 = d->mUnk_04 >> 6;
-        s16 v9 = d->mUnk_08 >> 6;
+        s16 v7 = (curvePointPtr->mUnk_04 - pieceStart) >> 8;
+        s16 v8 = curvePointPtr->mUnk_04 >> 6;
+        s16 v9 = curvePointPtr->mUnk_08 >> 6;
         func_ov060_021726c0_inline1(v7, 0);
         func_ov060_021726c0_inline3(v8, v9);
         func_ov060_021726c0_inline1(v7, 0x200);
         func_ov060_021726c0_inline3(v8, -0x400);
-        d++;
-    } while (d < v1);
+        curvePointPtr++;
+    } while (curvePointPtr < curveEnd);
     reg_G3_END_VTXS = 0;
 }

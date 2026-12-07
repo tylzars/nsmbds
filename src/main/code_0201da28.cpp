@@ -93,67 +93,67 @@ void func_0201dc04(void) {
     }
 }
 
-void UnkStruct_0201da28::func_0201dbcc(s32 a, s32 b, s32 c, s32 d) {
-    mUnk_14 = a;
-    mUnk_18 = b;
-    mUnk_00 = c;
-    mUnk_04 = c;
-    mUnk_04 = c;
-    mUnk_08 = 0;
-    mUnk_0c = d;
-    mUnk_10 = 0;
-    mUnk_1c = 0;
-    mUnk_1e = 0;
-    mUnk_1f = 0;
+void SmoothedValue::Reset(s32 pullFraction, s32 slowdownFraction, s32 startValue, s32 maxSpeed) {
+    mPullFraction = pullFraction;
+    mSlowdownFraction = slowdownFraction;
+    mValue = startValue;
+    mTarget = startValue;
+    mTarget = startValue;
+    mSpeedPerCall = 0;
+    mMaxSpeed = maxSpeed;
+    mSlowdownPerCall = 0;
+    mRecomputesRemaining = 0;
+    mRecomputePending = 0;
+    mReached = 0;
 }
 
-s32 UnkStruct_0201da28::func_0201da70(s32 a, s32 b) {
-    if (b != 0 || (mUnk_04 != a && mUnk_10 == 0)) {
-        mUnk_04 = a;
-        mUnk_1c = 16;
-        mUnk_1e = 1;
-        mUnk_1f = 0;
+s32 SmoothedValue::AdvanceSpringToTarget(s32 target, s32 forceRetarget) {
+    if (forceRetarget != 0 || (mTarget != target && mSlowdownPerCall == 0)) {
+        mTarget = target;
+        mRecomputesRemaining = 16;
+        mRecomputePending = 1;
+        mReached = 0;
     }
-    if (mUnk_1e != 0) {
-        mUnk_1e = 0;
-        mUnk_08 = (s32) (((s64) mUnk_14 * (a - mUnk_00) + 0x800) >> 12);
-        if (mUnk_08 > mUnk_0c) {
-            mUnk_08 = mUnk_0c;
+    if (mRecomputePending != 0) {
+        mRecomputePending = 0;
+        mSpeedPerCall = (s32) (((s64) mPullFraction * (target - mValue) + 0x800) >> 12);
+        if (mSpeedPerCall > mMaxSpeed) {
+            mSpeedPerCall = mMaxSpeed;
         }
-        s32 v = mUnk_08;
-        s32 w = v < 0 ? -v : v;
-        if (w < mUnk_14 || mUnk_1c == 0) {
-            mUnk_08 = 0;
-            mUnk_10 = 0;
-            mUnk_00 = a;
-            mUnk_1c = 16;
-            mUnk_1f = 1;
+        s32 step = mSpeedPerCall;
+        s32 stepSize = step < 0 ? -step : step;
+        if (stepSize < mPullFraction || mRecomputesRemaining == 0) {
+            mSpeedPerCall = 0;
+            mSlowdownPerCall = 0;
+            mValue = target;
+            mRecomputesRemaining = 16;
+            mReached = 1;
         } else {
-            mUnk_10 = (s32) (((s64) v * mUnk_18 + 0x800) >> 12);
-            mUnk_1c--;
+            mSlowdownPerCall = (s32) (((s64) step * mSlowdownFraction + 0x800) >> 12);
+            mRecomputesRemaining--;
         }
     }
-    if (mUnk_10 != 0) {
-        mUnk_00 = mUnk_00 + mUnk_08;
-        s32 o = mUnk_08;
-        mUnk_08 = o - mUnk_10;
-        if ((mUnk_08 ^ o) & 0x80000000) {
-            mUnk_1e = 1;
-            mUnk_10 = 0;
+    if (mSlowdownPerCall != 0) {
+        mValue = mValue + mSpeedPerCall;
+        s32 previousStep = mSpeedPerCall;
+        mSpeedPerCall = previousStep - mSlowdownPerCall;
+        if ((mSpeedPerCall ^ previousStep) & 0x80000000) {
+            mRecomputePending = 1;
+            mSlowdownPerCall = 0;
         }
     }
-    return mUnk_00;
+    return mValue;
 }
 
-s32 UnkStruct_0201da28::func_0201da28(s32 a, s32 b, s32 c, s32 d) {
-    if (mUnk_04 != a) {
-        mUnk_04 = a;
-        mUnk_1f = 0;
+s32 SmoothedValue::AdvanceFractionToTarget(s32 target, s32 fraction, s32 maxStep, s32 minStep) {
+    if (mTarget != target) {
+        mTarget = target;
+        mReached = 0;
     }
-    if (ApproachTargetValueByFraction((s32 *) this, a, b, c, d) == 0) {
-        mUnk_1f = 1;
+    if (ApproachTargetValueByFraction((s32 *) this, target, fraction, maxStep, minStep) == 0) {
+        mReached = 1;
     }
-    return mUnk_00;
+    return mValue;
 }
 
 u64 gFlags;

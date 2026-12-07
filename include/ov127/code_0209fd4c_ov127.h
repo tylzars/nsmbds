@@ -85,7 +85,6 @@ public:
     /* 152 */ u8 pad_152[0x2];
 };
 
-
 BOOL IsEveryFloaterParked();
 void StartAllFloatersFlyAway();
 void StartParkedFloaterFromEarlyRecords();

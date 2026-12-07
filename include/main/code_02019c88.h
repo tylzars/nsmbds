@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_0201a544;
+class LineRider;
 class UnkStruct_020a0edc;
 class UnkStruct_02019c88;
 class UnkStruct_02039208;
@@ -20,7 +20,7 @@ public:
     /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ UnkStruct_0201a524 *mPrev;
     /* 0c */ UnkStruct_0201a524 *mNext;
-    /* 10 */ UnkStruct_0201a544 *mUnk_10;
+    /* 10 */ LineRider *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s16 mUnk_1c;
@@ -40,7 +40,7 @@ public:
     virtual s32 GetAngle();
     virtual ~UnkStruct_02019c18();
     void func_0201a020(s16 a);
-    void func_0201a034(UnkStruct_0201a544 *a);
+    void func_0201a034(LineRider *a);
     void func_0201a0e4();
     void func_0201a1fc();
     void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_02039208 *h, u8 i,
@@ -73,38 +73,38 @@ public:
     /* 6a */ u8 pad_6a[2];
 };
 
-typedef u32 (UnkStruct_0201a544::*Unk0201a544Fn)(s32);
-typedef BOOL (UnkStruct_0201a544::*Unk0201a834Fn)(UnkStruct_02019c88 *);
+typedef u32 (LineRider::*Unk0201a544Fn)(s32);
+typedef BOOL (LineRider::*Unk0201a834Fn)(UnkStruct_02019c88 *);
 
-class UnkStruct_0201a544 {
+class LineRider {
 public:
-    UnkStruct_0201a544() {
-        func_0201af74();
+    LineRider() {
+        ClearLine();
     }
 
-    s32 func_0201a544();
-    void func_0201a5d4();
-    u32 func_0201a630(s32 a);
-    u32 func_0201a6f0(s32 a);
-    u32 func_0201a784(s32 a);
-    BOOL func_0201a834(UnkStruct_02019c88 *a);
-    BOOL func_0201ab20(UnkStruct_02019c88 *a);
-    BOOL func_0201ae24(UnkStruct_02019c88 *a);
-    void func_0201aeb4();
-    BOOL func_0201aed8();
-    void func_0201af68(UnkStruct_020a0edc *a, u8 b);
-    void func_0201af74();
+    s32 GetLineAngle();
+    void RemoveFromLine();
+    u32 AdvanceAlongSegmentedLine(s32 a);
+    u32 AdvanceAlongStraightLine(s32 a);
+    u32 AdvanceAlongLine(s32 a);
+    BOOL TryAttachToSegmentedLine(UnkStruct_02019c88 *a);
+    BOOL TryAttachToStraightLine(UnkStruct_02019c88 *a);
+    BOOL TryAttachToLine(UnkStruct_02019c88 *a);
+    void AdvanceLastLineTimer();
+    BOOL TryAttachToListedLine();
+    void SetObjectAndLayer(UnkStruct_020a0edc *a, u8 b);
+    void ClearLine();
 
-    /* 00 */ UnkStruct_020a0edc *mUnk_00;
-    /* 04 */ UnkStruct_0201a544 *mUnk_04;
-    /* 08 */ UnkStruct_0201a524 *mUnk_08;
-    /* 0c */ UnkStruct_0201a524 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 00 */ UnkStruct_020a0edc *mObject;
+    /* 04 */ LineRider *mNext;
+    /* 08 */ UnkStruct_0201a524 *mLine;
+    /* 0c */ UnkStruct_0201a524 *mLastLine;
+    /* 10 */ s32 mLineDistance;
+    /* 14 */ s32 mSegmentDistance;
     /* 18 */ u8 pad_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
+    /* 19 */ u8 mLayer;
+    /* 1a */ u8 mSegmentIndex;
+    /* 1b */ u8 mLastLineTimer;
 };
 
 extern UnkStruct_0201a524 *data_0208ae60;

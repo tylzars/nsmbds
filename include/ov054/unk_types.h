@@ -1082,9 +1082,9 @@ typedef struct Unk0216e294 {
     /* 06 */ u16 mUnk_06;
 } Unk0216e294;
 
-class UnkStruct_0215fe4c;
-typedef BOOL (UnkStruct_0215fe4c::*Unk0215fe4cFn)();
-typedef void (UnkStruct_0215fe4c::*Unk0215fe4cFnB)(UnkStruct_02039208 *a, s32 b);
+class ValueGauge;
+typedef BOOL (ValueGauge::*Unk0215fe4cFn)();
+typedef void (ValueGauge::*Unk0215fe4cFnB)(UnkStruct_02039208 *a, s32 b);
 
 typedef struct Unk0215fe4cA {
     /* 00 */ s16 mUnk_00;
@@ -1096,7 +1096,7 @@ typedef struct Unk021718b8 {
     /* 08 */ Unk0215fe4cFn mUnk_08;
 } Unk021718b8;
 
-class UnkStruct_0215fe4c : public EndOnFailedCreateProcess {
+class ValueGauge : public EndOnFailedCreateProcess {
 public:
     static void *operator new(unsigned long size) {
         return Process::operator new(size);
@@ -1104,51 +1104,51 @@ public:
     static void operator delete(void *p) {
         Process::operator delete(p);
     }
-    UnkStruct_0215fe4c();
+    ValueGauge();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual ~UnkStruct_0215fe4c();
-    void func_ov054_0215f400();
-    void func_ov054_0215f5a0(UnkStruct_02039208 *a, s32 b);
-    void func_ov054_0215f5fc(UnkStruct_02039208 *a, s32 b);
-    void func_ov054_0215f62c(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
-    void func_ov054_0215f6d8();
-    void func_ov054_0215f710();
-    BOOL func_ov054_0215f748();
-    void func_ov054_0215f794();
-    void func_ov054_0215f7e4();
-    void func_ov054_0215f92c();
-    BOOL func_ov054_0215f964();
-    void func_ov054_0215f974();
-    BOOL func_ov054_0215f9dc();
-    void func_ov054_0215fa0c(s32 a);
-    void func_ov054_0215fa4c(s32 a);
-    BOOL func_ov054_0215fabc();
-    void func_ov054_0215fb2c();
-    void func_ov054_0215fc74();
+    virtual ~ValueGauge();
+    void AdvanceLaunchIcons();
+    void CreateContentWithVelocityAtIcon(UnkStruct_02039208 *a, s32 b);
+    void CreateContentAtIcon(UnkStruct_02039208 *a, s32 b);
+    void FillLaunchVelocity(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
+    void AdvanceFollowFrameOffset();
+    void AdvanceBlinkAnchor();
+    BOOL EnterBlinkAnchorState();
+    void AdvanceSlideOut();
+    void AdvanceRiseToSlotValue();
+    void AdvanceSlideIn();
+    BOOL EnterSlideInState();
+    void AdvanceSlideInOnColorTimer();
+    BOOL EnterHiddenState();
+    void EnterLaunchStateByIndex(s32 a);
+    void EnterStateByIndex(s32 a);
+    BOOL TryMarkFullIcons();
+    void RefreshCellTiles();
+    void ResetCellTiles();
 
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ s16 mUnk_5e;
-    /* 60 */ s16 mUnk_60;
-    /* 62 */ s16 mUnk_62;
-    /* 64 */ Unk0215fe4cA mUnk_64[5];
-    /* 78 */ s16 mUnk_78;
-    /* 7a */ s16 mUnk_7a;
-    /* 7c */ u8 mUnk_7c;
+    /* 5c */ s16 mAnchorPosX;
+    /* 5e */ s16 mAnchorPosY;
+    /* 60 */ s16 mFillPosX;
+    /* 62 */ s16 mFillPosY;
+    /* 64 */ Unk0215fe4cA mIconPositions[5];
+    /* 78 */ s16 mAnchorOffsetY;
+    /* 7a */ s16 mIconOffsetY;
+    /* 7c */ u8 mAnchorVisible;
     /* 7d */ u8 pad_7d[0x1];
-    /* 7e */ u16 mUnk_7e;
-    /* 80 */ s16 mUnk_80;
-    /* 82 */ s16 mUnk_82;
-    /* 84 */ s16 mUnk_84;
+    /* 7e */ u16 mIconMask;
+    /* 80 */ s16 mTimer;
+    /* 82 */ s16 mDisplayedValue;
+    /* 84 */ s16 mDrawnValue;
     /* 86 */ u8 mUnk_86;
     /* 87 */ u8 mUnk_87;
-    /* 88 */ s8 mUnk_88;
+    /* 88 */ s8 mLaunchedIcon;
     /* 89 */ u8 pad_89[0x3];
-    /* 8c */ Unk0215fe4cFn mUnk_8c;
-    /* 94 */ Unk0215fe4cFn mUnk_94;
-    /* 9c */ Unk0215fe4cFnB mUnk_9c;
+    /* 8c */ Unk0215fe4cFn mStateFunc;
+    /* 94 */ Unk0215fe4cFn mLaunchStateFunc;
+    /* 9c */ Unk0215fe4cFnB mCreateFunc;
 };
 
 class UnkStruct_0215fed0 {
@@ -1173,13 +1173,13 @@ public:
 
 extern u16 data_ov054_02171898;
 
-extern UnkStruct_0215fe4c *data_ov054_021718a4;
-extern Unk0215fe4cFn data_ov054_021718a8[2];
-extern Unk021718b8 data_ov054_021718b8[5];
+extern ValueGauge *data_ov054_021718a4;
+extern Unk0215fe4cFn gGaugeLaunchStateFuncs[2];
+extern Unk021718b8 gGaugeStateFuncs[5];
 extern OamSourceEntry *data_ov054_0216e294;
 extern OamSourceEntry *data_ov054_0216e298;
 extern OamSourceEntry *data_ov054_0216e29c;
-extern OamSourceEntry *data_ov054_0216e358[];
+extern OamSourceEntry *gCellTileEntries[];
 
 class UnkStruct_02160bd4 {
 public:

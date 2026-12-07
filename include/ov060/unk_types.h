@@ -7,61 +7,61 @@
 #include "main/code_02018b1c.h"
 #include "main/code_020030d8.h"
 
-extern const s32 data_ov060_0217348c[2];
-extern const s32 data_ov060_02173494[2];
-extern const s32 data_ov060_0217349c[2];
-extern const s32 data_ov060_021734a4[4];
-extern const s32 data_ov060_021734b4[5];
-extern const s32 data_ov060_021734c8[5];
+extern const s32 gTinyCollisionTargets[2];
+extern const s32 gTinyControlTargets[2];
+extern const s32 gDefaultControlTargets[2];
+extern const s32 gDefaultCollisionTargets[4];
+extern const s32 gGiantCollisionTargets[5];
+extern const s32 gGiantControlTargets[5];
 
 struct Unk021734f4B {
     /* 00 */ u8 mUnk_00[2];
 };
 
-class UnkStruct_ov060_021726c0 {
+class CloudSurfaceDrawer {
 public:
-    void func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
-                             UnkStruct_020391e8 *d);
-    void func_ov060_02172958();
+    void DrawSurface(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    void InitTextureParams();
     BOOL TryLocateIKumoTexture();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 08 */ u32 mStripParams;
+    /* 0c */ u32 mLeftCapParams;
+    /* 10 */ u32 mRightCapParams;
     /* 14 */ u32 mTexPlttBase;
-    /* 18 */ Unk0200ace4 mUnk_18;
+    /* 18 */ Unk0200ace4 mViewBounds;
 };
 
-class UnkStruct_021734f4 : public ReactiveObject {
+// CloudPlatform: kumo is Japanese for a cloud, from the name of its texture file.
+class CloudPlatform : public ReactiveObject {
 public:
-    virtual ~UnkStruct_021734f4() {}
+    virtual ~CloudPlatform() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    void func_ov060_02172e5c();
-    void func_ov060_02172e9c();
-    void func_ov060_02172ef8();
-    void func_ov060_02172f90();
-    void func_ov060_02173028();
-    void func_ov060_02173280();
-    void func_ov060_021732f8();
+    void UpdateSegmentPointsFromOwner();
+    void UpdateSegmentEndPoints();
+    void UpdateControlPointHeights();
+    void UpdateCollisionPointHeights();
+    void UpdateSinkTargets();
+    void InitSegments();
+    void InitPoints();
 
-    /* 3f4 */ UnkStruct_ov060_021726c0 mUnk_3f4;
-    /* 41c */ UnkStruct_020030a4 mUnk_41c[0x23];
-    /* 136c */ UnkStruct_020030d8 mUnk_136c[0x24];
-    /* 151c */ UnkStruct_020030d8 mUnk_151c[0x24];
-    /* 16cc */ UnkStruct_020030d8 mUnk_16cc[0x89];
-    /* 1d38 */ s32 mUnk_1d38[0x24];
-    /* 1dc8 */ s32 mUnk_1dc8[0x24];
-    /* 1e58 */ Unk021734f4B mUnk_1e58;
+    /* 3f4 */ CloudSurfaceDrawer mDrawer;
+    /* 41c */ UnkStruct_020030a4 mSegments[0x23];
+    /* 136c */ UnkStruct_020030d8 mCollisionPoints[0x24];
+    /* 151c */ UnkStruct_020030d8 mControlPoints[0x24];
+    /* 16cc */ UnkStruct_020030d8 mCurvePoints[0x89];
+    /* 1d38 */ s32 mCollisionTargets[0x24];
+    /* 1dc8 */ s32 mControlTargets[0x24];
+    /* 1e58 */ Unk021734f4B mSlotOnSurface;
     /* 1e5a */ u8 pad_1e5a[2];
-    /* 1e5c */ s32 mUnk_1e5c;
-    /* 1e60 */ UnkStruct_020030d8 *mUnk_1e60;
-    /* 1e64 */ UnkStruct_020030d8 *mUnk_1e64;
-    /* 1e68 */ UnkStruct_020030a4 *mUnk_1e68;
-    /* 1e6c */ u8 mUnk_1e6c;
+    /* 1e5c */ s32 mTargetByteCount;
+    /* 1e60 */ UnkStruct_020030d8 *mCollisionPointsEnd;
+    /* 1e64 */ UnkStruct_020030d8 *mControlPointsEnd;
+    /* 1e68 */ UnkStruct_020030a4 *mSegmentsEnd;
+    /* 1e6c */ u8 mLastSegmentIndex;
     /* 1e6d */ u8 pad_1e6d[3];
 };

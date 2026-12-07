@@ -176,15 +176,15 @@ BOOL PendulumChain::AdvanceNormalState() {
 }
 
 s32 PendulumChain::AdvanceFixedAmplitude() {
-    UnkStruct_0201a544 *riderPtr = mSegmentChain.mUnk_10;
+    LineRider *riderPtr = mSegmentChain.mUnk_10;
     s32 deepestRider = 0;
     s32 riderCount = 0;
     if (riderPtr != NULL) {
-        for (; riderPtr != NULL; riderPtr = riderPtr->mUnk_04) {
-            if ((u32) riderPtr->mUnk_00->mOwnerSlot < 2) {
+        for (; riderPtr != NULL; riderPtr = riderPtr->mNext) {
+            if ((u32) riderPtr->mObject->mOwnerSlot < 2) {
                 riderCount++;
-                if (riderPtr->mUnk_10 > deepestRider) {
-                    deepestRider = riderPtr->mUnk_10;
+                if (riderPtr->mLineDistance > deepestRider) {
+                    deepestRider = riderPtr->mLineDistance;
                 }
             }
         }
@@ -240,13 +240,13 @@ s32 PendulumChain::AdvanceRiderDriven() {
     deepestRider = 0;
     direction = 0;
     riderCount = 0;
-    UnkStruct_0201a544 *riderPtr = mSegmentChain.mUnk_10;
+    LineRider *riderPtr = mSegmentChain.mUnk_10;
     if (riderPtr != NULL) {
-        for (; riderPtr != NULL; riderPtr = riderPtr->mUnk_04) {
-            ownerSlot = riderPtr->mUnk_00->mOwnerSlot;
+        for (; riderPtr != NULL; riderPtr = riderPtr->mNext) {
+            ownerSlot = riderPtr->mObject->mOwnerSlot;
             if ((u32) ownerSlot < 2) {
-                if (riderPtr->mUnk_10 > deepestRider) {
-                    deepestRider = riderPtr->mUnk_10;
+                if (riderPtr->mLineDistance > deepestRider) {
+                    deepestRider = riderPtr->mLineDistance;
                 }
                 buttonBits = data_02087660[ownerSlot];
                 if (buttonBits & 0x20) {

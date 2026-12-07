@@ -1145,25 +1145,25 @@ UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-void UnkStruct_0201a544::func_0201af74() {
-    mUnk_08 = NULL;
+void LineRider::ClearLine() {
+    mLine = NULL;
 }
 
-void UnkStruct_0201a544::func_0201af68(UnkStruct_020a0edc *a, u8 b) {
-    mUnk_00 = a;
-    mUnk_19 = b;
+void LineRider::SetObjectAndLayer(UnkStruct_020a0edc *object, u8 layer) {
+    mObject = object;
+    mLayer = layer;
 }
 
-BOOL UnkStruct_0201a544::func_0201aed8() {
-    UnkStruct_0201a524 *p;
+BOOL LineRider::TryAttachToListedLine() {
+    UnkStruct_0201a524 *line;
 
-    if (mUnk_08 == NULL) {
-        for (p = data_0208ae64; p != NULL; p = p->mPrev) {
-            if (mUnk_0c != p && func_0201ae24((UnkStruct_02019c88 *) p) != 0) {
-                mUnk_0c = p;
-                mUnk_08 = mUnk_0c;
-                mUnk_1b = 30;
-                p->mUnk_18 = mUnk_00->mMoveSpeed;
+    if (mLine == NULL) {
+        for (line = data_0208ae64; line != NULL; line = line->mPrev) {
+            if (mLastLine != line && TryAttachToLine((UnkStruct_02019c88 *) line) != 0) {
+                mLastLine = line;
+                mLine = mLastLine;
+                mLastLineTimer = 30;
+                line->mUnk_18 = mObject->mMoveSpeed;
                 return TRUE;
             }
         }
@@ -1171,11 +1171,11 @@ BOOL UnkStruct_0201a544::func_0201aed8() {
     return FALSE;
 }
 
-void UnkStruct_0201a544::func_0201aeb4() {
-    if (mUnk_1b != 0) {
-        mUnk_1b--;
+void LineRider::AdvanceLastLineTimer() {
+    if (mLastLineTimer != 0) {
+        mLastLineTimer--;
     }
-    if (mUnk_1b == 0) {
-        mUnk_0c = NULL;
+    if (mLastLineTimer == 0) {
+        mLastLine = NULL;
     }
 }

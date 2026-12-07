@@ -892,7 +892,7 @@ public:
     /* 13c */ s32 mVariant;
     /* 140 */ s32 mUnk_140;
     /* 144 */ OamSourceEntry *mOamSourceEntry;
-    /* 148 */ UnkStruct_0201da28 mUnk_148;
+    /* 148 */ SmoothedValue mUnk_148;
     /* 168 */ u8 mUnk_168;
     /* 169 */ u8 mValuesVisible;
 };

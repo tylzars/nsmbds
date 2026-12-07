@@ -401,9 +401,9 @@
 - Two rotations that share two products -> step statements for each sum, `s32 x = MUL(a, c); s32 p = MUL(b, s); x -=
   p;`, and the second rotation's statements after the first result is stored (UnkStruct_02184c9c::func_ov090_0217f82c).
 - Two fixed-point products added to a vector -> the arguments computed into locals, the second product written first,
-  and the sums `+=` and `-=` on the members (func_ov054_0215f400).
+  and the sums `+=` and `-=` on the members (AdvanceLaunchIcons).
 - Products of two table values stored into a class object -> each product in two steps, `s32 x = t[i]; x *= k;`
-  (func_ov086_0217e054).
+  (UpdateLineOffsets).
 - An address sum and a constant kept across an abs value, one more register saved -> the abs is the argument of the
   product (`f(v < 0 ? -v : v, t)`), not a local changed by an `if` (AdvanceSlip).
 - `cmp rX, #0; rsblt rX, rX, #0` of one abs value and `subs; rsbmi; movpl` of others, the differences in the wrong
@@ -499,7 +499,7 @@
 - A search loop whose "wrapped around" test sits right after the index reset and before the found case -> an endless
   loop with `if (i == start) break;` inside the not-found branch (WBTi_FindBitmapIndex).
 - A test before the end of a loop that jumps to the step, the body ending in `return` -> the body inside the `if`, no
-  `continue` (one destructor copy at the step) (UnkStruct_0201a544::func_0201ab20).
+  `continue` (one destructor copy at the step) (LineRider::TryAttachToStraightLine).
 - Two loops whose back edges both go to a compare before the first of them, that compare placed after a store instead of
   mixed with it, other values spilled -> one `for (;;)` with `if (d == 0) { ..; break; } else if (d > 0)` inside, each
   branch ending in its own `if (p == e) break;` (UnkStruct_020e1544::DrawLinesToShot,
@@ -570,7 +570,7 @@
 - The end of a pointer loop made from the pointer itself (`add r2, r3, #36`) -> a local `end = p + 18` set after the
   pointer (RotatedStrip::FlushAndDrawStrip).
 - A counter's copy to the stack stored before the index's zero -> both set in the `for` head (`for (u = t, i = 0;
-  ...)`), and a segment length used only for the step in a local of its own (UnkStruct_0201a544::func_0201a834).
+  ...)`), and a segment length used only for the step in a local of its own (LineRider::TryAttachToSegmentedLine).
 - `for (j = 0, g = x; ...)` against `g = x;` before the loop: with the step start first, the address of x is kept off
   the register of j (func_0201f624).
 - A loop counter in another register -> declared in the `for` (TileMapView::func_ov000_020b1194).
@@ -600,7 +600,7 @@
   declared local for the sum, not an inline (ReadBackupBlockWithFallback).
 - Two products of a loop summed at the end -> the value whose sum is finished first is written first, each product in a
   local of its own (`s32 p2 = ..; y = p2 + a; s32 p1 = ..; x = g - (b - p1);`); sums used before the loop even when it
-  does not run are locals set before it (UnkStruct_0201a544::func_0201ab20).
+  does not run are locals set before it (LineRider::TryAttachToStraightLine).
 - A 64-bit product of a stepped value replaced by a running 64-bit sum (`adds`/`adc` of two stack pairs per turn) while
   the stepped value itself is still updated -> a plain `for`, the product written after the step at the body's end and
   once before the loop.
@@ -854,7 +854,7 @@
   locals, the last position in a local of its own (UnkStruct_0217db60::func_ov090_0217db60,
   UnkStruct_0217e9fc::func_ov090_0217e9fc, UnkStruct_ov049_02146c60::func_ov049_02146c60,
   UnkStruct_0217e190::func_ov090_0217e190, UnkStruct_0217f418::func_ov088_0217f418,
-  UnkStruct_ov060_021726c0::func_ov060_021726c0, ThreePartQuad::DrawQuadsOfLength,
+  CloudSurfaceDrawer::DrawSurface, ThreePartQuad::DrawQuadsOfLength,
   NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the
   local is `s32` (UnkStruct_0217e190::func_ov090_0217e190).
 - A vertex member loaded before the texcoord member whose store comes first -> one inline that takes the texcoord and

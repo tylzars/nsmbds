@@ -6,11 +6,11 @@ class Process;
 
 class UnkStruct_020d2264;
 class UnkStruct_020e67ec;
-class UnkStruct_020e8c44;
+class WorldMapCamera;
 
-extern s32 data_ov008_020e8bfc[8][2];
+extern s32 gWorldMapCameraOffsetDirections[8][2];
 
-extern s32 data_ov008_020e8c8c[450];
+extern s32 gSineByDegree[450];
 extern u32 data_ov008_020e952c[];
 
 UnkStruct_020e67ec *func_ov008_020d14f8(void);

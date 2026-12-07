@@ -394,13 +394,13 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
         if (ApproachTargetValueByFraction(&mScale.y, 0x800, 0x400, 0x800, 0x40) != 0) {
             return;
         }
-        mUnk_148.func_0201dbcc(0x400, 0x180, 0x8000, 0x7fffffff);
+        mUnk_148.Reset(0x400, 0x180, 0x8000, 0x7fffffff);
         mStep = 3;
         return;
     }
     if (mStep == 3) {
-        mScale.y = mUnk_148.func_0201da70(0x10000, 0) >> 4;
-        if (mUnk_148.mUnk_1f == 0) {
+        mScale.y = mUnk_148.AdvanceSpringToTarget(0x10000, 0) >> 4;
+        if (mUnk_148.mReached == 0) {
             return;
         }
         if (mInitialState == 4) {

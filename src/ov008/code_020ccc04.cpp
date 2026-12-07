@@ -26,18 +26,18 @@ Process *func_ov008_020cd2c0(void) {
 s32 UnkStruct_020e58f0::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
-    mUnk_ec.x = 0;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0;
-    mUnk_fc.mUnk_04 = 0;
-    mUnk_fc.mUnk_06 = 0;
-    mUnk_fc.mUnk_08 = 0;
-    mUnk_cc.x = 0;
-    mUnk_cc.y = 0;
-    mUnk_cc.z = 0;
-    mUnk_dc.x = 0;
-    mUnk_dc.y = 0x40000;
-    mUnk_dc.z = 0x100000;
+    mCamUp.x = 0;
+    mCamUp.y = 0x1000;
+    mCamUp.z = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0;
+    mCamTarget.x = 0;
+    mCamTarget.y = 0;
+    mCamTarget.z = 0;
+    mCamPos.x = 0;
+    mCamPos.y = 0x40000;
+    mCamPos.z = 0x100000;
     UnkStruct_02039208 v(-0x1000, -0x3a0, -0x1000);
     for (s32 i = 0; i < 4; i++) {
         {
@@ -72,11 +72,11 @@ static inline Vec3 *func_ov008_020ccf6c_inline(UnkStruct_02039208 *p) {
 
 s32 UnkStruct_020e58f0::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3i_LookAt_(func_ov008_020ccf6c_inline(&mUnk_dc), func_ov008_020ccf6c_inline(&mUnk_ec),
-                func_ov008_020ccf6c_inline(&mUnk_cc), 1, &mUnk_9c);
-    Vec3 *c = func_ov008_020ccf6c_inline(&mUnk_cc);
-    Vec3 *b = func_ov008_020ccf6c_inline(&mUnk_ec);
-    Vec3 *a = func_ov008_020ccf6c_inline(&mUnk_dc);
+    G3i_LookAt_(func_ov008_020ccf6c_inline(&mCamPos), func_ov008_020ccf6c_inline(&mCamUp),
+                func_ov008_020ccf6c_inline(&mCamTarget), 1, &mUnk_9c);
+    Vec3 *c = func_ov008_020ccf6c_inline(&mCamTarget);
+    Vec3 *b = func_ov008_020ccf6c_inline(&mCamUp);
+    Vec3 *a = func_ov008_020ccf6c_inline(&mCamPos);
     NNS_G3dGlb.mCamPos = *a;
     NNS_G3dGlb.mCamUp = *b;
     NNS_G3dGlb.mCamTarget = *c;
@@ -116,19 +116,19 @@ s32 UnkStruct_020e58f0::AdvanceOnExecute() {
     a.x = 0;
     a.y = 0;
     a.z = 0;
-    mUnk_cc.x = 0;
-    mUnk_cc.y = 0;
-    mUnk_cc.z = 0;
+    mCamTarget.x = 0;
+    mCamTarget.y = 0;
+    mCamTarget.z = 0;
     b.x = 0;
     b.y = 0;
     b.z = mUnk_118;
-    mUnk_fc.mUnk_04 = mUnk_11c;
-    mUnk_fc.mUnk_06 = 0;
-    mUnk_fc.mUnk_08 = 0;
-    func_02044774(&data_0208b6e8, mUnk_fc.mUnk_04, mUnk_fc.mUnk_06, mUnk_fc.mUnk_08);
+    mRotation.mUnk_04 = mUnk_11c;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0;
+    func_02044774(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     b.func_ov000_020a0aac_inline(a);
-    func_ov008_020ccd7c_inline(&mUnk_dc, b.x, b.y, b.z);
+    func_ov008_020ccd7c_inline(&mCamPos, b.x, b.y, b.z);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, 0);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;

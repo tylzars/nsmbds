@@ -74,22 +74,22 @@ struct Unk0201dc04 {
 
 class UnkStruct_02039208;
 
-class UnkStruct_0201da28 {
+class SmoothedValue {
 public:
-    s32 func_0201da28(s32 a, s32 b, s32 c, s32 d);
-    s32 func_0201da70(s32 a, s32 b);
-    void func_0201dbcc(s32 a, s32 b, s32 c, s32 d);
+    s32 AdvanceFractionToTarget(s32 a, s32 b, s32 c, s32 d);
+    s32 AdvanceSpringToTarget(s32 a, s32 b);
+    void Reset(s32 a, s32 b, s32 c, s32 d);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 mUnk_1e;
-    /* 1f */ u8 mUnk_1f;
+    /* 00 */ s32 mValue;
+    /* 04 */ s32 mTarget;
+    /* 08 */ s32 mSpeedPerCall;
+    /* 0c */ s32 mMaxSpeed;
+    /* 10 */ s32 mSlowdownPerCall;
+    /* 14 */ s32 mPullFraction;
+    /* 18 */ s32 mSlowdownFraction;
+    /* 1c */ u16 mRecomputesRemaining;
+    /* 1e */ u8 mRecomputePending;
+    /* 1f */ u8 mReached;
 };
 
 extern u64 gFlags;

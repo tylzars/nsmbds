@@ -17,9 +17,9 @@ Unk020ab18cA data_ov054_0216d9d0 = {-0x8000,
                                     0x8000,
                                     0x8000,
                                     -0x8000,
-                                    func_ov010_020cf384,
-                                    (Unk020abcfcFn) func_ov010_020cf210,
-                                    (Unk020abcfcFn) func_ov010_020cf0f0};
+                                    RecordContactSlotAndStrikeObject,
+                                    (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
+                                    (Unk020abcfcFn) RecordSideContact};
 
 extern "C" const u16 data_ov054_0216c108[2] = {5, 6};
 extern "C" const s32 data_ov054_0216c120[4] = {0, 1, 3, 3};
@@ -353,7 +353,7 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     mUnk_4b2 = 0;
     mUnk_4a8 = 0;
     mUnk_4b6 = 0;
-    ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
+    ((BumpingBlock *) this)->ResetBumpState();
     mChainCount = 1;
     SetCurrentFunc(&data_ov054_021717a8);
     return 1;

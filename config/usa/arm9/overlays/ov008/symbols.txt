@@ -111,17 +111,17 @@ _ZN11Unk020ee49c19func_ov008_020d1478Ei kind:function(arm,size=0x80) addr:0x020d
 _Z19func_ov008_020d14f8v kind:function(arm,size=0x44) addr:0x020d14f8
 _ZN11Unk020ee3d4D1Ev kind:function(arm,size=0x4) addr:0x020d153c
 _ZN11Unk020ee49cD1Ev kind:function(arm,size=0x4) addr:0x020d1540
-_ZN18UnkStruct_020e8c44D1Ev kind:function(arm,size=0x70) addr:0x020d1544 weak
-_ZN18UnkStruct_020e8c44D0Ev kind:function(arm,size=0x78) addr:0x020d15b4 weak
-_ZN18UnkStruct_020e8c4419func_ov008_020d162cEv kind:function(arm,size=0x74) addr:0x020d162c
-_ZN18UnkStruct_020e8c4419func_ov008_020d16a0Ei kind:function(arm,size=0x2c) addr:0x020d16a0
-_ZN18UnkStruct_020e8c4419func_ov008_020d16ccEv kind:function(arm,size=0x13c) addr:0x020d16cc
-_ZN18UnkStruct_020e8c4419func_ov008_020d1808Ev kind:function(arm,size=0x48) addr:0x020d1808
-_ZN18UnkStruct_020e8c4419func_ov008_020d1850Ev kind:function(arm,size=0x30) addr:0x020d1850
-_ZN18UnkStruct_020e8c4419func_ov008_020d1880Ev kind:function(arm,size=0x4) addr:0x020d1880
-_ZN18UnkStruct_020e8c4416AdvanceOnExecuteEv kind:function(arm,size=0x374) addr:0x020d1884
-_ZN18UnkStruct_020e8c4410DrawObjectEv kind:function(arm,size=0xd4) addr:0x020d1bf8
-_ZN18UnkStruct_020e8c4415TryInitOnCreateEv kind:function(arm,size=0x2cc) addr:0x020d1ccc
+_ZN14WorldMapCameraD1Ev kind:function(arm,size=0x70) addr:0x020d1544 weak
+_ZN14WorldMapCameraD0Ev kind:function(arm,size=0x78) addr:0x020d15b4 weak
+_ZN14WorldMapCamera12AdvanceStateEv kind:function(arm,size=0x74) addr:0x020d162c
+_ZN14WorldMapCamera8SetStateEi kind:function(arm,size=0x2c) addr:0x020d16a0
+_ZN14WorldMapCamera17AdvanceEaseToViewEv kind:function(arm,size=0x13c) addr:0x020d16cc
+_ZN14WorldMapCamera20EnterToggleViewStateEv kind:function(arm,size=0x48) addr:0x020d1808
+_ZN14WorldMapCamera25AdvanceFollowScrollTargetEv kind:function(arm,size=0x30) addr:0x020d1850
+_ZN14WorldMapCamera10NopHandlerEv kind:function(arm,size=0x4) addr:0x020d1880
+_ZN14WorldMapCamera16AdvanceOnExecuteEv kind:function(arm,size=0x374) addr:0x020d1884
+_ZN14WorldMapCamera10DrawObjectEv kind:function(arm,size=0xd4) addr:0x020d1bf8
+_ZN14WorldMapCamera15TryInitOnCreateEv kind:function(arm,size=0x2cc) addr:0x020d1ccc
 _Z19func_ov008_020d1f98v kind:function(arm,size=0x8c) addr:0x020d1f98
 _Z19func_ov008_020d2024P18UnkStruct_020d2264i kind:function(arm,size=0x88) addr:0x020d2024
 _Z19func_ov008_020d20acv kind:function(arm,size=0x124) addr:0x020d20ac
@@ -990,8 +990,8 @@ data_ov008_020e8994 kind:data(word[144]) addr:0x020e8994
 @3957 kind:data(any) addr:0x020e8be4 local
 data_ov008_020e8bec kind:data(any) addr:0x020e8bec
 @3955 kind:data(any) addr:0x020e8bf4 local
-data_ov008_020e8bfc kind:data(any) addr:0x020e8bfc
-data_ov008_020e8c8c kind:data(word[450]) addr:0x020e8c8c
+gWorldMapCameraOffsetDirections kind:data(any) addr:0x020e8bfc
+gSineByDegree kind:data(word[450]) addr:0x020e8c8c
 @2650 kind:data(any) addr:0x020e9394 local
 @2662 kind:data(any) addr:0x020e939c local
 @2602 kind:data(any) addr:0x020e93a4 local
@@ -1320,8 +1320,8 @@ gStateHandlerTable kind:bss addr:0x020ee4b4
 v1$3915 kind:bss addr:0x020ee4dc local
 v1$3808 kind:bss addr:0x020ee534 local
 data_ov008_020ee58c kind:bss addr:0x020ee58c
-data_ov008_020ee604 kind:bss addr:0x020ee604
-data_ov008_020ee614 kind:bss(size=0x10) addr:0x020ee614
+gWorldMapCameraStateEnterFuncs kind:bss addr:0x020ee604
+gWorldMapCameraStateAdvanceFuncs kind:bss(size=0x10) addr:0x020ee614
 @7517 kind:bss addr:0x020ee624 local
 @7520 kind:bss addr:0x020ee630 local
 data_ov008_020ee63c kind:bss addr:0x020ee63c
@@ -1407,6 +1407,6 @@ gQueuedUploadCount kind:bss addr:0x020f1648
 gQueuedUploads kind:bss(size=0xa0) addr:0x020f164c
 _ZTV18UnkStruct_020e5830 kind:data(word[20]) addr:0x020e5828
 _ZTV18UnkStruct_020e5888 kind:data(any) addr:0x020e5880
-_ZTV18UnkStruct_020e8c44 kind:data(any) addr:0x020e8c3c
+_ZTV14WorldMapCamera kind:data(any) addr:0x020e8c3c
 _ZTV18UnkStruct_020e9b98 kind:data(word[20]) addr:0x020e9b90
 _ZTV18UnkStruct_020e9c00 kind:data(word[20]) addr:0x020e9bf8

@@ -60,7 +60,7 @@ BOOL UnkStruct_0218a52c::func_ov111_0218a1b4() {
         }
         StartSoundId(0x16b, &mPos);
     }
-    ((UnkStruct_020cee6c *) this)->func_ov010_020cefd0();
+    ((BumpingBlock *) this)->KnockBackContactSlots();
     return FALSE;
 }
 
@@ -189,8 +189,8 @@ s32 UnkStruct_0218a52c::TryInitOnCreate() {
     mUnk_4a4.x = mScale.x;
     mUnk_4a4.y = mScale.y;
     mUnk_4a4.z = mScale.z;
-    mUnk_488.mUnk_10 = func_ov010_020cf384;
-    mUnk_488.mUnk_14 = (Unk020abcfcFn) func_ov010_020cf210;
+    mUnk_488.mUnk_10 = RecordContactSlotAndStrikeObject;
+    mUnk_488.mUnk_14 = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
     mUnk_488.mUnk_18 = 0;
     mUnk_488.mUnk_00 = -0x8000;
     mUnk_488.mUnk_04 = 0x10000;
@@ -198,7 +198,7 @@ s32 UnkStruct_0218a52c::TryInitOnCreate() {
     mUnk_488.mUnk_0c = 0;
     mUnk_41c.func_ov000_020ab7b8(this, &mUnk_488, 0, 0, &mUnk_4a4);
     mUnk_41c.func_ov000_020ab3b4();
-    ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
+    ((BumpingBlock *) this)->ResetBumpState();
     mEndBoundsSize.mUnk_04 = 0x20;
     mEndBoundsSize.mUnk_08 = 0x80;
     mBoundsOffset.mUnk_04 = 0;

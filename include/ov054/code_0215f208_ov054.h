@@ -3,7 +3,7 @@
 class Process;
 
 struct Unk0204c9a4V;
-class UnkStruct_0215fe4c;
+class ValueGauge;
 
 void func_02003878(void *a);
 
