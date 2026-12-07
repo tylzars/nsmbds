@@ -221,7 +221,7 @@ public:
     /* a0 */ s16 mUnk_a0;
     /* a2 */ s16 mUnk_a2;
     /* a4 */ s16 mUnk_a4;
-    /* a6 */ s16 mUnk_a6;
+    /* a6 */ s16 mDrawParamCycleIndex;
     /* a8 */ s16 mDirection;
     /* aa */ s8 mPoolIndex;
     /* ab */ s8 mPresent;

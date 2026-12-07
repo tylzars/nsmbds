@@ -642,7 +642,7 @@ void Transient::AdvanceRiseAndPulse() {
         mUnk_a0 = 0;
         mUnk_a2 = 0;
         mUnk_a4 = 0;
-        mUnk_a6 = 0;
+        mDrawParamCycleIndex = 0;
         mUnk_90 = 5;
         mDrawParam = 0;
         return;
@@ -697,18 +697,18 @@ void Transient::AdvanceRiseAndPulse() {
         return;
     }
     mUnk_90 = 5;
-    mUnk_a6 = mUnk_a6 + 1;
-    if (mUnk_a6 >= 4) {
-        mUnk_a6 = 0;
+    mDrawParamCycleIndex = mDrawParamCycleIndex + 1;
+    if (mDrawParamCycleIndex >= 4) {
+        mDrawParamCycleIndex = 0;
     }
-    mDrawParam = gDrawParamCycle[mUnk_a6];
+    mDrawParam = gDrawParamCycle[mDrawParamCycleIndex];
 }
 
 void Transient::SetupFrameSequence() {
     mUnk_a0 = 0;
     mUnk_a2 = 0;
     mUnk_a4 = mKind - 10;
-    mUnk_a6 = 0;
+    mDrawParamCycleIndex = 0;
 }
 
 void Transient::DrawSequenceFrame() {
