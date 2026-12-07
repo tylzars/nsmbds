@@ -8,8 +8,8 @@ _ZN18UnkStruct_0216ccd8D1Ev kind:function(arm,size=0x20) addr:0x02152e5c
 _ZN18UnkStruct_0216ccd8C1Ev kind:function(arm,size=0x20) addr:0x02152e7c
 _Z19func_ov054_02152e9cv kind:function(arm,size=0x28) addr:0x02152e9c
 _Z19func_ov054_02152ec4P18UnkStruct_0216ccd8 kind:function(arm,size=0x18) addr:0x02152ec4
-_ZN9ObjE3RingD1Ev kind:function(arm,size=0xb4) addr:0x02152edc
-_ZN9ObjE3RingD0Ev kind:function(arm,size=0xbc) addr:0x02152f90
+_ZN9ObjE3RingD1Ev kind:function(arm,size=0xb4) addr:0x02152edc weak
+_ZN9ObjE3RingD0Ev kind:function(arm,size=0xbc) addr:0x02152f90 weak
 _ZN9ObjE3Ring7ReleaseEv kind:function(arm,size=0x8) addr:0x0215304c
 _ZN9ObjE3Ring18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02153054
 _ZN9ObjE3Ring10DrawObjectEv kind:function(arm,size=0xf8) addr:0x02153058
@@ -677,7 +677,7 @@ data_ov054_0216cd24 kind:data(word[23]) addr:0x0216cd24
 @6521 kind:data(any) addr:0x0216cd80 local
 @6645 kind:data(any) addr:0x0216cd88 local
 data_ov054_0216cd90 kind:data(any) addr:0x0216cd90 ambiguous
-_ZTV9ObjE3Ring kind:data(any) addr:0x0216cd9c
+_ZTV9ObjE3Ring kind:data(word[69]) addr:0x0216cd9c
 @6472 kind:data(any) addr:0x0216ceb0 local
 @6470 kind:data(any) addr:0x0216ceb8 local
 @6474 kind:data(any) addr:0x0216cec0 local

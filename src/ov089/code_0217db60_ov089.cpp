@@ -16,6 +16,8 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
+ProcessKindRecord data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, LoadFileAndResetNextZIndex};
+
 Process *func_ov089_0217e07c(void) {
     return new UnkStruct_0217fa64;
 }
@@ -116,5 +118,3 @@ s32 UnkStruct_0217fa64::Release() {
     mUnk_430.RemoveFromList();
     return TRUE;
 }
-
-ProcessKindRecord data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, LoadFileAndResetNextZIndex};

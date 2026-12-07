@@ -53,8 +53,8 @@ _ZN10SquareLift15TryInitOnCreateEv kind:function(arm,size=0x70) addr:0x021872cc
 _ZN10SquareLift26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x40) addr:0x0218733c
 _Z19LoadSquareLiftNsbmdv kind:function(arm,size=0x24) addr:0x0218737c
 _Z19func_ov100_021873a0v kind:function(arm,size=0xdc) addr:0x021873a0
-_ZN18UnkStruct_02189664D1Ev kind:function(arm,size=0x94) addr:0x0218747c
-_ZN18UnkStruct_02189664D0Ev kind:function(arm,size=0x9c) addr:0x02187510
+_ZN18UnkStruct_02189664D1Ev kind:function(arm,size=0x94) addr:0x0218747c weak
+_ZN18UnkStruct_02189664D0Ev kind:function(arm,size=0x9c) addr:0x02187510 weak
 _ZN18UnkStruct_021896647ReleaseEv kind:function(arm,size=0x30) addr:0x021875ac
 _ZN18UnkStruct_0218966410DrawObjectEv kind:function(arm,size=0x70) addr:0x021875dc
 _ZN18UnkStruct_0218966418AdvanceNormalStateEv kind:function(arm,size=0x6c) addr:0x0218764c
@@ -156,5 +156,5 @@ gDefaultFuncEntryOv100 kind:bss(size=0x8) addr:0x021899c8
 _ZTV8RectLift kind:data(word[69]) addr:0x021892e4
 _ZTV7TriLift kind:data(word[69]) addr:0x02189404
 _ZTV10SquareLift kind:data(word[69]) addr:0x02189524
-_ZTV18UnkStruct_02189664 kind:data(any) addr:0x0218965c
+_ZTV18UnkStruct_02189664 kind:data(word[69]) addr:0x0218965c
 _ZTV18UnkStruct_021897a0 kind:data(word[69]) addr:0x02189798

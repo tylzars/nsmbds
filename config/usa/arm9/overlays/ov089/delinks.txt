@@ -7,6 +7,7 @@
 
 // provisional: file name and boundaries
 src/ov089/code_0217db60_ov089.cpp:
+    complete
     .text       start:0x0217db60 end:0x0217e0f0
     .data       start:0x0217fa40 end:0x0217fb70
 

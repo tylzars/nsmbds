@@ -16,8 +16,8 @@ _ZN18UnkStruct_021487fc14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) ad
 _ZN18UnkStruct_021487fc26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x6c) addr:0x021474e4
 _Z19func_ov048_02147550v kind:function(arm,size=0x34) addr:0x02147550
 _Z19func_ov048_02147584v kind:function(arm,size=0x6c) addr:0x02147584
-_ZN8BalanceAD1Ev kind:function(arm,size=0x8c) addr:0x021475f0
-_ZN8BalanceAD0Ev kind:function(arm,size=0x94) addr:0x0214767c
+_ZN8BalanceAD1Ev kind:function(arm,size=0x8c) addr:0x021475f0 weak
+_ZN8BalanceAD0Ev kind:function(arm,size=0x94) addr:0x0214767c weak
 _ZN8BalanceA7ReleaseEv kind:function(arm,size=0x24) addr:0x02147710
 _ZN8BalanceA10DrawObjectEv kind:function(arm,size=0x70) addr:0x02147734
 _ZN8BalanceA18AdvanceNormalStateEv kind:function(arm,size=0x4c) addr:0x021477a4
@@ -65,5 +65,5 @@ data_ov048_02148920 kind:data(any) addr:0x02148920
 data_ov048_02148a48 kind:data(any) addr:0x02148a48 ambiguous
 data_ov048_02148b80 kind:bss(size=0x8) addr:0x02148b80
 _ZTV18UnkStruct_021487fc kind:data(word[69]) addr:0x021487f4
-_ZTV8BalanceA kind:data(any) addr:0x0214892c
+_ZTV8BalanceA kind:data(word[69]) addr:0x0214892c
 _ZTV18UnkStruct_02148a5c kind:data(word[69]) addr:0x02148a54

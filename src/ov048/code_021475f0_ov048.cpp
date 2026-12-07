@@ -11,6 +11,8 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
+ProcessKindRecord data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, LoadBalanceANsbmd};
+
 Process *func_ov048_02147c20(void) {
     return new BalanceA();
 }
@@ -145,5 +147,3 @@ s32 BalanceA::Release() {
     mUnk_48c.RemoveFromList();
     return 1;
 }
-
-ProcessKindRecord data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, LoadBalanceANsbmd};

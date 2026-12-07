@@ -1,5 +1,5 @@
-_ZN8TogepukuD1Ev kind:function(arm,size=0x68) addr:0x021726c0
-_ZN8TogepukuD0Ev kind:function(arm,size=0x70) addr:0x02172728
+_ZN8TogepukuD1Ev kind:function(arm,size=0x68) addr:0x021726c0 weak
+_ZN8TogepukuD0Ev kind:function(arm,size=0x70) addr:0x02172728 weak
 _ZN8Togepuku7ReleaseEv kind:function(arm,size=0x34) addr:0x02172798
 _ZN8Togepuku18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x021727cc
 _ZN8Togepuku10DrawObjectEv kind:function(arm,size=0xf0) addr:0x021727d0
@@ -33,5 +33,5 @@ data_ov058_02173638 kind:data(any) addr:0x02173638
 data_ov058_02173680 kind:data(any) addr:0x02173680 ambiguous
 @4930 kind:data(any) addr:0x021737a0 local
 data_ov058_021737a8 kind:data(any) addr:0x021737a8 ambiguous
-_ZTV8Togepuku kind:data(any) addr:0x0217368c
+_ZTV8Togepuku kind:data(word[69]) addr:0x0217368c
 _ZTV18UnkStruct_021737bc kind:data(word[69]) addr:0x021737b4

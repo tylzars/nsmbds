@@ -140,6 +140,9 @@ BOOL Crow::func_ov038_0214270c() {
     return TRUE;
 }
 
+const s16 data_ov038_021432cc[2] = {0x3000, -0x3000};
+const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
+
 BOOL Crow::func_ov038_021425b4() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x2000, 0);
@@ -190,8 +193,6 @@ BOOL Crow::func_ov038_02142414() {
     }
     return TRUE;
 }
-
-const s32 data_ov038_021432d0[2] = {0x2000, -0x2000};
 
 BOOL LoadCrowFiles(void) {
     func_02009c64(0x4ed, 0);
@@ -251,9 +252,10 @@ void Crow::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-const s16 data_ov038_021432cc[2] = {0x3000, -0x3000};
 const s32 data_ov038_021432e0[2] = {0x3000, -0x3000};
 const s16 data_ov038_021432e8[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x2921, 0x2c8e, 0x2ffb};
+
+const s32 data_ov038_021432d0[2] = {0x2000, -0x2000};
 
 void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     Vector v;
@@ -263,7 +265,6 @@ void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     CreateEmitterAt(0x9e, &v);
 }
 
-const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
 const s16 data_ov038_02143308[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x190, 0x182};
 const ColliderParams data_ov038_02143318 = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
 ProcessKindRecord data_ov038_02143368 = {{func_ov038_02142e10, 0x94, 0xac}, LoadCrowFiles};

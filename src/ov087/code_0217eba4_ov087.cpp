@@ -224,6 +224,8 @@ BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
     return TRUE;
 }
 
+const BoundsRect data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
+
 BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {
@@ -248,5 +250,4 @@ BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
 }
 
 ProcessKindRecord data_ov087_0217f89c = {{func_ov087_0217f4c0, 0xe2, 0xbd}, LoadWaterlandUzuFiles};
-const BoundsRect data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
 const ColliderParams data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, func_ov087_0217f388};

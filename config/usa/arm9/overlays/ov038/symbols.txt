@@ -1,5 +1,5 @@
-_ZN4CrowD1Ev kind:function(arm,size=0x70) addr:0x02141e80
-_ZN4CrowD0Ev kind:function(arm,size=0x78) addr:0x02141ef0
+_ZN4CrowD1Ev kind:function(arm,size=0x70) addr:0x02141e80 weak
+_ZN4CrowD0Ev kind:function(arm,size=0x78) addr:0x02141ef0 weak
 _ZN4Crow7ReleaseEv kind:function(arm,size=0x8) addr:0x02141f68
 _ZN4Crow18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02141f70
 _ZN4Crow10DrawObjectEv kind:function(arm,size=0xf0) addr:0x02141f74
@@ -45,5 +45,5 @@ data_ov038_02143318 kind:data(any) addr:0x02143318
 data_ov038_02143368 kind:data(any) addr:0x02143368
 @6221 kind:data(any) addr:0x02143488 local
 data_ov038_02143490 kind:data(any) addr:0x02143490
-_ZTV4Crow kind:data(any) addr:0x02143374
+_ZTV4Crow kind:data(word[69]) addr:0x02143374
 _ZTV18UnkStruct_021434a4 kind:data(word[69]) addr:0x0214349c

@@ -44,7 +44,6 @@ BOOL UnkStruct_02189664::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {
 }
 
 const u32 gFileIdsOv100[2] = {0x5bf, 0x5be};
-ProcessKindRecord data_ov100_02189650 = {{func_ov100_02187abc, 0xa4, 0xcb}, func_ov100_02187a88};
 
 void UnkStruct_02189664::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
@@ -130,3 +129,5 @@ s32 UnkStruct_02189664::Release() {
     mUnk_484[1].RemoveFromList();
     return TRUE;
 }
+
+ProcessKindRecord data_ov100_02189650 = {{func_ov100_02187abc, 0xa4, 0xcb}, func_ov100_02187a88};
