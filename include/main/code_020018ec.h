@@ -92,8 +92,8 @@ struct Unk0201bc50A {
 class UnkStruct_020030a4 : public UnkStruct_0201c0f4 {
 public:
     UnkStruct_020030a4();
-    virtual ~UnkStruct_020030a4();
     virtual void RefreshPointsFromOwner();
+    virtual ~UnkStruct_020030a4();
     void func_0201b88c(s32 a, s32 b, s32 c, s32 d);
     void func_0201b8c0(PlaneVector a, PlaneVector b);
     void func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e);
@@ -124,8 +124,8 @@ public:
 class UnkStruct_020030e8 : public UnkStruct_0201c0f4 {
 public:
     UnkStruct_020030e8();
-    virtual ~UnkStruct_020030e8();
     virtual void RefreshPointsFromOwner();
+    virtual ~UnkStruct_020030e8();
     void func_0201bbe4(s32 a, s32 b);
     void func_0201bc00(s32 a);
     void func_0201bc18(s32 a);
