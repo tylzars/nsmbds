@@ -7,6 +7,7 @@
 
 // provisional: file name and boundaries
 src/ov000/code_020986e0.cpp:
+    complete
     .text       start:0x020986e0 end:0x020a03ac
     .rodata     start:0x020c1f38 end:0x020c2544
     .data       start:0x020c4ec0 end:0x020c6c14
@@ -97,6 +98,7 @@ src/ov000/code_020ba98c.cpp:
 
 // provisional: file name and boundaries
 src/ov000/code_020bd6b4.cpp:
+    complete
     .text       start:0x020bd6b4 end:0x020bdcec
     .data       start:0x020c9f04 end:0x020c9fc4
     .bss        start:0x020cbfc0 end:0x020cc0b4

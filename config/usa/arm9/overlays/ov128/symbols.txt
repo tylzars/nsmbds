@@ -1051,8 +1051,8 @@ _ZN18UnkStruct_020ee49415TryInitOnCreateEv kind:function(arm,size=0x170) addr:0x
 _ZN18UnkStruct_020ee49420LoadBgAndObjGraphicsEv kind:function(arm,size=0x16c) addr:0x020ee328
 _Z19func_ov128_020ee494v kind:function(arm,size=0x104) addr:0x020ee494
 _ZN18StackedNumberPopupC1Ev kind:function(arm,size=0x18) addr:0x020ee598 weak
-_ZN18UnkStruct_020ee5b0D1Ev kind:function(arm,size=0x10c) addr:0x020ee5b0
-_ZN18UnkStruct_020ee5b0D0Ev kind:function(arm,size=0x114) addr:0x020ee6bc
+_ZN18UnkStruct_020ee5b0D1Ev kind:function(arm,size=0x10c) addr:0x020ee5b0 weak
+_ZN18UnkStruct_020ee5b0D0Ev kind:function(arm,size=0x114) addr:0x020ee6bc weak
 _ZN18UnkStruct_020ee7d0D1Ev kind:function(arm,size=0x14) addr:0x020ee7d0
 _ZN18UnkStruct_020ee5b013DrawParticlesEv kind:function(arm,size=0x88) addr:0x020ee7e4
 _ZN18UnkStruct_020ee5b016AdvanceParticlesEv kind:function(arm,size=0xf0) addr:0x020ee86c
@@ -1094,8 +1094,8 @@ _ZN18UnkStruct_020ee5b020AdvanceToRandomStateEi kind:function(arm,size=0x68) add
 _ZN18UnkStruct_020ee5b015AdvanceDriftersEv kind:function(arm,size=0xdc) addr:0x020f2f74
 _ZN18UnkStruct_020ee5b013ResetDriftersEv kind:function(arm,size=0x15c) addr:0x020f3050
 _Z19func_ov128_020f31acv kind:function(arm,size=0x2c) addr:0x020f31ac
-_ZN18UnkStruct_020f31d8D1Ev kind:function(arm,size=0xd4) addr:0x020f31d8
-_ZN18UnkStruct_020f31d8D0Ev kind:function(arm,size=0xdc) addr:0x020f32ac
+_ZN18UnkStruct_020f31d8D1Ev kind:function(arm,size=0xd4) addr:0x020f31d8 weak
+_ZN18UnkStruct_020f31d8D0Ev kind:function(arm,size=0xdc) addr:0x020f32ac weak
 _ZN12RisingTargetD1Ev kind:function(arm,size=0x54) addr:0x020f3388
 _ZN18UnkStruct_020f31d814AdvanceTargetsEv kind:function(arm,size=0x38) addr:0x020f33dc
 _ZN18UnkStruct_020f31d833ReportScoreAndEnterAdvanceTargetsEv kind:function(arm,size=0x4c) addr:0x020f3414
@@ -1404,7 +1404,7 @@ __sinit_code_020dcbc4_ov128.cpp kind:function(arm,size=0x294) addr:0x020fcf0c lo
 __sinit_code_020e1574_ov128.cpp kind:function(arm,size=0x2d0) addr:0x020fd1a0 local
 __sinit_code_020e6094_ov128.cpp kind:function(arm,size=0x314) addr:0x020fd470 local
 __sinit_code_020e90c0_ov128.cpp kind:function(arm,size=0x2c0) addr:0x020fd784 local
-__sinit_ov128_020fda44 kind:function(arm,size=0x188) addr:0x020fda44
+__sinit_code_020ee5b0_ov128.cpp kind:function(arm,size=0x188) addr:0x020fda44 local
 __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
 .p__sinit_code_020bb4d0_ov128.cpp kind:data(word) addr:0x020fdd98 local
 .p__sinit_code_020be344_ov128.cpp kind:data(word) addr:0x020fdd9c local
@@ -1421,7 +1421,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_code_020e1574_ov128.cpp kind:data(word) addr:0x020fddc8 local
 .p__sinit_code_020e6094_ov128.cpp kind:data(word) addr:0x020fddcc local
 .p__sinit_code_020e90c0_ov128.cpp kind:data(word) addr:0x020fddd0 local
-.p__sinit_ov128_020fda44 kind:data(word) addr:0x020fddd4
+.p__sinit_code_020ee5b0_ov128.cpp kind:data(word) addr:0x020fddd4 local
 .p__sinit_code_020f7968_ov128.cpp kind:data(word) addr:0x020fddd8 local
 _ZTV18UnkStruct_020bb3b4 kind:data(word[40]) addr:0x020fdde0
 _ZTV18UnkStruct_020bb4d0 kind:data(word[40]) addr:0x020fde80
@@ -2407,7 +2407,7 @@ gDrifterStateAdvanceFuncs kind:bss addr:0x02106534
 gDrifterSlowStepAdvanceFuncs kind:bss addr:0x0210654c
 gDrifterFastStepAdvanceFuncs kind:bss(size=0x20) addr:0x0210656c
 gGainStartsAvailable kind:bss addr:0x0210658c
-gPenaltyTouchCount kind:bss addr:0x02106590
+gPenaltyTouchCount kind:bss(size=0x4) addr:0x02106590
 gFollowerStateAdvanceFuncs kind:bss addr:0x02106594
 gObstacleStateAdvanceFuncs kind:bss addr:0x021065ac
 gClimbStateAdvanceFuncs kind:bss addr:0x021065cc
@@ -2424,4 +2424,4 @@ _ZTV18UnkStruct_020e6064 kind:data(word[40]) addr:0x020ffe04
 _ZTV18UnkStruct_020e6094 kind:data(word[40]) addr:0x02100470
 _ZTV18UnkStruct_020e90c0 kind:data(any) addr:0x02100624
 _ZTV18UnkStruct_020ee494 kind:data(word[40]) addr:0x02100710
-_ZTV18UnkStruct_020f31d8 kind:data(any) addr:0x0210094c
+_ZTV18UnkStruct_020f31d8 kind:data(word[40]) addr:0x0210094c

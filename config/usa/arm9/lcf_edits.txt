@@ -4496,6 +4496,8 @@ alias func_ov121_0218dde4 _ZN18UnkStruct_0218e20418AdvanceNormalStateEv 0
 alias data_02039208 _ZTV6Vector 8
 alias data_0203968c _ZTV18UnkStruct_020031f0 8
 alias data_0203bce0 _ZTV24EndOnFailedCreateProcess 8
+alias data_0203bd40 _ZTV18UnkStruct_020137b8 8
+alias data_ov008_020e9958 _ZTV18UnkStruct_020dc13c 8
 alias data_ov129_021188b4 _ZTV18UnkStruct_020bfab8 8
 alias data_ov129_0211b508 _ZTV12Unk02105e3cB 8
 alias data_ov127_020b88d8 gMicState 0x34

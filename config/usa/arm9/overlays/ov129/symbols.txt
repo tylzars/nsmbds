@@ -1345,8 +1345,8 @@ _ZN18UnkStruct_020f53e410DrawObjectEv kind:function(arm,size=0x60) addr:0x020f91
 _ZN18UnkStruct_020f53e416AdvanceOnExecuteEv kind:function(arm,size=0x1e0) addr:0x020f924c
 _ZN18UnkStruct_020f53e415TryInitOnCreateEv kind:function(arm,size=0x3c0) addr:0x020f942c
 _Z19func_ov129_020f97ecv kind:function(arm,size=0x38) addr:0x020f97ec
-_ZN18UnkStruct_020f9824D1Ev kind:function(arm,size=0x74) addr:0x020f9824
-_ZN18UnkStruct_020f9824D0Ev kind:function(arm,size=0x7c) addr:0x020f9898
+_ZN18UnkStruct_020f9824D1Ev kind:function(arm,size=0x74) addr:0x020f9824 weak
+_ZN18UnkStruct_020f9824D0Ev kind:function(arm,size=0x7c) addr:0x020f9898 weak
 _ZN11RisingTokenD1Ev kind:function(arm,size=0x38) addr:0x020f9914
 _ZN12SinkingTokenD1Ev kind:function(arm,size=0x38) addr:0x020f994c
 _ZN12SinkingToken12DrawLiveItemEv kind:function(arm,size=0xdc) addr:0x020f9984
@@ -2100,7 +2100,7 @@ __sinit_code_020ead90_ov129.cpp kind:function(arm,size=0x2e0) addr:0x02117134 lo
 __sinit_ov129_02117414 kind:function(arm,size=0x150) addr:0x02117414
 __sinit_code_020f0ae8_ov129.cpp kind:function(arm,size=0x278) addr:0x02117564 local
 __sinit_code_020f53e4_ov129.cpp kind:function(arm,size=0x300) addr:0x021177dc local
-__sinit_ov129_02117adc kind:function(arm,size=0x290) addr:0x02117adc
+__sinit_code_020f9824_ov129.cpp kind:function(arm,size=0x290) addr:0x02117adc local
 __sinit_code_02102f9c_ov129.cpp kind:function(arm,size=0x1b4) addr:0x02117d6c local
 __sinit_ov129_02117f20 kind:function(arm,size=0x1f4) addr:0x02117f20
 __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 local
@@ -2118,7 +2118,7 @@ __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 lo
 .p__sinit_ov129_02117414 kind:data(word) addr:0x02118368
 .p__sinit_code_020f0ae8_ov129.cpp kind:data(word) addr:0x0211836c local
 .p__sinit_code_020f53e4_ov129.cpp kind:data(word) addr:0x02118370 local
-.p__sinit_ov129_02117adc kind:data(word) addr:0x02118374
+.p__sinit_code_020f9824_ov129.cpp kind:data(word) addr:0x02118374 local
 .p__sinit_code_02102f9c_ov129.cpp kind:data(word) addr:0x02118378 local
 .p__sinit_ov129_02117f20 kind:data(word) addr:0x0211837c
 .p__sinit_code_02110428_ov129.cpp kind:data(word) addr:0x02118380 local

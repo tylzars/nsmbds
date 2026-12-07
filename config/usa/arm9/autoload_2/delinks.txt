@@ -51,28 +51,36 @@ libs/autoload_2/src/code_020442dc.cpp:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0204430c.cpp:
+    complete
     .text       start:0x0204430c end:0x02044cc8
     .rodata     start:0x02080224 end:0x0208025c
     .maininit   start:0x02026070 end:0x02026074
+    .mainctor   start:0x020391b4 end:0x020391b8
     .autobss_3  start:0x0208b690 end:0x0208b6e8
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02044cc8.cpp:
+    complete
     .text       start:0x02044cc8 end:0x02045760
-    .data       start:0x020850e8 end:0x020851f4
     .maininit   start:0x02026074 end:0x020260bc
+    .mainctor   start:0x020391b8 end:0x020391bc
+    .data       start:0x020850e8 end:0x020851f4
     .autobss_3  start:0x0208b718 end:0x0208b758
 
 // provisional: file name and boundaries
 src/autoload_2/code_02045760.cpp:
+    complete
     .text       start:0x02045760 end:0x02046080
     .maininit   start:0x020260bc end:0x02026100
+    .mainctor   start:0x020391bc end:0x020391c0
     .autobss_3  start:0x0208b758 end:0x0208b770
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02046080.cpp:
+    complete
     .text       start:0x02046080 end:0x02046644
     .maininit   start:0x02026100 end:0x02026148
+    .mainctor   start:0x020391c0 end:0x020391c4
     .autobss_3  start:0x0208b770 end:0x0208b788
 
 // provisional: file name and boundaries

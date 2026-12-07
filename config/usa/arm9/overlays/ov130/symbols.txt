@@ -574,11 +574,11 @@ gSubBgScrollXByEntry kind:data(word[4]) addr:0x02137ca0
 gEntryCounts kind:data(word[4]) addr:0x02137cb0
 @4394 kind:data(word[27]) addr:0x02137cc0 local
 gIdentityQuaternion kind:data(any) addr:0x02137d2c
-__sinit_ov130_02137d3c kind:function(arm,size=0x14) addr:0x02137d3c
+__sinit_code_02122a3c_ov130.cpp kind:function(arm,size=0x14) addr:0x02137d3c local
 __sinit_code_02129f24_ov130.cpp kind:function(arm,size=0x24) addr:0x02137d50 local
 __sinit_code_0212ff1c_ov130.cpp kind:function(arm,size=0x18) addr:0x02137d74 local
 __sinit_code_02135230_ov130.cpp kind:function(arm,size=0x34) addr:0x02137d8c local
-.p__sinit_ov130_02137d3c kind:data(word) addr:0x02137dc0
+.p__sinit_code_02122a3c_ov130.cpp kind:data(word) addr:0x02137dc0 local
 .p__sinit_code_02129f24_ov130.cpp kind:data(word) addr:0x02137dc4 local
 .p__sinit_code_0212ff1c_ov130.cpp kind:data(word) addr:0x02137dc8 local
 .p__sinit_code_02135230_ov130.cpp kind:data(word) addr:0x02137dcc local
@@ -724,7 +724,7 @@ data_ov130_02139664 kind:bss addr:0x02139664
 data_ov130_02139668 kind:bss addr:0x02139668
 data_ov130_0213966c kind:bss addr:0x0213966c
 data_ov130_02139670 kind:bss addr:0x02139670
-data_ov130_02139700 kind:bss(size=0x548) addr:0x02139700
+data_ov130_02139700 kind:bss(size=0x560) addr:0x02139700
 data_ov130_02139c60 kind:bss(size=0x1000) addr:0x02139c60
 data_ov130_0213ac60 kind:bss(size=0x1) addr:0x0213ac60
 data_ov130_0213ac64 kind:bss(size=0x1) addr:0x0213ac64

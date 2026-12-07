@@ -1,5 +1,5 @@
-_ZN14ReactiveObjectD1Ev kind:function(arm,size=0x50) addr:0x020986e0
-_ZN14ReactiveObjectD0Ev kind:function(arm,size=0x58) addr:0x02098730
+_ZN14ReactiveObjectD1Ev kind:function(arm,size=0x50) addr:0x020986e0 weak
+_ZN14ReactiveObjectD0Ev kind:function(arm,size=0x58) addr:0x02098730 weak
 _Z19func_ov000_02098788j kind:function(arm,size=0x10) addr:0x02098788
 _ZN14ReactiveObject19func_ov000_02098798Ej kind:function(arm,size=0x7c) addr:0x02098798
 _ZN14ReactiveObject19func_ov000_02098814ER6Vector kind:function(arm,size=0x98) addr:0x02098814
@@ -735,7 +735,7 @@ data_ov000_020c20f0 kind:data(any) addr:0x020c20f0
 data_ov000_020c2130 kind:data(any) addr:0x020c2130
 data_ov000_020c2170 kind:data(any) addr:0x020c2170
 data_ov000_020c21e0 kind:data(any) addr:0x020c21e0
-data_ov000_020c22b8 kind:data(any) addr:0x020c22b8
+data_ov000_020c22b8 kind:data(word[163]) addr:0x020c22b8
 data_ov000_020c2544 kind:data(word[21]) addr:0x020c2544
 data_ov000_020c2598 kind:data(any) addr:0x020c2598
 data_ov000_020c25ac kind:data(any) addr:0x020c25ac
@@ -795,7 +795,7 @@ data_ov000_020c4ed8 kind:data(any) addr:0x020c4ed8
 data_ov000_020c4ee0 kind:data(any) addr:0x020c4ee0
 _ZTV14ReactiveObject kind:data(any) addr:0x020c4efc
 data_ov000_020c5010 kind:data(any) addr:0x020c5010
-data_ov000_020c529c kind:data(any) addr:0x020c529c
+data_ov000_020c529c kind:data(word[1630]) addr:0x020c529c
 data_ov000_020c6c14 kind:data(any) addr:0x020c6c14
 data_ov000_020c6c20 kind:data(any) addr:0x020c6c20
 _ZTV14ColliderObject kind:data(word[22]) addr:0x020c6c84
@@ -1172,7 +1172,7 @@ data_ov000_020c9dd4 kind:data(word[76]) addr:0x020c9dd4
 @3772 kind:data(any) addr:0x020c9fa4 local
 @3780 kind:data(any) addr:0x020c9fac local
 _ZTV18UnkStruct_020bdcc8 kind:data(word[4]) addr:0x020c9fb4
-data_ov000_020c9fbc kind:data(any) addr:0x020c9fbc
+data_ov000_020c9fbc kind:data(word[2]) addr:0x020c9fbc
 @3934 kind:data(any) addr:0x020c9fc4 local
 @4030 kind:data(any) addr:0x020c9fcc local
 @3759 kind:data(any) addr:0x020c9fd4 local
@@ -1260,7 +1260,7 @@ data_ov000_020ca2fc kind:bss addr:0x020ca2fc
 data_ov000_020ca32c kind:bss addr:0x020ca32c
 gEntryFlagTable kind:bss addr:0x020ca3cc
 data_ov000_020ca4cc kind:bss(size=0x180) addr:0x020ca4cc
-gEntryTimerTable kind:bss addr:0x020ca64c
+gEntryTimerTable kind:bss(size=0x200) addr:0x020ca64c
 data_ov000_020ca84c kind:bss(size=0x1) addr:0x020ca84c
 data_ov000_020ca850 kind:bss(size=0x1) addr:0x020ca850
 gLessFunc kind:bss addr:0x020ca854
@@ -1465,7 +1465,7 @@ _ZGVv1$3758 kind:bss addr:0x020cbff8 local
 v1$3695 kind:bss addr:0x020cbffc local
 data_ov000_020cc004 kind:bss addr:0x020cc004
 v2$3700 kind:bss addr:0x020cc00c local
-v1$3758 kind:bss addr:0x020cc05c local
+v1$3758 kind:bss(size=0x58) addr:0x020cc05c local
 data_ov000_020cc0b4 kind:bss(size=0x1) addr:0x020cc0b4
 data_ov000_020cc0b8 kind:bss(size=0x1) addr:0x020cc0b8
 _ZGVv1$4471 kind:bss addr:0x020cc0bc local

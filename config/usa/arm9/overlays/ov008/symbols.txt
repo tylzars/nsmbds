@@ -14,8 +14,8 @@ _ZN18UnkStruct_020e588818NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0
 _ZN18UnkStruct_020e58887ReleaseEv kind:function(arm,size=0x1c) addr:0x020cc6e4
 _ZN18UnkStruct_020e588815TryInitOnCreateEv kind:function(arm,size=0x4d8) addr:0x020cc700
 _Z19func_ov008_020ccbd8v kind:function(arm,size=0x2c) addr:0x020ccbd8
-_ZN18UnkStruct_020e58f0D1Ev kind:function(arm,size=0x64) addr:0x020ccc04
-_ZN18UnkStruct_020e58f0D0Ev kind:function(arm,size=0x6c) addr:0x020ccc68
+_ZN18UnkStruct_020e58f0D1Ev kind:function(arm,size=0x64) addr:0x020ccc04 weak
+_ZN18UnkStruct_020e58f0D0Ev kind:function(arm,size=0x6c) addr:0x020ccc68 weak
 _ZN18UnkStruct_020e58f019func_ov008_020cccd4Ev kind:function(arm,size=0x74) addr:0x020cccd4
 _ZN18UnkStruct_020e58f019func_ov008_020ccd48Ei kind:function(arm,size=0x2c) addr:0x020ccd48
 _ZN18UnkStruct_020e58f019func_ov008_020ccd74Ev kind:function(arm,size=0x4) addr:0x020ccd74
@@ -24,8 +24,8 @@ _ZN18UnkStruct_020e58f016AdvanceOnExecuteEv kind:function(arm,size=0x1f0) addr:0
 _ZN18UnkStruct_020e58f010DrawObjectEv kind:function(arm,size=0xd4) addr:0x020ccf6c
 _ZN18UnkStruct_020e58f015TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x020cd040
 _Z19func_ov008_020cd2c0v kind:function(arm,size=0x80) addr:0x020cd2c0
-_ZN18UnkStruct_020e5940D1Ev kind:function(arm,size=0x58) addr:0x020cd340
-_ZN18UnkStruct_020e5940D0Ev kind:function(arm,size=0x60) addr:0x020cd398
+_ZN18UnkStruct_020e5940D1Ev kind:function(arm,size=0x58) addr:0x020cd340 weak
+_ZN18UnkStruct_020e5940D0Ev kind:function(arm,size=0x60) addr:0x020cd398 weak
 _ZN18UnkStruct_020e59dcD1Ev kind:function(arm,size=0x3c) addr:0x020cd3f8 weak
 _ZN18UnkStruct_020e59dcD0Ev kind:function(arm,size=0x44) addr:0x020cd434 weak
 _Z19func_ov008_020cd478v kind:function(arm,size=0x34) addr:0x020cd478
@@ -650,11 +650,11 @@ data_ov008_020e417c kind:data(any) addr:0x020e417c
 data_ov008_020e4184 kind:data(any) addr:0x020e4184
 data_ov008_020e418c kind:data(byte[11]) addr:0x020e418c
 data_ov008_020e4198 kind:data(word[735]) addr:0x020e4198
-__sinit_ov008_020e4d14 kind:function(arm,size=0x50) addr:0x020e4d14
+__sinit_code_020ccc04.cpp kind:function(arm,size=0x50) addr:0x020e4d14 local
 __sinit_code_020cd340.cpp kind:function(arm,size=0x80) addr:0x020e4d64 local
 __sinit_ov008_020e4de4 kind:function(arm,size=0x128) addr:0x020e4de4
 __sinit_code_020d1544.cpp kind:function(arm,size=0x80) addr:0x020e4f0c local
-__sinit_ov008_020e4f8c kind:function(arm,size=0x460) addr:0x020e4f8c
+__sinit_code_020d2264.cpp kind:function(arm,size=0x460) addr:0x020e4f8c local
 __sinit_code_020db204.cpp kind:function(arm,size=0xe0) addr:0x020e53ec local
 __sinit_ov008_020e54cc kind:function(arm,size=0x1d0) addr:0x020e54cc
 __sinit_code_020de104_ov008.cpp kind:function(arm,size=0x50) addr:0x020e569c local
@@ -662,11 +662,11 @@ __sinit_code_020df110.cpp kind:function(arm,size=0x50) addr:0x020e56ec local
 __sinit_code_020e0634.cpp kind:function(arm,size=0x70) addr:0x020e573c local
 __sinit_code_020e1cac.cpp kind:function(arm,size=0x34) addr:0x020e57ac local
 __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
-.p__sinit_ov008_020e4d14 kind:data(word) addr:0x020e57e4
+.p__sinit_code_020ccc04.cpp kind:data(word) addr:0x020e57e4 local
 .p__sinit_code_020cd340.cpp kind:data(word) addr:0x020e57e8 local
 .p__sinit_ov008_020e4de4 kind:data(word) addr:0x020e57ec
 .p__sinit_code_020d1544.cpp kind:data(word) addr:0x020e57f0 local
-.p__sinit_ov008_020e4f8c kind:data(word) addr:0x020e57f4
+.p__sinit_code_020d2264.cpp kind:data(word) addr:0x020e57f4 local
 .p__sinit_code_020db204.cpp kind:data(word) addr:0x020e57f8 local
 .p__sinit_ov008_020e54cc kind:data(word) addr:0x020e57fc
 .p__sinit_code_020de104_ov008.cpp kind:data(word) addr:0x020e5800 local
@@ -680,7 +680,7 @@ data_ov008_020e58d0 kind:data(any) addr:0x020e58d0
 @1263 kind:data(any) addr:0x020e58d8 local
 @1257 kind:data(any) addr:0x020e58e0 local
 _ZTV18UnkStruct_020e58f0 kind:data(any) addr:0x020e58e8
-_ZTV18UnkStruct_020e5940 kind:data(word[20]) addr:0x020e5938
+_ZTV18UnkStruct_020e5940 kind:data(word[20]) addr:0x020e5938 weak
 @3778 kind:data(any) addr:0x020e5988 local
 @3782 kind:data(any) addr:0x020e5990 local
 @3776 kind:data(any) addr:0x020e5998 local
@@ -1068,7 +1068,7 @@ data_ov008_020e98cc kind:data(any) addr:0x020e98cc ambiguous
 gCursorFilePairs kind:data(any) addr:0x020e98d8
 _ZTV18UnkStruct_020db204 kind:data(word[22]) addr:0x020e98e8
 data_ov008_020e9940 kind:data(any) addr:0x020e9940
-data_ov008_020e9944 kind:data(any) addr:0x020e9944
+_ZTV18UnkStruct_020dc13c kind:data(word[4]) addr:0x020e9950
 data_ov008_020e9958 kind:data(any) addr:0x020e9958
 @3321 kind:data(any) addr:0x020e9960 local
 @3314 kind:data(any) addr:0x020e9968 local

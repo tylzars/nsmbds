@@ -1864,4 +1864,4 @@ data_02085780 kind:data(word[57]) addr:0x02085780
 data_02085864 kind:data(word) addr:0x02085864
 gExpHeapSlotTable kind:data(any) addr:0x020850ec
 gFrameHeapSlotTable kind:data(any) addr:0x02085144
-gDefaultHeapSlotTable kind:data(any) addr:0x0208519c
+gDefaultHeapSlotTable kind:data(word[22]) addr:0x0208519c

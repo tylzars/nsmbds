@@ -1853,9 +1853,9 @@ __sinit_code_020cf544_ov010.cpp kind:function(arm,size=0x90) addr:0x02123498 loc
 __sinit_code_020d67cc_ov010.cpp kind:function(arm,size=0x170) addr:0x02123528 local
 __sinit_code_020d80cc_ov010.cpp kind:function(arm,size=0x150) addr:0x02123698 local
 __sinit_code_020d9ebc_ov010.cpp kind:function(arm,size=0x24) addr:0x021237e8 local
-__sinit_ov010_0212380c kind:function(arm,size=0x58) addr:0x0212380c
+__sinit_code_020e27d4_ov010.cpp kind:function(arm,size=0x58) addr:0x0212380c local
 __sinit_code_020e2a10_ov010.cpp kind:function(arm,size=0xb4) addr:0x02123864 local
-__sinit_ov010_02123918 kind:function(arm,size=0xfc) addr:0x02123918
+__sinit_code_020e694c_ov010.cpp kind:function(arm,size=0xfc) addr:0x02123918 local
 __sinit_code_020f3860.cpp kind:function(arm,size=0x4) addr:0x02123a14 local
 __sinit_code_020f5898.cpp kind:function(arm,size=0x24) addr:0x02123a18 local
 __sinit_ov010_02123a3c kind:function(arm,size=0x48) addr:0x02123a3c
@@ -1869,9 +1869,9 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 .p__sinit_code_020d67cc_ov010.cpp kind:data(word) addr:0x02123bc8 local
 .p__sinit_code_020d80cc_ov010.cpp kind:data(word) addr:0x02123bcc local
 .p__sinit_code_020d9ebc_ov010.cpp kind:data(word) addr:0x02123bd0 local
-.p__sinit_ov010_0212380c kind:data(word) addr:0x02123bd4
+.p__sinit_code_020e27d4_ov010.cpp kind:data(word) addr:0x02123bd4 local
 .p__sinit_code_020e2a10_ov010.cpp kind:data(word) addr:0x02123bd8 local
-.p__sinit_ov010_02123918 kind:data(word) addr:0x02123bdc
+.p__sinit_code_020e694c_ov010.cpp kind:data(word) addr:0x02123bdc local
 .p__sinit_code_020f3860.cpp kind:data(word) addr:0x02123be0 local
 .p__sinit_code_020f5898.cpp kind:data(word) addr:0x02123be4 local
 .p__sinit_ov010_02123a3c kind:data(word) addr:0x02123be8
@@ -2133,7 +2133,7 @@ data_ov010_02126414 kind:data(any) addr:0x02126414
 _ZTV18UnkStruct_02126428 kind:data(any) addr:0x02126420
 _ZTV18UnkStruct_0212653c kind:data(any) addr:0x02126534 weak
 _ZTV18UnkStruct_02126650 kind:data(word[69]) addr:0x02126648 weak
-_ZTV11FrameCycles kind:data(any) addr:0x0212675c
+_ZTV11FrameCycles kind:data(word[4]) addr:0x0212675c
 @6458 kind:data(any) addr:0x0212676c local
 @6545 kind:data(any) addr:0x02126774 local
 @6582 kind:data(any) addr:0x0212677c local
