@@ -43,28 +43,7 @@ static inline u8 GetTouchRowByIndex(u8 touchIndex) {
 
 inline Vector::Vector() {}
 
-u8 gIsIndicatorShown;
-u16 gIndicatorAngle;
-s32 gStartTableIndex;
-NNSG3dResFileHeader *gAlternateJumpAnimation;
-NNSG3dResFileHeader *gWjmpAnimation;
-u32 gStartCount;
-s32 gCharacterFallsRemaining;
-s32 gCharacterTotal;
-NNSG3dResFileHeader *gJumpAnimation;
-Character *gCharacterArray;
-NNSG3dResFileHeader *gStruggleAnimation;
-NNSG3dResFileHeader *gSdownAnimation;
-s32 data_ov127_020b8784;
-NNSG3dResFileHeader *gRollJumpAnimation;
-
 UnkStruct_021249ecD gJumpAnimationFile(0xd305);
-UnkStruct_021249ecD gAlternateJumpAnimationFile(0xd300);
-UnkStruct_021249ecD gRollJumpAnimationFile(0xd308);
-UnkStruct_021249ecD gWjmpAnimationFile(0xd30f);
-UnkStruct_021249ecD gSdownAnimationFile(0xd30a);
-UnkStruct_021249ecD gStruggleAnimationFile(0xd30b);
-UnkStruct_02124a5cD gModelFile(0xd307);
 
 Character::Character() {}
 
@@ -107,7 +86,24 @@ BOOL Character::TryInitModelAndAnimation() {
     return 1;
 }
 
-const Vec3 gModelDrawScale = {0x2000, 0x2000, 0x2000};
+NNSG3dResFileHeader **gAnimationTable[3] = {&gJumpAnimation, &gAlternateJumpAnimation, &gWjmpAnimation};
+Character *gCharacterArray;
+UnkStruct_021249ecD gAlternateJumpAnimationFile(0xd300);
+UnkStruct_021249ecD gRollJumpAnimationFile(0xd308);
+UnkStruct_021249ecD gWjmpAnimationFile(0xd30f);
+UnkStruct_021249ecD gSdownAnimationFile(0xd30a);
+s32 gMaxFallVelocityY = -0x2400;
+s32 data_ov127_020b8784;
+NNSG3dResFileHeader *gSdownAnimation;
+UnkStruct_021249ecD gStruggleAnimationFile(0xd30b);
+s32 gFallGravity = 0xe0;
+NNSG3dResFileHeader *gRollJumpAnimation;
+UnkStruct_02124a5cD gModelFile(0xd307);
+NNSG3dResFileHeader *gWjmpAnimation;
+s32 gCharacterTotal;
+u16 gIndicatorAngle;
+s32 gLaunchVelocityXPerPixel = 0x200;
+NNSG3dResFileHeader *gJumpAnimation;
 const StartEntry gStartTable[15][3] = {{{0, 0, 0}, {0x80, -0x20000, -0x1000}, {0x100, 0x20000, 0x1000}},
                                        {{0, 0, 0x1000}, {0x40, 0x18000, 0}, {0x80, 0x30000, -0x1000}},
                                        {{0, -0x20000, 0x1000}, {0x20, -0x10000, 0x800}, {0x40, 0, 0}},
@@ -123,13 +119,11 @@ const StartEntry gStartTable[15][3] = {{{0, 0, 0}, {0x80, -0x20000, -0x1000}, {0
                                        {{0, 0, 0}, {0x60, -0x20000, -0x800}, {0x60, 0x20000, 0x800}},
                                        {{0, -0x5c000, 0}, {0x40, 0x5c000, 0}, {0x80, -0x5c000, 0}},
                                        {{0, -0x20000, -0x1000}, {0, 0x20000, 0x1000}, {0x30, 0, 0}}};
-s32 gLaunchVelocityY = 0x4c00;
-s32 gStartVelocityXFactor = 0x180;
-s32 gRequestLaunchVelocityY = 0x5000;
-s32 gMaxFallVelocityY = -0x2400;
-s32 gFallGravity = 0xe0;
-s32 gLaunchVelocityXPerPixel = 0x200;
-NNSG3dResFileHeader **gAnimationTable[3] = {&gJumpAnimation, &gAlternateJumpAnimation, &gWjmpAnimation};
+const Vec3 gModelDrawScale = {0x2000, 0x2000, 0x2000};
+s32 gCharacterFallsRemaining;
+u8 gIsIndicatorShown;
+NNSG3dResFileHeader *gAlternateJumpAnimation;
+u32 gStartCount;
 
 void Character::StartHiddenTimer() {
     mTimer = 60;
@@ -245,6 +239,8 @@ void Character::StartRisingMoveWithSound() {
     func_ov130_02123270(324, mScreenPosX << 12);
     mHandlerFunc = &Character::AdvanceRisingMove;
 }
+
+s32 gRequestLaunchVelocityY = 0x5000;
 
 void Character::StartLowerOffscreen() {
     if (mHandlerFunc == &Character::AdvanceHiddenTimerThenAppear) {
@@ -442,6 +438,8 @@ void Character::StartFallOut() {
     mHandlerFunc = &Character::AdvanceFallOut;
 }
 
+s32 gLaunchVelocityY = 0x4c00;
+
 void Character::AdvanceFallOut() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
@@ -509,6 +507,9 @@ BOOL Character::IsContactable() {
     return mHandlerFunc != &Character::AdvanceHidden && mHandlerFunc != &Character::AdvanceLaunchAfterTimer;
 }
 
+NNSG3dResFileHeader *gStruggleAnimation;
+s32 gStartTableIndex;
+
 BOOL Character::TryInitCharacters(s32 count) {
     s32 i;
     Character *character;
@@ -561,6 +562,8 @@ BOOL IsEveryCharacterHidden() {
     }
     return 1;
 }
+
+s32 gStartVelocityXFactor = 0x180;
 
 void ShowIndicator() {
     gIsIndicatorShown = 1;

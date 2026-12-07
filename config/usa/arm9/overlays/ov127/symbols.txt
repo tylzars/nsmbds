@@ -1301,12 +1301,12 @@ gModelFile kind:bss addr:0x020b87ac
 gJumpAnimationFile kind:bss addr:0x020b87b4
 gAlternateJumpAnimationFile kind:bss addr:0x020b87bc
 @1667 kind:bss addr:0x020b87c4 local
-@1668 kind:bss addr:0x020b87d0 local
-@1669 kind:bss addr:0x020b87dc local
-@1670 kind:bss addr:0x020b87e8 local
-@1671 kind:bss addr:0x020b87f4 local
-@1672 kind:bss addr:0x020b8800 local
-@1673 kind:bss addr:0x020b880c local
+@1692 kind:bss addr:0x020b87d0 local
+@1693 kind:bss addr:0x020b87dc local
+@1694 kind:bss addr:0x020b87e8 local
+@1695 kind:bss addr:0x020b87f4 local
+@1696 kind:bss addr:0x020b8800 local
+@1697 kind:bss addr:0x020b880c local
 gFallOutCount kind:bss addr:0x020b8818
 gFallMarkerImages kind:bss addr:0x020b881c
 @1016 kind:bss addr:0x020b8820 local
