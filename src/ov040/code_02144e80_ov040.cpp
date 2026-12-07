@@ -18,15 +18,15 @@
 #include "code_02044cc8.h"
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline3() {
-    return (Unk021469c4Fn) &KoopaKey::func_ov040_0214560c;
+    return &KoopaKey::func_ov040_0214560c;
 }
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline2() {
-    return (Unk021469c4Fn) &KoopaKey::func_ov040_021455f0;
+    return &KoopaKey::func_ov040_021455f0;
 }
 
 static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
-    return (Unk021469c4Fn) &KoopaKey::func_ov040_02145dec;
+    return &KoopaKey::func_ov040_02145dec;
 }
 
 inline Vector::Vector() {}

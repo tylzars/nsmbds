@@ -12,19 +12,19 @@
 #include "code_01ff9010.h"
 
 static inline Unk02175574Fn func_ov057_021727f8_inline1() {
-    return (Unk02175574Fn) &WanwanAnchor::AdvanceSinkToTarget;
+    return &WanwanAnchor::AdvanceSinkToTarget;
 }
 
 static inline Unk02175574Fn func_ov057_021727f8_inline3() {
-    return (Unk02175574Fn) &WanwanAnchor::AdvanceUntilGroundPounded;
+    return &WanwanAnchor::AdvanceUntilGroundPounded;
 }
 
 static inline Unk02175574Fn func_ov057_021727f8_inline4() {
-    return (Unk02175574Fn) &WanwanAnchor::AdvanceUntilGroundPounded;
+    return &WanwanAnchor::AdvanceUntilGroundPounded;
 }
 
 static inline Unk02175574Fn func_ov057_021727f8_inline2() {
-    return (Unk02175574Fn) &WanwanAnchor::AdvanceSinkToTarget;
+    return &WanwanAnchor::AdvanceSinkToTarget;
 }
 
 inline Vector::Vector() {}

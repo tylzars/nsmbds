@@ -13,55 +13,55 @@
 #include "code_02044cc8.h"
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline9() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_0214288c;
+    return &VPakkun::func_ov032_0214288c;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline11() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_0214288c;
+    return &VPakkun::func_ov032_0214288c;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline8() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_0214288c;
+    return &VPakkun::func_ov032_0214288c;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline13() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_0214288c;
+    return &VPakkun::func_ov032_0214288c;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline10() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_0214288c;
+    return &VPakkun::func_ov032_0214288c;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline7() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_021430d8;
+    return &VPakkun::func_ov032_021430d8;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline12() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_0214288c;
+    return &VPakkun::func_ov032_0214288c;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline1() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_021430d8;
+    return &VPakkun::func_ov032_021430d8;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline6() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_021430d8;
+    return &VPakkun::func_ov032_021430d8;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline3() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_02142bb8;
+    return &VPakkun::func_ov032_02142bb8;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline2() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_02142ebc;
+    return &VPakkun::func_ov032_02142ebc;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline4() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_02142938;
+    return &VPakkun::func_ov032_02142938;
 }
 
 static inline Unk02143a00Fn func_ov032_02141e80_inline5() {
-    return (Unk02143a00Fn) &VPakkun::func_ov032_021430d8;
+    return &VPakkun::func_ov032_021430d8;
 }
 
 inline Vector::Vector() {}

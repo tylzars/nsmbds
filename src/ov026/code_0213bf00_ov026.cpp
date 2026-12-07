@@ -14,95 +14,95 @@
 #include "code_02044cc8.h"
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline12() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213cc44;
+    return &Hanabi::func_ov026_0213cc44;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline5() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213cd88;
+    return &Hanabi::func_ov026_0213cd88;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline10() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline1() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline23() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213ca74;
+    return &Hanabi::func_ov026_0213ca74;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline21() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d500;
+    return &Hanabi::func_ov026_0213d500;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline13() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline2() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline3() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d500;
+    return &Hanabi::func_ov026_0213d500;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline4() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213cc44;
+    return &Hanabi::func_ov026_0213cc44;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline15() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline6() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d500;
+    return &Hanabi::func_ov026_0213d500;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline7() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d500;
+    return &Hanabi::func_ov026_0213d500;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline8() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline9() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213cfe0;
+    return &Hanabi::func_ov026_0213cfe0;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline18() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d500;
+    return &Hanabi::func_ov026_0213d500;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline11() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213cd88;
+    return &Hanabi::func_ov026_0213cd88;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline19() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d500;
+    return &Hanabi::func_ov026_0213d500;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline22() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline14() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline20() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213d2b4;
+    return &Hanabi::func_ov026_0213d2b4;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline16() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213cb64;
+    return &Hanabi::func_ov026_0213cb64;
 }
 
 static inline Unk0213d88cFn func_ov026_0213bf00_inline17() {
-    return (Unk0213d88cFn) &Hanabi::func_ov026_0213ca74;
+    return &Hanabi::func_ov026_0213ca74;
 }
 
 inline Vector::Vector() {}

@@ -17,27 +17,27 @@
 #include "code_02044cc8.h"
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline2() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::EnableOnSecondStep;
+    return &UnkStruct_0218fc44::EnableOnSecondStep;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline1() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &UnkStruct_0218fc44::func_ov118_0218cc64;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline6() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &UnkStruct_0218fc44::func_ov118_0218cc64;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline5() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &UnkStruct_0218fc44::func_ov118_0218cc64;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline4() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &UnkStruct_0218fc44::func_ov118_0218cc64;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
-    return (Unk0218fc44Fn) &UnkStruct_0218fc44::DisableOnSecondStep;
+    return &UnkStruct_0218fc44::DisableOnSecondStep;
 }
 
 static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
