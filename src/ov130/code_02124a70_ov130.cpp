@@ -457,14 +457,14 @@ void UnkStruct_02124c48::func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8
     v1[2] = d;
     t = OFFSET_PTR(Unk020207f4A, mUnk_04, mUnk_04->mOfsMat);
     NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) e2->mData);
+    m = OFFSET_PTR(NNSG3dResMatData, t, e2->mUnk_04);
     m->mPolyAttr &= 0xc0e0ff0f;
     m->mPolyAttr |= (e << 16) | 0x70;
     data_0208b6e8 = *a;
     data_0208b6e8.mRows[3].y += 0x2000;
     DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);
     NNSG3dResDictEntryHeader *e3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) e3->mData);
+    m = OFFSET_PTR(NNSG3dResMatData, t, e3->mUnk_04);
     m->mPolyAttr &= 0xc0ffff0f;
     m->mPolyAttr |= 0x010000b0;
     DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);

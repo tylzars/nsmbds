@@ -128,7 +128,7 @@ void UnkStruct_020e561c::LoadMainBg2() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 16384);
-    func_02067258(bg2Chars, (u8 *) G2_GetBG2CharPtr() + 16384);
+    func_02067258(bg2Chars, BG2_CHAR_U8() + 16384);
     func_02067258(bg2Screen, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     FreeBlockIfNotNull(bg2Chars);
@@ -139,7 +139,7 @@ void UnkStruct_020e561c::LoadMainBg2() {
 s32 UnkStruct_020e561c::TryInitOnCreate() {
     void *objChars = LoadFileToHeapAndStoreCache(0xd105);
     void *objPalette = LoadFileToHeapAndStoreCache(0xd104);
-    func_02067258(objChars, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 128);
     FreeBlockIfNotNull(objChars);
     FreeBlockIfNotNull(objPalette);
@@ -331,7 +331,7 @@ s32 UnkStruct_020e561c::AdvanceOnExecute() {
     Unk02021bf0 *v1 = func_02022a04(mUnk_2a28);
     if (v1 != NULL) {
         v1->mUnk_70 = 16384;
-        ((u8 *) v1)[132] = 44;
+        v1->mUnk_84 = 44;
     }
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf920();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf920();
@@ -634,7 +634,7 @@ void UnkStruct_020391e8::StartContactCounterRemoveToken(s16 playerIndex) {
 
 void UnkStruct_020391e8::StartFallOutCounterRemoveToken(s16 playerIndex) {
     UnkStruct_020391e8 startPos = *this;
-    OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2748)->StartFirstFreeSlotAtPos(&startPos, playerIndex);
+    (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
 void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {

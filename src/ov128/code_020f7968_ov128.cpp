@@ -122,7 +122,7 @@ s32 UnkStruct_020f7968::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     void *objCharData = LoadFileToHeapAndStoreCache(0xe300);
     void *objPlttData = LoadFileToHeapAndStoreCache(0xe301);
-    func_02067258(objCharData, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objCharData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPlttData, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT &= ~0x40;
@@ -155,36 +155,36 @@ s32 UnkStruct_020f7968::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(0xe30e);
     func_02067258(fileData, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
-    func_02067258(objCharData, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(objCharData, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPlttData, 0, 256);
     FreeBlockIfNotNull(objCharData);
     FreeBlockIfNotNull(objPlttData);
     fileData = LoadFileToHeapAndStoreCache(0xe302);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0x8000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0x8000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe303);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0x9000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0x9000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe304);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0xa000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0xa000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe307);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0xb000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0xb000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe308);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0xc000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0xc000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe309);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0xd000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0xd000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe30c);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0xe000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0xe000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe30d);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0xf000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0xf000);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe30e);
-    func_02067258(fileData, (u8 *) G2_GetBG3CharPtr() + 0x10000);
+    func_02067258(fileData, BG3_CHAR_U8() + 0x10000);
     FreeBlockIfNotNull(fileData);
     GX_SetBankForBGExtPltt(64);
     GX_BeginLoadBGExtPltt();
@@ -379,22 +379,22 @@ void UnkStruct_020f7968::ResetScroll() {
 
 void UnkStruct_020f7968::LoadScreenMaps() {
     void *fileData = LoadFileToHeapAndStoreCache(0xe304);
-    func_02067258((const u8 *) fileData, G2_GetBG3ScrPtr());
+    func_02067258(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe309);
-    func_02067258((const u8 *) fileData, G2_GetBG2ScrPtr());
+    func_02067258(fileData, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe30e);
-    func_02067258((const u8 *) fileData, G2_GetBG0ScrPtr());
+    func_02067258(fileData, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe304);
-    func_02067258((const u8 *) fileData, G2S_GetBG3ScrPtr());
+    func_02067258(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe309);
-    func_02067258((const u8 *) fileData, G2S_GetBG2ScrPtr());
+    func_02067258(fileData, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe30e);
-    func_02067258((const u8 *) fileData, G2S_GetBG0ScrPtr());
+    func_02067258(fileData, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
 }
 
@@ -408,15 +408,15 @@ void UnkStruct_020f7968::WriteTileRowsForLayer(s32 layerIndex) {
     mainMapOffset += (mainTileRow & 31) << 5;
     u16 *mainMapRow;
     if (layerIndex == 0) {
-        mainMapRow = (u16 *) G2_GetBG0ScrPtr() + mainMapOffset;
+        mainMapRow = BG0_SCR_U16() + mainMapOffset;
     } else if (layerIndex == 1) {
-        mainMapRow = (u16 *) G2_GetBG2ScrPtr() + mainMapOffset;
+        mainMapRow = BG2_SCR_U16() + mainMapOffset;
     } else {
-        mainMapRow = (u16 *) G2_GetBG3ScrPtr() + mainMapOffset;
+        mainMapRow = BG3_SCR_U16() + mainMapOffset;
     }
     s32 layerTileOffset = gLayerMapOffsets[layerIndex];
     for (s32 columnIndex = 0; columnIndex < 32; columnIndex++) {
-        u8 *mainSourceEntry = (u8 *) G2_GetBG3CharPtr() + (mainTileRow << 6) + columnIndex * 2;
+        u8 *mainSourceEntry = BG3_CHAR_U8() + (mainTileRow << 6) + columnIndex * 2;
         MIi_CpuClear16(*(u16 *) (mainSourceEntry + (layerTileOffset << 1)), mainMapRow, 2);
         mainMapRow++;
     }
@@ -425,14 +425,14 @@ void UnkStruct_020f7968::WriteTileRowsForLayer(s32 layerIndex) {
     subMapOffset += (subTileRow & 31) << 5;
     u16 *subMapRow;
     if (layerIndex == 0) {
-        subMapRow = (u16 *) G2S_GetBG0ScrPtr() + subMapOffset;
+        subMapRow = SUB_BG0_SCR_U16() + subMapOffset;
     } else if (layerIndex == 1) {
-        subMapRow = (u16 *) G2S_GetBG2ScrPtr() + subMapOffset;
+        subMapRow = SUB_BG2_SCR_U16() + subMapOffset;
     } else {
-        subMapRow = (u16 *) G2S_GetBG3ScrPtr() + subMapOffset;
+        subMapRow = SUB_BG3_SCR_U16() + subMapOffset;
     }
     for (s32 subColumnIndex = 0; subColumnIndex < 32; subColumnIndex++) {
-        u8 *subSourceEntry = (u8 *) G2_GetBG3CharPtr() + (subTileRow << 6) + subColumnIndex * 2;
+        u8 *subSourceEntry = BG3_CHAR_U8() + (subTileRow << 6) + subColumnIndex * 2;
         MIi_CpuClear16(*(u16 *) (subSourceEntry + (layerTileOffset << 1)), subMapRow, 2);
         subMapRow++;
     }

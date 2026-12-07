@@ -356,7 +356,8 @@ void UnkStruct_0212db78::func_ov011_0212cfe4() {
     p = mUnk_40;
     for (i = 0; i < 2; i++) {
         m = p[i].mUnk_00->func_020197fc();
-        x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) ((u8 *) m + m->mDict.mOfsEntry + 8));
+        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
+        x = OFFSET_PTR(Unk020207f4B, m, e->mUnk_04);
         x->mUnk_14 = func_020201d8(q[i]);
         t = data_ov011_0212f870[mUnk_3c0][i];
         for (j = 0; j < 4; j++) {

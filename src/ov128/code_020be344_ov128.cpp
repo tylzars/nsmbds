@@ -393,7 +393,6 @@ void AdvanceMoveGridToCorner(void) {
     s32 index;
     index = 0;
     b = index;
-    b = (s32) b;
     if (index < shownCount) {
         b = index;
         b = (s32) b;

@@ -34,7 +34,7 @@ Camera *data_ov128_02104390;
 void *data_ov128_02104394;
 
 static inline void *func_v32_inline() {
-    return (void *) HW_OBJ_VRAM;
+    return OBJ_VRAM_PTR;
 }
 
 static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
@@ -81,7 +81,7 @@ void InitSubOamEntries(void) {
     s32 entryIndex;
     u32 c;
     s32 e;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     entryIndex = 0;
     for (clearIndex = 0; clearIndex < 128; clearIndex++) {
         data_ov128_021043a0[clearIndex].mUnk_00 = 0;
@@ -89,7 +89,8 @@ void InitSubOamEntries(void) {
     }
 
     for (b = 0, c = 0; b < 192; b += 64, c = (s32) (c + 8)) {
-        d = 0, e = 0;
+        d = 0;
+        e = 0;
         if (d < 256) {
             do {
                 data_ov128_021043a0[entryIndex].mUnk_00 = b & 0xff | 0xc0000c00 | (d & 0x1ff) << 16;
@@ -139,7 +140,7 @@ void UnkStruct_020bb4d0::func_v36() {
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
     data_ov128_02104398 = LoadFileToHeapAndStoreCache(0xd404);
-    u16 *a = (u16 *) HW_OBJ_VRAM;
+    u16 *a = OBJ_VRAM_U16;
     func_02067258(data_ov128_02104398, a + 0x2000);
     data_ov128_02104394 = LoadFileToHeapAndStoreCache(0xd403);
     GX_LoadOBJPltt(data_ov128_02104394, 256, 256);

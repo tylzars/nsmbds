@@ -1,4 +1,5 @@
 #include "code_01ff8494.h"
+#include "registers.h"
 
 void HaltWithRegisters(void);
 
@@ -8,7 +9,7 @@ void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
     u32 timing;
     u32 value;
 
-    control = (u32 *) 0x40000b8;
+    control = (u32 *) &reg_MI_DMA0CNT;
     for (channel = 0; channel < 3; channel++, control += 3) {
         if (channel == dmaNo) {
             continue;

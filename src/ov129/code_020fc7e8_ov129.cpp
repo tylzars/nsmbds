@@ -169,8 +169,8 @@ s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     data_0208b594 |= 12;
     data_0208b590 |= 12;
     loadedFile = LoadFileToHeapAndStoreCache(0xe80b);
-    func_02067258(loadedFile, (u16 *) HW_OBJ_VRAM);
-    func_02067258(loadedFile, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(loadedFile, OBJ_VRAM_PTR);
+    func_02067258(loadedFile, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe80a);
     FlushCacheRangeOrAll(loadedFile, 256);
@@ -337,7 +337,7 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
     for (s32 i = 0; i < 3; i++) {
         for (s32 j = 0; j < 4; j++) {
             u16 v3 = firstTileTable[firstRowByImageIndex[mUnk_47c.mUnk_1c]][j + i * 4];
-            u16 *v8 = (u16 *) G2_GetBG2ScrPtr() + 0xb5 + i * 32 + j;
+            u16 *v8 = BG2_SCR_U16() + 0xb5 + i * 32 + j;
             MIi_CpuClear16(v3, v8, 2);
         }
     }
@@ -356,19 +356,19 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 7; j++) {
             u16 v3 = secondTileTable[secondRowByImageIndex[mUnk_4ec.mUnk_1c]][j + i * 7];
-            u16 *v8 = (u16 *) G2_GetBG2ScrPtr() + 306 + i * 32 + j;
+            u16 *v8 = BG2_SCR_U16() + 306 + i * 32 + j;
             MIi_CpuClear16(v3, v8, 2);
         }
     }
     if (secondRowByImageIndex[mUnk_4ec.mUnk_1c] == 0) {
-        u16 *v8 = (u16 *) G2_GetBG2ScrPtr() + 436;
+        u16 *v8 = BG2_SCR_U16() + 436;
         MIi_CpuClear16(0xa2b4, v8, 2);
-        u16 *v9 = (u16 *) G2_GetBG2ScrPtr() + 437;
+        u16 *v9 = BG2_SCR_U16() + 437;
         MIi_CpuClear16(0xa2b5, v9, 2);
     } else {
-        u16 *v8 = (u16 *) G2_GetBG2ScrPtr() + 436;
+        u16 *v8 = BG2_SCR_U16() + 436;
         MIi_CpuClear16(0x43c0, v8, 2);
-        u16 *v9 = (u16 *) G2_GetBG2ScrPtr() + 437;
+        u16 *v9 = BG2_SCR_U16() + 437;
         MIi_CpuClear16(0x43c0, v9, 2);
     }
     s32 thirdTileTable[2][6] = {
@@ -378,7 +378,7 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 3; j++) {
             u16 v3 = thirdTileTable[mUnk_524.mUnk_1c][j + i * 3];
-            u16 *v8 = (u16 *) G2_GetBG2ScrPtr() + 218 + i * 32 + j;
+            u16 *v8 = BG2_SCR_U16() + 218 + i * 32 + j;
             MIi_CpuClear16(v3, v8, 2);
         }
     }
@@ -388,8 +388,8 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
             for (s32 i = 0; i < 2; i++) {
                 for (s32 j = 0; j < 2; j++) {
                     u16 v3 = mSavedTiles[j + i * 2];
-                    u16 *v8 = (u16 *) G2S_GetBG2ScrPtr() + (mPlacedCellPos.mUnk_08 << 5) / 8 +
-                              mPlacedCellPos.mUnk_04 / 8 + i * 32 + j;
+                    u16 *v8 =
+                        SUB_BG2_SCR_U16() + (mPlacedCellPos.mUnk_08 << 5) / 8 + mPlacedCellPos.mUnk_04 / 8 + i * 32 + j;
                     MIi_CpuClear16(v3, v8, 2);
                 }
             }
@@ -398,8 +398,8 @@ s32 UnkStruct_020fc7e8::TryContinueVBlankWrite() {
     } else {
         for (s32 i = 0; i < 2; i++) {
             for (s32 j = 0; j < 2; j++) {
-                u16 *v8 = (u16 *) G2S_GetBG2ScrPtr() + (mPlacedCellPos.mUnk_08 << 5) / 8 + mPlacedCellPos.mUnk_04 / 8 +
-                          i * 32 + j;
+                u16 *v8 =
+                    SUB_BG2_SCR_U16() + (mPlacedCellPos.mUnk_08 << 5) / 8 + mPlacedCellPos.mUnk_04 / 8 + i * 32 + j;
                 MIi_CpuClear16(markerTileEntries[j + i * 2], v8, 2);
             }
         }
@@ -1117,7 +1117,7 @@ void UnkStruct_020fc7e8::AdvancePlacement() {
             mPlacedCellPos.mUnk_08 = y - 8;
             for (s32 i = 0; i < 2; i++) {
                 for (s32 j = 0; j < 2; j++) {
-                    mSavedTiles[i * 2 + j] = ((u16 *) G2S_GetBG2ScrPtr() + i * 32 + (mPlacedCellPos.mUnk_08 << 5) / 8 +
+                    mSavedTiles[i * 2 + j] = (SUB_BG2_SCR_U16() + i * 32 + (mPlacedCellPos.mUnk_08 << 5) / 8 +
                                               mPlacedCellPos.mUnk_04 / 8)[j];
                 }
             }

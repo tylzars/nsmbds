@@ -227,8 +227,8 @@ struct Unk02099f14B {
     /* 00 */ u8 pad_00[0x6];
     /* 06 */ u16 mUnk_06;
 };
-Unk020247c8 *DrawScaledEntryByRow(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
-Unk020247c8 *DrawScaledEntryOnUpper(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
+Unk020247c8 *DrawScaledEntryByRow(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
+Unk020247c8 *DrawScaledEntryOnUpper(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
 extern const s32 gCurtainStartXs[];
 extern const s32 gReflectSpeeds[];
 extern const u16 gCorrectSoundIdsByTier[];

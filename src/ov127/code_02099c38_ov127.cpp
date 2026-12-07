@@ -149,17 +149,16 @@ void DrawMatrixEntryOnBoth(void *entry, s32 column, s32 row, s32 paletteBank, s3
     func_ov130_02126780(1, entry, column, row, paletteBank, priority, matrix);
 }
 
-Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
+Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
                                   u16 angle) {
     if (gActiveScene == 0) {
         return 0;
     }
     if (row >= -0x100 - gScreenGap && row < -gScreenGap) {
-        return func_ov130_0212632c(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, (s32) scale,
-                                   angle);
+        return func_ov130_0212632c(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, scale, angle);
     }
     if (row >= -0x40 && row < 0xc0) {
-        return func_ov130_0212632c(1, entry, column, row, paletteBank, priority, (s32) scale, angle);
+        return func_ov130_0212632c(1, entry, column, row, paletteBank, priority, scale, angle);
     }
     return 0;
 }
@@ -186,12 +185,12 @@ void DrawMatrixEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s
     func_ov130_02126780(0, entry, column, row, paletteBank, priority, matrix);
 }
 
-Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
+Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
                                     u16 angle) {
     if (!gActiveScene) {
         return 0;
     }
-    return func_ov130_0212632c(0, entry, column, row, paletteBank, priority, (s32) scale, angle);
+    return func_ov130_0212632c(0, entry, column, row, paletteBank, priority, scale, angle);
 }
 
 void DrawEntriesOnUpper(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {

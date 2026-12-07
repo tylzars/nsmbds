@@ -15,7 +15,7 @@ UnkStruct_020391e8 func_0200b2ac(s32 b, s32 c, s16 d) {
     return a;
 }
 
-UnkStruct_020391e8 func_0200b288(Unk0200ace4 *b, s16 c) {
+UnkStruct_020391e8 func_0200b288(UnkStruct_020391e8 *b, s16 c) {
     return func_0200b2ac(b->mUnk_04, b->mUnk_08, c);
 }
 

@@ -126,7 +126,7 @@ s32 UnkStruct_02138bc8::TryInitOnCreate() {
     FreeBlockIfNotNull(v12);
     LoadCompressedFileInto(0xd803, G2_GetBG1ScrPtr());
     LoadCompressedFileInto(0xc807, G2_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
     v12 = LoadFileToHeapAndStoreCache(0xc80a);
     GX_LoadOBJPltt(v12, 0, 0x200);
     FreeBlockIfNotNull(v12);
@@ -154,7 +154,7 @@ s32 UnkStruct_02138bc8::TryInitOnCreate() {
     GXS_LoadBGPltt(v12, 0, 0x200);
     FreeBlockIfNotNull(v12);
     LoadCompressedFileInto(0xc808, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
     v12 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v12, 0, 0x200);
     FreeBlockIfNotNull(v12);

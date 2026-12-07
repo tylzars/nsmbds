@@ -144,7 +144,7 @@ public:
     /* 2c4 */ UnkStruct_0212db78 mUnk_2c4;
     /* 688 */ class ReactiveObject *mLinkedObject;
     /* 68c */ MtxFx43 mUnk_68c;
-    /* 6bc */ Unk0209a6d4 *mPowerRecord;
+    /* 6bc */ const Unk0209a6d4 *mPowerRecord;
     /* 6c0 */ Unk0200ace4 mUnk_6c0;
     /* 6d0 */ UnkStruct_020e91dc mUnk_6d0;
     /* 6f4 */ ColorApproach mUnk_6f4;
@@ -206,8 +206,8 @@ public:
     /* 7c3 */ u8 pad_7c3;
     /* 7c4 */ UnkStruct_02170528 *mFirstTobira;
     /* 7c8 */ UnkStruct_02170528 *mSecondTobira;
-    /* 7cc */ s32 *mUnk_7cc;
-    /* 7d0 */ void *mUnk_7d0;
+    /* 7cc */ const s32 *mUnk_7cc;
+    /* 7d0 */ const s32 *mUnk_7d0;
     /* 7d4 */ u32 mUnk_7d4;
     /* 7d8 */ s32 mUnk_7d8;
     /* 7dc */ s32 mUnk_7dc;

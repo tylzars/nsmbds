@@ -107,7 +107,7 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1410;
     v2 = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(v2, (u8 *) G2_GetBG2CharPtr() + 16384);
+    func_02067258(v2, BG2_CHAR_U8() + 16384);
     FreeBlockIfNotNull(v2);
     v2 = LoadFileToHeapAndStoreCache(0xd705);
     GX_LoadBGPltt(v2, 64, 32);
@@ -115,14 +115,14 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     MIi_CpuClear16(0x23e1, G2_GetBG2ScrPtr(), 2048);
     void *v3 = LoadFileToHeapAndStoreCache(0xd707);
     void *v4 = LoadFileToHeapAndStoreCache(0xd708);
-    func_02067258(v3, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v3, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v4, 0, 256);
     reg_G2S_DB_BG2CNT &= ~3;
     reg_G2S_DB_BG2CNT &= ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
     v2 = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(v2, (u8 *) G2S_GetBG2CharPtr() + 16384);
+    func_02067258(v2, SUB_BG2_CHAR_U8() + 16384);
     FreeBlockIfNotNull(v2);
     v2 = LoadFileToHeapAndStoreCache(0xd705);
     GXS_LoadBGPltt(v2, 480, 32);
@@ -136,7 +136,7 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     v2 = LoadFileToHeapAndStoreCache(0xd703);
     MIi_CpuClear16(0xf3e1, G2S_GetBG3ScrPtr(), 2048);
     FreeBlockIfNotNull(v2);
-    func_02067258(v3, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v3, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v4, 0, 256);
     FreeBlockIfNotNull(v3);
     FreeBlockIfNotNull(v4);
@@ -368,10 +368,10 @@ void UnkStruct_020d5a10::RefreshTargetKindAndTiles() {
         }
     }
     for (s32 v5 = 0; v5 < 8; v5++) {
-        u16 *v6 = (u16 *) ((u8 *) G2_GetBG3ScrPtr() + 472) + v5 * 32;
+        u16 *v6 = BG3_SCR_U16() + 236 + v5 * 32;
         u16 v7 = data_ov128_020ff48c[mUnk_26ac_e.mTargetKind] + v5 * 32;
         for (s32 v8 = 0; v8 < 8; v8++) {
-            MIi_CpuClear16(((u16 *) G2_GetBG3ScrPtr())[v7], v6, 2);
+            MIi_CpuClear16(BG3_SCR_U16()[v7], v6, 2);
             v7++;
             v6++;
         }
@@ -1206,7 +1206,7 @@ void UnkStruct_020d5a10::DrawCurtains() {
             s32 v3 = mUnk_2660[v1].mPosY >> 12;
             Unk02099f14B *v4 = *(Unk02099f14B **) &data_ov127_020b39f0;
             for (;;) {
-                Unk02099f14A *v5 = (Unk02099f14A *) DrawScaledEntryOnUpper(v4, v2, v3, -1, 1, (void *) 0x1000, 0);
+                Unk02099f14A *v5 = (Unk02099f14A *) DrawScaledEntryOnUpper(v4, v2, v3, -1, 1, 0x1000, 0);
                 if (v5 != 0) {
                     u32 v6 = (v5->mUnk_04 << 16) >> 28;
                     v5->mUnk_00 = (v5->mUnk_00 & ~0xc00) | 0x800;

@@ -1,21 +1,22 @@
 #include "code_0205a390.h"
+#include "code_02055adc.h"
 
 static inline void *func_0205a390_inline5(NNSG3dResDict *a, u32 i) {
-    Unk0205a390E *e = (Unk0205a390E *) ((u8 *) a + a->mOfsEntry);
+    Unk0205a390E *e = OFFSET_PTR(Unk0205a390E, a, a->mOfsEntry);
     return (u8 *) (e + 1) + e->mUnk_00 * i;
 }
 
 static inline void *func_0205a390_inline4(const NNSG3dResDict *a, u32 i) {
-    Unk0205a390E *e = (Unk0205a390E *) ((u8 *) a + a->mOfsEntry);
+    Unk0205a390E *e = OFFSET_PTR(Unk0205a390E, a, a->mOfsEntry);
     return (u8 *) (e + 1) + e->mUnk_00 * i;
 }
 
 static inline Unk0205a390E *func_0205a390_inline1(NNSG3dResDict *a) {
-    return (Unk0205a390E *) ((u8 *) a + a->mOfsEntry);
+    return OFFSET_PTR(Unk0205a390E, a, a->mOfsEntry);
 }
 static inline Unk0205a390K *func_0205a390_inline2(NNSG3dResDict *a, u32 i) {
     Unk0205a390E *e = func_0205a390_inline1(a);
-    return (Unk0205a390K *) ((u8 *) e + e->mUnk_02) + i;
+    return OFFSET_PTR(Unk0205a390K, e, e->mUnk_02) + i;
 }
 static inline u32 func_0205a390_inline3(const NNSG3dResDict *a) {
     return a->mNumEntry;

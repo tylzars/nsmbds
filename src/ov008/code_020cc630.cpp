@@ -103,7 +103,7 @@ s32 UnkStruct_020e5888::TryInitOnCreate() {
     data_02085e0c = 0;
     func_ov008_020cd478();
     LoadMainObjPalette(0xc0080787, 0, 0);
-    u8 *e = (u8 *) 0x6400000;
+    u8 *e = (u8 *) HW_OBJ_VRAM;
     b = 0xff;
     for (s32 i = 0; i < 0x80; i++) {
         MI_CpuCopy8(&b, e, 1);
@@ -114,7 +114,7 @@ s32 UnkStruct_020e5888::TryInitOnCreate() {
     data_02085c30 = 0x10;
     data_02085c2c = 0x10;
     s32 k;
-    u8 *q = (u8 *) G2S_GetBG0CharPtr();
+    u8 *q = SUB_BG0_CHAR_U8();
     k = 0;
     b = 0;
     for (; k < 0x20; k++) {

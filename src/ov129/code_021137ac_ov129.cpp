@@ -70,7 +70,7 @@ void UnkStruct_0211baac::LoadBgAndObjGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4c00);
-    func_02067258(backgroundCharData, (u8 *) G2_GetBG2CharPtr() + 0x4c00);
+    func_02067258(backgroundCharData, BG2_CHAR_U8() + 0x4c00);
     func_02067258(backgroundScreenData, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(backgroundPaletteData, 288, 224);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
@@ -78,7 +78,7 @@ void UnkStruct_0211baac::LoadBgAndObjGraphics() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x618;
     reg_G2_BG3CNT &= ~0x40;
-    func_02067258(objCharData, (u16 *) 0x06400000);
+    func_02067258(objCharData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 96);
     FreeBlockIfNotNull(backgroundCharData);
     FreeBlockIfNotNull(backgroundScreenData);
@@ -485,10 +485,10 @@ void UnkStruct_0211baac::InitDrawingBgs() {
     u8 *lowerCharPtr;
     u8 *upperCharPtr;
     s32 entryIndex;
-    u16 *lowerScreenPtr = (u16 *) G2_GetBG3ScrPtr();
-    u16 *upperScreenPtr = (u16 *) G2_GetBG1ScrPtr();
-    lowerCharPtr = (u8 *) G2_GetBG3CharPtr();
-    upperCharPtr = (u8 *) G2_GetBG1CharPtr();
+    u16 *lowerScreenPtr = BG3_SCR_U16();
+    u16 *upperScreenPtr = BG1_SCR_U16();
+    lowerCharPtr = BG3_CHAR_U8();
+    upperCharPtr = BG1_CHAR_U8();
     for (entryIndex = 0; entryIndex < 768; entryIndex++) {
         MIi_CpuClear16(screenEntry, lowerScreenPtr, 2);
         MIi_CpuClear16(screenEntry, upperScreenPtr, 2);
@@ -506,10 +506,10 @@ void UnkStruct_0211baac::StampLinePoint(s32 centerColumn, s32 centerRow, s32 col
     s32 halfSize = size / 2;
     u8 *rowPtr;
     if (centerRow < 0) {
-        charBase = (u8 *) G2_GetBG1CharPtr();
+        charBase = BG1_CHAR_U8();
         centerRow += 192;
     } else {
-        charBase = (u8 *) G2_GetBG3CharPtr();
+        charBase = BG3_CHAR_U8();
     }
     s32 pixelColumn;
     s32 pixelRow;

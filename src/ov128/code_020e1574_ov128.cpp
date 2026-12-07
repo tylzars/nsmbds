@@ -158,7 +158,7 @@ s32 UnkStruct_020e6064::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x1210;
     a = LoadFileToHeapAndStoreCache(0xeb06);
-    func_02067258((const u8 *) a, G2_GetBG3CharPtr());
+    func_02067258(a, G2_GetBG3CharPtr());
     const u16 *data_ov128_020ffcc4[2] = {data_ov128_020fba64, data_ov128_020fba74};
     FreeBlockIfNotNull(a);
     a = LoadFileToHeapAndStoreCache(0xeb07);
@@ -169,7 +169,7 @@ s32 UnkStruct_020e6064::TryInitOnCreate() {
     FreeBlockIfNotNull(a);
     b = LoadFileToHeapAndStoreCache(0xdd00);
     c = LoadFileToHeapAndStoreCache(0xdd01);
-    func_02067258((const u8 *) b, (u16 *) 0x06400000);
+    func_02067258(b, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(c, 0, 256);
     data_0208b590 |= 13;
     reg_G2S_DB_BG2CNT &= ~3;
@@ -180,7 +180,7 @@ s32 UnkStruct_020e6064::TryInitOnCreate() {
     v3 = 0;
     for (v1 = 0; v1 < 24; v1++) {
         for (v2 = 0; v2 < 32; v3++, v2++) {
-            d = (u16 *) G2S_GetBG2ScrPtr() + v2;
+            d = SUB_BG2_SCR_U16() + v2;
             MIi_CpuClear16(v3, d + v1 * 32, 2);
         }
     }
@@ -191,7 +191,7 @@ s32 UnkStruct_020e6064::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & 0x43 | 0x208;
     a = LoadFileToHeapAndStoreCache(0xeb03);
-    func_02067258((const u8 *) a, G2S_GetBG3CharPtr());
+    func_02067258(a, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(a);
     a = LoadFileToHeapAndStoreCache(0xeb04);
     GXS_LoadBGPltt(a, 96, 416);
@@ -206,7 +206,7 @@ s32 UnkStruct_020e6064::TryInitOnCreate() {
     a = LoadFileToHeapAndStoreCache(0xeb00);
     GXS_LoadBG0Scr(a, 0, 2048);
     FreeBlockIfNotNull(a);
-    func_02067258((const u8 *) b, (u16 *) 0x06600000);
+    func_02067258(b, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(c, 0, 256);
     FreeBlockIfNotNull(b);
     FreeBlockIfNotNull(c);
@@ -679,8 +679,7 @@ void UnkStruct_020e1544::DrawThrownShots() {
             if (imageIndex != 0) {
                 DrawEntriesOnBoth(data_ov128_02103250[imageIndex - 1], column, row, -1, -1);
             } else {
-                DrawScaledEntryByRow(data_ov128_02103184, column, row, -1, -1, (void *) 0x1000,
-                                     mUnk_2520B[shotIndex].mAngle);
+                DrawScaledEntryByRow(data_ov128_02103184, column, row, -1, -1, 0x1000, mUnk_2520B[shotIndex].mAngle);
             }
         }
     }
@@ -886,7 +885,7 @@ void UnkStruct_020e1544::func_ov128_020e46e8(s32 a, s32 centerRow, s32 color) {
             rowByteOffset = (pixelRow & 7) << 2;
             tileRowOffset = pixelRow >> 3;
             tileRowOffset <<= 5;
-            u8 *tilePtr = (u8 *) G2S_GetBG2CharPtr() + ((tileRowOffset + (a >> 3)) << 5);
+            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (a >> 3)) << 5);
             *(u32 *) (tilePtr + rowByteOffset) |= color << ((a & 7) << 2);
         }
     }

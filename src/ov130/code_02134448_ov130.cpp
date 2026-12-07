@@ -48,7 +48,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x218;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x110;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x10;
-    SetupTextTargetsAndClearMap((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 612, 24, 4);
+    SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 612, 24, 4);
     if (IsMultiBootParentActive() != 0) {
         RenderTextToScreenMap(112, 0, 0, 1, 0);
         func_ov130_021347e4(112, 5);
@@ -62,7 +62,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     FreeBlockIfNotNull(v1);
     LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
     LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GX_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
@@ -72,7 +72,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     GXS_LoadBGPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);

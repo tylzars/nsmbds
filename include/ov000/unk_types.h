@@ -49,7 +49,7 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    u16 func_ov000_020a445c(UnkStruct_02039208 *b, Unk020a47a0 *c, u8 d, s32 e);
+    u16 func_ov000_020a445c(UnkStruct_02039208 *b, const Unk020a47a0 *c, u8 d, s32 e);
     u16 func_ov000_020a44b0(s32 b);
     void func_ov000_020a4658();
     void func_ov000_020a46bc();
@@ -148,7 +148,7 @@ extern u8 *data_ov000_020cad10;
 
 extern u32 *data_ov000_020cad28;
 
-extern u8 *data_ov000_020cad30;
+extern u16 *data_ov000_020cad30;
 
 extern u16 *gPaletteCycleTable;
 

@@ -166,7 +166,7 @@ s32 UnkStruct_02155d64::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304;
     LoadCompressedFileInto(0xc921, G2_GetBG0CharPtr());
-    LoadCompressedFileInto(0xc908, (void *) HW_BG_PLTT);
+    LoadCompressedFileInto(0xc908, BG_PLTT_PTR);
     u8 v2 = data_0208ae54[mUnk_9b];
     if (data_ov052_0215ca08 == mUnk_9b) {
         if (v2 == 0) {
@@ -194,17 +194,17 @@ s32 UnkStruct_02155d64::TryInitOnCreate() {
         LoadCompressedFileInto(0xc925, G2_GetBG1ScrPtr());
         LoadCompressedFileInto(0xc922, G2_GetBG2ScrPtr());
         data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0xc919, 0);
-        MIi_CpuCopy32((const u32 *) (HW_BG_PLTT + 0x160), (u32 *) (HW_BG_PLTT + 0x140), 0x20);
+        MIi_CpuCopy32(BG_PLTT_U8 + 0x160, BG_PLTT_U8 + 0x140, 0x20);
         mUnk_73 = 0;
         mUnk_74 = 0;
     }
     LoadCompressedFileInto(0xc924, G2_GetBG3ScrPtr());
     if (data_0208ae54[mUnk_9b] == 1) {
-        MIi_CpuCopy32((const u32 *) (HW_BG_PLTT + 0x20), (u32 *) HW_BG_PLTT, 0x20);
+        MIi_CpuCopy32(BG_PLTT_U8 + 0x20, BG_PLTT_PTR, 0x20);
     }
-    u8 *v3 = (u8 *) HW_OBJ_VRAM;
+    u8 *v3 = OBJ_VRAM_U8;
     LoadCompressedFileInto(0xc903, v3 + 0x1a000);
-    LoadCompressedFileInto(0xc90b, (void *) HW_OBJ_PLTT);
+    LoadCompressedFileInto(0xc90b, OBJ_PLTT_PTR);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
     data_02085a88 = 0x1f;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
@@ -225,11 +225,11 @@ s32 UnkStruct_02155d64::TryInitOnCreate() {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xe00;
     LoadCompressedFileInto(0xc904, G2S_GetBG2CharPtr());
-    LoadCompressedFileInto(0xc905, (void *) HW_DB_BG_PLTT);
-    MIi_CpuCopy32((const u32 *) HW_DB_BG_PLTT, (u32 *) (HW_DB_BG_PLTT + 0xa0), 0x20);
+    LoadCompressedFileInto(0xc905, SUB_BG_PLTT_PTR);
+    MIi_CpuCopy32(SUB_BG_PLTT_PTR, SUB_BG_PLTT_U8 + 0xa0, 0x20);
     LoadCompressedFileInto(0xc909, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc91a, (void *) HW_DB_OBJ_VRAM);
-    LoadCompressedFileInto(0xc90a, (void *) HW_DB_OBJ_PLTT);
+    LoadCompressedFileInto(0xc91a, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(0xc90a, SUB_OBJ_PLTT_PTR);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x10;
     data_0208588c[1] = (Unk02003bf8E *) func_02009c64(0xc918, 0);
     data_02085884[1] = (Unk02055a0c *) func_02009c64(0xc917, 0);
@@ -486,7 +486,7 @@ void UnkStruct_02155d64::func_ov052_02155f54(s32 a) {
     if (mUnk_70 == 5) {
         a += 2;
     }
-    MIi_CpuCopy32((const u32 *) (HW_DB_BG_PLTT + data_ov052_0215af18[a]), (u32 *) HW_DB_BG_PLTT, 0x20);
+    MIi_CpuCopy32(SUB_BG_PLTT_U8 + data_ov052_0215af18[a], SUB_BG_PLTT_PTR, 0x20);
 }
 
 void UnkStruct_02155d64::CycleBg1BitsAndPalette() {
@@ -499,7 +499,7 @@ void UnkStruct_02155d64::CycleBg1BitsAndPalette() {
         }
         mUnk_74 = 8;
         s32 i;
-        u16 *a = (u16 *) G2_GetBG1ScrPtr() + 0x20;
+        u16 *a = BG1_SCR_U16() + 0x20;
         for (i = 0; i < 0x80; i++) {
             a[i] = (a[i] & 0xfff) | (mUnk_73 << 12);
         }
@@ -514,7 +514,7 @@ void UnkStruct_02155d64::CycleBg1BitsAndPalette() {
         mUnk_76++;
     }
     mUnk_78 = 6;
-    MIi_CpuCopy32(mUnk_7c + (mUnk_76 << 5), (u32 *) 0x05000140, 0x20);
+    MIi_CpuCopy32(mUnk_7c + (mUnk_76 << 5), BG_PLTT_U8 + 0x140, 0x20);
 }
 
 void UnkStruct_02155d64::CycleBg1BitsByTable() {
@@ -529,7 +529,7 @@ void UnkStruct_02155d64::CycleBg1BitsByTable() {
     } else {
         mUnk_74 = 8;
     }
-    u16 *a = (u16 *) G2_GetBG1ScrPtr() + 0x260;
+    u16 *a = BG1_SCR_U16() + 0x260;
     u16 *b = a + 0x80;
     u8 c = data_ov052_0215af1c[mUnk_73];
     for (; a != b; a++) {

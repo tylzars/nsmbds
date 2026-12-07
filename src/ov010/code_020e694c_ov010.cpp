@@ -119,13 +119,13 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
     u16 colliderBits;
     s16 angle = mRotation.mUnk_04;
     if (angle >= 0 && angle <= 0x4000) {
-        colliderBits = collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121d4c, 0, 0);
+        colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121d4c, 0, 0);
     } else if (angle < -0x4000) {
-        colliderBits = collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121d68, 0, 0);
+        colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121d68, 0, 0);
     } else if (angle > 0x4000) {
-        colliderBits = collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121da0, 0, 0);
+        colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121da0, 0, 0);
     } else {
-        colliderBits = collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121d84, 0, 0);
+        colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121d84, 0, 0);
     }
     if ((colliderBits & 1) != 0) {
         if (func_ov000_02098dd8(mPos.y, collider, collider->mUnk_a7) != 0) {

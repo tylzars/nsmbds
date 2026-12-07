@@ -1858,7 +1858,7 @@ void ReactiveObject::func_v55() {
             TryUnlinkObject(q, this);
         }
     }
-    Vec3 *p = (Vec3 *) ((u8 *) &v + 4);
+    Vec3 *p = OFFSET_PTR(Vec3, &v, 4);
     VEC_Add(p, (Vec3 *) &w.x, p);
     func_02022220(v);
     StartSoundId(0x70, &v);
@@ -2172,7 +2172,7 @@ Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, UnkStruct_02039208 *c) {
         return 0;
     }
     e = &data_ov000_020c529c[a];
-    r = (Unk0209bf10B *) func_ov000_020a0b64(data_ov000_020c22b8[a], (u32) b, c, 0, 0, 0);
+    r = (Unk0209bf10B *) func_ov000_020a0b64(data_ov000_020c22b8[a], b, c, 0, 0, 0);
     if (r == 0) {
         return r;
     }
@@ -3837,7 +3837,7 @@ void ReactiveObject::StartKnockedUpward() {
 }
 
 static inline void func_02098e7c_inline(UnkStruct_02039208 *a, UnkStruct_02039208 &b) {
-    Vec3 *v = (Vec3 *) ((u8 *) a + 4);
+    Vec3 *v = OFFSET_PTR(Vec3, a, 4);
     VEC_Add(v, (Vec3 *) &b.x, v);
 }
 

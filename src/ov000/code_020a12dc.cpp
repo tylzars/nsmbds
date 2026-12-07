@@ -988,7 +988,7 @@ void UploadExtendedPalettes(u8 a) {
 Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c) {
     s32 v;
     u32 d;
-    d = (u32) data_ov000_020ca8c8;
+    d = data_ov000_020ca8c8;
     d = (s64) d;
     if (d == a) {
         return 0;

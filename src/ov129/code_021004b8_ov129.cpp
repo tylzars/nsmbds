@@ -173,9 +173,9 @@ s32 UnkStruct_02100d04::TryInitOnCreate() {
     void *objectPaletteFile = LoadFileToHeapAndStoreCache(0xe100);
     void *subObjectCharsFile = LoadFileToHeapAndStoreCache(0xe101);
     void *subObjectPaletteFile = LoadFileToHeapAndStoreCache(0xe100);
-    func_02067258(objectCharsFile, (u16 *) 0x6400000);
+    func_02067258(objectCharsFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPaletteFile, 0, 0x100);
-    func_02067258(subObjectCharsFile, (u16 *) 0x6600000);
+    func_02067258(subObjectCharsFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(subObjectPaletteFile, 0, 0x100);
     FreeBlockIfNotNull(objectCharsFile);
     FreeBlockIfNotNull(objectPaletteFile);

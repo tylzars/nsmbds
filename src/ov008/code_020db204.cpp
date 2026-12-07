@@ -111,11 +111,11 @@ BOOL LoadFilesAndTexPlttBase(void) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
         NNSG3dResDictEntryHeader *e1 =
             OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
-        NNSG3dResMdl *model = OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) e1->mData);
+        NNSG3dResMdl *model = OFFSET_PTR(NNSG3dResMdl, modelSet, e1->mUnk_04);
         Unk020207f4A *materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
         NNSG3dResDictEntryHeader *e2 =
             OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
-        Unk020207f4B *materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *(u32 *) e2->mData);
+        Unk020207f4B *materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, e2->mUnk_04);
         gTexPlttBase = materialEntry->mUnk_1c;
     }
     func_02009c64(0x513, 0);

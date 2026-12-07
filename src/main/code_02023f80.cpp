@@ -100,9 +100,9 @@ void LoadTextScreenBackgrounds(void) {
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
     p = LoadFileToHeapAndStoreCache(0xc809);
     GX_LoadBGPltt(p, 0, 512);
-    MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
+    MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     GXS_LoadBGPltt(p, 0, 512);
-    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
+    MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     FreeBlockIfNotNull(p);
     LoadCompressedFileInto(0xc808, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(0xc808, G2S_GetBG3ScrPtr());
@@ -110,8 +110,8 @@ void LoadTextScreenBackgrounds(void) {
 }
 
 void SetupScreensAndRenderText(u32 a, u32 b) {
-    MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
-    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
+    MIi_CpuClear16(0, BG_PLTT_PTR, 2);
+    MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     data_0208b594 = 0;
     data_0208b590 = 0;
     reg_GX_DISPCNT &= ~0x1f00;
@@ -160,8 +160,8 @@ void SetupScreensAndRenderText(u32 a, u32 b) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;
     {
-        u8 *p = (u8 *) G2S_GetBG1CharPtr();
-        u16 *q = (u16 *) G2S_GetBG1ScrPtr();
+        u8 *p = SUB_BG1_CHAR_U8();
+        u16 *q = SUB_BG1_SCR_U16();
         SetupTextTargetsAndClearMap(p, 0, 15, q, 228, 24, 12);
     }
     RenderTextToScreenMap(a, 0, 0, 1, 0);
@@ -229,8 +229,8 @@ void ShowTextScreenAndRestoreLcd(u32 a, u32 b, BOOL c) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
         LoadTextScreenBackgrounds();
         {
-            u8 *p = (u8 *) G2S_GetBG1CharPtr();
-            u16 *q = (u16 *) G2S_GetBG1ScrPtr();
+            u8 *p = SUB_BG1_CHAR_U8();
+            u16 *q = SUB_BG1_SCR_U16();
             SetupTextTargetsAndClearMap(p, 0, 15, q, 228, 24, 12);
         }
         RenderTextToScreenMap(a, 0, 0, 1, 0);

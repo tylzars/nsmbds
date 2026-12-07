@@ -77,7 +77,7 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x3800);
-    func_02067258(bg3Chars, (u8 *) G2_GetBG3CharPtr() + 0x3800);
+    func_02067258(bg3Chars, BG3_CHAR_U8() + 0x3800);
     func_02067258(bg3Screen, G2_GetBG3ScrPtr());
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8408;
@@ -86,7 +86,7 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8808;
     MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
-    func_02067258(backgroundOneScreen, (u8 *) G2_GetBG1ScrPtr() + 0x800);
+    func_02067258(backgroundOneScreen, BG1_SCR_U8() + 0x800);
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     FreeBlockIfNotNull(bg3Chars);
     FreeBlockIfNotNull(bg3Screen);
@@ -98,7 +98,7 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
 s32 UnkStruct_020e41d4::TryInitOnCreate() {
     void *objChars = LoadFileToHeapAndStoreCache(0xea06);
     void *objPalette = LoadFileToHeapAndStoreCache(0xea05);
-    func_02067258(objChars, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 128);
     FreeBlockIfNotNull(objChars);
     FreeBlockIfNotNull(objPalette);
@@ -445,11 +445,11 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
         reg_G2_BG2OFS = (bg2Scroll << 16) & 0x1ff0000;
         func_02023b80(0, bg3Scroll);
         reg_G2_BG3OFS = (bg3Scroll << 16) & 0x1ff0000;
-        u8 *bg1ScreenLeft = (u8 *) G2_GetBG1ScrPtr();
-        u16 *leftTile = (u16 *) (bg1ScreenLeft + 0xe44);
-        u8 *bg1ScreenRight = (u8 *) G2_GetBG1ScrPtr();
+        u16 *bg1ScreenLeft = BG1_SCR_U16();
+        u16 *leftTile = bg1ScreenLeft + 0x722;
+        u16 *bg1ScreenRight = BG1_SCR_U16();
         u32 tileOffset = (u32) (mTileCycleCounter << 4) >> 16;
-        u16 *rightTile = (u16 *) (bg1ScreenRight + 0xe7a);
+        u16 *rightTile = bg1ScreenRight + 0x73d;
         u16 entry = 0x31d0 + tileOffset;
         *leftTile = entry;
         s32 bg1Scroll = bottomRaisePixels + 240;

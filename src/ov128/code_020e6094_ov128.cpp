@@ -184,7 +184,7 @@ s32 UnkStruct_020e6094::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileBlock = LoadFileToHeapAndStoreCache(0xde01);
-    func_02067258(fileBlock, (u8 *) G2_GetBG3CharPtr() + 0x4000);
+    func_02067258(fileBlock, BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(0xde02);
     GX_LoadBGPltt(fileBlock, 416, 96);
@@ -203,7 +203,7 @@ s32 UnkStruct_020e6094::TryInitOnCreate() {
     FreeBlockIfNotNull(fileBlock);
     void *objCharBlock = LoadFileToHeapAndStoreCache(0xde07);
     void *objPlttBlock = LoadFileToHeapAndStoreCache(0xde04);
-    func_02067258(objCharBlock, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objCharBlock, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPlttBlock, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -212,7 +212,7 @@ s32 UnkStruct_020e6094::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     fileBlock = LoadFileToHeapAndStoreCache(0xde01);
-    func_02067258(fileBlock, (u8 *) G2S_GetBG3CharPtr() + 0x4000);
+    func_02067258(fileBlock, SUB_BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(0xde02);
     GXS_LoadBGPltt(fileBlock, 416, 96);
@@ -234,7 +234,7 @@ s32 UnkStruct_020e6094::TryInitOnCreate() {
     fileBlock = LoadFileToHeapAndStoreCache(0xde05);
     GXS_LoadBG0Scr(fileBlock, 0, 2048);
     FreeBlockIfNotNull(fileBlock);
-    func_02067258(objCharBlock, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(objCharBlock, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPlttBlock, 0, 256);
     FreeBlockIfNotNull(objCharBlock);
     FreeBlockIfNotNull(objPlttBlock);

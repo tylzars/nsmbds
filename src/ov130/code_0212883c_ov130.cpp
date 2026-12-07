@@ -99,8 +99,8 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
     void *v2 = LoadFileToHeapAndStoreCache(0xc80d);
     u32 v3 = *(u32 *) v2 >> 8;
     func_02067258(v2, G2_GetBG3CharPtr());
-    u32 *v10 = (u32 *) G2S_GetBG3CharPtr();
-    MIi_CpuCopyFast((const u32 *) G2_GetBG3CharPtr(), v10, v3);
+    u32 *v10 = SUB_BG3_CHAR_U32();
+    MIi_CpuCopyFast(G2_GetBG3CharPtr(), v10, v3);
     FreeBlockIfNotNull(v2);
     void *v4 = LoadFileToHeapAndStoreCache(0xc809);
     GX_LoadBGPltt(v4, 0, 0x200);
@@ -111,11 +111,11 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
     void *v5 = LoadFileToHeapAndStoreCache(0xc807);
     u32 v6 = *(u32 *) v5 >> 8;
     func_02067258(v5, G2_GetBG3ScrPtr());
-    u32 *v11 = (u32 *) G2S_GetBG3ScrPtr();
-    MIi_CpuCopyFast((const u32 *) G2_GetBG3ScrPtr(), v11, v6);
+    u32 *v11 = SUB_BG3_SCR_U32();
+    MIi_CpuCopyFast(G2_GetBG3ScrPtr(), v11, v6);
     FreeBlockIfNotNull(v5);
     LoadCompressedFileInto(0xd500, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
     void *v7 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v7, 0, 0x200);
     FreeBlockIfNotNull(v7);
@@ -139,8 +139,8 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
         data_0208b590 |= 5;
     }
     mUnk_5c = 0;
-    SetupTextTargetsAndClearMap((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
-    SetupTextTargetsAndClearMap((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 0, 32, 32);
+    SetupTextTargetsAndClearMap(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 0, 32, 32);
+    SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 0, 32, 32);
     if (mUnk_33c <= 1) {
         func_ov130_02128dc8(149);
     } else {
@@ -473,7 +473,7 @@ s32 UnkStruct_02138af8::Release() {
 }
 
 void UnkStruct_02138af8::func_ov130_02128e30() {
-    SetTextTargets((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
+    SetTextTargets(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 0, 32, 32);
     u16 v1 = 0;
     for (s32 v2 = 0; v2 < 4; v1++, v2++) {
         RenderEntryTextToScreenMap(v2, (v1 + 1) * 96 + 8, 16, 1, 0);
@@ -481,7 +481,7 @@ void UnkStruct_02138af8::func_ov130_02128e30() {
 }
 
 void UnkStruct_02138af8::func_ov130_02128dc8(s32 a) {
-    SetTextTargets((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
+    SetTextTargets(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap((s16) a, 0, 0, 1, 0);
 }
 

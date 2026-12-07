@@ -162,10 +162,12 @@ BOOL func_ov010_020d4fd8(void) {
     Unk02022cb4 *v1 = func_02009c64(0xc50b0528, 0);
     if (v1 != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v1);
-        NNSG3dResMdl *model =
-            OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12));
+        NNSG3dResDictEntryHeader *e1 =
+            OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResMdl *model = OFFSET_PTR(NNSG3dResMdl, modelSet, e1->mUnk_04);
         Unk020207f4A *v4 = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
-        Unk020207f4B *v5 = OFFSET_PTR(Unk020207f4B, v4, *(u32 *) ((u8 *) v4 + v4->mUnk_04.mOfsEntry + 8));
+        NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v4->mUnk_04, v4->mUnk_04.mOfsEntry);
+        Unk020207f4B *v5 = OFFSET_PTR(Unk020207f4B, v4, e2->mUnk_04);
         gMatTexPlttBaseAddend = v5->mUnk_1c;
     }
     func_02009c64(0xc50b0528, 0);

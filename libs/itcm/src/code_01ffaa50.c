@@ -5,6 +5,7 @@
 #include "code_0205b2e4.h"
 #include "code_0205a70c.h"
 #include "code_02066e98.h"
+#include "code_02055adc.h"
 
 extern NNSG3dRS *data_0208feac;
 
@@ -47,10 +48,10 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jn
     u32 j;
 
     f = frame >> 12;
-    k = (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_0c);
-    l = (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_10);
+    k = OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_0c);
+    l = OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_10);
     e = desc[0];
-    m = (const u16 *) ((u8 *) jntAnm + desc[1]);
+    m = OFFSET_PTR(const u16, jntAnm, desc[1]);
     if (e & 0xc0000000) {
         g = (e & 0x1fff0000) >> 16;
         if (e & 0x40000000) {
@@ -260,8 +261,8 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
                 }
                 p += 2;
             } else {
-                if (getRotDataByIdx_(&out->mRot, (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_0c),
-                                     (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_10), *p)) {
+                if (getRotDataByIdx_(&out->mRot, OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_0c),
+                                     OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_10), *p)) {
                     s32 w5 = out->mRot.mElements[5];
                     s32 w0 = out->mRot.mElements[0];
                     s32 w3 = out->mRot.mElements[3];

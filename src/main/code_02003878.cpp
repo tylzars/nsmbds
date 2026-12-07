@@ -222,7 +222,7 @@ void UnkStruct_02003878::LoadSubScreen() {
     }
     mUnk_70 = 0;
     func_02003d74();
-    LoadCompressedFileInto(0xc80c, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80c, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(0xc800, G2S_GetBG3CharPtr());
     LoadCompressedFileInto(0xc802, G2S_GetBG3ScrPtr());
     s = LoadCompressedFileToHeap(0xc801);

@@ -59,7 +59,7 @@ s32 UnkStruct_020f53e4::TryInitOnCreate() {
     FreeBlockIfNotNull(loadedFile);
     void *objectCharsFile = LoadFileToHeapAndStoreCache(0xdd00);
     void *objectPaletteFile = LoadFileToHeapAndStoreCache(0xdd01);
-    func_02067258(objectCharsFile, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objectCharsFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPaletteFile, 0, 256);
     data_0208b590 |= 13;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -70,7 +70,7 @@ s32 UnkStruct_020f53e4::TryInitOnCreate() {
     s32 tileIndex = 0;
     for (s32 i = 0; i < 24; i++) {
         for (s32 j = 0; j < 32; tileIndex++, j++) {
-            func_020f53e4_v0_inline((u16 *) G2S_GetBG2ScrPtr() + j + i * 32, tileIndex, 2);
+            func_020f53e4_v0_inline(SUB_BG2_SCR_U16() + j + i * 32, tileIndex, 2);
         }
     }
     ResetDrawingBg(0, 2, 0);
@@ -94,7 +94,7 @@ s32 UnkStruct_020f53e4::TryInitOnCreate() {
     loadedFile = LoadFileToHeapAndStoreCache(0xeb00);
     GXS_LoadBG0Scr(loadedFile, 0, 0x800);
     FreeBlockIfNotNull(loadedFile);
-    func_02067258(objectCharsFile, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(objectCharsFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objectPaletteFile, 0, 256);
     FreeBlockIfNotNull(objectCharsFile);
     FreeBlockIfNotNull(objectPaletteFile);
@@ -382,9 +382,9 @@ const s32 gRectangleStartRowsYTwoPlayers[2] = {-0x140, -0x140};
 const u8 gMultiRunnerRunLeftImages[8] = {0, 1, 2, 3, 2, 1, 0, 0};
 const u8 gMultiRunnerEndPoseImageShownFrames[8] = {4, 2, 3, 2, 4, 2, 3, 2};
 const s32 gMultiRunnerStartX[2] = {0x40, 0xc0};
-const s32 data_ov129_02115990[4] = {0x130010, 0x130014, 0x130014, 0x10};
-const s32 data_ov129_021159a0[4] = {0x110010, 0x110012, 0x110012, 0x10};
-u16 *data_ov129_0211a9f4[2] = {(u16 *) data_ov129_02115990, (u16 *) data_ov129_021159a0};
+const u16 data_ov129_02115990[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0};
+const u16 data_ov129_021159a0[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0};
+const u16 *data_ov129_0211a9f4[2] = {data_ov129_02115990, data_ov129_021159a0};
 const u16 gMultiRunnerStandImageShownFrames[8] = {5, 5, 0x50, 8, 0x50, 5, 0x4b, 0};
 const s32 gTwoAngleStartRowsYFourPlayers[4] = {-0x188, -0xf8, -0x188, -0xf8};
 const s32 gMultiRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
@@ -1035,7 +1035,7 @@ void UnkStruct_020f53e4::PlotBandPixel(s32 a, s32 centerRow, s32 color) {
             rowByteOffset = (pixelRow & 7) << 2;
             tileRowOffset = pixelRow >> 3;
             tileRowOffset <<= 5;
-            u8 *tilePtr = (u8 *) G2S_GetBG2CharPtr() + ((tileRowOffset + (a >> 3)) << 5);
+            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (a >> 3)) << 5);
             *(u32 *) (tilePtr + rowByteOffset) |= color << ((a & 7) << 2);
         }
     }

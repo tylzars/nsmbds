@@ -60,7 +60,7 @@ s32 UnkStruct_02110428::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     void *objImageData = LoadFileToHeapAndStoreCache(0xec00);
     void *objPaletteData = LoadFileToHeapAndStoreCache(0xec01);
-    func_02067258(objImageData, (u16 *) 0x6400000);
+    func_02067258(objImageData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 0x100);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x218;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
@@ -83,7 +83,7 @@ s32 UnkStruct_02110428::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(0xd906);
     GXS_LoadBG2Scr(fileData, 0, 0x800);
     FreeBlockIfNotNull(fileData);
-    func_02067258(objImageData, (u16 *) 0x6600000);
+    func_02067258(objImageData, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteData, 0, 0x100);
     FreeBlockIfNotNull(objImageData);
     FreeBlockIfNotNull(objPaletteData);
@@ -164,7 +164,7 @@ void UnkStruct_02110428::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRo
                 pixelRow = stampCenterRow - halfSize + i;
                 if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= -0xc0 - gScreenGap && pixelRow >= 0 &&
                     pixelRow < 0xc0) {
-                    charBase = (u8 *) G2S_GetBG0CharPtr();
+                    charBase = SUB_BG0_CHAR_U8();
                     rowPtr = (u32 *) (charBase + (pixelColumn / 8 + (pixelRow / 8) * 32) * 32);
                     rowPtr += pixelRow & 7;
                     MIi_CpuCopy32(rowPtr, &rowBits, 4);
@@ -723,7 +723,7 @@ void UnkStruct_02110428::ClearSpeedIfStrokeNear(s32 roamerIndex) {
         for (boxColumn = 0; boxColumn < 8; boxColumn++) {
             pixelColumn = boxColumn + ((mRoamers[roamerIndex].mPosX >> 12) - 4);
             pixelRow = boxRow + ((mRoamers[roamerIndex].mPosY >> 12) - 4);
-            s32 *tilePtr = (s32 *) ((u8 *) G2S_GetBG0CharPtr() + ((pixelColumn >> 3) + (pixelRow >> 3 << 5) << 5));
+            s32 *tilePtr = (s32 *) (SUB_BG0_CHAR_U8() + ((pixelColumn >> 3) + (pixelRow >> 3 << 5) << 5));
             if ((tilePtr[pixelRow & 7] >> ((pixelColumn & 7) << 2) & 15) == 0) {
                 strokeCount++;
             }
@@ -772,7 +772,7 @@ void UnkStruct_02110428::TrapIfSharedOrStrokeAtPoints(s32 roamerIndex) {
     for (s32 pointIndex = 0; pointIndex < 5; pointIndex++) {
         pixelColumn = (mRoamers[roamerIndex].mPosX >> 12) - gMultiTrapPointOffsets[pointIndex * 2];
         pixelRow = (mRoamers[roamerIndex].mPosY >> 12) - gMultiTrapPointOffsets[pointIndex * 2 + 1];
-        s32 *tilePtr = (s32 *) ((u8 *) G2S_GetBG0CharPtr() + (((pixelColumn >> 3) + ((pixelRow >> 3) << 5)) << 5));
+        s32 *tilePtr = (s32 *) (SUB_BG0_CHAR_U8() + (((pixelColumn >> 3) + ((pixelRow >> 3) << 5)) << 5));
         if (((tilePtr[pixelRow & 7] >> ((pixelColumn & 7) << 2)) & 15) == 0) {
             strokePointCount++;
             if (pointIndex == 0) {

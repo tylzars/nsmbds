@@ -94,11 +94,11 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x108;
     LoadCompressedFileInto(0x75f, G2_GetBG3CharPtr());
     LoadCompressedFileInto(0x761, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0x760, (void *) HW_BG_PLTT);
+    LoadCompressedFileInto(0x760, BG_PLTT_PTR);
     ClearFileTableLoadedFlags();
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
-    LoadCompressedFileInto(0x763, (void *) HW_OBJ_PLTT);
+    LoadCompressedFileInto(0x763, OBJ_PLTT_PTR);
     data_02085a88 = 24;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3OFS = 0;
@@ -109,11 +109,11 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xd00;
     LoadCompressedFileInto(0x75f, G2S_GetBG3CharPtr());
     LoadCompressedFileInto(0x762, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0x760, (void *) HW_DB_BG_PLTT);
-    LoadCompressedFileInto(0x78f, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0x760, SUB_BG_PLTT_PTR);
+    LoadCompressedFileInto(0x78f, SUB_OBJ_VRAM_PTR);
     LoadMenuCommonSubObjGraphics();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    LoadCompressedFileInto(0x763, (void *) HW_DB_OBJ_PLTT);
+    LoadCompressedFileInto(0x763, SUB_OBJ_PLTT_PTR);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;

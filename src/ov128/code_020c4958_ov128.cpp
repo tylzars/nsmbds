@@ -137,8 +137,8 @@ s32 UnkStruct_020c8224::TryInitOnCreate() {
     reg_G2S_DB_BLDCNT = 0;
     data_0208b594 |= 9;
     data_0208b590 |= 9;
-    LoadCompressedFileInto(0xe200, (void *) 0x06400000);
-    LoadCompressedFileInto(0xe200, (void *) 0x06600000);
+    LoadCompressedFileInto(0xe200, OBJ_VRAM_PTR);
+    LoadCompressedFileInto(0xe200, SUB_OBJ_VRAM_PTR);
     a = LoadFileToHeapAndStoreCache(0xe201);
     GX_LoadOBJPltt(a, 0, 256);
     GXS_LoadOBJPltt(a, 0, 256);
@@ -651,17 +651,17 @@ void UnkStruct_020c8224::ShuffleLanesAndResetTokens() {
 }
 
 void UnkStruct_020c8224::SaveBg0Chars() {
-    u8 *mainSaved = (u8 *) G2_GetBG0CharPtr() + 0xc000;
+    u8 *mainSaved = BG0_CHAR_U8() + 0xc000;
     MIi_CpuCopy16(G2_GetBG0CharPtr(), mainSaved, 0x6000);
-    u8 *subSaved = (u8 *) G2S_GetBG0CharPtr() + 0x6000;
+    u8 *subSaved = SUB_BG0_CHAR_U8() + 0x6000;
     MIi_CpuCopy16(G2S_GetBG0CharPtr(), subSaved, 0x6000);
 }
 
 void UnkStruct_020c8224::RestoreBg0Chars() {
-    u8 *mainChars = (u8 *) G2_GetBG0CharPtr();
-    MIi_CpuCopy16((u8 *) G2_GetBG0CharPtr() + 0xc000, mainChars, 0x6000);
-    u8 *subChars = (u8 *) G2S_GetBG0CharPtr();
-    MIi_CpuCopy16((u8 *) G2S_GetBG0CharPtr() + 0x6000, subChars, 0x6000);
+    u8 *mainChars = BG0_CHAR_U8();
+    MIi_CpuCopy16(BG0_CHAR_U8() + 0xc000, mainChars, 0x6000);
+    u8 *subChars = SUB_BG0_CHAR_U8();
+    MIi_CpuCopy16(SUB_BG0_CHAR_U8() + 0x6000, subChars, 0x6000);
 }
 
 void UnkStruct_020c8224::AdvanceTokens() {

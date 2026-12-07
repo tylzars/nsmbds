@@ -443,7 +443,7 @@ BOOL Projectile::TryContactForSlot() {
     data_ov000_020ca8b8->mVelocity.x = mVelocity.x;
     data_ov000_020ca8b8->SetOwnerSlot(mKind);
     collider->func_ov000_020a4714();
-    collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gSlotColliderParams, slotObject->mCollider.mUnk_a4, 0);
+    collider->func_ov000_020a445c(&mPos, &gSlotColliderParams, slotObject->mCollider.mUnk_a4, 0);
     if ((u16) (collider->mUnk_a0 & 0x331) != 0) {
         if ((u8) (collider->mUnk_a5 & 1) != 0) {
             StartSoundId(0x125, &mPos);
@@ -519,7 +519,7 @@ BOOL Projectile::AdvanceDiagonal() {
 
 BOOL Projectile::IsOverlappingObject() {
     gProjectileCollider.func_ov000_020a4714();
-    gProjectileCollider.func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gOverlapColliderParams, 0, 0);
+    gProjectileCollider.func_ov000_020a445c(&mPos, &gOverlapColliderParams, 0, 0);
     return (u16) (gProjectileCollider.mUnk_a0 & 1) != 0;
 }
 

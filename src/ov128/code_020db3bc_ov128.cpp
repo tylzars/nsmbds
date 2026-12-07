@@ -119,7 +119,7 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     LoadSubBg3();
     v1 = LoadFileToHeapAndStoreCache(0xcd14);
     v2 = LoadFileToHeapAndStoreCache(0xcd07);
-    func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v1, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v2, 0, 256);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);

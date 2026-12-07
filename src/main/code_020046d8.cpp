@@ -299,11 +299,11 @@ void DisableEachVramBank(void) {
 
 void ResetDisplayRegisters(void) {
     if (func_0200563c() == 0 || GetMainFunctionIndex() == 1) {
-        MIi_CpuClear16(0xffff, (void *) HW_BG_PLTT, 2);
-        MIi_CpuClear16(0xffff, (void *) HW_DB_BG_PLTT, 2);
+        MIi_CpuClear16(0xffff, BG_PLTT_PTR, 2);
+        MIi_CpuClear16(0xffff, SUB_BG_PLTT_PTR, 2);
     } else {
-        MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
-        MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
+        MIi_CpuClear16(0, BG_PLTT_PTR, 2);
+        MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     }
     reg_GX_POWCNT |= 0x8000;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;

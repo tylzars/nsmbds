@@ -86,14 +86,14 @@ s32 UnkStruct_02105e3c::TryInitOnCreate() {
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    LoadCompressedFileInto(0xdf01, (u8 *) G2_GetBG2CharPtr() + 0x4000);
+    LoadCompressedFileInto(0xdf01, BG2_CHAR_U8() + 0x4000);
     LoadCompressedFileInto(0xdf00, G2_GetBG3ScrPtr());
     void *paletteData = LoadFileToHeapAndStoreCache(0xdf02);
     FlushCacheRangeOrAll(paletteData, 256);
     GX_LoadBGPltt(paletteData, 256, 256);
     FreeBlockIfNotNull(paletteData);
     paletteData = LoadFileToHeapAndStoreCache(0xe904);
-    func_02067258(paletteData, (u16 *) 0x6400000);
+    func_02067258(paletteData, OBJ_VRAM_PTR);
     FreeBlockIfNotNull(paletteData);
     paletteData = LoadFileToHeapAndStoreCache(0xe905);
     FlushCacheRangeOrAll(paletteData, 256);

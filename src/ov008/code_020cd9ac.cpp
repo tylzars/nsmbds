@@ -1235,11 +1235,10 @@ void (UnkStruct_020e67ec::*gStateHandlerTable[])() = {data_ov008_020e5c20, data_
 void UnkStruct_020e67ec::func_ov008_020d0a58() {
     s32 i;
     if ((u8) (data_ov008_020ee390 & (1 << data_02088bdc.mUnk_20)) != 0) {
-        func_020042d8(&mUnk_884[0x18], &mUnk_884[0x18], 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, 0, 0x10);
+        func_020042d8(&mUnk_884[0x18], &mUnk_884[0x18], 1, 0, 0, -data_ov000_020cc2c4, 0, 0, 0x10);
     }
-    func_020042d8(&mUnk_884[0x13], &(mUnk_884 + 0xa)[data_02088bdc.mUnk_20], 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, 0,
-                  0x10);
-    func_020042d8(&mUnk_884[0x12], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, 0, 0x10);
+    func_020042d8(&mUnk_884[0x13], &(mUnk_884 + 0xa)[data_02088bdc.mUnk_20], 1, 0, 0, -data_ov000_020cc2c4, 0, 0, 0x10);
+    func_020042d8(&mUnk_884[0x12], NULL, 1, 0, 0, -data_ov000_020cc2c4, 0, 0, 0x10);
     for (i = 0; i < 2; i++) {
         s32 a = func_02020570(0);
         s32 b;
@@ -1249,17 +1248,16 @@ void UnkStruct_020e67ec::func_ov008_020d0a58() {
             b = a % 10;
         }
         if (i == 0 || b != 0) {
-            func_020042d8(&mUnk_884[data_ov008_020e2d34[i]], &mUnk_884[b], 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, 0,
-                          0x10);
+            func_020042d8(&mUnk_884[data_ov008_020e2d34[i]], &mUnk_884[b], 1, 0, 0, -data_ov000_020cc2c4, 0, 0, 0x10);
         }
     }
-    func_020042d8(&(mUnk_884 + 0x14)[data_02085a50], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, 0, 0x10);
+    func_020042d8(&(mUnk_884 + 0x14)[data_02085a50], NULL, 1, 0, 0, -data_ov000_020cc2c4, 0, 0, 0x10);
     for (s32 j = 0; j < 8; j++) {
-        func_020042d8(&(mUnk_884 + 0x2d)[j], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, 0, 0x10);
+        func_020042d8(&(mUnk_884 + 0x2d)[j], NULL, 1, 0, 0, -data_ov000_020cc2c4, 0, 0, 0x10);
     }
     u32 c = (u32) (mUnk_882 / 3) % 7;
     mUnk_882++;
-    func_020042d8(&(mUnk_884 + 0x38)[data_02088bdc.mUnk_20], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4,
+    func_020042d8(&(mUnk_884 + 0x38)[data_02088bdc.mUnk_20], NULL, 1, 0, 0, -data_ov000_020cc2c4,
                   data_ov008_020e2d70[c], 0, 0x10);
     for (s32 k = 0; k < 8; k++) {
         UnkStruct_020391e8 *p;
@@ -1296,7 +1294,7 @@ void UnkStruct_020e67ec::func_ov008_020d0a58() {
                     break;
             }
         }
-        func_020042d8(&(mUnk_884 + 0x25)[k], NULL, 1, &w, 0, e - (s32) data_ov000_020cc2c4, e, d, 0x10);
+        func_020042d8(&(mUnk_884 + 0x25)[k], NULL, 1, &w, 0, e - data_ov000_020cc2c4, e, d, 0x10);
     }
     for (s32 m = 0; m < 9; m++) {
         u8 f;
@@ -1305,7 +1303,7 @@ void UnkStruct_020e67ec::func_ov008_020d0a58() {
         } else {
             f = 0;
         }
-        func_020042d8(&(mUnk_884 + 0x1c)[m], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, f, 0x10);
+        func_020042d8(&(mUnk_884 + 0x1c)[m], NULL, 1, 0, 0, -data_ov000_020cc2c4, 0, f, 0x10);
     }
     s32 g = 0;
     for (i = 1; i <= 7; i++) {
@@ -1317,14 +1315,14 @@ void UnkStruct_020e67ec::func_ov008_020d0a58() {
     if (g == 0) {
         return;
     }
-    func_020042d8(&mUnk_884[0x35], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4, 0, 0, 0x10);
+    func_020042d8(&mUnk_884[0x35], NULL, 1, 0, 0, -data_ov000_020cc2c4, 0, 0, 0x10);
     u32 h = (u32) mUnk_882 % 0x7e;
     s32 j = 0;
     if (h < 0x42) {
         j = data_ov008_020e2dd0[h % 0x16];
     }
-    func_020042d8(&mUnk_884[0x36], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4, j, 0, 0x10);
-    func_020042d8(&mUnk_884[0x37], NULL, 1, 0, 0, -(s32) data_ov000_020cc2c4, j, 0, 0x10);
+    func_020042d8(&mUnk_884[0x36], NULL, 1, 0, 0, -data_ov000_020cc2c4, j, 0, 0x10);
+    func_020042d8(&mUnk_884[0x37], NULL, 1, 0, 0, -data_ov000_020cc2c4, j, 0, 0x10);
 }
 
 void UnkStruct_020e67ec::func_ov008_020d0a4c() {
@@ -1665,10 +1663,10 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     LoadCompressedFileInto(0x76f, G2S_GetBG2ScrPtr());
     s32 m = data_02088bdc.mUnk_38;
     LoadCompressedFileInto(data_ov008_020e2d44[m], G2S_GetBG3ScrPtr());
-    MI_CpuFill8((u8 *) G2S_GetBG0ScrPtr() + 0x800, 0, 0x800);
-    MI_CpuFill8((u8 *) G2S_GetBG1ScrPtr() + 0x800, 0, 0x800);
-    MI_CpuFill8((u8 *) G2S_GetBG2ScrPtr() + 0x800, 0, 0x800);
-    LoadCompressedFileInto(0x73c, (void *) HW_DB_BG_PLTT);
+    MI_CpuFill8(SUB_BG0_SCR_U8() + 0x800, 0, 0x800);
+    MI_CpuFill8(SUB_BG1_SCR_U8() + 0x800, 0, 0x800);
+    MI_CpuFill8(SUB_BG2_SCR_U8() + 0x800, 0, 0x800);
+    LoadCompressedFileInto(0x73c, SUB_BG_PLTT_PTR);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
@@ -1705,7 +1703,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     LoadFileTableToObjVramOnce(0);
     LoadFileTableToObjVramOnce(1);
     LoadMainObjPalette(0x780, 0, 0);
-    u8 *o = (u8 *) 0x6400000;
+    u8 *o = (u8 *) HW_OBJ_VRAM;
     u8 n = 0xff;
     for (s32 q = 0; q < 0x80; q++) {
         MI_CpuCopy8(&n, o, 1);

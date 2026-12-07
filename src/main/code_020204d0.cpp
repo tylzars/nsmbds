@@ -240,7 +240,7 @@ s32 func_02020570(s32 slotIndex) {
 
 static inline u32 *func_020207f4_inline1(NNSG3dResDict *d, u32 i) {
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
-    return (u32 *) (e->mData + e->mSizeUnit * i);
+    return &OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * i)->mUnk_04;
 }
 
 static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *s, u32 i) {

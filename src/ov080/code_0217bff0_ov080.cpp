@@ -405,9 +405,9 @@ BOOL Gamaguchi::func_ov080_0217c2bc() {
 }
 
 s32 Gamaguchi::TryCreateModelsOrLocateTex() {
-    void *v1 = FindSlotFileData(0x508);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x508);
     void *v2 = FindSlotFileData(0x507);
-    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;

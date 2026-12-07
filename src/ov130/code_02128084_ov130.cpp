@@ -76,13 +76,13 @@ s32 UnkStruct_02138a58::TryInitOnCreate() {
     GXS_LoadBGPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
     func_02023b30(0, 0);
     data_0208b590 = 0x18;
-    SetupTextTargetsAndClearMap((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
+    SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(146, 0, 0, 1, 0);
     mUnk_c4.func_ov130_021281a8(0);
     mUnk_108.func_ov130_021281a8(1);

@@ -361,7 +361,7 @@ void SPLManager_Update(Unk0204f4e0M *mgr) {
             if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) || n->mUnk_24_a != 0) {
                 if (n->mUnk_0c == 0 && n->mUnk_18 == 0) {
                     SPLList_PushFront((ParticleList *) &mgr->mUnk_10,
-                                      (ParticleInstance *) (SPLList_Erase(
+                                      (SPLList_Erase(
                                           (ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n)));
                 }
             }

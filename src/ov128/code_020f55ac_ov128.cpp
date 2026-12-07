@@ -383,7 +383,7 @@ void Faller::Draw() {
         return;
     }
     s32 scale = FX_Div(4096, mScaleDivisor);
-    DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1, (void *) scale, mAngle);
+    DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1, scale, mAngle);
 }
 
 BOOL Faller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
@@ -407,14 +407,14 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(0xe404);
     func_02067258(fileData, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
-    bg2SecondBlockPtr = (u8 *) G2_GetBG2ScrPtr() + 0x800;
+    bg2SecondBlockPtr = BG2_SCR_U8() + 0x800;
     MIi_CpuClear16(0x37f, bg2SecondBlockPtr, 0x800);
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3 | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x5610;
     fileData = LoadFileToHeapAndStoreCache(0xe405);
     func_02067258(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
-    bg3SecondBlockPtr = (u8 *) G2_GetBG3ScrPtr() + 0x800;
+    bg3SecondBlockPtr = BG3_SCR_U8() + 0x800;
     MIi_CpuClear16(0x37f, bg3SecondBlockPtr, 0x800);
     fileData = LoadFileToHeapAndStoreCache(0xe406);
     func_02067258(fileData, G2_GetBG3CharPtr());
@@ -439,8 +439,8 @@ s32 UnkStruct_020f55ac::TryInitOnCreate() {
     GXS_LoadBGPltt(fileData, 96, 416);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe408);
-    func_02067258(fileData, (u16 *) 0x06400000);
-    func_02067258(fileData, (u16 *) 0x06600000);
+    func_02067258(fileData, OBJ_VRAM_PTR);
+    func_02067258(fileData, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe409);
     FlushCacheRangeOrAll(fileData, 256);

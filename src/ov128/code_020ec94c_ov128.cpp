@@ -58,13 +58,13 @@ void UnkStruct_020ee494::LoadBgAndObjGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4000);
-    func_02067258(bg2CharData, (u8 *) G2_GetBG2CharPtr() + 0x4c00);
+    func_02067258(bg2CharData, BG2_CHAR_U8() + 0x4c00);
     func_02067258(bg2ScreenData, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(bgPaletteData, 288, 224);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1318;
     reg_G2_BG3CNT &= ~0x40;
-    func_02067258(objCharData, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objCharData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 96);
     FreeBlockIfNotNull(bg2CharData);
     FreeBlockIfNotNull(bg2ScreenData);
@@ -508,20 +508,20 @@ void UnkStruct_020ee494::InitDrawingBg(s32 bgIndex) {
     mDrawingBgIndex = bgIndex;
     switch (mDrawingBgIndex) {
         case 0:
-            screenPtr = (u8 *) G2_GetBG0ScrPtr();
-            charPtr = (u8 *) G2_GetBG0CharPtr();
+            screenPtr = BG0_SCR_U8();
+            charPtr = BG0_CHAR_U8();
             break;
         case 1:
-            screenPtr = (u8 *) G2_GetBG1ScrPtr();
-            charPtr = (u8 *) G2_GetBG1CharPtr();
+            screenPtr = BG1_SCR_U8();
+            charPtr = BG1_CHAR_U8();
             break;
         case 2:
-            screenPtr = (u8 *) G2_GetBG2ScrPtr();
-            charPtr = (u8 *) G2_GetBG2CharPtr();
+            screenPtr = BG2_SCR_U8();
+            charPtr = BG2_CHAR_U8();
             break;
         case 3:
-            screenPtr = (u8 *) G2_GetBG3ScrPtr();
-            charPtr = (u8 *) G2_GetBG3CharPtr();
+            screenPtr = BG3_SCR_U8();
+            charPtr = BG3_CHAR_U8();
             break;
         default:
             return;
@@ -551,16 +551,16 @@ void UnkStruct_020ee494::StampLinePoint(s32 centerColumn, s32 centerRow, s32 col
             if (x >= 0 && x < 256 && y >= 0 && y < 192) {
                 switch (mDrawingBgIndex) {
                     case 0:
-                        charBase = (u8 *) G2_GetBG0CharPtr();
+                        charBase = BG0_CHAR_U8();
                         break;
                     case 1:
-                        charBase = (u8 *) G2_GetBG1CharPtr();
+                        charBase = BG1_CHAR_U8();
                         break;
                     case 2:
-                        charBase = (u8 *) G2_GetBG2CharPtr();
+                        charBase = BG2_CHAR_U8();
                         break;
                     case 3:
-                        charBase = (u8 *) G2_GetBG3CharPtr();
+                        charBase = BG3_CHAR_U8();
                         break;
                     default:
                         return;

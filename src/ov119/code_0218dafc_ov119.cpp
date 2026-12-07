@@ -26,9 +26,8 @@ BOOL func_ov119_0218df34(void) {
 
 s32 UnkStruct_0218e194::TryCreateModelsOrLocateTex() {
     s32 i;
-    void *v1 = FindSlotFileData(0x5e3);
-    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, FindSlotFileData(0x5e2), 0, 0,
-                                                            0) == 0) {
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5e3);
+    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(v1, FindSlotFileData(0x5e2), 0, 0, 0) == 0) {
         return FALSE;
     }
     mTHeadNsbmdAndTHanachanHeadNsbca.StartAnimation(0, 0, 0x800, 0);

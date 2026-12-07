@@ -271,7 +271,7 @@ void MB_EndToIdle(void) {
 }
 
 static inline s32 func_020785e8_inline(s32 d) {
-    return (s32) ((u8) d);
+    return (u8) d;
 }
 
 void MB_DisconnectChild(u32 a) {

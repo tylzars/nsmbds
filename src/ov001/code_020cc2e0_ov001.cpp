@@ -288,7 +288,7 @@ void UnkStruct_020cd0f0::RefreshSelectionTiles() {
     s32 i;
     for (i = 0; i < 2; i++) {
         u16 paletteBits = (i == mSelectedIndex && mSelectionOffTimer == 0) ? (0x2000) : (0x1000);
-        u16 *rowPtr = (u16 *) G2S_GetBG1ScrPtr() + 0x260 + i * 16;
+        u16 *rowPtr = SUB_BG1_SCR_U16() + 0x260 + i * 16;
         s32 j;
         for (j = 0; j < 16; j++) {
             rowPtr[j] = paletteBits + (rowPtr[j] & 0x3ff);

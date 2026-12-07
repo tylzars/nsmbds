@@ -65,8 +65,8 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
     FreeBlockIfNotNull(v4);
     LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
     LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
-    LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+    LoadCompressedFileInto(0xc808, BG3_SCR_U8() + 0x800);
+    LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
     v4 = LoadFileToHeapAndStoreCache(0xc80a);
     GX_LoadOBJPltt(v4, 0, 0x200);
     FreeBlockIfNotNull(v4);
@@ -81,13 +81,13 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
     LoadCompressedFileInto(0xd808, G2S_GetBG1ScrPtr());
     LoadCompressedFileInto(0xd805, G2S_GetBG2ScrPtr());
     LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc808, (u8 *) G2S_GetBG3ScrPtr() + 0x800);
-    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc808, SUB_BG3_SCR_U8() + 0x800);
+    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
     v4 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v4, 0, 0x200);
     FreeBlockIfNotNull(v4);
-    SetupTextTargetsAndClearMap((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
-    SetupTextTargetsAndClearMap((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 612, 24, 4);
+    SetupTextTargetsAndClearMap(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 0, 32, 32);
+    SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 612, 24, 4);
     if (IsMultiBootParentActive() != 0) {
         RenderTextToScreenMap(118, 0, 0, 1, 0);
         func_ov130_021347e4(118, 6);
@@ -392,13 +392,13 @@ s32 UnkStruct_0212da50::TryRestoreScreenState(s32 a) {
 }
 
 void UnkStruct_0212da50::PrintMainScreenMessage(s32 a) {
-    SetTextTargets((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 612, 24, 4);
+    SetTextTargets(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(a, 0, 0, 1, 0);
     data_0208b594 |= 6;
 }
 
 void UnkStruct_0212da50::PrintSubScreenMessage(s32 a) {
-    SetTextTargets((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 132, 24, 6);
+    SetTextTargets(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 132, 24, 6);
     RenderTextToScreenMap(a, 0, 0, 1, 0);
     data_0208b590 |= 3;
 }

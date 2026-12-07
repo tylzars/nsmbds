@@ -160,8 +160,8 @@ void UnkStruct_0209a850::func_ov126_02099770() {
 }
 
 void UnkStruct_0209a850::CopyBgPalettesAndFlush() {
-    MIi_CpuCopy32((u32 *) HW_BG_PLTT, mSavedBgPalettes, 0x200);
-    MIi_CpuCopy32((u32 *) HW_DB_BG_PLTT, (u32 *) ((u8 *) mSavedBgPalettes + 0x200), 0x200);
+    MIi_CpuCopy32(BG_PLTT_PTR, mSavedBgPalettes, 0x200);
+    MIi_CpuCopy32(SUB_BG_PLTT_PTR, (u32 *) ((u8 *) mSavedBgPalettes + 0x200), 0x200);
     FlushCacheRangeOrAll(mSavedBgPalettes, 0x400);
 }
 
@@ -480,7 +480,7 @@ s32 UnkStruct_0209a868::TryRestoreScreenState(s32 a) {
 }
 
 void UnkStruct_0209a868::PrintMainScreenMessage(s32 a) {
-    SetTextTargets((u8 *) G2_GetBG0CharPtr(), 0, 0, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
+    SetTextTargets(BG0_CHAR_U8(), 0, 0, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(a, 0, 0, 1, 0);
     data_0208b594 |= 5;
 }
@@ -492,7 +492,7 @@ void UnkStruct_0209a868::PrintSubScreenMessage(s32 a) {
     } else {
         v1 = 128;
     }
-    SetTextTargets((u8 *) G2S_GetBG1CharPtr(), 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 0, 32, 32);
+    SetTextTargets(SUB_BG1_CHAR_U8(), 0, 0, SUB_BG1_SCR_U16(), 0, 32, 32);
     RenderTextToScreenMap(a, 0, v1, 1, 0);
     data_0208b590 |= 6;
 }

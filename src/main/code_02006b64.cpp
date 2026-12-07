@@ -632,8 +632,8 @@ void InitDisplay(void) {
         a = 0;
         b = -16;
     }
-    MIi_CpuClearFast(a, (u32 *) HW_BG_PLTT, 0x400);
-    MIi_CpuClearFast(a, (u32 *) HW_DB_BG_PLTT, 0x400);
+    MIi_CpuClearFast(a, BG_PLTT_PTR, 0x400);
+    MIi_CpuClearFast(a, SUB_BG_PLTT_PTR, 0x400);
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(16);
     GX_SetBankForBG(4);

@@ -71,11 +71,11 @@ void UnkStruct_021087ac::LoadBgAndObjGraphics() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8408;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4000);
-    func_02067258(backgroundChars, (u8 *) G2_GetBG2CharPtr() + 0x4000);
+    func_02067258(backgroundChars, BG2_CHAR_U8() + 0x4000);
     func_02067258(foregroundScreen, G2_GetBG2ScrPtr());
     func_02067258(backgroundScreen, G2_GetBG3ScrPtr());
     GX_LoadBGPltt(backgroundPalette, 256, 256);
-    func_02067258(objectChars, (u16 *) 0x06400000);
+    func_02067258(objectChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objectPalette, 0, 256);
     FreeBlockIfNotNull(backgroundChars);
     FreeBlockIfNotNull(backgroundScreen);

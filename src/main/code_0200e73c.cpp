@@ -425,7 +425,7 @@ void func_0200e874(u32 a, u32 b, u8 c) {
         return;
     }
     i = GetLinkLevel();
-    func_0200e9e4(c ? HW_DB_OBJ_VRAM : (void *) HW_OBJ_VRAM, data_0203ab90[i][0], data_0203ab90[i][1], a, c);
+    func_0200e9e4(c ? HW_DB_OBJ_VRAM : OBJ_VRAM_PTR, data_0203ab90[i][0], data_0203ab90[i][1], a, c);
     data_02088868(a, b);
 }
 

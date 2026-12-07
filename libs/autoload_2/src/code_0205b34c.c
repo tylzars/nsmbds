@@ -3,6 +3,7 @@
 #include "code_02066e64.h"
 #include "code_0205b558.h"
 #include "code_0205a390.h"
+#include "code_02055adc.h"
 
 extern NNSG3dFuncAnm data_020853e4;
 extern NNSG3dFuncAnm data_020853f0;
@@ -18,7 +19,7 @@ void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk02
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
     while (i < pResAnm->mUnk_09) {
-        u8 *q = (u8 *) pResAnm + 8 + pResAnm->mUnk_0e;
+        u8 *q = &pResAnm->mUnk_08 + pResAnm->mUnk_0e;
         r = NNS_G3dGetResDictIdxByName((NNSG3dResDict *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             pAnmObj->mMapData[r] = i | 0x100;
@@ -73,6 +74,6 @@ void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, Unk02
     }
     q = pResAnm->mUnk_14;
     for (i = 0; i < pResAnm->mUnk_06; i++) {
-        pAnmObj->mMapData[i] = (*(u32 *) ((u8 *) pResAnm + q[i]) >> 24) | 0x100;
+        pAnmObj->mMapData[i] = (*OFFSET_PTR(u32, pResAnm, q[i]) >> 24) | 0x100;
     }
 }

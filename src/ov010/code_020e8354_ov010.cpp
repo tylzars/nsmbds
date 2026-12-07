@@ -137,7 +137,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
     u32 verticalPos;
     collider->func_ov000_020a4714();
-    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gFourthKindColliderParams, 0, 0) & 1) != 0) {
+    if ((collider->func_ov000_020a445c(&mPos, &gFourthKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = func_ov000_020a3d68(collider);
         if (object != 0) {
             UnkStruct_02039208 emitterPos;

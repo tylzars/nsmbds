@@ -5,6 +5,7 @@
 extern void HaltWithRegisters(void);
 
 #include "autoload_3/data_0208fe9c.h"
+#include "code_02055adc.h"
 extern u32 (*data_02085338)(u32, u32);
 extern s32 (*data_0208533c)(void);
 extern u32 (*data_02085340)(u32, u32, u32);
@@ -49,7 +50,7 @@ static inline BOOL func_02057520_inline3(NNSiFndArchiveHeader *a, u32 s, u32 v) 
 }
 u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *a, Unk02057268 *b) {
     u32 c;
-    Unk02057268B *d;
+    Unk02057210A *d;
 
     if (func_02057520_inline3(a, 0x4e465452, 0x100)) {
         c = 0;
@@ -64,7 +65,7 @@ u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *a, Unk02057268 *b) {
         b->mUnk_00 = 0;
         return 0;
     }
-    b->mUnk_00 = (Unk02057268B *) ((u8 *) d + 8);
+    b->mUnk_00 = (Unk02057268B *) (d + 1);
     if (c != 0) {
         b->mUnk_00->mUnk_07 = b->mUnk_00->mUnk_06;
         b->mUnk_00->mUnk_06 = 0;
@@ -78,7 +79,7 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
     s32 d;
     s32 e;
 
-    b = (Unk02057210A *) ((u8 *) file + file->mHeaderSize);
+    b = OFFSET_PTR(Unk02057210A, file, file->mHeaderSize);
     e = file->mDataBlocks;
     d = 0;
     if (e <= 0) {
@@ -111,7 +112,7 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
         case 0x43474c50:
             break;
         }
-        b = (Unk02057210A *) ((u8 *) b + b->mUnk_04);
+        b = OFFSET_PTR(Unk02057210A, b, b->mUnk_04);
         d++;
     } while (d < file->mDataBlocks);
 }
@@ -186,12 +187,12 @@ void *NNS_G2dFontGetCharWidthsFromIndex(Unk02057268 *a, u32 b) {
     return &c->mUnk_04;
 }
 
-void *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
+Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
     Unk02057210A *c;
     u16 e;
     u16 d;
 
-    c = (Unk02057210A *) ((u8 *) a + a->mHeaderSize);
+    c = OFFSET_PTR(Unk02057210A, a, a->mHeaderSize);
     d = a->mDataBlocks;
     e = 0;
     while (e < d) {
@@ -199,7 +200,7 @@ void *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
             return c;
         }
         e++;
-        c = (Unk02057210A *) ((u8 *) c + c->mUnk_04);
+        c = OFFSET_PTR(Unk02057210A, c, c->mUnk_04);
     }
     return 0;
 }

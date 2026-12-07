@@ -48,6 +48,7 @@
 #include "ov130/unk_types.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
+#include "registers.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
@@ -156,8 +157,8 @@ void UnkStruct_02126a38::func_ov130_02126fc8() {
 }
 
 void UnkStruct_02126a38::RefreshBg1Scr() {
-    u16 *a = (u16 *) G2_GetBG1ScrPtr();
-    u16 *b = (u16 *) G2S_GetBG1ScrPtr();
+    u16 *a = BG1_SCR_U16();
+    u16 *b = SUB_BG1_SCR_U16();
     s32 v1 = mUnk_6c;
     s32 v2 = 0;
     s32 v3 = 0;
@@ -228,20 +229,20 @@ void UnkStruct_02126a38::RefreshBg1Scr() {
     }
     v4 = mUnk_68;
     if (v4 <= 10) {
-        MIi_CpuClear16(0x103e, (u16 *) G2_GetBG1ScrPtr() + (mUnk_6c * 2 + 4) * 32 + 2, 2);
-        MIi_CpuClear16(0x103e, (u16 *) G2S_GetBG1ScrPtr() + (mUnk_6c * 2 + 4) * 32 + 2, 2);
+        MIi_CpuClear16(0x103e, BG1_SCR_U16() + (mUnk_6c * 2 + 4) * 32 + 2, 2);
+        MIi_CpuClear16(0x103e, SUB_BG1_SCR_U16() + (mUnk_6c * 2 + 4) * 32 + 2, 2);
         return;
     }
     v5 = mUnk_6c;
     if (v5 <= v4 - 10) {
-        u16 *v8 = (u16 *) G2_GetBG1ScrPtr() + 130;
+        u16 *v8 = BG1_SCR_U16() + 130;
         MIi_CpuClear16(0x103e, v8, 2);
-        u16 *v9 = (u16 *) G2S_GetBG1ScrPtr() + 130;
+        u16 *v9 = SUB_BG1_SCR_U16() + 130;
         MIi_CpuClear16(0x103e, v9, 2);
         return;
     }
-    u16 *v8 = (u16 *) G2_GetBG1ScrPtr() + ((v5 - v4 + 10) * 2 + 4) * 32 + 2;
+    u16 *v8 = BG1_SCR_U16() + ((v5 - v4 + 10) * 2 + 4) * 32 + 2;
     MIi_CpuClear16(0x103e, v8, 2);
-    u16 *v9 = (u16 *) G2S_GetBG1ScrPtr() + ((mUnk_6c - mUnk_68 + 10) * 2 + 4) * 32 + 2;
+    u16 *v9 = SUB_BG1_SCR_U16() + ((mUnk_6c - mUnk_68 + 10) * 2 + 4) * 32 + 2;
     MIi_CpuClear16(0x103e, v9, 2);
 }

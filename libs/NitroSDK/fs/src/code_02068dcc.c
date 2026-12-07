@@ -23,6 +23,6 @@ void FSi_ReleaseCommand(FSFile *file, s32 result) {
     file->mLink.mNext = file->mLink.mPrev;
     file->mStat &= ~FILE_STAT_COMMAND_MASK;
     file->mError = result;
-    OS_WakeupThread((OSThreadQueue *)&file->mQueue);
+    OS_WakeupThread(&file->mQueue);
     OS_RestoreInterrupts(enabled);
 }

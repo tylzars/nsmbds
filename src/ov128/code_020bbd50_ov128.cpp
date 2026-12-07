@@ -27,7 +27,7 @@
 
 
 static inline void *func_v32_inline() {
-    return (void *) HW_OBJ_VRAM;
+    return OBJ_VRAM_PTR;
 }
 
 static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
@@ -59,8 +59,8 @@ void UnkStruct_020bbd50::func_v36() {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     void *v1 = LoadFileToHeapAndStoreCache(0xd404);
-    u16 *a = (u16 *) HW_OBJ_VRAM;
-    u16 *b = (u16 *) HW_DB_OBJ_VRAM;
+    u16 *a = OBJ_VRAM_U16;
+    u16 *b = SUB_OBJ_VRAM_U16;
     func_02067258(v1, a + 0x2000);
     func_02067258(v1, b + 0x2000);
     FreeBlockIfNotNull(v1);

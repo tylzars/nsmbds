@@ -98,7 +98,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
 BOOL ModelProjectile::ApplySecondKindContact() {
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
     collider->func_ov000_020a4714();
-    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gSecondKindColliderParams, 0, 0) & 1) != 0) {
+    if ((collider->func_ov000_020a445c(&mPos, &gSecondKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = func_ov000_020a3d68(collider);
         if (func_ov000_02098dd8(mPos.y, collider, collider->mUnk_a7) != 0) {
             return 0;

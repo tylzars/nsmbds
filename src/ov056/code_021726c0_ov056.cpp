@@ -41,10 +41,10 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
         NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
-        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) e1->mData);
+        v2 = OFFSET_PTR(NNSG3dResMdl, v1, e1->mUnk_04);
         v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
         NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
-        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) e2->mData);
+        v4 = OFFSET_PTR(Unk020207f4B, v3, e2->mUnk_04);
         data_ov056_02175940 = v4->mUnk_1c;
     }
     func_02009c64(0x513, 0);

@@ -278,12 +278,12 @@ void TitleMenu::NotifyEndRequested() {
 }
 
 void TitleMenu::LoadMenuTitleSubScreenFiles() {
-    MIi_CpuClearFast(0xc0, (u32 *) HW_DB_OAM, 0x400);
+    MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
     void *a = func_02009c64(0x7a0, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(0x7a1, 0), a);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
-    LoadCompressedFileInto(0x7a4, (void *) HW_DB_OBJ_VRAM);
-    LoadCompressedFileInto(0x779, (void *) HW_DB_OBJ_PLTT);
+    LoadCompressedFileInto(0x7a4, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(0x779, SUB_OBJ_PLTT_PTR);
 }
 
 s32 TitleMenu::AdvanceOnExecute() {
@@ -504,12 +504,12 @@ void TitleMenu::AdvanceState1() {
 }
 
 void TitleMenu::LoadMenuSelectSubScreenFiles() {
-    MIi_CpuClearFast(0xc0, (u32 *) HW_DB_OAM, 0x400);
+    MIi_CpuClearFast(0xc0, SUB_OAM_PTR, 0x400);
     void *a = func_02009c64(0x79d, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(0x79e, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    LoadCompressedFileInto(0x79f, (void *) HW_DB_OBJ_VRAM);
-    LoadCompressedFileInto(0x776, (void *) HW_DB_OBJ_PLTT);
+    LoadCompressedFileInto(0x79f, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(0x776, SUB_OBJ_PLTT_PTR);
     LoadMenuCommonSubObjGraphics();
 }
 
@@ -1958,8 +1958,8 @@ void TitleMenu::ResetButtonRows() {
     void *a = func_02009c64(0x79a, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(0x79b, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    LoadCompressedFileInto(0x79c, (void *) HW_DB_OBJ_VRAM);
-    LoadCompressedFileInto(0x775, (void *) HW_DB_OBJ_PLTT);
+    LoadCompressedFileInto(0x79c, SUB_OBJ_VRAM_PTR);
+    LoadCompressedFileInto(0x775, SUB_OBJ_PLTT_PTR);
     mStep = 1;
     mState4Selected = 0;
     mSlideCounter = 15;
@@ -2855,7 +2855,7 @@ void UnkStruct_020ce048::func_ov009_020ce048() {
         MI_StopDma(1);
         func_01ff8420(1, mUnk_00 == 1 ? mUnk_08 : mUnk_04, (void *) &reg_G2_BG1OFS, 2);
     }
-    u8 *a = (u8 *) G2_GetBG3CharPtr();
+    u8 *a = BG3_CHAR_U8();
     u8 *b = (u8 *) mUnk_0c + data_ov009_020d964c[mUnk_1c];
     MIi_CpuCopy16(b, a + 0x4000, 0x800);
     MIi_CpuCopy16(b + 0x400, a + 0x4800, 0x800);
@@ -2867,10 +2867,10 @@ void Unk020dbbb0::LoadBgGraphics() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xf888;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xb000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0xb408;
-    LoadCompressedFileInto(0x6d, (u8 *) G2_GetBG1CharPtr() + 0x9000);
-    LoadCompressedFileInto(0xb3, (u8 *) G2_GetBG2CharPtr() + 0x3000);
-    LoadCompressedFileInto(0x90, (u8 *) G2_GetBG3CharPtr() + 0x4000);
-    u8 *backgroundTwoScreenPtr = (u8 *) G2_GetBG2ScrPtr();
+    LoadCompressedFileInto(0x6d, BG1_CHAR_U8() + 0x9000);
+    LoadCompressedFileInto(0xb3, BG2_CHAR_U8() + 0x3000);
+    LoadCompressedFileInto(0x90, BG3_CHAR_U8() + 0x4000);
+    u8 *backgroundTwoScreenPtr = BG2_SCR_U8();
     LoadCompressedFileInto(0x121, backgroundTwoScreenPtr + 0x1400);
     LoadCompressedFileInto(0x167, backgroundTwoScreenPtr + 0x400);
     LoadCompressedFileInto(0x144, backgroundTwoScreenPtr + 0x1000);
@@ -2884,7 +2884,7 @@ void Unk020dbbb0::LoadBgGraphics() {
     GX_EndLoadBGExtPltt();
     u16 *loadedBlock = (u16 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     LoadCompressedFileInto(0x1bf, loadedBlock);
-    u8 *backgroundOneScreenPtr = (u8 *) G2_GetBG1ScrPtr();
+    u8 *backgroundOneScreenPtr = BG1_SCR_U8();
     for (s32 i = 0; i < 32; i++) {
         MIi_CpuCopy16(&loadedBlock[i * 64], backgroundOneScreenPtr, 0x40);
         MIi_CpuCopy16(&loadedBlock[i * 64 + 32], backgroundOneScreenPtr + 0x800, 0x40);

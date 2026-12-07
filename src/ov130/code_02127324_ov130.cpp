@@ -71,10 +71,10 @@ s32 UnkStruct_02138904::TryInitOnCreate() {
     GX_LoadBGExtPltt(v1, 0x6000, 0x200);
     GX_EndLoadBGExtPltt();
     FreeBlockIfNotNull(v1);
-    MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
-    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
+    MIi_CpuClear16(0, BG_PLTT_PTR, 2);
+    MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     LoadCompressedFileInto(0xd503, G2_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GX_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
@@ -88,10 +88,10 @@ s32 UnkStruct_02138904::TryInitOnCreate() {
     v1 = LoadFileToHeapAndStoreCache(0xc809);
     GXS_LoadBGPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);
-    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
+    MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     LoadCompressedFileInto(0xc805, G2S_GetBG1ScrPtr());
     LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
-    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
     v1 = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     FreeBlockIfNotNull(v1);

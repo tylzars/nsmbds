@@ -231,14 +231,14 @@ Process *func_ov052_02155d3c(void) {
 void UnkStruct_0215ae64::LoadBgAndObjCharFiles() {
     LoadCompressedFileInto(0xc90d, G2_GetBG2CharPtr());
     LoadCompressedFileInto(0xc90d, G2S_GetBG1CharPtr());
-    LoadCompressedFileInto(0xc920, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc920, SUB_OBJ_VRAM_PTR);
 }
 
 void UnkStruct_0215ae64::func_ov052_02155c9c() {
-    LoadCompressedFileInto(0xc90e, (void *) HW_BG_PLTT);
-    LoadCompressedFileInto(0xc910, (void *) HW_OBJ_PLTT);
-    MIi_CpuCopyFast((const u32 *) HW_BG_PLTT, (u32 *) HW_DB_BG_PLTT, 0xe0);
-    MIi_CpuCopyFast((const u32 *) HW_OBJ_PLTT, (u32 *) HW_DB_OBJ_PLTT, 0x1a0);
+    LoadCompressedFileInto(0xc90e, BG_PLTT_PTR);
+    LoadCompressedFileInto(0xc910, OBJ_PLTT_PTR);
+    MIi_CpuCopyFast(BG_PLTT_PTR, SUB_BG_PLTT_PTR, 0xe0);
+    MIi_CpuCopyFast(OBJ_PLTT_PTR, SUB_OBJ_PLTT_PTR, 0x1a0);
 }
 
 void UnkStruct_0215ae64::LoadBgScreenFiles() {
@@ -248,11 +248,11 @@ void UnkStruct_0215ae64::LoadBgScreenFiles() {
     mSubBg1ScreenData = func_02009c64(0xc912, 1);
     mSubBg1ScreenSize = GetFileUncompressedSize(0xc912);
     MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
-    LoadCompressedFileInto(0xc915, (u8 *) G2S_GetBG1ScrPtr() + 0x800);
-    MI_CpuFill8((u8 *) G2S_GetBG1ScrPtr() + 0x1000, 0, 0x1000);
+    LoadCompressedFileInto(0xc915, SUB_BG1_SCR_U8() + 0x800);
+    MI_CpuFill8(SUB_BG1_SCR_U8() + 0x1000, 0, 0x1000);
     LoadCompressedFileInto(0xc911, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0xc914, (u8 *) G2S_GetBG2ScrPtr() + 0x800);
-    MI_CpuFill8((u8 *) G2S_GetBG2ScrPtr() + 0x1000, 0, 0x1000);
+    LoadCompressedFileInto(0xc914, SUB_BG2_SCR_U8() + 0x800);
+    MI_CpuFill8(SUB_BG2_SCR_U8() + 0x1000, 0, 0x1000);
     LoadCompressedFileInto(0xc90f, G2S_GetBG3ScrPtr());
 }
 
@@ -628,7 +628,7 @@ void UnkStruct_0215ae64::AdvanceRowLevelsAndSelectedRow() {
     }
     if (e != mState) {
         mUnk_144 = 3;
-        MI_CpuCopy8((void *) 0x05000474, (void *) 0x050004b4, 6);
+        MI_CpuCopy8(SUB_BG_PLTT_U8 + 0x74, SUB_BG_PLTT_U8 + 0xb4, 6);
         StartSoundId(0xe9, 0);
     } else if (a != data_ov052_0215c894 || b != data_ov052_0215c88c || c != data_ov052_0215c89c ||
                d != data_ov052_0215c888 || f != mSelectedRow) {
@@ -641,9 +641,9 @@ void UnkStruct_0215ae64::AdvanceRowLevelsAndSelectedRow() {
     }
     if (f != mSelectedRow) {
         if (mSelectedRow == 4) {
-            MI_CpuCopy8((void *) 0x05000454, (void *) 0x050004b4, 6);
+            MI_CpuCopy8(SUB_BG_PLTT_U8 + 0x54, SUB_BG_PLTT_U8 + 0xb4, 6);
         } else if (f == 4) {
-            MI_CpuCopy8((void *) 0x050004ba, (void *) 0x050004b4, 6);
+            MI_CpuCopy8(SUB_BG_PLTT_U8 + 0xba, SUB_BG_PLTT_U8 + 0xb4, 6);
         }
     }
     mUnk_138.mUnk_04 = mUnk_12c.mUnk_04;
@@ -695,7 +695,7 @@ void UnkStruct_0215ae64::func_ov052_02154b64() {
 
 void UnkStruct_0215ae64::func_ov052_02154af4() {
     if (ApproachTargetValueByFraction(&mUnk_12c.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
-        MI_CpuCopy8((void *) 0x050004ba, (void *) 0x050004b4, 6);
+        MI_CpuCopy8(SUB_BG_PLTT_U8 + 0xba, SUB_BG_PLTT_U8 + 0xb4, 6);
         mState = 5;
         func_ov052_02155b00();
     }
@@ -1148,7 +1148,7 @@ void UnkStruct_0215ae64::WriteSubBg2Tiles() {
         a = data_ov052_0215c8a0[1];
         b = data_ov052_0215c8a0[0];
     }
-    u16 *p = (u16 *) G2S_GetBG2ScrPtr() + 0x420;
+    u16 *p = SUB_BG2_SCR_U16() + 0x420;
     s32 i;
     s32 j;
     s32 k;
@@ -1162,7 +1162,7 @@ void UnkStruct_0215ae64::WriteSubBg2Tiles() {
         p += 3;
     }
     s32 c = data_ov052_0215aee8[data_ov052_0215c894];
-    p = (u16 *) G2S_GetBG2ScrPtr() + 0x420 + c * 3;
+    p = SUB_BG2_SCR_U16() + 0x420 + c * 3;
     for (; c < 3; c++) {
         for (j = 0; j < 3; j++) {
             u16 *q = p + j * 32;
@@ -1173,7 +1173,7 @@ void UnkStruct_0215ae64::WriteSubBg2Tiles() {
         }
         p += 3;
     }
-    p = (u16 *) G2S_GetBG2ScrPtr() + 0x43d;
+    p = SUB_BG2_SCR_U16() + 0x43d;
     for (i = 0; i < b; i++) {
         for (j = 0; j < 3; j++) {
             u16 *q = p + j * 32;
@@ -1185,7 +1185,7 @@ void UnkStruct_0215ae64::WriteSubBg2Tiles() {
         p -= 3;
     }
     c = data_ov052_0215aee8[data_ov052_0215c894];
-    p = (u16 *) G2S_GetBG2ScrPtr() + 0x43d - c * 3;
+    p = SUB_BG2_SCR_U16() + 0x43d - c * 3;
     for (; c < 3; c++) {
         for (j = 0; j < 3; j++) {
             u16 *q = p + j * 32;
@@ -1199,7 +1199,7 @@ void UnkStruct_0215ae64::WriteSubBg2Tiles() {
 }
 
 void UnkStruct_0215ae64::func_ov052_02153760() {
-    MIi_CpuCopyFast((const u32 *) 0x05000460, (u32 *) 0x05000440, 0x20);
+    MIi_CpuCopyFast(SUB_BG_PLTT_U8 + 0x60, SUB_BG_PLTT_U8 + 0x40, 0x20);
 }
 
 void InitMainScreenLoadOverlaysAndFiles(void) {

@@ -10,7 +10,8 @@ void NNS_G3dMdlSetMdlFogEnableFlag(NNSG3dResMdl *mdl, u32 matId, s32 flag) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat,
+                      OFFSET_PTR(NNSG3dResDictEntryHeader, entries, entries->mSizeUnit * matId)->mUnk_04);
     if (flag != 0) {
         data->mPolyAttr |= MATERIAL_POLY_FOG_BIT;
     } else {

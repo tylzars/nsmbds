@@ -5,6 +5,7 @@
 #include "code_0205a670.h"
 #include "code_0205a654.h"
 #include "code_0205a6ec.h"
+#include "code_02055adc.h"
 
 extern NNSG3dFuncAnm data_020853e0;
 extern NNSG3dFuncAnm data_020853ec;
@@ -77,7 +78,7 @@ void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMa
     u16 x;
     u16 y;
 
-    p = NNS_G3dGetResDataByName((NNSG3dResDict *) ((u8 *) pTex + pTex->mPlttInfo.mOfsDict), (Unk0205a390K *) pPlttName);
+    p = NNS_G3dGetResDataByName(OFFSET_PTR(NNSG3dResDict, pTex, pTex->mPlttInfo.mOfsDict), (Unk0205a390K *) pPlttName);
     x = pTex->mPlttInfo.mVramKey;
     y = p->mUnk_00;
     if (!(p->mUnk_02 & 1)) {

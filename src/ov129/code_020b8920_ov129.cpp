@@ -83,10 +83,10 @@ void UnkStruct_020b979c::func_v30() {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     void *p = LoadFileToHeapAndStoreCache(0xdb01);
-    u8 *q = (u8 *) HW_OBJ_VRAM;
+    u8 *q = OBJ_VRAM_U8;
     q += 0x4000;
     func_02067258(p, q);
-    q = (u8 *) HW_DB_OBJ_VRAM;
+    q = SUB_OBJ_VRAM_U8;
     q += 0x4000;
     func_02067258(p, q);
     FreeBlockIfNotNull(p);
@@ -326,10 +326,10 @@ void UnkStruct_020b9698::func_v30() {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     void *p = LoadFileToHeapAndStoreCache(0xdb01);
-    u8 *q = (u8 *) HW_OBJ_VRAM;
+    u8 *q = OBJ_VRAM_U8;
     q += 0x4000;
     func_02067258(p, q);
-    q = (u8 *) HW_DB_OBJ_VRAM;
+    q = SUB_OBJ_VRAM_U8;
     q += 0x4000;
     func_02067258(p, q);
     FreeBlockIfNotNull(p);

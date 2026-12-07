@@ -44,7 +44,7 @@ BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 an
     }
 }
 
-BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
+BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
     OamSourceEntry o;
     u32 g;
     u32 h;
@@ -58,8 +58,8 @@ BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f
     g = (d & 3) << 28;
     h = d & 1;
     k = d & 2;
-    l = (s32) (d & 0x30) >> 4;
-    n = (s32) (d & 0xc0) >> 6;
+    l = (d & 0x30) >> 4;
+    n = (d & 0xc0) >> 6;
 
     do {
         if (gSubRemainingEntryCount == 0) {

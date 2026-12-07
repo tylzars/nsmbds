@@ -85,7 +85,7 @@ FSFile *FSi_NextCommand(FSArchive *archive) {
         savedInterrupts = OS_DisableInterrupts();
         file->mStat |= FILE_STAT_STARTED;
         if (((file->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
-            OS_WakeupThread((OSThreadQueue *)&file->mQueue);
+            OS_WakeupThread(&file->mQueue);
             OS_RestoreInterrupts(savedInterrupts);
             return 0;
         }
@@ -103,7 +103,7 @@ FSFile *FSi_NextCommand(FSArchive *archive) {
     if (archive->mFlag & ARCHIVE_FLAG_SUSPEND_REQUESTED) {
         archive->mFlag &= ~ARCHIVE_FLAG_SUSPEND_REQUESTED;
         archive->mFlag |= ARCHIVE_FLAG_SUSPENDED;
-        OS_WakeupThread((OSThreadQueue *)&archive->mStatQ);
+        OS_WakeupThread(&archive->mStatQ);
     }
     OS_RestoreInterrupts(savedInterrupts);
     return 0;
@@ -123,7 +123,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
         savedInterrupts = OS_DisableInterrupts();
         file->mStat |= FILE_STAT_STARTED;
         if (((file->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
-            OS_WakeupThread((OSThreadQueue *)&file->mQueue);
+            OS_WakeupThread(&file->mQueue);
             OS_RestoreInterrupts(savedInterrupts);
             return;
         }
@@ -208,7 +208,7 @@ u32 FSi_SendCommand(FSFile *file, u32 command) {
             return 1;
         }
         do {
-            OS_SleepThread((OSThreadQueue *)&file->mQueue);
+            OS_SleepThread(&file->mQueue);
         } while ((file->mStat & FILE_STAT_STARTED) == 0);
         OS_RestoreInterrupts(savedInterrupts);
     }

@@ -93,7 +93,7 @@ s32 UnkStruct_020e90c0::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     void *objImageData = LoadFileToHeapAndStoreCache(0xd907);
     void *objPaletteData = LoadFileToHeapAndStoreCache(0xd908);
-    func_02067258(objImageData, (u16 *) 0x06400000);
+    func_02067258(objImageData, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteData, 0, 256);
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & 0x43 | 0x218;
     reg_G2S_DB_BG0CNT &= ~0x40;
@@ -116,7 +116,7 @@ s32 UnkStruct_020e90c0::TryInitOnCreate() {
     fileData = LoadFileToHeapAndStoreCache(0xd906);
     GXS_LoadBG2Scr(fileData, 0, 2048);
     FreeBlockIfNotNull(fileData);
-    func_02067258(objImageData, (u16 *) 0x06600000);
+    func_02067258(objImageData, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteData, 0, 256);
     FreeBlockIfNotNull(objImageData);
     FreeBlockIfNotNull(objPaletteData);
@@ -177,7 +177,7 @@ void UnkStruct_020e90c0::ResetForStartCode(s32 isReset) {
     mEntryTimer = 32;
     OpenButton(14, 128, 168, 1, -1, 16);
     void *fileData = LoadFileToHeapAndStoreCache(0xd907);
-    func_02067258(fileData, (u16 *) HW_OBJ_VRAM);
+    func_02067258(fileData, OBJ_VRAM_PTR);
     FreeBlockIfNotNull(fileData);
 }
 
@@ -201,7 +201,7 @@ void UnkStruct_020e90c0::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRo
                 pixelRow = j + (stampCenterRow - halfSize);
                 if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= -0xc0 - gScreenGap && pixelRow >= 0 &&
                     pixelRow < 192) {
-                    rowPtr = (u32 *) ((u8 *) G2S_GetBG0CharPtr() + ((pixelColumn / 8 + pixelRow / 8 * 32) * 32));
+                    rowPtr = (u32 *) (SUB_BG0_CHAR_U8() + ((pixelColumn / 8 + pixelRow / 8 * 32) * 32));
                     rowPtr += pixelRow & 7;
                     MIi_CpuCopy32(rowPtr, &rowBits, 4);
                     rowBits = rowBits & (-1 ^ 15 << (pixelColumn & 7) * 4) | colorIndex << (pixelColumn & 7) * 4;
@@ -752,7 +752,7 @@ void UnkStruct_020e90c0::ReverseAngleIfStrokeNear(s32 roamerIndex) {
         for (s32 j = 0; j < 8; j++) {
             pixelColumn = j + ((mRoamers[roamerIndex].mPosX >> 12) - 4);
             pixelRow = i + ((mRoamers[roamerIndex].mPosY >> 12) - 4);
-            u8 *charBase = (u8 *) G2S_GetBG0CharPtr();
+            u8 *charBase = SUB_BG0_CHAR_U8();
             s32 *tilePtr = (s32 *) ((s32) charBase + ((pixelColumn >> 3) + (pixelRow >> 3 << 5) << 5));
             if ((tilePtr[pixelRow & 7] >> (pixelColumn & 7) * 4 & 15) == 0) {
                 strokeCount++;
@@ -780,7 +780,7 @@ void UnkStruct_020e90c0::TrapIfStrokeAtPoints(s32 roamerIndex) {
     for (s32 i = 0; i < 5; i++) {
         pixelColumn = (mRoamers[roamerIndex].mPosX >> 12) - gTrapPointOffsets[i * 2];
         pixelRow = (mRoamers[roamerIndex].mPosY >> 12) - gTrapPointOffsets[i * 2 + 1];
-        u8 *charBase = (u8 *) G2S_GetBG0CharPtr();
+        u8 *charBase = SUB_BG0_CHAR_U8();
         s32 tileColumn = pixelColumn & 7;
         s32 *tilePtr = (s32 *) (charBase + ((pixelColumn >> 3) + ((vu32) (pixelRow >> 3) << 5) << 5));
         if ((tilePtr[pixelRow & 7] >> tileColumn * 4 & 15) == 0) {
@@ -1506,7 +1506,7 @@ void UnkStruct_020e90c0::AdvanceStopAndLoadImages(s32 dasherIndex) {
     mDashers[dasherIndex].mVelocityY = 0;
     mDashers[dasherIndex].mIsVisible = 0;
     void *fileData = LoadFileToHeapAndStoreCache(0xd909);
-    func_02067258(fileData, (u16 *) HW_OBJ_VRAM);
+    func_02067258(fileData, OBJ_VRAM_PTR);
     mDashers[dasherIndex].mState = 7;
     FreeBlockIfNotNull(fileData);
 }

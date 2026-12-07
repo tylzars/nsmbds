@@ -69,7 +69,7 @@ void UnkStruct_020d4a54::LoadBg2() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 16384);
-    func_02067258(v1, (u8 *) G2_GetBG2CharPtr() + 16384);
+    func_02067258(v1, BG2_CHAR_U8() + 16384);
     func_02067258(v2, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(v3, 96, 416);
     FreeBlockIfNotNull(v1);
@@ -80,7 +80,7 @@ void UnkStruct_020d4a54::LoadBg2() {
 s32 UnkStruct_020d4a54::TryInitOnCreate() {
     void *v1 = LoadFileToHeapAndStoreCache(0xd105);
     void *v2 = LoadFileToHeapAndStoreCache(0xd103);
-    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v1, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v2, 0, 128);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);
@@ -242,7 +242,7 @@ s32 UnkStruct_020d4a54::AdvanceOnExecute() {
     Unk02021bf0 *p = func_02022a04(mUnk_3ce4);
     if (p != NULL) {
         p->mUnk_70 = 16384;
-        ((u8 *) p)[132] = 44;
+        p->mUnk_84 = 44;
     }
     UpdateNumberPopups();
     (this->*mHandlerFunc)();

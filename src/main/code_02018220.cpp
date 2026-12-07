@@ -434,7 +434,7 @@ void Unk02088850::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, 
             AppendGlyph(f.mGlyphIndices[i], *(volatile u8 *) &maskSelect);
         }
         if (destination != 1) {
-            p = (u8 *) HW_OBJ_VRAM + (data_020267d4[slot] << 7);
+            p = OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(gTopLineBuffer + j * 32, p, 0x80);
                 MIi_CpuCopy32(gBottomLineBuffer + j * 32, p + 0x80, 0x80);
@@ -442,7 +442,7 @@ void Unk02088850::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, 
             }
         }
         if (destination != 0) {
-            p = (u8 *) HW_DB_OBJ_VRAM + (data_020267d4[slot] << 7);
+            p = SUB_OBJ_VRAM_U8 + (data_020267d4[slot] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(gTopLineBuffer + j * 32, p, 0x80);
                 MIi_CpuCopy32(gBottomLineBuffer + j * 32, p + 0x80, 0x80);

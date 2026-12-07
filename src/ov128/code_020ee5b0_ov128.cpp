@@ -424,8 +424,8 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    LoadCompressedFileInto(0xdf01, (u8 *) G2_GetBG2CharPtr() + 0x4000);
-    LoadCompressedFileInto(0xdf01, (u8 *) G2S_GetBG2CharPtr() + 0x4000);
+    LoadCompressedFileInto(0xdf01, BG2_CHAR_U8() + 0x4000);
+    LoadCompressedFileInto(0xdf01, SUB_BG2_CHAR_U8() + 0x4000);
     LoadCompressedFileInto(0xdf00, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(0xdf00, G2S_GetBG3ScrPtr());
     data_0208b594 |= 12;
@@ -436,8 +436,8 @@ s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     GXS_LoadBGPltt(v1, 256, 256);
     FreeBlockIfNotNull(v1);
     u8 *v2 = (u8 *) LoadFileToHeapAndStoreCache(0xdf03);
-    func_02067258(v2, (u16 *) HW_OBJ_VRAM);
-    func_02067258(v2, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v2, OBJ_VRAM_PTR);
+    func_02067258(v2, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(v2);
     void *v3 = LoadFileToHeapAndStoreCache(0xdf04);
     FlushCacheRangeOrAll(v3, 256);
@@ -1206,41 +1206,40 @@ void UnkStruct_020ee5b0::WriteTileRow(s32 row, s32 half) {
     if (half == 1) {
         s32 rowOffset = (row & 15) * 64;
         for (s32 i = 0; i < 16; i++) {
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + rowOffset + i * 2,
-                                       gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + rowOffset + i * 2 + 1,
+            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2, gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
+            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2 + 1,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + rowOffset + i * 2 + 32,
+            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2 + 32,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + rowOffset + i * 2 + 33,
+            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2 + 33,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + rowOffset + i * 2,
-                                       gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + rowOffset + i * 2 + 1,
+            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2, gTileEntries[mTileKinds[i][row]].mTopLeft,
+                                       2);
+            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 1,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + rowOffset + i * 2 + 32,
+            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 32,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + rowOffset + i * 2 + 33,
+            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 33,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
         }
     } else {
         s32 rowOffset = (row & 15) * 64;
         for (s32 i = 0; i < 16; i++) {
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1024) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((BG2_SCR_U16() + 1024) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1025) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((BG2_SCR_U16() + 1025) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1056) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((BG2_SCR_U16() + 1056) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1057) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((BG2_SCR_U16() + 1057) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1024) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1024) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1025) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1025) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1056) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1056) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1057) + rowOffset + i * 2,
+            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1057) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
         }
     }

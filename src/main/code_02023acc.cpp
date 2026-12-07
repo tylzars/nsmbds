@@ -30,7 +30,7 @@ void InitDisplayAndG3x(void) {
     MIi_CpuClearFast(0, (u32 *) 0x06800000, 0xa4000);
     GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (u32 *) 0x07000000, 0x400);
-    MIi_CpuClearFast(0, (u32 *) HW_BG_PLTT, 0x400);
+    MIi_CpuClearFast(0, BG_PLTT_PTR, 0x400);
     gSceneHooks = 0;
     gActiveObjectFade = 0;
     data_0208b5dc = 0;

@@ -129,6 +129,30 @@
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
+#define BG0_CHAR_U8() ((u8 *) G2_GetBG0CharPtr())
+#define BG0_SCR_U16() ((u16 *) G2_GetBG0ScrPtr())
+#define BG0_SCR_U8() ((u8 *) G2_GetBG0ScrPtr())
+#define BG1_CHAR_U8() ((u8 *) G2_GetBG1CharPtr())
+#define BG1_SCR_U16() ((u16 *) G2_GetBG1ScrPtr())
+#define BG1_SCR_U8() ((u8 *) G2_GetBG1ScrPtr())
+#define BG2_CHAR_U8() ((u8 *) G2_GetBG2CharPtr())
+#define BG2_SCR_U16() ((u16 *) G2_GetBG2ScrPtr())
+#define BG2_SCR_U8() ((u8 *) G2_GetBG2ScrPtr())
+#define BG3_CHAR_U8() ((u8 *) G2_GetBG3CharPtr())
+#define BG3_SCR_U16() ((u16 *) G2_GetBG3ScrPtr())
+#define BG3_SCR_U8() ((u8 *) G2_GetBG3ScrPtr())
+#define BG_PLTT_PTR ((void *) HW_BG_PLTT)
+#define BG_PLTT_U8 ((u8 *) HW_BG_PLTT)
+#define BG_PLTT_VU16 ((vu16 *) HW_BG_PLTT)
+#define SUB_BG_PLTT_PTR ((void *) HW_DB_BG_PLTT)
+#define SUB_BG_PLTT_U8 ((u8 *) HW_DB_BG_PLTT)
+#define SUB_BG_PLTT_VU16 ((vu16 *) HW_DB_BG_PLTT)
+#define SUB_OAM_PTR ((void *) HW_DB_OAM)
+#define SUB_OBJ_PLTT_PTR ((void *) HW_DB_OBJ_PLTT)
+#define SUB_OBJ_PLTT_U8 ((u8 *) HW_DB_OBJ_PLTT)
+#define SUB_OBJ_VRAM_PTR ((void *) HW_DB_OBJ_VRAM)
+#define SUB_OBJ_VRAM_U16 ((u16 *) HW_DB_OBJ_VRAM)
+#define SUB_OBJ_VRAM_U8 ((u8 *) HW_DB_OBJ_VRAM)
 #define HW_BG_PLTT 0x05000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
 #define HW_DB_BG_PLTT 0x05000400
@@ -137,6 +161,11 @@
 #define HW_DB_OBJ_VRAM 0x06600000
 #define HW_OBJ_PLTT 0x05000200
 #define HW_OBJ_VRAM 0x06400000
+#define OBJ_PLTT_PTR ((void *) HW_OBJ_PLTT)
+#define OBJ_PLTT_U8 ((u8 *) HW_OBJ_PLTT)
+#define OBJ_VRAM_PTR ((void *) HW_OBJ_VRAM)
+#define OBJ_VRAM_U16 ((u16 *) HW_OBJ_VRAM)
+#define OBJ_VRAM_U8 ((u8 *) HW_OBJ_VRAM)
 #define PAD_DETECT_FOLD_MASK 0x8000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_CP_SQRTCNT_BUSY_MASK 0x8000
@@ -148,3 +177,17 @@
 #define REG_G3X_DISP3DCNT_GO_MASK 0x2000
 #define REG_G3X_DISP3DCNT_RO_MASK 0x1000
 #define REG_G3X_DISP3DCNT_THS_MASK 0x0002
+#define SUB_BG0_CHAR_U8() ((u8 *) G2S_GetBG0CharPtr())
+#define SUB_BG0_SCR_U16() ((u16 *) G2S_GetBG0ScrPtr())
+#define SUB_BG0_SCR_U8() ((u8 *) G2S_GetBG0ScrPtr())
+#define SUB_BG1_CHAR_U8() ((u8 *) G2S_GetBG1CharPtr())
+#define SUB_BG1_SCR_U16() ((u16 *) G2S_GetBG1ScrPtr())
+#define SUB_BG1_SCR_U8() ((u8 *) G2S_GetBG1ScrPtr())
+#define SUB_BG2_CHAR_U8() ((u8 *) G2S_GetBG2CharPtr())
+#define SUB_BG2_SCR_U16() ((u16 *) G2S_GetBG2ScrPtr())
+#define SUB_BG2_SCR_U8() ((u8 *) G2S_GetBG2ScrPtr())
+#define SUB_BG3_CHAR_U32() ((u32 *) G2S_GetBG3CharPtr())
+#define SUB_BG3_CHAR_U8() ((u8 *) G2S_GetBG3CharPtr())
+#define SUB_BG3_SCR_U16() ((u16 *) G2S_GetBG3ScrPtr())
+#define SUB_BG3_SCR_U32() ((u32 *) G2S_GetBG3ScrPtr())
+#define SUB_BG3_SCR_U8() ((u8 *) G2S_GetBG3ScrPtr())

@@ -193,7 +193,7 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1410;
     void *bg2Chars = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(bg2Chars, (u8 *) G2_GetBG2CharPtr() + 0x4000);
+    func_02067258(bg2Chars, BG2_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(bg2Chars);
     void *bg2Palette = LoadFileToHeapAndStoreCache(0xd705);
     GX_LoadBGPltt(bg2Palette, 64, 32);
@@ -201,14 +201,14 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     MIi_CpuClear16(0x23e1, G2_GetBG2ScrPtr(), 2048);
     void *objChars = LoadFileToHeapAndStoreCache(0xd707);
     void *objPalette = LoadFileToHeapAndStoreCache(0xd708);
-    func_02067258(objChars, (u16 *) 0x6400000);
+    func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 256);
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
     void *subBg2Chars = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(subBg2Chars, (u8 *) G2S_GetBG2CharPtr() + 0x4000);
+    func_02067258(subBg2Chars, SUB_BG2_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(subBg2Chars);
     void *subBg2Palette = LoadFileToHeapAndStoreCache(0xd705);
     GXS_LoadBGPltt(subBg2Palette, 480, 32);
@@ -222,7 +222,7 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     void *subBg3Screen = LoadFileToHeapAndStoreCache(0xd703);
     MIi_CpuClear16(0xf3e1, G2S_GetBG3ScrPtr(), 2048);
     FreeBlockIfNotNull(subBg3Screen);
-    func_02067258(objChars, (u16 *) 0x6600000);
+    func_02067258(objChars, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPalette, 0, 256);
     FreeBlockIfNotNull(objChars);
     FreeBlockIfNotNull(objPalette);
@@ -476,10 +476,10 @@ void UnkStruct_020e7260::RefreshTargetKindAndTiles() {
         mTargetKind = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3) >> 15;
     }
     for (s32 i = 0; i < 8; i++) {
-        u16 *destTile = (u16 *) ((u8 *) G2_GetBG3ScrPtr() + 472) + i * 32;
+        u16 *destTile = BG3_SCR_U16() + 236 + i * 32;
         u16 sourceTile = gMultiTargetKindTileIndices[mTargetKind] + i * 32;
         for (s32 j = 0; j < 8; j++) {
-            MIi_CpuClear16(((u16 *) G2_GetBG3ScrPtr())[sourceTile], destTile, 2);
+            MIi_CpuClear16(BG3_SCR_U16()[sourceTile], destTile, 2);
             sourceTile++;
             destTile++;
         }
@@ -1293,8 +1293,8 @@ void UnkStruct_020e7260::DrawCurtains() {
             s32 curtainVertical = mCurtains[curtainIndex].mPosY >> 12;
             Unk02099f14B *imageList = *(Unk02099f14B **) &data_ov127_020b39f0;
             for (;;) {
-                Unk02099f14A *drawnImage = (Unk02099f14A *) DrawScaledEntryOnUpper(
-                    imageList, curtainHorizontal, curtainVertical, -1, 1, (void *) 0x1000, 0);
+                Unk02099f14A *drawnImage = (Unk02099f14A *) DrawScaledEntryOnUpper(imageList, curtainHorizontal,
+                                                                                   curtainVertical, -1, 1, 0x1000, 0);
                 if (drawnImage != 0) {
                     u32 v6 = (drawnImage->mUnk_04 << 16) >> 28;
                     drawnImage->mUnk_00 = (drawnImage->mUnk_00 & ~0xc00) | 0x800;

@@ -96,7 +96,7 @@ void NNS_GfdGetFrmPlttVramState(u32 *a);
 s32 NNS_GfdFreeFrmPlttVram(void);
 u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom);
 void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault);
-void *FindPartByTag(NNSiFndArchiveHeader *a, u32 b);
+Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b);
 void *NNS_G2dFontGetCharWidthsFromIndex(Unk02057268 *a, u32 b);
 u16 NNS_G2dFontFindGlyphIndex(Unk02057268 *a, u32 b);
 void NNS_G2dFontInitUTF16(Unk02057268 *a, void *b);

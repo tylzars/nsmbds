@@ -106,10 +106,10 @@ void func_0201739c(void) {
     reg_G2S_DB_BLDCNT = 0;
     reg_GX_DISPCNT &= ~0xe000;
     reg_GXS_DB_DISPCNT &= ~0xe000;
-    MIi_CpuClear16(0x3def, (void *) (HW_OBJ_PLTT + 0x1c), 2);
-    MIi_CpuClear16(0x7fff, (void *) (HW_OBJ_PLTT + 0x1e), 2);
-    MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
-    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
+    MIi_CpuClear16(0x3def, OBJ_PLTT_U8 + 0x1c, 2);
+    MIi_CpuClear16(0x7fff, OBJ_PLTT_U8 + 0x1e, 2);
+    MIi_CpuClear16(0, BG_PLTT_PTR, 2);
+    MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     data_0208adbc->func_020180c0(2);
     v = func_02017274_inline() ? 0x13 : 0x12;
     data_0208adbc->func_02017bb0(&v);

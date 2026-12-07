@@ -25,7 +25,7 @@
 #include "code_02067258.h"
 
 static inline u8 *func_ov129_020d87a0_inline() {
-    return (u8 *) HW_DB_OBJ_VRAM;
+    return SUB_OBJ_VRAM_U8;
 }
 
 s32 gMultiValueWeights[6] = {5, 5, 5, 5, 5, 5};
@@ -86,9 +86,9 @@ s32 UnkStruct_020d9000::TryInitOnCreate() {
     data_0208b590 = 24;
     void *objCharsFile = LoadFileToHeapAndStoreCache(0xcd14);
     void *objPaletteFile = LoadFileToHeapAndStoreCache(0xcd07);
-    func_02067258(objCharsFile, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objCharsFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
-    func_02067258(objCharsFile, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(objCharsFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
     FreeBlockIfNotNull(objCharsFile);
     FreeBlockIfNotNull(objPaletteFile);

@@ -111,9 +111,9 @@ BOOL ModelProjectile::ApplyThirdKindContact() {
         angle = -angle;
     }
     if ((u32) (angle - 0x2000) <= 0x4000) {
-        colliderBits = collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121e0c, 0, 0);
+        colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121e0c, 0, 0);
     } else {
-        colliderBits = collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &data_ov010_02121e28, 0, 0);
+        colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121e28, 0, 0);
     }
     if ((colliderBits & 1) != 0) {
         SlotPlayer *object = func_ov000_020a3d68(collider);

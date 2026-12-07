@@ -32,8 +32,8 @@ s32 UnkStruct_020d0eac::TryInitOnCreate() {
     LoadMainAndSubBg3();
     u8 *v1 = (u8 *) LoadFileToHeapAndStoreCache(0xd006);
     void *v2 = LoadFileToHeapAndStoreCache(0xd007);
-    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
-    func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v1, OBJ_VRAM_PTR);
+    func_02067258(v1, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v2, 0, 192);
     GX_LoadOBJPltt(v2, 0, 192);
     FreeBlockIfNotNull(v1);

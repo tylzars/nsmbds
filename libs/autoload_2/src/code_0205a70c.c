@@ -1,6 +1,7 @@
 #include "code_0205a70c.h"
 #include "code_01ffc9dc.h"
 #include "code_01ffaa50.h"
+#include "code_02055adc.h"
 
 void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
     u32 i = frame >> 12;
@@ -191,7 +192,7 @@ void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jnt
     p5 = (u8 *) jntAnm + jntAnm->mOfsRot3;
     fl = desc->mUnk_00;
     p4 = (u8 *) jntAnm + jntAnm->mOfsRot5;
-    p8 = (u16 *) ((u8 *) jntAnm + desc->mUnk_04);
+    p8 = OFFSET_PTR(u16, jntAnm, desc->mUnk_04);
     if (i == n) {
         if (fl & 0xc0000000) {
             if (fl & 0x40000000) {
@@ -287,9 +288,9 @@ L3:
 }
 
 void *func_0205a70c(Unk0205a70c *a, u32 b) {
-    Unk0205a70cB *p = (Unk0205a70cB *) ((u8 *) a + *(s32 *) ((u8 *) a + a->mUnk_0c));
-    Unk0205a390E *d = (Unk0205a390E *) ((u8 *) &p->mUnk_08 + p->mUnk_08.mOfsEntry);
-    s32 *e = (s32 *) ((u8 *) (d + 1) + d->mUnk_00 * b);
+    Unk0205a70cB *p = OFFSET_PTR(Unk0205a70cB, a, *OFFSET_PTR(s32, a, a->mUnk_0c));
+    Unk0205a390E *d = OFFSET_PTR(Unk0205a390E, &p->mUnk_08, p->mUnk_08.mOfsEntry);
+    s32 *e = OFFSET_PTR(s32, (d + 1), d->mUnk_00 * b);
 
     if (e != 0) {
         return (u8 *) p + *e;

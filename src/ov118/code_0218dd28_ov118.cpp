@@ -74,8 +74,8 @@ Process *func_ov118_0218ecbc(void) {
 }
 
 s32 WTurntable::TryCreateModelsOrLocateTex() {
-    void *v1 = FindSlotFileData(0x608);
-    return mWTurntableNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x608);
+    return mWTurntableNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
 }
 
 s32 WTurntable::Release() {

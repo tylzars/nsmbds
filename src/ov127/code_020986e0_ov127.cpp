@@ -15,6 +15,7 @@
 #include "code_02060e68.h"
 #include "code_02060f04.h"
 #include "code_02066e98.h"
+#include "registers.h"
 
 const u8 gDrawingBgPalette[32] = {0, 0, 0, 0, 0xff, 0x7f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                   0, 0, 0, 0, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -245,27 +246,27 @@ void UnkStruct_02099be0::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 palette
         switch (mDrawingBgIndex) {
             case 0:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG0ScrPtr() + i, screenEntry, 2);
+                    func_ov127_020992bc_inline(BG0_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG0ScrPtr() + i, screenEntry, 2);
+                func_ov127_020992bc_inline(SUB_BG0_SCR_U16() + i, screenEntry, 2);
                 break;
             case 1:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG1ScrPtr() + i, screenEntry, 2);
+                    func_ov127_020992bc_inline(BG1_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG1ScrPtr() + i, screenEntry, 2);
+                func_ov127_020992bc_inline(SUB_BG1_SCR_U16() + i, screenEntry, 2);
                 break;
             case 2:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG2ScrPtr() + i, screenEntry, 2);
+                    func_ov127_020992bc_inline(BG2_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG2ScrPtr() + i, screenEntry, 2);
+                func_ov127_020992bc_inline(SUB_BG2_SCR_U16() + i, screenEntry, 2);
                 break;
             case 3:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline((u16 *) G2_GetBG3ScrPtr() + i, screenEntry, 2);
+                    func_ov127_020992bc_inline(BG3_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline((u16 *) G2S_GetBG3ScrPtr() + i, screenEntry, 2);
+                func_ov127_020992bc_inline(SUB_BG3_SCR_U16() + i, screenEntry, 2);
                 break;
             default:
                 return;
@@ -435,19 +436,19 @@ void UnkStruct_02099be0::StampLinePoint(s32 centerColumn, s32 centerRow, s32 col
                 }
                 switch (mDrawingBgIndex) {
                     case 0:
-                        charPtr = (u8 *) G2_GetBG0CharPtr();
+                        charPtr = BG0_CHAR_U8();
                         break;
 
                     case 1:
-                        charPtr = (u8 *) G2_GetBG1CharPtr();
+                        charPtr = BG1_CHAR_U8();
                         break;
 
                     case 2:
-                        charPtr = (u8 *) G2_GetBG2CharPtr();
+                        charPtr = BG2_CHAR_U8();
                         break;
 
                     case 3:
-                        charPtr = (u8 *) G2_GetBG3CharPtr();
+                        charPtr = BG3_CHAR_U8();
                         break;
 
                     default:
@@ -461,19 +462,19 @@ void UnkStruct_02099be0::StampLinePoint(s32 centerColumn, s32 centerRow, s32 col
                 }
                 switch (mDrawingBgIndex) {
                     case 0:
-                        charPtr = (u8 *) G2S_GetBG0CharPtr();
+                        charPtr = SUB_BG0_CHAR_U8();
                         break;
 
                     case 1:
-                        charPtr = (u8 *) G2S_GetBG1CharPtr();
+                        charPtr = SUB_BG1_CHAR_U8();
                         break;
 
                     case 2:
-                        charPtr = (u8 *) G2S_GetBG2CharPtr();
+                        charPtr = SUB_BG2_CHAR_U8();
                         break;
 
                     case 3:
-                        charPtr = (u8 *) G2S_GetBG3CharPtr();
+                        charPtr = SUB_BG3_CHAR_U8();
                         break;
 
                     default:

@@ -33,7 +33,7 @@ NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **
     }
     s = NNS_G3dGetMdlSet(a);
     e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
+    m = OFFSET_PTR(NNSG3dResMdl, s, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04);
     *c = NNS_G3dGetTex(a);
     return m;
 }
@@ -139,7 +139,7 @@ void UnkStruct_02019948::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b,
 NNSG3dResMatData *UnkStruct_02019948::func_0201980c(u32 a) {
     NNSG3dResMat *m = OFFSET_PTR(NNSG3dResMat, mUnk_58, mUnk_58->mOfsMat);
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
-    return OFFSET_PTR(NNSG3dResMatData, m, *(u32 *) (e->mData + e->mSizeUnit * a));
+    return OFFSET_PTR(NNSG3dResMatData, m, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * a)->mUnk_04);
 }
 
 NNSG3dResMat *UnkStruct_02019948::func_020197fc() {
@@ -160,7 +160,8 @@ s32 UnkStruct_02019948::GetNodeIndexByName(u8 *a) {
 
 BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
-    s32 v = (*(u16 *) OFFSET_PTR(u8, a, *(u32 *) (e->mData + e->mSizeUnit * b)) & 0xf800) >> 11;
+    s32 v =
+        (*(u16 *) OFFSET_PTR(u8, a, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04) & 0xf800) >> 11;
     s32 w;
     if (v == 31) {
         return 0;
@@ -193,7 +194,8 @@ BOOL UnkStruct_02019948::TryGetNodePosition(s32 a, UnkStruct_02039208 *b) {
 BOOL UnkStruct_02019948::TryRestoreNodeMatrix(s32 a) {
     NNSG3dResDict *d = &mUnk_58->mNodeInfo;
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
-    s32 v = (*(u16 *) OFFSET_PTR(u8, d, *(u32 *) (e->mData + e->mSizeUnit * a)) & 0xf800) >> 11;
+    s32 v =
+        (*(u16 *) OFFSET_PTR(u8, d, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * a)->mUnk_04) & 0xf800) >> 11;
     s32 w;
     if (v == 31) {
         return 0;

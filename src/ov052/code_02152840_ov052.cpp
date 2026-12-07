@@ -71,7 +71,7 @@ s32 UnkStruct_0215b5d0::TryInitOnCreate() {
     GXS_LoadBGPltt(data_ov052_0215c880, 0, 2);
     data_02085e0c = 1;
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0xc00a078e, 0);
-    LoadCompressedFileInto(0xc009078d, (void *) 0x6400000);
+    LoadCompressedFileInto(0xc009078d, OBJ_VRAM_PTR);
     LoadMainObjPalette(0xc015075e, 0, 1);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetGraphicsMode(0);

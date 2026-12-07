@@ -60,10 +60,10 @@ void LoadNetNokonokoNsbmdAndTexPlttBase(void) {
     }
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v);
     NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) e1->mData);
+    m = OFFSET_PTR(NNSG3dResMdl, s, e1->mUnk_04);
     t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
     NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) e2->mData);
+    x = OFFSET_PTR(Unk020207f4B, t, e2->mUnk_04);
     gNetNokonokoTexPlttBase = x->mUnk_1c;
 }
 

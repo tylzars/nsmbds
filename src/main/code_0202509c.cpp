@@ -71,7 +71,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     p = LoadFileToHeapAndStoreCache(0xc80d);
     n = *(u32 *) p >> 8;
     func_02067258(p, G2_GetBG3CharPtr());
-    q = (u32 *) G2S_GetBG3CharPtr();
+    q = SUB_BG3_CHAR_U32();
     MIi_CpuCopyFast(G2_GetBG3CharPtr(), q, n);
     FreeBlockIfNotNull(p);
     p = LoadFileToHeapAndStoreCache(0xc809);
@@ -83,10 +83,10 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     p = LoadFileToHeapAndStoreCache(0xc807);
     n = *(u32 *) p >> 8;
     func_02067258(p, G2_GetBG3ScrPtr());
-    q = (u32 *) G2S_GetBG3ScrPtr();
+    q = SUB_BG3_SCR_U32();
     MIi_CpuCopyFast(G2_GetBG3ScrPtr(), q, n);
     FreeBlockIfNotNull(p);
-    LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
     p = LoadFileToHeapAndStoreCache(0xc80a);
     GXS_LoadOBJPltt(p, 0, 0x200);
     FreeBlockIfNotNull(p);
@@ -111,7 +111,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     mState = 0;
     gObjectFade.mUnk_0c = 0x7fff;
     InitTextRendering();
-    SetupTextTargetsAndClearMap((u8 *) G2_GetBG0CharPtr(), 0, 15, (u16 *) G2_GetBG0ScrPtr(), 0x264, 24, 4);
+    SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 0x264, 24, 4);
     RenderTextToScreenMap(0x97, 0, 0, 1, 0);
     mTimer = 180;
     mStateCounter = 0;

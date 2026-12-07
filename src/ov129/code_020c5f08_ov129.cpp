@@ -131,8 +131,8 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
     reg_G2S_DB_BLDCNT = 0;
     data_0208b594 = data_0208b594 | 9;
     data_0208b590 = data_0208b590 | 9;
-    LoadCompressedFileInto(0xe200, (void *) HW_OBJ_VRAM);
-    LoadCompressedFileInto(0xe200, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xe200, OBJ_VRAM_PTR);
+    LoadCompressedFileInto(0xe200, SUB_OBJ_VRAM_PTR);
     loadedFile = LoadFileToHeapAndStoreCache(0xe201);
     GX_LoadOBJPltt(loadedFile, 0, 0x100);
     GXS_LoadOBJPltt(loadedFile, 0, 0x100);
@@ -483,12 +483,12 @@ void UnkStruct_020c5f08::SaveBg0CharsOfCurrentPlayer() {
 }
 
 void UnkStruct_020c5f08::SaveSubBg0Chars() {
-    u8 *savedChars = (u8 *) G2S_GetBG0CharPtr() + 0x6000;
+    u8 *savedChars = SUB_BG0_CHAR_U8() + 0x6000;
     MIi_CpuCopy16(G2S_GetBG0CharPtr(), (void *) savedChars, 0x6000);
 }
 
 void UnkStruct_020c5f08::SaveMainBg0Chars() {
-    u8 *savedChars = (u8 *) G2_GetBG0CharPtr() + 0xc000;
+    u8 *savedChars = BG0_CHAR_U8() + 0xc000;
     MIi_CpuCopy16(G2_GetBG0CharPtr(), (void *) savedChars, 0x6000);
 }
 
@@ -509,13 +509,13 @@ void UnkStruct_020c5f08::RestoreBg0CharsOfCurrentPlayer() {
 }
 
 void UnkStruct_020c5f08::RestoreSubBg0Chars() {
-    u8 *bg0Chars = (u8 *) G2S_GetBG0CharPtr();
-    MIi_CpuCopy16((u8 *) G2S_GetBG0CharPtr() + 0x6000, (void *) bg0Chars, 0x6000);
+    u8 *bg0Chars = SUB_BG0_CHAR_U8();
+    MIi_CpuCopy16(SUB_BG0_CHAR_U8() + 0x6000, (void *) bg0Chars, 0x6000);
 }
 
 void UnkStruct_020c5f08::RestoreMainBg0Chars() {
-    u8 *bg0Chars = (u8 *) G2_GetBG0CharPtr();
-    MIi_CpuCopy16((u8 *) G2_GetBG0CharPtr() + 0xc000, (void *) bg0Chars, 0x6000);
+    u8 *bg0Chars = BG0_CHAR_U8();
+    MIi_CpuCopy16(BG0_CHAR_U8() + 0xc000, (void *) bg0Chars, 0x6000);
 }
 
 void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {

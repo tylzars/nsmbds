@@ -224,7 +224,7 @@ static inline s32 func_ov010_020f40d0_inline(UnkStruct_020391e8 *e) {
 
 s32 FillQuadGrid(void *grid, s32 value) {
     s32 *cell;
-    for (cell = (s32 *) grid; cell < (s32 *) ((u8 *) grid + 0x9a0); cell++) {
+    for (cell = (s32 *) grid; cell < (s32 *) grid + 0x268; cell++) {
         *cell = value;
     }
     return value;

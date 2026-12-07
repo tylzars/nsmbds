@@ -49,13 +49,13 @@ void LoadSubBg2Graphics(void) {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf04;
     LoadCompressedFileInto(0x770, G2S_GetBG2CharPtr());
     LoadCompressedFileInto(0x772, G2S_GetBG2ScrPtr());
-    LoadCompressedFileInto(0x771, (void *) (HW_DB_BG_PLTT + 0x1a0));
+    LoadCompressedFileInto(0x771, SUB_BG_PLTT_U8 + 0x1a0);
 }
 
 void LoadMenuCommonSubObjGraphics(void) {
-    u8 *a = (u8 *) HW_DB_OBJ_VRAM;
+    u8 *a = SUB_OBJ_VRAM_U8;
     LoadCompressedFileInto(0x773, a + 0x2140);
-    LoadCompressedFileInto(0x774, (void *) (HW_DB_OBJ_PLTT + 0x1c0));
+    LoadCompressedFileInto(0x774, SUB_OBJ_PLTT_U8 + 0x1c0);
 }
 
 void Load1PGameInTenPalette(void) {
@@ -103,15 +103,15 @@ void LoadSubObjGraphicsFiles(void) {
 void Upload1PGameInSubObjGraphics(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x785);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x784);
-    MIi_CpuCopyFast(data_ov000_020cbfd4, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfc8);
-    MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
+    MIi_CpuCopyFast(data_ov000_020cbfd4, SUB_OBJ_VRAM_PTR, data_ov000_020cbfc8);
+    MIi_CpuCopyFast(data_ov000_020cbfdc, SUB_OBJ_PLTT_PTR, data_ov000_020cbfe0);
 }
 
 void UploadMenuOptionSubObjGraphics(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x79b);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x79a);
-    MIi_CpuCopyFast(data_ov000_020cbff0, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfcc);
-    MIi_CpuCopyFast(data_ov000_020cbfd8, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfd0);
+    MIi_CpuCopyFast(data_ov000_020cbff0, SUB_OBJ_VRAM_PTR, data_ov000_020cbfcc);
+    MIi_CpuCopyFast(data_ov000_020cbfd8, SUB_OBJ_PLTT_PTR, data_ov000_020cbfd0);
 }
 
 void UploadSubObjGraphicsAndPalette(void) {
@@ -119,7 +119,7 @@ void UploadSubObjGraphicsAndPalette(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x77e);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x77d);
     GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
-    MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
+    MIi_CpuCopyFast(data_ov000_020cbfdc, SUB_OBJ_PLTT_PTR, data_ov000_020cbfe0);
 }
 
 void UnkStruct_020bdc78::func_ov000_020bd1c0(s32 b) {
@@ -179,7 +179,7 @@ void TileMapView::LoadBgCharFiles() {
     u8 *p;
     u16 b;
 
-    p = (u8 *) G2_GetBG2CharPtr();
+    p = BG2_CHAR_U8();
     b = data_ov000_020cacbc;
     if (b != 0xffff) {
         if (data_ov000_020c9584[b] != 0x7a5) {
@@ -187,7 +187,7 @@ void TileMapView::LoadBgCharFiles() {
         }
         func_ov000_020b84cc(this, b);
     }
-    p = (u8 *) G2_GetBG1CharPtr();
+    p = BG1_CHAR_U8();
     b = data_0208b168[0]->mUnk_06;
     if (b != 0xffff) {
         if (data_ov000_020c9454[b] != 0x7a5) {
@@ -195,7 +195,7 @@ void TileMapView::LoadBgCharFiles() {
         }
         func_ov000_020b84cc(this, b);
     }
-    p = (u8 *) G2_GetBG3CharPtr();
+    p = BG3_CHAR_U8();
     b = data_0208b168[0]->mUnk_12;
     if (b == 0xffff) {
         return;
@@ -270,7 +270,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
         func_0204c0ac(gSecondPaletteTable);
         gSecondPaletteTable = NULL;
     }
-    p = (u8 *) G2_GetBG2ScrPtr();
+    p = BG2_SCR_U8();
     e = (Unk020bc67cA *) data_0208b168[2];
     b = e->mUnk_04;
     if (b != 0xffff && data_ov000_020c9a44[b] != 0x7a5) {
@@ -324,7 +324,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
 
     w = gCurrentSlot;
     v1 = (u8 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
-    d = (u8 *) G2_GetBG1ScrPtr();
+    d = BG1_SCR_U8();
     e = (Unk020bc67cA *) data_0208b168[2];
     for (i = 0; i < gTableRecordCounts[2]; i++, e++) {
         if (e->mUnk_02 != 0xffff && e->mUnk_0c != 0xffff) {
@@ -343,7 +343,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
         }
     }
     mBg3Layers[(u32) w].mUnk_04 = ((Unk0201f2e0 *) func_0201f220(func_0201f0f4(gSlotEntries[w]->mUnk_12)))->mUnk_0c;
-    v2 = (u8 *) G2_GetBG3ScrPtr();
+    v2 = BG3_SCR_U8();
     g = (Unk020bc67cA *) data_0208b168[4];
     for (i = 0; i < gTableRecordCounts[4]; g++, i++) {
         z = g->mUnk_02;
@@ -362,7 +362,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
                     if (data_ov000_020cad5c[w] == 0) {
                         data_ov000_020cad5c[w] = (u8 *) func_0204c0c4(0x1000);
                     }
-                    v2 = (u8 *) G2_GetBG3ScrPtr();
+                    v2 = BG3_SCR_U8();
                     if (((s32) (t & 0xf0)) == 0x40) {
                         MIi_CpuCopy16(v2 + 0x1000, data_ov000_020cad5c[w], 0x1000);
                     } else {
@@ -378,7 +378,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
                 if (data_ov000_020cad5c[w] == 0) {
                     data_ov000_020cad5c[w] = (u8 *) func_0204c0c4(0x1000);
                 }
-                v2 = (u8 *) G2_GetBG3ScrPtr();
+                v2 = BG3_SCR_U8();
                 MIi_CpuCopy16(v2 + 0x1000, data_ov000_020cad5c[w], 0x1000);
             }
         }
@@ -753,7 +753,7 @@ s32 UnkStruct_020ba98c::TryInitOnCreate() {
     func_ov000_020af96c();
     if (data_ov000_020cacbc != 0xffff) {
         if (data_ov000_020c9dd4[data_ov000_020cacbc] != 0x7a5) {
-            ReadFileToBufferWithLimit(data_ov000_020c9dd4[data_ov000_020cacbc], data_ov000_020cad30 + 0x800, 0x1800);
+            ReadFileToBufferWithLimit(data_ov000_020c9dd4[data_ov000_020cacbc], data_ov000_020cad30 + 0x400, 0x1800);
         }
     }
     LoadBgCharFiles();
@@ -766,7 +766,7 @@ s32 UnkStruct_020ba98c::TryInitOnCreate() {
     mShownHoldFrame = (u16) (gHoldFrameIndex - 1) & 3;
     CycleBg2HoldTileImages();
     CopyBg2FrameImages(gCycleFrameIndex);
-    p = (u8 *) G2_GetBG2CharPtr();
+    p = BG2_CHAR_U8();
     MIi_CpuCopy16(data_ov000_020cad10 + 0x1300, p + 0x1480, 0x80);
     MIi_CpuCopy16(data_ov000_020cad10 + 0x1380, p + 0x1c80, 0x80);
     MIi_CpuClear16(0, p + 0x1380, 0x80);

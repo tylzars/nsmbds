@@ -11,11 +11,11 @@
 UnkStruct_02017768 *data_0208adbc;
 
 static inline u8 *func_02017a90_inline1() {
-    return (u8 *) HW_OBJ_VRAM;
+    return OBJ_VRAM_U8;
 }
 
 static inline u8 *func_02017a90_inline2() {
-    return (u8 *) HW_DB_OBJ_VRAM;
+    return SUB_OBJ_VRAM_U8;
 }
 
 static inline void *func_02017a90_inline3(u32 a) {

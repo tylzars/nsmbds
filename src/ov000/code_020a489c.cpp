@@ -2553,7 +2553,7 @@ BOOL IsInFlaggedTileOrBelowLimit(s32 a, s32 b, s32 *c, s32 d) {
     }
     b = -b;
     x = (u16) (a >> 12);
-    y = (u16) (b >> 12);
+    y = b >> 12;
     if (GetTileValueAt(x, y) & 0x2000000) {
         if (c) {
             y = y & 0xfff0;
@@ -2617,7 +2617,7 @@ BOOL IsTileKindAtFixedPos(s32 a, s32 b, u32 c) {
 }
 
 s32 func_ov000_020a6cbc(s32 a, s32 b) {
-    return (s32) (((s64) a * data_ov000_020c25e8[b] + 0x800) >> 12);
+    return ((s64) a * data_ov000_020c25e8[b] + 0x800) >> 12;
 }
 
 u8 TileContact::func_ov000_020a6ca8() {

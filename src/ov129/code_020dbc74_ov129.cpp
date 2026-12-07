@@ -54,7 +54,7 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *topCharFile = LoadFileToHeapAndStoreCache(0xed06);
-    func_02067258(topCharFile, (u8 *) G2_GetBG3CharPtr() + 0x4000);
+    func_02067258(topCharFile, BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(topCharFile);
     void *topPaletteFile = LoadFileToHeapAndStoreCache(0xed01);
     GX_LoadBGPltt(topPaletteFile, 288, 224);
@@ -64,13 +64,13 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     FreeBlockIfNotNull(topScreenFile);
     void *objCharFile = LoadFileToHeapAndStoreCache(0xed03);
     void *objPaletteFile = LoadFileToHeapAndStoreCache(0xed04);
-    func_02067258(objCharFile, (u16 *) 0x6400000);
+    func_02067258(objCharFile, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPaletteFile, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
     void *subCharFile = LoadFileToHeapAndStoreCache(0xed06);
-    func_02067258(subCharFile, (u8 *) G2S_GetBG3CharPtr() + 0x4000);
+    func_02067258(subCharFile, SUB_BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(subCharFile);
     void *subPaletteFile = LoadFileToHeapAndStoreCache(0xed01);
     GXS_LoadBGPltt(subPaletteFile, 288, 224);
@@ -89,7 +89,7 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     void *passScreenFile = LoadFileToHeapAndStoreCache(0xed05);
     func_02067258(passScreenFile, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(passScreenFile);
-    func_02067258(objCharFile, (u16 *) 0x6600000);
+    func_02067258(objCharFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
     FreeBlockIfNotNull(objCharFile);
     FreeBlockIfNotNull(objPaletteFile);
@@ -1425,7 +1425,7 @@ void UnkStruct_020dbc74::WriteBinTiles(s32 binIndex) {
     }
     u32 screenOffset = (u16) ((pixelLeft >> 3) - 2 + ((pixelTop >> 3) - 2 << 5)) * 2;
     for (s32 i = 0; i < 4; i++) {
-        u16 *screenRow = (u16 *) ((u8 *) ((u16 *) G2S_GetBG2ScrPtr() + i * 32) + screenOffset);
+        u16 *screenRow = (u16 *) ((u8 *) (SUB_BG2_SCR_U16() + i * 32) + screenOffset);
         u16 tileValue = firstTile + i * 32;
         for (s32 j = 0; j < 4; j++) {
             if (firstTile == 512) {
@@ -1452,7 +1452,7 @@ void UnkStruct_020dbc74::WriteBinMarkerTiles(s32 binIndex) {
     tileRow = mBins[binIndex].mPosY >> 15;
     tileOffset = (u16) (tileColumn - 2 + ((tileRow - 2) << 5));
     for (i = 0; i < 4; i++) {
-        screenRow = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + tileOffset;
+        screenRow = SUB_BG2_SCR_U16() + i * 32 + tileOffset;
         tileValue = i * 32 + markerTile;
         for (j = 0; j < 4; j++) {
             MIi_CpuClear16(tileValue, screenRow, 2);

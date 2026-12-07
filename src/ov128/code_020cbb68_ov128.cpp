@@ -78,10 +78,10 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
     void *v2 = LoadFileToHeapAndStoreCache(0xcd09);
     void *v3 = LoadFileToHeapAndStoreCache(0xcd14);
     void *v4 = LoadFileToHeapAndStoreCache(0xcd07);
-    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
-    func_020cbb68_v0_inline(0, (void *) HW_OBJ_VRAM, 0x3000, 0x1000);
+    func_02067258(v1, OBJ_VRAM_PTR);
+    func_020cbb68_v0_inline(0, OBJ_VRAM_PTR, 0x3000, 0x1000);
     GX_LoadOBJPltt(v2, 0, 32);
-    func_02067258(v3, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v3, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v4, 0, 256);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);

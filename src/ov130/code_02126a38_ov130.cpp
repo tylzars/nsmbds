@@ -37,9 +37,9 @@ s32 UnkStruct_02126a38::TryPassCreateGate() {
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_G2_BG1CNT = reg_G2_BG1CNT & 0x43 | 0x10;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & 0x43 | 0x10;
-    b = (u8 *) G2_GetBG1CharPtr() + 0x400;
+    b = BG1_CHAR_U8() + 0x400;
     func_02067258(data_02039218, b);
-    a = (u8 *) G2S_GetBG1CharPtr() + 0x400;
+    a = SUB_BG1_CHAR_U8() + 0x400;
     func_02067258(data_02039218, a);
     GX_LoadBGPltt(data_02039210, 0, 6);
     GXS_LoadBGPltt(data_02039210, 0, 6);

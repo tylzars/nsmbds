@@ -15,6 +15,7 @@
 #include "ov129/unk_types.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
+#include "registers.h"
 
 const u16 gMultiObstacleOrbitStartAngles[4] = {0, 0x4000, 0x8000, 0xc000};
 const s32 gMultiStartXAndSpacingByCount[10] = {0, 0, 0, 0, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
@@ -316,15 +317,15 @@ void UnkStruct_020ccd94::WriteTileRowsForLayer(s32 layerIndex) {
     mainMapOffset += (mainTileRow & 31) << 5;
     u16 *bgScr;
     if (layerIndex == 0) {
-        bgScr = (u16 *) G2_GetBG0ScrPtr() + mainMapOffset;
+        bgScr = BG0_SCR_U16() + mainMapOffset;
     } else if (layerIndex == 1) {
-        bgScr = (u16 *) G2_GetBG2ScrPtr() + mainMapOffset;
+        bgScr = BG2_SCR_U16() + mainMapOffset;
     } else {
-        bgScr = (u16 *) G2_GetBG3ScrPtr() + mainMapOffset;
+        bgScr = BG3_SCR_U16() + mainMapOffset;
     }
     s32 layerTileOffset = gMultiLayerMapOffsets[layerIndex];
     for (s32 columnIndex = 0; columnIndex < 32; columnIndex++) {
-        u8 *bg3Char = (u8 *) G2_GetBG3CharPtr() + (mainTileRow << 6) + columnIndex * 2;
+        u8 *bg3Char = BG3_CHAR_U8() + (mainTileRow << 6) + columnIndex * 2;
         MIi_CpuClear16(*(u16 *) (bg3Char + (layerTileOffset << 1)), bgScr, 2);
         bgScr++;
     }
@@ -333,14 +334,14 @@ void UnkStruct_020ccd94::WriteTileRowsForLayer(s32 layerIndex) {
     subMapOffset += (subTileRow & 31) << 5;
     u16 *subBgScr;
     if (layerIndex == 0) {
-        subBgScr = (u16 *) G2S_GetBG0ScrPtr() + subMapOffset;
+        subBgScr = SUB_BG0_SCR_U16() + subMapOffset;
     } else if (layerIndex == 1) {
-        subBgScr = (u16 *) G2S_GetBG2ScrPtr() + subMapOffset;
+        subBgScr = SUB_BG2_SCR_U16() + subMapOffset;
     } else {
-        subBgScr = (u16 *) G2S_GetBG3ScrPtr() + subMapOffset;
+        subBgScr = SUB_BG3_SCR_U16() + subMapOffset;
     }
     for (s32 subColumnIndex = 0; subColumnIndex < 32; subColumnIndex++) {
-        u8 *bg3Char = (u8 *) G2_GetBG3CharPtr() + (subTileRow << 6) + subColumnIndex * 2;
+        u8 *bg3Char = BG3_CHAR_U8() + (subTileRow << 6) + subColumnIndex * 2;
         MIi_CpuClear16(*(u16 *) (bg3Char + (layerTileOffset << 1)), subBgScr, 2);
         subBgScr++;
     }

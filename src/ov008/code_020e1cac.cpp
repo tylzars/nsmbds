@@ -411,7 +411,7 @@ void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName,
     s32 materialIndex;
     materialIndex = GetMaterialIndexByName(model, materialName);
     v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
-    v3 = OFFSET_PTR(Unk020207f4B, v1, *((u32 *) (v2->mData + v2->mSizeUnit * materialIndex)));
+    v3 = OFFSET_PTR(Unk020207f4B, v1, OFFSET_PTR(NNSG3dResDictEntryHeader, v2, v2->mSizeUnit * materialIndex)->mUnk_04);
     textureOffset = v3->ComputeTextureOffset();
     paletteOffset = v3->ComputePaletteOffset();
     FlushCacheRangeOrAll(textureData, textureSize);
@@ -431,7 +431,7 @@ void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     NNS_G3dGeFlushBuffer();
     v1 = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
     NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
-    v2 = OFFSET_PTR(Unk020207f4B, v1, *(u32 *) e2->mData);
+    v2 = OFFSET_PTR(Unk020207f4B, v1, e2->mUnk_04);
     reg_G3_TEXIMAGE_PARAM = v2->mUnk_14 + (c >> 3);
     reg_G3_TEXPLTT_BASE = v2->mUnk_1c + (d >> 4);
     func_02044814(&data_0208b6e8, 0x80000, -0x60000, a);

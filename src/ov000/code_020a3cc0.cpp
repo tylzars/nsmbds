@@ -160,7 +160,7 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
     return mUnk_a0;
 }
 
-u16 UnkStruct_020a4820::func_ov000_020a445c(UnkStruct_02039208 *b, Unk020a47a0 *c, u8 d, s32 e) {
+u16 UnkStruct_020a4820::func_ov000_020a445c(UnkStruct_02039208 *b, const Unk020a47a0 *c, u8 d, s32 e) {
     func_ov000_020a47a0(data_ov000_020ca8b8, c, d);
     UnkStruct_020a0edc *f = data_ov000_020ca8b8;
     f->mPos.x = b->x;

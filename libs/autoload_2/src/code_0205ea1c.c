@@ -373,7 +373,7 @@ void *NNS_SndArcGetSeqInfo(s32 seqNo) {
     u32 o;
 
     o = i->mSeqOffset;
-    t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
+    t = o == 0 ? 0 : OFFSET_PTR(Unk0205eb00T, i, o);
     if (t == 0) {
         return 0;
     }
@@ -396,7 +396,7 @@ void *NNS_SndArcGetSeqArcInfo(s32 seqArcNo) {
     u32 o;
 
     o = i->mSeqArcOffset;
-    t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
+    t = o == 0 ? 0 : OFFSET_PTR(Unk0205eb00T, i, o);
     if (t == 0) {
         return 0;
     }
@@ -419,7 +419,7 @@ void *NNS_SndArcGetBankInfo(s32 bankNo) {
     u32 o;
 
     o = i->mBankOffset;
-    t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
+    t = o == 0 ? 0 : OFFSET_PTR(Unk0205eb00T, i, o);
     if (t == 0) {
         return 0;
     }
@@ -444,7 +444,7 @@ void *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
     u32 o;
 
     o = i->mWaveArcOffset;
-    t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
+    t = o == 0 ? 0 : OFFSET_PTR(Unk0205eb00T, i, o);
     if (t == 0) {
         return 0;
     }
@@ -467,7 +467,7 @@ void *NNS_SndArcGetPlayerInfo(s32 playerNo) {
     u32 o;
 
     o = i->mPlayerInfoOffset;
-    t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
+    t = o == 0 ? 0 : OFFSET_PTR(Unk0205eb00T, i, o);
     if (t == 0) {
         return 0;
     }
@@ -490,7 +490,7 @@ void *NNS_SndArcGetGroupInfo(s32 groupNo) {
     u32 o;
 
     o = i->mGroupInfoOffset;
-    t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
+    t = o == 0 ? 0 : OFFSET_PTR(Unk0205eb00T, i, o);
     if (t == 0) {
         return 0;
     }

@@ -132,7 +132,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_02087700 = (u32) data_02087710;
     RestoreFramePaletteVramState();
     func_ov000_020a16f0();
-    LoadCompressedFileInto(0xc01b, (void *) 0x05000200);
+    LoadCompressedFileInto(0xc01b, OBJ_PLTT_PTR);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
     UploadExtendedPalettes(gSlotEntries[v6]->mUnk_12);
     InitKindModelsInPool();

@@ -149,7 +149,7 @@ s32 UnkStruct_020d0b14::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *a = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(a, (u8 *) G2_GetBG3CharPtr() + 0x2000);
+    func_02067258(a, BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(a);
     void *b = LoadFileToHeapAndStoreCache(0xcc07);
     GX_LoadBGPltt(b, 96, 416);
@@ -159,13 +159,13 @@ s32 UnkStruct_020d0b14::TryInitOnCreate() {
     FreeBlockIfNotNull(c);
     void *d = LoadFileToHeapAndStoreCache(0xcc0d);
     void *e = LoadFileToHeapAndStoreCache(0xcc0e);
-    func_02067258(d, (u16 *) 0x6400000);
+    func_02067258(d, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(e, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     void *f = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(f, (u8 *) G2S_GetBG3CharPtr() + 0x2000);
+    func_02067258(f, SUB_BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(f);
     void *g = LoadFileToHeapAndStoreCache(0xcc07);
     GXS_LoadBGPltt(g, 96, 416);
@@ -173,7 +173,7 @@ s32 UnkStruct_020d0b14::TryInitOnCreate() {
     void *h = LoadFileToHeapAndStoreCache(0xcc05);
     func_02067258(h, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(h);
-    func_02067258(d, (u16 *) 0x6600000);
+    func_02067258(d, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(e, 0, 256);
     FreeBlockIfNotNull(d);
     FreeBlockIfNotNull(e);
@@ -1212,19 +1212,19 @@ void UnkStruct_020d0b14::WriteZoneTileBlock(s32 slotIndex) {
         }
         if (mPlayerSides[data_020887f0] == 0) {
             if ((slotIndex & 4) != 0) {
-                tileDest = (u16 *) G2_GetBG3ScrPtr() + mZoneTileBlocks[slotIndex].mPosX +
-                           ((i + mZoneTileBlocks[slotIndex].mPosY) * 32);
+                tileDest =
+                    BG3_SCR_U16() + mZoneTileBlocks[slotIndex].mPosX + ((i + mZoneTileBlocks[slotIndex].mPosY) * 32);
             } else {
-                tileDest = (u16 *) G2S_GetBG3ScrPtr() + mZoneTileBlocks[slotIndex].mPosX +
+                tileDest = SUB_BG3_SCR_U16() + mZoneTileBlocks[slotIndex].mPosX +
                            ((i + mZoneTileBlocks[slotIndex].mPosY) * 32);
             }
         } else {
             if ((slotIndex & 4) != 0) {
-                tileDest = (u16 *) G2S_GetBG3ScrPtr() + mZoneTileBlocks[slotIndex].mPosX +
+                tileDest = SUB_BG3_SCR_U16() + mZoneTileBlocks[slotIndex].mPosX +
                            ((i + mZoneTileBlocks[slotIndex].mPosY) * 32);
             } else {
-                tileDest = (u16 *) G2_GetBG3ScrPtr() + mZoneTileBlocks[slotIndex].mPosX +
-                           ((i + mZoneTileBlocks[slotIndex].mPosY) * 32);
+                tileDest =
+                    BG3_SCR_U16() + mZoneTileBlocks[slotIndex].mPosX + ((i + mZoneTileBlocks[slotIndex].mPosY) * 32);
             }
         }
         for (j = 0; j < 6; j++) {

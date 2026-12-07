@@ -30,7 +30,7 @@ s32 UnkStruct_020d3018::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *a = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(a, (u8 *) G2_GetBG3CharPtr() + 0x2000);
+    func_02067258(a, BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(a);
     void *b = LoadFileToHeapAndStoreCache(0xcc07);
     GX_LoadBGPltt(b, 96, 416);
@@ -51,13 +51,13 @@ s32 UnkStruct_020d3018::TryInitOnCreate() {
     FreeBlockIfNotNull(e);
     void *f = LoadFileToHeapAndStoreCache(0xcc0d);
     void *g = LoadFileToHeapAndStoreCache(0xcc0e);
-    func_02067258(f, (u16 *) 0x6400000);
+    func_02067258(f, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(g, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     void *h = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(h, (u8 *) G2S_GetBG3CharPtr() + 0x2000);
+    func_02067258(h, SUB_BG3_CHAR_U8() + 0x2000);
     FreeBlockIfNotNull(h);
     void *i = LoadFileToHeapAndStoreCache(0xcc07);
     GXS_LoadBGPltt(i, 96, 416);
@@ -70,7 +70,7 @@ s32 UnkStruct_020d3018::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1610;
     void *k = LoadFileToHeapAndStoreCache(0xcc09);
     func_02067258(k, G2S_GetBG2ScrPtr());
-    func_02067258(f, (u16 *) 0x6600000);
+    func_02067258(f, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(g, 0, 256);
     FreeBlockIfNotNull(f);
     FreeBlockIfNotNull(g);
@@ -912,8 +912,7 @@ static inline Unk020d3018Fn func_ov129_020d4744_inline() {
     return &UnkStruct_020d3018::AdvanceTimerThenStartRemoval;
 }
 
-void *gPaletteTable[4] = {(void *) gFirstPalette, (void *) gSecondPalette, (void *) gThirdPalette,
-                          (void *) gFourthPalette};
+const void *gPaletteTable[4] = {gFirstPalette, gSecondPalette, gThirdPalette, gFourthPalette};
 const u16 *gTileCycleChars[4] = {gFirstTileCycleChars, gSecondTileCycleChars, gThirdTileCycleChars,
                                  gFourthTileCycleChars};
 const u16 *gTileCycleFrameCounts[4] = {gFirstTileCycleFrameCounts, gSecondTileCycleFrameCounts,
@@ -1123,11 +1122,11 @@ void UnkStruct_020d3018::AdvanceTileCycles() {
 
 void UnkStruct_020d3018::UploadTileCycleImage(s32 cycleIndex, s32 imageIndex) {
     u32 charOffset = gTileCycleCharOffsets[cycleIndex] & ~1;
-    u8 *mainDest = (u8 *) G2_GetBG2CharPtr() + charOffset;
-    u8 *mainSource = (u8 *) G2_GetBG2CharPtr() + (gTileCycleChars[cycleIndex][imageIndex] & ~1);
+    u8 *mainDest = BG2_CHAR_U8() + charOffset;
+    u8 *mainSource = BG2_CHAR_U8() + (gTileCycleChars[cycleIndex][imageIndex] & ~1);
     MIi_CpuCopy16(mainSource, mainDest, 32);
-    u8 *subDest = (u8 *) G2S_GetBG2CharPtr() + charOffset;
-    u8 *subSource = (u8 *) G2S_GetBG2CharPtr() + (gTileCycleChars[cycleIndex][imageIndex] & ~1);
+    u8 *subDest = SUB_BG2_CHAR_U8() + charOffset;
+    u8 *subSource = SUB_BG2_CHAR_U8() + (gTileCycleChars[cycleIndex][imageIndex] & ~1);
     MIi_CpuCopy16(subSource, subDest, 32);
 }
 

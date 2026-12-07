@@ -223,8 +223,8 @@ BOOL Dossun::func_ov024_0213dd74() {
 }
 
 s32 Dossun::TryCreateModelsOrLocateTex() {
-    void *v1 = FindSlotFileData(0x4f2);
-    if (mUnk_3f4.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f2);
+    if (mUnk_3f4.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }
     void *v2 = FindSlotFileData(0x4f3);

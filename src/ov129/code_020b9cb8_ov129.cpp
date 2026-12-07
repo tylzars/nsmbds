@@ -37,7 +37,7 @@ void UnkStruct_020b9ce0::func_v30() {
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
     gObjCharsFile = LoadFileToHeapAndStoreCache(0xdb01);
-    u8 *objVram = (u8 *) HW_OBJ_VRAM;
+    u8 *objVram = OBJ_VRAM_U8;
     objVram += 0x4000;
     func_02067258(gObjCharsFile, objVram);
     gObjPlttFile = LoadFileToHeapAndStoreCache(0xdb00);

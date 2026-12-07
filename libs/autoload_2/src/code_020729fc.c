@@ -29,7 +29,7 @@ s32 WBT_CallPacketRecvHook(Unk02072498 *a, s32 b, u8 *c, s32 d) {
             p = 2;
             break;
         case 2:
-            MI_CpuCopy8(c, (u8 *) s + 8, 2);
+            MI_CpuCopy8(c, s->mUnk_08, 2);
             c += 2;
             n += 2;
             w = ((u16 *) s)[4];

@@ -99,8 +99,8 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         FreeBlockIfNotNull(v3);
         LoadCompressedFileInto(0xd802, G2_GetBG2ScrPtr());
         LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
-        LoadCompressedFileInto(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
-        LoadCompressedFileInto(0xc80e, (void *) HW_OBJ_VRAM);
+        LoadCompressedFileInto(0xc808, BG3_SCR_U8() + 0x800);
+        LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
         v3 = LoadFileToHeapAndStoreCache(0xc80a);
         GX_LoadOBJPltt(v3, 0, 0x200);
         FreeBlockIfNotNull(v3);
@@ -116,7 +116,7 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
             } else {
                 LoadCompressedFileInto(0xd807, G2S_GetBG2ScrPtr());
             }
-            LoadCompressedFileInto(0xc808, (u8 *) G2S_GetBG3ScrPtr() + 0x800);
+            LoadCompressedFileInto(0xc808, SUB_BG3_SCR_U8() + 0x800);
             LoadCompressedFileInto(0xd809, G2S_GetBG1ScrPtr());
         }
         LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
@@ -124,7 +124,7 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         v3 = LoadFileToHeapAndStoreCache(0xc809);
         GXS_LoadBGPltt(v3, 0, 0x200);
         FreeBlockIfNotNull(v3);
-        LoadCompressedFileInto(0xc80e, (void *) HW_DB_OBJ_VRAM);
+        LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
         v3 = LoadFileToHeapAndStoreCache(0xc80a);
         GXS_LoadOBJPltt(v3, 0, 0x200);
         FreeBlockIfNotNull(v3);
@@ -138,11 +138,11 @@ s32 UnkStruct_02138f3c::TryInitOnCreate() {
         func_02023b30(0, 0);
         data_0208b590 = 28;
         func_02006674(1);
-        SetupTextTargetsAndClearMap((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 34, 28, 2);
+        SetupTextTargetsAndClearMap(BG1_CHAR_U8(), 0, 15, BG1_SCR_U16(), 34, 28, 2);
         RenderTextToScreenMap(data_ov130_02137dec, 0, 0, 1, 0);
-        SetScreenMapTarget((u16 *) G2_GetBG1ScrPtr(), 0xc2, 28, 12);
+        SetScreenMapTarget(BG1_SCR_U16(), 0xc2, 28, 12);
         RenderTextToScreenMap(data_ov130_02137de0, gTileCursor, 0, 0, 0);
-        SetupTextTargetsAndClearMap((u8 *) G2S_GetBG0CharPtr(), 0, 0, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
+        SetupTextTargetsAndClearMap(SUB_BG0_CHAR_U8(), 0, 0, SUB_BG0_SCR_U16(), 0, 32, 32);
         if (GetMenuLevel() == 2) {
             for (v1 = 0; v1 < data_02088804; v1++) {
                 v2 = 0;

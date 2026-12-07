@@ -70,7 +70,7 @@ s32 UnkStruct_020f0ae8::TryInitOnCreate() {
     FreeBlockIfNotNull(loadedFile);
     void *objChars = LoadFileToHeapAndStoreCache(0xdd00);
     void *objPalette = LoadFileToHeapAndStoreCache(0xdd01);
-    func_02067258(objChars, (u16 *) HW_OBJ_VRAM);
+    func_02067258(objChars, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(objPalette, 0, 256);
     data_0208b590 |= 13;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -98,7 +98,7 @@ s32 UnkStruct_020f0ae8::TryInitOnCreate() {
     loadedFile = LoadFileToHeapAndStoreCache(0xe703);
     func_02067258(loadedFile, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(loadedFile);
-    func_02067258(objChars, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(objChars, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(objPalette, 0, 256);
     FreeBlockIfNotNull(objChars);
     FreeBlockIfNotNull(objPalette);
@@ -535,8 +535,7 @@ void UnkStruct_020f0ae8::DrawThrownShots() {
                 column = 256 - column;
                 row = -(row + 32);
             }
-            DrawScaledEntryByRow(gShotImages[mShots[i].mPlayerIndex], column, row, -1, -1, (void *) mShots[i].mScale,
-                                 0);
+            DrawScaledEntryByRow(gShotImages[mShots[i].mPlayerIndex], column, row, -1, -1, mShots[i].mScale, 0);
         }
     }
 }
@@ -790,15 +789,15 @@ void UnkStruct_020f0ae8::PlotBg2Block(s32 plotHorizontal, s32 pixelRow, s32 colo
             u8 *bitmapStart;
             if (data_020887f0 & 1) {
                 if (playerIndex) {
-                    bitmapStart = (u8 *) G2S_GetBG2CharPtr();
+                    bitmapStart = SUB_BG2_CHAR_U8();
                 } else {
-                    bitmapStart = (u8 *) G2_GetBG2CharPtr();
+                    bitmapStart = BG2_CHAR_U8();
                 }
             } else {
                 if (!playerIndex) {
-                    bitmapStart = (u8 *) G2S_GetBG2CharPtr();
+                    bitmapStart = SUB_BG2_CHAR_U8();
                 } else {
-                    bitmapStart = (u8 *) G2_GetBG2CharPtr();
+                    bitmapStart = BG2_CHAR_U8();
                 }
             }
             u8 *blockAddress = bitmapStart + ((blockColumn + blockRowOffset) << 5);

@@ -601,7 +601,7 @@ void MultiParticlePool::Draw() {
     for (s32 i = 0; i < 40; i++) {
         if (mActiveFlags[i] != 0) {
             DrawScaledEntryOnUpper(data_ov127_020b4a60[mImageIndices[i]], mPositions[i].mUnk_04 >> 12,
-                                   mPositions[i].mUnk_08 >> 12, -1, 0, (void *) 0x1000, mAngles[i]);
+                                   mPositions[i].mUnk_08 >> 12, -1, 0, 0x1000, mAngles[i]);
         }
     }
 }
@@ -640,8 +640,8 @@ s32 UnkStruct_020ec240::TryInitOnCreate() {
     FreeBlockIfNotNull(fileData);
     data_0208b590 |= 12;
     fileData = LoadFileToHeapAndStoreCache(0xe607);
-    func_02067258(fileData, (u16 *) HW_OBJ_VRAM);
-    func_02067258(fileData, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(fileData, OBJ_VRAM_PTR);
+    func_02067258(fileData, SUB_OBJ_VRAM_PTR);
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe608);
     FlushCacheRangeOrAll(fileData, 256);

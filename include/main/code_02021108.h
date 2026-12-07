@@ -93,6 +93,8 @@ struct Unk02021bf0 {
     /* 74 */ u16 mUnk_74;
     /* 76 */ u8 pad_76[2];
     /* 78 */ s32 mUnk_78;
+    /* 7c */ u8 pad_7c[8];
+    /* 84 */ u8 mUnk_84;
 };
 
 struct EmitterEntry {

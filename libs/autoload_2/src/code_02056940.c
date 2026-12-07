@@ -7,6 +7,7 @@
 #include "code_02069af8.h"
 #include "code_0207d1b8.h"
 #include "code_02056714.h"
+#include "code_02055adc.h"
 
 extern void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 extern void FS_ReleaseArchiveName(FSArchive *archive);
@@ -24,7 +25,7 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) 
     if (!ArchiveHeaderMatches(header)) {
         return 0;
     }
-    g = (Unk02056aecA *) (header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
+    g = (header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
     for (h = 0; h < ((NNSiFndArchiveHeader *) header)->mDataBlocks; h++) {
         switch (g->mUnk_00) {
             case 0x46415442:
@@ -40,7 +41,7 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) 
                 break;
         }
 
-        g = (Unk02056aecA *) ((u8 *) g + g->mUnk_04);
+        g = OFFSET_PTR(Unk02056aecA, g, g->mUnk_04);
     }
 
     FS_InitArchive(&archive->mFsArchive);

@@ -1176,22 +1176,22 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
 
     secondaryVram = 0;
     if (gActiveScene->func_v27() == 2) {
-        primaryVram = (u8 *) HW_OBJ_VRAM;
+        primaryVram = OBJ_VRAM_U8;
     } else if (screen == 0) {
         if (((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
-            primaryVram = (u8 *) HW_DB_OBJ_VRAM;
+            primaryVram = SUB_OBJ_VRAM_U8;
         } else {
-            primaryVram = (u8 *) HW_OBJ_VRAM;
+            primaryVram = OBJ_VRAM_U8;
         }
     } else if (screen == 1) {
         if (((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
-            primaryVram = (u8 *) HW_OBJ_VRAM;
+            primaryVram = OBJ_VRAM_U8;
         } else {
-            primaryVram = (u8 *) HW_DB_OBJ_VRAM;
+            primaryVram = SUB_OBJ_VRAM_U8;
         }
     } else {
-        primaryVram = (u8 *) HW_DB_OBJ_VRAM;
-        secondaryVram = (u8 *) HW_OBJ_VRAM;
+        primaryVram = SUB_OBJ_VRAM_U8;
+        secondaryVram = OBJ_VRAM_U8;
     }
 
     switch (kind) {

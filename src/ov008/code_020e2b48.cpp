@@ -60,7 +60,8 @@ BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, 
     s32 materialIndex;
     materialIndex = GetMaterialIndexByName(model, materialName);
     v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
-    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *(u32 *) (v2->mData + v2->mSizeUnit * materialIndex));
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock,
+                               OFFSET_PTR(NNSG3dResDictEntryHeader, v2, v2->mSizeUnit * materialIndex)->mUnk_04);
     textureOffset = extraTextureOffset + materialEntry->ComputeTextureOffset();
     paletteOffset = extraPaletteOffset + materialEntry->ComputePaletteOffset();
     allQueued = 1;

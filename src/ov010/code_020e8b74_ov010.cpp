@@ -105,7 +105,7 @@ BOOL ModelProjectile::AdvanceFifthKind() {
 BOOL ModelProjectile::ApplyFifthKindContact() {
     UnkStruct_020a4820 *collider = &gModelProjectileCollider;
     collider->func_ov000_020a4714();
-    if ((collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gFifthKindColliderParams, 0, 0) & 1) != 0) {
+    if ((collider->func_ov000_020a445c(&mPos, &gFifthKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = func_ov000_020a3d68(collider);
         if (object != 0) {
             if (!func_ov010_020e8410_inline(object)) {

@@ -21,6 +21,7 @@
 #include "autoload_3/data_02092bb0.h"
 #include "code_0205803c.h"
 #include "code_0205a094.h"
+#include "code_02055adc.h"
 
 extern void NNS_G3dGeFlushBuffer(void);
 extern s32 G3X_GetClipMtx(void *a);
@@ -243,10 +244,10 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
         NNS_G3dGeBufferOP_N(27, s0, 3);
     }
     if (sendMat != 0) {
-        p = (Unk0205a094B *) ((u8 *) resMdl + resMdl->mOfsMat);
-        dd = (Unk0205a094D *) ((u8 *) &p->mUnk_04 + p->mUnk_04.mOfsEntry);
-        e = (Unk0205a094E *) ((u8 *) dd + dd->mUnk_00 * matId);
-        k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
+        p = OFFSET_PTR(Unk0205a094B, resMdl, resMdl->mOfsMat);
+        dd = OFFSET_PTR(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
+        e = OFFSET_PTR(Unk0205a094E, dd, dd->mUnk_00 * matId);
+        k = OFFSET_PTR(Unk0205a094M, p, e->mUnk_04);
         if ((k->mUnk_0c & 0x1f0000) == 0) {
             return;
         }
@@ -295,9 +296,9 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
     }
     r = (u8 *) resMdl + resMdl->mOfsShp;
     dd2 = (Unk0205a094D *) (r + *(u16 *) (r + 6));
-    e2 = (Unk0205a094E *) ((u8 *) dd2 + dd2->mUnk_00 * shpId);
+    e2 = OFFSET_PTR(Unk0205a094E, dd2, dd2->mUnk_00 * shpId);
     rr = (s32 *) (r + e2->mUnk_04);
-    NNS_G3dGeSendDL((u32 *) ((u8 *) rr + rr[2]), rr[3]);
+    NNS_G3dGeSendDL(OFFSET_PTR(u32, rr, rr[2]), rr[3]);
     y = resMdl->mInfo.mInvPosScale;
     if (y != 0x1000) {
         s1[0] = y;
@@ -328,9 +329,9 @@ void SbcUpdateHintVec_(u32 *a, NNSG3dAnmObj *b) {
 void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
     u32 l0;
     u32 l4;
-    s32 c[16];
-    s32 t1[16];
-    s32 t2[16];
+    MtxFx44 c;
+    MtxFx44 t1;
+    MtxFx44 t2;
     u32 n = 2;
     s32 *g0 = (data_020854e8 + 12);
     s32 *g1 = (data_020854e8 + 15);
@@ -372,21 +373,21 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;
         reg_G3X_GXFIFO = 0;
-        while (G3X_GetClipMtx(c) != 0) {
+        while (G3X_GetClipMtx(&c) != 0) {
         }
         if (NNS_G3dGlb.mFlag & 1) {
-            MTX_Copy43To44_(NNS_G3dGlbGetWV(), (MtxFx44 *) t1);
-            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
+            MTX_Copy43To44_(NNS_G3dGlbGetWV(), &t1);
+            MTX_Concat44(&c, &t1, &c);
         } else if (NNS_G3dGlb.mFlag & 2) {
-            MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);
-            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t2, (MtxFx44 *) c);
+            MTX_Copy43To44_(&data_027e0114, &t2);
+            MTX_Concat44(&c, &t2, &c);
         }
-        g0[0] = c[12];
-        g0[1] = c[13];
-        g0[2] = c[14];
-        g1[0] = VEC_Mag((const Vec3 *) c);
-        g1[1] = VEC_Mag((const Vec3 *) (c + 4));
-        g1[2] = VEC_Mag((const Vec3 *) (c + 8));
+        g0[0] = c.mRows[3].x;
+        g0[1] = c.mRows[3].y;
+        g0[2] = c.mRows[3].z;
+        g1[0] = VEC_Mag((const Vec3 *) &c.mRows[0]);
+        g1[1] = VEC_Mag((const Vec3 *) &c.mRows[1]);
+        g1[2] = VEC_Mag((const Vec3 *) &c.mRows[2]);
         if (NNS_G3dGlb.mFlag & 1) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32(data_020854e8 + 1, &reg_G3X_GXFIFO, 8);
@@ -423,9 +424,9 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
 void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
     u32 l0;
     u32 l4;
-    s32 c[16];
-    s32 t1[16];
-    s32 t2[16];
+    MtxFx44 c;
+    MtxFx44 t1;
+    MtxFx44 t2;
     u32 n = 2;
     s32 *g0 = (data_02085530 + 12);
     s32 *g1 = (data_02085530 + 15);
@@ -468,27 +469,27 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;
         reg_G3X_GXFIFO = 0;
-        while (G3X_GetClipMtx(c) != 0) {
+        while (G3X_GetClipMtx(&c) != 0) {
         }
         if (NNS_G3dGlb.mFlag & 1) {
-            MTX_Copy43To44_(NNS_G3dGlbGetWV(), (MtxFx44 *) t1);
-            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
+            MTX_Copy43To44_(NNS_G3dGlbGetWV(), &t1);
+            MTX_Concat44(&c, &t1, &c);
         } else if (NNS_G3dGlb.mFlag & 2) {
-            MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);
-            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t2, (MtxFx44 *) c);
+            MTX_Copy43To44_(&data_027e0114, &t2);
+            MTX_Concat44(&c, &t2, &c);
         }
-        g0[0] = c[12];
-        g0[1] = c[13];
-        g0[2] = c[14];
-        g1[0] = VEC_Mag((const Vec3 *) c);
-        g1[1] = VEC_Mag((const Vec3 *) (c + 4));
-        g1[2] = VEC_Mag((const Vec3 *) (c + 8));
-        if (c[5] != 0 || c[6] != 0) {
-            VEC_Normalize((const Vec3 *) (c + 4), (Vec3 *) (g2 + 3));
+        g0[0] = c.mRows[3].x;
+        g0[1] = c.mRows[3].y;
+        g0[2] = c.mRows[3].z;
+        g1[0] = VEC_Mag((const Vec3 *) &c.mRows[0]);
+        g1[1] = VEC_Mag((const Vec3 *) &c.mRows[1]);
+        g1[2] = VEC_Mag((const Vec3 *) &c.mRows[2]);
+        if (c.mRows[1].y != 0 || c.mRows[1].z != 0) {
+            VEC_Normalize((const Vec3 *) &c.mRows[1], (Vec3 *) (g2 + 3));
             g2[7] = -g2[5];
             g2[8] = g2[4];
         } else {
-            VEC_Normalize((const Vec3 *) (c + 8), (Vec3 *) (g2 + 6));
+            VEC_Normalize((const Vec3 *) &c.mRows[2], (Vec3 *) (g2 + 6));
             g2[5] = -g2[7];
             g2[4] = g2[8];
         }
@@ -539,7 +540,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     s32 p;
     b = state->mUnk_04->mUnk_04;
     d = state->mUnk_00[2];
-    e = (Unk02058bb4M *) ((u8 *) b + b->mUnk_10);
+    e = OFFSET_PTR(Unk02058bb4M, b, b->mUnk_10);
     f = 0;
     h = state->mUnk_00 + 3;
     MIi_CpuClearFast(0, &g, 84);
@@ -553,7 +554,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
         u32 j;
         j = h[1];
         m = (1 << (j & 31)) & *((volatile u32 *) (&state->mUnk_cc[j >> 5]));
-        n = (Unk02058bb4N *) ((u8 *) NNS_G3dRSOnGlb + (j * 100));
+        n = OFFSET_PTR(Unk02058bb4N, NNS_G3dRSOnGlb, (j * 100));
         if (m == 0) {
             state->mUnk_cc[j >> 5] |= (1 << (j & 31));
             reg_G3_MTX_RESTORE = h[0];
@@ -578,7 +579,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
             reg_G3_MTX_MODE = 2;
             G3_MultMtx33(&e[j].mUnk_30);
         }
-        o = (s32 *) ((u8 *) (&NNS_G3dRSOnGlb[0].mUnk_40) + (j * 100));
+        o = OFFSET_PTR(s32, (&NNS_G3dRSOnGlb[0].mUnk_40), (j * 100));
         p = h[2] << 4;
         g.mUnk_00[0] = g.mUnk_00[0] + ((s64) p * n->mUnk_00[0] >> 12);
         g.mUnk_00[1] = g.mUnk_00[1] + ((s64) p * n->mUnk_00[1] >> 12);
@@ -699,9 +700,9 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) &p->mUnk_04 + p->mUnk_04.mOfsEntry);
-            Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * state->mUnk_00[1]);
-            Unk0205a094M *k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
+            Unk0205a094D *d = OFFSET_PTR(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
+            Unk0205a094E *e = OFFSET_PTR(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
+            Unk0205a094M *k = OFFSET_PTR(Unk0205a094M, p, e->mUnk_04);
             u32 g = k->mUnk_1e;
 
             if (g & 0x2000) {
@@ -797,9 +798,9 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) &p->mUnk_04 + p->mUnk_04.mOfsEntry);
-            Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * state->mUnk_00[1]);
-            Unk0205a094M *k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
+            Unk0205a094D *d = OFFSET_PTR(Unk0205a094D, &p->mUnk_04, p->mUnk_04.mOfsEntry);
+            Unk0205a094E *e = OFFSET_PTR(Unk0205a094E, d, d->mUnk_00 * state->mUnk_00[1]);
+            Unk0205a094M *k = OFFSET_PTR(Unk0205a094M, p, e->mUnk_04);
             u32 g = k->mUnk_1e;
             if (g & 0x2000) {
                 u8 *q = (u8 *) &k->mUnk_2c;
@@ -837,7 +838,7 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
             reg_G3_MTX_MODE = 0;
             reg_G3_MTX_PUSH = 0;
             reg_G3_MTX_IDENTITY = 0;
-            while (G3X_GetClipMtx(c) != 0) {
+            while (G3X_GetClipMtx(&c) != 0) {
             }
 
             reg_G3_MTX_POP = 1;

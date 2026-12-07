@@ -36,7 +36,7 @@ s32 gScaleCycleRemaining;
 s16 data_ov128_02104380;
 
 static inline void *func_v32_inline() {
-    return (void *) HW_OBJ_VRAM;
+    return OBJ_VRAM_PTR;
 }
 
 static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
@@ -91,16 +91,16 @@ void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     func_02023ba8(0, 200);
     data_0208b594 = data_0208b594 & ~2;
-    MIi_CpuClearFast(0, (u32 *) G2_GetBG1CharPtr(), 32);
-    MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 2048);
-    u8 *backgroundChars = (u8 *) G2_GetBG1CharPtr();
-    u8 *backgroundScreen = (u8 *) G2_GetBG1ScrPtr();
-    SetupTextTargetsAndClearMap(backgroundChars, 128, 0, (u16 *) (backgroundScreen + 2048), 100, 24, 12);
+    MIi_CpuClearFast(0, G2_GetBG1CharPtr(), 32);
+    MIi_CpuClearFast(0, G2_GetBG1ScrPtr(), 2048);
+    u8 *backgroundChars = BG1_CHAR_U8();
+    u16 *backgroundScreen = BG1_SCR_U16();
+    SetupTextTargetsAndClearMap(backgroundChars, 128, 0, backgroundScreen + 1024, 100, 24, 12);
     RenderTextToScreenMap(161, 0, 0, 1, 0);
-    MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
+    MIi_CpuClear16(0xffff, BG_PLTT_U8 + 0x1e, 2);
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
-    LoadCompressedFileInto(0xd405, (void *) HW_DB_OBJ_VRAM);
+    LoadCompressedFileInto(0xd405, SUB_OBJ_VRAM_PTR);
     UploadObjPltt(222, mObjPaletteIndex, 0);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
 }
@@ -122,8 +122,8 @@ void UnkStruct_020bb3b4::func_v36() {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     void *loadedFile = LoadFileToHeapAndStoreCache(0xd404);
-    u16 *mainObjVram = (u16 *) HW_OBJ_VRAM;
-    u16 *subObjVram = (u16 *) HW_DB_OBJ_VRAM;
+    u16 *mainObjVram = OBJ_VRAM_U16;
+    u16 *subObjVram = SUB_OBJ_VRAM_U16;
     func_02067258(loadedFile, mainObjVram + 0x2000);
     func_02067258(loadedFile, subObjVram + 0x2000);
     FreeBlockIfNotNull(loadedFile);
@@ -587,12 +587,12 @@ void UnkStruct_020bb3b4::func_v32() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
-    MIi_CpuCopy32((u32 *) (HW_OBJ_PLTT + 0x20), mObjPlttCopy, 480);
-    MIi_CpuCopy32((u32 *) HW_DB_OBJ_PLTT, (u32 *) ((u8 *) func_v33_inline(this) + 0x300), 64);
+    MIi_CpuCopy32(OBJ_PLTT_U8 + 0x20, mObjPlttCopy, 480);
+    MIi_CpuCopy32(SUB_OBJ_PLTT_PTR, (u32 *) ((u8 *) func_v33_inline(this) + 0x300), 64);
     GX_LoadOBJPltt(&data_ov130_021387c8, 32, 160);
     GXS_LoadOBJPltt(data_ov128_020fdfc0, 0, 64);
-    MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
-    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
+    MIi_CpuClear16(0, BG_PLTT_PTR, 2);
+    MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     void *const objVram = func_v32_inline();
     MIi_CpuCopy32(objVram, mObjVramCopy, 4096);
     func_02067258(data_ov128_020fe000, objVram);
@@ -623,7 +623,7 @@ void UnkStruct_020bb3b4::func_v33() {
     GX_SetBankForSubOBJ(mSavedSubObjBank);
     GX_LoadOBJPltt(mObjPlttCopy, 32, 480);
     GXS_LoadOBJPltt((u8 *) func_v33_inline(this) + 0x300, 0, 64);
-    MIi_CpuCopy32((u32 *) mObjVramCopy, (u32 *) HW_OBJ_VRAM, 4096);
+    MIi_CpuCopy32((u32 *) mObjVramCopy, OBJ_VRAM_PTR, 4096);
     data_0208b594 = mSavedMainDispcntBits;
     data_0208b590 = mSavedSubDispcntBits;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_0208b594 << 8);

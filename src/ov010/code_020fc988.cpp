@@ -2300,7 +2300,7 @@ void SlotPlayer::StartPowerScale() {
     powerRow += mRequestedPower;
     s32 scaleDistance = powerRow->mUnk_00->mUnk_00 - mPowerScale;
     mPowerScalePerCall = scaleDistance / 60;
-    mPowerRecord = (Unk0209a6d4 *) gPowerTable[mPower].mUnk_00;
+    mPowerRecord = gPowerTable[mPower].mUnk_00;
     mPowerChangeTimer = 60;
 }
 
@@ -8692,7 +8692,7 @@ BOOL SlotPlayer::StartGroundPoundHalt() {
 void SlotPlayer::StartGroundPoundDive() {
     mCurrentFuncStep = 3;
     mVerticalAcceleration = *mUnk_7cc;
-    mVerticalTarget = ((s32 *) mUnk_7d0)[3];
+    mVerticalTarget = mUnk_7d0[3];
     mVelocity.y = mVerticalTarget;
     mUnk_778 |= PLAYER_FLAG_GROUND_POUND_DIVE;
 }
@@ -13220,7 +13220,7 @@ void SlotPlayer::func_ov010_02108dc8(s32 verticalSpeed) {
 }
 
 void SlotPlayer::RefreshFromPowerTable() {
-    mPowerRecord = (Unk0209a6d4 *) gPowerTable[mPower].mUnk_00;
+    mPowerRecord = gPowerTable[mPower].mUnk_00;
     mModelIndex = gPowerTable[mPower].mUnk_0c;
     mUnk_2c4.mUnk_3c1 = mModelIndex;
     mUnk_bb6 = gPowerTable[mPower].mUnk_0d;
@@ -13538,7 +13538,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             mCollider.mUnk_14.mUnk_04 = mUnk_2c4.mUnk_1cc[5].mRows[3].y - mPos.y;
             break;
         default:
-            v3 = func_0200b288((Unk0200ace4 *) &mUnk_95c, mSlopeTiltAngle);
+            v3 = func_0200b288(&mUnk_95c, mSlopeTiltAngle);
             mCollider.mUnk_14.mUnk_00 = v3.mUnk_04;
             mCollider.mUnk_14.mUnk_04 = v3.mUnk_08;
             break;
@@ -13700,7 +13700,7 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
         }
         return;
     }
-    Unk0209a6d4 *statsRow = mPowerRecord;
+    const Unk0209a6d4 *statsRow = mPowerRecord;
     if (speed < statsRow->mUnk_04) {
         if (IsRunKeyDown() != 0) {
             mSpeedPerCall = data_ov011_0212e3b8.mUnk_04;
@@ -13905,7 +13905,7 @@ void SlotPlayer::UpdateAccelerationInAir() {
             mSpeedPerCall = 0x120;
             return;
         }
-        Unk0209a6d4 *statsRow = mPowerRecord;
+        const Unk0209a6d4 *statsRow = mPowerRecord;
         if (speed < statsRow->mUnk_04) {
             if (IsRunKeyDown() != 0) {
                 mSpeedPerCall = data_ov011_0212e3b8.mUnk_04;
@@ -14526,11 +14526,11 @@ void SlotPlayer::UpdateTargetVerticalSpeed() {
         return;
     }
     Unk02020608Fn1 v3 = func_ov010_02128120_inline();
-    s32 *verticalSpeedTable;
+    const s32 *verticalSpeedTable;
     if (func_ov010_02105558_inline2(&mUnk_980, &v3)) {
-        verticalSpeedTable = (s32 *) data_ov010_02122948;
+        verticalSpeedTable = data_ov010_02122948[0];
     } else {
-        verticalSpeedTable = (s32 *) mUnk_7d0;
+        verticalSpeedTable = mUnk_7d0;
     }
     if ((mUnk_778 & 4) != 0) {
         mVerticalTarget = verticalSpeedTable[2];
@@ -16152,8 +16152,8 @@ void SlotPlayer::RefreshSpeedTables(u8 b) {
     } else {
         v1 = mSpeedTableIndex;
     }
-    mUnk_7cc = (s32 *) data_ov010_02122e04[v1];
-    mUnk_7d0 = (void *) data_ov010_02122948[mSpeedTableIndex];
+    mUnk_7cc = data_ov010_02122e04[v1];
+    mUnk_7d0 = data_ov010_02122948[mSpeedTableIndex];
 }
 
 BOOL SlotPlayer::TryEnterStruggleState() {

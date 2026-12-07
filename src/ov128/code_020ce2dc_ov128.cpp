@@ -55,7 +55,7 @@ s32 UnkStruct_020ce2dc::TryInitOnCreate() {
     reg_G2_BG3CNT &= ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *v1 = LoadFileToHeapAndStoreCache(0xed06);
-    func_02067258(v1, (u8 *) G2_GetBG3CharPtr() + 0x4000);
+    func_02067258(v1, BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(0xed01);
     GX_LoadBGPltt(v1, 288, 224);
@@ -65,13 +65,13 @@ s32 UnkStruct_020ce2dc::TryInitOnCreate() {
     FreeBlockIfNotNull(v1);
     void *v2 = LoadFileToHeapAndStoreCache(0xed03);
     void *v3 = LoadFileToHeapAndStoreCache(0xed04);
-    func_02067258(v2, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v2, OBJ_VRAM_PTR);
     GX_LoadOBJPltt(v3, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
     v1 = LoadFileToHeapAndStoreCache(0xed06);
-    func_02067258(v1, (u8 *) G2S_GetBG3CharPtr() + 0x4000);
+    func_02067258(v1, SUB_BG3_CHAR_U8() + 0x4000);
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(0xed01);
     GXS_LoadBGPltt(v1, 288, 224);
@@ -79,7 +79,7 @@ s32 UnkStruct_020ce2dc::TryInitOnCreate() {
     v1 = LoadFileToHeapAndStoreCache(0xed00);
     func_02067258(v1, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(v1);
-    func_02067258(v2, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v2, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(v3, 0, 256);
     FreeBlockIfNotNull(v2);
     FreeBlockIfNotNull(v3);
@@ -1155,7 +1155,7 @@ void UnkStruct_020ce2dc::WriteBinTiles(s32 binIndex) {
     }
     off = (u16) ((x >> 3) - 2 + (((y >> 3) - 2) << 5));
     for (i = 0; i < 4; i++) {
-        scr = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + off;
+        scr = SUB_BG2_SCR_U16() + i * 32 + off;
         val = i * 32 + v1;
         for (j = 0; j < 4; j++) {
             if (v1 == 512) {
@@ -1182,7 +1182,7 @@ void UnkStruct_020ce2dc::WriteBinMarkerTiles(s32 binIndex) {
     v1 = 0xe310;
     off = (u16) (x - 2 + ((y - 2) << 5));
     for (i = 0; i < 4; i++) {
-        scr = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + off;
+        scr = SUB_BG2_SCR_U16() + i * 32 + off;
         val = i * 32 + v1;
         for (j = 0; j < 4; j++) {
             MIi_CpuClear16(val, scr, 2);

@@ -9,6 +9,7 @@
 #include "ov008/unk_types.h"
 #include "code_02061d7c.h"
 #include "code_02066e98.h"
+#include "registers.h"
 
 const Unk020dc408 data_ov008_020e2ea0 = {data_ov008_020e9a30, 7};
 const Unk020dc408 data_ov008_020e2e58 = {data_ov008_020e9a4c, 8};
@@ -471,7 +472,7 @@ void UnkStruct_020dcb9c::func_ov008_020dcb9c() {
     if (mUnk_10 == 0) {
         return;
     }
-    func_020042d8(&data_0208588c[1]->mEntries[mUnk_0c], NULL, 1, 0, 0, mUnk_08.mUnk_00 - (s32) data_ov000_020cc2c4,
+    func_020042d8(&data_0208588c[1]->mEntries[mUnk_0c], NULL, 1, 0, 0, mUnk_08.mUnk_00 - data_ov000_020cc2c4,
                   mUnk_08.mUnk_02, 0, 0);
 }
 
@@ -721,7 +722,7 @@ void UnkStruct_020dc238::WriteSubBg0ScrTileIndices(const u16 (*pair)[2], s32 pai
         return;
     }
     const u16(*pairsEnd)[2] = pair + pairCount;
-    u16 *screen = (u16 *) G2S_GetBG0ScrPtr();
+    u16 *screen = SUB_BG0_SCR_U16();
     for (; pair != pairsEnd; pair++) {
         u16 cellIndex = (*pair)[0];
         u16 tileIndex = (*pair)[1];

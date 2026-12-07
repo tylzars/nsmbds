@@ -2,6 +2,7 @@
 #include "code_0205a390.h"
 #include "code_02063b4c.h"
 #include "code_02057b94.h"
+#include "code_02055adc.h"
 
 extern s32 FX_Div(s32 a, s32 b);
 extern void GX_BeginLoadTexPltt(void);
@@ -39,8 +40,8 @@ void bindMdlTex_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data,
         f = tex->mTex4x4Info.mVramKey & 0xffff;
     }
     for (; g < data->mNumIdx; g++) {
-        h = (Unk0205a390E *) ((u8 *) &mat->mDict + mat->mDict.mOfsEntry);
-        j = (Unk0205768cE *) ((u8 *) mat + *(u32 *) ((u8 *) (h + 1) + h->mUnk_00 * e[g]));
+        h = OFFSET_PTR(Unk0205a390E, &mat->mDict, mat->mDict.mOfsEntry);
+        j = OFFSET_PTR(Unk0205768cE, mat, *OFFSET_PTR(u32, (h + 1), h->mUnk_00 * e[g]));
         j->mUnk_14 |= texData->mTexImageParam + f;
         k = texData->mExtraParam & 0x7ff;
         l = (texData->mExtraParam >> 11) & 0x7ff;
@@ -60,8 +61,8 @@ BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     u32 h;
     void *i;
     Unk0205a390E *j;
-    c = (NNSG3dResMat *) ((u8 *) mdl + mdl->mOfsMat);
-    d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictTexToMatList);
+    c = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
+    d = OFFSET_PTR(NNSG3dResDict, c, c->mOfsDictTexToMatList);
     f = 1;
     g = 0;
     if (g < d->mNumEntry) {
@@ -69,10 +70,10 @@ BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
         do {
             i = NNS_G3dGetResDataByName(
                 &tex->mDict, (Unk0205a390K *) ((u8 *) d + d->mOfsEntry +
-                                               ((NNSG3dResDictPlttData *) ((u8 *) d + d->mOfsEntry))->mFlag + h));
+                                               OFFSET_PTR(NNSG3dResDictPlttData, d, d->mOfsEntry)->mFlag + h));
             if (i != 0) {
-                j = (Unk0205a390E *) ((u8 *) d + d->mOfsEntry);
-                e = (NNSG3dResDictTexToMatIdxData *) ((u8 *) (j + 1) + j->mUnk_00 * g);
+                j = OFFSET_PTR(Unk0205a390E, d, d->mOfsEntry);
+                e = OFFSET_PTR(NNSG3dResDictTexToMatIdxData, (j + 1), j->mUnk_00 * g);
                 if ((e->mFlag & 1) == 0) {
                     bindMdlTex_Internal_(c, e, tex, i);
                 }
@@ -106,10 +107,9 @@ void bindMdlPltt_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data
     k = (s8) 0;
     if (data->mNumIdx > k) {
         do {
-            ((Unk0205768cE *) ((u8 *) mat +
-                               *((u32 *) ((u8 *) ((Unk0205a390E *) ((u8 *) &mat->mDict + mat->mDict.mOfsEntry) + 1) +
-                                          ((Unk0205a390E *) ((u8 *) &mat->mDict + mat->mDict.mOfsEntry))->mUnk_00 *
-                                              e[i]))))
+            (OFFSET_PTR(Unk0205768cE, mat,
+                        *((u32 *) ((u8 *) (OFFSET_PTR(Unk0205a390E, &mat->mDict, mat->mDict.mOfsEntry) + 1) +
+                                   OFFSET_PTR(Unk0205a390E, &mat->mDict, mat->mDict.mOfsEntry)->mUnk_00 * e[i]))))
                 ->mUnk_1c = h + f;
             i++;
         } while ((u32) i < data->mNumIdx);
@@ -126,20 +126,20 @@ BOOL NNS_G3dBindMdlPltt(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     u32 h;
     void *i;
     Unk0205a390E *j;
-    c = (NNSG3dResMat *) ((u8 *) mdl + mdl->mOfsMat);
-    d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictPlttToMatList);
+    c = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
+    d = OFFSET_PTR(NNSG3dResDict, c, c->mOfsDictPlttToMatList);
     f = 1;
     g = 0;
     if (g < d->mNumEntry) {
         h = 0;
         do {
-            i = NNS_G3dGetResDataByName((NNSG3dResDict *) ((u8 *) tex + tex->mPlttInfo.mOfsDict),
+            i = NNS_G3dGetResDataByName(OFFSET_PTR(NNSG3dResDict, tex, tex->mPlttInfo.mOfsDict),
                                         (Unk0205a390K *) ((u8 *) d + d->mOfsEntry +
-                                                          ((NNSG3dResDictPlttData *) ((u8 *) d + d->mOfsEntry))->mFlag +
+                                                          OFFSET_PTR(NNSG3dResDictPlttData, d, d->mOfsEntry)->mFlag +
                                                           h));
             if (i != 0) {
-                j = (Unk0205a390E *) ((u8 *) d + d->mOfsEntry);
-                e = (NNSG3dResDictTexToMatIdxData *) ((u8 *) (j + 1) + j->mUnk_00 * g);
+                j = OFFSET_PTR(Unk0205a390E, d, d->mOfsEntry);
+                e = OFFSET_PTR(NNSG3dResDictTexToMatIdxData, (j + 1), j->mUnk_00 * g);
                 if ((e->mFlag & 1) == 0) {
                     bindMdlPltt_Internal_(c, e, tex, i);
                 }
@@ -164,7 +164,7 @@ BOOL NNS_G3dBindMdlSet(Unk0205768cA *mdlSet, NNSG3dResTex *tex) {
     if (f < mdlSet->mUnk_08.mNumEntry) {
         do {
             d = (u8 *) &mdlSet->mUnk_08 + mdlSet->mUnk_08.mOfsEntry;
-            g = (NNSG3dResMdl *) ((u8 *) mdlSet + *(u32 *) (d + *(u16 *) d * f + 4));
+            g = OFFSET_PTR(NNSG3dResMdl, mdlSet, *(u32 *) (d + *(u16 *) d * f + 4));
             e &= NNS_G3dBindMdlTex(g, tex);
             e &= NNS_G3dBindMdlPltt(g, tex);
             f++;
