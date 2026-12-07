@@ -52,25 +52,25 @@ data_ov066_021788cc kind:data(any) addr:0x021788cc
 data_ov066_021788e8 kind:data(any) addr:0x021788e8
 __sinit_code_021759a0_ov066.cpp kind:function(arm,size=0x24) addr:0x02178908 local
 .p__sinit_code_021759a0_ov066.cpp kind:data(word) addr:0x0217892c local
-@6412 kind:data(any) addr:0x02178940 local
+@3282 kind:data(any) addr:0x02178940 local
 data_ov066_02178948 kind:data(any) addr:0x02178948 ambiguous
-@6155 kind:data(any) addr:0x02178a68 local
-@6185 kind:data(any) addr:0x02178a70 local
-@6137 kind:data(any) addr:0x02178a78 local
-@6131 kind:data(any) addr:0x02178a80 local
-@6143 kind:data(any) addr:0x02178a88 local
-@6227 kind:data(any) addr:0x02178a90 local
-@6221 kind:data(any) addr:0x02178a98 local
-@6215 kind:data(any) addr:0x02178aa0 local
-@6209 kind:data(any) addr:0x02178aa8 local
-@6203 kind:data(any) addr:0x02178ab0 local
-@6197 kind:data(any) addr:0x02178ab8 local
-@6191 kind:data(any) addr:0x02178ac0 local
-@6149 kind:data(any) addr:0x02178ac8 local
-@6179 kind:data(any) addr:0x02178ad0 local
-@6173 kind:data(any) addr:0x02178ad8 local
-@6167 kind:data(any) addr:0x02178ae0 local
-@6161 kind:data(any) addr:0x02178ae8 local
+@3508 kind:data(any) addr:0x02178a68 local
+@3538 kind:data(any) addr:0x02178a70 local
+@3490 kind:data(any) addr:0x02178a78 local
+@3484 kind:data(any) addr:0x02178a80 local
+@3496 kind:data(any) addr:0x02178a88 local
+@3580 kind:data(any) addr:0x02178a90 local
+@3574 kind:data(any) addr:0x02178a98 local
+@3568 kind:data(any) addr:0x02178aa0 local
+@3562 kind:data(any) addr:0x02178aa8 local
+@3556 kind:data(any) addr:0x02178ab0 local
+@3550 kind:data(any) addr:0x02178ab8 local
+@3544 kind:data(any) addr:0x02178ac0 local
+@3502 kind:data(any) addr:0x02178ac8 local
+@3532 kind:data(any) addr:0x02178ad0 local
+@3526 kind:data(any) addr:0x02178ad8 local
+@3520 kind:data(any) addr:0x02178ae0 local
+@3514 kind:data(any) addr:0x02178ae8 local
 data_ov066_02178af0 kind:data(any) addr:0x02178af0 ambiguous
 data_ov066_02178c20 kind:bss(size=0x8) addr:0x02178c20
 _ZTV18UnkStruct_0217895c kind:data(word[69]) addr:0x02178954

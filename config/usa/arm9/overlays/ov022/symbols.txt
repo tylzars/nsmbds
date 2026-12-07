@@ -16,7 +16,7 @@ data_ov022_0213c4e8 kind:data(any) addr:0x0213c4e8
 data_ov022_0213c4f8 kind:data(any) addr:0x0213c4f8
 __sinit_code_0213bf00_ov022.cpp kind:function(arm,size=0x24) addr:0x0213c508 local
 .p__sinit_code_0213bf00_ov022.cpp kind:data(word) addr:0x0213c52c local
-@5061 kind:data(any) addr:0x0213c540 local
+@1592 kind:data(any) addr:0x0213c540 local
 data_ov022_0213c548 kind:data(any) addr:0x0213c548 ambiguous
 _ZTV18UnkStruct_0213c55c kind:data(word[69]) addr:0x0213c554
 data_ov022_0213c680 kind:bss(size=0x8) addr:0x0213c680

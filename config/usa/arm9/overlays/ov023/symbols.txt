@@ -64,18 +64,18 @@ data_ov023_0213eb84 kind:data(any) addr:0x0213eb84
 data_ov023_0213eb8c kind:data(any) addr:0x0213eb8c
 data_ov023_0213eb98 kind:data(any) addr:0x0213eb98
 data_ov023_0213ebb4 kind:data(any) addr:0x0213ebb4
-@6553 kind:data(any) addr:0x0213ebe0 local
-@6631 kind:data(any) addr:0x0213ebe8 local
+@3618 kind:data(any) addr:0x0213ebe0 local
+@3521 kind:data(any) addr:0x0213ebe8 local
 data_ov023_0213ebf0 kind:data(any) addr:0x0213ebf0
-@6199 kind:data(any) addr:0x0213ed10 local
-@6273 kind:data(any) addr:0x0213ed18 local
-@6229 kind:data(any) addr:0x0213ed20 local
-@6188 kind:data(any) addr:0x0213ed28 local
-@6254 kind:data(any) addr:0x0213ed30 local
+@3405 kind:data(any) addr:0x0213ed10 local
+@3341 kind:data(any) addr:0x0213ed18 local
+@3375 kind:data(any) addr:0x0213ed20 local
+@3415 kind:data(any) addr:0x0213ed28 local
+@3356 kind:data(any) addr:0x0213ed30 local
 data_ov023_0213ed38 kind:data(any) addr:0x0213ed38
 data_ov023_0213ed44 kind:data(any) addr:0x0213ed44
-_ZGVv$6296 kind:bss addr:0x0213ee80 local
-@6307 kind:bss addr:0x0213ee84 local
-v$6296 kind:bss addr:0x0213ee90 local
+_ZGVv$3305 kind:bss addr:0x0213ee80 local
+@3308 kind:bss addr:0x0213ee84 local
+v$3305 kind:bss addr:0x0213ee90 local
 _ZTV5Sanbo kind:data(word[69]) addr:0x0213ebfc
 _ZTV18UnkStruct_0213ed58 kind:data(word[69]) addr:0x0213ed50

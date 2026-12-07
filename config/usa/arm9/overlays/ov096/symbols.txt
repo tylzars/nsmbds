@@ -61,12 +61,12 @@ _ZN6Barrel26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x021
 _Z15LoadBarrelNsbmdv kind:function(arm,size=0x24) addr:0x02187e58
 _Z19func_ov096_02187e7cv kind:function(arm,size=0x48) addr:0x02187e7c
 gWTutaRecord kind:data(any) addr:0x02187ee0 ambiguous
-@4707 kind:data(any) addr:0x02188010 local
-@4643 kind:data(any) addr:0x02188018 local
-@4673 kind:data(any) addr:0x02188020 local
-@4664 kind:data(any) addr:0x02188028 local
-@4651 kind:data(any) addr:0x02188030 local
-@4711 kind:data(any) addr:0x02188038 local
+@3541 kind:data(any) addr:0x02188010 local
+@3477 kind:data(any) addr:0x02188018 local
+@3507 kind:data(any) addr:0x02188020 local
+@3498 kind:data(any) addr:0x02188028 local
+@3485 kind:data(any) addr:0x02188030 local
+@3545 kind:data(any) addr:0x02188038 local
 data_ov096_02188040 kind:data(any) addr:0x02188040 ambiguous
 @4161 kind:data(any) addr:0x02188160 local
 @4147 kind:data(any) addr:0x02188168 local
@@ -90,12 +90,12 @@ data_ov096_02188040 kind:data(any) addr:0x02188040 ambiguous
 @3904 kind:data(any) addr:0x021881f8 local
 @4031 kind:data(any) addr:0x02188200 local
 data_ov096_02188208 kind:data(any) addr:0x02188208 ambiguous
-_ZGVv2$4549 kind:bss addr:0x02188340 local
-_ZGVv3$4441 kind:bss addr:0x02188344 local
-@4444 kind:bss addr:0x02188348 local
-@4552 kind:bss addr:0x02188354 local
-v3$4441 kind:bss addr:0x02188360 local
-v2$4549 kind:bss addr:0x02188370 local
+_ZGVv2$3383 kind:bss addr:0x02188340 local
+_ZGVv3$3275 kind:bss addr:0x02188344 local
+@3278 kind:bss addr:0x02188348 local
+@3386 kind:bss addr:0x02188354 local
+v3$3275 kind:bss addr:0x02188360 local
+v2$3383 kind:bss addr:0x02188370 local
 _ZTV5WTuta kind:data(word[73]) addr:0x02187eec
 _ZTV7Kuruma4 kind:data(word[69]) addr:0x0218804c
 _ZTV6Barrel kind:data(word[69]) addr:0x02188214

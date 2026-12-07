@@ -24,7 +24,7 @@ _ZN18UnkStruct_020ccf0c11StartFadeInEii kind:function(arm,size=0x10) addr:0x020c
 _ZN18UnkStruct_020ccf0c19func_ov001_020cd094Ev kind:function(arm,size=0x4) addr:0x020cd094
 _ZN18UnkStruct_020ccf0cC1Ev kind:function(arm,size=0x3c) addr:0x020cd098
 data_ov001_020cd0e0 kind:data(any) addr:0x020cd0e0 ambiguous
-@3700 kind:data(byte[11]) addr:0x020cd138 local
+@1861 kind:data(byte[11]) addr:0x020cd138 local
 gMainBg0CharData kind:data(byte[1518]) addr:0x020cd144
 gMainBgPalette kind:data(word[128]) addr:0x020cd734
 gMainBg0ScrData kind:data(byte[494]) addr:0x020cd934

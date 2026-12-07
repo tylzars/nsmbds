@@ -50,7 +50,7 @@ _Z20LoadKeronpaBodyFilesv kind:function(arm,size=0x34) addr:0x021773cc
 _Z19func_ov070_02177400v kind:function(arm,size=0x44) addr:0x02177400
 data_ov070_02177444 kind:data(word[7]) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460
-@6184 kind:data(any) addr:0x02177480 local
+@3471 kind:data(any) addr:0x02177480 local
 data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
 @3328 kind:data(any) addr:0x021775a8 local
 @3506 kind:data(any) addr:0x021775b0 local

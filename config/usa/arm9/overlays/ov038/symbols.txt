@@ -37,13 +37,13 @@ data_ov038_021432e8 kind:data(any) addr:0x021432e8
 data_ov038_021432f8 kind:data(any) addr:0x021432f8
 data_ov038_02143308 kind:data(any) addr:0x02143308
 data_ov038_02143318 kind:data(any) addr:0x02143318
-@6381 kind:data(any) addr:0x02143340 local
-@6385 kind:data(any) addr:0x02143348 local
-@6363 kind:data(any) addr:0x02143350 local
-@6288 kind:data(any) addr:0x02143358 local
-@6409 kind:data(any) addr:0x02143360 local
+@3412 kind:data(any) addr:0x02143340 local
+@3416 kind:data(any) addr:0x02143348 local
+@3453 kind:data(any) addr:0x02143350 local
+@3502 kind:data(any) addr:0x02143358 local
+@3394 kind:data(any) addr:0x02143360 local
 data_ov038_02143368 kind:data(any) addr:0x02143368
-@6221 kind:data(any) addr:0x02143488 local
+@3094 kind:data(any) addr:0x02143488 local
 data_ov038_02143490 kind:data(any) addr:0x02143490
 _ZTV4Crow kind:data(word[69]) addr:0x02143374
 _ZTV18UnkStruct_021434a4 kind:data(word[69]) addr:0x0214349c

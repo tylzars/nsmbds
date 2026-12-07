@@ -93,24 +93,24 @@ data_ov017_02133948 kind:data(word[7]) addr:0x02133948
 data_ov017_02133964 kind:data(any) addr:0x02133964
 __sinit_code_0212f900_ov017.cpp kind:function(arm,size=0x1d8) addr:0x02133980 local
 .p__sinit_code_0212f900_ov017.cpp kind:data(word) addr:0x02133b58 local
-@4591 kind:data(any) addr:0x02133b60 local
-@4663 kind:data(any) addr:0x02133b68 local
-@4597 kind:data(any) addr:0x02133b70 local
-@4657 kind:data(any) addr:0x02133b78 local
-@4669 kind:data(any) addr:0x02133b80 local
-@4645 kind:data(any) addr:0x02133b88 local
-@4651 kind:data(any) addr:0x02133b90 local
-@4639 kind:data(any) addr:0x02133b98 local
-@4633 kind:data(any) addr:0x02133ba0 local
-@4627 kind:data(any) addr:0x02133ba8 local
-@4603 kind:data(any) addr:0x02133bb0 local
-@4621 kind:data(any) addr:0x02133bb8 local
-@4615 kind:data(any) addr:0x02133bc0 local
-@4609 kind:data(any) addr:0x02133bc8 local
+@4764 kind:data(any) addr:0x02133b60 local
+@4836 kind:data(any) addr:0x02133b68 local
+@4770 kind:data(any) addr:0x02133b70 local
+@4830 kind:data(any) addr:0x02133b78 local
+@4842 kind:data(any) addr:0x02133b80 local
+@4818 kind:data(any) addr:0x02133b88 local
+@4824 kind:data(any) addr:0x02133b90 local
+@4812 kind:data(any) addr:0x02133b98 local
+@4806 kind:data(any) addr:0x02133ba0 local
+@4800 kind:data(any) addr:0x02133ba8 local
+@4776 kind:data(any) addr:0x02133bb0 local
+@4794 kind:data(any) addr:0x02133bb8 local
+@4788 kind:data(any) addr:0x02133bc0 local
+@4782 kind:data(any) addr:0x02133bc8 local
 data_ov017_02133bd0 kind:data(any) addr:0x02133bd0 ambiguous
 _ZTV12ThunderJugem kind:data(word[71]) addr:0x02133bdc
 data_ov017_02133cf8 kind:data(any) addr:0x02133cf8
-@5396 kind:data(any) addr:0x02133d00 local
+@2454 kind:data(any) addr:0x02133d00 local
 data_ov017_02133d08 kind:data(any) addr:0x02133d08
 data_ov017_02133e40 kind:bss addr:0x02133e40
 data_ov017_02133e48 kind:bss addr:0x02133e48

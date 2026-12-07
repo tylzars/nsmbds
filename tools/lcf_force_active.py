@@ -133,6 +133,9 @@ for ln in (args.config_dir / "symbols.txt").read_text().splitlines():
 # An alias of an overlay symbol goes in that overlay's block (filed under the overlay like its base); outside every
 # block mwldarm would file it under the last overlay. {name: (block, {data name: address})}
 ov_syms = {}
+# {module folder name: (block, {name: address})}, for an edit that names its base as MODULE:NAME (a local @N / name$N is
+# in several modules, and a plain name is looked up in the first one that has it)
+mod_syms = {"main": ("ARM9", main_syms)}
 # Autoload modules (config dir autoload_N, itcm, dtcm; link block AUTOLOAD_N, ITCM, DTCM) are looked up the same way.
 autoloads = sorted(d for d in args.config_dir.iterdir() if d.is_dir() and re.fullmatch(r"autoload_\d+|itcm|dtcm", d.name))
 for d in (sorted(ov_root.iterdir()) if ov_root.is_dir() else []) + autoloads:
@@ -143,6 +146,7 @@ for d in (sorted(ov_root.iterdir()) if ov_root.is_dir() else []) + autoloads:
     for ln in sy.read_text().splitlines():
         if m := re.match(r"(\S+) kind:\S+ addr:(0x[0-9a-fA-F]+)", ln):
             names.setdefault(m.group(1), int(m.group(2), 16))
+    mod_syms[d.name] = (d.name.upper(), names)
     for n_ in names:
         ov_syms.setdefault(n_, (d.name.upper(), names))
 

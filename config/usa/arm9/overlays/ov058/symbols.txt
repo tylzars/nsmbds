@@ -26,12 +26,12 @@ _Z19func_ov058_021735e8v kind:function(arm,size=0x18) addr:0x021735e8
 _Z19func_ov058_02173600v kind:function(arm,size=0x30) addr:0x02173600
 data_ov058_02173630 kind:data(any) addr:0x02173630
 data_ov058_02173638 kind:data(any) addr:0x02173638
-@5019 kind:data(any) addr:0x02173660 local
-@4975 kind:data(any) addr:0x02173668 local
-@5074 kind:data(any) addr:0x02173670 local
-@5001 kind:data(any) addr:0x02173678 local
+@3293 kind:data(any) addr:0x02173660 local
+@3330 kind:data(any) addr:0x02173668 local
+@3275 kind:data(any) addr:0x02173670 local
+@3312 kind:data(any) addr:0x02173678 local
 data_ov058_02173680 kind:data(any) addr:0x02173680 ambiguous
-@4930 kind:data(any) addr:0x021737a0 local
+@1935 kind:data(any) addr:0x021737a0 local
 data_ov058_021737a8 kind:data(any) addr:0x021737a8 ambiguous
 _ZTV8Togepuku kind:data(word[69]) addr:0x0217368c
 _ZTV18UnkStruct_021737bc kind:data(word[69]) addr:0x021737b4

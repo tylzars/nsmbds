@@ -31,28 +31,28 @@ gListIndexByKind kind:data(word[2]) addr:0x0218de94
 data_ov117_0218de9c kind:data(any) addr:0x0218de9c
 data_ov117_0218deb8 kind:data(any) addr:0x0218deb8
 data_ov117_0218dee0 kind:data(any) addr:0x0218dee0 ambiguous
-@3274 kind:data(any) addr:0x0218e000 local
-@3268 kind:data(any) addr:0x0218e008 local
-@3262 kind:data(any) addr:0x0218e010 local
-@3492 kind:data(any) addr:0x0218e018 local
-@3474 kind:data(any) addr:0x0218e020 local
-@3384 kind:data(any) addr:0x0218e028 local
-@3378 kind:data(any) addr:0x0218e030 local
-@3372 kind:data(any) addr:0x0218e038 local
-@3366 kind:data(any) addr:0x0218e040 local
-@3360 kind:data(any) addr:0x0218e048 local
-@3354 kind:data(any) addr:0x0218e050 local
-@3348 kind:data(any) addr:0x0218e058 local
-@3342 kind:data(any) addr:0x0218e060 local
-@3336 kind:data(any) addr:0x0218e068 local
-@3330 kind:data(any) addr:0x0218e070 local
-@3324 kind:data(any) addr:0x0218e078 local
-@3318 kind:data(any) addr:0x0218e080 local
-@3312 kind:data(any) addr:0x0218e088 local
-@3306 kind:data(any) addr:0x0218e090 local
-@3300 kind:data(any) addr:0x0218e098 local
-@3288 kind:data(any) addr:0x0218e0a0 local
-@3280 kind:data(any) addr:0x0218e0a8 local
+@3448 kind:data(any) addr:0x0218e000 local
+@3442 kind:data(any) addr:0x0218e008 local
+@3436 kind:data(any) addr:0x0218e010 local
+@3581 kind:data(any) addr:0x0218e018 local
+@3563 kind:data(any) addr:0x0218e020 local
+@3558 kind:data(any) addr:0x0218e028 local
+@3552 kind:data(any) addr:0x0218e030 local
+@3546 kind:data(any) addr:0x0218e038 local
+@3540 kind:data(any) addr:0x0218e040 local
+@3534 kind:data(any) addr:0x0218e048 local
+@3528 kind:data(any) addr:0x0218e050 local
+@3522 kind:data(any) addr:0x0218e058 local
+@3516 kind:data(any) addr:0x0218e060 local
+@3510 kind:data(any) addr:0x0218e068 local
+@3504 kind:data(any) addr:0x0218e070 local
+@3498 kind:data(any) addr:0x0218e078 local
+@3492 kind:data(any) addr:0x0218e080 local
+@3486 kind:data(any) addr:0x0218e088 local
+@3480 kind:data(any) addr:0x0218e090 local
+@3474 kind:data(any) addr:0x0218e098 local
+@3462 kind:data(any) addr:0x0218e0a0 local
+@3454 kind:data(any) addr:0x0218e0a8 local
 data_ov117_0218e0b0 kind:data(any) addr:0x0218e0b0 ambiguous
 _ZTV18UnkStruct_0218e0c4 kind:data(word[69]) addr:0x0218e0bc
 _ZTV18UnkStruct_0218def4 kind:data(word[69]) addr:0x0218deec

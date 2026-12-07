@@ -56,14 +56,14 @@ gMorayStartOffsetX kind:data(any) addr:0x0217c12c
 gMorayKnockBackSpeed kind:data(any) addr:0x0217c134
 gMorayColliderParams kind:data(any) addr:0x0217c13c
 gMorayPartColliderParams kind:data(any) addr:0x0217c158
-@3230 kind:data(any) addr:0x0217c180 local
-@3224 kind:data(any) addr:0x0217c188 local
-@3236 kind:data(any) addr:0x0217c190 local
-@3242 kind:data(any) addr:0x0217c198 local
-@3266 kind:data(any) addr:0x0217c1a0 local
-@3260 kind:data(any) addr:0x0217c1a8 local
-@3254 kind:data(any) addr:0x0217c1b0 local
-@3248 kind:data(any) addr:0x0217c1b8 local
+@3406 kind:data(any) addr:0x0217c180 local
+@3400 kind:data(any) addr:0x0217c188 local
+@3412 kind:data(any) addr:0x0217c190 local
+@3418 kind:data(any) addr:0x0217c198 local
+@3442 kind:data(any) addr:0x0217c1a0 local
+@3436 kind:data(any) addr:0x0217c1a8 local
+@3430 kind:data(any) addr:0x0217c1b0 local
+@3424 kind:data(any) addr:0x0217c1b8 local
 data_ov079_0217c1c0 kind:data(any) addr:0x0217c1c0 ambiguous
 data_ov079_0217c1cc kind:data(any) addr:0x0217c1cc ambiguous
 _ZTV5Moray kind:data(word[71]) addr:0x0217c1d8

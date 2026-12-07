@@ -59,10 +59,10 @@ data_ov087_0217f738 kind:data(any) addr:0x0217f738 ambiguous
 data_ov087_0217f744 kind:data(any) addr:0x0217f744 ambiguous
 data_ov087_0217f750 kind:data(any) addr:0x0217f750 ambiguous
 data_ov087_0217f75c kind:data(any) addr:0x0217f75c ambiguous
-@6249 kind:data(any) addr:0x0217f87c local
-@6225 kind:data(any) addr:0x0217f884 local
-@6201 kind:data(any) addr:0x0217f88c local
-@6267 kind:data(any) addr:0x0217f894 local
+@3498 kind:data(any) addr:0x0217f87c local
+@3522 kind:data(any) addr:0x0217f884 local
+@3539 kind:data(any) addr:0x0217f88c local
+@3460 kind:data(any) addr:0x0217f894 local
 data_ov087_0217f89c kind:data(any) addr:0x0217f89c ambiguous
 _ZTV7WMaruta kind:data(word[69]) addr:0x0217f624
 _ZTV18UnkStruct_0217f770 kind:data(word[69]) addr:0x0217f768

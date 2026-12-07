@@ -195,33 +195,33 @@ gAngleAccelerations kind:data(any) addr:0x02184c00
 __sinit_code_0217fbc8_ov090.cpp kind:function(arm,size=0x50) addr:0x02184c08 local
 .p__sinit_code_0217fbc8_ov090.cpp kind:data(word) addr:0x02184c58 local
 _ZTV18UnkStruct_0217e0a8 kind:data(word[4]) addr:0x02184c60
-@6820 kind:data(any) addr:0x02184c70 local
-@6816 kind:data(any) addr:0x02184c78 local
-@6775 kind:data(any) addr:0x02184c80 local
+@3922 kind:data(any) addr:0x02184c70 local
+@3918 kind:data(any) addr:0x02184c78 local
+@3877 kind:data(any) addr:0x02184c80 local
 data_ov090_02184c88 kind:data(any) addr:0x02184c88 ambiguous
-@3646 kind:data(any) addr:0x02184da8 local
-@3648 kind:data(any) addr:0x02184db0 local
+@3755 kind:data(any) addr:0x02184da8 local
+@3757 kind:data(any) addr:0x02184db0 local
 data_ov090_02184db8 kind:data(any) addr:0x02184db8 ambiguous
 _ZTV18UnkStruct_02184dcc kind:data(word[69]) addr:0x02184dc4
 data_ov090_02184ed8 kind:data(any) addr:0x02184ed8 ambiguous
-@3585 kind:data(any) addr:0x02184ff8 local
-@3580 kind:data(any) addr:0x02185000 local
-@3754 kind:data(any) addr:0x02185008 local
-@3660 kind:data(any) addr:0x02185010 local
-@3826 kind:data(any) addr:0x02185018 local
-@3663 kind:data(any) addr:0x02185020 local
-@3658 kind:data(any) addr:0x02185028 local
-@3653 kind:data(any) addr:0x02185030 local
-@3635 kind:data(any) addr:0x02185038 local
-@3630 kind:data(any) addr:0x02185040 local
-@3625 kind:data(any) addr:0x02185048 local
-@3620 kind:data(any) addr:0x02185050 local
-@3615 kind:data(any) addr:0x02185058 local
-@3610 kind:data(any) addr:0x02185060 local
-@3605 kind:data(any) addr:0x02185068 local
-@3600 kind:data(any) addr:0x02185070 local
-@3595 kind:data(any) addr:0x02185078 local
-@3590 kind:data(any) addr:0x02185080 local
+@3760 kind:data(any) addr:0x02184ff8 local
+@3754 kind:data(any) addr:0x02185000 local
+@3856 kind:data(any) addr:0x02185008 local
+@3850 kind:data(any) addr:0x02185010 local
+@3844 kind:data(any) addr:0x02185018 local
+@3838 kind:data(any) addr:0x02185020 local
+@3832 kind:data(any) addr:0x02185028 local
+@3826 kind:data(any) addr:0x02185030 local
+@3820 kind:data(any) addr:0x02185038 local
+@3814 kind:data(any) addr:0x02185040 local
+@3808 kind:data(any) addr:0x02185048 local
+@3802 kind:data(any) addr:0x02185050 local
+@3796 kind:data(any) addr:0x02185058 local
+@3790 kind:data(any) addr:0x02185060 local
+@3784 kind:data(any) addr:0x02185068 local
+@3778 kind:data(any) addr:0x02185070 local
+@3772 kind:data(any) addr:0x02185078 local
+@3766 kind:data(any) addr:0x02185080 local
 data_ov090_02185088 kind:data(any) addr:0x02185088 ambiguous
 @3938 kind:data(any) addr:0x021851a8 local
 @3944 kind:data(any) addr:0x021851b0 local
@@ -242,7 +242,7 @@ data_ov090_02185088 kind:data(any) addr:0x02185088 ambiguous
 @3818 kind:data(any) addr:0x02185228 local
 data_ov090_02185230 kind:data(any) addr:0x02185230 ambiguous
 data_ov090_02185350 kind:data(any) addr:0x02185350 ambiguous
-@6652 kind:data(any) addr:0x02185470 local
+@4023 kind:data(any) addr:0x02185470 local
 gTiltingMushroomRecord kind:data(any) addr:0x02185478 ambiguous
 data_ov090_02185484 kind:data(any) addr:0x02185484
 gDefaultFuncEntryOv090 kind:bss addr:0x021855e0

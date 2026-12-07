@@ -35,10 +35,10 @@ gQuadOffsetsHorizontal kind:data(any) addr:0x0217eb30
 gQuadLengths kind:data(word[2]) addr:0x0217eb38
 data_ov086_0217eb40 kind:data(any) addr:0x0217eb40
 data_ov086_0217eb60 kind:data(any) addr:0x0217eb60 ambiguous
-@6170 kind:data(any) addr:0x0217ec80 local
+@3305 kind:data(any) addr:0x0217ec80 local
 data_ov086_0217ec88 kind:data(any) addr:0x0217ec88 ambiguous
-_ZGVv2$6158 kind:bss addr:0x0217edc0 local
-@6161 kind:bss addr:0x0217edc4 local
-v2$6158 kind:bss addr:0x0217edd0 local
+_ZGVv2$3338 kind:bss addr:0x0217edc0 local
+@3341 kind:bss addr:0x0217edc4 local
+v2$3338 kind:bss addr:0x0217edd0 local
 _ZTV9WheelLift kind:data(word[69]) addr:0x0217eb6c
 _ZTV11SandTornado kind:data(word[69]) addr:0x0217ec94
