@@ -108,12 +108,12 @@ s32 EntryScreen::TryInitOnCreate() {
         mEntryButtons[v1].InitEntryButton(v1);
     }
     for (v1 = 0; v1 < data_02088804; v1++) {
-        mPlayerRows[v1].func_ov130_02123b20(v1, 0, 0);
+        mPlayerRows[v1].InitPlayerRow(v1, 0, 0);
     }
     mIncreaseButton.InitRoundCountButton(1);
     mDecreaseButton.InitRoundCountButton(0);
-    mBackButton.func_ov130_021243c4(229, 167, (u8) IsMultiBootParentActive(), 0);
-    mUnk_648.func_ov130_02124154(200, 8, IsMultiBootParentActive(), 0);
+    mBackButton.InitBackButton(229, 167, (u8) IsMultiBootParentActive(), 0);
+    mUnk_648.InitCornerBadge(200, 8, IsMultiBootParentActive(), 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
@@ -177,8 +177,8 @@ s32 EntryScreen::AdvanceOnExecute() {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
-                    mBackButton.mUnk_58 = 1;
-                    mUnk_648.mUnk_4c = 1;
+                    mBackButton.mIsShown = 1;
+                    mUnk_648.mIsShown = 1;
                 }
             }
             func_02023b44(data_0208b5a4 + 16, 0);
@@ -233,7 +233,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     func_ov130_021232bc(30);
                     mState = 5;
                 }
-            } else if (mBackButton.func_ov130_021242c4(0) != 0) {
+            } else if (mBackButton.TryTakeBackPress(0) != 0) {
                 RequestObjectIfChangedWithValue(0x14a, 0, 0);
                 func_ov130_021232bc(31);
             } else {

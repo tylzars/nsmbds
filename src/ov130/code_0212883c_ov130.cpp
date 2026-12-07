@@ -147,13 +147,13 @@ s32 LobbyScreen::TryInitOnCreate() {
         PrintMainScreenMessage(147);
     }
     mStartButton.InitLobbyStartButton();
-    mUnk_64.func_ov130_021243c4(232, 170, 1, 0);
-    mUnk_64.mUnk_58 = 1;
+    mUnk_64.InitBackButton(232, 170, 1, 0);
+    mUnk_64.mIsShown = 1;
     for (s32 v8 = 0; v8 < 4; v8++) {
         mSlotButtons[v8].InitSlotButton(v8);
     }
     for (s32 v9 = 0; v9 < 4; v9++) {
-        mEntries[v9].func_ov130_02123d8c(v9);
+        mEntries[v9].InitSlidingPlayerNameplate(v9);
     }
     mUnk_348 = 0;
     mScrollFixedX = 0;
@@ -197,7 +197,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 PrintMainScreenMessage(151);
                 mStartButton.mIsEnabled = 0;
                 mUnk_64.mIsEnabled = 0;
-                mUnk_64.mUnk_58 = 0;
+                mUnk_64.mIsShown = 0;
                 break;
             }
             if (IsMultiBootParentActive() != 0) {
@@ -207,7 +207,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     PrintMainScreenMessage(149);
                 }
             }
-            if (mUnk_64.func_ov130_021242c4(0) == 0 && mUnk_64.func_ov130_021242c4(-1) == 0 &&
+            if (mUnk_64.TryTakeBackPress(0) == 0 && mUnk_64.TryTakeBackPress(-1) == 0 &&
                 (u16) (data_0208883c & 4) == 0) {
                 break;
             }
@@ -228,7 +228,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         }
         case 0:
         case 3: {
-            if (mUnk_64.func_ov130_021242c4(-1) != 0) {
+            if (mUnk_64.TryTakeBackPress(-1) != 0) {
                 func_ov130_02128d38();
                 break;
             }
@@ -291,14 +291,14 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 mState = 6;
                 mStateCounter = 0;
                 PrintMainScreenMessage(151);
-                mUnk_64.mUnk_58 = 0;
+                mUnk_64.mIsShown = 0;
                 mSlotButtons[mUnk_348].ResetAndSlideOut();
                 break;
             }
             if (func_02046220() != 0) {
                 break;
             }
-            if (mUnk_64.func_ov130_021242c4(-1) == 0) {
+            if (mUnk_64.TryTakeBackPress(-1) == 0) {
                 break;
             }
             ResetToSlotPressState();
@@ -436,8 +436,8 @@ s32 LobbyScreen::AdvanceOnExecute() {
             } else if (mStartFrames == 180) {
                 mUnk_357 = data_02088804;
                 for (s32 v18 = 0; v18 < mUnk_357; v18++) {
-                    mEntries[v18].func_ov130_02123c98();
-                    mEntries[v18].func_ov130_02123e18();
+                    mEntries[v18].StartSlideIn();
+                    mEntries[v18].StartBlinkIfOwnPlayer();
                 }
             }
         }

@@ -15,7 +15,7 @@ struct BackgroundEntry {
     /* 10 */ u8 pad_10[4];
 };
 
-struct LevelEntry {
+struct CourseEntry {
     /* 00 */ u16 mPosX;
     /* 02 */ u16 mPosY;
     /* 04 */ u16 mUnk_04;
@@ -110,9 +110,9 @@ extern s32 data_02085a84;
 extern s32 data_02085a94;
 extern u8 data_0208b08c[4];
 extern u8 gSlotEntryIds[];
-extern LevelEntry *gSlotEntries[];
+extern CourseEntry *gSlotEntries[];
 extern PlaneVector data_0208b0b4[];
-extern LevelEntry data_0208b0cc[];
+extern CourseEntry data_0208b0cc[];
 
 extern "C" {
 s32 ClampZoom(s32 a);
@@ -138,8 +138,8 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f);
 void SetSlotEntryById(s32 a, s32 b);
 s32 GetEntryIndexById(s32 a);
 s32 GetEntryCount(void);
-LevelEntry *GetEntryById(s32 a);
-LevelEntry *GetEntries(void);
+CourseEntry *GetEntryById(s32 a);
+CourseEntry *GetEntries(void);
 s32 func_0201e460(s32 a);
 u8 func_0201e4a8(s32 a);
 Vector func_0201e4d0(s32 a);

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct LevelEntry;
+struct CourseEntry;
 struct BackgroundEntry;
 struct Rect;
 struct RectRecord;
@@ -51,7 +51,7 @@ void func_ov000_020a183c(s32 a, u32 b);
 u32 func_0201e744(void);
 void func_0201e808(u8 a);
 void SetFlatItemIndexAndEntryId(u8 a, s32 b);
-void SetFlatItemIndexAndEntryIdFromEntry(LevelEntry *a);
+void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a);
 u32 func_0201e944(s32 a, s32 b, s32 c);
 u32 SetFlatItemIndexAndEntryIdFromId(u32 a);
 u8 func_0201ec88(u32 a);

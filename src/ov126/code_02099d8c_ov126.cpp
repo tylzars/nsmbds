@@ -172,8 +172,8 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     data_ov130_0213ace4 = 0;
     StopAndStartOutputEffect();
     func_ov130_021236b0(18);
-    mUnk_370.func_ov130_021243c4(0xe8, 0xaa, 1, 0);
-    mUnk_3d0.func_ov130_02124154(0xc8, 8, 1, 0);
+    mUnk_370.InitBackButton(0xe8, 0xaa, 1, 0);
+    mUnk_3d0.InitCornerBadge(0xc8, 8, 1, 0);
     mUnk_364 = 0;
     mUnk_36c = 0;
     gSceneHooks = &data_ov126_0209a92c;

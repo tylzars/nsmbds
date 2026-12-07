@@ -87,7 +87,7 @@ s32 UnkStruct_02138a58::TryInitOnCreate() {
     mUnk_c4.func_ov130_021281a8(0);
     mUnk_108.func_ov130_021281a8(1);
     mUnk_14c = 0;
-    mUnk_64.func_ov130_021243c4(232, 170, 1, 0);
+    mUnk_64.InitBackButton(232, 170, 1, 0);
     func_02006674(1);
     func_ov130_021234fc(70, -233472);
     return 1;
@@ -113,7 +113,7 @@ s32 UnkStruct_02138a58::AdvanceOnExecute() {
             mUnk_108.StartEasedMove(&v3, 0x20000);
         }
         mUnk_14c = 1;
-        mUnk_64.mUnk_58 = 1;
+        mUnk_64.mIsShown = 1;
     }
     if (mUnk_c4.func_ov130_02128134() != 0) {
         data_ov130_02137de4 = 0x14a;
@@ -121,7 +121,7 @@ s32 UnkStruct_02138a58::AdvanceOnExecute() {
     } else if (mUnk_108.func_ov130_02128134() != 0) {
         data_ov130_02137de4 = 0x14a;
         RequestObjectIfChangedWithValue(0x14e, 3, 0x7fff);
-    } else if (mUnk_64.func_ov130_021242c4(-1) != 0) {
+    } else if (mUnk_64.TryTakeBackPress(-1) != 0) {
         RequestObjectIfChangedWithValue(0x148, 0, 0);
     }
     return 1;

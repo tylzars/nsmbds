@@ -89,11 +89,11 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     SetChoiceIndex(0);
     mUnk_22e = 0;
     for (s32 v2 = 0; v2 < data_02088804; v2++) {
-        mUnk_64[v2].func_ov130_02123b20(v2, 0, 0);
+        mUnk_64[v2].InitPlayerRow(v2, 0, 0);
     }
-    UnkStruct_02134608 *v4 = mUnk_1a4;
+    HubButton *v4 = mUnk_1a4;
     for (s32 v3 = 0; v3 < 2; v3++, v4++) {
-        v4->func_ov130_021345b8(v3);
+        v4->InitHubButton(v3);
     }
     func_02006674(1);
     if (data_ov130_02139640 != 17) {
@@ -135,9 +135,9 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
             if (IsMultiBootParentActive() != 0) {
                 func_ov130_021346fc();
             }
-            UnkStruct_02134608 *v6 = mUnk_1a4;
+            HubButton *v6 = mUnk_1a4;
             for (s32 v5 = 0; v5 < 2; v5++, v6++) {
-                if (v6->func_ov130_02134528() != 0) {
+                if (v6->TryTakeHubPress() != 0) {
                     SetPressedEntry(v5 + 1);
                     func_ov130_021232bc(2);
                 }
@@ -163,9 +163,9 @@ s32 UnkStruct_02138fb8::DrawObject() {
     for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
         mUnk_64[v1].DrawItem();
     }
-    UnkStruct_02134608 *v3 = mUnk_1a4;
+    HubButton *v3 = mUnk_1a4;
     for (s32 v2 = 0; v2 < 2; v2++, v3++) {
-        v3->func_ov130_02134560(v2);
+        v3->DrawParentOrChildImage(v2);
     }
     return 1;
 }
@@ -215,33 +215,33 @@ void func_ov130_02134670(void) {
     }
 }
 
-UnkStruct_02134608::UnkStruct_02134608() {}
+HubButton::HubButton() {}
 
-UnkStruct_02134608::~UnkStruct_02134608() {}
+HubButton::~HubButton() {}
 
-void UnkStruct_02134608::func_ov130_021345b8(s32 a) {
-    InitMovingWidget(1, data_ov130_02138f8c[a], data_ov130_02138f84[a], 80, 30);
+void HubButton::InitHubButton(s32 buttonIndex) {
+    InitMovingWidget(1, data_ov130_02138f8c[buttonIndex], data_ov130_02138f84[buttonIndex], 80, 30);
     mFlipTimerMax = 2;
 }
 
-void UnkStruct_02134608::func_ov130_02134560(s32 a) {
-    s32 v1;
+void HubButton::DrawParentOrChildImage(s32 buttonIndex) {
+    s32 entryOffset;
     if (IsMultiBootParentActive() != 0) {
-        v1 = 0;
+        entryOffset = 0;
     } else {
-        v1 = 2;
+        entryOffset = 2;
     }
-    u8 v2 = data_ov130_02138f88[a + v1];
-    AddOamEntriesToSecondList(data_02042590[v2 + mIsAlternateImage], mPosX, mPosY);
+    u8 imageIndex = data_ov130_02138f88[buttonIndex + entryOffset];
+    AddOamEntriesToSecondList(data_02042590[imageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-BOOL UnkStruct_02134608::func_ov130_02134528() {
-    BOOL v1 = TryTakePressUnlessMoving(0);
-    if (v1 != 0) {
+BOOL HubButton::TryTakeHubPress() {
+    BOOL isTaken = TryTakePressUnlessMoving(0);
+    if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
     }
-    return v1;
+    return isTaken;
 }
 
 ProcessKind data_ov130_02138f90 = {func_ov130_02134e14, 0x14a, 0x14a};

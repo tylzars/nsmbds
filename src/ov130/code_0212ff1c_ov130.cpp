@@ -194,7 +194,7 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     mUnk_524.InitButtonsForSlot(GetChoiceIndex());
     u8 v7 = GetRoundIndex();
     for (s32 v8 = 0; v8 < data_02088804; v8++) {
-        mUnk_74c[v8].func_ov130_02123b20(v8, 0, v7);
+        mUnk_74c[v8].InitPlayerRow(v8, 0, v7);
     }
     SetRoundIndex((u8) (v7 + 1));
     mState = 0;
@@ -218,8 +218,8 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     mUnk_745 = 0;
     mUnk_746 = 0;
     mUnk_940 = 0;
-    mUnk_88c.func_ov130_021243c4(0xe8, 0xaa, IsChoiceOwnIndex(), 0);
-    mUnk_8ec.func_ov130_02124154(200, 8, IsChoiceOwnIndex(), 0);
+    mUnk_88c.InitBackButton(0xe8, 0xaa, IsChoiceOwnIndex(), 0);
+    mUnk_8ec.InitCornerBadge(200, 8, IsChoiceOwnIndex(), 0);
     return 1;
 }
 
@@ -295,8 +295,8 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
             }
             s32 v3 = (ComputePairDifference(&mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mX)).ComputeLengthSquared() == 0;
             if (v3 != 0) {
-                mUnk_88c.mUnk_58 = 1;
-                mUnk_8ec.mUnk_4c = 1;
+                mUnk_88c.mIsShown = 1;
+                mUnk_8ec.mIsShown = 1;
                 mState = 1;
             }
             return 1;
@@ -649,7 +649,7 @@ void UnkStruct_02138de4::func_ov130_02130680() {
 }
 
 void UnkStruct_02138de4::func_ov130_0213062c() {
-    if (mUnk_88c.func_ov130_021242c4(GetChoiceIndex()) == 0) {
+    if (mUnk_88c.TryTakeBackPress(GetChoiceIndex()) == 0) {
         return;
     }
     mUnk_524.Open(9);

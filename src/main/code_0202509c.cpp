@@ -144,17 +144,17 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
                     s32 j;
                     mSetupElementCount = data_02088804;
                     for (j = 0; j < mSetupElementCount; j++) {
-                        mElements[j].func_ov130_02123c98();
-                        mElements[j].func_ov130_02123e18();
+                        mElements[j].StartSlideIn();
+                        mElements[j].StartBlinkIfOwnPlayer();
                     }
                 }
             }
         }
     } else if (func_02023370()) {
         s32 k;
-        mElements = new UnkStruct_02123db0[4];
+        mElements = new SlidingPlayerNameplate[4];
         for (k = 0; k < 4; k++) {
-            mElements[k].func_ov130_02123d8c(k);
+            mElements[k].InitSlidingPlayerNameplate(k);
         }
         mHasElements = 1;
     }

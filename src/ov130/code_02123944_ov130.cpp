@@ -235,145 +235,145 @@ void MovingWidget::StartEasedMove(PlaneVector *targetPos, s32 speed) {
     mMoveState = 2;
 }
 
-UnkStruct_02124450::UnkStruct_02124450() {
+BackButton::BackButton() {
     mUnk_40 = data_020391e8;
     mUnk_4c = data_020391e8;
 }
 
-UnkStruct_02124450::~UnkStruct_02124450() {
+BackButton::~BackButton() {
     mUnk_4c = data_020391e8;
     mUnk_40 = data_020391e8;
 }
 
-void UnkStruct_02124450::func_ov130_021243c4(s16 a, s16 b, s32 c, u8 d) {
-    if (c != 0) {
+void BackButton::InitBackButton(s16 shownColumn, s16 shownRow, s32 isParentOrChooser, u8 isShownAtOnce) {
+    if (isParentOrChooser != 0) {
         mImageIndex = 0x46;
     } else {
         mImageIndex = 0x9d;
     }
-    mUnk_50 = a << 12;
-    mUnk_54 = b << 12;
-    mUnk_58 = d;
-    if (d == 0) {
-        b = (s16) (b + 0x30);
+    mShownFixedX = shownColumn << 12;
+    mShownFixedY = shownRow << 12;
+    mIsShown = isShownAtOnce;
+    if (isShownAtOnce == 0) {
+        shownRow = (s16) (shownRow + 0x30);
     }
-    InitMovingWidget(1, a, b, 0x10, 0x10);
+    InitMovingWidget(1, shownColumn, shownRow, 0x10, 0x10);
     s16 v1 = mPosX;
     s16 v2 = mPosY;
-    mUnk_44 = v1 << 12;
-    mUnk_48 = v2 << 12;
+    mStartFixedX = v1 << 12;
+    mStartFixedY = v2 << 12;
 }
 
-void UnkStruct_02124450::UpdateItem() {
+void BackButton::UpdateItem() {
     if (data_0208b614->IsFadeClear() != 0) {
-        if (mUnk_58 != 0) {
-            func_ov130_02124248(1);
+        if (mIsShown != 0) {
+            StartSlideToShownOrStart(1);
         } else {
-            func_ov130_02124248(0);
+            StartSlideToShownOrStart(0);
         }
     }
     MovingWidget::UpdateItem();
 }
 
-void UnkStruct_02124450::DrawItem() {
+void BackButton::DrawItem() {
     AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-BOOL UnkStruct_02124450::func_ov130_021242c4(s32 a) {
-    BOOL v1;
+BOOL BackButton::TryTakeBackPress(s32 slotIndex) {
+    BOOL isTaken;
     if (data_0208b614->IsFadeClear() == 0) {
         return 0;
     }
-    v1 = TryTakePressUnlessMoving(a);
-    if (v1 != 0) {
+    isTaken = TryTakePressUnlessMoving(slotIndex);
+    if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
         func_ov130_021232bc(0x1f);
     }
-    return v1;
+    return isTaken;
 }
 
-void UnkStruct_02124450::func_ov130_02124248(s32 a) {
-    if (a != 0) {
-        PlaneVector v1;
-        v1.mX = mUnk_50;
-        v1.mY = mUnk_54;
-        StartLinearMove(&v1, 0x4000);
+void BackButton::StartSlideToShownOrStart(s32 useShownPos) {
+    if (useShownPos != 0) {
+        PlaneVector shownPos;
+        shownPos.mX = mShownFixedX;
+        shownPos.mY = mShownFixedY;
+        StartLinearMove(&shownPos, 0x4000);
     } else {
-        PlaneVector v2;
-        v2.mX = mUnk_44;
-        v2.mY = mUnk_48;
-        StartLinearMove(&v2, 0x4000);
+        PlaneVector startPos;
+        startPos.mX = mStartFixedX;
+        startPos.mY = mStartFixedY;
+        StartLinearMove(&startPos, 0x4000);
     }
 }
 
-UnkStruct_021241bc::UnkStruct_021241bc() {
+CornerBadge::CornerBadge() {
     mUnk_40 = data_020391e8;
 }
 
-UnkStruct_021241bc::~UnkStruct_021241bc() {
+CornerBadge::~CornerBadge() {
     mUnk_40 = data_020391e8;
 }
 
-void UnkStruct_021241bc::func_ov130_02124154(s16 a, s16 b, u8 c, u8 d) {
+void CornerBadge::InitCornerBadge(s16 shownColumn, s16 shownRow, u8 isDrawn, u8 isShownAtOnce) {
     mImageIndex = 150;
-    mUnk_44 = a << 12;
-    mUnk_48 = b << 12;
-    mUnk_4c = d;
-    if (d == 0) {
-        b = (s16) (b - 0x30);
+    mShownFixedX = shownColumn << 12;
+    mShownFixedY = shownRow << 12;
+    mIsShown = isShownAtOnce;
+    if (isShownAtOnce == 0) {
+        shownRow = (s16) (shownRow - 0x30);
     }
-    mUnk_52 = c;
-    InitMovingWidget(0, a, b, 8, 0x38);
+    mIsDrawn = isDrawn;
+    InitMovingWidget(0, shownColumn, shownRow, 8, 0x38);
 }
 
-void UnkStruct_021241bc::UpdateItem() {
-    if (data_0208b614->IsFadeClear() != 0 && mUnk_4c != 0) {
-        func_ov130_02124088();
+void CornerBadge::UpdateItem() {
+    if (data_0208b614->IsFadeClear() != 0 && mIsShown != 0) {
+        StartSlideToShownPos();
     }
     MovingWidget::UpdateItem();
 }
 
-void UnkStruct_021241bc::DrawItem() {
-    if (mUnk_52 == 0) {
+void CornerBadge::DrawItem() {
+    if (mIsDrawn == 0) {
         return;
     }
     AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-void UnkStruct_021241bc::func_ov130_02124088() {
-    PlaneVector a;
-    a.mX = mUnk_44;
-    a.mY = mUnk_48;
-    StartLinearMove(&a, 0x4000);
+void CornerBadge::StartSlideToShownPos() {
+    PlaneVector shownPos;
+    shownPos.mX = mShownFixedX;
+    shownPos.mY = mShownFixedY;
+    StartLinearMove(&shownPos, 0x4000);
 }
 
-UnkStruct_02124000::UnkStruct_02124000() {}
+PlayerNameplate::PlayerNameplate() {}
 
-UnkStruct_02124000::~UnkStruct_02124000() {}
+PlayerNameplate::~PlayerNameplate() {}
 
-void UnkStruct_02124000::func_ov130_02123f80(s32 a, s32 b, s32 c, s32 d) {
-    InitMovingWidget(0, b, c, 0x58, 0x10);
-    mUnk_40 = a;
-    mUnk_42 = a;
-    mUnk_43 = d;
-    mUnk_44 = 0;
-    mUnk_45 = 0;
-    Unk02088850 *v1 = &data_02088850[a];
-    if (v1->mUnk_1d == 0) {
-        v1 = 0;
+void PlayerNameplate::InitPlayerNameplate(s32 playerIndex, s32 column, s32 row, s32 oamListKind) {
+    InitMovingWidget(0, column, row, 0x58, 0x10);
+    mNameImageIndex = playerIndex;
+    mPlayerIndex = playerIndex;
+    mOamListKind = oamListKind;
+    mIsBlinking = 0;
+    mCycle = 0;
+    Unk02088850 *slotRecord = &data_02088850[playerIndex];
+    if (slotRecord->mUnk_1d == 0) {
+        slotRecord = 0;
     }
-    v1->RenderTextToObjVram(2, a, 0, 0);
+    slotRecord->RenderTextToObjVram(2, playerIndex, 0, 0);
 }
 
-void UnkStruct_02124000::DrawItem() {
+void PlayerNameplate::DrawItem() {
     s32 v2;
-    if (mUnk_44 != 0) {
-        mUnk_45++;
-        if (mUnk_45 >= 60) {
-            mUnk_45 = 0;
+    if (mIsBlinking != 0) {
+        mCycle++;
+        if (mCycle >= 60) {
+            mCycle = 0;
         }
-        if (mUnk_45 >= 36) {
+        if (mCycle >= 36) {
             v2 = 5;
         } else {
             v2 = 6;
@@ -384,81 +384,81 @@ void UnkStruct_02124000::DrawItem() {
     Unk02124000A p;
     p.x = mPosX;
     p.y = mPosY;
-    if (mUnk_43 != 1) {
-        AddOamEntriesWithScaleAndAngle(0, data_02042590[mUnk_42 + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000, 0, -1);
-        AddOamEntriesWithScaleAndAngle(0, data_02042590[mUnk_40], p.x, p.y, v2, -1, 0x1000, 0x1000, 0, -1);
+    if (mOamListKind != 1) {
+        AddOamEntriesWithScaleAndAngle(0, data_02042590[mPlayerIndex + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, data_02042590[mNameImageIndex], p.x, p.y, v2, -1, 0x1000, 0x1000, 0, -1);
     }
-    if (mUnk_43 != 0) {
-        AddOamEntriesToSecondList(data_02042590[mUnk_42 + 0xd3], p.x, p.y);
-        AddOamEntriesToSecondListEx(data_02042590[mUnk_40], p.x, p.y, v2, -1);
-    }
-}
-
-void UnkStruct_02124000::func_ov130_02123e18() {
-    if (mUnk_42 == data_020887f0) {
-        mUnk_44 = 1;
-        mUnk_45 = 0;
+    if (mOamListKind != 0) {
+        AddOamEntriesToSecondList(data_02042590[mPlayerIndex + 0xd3], p.x, p.y);
+        AddOamEntriesToSecondListEx(data_02042590[mNameImageIndex], p.x, p.y, v2, -1);
     }
 }
 
-UnkStruct_02123db0::UnkStruct_02123db0() {}
-
-UnkStruct_02123db0::~UnkStruct_02123db0() {}
-
-void UnkStruct_02123db0::func_ov130_02123d8c(s32 a) {
-    func_ov130_02123f80(a, 0x180, 0x60, 1);
+void PlayerNameplate::StartBlinkIfOwnPlayer() {
+    if (mPlayerIndex == data_020887f0) {
+        mIsBlinking = 1;
+        mCycle = 0;
+    }
 }
 
-void UnkStruct_02123db0::func_ov130_02123c98() {
-    if (mUnk_42 != data_020887f0) {
+SlidingPlayerNameplate::SlidingPlayerNameplate() {}
+
+SlidingPlayerNameplate::~SlidingPlayerNameplate() {}
+
+void SlidingPlayerNameplate::InitSlidingPlayerNameplate(s32 playerIndex) {
+    InitPlayerNameplate(playerIndex, 0x180, 0x60, 1);
+}
+
+void SlidingPlayerNameplate::StartSlideIn() {
+    if (mPlayerIndex != data_020887f0) {
         mPosX = 0x168;
-        mPosY = data_ov130_02138680[data_02088804 - 1][mUnk_42];
+        mPosY = data_ov130_02138680[data_02088804 - 1][mPlayerIndex];
     }
-    s32 v1 = data_ov130_02138680[data_02088804 - 1][mUnk_42] << 12;
-    PlaneVector a(0x80000, v1);
+    s32 fixedRow = data_ov130_02138680[data_02088804 - 1][mPlayerIndex] << 12;
+    PlaneVector a(0x80000, fixedRow);
     {
-        PlaneVector b(0x80000, v1);
+        PlaneVector b(0x80000, fixedRow);
         StartEasedMove(&b, 0x20000);
     }
-    Unk02088850 *v2 = &data_02088850[mUnk_42];
-    if (v2->mUnk_1d == 0) {
-        v2 = 0;
+    Unk02088850 *slotRecord = &data_02088850[mPlayerIndex];
+    if (slotRecord->mUnk_1d == 0) {
+        slotRecord = 0;
     }
-    v2->RenderTextToObjVram(1, mUnk_42, 0, 0);
+    slotRecord->RenderTextToObjVram(1, mPlayerIndex, 0, 0);
 }
 
-UnkStruct_02123c30::UnkStruct_02123c30() {}
+PlayerRow::PlayerRow() {}
 
-UnkStruct_02123c30::~UnkStruct_02123c30() {}
+PlayerRow::~PlayerRow() {}
 
-void UnkStruct_02123c30::func_ov130_02123b20(s32 a, s32 b, s32 c) {
-    u8 v1;
-    s32 v2;
-    s32 v3;
-    for (v1 = 0; a != data_ov130_0213accc[v1]; v1++) {
+void PlayerRow::InitPlayerRow(s32 playerIndex, s32 oamListKind, s32 isRankAndCountShown) {
+    u8 orderIndex;
+    s32 lastIndex;
+    s32 row;
+    for (orderIndex = 0; playerIndex != data_ov130_0213accc[orderIndex]; orderIndex++) {
     }
-    v2 = data_02088804 - 1;
-    v3 = (u8) (v1 * data_ov130_02138678[v2] + data_ov130_0213867c[v2]);
-    if (c != 0) {
-        func_ov130_02123f80(a, (s16) (v1 * 12 + 120), v3, b);
+    lastIndex = data_02088804 - 1;
+    row = (u8) (orderIndex * data_ov130_02138678[lastIndex] + data_ov130_0213867c[lastIndex]);
+    if (isRankAndCountShown != 0) {
+        InitPlayerNameplate(playerIndex, (s16) (orderIndex * 12 + 120), row, oamListKind);
     } else {
-        func_ov130_02123f80(a, 0x80, v3, b);
+        InitPlayerNameplate(playerIndex, 0x80, row, oamListKind);
     }
-    func_ov130_02123e18();
-    mUnk_48 = data_ov130_0213acd8[data_ov130_0213accc[v1]];
-    mUnk_4d = data_ov130_0213acd0[(u8) a];
-    v2 = data_02088804 - 1;
-    if (mUnk_4d >= v2) {
-        mUnk_4d = v2;
+    StartBlinkIfOwnPlayer();
+    mCount = data_ov130_0213acd8[data_ov130_0213accc[orderIndex]];
+    mRank = data_ov130_0213acd0[(u8) playerIndex];
+    lastIndex = data_02088804 - 1;
+    if (mRank >= lastIndex) {
+        mRank = lastIndex;
     }
-    mUnk_4c = c;
+    mIsRankAndCountShown = isRankAndCountShown;
 }
 
-void UnkStruct_02123c30::DrawItem() {
-    if (mUnk_4c != 0) {
-        AddOamEntriesWithScaleAndAngle(0, data_02042590[mUnk_4d + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000, 0x1000,
-                                       0, -1);
-        s32 v1 = mUnk_48;
+void PlayerRow::DrawItem() {
+    if (mIsRankAndCountShown != 0) {
+        AddOamEntriesWithScaleAndAngle(0, data_02042590[mRank + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000, 0x1000, 0,
+                                       -1);
+        s32 v1 = mCount;
         BOOL v2 = 0;
         if (v1 >= 100) {
             AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000,
@@ -473,5 +473,5 @@ void UnkStruct_02123c30::DrawItem() {
         AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 % 10 + 4], mPosX + 76, mPosY + 4, -1, -1, 0x1000, 0x1000, 0,
                                        -1);
     }
-    UnkStruct_02124000::DrawItem();
+    PlayerNameplate::DrawItem();
 }

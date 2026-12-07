@@ -104,7 +104,7 @@ s32 RouletteScreen::TryInitOnCreate() {
     mSequenceIndex = 0;
     mCursorIndex = func_ov130_02137420();
     for (s32 playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
-        mPlayerRows[playerIndex].func_ov130_02123b20(playerIndex, 0, mRoundIndex);
+        mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, mRoundIndex);
     }
     mRoundIndex = mRoundIndex + 1;
     func_02023ba8(0, 0);

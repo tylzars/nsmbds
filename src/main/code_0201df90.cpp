@@ -47,7 +47,7 @@ extern "C" s32 data_0203c6dc[22][4] = {{0, -65536, 0x8000, 0},
 inline Vector::Vector() {}
 
 u32 SetFlatItemIndexAndEntryIdFromId(u32 a) {
-    LevelEntry *p = GetEntries();
+    CourseEntry *p = GetEntries();
 
     SetFlatItemIndexAndEntryIdFromEntry(&p[GetEntryIndexById((u8) a)]);
     return 1;
@@ -61,7 +61,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
     s32 w;
     s32 h;
     u32 d;
-    LevelEntry *p;
+    CourseEntry *p;
     s32 i;
     a &= data_02085aa4;
     b = -b;
@@ -170,7 +170,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-void SetFlatItemIndexAndEntryIdFromEntry(LevelEntry *a) {
+void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *a) {
     u8 v = a->mUnk_09;
 
     if (v == 0) {
@@ -233,7 +233,7 @@ u32 func_0201e744(void) {
 }
 
 Vector func_0201e64c(u32 a, s32 b) {
-    LevelEntry *p = GetEntryById(a);
+    CourseEntry *p = GetEntryById(a);
     Vector r;
     u8 t;
     u8 f;
@@ -283,7 +283,7 @@ Vector func_0201e4d0(s32 a) {
 
 u8 func_0201e4a8(s32 a) {
     u8 r = 0;
-    LevelEntry *p = GetEntryById(a);
+    CourseEntry *p = GetEntryById(a);
     u32 i = p->mEntranceType;
     if (i < 22) {
         r = data_0203c6c4[i];
@@ -292,7 +292,7 @@ u8 func_0201e4a8(s32 a) {
 }
 
 s32 func_0201e460(s32 a) {
-    LevelEntry *p = GetEntryById(a);
+    CourseEntry *p = GetEntryById(a);
     u32 v = p->mZoom;
     if (v == 255) {
         return 0;
@@ -309,11 +309,11 @@ s32 func_0201e460(s32 a) {
     return ClampZoom(v << 8);
 }
 
-LevelEntry *GetEntries(void) {
-    return (LevelEntry *) data_0208b168[5];
+CourseEntry *GetEntries(void) {
+    return (CourseEntry *) data_0208b168[5];
 }
 
-LevelEntry *GetEntryById(s32 a) {
+CourseEntry *GetEntryById(s32 a) {
     s32 s = (s8) a;
     if (s < 0) {
         return gSlotEntries[-1 - s];
@@ -326,7 +326,7 @@ s32 GetEntryCount(void) {
 }
 
 s32 GetEntryIndexById(s32 entryId) {
-    LevelEntry *entry = GetEntries();
+    CourseEntry *entry = GetEntries();
     s32 count = GetEntryCount();
     s32 i;
     for (i = 0; i < count; i++, entry++) {
@@ -339,7 +339,7 @@ s32 GetEntryIndexById(s32 entryId) {
 
 void SetSlotEntryById(s32 entryId, s32 slot) {
     gSlotEntryIds[slot] = entryId;
-    LevelEntry *entries = GetEntries();
+    CourseEntry *entries = GetEntries();
     s32 index = GetEntryIndexById((u8) entryId);
     gSlotEntries[slot] = entries + index;
 }
@@ -463,8 +463,8 @@ u8 gEntryId;
 u8 data_0208b098[4];
 u8 data_0208b08c[4];
 s32 gFlatItemIndex;
-LevelEntry *gSlotEntries[2];
-LevelEntry data_0208b0cc[2];
+CourseEntry *gSlotEntries[2];
+CourseEntry data_0208b0cc[2];
 u8 gSlotEntryIds[4];
 PlaneVector data_0208b0b4[2];
 u8 data_0208b090[4];

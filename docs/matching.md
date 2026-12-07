@@ -240,7 +240,7 @@
   (UnkStruct_02188844::func_v9).
 - Two table bytes loaded together, the second one first, before either is stored -> a local each in the order of the
   loads, the first one used again for the next value (Thrower::AdvanceRunTowardTouchThenEnterReady;
-  UnkStruct_0212aec4::func_ov130_0212a4f8, where the first is a constant stored before a computed value).
+  TallyRow::StartSlideInFromRight, where the first is a constant stored before a computed value).
 - A table index made from another table, and two locals set from members and then subtracted -> the index in a local of
   its own, the locals loaded after the table value and then set again (UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget).
 - The address of a local object in a saved register and `add r0, rX, #4` for its base -> a reference local

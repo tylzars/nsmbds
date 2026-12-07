@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020249dc.h"
 
-class UnkStruct_02123db0;
+class SlidingPlayerNameplate;
 
 class UnkStruct_0203d330 : public UnkStruct_0203d2d0 {
 public:
@@ -13,7 +13,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
 
-    /* 64 */ UnkStruct_02123db0 *mElements;
+    /* 64 */ SlidingPlayerNameplate *mElements;
     /* 68 */ s32 mScrollPosX;
     /* 6c */ s32 mState;
     /* 70 */ s32 mStateCounter;

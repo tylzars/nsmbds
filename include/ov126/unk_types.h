@@ -128,8 +128,8 @@ public:
     /* 365 */ u8 pad_365[3];
     /* 368 */ s32 mUnk_368;
     /* 36c */ s32 mUnk_36c;
-    /* 370 */ UnkStruct_02124450 mUnk_370;
-    /* 3d0 */ UnkStruct_021241bc mUnk_3d0;
+    /* 370 */ BackButton mUnk_370;
+    /* 3d0 */ CornerBadge mUnk_3d0;
 };
 
 extern UnkStruct_0209a850 data_ov126_0209a92c;

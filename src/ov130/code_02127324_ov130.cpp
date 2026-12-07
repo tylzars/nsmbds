@@ -99,10 +99,10 @@ s32 UnkStruct_02138904::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     func_02023b30(0, 0);
     data_0208b590 = 0x18;
-    mUnk_c4.func_ov130_0212764c(0);
-    mUnk_108.func_ov130_0212764c(1);
-    mUnk_64.func_ov130_021243c4(0xe5, 0xa7, 1, 0);
-    mUnk_14c.func_ov130_0212752c();
+    mUnk_c4.InitTitleButton(0);
+    mUnk_108.InitTitleButton(1);
+    mUnk_64.InitBackButton(0xe5, 0xa7, 1, 0);
+    mUnk_14c.InitBottomMarkers();
     SetMenuLevel(0);
     func_02006674(1);
     mUnk_19c = 0;
@@ -155,7 +155,7 @@ s32 UnkStruct_02138904::AdvanceOnExecute() {
     } else if (mUnk_19c == 1) {
         if (!func_ov130_02127794_inline(mUnk_c4.mMoveState)) {
             if (!func_ov130_02127794_inline(mUnk_108.mMoveState)) {
-                mUnk_64.mUnk_58 = 1;
+                mUnk_64.mIsShown = 1;
                 mUnk_19c = 2;
                 return 1;
             }
@@ -164,20 +164,20 @@ s32 UnkStruct_02138904::AdvanceOnExecute() {
     if (mUnk_19c == 2) {
         BOOL v6 = !func_ov130_02127794_inline(mUnk_64.mMoveState);
         if (v6 != 0) {
-            mUnk_14c.mUnk_48 = 1;
-            if (mUnk_c4.func_ov130_021275d8() != 0) {
+            mUnk_14c.mIsShown = 1;
+            if (mUnk_c4.TryTakeTitlePress() != 0) {
                 RequestObjectIfChangedWithValue(0x14d, 0, 0x7fff);
                 SetMenuLevel(2);
                 func_ov130_021234fc(70, -0x3ccc);
                 if (func_ov130_02127794_inlineB() != 0) {
                     func_0200f3d8();
                 }
-            } else if (mUnk_108.func_ov130_021275d8() != 0) {
+            } else if (mUnk_108.TryTakeTitlePress() != 0) {
                 RequestObjectIfChangedWithValue(0x153, 0, 0x7fff);
                 SetMenuLevel(1);
                 func_ov130_02123688(30);
                 data_ov130_0213ac60 = 0;
-            } else if (mUnk_64.func_ov130_021242c4(-1) != 0 || (data_02087650[data_02087634].mPressedBits & 2) != 0) {
+            } else if (mUnk_64.TryTakeBackPress(-1) != 0 || (data_02087650[data_02087634].mPressedBits & 2) != 0) {
                 RequestObjectIfChangedWithValue(0, 0, 0);
             }
         }
@@ -199,64 +199,64 @@ s32 UnkStruct_02138904::Release() {
     return 1;
 }
 
-UnkStruct_021276b4::UnkStruct_021276b4() {}
+TitleButton::TitleButton() {}
 
-UnkStruct_021276b4::~UnkStruct_021276b4() {}
+TitleButton::~TitleButton() {}
 
-void UnkStruct_021276b4::func_ov130_0212764c(s32 a) {
-    mImageIndex = data_ov130_02137c1c[a];
-    InitMovingWidget(1, data_ov130_02137c20[a][0], data_ov130_02137c20[a][1], data_ov130_02137c18[a][0],
-                     data_ov130_02137c18[a][1]);
+void TitleButton::InitTitleButton(s32 buttonIndex) {
+    mImageIndex = data_ov130_02137c1c[buttonIndex];
+    InitMovingWidget(1, data_ov130_02137c20[buttonIndex][0], data_ov130_02137c20[buttonIndex][1],
+                     data_ov130_02137c18[buttonIndex][0], data_ov130_02137c18[buttonIndex][1]);
 }
 
-void UnkStruct_021276b4::DrawItem() {
+void TitleButton::DrawItem() {
     AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-BOOL UnkStruct_021276b4::func_ov130_021275d8() {
-    BOOL v1 = TryTakePressUnlessMoving(-1);
-    if (v1 != 0) {
+BOOL TitleButton::TryTakeTitlePress() {
+    BOOL isTaken = TryTakePressUnlessMoving(-1);
+    if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
         func_ov130_021232bc(30);
     }
-    return v1;
+    return isTaken;
 }
 
-UnkStruct_02127570::UnkStruct_02127570() {}
+BottomMarkers::BottomMarkers() {}
 
-UnkStruct_02127570::~UnkStruct_02127570() {}
+BottomMarkers::~BottomMarkers() {}
 
-void UnkStruct_02127570::func_ov130_0212752c() {
+void BottomMarkers::InitBottomMarkers() {
     InitMovingWidget(0, 128, 176, 0, 0);
-    mUnk_44 = 0;
-    mUnk_4c = 0;
-    mUnk_40 = 2;
-    mUnk_48 = 0;
+    mDirection = 0;
+    mOffset = 0;
+    mTimer = 2;
+    mIsShown = 0;
 }
 
-void UnkStruct_02127570::DrawItem() {
-    if (mUnk_48 == 0) {
+void BottomMarkers::DrawItem() {
+    if (mIsShown == 0) {
         return;
     }
-    mUnk_40 = mUnk_40 - 1;
-    if (mUnk_40 == 0) {
-        mUnk_40 = 2;
-        if (mUnk_44 == 0) {
-            mUnk_4c = mUnk_4c + 1;
-            if (mUnk_4c >= 8) {
-                mUnk_44 = mUnk_44 ^ 1;
+    mTimer = mTimer - 1;
+    if (mTimer == 0) {
+        mTimer = 2;
+        if (mDirection == 0) {
+            mOffset = mOffset + 1;
+            if (mOffset >= 8) {
+                mDirection = mDirection ^ 1;
             }
         } else {
-            mUnk_4c = mUnk_4c - 1;
-            if (mUnk_4c == 0) {
-                mUnk_44 = mUnk_44 ^ 1;
+            mOffset = mOffset - 1;
+            if (mOffset == 0) {
+                mDirection = mDirection ^ 1;
             }
         }
     }
     AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe4], mPosX, mPosY, -1, -1, 0x1000, 0x1000, 0, -1);
-    AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe5], 12, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
-    AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe5], 0xf4, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
+    AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe5], 12, mOffset + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
+    AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe5], 0xf4, mOffset + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
 ProcessKind data_ov130_021388c4 = {func_ov130_02127e54, 0x148, 0x148};

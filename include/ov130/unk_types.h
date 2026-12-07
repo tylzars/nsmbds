@@ -184,105 +184,105 @@ public:
     /* 3c */ s32 mMoveState;
 };
 
-class UnkStruct_021366b0 : public MovingWidget {
+class MenuButton : public MovingWidget {
 public:
-    UnkStruct_021366b0();
-    virtual ~UnkStruct_021366b0();
+    MenuButton();
+    virtual ~MenuButton();
     virtual void DrawItem();
-    void func_ov130_02136560(s32 a);
-    BOOL func_ov130_021365c8(s32 a);
-    void func_ov130_02136630(s32 a, s32 b, s32 c, s32 d);
+    void StartSlideIn(s32 a);
+    BOOL TryTakeMenuPress(s32 a);
+    void InitMenuButton(s32 a, s32 b, s32 c, s32 d);
 
     /* 40 */ s32 mImageIndex;
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ s32 mNextState;
 };
 
-class UnkStruct_021364f8 : public Widget {
+class LevelButton : public Widget {
 public:
-    UnkStruct_021364f8();
-    virtual ~UnkStruct_021364f8();
+    LevelButton();
+    virtual ~LevelButton();
     virtual void DrawItem();
-    void func_ov130_0213640c(s32 a);
-    BOOL func_ov130_02136424();
-    void func_ov130_021364a0(s32 a, s32 b, s32 c);
+    void SetImageFromTable(s32 a);
+    BOOL TryTakeLevelPress();
+    void InitLevelButton(s32 a, s32 b, s32 c);
 
     /* 20 */ s32 mImageIndex;
 };
 
-class UnkStruct_02124000 : public MovingWidget {
+class PlayerNameplate : public MovingWidget {
 public:
-    UnkStruct_02124000();
-    virtual ~UnkStruct_02124000();
+    PlayerNameplate();
+    virtual ~PlayerNameplate();
     virtual void DrawItem();
-    void func_ov130_02123e18();
-    void func_ov130_02123f80(s32 a, s32 b, s32 c, s32 d);
+    void StartBlinkIfOwnPlayer();
+    void InitPlayerNameplate(s32 a, s32 b, s32 c, s32 d);
 
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u8 mUnk_42;
-    /* 43 */ u8 mUnk_43;
-    /* 44 */ u8 mUnk_44;
-    /* 45 */ u8 mUnk_45;
+    /* 40 */ u16 mNameImageIndex;
+    /* 42 */ u8 mPlayerIndex;
+    /* 43 */ u8 mOamListKind;
+    /* 44 */ u8 mIsBlinking;
+    /* 45 */ u8 mCycle;
 };
 
-class UnkStruct_02124450 : public MovingWidget {
+class BackButton : public MovingWidget {
 public:
-    UnkStruct_02124450();
-    virtual ~UnkStruct_02124450();
+    BackButton();
+    virtual ~BackButton();
     virtual void UpdateItem();
     virtual void DrawItem();
-    void func_ov130_02124248(s32 a);
-    BOOL func_ov130_021242c4(s32 a);
-    void func_ov130_021243c4(s16 a, s16 b, s32 c, u8 d);
+    void StartSlideToShownOrStart(s32 a);
+    BOOL TryTakeBackPress(s32 a);
+    void InitBackButton(s16 a, s16 b, s32 c, u8 d);
 
     /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
+    /* 44 */ s32 mStartFixedX;
+    /* 48 */ s32 mStartFixedY;
     /* 4c */ void *mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 50 */ s32 mShownFixedX;
+    /* 54 */ s32 mShownFixedY;
+    /* 58 */ s32 mIsShown;
     /* 5c */ u16 mImageIndex;
 };
 
-class UnkStruct_021241bc : public MovingWidget {
+class CornerBadge : public MovingWidget {
 public:
-    UnkStruct_021241bc();
-    virtual ~UnkStruct_021241bc();
+    CornerBadge();
+    virtual ~CornerBadge();
     virtual void UpdateItem();
     virtual void DrawItem();
-    void func_ov130_02124088();
-    void func_ov130_02124154(s16 a, s16 b, u8 c, u8 d);
+    void StartSlideToShownPos();
+    void InitCornerBadge(s16 a, s16 b, u8 c, u8 d);
 
     /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
+    /* 44 */ s32 mShownFixedX;
+    /* 48 */ s32 mShownFixedY;
+    /* 4c */ s32 mIsShown;
     /* 50 */ u16 mImageIndex;
-    /* 52 */ u8 mUnk_52;
+    /* 52 */ u8 mIsDrawn;
 };
 
-class UnkStruct_021276b4 : public MovingWidget {
+class TitleButton : public MovingWidget {
 public:
-    UnkStruct_021276b4();
-    virtual ~UnkStruct_021276b4();
+    TitleButton();
+    virtual ~TitleButton();
     virtual void DrawItem();
-    BOOL func_ov130_021275d8();
-    void func_ov130_0212764c(s32 a);
+    BOOL TryTakeTitlePress();
+    void InitTitleButton(s32 a);
 
     /* 40 */ s32 mImageIndex;
 };
 
-class UnkStruct_02127570 : public MovingWidget {
+class BottomMarkers : public MovingWidget {
 public:
-    UnkStruct_02127570();
-    virtual ~UnkStruct_02127570();
+    BottomMarkers();
+    virtual ~BottomMarkers();
     virtual void DrawItem();
-    void func_ov130_0212752c();
+    void InitBottomMarkers();
 
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
+    /* 40 */ s32 mTimer;
+    /* 44 */ s32 mDirection;
+    /* 48 */ s32 mIsShown;
+    /* 4c */ s32 mOffset;
 };
 
 class UnkStruct_02128218 : public MovingWidget {
@@ -314,10 +314,10 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ UnkStruct_02124450 mUnk_64;
-    /* c4 */ UnkStruct_021276b4 mUnk_c4;
-    /* 108 */ UnkStruct_021276b4 mUnk_108;
-    /* 14c */ UnkStruct_02127570 mUnk_14c;
+    /* 64 */ BackButton mUnk_64;
+    /* c4 */ TitleButton mUnk_c4;
+    /* 108 */ TitleButton mUnk_108;
+    /* 14c */ BottomMarkers mUnk_14c;
     /* 19c */ u8 mUnk_19c;
     /* 19d */ u8 pad_19d[0x3];
 };
@@ -331,7 +331,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ UnkStruct_02124450 mUnk_64;
+    /* 64 */ BackButton mUnk_64;
     /* c4 */ UnkStruct_02128218 mUnk_c4;
     /* 108 */ UnkStruct_02128218 mUnk_108;
     /* 14c */ s32 mUnk_14c;
@@ -363,59 +363,59 @@ public:
     /* 42 */ u16 mImageIndex;
 };
 
-class UnkStruct_0212aec4 : public MovingWidget {
+class TallyRow : public MovingWidget {
 public:
-    UnkStruct_0212aec4();
-    virtual ~UnkStruct_0212aec4();
+    TallyRow();
+    virtual ~TallyRow();
     virtual void DrawItem();
-    void func_ov130_0212a430(s32 a, s32 b, s32 c);
-    void func_ov130_0212a478(u8 *a);
-    BOOL func_ov130_0212a4cc();
-    void func_ov130_0212a4f8(u8 *a);
-    void func_ov130_0212a5a8();
-    void func_ov130_0212a638();
-    void func_ov130_0212a690();
-    void func_ov130_0212a6e4();
-    void func_ov130_0212ada0(s32 a, s32 b, s32 c, s32 d, u8 *e, u8 f);
+    void ResetForRankDisplay(s32 a, s32 b, s32 c);
+    void RefreshRank(u8 *a);
+    BOOL IsAtSlideTarget();
+    void StartSlideInFromRight(u8 *a);
+    void StartSlideToOrderColumn();
+    void StartSlideOutLeft();
+    void StartSlideToCenter();
+    void AddOneRemainingToCount();
+    void InitTallyRow(s32 a, s32 b, s32 c, s32 d, u8 *e, u8 f);
 
-    /* 40 */ PlaneVector mUnk_40;
+    /* 40 */ PlaneVector mSlideTarget;
     /* 4c */ s32 mIndex;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 50 */ s32 mOamListKind;
+    /* 54 */ s32 mIsRankShown;
+    /* 58 */ s32 mIsRemainingShown;
     /* 5c */ s32 mCount;
     /* 60 */ s32 mCountRemaining;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
+    /* 64 */ s32 mRank;
+    /* 68 */ s32 mIsRankAbove;
+    /* 6c */ s32 mIsOwnPlayer;
     /* 70 */ s32 mCycle;
-    /* 74 */ s32 mUnk_74;
+    /* 74 */ s32 mSoundHandle;
     /* 78 */ u8 mUnk_78;
     /* 79 */ u8 pad_79[0x3];
 };
 
-class UnkStruct_0212a3c8 : public MovingWidget {
+class ContinueButton : public MovingWidget {
 public:
-    UnkStruct_0212a3c8();
-    virtual ~UnkStruct_0212a3c8();
+    ContinueButton();
+    virtual ~ContinueButton();
     virtual void DrawItem();
-    BOOL func_ov130_0212a354(s32 a);
-    void func_ov130_0212a388();
+    BOOL TryTakeContinuePress(s32 a);
+    void ResetContinueButton();
 
     /* 40 */ u8 pad_40[0x4];
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ s32 mIsChoiceOwnIndex;
 };
 
-class UnkStruct_0212a2a0 : public MovingWidget {
+class ExitButton : public MovingWidget {
 public:
-    UnkStruct_0212a2a0();
-    virtual ~UnkStruct_0212a2a0();
+    ExitButton();
+    virtual ~ExitButton();
     virtual void DrawItem();
-    BOOL func_ov130_0212a22c(s32 a);
-    void func_ov130_0212a260();
+    BOOL TryTakeExitPress(s32 a);
+    void ResetExitButton();
 
     /* 40 */ u8 pad_40[0x4];
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ s32 mIsChoiceOwnIndex;
 };
 
 class EntryButton : public MovingWidget {
@@ -432,124 +432,124 @@ public:
     /* 4c */ s32 mEntryIndex;
 };
 
-class UnkStruct_0213288c : public MovingWidget {
+class TensNumber : public MovingWidget {
 public:
-    UnkStruct_0213288c();
-    virtual ~UnkStruct_0213288c();
+    TensNumber();
+    virtual ~TensNumber();
     virtual void DrawItem();
-    void func_ov130_02132844(s32 a);
+    void ResetForNumber(s32 a);
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mNumberIndex;
 };
 
-class UnkStruct_02132d44 : public MovingWidget {
+class CountColumn : public MovingWidget {
 public:
-    UnkStruct_02132d44();
-    virtual ~UnkStruct_02132d44();
+    CountColumn();
+    virtual ~CountColumn();
     virtual void DrawItem();
-    void func_ov130_02132cd0(s32 a, s32 b, s32 c);
+    void InitCountColumn(s32 a, s32 b, s32 c);
 
     /* 40 */ s32 mIndex;
     /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
+    /* 48 */ s32 mCount;
+    /* 4c */ s32 mIsOwnPlayer;
+    /* 50 */ s32 mCycle;
 };
 
-class UnkStruct_0213294c : public MovingWidget {
+class NumberCaption : public MovingWidget {
 public:
-    UnkStruct_0213294c();
-    virtual ~UnkStruct_0213294c();
+    NumberCaption();
+    virtual ~NumberCaption();
     virtual void DrawItem();
-    void func_ov130_02132914(s32 a);
+    void ResetForNumber(s32 a);
 };
 
-class UnkStruct_02132210 : public MovingWidget {
+class NumberAdjustButton : public MovingWidget {
 public:
-    UnkStruct_02132210();
-    virtual ~UnkStruct_02132210();
+    NumberAdjustButton();
+    virtual ~NumberAdjustButton();
     virtual void DrawItem();
-    void func_ov130_021321bc(s32 a);
+    void InitNumberAdjustButton(s32 a);
 
     /* 40 */ s32 mUnk_40;
     /* 44 */ u8 mImageIndex;
     /* 45 */ u8 pad_45[0x3];
 };
 
-class UnkStruct_02132710 : public MovingWidget {
+class LevelAdjustButton : public MovingWidget {
 public:
-    UnkStruct_02132710();
-    virtual ~UnkStruct_02132710();
+    LevelAdjustButton();
+    virtual ~LevelAdjustButton();
     virtual void DrawItem();
-    void func_ov130_0213266c();
-    void func_ov130_021326ac(s32 a);
+    void StartSlideIn();
+    void InitLevelAdjustButton(s32 a);
 
     /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
+    /* 44 */ s32 mSlideTargetFixedX;
+    /* 48 */ s32 mSlideTargetFixedY;
+    /* 4c */ s32 mButtonIndex;
 };
 
-class UnkStruct_02132574 : public MovingWidget {
+class LevelCycleButton : public MovingWidget {
 public:
-    UnkStruct_02132574();
-    virtual ~UnkStruct_02132574();
-    void func_ov130_02132434(s32 a);
-    void func_ov130_021324e8();
-    void func_ov130_02132528(s32 a);
+    LevelCycleButton();
+    virtual ~LevelCycleButton();
+    void DrawLevelImage(s32 a);
+    void StartSlideIn();
+    void InitLevelCycleButton(s32 a);
 
     /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
+    /* 44 */ s32 mSlideTargetFixedX;
+    /* 48 */ s32 mSlideTargetFixedY;
+    /* 4c */ s32 mImageGroup;
 };
 
-class UnkStruct_021323a8 : public MovingWidget {
+class ProceedButton : public MovingWidget {
 public:
-    UnkStruct_021323a8();
-    virtual ~UnkStruct_021323a8();
+    ProceedButton();
+    virtual ~ProceedButton();
     virtual void DrawItem();
-    BOOL func_ov130_021322e0(s32 a);
-    void func_ov130_02132314();
-    void func_ov130_02132354();
+    BOOL TryTakeProceedPress(s32 a);
+    void StartSlideIn();
+    void InitProceedButton();
 
     /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
+    /* 44 */ s32 mSlideTargetFixedX;
+    /* 48 */ s32 mSlideTargetFixedY;
     /* 4c */ u8 pad_4c[0x4];
 };
 
-class UnkStruct_02132a54 : public MovingWidget {
+class RankBanner : public MovingWidget {
 public:
-    UnkStruct_02132a54();
-    virtual ~UnkStruct_02132a54();
+    RankBanner();
+    virtual ~RankBanner();
     virtual void DrawItem();
-    void func_ov130_02132a00(s32 a, s32 b);
+    void InitRankBanner(s32 a, s32 b);
 
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
+    /* 40 */ s32 mNameImageIndex;
+    /* 44 */ s32 mRank;
 };
 
-class UnkStruct_02134608 : public MovingWidget {
+class HubButton : public MovingWidget {
 public:
-    UnkStruct_02134608();
-    virtual ~UnkStruct_02134608();
-    BOOL func_ov130_02134528();
-    void func_ov130_02134560(s32 a);
-    void func_ov130_021345b8(s32 a);
+    HubButton();
+    virtual ~HubButton();
+    BOOL TryTakeHubPress();
+    void DrawParentOrChildImage(s32 a);
+    void InitHubButton(s32 a);
 };
 
-class UnkStruct_021363a4 : public MovingWidget {
+class ConfirmButton : public MovingWidget {
 public:
-    UnkStruct_021363a4();
-    virtual ~UnkStruct_021363a4();
+    ConfirmButton();
+    virtual ~ConfirmButton();
     virtual void DrawItem();
-    void func_ov130_02136234();
-    void func_ov130_0213626c(s32 a);
-    BOOL func_ov130_021362d4(s32 a);
-    void func_ov130_02136334(s32 a, s32 b);
+    void ResetToOkButton();
+    void StartSlideIn(s32 a);
+    BOOL TryTakeConfirmPress(s32 a);
+    void InitConfirmButton(s32 a, s32 b);
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mImageIndex;
 };
 
 class PopupMenu {
@@ -580,9 +580,9 @@ public:
     void InitButtonsForSlot(s32 a);
 
     /* 004 */ s32 mPressedButtonIndex;
-    /* 008 */ UnkStruct_021366b0 mMenuButtons[3];
-    /* 0e0 */ UnkStruct_021364f8 mLevelButtons[4];
-    /* 170 */ UnkStruct_021363a4 mConfirmButtons[2];
+    /* 008 */ MenuButton mMenuButtons[3];
+    /* 0e0 */ LevelButton mLevelButtons[4];
+    /* 170 */ ConfirmButton mConfirmButtons[2];
     /* 1f8 */ Widget *mActiveWidgets[4];
     /* 208 */ u16 mTimer;
     /* 20a */ u8 mState;
@@ -653,25 +653,25 @@ public:
     /* 21c */ s16 mUnk_21c;
 };
 
-class UnkStruct_02123c30 : public UnkStruct_02124000 {
+class PlayerRow : public PlayerNameplate {
 public:
-    UnkStruct_02123c30();
-    virtual ~UnkStruct_02123c30();
+    PlayerRow();
+    virtual ~PlayerRow();
     virtual void DrawItem();
-    void func_ov130_02123b20(s32 a, s32 b, s32 c);
+    void InitPlayerRow(s32 a, s32 b, s32 c);
 
     /* 46 */ u8 pad_46[0x2];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
+    /* 48 */ s32 mCount;
+    /* 4c */ u8 mIsRankAndCountShown;
+    /* 4d */ u8 mRank;
 };
 
-class UnkStruct_02123db0 : public UnkStruct_02124000 {
+class SlidingPlayerNameplate : public PlayerNameplate {
 public:
-    UnkStruct_02123db0();
-    virtual ~UnkStruct_02123db0();
-    void func_ov130_02123c98();
-    void func_ov130_02123d8c(s32 a);
+    SlidingPlayerNameplate();
+    virtual ~SlidingPlayerNameplate();
+    void StartSlideIn();
+    void InitSlidingPlayerNameplate(s32 a);
 };
 
 class LobbyScreen : public UnkStruct_0203d2d0 {
@@ -688,8 +688,8 @@ public:
     void PrintMainScreenMessage(s32 a);
     void PrintSlotEntryTexts();
 
-    /* 64 */ UnkStruct_02124450 mUnk_64;
-    /* c4 */ UnkStruct_02123db0 mEntries[4];
+    /* 64 */ BackButton mUnk_64;
+    /* c4 */ SlidingPlayerNameplate mEntries[4];
     /* 1e4 */ SlotButton mSlotButtons[4];
     /* 2f4 */ LobbyStartButton mStartButton;
     /* 338 */ s32 mScrollFixedX;
@@ -732,9 +732,9 @@ public:
 
     /* 64 */ u8 pad_64[0x78];
     /* dc */ Camera mUnk_dc;
-    /* 1a4 */ UnkStruct_0212aec4 mUnk_1a4[4];
-    /* 394 */ UnkStruct_0212a3c8 mUnk_394;
-    /* 3dc */ UnkStruct_0212a2a0 mUnk_3dc;
+    /* 1a4 */ TallyRow mUnk_1a4[4];
+    /* 394 */ ContinueButton mUnk_394;
+    /* 3dc */ ExitButton mUnk_3dc;
     /* 424 */ UnkStruct_02023180 mUnk_424;
     /* c18 */ Unk02138bb0A mUnk_c18;
     /* c28 */ u8 mUnk_c28[4];
@@ -788,12 +788,12 @@ public:
     virtual s32 DrawObject();
 
     /* 64 */ UnkStruct_0212da50 mPopupMenu;
-    /* 278 */ UnkStruct_02123c30 mPlayerRows[4];
+    /* 278 */ PlayerRow mPlayerRows[4];
     /* 3b8 */ EntryButton mEntryButtons[5];
     /* 548 */ RoundCountButton mIncreaseButton;
     /* 598 */ RoundCountButton mDecreaseButton;
-    /* 5e8 */ UnkStruct_02124450 mBackButton;
-    /* 648 */ UnkStruct_021241bc mUnk_648;
+    /* 5e8 */ BackButton mBackButton;
+    /* 648 */ CornerBadge mUnk_648;
     /* 69c */ u16 mMessageTimer;
     /* 69e */ u16 mTimer;
     /* 6a0 */ u8 mState;
@@ -819,7 +819,7 @@ public:
     void LoadSubBgPaletteByEntry();
     void RefreshSubScreenScroll();
 
-    /* 64 */ UnkStruct_02123c30 mPlayerRows[4];
+    /* 64 */ PlayerRow mPlayerRows[4];
     /* 1a4 */ s32 mUnk_1a4;
     /* 1a8 */ s32 mSpinFrames;
     /* 1ac */ s32 mSpinFrameCount;
@@ -900,9 +900,9 @@ public:
     /* 746 */ u8 mUnk_746;
     /* 747 */ u8 pad_747[0x1];
     /* 748 */ s32 mTimer;
-    /* 74c */ UnkStruct_02123c30 mUnk_74c[4];
-    /* 88c */ UnkStruct_02124450 mUnk_88c;
-    /* 8ec */ UnkStruct_021241bc mUnk_8ec;
+    /* 74c */ PlayerRow mUnk_74c[4];
+    /* 88c */ BackButton mUnk_88c;
+    /* 8ec */ CornerBadge mUnk_8ec;
     /* 940 */ u8 mUnk_940;
     /* 941 */ u8 pad_941[0x3];
 };
@@ -920,17 +920,17 @@ public:
     void func_ov130_0213311c();
     void func_ov130_021333b0();
 
-    /* 64 */ UnkStruct_02124450 mUnk_64;
-    /* c4 */ UnkStruct_02132d44 mUnk_c4[4];
-    /* 214 */ UnkStruct_02132a54 mUnk_214;
-    /* 25c */ UnkStruct_0213294c mUnk_25c;
-    /* 29c */ UnkStruct_0213288c mUnk_29c;
-    /* 2e0 */ UnkStruct_02132710 mUnk_2e0;
-    /* 330 */ UnkStruct_02132710 mUnk_330;
-    /* 380 */ UnkStruct_02132574 mUnk_380;
-    /* 3d0 */ UnkStruct_021323a8 mUnk_3d0;
-    /* 420 */ UnkStruct_02132210 mUnk_420;
-    /* 468 */ UnkStruct_02132210 mUnk_468;
+    /* 64 */ BackButton mUnk_64;
+    /* c4 */ CountColumn mUnk_c4[4];
+    /* 214 */ RankBanner mUnk_214;
+    /* 25c */ NumberCaption mUnk_25c;
+    /* 29c */ TensNumber mUnk_29c;
+    /* 2e0 */ LevelAdjustButton mUnk_2e0;
+    /* 330 */ LevelAdjustButton mUnk_330;
+    /* 380 */ LevelCycleButton mUnk_380;
+    /* 3d0 */ ProceedButton mUnk_3d0;
+    /* 420 */ NumberAdjustButton mUnk_420;
+    /* 468 */ NumberAdjustButton mUnk_468;
     /* 4b0 */ s32 mCycle;
     /* 4b4 */ s32 mUnk_4b4;
     /* 4b8 */ s32 mUnk_4b8;
@@ -958,8 +958,8 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ UnkStruct_02123c30 mUnk_64[4];
-    /* 1a4 */ UnkStruct_02134608 mUnk_1a4[2];
+    /* 64 */ PlayerRow mUnk_64[4];
+    /* 1a4 */ HubButton mUnk_1a4[2];
     /* 224 */ s32 mUnk_224;
     /* 228 */ s32 mUnk_228;
     /* 22c */ u16 mUnk_22c;

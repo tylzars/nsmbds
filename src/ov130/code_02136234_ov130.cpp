@@ -53,11 +53,11 @@ PopupMenu::PopupMenu() {
     for (s32 i = 0; i < 4; i++) {
         mActiveWidgets[i] = 0;
     }
-    mLevelButtons[0].func_ov130_021364a0(data_02088bdc.mUnk_33c.mUnk_08 & 0xff, data_ov130_02139520[0],
-                                         data_ov130_0213952c[0]);
-    mLevelButtons[1].func_ov130_021364a0(3, data_ov130_02139520[1], data_ov130_0213952c[1]);
-    mLevelButtons[2].func_ov130_021364a0(4, data_ov130_02139520[2], data_ov130_0213952c[2]);
-    mLevelButtons[3].func_ov130_021364a0(5, data_ov130_02139520[3], data_ov130_0213952c[3]);
+    mLevelButtons[0].InitLevelButton(data_02088bdc.mUnk_33c.mUnk_08 & 0xff, data_ov130_02139520[0],
+                                     data_ov130_0213952c[0]);
+    mLevelButtons[1].InitLevelButton(3, data_ov130_02139520[1], data_ov130_0213952c[1]);
+    mLevelButtons[2].InitLevelButton(4, data_ov130_02139520[2], data_ov130_0213952c[2]);
+    mLevelButtons[3].InitLevelButton(5, data_ov130_02139520[3], data_ov130_0213952c[3]);
 }
 
 PopupMenu::~PopupMenu() {}
@@ -65,16 +65,16 @@ PopupMenu::~PopupMenu() {}
 void PopupMenu::InitButtonsForSlot(s32 slotIndex) {
     mSlotIndex = slotIndex;
     if (GetMenuLevel() == 2) {
-        mMenuButtons[0].func_ov130_02136630(0, 0, 0, slotIndex);
-        mMenuButtons[1].func_ov130_02136630(1, 1, 3, slotIndex);
-        mMenuButtons[2].func_ov130_02136630(2, 2, 2, slotIndex);
+        mMenuButtons[0].InitMenuButton(0, 0, 0, slotIndex);
+        mMenuButtons[1].InitMenuButton(1, 1, 3, slotIndex);
+        mMenuButtons[2].InitMenuButton(2, 2, 2, slotIndex);
     } else {
-        mMenuButtons[0].func_ov130_02136630(0, 0, 0, slotIndex);
-        mMenuButtons[1].func_ov130_02136630(1, 2, 2, slotIndex);
-        mMenuButtons[2].func_ov130_02136630(2, 3, 7, slotIndex);
+        mMenuButtons[0].InitMenuButton(0, 0, 0, slotIndex);
+        mMenuButtons[1].InitMenuButton(1, 2, 2, slotIndex);
+        mMenuButtons[2].InitMenuButton(2, 3, 7, slotIndex);
     }
-    mConfirmButtons[0].func_ov130_02136334(0, slotIndex);
-    mConfirmButtons[1].func_ov130_02136334(1, slotIndex);
+    mConfirmButtons[0].InitConfirmButton(0, slotIndex);
+    mConfirmButtons[1].InitConfirmButton(1, slotIndex);
 }
 
 u8 PopupMenu::UpdateMenu() {
@@ -92,7 +92,7 @@ u8 PopupMenu::UpdateMenu() {
 
                 case 2:
                     AdvanceOutputLevelButtons();
-                    if (mLevelButtons[3].func_ov130_02136424() != 0) {
+                    if (mLevelButtons[3].TryTakeLevelPress() != 0) {
                         if (ConnectionMB_IsMultiBootChild() == 0 &&
                             TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
                             ShowTextScreenAndRestoreLcd(164, 4, 1);
@@ -162,14 +162,14 @@ u8 PopupMenu::UpdateMenu() {
 
 void PopupMenu::AdvanceMenuButtons() {
     s32 buttonIndex;
-    UnkStruct_021366b0 *buttonPtr = &mMenuButtons[0];
+    MenuButton *buttonPtr = &mMenuButtons[0];
     for (buttonIndex = 0; buttonIndex < 3; buttonIndex++, buttonPtr++) {
-        if (buttonPtr->func_ov130_021365c8(mSlotIndex) != 0) {
+        if (buttonPtr->TryTakeMenuPress(mSlotIndex) != 0) {
             break;
         }
     }
     if (buttonIndex < 3) {
-        StartStateTimer(mMenuButtons[buttonIndex].mUnk_44, 20);
+        StartStateTimer(mMenuButtons[buttonIndex].mNextState, 20);
     } else if (func_ov130_02122758(mSlotIndex) != 0) {
         StartStateTimer(0, 20);
         func_ov130_021232bc(24);
@@ -187,13 +187,13 @@ void PopupMenu::AdvanceOutputLevelButtons() {
         return;
     }
     u8 v1 = data_02088bdc.mUnk_33c.mUnk_08;
-    if (mLevelButtons[0].func_ov130_02136424() != 0 || mLevelButtons[2].func_ov130_02136424() != 0) {
+    if (mLevelButtons[0].TryTakeLevelPress() != 0 || mLevelButtons[2].TryTakeLevelPress() != 0) {
         if (v1 == 2) {
             v1 = 0;
         } else {
             v1 = v1 + 1;
         }
-    } else if (mLevelButtons[1].func_ov130_02136424() != 0) {
+    } else if (mLevelButtons[1].TryTakeLevelPress() != 0) {
         if (v1 == 0) {
             v1 = 2;
         } else {
@@ -204,23 +204,23 @@ void PopupMenu::AdvanceOutputLevelButtons() {
         return;
     }
     SetCaptureOutputFromLevel(v1);
-    mLevelButtons[0].func_ov130_0213640c(v1);
+    mLevelButtons[0].SetImageFromTable(v1);
     func_ov130_021232bc(32);
 }
 
 void PopupMenu::func_ov130_02136cf8() {
-    if (mConfirmButtons[0].func_ov130_021362d4(mSlotIndex) != 0) {
+    if (mConfirmButtons[0].TryTakeConfirmPress(mSlotIndex) != 0) {
         StartStateTimer(4, 20);
         func_ov130_021232bc(31);
         func_ov130_02123688(16);
-    } else if (mConfirmButtons[1].func_ov130_021362d4(mSlotIndex) != 0) {
+    } else if (mConfirmButtons[1].TryTakeConfirmPress(mSlotIndex) != 0) {
         StartStateTimer(1, 20);
         func_ov130_021232bc(30);
     }
 }
 
 void PopupMenu::AdvanceOkButtonThenPowerOff() {
-    if (mConfirmButtons[0].func_ov130_021362d4(-1) != 0) {
+    if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(6, 120);
         func_ov130_021232bc(31);
         func_ov130_02123688(30);
@@ -228,23 +228,23 @@ void PopupMenu::AdvanceOkButtonThenPowerOff() {
 }
 
 void PopupMenu::func_ov130_02136c18() {
-    if (mConfirmButtons[0].func_ov130_021362d4(-1) != 0) {
+    if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         PrintSubScreenMessage(160);
         StartStateTimer(10, 120);
         func_ov130_021232bc(31);
         data_02085974 |= 16;
         data_0203ab6c = 1;
-    } else if (mConfirmButtons[1].func_ov130_021362d4(-1) != 0) {
+    } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(1, 20);
         func_ov130_021232bc(30);
     }
 }
 
 void PopupMenu::func_ov130_02136bb0() {
-    if (mConfirmButtons[0].func_ov130_021362d4(-1) != 0) {
+    if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(10, 20);
         func_ov130_021232bc(31);
-    } else if (mConfirmButtons[1].func_ov130_021362d4(-1) != 0) {
+    } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(0, 20);
         func_ov130_021232bc(30);
     }
@@ -253,7 +253,7 @@ void PopupMenu::func_ov130_02136bb0() {
 void PopupMenu::AdvanceChoiceButtons() {
     s32 buttonIndex;
     for (buttonIndex = 0; buttonIndex < mActiveCount; buttonIndex++) {
-        if (mConfirmButtons[buttonIndex].func_ov130_021362d4(mSlotIndex) != 0) {
+        if (mConfirmButtons[buttonIndex].TryTakeConfirmPress(mSlotIndex) != 0) {
             mPressedButtonIndex = buttonIndex;
             StartSoundForPressedButton(buttonIndex);
             StartStateTimer(0, 20);
@@ -356,7 +356,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
         case 1:
             for (i = 0; i < 3; i++) {
                 mMenuButtons[i].mIsAlternateImage = 0;
-                mMenuButtons[i].func_ov130_02136560(i);
+                mMenuButtons[i].StartSlideIn(i);
                 mActiveWidgets[i] = &mMenuButtons[i];
             }
             mActiveCount = 3;
@@ -374,7 +374,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             PrintSubScreenMessage(156);
             goto L1;
         case 5:
-            mConfirmButtons[0].func_ov130_02136234();
+            mConfirmButtons[0].ResetToOkButton();
             mActiveCount = 1;
             PrintSubScreenMessage(157);
             return;
@@ -387,7 +387,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
         L1:
             for (k = 0; k < 2; k++) {
                 mConfirmButtons[k].mIsAlternateImage = 0;
-                mConfirmButtons[k].func_ov130_0213626c(k);
+                mConfirmButtons[k].StartSlideIn(k);
                 mActiveWidgets[k] = &mConfirmButtons[k];
             }
             mActiveCount = 2;
@@ -405,104 +405,104 @@ void PopupMenu::HideSubScreenMessage() {}
 
 void PopupMenu::StartSoundForPressedButton(s32 a) {}
 
-UnkStruct_021366b0::UnkStruct_021366b0() {}
+MenuButton::MenuButton() {}
 
-UnkStruct_021366b0::~UnkStruct_021366b0() {}
+MenuButton::~MenuButton() {}
 
-void UnkStruct_021366b0::func_ov130_02136630(s32 a, s32 b, s32 c, s32 d) {
-    if (d == data_020887f0) {
-        mImageIndex = data_ov130_02139538[b];
+void MenuButton::InitMenuButton(s32 buttonIndex, s32 imageKind, s32 nextState, s32 slotIndex) {
+    if (slotIndex == data_020887f0) {
+        mImageIndex = data_ov130_02139538[imageKind];
     } else {
-        mImageIndex = data_ov130_02139530[b];
+        mImageIndex = data_ov130_02139530[imageKind];
     }
-    mUnk_44 = c;
-    InitMovingWidget(1, 384, (s16) (48 * (a + 1)), 72, 16);
+    mNextState = nextState;
+    InitMovingWidget(1, 384, (s16) (48 * (buttonIndex + 1)), 72, 16);
 }
 
-void UnkStruct_021366b0::DrawItem() {
+void MenuButton::DrawItem() {
     AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-BOOL UnkStruct_021366b0::func_ov130_021365c8(s32 a) {
-    BOOL v1 = TryTakePressUnlessMoving(a);
-    if (v1 != 0) {
+BOOL MenuButton::TryTakeMenuPress(s32 slotIndex) {
+    BOOL isTaken = TryTakePressUnlessMoving(slotIndex);
+    if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         func_ov130_021232bc(30);
     }
-    return v1;
+    return isTaken;
 }
 
-void UnkStruct_021366b0::func_ov130_02136560(s32 a) {
-    if (a & 1) {
+void MenuButton::StartSlideIn(s32 buttonIndex) {
+    if (buttonIndex & 1) {
         mPosX = 336;
     } else {
         mPosX = -80;
     }
-    s32 v1 = mPosY << 12;
-    PlaneVector v2(0x80000, v1);
+    s32 fixedRow = mPosY << 12;
+    PlaneVector targetPos(0x80000, fixedRow);
     {
-        PlaneVector v3(0x80000, v1);
-        StartEasedMove(&v3, 0x20000);
+        PlaneVector movePos(0x80000, fixedRow);
+        StartEasedMove(&movePos, 0x20000);
     }
 }
 
-UnkStruct_021364f8::UnkStruct_021364f8() {}
+LevelButton::LevelButton() {}
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-UnkStruct_021364f8::~UnkStruct_021364f8() {}
+LevelButton::~LevelButton() {}
 
-void UnkStruct_021364f8::func_ov130_021364a0(s32 a, s32 b, s32 c) {
-    func_ov130_0213640c(a);
-    InitWidget(1, b, c, data_ov130_02139540[a][0], data_ov130_02139540[a][1]);
+void LevelButton::InitLevelButton(s32 buttonKind, s32 column, s32 row) {
+    SetImageFromTable(buttonKind);
+    InitWidget(1, column, row, data_ov130_02139540[buttonKind][0], data_ov130_02139540[buttonKind][1]);
 }
 
-void UnkStruct_021364f8::DrawItem() {
+void LevelButton::DrawItem() {
     AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-BOOL UnkStruct_021364f8::func_ov130_02136424() {
-    BOOL v1 = TryTakePress(-1);
-    if (v1 != 0) {
+BOOL LevelButton::TryTakeLevelPress() {
+    BOOL isTaken = TryTakePress(-1);
+    if (isTaken != 0) {
         if (mImageIndex == 120) {
             ShowAlternateImageOrFlip();
         } else {
             FlipImageAndStartTimer();
         }
     }
-    return v1;
+    return isTaken;
 }
 
-void UnkStruct_021364f8::func_ov130_0213640c(s32 a) {
-    mImageIndex = data_ov130_0213954c[a];
+void LevelButton::SetImageFromTable(s32 buttonKind) {
+    mImageIndex = data_ov130_0213954c[buttonKind];
 }
 
-UnkStruct_021363a4::UnkStruct_021363a4() {}
+ConfirmButton::ConfirmButton() {}
 
-UnkStruct_021363a4::~UnkStruct_021363a4() {}
+ConfirmButton::~ConfirmButton() {}
 
-void UnkStruct_021363a4::func_ov130_02136334(s32 a, s32 b) {
-    if (b == data_020887f0) {
-        mUnk_40 = data_ov130_02139528[a];
+void ConfirmButton::InitConfirmButton(s32 buttonIndex, s32 slotIndex) {
+    if (slotIndex == data_020887f0) {
+        mImageIndex = data_ov130_02139528[buttonIndex];
     } else {
-        mUnk_40 = data_ov130_02139524[a];
+        mImageIndex = data_ov130_02139524[buttonIndex];
     }
-    InitMovingWidget(1, 384, data_ov130_0213951c[a], 40, 16);
+    InitMovingWidget(1, 384, data_ov130_0213951c[buttonIndex], 40, 16);
 }
 
-void UnkStruct_021363a4::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
+void ConfirmButton::DrawItem() {
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-BOOL UnkStruct_021363a4::func_ov130_021362d4(s32 a) {
-    BOOL v1 = TryTakePressUnlessMoving(a);
-    if (v1 != 0) {
+BOOL ConfirmButton::TryTakeConfirmPress(s32 slotIndex) {
+    BOOL isTaken = TryTakePressUnlessMoving(slotIndex);
+    if (isTaken != 0) {
         ShowAlternateImageOrFlip();
     }
-    return v1;
+    return isTaken;
 }
 
-void UnkStruct_021363a4::func_ov130_0213626c(s32 a) {
+void ConfirmButton::StartSlideIn(s32 a) {
     if (a & 1) {
         mPosX = 336;
     } else {
@@ -516,7 +516,7 @@ void UnkStruct_021363a4::func_ov130_0213626c(s32 a) {
     }
 }
 
-void UnkStruct_021363a4::func_ov130_02136234() {
-    mUnk_40 = 203;
+void ConfirmButton::ResetToOkButton() {
+    mImageIndex = 203;
     InitMovingWidget(1, 128, 136, 40, 16);
 }

@@ -67,8 +67,8 @@ s32 UnkStruct_0209a8c0::AdvanceOnExecute() {
                     (ComputePairDifference(&mUnk_68[3].mUnk_00, &mUnk_68[3].mUnk_0c.mX)).ComputeLengthSquared() == 0;
                 if (v3 != 0) {
                     mUnk_64 = 1;
-                    mUnk_370.mUnk_58 = 1;
-                    mUnk_3d0.mUnk_4c = 1;
+                    mUnk_370.mIsShown = 1;
+                    mUnk_3d0.mIsShown = 1;
                 }
                 return 1;
             }
@@ -413,7 +413,7 @@ void UnkStruct_0209a8c0::func_ov126_02098ea8() {
 }
 
 void UnkStruct_0209a8c0::func_ov126_02098e64() {
-    if (mUnk_370.func_ov130_021242c4(-1) == 0) {
+    if (mUnk_370.TryTakeBackPress(-1) == 0) {
         return;
     }
     func_02024ab8();
