@@ -55,9 +55,9 @@ typedef struct Unk0212e3b8 {
 } Unk0212e3b8;
 extern Unk0212e3b8 data_ov011_0212e3b8;
 
-class UnkStruct_020ce794 : public UnkStruct_020a0edc {
+class SceneDriver : public UnkStruct_020a0edc {
 public:
-    virtual ~UnkStruct_020ce794() {}
+    virtual ~SceneDriver() {}
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 };
@@ -350,18 +350,18 @@ public:
     /* 1698 */ Heap *mHeap;
 };
 
-class UnkStruct_020e91dc {
+class GuidedByObjectState {
 public:
-    UnkStruct_020e91dc();
-    virtual ~UnkStruct_020e91dc();
+    GuidedByObjectState();
+    virtual ~GuidedByObjectState();
 
-    /* 04 */ Vector mUnk_04;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
+    /* 04 */ Vector mAnchorPos;
+    /* 14 */ s32 mExitSpeed;
+    /* 18 */ s32 mHorizontalOffset;
+    /* 1c */ s16 mAngle;
+    /* 1e */ s16 mLiftRemaining;
+    /* 20 */ s8 mGuided;
+    /* 21 */ u8 mContactThisCall;
     /* 22 */ s8 mUnk_22;
 };
 
@@ -430,28 +430,28 @@ public:
     /* 2f */ u8 mAngleTimer;
 };
 
-class UnkStruct_020fc988 {
+class SpinJumpStartParams {
 public:
-    UnkStruct_020fc988();
-    UnkStruct_020fc988(s32 a, s16 b, u8 c);
-    virtual ~UnkStruct_020fc988();
+    SpinJumpStartParams();
+    SpinJumpStartParams(s32 a, s16 b, u8 c);
+    virtual ~SpinJumpStartParams();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u8 mUnk_0a;
+    /* 04 */ s32 mJumpSpeed;
+    /* 08 */ s16 mSpinAnglePerCall;
+    /* 0a */ u8 mWithSound;
 };
 
-class UnkStruct_020fc9f8 {
+class JumpStartParams {
 public:
-    UnkStruct_020fc9f8();
-    UnkStruct_020fc9f8(s32 a, u8 b, u8 c, u8 d, s8 e);
-    virtual ~UnkStruct_020fc9f8();
+    JumpStartParams();
+    JumpStartParams(s32 a, u8 b, u8 c, u8 d, s8 e);
+    virtual ~JumpStartParams();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ s8 mUnk_0b;
+    /* 04 */ s32 mJumpSpeed;
+    /* 08 */ u8 mWithSound;
+    /* 09 */ u8 mRefreshChain;
+    /* 0a */ u8 mForceSpeed;
+    /* 0b */ s8 mJumpKind;
 };
 
 class UnkStruct_021212c8 {
@@ -503,31 +503,31 @@ public:
     /* cc */ Vector mCamTarget;
     /* dc */ Vector mCamPos;
     /* ec */ Vector mCamUp;
-    /* fc */ Rotation mUnk_fc;
+    /* fc */ Rotation mRotation;
 };
 
-class UnkStruct_02123cc0 : public UnkStruct_02123d10 {
+class CourseCamera : public UnkStruct_02123d10 {
 public:
-    virtual ~UnkStruct_02123cc0() {}
+    virtual ~CourseCamera() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_ov010_020cddf4(s32 a, s32 b, s32 c, s32 d, s32 e);
-    Vector func_ov010_020cdeb0(s32 a, s32 b, s32 c);
+    void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d, s32 e);
+    Vector ComputeWrappedPosition(s32 a, s32 b, s32 c);
     void AdvanceState();
     void SetState(s32 a);
-    void func_ov010_020ce018();
-    void func_ov010_020ce238();
-    void func_ov010_020ce304();
-    void func_ov010_020ce428();
+    void AdvanceFollowState();
+    void EnterFollowState();
+    void AdvanceViewState();
+    void NopHandler();
 
-    /* 108 */ void (UnkStruct_02123cc0::*mStateFunc)();
-    /* 110 */ Vector mUnk_110;
+    /* 108 */ void (CourseCamera::*mStateFunc)();
+    /* 110 */ Vector mFocusPos;
     /* 120 */ s32 mState;
     /* 124 */ s32 mEnterPending;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
+    /* 128 */ s32 mHalfWidth;
+    /* 12c */ s32 mGoalHalfWidth;
+    /* 130 */ s32 mTiltAngle;
     /* 134 */ u8 pad_134[0x4];
 };
 
@@ -555,16 +555,16 @@ public:
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124b98 : public ReactiveObject {
+class PathScrollMarker : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02124b98() {}
+    virtual ~PathScrollMarker() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
 };
 
-class UnkStruct_02124cb8 : public ReactiveObject {
+class ScrollEdgeMarker : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02124cb8() {}
+    virtual ~ScrollEdgeMarker() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
 };
@@ -611,8 +611,8 @@ public:
     /* 472 */ u8 pad_472[0x2];
     /* 474 */ s32 mWaveAmplitude;
     /* 478 */ s32 mWaveOffset;
-    /* 47c */ s32 mUnk_47c;
-    /* 480 */ s32 mUnk_480;
+    /* 47c */ s32 mAlpha;
+    /* 480 */ s32 mPolygonId;
 };
 
 extern Unk02124f7cFn gWaveAdvanceFuncs[];
@@ -803,9 +803,9 @@ public:
     /* 42f */ u8 pad_42f;
 };
 
-class UnkStruct_02126b90 : public UnkStruct_0201ff20 {
+class CountdownTimer : public UnkStruct_0201ff20 {
 public:
-    virtual ~UnkStruct_02126b90() {}
+    virtual ~CountdownTimer() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -860,9 +860,9 @@ public:
     /* 4d5 */ u8 pad_4d5[3];
 };
 
-class UnkStruct_02127840 : public UnkStruct_0201ff20 {
+class RoundBanner : public UnkStruct_0201ff20 {
 public:
-    virtual ~UnkStruct_02127840() {}
+    virtual ~RoundBanner() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -886,9 +886,9 @@ public:
     void DrawAtPosition();
     void InitSlideIn();
     void DrawSlotValues();
-    void func_ov010_020fc2b4();
+    void AdvanceStart();
     void NopDraw();
-    void func_ov010_020fc54c();
+    void InitStart();
 
     /* 121 */ u8 pad_121[3];
     /* 124 */ s32 mState;
@@ -898,9 +898,9 @@ public:
     /* 134 */ s32 mTimer;
     /* 138 */ s32 mUnk_138;
     /* 13c */ s32 mVariant;
-    /* 140 */ s32 mUnk_140;
+    /* 140 */ s32 mTargetPosY;
     /* 144 */ OamSourceEntry *mOamSourceEntry;
-    /* 148 */ SmoothedValue mUnk_148;
+    /* 148 */ SmoothedValue mScaleSpring;
     /* 168 */ u8 mUnk_168;
     /* 169 */ u8 mValuesVisible;
 };

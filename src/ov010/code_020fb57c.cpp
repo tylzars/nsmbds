@@ -18,8 +18,8 @@ static inline BOOL func_ov010_020fc2b4_inline(void) {
     return data_02085a84 != 0;
 }
 
-UnkStruct_02127840 *func_ov010_020fc95c(void) {
-    return new UnkStruct_02127840();
+RoundBanner *CreateRoundBanner(void) {
+    return new RoundBanner();
 }
 
 u8 data_ov010_021277c8[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
@@ -28,62 +28,62 @@ u8 *data_ov010_0212771c[2] = {data_ov010_021277c8, data_ov010_021277bc};
 OamSourceEntry *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
 OamSourceEntry *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
 static inline Unk02127840Fn func_ov010_021276ec_inline() {
-    return &UnkStruct_02127840::func_ov010_020fc54c;
+    return &RoundBanner::InitStart;
 }
 static inline Unk02127840Fn func_ov010_021276f4_inline() {
-    return &UnkStruct_02127840::InitDropIn;
+    return &RoundBanner::InitDropIn;
 }
 static inline Unk02127840Fn func_ov010_02127774_inline() {
-    return &UnkStruct_02127840::InitScaleIn;
+    return &RoundBanner::InitScaleIn;
 }
 static inline Unk02127840Fn func_ov010_021276dc_inline() {
-    return &UnkStruct_02127840::InitSlideInWithHold;
+    return &RoundBanner::InitSlideInWithHold;
 }
 
 static inline Unk02127840Fn func_ov010_021277b4_inline() {
-    return &UnkStruct_02127840::InitDropInWithHold;
+    return &RoundBanner::InitDropInWithHold;
 }
 
 static inline Unk02127840Fn func_ov010_021277ac_inline() {
-    return &UnkStruct_02127840::AdvanceHoldThenSlide;
+    return &RoundBanner::AdvanceHoldThenSlide;
 }
 
 static inline Unk02127840Fn func_ov010_021277a4_inline() {
-    return &UnkStruct_02127840::InitRecordAndY;
+    return &RoundBanner::InitRecordAndY;
 }
 
 static inline Unk02127840Fn func_ov010_0212779c_inline() {
-    return &UnkStruct_02127840::NopDraw;
+    return &RoundBanner::NopDraw;
 }
 
 static inline Unk02127840Fn func_ov010_02127794_inline() {
-    return &UnkStruct_02127840::DrawAtPosition;
+    return &RoundBanner::DrawAtPosition;
 }
 
 static inline Unk02127840Fn func_ov010_0212778c_inline() {
-    return &UnkStruct_02127840::DrawWithStretch;
+    return &RoundBanner::DrawWithStretch;
 }
 
 static inline Unk02127840Fn func_ov010_02127784_inline() {
-    return &UnkStruct_02127840::DrawAtScreenCenter;
+    return &RoundBanner::DrawAtScreenCenter;
 }
 
 static inline Unk02127840Fn func_ov010_0212777c_inline() {
-    return &UnkStruct_02127840::DrawAtCenterX;
+    return &RoundBanner::DrawAtCenterX;
 }
 
 static inline Unk02127840Fn func_ov010_02127714_inline() {
-    return &UnkStruct_02127840::DrawAtPosition;
+    return &RoundBanner::DrawAtPosition;
 }
 
 static inline Unk02127840Fn func_ov010_0212776c_inline() {
-    return &UnkStruct_02127840::DrawWithStretch;
+    return &RoundBanner::DrawWithStretch;
 }
 
 u32 data_ov010_0212770c[2] = {0x692, 0x68e};
 
 static inline Unk02127840Fn func_ov010_0212775c_inline() {
-    return &UnkStruct_02127840::InitSlideIn;
+    return &RoundBanner::InitSlideIn;
 }
 
 u32 data_ov010_02127704[2] = {0xc5060693, 0xc504068f};
@@ -91,26 +91,26 @@ u32 data_ov010_02127704[2] = {0xc5060693, 0xc504068f};
 u32 data_ov010_0212774c[2] = {0xc5080696, 0xc5050691};
 
 static inline Unk02127840Fn func_ov010_02127744_inline() {
-    return &UnkStruct_02127840::AdvanceDropInAndOut;
+    return &RoundBanner::AdvanceDropInAndOut;
 }
 
 static inline Unk02127840Fn func_ov010_02127734_inline() {
-    return &UnkStruct_02127840::AdvanceScaleOrRequestEnd;
+    return &RoundBanner::AdvanceScaleOrRequestEnd;
 }
 
 static inline Unk02127840Fn func_ov010_0212773c_inline() {
-    return &UnkStruct_02127840::AdvanceScaleInThenCompare;
+    return &RoundBanner::AdvanceScaleInThenCompare;
 }
 
 static inline Unk02127840Fn func_ov010_0212772c_inline() {
-    return &UnkStruct_02127840::AdvanceSlideInAndOut;
+    return &RoundBanner::AdvanceSlideInAndOut;
 }
 
 static inline Unk02127840Fn func_ov010_02127724_inline() {
-    return &UnkStruct_02127840::AdvanceHoldThenDrop;
+    return &RoundBanner::AdvanceHoldThenDrop;
 }
 
-s32 UnkStruct_02127840::TryInitOnCreate() {
+s32 RoundBanner::TryInitOnCreate() {
     u32 argument = mUnk_08;
     mState = argument & 0xf;
     mVariant = (argument >> 4) & 1;
@@ -137,16 +137,16 @@ s32 UnkStruct_02127840::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02127840::Release() {
+s32 RoundBanner::Release() {
     if (func_ov010_020fc2b4_inline() != 0) {
         HideAllWinMarks();
     }
     return 1;
 }
 
-void UnkStruct_02127840::NotifyEndRequested() {}
+void RoundBanner::NotifyEndRequested() {}
 
-s32 UnkStruct_02127840::DrawObject() {
+s32 RoundBanner::DrawObject() {
     static Unk02127840Fn handlers[7] = {func_ov010_0212779c_inline(), func_ov010_02127794_inline(),
                                         func_ov010_0212778c_inline(), func_ov010_02127784_inline(),
                                         func_ov010_0212777c_inline(), func_ov010_02127714_inline(),
@@ -156,14 +156,14 @@ s32 UnkStruct_02127840::DrawObject() {
 }
 
 static inline Unk02127840Fn func_ov010_021276fc_inline() {
-    return &UnkStruct_02127840::func_ov010_020fc2b4;
+    return &RoundBanner::AdvanceStart;
 }
 
-Unk021277d4 data_ov010_021277d4 = {func_ov010_020fc95c, 0x190012, 0};
+Unk021277d4 gRoundBannerRecord = {CreateRoundBanner, 0x190012, 0};
 
 u8 data_ov010_021277bc[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
 
-s32 UnkStruct_02127840::AdvanceOnExecute() {
+s32 RoundBanner::AdvanceOnExecute() {
     static Unk02127840Fn handlers[7] = {func_ov010_021276fc_inline(), func_ov010_0212772c_inline(),
                                         func_ov010_02127744_inline(), func_ov010_02127734_inline(),
                                         func_ov010_0212773c_inline(), func_ov010_021277ac_inline(),
@@ -178,7 +178,7 @@ s32 gOvershootScales[11] = {2048, 2432, 2816, 3200, 3584, 3968, 4352, 4736, 4352
 
 s32 gPulseScales[11] = {4096, 4352, 4608, 4864, 4915, 4915, 4864, 4608, 4352, 4096, 0};
 
-void UnkStruct_02127840::func_ov010_020fc54c() {
+void RoundBanner::InitStart() {
     mStep = 0;
     mScaleTableIndex = 0;
     mUnk_138 = 3;
@@ -188,9 +188,9 @@ void UnkStruct_02127840::func_ov010_020fc54c() {
     mScale.z = 0;
 }
 
-void UnkStruct_02127840::NopDraw() {}
+void RoundBanner::NopDraw() {}
 
-void UnkStruct_02127840::func_ov010_020fc2b4() {
+void RoundBanner::AdvanceStart() {
     if (mStep == 0) {
         if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
             return;
@@ -224,11 +224,11 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
         if (func_ov010_020fc2b4_inline() == 0) {
             data_02088b78 = 1;
             StartSeqRememberingId(func_0201e020(gCurrentSlot));
-            SlotPlayer *v1 = GetObjectBySlot(gCurrentSlot);
+            SlotPlayer *player = GetObjectBySlot(gCurrentSlot);
             if (func_02020178(gCurrentSlot) > 60) {
-                v1->RequestSoundForCurrentSlot(2);
+                player->RequestSoundForCurrentSlot(2);
             } else if (func_0202013c(gCurrentSlot) != 0) {
-                v1->RequestSoundForCurrentSlot(3);
+                player->RequestSoundForCurrentSlot(3);
             }
         }
         mStep = 4;
@@ -266,7 +266,7 @@ static inline BOOL func_ov010_020fc214_inline(void) {
     return data_02085a84 != 0;
 }
 
-void UnkStruct_02127840::InitSlideIn() {
+void RoundBanner::InitSlideIn() {
     mPos.x = 0x180000;
     mStep = 0;
     mScaleTableIndex = 0;
@@ -279,12 +279,12 @@ void UnkStruct_02127840::InitSlideIn() {
     }
 }
 
-void UnkStruct_02127840::DrawAtPosition() {
+void RoundBanner::DrawAtPosition() {
     AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mUnk_168, 0, (PlaneVector *) &mScale, 0, 0, 0);
     DrawSlotValues();
 }
 
-void UnkStruct_02127840::AdvanceSlideInAndOut() {
+void RoundBanner::AdvanceSlideInAndOut() {
     if (mStep == 0) {
         mPos.x = mPos.x - 0xc000;
         if (mPos.x > 0x80000) {
@@ -341,8 +341,8 @@ void UnkStruct_02127840::AdvanceSlideInAndOut() {
     this->RequestEnd();
 }
 
-void UnkStruct_02127840::InitDropIn() {
-    mUnk_140 = (mPos.y + 16) << 12;
+void RoundBanner::InitDropIn() {
+    mTargetPosY = (mPos.y + 16) << 12;
     mPos.x = 0x80000;
     mPos.y = -0x14000;
     mMoveSpeed = 0;
@@ -353,19 +353,19 @@ void UnkStruct_02127840::InitDropIn() {
     func_02009a98(data_ov010_02127704[mVariant], 0);
 }
 
-void UnkStruct_02127840::DrawWithStretch() {
-    RotationCenter v1;
+void RoundBanner::DrawWithStretch() {
+    RotationCenter rotationCenter;
     s32 fixedHorizontal = mPos.x;
     s32 fixedVertical = mPos.y;
-    v1.mUnk_00 = 0;
-    v1.mCenterY = 16;
+    rotationCenter.mUnk_00 = 0;
+    rotationCenter.mCenterY = 16;
     mScale.x = ((0x1000 - mScale.y) >> 2) + 0x1000;
     AddMainOamEntriesWithScale(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mUnk_168, 0,
-                               (PlaneVector *) &mScale, 0, &v1, 0);
+                               (PlaneVector *) &mScale, 0, &rotationCenter, 0);
     DrawSlotValues();
 }
 
-void UnkStruct_02127840::AdvanceDropInAndOut() {
+void RoundBanner::AdvanceDropInAndOut() {
     if (mStep == 0) {
         mTimer = mTimer - 1;
         if (mTimer != 0) {
@@ -381,10 +381,10 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
             mMoveSpeed = 0x10000;
         }
         mPos.y = mPos.y + mMoveSpeed;
-        if (mPos.y < mUnk_140) {
+        if (mPos.y < mTargetPosY) {
             return;
         }
-        mPos.y = mUnk_140;
+        mPos.y = mTargetPosY;
         mTimer = 20;
         mStep = 2;
         return;
@@ -393,13 +393,13 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
         if (ApproachTargetValueByFraction(&mScale.y, 0x800, 0x400, 0x800, 0x40) != 0) {
             return;
         }
-        mUnk_148.Reset(0x400, 0x180, 0x8000, 0x7fffffff);
+        mScaleSpring.Reset(0x400, 0x180, 0x8000, 0x7fffffff);
         mStep = 3;
         return;
     }
     if (mStep == 3) {
-        mScale.y = mUnk_148.AdvanceSpringToTarget(0x10000, 0) >> 4;
-        if (mUnk_148.mReached == 0) {
+        mScale.y = mScaleSpring.AdvanceSpringToTarget(0x10000, 0) >> 4;
+        if (mScaleSpring.mReached == 0) {
             return;
         }
         if (mInitialState == 4) {
@@ -437,7 +437,7 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
     this->RequestEnd();
 }
 
-void UnkStruct_02127840::InitScaleIn() {
+void RoundBanner::InitScaleIn() {
     mScaleTableIndex = 0;
     s32 scale = gOvershootScales[mScaleTableIndex];
     mScale.x = scale;
@@ -446,11 +446,11 @@ void UnkStruct_02127840::InitScaleIn() {
     func_02009a98(0x697, 0);
 }
 
-void UnkStruct_02127840::DrawAtScreenCenter() {
+void RoundBanner::DrawAtScreenCenter() {
     AddMainOamEntriesWithScale(&data_ov054_0216f6ec, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
 }
 
-void UnkStruct_02127840::AdvanceScaleOrRequestEnd() {
+void RoundBanner::AdvanceScaleOrRequestEnd() {
     if (IsEndBitClear() != 0) {
         AdvanceScaleTable(gOvershootScales, 0);
     } else {
@@ -458,19 +458,19 @@ void UnkStruct_02127840::AdvanceScaleOrRequestEnd() {
     }
 }
 
-void UnkStruct_02127840::InitRecordAndY() {
+void RoundBanner::InitRecordAndY() {
     mOamSourceEntry = &data_ov054_0216f6ec;
-    mUnk_140 = 0x5c;
+    mTargetPosY = 0x5c;
     mValuesVisible = 0;
     func_02009a98(0x697, 0);
 }
 
-void UnkStruct_02127840::DrawAtCenterX() {
-    AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mUnk_140, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
+void RoundBanner::DrawAtCenterX() {
+    AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mTargetPosY, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
     DrawSlotValues();
 }
 
-void UnkStruct_02127840::AdvanceScaleInThenCompare() {
+void RoundBanner::AdvanceScaleInThenCompare() {
     if (mStep == 0) {
         if (AdvanceScaleTable(gOvershootScales, 0) != 0) {
             mStep = 1;
@@ -488,11 +488,11 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
         s32 otherSlot = slot ^ 1;
         if (func_020204c0(slot) == func_020204c0(otherSlot)) {
             mScaleTableIndex = 0;
-            s32 v3 = gOvershootScales[mScaleTableIndex];
-            mScale.x = v3;
-            mScale.y = v3;
-            mScale.z = v3;
-            mUnk_140 = 0x44;
+            s32 firstScale = gOvershootScales[mScaleTableIndex];
+            mScale.x = firstScale;
+            mScale.y = firstScale;
+            mScale.z = firstScale;
+            mTargetPosY = 0x44;
             StartSeqUnlessCurrent(8, 0);
         } else if ((s32) func_020204c0(slot) < (s32) func_020204c0(otherSlot)) {
             mState = 1;
@@ -502,7 +502,7 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
         } else {
             mState = 2;
             InitDropIn();
-            mUnk_140 = 0x44000;
+            mTargetPosY = 0x44000;
             StartSeqUnlessCurrent(8, 0);
         }
         func_0204e52c(0x100);
@@ -523,19 +523,19 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
     }
 }
 
-void UnkStruct_02127840::InitSlideInWithHold() {
+void RoundBanner::InitSlideInWithHold() {
     mTimer = 0x3c;
     InitSlideIn();
     mPos.y = 0x44;
 }
 
-void UnkStruct_02127840::InitDropInWithHold() {
+void RoundBanner::InitDropInWithHold() {
     InitDropIn();
-    mUnk_140 = 0x44000;
+    mTargetPosY = 0x44000;
     mTimer = 0x3c;
 }
 
-void UnkStruct_02127840::AdvanceHoldThenSlide() {
+void RoundBanner::AdvanceHoldThenSlide() {
     if (mTimer != 0) {
         mTimer = mTimer - 1;
         return;
@@ -546,7 +546,7 @@ void UnkStruct_02127840::AdvanceHoldThenSlide() {
     StartShowingAllWins();
 }
 
-void UnkStruct_02127840::AdvanceHoldThenDrop() {
+void RoundBanner::AdvanceHoldThenDrop() {
     if (mTimer != 0) {
         mTimer = mTimer - 1;
         return;
@@ -558,7 +558,7 @@ void UnkStruct_02127840::AdvanceHoldThenDrop() {
     StartShowingAllWins();
 }
 
-BOOL UnkStruct_02127840::AdvanceScaleTable(s32 *table, u8 *drawArguments) {
+BOOL RoundBanner::AdvanceScaleTable(s32 *table, u8 *drawArguments) {
     s32 value = table[mScaleTableIndex];
     if (value != 0) {
         mScale.x = value;
@@ -573,7 +573,7 @@ BOOL UnkStruct_02127840::AdvanceScaleTable(s32 *table, u8 *drawArguments) {
     return 1;
 }
 
-void UnkStruct_02127840::DrawSlotValues() {
+void RoundBanner::DrawSlotValues() {
     if (mValuesVisible == 0) {
         return;
     }

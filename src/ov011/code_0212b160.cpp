@@ -813,7 +813,7 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.z = t->z;
             w.y = u.y;
             w.z = u.z;
-            x.mX = a->mUnk_6d0.mUnk_04.x;
+            x.mX = a->mUnk_6d0.mAnchorPos.x;
             ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
             break;
         case 2:
@@ -822,8 +822,8 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.y = t->y;
             w.z = t->z;
             w.z = u.z;
-            x.mX = a->mUnk_6d0.mUnk_04.x;
-            x.mY = a->mUnk_6d0.mUnk_04.y;
+            x.mX = a->mUnk_6d0.mAnchorPos.x;
+            x.mY = a->mUnk_6d0.mAnchorPos.y;
             ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
             ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x6000, 0x1000);
             break;

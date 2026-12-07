@@ -6,15 +6,15 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_020e91dc::UnkStruct_020e91dc() {
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_1e = 0;
-    mUnk_20 = 0;
-    mUnk_21 = 0;
+GuidedByObjectState::GuidedByObjectState() {
+    mHorizontalOffset = 0;
+    mAngle = 0;
+    mLiftRemaining = 0;
+    mGuided = 0;
+    mContactThisCall = 0;
 }
 
-UnkStruct_020e91dc::~UnkStruct_020e91dc() {}
+GuidedByObjectState::~GuidedByObjectState() {}
 
 ColorApproach::ColorApproach() {
     mChannels[0] = 0;

@@ -4,7 +4,7 @@
 #include "main/code_0200a234.h"
 #include "types.h"
 
-class UnkStruct_02127840;
+class RoundBanner;
 
 struct Unk02107e44B {
     /* 00 */ BoundsRect mUnk_00[16];
@@ -28,5 +28,5 @@ extern const u32 gSoundIdByPower[8];
 
 void HideAllWinMarks(void);
 
-UnkStruct_02127840 *func_ov010_020fc95c(void);
+RoundBanner *CreateRoundBanner(void);
 Vector ComputeHalfHeightOffset(s32 power);

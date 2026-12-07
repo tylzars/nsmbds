@@ -5919,7 +5919,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     mContainingRectId = gSlotEntries[slot]->mUnk_12;
                     if (isCurrentSlot != 0) {
                         UploadExtendedPalettes(mContainingRectId);
-                        func_ov010_020ce624(slot);
+                        ApplyRectLightingIfCurrentSlot(slot);
                     }
                     ResetSlotZoom(func_0201e460(gSlotEntryIds[slot]), (u8) slot);
                     data_02088b8c[slot] = 0;
@@ -7444,7 +7444,7 @@ BOOL SlotPlayer::AdvanceWallWalk() {
                 return 1;
             }
             if (IsJumpKeyPressed() != 0) {
-                UnkStruct_020fc9f8 funcArgument(0x3008, 1, 1, 0, 6);
+                JumpStartParams funcArgument(0x3008, 1, 1, 0, 6);
                 mUnk_bc3 = 1;
                 SetCurrentFunc(func_ov010_02128128_inline(), (s32) &funcArgument);
                 return 1;
@@ -7796,9 +7796,9 @@ BOOL SlotPlayer::TryStartJumpOnGroundContact() {
         }
         if (IsJumpKeyPressed() != 0) {
             if ((mContactFlags & 0x1000000) != 0) {
-                UnkStruct_020fc9f8 jumpArgument(0x3008, 1, 1, 0, 6);
+                JumpStartParams jumpArgument(0x3008, 1, 1, 0, 6);
                 mUnk_bc3 = 1;
-                func_ov010_02114274(this, &jumpArgument);
+                StartJumpWithParams(this, &jumpArgument);
                 mUnk_778 &= ~0x80000;
                 mUnk_780 &= ~0x40000;
                 return 1;
@@ -7807,7 +7807,7 @@ BOOL SlotPlayer::TryStartJumpOnGroundContact() {
                 if (func_ov010_02104ea0() == 0) {
                     IncrementJumpStage();
                     mJumpChainTimer = 8;
-                    func_ov010_02114274(this, 0);
+                    StartJumpWithParams(this, 0);
                     mUnk_778 &= ~0x80000;
                     mUnk_780 &= ~0x40000;
                 }
@@ -7977,45 +7977,45 @@ void SlotPlayer::AddSurfaceSpeedToMoveSpeed() {
     }
 }
 
-void func_ov010_02114274(SlotPlayer *a, UnkStruct_020fc9f8 *b) {
+void StartJumpWithParams(SlotPlayer *player, JumpStartParams *params) {
     u8 v1;
     u8 v2;
     s8 v3;
-    a->FlagTinyOutsideWater();
-    a->mRotation.mAngleX = 0;
-    BOOL v4 = data_0208b350[a->mOwnerSlot] != 0;
+    player->FlagTinyOutsideWater();
+    player->mRotation.mAngleX = 0;
+    BOOL v4 = data_0208b350[player->mOwnerSlot] != 0;
     if (v4 != 0) {
-        a->mUnk_778 |= 2;
+        player->mUnk_778 |= 2;
     } else {
-        a->mUnk_778 &= ~2;
+        player->mUnk_778 &= ~2;
     }
-    if (b != 0) {
-        v1 = b->mUnk_08;
-        v3 = b->mUnk_0b;
-        v2 = b->mUnk_09;
+    if (params != 0) {
+        v1 = params->mWithSound;
+        v3 = params->mJumpKind;
+        v2 = params->mRefreshChain;
     } else {
         v1 = 1;
         v3 = 0;
         v2 = v1;
     }
-    a->RefreshJumpChain(v2, v3);
-    if (b != 0) {
-        if (b->mUnk_0a != 0) {
-            a->mVelocity.y = b->mUnk_04;
-        } else if (b->mUnk_04 != 0) {
-            a->mVelocity.y = b->mUnk_04;
+    player->RefreshJumpChain(v2, v3);
+    if (params != 0) {
+        if (params->mForceSpeed != 0) {
+            player->mVelocity.y = params->mJumpSpeed;
+        } else if (params->mJumpSpeed != 0) {
+            player->mVelocity.y = params->mJumpSpeed;
         } else {
-            a->RefreshJumpVelocityY();
+            player->RefreshJumpVelocityY();
         }
     } else {
-        a->RefreshJumpVelocityY();
+        player->RefreshJumpVelocityY();
     }
-    a->StartJumpAnimation(v1);
-    a->mUnk_b72 = 0;
-    a->mContactFlags &= ~1;
-    a->func_ov010_021143b8();
-    a->AddSurfaceSpeedToMoveSpeed();
-    a->func_ov010_02104e20();
+    player->StartJumpAnimation(v1);
+    player->mUnk_b72 = 0;
+    player->mContactFlags &= ~1;
+    player->func_ov010_021143b8();
+    player->AddSurfaceSpeedToMoveSpeed();
+    player->func_ov010_02104e20();
 }
 
 void SlotPlayer::func_ov010_02114248() {
@@ -8025,45 +8025,45 @@ void SlotPlayer::func_ov010_02114248() {
     ApproachFacingAngle(0);
 }
 
-void func_ov010_02114150(SlotPlayer *a, UnkStruct_020fc9f8 *b) {
+void StartFallWithJumpParams(SlotPlayer *player, JumpStartParams *params) {
     u8 v1;
     u8 v2;
     s8 v3;
-    a->FlagTinyOutsideWater();
-    a->mRotation.mAngleX = 0;
-    a->mUnk_b50 = 1;
-    BOOL v4 = data_0208b350[a->mOwnerSlot] != 0;
+    player->FlagTinyOutsideWater();
+    player->mRotation.mAngleX = 0;
+    player->mUnk_b50 = 1;
+    BOOL v4 = data_0208b350[player->mOwnerSlot] != 0;
     if (v4 != 0) {
-        a->mUnk_778 |= 2;
+        player->mUnk_778 |= 2;
     } else {
-        a->mUnk_778 &= ~2;
+        player->mUnk_778 &= ~2;
     }
-    if (b != 0) {
-        v1 = b->mUnk_08;
-        v3 = b->mUnk_0b;
-        v2 = b->mUnk_09;
+    if (params != 0) {
+        v1 = params->mWithSound;
+        v3 = params->mJumpKind;
+        v2 = params->mRefreshChain;
     } else {
         v1 = 1;
         v3 = -1;
         v2 = v1;
     }
-    a->RefreshJumpChain(v2, v3);
-    if (b != 0) {
-        if (b->mUnk_0a != 0) {
-            a->mVelocity.y = b->mUnk_04;
-        } else if (b->mUnk_04 != 0) {
-            a->mVelocity.y = b->mUnk_04;
+    player->RefreshJumpChain(v2, v3);
+    if (params != 0) {
+        if (params->mForceSpeed != 0) {
+            player->mVelocity.y = params->mJumpSpeed;
+        } else if (params->mJumpSpeed != 0) {
+            player->mVelocity.y = params->mJumpSpeed;
         } else {
-            a->RefreshJumpVelocityY();
+            player->RefreshJumpVelocityY();
         }
     } else {
-        a->RefreshJumpVelocityY();
+        player->RefreshJumpVelocityY();
     }
-    a->StartJumpAnimation(v1);
-    a->mContactFlags &= ~1;
-    a->func_ov010_021143b8();
-    a->AddSurfaceSpeedToMoveSpeed();
-    a->func_ov010_02104e20();
+    player->StartJumpAnimation(v1);
+    player->mContactFlags &= ~1;
+    player->func_ov010_021143b8();
+    player->AddSurfaceSpeedToMoveSpeed();
+    player->func_ov010_02104e20();
 }
 
 void SlotPlayer::StartFallAnimation() {
@@ -8323,7 +8323,7 @@ BOOL SlotPlayer::AdvanceFallLandedStep() {
     return 1;
 }
 
-BOOL SlotPlayer::AdvanceFall(UnkStruct_020fc9f8 *b) {
+BOOL SlotPlayer::AdvanceFall(JumpStartParams *b) {
     SlotPlayer *a = this;
     switch (a->mCurrentFuncStep) {
         case 0:
@@ -8337,7 +8337,7 @@ BOOL SlotPlayer::AdvanceFall(UnkStruct_020fc9f8 *b) {
             if (b == 0) {
                 a->StartFallAnimation();
             } else {
-                func_ov010_02114150(a, b);
+                StartFallWithJumpParams(a, b);
             }
             break;
         case -1:
@@ -8466,7 +8466,7 @@ BOOL SlotPlayer::AdvanceWallJump() {
             mTargetSpeed = mMoveSpeed;
             mUnk_778 &= ~4;
             mUnk_778 |= 0x20;
-            UnkStruct_020fc9f8 jumpParams(IsTinyInFall(this) != 0 ? 0x2d80 : 0x3800, 0, 1, 0, 0);
+            JumpStartParams jumpParams(IsTinyInFall(this) != 0 ? 0x2d80 : 0x3800, 0, 1, 0, 0);
             SetCurrentFunc(func_ov010_02128040_inline(), (s32) &jumpParams);
             u32 soundIndex = (AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15;
             StartSoundStacked(data_ov010_02122874[mTableSetIndex][soundIndex], &mPos);
@@ -8478,41 +8478,41 @@ BOOL SlotPlayer::AdvanceWallJump() {
     return 1;
 }
 
-void func_ov010_02113074(SlotPlayer *a, UnkStruct_020fc988 *b) {
-    a->mCurrentFuncStep = 1;
-    a->StartAnm(PLAYER_ANIMATION_SPIN_JUMP_ST, 0, 0, 0x800, 0);
-    a->mJumpStage = 0;
-    if (b != 0) {
-        a->mVelocity.y = b->mUnk_04;
-        if (b->mUnk_0a != 0) {
-            a->StartSoundByPower();
+void StartSpinJumpWithParams(SlotPlayer *player, SpinJumpStartParams *params) {
+    player->mCurrentFuncStep = 1;
+    player->StartAnm(PLAYER_ANIMATION_SPIN_JUMP_ST, 0, 0, 0x800, 0);
+    player->mJumpStage = 0;
+    if (params != 0) {
+        player->mVelocity.y = params->mJumpSpeed;
+        if (params->mWithSound != 0) {
+            player->StartSoundByPower();
         }
-        a->mUnk_b8e = b->mUnk_08;
-        a->mUnk_b50 = b->mUnk_08;
+        player->mUnk_b8e = params->mSpinAnglePerCall;
+        player->mUnk_b50 = params->mSpinAnglePerCall;
     } else {
-        a->RefreshJumpVelocityY();
-        a->StartSoundByPower();
-        a->mUnk_b8e = 0x1000;
-        a->mUnk_b50 = 0x1000;
+        player->RefreshJumpVelocityY();
+        player->StartSoundByPower();
+        player->mUnk_b8e = 0x1000;
+        player->mUnk_b50 = 0x1000;
     }
-    a->mUnk_b52 = 5;
-    a->mUnk_b54 = 1;
-    data_ov000_020caccc[a->mOwnerSlot] = 1;
-    a->mContactFlags &= ~1;
-    a->FlagTinyOutsideWater();
+    player->mUnk_b52 = 5;
+    player->mUnk_b54 = 1;
+    data_ov000_020caccc[player->mOwnerSlot] = 1;
+    player->mContactFlags &= ~1;
+    player->FlagTinyOutsideWater();
 }
 
 static inline BOOL func_ov010_02112a20_inline(s32 a, s32 b) {
     return a == b;
 }
 
-BOOL SlotPlayer::AdvanceSpinJump(UnkStruct_020fc988 *b) {
+BOOL SlotPlayer::AdvanceSpinJump(SpinJumpStartParams *b) {
     SlotPlayer *a = this;
-    UnkStruct_020fc9f8 funcArgument;
-    UnkStruct_020fc988 unusedRecord;
+    JumpStartParams funcArgument;
+    SpinJumpStartParams unusedRecord;
     switch (a->mCurrentFuncStep) {
         case 0:
-            func_ov010_02113074(a, b);
+            StartSpinJumpWithParams(a, b);
             a->func_ov010_020fded0();
             gZoomFactorCounts[a->mOwnerSlot][2]++;
             a->mUnk_778 |= 0x80000000;
@@ -8632,10 +8632,10 @@ BOOL SlotPlayer::AdvanceSpinJump(UnkStruct_020fc988 *b) {
                 default:
                     if (a->IsJumpKeyPressed() != 0) {
                         if (a->func_ov010_02104ea0() == 0) {
-                            funcArgument.mUnk_04 = 0;
-                            funcArgument.mUnk_08 = 1;
-                            funcArgument.mUnk_09 = 1;
-                            funcArgument.mUnk_0a = 0;
+                            funcArgument.mJumpSpeed = 0;
+                            funcArgument.mWithSound = 1;
+                            funcArgument.mRefreshChain = 1;
+                            funcArgument.mForceSpeed = 0;
                             a->SetCurrentFunc(func_ov010_02128028_inline(), (s32) &funcArgument);
                         }
                         return TRUE;
@@ -9112,11 +9112,11 @@ BOOL SlotPlayer::AdvanceSquat(s32 b) {
                 ApproachFacingAngle(0);
                 if (mVelocity.y < 0) {
                     if (IsDownKeyDownWrapper() == 0) {
-                        UnkStruct_020fc9f8 funcArgument;
-                        funcArgument.mUnk_04 = mVelocity.y;
-                        funcArgument.mUnk_08 = 0;
-                        funcArgument.mUnk_09 = 1;
-                        funcArgument.mUnk_0a = 0;
+                        JumpStartParams funcArgument;
+                        funcArgument.mJumpSpeed = mVelocity.y;
+                        funcArgument.mWithSound = 0;
+                        funcArgument.mRefreshChain = 1;
+                        funcArgument.mForceSpeed = 0;
                         FlagTinyOutsideWater();
                         SetCurrentFunc(func_ov010_02127f98_inline(), (s32) &funcArgument);
                         return 1;
@@ -9159,11 +9159,11 @@ void SlotPlayer::FinishBlueShellSlide() {
         SetCurrentFunc(func_ov010_02128318_inline(), 0);
         return;
     }
-    UnkStruct_020fc9f8 v1;
-    v1.mUnk_04 = mVelocity.y;
-    v1.mUnk_08 = 0;
-    v1.mUnk_09 = 1;
-    v1.mUnk_0a = 0;
+    JumpStartParams v1;
+    v1.mJumpSpeed = mVelocity.y;
+    v1.mWithSound = 0;
+    v1.mRefreshChain = 1;
+    v1.mForceSpeed = 0;
     SetCurrentFunc(func_ov010_02127df8_inline(), (s32) &v1);
 }
 
@@ -9813,18 +9813,18 @@ BOOL SlotPlayer::func_ov010_02110264() {
             mUnk_77c &= ~2;
             mUnk_77c &= ~0x20000;
             mUnk_780 &= ~0x80000000;
-            mUnk_6d0.mUnk_20 = 0;
+            mUnk_6d0.mGuided = 0;
             mUnk_7b2 = 6;
             mUnk_7a9 = 0;
             break;
         default:
-            if ((s8) mUnk_6d0.mUnk_21 == 0) {
-                UnkStruct_020fc988 v1(0x5800, 0x1000, 0);
+            if ((s8) mUnk_6d0.mContactThisCall == 0) {
+                SpinJumpStartParams v1(0x5800, 0x1000, 0);
                 SetCurrentFunc(func_ov010_02127f00_inline(), (s32) &v1);
                 mInputLockTimer = 30;
                 StartSoundStacked(0x66, &mPos);
                 s32 v2 = mPowerRecord->mUnk_08;
-                s32 v3 = mUnk_6d0.mUnk_14;
+                s32 v3 = mUnk_6d0.mExitSpeed;
                 if (v3 < -v2) {
                     v3 = -v2;
                 } else if (v3 > v2) {
@@ -9832,7 +9832,7 @@ BOOL SlotPlayer::func_ov010_02110264() {
                 }
                 mMoveSpeed = v3;
             } else {
-                mRotation.mAngleY = mUnk_6d0.mUnk_1c;
+                mRotation.mAngleY = mUnk_6d0.mAngle;
             }
             break;
     }
@@ -9853,13 +9853,13 @@ BOOL SlotPlayer::func_ov010_02110194() {
         case -1:
             mUnk_77c &= ~2;
             mUnk_780 &= ~0x80;
-            mUnk_6d0.mUnk_20 = 0;
+            mUnk_6d0.mGuided = 0;
             mUnk_7b2 = 6;
             mUnk_7a9 = 0;
             break;
         default:
-            if ((s8) mUnk_6d0.mUnk_21 != 0) {
-                mRotation.mAngleY = mUnk_6d0.mUnk_1c;
+            if ((s8) mUnk_6d0.mContactThisCall != 0) {
+                mRotation.mAngleY = mUnk_6d0.mAngle;
             } else {
                 SetCurrentFunc(mPrevFunc, 0);
             }
@@ -10554,11 +10554,11 @@ BOOL SlotPlayer::AdvanceCarryThrow() {
                 } else if (mVelocity.y < 0) {
                     SetCurrentFunc(func_ov010_02127e30_inline(), 0);
                 } else {
-                    UnkStruct_020fc9f8 funcArgument;
-                    funcArgument.mUnk_04 = mVelocity.y;
-                    funcArgument.mUnk_08 = 0;
-                    funcArgument.mUnk_09 = 1;
-                    funcArgument.mUnk_0a = 0;
+                    JumpStartParams funcArgument;
+                    funcArgument.mJumpSpeed = mVelocity.y;
+                    funcArgument.mWithSound = 0;
+                    funcArgument.mRefreshChain = 1;
+                    funcArgument.mForceSpeed = 0;
                     SetCurrentFunc(func_ov010_02127e28_inline(), (s32) &funcArgument);
                 }
                 return 1;
@@ -10780,25 +10780,25 @@ BOOL SlotPlayer::AdvanceSwim(s32 *b) {
             }
             u32 v2 = mContactFlags & 1;
             if (v2 == 0 && v1 != 0) {
-                UnkStruct_020fc9f8 v3;
+                JumpStartParams v3;
                 switch (mPower) {
                     case 4:
-                        v3.mUnk_04 = 0x2a00;
+                        v3.mJumpSpeed = 0x2a00;
                         break;
 
                     case 3:
-                        v3.mUnk_04 = (mSpeedTableIndex == 1) ? (0x37b0) : (0x4200);
+                        v3.mJumpSpeed = (mSpeedTableIndex == 1) ? (0x37b0) : (0x4200);
                         break;
 
                     default:
-                        v3.mUnk_04 = (mSpeedTableIndex == 1) ? (0x2f40) : (0x3800);
+                        v3.mJumpSpeed = (mSpeedTableIndex == 1) ? (0x2f40) : (0x3800);
                         break;
                 }
 
                 v1 = 1;
-                v3.mUnk_08 = v1;
-                v3.mUnk_0a = 0;
-                v3.mUnk_09 = v1;
+                v3.mWithSound = v1;
+                v3.mForceSpeed = 0;
+                v3.mRefreshChain = v1;
                 SetCurrentFunc(func_ov010_02127e20_inline(), (s32) (&v3));
                 mUnk_780 |= 0x40000;
                 mUnk_780 |= 0x20000;
@@ -11964,8 +11964,8 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                     SetCurrentFunc(func_ov010_02127d68_inline(), 0);
                     return 1;
                 }
-                UnkStruct_020fc9f8 fallArgument;
-                fallArgument.mUnk_04 = 0;
+                JumpStartParams fallArgument;
+                fallArgument.mJumpSpeed = 0;
                 if (mUnk_b54 == 1) {
                     s32 leapSpeed = (s32) (((s64) (*(Vector *) (s32) &mMoveDelta).x * 0x1800 + 0x800) >> 12);
                     if (((ReactiveObject *) this)->IsLeftKeyDown() != 0) {
@@ -11989,13 +11989,13 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                         leapSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
                     }
                     mMoveSpeed = leapSpeed;
-                    fallArgument.mUnk_04 = 0x2000;
+                    fallArgument.mJumpSpeed = 0x2000;
                     mNoGravityTimer = 10;
                     if (leapSpeed * data_ov011_0212e230[mFacing] < 0) {
                         mFacing ^= 1;
                     }
                 } else {
-                    fallArgument.mUnk_04 = 0x3800;
+                    fallArgument.mJumpSpeed = 0x3800;
                     s32 horizontalBits = GetHorizontalDownBits();
                     if (horizontalBits != 0) {
                         mFacing = data_ov011_0212e224[horizontalBits];
@@ -12006,9 +12006,9 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                     mFacing ^= 1;
                     mRotation.mAngleY = data_ov011_0212e214[mFacing];
                 }
-                fallArgument.mUnk_08 = 1;
-                fallArgument.mUnk_09 = 1;
-                fallArgument.mUnk_0a = 1;
+                fallArgument.mWithSound = 1;
+                fallArgument.mRefreshChain = 1;
+                fallArgument.mForceSpeed = 1;
                 SetCurrentFunc(func_ov010_02127d60_inline(), (s32) &fallArgument);
                 return 1;
             }
@@ -12172,12 +12172,12 @@ BOOL SlotPlayer::AdvanceTreeClimb() {
                 return 1;
             }
             if (IsJumpKeyPressed() != 0) {
-                UnkStruct_020fc9f8 v3;
+                JumpStartParams v3;
                 mRotation.mAngleY = ComputeFacingAngle(mFacing);
-                v3.mUnk_04 = 0;
-                v3.mUnk_0a = 0;
-                v3.mUnk_08 = 1;
-                v3.mUnk_09 = 1;
+                v3.mJumpSpeed = 0;
+                v3.mForceSpeed = 0;
+                v3.mWithSound = 1;
+                v3.mRefreshChain = 1;
                 SetCurrentFunc(func_ov010_02127d48_inline(), (s32) &v3);
                 mMoveSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
                 return 1;
@@ -14801,9 +14801,9 @@ BOOL SlotPlayer::func_v35() {
 
 BOOL SlotPlayer::TryEnterCarriedStateAtPoint(ReactiveObject *b, Vector *c, s32 d, s16 e) {
     if (!func_ov010_02105890_inline(this)) {
-        mUnk_6d0.mUnk_04.x = c->x;
-        mUnk_6d0.mUnk_04.y = c->y;
-        mUnk_6d0.mUnk_04.z = c->z;
+        mUnk_6d0.mAnchorPos.x = c->x;
+        mUnk_6d0.mAnchorPos.y = c->y;
+        mUnk_6d0.mAnchorPos.z = c->z;
         PlaceAtOffsetFromPointWithAngles(c, d, e);
         SetCurrentFunc(func_ov010_02127c08_inline(), 0);
         LinkObject(b);
@@ -14875,7 +14875,7 @@ static inline BOOL func_ov010_021041e8_inline(s32 a) {
     return a != 0;
 }
 
-BOOL SlotPlayer::TryJumpWithSpeed(s32 b, s16 c, u8 d, u8 e, s8 f) {
+BOOL SlotPlayer::TryJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain, s8 jumpKind) {
     if (mActionsBlocked != 0 || (mUnk_780 & 0x208000) != 0) {
         return 0;
     }
@@ -14888,14 +14888,15 @@ BOOL SlotPlayer::TryJumpWithSpeed(s32 b, s16 c, u8 d, u8 e, s8 f) {
         default:
             break;
     }
-    return TryStartJumpWithSpeed(b, c, d, e, f);
+    return TryStartJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind);
 }
 
 static inline BOOL func_ov010_02104368_inline(SlotPlayer *a, Unk02020608Fn1 b) {
     return a->mUnk_980 == b;
 }
 
-BOOL SlotPlayer::TryJumpWithSpeedKeepingShell(s32 jumpSpeed, s16 noGravityFrames, u8 d, u8 e, s8 f) {
+BOOL SlotPlayer::TryJumpWithSpeedKeepingShell(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
+                                              s8 jumpKind) {
     if (mActionsBlocked != 0 || (mUnk_780 & 0x208000) != 0) {
         return 0;
     }
@@ -14919,16 +14920,16 @@ BOOL SlotPlayer::TryJumpWithSpeedKeepingShell(s32 jumpSpeed, s16 noGravityFrames
         }
         return 1;
     }
-    return TryStartJumpWithSpeed(jumpSpeed, noGravityFrames, d, e, f);
+    return TryStartJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind);
 }
 
-BOOL SlotPlayer::TryStartJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 e, s8 f) {
-    UnkStruct_020fc9f8 record;
+BOOL SlotPlayer::TryStartJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain, s8 jumpKind) {
+    JumpStartParams record;
     if (func_ov010_02104368_inline(this, func_ov010_02127fa8_inline()) != 0) {
         mUnk_bc3 = 1;
     }
     if (mUnk_bc3 != 0) {
-        f = 6;
+        jumpKind = 6;
         jumpSpeed = 0x3008;
     }
     if (func_02020220(mOwnerSlot) == 0) {
@@ -14936,14 +14937,14 @@ BOOL SlotPlayer::TryStartJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 so
         if (func_ov010_02104368_inline(this, func_ov010_02127ab0_inline()) != 0) {
             mUnk_77c &= ~0x80000000;
             if (jumpSpeed != 0) {
-                record.mUnk_04 = jumpSpeed;
-                record.mUnk_08 = soundFlag;
-                record.mUnk_09 = e;
-                record.mUnk_0a = 0;
-                record.mUnk_0b = f;
-                func_ov010_02114274(this, &record);
+                record.mJumpSpeed = jumpSpeed;
+                record.mWithSound = soundFlag;
+                record.mRefreshChain = refreshChain;
+                record.mForceSpeed = 0;
+                record.mJumpKind = jumpKind;
+                StartJumpWithParams(this, &record);
             } else {
-                func_ov010_02114274(this, 0);
+                StartJumpWithParams(this, 0);
             }
         } else if (func_ov010_02104368_inline(this, func_ov010_02127fa0_inline()) != 0) {
             mVelocity.y = jumpSpeed;
@@ -14951,15 +14952,15 @@ BOOL SlotPlayer::TryStartJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 so
                 StartSoundByPower();
             }
         } else if (func_ov010_02104368_inline(this, func_ov010_02127df0_inline()) != 0) {
-            UnkStruct_020fc988 speedRecord(jumpSpeed, mUnk_b8e, soundFlag);
-            func_ov010_02104f40(this, &speedRecord);
+            SpinJumpStartParams speedRecord(jumpSpeed, mUnk_b8e, soundFlag);
+            TryEnterSpinJumpWithParams(this, &speedRecord);
         } else {
             mUnk_77c &= ~0x80000000;
-            record.mUnk_04 = jumpSpeed;
-            record.mUnk_08 = soundFlag;
-            record.mUnk_09 = e;
-            record.mUnk_0a = 0;
-            record.mUnk_0b = f;
+            record.mJumpSpeed = jumpSpeed;
+            record.mWithSound = soundFlag;
+            record.mRefreshChain = refreshChain;
+            record.mForceSpeed = 0;
+            record.mJumpKind = jumpKind;
             SetCurrentFunc(func_ov010_02127be0_inline(), (s32) &record);
         }
         mUnk_778 &= ~0x80000;
@@ -14972,14 +14973,14 @@ BOOL SlotPlayer::TryStartJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 so
 }
 
 BOOL SlotPlayer::TryForceJumpWithSpeed(s32 b) {
-    UnkStruct_020fc988 v1(b, 0x1000, 1);
-    return func_ov010_02104f40(this, &v1);
+    SpinJumpStartParams v1(b, 0x1000, 1);
+    return TryEnterSpinJumpWithParams(this, &v1);
 }
 
-BOOL func_ov010_02104f40(SlotPlayer *object, UnkStruct_020fc988 *record) {
+BOOL TryEnterSpinJumpWithParams(SlotPlayer *object, SpinJumpStartParams *record) {
     object->UnlinkObjectIfLinked();
     if (func_ov010_02104368_inline(object, func_ov010_02127be8_inline()) != 0) {
-        func_ov010_02113074(object, record);
+        StartSpinJumpWithParams(object, record);
     } else {
         object->SetCurrentFunc(func_ov010_021278f0_inline(), (s32) record);
     }
@@ -14987,12 +14988,12 @@ BOOL func_ov010_02104f40(SlotPlayer *object, UnkStruct_020fc988 *record) {
 }
 
 BOOL SlotPlayer::func_ov010_02104ea0() {
-    UnkStruct_020fc988 record;
+    SpinJumpStartParams record;
     if ((mUnk_77c & 0x4000) != 0 && mUnk_b84 != 0) {
-        record.mUnk_04 = 0x6000;
-        record.mUnk_08 = 0x1200;
-        record.mUnk_0a = 1;
-        if (func_ov010_02104f40(this, &record) != 0) {
+        record.mJumpSpeed = 0x6000;
+        record.mSpinAnglePerCall = 0x1200;
+        record.mWithSound = 1;
+        if (TryEnterSpinJumpWithParams(this, &record) != 0) {
             StartSoundStacked(data_ov010_02122698[mTableSetIndex], &mPos);
             return 1;
         }
@@ -16100,9 +16101,9 @@ void SlotPlayer::StartApproachTargetPosAndFlag(Vector *b) {
     mTargetPos.x = b->x;
     mTargetPos.y = b->y;
     mTargetPos.z = b->z;
-    mUnk_6d0.mUnk_04.x = b->x;
-    mUnk_6d0.mUnk_04.y = b->y;
-    mUnk_6d0.mUnk_04.z = b->z;
+    mUnk_6d0.mAnchorPos.x = b->x;
+    mUnk_6d0.mAnchorPos.y = b->y;
+    mUnk_6d0.mAnchorPos.z = b->z;
     SetCurrentFunc(func_ov010_02127ca0_inline(), 0);
 }
 
@@ -16110,9 +16111,9 @@ void SlotPlayer::StartApproachTargetPosVerticalOnly(Vector *b) {
     mTargetPos.x = b->x;
     mTargetPos.y = b->y;
     mTargetPos.z = b->z;
-    mUnk_6d0.mUnk_04.x = b->x;
-    mUnk_6d0.mUnk_04.y = b->y;
-    mUnk_6d0.mUnk_04.z = b->z;
+    mUnk_6d0.mAnchorPos.x = b->x;
+    mUnk_6d0.mAnchorPos.y = b->y;
+    mUnk_6d0.mAnchorPos.z = b->z;
     SetCurrentFunc(func_ov010_02127a70_inline(), 0);
 }
 
@@ -16430,22 +16431,22 @@ BOOL SlotPlayer::TryStartPendingDamage() {
 BOOL SlotPlayer::TryStartJump() {
     if (IsJumpKeyPressed() != 0 && (mContactFlags & 2) == 0) {
         if (func_ov010_02104ea0() == 0) {
-            UnkStruct_020fc9f8 record;
-            record.mUnk_08 = 1;
-            record.mUnk_09 = 1;
-            record.mUnk_0a = 0;
-            record.mUnk_0b = 0;
+            JumpStartParams record;
+            record.mWithSound = 1;
+            record.mRefreshChain = 1;
+            record.mForceSpeed = 0;
+            record.mJumpKind = 0;
             if ((mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                 if (func_ov010_021007b4_inline(this, func_ov010_02127fe0_inline()) == 0) {
                     SetCurrentFunc(func_ov010_02128170_inline(), 0);
                 }
                 LaunchJumpFromGround();
             } else if ((mContactFlags & 0x800000) != 0) {
-                record.mUnk_04 = mPowerRecord->mUnk_20;
+                record.mJumpSpeed = mPowerRecord->mUnk_20;
                 SetCurrentFunc(func_ov010_02127fb8_inline(), (s32) &record);
                 mNoGravityTimer = mUnk_7c0;
             } else {
-                record.mUnk_04 = 0;
+                record.mJumpSpeed = 0;
                 SetCurrentFunc(func_ov010_02127f90_inline(), (s32) &record);
             }
         }
@@ -18130,7 +18131,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
         func_ov010_020fd6b8();
     }
     RefreshCarryAnimationBlend();
-    mUnk_6d0.mUnk_21 = 0;
+    mUnk_6d0.mContactThisCall = 0;
     if ((mUnk_77c & 0x80) != 0 || (mUnk_780 & 0x100000) != 0) {
         RefreshInputBits();
     }
@@ -18336,37 +18337,37 @@ Vector ComputeHalfHeightOffset(s32 power) {
     return Vector(0, gPowerTable[power].mRecord->mHeight >> 1, 0);
 }
 
-UnkStruct_020fc9f8::UnkStruct_020fc9f8() {
-    mUnk_04 = 0;
-    mUnk_08 = 1;
-    mUnk_09 = 1;
-    mUnk_0a = 0;
-    mUnk_0b = 0;
+JumpStartParams::JumpStartParams() {
+    mJumpSpeed = 0;
+    mWithSound = 1;
+    mRefreshChain = 1;
+    mForceSpeed = 0;
+    mJumpKind = 0;
 }
 
-UnkStruct_020fc9f8::UnkStruct_020fc9f8(s32 a, u8 b, u8 c, u8 d, s8 e) {
-    mUnk_04 = a;
-    mUnk_08 = b;
-    mUnk_09 = c;
-    mUnk_0a = d;
-    mUnk_0b = e;
+JumpStartParams::JumpStartParams(s32 a, u8 b, u8 c, u8 d, s8 e) {
+    mJumpSpeed = a;
+    mWithSound = b;
+    mRefreshChain = c;
+    mForceSpeed = d;
+    mJumpKind = e;
 }
 
-UnkStruct_020fc9f8::~UnkStruct_020fc9f8() {}
+JumpStartParams::~JumpStartParams() {}
 
-UnkStruct_020fc988::UnkStruct_020fc988() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0a = 1;
+SpinJumpStartParams::SpinJumpStartParams() {
+    mJumpSpeed = 0;
+    mSpinAnglePerCall = 0;
+    mWithSound = 1;
 }
 
-UnkStruct_020fc988::UnkStruct_020fc988(s32 a, s16 b, u8 c) {
-    mUnk_04 = a;
-    mUnk_08 = b;
-    mUnk_0a = c;
+SpinJumpStartParams::SpinJumpStartParams(s32 a, s16 b, u8 c) {
+    mJumpSpeed = a;
+    mSpinAnglePerCall = b;
+    mWithSound = c;
 }
 
-UnkStruct_020fc988::~UnkStruct_020fc988() {}
+SpinJumpStartParams::~SpinJumpStartParams() {}
 
 static inline Unk02020608Fn1 func_ov010_02127a50_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;

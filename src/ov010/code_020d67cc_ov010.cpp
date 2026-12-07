@@ -31,20 +31,20 @@
 
 inline Vector::Vector() {}
 
-u16 data_ov010_02124f58[14] = {0x16, 0x16, 0x19, 0x19, 0x19, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e};
-Unk02124e34 data_ov010_02124e88 = {CreateQuadGrid, 0x145012c, LoadEvfTcloud1BNsbtx};
-Unk02124e34 data_ov010_02124ea0 = {func_ov010_020d7d7c, 0x13a0121, LoadEvfSea1ANsbtx};
-Unk02124e34 data_ov010_02124eac = {func_ov010_020d7d50, 0x13b0122, LoadEvfSea1BNsbtx};
-Unk02124e34 data_ov010_02124ec4 = {func_ov010_020d7d24, 0x13c0123, LoadEvfSnow1ANsbtx};
-Unk02124e34 data_ov010_02124e7c = {func_ov010_020d7cf8, 0x13d0124, LoadEvfSnow1BNsbtx};
-Unk02124e34 data_ov010_02124e34 = {func_ov010_020d7ccc, 0x13e0125, LoadEvfSnow1CNsbtx};
-Unk02124e34 data_ov010_02124ed0 = {func_ov010_020d7ca0, 0x13f0126, LoadEvfSpark1ANsbtx};
-Unk02124e34 data_ov010_02124e40 = {func_ov010_020d7c74, 0x1400127, LoadEvfSpark1BNsbtx};
+u16 gAlphaByKind[14] = {0x16, 0x16, 0x19, 0x19, 0x19, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e};
+Unk02124e34 gTcloudSecondQuadGridRecord = {CreateQuadGrid, 0x145012c, LoadEvfTcloud1BNsbtx};
+Unk02124e34 gSeaFirstQuadGridRecord = {func_ov010_020d7d7c, 0x13a0121, LoadEvfSea1ANsbtx};
+Unk02124e34 gSeaSecondQuadGridRecord = {func_ov010_020d7d50, 0x13b0122, LoadEvfSea1BNsbtx};
+Unk02124e34 gSnowFirstQuadGridRecord = {func_ov010_020d7d24, 0x13c0123, LoadEvfSnow1ANsbtx};
+Unk02124e34 gSnowSecondQuadGridRecord = {func_ov010_020d7cf8, 0x13d0124, LoadEvfSnow1BNsbtx};
+Unk02124e34 gSnowThirdQuadGridRecord = {func_ov010_020d7ccc, 0x13e0125, LoadEvfSnow1CNsbtx};
+Unk02124e34 gSparkFirstQuadGridRecord = {func_ov010_020d7ca0, 0x13f0126, LoadEvfSpark1ANsbtx};
+Unk02124e34 gSparkSecondQuadGridRecord = {func_ov010_020d7c74, 0x1400127, LoadEvfSpark1BNsbtx};
 s16 gQuadWidthByKind[14] = {0x400, 0x400,  0x800,  0x800,  0x800,  0x800,  0x800,
                             0x800, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};
 s16 gRowCountByKind[14] = {7, 7, 7, 5, 5, 5, 4, 4, 1, 1, 4, 4, 4, 4};
-Unk02124e34 data_ov010_02124e64 = {func_ov010_020d7bf0, 0x143012a, LoadEvfTree1BNsbtx};
-Unk02124e34 data_ov010_02124e70 = {func_ov010_020d7bc4, 0x144012b, LoadEvfTcloud1ANsbtx};
+Unk02124e34 gTreeSecondQuadGridRecord = {func_ov010_020d7bf0, 0x143012a, LoadEvfTree1BNsbtx};
+Unk02124e34 gTcloudFirstQuadGridRecord = {func_ov010_020d7bc4, 0x144012b, LoadEvfTcloud1ANsbtx};
 s16 gQuadHeightByKind[14] = {0x400,  0x400, 0x400, 0x800,  0x800,  0x800,  0x1000,
                              0x1000, 0x800, 0x800, 0x1000, 0x1000, 0x1000, 0x1000};
 Unk02124f7cFn gWaveAdvanceFuncs[14] = {
@@ -55,12 +55,12 @@ Unk02124f7cFn gWaveAdvanceFuncs[14] = {
     &ScrollingQuadGrid::AdvanceWaveOffset,    &ScrollingQuadGrid::AdvanceWaveOffset,
     &ScrollingQuadGrid::NopScrollingQuadGrid, &ScrollingQuadGrid::NopScrollingQuadGrid,
     &ScrollingQuadGrid::NopScrollingQuadGrid, &ScrollingQuadGrid::NopScrollingQuadGrid};
-u32 data_ov010_02124e4c[3] = {10, 11, 12};
-Unk02124e34 data_ov010_02124eb8 = {func_ov010_020d7c48, 0x1410128, LoadEvfSpark1CNsbtx};
+u32 gPolygonIds[3] = {10, 11, 12};
+Unk02124e34 gSparkThirdQuadGridRecord = {func_ov010_020d7c48, 0x1410128, LoadEvfSpark1CNsbtx};
 s16 gColumnCountByKind[14] = {7, 7, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4};
-Unk02124e34 data_ov010_02124edc = {func_ov010_020d7da8, 0x1390120, LoadEvfCloud1Nsbtx};
-Unk02124e34 data_ov010_02124e58 = {func_ov010_020d7c1c, 0x1420129, LoadEvfTree1ANsbtx};
-Unk02124e34 data_ov010_02124e94 = {func_ov010_020d7dd4, 0x138011f, LoadEvfHaze1Nsbtx};
+Unk02124e34 gCloudQuadGridRecord = {func_ov010_020d7da8, 0x1390120, LoadEvfCloud1Nsbtx};
+Unk02124e34 gTreeFirstQuadGridRecord = {func_ov010_020d7c1c, 0x1420129, LoadEvfTree1ANsbtx};
+Unk02124e34 gHazeQuadGridRecord = {func_ov010_020d7dd4, 0x138011f, LoadEvfHaze1Nsbtx};
 
 ScrollingQuadGrid *func_ov010_020d7dd4(void) {
     return new ScrollingQuadGrid();
@@ -191,84 +191,84 @@ BOOL LoadEvfTcloud1BNsbtx(void) {
 ScrollingQuadGrid::ScrollingQuadGrid() {}
 
 s32 ScrollingQuadGrid::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1;
+    NNSG3dResFileHeader *textureFile;
     switch (mKindNumber) {
         case 0x11f:
-            v1 = FindSlotFileData(0x6e8);
+            textureFile = FindSlotFileData(0x6e8);
             break;
         case 0x120:
-            v1 = FindSlotFileData(0x6e7);
+            textureFile = FindSlotFileData(0x6e7);
             break;
         case 0x121:
-            v1 = FindSlotFileData(0x6e9);
+            textureFile = FindSlotFileData(0x6e9);
             break;
         case 0x122:
-            v1 = FindSlotFileData(0x6ea);
+            textureFile = FindSlotFileData(0x6ea);
             break;
         case 0x123:
-            v1 = FindSlotFileData(0x6eb);
+            textureFile = FindSlotFileData(0x6eb);
             break;
         case 0x124:
-            v1 = FindSlotFileData(0x6ec);
+            textureFile = FindSlotFileData(0x6ec);
             break;
         case 0x125:
-            v1 = FindSlotFileData(0x6ed);
+            textureFile = FindSlotFileData(0x6ed);
             break;
         case 0x126:
-            v1 = FindSlotFileData(0x6ee);
+            textureFile = FindSlotFileData(0x6ee);
             break;
         case 0x127:
-            v1 = FindSlotFileData(0x6ef);
+            textureFile = FindSlotFileData(0x6ef);
             break;
         case 0x128:
-            v1 = FindSlotFileData(0x6f0);
+            textureFile = FindSlotFileData(0x6f0);
             break;
         case 0x129:
-            v1 = FindSlotFileData(0x6f3);
+            textureFile = FindSlotFileData(0x6f3);
             break;
         case 0x12a:
-            v1 = FindSlotFileData(0x6f4);
+            textureFile = FindSlotFileData(0x6f4);
             break;
         case 0x12b:
-            v1 = FindSlotFileData(0x6f1);
+            textureFile = FindSlotFileData(0x6f1);
             break;
         case 0x12c:
-            v1 = FindSlotFileData(0x6f2);
+            textureFile = FindSlotFileData(0x6f2);
             break;
     }
-    if (v1 == 0) {
+    if (textureFile == 0) {
         return 0;
     }
-    NNSG3dResTex *v2 = NNS_G3dGetTex(v1);
-    if (v2 == 0) {
+    NNSG3dResTex *textureBlock = NNS_G3dGetTex(textureFile);
+    if (textureBlock == 0) {
         return 0;
     }
-    TryReadTextureImageParam(v2, 0, (u32 *) &mTexImageParam);
-    TryReadTexturePaletteBase(v2, 0, (u32 *) &mTexPlttBase);
+    TryReadTextureImageParam(textureBlock, 0, (u32 *) &mTexImageParam);
+    TryReadTexturePaletteBase(textureBlock, 0, (u32 *) &mTexPlttBase);
     mTexImageParam &= ~0xf0000;
     mTexImageParam |= 0x20000;
     mTexImageParam |= 0x10000;
     return 1;
 }
 
-void ScrollingQuadGrid::SetWaveParams(u32 a) {
-    mWaveAnglePerCall = (a & 0xf00000) >> 12;
-    mWaveAmplitude = (a & 0xf000000) >> 12;
+void ScrollingQuadGrid::SetWaveParams(u32 initWord) {
+    mWaveAnglePerCall = (initWord & 0xf00000) >> 12;
+    mWaveAmplitude = (initWord & 0xf000000) >> 12;
 }
 
-void ScrollingQuadGrid::SetTextureOffsetFine(u32 a) {
-    mTextureOffset.mY = a & 0x30000;
-    mTextureOffset.mX = (a & 0xc0000) >> 2;
+void ScrollingQuadGrid::SetTextureOffsetFine(u32 initWord) {
+    mTextureOffset.mY = initWord & 0x30000;
+    mTextureOffset.mX = (initWord & 0xc0000) >> 2;
 }
 
-void ScrollingQuadGrid::SetTextureOffsetCoarse(u32 a) {
-    mTextureOffset.mY = (a & 0x30000) << 2;
-    mTextureOffset.mX = a & 0xc0000;
+void ScrollingQuadGrid::SetTextureOffsetCoarse(u32 initWord) {
+    mTextureOffset.mY = (initWord & 0x30000) << 2;
+    mTextureOffset.mX = initWord & 0xc0000;
 }
 
 s32 ScrollingQuadGrid::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    s32 v2 = gCurrentSlot;
+    u32 initWord = mUnk_08;
+    s32 slot = gCurrentSlot;
     mContainingRectId = GetContainingRectId(&mPos);
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
@@ -284,62 +284,62 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
         case 0x11f:
         default:
             mKind = 11;
-            SetTextureOffsetCoarse(v1);
+            SetTextureOffsetCoarse(initWord);
             break;
         case 0x120:
             mKind = 10;
-            SetTextureOffsetCoarse(v1);
+            SetTextureOffsetCoarse(initWord);
             break;
         case 0x121:
             if (data_02085a84 == 0) {
                 v10 = 0;
             }
             if (v10 == 0) {
-                gTileMapView->ResetBgWaves(v2);
+                gTileMapView->ResetBgWaves(slot);
             }
             mKind = 0;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x122:
             mKind = v10;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x123:
             mKind = 2;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x124:
             mKind = 3;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x125:
             mKind = 4;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x126:
             mKind = 5;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x127:
             mKind = 6;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x128:
             mKind = 7;
-            SetTextureOffsetFine(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetFine(initWord);
+            SetWaveParams(initWord);
             break;
         case 0x129:
             mKind = 8;
-            SetTextureOffsetCoarse(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetCoarse(initWord);
+            SetWaveParams(initWord);
             mDrawOffset.mY = mTextureOffset.mY;
             mDrawOffset.mX = mTextureOffset.mX;
             mTextureOffset.mY = 0;
@@ -347,8 +347,8 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             break;
         case 0x12a:
             mKind = 9;
-            SetTextureOffsetCoarse(v1);
-            SetWaveParams(v1);
+            SetTextureOffsetCoarse(initWord);
+            SetWaveParams(initWord);
             mDrawOffset.mY = mTextureOffset.mY;
             mDrawOffset.mX = mTextureOffset.mX;
             mTextureOffset.mY = 0;
@@ -356,30 +356,30 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             break;
         case 0x12b:
             mKind = 12;
-            SetTextureOffsetCoarse(v1);
+            SetTextureOffsetCoarse(initWord);
             break;
         case 0x12c:
             mKind = 12;
-            SetTextureOffsetCoarse(v1);
+            SetTextureOffsetCoarse(initWord);
             break;
     }
-    u32 v3 = data_ov000_020cacb0;
-    mScrollPerCall.mY = (v1 & 0xf) << 9;
-    if (v1 & 0x10000000) {
+    u32 createCounter = data_ov000_020cacb0;
+    mScrollPerCall.mY = (initWord & 0xf) << 9;
+    if (initWord & 0x10000000) {
         s32 m1 = -1;
         mScrollPerCall.mY = mScrollPerCall.mY * m1;
     }
-    mScrollPerCall.mX = (v1 & 0xf0) << 5;
-    if (v1 & 0x20000000) {
+    mScrollPerCall.mX = (initWord & 0xf0) << 5;
+    if (initWord & 0x20000000) {
         s32 m2 = -1;
         mScrollPerCall.mX = mScrollPerCall.mX * m2;
     }
     s32 m3 = -1;
-    mSlotPosScale.mY = v1 & 0xf00;
+    mSlotPosScale.mY = initWord & 0xf00;
     mSlotPosScale.mY = mSlotPosScale.mY + 0x800;
     mSlotPosScale.mY = mSlotPosScale.mY - 0x1000;
     mSlotPosScale.mY = mSlotPosScale.mY * m3;
-    mSlotPosScale.mX = (v1 & 0xf000) >> 4;
+    mSlotPosScale.mX = (initWord & 0xf000) >> 4;
     mSlotPosScale.mX = mSlotPosScale.mX + 0x800;
     mSlotPosScale.mX = mSlotPosScale.mX - 0x1000;
     mSlotPosScale.mX = mSlotPosScale.mX * m3;
@@ -387,12 +387,12 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mQuadHeight = gQuadHeightByKind[mKind];
     mGridWidth = mQuadWidth * gColumnCountByKind[mKind];
     mGridHeight = mQuadHeight * gRowCountByKind[mKind];
-    s32 t1 = gViewLeft[v2];
+    s32 t1 = gViewLeft[slot];
     mPos.x = MUL_FIXED12_ROUNDED(t1, mSlotPosScale.mX);
-    s32 t2 = -gViewTop[v2];
+    s32 t2 = -gViewTop[slot];
     mPos.y = MUL_FIXED12_ROUNDED(t2, mSlotPosScale.mY);
     mDrawPos.z = 0x3ef000;
-    mDrawPos.z = mDrawPos.z - (v3 << 12);
+    mDrawPos.z = mDrawPos.z - (createCounter << 12);
     mQuadOffset.mX = 0;
     mQuadOffset.mY = 0;
     mScrollPos.mX = 0;
@@ -410,31 +410,31 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     if (v5 == 11 || v5 == 8 || v5 == 9 || (u16) (v5 + 0xfff4) <= 1) {
         mTextureCoordEnd.mX = mTextureCoordEnd.mX >> 1;
     }
-    mWaveAngle = (v1 & 0xc0000000) >> 16;
+    mWaveAngle = (initWord & 0xc0000000) >> 16;
     mWaveOffset = 0;
-    mUnk_480 = data_ov010_02124e4c[v3 & 3];
-    v3 = v3 + 1;
-    mUnk_47c = data_ov010_02124f58[mKind];
+    mPolygonId = gPolygonIds[createCounter & 3];
+    createCounter = createCounter + 1;
+    mAlpha = gAlphaByKind[mKind];
     if (mKind >= 10) {
-        mUnk_47c = (v1 & 0x1f00000) >> 20;
+        mAlpha = (initWord & 0x1f00000) >> 20;
     }
-    data_ov000_020cacb0 = v3;
+    data_ov000_020cacb0 = createCounter;
     s32 v6 = mQuadWidth << 8;
     s32 m4 = -1;
-    s32 v7 = gViewLeft[v2] - mPos.x;
+    s32 v7 = gViewLeft[slot] - mPos.x;
     if (v7 < 0) {
         v7 = v7 * m4;
     }
     while (v7 >= v6) {
         ComputePosX();
-        v7 = gViewLeft[v2] - mPos.x;
+        v7 = gViewLeft[slot] - mPos.x;
         if (v7 < 0) {
             v7 = v7 * m4;
         }
     }
     s32 v8 = mQuadHeight << 8;
     s32 m5 = -1;
-    s32 t4 = gViewTop[v2];
+    s32 t4 = gViewTop[slot];
     s32 w1 = t4 + mPos.y;
     s32 v9 = -w1;
     if (v9 < 0) {
@@ -442,7 +442,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     }
     while (v9 >= v8) {
         ComputePosY();
-        t4 = gViewTop[v2];
+        t4 = gViewTop[slot];
         w1 = t4 + mPos.y;
         v9 = -w1;
         if (v9 < 0) {
@@ -574,7 +574,7 @@ s32 ScrollingQuadGrid::DrawObject() {
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_DIF_AMB = 0xffff;
     reg_G3_SPE_EMI = 0;
-    reg_G3_POLYGON_ATTR = (mUnk_47c << 16) | ((mUnk_480 << 24) | 0x8080);
+    reg_G3_POLYGON_ATTR = (mAlpha << 16) | ((mPolygonId << 24) | 0x8080);
     for (s16 y = 0; y < mGridHeight; y = y + mQuadHeight) {
         for (s16 x = 0; x < mGridWidth; x = x + mQuadWidth) {
             s16 x1 = x + mQuadWidth;

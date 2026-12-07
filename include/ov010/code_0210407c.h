@@ -5,8 +5,8 @@
 #include "main/code_02013c00.h"
 #include "types.h"
 
-class UnkStruct_020fc988;
-class UnkStruct_020fc9f8;
+class SpinJumpStartParams;
+class JumpStartParams;
 
 extern const u32 data_ov010_02122698[];
 
@@ -17,8 +17,8 @@ struct Unk02104d28 {
     /* 0c */ u16 mUnk_0c;
 };
 
-void func_ov010_02113074(SlotPlayer *a, UnkStruct_020fc988 *b);
-void func_ov010_02114274(SlotPlayer *a, UnkStruct_020fc9f8 *b);
+void StartSpinJumpWithParams(SlotPlayer *player, SpinJumpStartParams *params);
+void StartJumpWithParams(SlotPlayer *player, JumpStartParams *params);
 
 s32 func_ov010_021045ec(SlotPlayer *object, s32 argument);
-BOOL func_ov010_02104f40(SlotPlayer *object, UnkStruct_020fc988 *record);
+BOOL TryEnterSpinJumpWithParams(SlotPlayer *object, SpinJumpStartParams *record);

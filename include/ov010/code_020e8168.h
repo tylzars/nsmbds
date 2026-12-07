@@ -3,7 +3,7 @@
 #include "ov000/code_020986e0.h"
 #include "types.h"
 
-class UnkStruct_02126b90;
+class CountdownTimer;
 
 class UnkStruct_02126bf4 : public ReactiveObject {
 public:
@@ -20,10 +20,10 @@ extern const ColliderParams gFifthKindColliderParams;
 extern LineAttachment gModelProjectilePlacement;
 extern TileContact gModelProjectileContact;
 
-UnkStruct_02126b90 *func_ov010_020e9310(void);
+CountdownTimer *CreateCountdownTimer(void);
 
 struct Unk02126b7c {
-    /* 00 */ UnkStruct_02126b90 *(*mUnk_00)(void);
+    /* 00 */ CountdownTimer *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };

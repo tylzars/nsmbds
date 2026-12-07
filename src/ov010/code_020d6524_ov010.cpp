@@ -16,50 +16,50 @@
 
 inline Vector::Vector() {}
 
-Unk02124ca4 data_ov010_02124ca4 = {func_ov010_020d67a0, 0x11d0115, 0};
+Unk02124ca4 gScrollEdgeMarkerRecord = {CreateScrollEdgeMarker, 0x11d0115, 0};
 
-UnkStruct_02124cb8 *func_ov010_020d67a0(void) {
-    return new UnkStruct_02124cb8();
+ScrollEdgeMarker *CreateScrollEdgeMarker(void) {
+    return new ScrollEdgeMarker();
 }
 
-s32 UnkStruct_02124cb8::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    s32 v2 = gCurrentSlot;
-    if (v1 & 0xf0000000) {
-        u8 v3 = v1 & 1;
-        if (v1 & 0x10000000) {
-            v3++;
-            data_ov000_020cad9c[v2] = mPos.x;
+s32 ScrollEdgeMarker::TryInitOnCreate() {
+    u32 initWord = mUnk_08;
+    s32 slot = gCurrentSlot;
+    if (initWord & 0xf0000000) {
+        u8 edgeKind = initWord & 1;
+        if (initWord & 0x10000000) {
+            edgeKind++;
+            data_ov000_020cad9c[slot] = mPos.x;
         }
         if (mUnk_08 & 0x20000000) {
-            data_ov000_020cae14[v2] = 0x10000 - mPos.y;
-            v3 = 4;
+            data_ov000_020cae14[slot] = 0x10000 - mPos.y;
+            edgeKind = 4;
         }
-        data_ov000_020cacac[v2] = v3;
-    } else if (v1 & 0xff0) {
-        s32 v4;
-        AttributeRect a;
-        a.mBottom = -(mPos.y >> 12);
-        s16 b = a.mBottom;
-        b = (s32) b;
-        v4 = (s16) (-data_ov000_020cae70[v2][0] >> 12);
-        a.mTop = b - (s16) (mUnk_08 & 0xff0);
-        if (v4 > a.mTop) {
-            a.mTop = v4;
+        data_ov000_020cacac[slot] = edgeKind;
+    } else if (initWord & 0xff0) {
+        s32 viewTopLimit;
+        AttributeRect attributeRect;
+        attributeRect.mBottom = -(mPos.y >> 12);
+        s16 bottomRow = attributeRect.mBottom;
+        bottomRow = (s32) bottomRow;
+        viewTopLimit = (s16) (-data_ov000_020cae70[slot][0] >> 12);
+        attributeRect.mTop = bottomRow - (s16) (mUnk_08 & 0xff0);
+        if (viewTopLimit > attributeRect.mTop) {
+            attributeRect.mTop = viewTopLimit;
         }
         if (mUnk_08 & 1) {
-            a.mLeft = mPos.x >> 12;
-            a.mFlags = 0x40;
+            attributeRect.mLeft = mPos.x >> 12;
+            attributeRect.mFlags = 0x40;
         } else {
-            a.mRight = mPos.x >> 12;
-            a.mRight += 16;
-            a.mFlags = 0x80;
+            attributeRect.mRight = mPos.x >> 12;
+            attributeRect.mRight += 16;
+            attributeRect.mFlags = 0x80;
         }
-        gTileMapView->ApplyAttributeRect(&a);
-    } else if (v1 & 1) {
-        gTileMapView->InsertSortedScrollEdge(mPos.x, (u16) (v1 & 1), mContainingRectId, v2);
+        gTileMapView->ApplyAttributeRect(&attributeRect);
+    } else if (initWord & 1) {
+        gTileMapView->InsertSortedScrollEdge(mPos.x, (u16) (initWord & 1), mContainingRectId, slot);
     } else {
-        gTileMapView->InsertSortedScrollEdge(mPos.x + 0x10000, (u16) (v1 & 1), mContainingRectId, v2);
+        gTileMapView->InsertSortedScrollEdge(mPos.x + 0x10000, (u16) (initWord & 1), mContainingRectId, slot);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
@@ -67,7 +67,7 @@ s32 UnkStruct_02124cb8::TryInitOnCreate() {
     return 0;
 }
 
-BOOL UnkStruct_02124cb8::AdvanceNormalState() {
+BOOL ScrollEdgeMarker::AdvanceNormalState() {
     this->RequestEndIfOutOfBounds(2);
     return 1;
 }

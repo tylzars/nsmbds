@@ -190,7 +190,7 @@ void CourseScene::InitCourseSetup() {
     InitOverlapFuncs(v13);
     SetHandler(v13);
     func_ov000_020acce4(v13);
-    func_ov010_020ce60c(gSlotEntries[gCurrentSlot]->mUnk_12);
+    ApplyRectLighting(gSlotEntries[gCurrentSlot]->mUnk_12);
     u32 slotMask = func_02020280();
     BOOL v16 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {

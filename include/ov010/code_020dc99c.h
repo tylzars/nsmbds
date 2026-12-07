@@ -132,9 +132,9 @@ public:
     /* 40c */ Unk021261d4Fn mCurrentFunc;
     /* 414 */ Unk021261d4Fn mPrevFunc;
     /* 41c */ ColliderParams mColliderParams;
-    /* 438 */ TileBoundsRecord mUnk_438;
-    /* 444 */ TileBoundsRecord mUnk_444;
-    /* 450 */ FixedTileBoundsRecord mUnk_450;
+    /* 438 */ TileBoundsRecord mUndersideBounds;
+    /* 444 */ TileBoundsRecord mTopBounds;
+    /* 450 */ FixedTileBoundsRecord mSideBounds;
     /* 460 */ u16 mEndTimer;
     /* 462 */ u16 mEndToggleTimer;
     /* 464 */ u16 mEndToggle;

@@ -225,7 +225,7 @@
   0x1d0);` (UnkStruct_02188984::func_ov097_021872d0).
 - `add r1, r4, #140` before `add r0, r0, #4` for a call that takes the address of a member object and a copy -> the
   member's address in two steps after the copy (`T *v = (T *) this; v = (T *) ((u8 *) v + 0x8c);`)
-  (UnkStruct_ov010_02125228::func_ov010_020d9890).
+  (Coin::AdvanceStationary).
 - A second `*p++ = &table[i];` whose pointer step takes the lower register (`add ip, lr, #4` while the table addresses
   take r4 and r5) -> the value in two steps, `T *v = table; v += i; *p++ = v;`
   (PartQuadBar::SetupPartTextureParams).

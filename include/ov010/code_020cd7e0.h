@@ -14,19 +14,19 @@ struct PointValue {
 };
 
 struct Unk02123c88 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
+    /* 00 */ s32 mHalfWidth;
+    /* 04 */ s32 mHeightOffset;
+    /* 08 */ s16 mTiltAngle;
     /* 0a */ s16 mUnk_0a;
 };
 
 struct Unk02123c80 {
-    /* 00 */ UnkStruct_02123cc0 *(*mUnk_00)(void);
+    /* 00 */ CourseCamera *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
 };
 
 struct Unk02123d58 {
-    /* 00 */ UnkStruct_020ce794 *(*mUnk_00)(void);
+    /* 00 */ SceneDriver *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
@@ -70,10 +70,10 @@ public:
     /* 4b9 */ u8 mAlpha;
 };
 
-UnkStruct_02123cc0 *func_ov010_020ce658(void);
-UnkStruct_020ce794 *func_ov010_020ce810(void);
-void func_ov010_020ce60c(u32 a);
-void func_ov010_020ce624(u32 a);
+CourseCamera *CreateCourseCamera(void);
+SceneDriver *CreateSceneDriver(void);
+void ApplyRectLighting(u32 a);
+void ApplyRectLightingIfCurrentSlot(u32 a);
 void SetPointValue(u32 positionX, u32 positionY, u16 value);
 u16 GetPointValue(u32 positionX, u32 positionY);
 void ResetPointValues(void);
@@ -84,9 +84,9 @@ void DrawTransientPool(void);
 extern PointValue gPointValues[32];
 extern s32 data_ov010_02129320;
 extern s32 data_ov010_02129324;
-extern void (UnkStruct_02123cc0::*gCamStateEnterFuncs[])();
-extern void (UnkStruct_02123cc0::*gCamStateUpdateFuncs[])();
-extern Unk02123c80 data_ov010_02123c80;
-extern Unk02123c88 data_ov010_02123c88[4];
-extern Unk02123d58 data_ov010_02123d58;
+extern void (CourseCamera::*gCamStateEnterFuncs[])();
+extern void (CourseCamera::*gCamStateUpdateFuncs[])();
+extern Unk02123c80 gCourseCameraRecord;
+extern Unk02123c88 gCameraLevelParams[4];
+extern Unk02123d58 gSceneDriverRecord;
 extern MtxFx44 data_027e00d0;

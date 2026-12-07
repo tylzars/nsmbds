@@ -3,17 +3,17 @@
 #include "types.h"
 
 struct OamSourceEntry;
-class UnkStruct_02127840;
+class RoundBanner;
 
 extern OamSourceEntry *data_ov052_0215c4c0[3];
 extern OamSourceEntry data_ov052_0215c4ec;
 extern OamSourceEntry data_ov052_0215c50c;
 extern OamSourceEntry *data_ov052_0215c54c[10];
 extern OamSourceEntry data_ov054_0216f6ec;
-typedef void (UnkStruct_02127840::*Unk02127840Fn)(void);
+typedef void (RoundBanner::*Unk02127840Fn)(void);
 
 struct Unk021277d4 {
-    /* 00 */ UnkStruct_02127840 *(*mUnk_00)(void);
+    /* 00 */ RoundBanner *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };

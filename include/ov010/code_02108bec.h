@@ -12,8 +12,8 @@
 #include "types.h"
 
 struct Unk0210c640A;
-class UnkStruct_020fc988;
-class UnkStruct_020fc9f8;
+class SpinJumpStartParams;
+class JumpStartParams;
 struct Unk02110b60A;
 struct Unk02119ed4;
 
@@ -507,8 +507,8 @@ public:
     BOOL func_ov010_0211ecec();
     BOOL AdvanceActionFuncOrDefault(s32 b);
     BOOL SetActionFunc(Unk02020608Fn1 b, s32 c);
-    BOOL AdvanceFall(UnkStruct_020fc9f8 *b);
-    BOOL AdvanceSpinJump(UnkStruct_020fc988 *b);
+    BOOL AdvanceFall(JumpStartParams *b);
+    BOOL AdvanceSpinJump(SpinJumpStartParams *b);
     BOOL AdvanceKnockBack(Unk02110b60A *b);
     void StartDefaultActionAndJump();
     BOOL func_ov010_02119ed4(Unk02119ed4 *record);

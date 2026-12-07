@@ -48,8 +48,8 @@ extern u8 data_ov004_020cccc0[];
 extern u8 data_ov052_0215b5c0[];
 extern u8 data_ov006_020cc5e0[];
 extern u8 data_ov007_020cc620[];
-extern u8 data_ov010_021277d4[];
-extern u8 data_ov010_02126b7c[];
+extern u8 gRoundBannerRecord[];
+extern u8 gCountdownTimerRecord[];
 extern u8 data_ov054_02170820[];
 extern u8 data_ov010_02128458[];
 extern u8 data_ov010_02126be0[];
@@ -96,7 +96,7 @@ extern u8 gViewTopObjectCreatorRecord[];
 extern u8 data_ov080_0217d810[];
 extern u8 data_ov022_0213c548[];
 extern u8 data_ov024_0213f928[];
-extern u8 data_ov010_021251f8[];
+extern u8 gCoinRecord[];
 extern u8 data_ov054_0216d01c[];
 extern u8 gThrowingBrosRecord[];
 extern u8 gHammerBrosRecord[];
@@ -306,8 +306,8 @@ extern u8 data_ov010_02124800[];
 extern u8 data_ov010_021247f4[];
 extern u8 data_ov010_02124944[];
 extern u8 data_ov010_02124938[];
-extern u8 data_ov010_02124b84[];
-extern u8 data_ov010_02124ca4[];
+extern u8 gPathScrollMarkerRecord[];
+extern u8 gScrollEdgeMarkerRecord[];
 extern u8 data_ov054_021702a8[];
 extern u8 data_ov054_021702b4[];
 extern u8 data_ov054_02170290[];
@@ -317,20 +317,20 @@ extern u8 data_ov010_0212492c[];
 extern u8 data_ov010_02124920[];
 extern u8 data_ov054_02170400[];
 extern u8 data_ov054_021703f4[];
-extern u8 data_ov010_02124e94[];
-extern u8 data_ov010_02124edc[];
-extern u8 data_ov010_02124ea0[];
-extern u8 data_ov010_02124eac[];
-extern u8 data_ov010_02124ec4[];
-extern u8 data_ov010_02124e7c[];
-extern u8 data_ov010_02124e34[];
-extern u8 data_ov010_02124ed0[];
-extern u8 data_ov010_02124e40[];
-extern u8 data_ov010_02124eb8[];
-extern u8 data_ov010_02124e58[];
-extern u8 data_ov010_02124e64[];
-extern u8 data_ov010_02124e70[];
-extern u8 data_ov010_02124e88[];
+extern u8 gHazeQuadGridRecord[];
+extern u8 gCloudQuadGridRecord[];
+extern u8 gSeaFirstQuadGridRecord[];
+extern u8 gSeaSecondQuadGridRecord[];
+extern u8 gSnowFirstQuadGridRecord[];
+extern u8 gSnowSecondQuadGridRecord[];
+extern u8 gSnowThirdQuadGridRecord[];
+extern u8 gSparkFirstQuadGridRecord[];
+extern u8 gSparkSecondQuadGridRecord[];
+extern u8 gSparkThirdQuadGridRecord[];
+extern u8 gTreeFirstQuadGridRecord[];
+extern u8 gTreeSecondQuadGridRecord[];
+extern u8 gTcloudFirstQuadGridRecord[];
+extern u8 gTcloudSecondQuadGridRecord[];
 extern u8 data_ov025_02141a50[];
 extern u8 data_ov054_02170084[];
 extern u8 data_ov000_020c9388[];
@@ -346,7 +346,7 @@ extern u8 data_ov009_020db0b0[];
 extern u8 data_ov009_020db134[];
 extern u8 data_ov008_020ee2c8[];
 extern u8 data_ov004_020ccd30[];
-extern u8 data_ov010_02123c80[];
+extern u8 gCourseCameraRecord[];
 extern u8 data_ov008_020e59a8[];
 extern u8 data_ov008_020e58d0[];
 extern u8 data_ov008_020e9520[];
@@ -355,7 +355,7 @@ extern u8 data_ov008_020e9990[];
 extern u8 data_ov008_020e8bec[];
 extern u8 data_ov009_020daadc[];
 extern u8 data_ov008_020e9bf0[];
-extern u8 data_ov010_02123d58[];
+extern u8 gSceneDriverRecord[];
 extern u8 data_ov001_020ceb24[];
 extern u8 data_ov130_021388c4[];
 extern u8 data_ov130_02138954[];
@@ -438,8 +438,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov052_0215b5c0,
                             data_ov006_020cc5e0,
                             data_ov007_020cc620,
-                            data_ov010_021277d4,
-                            data_ov010_02126b7c,
+                            gRoundBannerRecord,
+                            gCountdownTimerRecord,
                             data_ov054_02170820,
                             data_ov010_02128458,
                             data_ov010_02126be0,
@@ -486,7 +486,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov080_0217d810,
                             data_ov022_0213c548,
                             data_ov024_0213f928,
-                            data_ov010_021251f8,
+                            gCoinRecord,
                             data_ov054_0216d01c,
                             gThrowingBrosRecord,
                             gHammerBrosRecord,
@@ -696,8 +696,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_021247f4,
                             data_ov010_02124944,
                             data_ov010_02124938,
-                            data_ov010_02124b84,
-                            data_ov010_02124ca4,
+                            gPathScrollMarkerRecord,
+                            gScrollEdgeMarkerRecord,
                             data_ov054_021702a8,
                             data_ov054_021702b4,
                             data_ov054_02170290,
@@ -707,20 +707,20 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_02124920,
                             data_ov054_02170400,
                             data_ov054_021703f4,
-                            data_ov010_02124e94,
-                            data_ov010_02124edc,
-                            data_ov010_02124ea0,
-                            data_ov010_02124eac,
-                            data_ov010_02124ec4,
-                            data_ov010_02124e7c,
-                            data_ov010_02124e34,
-                            data_ov010_02124ed0,
-                            data_ov010_02124e40,
-                            data_ov010_02124eb8,
-                            data_ov010_02124e58,
-                            data_ov010_02124e64,
-                            data_ov010_02124e70,
-                            data_ov010_02124e88,
+                            gHazeQuadGridRecord,
+                            gCloudQuadGridRecord,
+                            gSeaFirstQuadGridRecord,
+                            gSeaSecondQuadGridRecord,
+                            gSnowFirstQuadGridRecord,
+                            gSnowSecondQuadGridRecord,
+                            gSnowThirdQuadGridRecord,
+                            gSparkFirstQuadGridRecord,
+                            gSparkSecondQuadGridRecord,
+                            gSparkThirdQuadGridRecord,
+                            gTreeFirstQuadGridRecord,
+                            gTreeSecondQuadGridRecord,
+                            gTcloudFirstQuadGridRecord,
+                            gTcloudSecondQuadGridRecord,
                             data_ov025_02141a50,
                             data_ov054_02170084,
                             data_ov000_020c9388,
@@ -736,7 +736,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov009_020db134,
                             data_ov008_020ee2c8,
                             data_ov004_020ccd30,
-                            data_ov010_02123c80,
+                            gCourseCameraRecord,
                             data_ov008_020e59a8,
                             data_ov008_020e58d0,
                             data_ov008_020e9520,
@@ -745,7 +745,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov008_020e8bec,
                             data_ov009_020daadc,
                             data_ov008_020e9bf0,
-                            data_ov010_02123d58,
+                            gSceneDriverRecord,
                             data_ov001_020ceb24,
                             &data_0203d320,
                             data_ov130_021388c4,

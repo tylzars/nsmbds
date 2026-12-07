@@ -579,10 +579,10 @@ BOOL UnkStruct_021261d4::AdvanceFacingEntry() {
 
 void UnkStruct_021261d4::StartSlide() {
     ReactiveObject::StartSlide();
-    mUnk_438.mFlags = mUnk_438.mFlags | 0x2700000;
-    mUnk_444.mFlags = mUnk_444.mFlags | 0x300000;
-    mUnk_450.mFlags = mUnk_450.mFlags | 0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_438, (TileBoundsRecord *) &mUnk_450, 0);
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
+    mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
+    mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x2000, 3);
     mFlags = mFlags | 1;
@@ -595,10 +595,10 @@ void UnkStruct_021261d4::StartSlide() {
 
 void UnkStruct_021261d4::StopSlide() {
     ReactiveObject::StopSlide();
-    mUnk_438.mFlags = mUnk_438.mFlags & ~0x2700000;
-    mUnk_444.mFlags = mUnk_444.mFlags & ~0x300000;
-    mUnk_450.mFlags = mUnk_450.mFlags & ~0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (TileBoundsRecord *) &mUnk_450, 0);
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
+    mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
+    mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
+    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
     mUnk_1d0.mOwnerSlot = -1;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov010_0212615c_inline());
@@ -694,9 +694,9 @@ BOOL UnkStruct_021261d4::AdvanceBeingCarriedState() {
 
 void UnkStruct_021261d4::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
-    mUnk_438.mFlags = mUnk_438.mFlags | 0x2700000;
-    mUnk_444.mFlags = mUnk_444.mFlags | 0x300000;
-    mUnk_450.mFlags = mUnk_450.mFlags | 0x2700000;
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
+    mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
+    mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsHalfRotated != 0) {
@@ -708,9 +708,9 @@ void UnkStruct_021261d4::StartBeingThrown() {
 
 void UnkStruct_021261d4::StopBeingThrown() {
     ReactiveObject::StopBeingThrown();
-    mUnk_438.mFlags = mUnk_438.mFlags & ~0x2700000;
-    mUnk_444.mFlags = mUnk_444.mFlags & ~0x300000;
-    mUnk_450.mFlags = mUnk_450.mFlags & ~0x2700000;
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
+    mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
+    mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
     mUnk_1d0.mOwnerSlot = -1;
 }
 
@@ -726,10 +726,10 @@ s32 UnkStruct_021261d4::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_438 = data_ov010_02121750;
-    mUnk_444 = data_ov010_0212175c;
-    mUnk_450 = data_ov010_02121774;
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (TileBoundsRecord *) &mUnk_450, 0);
+    mUndersideBounds = data_ov010_02121750;
+    mTopBounds = data_ov010_0212175c;
+    mSideBounds = data_ov010_02121774;
+    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
     mUnk_1d0.mPrevPos.mX = mPos.x;
     mColliderParams = data_ov010_02121784;
     mCollider.SetupCollider(this, &mColliderParams, 0);

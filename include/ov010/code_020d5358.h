@@ -8,8 +8,8 @@ class UnkStruct_021246e8;
 class UnkStruct_02124814;
 class UnkStruct_02124958;
 class ScrollZoneMarker;
-class UnkStruct_02124b98;
-class UnkStruct_02124cb8;
+class PathScrollMarker;
+class ScrollEdgeMarker;
 
 UnkStruct_020d5240 *func_ov010_020d5830(void);
 UnkStruct_021246e8 *func_ov010_020d5a98(void);
@@ -21,8 +21,8 @@ UnkStruct_02124958 *func_ov010_020d6140(void);
 UnkStruct_02124958 *func_ov010_020d616c(void);
 UnkStruct_02124958 *func_ov010_020d6198(void);
 ScrollZoneMarker *CreateScrollZoneMarker(void);
-UnkStruct_02124b98 *func_ov010_020d64f8(void);
-UnkStruct_02124cb8 *func_ov010_020d67a0(void);
+PathScrollMarker *CreatePathScrollMarker(void);
+ScrollEdgeMarker *CreateScrollEdgeMarker(void);
 
 struct Unk021245a8 {
     /* 00 */ UnkStruct_020d5240 *(*mUnk_00)(void);
@@ -105,19 +105,19 @@ struct Unk02124a64 {
 extern Unk02124a64 gScrollZoneMarkerRecord;
 
 struct Unk02124b84 {
-    /* 00 */ UnkStruct_02124b98 *(*mUnk_00)(void);
+    /* 00 */ PathScrollMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02124b84 data_ov010_02124b84;
+extern Unk02124b84 gPathScrollMarkerRecord;
 
 struct Unk02124ca4 {
-    /* 00 */ UnkStruct_02124cb8 *(*mUnk_00)(void);
+    /* 00 */ ScrollEdgeMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02124ca4 data_ov010_02124ca4;
+extern Unk02124ca4 gScrollEdgeMarkerRecord;
 
 extern const TileBoundsRecord data_ov010_02121628;

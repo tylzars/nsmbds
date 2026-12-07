@@ -110,7 +110,7 @@ void Pukupuku::func_ov025_0213ebc4() {
         if (mUnk_4bc[i] != 0) {
             Process *v1 = func_0204d6a8(mUnk_4bc[i]);
             if (v1 != 0) {
-                ((UnkStruct_ov010_02125228 *) v1)->func_ov010_020d81dc(mFacing, i);
+                ((Coin *) v1)->StartDropFall(mFacing, i);
             }
         }
     }

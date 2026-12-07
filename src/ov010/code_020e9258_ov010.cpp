@@ -6,13 +6,13 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-Unk02126b7c data_ov010_02126b7c = {func_ov010_020e9310, 0x1a0013, 0};
+Unk02126b7c gCountdownTimerRecord = {CreateCountdownTimer, 0x1a0013, 0};
 
-UnkStruct_02126b90 *func_ov010_020e9310(void) {
-    return new UnkStruct_02126b90();
+CountdownTimer *CreateCountdownTimer(void) {
+    return new CountdownTimer();
 }
 
-s32 UnkStruct_02126b90::TryInitOnCreate() {
+s32 CountdownTimer::TryInitOnCreate() {
     if ((mUnk_08 & 0xf) == 0) {
         mTimer = 200;
     } else {
@@ -21,19 +21,19 @@ s32 UnkStruct_02126b90::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02126b90::AdvanceOnExecute() {
+s32 CountdownTimer::AdvanceOnExecute() {
     if (mTimer != 0) {
         mTimer = mTimer - 1;
     }
     return 1;
 }
 
-s32 UnkStruct_02126b90::DrawObject() {
+s32 CountdownTimer::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02126b90::NotifyEndRequested() {}
+void CountdownTimer::NotifyEndRequested() {}
 
-s32 UnkStruct_02126b90::Release() {
+s32 CountdownTimer::Release() {
     return 1;
 }

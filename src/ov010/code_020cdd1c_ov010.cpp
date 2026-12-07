@@ -21,46 +21,44 @@ static inline Vec3 *func_ov010_020ce46c_inline(Vector *p) {
 
 inline Vector::Vector() {}
 
-Unk02123c80 data_ov010_02123c80 = {func_ov010_020ce658, 0x13c};
+Unk02123c80 gCourseCameraRecord = {CreateCourseCamera, 0x13c};
 s32 data_ov010_02129320;
 s32 data_ov010_02129324;
-Unk02123c88 data_ov010_02123c88[4] = {{0x25555, 0x15000, -0xf00, 0x38},
-                                      {0x25555, 0x15000, -0xf00, 0x38},
-                                      {0x2e555, 0x1c000, -0xf00, 0x2e},
-                                      {0x2e555, 0x1c000, -0xf00, 0x2e}};
-void (UnkStruct_02123cc0::*gCamStateEnterFuncs[2])() = {&UnkStruct_02123cc0::func_ov010_020ce428,
-                                                        &UnkStruct_02123cc0::func_ov010_020ce238};
-void (UnkStruct_02123cc0::*gCamStateUpdateFuncs[2])() = {&UnkStruct_02123cc0::func_ov010_020ce304,
-                                                         &UnkStruct_02123cc0::func_ov010_020ce018};
+Unk02123c88 gCameraLevelParams[4] = {{0x25555, 0x15000, -0xf00, 0x38},
+                                     {0x25555, 0x15000, -0xf00, 0x38},
+                                     {0x2e555, 0x1c000, -0xf00, 0x2e},
+                                     {0x2e555, 0x1c000, -0xf00, 0x2e}};
+void (CourseCamera::*gCamStateEnterFuncs[2])() = {&CourseCamera::NopHandler, &CourseCamera::EnterFollowState};
+void (CourseCamera::*gCamStateUpdateFuncs[2])() = {&CourseCamera::AdvanceViewState, &CourseCamera::AdvanceFollowState};
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 inline UnkStruct_02123d10::~UnkStruct_02123d10() {}
 
-UnkStruct_02123cc0 *func_ov010_020ce658(void) {
-    return new UnkStruct_02123cc0();
+CourseCamera *CreateCourseCamera(void) {
+    return new CourseCamera();
 }
 
-void func_ov010_020ce624(u32 a) {
+void ApplyRectLightingIfCurrentSlot(u32 a) {
     if (a != gCurrentSlot) {
         return;
     }
-    func_ov010_020ce60c(GetObjectBySlot(a)->mContainingRectId);
+    ApplyRectLighting(GetObjectBySlot(a)->mContainingRectId);
 }
 
-void func_ov010_020ce60c(u32 a) {
+void ApplyRectLighting(u32 a) {
     SetLightAndMaterialFromTable(func_0201f0d8(a));
 }
 
-s32 UnkStruct_02123cc0::TryInitOnCreate() {
+s32 CourseCamera::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
-    mUnk_fc.mAngleX = 0;
-    mUnk_fc.mAngleY = 0;
-    mUnk_fc.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
     data_ov010_02129320 = 0;
     data_ov010_02129324 = 0;
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
@@ -71,7 +69,7 @@ s32 UnkStruct_02123cc0::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02123cc0::DrawObject() {
+s32 CourseCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov010_020ce46c_inline(&mCamPos), func_ov010_020ce46c_inline(&mCamUp),
                 func_ov010_020ce46c_inline(&mCamTarget), 1, &mUnk_9c);
@@ -86,96 +84,96 @@ s32 UnkStruct_02123cc0::DrawObject() {
     return UnkStruct_020a3a5c::DrawObject();
 }
 
-s32 UnkStruct_02123cc0::AdvanceOnExecute() {
+s32 CourseCamera::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
     data_02085ab4 = gViewLeft[gCurrentSlot];
     AdvanceState();
     return 1;
 }
 
-void UnkStruct_02123cc0::func_ov010_020ce428() {}
+void CourseCamera::NopHandler() {}
 
-void UnkStruct_02123cc0::func_ov010_020ce304() {
-    s32 k = gCurrentSlot;
-    s32 b = gViewWidth[k];
-    s32 c = gViewHeight[k];
-    s32 d = gViewTop[k];
-    d = (d + 0xfff) & -0x1000;
-    s32 e = gViewLeft[k];
-    s32 g = (e + 0xfff) & -0x1000;
-    d = -(c + d);
-    Vector v = func_ov010_020cdeb0(g, d, 0);
-    func_ov010_02105640_inline(mCamTarget, v.x, v.y, v.z);
-    Vector w;
-    w.x = 0;
-    w.y = 0;
-    w.z = 0x400000;
-    w.x = w.x + v.x;
-    w.y = w.y + v.y;
-    w.z = w.z + v.z;
-    func_ov010_02105640_inline(mCamPos, w.x, w.y, w.z);
-    func_ov010_020cddf4(c, 0, 0, b, gZoom[k]);
+void CourseCamera::AdvanceViewState() {
+    s32 slot = gCurrentSlot;
+    s32 viewWidth = gViewWidth[slot];
+    s32 viewHeight = gViewHeight[slot];
+    s32 focusVertical = gViewTop[slot];
+    focusVertical = (focusVertical + 0xfff) & -0x1000;
+    s32 viewLeft = gViewLeft[slot];
+    s32 alignedLeft = (viewLeft + 0xfff) & -0x1000;
+    focusVertical = -(viewHeight + focusVertical);
+    Vector focus = ComputeWrappedPosition(alignedLeft, focusVertical, 0);
+    func_ov010_02105640_inline(mCamTarget, focus.x, focus.y, focus.z);
+    Vector offset;
+    offset.x = 0;
+    offset.y = 0;
+    offset.z = 0x400000;
+    offset.x = offset.x + focus.x;
+    offset.y = offset.y + focus.y;
+    offset.z = offset.z + focus.z;
+    func_ov010_02105640_inline(mCamPos, offset.x, offset.y, offset.z);
+    SetOrthoProjection(viewHeight, 0, 0, viewWidth, gZoom[slot]);
 }
 
-void UnkStruct_02123cc0::func_ov010_020ce238() {
-    SlotPlayer *p = GetCurrentSlotObject();
-    s32 i = p->ComputeScaleLevel();
-    mUnk_128 = gViewWidth[gCurrentSlot] >> 1;
-    mUnk_12c = data_ov010_02123c88[i].mUnk_00;
-    mUnk_110.x = gViewLeft[gCurrentSlot];
-    mUnk_110.y = gViewTop[gCurrentSlot];
-    mUnk_110.x = mUnk_110.x + mUnk_128;
-    mUnk_110.y = mUnk_110.y + (mUnk_128 * 3) / 4;
-    mUnk_110.y = -mUnk_110.y;
-    mUnk_110.z = p->mPos.z;
-    mUnk_130 = 0;
+void CourseCamera::EnterFollowState() {
+    SlotPlayer *player = GetCurrentSlotObject();
+    s32 scaleLevel = player->ComputeScaleLevel();
+    mHalfWidth = gViewWidth[gCurrentSlot] >> 1;
+    mGoalHalfWidth = gCameraLevelParams[scaleLevel].mHalfWidth;
+    mFocusPos.x = gViewLeft[gCurrentSlot];
+    mFocusPos.y = gViewTop[gCurrentSlot];
+    mFocusPos.x = mFocusPos.x + mHalfWidth;
+    mFocusPos.y = mFocusPos.y + (mHalfWidth * 3) / 4;
+    mFocusPos.y = -mFocusPos.y;
+    mFocusPos.z = player->mPos.z;
+    mTiltAngle = 0;
 }
 
-void UnkStruct_02123cc0::func_ov010_020ce018() {
-    SlotPlayer *p = GetCurrentSlotObject();
-    s32 i = p->ComputeScaleLevel();
+void CourseCamera::AdvanceFollowState() {
+    SlotPlayer *player = GetCurrentSlotObject();
+    s32 scaleLevel = player->ComputeScaleLevel();
     if ((data_ov000_020ca8c0 & 0x2000) == 0) {
-        Vector v;
-        Vector *q = &p->mPos;
-        v.x = q->x;
-        v.y = q->y;
-        v.z = q->z;
-        s16 t = data_ov010_02123c88[i].mUnk_08;
-        v.y = v.y + (data_ov010_02123c88[i].mUnk_04 - 0x1000);
-        mUnk_110.ApproachTarget(&v, 0x110, 0x1000000, 0x100);
-        ApproachTargetValueByFraction(&mUnk_128, mUnk_12c, 0x110, 0x1000000, 0x100);
+        Vector followPos;
+        Vector *playerPosPtr = &player->mPos;
+        followPos.x = playerPosPtr->x;
+        followPos.y = playerPosPtr->y;
+        followPos.z = playerPosPtr->z;
+        s16 tiltTarget = gCameraLevelParams[scaleLevel].mTiltAngle;
+        followPos.y = followPos.y + (gCameraLevelParams[scaleLevel].mHeightOffset - 0x1000);
+        mFocusPos.ApproachTarget(&followPos, 0x110, 0x1000000, 0x100);
+        ApproachTargetValueByFraction(&mHalfWidth, mGoalHalfWidth, 0x110, 0x1000000, 0x100);
         if ((data_ov000_020ca8c0 & 0x200) != 0) {
-            func_020433f8((s16 *) &mUnk_130, t, 0x100);
+            func_020433f8((s16 *) &mTiltAngle, tiltTarget, 0x100);
         }
     }
-    Vector x = func_ov010_020cdeb0(mUnk_110.x, mUnk_110.y, mUnk_110.z);
-    func_ov010_02105640_inline(mCamTarget, x.x, x.y, x.z);
-    Vector w;
-    w.x = 0;
-    w.y = 0;
-    w.z = 0x400000;
-    mUnk_fc.mAngleX = (s16) mUnk_130;
-    mUnk_fc.mAngleY = 0;
-    mUnk_fc.mAngleZ = 0;
-    func_02044774(&data_0208b6e8, mUnk_fc.mAngleX, mUnk_fc.mAngleY, mUnk_fc.mAngleZ);
-    MTX_MultVec43(&w, &data_0208b6e8, &w);
+    Vector focus = ComputeWrappedPosition(mFocusPos.x, mFocusPos.y, mFocusPos.z);
+    func_ov010_02105640_inline(mCamTarget, focus.x, focus.y, focus.z);
+    Vector offset;
+    offset.x = 0;
+    offset.y = 0;
+    offset.z = 0x400000;
+    mRotation.mAngleX = (s16) mTiltAngle;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
+    func_02044774(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
+    MTX_MultVec43(&offset, &data_0208b6e8, &offset);
     data_ov000_020caa54 = data_0208b6e8;
-    w.x = w.x + x.x;
-    w.y = w.y + x.y;
-    w.z = w.z + x.z;
-    func_ov010_02105640_inline(mCamPos, w.x, w.y, w.z);
-    s32 h = (mUnk_128 * 3) / 4;
-    s32 q = mUnk_128;
-    func_ov010_020cddf4(h, -h, -q, q, FX_Div(q, 0x80000));
+    offset.x = offset.x + focus.x;
+    offset.y = offset.y + focus.y;
+    offset.z = offset.z + focus.z;
+    func_ov010_02105640_inline(mCamPos, offset.x, offset.y, offset.z);
+    s32 halfHeight = (mHalfWidth * 3) / 4;
+    s32 halfWidth = mHalfWidth;
+    SetOrthoProjection(halfHeight, -halfHeight, -halfWidth, halfWidth, FX_Div(halfWidth, 0x80000));
 }
 
-void UnkStruct_02123cc0::SetState(s32 a) {
+void CourseCamera::SetState(s32 a) {
     mState = a;
     mStateFunc = gCamStateUpdateFuncs[a];
     mEnterPending = 1;
 }
 
-void UnkStruct_02123cc0::AdvanceState() {
+void CourseCamera::AdvanceState() {
     if (mEnterPending != 0) {
         (this->*gCamStateEnterFuncs[mState])();
         mEnterPending = 0;
@@ -183,30 +181,30 @@ void UnkStruct_02123cc0::AdvanceState() {
     (this->*mStateFunc)();
 }
 
-Vector UnkStruct_02123cc0::func_ov010_020cdeb0(s32 a, s32 b, s32 c) {
-    Vector r;
+Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 depth) {
+    Vector wrapped;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
-        r.x = a & data_02085aa4;
+        wrapped.x = horizontal & data_02085aa4;
         if (data_02085a98 == 2) {
-            s32 k = data_ov000_020cae60[gCurrentSlot][1];
-            if (r.x < k / 2) {
-                r.x = r.x + k;
+            s32 wrapSize = data_ov000_020cae60[gCurrentSlot][1];
+            if (wrapped.x < wrapSize / 2) {
+                wrapped.x = wrapped.x + wrapSize;
             }
         }
-        r.y = b;
-        r.z = 0;
-        data_02085ab0 = r.x - data_ov000_020cae60[gCurrentSlot][1] / 2;
+        wrapped.y = vertical;
+        wrapped.z = 0;
+        data_02085ab0 = wrapped.x - data_ov000_020cae60[gCurrentSlot][1] / 2;
     } else {
-        r.x = a;
-        r.y = b;
-        r.z = c;
+        wrapped.x = horizontal;
+        wrapped.y = vertical;
+        wrapped.z = depth;
     }
-    return r;
+    return wrapped;
 }
 
-void UnkStruct_02123cc0::func_ov010_020cddf4(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 1, 0);
-    G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
+void CourseCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right, s32 zoom) {
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, 0);
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
-    data_ov000_020caa3c = e;
+    data_ov000_020caa3c = zoom;
 }

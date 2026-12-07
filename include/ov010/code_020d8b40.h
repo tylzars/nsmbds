@@ -43,21 +43,21 @@ public:
     /* 55a */ u8 pad_55a[2];
 };
 
-UnkStruct_ov010_02125228 *func_ov010_020d9e58(void);
+Coin *CreateCoin(void);
 
 struct Unk021251f8 {
-    /* 00 */ UnkStruct_ov010_02125228 *(*mUnk_00)(void);
+    /* 00 */ Coin *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
-void func_ov010_020d9cf0(UnkStruct_ov010_02125228 *self, ReactiveObject *a);
+void TakeOnUndersideContact(Coin *self, ReactiveObject *other);
 
-extern Unk02125228Fn data_ov010_021293dc;
-extern Unk02125228Fn data_ov010_021293e4;
-extern Unk02125228Fn data_ov010_021293ec;
-extern Unk02125228Fn data_ov010_021293fc;
-extern Unk02125228Fn data_ov010_02129404;
-extern Unk02125228Fn data_ov010_0212940c;
-extern Unk02125228Fn data_ov010_02129414;
-extern Unk02125228Fn data_ov010_0212941c;
-extern Unk02125228Fn data_ov010_02129424;
+extern Unk02125228Fn gMoveThenFallFuncEntry;
+extern Unk02125228Fn gAngledMoveWithTrailFuncEntry;
+extern Unk02125228Fn gUntilCreatorGoneFuncEntry;
+extern Unk02125228Fn gStraightMoveFuncEntry;
+extern Unk02125228Fn gCollectedThenAddCoinFuncEntry;
+extern Unk02125228Fn gScatterThenSlideFuncEntry;
+extern Unk02125228Fn gScatterFuncEntry;
+extern Unk02125228Fn gStationaryFuncEntry;
+extern Unk02125228Fn gFallToFacingSideFuncEntry;

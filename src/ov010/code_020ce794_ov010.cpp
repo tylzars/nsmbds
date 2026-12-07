@@ -10,7 +10,7 @@
 
 inline Vector::Vector() {}
 
-Unk02123d58 data_ov010_02123d58 = {func_ov010_020ce810, 0x1330145, 0};
+Unk02123d58 gSceneDriverRecord = {CreateSceneDriver, 0x1330145, 0};
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
@@ -47,17 +47,17 @@ s32 ModelObject::DrawObject() {
 
 ModelObject::~ModelObject() {}
 
-UnkStruct_020ce794 *func_ov010_020ce810(void) {
-    return new UnkStruct_020ce794();
+SceneDriver *CreateSceneDriver(void) {
+    return new SceneDriver();
 }
 
-s32 UnkStruct_020ce794::DrawObject() {
+s32 SceneDriver::DrawObject() {
     DrawTransientPool();
     NNS_G3dGeFlushBuffer();
     return 1;
 }
 
-s32 UnkStruct_020ce794::AdvanceOnExecute() {
+s32 SceneDriver::AdvanceOnExecute() {
     RecordAllPairContacts();
     return 1;
 }

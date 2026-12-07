@@ -15,26 +15,26 @@
 
 inline Vector::Vector() {}
 
-Unk02124b84 data_ov010_02124b84 = {func_ov010_020d64f8, 0x11c0114, 0};
+Unk02124b84 gPathScrollMarkerRecord = {CreatePathScrollMarker, 0x11c0114, 0};
 
-UnkStruct_02124b98 *func_ov010_020d64f8(void) {
-    return new UnkStruct_02124b98();
+PathScrollMarker *CreatePathScrollMarker(void) {
+    return new PathScrollMarker();
 }
 
-s32 UnkStruct_02124b98::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    if (v1 & 0x800000) {
+s32 PathScrollMarker::TryInitOnCreate() {
+    u32 initWord = mUnk_08;
+    if (initWord & 0x800000) {
         if (data_ov000_020cacd4[0] == 0) {
-            gTileMapView->StartPathScroll(v1, mContainingRectId);
+            gTileMapView->StartPathScroll(initWord, mContainingRectId);
         }
         return 1;
     }
     if (data_02085a1c != 0) {
-        if (v1 & 0xff000000) {
-            gTileMapView->StartPathScroll(v1, mContainingRectId);
+        if (initWord & 0xff000000) {
+            gTileMapView->StartPathScroll(initWord, mContainingRectId);
         }
-    } else if (!(v1 & 0xff000000)) {
-        gTileMapView->StartPathScroll(v1, mContainingRectId);
+    } else if (!(initWord & 0xff000000)) {
+        gTileMapView->StartPathScroll(initWord, mContainingRectId);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
@@ -42,6 +42,6 @@ s32 UnkStruct_02124b98::TryInitOnCreate() {
     return 0;
 }
 
-s32 UnkStruct_02124b98::AdvanceOnExecute() {
+s32 PathScrollMarker::AdvanceOnExecute() {
     return 1;
 }

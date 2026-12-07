@@ -48,19 +48,19 @@ void func_ov086_0217e8fc(Collider *a, Collider *b) {
             return;
         }
     }
-    UnkStruct_020e91dc *v3 = &v1->mUnk_6d0;
-    v3->mUnk_21 = 1;
+    GuidedByObjectState *v3 = &v1->mUnk_6d0;
+    v3->mContactThisCall = 1;
     Vector *v4 = &v2->mPos;
     Vector *v5 = &v1->mPos;
-    if (func_ov086_0217e8fc_inline(v3->mUnk_20, 0)) {
+    if (func_ov086_0217e8fc_inline(v3->mGuided, 0)) {
         s32 v6 = v5->x - v4->x;
-        v3->mUnk_20 = 1;
-        v3->mUnk_18 = v6;
-        v3->mUnk_1c = 0;
-        v3->mUnk_1e = 10;
-        v3->mUnk_04.x = v4->x;
-        v3->mUnk_04.y = v4->y;
-        v3->mUnk_04.z = v4->z;
+        v3->mGuided = 1;
+        v3->mHorizontalOffset = v6;
+        v3->mAngle = 0;
+        v3->mLiftRemaining = 10;
+        v3->mAnchorPos.x = v4->x;
+        v3->mAnchorPos.y = v4->y;
+        v3->mAnchorPos.z = v4->z;
         if (v6 < 0) {
             v3->mUnk_22 = 1;
         } else {
@@ -68,20 +68,20 @@ void func_ov086_0217e8fc(Collider *a, Collider *b) {
         }
         v1->TryEnterGuidedByObjectState();
     } else {
-        v3->mUnk_1c = v3->mUnk_1c + 0x800;
-        ApproachTargetValueByFraction(&v3->mUnk_18, 0, 0x800, 0x100, 0x2000);
+        v3->mAngle = v3->mAngle + 0x800;
+        ApproachTargetValueByFraction(&v3->mHorizontalOffset, 0, 0x800, 0x100, 0x2000);
     }
-    s32 v7 = v3->mUnk_18;
-    s32 v8 = data_02080304[((u16) v3->mUnk_1c >> 4) * 2 + 1];
+    s32 v7 = v3->mHorizontalOffset;
+    s32 v8 = data_02080304[((u16) v3->mAngle >> 4) * 2 + 1];
     s32 v9 = v4->x;
     s32 v10 = v5->x;
     v5->x = v9 + MUL_FIXED12_ROUNDED(v7, v8);
     if (v5->x - v10 < 0) {
-        v3->mUnk_14 = -0x800;
+        v3->mExitSpeed = -0x800;
     } else {
-        v3->mUnk_14 = 0x800;
+        v3->mExitSpeed = 0x800;
     }
-    if (func_02043398((u16 *) &v3->mUnk_1e) == 0) {
+    if (func_02043398((u16 *) &v3->mLiftRemaining) == 0) {
         v1->mVelocity.y = 0x1000;
     }
 }

@@ -146,7 +146,7 @@ public:
     /* 68c */ MtxFx43 mUnk_68c;
     /* 6bc */ const PowerRecord *mPowerRecord;
     /* 6c0 */ BoundsRect mUnk_6c0;
-    /* 6d0 */ UnkStruct_020e91dc mUnk_6d0;
+    /* 6d0 */ GuidedByObjectState mUnk_6d0;
     /* 6f4 */ ColorApproach mUnk_6f4;
     /* 70c */ ColorApproach mUnk_70c;
     /* 724 */ Vector mUnk_724;

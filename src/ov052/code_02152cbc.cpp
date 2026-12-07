@@ -184,7 +184,7 @@ void CourseScene::InitUpperFileIdSetup() {
     InitOverlapFuncs(v15);
     SetHandler(v15);
     func_ov000_020acce4(v15);
-    func_ov010_020ce60c(gSlotEntries[gCurrentSlot]->mUnk_12);
+    ApplyRectLighting(gSlotEntries[gCurrentSlot]->mUnk_12);
     u32 v17 = func_02020280();
     BOOL v18 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
