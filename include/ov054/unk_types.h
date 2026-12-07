@@ -1183,72 +1183,72 @@ extern OamSourceEntry *data_ov054_0216e298;
 extern OamSourceEntry *data_ov054_0216e29c;
 extern OamSourceEntry *gCellTileEntries[];
 
-class UnkStruct_02160bd4 {
+class CurveBand {
 public:
-    void func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d);
-    s32 func_ov054_02160c0c(PlaneVector *a, PlaneVector *b, PlaneVector *c);
+    void InitDrawParams(u8 a, s32 b, u32 c, s32 d);
+    s32 ComputeOffsetAndRoundedOr(PlaneVector *a, PlaneVector *b, PlaneVector *c);
     BOOL TryLocateTextureById(u32 a);
-    void func_ov054_02160cc4(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, UnkStruct_0200314c *e, s32 f);
-    UnkStruct_0200314c *func_ov054_02160d10(PlaneVector *a, PlaneVector *b, s32 *c, UnkStruct_0200314c *d, s32 e);
+    void BuildPointsAndDraw(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, UnkStruct_0200314c *e, s32 f);
+    UnkStruct_0200314c *RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c, UnkStruct_0200314c *d, s32 e);
     void FlushAndDraw(Vector *a, s32 b);
-    void func_ov054_0216160c(u8 a, s32 b);
-    PlaneVector *func_ov054_02161664(s32 a);
-    void func_ov054_0216171c(s32 a);
-    void func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c);
+    void ResetPointsAndParams(u8 a, s32 b);
+    PlaneVector *RefreshExtendedPoints(s32 a);
+    void RefreshExtendedLengths(s32 a);
+    void Draw(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c);
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ TextureParams mUnk_0c;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
+    /* 00 */ UnkStruct_02018b68 mTexture;
+    /* 08 */ s32 mPrimitiveType;
+    /* 0c */ TextureParams mTextureParams;
+    /* 14 */ s32 mTextureHeight;
+    /* 18 */ u8 mHalfWidth;
     /* 19 */ u8 pad_19[3];
-    /* 1c */ PlaneVector mUnk_1c[9];
-    /* 88 */ s32 mUnk_88[8];
-    /* a8 */ UnkStruct_0200314c mUnk_a8[25];
-    /* 238 */ PlaneVector mUnk_238[4];
-    /* 268 */ PlaneVector mUnk_268[5];
-    /* 2a4 */ s32 mUnk_2a4[3];
-    /* 2b0 */ s32 mUnk_2b0;
-    /* 2b4 */ s32 mUnk_2b4[3];
+    /* 1c */ PlaneVector mCurvePoints[9];
+    /* 88 */ s32 mCurveDistances[8];
+    /* a8 */ UnkStruct_0200314c mBandPoints[25];
+    /* 238 */ PlaneVector mControlPoints[4];
+    /* 268 */ PlaneVector mExtendedPoints[5];
+    /* 2a4 */ s32 mSegmentLengths[3];
+    /* 2b0 */ s32 mLeadingExtendedLength;
+    /* 2b4 */ s32 mExtendedLengths[3];
 };
 
-class UnkStruct_02185938 {
+class ThreePartBandPoint {
 public:
-    UnkStruct_02185938();
-    ~UnkStruct_02185938();
+    ThreePartBandPoint();
+    ~ThreePartBandPoint();
 
-    /* 00 */ PlaneVector mUnk_00;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ s32 mDistance;
+    /* 10 */ u8 mPart;
     /* 11 */ u8 pad_11[3];
 };
 
-class UnkStruct_02161f04 {
+class ThreePartCurveBand {
 public:
-    void func_ov054_02160f00(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, UnkStruct_02185938 *e, s32 f);
-    UnkStruct_02185938 *func_ov054_02160f58(UnkStruct_02185938 *a, UnkStruct_02185938 *b, s32 c);
-    void func_ov054_02161288(UnkStruct_02185938 *a, UnkStruct_02185938 *b);
-    UnkStruct_02185938 *func_ov054_021612c8(PlaneVector *a, PlaneVector *b, s32 *c, UnkStruct_02185938 *d);
-    UnkStruct_02185938 *func_ov054_021614c8(UnkStruct_02185938 *a, PlaneVector *b, UnkStruct_02185938 **c, s32 d);
-    s32 func_ov054_02161540(PlaneVector *a, PlaneVector *b);
+    void BuildPointsAndDraw(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, ThreePartBandPoint *e, s32 f);
+    ThreePartBandPoint *AssignParts(ThreePartBandPoint *a, ThreePartBandPoint *b, s32 c);
+    void InsertGapAt(ThreePartBandPoint *a, ThreePartBandPoint *b);
+    ThreePartBandPoint *RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c, ThreePartBandPoint *d);
+    ThreePartBandPoint *AddPointIfApart(ThreePartBandPoint *a, PlaneVector *b, ThreePartBandPoint **c, s32 d);
+    s32 GetRoundedOffsetOr(PlaneVector *a, PlaneVector *b);
     void FlushAndDraw(Vector *a, s32 b, s32 c);
-    void func_ov054_021617c8();
-    PlaneVector *func_ov054_021617fc(s32 a);
-    void func_ov054_021618b4(s32 a);
-    void func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, UnkStruct_02185938 *c);
-    void func_ov054_02161f04();
+    void ResetPointsAndParams();
+    PlaneVector *RefreshExtendedPoints(s32 a);
+    void RefreshExtendedLengths(s32 a);
+    void Draw(Vector *a, ThreePartBandPoint *b, ThreePartBandPoint *c);
+    void InitPartTextureParams();
     BOOL TryLocateWTutaTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
-    /* 10 */ TextureParams mUnk_10;
-    /* 18 */ TextureParams mUnk_18;
-    /* 20 */ PlaneVector mUnk_20[9];
-    /* 8c */ s32 mUnk_8c[8];
-    /* ac */ UnkStruct_02185938 mUnk_ac[27];
-    /* 2c8 */ PlaneVector mUnk_2c8[4];
-    /* 2f8 */ PlaneVector mUnk_2f8[5];
-    /* 334 */ s32 mUnk_334[3];
-    /* 340 */ s32 mUnk_340;
-    /* 344 */ s32 mUnk_344[3];
+    /* 00 */ UnkStruct_02018b68 mTexture;
+    /* 08 */ TextureParams mFirstPartTextureParams;
+    /* 10 */ TextureParams mSecondPartTextureParams;
+    /* 18 */ TextureParams mThirdPartTextureParams;
+    /* 20 */ PlaneVector mCurvePoints[9];
+    /* 8c */ s32 mCurveDistances[8];
+    /* ac */ ThreePartBandPoint mBandPoints[27];
+    /* 2c8 */ PlaneVector mControlPoints[4];
+    /* 2f8 */ PlaneVector mExtendedPoints[5];
+    /* 334 */ s32 mSegmentLengths[3];
+    /* 340 */ s32 mLeadingExtendedLength;
+    /* 344 */ s32 mExtendedLengths[3];
 };

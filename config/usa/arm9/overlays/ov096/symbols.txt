@@ -1,14 +1,14 @@
-_ZN18UnkStruct_02187ef4D1Ev kind:function(arm,size=0x198) addr:0x02185600 weak
-_ZN18UnkStruct_02187ef4D0Ev kind:function(arm,size=0x1a0) addr:0x02185798 weak
-_ZN18UnkStruct_02185938D1Ev kind:function(arm,size=0x10) addr:0x02185938
-_ZN18UnkStruct_02187ef417DrawThroughPointsEP6Vectori kind:function(arm,size=0x28) addr:0x02185948
-_ZN18UnkStruct_02187ef416SetSegmentLengthEii kind:function(arm,size=0xc) addr:0x02185970
-_ZN18UnkStruct_02187ef414SetPointOffsetEP11PlaneVectori kind:function(arm,size=0x1c) addr:0x0218597c
-_ZN18UnkStruct_02187ef421ResetPointsAndLengthsEv kind:function(arm,size=0x18) addr:0x02185998
-_ZN18UnkStruct_02187ef426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x021859b0
-_Z19func_ov096_021859c8v kind:function(arm,size=0x18) addr:0x021859c8
-_Z19func_ov096_021859e0v kind:function(arm,size=0x198) addr:0x021859e0
-_ZN18UnkStruct_02185938C1Ev kind:function(arm,size=0x10) addr:0x02185b78
+_ZN5WTutaD1Ev kind:function(arm,size=0x198) addr:0x02185600 weak
+_ZN5WTutaD0Ev kind:function(arm,size=0x1a0) addr:0x02185798 weak
+_ZN18ThreePartBandPointD1Ev kind:function(arm,size=0x10) addr:0x02185938
+_ZN5WTuta17DrawThroughPointsEP6Vectori kind:function(arm,size=0x28) addr:0x02185948
+_ZN5WTuta16SetSegmentLengthEii kind:function(arm,size=0xc) addr:0x02185970
+_ZN5WTuta14SetPointOffsetEP11PlaneVectori kind:function(arm,size=0x1c) addr:0x0218597c
+_ZN5WTuta21ResetPointsAndLengthsEv kind:function(arm,size=0x18) addr:0x02185998
+_ZN5WTuta26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x021859b0
+_Z13LoadWTutaFilev kind:function(arm,size=0x18) addr:0x021859c8
+_Z11CreateWTutav kind:function(arm,size=0x198) addr:0x021859e0
+_ZN18ThreePartBandPointC1Ev kind:function(arm,size=0x10) addr:0x02185b78
 _ZN7Kuruma4D1Ev kind:function(arm,size=0xec) addr:0x02185b88 weak
 _ZN7Kuruma4D0Ev kind:function(arm,size=0xf4) addr:0x02185c74 weak
 _ZN18UnkStruct_02185d68D1Ev kind:function(arm,size=0x34) addr:0x02185d68 weak
@@ -60,7 +60,7 @@ _ZN6Barrel14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0x118) addr:0x02187d0
 _ZN6Barrel26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x02187e20
 _Z15LoadBarrelNsbmdv kind:function(arm,size=0x24) addr:0x02187e58
 _Z19func_ov096_02187e7cv kind:function(arm,size=0x48) addr:0x02187e7c
-data_ov096_02187ee0 kind:data(any) addr:0x02187ee0 ambiguous
+gWTutaRecord kind:data(any) addr:0x02187ee0 ambiguous
 @4707 kind:data(any) addr:0x02188010 local
 @4643 kind:data(any) addr:0x02188018 local
 @4673 kind:data(any) addr:0x02188020 local
@@ -96,6 +96,6 @@ _ZGVv3$4441 kind:bss addr:0x02188344 local
 @4552 kind:bss addr:0x02188354 local
 v3$4441 kind:bss addr:0x02188360 local
 v2$4549 kind:bss addr:0x02188370 local
-_ZTV18UnkStruct_02187ef4 kind:data(word[73]) addr:0x02187eec
+_ZTV5WTuta kind:data(word[73]) addr:0x02187eec
 _ZTV7Kuruma4 kind:data(word[69]) addr:0x0218804c
 _ZTV6Barrel kind:data(word[69]) addr:0x02188214

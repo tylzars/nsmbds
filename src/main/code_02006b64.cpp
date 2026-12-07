@@ -118,7 +118,7 @@ extern u8 data_ov010_02126408[];
 extern u8 data_ov010_02126414[];
 extern u8 gFlagToggleBlockRecord[];
 extern u8 gEntranceColliderRecord[];
-extern u8 data_ov056_02175484[];
+extern u8 gFireBrosRecord[];
 extern u8 gBoomerangBrosRecord[];
 extern u8 data_ov027_0213cd18[];
 extern u8 data_ov036_02143770[];
@@ -227,7 +227,7 @@ extern u8 data_ov090_02185230[];
 extern u8 data_ov090_02185350[];
 extern u8 data_ov090_02184db8[];
 extern u8 data_ov107_0218a870[];
-extern u8 data_ov096_02187ee0[];
+extern u8 gWTutaRecord[];
 extern u8 data_ov088_021822e0[];
 extern u8 data_ov118_02190034[];
 extern u8 data_ov116_0218efc0[];
@@ -508,7 +508,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_02126414,
                             gFlagToggleBlockRecord,
                             gEntranceColliderRecord,
-                            data_ov056_02175484,
+                            gFireBrosRecord,
                             gBoomerangBrosRecord,
                             data_ov027_0213cd18,
                             data_ov036_02143770,
@@ -617,7 +617,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov090_02185350,
                             data_ov090_02184db8,
                             data_ov107_0218a870,
-                            data_ov096_02187ee0,
+                            gWTutaRecord,
                             data_ov088_021822e0,
                             data_ov118_02190034,
                             data_ov116_0218efc0,

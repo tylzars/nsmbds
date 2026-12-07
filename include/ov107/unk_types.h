@@ -20,7 +20,7 @@ struct Unk0218a3b0A {
     /* 1c */ u32 pad_1c : 4;
 };
 
-BOOL func_ov054_02160ca8(u32 a);
+BOOL LoadTextureById(u32 a);
 s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern Unk021899e0Fn data_ov107_0218a9a0[2];
@@ -48,7 +48,7 @@ public:
     void RefreshAmplitudeFromRider();
     s32 AdvanceFixedAmplitude();
 
-    /* 3f4 */ UnkStruct_02160bd4 mRopeDrawer;
+    /* 3f4 */ CurveBand mRopeDrawer;
     /* 6b4 */ UnkStruct_02019c88 mSegmentChain;
     /* 720 */ s32 mTotalLength;
     /* 724 */ s32 mFirstLength;

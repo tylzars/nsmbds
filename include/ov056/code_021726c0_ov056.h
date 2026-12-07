@@ -8,5 +8,5 @@ class Process;
 void AllKindsWriteNodeRotationY(NNSG3dRS *renderState);
 BOOL AllKindsLoadFilesAndTexPlttBase(void);
 Process *CreateBoomerangBros(void);
-Process *func_ov056_02173bd8(void);
+Process *CreateFireBros(void);
 Process *CreateThrowingBros(void);

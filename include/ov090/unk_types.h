@@ -29,7 +29,7 @@ extern Unk02184dccFn data_ov090_021855e8;
 extern const u32 data_ov090_02184bc8[];
 extern const TileBoundsRecord data_ov090_02184bd0;
 
-BOOL func_ov054_02160ca8(u32 a);
+BOOL LoadTextureById(u32 a);
 
 class UnkStruct_0217db60 {
 public:

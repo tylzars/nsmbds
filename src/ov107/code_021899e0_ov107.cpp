@@ -15,16 +15,16 @@ Process *CreatePendulumChain() {
 }
 
 void PendulumChain::ResetPointsAndLengths() {
-    mRopeDrawer.func_ov054_0216160c(4, 0x8000);
+    mRopeDrawer.ResetPointsAndParams(4, 0x8000);
 }
 
 void PendulumChain::SetPointOffset(UnkStruct_020030d8 *a, s32 b) {
-    mRopeDrawer.mUnk_238[b].mX = a->mX;
-    mRopeDrawer.mUnk_238[b].mY = a->mY;
+    mRopeDrawer.mControlPoints[b].mX = a->mX;
+    mRopeDrawer.mControlPoints[b].mY = a->mY;
 }
 
 void PendulumChain::SetSegmentLength(s32 a, s32 b) {
-    mRopeDrawer.mUnk_2a4[b] = a;
+    mRopeDrawer.mSegmentLengths[b] = a;
 }
 
 void PendulumChain::DrawThroughPoints(Vector *a, s32 b) {
@@ -313,7 +313,7 @@ void PendulumChain::UpdateSegmentLengths(s32 deepestRider) {
 }
 
 BOOL LoadPendulumChainRopeNsbtx() {
-    func_ov054_02160ca8(0x5c2);
+    LoadTextureById(0x5c2);
     return TRUE;
 }
 

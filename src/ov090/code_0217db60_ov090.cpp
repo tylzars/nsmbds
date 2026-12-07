@@ -78,11 +78,11 @@ void UnkStruct_0217e0a8::func_ov090_0217df68(s32 a) {
 }
 
 BOOL func_ov090_0217df5c(u32 a) {
-    return func_ov054_02160ca8(a);
+    return LoadTextureById(a);
 }
 
 BOOL UnkStruct_0217de10::func_ov090_0217df50(u32 a) {
-    return ((UnkStruct_02160bd4 *) this)->TryLocateTextureById(a);
+    return ((CurveBand *) this)->TryLocateTextureById(a);
 }
 
 void UnkStruct_0217de10::func_ov090_0217dea4(s32 a) {
@@ -107,12 +107,12 @@ void UnkStruct_0217de10::func_ov090_0217de58(s32 a, u8 b, s32 c, u16 d) {
     func_ov090_0217dea4(d);
     mUnk_138[1].mX = 0;
     mUnk_138[1].mY = 0;
-    ((UnkStruct_02160bd4 *) this)->func_ov054_02160bd4(b, c, 0, 3);
+    ((CurveBand *) this)->InitDrawParams(b, c, 0, 3);
 }
 
 void UnkStruct_0217de10::func_ov090_0217de10(Vector *a, s32 b) {
     func_ov090_0217dea4(b);
-    ((UnkStruct_02160bd4 *) this)->func_ov054_02160cc4(a, mUnk_138, mUnk_138 + 3, &mUnk_15c, mUnk_0a8, 0);
+    ((CurveBand *) this)->BuildPointsAndDraw(a, mUnk_138, mUnk_138 + 3, &mUnk_15c, mUnk_0a8, 0);
 }
 
 void func_ov090_0217ddf4(u32 a) {

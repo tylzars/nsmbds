@@ -72,10 +72,10 @@ public:
     /* 5ab */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_02173c9c : public ThrowingBros {
+class FireBros : public ThrowingBros {
 public:
-    UnkStruct_02173c9c() {}
-    virtual ~UnkStruct_02173c9c() {}
+    FireBros() {}
+    virtual ~FireBros() {}
 };
 
 class BoomerangBros : public ThrowingBros {

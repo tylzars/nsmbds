@@ -17,24 +17,24 @@
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
 
-extern "C" const s32 data_ov054_0216c230[3] = {0, -65536, -65536};
+extern "C" const s32 gPartTextureOffsets[3] = {0, -65536, -65536};
 
 void LoadWTutaNsbtx(void) {
     func_02009c64(0x609, 0);
 }
 
-BOOL UnkStruct_02161f04::TryLocateWTutaTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x609)) != 0;
+BOOL ThreePartCurveBand::TryLocateWTutaTexture() {
+    return mTexture.LocateTexture(FindSlotFileData(0x609)) != 0;
 }
 
-void UnkStruct_02161f04::func_ov054_02161f04() {
-    WriteTextureParams(&mUnk_00, &mUnk_08, 0, 0, 0);
-    WriteTextureParams(&mUnk_00, &mUnk_10, 0x10000, 1, 1);
-    WriteTextureParams(&mUnk_00, &mUnk_18, 0, 2, 2);
+void ThreePartCurveBand::InitPartTextureParams() {
+    WriteTextureParams(&mTexture, &mFirstPartTextureParams, 0, 0, 0);
+    WriteTextureParams(&mTexture, &mSecondPartTextureParams, 0x10000, 1, 1);
+    WriteTextureParams(&mTexture, &mThirdPartTextureParams, 0, 2, 2);
 }
 
-void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, UnkStruct_02185938 *c) {
-    UnkStruct_02185938 *v2;
+void ThreePartCurveBand::Draw(Vector *a, ThreePartBandPoint *b, ThreePartBandPoint *c) {
+    ThreePartBandPoint *v2;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -50,7 +50,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         return;
     }
     PlaneVector v1;
-    v1 = ComputePairDifference(&v2->mUnk_00, &b->mUnk_00.mX);
+    v1 = ComputePairDifference(&v2->mPos, &b->mPos.mX);
     {
         Vector v3(*a);
         v3.x += 0x800;
@@ -61,12 +61,12 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
     reg_G3_MTX_TRANS = -0x8000;
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_MODE = 2;
-    v4 = b->mUnk_10;
-    v5 = b->mUnk_0c;
-    SetTexImageParamAndPlttBase(&mUnk_08 + v4);
-    v6 = data_ov054_0216c230[v4];
+    v4 = b->mPart;
+    v5 = b->mDistance;
+    SetTexImageParamAndPlttBase(&mFirstPartTextureParams + v4);
+    v6 = gPartTextureOffsets[v4];
     reg_G3_BEGIN_VTXS = 2;
-    v7 = b->mUnk_0c - v5;
+    v7 = b->mDistance - v5;
     v8 = FX_Atan2Idx(v1.mY, v1.mX);
     unsigned long v9;
     unsigned long v10;
@@ -79,7 +79,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         v12.mY <<= 4;
         u32 v13;
         {
-            PlaneVector v14 = ComputeSum(b->mUnk_00, &v12.mX);
+            PlaneVector v14 = ComputeSum(b->mPos, &v12.mX);
             v13 = (u16) (s16) (v7 >> 8);
             v38 = v14.mX >> 6;
             v39 = v14.mY >> 6;
@@ -90,7 +90,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
             reg_G3_VTX_16 = 0;
         }
         {
-            PlaneVector v16 = ComputePairDifference(&b->mUnk_00, &v12.mX);
+            PlaneVector v16 = ComputePairDifference(&b->mPos, &v12.mX);
             v38 = v16.mX >> 6;
             v39 = v16.mY >> 6;
             u32 v17 = (u16) v38 | ((u16) v39 << 16);
@@ -102,8 +102,8 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
     b = v2 + 1;
     v2 += 2;
     for (; v2 < c; v2++) {
-        v1 = ComputePairDifference(&v2->mUnk_00, &b->mUnk_00.mX);
-        s32 v19 = b->mUnk_0c - v5;
+        v1 = ComputePairDifference(&v2->mPos, &b->mPos.mX);
+        s32 v19 = b->mDistance - v5;
         u16 v20 = FX_Atan2Idx(v1.mY, v1.mX);
         s32 v21 = (u16) (s16) (v8 + (s16) ((((s16) ((s16) v20 - v8)) >> 1) + 0x4000)) >> 4;
         PlaneVector v22;
@@ -116,7 +116,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         u32 v24;
         u32 v25;
         {
-            PlaneVector v26 = ComputeSum(b->mUnk_00, &v22.mX);
+            PlaneVector v26 = ComputeSum(b->mPos, &v22.mX);
             v25 = (u16) (s16) (v19 >> 8);
             v40 = v26.mX >> 6;
             v41 = v26.mY >> 6;
@@ -124,20 +124,20 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
             reg_G3_VTX_XY = (u16) v40 | ((u16) v41 << 16);
         }
         {
-            PlaneVector v27 = ComputePairDifference(&b->mUnk_00, &v22.mX);
+            PlaneVector v27 = ComputePairDifference(&b->mPos, &v22.mX);
             v38 = v27.mX >> 6;
             v39 = v27.mY >> 6;
             reg_G3_TEXCOORD = v10 | v25;
             v24 = (u16) v38 | ((u16) v39 << 16);
             reg_G3_VTX_XY = v24;
         }
-        s32 v28 = b->mUnk_10;
+        s32 v28 = b->mPart;
         if (v28 != v4) {
             v4 = v28;
             reg_G3_END_VTXS = 0;
-            SetTexImageParamAndPlttBase(&mUnk_08 + v4);
-            s32 v29 = data_ov054_0216c230[v4];
-            v5 = b->mUnk_0c;
+            SetTexImageParamAndPlttBase(&mFirstPartTextureParams + v4);
+            s32 v29 = gPartTextureOffsets[v4];
+            v5 = b->mDistance;
             v9 = (u16) (s16) (v29 >> 8) << 16;
             v10 = (u16) (s16) ((v29 + 0x40000) >> 8) << 16;
             reg_G3_BEGIN_VTXS = 2;
@@ -150,7 +150,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         v8 = v20;
     }
     {
-        s32 v37 = b->mUnk_0c - v5;
+        s32 v37 = b->mDistance - v5;
         s32 v30 = (u16) (s16) ((s16) v8 + 0x4000) >> 4;
         PlaneVector v31;
         v31.mX = data_02080304[v30 * 2 + 1];
@@ -159,7 +159,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         v31.mY <<= 4;
         u32 v32;
         {
-            PlaneVector v33 = ComputeSum(b->mUnk_00, &v31.mX);
+            PlaneVector v33 = ComputeSum(b->mPos, &v31.mX);
             v32 = (u16) (s16) (v37 >> 8);
             v38 = v33.mX >> 6;
             v39 = v33.mY >> 6;
@@ -168,7 +168,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
             reg_G3_VTX_XY = v34;
         }
         {
-            PlaneVector v35 = ComputePairDifference(&b->mUnk_00, &v31.mX);
+            PlaneVector v35 = ComputePairDifference(&b->mPos, &v31.mX);
             v38 = v35.mX >> 6;
             v39 = v35.mY >> 6;
             u32 v36 = (u16) v38 | ((u16) v39 << 16);
@@ -179,125 +179,125 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_02161f04::func_ov054_021618b4(s32 a) {
-    s32 *v4 = &mUnk_340;
-    s32 *v1 = v4 + 1;
-    mUnk_340 = 0;
-    s32 *v2 = mUnk_334;
-    s32 *v3 = v1 + a - 1;
+void ThreePartCurveBand::RefreshExtendedLengths(s32 count) {
+    s32 *leading = &mLeadingExtendedLength;
+    s32 *write = leading + 1;
+    mLeadingExtendedLength = 0;
+    s32 *source = mSegmentLengths;
+    s32 *copyEnd = write + count - 1;
     do {
-        *v1++ = *v2++;
-    } while (v1 < v3);
-    v1[-1] = v1[-1] << 1;
+        *write++ = *source++;
+    } while (write < copyEnd);
+    write[-1] = write[-1] << 1;
 }
 
-PlaneVector *UnkStruct_02161f04::func_ov054_021617fc(s32 a) {
-    PlaneVector *v1 = mUnk_2f8;
-    PlaneVector *v2 = mUnk_2c8;
-    PlaneVector *v3 = v1 + 1;
-    v1->mX = v2->mX;
-    PlaneVector *v4 = v3 + a - 1;
-    v1->mY = v2->mY;
+PlaneVector *ThreePartCurveBand::RefreshExtendedPoints(s32 count) {
+    PlaneVector *extended = mExtendedPoints;
+    PlaneVector *control = mControlPoints;
+    PlaneVector *write = extended + 1;
+    extended->mX = control->mX;
+    PlaneVector *copyEnd = write + count - 1;
+    extended->mY = control->mY;
     do {
-        *v3++ = *v2++;
-    } while (v3 < v4);
-    PlaneVector v5 = ComputePairDifference(v2, &v2[-1].mX);
-    v5.mX = v5.mX << 1;
-    v5.mY = v5.mY << 1;
-    PlaneVector v6 = ComputeSum(v5, &v2[-1].mX);
-    v3->mX = v6.mX;
-    v3->mY = v6.mY;
-    return v3 + 1;
+        *write++ = *control++;
+    } while (write < copyEnd);
+    PlaneVector lastDifference = ComputePairDifference(control, &control[-1].mX);
+    lastDifference.mX = lastDifference.mX << 1;
+    lastDifference.mY = lastDifference.mY << 1;
+    PlaneVector mirrored = ComputeSum(lastDifference, &control[-1].mX);
+    write->mX = mirrored.mX;
+    write->mY = mirrored.mY;
+    return write + 1;
 }
 
-void UnkStruct_02161f04::func_ov054_021617c8() {
-    MIi_CpuClear32(0, mUnk_2c8, 0x30);
-    MIi_CpuClear32(0, mUnk_334, 12);
-    func_ov054_02161f04();
+void ThreePartCurveBand::ResetPointsAndParams() {
+    MIi_CpuClear32(0, mControlPoints, 0x30);
+    MIi_CpuClear32(0, mSegmentLengths, 12);
+    InitPartTextureParams();
 }
 
-void UnkStruct_02161f04::FlushAndDraw(Vector *a, s32 b, s32 c) {
-    func_ov054_021618b4(c);
-    PlaneVector *v1 = func_ov054_021617fc(c);
+void ThreePartCurveBand::FlushAndDraw(Vector *pos, s32 totalLength, s32 pointCount) {
+    RefreshExtendedLengths(pointCount);
+    PlaneVector *pointsEnd = RefreshExtendedPoints(pointCount);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    func_ov054_02160f00(a, mUnk_2f8, v1, &mUnk_340, mUnk_ac, b);
+    BuildPointsAndDraw(pos, mExtendedPoints, pointsEnd, &mLeadingExtendedLength, mBandPoints, totalLength);
 }
 
-void UnkStruct_02160bd4::func_ov054_0216171c(s32 a) {
-    s32 *v4 = &mUnk_2b0;
-    s32 *v1 = v4 + 1;
-    mUnk_2b0 = 0;
-    s32 *v2 = mUnk_2a4;
-    s32 *v3 = v1 + a - 1;
+void CurveBand::RefreshExtendedLengths(s32 count) {
+    s32 *leading = &mLeadingExtendedLength;
+    s32 *write = leading + 1;
+    mLeadingExtendedLength = 0;
+    s32 *source = mSegmentLengths;
+    s32 *copyEnd = write + count - 1;
     do {
-        *v1++ = *v2++;
-    } while (v1 < v3);
-    v1[-1] = v1[-1] << 1;
+        *write++ = *source++;
+    } while (write < copyEnd);
+    write[-1] = write[-1] << 1;
 }
 
-PlaneVector *UnkStruct_02160bd4::func_ov054_02161664(s32 a) {
-    PlaneVector *v1 = mUnk_268;
-    PlaneVector *v2 = mUnk_238;
-    PlaneVector *v3 = v1 + 1;
-    v1->mX = v2->mX;
-    PlaneVector *v4 = v3 + a - 1;
-    v1->mY = v2->mY;
+PlaneVector *CurveBand::RefreshExtendedPoints(s32 count) {
+    PlaneVector *extended = mExtendedPoints;
+    PlaneVector *control = mControlPoints;
+    PlaneVector *write = extended + 1;
+    extended->mX = control->mX;
+    PlaneVector *copyEnd = write + count - 1;
+    extended->mY = control->mY;
     do {
-        *v3++ = *v2++;
-    } while (v3 < v4);
-    PlaneVector v5 = ComputePairDifference(v2, &v2[-1].mX);
-    v5.mX = v5.mX << 1;
-    v5.mY = v5.mY << 1;
-    PlaneVector v6 = ComputeSum(v5, &v2[-1].mX);
-    v3->mX = v6.mX;
-    v3->mY = v6.mY;
-    return v3 + 1;
+        *write++ = *control++;
+    } while (write < copyEnd);
+    PlaneVector lastDifference = ComputePairDifference(control, &control[-1].mX);
+    lastDifference.mX = lastDifference.mX << 1;
+    lastDifference.mY = lastDifference.mY << 1;
+    PlaneVector mirrored = ComputeSum(lastDifference, &control[-1].mX);
+    write->mX = mirrored.mX;
+    write->mY = mirrored.mY;
+    return write + 1;
 }
 
-void UnkStruct_02160bd4::func_ov054_0216160c(u8 a, s32 b) {
-    MIi_CpuClear32(0, mUnk_238, 0x30);
-    MIi_CpuClear32(0, mUnk_2a4, 12);
-    func_ov054_02160bd4(a, b, 0x10000, 2);
+void CurveBand::ResetPointsAndParams(u8 halfWidth, s32 textureHeight) {
+    MIi_CpuClear32(0, mControlPoints, 0x30);
+    MIi_CpuClear32(0, mSegmentLengths, 12);
+    InitDrawParams(halfWidth, textureHeight, 0x10000, 2);
 }
 
-void UnkStruct_02160bd4::FlushAndDraw(Vector *a, s32 b) {
-    func_ov054_0216171c(b);
-    PlaneVector *v1 = func_ov054_02161664(b);
+void CurveBand::FlushAndDraw(Vector *pos, s32 pointCount) {
+    RefreshExtendedLengths(pointCount);
+    PlaneVector *pointsEnd = RefreshExtendedPoints(pointCount);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    func_ov054_02160cc4(a, mUnk_268, v1, &mUnk_2b0, mUnk_a8, 0);
+    BuildPointsAndDraw(pos, mExtendedPoints, pointsEnd, &mLeadingExtendedLength, mBandPoints, 0);
 }
 
-s32 UnkStruct_02161f04::func_ov054_02161540(PlaneVector *a, PlaneVector *b) {
-    PlaneVector v1 = ComputePairDifference(b, &a->mX);
-    v1.mX += 0x80;
-    v1.mX >>= 8;
-    v1.mY += 0x80;
-    v1.mY >>= 8;
-    return v1.mX | v1.mY;
+s32 ThreePartCurveBand::GetRoundedOffsetOr(PlaneVector *start, PlaneVector *end) {
+    PlaneVector difference = ComputePairDifference(end, &start->mX);
+    difference.mX += 0x80;
+    difference.mX >>= 8;
+    difference.mY += 0x80;
+    difference.mY >>= 8;
+    return difference.mX | difference.mY;
 }
 
-UnkStruct_02185938 *UnkStruct_02161f04::func_ov054_021614c8(UnkStruct_02185938 *a, PlaneVector *b,
-                                                            UnkStruct_02185938 **c, s32 d) {
-    if (*c == 0) {
-        a->mUnk_00.mX = b->mX;
-        a->mUnk_00.mY = b->mY;
-        *c = a;
-        a->mUnk_0c = d;
-        a++;
-    } else if (func_ov054_02161540(b, &(*c)->mUnk_00) != 0) {
-        a->mUnk_00.mX = b->mX;
-        a->mUnk_00.mY = b->mY;
-        *c = a;
-        a->mUnk_0c = d;
-        a++;
+ThreePartBandPoint *ThreePartCurveBand::AddPointIfApart(ThreePartBandPoint *next, PlaneVector *pos,
+                                                        ThreePartBandPoint **lastAdded, s32 distance) {
+    if (*lastAdded == 0) {
+        next->mPos.mX = pos->mX;
+        next->mPos.mY = pos->mY;
+        *lastAdded = next;
+        next->mDistance = distance;
+        next++;
+    } else if (GetRoundedOffsetOr(pos, &(*lastAdded)->mPos) != 0) {
+        next->mPos.mX = pos->mX;
+        next->mPos.mY = pos->mY;
+        *lastAdded = next;
+        next->mDistance = distance;
+        next++;
     }
-    return a;
+    return next;
 }
 
-UnkStruct_02185938 *UnkStruct_02161f04::func_ov054_021612c8(PlaneVector *a, PlaneVector *b, s32 *c,
-                                                            UnkStruct_02185938 *d) {
+ThreePartBandPoint *ThreePartCurveBand::RefreshBandPoints(PlaneVector *a, PlaneVector *b, s32 *c,
+                                                          ThreePartBandPoint *d) {
     s32 v3;
     s32 v2;
     PlaneVector *v4;
@@ -309,32 +309,32 @@ UnkStruct_02185938 *UnkStruct_02161f04::func_ov054_021612c8(PlaneVector *a, Plan
     v2 = v3 = 0;
     v2 *= 2;
     v3 -= c[0];
-    UnkStruct_02185938 *v1 = 0;
+    ThreePartBandPoint *v1 = 0;
     do {
-        v4 = WriteCurveFromControlPoints(a, a + 3, mUnk_20, 8, 0x200);
+        v4 = WriteCurveFromControlPoints(a, a + 3, mCurvePoints, 8, 0x200);
         v6 = c[0] + c[1];
         v8 = 0;
-        v5 = mUnk_20;
-        v7 = mUnk_8c;
+        v5 = mCurvePoints;
+        v7 = mCurveDistances;
         for (v9 = v5 + 1; v9 < v4; v5++, v9++) {
             v8 += v5->ComputeDistanceTo(&v9->mX);
             *v7++ = v8;
         }
-        v5 = mUnk_20;
+        v5 = mCurvePoints;
         if (v8 < 0x100) {
             do {
-                d = func_ov054_021614c8(d, v5, &v1, v2);
+                d = AddPointIfApart(d, v5, &v1, v2);
                 v5++;
             } while (v5 < v4 - 1);
         } else {
-            v7 = mUnk_8c;
-            d = func_ov054_021614c8(d, v5, &v1, v2);
+            v7 = mCurveDistances;
+            d = AddPointIfApart(d, v5, &v1, v2);
             v5++;
             do {
                 s64 r = FX_InvFx64c(*v7, v8);
                 s32 w = ((r * v6 + 0x80000000LL) >> 32);
                 w += v2;
-                d = func_ov054_021614c8(d, v5, &v1, w);
+                d = AddPointIfApart(d, v5, &v1, w);
                 v5++;
                 v7++;
             } while (v5 < v4 - 1);
@@ -344,218 +344,218 @@ UnkStruct_02185938 *UnkStruct_02161f04::func_ov054_021612c8(PlaneVector *a, Plan
         v2 = v3 + c[1];
         c++;
     } while (a < b - 2);
-    d = func_ov054_021614c8(d, v5, &v1, v2);
+    d = AddPointIfApart(d, v5, &v1, v2);
     return d;
 }
 
-void UnkStruct_02161f04::func_ov054_02161288(UnkStruct_02185938 *a, UnkStruct_02185938 *b) {
-    UnkStruct_02185938 *v1 = b + 1;
-    if (b <= a) {
+void ThreePartCurveBand::InsertGapAt(ThreePartBandPoint *first, ThreePartBandPoint *end) {
+    ThreePartBandPoint *dest = end + 1;
+    if (end <= first) {
         return;
     }
     do {
-        b--;
-        v1--;
-        v1->mUnk_00.mX = b->mUnk_00.mX;
-        v1->mUnk_00.mY = b->mUnk_00.mY;
-        v1->mUnk_0c = b->mUnk_0c;
-        v1->mUnk_10 = b->mUnk_10;
-    } while (b > a);
+        end--;
+        dest--;
+        dest->mPos.mX = end->mPos.mX;
+        dest->mPos.mY = end->mPos.mY;
+        dest->mDistance = end->mDistance;
+        dest->mPart = end->mPart;
+    } while (end > first);
 }
 
-UnkStruct_02185938 *UnkStruct_02161f04::func_ov054_02160f58(UnkStruct_02185938 *a, UnkStruct_02185938 *b, s32 c) {
-    if (a->mUnk_0c < 0x20000) {
-        UnkStruct_02185938 *v1 = b - 1;
+ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *a, ThreePartBandPoint *b, s32 c) {
+    if (a->mDistance < 0x20000) {
+        ThreePartBandPoint *v1 = b - 1;
         do {
-            a->mUnk_10 = 0;
-            s32 v2 = a[1].mUnk_0c;
+            a->mPart = 0;
+            s32 v2 = a[1].mDistance;
             if (v2 == 0x20000) {
                 a++;
                 goto L_second;
             }
             if (v2 > 0x20000) {
                 PlaneVector v3;
-                v3.mX = a[1].mUnk_00.mX;
-                v3.mY = a[1].mUnk_00.mY;
-                v3.mX = v3.mX - a->mUnk_00.mX;
-                v3.mY = v3.mY - a->mUnk_00.mY;
-                v3.mX = MUL_FIXED12_ROUNDED(v3.mX, 0x20000 - a->mUnk_0c);
-                v3.mX = FX_Div(v3.mX, v2 - a->mUnk_0c);
-                v3.mY = MUL_FIXED12_ROUNDED(v3.mY, 0x20000 - a->mUnk_0c);
-                v3.mY = FX_Div(v3.mY, v2 - a->mUnk_0c);
-                v3.mX = v3.mX + a->mUnk_00.mX;
-                v3.mY = v3.mY + a->mUnk_00.mY;
-                if (func_ov054_02161540(&v3, &a[1].mUnk_00) == 0) {
+                v3.mX = a[1].mPos.mX;
+                v3.mY = a[1].mPos.mY;
+                v3.mX = v3.mX - a->mPos.mX;
+                v3.mY = v3.mY - a->mPos.mY;
+                v3.mX = MUL_FIXED12_ROUNDED(v3.mX, 0x20000 - a->mDistance);
+                v3.mX = FX_Div(v3.mX, v2 - a->mDistance);
+                v3.mY = MUL_FIXED12_ROUNDED(v3.mY, 0x20000 - a->mDistance);
+                v3.mY = FX_Div(v3.mY, v2 - a->mDistance);
+                v3.mX = v3.mX + a->mPos.mX;
+                v3.mY = v3.mY + a->mPos.mY;
+                if (GetRoundedOffsetOr(&v3, &a[1].mPos) == 0) {
                     a++;
-                } else if (func_ov054_02161540(&v3, &a->mUnk_00) != 0) {
+                } else if (GetRoundedOffsetOr(&v3, &a->mPos) != 0) {
                     a++;
-                    func_ov054_02161288(a, b);
+                    InsertGapAt(a, b);
                     b++;
-                    a->mUnk_00.mX = v3.mX;
-                    a->mUnk_00.mY = v3.mY;
+                    a->mPos.mX = v3.mX;
+                    a->mPos.mY = v3.mY;
                 }
-                a->mUnk_0c = 0x20000;
+                a->mDistance = 0x20000;
                 goto L_second;
             }
             a++;
         } while (a != v1);
-        a->mUnk_10 = 0;
+        a->mPart = 0;
         return b;
     }
 L_second:
     s32 v4 = c * 2;
-    if (a->mUnk_0c < v4 - 0x20000) {
-        UnkStruct_02185938 *v5 = b - 1;
+    if (a->mDistance < v4 - 0x20000) {
+        ThreePartBandPoint *v5 = b - 1;
         do {
-            a->mUnk_10 = 1;
-            s32 v6 = a[1].mUnk_0c;
+            a->mPart = 1;
+            s32 v6 = a[1].mDistance;
             if (v6 == v4 - 0x20000) {
                 a++;
                 goto L_end;
             }
             if (v6 > v4 - 0x20000) {
                 PlaneVector v7;
-                v7.mX = a[1].mUnk_00.mX;
-                v7.mY = a[1].mUnk_00.mY;
-                v7.mX = v7.mX - a->mUnk_00.mX;
-                v7.mY = v7.mY - a->mUnk_00.mY;
-                v7.mX = MUL_FIXED12_ROUNDED(v7.mX, v4 - 0x20000 - a->mUnk_0c);
-                v7.mX = FX_Div(v7.mX, v6 - a->mUnk_0c);
-                v7.mY = MUL_FIXED12_ROUNDED(v7.mY, v4 - 0x20000 - a->mUnk_0c);
-                v7.mY = FX_Div(v7.mY, v6 - a->mUnk_0c);
-                v7.mX = v7.mX + a->mUnk_00.mX;
-                v7.mY = v7.mY + a->mUnk_00.mY;
-                if (func_ov054_02161540(&v7, &a[1].mUnk_00) == 0) {
+                v7.mX = a[1].mPos.mX;
+                v7.mY = a[1].mPos.mY;
+                v7.mX = v7.mX - a->mPos.mX;
+                v7.mY = v7.mY - a->mPos.mY;
+                v7.mX = MUL_FIXED12_ROUNDED(v7.mX, v4 - 0x20000 - a->mDistance);
+                v7.mX = FX_Div(v7.mX, v6 - a->mDistance);
+                v7.mY = MUL_FIXED12_ROUNDED(v7.mY, v4 - 0x20000 - a->mDistance);
+                v7.mY = FX_Div(v7.mY, v6 - a->mDistance);
+                v7.mX = v7.mX + a->mPos.mX;
+                v7.mY = v7.mY + a->mPos.mY;
+                if (GetRoundedOffsetOr(&v7, &a[1].mPos) == 0) {
                     a++;
-                } else if (func_ov054_02161540(&v7, &a->mUnk_00) != 0) {
+                } else if (GetRoundedOffsetOr(&v7, &a->mPos) != 0) {
                     a++;
-                    func_ov054_02161288(a, b);
+                    InsertGapAt(a, b);
                     b++;
-                    a->mUnk_00.mX = v7.mX;
-                    a->mUnk_00.mY = v7.mY;
+                    a->mPos.mX = v7.mX;
+                    a->mPos.mY = v7.mY;
                 }
-                a->mUnk_0c = v4 - 0x20000;
+                a->mDistance = v4 - 0x20000;
                 goto L_end;
             }
             a++;
         } while (a != v5);
-        a->mUnk_10 = 1;
+        a->mPart = 1;
         return b;
     }
 L_end:
     do {
-        a->mUnk_10 = 2;
+        a->mPart = 2;
         a++;
     } while (a < b);
     return b;
 }
 
-void UnkStruct_02161f04::func_ov054_02160f00(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, UnkStruct_02185938 *e,
-                                             s32 f) {
-    UnkStruct_02185938 *v1 = func_ov054_021612c8(b, c, d, e);
-    UnkStruct_02185938 *v2 = func_ov054_02160f58(e, v1, f);
-    func_ov054_021618f0(a, e, v2);
+void ThreePartCurveBand::BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                                            ThreePartBandPoint *bandPoints, s32 totalLength) {
+    ThreePartBandPoint *bandEnd = RefreshBandPoints(points, pointsEnd, lengths, bandPoints);
+    ThreePartBandPoint *partedEnd = AssignParts(bandPoints, bandEnd, totalLength);
+    Draw(pos, bandPoints, partedEnd);
 }
 
-UnkStruct_0200314c *UnkStruct_02160bd4::func_ov054_02160d10(PlaneVector *a, PlaneVector *b, s32 *c,
-                                                            UnkStruct_0200314c *d, s32 e) {
-    PlaneVector *v2;
-    s32 v1;
-    s32 v4;
-    s32 v6;
-    s32 *v5;
-    PlaneVector *v3;
-    PlaneVector *v7;
-    v1 = e - (c[0] >> 1);
+UnkStruct_0200314c *CurveBand::RefreshBandPoints(PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                                                 UnkStruct_0200314c *bandPoints, s32 startDistance) {
+    PlaneVector *curveEnd;
+    s32 windowStartDistance;
+    s32 windowLength;
+    s32 totalDistance;
+    s32 *distanceCursor;
+    PlaneVector *curveCursor;
+    PlaneVector *nextCurvePoint;
+    windowStartDistance = startDistance - (lengths[0] >> 1);
     do {
-        v2 = WriteCurveFromControlPoints(a, a + 3, mUnk_1c, 8, 0x200);
-        v4 = (c[0] >> 1) + (c[1] >> 1);
-        v6 = 0;
-        v3 = mUnk_1c;
-        v5 = mUnk_88;
-        for (v7 = v3 + 1; v7 < v2; v3++, v7++) {
-            v6 += v3->ComputeDistanceTo(&v7->mX);
-            *v5++ = v6;
+        curveEnd = WriteCurveFromControlPoints(points, points + 3, mCurvePoints, 8, 0x200);
+        windowLength = (lengths[0] >> 1) + (lengths[1] >> 1);
+        totalDistance = 0;
+        curveCursor = mCurvePoints;
+        distanceCursor = mCurveDistances;
+        for (nextCurvePoint = curveCursor + 1; nextCurvePoint < curveEnd; curveCursor++, nextCurvePoint++) {
+            totalDistance += curveCursor->ComputeDistanceTo(&nextCurvePoint->mX);
+            *distanceCursor++ = totalDistance;
         }
-        v3 = mUnk_1c;
-        if (v6 < 0x100) {
+        curveCursor = mCurvePoints;
+        if (totalDistance < 0x100) {
             do {
-                d->mUnk_00.mX = v3->mX;
-                d->mUnk_00.mY = v3->mY;
-                d->mUnk_0c = e;
-                v3++;
-                d++;
-            } while (v3 < v2 - 1);
+                bandPoints->mUnk_00.mX = curveCursor->mX;
+                bandPoints->mUnk_00.mY = curveCursor->mY;
+                bandPoints->mUnk_0c = startDistance;
+                curveCursor++;
+                bandPoints++;
+            } while (curveCursor < curveEnd - 1);
         } else {
-            v5 = mUnk_88;
-            d->mUnk_00.mX = v3->mX;
-            d->mUnk_00.mY = v3->mY;
-            d->mUnk_0c = e;
-            v3++;
-            d++;
+            distanceCursor = mCurveDistances;
+            bandPoints->mUnk_00.mX = curveCursor->mX;
+            bandPoints->mUnk_00.mY = curveCursor->mY;
+            bandPoints->mUnk_0c = startDistance;
+            curveCursor++;
+            bandPoints++;
             do {
-                d->mUnk_00.mX = v3->mX;
-                d->mUnk_00.mY = v3->mY;
-                s64 r = FX_InvFx64c(*v5, v6);
-                s32 q = ((r * v4 + 0x80000000LL) >> 32);
-                q += e;
-                d->mUnk_0c = q;
-                v3++;
-                v5++;
-                d++;
-            } while (v3 < v2 - 1);
+                bandPoints->mUnk_00.mX = curveCursor->mX;
+                bandPoints->mUnk_00.mY = curveCursor->mY;
+                s64 r = FX_InvFx64c(*distanceCursor, totalDistance);
+                s32 q = ((r * windowLength + 0x80000000LL) >> 32);
+                q += startDistance;
+                bandPoints->mUnk_0c = q;
+                curveCursor++;
+                distanceCursor++;
+                bandPoints++;
+            } while (curveCursor < curveEnd - 1);
         }
-        v1 += c[0];
-        a++;
-        e = v1 + (c[1] >> 1);
-        c++;
-    } while (a < b - 2);
-    d->mUnk_00.mX = v3->mX;
-    d->mUnk_00.mY = v3->mY;
-    d->mUnk_0c = e;
-    return d + 1;
+        windowStartDistance += lengths[0];
+        points++;
+        startDistance = windowStartDistance + (lengths[1] >> 1);
+        lengths++;
+    } while (points < pointsEnd - 2);
+    bandPoints->mUnk_00.mX = curveCursor->mX;
+    bandPoints->mUnk_00.mY = curveCursor->mY;
+    bandPoints->mUnk_0c = startDistance;
+    return bandPoints + 1;
 }
 
-void UnkStruct_02160bd4::func_ov054_02160cc4(Vector *a, PlaneVector *b, PlaneVector *c, s32 *d, UnkStruct_0200314c *e,
-                                             s32 f) {
-    UnkStruct_0200314c *v1 = func_ov054_02160d10(b, c, d, e, f);
-    func_ov054_02160678(a, e, v1);
+void CurveBand::BuildPointsAndDraw(Vector *pos, PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths,
+                                   UnkStruct_0200314c *bandPoints, s32 startDistance) {
+    UnkStruct_0200314c *bandEnd = RefreshBandPoints(points, pointsEnd, lengths, bandPoints, startDistance);
+    Draw(pos, bandPoints, bandEnd);
 }
 
-BOOL func_ov054_02160ca8(u32 a) {
+BOOL LoadTextureById(u32 a) {
     func_02009c64(a, 0);
     return 1;
 }
 
-BOOL UnkStruct_02160bd4::TryLocateTextureById(u32 a) {
-    return mUnk_00.LocateTexture(FindSlotFileData(a)) != 0;
+BOOL CurveBand::TryLocateTextureById(u32 a) {
+    return mTexture.LocateTexture(FindSlotFileData(a)) != 0;
 }
 
-s32 UnkStruct_02160bd4::func_ov054_02160c0c(PlaneVector *a, PlaneVector *b, PlaneVector *c) {
-    PlaneVector v1 = ComputePairDifference(b, &a->mX);
-    c->mX = v1.mX;
-    c->mY = v1.mY;
-    v1.mX += 0x80;
-    v1.mX >>= 8;
-    v1.mY += 0x80;
-    v1.mY >>= 8;
-    return v1.mX | v1.mY;
+s32 CurveBand::ComputeOffsetAndRoundedOr(PlaneVector *start, PlaneVector *end, PlaneVector *offsetOut) {
+    PlaneVector difference = ComputePairDifference(end, &start->mX);
+    offsetOut->mX = difference.mX;
+    offsetOut->mY = difference.mY;
+    difference.mX += 0x80;
+    difference.mX >>= 8;
+    difference.mY += 0x80;
+    difference.mY >>= 8;
+    return difference.mX | difference.mY;
 }
 
-void UnkStruct_02160bd4::func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d) {
-    mUnk_14 = b;
-    mUnk_18 = a;
-    mUnk_08 = d;
-    WriteTextureParams(&mUnk_00, &mUnk_0c, c | 0x40000000, 0, 0);
+void CurveBand::InitDrawParams(u8 halfWidth, s32 textureHeight, u32 textureFlags, s32 primitiveType) {
+    mTextureHeight = textureHeight;
+    mHalfWidth = halfWidth;
+    mPrimitiveType = primitiveType;
+    WriteTextureParams(&mTexture, &mTextureParams, textureFlags | 0x40000000, 0, 0);
 }
 
-void UnkStruct_02160bd4::func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c) {
+void CurveBand::Draw(Vector *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c) {
     PlaneVector v1;
     s16 v28;
     s16 v29;
     UnkStruct_0200314c *v2;
     for (v2 = b + 1; v2 < c; v2++) {
-        if (func_ov054_02160c0c(&b->mUnk_00, &v2->mUnk_00, &v1) != 0) {
+        if (ComputeOffsetAndRoundedOr(&b->mUnk_00, &v2->mUnk_00, &v1) != 0) {
             break;
         }
     }
@@ -572,10 +572,10 @@ void UnkStruct_02160bd4::func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, U
     reg_G3_MTX_TRANS = -0x8000;
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_MODE = 2;
-    SetTexImageParamAndPlttBase(&mUnk_0c);
-    s32 v4 = (s8) mUnk_18;
-    s32 v5 = mUnk_14;
-    reg_G3_BEGIN_VTXS = mUnk_08;
+    SetTexImageParamAndPlttBase(&mTextureParams);
+    s32 v4 = (s8) mHalfWidth;
+    s32 v5 = mTextureHeight;
+    reg_G3_BEGIN_VTXS = mPrimitiveType;
     u16 v6 = FX_Atan2Idx(v1.mY, v1.mX);
     u32 v7;
     {
@@ -605,7 +605,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, U
     }
     b = v2;
     for (v2++; v2 < c; v2++) {
-        if (func_ov054_02160c0c(&b->mUnk_00, &v2->mUnk_00, &v1) != 0) {
+        if (ComputeOffsetAndRoundedOr(&b->mUnk_00, &v2->mUnk_00, &v1) != 0) {
             u16 v14 = FX_Atan2Idx(v1.mY, v1.mX);
             s32 v15 = (u16) (s16) (v6 + (s16) ((((s16) ((s16) v14 - v6)) >> 1) + 0x4000)) >> 4;
             PlaneVector v16(data_02080304[v15 * 2 + 1], data_02080304[v15 * 2]);

@@ -21,16 +21,17 @@ void LoadWTutaNsbtx(void);
 class PlaneVector;
 class Vector;
 
-class UnkStruct_02187ef4 : public PendulumChain {
+// WTuta: tuta is the Japanese word for ivy (file /enemy/W_tuta.nsbtx).
+class WTuta : public PendulumChain {
 public:
-    virtual ~UnkStruct_02187ef4() {}
+    virtual ~WTuta() {}
     virtual s32 TryCreateModelsOrLocateTex();
     virtual void ResetPointsAndLengths();
     virtual void SetPointOffset(PlaneVector *a, s32 b);
     virtual void SetSegmentLength(s32 a, s32 b);
     virtual void DrawThroughPoints(Vector *a, s32 b);
 
-    /* 784 */ UnkStruct_02161f04 mUnk_784;
+    /* 784 */ ThreePartCurveBand mWTutaDrawer;
 };
 
 class UnkStruct_02185d68 {

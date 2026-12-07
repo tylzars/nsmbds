@@ -52,9 +52,9 @@ s32 OrthographicCamera::TryInitOnCreate() {
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
-    mUnk_fc.mAngleX = 0;
-    mUnk_fc.mAngleY = 0;
-    mUnk_fc.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
     Vector v(0, -0x1000, -0x1000);
     func_ov009_020daaec_inline1(v);
     for (s32 i = 0; i < 4; i++) {

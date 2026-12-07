@@ -2122,19 +2122,19 @@ void SlotPlayer::RefreshExtraModelKindByAnimation() {
     switch (mAnimationIndex) {
         case PLAYER_ANIMATION_GOAL_PUTON_CAP:
             mUnk_2c4.mDrawFlags |= 2;
-            mUnk_2c4.mUnk_74.func_ov011_0212dc68(5, mModelIndex, mPower);
+            mUnk_2c4.mCapModel.StartKindAnimation(5, mModelIndex, mPower);
             break;
         case PLAYER_ANIMATION_M_KISS:
             mUnk_2c4.mDrawFlags |= 2;
-            mUnk_2c4.mUnk_74.func_ov011_0212dc68(6, mModelIndex, mPower);
+            mUnk_2c4.mCapModel.StartKindAnimation(6, mModelIndex, mPower);
             break;
         case PLAYER_ANIMATION_M_SHY:
             mUnk_2c4.mDrawFlags |= 2;
-            mUnk_2c4.mUnk_74.func_ov011_0212dc68(7, mModelIndex, mPower);
+            mUnk_2c4.mCapModel.StartKindAnimation(7, mModelIndex, mPower);
             break;
         case PLAYER_ANIMATION_M_ESCORT:
             mUnk_2c4.mDrawFlags &= ~2;
-            mUnk_2c4.mUnk_74.func_ov011_0212dc68(8, mModelIndex, mPower);
+            mUnk_2c4.mCapModel.StartKindAnimation(8, mModelIndex, mPower);
             break;
         default:
             mUnk_2c4.mDrawFlags &= ~2;

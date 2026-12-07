@@ -616,7 +616,7 @@ public:
     /* cc */ Vector mCamTarget;
     /* dc */ Vector mCamPos;
     /* ec */ Vector mCamUp;
-    /* fc */ Rotation mUnk_fc;
+    /* fc */ Rotation mRotation;
 };
 
 class OrthographicCamera : public UnkStruct_020dab3c {

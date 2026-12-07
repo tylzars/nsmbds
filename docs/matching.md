@@ -363,7 +363,7 @@
 - A product scaled in a second statement (`v = f(..); v = v * 9 / 10;`) takes a lower register
   (UnkStruct_020e1544::AimFallerAtRandomTarget).
 - `smull`/`umull` with the call result as the 64-bit operand first -> the result in an `s64` local, `s64 r = f(x, y);
-  s32 w = (s32) ((r * k + 0x80000000LL) >> 32); w += v;` (func_ov054_021612c8, func_ov054_02160d10).
+  s32 w = (s32) ((r * k + 0x80000000LL) >> 32); w += v;` (RefreshBandPoints, RefreshBandPoints).
 - `adds r, acc, v` / `adc r, hi, v, asr #31` with the accumulated s64 first -> the sum so far in its own s64 local and
   the last term added in the next statement, or the last term read through `cond ? x : x` (getScaleData_).
 - A rounded product that replaces its factor -> assign it back to the factor, `b = MUL_FIXED12_ROUNDED(b, k);`, and
@@ -862,7 +862,7 @@
 - Two coordinates packed into one register word where the y half is converted first and finished last -> both in `s16`
   locals declared once for the whole function and set again for every point, y before x (`y = p.y >> 6; x = p.x >> 6; v
   = (u16) x | ((u16) y << 16);`); locals in an inner block, or an inline, fold back into the expression
-  (UnkStruct_02160bd4::func_ov054_02160678).
+  (CurveBand::Draw).
 - A scroll register written from a position -> x and y as whole numbers into locals first, combined in each register
   write, `(x & 0x1ff) | (y << 16 & 0x1ff0000)`; the repeated expression is shared (SettingsScreen::func_v0).
 - Two bytes stored through the address of a byte array member -> a small clearing inline with a stepped pointer
@@ -914,8 +914,8 @@
   next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::DrawSpinner,
   UnkStruct_020e1544::DrawFallers, DrawFourDigitNumberWithMatrix).
 - A pointer copied before the first of two member stores and stepped between them (`mov r1, r4; ...; add r4, r4, #12;
-  str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (UnkStruct_02160bd4::func_ov054_02161664,
-  UnkStruct_02161f04::func_ov054_021617fc).
+  str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (CurveBand::RefreshExtendedPoints,
+  ThreePartCurveBand::RefreshExtendedPoints).
 - A vector built from values, a later load between its stores and a value made after the first store -> the empty inline
   constructor and three member stores, the second from a local (ObjRotCannon::AdvanceCreateShotThenRotate).
 - The copy of an array element made through the element's own pointer in a register -> the copy constructor

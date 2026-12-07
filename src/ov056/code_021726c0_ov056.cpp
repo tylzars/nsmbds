@@ -23,8 +23,8 @@ Process *CreateThrowingBros(void) {
     return new ThrowingBros;
 }
 
-Process *func_ov056_02173bd8(void) {
-    return new UnkStruct_02173c9c;
+Process *CreateFireBros(void) {
+    return new FireBros;
 }
 
 Process *CreateBoomerangBros(void) {
@@ -603,4 +603,4 @@ const TileBoundsRecord gAllKindsSideBounds = {0, 0x8000, 0x8000};
 const ColliderParams gAllKindsColliderParams = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
 ProcessKindRecord gBoomerangBrosRecord = {{CreateBoomerangBros, 0x59, 0x70}, AllKindsLoadFilesAndTexPlttBase};
 ProcessKindRecord gThrowingBrosRecord = {{CreateThrowingBros, 0x44, 0x50}, AllKindsLoadFilesAndTexPlttBase};
-ProcessKindRecord data_ov056_02175484 = {{func_ov056_02173bd8, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};
+ProcessKindRecord gFireBrosRecord = {{CreateFireBros, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};

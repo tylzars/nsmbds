@@ -30,31 +30,31 @@ struct Unk0212db78A {
     /* 04 */ UnkStruct_02019948 *mUnk_04[4];
 };
 
-class UnkStruct_0212dec0 {
+class CapModel {
 public:
-    UnkStruct_0212dec0();
-    virtual ~UnkStruct_0212dec0();
+    CapModel();
+    virtual ~CapModel();
     BOOL TryInitModelAndAnm(u8 a);
-    void func_ov011_0212dc68(s32 a, BOOL b, s32 c);
-    BOOL func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f);
+    void StartKindAnimation(s32 a, BOOL b, s32 c);
+    BOOL Draw(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f);
 
-    /* 04 */ UnkStruct_02019948 mUnk_04;
-    /* 94 */ UnkStruct_02018f28 mUnk_94;
+    /* 04 */ UnkStruct_02019948 mModel;
+    /* 94 */ UnkStruct_02018f28 mAnimation;
     /* ac */ s32 mUnk_ac;
     /* b0 */ u16 mUnk_b0;
-    /* b4 */ UnkStruct_0201fe74 mUnk_b4;
+    /* b4 */ UnkStruct_0201fe74 mFrameCounter;
     /* c0 */ u8 mTableIndex;
     /* c1 */ s8 mKind;
 };
 
-class UnkStruct_0212e130 {
+class ShellModel {
 public:
-    UnkStruct_0212e130();
-    virtual ~UnkStruct_0212e130();
+    ShellModel();
+    virtual ~ShellModel();
     BOOL TryInitModelRenderObject();
-    BOOL func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e);
+    BOOL Draw(BOOL a, u32 b, u32 c, u32 d, BOOL e);
 
-    /* 04 */ UnkStruct_02019948 mUnk_04;
+    /* 04 */ UnkStruct_02019948 mModel;
 };
 
 class CharacterModel {
@@ -102,8 +102,8 @@ public:
     /* 034 */ UnkStruct_0201fe74 mOverlayFrameCounter;
     /* 040 */ Unk0212db78A mModelSets[2];
     /* 068 */ UnkStruct_0201fe74 mPartFrameCounter;
-    /* 074 */ UnkStruct_0212dec0 mUnk_74;
-    /* 138 */ UnkStruct_0212e130 mUnk_138;
+    /* 074 */ CapModel mCapModel;
+    /* 138 */ ShellModel mShellModel;
     /* 1cc */ MtxFx43 mNodeMatrices[10];
     /* 3ac */ s32 mBlendRatio;
     /* 3b0 */ s32 mBlendRatioPerCall;

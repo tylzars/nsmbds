@@ -65,10 +65,10 @@ BOOL CharacterModel::TryInitModels(u8 characterIndex, u32 animationFileId) {
     if (TryInitPartModels() == 0) {
         return 0;
     }
-    if (mUnk_74.TryInitModelAndAnm(mCharacterIndex) == 0) {
+    if (mCapModel.TryInitModelAndAnm(mCharacterIndex) == 0) {
         return 0;
     }
-    if (mUnk_138.TryInitModelRenderObject() == 0) {
+    if (mShellModel.TryInitModelRenderObject() == 0) {
         return 0;
     }
     SetRenderCallback((NNSG3dSbcCallBackFunc) func_02021108);
@@ -318,12 +318,12 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     if ((u8) (mDrawFlags & 2) != 0) {
         v8 = 29;
         NNS_G3dGeBufferOP_N(20, &v8, 1);
-        mUnk_74.func_ov011_0212dce4(d, GetAnimationFrameIndexFixed(), paletteRow, diffuseColor, ambientColor, g);
+        mCapModel.Draw(d, GetAnimationFrameIndexFixed(), paletteRow, diffuseColor, ambientColor, g);
     }
     if ((u8) (mDrawFlags & 0x10) != 0) {
         v9 = 30;
         NNS_G3dGeBufferOP_N(20, &v9, 1);
-        mUnk_138.func_ov011_0212e020(d, paletteRow, diffuseColor, ambientColor, g);
+        mShellModel.Draw(d, paletteRow, diffuseColor, ambientColor, g);
     }
 }
 
