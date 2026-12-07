@@ -2266,7 +2266,7 @@ gSignedNumber kind:bss addr:0x02104880
 gSlotIndex kind:bss addr:0x02104884
 @4110 kind:bss addr:0x02104888 local
 gSlots kind:bss(size=0x3c0) addr:0x02104894
-data_ov128_02104c54 kind:bss addr:0x02104c54
+data_ov128_02104c54 kind:bss(size=0x2) addr:0x02104c54
 data_ov128_02104c58 kind:bss addr:0x02104c58
 gGravity kind:bss addr:0x02104c5c
 data_ov128_02104c60 kind:bss addr:0x02104c60
@@ -2305,20 +2305,20 @@ data_ov128_02104d0c kind:bss addr:0x02104d0c
 data_ov128_02104d14 kind:bss addr:0x02104d14
 data_ov128_02104d1c kind:bss addr:0x02104d1c
 data_ov128_02104d24 kind:bss addr:0x02104d24
-data_ov128_02104d2c kind:bss addr:0x02104d2c
-data_ov128_02104d38 kind:bss addr:0x02104d38
-data_ov128_02104d44 kind:bss addr:0x02104d44
-data_ov128_02104d50 kind:bss addr:0x02104d50
-data_ov128_02104d5c kind:bss addr:0x02104d5c
-data_ov128_02104d68 kind:bss addr:0x02104d68
-data_ov128_02104d74 kind:bss addr:0x02104d74
-data_ov128_02104d80 kind:bss addr:0x02104d80
-data_ov128_02104d8c kind:bss addr:0x02104d8c
-data_ov128_02104d98 kind:bss addr:0x02104d98
-data_ov128_02104da4 kind:bss addr:0x02104da4
-data_ov128_02104db0 kind:bss addr:0x02104db0
-data_ov128_02104dbc kind:bss addr:0x02104dbc
-data_ov128_02104dc8 kind:bss addr:0x02104dc8
+@2122 kind:bss addr:0x02104d2c local
+@2123 kind:bss addr:0x02104d38 local
+@2124 kind:bss addr:0x02104d44 local
+@2125 kind:bss addr:0x02104d50 local
+@2126 kind:bss addr:0x02104d5c local
+@2127 kind:bss addr:0x02104d68 local
+@2128 kind:bss addr:0x02104d74 local
+@2129 kind:bss addr:0x02104d80 local
+@2130 kind:bss addr:0x02104d8c local
+@2131 kind:bss addr:0x02104d98 local
+@2132 kind:bss addr:0x02104da4 local
+@2133 kind:bss addr:0x02104db0 local
+@2134 kind:bss addr:0x02104dbc local
+@2135 kind:bss addr:0x02104dc8 local
 gRibbonTextureOffset kind:bss addr:0x02104dd4
 gRibbonTexPlttOffset kind:bss addr:0x02104dd8
 @4068 kind:bss addr:0x02104ddc local

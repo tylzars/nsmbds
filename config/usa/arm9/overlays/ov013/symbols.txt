@@ -430,13 +430,13 @@ _ZTV9Koopafire kind:data(word[69]) addr:0x0213bbf8
 @6641 kind:data(any) addr:0x0213bd24 local
 data_ov013_0213bd2c kind:data(any) addr:0x0213bd2c
 _ZTV18UnkStruct_0213b30c kind:data(word[69]) addr:0x0213bd38
-data_ov013_0213be60 kind:bss addr:0x0213be60
-gDefeatProgress kind:bss addr:0x0213be64
-data_ov013_0213be68 kind:bss addr:0x0213be68
-data_ov013_0213be6c kind:bss addr:0x0213be6c
-data_ov013_0213be70 kind:bss addr:0x0213be70
-data_ov013_0213be74 kind:bss addr:0x0213be74
-data_ov013_0213be8c kind:bss addr:0x0213be8c
-data_ov013_0213bea4 kind:bss addr:0x0213bea4
+data_ov013_0213be60 kind:bss(size=0x1) addr:0x0213be60
+gDefeatProgress kind:bss(size=0x1) addr:0x0213be64
+_ZGVattackFuncs$4860 kind:bss addr:0x0213be68 local
+_ZGVkindFuncs$4893 kind:bss addr:0x0213be6c local
+_ZGVkindFuncs$4879 kind:bss addr:0x0213be70 local
+kindFuncs$4879 kind:bss addr:0x0213be74 local
+kindFuncs$4893 kind:bss addr:0x0213be8c local
+attackFuncs$4860 kind:bss addr:0x0213bea4 local
 _ZGVt$6564 kind:bss addr:0x0213bec4 local
 t$6564 kind:bss(size=0x20) addr:0x0213bec8 local

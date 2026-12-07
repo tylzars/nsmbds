@@ -489,6 +489,7 @@ src/ov010/code_020fc988.cpp:
     .rodata     start:0x021228c4 end:0x02123414
     .ctor       start:0x02123bf8 end:0x02123bfc
     .data       start:0x02127890 end:0x02129194
+    .bss        start:0x0212af58 end:0x0212b150
 
 // provisional: file name and boundaries
 src/ov010/code_02120eb8.cpp:

@@ -42,6 +42,7 @@ src/ov008/code_020cd9ac.cpp:
     .rodata     start:0x020e2d34 end:0x020e2e3c
     .ctor       start:0x020e57ec end:0x020e57f0
     .data       start:0x020e5d40 end:0x020e8bd4
+    .bss        start:0x020ee374 end:0x020ee604
 
 // provisional: file name and boundaries
 src/ov008/code_020d1544.cpp:
@@ -86,6 +87,7 @@ src/ov008/code_020dc1f8_ov008.cpp:
     .init       start:0x020e54cc end:0x020e569c
     .rodata     start:0x020e2e58 end:0x020e3fec
     .ctor       start:0x020e57fc end:0x020e5800
+    .data       start:0x020e9960 end:0x020e9b68
     .bss        start:0x020ee7dc end:0x020ee888
 
 // provisional: file name and boundaries

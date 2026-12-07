@@ -2833,23 +2833,23 @@ _ZGVhandlers$3423 kind:bss(size=0x4) addr:0x0212aeac local
 handlers$3423 kind:bss(size=0x38) addr:0x0212aeb0 local
 handlers$3493 kind:bss(size=0x38) addr:0x0212aee8 local
 handlers$3460 kind:bss(size=0x38) addr:0x0212af20 local
-data_ov010_0212af58 kind:bss addr:0x0212af58
-data_ov010_0212af5c kind:bss addr:0x0212af5c
+_ZGVstartFuncs$8124 kind:bss addr:0x0212af58 local
+_ZGVsetupFuncs$8189 kind:bss addr:0x0212af5c local
 data_ov010_0212af60 kind:bss addr:0x0212af60
 gContactSide kind:bss addr:0x0212af64
 data_ov010_0212af68 kind:bss addr:0x0212af68
-data_ov010_0212af6c kind:bss addr:0x0212af6c
-data_ov010_0212af78 kind:bss addr:0x0212af78
-data_ov010_0212af84 kind:bss addr:0x0212af84
-data_ov010_0212af90 kind:bss addr:0x0212af90
+@5432 kind:bss addr:0x0212af6c local
+@5438 kind:bss addr:0x0212af78 local
+@5579 kind:bss addr:0x0212af84 local
+@5960 kind:bss addr:0x0212af90 local
 data_ov010_0212af9c kind:bss addr:0x0212af9c
 data_ov010_0212afa8 kind:bss addr:0x0212afa8
-data_ov010_0212afb4 kind:bss addr:0x0212afb4
+@5971 kind:bss addr:0x0212afb4 local
 data_ov010_0212afc0 kind:bss addr:0x0212afc0
 data_ov010_0212afd0 kind:bss addr:0x0212afd0
 gContactPosition kind:bss addr:0x0212afe0
-data_ov010_0212aff0 kind:bss addr:0x0212aff0
-data_ov010_0212b0a0 kind:bss addr:0x0212b0a0
+startFuncs$8124 kind:bss addr:0x0212aff0 local
+setupFuncs$8189 kind:bss(size=0xb0) addr:0x0212b0a0 local
 _ZTV18UnkStruct_02123cc0 kind:data(any) addr:0x02123cb8
 _ZTV18UnkStruct_020ce794 kind:data(any) addr:0x02123d64
 _ZTV18UnkStruct_020ce83c kind:data(any) addr:0x02123dbc

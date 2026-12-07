@@ -4500,6 +4500,7 @@ alias data_ov054_021702c8 _ZTV18UnkStruct_021702c8 8
 alias data_ov054_02171070 _ZTV18UnkStruct_02169a28 8
 alias data_ov000_020c9fbc _ZTV18UnkStruct_020bdcc8 8
 alias data_ov000_020ca12c _ZTV18UnkStruct_020c0e18 8
+alias data_ov008_020e9b20 _ZTV18UnkStruct_020dd184 8
 alias data_ov010_02124370 _ZTV18UnkStruct_020d0be4 8
 alias data_ov010_02124484 _ZTV18UnkStruct_020d5120 8
 alias data_ov047_02148298 _ZTV18UnkStruct_02148298 8
