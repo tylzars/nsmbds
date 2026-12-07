@@ -1306,13 +1306,13 @@ data_ov008_020ee41c kind:bss addr:0x020ee41c
 _ZGVv2$3861 kind:bss addr:0x020ee420 local
 data_ov008_020ee424 kind:bss addr:0x020ee424
 data_ov008_020ee428 kind:bss addr:0x020ee428
-@3864 kind:bss addr:0x020ee42c local
+@3875 kind:bss addr:0x020ee42c local
 v2$3861 kind:bss addr:0x020ee438 local
-@3819 kind:bss addr:0x020ee444 local
+@3830 kind:bss addr:0x020ee444 local
 @3817 kind:bss addr:0x020ee450 local
-@3824 kind:bss addr:0x020ee45c local
+@3835 kind:bss addr:0x020ee45c local
 @3818 kind:bss addr:0x020ee468 local
-@3859 kind:bss addr:0x020ee474 local
+@3870 kind:bss addr:0x020ee474 local
 v1$3856 kind:bss addr:0x020ee480 local
 data_ov008_020ee48c kind:bss addr:0x020ee48c
 data_ov008_020ee49c kind:bss addr:0x020ee49c
