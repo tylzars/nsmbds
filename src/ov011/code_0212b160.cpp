@@ -238,7 +238,7 @@ SlotPlayerState::SlotPlayerState() {
     s8 v = mUnk_08 & 0xf;
     SetOwnerSlot(v);
     mUnk_7b4 = v;
-    mUnk_1d0.mUnk_8e = v;
+    mUnk_1d0.mOwnerSlot = v;
     mPaused = 0;
 }
 

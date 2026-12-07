@@ -560,7 +560,7 @@ void ReactiveObject::StartBeingCarried() {
         mDepthIndex = 1;
     }
     mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
-    mUnk_1d0.mUnk_b7 = data_ov000_020c4ec0[mDepthIndex];
+    mUnk_1d0.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
     mCollider.mUnk_14.mUnk_12 |= 0x100;
     mCollider.mUnk_14.mUnk_11 = 10;
     mCollider.mUnk_14.mUnk_18 = func_ov000_0209997c;
@@ -862,7 +862,7 @@ void ReactiveObject::StartSlide() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
     u32 a;
     mCollider.mUnk_a4 = p->mCollider.mUnk_a4;
-    mUnk_1d0.mUnk_b7 = p->mCollider.mUnk_a4;
+    mUnk_1d0.mDepthFilter = p->mCollider.mUnk_a4;
     if (!(p->mContactFlags & 1) && p->mVelocity.y < 0) {
         UnkStruct_020391e8 v;
         s32 k = data_ov000_020c4ec4[(u8) ((u32) (mVelocity.x & 0x80000000) >> 31)];
@@ -3793,7 +3793,7 @@ s32 ReactiveObject::RefreshSurfaceVelocity() {
 }
 
 s32 ReactiveObject::func_ov000_02099040() {
-    u8 i = (u32) ((mPos.x - mUnk_1d0.mUnk_64.mUnk_04) & 0x80000000) >> 31;
+    u8 i = (u32) ((mPos.x - mUnk_1d0.mPrevPos.mUnk_04) & 0x80000000) >> 31;
     s32 v = data_ov000_020c4ec4[i];
     s32 r = mUnk_1d0.func_ov000_020a915c(&v, 0);
     v = data_ov000_020c4ec4[(u8) (i ^ 1)];

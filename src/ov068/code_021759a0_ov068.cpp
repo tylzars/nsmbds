@@ -266,12 +266,12 @@ void UnkStruct_02179194::StartSlide() {
         mUnk_558.mUnk_00 = mUnk_558.mUnk_00 | 0x2400000;
         mUnk_570.mUnk_00 = mUnk_570.mUnk_00 | 0x2400000;
         mUnk_1d0.SetBoundsFromObject(this, &data_ov068_02178fa4, &mUnk_558, &mUnk_570, 0);
-        mUnk_1d0.mUnk_8e = -1;
+        mUnk_1d0.mOwnerSlot = -1;
     } else {
         mUnk_558.mUnk_00 = mUnk_558.mUnk_00 | 0x2700000;
         mUnk_570.mUnk_00 = mUnk_570.mUnk_00 | 0x2700000;
         mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_558, &mUnk_570, 0);
-        mUnk_1d0.mUnk_8e = mOwnerSlot;
+        mUnk_1d0.mOwnerSlot = mOwnerSlot;
     }
     mFlags = mFlags | 1;
     if (mUnk_580 != 0) {
@@ -287,7 +287,7 @@ void UnkStruct_02179194::StopSlide() {
     mUnk_564.mUnk_00 = mUnk_564.mUnk_00 & ~0x300000;
     mUnk_570.mUnk_00 = mUnk_570.mUnk_00 & ~0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
-    mUnk_1d0.mUnk_8e = -1;
+    mUnk_1d0.mOwnerSlot = -1;
     mUnk_3df = 0;
     SetCurrentFunc(func_ov068_021759a0_inline6(), 1);
 }
@@ -331,7 +331,7 @@ void UnkStruct_02179194::StartBeingThrown() {
     mUnk_558.mUnk_00 = mUnk_558.mUnk_00 | 0x2700000;
     mUnk_564.mUnk_00 = mUnk_564.mUnk_00 | 0x300000;
     mUnk_570.mUnk_00 = mUnk_570.mUnk_00 | 0x2700000;
-    mUnk_1d0.mUnk_8e = mOwnerSlot;
+    mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mUnk_580 != 0) {
         mRotation.mUnk_04 = -0x8000;
@@ -345,7 +345,7 @@ void UnkStruct_02179194::StopBeingThrown() {
     mUnk_558.mUnk_00 = mUnk_558.mUnk_00 & ~0x2700000;
     mUnk_564.mUnk_00 = mUnk_564.mUnk_00 & ~0x300000;
     mUnk_570.mUnk_00 = mUnk_570.mUnk_00 & ~0x2700000;
-    mUnk_1d0.mUnk_8e = -1;
+    mUnk_1d0.mOwnerSlot = -1;
 }
 
 BOOL UnkStruct_02179194::func_ov068_02176a84() {
@@ -484,7 +484,7 @@ s32 UnkStruct_02179194::TryInitOnCreate() {
     mUnk_564 = data_ov068_02178f8c;
     mUnk_570 = data_ov068_02178f98;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
-    mUnk_1d0.mUnk_64.mUnk_04 = mPos.x;
+    mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mUnk_53c = data_ov068_02178fb4;
     mCollider.func_ov000_020a47a0(this, &mUnk_53c, 0);
     mCollider.func_ov000_020a46bc();

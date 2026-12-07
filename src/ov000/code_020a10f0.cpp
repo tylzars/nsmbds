@@ -37,7 +37,7 @@ s32 ColliderObject::TryPassExecuteGate() {
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 0;
     }
-    func_ov000_020aba48(&mUnk_1d0);
+    ClearAttachCandidates(&mUnk_1d0);
     mUnk_288.func_0201d794();
     mUnk_2c0 = 1;
     return 1;

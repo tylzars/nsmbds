@@ -149,7 +149,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
                         o->mVelocity.y = 0x4000;
                     }
                 }
-                n = n->mUnk_28[0];
+                n = n->mNextAttached[0];
             }
         }
     } else {

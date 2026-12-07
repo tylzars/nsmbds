@@ -409,7 +409,7 @@ s32 JumpStep::TryInitOnCreate() {
         mUnk_2bc = 2;
         mThrowKind = 2;
     }
-    mUnk_1d0.mUnk_64.mUnk_04 = mPos.x;
+    mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mCollider.func_ov000_020a47a0(this, &data_ov054_0216c06c, 0);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4d8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);

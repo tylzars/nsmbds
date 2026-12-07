@@ -35,12 +35,12 @@ struct Unk020bbbdcH {
 };
 
 struct Unk020bbbdcI {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 00 */ s32 mSavedHorizontalScroll;
+    /* 04 */ s32 mSavedVerticalScroll;
+    /* 08 */ s32 mHorizontalGap;
+    /* 0c */ s32 mVerticalGap;
+    /* 10 */ u8 mHorizontalState;
+    /* 11 */ u8 mVerticalState;
     /* 12 */ u8 pad_12[2];
 };
 

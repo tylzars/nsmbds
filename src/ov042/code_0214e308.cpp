@@ -651,7 +651,7 @@ void UnkStruct_021526e0::StartSlideFromStriker(ReactiveObject *striker) {
     if (isKindFourFunc != 0) {
         mUnk_1d0.SetBoundsFromObject(this, &data_ov042_02151aec, &mUnk_5f0, &mUnk_608, 0);
     }
-    mUnk_1d0.mUnk_8e = mOwnerSlot;
+    mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mBehaviorState = 9;
 }
 
@@ -691,7 +691,7 @@ void UnkStruct_021526e0::StartSlide() {
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 | 0x300000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_5f0, &mUnk_608, 0);
-    mUnk_1d0.mUnk_8e = mOwnerSlot;
+    mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
         mRotation.mUnk_04 = -0x8000;
@@ -706,7 +706,7 @@ void UnkStruct_021526e0::StopSlide() {
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 & ~0x300000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 & ~0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
-    mUnk_1d0.mUnk_8e = -1;
+    mUnk_1d0.mOwnerSlot = -1;
     mUnk_3df = 0;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov042_0214e308_inline18());
@@ -756,7 +756,7 @@ void UnkStruct_021526e0::StartBeingThrown() {
     mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2500000;
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 | 0x100000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2500000;
-    mUnk_1d0.mUnk_8e = mOwnerSlot;
+    mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
         mRotation.mUnk_04 = -0x8000;
@@ -770,7 +770,7 @@ void UnkStruct_021526e0::StopBeingThrown() {
     mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 & ~0x2500000;
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 & ~0x100000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 & ~0x2500000;
-    mUnk_1d0.mUnk_8e = -1;
+    mUnk_1d0.mOwnerSlot = -1;
 }
 
 BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
@@ -1029,7 +1029,7 @@ s32 UnkStruct_021526e0::TryInitOnCreate() {
         mUnk_608.mUnk_08 = data_ov042_02151abc.mUnk_08;
     }
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
-    mUnk_1d0.mUnk_64.mUnk_04 = mPos.x;
+    mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mUnk_2bc = 1;
     mThrowKind = 1;
     mCenterOffset.x = 0;

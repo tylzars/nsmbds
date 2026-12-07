@@ -4,7 +4,7 @@
 - 0 differing rows and still not matching -> literal pool words: two stores to neighbouring addresses are swapped
   (ProbeTileSpan). The unit probe compares pool words; a listing of instructions does not show them.
 - Right instructions, wrong registers -> settle types and inlines first, then the order of the declarations; declaration
-  order closes a function only once the structure is exact (func_ov000_020a7818, func_ov000_020ac7bc).
+  order closes a function only once the structure is exact (func_ov000_020a7818, FindTopContacts).
 - Every saved register differs, the instructions the same -> a member read into a local that the code reads directly, or
   the other way round; changing one local moves them all (func_ov010_021160a4).
 - A long head that reads many members into spilled locals, right instructions but other homes or order -> plain
@@ -22,7 +22,7 @@
   slots swapped and saved registers rotated through all loops -> first a local of its own for one loop's value, then the
   declarations (TileMapView::func_ov000_020b4d94).
 - A spilled value in a later slot than its declaration gives, or after the slots of the temporaries -> the local is used
-  for an earlier value as well (func_ov000_020ac288), or differs in signedness from its uses (func_ov000_020ac7bc).
+  for an earlier value as well (FindUndersideContacts), or differs in signedness from its uses (FindTopContacts).
 - Registers handed down in the wrong order to values living through a loop -> the order of their declarations, the one
   with the lowest register last (UnkStruct_0218ba40::InitDirectionCodes).
 - A counter and its limit swapped in one of two similar loops -> that loop's limit in its own variable
@@ -107,7 +107,7 @@
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
-  StartFromSideDuringPlay, StartFromSideAtGameStart, func_ov000_020ac7bc, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
+  StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
   UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (func_ov090_021830a4).
@@ -307,7 +307,7 @@
 
 ## Arithmetic And Products
 - `add rD, a, b` with the operands the other way -> the order in the source: `b + m.x` and `m.x + b` differ
-  (func_ov000_020ac288, func_ov000_020abcfc).
+  (FindUndersideContacts, FindSideContacts).
 - `add r1, r1, ip` against `add r1, ip, r1` after a product, or the terms of product + base + member in the other order
   -> add in steps, `v = product; v += base; v += member;` (UnkStruct_02184c9c::func_v20, UnkStruct_02184c9c::func_v0).
 - All rows equal but the registers of one sum -> build the sum in steps on one local, `v = a; v += b;`, or keep the
@@ -334,7 +334,7 @@
   difference first (`((m - k) << 12) + g`; BossPackun::AdvanceChaseThenLeap).
 - A sum of two members compared with a third, its loads in r2, r1, r0 where they come out rotated -> a local for the sum
   (BossPackun::AdvanceChaseThenLeap).
-- All components loaded and stored before the sums -> assign the vector, then add each component (func_ov000_020ac7bc).
+- All components loaded and stored before the sums -> assign the vector, then add each component (FindTopContacts).
 - The second sum's square and difference made among the first sum's products -> both in locals before the first store
   (Particle::AdvanceBetweenPoints).
 - A member loaded before a product and again after a store, the second difference made after the store -> both
@@ -427,7 +427,7 @@
   `if`s.
 - A quotient by ten made twice, the second multiplied with `smull` -> `n % 10`, not `n - n / 10 * 10`
   (UnkStruct_02105e3c::func_v9).
-- A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b` (TileMapView::func_ov000_020b6ecc).
+- A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b` (TileMapView::AdvanceFlagFadeImagesAndBg3Cycle).
 - `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v`
   (texmtxCalc_flagR_).
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
@@ -662,7 +662,7 @@
   (Bosspuku::func_v61).
 - `movne rA, #1` / `moveq rA, #0` (or `moveq #1; movne #0`) then `cmp rA, #0` inside a chain of conditions or before a
   branch, or a chain that ends in one compare against zero -> an inline returning a `BOOL` (func_ov010_020fcacc,
-  func_ov000_020ac7bc).
+  FindTopContacts).
 - Zeros loaded on each failed part of a test, then `cmp r0, #0` (`ldreq r0, [sp]`, `movne r0, r4`) -> the test is an
   inline function with `return 0` for each part and `return 1` at the end (Unk020a70a0::func_ov000_020a70a0).
 - `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in each stack slot (UnkStruct_0218efd4::func_ov116_0218d298).
@@ -690,7 +690,7 @@
 - `and #255` or a `lsl #16; lsr #16` pair at each call, not moved out of a loop, or a value cut to 16 bits just before a
   call with the cut not repeated in the loop around the call -> the callee's parameter is u8 or u16, not a cast at the
   call or in the local, which give other registers and another stack size (func_ov000_0209eefc, called by
-  func_ov000_020abcfc; GetTileValueAt, called by func_ov000_020a7818; `PM_GoSleepMode` calls
+  FindSideContacts; GetTileValueAt, called by func_ov000_020a7818; `PM_GoSleepMode` calls
   `PMi_SendSleepStart(u32 a, u16 b)`).
 - A stack argument kept in a register is loaded as a whole word whatever its width; the missing narrowing where it is
   passed on shows that the parameter is already narrow (AddMainOamEntriesScrolled).
@@ -745,7 +745,7 @@
   element type differs in registers from the `x * 2` form (func_ov054_02164a84).
 - An index that needs `i + 1` in one place and `i` in another, or `[1].field` beside `.field` -> the array starts at
   another offset: move the array in the struct until every use is a plain `a[i].field`
-  (TileMapView::func_ov000_020b6ecc).
+  (TileMapView::AdvanceFlagFadeImagesAndBg3Cycle).
 - A load of a table entry moved out of the loop although the loop calls or stores -> the table is `const` in its
   declaration; the sine table is (UnkStruct_020d3018::DrawShadows).
 - A difference of two table words kept over a call in a register that is not the one of a local -> the tables are
@@ -753,7 +753,7 @@
   (UnkStruct_020ce2dc::AdvanceDropSeekBin).
 
 ## Calls, Parameters And Frames
-- A callback call that also loads r1 -> the pointer type has a second parameter (func_ov000_020ac288). When r1 is not
+- A callback call that also loads r1 -> the pointer type has a second parameter (FindUndersideContacts). When r1 is not
   touched before the call, it is the first argument passed on (AdvanceMirrorTransition); a base address kept in r1 up to a
   call is the second argument (RemoveLifeOnce).
 - A pointer loaded, tested, and called without reloading its register -> the callback takes the first argument still in
@@ -872,7 +872,7 @@
 
 ## Classes, Constructors, Destructors And Vtables
 - Two words compared, the second only when the first is not zero -> `==` on a pointer to member, through an inline that
-  takes the member pointer by value (func_ov010_020fcacc, func_ov000_020ac288). The member by pointer and the constant
+  takes the member pointer by value (func_ov010_020fcacc, FindUndersideContacts). The member by pointer and the constant
   by value where the second words are read through pointers (WYougan::func_ov054_02162c44,
   WYougan::func_v9, Bombhei::func_v9).
 - A member function pointer compared with a copied constant, registers rotated -> the compare in an inline that takes
@@ -1042,7 +1042,7 @@
 - A member read for a sum and again for the next call's copy, both loads in front of the sum -> the flag set after it in
   the code is set before the sum in the source (UnkStruct_0210d5cc::AdvanceRound).
 - A load that comes after a pointer is set up for a loop -> set the loop pointer before the last zero store
-  (func_ov000_020ac288).
+  (FindUndersideContacts).
 - Two halvings at the end of both arms in the wrong order, each half also used as a shifted operand before -> a local
   for each half, made before the first use in that order, not a shift at the end
   (Moray::RefreshSegmentBounds).

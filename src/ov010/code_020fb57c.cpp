@@ -249,7 +249,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
     if (mStep != 6) {
         return;
     }
-    gTileMapView->func_ov000_020ae454(gCurrentSlot);
+    gTileMapView->StartScrollCatchUp(gCurrentSlot);
     mTimer = mTimer - 1;
     if (mTimer != 0) {
         return;

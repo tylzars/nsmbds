@@ -583,7 +583,7 @@ void UnkStruct_021261d4::StartSlide() {
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 | 0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 | 0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
-    mUnk_1d0.mUnk_8e = mOwnerSlot;
+    mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x2000, 3);
     mFlags = mFlags | 1;
     if (mIsHalfRotated != 0) {
@@ -599,7 +599,7 @@ void UnkStruct_021261d4::StopSlide() {
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 & ~0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 & ~0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
-    mUnk_1d0.mUnk_8e = -1;
+    mUnk_1d0.mOwnerSlot = -1;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov010_0212615c_inline());
 }
@@ -697,7 +697,7 @@ void UnkStruct_021261d4::StartBeingThrown() {
     mUnk_438.mUnk_00 = mUnk_438.mUnk_00 | 0x2700000;
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 | 0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 | 0x2700000;
-    mUnk_1d0.mUnk_8e = mOwnerSlot;
+    mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsHalfRotated != 0) {
         mRotation.mUnk_04 = -0x8000;
@@ -711,7 +711,7 @@ void UnkStruct_021261d4::StopBeingThrown() {
     mUnk_438.mUnk_00 = mUnk_438.mUnk_00 & ~0x2700000;
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 & ~0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 & ~0x2700000;
-    mUnk_1d0.mUnk_8e = -1;
+    mUnk_1d0.mOwnerSlot = -1;
 }
 
 BOOL func_ov010_020df358(void) {
@@ -730,7 +730,7 @@ s32 UnkStruct_021261d4::TryInitOnCreate() {
     mUnk_444 = data_ov010_0212175c;
     mUnk_450 = data_ov010_02121774;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
-    mUnk_1d0.mUnk_64.mUnk_04 = mPos.x;
+    mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mColliderParams = data_ov010_02121784;
     mCollider.func_ov000_020a47a0(this, &mColliderParams, 0);
     mCollider.func_ov000_020a46bc();

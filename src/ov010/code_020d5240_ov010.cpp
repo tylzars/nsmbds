@@ -83,7 +83,7 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
     u8 v3 = (initWord >> 16) & 3;
     s8 v4 = v3;
     mOwnerSlot = v4;
-    mUnk_1d0.mUnk_8e = v4;
+    mUnk_1d0.mOwnerSlot = v4;
     BOOL v5 = 0;
     if (v3 != 3) {
         BOOL isGiant = GetObjectBySlot(v3)->mPower == 3;

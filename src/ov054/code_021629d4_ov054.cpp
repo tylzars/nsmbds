@@ -340,7 +340,7 @@ BOOL WYougan::func_ov054_021636f0() {
                         mPos.x = mSlotPositions[i].mUnk_04;
                         mPos.y = mSlotPositions[i].mUnk_08;
                         mVelocity.y = -0x800;
-                        mUnk_1d0.mUnk_8e = -1;
+                        mUnk_1d0.mOwnerSlot = -1;
                         u32 v6 = mUnk_1d0.func_ov000_020a917c();
                         if (v6 != 0) {
                             func_ov054_02162c44(i);

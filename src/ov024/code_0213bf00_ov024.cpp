@@ -591,7 +591,7 @@ s32 Karon::TryInitOnCreate() {
         mViewBoundsSize.mUnk_04 = 0x30;
         mViewBoundsSize.mUnk_08 = 0x40;
     }
-    mUnk_1d0.mUnk_64.mUnk_04 = mPos.x;
+    mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mCollider.func_ov000_020a46bc();
     mUnk_564.SetBoundsFromPointers(&mUnk_650, &mUnk_660, &mOwnerSlot, &data_ov024_0213f120, &data_ov024_0213f12c,
                                    &data_ov024_0213f138, 0);
@@ -662,7 +662,7 @@ s32 Karon::TryPassExecuteGate() {
     if (ReactiveObject::TryPassExecuteGate() == 0) {
         return FALSE;
     }
-    func_ov000_020aba48(&mUnk_564);
+    ClearAttachCandidates(&mUnk_564);
     return TRUE;
 }
 

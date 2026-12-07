@@ -59,7 +59,7 @@ s32 ObjBellows::func_ov059_02173f28() {
                 }
             }
         }
-        v2 = v2->mUnk_28[0];
+        v2 = v2->mNextAttached[0];
     }
     mUnk_505 = v1;
     return v1;

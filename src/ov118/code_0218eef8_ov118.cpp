@@ -177,7 +177,7 @@ void UnkStruct_02190048::func_ov118_0218f498() {
     Unk0218f098 *v6 = mSegmentsEnd;
     Unk0218f098 *v1 = mSegments;
     do {
-        for (TileContact *v2 = v1->mUnk_00.mUnk_0c[0]; v2 != 0; v2 = v2->mUnk_28[0]) {
+        for (TileContact *v2 = v1->mUnk_00.mUnk_0c[0]; v2 != 0; v2 = v2->mNextAttached[0]) {
             Unk0218f498A *v3 = (Unk0218f498A *) v2->mOwner;
             if (v3 != 0 && v3->mUnk_11c == 1) {
                 UnkStruct_020391e8 *v7 = &v3->mUnk_5c;

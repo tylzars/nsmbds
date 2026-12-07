@@ -65,7 +65,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173568() {
         s32 v5;
         ReactiveObject *v3 = v1->mOwner;
         if (v3 != 0 && func_ov059_02173568_inline(v3)) {
-            s8 v4 = v1->mUnk_8e;
+            s8 v4 = v1->mOwnerSlot;
             if ((u32) v4 < 2) {
                 v5 = v3->mPos.x;
                 UnkStruct_02039208 v2;
@@ -80,7 +80,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173568() {
                 }
             }
         }
-        v1 = v1->mUnk_28[0];
+        v1 = v1->mNextAttached[0];
     }
     return FALSE;
 }

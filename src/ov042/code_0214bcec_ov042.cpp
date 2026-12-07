@@ -617,7 +617,7 @@ s32 Bombhei::TryInitOnCreate() {
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov042_021519f8, &data_ov042_021519ec, &data_ov042_02151a04, 0);
-    mUnk_1d0.mUnk_64.mUnk_04 = mPos.x;
+    mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mStartTimer = 0;
     u32 t = mUnk_08;
     if ((t & 0x80000000) != 0) {

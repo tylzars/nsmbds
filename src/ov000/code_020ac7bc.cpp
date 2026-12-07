@@ -17,20 +17,20 @@ void func_ov000_020acce4(s32 a) {
     data_ov000_020cabf4 = data_ov000_020cac54[a];
 }
 
-u32 TileContact::func_ov000_020acc78(u32 a) {
+u32 TileContact::FindTopContactsWithWrap(u32 a) {
     u32 r;
 
-    r = func_ov000_020ac7bc(a, 0);
+    r = FindTopContacts(a, 0);
     if (r == 0) {
-        r = func_ov000_020ac7bc(a, data_02085aa4 + 1);
+        r = FindTopContacts(a, data_02085aa4 + 1);
     }
     if (r != 0) {
         return r;
     }
-    return func_ov000_020ac7bc(a, -(data_02085aa4 + 1));
+    return FindTopContacts(a, -(data_02085aa4 + 1));
 }
 
-u32 TileContact::func_ov000_020ac7bc(u32 a, s32 b) {
+u32 TileContact::FindTopContacts(u32 a, s32 b) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
     UnkStruct_02039208 o3;
@@ -54,10 +54,10 @@ u32 TileContact::func_ov000_020ac7bc(u32 a, s32 b) {
     }
     o3 = *mPosition;
     o3.x &= data_02085aa4;
-    mUnk_34[0] = 0;
-    mUnk_28[0] = 0;
+    mAttachedTo[0] = 0;
+    mNextAttached[0] = 0;
     n = data_ov000_020cabe8;
-    mUnk_40[0] = 0;
+    mAttachCandidates[0] = 0;
     while (n != 0) {
         if ((u8) (n->mUnk_6b & 1) && (a & 0x2000)) {
             goto next;
@@ -65,7 +65,7 @@ u32 TileContact::func_ov000_020ac7bc(u32 a, s32 b) {
         if ((u8) (n->mUnk_6a & 0x20)) {
             goto next;
         }
-        if (mUnk_b7 != n->mUnk_69 && mUnk_b7 != 0xff && n->mUnk_69 != 0xff) {
+        if (mDepthFilter != n->mUnk_69 && mDepthFilter != 0xff && n->mUnk_69 != 0xff) {
             goto next;
         }
         if ((u8) (n->mUnk_6a & 6)) {
@@ -127,7 +127,8 @@ u32 TileContact::func_ov000_020ac7bc(u32 a, s32 b) {
                     if (f & 0x80000) {
                         g = 2;
                     }
-                    func_ov000_0209eefc((k + l) >> 1, (j + (s32) m) >> 1, 3, g, func_ov000_020a6ca8(), *mUnk_20, 0);
+                    func_ov000_0209eefc((k + l) >> 1, (j + (s32) m) >> 1, 3, g, func_ov000_020a6ca8(), *mOwnerSlotPtr,
+                                        0);
                 }
             } else {
                 if ((f & 0x40000) && (a & 0x400000)) {
@@ -152,8 +153,8 @@ u32 TileContact::func_ov000_020ac7bc(u32 a, s32 b) {
                 }
             }
             if (mOwner != 0) {
-                mUnk_40[0] = n;
-                mUnk_50 = o3.x - mUnk_40[0]->mUnk_24.mUnk_04;
+                mAttachCandidates[0] = n;
+                mCandidateOffset = o3.x - mAttachCandidates[0]->mUnk_24.mUnk_04;
             }
         }
         if (h & ~0x400000) {

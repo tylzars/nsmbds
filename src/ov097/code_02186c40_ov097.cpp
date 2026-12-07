@@ -54,7 +54,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                         if (mUnk_49c[0].TryStart(v5 + 0x3000 - mPos.x, v4)) {
                             mUnk_3f4.mUnk_04 = v5 + 0x3000 - mPos.x;
                             mUnk_1d0.SetBoundsFromObject(this, 0, &mUnk_3f4, 0, 0);
-                            mUnk_1d0.mUnk_8e = v4;
+                            mUnk_1d0.mOwnerSlot = v4;
                             mOwnerSlot = v4;
                         }
                     }

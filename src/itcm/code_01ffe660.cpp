@@ -11,19 +11,19 @@ u32 TileContact::func_01ffe778(u32 *b, u32 c) {
     mUnk_b0 &= ~0xc;
     mUnk_a8 &= ~2;
     e = 0;
-    mUnk_34[2] = NULL;
+    mAttachedTo[2] = NULL;
     if (b != 0) {
         h = *b;
     } else {
-        h = mUnk_1c->x;
+        h = mVelocity->x;
     }
     if (h < 0) {
         f = 1;
     } else {
         f = 0;
     }
-    if (mUnk_10 != 0) {
-        d = mUnk_10->mUnk_00 | c;
+    if (mSideBounds != 0) {
+        d = mSideBounds->mUnk_00 | c;
         if (data_ov000_020cab18 != 0) {
             d &= ~0x1800;
         }
@@ -32,11 +32,11 @@ u32 TileContact::func_01ffe778(u32 *b, u32 c) {
         mUnk_a0[f] = 0;
         switch (d & 1) {
             case 0:
-                e = func_01ffe730(mUnk_10, f, d);
+                e = func_01ffe730(mSideBounds, f, d);
                 break;
 
             case 1:
-                e = func_01ffe660(mUnk_10, f, d);
+                e = func_01ffe660(mSideBounds, f, d);
                 break;
         }
 

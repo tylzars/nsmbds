@@ -45,7 +45,7 @@ u32 TileContact::func_01ffe8e0(u32 b, s32 c) {
     m = 0;
     n = 0;
     l = 1;
-    if (mUnk_1c->x < 0) {
+    if (mVelocity->x < 0) {
         n = 1;
     }
     o = GetSlopeSide();
@@ -70,7 +70,7 @@ u32 TileContact::func_01ffe8e0(u32 b, s32 c) {
     if ((i & 0xf000) == 0xd000) {
         mUnk_b4 = 1;
     }
-    if (j != 0 && mUnk_1c->y <= 0 && mUnk_b6 != 0) {
+    if (j != 0 && mVelocity->y <= 0 && mUnk_b6 != 0) {
         l = 2;
         m = 1;
         f = (f & 0xffff0000) + 0xffff;
@@ -113,13 +113,13 @@ again:
                     b &= ~0x60000000;
                 }
                 if (b & 0x20000000) {
-                    if (mOwner != 0 && mUnk_1c->y > 0) {
+                    if (mOwner != 0 && mVelocity->y > 0) {
                         UnkStruct_020391e8 j1 =
                             func_0200b2ac(mOwner->mPrevPos.x - (data_ov000_020c285c[y].mUnk_00 + (g << 12)),
                                           mOwner->mPrevPos.y - (data_ov000_020c285c[y].mUnk_04 + (-h << 12)),
                                           -data_ov000_020c2614[y].mUnk_00);
                         if (j1.mUnk_08 > -0x1000) {
-                            mUnk_1c->y = -128;
+                            mVelocity->y = -128;
                             b &= ~0x20000000;
                             k |= 0x80;
                         }
@@ -148,7 +148,7 @@ again:
                     }
                 }
                 if (mBestTileRank == 6) {
-                    mUnk_1c->y = 0;
+                    mVelocity->y = 0;
                 }
                 mUnk_b6 = 1;
                 goto fin;

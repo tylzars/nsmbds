@@ -486,7 +486,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
         mUnk_509 = 0;
     }
     mUnk_1d0.SetBoundsFromObject(this, 0, &data_ov010_0212144c, 0, 0);
-    mUnk_1d0.mUnk_8e = mUnk_50e;
+    mUnk_1d0.mOwnerSlot = mUnk_50e;
     mPos.x = mPos.x + 0x8000;
     mPos.y = mPos.y - 0x10000;
     mUnk_400 = mPos.y;

@@ -26,12 +26,12 @@ struct Unk020b16a0A {
 };
 
 struct Unk020b16a0D {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
+    /* 00 */ u16 mAnglePerCall;
+    /* 02 */ u16 mAngle;
+    /* 04 */ s32 mAmplitude;
+    /* 08 */ u16 mAnglePerLine;
+    /* 0a */ u16 mFirstLine;
+    /* 0c */ u16 mEndLine;
     /* 0e */ u8 pad_0e[2];
 };
 

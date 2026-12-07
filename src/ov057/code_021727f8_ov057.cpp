@@ -120,7 +120,7 @@ s32 UnkStruct_02175574::func_ov057_02172d9c() {
                 }
             }
         }
-        v1 = v1->mUnk_28[0];
+        v1 = v1->mNextAttached[0];
     }
     return 0;
 }

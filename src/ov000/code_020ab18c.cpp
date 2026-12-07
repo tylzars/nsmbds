@@ -23,20 +23,20 @@ static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
 
-u32 TileContact::func_ov000_020ac750(u32 a) {
+u32 TileContact::FindUndersideContactsWithWrap(u32 a) {
     u32 r;
 
-    r = func_ov000_020ac288(a, 0);
+    r = FindUndersideContacts(a, 0);
     if (r == 0) {
-        r = func_ov000_020ac288(a, data_02085aa4 + 1);
+        r = FindUndersideContacts(a, data_02085aa4 + 1);
     }
     if (r != 0) {
         return r;
     }
-    return func_ov000_020ac288(a, -(data_02085aa4 + 1));
+    return FindUndersideContacts(a, -(data_02085aa4 + 1));
 }
 
-u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
+u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
     UnkStruct_02039208 o3;
@@ -52,14 +52,14 @@ u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
 
     r = 0;
     h = 0;
-    if (!func_ov000_020aaea0(&o2)) {
+    if (!TryGetUndersideBounds(&o2)) {
         return 0;
     }
     SlotPlayer *p = (SlotPlayer *) mOwner;
     if (p != 0 && func_ov000_020ac288_inline(p)) {
         if (func_ov000_020ac288_inline3(p)) {
             UnkStruct_02039208 o4;
-            if (func_ov000_020aadf8(&o4, 0)) {
+            if (TryGetSideBounds(&o4, 0)) {
                 j = o4.x - 0x1000;
                 o2.x = -j;
                 o2.y = j;
@@ -68,10 +68,10 @@ u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
     }
     o3 = *mPosition;
     o3.x &= data_02085aa4;
-    mUnk_34[1] = 0;
-    mUnk_28[1] = 0;
+    mAttachedTo[1] = 0;
+    mNextAttached[1] = 0;
     n = data_ov000_020cabe8;
-    mUnk_40[1] = 0;
+    mAttachCandidates[1] = 0;
     while (n != 0) {
         f = n->mUnk_60;
         if ((u8) (n->mUnk_6b & 1) && (a & 0x2000)) {
@@ -80,7 +80,7 @@ u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
         if ((u8) (n->mUnk_6a & 0x40)) {
             goto next;
         }
-        if (mUnk_b7 != n->mUnk_69 && mUnk_b7 != 0xff && n->mUnk_69 != 0xff) {
+        if (mDepthFilter != n->mUnk_69 && mDepthFilter != 0xff && n->mUnk_69 != 0xff) {
             goto next;
         }
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
@@ -135,7 +135,7 @@ u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
                     if (f & 0x80000) {
                         g = 2;
                     }
-                    func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, 2, g, func_ov000_020a6ca8(), *mUnk_20, 0);
+                    func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, 2, g, func_ov000_020a6ca8(), *mOwnerSlotPtr, 0);
                 }
             } else {
                 if (f & 0x100000) {
@@ -150,7 +150,7 @@ u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
                 }
             }
             if (mOwner != 0) {
-                mUnk_40[1] = n;
+                mAttachCandidates[1] = n;
             }
         }
         if (f == 0x5002f) {
@@ -177,20 +177,20 @@ u32 TileContact::func_ov000_020ac288(u32 a, s32 b) {
     return r;
 }
 
-u32 TileContact::func_ov000_020ac21c(u32 a, u32 b) {
+u32 TileContact::FindSideContactsWithWrap(u32 a, u32 b) {
     u32 r;
 
-    r = func_ov000_020abcfc(a, b, 0);
+    r = FindSideContacts(a, b, 0);
     if (r == 0) {
-        r = func_ov000_020abcfc(a, b, data_02085aa4 + 1);
+        r = FindSideContacts(a, b, data_02085aa4 + 1);
     }
     if (r != 0) {
         return r;
     }
-    return func_ov000_020abcfc(a, b, -(data_02085aa4 + 1));
+    return FindSideContacts(a, b, -(data_02085aa4 + 1));
 }
 
-u32 TileContact::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
+u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
     UnkStruct_02039208 o3;
@@ -208,15 +208,15 @@ u32 TileContact::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
 
     r = 0;
     h = 0;
-    if (!func_ov000_020aadf8(&o2, b)) {
+    if (!TryGetSideBounds(&o2, b)) {
         return 0;
     }
     o3 = *mPosition;
     o3.x &= data_02085aa4;
-    mUnk_34[2] = 0;
-    mUnk_28[2] = 0;
+    mAttachedTo[2] = 0;
+    mNextAttached[2] = 0;
     n = data_ov000_020cabe8;
-    mUnk_40[2] = 0;
+    mAttachCandidates[2] = 0;
     while (n != 0) {
         f = n->mUnk_60;
         if ((u8) (n->mUnk_6b & 1) && (a & 0x2000)) {
@@ -225,7 +225,7 @@ u32 TileContact::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
         if ((u8) (n->mUnk_6a & 0x80)) {
             goto next;
         }
-        if (mUnk_b7 != n->mUnk_69 && mUnk_b7 != 0xff && n->mUnk_69 != 0xff) {
+        if (mDepthFilter != n->mUnk_69 && mDepthFilter != 0xff && n->mUnk_69 != 0xff) {
             goto next;
         }
         if (data_ov000_020cab18 != 0 && (f & 0x1c0000)) {
@@ -308,7 +308,7 @@ u32 TileContact::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
                             g = 2;
                         }
                         m = n->mUnk_30.mUnk_08;
-                        func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, b, g, func_ov000_020a6ca8(), *mUnk_20, 0);
+                        func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, b, g, func_ov000_020a6ca8(), *mOwnerSlotPtr, 0);
                     }
                 } else {
                     if (f & 0x100000) {
@@ -327,7 +327,7 @@ u32 TileContact::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
                 }
             }
             if (mOwner != 0) {
-                mUnk_40[2] = n;
+                mAttachCandidates[2] = n;
             }
         }
         n->mUnk_64 |= h;
@@ -382,7 +382,7 @@ u32 TileContact::func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c) {
     UnkStruct_02039208 *q;
     s32 d;
     r = 0;
-    if (!func_ov000_020aadf8(&o2, b)) {
+    if (!TryGetSideBounds(&o2, b)) {
         return 0;
     }
     q = mPosition;
@@ -390,7 +390,7 @@ u32 TileContact::func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c) {
     o3.y = q->y;
     o3.z = q->z;
     o3.x &= data_02085aa4;
-    if (mUnk_b7 != a->mUnk_69 && mUnk_b7 != 0xff && a->mUnk_69 != 0xff) {
+    if (mDepthFilter != a->mUnk_69 && mDepthFilter != 0xff && a->mUnk_69 != 0xff) {
         goto end;
     }
     if ((u8) (a->mUnk_6a & 6)) {
@@ -462,11 +462,11 @@ end:
     return r;
 }
 
-void func_ov000_020aba48(TileContact *a) {
+void ClearAttachCandidates(TileContact *a) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        a->mUnk_40[i] = 0;
+        a->mAttachCandidates[i] = 0;
     }
 }
 
@@ -479,7 +479,7 @@ BOOL TryAddToParentLists(TileContact *a) {
 
     r = FALSE;
     for (i = 0; i < 3; i++) {
-        p = a->mUnk_40[i];
+        p = a->mAttachCandidates[i];
         if (p != 0) {
             f = TRUE;
             q = p->mUnk_0c[i];
@@ -488,14 +488,14 @@ BOOL TryAddToParentLists(TileContact *a) {
                     f = FALSE;
                     break;
                 }
-                q = q->mUnk_28[i];
+                q = q->mNextAttached[i];
             }
             if (f) {
                 if (i == 0) {
-                    a->mUnk_4c = a->mUnk_50;
+                    a->mAttachOffset = a->mCandidateOffset;
                 }
-                a->mUnk_34[i] = p;
-                a->mUnk_28[i] = p->mUnk_0c[i];
+                a->mAttachedTo[i] = p;
+                a->mNextAttached[i] = p->mUnk_0c[i];
                 r = TRUE;
                 p->mUnk_0c[i] = a;
             }
@@ -710,7 +710,7 @@ void Unk020abcfc::func_ov000_020ab18c() {
     ReactiveObject *o;
 
     d = t.x + mUnk_54.mUnk_04;
-    for (p = mUnk_0c[0]; p != 0; p = p->mUnk_28[0]) {
+    for (p = mUnk_0c[0]; p != 0; p = p->mNextAttached[0]) {
         q = p->mPosition;
         f = TRUE;
         if (mUnk_6b & 4) {
@@ -744,19 +744,19 @@ Unk020cac04Fn data_ov000_020cac04;
 Unk020a94c8Fn data_ov000_020cabfc;
 Unk020a94c8Fn data_ov000_020cabf4;
 Unk020cac04Fn data_ov000_020cac0c[3] = {
-    &TileContact::func_ov000_020ac7bc,
-    (Unk020cac04Fn) &TileContact::func_ov000_020acc78,
-    (Unk020cac04Fn) &TileContact::func_ov000_020acc78,
+    &TileContact::FindTopContacts,
+    (Unk020cac04Fn) &TileContact::FindTopContactsWithWrap,
+    (Unk020cac04Fn) &TileContact::FindTopContactsWithWrap,
 };
 Unk020cac04Fn data_ov000_020cac3c[3] = {
-    &TileContact::func_ov000_020ac288,
-    (Unk020cac04Fn) &TileContact::func_ov000_020ac750,
-    (Unk020cac04Fn) &TileContact::func_ov000_020ac750,
+    &TileContact::FindUndersideContacts,
+    (Unk020cac04Fn) &TileContact::FindUndersideContactsWithWrap,
+    (Unk020cac04Fn) &TileContact::FindUndersideContactsWithWrap,
 };
 Unk020a94c8Fn data_ov000_020cac24[3] = {
-    (Unk020a94c8Fn) &TileContact::func_ov000_020abcfc,
-    (Unk020a94c8Fn) &TileContact::func_ov000_020ac21c,
-    (Unk020a94c8Fn) &TileContact::func_ov000_020ac21c,
+    (Unk020a94c8Fn) &TileContact::FindSideContacts,
+    (Unk020a94c8Fn) &TileContact::FindSideContactsWithWrap,
+    (Unk020a94c8Fn) &TileContact::FindSideContactsWithWrap,
 };
 Unk020a94c8Fn data_ov000_020cac54[3] = {
     (Unk020a94c8Fn) &TileContact::func_ov000_020aba68,

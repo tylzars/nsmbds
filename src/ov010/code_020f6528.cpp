@@ -121,7 +121,7 @@ BOOL SegmentChain::TryFindCarried() {
         return 0;
     }
     boundsEntry = mBounds.mUnk_0c[0];
-    for (; boundsEntry != 0; boundsEntry = boundsEntry->mUnk_28[0]) {
+    for (; boundsEntry != 0; boundsEntry = boundsEntry->mNextAttached[0]) {
         owner = boundsEntry->mOwner;
         if (owner != 0) {
             kindMatches = func_ov010_020f8200_inline(owner);

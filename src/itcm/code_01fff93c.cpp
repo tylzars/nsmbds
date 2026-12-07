@@ -131,11 +131,11 @@ u32 TileContact::func_01fff93c(u32 b) {
     mUnk_b0 &= ~1;
     d = 0;
     mSlopeAngle = 0;
-    mUnk_34[0] = NULL;
+    mAttachedTo[0] = NULL;
     mUnk_84 = 0;
     mUnk_ac &= ~1;
-    if (mUnk_08 != 0) {
-        e = mUnk_08->mUnk_00;
+    if (mTopBounds != 0) {
+        e = mTopBounds->mUnk_00;
         if (data_ov000_020cab18 != 0) {
             e &= ~0x1800;
         }
@@ -144,7 +144,7 @@ u32 TileContact::func_01fff93c(u32 b) {
             if (f & 0x200) {
                 e |= 0x20000000;
                 d = 2;
-            } else if (mUnk_1c->y > 0) {
+            } else if (mVelocity->y > 0) {
                 e |= 0x40000000;
                 d = 1;
             } else if (f & 0x100) {
@@ -152,7 +152,7 @@ u32 TileContact::func_01fff93c(u32 b) {
                 d = 1;
             }
             mUnk_88 = 0;
-        } else if (mUnk_1c->y > 0) {
+        } else if (mVelocity->y > 0) {
             e |= 0x40000000;
             mUnk_88 = (0x10000 - mPosition->y) & 0xffff;
             d = 1;
@@ -170,12 +170,12 @@ u32 TileContact::func_01fff93c(u32 b) {
             mSlopeIndex = 10;
             mUnk_b2 = 2;
             d &= ~2;
-            switch (mUnk_08->mUnk_00 & 1) {
+            switch (mTopBounds->mUnk_00 & 1) {
                 case 0:
-                    c = func_01fff86c(mUnk_08, e);
+                    c = func_01fff86c(mTopBounds, e);
                     break;
                 case 1:
-                    c = func_01fff700(mUnk_08, e);
+                    c = func_01fff700(mTopBounds, e);
                     break;
             }
             if (!(e & 0x200)) {
@@ -190,7 +190,7 @@ u32 TileContact::func_01fff93c(u32 b) {
         mUnk_b0 &= ~0x81;
     }
     if (!(c & 0x40000000)) {
-        if (mUnk_1c->y <= 0) {
+        if (mVelocity->y <= 0) {
             d = 0;
         }
     }
@@ -213,7 +213,7 @@ u32 TileContact::func_01fff93c(u32 b) {
         mContactFlags |= c;
     }
     mUnk_b3 = 0;
-    if (mUnk_1c->x < 0) {
+    if (mVelocity->x < 0) {
         mUnk_b3 = 1;
     }
     mUnk_54.x = 0;
