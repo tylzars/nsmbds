@@ -6,3 +6,6 @@
 #   other module. Relocations from other units cannot name a local copy.
 ov088/code_0217db60_ov088.o _ZN13ThreePartQuadD1Ev
 ov129/code_021137ac_ov129.o _ZN18UnkStruct_02026014C1Ev local
+ov010/code_020cdd1c_ov010.o _ZN18UnkStruct_020e5940D1Ev local
+ov010/code_020cdd1c_ov010.o _ZN18UnkStruct_020e5940D0Ev local
+ov010/code_020cdd1c_ov010.o _ZTV18UnkStruct_020e5940 local

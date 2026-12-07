@@ -222,3 +222,13 @@ public:
     /* 5c */ MtxFx44 mUnk_5c;
     /* 9c */ MtxFx43 mUnk_9c;
 };
+
+class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
+public:
+    virtual ~UnkStruct_020e5940();
+
+    /* cc */ Vector mCamTarget;
+    /* dc */ Vector mCamPos;
+    /* ec */ Vector mCamUp;
+    /* fc */ Rotation mRotation;
+};

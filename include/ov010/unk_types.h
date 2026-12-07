@@ -496,17 +496,7 @@ public:
     /* 394 */ u8 pad_394[0x4];
 };
 
-class UnkStruct_02123d10 : public UnkStruct_020a3a5c {
-public:
-    virtual ~UnkStruct_02123d10();
-
-    /* cc */ Vector mCamTarget;
-    /* dc */ Vector mCamPos;
-    /* ec */ Vector mCamUp;
-    /* fc */ Rotation mRotation;
-};
-
-class CourseCamera : public UnkStruct_02123d10 {
+class CourseCamera : public UnkStruct_020e5940 {
 public:
     virtual ~CourseCamera() {}
     virtual s32 TryInitOnCreate();

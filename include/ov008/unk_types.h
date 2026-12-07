@@ -88,16 +88,6 @@ public:
     /* 194 */ s32 mKind;
 };
 
-class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
-public:
-    virtual ~UnkStruct_020e5940();
-
-    /* cc */ Vector mCamTarget;
-    /* dc */ Vector mCamPos;
-    /* ec */ Vector mCamUp;
-    /* fc */ Rotation mRotation;
-};
-
 class WorldSelectCamera : public UnkStruct_020e5940 {
 public:
     virtual ~WorldSelectCamera();

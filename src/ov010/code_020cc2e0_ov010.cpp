@@ -11,7 +11,7 @@
 inline Vector::Vector() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
-inline UnkStruct_02123d10::~UnkStruct_02123d10() {}
+inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 void HangingStrip::UpdateLengthScale() {
     s32 scale;
