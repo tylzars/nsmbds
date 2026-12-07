@@ -3201,7 +3201,7 @@ data_ov129_0211e760 kind:data(any) addr:0x0211e760
 data_ov129_0211e788 kind:data(any) addr:0x0211e788
 data_ov129_0211e7b8 kind:data(any) addr:0x0211e7b8
 data_ov129_0211e7e8 kind:data(any) addr:0x0211e7e8
-data_ov129_0211e830 kind:data(any) addr:0x0211e830
+data_ov129_0211e830 kind:data(word[18]) addr:0x0211e830
 data_ov129_0211e878 kind:data(any) addr:0x0211e878
 data_ov129_0211e880 kind:data(any) addr:0x0211e880
 data_ov129_0211e888 kind:data(any) addr:0x0211e888

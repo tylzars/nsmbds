@@ -489,6 +489,7 @@ src/ov010/code_020fb57c.cpp:
 
 // provisional: file name and boundaries
 src/ov010/data_0212267c.cpp:
+    complete
     .rodata     start:0x0212267c end:0x021228c4
 
 src/ov010/code_020fc988.cpp:

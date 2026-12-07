@@ -4652,3 +4652,9 @@ alias _ZN18UnkStruct_02026074D1Ev _ZN6VectorD1Ev 0
 alias _ZTV18UnkStruct_02026074 _ZTV6Vector 0
 alias _ZN18UnkStruct_02026100D1Ev _ZN8RotationD1Ev 0
 alias _ZTV18UnkStruct_02026100 _ZTV8Rotation 0
+inner data_ov010_02122708 8
+inner data_ov010_0212274c 16
+inner data_ov010_0212275c 16
+inner data_ov010_0212276c 16
+inner data_ov010_0212277c 16
+inner data_ov127_020aae68 0x2e4

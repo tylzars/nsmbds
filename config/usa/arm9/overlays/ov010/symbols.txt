@@ -1813,7 +1813,7 @@ gSecondAnimationTable kind:data(any) addr:0x02122844
 data_ov010_0212285c kind:data(any) addr:0x0212285c
 data_ov010_02122874 kind:data(any) addr:0x02122874
 data_ov010_0212288c kind:data(any) addr:0x0212288c
-data_ov010_021228a8 kind:data(any) addr:0x021228a8
+data_ov010_021228a8 kind:data(word[7]) addr:0x021228a8
 data_ov010_021228c4 kind:data(any) addr:0x021228c4
 data_ov010_021228d4 kind:data(any) addr:0x021228d4
 gSoundIdByPower kind:data(any) addr:0x021228e4

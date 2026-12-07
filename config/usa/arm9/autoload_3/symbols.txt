@@ -657,7 +657,7 @@ sWaitingCommandListCount kind:bss addr:0x0209462c
 sCurrentTag kind:bss addr:0x02094630
 sWaitingCommandListQueueRead kind:bss addr:0x02094634
 data_02094660 kind:bss addr:0x02094660
-data_020948e0 kind:bss addr:0x020948e0
+data_020948e0 kind:bss(size=0x1800) addr:0x020948e0
 SNDi_SharedWork kind:bss addr:0x020960e0
 FifoCtrlInit kind:bss(size=0x2) addr:0x020960e4
 arc_list kind:bss addr:0x020960e8
