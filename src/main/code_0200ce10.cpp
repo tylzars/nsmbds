@@ -139,12 +139,12 @@ void BuildAndUploadOam(void) {
     GXS_LoadOAM(gSubOamRecords, 0, 0x400);
 }
 
-u16 gSubRemainingEntryCount __attribute__((aligned(4)));
-u16 data_020876f4 __attribute__((aligned(4)));
-u16 data_020876e4 __attribute__((aligned(4)));
-u16 data_020876e8 __attribute__((aligned(4)));
-u16 gSubFirstNextIndex __attribute__((aligned(4)));
-u16 gSubSecondNextIndex __attribute__((aligned(4)));
+u16 gSubRemainingEntryCount;
+u16 data_020876f4;
+u16 data_020876e4;
+u16 data_020876e8;
+u16 gSubFirstNextIndex;
+u16 gSubSecondNextIndex;
 s32 data_0208770c;
 u32 data_02087708;
 Unk02087710 *data_02087710;
