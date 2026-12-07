@@ -116,7 +116,7 @@
 - A table base kept in one register for two accesses, the second with its own index shift, or two fields read at one
   index -> a pointer to the element first, used for all the fields (AdvancePowerModelChange, func_ov109_0218a1e0).
 - `add rX, this, #k` followed by a load at an inner offset -> the address is taken first (`(*(T *) (u32) &m).f`;
-  func_ov010_0210b5ec).
+  AdvanceTreeOrRopeClimb).
 - `add r2, r0, r1, lsl #4; add r2, r2, #1536` made again before each use, some members read with the whole offset in one
   load (`ldr r2, [r2, #1596]`) -> indexed arrays at their full offsets in one struct, no element pointer from the base
   and no inline that adds the base (RefreshLineScrollBuffers).
@@ -343,9 +343,9 @@
 - A product whose factor `m - 1` and result have each other's registers -> a local updated in place (`z = m - 1; z *=
   p->f;`) and stored (UnkStruct_021330a4::func_v0).
 - A product of a product finished late -> no local for the inner product; write it in the outer expression
-  (func_ov010_0210efdc).
+  (AdvanceSlip).
 - Rounded products nested in one another whose loads are spread through the block -> an inline `s32 f(s32 a, s32 b)`
-  around the product, not the macro directly (func_ov010_020fcacc, PlaceRotatedAroundCenter, func_ov010_0210efdc).
+  around the product, not the macro directly (func_ov010_020fcacc, PlaceRotatedAroundCenter, AdvanceSlip).
 - A product's two loads in the wrong order or in each other's registers (a table base in r2 and the second factor in r3)
   although the operands are right -> the product through an inline `s32 f(s32 a, s32 b)`; the first argument is loaded
   first, the table member first (RefreshLineScrollBuffers, UnkStruct_0218972c::func_v20).
@@ -405,7 +405,7 @@
 - Products of two table values stored into a class object -> each product in two steps, `s32 x = t[i]; x *= k;`
   (func_ov086_0217e054).
 - An address sum and a constant kept across an abs value, one more register saved -> the abs is the argument of the
-  product (`f(v < 0 ? -v : v, t)`), not a local changed by an `if` (func_ov010_0210efdc).
+  product (`f(v < 0 ? -v : v, t)`), not a local changed by an `if` (AdvanceSlip).
 - `cmp rX, #0; rsblt rX, rX, #0` of one abs value and `subs; rsbmi; movpl` of others, the differences in the wrong
   registers -> one inline `return a < 0 ? -a : a` for all of them, not `if (a < 0) a = -a`
   (UnkStruct_020c5f08::AdvanceBridgeDrawing, UnkStruct_020c8224::AdvanceBridgeDrawing).
@@ -633,7 +633,7 @@
 - `cmp rX, #0; beq` and then the same `cmp` again for a conditional store -> the value tested in both the outer and an
   inner `if` (TileMapView::ToggleMirrorAndBuildScreen).
 - The first of two joined tests branches to the second compare, not past it -> one BOOL set from the first, overwritten
-  by the second inside `if`, then tested (AdvanceTargetSpeedFromInput, func_ov010_0210efdc).
+  by the second inside `if`, then tested (AdvanceTargetSpeedFromInput, AdvanceSlip).
 - A conditional branch after a predicated store (`strlt; blt`) into an else chain -> `a && b` in one condition, not
   nested ifs (AdvanceTargetSpeedFromInput).
 - A member loaded once for two compares and again for its own update, both branches of the first `if` going to the

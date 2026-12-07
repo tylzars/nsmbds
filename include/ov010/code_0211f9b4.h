@@ -116,12 +116,12 @@
 #define PLAYER_ANIMATION_PEA_PLANT_WAIT 0x92
 #define PLAYER_ANIMATION_JR_CREAR 0x93
 
-struct Unk02128604 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+struct StartAnimationRow {
+    /* 00 */ u32 mFileId;
+    /* 04 */ u32 mEntryIndex;
+    /* 08 */ u32 mClampBits;
+    /* 0c */ s32 mBlendFrameCount;
+    /* 10 */ s32 mTexturePatternIndex;
 };
 
 struct Unk02128458 {
@@ -130,17 +130,17 @@ struct Unk02128458 {
     /* 08 */ s32 (*mUnk_08)(void);
 };
 
-struct Unk02122844 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+struct SecondAnimationRow {
+    /* 00 */ u32 mFileId;
+    /* 04 */ u32 mEntryIndex;
+    /* 08 */ u32 mClampBits;
 };
 
 extern const u32 data_ov010_02122688[];
 extern const s32 gPowerChangeScaleRows[7][7];
 extern const s32 gPowerChangeOffsetRows[7][7];
-extern Unk02128604 gStartAnimationTable[];
-extern const Unk02122844 gSecondAnimationTable[];
+extern StartAnimationRow gStartAnimationTable[];
+extern const SecondAnimationRow gSecondAnimationTable[];
 extern const u32 data_ov010_0212274c[2][2];
 extern const u32 data_ov010_0212275c[2][2];
 extern const u32 data_ov010_0212276c[2][2];

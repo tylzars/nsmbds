@@ -294,7 +294,8 @@ void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondP
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount) {
+void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd,
+                      s32 squashAmount) {
     Unk020f73d8A v1;
     Unk020f73d8A v2;
     Unk020f73d8A v3;

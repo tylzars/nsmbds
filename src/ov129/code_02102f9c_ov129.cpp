@@ -100,7 +100,8 @@ static inline const Unk02105e3cFn &data_ov129_0211b4cc_inline() {
     return &UnkStruct_02105e3c::AdvanceSlowPauseThenRandomStep;
 }
 
-Unk02105e3cFn gMultiDrifterStateAdvanceFuncs[3] = {data_ov129_0211b4bc_inline(), data_ov129_0211b48c_inline(), data_ov129_0211b484_inline()};
+Unk02105e3cFn gMultiDrifterStateAdvanceFuncs[3] = {data_ov129_0211b4bc_inline(), data_ov129_0211b48c_inline(),
+                                                   data_ov129_0211b484_inline()};
 
 void UnkStruct_02105e3c::AdvanceDrifters() {
     for (s32 i = 0; i < 50; i++) {
@@ -145,7 +146,8 @@ static inline const Unk02105e3cFn &data_ov129_0211b4e4_inline() {
     return &UnkStruct_02105e3c::AdvanceFastBrake;
 }
 
-Unk02105e3cFn gMultiDrifterFastStepAdvanceFuncs[4] = {data_ov129_0211b4d4_inline(), data_ov129_0211b4b4_inline(), data_ov129_0211b4ec_inline(), data_ov129_0211b4e4_inline()};
+Unk02105e3cFn gMultiDrifterFastStepAdvanceFuncs[4] = {data_ov129_0211b4d4_inline(), data_ov129_0211b4b4_inline(),
+                                                      data_ov129_0211b4ec_inline(), data_ov129_0211b4e4_inline()};
 
 void UnkStruct_02105e3c::AdvanceFastSteps(s32 drifterIndex) {
     (this->*gMultiDrifterFastStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
@@ -261,7 +263,8 @@ static inline const Unk02105e3cFn &data_ov129_0211b4bc_inline() {
     return &UnkStruct_02105e3c::AdvanceToRandomState;
 }
 
-Unk02105e3cFn gMultiDrifterSlowStepAdvanceFuncs[4] = {data_ov129_0211b4cc_inline(), data_ov129_0211b4ac_inline(), data_ov129_0211b49c_inline(), data_ov129_0211b494_inline()};
+Unk02105e3cFn gMultiDrifterSlowStepAdvanceFuncs[4] = {data_ov129_0211b4cc_inline(), data_ov129_0211b4ac_inline(),
+                                                      data_ov129_0211b49c_inline(), data_ov129_0211b494_inline()};
 
 static inline const Unk02105e3cFn &data_ov129_0211b49c_inline() {
     return &UnkStruct_02105e3c::AdvanceSlowLeftThenBrake;
@@ -275,7 +278,8 @@ static inline const Unk02105e3cFn &data_ov129_0211b4dc_inline() {
     return &UnkStruct_02105e3c::AdvanceVerticalToTarget;
 }
 
-Unk02105e3cFn gMultiDrifterVerticalAdvanceFuncs[3] = {data_ov129_0211b4a4_inline(), data_ov129_0211b4dc_inline(), data_ov129_0211b4c4_inline()};
+Unk02105e3cFn gMultiDrifterVerticalAdvanceFuncs[3] = {data_ov129_0211b4a4_inline(), data_ov129_0211b4dc_inline(),
+                                                      data_ov129_0211b4c4_inline()};
 
 void UnkStruct_02105e3c::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
     (this->*gMultiDrifterSlowStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);

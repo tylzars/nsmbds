@@ -35,12 +35,24 @@ s32 (*data_0208fafc)(u16 a);
 u16 data_0208faf4;
 s32 data_02085224 = 1;
 
-static inline const Unk01ffd524FnB &data_02085228_inline() { return &Process::ProcessCreateResult; }
-static inline const Unk01ffd524FnA &data_02085230_inline() { return &Process::Release; }
-static inline const Unk01ffd524FnA &data_02085240_inline() { return &Process::TryInitOnCreate; }
-static inline const Unk01ffd524FnA &data_02085248_inline() { return &Process::TryPassDeleteGate; }
-static inline const Unk01ffd524FnA &data_02085238_inline() { return &Process::TryPassCreateGate; }
-static inline const Unk01ffd524FnB &data_02085250_inline() { return &Process::ProcessDeleteResult; }
+static inline const Unk01ffd524FnB &data_02085228_inline() {
+    return &Process::ProcessCreateResult;
+}
+static inline const Unk01ffd524FnA &data_02085230_inline() {
+    return &Process::Release;
+}
+static inline const Unk01ffd524FnA &data_02085240_inline() {
+    return &Process::TryInitOnCreate;
+}
+static inline const Unk01ffd524FnA &data_02085248_inline() {
+    return &Process::TryPassDeleteGate;
+}
+static inline const Unk01ffd524FnA &data_02085238_inline() {
+    return &Process::TryPassCreateGate;
+}
+static inline const Unk01ffd524FnB &data_02085250_inline() {
+    return &Process::ProcessDeleteResult;
+}
 
 static inline s32 func_0204ccec_inline(Process *v1, Heap *v2) {
     s32 r;

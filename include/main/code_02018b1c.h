@@ -7,7 +7,6 @@
 
 struct NNSG3dResFileHeader;
 
-
 struct TextureParams;
 
 class UnkStruct_02018b68 {

@@ -113,7 +113,7 @@ const s32 data_ov010_021227dc[5] = {0x80, 0x80, 0xc0, 0x1e0, 0x2c0};
 const s32 data_ov010_0212282c[6] = {0xc000, 0x12000, 0x12000, 0x69000, 0x6000, 0x12000};
 const Unk02122710 data_ov010_0212285c[2] = {{0x3d000, -163840, 0x1a}, {0xa8000, -163840, 0x1a}};
 const u32 data_ov010_02122874[2][3] = {{0xc8, 0xc9, 0xca}, {0x181, 0x182, 0x183}};
-const Unk02122844 gSecondAnimationTable[2] = {{0x6e2, 0x16, 0x40000000}, {0x6e2, 0x17, 0x40000000}};
+const SecondAnimationRow gSecondAnimationTable[2] = {{0x6e2, 0x16, 0x40000000}, {0x6e2, 0x17, 0x40000000}};
 const Unk020a47a0 data_ov010_0212288c = {0, 0x8000, 0x3000, 0x8000, 0,
                                          0, 0x3f7,  0xfffe, 0,      UnkStruct_020a4820::ResolveSlotObjectContact};
 const Unk020a47a0 data_ov010_021228a8 = {0, 0x8000, 0x6000, 0x6000, 1, 3, 0x131, 0, 0, NULL};

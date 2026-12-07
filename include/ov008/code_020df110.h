@@ -58,7 +58,6 @@ public:
     /* 8c0 */ UnkStruct_020e1120 mUnk_8c0;
 };
 
-
 extern Unk020ea678 data_ov008_020ea678[115];
 extern u8 data_ov008_020ea3a8[0x68];
 extern u8 data_ov008_020ea410[0x68];
