@@ -1010,29 +1010,6 @@ typedef void (UnkStruct_020ce2dc::*Unk020ce2dcGFn)();
 
 class UnkStruct_020d0f3c;
 typedef void (UnkStruct_020d0f3c::*Unk020d0f3cFn)();
-extern Unk020d0f3cFn data_ov128_020ff19c;
-extern Unk020d0f3cFn data_ov128_020ff1ac;
-extern Unk020d0f3cFn data_ov128_020ff1b4;
-extern Unk020d0f3cFn data_ov128_020ff1bc;
-extern Unk020d0f3cFn data_ov128_020ff1c4;
-extern Unk020d0f3cFn data_ov128_020ff1d4;
-extern Unk020d0f3cFn data_ov128_020ff1dc;
-extern Unk020d0f3cFn data_ov128_020ff1e4;
-extern Unk020d0f3cFn data_ov128_020ff1ec;
-extern Unk020d0f3cFn data_ov128_020ff1f4;
-extern Unk020d0f3cFn data_ov128_020ff1fc;
-extern Unk020d0f3cFn data_ov128_020ff204;
-extern Unk020d0f3cFn data_ov128_020ff214;
-extern Unk020d0f3cFn data_ov128_020ff24c;
-extern Unk020d0f3cFn data_ov128_020ff264;
-extern Unk020d0f3cFn data_ov128_020ff29c;
-extern Unk020d0f3cFn data_ov128_020ff2a4;
-extern Unk020d0f3cFn data_ov128_020ff2ac;
-extern Unk020d0f3cFn data_ov128_020ff1cc;
-extern Unk020d0f3cFn data_ov128_020ff20c;
-extern Unk020d0f3cFn data_ov128_020ff21c;
-extern Unk020d0f3cFn data_ov128_020ff26c;
-extern Unk020d0f3cFn data_ov128_020ff274;
 extern s32 gInitialTargetAmount;
 extern u16 data_ov128_02105d20;
 extern u32 *data_ov127_020b3eb4[];
@@ -1119,27 +1096,16 @@ public:
 
 class UnkStruct_020d0eac;
 typedef void (UnkStruct_020d0eac::*Unk020d0eacFn)();
-extern Unk020d0eacFn data_ov128_020ff224;
-extern Unk020d0eacFn data_ov128_020ff22c;
-extern Unk020d0eacFn data_ov128_020ff234;
-extern Unk020d0eacFn data_ov128_020ff23c;
-extern Unk020d0eacFn data_ov128_020ff244;
-extern Unk020d0eacFn data_ov128_020ff254;
-extern Unk020d0eacFn data_ov128_020ff25c;
-extern Unk020d0eacFn data_ov128_020ff27c;
-extern Unk020d0eacFn data_ov128_020ff284;
-extern Unk020d0eacFn data_ov128_020ff28c;
-extern Unk020d0eacFn data_ov128_020ff294;
 
 class UnkStruct_020d0eac : public UnkStruct_020bb3b4 {
 public:
     UnkStruct_020d0eac() {}
-    virtual ~UnkStruct_020d0eac();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
+    virtual ~UnkStruct_020d0eac();
     void LoadMainAndSubBg3();
     void NopHandler();
     void AdvanceUntilTimerOrTouch();

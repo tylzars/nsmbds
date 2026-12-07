@@ -1647,42 +1647,42 @@ data_ov128_020ff0e0 kind:data(any) addr:0x020ff0e0
 _ZTV18UnkStruct_020ce2dc kind:data(word[40]) addr:0x020ff0f4
 gChainCount kind:data(any) addr:0x020ff194
 gInitialTargetAmount kind:data(any) addr:0x020ff198
-data_ov128_020ff19c kind:data(any) addr:0x020ff19c
+@2801 kind:data(any) addr:0x020ff19c local
 data_ov128_020ff1a4 kind:data(any) addr:0x020ff1a4
-data_ov128_020ff1ac kind:data(any) addr:0x020ff1ac
-data_ov128_020ff1b4 kind:data(any) addr:0x020ff1b4
-data_ov128_020ff1bc kind:data(any) addr:0x020ff1bc
-data_ov128_020ff1c4 kind:data(any) addr:0x020ff1c4
-data_ov128_020ff1cc kind:data(any) addr:0x020ff1cc
-data_ov128_020ff1d4 kind:data(any) addr:0x020ff1d4
-data_ov128_020ff1dc kind:data(any) addr:0x020ff1dc
-data_ov128_020ff1e4 kind:data(any) addr:0x020ff1e4
-data_ov128_020ff1ec kind:data(any) addr:0x020ff1ec
-data_ov128_020ff1f4 kind:data(any) addr:0x020ff1f4
-data_ov128_020ff1fc kind:data(any) addr:0x020ff1fc
-data_ov128_020ff204 kind:data(any) addr:0x020ff204
-data_ov128_020ff20c kind:data(any) addr:0x020ff20c
-data_ov128_020ff214 kind:data(any) addr:0x020ff214
-data_ov128_020ff21c kind:data(any) addr:0x020ff21c
-data_ov128_020ff224 kind:data(any) addr:0x020ff224
-data_ov128_020ff22c kind:data(any) addr:0x020ff22c
-data_ov128_020ff234 kind:data(any) addr:0x020ff234
-data_ov128_020ff23c kind:data(any) addr:0x020ff23c
-data_ov128_020ff244 kind:data(any) addr:0x020ff244
-data_ov128_020ff24c kind:data(any) addr:0x020ff24c
-data_ov128_020ff254 kind:data(any) addr:0x020ff254
-data_ov128_020ff25c kind:data(any) addr:0x020ff25c
-data_ov128_020ff264 kind:data(any) addr:0x020ff264
-data_ov128_020ff26c kind:data(any) addr:0x020ff26c
-data_ov128_020ff274 kind:data(any) addr:0x020ff274
-data_ov128_020ff27c kind:data(any) addr:0x020ff27c
-data_ov128_020ff284 kind:data(any) addr:0x020ff284
-data_ov128_020ff28c kind:data(any) addr:0x020ff28c
-data_ov128_020ff294 kind:data(any) addr:0x020ff294
-data_ov128_020ff29c kind:data(any) addr:0x020ff29c
-data_ov128_020ff2a4 kind:data(any) addr:0x020ff2a4
-data_ov128_020ff2ac kind:data(any) addr:0x020ff2ac
-@4462 kind:data(any) addr:0x020ff2b4 local
+@2827 kind:data(any) addr:0x020ff1ac local
+@2699 kind:data(any) addr:0x020ff1b4 local
+@2689 kind:data(any) addr:0x020ff1bc local
+@2676 kind:data(any) addr:0x020ff1c4 local
+@2307 kind:data(any) addr:0x020ff1cc local
+@2624 kind:data(any) addr:0x020ff1d4 local
+@2867 kind:data(any) addr:0x020ff1dc local
+@2655 kind:data(any) addr:0x020ff1e4 local
+@2666 kind:data(any) addr:0x020ff1ec local
+@2720 kind:data(any) addr:0x020ff1f4 local
+@2404 kind:data(any) addr:0x020ff1fc local
+@2710 kind:data(any) addr:0x020ff204 local
+@2343 kind:data(any) addr:0x020ff20c local
+@2701 kind:data(any) addr:0x020ff214 local
+@2275 kind:data(any) addr:0x020ff21c local
+@2203 kind:data(any) addr:0x020ff224 local
+@2193 kind:data(any) addr:0x020ff22c local
+@2190 kind:data(any) addr:0x020ff234 local
+@2170 kind:data(any) addr:0x020ff23c local
+@2156 kind:data(any) addr:0x020ff244 local
+@2721 kind:data(any) addr:0x020ff24c local
+@2074 kind:data(any) addr:0x020ff254 local
+@2097 kind:data(any) addr:0x020ff25c local
+@2669 kind:data(any) addr:0x020ff264 local
+@2018 kind:data(any) addr:0x020ff26c local
+@1995 kind:data(any) addr:0x020ff274 local
+@1977 kind:data(any) addr:0x020ff27c local
+@1963 kind:data(any) addr:0x020ff284 local
+@2107 kind:data(any) addr:0x020ff28c local
+@2125 kind:data(any) addr:0x020ff294 local
+@2621 kind:data(any) addr:0x020ff29c local
+@2673 kind:data(any) addr:0x020ff2a4 local
+@2729 kind:data(any) addr:0x020ff2ac local
+@2965 kind:data(any) addr:0x020ff2b4 local
 data_ov128_020ff2bc kind:data(any) addr:0x020ff2bc
 _ZTV18UnkStruct_020d0eac kind:data(word[40]) addr:0x020ff2d0
 @4369 kind:data(any) addr:0x020ff370 local
