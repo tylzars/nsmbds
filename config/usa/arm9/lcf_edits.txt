@@ -5,7 +5,6 @@ alias _Z21HaltWithStackSnapshotv HaltWithStackSnapshot 0
 alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
 alias _ZN18UnkStruct_0200313cC2Ev _ZN18UnkStruct_0200313cC1Ev 0
-alias _ZN18UnkStruct_0201c0f4C2Ev _ZN18UnkStruct_0201c0f4C1Ev 0
 alias _ZN10NodeMarkerC2Ev _ZN10NodeMarkerC1Ev 0
 alias _ZN10NodeMarkerD2Ev _ZN10NodeMarkerD1Ev 0
 

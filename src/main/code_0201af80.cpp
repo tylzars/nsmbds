@@ -423,11 +423,10 @@ s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 l
     return 0;
 }
 
-UnkStruct_0201c0f4 *gListTail;
 s32 data_0208ae98;
 Unk0201cd7c *data_0208ae8c;
+UnkStruct_0201c0f4 *gListTail;
 UnkStruct_0201c0f4 *gListHead;
-Unk0201d174Fn gHandler;
 
 Unk0201d174Fn gHandlers[3] = {(Unk0201d174Fn) &LineAttachment::TrySnapToLineByKind,
                               (Unk0201d174Fn) &LineAttachment::TrySnapToLineByKindWithWrap,
@@ -447,6 +446,8 @@ Unk0208aebc data_0208aebc = {
      (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleLowerHalf,
      (Unk0201c1e4Fn) &LineAttachment::TrySnapToFlatLineWithBounds},
 };
+
+Unk0201d174Fn gHandler;
 
 inline Vector::Vector() {}
 
@@ -1143,10 +1144,10 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
 
 void UnkStruct_0201b074::func_v4() {}
 
-UnkStruct_0201b074::~UnkStruct_0201b074() {}
+inline UnkStruct_0201b074::~UnkStruct_0201b074() {}
 
-UnkStruct_0201afec::~UnkStruct_0201afec() {}
+inline UnkStruct_0201afec::~UnkStruct_0201afec() {}
 
-UnkStruct_020030a4::~UnkStruct_020030a4() {}
+inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
-UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline UnkStruct_020030e8::~UnkStruct_020030e8() {}

@@ -345,11 +345,12 @@ src/main/code_02019c18.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0201af80.cpp:
+    complete
     .text       start:0x0201af80 end:0x0201da28
     .init       start:0x02025ca4 end:0x02025e7c
     .ctor       start:0x02039198 end:0x0203919c
-    .autobss_3  start:0x0208ae8c end:0x0208af3c
     .data       start:0x0203c590 end:0x0203c6bc
+    .autobss_3  start:0x0208ae8c end:0x0208af3c
 
 // provisional: file name and boundaries
 src/main/code_0201da28.cpp:

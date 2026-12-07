@@ -88,6 +88,24 @@ struct Unk0201bc50A {
     /* 16 */ u8 mUnk_16;
 };
 
+class UnkStruct_020030e8 : public UnkStruct_0201c0f4 {
+public:
+    UnkStruct_020030e8();
+    virtual void RefreshPointsFromOwner();
+    virtual ~UnkStruct_020030e8();
+    void func_0201bbe4(s32 a, s32 b);
+    void func_0201bc00(s32 a);
+    void func_0201bc18(s32 a);
+    void func_0201bc30(s32 a, s32 b);
+    void SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const Vector *c);
+    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
+
+    /* 0x58 */ UnkStruct_020030d8 mUnk_58;
+    /* 0x64 */ s32 mUnk_64;
+    /* 0x68 */ s32 mUnk_68;
+    /* 0x6c */ s32 mUnk_6c;
+};
+
 class UnkStruct_020030a4 : public UnkStruct_0201c0f4 {
 public:
     UnkStruct_020030a4();
@@ -118,24 +136,6 @@ public:
     /* 0x7c */ UnkStruct_020030d8 mUnk_7c;
     /* 0x88 */ UnkStruct_020030d8 mUnk_88;
     /* 0x94 */ UnkStruct_020030d8 mUnk_94;
-};
-
-class UnkStruct_020030e8 : public UnkStruct_0201c0f4 {
-public:
-    UnkStruct_020030e8();
-    virtual void RefreshPointsFromOwner();
-    virtual ~UnkStruct_020030e8();
-    void func_0201bbe4(s32 a, s32 b);
-    void func_0201bc00(s32 a);
-    void func_0201bc18(s32 a);
-    void func_0201bc30(s32 a, s32 b);
-    void SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const Vector *c);
-    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
-
-    /* 0x58 */ UnkStruct_020030d8 mUnk_58;
-    /* 0x64 */ s32 mUnk_64;
-    /* 0x68 */ s32 mUnk_68;
-    /* 0x6c */ s32 mUnk_6c;
 };
 
 class UnkStruct_0201b074 : public UnkStruct_0201c0f4 {

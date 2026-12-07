@@ -296,7 +296,7 @@ gListTail kind:bss addr:0x0208ae94
 data_0208ae98 kind:bss addr:0x0208ae98
 gHandler kind:bss addr:0x0208ae9c
 gHandlers kind:bss addr:0x0208aea4
-data_0208aebc kind:bss addr:0x0208aebc
+data_0208aebc kind:bss(size=0x80) addr:0x0208aebc
 gFlags kind:bss addr:0x0208af3c
 gFlagTimerBits kind:bss addr:0x0208af44
 gFlagTimers kind:bss(size=0x100) addr:0x0208af84
