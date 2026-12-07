@@ -1277,7 +1277,6 @@ void StartMultiBootParentAndRegisterFile(const u8 **a, u16 b) {
     HaltWithRegisters();
 }
 
-extern u8 data_02085220[];
 
 extern void MB_EndToIdle(void);
 
@@ -1826,7 +1825,7 @@ u32 ReloadRomArchiveFromBlock(u32 *a) {
     Unk020495e0 v[4];
     s32 i;
 
-    h = FS_FindArchive(data_02085220, 3);
+    h = FS_FindArchive((const u8 *) "rom", 3);
     FS_UnloadArchive(h);
     FS_SetArchiveProc(h, ProcessRomArchiveCommand, -1);
     r = *a++;
