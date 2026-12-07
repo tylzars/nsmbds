@@ -178,8 +178,8 @@ _ZN18UnkStruct_0212fae0C1Ev kind:function(arm,size=0x1c) addr:0x02138988
 _Z19func_ov013_021389a4v kind:function(arm,size=0xe0) addr:0x021389a4
 _Z14CreateKoopaNewv kind:function(arm,size=0xe0) addr:0x02138a84
 _ZN8KoopaNew19func_ov013_02138b64Ev kind:function(arm,size=0x8) addr:0x02138b64
-_ZN9KoopafireD1Ev kind:function(arm,size=0x84) addr:0x02138b6c
-_ZN9KoopafireD0Ev kind:function(arm,size=0x8c) addr:0x02138bf0
+_ZN9KoopafireD1Ev kind:function(arm,size=0x84) addr:0x02138b6c weak
+_ZN9KoopafireD0Ev kind:function(arm,size=0x8c) addr:0x02138bf0 weak
 _ZN9Koopafire13IsOutsideViewEv kind:function(arm,size=0x8) addr:0x02138c7c
 _ZN9Koopafire7ReleaseEv kind:function(arm,size=0x8) addr:0x02138c84
 _ZN9Koopafire18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02138c8c
@@ -417,11 +417,11 @@ gThirdKindRecord kind:data(any) addr:0x0213ba90
 gAttackTimersByKind kind:data(any) addr:0x0213ba9c
 gJumpTimersByKind kind:data(any) addr:0x0213baa8
 _ZTV8KoopaNew kind:data(any) addr:0x0213bab4
-gLastPolygonIdOffset kind:data(any) addr:0x0213bbc8
-@6808 kind:data(any) addr:0x0213bbcc local
-@6804 kind:data(any) addr:0x0213bbd4 local
-@6806 kind:data(any) addr:0x0213bbdc local
-@6810 kind:data(any) addr:0x0213bbe4 local
+gLastPolygonIdOffset kind:data(byte) addr:0x0213bbc8
+@3592 kind:data(any) addr:0x0213bbcc local
+@3588 kind:data(any) addr:0x0213bbd4 local
+@3590 kind:data(any) addr:0x0213bbdc local
+@3586 kind:data(any) addr:0x0213bbe4 local
 gKoopafireRecord kind:data(any) addr:0x0213bbec
 _ZTV9Koopafire kind:data(word[69]) addr:0x0213bbf8
 @6816 kind:data(any) addr:0x0213bd0c local
@@ -438,5 +438,5 @@ _ZGVkindFuncs$4879 kind:bss addr:0x0213be70 local
 kindFuncs$4879 kind:bss addr:0x0213be74 local
 kindFuncs$4893 kind:bss addr:0x0213be8c local
 attackFuncs$4860 kind:bss addr:0x0213bea4 local
-_ZGVt$6564 kind:bss addr:0x0213bec4 local
-t$6564 kind:bss(size=0x20) addr:0x0213bec8 local
+_ZGVkindHandlers$3584 kind:bss addr:0x0213bec4 local
+kindHandlers$3584 kind:bss(size=0x20) addr:0x0213bec8 local

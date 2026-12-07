@@ -493,4 +493,4 @@ BOOL Koopafire::IsOutsideView() {
     return 0;
 }
 
-Koopafire::~Koopafire() {}
+inline Koopafire::~Koopafire() {}
