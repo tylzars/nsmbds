@@ -223,16 +223,14 @@ s32 NNS_SndArcLoadSeq(u32 a, void *b) {
 }
 
 s32 NNSi_SndArcLoadGroup(u32 groupNo, void *heap) {
-    Unk0205f7fcT *t;
+    Unk0205f7fcT *t = NNS_SndArcGetGroupInfo(groupNo);
     u32 i;
-    Unk0205f7fcE *e;
-    s32 rc;
-    t = NNS_SndArcGetGroupInfo(groupNo);
     if (t == 0) {
         return 1;
     }
     for (i = 0; i < t->mUnk_00; i++) {
-        e = &t->mUnk_04[i];
+        Unk0205f7fcE *e = &t->mUnk_04[i];
+        s32 rc;
         switch (e->mUnk_00) {
             case 0:
                 rc = NNSi_SndArcLoadSeq(e->mUnk_04, e->mUnk_01, heap, 1, 0);
