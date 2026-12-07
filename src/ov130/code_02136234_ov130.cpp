@@ -268,8 +268,8 @@ u8 PopupMenu::DrawMenu() {
         mActiveWidgets[i]->DrawItem();
     }
     if (mState == 2) {
-        func_ov130_02126290(data_02042590[61], 128, 28);
-        func_ov130_02126290(data_02042590[62], 40, 56);
+        AddOamEntriesToSecondList(data_02042590[61], 128, 28);
+        AddOamEntriesToSecondList(data_02042590[62], 40, 56);
     }
     return mState;
 }
@@ -420,7 +420,7 @@ void UnkStruct_021366b0::func_ov130_02136630(s32 a, s32 b, s32 c, s32 d) {
 }
 
 void UnkStruct_021366b0::DrawItem() {
-    func_ov130_02126290(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_021366b0::func_ov130_021365c8(s32 a) {
@@ -458,7 +458,7 @@ void UnkStruct_021364f8::func_ov130_021364a0(s32 a, s32 b, s32 c) {
 }
 
 void UnkStruct_021364f8::DrawItem() {
-    func_ov130_02126290(data_02042590[mUnk_20 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mUnk_20 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_021364f8::func_ov130_02136424() {
@@ -491,7 +491,7 @@ void UnkStruct_021363a4::func_ov130_02136334(s32 a, s32 b) {
 }
 
 void UnkStruct_021363a4::DrawItem() {
-    func_ov130_02126290(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_021363a4::func_ov130_021362d4(s32 a) {

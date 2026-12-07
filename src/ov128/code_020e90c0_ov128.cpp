@@ -853,8 +853,8 @@ void UnkStruct_020e90c0::DrawRoamers() {
             if (fadeLevel != 0) {
                 sign = 1;
             }
-            func_ov130_02125c28(1, data_ov127_020b491c[imageTableIndex], pixelColumn, pixelRow, -1, v6, 4096, 4096, 0,
-                                sign);
+            AddOamEntriesWithScaleAndAngle(1, data_ov127_020b491c[imageTableIndex], pixelColumn, pixelRow, -1, v6, 4096,
+                                           4096, 0, sign);
         }
     }
 }
@@ -1264,8 +1264,8 @@ void UnkStruct_020e90c0::DrawIntroActor() {
     if (mIntroActors[0].mIsVisible == 0) {
         return;
     }
-    func_ov130_02125c28(0, data_ov127_020b45e0[mIntroActors[0].mImageIndex], mIntroActors[0].mPosX >> 12,
-                        mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000, mIntroActors[0].mUnk_10, -1);
+    AddOamEntriesWithScaleAndAngle(0, data_ov127_020b45e0[mIntroActors[0].mImageIndex], mIntroActors[0].mPosX >> 12,
+                                   mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000, mIntroActors[0].mUnk_10, -1);
 }
 
 void UnkStruct_020e90c0::HideIntroImage() {

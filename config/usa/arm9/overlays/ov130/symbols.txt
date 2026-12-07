@@ -170,11 +170,11 @@ _ZN13FrameSequenceD0Ev kind:function(arm,size=0x2c) addr:0x02125ae8
 _ZN13FrameSequenceD1Ev kind:function(arm,size=0x1c) addr:0x02125b14
 _ZN13FrameSequenceC1Ev kind:function(arm,size=0x1c) addr:0x02125b30
 _Z15FindOrAddMatrixP11Unk020247c8PiS1_ kind:function(arm,size=0xdc) addr:0x02125b4c
-_Z19func_ov130_02125c28iPviiiiiiii kind:function(arm,size=0x668) addr:0x02125c28
-_Z19func_ov130_02126290Pvii kind:function(arm,size=0x4c) addr:0x02126290
-_Z19func_ov130_021262dcPviiii kind:function(arm,size=0x50) addr:0x021262dc
-_Z19func_ov130_0212632ciPviiiiit kind:function(arm,size=0x454) addr:0x0212632c
-_Z19func_ov130_02126780iPviiiiS_ kind:function(arm,size=0x2b8) addr:0x02126780
+_Z30AddOamEntriesWithScaleAndAngleiPviiiiiiii kind:function(arm,size=0x668) addr:0x02125c28
+_Z25AddOamEntriesToSecondListPvii kind:function(arm,size=0x4c) addr:0x02126290
+_Z27AddOamEntriesToSecondListExPviiii kind:function(arm,size=0x50) addr:0x021262dc
+_Z28AddOamEntryWithScaleAndAngleiPviiiiit kind:function(arm,size=0x454) addr:0x0212632c
+_Z21AddOamEntryWithMatrixiPviiiiS_ kind:function(arm,size=0x2b8) addr:0x02126780
 _ZN18UnkStruct_02126a38D0Ev kind:function(arm,size=0x40) addr:0x02126a38
 _ZN18UnkStruct_02126a38D1Ev kind:function(arm,size=0x38) addr:0x02126a78
 _ZN18UnkStruct_02126a3818TryPassExecuteGateEv kind:function(arm,size=0x30) addr:0x02126ab0
@@ -616,7 +616,7 @@ data_ov130_021388c4 kind:data(any) addr:0x021388c4
 data_ov130_02138954 kind:data(any) addr:0x02138954
 @4173 kind:data(byte[13]) addr:0x0213895c local
 @4174 kind:data(byte[18]) addr:0x0213896c local
-data_ov130_02138980 kind:data(any) addr:0x02138980
+gMenuEntryLabels kind:data(any) addr:0x02138980
 @4171 kind:data(byte[23]) addr:0x02138994 local
 @4172 kind:data(byte[26]) addr:0x021389ac local
 data_ov130_02138a24 kind:data(word[1]) addr:0x02138a24
@@ -682,7 +682,7 @@ data_ov130_02139098 kind:data(any) addr:0x02139098
 @4383 kind:data(byte[10]) addr:0x021390dc local
 @4388 kind:data(byte[11]) addr:0x021390e8 local
 @4385 kind:data(any) addr:0x021390f4 local
-data_ov130_02139100 kind:data(byte[54]) addr:0x02139100
+gMenuEntryCodes kind:data(byte[54]) addr:0x02139100
 data_ov130_02139194 kind:data(byte[2]) addr:0x02139194
 data_ov130_02139198 kind:data(byte[2]) addr:0x02139198
 data_ov130_021391cc kind:data(word[212]) addr:0x021391cc

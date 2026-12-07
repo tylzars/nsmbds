@@ -430,7 +430,7 @@ void RouletteScreen::DrawRandomEntryAndRoundNumbers() {
     if (GetStoredEntryIndex() != 4) {
         return;
     }
-    func_ov130_02126290(data_02042590[mRandomEntryIndex + 218], 128 - data_0208b5b4, 112);
+    AddOamEntriesToSecondList(data_02042590[mRandomEntryIndex + 218], 128 - data_0208b5b4, 112);
     DrawRoundNumbers(0);
 }
 
@@ -451,9 +451,9 @@ void RouletteScreen::DrawCursor() {
     if (mState == 1) {
         return;
     }
-    func_ov130_021262dc(data_02042590[gCursorImageSequence[mSequenceIndex]],
-                        gCursorCellPosX[mCursorIndex + cellTableOffset],
-                        gCursorCellPosY[mCursorIndex + cellTableOffset], -1, 1);
+    AddOamEntriesToSecondListEx(data_02042590[gCursorImageSequence[mSequenceIndex]],
+                                gCursorCellPosX[mCursorIndex + cellTableOffset],
+                                gCursorCellPosY[mCursorIndex + cellTableOffset], -1, 1);
 }
 
 void RouletteScreen::DrawRevealedNumber() {
@@ -462,10 +462,10 @@ void RouletteScreen::DrawRevealedNumber() {
         return;
     }
     if (mState < 8) {
-        func_ov130_021262dc(data_02042590[52], 104, 112, -1, 1);
+        AddOamEntriesToSecondListEx(data_02042590[52], 104, 112, -1, 1);
         v1 = AdvanceRandomAndSetCaller() % 100;
-        func_ov130_021262dc(data_02042590[v1 / 10 + 34], 136, 112, -1, 1);
-        func_ov130_021262dc(data_02042590[v1 % 10 + 34], 152, 112, -1, 1);
+        AddOamEntriesToSecondListEx(data_02042590[v1 / 10 + 34], 136, 112, -1, 1);
+        AddOamEntriesToSecondListEx(data_02042590[v1 % 10 + 34], 152, 112, -1, 1);
         return;
     }
     if (data_ov130_0213acb4 + 1 == 10) {
@@ -473,15 +473,15 @@ void RouletteScreen::DrawRevealedNumber() {
     } else {
         v1 = 104;
     }
-    func_ov130_021262dc(data_02042590[52], v1, 112, -1, 1);
+    AddOamEntriesToSecondListEx(data_02042590[52], v1, 112, -1, 1);
     if (data_ov130_0213acb4 + 1 == 10) {
-        func_ov130_021262dc(data_02042590[35], (u8) (v1 + 24), 112, -1, 1);
+        AddOamEntriesToSecondListEx(data_02042590[35], (u8) (v1 + 24), 112, -1, 1);
         v1 = v1 + 40;
     } else {
         v1 = v1 + 32;
     }
-    func_ov130_021262dc(data_02042590[(data_ov130_0213acb4 + 1) % 10 + 34], v1, 112, -1, 1);
-    func_ov130_021262dc(data_02042590[34], (u8) (v1 + 16), 112, -1, 1);
+    AddOamEntriesToSecondListEx(data_02042590[(data_ov130_0213acb4 + 1) % 10 + 34], v1, 112, -1, 1);
+    AddOamEntriesToSecondListEx(data_02042590[34], (u8) (v1 + 16), 112, -1, 1);
 }
 
 void RouletteScreen::DrawRoundNumbers(s32 isFixed) {
@@ -496,11 +496,11 @@ void RouletteScreen::DrawRoundNumbers(s32 isFixed) {
     }
     if (mRoundIndex != GetRoundCount()) {
         s32 imageColumn = 152 - scrollOffset;
-        func_ov130_021262dc(data_02042590[50], imageColumn, 72, -1, fixedFlag);
-        func_ov130_021262dc(data_02042590[mRoundIndex + 24], imageColumn, 72, -1, fixedFlag);
-        func_ov130_021262dc(data_02042590[GetRoundCount() + 24], 176 - scrollOffset, 80, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(data_02042590[50], imageColumn, 72, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(data_02042590[mRoundIndex + 24], imageColumn, 72, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(data_02042590[GetRoundCount() + 24], 176 - scrollOffset, 80, -1, fixedFlag);
     } else {
-        func_ov130_021262dc(data_02042590[151], 124 - scrollOffset, 76, -1, fixedFlag);
+        AddOamEntriesToSecondListEx(data_02042590[151], 124 - scrollOffset, 76, -1, fixedFlag);
     }
 }
 

@@ -550,10 +550,11 @@ void UnkStruct_0209a698::func_ov126_02098854(BOOL a) {
         v1 = 4;
     }
     if (a != 0) {
-        func_ov130_021262dc(data_02042590[v1 * 2 + 87], mUnk_00.mUnk_04 / 0x1000, mUnk_00.mUnk_08 / 0x1000, -1, 0);
+        AddOamEntriesToSecondListEx(data_02042590[v1 * 2 + 87], mUnk_00.mUnk_04 / 0x1000, mUnk_00.mUnk_08 / 0x1000, -1,
+                                    0);
         return;
     }
-    func_ov130_021262dc(data_02042590[v1 * 2 + 86], mUnk_00.mUnk_04 / 0x1000, mUnk_00.mUnk_08 / 0x1000, -1, 0);
+    AddOamEntriesToSecondListEx(data_02042590[v1 * 2 + 86], mUnk_00.mUnk_04 / 0x1000, mUnk_00.mUnk_08 / 0x1000, -1, 0);
 }
 
 UnkStruct_0209a698::~UnkStruct_0209a698() {}

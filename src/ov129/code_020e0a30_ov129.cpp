@@ -1174,8 +1174,8 @@ void UnkStruct_020e0b50::DrawSegments() {
         s32 screenVertical = segmentPos.mUnk_08 >> 12;
         s32 screenHorizontal = segmentPos.mUnk_04 >> 12;
         s32 imageIndex = GetSegmentImageIndex(i);
-        func_ov130_0212632c(1, gMultiSegmentImages[imageIndex], screenHorizontal, screenVertical, drawArg, -1, 4096,
-                            (u16) segmentAngle);
+        AddOamEntryWithScaleAndAngle(1, gMultiSegmentImages[imageIndex], screenHorizontal, screenVertical, drawArg, -1,
+                                     4096, (u16) segmentAngle);
         if (i == 0) {
             if (mIsStiff != 0 && mUnk_5c > 0) {
                 puffImageIndex = (12288 - mUnk_5c) >> 12;
@@ -1185,8 +1185,8 @@ void UnkStruct_020e0b50::DrawSegments() {
                 puffPos.mUnk_08 += segmentPos.mUnk_08;
                 s32 puffScale =
                     puffImageIndex != 0 ? 4096 : FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
-                func_ov130_0212632c(1, data_ov127_020b3f14[puffImageIndex], puffPos.mUnk_04 >> 12,
-                                    puffPos.mUnk_08 >> 12, -1, -1, puffScale, (u16) segmentAngle);
+                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[puffImageIndex], puffPos.mUnk_04 >> 12,
+                                             puffPos.mUnk_08 >> 12, -1, -1, puffScale, (u16) segmentAngle);
             } else if (mHandlerFunc == data_ov129_02119d7c_inline()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
                     UnkStruct_020391e8 puffPos(0, -81920);
@@ -1198,8 +1198,8 @@ void UnkStruct_020e0b50::DrawSegments() {
                     puffPos.Rotate(segmentAngle);
                     puffPos.mUnk_04 += segmentPos.mUnk_04;
                     puffPos.mUnk_08 += segmentPos.mUnk_08;
-                    func_ov130_0212632c(1, data_ov127_020b3ee4[cloudImageIndex], puffPos.mUnk_04 >> 12,
-                                        puffPos.mUnk_08 >> 12, -1, -1, 4096, (u16) (segmentAngle & 0xf800));
+                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[cloudImageIndex], puffPos.mUnk_04 >> 12,
+                                                 puffPos.mUnk_08 >> 12, -1, -1, 4096, (u16) (segmentAngle & 0xf800));
                 }
             }
         }
@@ -1237,16 +1237,16 @@ void UnkStruct_020e0b50::DrawSegmentsInRow() {
         s32 screenVertical = segmentPos.mUnk_08 >> 12;
         s32 screenHorizontal = segmentPos.mUnk_04 >> 12;
         s32 imageIndex = GetSegmentImageIndex(i);
-        func_ov130_0212632c(0, gMultiSegmentImages[imageIndex], screenHorizontal, screenVertical, drawArg, -1, 4096,
-                            (u16) segmentAngle);
+        AddOamEntryWithScaleAndAngle(0, gMultiSegmentImages[imageIndex], screenHorizontal, screenVertical, drawArg, -1,
+                                     4096, (u16) segmentAngle);
         if (i == 0 && mIsStiff != 0 && IsTouchable()) {
             UnkStruct_020391e8 puffPos(8192, -98304);
             puffPos.Rotate(segmentAngle);
             puffPos.mUnk_04 += segmentPos.mUnk_04;
             puffPos.mUnk_08 += segmentPos.mUnk_08;
             s32 puffScale = FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
-            func_ov130_0212632c(0, data_ov127_020b3f14[0], puffPos.mUnk_04 >> 12, puffPos.mUnk_08 >> 12, -1, -1,
-                                puffScale, (u16) segmentAngle);
+            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], puffPos.mUnk_04 >> 12, puffPos.mUnk_08 >> 12, -1,
+                                         -1, puffScale, (u16) segmentAngle);
         }
     }
 }

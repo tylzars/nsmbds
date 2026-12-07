@@ -266,7 +266,7 @@ s32 EntryScreen::DrawObject() {
     for (v1 = data_02088804 - 1; v1 >= 0; v1--) {
         mPlayerRows[v1].DrawItem();
     }
-    func_ov130_02126290(data_02042590[mRoundCount + 34], 448 - data_0208b5a4, 100);
+    AddOamEntriesToSecondList(data_02042590[mRoundCount + 34], 448 - data_0208b5a4, 100);
     if (IsMultiBootParentActive() != 0) {
         if (mRoundCount < 6) {
             mIncreaseButton.DrawItem();
@@ -320,7 +320,7 @@ BOOL EntryButton::IsAtSlideTarget() {
 
 void EntryButton::DrawItem() {
     if (data_02088804 != 2 && mEntryIndex == 3) {
-        func_ov130_02126290(data_02042590[156], mPosX, mPosY);
+        AddOamEntriesToSecondList(data_02042590[156], mPosX, mPosY);
         return;
     }
     s32 tableOffset;
@@ -331,7 +331,7 @@ void EntryButton::DrawItem() {
     }
     s32 altImage = mIsAlternateImage;
     s32 imageIndex = data_ov130_02138c28[mEntryIndex + tableOffset];
-    func_ov130_02126290(data_02042590[imageIndex + altImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[imageIndex + altImage], mPosX, mPosY);
 }
 
 BOOL EntryButton::TryTakeEntryPress() {
@@ -367,7 +367,7 @@ void RoundCountButton::StartSlideIn() {
 }
 
 void RoundCountButton::DrawItem() {
-    func_ov130_02126290(data_02042590[data_ov130_02138c10[mButtonIndex] + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[data_ov130_02138c10[mButtonIndex] + mIsAlternateImage], mPosX, mPosY);
 }
 
 UnkStruct_0212da50::UnkStruct_0212da50() {}

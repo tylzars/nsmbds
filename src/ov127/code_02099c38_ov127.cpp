@@ -129,24 +129,24 @@ void DrawMatrixEntryOnBothAsIs(void *entry, s32 column, s32 row, void *matrix) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, -1, -1, matrix);
-    func_ov130_02126780(1, entry, column, row, -1, -1, matrix);
+    AddOamEntryWithMatrix(0, entry, column, row + 0xc0 + gScreenGap, -1, -1, matrix);
+    AddOamEntryWithMatrix(1, entry, column, row, -1, -1, matrix);
 }
 
 void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, -1, matrix);
-    func_ov130_02126780(1, entry, column, row, paletteBank, -1, matrix);
+    AddOamEntryWithMatrix(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, -1, matrix);
+    AddOamEntryWithMatrix(1, entry, column, row, paletteBank, -1, matrix);
 }
 
 void DrawMatrixEntryOnBoth(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02126780(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, matrix);
-    func_ov130_02126780(1, entry, column, row, paletteBank, priority, matrix);
+    AddOamEntryWithMatrix(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, matrix);
+    AddOamEntryWithMatrix(1, entry, column, row, paletteBank, priority, matrix);
 }
 
 Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
@@ -155,10 +155,11 @@ Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteB
         return 0;
     }
     if (row >= -0x100 - gScreenGap && row < -gScreenGap) {
-        return func_ov130_0212632c(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, scale, angle);
+        return AddOamEntryWithScaleAndAngle(0, entry, column, row + 0xc0 + gScreenGap, paletteBank, priority, scale,
+                                            angle);
     }
     if (row >= -0x40 && row < 0xc0) {
-        return func_ov130_0212632c(1, entry, column, row, paletteBank, priority, scale, angle);
+        return AddOamEntryWithScaleAndAngle(1, entry, column, row, paletteBank, priority, scale, angle);
     }
     return 0;
 }
@@ -167,22 +168,23 @@ void DrawEntriesOnBoth(void *entries, s32 column, s32 row, s32 paletteBank, s32 
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02125c28(0, entries, column, row + 0xc0 + gScreenGap, paletteBank, priority, 0x1000, 0x1000, 0, -1);
-    func_ov130_021262dc(entries, column, row, paletteBank, priority);
+    AddOamEntriesWithScaleAndAngle(0, entries, column, row + 0xc0 + gScreenGap, paletteBank, priority, 0x1000, 0x1000,
+                                   0, -1);
+    AddOamEntriesToSecondListEx(entries, column, row, paletteBank, priority);
 }
 
 void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02126780(0, entry, column, row, -1, -1, matrix);
+    AddOamEntryWithMatrix(0, entry, column, row, -1, -1, matrix);
 }
 
 void DrawMatrixEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02126780(0, entry, column, row, paletteBank, priority, matrix);
+    AddOamEntryWithMatrix(0, entry, column, row, paletteBank, priority, matrix);
 }
 
 Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
@@ -190,35 +192,35 @@ Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 palett
     if (!gActiveScene) {
         return 0;
     }
-    return func_ov130_0212632c(0, entry, column, row, paletteBank, priority, scale, angle);
+    return AddOamEntryWithScaleAndAngle(0, entry, column, row, paletteBank, priority, scale, angle);
 }
 
 void DrawEntriesOnUpper(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02125c28(0, entries, column, row, paletteBank, priority, 0x1000, 0x1000, 0, -1);
+    AddOamEntriesWithScaleAndAngle(0, entries, column, row, paletteBank, priority, 0x1000, 0x1000, 0, -1);
 }
 
 void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02126780(1, entry, column, row, -1, -1, matrix);
+    AddOamEntryWithMatrix(1, entry, column, row, -1, -1, matrix);
 }
 
 void DrawMatrixEntryOnLower(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_02126780(1, entry, column, row, paletteBank, priority, matrix);
+    AddOamEntryWithMatrix(1, entry, column, row, paletteBank, priority, matrix);
 }
 
 void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority) {
     if (gActiveScene == 0) {
         return;
     }
-    func_ov130_021262dc(entries, column, row, paletteBank, priority);
+    AddOamEntriesToSecondListEx(entries, column, row, paletteBank, priority);
 }
 
 s32 CopyEntriesWithTileOffset(OamSourceEntry *sourceEntries, OamSourceEntry *destEntries, s32 tileOffset) {

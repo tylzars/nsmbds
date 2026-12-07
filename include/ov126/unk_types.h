@@ -146,4 +146,4 @@ void func_ov130_02123688(s32 a);
 s32 func_ov130_02122758(s32 a);
 void func_ov130_02122f60(void);
 void func_ov130_021236b0(s32 a);
-void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
+void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);

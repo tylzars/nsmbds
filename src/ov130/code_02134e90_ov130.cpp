@@ -31,7 +31,7 @@
 
 Unk0204c9a4V data_ov130_02139098 = {func_ov130_021351f8, 0x152, 0x152};
 
-u16 data_ov130_02139100[27] = {
+u16 gMenuEntryCodes[27] = {
     0x166, 0x169, 0x180, 0x16d, 0x16e, 0x16f, 0x171, 0x172, 0x167, 0x168, 0x16a, 0x16c, 0x170, 0x175,
     0x174, 0x173, 0x176, 0x177, 0x178, 0x179, 0x17a, 0x17b, 0x17c, 0x17d, 0x17e, 0x17f, 0x148,
 };
@@ -46,19 +46,19 @@ void UnkStruct_02139140::SetEntryCount() {
     mUnk_68 = 27;
 }
 
-char *UnkStruct_02139140::GetEntryText(s32 a) {
-    char *v1[27] = {
+char *UnkStruct_02139140::GetEntryText(s32 entryIndex) {
+    char *labels[27] = {
         "HANACHAN",    "SNOWBALL", "LUIGI",    "COIN",       "MEMORY",  "BOMROOM", "PACHINKO", "TAMAIRE",   "JUMP",
         "JUMP2",       "AMIDA",    "FLOWER",   "BOMTHROW",   "SPEED",   "CARD",    "TERESA",   "BLACKJACK", "PANEL",
         "TRAMPOLINE2", "MOGURA",   "TAMAYOKE", "INDIPORKER", "RIVERSI", "BALLOON", "SNOWWAR",  "MCARLO",    "TITLE",
     };
-    return v1[a];
+    return labels[entryIndex];
 }
 
-void UnkStruct_02139140::RequestEntryScene(s32 a) {
+void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
     BOOL v2 = 0;
     BOOL v1 = 0;
-    u16 v3 = data_ov130_02139100[a];
+    u16 entryCode = gMenuEntryCodes[entryIndex];
     if (data_020887fc != 0 && data_020887fc != 9) {
         v1 = 1;
     }
@@ -66,30 +66,30 @@ void UnkStruct_02139140::RequestEntryScene(s32 a) {
         v2 = 1;
     }
     if (v2 != 0) {
-        if (v3 == 328 || v3 == 0x14e) {
+        if (entryCode == 328 || entryCode == 0x14e) {
             return;
         }
     }
-    if (v3 == 328 || v3 == 0x14e) {
+    if (entryCode == 328 || entryCode == 0x14e) {
         func_02024ab8();
-        RequestObjectIfChangedWithValue(v3, 0, 0);
+        RequestObjectIfChangedWithValue(entryCode, 0, 0);
     } else {
         func_02024ad0(&data_ov130_0213ad08);
         data_ov130_0213ad08.func_ov130_02135230(0);
         data_ov130_0213ace4 = 1;
-        gNextObjectId = data_ov130_02139100[a];
+        gNextObjectId = gMenuEntryCodes[entryIndex];
         data_ov130_02137de0 = 28;
         data_ov130_02137dec = 0;
         data_ov130_02137df0 = 0;
         RequestObjectIfChangedWithValue(0x151, 0, 0);
-        u32 v5;
-        u32 v4 = (u32) data_ov130_02137bf0 / 10;
-        for (v5 = 0; v5 < v4; v5++) {
-            if (v3 == data_ov130_02137df8[v5].mUnk_00) {
-                data_ov130_02137dec = data_ov130_02137df8[v5].mUnk_02;
-                data_ov130_02137de0 = data_ov130_02137df8[v5].mUnk_04;
-                data_ov130_02137de8 = data_ov130_02137df8[v5].mUnk_06;
-                data_ov130_021395e4 = data_ov130_02137df8[v5].mUnk_08;
+        u32 rowIndex;
+        u32 rowCount = (u32) data_ov130_02137bf0 / 10;
+        for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+            if (entryCode == data_ov130_02137df8[rowIndex].mUnk_00) {
+                data_ov130_02137dec = data_ov130_02137df8[rowIndex].mUnk_02;
+                data_ov130_02137de0 = data_ov130_02137df8[rowIndex].mUnk_04;
+                data_ov130_02137de8 = data_ov130_02137df8[rowIndex].mUnk_06;
+                data_ov130_021395e4 = data_ov130_02137df8[rowIndex].mUnk_08;
                 break;
             }
         }

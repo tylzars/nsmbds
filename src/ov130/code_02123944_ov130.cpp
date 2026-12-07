@@ -276,7 +276,7 @@ void UnkStruct_02124450::UpdateItem() {
 }
 
 void UnkStruct_02124450::DrawItem() {
-    func_ov130_02126290(data_02042590[mUnk_5c + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mUnk_5c + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_02124450::func_ov130_021242c4(s32 a) {
@@ -338,7 +338,7 @@ void UnkStruct_021241bc::DrawItem() {
     if (mUnk_52 == 0) {
         return;
     }
-    func_ov130_02126290(data_02042590[mUnk_50 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mUnk_50 + mIsAlternateImage], mPosX, mPosY);
 }
 
 void UnkStruct_021241bc::func_ov130_02124088() {
@@ -385,12 +385,12 @@ void UnkStruct_02124000::DrawItem() {
     p.x = mPosX;
     p.y = mPosY;
     if (mUnk_43 != 1) {
-        func_ov130_02125c28(0, data_02042590[mUnk_42 + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000, 0, -1);
-        func_ov130_02125c28(0, data_02042590[mUnk_40], p.x, p.y, v2, -1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, data_02042590[mUnk_42 + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, data_02042590[mUnk_40], p.x, p.y, v2, -1, 0x1000, 0x1000, 0, -1);
     }
     if (mUnk_43 != 0) {
-        func_ov130_02126290(data_02042590[mUnk_42 + 0xd3], p.x, p.y);
-        func_ov130_021262dc(data_02042590[mUnk_40], p.x, p.y, v2, -1);
+        AddOamEntriesToSecondList(data_02042590[mUnk_42 + 0xd3], p.x, p.y);
+        AddOamEntriesToSecondListEx(data_02042590[mUnk_40], p.x, p.y, v2, -1);
     }
 }
 
@@ -456,18 +456,22 @@ void UnkStruct_02123c30::func_ov130_02123b20(s32 a, s32 b, s32 c) {
 
 void UnkStruct_02123c30::DrawItem() {
     if (mUnk_4c != 0) {
-        func_ov130_02125c28(0, data_02042590[mUnk_4d + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, data_02042590[mUnk_4d + 0x35], mPosX - 88, mPosY + 8, -1, -1, 0x1000, 0x1000,
+                                       0, -1);
         s32 v1 = mUnk_48;
         BOOL v2 = 0;
         if (v1 >= 100) {
-            func_ov130_02125c28(0, data_02042590[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000, 0x1000, 0, -1);
+            AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 / 100 + 4], mPosX + 60, mPosY + 4, -1, -1, 0x1000,
+                                           0x1000, 0, -1);
             v1 = v1 % 100;
             v2 = 1;
         }
         if (v2 != 0 || v1 >= 10) {
-            func_ov130_02125c28(0, data_02042590[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, -1, 0x1000, 0x1000, 0, -1);
+            AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 / 10 + 4], mPosX + 68, mPosY + 4, -1, -1, 0x1000, 0x1000,
+                                           0, -1);
         }
-        func_ov130_02125c28(0, data_02042590[v1 % 10 + 4], mPosX + 76, mPosY + 4, -1, -1, 0x1000, 0x1000, 0, -1);
+        AddOamEntriesWithScaleAndAngle(0, data_02042590[v1 % 10 + 4], mPosX + 76, mPosY + 4, -1, -1, 0x1000, 0x1000, 0,
+                                       -1);
     }
     UnkStruct_02124000::DrawItem();
 }

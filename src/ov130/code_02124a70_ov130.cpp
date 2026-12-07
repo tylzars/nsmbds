@@ -104,12 +104,13 @@ void FrameSequence::func_ov130_021257a8(s32 a, s32 b) {
     }
     if (mUnk_0c.mUnk_04 == 0x1000 && mUnk_0c.mUnk_08 == 0x1000 && mUnk_2c == 0) {
         if (mUnk_34 == 2) {
-            func_ov130_02125c28(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, 0x1000, 0x1000, 0, -1);
-            func_ov130_021262dc(mUnk_08, a, b, mUnk_2e, mUnk_2f);
+            AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, 0x1000, 0x1000, 0,
+                                           -1);
+            AddOamEntriesToSecondListEx(mUnk_08, a, b, mUnk_2e, mUnk_2f);
         } else if (mUnk_34 == 1) {
-            func_ov130_021262dc(mUnk_08, a, b, mUnk_2e, mUnk_2f);
+            AddOamEntriesToSecondListEx(mUnk_08, a, b, mUnk_2e, mUnk_2f);
         } else {
-            func_ov130_02125c28(0, mUnk_08, a, b, mUnk_2e, mUnk_2f, 0x1000, 0x1000, 0, -1);
+            AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b, mUnk_2e, mUnk_2f, 0x1000, 0x1000, 0, -1);
         }
         return;
     }
@@ -117,11 +118,13 @@ void FrameSequence::func_ov130_021257a8(s32 a, s32 b) {
         *mUnk_08 = (*mUnk_08 & 0xc1fffcff) | 0x100;
     }
     if (mUnk_34 == 2) {
-        func_ov130_02125c28(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04, mUnk_0c.mUnk_08,
-                            mUnk_2c, -1);
-        func_ov130_02125c28(1, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04, mUnk_0c.mUnk_08, mUnk_2c, -1);
+        AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04,
+                                       mUnk_0c.mUnk_08, mUnk_2c, -1);
+        AddOamEntriesWithScaleAndAngle(1, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04, mUnk_0c.mUnk_08, mUnk_2c,
+                                       -1);
     } else {
-        func_ov130_02125c28(mUnk_34, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04, mUnk_0c.mUnk_08, mUnk_2c, -1);
+        AddOamEntriesWithScaleAndAngle(mUnk_34, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04, mUnk_0c.mUnk_08,
+                                       mUnk_2c, -1);
     }
 }
 

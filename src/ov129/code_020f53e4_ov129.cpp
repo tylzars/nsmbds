@@ -841,8 +841,10 @@ void UnkStruct_020f53e4::DrawThrownShots() {
                 DrawEntriesOnBoth(data_ov129_02120680[entryIndex], column, row, -1, -1);
             } else {
                 void *rotatedEntry = data_ov129_02120370[mShots[i].mKind & 3];
-                func_ov130_02125c28(0, rotatedEntry, column, row + 0xe0, -1, -1, 0x1000, 0x1000, mShots[i].mAngle, -1);
-                func_ov130_02125c28(1, rotatedEntry, column, row, -1, -1, 0x1000, 0x1000, mShots[i].mAngle, -1);
+                AddOamEntriesWithScaleAndAngle(0, rotatedEntry, column, row + 0xe0, -1, -1, 0x1000, 0x1000,
+                                               mShots[i].mAngle, -1);
+                AddOamEntriesWithScaleAndAngle(1, rotatedEntry, column, row, -1, -1, 0x1000, 0x1000, mShots[i].mAngle,
+                                               -1);
             }
         }
     }

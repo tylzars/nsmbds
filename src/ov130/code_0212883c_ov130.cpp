@@ -552,7 +552,7 @@ void LobbyStartButton::DrawItem() {
     if (IsMultiBootParentActive() == 0) {
         return;
     }
-    func_ov130_02126290(data_02042590[mIsAlternateImage + 134], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mIsAlternateImage + 134], mPosX, mPosY);
 }
 
 BOOL LobbyStartButton::TryTakeStartPress(s32 slotIndex) {
@@ -584,7 +584,7 @@ void SlotButton::InitSlotButton(s32 slotIndex) {
 }
 
 void SlotButton::DrawItem() {
-    func_ov130_02126290(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 void SlotButton::StartSlideToRow(s32 presentCount, s32 slotIndex) {

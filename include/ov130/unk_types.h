@@ -1101,7 +1101,7 @@ extern const s16 data_ov130_02137c20[2][2];
 
 extern u16 data_ov130_02137de4;
 
-extern char *data_ov130_02138980[];
+extern char *gMenuEntryLabels[];
 
 extern u8 data_ov130_0213ac64;
 
@@ -1163,7 +1163,7 @@ extern const u32 gSubBgScrollXByEntry[4];
 
 extern const u32 gSubBgScrollYByEntry[4];
 
-extern u16 data_ov130_02139100[];
+extern u16 gMenuEntryCodes[];
 extern u16 data_ov130_0213acec;
 extern u16 data_ov130_0213acf0;
 typedef struct Unk0213ad34 {

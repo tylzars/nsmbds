@@ -41,7 +41,7 @@ s32 RectLift::TryInitOnCreate() {
 }
 
 s32 RectLift::DrawObject() {
-    if (mUnk_4a2 != 0) {
+    if (mScaleState != 0) {
         func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
         func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
         mRectLiftNsbmd.mUnk_60 = data_0208b6e8;

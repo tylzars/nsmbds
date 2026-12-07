@@ -753,14 +753,15 @@ void UnkStruct_0213008c::func_ov130_021301c0() {
 
 void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {
     if (a != 0) {
-        func_ov130_021262dc(data_02042590[mIndex * 2 + 87], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, 0);
+        AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 87], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1,
+                                    0);
         return;
     }
     if (IsChoiceOwnIndex() == 0 || (mIndex == 3 && data_02088804 >= 3)) {
-        func_ov130_021262dc(data_02042590[mIndex + 169], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, 0);
+        AddOamEntriesToSecondListEx(data_02042590[mIndex + 169], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, 0);
         return;
     }
-    func_ov130_021262dc(data_02042590[mIndex * 2 + 86], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, 0);
+    AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 86], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, 0);
 }
 
 UnkStruct_0213008c::~UnkStruct_0213008c() {}

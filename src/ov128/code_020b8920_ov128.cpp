@@ -714,7 +714,7 @@ void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
         } else {
             scale = 4096;
         }
-        func_ov130_0212632c(0, entry, 128, 96, -1, -1, scale, 0);
+        AddOamEntryWithScaleAndAngle(0, entry, 128, 96, -1, -1, scale, 0);
         if (entry->mUnk_06 == 0xffff) {
             break;
         }

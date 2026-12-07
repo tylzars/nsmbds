@@ -61,7 +61,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
     for (i = 0; i < 29; i++) {
         s16 v2;
         Unk0201b0e8B *v4;
-        mUnk_3513[i]++;
+        mSegmentWaveCount[i]++;
         v2 = mHistoryIndex - i * 8;
         if (v2 < 0) {
             v2 += 232;
@@ -73,7 +73,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mSegmentPos[i].x = mPos.x;
             mSegmentPos[i].y = mUnk_424.y + (mHeightHistory[v2] << 12);
         }
-        if (mUnk_3513[i] & 0x10) {
+        if (mSegmentWaveCount[i] & 0x10) {
             mSegmentPos[i].y += 0x800;
         } else {
             mSegmentPos[i].y -= 0x800;
@@ -87,14 +87,15 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                 mUnk_bdc[29].RemoveFromList();
             }
         } else if (mPrevSegmentOutOfBounds[i] != 0 && mSegmentOutOfBounds[i] == 0) {
-            mUnk_bdc[i].func_0201b420(this, gSegmentExtent[mSegmentKind[i]], mUnk_3034[i].x, mUnk_3034[i].y,
-                                      mUnk_3034[i].x, mUnk_3034[i].y, -0x4000, 0, 0x10000, 1);
+            mUnk_bdc[i].func_0201b420(this, gSegmentExtent[mSegmentKind[i]], mSegmentOffset[i].x, mSegmentOffset[i].y,
+                                      mSegmentOffset[i].x, mSegmentOffset[i].y, -0x4000, 0, 0x10000, 1);
             mUnk_bdc[i].mUnk_55 = 11;
             mUnk_bdc[i].mUnk_4e = 17;
             mUnk_bdc[i].AddToList();
             if (i == 0) {
-                mUnk_bdc[29].func_0201b420(this, 0x12000, mUnk_3034[i].x + 0x2e000, mUnk_3034[i].y - 0x2000,
-                                           mUnk_3034[i].x + 0x2e000, mUnk_3034[i].y - 0x2000, -0x4000, 0, 0x10000, 1);
+                mUnk_bdc[29].func_0201b420(this, 0x12000, mSegmentOffset[i].x + 0x2e000, mSegmentOffset[i].y - 0x2000,
+                                           mSegmentOffset[i].x + 0x2e000, mSegmentOffset[i].y - 0x2000, -0x4000, 0,
+                                           0x10000, 1);
                 mUnk_bdc[29].mUnk_55 = 11;
                 mUnk_bdc[29].mUnk_4e = 17;
                 mUnk_bdc[29].AddToList();
@@ -104,13 +105,13 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         }
         {
             UnkStruct_02039208 v3 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
-            mUnk_3034[i].x = v3.x;
-            mUnk_3034[i].y = v3.y;
-            mUnk_3034[i].z = v3.z;
+            mSegmentOffset[i].x = v3.x;
+            mSegmentOffset[i].y = v3.y;
+            mSegmentOffset[i].z = v3.z;
         }
         if (mSegmentOutOfBounds[i] == 0) {
-            s32 v15 = mUnk_3034[i].y;
-            s32 v16 = mUnk_3034[i].x;
+            s32 v15 = mSegmentOffset[i].y;
+            s32 v16 = mSegmentOffset[i].x;
             mUnk_bdc[i].mUnk_58.mUnk_04 = v16;
             mUnk_bdc[i].mUnk_58.mUnk_08 = v15;
             for (v4 = mUnk_bdc[i].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
@@ -143,7 +144,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                             s16 v11 = mHeightHistory[v2];
                             if (v11 > v10) {
                                 if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                    v5->mVelocity.y = data_ov119_0218e0f0[v8];
+                                    v5->mVelocity.y = gVelocityYByWaveKind[v8];
                                 }
                             }
                             mUnk_bdc[i].mUnk_4e |= 0x40;
@@ -154,8 +155,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mUnk_bdc[i].RefreshPointsFromOwner();
             mUnk_bdc[i].CarryRidersAlongLine();
             if (i == 0) {
-                s32 v17 = mUnk_3034[i].y - 0x2000;
-                s32 v18 = mUnk_3034[i].x + 0x2e000;
+                s32 v17 = mSegmentOffset[i].y - 0x2000;
+                s32 v18 = mSegmentOffset[i].x + 0x2e000;
                 mUnk_bdc[29].mUnk_58.mUnk_04 = v18;
                 mUnk_bdc[29].mUnk_58.mUnk_08 = v17;
                 for (v4 = mUnk_bdc[29].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
@@ -188,7 +189,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                                 s16 v11 = mHeightHistory[v2];
                                 if (v11 > v10) {
                                     if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                        v5->mVelocity.y = data_ov119_0218e0f0[v8];
+                                        v5->mVelocity.y = gVelocityYByWaveKind[v8];
                                     }
                                 }
                                 mUnk_bdc[29].mUnk_4e |= 0x40;
@@ -199,8 +200,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                 mUnk_bdc[29].RefreshPointsFromOwner();
                 mUnk_bdc[29].CarryRidersAlongLine();
             }
-            s32 v13 = mUnk_3034[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
-            s32 v14 = mUnk_3034[i].x;
+            s32 v13 = mSegmentOffset[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
+            s32 v14 = mSegmentOffset[i].x;
             mSegmentColliders[i].mUnk_14.mOffsetX = v14;
             mSegmentColliders[i].mUnk_14.mOffsetY = v13;
             s32 v19 = gSegmentExtent[mSegmentKind[i]];
@@ -231,7 +232,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
 
 const s8 data_ov119_0218e0e4[4] = {0, 0, 0x10, 0};
 const u8 gWaveTimerStart[4] = {0x30, 0x30, 0x30, 0x30};
-const s16 data_ov119_0218e0f0[4] = {0, 0, 0x5000, 0};
+const s16 gVelocityYByWaveKind[4] = {0, 0, 0x5000, 0};
 const s16 data_ov119_0218e0f8[4] = {0, 0, 0x2000, 0};
 const s16 gWaveAnglePerFrame[4] = {0x400, 0x480, 0x300, 0};
 const s32 gWaveAmplitude[4] = {0xe000, 0x26000, 0x3e000, 0};
@@ -239,4 +240,4 @@ const s32 gSegmentSpacing[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};
 const u32 gSegmentModelFileIds[5] = {0x5e3, 0x5da, 0x5db, 0x5dc, 0x5dd};
 const s32 gSegmentExtent[5] = {0x28000, 0x22000, 0x26000, 0x22000, 0x26000};
 const Unk020a47a0 gSegmentColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
-                                            0, 0x93,   0,      0,      (Unk020a4820Fn) func_ov119_0218ca48};
+                                            0, 0x93,   0,      0,      (Unk020a4820Fn) ApplySegmentShiftToObject};

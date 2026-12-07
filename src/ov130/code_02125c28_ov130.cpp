@@ -49,8 +49,9 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j) {
-    OamSourceEntry *v1 = (OamSourceEntry *) b;
+void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                    s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle, s32 j) {
+    OamSourceEntry *v1 = (OamSourceEntry *) entries;
     s32 *v2;
     s32 *v3;
     s32 v9;
@@ -61,7 +62,7 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
     s32 v6;
     s32 v8;
     s32 m[4];
-    if (a == 0) {
+    if (listIndex == 0) {
         v4 = gOamBufferFirstScreen + data_0208b610;
         v2 = &data_0208b610;
         v3 = &data_0208b5fc;
@@ -70,7 +71,7 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
         v2 = &data_0208b600;
         v3 = &data_0208b60c;
     }
-    s32 v15 = ((u16) (s16) i >> 4) * 2;
+    s32 v15 = ((u16) (s16) angle >> 4) * 2;
     s32 v18 = 0;
     s32 v19 = 0x300;
     s32 v20 = 0x100;
@@ -86,18 +87,18 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
         v6 = v1->mUnk_00s;
         v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
         v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-        if (g != 0x1000 || h != 0x1000 || i != 0) {
+        if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
             s32 v38 = (v5 + (v7 >> 1)) << 12;
             s32 v39 = (v6 + (v8 >> 1)) << 12;
             s32 v21 = v7 >> 1;
             s32 v22 = v8 >> 1;
-            if (g != 0x1000) {
-                v38 = FX_Div(v38, g);
+            if (horizontalScale != 0x1000) {
+                v38 = FX_Div(v38, horizontalScale);
             }
-            if (h != 0x1000) {
-                v39 = FX_Div(v39, h);
+            if (verticalScale != 0x1000) {
+                v39 = FX_Div(v39, verticalScale);
             }
-            if (i != 0) {
+            if (angle != 0) {
                 s32 v23 = data_02080304[v15];
                 s32 v24 = data_02080304[v15 + 1];
                 s64 w1 = (s64) v23 * v39;
@@ -119,9 +120,9 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
                 v8 <<= 1;
             }
         }
-        v5 += c;
-        v6 += d;
-        if (i != 0) {
+        v5 += anchorColumn;
+        v6 += anchorRow;
+        if (angle != 0) {
             if (v7 < v8) {
                 v7 = v8;
             }
@@ -157,29 +158,29 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
         }
         s32 v27;
         s32 v28;
-        if (e == -1) {
+        if (upperField == -1) {
             v27 = (v1->mUnk_04 << 16) >> 28;
         } else {
-            v27 = e;
+            v27 = upperField;
         }
-        if (f == -1) {
+        if (lowerField == -1) {
             v28 = (v1->mUnk_04 << 20) >> 30;
         } else {
-            v28 = f;
+            v28 = lowerField;
         }
         if (j > 0) {
             v8 = j;
         } else {
             v8 = (v1->mUnk_00 << 20) >> 30;
         }
-        if (g != 0x1000 || h != 0x1000 || i != 0) {
-            s32 v29 = (i >> 4) * 2;
+        if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
+            s32 v29 = (angle >> 4) * 2;
             s16 v30 = data_02080304[v29 + 1];
             s16 v31 = data_02080304[v29];
-            m[0] = (v30 * g + 0x800) >> 12;
-            m[1] = (v31 * g + 0x800) >> 12;
-            m[2] = -((v31 * h + 0x800) >> 12);
-            m[3] = (v30 * h + 0x800) >> 12;
+            m[0] = (v30 * horizontalScale + 0x800) >> 12;
+            m[1] = (v31 * horizontalScale + 0x800) >> 12;
+            m[2] = -((v31 * verticalScale + 0x800) >> 12);
+            m[3] = (v30 * verticalScale + 0x800) >> 12;
             if (o->mUnk_00 & 0x10000000) {
                 m[0] = -m[0];
                 m[1] = -m[1];

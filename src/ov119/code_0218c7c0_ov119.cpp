@@ -78,21 +78,21 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
     Unk0200ace4 v2;
     UnkStruct_02039208 v1;
     if (segmentIndex != 0) {
-        v1 = ComputeVectorSum(&mSegmentPos[segmentIndex], &mUnk_3034[segmentIndex]);
+        v1 = ComputeVectorSum(&mSegmentPos[segmentIndex], &mSegmentOffset[segmentIndex]);
         v2.mUnk_08 = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
         v2.mUnk_0c = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
-        v2.mUnk_00 = mUnk_3034[segmentIndex].x;
-        v2.mUnk_04 = mUnk_3034[segmentIndex].y;
+        v2.mUnk_00 = mSegmentOffset[segmentIndex].x;
+        v2.mUnk_04 = mSegmentOffset[segmentIndex].y;
         if (func_0200aed8(&mPos, &v2, mContainingRectId) != 0 ||
             func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
         }
     } else {
-        v1 = ComputeVectorSum(&mSegmentPos[0], &mUnk_3034[0]);
+        v1 = ComputeVectorSum(&mSegmentPos[0], &mSegmentOffset[0]);
         v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
         v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
-        v2.mUnk_00 = mUnk_3034[0].x + 0x10000;
-        v2.mUnk_04 = mUnk_3034[0].y + 0x18000;
+        v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
+        v2.mUnk_04 = mSegmentOffset[0].y + 0x18000;
         if (func_0200aed8(&mPos, &v2, mContainingRectId) != 0 ||
             func_ov000_0209ae88(&mPos, &v2, mContainingRectId) != 0) {
             return TRUE;
@@ -106,21 +106,21 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
     UnkStruct_02039208 v1;
     s32 i;
     mSegmentHidden[0] = 0;
-    v1 = ComputeVectorSum(&mSegmentPos[0], &mUnk_3034[0]);
+    v1 = ComputeVectorSum(&mSegmentPos[0], &mSegmentOffset[0]);
     v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
     v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
-    v2.mUnk_00 = mUnk_3034[0].x + 0x10000;
-    v2.mUnk_04 = mUnk_3034[0].y + 0x18000;
+    v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
+    v2.mUnk_04 = mSegmentOffset[0].y + 0x18000;
     if (func_0200ae9c(&mPos, &v2, gCurrentSlot) != 0) {
         mSegmentHidden[0] = 1;
     }
     for (i = 1; i < 29; i++) {
         mSegmentHidden[i] = 0;
-        v1 = ComputeVectorSum(&mSegmentPos[i], &mUnk_3034[i]);
+        v1 = ComputeVectorSum(&mSegmentPos[i], &mSegmentOffset[i]);
         v2.mUnk_08 = gSegmentExtent[mSegmentKind[i]] + 0x6000;
         v2.mUnk_0c = gSegmentExtent[mSegmentKind[i]] + 0x6000;
-        v2.mUnk_00 = mUnk_3034[i].x;
-        v2.mUnk_04 = mUnk_3034[i].y;
+        v2.mUnk_00 = mSegmentOffset[i].x;
+        v2.mUnk_04 = mSegmentOffset[i].y;
         if (func_0200ae9c(&mPos, &v2, gCurrentSlot) != 0) {
             mSegmentHidden[i] = 1;
         }
@@ -128,7 +128,7 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
     return FALSE;
 }
 
-BOOL func_ov119_0218ca48(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider) {
+BOOL ApplySegmentShiftToObject(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider) {
     ReactiveObject *object = (ReactiveObject *) otherCollider->mOwner;
     s32 shift = segmentCollider->mUnk_3c[0];
     if (object->mGroup == 1) {

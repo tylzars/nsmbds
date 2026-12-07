@@ -65,7 +65,7 @@ public:
 };
 
 extern const u8 data_ov117_0218de90[4];
-extern const u8 data_ov117_0218de94[8];
+extern const u8 gListIndexByKind[8];
 extern const Unk020a47a0 data_ov117_0218de9c;
 extern const Unk020a47a0 data_ov117_0218deb8;
 

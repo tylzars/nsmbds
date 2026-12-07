@@ -154,7 +154,7 @@ void UnkStruct_02128218::func_ov130_021281a8(s32 a) {
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 void UnkStruct_02128218::DrawItem() {
-    func_ov130_02126290(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_02128218::func_ov130_02128134() {

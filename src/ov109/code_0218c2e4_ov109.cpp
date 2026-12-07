@@ -32,18 +32,18 @@ void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u
     mPrevPos.z = b->z;
     s32 v1 = b->y;
     s32 v2 = b->x;
-    mUnk_020.mUnk_04 = v2;
-    mUnk_020.mUnk_08 = v1;
+    mTileStartPos.mUnk_04 = v2;
+    mTileStartPos.mUnk_08 = v1;
     if (mOwner == NULL) {
         mOwner = a;
     }
     mPathIndex = c;
-    mUnk_02c = *d;
-    mUnk_030 = *e;
+    mPathIndexForward = *d;
+    mPathIndexReversed = *e;
 }
 
 void UnkStruct_0218c4d0::DrawEnd() {
-    mPos.func_ov109_02189a38();
+    mPos.DrawAtTileCenter();
 }
 
 BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
@@ -59,7 +59,7 @@ BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
     UnkStruct_0218ba40 *v3 = mOwner;
-    s32 v4 = v3->mUnk_418;
+    s32 v4 = v3->mSpeed;
     if (v3->mUnk_3f3 == 0) {
         mPos.x += v4 * gDirectionOffsetX[v2];
         mPos.y += v4 * gDirectionOffsetY[v2];
@@ -69,9 +69,9 @@ BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
     }
     s32 v5;
     if ((u8) (s8) (v2 - 3) <= 1) {
-        v5 = mPos.x - mUnk_020.mUnk_04;
+        v5 = mPos.x - mTileStartPos.mUnk_04;
     } else if ((u8) (s8) (v2 - 1) <= 1) {
-        v5 = mPos.y - mUnk_020.mUnk_08;
+        v5 = mPos.y - mTileStartPos.mUnk_08;
     }
     if (v5 < 0) {
         v5 = -v5;
@@ -80,14 +80,14 @@ BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
         UnkStruct_0218ba40 *v6 = mOwner;
         if (this == &v6->mEnds[v6->mUnk_3f3]) {
             StartSoundId(0x85, &mPos);
-            mOwner->func_ov109_0218a03c();
-            mOwner->func_ov109_02189f60();
+            mOwner->PushEndPosition();
+            mOwner->WritePositionTiles();
         }
         AdvancePathIndex();
         s32 v7 = mPos.y;
         s32 v8 = mPos.x;
-        mUnk_020.mUnk_04 = v8;
-        mUnk_020.mUnk_08 = v7;
+        mTileStartPos.mUnk_04 = v8;
+        mTileStartPos.mUnk_08 = v7;
         return TRUE;
     }
     return FALSE;

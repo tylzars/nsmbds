@@ -1570,8 +1570,9 @@ void UnkStruct_020ccd94::DrawDecors() {
     }
     for (s32 i = 0; i < 3; i++) {
         if (mDecors[i].mIsShown != 0) {
-            func_ov130_02125c28(0, data_ov127_020b6e9c, mDecors[i].mPosX >> 12, (mDecors[i].mPosY - mScrollY) >> 12, -1,
-                                -1, 0x1000, 0x1000, mDecors[i].mAngle, -1);
+            AddOamEntriesWithScaleAndAngle(0, data_ov127_020b6e9c, mDecors[i].mPosX >> 12,
+                                           (mDecors[i].mPosY - mScrollY) >> 12, -1, -1, 0x1000, 0x1000,
+                                           mDecors[i].mAngle, -1);
         }
     }
 }

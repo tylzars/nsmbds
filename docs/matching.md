@@ -68,7 +68,7 @@
   variable that already held another value earlier (UnkStruct_02105e3c::func_v9, UnkStruct_020ee5b0::func_v9).
 - Two values changed in place in a branch take the lowest saved registers of all, the locals around them shifted -> the
   scaled values inside the branch are locals of their own, the outer variables set once at its end
-  (func_ov130_02125c28).
+  (AddOamEntriesWithScaleAndAngle).
 - A temporary that reuses an older local can need a local of its own: the separate local changes the registers of the
   old one's later uses.
 - A value read once at the top that takes the last register, where an early one comes out -> a `T *const p = global;`
@@ -114,7 +114,7 @@
 - A table index in ip and the element pointer in a lower register -> the index has its own local (`s32 n = a[i].n;
   b[n].f`), not a pointer local (func_ov129_020f1700, FollowFlyerAndRefreshTilt).
 - A table base kept in one register for two accesses, the second with its own index shift, or two fields read at one
-  index -> a pointer to the element first, used for all the fields (AdvancePowerModelChange, func_ov109_0218a1e0).
+  index -> a pointer to the element first, used for all the fields (AdvancePowerModelChange, InitEnds).
 - `add rX, this, #k` followed by a load at an inner offset -> the address is taken first (`(*(T *) (u32) &m).f`;
   AdvanceTreeOrRopeClimb).
 - `add r2, r0, r1, lsl #4; add r2, r2, #1536` made again before each use, some members read with the whole offset in one
@@ -393,7 +393,7 @@
   value in a local, multiplied in its own statement: `s32 v; v = t[i]; v = v * 0x60U;`
   (AJiku::func_ov088_0217eee8).
 - Two table halfwords used in several products, the second one's register taken by the first product -> `s16` locals for
-  both (func_ov130_02125c28).
+  both (AddOamEntriesWithScaleAndAngle).
 - The masked result of a call stays in r0 and its product with a kept value is made in r1 (`mul r1, r0, r8`) -> a local
   for the call's result, the shift and mask in the product (UnkStruct_0210d5cc::AdvanceRound).
 - A rotation (`x * c + z * s`, `x * s - z * c`) whose two products are combined before the later uses -> `s16` sine and
@@ -609,7 +609,7 @@
 - `mov sl, r1` for a parameter that is then replaced in the loop -> copy it first and assign it (`s32 v1 = a; ... a = v1
   - 1 + j;`) (UnkStruct_020f53e4::PlotBandPixel).
 - `add r0, r0, #1` of an index inside the loop where it comes out before the loop -> the index is a local of the inner
-  block (`s32 n = (i >> 4) * 2;`), its value plus one written in the read (func_ov130_02125c28).
+  block (`s32 n = (i >> 4) * 2;`), its value plus one written in the read (AddOamEntriesWithScaleAndAngle).
 - A register set to 0 early and added once to a length (`mov r9, #0`, later `add r1, r9, r8`) -> a running position: `n
   = 0; ... copy(p + n, m); n += m; ... copy(p + n, 2)`; an `and #255` in its place means a wrong cast.
 
@@ -847,7 +847,7 @@
   parameters, called with `c - 0x1000` and `c + 0x1000` written out each time (SPLUtil_DrawXYPlane).
 - A word that four fields are taken from in a late saved register, its fields in r1, r2, r3 after it, the mask of the
   word between the second and third field -> bit-field reads (`o->m`) passed as the arguments of one inline, no local
-  for the word (func_ov130_02126780, func_ov130_0212632c, func_ov130_02125c28).
+  for the word (AddOamEntryWithMatrix, AddOamEntryWithScaleAndAngle, AddOamEntriesWithScaleAndAngle).
 - Draw functions: runs of `lsl #16; lsr #16; orr ..., lsl #16` stored to `reg_G3_TEXCOORD` and `reg_G3_VTX_*` -> three
   inlines with `s16` parameters that cast to `(u16)` and store (a pair, a pair and a third value, a pair), the texcoord
   constants split into their two halves, the values in `s16` locals from signed members, no packed `u16` or `u32`
@@ -895,7 +895,7 @@
 - A local with a vtable store at each return -> a real class with an inline destructor; a member copy from an array of
   the class is one assignment (func_0200ce10, func_0200c7d4).
 - A vtable address kept in one register for several locals -> the locals declared together (default constructed) and
-  filled later, not built one at a time (func_ov109_0218b01c).
+  filled later, not built one at a time (SetupBoundsBetweenEnds).
 - A class local's vtable store late among the first statements -> declare it after the other locals are set.
 - A local class whose members are stored, shifted and stored one after the other -> four statements in that order (set,
   shift, set, shift), not a constructor call with the shifts after it.

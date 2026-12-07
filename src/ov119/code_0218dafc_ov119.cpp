@@ -93,7 +93,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
         } else {
             mSegmentKind[i] = 0;
         }
-        mUnk_3513[i] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 15) >> 15;
+        mSegmentWaveCount[i] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 15) >> 15;
         if (i != 0) {
             mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
             mSegmentPos[i].y = GetHomeY(mSegmentPos[i].x);
@@ -108,9 +108,9 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
         UnkStruct_02039208 v2 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
-        mUnk_3034[i].x = v2.x;
-        mUnk_3034[i].y = v2.y;
-        mUnk_3034[i].z = v2.z;
+        mSegmentOffset[i].x = v2.x;
+        mSegmentOffset[i].y = v2.y;
+        mSegmentOffset[i].z = v2.z;
     }
     mPendingReactions = 1;
     return TRUE;

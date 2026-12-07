@@ -15,11 +15,11 @@ extern const s32 gSegmentExtent[5];
 extern const u8 gWaveTimerStart[4];
 extern const s8 data_ov119_0218e0e4[4];
 extern const s16 gWaveAnglePerFrame[4];
-extern const s16 data_ov119_0218e0f0[4];
+extern const s16 gVelocityYByWaveKind[4];
 extern const s16 data_ov119_0218e0f8[4];
 extern const s32 gWaveAmplitude[4];
 extern const Unk020a47a0 gSegmentColliderParams;
-BOOL func_ov119_0218ca48(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider);
+BOOL ApplySegmentShiftToObject(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider);
 
 class UnkStruct_0218e194 : public ReactiveObject {
 public:
@@ -53,13 +53,13 @@ public:
     /* a0c */ UnkStruct_02003080 mPrevSegmentPos[29];
     /* bdc */ UnkStruct_0201b074 mUnk_bdc[30];
     /* 1c44 */ UnkStruct_020a4820 mSegmentColliders[29];
-    /* 3034 */ UnkStruct_02003080 mUnk_3034[29];
+    /* 3034 */ UnkStruct_02003080 mSegmentOffset[29];
     /* 3204 */ s16 mHeightHistory[232];
     /* 33d4 */ u8 mKindHistory[232];
     /* 34bc */ u8 mSegmentOutOfBounds[29];
     /* 34d9 */ u8 mPrevSegmentOutOfBounds[29];
     /* 34f6 */ u8 mSegmentHidden[29];
-    /* 3513 */ u8 mUnk_3513[29];
+    /* 3513 */ u8 mSegmentWaveCount[29];
     /* 3530 */ u8 mSegmentKind[29];
     /* 354d */ u8 pad_354d[0x356c - 0x354d];
 };

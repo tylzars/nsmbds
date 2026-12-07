@@ -15,12 +15,12 @@ void UnkStruct_021389d0::SetEntryCount() {
     mUnk_68 = 5;
 }
 
-char *UnkStruct_021389d0::GetEntryText(s32 a) {
-    return data_ov130_02138980[a];
+char *UnkStruct_021389d0::GetEntryText(s32 entryIndex) {
+    return gMenuEntryLabels[entryIndex];
 }
 
-void UnkStruct_021389d0::RequestEntryScene(s32 a) {
-    switch (a) {
+void UnkStruct_021389d0::RequestEntryScene(s32 entryIndex) {
+    switch (entryIndex) {
         case 0:
             SetMenuLevel(1);
             RequestObjectIfChangedWithValue(0x153, 0, 0);
@@ -51,5 +51,5 @@ void UnkStruct_021389d0::RequestEntryScene(s32 a) {
 
 Unk0204c9a4V data_ov130_02138954 = {func_ov130_0212804c, 0x149, 0x149};
 
-char *data_ov130_02138980[5] = {"1P MODE", "MULTIBOOT VS MENU MODE", "ROM VS MENU MODE - PARENT", "ROM VS CHILD",
-                                "ROM VS FAKE CHILD"};
+char *gMenuEntryLabels[5] = {"1P MODE", "MULTIBOOT VS MENU MODE", "ROM VS MENU MODE - PARENT", "ROM VS CHILD",
+                             "ROM VS FAKE CHILD"};

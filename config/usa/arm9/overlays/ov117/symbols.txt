@@ -27,7 +27,7 @@ _ZN18UnkStruct_0218e0c426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x6
 _Z19func_ov117_0218ddf0v kind:function(arm,size=0x34) addr:0x0218ddf0
 _Z19func_ov117_0218de24v kind:function(arm,size=0x6c) addr:0x0218de24
 data_ov117_0218de90 kind:data(any) addr:0x0218de90
-data_ov117_0218de94 kind:data(word[2]) addr:0x0218de94
+gListIndexByKind kind:data(word[2]) addr:0x0218de94
 data_ov117_0218de9c kind:data(any) addr:0x0218de9c
 data_ov117_0218deb8 kind:data(any) addr:0x0218deb8
 data_ov117_0218dee0 kind:data(any) addr:0x0218dee0 ambiguous

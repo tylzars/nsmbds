@@ -2040,8 +2040,8 @@ void UnkStruct_020e1544::DrawRockers() {
     s32 v1;
     for (v1 = 0; v1 < 3; v1++) {
         if (mRockers[v1].mIsShown != 0) {
-            func_ov130_02125c28(0, data_ov128_02104358, mRockers[v1].mPosX >> 12, mRockers[v1].mPosY >> 12, -1, -1,
-                                0x1000, 0x1000, mRockers[v1].mAngle, -1);
+            AddOamEntriesWithScaleAndAngle(0, data_ov128_02104358, mRockers[v1].mPosX >> 12, mRockers[v1].mPosY >> 12,
+                                           -1, -1, 0x1000, 0x1000, mRockers[v1].mAngle, -1);
         }
     }
 }

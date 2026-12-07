@@ -49,9 +49,10 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
-    OamSourceEntry *v1 = (OamSourceEntry *) b;
-    OamSourceEntry *o = (OamSourceEntry *) b;
+void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                           s32 lowerField, void *matrix) {
+    OamSourceEntry *v1 = (OamSourceEntry *) entries;
+    OamSourceEntry *o = (OamSourceEntry *) entries;
     Unk020247c8 *v4;
     s32 *v3;
     s32 *v2;
@@ -62,7 +63,7 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
     s32 v9;
     s32 v10;
     s32 i;
-    if (a == 0) {
+    if (listIndex == 0) {
         v2 = &data_0208b610;
         i = *v2;
         if (i >= 128) {
@@ -84,11 +85,11 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
         v5 -= 512;
     }
     v6 = v1->mUnk_00s;
-    v5 += c;
-    v6 += d;
+    v5 += anchorColumn;
+    v6 += anchorRow;
     v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    if (g != 0) {
+    if (matrix != 0) {
         if (((v1->mUnk_00 << 22) >> 30) != 1) {
             v5 -= v7 >> 1;
             v6 -= v8 >> 1;
@@ -108,14 +109,14 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
     if (v6 > 192) {
         return;
     }
-    if (e == -1) {
-        e = (v1->mUnk_04 << 16) >> 28;
+    if (upperField == -1) {
+        upperField = (v1->mUnk_04 << 16) >> 28;
     }
-    if (f == -1) {
-        f = (v1->mUnk_04 << 20) >> 30;
+    if (lowerField == -1) {
+        lowerField = (v1->mUnk_04 << 20) >> 30;
     }
-    if (g != 0) {
-        v9 = FindOrAddMatrix(v4 - *v2, v3, (s32 *) g);
+    if (matrix != 0) {
+        v9 = FindOrAddMatrix(v4 - *v2, v3, (s32 *) matrix);
         if (v9 == -1) {
             return;
         }
@@ -128,14 +129,15 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
         v9 = 0;
         v10 = v1->mUnk_00 & 0x30000000;
     }
-    func_ov130_02126780_inline(v4, v5, v6, f, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, e,
-                               v9);
+    func_ov130_02126780_inline(v4, v5, v6, lowerField, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d,
+                               o->mT, upperField, v9);
     *v2 += 1;
 }
 
-Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h) {
-    OamSourceEntry *v1 = (OamSourceEntry *) b;
-    OamSourceEntry *o = (OamSourceEntry *) b;
+Unk020247c8 *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                          s32 lowerField, s32 scale, u16 angle) {
+    OamSourceEntry *v1 = (OamSourceEntry *) entries;
+    OamSourceEntry *o = (OamSourceEntry *) entries;
     s32 v7;
     Unk020247c8 *v4;
     s32 v5;
@@ -147,7 +149,7 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
     s32 v10;
     s32 m[4];
     s32 i;
-    if (a == 0) {
+    if (listIndex == 0) {
         v2 = &data_0208b610;
         i = *v2;
         if (i >= 128) {
@@ -171,9 +173,9 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
     v6 = v1->mUnk_00s;
     v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    if (h != 0) {
-        s32 v12 = data_02080304[((u16) (s16) h >> 4) * 2];
-        s32 v15 = data_02080304[((u16) (s16) h >> 4) * 2 + 1];
+    if (angle != 0) {
+        s32 v12 = data_02080304[((u16) (s16) angle >> 4) * 2];
+        s32 v15 = data_02080304[((u16) (s16) angle >> 4) * 2 + 1];
         s32 v16 = v6 + (v8 >> 1);
         s32 v17 = v5 + (v7 >> 1);
         s32 v18 = v17 * v15 - v16 * v12;
@@ -181,7 +183,7 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
         v5 = (v18 >> 12) - (v7 >> 1);
         v6 = (v19 >> 12) - (v8 >> 1);
     }
-    if (g != 0x1000 || h != 0) {
+    if (scale != 0x1000 || angle != 0) {
         if (((v1->mUnk_00 << 22) >> 30) != 1) {
             v5 -= v7 >> 1;
             v6 -= v8 >> 1;
@@ -189,9 +191,9 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
             v8 <<= 1;
         }
     }
-    v5 += c;
-    v6 += d;
-    if (h != 0) {
+    v5 += anchorColumn;
+    v6 += anchorRow;
+    if (angle != 0) {
         if (v7 < v8) {
             v7 = v8;
         }
@@ -209,22 +211,22 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
             return 0;
         }
     }
-    if (e == -1) {
-        e = (v1->mUnk_04 << 16) >> 28;
+    if (upperField == -1) {
+        upperField = (v1->mUnk_04 << 16) >> 28;
     }
-    if (f == -1) {
-        f = (v1->mUnk_04 << 20) >> 30;
+    if (lowerField == -1) {
+        lowerField = (v1->mUnk_04 << 20) >> 30;
     }
-    if (g != 0x1000 || h != 0) {
-        s32 v21 = data_02080304[(h >> 4) * 2 + 1];
-        s32 v20 = data_02080304[(h >> 4) * 2];
-        s32 v23 = (v21 * g + 0x800) >> 12;
+    if (scale != 0x1000 || angle != 0) {
+        s32 v21 = data_02080304[(angle >> 4) * 2 + 1];
+        s32 v20 = data_02080304[(angle >> 4) * 2];
+        s32 v23 = (v21 * scale + 0x800) >> 12;
         m[0] = v23;
-        m[1] = ((v20 * g + 0x800) >> 12);
-        m[2] = -((v20 * g + 0x800) >> 12);
+        m[1] = ((v20 * scale + 0x800) >> 12);
+        m[2] = -((v20 * scale + 0x800) >> 12);
         m[3] = v23;
         if (o->mUnk_00 & 0x10000000) {
-            m[1] = -((v20 * g + 0x800) >> 12);
+            m[1] = -((v20 * scale + 0x800) >> 12);
             m[0] = -v23;
         }
         if (o->mUnk_00 & 0x20000000) {
@@ -244,16 +246,16 @@ Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
         v9 = 0;
         v10 = v1->mUnk_00 & 0x30000000;
     }
-    func_ov130_02126780_inline(v4, v5, v6, f, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, e,
-                               v9);
+    func_ov130_02126780_inline(v4, v5, v6, lowerField, o->mM, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d,
+                               o->mT, upperField, v9);
     *v2 += 1;
     return v4;
 }
 
-void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e) {
-    func_ov130_02125c28(1, a, b, c, d, e, 0x1000, 0x1000, 0, -1);
+void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField) {
+    AddOamEntriesWithScaleAndAngle(1, entries, anchorColumn, anchorRow, upperField, lowerField, 0x1000, 0x1000, 0, -1);
 }
 
-void func_ov130_02126290(void *a, s32 b, s32 c) {
-    func_ov130_02125c28(1, a, b, c, -1, -1, 0x1000, 0x1000, 0, -1);
+void AddOamEntriesToSecondList(void *entries, s32 anchorColumn, s32 anchorRow) {
+    AddOamEntriesWithScaleAndAngle(1, entries, anchorColumn, anchorRow, -1, -1, 0x1000, 0x1000, 0, -1);
 }

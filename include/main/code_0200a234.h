@@ -91,7 +91,7 @@ public:
     void UpdateSlotPositionsAndZoom(u32 b, u8 c);
     void CreateEmittersAtThis();
     s32 func_ov054_02162f00(u8 b);
-    void func_ov109_02189a38();
+    void DrawAtTileCenter();
     void AddMissile(UnkStruct_02039208 *b, s32 c);
     void StartBurstAtPos();
     s32 ApproachTarget(UnkStruct_02039208 *b, s32 c, s32 d, s32 e);

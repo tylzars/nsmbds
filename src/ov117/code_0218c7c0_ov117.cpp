@@ -45,8 +45,8 @@ BOOL UnkStruct_0218def4::AdvanceNormalState() {
 
 s32 UnkStruct_0218def4::DrawObject() {
     UnkStruct_020391e8 v1(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov054_0216fc30[data_ov117_0218de94[(mUnk_08 >> 24) & 7]], mPos.x, mPos.y, mUnk_404,
-                              0, 3, &v1, mUnk_406, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216fc30[gListIndexByKind[(mUnk_08 >> 24) & 7]], mPos.x, mPos.y, mUnk_404, 0,
+                              3, &v1, mUnk_406, 0, 0);
     return TRUE;
 }
 
@@ -63,4 +63,4 @@ s32 UnkStruct_0218def4::Release() {
 
 Unk0204c9a4W data_ov117_0218dee0 = {{func_ov117_0218c9f8, 0x7d, 0xb6}, func_ov117_0218c88c};
 const u8 data_ov117_0218de90[4] = {0, 0x10, 0x20, 0x30};
-const u8 data_ov117_0218de94[8] = {0, 4, 2, 6, 1, 7, 3, 5};
+const u8 gListIndexByKind[8] = {0, 4, 2, 6, 1, 7, 3, 5};

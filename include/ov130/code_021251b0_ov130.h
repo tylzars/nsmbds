@@ -11,10 +11,12 @@ extern u8 data_02039210[];
 
 NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c);
 s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix);
-void func_ov130_02126290(void *a, s32 b, s32 c);
-void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
-Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
-void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
+void AddOamEntriesToSecondList(void *entries, s32 anchorColumn, s32 anchorRow);
+void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);
+Unk020247c8 *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                          s32 lowerField, s32 scale, u16 angle);
+void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                           s32 lowerField, void *matrix);
 
 static inline void func_ov130_02126780_inline(Unk020247c8 *a, s32 b, s32 c, s32 d, u32 e, u32 f, s32 g, u32 h, u32 i,
                                               u32 j, s32 k, s32 l) {

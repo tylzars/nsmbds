@@ -359,10 +359,10 @@ void AddNumberPopup(s32 a, s32 b, s32 c);
 void func_ov130_02123270(s32 a, s32 b);
 BOOL func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e);
 void func_ov130_021236b0(s32 a);
-void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
-void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
+void AddOamEntriesWithScaleAndAngle(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
+void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
 struct Unk020247c8;
-void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
+void AddOamEntryWithMatrix(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 
 void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
 void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b);

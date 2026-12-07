@@ -232,7 +232,7 @@ void UnkStruct_02134608::func_ov130_02134560(s32 a) {
         v1 = 2;
     }
     u8 v2 = data_ov130_02138f88[a + v1];
-    func_ov130_02126290(data_02042590[v2 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[v2 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_02134608::func_ov130_02134528() {

@@ -65,9 +65,10 @@ void PenMarkers::DrawMarkers() {
             if (isDrawAllowed != 0) {
                 if (mMarkers[i].mKind == 2) {
                     if (screenIndex == 0) {
-                        func_ov130_02126290(data_ov127_020b6ef0[i], drawX, drawY - 16);
+                        AddOamEntriesToSecondList(data_ov127_020b6ef0[i], drawX, drawY - 16);
                     } else {
-                        func_ov130_02125c28(0, data_ov127_020b6ef0[i], drawX, drawY - 16, -1, -1, 4096, 4096, 0, -1);
+                        AddOamEntriesWithScaleAndAngle(0, data_ov127_020b6ef0[i], drawX, drawY - 16, -1, -1, 4096, 4096,
+                                                       0, -1);
                     }
                 }
                 if (screenIndex == 0) {
