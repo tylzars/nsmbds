@@ -171,6 +171,8 @@ PATH_COMPILERS = {
     "libs/itcm/src/code_01ffef50.c": "1.2/sp3",
     "libs/itcm/src/code_01fff93c.c": "1.2/sp3",
     "libs/itcm/src/code_01ff8be0.c": "1.2/sp3",
+    "libs/itcm/src/data_01ff8e24.c": "1.2/sp3",
+    "libs/itcm/src/code_01ff8e44.c": "1.2/sp3",
     "libs/itcm/src/code_01ff9010.c": "1.2/sp3",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
