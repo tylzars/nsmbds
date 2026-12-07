@@ -143,18 +143,18 @@ s32 UnkStruct_02138904::AdvanceOnExecute() {
         UnkStruct_020391e8 v1(0x6c000, 0x34000);
         {
             UnkStruct_020391e8 v2(v1);
-            mUnk_c4.func_ov130_021244e8(&v2, 0x20000);
+            mUnk_c4.StartEasedMove(&v2, 0x20000);
         }
         v1.mUnk_04 = 0x7c000;
         v1.mUnk_08 = 0x8c000;
         {
             UnkStruct_020391e8 v3(v1);
-            mUnk_108.func_ov130_021244e8(&v3, 0x20000);
+            mUnk_108.StartEasedMove(&v3, 0x20000);
         }
         mUnk_19c = 1;
     } else if (mUnk_19c == 1) {
-        if (!func_ov130_02127794_inline(mUnk_c4.mUnk_3c)) {
-            if (!func_ov130_02127794_inline(mUnk_108.mUnk_3c)) {
+        if (!func_ov130_02127794_inline(mUnk_c4.mMoveState)) {
+            if (!func_ov130_02127794_inline(mUnk_108.mMoveState)) {
                 mUnk_64.mUnk_58 = 1;
                 mUnk_19c = 2;
                 return 1;
@@ -162,7 +162,7 @@ s32 UnkStruct_02138904::AdvanceOnExecute() {
         }
     }
     if (mUnk_19c == 2) {
-        BOOL v6 = !func_ov130_02127794_inline(mUnk_64.mUnk_3c);
+        BOOL v6 = !func_ov130_02127794_inline(mUnk_64.mMoveState);
         if (v6 != 0) {
             mUnk_14c.mUnk_48 = 1;
             if (mUnk_c4.func_ov130_021275d8() != 0) {
@@ -205,19 +205,19 @@ UnkStruct_021276b4::~UnkStruct_021276b4() {}
 
 void UnkStruct_021276b4::func_ov130_0212764c(s32 a) {
     mUnk_40 = data_ov130_02137c1c[a];
-    func_ov130_0212469c(1, data_ov130_02137c20[a][0], data_ov130_02137c20[a][1], data_ov130_02137c18[a][0],
-                        data_ov130_02137c18[a][1]);
+    InitMovingWidget(1, data_ov130_02137c20[a][0], data_ov130_02137c20[a][1], data_ov130_02137c18[a][0],
+                     data_ov130_02137c18[a][1]);
 }
 
 void UnkStruct_021276b4::DrawItem() {
-    func_ov130_02126290(data_02042590[mUnk_40 + mUnk_10], mUnk_04, mUnk_06);
+    func_ov130_02126290(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_021276b4::func_ov130_021275d8() {
-    BOOL v1 = func_ov130_021245d0(-1);
+    BOOL v1 = TryTakePressUnlessMoving(-1);
     if (v1 != 0) {
-        func_ov130_021247b8();
-        mUnk_11 = 0;
+        ShowAlternateImageOrFlip();
+        mIsEnabled = 0;
         func_ov130_021232bc(30);
     }
     return v1;
@@ -228,7 +228,7 @@ UnkStruct_02127570::UnkStruct_02127570() {}
 UnkStruct_02127570::~UnkStruct_02127570() {}
 
 void UnkStruct_02127570::func_ov130_0212752c() {
-    func_ov130_0212469c(0, 128, 176, 0, 0);
+    InitMovingWidget(0, 128, 176, 0, 0);
     mUnk_44 = 0;
     mUnk_4c = 0;
     mUnk_40 = 2;
@@ -254,7 +254,7 @@ void UnkStruct_02127570::DrawItem() {
             }
         }
     }
-    func_ov130_02125c28(0, data_02042590[0xe4], mUnk_04, mUnk_06, -1, -1, 0x1000, 0x1000, 0, -1);
+    func_ov130_02125c28(0, data_02042590[0xe4], mPosX, mPosY, -1, -1, 0x1000, 0x1000, 0, -1);
     func_ov130_02125c28(0, data_02042590[0xe5], 12, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
     func_ov130_02125c28(0, data_02042590[0xe5], 0xf4, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
 }

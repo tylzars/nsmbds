@@ -120,13 +120,13 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
                 UnkStruct_020391e8 v2(0x7e000, 0x36000);
                 {
                     UnkStruct_020391e8 v3(v2);
-                    mUnk_1a4[0].func_ov130_021244e8(&v3, 0x18000);
+                    mUnk_1a4[0].StartEasedMove(&v3, 0x18000);
                 }
                 v2.mUnk_04 = 0x7e000;
                 v2.mUnk_08 = 0x8e000;
                 {
                     UnkStruct_020391e8 v4(v2);
-                    mUnk_1a4[1].func_ov130_021244e8(&v4, 0x18000);
+                    mUnk_1a4[1].StartEasedMove(&v4, 0x18000);
                 }
                 mUnk_22e = 2;
             }
@@ -220,8 +220,8 @@ UnkStruct_02134608::UnkStruct_02134608() {}
 UnkStruct_02134608::~UnkStruct_02134608() {}
 
 void UnkStruct_02134608::func_ov130_021345b8(s32 a) {
-    func_ov130_0212469c(1, data_ov130_02138f8c[a], data_ov130_02138f84[a], 80, 30);
-    mUnk_18 = 2;
+    InitMovingWidget(1, data_ov130_02138f8c[a], data_ov130_02138f84[a], 80, 30);
+    mFlipTimerMax = 2;
 }
 
 void UnkStruct_02134608::func_ov130_02134560(s32 a) {
@@ -232,14 +232,14 @@ void UnkStruct_02134608::func_ov130_02134560(s32 a) {
         v1 = 2;
     }
     u8 v2 = data_ov130_02138f88[a + v1];
-    func_ov130_02126290(data_02042590[v2 + mUnk_10], mUnk_04, mUnk_06);
+    func_ov130_02126290(data_02042590[v2 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_02134608::func_ov130_02134528() {
-    BOOL v1 = func_ov130_021245d0(0);
+    BOOL v1 = TryTakePressUnlessMoving(0);
     if (v1 != 0) {
-        func_ov130_021247b8();
-        mUnk_11 = 0;
+        ShowAlternateImageOrFlip();
+        mIsEnabled = 0;
     }
     return v1;
 }

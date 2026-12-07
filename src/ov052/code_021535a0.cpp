@@ -92,7 +92,7 @@ u8 gUsedEntryMask;
 u8 data_ov052_0215c884;
 u8 gLivesLevel;
 u8 gManualSelection;
-u8 data_ov052_0215c8a0[2];
+u8 gWinsBySlot[2];
 static inline Unk0215ae64Fn func_ov052_0215b748_inline() {
     return &SettingsScreen::StartGameWithLives;
 }
@@ -355,8 +355,8 @@ s32 SettingsScreen::TryInitOnCreate() {
             gManualSelection = 1;
         }
         data_ov052_0215c884 = 0;
-        data_ov052_0215c8a0[0] = 0;
-        data_ov052_0215c8a0[1] = 0;
+        gWinsBySlot[0] = 0;
+        gWinsBySlot[1] = 0;
         gUsedEntryMask = 0;
         mState = 0;
     } else if (data_0203bd2c == 3) {
@@ -1141,11 +1141,11 @@ void SettingsScreen::WriteSubBg2Tiles() {
     s32 a;
     s32 b;
     if (data_0208ae54[0] == 0) {
-        a = data_ov052_0215c8a0[0];
-        b = data_ov052_0215c8a0[1];
+        a = gWinsBySlot[0];
+        b = gWinsBySlot[1];
     } else {
-        a = data_ov052_0215c8a0[1];
-        b = data_ov052_0215c8a0[0];
+        a = gWinsBySlot[1];
+        b = gWinsBySlot[0];
     }
     u16 *p = SUB_BG2_SCR_U16() + 0x420;
     s32 i;

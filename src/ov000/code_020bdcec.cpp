@@ -201,7 +201,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
         n = 1;
     }
     if (n != 0) {
-        mUnk_ae[b] = data_ov052_0215c8a0[b];
+        mUnk_ae[b] = gWinsBySlot[b];
     } else {
         mUnk_ae[b] = 0;
     }
@@ -240,8 +240,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554,
                                func_02020570(b), 2, 3);
     } else {
-        v1 = data_ov052_0215c8a0[b];
-        v2 = data_ov052_0215c8a0[b ^ 1];
+        v1 = gWinsBySlot[b];
+        v2 = gWinsBySlot[b ^ 1];
         if (v1 != mUnk_ae[b] || v2 != mUnk_ae[b ^ 1]) {
             v4 = func_ov052_02153a64();
             if (v1 == v4 || v2 == v4) {

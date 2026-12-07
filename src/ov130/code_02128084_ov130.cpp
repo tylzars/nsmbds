@@ -104,13 +104,13 @@ s32 UnkStruct_02138a58::AdvanceOnExecute() {
         UnkStruct_020391e8 v1(0x80000, 0x2c000);
         {
             UnkStruct_020391e8 v2(v1);
-            mUnk_c4.func_ov130_021244e8(&v2, 0x20000);
+            mUnk_c4.StartEasedMove(&v2, 0x20000);
         }
         v1.mUnk_04 = 0x80000;
         v1.mUnk_08 = 0x74000;
         {
             UnkStruct_020391e8 v3(v1);
-            mUnk_108.func_ov130_021244e8(&v3, 0x20000);
+            mUnk_108.StartEasedMove(&v3, 0x20000);
         }
         mUnk_14c = 1;
         mUnk_64.mUnk_58 = 1;
@@ -146,22 +146,22 @@ UnkStruct_02128218::UnkStruct_02128218() {}
 UnkStruct_02128218::~UnkStruct_02128218() {}
 
 void UnkStruct_02128218::func_ov130_021281a8(s32 a) {
-    func_ov130_0212469c(1, data_ov130_02138a30[a][0], data_ov130_02138a30[a][1], data_ov130_02138a24[a][0],
-                        data_ov130_02138a24[a][1]);
+    InitMovingWidget(1, data_ov130_02138a30[a][0], data_ov130_02138a30[a][1], data_ov130_02138a24[a][0],
+                     data_ov130_02138a24[a][1]);
     mUnk_40 = data_ov130_02137c28[a];
 }
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 void UnkStruct_02128218::DrawItem() {
-    func_ov130_02126290(data_02042590[mUnk_40 + mUnk_10], mUnk_04, mUnk_06);
+    func_ov130_02126290(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_02128218::func_ov130_02128134() {
-    BOOL v1 = func_ov130_021245d0(-1);
+    BOOL v1 = TryTakePressUnlessMoving(-1);
     if (v1 != 0) {
-        func_ov130_021247b8();
-        mUnk_11 = 0;
+        ShowAlternateImageOrFlip();
+        mIsEnabled = 0;
         func_ov130_021232bc(30);
     }
     return v1;

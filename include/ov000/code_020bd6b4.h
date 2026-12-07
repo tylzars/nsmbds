@@ -42,7 +42,7 @@ extern u8 data_ov000_020ca86c;
 extern u32 data_ov000_020ca8c0;
 extern u8 data_02085a60;
 extern UnkStruct_020030d8 data_ov000_020cc14c[2];
-extern u8 data_ov052_0215c8a0[2];
+extern u8 gWinsBySlot[2];
 
 void func_ov000_020be084(void *a);
 s32 func_ov000_020be490(void);

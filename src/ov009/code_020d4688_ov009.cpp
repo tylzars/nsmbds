@@ -29,27 +29,27 @@ TitleCharacterModel::TitleCharacterModel() {}
 TitleCharacterModel::~TitleCharacterModel() {}
 
 BOOL TitleCharacterModel::TryInitModel(u8 characterIndex, s32 animationIndex) {
-    if (!mUnk_004.func_ov011_0212db00(characterIndex, 0x6e5)) {
+    if (!mUnk_004.TryInitModels(characterIndex, 0x6e5)) {
         return FALSE;
     }
     mCharacterIndex = characterIndex;
     mUnk_3d6 = 1;
     mUnk_3c8 = data_ov009_020d96cc[mUnk_3d6];
     mUnk_3d5 = mUnk_3c8[0];
-    mUnk_004.mUnk_3c1 = mUnk_3d5;
-    mUnk_004.mUnk_3c3 = mUnk_004.mUnk_3c3 & ~4;
+    mUnk_004.mBodyIndex = mUnk_3d5;
+    mUnk_004.mDrawFlags = mUnk_004.mDrawFlags & ~4;
     mAnimationIndex = -1;
     StartAnimation(animationIndex, 0);
     return TRUE;
 }
 
 void TitleCharacterModel::DrawWithScale(UnkStruct_02039208 *a) {
-    mUnk_004.mUnk_3c3 = mUnk_004.mUnk_3c3 & ~0x10;
-    mUnk_004.func_ov011_0212d154(&data_0208b6e8, a, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
+    mUnk_004.mDrawFlags = mUnk_004.mDrawFlags & ~0x10;
+    mUnk_004.Draw(&data_0208b6e8, a, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }
 
 void TitleCharacterModel::AdvanceAnimation() {
-    mUnk_004.func_ov011_0212ccf0();
+    mUnk_004.UpdateAnimations();
 }
 
 void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFrame) {
@@ -60,18 +60,18 @@ void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFram
         if (tableRow->mUnk_08 >= 0) {
             startFrame = 0;
         } else {
-            startFrame = (u16) (mUnk_004.func_ov011_0212ccac() - 1);
+            startFrame = (u16) (mUnk_004.GetAnimationFrameCount() - 1);
         }
     } else {
-        startFrame = mUnk_004.func_ov011_0212ccc4();
+        startFrame = mUnk_004.GetAnimationFrameIndex();
     }
     u32 fileAnimationIndex = data_ov009_020d96d0[animationIndex];
     NNSG3dResFileHeader *animationFile = FindSlotFileData(tableRow->mUnk_00);
     if (animationFile != NULL) {
         void *animationResource = func_0205a70c(animationFile, fileAnimationIndex);
         if (animationResource != NULL) {
-            mUnk_004.func_ov011_0212ce50((Unk02018e74A *) animationResource, 0, tableRow->mUnk_0c, tableRow->mUnk_08,
-                                         startFrame);
+            mUnk_004.StartBodyAnimation((Unk02018e74A *) animationResource, 0, tableRow->mUnk_0c, tableRow->mUnk_08,
+                                        startFrame);
         }
     }
     func_ov009_020d4718(tableRow->mUnk_14);
@@ -92,7 +92,7 @@ void TitleCharacterModel::func_ov009_020d4718(s32 a) {
     if (v4 == NULL) {
         return;
     }
-    mUnk_004.func_ov011_0212cd64((Unk02018e74A *) v4, v2->mUnk_04, v2->mUnk_08, v2->mUnk_0c);
+    mUnk_004.StartPartAnimation((Unk02018e74A *) v4, v2->mUnk_04, v2->mUnk_08, v2->mUnk_0c);
 }
 
 void TitleCharacterModel::func_ov009_020d46d0(s32 a) {
@@ -108,7 +108,7 @@ void TitleCharacterModel::func_ov009_020d4688(s32 a) {
     if (a == mUnk_3d5) {
         return;
     }
-    mUnk_004.func_ov011_0212ce00(mUnk_3d5, a);
+    mUnk_004.MoveAnimationObjects(mUnk_3d5, a);
     mUnk_3d5 = a;
-    mUnk_004.mUnk_3c1 = mUnk_3d5;
+    mUnk_004.mBodyIndex = mUnk_3d5;
 }

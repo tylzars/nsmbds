@@ -989,8 +989,8 @@ void Floater::AdvanceDodge() {
                 awayFromPoint.y = 0;
                 awayFromPoint.z = 0;
             }
-            func_ov127_020a0f94_inline(
-                &mTargetPos, ComputeVectorSum(&mPos, (Vec3 *) &awayFromPoint.ComputeMultiplied(0x40000).x));
+            func_ov127_020a0f94_inline(&mTargetPos,
+                                       ComputeVectorSum(&mPos, (Vec3 *) &awayFromPoint.ComputeMultiplied(0x40000).x));
             c = mTargetPos.x;
             if (c < -0x68000) {
                 c = -0x68000;
@@ -1347,8 +1347,8 @@ void AdvanceFloatersAndPushApart() {
                 UnkStruct_02039208 offset = ComputeVectorDifference(firstPos, (Vec3 *) (&secondPos->x));
                 UnkStruct_02039208 velocityDifference =
                     ComputeVectorDifference(firstVelocity, (Vec3 *) (&secondFloater->mVelocity.x));
-                if (offset.func_02043e30_inline() < 0x12000 &&
-                    velocityDifference.func_02043e30_inline() < 0x100 && offset.TryNormalize()) {
+                if (offset.func_02043e30_inline() < 0x12000 && velocityDifference.func_02043e30_inline() < 0x100 &&
+                    offset.TryNormalize()) {
                     func_ov127_020a0050_inline(firstPos, offset);
                     func_ov127_020a0050_inlineB(secondPos, offset);
                     gFloaters[k].mIsBumped = 1;

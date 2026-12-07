@@ -26,7 +26,7 @@ extern const Unk0200ace4 data_ov010_0212273c;
 extern const Unk0200ace4 data_ov010_021227cc;
 extern const u32 gSoundIdByPower[8];
 
-void func_ov052_021594c4(void);
+void HideAllWinMarks(void);
 
 UnkStruct_02127840 *func_ov010_020fc95c(void);
 UnkStruct_02039208 ComputeHalfHeightOffset(s32 power);

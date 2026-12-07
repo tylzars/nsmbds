@@ -15,788 +15,790 @@
 #include "code_02066e98.h"
 #include "autoload_2/code_0204c568.h"
 
-Unk0215c7b4 data_ov052_0215c7b4[2] = {{0x21,
-                                       data_ov052_0215c1f8,
-                                       0x22,
-                                       data_ov052_0215c198,
-                                       {{0x24, 0x24, 0x24}, {0x26, 0x27, 0x27}, {0x23, 0x24, 0x25}},
-                                       data_ov052_0215c0d8},
-                                      {0x28,
-                                       data_ov052_0215c1b8,
-                                       0x29,
-                                       data_ov052_0215c158,
-                                       {{0x2b, 0x2b, 0x2b}, {0x2d, 0x2e, 0x2e}, {0x2a, 0x2b, 0x2c}},
-                                       data_ov052_0215c0d0}};
-Unk0215c734 data_ov052_0215c734[2] = {{data_ov052_0215c110, {0x2f, 0x30, 0x31, 0x32, 0x33}},
-                                      {data_ov052_0215c108, {0x34, 0x35, 0x36, 0x37, 0x38}}};
+Unk0215c7b4 gWinMarksLayoutByCharacter[2] = {{0x21,
+                                              data_ov052_0215c1f8,
+                                              0x22,
+                                              data_ov052_0215c198,
+                                              {{0x24, 0x24, 0x24}, {0x26, 0x27, 0x27}, {0x23, 0x24, 0x25}},
+                                              data_ov052_0215c0d8},
+                                             {0x28,
+                                              data_ov052_0215c1b8,
+                                              0x29,
+                                              data_ov052_0215c158,
+                                              {{0x2b, 0x2b, 0x2b}, {0x2d, 0x2e, 0x2e}, {0x2a, 0x2b, 0x2c}},
+                                              data_ov052_0215c0d0}};
+Unk0215c734 gLifeIconLayoutByCharacter[2] = {{data_ov052_0215c110, {0x2f, 0x30, 0x31, 0x32, 0x33}},
+                                             {data_ov052_0215c108, {0x34, 0x35, 0x36, 0x37, 0x38}}};
 
-static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *a) {
-    return a->mUnk_7a9 == 5;
+static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mUnk_7a9 == 5;
 }
 
-Process *func_ov052_0215aebc(void) {
-    return new UnkStruct_0215ae64B();
+Process *CreateRoundScoreboard(void) {
+    return new RoundScoreboard();
 }
 
-UnkStruct_0215ae64B::UnkStruct_0215ae64B() {}
+RoundScoreboard::RoundScoreboard() {}
 
-UnkStruct_0215ae64B::~UnkStruct_0215ae64B() {}
+RoundScoreboard::~RoundScoreboard() {}
 
-s32 UnkStruct_0215ae64B::TryInitOnCreate() {
+s32 RoundScoreboard::TryInitOnCreate() {
     s32 i;
-    data_ov052_0215cb4c = this;
+    gRoundScoreboard = this;
     for (i = 0; i < 2; i++) {
-        mUnk_5c[i].func_ov052_021595f0(i);
-        mUnk_210[i] = 0;
+        mPanels[i].Init(i);
+        mWasDying[i] = 0;
     }
-    mUnk_20c = -1;
+    mWinnerSlot = -1;
     return 1;
 }
 
-BOOL UnkStruct_0215ae64B::func_ov052_0215ad34(s32 a, s32 b) {
-    BOOL v1 = 0;
-    if (b > a) {
-        v1 = 1;
-    } else if (a == b) {
-        v1 = (AdvanceRandomAndSetCaller() >> 12) & 1;
+BOOL RoundScoreboard::IsSecondAheadWithRandomTie(s32 firstCount, s32 secondCount) {
+    BOOL isSecondAhead = 0;
+    if (secondCount > firstCount) {
+        isSecondAhead = 1;
+    } else if (firstCount == secondCount) {
+        isSecondAhead = (AdvanceRandomAndSetCaller() >> 12) & 1;
     }
-    return v1;
+    return isSecondAhead;
 }
 
-BOOL func_ov052_0215acf4(s32 a) {
-    SlotPlayer *v1 = GetObjectBySlot(a);
-    if (v1 && func_ov052_0215acf4_inline(v1)) {
+BOOL IsPlayerDying(s32 slotIndex) {
+    SlotPlayer *slotPlayer = GetObjectBySlot(slotIndex);
+    if (slotPlayer && func_ov052_0215acf4_inline(slotPlayer)) {
         return 1;
     }
     return 0;
 }
 
-BOOL UnkStruct_0215ae64B::func_ov052_0215aca0(s32 a) {
-    if (func_02020570(a) <= 1 && mUnk_210[a] == 0 && func_ov052_0215acf4(a) != 0) {
+BOOL RoundScoreboard::IsNewDeathOnLastLife(s32 slotIndex) {
+    if (func_02020570(slotIndex) <= 1 && mWasDying[slotIndex] == 0 && IsPlayerDying(slotIndex) != 0) {
         return 1;
     }
     return 0;
 }
 
-void UnkStruct_0215ae64B::func_ov052_0215ab08() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 i;
-    SlotPlayer *v5;
-    if (mUnk_20c == -1) {
-        v1 = func_0202046c(0);
-        v2 = func_0202046c(1);
-        v3 = func_ov052_02153a9c();
-        v4 = -1;
-        if (v1 >= v3) {
-            if (v2 < v3) {
-                v4 = 0;
+void RoundScoreboard::UpdateRoundWinner() {
+    s32 firstCoinCount;
+    s32 secondCoinCount;
+    s32 goalCount;
+    s32 winnerIndex;
+    s32 slotIndex;
+    SlotPlayer *slotPlayer;
+    if (mWinnerSlot == -1) {
+        firstCoinCount = func_0202046c(0);
+        secondCoinCount = func_0202046c(1);
+        goalCount = func_ov052_02153a9c();
+        winnerIndex = -1;
+        if (firstCoinCount >= goalCount) {
+            if (secondCoinCount < goalCount) {
+                winnerIndex = 0;
             } else {
-                v4 = func_ov052_0215ad34(v1, v2);
+                winnerIndex = IsSecondAheadWithRandomTie(firstCoinCount, secondCoinCount);
             }
-        } else if (v2 >= v3) {
-            v4 = 1;
+        } else if (secondCoinCount >= goalCount) {
+            winnerIndex = 1;
         }
-        if (v4 == -1 && gLivesLevel != 2) {
-            if (func_ov052_0215aca0(0)) {
-                if (func_ov052_0215aca0(1) == 0) {
-                    v4 = 1;
+        if (winnerIndex == -1 && gLivesLevel != 2) {
+            if (IsNewDeathOnLastLife(0)) {
+                if (IsNewDeathOnLastLife(1) == 0) {
+                    winnerIndex = 1;
                 } else {
-                    v4 = func_ov052_0215ad34(v1, v2);
+                    winnerIndex = IsSecondAheadWithRandomTie(firstCoinCount, secondCoinCount);
                 }
-            } else if (func_ov052_0215aca0(1)) {
-                v4 = 0;
+            } else if (IsNewDeathOnLastLife(1)) {
+                winnerIndex = 0;
             }
         }
-        if (v4 != -1) {
-            v5 = GetObjectBySlot(v4);
-            if (v5) {
-                v5->FlagSelfAndOtherSlotObject();
-                data_ov052_0215c8a0[v4]++;
-                data_ov052_0215ca08 = v4;
+        if (winnerIndex != -1) {
+            slotPlayer = GetObjectBySlot(winnerIndex);
+            if (slotPlayer) {
+                slotPlayer->FlagSelfAndOtherSlotObject();
+                gWinsBySlot[winnerIndex]++;
+                gLastWinnerSlot = winnerIndex;
                 data_ov052_0215c884++;
                 data_ov000_020cacb4[0] = 1;
                 data_ov000_020cacb4[1] = 1;
-                mUnk_20c = v4;
+                mWinnerSlot = winnerIndex;
             }
         }
-        for (i = 0; i < 2; i++) {
-            mUnk_210[i] = func_ov052_0215acf4(i);
+        for (slotIndex = 0; slotIndex < 2; slotIndex++) {
+            mWasDying[slotIndex] = IsPlayerDying(slotIndex);
         }
     } else {
-        v5 = GetObjectBySlot(mUnk_20c);
-        if (v5) {
-            v5->FlagSelfAndOtherSlotObject();
+        slotPlayer = GetObjectBySlot(mWinnerSlot);
+        if (slotPlayer) {
+            slotPlayer->FlagSelfAndOtherSlotObject();
         }
     }
 }
 
-s32 UnkStruct_0215ae64B::AdvanceOnExecute() {
+s32 RoundScoreboard::AdvanceOnExecute() {
     s32 i;
     if (data_ov000_020ca870 != 0) {
         return 1;
     }
     for (i = 0; i < 2; i++) {
-        mUnk_5c[i].func_ov052_021595a4(mUnk_20c);
+        mPanels[i].Update(mWinnerSlot);
     }
-    func_ov052_0215ab08();
+    UpdateRoundWinner();
     return 1;
 }
 
-s32 UnkStruct_0215ae64B::DrawObject() {
+s32 RoundScoreboard::DrawObject() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_5c[i].func_ov052_02159574();
+        mPanels[i].Draw();
     }
     return 1;
 }
 
-s32 UnkStruct_0215ae64B::Release() {
-    func_ov052_021594c4();
-    data_ov052_0215cb4c = 0;
+s32 RoundScoreboard::Release() {
+    HideAllWinMarks();
+    gRoundScoreboard = 0;
     return 1;
 }
 
-UnkStruct_0215aa04::UnkStruct_0215aa04() {}
+PanelSlotInfo::PanelSlotInfo() {}
 
-UnkStruct_0215aa04::~UnkStruct_0215aa04() {}
+PanelSlotInfo::~PanelSlotInfo() {}
 
-void UnkStruct_0215aa04::func_ov052_0215aa28(u8 a) {
-    mUnk_00 = 0;
+void PanelSlotInfo::InitForSlot(u8 slotIndex) {
+    mCoinCount = 0;
     mUnk_01 = 0;
-    mUnk_02 = a;
-    mUnk_03 = GetSlotCharacter(mUnk_02);
+    mSlotIndex = slotIndex;
+    mCharacter = GetSlotCharacter(mSlotIndex);
 }
 
-void UnkStruct_0215aa04::func_ov052_0215aa10() {
-    mUnk_00 = func_0202046c(mUnk_02);
+void PanelSlotInfo::RefreshCoinCount() {
+    mCoinCount = func_0202046c(mSlotIndex);
 }
 
-void UnkStruct_0215aa04::func_ov052_0215aa04() {
-    mUnk_01 = mUnk_00;
+void PanelSlotInfo::SaveCoinCount() {
+    mUnk_01 = mCoinCount;
 }
 
-UnkStruct_02159fd4::UnkStruct_02159fd4() {}
+CoinIcons::CoinIcons() {}
 
-UnkStruct_02159fd4::~UnkStruct_02159fd4() {}
+CoinIcons::~CoinIcons() {}
 
-void UnkStruct_02159fd4::func_ov052_0215a914() {
-    UnkStruct_020030d8 *v1;
-    UnkStruct_020030d8 *v2;
-    for (v1 = &mUnk_34[0], v2 = v1 + 6; v1 != v2; v1++) {
-        v1->mUnk_04 = 0x1000;
-        v1->mUnk_08 = 0x1000;
+void CoinIcons::ResetPulse() {
+    UnkStruct_020030d8 *scalePtr;
+    UnkStruct_020030d8 *scaleEndPtr;
+    for (scalePtr = &mIconScales[0], scaleEndPtr = scalePtr + 6; scalePtr != scaleEndPtr; scalePtr++) {
+        scalePtr->mUnk_04 = 0x1000;
+        scalePtr->mUnk_08 = 0x1000;
     }
-    MI_CpuFill8(mUnk_9a, 0, 12);
-    mUnk_99 = 0;
+    MI_CpuFill8(mPulseAngles, 0, 12);
+    mPulseBits = 0;
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a8d0() {
-    u16 *v2 = &mUnk_9a[0];
+void CoinIcons::StaggerPulseAngles() {
+    u16 *anglePtr = &mPulseAngles[0];
     s32 i;
-    s32 v1;
-    for (i = 0, v1 = 0; i < 6; i++) {
-        *v2++ = -v1;
-        v1 += 0x29f9;
+    s32 angleOffset;
+    for (i = 0, angleOffset = 0; i < 6; i++) {
+        *anglePtr++ = -angleOffset;
+        angleOffset += 0x29f9;
     }
-    mUnk_99 = 0;
+    mPulseBits = 0;
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a800(UnkStruct_0215954c *a) {
-    const s32 *v2 = data_ov052_0215af30[a->mUnk_03].mUnk_04;
-    UnkStruct_02026014 *v3 = &mUnk_0c[0][0];
+void CoinIcons::Init(PlayerPanel *panel) {
+    const s32 *layoutIndexPtr = gCoinIconsLayoutByCharacter[panel->mCharacter].mUnk_04;
+    UnkStruct_02026014 *positionPtr = &mIconPositions[0][0];
     s32 i;
     s32 j;
     s32 k;
-    Unk02003bf8D v1;
-    mUnk_92 = 0;
-    mUnk_08 = 0;
+    Unk02003bf8D position;
+    mShownIconBits = 0;
+    mRowIndex = 0;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {
-            func_0200429c(&v1, *v2);
-            v3->x = v1.x;
-            v3->y = v1.y;
-            v2++;
-            v3++;
+            func_0200429c(&position, *layoutIndexPtr);
+            positionPtr->x = position.x;
+            positionPtr->y = position.y;
+            layoutIndexPtr++;
+            positionPtr++;
         }
     }
     for (k = 0; k < 5; k++) {
-        mUnk_7c[k] = 0;
+        mIconOffsetX[k] = 0;
     }
-    mUnk_93 = 0;
-    mUnk_95 = 0;
-    mUnk_93 = 0;
-    mUnk_94 = 0;
-    mUnk_90 = 0;
-    mUnk_96 = 0;
+    mLostIconCount = 0;
+    mBlinkRemaining = 0;
+    mLostIconCount = 0;
+    mFirstLostIconIndex = 0;
+    mTimer = 0;
+    mShownCoinCount = 0;
     mUnk_98 = 0;
-    func_ov052_0215a914();
-    func_ov052_0215a774(0);
+    ResetPulse();
+    EnterStateByIndex(0);
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a774(s32 a) {
-    if (a < 5) {
-        Unk0215cb50 *v1 = &data_ov052_0215cb50[a];
-        if (v1->mUnk_00 && !(this->*v1->mUnk_00)()) {
+void CoinIcons::EnterStateByIndex(s32 stateIndex) {
+    if (stateIndex < 5) {
+        Unk0215cb50 *stateEntry = &gCoinIconsStateFuncs[stateIndex];
+        if (stateEntry->mUnk_00 && !(this->*stateEntry->mUnk_00)()) {
             return;
         }
-        mUnk_00 = v1->mUnk_08;
+        mStateFunc = stateEntry->mUnk_08;
     } else {
-        mUnk_00 = 0;
+        mStateFunc = 0;
     }
 }
 
-BOOL UnkStruct_02159fd4::func_ov052_0215a73c() {
-    mUnk_90 = 0;
-    func_ov052_0215a914();
-    if (mUnk_96 == func_ov052_02153a9c() - 1) {
-        func_ov052_0215a8d0();
+BOOL CoinIcons::EnterFollowCoinCountState() {
+    mTimer = 0;
+    ResetPulse();
+    if (mShownCoinCount == func_ov052_02153a9c() - 1) {
+        StaggerPulseAngles();
     }
     return 1;
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a4d8(UnkStruct_0215954c *a, s32 b) {
-    s32 v4;
-    s32 v8 = a->mUnk_00;
+void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
+    s32 strongPulseIcon;
+    s32 coinCount = panel->mCoinCount;
     s32 i;
-    s32 v7;
-    UnkStruct_020030d8 *v1;
-    UnkStruct_020030d8 *v2;
-    u16 *v3;
-    if (b == -1) {
-        v1 = &mUnk_34[0];
-        v2 = v1 + 6;
-        v3 = &mUnk_9a[0];
+    s32 isTenGoal;
+    UnkStruct_020030d8 *scalePtr;
+    UnkStruct_020030d8 *scaleEndPtr;
+    u16 *anglePtr;
+    if (winnerSlot == -1) {
+        scalePtr = &mIconScales[0];
+        scaleEndPtr = scalePtr + 6;
+        anglePtr = &mPulseAngles[0];
         i = 0;
         if (func_ov052_02153a9c() == 10) {
-            v4 = 4;
+            strongPulseIcon = 4;
         } else if (func_ov052_02153a9c() == 5) {
-            v4 = 3;
+            strongPulseIcon = 3;
         } else {
-            v4 = 1;
+            strongPulseIcon = 1;
         }
-        if (mUnk_96 == func_ov052_02153a9c() - 1 && v1 != v2) {
+        if (mShownCoinCount == func_ov052_02153a9c() - 1 && scalePtr != scaleEndPtr) {
             do {
-                if ((mUnk_99 >> i) & 1) {
-                    s32 v9 = data_02080304[((u16) (s16) *v3 >> 4) * 2];
-                    s32 v5;
-                    if (*v3 < 0x8000) {
-                        v5 = i == v4 ? 0xc00 : 0x4cd;
+                if ((mPulseBits >> i) & 1) {
+                    s32 sineValue = data_02080304[((u16) (s16) *anglePtr >> 4) * 2];
+                    s32 pulseStrength;
+                    if (*anglePtr < 0x8000) {
+                        pulseStrength = i == strongPulseIcon ? 0xc00 : 0x4cd;
                     } else {
-                        v5 = 0x333;
+                        pulseStrength = 0x333;
                     }
-                    s32 v6 = ((s32) (((s64) v5 * v9 + 0x800) >> 12)) + 0x1000;
-                    v1->mUnk_04 = v6;
-                    v1->mUnk_08 = v6;
-                } else if (*v3 < 0x8000) {
-                    mUnk_99 |= 1 << i;
+                    s32 pulseScale = ((s32) (((s64) pulseStrength * sineValue + 0x800) >> 12)) + 0x1000;
+                    scalePtr->mUnk_04 = pulseScale;
+                    scalePtr->mUnk_08 = pulseScale;
+                } else if (*anglePtr < 0x8000) {
+                    mPulseBits |= 1 << i;
                 }
-                *v3 += 0x5ff;
-                v3++;
-                v1++;
+                *anglePtr += 0x5ff;
+                anglePtr++;
+                scalePtr++;
                 i++;
-            } while (v1 != v2);
+            } while (scalePtr != scaleEndPtr);
         }
     } else {
-        func_ov052_0215a914();
+        ResetPulse();
     }
-    if (v8 == mUnk_96) {
+    if (coinCount == mShownCoinCount) {
         return;
     }
-    v7 = func_ov052_02153a9c() == 10;
-    s32 v10 = v8 - mUnk_96;
-    if (v10 > 0) {
-        if (v7 && v8 >= 5 && mUnk_96 < 5) {
-            mUnk_96 = v8;
-            func_ov052_0215a774(3);
+    isTenGoal = func_ov052_02153a9c() == 10;
+    s32 coinDifference = coinCount - mShownCoinCount;
+    if (coinDifference > 0) {
+        if (isTenGoal && coinCount >= 5 && mShownCoinCount < 5) {
+            mShownCoinCount = coinCount;
+            EnterStateByIndex(3);
             return;
         }
-        s32 v11;
-        s32 v12;
-        if (v7 && v8 >= 5) {
-            v11 = v8 - 5;
+        s32 coinCountInRow;
+        s32 bitIndex;
+        if (isTenGoal && coinCount >= 5) {
+            coinCountInRow = coinCount - 5;
         } else {
-            v11 = v8;
+            coinCountInRow = coinCount;
         }
-        mUnk_92 = 0;
-        for (v12 = 0; v12 < v11; v12++) {
-            mUnk_92 |= 1 << v12;
+        mShownIconBits = 0;
+        for (bitIndex = 0; bitIndex < coinCountInRow; bitIndex++) {
+            mShownIconBits |= 1 << bitIndex;
         }
-        mUnk_96 = v8;
-        func_ov052_0215a73c();
+        mShownCoinCount = coinCount;
+        EnterFollowCoinCountState();
         return;
     }
-    if (v7 && v8 < 5 && mUnk_96 >= 5) {
-        mUnk_96 = v8;
-        func_ov052_0215a774(3);
+    if (isTenGoal && coinCount < 5 && mShownCoinCount >= 5) {
+        mShownCoinCount = coinCount;
+        EnterStateByIndex(3);
         return;
     }
-    mUnk_93 = -v10;
-    u8 v13;
-    if (v7 && v8 >= 5) {
-        v13 = v8 - 5;
+    mLostIconCount = -coinDifference;
+    u8 firstLostIcon;
+    if (isTenGoal && coinCount >= 5) {
+        firstLostIcon = coinCount - 5;
     } else {
-        v13 = v8;
+        firstLostIcon = coinCount;
     }
-    mUnk_94 = v13;
-    mUnk_95 = 5;
-    mUnk_96 = v8;
-    func_ov052_0215a774(1);
+    mFirstLostIconIndex = firstLostIcon;
+    mBlinkRemaining = 5;
+    mShownCoinCount = coinCount;
+    EnterStateByIndex(1);
 }
 
-BOOL UnkStruct_02159fd4::func_ov052_0215a47c() {
+BOOL CoinIcons::EnterBlinkHiddenState() {
     s32 i;
-    mUnk_90 = 2;
-    func_ov052_0215a914();
-    for (i = 0; i < mUnk_93; i++) {
-        mUnk_92 &= ~(1 << (mUnk_94 + i));
+    mTimer = 2;
+    ResetPulse();
+    for (i = 0; i < mLostIconCount; i++) {
+        mShownIconBits &= ~(1 << (mFirstLostIconIndex + i));
     }
     return 1;
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a438(UnkStruct_0215954c *a, s32 b) {
-    if (mUnk_95 == 0) {
-        func_ov052_0215a774(0);
+void CoinIcons::AdvanceBlinkHidden(PlayerPanel *a, s32 b) {
+    if (mBlinkRemaining == 0) {
+        EnterStateByIndex(0);
         return;
     }
-    if (mUnk_90 == 0) {
-        func_ov052_0215a774(2);
+    if (mTimer == 0) {
+        EnterStateByIndex(2);
     }
 }
 
-BOOL UnkStruct_02159fd4::func_ov052_0215a3d4() {
+BOOL CoinIcons::EnterBlinkShownState() {
     s32 i;
-    mUnk_90 = 2;
-    func_ov052_0215a914();
-    mUnk_95--;
-    for (i = 0; i < mUnk_93; i++) {
-        mUnk_92 |= 1 << (mUnk_94 + i);
+    mTimer = 2;
+    ResetPulse();
+    mBlinkRemaining--;
+    for (i = 0; i < mLostIconCount; i++) {
+        mShownIconBits |= 1 << (mFirstLostIconIndex + i);
     }
     return 1;
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a3ac(UnkStruct_0215954c *a, s32 b) {
-    if (mUnk_90 != 0) {
+void CoinIcons::AdvanceBlinkShown(PlayerPanel *a, s32 b) {
+    if (mTimer != 0) {
         return;
     }
-    func_ov052_0215a774(1);
+    EnterStateByIndex(1);
 }
 
-BOOL UnkStruct_02159fd4::func_ov052_0215a34c() {
+BOOL CoinIcons::EnterSlideIconsTogetherState() {
     s32 i;
-    func_ov052_0215a914();
-    if (mUnk_90 == 0) {
-        mUnk_90 = 5;
+    ResetPulse();
+    if (mTimer == 0) {
+        mTimer = 5;
     }
     for (i = 0; i < 5; i++) {
-        mUnk_86[i] = (mUnk_0c[0][0].x - mUnk_0c[mUnk_08][i].x) / mUnk_90;
+        mIconOffsetPerCallX[i] = (mIconPositions[0][0].x - mIconPositions[mRowIndex][i].x) / mTimer;
     }
     return 1;
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a2bc(UnkStruct_0215954c *a, s32 b) {
+void CoinIcons::AdvanceSlideIconsTogether(PlayerPanel *a, s32 b) {
     s32 i;
-    if (mUnk_90 == 0) {
-        if (mUnk_96 == 5) {
+    if (mTimer == 0) {
+        if (mShownCoinCount == 5) {
             for (i = 0; i < 5; i++) {
-                mUnk_7c[i] = 0;
+                mIconOffsetX[i] = 0;
             }
-            mUnk_08 = 1;
-            mUnk_92 = 0;
-            func_ov052_0215a774(0);
+            mRowIndex = 1;
+            mShownIconBits = 0;
+            EnterStateByIndex(0);
         } else {
-            func_ov052_0215a774(4);
+            EnterStateByIndex(4);
         }
     } else {
         for (i = 0; i < 5; i++) {
-            mUnk_7c[i] += mUnk_86[i];
+            mIconOffsetX[i] += mIconOffsetPerCallX[i];
         }
     }
 }
 
-BOOL UnkStruct_02159fd4::func_ov052_0215a1d8() {
-    s32 i;
-    s32 k;
-    s32 j;
-    s32 v1;
-    func_ov052_0215a914();
-    if (mUnk_90 == 0) {
-        mUnk_92 = 0;
-        if (mUnk_96 >= 5) {
-            mUnk_08 = 1;
-            v1 = mUnk_96 - 5;
+BOOL CoinIcons::EnterSlideIconsApartState() {
+    s32 bitIndex;
+    s32 offsetIndex;
+    s32 iconIndex;
+    s32 rowCoinCount;
+    ResetPulse();
+    if (mTimer == 0) {
+        mShownIconBits = 0;
+        if (mShownCoinCount >= 5) {
+            mRowIndex = 1;
+            rowCoinCount = mShownCoinCount - 5;
         } else {
-            mUnk_08 = 0;
-            v1 = mUnk_96;
+            mRowIndex = 0;
+            rowCoinCount = mShownCoinCount;
         }
-        for (i = 0; i < v1; i++) {
-            mUnk_92 |= 1 << i;
+        for (bitIndex = 0; bitIndex < rowCoinCount; bitIndex++) {
+            mShownIconBits |= 1 << bitIndex;
         }
 
-        mUnk_90 = 5;
-        for (j = 0; j < 5; j++) {
-            mUnk_7c[j] = mUnk_0c[0][0].x - mUnk_0c[mUnk_08][j].x;
+        mTimer = 5;
+        for (iconIndex = 0; iconIndex < 5; iconIndex++) {
+            mIconOffsetX[iconIndex] = mIconPositions[0][0].x - mIconPositions[mRowIndex][iconIndex].x;
         }
     }
-    for (k = 0; k < 5; k++) {
-        mUnk_86[k] = -mUnk_7c[k] / mUnk_90;
+    for (offsetIndex = 0; offsetIndex < 5; offsetIndex++) {
+        mIconOffsetPerCallX[offsetIndex] = -mIconOffsetX[offsetIndex] / mTimer;
     }
 
     return 1;
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a170(UnkStruct_0215954c *a, s32 b) {
+void CoinIcons::AdvanceSlideIconsApart(PlayerPanel *a, s32 b) {
     s32 i;
-    if (mUnk_90 == 0) {
+    if (mTimer == 0) {
         for (i = 0; i < 5; i++) {
-            mUnk_7c[i] = 0;
+            mIconOffsetX[i] = 0;
         }
-        func_ov052_0215a774(0);
+        EnterStateByIndex(0);
     } else {
         for (i = 0; i < 5; i++) {
-            mUnk_7c[i] += mUnk_86[i];
+            mIconOffsetX[i] += mIconOffsetPerCallX[i];
         }
     }
 }
 
-void UnkStruct_02159fd4::func_ov052_0215a120(UnkStruct_0215954c *a, s32 b) {
-    if (mUnk_90 > 0) {
-        mUnk_90--;
+void CoinIcons::Update(PlayerPanel *panel, s32 winnerSlot) {
+    if (mTimer > 0) {
+        mTimer--;
     }
-    if (mUnk_00) {
-        (this->*mUnk_00)(a, b);
+    if (mStateFunc) {
+        (this->*mStateFunc)(panel, winnerSlot);
     }
 }
 
-void UnkStruct_02159fd4::func_ov052_02159fd4(UnkStruct_0215954c *a) {
-    s32 v1 = func_ov052_02153a9c();
-    s32 v2 = 0;
+void CoinIcons::DrawIcons(PlayerPanel *panel) {
+    s32 goalCount = func_ov052_02153a9c();
+    s32 scaleOffset = 0;
     s32 i;
-    Unk02159fd4A v5;
-    const Unk0215af30 *v3 = &data_ov052_0215af30[a->mUnk_03];
-    if (mUnk_08 == 1) {
-        Unk02003bf8D v4;
-        func_0200429c(&v4, v3->mUnk_00);
-        v5 = *(Unk02159fd4A *) &v4;
-        AddMainOamEntriesWithScale(data_ov052_0215c634[1], v5.x, v5.y, v2, 0, 0, &mUnk_34[0], 0, 0, 0);
-        v2++;
+    Unk02159fd4A iconPosition;
+    const Unk0215af30 *layout = &gCoinIconsLayoutByCharacter[panel->mCharacter];
+    if (mRowIndex == 1) {
+        Unk02003bf8D markerPosition;
+        func_0200429c(&markerPosition, layout->mUnk_00);
+        iconPosition = *(Unk02159fd4A *) &markerPosition;
+        AddMainOamEntriesWithScale(gCoinIconsOamEntries[1], iconPosition.x, iconPosition.y, scaleOffset, 0, 0,
+                                   &mIconScales[0], 0, 0, 0);
+        scaleOffset++;
     }
-    for (i = 0; i < v1; i++) {
-        if ((mUnk_92 >> i) & 1) {
-            v5 = *(Unk02159fd4A *) &mUnk_0c[mUnk_08][i];
-            v5.x += mUnk_7c[i];
-            AddMainOamEntriesWithScale(data_ov052_0215c634[0], v5.x, v5.y, 0, 0, 0, &mUnk_34[v2 + i], 0, 0, 0);
+    for (i = 0; i < goalCount; i++) {
+        if ((mShownIconBits >> i) & 1) {
+            iconPosition = *(Unk02159fd4A *) &mIconPositions[mRowIndex][i];
+            iconPosition.x += mIconOffsetX[i];
+            AddMainOamEntriesWithScale(gCoinIconsOamEntries[0], iconPosition.x, iconPosition.y, 0, 0, 0,
+                                       &mIconScales[scaleOffset + i], 0, 0, 0);
         }
     }
 }
 
-UnkStruct_02159b68::UnkStruct_02159b68() {}
+LifeIcons::LifeIcons() {}
 
-UnkStruct_02159b68::~UnkStruct_02159b68() {}
+LifeIcons::~LifeIcons() {}
 
-void UnkStruct_02159b68::func_ov052_02159f3c(UnkStruct_0215954c *a) {
+void LifeIcons::Init(PlayerPanel *a) {
     s32 i;
     if (gLivesLevel == 2) {
-        mUnk_0b = 0;
-        func_ov052_02159eb0(6);
+        mLivesRemaining = 0;
+        EnterStateByIndex(6);
     } else {
-        mUnk_0b = func_02020570(a->mUnk_02);
-        func_ov052_02159eb0(0);
+        mLivesRemaining = func_02020570(a->mSlotIndex);
+        EnterStateByIndex(0);
     }
-    mUnk_0a = 0;
-    for (i = 0; i < mUnk_0b; i++) {
-        mUnk_0a |= 1 << i;
+    mShownIconBits = 0;
+    for (i = 0; i < mLivesRemaining; i++) {
+        mShownIconBits |= 1 << i;
     }
-    mUnk_08 = 0;
-    mUnk_0c = 0;
+    mTimer = 0;
+    mBlinkRemaining = 0;
 }
 
-void UnkStruct_02159b68::func_ov052_02159eb0(s32 a) {
-    if (a < 6) {
-        Unk0215cba0 *v1 = &data_ov052_0215cba0[a];
-        if (v1->mUnk_00 && !(this->*v1->mUnk_00)()) {
+void LifeIcons::EnterStateByIndex(s32 stateIndex) {
+    if (stateIndex < 6) {
+        Unk0215cba0 *stateEntry = &gLifeIconsStateFuncs[stateIndex];
+        if (stateEntry->mUnk_00 && !(this->*stateEntry->mUnk_00)()) {
             return;
         }
-        mUnk_00 = v1->mUnk_08;
+        mStateFunc = stateEntry->mUnk_08;
     } else {
-        mUnk_00 = 0;
+        mStateFunc = 0;
     }
 }
 
-void UnkStruct_02159b68::func_ov052_02159e80(UnkStruct_0215954c *a) {
-    if (func_ov052_0215acf4(a->mUnk_02) == 0) {
+void LifeIcons::AdvanceUntilPlayerDying(PlayerPanel *a) {
+    if (IsPlayerDying(a->mSlotIndex) == 0) {
         return;
     }
-    mUnk_0c = 3;
-    func_ov052_02159eb0(1);
+    mBlinkRemaining = 3;
+    EnterStateByIndex(1);
 }
 
-BOOL UnkStruct_02159b68::func_ov052_02159e54() {
-    mUnk_08 = 10;
-    mUnk_0a &= ~(1 << (mUnk_0b - 1));
+BOOL LifeIcons::func_ov052_02159e54() {
+    mTimer = 10;
+    mShownIconBits &= ~(1 << (mLivesRemaining - 1));
     return 1;
 }
 
-void UnkStruct_02159b68::func_ov052_02159e10(UnkStruct_0215954c *a) {
-    if (mUnk_0c == 0) {
-        func_ov052_02159eb0(3);
+void LifeIcons::AdvanceBlinkHidden(PlayerPanel *a) {
+    if (mBlinkRemaining == 0) {
+        EnterStateByIndex(3);
         return;
     }
-    if (mUnk_08 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    func_ov052_02159eb0(2);
+    EnterStateByIndex(2);
 }
 
-BOOL UnkStruct_02159b68::func_ov052_02159ddc() {
-    mUnk_08 = 10;
-    mUnk_0c--;
-    mUnk_0a |= 1 << (mUnk_0b - 1);
+BOOL LifeIcons::EnterBlinkShownState() {
+    mTimer = 10;
+    mBlinkRemaining--;
+    mShownIconBits |= 1 << (mLivesRemaining - 1);
     return 1;
 }
 
-void UnkStruct_02159b68::func_ov052_02159db4(UnkStruct_0215954c *a) {
-    if (mUnk_08 != 0) {
+void LifeIcons::AdvanceBlinkShown(PlayerPanel *a) {
+    if (mTimer != 0) {
         return;
     }
-    func_ov052_02159eb0(1);
+    EnterStateByIndex(1);
 }
 
-BOOL UnkStruct_02159b68::func_ov052_02159d9c() {
-    if (mUnk_0b != 0) {
-        mUnk_0b--;
+BOOL LifeIcons::EnterRemoveLifeState() {
+    if (mLivesRemaining != 0) {
+        mLivesRemaining--;
     }
     return 1;
 }
 
-void UnkStruct_02159b68::func_ov052_02159d58(UnkStruct_0215954c *a) {
-    if (func_ov052_0215acf4(a->mUnk_02) != 0) {
+void LifeIcons::AdvanceWhilePlayerDying(PlayerPanel *a) {
+    if (IsPlayerDying(a->mSlotIndex) != 0) {
         return;
     }
-    if (mUnk_0b == 1) {
-        func_ov052_02159eb0(4);
+    if (mLivesRemaining == 1) {
+        EnterStateByIndex(4);
     } else {
-        func_ov052_02159eb0(0);
+        EnterStateByIndex(0);
     }
 }
 
-BOOL UnkStruct_02159b68::func_ov052_02159d2c() {
-    mUnk_08 = 10;
-    mUnk_0a &= ~(1 << (mUnk_0b - 1));
+BOOL LifeIcons::EnterLastLifeHiddenState() {
+    mTimer = 10;
+    mShownIconBits &= ~(1 << (mLivesRemaining - 1));
     return 1;
 }
 
-void UnkStruct_02159b68::func_ov052_02159ce0(UnkStruct_0215954c *a) {
-    if (func_ov052_0215acf4(a->mUnk_02) != 0) {
-        mUnk_0c = 3;
-        func_ov052_02159eb0(1);
+void LifeIcons::AdvanceLastLifeHidden(PlayerPanel *a) {
+    if (IsPlayerDying(a->mSlotIndex) != 0) {
+        mBlinkRemaining = 3;
+        EnterStateByIndex(1);
         return;
     }
-    if (mUnk_08 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    func_ov052_02159eb0(5);
+    EnterStateByIndex(5);
 }
 
-BOOL UnkStruct_02159b68::func_ov052_02159cb8() {
-    mUnk_08 = 10;
-    mUnk_0a |= 1 << (mUnk_0b - 1);
+BOOL LifeIcons::EnterLastLifeShownState() {
+    mTimer = 10;
+    mShownIconBits |= 1 << (mLivesRemaining - 1);
     return 1;
 }
 
-void UnkStruct_02159b68::func_ov052_02159c6c(UnkStruct_0215954c *a) {
-    if (func_ov052_0215acf4(a->mUnk_02) != 0) {
-        mUnk_0c = 3;
-        func_ov052_02159eb0(1);
+void LifeIcons::AdvanceLastLifeShown(PlayerPanel *a) {
+    if (IsPlayerDying(a->mSlotIndex) != 0) {
+        mBlinkRemaining = 3;
+        EnterStateByIndex(1);
         return;
     }
-    if (mUnk_08 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    func_ov052_02159eb0(4);
+    EnterStateByIndex(4);
 }
 
-void UnkStruct_02159b68::func_ov052_02159c1c(UnkStruct_0215954c *a) {
-    if (mUnk_08 > 0) {
-        mUnk_08--;
+void LifeIcons::Update(PlayerPanel *a) {
+    if (mTimer > 0) {
+        mTimer--;
     }
-    if (mUnk_00) {
-        (this->*mUnk_00)(a);
+    if (mStateFunc) {
+        (this->*mStateFunc)(a);
     }
 }
 
-void UnkStruct_02159b68::func_ov052_02159b68(UnkStruct_0215954c *a) {
-    Unk0215c734 *v1 = &data_ov052_0215c734[a->mUnk_03];
-    s32 *v2 = v1->mUnk_04;
+void LifeIcons::DrawIcons(PlayerPanel *panel) {
+    Unk0215c734 *layout = &gLifeIconLayoutByCharacter[panel->mCharacter];
+    s32 *positionIndexPtr = layout->mUnk_04;
     s32 i;
-    for (i = 0; i < mUnk_0b; i++, v2++) {
-        if ((mUnk_0a >> i) & 1) {
-            volatile Unk02003bf8D v4;
-            Unk02003bf8D v3;
-            func_0200429c(&v3, *v2);
-            v4.x = v3.x;
-            v4.y = v3.y;
-            AddMainOamEntriesWithScale(v1->mUnk_00, v4.x, v4.y, 0, 0, 0, NULL, 0, NULL, 0);
+    for (i = 0; i < mLivesRemaining; i++, positionIndexPtr++) {
+        if ((mShownIconBits >> i) & 1) {
+            volatile Unk02003bf8D drawPosition;
+            Unk02003bf8D decodedPosition;
+            func_0200429c(&decodedPosition, *positionIndexPtr);
+            drawPosition.x = decodedPosition.x;
+            drawPosition.y = decodedPosition.y;
+            AddMainOamEntriesWithScale(layout->mUnk_00, drawPosition.x, drawPosition.y, 0, 0, 0, NULL, 0, NULL, 0);
         }
     }
 }
 
-UnkStruct_02159680::UnkStruct_02159680() {}
+WinMarks::WinMarks() {}
 
-UnkStruct_02159680::~UnkStruct_02159680() {}
+WinMarks::~WinMarks() {}
 
-void UnkStruct_02159680::func_ov052_02159af8(UnkStruct_0215954c *a) {
-    mUnk_16 = 0;
-    mUnk_17 = 0;
-    mUnk_18 = 0xff;
-    mUnk_14 = 0;
-    mUnk_19 = data_ov052_0215c8a0[a->mUnk_02];
-    mUnk_08.mUnk_04 = 0x1000;
-    mUnk_08.mUnk_08 = 0x1000;
-    func_ov052_02159a68(0, a);
+void WinMarks::Init(PlayerPanel *a) {
+    mShownMarkBits = 0;
+    mIsVisible = 0;
+    mNewMarkIndex = 0xff;
+    mTimer = 0;
+    mWinCount = gWinsBySlot[a->mSlotIndex];
+    mMarkScale.mUnk_04 = 0x1000;
+    mMarkScale.mUnk_08 = 0x1000;
+    EnterStateByIndex(0, a);
 }
 
-void UnkStruct_02159680::func_ov052_02159a68(s32 a, UnkStruct_0215954c *b) {
-    if (a < 6) {
-        Unk0215cc00 *v1 = &data_ov052_0215cc00[a];
-        if (v1->mUnk_00 && !(this->*v1->mUnk_00)(b)) {
+void WinMarks::EnterStateByIndex(s32 stateIndex, PlayerPanel *panel) {
+    if (stateIndex < 6) {
+        Unk0215cc00 *stateEntry = &gWinMarksStateFuncs[stateIndex];
+        if (stateEntry->mUnk_00 && !(this->*stateEntry->mUnk_00)(panel)) {
             return;
         }
-        mUnk_00 = v1->mUnk_08;
+        mStateFunc = stateEntry->mUnk_08;
     } else {
-        mUnk_00 = 0;
+        mStateFunc = 0;
     }
 }
 
-BOOL UnkStruct_02159680::func_ov052_02159a24(UnkStruct_0215954c *a) {
+BOOL WinMarks::EnterShowWinsState(PlayerPanel *a) {
     s32 i;
-    mUnk_14 = 20;
-    for (i = 0; i < mUnk_19; i++) {
-        mUnk_16 |= 1 << i;
+    mTimer = 20;
+    for (i = 0; i < mWinCount; i++) {
+        mShownMarkBits |= 1 << i;
     }
     return 1;
 }
 
-void UnkStruct_02159680::func_ov052_021599bc(UnkStruct_0215954c *a) {
-    mUnk_17 = 1;
-    if (mUnk_14 != 0) {
+void WinMarks::AdvanceShowWins(PlayerPanel *panel) {
+    mIsVisible = 1;
+    if (mTimer != 0) {
         return;
     }
-    u8 v1 = data_ov052_0215c8a0[a->mUnk_02];
-    if (v1 != mUnk_19) {
-        mUnk_18 = v1 - 1;
-        func_ov052_02159a68(2, a);
+    u8 winCount = gWinsBySlot[panel->mSlotIndex];
+    if (winCount != mWinCount) {
+        mNewMarkIndex = winCount - 1;
+        EnterStateByIndex(2, panel);
     } else {
-        func_ov052_02159a68(0, a);
+        EnterStateByIndex(0, panel);
     }
 }
 
-BOOL UnkStruct_02159680::func_ov052_0215998c(UnkStruct_0215954c *a) {
-    mUnk_08.mUnk_04 = 0x2000;
-    mUnk_08.mUnk_08 = 0x2000;
-    mUnk_16 |= 1 << mUnk_18;
-    mUnk_14 = 20;
+BOOL WinMarks::EnterShrinkNewMarkState(PlayerPanel *a) {
+    mMarkScale.mUnk_04 = 0x2000;
+    mMarkScale.mUnk_08 = 0x2000;
+    mShownMarkBits |= 1 << mNewMarkIndex;
+    mTimer = 20;
     return 1;
 }
 
-void UnkStruct_02159680::func_ov052_02159938(UnkStruct_0215954c *a) {
-    if (mUnk_14 == 0) {
-        mUnk_08.mUnk_04 = 0x1000;
-        mUnk_08.mUnk_08 = 0x1000;
-        mUnk_1a = 5;
-        func_ov052_02159a68(3, a);
+void WinMarks::AdvanceShrinkNewMark(PlayerPanel *a) {
+    if (mTimer == 0) {
+        mMarkScale.mUnk_04 = 0x1000;
+        mMarkScale.mUnk_08 = 0x1000;
+        mBlinkRemaining = 5;
+        EnterStateByIndex(3, a);
     } else {
-        mUnk_08.mUnk_04 -= 0xcd;
-        mUnk_08.mUnk_08 = mUnk_08.mUnk_04;
+        mMarkScale.mUnk_04 -= 0xcd;
+        mMarkScale.mUnk_08 = mMarkScale.mUnk_04;
     }
 }
 
-BOOL UnkStruct_02159680::func_ov052_02159914(UnkStruct_0215954c *a) {
-    mUnk_14 = 8;
-    mUnk_16 |= 1 << mUnk_18;
+BOOL WinMarks::EnterNewMarkShownState(PlayerPanel *a) {
+    mTimer = 8;
+    mShownMarkBits |= 1 << mNewMarkIndex;
     return 1;
 }
 
-void UnkStruct_02159680::func_ov052_021598cc(UnkStruct_0215954c *a) {
-    if (mUnk_1a == 0) {
-        func_ov052_02159a68(0, a);
+void WinMarks::AdvanceNewMarkShown(PlayerPanel *a) {
+    if (mBlinkRemaining == 0) {
+        EnterStateByIndex(0, a);
         return;
     }
-    if (mUnk_14 != 0) {
+    if (mTimer != 0) {
         return;
     }
-    func_ov052_02159a68(4, a);
+    EnterStateByIndex(4, a);
 }
 
-BOOL UnkStruct_02159680::func_ov052_02159898(UnkStruct_0215954c *a) {
-    mUnk_14 = 5;
-    mUnk_1a--;
-    mUnk_16 &= ~(1 << mUnk_18);
+BOOL WinMarks::EnterNewMarkHiddenState(PlayerPanel *a) {
+    mTimer = 5;
+    mBlinkRemaining--;
+    mShownMarkBits &= ~(1 << mNewMarkIndex);
     return 1;
 }
 
-void UnkStruct_02159680::func_ov052_0215986c(UnkStruct_0215954c *a) {
-    if (mUnk_14 != 0) {
+void WinMarks::AdvanceNewMarkHidden(PlayerPanel *a) {
+    if (mTimer != 0) {
         return;
     }
-    func_ov052_02159a68(3, a);
+    EnterStateByIndex(3, a);
 }
 
-BOOL UnkStruct_02159680::func_ov052_02159858(UnkStruct_0215954c *a) {
-    mUnk_16 = 0;
-    mUnk_17 = 0;
+BOOL WinMarks::EnterHiddenState(PlayerPanel *a) {
+    mShownMarkBits = 0;
+    mIsVisible = 0;
     return 1;
 }
 
-void UnkStruct_02159680::func_ov052_02159808(UnkStruct_0215954c *a) {
-    if (mUnk_14 > 0) {
-        mUnk_14--;
+void WinMarks::Update(PlayerPanel *a) {
+    if (mTimer > 0) {
+        mTimer--;
     }
-    if (mUnk_00) {
-        (this->*mUnk_00)(a);
+    if (mStateFunc) {
+        (this->*mStateFunc)(a);
     }
 }
 
-void UnkStruct_02159680::func_ov052_021596a8(UnkStruct_0215954c *a) {
-    Unk0215c7b4 *v2;
-    s32 *v1;
-    u8 v4;
+void WinMarks::DrawMarks(PlayerPanel *panel) {
+    Unk0215c7b4 *layout;
+    s32 *markImageIndexPtr;
+    u8 paletteIndex;
     s32 i;
-    if (mUnk_17 == 0) {
+    if (mIsVisible == 0) {
         return;
     }
-    v2 = &data_ov052_0215c7b4[a->mUnk_03];
-    v1 = v2->mUnk_10[func_ov052_02153a64() - 1];
-    v4 = 0;
-    for (i = 0; i < 3; i++, v1++) {
-        if (mUnk_16 >> i & 1) {
-            volatile UnkStruct_020391e8 v3(0x1000, 0x1000);
-            if (mUnk_18 == i) {
-                v3.mUnk_04 = mUnk_08.mUnk_04;
-                v3.mUnk_08 = mUnk_08.mUnk_08;
+    layout = &gWinMarksLayoutByCharacter[panel->mCharacter];
+    markImageIndexPtr = layout->mUnk_10[func_ov052_02153a64() - 1];
+    paletteIndex = 0;
+    for (i = 0; i < 3; i++, markImageIndexPtr++) {
+        if (mShownMarkBits >> i & 1) {
+            volatile UnkStruct_020391e8 markScale(0x1000, 0x1000);
+            if (mNewMarkIndex == i) {
+                markScale.mUnk_04 = mMarkScale.mUnk_04;
+                markScale.mUnk_08 = mMarkScale.mUnk_08;
             }
-            func_0200421c(*v1, v2->mUnk_34, 0, 0, 0, (s64) (&v3), 0, 0, 0, 0, 0);
+            func_0200421c(*markImageIndexPtr, layout->mUnk_34, 0, 0, 0, (s64) (&markScale), 0, 0, 0, 0, 0);
         }
     }
 
-    if (a->mUnk_02 == gCurrentSlot) {
-        v4 = 6;
+    if (panel->mSlotIndex == gCurrentSlot) {
+        paletteIndex = 6;
     }
-    func_0200421c(v2->mUnk_08, v2->mUnk_0c, 0, v4, 0, 0, 0, 0, 0, 0, 0);
-    func_0200421c(v2->mUnk_00, v2->mUnk_04, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0200421c(layout->mUnk_08, layout->mUnk_0c, 0, paletteIndex, 0, 0, 0, 0, 0, 0, 0);
+    func_0200421c(layout->mUnk_00, layout->mUnk_04, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_02159680::func_ov052_02159694(UnkStruct_0215954c *a) {
-    func_ov052_02159a68(1, a);
+void WinMarks::StartShowingWins(PlayerPanel *a) {
+    EnterStateByIndex(1, a);
 }
 
-void UnkStruct_02159680::func_ov052_02159680(UnkStruct_0215954c *a) {
-    func_ov052_02159a68(5, a);
+void WinMarks::HideMarks(PlayerPanel *a) {
+    EnterStateByIndex(5, a);
 }
 
-OamSourceEntry *data_ov052_0215c634[2] = {data_ov052_0215c120, data_ov052_0215c128};
+OamSourceEntry *gCoinIconsOamEntries[2] = {data_ov052_0215c120, data_ov052_0215c128};
 
 static inline Unk02159fd4FnB func_ov052_0215a73c_inline();
 static inline Unk02159b68Fn func_ov052_02159cb8_inline();
@@ -808,50 +810,50 @@ static inline Unk02159b68Fn func_ov052_02159d9c_inline();
 static inline Unk02159fd4Fn func_ov052_0215a4d8_inline();
 
 static inline Unk02159b68FnB func_ov052_02159db4_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159db4;
+    return &LifeIcons::AdvanceBlinkShown;
 }
 
 static inline Unk02159b68FnB func_ov052_02159e10_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159e10;
+    return &LifeIcons::AdvanceBlinkHidden;
 }
 
 static inline Unk02159680FnB func_ov052_0215986c_inline() {
-    return &UnkStruct_02159680::func_ov052_0215986c;
+    return &WinMarks::AdvanceNewMarkHidden;
 }
 
 static inline Unk02159fd4FnB func_ov052_0215a47c_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a47c;
+    return &CoinIcons::EnterBlinkHiddenState;
 }
 
 static inline Unk02159fd4Fn func_ov052_0215a438_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a438;
+    return &CoinIcons::AdvanceBlinkHidden;
 }
 
 static inline Unk02159fd4FnB func_ov052_0215a3d4_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a3d4;
+    return &CoinIcons::EnterBlinkShownState;
 }
 
 static inline Unk02159fd4Fn func_ov052_0215a3ac_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a3ac;
+    return &CoinIcons::AdvanceBlinkShown;
 }
 
 static inline Unk02159fd4FnB func_ov052_0215a34c_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a34c;
+    return &CoinIcons::EnterSlideIconsTogetherState;
 }
 
 static inline Unk02159fd4Fn func_ov052_0215a2bc_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a2bc;
+    return &CoinIcons::AdvanceSlideIconsTogether;
 }
 
 static inline Unk02159fd4FnB func_ov052_0215a1d8_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a1d8;
+    return &CoinIcons::EnterSlideIconsApartState;
 }
 
 static inline Unk02159fd4Fn func_ov052_0215a170_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a170;
+    return &CoinIcons::AdvanceSlideIconsApart;
 }
 
-Unk0215cb50 data_ov052_0215cb50[5] = {
+Unk0215cb50 gCoinIconsStateFuncs[5] = {
     {func_ov052_0215a73c_inline(), func_ov052_0215a4d8_inline()},
     {func_ov052_0215a47c_inline(), func_ov052_0215a438_inline()},
     {func_ov052_0215a3d4_inline(), func_ov052_0215a3ac_inline()},
@@ -860,48 +862,48 @@ Unk0215cb50 data_ov052_0215cb50[5] = {
 };
 
 static inline Unk02159b68Fn func_ov052_02159ddc_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159ddc;
+    return &LifeIcons::EnterBlinkShownState;
 }
 
-Unk0204c9a4V data_ov052_0215c67c = {func_ov052_0215aebc, 0x130, 5};
+Unk0204c9a4V data_ov052_0215c67c = {CreateRoundScoreboard, 0x130, 5};
 
 static inline Unk02159680FnB func_ov052_02159938_inline() {
-    return &UnkStruct_02159680::func_ov052_02159938;
+    return &WinMarks::AdvanceShrinkNewMark;
 }
 
 static inline Unk02159b68FnB func_ov052_02159ce0_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159ce0;
+    return &LifeIcons::AdvanceLastLifeHidden;
 }
 
 static inline Unk02159680FnB func_ov052_021598cc_inline() {
-    return &UnkStruct_02159680::func_ov052_021598cc;
+    return &WinMarks::AdvanceNewMarkShown;
 }
 
 static inline Unk02159b68Fn func_ov052_02159d2c_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159d2c;
+    return &LifeIcons::EnterLastLifeHiddenState;
 }
 
 static inline Unk02159680Fn func_ov052_02159898_inline() {
-    return &UnkStruct_02159680::func_ov052_02159898;
+    return &WinMarks::EnterNewMarkHiddenState;
 }
 
 static inline Unk02159680Fn func_ov052_02159858_inline() {
-    return &UnkStruct_02159680::func_ov052_02159858;
+    return &WinMarks::EnterHiddenState;
 }
 
 static inline Unk02159680FnB func_ov052_021599bc_inline() {
-    return &UnkStruct_02159680::func_ov052_021599bc;
+    return &WinMarks::AdvanceShowWins;
 }
 
 static inline Unk02159fd4FnB func_ov052_0215a73c_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a73c;
+    return &CoinIcons::EnterFollowCoinCountState;
 }
 
 static inline Unk02159680Fn func_ov052_0215998c_inline() {
-    return &UnkStruct_02159680::func_ov052_0215998c;
+    return &WinMarks::EnterShrinkNewMarkState;
 }
 
-Unk0215cba0 data_ov052_0215cba0[6] = {
+Unk0215cba0 gLifeIconsStateFuncs[6] = {
     {0, func_ov052_02159e80_inline()},
     {func_ov052_02159e54_inline(), func_ov052_02159e10_inline()},
     {func_ov052_02159ddc_inline(), func_ov052_02159db4_inline()},
@@ -911,42 +913,42 @@ Unk0215cba0 data_ov052_0215cba0[6] = {
 };
 
 static inline Unk02159b68Fn func_ov052_02159cb8_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159cb8;
+    return &LifeIcons::EnterLastLifeShownState;
 }
 
 static inline Unk02159680Fn func_ov052_02159a24_inline() {
-    return &UnkStruct_02159680::func_ov052_02159a24;
+    return &WinMarks::EnterShowWinsState;
 }
 
 static inline Unk02159680Fn func_ov052_02159914_inline() {
-    return &UnkStruct_02159680::func_ov052_02159914;
+    return &WinMarks::EnterNewMarkShownState;
 }
 
 static inline Unk02159b68FnB func_ov052_02159c6c_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159c6c;
+    return &LifeIcons::AdvanceLastLifeShown;
 }
 
 static inline Unk02159b68Fn func_ov052_02159e54_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159e54;
+    return &LifeIcons::func_ov052_02159e54;
 }
 
 static inline Unk02159b68FnB func_ov052_02159e80_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159e80;
+    return &LifeIcons::AdvanceUntilPlayerDying;
 }
 
 static inline Unk02159b68FnB func_ov052_02159d58_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159d58;
+    return &LifeIcons::AdvanceWhilePlayerDying;
 }
 
 static inline Unk02159b68Fn func_ov052_02159d9c_inline() {
-    return &UnkStruct_02159b68::func_ov052_02159d9c;
+    return &LifeIcons::EnterRemoveLifeState;
 }
 
 static inline Unk02159fd4Fn func_ov052_0215a4d8_inline() {
-    return &UnkStruct_02159fd4::func_ov052_0215a4d8;
+    return &CoinIcons::AdvanceFollowCoinCount;
 }
 
-Unk0215cc00 data_ov052_0215cc00[6] = {
+Unk0215cc00 gWinMarksStateFuncs[6] = {
     {0, 0},
     {func_ov052_02159a24_inline(), func_ov052_021599bc_inline()},
     {func_ov052_0215998c_inline(), func_ov052_02159938_inline()},
@@ -955,9 +957,9 @@ Unk0215cc00 data_ov052_0215cc00[6] = {
     {func_ov052_02159858_inline(), 0},
 };
 
-extern "C" const Unk0215af30 data_ov052_0215af30[2] = {
+extern "C" const Unk0215af30 gCoinIconsLayoutByCharacter[2] = {
     {0x10, {0xb, 0xc, 0xd, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0x15}},
     {0x1b, {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1c, 0x1d, 0x1e, 0x1f, 0x20}},
 };
 
-UnkStruct_0215ae64B *data_ov052_0215cb4c;
+RoundScoreboard *gRoundScoreboard;

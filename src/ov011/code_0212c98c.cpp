@@ -36,173 +36,174 @@ u32 data_ov011_0212f870[2][2][4] = {{{0x2, 0x6, 0xa, 0xe}, {0x4, 0x8, 0xa, 0xe}}
 u16 gMatTexPlttBases[2];
 u32 gMatTexImageParams[2];
 
-UnkStruct_0212db78::UnkStruct_0212db78() {
+CharacterModel::CharacterModel() {
     MtxFx43 *m;
     s32 i;
 
-    mUnk_3b4 = 0;
-    mUnk_3b8 = -1;
-    mUnk_3bc = 0;
-    mUnk_3ac = 0x1000;
-    mUnk_3c0 = 0;
-    mUnk_3c1 = 0;
-    mUnk_3c2 = 0;
-    mUnk_68.ResetFrameCounter(0, 0, 0, 0);
-    m = mUnk_1cc;
+    mCurrentAnimationIndex = 0;
+    mOverlayFirstMapIndex = -1;
+    mIsOverlayOn = 0;
+    mBlendRatio = 0x1000;
+    mCharacterIndex = 0;
+    mBodyIndex = 0;
+    mPartIndex = 0;
+    mPartFrameCounter.ResetFrameCounter(0, 0, 0, 0);
+    m = mNodeMatrices;
     for (i = 0; i < 10; i++) {
         MTX_Identity43_(m);
         m++;
     }
 }
 
-UnkStruct_0212db78::~UnkStruct_0212db78() {}
+CharacterModel::~CharacterModel() {}
 
-BOOL UnkStruct_0212db78::func_ov011_0212db00(u8 a, u32 b) {
-    mUnk_3c0 = a;
-    if (func_ov011_0212d8b0(b) == 0) {
+BOOL CharacterModel::TryInitModels(u8 characterIndex, u32 animationFileId) {
+    mCharacterIndex = characterIndex;
+    if (TryInitBodyModelsAndAnimation(animationFileId) == 0) {
         return 0;
     }
-    if (func_ov011_0212d710() == 0) {
+    if (TryInitPartModels() == 0) {
         return 0;
     }
-    if (mUnk_74.TryInitModelAndAnm(mUnk_3c0) == 0) {
+    if (mUnk_74.TryInitModelAndAnm(mCharacterIndex) == 0) {
         return 0;
     }
     if (mUnk_138.TryInitModelRenderObject() == 0) {
         return 0;
     }
-    func_ov011_0212d6c0((NNSG3dSbcCallBackFunc) func_02021108);
+    SetRenderCallback((NNSG3dSbcCallBackFunc) func_02021108);
     return 1;
 }
 
-BOOL UnkStruct_0212db78::func_ov011_0212d8b0(u32 a) {
+BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     s32 i;
-    Unk02018e74A *h;
-    UnkStruct_02019948 *q;
-    NNSG3dResMdl *m;
-    u32 n;
+    Unk02018e74A *animation;
+    UnkStruct_02019948 *bodyModel;
+    NNSG3dResMdl *modelRes;
+    u32 animationSize;
     s32 j;
-    NNSG3dAnmObj *o;
-    NNSG3dResFileHeader *v;
+    NNSG3dAnmObj *animationObject;
+    NNSG3dResFileHeader *fileData;
 
     for (i = 0; i < 2; i++) {
-        mUnk_40[i].mUnk_00 = new UnkStruct_02019948();
-        if (mUnk_40[i].mUnk_00 == 0) {
+        mModelSets[i].mUnk_00 = new UnkStruct_02019948();
+        if (mModelSets[i].mUnk_00 == 0) {
             return 0;
         }
-        if (mUnk_40[i].mUnk_00->InitModelRenderObject(FindSlotFileData(data_ov011_0212e53c[mUnk_3c0]),
-                                                      data_ov011_0212e524[i], 1) == 0) {
+        if (mModelSets[i].mUnk_00->InitModelRenderObject(FindSlotFileData(data_ov011_0212e53c[mCharacterIndex]),
+                                                         data_ov011_0212e524[i], 1) == 0) {
             return 0;
         }
-        if (mUnk_40[i].mUnk_00->mUnk_58->mInfo.mFirstUnusedMtxStackID > 30) {
+        if (mModelSets[i].mUnk_00->mUnk_58->mInfo.mFirstUnusedMtxStackID > 30) {
             return 0;
         }
-        func_0205a270(mUnk_40[i].mUnk_00->mUnk_58, 1, 0x30);
+        func_0205a270(mModelSets[i].mUnk_00->mUnk_58, 1, 0x30);
     }
-    q = mUnk_40[mUnk_3c1].mUnk_00;
-    m = q->mUnk_58;
-    v = FindSlotFileData(a);
-    if (v == 0) {
+    bodyModel = mModelSets[mBodyIndex].mUnk_00;
+    modelRes = bodyModel->mUnk_58;
+    fileData = FindSlotFileData(animationFileId);
+    if (fileData == 0) {
         return 0;
     }
-    h = (Unk02018e74A *) func_0205a70c(v, 0);
-    if (h == 0) {
+    animation = (Unk02018e74A *) func_0205a70c(fileData, 0);
+    if (animation == 0) {
         return 0;
     }
-    n = NNS_G3dAnmObjCalcSizeRequired(h, m);
+    animationSize = NNS_G3dAnmObjCalcSizeRequired(animation, modelRes);
     for (j = 0; j < 2; j++) {
-        mUnk_10[j] = (NNSG3dAnmObj *) func_0204c0c4(n);
-        if (mUnk_10[j] == 0) {
+        mBodyAnimationObjects[j] = (NNSG3dAnmObj *) func_0204c0c4(animationSize);
+        if (mBodyAnimationObjects[j] == 0) {
             return 0;
         }
-        NNS_G3dAnmObjInit(mUnk_10[j], h, m, 0);
+        NNS_G3dAnmObjInit(mBodyAnimationObjects[j], animation, modelRes, 0);
     }
-    o = mUnk_10[mUnk_3b4];
-    NNS_G3dRenderObjAddAnmObj(&q->mRenderObject, o);
-    mUnk_28.ResetFrameCounter(h->mUnk_04, 0, 0x1000, 0);
-    mUnk_1c = (u16 *) func_0204c0c4(o->mNumMapData * 2);
-    if (mUnk_1c == 0) {
+    animationObject = mBodyAnimationObjects[mCurrentAnimationIndex];
+    NNS_G3dRenderObjAddAnmObj(&bodyModel->mRenderObject, animationObject);
+    mBodyFrameCounter.ResetFrameCounter(animation->mUnk_04, 0, 0x1000, 0);
+    mSavedMapData = (u16 *) func_0204c0c4(animationObject->mNumMapData * 2);
+    if (mSavedMapData == 0) {
         return 0;
     }
-    for (j = 0; j < o->mNumMapData; j++) {
-        mUnk_1c[j] = o->mMapData[j];
+    for (j = 0; j < animationObject->mNumMapData; j++) {
+        mSavedMapData[j] = animationObject->mMapData[j];
     }
-    mUnk_04 = h;
-    mUnk_08 = 0;
-    mUnk_18 = (NNSG3dAnmObj *) func_0204c0c4(n);
-    if (mUnk_18 == 0) {
+    mBodyAnimation = animation;
+    mPrevBodyAnimation = 0;
+    mOverlayAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(animationSize);
+    if (mOverlayAnimationObject == 0) {
         return 0;
     }
-    NNS_G3dAnmObjInit(mUnk_18, h, m, 0);
-    mUnk_34.ResetFrameCounter(h->mUnk_04, 0, 0x1000, 0);
-    mUnk_0c = h;
+    NNS_G3dAnmObjInit(mOverlayAnimationObject, animation, modelRes, 0);
+    mOverlayFrameCounter.ResetFrameCounter(animation->mUnk_04, 0, 0x1000, 0);
+    mOverlayAnimation = animation;
     return 1;
 }
 
-BOOL UnkStruct_0212db78::func_ov011_0212d710() {
+BOOL CharacterModel::TryInitPartModels() {
     u32 i;
     u32 j;
     UnkStruct_02019948 *p;
     UnkStruct_02019948 *q;
-    NNSG3dResMdl *m;
-    Unk02018e74A *h;
-    NNSG3dResFileHeader *v;
-    u32 r;
+    NNSG3dResMdl *modelRes;
+    Unk02018e74A *animation;
+    NNSG3dResFileHeader *fileData;
+    u32 modelIndex;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            mUnk_40[i].mUnk_04[j] = new UnkStruct_02019948();
-            if (mUnk_40[i].mUnk_04[j] == 0) {
+            mModelSets[i].mUnk_04[j] = new UnkStruct_02019948();
+            if (mModelSets[i].mUnk_04[j] == 0) {
                 return 0;
             }
             if (j < 3) {
-                r = data_ov011_0212e574[mUnk_3c0][i];
+                modelIndex = data_ov011_0212e574[mCharacterIndex][i];
             } else {
-                r = 0;
+                modelIndex = 0;
             }
-            if (mUnk_40[i].mUnk_04[j]->InitModelRenderObject(FindSlotFileData(data_ov011_0212e584[mUnk_3c0][j]), r,
-                                                             1) == 0) {
+            if (mModelSets[i].mUnk_04[j]->InitModelRenderObject(
+                    FindSlotFileData(data_ov011_0212e584[mCharacterIndex][j]), modelIndex, 1) == 0) {
                 return 0;
             }
-            NNS_G3dMdlSetMdlPolygonIDAll(mUnk_40[i].mUnk_04[j]->mUnk_58, 1);
-            func_0205a270(mUnk_40[i].mUnk_04[j]->mUnk_58, 1, 0x30);
+            NNS_G3dMdlSetMdlPolygonIDAll(mModelSets[i].mUnk_04[j]->mUnk_58, 1);
+            func_0205a270(mModelSets[i].mUnk_04[j]->mUnk_58, 1, 0x30);
         }
     }
-    m = mUnk_40[0].mUnk_04[0]->mUnk_58;
-    v = FindSlotFileData(data_ov011_0212e228[mUnk_3c0]);
-    if (v == 0) {
+    modelRes = mModelSets[0].mUnk_04[0]->mUnk_58;
+    fileData = FindSlotFileData(data_ov011_0212e228[mCharacterIndex]);
+    if (fileData == 0) {
         return 0;
     }
-    h = (Unk02018e74A *) func_0205a70c(v, 0);
-    if (h == 0) {
+    animation = (Unk02018e74A *) func_0205a70c(fileData, 0);
+    if (animation == 0) {
         return 0;
     }
-    mUnk_24 = (NNSG3dAnmObj *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(h, m));
-    if (mUnk_24 == 0) {
+    mPartAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(animation, modelRes));
+    if (mPartAnimationObject == 0) {
         return 0;
     }
-    mUnk_20 = 0;
-    func_ov011_0212cd64(h, 0, 0x1000, 0);
+    mPartAnimation = 0;
+    StartPartAnimation(animation, 0, 0x1000, 0);
     return 1;
 }
 
-void UnkStruct_0212db78::func_ov011_0212d6c0(NNSG3dSbcCallBackFunc a) {
+void CharacterModel::SetRenderCallback(NNSG3dSbcCallBackFunc renderCallback) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_40[i].mUnk_00->SetRenderObjectCallback(a, 0, 6, 2);
+        mModelSets[i].mUnk_00->SetRenderObjectCallback(renderCallback, 0, 6, 2);
     }
 }
 
-void UnkStruct_0212db78::func_ov011_0212d6a0(void *a) {
+void CharacterModel::SetRenderUserData(void *userData) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_40[i].mUnk_00->mRenderObject.mPtrUser = a;
+        mModelSets[i].mUnk_00->mRenderObject.mPtrUser = userData;
     }
 }
 
-void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, UnkStruct_02039208 *b, u32 c, BOOL d, u32 e, u32 f, BOOL g) {
+void CharacterModel::Draw(MtxFx43 *matrix, UnkStruct_02039208 *scale, u32 paletteRow, BOOL d, u32 diffuseColor,
+                          u32 ambientColor, BOOL g) {
     NNSG3dResMatData *m;
     NNSG3dResMatData *m0;
     NNSG3dResMatData *m2;
@@ -223,39 +224,41 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, UnkStruct_02039208 *b, 
     u32 v9;
 
     if (g != 0) {
-        c = 3;
+        paletteRow = 3;
     }
-    m = mUnk_40[mUnk_3c1].mUnk_00->func_0201980c(0);
-    m->mTexPlttBase = data_ov011_0212e52c[c] + func_020201f8(data_ov011_0212e554[mUnk_3c0][mUnk_3c1]);
-    h = &mUnk_40[mUnk_3c1];
-    o = mUnk_10[mUnk_3b4];
-    q = mUnk_10[mUnk_3b4 ^ 1];
+    m = mModelSets[mBodyIndex].mUnk_00->func_0201980c(0);
+    m->mTexPlttBase = data_ov011_0212e52c[paletteRow] + func_020201f8(data_ov011_0212e554[mCharacterIndex][mBodyIndex]);
+    h = &mModelSets[mBodyIndex];
+    o = mBodyAnimationObjects[mCurrentAnimationIndex];
+    q = mBodyAnimationObjects[mCurrentAnimationIndex ^ 1];
     p = h->mUnk_00;
-    if ((u8) (mUnk_3c3 & 4) != 0 || (u8) (mUnk_3c3 & 2) != 0) {
-        if ((u8) (mUnk_3c3 & 8) != 0) {
-            mUnk_3c2 = 3;
+    if ((u8) (mDrawFlags & 4) != 0 || (u8) (mDrawFlags & 2) != 0) {
+        if ((u8) (mDrawFlags & 8) != 0) {
+            mPartIndex = 3;
         } else {
-            mUnk_3c2 = 1;
+            mPartIndex = 1;
         }
     } else {
-        if ((u8) (mUnk_3c3 & 8) != 0) {
-            mUnk_3c2 = 2;
+        if ((u8) (mDrawFlags & 8) != 0) {
+            mPartIndex = 2;
         } else {
-            mUnk_3c2 = 0;
+            mPartIndex = 0;
         }
     }
-    t = h->mUnk_04[mUnk_3c2];
-    switch (mUnk_3c2) {
+    t = h->mUnk_04[mPartIndex];
+    switch (mPartIndex) {
         case 0:
-            m0 = mUnk_40[mUnk_3c1].mUnk_04[mUnk_3c2]->func_0201980c(1);
-            m0->mTexPlttBase = data_ov011_0212e534[c] + func_020201f8(data_ov011_0212e544[mUnk_3c0][mUnk_3c1]);
+            m0 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->func_0201980c(1);
+            m0->mTexPlttBase =
+                data_ov011_0212e534[paletteRow] + func_020201f8(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
             break;
         case 2:
-            m2 = mUnk_40[mUnk_3c1].mUnk_04[mUnk_3c2]->func_0201980c(1);
-            m2->mTexPlttBase = data_ov011_0212e534[c] + func_020201f8(data_ov011_0212e564[mUnk_3c0][mUnk_3c1]);
+            m2 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->func_0201980c(1);
+            m2->mTexPlttBase =
+                data_ov011_0212e534[paletteRow] + func_020201f8(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
             break;
     }
-    p->mUnk_60 = *a;
+    p->mUnk_60 = *matrix;
     if (d != 0) {
         p->mRenderObject.mFlag |= 4;
         t->mRenderObject.mFlag |= 4;
@@ -265,18 +268,18 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, UnkStruct_02039208 *b, 
     }
     func_0205a2d8(p->mUnk_58, 1, 0x40);
     func_0205a2d8(p->mUnk_58, 1, 0x80);
-    NNS_G3dMdlSetMdlDiffAll(p->mUnk_58, e);
-    NNS_G3dMdlSetMdlAmbAll(p->mUnk_58, f);
+    NNS_G3dMdlSetMdlDiffAll(p->mUnk_58, diffuseColor);
+    NNS_G3dMdlSetMdlAmbAll(p->mUnk_58, ambientColor);
     func_0205a2d8(t->mUnk_58, 1, 0x40);
     func_0205a2d8(t->mUnk_58, 1, 0x80);
-    NNS_G3dMdlSetMdlDiffAll(t->mUnk_58, e);
-    NNS_G3dMdlSetMdlAmbAll(t->mUnk_58, f);
-    o->mFrame = mUnk_28.mUnk_04;
-    o->mRatio = mUnk_3ac;
-    q->mRatio = 0x1000 - mUnk_3ac;
+    NNS_G3dMdlSetMdlDiffAll(t->mUnk_58, diffuseColor);
+    NNS_G3dMdlSetMdlAmbAll(t->mUnk_58, ambientColor);
+    o->mFrame = mBodyFrameCounter.mUnk_04;
+    o->mRatio = mBlendRatio;
+    q->mRatio = 0x1000 - mBlendRatio;
     if (g != 0) {
         func_ov011_0212d140(p);
-        p->DrawWithScale(b);
+        p->DrawWithScale(scale);
         func_ov011_0212d118(p);
         v0 = 8;
         NNS_G3dGeBufferOP_N(20, &v0, 1);
@@ -286,13 +289,13 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, UnkStruct_02039208 *b, 
         NNS_G3dGeBufferOP_N(20, &v2, 1);
         v3 = 29;
         NNS_G3dGeBufferOP_N(19, &v3, 1);
-        func_ov011_0212c98c();
+        RefreshNodeMatrices();
         p->TryRestoreNodeMatrix(15);
         func_ov011_0212d12c(t);
         t->DrawWithoutTransformSetup();
         func_ov011_0212d104(t);
     } else {
-        p->DrawWithScale(b);
+        p->DrawWithScale(scale);
         v4 = 8;
         NNS_G3dGeBufferOP_N(20, &v4, 1);
         v5 = 30;
@@ -301,42 +304,42 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, UnkStruct_02039208 *b, 
         NNS_G3dGeBufferOP_N(20, &v6, 1);
         v7 = 29;
         NNS_G3dGeBufferOP_N(19, &v7, 1);
-        func_ov011_0212c98c();
+        RefreshNodeMatrices();
         p->TryRestoreNodeMatrix(15);
-        if (mUnk_3c2 < 2) {
-            mUnk_24->mFrame = mUnk_68.mUnk_04;
-            NNS_G3dRenderObjAddAnmObj(&t->mRenderObject, mUnk_24);
+        if (mPartIndex < 2) {
+            mPartAnimationObject->mFrame = mPartFrameCounter.mUnk_04;
+            NNS_G3dRenderObjAddAnmObj(&t->mRenderObject, mPartAnimationObject);
             t->DrawWithoutTransformSetup();
-            NNS_G3dRenderObjRemoveAnmObj(&t->mRenderObject, mUnk_24);
+            NNS_G3dRenderObjRemoveAnmObj(&t->mRenderObject, mPartAnimationObject);
         } else {
             t->DrawWithoutTransformSetup();
         }
     }
-    if ((u8) (mUnk_3c3 & 2) != 0) {
+    if ((u8) (mDrawFlags & 2) != 0) {
         v8 = 29;
         NNS_G3dGeBufferOP_N(20, &v8, 1);
-        mUnk_74.func_ov011_0212dce4(d, func_ov011_0212ccbc(), c, e, f, g);
+        mUnk_74.func_ov011_0212dce4(d, GetAnimationFrameIndexFixed(), paletteRow, diffuseColor, ambientColor, g);
     }
-    if ((u8) (mUnk_3c3 & 0x10) != 0) {
+    if ((u8) (mDrawFlags & 0x10) != 0) {
         v9 = 30;
         NNS_G3dGeBufferOP_N(20, &v9, 1);
-        mUnk_138.func_ov011_0212e020(d, c, e, f, g);
+        mUnk_138.func_ov011_0212e020(d, paletteRow, diffuseColor, ambientColor, g);
     }
 }
 
-void UnkStruct_0212db78::func_ov011_0212d140(UnkStruct_02019948 *a) {
+void CharacterModel::func_ov011_0212d140(UnkStruct_02019948 *a) {
     NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 2);
 }
 
-void UnkStruct_0212db78::func_ov011_0212d12c(UnkStruct_02019948 *a) {
+void CharacterModel::func_ov011_0212d12c(UnkStruct_02019948 *a) {
     NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 2);
 }
 
-void UnkStruct_0212db78::func_ov011_0212d118(UnkStruct_02019948 *a) {
+void CharacterModel::func_ov011_0212d118(UnkStruct_02019948 *a) {
     NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 0);
 }
 
-void UnkStruct_0212db78::func_ov011_0212d104(UnkStruct_02019948 *a) {
+void CharacterModel::func_ov011_0212d104(UnkStruct_02019948 *a) {
     NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 0);
 }
 
@@ -345,7 +348,7 @@ static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *m, u32 k, u32 v) {
     Unk020207f4B *x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) (e->mData + e->mSizeUnit * k));
     x->mUnk_14 = func_020201d8(v);
 }
-void UnkStruct_0212db78::func_ov011_0212cfe4() {
+void CharacterModel::ApplyMaterialTextureIds() {
     NNSG3dResMat *m;
     u32 k;
     u32 j;
@@ -356,14 +359,14 @@ void UnkStruct_0212db78::func_ov011_0212cfe4() {
     u32 *t;
     u32 *q;
     Unk0212db78A *p;
-    q = data_ov011_0212f850[mUnk_3c0];
-    p = mUnk_40;
+    q = data_ov011_0212f850[mCharacterIndex];
+    p = mModelSets;
     for (i = 0; i < 2; i++) {
         m = p[i].mUnk_00->func_020197fc();
         e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
         x = OFFSET_PTR(Unk020207f4B, m, e->mUnk_04);
         x->mUnk_14 = func_020201d8(q[i]);
-        t = data_ov011_0212f870[mUnk_3c0][i];
+        t = data_ov011_0212f870[mCharacterIndex][i];
         for (j = 0; j < 4; j++) {
             m = p[i].mUnk_04[j]->func_020197fc();
             d = t[j];
@@ -374,204 +377,206 @@ void UnkStruct_0212db78::func_ov011_0212cfe4() {
     }
 }
 
-void UnkStruct_0212db78::func_ov011_0212ce50(Unk02018e74A *a, s32 b, u32 c, s32 d, u16 e) {
-    s32 r;
-    UnkStruct_02019948 *p;
-    NNSG3dResMdl *q;
+void CharacterModel::StartBodyAnimation(Unk02018e74A *animation, s32 blendFrames, u32 counterFlags, s32 speed,
+                                        u16 startFrame) {
+    s32 previousIndex;
+    UnkStruct_02019948 *bodyModel;
+    NNSG3dResMdl *modelRes;
     s32 i;
-    NNSG3dAnmObj *o;
+    NNSG3dAnmObj *animationObject;
 
-    if (mUnk_04 == a) {
-        mUnk_28.func_0201fe74(c);
-        mUnk_28.mUnk_08 = d;
+    if (mBodyAnimation == animation) {
+        mBodyFrameCounter.func_0201fe74(counterFlags);
+        mBodyFrameCounter.mUnk_08 = speed;
     } else {
-        p = mUnk_40[mUnk_3c1].mUnk_00;
-        q = p->mUnk_58;
-        if (mUnk_04 == mUnk_08 && mUnk_3ac != 0x1000) {
-            mUnk_3ac = mUnk_10[mUnk_3b4]->mRatio;
+        bodyModel = mModelSets[mBodyIndex].mUnk_00;
+        modelRes = bodyModel->mUnk_58;
+        if (mBodyAnimation == mPrevBodyAnimation && mBlendRatio != 0x1000) {
+            mBlendRatio = mBodyAnimationObjects[mCurrentAnimationIndex]->mRatio;
         } else {
-            mUnk_3ac = 0;
+            mBlendRatio = 0;
         }
-        mUnk_08 = mUnk_04;
-        mUnk_04 = a;
-        r = mUnk_3b4;
-        mUnk_3b4 = r ^ 1;
-        NNS_G3dRenderObjRemoveAnmObj(&p->mRenderObject, mUnk_10[mUnk_3b4]);
-        NNS_G3dAnmObjInit(mUnk_10[mUnk_3b4], mUnk_04, q, 0);
-        NNS_G3dRenderObjAddAnmObj(&p->mRenderObject, mUnk_10[mUnk_3b4]);
-        mUnk_28.ResetFrameCounter(mUnk_04->mUnk_04, c, d, e);
-        if (b <= 0) {
-            mUnk_3ac = 0x1000;
-            NNS_G3dRenderObjRemoveAnmObj(&p->mRenderObject, mUnk_10[r]);
+        mPrevBodyAnimation = mBodyAnimation;
+        mBodyAnimation = animation;
+        previousIndex = mCurrentAnimationIndex;
+        mCurrentAnimationIndex = previousIndex ^ 1;
+        NNS_G3dRenderObjRemoveAnmObj(&bodyModel->mRenderObject, mBodyAnimationObjects[mCurrentAnimationIndex]);
+        NNS_G3dAnmObjInit(mBodyAnimationObjects[mCurrentAnimationIndex], mBodyAnimation, modelRes, 0);
+        NNS_G3dRenderObjAddAnmObj(&bodyModel->mRenderObject, mBodyAnimationObjects[mCurrentAnimationIndex]);
+        mBodyFrameCounter.ResetFrameCounter(mBodyAnimation->mUnk_04, counterFlags, speed, startFrame);
+        if (blendFrames <= 0) {
+            mBlendRatio = 0x1000;
+            NNS_G3dRenderObjRemoveAnmObj(&bodyModel->mRenderObject, mBodyAnimationObjects[previousIndex]);
         } else {
-            mUnk_3b0 = FX_Div(0x1000, (b + 1) << 12);
+            mBlendRatioPerCall = FX_Div(0x1000, (blendFrames + 1) << 12);
         }
     }
-    if (mUnk_3bc != 0) {
-        o = mUnk_10[mUnk_3b4];
-        for (i = mUnk_3b8; i < o->mNumMapData; i++) {
-            o->mMapData[i] &= ~0x100;
+    if (mIsOverlayOn != 0) {
+        animationObject = mBodyAnimationObjects[mCurrentAnimationIndex];
+        for (i = mOverlayFirstMapIndex; i < animationObject->mNumMapData; i++) {
+            animationObject->mMapData[i] &= ~0x100;
         }
     }
 }
 
-void UnkStruct_0212db78::func_ov011_0212ce00(s32 a, s32 b) {
-    NNSG3dRenderObj *s;
-    NNSG3dRenderObj *d;
+void CharacterModel::MoveAnimationObjects(s32 sourceIndex, s32 targetIndex) {
+    NNSG3dRenderObj *sourceRenderObject;
+    NNSG3dRenderObj *destRenderObject;
 
-    if (a == b) {
+    if (sourceIndex == targetIndex) {
         return;
     }
-    s = &mUnk_40[a].mUnk_00->mRenderObject;
-    d = &mUnk_40[b].mUnk_00->mRenderObject;
-    d->mAnmMat = s->mAnmMat;
-    s->mAnmMat = 0;
-    d->mAnmJnt = s->mAnmJnt;
-    s->mAnmJnt = 0;
-    d->mAnmVis = s->mAnmVis;
-    s->mAnmVis = 0;
+    sourceRenderObject = &mModelSets[sourceIndex].mUnk_00->mRenderObject;
+    destRenderObject = &mModelSets[targetIndex].mUnk_00->mRenderObject;
+    destRenderObject->mAnmMat = sourceRenderObject->mAnmMat;
+    sourceRenderObject->mAnmMat = 0;
+    destRenderObject->mAnmJnt = sourceRenderObject->mAnmJnt;
+    sourceRenderObject->mAnmJnt = 0;
+    destRenderObject->mAnmVis = sourceRenderObject->mAnmVis;
+    sourceRenderObject->mAnmVis = 0;
 }
 
-void UnkStruct_0212db78::func_ov011_0212cd64(Unk02018e74A *a, u32 b, s32 c, u16 d) {
-    UnkStruct_02019948 *p;
-    NNSG3dResMdl *q;
-    NNSG3dResTex *t;
+void CharacterModel::StartPartAnimation(Unk02018e74A *animation, u32 counterFlags, s32 speed, u16 startFrame) {
+    UnkStruct_02019948 *partModel;
+    NNSG3dResMdl *modelRes;
+    NNSG3dResTex *textureRes;
 
-    if (mUnk_20 != a) {
-        if (mUnk_3c2 >= 2) {
+    if (mPartAnimation != animation) {
+        if (mPartIndex >= 2) {
             return;
         }
-        p = mUnk_40[mUnk_3c1].mUnk_04[mUnk_3c2];
-        q = p->mUnk_58;
-        t = p->mUnk_5c;
-        mUnk_20 = a;
-        NNS_G3dAnmObjInit(mUnk_24, mUnk_20, q, t);
-        mUnk_68.ResetFrameCounter(mUnk_20->mUnk_04, b, c, d);
+        partModel = mModelSets[mBodyIndex].mUnk_04[mPartIndex];
+        modelRes = partModel->mUnk_58;
+        textureRes = partModel->mUnk_5c;
+        mPartAnimation = animation;
+        NNS_G3dAnmObjInit(mPartAnimationObject, mPartAnimation, modelRes, textureRes);
+        mPartFrameCounter.ResetFrameCounter(mPartAnimation->mUnk_04, counterFlags, speed, startFrame);
     } else {
-        mUnk_68.mUnk_04 = d << 12;
+        mPartFrameCounter.mUnk_04 = startFrame << 12;
     }
 }
 
-void UnkStruct_0212db78::func_ov011_0212ccf0() {
-    mUnk_68.func_0201feb8();
-    mUnk_28.func_0201feb8();
-    if (mUnk_3ac >= 0x1000) {
+void CharacterModel::UpdateAnimations() {
+    mPartFrameCounter.func_0201feb8();
+    mBodyFrameCounter.func_0201feb8();
+    if (mBlendRatio >= 0x1000) {
         return;
     }
-    mUnk_3ac = mUnk_3ac + mUnk_3b0;
-    if (mUnk_3ac < 0x1000) {
+    mBlendRatio = mBlendRatio + mBlendRatioPerCall;
+    if (mBlendRatio < 0x1000) {
         return;
     }
-    mUnk_3ac = 0x1000;
-    NNS_G3dRenderObjRemoveAnmObj(&mUnk_40[mUnk_3c1].mUnk_00->mRenderObject, mUnk_10[mUnk_3b4 ^ 1]);
+    mBlendRatio = 0x1000;
+    NNS_G3dRenderObjRemoveAnmObj(&mModelSets[mBodyIndex].mUnk_00->mRenderObject,
+                                 mBodyAnimationObjects[mCurrentAnimationIndex ^ 1]);
 }
 
-BOOL UnkStruct_0212db78::func_ov011_0212cce0() {
-    return mUnk_28.func_0201fe34();
+BOOL CharacterModel::IsAnimationAtEnd() {
+    return mBodyFrameCounter.func_0201fe34();
 }
 
-void UnkStruct_0212db78::func_ov011_0212ccd4(s32 a) {
-    mUnk_28.mUnk_04 = a << 12;
+void CharacterModel::SetAnimationFrameIndex(s32 frameIndex) {
+    mBodyFrameCounter.mUnk_04 = frameIndex << 12;
 }
 
-u16 UnkStruct_0212db78::func_ov011_0212ccc4() {
-    return mUnk_28.mUnk_04 >> 12;
+u16 CharacterModel::GetAnimationFrameIndex() {
+    return mBodyFrameCounter.mUnk_04 >> 12;
 }
 
-s32 UnkStruct_0212db78::func_ov011_0212ccbc() {
-    return mUnk_28.mUnk_04;
+s32 CharacterModel::GetAnimationFrameIndexFixed() {
+    return mBodyFrameCounter.mUnk_04;
 }
 
-u32 UnkStruct_0212db78::func_ov011_0212ccac() {
-    return mUnk_28.func_0201fe88();
+u32 CharacterModel::GetAnimationFrameCount() {
+    return mBodyFrameCounter.func_0201fe88();
 }
 
-void UnkStruct_0212db78::func_ov011_0212cca4(s32 a) {
-    mUnk_28.mUnk_08 = a;
+void CharacterModel::SetAnimationSpeed(s32 speed) {
+    mBodyFrameCounter.mUnk_08 = speed;
 }
 
-s32 UnkStruct_0212db78::func_ov011_0212cc9c() {
-    return mUnk_28.mUnk_08;
+s32 CharacterModel::GetAnimationSpeed() {
+    return mBodyFrameCounter.mUnk_08;
 }
 
-BOOL UnkStruct_0212db78::func_ov011_0212cc8c(s32 a) {
-    return mUnk_28.func_0201fd1c(a);
+BOOL CharacterModel::DoesAnimationStepPassFrame(s32 frameIndex) {
+    return mBodyFrameCounter.func_0201fd1c(frameIndex);
 }
 
-void UnkStruct_0212db78::func_ov011_0212cbe8(Unk02018e74A *a, u32 b, s32 c, u16 d) {
-    NNSG3dResMdl *q;
+void CharacterModel::StartOverlayAnimation(Unk02018e74A *animation, u32 counterFlags, s32 speed, u16 startFrame) {
+    NNSG3dResMdl *modelRes;
 
-    if (mUnk_0c == a) {
-        mUnk_34.func_0201fe74(b);
-        mUnk_34.mUnk_08 = c;
+    if (mOverlayAnimation == animation) {
+        mOverlayFrameCounter.func_0201fe74(counterFlags);
+        mOverlayFrameCounter.mUnk_08 = speed;
         return;
     }
-    q = mUnk_40[mUnk_3c1].mUnk_00->mUnk_58;
-    NNS_G3dRenderObjRemoveAnmObj(&mUnk_40[mUnk_3c1].mUnk_00->mRenderObject, mUnk_18);
-    mUnk_3bc = 0;
-    mUnk_0c = a;
-    NNS_G3dAnmObjInit(mUnk_18, mUnk_0c, q, 0);
-    mUnk_34.ResetFrameCounter(mUnk_04->mUnk_04, b, c, d);
+    modelRes = mModelSets[mBodyIndex].mUnk_00->mUnk_58;
+    NNS_G3dRenderObjRemoveAnmObj(&mModelSets[mBodyIndex].mUnk_00->mRenderObject, mOverlayAnimationObject);
+    mIsOverlayOn = 0;
+    mOverlayAnimation = animation;
+    NNS_G3dAnmObjInit(mOverlayAnimationObject, mOverlayAnimation, modelRes, 0);
+    mOverlayFrameCounter.ResetFrameCounter(mBodyAnimation->mUnk_04, counterFlags, speed, startFrame);
 }
 
-void UnkStruct_0212db78::func_ov011_0212cb28(s32 a) {
+void CharacterModel::EnableOverlayFromIndex(s32 firstMapIndex) {
     s32 j;
     s32 i;
-    NNSG3dAnmObj *o;
+    NNSG3dAnmObj *animationObject;
 
-    mUnk_3b8 = a;
+    mOverlayFirstMapIndex = firstMapIndex;
     for (i = 0; i < 2; i++) {
-        o = mUnk_10[i];
-        for (j = mUnk_3b8; j < o->mNumMapData; j++) {
-            o->mMapData[j] &= ~0x100;
+        animationObject = mBodyAnimationObjects[i];
+        for (j = mOverlayFirstMapIndex; j < animationObject->mNumMapData; j++) {
+            animationObject->mMapData[j] &= ~0x100;
         }
     }
-    o = mUnk_18;
-    for (j = 0; j < mUnk_3b8; j++) {
-        o->mMapData[j] &= ~0x100;
+    animationObject = mOverlayAnimationObject;
+    for (j = 0; j < mOverlayFirstMapIndex; j++) {
+        animationObject->mMapData[j] &= ~0x100;
     }
-    if (mUnk_3bc != 0) {
+    if (mIsOverlayOn != 0) {
         return;
     }
-    NNS_G3dRenderObjAddAnmObj(&mUnk_40[mUnk_3c1].mUnk_00->mRenderObject, mUnk_18);
-    mUnk_3bc = 1;
+    NNS_G3dRenderObjAddAnmObj(&mModelSets[mBodyIndex].mUnk_00->mRenderObject, mOverlayAnimationObject);
+    mIsOverlayOn = 1;
 }
 
-void UnkStruct_0212db78::func_ov011_0212ca98() {
+void CharacterModel::DisableOverlay() {
     s32 j;
     s32 i;
-    NNSG3dAnmObj *o;
+    NNSG3dAnmObj *animationObject;
 
-    if (mUnk_3bc == 0) {
+    if (mIsOverlayOn == 0) {
         return;
     }
     for (i = 0; i < 2; i++) {
-        o = mUnk_10[i];
-        for (j = 0; j < o->mNumMapData; j++) {
-            o->mMapData[j] = mUnk_1c[j];
+        animationObject = mBodyAnimationObjects[i];
+        for (j = 0; j < animationObject->mNumMapData; j++) {
+            animationObject->mMapData[j] = mSavedMapData[j];
         }
     }
-    NNS_G3dRenderObjRemoveAnmObj(&mUnk_40[mUnk_3c1].mUnk_00->mRenderObject, mUnk_18);
-    mUnk_3bc = 0;
+    NNS_G3dRenderObjRemoveAnmObj(&mModelSets[mBodyIndex].mUnk_00->mRenderObject, mOverlayAnimationObject);
+    mIsOverlayOn = 0;
 }
 
-void UnkStruct_0212db78::func_ov011_0212ca78() {
-    mUnk_34.func_0201feb8();
-    mUnk_18->mFrame = mUnk_34.mUnk_04;
+void CharacterModel::UpdateOverlayFrame() {
+    mOverlayFrameCounter.func_0201feb8();
+    mOverlayAnimationObject->mFrame = mOverlayFrameCounter.mUnk_04;
 }
 
-void UnkStruct_0212db78::func_ov011_0212c98c() {
-    UnkStruct_02019948 *p;
+void CharacterModel::RefreshNodeMatrices() {
+    UnkStruct_02019948 *bodyModel;
 
-    p = mUnk_40[mUnk_3c1].mUnk_00;
-    p->TryGetNodeMatrix(11, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x30));
-    p->TryGetNodeMatrix(14, mUnk_1cc);
-    p->TryGetNodeMatrix(4, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x90));
-    p->TryGetNodeMatrix(7, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x60));
-    p->TryGetNodeMatrix(8, (MtxFx43 *) ((u8 *) mUnk_1cc + 0xf0));
-    p->TryGetNodeMatrix(15, (MtxFx43 *) ((u8 *) mUnk_1cc + 0xc0));
-    p->TryGetNodeMatrix(10, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x120));
-    p->TryGetNodeMatrix(13, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x150));
-    p->TryGetNodeMatrix(3, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x180));
-    p->TryGetNodeMatrix(6, (MtxFx43 *) ((u8 *) mUnk_1cc + 0x1b0));
+    bodyModel = mModelSets[mBodyIndex].mUnk_00;
+    bodyModel->TryGetNodeMatrix(11, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x30));
+    bodyModel->TryGetNodeMatrix(14, mNodeMatrices);
+    bodyModel->TryGetNodeMatrix(4, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x90));
+    bodyModel->TryGetNodeMatrix(7, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x60));
+    bodyModel->TryGetNodeMatrix(8, (MtxFx43 *) ((u8 *) mNodeMatrices + 0xf0));
+    bodyModel->TryGetNodeMatrix(15, (MtxFx43 *) ((u8 *) mNodeMatrices + 0xc0));
+    bodyModel->TryGetNodeMatrix(10, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x120));
+    bodyModel->TryGetNodeMatrix(13, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x150));
+    bodyModel->TryGetNodeMatrix(3, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x180));
+    bodyModel->TryGetNodeMatrix(6, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x1b0));
 }

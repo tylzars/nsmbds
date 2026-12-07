@@ -36,7 +36,7 @@ public:
     /* 20 */ s32 mUnk_20;
 };
 
-class UnkStruct_0209a868 : public UnkStruct_021371a0 {
+class UnkStruct_0209a868 : public PopupMenu {
 public:
     UnkStruct_0209a868();
     virtual ~UnkStruct_0209a868();

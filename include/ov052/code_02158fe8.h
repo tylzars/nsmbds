@@ -25,13 +25,13 @@ struct Unk0215af30 {
     /* 04 */ s32 mUnk_04[10];
 };
 
-extern Unk0215c7b4 data_ov052_0215c7b4[];
-extern Unk0215c734 data_ov052_0215c734[];
-extern const Unk0215af30 data_ov052_0215af30[2];
-extern OamSourceEntry *data_ov052_0215c634[2];
+extern Unk0215c7b4 gWinMarksLayoutByCharacter[];
+extern Unk0215c734 gLifeIconLayoutByCharacter[];
+extern const Unk0215af30 gCoinIconsLayoutByCharacter[2];
+extern OamSourceEntry *gCoinIconsOamEntries[2];
 
-BOOL func_ov052_0215acf4(s32 a);
+BOOL IsPlayerDying(s32 slotIndex);
 void func_ov052_02159370(s32 a, UnkStruct_020031f0 *b);
 Process *func_ov052_02159388(void);
-void func_ov052_021594c4(void);
-void func_ov052_02159508(void);
+void HideAllWinMarks(void);
+void StartShowingAllWins(void);

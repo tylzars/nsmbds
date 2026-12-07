@@ -3646,7 +3646,7 @@ void KoopaNew::UpdateSecondParticlePos() {
 void KoopaNew::UpdateHeadAngleTowardSlotObject() {
     SlotPlayer *slotObject = GetObjectBySlot(0);
     UnkStruct_02039208 slotPos = func_ov011_0212bbdc(slotObject);
-    Vec3 *jointPtr = &slotObject->mUnk_2c4.mUnk_1cc[4].mRows[3];
+    Vec3 *jointPtr = &slotObject->mUnk_2c4.mNodeMatrices[4].mRows[3];
     UnkStruct_02039208 jointPos(*jointPtr);
     s16 angleToSlot = func_02043b6c(slotPos.x - mHeadPos.x, -(slotPos.y - mHeadPos.y));
     s16 targetAngle;
@@ -3678,7 +3678,7 @@ BOOL KoopaNew::EaseHeadAngleToZero() {
 void KoopaNew::EaseHeadAngleByHeight() {
     SlotPlayer *slotObject = GetObjectBySlot(0);
     UnkStruct_02039208 slotPos = func_ov011_0212bbdc(slotObject);
-    Vec3 *jointPtr = &slotObject->mUnk_2c4.mUnk_1cc[4].mRows[3];
+    Vec3 *jointPtr = &slotObject->mUnk_2c4.mNodeMatrices[4].mRows[3];
     UnkStruct_02039208 jointPos(*jointPtr);
     if (slotPos.y - 0x10000 >= mHeadPos.y) {
         func_020433f8(&mHeadAngle, -0x2000, 0x400);

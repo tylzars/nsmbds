@@ -24,7 +24,7 @@ extern s16 gZoomFactorLimits[];
 extern s32 gOvershootScales[];
 extern s32 gPulseScales[];
 
-void func_ov052_02159508(void);
+void StartShowingAllWins(void);
 void UpdateZoom(void);
 void AdvanceZoomToTarget(void);
 void AdvanceZoomToNormal(void);

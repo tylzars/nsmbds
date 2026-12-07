@@ -1384,7 +1384,7 @@ void UnkStruct_020d2264::EnterTravel() {
         mCharacterModels[mCharacterIndex].func_ov008_020dda80(1, 0);
         mUnk_20c8 = 0;
     }
-    OFFSET_PTR(UnkStruct_0212db78, &mCharacterModels[mCharacterIndex], 4)->func_ov011_0212cca4(v3);
+    OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(v3);
     mUnk_2250[0] = 0;
     mUnk_20f8[0] = mCursorPos.y;
     mUnk_22ea = 0;
@@ -1477,8 +1477,9 @@ BOOL UnkStruct_020d2264::AdvanceCursorFrameAndEmitters(s32 emitterMask) {
             } else {
                 mUnk_2250[0] = func_02022890(mUnk_2250[0], data_ov008_020e93ec[mUnk_22e9], mCursorPos, 0, 0, 0, 0);
             }
-            if (OFFSET_PTR(UnkStruct_0212db78, &mCharacterModels[mCharacterIndex], 4)->func_ov011_0212cc8c(7) != 0 ||
-                OFFSET_PTR(UnkStruct_0212db78, &mCharacterModels[mCharacterIndex], 4)->func_ov011_0212cc8c(0x26) != 0) {
+            if (OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(7) != 0 ||
+                OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->DoesAnimationStepPassFrame(0x26) !=
+                    0) {
                 StartSoundId(data_ov008_020e95c8[data_02088bdc.mUnk_20], 0);
             }
         }
@@ -1538,7 +1539,7 @@ void UnkStruct_020d2264::EnterScriptedTravel() {
         mUnk_20cc = 0;
     }
     mCharacterModels[mCharacterIndex].func_ov008_020dda80(1, 0);
-    OFFSET_PTR(UnkStruct_0212db78, &mCharacterModels[mCharacterIndex], 4)->func_ov011_0212cca4(mUnk_20c0);
+    OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(mUnk_20c0);
     mStep = 0;
 }
 
@@ -1635,7 +1636,7 @@ void UnkStruct_020d2264::func_ov008_020d5d4c() {
     mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
     mUnk_20cc = 0x1000;
     mCharacterModels[mCharacterIndex].func_ov008_020dda80(0, 0);
-    OFFSET_PTR(UnkStruct_0212db78, &mCharacterModels[mCharacterIndex], 4)->func_ov011_0212cca4(mUnk_20c0);
+    OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(mUnk_20c0);
     mUnk_2250[0] = 0;
     mUnk_20f8[0] = mCursorPos.y + 0x20;
     mUnk_22ea = 1;

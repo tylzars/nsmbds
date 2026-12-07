@@ -139,7 +139,7 @@ s32 UnkStruct_02127840::TryInitOnCreate() {
 
 s32 UnkStruct_02127840::Release() {
     if (func_ov010_020fc2b4_inline() != 0) {
-        func_ov052_021594c4();
+        HideAllWinMarks();
     }
     return 1;
 }
@@ -544,7 +544,7 @@ void UnkStruct_02127840::AdvanceHoldThenSlide() {
     mState = 1;
     StartSeqUnlessCurrent(4, 0);
     func_0204e52c(0x100);
-    func_ov052_02159508();
+    StartShowingAllWins();
 }
 
 void UnkStruct_02127840::AdvanceHoldThenDrop() {
@@ -556,7 +556,7 @@ void UnkStruct_02127840::AdvanceHoldThenDrop() {
     mState = 2;
     StartSeqUnlessCurrent(8, 0);
     func_0204e52c(0x100);
-    func_ov052_02159508();
+    StartShowingAllWins();
 }
 
 BOOL UnkStruct_02127840::AdvanceScaleTable(s32 *table, u8 *drawArguments) {

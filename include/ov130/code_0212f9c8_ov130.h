@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_02138d48;
+class RouletteScreen;
 
-Process *func_ov130_0212fec4(void);
+Process *CreateRouletteScreen(void);

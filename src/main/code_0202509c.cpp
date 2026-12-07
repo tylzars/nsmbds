@@ -139,7 +139,7 @@ s32 UnkStruct_0203d330::AdvanceOnExecute() {
                 if (mElementSetupFrames == 1) {
                     UnkStruct_020391e8 a(0x80000, 0x60000);
                     UnkStruct_020391e8 b(0x80000, 0x60000);
-                    mElements[data_020887f0].func_ov130_021244e8(&b, 0x20000);
+                    mElements[data_020887f0].StartEasedMove(&b, 0x20000);
                 } else if (mElementSetupFrames == 180) {
                     s32 j;
                     mSetupElementCount = data_02088804;

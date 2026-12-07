@@ -544,7 +544,7 @@
 - A counter that is kept up but not read in the loop -> the source indexes with it (`n = &table[j];` ... `j += 4;`) and
   a pointer is stepped beside it in the output (func_0200dc48).
 - A pointer stepped once per turn, right but for its register -> index it with the loop counter, `p[i]`, not `p++`
-  (func_ov011_0212cfe4).
+  (ApplyMaterialTextureIds).
 - Two addresses stepped by a loop in higher registers than a masked and shifted value made before it -> index both
   arrays with the counter and write the mask and the shift inside the loop, no pointer locals
   (UnkStruct_020a1d3c::func_ov052_02152cbc).
@@ -629,7 +629,7 @@
   case; the long arm returns, the short arm breaks, and `return` follows the switch
   (UnkStruct_020c8224::AdvanceTokens).
 - A `switch` case that reuses the shifted switch value as an index (`add r0, r2, r0` from `lsl r0, r3, #2` before the
-  compare) -> index with the variable, `a[x]`, not with the case number (UnkStruct_0212db78::func_ov011_0212d154).
+  compare) -> index with the variable, `a[x]`, not with the case number (CharacterModel::Draw).
 - `cmp rX, #0; beq` and then the same `cmp` again for a conditional store -> the value tested in both the outer and an
   inner `if` (TileMapView::ToggleMirrorAndBuildScreen).
 - The first of two joined tests branches to the second compare, not past it -> one BOOL set from the first, overwritten
@@ -696,7 +696,7 @@
   passed on shows that the parameter is already narrow (AddMainOamEntriesScrolled).
 - A caller that passes a word with no `lsl`/`lsr` to a function that reads it with `ldrh` from the stack -> the
   parameter is `u32` and the function reads its low half; matching the caller needs the type changed in the callee
-  (UnkStruct_0212db78::func_ov011_0212d154).
+  (CharacterModel::Draw).
 - `ldrh` of a stack argument in the callee and `lsl #10; asr #16` in the callers -> the parameter is `s16` and the
   callers pass `x >> 6` (NinePartQuad::DrawTexturedQuad).
 - `mov r3, r2` of a parameter at the entry, the caller holding the argument as a `u16` -> the parameter is a `u16` and

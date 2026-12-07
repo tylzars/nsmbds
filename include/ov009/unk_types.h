@@ -237,7 +237,7 @@ public:
     void AdvanceAnimation();
     void DrawWithScale(UnkStruct_02039208 *a);
 
-    /* 004 */ UnkStruct_0212db78 mUnk_004;
+    /* 004 */ CharacterModel mUnk_004;
     /* 3c8 */ const s8 *mUnk_3c8;
     /* 3cc */ s32 mAnimationIndex;
     /* 3d0 */ s32 mUnk_3d0;

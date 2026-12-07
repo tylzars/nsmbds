@@ -43,7 +43,7 @@ public:
     void func_ov008_020ddbb4(MtxFx43 *a, UnkStruct_02039208 *b);
     BOOL func_ov008_020ddc28(u8 a, s32 b, s32 c);
 
-    /* 004 */ UnkStruct_0212db78 mUnk_004;
+    /* 004 */ CharacterModel mUnk_004;
     /* 3c8 */ const s8 *mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;
     /* 3d0 */ s32 mUnk_3d0;

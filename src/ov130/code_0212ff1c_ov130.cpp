@@ -191,7 +191,7 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     }
     MIi_CpuClear16(0x3ff, G2S_GetBG0ScrPtr(), 0x800);
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
-    mUnk_524.func_ov130_021370c4(GetChoiceIndex());
+    mUnk_524.InitButtonsForSlot(GetChoiceIndex());
     u8 v7 = GetRoundIndex();
     for (s32 v8 = 0; v8 < data_02088804; v8++) {
         mUnk_74c[v8].func_ov130_02123b20(v8, 0, v7);
@@ -306,8 +306,8 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
             mUnk_88c.UpdateItem();
             mUnk_8ec.UpdateItem();
             mUnk_f8.ApproachTarget(&mUnk_104, 0x400, 0x20000, 0x800);
-            if ((!func_ov130_02131120_inline_b(mUnk_88c.mUnk_3c)) == 1 &&
-                (!func_ov130_02131120_inline_b(mUnk_8ec.mUnk_3c)) == 1 && mUnk_f8.mUnk_04 == mUnk_104.mUnk_04) {
+            if ((!func_ov130_02131120_inline_b(mUnk_88c.mMoveState)) == 1 &&
+                (!func_ov130_02131120_inline_b(mUnk_8ec.mMoveState)) == 1 && mUnk_f8.mUnk_04 == mUnk_104.mUnk_04) {
                 mState = 2;
                 func_02023b6c(mScrollX, mScrollY);
                 if (gEntryCounts[data_ov130_021395f0] == 6) {
@@ -339,7 +339,7 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
         mUnk_744 = 1;
         func_ov130_02130d94();
         func_ov130_02130dd4();
-        mUnk_524.func_ov130_02136a5c(1);
+        mUnk_524.Open(1);
     } else {
         mUnk_745 = 0;
         mUnk_746 = 0;
@@ -393,7 +393,7 @@ s32 UnkStruct_02138da0::UpdateOnVBlank() {
 }
 
 u8 UnkStruct_02138de4::func_ov130_02131080() {
-    return mUnk_524.func_ov130_02136ab8();
+    return mUnk_524.DrawMenu();
 }
 
 void UnkStruct_02138de4::func_ov130_02130fc0() {
@@ -408,7 +408,7 @@ void UnkStruct_02138de4::func_ov130_02130fc0() {
 }
 
 u8 UnkStruct_02138de4::func_ov130_02130fa8() {
-    return mUnk_524.func_ov130_02136ab8();
+    return mUnk_524.DrawMenu();
 }
 
 void UnkStruct_02138de4::NotifyEndRequested() {}
@@ -502,7 +502,7 @@ void UnkStruct_02138de4::UploadMainAndSubBgPalettes() {
 }
 
 void UnkStruct_02138de4::func_ov130_02130d30() {
-    if (mUnk_524.func_ov130_02136ec4() != 0) {
+    if (mUnk_524.UpdateMenu() != 0) {
         return;
     }
     mUnk_744 = 0;
@@ -513,19 +513,19 @@ void UnkStruct_02138de4::func_ov130_02130ca8() {
     if (mChoiceLatch == 1) {
         return;
     }
-    if (mUnk_524.func_ov130_02136ec4() != 0) {
+    if (mUnk_524.UpdateMenu() != 0) {
         return;
     }
-    if (mUnk_524.mUnk_004 == 0) {
+    if (mUnk_524.mPressedButtonIndex == 0) {
         func_02024ab8();
         RequestObjectIfChangedWithValue(0x14a, 0, 0);
         func_ov130_02123688(30);
         mChoiceLatch = 1;
         return;
     }
-    mUnk_88c.mUnk_10 = 0;
-    if (mUnk_88c.mUnk_14 >= 1) {
-        mUnk_88c.mUnk_11 = 1;
+    mUnk_88c.mIsAlternateImage = 0;
+    if (mUnk_88c.mTouchKind >= 1) {
+        mUnk_88c.mIsEnabled = 1;
     }
     mUnk_940 = 0;
 }
@@ -653,7 +653,7 @@ void UnkStruct_02138de4::func_ov130_0213062c() {
     if (mUnk_88c.func_ov130_021242c4(GetChoiceIndex()) == 0) {
         return;
     }
-    mUnk_524.func_ov130_02136a5c(9);
+    mUnk_524.Open(9);
     mUnk_524.func_ov130_021302f8();
     mUnk_940 = 1;
 }
@@ -678,7 +678,7 @@ void UnkStruct_021305c4::SaveScreenState() {
 
 s32 UnkStruct_021305c4::TryRestoreScreenState(s32 a) {
     if (a == 9) {
-        if (mUnk_004 == 0) {
+        if (mPressedButtonIndex == 0) {
             return 0;
         }
     }

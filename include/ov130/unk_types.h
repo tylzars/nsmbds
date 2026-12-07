@@ -56,28 +56,28 @@ extern void *data_02042590[];
 class UnkStruct_02136170;
 extern UnkStruct_02136170 data_ov130_0213ad08;
 
-class UnkStruct_0212497c {
+class Widget {
 public:
-    UnkStruct_0212497c();
-    virtual ~UnkStruct_0212497c();
+    Widget();
+    virtual ~Widget();
     virtual void UpdateItem();
     virtual void DrawItem();
-    void func_ov130_02124794();
-    void func_ov130_021247b8();
-    BOOL func_ov130_021247e4(s32 a);
-    void func_ov130_02124934(s32 a, s32 b, s32 c, s16 d, s16 e);
+    void FlipImageAndStartTimer();
+    void ShowAlternateImageOrFlip();
+    BOOL TryTakePress(s32 a);
+    void InitWidget(s32 a, s32 b, s32 c, s16 d, s16 e);
 
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 04 */ s16 mPosX;
+    /* 06 */ s16 mPosY;
+    /* 08 */ s16 mTouchHalfWidth;
+    /* 0a */ s16 mTouchHalfHeight;
+    /* 0c */ s32 mFlipTimer;
+    /* 10 */ u8 mIsAlternateImage;
+    /* 11 */ u8 mIsEnabled;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
+    /* 14 */ s32 mTouchKind;
+    /* 18 */ s32 mFlipTimerMax;
+    /* 1c */ u8 mWasInside;
     /* 1d */ u8 pad_1d[0x3];
 };
 
@@ -167,23 +167,23 @@ public:
 };
 extern UnkStruct_02138da0 data_ov130_0213acb8;
 
-class UnkStruct_021246cc : public UnkStruct_0212497c {
+class MovingWidget : public Widget {
 public:
-    UnkStruct_021246cc();
-    virtual ~UnkStruct_021246cc();
+    MovingWidget();
+    virtual ~MovingWidget();
     virtual void UpdateItem();
-    void func_ov130_021244e8(UnkStruct_020391e8 *a, s32 b);
-    void func_ov130_0212456c(UnkStruct_020391e8 *a, s32 b);
-    BOOL func_ov130_021245d0(s32 a);
-    void func_ov130_0212469c(s32 a, s32 b, s32 c, s16 d, s16 e);
+    void StartEasedMove(UnkStruct_020391e8 *a, s32 b);
+    void StartLinearMove(UnkStruct_020391e8 *a, s32 b);
+    BOOL TryTakePressUnlessMoving(s32 a);
+    void InitMovingWidget(s32 a, s32 b, s32 c, s16 d, s16 e);
 
-    /* 20 */ UnkStruct_020391e8 mUnk_20;
-    /* 2c */ UnkStruct_020391e8 mUnk_2c;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 20 */ UnkStruct_020391e8 mFixedPos;
+    /* 2c */ UnkStruct_020391e8 mTargetFixedPos;
+    /* 38 */ s32 mSpeedPerCall;
+    /* 3c */ s32 mMoveState;
 };
 
-class UnkStruct_021366b0 : public UnkStruct_021246cc {
+class UnkStruct_021366b0 : public MovingWidget {
 public:
     UnkStruct_021366b0();
     virtual ~UnkStruct_021366b0();
@@ -196,7 +196,7 @@ public:
     /* 44 */ s32 mUnk_44;
 };
 
-class UnkStruct_021364f8 : public UnkStruct_0212497c {
+class UnkStruct_021364f8 : public Widget {
 public:
     UnkStruct_021364f8();
     virtual ~UnkStruct_021364f8();
@@ -208,7 +208,7 @@ public:
     /* 20 */ s32 mUnk_20;
 };
 
-class UnkStruct_02124000 : public UnkStruct_021246cc {
+class UnkStruct_02124000 : public MovingWidget {
 public:
     UnkStruct_02124000();
     virtual ~UnkStruct_02124000();
@@ -223,7 +223,7 @@ public:
     /* 45 */ u8 mUnk_45;
 };
 
-class UnkStruct_02124450 : public UnkStruct_021246cc {
+class UnkStruct_02124450 : public MovingWidget {
 public:
     UnkStruct_02124450();
     virtual ~UnkStruct_02124450();
@@ -243,7 +243,7 @@ public:
     /* 5c */ u16 mUnk_5c;
 };
 
-class UnkStruct_021241bc : public UnkStruct_021246cc {
+class UnkStruct_021241bc : public MovingWidget {
 public:
     UnkStruct_021241bc();
     virtual ~UnkStruct_021241bc();
@@ -260,7 +260,7 @@ public:
     /* 52 */ u8 mUnk_52;
 };
 
-class UnkStruct_021276b4 : public UnkStruct_021246cc {
+class UnkStruct_021276b4 : public MovingWidget {
 public:
     UnkStruct_021276b4();
     virtual ~UnkStruct_021276b4();
@@ -271,7 +271,7 @@ public:
     /* 40 */ s32 mUnk_40;
 };
 
-class UnkStruct_02127570 : public UnkStruct_021246cc {
+class UnkStruct_02127570 : public MovingWidget {
 public:
     UnkStruct_02127570();
     virtual ~UnkStruct_02127570();
@@ -284,7 +284,7 @@ public:
     /* 4c */ s32 mUnk_4c;
 };
 
-class UnkStruct_02128218 : public UnkStruct_021246cc {
+class UnkStruct_02128218 : public MovingWidget {
 public:
     UnkStruct_02128218();
     virtual ~UnkStruct_02128218();
@@ -336,33 +336,33 @@ public:
     /* 14c */ s32 mUnk_14c;
 };
 
-class UnkStruct_02128cac : public UnkStruct_021246cc {
+class LobbyStartButton : public MovingWidget {
 public:
-    UnkStruct_02128cac();
-    virtual ~UnkStruct_02128cac();
+    LobbyStartButton();
+    virtual ~LobbyStartButton();
     virtual void UpdateItem();
     virtual void DrawItem();
-    void func_ov130_02128ab4(s32 a);
-    BOOL func_ov130_02128b14(s32 a);
-    void func_ov130_02128c68();
+    void StartSlideToColumn(s32 a);
+    BOOL TryTakeStartPress(s32 a);
+    void InitLobbyStartButton();
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mIsShown;
 };
 
-class UnkStruct_02128a4c : public UnkStruct_021246cc {
+class SlotButton : public MovingWidget {
 public:
-    UnkStruct_02128a4c();
-    virtual ~UnkStruct_02128a4c();
+    SlotButton();
+    virtual ~SlotButton();
     virtual void DrawItem();
-    void func_ov130_0212893c();
-    void func_ov130_02128968(s32 a, s32 b);
-    void func_ov130_02128a04(s32 a);
+    void ResetAndSlideOut();
+    void StartSlideToRow(s32 a, s32 b);
+    void InitSlotButton(s32 a);
 
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
+    /* 40 */ u16 mSlotIndex;
+    /* 42 */ u16 mImageIndex;
 };
 
-class UnkStruct_0212aec4 : public UnkStruct_021246cc {
+class UnkStruct_0212aec4 : public MovingWidget {
 public:
     UnkStruct_0212aec4();
     virtual ~UnkStruct_0212aec4();
@@ -393,7 +393,7 @@ public:
     /* 79 */ u8 pad_79[0x3];
 };
 
-class UnkStruct_0212a3c8 : public UnkStruct_021246cc {
+class UnkStruct_0212a3c8 : public MovingWidget {
 public:
     UnkStruct_0212a3c8();
     virtual ~UnkStruct_0212a3c8();
@@ -405,7 +405,7 @@ public:
     /* 44 */ s32 mUnk_44;
 };
 
-class UnkStruct_0212a2a0 : public UnkStruct_021246cc {
+class UnkStruct_0212a2a0 : public MovingWidget {
 public:
     UnkStruct_0212a2a0();
     virtual ~UnkStruct_0212a2a0();
@@ -417,21 +417,21 @@ public:
     /* 44 */ s32 mUnk_44;
 };
 
-class UnkStruct_0212de1c : public UnkStruct_021246cc {
+class EntryButton : public MovingWidget {
 public:
-    UnkStruct_0212de1c();
-    virtual ~UnkStruct_0212de1c();
+    EntryButton();
+    virtual ~EntryButton();
     virtual void DrawItem();
-    BOOL func_ov130_0212dc3c();
-    BOOL func_ov130_0212dd28();
-    void func_ov130_0212dd54();
-    void func_ov130_0212ddb4(s32 a);
+    BOOL TryTakeEntryPress();
+    BOOL IsAtSlideTarget();
+    void StartSlideIn();
+    void InitEntryButton(s32 a);
 
-    /* 40 */ UnkStruct_020391e8 mUnk_40;
-    /* 4c */ s32 mUnk_4c;
+    /* 40 */ UnkStruct_020391e8 mSlideTarget;
+    /* 4c */ s32 mEntryIndex;
 };
 
-class UnkStruct_0213288c : public UnkStruct_021246cc {
+class UnkStruct_0213288c : public MovingWidget {
 public:
     UnkStruct_0213288c();
     virtual ~UnkStruct_0213288c();
@@ -441,7 +441,7 @@ public:
     /* 40 */ s32 mUnk_40;
 };
 
-class UnkStruct_02132d44 : public UnkStruct_021246cc {
+class UnkStruct_02132d44 : public MovingWidget {
 public:
     UnkStruct_02132d44();
     virtual ~UnkStruct_02132d44();
@@ -455,7 +455,7 @@ public:
     /* 50 */ s32 mUnk_50;
 };
 
-class UnkStruct_0213294c : public UnkStruct_021246cc {
+class UnkStruct_0213294c : public MovingWidget {
 public:
     UnkStruct_0213294c();
     virtual ~UnkStruct_0213294c();
@@ -463,7 +463,7 @@ public:
     void func_ov130_02132914(s32 a);
 };
 
-class UnkStruct_02132210 : public UnkStruct_021246cc {
+class UnkStruct_02132210 : public MovingWidget {
 public:
     UnkStruct_02132210();
     virtual ~UnkStruct_02132210();
@@ -475,7 +475,7 @@ public:
     /* 45 */ u8 pad_45[0x3];
 };
 
-class UnkStruct_02132710 : public UnkStruct_021246cc {
+class UnkStruct_02132710 : public MovingWidget {
 public:
     UnkStruct_02132710();
     virtual ~UnkStruct_02132710();
@@ -489,7 +489,7 @@ public:
     /* 4c */ s32 mUnk_4c;
 };
 
-class UnkStruct_02132574 : public UnkStruct_021246cc {
+class UnkStruct_02132574 : public MovingWidget {
 public:
     UnkStruct_02132574();
     virtual ~UnkStruct_02132574();
@@ -503,7 +503,7 @@ public:
     /* 4c */ s32 mUnk_4c;
 };
 
-class UnkStruct_021323a8 : public UnkStruct_021246cc {
+class UnkStruct_021323a8 : public MovingWidget {
 public:
     UnkStruct_021323a8();
     virtual ~UnkStruct_021323a8();
@@ -518,7 +518,7 @@ public:
     /* 4c */ u8 pad_4c[0x4];
 };
 
-class UnkStruct_02132a54 : public UnkStruct_021246cc {
+class UnkStruct_02132a54 : public MovingWidget {
 public:
     UnkStruct_02132a54();
     virtual ~UnkStruct_02132a54();
@@ -529,7 +529,7 @@ public:
     /* 44 */ s32 mUnk_44;
 };
 
-class UnkStruct_02134608 : public UnkStruct_021246cc {
+class UnkStruct_02134608 : public MovingWidget {
 public:
     UnkStruct_02134608();
     virtual ~UnkStruct_02134608();
@@ -538,7 +538,7 @@ public:
     void func_ov130_021345b8(s32 a);
 };
 
-class UnkStruct_021363a4 : public UnkStruct_021246cc {
+class UnkStruct_021363a4 : public MovingWidget {
 public:
     UnkStruct_021363a4();
     virtual ~UnkStruct_021363a4();
@@ -551,10 +551,10 @@ public:
     /* 40 */ s32 mUnk_40;
 };
 
-class UnkStruct_021371a0 {
+class PopupMenu {
 public:
-    UnkStruct_021371a0();
-    virtual ~UnkStruct_021371a0();
+    PopupMenu();
+    virtual ~PopupMenu();
     virtual void SaveScreenState();
     virtual s32 TryRestoreScreenState(s32 a);
     virtual void PrintMainScreenMessage(s32 a);
@@ -562,36 +562,36 @@ public:
     virtual void HideMainScreenMessage();
     virtual void HideSubScreenMessage();
     virtual void StartSoundForPressedButton(s32 a);
-    u8 func_ov130_02136ab8();
-    u8 func_ov130_02136ec4();
-    void func_ov130_02136a5c(s32 a);
-    void func_ov130_0213672c(s32 a);
-    void func_ov130_021368a4(s32 a);
-    void func_ov130_02136a00(s32 a, s32 b);
-    void func_ov130_02136a20();
-    void func_ov130_02136b3c();
+    u8 DrawMenu();
+    u8 UpdateMenu();
+    void Open(s32 a);
+    void SetupStateWidgets(s32 a);
+    void EnterMenuState(s32 a);
+    void StartStateTimer(s32 a, s32 b);
+    void CloseWhenRestored();
+    void AdvanceChoiceButtons();
     void func_ov130_02136bb0();
     void func_ov130_02136c18();
-    void func_ov130_02136cb8();
+    void AdvanceOkButtonThenPowerOff();
     void func_ov130_02136cf8();
-    void func_ov130_02136d68();
-    void func_ov130_02136e40();
-    void func_ov130_021370c4(s32 a);
+    void AdvanceOutputLevelButtons();
+    void AdvanceMenuButtons();
+    void InitButtonsForSlot(s32 a);
 
-    /* 004 */ s32 mUnk_004;
-    /* 008 */ UnkStruct_021366b0 mUnk_008[3];
-    /* 0e0 */ UnkStruct_021364f8 mUnk_0e0[4];
-    /* 170 */ UnkStruct_021363a4 mUnk_170[2];
-    /* 1f8 */ UnkStruct_0212497c *mUnk_1f8[4];
-    /* 208 */ u16 mUnk_208;
-    /* 20a */ u8 mUnk_20a;
-    /* 20b */ u8 mUnk_20b;
-    /* 20c */ u8 mUnk_20c;
-    /* 20d */ u8 mUnk_20d;
-    /* 20e */ u8 mUnk_20e;
+    /* 004 */ s32 mPressedButtonIndex;
+    /* 008 */ UnkStruct_021366b0 mMenuButtons[3];
+    /* 0e0 */ UnkStruct_021364f8 mLevelButtons[4];
+    /* 170 */ UnkStruct_021363a4 mConfirmButtons[2];
+    /* 1f8 */ Widget *mActiveWidgets[4];
+    /* 208 */ u16 mTimer;
+    /* 20a */ u8 mState;
+    /* 20b */ u8 mNextState;
+    /* 20c */ u8 mTransitionState;
+    /* 20d */ u8 mActiveCount;
+    /* 20e */ u8 mSlotIndex;
 };
 
-class UnkStruct_0212da50 : public UnkStruct_021371a0 {
+class UnkStruct_0212da50 : public PopupMenu {
 public:
     UnkStruct_0212da50();
     virtual ~UnkStruct_0212da50();
@@ -619,19 +619,19 @@ union Unk021305c4A {
     };
 };
 
-class UnkStruct_0212dbb0 : public UnkStruct_021246cc {
+class RoundCountButton : public MovingWidget {
 public:
-    UnkStruct_0212dbb0();
-    virtual ~UnkStruct_0212dbb0();
+    RoundCountButton();
+    virtual ~RoundCountButton();
     virtual void DrawItem();
-    void func_ov130_0212daf8();
-    void func_ov130_0212db58(s32 a);
+    void StartSlideIn();
+    void InitRoundCountButton(s32 a);
 
-    /* 40 */ UnkStruct_020391e8 mUnk_40;
-    /* 4c */ s32 mUnk_4c;
+    /* 40 */ UnkStruct_020391e8 mSlideTarget;
+    /* 4c */ s32 mButtonIndex;
 };
 
-class UnkStruct_021305c4 : public UnkStruct_021371a0 {
+class UnkStruct_021305c4 : public PopupMenu {
 public:
     UnkStruct_021305c4();
     virtual ~UnkStruct_021305c4();
@@ -673,36 +673,36 @@ public:
     void func_ov130_02123d8c(s32 a);
 };
 
-class UnkStruct_02138af8 : public UnkStruct_0203d2d0 {
+class LobbyScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138af8() {}
-    virtual ~UnkStruct_02138af8();
+    LobbyScreen() {}
+    virtual ~LobbyScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void func_ov130_02128d14();
     void func_ov130_02128d38();
-    void func_ov130_02128d50();
-    void func_ov130_02128dc8(s32 a);
-    void func_ov130_02128e30();
+    void ResetToSlotPressState();
+    void PrintMainScreenMessage(s32 a);
+    void PrintSlotEntryTexts();
 
     /* 64 */ UnkStruct_02124450 mUnk_64;
-    /* c4 */ UnkStruct_02123db0 mUnk_c4[4];
-    /* 1e4 */ UnkStruct_02128a4c mUnk_1e4[4];
-    /* 2f4 */ UnkStruct_02128cac mUnk_2f4;
-    /* 338 */ s32 mUnk_338;
-    /* 33c */ u32 mUnk_33c;
-    /* 340 */ s32 mUnk_340;
-    /* 344 */ s32 mUnk_344;
+    /* c4 */ UnkStruct_02123db0 mEntries[4];
+    /* 1e4 */ SlotButton mSlotButtons[4];
+    /* 2f4 */ LobbyStartButton mStartButton;
+    /* 338 */ s32 mScrollFixedX;
+    /* 33c */ u32 mKind;
+    /* 340 */ s32 mState;
+    /* 344 */ s32 mStateCounter;
     /* 348 */ s32 mUnk_348;
     /* 34c */ s32 mUnk_34c;
-    /* 350 */ u16 mUnk_350;
-    /* 352 */ u16 mUnk_352;
-    /* 354 */ u16 mUnk_354;
+    /* 350 */ u16 mIsMessageTimerActive;
+    /* 352 */ u16 mMessageTimer;
+    /* 354 */ u16 mStartFrames;
     /* 356 */ u8 mUnk_356;
     /* 357 */ u8 mUnk_357;
-    /* 358 */ u8 mUnk_358;
+    /* 358 */ u8 mIsStartCounting;
     /* 359 */ u8 pad_359[0x3];
 };
 
@@ -777,66 +777,66 @@ public:
     /* c99 */ u8 pad_c99[0xb];
 };
 
-class UnkStruct_02138c98 : public UnkStruct_0203d2d0 {
+class EntryScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138c98() {}
-    virtual ~UnkStruct_02138c98();
+    EntryScreen() {}
+    virtual ~EntryScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ UnkStruct_0212da50 mUnk_64;
-    /* 278 */ UnkStruct_02123c30 mUnk_278[4];
-    /* 3b8 */ UnkStruct_0212de1c mUnk_3b8[5];
-    /* 548 */ UnkStruct_0212dbb0 mUnk_548;
-    /* 598 */ UnkStruct_0212dbb0 mUnk_598;
-    /* 5e8 */ UnkStruct_02124450 mUnk_5e8;
+    /* 64 */ UnkStruct_0212da50 mPopupMenu;
+    /* 278 */ UnkStruct_02123c30 mPlayerRows[4];
+    /* 3b8 */ EntryButton mEntryButtons[5];
+    /* 548 */ RoundCountButton mIncreaseButton;
+    /* 598 */ RoundCountButton mDecreaseButton;
+    /* 5e8 */ UnkStruct_02124450 mBackButton;
     /* 648 */ UnkStruct_021241bc mUnk_648;
-    /* 69c */ u16 mUnk_69c;
-    /* 69e */ u16 mUnk_69e;
-    /* 6a0 */ u8 mUnk_6a0;
-    /* 6a1 */ u8 mUnk_6a1;
-    /* 6a2 */ u8 mUnk_6a2;
+    /* 69c */ u16 mMessageTimer;
+    /* 69e */ u16 mTimer;
+    /* 6a0 */ u8 mState;
+    /* 6a1 */ u8 mNextEntryButtonIndex;
+    /* 6a2 */ u8 mRoundCount;
     /* 6a3 */ u8 pad_6a3[0x1];
 };
 
-class UnkStruct_02138d48 : public UnkStruct_0203d2d0 {
+class RouletteScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138d48() {}
-    virtual ~UnkStruct_02138d48();
+    RouletteScreen() {}
+    virtual ~RouletteScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_ov130_0212eb9c(s32 a);
-    void func_ov130_0212ec6c();
-    void func_ov130_0212ee64();
-    void func_ov130_0212ef1c();
-    void func_ov130_0212ef6c();
-    void func_ov130_0212ef70(s32 a);
-    void func_ov130_0212efe4();
-    void func_ov130_0212f094();
+    void DrawRoundNumbers(s32 a);
+    void DrawRevealedNumber();
+    void DrawCursor();
+    void DrawRandomEntryAndRoundNumbers();
+    void NopOnCycleStep();
+    void LoadCursorCellPalette(s32 a);
+    void LoadSubBgPaletteByEntry();
+    void RefreshSubScreenScroll();
 
-    /* 64 */ UnkStruct_02123c30 mUnk_64[4];
+    /* 64 */ UnkStruct_02123c30 mPlayerRows[4];
     /* 1a4 */ s32 mUnk_1a4;
-    /* 1a8 */ s32 mUnk_1a8;
-    /* 1ac */ s32 mUnk_1ac;
-    /* 1b0 */ s32 mUnk_1b0;
-    /* 1b4 */ s32 mUnk_1b4;
-    /* 1b8 */ s32 mUnk_1b8;
-    /* 1bc */ s32 mUnk_1bc;
-    /* 1c0 */ s32 mUnk_1c0;
-    /* 1c4 */ u8 mUnk_1c4;
-    /* 1c5 */ u8 mUnk_1c5;
-    /* 1c6 */ u8 mUnk_1c6;
+    /* 1a8 */ s32 mSpinFrames;
+    /* 1ac */ s32 mSpinFrameCount;
+    /* 1b0 */ s32 mTimer;
+    /* 1b4 */ s32 mMoveFrames;
+    /* 1b8 */ s32 mMoveFrameCount;
+    /* 1bc */ s32 mSequenceFrames;
+    /* 1c0 */ s32 mSequenceIndex;
+    /* 1c4 */ u8 mLapCount;
+    /* 1c5 */ u8 mState;
+    /* 1c6 */ u8 mCursorIndex;
     /* 1c7 */ u8 pad_1c7[0x1];
-    /* 1c8 */ u8 mUnk_1c8;
-    /* 1c9 */ u8 mUnk_1c9;
-    /* 1ca */ u8 mUnk_1ca;
+    /* 1c8 */ u8 mRoundIndex;
+    /* 1c9 */ u8 mRandomEntryIndex;
+    /* 1ca */ u8 mPrevRandomEntryIndex;
     /* 1cb */ u8 mUnk_1cb;
     /* 1cc */ u8 mUnk_1cc;
-    /* 1cd */ u8 mUnk_1cd;
+    /* 1cd */ u8 mEntryIndex;
     /* 1ce */ u8 pad_1ce[0x2];
 };
 
@@ -1111,9 +1111,9 @@ extern s16 data_ov130_02138a30[][2];
 
 extern const u16 data_ov130_02137c28[2];
 
-extern s16 data_ov130_02138aa0[];
+extern s16 gStartButtonPosX[];
 
-extern u8 data_ov130_02138aac[][4];
+extern u8 gSlotButtonRowByCount[][4];
 
 extern u8 data_ov130_02138b40[];
 
@@ -1147,21 +1147,21 @@ extern u8 data_ov130_02138c18[];
 
 extern u8 data_ov130_02138c28[];
 
-extern u8 data_ov130_02138ce0[];
+extern u8 gCursorImageSequence[];
 
-extern u8 data_ov130_02138cec[];
+extern u8 gCursorCellPosY[];
 
-extern u8 data_ov130_02138cfc[];
+extern u8 gCursorCellPosX[];
 
-extern u16 data_ov130_02138d0c[];
+extern u16 gObjectIdByEntryAndCell[];
 
 extern u8 data_ov130_0213acac[8];
 
-extern const u32 data_ov130_02137c90[4];
+extern const u32 gPaletteFileIdByEntry[4];
 
-extern const u32 data_ov130_02137ca0[4];
+extern const u32 gSubBgScrollXByEntry[4];
 
-extern const u32 data_ov130_02137c80[4];
+extern const u32 gSubBgScrollYByEntry[4];
 
 extern u16 data_ov130_02139100[];
 extern u16 data_ov130_0213acec;

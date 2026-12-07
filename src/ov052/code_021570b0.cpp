@@ -43,23 +43,23 @@
 
 Unk0204c9a4V data_ov052_0215bdec = {func_ov052_02159388, 6, 0xe};
 
-void func_ov052_02159508(void) {
+void StartShowingAllWins(void) {
     s32 i;
-    if (data_ov052_0215cb4c == 0) {
+    if (gRoundScoreboard == 0) {
         return;
     }
     for (i = 0; i < 2; i++) {
-        data_ov052_0215cb4c->mUnk_5c[i].func_ov052_02159560();
+        gRoundScoreboard->mPanels[i].StartShowingWins();
     }
 }
 
-void func_ov052_021594c4(void) {
+void HideAllWinMarks(void) {
     s32 i;
-    if (data_ov052_0215cb4c == 0) {
+    if (gRoundScoreboard == 0) {
         return;
     }
     for (i = 0; i < 2; i++) {
-        data_ov052_0215cb4c->mUnk_5c[i].func_ov052_0215954c();
+        gRoundScoreboard->mPanels[i].HideWinMarks();
     }
 }
 

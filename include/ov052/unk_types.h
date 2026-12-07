@@ -268,187 +268,187 @@ public:
     /* 2d0 */ UnkStruct_02017768 mUnk_2d0;
 };
 
-class UnkStruct_0215954c;
+class PlayerPanel;
 
-class UnkStruct_0215aa04 {
+class PanelSlotInfo {
 public:
-    UnkStruct_0215aa04();
-    ~UnkStruct_0215aa04();
+    PanelSlotInfo();
+    ~PanelSlotInfo();
 
-    void func_ov052_0215aa04();
-    void func_ov052_0215aa10();
-    void func_ov052_0215aa28(u8 a);
+    void SaveCoinCount();
+    void RefreshCoinCount();
+    void InitForSlot(u8 a);
 
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mCoinCount;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
+    /* 02 */ u8 mSlotIndex;
+    /* 03 */ u8 mCharacter;
 };
 
-class UnkStruct_02159680;
+class WinMarks;
 
-typedef BOOL (UnkStruct_02159680::*Unk02159680Fn)(UnkStruct_0215954c *);
-typedef void (UnkStruct_02159680::*Unk02159680FnB)(UnkStruct_0215954c *);
+typedef BOOL (WinMarks::*Unk02159680Fn)(PlayerPanel *);
+typedef void (WinMarks::*Unk02159680FnB)(PlayerPanel *);
 
 struct Unk0215cc00 {
     /* 00 */ Unk02159680Fn mUnk_00;
     /* 08 */ Unk02159680FnB mUnk_08;
 };
 
-class UnkStruct_02159680 {
+class WinMarks {
 public:
-    UnkStruct_02159680();
-    ~UnkStruct_02159680();
+    WinMarks();
+    ~WinMarks();
 
-    void func_ov052_02159680(UnkStruct_0215954c *a);
-    void func_ov052_02159694(UnkStruct_0215954c *a);
-    void func_ov052_021596a8(UnkStruct_0215954c *a);
-    void func_ov052_02159808(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159858(UnkStruct_0215954c *a);
-    void func_ov052_0215986c(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159898(UnkStruct_0215954c *a);
-    void func_ov052_021598cc(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159914(UnkStruct_0215954c *a);
-    void func_ov052_02159938(UnkStruct_0215954c *a);
-    BOOL func_ov052_0215998c(UnkStruct_0215954c *a);
-    void func_ov052_021599bc(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159a24(UnkStruct_0215954c *a);
-    void func_ov052_02159a68(s32 a, UnkStruct_0215954c *b);
-    void func_ov052_02159af8(UnkStruct_0215954c *a);
+    void HideMarks(PlayerPanel *a);
+    void StartShowingWins(PlayerPanel *a);
+    void DrawMarks(PlayerPanel *a);
+    void Update(PlayerPanel *a);
+    BOOL EnterHiddenState(PlayerPanel *a);
+    void AdvanceNewMarkHidden(PlayerPanel *a);
+    BOOL EnterNewMarkHiddenState(PlayerPanel *a);
+    void AdvanceNewMarkShown(PlayerPanel *a);
+    BOOL EnterNewMarkShownState(PlayerPanel *a);
+    void AdvanceShrinkNewMark(PlayerPanel *a);
+    BOOL EnterShrinkNewMarkState(PlayerPanel *a);
+    void AdvanceShowWins(PlayerPanel *a);
+    BOOL EnterShowWinsState(PlayerPanel *a);
+    void EnterStateByIndex(s32 a, PlayerPanel *b);
+    void Init(PlayerPanel *a);
 
-    /* 00 */ Unk02159680FnB mUnk_00;
-    /* 08 */ UnkStruct_020391e8 mUnk_08;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
+    /* 00 */ Unk02159680FnB mStateFunc;
+    /* 08 */ UnkStruct_020391e8 mMarkScale;
+    /* 14 */ s16 mTimer;
+    /* 16 */ u8 mShownMarkBits;
+    /* 17 */ u8 mIsVisible;
+    /* 18 */ u8 mNewMarkIndex;
+    /* 19 */ u8 mWinCount;
+    /* 1a */ u8 mBlinkRemaining;
     /* 1b */ u8 pad_1b[0x1];
 };
 
-class UnkStruct_02159b68;
+class LifeIcons;
 
-typedef BOOL (UnkStruct_02159b68::*Unk02159b68Fn)();
-typedef void (UnkStruct_02159b68::*Unk02159b68FnB)(UnkStruct_0215954c *);
+typedef BOOL (LifeIcons::*Unk02159b68Fn)();
+typedef void (LifeIcons::*Unk02159b68FnB)(PlayerPanel *);
 
 struct Unk0215cba0 {
     /* 00 */ Unk02159b68Fn mUnk_00;
     /* 08 */ Unk02159b68FnB mUnk_08;
 };
 
-class UnkStruct_02159b68 {
+class LifeIcons {
 public:
-    UnkStruct_02159b68();
-    ~UnkStruct_02159b68();
+    LifeIcons();
+    ~LifeIcons();
 
-    void func_ov052_02159b68(UnkStruct_0215954c *a);
-    void func_ov052_02159c1c(UnkStruct_0215954c *a);
-    void func_ov052_02159c6c(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159cb8();
-    void func_ov052_02159ce0(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159d2c();
-    void func_ov052_02159d58(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159d9c();
-    void func_ov052_02159db4(UnkStruct_0215954c *a);
-    BOOL func_ov052_02159ddc();
-    void func_ov052_02159e10(UnkStruct_0215954c *a);
+    void DrawIcons(PlayerPanel *a);
+    void Update(PlayerPanel *a);
+    void AdvanceLastLifeShown(PlayerPanel *a);
+    BOOL EnterLastLifeShownState();
+    void AdvanceLastLifeHidden(PlayerPanel *a);
+    BOOL EnterLastLifeHiddenState();
+    void AdvanceWhilePlayerDying(PlayerPanel *a);
+    BOOL EnterRemoveLifeState();
+    void AdvanceBlinkShown(PlayerPanel *a);
+    BOOL EnterBlinkShownState();
+    void AdvanceBlinkHidden(PlayerPanel *a);
     BOOL func_ov052_02159e54();
-    void func_ov052_02159e80(UnkStruct_0215954c *a);
-    void func_ov052_02159eb0(s32 a);
-    void func_ov052_02159f3c(UnkStruct_0215954c *a);
+    void AdvanceUntilPlayerDying(PlayerPanel *a);
+    void EnterStateByIndex(s32 a);
+    void Init(PlayerPanel *a);
 
-    /* 00 */ Unk02159b68FnB mUnk_00;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
+    /* 00 */ Unk02159b68FnB mStateFunc;
+    /* 08 */ s16 mTimer;
+    /* 0a */ u8 mShownIconBits;
+    /* 0b */ u8 mLivesRemaining;
+    /* 0c */ u8 mBlinkRemaining;
     /* 0d */ u8 pad_0d[0x3];
 };
 
-class UnkStruct_02159fd4;
+class CoinIcons;
 
-typedef void (UnkStruct_02159fd4::*Unk02159fd4Fn)(UnkStruct_0215954c *, s32);
-typedef BOOL (UnkStruct_02159fd4::*Unk02159fd4FnB)();
+typedef void (CoinIcons::*Unk02159fd4Fn)(PlayerPanel *, s32);
+typedef BOOL (CoinIcons::*Unk02159fd4FnB)();
 
 struct Unk0215cb50 {
     /* 00 */ Unk02159fd4FnB mUnk_00;
     /* 08 */ Unk02159fd4Fn mUnk_08;
 };
 
-class UnkStruct_02159fd4 {
+class CoinIcons {
 public:
-    UnkStruct_02159fd4();
-    ~UnkStruct_02159fd4();
+    CoinIcons();
+    ~CoinIcons();
 
-    void func_ov052_02159fd4(UnkStruct_0215954c *a);
-    void func_ov052_0215a120(UnkStruct_0215954c *a, s32 b);
-    void func_ov052_0215a170(UnkStruct_0215954c *a, s32 b);
-    BOOL func_ov052_0215a1d8();
-    void func_ov052_0215a2bc(UnkStruct_0215954c *a, s32 b);
-    BOOL func_ov052_0215a34c();
-    void func_ov052_0215a3ac(UnkStruct_0215954c *a, s32 b);
-    BOOL func_ov052_0215a3d4();
-    void func_ov052_0215a438(UnkStruct_0215954c *a, s32 b);
-    BOOL func_ov052_0215a47c();
-    void func_ov052_0215a4d8(UnkStruct_0215954c *a, s32 b);
-    BOOL func_ov052_0215a73c();
-    void func_ov052_0215a774(s32 a);
-    void func_ov052_0215a800(UnkStruct_0215954c *a);
-    void func_ov052_0215a8d0();
-    void func_ov052_0215a914();
+    void DrawIcons(PlayerPanel *a);
+    void Update(PlayerPanel *a, s32 b);
+    void AdvanceSlideIconsApart(PlayerPanel *a, s32 b);
+    BOOL EnterSlideIconsApartState();
+    void AdvanceSlideIconsTogether(PlayerPanel *a, s32 b);
+    BOOL EnterSlideIconsTogetherState();
+    void AdvanceBlinkShown(PlayerPanel *a, s32 b);
+    BOOL EnterBlinkShownState();
+    void AdvanceBlinkHidden(PlayerPanel *a, s32 b);
+    BOOL EnterBlinkHiddenState();
+    void AdvanceFollowCoinCount(PlayerPanel *a, s32 b);
+    BOOL EnterFollowCoinCountState();
+    void EnterStateByIndex(s32 a);
+    void Init(PlayerPanel *a);
+    void StaggerPulseAngles();
+    void ResetPulse();
 
-    /* 00 */ Unk02159fd4Fn mUnk_00;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ UnkStruct_02026014 mUnk_0c[2][5];
-    /* 34 */ UnkStruct_020030d8 mUnk_34[6];
-    /* 7c */ s16 mUnk_7c[5];
-    /* 86 */ s16 mUnk_86[5];
-    /* 90 */ s16 mUnk_90;
-    /* 92 */ u8 mUnk_92;
-    /* 93 */ u8 mUnk_93;
-    /* 94 */ u8 mUnk_94;
-    /* 95 */ u8 mUnk_95;
-    /* 96 */ u8 mUnk_96;
+    /* 00 */ Unk02159fd4Fn mStateFunc;
+    /* 08 */ s32 mRowIndex;
+    /* 0c */ UnkStruct_02026014 mIconPositions[2][5];
+    /* 34 */ UnkStruct_020030d8 mIconScales[6];
+    /* 7c */ s16 mIconOffsetX[5];
+    /* 86 */ s16 mIconOffsetPerCallX[5];
+    /* 90 */ s16 mTimer;
+    /* 92 */ u8 mShownIconBits;
+    /* 93 */ u8 mLostIconCount;
+    /* 94 */ u8 mFirstLostIconIndex;
+    /* 95 */ u8 mBlinkRemaining;
+    /* 96 */ u8 mShownCoinCount;
     /* 97 */ u8 pad_97[0x1];
     /* 98 */ u8 mUnk_98;
-    /* 99 */ u8 mUnk_99;
-    /* 9a */ u16 mUnk_9a[6];
+    /* 99 */ u8 mPulseBits;
+    /* 9a */ u16 mPulseAngles[6];
     /* a6 */ u8 pad_a6[0x2];
 };
 
-class UnkStruct_0215954c : public UnkStruct_0215aa04 {
+class PlayerPanel : public PanelSlotInfo {
 public:
-    UnkStruct_0215954c();
-    ~UnkStruct_0215954c();
+    PlayerPanel();
+    ~PlayerPanel();
 
-    void func_ov052_0215954c();
-    void func_ov052_02159560();
-    void func_ov052_02159574();
-    void func_ov052_021595a4(s32 a);
-    void func_ov052_021595f0(u8 a);
+    void HideWinMarks();
+    void StartShowingWins();
+    void Draw();
+    void Update(s32 a);
+    void Init(u8 a);
 
-    /* 04 */ UnkStruct_02159fd4 mUnk_04;
-    /* ac */ UnkStruct_02159b68 mUnk_ac;
-    /* bc */ UnkStruct_02159680 mUnk_bc;
+    /* 04 */ CoinIcons mCoinIcons;
+    /* ac */ LifeIcons mLifeIcons;
+    /* bc */ WinMarks mWinMarks;
 };
 
-class UnkStruct_0215ae64B : public EndOnFailedCreateProcess {
+class RoundScoreboard : public EndOnFailedCreateProcess {
 public:
-    UnkStruct_0215ae64B();
-    virtual ~UnkStruct_0215ae64B();
+    RoundScoreboard();
+    virtual ~RoundScoreboard();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    void func_ov052_0215ab08();
-    BOOL func_ov052_0215aca0(s32 a);
-    BOOL func_ov052_0215ad34(s32 a, s32 b);
+    void UpdateRoundWinner();
+    BOOL IsNewDeathOnLastLife(s32 a);
+    BOOL IsSecondAheadWithRandomTie(s32 a, s32 b);
 
-    /* 5c */ UnkStruct_0215954c mUnk_5c[2];
-    /* 20c */ s32 mUnk_20c;
-    /* 210 */ u8 mUnk_210[2];
+    /* 5c */ PlayerPanel mPanels[2];
+    /* 20c */ s32 mWinnerSlot;
+    /* 210 */ u8 mWasDying[2];
     /* 212 */ u8 pad_212[0x2];
 };
 
@@ -483,9 +483,9 @@ extern const u16 gEntryOffsetX[6];
 extern const u16 gEntryOffsetY[6];
 extern const u32 gLivesByLevel[3];
 
-extern s32 data_ov052_0215ca08;
+extern s32 gLastWinnerSlot;
 
-extern UnkStruct_0215ae64B *data_ov052_0215cb4c;
-extern Unk0215cb50 data_ov052_0215cb50[];
-extern Unk0215cc00 data_ov052_0215cc00[];
-extern Unk0215cba0 data_ov052_0215cba0[];
+extern RoundScoreboard *gRoundScoreboard;
+extern Unk0215cb50 gCoinIconsStateFuncs[];
+extern Unk0215cc00 gWinMarksStateFuncs[];
+extern Unk0215cba0 gLifeIconsStateFuncs[];

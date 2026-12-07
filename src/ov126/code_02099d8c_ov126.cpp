@@ -152,7 +152,7 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     MIi_CpuClear16(0x3ff, G2S_GetBG0ScrPtr(), 0x800);
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
     func_ov126_02099cbc();
-    mUnk_128.func_ov130_021370c4(data_020887f0);
+    mUnk_128.InitButtonsForSlot(data_020887f0);
     mUnk_64 = 0;
     mUnk_f8.mUnk_04 = 0;
     mUnk_f8.mUnk_08 = 0;

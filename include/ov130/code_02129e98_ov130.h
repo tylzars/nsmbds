@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_02138af8;
+class LobbyScreen;
 
-Process *func_ov130_02129e98(void);
+Process *CreateLobbyScreen(void);
