@@ -1857,7 +1857,7 @@ __sinit_code_020f6528.cpp kind:function(arm,size=0x48) addr:0x02123a3c local
 __sinit_code_020f8354.cpp kind:function(arm,size=0x44) addr:0x02123a84 local
 __sinit_code_020f9620.cpp kind:function(arm,size=0x4) addr:0x02123ac8 local
 __sinit_code_020f9a44.cpp kind:function(arm,size=0x4) addr:0x02123acc local
-__sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
+__sinit_code_020fc988.cpp kind:function(arm,size=0xec) addr:0x02123ad0 local
 .p__sinit_code_020cd5c8_ov010.cpp kind:data(word) addr:0x02123bbc local
 .p__sinit_code_020cdd1c_ov010.cpp kind:data(word) addr:0x02123bc0 local
 .p__sinit_code_020cf544_ov010.cpp kind:data(word) addr:0x02123bc4 local
@@ -1873,7 +1873,7 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 .p__sinit_code_020f8354.cpp kind:data(word) addr:0x02123bec local
 .p__sinit_code_020f9620.cpp kind:data(word) addr:0x02123bf0 local
 .p__sinit_code_020f9a44.cpp kind:data(word) addr:0x02123bf4 local
-.p__sinit_ov010_02123ad0 kind:data(word) addr:0x02123bf8
+.p__sinit_code_020fc988.cpp kind:data(word) addr:0x02123bf8 local
 @3001 kind:data(word[2]) addr:0x02123c00 local
 @2978 kind:data(any) addr:0x02123c08 local
 @2976 kind:data(any) addr:0x02123c10 local
@@ -2727,7 +2727,7 @@ data_ov010_021284a8 kind:data(word[7]) addr:0x021284a8
 data_ov010_021284c4 kind:data(word[7]) addr:0x021284c4
 _ZTV10SlotPlayer kind:data(word[73]) addr:0x021284e0
 gStartAnimationTable kind:data(word[740]) addr:0x02128604
-@4528 kind:data(any) addr:0x02129194 local
+@4528 kind:data(word[2]) addr:0x02129194 local
 @2609 kind:data(any) addr:0x0212919c local
 @2592 kind:data(any) addr:0x021291a4 local
 @2570 kind:data(any) addr:0x021291ac local
