@@ -1399,7 +1399,7 @@ _Z13func_0202584cv kind:function(arm,size=0x2c) addr:0x0202584c
 __sinit_code_02006b64.cpp kind:function(arm,size=0x38) addr:0x02025a44 local
 __sinit_code_02025a7c.cpp kind:function(arm,size=0x4) addr:0x02025a7c local
 __sinit_code_0200a234.cpp kind:function(arm,size=0x88) addr:0x02025a80 local
-__sinit_02025b08 kind:function(arm,size=0x4) addr:0x02025b08
+__sinit_code_0200a3d0.cpp kind:function(arm,size=0x4) addr:0x02025b08 local
 __sinit_code_0200ce10.cpp kind:function(arm,size=0x50) addr:0x02025b0c local
 __sinit_code_02010094.cpp kind:function(arm,size=0x40) addr:0x02025b5c local
 __sinit_code_02010c18.cpp kind:function(arm,size=0x5c) addr:0x02025b9c local
@@ -1425,7 +1425,7 @@ data_02026258 kind:data(byte[55]) addr:0x02026258
 gDefaultToonTable kind:data(word[16]) addr:0x02026290
 data_020262d0 kind:data(any) addr:0x020262d0
 data_020262dc kind:data(word[4]) addr:0x020262dc
-data_020262ec kind:data(any) addr:0x020262ec
+data_020262ec kind:data(word[8]) addr:0x020262ec
 data_0202630c kind:data(any) addr:0x0202630c
 gEntrySizes kind:data(word[6]) addr:0x02026314
 data_0202632c kind:data(any) addr:0x0202632c
@@ -1458,7 +1458,7 @@ data_02037450 kind:data(any) addr:0x02037450
 __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_code_02025a7c.cpp kind:data(word) addr:0x02039174 local
 .p__sinit_code_0200a234.cpp kind:data(word) addr:0x02039178 local
-.p__sinit_02025b08 kind:data(word) addr:0x0203917c
+.p__sinit_code_0200a3d0.cpp kind:data(word) addr:0x0203917c local
 .p__sinit_code_0200ce10.cpp kind:data(word) addr:0x02039180 local
 .p__sinit_code_02010094.cpp kind:data(word) addr:0x02039184 local
 .p__sinit_code_02010c18.cpp kind:data(word) addr:0x02039188 local

@@ -128,9 +128,9 @@ void func_0200a3d0(s32 *a, s32 b) {
     }
 }
 
-u8 data_02087630;
 u8 data_02087634;
-u16 gRepeatTimers[4];
+u8 data_02087630;
 u16 gReleasedBits[4];
+u16 gRepeatTimers[4];
 u16 gRepeatBits[4];
 Unk02087650 data_02087650[4];

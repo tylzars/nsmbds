@@ -130,7 +130,7 @@ data_02087634 kind:bss(size=0x1) addr:0x02087634
 gRepeatTimers kind:bss addr:0x02087638
 gReleasedBits kind:bss addr:0x02087640
 gRepeatBits kind:bss addr:0x02087648
-data_02087650 kind:bss addr:0x02087650
+data_02087650 kind:bss(size=0x10) addr:0x02087650
 data_02087660 kind:bss addr:0x02087660
 data_02087664 kind:bss addr:0x02087664
 data_02087668 kind:bss addr:0x02087668
@@ -145,7 +145,7 @@ data_02087688 kind:bss addr:0x02087688
 data_0208768c kind:bss addr:0x0208768c
 data_02087690 kind:bss addr:0x02087690
 data_020876a0 kind:bss addr:0x020876a0
-data_020876b0 kind:bss addr:0x020876b0
+data_020876b0 kind:bss(size=0x30) addr:0x020876b0
 gSubSecondNextIndex kind:bss(size=0x2) addr:0x020876e0
 data_020876e4 kind:bss(size=0x2) addr:0x020876e4
 data_020876e8 kind:bss(size=0x2) addr:0x020876e8

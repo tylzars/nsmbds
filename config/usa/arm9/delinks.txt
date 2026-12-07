@@ -168,6 +168,7 @@ src/main/code_0200a234.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200a3d0.cpp:
+    complete
     .text       start:0x0200a3d0 end:0x0200a6e4
     .init       start:0x02025b08 end:0x02025b0c
     .ctor       start:0x0203917c end:0x02039180
@@ -175,9 +176,10 @@ src/main/code_0200a3d0.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200a6e4.cpp:
+    complete
     .text       start:0x0200a6e4 end:0x0200aed8
-    .autobss_3  start:0x02087660 end:0x020876e0
     .rodata     start:0x020262ec end:0x0202630c
+    .autobss_3  start:0x02087660 end:0x020876e0
 
 // provisional: file name and boundaries
 src/main/code_0200aed8.cpp:
