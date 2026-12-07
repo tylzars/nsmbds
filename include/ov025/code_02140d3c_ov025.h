@@ -8,7 +8,7 @@ class UnkStruct_02140d3c;
 
 typedef BOOL (UnkStruct_02140d3c::*Unk02140d3cFn)();
 
-class UnkStruct_02140d3c : public UnkStruct_020986e0 {
+class UnkStruct_02140d3c : public ReactiveObject {
 public:
     UnkStruct_02140d3c() {}
     virtual ~UnkStruct_02140d3c();
@@ -42,4 +42,4 @@ extern const s8 data_ov025_02141534[];
 extern const s32 data_ov025_02141538[];
 extern const Unk020a47a0 data_ov025_02141550;
 
-UnkStruct_0201325c *func_ov025_0214139c(void);
+Process *func_ov025_0214139c(void);

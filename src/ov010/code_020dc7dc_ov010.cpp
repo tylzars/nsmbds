@@ -18,7 +18,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 void UnkStruct_02125c9c::NopDraw() {}
 
 void UnkStruct_02125c9c::FlushAndDraw() {
-    UnkStruct_02039208 drawPos(mUnk_5c);
+    UnkStruct_02039208 drawPos(mPos);
     drawPos.x = drawPos.x + mHalfLength;
     drawPos.x = drawPos.x & -0x1000;
     drawPos.y = drawPos.y & -0x1000;
@@ -42,10 +42,10 @@ s32 UnkStruct_02125c9c::TryInitOnCreate() {
     s32 length = lengthUnits << 16;
     s32 halfLength = length >> 1;
     mHalfLength = halfLength;
-    mUnk_5c.y = mUnk_5c.y - (heightUnits << 15);
-    mUnk_8c.x = halfLength;
-    mUnk_8c.y = 0;
-    mUnk_8c.z = 0;
+    mPos.y = mPos.y - (heightUnits << 15);
+    mCenterOffset.x = halfLength;
+    mCenterOffset.y = 0;
+    mCenterOffset.z = 0;
     mBounds.func_ov000_020ab81c(this, 0x1000, heightUnits << 15, length - 0x2000, 0x1000 - (heightUnits << 15),
                                 func_ov010_020dcbec, (Unk020abcfcFn) func_ov010_020dcb88,
                                 (Unk020abcfcFn) func_ov010_020dcb2c, 0, 0xff, 0);

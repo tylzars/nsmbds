@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL func_ov090_021832a4(void);
-UnkStruct_0201325c *func_ov090_021832bc(void);
+Process *func_ov090_021832bc(void);

@@ -433,7 +433,7 @@ public:
     /* bc */ UnkStruct_02159680 mUnk_bc;
 };
 
-class UnkStruct_0215ae64B : public UnkStruct_0203bce0 {
+class UnkStruct_0215ae64B : public EndOnFailedCreateProcess {
 public:
     UnkStruct_0215ae64B();
     virtual ~UnkStruct_0215ae64B();

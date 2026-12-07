@@ -14,7 +14,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_2c6 = 0x10;
+    mFlags = 0x10;
     Unk020f4734A recordBits = *(Unk020f4734A *) &mUnk_08;
     mHalfTileBit = 0;
     mLengthInTiles = recordBits.mLengthInTiles;
@@ -23,9 +23,9 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
     mKind = recordBits.mKind;
     mDirection = recordBits.mDirection;
     mSlotIndex = recordBits.mSlotIndex;
-    mInitialPos.x = mUnk_5c.x;
-    mInitialPos.y = mUnk_5c.y;
-    mInitialPos.z = mUnk_5c.z;
+    mInitialPos.x = mPos.x;
+    mInitialPos.y = mPos.y;
+    mInitialPos.z = mPos.z;
     s32 v2;
     if ((mLengthInTiles & 1) == 0) {
         v2 = (mLengthInTiles >> 1) << 16;
@@ -50,16 +50,16 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 14:
         case 15:
         case 16:
-            mUnk_5c.x += 0x10000;
-            mUnk_5c.y -= v2;
+            mPos.x += 0x10000;
+            mPos.y -= v2;
             mBounds.func_ov000_020ab81c(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
             v2 = (v2 >> 12) << 1;
-            mUnk_36c.mUnk_04 = v2;
-            mUnk_36c.mUnk_08 = v2;
-            mUnk_378.mUnk_04 = v2;
-            mUnk_378.mUnk_08 = v2;
+            mEndBoundsSize.mUnk_04 = v2;
+            mEndBoundsSize.mUnk_08 = v2;
+            mViewBoundsSize.mUnk_04 = v2;
+            mViewBoundsSize.mUnk_08 = v2;
             break;
         case 25:
         case 26:
@@ -78,17 +78,17 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 39:
         case 40:
         case 41:
-            mUnk_5c.x += 0x8000;
-            mUnk_5c.y -= v2;
+            mPos.x += 0x8000;
+            mPos.y -= v2;
             mBounds.func_ov000_020ab81c(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
-            mUnk_36c.mUnk_04 = v2;
-            mUnk_36c.mUnk_08 = v2;
-            mUnk_378.mUnk_04 = v2;
-            mUnk_378.mUnk_08 = v2;
+            mEndBoundsSize.mUnk_04 = v2;
+            mEndBoundsSize.mUnk_08 = v2;
+            mViewBoundsSize.mUnk_04 = v2;
+            mViewBoundsSize.mUnk_08 = v2;
             break;
         case 17:
         case 18:
@@ -98,16 +98,16 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 22:
         case 23:
         case 24:
-            mUnk_5c.x += v2;
-            mUnk_5c.y -= 0x10000;
+            mPos.x += v2;
+            mPos.y -= 0x10000;
             mBounds.func_ov000_020ab81c(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
             v2 = (v2 >> 12) << 1;
-            mUnk_36c.mUnk_04 = v2;
-            mUnk_36c.mUnk_08 = v2;
-            mUnk_378.mUnk_04 = v2;
-            mUnk_378.mUnk_08 = v2;
+            mEndBoundsSize.mUnk_04 = v2;
+            mEndBoundsSize.mUnk_08 = v2;
+            mViewBoundsSize.mUnk_04 = v2;
+            mViewBoundsSize.mUnk_08 = v2;
             break;
         case 42:
         case 43:
@@ -117,23 +117,23 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 47:
         case 48:
         case 49:
-            mUnk_5c.x += v2;
-            mUnk_5c.y -= 0x8000;
+            mPos.x += v2;
+            mPos.y -= 0x8000;
             mBounds.func_ov000_020ab81c(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
                                         (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                         0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
-            mUnk_36c.mUnk_04 = v2;
-            mUnk_36c.mUnk_08 = v2;
-            mUnk_378.mUnk_04 = v2;
-            mUnk_378.mUnk_08 = v2;
+            mEndBoundsSize.mUnk_04 = v2;
+            mEndBoundsSize.mUnk_08 = v2;
+            mViewBoundsSize.mUnk_04 = v2;
+            mViewBoundsSize.mUnk_08 = v2;
             break;
     }
-    mHomePos.x = mUnk_5c.x;
-    mHomePos.y = mUnk_5c.y;
-    mHomePos.z = mUnk_5c.z;
-    mUnk_9c.mUnk_08 = 0;
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
+    mRotation.mUnk_08 = 0;
     u16 kindIndex = mKind;
     s32 shapeBits;
     if (kindIndex > 16) {
@@ -227,13 +227,13 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
 
 s32 UnkStruct_021270c8::Release() {
     mBounds.func_ov000_020ab350();
-    mUnk_120.func_ov000_020a4658();
+    mCollider.func_ov000_020a4658();
     return 1;
 }
 
-void UnkStruct_021270c8::RequestEndOnEvent(UnkStruct_020986e0 *a) {
+void UnkStruct_021270c8::RequestEndOnEvent(ReactiveObject *a) {
     mBounds.func_ov000_020ab350();
-    mUnk_120.func_ov000_020a4658();
+    mCollider.func_ov000_020a4658();
     this->RequestEnd();
 }
 

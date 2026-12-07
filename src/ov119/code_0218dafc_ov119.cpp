@@ -10,7 +10,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov119_0218df84(void) {
+Process *func_ov119_0218df84(void) {
     return new UnkStruct_0218e194;
 }
 
@@ -56,14 +56,14 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3f4.TryStartOnPath(mUnk_08 & 0xf, &mUnk_424, &mUnk_cc, &mUnk_b4, 0, 0);
-    mUnk_5c.x = mUnk_424.x;
-    mUnk_5c.y = mUnk_424.y;
-    mUnk_5c.z = mUnk_424.z;
+    mUnk_3f4.TryStartOnPath(mUnk_08 & 0xf, &mUnk_424, &mVelocity, &mMoveSpeed, 0, 0);
+    mPos.x = mUnk_424.x;
+    mPos.y = mUnk_424.y;
+    mPos.z = mUnk_424.z;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_9c.mUnk_06 = data_ov000_020c4ec8[0];
+    mRotation.mUnk_06 = data_ov000_020c4ec8[0];
     mWaveKind = 3;
     mWaveCount = 0;
     mWaveAnglePerFrame = 0;
@@ -98,21 +98,21 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
         if (i != 0) {
             mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
             mSegmentPos[i].y = GetHomeY(mSegmentPos[i].x);
-            mSegmentPos[i].z = mUnk_5c.z;
+            mSegmentPos[i].z = mPos.z;
         } else {
-            mSegmentPos[i].x = mUnk_5c.x;
-            mSegmentPos[i].y = mUnk_5c.y;
-            mSegmentPos[i].z = mUnk_5c.z;
+            mSegmentPos[i].x = mPos.x;
+            mSegmentPos[i].y = mPos.y;
+            mSegmentPos[i].z = mPos.z;
             mSegmentPos[i].x += 0x2000;
         }
         mPrevSegmentPos[i].x = mSegmentPos[i].x;
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
-        UnkStruct_02039208 v2 = ComputeVectorDifference((UnkStruct_02039208 *) &mSegmentPos[i], &mUnk_5c);
+        UnkStruct_02039208 v2 = ComputeVectorDifference((UnkStruct_02039208 *) &mSegmentPos[i], &mPos);
         mUnk_3034[i].x = v2.x;
         mUnk_3034[i].y = v2.y;
         mUnk_3034[i].z = v2.z;
     }
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return TRUE;
 }

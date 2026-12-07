@@ -17,19 +17,19 @@ static UnkStruct_020c2fd8 sUnk_020c2fd8;
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_020a11a8::UnkStruct_020a11a8() {
+ColliderObject::ColliderObject() {
     mUnk_1d0.mUnk_24 = &mUnk_288;
     mUnk_288.InitOwner(this, 0);
     mUnk_288.mUnk_18 = &mUnk_1d0;
     mUnk_2bc = 0;
-    mUnk_2bf = 0;
+    mPushedSideBits = 0;
 }
 
-UnkStruct_020a11a8::~UnkStruct_020a11a8() {
-    mUnk_120.func_ov000_020a4658();
+ColliderObject::~ColliderObject() {
+    mCollider.func_ov000_020a4658();
 }
 
-s32 UnkStruct_020a11a8::TryPassExecuteGate() {
+s32 ColliderObject::TryPassExecuteGate() {
     mUnk_2c0 = 0;
     if (UnkStruct_020a0edc::TryPassExecuteGate() == 0) {
         return 0;
@@ -43,9 +43,9 @@ s32 UnkStruct_020a11a8::TryPassExecuteGate() {
     return 1;
 }
 
-void UnkStruct_020a11a8::ProcessExecuteResult(s32 b) {
-    if ((u8) (data_ov000_020ca850 & mUnk_11f) == 0) {
-        mUnk_120.func_ov000_020a4714();
+void ColliderObject::ProcessExecuteResult(s32 b) {
+    if ((u8) (data_ov000_020ca850 & mGroupMask) == 0) {
+        mCollider.func_ov000_020a4714();
         if (mEndRequested == 0) {
             func_ov000_020ab9ac(&mUnk_1d0);
             mUnk_288.func_0201d730();

@@ -20,14 +20,14 @@ class UnkStruct_0217895c;
 typedef BOOL (UnkStruct_0217895c::*Unk0217895cFn)();
 extern Unk0217895cFn data_ov066_02178c20;
 
-class UnkStruct_0217895c : public UnkStruct_020986e0 {
+class UnkStruct_0217895c : public ReactiveObject {
 public:
     virtual ~UnkStruct_0217895c() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     void func_ov066_02175a7c();
     BOOL func_ov066_02175b64();
-    void func_ov066_02175d78(UnkStruct_020986e0 *a);
+    void func_ov066_02175d78(ReactiveObject *a);
     void func_ov066_02175d8c(SlotPlayer *a, s32 b);
     Unk0209bf10B *func_ov066_02175e28(SlotPlayer *a);
     BOOL func_ov066_02175ec4(SlotPlayer *a);
@@ -35,8 +35,8 @@ public:
     BOOL SetCurrentFunc(Unk0217895cFn *a);
 
     /* 3f4 */ Unk0217895cFn *mCurrentFuncEntry;
-    /* 3f8 */ UnkStruct_020986e0 *mUnk_3f8;
-    /* 3fc */ UnkStruct_020986e0 *mUnk_3fc;
+    /* 3f8 */ ReactiveObject *mUnk_3f8;
+    /* 3fc */ ReactiveObject *mUnk_3fc;
     /* 400 */ s32 mUnk_400;
     /* 404 */ s32 mUnk_404;
     /* 408 */ u16 mUnk_408;
@@ -58,7 +58,7 @@ typedef BOOL (UnkStruct_02178b04::*Unk02178b04Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02178b04 : public UnkStruct_020986e0 {
+class UnkStruct_02178b04 : public ReactiveObject {
 public:
     UnkStruct_02178b04() {}
     virtual ~UnkStruct_02178b04() {}
@@ -75,7 +75,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov066_02176198();
     SlotPlayer *func_ov066_02176930(s32 a, s32 *b, s32 *c);
     BOOL func_ov066_02177260(s32 a);
@@ -83,7 +83,7 @@ public:
     BOOL func_ov066_021779e4();
     void func_ov066_02177a40();
     BOOL func_ov066_02177ac8(s32 a);
-    void func_ov066_02177cfc(UnkStruct_020986e0 *a);
+    void func_ov066_02177cfc(ReactiveObject *a);
     BOOL func_ov066_02177dc8(s32 a);
     void func_ov066_02177fd8(s32 a);
     BOOL func_ov066_02178088(s32 a);

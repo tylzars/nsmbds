@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadPakkunFiles(void);
-UnkStruct_0201325c *func_ov081_0217b588(void);
-UnkStruct_0201325c *func_ov081_0217b5e0(void);
+Process *func_ov081_0217b588(void);
+Process *func_ov081_0217b5e0(void);

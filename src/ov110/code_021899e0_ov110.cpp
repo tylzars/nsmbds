@@ -30,7 +30,7 @@ Unk0218a814Fn data_ov110_0218a958 = &WAwa::func_ov110_02189efc;
 Unk0218a814Fn data_ov110_0218a950 = &WAwa::func_ov110_02189e78;
 Unk0218a814Fn data_ov110_0218a948 = &WAwa::func_ov110_02189de0;
 
-UnkStruct_0201325c *func_ov110_0218a69c(void) {
+Process *func_ov110_0218a69c(void) {
     return new WAwa();
 }
 
@@ -59,22 +59,22 @@ void WAwa::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void WAwa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void WAwa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     UnkStruct_020a0edc *v1 = a->mUnk_04;
-    UnkStruct_02039208 *v10 = &v1->mUnk_5c;
+    UnkStruct_02039208 *v10 = &v1->mPos;
     UnkStruct_02039208 v2 = *v10;
-    UnkStruct_02039208 *v11 = &b->mUnk_5c;
+    UnkStruct_02039208 *v11 = &b->mPos;
     UnkStruct_02039208 v3 = *v11;
-    UnkStruct_02039208 *v13 = &b->mUnk_8c;
+    UnkStruct_02039208 *v13 = &b->mCenterOffset;
     UnkStruct_02039208 v4 = *v13;
-    UnkStruct_02039208 *v12 = &v1->mUnk_8c;
+    UnkStruct_02039208 *v12 = &v1->mCenterOffset;
     UnkStruct_02039208 v5 = *v12;
     UnkStruct_02039208 v6 = ((Unk02045bdcFn) ComputeVectorDifference)(((Unk02045bdcFn) ComputeVectorSum)(v2, v5),
                                                                       ((Unk02045bdcFn) ComputeVectorSum)(v3, v4));
     v6.z = 0;
     v6 = func_ov000_02098814(v6);
     v6.MultiplyInPlace(0x1700);
-    s32 v9 = b->mUnk_11e;
+    s32 v9 = b->mOwnerSlot;
     mUnk_4d3[v9] = v9;
     mUnk_4ca[v9] = 4;
     mUnk_4a4[v9].mUnk_04 = -v6.x;
@@ -87,9 +87,9 @@ void WAwa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b
 }
 
 void WAwa::ReactToPowerThreeContact() {
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     func_02022244(v1);
-    UnkStruct_020986e0::ReactToPowerThreeContact();
+    ReactiveObject::ReactToPowerThreeContact();
 }
 
 void WAwa::ReactToStomp() {}
@@ -107,10 +107,10 @@ void WAwa::func_ov110_0218a2ec(s32 a) {
     }
     if (mUnk_4ca[a] != 0) {
         SlotPlayer *v1 = GetObjectBySlot(mUnk_4d3[a]);
-        v1->mUnk_b4 = mUnk_4a4[a].mUnk_04;
-        v1->mUnk_cc.y = mUnk_4a4[a].mUnk_08;
+        v1->mMoveSpeed = mUnk_4a4[a].mUnk_04;
+        v1->mVelocity.y = mUnk_4a4[a].mUnk_08;
         mUnk_4ce[a] = a;
-        StartSoundId(0x15e, &mUnk_5c);
+        StartSoundId(0x15e, &mPos);
     } else {
         mUnk_4d3[a] = -1;
         mUnk_4ca[a] = 0;
@@ -236,12 +236,12 @@ BOOL WAwa::func_ov110_02189efc() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_120.func_ov000_020a4658();
+        mCollider.func_ov000_020a4658();
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
     } else if (v1 == -1) {
-        mUnk_11d = 0;
+        mVisible = 0;
     } else {
         mScale.x -= 0x400;
         if (mScale.x <= 0) {
@@ -268,12 +268,12 @@ BOOL WAwa::func_ov110_02189de0() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_11d = 1;
+        mVisible = 1;
         mScale.x = 0;
         mScale.y = 0;
         mScale.z = 0;
     } else if (v1 == -1) {
-        mUnk_120.func_ov000_020a46bc();
+        mCollider.func_ov000_020a46bc();
     } else {
         mScale.x += 0x400;
         if (mScale.x >= 0x1000) {
@@ -296,31 +296,31 @@ s32 WAwa::TryInitOnCreate() {
     }
     u32 v1 = mUnk_08;
     u32 v2 = v1 >> 4;
-    mUnk_5c.z = 0x80000;
+    mPos.z = 0x80000;
     u32 v3 = v1 & 0xf;
     v2 &= 0xf;
     if (v2 != 0) {
         if (v3 != 0) {
-            mUnk_5c.x += v2 << 13;
+            mPos.x += v2 << 13;
         } else {
-            mUnk_5c.x -= v2 << 13;
+            mPos.x -= v2 << 13;
         }
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_120.func_ov000_020a47a0(this, &data_ov110_0218a724, 0);
-    mUnk_120.mUnk_aa = 1;
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &data_ov110_0218a724, 0);
+    mCollider.mUnk_aa = 1;
+    mCollider.func_ov000_020a46bc();
     mUnk_484.mUnk_04 = 0;
     mUnk_484.mUnk_08 = 0;
     mUnk_490.mUnk_04 = 0;
     mUnk_490.mUnk_08 = 0;
     mUnk_49d = 0xff;
     mUnk_49c = 0;
-    mUnk_8c.x = 0;
-    mUnk_8c.y = 0;
-    mUnk_8c.z = 0;
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0;
+    mCenterOffset.z = 0;
     mUnk_4ce[0] = -1;
     mUnk_4ce[1] = -1;
     if (data_ov000_020ca2a4.mUnk_00 != 0 && (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
@@ -338,11 +338,11 @@ BOOL WAwa::AdvanceNormalState() {
 }
 
 s32 WAwa::DrawObject() {
-    UnkStruct_02039208 v1(mUnk_5c);
-    UnkStruct_020391f8 v2 = mUnk_9c;
-    mUnk_35c.x = mScale.x;
-    mUnk_35c.y = mScale.y;
-    mUnk_35c.z = mScale.z;
+    UnkStruct_02039208 v1(mPos);
+    UnkStruct_020391f8 v2 = mRotation;
+    mDrawScale.x = mScale.x;
+    mDrawScale.y = mScale.y;
+    mDrawScale.z = mScale.z;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
@@ -350,7 +350,7 @@ s32 WAwa::DrawObject() {
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     UnkStruct_02019948 *p = &mUnk_3f4;
-    p->DrawWithScale(&mUnk_35c);
+    p->DrawWithScale(&mDrawScale);
     return 1;
 }
 

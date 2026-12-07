@@ -14,15 +14,15 @@ const Unk02132f54 data_ov020_02132f54[] = {
 
 Unk0204c9a4W data_ov020_021332f4 = {{func_ov020_02132984, 0xb1, 0xd8}, LoadFileAndResetNextZIndex};
 
-UnkStruct_0201325c *func_ov020_02132984() {
+Process *func_ov020_02132984() {
     return new UnkStruct_02133308;
 }
 
 s32 UnkStruct_02133308::TryInitOnCreate() {
     s32 g = 0;
     u32 h;
-    mUnk_11d = 0;
-    mUnk_3b4 = 1;
+    mVisible = 0;
+    mPendingReactions = 1;
     u32 a = mUnk_08;
     u32 b = (a & 0x10000000) >> 28;
     u32 c = (a & 0x30000) >> 16;
@@ -31,10 +31,10 @@ s32 UnkStruct_02133308::TryInitOnCreate() {
     mUnk_3f4 = p;
     mTimer = 0x80;
     UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
+    v1.x = mPos.x;
+    v1.y = mPos.y;
     h = *((volatile u32 *) (&data_ov020_02132f34[c].mUnk_00));
-    v1.z = mUnk_5c.z;
+    v1.z = mPos.z;
     const Unk02132f54 *d = &data_ov020_02132f54[p->mUnk_04];
     s32 e = d->mUnk_08 << 7;
     s32 f = d->mUnk_0c << 7;
@@ -62,7 +62,7 @@ BOOL UnkStruct_02133308::AdvanceNormalState() {
         u32 a = mUnk_3f4->mUnk_00;
         u32 b = mUnk_3fa;
         mTimer = 0x80;
-        func_ov000_020a0b64(0xb2, a | (b << 28), &mUnk_5c, 0, 0, 0);
+        func_ov000_020a0b64(0xb2, a | (b << 28), &mPos, 0, 0, 0);
     }
     return TRUE;
 }

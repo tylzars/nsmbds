@@ -12,7 +12,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0204c9a4W data_ov025_02141a50 = {{func_ov025_0213f044, 0x12d, 0x111}, LoadObjWakameFiles};
 
-UnkStruct_0201325c *func_ov025_0213f044(void) {
+Process *func_ov025_0213f044(void) {
     return new ObjWakame;
 }
 
@@ -41,7 +41,7 @@ s32 ObjWakame::TryInitOnCreate() {
     mUnk_4ac.mUnk_08 = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
-    mUnk_5c.z = -0x180000;
+    mPos.z = -0x180000;
     mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
     return TRUE;
 }

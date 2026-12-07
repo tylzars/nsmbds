@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadFingerFiles(void);
-UnkStruct_0201325c *func_ov071_02177c84(void);
+Process *func_ov071_02177c84(void);

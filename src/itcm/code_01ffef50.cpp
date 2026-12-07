@@ -179,7 +179,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
                         v = 0;
                     }
                 } else if (mOwner != 0) {
-                    if (-mOwner->mUnk_6c.y > l) {
+                    if (-mOwner->mPrevPos.y > l) {
                         v = 0;
                     }
                 }

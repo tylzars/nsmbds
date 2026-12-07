@@ -51,7 +51,7 @@ public:
 class UnkStruct_021270c8;
 typedef BOOL (UnkStruct_021270c8::*Unk021270c8Fn)(s32);
 
-class UnkStruct_021270c8 : public UnkStruct_020986e0 {
+class UnkStruct_021270c8 : public ReactiveObject {
 public:
     virtual ~UnkStruct_021270c8();
     virtual s32 TryInitOnCreate();
@@ -59,7 +59,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
+    virtual void RequestEndOnEvent(ReactiveObject *a);
     BOOL AdvanceMoveAndShorten(s32 a);
     BOOL AdvanceEndTimerAlternateOffset(s32 a);
     BOOL AdvanceRotateAndAccelerate(s32 a);

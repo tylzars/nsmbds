@@ -110,7 +110,7 @@ s32 UnkStruct_020e9b98::AdvanceOnExecute() {
 
 inline UnkStruct_020e9b98::~UnkStruct_020e9b98() {}
 
-Unk0204c9a4V data_ov008_020e9b88 = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020de0d8, 0xc, 0x13};
+Unk0204c9a4V data_ov008_020e9b88 = {(Process * (*) (void) ) func_ov008_020de0d8, 0xc, 0x13};
 
 u32 data_ov008_020e9b80[2] = {0x6c, 0x70};
 u32 data_ov008_020e9b78[2] = {5, 0x39};

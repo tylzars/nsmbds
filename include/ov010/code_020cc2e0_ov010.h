@@ -135,6 +135,5 @@ public:
     /* 0ea */ u8 mFinished;
 };
 
-
 UnkStruct_020391e8 *WriteCurveFromControlPoints(UnkStruct_020391e8 *firstPoint, UnkStruct_020391e8 *controlEnd,
                                                 UnkStruct_020391e8 *out, s32 count, s32 step);

@@ -22,7 +22,7 @@ Unk0204c9a4W data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, LoadKurum
 
 UnkStruct_02185d68::UnkStruct_02185d68() {}
 
-UnkStruct_0201325c *func_ov096_02186bf8(void) {
+Process *func_ov096_02186bf8(void) {
     return new Kuruma4();
 }
 
@@ -50,8 +50,8 @@ void Kuruma4::func_ov096_02186ab8() {
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
         v1->mUnk_00.SetupFromArgs(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
-        s32 v3 = mUnk_5c.y;
-        s32 v4 = mUnk_5c.x;
+        s32 v3 = mPos.y;
+        s32 v4 = mPos.x;
         v1->mUnk_70.mUnk_04 = v4;
         v1->mUnk_70.mUnk_08 = v3;
         v1->mUnk_7c.mUnk_04 = v1->mUnk_70.mUnk_04;
@@ -86,7 +86,7 @@ void Kuruma4::DrawAtEachRoundedPosition() {
         UnkStruct_02039208 v2;
         v2.x = v1->mUnk_70.mUnk_04;
         v2.y = v1->mUnk_70.mUnk_08;
-        v2.z = mUnk_5c.z;
+        v2.z = mPos.z;
         v2.x = v2.x & -0x1000;
         v2.y = v2.y & -0x1000;
         G3_LoadMtx43(&data_02085b20);
@@ -108,8 +108,8 @@ void Kuruma4::func_ov096_02186888() {
         v1 += 0x4000;
         v2->mUnk_00.mUnk_58.mUnk_04 = v2->mUnk_70.mUnk_04;
         v2->mUnk_00.mUnk_58.mUnk_08 = v2->mUnk_70.mUnk_08;
-        v2->mUnk_70.mUnk_04 = v2->mUnk_70.mUnk_04 + mUnk_5c.x;
-        v2->mUnk_70.mUnk_08 = v2->mUnk_70.mUnk_08 + mUnk_5c.y;
+        v2->mUnk_70.mUnk_04 = v2->mUnk_70.mUnk_04 + mPos.x;
+        v2->mUnk_70.mUnk_08 = v2->mUnk_70.mUnk_08 + mPos.y;
         v2->mUnk_88 = v4;
         v2++;
     } while (v2 < v3);
@@ -131,7 +131,7 @@ BOOL Kuruma4::func_ov096_021867f0(s16 *a) {
     do {
         Unk0201b0e8B *v3 = v1->mUnk_00.mUnk_10;
         while (v3 != 0) {
-            if (v3->mUnk_04->mUnk_11c == 1) {
+            if (v3->mUnk_04->mGroup == 1) {
                 *a = v1->mUnk_88;
                 return TRUE;
             }
@@ -166,7 +166,7 @@ void Kuruma4::func_ov096_02186690() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        s32 v5 = mUnk_5c.z;
+        s32 v5 = mPos.z;
         UnkStruct_02039208 v3(v1->mUnk_70.mUnk_04, v1->mUnk_70.mUnk_08 - 0x8000, v5);
         UnkStruct_02039208 v4(v1->mUnk_7c.mUnk_04, v1->mUnk_7c.mUnk_08 - 0x8000, v5);
         v3.func_ov000_0209c590(&v4, 1, 1);
@@ -198,7 +198,7 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
     DrawAtEachRoundedPosition();
     {
-        UnkStruct_02039208 v1 = mUnk_5c;
+        UnkStruct_02039208 v1 = mPos;
         v1.z = v1.z - 0x400;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
@@ -300,14 +300,14 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_5c.x = mUnk_76c.x;
-        mUnk_5c.y = mUnk_76c.y;
-        mUnk_5c.z = mUnk_76c.z;
+        mPos.x = mUnk_76c.x;
+        mPos.y = mUnk_76c.y;
+        mPos.z = mUnk_76c.z;
         mUnk_780 = -0x1000;
         mUnk_782 = 0;
         if (mUnk_785 != 0) {
             {
-                UnkStruct_020391e8 v2(mUnk_5c.x, mUnk_5c.y);
+                UnkStruct_020391e8 v2(mPos.x, mPos.y);
                 mUnk_6f8.InitAtPosWithSpeed(&v2, 0, 1);
             }
             mUnk_6f8.StartOnLeftTileOrFall();
@@ -318,7 +318,7 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
         if (mUnk_77c != 0 && (gFlags & mUnk_334) == 0) {
             SetCurrentFunc(&Kuruma4::func_ov096_021861d4, 0);
         } else {
-            UnkStruct_02039208 v3 = mUnk_5c;
+            UnkStruct_02039208 v3 = mPos;
             s16 v4 = mUnk_780;
             u8 v5 = mUnk_785;
             func_ov096_0218626c();
@@ -330,21 +330,21 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
             mUnk_780 = mUnk_780 + mUnk_782;
             s32 v6 = -mUnk_782 << 3;
             if (v5 == 0) {
-                mUnk_5c.x = mUnk_5c.x + v6;
+                mPos.x = mPos.x + v6;
             } else {
                 mUnk_6f8.SetSpeedWithDirection(v6);
                 mUnk_6f8.AdvanceUnlessStopped();
                 UnkStruct_020030d8 v7 = mUnk_6f8.GetPos();
-                mUnk_5c.x = v7.mUnk_04;
-                mUnk_5c.y = v7.mUnk_08;
+                mPos.x = v7.mUnk_04;
+                mPos.y = v7.mUnk_08;
             }
             func_ov096_02186888();
             if (func_ov096_02186734() != 0) {
                 mUnk_780 = v4;
                 mUnk_782 = 0;
-                mUnk_5c.x = v3.x;
-                mUnk_5c.y = v3.y;
-                mUnk_5c.z = v3.z;
+                mPos.x = v3.x;
+                mPos.y = v3.y;
+                mPos.z = v3.z;
                 func_ov096_02186888();
                 if (v5 != 0) {
                     UnkStruct_020391e8 v8(v3.x, v3.y);
@@ -366,9 +366,9 @@ s32 Kuruma4::TryInitOnCreate() {
         return FALSE;
     }
     mKurumaLiftNsbtx.SetupWithFlipBits(0);
-    mUnk_76c.x = mUnk_5c.x;
-    mUnk_76c.y = mUnk_5c.y;
-    mUnk_76c.z = mUnk_5c.z;
+    mUnk_76c.x = mPos.x;
+    mUnk_76c.y = mPos.y;
+    mUnk_76c.z = mPos.z;
     mUnk_780 = -0x1000;
     mUnk_782 = 0;
     func_ov096_02186ab8();

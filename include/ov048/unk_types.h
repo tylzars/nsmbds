@@ -20,7 +20,7 @@ extern const s32 data_ov048_02148740[25];
 extern const Unk020a47a0 data_ov048_02148704;
 extern Unk02148a5cFn data_ov048_02148b80;
 
-class UnkStruct_021487fc : public UnkStruct_020986e0 {
+class UnkStruct_021487fc : public ReactiveObject {
 public:
     UnkStruct_021487fc() {}
     virtual ~UnkStruct_021487fc() {}
@@ -54,7 +54,7 @@ public:
     /* 5a3 */ u8 pad_5a3;
 };
 
-class BalanceA : public UnkStruct_020986e0 {
+class BalanceA : public ReactiveObject {
 public:
     BalanceA() {}
     virtual ~BalanceA() {}
@@ -82,7 +82,7 @@ public:
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02148a5c : public UnkStruct_020986e0 {
+class UnkStruct_02148a5c : public ReactiveObject {
 public:
     UnkStruct_02148a5c() {}
     virtual ~UnkStruct_02148a5c() {}
@@ -92,7 +92,7 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov048_02147fd0();
     void func_ov048_02148238();
     BOOL func_ov048_021482ec(s32 a);

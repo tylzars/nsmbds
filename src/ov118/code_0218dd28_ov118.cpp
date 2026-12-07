@@ -69,7 +69,7 @@ void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391
     reg_G3_END_VTXS = 0;
 }
 
-UnkStruct_0201325c *func_ov118_0218ecbc(void) {
+Process *func_ov118_0218ecbc(void) {
     return new WTurntable;
 }
 
@@ -85,8 +85,8 @@ s32 WTurntable::Release() {
 
 BOOL WTurntable::AdvanceNormalState() {
     AdvanceState();
-    s32 v1 = mJointPos.x - mUnk_5c.x;
-    s32 v2 = mJointPos.y - mUnk_5c.y;
+    s32 v1 = mJointPos.x - mPos.x;
+    s32 v2 = mJointPos.y - mPos.y;
     if (mState != 3) {
         mUnk_484.SetupFromArgs(this, v1, v2, -0x1000, 0x10000, -0x10000, 0, 0, 0);
         mUnk_484.AddToList();
@@ -110,21 +110,21 @@ void WTurntable::AdvanceState0() {
         if (mUnk_5d4 != 0) {
             mUnk_528 = v3;
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
-            mUnk_11f = mUnk_11f & ~4;
+            mGroupMask = mGroupMask & ~4;
             SetState(1);
             if (mUnk_5db == 0) {
-                if ((mUnk_2bd & 1) == 0) {
+                if ((mFacing & 1) == 0) {
                     mUnk_5cc = v1;
                 } else {
                     mUnk_5cc = -(mUnk_484.mUnk_6c + v1);
                 }
-            } else if (func_ov000_0209acd4(this, &mUnk_5c) != 0) {
+            } else if (func_ov000_0209acd4(this, &mPos) != 0) {
                 mUnk_5cc = -v1;
             } else {
                 mUnk_5cc = v1;
             }
-            UnkStruct_02039208 *v4 = &v3->mUnk_5c;
-            UnkStruct_020391f8 *v5 = &(v3)->mUnk_9c;
+            UnkStruct_02039208 *v4 = &v3->mPos;
+            UnkStruct_020391f8 *v5 = &(v3)->mRotation;
             mTargetPos.x = v4->x;
             mTargetPos.y = v4->y;
             mTargetPos.z = v4->z;
@@ -142,7 +142,7 @@ void WTurntable::AdvanceState0() {
 }
 
 static inline BOOL func_ov118_0218e288_inline(SlotPlayer *a) {
-    if (a->mUnk_11c == 1) {
+    if (a->mGroup == 1) {
         return FALSE;
     }
     return TRUE;
@@ -196,7 +196,7 @@ void WTurntable::AdvanceState1And3() {
         if (mStepTimer != 0) {
             return;
         }
-        StartSoundId(10, &mUnk_5c);
+        StartSoundId(10, &mPos);
         mStep = 30;
         return;
     }
@@ -208,28 +208,28 @@ void WTurntable::AdvanceState1And3() {
         }
         mNode2Angle.mUnk_08 = -0x4000;
         mNode3Angle.mUnk_08 = 0;
-        StartSoundId(10, &mUnk_5c);
+        StartSoundId(10, &mPos);
         mStep = 30;
         return;
     }
     if (mUnk_5da >= 0) {
-        mTargetAngle.mUnk_06 = mTargetAngle.mUnk_06 + gAnglePerFrameBySide[mUnk_2bd];
+        mTargetAngle.mUnk_06 = mTargetAngle.mUnk_06 + gAnglePerFrameBySide[mFacing];
     }
-    mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + gAnglePerFrameBySide[mUnk_2bd];
+    mRotation.mUnk_06 = mRotation.mUnk_06 + gAnglePerFrameBySide[mFacing];
     mFlipTimer = mFlipTimer - 1;
     if (mFlipTimer == 0) {
         v1 = 1;
     }
     if (v1 != 0) {
-        mUnk_2bd = mUnk_2bd ^ 1;
-        mUnk_9c.mUnk_06 = gAngleBySide[mUnk_2bd];
+        mFacing = mFacing ^ 1;
+        mRotation.mUnk_06 = gAngleBySide[mFacing];
         if (mUnk_5da >= 0) {
-            mUnk_528->mUnk_2bd = mUnk_528->mUnk_2bd ^ 1;
+            mUnk_528->mFacing = mUnk_528->mFacing ^ 1;
             mUnk_528->EnterDefaultAction();
         }
         if (mUnk_5da == 0) {
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 4;
-            mUnk_11f = mUnk_11f | 4;
+            mGroupMask = mGroupMask | 4;
             SetState(2);
         } else {
             SetState(0);
@@ -245,8 +245,8 @@ void WTurntable::AdvanceState1And3() {
     mTargetPos.y = mJointPos.y;
     mTargetPos.x = mJointPos.x;
     mTargetPos.z =
-        (s32) ((s64) mUnk_5cc * data_02080304[((u16) mUnk_9c.mUnk_06 >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
-    mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mUnk_9c.mUnk_06), &mTargetAngle, &mTargetPos);
+        (s32) ((s64) mUnk_5cc * data_02080304[((u16) mRotation.mUnk_06 >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
+    mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mUnk_06), &mTargetAngle, &mTargetPos);
 }
 
 void WTurntable::EnterState2() {
@@ -265,18 +265,18 @@ void WTurntable::AdvanceState2() {
             if (mUnk_5d4 != 0) {
                 mUnk_528 = v4;
                 if (mUnk_5db == 0) {
-                    if ((mUnk_2bd & 1) == 0) {
+                    if ((mFacing & 1) == 0) {
                         mUnk_5cc = v1;
                     } else {
                         mUnk_5cc = -(mUnk_484.mUnk_6c + v1);
                     }
-                } else if (func_ov000_0209acd4(this, &mUnk_5c) != 0) {
+                } else if (func_ov000_0209acd4(this, &mPos) != 0) {
                     mUnk_5cc = v1;
                 } else {
                     mUnk_5cc = -v1;
                 }
-                UnkStruct_02039208 *v5 = &v4->mUnk_5c;
-                UnkStruct_020391f8 *v6 = &(v4)->mUnk_9c;
+                UnkStruct_02039208 *v5 = &v4->mPos;
+                UnkStruct_020391f8 *v6 = &(v4)->mRotation;
                 mTargetPos.x = v5->x;
                 mTargetPos.y = v5->y;
                 mTargetPos.z = v5->z;
@@ -342,10 +342,10 @@ SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
                 }
             } else if (outValue != 0) {
                 UnkStruct_020391e8 v3;
-                UnkStruct_02039208 *v5 = &object->mUnk_5c;
+                UnkStruct_02039208 *v5 = &object->mPos;
                 UnkStruct_02039208 v4 = *v5;
-                v3.mUnk_04 = v4.x - mUnk_5c.x;
-                v3.mUnk_08 = v4.y - mUnk_5c.y;
+                v3.mUnk_04 = v4.x - mPos.x;
+                v3.mUnk_08 = v4.y - mPos.y;
                 *outValue = v3.ComputeLength();
             }
             return object;
@@ -394,8 +394,8 @@ void WTurntable::ComputeJointPos() {
 }
 
 s32 WTurntable::DrawObject() {
-    UnkStruct_02039208 v1 = mUnk_5c;
-    UnkStruct_020391f8 v2 = mUnk_9c;
+    UnkStruct_02039208 v1 = mPos;
+    UnkStruct_020391f8 v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
@@ -417,21 +417,21 @@ s32 WTurntable::TryInitOnCreate() {
     mNode3Angle.mUnk_04 = 0;
     mNode3Angle.mUnk_06 = 0;
     mNode3Angle.mUnk_08 = 0;
-    mUnk_5c.z = 0xc0000;
+    mPos.z = 0xc0000;
     Unk0218ff00A v1 = *(Unk0218ff00A *) &mUnk_08;
     mUnk_5d4 = 1;
     SetState(0);
-    mUnk_5c.x = mUnk_5c.x + 0x8000;
-    mUnk_2bd = (u8) v1.mUnk_14 & 1;
-    mUnk_9c.mUnk_06 = gAngleBySide[mUnk_2bd];
-    mUnk_9c.mUnk_08 = 0;
+    mPos.x = mPos.x + 0x8000;
+    mFacing = (u8) v1.mUnk_14 & 1;
+    mRotation.mUnk_06 = gAngleBySide[mFacing];
+    mRotation.mUnk_08 = 0;
     mUnk_484.SetupFromArgs(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
     mUnk_484.AddToList();
-    mUnk_3b4 = 1;
-    mUnk_36c.mUnk_04 = 0x200;
-    mUnk_36c.mUnk_08 = 0x200;
-    mUnk_378.mUnk_04 = 0x200;
-    mUnk_378.mUnk_08 = 0x200;
+    mPendingReactions = 1;
+    mEndBoundsSize.mUnk_04 = 0x200;
+    mEndBoundsSize.mUnk_08 = 0x200;
+    mViewBoundsSize.mUnk_04 = 0x200;
+    mViewBoundsSize.mUnk_08 = 0x200;
     return TRUE;
 }
 

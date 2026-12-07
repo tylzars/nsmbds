@@ -50,7 +50,7 @@ struct Unk021251f8 {
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
-void func_ov010_020d9cf0(UnkStruct_ov010_02125228 *self, UnkStruct_020986e0 *a);
+void func_ov010_020d9cf0(UnkStruct_ov010_02125228 *self, ReactiveObject *a);
 
 extern Unk02125228Fn data_ov010_021293dc;
 extern Unk02125228Fn data_ov010_021293e4;

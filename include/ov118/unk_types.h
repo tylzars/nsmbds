@@ -18,7 +18,7 @@ class SlotPlayer;
 typedef BOOL (UnkStruct_0218fc44::*Unk0218fc44Fn)(s32);
 typedef BOOL (SavageLift::*Unk0218fd9cFn)(s32);
 
-class UnkStruct_0218fc44 : public UnkStruct_020986e0 {
+class UnkStruct_0218fc44 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0218fc44() {}
     virtual s32 TryInitOnCreate();
@@ -42,7 +42,7 @@ public:
     /* 3ff */ s8 mPrevBitSet;
 };
 
-class SavageLift : public UnkStruct_020986e0 {
+class SavageLift : public ReactiveObject {
 public:
     SavageLift() {}
     virtual ~SavageLift() {}
@@ -99,7 +99,7 @@ struct Unk0218ff00A {
     u32 mUnk_1c : 4;
 };
 
-class WTurntable : public UnkStruct_020986e0 {
+class WTurntable : public ReactiveObject {
 public:
     WTurntable() {}
     virtual ~WTurntable() {}
@@ -187,7 +187,7 @@ struct Unk0218f0ac {
     /* 1e */ u8 pad_1e[2];
 };
 
-class UnkStruct_02190048 : public UnkStruct_020986e0 {
+class UnkStruct_02190048 : public ReactiveObject {
 public:
     UnkStruct_02190048() {}
     virtual s32 TryInitOnCreate();

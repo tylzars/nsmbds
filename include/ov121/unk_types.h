@@ -7,7 +7,7 @@
 class IronBall;
 typedef BOOL (IronBall::*Unk0218dfbcFn)();
 
-class IronBall : public UnkStruct_020986e0 {
+class IronBall : public ReactiveObject {
 public:
     virtual ~IronBall() {}
     virtual s32 TryInitOnCreate();
@@ -41,7 +41,7 @@ public:
 class BigIronBall;
 typedef BOOL (BigIronBall::*Unk0218e0e4Fn)();
 
-class BigIronBall : public UnkStruct_020986e0 {
+class BigIronBall : public ReactiveObject {
 public:
     virtual ~BigIronBall() {}
     virtual s32 TryInitOnCreate();
@@ -69,7 +69,7 @@ public:
     /* 4a6 */ u8 pad_4a6[2];
 };
 
-class UnkStruct_0218e204 : public UnkStruct_020986e0 {
+class UnkStruct_0218e204 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0218e204() {}
     virtual s32 TryInitOnCreate();

@@ -15,7 +15,7 @@ u32 data_01ffd1a0[2] = { 0x24, 1 };
 u32 data_01ffd198[2] = { 0x20, 1 };
 u32 data_01ffd1c0[2] = { 0x2c, 1 };
 
-s32 func_01ffd524(UnkStruct_0201325c *a, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
+s32 func_01ffd524(Process *a, Unk01ffd524FnA second, Unk01ffd524FnA first, Unk01ffd524FnB apply) {
     s32 value;
     s32 state;
 
@@ -36,31 +36,31 @@ s32 func_01ffd524(UnkStruct_0201325c *a, Unk01ffd524FnA second, Unk01ffd524FnA f
     return value;
 }
 
-s32 UnkStruct_0201325c::AdvanceOnExecute() {
+s32 Process::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::TryPassExecuteGate() {
+s32 Process::TryPassExecuteGate() {
     if (mEndRequested != 0 || (mGateBlockFlags & 2)) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_0201325c::ProcessExecuteResult(s32 a) {}
+void Process::ProcessExecuteResult(s32 a) {}
 
-s32 UnkStruct_0201325c::DrawObject() {
+s32 Process::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::TryPassDrawGate() {
+s32 Process::TryPassDrawGate() {
     if (mEndRequested != 0 || (mGateBlockFlags & 8)) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_0201325c::ProcessDrawResult(s32 a) {}
+void Process::ProcessDrawResult(s32 a) {}
 
 static inline BOOL func_01ffd290_inline(u8 a) {
     BOOL result;
@@ -88,10 +88,10 @@ static inline BOOL func_01ffd290_inline5(const Unk0204d2acB *a) {
     return copy->mUnk_0e != copy->mUnk_0c;
 }
 
-s32 UnkStruct_0201325c::func_01ffd290() {
-    UnkStruct_0201325c *peer;
-    Unk0204d2acN *node;
-    u8 flags;
+s32 Process::AdvanceListMembership() {
+    Process *parent;
+    Unk0204d2acN *childLinks;
+    u8 parentFlags;
     Unk0204d2acB *listB;
     Unk0204d2acB *listA;
     u32 changedA;
@@ -100,64 +100,64 @@ s32 UnkStruct_0201325c::func_01ffd290() {
     switch (mEndRequested) {
         default:
             mEndRequested = 0;
-            if (func_01ffd290_inline(mUnk_0e)) {
-                func_02043920(&data_0208fb18, &mUnk_14.mUnk_14);
-                func_02043920(&data_0208fb38, &mUnk_14.mUnk_24);
+            if (func_01ffd290_inline(mLifecycleState)) {
+                func_02043920(&data_0208fb18, &mLinks.mUnk_14);
+                func_02043920(&data_0208fb38, &mLinks.mUnk_24);
             } else {
-                func_02043920(&data_0208fb48, &mUnk_14.mUnk_14);
+                func_02043920(&data_0208fb48, &mLinks.mUnk_14);
             }
-            func_020438b0(&data_0208fb28, &mUnk_14.mUnk_14);
-            mUnk_0e = 2;
-            node = (Unk0204d2acN *) mUnk_14.mUnk_04;
-            if (node != 0) {
+            func_020438b0(&data_0208fb28, &mLinks.mUnk_14);
+            mLifecycleState = 2;
+            childLinks = (Unk0204d2acN *) mLinks.mUnk_04;
+            if (childLinks != 0) {
                 do {
-                    node->mUnk_10->RequestEnd();
-                    node = (Unk0204d2acN *) node->mUnk_0c;
-                } while (node != 0);
+                    childLinks->mUnk_10->RequestEnd();
+                    childLinks = (Unk0204d2acN *) childLinks->mUnk_0c;
+                } while (childLinks != 0);
             }
             break;
 
         case 0:
-            peer = func_0204d078();
-            if (peer != 0) {
-                flags = peer->mGateBlockFlags;
-                if (flags & 1 || flags & 2) {
+            parent = GetParent();
+            if (parent != 0) {
+                parentFlags = parent->mGateBlockFlags;
+                if (parentFlags & 1 || parentFlags & 2) {
                     mGateBlockFlags |= 2;
                 } else if (*((vu8 *) &mGateBlockFlags) & 2) {
                     mGateBlockFlags &= ~2;
                 }
-                flags = peer->mGateBlockFlags;
-                if (flags & 4 || flags & 8) {
+                parentFlags = parent->mGateBlockFlags;
+                if (parentFlags & 4 || parentFlags & 8) {
                     mGateBlockFlags |= 8;
                 } else if (mGateBlockFlags & 8) {
                     i = *((volatile u8 *) (&mGateBlockFlags));
                     mGateBlockFlags = i & ~8;
                 }
             }
-            if (mUnk_0e == 1 ? TRUE : FALSE) {
-                changedA = func_01ffd290_inline5(&mUnk_14.mUnk_14);
+            if (mLifecycleState == 1 ? TRUE : FALSE) {
+                changedA = func_01ffd290_inline5(&mLinks.mUnk_14);
                 if (changedA) {
-                    func_02043920(&data_0208fb18, &mUnk_14.mUnk_14);
-                    listA = &mUnk_14.mUnk_14;
+                    func_02043920(&data_0208fb18, &mLinks.mUnk_14);
+                    listA = &mLinks.mUnk_14;
                     listA->mUnk_0c = listA->mUnk_0e;
-                    data_0208fb18.func_0204d4e4(&mUnk_14.mUnk_14);
+                    data_0208fb18.func_0204d4e4(&mLinks.mUnk_14);
                 }
-                changedB = func_01ffd290_inline5(&mUnk_14.mUnk_24);
+                changedB = func_01ffd290_inline5(&mLinks.mUnk_24);
                 if (changedB) {
-                    func_02043920(&data_0208fb38, &mUnk_14.mUnk_24);
-                    listB = &mUnk_14.mUnk_24;
+                    func_02043920(&data_0208fb38, &mLinks.mUnk_24);
+                    listB = &mLinks.mUnk_24;
                     listB->mUnk_0c = listB->mUnk_0e;
-                    data_0208fb38.func_0204d4e4(&mUnk_14.mUnk_24);
+                    data_0208fb38.func_0204d4e4(&mLinks.mUnk_24);
                 }
-            } else if (!(func_01ffd290_inline2(mUnk_0e))) {
-                if (mUnk_11 != 0) {
-                    mUnk_11 = 0;
-                    func_020438e8(&data_0208fb48, &mUnk_14.mUnk_14);
-                } else if (mUnk_10 != 0) {
-                    mUnk_10 = 0;
-                    data_0208fb18.func_0204d4e4(&mUnk_14.mUnk_14);
-                    data_0208fb38.func_0204d4e4(&mUnk_14.mUnk_24);
-                    mUnk_0e = 1;
+            } else if (!(func_01ffd290_inline2(mLifecycleState))) {
+                if (mQueuePending != 0) {
+                    mQueuePending = 0;
+                    func_020438e8(&data_0208fb48, &mLinks.mUnk_14);
+                } else if (mJoinPending != 0) {
+                    mJoinPending = 0;
+                    data_0208fb18.func_0204d4e4(&mLinks.mUnk_14);
+                    data_0208fb38.func_0204d4e4(&mLinks.mUnk_24);
+                    mLifecycleState = 1;
                 }
             }
             break;
@@ -166,13 +166,13 @@ s32 UnkStruct_0201325c::func_01ffd290() {
     return 1;
 }
 
-void func_01ffd22c(void *a) {
-    func_01ffd524((UnkStruct_0201325c *) a, *(Unk01ffd524FnA *) data_01ffd1b0, *(Unk01ffd524FnA *) data_01ffd1b8,
+void RunExecutePass(void *process) {
+    func_01ffd524((Process *) process, *(Unk01ffd524FnA *) data_01ffd1b0, *(Unk01ffd524FnA *) data_01ffd1b8,
                   *(Unk01ffd524FnB *) data_01ffd198);
 }
 
-void func_01ffd1c8(void *a) {
-    func_01ffd524((UnkStruct_0201325c *) a, *(Unk01ffd524FnA *) data_01ffd1a0, *(Unk01ffd524FnA *) data_01ffd1a8,
+void RunDrawPass(void *process) {
+    func_01ffd524((Process *) process, *(Unk01ffd524FnA *) data_01ffd1a0, *(Unk01ffd524FnA *) data_01ffd1a8,
                   *(Unk01ffd524FnB *) data_01ffd1c0);
 }
 

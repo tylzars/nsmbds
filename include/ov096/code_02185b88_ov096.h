@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadKuruma4FilesAndResetNextZIndex(void);
-UnkStruct_0201325c *func_ov096_02186bf8(void);
+Process *func_ov096_02186bf8(void);

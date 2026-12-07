@@ -5,7 +5,7 @@
 
 class UnkStruct_02126b90;
 
-class UnkStruct_02126bf4 : public UnkStruct_020986e0 {
+class UnkStruct_02126bf4 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02126bf4() {}
 };

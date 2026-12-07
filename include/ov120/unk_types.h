@@ -26,7 +26,7 @@ public:
 
 class UnkStruct_020a4820;
 
-class ITestKui : public UnkStruct_020986e0 {
+class ITestKui : public ReactiveObject {
 public:
     ITestKui() {}
     virtual ~ITestKui() {}

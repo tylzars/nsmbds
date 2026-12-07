@@ -23,7 +23,7 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void func_v67();
     BOOL func_ov067_02175cfc();
     BOOL func_ov067_02176150();

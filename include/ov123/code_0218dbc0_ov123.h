@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
-UnkStruct_0201325c *func_ov123_0218efec(void);
+Process *func_ov123_0218efec(void);

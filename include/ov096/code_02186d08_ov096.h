@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadBarrelNsbmd(void);
-UnkStruct_0201325c *func_ov096_02187e7c(void);
+Process *func_ov096_02187e7c(void);

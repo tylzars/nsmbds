@@ -46,7 +46,7 @@ static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov118_0218cf00(void) {
+Process *func_ov118_0218cf00(void) {
     return new UnkStruct_0218fc44;
 }
 
@@ -55,7 +55,7 @@ void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (v1->mEnabled == 0) {
         return;
     }
-    if (b->mUnk_04->mUnk_11c != 1) {
+    if (b->mUnk_04->mGroup != 1) {
         return;
     }
     if (GetSlotCount() == 1) {
@@ -122,9 +122,9 @@ BOOL UnkStruct_0218fc44::EnableOnSecondStep(s32 a) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         UnkStruct_02039208 v2;
-        v2.x = mUnk_5c.x;
-        v2.y = mUnk_5c.y + 0x18000;
-        v2.z = mUnk_5c.z;
+        v2.x = mPos.x;
+        v2.y = mPos.y + 0x18000;
+        v2.z = mPos.z;
         func_02022244(v2);
         SetCurrentFunc(func_ov118_0218c7c0_inline5(), 0);
         mEnabled = 1;
@@ -138,9 +138,9 @@ BOOL UnkStruct_0218fc44::DisableOnSecondStep(s32 a) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         UnkStruct_02039208 v2;
-        v2.x = mUnk_5c.x;
-        v2.y = mUnk_5c.y + 0x18000;
-        v2.z = mUnk_5c.z;
+        v2.x = mPos.x;
+        v2.y = mPos.y + 0x18000;
+        v2.z = mPos.z;
         func_02022244(v2);
         SetCurrentFunc(func_ov118_0218c7c0_inline4(), 0);
         mEnabled = 0;
@@ -150,18 +150,18 @@ BOOL UnkStruct_0218fc44::DisableOnSecondStep(s32 a) {
 
 void UnkStruct_0218fc44::func_ov118_0218cae4() {
     u32 v1 = mUnk_08;
-    SlotPlayer *v2 = func_ov000_020a3d68(&mUnk_120);
+    SlotPlayer *v2 = func_ov000_020a3d68(&mCollider);
     SetFlatItemIndexAndEntryId(v1 & 0xff, (v1 >> 8) & 0xff);
-    SetSlotEntryById(gEntryId, v2->mUnk_11e);
-    v2->StartApproachTargetPosAndColor(&mUnk_5c);
+    SetSlotEntryById(gEntryId, v2->mOwnerSlot);
+    v2->StartApproachTargetPosAndColor(&mPos);
 }
 
 s32 UnkStruct_0218fc44::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_120.func_ov000_020a47a0(this, &data_ov118_0218fa70, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &data_ov118_0218fa70, 0);
+    mCollider.func_ov000_020a46bc();
     if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         mBitSet = 1;
         mPrevBitSet = 1;
@@ -205,7 +205,7 @@ s32 UnkStruct_0218fc44::DrawObject() {
         UnkStruct_020391e8 v1;
         v1.mUnk_04 = 0x1000;
         v1.mUnk_08 = 0x1000;
-        AddMainOamEntriesScrolled(data_ov054_0216f710, mUnk_5c.x, mUnk_5c.y, 0x10, 0, 5, &v1, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov054_0216f710, mPos.x, mPos.y, 0x10, 0, 5, &v1, 0, 0, 0);
     }
     return TRUE;
 }

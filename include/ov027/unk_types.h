@@ -12,7 +12,7 @@ typedef BOOL (Basabasa::*Unk0213cd2cFn)();
 class UnkStruct_020a4820;
 
 // Basabasa is a Japanese word for the sound of flapping.
-class Basabasa : public UnkStruct_020986e0 {
+class Basabasa : public ReactiveObject {
 public:
     Basabasa() {}
     virtual ~Basabasa() {}
@@ -21,8 +21,8 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    BOOL func_ov027_0213bff8(UnkStruct_020986e0 *a);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    BOOL func_ov027_0213bff8(ReactiveObject *a);
     BOOL func_ov027_0213c4fc();
     BOOL func_ov027_0213c5a0();
     BOOL func_ov027_0213c73c();

@@ -98,7 +98,7 @@ BOOL Character::TryInitModelAndAnimation() {
     if (data_ov128_0210438c != 0) {
         data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
     }
-    if (IsEqual(data_0208b61c->mUnk_0c, 0x15a)) {
+    if (IsEqual(data_0208b61c->mKindNumber, 0x15a)) {
         NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x7fff);
         NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, 0x210);
     }

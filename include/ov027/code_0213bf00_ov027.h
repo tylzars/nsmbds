@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadBasabasaFiles(void);
-UnkStruct_0201325c *func_ov027_0213cc28(void);
+Process *func_ov027_0213cc28(void);

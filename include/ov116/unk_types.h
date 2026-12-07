@@ -43,7 +43,7 @@ public:
     /* 18 */ TexParams mUnk_18;
 };
 
-class UnkStruct_0218efd4 : public UnkStruct_020986e0 {
+class UnkStruct_0218efd4 : public ReactiveObject {
 public:
     UnkStruct_0218efd4() {}
     virtual ~UnkStruct_0218efd4() {}
@@ -81,7 +81,7 @@ public:
     /* 1ce5 */ u8 pad_1ce5[3];
 };
 
-class UnkStruct_0218f17c : public UnkStruct_020986e0 {
+class UnkStruct_0218f17c : public ReactiveObject {
 public:
     UnkStruct_0218f17c() {}
     virtual ~UnkStruct_0218f17c() {}
@@ -90,7 +90,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov116_0218dd6c(s32 a);
     BOOL func_ov116_0218ddc4(s32 a);
     BOOL func_ov116_0218e058(s32 a);

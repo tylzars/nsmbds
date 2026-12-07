@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadSwingNsbmd(void);
-UnkStruct_0201325c *func_ov088_0217e9e4(void);
+Process *func_ov088_0217e9e4(void);

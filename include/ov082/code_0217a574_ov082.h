@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadGabonFilesAndIYukidamaNsbmd(void);
-UnkStruct_0201325c *func_ov082_0217b7ec(void);
+Process *func_ov082_0217b7ec(void);

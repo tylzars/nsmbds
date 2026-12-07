@@ -3,10 +3,10 @@
 #include "types.h"
 
 struct NNSG3dRS;
-class UnkStruct_0201325c;
+class Process;
 
 void AllKindsWriteNodeRotationY(NNSG3dRS *a);
 BOOL AllKindsLoadFilesAndTexPlttBase(void);
-UnkStruct_0201325c *func_ov056_02173b70(void);
-UnkStruct_0201325c *func_ov056_02173bd8(void);
-UnkStruct_0201325c *func_ov056_02173c40(void);
+Process *func_ov056_02173b70(void);
+Process *func_ov056_02173bd8(void);
+Process *func_ov056_02173c40(void);

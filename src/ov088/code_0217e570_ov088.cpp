@@ -31,7 +31,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0204c9a4W data_ov088_02182050 = {{func_ov088_0217e9e4, 0xe4, 0xbf}, LoadSwingNsbmd};
 
-UnkStruct_0201325c *func_ov088_0217e9e4(void) {
+Process *func_ov088_0217e9e4(void) {
     return new Swing();
 }
 
@@ -50,10 +50,10 @@ s32 Swing::TryInitOnCreate() {
     mUnk_4f4 = v1.mUnk_18 << 10;
     mUnk_4fa = v1.mUnk_14 << 6;
     mUnk_4f8 = (u16) (v1.mUnk_10 << 12) + mUnk_4fa * data_02088bd8;
-    mUnk_9c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mUnk_9c.mUnk_08, 0, &mScale);
+    mRotation.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
+    mUnk_484.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mUnk_08, 0, &mScale);
     mUnk_484.AddToList();
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return TRUE;
 }
 
@@ -69,8 +69,8 @@ s32 Swing::Release() {
 void Swing::NotifyEndRequested() {}
 
 s32 Swing::DrawObject() {
-    UnkStruct_02039208 v1 = mUnk_5c;
-    UnkStruct_020391f8 v2 = mUnk_9c;
+    UnkStruct_02039208 v1 = mPos;
+    UnkStruct_020391f8 v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
@@ -83,8 +83,8 @@ s32 Swing::DrawObject() {
 
 BOOL Swing::AdvanceNormalState() {
     mUnk_4f8 = mUnk_4f8 + mUnk_4fa;
-    mUnk_9c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.mAngle = mUnk_9c.mUnk_08;
+    mRotation.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
+    mUnk_484.mAngle = mRotation.mUnk_08;
     mUnk_484.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;

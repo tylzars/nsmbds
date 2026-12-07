@@ -17,7 +17,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov086_0217e324(void) {
+Process *func_ov086_0217e324(void) {
     return new UnkStruct_0217eb74;
 }
 
@@ -68,7 +68,7 @@ void UnkStruct_0217eb74::func_ov086_0217e0dc() {
     UnkStruct_020030e8 *v1 = mUnk_4b8;
     UnkStruct_020030e8 *v3 = v1 + 3;
     do {
-        UnkStruct_02039208 v2 = mUnk_5c;
+        UnkStruct_02039208 v2 = mPos;
         v2.x = v2.x + v1->mUnk_58.mUnk_04;
         v2.y = v2.y + v1->mUnk_58.mUnk_08;
         v2.x = v2.x & -0x1000;
@@ -117,12 +117,12 @@ void UnkStruct_0217eb74::func_ov086_0217df4c() {
         Unk0201b0e8B *v3 = v2->mUnk_10;
         while (v3 != 0) {
             SlotPlayer *v4 = (SlotPlayer *) v3->mUnk_04;
-            if (v4->mUnk_11c == 1) {
+            if (v4->mGroup == 1) {
                 s32 v5 = 0x1c000;
                 if ((v4)->mPower == 3) {
                     v5 = v5 + 0x40000;
                 }
-                if (v2->mUnk_58.mUnk_08 + mUnk_5c.y < v1 - v5) {
+                if (v2->mUnk_58.mUnk_08 + mPos.y < v1 - v5) {
                     v4->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                 }
             }
@@ -172,7 +172,7 @@ s32 UnkStruct_0217eb74::DrawObject() {
     NNS_G3dGeFlushBuffer();
     func_ov086_0217e0dc();
     {
-        UnkStruct_02003080 v1 = *&mUnk_5c;
+        UnkStruct_02003080 v1 = *&mPos;
         v1.z = v1.z - 0x800;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }

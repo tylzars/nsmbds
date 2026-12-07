@@ -24,10 +24,10 @@ struct Unk02136f18 {
     void func_ov019_02136f18();
     void func_ov019_02136f2c(s32 a, s32 b);
     void func_ov019_02136f38(s32 a);
-    void func_ov019_02136f58(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d, s32 e, s8 f);
+    void func_ov019_02136f58(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, s8 f);
     BOOL func_ov019_02136d7c();
 
-    /* 00 */ UnkStruct_020986e0 *mUnk_00;
+    /* 00 */ ReactiveObject *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -49,7 +49,7 @@ struct Unk0213746cC {
 class SlotPlayer;
 class UnkStruct_020a4820;
 
-class UnkStruct_0213746c : public UnkStruct_020986e0 {
+class UnkStruct_0213746c : public ReactiveObject {
 public:
     UnkStruct_0213746c();
     virtual ~UnkStruct_0213746c();
@@ -67,7 +67,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
     void ResetFogTable();
     void func_ov019_021309b8();
@@ -225,7 +225,7 @@ extern const s32 data_ov019_021370b4[];
 extern const s32 data_ov019_0213712c[];
 extern const Vec3 data_ov019_02137144;
 
-class UnkStruct_0201325c;
+class Process;
 
 extern Unk0213746cFnB data_ov019_02137580[];
 extern const Unk020a47a0 data_ov019_021371a4;
@@ -251,7 +251,7 @@ extern const s32 data_ov019_02137150[];
 extern const s32 data_ov019_02137160[];
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);
-class UnkStruct_0201325c;
+class Process;
 
 extern const s16 data_ov019_02137190[][2];
 
@@ -275,7 +275,7 @@ void func_ov019_021306fc(UnkStruct_0213746c *a, SlotPlayer *b);
 void func_ov019_021310f0(NNSG3dRS *a);
 void func_ov019_021311b4(NNSG3dJntAnmResult *a, UnkStruct_02003070 *b);
 void func_ov019_021311f8(NNSG3dJntAnmResult *a, Unk0213746cC *b);
-UnkStruct_0201325c *func_ov019_02137010();
+Process *func_ov019_02137010();
 void func_ov019_0212f99c(UnkStruct_0213746c *a, SlotPlayer *b);
 void func_ov019_0212fb74(UnkStruct_0213746c *a, SlotPlayer *b);
 void func_ov019_0212ff78(UnkStruct_0213746c *a, SlotPlayer *b);

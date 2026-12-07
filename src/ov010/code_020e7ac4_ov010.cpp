@@ -115,9 +115,9 @@ BOOL ModelProjectile::ApplySecondKindContact() {
 }
 
 void func_ov010_020e7ac4(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
-    UnkStruct_020986e0 *otherOwner = (UnkStruct_020986e0 *) other->mUnk_04;
-    if (otherOwner->mUnk_11c == 2) {
-        if (otherOwner->mUnk_0c == 0x59) {
+    ReactiveObject *otherOwner = (ReactiveObject *) other->mUnk_04;
+    if (otherOwner->mGroup == 2) {
+        if (otherOwner->mKindNumber == 0x59) {
             self->mUnk_9c = 1;
         }
     }

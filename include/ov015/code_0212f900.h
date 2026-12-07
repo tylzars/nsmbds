@@ -18,10 +18,10 @@ typedef void (BossPackun::*Unk0213473cFn)(s32);
 class UnkStruct_020a4820;
 
 // BossPackun: packun is the Japanese name of the Piranha Plant.
-class BossPackun : public UnkStruct_020986e0 {
+class BossPackun : public ReactiveObject {
 public:
     static void *operator new(unsigned long size) {
-        return UnkStruct_0201325c::operator new(size);
+        return Process::operator new(size);
     }
     BossPackun() {}
     virtual ~BossPackun() {}
@@ -32,7 +32,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void RefreshNodePositions();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetCallbackUser(void *a);
@@ -134,4 +134,3 @@ void ApplyJointRotations(NNSG3dRS *renderState);
 extern const Unk020a47a0 gBossPackunColliderParams;
 extern const Vec3 gBoundsAnchorOffset;
 extern u32 data_ov000_020ca8c0;
-

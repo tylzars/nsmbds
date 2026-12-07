@@ -31,7 +31,7 @@ struct Unk02123d58 {
     /* 08 */ u32 mUnk_08;
 };
 
-class UnkStruct_020ce83c : public UnkStruct_020986e0 {
+class UnkStruct_020ce83c : public ReactiveObject {
 public:
     UnkStruct_020ce83c() {}
     virtual ~UnkStruct_020ce83c() {}
@@ -47,7 +47,7 @@ public:
     /* 49e */ u8 pad_49e[2];
 };
 
-class UnkStruct_020cee34 : public UnkStruct_020986e0 {
+class UnkStruct_020cee34 : public ReactiveObject {
 public:
     UnkStruct_020cee34();
     virtual ~UnkStruct_020cee34();

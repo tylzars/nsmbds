@@ -25,8 +25,8 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
@@ -105,7 +105,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void RefreshNodePositionsAfterDraw();
     void func_ov056_02174d98();
     void func_ov056_02174de4(s32 a);

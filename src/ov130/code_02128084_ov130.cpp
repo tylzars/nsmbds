@@ -176,6 +176,6 @@ s16 data_ov130_02138a30[2][2] = {
     {384, 116},
 };
 
-Unk0204c9a4V data_ov130_02138a28 = {(UnkStruct_0201325c * (*) (void) ) func_ov130_021287f8, 0x14d, 0x14d};
+Unk0204c9a4V data_ov130_02138a28 = {(Process * (*) (void) ) func_ov130_021287f8, 0x14d, 0x14d};
 
 const u16 data_ov130_02137c28[2] = {0x7e, 0x80};

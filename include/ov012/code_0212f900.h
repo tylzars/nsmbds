@@ -102,4 +102,4 @@ extern TileMapView *data_ov000_020cad40;
 void func_ov012_0213085c(void);
 void func_ov012_02130860(void);
 BOOL func_ov012_02130864(void);
-UnkStruct_0201325c *func_ov012_021308cc(void);
+Process *func_ov012_021308cc(void);

@@ -24,7 +24,7 @@ public:
     virtual ~UnkStruct_0214a9b4() {}
 };
 
-class ObjRotCannon : public UnkStruct_020986e0 {
+class ObjRotCannon : public ReactiveObject {
 public:
     ObjRotCannon() {}
     virtual ~ObjRotCannon();
@@ -62,8 +62,8 @@ public:
     /* 714 */ s8 mCurrentFuncSteps[8];
 };
 
-UnkStruct_0201325c *func_ov042_0214a8f8();
-UnkStruct_0201325c *func_ov042_0214a95c();
+Process *func_ov042_0214a8f8();
+Process *func_ov042_0214a95c();
 void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject);
 void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject);
 

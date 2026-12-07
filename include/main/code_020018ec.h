@@ -268,14 +268,14 @@ public:
     /* 0x7d */ u8 pad_7d[3];
 };
 
-class UnkStruct_0203bce0 : public UnkStruct_0201325c {
+class EndOnFailedCreateProcess : public Process {
 public:
-    UnkStruct_0203bce0() {}
-    virtual ~UnkStruct_0203bce0() {}
+    EndOnFailedCreateProcess() {}
+    virtual ~EndOnFailedCreateProcess() {}
     virtual void ProcessCreateResult(s32 a);
 };
 
-class UnkStruct_020137b8 : public UnkStruct_0203bce0 {
+class UnkStruct_020137b8 : public EndOnFailedCreateProcess {
 public:
     UnkStruct_020137b8();
     virtual ~UnkStruct_020137b8();

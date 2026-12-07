@@ -18,4 +18,4 @@ public:
     /* 6c */ s32 mSecondIndex;
 };
 
-UnkStruct_0201325c *func_ov006_020cc59c(void);
+Process *func_ov006_020cc59c(void);

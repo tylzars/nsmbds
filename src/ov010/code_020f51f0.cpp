@@ -41,13 +41,13 @@ BOOL UnkStruct_021270c8::SetCurrentFunc(Unk021270c8Fn newFunc, s32 handlerArg) {
 
 BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
-        mUnk_cc.y = 0x6000;
+        mVelocity.y = 0x6000;
         mAcceleration.y = 0x400;
         if (mDirection == 0) {
-            mUnk_cc.x = 0x7000;
+            mVelocity.x = 0x7000;
             mAcceleration.x = -0x100;
         } else {
-            mUnk_cc.x = -0x7000;
+            mVelocity.x = -0x7000;
             mAcceleration.x = 0x100;
         }
         if (mSlotIndex <= 1) {
@@ -69,19 +69,19 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
     } else if (mCurrentFuncStep != -1) {
         if (mKind == 1 || mKind == 26) {
             if (mDirection == 0) {
-                mUnk_9c.mUnk_08 += 0x800;
+                mRotation.mUnk_08 += 0x800;
             } else {
-                mUnk_9c.mUnk_08 -= 0x800;
+                mRotation.mUnk_08 -= 0x800;
             }
         } else {
             if (mDirection == 0) {
-                mUnk_9c.mUnk_08 -= 0x800;
+                mRotation.mUnk_08 -= 0x800;
             } else {
-                mUnk_9c.mUnk_08 += 0x800;
+                mRotation.mUnk_08 += 0x800;
             }
         }
-        mUnk_cc.x += mAcceleration.x;
-        mUnk_cc.y -= mAcceleration.y;
+        mVelocity.x += mAcceleration.x;
+        mVelocity.y -= mAcceleration.y;
         AdvancePositionByAngle();
     }
     RequestEndIfOutOfBounds(0);
@@ -90,17 +90,17 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
 
 BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
-        mUnk_120.func_ov000_020a47a0(this, &data_ov010_02122568, 0);
+        mCollider.func_ov000_020a47a0(this, &data_ov010_02122568, 0);
         mEndTimer = 0xb4;
-        StartSoundId(0x89, &mUnk_5c);
+        StartSoundId(0x89, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mUnk_120.func_ov000_020a4658();
+        mCollider.func_ov000_020a4658();
     } else {
         mEndTimer = mEndTimer - 1;
         if (mEndTimer == 0) {
             func_ov000_020a4970(mInitialPos.x, mInitialPos.y, (u8) mLengthInTiles, mKind, mSetIndex);
-            mUnk_5c.x = mHomePos.x;
+            mPos.x = mHomePos.x;
             RequestEndAndAdjustEntry(1);
         } else if ((mEndTimer & 2) != 0) {
             mDrawOffsetX = 0x2000;
@@ -122,16 +122,16 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
     } else {
         switch (mDirection) {
             case 0:
-                distance = mUnk_5c.x - mHomePos.x;
+                distance = mPos.x - mHomePos.x;
                 break;
             case 1:
-                distance = mHomePos.x - mUnk_5c.x;
+                distance = mHomePos.x - mPos.x;
                 break;
             case 2:
-                distance = mHomePos.y - mUnk_5c.y;
+                distance = mHomePos.y - mPos.y;
                 break;
             case 3:
-                distance = mUnk_5c.y - mHomePos.y;
+                distance = mPos.y - mHomePos.y;
                 break;
         }
         if (distance >= (mOffsetTileCount << 15)) {
@@ -168,23 +168,23 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
             if ((u8) (mBounds.mUnk_6a & 1) == 0) {
                 switch (mDirection) {
                     case 0:
-                        mUnk_5c.x += 0x1000;
+                        mPos.x += 0x1000;
                         break;
                     case 1:
-                        mUnk_5c.x -= 0x1000;
+                        mPos.x -= 0x1000;
                         break;
                     case 2:
-                        mUnk_5c.y -= 0x1000;
+                        mPos.y -= 0x1000;
                         break;
                     case 3:
-                        mUnk_5c.y += 0x1000;
+                        mPos.y += 0x1000;
                         break;
                 }
                 if (mDirection < 2) {
                     mShortenAmount = mShortenAmount + 1;
                     mPartQuadBar.mLength = (mLengthInTiles << 16) - (mShortenAmount << 12);
                 } else {
-                    mShortenAmount = mHomePos.y - mUnk_5c.y;
+                    mShortenAmount = mHomePos.y - mPos.y;
                     mPartQuadBar.mLength = (mLengthInTiles << 16) - mShortenAmount;
                 }
             }

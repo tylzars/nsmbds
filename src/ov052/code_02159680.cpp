@@ -34,7 +34,7 @@ static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *a) {
     return a->mUnk_7a9 == 5;
 }
 
-UnkStruct_0201325c *func_ov052_0215aebc(void) {
+Process *func_ov052_0215aebc(void) {
     return new UnkStruct_0215ae64B();
 }
 

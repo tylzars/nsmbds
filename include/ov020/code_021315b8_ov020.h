@@ -14,5 +14,5 @@ extern OamSourceEntry *data_ov052_0215c43c;
 
 void LoadNinePartQuadFiles(void);
 
-UnkStruct_0201325c *func_ov020_021326ec(void);
-UnkStruct_0201325c *func_ov020_02132718(void);
+Process *func_ov020_021326ec(void);
+Process *func_ov020_02132718(void);

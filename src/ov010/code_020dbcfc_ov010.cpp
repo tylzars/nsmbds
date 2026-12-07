@@ -52,7 +52,7 @@ BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     } else if (step == -1) {
         mOffsetX = 0;
         mVelocityX = 0;
-        mUnk_2bd = mStartLimitIndex;
+        mFacing = mStartLimitIndex;
         ((UnkStruct_02132378 *) this)->StartScaleWave();
     } else if ((gFlags & mUnk_334) != 0) {
         SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
@@ -76,7 +76,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
         mCurrentFuncStep = step + 1;
         mLine.AddToList();
     } else if (step != -1) {
-        fromIndex = mUnk_2bd & 1;
+        fromIndex = mFacing & 1;
         currentOffset = mOffsetX;
         maxSpeed = mMaxSpeed;
         toIndex = (fromIndex + 1) & 1;
@@ -100,7 +100,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
         if (currentOffset >= toLimit) {
             horizontalStep = 0;
             currentOffset = toLimit;
-            mUnk_2bd = toIndex;
+            mFacing = toIndex;
         }
         if (fromIndex != 0) {
             horizontalStep = -horizontalStep;
@@ -141,15 +141,15 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     mOverlapBox.mUnk_08 = halfLength;
     mOverlapBox.mUnk_0c = 0x8000;
     mOffsetX = 0;
-    mUnk_8c.x = halfLength;
-    mUnk_8c.y = 0;
-    mUnk_8c.z = 0;
+    mCenterOffset.x = halfLength;
+    mCenterOffset.y = 0;
+    mCenterOffset.z = 0;
     mLine.SetupFromArgs(this, halfLength, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
     mLine.AddToList();
     s32 limitUnits = (params & 0xf00) >> 8;
     u32 startLimitIndex = (params & 0x10000) >> 16;
     mStartLimitIndex = startLimitIndex;
-    mUnk_2bd = startLimitIndex;
+    mFacing = startLimitIndex;
     if (startLimitIndex != 0) {
         mLimitOffsetXs[0] = -limitUnits << 16;
         mLimitOffsetXs[1] = 0;
@@ -184,7 +184,7 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
     ((UnkStruct_02132378 *) this)->AdvanceScale();
     mLine.mUnk_58.mUnk_04 = mHalfLength + mOffsetX;
     mLine.mUnk_58.mUnk_08 = 0;
-    mUnk_8c = UnkStruct_02039208(mHalfLength + mOffsetX, 0, 0);
+    mCenterOffset = UnkStruct_02039208(mHalfLength + mOffsetX, 0, 0);
     mLine.RefreshPointsFromOwner();
     return 1;
 }
@@ -193,7 +193,7 @@ s32 HorizontalQuadMover::DrawObject() {
     if (func_ov010_020db664_inline(mScaleState, 0)) {
         return 1;
     }
-    UnkStruct_02039208 drawPos(mUnk_5c);
+    UnkStruct_02039208 drawPos(mPos);
     drawPos.x = drawPos.x + mHalfLength;
     drawPos.x = drawPos.x + mOffsetX;
     drawPos.x = drawPos.x & -0x1000;
@@ -210,13 +210,13 @@ s32 HorizontalQuadMover::Release() {
 }
 
 BOOL HorizontalQuadMover::IsOutsideView() {
-    if (mUnk_3e9 != 0) {
+    if (mAlwaysInView != 0) {
         return 0;
     }
-    if (mUnk_340 == 5) {
+    if (mBehaviorState == 5) {
         return 0;
     }
-    UnkStruct_02039208 overlapPos(mUnk_5c);
+    UnkStruct_02039208 overlapPos(mPos);
     overlapPos.x = overlapPos.x + mOffsetX;
     if (func_0200ae9c((Unk0200ace4 *) &overlapPos, &mOverlapBox, (s8) gCurrentSlot) != 0) {
         return 1;

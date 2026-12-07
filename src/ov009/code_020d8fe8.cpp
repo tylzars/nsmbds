@@ -25,7 +25,7 @@ Unk020d8fe8Fn data_ov009_020dc1a4[4] = {
     &UnkStruct_020d8fe8::func_ov009_020d9060,
 };
 
-UnkStruct_0201325c *func_ov009_020d95f8(void) {
+Process *func_ov009_020d95f8(void) {
     return new TtlBird();
 }
 

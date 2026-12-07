@@ -14,7 +14,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov117_0218c9f8(void) {
+Process *func_ov117_0218c9f8(void) {
     return new UnkStruct_0218def4;
 }
 
@@ -28,12 +28,12 @@ BOOL UnkStruct_0218def4::func_ov117_0218c9b0(s32 a) {
 s32 UnkStruct_0218def4::TryInitOnCreate() {
     u8 v1 = (mUnk_08 >> 28) & 3;
     mUnk_404 = data_ov117_0218de90[v1];
-    mUnk_36c.mUnk_04 = 0x100;
-    mUnk_36c.mUnk_08 = 0x60;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0x10;
-    mUnk_378.mUnk_04 = 0;
-    mUnk_378.mUnk_08 = 0;
+    mEndBoundsSize.mUnk_04 = 0x100;
+    mEndBoundsSize.mUnk_08 = 0x60;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0x10;
+    mViewBoundsSize.mUnk_04 = 0;
+    mViewBoundsSize.mUnk_08 = 0;
     return TRUE;
 }
 
@@ -45,8 +45,8 @@ BOOL UnkStruct_0218def4::AdvanceNormalState() {
 
 s32 UnkStruct_0218def4::DrawObject() {
     UnkStruct_020391e8 v1(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov054_0216fc30[data_ov117_0218de94[(mUnk_08 >> 24) & 7]], mUnk_5c.x, mUnk_5c.y,
-                              mUnk_404, 0, 3, &v1, mUnk_406, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216fc30[data_ov117_0218de94[(mUnk_08 >> 24) & 7]], mPos.x, mPos.y, mUnk_404,
+                              0, 3, &v1, mUnk_406, 0, 0);
     return TRUE;
 }
 

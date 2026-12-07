@@ -612,7 +612,7 @@ inline UnkStruct_02138af8::~UnkStruct_02138af8() {}
 
 s16 data_ov130_02138aa0[2] = {-128, 104};
 
-Unk0204c9a4V data_ov130_02138aa4 = {(UnkStruct_0201325c * (*) (void) ) func_ov130_02129e98, 0x14e, 0x14e};
+Unk0204c9a4V data_ov130_02138aa4 = {(Process * (*) (void) ) func_ov130_02129e98, 0x14e, 0x14e};
 
 u8 data_ov130_02138aac[5][4] = {
     {0xd0, 0xd0, 0xd0, 0xd0}, {0x60, 0xd0, 0xd0, 0xd0}, {0x38, 0x80, 0xd0, 0xd0},

@@ -97,65 +97,65 @@ void UnkStruct_0218c4d0::func_ov109_0218c1dc() {
     if (mOwner == NULL) {
         return;
     }
-    UnkStruct_02039208 *v3 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v3 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v3;
     UnkStruct_0218ba40 *v4 = mOwner;
-    v4->mUnk_5c.x = mPos.x;
-    v4->mUnk_5c.y = mPos.y;
-    v4->mUnk_5c.z = mPos.z;
+    v4->mPos.x = mPos.x;
+    v4->mPos.y = mPos.y;
+    v4->mPos.z = mPos.z;
     UnkStruct_02039208 v2(0x1000, 0x1000, 0x1000);
     mUnk_038.func_ov000_020ab7b8(mOwner, &data_ov109_0218c644, 0, 0, &v2);
     mUnk_038.mUnk_6b = 4;
     mUnk_038.func_ov000_020ab3b4();
     v4 = mOwner;
-    v4->mUnk_5c.x = v1.x;
-    v4->mUnk_5c.y = v1.y;
-    v4->mUnk_5c.z = v1.z;
+    v4->mPos.x = v1.x;
+    v4->mPos.y = v1.y;
+    v4->mPos.z = v1.z;
 }
 
 void UnkStruct_0218c4d0::func_ov109_0218c0e4() {
     if (mOwner == NULL) {
         return;
     }
-    UnkStruct_02039208 *v3 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v3 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v3;
-    UnkStruct_02039208 *v4 = &mOwner->mUnk_6c;
+    UnkStruct_02039208 *v4 = &mOwner->mPrevPos;
     UnkStruct_02039208 v2 = *v4;
     UnkStruct_02039208 *v6 = &mPrevPos;
     UnkStruct_0218ba40 *v5 = mOwner;
-    v5->mUnk_5c.x = mPos.x;
-    v5->mUnk_5c.y = mPos.y;
-    v5->mUnk_5c.z = mPos.z;
+    v5->mPos.x = mPos.x;
+    v5->mPos.y = mPos.y;
+    v5->mPos.z = mPos.z;
     v5 = mOwner;
-    v5->mUnk_6c.x = v6->x;
-    v5->mUnk_6c.y = v6->y;
-    v5->mUnk_6c.z = v6->z;
+    v5->mPrevPos.x = v6->x;
+    v5->mPrevPos.y = v6->y;
+    v5->mPrevPos.z = v6->z;
     mUnk_038.func_ov000_020ab2cc();
     v5 = mOwner;
-    v5->mUnk_5c.x = v1.x;
-    v5->mUnk_5c.y = v1.y;
-    v5->mUnk_5c.z = v1.z;
+    v5->mPos.x = v1.x;
+    v5->mPos.y = v1.y;
+    v5->mPos.z = v1.z;
     v5 = mOwner;
-    v5->mUnk_6c.x = v2.x;
-    v5->mUnk_6c.y = v2.y;
-    v5->mUnk_6c.z = v2.z;
+    v5->mPrevPos.x = v2.x;
+    v5->mPrevPos.y = v2.y;
+    v5->mPrevPos.z = v2.z;
 }
 
 void UnkStruct_0218c4d0::func_ov109_0218c050() {
     if (mOwner == NULL) {
         return;
     }
-    UnkStruct_02039208 *v2 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v2 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v2;
     UnkStruct_0218ba40 *v3 = mOwner;
-    v3->mUnk_5c.x = mPos.x;
-    v3->mUnk_5c.y = mPos.y;
-    v3->mUnk_5c.z = mPos.z;
+    v3->mPos.x = mPos.x;
+    v3->mPos.y = mPos.y;
+    v3->mPos.z = mPos.z;
     mUnk_038.func_ov000_020ab350();
     v3 = mOwner;
-    v3->mUnk_5c.x = v1.x;
-    v3->mUnk_5c.y = v1.y;
-    v3->mUnk_5c.z = v1.z;
+    v3->mPos.x = v1.x;
+    v3->mPos.y = v1.y;
+    v3->mPos.z = v1.z;
 }
 
 void UnkStruct_0218ac40::DrawElement() {
@@ -163,30 +163,30 @@ void UnkStruct_0218ac40::DrawElement() {
 }
 
 void UnkStruct_0218ac40::func_ov109_0218bf5c() {
-    UnkStruct_02039208 *v4 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v4 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v4;
     UnkStruct_02039208 v2;
     v2.x = mUnk_004.mUnk_04;
     v2.y = mUnk_004.mUnk_08;
     v2.z = 0;
-    UnkStruct_020986e0 *v5 = mOwner;
-    v5->mUnk_5c.x = v2.x;
-    v5->mUnk_5c.y = v2.y;
-    v5->mUnk_5c.z = v2.z;
+    ReactiveObject *v5 = mOwner;
+    v5->mPos.x = v2.x;
+    v5->mPos.y = v2.y;
+    v5->mPos.z = v2.z;
     UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
     mUnk_02c.func_ov000_020ab7b8(mOwner, &data_ov109_0218c660, 0, 0, &v3);
     mUnk_02c.mUnk_6b = 4;
     mUnk_02c.func_ov000_020ab3b4();
     v5 = mOwner;
-    v5->mUnk_5c.x = v1.x;
-    v5->mUnk_5c.y = v1.y;
-    v5->mUnk_5c.z = v1.z;
+    v5->mPos.x = v1.x;
+    v5->mPos.y = v1.y;
+    v5->mPos.z = v1.z;
 }
 
 void UnkStruct_0218ac40::func_ov109_0218be3c() {
-    UnkStruct_02039208 *v5 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v5 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v5;
-    UnkStruct_02039208 *v6 = &mOwner->mUnk_6c;
+    UnkStruct_02039208 *v6 = &mOwner->mPrevPos;
     UnkStruct_02039208 v2 = *v6;
     UnkStruct_02039208 v3;
     v3.x = mUnk_004.mUnk_04;
@@ -196,54 +196,54 @@ void UnkStruct_0218ac40::func_ov109_0218be3c() {
     v4.x = mUnk_010.mUnk_04;
     v4.y = mUnk_010.mUnk_08;
     v4.z = 0;
-    UnkStruct_020986e0 *v7 = mOwner;
-    v7->mUnk_5c.x = v3.x;
-    v7->mUnk_5c.y = v3.y;
-    v7->mUnk_5c.z = v3.z;
+    ReactiveObject *v7 = mOwner;
+    v7->mPos.x = v3.x;
+    v7->mPos.y = v3.y;
+    v7->mPos.z = v3.z;
     v7 = mOwner;
-    v7->mUnk_6c.x = v4.x;
-    v7->mUnk_6c.y = v4.y;
-    v7->mUnk_6c.z = v4.z;
+    v7->mPrevPos.x = v4.x;
+    v7->mPrevPos.y = v4.y;
+    v7->mPrevPos.z = v4.z;
     mUnk_02c.func_ov000_020ab2cc();
     v7 = mOwner;
-    v7->mUnk_5c.x = v1.x;
-    v7->mUnk_5c.y = v1.y;
-    v7->mUnk_5c.z = v1.z;
+    v7->mPos.x = v1.x;
+    v7->mPos.y = v1.y;
+    v7->mPos.z = v1.z;
     v7 = mOwner;
-    v7->mUnk_6c.x = v2.x;
-    v7->mUnk_6c.y = v2.y;
-    v7->mUnk_6c.z = v2.z;
+    v7->mPrevPos.x = v2.x;
+    v7->mPrevPos.y = v2.y;
+    v7->mPrevPos.z = v2.z;
 }
 
 void UnkStruct_0218ac40::func_ov109_0218bd98() {
-    UnkStruct_02039208 *v3 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v3 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v3;
     UnkStruct_02039208 v2;
     v2.x = mUnk_004.mUnk_04;
     v2.y = mUnk_004.mUnk_08;
     v2.z = 0;
-    UnkStruct_020986e0 *v4 = mOwner;
-    v4->mUnk_5c.x = v2.x;
-    v4->mUnk_5c.y = v2.y;
-    v4->mUnk_5c.z = v2.z;
+    ReactiveObject *v4 = mOwner;
+    v4->mPos.x = v2.x;
+    v4->mPos.y = v2.y;
+    v4->mPos.z = v2.z;
     mUnk_02c.func_ov000_020ab350();
     v4 = mOwner;
-    v4->mUnk_5c.x = v1.x;
-    v4->mUnk_5c.y = v1.y;
-    v4->mUnk_5c.z = v1.z;
+    v4->mPos.x = v1.x;
+    v4->mPos.y = v1.y;
+    v4->mPos.z = v1.z;
 }
 
 void UnkStruct_0218ac40::func_ov109_0218bc8c() {
-    UnkStruct_02039208 *v4 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v4 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v4;
     UnkStruct_02039208 v2;
     v2.x = mUnk_004.mUnk_04;
     v2.y = mUnk_004.mUnk_08;
     v2.z = 0;
-    UnkStruct_020986e0 *v5 = mOwner;
-    v5->mUnk_5c.x = v2.x;
-    v5->mUnk_5c.y = v2.y;
-    v5->mUnk_5c.z = v2.z;
+    ReactiveObject *v5 = mOwner;
+    v5->mPos.x = v2.x;
+    v5->mPos.y = v2.y;
+    v5->mPos.z = v2.z;
     UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
     mUnk_098.SetupFromArgs(mOwner, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, &v3);
     mUnk_098.mUnk_51 = 1;
@@ -251,15 +251,15 @@ void UnkStruct_0218ac40::func_ov109_0218bc8c() {
     mUnk_098.mUnk_4e = mUnk_098.mUnk_4e | 0x2000;
     mUnk_098.AddToList();
     v5 = mOwner;
-    v5->mUnk_5c.x = v1.x;
-    v5->mUnk_5c.y = v1.y;
-    v5->mUnk_5c.z = v1.z;
+    v5->mPos.x = v1.x;
+    v5->mPos.y = v1.y;
+    v5->mPos.z = v1.z;
 }
 
 void UnkStruct_0218ac40::func_ov109_0218bb64() {
-    UnkStruct_02039208 *v5 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v5 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v5;
-    UnkStruct_02039208 *v6 = &mOwner->mUnk_6c;
+    UnkStruct_02039208 *v6 = &mOwner->mPrevPos;
     UnkStruct_02039208 v2 = *v6;
     UnkStruct_02039208 v3;
     v3.x = mUnk_004.mUnk_04;
@@ -269,41 +269,41 @@ void UnkStruct_0218ac40::func_ov109_0218bb64() {
     v4.x = mUnk_010.mUnk_04;
     v4.y = mUnk_010.mUnk_08;
     v4.z = 0;
-    UnkStruct_020986e0 *v7 = mOwner;
-    v7->mUnk_5c.x = v3.x;
-    v7->mUnk_5c.y = v3.y;
-    v7->mUnk_5c.z = v3.z;
+    ReactiveObject *v7 = mOwner;
+    v7->mPos.x = v3.x;
+    v7->mPos.y = v3.y;
+    v7->mPos.z = v3.z;
     v7 = mOwner;
-    v7->mUnk_6c.x = v4.x;
-    v7->mUnk_6c.y = v4.y;
-    v7->mUnk_6c.z = v4.z;
+    v7->mPrevPos.x = v4.x;
+    v7->mPrevPos.y = v4.y;
+    v7->mPrevPos.z = v4.z;
     mUnk_098.RefreshPointsFromOwner();
     v7 = mOwner;
-    v7->mUnk_5c.x = v1.x;
-    v7->mUnk_5c.y = v1.y;
-    v7->mUnk_5c.z = v1.z;
+    v7->mPos.x = v1.x;
+    v7->mPos.y = v1.y;
+    v7->mPos.z = v1.z;
     v7 = mOwner;
-    v7->mUnk_6c.x = v2.x;
-    v7->mUnk_6c.y = v2.y;
-    v7->mUnk_6c.z = v2.z;
+    v7->mPrevPos.x = v2.x;
+    v7->mPrevPos.y = v2.y;
+    v7->mPrevPos.z = v2.z;
 }
 
 void UnkStruct_0218ac40::func_ov109_0218bac0() {
-    UnkStruct_02039208 *v5 = &mOwner->mUnk_5c;
+    UnkStruct_02039208 *v5 = &mOwner->mPos;
     UnkStruct_02039208 v1 = *v5;
     UnkStruct_02039208 v2;
     v2.x = mUnk_004.mUnk_04;
     v2.y = mUnk_004.mUnk_08;
     v2.z = 0;
-    UnkStruct_020986e0 *v3 = mOwner;
-    v3->mUnk_5c.x = v2.x;
-    v3->mUnk_5c.y = v2.y;
-    v3->mUnk_5c.z = v2.z;
+    ReactiveObject *v3 = mOwner;
+    v3->mPos.x = v2.x;
+    v3->mPos.y = v2.y;
+    v3->mPos.z = v2.z;
     mUnk_098.RemoveFromList();
-    UnkStruct_020986e0 *v4 = mOwner;
-    v4->mUnk_5c.x = v1.x;
-    v4->mUnk_5c.y = v1.y;
-    v4->mUnk_5c.z = v1.z;
+    ReactiveObject *v4 = mOwner;
+    v4->mPos.x = v1.x;
+    v4->mPos.y = v1.y;
+    v4->mPos.z = v1.z;
 }
 
 UnkStruct_0218ba40::UnkStruct_0218ba40() {
@@ -341,7 +341,7 @@ s32 UnkStruct_0218ba40::TryCreateModelsOrLocateTex() {
 }
 
 void UnkStruct_0218ba40::func_ov109_0218b764(UnkStruct_0218ba40 *a, SlotPlayer *b) {
-    if (b->mUnk_0c != 21) {
+    if (b->mKindNumber != 21) {
         return;
     }
     if (a->mDirectionCodes[a->mEnds[0].mPathIndex] != 1) {
@@ -360,14 +360,14 @@ void UnkStruct_0218ba40::func_ov109_0218b764(UnkStruct_0218ba40 *a, SlotPlayer *
 void UnkStruct_0218ba40::func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *b) {
     UnkStruct_02039208 v4;
     UnkStruct_02039208 v5;
-    if (b->mUnk_0c != 21) {
+    if (b->mKindNumber != 21) {
         return;
     }
     UnkStruct_0218c4d0 *v6 = &a->mEnds[0];
     u16 v7 = v6->mPathIndex;
     s32 v2 = a->mDirectionCodes[v7];
     s32 v1 = v6->mPos.x;
-    s32 v3 = b->mUnk_5c.x;
+    s32 v3 = b->mPos.x;
     if (v2 == 4) {
         if (v3 >= v1 + 0x8000) {
             b->mUnk_9c4 |= 8;
@@ -424,7 +424,7 @@ void UnkStruct_0218ba40::func_ov109_0218b43c() {
     v1 = *v3;
     data_ov000_020cad40->WriteTileValueFromTable(v1.x >> 12 & 0xffff, -v1.y >> 12 & 0xffff, 13, 0);
     mUnk_408 = 0;
-    mUnk_3b4 |= 0x2000;
+    mPendingReactions |= 0x2000;
 }
 
 void UnkStruct_0218ba40::func_ov109_0218b3cc() {
@@ -531,9 +531,9 @@ void UnkStruct_0218ba40::func_ov109_0218b01c() {
     v4.x = v2.x + (v3 >> 1);
     v4.y = v2.y + 0x2000;
     v4.z = v2.z;
-    mUnk_5c.x = v4.x;
-    mUnk_5c.y = v4.y;
-    mUnk_5c.z = v4.z;
+    mPos.x = v4.x;
+    mPos.y = v4.y;
+    mPos.z = v4.z;
     s32 v5 = v3 >> 1;
     mUnk_41c.SetupFromArgs(this, 0, 0, 0, v5, -v5, 0, 0, NULL);
     mUnk_41c.AddToList();
@@ -542,7 +542,7 @@ void UnkStruct_0218ba40::func_ov109_0218b01c() {
 BOOL UnkStruct_0218ba40::func_ov109_0218afe8() {
     Unk0201b0e8B *v1 = mUnk_41c.mUnk_10;
     while (v1 != NULL) {
-        if (v1->mUnk_04->mUnk_11c == 1) {
+        if (v1->mUnk_04->mGroup == 1) {
             return TRUE;
         }
         v1 = v1->mUnk_0c;
@@ -552,9 +552,9 @@ BOOL UnkStruct_0218ba40::func_ov109_0218afe8() {
 
 BOOL UnkStruct_0218ba40::func_ov109_0218ae20() {
     if (mCurrentFuncStep == 0) {
-        mUnk_cc.x = 0x1000;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
+        mVelocity.x = 0x1000;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
         mTimer = 48;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -578,13 +578,13 @@ BOOL UnkStruct_0218ba40::func_ov109_0218ae20() {
             return TRUE;
         }
         if (mTimer & 1) {
-            mUnk_cc.x = -mUnk_cc.x;
+            mVelocity.x = -mVelocity.x;
         }
         UnkStruct_020030d8 v1;
         for (i = 0; i < mInnerCount + 2; i++) {
             UnkStruct_0218ac40 *v5;
-            v1.mUnk_04 = mUnk_cc.x;
-            v1.mUnk_08 = mUnk_cc.y;
+            v1.mUnk_04 = mVelocity.x;
+            v1.mUnk_08 = mVelocity.y;
             v5 = &mElements[i];
             v5->mUnk_004.mUnk_04 += v1.mUnk_04;
             v5->mUnk_004.mUnk_08 += v1.mUnk_08;
@@ -600,27 +600,27 @@ BOOL UnkStruct_0218ba40::func_ov109_0218ae20() {
 BOOL UnkStruct_0218ba40::func_ov109_0218accc() {
     s32 i;
     if (mCurrentFuncStep == 0) {
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
-        mUnk_dc.x = 0;
-        mUnk_dc.y = -0x2000;
-        mUnk_dc.z = 0;
-        mUnk_bc = -0x300;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+        mTargetVelocity.x = 0;
+        mTargetVelocity.y = -0x2000;
+        mTargetVelocity.z = 0;
+        mVerticalAcceleration = -0x300;
         mTimer = 360;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mTimer = mTimer - 1;
         if (mTimer < 0) {
-            mUnk_3b4 |= 0x2000;
+            mPendingReactions |= 0x2000;
             return TRUE;
         }
-        func_ov000_020a08a4();
+        AdvanceVelocityY();
         UnkStruct_020030d8 v1;
         for (i = 0; i < mInnerCount + 2; i++) {
             UnkStruct_0218ac40 *v2;
-            v1.mUnk_04 = mUnk_cc.x;
-            v1.mUnk_08 = -mUnk_cc.y;
+            v1.mUnk_04 = mVelocity.x;
+            v1.mUnk_08 = -mVelocity.y;
             v2 = &mElements[i];
             v2->mUnk_004.mUnk_04 += v1.mUnk_04;
             v2->mUnk_004.mUnk_08 += v1.mUnk_08;
@@ -721,7 +721,7 @@ BOOL UnkStruct_0218ba40::func_ov109_0218a70c() {
         v1 = mInnerCount + 1;
         BOOL v4 = mElements[v1].mTimer < 0;
         if (v4) {
-            mUnk_3b4 |= 0x2000;
+            mPendingReactions |= 0x2000;
             return TRUE;
         }
         if (mUnk_40a < v1) {
@@ -786,7 +786,7 @@ BOOL UnkStruct_0218ba40::func_ov109_0218a534() {
     } else if (mCurrentFuncStep != -1) {
         BOOL v2 = mElements[mInnerCount + 1].mTimer < 0;
         if (v2) {
-            mUnk_3b4 |= 0x2000;
+            mPendingReactions |= 0x2000;
             return TRUE;
         }
         mUnk_40b = mUnk_40b + 1;
@@ -877,7 +877,7 @@ void UnkStruct_0218ba40::func_ov109_0218a1e0() {
     UnkStruct_02039208 v8;
     v6.x = v4;
     v6.y = (-v12 << 12) & 0xffff0000;
-    s32 v11 = mUnk_5c.z;
+    s32 v11 = mPos.z;
     v6.z = v11;
     v7.x = v4 + ((mInnerCount + 1) << 16);
     v7.y = (-v12 << 12) & 0xffff0000;

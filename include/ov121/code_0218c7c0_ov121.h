@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadIronBallNsbmd(void);
-UnkStruct_0201325c *func_ov121_0218d274(void);
+Process *func_ov121_0218d274(void);
 BOOL LoadBigIronBallNsbmd(void);
-UnkStruct_0201325c *func_ov121_0218dce0(void);
+Process *func_ov121_0218dce0(void);

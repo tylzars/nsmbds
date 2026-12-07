@@ -20,7 +20,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov070_02175dc0(void) {
+Process *func_ov070_02175dc0(void) {
     return new UnkStruct_0217749c;
 }
 
@@ -45,17 +45,17 @@ void UnkStruct_0217749c::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-s32 UnkStruct_0217749c::func_ov070_02175c14(UnkStruct_020986e0 *a) {
+s32 UnkStruct_0217749c::func_ov070_02175c14(ReactiveObject *a) {
     UnkStruct_02039208 v1;
-    s8 v2 = a->mUnk_11e;
+    s8 v2 = a->mOwnerSlot;
     v1.x = data_ov000_020cae1c[v2];
     v1.x = v1.x + data_ov000_020cada4[v2];
     v1.x = v1.x + 0x10000;
-    v1.y = mUnk_5c.y;
+    v1.y = mPos.y;
     v1.z = 0x80000;
-    UnkStruct_0201325c *v3 = func_ov000_020a0b64(0x6c, 0, &v1, 0, 0, 0);
+    Process *v3 = func_ov000_020a0b64(0x6c, 0, &v1, 0, 0, 0);
     if (v3 != 0) {
-        return v3->mUnk_04;
+        return v3->mId;
     }
     return 0;
 }
@@ -66,16 +66,16 @@ BOOL UnkStruct_0217749c::func_ov070_02175ad8(s32 a) {
         mUnk_3fc = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) GetCurrentSlotObject();
+        ReactiveObject *v2 = (ReactiveObject *) GetCurrentSlotObject();
         if (v2 == 0) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (mUnk_2be != v2->mUnk_2be) {
+        if (mContainingRectId != v2->mContainingRectId) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (func_ov000_02098908(v2, mUnk_403) != 0) {
+        if (IsObjectInRect(v2, mUnk_403) != 0) {
             if (mUnk_3fc == 0) {
                 if (mUnk_400 != 0) {
                     mUnk_400 = mUnk_400 - 1;
@@ -87,7 +87,7 @@ BOOL UnkStruct_0217749c::func_ov070_02175ad8(s32 a) {
                 mUnk_3fc = 0;
             }
         } else if (mUnk_3fc != 0) {
-            UnkStruct_020986e0 *v3 = (UnkStruct_020986e0 *) func_0204d6a8(mUnk_3fc);
+            ReactiveObject *v3 = (ReactiveObject *) func_0204d6a8(mUnk_3fc);
             if (v3 != 0) {
                 v3->mUnk_2ca = 1;
             } else {
@@ -101,8 +101,8 @@ BOOL UnkStruct_0217749c::func_ov070_02175ad8(s32 a) {
 
 s32 UnkStruct_0217749c::TryInitOnCreate() {
     mUnk_403 = (mUnk_08 & 0xff00) >> 8;
-    mUnk_11d = 0;
-    mUnk_3b4 = 1;
+    mVisible = 0;
+    mPendingReactions = 1;
     mCurrentFunc = 0;
     SetCurrentFunc(&UnkStruct_0217749c::func_ov070_02175ad8, 0);
     return TRUE;

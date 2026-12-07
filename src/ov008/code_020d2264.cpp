@@ -169,7 +169,7 @@ const u8 *gMaterialNames[2][2] = {{(const u8 *) "mat_move00", (const u8 *) "mat_
                                   {(const u8 *) "mat_move010", (const u8 *) "mat_move0B"}};
 const u8 data_ov008_020e2e44[16] = {8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 0, 0, 0, 0};
 
-Unk0204c9a4W data_ov008_020e9520 = {{(UnkStruct_0201325c * (*) (void) ) func_ov008_020db1d8, 0x13f, 0x125}, 0};
+Unk0204c9a4W data_ov008_020e9520 = {{(Process * (*) (void) ) func_ov008_020db1d8, 0x13f, 0x125}, 0};
 s32 data_ov008_020e954c[4] = {15, 13, 12, 14};
 u32 data_ov008_020e955c[4] = {0x80, 0x10, 0x40, 0x20};
 s32 data_ov008_020e956c[7] = {0x1000, 0x1800, 0x1800, 0x8000, 0xa00, 0x1800, 0x1800};
@@ -314,12 +314,12 @@ s32 UnkStruct_020d2264::TryInitOnCreate() {
     }
     v2 = data_02088bdc.mUnk_28;
     mDestinationNode = v2;
-    mUnk_5c.x = 0;
-    mUnk_5c.y = 0;
-    mUnk_5c.z = 0;
-    mUnk_9c.mUnk_04 = 0;
-    mUnk_9c.mUnk_06 = 0;
-    mUnk_9c.mUnk_08 = 0;
+    mPos.x = 0;
+    mPos.y = 0;
+    mPos.z = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -374,7 +374,7 @@ s32 UnkStruct_020d2264::TryInitOnCreate() {
         }
     }
     if (data_ov008_020e9588[v1] != -1) {
-        CreateEmitterAt(data_ov008_020e9588[v1], &mUnk_5c);
+        CreateEmitterAt(data_ov008_020e9588[v1], &mPos);
     }
     if ((data_02085acc & 0x10) != 0) {
         mUnk_22e3 = 4;
@@ -891,7 +891,7 @@ s32 UnkStruct_020d2264::DrawObject() {
     MtxFx43 v6;
     s32 v3 = data_02088bdc.mUnk_20;
     s32 a;
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mPlayerCursorNsbmdAndMoveNsbca.mUnk_60 = data_0208b6e8;
     mPlayerCursorNsbmdAndMoveNsbca.DrawWithScale(&mScale);
     mPlayerCursorNsbmdAndMoveNsbca.TryGetNodeMatrix(0, &data_0208b6e8);
@@ -911,7 +911,7 @@ s32 UnkStruct_020d2264::DrawObject() {
     if ((mUnk_22fb & 2) != 0) {
         func_0200421c(9, data_ov054_0216e75c, 0, 0, 0, 0, 0, 0, 0, -mUnk_2060.mUnk_04, 0);
     }
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mMapNsbmd.mUnk_60 = data_0208b6e8;
     mMapNsbmd.DrawWithScale(&mScale);
     v5 = data_0208b6e8;
@@ -930,7 +930,7 @@ s32 UnkStruct_020d2264::DrawObject() {
     }
     for (a = 0; a < 2; a++) {
         if (mUnk_2080[a] >= 0) {
-            func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+            func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
             mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_60 = data_0208b6e8;
             mRoamingCursorNsbmdAndMoveNsbca[a].DrawWithScale(&mScale);
             mRoamingCursorNsbmdAndMoveNsbca[a].TryGetNodeMatrix(0, &data_0208b6e8);
@@ -1052,7 +1052,7 @@ s32 UnkStruct_020d2264::AdvanceOnExecute() {
     s32 e;
     for (e = 0; e < 2; e++) {
         if (mObjectKinds[e] != -1) {
-            mObjectIds[e] = func_02022890(mObjectIds[e], mObjectKinds[e], mUnk_5c, 0, 0, 0, 0);
+            mObjectIds[e] = func_02022890(mObjectIds[e], mObjectKinds[e], mPos, 0, 0, 0, 0);
         }
     }
     for (s32 b = 0; b < 2; b++) {
@@ -2327,9 +2327,9 @@ void UnkStruct_020d2264::func_ov008_020d4330() {
 
 void UnkStruct_020d2264::func_ov008_020d4278() {
     mUnk_20f4 = mDragonPos[mDragonIndex].y;
-    mUnk_cc.y = 0x2000;
-    mUnk_dc.y = -0x4000;
-    mUnk_bc = -0x100;
+    mVelocity.y = 0x2000;
+    mTargetVelocity.y = -0x4000;
+    mVerticalAcceleration = -0x100;
     CreateEmitterAt(2, &mDragonPos[mDragonIndex]);
     CreateEmitterAt(3, &mDragonPos[mDragonIndex]);
     StartSoundId(30, 0);
@@ -3124,7 +3124,7 @@ void UnkStruct_020d2264::ApplyPathAlphaAndPolygonId(Unk020d23b4 *a) {
 
 static inline void func_ov008_020d2264_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
     Vec3 *v = OFFSET_PTR(Vec3, a, 4);
-    VEC_Add(v, &b->mUnk_dc, v);
+    VEC_Add(v, &b->mTargetVelocity, v);
 }
 
 void UnkStruct_020d2264::func_ov008_020d2264(s32 a) {

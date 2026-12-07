@@ -56,7 +56,7 @@ static inline Unk02170144Fn func_ov054_021629d4_inline1() {
     return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
-Unk0204c9a4W data_ov054_02170130 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021644ec, 0x79, 0x8c},
+Unk0204c9a4W data_ov054_02170130 = {{(Process * (*) (void) ) func_ov054_021644ec, 0x79, 0x8c},
                                     LoadWYouganNsbmdAndObjVramFiles};
 
 extern "C" const Unk0216c014 data_ov054_0216c23c = {0x86002000, 0, -32768};
@@ -91,7 +91,7 @@ static inline BOOL func_ov054_021634f4_inline(SlotPlayer *a) {
 }
 
 static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *a) {
-    return data_0208b350[a->mUnk_11e] != 0;
+    return data_0208b350[a->mOwnerSlot] != 0;
 }
 
 WYougan *func_ov054_021644ec(void) {
@@ -136,8 +136,8 @@ void WYougan::SetupSlotAtOwner(s32 a) {
         mSlotScales[a].mUnk_04 = 0x400;
         mSlotScales[a].mUnk_08 = 0x400;
     }
-    mSlotPositions[a].mUnk_04 = mUnk_5c.x;
-    mSlotPositions[a].mUnk_08 = mUnk_5c.y;
+    mSlotPositions[a].mUnk_04 = mPos.x;
+    mSlotPositions[a].mUnk_08 = mPos.y;
     mSlotVelocities[a].mUnk_04 = gSlotVelocityX[gSlotVelocityIndices[mUnk_d57][a]];
     mSlotVelocities[a].mUnk_08 = ((((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15) << 9) + 0x2000;
     mSlotAngles[a].mAngleX = (((AdvanceRandomAndSetCaller() & 0x7fff) << 4) >> 15) << 12;
@@ -235,10 +235,10 @@ void WYougan::SetupSlotAtOffset(s32 a) {
     }
     u16 v8 = gSlotOffsetX[mOffsetIndex * 10 + a];
     b = data_ov000_020cae1c[mUnk_d5b];
-    mSlotPositions[a].mUnk_04 = b + (v1->mUnk_cc.x << 5) + (v8 << 12);
+    mSlotPositions[a].mUnk_04 = b + (v1->mVelocity.x << 5) + (v8 << 12);
     mSlotPositions[a].mUnk_08 = v2 - data_ov000_020cad94[mUnk_d5b];
-    UnkStruct_020986e0 *v3 = (UnkStruct_020986e0 *) FindNextObjectOfKind(0x24, 0);
-    if (v3 != 0 && mUnk_2be == v3->mUnk_2be && mSlotPositions[a].mUnk_04 > v3->mUnk_5c.x - 0x20000) {
+    ReactiveObject *v3 = (ReactiveObject *) FindNextObjectOfKind(0x24, 0);
+    if (v3 != 0 && mContainingRectId == v3->mContainingRectId && mSlotPositions[a].mUnk_04 > v3->mPos.x - 0x20000) {
         mUnk_d54 |= (u16) (1 << a);
         return;
     }
@@ -264,8 +264,8 @@ void WYougan::SetupSlotAtOffset(s32 a) {
     mHiddenMask &= (u16) (~(1 << a));
     mUnk_48c[a].func_ov000_020a47a0(this, &data_ov054_0216c278, 0);
     mUnk_48c[a].func_ov000_020a46bc();
-    s32 v6 = mSlotPositions[a].mUnk_04 - mUnk_5c.x;
-    s32 v7 = mSlotPositions[a].mUnk_08 - mUnk_5c.y;
+    s32 v6 = mSlotPositions[a].mUnk_04 - mPos.x;
+    s32 v7 = mSlotPositions[a].mUnk_08 - mPos.y;
     mUnk_48c[a].mUnk_14.mUnk_00 = v6;
     mUnk_48c[a].mUnk_14.mUnk_04 = v7;
     if ((u16) (mKindMask & (u16) (1 << a)) != 0) {
@@ -337,10 +337,10 @@ BOOL WYougan::func_ov054_021636f0() {
                         mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c23c, 0, 0, 0);
                     }
                     {
-                        UnkStruct_02039208 v5 = mUnk_5c;
-                        mUnk_5c.x = mSlotPositions[i].mUnk_04;
-                        mUnk_5c.y = mSlotPositions[i].mUnk_08;
-                        mUnk_cc.y = -0x800;
+                        UnkStruct_02039208 v5 = mPos;
+                        mPos.x = mSlotPositions[i].mUnk_04;
+                        mPos.y = mSlotPositions[i].mUnk_08;
+                        mVelocity.y = -0x800;
                         mUnk_1d0.mUnk_8e = -1;
                         u32 v6 = mUnk_1d0.func_ov000_020a917c();
                         if (v6 != 0) {
@@ -361,15 +361,15 @@ BOOL WYougan::func_ov054_021636f0() {
                                 return 1;
                             }
                         }
-                        mUnk_cc.y = 0;
-                        mUnk_5c.x = v5.x;
-                        mUnk_5c.y = v5.y;
-                        mUnk_5c.z = v5.z;
+                        mVelocity.y = 0;
+                        mPos.x = v5.x;
+                        mPos.y = v5.y;
+                        mPos.z = v5.z;
                     }
                     mSlotAngles[i].mAngleX += 0x80;
                     mSlotAngles[i].mAngleZ += 0x700;
-                    s32 v7 = mSlotPositions[i].mUnk_08 - mUnk_5c.y;
-                    s32 v8 = mSlotPositions[i].mUnk_04 - mUnk_5c.x;
+                    s32 v7 = mSlotPositions[i].mUnk_08 - mPos.y;
+                    s32 v8 = mSlotPositions[i].mUnk_04 - mPos.x;
                     mUnk_48c[i].mUnk_14.mUnk_00 = v8;
                     mUnk_48c[i].mUnk_14.mUnk_04 = v7;
                     if ((u16) (mHiddenMask & v4) == 0) {
@@ -391,8 +391,8 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
     s32 y;
     UnkStruct_020030d8 *c;
-    if (v1->mUnk_11c == 1) {
-        if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
+    if (v1->mGroup == 1) {
+        if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return 1;
         }
         if (func_ov054_021634f4_inline(v1) || func_ov054_021634f4_inline2(v1)) {
@@ -408,20 +408,20 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
                 v4.z = 0x80000;
                 StartSoundId(0x178, &v4);
                 StartSoundId(0x42, &v4);
-                v4.x -= v2->mUnk_5c.x;
-                v4.y -= v2->mUnk_5c.y;
-                v2->func_ov000_0209ab90(1, v4.x, v4.y, v1->mUnk_11e);
+                v4.x -= v2->mPos.x;
+                v4.y -= v2->mPos.y;
+                v2->func_ov000_0209ab90(1, v4.x, v4.y, v1->mOwnerSlot);
             }
             a->mUnk_a6 |= 2;
             return 1;
         }
         v1->TryTakeDamage(v2, 0, 0x4000, 0);
-    } else if (v1->mUnk_11c == 2) {
-        if (v1->mUnk_0c == 0xf0 || v1->mUnk_0c == 0x95) {
+    } else if (v1->mGroup == 2) {
+        if (v1->mKindNumber == 0xf0 || v1->mKindNumber == 0x95) {
             s32 v3 = v2->GetColliderSlotIndex(a);
             if (v3 != -1) {
                 v2->mContactMask |= (u16) (1 << v3);
-                StartSoundId(0x42, &v2->mUnk_5c);
+                StartSoundId(0x42, &v2->mPos);
             }
         }
     }
@@ -447,13 +447,13 @@ s32 WYougan::TryInitOnCreate() {
     }
     func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x80);
     func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x400);
-    mUnk_d5b = func_ov000_020a069c(0, 0)->mUnk_11e;
+    mUnk_d5b = FindNearestSlotObject(0, 0)->mOwnerSlot;
     v1.mUnk_04 = data_ov000_020caf18[v3].mUnk_08;
     v1.mUnk_08 = data_ov000_020caf38[v3].mUnk_08;
     v2.mUnk_04 = data_ov000_020caf18[v3].mUnk_0c;
     v2.mUnk_08 = data_ov000_020caf38[v3].mUnk_0c;
-    mUnk_5c.x = v2.mUnk_04 + (mUnk_5c.x - v1.mUnk_04);
-    mUnk_5c.y = -(v2.mUnk_08 - (mUnk_5c.y + v1.mUnk_08));
+    mPos.x = v2.mUnk_04 + (mPos.x - v1.mUnk_04);
+    mPos.y = -(v2.mUnk_08 - (mPos.y + v1.mUnk_08));
     SetCurrentFunc(func_ov054_021629d4_inline8());
     return 1;
 }
@@ -530,7 +530,7 @@ s32 UnkStruct_02039208::func_ov054_02162f00(u8 b) {
     return (s32) func_ov000_020a0b64(0x79, 0, this, NULL, NULL, NULL);
 }
 
-void WYougan::RequestEndOnEvent(UnkStruct_020986e0 *a) {
+void WYougan::RequestEndOnEvent(ReactiveObject *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
         if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && (u16) (mHiddenMask & (u16) (1 << i)) == 0) {

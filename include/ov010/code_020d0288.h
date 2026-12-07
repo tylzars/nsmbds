@@ -27,7 +27,7 @@ struct Unk020d0be4A {
 class UnkStruct_020d0be4;
 typedef void (UnkStruct_020d0be4::*Unk020d0be4Fn)();
 
-class UnkStruct_020d0be4 : public UnkStruct_020986e0 {
+class UnkStruct_020d0be4 : public ReactiveObject {
 public:
     UnkStruct_020d0be4() {}
     virtual ~UnkStruct_020d0be4() {}
@@ -141,7 +141,7 @@ public:
     /* 5cf */ u8 mUnk_5cf;
 };
 
-UnkStruct_0201325c *CreateWithStartValuesAtPosition(UnkStruct_02039208 *a);
+Process *CreateWithStartValuesAtPosition(UnkStruct_02039208 *a);
 UnkStruct_020cf544 *func_ov010_020d0aac(void);
 
 void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other);

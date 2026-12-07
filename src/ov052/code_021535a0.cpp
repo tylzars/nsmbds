@@ -216,7 +216,7 @@ s32 data_ov052_0215b7ac[3] = {0x7, 0x8, 0x9};
 void *data_ov052_0215b7b8[3] = {data_ov052_0215b934, data_ov052_0215b954, data_ov052_0215b974};
 s32 data_ov052_0215b788[3] = {0xc, 0xd, 0xe};
 
-UnkStruct_0201325c *func_ov052_02155d3c(void) {
+Process *func_ov052_02155d3c(void) {
     return new UnkStruct_0215ae64();
 }
 

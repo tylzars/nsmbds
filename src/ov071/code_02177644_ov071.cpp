@@ -24,7 +24,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0204c9a4W data_ov071_021795d0 = {{func_ov071_02177c84, 0x98, 0xb0}, LoadFingerFiles};
 
-UnkStruct_0201325c *func_ov071_02177c84(void) {
+Process *func_ov071_02177c84(void) {
     return new Finger;
 }
 
@@ -66,20 +66,20 @@ s32 Finger::TryInitOnCreate() {
     }
     func_0205a2d8(mFingerNsbmdAndNsbca.mUnk_58, 1, 0x80);
     func_0205a2d8(mFingerNsbmdAndNsbca.mUnk_58, 1, 0x400);
-    mUnk_9c.mUnk_04 = 0x2000;
-    mUnk_5c.z = -0x100000;
+    mRotation.mUnk_04 = 0x2000;
+    mPos.z = -0x100000;
     return 1;
 }
 
 s32 Finger::DrawObject() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
-    v2.mUnk_04 = mUnk_9c.mUnk_04;
-    v2.mUnk_06 = mUnk_9c.mUnk_06;
-    v2.mUnk_08 = mUnk_9c.mUnk_08;
+    v1.x = mPos.x;
+    v1.y = mPos.y;
+    v1.z = mPos.z;
+    v2.mUnk_04 = mRotation.mUnk_04;
+    v2.mUnk_06 = mRotation.mUnk_06;
+    v2.mUnk_08 = mRotation.mUnk_08;
     func_ov000_020a04c0(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mUnk_06);
@@ -128,10 +128,10 @@ BOOL Finger::func_ov071_02177644(s32 a) {
                 mCurrentFuncStep = v3 + 1;
                 break;
             default:
-                v2.mUnk_04 = v1.x - mUnk_5c.x;
-                v2.mUnk_08 = v1.y - mUnk_5c.y;
+                v2.mUnk_04 = v1.x - mPos.x;
+                v2.mUnk_08 = v1.y - mPos.y;
                 s16 r = func_02043b6c(-v2.mUnk_08, -v2.mUnk_04) - 0x4000;
-                ApproachTargetAngleByDivisor(&mUnk_9c.mUnk_06, r, 16, 0x2000, 0x100);
+                ApproachTargetAngleByDivisor(&mRotation.mUnk_06, r, 16, 0x2000, 0x100);
                 if (data_ov000_020ca874 != 0 && (v2.mUnk_04 < 0 ? -v2.mUnk_04 : v2.mUnk_04) < 0x20000) {
                     if (mFingerNsbmdAndNsbca.mUnk_b0 != 0) {
                         mFingerNsbmdAndNsbca.func_02018fb8(0, 10, 0, 0x1000, 0);

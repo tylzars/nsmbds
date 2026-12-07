@@ -26,7 +26,7 @@ struct Unk021330a4A {
     /* 0a */ u8 pad_0a[2];
 };
 
-class UnkStruct_021330a4 : public UnkStruct_020986e0 {
+class UnkStruct_021330a4 : public ReactiveObject {
 public:
     UnkStruct_021330a4() {}
     virtual ~UnkStruct_021330a4() {}
@@ -90,7 +90,7 @@ public:
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021331e8 : public UnkStruct_020986e0 {
+class UnkStruct_021331e8 : public ReactiveObject {
 public:
     UnkStruct_021331e8() {}
     virtual ~UnkStruct_021331e8() {}
@@ -105,7 +105,7 @@ public:
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void func_ov020_02131bbc();
     BOOL func_ov020_02131c54();
     BOOL func_ov020_02131f7c();
@@ -152,7 +152,7 @@ struct Unk02132f34 {
     /* 05 */ u8 pad_05[3];
 };
 
-class UnkStruct_02133308 : public UnkStruct_020986e0 {
+class UnkStruct_02133308 : public ReactiveObject {
 public:
     UnkStruct_02133308() {}
     virtual ~UnkStruct_02133308() {}

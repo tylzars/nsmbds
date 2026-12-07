@@ -30,7 +30,7 @@ public:
 class ObjE3Ring;
 typedef BOOL (ObjE3Ring::*Unk0216cda4Fn)(s32);
 
-class ObjE3Ring : public UnkStruct_020986e0 {
+class ObjE3Ring : public ReactiveObject {
 public:
     virtual ~ObjE3Ring();
     virtual s32 TryInitOnCreate();

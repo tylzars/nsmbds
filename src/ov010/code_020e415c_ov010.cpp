@@ -579,7 +579,7 @@ void Transient::UpdateVelocityY() {
 }
 
 void Transient::CopySlotValue() {
-    mUnk_a0 = GetObjectBySlot(mSlotIndex)->mUnk_2be;
+    mUnk_a0 = GetObjectBySlot(mSlotIndex)->mContainingRectId;
 }
 
 void Transient::DrawByKind() {
@@ -588,7 +588,7 @@ void Transient::DrawByKind() {
 
 void Transient::AdvanceUntilTimerOrChange() {
     SlotPlayer *slotObject = GetObjectBySlot(mSlotIndex);
-    if (mUnk_a0 != slotObject->mUnk_2be) {
+    if (mUnk_a0 != slotObject->mContainingRectId) {
         RemoveTransientFromPool(mPoolIndex);
         return;
     }
@@ -838,7 +838,7 @@ void Transient::AdvanceFallInWorld() {
         SlotPlayer *nearestObject = data_ov000_020ca858(mPos.x >> 12, mPos.y >> 12, &unusedHorizontal, &unusedVertical);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_a0 = 0;
-        mVelocity.x = gFallInWorldVelocityXs[nearestObject->mUnk_2bd ^ 1];
+        mVelocity.x = gFallInWorldVelocityXs[nearestObject->mFacing ^ 1];
         mVelocity.y = 0;
         mVelocity.z = 0;
         mVelocityLimit.x = 0x4000;

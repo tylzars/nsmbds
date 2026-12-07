@@ -17,7 +17,7 @@ public:
     /* 68 */ s32 mChoiceIndices[6];
 };
 
-UnkStruct_0201325c *func_ov007_020cc5d8(void);
+Process *func_ov007_020cc5d8(void);
 
 extern u16 gChoiceValues[6];
 extern s32 gChoiceTargetIndices[6];

@@ -23,7 +23,7 @@ public:
 class UnkStruct_02175574;
 typedef BOOL (UnkStruct_02175574::*Unk02175574Fn)(s32);
 
-class UnkStruct_02175574 : public UnkStruct_020986e0 {
+class UnkStruct_02175574 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02175574() {}
     virtual s32 TryInitOnCreate();
@@ -117,7 +117,7 @@ typedef BOOL (Wanwan::*Unk02175764Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class Wanwan : public UnkStruct_020986e0 {
+class Wanwan : public ReactiveObject {
 public:
     virtual ~Wanwan() {}
     virtual s32 TryInitOnCreate();
@@ -128,7 +128,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov057_0217416c(s32 a);
     BOOL func_ov057_02174224(s32 a);
     BOOL func_ov057_0217430c(s32 a);

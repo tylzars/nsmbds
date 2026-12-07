@@ -537,7 +537,7 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     s32 i;
     mProgress = 0;
     mProgressEnd = ((mEntryCount + 1) * 4 + 30) << 12;
-    if (func_0202334c(data_0208b61c->mUnk_0c) == 0) {
+    if (func_0202334c(data_0208b61c->mKindNumber) == 0) {
         return;
     }
     UnkStruct_020030d8 a;

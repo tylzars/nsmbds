@@ -28,7 +28,7 @@ extern Unk021899e0Fn data_ov107_0218a9a0[2];
 class UnkStruct_02039208;
 class SlotPlayer;
 
-class UnkStruct_0218a710 : public UnkStruct_020986e0 {
+class UnkStruct_0218a710 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0218a710() {}
     virtual s32 TryInitOnCreate();

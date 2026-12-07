@@ -43,23 +43,23 @@ void func_020131d8(u32 a) {
     func_020131fc(11, a);
 }
 
-void UnkStruct_0203bce0::ProcessCreateResult(s32 b) {
+void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {
     if (b == 1) {
         this->RequestEnd();
     }
-    this->UnkStruct_0201325c::ProcessCreateResult(b);
+    this->Process::ProcessCreateResult(b);
 }
 
-UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d) {
-    UnkStruct_0201325c *p = func_0204c920(a, (UnkStruct_0201325c *) b, c, d);
+Process *func_02013188(u16 a, void *b, u32 c, u32 d) {
+    Process *p = func_0204c920(a, (Process *) b, c, d);
     if (p->mEndRequested != 0) {
         return 0;
     }
     return p;
 }
 
-UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c) {
-    UnkStruct_0201325c *p = ((UnkStruct_0201325c * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
+Process *func_02013168(u32 a, u32 b, u32 c) {
+    Process *p = ((Process * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
     if (p->mEndRequested != 0) {
         return 0;
     }
@@ -68,16 +68,16 @@ UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c) {
 
 void func_02013164(void) {}
 
-UnkStruct_0201325c *UnkStruct_0201325c::func_0201313c() {
+Process *Process::func_0201313c() {
     *(void **) this = data_0203bce0;
-    this->UnkStruct_0201325c::~UnkStruct_0201325c();
+    this->Process::~Process();
     operator delete(this);
     return this;
 }
 
-UnkStruct_0201325c *UnkStruct_0201325c::func_0201311c() {
+Process *Process::func_0201311c() {
     *(void **) this = data_0203bce0;
-    this->UnkStruct_0201325c::~UnkStruct_0201325c();
+    this->Process::~Process();
     return this;
 }
 

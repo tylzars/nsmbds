@@ -12,7 +12,7 @@ class UnkStruct_02133d1c;
 
 typedef BOOL (UnkStruct_02133d1c::*Unk02133d1cFn)(s32);
 
-class UnkStruct_02133d1c : public UnkStruct_020986e0 {
+class UnkStruct_02133d1c : public ReactiveObject {
 public:
     virtual ~UnkStruct_02133d1c() {}
     virtual s32 TryInitOnCreate();
@@ -110,8 +110,8 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov017_02132e04();
 
     /* 4bc */ Unk0212f900Fn *mCurrentFuncEntry;

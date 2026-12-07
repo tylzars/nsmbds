@@ -27,7 +27,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();

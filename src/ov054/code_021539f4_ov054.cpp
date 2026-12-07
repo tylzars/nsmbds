@@ -21,7 +21,7 @@ Unk0216cef8Fn data_ov054_02171738 = &UnkStruct_0216cef8::func_ov054_02153ff8;
 Unk0216cef8Fn data_ov054_02171730 = &UnkStruct_0216cef8::func_ov054_02153db4;
 
 Unk020ab18cA data_ov054_0216ced4 = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
-Unk0204c9a4W data_ov054_0216cec8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021543ec, 0x50, 0x5f}, 0};
+Unk0204c9a4W data_ov054_0216cec8 = {{(Process * (*) (void) ) func_ov054_021543ec, 0x50, 0x5f}, 0};
 
 extern "C" const u16 data_ov054_0216bfb0[4] = {0, 1, 0xe, 1};
 extern "C" const u32 data_ov054_0216bfb8[3] = {0x1088, 0x1089, 0x1087};
@@ -56,15 +56,15 @@ void UnkStruct_0216cef8::AdvanceCurrentFuncOrDefault() {
 
 BOOL UnkStruct_0216cef8::func_ov054_02154208() {
     if ((mUnk_4a4.mUnk_64 & 0x400000) != 0) {
-        func_02020354(GetCurrentSlotObject()->mUnk_11e);
+        func_02020354(GetCurrentSlotObject()->mOwnerSlot);
         data_ov000_020ca2d4[mUnk_51c] = data_ov000_020ca2d4[mUnk_51c] + 1;
-        UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y + 0x8000, 0x200000);
+        UnkStruct_02039208 v1(mPos.x, mPos.y + 0x8000, 0x200000);
         CreateEmitterAt(0xea, &v1);
         mUnk_52a = data_ov000_020ca2d4[mUnk_51c];
         if (mUnk_52a >= 8) {
             mUnk_52a = 8;
         }
-        StartSoundIdWithVolume(0x129, &mUnk_5c, (u8) mUnk_52a);
+        StartSoundIdWithVolume(0x129, &mPos, (u8) mUnk_52a);
         if (data_ov000_020ca2d4[mUnk_51c] >= 8) {
             data_ov000_020ca2d4[mUnk_51c] = 0;
         }
@@ -78,7 +78,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154208() {
 void UnkStruct_0216cef8::func_ov054_0215410c() {
     UnkStruct_02039208 v1(0, 0, 0);
     SlotPlayer *v2 = GetObjectBySlot(0);
-    UnkStruct_02039208 *v6 = &v2->mUnk_5c;
+    UnkStruct_02039208 *v6 = &v2->mPos;
     UnkStruct_02039208 v3 = *v6;
     v1.x = v3.x & data_02085aa4;
     v1.y = -0x2000 - data_ov000_020cad94[0];
@@ -92,7 +92,7 @@ void UnkStruct_0216cef8::func_ov054_0215410c() {
         v4 = 2;
     }
     if (v4 == 2) {
-        StartSoundId(0x17e, &mUnk_5c);
+        StartSoundId(0x17e, &mPos);
     }
     func_ov000_020a0b64(0x1f, data_ov054_0216bfb8[v4], &v1, 0, 0, 0);
 }
@@ -131,25 +131,25 @@ BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
         mUnk_526 = 0;
         mUnk_532 = 0;
         mUnk_533 = 0;
-        mUnk_dc.y = -0x4000;
-        mUnk_bc = -0x300;
-        mUnk_cc.y = 0x3000;
+        mTargetVelocity.y = -0x4000;
+        mVerticalAcceleration = -0x300;
+        mVelocity.y = 0x3000;
         mUnk_510.mUnk_04 = 0x1000;
         mUnk_510.mUnk_08 = 0x1000;
         mUnk_52c = 5;
         mUnk_52e = 0;
         mUnk_530 = 0;
-        mUnk_36c.mUnk_04 = 0x10;
-        mUnk_36c.mUnk_08 = 0x10;
-        mUnk_384.mUnk_04 = 0;
-        mUnk_384.mUnk_08 = 0x10;
-        mUnk_378.mUnk_04 = 0x20;
-        mUnk_378.mUnk_08 = 0x20;
+        mEndBoundsSize.mUnk_04 = 0x10;
+        mEndBoundsSize.mUnk_08 = 0x10;
+        mBoundsOffset.mUnk_04 = 0;
+        mBoundsOffset.mUnk_08 = 0x10;
+        mViewBoundsSize.mUnk_04 = 0x20;
+        mViewBoundsSize.mUnk_08 = 0x20;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_524 == 0) {
-            func_ov000_020a08a4();
+            AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mUnk_cc.y <= -0x1800) {
+            if (mVelocity.y <= -0x1800) {
                 mUnk_526 = 8;
                 mUnk_524 = 1;
             }
@@ -218,12 +218,12 @@ s32 UnkStruct_0216cef8::TryInitOnCreate() {
     mUnk_484.mUnk_08 = 0;
     mUnk_490.mUnk_04 = 0;
     mUnk_490.mUnk_08 = 0;
-    mUnk_36c.mUnk_04 = 0x10;
-    mUnk_36c.mUnk_08 = 0x10;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 8;
-    mUnk_378.mUnk_04 = 0x10;
-    mUnk_378.mUnk_08 = 0x10;
+    mEndBoundsSize.mUnk_04 = 0x10;
+    mEndBoundsSize.mUnk_08 = 0x10;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 8;
+    mViewBoundsSize.mUnk_04 = 0x10;
+    mViewBoundsSize.mUnk_08 = 0x10;
     if ((data_ov000_020ca2cc.mUnk_00 & gFlags) == 0) {
         mUnk_528 = 0;
         SetCurrentFunc(&data_ov054_02171728);
@@ -252,15 +252,15 @@ BOOL UnkStruct_0216cef8::AdvanceNormalState() {
 s32 UnkStruct_0216cef8::DrawObject() {
     u16 v1 = mUnk_52a;
     if (v1 != 0) {
-        AddMainOamEntriesScrolled(data_ov011_0212ee74[v1 - 1], mUnk_5c.x, mUnk_5c.y + 0x8000, 0, mUnk_530, 3, &mUnk_510,
-                                  0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212ee74[v1 - 1], mPos.x, mPos.y + 0x8000, 0, mUnk_530, 3, &mUnk_510, 0, 0,
+                                  0);
     } else {
         if (mUnk_528 == 0) {
             return TRUE;
         }
         u8 v2 = gCycleFrameIndex;
         u8 v3 = func_ov000_02098798(0);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[v2 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v3, 1, 3, 0, 0, 0, 0);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[v2 + 15], mPos.x, mPos.y + 0x8000, v3, 1, 3, 0, 0, 0, 0);
     }
     return TRUE;
 }

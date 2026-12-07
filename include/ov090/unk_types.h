@@ -288,7 +288,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov090_02181580(s32 a);
     BOOL func_ov090_021815f4(s32 a);
     BOOL func_ov090_021816f8(s32 a);
@@ -431,7 +431,7 @@ public:
     /* 194 */ UnkStruct_0217db60 mUnk_194;
 };
 
-class UnkStruct_021854d4 : public UnkStruct_020986e0 {
+class UnkStruct_021854d4 : public ReactiveObject {
 public:
     UnkStruct_021854d4() {}
     virtual ~UnkStruct_021854d4() {

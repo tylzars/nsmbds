@@ -16,7 +16,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov121_0218dce0(void) {
+Process *func_ov121_0218dce0(void) {
     return new BigIronBall;
 }
 
@@ -56,14 +56,14 @@ const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 void BigIronBall::func_ov121_0218daf4() {
     s32 v1 = mUnk_1d0.GetSlopeClass();
     u8 v2 = mUnk_1d0.GetSlopeSide();
-    mUnk_c4 = data_ov121_0218df6c[v1];
+    mSpeedPerCall = data_ov121_0218df6c[v1];
     s32 v3 = mUnk_08 & 3;
     if (v3 != 0) {
-        mUnk_dc.x = data_ov121_0218df5c[v3][mUnk_2bd];
+        mTargetVelocity.x = data_ov121_0218df5c[v3][mFacing];
         return;
     }
     if (v1 != 0) {
-        mUnk_dc.x = data_ov121_0218df5c[3][v2];
+        mTargetVelocity.x = data_ov121_0218df5c[3][v2];
     }
 }
 
@@ -72,52 +72,52 @@ BOOL BigIronBall::func_ov121_0218d850() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        func_ov000_020a08c4();
-        func_ov000_020a08a4();
+        ApproachTargetVelocityX();
+        AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_cc.x > 0) {
-            mUnk_2bd = 0;
+        if (mVelocity.x > 0) {
+            mFacing = 0;
         } else {
-            mUnk_2bd = 1;
+            mFacing = 1;
         }
         mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
         mUnk_1d0.func_ov000_020a917c();
         if (mUnk_4a4 != 0) {
-            func_ov000_020998e4(0x300, 0x1000, 0x800);
-            if (mUnk_cc.y == 0) {
+            DecayVelocityOnGround(0x300, 0x1000, 0x800);
+            if (mVelocity.y == 0) {
                 mUnk_4a4 = 0;
             }
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
-            if (mUnk_cc.x != 0) {
-                UnkStruct_02039208 v2(mUnk_5c);
+            if (mVelocity.x != 0) {
+                UnkStruct_02039208 v2(mPos);
                 v2.z = 0x200000;
                 mUnk_49c = func_02022890(mUnk_49c, 0x83, v2, 0, 0, 0, 0);
             }
-            if (mUnk_cc.y < -0x2000) {
-                mUnk_cc.y = -0x2000;
+            if (mVelocity.y < -0x2000) {
+                mVelocity.y = -0x2000;
             }
             func_ov121_0218daf4();
             if (mPrevBits == 0) {
-                StartSoundId(0x6b, &mUnk_5c);
+                StartSoundId(0x6b, &mPos);
                 mUnk_4a4 = 1;
             }
         } else {
-            mUnk_c4 = 0;
+            mSpeedPerCall = 0;
         }
         if (mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags) != 0) {
-            mUnk_cc.y = 0;
+            mVelocity.y = 0;
         }
         mUnk_1d0.func_01ffe778(0, 0);
-        if ((mUnk_1d0.mContactFlags & (0x15 << mUnk_2bd)) != 0) {
+        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
             if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 mUnk_4a4 = 1;
             }
             {
-                UnkStruct_02039208 v3(mUnk_5c);
+                UnkStruct_02039208 v3(mPos);
                 s16 v4 = 30;
                 v3.y = v3.y + 0x1c000;
-                if (mUnk_2bd != 0) {
+                if (mFacing != 0) {
                     v3.x = v3.x - 0x18000;
                     func_02022a30(0x109, v3, &v4);
                 } else {
@@ -125,18 +125,18 @@ BOOL BigIronBall::func_ov121_0218d850() {
                     func_02022a30(0x106, v3, &v4);
                 }
             }
-            mUnk_2bd = mUnk_2bd ^ 1;
+            mFacing = mFacing ^ 1;
             if ((mUnk_08 & 0x1000) != 0) {
-                mUnk_cc.x = -mUnk_cc.x;
+                mVelocity.x = -mVelocity.x;
             } else {
-                mUnk_cc.x = -mUnk_cc.x >> 1;
+                mVelocity.x = -mVelocity.x >> 1;
             }
-            mUnk_dc.x = -mUnk_dc.x;
-            StartSoundId(0x6c, &mUnk_5c);
+            mTargetVelocity.x = -mTargetVelocity.x;
+            StartSoundId(0x6c, &mPos);
         }
-        mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 - (mUnk_cc.x >> 4);
-        if (mUnk_cc.x != 0) {
-            StartSoundIdUnlessRunning(0x6d, &mUnk_5c);
+        mRotation.mUnk_08 = mRotation.mUnk_08 - (mVelocity.x >> 4);
+        if (mVelocity.x != 0) {
+            StartSoundIdUnlessRunning(0x6d, &mPos);
         }
     }
     return TRUE;
@@ -144,10 +144,10 @@ BOOL BigIronBall::func_ov121_0218d850() {
 
 BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     BigIronBall *v2;
-    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
+    ReactiveObject *v1 = (ReactiveObject *) b->mUnk_04;
     v2 = (BigIronBall *) a->mUnk_04;
-    if (v1->mUnk_11c == 1) {
-        if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
+    if (v1->mGroup == 1) {
+        if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return TRUE;
         }
         if (v2->TryClaimContactFromPlayer(a, b) != 0) {
@@ -157,21 +157,21 @@ BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         v1->func_v25(v2, 0, 0x4000, 0);
         return TRUE;
     }
-    if (v1->mUnk_11c == 2) {
-        u8 v3 = v2->func_ov000_020a0444(v1);
-        if ((b->mUnk_14.mUnk_14 & 0x400) != 0 || v1->mUnk_0c == 0xb9 || v1->mUnk_0c == 0x67) {
-            if (v1->mUnk_0c == 0xb9) {
-                v2->mUnk_2bd = v3 ^ 1;
-                s32 v4 = v2->mUnk_cc.x;
-                v2->mUnk_cc.x = -v4;
-                StartSoundId(0x6c, &v2->mUnk_5c);
+    if (v1->mGroup == 2) {
+        u8 v3 = v2->IsRightOfOther(v1);
+        if ((b->mUnk_14.mUnk_14 & 0x400) != 0 || v1->mKindNumber == 0xb9 || v1->mKindNumber == 0x67) {
+            if (v1->mKindNumber == 0xb9) {
+                v2->mFacing = v3 ^ 1;
+                s32 v4 = v2->mVelocity.x;
+                v2->mVelocity.x = -v4;
+                StartSoundId(0x6c, &v2->mPos);
             } else {
-                v1->mUnk_3ee = v3;
-                v1->mUnk_3b4 = v1->mUnk_3b4 | 0x40;
-                if (v1->mUnk_0c == 0x67) {
-                    StartSoundId(0x6c, &v2->mUnk_5c);
+                v1->mContactSide = v3;
+                v1->mPendingReactions = v1->mPendingReactions | 0x40;
+                if (v1->mKindNumber == 0x67) {
+                    StartSoundId(0x6c, &v2->mPos);
                 } else {
-                    StartSoundId(0x70, &v2->mUnk_5c);
+                    StartSoundId(0x70, &v2->mPos);
                 }
             }
         }
@@ -190,46 +190,46 @@ s32 BigIronBall::TryInitOnCreate() {
     }
     u8 v1 = (mUnk_08 & 0x30) >> 4;
     if (v1 < 2) {
-        mUnk_2bd = v1 ^ 1;
+        mFacing = v1 ^ 1;
     } else {
-        mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
+        mFacing = func_ov000_0209acd4(this, &mPos);
     }
     if ((mUnk_08 & 0x100) != 0) {
         s32 v2;
-        func_ov000_020a069c(&v2, 0);
-        if ((((u32) v2 & 0x80000000) >> 31) ^ mUnk_2bd) {
+        FindNearestSlotObject(&v2, 0);
+        if ((((u32) v2 & 0x80000000) >> 31) ^ mFacing) {
             return 0;
         }
     }
-    mUnk_cc.x = data_ov121_0218df5c[mUnk_08 & 3][mUnk_2bd];
-    mUnk_dc.x = mUnk_cc.x;
-    mUnk_dc.y = -0x4000;
-    mUnk_dc.z = 0;
-    mUnk_9c.mUnk_06 = 0;
-    mUnk_9c.mUnk_08 = 0x2000;
+    mVelocity.x = data_ov121_0218df5c[mUnk_08 & 3][mFacing];
+    mTargetVelocity.x = mVelocity.x;
+    mTargetVelocity.y = -0x4000;
+    mTargetVelocity.z = 0;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0x2000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_36c.mUnk_04 = 0x120;
-    mUnk_36c.mUnk_08 = 0x50;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0x24;
-    mUnk_378.mUnk_04 = 0x50;
-    mUnk_378.mUnk_08 = 0x50;
-    mUnk_8c.x = 0;
-    mUnk_8c.y = 0x20000;
-    mUnk_8c.z = 0;
+    mEndBoundsSize.mUnk_04 = 0x120;
+    mEndBoundsSize.mUnk_08 = 0x50;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0x24;
+    mViewBoundsSize.mUnk_04 = 0x50;
+    mViewBoundsSize.mUnk_08 = 0x50;
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0x20000;
+    mCenterOffset.z = 0;
     mColliderX = 0;
     mColliderY = 0x1a000;
     mColliderWidth = 0x1a000;
     mColliderHeight = 0x1a000;
-    mUnk_120.func_ov000_020a47a0(this, &data_ov121_0218df80, 0);
-    mUnk_120.mUnk_14.mUnk_00 = mColliderX;
-    mUnk_120.mUnk_14.mUnk_04 = mColliderY;
-    mUnk_120.mUnk_14.mUnk_08 = mColliderWidth;
-    mUnk_120.mUnk_14.mUnk_0c = mColliderHeight;
-    mUnk_120.mUnk_aa = 1;
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &data_ov121_0218df80, 0);
+    mCollider.mUnk_14.mUnk_00 = mColliderX;
+    mCollider.mUnk_14.mUnk_04 = mColliderY;
+    mCollider.mUnk_14.mUnk_08 = mColliderWidth;
+    mCollider.mUnk_14.mUnk_0c = mColliderHeight;
+    mCollider.mUnk_aa = 1;
+    mCollider.func_ov000_020a46bc();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);
     mUnk_1d0.func_ov000_020a917c();
     mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
@@ -239,7 +239,7 @@ s32 BigIronBall::TryInitOnCreate() {
         mUnk_4a4 = 1;
     }
     SetCurrentFunc(&BigIronBall::func_ov121_0218d850);
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return TRUE;
 }
 
@@ -250,8 +250,8 @@ BOOL BigIronBall::AdvanceNormalState() {
 }
 
 s32 BigIronBall::DrawObject() {
-    UnkStruct_02039208 v1(mUnk_5c);
-    UnkStruct_020391f8 v2 = mUnk_9c;
+    UnkStruct_02039208 v1(mPos);
+    UnkStruct_020391f8 v2 = mRotation;
     v1.y = v1.y + 0x1a000;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);

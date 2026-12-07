@@ -1,5 +1,5 @@
 #pragma once
 
-class UnkStruct_0201325c;
+class Process;
 
-UnkStruct_0201325c *func_ov018_02132344(void);
+Process *func_ov018_02132344(void);

@@ -17,12 +17,12 @@ s32 RiderPlatform::TryCreateModelsOrLocateTex() {
 }
 
 void RiderPlatform::FlushAndDraw() {
-    UnkStruct_02039208 roundedPos(mUnk_5c);
+    UnkStruct_02039208 roundedPos(mPos);
     roundedPos.x &= -0x1000;
     roundedPos.y &= -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mThreePartQuad.DrawQuadsOfLength(&roundedPos, &mDrawOffset, mLength, mUnk_9c.mUnk_08);
+    mThreePartQuad.DrawQuadsOfLength(&roundedPos, &mDrawOffset, mLength, mRotation.mUnk_08);
 }
 
 s32 RiderPlatform::SetCurrentFunc(Unk02126d18FnA newFunc, s32 argument) {
@@ -51,9 +51,9 @@ void RiderPlatform::UpdateRiders() {
     Unk0201b0e8B *entry = mLine.mUnk_10;
     if (entry != 0) {
         do {
-            UnkStruct_020986e0 *carried = ((UnkStruct_020986e0 **) entry)[1];
-            if (carried->mUnk_11c == 1) {
-                s32 index = carried->mUnk_11e;
+            ReactiveObject *carried = ((ReactiveObject **) entry)[1];
+            if (carried->mGroup == 1) {
+                s32 index = carried->mOwnerSlot;
                 if ((u32) index < 2) {
                     mRiderFlags[index] = 1;
                     offset = entry->mUnk_28 - mLineHalfLength;
@@ -76,7 +76,7 @@ s32 RiderPlatform::AdvanceLineAndRiders() {
         flags[1] = 0;
     } else if (mCurrentFuncStep != -1) {
         UpdateRiders();
-        mLine.mAngle = mUnk_9c.mUnk_08;
+        mLine.mAngle = mRotation.mUnk_08;
         ((UnkStruct_0201c0f4 *) &mLine)->RefreshPointsFromOwner();
     }
     return 1;
@@ -86,8 +86,8 @@ s32 RiderPlatform::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_3b4 = 1;
-    mUnk_9c.mUnk_08 = 0;
+    mPendingReactions = 1;
+    mRotation.mUnk_08 = 0;
     mRiderOffsetSum = 0;
     mRemoveFromListPending = 1;
     u8 *flags = mRiderFlags;
@@ -105,13 +105,13 @@ s32 RiderPlatform::TryInitOnCreate() {
     s32 scaledSize = size << 3;
     s32 lineHalfLength = (scaledSize << 12) + 0x4000;
     mLineHalfLength = lineHalfLength;
-    mLine.SetupFromArgs(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mUnk_9c.mUnk_08, 0, 0);
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_36c.mUnk_04 = (scaledSize << 1) + 0x10;
-    mUnk_36c.mUnk_08 = (scaledSize << 1) + 0x10;
-    mUnk_378.mUnk_04 = (scaledSize << 1) + 0x10;
-    mUnk_378.mUnk_08 = (scaledSize << 1) + 0x10;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mRotation.mUnk_08, 0, 0);
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0;
+    mEndBoundsSize.mUnk_04 = (scaledSize << 1) + 0x10;
+    mEndBoundsSize.mUnk_08 = (scaledSize << 1) + 0x10;
+    mViewBoundsSize.mUnk_04 = (scaledSize << 1) + 0x10;
+    mViewBoundsSize.mUnk_08 = (scaledSize << 1) + 0x10;
     mCurrentFunc = 0;
     SetCurrentFunc((Unk02126d18FnA) &RiderPlatform::AdvanceLineAndRiders, 0);
     return 1;

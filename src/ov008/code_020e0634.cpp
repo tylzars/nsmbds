@@ -711,4 +711,4 @@ UnkStruct_02039208 *func_ov008_020e0528(void) {
 static inline Unk020e0590VoidFn h_03() {
     return &UnkStruct_020e0590::func_ov008_020e0558;
 }
-Unk0204c9a4W data_ov008_020ee2c8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov008_020e236c, 0x13a, 0x131}, NULL};
+Unk0204c9a4W data_ov008_020ee2c8 = {{(Process * (*) (void) ) func_ov008_020e236c, 0x13a, 0x131}, NULL};

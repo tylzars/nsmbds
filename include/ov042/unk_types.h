@@ -101,7 +101,7 @@ typedef BOOL (UnkStruct_021526e0::*Unk021526e0Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021526e0 : public UnkStruct_020986e0 {
+class UnkStruct_021526e0 : public ReactiveObject {
 public:
     UnkStruct_021526e0() {}
     virtual ~UnkStruct_021526e0();
@@ -120,7 +120,7 @@ public:
     virtual void StopBeingThrown();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(UnkStruct_020986e0 *a);
+    virtual void StartSlideFromStriker(ReactiveObject *a);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual s32 ReactToHazard();
@@ -130,10 +130,10 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL TryResolveContactAndSetFacing(UnkStruct_020986e0 *a);
+    BOOL TryResolveContactAndSetFacing(ReactiveObject *a);
     BOOL SetCurrentFunc(Unk021526e0Fn a);
     void ResetToKindZero();
     BOOL AdvanceRotatePitchUp();

@@ -115,10 +115,10 @@ BOOL TrySetPairOverlap(UnkStruct_020a4820 *first, UnkStruct_020a4820 *second) {
     }
     firstBox = &first->mUnk_14;
     secondBox = &second->mUnk_14;
-    firstColumn = firstBox->mUnk_00 + firstOwner->mUnk_5c.x;
-    firstRow = firstBox->mUnk_04 + firstOwner->mUnk_5c.y;
-    secondColumn = secondBox->mUnk_00 + secondOwner->mUnk_5c.x;
-    secondRow = secondBox->mUnk_04 + secondOwner->mUnk_5c.y;
+    firstColumn = firstBox->mUnk_00 + firstOwner->mPos.x;
+    firstRow = firstBox->mUnk_04 + firstOwner->mPos.y;
+    secondColumn = secondBox->mUnk_00 + secondOwner->mPos.x;
+    secondRow = secondBox->mUnk_04 + secondOwner->mPos.y;
     negatedColumn = 0;
     negatedRow = 0;
     diffColumn = firstColumn - secondColumn;
@@ -169,8 +169,8 @@ BOOL TrySetPairOverlapWrapped(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (g == b->mUnk_04) {
         return 0;
     }
-    c = a->mUnk_14.mUnk_00 + g->mUnk_5c.x & (e = data_02085aa4);
-    f = b->mUnk_14.mUnk_00 + b->mUnk_04->mUnk_5c.x;
+    c = a->mUnk_14.mUnk_00 + g->mPos.x & (e = data_02085aa4);
+    f = b->mUnk_14.mUnk_00 + b->mUnk_04->mPos.x;
     d = f & e;
     if (a->TrySetPairOverlapAtX(b, c, d) != 0) {
         return 1;
@@ -199,8 +199,8 @@ BOOL UnkStruct_020a4820::TrySetPairOverlapAtX(UnkStruct_020a4820 *otherCollider,
 
     box = &mUnk_14;
     otherBox = &otherCollider->mUnk_14;
-    thisRow = box->mUnk_04 + mUnk_04->mUnk_5c.y;
-    otherRow = otherBox->mUnk_04 + otherCollider->mUnk_04->mUnk_5c.y;
+    thisRow = box->mUnk_04 + mUnk_04->mPos.y;
+    otherRow = otherBox->mUnk_04 + otherCollider->mUnk_04->mPos.y;
     negatedColumn = 0;
     negatedRow = 0;
     diffColumn = thisColumn - otherColumn;

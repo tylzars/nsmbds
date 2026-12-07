@@ -76,9 +76,9 @@ public:
     void ReactToPowerThreeContact();
     void func_v47();
     void ReactToStomp();
-    void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void func_ov016_021332a4(SlotPlayer *b);
-    void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov016_021333d4(s32 a);
 
     /* 4bc */ UnkStruct_02019948 mUnk_4bc;

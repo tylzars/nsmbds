@@ -21,8 +21,8 @@ public:
     virtual void ReactToMovingPlayer();
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov036_02142204();
     BOOL func_ov036_021422c0();
     BOOL func_ov036_02142420();

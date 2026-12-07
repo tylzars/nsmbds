@@ -20,7 +20,7 @@ extern const Unk0216c014 data_ov023_0213eb8c;
 extern const Unk020a47a0 data_ov023_0213eb98;
 extern const Unk020a47a0 data_ov023_0213ebb4;
 
-class UnkStruct_0213ed58 : public UnkStruct_020986e0 {
+class UnkStruct_0213ed58 : public ReactiveObject {
 public:
     UnkStruct_0213ed58() {}
     virtual ~UnkStruct_0213ed58() {}
@@ -63,5 +63,5 @@ public:
 };
 
 BOOL LoadSanboFiles(void);
-UnkStruct_0201325c *func_ov023_0213dbdc(void);
+Process *func_ov023_0213dbdc(void);
 void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

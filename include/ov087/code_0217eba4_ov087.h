@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadWaterlandUzuFiles(void);
-UnkStruct_0201325c *func_ov087_0217f4c0(void);
+Process *func_ov087_0217f4c0(void);

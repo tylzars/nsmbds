@@ -290,7 +290,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         return;
     }
     {
-        UnkStruct_02039208 *v7 = &v3->mUnk_5c;
+        UnkStruct_02039208 *v7 = &v3->mPos;
         UnkStruct_02039208 l(*v7);
 
         v4 = v4 - 1;
@@ -693,7 +693,7 @@ void func_ov000_020bf150(s32 a) {
     const s32 *v4;
     s32 i;
     UnkStruct_02039208 *p;
-    p = &GetObjectBySlot(a)->mUnk_5c;
+    p = &GetObjectBySlot(a)->mPos;
     UnkStruct_02039208 v5(*p);
     UnkStruct_02039208 v6(0, 0, 0);
     v6.x = v5.x & data_02085aa4;
@@ -1019,8 +1019,8 @@ void SubScreenPanel::func_ov000_020be52c(s32 b, s32 c) {
 }
 
 void SubScreenPanel::func_ov000_020be4cc(s32 b) {
-    func_0200419c(11, data_ov052_0215c36c, 0, mUnk_b2[b], 0, 0, 0, 0, 0,
-                  mUnk_94[b].mUnk_00 >> 12, mUnk_94[b].mUnk_04 >> 12);
+    func_0200419c(11, data_ov052_0215c36c, 0, mUnk_b2[b], 0, 0, 0, 0, 0, mUnk_94[b].mUnk_00 >> 12,
+                  mUnk_94[b].mUnk_04 >> 12);
 }
 
 s32 func_ov000_020be490(void) {

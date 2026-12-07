@@ -4,7 +4,7 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_020018ec.h"
 
-class UnkStruct_0217e228 : public UnkStruct_020986e0 {
+class UnkStruct_0217e228 : public ReactiveObject {
 public:
     UnkStruct_0217e228() {}
     virtual ~UnkStruct_0217e228();

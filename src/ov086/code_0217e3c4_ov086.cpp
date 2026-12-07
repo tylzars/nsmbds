@@ -23,7 +23,7 @@ static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov086_0217eae8(void) {
+Process *func_ov086_0217eae8(void) {
     return new SandTornado;
 }
 
@@ -36,8 +36,8 @@ BOOL LoadSandTornadoFiles(void) {
 
 void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
-    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) a->mUnk_04;
-    if (!func_ov086_0217e8fc_inline(v1->mUnk_11c, 1)) {
+    ReactiveObject *v2 = (ReactiveObject *) a->mUnk_04;
+    if (!func_ov086_0217e8fc_inline(v1->mGroup, 1)) {
         return;
     }
     if (func_ov086_0217e8fc_inline(v1->mPower, 3)) {
@@ -50,8 +50,8 @@ void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     }
     UnkStruct_020e91dc *v3 = &v1->mUnk_6d0;
     v3->mUnk_21 = 1;
-    UnkStruct_02039208 *v4 = &v2->mUnk_5c;
-    UnkStruct_02039208 *v5 = &v1->mUnk_5c;
+    UnkStruct_02039208 *v4 = &v2->mPos;
+    UnkStruct_02039208 *v5 = &v1->mPos;
     if (func_ov086_0217e8fc_inline(v3->mUnk_20, 0)) {
         s32 v6 = v5->x - v4->x;
         v3->mUnk_20 = 1;
@@ -82,7 +82,7 @@ void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         v3->mUnk_14 = 0x800;
     }
     if (func_02043398((u16 *) &v3->mUnk_1e) == 0) {
-        v1->mUnk_cc.y = 0x1000;
+        v1->mVelocity.y = 0x1000;
     }
 }
 
@@ -108,23 +108,23 @@ s32 SandTornado::TryInitOnCreate() {
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    mUnk_5c.z = 0x100000;
+    mPos.z = 0x100000;
     mUnk_4d8 = 0;
     mUnk_4dc = 0;
     NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 0, 5);
     NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 1, 6);
     mSandTornadoNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
     mSandTornadoNsbta.func_02018c74(0, 0, 0x800, 0);
-    mUnk_120.func_ov000_020a47a0(this, &data_ov086_0217eb40, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &data_ov086_0217eb40, 0);
+    mCollider.func_ov000_020a46bc();
     return TRUE;
 }
 
 s32 SandTornado::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_02044888(&data_0208b6e8, mUnk_9c.mUnk_06);
-    func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04 + 0x800);
-    func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_020448b4(&data_0208b6e8, mRotation.mUnk_04 + 0x800);
+    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
     mSandTornadoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mSandTornadoNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
@@ -136,9 +136,9 @@ BOOL SandTornado::AdvanceNormalState() {
     mSandTornadoNsbta.func_02018c54();
     RequestEndIfOutOfBounds(0);
     UnkStruct_02039208 v1;
-    s32 v3 = mUnk_5c.z;
-    s32 v2 = mUnk_5c.y + 0x60000;
-    s32 v4 = mUnk_5c.x;
+    s32 v3 = mPos.z;
+    s32 v2 = mPos.y + 0x60000;
+    s32 v4 = mPos.x;
     v1.x = v4;
     v1.y = v2;
     v1.z = v3;

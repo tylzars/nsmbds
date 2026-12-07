@@ -52,7 +52,7 @@ static inline void func_ov013_02138dec_inline(UnkStruct_02039208 *v, s32 a, s32 
     v->z = c;
 }
 
-UnkStruct_0201325c *CreateKoopafire() {
+Process *CreateKoopafire() {
     return new Koopafire();
 }
 
@@ -92,11 +92,11 @@ BOOL Koopafire::SetCurrentFunc(Unk02138b6cFn newFunc, s32 handlerArg) {
     return TRUE;
 }
 
-void Koopafire::RequestEndOnEvent(UnkStruct_020986e0 *a) {
+void Koopafire::RequestEndOnEvent(ReactiveObject *a) {
     UnkStruct_02039208 burstPos;
-    func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
+    func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
     func_02022220(burstPos);
-    StartSoundId(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mPos);
     RequestEndAndAdjustEntry(1);
 }
 
@@ -108,23 +108,23 @@ BOOL Koopafire::AdvanceCurrentFunc(s32 handlerArg) {
 }
 
 s32 Koopafire::ResolvePlayerContact() {
-    if ((u16) (mUnk_120.mUnk_a0 & 1) != 0) {
-        SlotPlayer *touchedObject = func_ov000_020a3d68(&mUnk_120);
-        if (func_ov013_02139c88_inline(data_0208b350[touchedObject->mUnk_11e]) == 0) {
+    if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
+        SlotPlayer *touchedObject = func_ov000_020a3d68(&mCollider);
+        if (func_ov013_02139c88_inline(data_0208b350[touchedObject->mOwnerSlot]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {
-                StartSoundId(0x125, &mUnk_5c);
+                StartSoundId(0x125, &mPos);
                 return 1;
             }
             if (GetBlueShellSlideKind(touchedObject) == 2) {
-                StartSoundId(0x125, &mUnk_5c);
+                StartSoundId(0x125, &mPos);
                 return 1;
             }
             if (func_ov013_02139c88_inline_s8(touchedObject->mPower) != 0) {
-                StartSoundId(0x125, &mUnk_5c);
+                StartSoundId(0x125, &mPos);
                 return 1;
             }
             if (func_ov013_02139c88_inline_79c(touchedObject) == 0) {
-                if (func_ov000_02098dd8(mUnk_5c.y, &mUnk_120, touchedObject->mUnk_11e) != 0) {
+                if (func_ov000_02098dd8(mPos.y, &mCollider, touchedObject->mOwnerSlot) != 0) {
                     return 2;
                 }
                 touchedObject->TryTakeDamage(this, 0, 0x4000, 0);
@@ -138,21 +138,21 @@ s32 Koopafire::ResolvePlayerContact() {
 BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mUnk_cc.x = -0x1400;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
+        mVelocity.x = -0x1400;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
         mTimer = 0xf3;
         SetEmitterIdsFromTable();
         func_ov013_02139010();
         mNsbtaAnmObj.func_02018c74(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        func_ov000_020a0a70();
+        AdvancePosByVelocity();
         mNsbtaAnmObj.func_02018c54();
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
             UnkStruct_02039208 burstPos;
-            func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
+            func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             func_02022220(burstPos);
             RequestEndAndAdjustEntry(1);
             return 1;
@@ -169,9 +169,9 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         mSpeed = 0x3000;
         s32 startAngleIndex = (u16) mAngle >> 4;
         s32 startSpeed = mSpeed;
-        mUnk_cc.x = (s32) (((s64) startSpeed * data_02080304[startAngleIndex * 2 + 1] + 0x800) >> 12);
-        mUnk_cc.y = (s32) (((s64) startSpeed * data_02080304[startAngleIndex * 2] + 0x800) >> 12);
-        mUnk_cc.z = 0;
+        mVelocity.x = (s32) (((s64) startSpeed * data_02080304[startAngleIndex * 2 + 1] + 0x800) >> 12);
+        mVelocity.y = (s32) (((s64) startSpeed * data_02080304[startAngleIndex * 2] + 0x800) >> 12);
+        mVelocity.z = 0;
         mTimer = 0x17c;
         mNsbtaAnmObj.func_02018c74(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -179,17 +179,17 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         if (mTimer >= 0x170) {
             s32 angleIndex = (u16) mAngle >> 4;
             s32 speed = mSpeed;
-            mUnk_cc.x = (s32) (((s64) speed * data_02080304[angleIndex * 2 + 1] + 0x800) >> 12);
-            mUnk_cc.y = (s32) (((s64) speed * data_02080304[angleIndex * 2] + 0x800) >> 12);
-            mUnk_cc.z = 0;
+            mVelocity.x = (s32) (((s64) speed * data_02080304[angleIndex * 2 + 1] + 0x800) >> 12);
+            mVelocity.y = (s32) (((s64) speed * data_02080304[angleIndex * 2] + 0x800) >> 12);
+            mVelocity.z = 0;
             mSpeed -= 0x32a;
         }
-        func_ov000_020a0a70();
+        AdvancePosByVelocity();
         mNsbtaAnmObj.func_02018c54();
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
             UnkStruct_02039208 burstPos;
-            func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
+            func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             func_02022220(burstPos);
             RequestEndAndAdjustEntry(1);
             return 1;
@@ -214,7 +214,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (step == 1) {
-            mUnk_5c.x = mUnk_5c.x - mSpeed;
+            mPos.x = mPos.x - mSpeed;
             mNsbtaAnmObj.func_02018c54();
             mTimer = mTimer - 1;
             if (((mUnk_08 >> 12) & 15) != 0) {
@@ -236,18 +236,18 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             if (mAimFrames == 0) {
                 SlotPlayer *player = GetCurrentSlotObject();
                 UnkStruct_020391e8 aimPoint;
-                aimPoint.mUnk_04 = player->mUnk_5c.x;
-                aimPoint.mUnk_08 = player->mUnk_5c.y;
+                aimPoint.mUnk_04 = player->mPos.x;
+                aimPoint.mUnk_08 = player->mPos.y;
                 mTargetAngle = ComputeAngleToPoint(&aimPoint);
                 mApproachCallsRemaining = 7;
             }
             if (mApproachCallsRemaining > 0) {
                 func_020433f8(&mAngle, mTargetAngle, 0x100);
-                mUnk_9c.mUnk_08 = mAngle + 0x8000;
+                mRotation.mUnk_08 = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
-                mUnk_cc.x = (s32) (((s64) data_02080304[angleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
-                mUnk_cc.y = (s32) (((s64) data_02080304[angleIndex * 2] * 0xa00 + 0x800) >> 12);
-                mUnk_cc.z = 0;
+                mVelocity.x = (s32) (((s64) data_02080304[angleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
+                mVelocity.y = (s32) (((s64) data_02080304[angleIndex * 2] * 0xa00 + 0x800) >> 12);
+                mVelocity.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
             AdvancePositionByAngle();
@@ -255,7 +255,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 UnkStruct_02039208 burstPos;
-                func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
+                func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
                 func_02022220(burstPos);
                 RequestEndAndAdjustEntry(1);
                 return 1;
@@ -290,12 +290,12 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             }
             if (mApproachCallsRemaining > 0) {
                 func_020433f8(&mAngle, mTargetAngle, 0x100);
-                mUnk_9c.mUnk_08 = mAngle + 0x8000;
+                mRotation.mUnk_08 = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
                 s32 speed = mSpeed;
-                mUnk_cc.x = (s32) (((s64) speed * data_02080304[angleIndex * 2 + 1] + 0x800) >> 12);
-                mUnk_cc.y = (s32) (((s64) speed * data_02080304[angleIndex * 2] + 0x800) >> 12);
-                mUnk_cc.z = 0;
+                mVelocity.x = (s32) (((s64) speed * data_02080304[angleIndex * 2 + 1] + 0x800) >> 12);
+                mVelocity.y = (s32) (((s64) speed * data_02080304[angleIndex * 2] + 0x800) >> 12);
+                mVelocity.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
             AdvancePositionByAngle();
@@ -310,18 +310,18 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             if (mAimFrames == 0) {
                 SlotPlayer *player = GetCurrentSlotObject();
                 UnkStruct_020391e8 aimPoint;
-                aimPoint.mUnk_04 = player->mUnk_5c.x;
-                aimPoint.mUnk_08 = player->mUnk_5c.y;
+                aimPoint.mUnk_04 = player->mPos.x;
+                aimPoint.mUnk_08 = player->mPos.y;
                 mTargetAngle = ComputeAngleToPoint(&aimPoint);
                 mApproachCallsRemaining = 7;
             }
             if (mApproachCallsRemaining > 0) {
                 func_020433f8(&mAngle, mTargetAngle, 0x100);
-                mUnk_9c.mUnk_08 = mAngle + 0x8000;
+                mRotation.mUnk_08 = mAngle + 0x8000;
                 s32 playerAngleIndex = (u16) mAngle >> 4;
-                mUnk_cc.x = (s32) (((s64) data_02080304[playerAngleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
-                mUnk_cc.y = (s32) (((s64) data_02080304[playerAngleIndex * 2] * 0xa00 + 0x800) >> 12);
-                mUnk_cc.z = 0;
+                mVelocity.x = (s32) (((s64) data_02080304[playerAngleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
+                mVelocity.y = (s32) (((s64) data_02080304[playerAngleIndex * 2] * 0xa00 + 0x800) >> 12);
+                mVelocity.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
             AdvancePositionByAngle();
@@ -329,7 +329,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 UnkStruct_02039208 burstPos;
-                func_ov013_02139e40_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
+                func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
                 func_02022220(burstPos);
                 RequestEndAndAdjustEntry(1);
                 return 1;
@@ -340,7 +340,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
 }
 
 s16 Koopafire::ComputeAngleToPoint(UnkStruct_020391e8 *point) {
-    s16 angle = func_02043b6c(point->mUnk_04 - mUnk_5c.x, -(point->mUnk_08 - mUnk_5c.y));
+    s16 angle = func_02043b6c(point->mUnk_04 - mPos.x, -(point->mUnk_08 - mPos.y));
     u32 shiftedAngle;
     shiftedAngle = angle + 0xc000 & 0xffff;
     return shiftedAngle;
@@ -352,18 +352,18 @@ s32 Koopafire::TryInitOnCreate() {
     }
     gLastPolygonIdOffset = (s8) (gLastPolygonIdOffset + 1) % 5;
     mPolygonIdOffset = gLastPolygonIdOffset;
-    mUnk_120.func_ov000_020a47a0(this, &gKoopafireColliderParams, 0);
-    mUnk_120.func_ov000_020a46bc();
-    mUnk_cc.x = (gVerticalOffsetsAndVelocities + 2)[mUnk_2bd];
-    mUnk_cc.y = 0;
-    mUnk_cc.z = 0;
-    mUnk_2c6 = 0x2ff0;
-    mUnk_36c.mUnk_04 = 0x30;
-    mUnk_36c.mUnk_08 = 4;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_378.mUnk_04 = 0x30;
-    mUnk_378.mUnk_08 = 4;
+    mCollider.func_ov000_020a47a0(this, &gKoopafireColliderParams, 0);
+    mCollider.func_ov000_020a46bc();
+    mVelocity.x = (gVerticalOffsetsAndVelocities + 2)[mFacing];
+    mVelocity.y = 0;
+    mVelocity.z = 0;
+    mFlags = 0x2ff0;
+    mEndBoundsSize.mUnk_04 = 0x30;
+    mEndBoundsSize.mUnk_08 = 4;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0;
+    mViewBoundsSize.mUnk_04 = 0x30;
+    mViewBoundsSize.mUnk_08 = 4;
     mFirstEmitterHandle = 0;
     mSecondEmitterHandle = 0;
     EnterKindHandler();
@@ -399,18 +399,18 @@ void Koopafire::SetAngledEmitterIds() {
 }
 
 void Koopafire::func_ov013_02139010() {
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_08 = 0;
 }
 
 void Koopafire::ClearModelAngle() {
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_08 = 0;
 }
 
 void Koopafire::InitAimPosFromPlayerOffset() {
     SlotPlayer *player = GetCurrentSlotObject();
     UnkStruct_020391e8 aimPoint;
-    aimPoint.mUnk_04 = player->mUnk_5c.x;
-    aimPoint.mUnk_08 = player->mUnk_5c.y;
+    aimPoint.mUnk_04 = player->mPos.x;
+    aimPoint.mUnk_08 = player->mPos.y;
     s32 verticalOffset = gVerticalOffsetsAndVelocities[(mUnk_08 >> 8) & 3];
     aimPoint.mUnk_04 = aimPoint.mUnk_04 - 0x30000;
     aimPoint.mUnk_08 = aimPoint.mUnk_08 + verticalOffset;
@@ -425,27 +425,27 @@ void Koopafire::InitAimPosFromPlayerOffset() {
     mAimPos.mUnk_08 = aimPoint.mUnk_08;
     s16 r = ComputeAngleToPoint(&aimPoint);
     mAngle = r;
-    mUnk_9c.mUnk_08 = r + 0x8000;
+    mRotation.mUnk_08 = r + 0x8000;
 }
 
 void Koopafire::SetAngleFromParam() {
     mAngle = mUnk_08 >> 4;
-    mUnk_9c.mUnk_08 = mAngle + 0x8000;
+    mRotation.mUnk_08 = mAngle + 0x8000;
 }
 
 BOOL Koopafire::AdvanceNormalState() {
     AdvanceCurrentFunc(1);
     UnkStruct_02039208 emitterPos;
-    func_ov013_02138dec_inline(&emitterPos, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z + 0x1000);
+    func_ov013_02138dec_inline(&emitterPos, mPos.x, mPos.y, mPos.z + 0x1000);
     mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, mFirstEmitterId, emitterPos, 0, 0, 0, 0);
     mSecondEmitterHandle =
         KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, mSecondEmitterId, emitterPos, 0, 0, 0, 0);
-    StartSoundIdUnlessRunning(223, &mUnk_5c);
+    StartSoundIdUnlessRunning(223, &mPos);
     s32 contactResult = ResolvePlayerContact();
     if (contactResult != 0) {
         if (contactResult == 1) {
             UnkStruct_02039208 burstPos;
-            func_ov013_02138dec_inline(&burstPos, mUnk_5c.x, mUnk_5c.y, 0x101000);
+            func_ov013_02138dec_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             func_02022220(burstPos);
         }
         RequestEndAndAdjustEntry(1);
@@ -460,11 +460,11 @@ BOOL Koopafire::AdvanceNormalState() {
 
 BOOL Koopafire::IsOffscreenLeftTopBottom() {
     s32 slotIndex = gCurrentSlot;
-    if (mUnk_5c.x + 0x14000 < data_ov000_020cae1c[slotIndex] - 0x20000) {
+    if (mPos.x + 0x14000 < data_ov000_020cae1c[slotIndex] - 0x20000) {
         return 1;
     }
     s32 scrollVertical = data_ov000_020cad94[slotIndex];
-    s32 shotVertical = mUnk_5c.y;
+    s32 shotVertical = mPos.y;
     if (shotVertical - 0x14000 > 0x20000 - scrollVertical) {
         return 1;
     }
@@ -472,8 +472,8 @@ BOOL Koopafire::IsOffscreenLeftTopBottom() {
 }
 
 s32 Koopafire::DrawObject() {
-    UnkStruct_02039208 drawPos = mUnk_5c;
-    UnkStruct_020391f8 drawAngles = mUnk_9c;
+    UnkStruct_02039208 drawPos = mPos;
+    UnkStruct_020391f8 drawAngles = mRotation;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawAngles.mUnk_06);
     func_0204485c(&data_0208b6e8, drawAngles.mUnk_08);

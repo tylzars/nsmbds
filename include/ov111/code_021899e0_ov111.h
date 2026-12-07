@@ -8,4 +8,4 @@ extern Unk0218a52cFn data_ov111_0218a760;
 extern Unk0218a52cFn data_ov111_0218a768;
 extern Unk0218a52cFn gDefaultFuncEntryOv111;
 
-UnkStruct_0201325c *func_ov111_0218a354(void);
+Process *func_ov111_0218a354(void);

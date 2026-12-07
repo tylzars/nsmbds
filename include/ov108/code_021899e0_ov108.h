@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadCrasherFiles(void);
-UnkStruct_0201325c *func_ov108_0218ad74(void);
+Process *func_ov108_0218ad74(void);

@@ -40,7 +40,7 @@ public:
     /* 622 */ u8 pad_622[2];
 };
 
-class SandTornado : public UnkStruct_020986e0 {
+class SandTornado : public ReactiveObject {
 public:
     SandTornado();
     virtual ~SandTornado();

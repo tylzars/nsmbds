@@ -240,7 +240,7 @@ void ResetTexMatrix(void) {
     reg_G3_MTX_MODE = 2;
 }
 
-Unk0204c9a4W data_ov010_021271dc = {{(UnkStruct_0201325c * (*) (void) ) func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
+Unk0204c9a4W data_ov010_021271dc = {{(Process * (*) (void) ) func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
 
 void UnkStruct_02039208::SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *scale, u16 angle) {
     s32 translateDepth = z;
@@ -310,13 +310,13 @@ UnkStruct_021271f0 *func_ov010_020f5d1c(void) {
 const u32 gIDokanTexIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
 
 void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
-    UnkStruct_020986e0 *other = (UnkStruct_020986e0 *) otherCollider->mUnk_04;
+    ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;
     UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) self->mUnk_04;
-    if (other->mUnk_11c != 1) {
+    if (other->mGroup != 1) {
         return;
     }
     s32 halfOverlap = *OFFSET_PTR(s32, self, 0x64);
-    if (other->mUnk_cc.y <= 0) {
+    if (other->mVelocity.y <= 0) {
         return;
     }
     if (halfOverlap <= 0) {
@@ -329,12 +329,12 @@ void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *sel
         return;
     }
     owner->mPlayerUpwardContact = 1;
-    UnkStruct_02039208 *otherPosPtr = &other->mUnk_5c;
+    UnkStruct_02039208 *otherPosPtr = &other->mPos;
     UnkStruct_02039208 shiftedPos = *otherPosPtr;
     shiftedPos.y -= halfOverlap << 1;
-    other->mUnk_5c.x = shiftedPos.x;
-    other->mUnk_5c.y = shiftedPos.y;
-    other->mUnk_5c.z = shiftedPos.z;
+    other->mPos.x = shiftedPos.x;
+    other->mPos.y = shiftedPos.y;
+    other->mPos.z = shiftedPos.z;
 }
 
 BOOL UnkStruct_021271f0::SetCurrentFunc(Unk021271f0Fn *newEntry) {
@@ -362,8 +362,8 @@ BOOL UnkStruct_021271f0::IsOffsetTileValueZero() {
         return 1;
     }
     UnkStruct_02039208 probePos;
-    probePos.x = mUnk_5c.x;
-    probePos.y = mUnk_5c.y;
+    probePos.x = mPos.x;
+    probePos.y = mPos.y;
     if (mOffsetTileCountX != 0) {
         if (mOffsetDirectionX == 0) {
             probePos.x = probePos.x - (mOffsetTileCountX << 16);
@@ -396,9 +396,9 @@ BOOL UnkStruct_021271f0::AdvanceCreateOnUpwardContact() {
         if (IsOffsetTileValueZero() == 0) {
             mOffsetTileFilled = 1;
         }
-        if (GetTileValueAtFixedPos(mUnk_5c.x, mUnk_5c.y) == 0) {
+        if (GetTileValueAtFixedPos(mPos.x, mPos.y) == 0) {
             if (mTimer == 0 && mPlayerUpwardContact != 0 && mOffsetTileFilled == 0) {
-                func_ov000_0209e7d0(mUnk_5c.x - 0x8000, mUnk_5c.y + 0x8000, 0x20040033, 0, 2, 0, 0, 1);
+                func_ov000_0209e7d0(mPos.x - 0x8000, mPos.y + 0x8000, 0x20040033, 0, 2, 0, 0, 1);
                 mTimer = 16;
             }
         }
@@ -415,10 +415,10 @@ s32 UnkStruct_021271f0::TryInitOnCreate() {
     mOffsetDirectionX = (packedParams >> 16) & 0xf;
     mPlayerUpwardContact = 0;
     mOffsetTileFilled = 0;
-    mUnk_120.func_ov000_020a47a0(this, &data_ov010_02122584, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &data_ov010_02122584, 0);
+    mCollider.func_ov000_020a46bc();
     SetCurrentFunc(&gDefaultCurrentFunc);
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return 1;
 }
 

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadKabochanFilesAndTexPlttBase(void);
-UnkStruct_0201325c *func_ov071_021790e4(void);
+Process *func_ov071_021790e4(void);

@@ -13,7 +13,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0204c9a4W data_ov009_020db0b0 = {{func_ov009_020d8fb4, 0x138, 0x12f}, func_ov009_020d8cb0};
 
-UnkStruct_0201325c *func_ov009_020d8fb4(void) {
+Process *func_ov009_020d8fb4(void) {
     return new UnkStruct_020d8c50();
 }
 
@@ -24,9 +24,9 @@ s32 UnkStruct_020d8c50::TryInitOnCreate() {
 }
 
 void func_ov009_020d8f1c(UnkStruct_020d8c50 *a) {
-    a->mUnk_5c.x = data_ov009_020d9928[a->mUnk_08];
-    a->mUnk_5c.y = -0xa0000;
-    a->mUnk_5c.z = -0xc8000;
+    a->mPos.x = data_ov009_020d9928[a->mUnk_08];
+    a->mPos.y = -0xa0000;
+    a->mPos.z = -0xc8000;
     a->mScale.x = 0x1000;
     a->mScale.y = 0x1000;
     a->mScale.z = 0x1000;
@@ -58,7 +58,7 @@ s32 UnkStruct_020d8c50::Release() {
 void UnkStruct_020d8c50::NotifyEndRequested() {}
 
 s32 UnkStruct_020d8c50::DrawObject() {
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     v1.x = v1.x - mCreator->mUnk_044;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mUnk_120.mUnk_60 = data_0208b6e8;
@@ -69,9 +69,9 @@ s32 UnkStruct_020d8c50::DrawObject() {
 s32 UnkStruct_020d8c50::AdvanceOnExecute() {
     UnkStruct_020cc4ec v1 = mCreator->mUnk_0ec;
     if (v1.mUnk_00 == 0) {
-        mUnk_5c.z = -0xc8000;
+        mPos.z = -0xc8000;
     } else {
-        mUnk_5c.z = 0xc8000;
+        mPos.z = 0xc8000;
     }
     mUnk_120.mUnk_90.func_0201feb8();
     switch (mUnk_120.mUnk_a4) {

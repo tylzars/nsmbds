@@ -27,7 +27,7 @@ public:
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021446e4 : public UnkStruct_020986e0 {
+class UnkStruct_021446e4 : public ReactiveObject {
 public:
     UnkStruct_021446e4() {}
     virtual ~UnkStruct_021446e4() {}
@@ -48,8 +48,8 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
     void func_ov033_02142e20();

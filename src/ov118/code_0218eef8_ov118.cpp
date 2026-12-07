@@ -99,7 +99,7 @@ Unk0218f098::Unk0218f098() {}
 
 Unk0218f0ac::Unk0218f0ac() {}
 
-UnkStruct_0201325c *func_ov118_0218f7a0(void) {
+Process *func_ov118_0218f7a0(void) {
     return new UnkStruct_02190048;
 }
 
@@ -181,15 +181,15 @@ void UnkStruct_02190048::func_ov118_0218f498() {
             Unk0218f498A *v3 = (Unk0218f498A *) v2->mOwner;
             if (v3 != 0 && v3->mUnk_11c == 1) {
                 UnkStruct_020391e8 *v7 = &v3->mUnk_5c;
-                v7->mUnk_08 = v1->mUnk_00.mUnk_3c.mUnk_08 + mUnk_5c.y;
+                v7->mUnk_08 = v1->mUnk_00.mUnk_3c.mUnk_08 + mPos.y;
                 if (v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                     s8 v5 = v3->mUnk_11e;
                     if ((u32) v5 < 2) {
                         UnkStruct_020391e8 v4;
                         v4.mUnk_04 = v7->mUnk_04;
-                        v4.mUnk_04 = v4.mUnk_04 - mUnk_5c.x;
+                        v4.mUnk_04 = v4.mUnk_04 - mPos.x;
                         v4.mUnk_08 = v7->mUnk_08;
-                        v4.mUnk_08 = v4.mUnk_08 - mUnk_5c.y;
+                        v4.mUnk_08 = v4.mUnk_08 - mPos.y;
                         mUnk_af8[v5].func_ov118_0218f8f4(&v4, v5, mMinLowestY);
                     }
                 }
@@ -215,7 +215,7 @@ void UnkStruct_02190048::InitControlPoints() {
 }
 
 void UnkStruct_02190048::func_ov118_0218f404() {
-    s32 v1 = mUnk_5c.y;
+    s32 v1 = mPos.y;
     Unk0218f0ac *v2 = mUnk_af8;
     Unk0218f0ac *v3 = v2 + 2;
     do {
@@ -302,8 +302,8 @@ void UnkStruct_02190048::CopyHeightsToControlPoints() {
 
 s32 UnkStruct_02190048::TryInitOnCreate() {
     mSegmentsEnd = 0;
-    mUnk_3b4 = 1;
-    mUnk_5c.z = 0xc0000;
+    mPendingReactions = 1;
+    mPos.z = 0xc0000;
     u32 v1 = mUnk_08;
     s32 v2 = (v1 & 0xf) + 1;
     u32 v3 = -(((v1 & 0xf0) >> 4) + 1) << 16;
@@ -333,7 +333,7 @@ BOOL UnkStruct_02190048::AdvanceNormalState() {
 s32 UnkStruct_02190048::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    DrawVertexStrip(&mBottomCoord, &mUnk_5c, mControlPoints, mControlPointsEnd, mCurvePoints);
+    DrawVertexStrip(&mBottomCoord, &mPos, mControlPoints, mControlPointsEnd, mCurvePoints);
     return TRUE;
 }
 

@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 #pragma once
 
 BOOL LoadGamaguchiFiles();
-UnkStruct_0201325c *func_ov080_0217d23c();
+Process *func_ov080_0217d23c();

@@ -9,13 +9,13 @@
 class UnkStruct_0217749c;
 typedef BOOL (UnkStruct_0217749c::*Unk0217749cFn)(s32);
 
-class UnkStruct_0217749c : public UnkStruct_020986e0 {
+class UnkStruct_0217749c : public ReactiveObject {
 public:
     virtual ~UnkStruct_0217749c() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL func_ov070_02175ad8(s32 a);
-    s32 func_ov070_02175c14(UnkStruct_020986e0 *a);
+    s32 func_ov070_02175c14(ReactiveObject *a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217749cFn a, s32 b);
 
@@ -31,7 +31,7 @@ typedef BOOL (UnkStruct_02177634::*Unk02177634Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02177634 : public UnkStruct_020986e0 {
+class UnkStruct_02177634 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02177634() {}
     virtual s32 TryInitOnCreate();
@@ -45,7 +45,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov070_02176770(s32 a);
     BOOL func_ov070_02176808(s32 a);
     BOOL func_ov070_02176904(s32 a);
@@ -74,7 +74,7 @@ public:
 
 class UnkStruct_020a4820;
 
-class KeronpaBody : public UnkStruct_020986e0 {
+class KeronpaBody : public ReactiveObject {
 public:
     virtual ~KeronpaBody() {}
     virtual s32 TryInitOnCreate();
@@ -84,7 +84,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void func_ov070_02177314();
     void func_ov070_02177108(s32 a);
 

@@ -14,7 +14,7 @@ typedef BOOL (UnkStruct_02179194::*Unk02179194Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02179194 : public UnkStruct_020986e0 {
+class UnkStruct_02179194 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02179194() {}
     virtual s32 TryInitOnCreate();
@@ -30,15 +30,15 @@ public:
     virtual void StopBeingThrown();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(UnkStruct_020986e0 *a);
+    virtual void StartSlideFromStriker(ReactiveObject *a);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual s32 ReactToHazard();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov068_02175fc0(UnkStruct_020986e0 *a);
+    BOOL func_ov068_02175fc0(ReactiveObject *a);
     BOOL func_ov068_021767c0(s32 a);
     BOOL func_ov068_02176914(s32 a);
     BOOL func_ov068_02176a84();
@@ -79,7 +79,7 @@ typedef BOOL (TogeMetBody::*Unk021792e4Fn)(s32);
 class UnkStruct_020a4820;
 
 // TogeMetBody: toge is Japanese for a spike.
-class TogeMetBody : public UnkStruct_020986e0 {
+class TogeMetBody : public ReactiveObject {
 public:
     virtual ~TogeMetBody() {}
     virtual s32 TryInitOnCreate();
@@ -91,7 +91,7 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual s32 ReactToHazard();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov068_02177ba4(s32 a);
     BOOL func_ov068_02177cb0(s32 a);
@@ -136,7 +136,7 @@ typedef BOOL (UnkStruct_02179434::*Unk02179434Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02179434 : public UnkStruct_020986e0 {
+class UnkStruct_02179434 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02179434() {}
     virtual s32 TryInitOnCreate();
@@ -145,7 +145,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov068_02178b9c(s32 a);
     BOOL func_ov068_02178c78(s32 a);
     void func_ov068_02178d24();

@@ -13,7 +13,7 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 
-UnkStruct_0201325c *func_ov007_020cc5d8(void) {
+Process *func_ov007_020cc5d8(void) {
     return new UnkStruct_020cc5d8();
 }
 

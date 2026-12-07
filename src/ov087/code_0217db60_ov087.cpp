@@ -22,7 +22,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_0201325c *func_ov087_0217dfe8(void) {
+Process *func_ov087_0217dfe8(void) {
     return new WMaruta;
 }
 
@@ -35,7 +35,7 @@ s32 WMaruta::TryInitOnCreate() {
     mScale.z = 0x1000;
     mUnk_484.SetupFromRecord(this, &data_ov087_0217f60c, &mScale);
     mUnk_484.AddToList();
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     mUnk_4f8 = 0;
     return TRUE;
 }
@@ -52,8 +52,8 @@ s32 WMaruta::Release() {
 void WMaruta::NotifyEndRequested() {}
 
 s32 WMaruta::DrawObject() {
-    UnkStruct_02039208 v1 = mUnk_5c;
-    UnkStruct_020391f8 v2 = mUnk_9c;
+    UnkStruct_02039208 v1 = mPos;
+    UnkStruct_020391f8 v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
@@ -66,13 +66,13 @@ s32 WMaruta::DrawObject() {
 
 BOOL WMaruta::AdvanceNormalState() {
     if (mUnk_484.mUnk_10 != 0) {
-        if (mUnk_b4 < 0x400) {
-            mUnk_b4 += 2;
-            if (mUnk_b4 >= 0x80) {
-                mUnk_b4 += 2;
+        if (mMoveSpeed < 0x400) {
+            mMoveSpeed += 2;
+            if (mMoveSpeed >= 0x80) {
+                mMoveSpeed += 2;
             }
         }
-        mUnk_4f4 = mUnk_4f4 + (s16) mUnk_b4;
+        mUnk_4f4 = mUnk_4f4 + (s16) mMoveSpeed;
         if (mUnk_4f4 >= 0x4000) {
             mUnk_484.RemoveFromList();
         }
@@ -80,19 +80,19 @@ BOOL WMaruta::AdvanceNormalState() {
     } else {
         if (mUnk_4f8 != 0) {
             mUnk_4f8 = 0;
-            if (mUnk_b4 < 0x80) {
-                mUnk_b4 = 0x80;
+            if (mMoveSpeed < 0x80) {
+                mMoveSpeed = 0x80;
             }
         }
-        if (mUnk_b4 > 0) {
-            mUnk_b4 -= 2;
+        if (mMoveSpeed > 0) {
+            mMoveSpeed -= 2;
         }
         mUnk_4f4 = 0;
         if (mUnk_484.mLinked == 0) {
             mUnk_484.AddToList();
         }
     }
-    mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 + (s16) mUnk_b4;
+    mRotation.mUnk_04 = mRotation.mUnk_04 + (s16) mMoveSpeed;
     mUnk_484.func_0201bc30(MUL_FIXED12_ROUNDED(data_02080304[(mUnk_4f4 >> 4) * 2 + 1], 0x20000), mScale.y);
     mUnk_484.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);

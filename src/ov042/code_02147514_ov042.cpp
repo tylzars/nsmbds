@@ -32,11 +32,11 @@ Unk0204c9a4W data_ov042_02151d74 = {{func_ov042_02149228, 0xf8, 0x24}, func_ov04
 Unk02151d88Fn data_ov042_02152818 = &UnkStruct_02151d88::AdvanceDefeatedFlightState;
 const s32 gPartVelocityYTable[4] = {0x4000, 0x3800, 0x3000, 0x4800};
 
-UnkStruct_0201325c *func_ov042_02149228() {
+Process *func_ov042_02149228() {
     return new UnkStruct_02151d88();
 }
 
-UnkStruct_0201325c *func_ov042_021491f8() {
+Process *func_ov042_021491f8() {
     return new UnkStruct_02149254();
 }
 
@@ -45,7 +45,7 @@ UnkStruct_02151d88::UnkStruct_02151d88() {}
 UnkStruct_02151d88::~UnkStruct_02151d88() {}
 
 void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, SlotPlayer *other) {
-    BOOL isTypeOne = other->mUnk_11c == 1;
+    BOOL isTypeOne = other->mGroup == 1;
     if (isTypeOne == 0) {
         return;
     }
@@ -57,17 +57,17 @@ void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, SlotPlayer 
     }
     BOOL isGiant = other->mPower == 3;
     if (isGiant != 0 && cannon->mKind != 0) {
-        s8 slotIndex = other->mUnk_11e;
+        s8 slotIndex = other->mOwnerSlot;
         cannon->mIsStruck = 1;
         cannon->mStruckSlots[slotIndex] = slotIndex;
-        cannon->mIsRightOfPlayer = cannon->func_ov000_020a0444((UnkStruct_020986e0 *) other);
+        cannon->mIsRightOfPlayer = cannon->IsRightOfOther((ReactiveObject *) other);
     } else {
         cannon->mTimer = 192;
     }
 }
 
 void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, SlotPlayer *other) {
-    BOOL isTypeOne = other->mUnk_11c == 1;
+    BOOL isTypeOne = other->mGroup == 1;
     if (isTypeOne == 0) {
         return;
     }
@@ -79,10 +79,10 @@ void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, SlotPlayer 
         if ((data_ov000_020ca8d0 & 1) != 0) {
             return;
         }
-        s8 slotIndex = other->mUnk_11e;
+        s8 slotIndex = other->mOwnerSlot;
         cannon->mStruckSlots[slotIndex] = slotIndex;
         cannon->mIsStruck = 1;
-        cannon->mIsRightOfPlayer = cannon->func_ov000_020a0444((UnkStruct_020986e0 *) other);
+        cannon->mIsRightOfPlayer = cannon->IsRightOfOther((ReactiveObject *) other);
     } else {
         cannon->mTimer = 192;
     }
@@ -184,8 +184,8 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
             }
         }
         mTimer = 192;
-        s32 createVertical = mUnk_5c.y + gCreateVerticalOffsetByKind[mKind];
-        s32 createHorizontal = mUnk_5c.x;
+        s32 createVertical = mPos.y + gCreateVerticalOffsetByKind[mKind];
+        s32 createHorizontal = mPos.x;
         UnkStruct_02039208 createPos;
         createPos.x = createHorizontal;
         createPos.y = createVertical;
@@ -197,7 +197,7 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
         u32 isLeftward;
         if (mDirectionKind == 0) {
             createParam = 0;
-            isLeftward = func_ov000_0209acd4(this, &mUnk_5c);
+            isLeftward = func_ov000_0209acd4(this, &mPos);
         } else if (mDirectionKind == 1) {
             createParam = 17;
             isLeftward = 1;
@@ -215,9 +215,9 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
         createPos.z = 0x100000;
         if (mKind == 0) {
             if (isLeftward != 0) {
-                createPos.x = mUnk_5c.x - 0x20000;
+                createPos.x = mPos.x - 0x20000;
             } else {
-                createPos.x = mUnk_5c.x + 0x20000;
+                createPos.x = mPos.x + 0x20000;
             }
             CreateEmitterAt(222, &createPos);
             if (isLeftward != 0) {
@@ -231,9 +231,9 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
             mMagnumBatteryNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
         } else {
             if (isLeftward != 0) {
-                createPos.x = mUnk_5c.x - 0x8000;
+                createPos.x = mPos.x - 0x8000;
             } else {
-                createPos.x = mUnk_5c.x + 0x8000;
+                createPos.x = mPos.x + 0x8000;
             }
             CreateEmitterAt(208, &createPos);
             CreateEmitterAt(209, &createPos);
@@ -281,10 +281,10 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
     s32 tileRow;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        UnkStruct_02039208 partPos(mUnk_5c);
+        UnkStruct_02039208 partPos(mPos);
         mMiddlePartPos.x = partPos.x;
         mTopPartPos.x = partPos.x;
-        u16 tileColumn = mUnk_5c.x - 0x8000 >> 12 & 0xfff0;
+        u16 tileColumn = mPos.x - 0x8000 >> 12 & 0xfff0;
         partPos.y = partPos.y + (mScale.y << 3);
         if (mSegmentCount != 0) {
             for (u8 i = 0; i < mSegmentCount; i++) {
@@ -315,7 +315,7 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
         mIsBrokenApart = 1;
         mEndTimer = 600;
         mBounds.func_ov000_020ab350();
-        mUnk_3e4 = 1;
+        mDefeated = 1;
     } else if (mCurrentFuncStep != -1) {
         mTopPartAngle.mUnk_08 = mTopPartAngle.mUnk_08 + 0x1000;
         mMiddlePartAngle.mUnk_08 = mMiddlePartAngle.mUnk_08 + 0x1000;
@@ -349,8 +349,8 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
         }
         mTopPartPos.func_ov000_020a0aac_inline(mTopPartVelocity);
         mMiddlePartPos.func_ov000_020a0aac_inline(mMiddlePartVelocity);
-        mUnk_5c.x = mTopPartPos.x;
-        mUnk_5c.y = mTopPartPos.y;
+        mPos.x = mTopPartPos.x;
+        mPos.y = mTopPartPos.y;
         if (mSegmentCount != 0) {
             for (u8 i = 0; i < mSegmentCount; i++) {
                 mSegmentAngle[i].mAngleZ = mSegmentAngle[i].mAngleZ + 0x1000;
@@ -375,7 +375,7 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
             mEndTimer = mEndTimer - 1;
         }
         if (mEndTimer == 0) {
-            RequestEndAndAdjustEntry(mUnk_3e4);
+            RequestEndAndAdjustEntry(mDefeated);
         }
     }
     return 1;
@@ -407,7 +407,7 @@ s32 UnkStruct_02151d88::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_02151d88::TryInitOnCreate() {
-    if (mUnk_0c == 248) {
+    if (mKindNumber == 248) {
         mKind = 1;
     } else {
         mKind = 0;
@@ -415,8 +415,8 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     if (func_v13(gHeapSizeByKind[mKind], data_0208b720) == 0) {
         return 0;
     }
-    mUnk_3b4 = mUnk_3b4 & ~6;
-    mUnk_5c.y = mUnk_5c.y - 0x1000;
+    mPendingReactions = mPendingReactions & ~6;
+    mPos.y = mPos.y - 0x1000;
     func_0205a2d8(mUnk_514.mUnk_58, 1, 128);
     func_0205a2d8(mUnk_514.mUnk_58, 1, 1024);
     if (mKind != 0) {
@@ -434,9 +434,9 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     mUnk_a20 = param & 0xf;
     mSegmentCount = (param >> 4) & 0xf;
     mDirectionKind = (param >> 8) & 0xf;
-    mUnk_9c.mUnk_04 = 0;
-    mUnk_9c.mUnk_06 = 0;
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0;
     mTopPartAngle.mUnk_04 = 0;
     mTopPartAngle.mUnk_06 = 0;
     mTopPartAngle.mUnk_08 = 0;
@@ -453,7 +453,7 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     s32 extraHeight = 0;
     if (mKind == 0) {
         mSegmentCount = 0;
-        mUnk_5c.x = mUnk_5c.x - 0x8000;
+        mPos.x = mPos.x - 0x8000;
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -517,21 +517,21 @@ s32 UnkStruct_02151d88::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_02151d88::DrawObject() {
-    UnkStruct_020391f8 angles = mUnk_9c;
-    UnkStruct_02039208 drawPos(mUnk_5c);
+    UnkStruct_020391f8 angles = mRotation;
+    UnkStruct_02039208 drawPos(mPos);
     UnkStruct_02039208 drawScale(mScale);
     func_ov000_020a04c0(&drawPos, &angles, 1);
     if (mKind == 0) {
         drawPos.z = drawPos.z - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
         mUnk_514.mUnk_60 = data_0208b6e8;
         mUnk_514.DrawWithScale((Vec3 *) &drawScale.x);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
         drawScale.z = mPulseScale.z;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
         mMagnumBatteryNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
         mMagnumBatteryNsbmdAndNsbca.DrawWithScale((Vec3 *) &drawScale.x);
         return 1;
@@ -575,14 +575,14 @@ s32 UnkStruct_02151d88::DrawObject() {
         if (mSegmentCount != 0) {
             for (u8 i = 0; i < mSegmentCount; i++) {
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-                ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+                ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
                 mUnk_514.mUnk_60 = data_0208b6e8;
                 mUnk_514.DrawWithScale((Vec3 *) &drawScale.x);
                 drawPos.y = drawPos.y + (drawScale.y << 4);
             }
         }
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
         mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerAshibaNsbmd.DrawWithScale((Vec3 *) &mScale.x);
         drawScale.x = mPulseScale.x;
@@ -591,7 +591,7 @@ s32 UnkStruct_02151d88::DrawObject() {
         drawPos.z = drawPos.z - 0x1000;
         drawPos.y = drawPos.y + (mScale.y << 4);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
         mIKillerHoudaiNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerHoudaiNsbmd.DrawWithScale(&drawScale);
     }

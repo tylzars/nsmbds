@@ -12,7 +12,7 @@ typedef BOOL (Hanabi::*Unk0213d88cFn)();
 
 class UnkStruct_020a4820;
 
-class Hanabi : public UnkStruct_020986e0 {
+class Hanabi : public ReactiveObject {
 public:
     Hanabi() {}
     virtual ~Hanabi() {}
@@ -26,10 +26,10 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov026_0213c5e4(UnkStruct_020986e0 *a);
+    BOOL func_ov026_0213c5e4(ReactiveObject *a);
     BOOL func_ov026_0213ca74();
     BOOL func_ov026_0213cb64();
     BOOL func_ov026_0213cc44();
@@ -67,7 +67,7 @@ static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b)
 
 void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 BOOL LoadHanabiFiles(void);
-UnkStruct_0201325c *func_ov026_0213d72c(void);
+Process *func_ov026_0213d72c(void);
 
 extern const s16 data_ov026_0213d780[2];
 extern const s16 data_ov026_0213d784[2];

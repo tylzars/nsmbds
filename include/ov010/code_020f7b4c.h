@@ -26,7 +26,7 @@ struct ChainParams {
 class SegmentChain;
 typedef BOOL (SegmentChain::*Unk02127324Fn)(s32);
 
-class SegmentChain : public UnkStruct_020986e0 {
+class SegmentChain : public ReactiveObject {
 public:
     SegmentChain() {}
     virtual ~SegmentChain() {}
@@ -53,7 +53,7 @@ public:
 
     /* 3f4 */ UnkStruct_02039208 mCarryOffset;
     /* 404 */ UnkStruct_020391e8 mTipOffset;
-    /* 410 */ UnkStruct_020986e0 *mCarried;
+    /* 410 */ ReactiveObject *mCarried;
     /* 414 */ s32 mSquashAmount;
     /* 418 */ Unk020abcfc mBounds;
     /* 484 */ Unk0212a86c mTexParams[6];

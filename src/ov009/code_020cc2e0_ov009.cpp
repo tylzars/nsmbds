@@ -189,7 +189,7 @@ static inline Unk020ce6c4Fn h_020da6cc() {
     return &TitleMenu::AdvanceMenuSlideInAfterKeysUp;
 }
 
-UnkStruct_0201325c *func_ov009_020d38a8(void) {
+Process *func_ov009_020d38a8(void) {
     return new TitleMenu();
 }
 
@@ -3259,11 +3259,11 @@ void Unk020dbbb0::func_ov009_020cd2d0() {
 }
 
 void Unk020dbbb0::func_ov009_020cd224(UnkStruct_020a0edc *a) {
-    s32 d = a->mUnk_cc.x;
+    s32 d = a->mVelocity.x;
     if ((d < 0 ? -d : d) <= 0x800) {
         return;
     }
-    s32 x = a->mUnk_5c.x;
+    s32 x = a->mPos.x;
     if ((x - 0x59000 < 0 ? -(x - 0x59000) : x - 0x59000) < 0x4000) {
         if (d > 0) {
             func_ov009_020d8cf4(mUnk_030, a, 1);
@@ -3736,8 +3736,8 @@ void UnkStruct_020cc2e0::func_ov009_020cc310() {
     s16 a = mAngle;
     u16 b = a;
     mUnk_04 = (mAmplitude * data_02080304[(b >> 4) * 2 + 1]) >> 12;
-    p->mUnk_cc = UnkStruct_02039208(data_ov000_020cae1c[0] & -0x1000,
-                                    -((data_ov000_020cad94[0] & -0x1000) + data_ov000_020cad8c[0] + mUnk_04), 0);
+    p->mVelocity = UnkStruct_02039208(data_ov000_020cae1c[0] & -0x1000,
+                                      -((data_ov000_020cad94[0] & -0x1000) + data_ov000_020cad8c[0] + mUnk_04), 0);
 }
 
 void UnkStruct_020cc2e0::func_ov009_020cc304() {

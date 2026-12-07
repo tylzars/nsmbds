@@ -27,19 +27,19 @@ static inline BOOL func_ov087_0217e578_inline(s8 a, s32 b) {
     return a == b;
 }
 
-UnkStruct_0201325c *func_ov087_0217eb3c(void) {
+Process *func_ov087_0217eb3c(void) {
     return new UnkStruct_0217f770;
 }
 
-UnkStruct_0201325c *func_ov087_0217ead4(void) {
+Process *func_ov087_0217ead4(void) {
     return new UnkStruct_0217f770;
 }
 
-UnkStruct_0201325c *func_ov087_0217ea6c(void) {
+Process *func_ov087_0217ea6c(void) {
     return new UnkStruct_0217f770;
 }
 
-UnkStruct_0201325c *func_ov087_0217ea04(void) {
+Process *func_ov087_0217ea04(void) {
     return new UnkStruct_0217f770;
 }
 
@@ -49,18 +49,18 @@ BOOL func_ov087_0217e9e8(void) {
 }
 
 s32 UnkStruct_0217f770::TryInitOnCreate() {
-    if (mUnk_0c == 0x32) {
+    if (mKindNumber == 0x32) {
         mUnk_486 = 0;
-    } else if (mUnk_0c == 0x33) {
+    } else if (mKindNumber == 0x33) {
         mUnk_486 = 1;
-    } else if (mUnk_0c == 0x34) {
+    } else if (mKindNumber == 0x34) {
         mUnk_486 = 2;
     } else {
         mUnk_486 = 3;
     }
     mUnk_488 = 0;
-    s32 v4 = mUnk_5c.x;
-    s32 v5 = mUnk_5c.y;
+    s32 v4 = mPos.x;
+    s32 v5 = mPos.y;
     mUnk_478.mUnk_04 = v4;
     mUnk_478.mUnk_08 = v5;
     mUnk_478.mUnk_04 = mUnk_478.mUnk_04 - (data_ov087_0217f510[mUnk_486] >> 1);
@@ -87,13 +87,13 @@ s32 UnkStruct_0217f770::TryInitOnCreate() {
     mUnk_45c.mUnk_14 = v3->mUnk_14;
     mUnk_45c.mUnk_16 = v3->mUnk_16;
     mUnk_45c.mUnk_18 = v3->mUnk_18;
-    mUnk_120.func_ov000_020a47a0(this, &mUnk_45c, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &mUnk_45c, 0);
+    mCollider.func_ov000_020a46bc();
     return TRUE;
 }
 
 void UnkStruct_0217f770::func_ov087_0217e740() {
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     v1.x = v1.x + data_ov087_0217f540[mUnk_486][0];
     v1.y = v1.y + data_ov087_0217f540[mUnk_486][1];
     if ((mUnk_486 & 2) != 0) {
@@ -111,19 +111,19 @@ void UnkStruct_0217f770::func_ov087_0217e740() {
 }
 
 BOOL UnkStruct_0217f770::func_ov087_0217e578() {
-    if ((u16) (mUnk_120.mUnk_a0 & 1) == 0) {
+    if ((u16) (mCollider.mUnk_a0 & 1) == 0) {
         return FALSE;
     }
-    SlotPlayer *v1 = func_ov000_020a3d68(&mUnk_120);
-    UnkStruct_02039208 v2 = mUnk_5c;
+    SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);
+    UnkStruct_02039208 v2 = mPos;
     if ((mUnk_486 & 2) != 0) {
-        s32 v3 = v1->mUnk_b4;
+        s32 v3 = v1->mMoveSpeed;
         s32 v4 = v3 < 0 ? -v3 : v3;
         if (v4 < 0x2000) {
             if ((mUnk_486 & 1) == 0) {
                 v2.x = v2.x + 0x20000;
             }
-            v4 = v1->mUnk_5c.x + v1->mUnk_8c.x - v2.x;
+            v4 = v1->mPos.x + v1->mCenterOffset.x - v2.x;
             if (v4 < 0) {
                 v4 = -v4;
             }
@@ -132,10 +132,10 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
             } else {
                 v3 = v3 - data_ov087_0217f500[v4 >> 16];
             }
-            v1->mUnk_b4 = v3;
+            v1->mMoveSpeed = v3;
         }
     } else {
-        s32 v3 = v1->mUnk_cc.y;
+        s32 v3 = v1->mVelocity.y;
         s32 v6 = 0;
         u32 v7;
         s32 v4 = v3 < 0 ? -v3 : v3;
@@ -143,7 +143,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
             if ((mUnk_486 & 1) != 0) {
                 v2.y = v2.y - 0x20000;
             }
-            v4 = v1->mUnk_5c.y + v1->mUnk_8c.y - v2.y;
+            v4 = v1->mPos.y + v1->mCenterOffset.y - v2.y;
             if (v4 < 0) {
                 v4 = -v4;
             }
@@ -165,7 +165,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
                     v6 = v6 + 0x40;
                 }
             }
-            v1->mUnk_cc.y = v1->mUnk_cc.y + v6;
+            v1->mVelocity.y = v1->mVelocity.y + v6;
         }
     }
     return TRUE;
@@ -177,7 +177,7 @@ BOOL UnkStruct_0217f770::AdvanceNormalState() {
     }
     if (mUnk_488 != 0) {
         if (GetTileValueAtFixedPos(mUnk_478.mUnk_04, mUnk_478.mUnk_08) == 0) {
-            mUnk_3e4 = 1;
+            mDefeated = 1;
             RequestEndIfOutOfBounds(0);
             return TRUE;
         }
@@ -186,7 +186,7 @@ BOOL UnkStruct_0217f770::AdvanceNormalState() {
         RequestEndIfOutOfBounds(0);
         return TRUE;
     }
-    StartSoundIdUnlessRunning(0x9b, &mUnk_5c);
+    StartSoundIdUnlessRunning(0x9b, &mPos);
     mUnk_484 = mUnk_484 + 1;
     if ((mUnk_484 & 0xf) == 0) {
         func_ov087_0217e740();

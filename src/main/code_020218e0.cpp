@@ -60,8 +60,8 @@ s32 AllocTextureOffsetFromEndCallback(s32 a) {
     return v;
 }
 
-void func_020232bc(UnkStruct_020986e0 *a, UnkStruct_02039208 *b) {
-    a->func_ov000_020988f0(b);
+void func_020232bc(ReactiveObject *a, UnkStruct_02039208 *b) {
+    a->RefreshRectIdAt(b);
 }
 
 UnkStruct_02023180::UnkStruct_02023180() {

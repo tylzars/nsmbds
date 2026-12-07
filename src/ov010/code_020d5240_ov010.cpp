@@ -77,12 +77,12 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
     v2 = (initWord >> 4) & 3;
     mUnk_4eb = v2;
     mUnk_3d3 = (initWord >> 24) & 3;
-    mUnk_5c.x += 0x8000;
-    mUnk_5c.y -= 0x10000;
+    mPos.x += 0x8000;
+    mPos.y -= 0x10000;
     mUnk_1d0.SetBoundsFromObject(this, 0, &data_ov010_02121628, 0, 0);
     u8 v3 = (initWord >> 16) & 3;
     s8 v4 = v3;
-    mUnk_11e = v4;
+    mOwnerSlot = v4;
     mUnk_1d0.mUnk_8e = v4;
     BOOL v5 = 0;
     if (v3 != 3) {
@@ -120,13 +120,13 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
             mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
             mBounds.mUnk_6b = 1;
             mBounds.func_ov000_020ab3b4();
-            mUnk_cc.y = 0x1000;
+            mVelocity.y = 0x1000;
             mInList = 1;
         }
     }
     func_ov010_020cee6c();
     SetCurrentFunc(&UnkStruct_020d5240::func_ov010_020d561c, (u8) mCurrentFuncSlot);
-    AddTransientToPool(0x16, &mUnk_5c, 0, 0, v4, v2 | ((u8) ((initWord >> 20) & 0xf) << 8));
+    AddTransientToPool(0x16, &mPos, 0, 0, v4, v2 | ((u8) ((initWord >> 20) & 0xf) << 8));
     return 1;
 }
 
@@ -141,7 +141,7 @@ s32 UnkStruct_020d5240::AdvanceOnExecute() {
     mUnk_407[1] = -1;
     mUnk_3e0 = 0;
     mUnk_3e1 = 0;
-    mUnk_3c6[2] = 0;
+    mSlotContactBlockRemaining[2] = 0;
     return 1;
 }
 

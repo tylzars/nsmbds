@@ -22,20 +22,20 @@ struct Unk02188e4cA {
     /* 05 */ u8 pad_05[3];
 };
 
-class UnkStruct_02188fe8 : public UnkStruct_020986e0 {
+class UnkStruct_02188fe8 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02188fe8();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual BOOL AdvanceNormalState();
-    UnkStruct_020986e0 **func_ov100_02185720();
+    ReactiveObject **func_ov100_02185720();
     void func_ov100_0218581c();
     void func_ov100_02185828(const Unk02188e4cA *a, UnkStruct_020030e8 *b);
 
     /* 3f4 */ TileFollower mUnk_3f4;
     /* 468 */ const Unk02188e4cA *mUnk_468;
     /* 46c */ UnkStruct_020030e8 *mUnk_46c;
-    /* 470 */ UnkStruct_020986e0 *mUnk_470[2];
+    /* 470 */ ReactiveObject *mUnk_470[2];
     /* 478 */ u8 mUnk_478;
     /* 479 */ u8 mUnk_479;
     /* 47a */ u8 pad_47a[2];
@@ -156,7 +156,7 @@ class UnkStruct_021897a0;
 
 typedef BOOL (UnkStruct_021897a0::*Unk021897a0Fn)();
 
-class UnkStruct_021897a0 : public UnkStruct_020986e0 {
+class UnkStruct_021897a0 : public ReactiveObject {
 public:
     virtual ~UnkStruct_021897a0() {}
     virtual s32 TryInitOnCreate();

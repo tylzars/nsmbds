@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadWCannonFiles(void);
-UnkStruct_0201325c *func_ov089_0217f8a4(void);
+Process *func_ov089_0217f8a4(void);

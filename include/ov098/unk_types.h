@@ -197,7 +197,7 @@ public:
     static void RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
 };
 
-class UnkStruct_0218972c : public UnkStruct_020986e0 {
+class UnkStruct_0218972c : public ReactiveObject {
 public:
     UnkStruct_0218972c() {}
     virtual ~UnkStruct_0218972c() {}
@@ -224,7 +224,7 @@ public:
 class MHole;
 typedef BOOL (MHole::*Unk02189884Fn)(s32);
 
-class MHole : public UnkStruct_020986e0 {
+class MHole : public ReactiveObject {
 public:
     MHole() {}
     virtual ~MHole() {}

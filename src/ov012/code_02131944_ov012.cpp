@@ -13,7 +13,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_0201325c *func_ov012_02131e78(void) {
+Process *func_ov012_02131e78(void) {
     return new SFlag();
 }
 
@@ -58,8 +58,8 @@ s32 SFlag::TryInitOnCreate() {
 }
 
 s32 SFlag::DrawObject() {
-    UnkStruct_02039208 a(mUnk_5c.x, mUnk_5c.y + mUnk_1d8, mUnk_5c.z);
-    UnkStruct_020391f8 b = mUnk_9c;
+    UnkStruct_02039208 a(mPos.x, mPos.y + mUnk_1d8, mPos.z);
+    UnkStruct_020391f8 b = mRotation;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     mSFlagNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
@@ -70,9 +70,9 @@ s32 SFlag::DrawObject() {
 s32 SFlag::AdvanceOnExecute() {
     s32 b = data_ov000_020cad2c;
     s32 a = data_ov000_020cad54;
-    mUnk_5c.x = a;
-    mUnk_5c.y = b;
-    mUnk_5c.z = -0x80000;
+    mPos.x = a;
+    mPos.y = b;
+    mPos.z = -0x80000;
     AdvanceCurrentFuncOrDefault(0);
     mSFlagNsbmdAndNsbca.mUnk_90.func_0201feb8();
     return 1;
@@ -112,7 +112,7 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
                 if (s == 1) {
                     if (data_ov012_02132548 != 0) {
                         mCurrentFuncStep = s + 1;
-                        StartSoundId(0x12b, &mUnk_5c);
+                        StartSoundId(0x12b, &mPos);
                         mUnk_1d8 = mUnk_1d8 + 0x2000;
                     }
                 } else {

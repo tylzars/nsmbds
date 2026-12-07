@@ -40,10 +40,10 @@ data_02085ad0
 data_027e083c
 data_ov000_020caa28
 data_0203d05c
-_ZN18UnkStruct_0201325c13func_0201311cEv
-_ZN18UnkStruct_0201325c13func_0201313cEv
+_ZN7Process13func_0201311cEv
+_ZN7Process13func_0201313cEv
 func_0207e52c
 func_0207e534
-_ZTV18UnkStruct_0203bce0
+_ZTV24EndOnFailedCreateProcess
 func_02000b44
 data_ov052_0215c67c

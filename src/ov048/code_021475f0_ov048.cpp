@@ -11,7 +11,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_0201325c *func_ov048_02147c20(void) {
+Process *func_ov048_02147c20(void) {
     return new BalanceA();
 }
 
@@ -45,10 +45,10 @@ void BalanceA::func_ov048_02147a34() {
     s32 v2 = 0;
     Unk0201b0e8B *v1 = mUnk_48c.mUnk_10;
     while (v1 != 0) {
-        UnkStruct_020986e0 *v3 = v1->mUnk_04;
+        ReactiveObject *v3 = v1->mUnk_04;
         Unk0201b0e8B *v4 = v1->mUnk_0c;
-        if (v3->mUnk_11c == 1) {
-            v2 = v2 + ((mUnk_5c.x - v3->mUnk_5c.x) >> 13);
+        if (v3->mGroup == 1) {
+            v2 = v2 + ((mPos.x - v3->mPos.x) >> 13);
         }
         v1 = v4;
     }
@@ -79,12 +79,12 @@ BOOL BalanceA::func_ov048_02147948(s32 a) {
             mUnk_500 = 0x2a00;
             SetCurrentFunc(&BalanceA::func_ov048_021478e0, 0);
         }
-        mUnk_9c.mUnk_08 = mUnk_500;
+        mRotation.mUnk_08 = mUnk_500;
         func_ov048_02147a34();
         s32 v2 = mUnk_502;
         s32 v3 = mUnk_500;
         if ((v2 >= 0 && v3 < 0) || (v2 <= 0 && v3 > 0)) {
-            StartSoundId(0x83, &mUnk_5c);
+            StartSoundId(0x83, &mPos);
         }
         mUnk_502 = mUnk_500;
     }
@@ -95,12 +95,12 @@ BOOL BalanceA::func_ov048_021478e0(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_dc.x = 0;
-        mUnk_dc.y = -0x2000;
-        mUnk_dc.z = 0;
-        mUnk_bc = -0x300;
+        mTargetVelocity.x = 0;
+        mTargetVelocity.y = -0x2000;
+        mTargetVelocity.z = 0;
+        mVerticalAcceleration = -0x300;
     } else if (v1 != -1) {
-        func_ov000_020a08a4();
+        AdvanceVelocityY();
         AdvancePositionByAngle();
     }
     return 1;
@@ -110,11 +110,11 @@ s32 BalanceA::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
-    mUnk_5c.z = 0;
+    mPos.z = 0;
     mUnk_505 = 0;
     mUnk_500 = 0;
     mUnk_502 = mUnk_500;
@@ -134,8 +134,8 @@ BOOL BalanceA::AdvanceNormalState() {
 }
 
 s32 BalanceA::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
     mBalanceANsbmd.mUnk_60 = data_0208b6e8;
     mBalanceANsbmd.DrawWithScale(&mScale);
     return 1;

@@ -40,7 +40,7 @@ typedef void (KoopaNew::*Unk021388a8FnC)(SlotPlayer *);
 typedef BOOL (KoopaNew::*Unk021388a8FnD)();
 typedef s32 (KoopaNew::*Unk021388a8FnE)();
 
-class KoopaNew : public UnkStruct_020986e0 {
+class KoopaNew : public ReactiveObject {
 public:
     KoopaNew();
     virtual ~KoopaNew();
@@ -55,8 +55,8 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToBlueShellSlide();
     virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void GetEmitterParticlePositions(UnkStruct_02039208 *a, u32 b, u32 c);
     s32 GetMaxBoundEdgePosX();
     s32 GetMinBoundEdgePosX();

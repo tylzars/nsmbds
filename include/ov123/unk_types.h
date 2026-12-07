@@ -97,7 +97,7 @@ public:
     /* 523 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0218f678 : public UnkStruct_020986e0 {
+class UnkStruct_0218f678 : public ReactiveObject {
 public:
     UnkStruct_0218f678() {}
     virtual ~UnkStruct_0218f678() {}

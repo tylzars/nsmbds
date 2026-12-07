@@ -30,7 +30,7 @@ struct Unk02131734 {
     /* 0c */ Unk02131734 *mUnk_0c;
 };
 
-UnkStruct_0201325c *func_ov012_02131888(void) {
+Process *func_ov012_02131888(void) {
     return new UnkStruct_02132378();
 }
 
@@ -54,7 +54,7 @@ void UnkStruct_02132378::AdvanceCurrentFunc(s32 a) {
 BOOL UnkStruct_02132378::func_ov012_02131734() {
     Unk02131734 *p = (Unk02131734 *) mUnk_430.mUnk_10;
     while (p != 0) {
-        if (p->mUnk_04->mUnk_11c == 1) {
+        if (p->mUnk_04->mGroup == 1) {
             return 1;
         }
         p = p->mUnk_0c;
@@ -65,8 +65,8 @@ BOOL UnkStruct_02132378::func_ov012_02131734() {
 void UnkStruct_02132378::func_ov012_02131660() {
     u32 f = mUnk_08;
     s32 t = data_ov012_02131f98[(f & 0x10000) >> 16][(f & 0x3000000) >> 24];
-    s32 y = mUnk_5c.y;
-    s32 x = mUnk_5c.x;
+    s32 y = mPos.y;
+    s32 x = mPos.x;
     {
         UnkStruct_020030d8 a;
         a.mUnk_04 = x;
@@ -95,9 +95,9 @@ BOOL UnkStruct_02132378::func_ov012_0213158c(s32 a) {
         StartScaleShrink();
         mUnk_430.RemoveFromList();
     } else if (s == -1) {
-        mUnk_5c.x = mUnk_51c.x;
-        mUnk_5c.y = mUnk_51c.y;
-        mUnk_5c.z = mUnk_51c.z;
+        mPos.x = mUnk_51c.x;
+        mPos.y = mUnk_51c.y;
+        mPos.z = mUnk_51c.z;
         mUnk_430.AddToList();
         StartScaleWave();
     } else if ((gFlags & mUnk_334) != 0) {
@@ -139,8 +139,8 @@ BOOL UnkStruct_02132378::func_ov012_021313fc(s32 a) {
             mUnk_4a0.AdvanceUnlessStopped();
             {
                 UnkStruct_020030d8 t = mUnk_4a0.GetPos();
-                mUnk_5c.x = t.mUnk_04;
-                mUnk_5c.y = t.mUnk_08;
+                mPos.x = t.mUnk_04;
+                mPos.y = t.mUnk_08;
             }
             mUnk_430.RefreshPointsFromOwner();
         }
@@ -161,9 +161,9 @@ s32 UnkStruct_02132378::TryInitOnCreate() {
     u32 g = f & 0x10000000;
     mUnk_52c = g;
     if (g != 0) {
-        mUnk_51c.x = mUnk_5c.x;
-        mUnk_51c.y = mUnk_5c.y;
-        mUnk_51c.z = mUnk_5c.z;
+        mUnk_51c.x = mPos.x;
+        mUnk_51c.y = mPos.y;
+        mUnk_51c.z = mPos.z;
         if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             mUnk_430.AddToList();
             SetScaleFull();
@@ -200,7 +200,7 @@ s32 UnkStruct_02132378::DrawObject() {
     if (func_ov012_02131100_inline(mScaleState, 0)) {
         return 1;
     }
-    UnkStruct_02039208 a(mUnk_5c);
+    UnkStruct_02039208 a(mPos);
     a.x = a.x & -0x1000;
     a.y = a.y & -0x1000;
     NNS_G3dGeFlushBuffer();

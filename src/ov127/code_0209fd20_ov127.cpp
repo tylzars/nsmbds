@@ -224,7 +224,7 @@ BOOL Floater::TryInitModelAndAnimation() {
     }
     mModel.StartAnm(anm, 0, 0, 0x800, 0);
     NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mUnk_58, 2);
-    c = data_0208b61c->mUnk_0c;
+    c = data_0208b61c->mKindNumber;
     if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {
         NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x63ff);
         NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, 0x6214);
@@ -1032,7 +1032,7 @@ void Floater::StartSquash() {
     s32 screenRow;
     mSineAngle = 0;
     func_ov130_02123270(0x154, mPos.x + 0x80000);
-    if ((u16) (data_0208b61c->mUnk_0c + 0xfe99) <= 1) {
+    if ((u16) (data_0208b61c->mKindNumber + 0xfe99) <= 1) {
         gFirstCamera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         UnkStruct_020391e8 screenPos(screenColumn << 12, screenRow << 12);
         screenPos.StartCounterAddToken(mContactPlayerIndex, 1);
@@ -1084,7 +1084,7 @@ void Floater::AddScoreAndPark() {
     ApproachTargetValue(&gActiveFloaterCount, 0, 1);
     ApproachTargetValue((s32 *) &gScore, 0x270f, 1);
     if (gIsScorePopupEnabled) {
-        d = data_0208b61c->mUnk_0c;
+        d = data_0208b61c->mKindNumber;
         if (mPos.y > 0) {
             camera = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : data_ov128_0210439c;
             camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);

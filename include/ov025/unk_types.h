@@ -10,7 +10,7 @@ class UnkStruct_021416c4;
 
 typedef BOOL (UnkStruct_021416c4::*Unk021416c4Fn)();
 
-class UnkStruct_021416c4 : public UnkStruct_020986e0 {
+class UnkStruct_021416c4 : public ReactiveObject {
 public:
     UnkStruct_021416c4() {}
     virtual ~UnkStruct_021416c4();
@@ -72,8 +72,8 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void func_v67();
     void func_ov025_0213d280();
     void func_ov025_0213d2c4();

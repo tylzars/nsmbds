@@ -27,7 +27,7 @@ UnkStruct_02124814 *func_ov010_020d5d8c(void) {
 
 s32 UnkStruct_02124814::TryInitOnCreate() {
     u32 initWord = mUnk_08;
-    Unk0201f184 *rect = FindRectById(mUnk_2be, 0);
+    Unk0201f184 *rect = FindRectById(mContainingRectId, 0);
     Unk020b2074A record;
     record.mUnk_0c = rect->mUnk_02;
     record.mUnk_0e = rect->mUnk_02 + rect->mUnk_06;
@@ -35,7 +35,7 @@ s32 UnkStruct_02124814::TryInitOnCreate() {
     record.mUnk_12 = rect->mUnk_00 + rect->mUnk_04;
     record.mUnk_08 = rect->mUnk_02;
     if (initWord & 0xf0000000) {
-        record.mUnk_04 = -mUnk_5c.y >> 12;
+        record.mUnk_04 = -mPos.y >> 12;
         record.mUnk_04 -= (s16) (initWord & 0xff);
         record.mUnk_0a = record.mUnk_04 + 0xc0;
         record.mUnk_06 = record.mUnk_0a;
@@ -44,7 +44,7 @@ s32 UnkStruct_02124814::TryInitOnCreate() {
         }
         record.mUnk_04 -= 16;
     } else {
-        record.mUnk_0a = -mUnk_5c.y >> 12;
+        record.mUnk_0a = -mPos.y >> 12;
         record.mUnk_06 = record.mUnk_0a;
         record.mUnk_06 += (s16) (initWord & 0xff);
         record.mUnk_04 = record.mUnk_06 - 0xc0;
@@ -54,17 +54,17 @@ s32 UnkStruct_02124814::TryInitOnCreate() {
     }
     record.mUnk_14 = 0x330;
     record.mUnk_14 |= 0x800;
-    if (mUnk_0c == 0x110) {
-        record.mUnk_00 = mUnk_5c.x >> 12;
+    if (mKindNumber == 0x110) {
+        record.mUnk_00 = mPos.x >> 12;
         record.mUnk_02 = 0;
-        data_ov000_020cad40->AddAttributeRect(&record, mUnk_2be, 1, (u8) ((initWord >> 8) & 0xf));
+        data_ov000_020cad40->AddAttributeRect(&record, mContainingRectId, 1, (u8) ((initWord >> 8) & 0xf));
     }
-    if (mUnk_0c == 0x111) {
+    if (mKindNumber == 0x111) {
         u8 v3 = (initWord >> 8) & 0xf;
         record.mUnk_00 = 0;
-        record.mUnk_02 = mUnk_5c.x >> 12;
+        record.mUnk_02 = mPos.x >> 12;
         record.mUnk_02 += (s16) ((initWord & 0xf00) >> 4);
-        data_ov000_020cad40->AddAttributeRect(&record, mUnk_2be, 2, v3);
+        data_ov000_020cad40->AddAttributeRect(&record, mContainingRectId, 2, v3);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

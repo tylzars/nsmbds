@@ -11,7 +11,7 @@ class VPakkun;
 
 typedef BOOL (VPakkun::*Unk02143a00Fn)(s32);
 
-class VPakkun : public UnkStruct_020986e0 {
+class VPakkun : public ReactiveObject {
 public:
     VPakkun() {}
     virtual ~VPakkun() {}

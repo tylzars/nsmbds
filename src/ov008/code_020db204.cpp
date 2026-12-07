@@ -195,7 +195,7 @@ s32 UnkStruct_020db204::DrawObject() {
     if ((data_ov008_020ee3d8 & 1) != 0) {
         if (mIsModelShown != 0) {
             UnkStruct_02039208 v1(0x1000, 0x1000, 0x1000);
-            func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+            func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
             mUnk_1c8.DrawWithMatrixAndScale(&data_0208b6e8, &v1);
             mUnk_1c8.TryGetNodeMatrix(0, &data_0208b6e8);
             mNodePos.x = data_0208b6e8.mRows[3].x;
@@ -406,5 +406,4 @@ BOOL func_ov008_020db28c(void) {
 
 inline UnkStruct_020db204::~UnkStruct_020db204() {}
 
-Unk0204c9a4W data_ov008_020e98cc = {{(UnkStruct_0201325c * (*) (void) ) func_ov008_020dbc40, 0x140, 0x127},
-                                    func_ov008_020db28c};
+Unk0204c9a4W data_ov008_020e98cc = {{(Process * (*) (void) ) func_ov008_020dbc40, 0x140, 0x127}, func_ov008_020db28c};

@@ -13,7 +13,7 @@ typedef BOOL (Gesso::*Unk0213f074Fn)(s32);
 
 class SlotPlayer;
 
-class Gesso : public UnkStruct_020986e0 {
+class Gesso : public ReactiveObject {
 public:
     Gesso() {}
     virtual ~Gesso();
@@ -84,7 +84,7 @@ extern const s32 data_ov025_021414f4[];
 extern const Unk020a47a0 data_ov025_02141508;
 
 BOOL LoadGessoFiles(void);
-UnkStruct_0201325c *func_ov025_02140ad8(void);
-UnkStruct_0201325c *func_ov025_02140ba4(void);
-UnkStruct_0201325c *func_ov025_02140c70(void);
+Process *func_ov025_02140ad8(void);
+Process *func_ov025_02140ba4(void);
+Process *func_ov025_02140c70(void);
 void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

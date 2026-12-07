@@ -44,9 +44,9 @@ BOOL VerticalQuadMover::AdvanceHiddenState(s32 funcArgument) {
         ((UnkStruct_02132378 *) this)->StartScaleShrink();
         mLine.RemoveFromList();
     } else if (step == -1) {
-        mUnk_5c.x = mHomePos.x;
-        mUnk_5c.y = mHomePos.y;
-        mUnk_5c.z = mHomePos.z;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         mLimitIndex = mStartLimitIndex;
         ((UnkStruct_02132378 *) this)->StartScaleWave();
     } else if ((gFlags & mUnk_334) != 0) {
@@ -67,12 +67,12 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
     if (stepThenVerticalPosition == 0) {
         mCurrentFuncStep = stepThenVerticalPosition + 1;
         mLine.AddToList();
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
     } else if (stepThenVerticalPosition != -1) {
         fromIndex = mLimitIndex & 1;
-        stepThenVerticalPosition = mUnk_5c.y;
+        stepThenVerticalPosition = mPos.y;
         maxSpeed = mMaxSpeed;
         toIndex = (fromIndex + 1) & 1;
         fromLimit = mLimitYs[fromIndex];
@@ -99,7 +99,7 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
         if (fromIndex != 0) {
             stepThenVerticalPosition = -stepThenVerticalPosition;
         }
-        mUnk_5c.y = stepThenVerticalPosition;
+        mPos.y = stepThenVerticalPosition;
         if (mFlagGated != 0) {
             if ((gFlags & mUnk_334) == 0) {
                 SetCurrentFunc(&VerticalQuadMover::AdvanceHiddenState, 0);
@@ -126,23 +126,23 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     mThreePartQuad.SetupWithFlipBits(0);
     ((UnkStruct_02132378 *) this)->ResetScale();
     s32 halfLength = lengthUnits << 15;
-    mUnk_8c.x = halfLength;
-    mUnk_8c.y = 0;
-    mUnk_8c.z = 0;
+    mCenterOffset.x = halfLength;
+    mCenterOffset.y = 0;
+    mCenterOffset.z = 0;
     s32 edgeOffset = halfLength + 0x4000;
     mLine.SetupFromArgs(this, halfLength, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
     mLine.AddToList();
-    mHomePos.x = mUnk_5c.x;
-    mHomePos.y = mUnk_5c.y;
-    mHomePos.z = mUnk_5c.z;
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
     u32 params = mUnk_08;
     s32 limitUnits = (params & 0xf00) >> 8;
-    mUnk_384.mUnk_04 = 0x40;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_36c.mUnk_04 = 0x80;
-    mUnk_36c.mUnk_08 = (limitUnits << 5) + 0x10;
-    mUnk_378.mUnk_04 = 0x80;
-    mUnk_378.mUnk_08 = (limitUnits << 5) + 0x10;
+    mBoundsOffset.mUnk_04 = 0x40;
+    mBoundsOffset.mUnk_08 = 0;
+    mEndBoundsSize.mUnk_04 = 0x80;
+    mEndBoundsSize.mUnk_08 = (limitUnits << 5) + 0x10;
+    mViewBoundsSize.mUnk_04 = 0x80;
+    mViewBoundsSize.mUnk_08 = (limitUnits << 5) + 0x10;
     u32 startLimitIndex = (params & 0x10000) >> 16;
     mStartLimitIndex = startLimitIndex;
     mLimitIndex = startLimitIndex;
@@ -153,8 +153,8 @@ s32 VerticalQuadMover::TryInitOnCreate() {
         mLimitYs[0] = 0;
         mLimitYs[1] = limitUnits << 16;
     }
-    mLimitYs[0] = mLimitYs[0] + mUnk_5c.y;
-    mLimitYs[1] = mLimitYs[1] + mUnk_5c.y;
+    mLimitYs[0] = mLimitYs[0] + mPos.y;
+    mLimitYs[1] = mLimitYs[1] + mPos.y;
     mMaxSpeed = gVerticalQuadMoverMaxSpeeds[(params & 0x1000000) >> 24];
     mCurrentFunc = 0;
     u32 flagGated = params & 0x10000000;
@@ -187,7 +187,7 @@ s32 VerticalQuadMover::DrawObject() {
     if (func_ov010_020db664_inline(mScaleState, 0)) {
         return 1;
     }
-    UnkStruct_02039208 drawPos(mUnk_5c);
+    UnkStruct_02039208 drawPos(mPos);
     drawPos.x = drawPos.x - mDrawOffset.x;
     drawPos.x = drawPos.x & -0x1000;
     drawPos.y = drawPos.y & -0x1000;

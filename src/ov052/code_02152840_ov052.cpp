@@ -50,7 +50,7 @@ void func_ov052_02152bf0(void) {
     SetFileLoadLevelToStreamed();
 }
 
-UnkStruct_0201325c *func_ov052_02152bc8(void) {
+Process *func_ov052_02152bc8(void) {
     return new UnkStruct_0215b5d0();
 }
 

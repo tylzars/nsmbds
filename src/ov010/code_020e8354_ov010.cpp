@@ -159,7 +159,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                 StartSoundId(0x70, &mPos);
                 func_02022220(emitterPos);
             } else {
-                if (func_ov000_02098dd8(mPos.y, collider, object->mUnk_11e) != 0) {
+                if (func_ov000_02098dd8(mPos.y, collider, object->mOwnerSlot) != 0) {
                     return 1;
                 }
                 s32 emitterArgument = -0xa0000 - data_ov000_020cad94[gCurrentSlot];

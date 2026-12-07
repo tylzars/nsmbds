@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadKeronpaBodyFiles(void);
-UnkStruct_0201325c *func_ov070_02177400(void);
+Process *func_ov070_02177400(void);

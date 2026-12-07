@@ -30,7 +30,7 @@ public:
 };
 
 // WMaruta: maruta is Japanese for a log.
-class WMaruta : public UnkStruct_020986e0 {
+class WMaruta : public ReactiveObject {
 public:
     WMaruta() {}
     virtual ~WMaruta() {}
@@ -49,7 +49,7 @@ public:
     /* 4f9 */ u8 pad_4f9[3];
 };
 
-class UnkStruct_0217f770 : public UnkStruct_020986e0 {
+class UnkStruct_0217f770 : public ReactiveObject {
 public:
     UnkStruct_0217f770() {}
     virtual ~UnkStruct_0217f770() {}
@@ -73,7 +73,7 @@ public:
 };
 
 // WaterlandUzu: uzu is Japanese for a whirlpool.
-class WaterlandUzu : public UnkStruct_020986e0 {
+class WaterlandUzu : public ReactiveObject {
 public:
     WaterlandUzu();
     virtual ~WaterlandUzu();

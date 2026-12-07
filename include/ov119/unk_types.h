@@ -21,7 +21,7 @@ extern const s32 gWaveAmplitude[4];
 extern const Unk020a47a0 gSegmentColliderParams;
 BOOL func_ov119_0218ca48(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider);
 
-class UnkStruct_0218e194 : public UnkStruct_020986e0 {
+class UnkStruct_0218e194 : public ReactiveObject {
 public:
     UnkStruct_0218e194() {}
     virtual ~UnkStruct_0218e194();

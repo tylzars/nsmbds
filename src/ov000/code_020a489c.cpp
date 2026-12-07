@@ -313,7 +313,7 @@ void TileContact::ResetResult() {
     mUnk_54.z = 0;
 }
 
-void TileContact::SetBoundsFromObject(UnkStruct_020986e0 *a, const Unk0216c014 *b, const Unk0216c014 *c,
+void TileContact::SetBoundsFromObject(ReactiveObject *a, const Unk0216c014 *b, const Unk0216c014 *c,
                                       const Unk0216c014 *d, const Unk0216c014 *e) {
     mOwner = a;
     mUnk_08 = b;
@@ -2415,8 +2415,8 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
     s8 e;
     q = mUnk_04;
     f = 0;
-    y = -(q->mUnk_5c.y + mUnk_18 + mUnk_20) >> 12;
-    x0 = (q->mUnk_5c.x + mUnk_14 - mUnk_1c) >> 12;
+    y = -(q->mPos.y + mUnk_18 + mUnk_20) >> 12;
+    x0 = (q->mPos.x + mUnk_14 - mUnk_1c) >> 12;
     n1 = mUnk_1c >> 11;
     n2 = mUnk_20 >> 11;
     m1 = a & 0x1800;
@@ -2464,12 +2464,12 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                 }
             } else if (v & 0x20000) {
                 if (m5 != 0) {
-                    e = q->mUnk_11e;
+                    e = q->mOwnerSlot;
                     if (data_02085a84 != 0 ? 1 : 0) {
                         func_ov000_0209aad0(&o, func_0202040c(e), e);
                     }
                     func_02020354(e);
-                    func_02020300(q->mUnk_11e, 100);
+                    func_02020300(q->mOwnerSlot, 100);
                     data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
                     o.func_ov000_020aad00(v);
                     StartSoundId(0x16c, &o);
@@ -2623,7 +2623,7 @@ s32 func_ov000_020a6cbc(s32 a, s32 b) {
 
 u8 TileContact::func_ov000_020a6ca8() {
     if (mOwner != 0) {
-        return mOwner->mUnk_11c;
+        return mOwner->mGroup;
     }
     return 0;
 }

@@ -21,7 +21,7 @@ const s32 data_ov004_020ccc18[4] = {0, 0x2a4, 0x168, 0x10a};
 const s32 data_ov004_020ccc28[4] = {3, 0x34, 0x34, 0x34};
 const s32 gSlotStartY[8] = {-100, -120, -140, -160, -40, -60, -80, -100};
 
-UnkStruct_0201325c *func_ov004_020ccbf0(void) {
+Process *func_ov004_020ccbf0(void) {
     return new UnkStruct_020ccb0c();
 }
 

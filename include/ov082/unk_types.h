@@ -15,7 +15,7 @@ class UnkStruct_0217babc;
 typedef BOOL (UnkStruct_0217babc::*Unk0217babcFn)();
 
 // IYukidama: yukidama is Japanese for a snowball.
-class IYukidama : public UnkStruct_020986e0 {
+class IYukidama : public ReactiveObject {
 public:
     virtual ~IYukidama() {}
     virtual s32 TryInitOnCreate();
@@ -52,7 +52,7 @@ public:
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0217babc : public UnkStruct_020986e0 {
+class UnkStruct_0217babc : public ReactiveObject {
 public:
     UnkStruct_0217babc() {}
     virtual ~UnkStruct_0217babc() {}
@@ -65,9 +65,9 @@ public:
     virtual BOOL IsOutsideView();
     virtual void AdvanceVisualsAfterMove();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov082_0217a6ac();
-    BOOL func_ov082_0217ada8(UnkStruct_020986e0 *a);
+    BOOL func_ov082_0217ada8(ReactiveObject *a);
     BOOL func_ov082_0217b100();
     BOOL func_ov082_0217b294();
     BOOL func_ov082_0217b38c();

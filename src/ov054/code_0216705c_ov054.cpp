@@ -8,7 +8,7 @@
 Unk020ab18cA data_ov054_02170544 = {-0x8000, 0x10000, 0x8000, 0x8000, (void *) UnkStruct_02170568::func_ov054_021674ec,
                                     0,       0};
 
-Unk0204c9a4W data_ov054_02170538 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021675f8, 0x47, 0x53}, 0};
+Unk0204c9a4W data_ov054_02170538 = {{(Process * (*) (void) ) func_ov054_021675f8, 0x47, 0x53}, 0};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -40,12 +40,12 @@ void UnkStruct_02170568::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02170568::func_ov054_021674ec(UnkStruct_02170568 *self, UnkStruct_020986e0 *a) {
-    BOOL v1 = a->mUnk_11c == 1;
+void UnkStruct_02170568::func_ov054_021674ec(UnkStruct_02170568 *self, ReactiveObject *a) {
+    BOOL v1 = a->mGroup == 1;
     if (v1 == 0) {
         return;
     }
-    s8 v2 = a->mUnk_11e;
+    s8 v2 = a->mOwnerSlot;
     self->mUnk_47c[v2] = v2;
     self->mUnk_47a = 4;
 }
@@ -60,14 +60,14 @@ void UnkStruct_02170568::func_ov054_02167414() {
     if (mUnk_47c[1] != -1) {
         return;
     }
-    if (mUnk_bc != 0) {
+    if (mVerticalAcceleration != 0) {
         return;
     }
     if (mUnk_47a != 0) {
         mUnk_47a -= 1;
         return;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(((mUnk_5c.x - 0x8000) >> 12), (-((mUnk_5c.y + 0x10000) >> 12)), 9, 0);
+    data_ov000_020cad40->WriteTileValueFromTable(((mPos.x - 0x8000) >> 12), (-((mPos.y + 0x10000) >> 12)), 9, 0);
     this->RequestEnd();
 }
 
@@ -79,22 +79,22 @@ BOOL UnkStruct_02170568::func_ov054_0216732c() {
         mOffsetX = 0;
     } else if (v1 != -1) {
         func_ov054_02167414();
-        func_ov000_020a08a4();
+        AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mUnk_478 < 0x50) {
             if (mUnk_478 == 0x40) {
-                mUnk_bc = -0x300;
+                mVerticalAcceleration = -0x300;
                 mOffsetX = 0;
             }
-            if (mUnk_bc == 0) {
+            if (mVerticalAcceleration == 0) {
                 if ((data_02088bd8 & 2) != 0) {
                     mOffsetX ^= 0x1000;
                 }
             } else {
-                if (func_ov000_0209c6d4(&mUnk_5c, -0x300) == 0) {
-                    mUnk_dc.y = -0x2000;
+                if (RefreshFallSlowdown(&mPos, -0x300) == 0) {
+                    mTargetVelocity.y = -0x2000;
                 }
-                mUnk_5c.func_ov000_0209c590(&mUnk_6c, mUnk_350, 1);
+                mPos.func_ov000_0209c590(&mPrevPos, mUnk_350, 1);
             }
         }
     }
@@ -102,11 +102,11 @@ BOOL UnkStruct_02170568::func_ov054_0216732c() {
 }
 
 s32 UnkStruct_02170568::TryInitOnCreate() {
-    mUnk_5c.x += 0x8000;
-    mUnk_5c.y -= 0x10000;
-    mUnk_6c.x = mUnk_5c.x;
-    mUnk_6c.y = mUnk_5c.y;
-    mUnk_6c.z = mUnk_5c.z;
+    mPos.x += 0x8000;
+    mPos.y -= 0x10000;
+    mPrevPos.x = mPos.x;
+    mPrevPos.y = mPos.y;
+    mPrevPos.z = mPos.z;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -118,20 +118,20 @@ s32 UnkStruct_02170568::TryInitOnCreate() {
     mUnk_3f8.func_ov000_020ab3b4();
     mUnk_47c[0] = -1;
     mUnk_47c[1] = -1;
-    mUnk_cc.x = 0;
-    mUnk_cc.y = 0;
-    mUnk_cc.z = 0;
-    mUnk_dc.x = 0;
-    mUnk_dc.y = -0x2000;
-    mUnk_dc.z = 0;
-    mUnk_bc = 0;
+    mVelocity.x = 0;
+    mVelocity.y = 0;
+    mVelocity.z = 0;
+    mTargetVelocity.x = 0;
+    mTargetVelocity.y = -0x2000;
+    mTargetVelocity.z = 0;
+    mVerticalAcceleration = 0;
     mUnk_47a = 4;
-    mUnk_36c.mUnk_04 = 0x10;
-    mUnk_36c.mUnk_08 = 0x10;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 8;
-    mUnk_378.mUnk_04 = 0x10;
-    mUnk_378.mUnk_08 = 0x10;
+    mEndBoundsSize.mUnk_04 = 0x10;
+    mEndBoundsSize.mUnk_08 = 0x10;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 8;
+    mViewBoundsSize.mUnk_04 = 0x10;
+    mViewBoundsSize.mUnk_08 = 0x10;
     SetCurrentFunc(&data_ov054_0217261c);
     UnkStruct_02170568::DrawObject();
     return 1;
@@ -150,7 +150,7 @@ BOOL UnkStruct_02170568::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02170568::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov054_0216f71c, mUnk_5c.x + mOffsetX, mUnk_5c.y + 0x8000, 0x10, 0, 0, 0, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov054_0216f71c, mPos.x + mOffsetX, mPos.y + 0x8000, 0x10, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 

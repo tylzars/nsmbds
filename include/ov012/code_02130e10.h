@@ -2,14 +2,14 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 extern const s16 data_ov012_02131f98[2][4];
 extern s32 data_ov012_02132548;
 
 BOOL LoadYajirusiFiles(void);
-UnkStruct_0201325c *func_ov012_02130ed0(void);
-UnkStruct_0201325c *func_ov012_02131888(void);
+Process *func_ov012_02130ed0(void);
+Process *func_ov012_02131888(void);
 BOOL func_ov012_02131dc4(void);
 BOOL LoadSFlagFiles(void);
-UnkStruct_0201325c *func_ov012_02131e78(void);
+Process *func_ov012_02131e78(void);

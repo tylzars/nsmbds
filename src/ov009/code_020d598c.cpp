@@ -20,7 +20,7 @@ Unk020d598cFn data_ov009_020dbf9c[4] = {
     &ShellGreenB::func_ov009_020d5a40,
 };
 
-UnkStruct_0201325c *func_ov009_020d5d58(void) {
+Process *func_ov009_020d5d58(void) {
     return new ShellGreenB();
 }
 
@@ -29,16 +29,16 @@ s32 ShellGreenB::TryInitOnCreate() {
 }
 
 void func_ov009_020d5cd8(ShellGreenB *a) {
-    a->mUnk_5c.x = 0x150000;
-    a->mUnk_5c.y = -0xa0000;
-    a->mUnk_5c.z = 0;
-    a->mUnk_9c.mUnk_04 = 0;
-    a->mUnk_9c.mUnk_06 = -0x4000;
-    a->mUnk_9c.mUnk_08 = 0;
+    a->mPos.x = 0x150000;
+    a->mPos.y = -0xa0000;
+    a->mPos.z = 0;
+    a->mRotation.mUnk_04 = 0;
+    a->mRotation.mUnk_06 = -0x4000;
+    a->mRotation.mUnk_08 = 0;
     a->mScale.x = 0x1932;
     a->mScale.y = 0x1932;
     a->mScale.z = 0x1932;
-    a->mUnk_b4 = 0;
+    a->mMoveSpeed = 0;
     a->SetState(0);
 }
 
@@ -56,8 +56,8 @@ s32 ShellGreenB::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    ConcatRotationsZYX(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
     mShellGreenBNsbmd.mUnk_60 = data_0208b6e8;
     mShellGreenBNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -68,10 +68,10 @@ s32 ShellGreenB::AdvanceOnExecute() {
         return TRUE;
     }
     mStateFrames = mStateFrames + 1;
-    func_ov000_020a0814();
-    func_ov000_020a07dc(0);
+    ApproachTargetSpeed();
+    AdvancePosFromSpeed(0);
     (this->*mStateHandler)();
-    mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x1000;
+    mRotation.mUnk_06 = mRotation.mUnk_06 + 0x1000;
     mCreator->func_ov009_020cd224(this);
     return TRUE;
 }
@@ -80,20 +80,20 @@ void ShellGreenB::func_ov009_020d5b48() {
     if (mCreator->mState != 0xe) {
         return;
     }
-    mUnk_b4 = 0x3100;
-    mUnk_a8.mUnk_04 = 0;
-    mUnk_a8.mUnk_06 = -0x4000;
-    mUnk_a8.mUnk_08 = 0;
+    mMoveSpeed = 0x3100;
+    mMoveRotation.mUnk_04 = 0;
+    mMoveRotation.mUnk_06 = -0x4000;
+    mMoveRotation.mUnk_08 = 0;
     SetState(1);
 }
 
 void ShellGreenB::func_ov009_020d5ae0() {
-    mKind6Id = func_02022890(mKind6Id, 6, mUnk_5c, NULL, NULL, NULL, NULL);
-    if (mUnk_5c.x >= -0x20000) {
+    mKind6Id = func_02022890(mKind6Id, 6, mPos, NULL, NULL, NULL, NULL);
+    if (mPos.x >= -0x20000) {
         return;
     }
-    mUnk_5c.x = -0x20000;
-    mUnk_b4 = 0;
+    mPos.x = -0x20000;
+    mMoveSpeed = 0;
     SetState(2);
 }
 

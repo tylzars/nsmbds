@@ -31,7 +31,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_0201325c *func_ov090_0218036c(void) {
+Process *func_ov090_0218036c(void) {
     return new UnkStruct_02184dcc;
 }
 
@@ -79,10 +79,10 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
-        mUnk_c4 = 0x200;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+        mSpeedPerCall = 0x200;
         mUnk_2cc = 16;
         mUnk_78e = 0x300;
         mUnk_791 = 8;
@@ -93,18 +93,18 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
         if (mUnk_784 != 0) {
             mUnk_704.AdvanceUnlessStopped();
             UnkStruct_020030d8 v2 = mUnk_704.GetPos();
-            mUnk_5c.x = v2.mUnk_04;
-            mUnk_5c.y = v2.mUnk_08;
+            mPos.x = v2.mUnk_04;
+            mPos.y = v2.mUnk_08;
             mUnk_6c8.x = v2.mUnk_04;
             mUnk_6c8.y = v2.mUnk_08;
         } else {
-            func_ov000_020a08c4();
+            ApproachTargetVelocityX();
             AdvancePositionByAngle();
-            mUnk_6c8.x = mUnk_5c.x;
+            mUnk_6c8.x = mPos.x;
             if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
-                mUnk_2bd = mUnk_2bd ^ 1;
-                mUnk_dc.x = mUnk_778[mUnk_2bd];
-                mUnk_cc.x = -mUnk_cc.x;
+                mFacing = mFacing ^ 1;
+                mTargetVelocity.x = mUnk_778[mFacing];
+                mVelocity.x = -mVelocity.x;
             }
         }
         u32 v3 = (u16) (mUnk_6f4 + mUnk_6f6);
@@ -168,22 +168,22 @@ s32 UnkStruct_02184dcc::TryInitOnCreate() {
         u32 v1 = mUnk_08;
         mUnk_780 = ((v1 >> 24) & 0xf) + 1;
         mUnk_784 = (v1 >> 28) & 1;
-        mUnk_3e4 = (v1 >> 31) & 1;
-        mUnk_2bd = 0;
+        mDefeated = (v1 >> 31) & 1;
+        mFacing = 0;
         s32 v3 = MUL_FIXED12_ROUNDED((u32) (mUnk_780 << 12), 0x400);
         mUnk_778[0] = v3;
         mUnk_778[1] = -v3;
         if (mUnk_784 != 0) {
-            mUnk_704.InitAtPosWithSpeed(&UnkStruct_020391e8(mUnk_5c.x, mUnk_5c.y), v3, 0);
+            mUnk_704.InitAtPosWithSpeed(&UnkStruct_020391e8(mPos.x, mPos.y), v3, 0);
             mUnk_704.StartOnLeftTileOrFall();
         } else {
-            mUnk_dc.x = mUnk_778[mUnk_2bd];
-            mUnk_dc.y = 0;
-            mUnk_dc.z = 0;
+            mTargetVelocity.x = mUnk_778[mFacing];
+            mTargetVelocity.y = 0;
+            mTargetVelocity.z = 0;
         }
         mUnk_1d0.SetBoundsFromObject(this, 0, 0, &data_ov090_02184bd0, 0);
         SetCurrentFunc(&gDefaultFuncEntryOv090);
-        mUnk_3b4 = 1;
+        mPendingReactions = 1;
         return TRUE;
     }
     return FALSE;

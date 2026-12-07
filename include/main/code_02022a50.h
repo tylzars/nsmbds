@@ -83,7 +83,7 @@ extern u8 data_0203cf80;
 extern const u32 data_02026c74[3];
 extern const Unk02022d98 data_02026c80[9];
 
-class UnkStruct_020986e0;
+class ReactiveObject;
 void AllocTextureOffsetFromEnd(s32 *a, s32 b);
 
 Unk02021bf0 *func_02022a50(u32 a, UnkStruct_02039208 *b, void *c);
@@ -97,7 +97,7 @@ void func_02022be4(void);
 u32 func_02022d68(void);
 const Unk02022d98 *func_02022d98(s32 a);
 u32 func_0202308c(s32 a);
-void func_020232bc(UnkStruct_020986e0 *a, UnkStruct_02039208 *b);
+void func_020232bc(ReactiveObject *a, UnkStruct_02039208 *b);
 s32 AllocTextureOffsetFromEndCallback(s32 a);
 Unk02022cb4 *func_020232e8(void);
 void SetEmitterResourceFile(Unk02022cb4 *a);

@@ -45,7 +45,7 @@ void func_ov010_020ce624(u32 a) {
     if (a != gCurrentSlot) {
         return;
     }
-    func_ov010_020ce60c(GetObjectBySlot(a)->mUnk_2be);
+    func_ov010_020ce60c(GetObjectBySlot(a)->mContainingRectId);
 }
 
 void func_ov010_020ce60c(u32 a) {
@@ -127,7 +127,7 @@ void UnkStruct_02123cc0::func_ov010_020ce238() {
     mUnk_110.x = mUnk_110.x + mUnk_128;
     mUnk_110.y = mUnk_110.y + (mUnk_128 * 3) / 4;
     mUnk_110.y = -mUnk_110.y;
-    mUnk_110.z = p->mUnk_5c.z;
+    mUnk_110.z = p->mPos.z;
     mUnk_130 = 0;
 }
 
@@ -136,7 +136,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
     s32 i = p->ComputeScaleLevel();
     if ((data_ov000_020ca8c0 & 0x2000) == 0) {
         UnkStruct_02039208 v;
-        UnkStruct_02039208 *q = &p->mUnk_5c;
+        UnkStruct_02039208 *q = &p->mPos;
         v.x = q->x;
         v.y = q->y;
         v.z = q->z;

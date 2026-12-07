@@ -40,7 +40,7 @@ public:
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void func_ov078_0217a888();
     void func_ov078_0217a8d4();
     void AdvanceCurrentFuncOrDefault();
@@ -77,7 +77,7 @@ public:
     /* 5bf */ u8 pad_5bf;
 };
 
-class UnkStruct_0217b4d4 : public UnkStruct_020986e0 {
+class UnkStruct_0217b4d4 : public ReactiveObject {
 public:
     UnkStruct_0217b4d4() {}
     virtual ~UnkStruct_0217b4d4() {}
@@ -85,10 +85,10 @@ public:
     virtual s32 AdvanceOnExecute();
     void func_ov078_0217ab34();
     BOOL func_ov078_0217ac18();
-    void func_ov078_0217add4(UnkStruct_020986e0 *a, s32 b);
-    UnkStruct_0201325c *func_ov078_0217ae78(UnkStruct_020986e0 *a);
+    void func_ov078_0217add4(ReactiveObject *a, s32 b);
+    Process *func_ov078_0217ae78(ReactiveObject *a);
     void func_ov078_0217afac();
-    BOOL func_ov078_0217b060(UnkStruct_020986e0 *a);
+    BOOL func_ov078_0217b060(ReactiveObject *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b4d4Fn *a);
 

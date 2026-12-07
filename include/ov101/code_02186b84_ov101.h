@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadITekkyuFiles(void);
-UnkStruct_0201325c *func_ov101_02187250(void);
+Process *func_ov101_02187250(void);

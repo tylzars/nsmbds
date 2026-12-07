@@ -13,7 +13,7 @@ inline UnkStruct_0217e228::~UnkStruct_0217e228() {}
 
 Unk0204c9a4W data_ov091_0217e334 = {{func_ov091_0217e190, 0xcf, 0xfe}, NULL};
 
-UnkStruct_0201325c *func_ov091_0217e190(void) {
+Process *func_ov091_0217e190(void) {
     return new UnkStruct_0217e348;
 }
 

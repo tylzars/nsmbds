@@ -9,7 +9,7 @@
   the other way round; changing one local moves them all (func_ov010_021160a4).
 - A long head that reads many members into spilled locals, right instructions but other homes or order -> plain
   declarations and statements in another order: drop volatile reads and casts first, then order the declarations and the
-  statements together (UnkStruct_020986e0::func_ov000_0209a23c).
+  statements together (ReactiveObject::func_ov000_0209a23c).
 - A function pointer, table or array with the wrong extent (one array that is really two, a bound missing from a
   declaration) moves loads in and out of loops (UnkStruct_020d2264::func_v0).
 - A frame whose push leaves the stack 4 bytes off 8 is padded with `sub sp, sp, #4`.
@@ -1060,7 +1060,7 @@
   (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
 - `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again (PrintHaltScreenInfo).
 - A test of a point against a rectangle -> the far edges computed first, then a pointer to the point and its two fields,
-  then one `&&` chain on the array elements (func_ov000_02098908, func_ov079_0217af9c).
+  then one `&&` chain on the array elements (IsObjectInRect, func_ov079_0217af9c).
 
 ## Data Order
 - The 8 byte member-pointer constants of a file are `&Class::func` written at their uses, the functions in descending

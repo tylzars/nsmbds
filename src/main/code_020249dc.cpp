@@ -50,7 +50,7 @@ void ResetDisplayAndSetupG3xLight(void) {
 
 BOOL UnkStruct_0203d2d0::func_02024e50() {
     data_0208b61c = this;
-    if (UnkStruct_0201325c::TryPassCreateGate() == 0) {
+    if (Process::TryPassCreateGate() == 0) {
         return 0;
     }
     func_02024ad0(&gObjectFade);
@@ -73,11 +73,11 @@ s32 UnkStruct_0203d2d0::TryPassCreateGate() {
 
 void UnkStruct_0203d2d0::ProcessCreateResult(s32 b) {
     UploadObjPltt(mUnk_5c, mObjPaletteIndex, 0);
-    UnkStruct_0203bce0::ProcessCreateResult(b);
+    EndOnFailedCreateProcess::ProcessCreateResult(b);
 }
 
 s32 UnkStruct_0203d2d0::TryPassDeleteGate() {
-    if (UnkStruct_0201325c::TryPassDeleteGate() == 0) {
+    if (Process::TryPassDeleteGate() == 0) {
         return 0;
     }
     if (gIsSoundEngineReady != 0) {
@@ -87,22 +87,22 @@ s32 UnkStruct_0203d2d0::TryPassDeleteGate() {
 }
 
 void UnkStruct_0203d2d0::ProcessDeleteResult(s32 b) {
-    UnkStruct_0201325c *c = this;
+    Process *c = this;
     if (b == 2) {
         data_0203d2ac = 0;
     }
-    if (c->mUnk_0c == 0x146) {
+    if (c->mKindNumber == 0x146) {
         func_02024ad0(&gObjectFade);
     }
     if (data_020887e0 != 0) {
         func_ov130_021229d4();
         func_0200e61c();
     }
-    UnkStruct_0201325c::ProcessDeleteResult(b);
+    Process::ProcessDeleteResult(b);
 }
 
 s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
-    if (this->UnkStruct_0201325c::TryPassExecuteGate() == 0) {
+    if (this->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_020887e0 != 0) {
@@ -142,7 +142,7 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
         return 1;
     }
     if ((mGateBlockFlags & 1) != 0) {
-        if (this->func_0204cac0() == 0) {
+        if (this->IsAnyChildCreating() == 0) {
             mGateBlockFlags &= ~1;
             mGateBlockFlags &= ~4;
         } else {
@@ -156,11 +156,11 @@ s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
 }
 
 void UnkStruct_0203d2d0::ProcessExecuteResult(s32 a) {
-    UnkStruct_0201325c::ProcessExecuteResult(a);
+    Process::ProcessExecuteResult(a);
 }
 
 s32 UnkStruct_0203d2d0::TryPassDrawGate() {
-    if (this->UnkStruct_0201325c::TryPassDrawGate() == 0) {
+    if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
     func_0200e874(mUnk_5c, mObjPaletteIndex, 0);
@@ -168,7 +168,7 @@ s32 UnkStruct_0203d2d0::TryPassDrawGate() {
 }
 
 void UnkStruct_0203d2d0::ProcessDrawResult(s32 a) {
-    UnkStruct_0201325c::ProcessDrawResult(a);
+    Process::ProcessDrawResult(a);
 }
 
 BOOL RequestObjectIfChanged(u32 objectId, u32 objectArgument) {
@@ -208,7 +208,7 @@ BOOL CreateRequestedObjectIfPending(void) {
     if (a == 0) {
         func_0200514c(0x20100);
     }
-    UnkStruct_0201325c *b = func_02013168(gRequestedObjectId, gRequestedObjectArgument, 1);
+    Process *b = func_02013168(gRequestedObjectId, gRequestedObjectArgument, 1);
     if (b != 0) {
         gRequestedObjectId = 0x181;
         data_0203d2ac = 1;
@@ -261,6 +261,6 @@ inline UnkStruct_02023920::UnkStruct_02023920() {
 UnkStruct_02023920 gObjectFade;
 UnkStruct_02023a8c gEndFade;
 UnkStruct_02023a8c *data_0208b614;
-UnkStruct_0201325c *data_0208b61c;
+Process *data_0208b61c;
 u32 gRequestedObjectArgument;
 UnkStruct_02024a90 data_0208b620;

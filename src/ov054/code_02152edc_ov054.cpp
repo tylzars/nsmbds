@@ -37,10 +37,10 @@ BOOL ObjE3Ring::SetCurrentFunc(Unk0216cda4Fn a, s32 b) {
 }
 
 BOOL ObjE3Ring::func_ov054_02153804(s32 a) {
-    if (mUnk_340 != 0) {
+    if (mBehaviorState != 0) {
         return TRUE;
     }
-    mUnk_9c.mUnk_08 += 0x400;
+    mRotation.mUnk_08 += 0x400;
     return (this->*mCurrentFunc)(a);
 }
 
@@ -63,9 +63,9 @@ BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
             if (func_ov054_02153370(i) == 0) {
                 continue;
             }
-            SetPointValue(mUnk_5c.x, mUnk_5c.y, 1);
-            StartSoundId(0x17f, &mUnk_5c);
-            func_ov000_0209ab90(4, 0, mUnk_8c.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
+            SetPointValue(mPos.x, mPos.y, 1);
+            StartSoundId(0x17f, &mPos);
+            func_ov000_0209ab90(4, 0, mCenterOffset.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
             if (mUnk_33c != 0) {
                 s32 v5;
@@ -112,27 +112,27 @@ void ObjE3Ring::func_ov054_021535cc(s16 *a, s16 b, s32 c) {
 
 BOOL ObjE3Ring::func_ov054_021534cc(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_3e4 = 1;
-        mUnk_4e8 = data_ov000_020c4ec4[mUnk_2bd ^ 1] * 0xd00;
+        mDefeated = 1;
+        mUnk_4e8 = data_ov000_020c4ec4[mFacing ^ 1] * 0xd00;
         mUnk_4ea = 9;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_3e4 != 0) {
+        if (mDefeated != 0) {
             s32 v1 = mScale.x - 0x120;
             if (v1 < 0) {
-                RequestEndAndAdjustEntry(mUnk_3e4);
+                RequestEndAndAdjustEntry(mDefeated);
                 return TRUE;
             }
             mScale.x = v1;
             mScale.y = v1;
             mScale.z = v1;
         }
-        mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + mUnk_4e8;
+        mRotation.mUnk_06 = mRotation.mUnk_06 + mUnk_4e8;
         s8 v2 = mUnk_4ea;
         if (v2 != 0) {
             mUnk_4ea = v2 - 1;
         } else {
-            func_ov054_021535cc(&mUnk_4e8, data_ov000_020c4ec4[mUnk_2bd ^ 1] * 0x300, 0x20);
+            func_ov054_021535cc(&mUnk_4e8, data_ov000_020c4ec4[mFacing ^ 1] * 0x300, 0x20);
         }
     }
     return TRUE;
@@ -185,12 +185,12 @@ BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
 void ObjE3Ring::func_ov054_021532bc(s32 a) {
     SlotPlayer *v1 = GetObjectBySlot(a);
     if (v1 != 0) {
-        UnkStruct_02039208 *v2 = &v1->mUnk_5c;
-        UnkStruct_02039208 *v3 = &v1->mUnk_8c;
+        UnkStruct_02039208 *v2 = &v1->mPos;
+        UnkStruct_02039208 *v3 = &v1->mCenterOffset;
         mUnk_4b4[a].mUnk_04 = v2->x + v3->x;
         mUnk_4b4[a].mUnk_04 &= data_02085aa4;
-        mUnk_4b4[a].mUnk_04 -= mUnk_5c.x + mUnk_8c.x;
-        mUnk_4b4[a].mUnk_08 = (v2->y + v3->y) - (mUnk_5c.y + mUnk_8c.y);
+        mUnk_4b4[a].mUnk_04 -= mPos.x + mCenterOffset.x;
+        mUnk_4b4[a].mUnk_08 = (v2->y + v3->y) - (mPos.y + mCenterOffset.y);
         return;
     }
     mUnk_4b4[a].mUnk_04 = 0x7fffffff;
@@ -202,19 +202,19 @@ s32 ObjE3Ring::TryInitOnCreate() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
-    if (GetPointValue(mUnk_5c.x, mUnk_5c.y) != 0) {
+    if (GetPointValue(mPos.x, mPos.y) != 0) {
         return FALSE;
     }
     if (mUnk_08 & 0x10) {
-        mUnk_5c.x += 0x8000;
+        mPos.x += 0x8000;
     }
-    mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
+    mFacing = func_ov000_0209acd4(this, &mPos);
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
-    mUnk_8c.y = 0x18000;
-    mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    mUnk_5c.z = 0x100000;
+    mCenterOffset.y = 0x18000;
+    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mPos.z = 0x100000;
     for (s32 i = 0; i < GetSlotCount(); i++) {
         func_ov054_021532bc(i);
         mUnk_4cc[i].mUnk_04 = mUnk_4b4[i].mUnk_04;
@@ -234,13 +234,13 @@ BOOL ObjE3Ring::AdvanceNormalState() {
 s32 ObjE3Ring::DrawObject() {
     UnkStruct_02039208 a;
     UnkStruct_020391f8 b;
-    a.x = mUnk_5c.x;
-    a.y = mUnk_5c.y;
-    a.z = mUnk_5c.z;
-    a.y += mUnk_8c.y;
-    b.mUnk_04 = mUnk_9c.mUnk_04;
-    b.mUnk_06 = mUnk_9c.mUnk_06;
-    b.mUnk_08 = mUnk_9c.mUnk_08;
+    a.x = mPos.x;
+    a.y = mPos.y;
+    a.z = mPos.z;
+    a.y += mCenterOffset.y;
+    b.mUnk_04 = mRotation.mUnk_04;
+    b.mUnk_06 = mRotation.mUnk_06;
+    b.mUnk_08 = mRotation.mUnk_08;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mUnk_06);
@@ -258,5 +258,4 @@ s32 ObjE3Ring::Release() {
 
 inline ObjE3Ring::~ObjE3Ring() {}
 
-Unk0204c9a4W data_ov054_0216cd90 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02153954, 0x97, 0xaf},
-                                    LoadObjE3RingFiles};
+Unk0204c9a4W data_ov054_0216cd90 = {{(Process * (*) (void) ) func_ov054_02153954, 0x97, 0xaf}, LoadObjE3RingFiles};

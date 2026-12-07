@@ -15,7 +15,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov100_02186d5c(void) {
+Process *func_ov100_02186d5c(void) {
     return new RectLift();
 }
 
@@ -42,8 +42,8 @@ s32 RectLift::TryInitOnCreate() {
 
 s32 RectLift::DrawObject() {
     if (mUnk_4a2 != 0) {
-        func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-        func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
+        func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+        func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
         mRectLiftNsbmd.mUnk_60 = data_0208b6e8;
         mRectLiftNsbmd.DrawWithScale(&mScale);
     }

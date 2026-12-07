@@ -16,7 +16,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_0201325c *func_ov089_0217e07c(void) {
+Process *func_ov089_0217e07c(void) {
     return new UnkStruct_0217fa64;
 }
 
@@ -41,7 +41,7 @@ BOOL UnkStruct_0217fa64::func_ov089_0217df40() {
     Unk0201b0e8B *v1 = mUnk_430.mUnk_10;
     while (v1 != 0) {
         SlotPlayer *v2 = (SlotPlayer *) v1->mUnk_04;
-        if (v2->mUnk_11c == 1) {
+        if (v2->mGroup == 1) {
             return TRUE;
         }
         v1 = v1->mUnk_0c;
@@ -63,15 +63,15 @@ BOOL UnkStruct_0217fa64::func_ov089_0217dee8(s32 a) {
 BOOL UnkStruct_0217fa64::func_ov089_0217de74(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
-        mUnk_dc.x = 0;
-        mUnk_dc.y = -0x4000;
-        mUnk_dc.z = 0;
-        mUnk_bc = -0x200;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+        mTargetVelocity.x = 0;
+        mTargetVelocity.y = -0x4000;
+        mTargetVelocity.z = 0;
+        mVerticalAcceleration = -0x200;
     } else if (mCurrentFuncStep != -1) {
-        func_ov000_020a08a4();
+        AdvanceVelocityY();
         AdvancePositionByAngle();
     }
     return TRUE;
@@ -103,7 +103,7 @@ BOOL UnkStruct_0217fa64::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0217fa64::DrawObject() {
-    UnkStruct_02039208 v1 = mUnk_5c;
+    UnkStruct_02039208 v1 = mPos;
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
     NNS_G3dGeFlushBuffer();

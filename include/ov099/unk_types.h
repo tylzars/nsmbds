@@ -19,7 +19,7 @@ struct Unk021864e4A {
 typedef void (UnkStruct_02186384::*Unk02186384Fn)();
 typedef void (UnkStruct_021864e4::*Unk021864e4Fn)();
 
-class UnkStruct_02186384 : public UnkStruct_020986e0 {
+class UnkStruct_02186384 : public ReactiveObject {
 public:
     UnkStruct_02186384() {}
     virtual ~UnkStruct_02186384() {}
@@ -46,7 +46,7 @@ public:
     /* 4a2 */ s16 mUnk_4a2;
 };
 
-class UnkStruct_021864e4 : public UnkStruct_020986e0 {
+class UnkStruct_021864e4 : public ReactiveObject {
 public:
     UnkStruct_021864e4() {}
     virtual ~UnkStruct_021864e4() {}

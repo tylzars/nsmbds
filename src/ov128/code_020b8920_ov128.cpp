@@ -63,7 +63,7 @@ UnkStruct_020bb3b4::UnkStruct_020bb3b4() {
     mUnk_08 &= 0xffff;
     mPrevTallyCount = 0;
     mTallyRiseFrames = 0;
-    if (mUnk_0c == 0x155 || mUnk_0c == 0x161) {
+    if (mKindNumber == 0x155 || mKindNumber == 0x161) {
         mTallyRiseFrameCount = 60;
     } else {
         mTallyRiseFrameCount = 120;
@@ -74,7 +74,7 @@ UnkStruct_020bb3b4::UnkStruct_020bb3b4() {
     mBestValueCopy = 0;
     mInsertIndex = -1;
     SetTopValueIfLive(func_02012824(GetTableSlot(), 0));
-    TryLoadArchiveSlotList(data_0208fb98[mUnk_0c]->mUnk_10, 0, 0);
+    TryLoadArchiveSlotList(data_0208fb98[mKindNumber]->mUnk_10, 0, 0);
 }
 
 UnkStruct_020bb3b4::~UnkStruct_020bb3b4() {
@@ -473,7 +473,7 @@ void UnkStruct_020bb3b4::ProcessDeleteResult(s32 a) {
             func_ov130_021235d0();
             func_ov130_02123688(1);
         }
-        func_020090d0(data_0208fb98[mUnk_0c]->mUnk_10);
+        func_020090d0(data_0208fb98[mKindNumber]->mUnk_10);
     }
     UnkStruct_02099be0::ProcessDeleteResult(a);
 }

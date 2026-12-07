@@ -344,7 +344,7 @@ void PlatformRef::RequestEndAndClearPlatform() {
 
 void PlatformRef::SetPlatformY(s32 newVertical) {
     if (mPlatform != 0) {
-        mPlatform->mUnk_5c.y = newVertical;
+        mPlatform->mPos.y = newVertical;
     }
 }
 
@@ -380,7 +380,7 @@ u8 PlatformRef::IsRiderOn(s32 index) {
 UnkStruct_02039208 *PlatformRef::GetPlatformPos() {
     UnkStruct_02039208 *pos = 0;
     if (mPlatform != 0) {
-        pos = &mPlatform->mUnk_5c;
+        pos = &mPlatform->mPos;
     }
     return pos;
 }

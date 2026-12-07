@@ -10,7 +10,7 @@
 #include "ov000/code_020b2408.h"
 #include "ov054/code_021565ac_ov054.h"
 
-Unk0204c9a4W data_ov054_0216d3b4 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02156d64, 0xce, 0x78}, 0};
+Unk0204c9a4W data_ov054_0216d3b4 = {{(Process * (*) (void) ) func_ov054_02156d64, 0xce, 0x78}, 0};
 
 extern "C" const u16 data_ov054_0216c0a4[6] = {0x84, 2, 0x10, 0x81, 0x14, 0};
 
@@ -53,8 +53,8 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
     u16 v7;
     u16 v4;
     u16 v5;
-    v7 = (mUnk_5c.x >> 12) & 0xfff0;
-    v3 = (-(mUnk_5c.y >> 12)) & 0xfff0;
+    v7 = (mPos.x >> 12) & 0xfff0;
+    v3 = (-(mPos.y >> 12)) & 0xfff0;
     v2 = v7;
     v4 = 1;
     v5 = v4;
@@ -87,7 +87,7 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
                     } else {
                         v1.y = (-(v3 + 8)) << 12;
                         v1.x = (v7 + 8) << 12;
-                        v1.z = mUnk_5c.z;
+                        v1.z = mPos.z;
                         if (mUnk_40c != 2) {
                             func_ov000_020a6e70(v1.x, v1.y, 0, -1);
                             CreateEmitterAt(0x76, &v1);
@@ -159,7 +159,7 @@ s32 UnkStruct_0216d3c8::TryInitOnCreate() {
     mUnk_414 = (v1 >> 16) & 0xf;
     mUnk_410 = (v1 >> 28) & 0xf;
     mUnk_418 = 0;
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     if (mUnk_400 == 0) {
         mUnk_400 = mUnk_400 + 1;
     }

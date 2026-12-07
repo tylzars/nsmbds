@@ -65,7 +65,7 @@ void func_ov052_021594c4(void) {
 
 UnkStruct_02159464::UnkStruct_02159464() : mUnk_28(0) {}
 
-UnkStruct_0201325c *func_ov052_02159388(void) {
+Process *func_ov052_02159388(void) {
     return new UnkStruct_021570b0();
 }
 

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadSavageLiftNsbmd(void);
-UnkStruct_0201325c *func_ov118_0218dce0(void);
+Process *func_ov118_0218dce0(void);

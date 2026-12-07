@@ -38,10 +38,10 @@ static inline void func_ov000_020a0edc_inline2(UnkStruct_020391f8 *a, UnkStruct_
     a->mUnk_08 = b->mUnk_08;
 }
 
-BOOL UnkStruct_020986e0::func_ov000_020a10a0() {
-    for (s32 i = 0; i < 2; i++) {
-        SlotPlayer *p = GetObjectBySlot(i);
-        if (p != NULL && p->mUnk_2be == mUnk_2be) {
+BOOL ReactiveObject::IsAnySlotObjectInSameRect() {
+    for (s32 slot = 0; slot < 2; slot++) {
+        SlotPlayer *objectInSlot = GetObjectBySlot(slot);
+        if (objectInSlot != NULL && objectInSlot->mContainingRectId == mContainingRectId) {
             return TRUE;
         }
     }
@@ -50,15 +50,15 @@ BOOL UnkStruct_020986e0::func_ov000_020a10a0() {
 
 UnkStruct_020a0edc::UnkStruct_020a0edc() {
     if (data_ov000_020ca85c != 0) {
-        func_ov000_020a0edc_inline(&mUnk_5c, data_ov000_020ca85c);
-        func_ov000_020a0edc_inline(&mUnk_6c, data_ov000_020ca85c);
-        mUnk_7c.x = 0;
-        mUnk_7c.y = 0;
-        mUnk_7c.z = 0;
+        func_ov000_020a0edc_inline(&mPos, data_ov000_020ca85c);
+        func_ov000_020a0edc_inline(&mPrevPos, data_ov000_020ca85c);
+        mMoveDelta.x = 0;
+        mMoveDelta.y = 0;
+        mMoveDelta.z = 0;
     }
     if (data_ov000_020ca860 != 0) {
-        func_ov000_020a0edc_inline2(&mUnk_9c, data_ov000_020ca860);
-        func_ov000_020a0edc_inline2(&mUnk_a8, data_ov000_020ca860);
+        func_ov000_020a0edc_inline2(&mRotation, data_ov000_020ca860);
+        func_ov000_020a0edc_inline2(&mMoveRotation, data_ov000_020ca860);
     }
     if (data_ov000_020ca868 != 0) {
         s32 v = *data_ov000_020ca868;
@@ -71,84 +71,84 @@ UnkStruct_020a0edc::UnkStruct_020a0edc() {
         mScale.z = 0x1000;
     }
     if (data_ov000_020ca864 != 0) {
-        func_ov000_020a0b5c(*data_ov000_020ca864);
+        SetOwnerSlot(*data_ov000_020ca864);
     } else {
-        func_ov000_020a0b5c(-1);
+        SetOwnerSlot(-1);
     }
-    mUnk_6c.x = mUnk_5c.x;
-    mUnk_6c.y = mUnk_5c.y;
-    mUnk_6c.z = mUnk_5c.z;
-    mUnk_11d = 1;
-    mUnk_11c = 0;
-    mUnk_11f = 1 << mUnk_11c | 0x80;
-    mUnk_fc.x = 0;
-    mUnk_fc.y = 0;
-    mUnk_fc.z = 0;
-    mUnk_10c.x = 0x8000;
-    mUnk_10c.y = 0x8000;
-    mUnk_10c.z = 0x8000;
-    mUnk_11f = 0x80;
+    mPrevPos.x = mPos.x;
+    mPrevPos.y = mPos.y;
+    mPrevPos.z = mPos.z;
+    mVisible = 1;
+    mGroup = 0;
+    mGroupMask = 1 << mGroup | 0x80;
+    mExtraVelocity.x = 0;
+    mExtraVelocity.y = 0;
+    mExtraVelocity.z = 0;
+    mVelocityLimit.x = 0x8000;
+    mVelocityLimit.y = 0x8000;
+    mVelocityLimit.z = 0x8000;
+    mGroupMask = 0x80;
 }
 
 UnkStruct_020a0edc::~UnkStruct_020a0edc() {}
 
 s32 UnkStruct_020a0edc::TryPassCreateGate() {
-    return UnkStruct_0201325c::TryPassCreateGate() != 0;
+    return Process::TryPassCreateGate() != 0;
 }
 
 void UnkStruct_020a0edc::ProcessCreateResult(s32 b) {
-    UnkStruct_0203bce0::ProcessCreateResult(b);
+    EndOnFailedCreateProcess::ProcessCreateResult(b);
 }
 
 s32 UnkStruct_020a0edc::TryPassDeleteGate() {
-    return UnkStruct_0201325c::TryPassDeleteGate() != 0;
+    return Process::TryPassDeleteGate() != 0;
 }
 
 void UnkStruct_020a0edc::ProcessDeleteResult(s32 b) {
-    UnkStruct_0201325c::ProcessDeleteResult(b);
+    Process::ProcessDeleteResult(b);
 }
 
 s32 UnkStruct_020a0edc::TryPassExecuteGate() {
-    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::TryPassExecuteGate() == 0) {
+    if (((Process *) this)->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
-    if (data_ov000_020ca850 & mUnk_11f) {
+    if (data_ov000_020ca850 & mGroupMask) {
         return 0;
     }
     {
-        UnkStruct_02039208 v = ComputeVectorDifference(&mUnk_5c, &mUnk_6c);
-        mUnk_7c.x = v.x;
-        mUnk_7c.y = v.y;
-        mUnk_7c.z = v.z;
+        UnkStruct_02039208 v = ComputeVectorDifference(&mPos, &mPrevPos);
+        mMoveDelta.x = v.x;
+        mMoveDelta.y = v.y;
+        mMoveDelta.z = v.z;
     }
-    mUnk_6c.x = mUnk_5c.x;
-    mUnk_6c.y = mUnk_5c.y;
-    mUnk_6c.z = mUnk_5c.z;
+    mPrevPos.x = mPos.x;
+    mPrevPos.y = mPos.y;
+    mPrevPos.z = mPos.z;
     return 1;
 }
 
 void UnkStruct_020a0edc::ProcessExecuteResult(s32 b) {
-    UnkStruct_0201325c::ProcessExecuteResult(b);
+    Process::ProcessExecuteResult(b);
 }
 
 s32 UnkStruct_020a0edc::TryPassDrawGate() {
-    if (!((UnkStruct_0201325c *) this)->UnkStruct_0201325c::TryPassDrawGate() ||
-        (u8) (data_ov000_020ca84c & (u8) ((1 << mUnk_11c) | 0x80)) != 0) {
+    if (!((Process *) this)->Process::TryPassDrawGate() ||
+        (u8) (data_ov000_020ca84c & (u8) ((1 << mGroup) | 0x80)) != 0) {
         return 0;
     }
-    if (mUnk_11d == 0) {
+    if (mVisible == 0) {
         return 0;
     }
     return 1;
 }
 
 void UnkStruct_020a0edc::ProcessDrawResult(s32 a) {
-    UnkStruct_0201325c::ProcessDrawResult(a);
+    Process::ProcessDrawResult(a);
 }
 
 s32 func_ov000_020a0bf8(void *a, s32 b) {
     s32 n = 0;
-    UnkStruct_0201325c *p = FindNextObjectOfKind(b, 0);
+    Process *p = FindNextObjectOfKind(b, 0);
 
     while (p != 0) {
         n++;
@@ -157,195 +157,197 @@ s32 func_ov000_020a0bf8(void *a, s32 b) {
     return n;
 }
 
-void func_ov000_020a0bb8(UnkStruct_02039208 *a, UnkStruct_020391f8 *b, s32 *c, s8 *d) {
-    data_ov000_020ca85c = a;
-    data_ov000_020ca860 = b;
-    data_ov000_020ca868 = c;
-    data_ov000_020ca864 = d;
+void SetInitialValueInputs(UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation, s32 *scale, s8 *ownerSlot) {
+    data_ov000_020ca85c = position;
+    data_ov000_020ca860 = rotation;
+    data_ov000_020ca868 = scale;
+    data_ov000_020ca864 = ownerSlot;
 }
 
-UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f) {
-    func_ov000_020a0bb8(c, d, e, f);
-    return func_02013188(a, FindNextObjectOfKind(data_0203bd34, 0), b, 2);
+Process *func_ov000_020a0b64(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
+                             s32 *scale, s8 *ownerSlot) {
+    SetInitialValueInputs(position, rotation, scale, ownerSlot);
+    return func_02013188(kind, FindNextObjectOfKind(data_0203bd34, 0), param, 2);
 }
 
-void UnkStruct_020a0edc::func_ov000_020a0b5c(s32 a) {
-    mUnk_11e = a;
+void UnkStruct_020a0edc::SetOwnerSlot(s32 ownerSlot) {
+    mOwnerSlot = ownerSlot;
 }
 
-UnkStruct_02039208 UnkStruct_020a0edc::func_ov000_020a0acc(UnkStruct_02039208 *a) {
-    UnkStruct_02039208 r;
+UnkStruct_02039208 UnkStruct_020a0edc::ComputeClampedMovement(UnkStruct_02039208 *velocityPtr) {
+    UnkStruct_02039208 movement;
 
-    r.x = a->x + mUnk_fc.x;
-    if (r.x < 0) {
-        if (r.x < -mUnk_10c.x) {
-            r.x = -mUnk_10c.x;
+    movement.x = velocityPtr->x + mExtraVelocity.x;
+    if (movement.x < 0) {
+        if (movement.x < -mVelocityLimit.x) {
+            movement.x = -mVelocityLimit.x;
         }
-    } else if (r.x > mUnk_10c.x) {
-        r.x = mUnk_10c.x;
+    } else if (movement.x > mVelocityLimit.x) {
+        movement.x = mVelocityLimit.x;
     }
-    r.y = a->y + mUnk_fc.y;
-    if (r.y < 0) {
-        if (r.y < -mUnk_10c.y) {
-            r.y = -mUnk_10c.y;
+    movement.y = velocityPtr->y + mExtraVelocity.y;
+    if (movement.y < 0) {
+        if (movement.y < -mVelocityLimit.y) {
+            movement.y = -mVelocityLimit.y;
         }
-    } else if (r.y > mUnk_10c.y) {
-        r.y = mUnk_10c.y;
+    } else if (movement.y > mVelocityLimit.y) {
+        movement.y = mVelocityLimit.y;
     }
-    r.z = a->z;
-    return r;
+    movement.z = velocityPtr->z;
+    return movement;
 }
 
-void UnkStruct_020a0edc::func_ov000_020a0aac(UnkStruct_02039208 *a) {
-    mUnk_5c.func_ov000_020a0aac_inline(*a);
+void UnkStruct_020a0edc::AddPosVector(UnkStruct_02039208 *step) {
+    mPos.func_ov000_020a0aac_inline(*step);
 }
 
-void UnkStruct_020a0edc::func_ov000_020a0a70() {
-    UnkStruct_02039208 v = func_ov000_020a0acc(&mUnk_cc);
-    func_ov000_020a0aac(&v);
+void UnkStruct_020a0edc::AdvancePosByVelocity() {
+    UnkStruct_02039208 movement = ComputeClampedMovement(&mVelocity);
+    AddPosVector(&movement);
 }
 
-void UnkStruct_020a0edc::func_ov000_020a09ac(u32 a) {
-    UnkStruct_02039208 v;
-    s32 i = (u16) a >> 4;
-    s32 t = mUnk_cc.x;
+void UnkStruct_020a0edc::AdvancePosAlongAngle(u32 angle) {
+    UnkStruct_02039208 velocity;
+    s32 tableIndex = (u16) angle >> 4;
+    s32 horizontalMagnitude = mVelocity.x;
 
-    if (t < 0) {
-        t = -t;
+    if (horizontalMagnitude < 0) {
+        horizontalMagnitude = -horizontalMagnitude;
     }
-    v.x = MUL_FIXED12_ROUNDED(t, data_02080304[i * 2 + 1]);
-    v.y = mUnk_cc.y + MUL_FIXED12_ROUNDED(t, data_02080304[i * 2]);
-    v.z = mUnk_cc.z;
-    UnkStruct_02039208 w = func_ov000_020a0acc(&v);
-    func_ov000_020a0aac(&w);
+    velocity.x = MUL_FIXED12_ROUNDED(horizontalMagnitude, data_02080304[tableIndex * 2 + 1]);
+    velocity.y = mVelocity.y + MUL_FIXED12_ROUNDED(horizontalMagnitude, data_02080304[tableIndex * 2]);
+    velocity.z = mVelocity.z;
+    UnkStruct_02039208 movement = ComputeClampedMovement(&velocity);
+    AddPosVector(&movement);
 }
 
-void UnkStruct_020a0edc::func_ov000_020a0908() {
-    s32 t = mUnk_b4;
-    s32 f = mUnk_c0;
-    s32 a;
-    s32 c;
-    s32 i = ((u16) mUnk_a8.mUnk_06 >> 4) * 2;
-    c = (s32) ((s64) t * data_02080304[i + 1] + 0x800 >> 12);
-    if ((a = mUnk_cc.y + mUnk_bc) >= f) {
-        f = a;
+void UnkStruct_020a0edc::RefreshVelocityFromSpeed() {
+    s32 speed = mMoveSpeed;
+    s32 verticalFloor = mVerticalTarget;
+    s32 verticalSum;
+    s32 depthValue;
+    s32 angleIndex = ((u16) mMoveRotation.mUnk_06 >> 4) * 2;
+    depthValue = (s32) ((s64) speed * data_02080304[angleIndex + 1] + 0x800 >> 12);
+    if ((verticalSum = mVelocity.y + mVerticalAcceleration) >= verticalFloor) {
+        verticalFloor = verticalSum;
     }
-    mUnk_cc.x = (s32) ((s64) t * data_02080304[i] + 0x800 >> 12);
-    mUnk_cc.y = f;
-    mUnk_cc.z = c;
+    mVelocity.x = (s32) ((s64) speed * data_02080304[angleIndex] + 0x800 >> 12);
+    mVelocity.y = verticalFloor;
+    mVelocity.z = depthValue;
 }
 
-void UnkStruct_020a0edc::func_ov000_020a08c4() {
-    s32 d = mUnk_cc.x;
-    s32 e = mUnk_dc.x;
+void UnkStruct_020a0edc::ApproachTargetVelocityX() {
+    s32 horizontalVelocity = mVelocity.x;
+    s32 targetHorizontal = mTargetVelocity.x;
 
-    if (d < e) {
-        d += mUnk_c4;
-        if (d > e) {
-            d = e;
+    if (horizontalVelocity < targetHorizontal) {
+        horizontalVelocity += mSpeedPerCall;
+        if (horizontalVelocity > targetHorizontal) {
+            horizontalVelocity = targetHorizontal;
         }
-    } else if (d > e) {
-        d -= mUnk_c4;
-        if (d < e) {
-            d = e;
+    } else if (horizontalVelocity > targetHorizontal) {
+        horizontalVelocity -= mSpeedPerCall;
+        if (horizontalVelocity < targetHorizontal) {
+            horizontalVelocity = targetHorizontal;
         }
     }
-    mUnk_cc.x = d;
+    mVelocity.x = horizontalVelocity;
 }
 
-void UnkStruct_020a0edc::func_ov000_020a08a4() {
-    s32 t = mUnk_cc.y + mUnk_bc;
+void UnkStruct_020a0edc::AdvanceVelocityY() {
+    s32 verticalVelocity = mVelocity.y + mVerticalAcceleration;
 
-    if (t < mUnk_dc.y) {
-        t = mUnk_dc.y;
+    if (verticalVelocity < mTargetVelocity.y) {
+        verticalVelocity = mTargetVelocity.y;
     }
-    mUnk_cc.y = t;
+    mVelocity.y = verticalVelocity;
 }
 
-void UnkStruct_020a0edc::func_ov000_020a085c() {
-    s32 a = mUnk_c0;
-    s32 b = mUnk_cc.y;
+void UnkStruct_020a0edc::ApproachTargetVelocityY() {
+    s32 target = mVerticalTarget;
+    s32 current = mVelocity.y;
 
-    if (b < a) {
-        s32 t = b - mUnk_bc;
-        if (t <= a) {
-            a = t;
+    if (current < target) {
+        s32 stepped = current - mVerticalAcceleration;
+        if (stepped <= target) {
+            target = stepped;
         }
-        mUnk_cc.y = a;
+        mVelocity.y = target;
         return;
     }
-    if (b > a) {
-        s32 t = b + mUnk_bc;
-        if (t >= a) {
-            a = t;
+    if (current > target) {
+        s32 stepped = current + mVerticalAcceleration;
+        if (stepped >= target) {
+            target = stepped;
         }
-        mUnk_cc.y = a;
+        mVelocity.y = target;
     }
 }
 
-void UnkStruct_020a0edc::func_ov000_020a0814() {
-    s32 a = mUnk_b8;
-    s32 b = mUnk_b4;
+void UnkStruct_020a0edc::ApproachTargetSpeed() {
+    s32 target = mTargetSpeed;
+    s32 current = mMoveSpeed;
 
-    if (b < a) {
-        s32 t = b + mUnk_c4;
-        if (t <= a) {
-            a = t;
+    if (current < target) {
+        s32 stepped = current + mSpeedPerCall;
+        if (stepped <= target) {
+            target = stepped;
         }
-        mUnk_b4 = a;
+        mMoveSpeed = target;
         return;
     }
-    if (b > a) {
-        s32 t = b - mUnk_c4;
-        if (t >= a) {
-            a = t;
+    if (current > target) {
+        s32 stepped = current - mSpeedPerCall;
+        if (stepped >= target) {
+            target = stepped;
         }
-        mUnk_b4 = a;
+        mMoveSpeed = target;
     }
 }
 
-void UnkStruct_020a0edc::func_ov000_020a07f4() {
-    func_ov000_020a0814();
-    mUnk_cc.x = mUnk_b4;
-    func_ov000_020a085c();
+void UnkStruct_020a0edc::ApproachSpeedAndVelocityY() {
+    ApproachTargetSpeed();
+    mVelocity.x = mMoveSpeed;
+    ApproachTargetVelocityY();
 }
 
-void UnkStruct_020a0edc::func_ov000_020a07dc(s32 a) {
-    func_ov000_020a0908();
-    func_ov000_020a0a70();
+void UnkStruct_020a0edc::AdvancePosFromSpeed(s32 a) {
+    RefreshVelocityFromSpeed();
+    AdvancePosByVelocity();
 }
 
-void UnkStruct_020a0edc::func_ov000_020a0774() {
-    ApproachTargetValueByFraction(&mUnk_fc.x, 0, 0x200, 0x4000, 0x100);
-    ApproachTargetValueByFraction(&mUnk_fc.y, 0, 0x200, 0x4000, 0x100);
-    ApproachTargetValueByFraction(&mUnk_fc.z, 0, 0x200, 0x4000, 0x100);
+void UnkStruct_020a0edc::DecayExtraVelocity() {
+    ApproachTargetValueByFraction(&mExtraVelocity.x, 0, 0x200, 0x4000, 0x100);
+    ApproachTargetValueByFraction(&mExtraVelocity.y, 0, 0x200, 0x4000, 0x100);
+    ApproachTargetValueByFraction(&mExtraVelocity.z, 0, 0x200, 0x4000, 0x100);
 }
 
-UnkStruct_02039208 UnkStruct_020a0edc::func_ov000_020a0728() {
-    UnkStruct_02039208 v;
-    s32 a = mUnk_5c.x;
-    s32 b = mUnk_8c.x;
-    s32 c = mUnk_5c.z;
-    s32 d = mUnk_8c.z;
-    s32 e = mUnk_5c.y;
-    s32 f = mUnk_8c.y;
+UnkStruct_02039208 UnkStruct_020a0edc::ComputeCenterPos() {
+    UnkStruct_02039208 center;
+    s32 positionHorizontal = mPos.x;
+    s32 offsetHorizontal = mCenterOffset.x;
+    s32 positionDepth = mPos.z;
+    s32 offsetDepth = mCenterOffset.z;
+    s32 positionVertical = mPos.y;
+    s32 offsetVertical = mCenterOffset.y;
 
-    v.x = a + b;
-    v.y = e + f;
-    v.z = c + d;
-    return v;
+    center.x = positionHorizontal + offsetHorizontal;
+    center.y = positionVertical + offsetVertical;
+    center.z = positionDepth + offsetDepth;
+    return center;
 }
 
 BOOL UnkStruct_020a0edc::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
     s32 u = a->x;
     s32 t = data_ov000_020cad94[b] + data_ov000_020cad8c[b];
-    s32 v = mUnk_5c.y + u + 0x18000;
+    s32 v = mPos.y + u + 0x18000;
 
     return v + a->z < -t;
 }
 
-SlotPlayer *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
-    return data_ov000_020ca858((mUnk_5c.x + mUnk_8c.x) >> 12, (mUnk_5c.y + mUnk_8c.y) >> 12, a, b);
+SlotPlayer *ReactiveObject::FindNearestSlotObject(void *horizontalOut, void *verticalOut) {
+    return data_ov000_020ca858((mPos.x + mCenterOffset.x) >> 12, (mPos.y + mCenterOffset.y) >> 12, horizontalOut,
+                               verticalOut);
 }
 
 SlotPlayer *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
@@ -355,8 +357,8 @@ SlotPlayer *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     for (i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *p = GetObjectBySlot(i);
         if (p != 0) {
-            s32 x = (p->mUnk_5c.x + p->mUnk_8c.x >> 12) - a;
-            s32 y = (p->mUnk_5c.y + p->mUnk_8c.y >> 12) - b;
+            s32 x = (p->mPos.x + p->mCenterOffset.x >> 12) - a;
+            s32 y = (p->mPos.y + p->mCenterOffset.y >> 12) - b;
             s32 d2 = x * x + y * y;
             if (v1 > d2) {
                 if (c != 0) {
@@ -393,9 +395,9 @@ SlotPlayer *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
         p = GetObjectBySlot(i);
         if (p != 0) {
             m = data_02085aa4;
-            y = (p->mUnk_5c.y + p->mUnk_8c.y) >> 12;
+            y = (p->mPos.y + p->mCenterOffset.y) >> 12;
             h = (m + 1) / 2 >> 12;
-            x = p->mUnk_5c.x + p->mUnk_8c.x;
+            x = p->mPos.x + p->mCenterOffset.x;
             x = (x & m) >> 12;
             x -= a;
             if (x < 0) {
@@ -434,12 +436,12 @@ void func_ov000_020a04b4(u32 a) {
     func_020067dc(a);
 }
 
-u8 UnkStruct_020986e0::func_ov000_020a047c(UnkStruct_020986e0 *a) {
-    return data_ov000_020ca854(mUnk_5c.x + mUnk_8c.x, a->mUnk_5c.x + a->mUnk_8c.x);
+u8 ReactiveObject::IsLeftOfOther(ReactiveObject *other) {
+    return data_ov000_020ca854(mPos.x + mCenterOffset.x, other->mPos.x + other->mCenterOffset.x);
 }
 
-u8 UnkStruct_020986e0::func_ov000_020a0444(UnkStruct_020986e0 *a) {
-    return data_ov000_020ca854(a->mUnk_5c.x + a->mUnk_8c.x, mUnk_5c.x + mUnk_8c.x);
+u8 ReactiveObject::IsRightOfOther(ReactiveObject *other) {
+    return data_ov000_020ca854(other->mPos.x + other->mCenterOffset.x, mPos.x + mCenterOffset.x);
 }
 
 BOOL func_ov000_020a0434(s32 a, s32 b) {

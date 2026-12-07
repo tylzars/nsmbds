@@ -4,7 +4,7 @@
 #include "main/code_02013c00.h"
 
 struct Unk020a47a0;
-class UnkStruct_0201325c;
+class Process;
 class UnkStruct_02018b68;
 class UnkStruct_02039208;
 class UnkStruct_020a4820;
@@ -30,5 +30,5 @@ void func_ov020_02130c64(UnkStruct_021330a4 *e, SlotPlayer *a);
 void func_ov020_02130d6c(UnkStruct_021330a4 *e, SlotPlayer *a);
 
 BOOL func_ov020_02131488(void);
-UnkStruct_0201325c *func_ov020_021314a0(void);
+Process *func_ov020_021314a0(void);
 void func_ov020_021312c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

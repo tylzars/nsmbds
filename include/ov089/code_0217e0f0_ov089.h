@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadSeesawNsbmd(void);
-UnkStruct_0201325c *func_ov089_0217e84c(void);
+Process *func_ov089_0217e84c(void);

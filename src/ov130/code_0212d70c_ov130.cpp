@@ -419,7 +419,7 @@ u8 data_ov130_02138c14[2] = {0xa2, 0xdc};
 
 u8 data_ov130_02138c18[5] = {0x12, 0x38, 0x5e, 0x84, 0xaa};
 
-Unk0204c9a4V data_ov130_02138c20 = {(UnkStruct_0201325c * (*) (void) ) func_ov130_0212ea24, 0x14b, 0x14b};
+Unk0204c9a4V data_ov130_02138c20 = {(Process * (*) (void) ) func_ov130_0212ea24, 0x14b, 0x14b};
 
 u8 data_ov130_02138c28[10] = {0x4c, 0x4e, 0x50, 0x52, 0x54, 0x9f, 0xa1, 0xa3, 0xa5, 0xa7};
 

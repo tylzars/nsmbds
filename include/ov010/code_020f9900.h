@@ -4,7 +4,7 @@
 #include "types.h"
 
 class UnkStruct_02039208;
-class UnkStruct_020986e0;
+class ReactiveObject;
 
 struct Path {
     s32 GetNearestPointIndex(UnkStruct_02039208 *b);
@@ -27,9 +27,9 @@ public:
     void RefreshProgressMarker(s32 a);
     void AddProgressMarker(s32 a);
     void RefreshSlotProgress();
-    void InitForOwner(UnkStruct_020986e0 *a);
+    void InitForOwner(ReactiveObject *a);
 
-    /* 00 */ UnkStruct_020986e0 *mOwner;
+    /* 00 */ ReactiveObject *mOwner;
     /* 04 */ Path *mPath;
     /* 08 */ s32 mPathStartOffset;
     /* 0c */ s32 mSegmentStartOffset;

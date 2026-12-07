@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadIYukidamaNsbmd(void);
-UnkStruct_0201325c *func_ov082_0217a53c(void);
+Process *func_ov082_0217a53c(void);

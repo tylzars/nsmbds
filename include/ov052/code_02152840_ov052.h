@@ -16,7 +16,7 @@ public:
     /* 64 */ s32 mUnk_64;
 };
 
-UnkStruct_0201325c *func_ov052_02152bc8(void);
+Process *func_ov052_02152bc8(void);
 void func_ov052_02152bf0(void);
 void func_ov052_02152c7c(void);
 

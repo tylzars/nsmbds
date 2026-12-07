@@ -24,7 +24,7 @@ inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
-UnkStruct_0201325c *func_ov097_021884d8(void) {
+Process *func_ov097_021884d8(void) {
     return new UnkStruct_02188aac();
 }
 
@@ -87,7 +87,7 @@ s32 UnkStruct_02188aac::func_ov097_021881fc(s32 *a, s32 *b, s32 *c) {
     UnkStruct_0201a544 *v5 = mUnk_4a8.mUnk_10;
     if (v5 != 0) {
         do {
-            s32 v6 = (v5->mUnk_00)->mUnk_11e;
+            s32 v6 = (v5->mUnk_00)->mOwnerSlot;
             if ((u32) v6 < 2) {
                 u16 v7 = data_02087660[v6];
                 v1++;
@@ -114,7 +114,7 @@ void UnkStruct_02188aac::func_ov097_021881cc() {
     u16 v1 = mUnk_590;
     s32 v2 = mUnk_596;
     s32 v3 = data_02080304[(v1 >> 4) * 2];
-    mUnk_9c.mUnk_08 = (s32) ((u32) v3 * v2) >> 12;
+    mRotation.mUnk_08 = (s32) ((u32) v3 * v2) >> 12;
 }
 
 void UnkStruct_02188aac::func_ov097_021880e4(s32 a, s32 b) {
@@ -163,14 +163,14 @@ BOOL UnkStruct_02188aac::func_ov097_02187ef4(s32 a) {
         mCurrentFuncStep = v1 + 1;
         mUnk_590 = 0;
         mUnk_594 = mUnk_590;
-        mUnk_9c.mUnk_08 = 0;
+        mRotation.mUnk_08 = 0;
     } else if (v1 != -1) {
         s32 v2;
         s32 v3;
         s32 v4;
         s32 v5 = func_ov097_021881fc(&v2, &v3, &v4);
         if (v5 != 0 && mUnk_5a1 == 0) {
-            s32 v6 = mUnk_9c.mUnk_08;
+            s32 v6 = mRotation.mUnk_08;
             s32 v7 = mUnk_4a8.mUnk_18 * data_02080304[((u16) v6 >> 4) * 2 + 1];
             if (v6 < 0) {
                 s32 v8 = v7 >> 14;
@@ -229,11 +229,11 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }
-    mUnk_3b4 = 1;
-    mUnk_36c.mUnk_04 = 0x400;
-    mUnk_36c.mUnk_08 = 0x400;
-    mUnk_378.mUnk_04 = 0x100;
-    mUnk_378.mUnk_08 = 0xa0;
+    mPendingReactions = 1;
+    mEndBoundsSize.mUnk_04 = 0x400;
+    mEndBoundsSize.mUnk_08 = 0x400;
+    mViewBoundsSize.mUnk_04 = 0x100;
+    mViewBoundsSize.mUnk_08 = 0xa0;
     mUnk_5a1 = 0;
     mUnk_596 = 0;
     v1 = mUnk_08;
@@ -246,7 +246,7 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_5c.z = 0x100000;
+    mPos.z = 0x100000;
     v5 = v3 << 16;
     mUnk_58c = v5;
     mUnk_4a8.func_0201a2f8(this, 0, 0, 0xd000, -0x8000 - v5, 0, 0, &mScale, 1, 1);
@@ -255,7 +255,7 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
     mUnk_5a2 = v6;
     if (v6 != 0) {
         s32 v7 = data_ov097_021886e8[(v1 & 0x100) >> 8];
-        UnkStruct_020030d8 v8(mUnk_5c.x, mUnk_5c.y);
+        UnkStruct_020030d8 v8(mPos.x, mPos.y);
         mUnk_504.InitAtPosWithSpeed(&v8, v7, 0);
         mUnk_504.StartOnLeftTileOrFall();
     }
@@ -285,8 +285,8 @@ BOOL UnkStruct_02188aac::AdvanceNormalState() {
     if (mUnk_5a2 != 0) {
         mUnk_504.AdvanceUnlessStopped();
         UnkStruct_020030d8 v1 = mUnk_504.GetPos();
-        mUnk_5c.x = v1.mUnk_04;
-        mUnk_5c.y = v1.mUnk_08;
+        mPos.x = v1.mUnk_04;
+        mPos.y = v1.mUnk_08;
     }
     AdvanceCurrentFunc(0);
     s32 v2 = mUnk_59e;
@@ -306,14 +306,14 @@ BOOL UnkStruct_02188aac::AdvanceNormalState() {
         }
     }
     mUnk_4a8.mUnk_1e = mUnk_590;
-    mUnk_4a8.func_0201a020(mUnk_9c.mUnk_08);
+    mUnk_4a8.func_0201a020(mRotation.mUnk_08);
     mUnk_4a8.func_0201a1fc();
     return TRUE;
 }
 
 s32 UnkStruct_02188aac::DrawObject() {
     {
-        UnkStruct_02039208 v1(mUnk_5c);
+        UnkStruct_02039208 v1(mPos);
         v1.x = v1.x & -0x1000;
         v1.y = v1.y & -0x1000;
         v1.z = v1.z + 0x400;
@@ -321,12 +321,12 @@ s32 UnkStruct_02188aac::DrawObject() {
     }
     mWNegiNsbmd.mUnk_60 = data_0208b6e8;
     mWNegiNsbmd.DrawWithScale(&mScale);
-    UnkStruct_02039208 v2(mUnk_5c);
+    UnkStruct_02039208 v2(mPos);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_484.func_ov097_02187620(&v2, mUnk_9c.mUnk_08);
+    mUnk_484.func_ov097_02187620(&v2, mRotation.mUnk_08);
     return TRUE;
 }
 

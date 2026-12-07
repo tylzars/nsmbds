@@ -39,7 +39,7 @@ public:
 
     /* 4bc */ UnkStruct_02018f28 mUnk_4bc;
     /* 4d4 */ u8 pad_4d4[8];
-    /* 4dc */ UnkStruct_0201325c *mUnk_4dc;
+    /* 4dc */ Process *mUnk_4dc;
     /* 4e0 */ s32 mUnk_4e0;
     /* 4e4 */ u8 pad_4e4[0x10];
     /* 4f4 */ Unk02146734Fn *mCurrentFuncEntry;
@@ -76,5 +76,5 @@ extern Unk02146734Fn data_ov040_02146c28;
 extern Unk02146734Fn data_ov040_02146c30;
 extern Unk02146734Fn data_ov040_02146c38;
 
-UnkStruct_0201325c *func_ov040_02143b4c(void);
+Process *func_ov040_02143b4c(void);
 BOOL func_ov040_02143b04(void);

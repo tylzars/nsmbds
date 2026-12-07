@@ -26,7 +26,7 @@
 #include "main/code_0201a834.h"
 #include "code_02044cc8.h"
 
-UnkStruct_0201325c *func_ov116_0218d678(void) {
+Process *func_ov116_0218d678(void) {
     return new UnkStruct_0218efd4;
 }
 
@@ -82,7 +82,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
     do {
         for (Unk0201b0e8B *v4 = mUnk_414[v3].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
             SlotPlayer *v5 = (SlotPlayer *) v4->mUnk_04;
-            if (v5->mUnk_11c != 1) {
+            if (v5->mGroup != 1) {
                 continue;
             }
             s32 v6 = v5->mPower;
@@ -91,7 +91,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
                 v5->mUnk_784 |= 0x10;
                 continue;
             }
-            s32 v15 = v5->mUnk_11e;
+            s32 v15 = v5->mOwnerSlot;
             if ((u32) v15 >= 2) {
                 continue;
             }
@@ -279,8 +279,8 @@ s32 UnkStruct_0218efd4::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3b4 = 1;
-    mUnk_5c.z = 0x180000;
+    mPendingReactions = 1;
+    mPos.z = 0x180000;
     u8 *p = mUnk_1cd0;
     p[0] = 0;
     p[1] = 0;
@@ -316,7 +316,7 @@ BOOL UnkStruct_0218efd4::AdvanceNormalState() {
 s32 UnkStruct_0218efd4::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     v1.x &= -0x1000;
     v1.y &= -0x1000;
     ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)

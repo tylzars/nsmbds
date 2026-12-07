@@ -10,7 +10,7 @@ class UnkStruct_02146884;
 
 typedef void (UnkStruct_02146884::*Unk02146884Fn)(s32);
 
-class UnkStruct_02146884 : public UnkStruct_020986e0 {
+class UnkStruct_02146884 : public ReactiveObject {
 public:
     UnkStruct_02146884() {}
     virtual ~UnkStruct_02146884() {}
@@ -45,5 +45,5 @@ public:
 extern const s32 data_ov040_02146480[];
 extern const Unk0216c014 data_ov040_021464a4;
 
-UnkStruct_0201325c *func_ov040_02144e20(void);
+Process *func_ov040_02144e20(void);
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void);

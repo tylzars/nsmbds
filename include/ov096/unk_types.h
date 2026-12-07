@@ -17,7 +17,7 @@ typedef BOOL (Kuruma4::*Unk02188054FnA)(s32);
 
 void LoadWTutaNsbtx(void);
 
-class UnkStruct_0218a710 : public UnkStruct_020986e0 {
+class UnkStruct_0218a710 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0218a710() {}
     virtual s32 TryInitOnCreate();
@@ -105,7 +105,7 @@ class Barrel;
 
 typedef BOOL (Barrel::*Unk0218821cFn)(s32);
 
-class Barrel : public UnkStruct_020986e0 {
+class Barrel : public ReactiveObject {
 public:
     virtual ~Barrel() {}
     virtual s32 TryInitOnCreate();

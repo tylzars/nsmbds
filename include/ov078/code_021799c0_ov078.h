@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadHojiroFiles();
-UnkStruct_0201325c *func_ov078_0217aa0c();
+Process *func_ov078_0217aa0c();

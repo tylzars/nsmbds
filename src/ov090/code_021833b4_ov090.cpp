@@ -34,7 +34,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 Unk0204c9a4W data_ov090_02185350 = {{func_ov090_02183a18, 0xc2, 0xf0}, func_ov090_02183a00};
 
-UnkStruct_0201325c *func_ov090_02183a18(void) {
+Process *func_ov090_02183a18(void) {
     return new UnkStruct_02185364;
 }
 
@@ -60,13 +60,13 @@ void UnkStruct_02185364::func_ov090_021838b8() {
     s32 v3 = 16;
     do {
         SlotPlayer *v4 = (SlotPlayer *) v1->mUnk_04;
-        if (v4->mUnk_11c == 1) {
-            s8 v5 = v4->mUnk_11e;
+        if (v4->mGroup == 1) {
+            s8 v5 = v4->mOwnerSlot;
             if ((u32) v5 < 2) {
                 u8 *v6 = mUnk_5e0[v5];
                 if (v4->mUnk_778 & 0x80000000) {
                     v6[0] = 0;
-                    StartSoundId(0x15e, &mUnk_5c);
+                    StartSoundId(0x15e, &mPos);
                 } else {
                     v6[0] = v2;
                     if ((v4)->func_ov011_0212c4ec() != 0) {
@@ -74,7 +74,7 @@ void UnkStruct_02185364::func_ov090_021838b8() {
                     } else {
                         v6[1] = 0;
                     }
-                    StartSoundId(0x15d, &mUnk_5c);
+                    StartSoundId(0x15d, &mPos);
                 }
                 v4->func_ov011_0212beb8(0x4000, v3, 0, 1, 0);
                 mUnk_5f8 = 0x4000;
@@ -105,16 +105,16 @@ s32 UnkStruct_02185364::TryInitOnCreate() {
     v2 = (v1 & 0x30) >> 4;
     if (v2 != 1) {
         if (v2 == 2) {
-            mUnk_5c.x = mUnk_5c.x + 0x8000;
+            mPos.x = mPos.x + 0x8000;
         }
     } else {
-        mUnk_5c.x = mUnk_5c.x - 0x8000;
+        mPos.x = mPos.x - 0x8000;
     }
     v4 = (v3 << 16) + 0x4000;
-    mUnk_5c.y = mUnk_5c.y - v4;
-    mUnk_5e4.x = mUnk_5c.x;
-    mUnk_5e4.y = mUnk_5c.y;
-    mUnk_5e4.z = mUnk_5c.z;
+    mPos.y = mPos.y - v4;
+    mUnk_5e4.x = mPos.x;
+    mUnk_5e4.y = mPos.y;
+    mUnk_5e4.z = mPos.z;
     mUnk_5e4.y = mUnk_5e4.y + (v4 >> 1);
     v5 = 0x34000;
     v6 = -0x34000;
@@ -166,7 +166,7 @@ BOOL UnkStruct_02185364::AdvanceNormalState() {
                 if (v3[0] == 0) {
                     if (v3[1] != 0) {
                         (v2)->func_ov011_0212beb8(0x4c00, 16, 0, 1, 0);
-                        StartSoundId(0x15e, &mUnk_5c);
+                        StartSoundId(0x15e, &mPos);
                     }
                 }
             }

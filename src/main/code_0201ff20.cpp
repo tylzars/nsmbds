@@ -257,9 +257,9 @@ void func_0202000c(s32 a) {
 }
 
 UnkStruct_0201ff20::UnkStruct_0201ff20() {
-    mUnk_11c = 3;
-    mUnk_11f = (1 << mUnk_11c) | 0x80;
-    mUnk_11f |= 0x40;
+    mGroup = 3;
+    mGroupMask = (1 << mGroup) | 0x80;
+    mGroupMask |= 0x40;
 }
 
 s32 UnkStruct_0201ff20::TryPassExecuteGate() {
@@ -270,9 +270,9 @@ s32 UnkStruct_0201ff20::TryPassExecuteGate() {
 }
 
 void UnkStruct_020a0edc::func_v19(s32 a) {
-    mUnk_5c.x += a;
+    mPos.x += a;
 }
 
 void UnkStruct_020a0edc::func_v18(s32 a) {
-    mUnk_5c.x = a;
+    mPos.x = a;
 }

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadWAwaNsbmd(void);
-UnkStruct_0201325c *func_ov110_0218a69c(void);
+Process *func_ov110_0218a69c(void);

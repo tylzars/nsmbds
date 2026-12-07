@@ -46,7 +46,7 @@ void UnkStruct_0217e228::func_ov091_0217de34() {
 }
 
 s32 UnkStruct_0217e228::TryInitOnCreate() {
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     MIi_CpuClear32(0, mWaveValues, 0x84);
     InitSegments();
     return TRUE;
@@ -64,11 +64,11 @@ BOOL UnkStruct_0217e228::AdvanceNormalState() {
 s32 UnkStruct_0217e228::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    s32 v3 = mUnk_5c.z;
+    s32 v3 = mPos.z;
     s32 v5 = 0;
     s32 *v4 = mWaveValues;
-    s32 v2 = mUnk_5c.y;
-    s32 v1 = mUnk_5c.x;
+    s32 v2 = mPos.y;
+    s32 v1 = mPos.x;
     reg_G3_MTX_TRANS = v1;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v3;

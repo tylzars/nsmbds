@@ -24,7 +24,7 @@ static inline void func_ov099_tex_inline(s32 a, s32 b) {
     reg_G3_TEXCOORD = (u16) a | (u16) b << 16;
 }
 
-UnkStruct_0201325c *func_ov099_02185db4() {
+Process *func_ov099_02185db4() {
     return new UnkStruct_02186384();
 }
 
@@ -47,7 +47,7 @@ s32 UnkStruct_02186384::TryInitOnCreate() {
     mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
     mUnk_3f4.func_ov000_020ab3b4();
     mUnk_49c = 4;
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return 1;
 }
 
@@ -67,9 +67,9 @@ s32 UnkStruct_02186384::DrawObject() {
     reg_G3_MTX_PUSH = 0;
     G3_LoadMtx43(&data_02085b20);
     s32 i;
-    s32 v1 = mUnk_5c.x;
-    s32 v3 = mUnk_5c.z;
-    s32 v2 = mUnk_5c.y;
+    s32 v1 = mPos.x;
+    s32 v3 = mPos.z;
+    s32 v2 = mPos.y;
     reg_G3_MTX_TRANS = v1 - 0x30000;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v3;
@@ -132,21 +132,21 @@ void UnkStruct_02186384::func_ov099_021858d8() {
 void UnkStruct_02186384::func_ov099_021857c0() {
     s32 a;
     s32 b;
-    if (mUnk_2bd != 0) {
+    if (mFacing != 0) {
         a = 0x1400;
         b = 0x400;
         if (mScale.y >= 0x1000) {
             TileContact *n = mUnk_3f4.mUnk_0c[0];
             while (n != 0) {
-                UnkStruct_020986e0 *o = n->mOwner;
-                u8 t = o->mUnk_11c;
+                ReactiveObject *o = n->mOwner;
+                u8 t = o->mGroup;
                 BOOL v1 = t == 1;
                 if (v1 != 0) {
                     ((SlotPlayer *) o)->func_ov011_0212be28(0x4000, 0x18, 1, 1, 0);
                 } else {
                     BOOL v2 = t == 2;
                     if (v2 != 0) {
-                        o->mUnk_cc.y = 0x4000;
+                        o->mVelocity.y = 0x4000;
                     }
                 }
                 n = n->mUnk_28[0];
@@ -163,12 +163,12 @@ void UnkStruct_02186384::func_ov099_021857c0() {
     if (ApproachTargetValueByFraction(&mScale.y, a, b, 0x800, 0x10) != 0) {
         return;
     }
-    if (mUnk_2bd != 0) {
+    if (mFacing != 0) {
         mUnk_49c = 10;
     } else {
         mUnk_49c = 30;
     }
-    mUnk_2bd = mUnk_2bd ^ 1;
+    mFacing = mFacing ^ 1;
 }
 
 void UnkStruct_02186384::SetState(s32 a) {

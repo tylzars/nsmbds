@@ -71,10 +71,10 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
 }
 
 s32 UnkStruct_020137b8::TryPassCreateGate() {
-    if (UnkStruct_0201325c::TryPassCreateGate() == 0) {
+    if (Process::TryPassCreateGate() == 0) {
         return 0;
     }
-    if (mUnk_0c != 0) {
+    if (mKindNumber != 0) {
         data_02088f48.mUnk_00.SetupTransition(0, 0, 1);
     }
     mUnk_5c = 0x1fc;
@@ -87,11 +87,11 @@ void UnkStruct_020137b8::ProcessCreateResult(s32 b) {
     if (b == 2) {
         data_02085b14 = &data_02088f48.mUnk_00;
     }
-    UnkStruct_0203bce0::ProcessCreateResult(b);
+    EndOnFailedCreateProcess::ProcessCreateResult(b);
 }
 
 s32 UnkStruct_020137b8::TryPassDeleteGate() {
-    if (this->UnkStruct_0201325c::TryPassDeleteGate() == 0) {
+    if (this->Process::TryPassDeleteGate() == 0) {
         return 0;
     }
     data_02088f48.mUnk_00.mUnk_5c2 = 0;
@@ -102,7 +102,7 @@ void UnkStruct_020137b8::ProcessDeleteResult(s32 b) {
     if (b == 2) {
         data_0203bd28 = 0;
     }
-    UnkStruct_0201325c::ProcessDeleteResult(b);
+    Process::ProcessDeleteResult(b);
 }
 
 static inline BOOL func_020137b8_inline3(s32 a) {
@@ -120,7 +120,7 @@ static inline BOOL func_020137b8_inline5() {
 s32 UnkStruct_020137b8::TryPassExecuteGate() {
     s32 i;
 
-    if (this->UnkStruct_0201325c::TryPassExecuteGate() == 0) {
+    if (this->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_0203bd30 != 0x181) {
@@ -132,7 +132,7 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
         return 0;
     }
     if (mGateBlockFlags & 1) {
-        if (this->func_0204cac0() == 0) {
+        if (this->IsAnyChildCreating() == 0) {
             mGateBlockFlags &= ~1;
             mGateBlockFlags &= ~4;
         }
@@ -167,11 +167,11 @@ s32 UnkStruct_020137b8::TryPassExecuteGate() {
 }
 
 void UnkStruct_020137b8::ProcessExecuteResult(s32 a) {
-    UnkStruct_0201325c::ProcessExecuteResult(a);
+    Process::ProcessExecuteResult(a);
 }
 
 s32 UnkStruct_020137b8::TryPassDrawGate() {
-    if (this->UnkStruct_0201325c::TryPassDrawGate() == 0) {
+    if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
     func_0200e874(mUnk_5c, mUnk_60, 1);
@@ -179,7 +179,7 @@ s32 UnkStruct_020137b8::TryPassDrawGate() {
 }
 
 void UnkStruct_020137b8::ProcessDrawResult(s32 a) {
-    UnkStruct_0201325c::ProcessDrawResult(a);
+    Process::ProcessDrawResult(a);
 }
 
 void func_020133a4(void) {

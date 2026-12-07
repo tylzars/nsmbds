@@ -17,7 +17,7 @@ class UnkStruct_02170528;
 #define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
 // Bit of SlotPlayer.mUnk_778, set while the player is inside the blue shell (slide and ground pound).
 #define PLAYER_FLAG_IN_BLUE_SHELL 0x400000
-class SlotPlayerState : public UnkStruct_020a11a8 {
+class SlotPlayerState : public ColliderObject {
 public:
     SlotPlayerState();
     virtual ~SlotPlayerState();
@@ -29,19 +29,19 @@ public:
     virtual BOOL TryForceJumpWithSpeed(s32 a);
     virtual BOOL func_v23();
     virtual BOOL TryEnterGuidedByObjectState();
-    virtual BOOL TryTakeDamage(UnkStruct_020a11a8 *a, s32 b, u32 c, s32 d);
+    virtual BOOL TryTakeDamage(ColliderObject *a, s32 b, u32 c, s32 d);
     virtual BOOL func_v26();
     virtual BOOL KnockBackOrNudgeLight(UnkStruct_020391e8 *a);
     virtual BOOL KnockBackOrNudgeHeavy(UnkStruct_020391e8 *a);
     virtual BOOL TryKnockBackHeavy(UnkStruct_020391e8 *a, s32 b);
     virtual BOOL TryKnockBackLight(UnkStruct_020391e8 *a);
-    virtual BOOL TryCarryObject(UnkStruct_020986e0 *a);
-    virtual BOOL func_v32(UnkStruct_020986e0 *a);
+    virtual BOOL TryCarryObject(ReactiveObject *a);
+    virtual BOOL func_v32(ReactiveObject *a);
     virtual BOOL func_v33();
-    virtual BOOL func_v34(UnkStruct_020986e0 *a);
+    virtual BOOL func_v34(ReactiveObject *a);
     virtual BOOL func_v35();
-    virtual BOOL TryEnterCarriedStateAtPoint(UnkStruct_020986e0 *a, UnkStruct_02039208 *b, s32 c, s16 d);
-    virtual BOOL TryLaunchFromCarriedState(UnkStruct_020986e0 *a, s32 b, s32 c, s16 d, s32 e, s32 f, s16 g);
+    virtual BOOL TryEnterCarriedStateAtPoint(ReactiveObject *a, UnkStruct_02039208 *b, s32 c, s16 d);
+    virtual BOOL TryLaunchFromCarriedState(ReactiveObject *a, s32 b, s32 c, s16 d, s32 e, s32 f, s16 g);
     virtual BOOL TryEnterAttachedState();
     virtual BOOL func_v39();
     virtual BOOL IsFreeOfPinnedStates();
@@ -142,7 +142,7 @@ public:
     void RefreshInputBits();
 
     /* 2c4 */ UnkStruct_0212db78 mUnk_2c4;
-    /* 688 */ class UnkStruct_020986e0 *mLinkedObject;
+    /* 688 */ class ReactiveObject *mLinkedObject;
     /* 68c */ MtxFx43 mUnk_68c;
     /* 6bc */ Unk0209a6d4 *mPowerRecord;
     /* 6c0 */ Unk0200ace4 mUnk_6c0;

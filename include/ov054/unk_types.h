@@ -120,8 +120,8 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void StartKnockedUpward();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
@@ -319,7 +319,7 @@ public:
 class UnkStruct_0217084c;
 typedef BOOL (UnkStruct_0217084c::*Unk0217084cFn)();
 
-class UnkStruct_0217084c : public UnkStruct_020986e0 {
+class UnkStruct_0217084c : public ReactiveObject {
 public:
     UnkStruct_0217084c() {}
     virtual ~UnkStruct_0217084c() {}
@@ -411,11 +411,11 @@ extern Unk02169a28Fn data_ov054_02172694;
 extern Unk02169a28Fn data_ov054_0217269c;
 extern Unk02169a28Fn data_ov054_021726a4;
 extern Unk02169a28Fn data_ov054_021726ac;
-void func_ov054_0216b780(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
+void func_ov054_0216b780(UnkStruct_02169a28 *a, ReactiveObject *b);
 void func_ov054_0216b7b8(UnkStruct_02169a28 *a, SlotPlayer *b);
-void func_ov054_0216b8dc(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
+void func_ov054_0216b8dc(UnkStruct_02169a28 *a, ReactiveObject *b);
 extern const Unk020abcfcFn data_ov054_0216c448[2];
-void func_ov054_0216b920(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
+void func_ov054_0216b920(UnkStruct_02169a28 *a, ReactiveObject *b);
 void func_ov054_0216b6c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 extern const Unk020abcfcFn data_ov054_0216c450[2];
 extern const Unk020a47a0 data_ov054_0216c498;
@@ -423,7 +423,7 @@ extern const Unk020a47a0 data_ov054_0216c498;
 class UnkStruct_0216d298;
 typedef BOOL (UnkStruct_0216d298::*Unk0216d298Fn)();
 
-class UnkStruct_0216d298 : public UnkStruct_020986e0 {
+class UnkStruct_0216d298 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0216d298();
     virtual s32 TryInitOnCreate();
@@ -455,7 +455,7 @@ public:
 class UnkStruct_0216d3c8;
 typedef BOOL (UnkStruct_0216d3c8::*Unk0216d3c8Fn)();
 
-class UnkStruct_0216d3c8 : public UnkStruct_020986e0 {
+class UnkStruct_0216d3c8 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0216d3c8();
     virtual s32 TryInitOnCreate();
@@ -480,7 +480,7 @@ public:
 class UnkStruct_0216d4f0;
 typedef BOOL (UnkStruct_0216d4f0::*Unk0216d4f0Fn)();
 
-class UnkStruct_0216d4f0 : public UnkStruct_020986e0 {
+class UnkStruct_0216d4f0 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0216d4f0();
     virtual s32 TryInitOnCreate();
@@ -501,7 +501,7 @@ public:
 class UnkStruct_0216d620;
 typedef BOOL (UnkStruct_0216d620::*Unk0216d620Fn)();
 
-class UnkStruct_0216d620 : public UnkStruct_020986e0 {
+class UnkStruct_0216d620 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0216d620();
     virtual s32 TryInitOnCreate();
@@ -529,7 +529,7 @@ public:
     /* 42a */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0216d888 : public UnkStruct_020986e0 {
+class UnkStruct_0216d888 : public ReactiveObject {
 public:
     UnkStruct_0216d888() {}
     virtual ~UnkStruct_0216d888() {}
@@ -677,7 +677,7 @@ typedef BOOL (UnkStruct_0216ded8::*Unk0216ded8Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_0216ded8 : public UnkStruct_020986e0 {
+class UnkStruct_0216ded8 : public ReactiveObject {
 public:
     UnkStruct_0216ded8() {}
     virtual ~UnkStruct_0216ded8() {}
@@ -688,7 +688,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void func_ov054_0215a29c();
     u32 func_ov054_0215a964();
     void func_ov054_0215a9ec();
@@ -739,7 +739,7 @@ class UnkStruct_0216e058;
 typedef BOOL (UnkStruct_0216e058::*Unk0216e058Fn)(s32);
 typedef BOOL (UnkStruct_0216e058::*Unk0216e058FnB)();
 
-class UnkStruct_0216e058 : public UnkStruct_020986e0 {
+class UnkStruct_0216e058 : public ReactiveObject {
 public:
     UnkStruct_0216e058() {}
     virtual ~UnkStruct_0216e058();
@@ -822,7 +822,7 @@ public:
 
 class UnkStruct_0216ff78;
 
-class UnkStruct_0216ff78 : public UnkStruct_020986e0 {
+class UnkStruct_0216ff78 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0216ff78();
     virtual s32 TryInitOnCreate();
@@ -857,7 +857,7 @@ class WYougan;
 typedef void (WYougan::*Unk02170144Fn)();
 
 // WYougan: yougan is Japanese for lava.
-class WYougan : public UnkStruct_020986e0 {
+class WYougan : public ReactiveObject {
 public:
     virtual ~WYougan();
     virtual s32 TryInitOnCreate();
@@ -868,7 +868,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual s32 ReactToHazard();
-    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
+    virtual void RequestEndOnEvent(ReactiveObject *a);
     s32 GetColliderSlotIndex(UnkStruct_020a4820 *a);
     void func_ov054_02162c44(s32 a);
     BOOL func_ov054_021636f0();
@@ -914,7 +914,7 @@ typedef struct Unk02171954 {
 } Unk02171954;
 extern Unk02171954 gStateEntries[];
 
-class UnkStruct_021702c8 : public UnkStruct_020986e0 {
+class UnkStruct_021702c8 : public ReactiveObject {
 public:
     UnkStruct_021702c8();
     virtual ~UnkStruct_021702c8();
@@ -975,7 +975,7 @@ public:
     /* 482 */ u16 mUnk_482;
 };
 
-class UnkStruct_02170414 : public UnkStruct_020986e0 {
+class UnkStruct_02170414 : public ReactiveObject {
 public:
     UnkStruct_02170414() {}
     virtual ~UnkStruct_02170414();
@@ -1017,7 +1017,7 @@ public:
 class UnkStruct_02170568;
 typedef BOOL (UnkStruct_02170568::*Unk02170568Fn)();
 
-class UnkStruct_02170568 : public UnkStruct_020986e0 {
+class UnkStruct_02170568 : public ReactiveObject {
 public:
     UnkStruct_02170568() {}
     virtual ~UnkStruct_02170568();
@@ -1028,7 +1028,7 @@ public:
     virtual void AdvanceVisualsAfterMove();
     BOOL func_ov054_0216732c();
     void func_ov054_02167414();
-    static void func_ov054_021674ec(UnkStruct_02170568 *self, UnkStruct_020986e0 *a);
+    static void func_ov054_021674ec(UnkStruct_02170568 *self, ReactiveObject *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02170568Fn *a);
 
@@ -1047,7 +1047,7 @@ public:
 class UnkStruct_021706ac;
 typedef BOOL (UnkStruct_021706ac::*Unk021706acFn)();
 
-class UnkStruct_021706ac : public UnkStruct_020986e0 {
+class UnkStruct_021706ac : public ReactiveObject {
 public:
     UnkStruct_021706ac() {}
     virtual ~UnkStruct_021706ac();
@@ -1097,13 +1097,13 @@ typedef struct Unk021718b8 {
     /* 08 */ Unk0215fe4cFn mUnk_08;
 } Unk021718b8;
 
-class UnkStruct_0215fe4c : public UnkStruct_0203bce0 {
+class UnkStruct_0215fe4c : public EndOnFailedCreateProcess {
 public:
     static void *operator new(unsigned long size) {
-        return UnkStruct_0201325c::operator new(size);
+        return Process::operator new(size);
     }
     static void operator delete(void *p) {
-        UnkStruct_0201325c::operator delete(p);
+        Process::operator delete(p);
     }
     UnkStruct_0215fe4c();
     virtual s32 TryInitOnCreate();

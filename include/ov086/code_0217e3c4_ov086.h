@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadSandTornadoFiles(void);
-UnkStruct_0201325c *func_ov086_0217eae8(void);
+Process *func_ov086_0217eae8(void);

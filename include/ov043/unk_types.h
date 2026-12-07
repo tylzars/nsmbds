@@ -26,7 +26,7 @@ public:
     /* 9c */ s32 mUnk_9c[7];
 };
 
-class UnkStruct_02148b1c : public UnkStruct_020986e0 {
+class UnkStruct_02148b1c : public ReactiveObject {
 public:
     UnkStruct_02148b1c() {}
     virtual ~UnkStruct_02148b1c() {}

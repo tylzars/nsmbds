@@ -10,15 +10,15 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov000_020ac288_inline(SlotPlayer *a) {
-    return a->mUnk_11c == 1;
+    return a->mGroup == 1;
 }
 
 static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *a, Unk02020608Fn1 b) {
     return a->mUnk_980 == b;
 }
 
-static inline BOOL func_ov000_020ab18c_inline(UnkStruct_020986e0 *a) {
-    return a->mUnk_11c == 1;
+static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *a) {
+    return a->mGroup == 1;
 }
 
 u32 TileContact::func_ov000_020ac750(u32 a) {
@@ -545,7 +545,7 @@ void Unk020abcfc::func_ov000_020ab898() {
     mUnk_68 = 0;
 }
 
-void Unk020abcfc::func_ov000_020ab81c(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g,
+void Unk020abcfc::func_ov000_020ab81c(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g,
                                       Unk020abcfcFn h, u32 i, u8 j, UnkStruct_02039208 *k) {
     mUnk_00 = a;
     mUnk_6b = 0;
@@ -560,7 +560,7 @@ void Unk020abcfc::func_ov000_020ab81c(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d
     func_ov000_020ab2cc();
 }
 
-void Unk020abcfc::func_ov000_020ab7b8(UnkStruct_020986e0 *a, Unk020ab18cA *b, u32 c, u8 d, UnkStruct_02039208 *e) {
+void Unk020abcfc::func_ov000_020ab7b8(ReactiveObject *a, Unk020ab18cA *b, u32 c, u8 d, UnkStruct_02039208 *e) {
     mUnk_00 = a;
     mUnk_6b = 0;
     func_ov000_020ab40c(b, e);
@@ -684,7 +684,7 @@ void Unk020abcfc::func_ov000_020ab350() {
 }
 
 void Unk020abcfc::func_ov000_020ab2cc() {
-    UnkStruct_02039208 *p = &mUnk_00->mUnk_5c;
+    UnkStruct_02039208 *p = &mUnk_00->mPos;
     s32 t = p->x & data_02085aa4;
 
     mUnk_24.mUnk_04 = mUnk_3c.mUnk_04 + t;
@@ -700,12 +700,12 @@ void Unk020abcfc::func_ov000_020ab2cc() {
 }
 
 void Unk020abcfc::func_ov000_020ab18c() {
-    UnkStruct_02039208 t = ComputeVectorDifference(&mUnk_00->mUnk_5c, &mUnk_00->mUnk_6c);
+    UnkStruct_02039208 t = ComputeVectorDifference(&mUnk_00->mPos, &mUnk_00->mPrevPos);
     BOOL f;
     s32 d;
     TileContact *p;
     UnkStruct_02039208 *q;
-    UnkStruct_020986e0 *o;
+    ReactiveObject *o;
 
     d = t.x + mUnk_54.mUnk_04;
     for (p = mUnk_0c[0]; p != 0; p = p->mUnk_28[0]) {

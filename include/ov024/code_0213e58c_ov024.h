@@ -13,7 +13,7 @@ typedef BOOL (Firebar1::*Unk0213f93cFn)();
 
 class UnkStruct_020a4820;
 
-class Firebar1 : public UnkStruct_020986e0 {
+class Firebar1 : public ReactiveObject {
 public:
     Firebar1() {}
     virtual ~Firebar1() {}
@@ -24,7 +24,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov024_0213ecc0();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f93cFn *a);
@@ -48,4 +48,4 @@ extern const Unk020a47a0 data_ov024_0213f230;
 extern Unk0213f93cFn data_ov024_0213fac0;
 
 BOOL LoadFirebar1Files(void);
-UnkStruct_0201325c *func_ov024_0213f030(void);
+Process *func_ov024_0213f030(void);

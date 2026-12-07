@@ -14,12 +14,12 @@ struct Unk0213b59c {
 class Koopafire;
 typedef BOOL (Koopafire::*Unk02138b6cFn)(s32);
 
-class Koopafire : public UnkStruct_020986e0 {
+class Koopafire : public ReactiveObject {
 public:
     Koopafire() {}
     virtual ~Koopafire();
     virtual s32 TryCreateModelsOrLocateTex();
-    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
+    virtual void RequestEndOnEvent(ReactiveObject *a);
     BOOL AdvanceCurrentFunc(s32 b);
     s32 ResolvePlayerContact();
     BOOL AdvanceConstantLeftVelocity(s32 a);
@@ -70,9 +70,9 @@ BOOL LoadThirdKindFiles();
 BOOL LoadSecondKindFiles();
 BOOL LoadFirstKindFiles();
 s32 GetDefeatProgress();
-UnkStruct_0201325c *func_ov013_021388a8();
-UnkStruct_0201325c *func_ov013_021389a4();
-UnkStruct_0201325c *CreateKoopaNew();
+Process *func_ov013_021388a8();
+Process *func_ov013_021389a4();
+Process *CreateKoopaNew();
 
 BOOL LoadKoopafire1AndKoopafire2();
 BOOL LoadKoopafire1NsbmdAndNsbta();

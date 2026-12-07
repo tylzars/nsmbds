@@ -29,17 +29,17 @@ s32 UnkStruct_02124cb8::TryInitOnCreate() {
         u8 v3 = v1 & 1;
         if (v1 & 0x10000000) {
             v3++;
-            data_ov000_020cad9c[v2] = mUnk_5c.x;
+            data_ov000_020cad9c[v2] = mPos.x;
         }
         if (mUnk_08 & 0x20000000) {
-            data_ov000_020cae14[v2] = 0x10000 - mUnk_5c.y;
+            data_ov000_020cae14[v2] = 0x10000 - mPos.y;
             v3 = 4;
         }
         data_ov000_020cacac[v2] = v3;
     } else if (v1 & 0xff0) {
         s32 v4;
         Unk020b3124A a;
-        a.mUnk_06 = -(mUnk_5c.y >> 12);
+        a.mUnk_06 = -(mPos.y >> 12);
         s16 b = a.mUnk_06;
         b = (s32) b;
         v4 = (s16) (-data_ov000_020cae70[v2][0] >> 12);
@@ -48,18 +48,18 @@ s32 UnkStruct_02124cb8::TryInitOnCreate() {
             a.mUnk_04 = v4;
         }
         if (mUnk_08 & 1) {
-            a.mUnk_00 = mUnk_5c.x >> 12;
+            a.mUnk_00 = mPos.x >> 12;
             a.mUnk_14 = 0x40;
         } else {
-            a.mUnk_02 = mUnk_5c.x >> 12;
+            a.mUnk_02 = mPos.x >> 12;
             a.mUnk_02 += 16;
             a.mUnk_14 = 0x80;
         }
         data_ov000_020cad40->ApplyAttributeRect(&a);
     } else if (v1 & 1) {
-        data_ov000_020cad40->func_ov000_020b85fc(mUnk_5c.x, (u16) (v1 & 1), mUnk_2be, v2);
+        data_ov000_020cad40->func_ov000_020b85fc(mPos.x, (u16) (v1 & 1), mContainingRectId, v2);
     } else {
-        data_ov000_020cad40->func_ov000_020b85fc(mUnk_5c.x + 0x10000, (u16) (v1 & 1), mUnk_2be, v2);
+        data_ov000_020cad40->func_ov000_020b85fc(mPos.x + 0x10000, (u16) (v1 & 1), mContainingRectId, v2);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

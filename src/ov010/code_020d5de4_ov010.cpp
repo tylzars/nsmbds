@@ -37,13 +37,13 @@ UnkStruct_02124958 *func_ov010_020d6114(void) {
 
 s32 UnkStruct_02124958::TryInitOnCreate() {
     u32 v1 = mUnk_08;
-    Unk0201f184 *v2 = FindRectById(mUnk_2be, 0);
+    Unk0201f184 *v2 = FindRectById(mContainingRectId, 0);
     Unk020b2074A a;
     a.mUnk_0c = v2->mUnk_02;
     a.mUnk_0e = v2->mUnk_02 + v2->mUnk_06;
     a.mUnk_10 = v2->mUnk_00;
     a.mUnk_12 = v2->mUnk_00 + v2->mUnk_04;
-    a.mUnk_0a = -mUnk_5c.y >> 12;
+    a.mUnk_0a = -mPos.y >> 12;
     if (v1 & 0xf0000000) {
         a.mUnk_08 = a.mUnk_0a;
         a.mUnk_08 -= 16;
@@ -64,7 +64,7 @@ s32 UnkStruct_02124958::TryInitOnCreate() {
     } else {
         a.mUnk_08 = v2->mUnk_02;
         a.mUnk_04 = a.mUnk_08;
-        if (mUnk_0c == 0x112 || mUnk_0c == 0x113) {
+        if (mKindNumber == 0x112 || mKindNumber == 0x113) {
             a.mUnk_06 = a.mUnk_0a + (s16) (v1 & 0xff);
         } else {
             a.mUnk_06 = a.mUnk_0a;
@@ -75,21 +75,21 @@ s32 UnkStruct_02124958::TryInitOnCreate() {
             a.mUnk_14 |= 0x200;
         }
     }
-    if (mUnk_0c == 0x112 || mUnk_0c == 0x11b) {
-        if (mUnk_0c == 0x11b) {
+    if (mKindNumber == 0x112 || mKindNumber == 0x11b) {
+        if (mKindNumber == 0x11b) {
             a.mUnk_14 |= 8;
         }
-        a.mUnk_00 = mUnk_5c.x >> 12;
+        a.mUnk_00 = mPos.x >> 12;
         a.mUnk_02 = 0;
-        data_ov000_020cad40->AddAttributeRect(&a, mUnk_2be, 1, (u8) ((v1 >> 8) & 0xf));
+        data_ov000_020cad40->AddAttributeRect(&a, mContainingRectId, 1, (u8) ((v1 >> 8) & 0xf));
     }
-    if (mUnk_0c == 0x113 || mUnk_0c == 0x11c) {
-        if (mUnk_0c == 0x11c) {
+    if (mKindNumber == 0x113 || mKindNumber == 0x11c) {
+        if (mKindNumber == 0x11c) {
             a.mUnk_14 |= 8;
         }
         a.mUnk_00 = 0;
-        a.mUnk_02 = mUnk_5c.x >> 12;
-        data_ov000_020cad40->AddAttributeRect(&a, mUnk_2be, 2, (u8) ((v1 >> 8) & 0xf));
+        a.mUnk_02 = mPos.x >> 12;
+        data_ov000_020cad40->AddAttributeRect(&a, mContainingRectId, 2, (u8) ((v1 >> 8) & 0xf));
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

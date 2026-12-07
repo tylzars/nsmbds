@@ -41,7 +41,7 @@ static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
 UnkStruct_02099be0::UnkStruct_02099be0() {
     gActiveScene = this;
     mUnk_7c = 0;
-    Unk0201f3a4B *p = data_0208fb98[mUnk_0c];
+    Unk0201f3a4B *p = data_0208fb98[mKindNumber];
     mMusicId = p->mUnk_0c;
     mMusicKind = (s32) p->mUnk_08;
 }
@@ -521,7 +521,7 @@ void StartJingle(s32 jingleId) {
     }
     GetMusicKind();
     s32 mainVolume;
-    if (func_02023328(gActiveScene->mUnk_0c)) {
+    if (func_02023328(gActiveScene->mKindNumber)) {
         mainVolume = 0;
     } else {
         mainVolume = 0x40;

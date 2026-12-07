@@ -44,7 +44,7 @@ BOOL VerticalMover::AdvanceHiddenState(s32 funcArgument) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         func_ov010_020dd03c_inline(this);
-        mUnk_5c.y = mHomeY;
+        mPos.y = mHomeY;
         mLimitIndex = mStartLimitIndex;
         mBounds.func_ov000_020ab350();
     } else if (step != -1) {
@@ -68,16 +68,16 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
         mCurrentFuncStep = v1 + 1;
         func_ov010_020dcee8_inline(this);
         mBounds.func_ov000_020ab3b4();
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
     } else if (v1 == -1) {
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
     } else {
         direction = mLimitIndex & 1;
-        v1 = mUnk_5c.y;
+        v1 = mPos.y;
         maxSpeed = mMaxSpeed;
         otherDirection = (direction + 1) & 1;
         fromLimit = mLimitYs[direction];
@@ -106,8 +106,8 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
             velocity = -velocity;
             v1 = -v1;
         }
-        mUnk_cc.y = velocity;
-        mUnk_5c.y = v1;
+        mVelocity.y = velocity;
+        mPos.y = v1;
         if (mFlagGated != 0) {
             if ((gFlags & mUnk_334) == 0) {
                 SetCurrentFunc(&VerticalMover::AdvanceHiddenState, 0);
@@ -123,15 +123,15 @@ s32 VerticalMover::TryInitOnCreate() {
     if (UnkStruct_02125c9c::TryInitOnCreate() == 0) {
         return 0;
     }
-    mHomeY = mUnk_5c.y;
+    mHomeY = mPos.y;
     u32 initWord = mUnk_08;
     s32 distance = (initWord & 0xf00) >> 8;
-    mUnk_384.mUnk_04 = 0x40;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_36c.mUnk_04 = 0x80;
-    mUnk_36c.mUnk_08 = (distance << 5) + 0x80;
-    mUnk_378.mUnk_04 = 0x80;
-    mUnk_378.mUnk_08 = (distance << 5) + 0x80;
+    mBoundsOffset.mUnk_04 = 0x40;
+    mBoundsOffset.mUnk_08 = 0;
+    mEndBoundsSize.mUnk_04 = 0x80;
+    mEndBoundsSize.mUnk_08 = (distance << 5) + 0x80;
+    mViewBoundsSize.mUnk_04 = 0x80;
+    mViewBoundsSize.mUnk_08 = (distance << 5) + 0x80;
     u32 startDirection = (initWord & 0x10000) >> 16;
     mStartLimitIndex = startDirection;
     mLimitIndex = startDirection;
@@ -142,8 +142,8 @@ s32 VerticalMover::TryInitOnCreate() {
         mLimitYs[0] = 0;
         mLimitYs[1] = distance << 16;
     }
-    mLimitYs[0] = mLimitYs[0] + mUnk_5c.y;
-    mLimitYs[1] = mLimitYs[1] + mUnk_5c.y;
+    mLimitYs[0] = mLimitYs[0] + mPos.y;
+    mLimitYs[1] = mLimitYs[1] + mPos.y;
     mMaxSpeed = gVerticalMoverMaxSpeeds[(initWord & 0x1000000) >> 24];
     mCurrentFunc = 0;
     u32 v4 = initWord & 0x10000000;

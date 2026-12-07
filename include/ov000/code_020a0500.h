@@ -34,7 +34,7 @@ BOOL func_ov010_020e3e84(void);
 
 SlotPlayer *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d);
 SlotPlayer *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d);
-void func_ov000_020a0bb8(UnkStruct_02039208 *a, UnkStruct_020391f8 *b, s32 *c, s8 *d);
+void SetInitialValueInputs(UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation, s32 *scale, s8 *ownerSlot);
 s32 func_ov000_020a0bf8(void *a, s32 b);
 void func_ov000_020a140c(void);
 void func_ov000_020a1470(u32 a, u32 b);

@@ -21,7 +21,7 @@ void func_ov010_020dcbec(VerticalMover *mover, Unk020dcb2c *other) {
     if (isKindOne == 0) {
         return;
     }
-    if (mover->mUnk_cc.y > 0) {
+    if (mover->mVelocity.y > 0) {
         other->mUnk_9c4 = other->mUnk_9c4 | 1;
     }
 }
@@ -38,7 +38,7 @@ void func_ov010_020dcb88(VerticalMover *mover, Unk020dcb2c *other) {
     if (func_ov010_020dcb2c_inline(otherKind, 1) == 0) {
         return;
     }
-    if (mover->mUnk_cc.y < 0) {
+    if (mover->mVelocity.y < 0) {
         other->mUnk_9c4 = other->mUnk_9c4 | 2;
     }
 }
@@ -49,7 +49,7 @@ void func_ov010_020dcb2c(VerticalMover *mover, Unk020dcb2c *other) {
         return;
     }
     if (func_ov010_020dcb2c_inline(other->mUnk_11c, 2) != 0) {
-        centerHorizontal = mover->mHalfLength + mover->mUnk_5c.x;
+        centerHorizontal = mover->mHalfLength + mover->mPos.x;
         centerHorizontal = (u32) centerHorizontal;
         if (other->mUnk_60 < centerHorizontal) {
             other->mUnk_2bf = other->mUnk_2bf | 2;

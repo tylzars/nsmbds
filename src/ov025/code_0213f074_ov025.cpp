@@ -27,33 +27,33 @@ const Unk020a47a0 data_ov025_02141508 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0xfff
 const s32 data_ov025_021414f4[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 const s32 data_ov025_021414e0[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 
-UnkStruct_0201325c *func_ov025_02140c70(void) {
+Process *func_ov025_02140c70(void) {
     return new Gesso;
 }
 
-UnkStruct_0201325c *func_ov025_02140ba4(void) {
+Process *func_ov025_02140ba4(void) {
     return new Gesso;
 }
 
-UnkStruct_0201325c *func_ov025_02140ad8(void) {
+Process *func_ov025_02140ad8(void) {
     return new Gesso;
 }
 
 void Gesso::UpdateVerticalVelocityToTarget() {
-    s32 v1 = mUnk_cc.y;
-    s32 v2 = mUnk_dc.y;
+    s32 v1 = mVelocity.y;
+    s32 v2 = mTargetVelocity.y;
     if (v1 < v2) {
-        v1 = v1 + mUnk_bc;
+        v1 = v1 + mVerticalAcceleration;
         if (v1 > v2) {
             v1 = v2;
         }
     } else if (v1 > v2) {
-        v1 = v1 - mUnk_bc;
+        v1 = v1 - mVerticalAcceleration;
         if (v1 < v2) {
             v1 = v2;
         }
     }
-    mUnk_cc.y = v1;
+    mVelocity.y = v1;
 }
 
 BOOL LoadGessoFiles(void) {
@@ -100,9 +100,9 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if ((mUnk_334 & gFlags) != 0) {
-            if (mUnk_11d == 0) {
-                mUnk_11d = 1;
-                UnkStruct_02039208 v1(mUnk_5c.x + mUnk_8c.x, mUnk_5c.y + mUnk_8c.y, 0x200000);
+            if (mVisible == 0) {
+                mVisible = 1;
+                UnkStruct_02039208 v1(mPos.x + mCenterOffset.x, mPos.y + mCenterOffset.y, 0x200000);
                 func_02022244(v1);
             }
             mUnk_1048 += 0x100;
@@ -130,9 +130,9 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
     UnkStruct_02039208 v1;
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[0].func_02019440(1, 0x40000000, 0x800, 0);
-        mUnk_dc.x = 0;
-        mUnk_dc.y = -0x800;
-        mUnk_dc.z = 0;
+        mTargetVelocity.x = 0;
+        mTargetVelocity.y = -0x800;
+        mTargetVelocity.z = 0;
         mUnk_104f = 0x12;
         mUnk_1050 = 0;
         mUnk_1054 = 0x20;
@@ -142,9 +142,9 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
             mUnk_3f4[0].mUnk_90.func_0201feb8();
             return TRUE;
         }
-        func_ov000_020a08c4();
+        ApproachTargetVelocityX();
         UpdateVerticalVelocityToTarget();
-        func_ov000_020a0a70();
+        AdvancePosByVelocity();
         if (mUnk_1d0.func_01fff93c(0) != 0) {
             if (mUnk_1050 == 0) {
                 mUnk_3f4[0].func_02019440(2, 0x40000000, 0x800, 0);
@@ -152,7 +152,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
         }
         mUnk_1050 = mUnk_1d0.mContactFlags & 0x1f40;
         mUnk_1d0.func_01ffe778(0, 0);
-        if (mUnk_cc.x == 0 && mUnk_cc.y == -0x800) {
+        if (mVelocity.x == 0 && mVelocity.y == -0x800) {
             if (mUnk_104f != 0) {
                 mUnk_104f = mUnk_104f - 1;
             } else {
@@ -164,7 +164,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
                     mUnk_1054 = 0x20;
                 }
                 s32 v2;
-                SlotPlayer *v3 = func_ov000_020a069c(0, &v2);
+                SlotPlayer *v3 = FindNearestSlotObject(0, &v2);
                 {
                     UnkStruct_02039208 v4 = func_ov011_0212bbdc(v3);
                     v1.x = v4.x;
@@ -175,7 +175,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
                 if (v5 < 0) {
                     v5 = -v5;
                 }
-                if ((v5 < 0x30 && mUnk_1050 != 0 && mUnk_1054 == 0) || mUnk_5c.y < v1.y + 0x10000) {
+                if ((v5 < 0x30 && mUnk_1050 != 0 && mUnk_1054 == 0) || mPos.y < v1.y + 0x10000) {
                     SetCurrentFunc(&Gesso::func_ov025_021402fc, 0);
                     return TRUE;
                 }
@@ -195,37 +195,37 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
         mUnk_1055 = mUnk_1055 + 1;
         mUnk_3f4[0].func_02019440(0, 0x40000000, 0x800, 0);
         u32 v1;
-        SlotPlayer *v2 = func_ov000_020a069c(&v1, 0);
+        SlotPlayer *v2 = FindNearestSlotObject(&v1, 0);
         if ((mUnk_08 & 1) != 0) {
-            mUnk_2bd = v2->mUnk_2bd;
+            mFacing = v2->mFacing;
         } else if (mUnk_1055 <= 2) {
-            mUnk_2bd = (v1 & 0x80000000) >> 31;
+            mFacing = (v1 & 0x80000000) >> 31;
         } else {
             mUnk_1055 = 0;
-            mUnk_2bd = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
+            mFacing = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
         }
-        mUnk_dc.x = data_ov000_020c4ec4[mUnk_2bd] * 0x2400;
-        mUnk_dc.y = 0x2400;
+        mTargetVelocity.x = data_ov000_020c4ec4[mFacing] * 0x2400;
+        mTargetVelocity.y = 0x2400;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_1056 != 0) {
             mUnk_3f4[0].mUnk_90.func_0201feb8();
             return TRUE;
         }
-        func_ov000_020a08c4();
+        ApproachTargetVelocityX();
         UpdateVerticalVelocityToTarget();
-        func_ov000_020a0a70();
+        AdvancePosByVelocity();
         mUnk_1d0.func_ov000_020aa990(0);
         mUnk_1d0.func_01ffe778(0, 0);
-        s32 v3 = mUnk_cc.y;
-        if (v3 <= 0 && mUnk_dc.y == -0x800) {
+        s32 v3 = mVelocity.y;
+        if (v3 <= 0 && mTargetVelocity.y == -0x800) {
             SetCurrentFunc(&Gesso::func_ov025_021404c0, 0);
             return TRUE;
         }
         if (v3 == 0x2400) {
-            mUnk_dc.x = 0;
-            mUnk_dc.y = -0x800;
-            mUnk_dc.z = 0;
+            mTargetVelocity.x = 0;
+            mTargetVelocity.y = -0x800;
+            mTargetVelocity.z = 0;
         }
         mUnk_3f4[0].mUnk_90.func_0201feb8();
     }
@@ -252,21 +252,21 @@ void Gesso::func_ov025_02140004() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_8c.x = 0;
-    mUnk_8c.y = 0x6000;
-    mUnk_8c.z = 0;
-    mUnk_c4 = 0x200;
-    mUnk_bc = 0x200;
-    mUnk_cc.x = 0;
-    mUnk_cc.y = 0;
-    mUnk_cc.z = 0;
-    mUnk_dc.x = 0;
-    mUnk_dc.y = 0;
-    mUnk_dc.z = 0;
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0x6000;
+    mCenterOffset.z = 0;
+    mSpeedPerCall = 0x200;
+    mVerticalAcceleration = 0x200;
+    mVelocity.x = 0;
+    mVelocity.y = 0;
+    mVelocity.z = 0;
+    mTargetVelocity.x = 0;
+    mTargetVelocity.y = 0;
+    mTargetVelocity.z = 0;
     for (s32 i = 0; i < 0x30; i++) {
-        mUnk_ae0[i].x = mUnk_5c.x;
-        mUnk_ae0[i].y = mUnk_5c.y;
-        mUnk_ae0[i].z = mUnk_5c.z;
+        mUnk_ae0[i].x = mPos.x;
+        mUnk_ae0[i].y = mPos.y;
+        mUnk_ae0[i].z = mPos.z;
     }
     s32 k;
     s32 j;
@@ -275,13 +275,13 @@ void Gesso::func_ov025_02140004() {
         mUnk_de0[j] = 0;
     }
     for (k = 0; k < 0x30; k++) {
-        mUnk_f60[k] = mUnk_9c.mUnk_08;
+        mUnk_f60[k] = mRotation.mUnk_08;
     }
-    if (mUnk_11d != 0) {
+    if (mVisible != 0) {
         func_ov025_021401b4();
     }
     u8 v1;
-    if (mUnk_0c == 0x91) {
+    if (mKindNumber == 0x91) {
         v1 = mUnk_104e;
         mUnk_104e = 5;
     }
@@ -297,7 +297,7 @@ void Gesso::func_ov025_02140004() {
             mUnk_1042[i] = 0;
         }
     }
-    if (mUnk_0c == 0x91) {
+    if (mKindNumber == 0x91) {
         mUnk_104e = v1;
     }
     mUnk_1055 = 0;
@@ -307,7 +307,7 @@ void Gesso::func_ov025_02140004() {
 
 s32 Gesso::TryInitOnCreate() {
     s32 v1;
-    if (mUnk_0c == 0x8f) {
+    if (mKindNumber == 0x8f) {
         mUnk_104e = 1;
         v1 = 0x60;
     } else {
@@ -317,17 +317,17 @@ s32 Gesso::TryInitOnCreate() {
     if (func_v13(v1, data_0208b720) == 0) {
         return FALSE;
     }
-    if (mUnk_0c == 0x91) {
+    if (mKindNumber == 0x91) {
         mUnk_104e = 3;
     }
     if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
         if ((data_ov000_020ca2cc.mUnk_00 & gFlags) == 0) {
-            mUnk_11d = 0;
+            mVisible = 0;
         }
     }
     func_ov025_02140004();
     func_ov025_0213fc84();
-    if (mUnk_11d != 0) {
+    if (mVisible != 0) {
         SetCurrentFunc(&Gesso::func_ov025_021404c0, 0);
     } else {
         SetCurrentFunc(&Gesso::func_ov025_02140728, 0);
@@ -355,9 +355,9 @@ void Gesso::func_ov025_0213fe40() {
 void Gesso::func_ov025_0213fcd0() {
     UnkStruct_02003080 *v1 = &mUnk_ae0[mUnk_1038[0]];
     s32 a;
-    v1->x = mUnk_5c.x;
-    v1->y = mUnk_5c.y;
-    v1->z = mUnk_5c.z;
+    v1->x = mPos.x;
+    v1->y = mPos.y;
+    v1->z = mPos.z;
     mUnk_ea0[mUnk_103d[0]] = mUnk_3f4[0].mUnk_a4;
     mUnk_de0[mUnk_103d[0]] = mUnk_3f4[0].mUnk_90.mUnk_04;
     for (s32 i = 0; i < mUnk_104e; i++) {
@@ -378,23 +378,23 @@ void Gesso::func_ov025_0213fcd0() {
 
 void Gesso::func_ov025_0213fc84() {
     u8 v1;
-    if (mUnk_0c == 0x91) {
+    if (mKindNumber == 0x91) {
         v1 = mUnk_104e;
         mUnk_104e = 5;
     }
     func_ov025_0213fcd0();
     func_ov025_0213fe40();
-    if (mUnk_0c == 0x91) {
+    if (mKindNumber == 0x91) {
         mUnk_104e = v1;
     }
 }
 
 BOOL Gesso::AdvanceNormalState() {
     s32 v1 = 0x800;
-    if (mUnk_11d != 0) {
+    if (mVisible != 0) {
         s32 v2 = mScale.y;
         mScale.y = (data_02088bd8 & 0x20) != 0 ? v2 + 0x20 : v2 - 0x20;
-        if (mUnk_0c == 0x91) {
+        if (mKindNumber == 0x91) {
             if (mUnk_1056 != 0) {
                 mUnk_1056 = mUnk_1056 - 1;
                 if (mUnk_1056 == 0) {
@@ -455,18 +455,18 @@ s32 Gesso::DrawObject() {
             v1.x = mUnk_fc0[i].x;
             v1.y = mUnk_fc0[i].y;
             v1.z = mUnk_fc0[i].z;
-            v3.mUnk_04 = mUnk_9c.mUnk_04;
-            v3.mUnk_06 = mUnk_9c.mUnk_06;
-            v3.mUnk_08 = mUnk_9c.mUnk_08;
+            v3.mUnk_04 = mRotation.mUnk_04;
+            v3.mUnk_06 = mRotation.mUnk_06;
+            v3.mUnk_08 = mRotation.mUnk_08;
             func_ov000_020a04c0(&v1, &v3, 1);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             ConcatRotationsYXZ(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);
             mUnk_3f4[i].mUnk_60 = data_0208b6e8;
             if (i == 0) {
-                func_ov000_02099440();
-                v2.x = mUnk_35c.x;
-                v2.y = mUnk_35c.y;
-                v2.z = mUnk_35c.z;
+                RefreshDrawScale();
+                v2.x = mDrawScale.x;
+                v2.y = mDrawScale.y;
+                v2.z = mDrawScale.z;
             } else {
                 v2.func_ov010_02105640_inline(mScale.x >> 1, mScale.y >> 1, mScale.z >> 1);
             }
@@ -493,28 +493,28 @@ s32 Gesso::Release() {
 
 void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     Gesso *v1 = (Gesso *) a->mUnk_04;
-    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) b->mUnk_04;
+    ReactiveObject *v2 = (ReactiveObject *) b->mUnk_04;
     u8 v3 = a->mUnk_9c;
     a->mUnk_a6 = a->mUnk_a6 | 2;
-    if (v2->mUnk_11c == 1) {
-        if (func_ov000_02098dd8(v1->mUnk_5c.y, a, v2->mUnk_11e) != 0) {
+    if (v2->mGroup == 1) {
+        if (func_ov000_02098dd8(v1->mPos.y, a, v2->mOwnerSlot) != 0) {
             return;
         }
         if (func_0213f5fc_inline(((SlotPlayer *) v2)->mPower, 3)) {
-            if (v1->func_ov000_0209d3d0(v2) != 0) {
+            if (v1->TryRequestPowerThreeContact(v2) != 0) {
                 v1->mUnk_1058 = v3;
                 return;
             }
         }
-        BOOL v4 = data_0208b350[v2->mUnk_11e] != 0;
+        BOOL v4 = data_0208b350[v2->mOwnerSlot] != 0;
         if (v4) {
-            if (v1->func_ov000_0209d7e0(v2) != 0) {
+            if (v1->TryRequestPlayerAttack(v2) != 0) {
                 v1->mUnk_1058 = v3;
                 return;
             }
         }
         if (GetBlueShellSlideKind(v2) == 2) {
-            if (v1->func_ov000_0209ccd0(v2) != 0) {
+            if (v1->TryRequestBlueShellSlide(v2) != 0) {
                 v1->mUnk_1058 = v3;
                 return;
             }
@@ -526,7 +526,7 @@ void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
             return;
         }
         v2->func_v25(v1, 0, 0x4000, 0);
-    } else if (v2->mUnk_11c == 2) {
+    } else if (v2->mGroup == 2) {
         if (b->mUnk_14.mUnk_11 == 10) {
             v1->mUnk_1058 = v3;
         }
@@ -541,17 +541,17 @@ void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_760[i].func_ov000_020a4658();
     }
-    UnkStruct_020986e0::StartDefeatedFlight(0, b, c, d);
+    ReactiveObject::StartDefeatedFlight(0, b, c, d);
     mUnk_1056 = 0;
-    mUnk_dc.y = -0x4000;
-    mUnk_bc = -0x300;
-    mUnk_9c.mUnk_06 = 0;
-    mUnk_9c.mUnk_04 = -0x8000;
+    mTargetVelocity.y = -0x4000;
+    mVerticalAcceleration = -0x300;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_04 = -0x8000;
 }
 
 void Gesso::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
     StartDefeatedFlight(a, b, c, 0);
-    StartSoundId(0x178, &mUnk_5c);
+    StartSoundId(0x178, &mPos);
 }
 
 void Gesso::ReactToEnemyContact() {
@@ -562,7 +562,7 @@ void Gesso::ReactToEnemyContact() {
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
-        UnkStruct_020986e0::ReactToEnemyContact();
+        ReactiveObject::ReactToEnemyContact();
     }
 }
 
@@ -574,7 +574,7 @@ void Gesso::ReactToPlayerAttack() {
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
-        UnkStruct_020986e0::ReactToPlayerAttack();
+        ReactiveObject::ReactToPlayerAttack();
     }
 }
 
@@ -586,16 +586,16 @@ void Gesso::ReactToProjectile() {
         v2.x = v4->x;
         v2.y = v4->y;
         v2.z = v4->z;
-        UnkStruct_020986e0 *v3 = (UnkStruct_020986e0 *) func_ov000_020a0b64(0x42, 5, &v2, 0, 0, 0);
+        ReactiveObject *v3 = (ReactiveObject *) func_ov000_020a0b64(0x42, 5, &v2, 0, 0, 0);
         if (v3 != 0) {
-            v3->mUnk_5c.x = v3->mUnk_5c.x - 0x8000;
+            v3->mPos.x = v3->mPos.x - 0x8000;
         }
         mUnk_760[mUnk_1058].func_ov000_020a4658();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
-        UnkStruct_020986e0::ReactToProjectile();
+        ReactiveObject::ReactToProjectile();
     }
 }
 
@@ -607,7 +607,7 @@ void Gesso::ReactToPowerThreeContact() {
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
-        UnkStruct_020986e0::ReactToPowerThreeContact();
+        ReactiveObject::ReactToPowerThreeContact();
     }
 }
 
@@ -619,12 +619,12 @@ void Gesso::func_v47() {
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
     } else {
-        UnkStruct_020986e0::func_v47();
+        ReactiveObject::func_v47();
     }
 }
 
 BOOL Gesso::AdvanceDefeatedFlightState() {
-    func_ov000_020a08a4();
+    AdvanceVelocityY();
     AdvancePositionByAngle();
     func_ov025_0213fc84();
     func_ov000_0209c820(-0x300);

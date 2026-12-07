@@ -9,5 +9,5 @@ public:
     virtual ~UnkStruct_0213ee30() {}
 };
 
-UnkStruct_0201325c *func_ov025_0213edb4(void);
-UnkStruct_0201325c *func_ov025_0213edf8(void);
+Process *func_ov025_0213edb4(void);
+Process *func_ov025_0213edf8(void);

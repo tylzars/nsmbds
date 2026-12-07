@@ -46,11 +46,11 @@ BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
         w = a->GetAngle();
         s = data_02080304[(w >> 4) * 2];
         c = data_02080304[(w >> 4) * 2 + 1];
-        e = mUnk_00->mUnk_5c.y;
-        h = mUnk_00->mUnk_8c.y;
-        d = mUnk_00->mUnk_8c.x;
+        e = mUnk_00->mPos.y;
+        h = mUnk_00->mCenterOffset.y;
+        d = mUnk_00->mCenterOffset.x;
         ePlus2h = e + h * 2;
-        g = mUnk_00->mUnk_5c.x;
+        g = mUnk_00->mPos.x;
         v2 = a->mUnk_14 - 0x4000;
         for (u = 0x4000; u <= v2; u += 0x8000) {
             s32 uTimesC = (s32) (((s64) u * c + 0x800) >> 12);
@@ -70,8 +70,8 @@ BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
             {
                 UnkStruct_020030d8 l;
 
-                l.mUnk_04 = d + mUnk_00->mUnk_5c.x - a->mUnk_28[1].mUnk_04;
-                l.mUnk_08 = h + mUnk_00->mUnk_5c.y - a->mUnk_28[1].mUnk_08;
+                l.mUnk_04 = d + mUnk_00->mPos.x - a->mUnk_28[1].mUnk_04;
+                l.mUnk_08 = h + mUnk_00->mPos.y - a->mUnk_28[1].mUnk_08;
                 l = func_0200b2ac(l.mUnk_04, l.mUnk_08, -w);
                 mUnk_10 = l.mUnk_08 - h;
                 k = a->mUnk_14 - h * 2;
@@ -127,13 +127,13 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
     f = 1;
     if (mUnk_19 == a->mUnk_22) {
         t = 0x4000;
-        e = mUnk_00->mUnk_5c.y;
+        e = mUnk_00->mPos.y;
         v1 = 0;
         v2 = a->mUnk_14 - 0x4000;
-        h = mUnk_00->mUnk_8c.y;
+        h = mUnk_00->mCenterOffset.y;
         ePlus2h = e + h * 2;
-        d = mUnk_00->mUnk_8c.x;
-        g = mUnk_00->mUnk_5c.x;
+        d = mUnk_00->mCenterOffset.x;
+        g = mUnk_00->mPos.x;
         for (u = 0x4000, i = 0; u <= v2; u += 0x8000, t += 0x8000) {
             w = a->mAngles[i];
             s = data_02080304[(w >> 4) * 2];
@@ -165,8 +165,8 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
             {
                 UnkStruct_020030d8 l;
 
-                l.mUnk_04 = d + (a->mUnk_28[i].mUnk_04 - mUnk_00->mUnk_5c.x);
-                l.mUnk_08 = h + (a->mUnk_28[i].mUnk_08 - mUnk_00->mUnk_5c.y);
+                l.mUnk_04 = d + (a->mUnk_28[i].mUnk_04 - mUnk_00->mPos.x);
+                l.mUnk_08 = h + (a->mUnk_28[i].mUnk_08 - mUnk_00->mPos.y);
                 l = func_0200b2ac(l.mUnk_04, l.mUnk_08, -w);
                 mUnk_10 = v1 + (l.mUnk_08 - h);
                 mUnk_14 = l.mUnk_08 - h;
@@ -220,7 +220,7 @@ u32 UnkStruct_0201a544::func_0201a6f0(s32 a) {
     o = (UnkStruct_02019c18 *) mUnk_08;
     mUnk_10 += a;
     r = 0;
-    k = mUnk_00->mUnk_8c.y;
+    k = mUnk_00->mCenterOffset.y;
     e = o->mUnk_14 - (k << 1);
     f = o->mUnk_23 & 2;
     if (f != 0) {
@@ -260,7 +260,7 @@ u32 UnkStruct_0201a544::func_0201a630(s32 a) {
 
     o = (UnkStruct_02019c88 *) mUnk_08;
     mUnk_10 -= a;
-    k = mUnk_00->mUnk_8c.y;
+    k = mUnk_00->mCenterOffset.y;
     e = o->mUnk_14;
     f = o->mUnk_23 & 2;
     l = k * 2;
@@ -428,7 +428,7 @@ void UnkStruct_02019c18::func_0201a1fc() {
     u32 a = ((u16) mUnk_58 >> 4) * 2;
     s32 s = data_02080304[a];
     s32 c;
-    v = &mUnk_04->mUnk_5c;
+    v = &mUnk_04->mPos;
     mUnk_28.mUnk_04 = mUnk_40.mUnk_04 + v->x - (s32) ((s64) mUnk_4c * s + 0x800 >> 12);
     c = data_02080304[a + 1];
     mUnk_28.mUnk_08 = mUnk_40.mUnk_08 + v->y + (s32) ((s64) mUnk_4c * c + 0x800 >> 12);
@@ -452,7 +452,7 @@ void UnkStruct_02019c18::func_0201a0e4() {
     }
     do {
         s32 b = p->mUnk_10;
-        v = &p->mUnk_00->mUnk_5c;
+        v = &p->mUnk_00->mPos;
         m = data_02085aa4;
         x = (s32) ((s64) b * s + 0x800 >> 12);
         d = mUnk_34.mUnk_04 - x;
@@ -472,7 +472,7 @@ void UnkStruct_02019c18::func_0201a034(UnkStruct_0201a544 *a) {
     u32 c;
     y = -((s32) ((s64) b * data_02080304[i * 2] + 0x800 >> 12));
     m = data_02085aa4;
-    v = &t->mUnk_5c;
+    v = &t->mPos;
     c = mUnk_34.mUnk_04 + y;
     v->x = (v->x & ~m) + (c & m);
     v->x = mUnk_34.mUnk_04 + y;
@@ -525,7 +525,7 @@ s16 UnkStruct_02019c88::GetAngleAtIndex(u32 a) {
 }
 
 void UnkStruct_02019c88::func_02019e18() {
-    UnkStruct_02039208 *v = &mUnk_04->mUnk_5c;
+    UnkStruct_02039208 *v = &mUnk_04->mPos;
     s32 i;
 
     mUnk_28[0].mUnk_04 = v->x;
@@ -564,7 +564,7 @@ void UnkStruct_02019c88::func_02019d20() {
             } while (mLengths[i] == 0);
         }
         a = (u16) GetAngleAtIndex(i) >> 4;
-        v = &p->mUnk_00->mUnk_5c;
+        v = &p->mUnk_00->mPos;
         d = (s32) ((s64) b * data_02080304[a * 2] + 0x800 >> 12);
         v->x = mUnk_28[i].mUnk_04 + d;
         v->y = mUnk_28[i].mUnk_08 - (s32) ((s64) b * data_02080304[a * 2 + 1] + 0x800 >> 12);

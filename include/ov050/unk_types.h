@@ -21,7 +21,7 @@ extern const Unk020a47a0 data_ov050_0214830c;
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021483c4 : public UnkStruct_020986e0 {
+class UnkStruct_021483c4 : public ReactiveObject {
 public:
     UnkStruct_021483c4() {}
     virtual ~UnkStruct_021483c4() {}
@@ -34,7 +34,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void AdvanceCurrentFunc(s32 a);
     BOOL func_ov050_0214702c(s32 a);
     BOOL func_ov050_02147078(s32 a);

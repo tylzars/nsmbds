@@ -71,7 +71,7 @@ public:
     /* 4e6 */ u8 pad_4e6[2];
 };
 
-class UnkStruct_02125b80 : public UnkStruct_020986e0 {
+class UnkStruct_02125b80 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02125b80();
     virtual s32 TryInitOnCreate();

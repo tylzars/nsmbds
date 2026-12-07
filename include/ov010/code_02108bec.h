@@ -162,7 +162,7 @@ public:
     virtual BOOL KnockBackOrNudgeHeavy(UnkStruct_020391e8 *a);
     virtual BOOL KnockBackOrNudgeLight(UnkStruct_020391e8 *a);
     virtual BOOL func_v26();
-    virtual BOOL TryTakeDamage(UnkStruct_020a11a8 *a, s32 b, u32 c, s32 d);
+    virtual BOOL TryTakeDamage(ColliderObject *a, s32 b, u32 c, s32 d);
     BOOL func_ov010_02104a74(s32 b, s32 c, s32 d, s32 e);
     void UnlinkObjectIfLinked();
     void UnlinkObject();
@@ -178,14 +178,14 @@ public:
     virtual BOOL TryJumpWithSpeed(s32 b, s16 c, u8 d, u8 e, s8 f);
     virtual BOOL TryJumpWithSpeedAndTimer(s32 b, s16 c, u8 d, u8 e, u8 f, s8 g);
     virtual BOOL TryEnterAttachedState();
-    virtual BOOL TryLaunchFromCarriedState(UnkStruct_020986e0 *b, s32 c, s32 d, s16 e, s32 f, s32 g, s16 h);
+    virtual BOOL TryLaunchFromCarriedState(ReactiveObject *b, s32 c, s32 d, s16 e, s32 f, s32 g, s16 h);
     void PlaceAtOffsetFromPointWithAngles(UnkStruct_02039208 *b, s32 c, s16 d);
     virtual BOOL func_v35();
-    virtual BOOL TryEnterCarriedStateAtPoint(UnkStruct_020986e0 *b, UnkStruct_02039208 *c, s32 d, s16 e);
+    virtual BOOL TryEnterCarriedStateAtPoint(ReactiveObject *b, UnkStruct_02039208 *c, s32 d, s16 e);
     virtual BOOL func_v33();
-    virtual BOOL func_v34(UnkStruct_020986e0 *b);
-    virtual BOOL TryCarryObject(UnkStruct_020986e0 *b);
-    virtual BOOL func_v32(UnkStruct_020986e0 *b);
+    virtual BOOL func_v34(ReactiveObject *b);
+    virtual BOOL TryCarryObject(ReactiveObject *b);
+    virtual BOOL func_v32(ReactiveObject *b);
     s32 AdvanceFacingAngleToward(s32 b, s32 c);
     void UpdateGravity();
     void UpdateGravityByFallLimit();
@@ -571,7 +571,7 @@ public:
     void StartAnm(s32 b, s32 c, s32 d, s32 e, u16 f);
     void SetSlotObject(s32 b);
     s32 ComputeScaleLevel();
-    void LinkObject(UnkStruct_020986e0 *b);
+    void LinkObject(ReactiveObject *b);
     BOOL func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f);
 
     /* 814 */ UnkStruct_020a4820 mUnk_814;

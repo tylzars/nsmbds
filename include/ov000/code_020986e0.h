@@ -16,7 +16,7 @@ class UnkStruct_02003090;
 class UnkStruct_020391e8;
 class UnkStruct_02039208;
 class UnkStruct_020391f8;
-class UnkStruct_020986e0;
+class ReactiveObject;
 
 class UnkStruct_0209ae88 {
 public:
@@ -35,13 +35,13 @@ struct Unk0209a23c {
 };
 
 struct Unk0209a23cA {
-    /* 00 */ UnkStruct_020986e0 *mUnk_00;
+    /* 00 */ ReactiveObject *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 
 struct Unk0209a23cB {
-    /* 00 */ UnkStruct_020986e0 *mUnk_00;
+    /* 00 */ ReactiveObject *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u16 mUnk_0c;
@@ -60,8 +60,9 @@ BOOL func_ov011_0212bb90(SlotPlayer *a);
 UnkStruct_02039208 func_ov011_0212bbdc(SlotPlayer *a);
 BOOL func_ov000_020a6c9c(void *a);
 class UnkStruct_020391f8;
-class UnkStruct_0201325c;
-UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
+class Process;
+Process *func_ov000_020a0b64(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
+                             s32 *scale, s8 *ownerSlot);
 SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a);
 BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c);
 
@@ -78,7 +79,7 @@ u8 func_ov000_0209ac8c(void *a, UnkStruct_02039208 *b);
 u8 func_ov000_0209acd4(void *a, UnkStruct_02039208 *b);
 BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, const Unk0200ace4 *b, u32 c);
 
-class UnkStruct_0201325c;
+class Process;
 class SlotPlayer;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
@@ -89,33 +90,33 @@ struct Unk0209dab8A;
 
 struct Unk0216c014;
 
-class UnkStruct_020986e0;
+class ReactiveObject;
 class SlotPlayer;
 class UnkStruct_020a0048;
 
-class UnkStruct_020a11a8 : public UnkStruct_020a0edc {
+class ColliderObject : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020a11a8();
-    virtual ~UnkStruct_020a11a8();
+    ColliderObject();
+    virtual ~ColliderObject();
     virtual s32 TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
 
-    /* 120 */ UnkStruct_020a4820 mUnk_120;
+    /* 120 */ UnkStruct_020a4820 mCollider;
     /* 1d0 */ TileContact mUnk_1d0;
     /* 288 */ UnkStruct_0201d9b8 mUnk_288;
     /* 2bc */ u8 mUnk_2bc;
-    /* 2bd */ u8 mUnk_2bd;
-    /* 2be */ u8 mUnk_2be;
-    /* 2bf */ u8 mUnk_2bf;
+    /* 2bd */ u8 mFacing;
+    /* 2be */ u8 mContainingRectId;
+    /* 2bf */ u8 mPushedSideBits;
     /* 2c0 */ s32 mUnk_2c0;
 };
 
 enum Unk020986e0A { UNK_020986e0_A_0, UNK_020986e0_A_1 };
 
-class UnkStruct_020986e0 : public UnkStruct_020a11a8 {
+class ReactiveObject : public ColliderObject {
 public:
-    UnkStruct_020986e0();
-    virtual ~UnkStruct_020986e0() {}
+    ReactiveObject();
+    virtual ~ReactiveObject() {}
     virtual s32 AdvanceOnExecute();
     virtual s32 TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
@@ -125,7 +126,7 @@ public:
     virtual BOOL func_v22();
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
-    virtual BOOL func_v25(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d);
+    virtual BOOL func_v25(ReactiveObject *a, s32 b, s32 c, s32 d);
     virtual BOOL AdvanceBeingCarriedState();
     virtual BOOL func_v27();
     virtual BOOL AdvanceThrownReverseKeepSpeedState();
@@ -137,7 +138,7 @@ public:
     virtual BOOL func_v34();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(UnkStruct_020986e0 *a);
+    virtual void StartSlideFromStriker(ReactiveObject *a);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual void UpdateScalePulse();
@@ -154,79 +155,79 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void func_v52();
     virtual void StartKnockedUpward();
-    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
+    virtual void RequestEndOnEvent(ReactiveObject *a);
     virtual void func_v55();
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
     virtual void func_v58();
     virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
     virtual BOOL func_v64();
     virtual void func_v65();
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
 
-    BOOL func_ov000_02098908(UnkStruct_020986e0 *a, u32 b);
-    s32 func_ov000_02098998(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    BOOL IsObjectInRect(ReactiveObject *a, u32 b);
+    s32 func_ov000_02098998(UnkStruct_020a4820 *a, ReactiveObject *b);
     u8 func_ov000_02098798(u32 a);
     void func_ov000_020988ac(u32 a);
     void func_ov000_020988d0(u32 a);
     void func_ov000_020995a4(u8 a, s32 b, BOOL c, u8 d, BOOL e);
-    void func_ov000_020988f0(UnkStruct_02039208 *a);
+    void RefreshRectIdAt(UnkStruct_02039208 *a);
     UnkStruct_02039208 func_ov000_02098814(UnkStruct_02039208 &a);
     s32 func_ov000_02099040();
-    s32 func_ov000_020990d4();
-    BOOL func_ov000_02098fbc();
-    BOOL func_ov000_02098e08(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209917c(UnkStruct_02039208 *a);
+    s32 RefreshSurfaceVelocity();
+    BOOL IsPushedIntoSurface();
+    BOOL TryRequestGroundPoundDive(ReactiveObject *a);
+    BOOL TryCreateEmittersAtEndPos(UnkStruct_02039208 *a);
     u32 func_ov000_020991f8();
     BOOL func_ov000_02099250(s32 a, s32 b);
-    BOOL func_ov000_02099354(s32 a);
-    BOOL func_ov000_020993ec(const s16 *a, const s16 *b);
-    void func_ov000_02099440();
+    BOOL IsPlayerWithinDistance(s32 a);
+    BOOL AdvanceRotationToLimit(const s16 *a, const s16 *b);
+    void RefreshDrawScale();
     void RequestEndAndAdjustEntry(u8 a);
-    void func_ov000_020998e4(s32 a, s32 b, s32 c);
+    void DecayVelocityOnGround(s32 a, s32 b, s32 c);
 
     void func_ov000_0209a938(s32 a, s32 b, s32 c, s32 d);
     void func_ov000_0209ab90(s32 a, s32 b, s32 c, s32 d);
     void func_ov000_0209aa04(s32 a, s32 b, s32 c, s32 d);
-    u8 func_ov000_020a047c(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209d3d0(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209d7e0(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209ccd0(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209d774(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209d0ec(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209d708(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209c6d4(UnkStruct_02039208 *a, s32 b);
+    u8 IsLeftOfOther(ReactiveObject *a);
+    BOOL TryRequestPowerThreeContact(ReactiveObject *a);
+    BOOL TryRequestPlayerAttack(ReactiveObject *a);
+    BOOL TryRequestBlueShellSlide(ReactiveObject *a);
+    BOOL TryRequestMovingPlayer(ReactiveObject *a);
+    BOOL func_ov000_0209d0ec(ReactiveObject *a);
+    BOOL func_ov000_0209d708(ReactiveObject *a);
+    BOOL RefreshFallSlowdown(UnkStruct_02039208 *a, s32 b);
     void func_ov000_0209c7a0(UnkStruct_02039208 *a, s32 b);
     void func_ov000_0209c820(s32 a);
     void AdvancePositionByAngle();
-    void func_ov000_0209cfc4(UnkStruct_020986e0 *a);
-    BOOL func_ov000_0209d240(UnkStruct_020986e0 *a);
+    void RequestStomp(ReactiveObject *a);
+    BOOL func_ov000_0209d240(ReactiveObject *a);
     void func_ov000_0209d694();
-    u32 func_ov000_0209a0f4(s32 a, s32 b, s32 c);
+    u32 TryFollowCarrier(s32 a, s32 b, s32 c);
     BOOL RequestEndIfOutOfBounds(u32 a);
     BOOL func_ov000_0209ff98();
     BOOL func_ov000_020a0048(SlotPlayer *a);
     void func_ov000_020a01b4();
     void func_ov000_020a020c();
-    u8 func_ov000_020a0444(UnkStruct_020986e0 *a);
+    u8 IsRightOfOther(ReactiveObject *a);
     void func_ov000_0209e13c(BOOL a, BOOL b);
     void func_ov000_0209e264(s32 a, s32 b, u32 c);
     Unk0209dab8A *func_ov000_0209e3f8(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e);
     Unk0209dab8A *func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e, u8 f);
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
-    SlotPlayer *func_ov000_020a069c(void *a, void *b);
-    BOOL func_ov000_020a10a0();
+    SlotPlayer *FindNearestSlotObject(void *a, void *b);
+    BOOL IsAnySlotObjectInSameRect();
     BOOL func_ov011_0212c598();
     BOOL func_ov011_0212c5a4();
     BOOL func_ov011_0212c8bc();
     BOOL func_ov011_0212c8cc();
     void func_ov081_02179b68(u8 b);
     void func_ov088_0217f734();
-    void func_ov000_0209a144(s32 a, s32 b, s32 c);
+    void PlaceAtCarrier(s32 a, s32 b, s32 c);
     u32 func_ov000_0209a23c(s32 a, u32 b, s32 c);
     BOOL func_ov000_0209a4f0(UnkStruct_020a4820 *a, SlotPlayer *b, s32 c);
     void func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c);
@@ -234,7 +235,7 @@ public:
 
     /* 2c4 */ u8 mUnk_2c4;
     /* 2c5 */ u8 pad_2c5;
-    /* 2c6 */ u16 mUnk_2c6;
+    /* 2c6 */ u16 mFlags;
     /* 2c8 */ u16 mUnk_2c8;
     /* 2ca */ u16 mUnk_2ca;
     /* 2cc */ u8 mUnk_2cc;
@@ -244,35 +245,35 @@ public:
     /* 2d4 */ Unk0209a23cA mUnk_2d4[2];
     /* 2ec */ Unk0209a23cB mUnk_2ec[2];
     /* 30c */ UnkStruct_02039208 mUnk_30c;
-    /* 31c */ UnkStruct_02039208 mUnk_31c;
+    /* 31c */ UnkStruct_02039208 mSurfaceVelocity;
     /* 32c */ s32 mUnk_32c;
     /* 330 */ s32 mUnk_330;
     /* 334 */ u64 mUnk_334;
     /* 33c */ u8 mUnk_33c;
     /* 33d */ u8 mUnk_33d;
     /* 33e */ u8 pad_33e[2];
-    /* 340 */ s32 mUnk_340;
+    /* 340 */ s32 mBehaviorState;
     /* 344 */ u8 pad_344[0x34c - 0x344];
-    /* 34c */ s32 mUnk_34c;
+    /* 34c */ s32 mStompSoundId;
     /* 350 */ s32 mUnk_350;
-    /* 354 */ u32 mUnk_354;
+    /* 354 */ u32 mThrowRequestBits;
     /* 358 */ s32 mUnk_358;
-    /* 35c */ UnkStruct_02039208 mUnk_35c;
-    /* 36c */ UnkStruct_020391e8 mUnk_36c;
-    /* 378 */ UnkStruct_020391e8 mUnk_378;
-    /* 384 */ UnkStruct_020391e8 mUnk_384;
-    /* 390 */ UnkStruct_020391e8 mUnk_390;
-    /* 39c */ UnkStruct_020391e8 mUnk_39c;
-    /* 3a8 */ s32 mUnk_3a8;
+    /* 35c */ UnkStruct_02039208 mDrawScale;
+    /* 36c */ UnkStruct_020391e8 mEndBoundsSize;
+    /* 378 */ UnkStruct_020391e8 mViewBoundsSize;
+    /* 384 */ UnkStruct_020391e8 mBoundsOffset;
+    /* 390 */ UnkStruct_020391e8 mOwnContactPoint;
+    /* 39c */ UnkStruct_020391e8 mOtherContactPoint;
+    /* 3a8 */ s32 mScalePulse;
     /* 3ac */ u8 pad_3ac[0x3b4 - 0x3ac];
-    /* 3b4 */ u32 mUnk_3b4;
-    /* 3b8 */ s32 mUnk_3b8;
-    /* 3bc */ u16 mUnk_3bc;
-    /* 3be */ u16 mUnk_3be;
-    /* 3c0 */ u16 mUnk_3c0;
+    /* 3b4 */ u32 mPendingReactions;
+    /* 3b8 */ s32 mSlideTravel;
+    /* 3bc */ u16 mScalePulseRemaining;
+    /* 3be */ u16 mFallSlowed;
+    /* 3c0 */ u16 mThrowKind;
     /* 3c2 */ u16 mUnk_3c2;
     /* 3c4 */ u8 pad_3c4[2];
-    /* 3c6 */ u16 mUnk_3c6[3];
+    /* 3c6 */ u16 mSlotContactBlockRemaining[3];
     /* 3cc */ u16 *mEntryTimerPointer;
     /* 3d0 */ u8 mUnk_3d0;
     /* 3d1 */ u8 mUnk_3d1;
@@ -281,27 +282,27 @@ public:
     /* 3d4 */ u8 mUnk_3d4;
     /* 3d5 */ u8 pad_3d5[3];
     /* 3d8 */ u8 *mEntryFlagsPointer;
-    /* 3dc */ u8 mUnk_3dc;
+    /* 3dc */ u8 mThrowFacing;
     /* 3dd */ u8 mUnk_3dd;
     /* 3de */ u8 mUnk_3de;
     /* 3df */ u8 mUnk_3df;
     /* 3e0 */ u8 mUnk_3e0;
     /* 3e1 */ u8 mUnk_3e1;
-    /* 3e2 */ u8 mUnk_3e2;
+    /* 3e2 */ u8 mHazardSide;
     /* 3e3 */ u8 mUnk_3e3;
-    /* 3e4 */ u8 mUnk_3e4;
+    /* 3e4 */ u8 mDefeated;
     /* 3e5 */ u8 pad_3e5;
     /* 3e6 */ u8 mUnk_3e6;
     /* 3e7 */ s8 mUnk_3e7;
-    /* 3e8 */ u8 mUnk_3e8;
-    /* 3e9 */ u8 mUnk_3e9;
+    /* 3e8 */ u8 mSpinByFacing;
+    /* 3e9 */ u8 mAlwaysInView;
     /* 3ea */ u8 mUnk_3ea;
     /* 3eb */ u8 mUnk_3eb;
     /* 3ec */ u8 mUnk_3ec;
     /* 3ed */ u8 mUnk_3ed;
-    /* 3ee */ u8 mUnk_3ee;
+    /* 3ee */ u8 mContactSide;
     /* 3ef */ u8 mUnk_3ef;
-    /* 3f0 */ u8 mUnk_3f0;
+    /* 3f0 */ u8 mDepthIndex;
     /* 3f1 */ u8 mUnk_3f1;
     /* 3f2 */ s8 mCurrentFuncStep;
     /* 3f3 */ u8 mUnk_3f3;
@@ -314,8 +315,8 @@ extern "C" {}
 u16 func_ov000_02099590(u32 a);
 u16 *func_ov000_02098788(u32 a);
 s32 GetTileValueAtFixedPos(s32 a, s32 b);
-s32 GetBlueShellSlideKind(UnkStruct_020a11a8 *a);
-BOOL TryUnlinkObject(SlotPlayer *a, UnkStruct_020986e0 *b);
+s32 GetBlueShellSlideKind(ColliderObject *a);
+BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b);
 void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
 
@@ -331,7 +332,7 @@ void func_ov054_021646e0(s32 a, s32 b);
 void func_ov000_0209da0c(void);
 void func_ov000_0209da00(void);
 
-class UnkStruct_0201325c;
+class Process;
 
 struct Unk0209dab8A {
     /* 000 */ u8 pad_000[4];
@@ -477,7 +478,7 @@ public:
     virtual void func_v28();
     virtual void func_v29();
     virtual void func_v30();
-    virtual BOOL func_v31(UnkStruct_020986e0 *a);
+    virtual BOOL func_v31(ReactiveObject *a);
 
     /* 04 */ u8 pad_04[0x11e - 0x04];
     /* 11e */ s8 mUnk_11e;

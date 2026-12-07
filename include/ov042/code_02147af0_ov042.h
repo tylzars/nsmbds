@@ -11,7 +11,7 @@
 class UnkStruct_02151d88;
 typedef BOOL (UnkStruct_02151d88::*Unk02151d88Fn)();
 
-class UnkStruct_02151d88 : public UnkStruct_020986e0 {
+class UnkStruct_02151d88 : public ReactiveObject {
 public:
     UnkStruct_02151d88();
     virtual ~UnkStruct_02151d88();

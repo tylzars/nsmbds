@@ -55,4 +55,4 @@ extern Unk020247c8 *gOamBufferSecondScreen;
 extern s32 data_0208b610;
 extern s32 data_0208b5fc;
 extern u32 gRequestedObjectArgument;
-extern UnkStruct_0201325c *data_0208b61c;
+extern Process *data_0208b61c;

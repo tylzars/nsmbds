@@ -21,7 +21,7 @@ Unk020d8918Fn data_ov009_020dc188[3] = {
     &SLogo::NopStateHandler,
 };
 
-UnkStruct_0201325c *func_ov009_020d8c1c(void) {
+Process *func_ov009_020d8c1c(void) {
     return new SLogo();
 }
 
@@ -30,9 +30,9 @@ s32 SLogo::TryInitOnCreate() {
 }
 
 void func_ov009_020d8bb8(SLogo *a) {
-    a->mUnk_5c.x = 0x81000;
-    a->mUnk_5c.y = -0x80000;
-    a->mUnk_5c.z = 0;
+    a->mPos.x = 0x81000;
+    a->mPos.y = -0x80000;
+    a->mPos.z = 0;
     a->mScale.x = 0x800;
     a->mScale.y = 0x800;
     a->mScale.z = 0x800;
@@ -57,7 +57,7 @@ s32 SLogo::DrawObject() {
     if (mStateNumber != 1) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mSLogoNsbmd.mUnk_60 = data_0208b6e8;
     mSLogoNsbmd.DrawWithScale(&mScale);
     return TRUE;

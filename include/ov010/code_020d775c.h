@@ -12,7 +12,7 @@ class ScrollingQuadGrid;
 class UnkStruct_ov010_02125228;
 typedef BOOL (UnkStruct_ov010_02125228::*Unk02125228Fn)();
 
-class UnkStruct_ov010_02125228 : public UnkStruct_020986e0 {
+class UnkStruct_ov010_02125228 : public ReactiveObject {
 public:
     UnkStruct_ov010_02125228() {}
     virtual ~UnkStruct_ov010_02125228() {}
@@ -22,7 +22,7 @@ public:
     virtual s32 Release();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
-    virtual void RequestEndOnEvent(UnkStruct_020986e0 *a);
+    virtual void RequestEndOnEvent(ReactiveObject *a);
     void func_ov010_020d81dc(s32 a, u8 b);
     void DrawExtraEntry();
     BOOL SetCurrentFunc(Unk02125228Fn *a);

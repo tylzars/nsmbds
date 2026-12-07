@@ -18,7 +18,7 @@ class UnkStruct_0218e0c4;
 typedef BOOL (UnkStruct_0218def4::*Unk0218def4Fn)(s32);
 typedef BOOL (UnkStruct_0218e0c4::*Unk0218e0c4Fn)(s32);
 
-class UnkStruct_0218def4 : public UnkStruct_020986e0 {
+class UnkStruct_0218def4 : public ReactiveObject {
 public:
     UnkStruct_0218def4() {}
     virtual ~UnkStruct_0218def4() {}
@@ -37,7 +37,7 @@ public:
     /* 408 */ u8 pad_408[4];
 };
 
-class UnkStruct_0218e0c4 : public UnkStruct_020986e0 {
+class UnkStruct_0218e0c4 : public ReactiveObject {
 public:
     UnkStruct_0218e0c4() {}
     virtual ~UnkStruct_0218e0c4() {}
@@ -69,7 +69,7 @@ extern const u8 data_ov117_0218de94[8];
 extern const Unk020a47a0 data_ov117_0218de9c;
 extern const Unk020a47a0 data_ov117_0218deb8;
 
-void func_ov117_0218dd34(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b);
-void func_ov117_0218dd4c(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b);
+void func_ov117_0218dd34(UnkStruct_0218e0c4 *a, ReactiveObject *b);
+void func_ov117_0218dd4c(UnkStruct_0218e0c4 *a, ReactiveObject *b);
 
 BOOL func_ov117_0218dc30(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

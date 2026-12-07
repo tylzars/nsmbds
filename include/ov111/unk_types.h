@@ -6,7 +6,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 
-class UnkStruct_0218a640 : public UnkStruct_020986e0 {
+class UnkStruct_0218a640 : public ReactiveObject {
 public:
     UnkStruct_0218a640() {}
     virtual ~UnkStruct_0218a640() {}

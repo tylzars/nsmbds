@@ -1976,7 +1976,7 @@ s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
         return 0;
     }
     v = mPathScroll[a].mUnk_36;
-    w = GetObjectBySlot(a)->mUnk_2be;
+    w = GetObjectBySlot(a)->mContainingRectId;
     if (w != (u8) v) {
         return 0;
     }
@@ -2026,7 +2026,7 @@ s32 TileMapView::IsPathPointReachedVertically(s32 a) {
         return 0;
     }
     v = mPathScroll[a].mUnk_36;
-    w = GetObjectBySlot(a)->mUnk_2be;
+    w = GetObjectBySlot(a)->mContainingRectId;
     if (w != (u8) v) {
         return 0;
     }
@@ -4291,10 +4291,10 @@ void TileMapView::func_ov000_020b1510(s32 a) {
     i = data_ov000_020cacb8[a] - 1;
     j = data_ov000_020cacd8[a] - 1;
     r = &mUnk_7824[i].mUnk_000[j];
-    d = p->mUnk_5c.x;
-    p->mUnk_5c.x = d & 0xffff;
-    p->mUnk_5c.x += r->mUnk_00;
-    e = p->mUnk_5c.x;
+    d = p->mPos.x;
+    p->mPos.x = d & 0xffff;
+    p->mPos.x += r->mUnk_00;
+    e = p->mPos.x;
     h = (r->mUnk_00 >> 12) & 0xfff0;
     mFilledLeft = h;
     mFilledRight = h + 0x1d0;
@@ -4489,13 +4489,13 @@ void TileMapView::func_ov000_020b0ea4(s32 a) {
     y = b;
     y = -q->mUnk_64 - y;
     q->mUnk_64 = -(y + mMirroredScrollY);
-    q = (Unk020b063cA *) func_0204d630(2, (UnkStruct_0201325c *) q);
+    q = (Unk020b063cA *) func_0204d630(2, (Process *) q);
     while (q != 0) {
         x = q->mUnk_60 - data_ov000_020caf18[a].mUnk_08;
         q->mUnk_60 = x + mMirroredScrollX;
         y = (u32) (-q->mUnk_64) - data_ov000_020caf38[a].mUnk_08;
         q->mUnk_64 = -(y + mMirroredScrollY);
-        q = (Unk020b063cA *) func_0204d630(2, (UnkStruct_0201325c *) q);
+        q = (Unk020b063cA *) func_0204d630(2, (Process *) q);
     }
 }
 
@@ -4543,7 +4543,7 @@ u16 TileMapView::ReplaceTileValue(u16 a, u16 b, u16 c, s32 d) {
 }
 
 void TileMapView::RequestEndAllOfKind(s32 a) {
-    UnkStruct_0201325c *p;
+    Process *p;
 
     p = FindNextObjectOfKind(a, 0);
     if (p == 0) {
@@ -4694,14 +4694,14 @@ void TileMapView::AdvanceMirrorTransition(s32 a) {
 TileMapView::TileMapView() {}
 
 s32 TileMapView::TryPassExecuteGate() {
-    if (UnkStruct_0201325c::TryPassExecuteGate() == 0) {
+    if (Process::TryPassExecuteGate() == 0) {
         return 0;
     }
     return data_ov000_020cac90 != 0;
 }
 
 s32 TileMapView::TryPassDrawGate() {
-    if (UnkStruct_0201325c::TryPassDrawGate() == 0) {
+    if (Process::TryPassDrawGate() == 0) {
         return 0;
     }
     return data_ov000_020cac84 != 0;

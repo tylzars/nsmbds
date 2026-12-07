@@ -100,8 +100,8 @@ static inline void func_ov010_020f5d4c_inline(TexParams *a) {
     reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
 }
 
-static inline BOOL func_ov010_020f8200_inline(UnkStruct_020986e0 *a) {
-    return a->mUnk_11c == 1;
+static inline BOOL func_ov010_020f8200_inline(ReactiveObject *a) {
+    return a->mGroup == 1;
 }
 
 s32 SegmentChain::TryCreateModelsOrLocateTex() {
@@ -114,10 +114,10 @@ BOOL SegmentChain::TryFindCarried() {
     BOOL kindMatches;
     s8 slot;
     s32 ownerX;
-    UnkStruct_020986e0 *owner;
+    ReactiveObject *owner;
 
     horizontalLimit = data_ov000_020cae1c[(s8) gCurrentSlot] + 0xa000;
-    if (horizontalLimit > mUnk_5c.x) {
+    if (horizontalLimit > mPos.x) {
         return 0;
     }
     boundsEntry = mBounds.mUnk_0c[0];
@@ -128,11 +128,11 @@ BOOL SegmentChain::TryFindCarried() {
             if (kindMatches != 0) {
                 slot = *(s8 *) ((u8 *) boundsEntry + 0x8e);
                 if ((u32) slot < 2) {
-                    ownerX = owner->mUnk_5c.x;
+                    ownerX = owner->mPos.x;
                     UnkStruct_02039208 ownerRange;
                     func_ov000_020aaf30(&owner->mUnk_1d0, &ownerRange);
-                    if (ownerX + ownerRange.x > mUnk_5c.x - 0x10000) {
-                        if (ownerX + ownerRange.y < mUnk_5c.x + 0x10000) {
+                    if (ownerX + ownerRange.x > mPos.x - 0x10000) {
+                        if (ownerX + ownerRange.y < mPos.x + 0x10000) {
                             if (((SlotPlayerState *) owner)->TryClaimForApproach() == 0) {
                                 continue;
                             }
@@ -228,8 +228,8 @@ s32 SegmentChain::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_3b4 = 1;
-    mUnk_5c.z = 0;
+    mPendingReactions = 1;
+    mPos.z = 0;
     mAngle = 0x4000;
     mSquashAmount = 0;
     UpdateSegmentsAndOffsets();
@@ -246,7 +246,7 @@ BOOL SegmentChain::AdvanceNormalState() {
 s32 SegmentChain::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     if (data_ov000_020cadb4[gCurrentSlot] != 0x1000) {
         v1.x += 0x1000;
         v1.y -= 0x1000;

@@ -584,12 +584,12 @@ _Z13func_02013064P11Unk02088f18 kind:function(arm,size=0x2c) addr:0x02013064
 _Z13func_02013090v kind:function(arm,size=0x24) addr:0x02013090
 _Z13func_020130b4v kind:function(arm,size=0x4c) addr:0x020130b4
 _Z13func_02013100v kind:function(arm,size=0x1c) addr:0x02013100
-_ZN18UnkStruct_0201325c13func_0201311cEv kind:function(arm,size=0x20) addr:0x0201311c
-_ZN18UnkStruct_0201325c13func_0201313cEv kind:function(arm,size=0x28) addr:0x0201313c
+_ZN7Process13func_0201311cEv kind:function(arm,size=0x20) addr:0x0201311c
+_ZN7Process13func_0201313cEv kind:function(arm,size=0x28) addr:0x0201313c
 _Z13func_02013164v kind:function(arm,size=0x4) addr:0x02013164
 _Z13func_02013168jjj kind:function(arm,size=0x20) addr:0x02013168
 _Z13func_02013188tPvjj kind:function(arm,size=0x20) addr:0x02013188
-_ZN18UnkStruct_0203bce019ProcessCreateResultEi kind:function(arm,size=0x30) addr:0x020131a8
+_ZN24EndOnFailedCreateProcess19ProcessCreateResultEi kind:function(arm,size=0x30) addr:0x020131a8
 _Z13func_020131d8j kind:function(arm,size=0x24) addr:0x020131d8
 func_020131fc kind:function(arm,size=0x60) addr:0x020131fc
 _Z15DisableEachBankv kind:function(arm,size=0x44) addr:0x0201325c
@@ -1238,7 +1238,7 @@ _Z13func_0202308ci kind:function(arm,size=0x1c) addr:0x0202308c
 _ZN18UnkStruct_02023180D0Ev kind:function(arm,size=0x70) addr:0x020230a8
 _ZN18UnkStruct_02023180D1Ev kind:function(arm,size=0x68) addr:0x02023118
 _ZN18UnkStruct_02023180C1Ev kind:function(arm,size=0x13c) addr:0x02023180
-_Z13func_020232bcP18UnkStruct_020986e0P18UnkStruct_02039208 kind:function(arm,size=0xc) addr:0x020232bc
+_Z13func_020232bcP14ReactiveObjectP18UnkStruct_02039208 kind:function(arm,size=0xc) addr:0x020232bc
 _Z33AllocTextureOffsetFromEndCallbacki kind:function(arm,size=0x20) addr:0x020232c8
 _Z13func_020232e8v kind:function(arm,size=0x10) addr:0x020232e8
 _Z22SetEmitterResourceFileP11Unk02022cb4 kind:function(arm,size=0x10) addr:0x020232f8
@@ -1672,7 +1672,7 @@ _ZTV12ReservedByte kind:data(word[4]) addr:0x0203aea0
 gSoundSeqArcTable kind:data(word[902]) addr:0x0203aeb0
 data_0203bcc8 kind:data(any) addr:0x0203bcc8
 data_0203bcd4 kind:data(any) addr:0x0203bcd4
-_ZTV18UnkStruct_0203bce0 kind:data(any) addr:0x0203bcd8
+_ZTV24EndOnFailedCreateProcess kind:data(any) addr:0x0203bcd8
 data_0203bce0 kind:data(any) addr:0x0203bce0
 data_0203bd28 kind:data(any) addr:0x0203bd28
 data_0203bd2c kind:data(any) addr:0x0203bd2c

@@ -238,7 +238,7 @@ void UpdateZoom(void) {
             }
             if (j < 4) {
                 factorTarget = gZoomFactorLimits[j];
-                rectId = GetObjectBySlot(i)->mUnk_2be;
+                rectId = GetObjectBySlot(i)->mContainingRectId;
                 if (func_0201f090(rectId) <= 0x100 || func_0201f06c(rectId) <= 0xc0) {
                     factorTarget = 0x1000;
                 }
@@ -342,7 +342,7 @@ void ResetFollowXAndHoldTimer(void) {
     for (i = 0; i < 2; i++) {
         SlotPlayer *object = GetObjectBySlot(i);
         if (object != 0) {
-            gFollowX[i] = object->mUnk_5c.x;
+            gFollowX[i] = object->mPos.x;
         }
     }
     gZoomHoldTimer = 0;
@@ -354,23 +354,23 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
     u32 v2 = b & 0x80000000;
     u32 v3 = b & 9;
     s32 v8;
-    UnkStruct_020986e0 *object;
+    ReactiveObject *object;
     u8 i;
     s32 horizontalDifference;
     b = b & 8;
     for (i = 0; i < 2; i++) {
-        object = (UnkStruct_020986e0 *) GetObjectBySlot(i);
+        object = (ReactiveObject *) GetObjectBySlot(i);
         if (object == 0) {
             continue;
         }
-        if (rectId != object->mUnk_2be) {
+        if (rectId != object->mContainingRectId) {
             if (gFollowLatch[i] != 0) {
                 SetSlotZoom(0x1000, i);
                 gFollowLatch[i] = 0;
             }
         } else {
             gFollowLatch[i] = 1;
-            objectX = object->mUnk_5c.x;
+            objectX = object->mPos.x;
             horizontalDifference = x - objectX;
             v8 = horizontalDifference < 0 ? -horizontalDifference : horizontalDifference;
             s32 zoom = data_ov000_020cadb4[i];
@@ -403,7 +403,7 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
                 v8 = -v8;
             }
             s32 newX = objectX + v8;
-            UnkStruct_02039208 *positionPointer = &object->mUnk_5c;
+            UnkStruct_02039208 *positionPointer = &object->mPos;
             UnkStruct_02039208 position(*positionPointer);
             if (v3 != 0) {
                 ApproachTargetValue(&gFollowX[i], b == 0 ? newX : position.x, 0x3000);

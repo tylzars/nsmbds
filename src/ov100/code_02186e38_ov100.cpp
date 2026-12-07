@@ -16,7 +16,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov100_02187084(void) {
+Process *func_ov100_02187084(void) {
     return new TriLift();
 }
 
@@ -43,8 +43,8 @@ s32 TriLift::TryInitOnCreate() {
 
 s32 TriLift::DrawObject() {
     if (mUnk_4a2 != 0) {
-        func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-        func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08 + 0x8000);
+        func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+        func_0204485c(&data_0208b6e8, mRotation.mUnk_08 + 0x8000);
         mTriLiftNsbmd.mUnk_60 = data_0208b6e8;
         mTriLiftNsbmd.DrawWithScale(&mScale);
     }

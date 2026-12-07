@@ -44,7 +44,7 @@ static inline Unk02189884Fn func_ov098_02188920_inline3() {
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_0201325c *CreateMHole(void) {
+Process *CreateMHole(void) {
     return new MHole();
 }
 
@@ -91,7 +91,7 @@ s32 MHole::ComputeContactKind() {
 }
 
 void MHole::StartSoundOnZeroCrossing() {
-    s32 currentOffset = mUnk_9c.mUnk_04 - 0xc000;
+    s32 currentOffset = mRotation.mUnk_04 - 0xc000;
     s32 prevOffset = mPrevPitch - 0xc000;
     s32 lowOffset;
     s32 highOffset;
@@ -110,7 +110,7 @@ void MHole::StartSoundOnZeroCrossing() {
             return;
         }
     }
-    StartSoundId(0xae, &mUnk_5c);
+    StartSoundId(0xae, &mPos);
 }
 
 BOOL MHole::AdvanceWaveOnContact(s32 a) {
@@ -140,7 +140,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                 mPitchOffset = MUL_FIXED12_ROUNDED(newAmplitude, data_02080304[(waveAngle >> 4) << 1]);
             }
         }
-        mUnk_9c.mUnk_04 = mPitchOffset + 0xc000;
+        mRotation.mUnk_04 = mPitchOffset + 0xc000;
         if (mHasPositiveContact != 0) {
             SetCurrentFunc(func_ov098_02188920_inline1(), 0);
         } else {
@@ -151,7 +151,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                         mWaveAngle = 0;
                         mWaveAmplitude = 0x3000;
                         mPitchOffset = 0;
-                        StartSoundId(0xad, &mUnk_5c);
+                        StartSoundId(0xad, &mPos);
                     }
                     mWasKindOneContact = 1;
                     break;
@@ -173,7 +173,7 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;
         mPitchOffset = (mPitchOffset & 0xffff) - 0x70000;
-        mPrevPitch = mUnk_9c.mUnk_04;
+        mPrevPitch = mRotation.mUnk_04;
         mTimer = 0x10;
     } else if (stepCopy != -1) {
         s32 pitchOffset = mPitchOffset;
@@ -186,9 +186,9 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
             pitchOffset = 0;
         }
         mPitchOffset = pitchOffset;
-        mUnk_9c.mUnk_04 = pitchOffset + 0xc000;
+        mRotation.mUnk_04 = pitchOffset + 0xc000;
         StartSoundOnZeroCrossing();
-        mPrevPitch = mUnk_9c.mUnk_04;
+        mPrevPitch = mRotation.mUnk_04;
         if (pitchOffset != 0) {
             u8 hasPositiveContact = 0;
             u8 hasFlaggedContact = 0;
@@ -218,7 +218,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;
         mPitchOffset = (mPitchOffset & 0xffff) + 0x20000;
-        mPrevPitch = mUnk_9c.mUnk_04;
+        mPrevPitch = mRotation.mUnk_04;
         mTimer = 0x10;
     } else if (stepCopy != -1) {
         s32 pitchOffset = mPitchOffset;
@@ -231,9 +231,9 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
             pitchOffset = 0;
         }
         mPitchOffset = pitchOffset;
-        mUnk_9c.mUnk_04 = pitchOffset + 0xc000;
+        mRotation.mUnk_04 = pitchOffset + 0xc000;
         StartSoundOnZeroCrossing();
-        mPrevPitch = mUnk_9c.mUnk_04;
+        mPrevPitch = mRotation.mUnk_04;
         if (pitchOffset != 0) {
             u8 hasPositiveContact = 0;
             u8 hasFlaggedContact = 0;
@@ -262,20 +262,20 @@ s32 MHole::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3b4 = 1;
-    mUnk_36c.mUnk_04 = 0x20;
-    mUnk_36c.mUnk_08 = 0x30;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_378.mUnk_04 = 0x20;
-    mUnk_378.mUnk_08 = 0x30;
+    mPendingReactions = 1;
+    mEndBoundsSize.mUnk_04 = 0x20;
+    mEndBoundsSize.mUnk_08 = 0x30;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0;
+    mViewBoundsSize.mUnk_04 = 0x20;
+    mViewBoundsSize.mUnk_08 = 0x30;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_9c.mUnk_04 = -0x4000;
+    mRotation.mUnk_04 = -0x4000;
     mBounds.SetupFromArgs(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
-    mUnk_120.func_ov000_020a47a0(this, &gMHoleColliderParams, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &gMHoleColliderParams, 0);
+    mCollider.func_ov000_020a46bc();
     mPitchOffset = 0;
     mWaveAngle = 0;
     mWaveAmplitude = 0;
@@ -283,7 +283,7 @@ s32 MHole::TryInitOnCreate() {
     mHasFlaggedContact = 0;
     mTimer = 0;
     mWasKindOneContact = 0;
-    mUnk_bc = 0;
+    mVerticalAcceleration = 0;
     mCurrentFunc = 0;
     SetCurrentFunc(func_ov098_02188920_inline4(), 0);
     return TRUE;
@@ -300,8 +300,8 @@ BOOL MHole::AdvanceNormalState() {
 }
 
 s32 MHole::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
     mModel.mUnk_60 = data_0208b6e8;
     mModel.DrawWithScale(&mScale);
     return TRUE;

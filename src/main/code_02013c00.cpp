@@ -16,7 +16,7 @@ const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
 u8 data_0203bd88[4] = {3, 4, 0, 0};
 
 static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
-    VEC_Add(a, &b->mUnk_cc, a);
+    VEC_Add(a, &b->mVelocity, a);
 }
 
 UnkStruct_020076ac::UnkStruct_020076ac() {}
@@ -62,7 +62,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         func_02013c00_inline(&v1, p);
     } else if (e == 0) {
         SlotPlayer *o = GetObjectBySlot(h);
-        UnkStruct_02039208 *q = &o->mUnk_5c;
+        UnkStruct_02039208 *q = &o->mPos;
         UnkStruct_02039208 t = *q;
 
         v1.x = h;
@@ -77,7 +77,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         func_02013c00_inline(&v1, p);
     } else if (e == 3 || e == 4) {
         SlotPlayer *o = GetObjectBySlot(h);
-        UnkStruct_02039208 *q = &o->mUnk_5c;
+        UnkStruct_02039208 *q = &o->mPos;
         UnkStruct_02039208 t = *q;
         s32 x = ((t.x - data_ov000_020cae1c[0] + 1) & -0x1000) + 0x8000;
         s32 y = -(t.y + data_ov000_020cad94[0]);

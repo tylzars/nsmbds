@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void);
-UnkStruct_0201325c *func_ov086_0217e324(void);
+Process *func_ov086_0217e324(void);

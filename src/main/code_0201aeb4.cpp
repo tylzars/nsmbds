@@ -30,7 +30,7 @@ UnkStruct_0201d9b8::~UnkStruct_0201d9b8() {}
 
 void UnkStruct_0201d9b8::InitOwner(UnkStruct_020a0edc *a, u8 b) {
     mOwner = a;
-    mPosition = &a->mUnk_5c;
+    mPosition = &a->mPos;
     mUnk_30 = b;
     mUnk_32 = 0;
     mPositionOnly = 0;
@@ -74,7 +74,7 @@ s32 UnkStruct_0201d9b8::func_0201d834(s32 a, s32 b, s32 c) {
             t = 0;
             if (f == 0) {
                 t = 1;
-            } else if (y->mUnk_04 != NULL && (f & y->mUnk_04->mUnk_11f) == 0) {
+            } else if (y->mUnk_04 != NULL && (f & y->mUnk_04->mGroupMask) == 0) {
                 t = 1;
             }
             if (t != 0) {
@@ -235,7 +235,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
     UnkStruct_020030d8 l;
     h = a->mUnk_4e;
     if (h & 0x200) {
-        t = mOwner->mUnk_11c == 1;
+        t = mOwner->mGroup == 1;
         if (t == 0) {
             return 0;
         }
@@ -285,7 +285,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             }
         } else if (h & 2 && mPositionOnly == 0) {
             if (v.y <= y1) {
-                if (mOwner->mUnk_6c.y >= a->mUnk_40) {
+                if (mOwner->mPrevPos.y >= a->mUnk_40) {
                     p = 1;
                 }
             }
@@ -293,7 +293,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             if (h & 8) {
                 c &= ~1;
             } else if (h & 4) {
-                if (a->mUnk_48 > mOwner->mUnk_cc.y) {
+                if (a->mUnk_48 > mOwner->mVelocity.y) {
                     c &= ~1;
                 }
             }
@@ -335,7 +335,7 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
     m = mPosition;
     h = a->mUnk_4e;
     if (h & 0x200) {
-        t = mOwner->mUnk_11c == 1;
+        t = mOwner->mGroup == 1;
         if (t == 0) {
             return 0;
         }
@@ -383,7 +383,7 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             }
         } else if (h & 2 && mPositionOnly == 0) {
             if (l1.mUnk_08 <= 0) {
-                if (mOwner->mUnk_6c.y >= a->mUnk_40) {
+                if (mOwner->mPrevPos.y >= a->mUnk_40) {
                     p = 1;
                 }
             }
@@ -391,12 +391,12 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             if (h & 8) {
                 c &= ~1;
             } else if (h & 4) {
-                if (a->mUnk_48 > mOwner->mUnk_cc.y) {
+                if (a->mUnk_48 > mOwner->mVelocity.y) {
                     c &= ~1;
                 }
             }
             if (c & 1) {
-                UnkStruct_020391e8 l2 = func_0200b2ac(mOwner->mUnk_6c.x - x1, mOwner->mUnk_6c.y - y1, n);
+                UnkStruct_020391e8 l2 = func_0200b2ac(mOwner->mPrevPos.x - x1, mOwner->mPrevPos.y - y1, n);
                 if (l2.mUnk_08 > -0x1000) {
                     c &= ~1;
                 }
@@ -529,7 +529,7 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
     s32 q;
 
     if (f & 0x200) {
-        if (!func_0201c39c_inline(mOwner->mUnk_11c)) {
+        if (!func_0201c39c_inline(mOwner->mGroup)) {
             return 0;
         }
     }
@@ -608,7 +608,7 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
     s32 q;
 
     if (f & 0x200) {
-        if (!func_0201c39c_inline(mOwner->mUnk_11c)) {
+        if (!func_0201c39c_inline(mOwner->mGroup)) {
             return 0;
         }
     }
@@ -905,7 +905,7 @@ void UnkStruct_020030e8::RefreshPointsFromOwner() {
     UnkStruct_02039208 *p;
 
     i = ((u16) mAngle >> 4) * 2;
-    p = &mUnk_04->mUnk_5c;
+    p = &mUnk_04->mPos;
     mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
     mUnk_38.mUnk_08 = mUnk_20.mUnk_08;
     s = data_02080304[i];
@@ -973,7 +973,7 @@ void UnkStruct_020030a4::RefreshPointsFromOwner() {
     s32 m;
     UnkStruct_02039208 *p;
 
-    p = &mUnk_04->mUnk_5c;
+    p = &mUnk_04->mPos;
     mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
     mUnk_38.mUnk_08 = mUnk_20.mUnk_08;
     m = p->x & data_02085aa4;
@@ -1020,7 +1020,7 @@ void UnkStruct_0201afec::RefreshPointsFromOwner() {
     UnkStruct_02039208 *p;
     s32 d;
 
-    p = &mUnk_04->mUnk_5c;
+    p = &mUnk_04->mPos;
     mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
     mUnk_38.mUnk_08 = mUnk_20.mUnk_08;
     mUnk_20.mUnk_04 = mUnk_58.mUnk_04 + p->x;
@@ -1088,7 +1088,7 @@ void UnkStruct_0201b074::RefreshPointsFromOwner() {
     p = mUnk_04;
     mUnk_38.mUnk_04 = mUnk_64.mUnk_04;
     mUnk_38.mUnk_08 = mUnk_64.mUnk_08;
-    r = &p->mUnk_5c;
+    r = &p->mPos;
     t = data_02080304;
     i = (u16) mAngle >> 4;
     s = t[i * 2];
@@ -1116,8 +1116,8 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
     Unk0200b2ac *q;
     s16 d;
     if (mUnk_51 == 1) {
-        l.mUnk_04 = mUnk_04->mUnk_5c.x - mUnk_04->mUnk_6c.x;
-        l.mUnk_08 = mUnk_04->mUnk_5c.y - mUnk_04->mUnk_6c.y;
+        l.mUnk_04 = mUnk_04->mPos.x - mUnk_04->mPrevPos.x;
+        l.mUnk_08 = mUnk_04->mPos.y - mUnk_04->mPrevPos.y;
         n = mUnk_10;
         while (n != 0) {
             if ((u8) (n->mUnk_32 & 4) == 0) {
@@ -1177,7 +1177,7 @@ BOOL UnkStruct_0201a544::func_0201aed8() {
                 mUnk_0c = p;
                 mUnk_08 = mUnk_0c;
                 mUnk_1b = 30;
-                p->mUnk_18 = mUnk_00->mUnk_b4;
+                p->mUnk_18 = mUnk_00->mMoveSpeed;
                 return TRUE;
             }
         }

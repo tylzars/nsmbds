@@ -29,8 +29,8 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov069_021762c8();
@@ -96,7 +96,7 @@ public:
 void func_ov069_02177a7c(UnkStruct_02178464 *a, SlotPlayer *b);
 void func_ov069_02177adc(UnkStruct_02178464 *a, SlotPlayer *b);
 BOOL func_ov069_021780e4();
-UnkStruct_0201325c *func_ov069_02178148();
+Process *func_ov069_02178148();
 
 extern Unk02178464Fn data_ov069_02178580;
 extern Unk02178464Fn data_ov069_02178588;

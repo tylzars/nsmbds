@@ -12,7 +12,7 @@ class Finger;
 
 typedef BOOL (Finger::*Unk02177be4Fn)(s32);
 
-class Finger : public UnkStruct_020986e0 {
+class Finger : public ReactiveObject {
 public:
     Finger();
     virtual ~Finger();
@@ -38,7 +38,7 @@ typedef BOOL (UnkStruct_02178264::*Unk02178264Fn)(s32);
 
 class UnkStruct_020a4820;
 
-class UnkStruct_02178264 : public UnkStruct_020986e0 {
+class UnkStruct_02178264 : public ReactiveObject {
 public:
     UnkStruct_02178264();
     virtual ~UnkStruct_02178264();
@@ -46,7 +46,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov071_02177cb0(s32 a);
     BOOL func_ov071_02177d48(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
@@ -72,7 +72,7 @@ typedef BOOL (Kabochan::*Unk02179894Fn)(s32);
 class UnkStruct_020a4820;
 
 // Kabochan: kabocha is Japanese for a pumpkin and chan is an affectionate suffix.
-class Kabochan : public UnkStruct_020986e0 {
+class Kabochan : public ReactiveObject {
 public:
     Kabochan() {}
     virtual ~Kabochan();
@@ -84,8 +84,8 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov071_02178824(s32 a);
     BOOL func_ov071_0217892c(s32 a);
     void func_ov071_02178534();
@@ -121,7 +121,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov071_02175cc4();
     BOOL func_ov071_02176184();
     BOOL func_ov071_02176298();
@@ -135,7 +135,7 @@ public:
     void func_ov071_02176e24();
     void func_ov071_02176ee4();
     BOOL func_ov071_02176fec();
-    BOOL func_ov071_0217707c(UnkStruct_020986e0 *a);
+    BOOL func_ov071_0217707c(ReactiveObject *a);
     BOOL func_ov071_021770a0();
     BOOL func_ov071_02177128();
     void func_ov071_02177194();

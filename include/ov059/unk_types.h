@@ -36,7 +36,7 @@ struct Unk0217472cA {
     /* 36 */ u8 pad_36[2];
 };
 
-class UnkStruct_0217472c : public UnkStruct_020986e0 {
+class UnkStruct_0217472c : public ReactiveObject {
 public:
     UnkStruct_0217472c() {}
     virtual ~UnkStruct_0217472c() {}
@@ -58,7 +58,7 @@ public:
     /* 498 */ Unk0217472cFn mCurrentFunc;
     /* 4a0 */ ObjCork *mUnk_4a0;
     /* 4a4 */ ObjBellows *mUnk_4a4;
-    /* 4a8 */ UnkStruct_020986e0 *mUnk_4a8;
+    /* 4a8 */ ReactiveObject *mUnk_4a8;
     /* 4ac */ s32 mUnk_4ac;
     /* 4b0 */ s32 mUnk_4b0;
     /* 4b4 */ s8 mCurrentFuncStep;
@@ -69,7 +69,7 @@ public:
     /* 4b9 */ u8 pad_4b9[3];
 };
 
-class ObjBellows : public UnkStruct_020986e0 {
+class ObjBellows : public ReactiveObject {
 public:
     ObjBellows() {}
     virtual ~ObjBellows() {}
@@ -102,7 +102,7 @@ public:
     /* 507 */ u8 pad_507;
 };
 
-class ObjCork : public UnkStruct_020986e0 {
+class ObjCork : public ReactiveObject {
 public:
     ObjCork() {}
     virtual ~ObjCork() {}

@@ -29,7 +29,7 @@ static inline BOOL func_ov013_0213a1f4_inline(BOOL (UnkStruct_0213b30c::**a)(s32
     return *a == *b;
 }
 
-UnkStruct_0201325c *func_ov013_0213b30c() {
+Process *func_ov013_0213b30c() {
     return new UnkStruct_0213b30c();
 }
 
@@ -66,9 +66,9 @@ BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if (mKind == 0x3ffff) {
-            UnkStruct_0201325c *foundObject = FindNextObjectOfKind(0x72, 0);
+            Process *foundObject = FindNextObjectOfKind(0x72, 0);
             if (foundObject != 0) {
-                mFoundParam = func_0204d6a8(foundObject->mUnk_04)->mUnk_08;
+                mFoundParam = func_0204d6a8(foundObject->mId)->mUnk_08;
                 mKind = mFoundParam & 0xf;
                 mUnk_484 = (mFoundParam >> 20) & 0xff;
             }
@@ -97,7 +97,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
         mTimerEndCount = 1;
         mTimer = 2;
         mFlagIndex = mUnk_33c - 1;
-        StartSoundId(8, &mUnk_5c);
+        StartSoundId(8, &mPos);
         mBounds.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, (void *) FlagContacted,
                                     (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -110,16 +110,16 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
             if (mTimerEndCount >= 2) {
                 func_ov000_020995a4(mFlagIndex & 0xff, 0, 1, 0, 0);
                 SetCurrentFunc(&UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep, 0);
-                UnkStruct_02039208 ownOffsetPoint(mUnk_5c);
+                UnkStruct_02039208 ownOffsetPoint(mPos);
                 ownOffsetPoint.x = ownOffsetPoint.x - 0x40000;
                 ownOffsetPoint.y = ownOffsetPoint.y - 0x40000;
                 {
                     UnkStruct_02039208 firstPointCopy = ownOffsetPoint;
                     func_0202004c(&firstPointCopy);
                 }
-                ownOffsetPoint.x = mUnk_5c.x;
-                ownOffsetPoint.y = mUnk_5c.y;
-                ownOffsetPoint.z = mUnk_5c.z;
+                ownOffsetPoint.x = mPos.x;
+                ownOffsetPoint.y = mPos.y;
+                ownOffsetPoint.z = mPos.z;
                 ownOffsetPoint.x = ownOffsetPoint.x + 0x4000;
                 {
                     UnkStruct_02039208 secondPointCopy = ownOffsetPoint;
@@ -163,15 +163,15 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
     if (step == 0) {
         mTimerEndCount = 0;
         mTimer = 10;
-        mLeftwardClearPos.x = mUnk_5c.x;
-        mLeftwardClearPos.y = mUnk_5c.y;
-        mLeftwardClearPos.z = mUnk_5c.z;
+        mLeftwardClearPos.x = mPos.x;
+        mLeftwardClearPos.y = mPos.y;
+        mLeftwardClearPos.z = mPos.z;
         mLeftwardClearPos.x = mLeftwardClearPos.x - 0x30000;
         if (mIsLeftwardRowAtOwnPos == 0) {
             mLeftwardClearPos.y = mLeftwardClearPos.y - 0x10000;
         }
         mStep = 0;
-        UnkStruct_02039208 *ownPosPtr = &mUnk_5c;
+        UnkStruct_02039208 *ownPosPtr = &mPos;
         mClearPos.x = ownPosPtr->x;
         mClearPos.y = ownPosPtr->y;
         mClearPos.z = ownPosPtr->z;
@@ -210,7 +210,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case 1:
                 if (GetDefeatProgress() == 2) {
                     if (mKind == 8) {
-                        UnkStruct_02039208 *firstFocusPlayerPosPtr = &GetObjectBySlot(0)->mUnk_5c;
+                        UnkStruct_02039208 *firstFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
                         UnkStruct_02039208 firstFocusPos;
                         firstFocusPos.x = firstFocusPlayerPosPtr->x;
                         firstFocusPos.y = firstFocusPlayerPosPtr->y;
@@ -257,7 +257,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         mStep = 4;
                     } else {
                         data_ov000_020cacf4 = 0x70000;
-                        UnkStruct_02039208 *secondFocusPlayerPosPtr = &GetObjectBySlot(0)->mUnk_5c;
+                        UnkStruct_02039208 *secondFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
                         UnkStruct_02039208 secondFocusPos;
                         secondFocusPos.x = secondFocusPlayerPosPtr->x;
                         secondFocusPos.y = secondFocusPlayerPosPtr->y;
@@ -292,7 +292,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                             break;
                         case 8: {
                             UnkStruct_02039208 *objectPosPtr =
-                                &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mUnk_5c;
+                                &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mPos;
                             mClearPos.x = objectPosPtr->x;
                             mClearPos.y = objectPosPtr->y;
                             mClearPos.z = objectPosPtr->z;
@@ -377,7 +377,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     UnkStruct_02039208 *laterObjectPosPtr =
-                        &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mUnk_5c;
+                        &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mPos;
                     mClearPos.x = laterObjectPosPtr->x;
                     mClearPos.y = laterObjectPosPtr->y;
                     mClearPos.z = laterObjectPosPtr->z;
@@ -409,7 +409,7 @@ BOOL UnkStruct_0213b30c::AdvanceNormalState() {
 
 s32 UnkStruct_0213b30c::TryInitOnCreate() {
     mIsLeftwardRowAtOwnPos = mUnk_08 & 1;
-    mUnk_5c.x = mUnk_5c.x + 0x8000;
+    mPos.x = mPos.x + 0x8000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -421,7 +421,7 @@ s32 UnkStruct_0213b30c::TryInitOnCreate() {
     mKind = 0x3ffff;
     SetCurrentFunc(&UnkStruct_0213b30c::AdvanceReadKindUntilContact, 0);
     mUnk_3e6 = 1;
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return 1;
 }
 
@@ -429,13 +429,13 @@ s32 UnkStruct_0213b30c::DrawObject() {
     RotationCenter drawOffset;
     BOOL (UnkStruct_0213b30c::*clearHandler)(s32) = &UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep;
     if (func_ov013_0213a1f4_inline(&mCurrentFunc, &clearHandler) == 0) {
-        UnkStruct_020391f8 angles = mUnk_9c;
+        UnkStruct_020391f8 angles = mRotation;
         UnkStruct_020391e8 scalePair;
         scalePair.mUnk_04 = 0x1000;
         scalePair.mUnk_08 = 0x1000;
         drawOffset.mUnk_00 = 0;
         drawOffset.mCenterY = -8;
-        AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mUnk_5c.x, mUnk_5c.y, 0, 0, 0,
+        AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mPos.x, mPos.y, 0, 0, 0,
                                   &scalePair, *(u16 *) &angles.mUnk_08, &drawOffset, 0);
     }
     return 1;

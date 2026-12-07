@@ -8,7 +8,7 @@
 #include "itcm/code_01ffef50.h"
 
 struct Unk020abcfc;
-class UnkStruct_020986e0;
+class ReactiveObject;
 struct Unk020abcfcF;
 struct Unk020a94c8D;
 
@@ -93,7 +93,7 @@ public:
     void func_ov000_020aab70();
     BOOL func_ov000_020aabe4(u32 a);
     u32 func_ov000_020aabfc(u32 a, u32 b);
-    void SetBoundsFromObject(UnkStruct_020986e0 *a, const Unk0216c014 *b, const Unk0216c014 *c, const Unk0216c014 *d,
+    void SetBoundsFromObject(ReactiveObject *a, const Unk0216c014 *b, const Unk0216c014 *c, const Unk0216c014 *d,
                              const Unk0216c014 *e);
     void SetBoundsFromPointers(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
                                const Unk0216c014 *e, const Unk0216c014 *f, const Unk0216c014 *g);
@@ -127,7 +127,7 @@ public:
     u32 func_ov000_020a8114(u32 b);
     u32 GetSecondTileType();
 
-    /* 04 */ UnkStruct_020986e0 *mOwner;
+    /* 04 */ ReactiveObject *mOwner;
     /* 08 */ const Unk0216c014 *mUnk_08;
     /* 0c */ const Unk0216c014 *mUnk_0c;
     /* 10 */ const Unk0216c014 *mUnk_10;

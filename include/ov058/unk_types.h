@@ -11,7 +11,7 @@ typedef BOOL (Togepuku::*Unk02173694Fn)();
 typedef BOOL (UnkStruct_021737bc::*Unk021737bcFn)();
 
 // Togepuku: toge is Japanese for a spike.
-class Togepuku : public UnkStruct_020986e0 {
+class Togepuku : public ReactiveObject {
 public:
     Togepuku() {}
     virtual ~Togepuku() {}
@@ -39,14 +39,14 @@ public:
     /* 4b7 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_021737bc : public UnkStruct_020986e0 {
+class UnkStruct_021737bc : public ReactiveObject {
 public:
     UnkStruct_021737bc() {}
     virtual ~UnkStruct_021737bc() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL func_ov058_021732d4();
-    s32 func_ov058_02173424(UnkStruct_020986e0 *a);
+    s32 func_ov058_02173424(ReactiveObject *a);
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk021737bcFn a);
 

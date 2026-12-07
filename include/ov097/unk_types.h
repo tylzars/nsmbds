@@ -36,7 +36,7 @@ struct Unk021885b0 {
 
 struct Unk021872d0A {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ UnkStruct_020986e0 *mUnk_04;
+    /* 04 */ ReactiveObject *mUnk_04;
     /* 08 */ u8 pad_08[0x10];
     /* 18 */ Unk020abcfcB *mUnk_18;
     /* 1c */ u8 pad_1c[0xc];
@@ -50,7 +50,7 @@ s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern UnkStruct_02039208 gDrawScale;
 
-class UnkStruct_02188844 : public UnkStruct_020986e0 {
+class UnkStruct_02188844 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02188844() {}
     virtual s32 TryInitOnCreate();
@@ -115,7 +115,7 @@ public:
     /* 18 */ TexParams mUnk_18[3];
 };
 
-class UnkStruct_02188984 : public UnkStruct_020986e0 {
+class UnkStruct_02188984 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02188984() {}
     virtual s32 TryInitOnCreate();
@@ -165,7 +165,7 @@ public:
     /* 22 */ u8 pad_22[2];
 };
 
-class UnkStruct_02188aac : public UnkStruct_020986e0 {
+class UnkStruct_02188aac : public ReactiveObject {
 public:
     virtual ~UnkStruct_02188aac() {}
     virtual s32 TryInitOnCreate();

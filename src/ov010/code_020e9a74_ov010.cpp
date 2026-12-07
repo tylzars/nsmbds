@@ -39,7 +39,7 @@ void RiderPlatform::UpdateAngleFromWave() {
     s16 amplitude = mWaveAmplitude;
     sineValue = data_02080304[((u16) waveAngle >> 4) * 2];
     sineValue = (s32) sineValue;
-    mUnk_9c.mUnk_08 = sineValue * amplitude >> 12;
+    mRotation.mUnk_08 = sineValue * amplitude >> 12;
     mWaveAngle = waveAngle + 0x1200;
     amplitude = amplitude - (s16) ((amplitude >> 2) + 4);
     if (amplitude < 0) {
@@ -58,15 +58,15 @@ s32 RiderPlatform::func_ov010_020e9d0c() {
 s32 RiderPlatform::AdvanceFallAndEndIfOutOfBounds() {
     if (mSecondCurrentFuncStep == 0) {
         mSecondCurrentFuncStep++;
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
-        mUnk_dc.x = 0;
-        mUnk_dc.y = -0x2800;
-        mUnk_dc.z = 0;
-        mUnk_bc = -0x200;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
+        mTargetVelocity.x = 0;
+        mTargetVelocity.y = -0x2800;
+        mTargetVelocity.z = 0;
+        mVerticalAcceleration = -0x200;
     } else if (mSecondCurrentFuncStep != -1) {
-        func_ov000_020a08a4();
+        AdvanceVelocityY();
         AdvancePositionByAngle();
         RequestEndIfOutOfBounds(0);
     }

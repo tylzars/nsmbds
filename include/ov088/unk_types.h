@@ -33,7 +33,7 @@ extern Unk02181f44Fn gStateAdvanceFuncsOv088[6];
 extern Unk0201bc50A data_ov088_02181f0c[2];
 extern const s16 data_ov088_02181cb4[2];
 
-class UnkStruct_02181f44 : public UnkStruct_020986e0 {
+class UnkStruct_02181f44 : public ReactiveObject {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
@@ -76,7 +76,7 @@ public:
     /* 569 */ u8 pad_569[3];
 };
 
-class Swing : public UnkStruct_020986e0 {
+class Swing : public ReactiveObject {
 public:
     virtual ~Swing() {}
     virtual s32 TryInitOnCreate();
@@ -145,7 +145,7 @@ public:
     /* 57 */ u8 pad_57;
 };
 
-class UnkStruct_021822f4 : public UnkStruct_020986e0 {
+class UnkStruct_021822f4 : public ReactiveObject {
 public:
     virtual ~UnkStruct_021822f4() {}
     virtual s32 TryInitOnCreate();
@@ -246,7 +246,7 @@ struct Unk0218258cA {
 };
 
 // WNegi: negi is Japanese for a green onion.
-class WNegi : public UnkStruct_020986e0 {
+class WNegi : public ReactiveObject {
 public:
     virtual ~WNegi() {}
     virtual s32 TryInitOnCreate();
@@ -262,8 +262,8 @@ public:
     void func_ov088_02181a40(u32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0218258cFnA a, s32 b);
-    void func_ov088_02181864(UnkStruct_020986e0 *b, Unk020abcfc *c);
-    void func_ov088_02181a00(UnkStruct_020986e0 *b);
+    void func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c);
+    void func_ov088_02181a00(ReactiveObject *b);
 
     /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
     /* 484 */ Unk0218258cA mUnk_484;

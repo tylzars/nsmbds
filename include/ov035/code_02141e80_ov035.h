@@ -14,7 +14,7 @@ typedef BOOL (Bakudan::*Unk02143c2cFn)(s32);
 
 class UnkStruct_020a4820;
 
-class BombMenbo : public UnkStruct_020986e0 {
+class BombMenbo : public ReactiveObject {
 public:
     BombMenbo() {}
     virtual ~BombMenbo() {}
@@ -33,8 +33,8 @@ public:
     virtual void func_v47();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    UnkStruct_020986e0 *func_ov035_021424fc(s32 *a, s32 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    ReactiveObject *func_ov035_021424fc(s32 *a, s32 *b);
     BOOL func_ov035_02142568();
     BOOL func_ov035_021427b8();
     BOOL func_ov035_02142944();
@@ -56,7 +56,7 @@ public:
 class UnkStruct_020a4820;
 
 // Bakudan is Japanese for a bomb.
-class Bakudan : public UnkStruct_020986e0 {
+class Bakudan : public ReactiveObject {
 public:
     Bakudan() {}
     virtual ~Bakudan() {}
@@ -70,8 +70,8 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     void func_ov035_02143428();
     void func_ov035_02143484();
@@ -93,9 +93,9 @@ public:
 };
 
 BOOL LoadBakudanFiles(void);
-UnkStruct_0201325c *func_ov035_021439bc(void);
+Process *func_ov035_021439bc(void);
 BOOL LoadBombMenboFiles(void);
-UnkStruct_0201325c *func_ov035_02143094(void);
+Process *func_ov035_02143094(void);
 
 extern const s32 data_ov035_02143a00[];
 extern const s32 data_ov035_02143a08[];

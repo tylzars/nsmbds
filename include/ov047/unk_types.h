@@ -23,7 +23,7 @@ public:
     virtual void UpdateSpeedAndVelocity(s32 *a);
 };
 
-class Dossy : public UnkStruct_020986e0 {
+class Dossy : public ReactiveObject {
 public:
     Dossy() {}
     virtual ~Dossy() {}

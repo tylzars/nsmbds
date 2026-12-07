@@ -15,8 +15,7 @@
 #include "code_02059220.h"
 #include "code_0205a094.h"
 
-Unk0204c9a4W data_ov054_02170084 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021629ac, 0x12e, 0x112},
-                                    LoadEfWaterFiles};
+Unk0204c9a4W data_ov054_02170084 = {{(Process * (*) (void) ) func_ov054_021629ac, 0x12e, 0x112}, LoadEfWaterFiles};
 
 EfWater *func_ov054_021629ac(void) {
     return new EfWater;
@@ -57,7 +56,7 @@ s32 EfWater::TryInitOnCreate() {
 }
 
 s32 EfWater::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mEfWaterNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mEfWaterNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;

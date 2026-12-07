@@ -25,7 +25,7 @@ static inline s8 *func_ov098_0218748c_inline(s16 i) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov098_021879e0(void) {
+Process *func_ov098_021879e0(void) {
     return new UnkStruct_02189604();
 }
 
@@ -74,7 +74,7 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Un
         self->mUnk_3dd = chainCount;
     }
     contactObject->mUnk_3b4 |= 0x80;
-    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mUnk_5c.x) & 0x80000000) >> 31;
+    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
 }
 
 void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
@@ -99,7 +99,7 @@ void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk
         return;
     }
     s8 contactSlot = contactObject->mUnk_11e;
-    u32 sideBit = ((contactObject->mUnk_60 - self->mUnk_5c.x) & 0x80000000) >> 31;
+    u32 sideBit = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     self->mSideContactSlots[contactSlot] = contactSlot;
     if (contactObject->mPower == 3) {
@@ -136,7 +136,7 @@ BOOL UnkStruct_02189604::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_02189604::CreateContentAndSetPointValue() {
-    UnkStruct_02039208 createPos(mUnk_5c.x, mUnk_5c.y, 0);
+    UnkStruct_02039208 createPos(mPos.x, mPos.y, 0);
     s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
     u32 contentFlags = 0x20000000;
     if (mContentKind == 0) {
@@ -175,9 +175,9 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
             contentObject->mUnk_5ca = 1;
         }
     }
-    s32 contentVertical = mUnk_5c.y - 0x8000 + mContentOffsetY;
+    s32 contentVertical = mPos.y - 0x8000 + mContentOffsetY;
     Unk021894a8B *targetObject = mContentObject;
-    targetObject->mUnk_60 = mUnk_5c.x;
+    targetObject->mUnk_60 = mPos.x;
     targetObject->mUnk_64 = contentVertical;
     targetObject->mUnk_68 = 0;
 }
@@ -185,7 +185,7 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
 void UnkStruct_02189604::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
     UnkStruct_020391e8 knockVector(
-        *func_ov098_0218748c_inline((vu8) ((slotObject->mUnk_5c.x - mUnk_5c.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
+        *func_ov098_0218748c_inline((vu8) ((slotObject->mPos.x - mPos.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
 
@@ -217,7 +217,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         mIsHidden = 1;
         mBounds.func_ov000_020ab350();
         SetCurrentFunc(&gStripBrokenFuncEntry);
-        func_ov000_0209eefc(mUnk_5c.x, mUnk_5c.y, breakCode, 0, 1, mStrikerSlot, gStripBreakValues[mIsUsed]);
+        func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gStripBreakValues[mIsUsed]);
         func_020200d4(mStrikerSlot, 10);
         return FALSE;
     }
@@ -258,7 +258,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         SetCurrentFunc(&gStripStruckFuncEntry);
         if (mUnk_2cd == 0) {
             mUnk_2cd = 0x10;
-            StartSoundId(0x70, &mUnk_5c);
+            StartSoundId(0x70, &mPos);
         }
         return TRUE;
     }
@@ -343,7 +343,7 @@ void UnkStruct_02189604::UpdateStripScaleState() {
     if (shouldStretch == 0) {
         return;
     }
-    mUnk_11d = 1;
+    mVisible = 1;
     mStripScale = 0x4800;
     mUnk_a78 = mStripScale;
     mUnk_a88 = 0;
@@ -386,10 +386,10 @@ s32 UnkStruct_02189604::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_02189604::TryInitOnCreate() {
-    mTilePos.mUnk_04 = mUnk_5c.x >> 12;
-    mTilePos.mUnk_08 = -(mUnk_5c.y >> 12);
-    mStartPos.mUnk_04 = mUnk_5c.x;
-    mStartPos.mUnk_08 = mUnk_5c.y;
+    mTilePos.mUnk_04 = mPos.x >> 12;
+    mTilePos.mUnk_08 = -(mPos.y >> 12);
+    mStartPos.mUnk_04 = mPos.x;
+    mStartPos.mUnk_08 = mPos.y;
     if (data_ov000_020cad40->IsTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
         return FALSE;
     }
@@ -418,13 +418,13 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     if (mUnk_a70 != 0) {
         stretchedCount = 0;
     }
-    mUnk_5c.y += 0x80000;
-    UnkStruct_02039208 stripPos(mUnk_5c.x, mUnk_5c.y + 0x8000, mUnk_5c.z);
+    mPos.y += 0x80000;
+    UnkStruct_02039208 stripPos(mPos.x, mPos.y + 0x8000, mPos.z);
     ((UnkStruct_020cc2e0B *) &mStrip)->InitAtPosition(&stripPos, 1);
     if (stretchedCount != 0) {
         mStripScale = 0x4800;
     } else {
-        mUnk_11d = 0;
+        mVisible = 0;
         mStripScale = 0x1000;
     }
     mUnk_a78 = mStripScale;
@@ -432,8 +432,8 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     UnkStruct_020391e8 endPoint;
     u16 endAngle;
     ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mUnk_04, &endPoint.mUnk_08, &endAngle, 0x1000);
-    mUnk_5c.x = endPoint.mUnk_04;
-    mUnk_5c.y = endPoint.mUnk_08;
+    mPos.x = endPoint.mUnk_04;
+    mPos.y = endPoint.mUnk_08;
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
@@ -441,7 +441,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mBounds.mUnk_60 = 0x80000;
     mBounds.mUnk_6b = 0x10;
     mBounds.func_ov000_020ab3b4();
-    mUnk_a5c = mUnk_5c.y;
+    mUnk_a5c = mPos.y;
     mUnk_a80 = 0;
     mUnk_a68 = 0;
     mStripOffsetTimer = 0;
@@ -452,12 +452,12 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mUnk_a88 = 0;
     mStrikeKind = 0;
     mUnk_3dd = 1;
-    mUnk_36c.mUnk_04 = 0xc0;
-    mUnk_36c.mUnk_08 = 0x100;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_378.mUnk_04 = 0;
-    mUnk_378.mUnk_08 = 0;
+    mEndBoundsSize.mUnk_04 = 0xc0;
+    mEndBoundsSize.mUnk_08 = 0x100;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0;
+    mViewBoundsSize.mUnk_04 = 0;
+    mViewBoundsSize.mUnk_08 = 0;
     if ((*data_ov000_020ca2ac & 2) != 0) {
         mIsUsed = 1;
     }
@@ -473,8 +473,8 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
     UnkStruct_020391e8 endPoint;
     u16 endAngle;
     ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mUnk_04, &endPoint.mUnk_08, &endAngle, 0x1000);
-    mUnk_5c.x = endPoint.mUnk_04;
-    mUnk_5c.y = endPoint.mUnk_08;
+    mPos.x = endPoint.mUnk_04;
+    mPos.y = endPoint.mUnk_08;
     AdvanceCurrentFuncOrDefault();
     UpdateStripScaleState();
     UpdateStripScaleThenEnd();
@@ -503,10 +503,10 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
 s32 UnkStruct_02189604::DrawObject() {
     ((UnkStruct_020cc2e0B *) &mStrip)->Draw();
     if (mIsHidden == 0) {
-        UnkStruct_02039208 drawPos = mUnk_5c;
-        UnkStruct_020391f8 drawAngles = mUnk_9c;
+        UnkStruct_02039208 drawPos = mPos;
+        UnkStruct_020391f8 drawAngles = mRotation;
         if (mIsUsed == 0) {
-            drawPos.y += 0x8000 - (data_02080304[(((u16) mUnk_9c.mUnk_04 >> 4) << 1) + 1] << 3);
+            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mUnk_04 >> 4) << 1) + 1] << 3);
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             mUnk_3f4.mUnk_60 = data_0208b6e8;

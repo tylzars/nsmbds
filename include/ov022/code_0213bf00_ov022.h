@@ -11,4 +11,4 @@ extern const s32 data_ov022_0213c4f8[4];
 extern Unk0213c55cFn data_ov022_0213c680;
 
 BOOL func_ov022_0213c45c(void);
-UnkStruct_0201325c *func_ov022_0213c490(void);
+Process *func_ov022_0213c490(void);

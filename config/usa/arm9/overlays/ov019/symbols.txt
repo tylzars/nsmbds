@@ -17,7 +17,7 @@ _ZN18UnkStruct_0213746c19func_ov019_021309b8Ev kind:function(arm,size=0x13c) add
 _ZN18UnkStruct_0213746c22ReactToGroundPoundDiveEv kind:function(arm,size=0x1b0) addr:0x02130af4
 _ZN18UnkStruct_0213746c19ReactToPlayerAttackEv kind:function(arm,size=0xd8) addr:0x02130ca4
 _ZN18UnkStruct_0213746c17ReactToProjectileEv kind:function(arm,size=0xa4) addr:0x02130d7c
-_ZN18UnkStruct_0213746c24ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x104) addr:0x02130e20
+_ZN18UnkStruct_0213746c24ResolveContactWithPlayerEP18UnkStruct_020a4820P14ReactiveObject kind:function(arm,size=0x104) addr:0x02130e20
 _ZN18UnkStruct_0213746c20StartPlayerStompJumpEP10SlotPlayeri kind:function(arm,size=0xd4) addr:0x02130f24
 _ZN18UnkStruct_0213746c19func_ov019_02130ff8Ei kind:function(arm,size=0x7c) addr:0x02130ff8
 _ZN18UnkStruct_0213746c7ReleaseEv kind:function(arm,size=0x78) addr:0x02131074
@@ -83,7 +83,7 @@ _ZN11Unk02136f1819func_ov019_02136f0cEv kind:function(arm,size=0xc) addr:0x02136
 _ZN11Unk02136f1819func_ov019_02136f18Ev kind:function(arm,size=0x14) addr:0x02136f18
 _ZN11Unk02136f1819func_ov019_02136f2cEii kind:function(arm,size=0xc) addr:0x02136f2c
 _ZN11Unk02136f1819func_ov019_02136f38Ei kind:function(arm,size=0x20) addr:0x02136f38
-_ZN11Unk02136f1819func_ov019_02136f58EP18UnkStruct_020986e0iiiia kind:function(arm,size=0xb4) addr:0x02136f58
+_ZN11Unk02136f1819func_ov019_02136f58EP14ReactiveObjectiiiia kind:function(arm,size=0xb4) addr:0x02136f58
 _ZN11Unk02136f18C1Ev kind:function(arm,size=0x4) addr:0x0213700c
 _Z19func_ov019_02137010v kind:function(arm,size=0x2c) addr:0x02137010
 data_ov019_0213703c kind:data(any) addr:0x0213703c

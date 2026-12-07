@@ -16,7 +16,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov100_02187abc(void) {
+Process *func_ov100_02187abc(void) {
     return new UnkStruct_02189664();
 }
 
@@ -53,9 +53,9 @@ void UnkStruct_02189664::AdvanceCurrentFunc(s32 a) {
 BOOL UnkStruct_02189664::func_ov100_021878ac(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_cc.x = 0;
-        mUnk_cc.y = 0;
-        mUnk_cc.z = 0;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVelocity.z = 0;
     } else if (mCurrentFuncStep != -1) {
         mUnk_56d--;
         if (mUnk_56d == 0) {
@@ -70,9 +70,9 @@ BOOL UnkStruct_02189664::func_ov100_02187814(s32 a) {
         mCurrentFuncStep++;
         mUnk_56e = 0x40;
     } else if (mCurrentFuncStep == -1) {
-        mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 & -0x8000;
+        mRotation.mUnk_08 = mRotation.mUnk_08 & -0x8000;
     } else {
-        mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + 0x200;
+        mRotation.mUnk_08 = mRotation.mUnk_08 + 0x200;
         mUnk_56e--;
         if (mUnk_56e == 0) {
             mUnk_56d = 0x60;
@@ -99,7 +99,7 @@ s32 UnkStruct_02189664::TryInitOnCreate() {
     mUnk_484[0].AddToList();
     mUnk_484[1].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, -0x8000, 0, 0);
     mUnk_484[1].AddToList();
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_08 = 0;
     mUnk_56d = 0x40;
     mCurrentFunc = 0;
     SetCurrentFunc(&UnkStruct_02189664::func_ov100_021878ac, 0);
@@ -108,7 +108,7 @@ s32 UnkStruct_02189664::TryInitOnCreate() {
 
 BOOL UnkStruct_02189664::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    u16 v1 = mUnk_9c.mUnk_08;
+    u16 v1 = mRotation.mUnk_08;
     mUnk_484[0].mAngle = v1;
     mUnk_484[1].mAngle = v1 + 0x8000;
     mUnk_484[0].RefreshPointsFromOwner();
@@ -118,8 +118,8 @@ BOOL UnkStruct_02189664::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02189664::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mScale);
     return TRUE;

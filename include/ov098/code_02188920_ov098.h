@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadMHoleNsbmd(void);
-UnkStruct_0201325c *CreateMHole(void);
+Process *CreateMHole(void);

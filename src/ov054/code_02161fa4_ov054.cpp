@@ -20,10 +20,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Unk0204c9a4W data_ov054_0216ff64 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021626cc, 0x9e, 0xba},
-                                    LoadSFlagNsbmdAndNsbca};
-Unk0204c9a4W data_ov054_0216ff58 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02162684, 0x9f, 0xbb},
-                                    LoadSFlagNsbmdAndNsbca};
+Unk0204c9a4W data_ov054_0216ff64 = {{(Process * (*) (void) ) func_ov054_021626cc, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
+Unk0204c9a4W data_ov054_0216ff58 = {{(Process * (*) (void) ) func_ov054_02162684, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -69,7 +67,7 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
         mUnk_40.x = v3;
         mUnk_40.y = v3;
         mUnk_40.z = v3;
-        mUnk_30.x = (v1->mUnk_5c.x & data_02085aa4) - 0x10000 - data_ov000_020cae1c[0];
+        mUnk_30.x = (v1->mPos.x & data_02085aa4) - 0x10000 - data_ov000_020cae1c[0];
         {
             UnkStruct_02039208 v4 = func_ov011_0212bbdc(v1);
             mUnk_30.y = v4.y + 0x8000 + data_ov000_020cad94[0];
@@ -124,10 +122,10 @@ BOOL UnkStruct_0216ff78::func_ov054_021622ac() {
         return 0;
     }
     u8 v1;
-    if (mUnk_0c == 0x9e) {
-        v1 = func_ov000_0209ac8c(this, &mUnk_5c);
+    if (mKindNumber == 0x9e) {
+        v1 = func_ov000_0209ac8c(this, &mPos);
     } else {
-        v1 = func_ov000_0209acd4(this, &mUnk_5c);
+        v1 = func_ov000_0209acd4(this, &mPos);
     }
     return v1 != mUnk_518;
 }
@@ -144,15 +142,15 @@ s32 UnkStruct_0216ff78::TryInitOnCreate() {
         mUnk_49c.RefreshProgressFromPosition();
         return 0;
     }
-    if (mUnk_0c == 0x9e) {
-        mUnk_518 = func_ov000_0209ac8c(this, &mUnk_5c);
+    if (mKindNumber == 0x9e) {
+        mUnk_518 = func_ov000_0209ac8c(this, &mPos);
         if ((mUnk_08 & 1) != 0) {
-            mUnk_5c.x += 0x8000;
+            mPos.x += 0x8000;
         }
     } else {
-        mUnk_518 = func_ov000_0209acd4(this, &mUnk_5c);
+        mUnk_518 = func_ov000_0209acd4(this, &mPos);
         if ((mUnk_08 & 1) != 0) {
-            mUnk_5c.y += 0x8000;
+            mPos.y += 0x8000;
         }
     }
     mUnk_519 = 0;
@@ -167,10 +165,10 @@ BOOL UnkStruct_0216ff78::AdvanceNormalState() {
             func_02006740();
             mUnk_49c.RefreshProgressFromPosition();
             mUnk_4bc.mUnk_56 = 1;
-            StartSoundId(0x13a, &v1->mUnk_5c);
+            StartSoundId(0x13a, &v1->mPos);
             mUnk_519 = 1;
-            mUnk_3e9 = 1;
-            mUnk_3e4 = 1;
+            mAlwaysInView = 1;
+            mDefeated = 1;
         } else {
             RequestEndIfOutOfBounds(0);
         }
@@ -189,7 +187,7 @@ s32 UnkStruct_0216ff78::DrawObject() {
 void UnkStruct_0216ff78::NotifyEndRequested() {}
 
 s32 UnkStruct_0216ff78::Release() {
-    if (mUnk_3e4 != 0) {
+    if (mDefeated != 0) {
         data_ov000_020cc0d4 = 1;
     }
     return 1;

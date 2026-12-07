@@ -22,7 +22,7 @@
 const s32 gCheckBitValues[4] = {1, 2, 3, 4};
 const u32 gCheckMaskBits[4] = {0x100, 0x200, 0x400, 0x800};
 
-UnkStruct_0201325c *func_ov005_020cccf0(void) {
+Process *func_ov005_020cccf0(void) {
     return new UnkStruct_020cccc8();
 }
 

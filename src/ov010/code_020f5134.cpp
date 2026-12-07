@@ -14,9 +14,9 @@ BOOL UnkStruct_021270c8::AdvanceNormalState() {
 s32 UnkStruct_021270c8::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 drawPos(mUnk_5c);
+    UnkStruct_02039208 drawPos(mPos);
     drawPos.x += mDrawOffsetX;
     drawPos.z += 0x1000;
-    DrawAtSnappedPos(&mPartQuadBar, &drawPos, mUnk_9c.mUnk_08);
+    DrawAtSnappedPos(&mPartQuadBar, &drawPos, mRotation.mUnk_08);
     return 1;
 }

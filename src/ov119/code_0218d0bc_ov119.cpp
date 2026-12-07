@@ -42,9 +42,9 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mUnk_43e = 0;
         }
     }
-    mUnk_5c.x = mUnk_424.x;
-    mUnk_5c.y = mUnk_424.y;
-    mUnk_5c.z = mUnk_424.z;
+    mPos.x = mUnk_424.x;
+    mPos.y = mUnk_424.y;
+    mPos.z = mUnk_424.z;
     mWaveAngle += mWaveAnglePerFrame;
     if (mWaveAngle < 0) {
         mWaveAngle = 0;
@@ -70,7 +70,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
             mSegmentPos[i].y = GetHomeY(mSegmentPos[i].x) + (mHeightHistory[v2] << 12);
         } else {
-            mSegmentPos[i].x = mUnk_5c.x;
+            mSegmentPos[i].x = mPos.x;
             mSegmentPos[i].y = mUnk_424.y + (mHeightHistory[v2] << 12);
         }
         if (mUnk_3513[i] & 0x10) {
@@ -103,7 +103,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mSegmentColliders[i].func_ov000_020a46bc();
         }
         {
-            UnkStruct_02039208 v3 = ComputeVectorDifference(&mSegmentPos[i], &mUnk_5c);
+            UnkStruct_02039208 v3 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
             mUnk_3034[i].x = v3.x;
             mUnk_3034[i].y = v3.y;
             mUnk_3034[i].z = v3.z;
@@ -114,7 +114,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mUnk_bdc[i].mUnk_58.mUnk_04 = v16;
             mUnk_bdc[i].mUnk_58.mUnk_08 = v15;
             for (v4 = mUnk_bdc[i].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-                UnkStruct_020986e0 *v5 = v4->mUnk_04;
+                ReactiveObject *v5 = v4->mUnk_04;
                 if (v5 != 0) {
                     s32 v6 = v2 - 8;
                     s32 v7 = v6;
@@ -123,7 +123,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                     if (v6 < 0) {
                         v7 = v6 + 232;
                     }
-                    BOOL v9 = v5->mUnk_11c == 1 ? TRUE : FALSE;
+                    BOOL v9 = v5->mGroup == 1 ? TRUE : FALSE;
                     if (v9) {
                         if (v8 == 2) {
                             s16 v10 = mHeightHistory[v7];
@@ -143,7 +143,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                             s16 v11 = mHeightHistory[v2];
                             if (v11 > v10) {
                                 if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                    v5->mUnk_cc.y = data_ov119_0218e0f0[v8];
+                                    v5->mVelocity.y = data_ov119_0218e0f0[v8];
                                 }
                             }
                             mUnk_bdc[i].mUnk_4e |= 0x40;
@@ -159,7 +159,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                 mUnk_bdc[29].mUnk_58.mUnk_04 = v18;
                 mUnk_bdc[29].mUnk_58.mUnk_08 = v17;
                 for (v4 = mUnk_bdc[29].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-                    UnkStruct_020986e0 *v5 = v4->mUnk_04;
+                    ReactiveObject *v5 = v4->mUnk_04;
                     if (v5 != 0) {
                         s32 v6 = v2 - 8;
                         s32 v7 = v6;
@@ -168,7 +168,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                         if (v6 < 0) {
                             v7 = v6 + 232;
                         }
-                        BOOL v9 = v5->mUnk_11c == 1 ? TRUE : FALSE;
+                        BOOL v9 = v5->mGroup == 1 ? TRUE : FALSE;
                         if (v9) {
                             if (v8 == 2) {
                                 s16 v10 = mHeightHistory[v7];
@@ -188,7 +188,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                                 s16 v11 = mHeightHistory[v2];
                                 if (v11 > v10) {
                                     if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
-                                        v5->mUnk_cc.y = data_ov119_0218e0f0[v8];
+                                        v5->mVelocity.y = data_ov119_0218e0f0[v8];
                                     }
                                 }
                                 mUnk_bdc[29].mUnk_4e |= 0x40;

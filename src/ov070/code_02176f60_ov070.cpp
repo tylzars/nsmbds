@@ -21,12 +21,12 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline BOOL func_ov070_0217707c_inline(UnkStruct_020986e0 *a) {
+static inline BOOL func_ov070_0217707c_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
-UnkStruct_0201325c *func_ov070_02177400(void) {
+Process *func_ov070_02177400(void) {
     return new KeronpaBody;
 }
 
@@ -49,8 +49,8 @@ s32 KeronpaBody::TryCreateModelsOrLocateTex() {
 }
 
 void KeronpaBody::func_ov070_02177314() {
-    CreateEmitterAt(0xac, &mUnk_5c);
-    CreateEmitterAt(0xad, &mUnk_5c);
+    CreateEmitterAt(0xac, &mPos);
+    CreateEmitterAt(0xad, &mPos);
     RequestEnd();
 }
 
@@ -58,28 +58,28 @@ s32 KeronpaBody::TryInitOnCreate() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_36c.mUnk_04 = 0x10;
-    mUnk_36c.mUnk_08 = 0x10;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_378.mUnk_04 = 0x10;
-    mUnk_378.mUnk_08 = 0x10;
-    mUnk_2c6 = 0x230;
+    mEndBoundsSize.mUnk_04 = 0x10;
+    mEndBoundsSize.mUnk_08 = 0x10;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0;
+    mViewBoundsSize.mUnk_04 = 0x10;
+    mViewBoundsSize.mUnk_08 = 0x10;
+    mFlags = 0x230;
     mUnk_2c8 = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_4a4 = 0x3000;
     func_ov070_02177108(0);
-    mUnk_cc.x = 0;
-    mUnk_cc.y = 0;
-    mUnk_cc.z = 0;
-    mUnk_dc.x = 0;
-    mUnk_dc.y = 0;
-    mUnk_dc.z = 0;
-    mUnk_bc = 0;
-    mUnk_120.func_ov000_020a47a0(this, &data_ov070_02177460, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mVelocity.x = 0;
+    mVelocity.y = 0;
+    mVelocity.z = 0;
+    mTargetVelocity.x = 0;
+    mTargetVelocity.y = 0;
+    mTargetVelocity.z = 0;
+    mVerticalAcceleration = 0;
+    mCollider.func_ov000_020a47a0(this, &data_ov070_02177460, 0);
+    mCollider.func_ov000_020a46bc();
     mUnk_4ac = 0;
     return TRUE;
 }
@@ -95,18 +95,18 @@ BOOL KeronpaBody::AdvanceNormalState() {
     mUnk_4a4 = v1;
     s32 v2 = MUL_FIXED12_ROUNDED(v1, mUnk_4a8);
     s32 v3 = MUL_FIXED12_ROUNDED(v1, mUnk_4aa);
-    mUnk_cc.x = v2;
-    mUnk_cc.y = v3;
-    mUnk_dc.x = v2;
-    mUnk_dc.y = v3;
-    func_ov000_020a0a70();
+    mVelocity.x = v2;
+    mVelocity.y = v3;
+    mTargetVelocity.x = v2;
+    mTargetVelocity.y = v3;
+    AdvancePosByVelocity();
     mUnk_4ac = mUnk_4ac + 1;
     *mKeronpaBodyNsbtp.mUnk_14 = (mUnk_4ac & 7) << 12;
     return TRUE;
 }
 
 s32 KeronpaBody::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
     mKeronpaBodyNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -118,7 +118,7 @@ void KeronpaBody::func_ov070_02177108(s32 a) {
     mUnk_4aa = data_02080304[v1 * 2];
 }
 
-void KeronpaBody::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void KeronpaBody::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     if (func_ov070_0217707c_inline(b)) {
         return;
     }

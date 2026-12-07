@@ -15,13 +15,13 @@ Unk021864e4Fn gStateAdvanceFuncsOv099[4] = {
     &UnkStruct_021864e4::func_ov099_021860a4, &UnkStruct_021864e4::func_ov099_0218602c,
     &UnkStruct_021864e4::func_ov099_02185fdc, &UnkStruct_021864e4::func_ov099_02185f5c};
 
-UnkStruct_0201325c *func_ov099_0218624c() {
+Process *func_ov099_0218624c() {
     return new UnkStruct_021864e4();
 }
 
 s32 UnkStruct_021864e4::TryInitOnCreate() {
     Unk021864e4A a = *(Unk021864e4A *) &mUnk_08;
-    mUnk_2bd = a.mUnk_00 >> 28 & 1;
+    mFacing = a.mUnk_00 >> 28 & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -49,7 +49,7 @@ s32 UnkStruct_021864e4::TryInitOnCreate() {
         SetState(0);
         data_ov000_020cac9c = data_ov000_020cac9c & ~mUnk_40d;
     }
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return 1;
 }
 

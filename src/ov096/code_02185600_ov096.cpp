@@ -6,7 +6,7 @@ Unk0204c9a4W data_ov096_02187ee0 = {{func_ov096_021859e0, 0xc5, 0xf3}, func_ov09
 
 UnkStruct_02185938::UnkStruct_02185938() {}
 
-UnkStruct_0201325c *func_ov096_021859e0(void) {
+Process *func_ov096_021859e0(void) {
     return new UnkStruct_02187ef4();
 }
 

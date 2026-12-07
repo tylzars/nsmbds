@@ -18,7 +18,7 @@
 
 inline UnkStruct_0201afec::~UnkStruct_0201afec() {}
 
-UnkStruct_0201325c *func_ov098_0218882c(void) {
+Process *func_ov098_0218882c(void) {
     return new UnkStruct_0218972c();
 }
 
@@ -26,7 +26,7 @@ s32 UnkStruct_0218972c::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_5c.z = 0x100000;
+    mPos.z = 0x100000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -72,7 +72,7 @@ s32 UnkStruct_0218972c::TryInitOnCreate() {
     mFirstSlotSag.func_0201dbcc(0x400, 0x140, mCurvePoints[1].mUnk_08, 0x7fffffff);
     mSecondSlotSag.func_0201dbcc(0x400, 0x140, mCurvePoints[2].mUnk_08, 0x7fffffff);
     mPrevContactSlots = 0;
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return TRUE;
 }
 
@@ -102,7 +102,7 @@ s32 UnkStruct_0218972c::DrawObject() {
     UnkStruct_02039208 drawPos;
     drawPos.x = mCurve.mUnk_20.mUnk_04;
     drawPos.y = mCurve.mUnk_20.mUnk_08 - 0x5000;
-    drawPos.z = mUnk_5c.z + 0x10000;
+    drawPos.z = mPos.z + 0x10000;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     mRopeEndNsbmd.mUnk_60 = data_0208b6e8;
     mRopeEndNsbmd.DrawWithScale(&mScale);
@@ -113,24 +113,24 @@ s32 UnkStruct_0218972c::DrawObject() {
     mRopeEndNsbmd.DrawWithScale(&mScale);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    drawPos.x = mUnk_5c.x;
-    drawPos.y = mUnk_5c.y;
-    drawPos.z = mUnk_5c.z;
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
     drawPos.y -= 0x2000;
     mRopeNsbtx.func_ov054_0215fed0(&drawPos);
     return TRUE;
 }
 
 BOOL UnkStruct_0218972c::AdvanceNormalState() {
-    UnkStruct_020986e0 *contactObjects[2];
+    ReactiveObject *contactObjects[2];
     s32 contactCount = 0;
     contactObjects[0] = 0;
     contactObjects[1] = 0;
     Unk0201b0e8B *contactNode = mCurve.mUnk_10;
     BOOL hasNoContact = TRUE;
     while (contactNode != 0) {
-        UnkStruct_020986e0 *contactObject = contactNode->mUnk_04;
-        BOOL isKindOne = contactObject->mUnk_11c == 1;
+        ReactiveObject *contactObject = contactNode->mUnk_04;
+        BOOL isKindOne = contactObject->mGroup == 1;
         if (isKindOne) {
             contactObjects[contactCount] = contactObject;
             contactCount++;
@@ -138,8 +138,8 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
         contactNode = contactNode->mUnk_0c;
     }
     if (contactCount == 2) {
-        if (contactObjects[0]->mUnk_5c.x > contactObjects[1]->mUnk_5c.x) {
-            UnkStruct_020986e0 *first = contactObjects[0];
+        if (contactObjects[0]->mPos.x > contactObjects[1]->mPos.x) {
+            ReactiveObject *first = contactObjects[0];
             contactObjects[0] = contactObjects[1];
             contactObjects[1] = first;
         }
@@ -151,15 +151,15 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
         hasNoContact = FALSE;
         for (; contactIndex < contactCount; contactIndex++) {
             s32 pointIndex = contactIndex + 1;
-            slot = contactObjects[contactIndex]->mUnk_11e;
+            slot = contactObjects[contactIndex]->mOwnerSlot;
             u8 slotBit = 1 << slot;
-            mCurvePoints[pointIndex].mUnk_04 = contactObjects[contactIndex]->mUnk_5c.x - mUnk_5c.x;
+            mCurvePoints[pointIndex].mUnk_04 = contactObjects[contactIndex]->mPos.x - mPos.x;
             slotMask |= slotBit;
             if ((mPrevContactSlots & slotBit) == 0) {
                 (&mFirstSlotSag)[slot].mUnk_00 =
-                    contactObjects[contactIndex]->mUnk_5c.y -
-                    (mUnk_5c.y + FX_Div(func_v20_inline(mCurvePoints[pointIndex].mUnk_04, mCurve.mUnk_2c.mUnk_08),
-                                        mCurve.mUnk_2c.mUnk_04));
+                    contactObjects[contactIndex]->mPos.y -
+                    (mPos.y + FX_Div(func_v20_inline(mCurvePoints[pointIndex].mUnk_04, mCurve.mUnk_2c.mUnk_08),
+                                     mCurve.mUnk_2c.mUnk_04));
             }
             s32 alongOffset = mCurvePoints[pointIndex].mUnk_04;
             s32 targetSag = -0x18000;

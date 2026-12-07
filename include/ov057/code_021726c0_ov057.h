@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 void LoadWPileNsbtx(void);
 BOOL LoadWPileNsbtxAndWanwanFiles(void);
-UnkStruct_0201325c *func_ov057_02173098(void);
+Process *func_ov057_02173098(void);
 BOOL LoadWanwanChainNsbmd(void);
 
 BOOL LoadWanwanFiles(void);

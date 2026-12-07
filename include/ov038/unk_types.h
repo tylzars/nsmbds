@@ -14,7 +14,7 @@ typedef BOOL (UnkStruct_021434a4::*Unk021434a4Fn)();
 
 class UnkStruct_020a4820;
 
-class Crow : public UnkStruct_020986e0 {
+class Crow : public ReactiveObject {
 public:
     Crow() {}
     virtual ~Crow() {}
@@ -26,7 +26,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov038_02142414();
     BOOL func_ov038_021425b4();
@@ -49,14 +49,14 @@ public:
     /* 4e7 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_021434a4 : public UnkStruct_020986e0 {
+class UnkStruct_021434a4 : public ReactiveObject {
 public:
     UnkStruct_021434a4() {}
     virtual ~UnkStruct_021434a4() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL func_ov038_02142f6c();
-    s32 func_ov038_021430a4(UnkStruct_020986e0 *a);
+    s32 func_ov038_021430a4(ReactiveObject *a);
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk021434a4Fn a);
 

@@ -35,4 +35,4 @@ public:
 
 UnkStruct_021291d0 *func_ov010_021213e0(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
-void FlagSameSlotContact(UnkStruct_021291d0 *owner, UnkStruct_020986e0 *other);
+void FlagSameSlotContact(UnkStruct_021291d0 *owner, ReactiveObject *other);

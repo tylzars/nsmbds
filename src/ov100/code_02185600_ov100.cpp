@@ -26,19 +26,19 @@ void UnkStruct_02188fe8::func_ov100_0218581c() {
 }
 
 s32 UnkStruct_02188fe8::TryInitOnCreate() {
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     mUnk_478 = 1;
     mUnk_468 = &data_ov100_02188e4c;
     mUnk_46c = 0;
     mUnk_479 = 0;
-    UnkStruct_020030d8 v1(mUnk_5c.x, mUnk_5c.y);
+    UnkStruct_020030d8 v1(mPos.x, mPos.y);
     mUnk_3f4.InitAtPosWithSpeed(&v1, 0, 0);
     return TRUE;
 }
 
-UnkStruct_020986e0 **UnkStruct_02188fe8::func_ov100_02185720() {
-    UnkStruct_020986e0 **v1 = mUnk_470;
-    UnkStruct_020986e0 **v7 = v1 + 2;
+ReactiveObject **UnkStruct_02188fe8::func_ov100_02185720() {
+    ReactiveObject **v1 = mUnk_470;
+    ReactiveObject **v7 = v1 + 2;
     do {
         *v1 = 0;
         v1++;
@@ -47,9 +47,9 @@ UnkStruct_020986e0 **UnkStruct_02188fe8::func_ov100_02185720() {
     UnkStruct_020030e8 *v3 = v2 + mUnk_468->mUnk_04;
     for (; v2 < v3; v2++) {
         for (Unk0201b0e8B *v4 = v2->mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-            UnkStruct_020986e0 *v5 = v4->mUnk_04;
-            if (v5->mUnk_11c == 1) {
-                u32 v6 = v5->mUnk_11e;
+            ReactiveObject *v5 = v4->mUnk_04;
+            if (v5->mGroup == 1) {
+                u32 v6 = v5->mOwnerSlot;
                 if (v6 < 2) {
                     mUnk_470[v6] = v5;
                 }
@@ -65,7 +65,7 @@ BOOL UnkStruct_02188fe8::AdvanceNormalState() {
     UnkStruct_020030e8 *v3 = v1 + mUnk_468->mUnk_04;
     for (; v1 < v3; v1++) {
         if (mUnk_479 != 0) {
-            s16 v4 = v2->mUnk_0c + mUnk_9c.mUnk_08;
+            s16 v4 = v2->mUnk_0c + mRotation.mUnk_08;
             if (v4 >= -0x3f00 && v4 <= 0x3f00) {
                 v1->AddToList();
                 v1->mAngle = v4;

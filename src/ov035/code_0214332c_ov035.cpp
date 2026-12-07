@@ -18,7 +18,7 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov035_021439bc(void) {
+Process *func_ov035_021439bc(void) {
     return new Bakudan;
 }
 
@@ -44,27 +44,27 @@ s32 Bakudan::TryCreateModelsOrLocateTex() {
     return TRUE;
 }
 
-void Bakudan::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
+void Bakudan::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {}
 
-void Bakudan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+void Bakudan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     if (func_ov000_02098a10_inline((SlotPlayer *) b)) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);
-    mUnk_3b4 = mUnk_3b4 | 0x2000;
+    mPendingReactions = mPendingReactions | 0x2000;
 }
 
 const Unk0216c014 data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
 Unk0204c9a4W data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
-    StartSoundId(0x70, &mUnk_5c);
+    StartSoundId(0x70, &mPos);
     func_ov035_02143428();
 }
 
 s32 Bakudan::ReactToHazard() {
-    mUnk_2bd = mUnk_3e2;
-    StartSoundId(0x70, &mUnk_5c);
+    mFacing = mHazardSide;
+    StartSoundId(0x70, &mPos);
     func_ov035_02143428();
 }
 
@@ -73,15 +73,15 @@ void Bakudan::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 }
 
 BOOL Bakudan::AdvanceDefeatedFlightState() {
-    if (mUnk_2bd != 0) {
-        mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + 0x300;
+    if (mFacing != 0) {
+        mRotation.mUnk_08 = mRotation.mUnk_08 + 0x300;
     } else {
-        mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 - 0x300;
+        mRotation.mUnk_08 = mRotation.mUnk_08 - 0x300;
     }
-    func_ov000_020a08a4();
-    func_ov000_020a0a70();
+    AdvanceVelocityY();
+    AdvancePosByVelocity();
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mUnk_2c6 & 2) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
     return TRUE;
 }
 
@@ -105,9 +105,9 @@ void Bakudan::AdvanceCurrentFunc(s32 a) {
 BOOL Bakudan::func_ov035_021434ac(s32 a) {
     if (mCurrentFuncStep == 0) {
         mBakudanNsbmdAndNsbca.func_02019440(0, 0, 0x1000, 0);
-        mUnk_cc.x = 0;
-        mUnk_cc.y = -0x3400;
-        mUnk_cc.z = 0;
+        mVelocity.x = 0;
+        mVelocity.y = -0x3400;
+        mVelocity.z = 0;
         mUnk_4cc = 0;
         mUnk_4cd = 0;
         mUnk_4ce = 0;
@@ -116,24 +116,24 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
         func_ov035_02143484();
         AdvancePositionByAngle();
         s32 v = data_ov000_020cae0c[gCurrentSlot];
-        if (mUnk_5c.y <= v) {
+        if (mPos.y <= v) {
             UnkStruct_02039208 b;
             if (mUnk_4cd == 0) {
-                s32 v2 = mUnk_5c.z;
-                s32 v1 = mUnk_5c.x;
+                s32 v2 = mPos.z;
+                s32 v1 = mPos.x;
                 b.x = v1;
                 b.y = v;
                 b.z = v2;
                 func_020221fc(b);
-                StartSoundId(0x173, &mUnk_5c);
-                func_ov054_021646e0(mUnk_5c.x, 1);
+                StartSoundId(0x173, &mPos);
+                func_ov054_021646e0(mPos.x, 1);
                 mUnk_4cd = 1;
             } else if (mUnk_4cd == 1) {
-                s32 t = mUnk_5c.y;
+                s32 t = mPos.y;
                 if (t <= v - 0x16a00) {
                     if (mUnk_4ce != 0) {
-                        s32 v4 = mUnk_5c.z;
-                        s32 v3 = mUnk_5c.x;
+                        s32 v4 = mPos.z;
+                        s32 v3 = mPos.x;
                         b.x = v3;
                         b.y = t + 0x8000;
                         b.z = v4;
@@ -144,7 +144,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
                 }
             }
         } else {
-            mUnk_5c.y = v;
+            mPos.y = v;
         }
         u32 r = mUnk_1d0.func_ov000_020a917c();
         if (r != 0 && (r & 0x10000000) == 0) {
@@ -157,7 +157,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
 }
 
 void Bakudan::func_ov035_02143484() {
-    UnkStruct_02039208 *p = &mUnk_cc;
+    UnkStruct_02039208 *p = &mVelocity;
     p->y = p->y + 0x400;
     if (p->y > -0xa00) {
         p->y = -0xa00;
@@ -166,7 +166,7 @@ void Bakudan::func_ov035_02143484() {
 
 void Bakudan::func_ov035_02143428() {
     UnkStruct_02039208 a;
-    UnkStruct_02039208 *p = &mUnk_5c;
+    UnkStruct_02039208 *p = &mPos;
     a.x = p->x;
     a.y = p->y;
     a.z = p->z;
@@ -179,21 +179,21 @@ s32 Bakudan::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_2c6 = 0x21;
+    mFlags = 0x21;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    StartSoundId(0x96, &mUnk_5c);
+    StartSoundId(0x96, &mPos);
     mUnk_1d0.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
     mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
-    mUnk_120.func_ov000_020a47a0(this, &data_ov035_02143a48, 0);
-    mUnk_120.func_ov000_020a46bc();
-    mUnk_36c.mUnk_04 = 0x10;
-    mUnk_36c.mUnk_08 = 0x10;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_378.mUnk_04 = 0x10;
-    mUnk_378.mUnk_08 = 0x10;
+    mCollider.func_ov000_020a47a0(this, &data_ov035_02143a48, 0);
+    mCollider.func_ov000_020a46bc();
+    mEndBoundsSize.mUnk_04 = 0x10;
+    mEndBoundsSize.mUnk_08 = 0x10;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0;
+    mViewBoundsSize.mUnk_04 = 0x10;
+    mViewBoundsSize.mUnk_08 = 0x10;
     SetCurrentFunc(&Bakudan::func_ov035_021434ac, 0);
     return TRUE;
 }
@@ -206,13 +206,13 @@ BOOL Bakudan::AdvanceNormalState() {
 }
 
 s32 Bakudan::TryPassDrawGate() {
-    mUnk_4ce = UnkStruct_020986e0::TryPassDrawGate();
+    mUnk_4ce = ReactiveObject::TryPassDrawGate();
     return mUnk_4ce;
 }
 
 s32 Bakudan::DrawObject() {
-    UnkStruct_02039208 a = mUnk_5c;
-    UnkStruct_020391f8 b = mUnk_9c;
+    UnkStruct_02039208 a = mPos;
+    UnkStruct_020391f8 b = mRotation;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
@@ -222,7 +222,7 @@ s32 Bakudan::DrawObject() {
 }
 
 void Bakudan::NotifyEndRequested() {
-    mUnk_120.func_ov000_020a4658();
+    mCollider.func_ov000_020a4658();
 }
 
 s32 Bakudan::Release() {

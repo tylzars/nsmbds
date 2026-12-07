@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadAJikuFilesAndResetNextZIndex(void);
-UnkStruct_0201325c *func_ov088_0217f384(void);
+Process *func_ov088_0217f384(void);

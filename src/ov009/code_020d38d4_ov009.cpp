@@ -42,7 +42,7 @@ static inline void func_ov009_020daaec_inline2(s32 a, const UnkStruct_02039208 &
 
 Unk0204c9a4V data_ov009_020daadc = {func_ov009_020d3d74, 0x143, 3};
 
-UnkStruct_0201325c *func_ov009_020d3d74(void) {
+Process *func_ov009_020d3d74(void) {
     return new UnkStruct_020daaec();
 }
 

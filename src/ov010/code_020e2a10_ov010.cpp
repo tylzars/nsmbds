@@ -32,7 +32,7 @@ static inline BOOL IsPlayerTiny(SlotPlayer *slotObject) {
 }
 
 static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotObject) {
-    return data_0208b350[slotObject->mUnk_11e] != 0;
+    return data_0208b350[slotObject->mOwnerSlot] != 0;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -320,7 +320,7 @@ BOOL Projectile::AdvanceSlotKind() {
                 UnkStruct_020a4820 *collider = (UnkStruct_020a4820 *) &gProjectileCollider;
                 SlotPlayer *hitObject = (SlotPlayer *) func_ov000_020a3d68(collider);
                 SlotPlayer *hitObjectForSlot = (SlotPlayer *) func_ov000_020a3d68(collider);
-                if (func_ov000_02098dd8(mPos.y, (UnkStruct_020a4820 *) collider, hitObjectForSlot->mUnk_11e) == 0) {
+                if (func_ov000_02098dd8(mPos.y, (UnkStruct_020a4820 *) collider, hitObjectForSlot->mOwnerSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(0x125, &mPos);
@@ -388,24 +388,24 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
     if ((u16) (other->mUnk_14.mUnk_14 & 2) == 0) {
         return;
     }
-    UnkStruct_020986e0 *selfOwner = (UnkStruct_020986e0 *) self->mUnk_04;
-    UnkStruct_020986e0 *otherOwner = (UnkStruct_020986e0 *) other->mUnk_04;
+    ReactiveObject *selfOwner = (ReactiveObject *) self->mUnk_04;
+    ReactiveObject *otherOwner = (ReactiveObject *) other->mUnk_04;
     self->mUnk_a6 = self->mUnk_a6 | 2;
-    if (otherOwner->mUnk_11c == 2) {
-        if ((otherOwner->mUnk_3b4 & 0x20) != 0) {
+    if (otherOwner->mGroup == 2) {
+        if ((otherOwner->mPendingReactions & 0x20) != 0) {
             return;
         }
-        otherOwner->mUnk_3ee = (u32) (selfOwner->mUnk_cc.x & 0x80000000) >> 31;
-        if (otherOwner->mUnk_340 != 5) {
-            otherOwner->func_ov000_020a0b5c(selfOwner->mUnk_11e);
+        otherOwner->mContactSide = (u32) (selfOwner->mVelocity.x & 0x80000000) >> 31;
+        if (otherOwner->mBehaviorState != 5) {
+            otherOwner->SetOwnerSlot(selfOwner->mOwnerSlot);
         }
-        otherOwner->mUnk_3b4 = otherOwner->mUnk_3b4 | 0x20;
-    } else if (otherOwner->mUnk_11c == 1) {
-        s8 otherSlot = otherOwner->mUnk_11e;
-        if (func_ov000_02098dd8(selfOwner->mUnk_5c.y, self, otherSlot) != 0) {
+        otherOwner->mPendingReactions = otherOwner->mPendingReactions | 0x20;
+    } else if (otherOwner->mGroup == 1) {
+        s8 otherSlot = otherOwner->mOwnerSlot;
+        if (func_ov000_02098dd8(selfOwner->mPos.y, self, otherSlot) != 0) {
             return;
         }
-        if (otherSlot == selfOwner->mUnk_11e) {
+        if (otherSlot == selfOwner->mOwnerSlot) {
             self->mUnk_a0 = self->mUnk_a0 & ~1;
             return;
         }
@@ -431,7 +431,8 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
             return;
         }
         UnkStruct_020391e8 horizontalVector;
-        horizontalVector.mUnk_04 = data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mUnk_cc.x & 0x80000000) >> 31)] * 0x1600;
+        horizontalVector.mUnk_04 =
+            data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mVelocity.x & 0x80000000) >> 31)] * 0x1600;
         horizontalVector.mUnk_08 = 0;
         slotObject->TryKnockBackLight(&horizontalVector);
     }
@@ -440,10 +441,10 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
 BOOL Projectile::TryContactForSlot() {
     SlotPlayer *slotObject = GetObjectBySlot(mKind);
     UnkStruct_020a4820 *collider = &gProjectileCollider;
-    data_ov000_020ca8b8->mUnk_cc.x = mVelocity.x;
-    data_ov000_020ca8b8->func_ov000_020a0b5c(mKind);
+    data_ov000_020ca8b8->mVelocity.x = mVelocity.x;
+    data_ov000_020ca8b8->SetOwnerSlot(mKind);
     collider->func_ov000_020a4714();
-    collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gSlotColliderParams, slotObject->mUnk_120.mUnk_a4, 0);
+    collider->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gSlotColliderParams, slotObject->mCollider.mUnk_a4, 0);
     if ((u16) (collider->mUnk_a0 & 0x331) != 0) {
         if ((u8) (collider->mUnk_a5 & 1) != 0) {
             StartSoundId(0x125, &mPos);
@@ -499,7 +500,7 @@ BOOL Projectile::AdvanceDiagonal() {
             UnkStruct_020a4820 *collider = &gProjectileCollider;
             SlotPlayer *hitObject = func_ov000_020a3d68(collider);
             SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
-            s32 hitSlot = hitObjectForSlot->mUnk_11e;
+            s32 hitSlot = hitObjectForSlot->mOwnerSlot;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
@@ -590,7 +591,7 @@ BOOL Projectile::AdvanceKindThree() {
             UnkStruct_020a4820 *collider = &gProjectileCollider;
             SlotPlayer *hitObject = func_ov000_020a3d68(collider);
             SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
-            s32 hitSlot = hitObjectForSlot->mUnk_11e;
+            s32 hitSlot = hitObjectForSlot->mOwnerSlot;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||

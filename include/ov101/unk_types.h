@@ -46,7 +46,7 @@ extern const s32 data_ov101_02187430[];
 extern const s16 data_ov101_02187438[];
 extern const Unk020a47a0 data_ov101_02187440;
 
-class UnkStruct_02185cd8 : public UnkStruct_020986e0 {
+class UnkStruct_02185cd8 : public ReactiveObject {
 public:
     UnkStruct_02185cd8();
     virtual ~UnkStruct_02185cd8();
@@ -72,7 +72,7 @@ public:
     /* 5ea */ u8 pad_5ea[2];
 };
 
-class UnkStruct_02186a00 : public UnkStruct_020986e0 {
+class UnkStruct_02186a00 : public ReactiveObject {
 public:
     UnkStruct_02186a00();
     virtual ~UnkStruct_02186a00();
@@ -109,7 +109,7 @@ public:
 };
 
 // ITekkyu: tekkyu is Japanese for an iron ball.
-class ITekkyu : public UnkStruct_020986e0 {
+class ITekkyu : public ReactiveObject {
 public:
     ITekkyu();
     virtual ~ITekkyu();

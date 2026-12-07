@@ -6,7 +6,7 @@
 #include "main/code_0200a234.h"
 #include "types.h"
 
-class UnkStruct_020cee6c : public UnkStruct_020986e0 {
+class UnkStruct_020cee6c : public ReactiveObject {
 public:
     UnkStruct_020cee6c() {}
     virtual ~UnkStruct_020cee6c() {}
@@ -98,11 +98,11 @@ public:
 };
 
 void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov010_020cf194(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
-void func_ov010_020cf0f0(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
-void func_ov010_020cf210(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
-void func_ov010_020cf290(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
-void func_ov010_020cf384(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
+void func_ov010_020cf194(UnkStruct_020cee6c *a, ReactiveObject *b);
+void func_ov010_020cf0f0(UnkStruct_020cee6c *a, ReactiveObject *b);
+void func_ov010_020cf210(UnkStruct_020cee6c *a, ReactiveObject *b);
+void func_ov010_020cf290(UnkStruct_020cee6c *a, ReactiveObject *b);
+void func_ov010_020cf384(UnkStruct_020cee6c *a, ReactiveObject *b);
 
 extern const s32 data_ov010_02121438[2];
 extern const Unk0216c014 data_ov010_02121440;

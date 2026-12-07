@@ -14,10 +14,10 @@
 #include "code_0205a094.h"
 
 static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
-    UnkStruct_02039208 *positionPtr = &object->mUnk_5c;
+    UnkStruct_02039208 *positionPtr = &object->mPos;
     UnkStruct_02039208 positionCopy = *positionPtr;
     positionCopy.y = newHeight;
-    object->mUnk_5c = positionCopy;
+    object->mPos = positionCopy;
 }
 
 static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
@@ -66,9 +66,9 @@ UnkStruct_02125484 *func_ov010_020daa04(void) {
     return new UnkStruct_02125484();
 }
 
-void RecordSlotAndStartTimer(RotatingPlatform *platform, UnkStruct_020986e0 *otherObject) {
-    if (func_ov010_020da9d0_inline(otherObject->mUnk_11c, 1)) {
-        s8 slotIndex = otherObject->mUnk_11e;
+void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject) {
+    if (func_ov010_020da9d0_inline(otherObject->mGroup, 1)) {
+        s8 slotIndex = otherObject->mOwnerSlot;
         platform->mSlotTimers[slotIndex] = 8;
         platform->mRecordedSlots[slotIndex] = slotIndex;
     }
@@ -105,13 +105,13 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
     UnkStruct_02039208 slotPositionCopy;
     if (mRecordedSlots[0] >= 0) {
         SlotPlayer *firstSlotObject = GetObjectBySlot(mRecordedSlots[0]);
-        UnkStruct_02039208 *firstSlotPosition = &firstSlotObject->mUnk_5c;
+        UnkStruct_02039208 *firstSlotPosition = &firstSlotObject->mPos;
         s32 firstHorizontalOffset = firstSlotPosition->x;
         slotPositionCopy.x = firstHorizontalOffset;
         slotPositionCopy.y = firstSlotPosition->y;
         slotPositionCopy.z = firstSlotPosition->z;
         s32 firstAnglePerCall;
-        s32 firstPlatformHorizontal = mUnk_5c.x;
+        s32 firstPlatformHorizontal = mPos.x;
         firstAnglePerCall = mAnglePerCall;
         firstHorizontalOffset = firstHorizontalOffset - firstPlatformHorizontal;
         s32 firstSineAngle;
@@ -138,13 +138,13 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
     }
     if (mRecordedSlots[1] >= 0) {
         SlotPlayer *secondSlotObject = GetObjectBySlot(mRecordedSlots[1]);
-        UnkStruct_02039208 *secondSlotPosition = &secondSlotObject->mUnk_5c;
+        UnkStruct_02039208 *secondSlotPosition = &secondSlotObject->mPos;
         s32 secondHorizontalOffset = secondSlotPosition->x;
         slotPositionCopy.x = secondHorizontalOffset;
         slotPositionCopy.y = secondSlotPosition->y;
         slotPositionCopy.z = secondSlotPosition->z;
         s32 secondAnglePerCall;
-        s32 secondPlatformHorizontal = mUnk_5c.x;
+        s32 secondPlatformHorizontal = mPos.x;
         secondAnglePerCall = mAnglePerCall;
         secondHorizontalOffset = secondHorizontalOffset - secondPlatformHorizontal;
         s32 secondSineAngle;
@@ -193,7 +193,7 @@ void RotatingPlatform::AdvanceAngle() {
         if (mAnglePerCallRamp >= 0x40) {
             mAnglePerCallRamp = 0x40;
         }
-        mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + mAnglePerCall;
+        mRotation.mUnk_06 = mRotation.mUnk_06 + mAnglePerCall;
         mAnglePerCall = mAnglePerCall + mAnglePerCallRamp;
         if ((u32) mAnglePerCall >= 0xc00) {
             mAnglePerCall = 0xc00;
@@ -208,11 +208,11 @@ void RotatingPlatform::AdvanceAngle() {
             mAnglePerCall = 0x3aa;
         }
         if (reachedMinimum != 0) {
-            if (AdvanceAngleToTarget(&mUnk_9c.mUnk_06, gQuarterRotation.mUnk_06, mAnglePerCall) != 0) {
+            if (AdvanceAngleToTarget(&mRotation.mUnk_06, gQuarterRotation.mUnk_06, mAnglePerCall) != 0) {
                 mAngleToTargetPending = 0;
             }
         } else {
-            mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + mAnglePerCall;
+            mRotation.mUnk_06 = mRotation.mUnk_06 + mAnglePerCall;
         }
     } else {
         mAnglePerCallRamp = 0;
@@ -221,7 +221,7 @@ void RotatingPlatform::AdvanceAngle() {
         } else {
             mAnglePerCall = 0x2aa;
         }
-        mUnk_9c.mUnk_06 = gQuarterRotation.mUnk_06;
+        mRotation.mUnk_06 = gQuarterRotation.mUnk_06;
     }
 }
 
@@ -239,7 +239,7 @@ void RotatingPlatform::AdvanceNodeOffsetAndBounds() {
         if (loweredAmount < 0) {
             loweredAmount = -loweredAmount;
         }
-        s32 riderTopY = mUnk_5c.y + (0x1d000 - loweredAmount);
+        s32 riderTopY = mPos.y + (0x1d000 - loweredAmount);
         if (mRecordedSlots[0] != -1) {
             func_ov010_020da410_inline(GetObjectBySlot(mRecordedSlots[0]), riderTopY);
         }
@@ -314,7 +314,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
     SetRenderObjectCallback(WriteNodeTranslation);
     SetCallbackUser(this);
-    mUnk_5c.y -= 0xc000;
+    mPos.y -= 0xc000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -336,16 +336,16 @@ s32 RotatingPlatform::TryInitOnCreate() {
     u8 flagNumber = data_ov000_020ca2a4.mUnk_00b[0];
     if (flagNumber != 0) {
         if ((gFlags & ((u64) 1 << (flagNumber - 1))) == 0) {
-            mUnk_11d = 0;
+            mVisible = 0;
             mBounds.func_ov000_020ab350();
         } else {
             mBounds.func_ov000_020ab3b4();
-            mUnk_11d = 1;
+            mVisible = 1;
         }
     }
-    mUnk_9c.mUnk_04 = 0;
-    mUnk_9c.mUnk_06 = 0;
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0;
+    mRotation.mUnk_08 = 0;
     mRecordedSlots[0] = -1;
     mRecordedSlots[1] = -1;
     mSlotTimers[0] = 0;
@@ -354,7 +354,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mAngleToTargetPending = 0;
     mNodeOffsetY = 0;
     mUnk_3dd = 1;
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     mAnglePerCallRamp = 0;
     mUnk_484.mUnk_04 = 0;
     mUnk_484.mUnk_08 = 0x8000;
@@ -379,12 +379,12 @@ BOOL RotatingPlatform::AdvanceNormalState() {
     enabled = 1;
     if (mUnk_33c != 0) {
         if ((gFlags & ((u64) enabled << (mUnk_33c - 1))) == 0) {
-            mUnk_11d = 0;
+            mVisible = 0;
             enabled = 0;
             mBounds.func_ov000_020ab350();
         } else {
             mBounds.func_ov000_020ab3b4();
-            mUnk_11d = enabled;
+            mVisible = enabled;
         }
     }
     if (enabled != 0) {

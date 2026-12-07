@@ -141,7 +141,7 @@ struct Unk020b2408D {
     /* 0x08 */ s32 mUnk_08;
 };
 
-class TileMapView : public UnkStruct_0203bce0 {
+class TileMapView : public EndOnFailedCreateProcess {
 public:
     TileMapView();
     virtual ~TileMapView() {}

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadTogepukuFiles(void);
-UnkStruct_0201325c *func_ov058_02173184(void);
+Process *func_ov058_02173184(void);

@@ -40,7 +40,7 @@ void func_ov009_020d8870(s32 *a, s32 b, s16 c) {
     *a = *a + MUL_FIXED12_ROUNDED(v1, b);
 }
 
-UnkStruct_0201325c *func_ov009_020d8848(void) {
+Process *func_ov009_020d8848(void) {
     return new Kinoji();
 }
 

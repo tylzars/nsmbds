@@ -4,7 +4,7 @@
 
 struct OamSourceEntry;
 class UnkStruct_020031f0;
-class UnkStruct_0201325c;
+class Process;
 
 struct Unk0215c7b4 {
     /* 00 */ s32 mUnk_00;
@@ -32,6 +32,6 @@ extern OamSourceEntry *data_ov052_0215c634[2];
 
 BOOL func_ov052_0215acf4(s32 a);
 void func_ov052_02159370(s32 a, UnkStruct_020031f0 *b);
-UnkStruct_0201325c *func_ov052_02159388(void);
+Process *func_ov052_02159388(void);
 void func_ov052_021594c4(void);
 void func_ov052_02159508(void);

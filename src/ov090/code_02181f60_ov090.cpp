@@ -194,7 +194,7 @@ static inline s32 func_ov090_021830a4_inline(const s32 &a) {
     return (a >> 1) + 0xe000;
 }
 
-UnkStruct_0201325c *func_ov090_021832bc(void) {
+Process *func_ov090_021832bc(void) {
     return new UnkStruct_02185244;
 }
 
@@ -252,9 +252,9 @@ void UnkStruct_02185244::func_ov090_021830a4() {
 }
 
 BOOL UnkStruct_02185244::func_ov090_0218306c(Unk0201b0e8B *a) {
-    UnkStruct_020986e0 *v1 = a->mUnk_04;
-    if (func_ov090_0218306c_inline(v1->mUnk_11c, 2)) {
-        return func_ov090_0218306c_inline(v1->mUnk_340, 9);
+    ReactiveObject *v1 = a->mUnk_04;
+    if (func_ov090_0218306c_inline(v1->mGroup, 2)) {
+        return func_ov090_0218306c_inline(v1->mBehaviorState, 9);
     }
     return FALSE;
 }
@@ -312,7 +312,7 @@ BOOL UnkStruct_02185244::func_ov090_02182a90() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        StartSoundId(0x12e, &mUnk_5c);
+        StartSoundId(0x12e, &mPos);
     } else if (v1 == -1) {
         mUnk_708 = -0x8000;
         mTimer = 16;
@@ -388,7 +388,7 @@ BOOL UnkStruct_02185244::func_ov090_02182840() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        StartSoundId(0x12d, &mUnk_5c);
+        StartSoundId(0x12d, &mPos);
     } else if (v1 == -1) {
         mUnk_708 = 0;
         mTimer = 16;
@@ -506,12 +506,12 @@ s32 UnkStruct_02185244::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     s32 v2 = (v1 & 7) + 2;
     v2 = v2 << 16;
-    mUnk_6d8.x = mUnk_5c.x;
-    mUnk_6d8.y = mUnk_5c.y;
-    mUnk_6d8.z = mUnk_5c.z;
-    mUnk_5c.y = mUnk_5c.y - v2;
+    mUnk_6d8.x = mPos.x;
+    mUnk_6d8.y = mPos.y;
+    mUnk_6d8.z = mPos.z;
+    mPos.y = mPos.y - v2;
     mUnk_700 = 0x8000;
-    mUnk_544.func_ov090_0217e7ec(&mUnk_5c, v2, 0x20000);
+    mUnk_544.func_ov090_0217e7ec(&mPos, v2, 0x20000);
     mUnk_6f0 = data_ov090_02184bf8[(v1 & 0x100) >> 8];
     UnkStruct_020030e8 *v4 = mUnk_3f4;
     mUnk_704 = v2;

@@ -122,7 +122,7 @@ OamSourceEntry *data_ov052_0215bbf8[3] = {data_ov052_0215bba4, data_ov052_0215bc
 extern "C" const u8 data_ov052_0215af18[4] = {0xa0, 0x40, 0x20, 0x60};
 extern "C" const u8 data_ov052_0215af1c[8] = {0x6, 0x7, 0x8, 0x9, 0x8, 0x7, 0x0, 0x0};
 
-UnkStruct_0201325c *func_ov052_02157088(void) {
+Process *func_ov052_02157088(void) {
     return new UnkStruct_02155d64();
 }
 

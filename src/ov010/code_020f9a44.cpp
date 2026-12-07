@@ -49,24 +49,24 @@ void RefreshPathOffsetsAndTotal(void) {
     gPathTotalLength = runningOffset;
 }
 
-void PathProgressTracker::InitForOwner(UnkStruct_020986e0 *owner) {
+void PathProgressTracker::InitForOwner(ReactiveObject *owner) {
     mOwner = owner;
     mRectId = 0xff;
     mProgress = 0;
-    if (mOwner->mUnk_11e < 0) {
+    if (mOwner->mOwnerSlot < 0) {
         return;
     }
     RefreshSlotProgress();
 }
 
 void PathProgressTracker::RefreshSlotProgress() {
-    mProgress = ComputeProgress(mOwner->mUnk_2be);
-    gSlotProgress[mOwner->mUnk_11e] = mProgress;
+    mProgress = ComputeProgress(mOwner->mContainingRectId);
+    gSlotProgress[mOwner->mOwnerSlot] = mProgress;
 }
 
 void PathProgressTracker::AddProgressMarker(s32 recompute) {
     if (recompute != 0) {
-        mProgress = ComputeProgress(func_0201f000(&mOwner->mUnk_5c));
+        mProgress = ComputeProgress(func_0201f000(&mOwner->mPos));
     }
     s32 count = gProgressMarkerCount;
     if (count < 19) {
@@ -77,7 +77,7 @@ void PathProgressTracker::AddProgressMarker(s32 recompute) {
 
 void PathProgressTracker::RefreshProgressMarker(s32 recompute) {
     if (recompute != 0) {
-        mProgress = ComputeProgress(func_0201f000(&mOwner->mUnk_5c));
+        mProgress = ComputeProgress(func_0201f000(&mOwner->mPos));
     }
     gProgressMarkerValue = mProgress;
     gProgressMarkerPresent = 1;
@@ -89,7 +89,7 @@ void PathProgressTracker::ClearProgressMarker() {
 }
 
 void PathProgressTracker::RefreshProgressFromPosition() {
-    mProgress = ComputeProgress(func_0201f000(&mOwner->mUnk_5c));
+    mProgress = ComputeProgress(func_0201f000(&mOwner->mPos));
     data_02085ab8 = mProgress;
 }
 
@@ -117,7 +117,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
         }
         if (mPath != 0) {
             mPathStartOffset = gPathEntries[pathId - 1].mStartOffset;
-            mSegmentIndex = mPath->GetNearestPointIndex(&mOwner->mUnk_5c);
+            mSegmentIndex = mPath->GetNearestPointIndex(&mOwner->mPos);
             mPointCount = mPath->mPointCount;
             if (mPointCount != 0) {
                 progress = FX_Div(mPathStartOffset + mPath->ComputeLengthToPoint(mSegmentIndex), gPathTotalLength);
@@ -137,11 +137,11 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
         while (1) {
             points = (PathPoint *) data_0208b168[11] + mPath->mFirstPointIndex;
             point = points + mSegmentIndex;
-            maskedX = mOwner->mUnk_5c.x & data_02085aa4;
+            maskedX = mOwner->mPos.x & data_02085aa4;
             maskedX = (u32) maskedX;
             pointX = *((volatile s16 *) (&points[mSegmentIndex].mX));
             localOffset.mUnk_04 = maskedX - (pointX << 12);
-            localOffset.mUnk_08 = mOwner->mUnk_5c.y + (ReadPointY(point) << 12);
+            localOffset.mUnk_08 = mOwner->mPos.y + (ReadPointY(point) << 12);
             localOffset = func_0200b2ac(localOffset.mUnk_04, localOffset.mUnk_08, mSegmentAngle);
             if (localOffset.mUnk_04 < 0) {
                 localOffset.mUnk_04 = 0;

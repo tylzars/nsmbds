@@ -38,7 +38,7 @@ public:
     void AdvanceFogTable();
     BOOL func_ov014_02131650();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
@@ -155,7 +155,7 @@ extern const Unk0216c014 data_ov014_02132f84;
 extern const Unk0216c014 data_ov014_02132f74;
 
 s32 LoadKoopaKeyNsbmd(void);
-UnkStruct_0201325c *func_ov014_02132e94(void);
+Process *func_ov014_02132e94(void);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void RequestEdgeZoom(s32 a);
 

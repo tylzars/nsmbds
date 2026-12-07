@@ -221,13 +221,13 @@ void UnkStruct_021891cc::func_ov100_02186820() {
 
 void UnkStruct_021891cc::func_ov100_0218678c() {
     TileFollower *v8 = &mUnk_3f4;
-    mUnk_5c.x = mUnk_47c.x;
-    mUnk_5c.y = mUnk_47c.y;
-    mUnk_5c.z = mUnk_47c.z;
-    mUnk_9c.mUnk_08 = 0;
+    mPos.x = mUnk_47c.x;
+    mPos.y = mUnk_47c.y;
+    mPos.z = mUnk_47c.z;
+    mRotation.mUnk_08 = 0;
     mUnk_4a1 = 0;
     {
-        UnkStruct_020030d8 v1(mUnk_5c.x, mUnk_5c.y);
+        UnkStruct_020030d8 v1(mPos.x, mPos.y);
         v8->InitAtPosWithSpeed(&v1, 0, 1);
     }
     if (mUnk_49e != 0) {
@@ -244,11 +244,11 @@ void UnkStruct_021891cc::func_ov100_02186778() {
 
 s32 UnkStruct_021891cc::func_ov100_02186728() {
     s32 v1 = 0;
-    UnkStruct_020986e0 **v2 = func_ov100_02185720();
-    UnkStruct_020986e0 **v3 = v2 + 2;
+    ReactiveObject **v2 = func_ov100_02185720();
+    ReactiveObject **v3 = v2 + 2;
     do {
         if (*v2 != 0) {
-            if ((*v2)->mUnk_5c.x - mUnk_5c.x < 0) {
+            if ((*v2)->mPos.x - mPos.x < 0) {
                 v1 += 8;
             } else {
                 v1 -= 8;
@@ -285,7 +285,7 @@ BOOL UnkStruct_021891cc::func_ov100_021865f4(s32 a) {
         if (v2 != 0) {
             SetCurrentFunc(func_ov100_02185a80_inline2(), 0);
         } else {
-            mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_494;
+            mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_494;
         }
     }
     func_ov100_02186820();
@@ -348,12 +348,12 @@ BOOL UnkStruct_021891cc::func_ov100_0218636c(s32 a) {
         if (v2 != 0) {
             SetCurrentFunc(func_ov100_02185a80_inline6(), 0);
         } else {
-            mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_494;
+            mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_494;
             const Unk02188e4cB *v3 = mUnk_468->mUnk_00 + mUnk_4a1;
             u16 v4 = v3->mUnk_0c;
-            s16 v5 = v4 - mUnk_9c.mUnk_08;
+            s16 v5 = v4 - mRotation.mUnk_08;
             if (v5 <= 0) {
-                mUnk_9c.mUnk_08 = v4;
+                mRotation.mUnk_08 = v4;
                 SetCurrentFunc(func_ov100_02185a80_inline7(), 0);
             } else {
                 func_ov100_02186820();
@@ -419,12 +419,12 @@ BOOL UnkStruct_021891cc::func_ov100_021860f4(s32 a) {
         if (v3 != 0) {
             SetCurrentFunc(func_ov100_02185a80_inline11(), 0);
         } else {
-            mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_494;
+            mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_494;
             const Unk02188e4cB *v4 = mUnk_468->mUnk_00 + mUnk_4a1;
             u16 v5 = v4->mUnk_0c;
-            s16 v6 = v5 - mUnk_9c.mUnk_08;
+            s16 v6 = v5 - mRotation.mUnk_08;
             if (v6 >= 0) {
-                mUnk_9c.mUnk_08 = v5;
+                mRotation.mUnk_08 = v5;
                 SetCurrentFunc(func_ov100_02185a80_inline12(), 0);
             } else {
                 func_ov100_02186820();
@@ -479,7 +479,7 @@ BOOL UnkStruct_021891cc::func_ov100_02185f20(s32 a) {
             } else if (mUnk_494 > 0xa0) {
                 mUnk_494 = 0xa0;
             }
-            mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_494;
+            mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_494;
         }
     }
     func_ov100_02186820();
@@ -495,11 +495,11 @@ s32 UnkStruct_021891cc::TryInitOnCreate() {
     mScale.z = 0x1000;
     func_ov100_021869dc();
     u32 v1 = mUnk_08;
-    mUnk_5c.y = mUnk_5c.y - (((v1 & 0x10000000) >> 28) << 15);
-    mUnk_47c.x = mUnk_5c.x;
-    mUnk_47c.y = mUnk_5c.y;
-    mUnk_47c.z = mUnk_5c.z;
-    mUnk_9c.mUnk_08 = 0;
+    mPos.y = mPos.y - (((v1 & 0x10000000) >> 28) << 15);
+    mUnk_47c.x = mPos.x;
+    mUnk_47c.y = mPos.y;
+    mUnk_47c.z = mPos.z;
+    mRotation.mUnk_08 = 0;
     u8 v2 = data_ov000_020ca2cc.mUnk_00 != 0;
     mUnk_49d = v2;
     u32 v9 = (v1 & 0x100000) >> 20;
@@ -588,8 +588,8 @@ BOOL UnkStruct_021891cc::AdvanceNormalState() {
     v2->AdvanceUnlessStopped();
     {
         UnkStruct_020030d8 v1 = v2->GetPos();
-        mUnk_5c.x = v1.mUnk_04;
-        mUnk_5c.y = v1.mUnk_08;
+        mPos.x = v1.mUnk_04;
+        mPos.y = v1.mUnk_08;
     }
     func_ov100_021868f8();
     return UnkStruct_02188fe8::AdvanceNormalState();

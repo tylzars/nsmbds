@@ -14,7 +14,7 @@
 const s32 gFallPitchPerCall[8] = {-0x680, 0x600, -0x580, 0x780, 0x700, -0x800, 0x500, -0x880};
 const s32 gFallStartVelocityY[8] = {0x2000, 0x2400, 0x2800, 0x2c00, 0x3000, 0x3400, 0x3800, 0x3c00};
 
-UnkStruct_0201325c *CreateObjRotCannon() {
+Process *CreateObjRotCannon() {
     return new ObjRotCannon();
 }
 
@@ -55,7 +55,7 @@ void ObjRotCannon::AdvanceCurrentFunc(s32 segmentIndex) {
 BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
     s8 *stepPtr = &mCurrentFuncSteps[segmentIndex];
     if (*stepPtr == 0) {
-        u8 facingBit = (mUnk_2bd & (1 << segmentIndex)) >> segmentIndex;
+        u8 facingBit = (mFacing & (1 << segmentIndex)) >> segmentIndex;
         mYawAngles[segmentIndex] = gObjRotCannonYawByFacing[facingBit];
         u8 followerBit = (mFollowerMask & (1 << segmentIndex)) >> segmentIndex;
         if (followerBit == 0) {
@@ -99,13 +99,13 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
             mShotTimers[segmentIndex]--;
             if (mShotTimers[segmentIndex] == 0) {
                 UnkStruct_02039208 shotPosition;
-                shotPosition.x = mUnk_5c.x;
+                shotPosition.x = mPos.x;
                 s32 verticalOffset = (segmentIndex << 16) + 0x8000;
-                shotPosition.y = mUnk_5c.y + verticalOffset;
+                shotPosition.y = mPos.y + verticalOffset;
                 shotPosition.z = 0;
                 if (shotPosition.y < -(data_ov000_020cad94[0] - 0x8000) &&
                     -(data_ov000_020cad94[0] + data_ov000_020cad8c[0] + 0x8000) < shotPosition.y) {
-                    u8 shotFacingBit = (mUnk_2bd & segmentBit) >> segmentIndex;
+                    u8 shotFacingBit = (mFacing & segmentBit) >> segmentIndex;
                     TryCreateSmallShotBelowCount(&shotPosition, (shotFacingBit << 4) | 1, 10);
                 }
             }
@@ -125,11 +125,11 @@ Unk0204c9a4W gObjRotCannonRecord = {{CreateObjRotCannon, 0x106, 0x23}, ObjRotCan
 BOOL ObjRotCannon::AdvanceFlipFacingAndRotate(s32 segmentIndex) {
     s8 *stepPtr = &mCurrentFuncSteps[segmentIndex];
     if (*stepPtr == 0) {
-        u8 facingBit = (mUnk_2bd & (1 << segmentIndex)) >> segmentIndex;
-        mUnk_2bd = (mUnk_2bd & ~(1 << segmentIndex)) | ((u8) (facingBit ^ 1) << segmentIndex);
+        u8 facingBit = (mFacing & (1 << segmentIndex)) >> segmentIndex;
+        mFacing = (mFacing & ~(1 << segmentIndex)) | ((u8) (facingBit ^ 1) << segmentIndex);
         *stepPtr = *stepPtr + 1;
     } else if (*stepPtr != -1) {
-        u8 facingBitNow = (mUnk_2bd & (1 << segmentIndex)) >> segmentIndex;
+        u8 facingBitNow = (mFacing & (1 << segmentIndex)) >> segmentIndex;
         s32 segmentBit = 1 << segmentIndex;
         if (mYawAngles[segmentIndex] == gObjRotCannonYawByFacing[facingBitNow]) {
             if (mHasPlayerContact == 0) {
@@ -152,9 +152,9 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
             mBounds.func_ov000_020ab350();
             func_020200d4(0, 100);
         }
-        mUnk_3e4 = mUnk_3e4 | (u8) (1 << segmentIndex);
-        s32 startHeight = mUnk_5c.y + (segmentIndex << 16);
-        mFallPositions[segmentIndex].x = mUnk_5c.x;
+        mDefeated = mDefeated | (u8) (1 << segmentIndex);
+        s32 startHeight = mPos.y + (segmentIndex << 16);
+        mFallPositions[segmentIndex].x = mPos.x;
         mFallPositions[segmentIndex].y = startHeight;
         mFallPositions[segmentIndex].z = 0x180000;
         velocityIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) << 3) >> 15;
@@ -162,7 +162,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
         mFallVelocities[segmentIndex].x = gFallStartVelocityX[segmentIndex] + ((randomMultiple >> 15) << 8);
         mFallVelocities[segmentIndex].y = gFallStartVelocityY[velocityIndex];
         mFallVelocities[segmentIndex].z = 0;
-        StartSoundId(0x171, &mUnk_5c);
+        StartSoundId(0x171, &mPos);
         *stepPtr = *stepPtr + 1;
     } else if (*stepPtr != -1) {
         mFallVelocities[segmentIndex].y -= 0x380;
@@ -189,7 +189,7 @@ const s32 gFallYawPerCall[8] = {0x80, 0x90, 0xd0, -0xe0, 0x70, 0xa0, -0xb0, 0xc0
 s32 ObjRotCannon::TryInitOnCreate() {
     mSegmentCount = ((mUnk_08 & 0x70000) >> 16) + 1;
     mFollowerMask = (mUnk_08 & 0xff00) >> 8;
-    mUnk_2bd = mUnk_08;
+    mFacing = mUnk_08;
     s32 segmentIndex;
     if (mUnk_08 & 0x10000000) {
         u8 randomBit = (AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15;
@@ -214,12 +214,12 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_36c.mUnk_04 = 0x10;
-    mUnk_36c.mUnk_08 = 0x80;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0x40;
-    mUnk_378.mUnk_04 = 0x18;
-    mUnk_378.mUnk_08 = 0x80;
+    mEndBoundsSize.mUnk_04 = 0x10;
+    mEndBoundsSize.mUnk_08 = 0x80;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0x40;
+    mViewBoundsSize.mUnk_04 = 0x18;
+    mViewBoundsSize.mUnk_08 = 0x80;
     mBoundsRecord.mUnk_00 = -0x8000;
     mBoundsRecord.mUnk_04 = mSegmentCount << 16;
     mBoundsRecord.mUnk_08 = 0x8000;
@@ -240,7 +240,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
             segmentIndex++;
         } while (segmentIndex < mSegmentCount);
     }
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     return 1;
 }
 
@@ -253,7 +253,7 @@ void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject)
     if ((data_ov000_020ca8d0 & 1) != 0) {
         return;
     }
-    BOOL isPlayer = touchingObject->mUnk_11c == 1;
+    BOOL isPlayer = touchingObject->mGroup == 1;
     if (isPlayer == 0) {
         return;
     }
@@ -275,7 +275,7 @@ void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject) {
     if ((data_ov000_020ca8d0 & 1) != 0) {
         return;
     }
-    BOOL isPlayer = touchingObject->mUnk_11c == 1;
+    BOOL isPlayer = touchingObject->mGroup == 1;
     if (isPlayer == 0) {
         return;
     }
@@ -297,7 +297,7 @@ BOOL ObjRotCannon::AdvanceNormalState() {
     }
     mHasPlayerContact = 0;
     mBounds.func_ov000_020ab2cc();
-    if (mUnk_3e4 != 0) {
+    if (mDefeated != 0) {
         if (mBelowScreenMask == mSegmentMask) {
             RequestEndAndAdjustEntry(1);
         }
@@ -311,7 +311,7 @@ s32 ObjRotCannon::DrawObject() {
     UnkStruct_02039208 drawPosition;
     UnkStruct_020391f8 drawAngles;
     s32 segmentIndex;
-    if (mUnk_3e4 != 0) {
+    if (mDefeated != 0) {
         for (segmentIndex = 0; segmentIndex < mSegmentCount; segmentIndex++) {
             s32 segmentBit = 1 << segmentIndex;
             if ((mBelowScreenMask & (u8) segmentBit) == 0) {
@@ -336,10 +336,10 @@ s32 ObjRotCannon::DrawObject() {
             }
         }
     } else {
-        drawPosition.x = mUnk_5c.x;
-        drawPosition.z = mUnk_5c.z;
+        drawPosition.x = mPos.x;
+        drawPosition.z = mPos.z;
         for (segmentIndex = 0; segmentIndex < mSegmentCount; segmentIndex++) {
-            drawPosition.y = mUnk_5c.y + (segmentIndex << 16);
+            drawPosition.y = mPos.y + (segmentIndex << 16);
             drawAngles.mUnk_06 = mYawAngles[segmentIndex];
             drawAngles.mUnk_04 = 0;
             drawAngles.mUnk_08 = 0;
@@ -362,10 +362,10 @@ s32 ObjRotCannon::Release() {
 }
 
 BOOL ObjRotCannon::IsOutsideView() {
-    if (mUnk_3e4 != 0) {
+    if (mDefeated != 0) {
         return 0;
     }
-    return UnkStruct_020986e0::IsOutsideView();
+    return ReactiveObject::IsOutsideView();
 }
 
 inline ObjRotCannon::~ObjRotCannon() {}

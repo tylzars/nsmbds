@@ -33,7 +33,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 Unk0204c9a4W data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};
 
-UnkStruct_0201325c *func_ov088_0217f384(void) {
+Process *func_ov088_0217f384(void) {
     return new AJiku();
 }
 
@@ -56,11 +56,11 @@ void AJiku::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
     DrawAtFourOffsets();
     {
-        UnkStruct_02039208 v1 = mUnk_5c;
+        UnkStruct_02039208 v1 = mPos;
         v1.z = v1.z - 0x400;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
-    func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
+    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
     mAJikuNsbmd.mUnk_60 = data_0208b6e8;
     mAJikuNsbmd.DrawWithScale(&mScale);
 }
@@ -113,7 +113,7 @@ void AJiku::DrawAtFourOffsets() {
     UnkStruct_020030e8 *record = mUnk_4c8;
     UnkStruct_020030e8 *recordsEnd = record + 4;
     do {
-        UnkStruct_02039208 position = mUnk_5c;
+        UnkStruct_02039208 position = mPos;
         position.x = position.x + record->mUnk_58.mUnk_04;
         position.y = position.y + record->mUnk_58.mUnk_08;
         position.x = position.x & -0x1000;
@@ -126,7 +126,7 @@ void AJiku::DrawAtFourOffsets() {
 }
 
 void AJiku::func_ov088_0217eee8() {
-    s32 v1 = mUnk_9c.mUnk_08;
+    s32 v1 = mRotation.mUnk_08;
     UnkStruct_020030e8 *v2 = mUnk_4c8;
     UnkStruct_020030e8 *v3 = v2 + 4;
     do {
@@ -176,14 +176,14 @@ BOOL AJiku::func_ov088_0217ed20(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_9c.mUnk_08 = 0;
+        mRotation.mUnk_08 = 0;
         func_ov088_0217ee80();
         mUnk_4b8 = &AJiku::FlushBufferAndDrawWithModel;
     } else if (v1 != -1) {
         if (mUnk_688 != 0 && (gFlags & mUnk_334) == 0) {
             SetCurrentFunc(&AJiku::func_ov088_0217ede8, 0);
         } else {
-            mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_68c;
+            mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_68c;
             func_ov088_0217eee8();
         }
     }
@@ -203,7 +203,7 @@ s32 AJiku::TryInitOnCreate() {
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_08 = 0;
     func_ov088_0217f0e4();
     func_ov088_0217eee8();
     u32 v1 = mUnk_08;

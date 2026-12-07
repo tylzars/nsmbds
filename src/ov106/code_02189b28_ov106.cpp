@@ -29,7 +29,7 @@ static const s32 data_ov106_unused[2] = {0, 0};
 
 Unk0204c9a4W data_ov106_0218ad60 = {{func_ov106_0218ac64, 0xac, 0xd3}, LoadSPulleyFilesAndResetNextZIndex};
 
-UnkStruct_0201325c *func_ov106_0218ac64(void) {
+Process *func_ov106_0218ac64(void) {
     return new SPulley();
 }
 
@@ -48,16 +48,16 @@ s32 SPulley::TryCreateModelsOrLocateTex() {
 }
 
 void SPulley::DrawModelAtTwoPositions() {
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     UnkStruct_02019948 *v2 = &mSPulleyNsbmd;
     v1.y = v1.y + 0x4000;
     v1.z = v1.z - 0x400;
-    v1.x = mUnk_5c.x + 0x4000;
+    v1.x = mPos.x + 0x4000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, mUnk_4d4);
     v2->mUnk_60 = data_0208b6e8;
     v2->DrawWithScale(&mScale);
-    v1.x = mUnk_5c.x + mUnk_4c0 - 0x4000;
+    v1.x = mPos.x + mUnk_4c0 - 0x4000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, mUnk_4d4);
     v2->mUnk_60 = data_0208b6e8;
@@ -73,13 +73,13 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     s32 v8;
     s32 v6;
     s32 v3;
-    s32 v1 = mUnk_5c.x;
-    s32 v2 = mUnk_5c.y;
-    v3 = mUnk_4c8 + (mUnk_5c.y - mUnk_4c4);
+    s32 v1 = mPos.x;
+    s32 v2 = mPos.y;
+    v3 = mUnk_4c8 + (mPos.y - mUnk_4c4);
     v8 = v1 + 0x4000;
     s32 v4 = -(mUnk_4c8 + 0x4000);
     v6 = v1 + mUnk_4c0;
-    s32 v5 = mUnk_5c.z;
+    s32 v5 = mPos.z;
     reg_G3_MTX_PUSH = 0;
     {
         UnkStruct_02039208 v7;
@@ -141,14 +141,14 @@ void SPulley::func_ov106_0218a7d0() {
 }
 
 void SPulley::func_ov106_0218a6e8() {
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     PlatformRef *v2 = mUnk_4a4;
-    v1.y = mUnk_5c.y;
+    v1.y = mPos.y;
     v1.y = v1.y - mUnk_4c8;
     v1.y = v1.y - 0x8000;
     v2[0].SetPlatform((WavePlatform *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
     v1.x = v1.x + mUnk_4c0;
-    v1.y = mUnk_4c8 + (mUnk_5c.y - mUnk_4c4);
+    v1.y = mUnk_4c8 + (mPos.y - mUnk_4c4);
     v1.y = v1.y - 0x8000;
     v2[1].SetPlatform((WavePlatform *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
 }
@@ -162,8 +162,8 @@ void SPulley::func_ov106_0218a6a8() {
 }
 
 void SPulley::func_ov106_0218a654() {
-    mUnk_4a4[0].SetPlatformY(mUnk_5c.y - mUnk_4c8 - 0x8000);
-    mUnk_4a4[1].SetPlatformY(mUnk_4c8 + (mUnk_5c.y - mUnk_4c4) - 0x8000);
+    mUnk_4a4[0].SetPlatformY(mPos.y - mUnk_4c8 - 0x8000);
+    mUnk_4a4[1].SetPlatformY(mUnk_4c8 + (mPos.y - mUnk_4c4) - 0x8000);
 }
 
 void SPulley::func_ov106_0218a614() {
@@ -312,7 +312,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
                 v3 = v1 & 1;
             }
             if (v4 != 0) {
-                UnkStruct_02039208 v5(mUnk_5c);
+                UnkStruct_02039208 v5(mPos);
                 v5.x = v5.x + (mUnk_4c0 >> 1);
                 StartSoundIdUnlessRunning(9, &v5);
             }
@@ -333,7 +333,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
                                 mUnk_4ac.x = v9->x;
                                 mUnk_4ac.y = v9->y;
                                 mUnk_4ac.z = v9->z;
-                                mUnk_4ac.func_ov128_020c0abc_inline(mUnk_5c);
+                                mUnk_4ac.func_ov128_020c0abc_inline(mPos);
                             }
                             mUnk_4d8 = v8;
                             break;

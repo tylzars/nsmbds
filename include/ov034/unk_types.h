@@ -17,7 +17,7 @@ typedef BOOL (Battan::*Unk0214539cFn)();
 
 class UnkStruct_020a4820;
 
-class NetNokonoko : public UnkStruct_020986e0 {
+class NetNokonoko : public ReactiveObject {
 public:
     NetNokonoko() {}
     virtual ~NetNokonoko() {}
@@ -29,7 +29,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     s32 func_ov034_02142138(const Unk0216c014 *a);
     BOOL func_ov034_02142660(s32 a);

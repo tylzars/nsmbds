@@ -11,5 +11,5 @@ extern Unk0212f900Fn data_ov017_02133e58;
 extern Unk0212f900Fn data_ov017_02133e80;
 extern Unk0212f900Fn data_ov017_02133e88;
 
-UnkStruct_0201325c *func_ov017_02133000(void);
+Process *func_ov017_02133000(void);
 BOOL LoadThunderJugemFiles(void);

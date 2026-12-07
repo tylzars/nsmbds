@@ -29,12 +29,12 @@ s32 UnkStruct_02124a78::TryInitOnCreate() {
         v2 |= ~0xff;
     }
     a.mUnk_08 = v2 << 12;
-    a.mUnk_04 = mUnk_5c.x >> 12;
+    a.mUnk_04 = mPos.x >> 12;
     a.mUnk_06 = a.mUnk_04 + (s16) ((v1 >> 8) & 0xff);
-    a.mUnk_00 = -mUnk_5c.y >> 12;
+    a.mUnk_00 = -mPos.y >> 12;
     a.mUnk_02 = a.mUnk_00 + (s16) ((v1 >> 16) & 0xff);
     a.mUnk_0c = FX_Div(v2 << 12, (a.mUnk_06 - a.mUnk_04) << 12);
-    data_ov000_020cad40->func_ov000_020b8530(&a, mUnk_2be);
+    data_ov000_020cad40->func_ov000_020b8530(&a, mContainingRectId);
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
     }

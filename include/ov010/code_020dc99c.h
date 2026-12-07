@@ -87,7 +87,7 @@ typedef BOOL (UnkStruct_021261d4::*Unk021261d4Fn)();
 
 class UnkStruct_020a4820;
 
-class UnkStruct_021261d4 : public UnkStruct_020986e0 {
+class UnkStruct_021261d4 : public ReactiveObject {
 public:
     virtual ~UnkStruct_021261d4() {}
     virtual s32 TryInitOnCreate();
@@ -106,15 +106,15 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    virtual BOOL TryReflectOffObject(UnkStruct_020986e0 *a);
+    virtual BOOL TryReflectOffObject(ReactiveObject *a);
     void SetColliderFlag();
     void SetupDirectionAndKind(s32 a, u32 b);
     void AdvanceEndTimerAndToggle();
     void StartEndTimer();
-    BOOL func_ov010_020de770(UnkStruct_020986e0 *a);
+    BOOL func_ov010_020de770(ReactiveObject *a);
     BOOL AdvanceResetDirectionYEntry();
     BOOL AdvanceFlipDirectionEntry();
     BOOL AdvanceFacingEntry();

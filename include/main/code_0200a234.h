@@ -106,7 +106,7 @@ public:
     BOOL IsEqualTo(Vec3 *b);
     void MultiplyInPlace(s32 b);
     UnkStruct_02039208 ComputeMultiplied(s32 b);
-    UnkStruct_0201325c *func_ov028_0213bf90();
+    Process *func_ov028_0213bf90();
     UnkStruct_02039208(s32 a, s32 b, s32 c) {
         x = a;
         y = b;

@@ -80,7 +80,7 @@ void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue) {
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < 2; slotIndex++) {
         SlotPlayer *slotObject = GetObjectBySlot(slotIndex);
-        if (slotObject != 0 && matchValue == slotObject->mUnk_2be) {
+        if (slotObject != 0 && matchValue == slotObject->mContainingRectId) {
             StartShake(presetIndex, matchValue, slotIndex, 0);
         }
     }
@@ -93,7 +93,7 @@ void StartShakeOnSlotAndMatchingOther(s32 presetIndex, u32 matchValue, u32 slotI
     if (otherObject == 0) {
         return;
     }
-    if (matchValue != otherObject->mUnk_2be) {
+    if (matchValue != otherObject->mContainingRectId) {
         return;
     }
     StartShake(presetIndex, matchValue, slotIndex, 0);

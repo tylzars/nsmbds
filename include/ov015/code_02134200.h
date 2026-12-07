@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 extern const s32 gTransientIndexByDamageStage[];
 
 void LoadKoopaKeyNsbmd();
-UnkStruct_0201325c *CreateBossPackun();
+Process *CreateBossPackun();

@@ -15,7 +15,7 @@ BOOL UnkStruct_0217bac8::AdvanceNormalState() {
         } else {
             s32 v1;
             s32 v2;
-            func_ov000_020a069c(&v1, &v2);
+            FindNearestSlotObject(&v1, &v2);
             s32 v3 = v2;
             if (v3 < 0) {
                 v3 = -v3;
@@ -94,14 +94,14 @@ BOOL UnkStruct_0217bac8::IsOutsideView() {
     if (mUnk_e1c == 2) {
         mUnk_e10 = 0;
         Unk0200ace4 v1;
-        v1.mUnk_00 = mUnk_384.mUnk_04 << 12;
-        v1.mUnk_04 = mUnk_384.mUnk_08 << 12;
-        v1.mUnk_08 = mUnk_36c.mUnk_04 << 11;
-        v1.mUnk_0c = mUnk_36c.mUnk_08 << 11;
-        if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, gCurrentSlot) != 0) {
+        v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
+        v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
+        v1.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
+        v1.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+        if (func_0200ae9c((Unk0200ace4 *) &mPos, &v1, gCurrentSlot) != 0) {
             mUnk_e10 = 1;
         }
         return FALSE;
     }
-    return UnkStruct_020986e0::IsOutsideView();
+    return ReactiveObject::IsOutsideView();
 }

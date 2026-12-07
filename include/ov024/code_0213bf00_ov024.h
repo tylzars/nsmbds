@@ -30,8 +30,8 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov024_0213c5b4(void *a);
@@ -114,5 +114,5 @@ extern u8 data_ov011_0212e224[];
 
 void WriteKaronNodeRotationZ(NNSG3dRS *a);
 BOOL LoadKaronFiles(void);
-UnkStruct_0201325c *func_ov024_0213d7bc(void);
-UnkStruct_0201325c *func_ov024_0213d84c(void);
+Process *func_ov024_0213d7bc(void);
+Process *func_ov024_0213d84c(void);

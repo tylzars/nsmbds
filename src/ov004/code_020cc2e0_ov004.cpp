@@ -14,7 +14,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 
-UnkStruct_0201325c *func_ov004_020cc5bc(void) {
+Process *func_ov004_020cc5bc(void) {
     return new UnkStruct_020cc59c();
 }
 

@@ -33,7 +33,7 @@ public:
     /* f4 */ s32 mSelectedIndex;
 };
 
-UnkStruct_0201325c *func_ov005_020cccf0(void);
+Process *func_ov005_020cccf0(void);
 
 extern const u32 gCheckMaskBits[4];
 extern const s32 gCheckBitValues[4];

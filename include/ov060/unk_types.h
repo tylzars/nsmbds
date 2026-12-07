@@ -33,7 +33,7 @@ public:
     /* 18 */ Unk0200ace4 mUnk_18;
 };
 
-class UnkStruct_021734f4 : public UnkStruct_020986e0 {
+class UnkStruct_021734f4 : public ReactiveObject {
 public:
     virtual ~UnkStruct_021734f4() {}
     virtual s32 TryInitOnCreate();

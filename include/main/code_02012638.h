@@ -4,7 +4,7 @@
 
 class UnkStruct_02003090;
 
-class UnkStruct_0201325c;
+class Process;
 
 struct Unk02088c20 {
     /* 00 */ u32 mUnk_00[4];
@@ -155,7 +155,7 @@ u32 func_02013090(void);
 u32 func_020130b4(void);
 void func_02013100(void);
 void func_02013164(void);
-UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c);
-UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d);
+Process *func_02013168(u32 a, u32 b, u32 c);
+Process *func_02013188(u16 a, void *b, u32 c, u32 d);
 void func_020131d8(u32 a);
 void DisableEachBank(void);

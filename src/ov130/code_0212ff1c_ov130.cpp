@@ -765,6 +765,6 @@ void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {
 
 UnkStruct_0213008c::~UnkStruct_0213008c() {}
 
-Unk0204c9a4V data_ov130_02138d90 = {(UnkStruct_0201325c * (*) (void) ) func_ov130_02131f44, 0x150, 0x150};
+Unk0204c9a4V data_ov130_02138d90 = {(Process * (*) (void) ) func_ov130_02131f44, 0x150, 0x150};
 
 const s32 gEntryCounts[4] = {6, 6, 6, 8};

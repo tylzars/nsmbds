@@ -18,7 +18,7 @@ Unk020d76e0Fn data_ov009_020dc11c[9] = {
     &Peach::func_ov009_020d7858, &Peach::func_ov009_020d77bc, &Peach::func_ov009_020d77a0,
 };
 
-UnkStruct_0201325c *func_ov009_020d7cf0(void) {
+Process *func_ov009_020d7cf0(void) {
     return new Peach();
 }
 
@@ -27,19 +27,19 @@ s32 Peach::TryInitOnCreate() {
 }
 
 void func_ov009_020d7c3c(Peach *a) {
-    a->mUnk_5c.x = -0x74000;
-    a->mUnk_5c.y = -0xa0000;
-    a->mUnk_5c.z = 0;
-    a->mUnk_9c.mUnk_04 = 0;
-    a->mUnk_9c.mUnk_06 = 0x4000;
-    a->mUnk_9c.mUnk_08 = 0;
-    a->mUnk_a8.mUnk_04 = 0;
-    a->mUnk_a8.mUnk_06 = 0x4000;
-    a->mUnk_a8.mUnk_08 = 0;
+    a->mPos.x = -0x74000;
+    a->mPos.y = -0xa0000;
+    a->mPos.z = 0;
+    a->mRotation.mUnk_04 = 0;
+    a->mRotation.mUnk_06 = 0x4000;
+    a->mRotation.mUnk_08 = 0;
+    a->mMoveRotation.mUnk_04 = 0;
+    a->mMoveRotation.mUnk_06 = 0x4000;
+    a->mMoveRotation.mUnk_08 = 0;
     a->mScale.x = 0x1200;
     a->mScale.y = 0x1200;
     a->mScale.z = 0x1200;
-    a->mUnk_b4 = 0x800;
+    a->mMoveSpeed = 0x800;
     a->mPeachNsbmdAndPeachTtlNsbca.func_02019440(0, 0, 0x1000, 0);
     a->SetState(0);
 }
@@ -60,8 +60,8 @@ s32 Peach::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    ConcatRotationsZYX(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
     mPeachNsbmdAndPeachTtlNsbca.mUnk_60 = data_0208b6e8;
     mPeachNsbmdAndPeachTtlNsbca.DrawWithScale(&mScale);
     return TRUE;
@@ -72,8 +72,8 @@ s32 Peach::AdvanceOnExecute() {
         return TRUE;
     }
     mStateFrames = mStateFrames + 1;
-    func_ov000_020a0814();
-    func_ov000_020a07dc(0);
+    ApproachTargetSpeed();
+    AdvancePosFromSpeed(0);
     (this->*mStateHandler)();
     mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201feb8();
     return TRUE;
@@ -90,8 +90,8 @@ void Peach::func_ov009_020d7a68() {
     if (mStateFrames < 0x1e) {
         return;
     }
-    mUnk_b4 = 0;
-    mUnk_b8 = 0;
+    mMoveSpeed = 0;
+    mTargetSpeed = 0;
     mPeachNsbmdAndPeachTtlNsbca.func_02019440(1, 0x40000000, 0x1000, 0);
     SetState(2);
 }
@@ -108,11 +108,11 @@ void Peach::func_ov009_020d79b0() {
     if (mCreator->mState != 5) {
         return;
     }
-    mUnk_9c.mUnk_04 = 0;
-    mUnk_9c.mUnk_06 = 0x4000;
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0x4000;
+    mRotation.mUnk_08 = 0;
     mPeachNsbmdAndPeachTtlNsbca.func_02019440(4, 0x40000000, 0x1000, 0);
-    StartSoundId(0x10c, &mUnk_5c);
+    StartSoundId(0x10c, &mPos);
     SetState(4);
 }
 
@@ -128,38 +128,38 @@ void Peach::func_ov009_020d78f0() {
     if (mCreator->mState != 7) {
         return;
     }
-    mUnk_9c.mUnk_04 = 0;
-    mUnk_9c.mUnk_06 = -0x8000;
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = -0x8000;
+    mRotation.mUnk_08 = 0;
     mPeachNsbmdAndPeachTtlNsbca.func_02019440(5, 0x40000000, 0x1000, 0);
-    StartSoundId(0x10a, &mUnk_5c);
+    StartSoundId(0x10a, &mPos);
     SetState(6);
 }
 
 void Peach::func_ov009_020d7858() {
     if (mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201fe34()) {
-        mUnk_b4 = 0x2300;
-        mUnk_a8.mUnk_04 = 0;
-        mUnk_a8.mUnk_06 = -0x4000;
-        mUnk_a8.mUnk_08 = 0;
+        mMoveSpeed = 0x2300;
+        mMoveRotation.mUnk_04 = 0;
+        mMoveRotation.mUnk_06 = -0x4000;
+        mMoveRotation.mUnk_08 = 0;
     }
     if (mCreator->mState != 9) {
         return;
     }
-    mUnk_9c.mUnk_04 = 0;
-    mUnk_9c.mUnk_06 = 0x4000;
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = 0x4000;
+    mRotation.mUnk_08 = 0;
     mPeachNsbmdAndPeachTtlNsbca.func_02019440(6, 0, 0x1000, 0);
-    mUnk_b4 = 0;
-    mUnk_c4 = 0;
+    mMoveSpeed = 0;
+    mSpeedPerCall = 0;
     SetState(7);
 }
 
 void Peach::func_ov009_020d77bc() {
-    mUnk_5c.x = mCreator->mUnk_018->mUnk_5c.x;
+    mPos.x = mCreator->mUnk_018->mPos.x;
     if (mStateFrames == 4) {
         UnkStruct_02039208 v1;
-        StartSoundId(0x10b, &mUnk_5c);
+        StartSoundId(0x10b, &mPos);
     }
     if (mCreator->mState != 0x17) {
         return;
@@ -167,16 +167,16 @@ void Peach::func_ov009_020d77bc() {
     mScale.x = 0x400;
     mScale.y = 0x400;
     mScale.z = 0x400;
-    mUnk_9c.mUnk_04 = 0;
-    mUnk_9c.mUnk_06 = -0x4000;
-    mUnk_9c.mUnk_08 = 0;
+    mRotation.mUnk_04 = 0;
+    mRotation.mUnk_06 = -0x4000;
+    mRotation.mUnk_08 = 0;
     SetState(8);
 }
 
 void Peach::func_ov009_020d77a0() {
     UnkStruct_020d52d0 *v1 = mCreator->mUnk_018;
-    mUnk_5c.x = v1->mUnk_5c.x;
-    mUnk_5c.y = v1->mUnk_5c.y;
+    mPos.x = v1->mPos.x;
+    mPos.y = v1->mPos.y;
 }
 
 void Peach::SetState(s32 a) {

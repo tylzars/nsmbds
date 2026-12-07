@@ -36,7 +36,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov028_0213c8d4(void *a);
@@ -75,11 +75,11 @@ public:
     BOOL func_ov028_0213fce0(s32 a, s32 b);
     u32 func_ov028_02140c40();
     BOOL func_ov028_02140498();
-    void func_ov028_02140590(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    void func_ov028_0214069c(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    void func_ov028_02140590(UnkStruct_020a4820 *a, ReactiveObject *b);
+    void func_ov028_0214069c(UnkStruct_020a4820 *a, ReactiveObject *b);
     void CreateEmittersAtMidpoint();
     BOOL func_ov028_02140970(s32 a);
-    void func_ov028_02140a90(UnkStruct_020986e0 *a);
+    void func_ov028_02140a90(ReactiveObject *a);
     void func_ov028_02140bec();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021413e4Fn *a);
@@ -199,7 +199,7 @@ extern const s32 data_ov028_02140ecc[];
 extern const s32 data_ov028_02140ed8[];
 extern const s32 data_ov028_02140f20[];
 BOOL LoadKoopaJrFilesAndObjVramFiles(void);
-UnkStruct_0201325c *func_ov028_02140d84(void);
+Process *func_ov028_02140d84(void);
 
 extern const s16 data_ov028_02140e00[];
 extern const s32 data_ov028_02140e8c[];

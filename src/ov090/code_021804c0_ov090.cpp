@@ -34,7 +34,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 Unk0204c9a4W data_ov090_02184ed8 = {{func_ov090_02180f24, 0xbe, 0xec}, func_ov090_02180f0c};
 
-UnkStruct_0201325c *func_ov090_02180f24(void) {
+Process *func_ov090_02180f24(void) {
     return new UnkStruct_02184eec;
 }
 
@@ -152,13 +152,13 @@ s32 UnkStruct_02184eec::func_ov090_02180b0c() {
         Unk0201b0e8B *v4 = v2->mUnk_10;
         while (v4 != 0) {
             SlotPlayer *v5 = (SlotPlayer *) v4->mUnk_04;
-            if (v5->mUnk_11c == 1) {
+            if (v5->mGroup == 1) {
                 if (v5->mContactFlags & 0xc00) {
                     mTimer = 4;
                     return 0;
                 }
-                s32 v6 = v5->mUnk_5c.x;
-                v6 = v6 - mUnk_5c.x;
+                s32 v6 = v5->mPos.x;
+                v6 = v6 - mPos.x;
                 if (v6 < 0) {
                     v6 = v6 + 0x4000;
                     if (v6 >= 0) {
@@ -188,11 +188,11 @@ s32 UnkStruct_02184eec::TryInitOnCreate() {
     }
     s32 v1 = (mUnk_08 & 0x30) >> 4;
     mUnk_544.func_ov090_0217e984(v1);
-    mUnk_5c.y = mUnk_5c.y - 0x64000;
+    mPos.y = mPos.y - 0x64000;
     UnkStruct_020030e8 *v3 = mUnk_3f4;
-    mUnk_6c4.x = mUnk_5c.x;
-    mUnk_6c4.y = mUnk_5c.y;
-    mUnk_6c4.z = mUnk_5c.z;
+    mUnk_6c4.x = mPos.x;
+    mUnk_6c4.y = mPos.y;
+    mUnk_6c4.z = mPos.z;
     mUnk_6c4.y = mUnk_6c4.y + 0x32000;
     s32 v2 = (v1 << 16) + 0xe000;
     mUnk_6e0 = v2;
@@ -264,7 +264,7 @@ BOOL UnkStruct_02184eec::AdvanceNormalState() {
     v3[1].RefreshPointsFromOwner();
     v3[2].RefreshPointsFromOwner();
     if ((mUnk_6e6 < -256 && mUnk_6e4 < 0) || (mUnk_6e6 > 256 && mUnk_6e4 > 0)) {
-        StartSoundIdUnlessRunning(0x12f, &mUnk_5c);
+        StartSoundIdUnlessRunning(0x12f, &mPos);
     }
     return TRUE;
 }

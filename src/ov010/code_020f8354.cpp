@@ -289,7 +289,7 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         SlotPlayer *carried = (SlotPlayer *) mCarried;
-        UnkStruct_02039208 carriedPos(mUnk_5c);
+        UnkStruct_02039208 carriedPos(mPos);
         carriedPos.y += 0x40000;
         carriedPos.z = -0x80000;
         carried->StartApproachTargetPosAndFlag(&carriedPos);
@@ -309,8 +309,8 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         UpdateSegmentsAndOffsets();
         UnkStruct_02039208 carryPos(mCarryOffset);
-        carryPos.x += mUnk_5c.x;
-        carryPos.y += mUnk_5c.y;
+        carryPos.x += mPos.x;
+        carryPos.y += mPos.y;
         ((SlotPlayer *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mUnk_04);
         mTimer--;
         if (mTimer == 0) {
@@ -333,10 +333,10 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
         if (reached != 0) {
             SetCurrentFunc(func_ov010_02127460_inline(), 0);
         } else {
-            carryPos.x += mUnk_5c.x;
-            carryPos.y += mUnk_5c.y;
+            carryPos.x += mPos.x;
+            carryPos.y += mPos.y;
             carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
-            StartSoundIdUnlessRunning(0x116, &mUnk_5c);
+            StartSoundIdUnlessRunning(0x116, &mPos);
         }
     }
     return 1;
@@ -355,13 +355,13 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
         SlotPlayer *carried = (SlotPlayer *) mCarried;
         mTimer--;
         if ((data_ov000_020cadb4[carriedSlot] == gPrevZoom[carriedSlot] || mTimer == 0) && mTimer <= 0x62) {
-            carryPos.x += mUnk_5c.x;
-            carryPos.y += mUnk_5c.y;
+            carryPos.x += mPos.x;
+            carryPos.y += mPos.y;
             carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
             SetCurrentFunc(func_ov010_02127458_inline(), 0);
         } else {
-            carryPos.x += mUnk_5c.x;
-            carryPos.y += mUnk_5c.y;
+            carryPos.x += mPos.x;
+            carryPos.y += mPos.y;
             carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);
         }
     }
@@ -381,10 +381,9 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
         if (mTimer == 0) {
             carried->TryLaunchFromCarriedState(this, mParams->mUnk_00, mTiltAngle, mParams->mUnk_04, 0, 1,
                                                mParams->mUnk_06);
-            StartSoundIdStacked(((u32 *) data_ov010_02122630)[func_02020260(mCarriedSlot)], &mUnk_5c);
+            StartSoundIdStacked(((u32 *) data_ov010_02122630)[func_02020260(mCarriedSlot)], &mPos);
             {
-                UnkStruct_02039208 tipPos(mUnk_5c.x + mTipOffset.mUnk_04, mUnk_5c.y + mTipOffset.mUnk_08,
-                                          mUnk_5c.z + 0x1000);
+                UnkStruct_02039208 tipPos(mPos.x + mTipOffset.mUnk_04, mPos.y + mTipOffset.mUnk_08, mPos.z + 0x1000);
                 s16 angleSineCosine[3];
                 angleSineCosine[0] = data_02080304[((u16) mAngle >> 4) * 2 + 1];
                 angleSineCosine[1] = data_02080304[((u16) mAngle >> 4) * 2];
@@ -394,8 +393,8 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
             }
             SetCurrentFunc(func_ov010_02127450_inline(), 0);
         } else {
-            carryPos.x += mUnk_5c.x;
-            carryPos.y += mUnk_5c.y;
+            carryPos.x += mPos.x;
+            carryPos.y += mPos.y;
             if (mTiltAngle == 0) {
                 carryPos.x -= 0x8000;
             }
@@ -453,12 +452,12 @@ s32 CarryingSegmentChain::TryInitOnCreate() {
         return 0;
     }
     s32 v1 = ((u8) (data_0208b168[0]->mUnk_02 & 8) != 0) ? 0x1e0 : 0x260;
-    mUnk_36c.mUnk_04 = 0x260;
-    mUnk_36c.mUnk_08 = v1;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0x20;
-    mUnk_378.mUnk_04 = 0x80;
-    mUnk_378.mUnk_08 = 0x60;
+    mEndBoundsSize.mUnk_04 = 0x260;
+    mEndBoundsSize.mUnk_08 = v1;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0x20;
+    mViewBoundsSize.mUnk_04 = 0x80;
+    mViewBoundsSize.mUnk_08 = 0x60;
     mCurrentFunc = 0;
     SetCurrentFunc(func_ov010_02127430_inline(), 0);
     return 1;

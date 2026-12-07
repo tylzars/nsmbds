@@ -13,10 +13,10 @@ extern const u16 data_ov009_020d98d4[];
 extern const u16 data_ov009_020d98e0[];
 
 BOOL func_ov009_020d49dc(void);
-UnkStruct_0201325c *func_ov009_020d52a8(void);
+Process *func_ov009_020d52a8(void);
 BOOL func_ov009_020d5330(void);
-UnkStruct_0201325c *func_ov009_020d5958(void);
+Process *func_ov009_020d5958(void);
 void func_ov009_020d58ac(UnkStruct_020d52d0 *a);
 BOOL LoadShellGreenBNsbmd(void);
 void func_ov009_020d5cd8(ShellGreenB *a);
-UnkStruct_0201325c *func_ov009_020d5d58(void);
+Process *func_ov009_020d5d58(void);

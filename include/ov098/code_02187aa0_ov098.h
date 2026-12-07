@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 #pragma once
 
@@ -14,4 +14,4 @@ struct Unk02188514A {
     u32 mUnk_1c : 4;
 };
 
-UnkStruct_0201325c *func_ov098_0218882c(void);
+Process *func_ov098_0218882c(void);

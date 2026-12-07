@@ -115,8 +115,8 @@ again:
                 if (b & 0x20000000) {
                     if (mOwner != 0 && mUnk_1c->y > 0) {
                         UnkStruct_020391e8 j1 =
-                            func_0200b2ac(mOwner->mUnk_6c.x - (data_ov000_020c285c[y].mUnk_00 + (g << 12)),
-                                          mOwner->mUnk_6c.y - (data_ov000_020c285c[y].mUnk_04 + (-h << 12)),
+                            func_0200b2ac(mOwner->mPrevPos.x - (data_ov000_020c285c[y].mUnk_00 + (g << 12)),
+                                          mOwner->mPrevPos.y - (data_ov000_020c285c[y].mUnk_04 + (-h << 12)),
                                           -data_ov000_020c2614[y].mUnk_00);
                         if (j1.mUnk_08 > -0x1000) {
                             mUnk_1c->y = -128;

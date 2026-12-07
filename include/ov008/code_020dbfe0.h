@@ -315,7 +315,7 @@ public:
     /* 9 */ u8 pad_09[3];
 };
 
-class UnkStruct_020dd184 : public UnkStruct_0203bce0 {
+class UnkStruct_020dd184 : public EndOnFailedCreateProcess {
 public:
     UnkStruct_020dd184();
     virtual ~UnkStruct_020dd184();

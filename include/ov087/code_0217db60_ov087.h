@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadWMarutaNsbmd(void);
-UnkStruct_0201325c *func_ov087_0217dfe8(void);
+Process *func_ov087_0217dfe8(void);
 BOOL func_ov087_0217e9e8(void);
-UnkStruct_0201325c *func_ov087_0217ea04(void);
-UnkStruct_0201325c *func_ov087_0217ea6c(void);
-UnkStruct_0201325c *func_ov087_0217ead4(void);
-UnkStruct_0201325c *func_ov087_0217eb3c(void);
+Process *func_ov087_0217ea04(void);
+Process *func_ov087_0217ea6c(void);
+Process *func_ov087_0217ead4(void);
+Process *func_ov087_0217eb3c(void);

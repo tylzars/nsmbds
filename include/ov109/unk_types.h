@@ -41,7 +41,7 @@ public:
     /* 02a */ u8 pad_02a[2];
     /* 02c */ Unk020abcfc mUnk_02c;
     /* 098 */ UnkStruct_020030e8 mUnk_098;
-    /* 108 */ UnkStruct_020986e0 *mOwner;
+    /* 108 */ ReactiveObject *mOwner;
 };
 
 class UnkStruct_0218c4d0 {
@@ -67,7 +67,7 @@ public:
     /* 0a4 */ UnkStruct_0218ba40 *mOwner;
 };
 
-class UnkStruct_0218ba40 : public UnkStruct_020986e0 {
+class UnkStruct_0218ba40 : public ReactiveObject {
 public:
     UnkStruct_0218ba40();
     virtual ~UnkStruct_0218ba40();

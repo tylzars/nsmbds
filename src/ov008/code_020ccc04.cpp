@@ -161,7 +161,7 @@ static inline void (UnkStruct_020e58f0::*data_ov008_020e58e0_inline())() {
 static inline void (UnkStruct_020e58f0::*data_ov008_020e58d8_inline())() {
     return &UnkStruct_020e58f0::func_ov008_020ccd78;
 }
-Unk0204c9a4V data_ov008_020e58d0 = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020cd2c0, 0x13e, 1};
+Unk0204c9a4V data_ov008_020e58d0 = {(Process * (*) (void) ) func_ov008_020cd2c0, 0x13e, 1};
 
 void (UnkStruct_020e58f0::*data_ov008_020ee34c[])() = {data_ov008_020e58d8_inline()};
 void (UnkStruct_020e58f0::*data_ov008_020ee344[])() = {data_ov008_020e58e0_inline()};

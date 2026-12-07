@@ -47,7 +47,7 @@ public:
     /* 4bd */ u8 pad_4bd[3];
 };
 
-class Seesaw : public UnkStruct_020986e0 {
+class Seesaw : public ReactiveObject {
 public:
     Seesaw() {}
     virtual ~Seesaw() {}
@@ -75,7 +75,7 @@ public:
     /* 50b */ u8 pad_50b;
 };
 
-class WCannon : public UnkStruct_020986e0 {
+class WCannon : public ReactiveObject {
 public:
     WCannon() {}
     virtual ~WCannon() {}

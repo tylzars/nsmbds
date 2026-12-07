@@ -5,7 +5,7 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_0213b30c : public UnkStruct_020986e0 {
+class UnkStruct_0213b30c : public ReactiveObject {
 public:
     UnkStruct_0213b30c() {}
     virtual ~UnkStruct_0213b30c() {}
@@ -43,12 +43,12 @@ public:
     /* 4b1 */ u8 pad_4b1[3];
 };
 
-UnkStruct_0201325c *CreateKoopafire();
+Process *CreateKoopafire();
 
 void func_ov013_0213b2d4(void *callbackArg);
 void func_ov013_0213b2d8(void *callbackArg);
 void FlagContacted(UnkStruct_0213b30c *owner, Unk020abcfcC *other);
-UnkStruct_0201325c *func_ov013_0213b30c();
+Process *func_ov013_0213b30c();
 
 extern s8 gLastPolygonIdOffset;
 extern const Unk020a47a0 gKoopafireColliderParams;

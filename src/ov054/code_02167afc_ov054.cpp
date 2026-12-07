@@ -23,13 +23,13 @@ Unk0217084cFn data_ov054_0217265c = &UnkStruct_0217084c::func_ov054_02168c80;
 Unk0217084cFn data_ov054_02172654 = &UnkStruct_0217084c::func_ov054_02168418;
 Unk0217084cFn data_ov054_0217264c = &UnkStruct_0217084c::func_ov054_0216821c;
 
-Unk0204c9a4W data_ov054_02170820 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021694e8, 0x14, 0x1b}, 0};
-Unk0204c9a4W data_ov054_0217082c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021694ac, 0x89, 0x71}, 0};
-Unk0204c9a4W data_ov054_021707f0 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02169470, 0x8a, 0x72}, 0};
-Unk0204c9a4W data_ov054_021707fc = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02169434, 0x8b, 0x73}, 0};
-Unk0204c9a4W data_ov054_02170814 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021693f8, 0x8c, 0x74}, 0};
-Unk0204c9a4W data_ov054_02170838 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021693bc, 0x8d, 0x75}, 0};
-Unk0204c9a4W data_ov054_02170808 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02169380, 0x8e, 0x76}, 0};
+Unk0204c9a4W data_ov054_02170820 = {{(Process * (*) (void) ) func_ov054_021694e8, 0x14, 0x1b}, 0};
+Unk0204c9a4W data_ov054_0217082c = {{(Process * (*) (void) ) func_ov054_021694ac, 0x89, 0x71}, 0};
+Unk0204c9a4W data_ov054_021707f0 = {{(Process * (*) (void) ) func_ov054_02169470, 0x8a, 0x72}, 0};
+Unk0204c9a4W data_ov054_021707fc = {{(Process * (*) (void) ) func_ov054_02169434, 0x8b, 0x73}, 0};
+Unk0204c9a4W data_ov054_02170814 = {{(Process * (*) (void) ) func_ov054_021693f8, 0x8c, 0x74}, 0};
+Unk0204c9a4W data_ov054_02170838 = {{(Process * (*) (void) ) func_ov054_021693bc, 0x8d, 0x75}, 0};
+Unk0204c9a4W data_ov054_02170808 = {{(Process * (*) (void) ) func_ov054_02169380, 0x8e, 0x76}, 0};
 
 extern "C" const u16 data_ov054_0216c43c[6] = {0, 1, 2, 3, 4, 5};
 
@@ -307,19 +307,19 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 if (GetSlotCount() == 2) {
                     v7 = GetObjectBySlot(0);
                     v8 = GetObjectBySlot(1);
-                    if (v6 == v7->mUnk_11e || v6 == v8->mUnk_11e) {
-                        if (v6 == v8->mUnk_11e) {
+                    if (v6 == v7->mOwnerSlot || v6 == v8->mOwnerSlot) {
+                        if (v6 == v8->mOwnerSlot) {
                             v7 = v8;
                         }
-                        v9 = &v7->mUnk_5c;
+                        v9 = &v7->mPos;
                         if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                             v2 |= 1;
                         }
                     }
                 } else {
                     v7 = GetCurrentSlotObject();
-                    if (v6 == v7->mUnk_11e) {
-                        v9 = &v7->mUnk_5c;
+                    if (v6 == v7->mOwnerSlot) {
+                        v9 = &v7->mPos;
                         if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                             v2 |= 1;
                         }
@@ -329,8 +329,8 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 if (GetSlotCount() == 2) {
                     v7 = GetObjectBySlot(v2);
                     v8 = GetObjectBySlot(1);
-                    v9 = &v7->mUnk_5c;
-                    v10 = &v8->mUnk_5c;
+                    v9 = &v7->mPos;
+                    v10 = &v8->mPos;
                     if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                         v2 |= 1;
                     }
@@ -339,7 +339,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                     }
                 } else {
                     v7 = GetCurrentSlotObject();
-                    v9 = &v7->mUnk_5c;
+                    v9 = &v7->mPos;
                     if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                         v2 |= 1;
                     }
@@ -359,8 +359,8 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 if (GetSlotCount() == 2) {
                     SlotPlayer *v7 = GetObjectBySlot(0);
                     SlotPlayer *v8 = GetObjectBySlot(1);
-                    if (v6 == v7->mUnk_11e || v6 == v8->mUnk_11e) {
-                        if (v6 == v8->mUnk_11e) {
+                    if (v6 == v7->mOwnerSlot || v6 == v8->mOwnerSlot) {
+                        if (v6 == v8->mOwnerSlot) {
                             v7 = v8;
                         }
                         u16 v13 = data_ov054_0216c43c[mUnk_417 - 1];
@@ -371,10 +371,10 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 } else {
                     SlotPlayer *v7 = GetCurrentSlotObject();
                     if (mUnk_417 >= 7) {
-                        if (func_ov054_02168418_inline(data_0208b350, v7->mUnk_11e)) {
+                        if (func_ov054_02168418_inline(data_0208b350, v7->mOwnerSlot)) {
                             v2 |= 4;
                         }
-                    } else if (v6 == v7->mUnk_11e) {
+                    } else if (v6 == v7->mOwnerSlot) {
                         u16 v13 = data_ov054_0216c43c[mUnk_417 - 1];
                         if (v13 == v7->mPower) {
                             v2 |= 4;
@@ -395,7 +395,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 } else {
                     SlotPlayer *v7 = GetCurrentSlotObject();
                     if (mUnk_417 >= 7) {
-                        if (func_ov054_02168418_inline(data_0208b350, v7->mUnk_11e)) {
+                        if (func_ov054_02168418_inline(data_0208b350, v7->mOwnerSlot)) {
                             v2 |= 4;
                         }
                     } else {
@@ -415,8 +415,8 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 if (GetSlotCount() == 2) {
                     SlotPlayer *v7 = GetObjectBySlot(0);
                     SlotPlayer *v8 = GetObjectBySlot(1);
-                    if (v6 == v7->mUnk_11e || v6 == v8->mUnk_11e) {
-                        if (v6 == v8->mUnk_11e) {
+                    if (v6 == v7->mOwnerSlot || v6 == v8->mOwnerSlot) {
+                        if (v6 == v8->mOwnerSlot) {
                             v7 = v8;
                         }
                         u8 v9 = mUnk_418;
@@ -437,7 +437,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                     }
                 } else {
                     SlotPlayer *v7 = GetCurrentSlotObject();
-                    if (v6 == v7->mUnk_11e) {
+                    if (v6 == v7->mOwnerSlot) {
                         u8 v9 = mUnk_418;
                         if (v9 == 1) {
                             if ((v7->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
@@ -584,12 +584,12 @@ BOOL UnkStruct_0217084c::func_ov054_0216821c() {
 }
 
 s32 UnkStruct_0217084c::TryInitOnCreate() {
-    u16 v1 = mUnk_0c;
+    u16 v1 = mKindNumber;
     mUnk_408 = mUnk_08;
     mUnk_3f8 = 0;
     mUnk_400 = 0;
     mUnk_414 = data_ov000_020ca2a4.mUnk_00b[0] - 1;
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     if (v1 == 0x89) {
         if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
             mUnk_3f8 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
@@ -689,17 +689,17 @@ s32 UnkStruct_0217084c::TryInitOnCreate() {
 void UnkStruct_0217084c::func_ov054_02167be4() {
     if (GetSlotCount() == 1) {
         SlotPlayer *v1 = GetObjectBySlot(data_020887f0);
-        if (v1->mUnk_2be == mUnk_2be) {
+        if (v1->mContainingRectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(0);
     } else {
-        u8 v2 = GetObjectBySlot(0)->mUnk_2be;
-        u8 v3 = GetObjectBySlot(1)->mUnk_2be;
-        if (v2 == mUnk_2be) {
+        u8 v2 = GetObjectBySlot(0)->mContainingRectId;
+        u8 v3 = GetObjectBySlot(1)->mContainingRectId;
+        if (v2 == mContainingRectId) {
             return;
         }
-        if (v3 == mUnk_2be) {
+        if (v3 == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(0);

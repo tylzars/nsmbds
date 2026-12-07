@@ -2,10 +2,9 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 #pragma once
 
-
 BOOL func_ov056_021751d8(void);
-UnkStruct_0201325c *func_ov056_0217521c(void);
+Process *func_ov056_0217521c(void);

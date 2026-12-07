@@ -29,7 +29,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov079_0217a8b4();
@@ -38,7 +38,7 @@ public:
     BOOL func_ov079_0217ad40();
     BOOL func_ov079_0217ae58();
     void func_ov079_0217af00();
-    BOOL func_ov079_0217af9c(UnkStruct_020986e0 *a, u8 b);
+    BOOL func_ov079_0217af9c(ReactiveObject *a, u8 b);
     BOOL func_ov079_0217b024();
     void func_ov079_0217b0a0(s32 a);
     BOOL func_ov079_0217b110(s32 a);

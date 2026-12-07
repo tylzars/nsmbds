@@ -529,38 +529,38 @@ public:
     /* 134 */ u8 pad_134[0x4];
 };
 
-class UnkStruct_021246e8 : public UnkStruct_020986e0 {
+class UnkStruct_021246e8 : public ReactiveObject {
 public:
     virtual ~UnkStruct_021246e8() {}
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124814 : public UnkStruct_020986e0 {
+class UnkStruct_02124814 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02124814() {}
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124958 : public UnkStruct_020986e0 {
+class UnkStruct_02124958 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02124958() {}
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124a78 : public UnkStruct_020986e0 {
+class UnkStruct_02124a78 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02124a78() {}
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124b98 : public UnkStruct_020986e0 {
+class UnkStruct_02124b98 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02124b98() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
 };
 
-class UnkStruct_02124cb8 : public UnkStruct_020986e0 {
+class UnkStruct_02124cb8 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02124cb8() {}
     virtual s32 TryInitOnCreate();
@@ -570,7 +570,7 @@ public:
 class ScrollingQuadGrid;
 typedef void (ScrollingQuadGrid::*Unk02124f7cFn)();
 
-class ScrollingQuadGrid : public UnkStruct_020986e0 {
+class ScrollingQuadGrid : public ReactiveObject {
 public:
     ScrollingQuadGrid();
     virtual ~ScrollingQuadGrid() {}
@@ -615,7 +615,7 @@ public:
 
 extern Unk02124f7cFn gWaveAdvanceFuncs[];
 
-class CrossWatcher : public UnkStruct_020986e0 {
+class CrossWatcher : public ReactiveObject {
 public:
     CrossWatcher() {}
     virtual ~CrossWatcher() {}
@@ -635,7 +635,7 @@ public:
     /* 410 */ s32 mOnLeft[2];
 };
 
-class UnkStruct_021256bc : public UnkStruct_020986e0 {
+class UnkStruct_021256bc : public ReactiveObject {
 public:
     virtual ~UnkStruct_021256bc() {}
     virtual s32 TryInitOnCreate();
@@ -811,7 +811,7 @@ class RiderPlatform;
 typedef void (RiderPlatform::*Unk02126d18Fn)();
 typedef s32 (RiderPlatform::*Unk02126d18FnA)(s32);
 
-class RiderPlatform : public UnkStruct_020986e0 {
+class RiderPlatform : public ReactiveObject {
 public:
     virtual ~RiderPlatform();
     virtual s32 TryInitOnCreate();

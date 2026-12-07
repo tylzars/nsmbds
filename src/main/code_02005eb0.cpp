@@ -376,7 +376,7 @@ void PrintHaltScreenInfo(void) {
     d = 0xffff;
     if (gCurrentObject != NULL) {
         if (gCurrentObject->mUnk_08 != NULL) {
-            d = gCurrentObject->mUnk_08->mUnk_0c;
+            d = gCurrentObject->mUnk_08->mKindNumber;
         }
     } else {
         d = gCreatingObjectId;

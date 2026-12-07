@@ -29,7 +29,7 @@ void RequestObjectIfChangedWithValue(u32 a, u32 b, u32 c);
 void StartDisplayAndRequestObject(void);
 BOOL CreateRequestedObjectIfPending(void);
 
-class UnkStruct_0203d2d0 : public UnkStruct_0203bce0 {
+class UnkStruct_0203d2d0 : public EndOnFailedCreateProcess {
 public:
     BOOL func_02024e50();
     UnkStruct_0203d2d0();

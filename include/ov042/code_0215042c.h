@@ -14,5 +14,5 @@ extern const s16 gLandedVelocityXByFacing[2];
 extern const s32 gMinReflectSpeedByParamBit[2];
 extern const s32 gReflectFactorByParamBit[2];
 
-UnkStruct_0201325c *func_ov042_02151744(void);
-UnkStruct_0201325c *func_ov042_02151798(void);
+Process *func_ov042_02151744(void);
+Process *func_ov042_02151798(void);

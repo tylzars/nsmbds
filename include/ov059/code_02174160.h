@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201325c;
+class Process;
 
 BOOL LoadObjCorkNsbmd(void);
-UnkStruct_0201325c *func_ov059_02174694(void);
+Process *func_ov059_02174694(void);

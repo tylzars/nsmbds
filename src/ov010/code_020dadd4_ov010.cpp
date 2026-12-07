@@ -12,10 +12,10 @@
 u8 gNextZIndex;
 
 static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
-    UnkStruct_02039208 *positionPtr = &object->mUnk_5c;
+    UnkStruct_02039208 *positionPtr = &object->mPos;
     UnkStruct_02039208 positionCopy = *positionPtr;
     positionCopy.y = newHeight;
-    object->mUnk_5c = positionCopy;
+    object->mPos = positionCopy;
 }
 
 static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
@@ -135,10 +135,10 @@ BOOL ResetNextZIndex(void) {
 }
 
 s32 UnkStruct_021256bc::TryInitOnCreate() {
-    mUnk_3b4 = 1;
+    mPendingReactions = 1;
     s32 zOffset = 0x40000;
     zOffset -= (gNextZIndex & 0x1f) << 12;
-    mUnk_5c.z = zOffset;
+    mPos.z = zOffset;
     gNextZIndex = ((gNextZIndex & 0x1f) + 1) & 0x1f;
     return 1;
 }

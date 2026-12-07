@@ -32,7 +32,7 @@ extern char data_ov002_020cd278[];
 extern char data_ov002_020cd280[];
 extern char data_ov002_020cd288[];
 extern char data_ov002_020cd290[];
-UnkStruct_0201325c *func_ov002_020cd0e8(void);
+Process *func_ov002_020cd0e8(void);
 
 char data_ov002_020cd278[] = "ERROR";
 char data_ov002_020cd250[] = "CRSIN";
@@ -70,7 +70,7 @@ static inline u32 func_ov002_020cc514_inline(void) {
     return ((vu16 *) gRepeatBits)[0];
 }
 
-UnkStruct_0201325c *func_ov002_020cd0e8(void) {
+Process *func_ov002_020cd0e8(void) {
     return new UnkStruct_020cd2b8();
 }
 

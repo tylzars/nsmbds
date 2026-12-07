@@ -34,7 +34,7 @@ static inline BOOL func_ov087_0217f388_inline(s32 a, s32 b) {
     return a == b;
 }
 
-UnkStruct_0201325c *func_ov087_0217f4c0(void) {
+Process *func_ov087_0217f4c0(void) {
     return new WaterlandUzu;
 }
 
@@ -48,15 +48,15 @@ BOOL LoadWaterlandUzuFiles(void) {
 void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     SlotPlayer *v2 = (SlotPlayer *) a->mUnk_04;
     SlotPlayer *v1 = func_ov087_0217f388_inline2(b);
-    if (!func_ov087_0217f388_inline(v1->mUnk_11c, 1)) {
+    if (!func_ov087_0217f388_inline(v1->mGroup, 1)) {
         return;
     }
     if (func_ov087_0217f388_inline(v1->mPower, 3)) {
         a->mUnk_a0 = a->mUnk_a0 & ~1;
         return;
     }
-    UnkStruct_02039208 *v9 = &v2->mUnk_5c;
-    UnkStruct_02039208 *v8 = &v1->mUnk_5c;
+    UnkStruct_02039208 *v9 = &v2->mPos;
+    UnkStruct_02039208 *v8 = &v1->mPos;
     s32 v3 = v8->x - v9->x;
     s32 v4 = v8->y - v9->y;
     if (v3 < 0) {
@@ -84,9 +84,9 @@ void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     } else {
         v7 = -0x1b00;
     }
-    v1->mUnk_fc.x = v6;
-    v1->mUnk_fc.y = v7;
-    v1->mUnk_fc.z = 0;
+    v1->mExtraVelocity.x = v6;
+    v1->mExtraVelocity.y = v7;
+    v1->mExtraVelocity.z = 0;
 }
 
 WaterlandUzu::WaterlandUzu() {
@@ -114,22 +114,22 @@ s32 WaterlandUzu::TryInitOnCreate() {
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    mUnk_5c.z = 0x100000;
+    mPos.z = 0x100000;
     NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mUnk_58, 0, 5);
     NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mUnk_58, 1, 6);
     mWaterlandUzuNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
     mWaterlandUzuNsbta.func_02018c74(0, 0, 0x800, 0);
     mUnk_4e5 = mUnk_08 & 1;
-    mUnk_120.func_ov000_020a47a0(this, &data_ov087_0217f5e0, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mCollider.func_ov000_020a47a0(this, &data_ov087_0217f5e0, 0);
+    mCollider.func_ov000_020a46bc();
     return TRUE;
 }
 
 s32 WaterlandUzu::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
-    func_02044888(&data_0208b6e8, mUnk_9c.mUnk_06);
-    func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04 + 0x800);
-    func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
+    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_020448b4(&data_0208b6e8, mRotation.mUnk_04 + 0x800);
+    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
     mWaterlandUzuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mWaterlandUzuNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
@@ -166,9 +166,9 @@ BOOL WaterlandUzu::AdvanceCurrentFuncOrDefault(s32 a) {
 
 void WaterlandUzu::func_ov087_0217ee2c() {
     UnkStruct_02039208 v1;
-    s32 v2 = mUnk_5c.x;
-    s32 v4 = mUnk_5c.z;
-    s32 v3 = mUnk_5c.y + 0x60000;
+    s32 v2 = mPos.x;
+    s32 v4 = mPos.z;
+    s32 v3 = mPos.y + 0x60000;
     v1.x = v2;
     v1.y = v3;
     v1.z = v4;
@@ -181,11 +181,11 @@ BOOL WaterlandUzu::func_ov087_0217ed44(s32 a) {
         if (v1 == 0) {
             mCurrentFuncStep = v1 + 1;
             mUnk_4dc = 0xd2;
-            mUnk_120.func_ov000_020a46bc();
+            mCollider.func_ov000_020a46bc();
         } else {
             if (v1 == 1) {
-                s32 v2 = func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &data_ov087_0217f5d0, 0);
-                s32 v3 = func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &data_ov087_0217f5d0, 1);
+                s32 v2 = func_0200ae9c((Unk0200ace4 *) &mPos, &data_ov087_0217f5d0, 0);
+                s32 v3 = func_0200ae9c((Unk0200ace4 *) &mPos, &data_ov087_0217f5d0, 1);
                 if (v2 == 0 || v3 == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }
@@ -204,7 +204,7 @@ BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
     if (v1 != -1) {
         if (v1 == 0) {
             mCurrentFuncStep = v1 + 1;
-            mUnk_120.func_ov000_020a4658();
+            mCollider.func_ov000_020a4658();
             mUnk_4dc = 0xf0;
         } else if (v1 == 1) {
             s32 v2 = ApproachTargetValueByFraction(&mScale.x, mUnk_4e5 != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);
@@ -213,7 +213,7 @@ BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
             if (v2 == 0) {
                 mCurrentFuncStep = mCurrentFuncStep + 1;
                 if (mUnk_4e5 != 0) {
-                    mUnk_11d = 0;
+                    mVisible = 0;
                 }
             }
         } else if (func_020433b0(&mUnk_4dc) == 0) {
@@ -230,7 +230,7 @@ BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
         switch (v1) {
             case 0:
                 mCurrentFuncStep = v1 + 1;
-                mUnk_11d = 1;
+                mVisible = 1;
                 break;
             default:
                 func_ov087_0217ee2c();

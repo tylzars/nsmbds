@@ -38,7 +38,7 @@ void InitFileIdRangeFromBuildtime(void) {
     }
 }
 
-UnkStruct_0201325c *func_ov001_020cce88(void) {
+Process *func_ov001_020cce88(void) {
     return new UnkStruct_020cd0f0();
 }
 

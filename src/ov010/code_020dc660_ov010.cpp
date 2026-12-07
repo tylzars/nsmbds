@@ -23,8 +23,8 @@ s32 UnkStruct_02125b80::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_3b4 = 1;
-    mUnk_5c.z = 0;
+    mPendingReactions = 1;
+    mPos.z = 0;
     return 1;
 }
 

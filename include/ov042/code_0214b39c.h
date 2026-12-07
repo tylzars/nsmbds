@@ -4,7 +4,7 @@
 #include "main/code_02018fb8.h"
 #include "ov000/code_020986e0.h"
 
-UnkStruct_0201325c *CreateObjRotCannon();
+Process *CreateObjRotCannon();
 
 class Bombhei;
 typedef BOOL (Bombhei::*Unk0214bcecFn)(s32);
@@ -12,7 +12,7 @@ typedef BOOL (Bombhei::*Unk0214bcecFn)(s32);
 class UnkStruct_020a4820;
 
 // Bombhei: hei is Japanese for a soldier, so a bomb soldier.
-class Bombhei : public UnkStruct_020986e0 {
+class Bombhei : public ReactiveObject {
 public:
     virtual ~Bombhei();
     virtual s32 TryInitOnCreate();
@@ -31,8 +31,8 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL AdvanceSlideAndHalveAtWalls(s32 a);
     BOOL AdvanceMoveAndCountFuse(s32 a);
@@ -63,7 +63,7 @@ public:
     /* 4ba */ u8 mStartTimer;
 };
 
-UnkStruct_0201325c *CreateBombheiByKind(UnkStruct_02039208 *position, s32 kind);
+Process *CreateBombheiByKind(UnkStruct_02039208 *position, s32 kind);
 void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
 void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
 void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);

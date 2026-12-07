@@ -22,7 +22,7 @@ struct Unk02130324 {
 
 class UnkStruct_020a4820;
 
-class Bosspuku : public UnkStruct_020986e0 {
+class Bosspuku : public ReactiveObject {
 public:
     Bosspuku() {}
     virtual ~Bosspuku() {}
@@ -35,7 +35,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     void RefreshNodeOffsetPosition();
     void func_ov018_0212fbd4();
     void func_ov018_0212ff8c();
@@ -60,9 +60,9 @@ public:
     /* 4d8 */ UnkStruct_02039208 mNodeOffsetPosition;
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ s32 mUnk_4ec;
-    /* 4f0 */ UnkStruct_0201325c *mUnk_4f0;
-    /* 4f4 */ UnkStruct_0201325c *mUnk_4f4;
-    /* 4f8 */ UnkStruct_0201325c *mUnk_4f8;
+    /* 4f0 */ Process *mUnk_4f0;
+    /* 4f4 */ Process *mUnk_4f4;
+    /* 4f8 */ Process *mUnk_4f8;
     /* 4fc */ s32 mUnk_4fc;
     /* 500 */ s32 mUnk_500;
     /* 504 */ s32 mUnk_504;

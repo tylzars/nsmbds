@@ -13,7 +13,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0204c9a4W data_ov059_02174868 = {{func_ov059_02174118, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 
-UnkStruct_0201325c *func_ov059_02174118(void) {
+Process *func_ov059_02174118(void) {
     return new ObjBellows;
 }
 
@@ -125,7 +125,7 @@ BOOL ObjBellows::func_ov059_02173c74(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        StartSoundId(0x1bf, &mUnk_5c);
+        StartSoundId(0x1bf, &mPos);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
         s32 v3 = 0x10000;
@@ -150,7 +150,7 @@ BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        StartSoundId(0x1c0, &mUnk_5c);
+        StartSoundId(0x1c0, &mPos);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
         s32 v3 = 0x20000;
@@ -175,13 +175,13 @@ s32 ObjBellows::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3b4 = 1;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0x10;
-    mUnk_36c.mUnk_04 = 0x20;
-    mUnk_36c.mUnk_08 = 0x20;
-    mUnk_378.mUnk_04 = 0x20;
-    mUnk_378.mUnk_08 = 0x20;
+    mPendingReactions = 1;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0x10;
+    mEndBoundsSize.mUnk_04 = 0x20;
+    mEndBoundsSize.mUnk_08 = 0x20;
+    mViewBoundsSize.mUnk_04 = 0x20;
+    mViewBoundsSize.mUnk_08 = 0x20;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -206,7 +206,7 @@ BOOL ObjBellows::AdvanceNormalState() {
 }
 
 s32 ObjBellows::DrawObject() {
-    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mObjBellowsNsbmd.mUnk_60 = data_0208b6e8;
     mObjBellowsNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -214,7 +214,7 @@ s32 ObjBellows::DrawObject() {
 
 s32 ObjBellows::Release() {
     {
-        UnkStruct_02039208 v1 = mUnk_5c;
+        UnkStruct_02039208 v1 = mPos;
         v1.y += 0x8000;
         func_02022244(v1);
     }

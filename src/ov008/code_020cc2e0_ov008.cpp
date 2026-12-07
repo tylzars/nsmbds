@@ -25,7 +25,7 @@ UnkStruct_020e5830 *func_ov008_020cc604(void) {
     return new UnkStruct_020e5830();
 }
 
-Unk0204c9a4V data_ov008_020e5820 = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020cc604, 7, 0xf};
+Unk0204c9a4V data_ov008_020e5820 = {(Process * (*) (void) ) func_ov008_020cc604, 7, 0xf};
 
 s32 UnkStruct_020e5830::TryInitOnCreate() {
     func_0200f3d8();

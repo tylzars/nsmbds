@@ -18,7 +18,7 @@ typedef BOOL (Gasagoso::*Unk021799c0Fn)();
 typedef BOOL (UnkStruct_0217b918::*Unk0217b918Fn)();
 typedef BOOL (Gamaguchi::*Unk0217bff0Fn)();
 
-class UnkStruct_0201325c;
+class Process;
 
 struct Unk021799c0A {
     /* 00 */ UnkStruct_020030d8 mUnk_00[4];
@@ -53,7 +53,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void func_v67();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov080_0217a068(void *a);
@@ -119,7 +119,7 @@ public:
     /* 607 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0217b918 : public UnkStruct_020986e0 {
+class UnkStruct_0217b918 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0217b918() {}
     virtual s32 TryInitOnCreate();
@@ -127,7 +127,7 @@ public:
     void func_ov080_0217b9fc();
     BOOL func_ov080_0217bad0();
     void func_ov080_0217bc84(SlotPlayer *a, s32 b);
-    UnkStruct_0201325c *func_ov080_0217bd28(SlotPlayer *a);
+    Process *func_ov080_0217bd28(SlotPlayer *a);
     BOOL func_ov080_0217be58(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b918Fn *a);
@@ -157,7 +157,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
     BOOL func_ov080_0217c2bc();
     BOOL func_ov080_0217c32c();
     BOOL func_ov080_0217c450();

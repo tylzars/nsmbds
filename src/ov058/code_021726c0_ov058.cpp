@@ -15,7 +15,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 const Unk020a47a0 data_ov058_02173638 = {0, 0, 0x10000, 0x10000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-UnkStruct_0201325c *func_ov058_02173184(void) {
+Process *func_ov058_02173184(void) {
     return new Togepuku;
 }
 
@@ -39,35 +39,35 @@ BOOL Togepuku::func_ov058_02172dd8() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         if (mUnk_4b5 != 0) {
-            mUnk_c4 = 0x140;
+            mSpeedPerCall = 0x140;
         } else {
-            mUnk_c4 = 0x100;
+            mSpeedPerCall = 0x100;
         }
         mTogepukuNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        s8 v2 = func_ov000_020a069c(0, 0)->mUnk_11e;
-        func_ov000_020a0a70();
-        func_ov000_020a08c4();
+        s8 v2 = FindNearestSlotObject(0, 0)->mOwnerSlot;
+        AdvancePosByVelocity();
+        ApproachTargetVelocityX();
         UnkStruct_02039208 *v6 = &data_ov000_020caed8[v2];
-        mUnk_5c.x += v6->x;
-        if (mUnk_5c.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
-            mUnk_cc.y += 0x200;
-            if (mUnk_cc.y > 0x400) {
-                mUnk_cc.y = 0x400;
+        mPos.x += v6->x;
+        if (mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
+            mVelocity.y += 0x200;
+            if (mVelocity.y > 0x400) {
+                mVelocity.y = 0x400;
             }
         } else {
-            mUnk_5c.y = data_ov000_020cae0c[gCurrentSlot] - 0x10000;
-            mUnk_cc.y = 0;
+            mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x10000;
+            mVelocity.y = 0;
             mUnk_4b5 = 0;
-            mUnk_c4 = 0x100;
+            mSpeedPerCall = 0x100;
         }
         if (mUnk_2ca == 0) {
-            s32 v3 = mUnk_cc.x;
-            if (mUnk_dc.x == v3) {
-                if ((v3 > 0 && data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] - 0x40000 < mUnk_5c.x) ||
-                    (v3 < 0 && data_ov000_020cae1c[v2] + 0x40000 > mUnk_5c.x)) {
-                    mUnk_dc.x = -mUnk_dc.x;
+            s32 v3 = mVelocity.x;
+            if (mTargetVelocity.x == v3) {
+                if ((v3 > 0 && data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] - 0x40000 < mPos.x) ||
+                    (v3 < 0 && data_ov000_020cae1c[v2] + 0x40000 > mPos.x)) {
+                    mTargetVelocity.x = -mTargetVelocity.x;
                     mUnk_4b6 = mUnk_4b6 + 1;
                     if ((mUnk_4b6 & 1) == 0) {
                         mUnk_4b4 = 0x42;
@@ -75,22 +75,23 @@ BOOL Togepuku::func_ov058_02172dd8() {
                 }
             }
         }
-        mUnk_2bd = (mUnk_cc.x & 0x80000000) >> 31;
-        s32 v4 = mUnk_dc.x;
-        if (v4 > 0 && mUnk_cc.x > -0x200) {
-            mUnk_9c.mUnk_06 += 0x400;
+        mFacing = (mVelocity.x & 0x80000000) >> 31;
+        s32 v4 = mTargetVelocity.x;
+        if (v4 > 0 && mVelocity.x > -0x200) {
+            mRotation.mUnk_06 += 0x400;
             s16 v5 = data_ov000_020c4ec8[0];
-            if (mUnk_9c.mUnk_06 > v5) {
-                mUnk_9c.mUnk_06 = v5;
+            if (mRotation.mUnk_06 > v5) {
+                mRotation.mUnk_06 = v5;
             }
-        } else if (v4 < 0 && mUnk_cc.x < 0x200) {
-            mUnk_9c.mUnk_06 -= 0x400;
+        } else if (v4 < 0 && mVelocity.x < 0x200) {
+            mRotation.mUnk_06 -= 0x400;
             s16 v5 = data_ov000_020c4ec8[1];
-            if (mUnk_9c.mUnk_06 < v5) {
-                mUnk_9c.mUnk_06 = v5;
+            if (mRotation.mUnk_06 < v5) {
+                mRotation.mUnk_06 = v5;
             }
         }
-        func_020433f8(&mUnk_9c.mUnk_04, func_02043b6c(-mUnk_cc.y, mUnk_cc.x * data_ov000_020c4ec4[mUnk_2bd]), 0x180);
+        func_020433f8(&mRotation.mUnk_04, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+                      0x180);
         mTogepukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
         if (mUnk_4b4 != 0) {
             mUnk_4b4 = mUnk_4b4 - 1;
@@ -104,51 +105,53 @@ BOOL Togepuku::func_ov058_02172dd8() {
 }
 
 BOOL Togepuku::func_ov058_02172c9c() {
-    SlotPlayer *v1 = func_ov000_020a069c(0, 0);
+    SlotPlayer *v1 = FindNearestSlotObject(0, 0);
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {
-        mUnk_bc = -0x400;
-        mUnk_c0 = -0x2000;
+        mVerticalAcceleration = -0x400;
+        mVerticalTarget = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v2 != -1) {
-        s8 v3 = v1->mUnk_11e;
-        func_ov000_020a0a70();
-        func_ov000_020a085c();
+        s8 v3 = v1->mOwnerSlot;
+        AdvancePosByVelocity();
+        ApproachTargetVelocityY();
         UnkStruct_02039208 *v4 = &data_ov000_020caed8[v3];
-        mUnk_5c.x += v4->x;
-        if (mUnk_5c.y + 0x10000 > data_ov000_020cae0c[gCurrentSlot]) {
+        mPos.x += v4->x;
+        if (mPos.y + 0x10000 > data_ov000_020cae0c[gCurrentSlot]) {
             SetCurrentFunc(&Togepuku::func_ov058_02172b4c);
             return TRUE;
         }
-        if (mUnk_cc.y == mUnk_c0) {
-            mUnk_c0 = 0x4e00;
+        if (mVelocity.y == mVerticalTarget) {
+            mVerticalTarget = 0x4e00;
         }
-        func_020433f8(&mUnk_9c.mUnk_04, func_02043b6c(-mUnk_cc.y, mUnk_cc.x * data_ov000_020c4ec4[mUnk_2bd]), 0x400);
+        func_020433f8(&mRotation.mUnk_04, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+                      0x400);
         mTogepukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
 BOOL Togepuku::func_ov058_02172b4c() {
-    func_ov000_020a069c(0, 0);
+    FindNearestSlotObject(0, 0);
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_cc.y = 0x4e00;
-        mUnk_c0 = -0x4e00;
-        mUnk_4b0 = mUnk_cc.x;
-        mUnk_cc.x = data_ov000_020c4ec4[mUnk_2bd] << 13;
-        mUnk_bc = -0x300;
+        mVelocity.y = 0x4e00;
+        mVerticalTarget = -0x4e00;
+        mUnk_4b0 = mVelocity.x;
+        mVelocity.x = data_ov000_020c4ec4[mFacing] << 13;
+        mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 == -1) {
-        mUnk_cc.x = mUnk_4b0;
-        mUnk_c0 = 0;
-        mUnk_bc = 0;
+        mVelocity.x = mUnk_4b0;
+        mVerticalTarget = 0;
+        mVerticalAcceleration = 0;
     } else {
-        func_ov000_020a0a70();
-        func_ov000_020a085c();
-        func_020433f8(&mUnk_9c.mUnk_04, func_02043b6c(-mUnk_cc.y, mUnk_cc.x * data_ov000_020c4ec4[mUnk_2bd]), 0x200);
-        if (mUnk_cc.y < 0 && mUnk_5c.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
-            mUnk_cc.y = -0x1800;
+        AdvancePosByVelocity();
+        ApproachTargetVelocityY();
+        func_020433f8(&mRotation.mUnk_04, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+                      0x200);
+        if (mVelocity.y < 0 && mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
+            mVelocity.y = -0x1800;
             mUnk_4b5 = 1;
             SetCurrentFunc(&Togepuku::func_ov058_02172dd8);
             return TRUE;
@@ -178,17 +181,17 @@ s32 Togepuku::TryInitOnCreate() {
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
-    mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
-    mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
-    mUnk_8c.x = 0;
-    mUnk_8c.y = 0;
-    mUnk_8c.z = 0;
-    mUnk_120.func_ov000_020a47a0(this, &data_ov058_02173638, 0);
-    mUnk_120.func_ov000_020a46bc();
+    mFacing = func_ov000_0209acd4(this, &mPos);
+    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0;
+    mCenterOffset.z = 0;
+    mCollider.func_ov000_020a47a0(this, &data_ov058_02173638, 0);
+    mCollider.func_ov000_020a46bc();
     mUnk_4b6 = 0;
     mUnk_4b5 = 0;
-    mUnk_cc.x = data_ov058_02173630[mUnk_2bd];
-    mUnk_dc.x = mUnk_cc.x;
+    mVelocity.x = data_ov058_02173630[mFacing];
+    mTargetVelocity.x = mVelocity.x;
     SetCurrentFunc(&Togepuku::func_ov058_02172dd8);
     return TRUE;
 }
@@ -196,14 +199,14 @@ s32 Togepuku::TryInitOnCreate() {
 void Togepuku::func_ov058_02172908() {
     s32 v2 = data_ov000_020cae0c[gCurrentSlot];
     s32 v1 = data_ov000_020cadac[gCurrentSlot];
-    if ((mUnk_6c.y <= v1 && v2 < mUnk_5c.y) || (mUnk_5c.y < v2 && v1 <= mUnk_6c.y)) {
-        func_ov054_021646e0(mUnk_5c.x, 2);
+    if ((mPrevPos.y <= v1 && v2 < mPos.y) || (mPos.y < v2 && v1 <= mPrevPos.y)) {
+        func_ov054_021646e0(mPos.x, 2);
         UnkStruct_02039208 v3;
-        v3.func_ov010_02105640_inline(mUnk_5c.x, v2, mUnk_5c.z);
+        v3.func_ov010_02105640_inline(mPos.x, v2, mPos.z);
         CreateEmitterAt(0x10e, &v3);
         CreateEmitterAt(0x10f, &v3);
         CreateEmitterAt(0x113, &v3);
-        StartSoundId(0x173, &mUnk_5c);
+        StartSoundId(0x173, &mPos);
     }
 }
 
@@ -220,14 +223,14 @@ BOOL Togepuku::AdvanceNormalState() {
 }
 
 s32 Togepuku::DrawObject() {
-    UnkStruct_02039208 v1 = mUnk_5c;
-    UnkStruct_020391f8 v2 = mUnk_9c;
+    UnkStruct_02039208 v1 = mPos;
+    UnkStruct_020391f8 v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
-    func_ov000_02099440();
+    RefreshDrawScale();
     mTogepukuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
-    mTogepukuNsbmdAndNsbca.DrawWithScale(&mUnk_35c);
+    mTogepukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }
 
@@ -235,7 +238,7 @@ void Togepuku::NotifyEndRequested() {}
 
 s32 Togepuku::Release() {
     if ((mUnk_08 & 0x10) != 0) {
-        UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) func_0204d6a8(mUnk_4ac);
+        ReactiveObject *v1 = (ReactiveObject *) func_0204d6a8(mUnk_4ac);
         if (v1 != 0) {
             v1->mUnk_2cc = 0xff;
         }

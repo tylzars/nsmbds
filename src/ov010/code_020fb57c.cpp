@@ -120,7 +120,7 @@ s32 UnkStruct_02127840::TryInitOnCreate() {
     } else {
         mUnk_168 = 1;
     }
-    mUnk_11f = 0x80;
+    mGroupMask = 0x80;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -255,7 +255,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
         return;
     }
     data_ov000_020ca880 &= ~8;
-    ((UnkStruct_0201325c *) this)->RequestEnd();
+    ((Process *) this)->RequestEnd();
 }
 
 static inline BOOL IsEndBitClear(void) {
@@ -267,7 +267,7 @@ static inline BOOL func_ov010_020fc214_inline(void) {
 }
 
 void UnkStruct_02127840::InitSlideIn() {
-    mUnk_5c.x = 0x180000;
+    mPos.x = 0x180000;
     mStep = 0;
     mScaleTableIndex = 0;
     if (func_ov010_020fc214_inline() != 0) {
@@ -280,18 +280,18 @@ void UnkStruct_02127840::InitSlideIn() {
 }
 
 void UnkStruct_02127840::DrawAtPosition() {
-    AddMainOamEntriesWithScale(mOamSourceEntry, mUnk_5c.x >> 12, mUnk_5c.y, 0, mUnk_168, 0,
-                               (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mUnk_168, 0, (UnkStruct_020391e8 *) &mScale, 0,
+                               0, 0);
     DrawSlotValues();
 }
 
 void UnkStruct_02127840::AdvanceSlideInAndOut() {
     if (mStep == 0) {
-        mUnk_5c.x = mUnk_5c.x - 0xc000;
-        if (mUnk_5c.x > 0x80000) {
+        mPos.x = mPos.x - 0xc000;
+        if (mPos.x > 0x80000) {
             return;
         }
-        mUnk_5c.x = 0x80000;
+        mPos.x = 0x80000;
         mTimer = 20;
         mStep = 1;
         return;
@@ -327,8 +327,8 @@ void UnkStruct_02127840::AdvanceSlideInAndOut() {
         return;
     }
     if (mStep == 4) {
-        mUnk_5c.x = mUnk_5c.x - 0xc000;
-        if (mUnk_5c.x <= -0x80000) {
+        mPos.x = mPos.x - 0xc000;
+        if (mPos.x <= -0x80000) {
             mStep = mStep + 1;
         }
         return;
@@ -339,14 +339,14 @@ void UnkStruct_02127840::AdvanceSlideInAndOut() {
     if (IsEndBitClear() != 0) {
         return;
     }
-    ((UnkStruct_0201325c *) this)->RequestEnd();
+    ((Process *) this)->RequestEnd();
 }
 
 void UnkStruct_02127840::InitDropIn() {
-    mUnk_140 = (mUnk_5c.y + 16) << 12;
-    mUnk_5c.x = 0x80000;
-    mUnk_5c.y = -0x14000;
-    mUnk_b4 = 0;
+    mUnk_140 = (mPos.y + 16) << 12;
+    mPos.x = 0x80000;
+    mPos.y = -0x14000;
+    mMoveSpeed = 0;
     mStep = 0;
     mScaleTableIndex = 0;
     mTimer = 20;
@@ -356,8 +356,8 @@ void UnkStruct_02127840::InitDropIn() {
 
 void UnkStruct_02127840::DrawWithStretch() {
     RotationCenter v1;
-    s32 fixedHorizontal = mUnk_5c.x;
-    s32 fixedVertical = mUnk_5c.y;
+    s32 fixedHorizontal = mPos.x;
+    s32 fixedVertical = mPos.y;
     v1.mUnk_00 = 0;
     v1.mCenterY = 16;
     mScale.x = ((0x1000 - mScale.y) >> 2) + 0x1000;
@@ -377,15 +377,15 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
         return;
     }
     if (mStep == 1) {
-        mUnk_b4 = mUnk_b4 + 0x900;
-        if (mUnk_b4 > 0x10000) {
-            mUnk_b4 = 0x10000;
+        mMoveSpeed = mMoveSpeed + 0x900;
+        if (mMoveSpeed > 0x10000) {
+            mMoveSpeed = 0x10000;
         }
-        mUnk_5c.y = mUnk_5c.y + mUnk_b4;
-        if (mUnk_5c.y < mUnk_140) {
+        mPos.y = mPos.y + mMoveSpeed;
+        if (mPos.y < mUnk_140) {
             return;
         }
-        mUnk_5c.y = mUnk_140;
+        mPos.y = mUnk_140;
         mTimer = 20;
         mStep = 2;
         return;
@@ -413,18 +413,18 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
     }
     if (mStep == 6) {
         if ((data_ov000_020ca8c0 & 0x4000) != 0) {
-            mUnk_b4 = 0;
+            mMoveSpeed = 0;
             mStep = 7;
         }
         return;
     }
     if (mStep == 7) {
-        mUnk_b4 = mUnk_b4 + 0x900;
-        if (mUnk_b4 > 0x10000) {
-            mUnk_b4 = 0x10000;
+        mMoveSpeed = mMoveSpeed + 0x900;
+        if (mMoveSpeed > 0x10000) {
+            mMoveSpeed = 0x10000;
         }
-        mUnk_5c.y = mUnk_5c.y + mUnk_b4;
-        if (mUnk_5c.y >= 0x100000) {
+        mPos.y = mPos.y + mMoveSpeed;
+        if (mPos.y >= 0x100000) {
             mStep = mStep + 1;
         }
         return;
@@ -435,7 +435,7 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
     if (IsEndBitClear() != 0) {
         return;
     }
-    ((UnkStruct_0201325c *) this)->RequestEnd();
+    ((Process *) this)->RequestEnd();
 }
 
 void UnkStruct_02127840::InitScaleIn() {
@@ -498,7 +498,7 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
         } else if ((s32) func_020204c0(slot) < (s32) func_020204c0(otherSlot)) {
             mState = 1;
             InitSlideIn();
-            mUnk_5c.y = 0x44;
+            mPos.y = 0x44;
             StartSeqUnlessCurrent(4, 0);
         } else {
             mState = 2;
@@ -527,7 +527,7 @@ void UnkStruct_02127840::AdvanceScaleInThenCompare() {
 void UnkStruct_02127840::InitSlideInWithHold() {
     mTimer = 0x3c;
     InitSlideIn();
-    mUnk_5c.y = 0x44;
+    mPos.y = 0x44;
 }
 
 void UnkStruct_02127840::InitDropInWithHold() {

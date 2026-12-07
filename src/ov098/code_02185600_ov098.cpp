@@ -24,7 +24,7 @@ static inline s8 *func_ov098_02186124_inline(u8 i) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov098_02186664(void) {
+Process *func_ov098_02186664(void) {
     return new UnkStruct_021894a8();
 }
 
@@ -72,7 +72,7 @@ void UnkStruct_021894a8::RecordContactAndScoreChain(UnkStruct_021894a8 *self, Un
         self->mUnk_3dd = chainCount;
     }
     contactObject->mUnk_3b4 |= 0x80;
-    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mUnk_5c.x) & 0x80000000) >> 31;
+    contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
 }
 
 void UnkStruct_021894a8::RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, Unk021894a8A *contactObject) {
@@ -97,7 +97,7 @@ void UnkStruct_021894a8::RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, Unk
         return;
     }
     s8 contactSlot = contactObject->mUnk_11e;
-    u32 sideBit = ((contactObject->mUnk_60 - self->mUnk_5c.x) & 0x80000000) >> 31;
+    u32 sideBit = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     if (contactObject->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
@@ -133,7 +133,7 @@ void UnkStruct_021894a8::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_021894a8::CreateContent() {
-    UnkStruct_02039208 createPos(mUnk_5c.x, mUnk_5c.y, 0);
+    UnkStruct_02039208 createPos(mPos.x, mPos.y, 0);
     s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
     u32 contentFlags = 0x20000000;
     if (mContentKind == 0) {
@@ -171,9 +171,9 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
             contentObject->mUnk_5ca = 1;
         }
     }
-    s32 contentVertical = mUnk_5c.y - 0x8000 + mContentOffsetY;
+    s32 contentVertical = mPos.y - 0x8000 + mContentOffsetY;
     Unk021894a8B *targetObject = mContentObject;
-    targetObject->mUnk_60 = mUnk_5c.x;
+    targetObject->mUnk_60 = mPos.x;
     targetObject->mUnk_64 = contentVertical;
     targetObject->mUnk_68 = 0;
 }
@@ -181,7 +181,7 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
 void UnkStruct_021894a8::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
     UnkStruct_020391e8 knockVector(
-        *func_ov098_02186124_inline((slotObject->mUnk_5c.x - mUnk_5c.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
+        *func_ov098_02186124_inline((slotObject->mPos.x - mPos.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
 
@@ -211,7 +211,7 @@ BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
         mIsHidden = 1;
         mBounds.func_ov000_020ab350();
         SetCurrentFunc(&gCurveBrokenFuncEntry);
-        func_ov000_0209eefc(mUnk_5c.x, mUnk_5c.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
+        func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
         func_020200d4(mStrikerSlot, 10);
         return FALSE;
     }
@@ -288,8 +288,8 @@ s32 UnkStruct_021894a8::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_021894a8::TryInitOnCreate() {
-    mTilePos.mUnk_04 = mUnk_5c.x >> 12;
-    mTilePos.mUnk_08 = -(mUnk_5c.y >> 12);
+    mTilePos.mUnk_04 = mPos.x >> 12;
+    mTilePos.mUnk_08 = -(mPos.y >> 12);
     if (data_ov000_020cad40->IsTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
         return FALSE;
     }
@@ -306,10 +306,10 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mUnk_6d0 = (param >> 8) & 1;
     mFirstCurveExtent = ((param >> 12) & 0xff) << 16;
     mSecondCurveExtent = ((param >> 20) & 0xff) << 16;
-    mUnk_5c.y += 0x50000;
-    mCurveStartPos.x = mUnk_5c.x;
-    mCurveStartPos.y = mUnk_5c.y + 0x8000;
-    mCurveStartPos.z = mUnk_5c.z - 0x20000;
+    mPos.y += 0x50000;
+    mCurveStartPos.x = mPos.x;
+    mCurveStartPos.y = mPos.y + 0x8000;
+    mCurveStartPos.z = mPos.z - 0x20000;
     mCurve.InitAtPosition(&mCurveStartPos, mFirstCurveExtent, mSecondCurveExtent);
     u16 startedCount = 0;
     if (data_ov000_020ca2a4.mUnk_00 == 0 || (data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
@@ -318,8 +318,8 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     }
     UnkStruct_020391e8 endOffset;
     mCurve.GetEndOffset(&endOffset);
-    mUnk_5c.x = endOffset.mUnk_04 + mCurveStartPos.x;
-    mUnk_5c.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
+    mPos.x = endOffset.mUnk_04 + mCurveStartPos.x;
+    mPos.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
     mContentObject = 0;
     mContentObjectId = 0;
     mUnk_6e4 = 0;
@@ -346,12 +346,12 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_36c.mUnk_04 = 0xc0;
-    mUnk_36c.mUnk_08 = 0x200;
-    mUnk_384.mUnk_04 = 0;
-    mUnk_384.mUnk_08 = 0;
-    mUnk_378.mUnk_04 = 0;
-    mUnk_378.mUnk_08 = 0;
+    mEndBoundsSize.mUnk_04 = 0xc0;
+    mEndBoundsSize.mUnk_08 = 0x200;
+    mBoundsOffset.mUnk_04 = 0;
+    mBoundsOffset.mUnk_08 = 0;
+    mViewBoundsSize.mUnk_04 = 0;
+    mViewBoundsSize.mUnk_08 = 0;
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
@@ -374,8 +374,8 @@ BOOL UnkStruct_021894a8::AdvanceNormalState() {
     mCurve.Update();
     UnkStruct_020391e8 endOffset;
     mCurve.GetEndOffset(&endOffset);
-    mUnk_5c.x = endOffset.mUnk_04 + mCurveStartPos.x;
-    mUnk_5c.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
+    mPos.x = endOffset.mUnk_04 + mCurveStartPos.x;
+    mPos.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
     AdvanceCurrentFuncOrDefault();
     UpdateContentOffsetAndPos();
     mBounds.func_ov000_020ab2cc();
@@ -396,10 +396,10 @@ BOOL UnkStruct_021894a8::AdvanceNormalState() {
 s32 UnkStruct_021894a8::DrawObject() {
     mCurve.FlushAndDraw();
     if (mIsHidden == 0) {
-        UnkStruct_02039208 drawPos = mUnk_5c;
-        UnkStruct_020391f8 drawAngles = mUnk_9c;
+        UnkStruct_02039208 drawPos = mPos;
+        UnkStruct_020391f8 drawAngles = mRotation;
         if (mIsUsed == 0) {
-            drawPos.y += 0x8000 - (data_02080304[(((u16) mUnk_9c.mUnk_04 >> 4) << 1) + 1] << 3);
+            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mUnk_04 >> 4) << 1) + 1] << 3);
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
             mUnk_3f4.mUnk_60 = data_0208b6e8;

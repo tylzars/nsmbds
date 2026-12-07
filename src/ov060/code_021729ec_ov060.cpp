@@ -16,7 +16,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0201325c *func_ov060_021733ac(void) {
+Process *func_ov060_021733ac(void) {
     return new UnkStruct_021734f4;
 }
 
@@ -64,19 +64,19 @@ void UnkStruct_021734f4::func_ov060_02173028() {
     do {
         Unk0201b0e8B *v7 = mUnk_41c[v2].mUnk_10;
         while (v7 != 0) {
-            UnkStruct_020986e0 *v24 = v7->mUnk_04;
+            ReactiveObject *v24 = v7->mUnk_04;
             SlotPlayerState *v8 = (SlotPlayerState *) v24;
-            if (v8->mUnk_11c == 1) {
+            if (v8->mGroup == 1) {
                 s8 v21 = v8->mPower;
                 u32 v22 = v8->mUnk_778;
                 s32 v9 = v21 == 4;
                 u32 v10 = v22 & PLAYER_FLAG_GROUND_POUND_DIVE;
                 if (v9 == 0 || v10 != 0) {
-                    u32 v11 = v8->mUnk_11e;
+                    u32 v11 = v8->mOwnerSlot;
                     if (v11 < 2) {
                         v1.mUnk_00[v11] = 1;
                         if (mUnk_1e58.mUnk_00[v11] == 0) {
-                            CreateEmitterAt(0xa8, &v24->mUnk_5c);
+                            CreateEmitterAt(0xa8, &v24->mPos);
                         }
                         s32 v12 = v2;
                         s32 v14;
@@ -224,8 +224,8 @@ s32 UnkStruct_021734f4::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3b4 = 1;
-    mUnk_5c.z = 0x180000;
+    mPendingReactions = 1;
+    mPos.z = 0x180000;
     u8 *p = mUnk_1e58.mUnk_00;
     p[0] = 0;
     p[1] = 0;
@@ -264,7 +264,7 @@ BOOL UnkStruct_021734f4::AdvanceNormalState() {
 s32 UnkStruct_021734f4::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v1(mPos);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
     mUnk_3f4.func_ov060_021726c0(&v1, mUnk_151c, mUnk_1e64, mUnk_16cc);
@@ -272,13 +272,13 @@ s32 UnkStruct_021734f4::DrawObject() {
 }
 
 BOOL UnkStruct_021734f4::IsOutsideView() {
-    if (mUnk_3e9 != 0) {
+    if (mAlwaysInView != 0) {
         return FALSE;
     }
-    if (mUnk_340 == 5) {
+    if (mBehaviorState == 5) {
         return FALSE;
     }
-    return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &mUnk_3f4.mUnk_18, gCurrentSlot) != 0;
+    return func_0200ae9c((Unk0200ace4 *) &mPos, &mUnk_3f4.mUnk_18, gCurrentSlot) != 0;
 }
 
 const s32 data_ov060_0217348c[2] = {0xb000, 0xb000};

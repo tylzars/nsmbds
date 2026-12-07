@@ -156,7 +156,7 @@ void SetThreePlayersPlayableSeqCount(s32 a) {
     }
 }
 
-static inline s32 func_0204ccec_inline(UnkStruct_0201325c *v1, Unk02044cc8 *v2) {
+static inline s32 func_0204ccec_inline(Process *v1, Unk02044cc8 *v2) {
     s32 r;
     Unk02044cc8 *f;
     u32 t = v2->mUnk_04 & 0x10;
@@ -294,7 +294,7 @@ Unk0204d2acA *Unk0204d7b4::func_0204d758(s32 b, Unk0204d2acA *c) {
     }
     if (p != 0) {
         do {
-            d = p->mUnk_10->mUnk_0c == b;
+            d = p->mUnk_10->mKindNumber == b;
             if (d) {
                 return p;
             }
@@ -314,7 +314,7 @@ Unk0204d2acA *Unk0204d7b4::func_0204d6fc(s32 b, Unk0204d2acA *c) {
     }
     if (p != 0) {
         do {
-            d = p->mUnk_10->mUnk_12 == b;
+            d = p->mUnk_10->mCategory == b;
             if (d) {
                 return p;
             }
@@ -329,23 +329,23 @@ s32 LookupLoopProcName(s32 loopNumber) {
 }
 
 s32 Unk0204d2acN::func_0204d6dc() {
-    return mUnk_34.mUnk_08->mUnk_04 & 7;
+    return mUnk_34.mUnk_08->mId & 7;
 }
 
-UnkStruct_0201325c *func_0204d6a8(s32 a) {
+Process *func_0204d6a8(s32 a) {
     Unk0204d2acD *r = data_0208fb58[a & 7].func_0204d428(a);
 
     return r != 0 ? r->mUnk_08 : 0;
 }
 
-UnkStruct_0201325c *FindNextObjectOfKind(s32 kind, UnkStruct_0201325c *previous) {
-    Unk0204d2acA *r = data_0208fb0c.func_0204d758(kind, previous != 0 ? &previous->mUnk_14 : 0);
+Process *FindNextObjectOfKind(s32 kind, Process *previous) {
+    Unk0204d2acA *r = data_0208fb0c.func_0204d758(kind, previous != 0 ? &previous->mLinks : 0);
 
     return r != 0 ? r->mUnk_10 : 0;
 }
 
-UnkStruct_0201325c *func_0204d630(s32 a, UnkStruct_0201325c *b) {
-    Unk0204d2acA *r = data_0208fb0c.func_0204d6fc(a, b != 0 ? &b->mUnk_14 : 0);
+Process *func_0204d630(s32 a, Process *b) {
+    Unk0204d2acA *r = data_0208fb0c.func_0204d6fc(a, b != 0 ? &b->mLinks : 0);
 
     return r != 0 ? r->mUnk_10 : 0;
 }
@@ -441,7 +441,7 @@ Unk0204d2acD *Unk0204d428::func_0204d428(s32 b) {
     u32 c;
     if (p != 0) {
         do {
-            c = p->mUnk_08->mUnk_04 == b;
+            c = p->mUnk_08->mId == b;
             if (c) {
                 return p;
             }
@@ -451,21 +451,21 @@ Unk0204d2acD *Unk0204d428::func_0204d428(s32 b) {
     return 0;
 }
 
-UnkStruct_0201325c::UnkStruct_0201325c() : mUnk_14(this) {
-    UnkStruct_0201325c *p;
+Process::Process() : mLinks(this) {
+    Process *p;
     Unk0201f3a4B *e;
 
-    mUnk_04 = data_02085224;
+    mId = data_02085224;
     data_02085224++;
     mUnk_08 = data_0208fb04;
-    mUnk_0c = data_0208faf4;
-    mUnk_12 = data_0208faec;
-    func_02043acc(&data_0208fb0c, &mUnk_14, data_0208faf8);
-    func_020438b0(&data_0208fb58[mUnk_14.func_0204d6dc()], &mUnk_14.mUnk_34);
-    e = data_0208fb98[mUnk_0c];
-    func_0204d2ac_inline(&mUnk_14.mUnk_14, e->mUnk_00.mUnk_04);
-    func_0204d2ac_inline(&mUnk_14.mUnk_24, e->mUnk_00.mUnk_06);
-    p = func_0204d078();
+    mKindNumber = data_0208faf4;
+    mCategory = data_0208faec;
+    func_02043acc(&data_0208fb0c, &mLinks, data_0208faf8);
+    func_020438b0(&data_0208fb58[mLinks.func_0204d6dc()], &mLinks.mUnk_34);
+    e = data_0208fb98[mKindNumber];
+    func_0204d2ac_inline(&mLinks.mUnk_14, e->mUnk_00.mUnk_04);
+    func_0204d2ac_inline(&mLinks.mUnk_24, e->mUnk_00.mUnk_06);
+    p = GetParent();
     if (p != 0) {
         if ((p->mGateBlockFlags & 1) || (p->mGateBlockFlags & 2)) {
             mGateBlockFlags |= 2;
@@ -476,68 +476,68 @@ UnkStruct_0201325c::UnkStruct_0201325c() : mUnk_14(this) {
     }
 }
 
-UnkStruct_0201325c::~UnkStruct_0201325c() {}
+Process::~Process() {}
 
-s32 UnkStruct_0201325c::TryInitOnCreate() {
+s32 Process::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::TryPassCreateGate() {
+s32 Process::TryPassCreateGate() {
     return 1;
 }
 
-void UnkStruct_0201325c::ProcessCreateResult(s32 a) {
+void Process::ProcessCreateResult(s32 a) {
     u32 b;
     if (a != 2) {
         return;
     }
-    func_02043920(&data_0208fb48, &mUnk_14.mUnk_14);
+    func_02043920(&data_0208fb48, &mLinks.mUnk_14);
     b = gLoopProcNumber == 3;
     if (b) {
-        mUnk_10 = 1;
+        mJoinPending = 1;
         return;
     }
-    data_0208fb18.func_0204d4e4(&mUnk_14.mUnk_14);
-    data_0208fb38.func_0204d4e4(&mUnk_14.mUnk_24);
-    mUnk_0e = 1;
+    data_0208fb18.func_0204d4e4(&mLinks.mUnk_14);
+    data_0208fb38.func_0204d4e4(&mLinks.mUnk_24);
+    mLifecycleState = 1;
 }
 
-s32 UnkStruct_0201325c::Release() {
+s32 Process::Release() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::TryPassDeleteGate() {
-    if (mUnk_54 != 0 && mUnk_54->func_0204d82c() == 0 || mUnk_14.mUnk_04 != 0) {
+s32 Process::TryPassDeleteGate() {
+    if (mUnk_54 != 0 && mUnk_54->func_0204d82c() == 0 || mLinks.mUnk_04 != 0) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_0201325c::ProcessDeleteResult(s32 a) {
+void Process::ProcessDeleteResult(s32 a) {
     if (a != 2) {
         return;
     }
-    func_02043a54(&data_0208fb0c, &mUnk_14);
-    func_02043920(&data_0208fb58[mUnk_14.func_0204d6dc()], &mUnk_14.mUnk_34);
-    func_02043920(&data_0208fb28, &mUnk_14.mUnk_14);
-    if (mUnk_58 != 0) {
-        func_02045128(mUnk_58);
+    func_02043a54(&data_0208fb0c, &mLinks);
+    func_02043920(&data_0208fb58[mLinks.func_0204d6dc()], &mLinks.mUnk_34);
+    func_02043920(&data_0208fb28, &mLinks.mUnk_14);
+    if (mHeap != 0) {
+        func_02045128(mHeap);
     }
     if (mUnk_54 != 0) {
         mUnk_54->func_0204d908();
     }
-    this->~UnkStruct_0201325c();
+    this->~Process();
     func_02044ab0(this, data_0208b720);
 }
 
-void UnkStruct_0201325c::NotifyEndRequested() {}
+void Process::NotifyEndRequested() {}
 
-void UnkStruct_0201325c::RequestEnd() {
+void Process::RequestEnd() {
     u32 a;
     if (mEndRequested != 0) {
         return;
     }
-    a = mUnk_0e == 2;
+    a = mLifecycleState == 2;
     if (a) {
         return;
     }
@@ -545,95 +545,95 @@ void UnkStruct_0201325c::RequestEnd() {
     NotifyEndRequested();
 }
 
-UnkStruct_0201325c *UnkStruct_0201325c::func_0204d078() {
-    if (mUnk_14.mUnk_00 != 0) {
-        return ((Unk0204d2acA *) mUnk_14.mUnk_00)->mUnk_10;
+Process *Process::GetParent() {
+    if (mLinks.mUnk_00 != 0) {
+        return ((Unk0204d2acA *) mLinks.mUnk_00)->mUnk_10;
     }
     return 0;
 }
 
-s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
+s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
     Unk02044cc8 *f;
-    Unk02044cc8 *r7;
+    Unk02044cc8 *trialHeap;
     u32 r6;
     Unk02044cc8 *r4;
     s32 r5;
     u32 c;
     u32 t;
     Unk02044cc8 *d;
-    r7 = 0;
-    if (mUnk_58 != 0) {
+    trialHeap = 0;
+    if (mHeap != 0) {
         return 1;
     }
-    if (a != 0) {
-        r7 = func_02045240(a, b, 32);
-        if (r7 != 0) {
-            t = r7->mUnk_04 & 0x10;
+    if (size != 0) {
+        trialHeap = func_02045240(size, parentHeap, 32);
+        if (trialHeap != 0) {
+            t = trialHeap->mUnk_04 & 0x10;
             if (t != 0) {
-                func_02045040(r7, 16, 16);
+                func_02045040(trialHeap, 16, 16);
             }
-            f = func_02044b48(r7);
+            f = func_02044b48(trialHeap);
             r5 = TryCreateModelsOrLocateTex();
             func_02044b48(f);
             if (t == 0) {
-                if (func_02045040(r7, 16, 16) == 0) {
+                if (func_02045040(trialHeap, 16, 16) == 0) {
                     r5 = 0;
                 }
             }
             if (r5 == 0) {
-                DeleteHeap(r7);
-                r7 = 0;
+                DeleteHeap(trialHeap);
+                trialHeap = 0;
             } else {
-                t = r7->mUnk_08;
-                r6 = t - func_02044f34(r7) + 31 & ~31;
-                if (a == r6) {
-                    AdjustHeap(r7);
-                    mUnk_58 = r7;
+                t = trialHeap->mUnk_08;
+                r6 = t - func_02044f34(trialHeap) + 31 & ~31;
+                if (size == r6) {
+                    AdjustHeap(trialHeap);
+                    mHeap = trialHeap;
                     return 1;
                 }
             }
         }
     }
-    if (r7 == 0) {
-        r7 = func_02045240(-1, b, 32);
-        a = r7->mUnk_04;
-        a &= 0x10;
-        if (a != 0) {
-            func_02045040(r7, 16, 16);
+    if (trialHeap == 0) {
+        trialHeap = func_02045240(-1, parentHeap, 32);
+        size = trialHeap->mUnk_04;
+        size &= 0x10;
+        if (size != 0) {
+            func_02045040(trialHeap, 16, 16);
         }
-        d = func_02044b48(r7);
+        d = func_02044b48(trialHeap);
         r5 = TryCreateModelsOrLocateTex();
         func_02044b48(d);
-        if (a == 0) {
-            if (func_02045040(r7, 16, 16) == 0) {
+        if (size == 0) {
+            if (func_02045040(trialHeap, 16, 16) == 0) {
                 r5 = 0;
             }
         }
         if (r5 == 0) {
-            DeleteHeap(r7);
+            DeleteHeap(trialHeap);
             RequestEnd();
             return 0;
         }
-        a = r7->mUnk_08;
-        r6 = a - func_02044f34(r7) + 31 & ~31;
+        size = trialHeap->mUnk_08;
+        r6 = size - func_02044f34(trialHeap) + 31 & ~31;
     }
-    if (r7 != 0) {
+    if (trialHeap != 0) {
         r4 = 0;
-        c = r7->mUnk_08;
-        r5 = c - func_02044f34(r7);
-        if ((r5 + 15 & ~15) + 0x30 < func_02044f34(b)) {
-            r4 = func_02045240(r6, b, 32);
+        c = trialHeap->mUnk_08;
+        r5 = c - func_02044f34(trialHeap);
+        if ((r5 + 15 & ~15) + 0x30 < func_02044f34(parentHeap)) {
+            r4 = func_02045240(r6, parentHeap, 32);
         }
         if (r4 != 0) {
-            if (r4 < r7) {
-                DeleteHeap(r7);
-                r7 = 0;
+            if (r4 < trialHeap) {
+                DeleteHeap(trialHeap);
+                trialHeap = 0;
                 f = func_02044b48(r4);
                 r5 = TryCreateModelsOrLocateTex();
                 func_02044b48(f);
                 if (r5 == 0) {
                     DeleteHeap(r4);
-                    r4 = r7;
+                    r4 = trialHeap;
                 }
             } else {
                 DeleteHeap(r4);
@@ -642,12 +642,12 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
         }
         if (r4 != 0) {
             AdjustHeap(r4);
-            mUnk_58 = r4;
+            mHeap = r4;
             return 1;
         }
-        if (r7 != 0) {
-            AdjustHeap(r7);
-            mUnk_58 = r7;
+        if (trialHeap != 0) {
+            AdjustHeap(trialHeap);
+            mHeap = trialHeap;
             return 1;
         }
     }
@@ -655,22 +655,22 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
     return 0;
 }
 
-s32 UnkStruct_0201325c::func_v14(u32 a, Unk02044cc8 *b) {
-    Unk02044cc8 *r8;
-    s32 r7;
+s32 Process::func_v14(u32 size, Unk02044cc8 *parentHeap) {
+    Unk02044cc8 *newHeap;
+    s32 hookResult;
 
-    if (mUnk_58 != 0) {
+    if (mHeap != 0) {
         return 1;
     }
-    if (a != 0) {
-        r8 = func_02045240(a, b, 32);
-        if (r8 != 0) {
-            r7 = func_0204ccec_inline(this, r8);
-            func_02044f34(r8);
-            if (r7 == 0) {
-                DeleteHeap(r8);
+    if (size != 0) {
+        newHeap = func_02045240(size, parentHeap, 32);
+        if (newHeap != 0) {
+            hookResult = func_0204ccec_inline(this, newHeap);
+            func_02044f34(newHeap);
+            if (hookResult == 0) {
+                DeleteHeap(newHeap);
             } else {
-                mUnk_58 = r8;
+                mHeap = newHeap;
                 return 1;
             }
         }
@@ -679,11 +679,11 @@ s32 UnkStruct_0201325c::func_v14(u32 a, Unk02044cc8 *b) {
     return 0;
 }
 
-s32 UnkStruct_0201325c::TryCreateModelsOrLocateTex() {
+s32 Process::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-void *UnkStruct_0201325c::operator new(unsigned long size) {
+void *Process::operator new(unsigned long size) {
     void *p = func_02045040(data_0208b720, size, -4);
     if (p == 0) {
         return 0;
@@ -692,50 +692,50 @@ void *UnkStruct_0201325c::operator new(unsigned long size) {
     return p;
 }
 
-void UnkStruct_0201325c::operator delete(void *p) {
+void Process::operator delete(void *p) {
     func_02044d94(data_0208b720, p);
 }
 
-void UnkStruct_0201325c::func_0204cc04() {
-    u32 a;
-    func_0204cba0(this);
+void Process::RunCreateOrQueue() {
+    u32 isCreateListActive;
+    RunCreatePass(this);
     if (mEndRequested != 0) {
         return;
     }
-    if (mUnk_10 == 0 && (s64) ((s32) (mUnk_0e == 0))) {
-        a = gLoopProcNumber == 2;
-        if (a) {
-            mUnk_11 = 1;
+    if (mJoinPending == 0 && (s64) ((s32) (mLifecycleState == 0))) {
+        isCreateListActive = gLoopProcNumber == 2;
+        if (isCreateListActive) {
+            mQueuePending = 1;
             return;
         }
-        func_020438e8(&data_0208fb48, &mUnk_14.mUnk_14);
+        func_020438e8(&data_0208fb48, &mLinks.mUnk_14);
     }
 }
 
-s32 func_0204cba0(UnkStruct_0201325c *p) {
-    return func_01ffd524(p, data_02085240, data_02085238, data_02085228);
+s32 RunCreatePass(Process *process) {
+    return func_01ffd524(process, data_02085240, data_02085238, data_02085228);
 }
 
-s32 UnkStruct_0201325c::func_0204cb20() {
-    u16 a = mUnk_0c;
-    s32 r = func_01ffd524(this, data_02085230, data_02085248, data_02085250);
-    if (r == 1) {
-        func_0204c948(a);
+s32 Process::RunDeletePass() {
+    u16 kindNumber = mKindNumber;
+    s32 result = func_01ffd524(this, data_02085230, data_02085248, data_02085250);
+    if (result == 1) {
+        func_0204c948(kindNumber);
     }
-    return r;
+    return result;
 }
 
-s32 UnkStruct_0201325c::func_0204cac0() {
-    Unk02043750 *h = &mUnk_14;
-    Unk02043750 *e = func_020439f0(h);
-    Unk0204d2acA *n = (Unk0204d2acA *) h->mUnk_04;
-    u32 a;
-    while (n != 0 && n != e) {
-        a = n->mUnk_10->mUnk_0e == 0;
-        if (a) {
+s32 Process::IsAnyChildCreating() {
+    Unk02043750 *headLinks = &mLinks;
+    Unk02043750 *endLinks = func_020439f0(headLinks);
+    Unk0204d2acA *childLinks = (Unk0204d2acA *) headLinks->mUnk_04;
+    u32 isCreating;
+    while (childLinks != 0 && childLinks != endLinks) {
+        isCreating = childLinks->mUnk_10->mLifecycleState == 0;
+        if (isCreating) {
             return 1;
         }
-        n = func_02043a2c(n);
+        childLinks = func_02043a2c(childLinks);
     }
 
     return 0;
@@ -748,8 +748,8 @@ void func_0204ca80(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
     data_0208faf8 = b;
 }
 
-UnkStruct_0201325c *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
-    UnkStruct_0201325c *r;
+Process *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
+    Process *r;
 
     gCreatingObjectId = a;
     gCreatingObjectStep = 1;
@@ -766,7 +766,7 @@ UnkStruct_0201325c *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
         return 0;
     }
     gCreatingObjectStep = 4;
-    r->func_0204cc04();
+    r->RunCreateOrQueue();
     gCreatingObjectStep = 0;
     gCreatingObjectId = 0xffff;
     return r;
@@ -786,14 +786,14 @@ void func_0204c948(u16 a) {
     data_0208fb00(a);
 }
 
-UnkStruct_0201325c *func_0204c920(u16 a, UnkStruct_0201325c *b, u32 c, u32 d) {
+Process *func_0204c920(u16 a, Process *b, u32 c, u32 d) {
     if (b == 0) {
         return 0;
     }
-    return func_0204c9a4(a, &b->mUnk_14, c, d);
+    return func_0204c9a4(a, &b->mLinks, c, d);
 }
 
-UnkStruct_0201325c *func_0204c908(u16 a, u32 b, u32 c) {
+Process *func_0204c908(u16 a, u32 b, u32 c) {
     return func_0204c9a4(a, 0, b, c);
 }
 

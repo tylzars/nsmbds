@@ -4,8 +4,8 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov000/code_020b2408.h"
 
-Unk0204c9a4W data_ov054_02170400 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02166b00, 0x11d, 0x121}, 0};
-Unk0204c9a4W data_ov054_021703f4 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02166ad4, 0x11e, 0x122}, 0};
+Unk0204c9a4W data_ov054_02170400 = {{(Process * (*) (void) ) func_ov054_02166b00, 0x11d, 0x121}, 0};
+Unk0204c9a4W data_ov054_021703f4 = {{(Process * (*) (void) ) func_ov054_02166ad4, 0x11e, 0x122}, 0};
 
 UnkStruct_02170414 *func_ov054_02166b00(void) {
     return new UnkStruct_02170414;
@@ -18,32 +18,32 @@ UnkStruct_02170414 *func_ov054_02166ad4(void) {
 s32 UnkStruct_02170414::TryInitOnCreate() {
     Unk020b063cB v1;
     u32 v2 = mUnk_08;
-    if (mUnk_0c == 0x11d) {
-        s32 v3 = -mUnk_5c.y;
+    if (mKindNumber == 0x11d) {
+        s32 v3 = -mPos.y;
         v1.mUnk_04 = v3;
         v1.mUnk_00 = v3 - ((v2 & 0xff000) << 4);
         u8 v4;
         if ((v2 & 0x800) == 0) {
-            s32 v5 = mUnk_5c.x;
+            s32 v5 = mPos.x;
             v1.mUnk_08 = v5;
             v1.mUnk_0c = v5 + ((v2 & 0xff0) << 12);
             v4 = 0;
         } else {
             s32 v6 = ((v2 & 0xff0) | -0x1000) * -1;
-            s32 v5 = mUnk_5c.x;
+            s32 v5 = mPos.x;
             v4 = 1;
             v1.mUnk_0c = v5;
             v1.mUnk_08 = v5 - (v6 << 12);
         }
-        data_ov000_020cad40->func_ov000_020b0f8c(&v1, mUnk_5c.x, mUnk_2be, v4, v2 & 0xf);
+        data_ov000_020cad40->func_ov000_020b0f8c(&v1, mPos.x, mContainingRectId, v4, v2 & 0xf);
     } else {
-        s32 v3 = -mUnk_5c.y;
+        s32 v3 = -mPos.y;
         v1.mUnk_04 = v3;
         v1.mUnk_00 = v3 - ((v2 & 0xf0) << 12);
-        s32 v5 = mUnk_5c.x;
+        s32 v5 = mPos.x;
         v1.mUnk_0c = v5 + 0x10000;
         v1.mUnk_08 = v5;
-        data_ov000_020cad40->func_ov000_020b1040(&v1, mUnk_2be, v2 & 0xf);
+        data_ov000_020cad40->func_ov000_020b1040(&v1, mContainingRectId, v2 & 0xf);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

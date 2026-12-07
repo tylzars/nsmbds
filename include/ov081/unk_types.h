@@ -12,7 +12,7 @@ class Pakkun;
 typedef BOOL (UnkStruct_0217b728::*Unk0217b728Fn)(s32);
 typedef BOOL (Pakkun::*Unk0217b8a4Fn)(s32);
 
-class UnkStruct_0217b728 : public UnkStruct_020986e0 {
+class UnkStruct_0217b728 : public ReactiveObject {
 public:
     virtual ~UnkStruct_0217b728() {}
     virtual s32 TryInitOnCreate();
@@ -50,7 +50,7 @@ public:
     /* 5fe */ u8 pad_5fe[2];
 };
 
-class Pakkun : public UnkStruct_020986e0 {
+class Pakkun : public ReactiveObject {
 public:
     virtual ~Pakkun() {}
     virtual s32 TryInitOnCreate();
