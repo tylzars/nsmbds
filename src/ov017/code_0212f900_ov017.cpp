@@ -31,7 +31,7 @@ static inline BOOL func_ov017_021325a4_inline(s32 a, s32 b) {
     return a == b;
 }
 
-Process *func_ov017_02133000(void) {
+Process *CreateThunderJugem(void) {
     return new ThunderJugem();
 }
 
@@ -67,35 +67,35 @@ void ThunderJugem::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void ThunderJugem::func_ov017_02132e94() {
-    if (mUnk_55c != 0) {
+void ThunderJugem::UpdateFlash() {
+    if (mFlashIntervalTimer != 0) {
         return;
     }
-    if (mUnk_55e <= 1) {
+    if (mFlashRemaining <= 1) {
         return;
     }
-    mUnk_55a = (mUnk_55a + 1) & 1;
-    if (mUnk_55a == 0) {
+    mFlashToggle = (mFlashToggle + 1) & 1;
+    if (mFlashToggle == 0) {
         mUnk_4b8 = 1;
     } else {
         mUnk_4b8 = 0;
     }
-    mUnk_55c = 8;
+    mFlashIntervalTimer = 8;
 }
 
-BOOL ThunderJugem::func_ov017_02132e04() {
+BOOL ThunderJugem::StartHurtOrDefeat() {
     BOOL r = 0;
-    if (mUnk_548 < 150) {
-        mUnk_55e = 0x40;
+    if (mDamage < 150) {
+        mFlashRemaining = 0x40;
     } else {
         SetCurrentFunc(&data_ov017_02133e70);
         func_ov000_0209ab90(6, 0, 0x18000, mOwnerSlot);
-        mUnk_55e = 16;
+        mFlashRemaining = 16;
         r = 1;
     }
     mUnk_4b8 = 1;
-    mUnk_55a = 0;
-    mUnk_55c = 0;
+    mFlashToggle = 0;
+    mFlashIntervalTimer = 0;
     mCollider.func_ov000_020a4658();
     return r;
 }
@@ -105,13 +105,13 @@ void ThunderJugem::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b)
 void ThunderJugem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     s8 s = ((SlotPlayer *) b)->mPower;
     if (func_ov017_021325a4_inline(s, 3)) {
-        mUnk_582 = b->mOwnerSlot;
+        mStomperSlot = b->mOwnerSlot;
         mOwnerSlot = b->mOwnerSlot;
         RequestStomp(b);
         if (func_ov000_0209a80c(a, 0x480, 1, 1) != 0) {
-            mUnk_57d = 1;
+            mGiantContactResult = 1;
         } else {
-            mUnk_57d = 2;
+            mGiantContactResult = 2;
         }
         return;
     }
@@ -135,11 +135,11 @@ void ThunderJugem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObjec
             CreateEmitterAt(0xe2, &UnkStruct_02039208(v.x, v.y, v.z + 0x40000));
         }
         RequestStomp(b);
-        mUnk_582 = b->mOwnerSlot;
+        mStomperSlot = b->mOwnerSlot;
         return;
     }
     if (GetBlueShellSlideKind(b) == 1) {
-        if (mUnk_576 != 0) {
+        if (mKnockBackTimer != 0) {
             return;
         }
         s32 i = func_ov000_0209acd4(this, &mPos);
@@ -147,7 +147,7 @@ void ThunderJugem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObjec
         u.mUnk_04 = data_ov017_021338f4[i];
         u.mUnk_08 = 0x2000;
         ((SlotPlayer *) b)->KnockBackOrNudgeLight(&u);
-        mUnk_576 = 10;
+        mKnockBackTimer = 10;
         return;
     }
     if (b->func_v25(this, 0, 0x4000, 0) == 0) {
@@ -165,16 +165,16 @@ void ThunderJugem::ReactToStomp() {
     if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) (&data_ov017_02133e78))) {
         return;
     }
-    SlotPlayer *p = GetObjectBySlot(mUnk_582);
-    if (mUnk_57d == 1) {
-        mUnk_57d = 0;
+    SlotPlayer *p = GetObjectBySlot(mStomperSlot);
+    if (mGiantContactResult == 1) {
+        mGiantContactResult = 0;
         func_ov000_0209ab90(6, 0, 0x18000, mOwnerSlot);
         func_020200d4(mOwnerSlot, 10);
         StartSoundId(0x1af, &mPos);
         SetCurrentFunc(&data_ov017_02133e80);
         return;
-    } else if (mUnk_57d == 2) {
-        mUnk_57d = 0;
+    } else if (mGiantContactResult == 2) {
+        mGiantContactResult = 0;
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&data_ov017_02133e58);
         s32 i = func_ov000_0209acd4(this, &mPos);
@@ -231,20 +231,20 @@ void ThunderJugem::ReactToStomp() {
     }
     p->mMoveSpeed = d;
     p->mVelocity.x = d;
-    s32 r = func_ov017_021323c4();
+    s32 r = GetDamageLevel();
     mSavedFuncEntry = mCurrentFuncEntry;
     SetCurrentFunc(&data_ov017_02133e88);
-    if (mUnk_57e != 0) {
-        mUnk_548 = 150;
+    if (mGroundPoundCount != 0) {
+        mDamage = 150;
     } else {
-        mUnk_548 += 0x32;
+        mDamage += 0x32;
     }
-    mUnk_550 = 0;
-    if (func_ov017_02132e04() == 0) {
+    mAttackTableIndex = 0;
+    if (StartHurtOrDefeat() == 0) {
         func_ov000_0209ab90(data_ov017_02133904[r], 0, 0x18000, mOwnerSlot);
     }
     mUnk_556 = 0x20;
-    mUnk_57f++;
+    mStompCount++;
 }
 
 void ThunderJugem::func_v47() {}
@@ -292,47 +292,47 @@ void ThunderJugem::ReactToGroundPoundDive() {
         }
         StartSoundId(0x1b2, &mPos);
     }
-    if (mUnk_57f != 0) {
-        mUnk_548 = 150;
+    if (mStompCount != 0) {
+        mDamage = 150;
     } else {
-        mUnk_548 += 75;
+        mDamage += 75;
     }
-    mUnk_550 = 0;
-    if (mUnk_548 >= 150) {
+    mAttackTableIndex = 0;
+    if (mDamage >= 150) {
         SetCurrentFunc(&data_ov017_02133e70);
         func_ov000_0209ab90(6, 0, 0x18000, mOwnerSlot);
         mUnk_4b8 = 1;
-        mUnk_55a = 0;
-        mUnk_55c = 0;
-        mUnk_55e = 16;
+        mFlashToggle = 0;
+        mFlashIntervalTimer = 0;
+        mFlashRemaining = 16;
         mCollider.func_ov000_020a4658();
     } else {
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&data_ov017_02133e78);
         mUnk_4b8 = 1;
-        mUnk_55a = 0;
-        mUnk_55c = 0;
-        mUnk_55e = 0x40;
+        mFlashToggle = 0;
+        mFlashIntervalTimer = 0;
+        mFlashRemaining = 0x40;
         mCollider.func_ov000_020a4658();
         func_ov000_0209ab90(5, 0, 0x18000, mOwnerSlot);
     }
-    mUnk_57e++;
+    mGroundPoundCount++;
 }
 
 void ThunderJugem::ReactToProjectile() {
-    if (mUnk_55e != 0) {
+    if (mFlashRemaining != 0) {
         return;
     }
     mUnk_530 = mUnk_3f4.mUnk_a4;
     mUnk_572 = 1;
     mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
     StartSoundId(0x1ae, &mPos);
-    mUnk_548 += 10;
-    if (func_ov017_02132e04() != 0) {
+    mDamage += 10;
+    if (StartHurtOrDefeat() != 0) {
         StartSoundId(0x70, &mPos);
     }
-    mUnk_55e = 5;
-    mUnk_55a = 1;
+    mFlashRemaining = 5;
+    mFlashToggle = 1;
 }
 
 void ThunderJugem::ReactToMovingPlayer() {}
@@ -351,17 +351,17 @@ void ThunderJugem::ReactToBlueShellSlide() {
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v);
     mVelocity.x = data_ov017_021338e4[i ^ 1];
     StartSoundId(0x1ae, &mPos);
-    s32 r = func_ov017_021323c4();
-    mUnk_548 += 0x32;
-    if (func_ov017_02132e04() == 0) {
+    s32 r = GetDamageLevel();
+    mDamage += 0x32;
+    if (StartHurtOrDefeat() == 0) {
         func_ov000_0209ab90(data_ov017_02133904[r], 0, 0x18000, mOwnerSlot);
     } else {
         StartSoundId(0x70, &mPos);
     }
 }
 
-BOOL ThunderJugem::func_ov017_021323c4() {
-    u16 v = mUnk_548;
+BOOL ThunderJugem::GetDamageLevel() {
+    u16 v = mDamage;
     BOOL r = 0;
     if (v >= 100) {
         r = 2;
@@ -376,7 +376,7 @@ void ThunderJugem::AdvanceFogTable() {
     u32 w;
     switch (mFogState) {
         case 0:
-            mUnk_5a8 = 1;
+            mFogDirection = 1;
             mUnk_5ab = 0;
             G3X_SetFog(1, 0, 2, 0x1800);
             mFogTableByte = 0x80;
@@ -399,19 +399,19 @@ void ThunderJugem::AdvanceFogTable() {
             func_02021f58(0x8000);
             break;
         case 2:
-            if (mUnk_5a8 == 1) {
+            if (mFogDirection == 1) {
                 mFogTableByte += 0x20;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
                     mFogPulseTimer = 12;
-                    mUnk_5a8 = 2;
+                    mFogDirection = 2;
                 }
-            } else if (mUnk_5a8 == 2) {
+            } else if (mFogDirection == 2) {
                 mFogTableByte -= 0x20;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
                     mFogPulseTimer = 12;
-                    mUnk_5a8 = 1;
+                    mFogDirection = 1;
                     mFogPulseCount++;
                     if (mFogPulseCount == 2) {
                         mFogState = 3;
@@ -488,14 +488,14 @@ void ThunderJugem::func_ov017_02131ff0() {
 }
 
 void ThunderJugem::func_ov017_02131f40() {
-    BOOL r = func_ov017_021323c4();
-    mUnk_550 = (mUnk_550 + 1) & 3;
+    BOOL r = GetDamageLevel();
+    mAttackTableIndex = (mAttackTableIndex + 1) & 3;
     if (r == 0) {
-        if (mUnk_550 >= 3) {
-            mUnk_550 = 0;
+        if (mAttackTableIndex >= 3) {
+            mAttackTableIndex = 0;
         }
     }
-    u8 k = data_ov017_0213391c[mUnk_550 + r * 4];
+    u8 k = data_ov017_0213391c[mAttackTableIndex + r * 4];
     if (k == 0) {
         SetCurrentFunc(&data_ov017_02133ea8);
     } else if (k == 1) {
@@ -742,9 +742,9 @@ BOOL ThunderJugem::func_ov017_021315c0() {
             mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
             func_ov017_02132068();
             UnkStruct_02039208 v(mPos);
-            UnkStruct_02133d1c *r = func_ov017_02133208(&v);
+            ThunderJugemLightning *r = CreateThunderJugemLightningObject(&v);
             if (r != 0) {
-                r->func_ov017_02133200(this);
+                r->SetOwner(this);
                 StartSoundId(0x5d, &mPos);
                 func_0202000c(1);
             }
@@ -1052,7 +1052,7 @@ BOOL ThunderJugem::func_ov017_0213093c() {
                 func_ov017_02131cdc(2);
             }
         }
-        BOOL c = func_ov017_021323c4();
+        BOOL c = GetDamageLevel();
         u32 v4 = 2;
         if (c != 0) {
             v4 = 3;
@@ -1104,9 +1104,9 @@ BOOL ThunderJugem::func_ov017_0213093c() {
             mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
             func_ov017_02132068();
             UnkStruct_02039208 v(mPos);
-            UnkStruct_02133d1c *r = func_ov017_02133208(&v);
+            ThunderJugemLightning *r = CreateThunderJugemLightningObject(&v);
             if (r != 0) {
-                r->func_ov017_02133200(this);
+                r->SetOwner(this);
                 StartSoundId(0x5d, &mPos);
             }
             func_ov017_02130d4c();
@@ -1207,12 +1207,12 @@ BOOL ThunderJugem::func_ov017_0213040c() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        GetObjectBySlot(mUnk_582)->TryEnterInertAction(1);
+        GetObjectBySlot(mStomperSlot)->TryEnterInertAction(1);
         mUnk_57c = 0;
         mUnk_4b8 = 1;
-        mUnk_55a = 0;
-        mUnk_55c = 0;
-        mUnk_55e = 0x20;
+        mFlashToggle = 0;
+        mFlashIntervalTimer = 0;
+        mFlashRemaining = 0x20;
         mUnk_1d0.SetBoundsFromObject(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
         mCollider.func_ov000_020a4658();
         mVelocity.x = 0;
@@ -1466,7 +1466,7 @@ s32 ThunderJugem::TryInitOnCreate() {
     mCollider.func_ov000_020a47a0(this, &data_ov017_02133948, 0);
     mVisible = 0;
     mAlwaysInView = 1;
-    mUnk_550 = 0;
+    mAttackTableIndex = 0;
     mUnk_574 = 0;
     mUnk_560 = 0;
     mSavedFuncEntry = 0;
@@ -1475,9 +1475,9 @@ s32 ThunderJugem::TryInitOnCreate() {
     mUnk_530 = 0;
     mUnk_4f8 = 0;
     mUnk_580 = 0;
-    mUnk_57e = 0;
-    mUnk_57f = 0;
-    mUnk_57d = 0;
+    mGroundPoundCount = 0;
+    mStompCount = 0;
+    mGiantContactResult = 0;
     mUnk_583 = 0;
     mUnk_514 = 0;
     mUnk_518 = 0;
@@ -1514,18 +1514,18 @@ BOOL ThunderJugem::AdvanceNormalState() {
     if (mUnk_54e != 0) {
         mUnk_54e--;
     }
-    if (mUnk_576 != 0) {
-        mUnk_576--;
+    if (mKnockBackTimer != 0) {
+        mKnockBackTimer--;
     }
     if (mUnk_570 != 0) {
         mUnk_570--;
     }
-    if (mUnk_55c != 0) {
-        mUnk_55c--;
+    if (mFlashIntervalTimer != 0) {
+        mFlashIntervalTimer--;
     }
-    if (mUnk_55e != 0) {
-        mUnk_55e--;
-        if (mUnk_55e == 1) {
+    if (mFlashRemaining != 0) {
+        mFlashRemaining--;
+        if (mFlashRemaining == 1) {
             mUnk_572 = 0;
             mUnk_4b8 = 0;
             if (!func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e78) &&
@@ -1533,7 +1533,7 @@ BOOL ThunderJugem::AdvanceNormalState() {
                 mCollider.func_ov000_020a46bc();
             }
         }
-        func_ov017_02132e94();
+        UpdateFlash();
     }
     if (mUnk_570 == 1) {
         mCollider.func_ov000_020a46bc();
@@ -1598,7 +1598,7 @@ static inline Unk0212f900Fn func_ov017_02131008_inline() {
     return &ThunderJugem::func_ov017_02131008;
 }
 
-Unk0204c9a4W data_ov017_02133bd0 = {{func_ov017_02133000, 0x81, 0x93}, LoadThunderJugemFiles};
+Unk0204c9a4W data_ov017_02133bd0 = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
 const s32 data_ov017_021338e4[2] = {0x5000, -0x5000};
 static inline Unk0212f900Fn func_ov017_0213093c_inline() {
     return &ThunderJugem::func_ov017_0213093c;

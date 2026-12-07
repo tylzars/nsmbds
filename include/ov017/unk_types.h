@@ -8,13 +8,13 @@
 
 class UnkStruct_021526e0;
 class ThunderJugem;
-class UnkStruct_02133d1c;
+class ThunderJugemLightning;
 
-typedef BOOL (UnkStruct_02133d1c::*Unk02133d1cFn)(s32);
+typedef BOOL (ThunderJugemLightning::*Unk02133d1cFn)(s32);
 
-class UnkStruct_02133d1c : public ReactiveObject {
+class ThunderJugemLightning : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02133d1c() {}
+    virtual ~ThunderJugemLightning() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -23,11 +23,11 @@ public:
     BOOL func_ov017_02133304(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02133d1cFn a, s32 b);
-    void func_ov017_02133200(ThunderJugem *b);
+    void SetOwner(ThunderJugem *b);
 
     /* 3f4 */ Unk02133d1cFn mCurrentFunc;
-    /* 3fc */ ThunderJugem *mUnk_3fc;
-    /* 400 */ UnkStruct_02039208 mUnk_400[2];
+    /* 3fc */ ThunderJugem *mOwner;
+    /* 400 */ UnkStruct_02039208 mContactPositions[2];
     /* 420 */ s32 mUnk_420;
     /* 424 */ s32 mUnk_424;
     /* 428 */ s32 mUnk_428;
@@ -40,16 +40,16 @@ public:
     /* 444 */ s32 mUnk_444;
     /* 448 */ s32 mUnk_448;
     /* 44c */ s32 mUnk_44c;
-    /* 450 */ u16 mUnk_450;
+    /* 450 */ u16 mEndTimer;
     /* 452 */ u16 mUnk_452;
     /* 454 */ u16 mUnk_454;
     /* 456 */ u16 mUnk_456;
     /* 458 */ u16 mUnk_458;
     /* 45a */ u8 mUnk_45a;
-    /* 45b */ u8 mUnk_45b;
-    /* 45c */ u8 mUnk_45c;
+    /* 45b */ u8 mEnding;
+    /* 45c */ u8 mActiveTimer;
     /* 45d */ s8 mCurrentFuncStep;
-    /* 45e */ u8 mUnk_45e[2];
+    /* 45e */ u8 mContactedSlots[2];
 };
 
 class ThunderJugem;
@@ -96,8 +96,8 @@ public:
     void func_ov017_021320e0();
     BOOL func_ov017_02132118(s32 a);
     void AdvanceFogTable();
-    BOOL func_ov017_021323c4();
-    void func_ov017_02132e94();
+    BOOL GetDamageLevel();
+    void UpdateFlash();
     void AdvanceCurrentFuncOrDefault();
     void SetCurrentFuncOnly(Unk0212f900Fn *a);
     BOOL SetCurrentFunc(Unk0212f900Fn *a);
@@ -112,7 +112,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
-    BOOL func_ov017_02132e04();
+    BOOL StartHurtOrDefeat();
 
     /* 4bc */ Unk0212f900Fn *mCurrentFuncEntry;
     /* 4c0 */ Unk0212f900Fn *mSavedFuncEntry;
@@ -142,18 +142,18 @@ public:
     /* 542 */ u16 mUnk_542;
     /* 544 */ u16 mUnk_544;
     /* 546 */ u16 mUnk_546;
-    /* 548 */ u16 mUnk_548;
+    /* 548 */ u16 mDamage;
     /* 54a */ u16 mUnk_54a;
     /* 54c */ u16 mUnk_54c;
     /* 54e */ u16 mUnk_54e;
-    /* 550 */ u16 mUnk_550;
+    /* 550 */ u16 mAttackTableIndex;
     /* 552 */ u16 mUnk_552;
     /* 554 */ u16 mUnk_554;
     /* 556 */ u16 mUnk_556;
     /* 558 */ u16 mUnk_558;
-    /* 55a */ u16 mUnk_55a;
-    /* 55c */ u16 mUnk_55c;
-    /* 55e */ u16 mUnk_55e;
+    /* 55a */ u16 mFlashToggle;
+    /* 55c */ u16 mFlashIntervalTimer;
+    /* 55e */ u16 mFlashRemaining;
     /* 560 */ u16 mUnk_560;
     /* 562 */ u16 mUnk_562;
     /* 564 */ u16 mUnk_564;
@@ -165,21 +165,21 @@ public:
     /* 570 */ u16 mUnk_570;
     /* 572 */ u16 mUnk_572;
     /* 574 */ u16 mUnk_574;
-    /* 576 */ u16 mUnk_576;
+    /* 576 */ u16 mKnockBackTimer;
     /* 578 */ u16 mUnk_578;
     /* 57a */ s16 mUnk_57a;
     /* 57c */ u8 mUnk_57c;
-    /* 57d */ u8 mUnk_57d;
-    /* 57e */ u8 mUnk_57e;
-    /* 57f */ u8 mUnk_57f;
+    /* 57d */ u8 mGiantContactResult;
+    /* 57e */ u8 mGroundPoundCount;
+    /* 57f */ u8 mStompCount;
     /* 580 */ u8 mUnk_580;
     /* 581 */ u8 mUnk_581;
-    /* 582 */ u8 mUnk_582;
+    /* 582 */ u8 mStomperSlot;
     /* 583 */ u8 mUnk_583;
     /* 584 */ s8 mCurrentFuncStep;
     /* 585 */ u8 pad_585[0x588 - 0x585];
     /* 588 */ s32 mFogTable[8];
-    /* 5a8 */ u8 mUnk_5a8;
+    /* 5a8 */ u8 mFogDirection;
     /* 5a9 */ u8 mUnk_5a9;
     /* 5aa */ u8 mFogPulseTimer;
     /* 5ab */ u8 mUnk_5ab;
@@ -188,7 +188,7 @@ public:
     /* 5ae */ u8 mFogState;
 };
 
-UnkStruct_02133d1c *func_ov017_02133208(UnkStruct_02039208 *a);
+ThunderJugemLightning *CreateThunderJugemLightningObject(UnkStruct_02039208 *a);
 
 extern Unk0212f900Fn data_ov017_02133e40;
 extern Unk0212f900Fn data_ov017_02133e60;

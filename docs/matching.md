@@ -463,7 +463,7 @@
 - A `u16` computed in several steps with the constant loaded after the first ones -> one variable assigned step by step
   (`d = k - x; d = c - d; d &= 0xfff0;`) (Unk020ba33cA::func_ov000_020baefc, Unk020ba33cA::func_ov000_020bb010).
 - A scaled random value in lr and a byte member loaded after it in ip -> the sum `r + k` in the local itself, not a
-  local without it (UnkStruct_0213746c::func_ov019_021329c0).
+  local without it (Chorotank::ThrowBombhei).
 - A shift that another local already holds is done again for a later call and compare -> the later ones shift the
   unsigned value, `(u32) v << 16` (UnkStruct_02148004::func_v0, UnkStruct_0218509c::func_v0).
 - A masked halfword index made apart from the unmasked one -> the mask written at each use, no local for it
@@ -891,7 +891,7 @@
   the initializer list; a member whose fields are reached through `add r0, rN, #off` after the first store copies `this`
   into a local pointer in its inline.
 - Three members stored twice into a new object and the vtable word stored only after them -> a constructor whose base
-  class constructor copies the members (`: Base(*a) {}`), followed by `v = v;` (UnkStruct_02133a9c::func_v49).
+  class constructor copies the members (`: Base(*a) {}`), followed by `v = v;` (SandWorm::func_v49).
 - A local with a vtable store at each return -> a real class with an inline destructor; a member copy from an array of
   the class is one assignment (func_0200ce10, func_0200c7d4).
 - A vtable address kept in one register for several locals -> the locals declared together (default constructed) and
@@ -1026,7 +1026,7 @@
 - Both coordinates loaded before the first difference and its absolute value, the second `sub` after the compare -> the
   two loads in locals, then the abs inline on the first difference (UnkStruct_02178464::func_ov069_0217743c).
 - A difference's two loads before another value's compare and its `sub` after it -> the difference in a local first,
-  then the other value, then the abs inline in the test (func_ov019_02135ff4).
+  then the other value, then the abs inline in the test (AdvanceIntroDrive).
 - Two shifts and their two masks interleaved -> each shift with its mask (`s = y >> 12; t = s & 15;`) before the next
   pair's mask, a const local for the one used again (IsPointSolid).
 - Several table loads at the head of a function with registers that fit only in another order -> the pointers of the

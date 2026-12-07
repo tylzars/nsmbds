@@ -11,5 +11,5 @@ extern Unk0212f900Fn data_ov017_02133e58;
 extern Unk0212f900Fn data_ov017_02133e80;
 extern Unk0212f900Fn data_ov017_02133e88;
 
-Process *func_ov017_02133000(void);
+Process *CreateThunderJugem(void);
 BOOL LoadThunderJugemFiles(void);

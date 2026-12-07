@@ -9,11 +9,11 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Process *func_ov017_0213383c(void) {
-    return new UnkStruct_02133d1c();
+Process *CreateThunderJugemLightning(void) {
+    return new ThunderJugemLightning();
 }
 
-BOOL UnkStruct_02133d1c::SetCurrentFunc(Unk02133d1cFn newFunc, s32 b) {
+BOOL ThunderJugemLightning::SetCurrentFunc(Unk02133d1cFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -26,11 +26,11 @@ BOOL UnkStruct_02133d1c::SetCurrentFunc(Unk02133d1cFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02133d1c::AdvanceCurrentFunc(s32 a) {
+void ThunderJugemLightning::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
+BOOL ThunderJugemLightning::func_ov017_02133304(s32 a) {
     if (mCurrentFuncStep == 0) {
         mAlwaysInView = 1;
         mCollider.func_ov000_020a47a0(this, &data_ov017_02133964, 0);
@@ -45,8 +45,8 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
         mCollider.mUnk_14.mUnk_08 = mUnk_428;
         mCollider.mUnk_14.mUnk_0c = mUnk_42c;
         mCollider.func_ov000_020a46bc();
-        mUnk_45c = 16;
-        mUnk_45b = 0;
+        mActiveTimer = 16;
+        mEnding = 0;
         mUnk_452 = 7;
         mUnk_454 = 9;
         mUnk_456 = 3;
@@ -58,25 +58,25 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
     } else {
         u8 b = mUnk_45a;
         mUnk_45a = 0;
-        mPos.x = mUnk_3fc->mPos.x;
-        if (mUnk_45b == 0) {
-            mUnk_45c--;
-            if (mUnk_45c == 0) {
-                mUnk_3fc->mUnk_574 = 0;
+        mPos.x = mOwner->mPos.x;
+        if (mEnding == 0) {
+            mActiveTimer--;
+            if (mActiveTimer == 0) {
+                mOwner->mUnk_574 = 0;
                 func_02022020(mUnk_438);
                 func_02022020(mUnk_43c);
                 func_02022020(mUnk_440);
-                mUnk_45b = 1;
-                mUnk_450 = 11;
+                mEnding = 1;
+                mEndTimer = 11;
             }
         } else {
-            if (mUnk_450 != 0) {
-                mUnk_450--;
+            if (mEndTimer != 0) {
+                mEndTimer--;
             }
-            if (mUnk_450 == 4) {
+            if (mEndTimer == 4) {
                 mCollider.func_ov000_020a4658();
             }
-            if (mUnk_450 == 0) {
+            if (mEndTimer == 0) {
                 RequestEnd();
                 return TRUE;
             }
@@ -90,7 +90,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
         if (mUnk_452 != 0) {
             mUnk_452--;
         }
-        if (mUnk_452 == 0 && mUnk_45b == 0) {
+        if (mUnk_452 == 0 && mEnding == 0) {
             s32 q;
             UnkStruct_02039208 v(mPos);
             q = -0xe0000;
@@ -116,7 +116,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
                 }
             }
             mUnk_434 = mUnk_430;
-            if (mUnk_45b != 0) {
+            if (mEnding != 0) {
                 mUnk_458 = 1;
             }
         } else {
@@ -141,8 +141,8 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
 
 s32 data_ov017_02133cf8[2] = {0x80, 0x81};
 
-s32 UnkStruct_02133d1c::TryInitOnCreate() {
-    mUnk_45e[0] = mUnk_45e[1] = 0;
+s32 ThunderJugemLightning::TryInitOnCreate() {
+    mContactedSlots[0] = mContactedSlots[1] = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -153,16 +153,16 @@ s32 UnkStruct_02133d1c::TryInitOnCreate() {
     mUnk_444 = 0;
     mUnk_448 = 0;
     mUnk_44c = 0;
-    mUnk_450 = 0;
+    mEndTimer = 0;
     mUnk_452 = 0;
     mUnk_45a = 0;
     mUnk_454 = 0;
-    SetCurrentFunc((Unk02133d1cFn) &UnkStruct_02133d1c::func_ov017_02133304, 0);
+    SetCurrentFunc((Unk02133d1cFn) &ThunderJugemLightning::func_ov017_02133304, 0);
     mPendingReactions = 0;
     return 1;
 }
 
-BOOL UnkStruct_02133d1c::AdvanceNormalState() {
+BOOL ThunderJugemLightning::AdvanceNormalState() {
     if ((data_ov000_020ca2c0 & 0x100) != 0) {
         RequestEnd();
         return TRUE;
@@ -171,26 +171,26 @@ BOOL UnkStruct_02133d1c::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_02133d1c::DrawObject() {
+s32 ThunderJugemLightning::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02133d1c::NotifyEndRequested() {}
+void ThunderJugemLightning::NotifyEndRequested() {}
 
-s32 UnkStruct_02133d1c::Release() {
+s32 ThunderJugemLightning::Release() {
     return 1;
 }
 
-UnkStruct_02133d1c *func_ov017_02133208(UnkStruct_02039208 *a) {
-    return (UnkStruct_02133d1c *) func_ov000_020a0b64(0x61, 0, a, 0, 0, 0);
+ThunderJugemLightning *CreateThunderJugemLightningObject(UnkStruct_02039208 *a) {
+    return (ThunderJugemLightning *) func_ov000_020a0b64(0x61, 0, a, 0, 0, 0);
 }
 
-void UnkStruct_02133d1c::func_ov017_02133200(ThunderJugem *b) {
-    mUnk_3fc = b;
+void ThunderJugemLightning::SetOwner(ThunderJugem *b) {
+    mOwner = b;
 }
 
 void UnkStruct_020a4820::func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_02133d1c *q = (UnkStruct_02133d1c *) a->mUnk_04;
+    ThunderJugemLightning *q = (ThunderJugemLightning *) a->mUnk_04;
     ReactiveObject *p = (ReactiveObject *) b->mUnk_04;
     if (p->mGroup != 1) {
         return;
@@ -199,18 +199,18 @@ void UnkStruct_020a4820::func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_02
     if (p->func_v25(q, 0, 0x4000, 0) == 0) {
         return;
     }
-    if (q->mUnk_45e[i] != 0) {
+    if (q->mContactedSlots[i] != 0) {
         return;
     }
-    q->mUnk_45e[i] = 1;
+    q->mContactedSlots[i] = 1;
     UnkStruct_02039208 *s = &p->mPos;
-    q->mUnk_400[i].x = s->x;
-    q->mUnk_400[i].y = s->y;
-    q->mUnk_400[i].z = 0x200000;
-    q->mUnk_3fc->mUnk_574 = 1;
-    StartSoundId(data_ov017_02133cf8[i], &q->mUnk_400[i]);
+    q->mContactPositions[i].x = s->x;
+    q->mContactPositions[i].y = s->y;
+    q->mContactPositions[i].z = 0x200000;
+    q->mOwner->mUnk_574 = 1;
+    StartSoundId(data_ov017_02133cf8[i], &q->mContactPositions[i]);
 }
 
-Unk0204c9a4W data_ov017_02133d08 = {{func_ov017_0213383c, 0x61, 0xfd}, 0};
+Unk0204c9a4W data_ov017_02133d08 = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};
 const Unk020a47a0 data_ov017_02133964 = {0, -0x60000, 0x4000, 0x60000, 6,
                                          0, 3,        0,      0,       UnkStruct_020a4820::func_ov017_02133138};
