@@ -137,7 +137,7 @@ void Wanwan::func_ov057_02175128() {
     SetPointValue(mUnk_874.x, mUnk_874.y, v1);
 }
 
-void Process::func_ov057_021750b4() {
+void Process::StartMovingAwayFromAnchor() {
     Wanwan *v1 = (Wanwan *) this;
     s32 v2 = v1->mPos.x - v1->mUnk_884.x;
     if (v2 < 0) {

@@ -6,7 +6,7 @@ class Process;
 
 void LoadWPileNsbtx(void);
 BOOL LoadWPileNsbtxAndWanwanFiles(void);
-Process *func_ov057_02173098(void);
+Process *CreateWanwanAnchor(void);
 BOOL LoadWanwanChainNsbmd(void);
 
 BOOL LoadWanwanFiles(void);

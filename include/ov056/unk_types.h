@@ -11,16 +11,16 @@
 #include "code_02057b94.h"
 
 class SlotPlayer;
-class UnkStruct_ov056_021726c0;
+class ThrowingBros;
 
-typedef BOOL (UnkStruct_ov056_021726c0::*Unk021726c0Fn)();
+typedef BOOL (ThrowingBros::*Unk021726c0Fn)();
 
 class Collider;
 
-class UnkStruct_ov056_021726c0 : public AnimatedModelObject {
+class ThrowingBros : public AnimatedModelObject {
 public:
-    UnkStruct_ov056_021726c0() {}
-    virtual ~UnkStruct_ov056_021726c0() {}
+    ThrowingBros() {}
+    virtual ~ThrowingBros() {}
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
@@ -30,58 +30,58 @@ public:
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void func_ov056_02172e10(void *a);
-    BOOL func_ov056_02172e18();
-    void func_ov056_02173000(s32 a);
-    void func_ov056_02173090();
-    BOOL func_ov056_021730c0();
-    BOOL func_ov056_0217336c();
-    void func_ov056_021736b4();
-    void func_ov056_021736f4();
-    s32 func_ov056_0217377c();
-    s32 func_ov056_021737ac();
-    void func_ov056_02173850();
-    void func_ov056_02173880(s32 a);
+    void SetRenderObjectUser(void *a);
+    BOOL AdvanceMoveAndThrowBoomerangs();
+    void UpdateMoveAndAddPendingThrow(s32 a);
+    void UpdateHaltSideways();
+    BOOL AdvanceJumpAndThrowKindThree();
+    BOOL AdvanceJumpAndThrowHammers();
+    void AdvanceRotationToFacing();
+    void AdvanceNodeAngle();
+    s32 FindPendingThrow();
+    s32 TakeDueThrow();
+    void UpdateThrowTimers();
+    void AddPendingThrow(s32 a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021726c0Fn *a);
 
-    /* 4bc */ UnkStruct_02019948 mUnk_4bc;
+    /* 4bc */ UnkStruct_02019948 mProjectileModel;
     /* 54c */ Unk021726c0Fn *mCurrentFuncEntry;
-    /* 550 */ Vector mUnk_550;
-    /* 560 */ Vector mUnk_560;
-    /* 570 */ Rotation mUnk_570;
-    /* 57c */ s32 mUnk_57c;
-    /* 580 */ s16 mUnk_580;
-    /* 582 */ u16 mUnk_582;
-    /* 584 */ u16 mUnk_584;
-    /* 586 */ u16 mUnk_586;
-    /* 588 */ u16 mUnk_588;
-    /* 58a */ u16 mUnk_58a;
-    /* 58c */ u16 mUnk_58c;
-    /* 58e */ u16 mUnk_58e;
-    /* 590 */ u16 mUnk_590;
-    /* 592 */ u16 mUnk_592;
-    /* 594 */ u16 mUnk_594[3];
+    /* 550 */ Vector mThrowNodePos;
+    /* 560 */ Vector mProjectilePos;
+    /* 570 */ Rotation mProjectileRotation;
+    /* 57c */ s32 mNodeAngleAccumulated;
+    /* 580 */ s16 mNodeAngle;
+    /* 582 */ u16 mBackAndForthFrames;
+    /* 584 */ u16 mRiseTimer;
+    /* 586 */ u16 mJumpTimer;
+    /* 588 */ u16 mActionFrames;
+    /* 58a */ u16 mThrowHoldTimer;
+    /* 58c */ u16 mPaletteIndex;
+    /* 58e */ u16 mBroKind;
+    /* 590 */ u16 mCycleIndex;
+    /* 592 */ u16 mIsPeriodicJumping;
+    /* 594 */ u16 mThrowTimers[3];
     /* 59a */ u16 mUnk_59a[3];
-    /* 5a0 */ u16 mUnk_5a0;
-    /* 5a2 */ u16 mUnk_5a2;
-    /* 5a4 */ u16 mUnk_5a4;
-    /* 5a6 */ u16 mUnk_5a6;
-    /* 5a8 */ u16 mUnk_5a8;
-    /* 5aa */ u8 mUnk_5aa;
+    /* 5a0 */ u16 mIsRotatingToFacing;
+    /* 5a2 */ u16 mIsNodeAngleOverridden;
+    /* 5a4 */ u16 mNodeAngleStep;
+    /* 5a6 */ u16 mThrowStep;
+    /* 5a8 */ u16 mThrowsRemaining;
+    /* 5aa */ u8 mHandlerFrames;
     /* 5ab */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_02173c9c : public UnkStruct_ov056_021726c0 {
+class UnkStruct_02173c9c : public ThrowingBros {
 public:
     UnkStruct_02173c9c() {}
     virtual ~UnkStruct_02173c9c() {}
 };
 
-class UnkStruct_02173d5c : public UnkStruct_ov056_021726c0 {
+class BoomerangBros : public ThrowingBros {
 public:
-    UnkStruct_02173d5c() {}
-    virtual ~UnkStruct_02173d5c() {}
+    BoomerangBros() {}
+    virtual ~BoomerangBros() {}
 };
 
 class UnkStruct_02173e1c;
@@ -153,20 +153,20 @@ public:
     /* 699 */ u8 pad_699[3];
 };
 
-extern u16 data_ov056_02175940;
-extern const s16 data_ov056_02175294[2];
-extern const u16 data_ov056_02175298[2];
-extern const s16 data_ov056_0217529c[2];
-extern const u16 data_ov056_021752a0[4];
-extern const s32 data_ov056_021752a8[2];
-extern const s32 data_ov056_021752b0[2];
-extern const s32 data_ov056_021752b8[2];
-extern const TileBoundsRecord data_ov056_021752c0;
-extern const TileBoundsRecord data_ov056_021752cc;
-extern const ColliderParams data_ov056_021752d8;
-extern Unk021726c0Fn data_ov056_02175944;
-extern Unk021726c0Fn data_ov056_0217594c;
-extern Unk021726c0Fn data_ov056_02175954;
+extern u16 gAllKindsPaletteBase;
+extern const s16 gProjectileAngleZByFacing[2];
+extern const u16 gRiseTimerByIndex[2];
+extern const s16 gProjectileAngleYByFacing[2];
+extern const u16 gPaletteOffsetByIndex[4];
+extern const s32 gProjectileOffsetXByFacing[2];
+extern const s32 gProjectileOffsetZByFacing[2];
+extern const s32 gJumpVelocityByIndex[2];
+extern const TileBoundsRecord gAllKindsTopBounds;
+extern const TileBoundsRecord gAllKindsSideBounds;
+extern const ColliderParams gAllKindsColliderParams;
+extern Unk021726c0Fn gJumpAndThrowHammersFuncEntry;
+extern Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry;
+extern Unk021726c0Fn gJumpAndThrowKindThreeFuncEntry;
 extern Unk02173e1cFn data_ov056_0217595c;
 extern Unk02173e1cFn data_ov056_02175964;
 extern Unk02173e1cFn data_ov056_0217596c;

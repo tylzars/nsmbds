@@ -86,7 +86,7 @@ public:
     void RequestEnd();
     void func_ov010_020d823c(void *b);
     void func_ov057_0217501c();
-    void func_ov057_021750b4();
+    void StartMovingAwayFromAnchor();
     s32 AdvanceListMembership();
 
     /* 04 */ s32 mId;

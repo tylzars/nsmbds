@@ -10,48 +10,48 @@
 #include "ov000/unk_types.h"
 #include "ov010/unk_types.h"
 
-class UnkStruct_ov057_021726c0 {
+class WPileQuad {
 public:
-    void func_ov057_021726c0(Vector *a, s32 b);
-    void func_ov057_0217278c();
+    void DrawWithHeight(Vector *a, s32 b);
+    void InitTextureParams();
     BOOL TryLocateWPileTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
+    /* 00 */ UnkStruct_02018b68 mWPileNsbtx;
+    /* 08 */ TextureParams mTextureParams;
 };
 
-class UnkStruct_02175574;
-typedef BOOL (UnkStruct_02175574::*Unk02175574Fn)(s32);
+class WanwanAnchor;
+typedef BOOL (WanwanAnchor::*Unk02175574Fn)(s32);
 
-class UnkStruct_02175574 : public ReactiveObject {
+class WanwanAnchor : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02175574() {}
+    virtual ~WanwanAnchor() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov057_02172b30(s32 a);
-    BOOL func_ov057_02172c7c(s32 a);
-    void func_ov057_02172d04();
-    s32 func_ov057_02172d9c();
-    void func_ov057_02172e18();
-    void func_ov057_02172e68();
-    void func_ov057_02172eb8(s32 a);
+    BOOL AdvanceSinkToTarget(s32 a);
+    BOOL AdvanceUntilGroundPounded(s32 a);
+    void RefreshBoundsFromHeight();
+    s32 ComputeGroundPoundLevel();
+    void StartWanwansMovingAway();
+    void RequestEndWanwans();
+    void CreateWanwans(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02175574Fn a, s32 b);
 
-    /* 3f4 */ Bounds mUnk_3f4;
-    /* 460 */ UnkStruct_ov057_021726c0 mUnk_460;
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ s32 mUnk_474;
+    /* 3f4 */ Bounds mBounds;
+    /* 460 */ WPileQuad mQuad;
+    /* 470 */ s32 mWanwanId;
+    /* 474 */ s32 mWanwanCount;
     /* 478 */ Unk02175574Fn mCurrentFunc;
-    /* 480 */ s32 mUnk_480;
-    /* 484 */ s32 mUnk_484;
+    /* 480 */ s32 mHeight;
+    /* 484 */ s32 mTargetHeight;
     /* 488 */ s8 mCurrentFuncStep;
-    /* 489 */ u8 mUnk_489;
-    /* 48a */ u8 mUnk_48a;
-    /* 48b */ u8 mUnk_48b;
+    /* 489 */ u8 mSinkCount;
+    /* 48a */ u8 mReleaseKind;
+    /* 48b */ u8 mIsGiantGroundPound;
 };
 
 class UnkStruct_021730d8;

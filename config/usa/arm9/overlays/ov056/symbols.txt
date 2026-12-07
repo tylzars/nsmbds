@@ -1,37 +1,37 @@
-_ZN24UnkStruct_ov056_021726c0D1Ev kind:function(arm,size=0x50) addr:0x021726c0 weak
-_ZN24UnkStruct_ov056_021726c0D0Ev kind:function(arm,size=0x58) addr:0x02172710 weak
-_ZN24UnkStruct_ov056_021726c029RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x250) addr:0x02172768
-_ZN24UnkStruct_ov056_021726c08func_v67Ev kind:function(arm,size=0x44) addr:0x021729b8
-_ZN24UnkStruct_ov056_021726c018AdvanceNormalStateEv kind:function(arm,size=0x70) addr:0x021729fc
-_ZN24UnkStruct_ov056_021726c015TryInitOnCreateEv kind:function(arm,size=0x224) addr:0x02172a6c
-_ZN24UnkStruct_ov056_021726c026TryCreateModelsOrLocateTexEv kind:function(arm,size=0xec) addr:0x02172c90
-_ZN24UnkStruct_ov056_021726c023SetRenderObjectCallbackEPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x02172d7c
+_ZN12ThrowingBrosD1Ev kind:function(arm,size=0x50) addr:0x021726c0 weak
+_ZN12ThrowingBrosD0Ev kind:function(arm,size=0x58) addr:0x02172710 weak
+_ZN12ThrowingBros29RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x250) addr:0x02172768
+_ZN12ThrowingBros8func_v67Ev kind:function(arm,size=0x44) addr:0x021729b8
+_ZN12ThrowingBros18AdvanceNormalStateEv kind:function(arm,size=0x70) addr:0x021729fc
+_ZN12ThrowingBros15TryInitOnCreateEv kind:function(arm,size=0x224) addr:0x02172a6c
+_ZN12ThrowingBros26TryCreateModelsOrLocateTexEv kind:function(arm,size=0xec) addr:0x02172c90
+_ZN12ThrowingBros23SetRenderObjectCallbackEPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x02172d7c
 _Z26AllKindsWriteNodeRotationYP8NNSG3dRS kind:function(arm,size=0x6c) addr:0x02172da4
-_ZN24UnkStruct_ov056_021726c019func_ov056_02172e10EPv kind:function(arm,size=0x8) addr:0x02172e10
-_ZN24UnkStruct_ov056_021726c019func_ov056_02172e18Ev kind:function(arm,size=0x1e8) addr:0x02172e18
-_ZN24UnkStruct_ov056_021726c019func_ov056_02173000Ei kind:function(arm,size=0x90) addr:0x02173000
-_ZN24UnkStruct_ov056_021726c019func_ov056_02173090Ev kind:function(arm,size=0x30) addr:0x02173090
-_ZN24UnkStruct_ov056_021726c019func_ov056_021730c0Ev kind:function(arm,size=0x2ac) addr:0x021730c0
-_ZN24UnkStruct_ov056_021726c019func_ov056_0217336cEv kind:function(arm,size=0x348) addr:0x0217336c
-_ZN24UnkStruct_ov056_021726c019func_ov056_021736b4Ev kind:function(arm,size=0x40) addr:0x021736b4
-_ZN24UnkStruct_ov056_021726c019func_ov056_021736f4Ev kind:function(arm,size=0x88) addr:0x021736f4
-_ZN24UnkStruct_ov056_021726c019func_ov056_0217377cEv kind:function(arm,size=0x30) addr:0x0217377c
-_ZN24UnkStruct_ov056_021726c019func_ov056_021737acEv kind:function(arm,size=0xa4) addr:0x021737ac
-_ZN24UnkStruct_ov056_021726c019func_ov056_02173850Ev kind:function(arm,size=0x30) addr:0x02173850
-_ZN24UnkStruct_ov056_021726c019func_ov056_02173880Ei kind:function(arm,size=0x7c) addr:0x02173880
-_ZN24UnkStruct_ov056_021726c012ReactToStompEv kind:function(arm,size=0x10) addr:0x021738fc
-_ZN24UnkStruct_ov056_021726c024ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xf4) addr:0x0217390c
-_ZN24UnkStruct_ov056_021726c019ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x4) addr:0x02173a00
-_ZN24UnkStruct_ov056_021726c027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02173a04
-_ZN24UnkStruct_ov056_021726c014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02173a4c
+_ZN12ThrowingBros19SetRenderObjectUserEPv kind:function(arm,size=0x8) addr:0x02172e10
+_ZN12ThrowingBros29AdvanceMoveAndThrowBoomerangsEv kind:function(arm,size=0x1e8) addr:0x02172e18
+_ZN12ThrowingBros28UpdateMoveAndAddPendingThrowEi kind:function(arm,size=0x90) addr:0x02173000
+_ZN12ThrowingBros18UpdateHaltSidewaysEv kind:function(arm,size=0x30) addr:0x02173090
+_ZN12ThrowingBros28AdvanceJumpAndThrowKindThreeEv kind:function(arm,size=0x2ac) addr:0x021730c0
+_ZN12ThrowingBros26AdvanceJumpAndThrowHammersEv kind:function(arm,size=0x348) addr:0x0217336c
+_ZN12ThrowingBros23AdvanceRotationToFacingEv kind:function(arm,size=0x40) addr:0x021736b4
+_ZN12ThrowingBros16AdvanceNodeAngleEv kind:function(arm,size=0x88) addr:0x021736f4
+_ZN12ThrowingBros16FindPendingThrowEv kind:function(arm,size=0x30) addr:0x0217377c
+_ZN12ThrowingBros12TakeDueThrowEv kind:function(arm,size=0xa4) addr:0x021737ac
+_ZN12ThrowingBros17UpdateThrowTimersEv kind:function(arm,size=0x30) addr:0x02173850
+_ZN12ThrowingBros15AddPendingThrowEi kind:function(arm,size=0x7c) addr:0x02173880
+_ZN12ThrowingBros12ReactToStompEv kind:function(arm,size=0x10) addr:0x021738fc
+_ZN12ThrowingBros24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xf4) addr:0x0217390c
+_ZN12ThrowingBros19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x4) addr:0x02173a00
+_ZN12ThrowingBros27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02173a04
+_ZN12ThrowingBros14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02173a4c
 _Z31AllKindsLoadFilesAndTexPlttBasev kind:function(arm,size=0x98) addr:0x02173ad8
-_Z19func_ov056_02173b70v kind:function(arm,size=0x68) addr:0x02173b70
+_Z19CreateBoomerangBrosv kind:function(arm,size=0x68) addr:0x02173b70
 _Z19func_ov056_02173bd8v kind:function(arm,size=0x68) addr:0x02173bd8
-_Z19func_ov056_02173c40v kind:function(arm,size=0x5c) addr:0x02173c40
+_Z18CreateThrowingBrosv kind:function(arm,size=0x5c) addr:0x02173c40
 _ZN18UnkStruct_02173c9cD1Ev kind:function(arm,size=0x5c) addr:0x02173c9c weak
 _ZN18UnkStruct_02173c9cD0Ev kind:function(arm,size=0x64) addr:0x02173cf8 weak
-_ZN18UnkStruct_02173d5cD1Ev kind:function(arm,size=0x5c) addr:0x02173d5c weak
-_ZN18UnkStruct_02173d5cD0Ev kind:function(arm,size=0x64) addr:0x02173db8 weak
+_ZN13BoomerangBrosD1Ev kind:function(arm,size=0x5c) addr:0x02173d5c weak
+_ZN13BoomerangBrosD0Ev kind:function(arm,size=0x64) addr:0x02173db8 weak
 _ZN18UnkStruct_02173e1cD1Ev kind:function(arm,size=0x6c) addr:0x02173e1c weak
 _ZN18UnkStruct_02173e1cD0Ev kind:function(arm,size=0x74) addr:0x02173e88 weak
 _ZN18UnkStruct_02173e1c7ReleaseEv kind:function(arm,size=0x34) addr:0x02173efc
@@ -62,16 +62,16 @@ _ZN18UnkStruct_02173e1c27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x
 _ZN18UnkStruct_02173e1c14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0217514c
 _Z19func_ov056_021751d8v kind:function(arm,size=0x44) addr:0x021751d8
 _Z19func_ov056_0217521cv kind:function(arm,size=0x78) addr:0x0217521c
-data_ov056_02175294 kind:data(any) addr:0x02175294
-data_ov056_02175298 kind:data(any) addr:0x02175298
-data_ov056_0217529c kind:data(any) addr:0x0217529c
-data_ov056_021752a0 kind:data(any) addr:0x021752a0
-data_ov056_021752a8 kind:data(any) addr:0x021752a8
-data_ov056_021752b0 kind:data(any) addr:0x021752b0
-data_ov056_021752b8 kind:data(any) addr:0x021752b8
-data_ov056_021752c0 kind:data(any) addr:0x021752c0
-data_ov056_021752cc kind:data(any) addr:0x021752cc
-data_ov056_021752d8 kind:data(word[7]) addr:0x021752d8
+gProjectileAngleZByFacing kind:data(any) addr:0x02175294
+gRiseTimerByIndex kind:data(any) addr:0x02175298
+gProjectileAngleYByFacing kind:data(any) addr:0x0217529c
+gPaletteOffsetByIndex kind:data(any) addr:0x021752a0
+gProjectileOffsetXByFacing kind:data(any) addr:0x021752a8
+gProjectileOffsetZByFacing kind:data(any) addr:0x021752b0
+gJumpVelocityByIndex kind:data(any) addr:0x021752b8
+gAllKindsTopBounds kind:data(any) addr:0x021752c0
+gAllKindsSideBounds kind:data(any) addr:0x021752cc
+gAllKindsColliderParams kind:data(word[7]) addr:0x021752d8
 data_ov056_021752f4 kind:data(any) addr:0x021752f4
 data_ov056_02175310 kind:data(any) addr:0x02175310
 __sinit_code_021726c0_ov056.cpp kind:function(arm,size=0x68) addr:0x0217532c local
@@ -81,10 +81,10 @@ __sinit_code_02173e1c_ov056.cpp kind:function(arm,size=0xb0) addr:0x02175394 loc
 @6184 kind:data(any) addr:0x02175460 local
 @6180 kind:data(any) addr:0x02175468 local
 @6182 kind:data(any) addr:0x02175470 local
-data_ov056_02175478 kind:data(any) addr:0x02175478 ambiguous
+gThrowingBrosRecord kind:data(any) addr:0x02175478 ambiguous
 data_ov056_02175484 kind:data(any) addr:0x02175484 ambiguous
-data_ov056_02175490 kind:data(any) addr:0x02175490 ambiguous
-_ZTV18UnkStruct_02173d5c kind:data(any) addr:0x021755b8 weak
+gBoomerangBrosRecord kind:data(any) addr:0x02175490 ambiguous
+_ZTV13BoomerangBros kind:data(any) addr:0x021755b8 weak
 _ZTV18UnkStruct_02173c9c kind:data(word[71]) addr:0x021756d4 weak
 @3741 kind:data(any) addr:0x021757f0 local
 @3729 kind:data(any) addr:0x021757f8 local
@@ -93,13 +93,13 @@ _ZTV18UnkStruct_02173c9c kind:data(word[71]) addr:0x021756d4 weak
 @3735 kind:data(any) addr:0x02175810 local
 data_ov056_02175818 kind:data(any) addr:0x02175818 ambiguous
 _ZTV18UnkStruct_02173e1c kind:data(any) addr:0x02175824
-data_ov056_02175940 kind:bss(size=0x2) addr:0x02175940
-data_ov056_02175944 kind:bss addr:0x02175944
-data_ov056_0217594c kind:bss addr:0x0217594c
-data_ov056_02175954 kind:bss(size=0x8) addr:0x02175954
+gAllKindsPaletteBase kind:bss(size=0x2) addr:0x02175940
+gJumpAndThrowHammersFuncEntry kind:bss addr:0x02175944
+gMoveAndThrowBoomerangsFuncEntry kind:bss addr:0x0217594c
+gJumpAndThrowKindThreeFuncEntry kind:bss(size=0x8) addr:0x02175954
 data_ov056_0217595c kind:bss addr:0x0217595c
 data_ov056_02175964 kind:bss addr:0x02175964
 data_ov056_0217596c kind:bss addr:0x0217596c
 data_ov056_02175974 kind:bss addr:0x02175974
 data_ov056_0217597c kind:bss(size=0x8) addr:0x0217597c
-_ZTV24UnkStruct_ov056_021726c0 kind:data(word[71]) addr:0x0217549c
+_ZTV12ThrowingBros kind:data(word[71]) addr:0x0217549c

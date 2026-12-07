@@ -5,8 +5,8 @@
 struct NNSG3dRS;
 class Process;
 
-void AllKindsWriteNodeRotationY(NNSG3dRS *a);
+void AllKindsWriteNodeRotationY(NNSG3dRS *renderState);
 BOOL AllKindsLoadFilesAndTexPlttBase(void);
-Process *func_ov056_02173b70(void);
+Process *CreateBoomerangBros(void);
 Process *func_ov056_02173bd8(void);
-Process *func_ov056_02173c40(void);
+Process *CreateThrowingBros(void);

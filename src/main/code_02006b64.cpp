@@ -74,7 +74,7 @@ extern u8 gTogezoRecord[];
 extern u8 data_ov071_02179378[];
 extern u8 data_ov071_02179384[];
 extern u8 data_ov019_02137458[];
-extern u8 data_ov057_02175560[];
+extern u8 gWanwanAnchorRecord[];
 extern u8 data_ov057_02175750[];
 extern u8 data_ov023_0213ed38[];
 extern u8 data_ov100_0218978c[];
@@ -98,7 +98,7 @@ extern u8 data_ov022_0213c548[];
 extern u8 data_ov024_0213f928[];
 extern u8 data_ov010_021251f8[];
 extern u8 data_ov054_0216d01c[];
-extern u8 data_ov056_02175478[];
+extern u8 gThrowingBrosRecord[];
 extern u8 data_ov054_0216e16c[];
 extern u8 data_ov056_02175818[];
 extern u8 data_ov054_02170538[];
@@ -119,7 +119,7 @@ extern u8 data_ov010_02126414[];
 extern u8 data_ov054_0216dd40[];
 extern u8 data_ov054_0216d284[];
 extern u8 data_ov056_02175484[];
-extern u8 data_ov056_02175490[];
+extern u8 gBoomerangBrosRecord[];
 extern u8 data_ov027_0213cd18[];
 extern u8 data_ov036_02143770[];
 extern u8 data_ov054_0216d4dc[];
@@ -429,16 +429,16 @@ void *data_0203997c[385] = {
     data_ov032_021439e0, data_ov032_021439ec, gKillerRecord,       data_ov025_02141800,  data_ov067_02176770,
     data_ov025_0214180c, data_ov010_02124350, data_ov010_0212435c, data_ov020_021331c8,  data_ov020_021331d4,
     gBombheiRecord,      data_ov012_021320a0, data_ov024_0213f6d0, data_ov024_0213f6dc,  data_ov066_02178af0,
-    gTogezoRecord,       data_ov071_02179378, data_ov071_02179384, data_ov019_02137458,  data_ov057_02175560,
+    gTogezoRecord,       data_ov071_02179378, data_ov071_02179384, data_ov019_02137458,  gWanwanAnchorRecord,
     data_ov057_02175750, data_ov023_0213ed38, data_ov100_0218978c, data_ov100_02189780,  data_ov010_02125088,
     data_ov087_0217f75c, data_ov087_0217f738, data_ov087_0217f750, data_ov087_0217f744,  data_ov068_02179180,
     data_ov024_0213f450, data_ov024_0213f45c, data_ov048_02148a48, gKillerCreatorRecord, data_ov066_02178948,
     data_ov025_021416b0, data_ov078_0217b4c0, data_ov054_0216d60c, data_ov080_0217d810,  data_ov022_0213c548,
-    data_ov024_0213f928, data_ov010_021251f8, data_ov054_0216d01c, data_ov056_02175478,  data_ov054_0216e16c,
+    data_ov024_0213f928, data_ov010_021251f8, data_ov054_0216d01c, gThrowingBrosRecord,  data_ov054_0216e16c,
     data_ov056_02175818, data_ov054_02170538, data_ov054_0217067c, data_ov034_02145388,  data_ov078_0217b390,
     data_ov079_0217c1c0, data_ov079_0217c1cc, data_ov012_021321ec, gKoopafireRecord,     data_ov047_02148284,
     data_ov054_0216cec8, data_ov035_02143af0, data_ov111_0218a518, data_ov010_021263fc,  data_ov010_02126408,
-    data_ov010_02126414, data_ov054_0216dd40, data_ov054_0216d284, data_ov056_02175484,  data_ov056_02175490,
+    data_ov010_02126414, data_ov054_0216dd40, data_ov054_0216d284, data_ov056_02175484,  gBoomerangBrosRecord,
     data_ov027_0213cd18, data_ov036_02143770, data_ov054_0216d4dc, data_ov040_021469b0,  data_ov010_021261b4,
     data_ov010_021261c0, data_ov034_02145200, data_ov017_02133d08, data_ov023_0213ebf0,  data_ov081_0217b714,
     data_ov081_0217b708, data_ov081_0217b884, data_ov081_0217b890, data_ov121_0218dfa8,  data_ov121_0218e1f0,

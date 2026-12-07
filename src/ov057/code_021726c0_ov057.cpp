@@ -8,29 +8,29 @@ void LoadWPileNsbtx(void) {
     func_02009c64(0x5fe, 0);
 }
 
-BOOL UnkStruct_ov057_021726c0::TryLocateWPileTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x5fe)) != 0;
+BOOL WPileQuad::TryLocateWPileTexture() {
+    return mWPileNsbtx.LocateTexture(FindSlotFileData(0x5fe)) != 0;
 }
 
-void UnkStruct_ov057_021726c0::func_ov057_0217278c() {
-    WriteTextureParams(&mUnk_00, &mUnk_08, 0, 0, 0);
+void WPileQuad::InitTextureParams() {
+    WriteTextureParams(&mWPileNsbtx, &mTextureParams, 0, 0, 0);
 }
 
-void UnkStruct_ov057_021726c0::func_ov057_021726c0(Vector *a, s32 b) {
-    SetTranslateScaleAndAttr(*a, &gDrawScale);
-    SetTexImageParamAndPlttBase(&mUnk_08);
-    s32 v3 = b << 10 >> 16;
-    s32 v1 = (u16) v3 << 16;
-    s32 v4 = b << 8 >> 16;
+void WPileQuad::DrawWithHeight(Vector *position, s32 height) {
+    SetTranslateScaleAndAttr(*position, &gDrawScale);
+    SetTexImageParamAndPlttBase(&mTextureParams);
+    s32 vertexHeight = height << 10 >> 16;
+    s32 packedVertexHeight = (u16) vertexHeight << 16;
+    s32 textureCoordHeight = height << 8 >> 16;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = v1 | 0xfe00u;
+    reg_G3_VTX_16 = packedVertexHeight | 0xfe00u;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = (u32) ((u16) v4 << 16);
+    reg_G3_TEXCOORD = (u32) ((u16) textureCoordHeight << 16);
     reg_G3_VTX_XY = 0xfe00;
-    reg_G3_TEXCOORD = (u32) ((u16) v4 << 16) | 0x100;
+    reg_G3_TEXCOORD = (u32) ((u16) textureCoordHeight << 16) | 0x100;
     reg_G3_VTX_XY = 0x200;
     reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v1 | (u32) 0x200;
+    reg_G3_VTX_XY = packedVertexHeight | (u32) 0x200;
     reg_G3_END_VTXS = 0;
 }

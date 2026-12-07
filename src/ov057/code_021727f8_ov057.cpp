@@ -12,25 +12,25 @@
 #include "code_01ff9010.h"
 
 static inline Unk02175574Fn func_ov057_021727f8_inline1() {
-    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172b30;
+    return (Unk02175574Fn) &WanwanAnchor::AdvanceSinkToTarget;
 }
 
 static inline Unk02175574Fn func_ov057_021727f8_inline3() {
-    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172c7c;
+    return (Unk02175574Fn) &WanwanAnchor::AdvanceUntilGroundPounded;
 }
 
 static inline Unk02175574Fn func_ov057_021727f8_inline4() {
-    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172c7c;
+    return (Unk02175574Fn) &WanwanAnchor::AdvanceUntilGroundPounded;
 }
 
 static inline Unk02175574Fn func_ov057_021727f8_inline2() {
-    return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172b30;
+    return (Unk02175574Fn) &WanwanAnchor::AdvanceSinkToTarget;
 }
 
 inline Vector::Vector() {}
 
-Process *func_ov057_02173098(void) {
-    return new UnkStruct_02175574;
+Process *CreateWanwanAnchor(void) {
+    return new WanwanAnchor;
 }
 
 BOOL LoadWPileNsbtxAndWanwanFiles(void) {
@@ -39,156 +39,156 @@ BOOL LoadWPileNsbtxAndWanwanFiles(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02175574::TryCreateModelsOrLocateTex() {
-    return mUnk_460.TryLocateWPileTexture();
+s32 WanwanAnchor::TryCreateModelsOrLocateTex() {
+    return mQuad.TryLocateWPileTexture();
 }
 
-BOOL UnkStruct_02175574::SetCurrentFunc(Unk02175574Fn newFunc, s32 b) {
+BOOL WanwanAnchor::SetCurrentFunc(Unk02175574Fn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(argument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(argument);
     }
     return TRUE;
 }
 
-void UnkStruct_02175574::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void WanwanAnchor::AdvanceCurrentFunc(s32 argument) {
+    (this->*mCurrentFunc)(argument);
 }
 
-void UnkStruct_02175574::func_ov057_02172eb8(s32 a) {
-    s32 *v1 = &mUnk_470;
-    v1[1] = a;
-    Vector v2(mPos.x, mPos.y, 0x81000);
-    s32 *v3 = v1 + a;
-    for (; v1 < v3; v1++) {
-        Process *v4 = CreateWithStartValues(0x2d, 0, &v2, 0, 0, 0);
-        if (v4 != 0) {
-            *v1 = v4->mId;
+void WanwanAnchor::CreateWanwans(s32 count) {
+    s32 *idPtr = &mWanwanId;
+    idPtr[1] = count;
+    Vector startPos(mPos.x, mPos.y, 0x81000);
+    s32 *endPtr = idPtr + count;
+    for (; idPtr < endPtr; idPtr++) {
+        Process *wanwanProcess = CreateWithStartValues(0x2d, 0, &startPos, 0, 0, 0);
+        if (wanwanProcess != 0) {
+            *idPtr = wanwanProcess->mId;
         } else {
-            *v1 = 0;
+            *idPtr = 0;
         }
     }
 }
 
-void UnkStruct_02175574::func_ov057_02172e68() {
-    s32 *v1 = &mUnk_470;
-    s32 *v2 = v1 + v1[1];
-    for (; v1 < v2; v1++) {
-        if (*v1 != 0) {
-            Process *v3 = func_0204d6a8(*v1);
-            if (v3 == 0) {
-                *v1 = 0;
+void WanwanAnchor::RequestEndWanwans() {
+    s32 *idPtr = &mWanwanId;
+    s32 *endPtr = idPtr + idPtr[1];
+    for (; idPtr < endPtr; idPtr++) {
+        if (*idPtr != 0) {
+            Process *wanwanProcess = func_0204d6a8(*idPtr);
+            if (wanwanProcess == 0) {
+                *idPtr = 0;
             } else {
-                v3->func_ov057_0217501c();
-                *v1 = 0;
+                wanwanProcess->func_ov057_0217501c();
+                *idPtr = 0;
             }
         }
     }
 }
 
-void UnkStruct_02175574::func_ov057_02172e18() {
-    s32 *v1 = &mUnk_470;
-    s32 *v2 = v1 + v1[1];
-    for (; v1 < v2; v1++) {
-        if (*v1 != 0) {
-            Process *v3 = func_0204d6a8(*v1);
-            if (v3 == 0) {
-                *v1 = 0;
+void WanwanAnchor::StartWanwansMovingAway() {
+    s32 *idPtr = &mWanwanId;
+    s32 *endPtr = idPtr + idPtr[1];
+    for (; idPtr < endPtr; idPtr++) {
+        if (*idPtr != 0) {
+            Process *wanwanProcess = func_0204d6a8(*idPtr);
+            if (wanwanProcess == 0) {
+                *idPtr = 0;
             } else {
-                v3->func_ov057_021750b4();
-                *v1 = 0;
+                wanwanProcess->StartMovingAwayFromAnchor();
+                *idPtr = 0;
             }
         }
     }
 }
 
-s32 UnkStruct_02175574::func_ov057_02172d9c() {
-    TileContact *v1 = mUnk_3f4.mAttachedContacts[0];
-    while (v1 != 0) {
-        SlotPlayerState *v2 = (SlotPlayerState *) v1->mOwner;
-        if (v2 != 0) {
-            BOOL v3 = v2->mGroup == 1;
-            if (v3) {
-                if ((v2->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                    BOOL isGiant = v2->mPower == 3;
+s32 WanwanAnchor::ComputeGroundPoundLevel() {
+    TileContact *contact = mBounds.mAttachedContacts[0];
+    while (contact != 0) {
+        SlotPlayerState *player = (SlotPlayerState *) contact->mOwner;
+        if (player != 0) {
+            BOOL isPlayerGroup = player->mGroup == 1;
+            if (isPlayerGroup) {
+                if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                    BOOL isGiant = player->mPower == 3;
                     return isGiant ? 2 : 1;
                 }
             }
         }
-        v1 = v1->mNextAttached[0];
+        contact = contact->mNextAttached[0];
     }
     return 0;
 }
 
-void UnkStruct_02175574::func_ov057_02172d04() {
-    s32 v1 = mUnk_480;
-    PlaneVector *v2 = &mUnk_3f4.mLocalTopLeft;
-    PlaneVector v4 = *v2;
-    PlaneVector *v3 = &mUnk_3f4.mLocalBottomRight;
-    PlaneVector v5 = *v3;
-    v4.mY = v1;
-    PlaneVector v6 = v4;
-    PlaneVector v7 = v5;
-    mUnk_3f4.func_ov000_020ab560(&v6, &v7, 0);
+void WanwanAnchor::RefreshBoundsFromHeight() {
+    s32 height = mHeight;
+    PlaneVector *topLeftPtr = &mBounds.mLocalTopLeft;
+    PlaneVector topLeft = *topLeftPtr;
+    PlaneVector *bottomRightPtr = &mBounds.mLocalBottomRight;
+    PlaneVector bottomRight = *bottomRightPtr;
+    topLeft.mY = height;
+    PlaneVector topLeftArg = topLeft;
+    PlaneVector bottomRightArg = bottomRight;
+    mBounds.func_ov000_020ab560(&topLeftArg, &bottomRightArg, 0);
 }
 
-BOOL UnkStruct_02175574::func_ov057_02172c7c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        s32 v2 = func_ov057_02172d9c();
-        if (v2 != 1) {
-            if (v2 == 2) {
-                mUnk_48b = 1;
+BOOL WanwanAnchor::AdvanceUntilGroundPounded(s32 argument) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        s32 poundLevel = ComputeGroundPoundLevel();
+        if (poundLevel != 1) {
+            if (poundLevel == 2) {
+                mIsGiantGroundPound = 1;
                 SetCurrentFunc(func_ov057_021727f8_inline1(), 0);
             }
         } else {
-            mUnk_48b = 0;
+            mIsGiantGroundPound = 0;
             SetCurrentFunc(func_ov057_021727f8_inline2(), 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02175574::func_ov057_02172b30(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        if (mUnk_48b != 0) {
-            mUnk_484 = 0x1000;
+BOOL WanwanAnchor::AdvanceSinkToTarget(s32 argument) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        if (mIsGiantGroundPound != 0) {
+            mTargetHeight = 0x1000;
         } else {
-            mUnk_484 = mUnk_484 - 0x10000;
+            mTargetHeight = mTargetHeight - 0x10000;
         }
-    } else if (v1 != -1) {
-        s32 v2 = mUnk_480;
-        mUnk_480 = v2 - 0x2000;
-        func_ov057_02172d04();
-        s32 v3 = mUnk_484;
-        if (v2 - 0x2000 <= v3) {
-            mUnk_480 = v3;
-            func_ov057_02172d04();
-            u32 v4;
-            if (mUnk_48b != 0) {
-                v4 = 3;
+    } else if (step != -1) {
+        s32 previousHeight = mHeight;
+        mHeight = previousHeight - 0x2000;
+        RefreshBoundsFromHeight();
+        s32 targetHeight = mTargetHeight;
+        if (previousHeight - 0x2000 <= targetHeight) {
+            mHeight = targetHeight;
+            RefreshBoundsFromHeight();
+            u32 newCount;
+            if (mIsGiantGroundPound != 0) {
+                newCount = 3;
             } else {
-                v4 = mUnk_489 + 1;
+                newCount = mSinkCount + 1;
             }
-            u32 v5 = v4 & 0xf;
-            mUnk_489 = v5;
-            u32 v6 = GetPointValue(mPos.x, mPos.y);
-            v6 = v6 & ~0xf;
-            v6 = v6 | v5;
-            SetPointValue(mPos.x, mPos.y, v6);
-            if (v5 < 3) {
+            u32 groundPoundCount = newCount & 0xf;
+            mSinkCount = groundPoundCount;
+            u32 pointValue = GetPointValue(mPos.x, mPos.y);
+            pointValue = pointValue & ~0xf;
+            pointValue = pointValue | groundPoundCount;
+            SetPointValue(mPos.x, mPos.y, pointValue);
+            if (groundPoundCount < 3) {
                 SetCurrentFunc(func_ov057_021727f8_inline3(), 0);
             } else {
-                mUnk_48a = 2;
+                mReleaseKind = 2;
                 for (s32 i = 0; i < 3; i++) {
                     CreateWithStartValues(0x42, 0xb, &mPos, 0, 0, 0);
                 }
@@ -202,71 +202,71 @@ BOOL UnkStruct_02175574::func_ov057_02172b30(s32 a) {
     return TRUE;
 }
 
-s32 UnkStruct_02175574::TryInitOnCreate() {
-    mUnk_48a = 0;
-    u32 v1 = GetPointValue(mPos.x, mPos.y) & 0xf;
-    if (v1 >= 3) {
+s32 WanwanAnchor::TryInitOnCreate() {
+    mReleaseKind = 0;
+    u32 savedCount = GetPointValue(mPos.x, mPos.y) & 0xf;
+    if (savedCount >= 3) {
         return FALSE;
     }
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_48a = 1;
-    mUnk_489 = v1;
+    mReleaseKind = 1;
+    mSinkCount = savedCount;
     mEndBoundsSize.mX = 0xf8;
     mEndBoundsSize.mY = 0x8c;
     mBoundsOffset.mX = 0;
     mBoundsOffset.mY = 0x36;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x6c;
-    u32 v2 = mUnk_08 & 0xf;
-    if (v2 > 1) {
+    u32 wanwanCount = mUnk_08 & 0xf;
+    if (wanwanCount > 1) {
         HaltWithRegisters();
     }
-    func_ov057_02172eb8(v2);
-    s32 v3 = 0x31000;
-    v3 -= v1 << 16;
-    mUnk_480 = v3;
-    mUnk_484 = v3;
-    mUnk_460.func_ov057_0217278c();
-    mUnk_3f4.InitWithBounds(this, -0x7000, v3, 0x6000, -0xf000, 0, 0, 0, 0, 0, 0);
-    mUnk_3f4.AddToList();
+    CreateWanwans(wanwanCount);
+    s32 startHeight = 0x31000;
+    startHeight -= savedCount << 16;
+    mHeight = startHeight;
+    mTargetHeight = startHeight;
+    mQuad.InitTextureParams();
+    mBounds.InitWithBounds(this, -0x7000, startHeight, 0x6000, -0xf000, 0, 0, 0, 0, 0, 0);
+    mBounds.AddToList();
     mCurrentFunc = 0;
     SetCurrentFunc(func_ov057_021727f8_inline4(), 0);
     return TRUE;
 }
 
-BOOL UnkStruct_02175574::AdvanceNormalState() {
+BOOL WanwanAnchor::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_3f4.RefreshBounds();
+    mBounds.RefreshBounds();
     return TRUE;
 }
 
-s32 UnkStruct_02175574::DrawObject() {
-    Vector v1(mPos);
-    v1.x = v1.x & -0x1000;
-    v1.y = v1.y & -0x1000;
+s32 WanwanAnchor::DrawObject() {
+    Vector drawPos(mPos);
+    drawPos.x = drawPos.x & -0x1000;
+    drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_460.func_ov057_021726c0(&v1, mUnk_480);
+    mQuad.DrawWithHeight(&drawPos, mHeight);
     return TRUE;
 }
 
-s32 UnkStruct_02175574::Release() {
-    if (mUnk_48a != 1) {
-        if (mUnk_48a == 2) {
-            func_ov057_02172e18();
+s32 WanwanAnchor::Release() {
+    if (mReleaseKind != 1) {
+        if (mReleaseKind == 2) {
+            StartWanwansMovingAway();
         }
     } else {
-        func_ov057_02172e68();
+        RequestEndWanwans();
     }
-    mUnk_3f4.RemoveFromList();
+    mBounds.RemoveFromList();
     return TRUE;
 }
 
-ProcessKindRecord data_ov057_02175560 = {{func_ov057_02173098, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
+ProcessKindRecord gWanwanAnchorRecord = {{CreateWanwanAnchor, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
 const s32 data_ov057_021754cc = 0x1000;
 const s32 data_ov057_021754d0 = 0;
