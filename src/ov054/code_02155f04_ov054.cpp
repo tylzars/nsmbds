@@ -66,7 +66,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
         }
         if (mUnk_416 != 3 && mUnk_41e != 0) {
             mUnk_420 = 2;
-            v1->func_ov010_0211f274(1);
+            v1->StartBlockedWithAnimation(1);
             mGroupMask = mGroupMask & ~4;
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
             func_ov054_021564c0(mUnk_404);
@@ -79,7 +79,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
                 mUnk_41c = 2;
                 mUnk_420 = 1;
                 mUnk_404 = v1;
-                v1->func_ov010_0211f274(1);
+                v1->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
             }
@@ -89,7 +89,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
                 mUnk_41c = 3;
                 mUnk_420 = 1;
                 mUnk_404 = v1;
-                v1->func_ov010_0211f274(1);
+                v1->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
                 UnkStruct_02039208 *v6 = &v1->mPos;

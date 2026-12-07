@@ -159,7 +159,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
                     }
                 }
                 if ((v7 & 1) != 0) {
-                    v1->func_ov010_02102bc4();
+                    v1->TryForceSwim();
                 }
                 if (func_ov087_0217e578_inline(v1->mPower, 3)) {
                     v6 = v6 + 0x40;

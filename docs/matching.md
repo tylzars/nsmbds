@@ -6,7 +6,7 @@
 - Right instructions, wrong registers -> settle types and inlines first, then the order of the declarations; declaration
   order closes a function only once the structure is exact (func_ov000_020a7818, FindTopContacts).
 - Every saved register differs, the instructions the same -> a member read into a local that the code reads directly, or
-  the other way round; changing one local moves them all (func_ov010_021160a4).
+  the other way round; changing one local moves them all (RefreshMoveAnimation).
 - A long head that reads many members into spilled locals, right instructions but other homes or order -> plain
   declarations and statements in another order: drop volatile reads and casts first, then order the declarations and the
   statements together (ReactiveObject::func_ov000_0209a23c).
@@ -87,7 +87,7 @@
   in a register after those of the named locals -> `c = k != 0 ? m : c;`, not `if (k != 0) { c = m; }`
   (TextRenderer::BlitGlyph).
 - A clamped local in a later register than an abs value written with `?:` -> at least one clamp is a `?:` assignment (`v
-  = v > k ? k : v`), not an `if` (func_ov010_021160a4).
+  = v > k ? k : v`), not an `if` (RefreshMoveAnimation).
 - Values read by a shared inline block in the wrong registers -> order the reads by the registers, the value with the
   last choice first (getRotData_).
 - An index one past another in a saved register that it takes too early -> `f = i++` (getRotData_).
@@ -295,7 +295,7 @@
 - The order of the address constants follows the first use of each table, and a value used twice is calculated where its
   last user stands -> move the users (`v10 = w >> 1;`) as a group to move the whole chain (func_ov000_0209b320).
 - `mov r0, #1` / `mov r0, #0` of an inline not shared with flag variables of the same values -> the flags are set at
-  their declarations, before the first call or test (func_ov010_021152d0).
+  their declarations, before the first call or test (StartHangAnimationBySpeedSign).
 - `add rX, rY, #0` after a stored zero -> the zero in a local that is stored and then added to in place (`z += n`)
   (UnkStruct_021330a4::func_v0).
 - A spilled zero with a `mov r0, #0` of its own beside another local's zero -> it is set earlier than the other, before
@@ -808,7 +808,7 @@
 - A byte made from a byte with a special case, twice for the same pair of values -> an inline with a `u8` result and two
   returns, called at each compare (UnkStruct_020d917c::AdvanceTimerThenFlagWinners).
 - A masked member loaded before a table read that it is compared with -> the masked read is a static inline
-  (func_ov010_02114e9c).
+  (AdvanceHang).
 - A table entry address formed first and the field loaded from it (`add r1, base, c, lsl #4; ldr [r1, #8]`) where the
   direct index folds the offset into the literal -> an inline that returns the entry's address, `f(c)->y`
   (TileMapView::UpdateScrollBounds).
@@ -990,7 +990,7 @@
   stands before their vtable stores -> a static inline that takes pointers to both, copies the members one by one and
   returns the compared result (UnkStruct_020c8224::AdvanceBridgeDrawing).
 - A matrix row copied with one direct load and then `add rX, this, #k` for the other two -> a `Vec3 *` to the row and
-  three member stores (func_ov010_021152d0, func_ov010_02114e9c, SlotPlayer::func_v42).
+  three member stores (StartHangAnimationBySpeedSign, AdvanceHang, SlotPlayer::func_v42).
 - An array element's address stepped in a register of its own, two more spilled words around it -> a `Vec3 *` to the
   element and three member stores (UnkStruct_020d2264::func_v9).
 - Objects built from two sums whose members are read in member order -> the sums in locals first, then the constructor

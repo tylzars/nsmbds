@@ -417,7 +417,7 @@ void Kuribo::ResolveBoundsContacts() {
                     mStomperPosY = v.y;
                     mStomperSlot = v3->mOwnerSlot;
                     mResumeFunc = func_ov014_0212f900_inline11();
-                    v3->func_ov010_02102aec(1);
+                    v3->TryStartBlockedWithAnimation(1);
                     StartSoundId(0x60, &mPos);
                     mDamage += 0x5a;
                     u16 k = mDamageLevel;
